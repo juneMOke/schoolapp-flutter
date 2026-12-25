@@ -1879,6 +1879,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'La création de l\'évaluation a échoué. Réessayez.';
 
   @override
+  String get evalCreateNoExamError =>
+      'Pas d\'examen pour ce cours sur cette période.';
+
+  @override
   String get evalCreateClosedPeriodError =>
       'Période clôturée : impossible d\'y ajouter une évaluation.';
 
@@ -2495,6 +2499,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get noteRejectionUnknownEvaluation => 'Évaluation inconnue du serveur';
+
+  @override
+  String get noteRejectionNoExam => 'Cours déclaré sans examen';
 
   @override
   String get noteRejectionPeriodeClose => 'Période close';
@@ -21908,11 +21915,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get coteSaisieEyebrow => 'Résultats · Saisie des notes';
 
   @override
-  String coteSelectionSummary(String classe, String portee) {
-    return '$classe · $portee';
-  }
-
-  @override
   String get coteSelectionChange => 'Changer';
 
   @override
@@ -21932,9 +21934,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get coteDecoupageSemestres => 'Semestres';
-
-  @override
-  String get cotePorteeColonne => 'Période / examen';
 
   @override
   String get cotePorteeUnSemestre => 'Un semestre';
@@ -21961,12 +21960,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get cotePorteeLesTrimestres => 'Les trimestres';
-
-  @override
-  String get cotePorteeSemantics => 'Portée de la saisie';
-
-  @override
-  String get coteGroupChipSemantics => 'Choisir une colonne ou un groupe';
 
   @override
   String coteColumnPeriod(int numero) {
@@ -22030,43 +22023,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get coteLegendPartielle => 'Étape partielle';
 
   @override
-  String get palmaresEyebrow => 'Résultats';
-
-  @override
   String get palmaresTitle => 'Palmarès';
-
-  @override
-  String get palmaresOpen => 'Voir le palmarès';
 
   @override
   String get palmaresMenu => 'Palmarès';
 
   @override
-  String get palmaresScopeYear => 'Année';
-
-  @override
-  String get palmaresScopeLabel => 'Portée du palmarès';
-
-  @override
   String get palmaresColStudent => 'Élève';
-
-  @override
-  String get palmaresColSex => 'Sexe';
 
   @override
   String get palmaresColTotal => 'Total';
 
   @override
   String get palmaresColPercent => '%';
-
-  @override
-  String get palmaresColPlace => 'Place';
-
-  @override
-  String get palmaresSexMale => 'M';
-
-  @override
-  String get palmaresSexFemale => 'F';
 
   @override
   String palmaresPlaceTied(int place) {
@@ -22082,112 +22051,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String palmaresMaxTotal(String max) {
-    return 'Max $max';
-  }
-
-  @override
-  String palmaresSummary(int effectif, int classes) {
-    String _temp0 = intl.Intl.pluralLogic(
-      effectif,
-      locale: localeName,
-      other: '$effectif élèves',
-      one: '1 élève',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      classes,
-      locale: localeName,
-      other: '$classes classés',
-      one: '1 classé',
-      zero: 'aucun classé',
-    );
-    return '$_temp0 · $_temp1';
-  }
-
-  @override
-  String palmaresPartLine(String partie, String branches) {
-    return '$partie : $branches';
-  }
-
-  @override
-  String get palmaresPrint => 'Imprimer le palmarès';
-
-  @override
-  String get palmaresPrintFailed =>
-      'Le PDF du palmarès n\'a pas pu être obtenu. Réessayez.';
-
-  @override
-  String get palmaresIdleTitle => 'Choisissez une classe';
-
-  @override
-  String get palmaresIdleDescription =>
-      'Le palmarès classe les élèves sur l\'année, une période ou une étape, branche par branche.';
-
-  @override
-  String get palmaresEmptyTitle => 'Aucun élève actif';
-
-  @override
-  String get palmaresEmptyDescription =>
-      'Cette classe n\'a aucun élève actif à classer.';
-
-  @override
-  String get palmaresNoGridTitle => 'Aucune grille de cotation';
-
-  @override
-  String get palmaresNoGridDescription =>
-      'Cette classe n\'a pas encore de grille : aucun palmarès ne peut être calculé.';
-
-  @override
-  String get palmaresChangeClass => 'Changer de classe';
-
-  @override
-  String palmaresSelectionSummary(String classe, String portee) {
-    return '$classe · $portee';
-  }
-
-  @override
   String get coteViewLabel => 'Mode de saisie';
-
-  @override
-  String get coteViewCourse => 'Par cours';
-
-  @override
-  String get coteViewStudent => 'Par élève (bulletin)';
-
-  @override
-  String get coteCourseBranches => 'Branches';
-
-  @override
-  String coteCourseBranchesDone(int done, int total) {
-    return '$done / $total complètes';
-  }
-
-  @override
-  String coteCourseCount(int done, int total) {
-    return '$done/$total';
-  }
-
-  @override
-  String get coteCourseUnitsLabel => 'Étape à saisir';
-
-  @override
-  String get coteCourseUnitsSubtitle =>
-      'L\'avancement compte les notes posées dans toutes les branches.';
-
-  @override
-  String coteCourseUnitProgress(String unit, int percent) {
-    return '$unit · $percent %';
-  }
-
-  @override
-  String coteCourseUnitSemantics(String unit, int percent) {
-    return '$unit, $percent % des notes posées';
-  }
-
-  @override
-  String coteCourseSheetTitle(String branche, int max, String unit) {
-    return '$branche (/$max) · $unit';
-  }
 
   @override
   String get coteCourseColStudent => 'Élève';
@@ -22205,60 +22069,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get coteCourseColStatus => 'État';
 
   @override
-  String get coteCourseResultHint => 'calculée';
-
-  @override
-  String coteCourseNextEmpty(String name) {
-    return 'Aller à la case vide · $name';
-  }
-
-  @override
-  String get coteCourseNextBranch => 'Cours complet · branche suivante';
-
-  @override
-  String get coteCourseKeys =>
-      'Entrée descend à l\'élève suivant · Tab passe à la note suivante · Échap annule la frappe';
-
-  @override
-  String get coteCourseHalfMark => 'Le trait marque la moitié des points.';
-
-  @override
-  String get coteRowComplete => 'Complète';
-
-  @override
   String get coteRowPartial => 'Partielle';
 
   @override
   String get coteRowEmpty => 'À saisir';
-
-  @override
-  String get coteRowInvalid => 'À corriger';
-
-  @override
-  String get coteCourseKpiComplete => 'Saisies complètes';
-
-  @override
-  String get coteCourseKpiAverage => 'Moyenne';
-
-  @override
-  String get coteCourseKpiBest => 'Plus haute';
-
-  @override
-  String get coteCourseKpiBelow => 'Sous la moitié';
-
-  @override
-  String get coteCourseDistribution => 'Répartition des notes';
-
-  @override
-  String get coteCourseDistributionSubtitle => 'Élèves notés, en % des points';
-
-  @override
-  String get coteCoursePartialNote =>
-      'Partielle : une des deux notes manque et compte 0. La moyenne reste visible, la ligne reste à finir.';
-
-  @override
-  String get coteCourseNotApplicable =>
-      'Ce cours n\'a pas cette note : rien à saisir ici.';
 
   @override
   String get coteCourseNoUnit => 'Aucune étape à saisir dans cette grille.';
@@ -22267,207 +22081,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String coteCourseUnitExam(String exam, String group) {
     return '$exam $group';
   }
-
-  @override
-  String coteCourseBin(int low, int high) {
-    return '$low–$high';
-  }
-
-  @override
-  String get palmaresKpiAverage => 'Moyenne de classe';
-
-  @override
-  String palmaresKpiAverageRange(String low, String high) {
-    return 'De $low à $high %';
-  }
-
-  @override
-  String get palmaresKpiPassed => 'Réussite (50 % et plus)';
-
-  @override
-  String palmaresKpiPassedValue(int passed, int ranked) {
-    return '$passed / $ranked';
-  }
-
-  @override
-  String palmaresKpiPassedFailed(int failed) {
-    String _temp0 = intl.Intl.pluralLogic(
-      failed,
-      locale: localeName,
-      other: '$failed élèves sous 50 %',
-      one: '1 élève sous 50 %',
-      zero: 'Aucun sous 50 %',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get palmaresKpiEffectif => 'Effectif';
-
-  @override
-  String palmaresKpiEffectifSub(int girls, int boys, int notRanked) {
-    String _temp0 = intl.Intl.pluralLogic(
-      girls,
-      locale: localeName,
-      other: '$girls filles',
-      one: '1 fille',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      boys,
-      locale: localeName,
-      other: '$boys garçons',
-      one: '1 garçon',
-    );
-    String _temp2 = intl.Intl.pluralLogic(
-      notRanked,
-      locale: localeName,
-      other: '$notRanked non classés',
-      one: '1 non classé',
-      zero: 'tous classés',
-    );
-    return '$_temp0 · $_temp1 · $_temp2';
-  }
-
-  @override
-  String get palmaresKpiBest => 'Meilleur pourcentage';
-
-  @override
-  String palmaresKpiAverageOf(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'des $count élèves classés',
-      one: 'de l\'élève classé',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String palmaresKpiAverageSpread(String low, String high) {
-    return 'Écart : $low – $high %';
-  }
-
-  @override
-  String palmaresKpiPassedIn(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count élèves réussissent',
-      one: '1 élève réussit',
-      zero: 'Aucun ne réussit',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String palmaresKpiGirls(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count filles',
-      one: '1 fille',
-      zero: 'Aucune fille',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String palmaresKpiBoys(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count garçons',
-      one: '1 garçon',
-      zero: 'Aucun garçon',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String palmaresKpiRanked(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count classés',
-      one: '1 classé',
-      zero: 'Aucun classé',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String palmaresKpiNotRanked(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count non classés',
-      one: '1 non classé',
-      zero: 'Tous classés',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get palmaresBranchesBestLegend => 'Meilleure note';
-
-  @override
-  String get palmaresBranchesHalfLegend => '50 %';
-
-  @override
-  String palmaresBranchesBarSemantics(
-    String branche,
-    String average,
-    String best,
-  ) {
-    return '$branche : moyenne $average %, meilleure note $best %';
-  }
-
-  @override
-  String get palmaresBranchesTitle => 'Les branches de la classe';
-
-  @override
-  String get palmaresBranchesSubtitle =>
-      'Moyenne de classe par branche, en % des points. Touchez une barre pour classer par cette branche.';
-
-  @override
-  String palmaresBranchesStrong(String branche, String value) {
-    return 'Plus forte : $branche · $value %';
-  }
-
-  @override
-  String palmaresBranchesWeak(String branche, String value) {
-    return 'Plus faible : $branche · $value %';
-  }
-
-  @override
-  String palmaresBranchesBelow(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count branches sous 50 % de moyenne',
-      one: '1 branche sous 50 % de moyenne',
-      zero: 'Aucune branche sous 50 % de moyenne',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get palmaresBranchesAverage => 'Moyenne de classe';
-
-  @override
-  String get palmaresDistributionTitle => 'Répartition des pourcentages';
-
-  @override
-  String get palmaresDistributionSubtitle =>
-      'Élèves classés, par tranche de 20 %';
-
-  @override
-  String palmaresDistributionBin(int low, int high) {
-    return '$low–$high';
-  }
-
-  @override
-  String get palmaresLeadersTitle => 'Tête de classe';
 
   @override
   String palmaresOrdinal(int place) {
@@ -22490,17 +22103,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get palmaresGridModeBoth => 'Les deux';
 
   @override
-  String palmaresGridSortedBy(String branche) {
-    return 'Classé par $branche. Touchez-la encore pour revenir au palmarès.';
-  }
-
-  @override
   String palmaresGridSortAction(String branche) {
     return 'Classer par $branche';
   }
-
-  @override
-  String get palmaresGridLow => 'Sous 50 %';
 
   @override
   String get palmaresGridPlace => 'Place';
@@ -22514,8 +22119,162 @@ class AppLocalizationsFr extends AppLocalizations {
   String get palmaresGridNotRankedShort => 'NC';
 
   @override
-  String palmaresGridCode(String code, String branche) {
-    return '$code : $branche';
+  String get coteFicheShort => 'Fiche';
+
+  @override
+  String get resultsScopeChange => 'Changer';
+
+  @override
+  String get coteRejectedStatutWithValue =>
+      'Refusée : un élève absent ou dispensé n\'a pas de note.';
+
+  @override
+  String coteStepGroupTrimester(int numero) {
+    return 'T$numero';
+  }
+
+  @override
+  String coteStepGroupSemester(int numero) {
+    return 'S$numero';
+  }
+
+  @override
+  String coteCourseCheckCount(int count) {
+    return '$count à vérifier';
+  }
+
+  @override
+  String get coteCourseCompleteShort => 'Complet';
+
+  @override
+  String coteCourseCompleteOf(int total) {
+    return '/ $total complets';
+  }
+
+  @override
+  String coteBarEntered(int total, int max) {
+    return '/ $total saisies · sur $max';
+  }
+
+  @override
+  String coteBarEnteredExam(int total, int max) {
+    return '/ $total saisies · sur $max (examen)';
+  }
+
+  @override
+  String get coteKeyNextStudent => 'élève suivant';
+
+  @override
+  String get coteKeyMove => 'naviguer';
+
+  @override
+  String get coteKeyAbsent => 'absent';
+
+  @override
+  String get coteKeyExempt => 'dispensé';
+
+  @override
+  String get coteKeyEscape => 'Échap';
+
+  @override
+  String get coteKeyCancel => 'annuler';
+
+  @override
+  String get coteKeyDecimal => 'décimale';
+
+  @override
+  String coteCourseColReminder(String step) {
+    return 'Rappel $step';
+  }
+
+  @override
+  String get coteCourseColStatuts => 'Absent · Disp.';
+
+  @override
+  String coteReminder(String step, String note) {
+    return '$step : $note';
+  }
+
+  @override
+  String coteReminderAverageOf(String first, String last) {
+    return 'Moy. $first-$last';
+  }
+
+  @override
+  String get coteButtonAbsent => 'Abs';
+
+  @override
+  String get coteButtonExempt => 'Disp';
+
+  @override
+  String get coteRowAbsent => 'Absent';
+
+  @override
+  String get coteRowExempt => 'Dispensé';
+
+  @override
+  String get coteRowLocked => 'Verrouillée';
+
+  @override
+  String get coteRowCheck => 'À vérifier';
+
+  @override
+  String get coteRowRejected => 'Refusée';
+
+  @override
+  String coteRowRange(int max) {
+    return 'De 0 à $max';
+  }
+
+  @override
+  String get coteAlertZero => 'Zéro : absent plutôt ?';
+
+  @override
+  String coteAlertGap(String step, String note) {
+    return 'Écart avec $step ($note)';
+  }
+
+  @override
+  String get coteAlertConfirm => 'C\'est juste';
+
+  @override
+  String coteReplacedTitle(String name) {
+    return 'Note de $name modifiée';
+  }
+
+  @override
+  String coteReplacedDetail(String branche, String before, String after) {
+    return '$branche · $before → $after';
+  }
+
+  @override
+  String get coteReplacedUndo => 'Annuler';
+
+  @override
+  String get coteOneMode => 'Un élève à la fois';
+
+  @override
+  String get coteOneList => 'Toute la liste';
+
+  @override
+  String coteOnePosition(int index, int total) {
+    return 'élève $index / $total';
+  }
+
+  @override
+  String coteOneNext(String name) {
+    return 'Suivant · $name';
+  }
+
+  @override
+  String get coteOneLast => 'Dernier élève';
+
+  @override
+  String get coteOnePrevious => 'Élève précédent';
+
+  @override
+  String coteOneHint(int total) {
+    return '/ $total saisies · glissez pour changer d\'élève';
   }
 
   @override
@@ -22548,6 +22307,30 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get coteFicheNoCourse =>
       'Aucune fiche à imprimer : aucun cours n\'est noté sur cette grille.';
+
+  @override
+  String coteFicheStage(String etape) {
+    return 'Toute la classe · $etape';
+  }
+
+  @override
+  String coteFicheNoExam(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape':
+          'Aucune fiche à imprimer : aucun cours de la classe n\'a d\'examen sur cette étape.',
+      'other':
+          'Aucune fiche à imprimer : aucun cours de la classe n\'a d\'examen sur cette période.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get coteFicheNoStudent =>
+      'Aucune fiche à imprimer : cette classe n\'a aucun élève actif.';
+
+  @override
+  String get coteFicheNoGrid =>
+      'Aucune fiche à imprimer : cette classe n\'a pas encore de barème.';
 
   @override
   String get coteFicheFailed =>
@@ -22597,36 +22380,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get coteColumnMaxPeriod => 'Max pér.';
-
-  @override
-  String get coteColumnMaxPeriodLong => 'Maximum par période';
-
-  @override
-  String get coteColumnMaxExam => 'Max ex.';
-
-  @override
-  String get coteColumnMaxExamLong => 'Maximum à l\'examen';
-
-  @override
-  String coteColumnMaxOf(String group) {
-    return 'Max $group';
-  }
-
-  @override
-  String coteColumnMaxGroupLong(String group) {
-    return 'Maximum · $group';
-  }
-
-  @override
-  String get coteSubtotal => 'Sous-total';
-
-  @override
-  String coteMaxCellSemantics(String label, String course) {
-    return '$label, $course';
-  }
-
-  @override
   String get coteColumnCours => 'Cours';
 
   @override
@@ -22636,32 +22389,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get coteColumnAnnual => 'Annuel · %';
-
-  @override
-  String coteClassBarEyebrow(String classe) {
-    return 'Classe $classe';
-  }
-
-  @override
-  String coteClassBarSummary(String scope, int students, int complete) {
-    String _temp0 = intl.Intl.pluralLogic(
-      students,
-      locale: localeName,
-      other: '$students élèves',
-      one: '1 élève',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      complete,
-      locale: localeName,
-      other: '$complete complets',
-      one: '1 complet',
-      zero: 'aucun complet',
-    );
-    return '$scope · $_temp0 · $_temp1';
-  }
-
-  @override
-  String get coteSaveIdle => 'Brouillon · enregistrement automatique';
 
   @override
   String get coteSaving => 'Enregistrement…';
@@ -22819,7 +22546,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get coteLegendEmpty => 'À saisir';
 
   @override
-  String get coteLegendPeriod => 'Note de période';
+  String coteLegendPeriod(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Note d’étape',
+      'other': 'Note de période',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get coteLegendExam => 'Examen';
@@ -22831,13 +22564,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get coteLegendTotal => 'Total calculé';
 
   @override
-  String get coteLegendBelowHalf => 'Moins de la moitié';
-
-  @override
   String get coteLegendChanged => 'Modifiée ailleurs';
-
-  @override
-  String get coteLegendHalfOrMore => 'La moitié ou plus';
 
   @override
   String get coteRubriqueExpand => 'Déplier';
@@ -22874,8 +22601,59 @@ class AppLocalizationsFr extends AppLocalizations {
   String get cotePercentRow => 'Pourcentage';
 
   @override
-  String coteFooterRule(String group) {
-    return 'Total $group = périodes + examen. Pourcentage = total obtenu ÷ maxima × 100.';
+  String coteCourseScale(String max) {
+    return 'sur $max';
+  }
+
+  @override
+  String coteCourseScaleExam(String max, String exam) {
+    return 'sur $max · ex. $exam';
+  }
+
+  @override
+  String coteLegendExamDouble(String label) {
+    return '$label (max × 2)';
+  }
+
+  @override
+  String get coteFooterTotalTrimester => 'Total trimestre';
+
+  @override
+  String get coteFooterTotalSemester => 'Total semestre';
+
+  @override
+  String get coteFooterTotalStage => 'Total étape';
+
+  @override
+  String coteFooterGroupRule(int count, String unit) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count étapes',
+      one: '1 étape',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count périodes',
+      one: '1 période',
+    );
+    String _temp2 = intl.Intl.selectLogic(unit, {
+      'etape': '= $_temp0 + examen.',
+      'other': '= $_temp1 + examen.',
+    });
+    return '$_temp2';
+  }
+
+  @override
+  String coteFooterRule(String group, String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape':
+          'Total $group = étapes + examen. Pourcentage = total obtenu ÷ maxima × 100.',
+      'other':
+          'Total $group = périodes + examen. Pourcentage = total obtenu ÷ maxima × 100.',
+    });
+    return '$_temp0';
   }
 
   @override
@@ -22910,6 +22688,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get coteCellLocked => 'Colonne clôturée';
+
+  @override
+  String get coteStatutAbsent => 'Abs.';
+
+  @override
+  String get coteStatutDispense => 'Disp.';
+
+  @override
+  String get coteCellAbsent => 'Absent (justifié) : hors calcul';
+
+  @override
+  String get coteCellAbsentCalculated =>
+      'Absent (justifié) à toutes les évaluations : hors calcul';
+
+  @override
+  String get coteCellDispense => 'Dispensé : hors calcul';
 
   @override
   String get coteCellNoExam => 'Pas d\'examen pour ce cours';
@@ -22959,11 +22753,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String coteValueOutOf(String value, String max) {
-    return '$value sur $max';
-  }
-
-  @override
   String coteStudentAnnounce(String name, int index, int total, int percent) {
     return '$name, élève $index sur $total, $percent pour cent';
   }
@@ -22988,7 +22777,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get coteIdleDescription =>
-      'Les notes de période et d\'examen s\'ouvrent en vue bulletin, élève par élève.';
+      'Ses notes et ses examens s\'ouvrent par cours ou élève par élève.';
 
   @override
   String get coteEmptyStudentsTitle => 'Aucun élève inscrit dans cette classe';
@@ -30596,18 +30385,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bulletinsMenu => 'Bulletins';
 
   @override
-  String get bulletinsEyebrow => 'Résultats';
-
-  @override
-  String get bulletinsTitle => 'Bulletins';
-
-  @override
   String bulletinsStageLabel(int n) {
     return 'Étape $n';
   }
-
-  @override
-  String get bulletinsBadgeSealed => 'Scellés';
 
   @override
   String bulletinsDone(String label, int count) {
@@ -30673,9 +30453,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bulletinsColStudent => 'Élève';
-
-  @override
-  String get bulletinsColPercent => '%';
 
   @override
   String get bulletinsColNumber => 'N° de bulletin';
@@ -30758,34 +30535,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get rtbFriseUpcoming => 'à venir';
-
-  @override
-  String rtbFriseRate(String rate) {
-    return '$rate% réussite';
-  }
-
-  @override
-  String rtbFriseRateCurrent(String rate) {
-    return '$rate% réussite · en cours';
-  }
-
-  @override
-  String get rtbWholePeriods => 'Toutes ses périodes';
-
-  @override
-  String get rtbPickerTrimester => 'Trimestre';
-
-  @override
-  String get rtbPickerSemester => 'Semestre';
-
-  @override
-  String get rtbPickerStep => 'Étape';
-
-  @override
-  String get rtbPickerPeriod => 'Période';
-
-  @override
   String get rtbPickerCycle => 'Cycle';
 
   @override
@@ -30812,32 +30561,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String rtbHeaderTitle(String scope, String cible) {
-    return '$scope · $cible';
-  }
-
-  @override
-  String rtbHeaderRankedProvisional(int ranked, int total) {
-    return '$ranked élèves classés sur $total · résultats provisoires';
-  }
-
-  @override
-  String rtbHeaderRankedFinal(int ranked, int total) {
-    return '$ranked élèves classés sur $total · résultats définitifs';
-  }
-
-  @override
-  String get rtbCrumbSchool => 'École';
-
-  @override
-  String get rtbCrumbLabel => 'Périmètre';
-
-  @override
   String get rtbProvisionalTitle => 'Provisoire.';
 
   @override
-  String get rtbProvisionalSomeOpen =>
-      'Des périodes ne sont pas encore clôturées';
+  String rtbProvisionalSomeOpen(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Des étapes ne sont pas encore clôturées',
+      'other': 'Des périodes ne sont pas encore clôturées',
+    });
+    return '$_temp0';
+  }
 
   @override
   String rtbProvisionalCurrent(String label) {
@@ -30855,121 +30588,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get rtbFigureAverage => 'Moyenne';
-
-  @override
-  String get rtbFigurePassRate => 'Taux de réussite';
-
-  @override
-  String rtbFigurePassRateNote(int seuil) {
-    return 'Élèves classés à $seuil % ou plus';
-  }
-
-  @override
-  String get rtbFigureRanked => 'Élèves classés';
-
-  @override
-  String rtbFigureOutOf(int total) {
-    return '/ $total';
-  }
-
-  @override
-  String rtbFigureUnranked(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count non classés, sans note',
-      one: '1 non classé, sans note',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get rtbFigureAllRanked => 'Tous classés';
-
-  @override
   String get rtbFigureEntry => 'Notes saisies';
-
-  @override
-  String rtbFigureEntryIn(String code) {
-    return 'Notes saisies en $code';
-  }
-
-  @override
-  String get rtbFigureYearClosed => 'Année clôturée';
-
-  @override
-  String rtbFigureLateClasses(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count classes en retard',
-      one: '1 classe en retard',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get rtbFigureAllClasses => 'Toutes les classes';
-
-  @override
-  String rtbTooltipLine(String label, String value) {
-    return '$label : $value %';
-  }
-
-  @override
-  String get rtbEvolutionDashed => 'Pointillés : période en cours, provisoire';
-
-  @override
-  String get rtbMetricAverage => 'Moyenne';
-
-  @override
-  String get rtbMetricPassRate => 'Réussite';
-
-  @override
-  String get rtbSortNatural => 'Dans l\'ordre';
-
-  @override
-  String get rtbSortBest => 'Du meilleur';
-
-  @override
-  String rtbDetailPassRate(String rate) {
-    return '$rate % de réussite';
-  }
-
-  @override
-  String rtbDetailRankedRate(int ranked, String rate) {
-    return '$ranked élèves classés · $rate % de réussite';
-  }
-
-  @override
-  String get rtbDetailBest => 'Le meilleur';
-
-  @override
-  String rtbHistogramBar(String tranche, int count) {
-    return 'Tranche $tranche : $count élèves';
-  }
-
-  @override
-  String rtbNearPassCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count élèves',
-      one: '1 élève',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String rtbNearPassText(String min, String max) {
-    return ' entre $min et $max % : les plus proches de la réussite, à accompagner en priorité.';
-  }
-
-  @override
-  String rtbPlace(int place) {
-    return '${place}e';
-  }
 
   @override
   String rtbPodiumPlace(String place) {
@@ -30981,118 +30600,19 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String rtbPlaceTied(int place) {
-    return '${place}e ex.';
-  }
-
-  @override
-  String get rtbUnranked => 'Non classé';
-
-  @override
-  String get rtbBestEmpty => 'Aucun élève classé pour l\'instant.';
-
-  @override
-  String rtbWatchBelow(int seuil) {
-    return 'Élèves sous $seuil %';
-  }
-
-  @override
-  String rtbWatchBelowText(String percent, String cible) {
-    return '$percent % des élèves classés · $cible.';
-  }
-
-  @override
-  String get rtbSeeStudents => 'Voir les élèves';
-
-  @override
-  String get rtbWatchDropping => 'En baisse de 10 points ou plus';
-
-  @override
-  String rtbWatchDroppingNone(String since) {
-    return 'Personne depuis $since.';
-  }
-
-  @override
-  String rtbWatchDroppingText(String since) {
-    return 'Par rapport à $since.';
-  }
-
-  @override
-  String get rtbWatchWeakCourses => 'Cours les plus faibles';
-
-  @override
-  String rtbWatchCourse(String label, String value) {
-    return '$label $value %';
-  }
-
-  @override
-  String get rtbWatchLate => 'Classes en retard de saisie';
-
-  @override
-  String rtbWatchLateIn(String code) {
-    return 'Classes en retard de saisie ($code)';
-  }
-
-  @override
-  String get rtbSeeClosure => 'Voir la clôture';
-
-  @override
-  String rtbCloseDialogTitle(String libelle) {
-    return 'Clôturer : $libelle';
-  }
-
-  @override
   String get rtbCloseDialogAfter => 'Après la clôture :';
 
   @override
-  String get rtbCloseDialogNoEntry =>
-      'plus de saisie ni de correction des notes, dans toutes les classes ;';
-
-  @override
-  String get rtbCloseDialogRanksFrozen =>
-      'les moyennes et les rangs sont figés ;';
-
-  @override
-  String get rtbCloseDialogBulletins =>
-      'les bulletins et le palmarès deviennent disponibles ;';
-
-  @override
-  String get rtbCloseDialogReopen =>
-      'seule la direction peut rouvrir la période, avec un motif.';
-
-  @override
-  String rtbCloseDialogAck(int count, String code) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          'Je clôture quand même : $count élèves sans note seront non classés en $code.',
-      one:
-          'Je clôture quand même : 1 élève sans note sera non classé en $code.',
-    );
+  String rtbCloseDialogReady(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Toutes les classes ont leurs notes : l’étape est prête.',
+      'other': 'Toutes les classes ont leurs notes : la période est prête.',
+    });
     return '$_temp0';
   }
-
-  @override
-  String rtbCloseDialogMissingCourses(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count cours sans note',
-      one: '1 cours sans note',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get rtbCloseDialogReady =>
-      'Toutes les classes ont leurs notes : la période est prête.';
 
   @override
   String get rtbCancel => 'Annuler';
-
-  @override
-  String get rtbTrackToClose => 'à clôturer';
 
   @override
   String rtbPrepReady(int ready, int total) {
@@ -31100,50 +30620,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String rtbPrepCourses(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count cours sans note',
-      one: '1 cours sans note',
-      zero: 'aucun cours sans note',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String rtbPrepStudents(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count élèves sans note',
-      one: '1 élève sans note',
-      zero: 'aucun élève sans note',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get rtbPrepAllClasses => 'Toutes les classes';
 
   @override
   String get rtbPrepAllReady => 'Toutes les classes sont prêtes';
-
-  @override
-  String get rtbPrepLateClasses => 'Classes en retard';
-
-  @override
-  String rtbPrepLateToggle(int count) {
-    return 'En retard ($count)';
-  }
-
-  @override
-  String rtbPrepAllToggle(int count) {
-    return 'Toutes ($count)';
-  }
-
-  @override
-  String get rtbPrepClassReady => 'Prête';
 
   @override
   String get rtbErrorNetworkTitle => 'Pas de connexion';
@@ -31189,15 +30669,16 @@ class AppLocalizationsFr extends AppLocalizations {
       'La clôture n\'est pas possible pour l\'instant.';
 
   @override
-  String rtbClosureCanCloseAnyway(String code) {
-    return 'Vous pouvez clôturer maintenant : les élèves sans note seront non classés pour $code.';
-  }
-
-  @override
   String get rtbClosureAllReady => 'Toutes les classes sont prêtes.';
 
   @override
-  String get rtbReopenImpossible => 'Cette période ne peut pas être rouverte.';
+  String rtbReopenImpossible(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Cette étape ne peut pas être rouverte.',
+      'other': 'Cette période ne peut pas être rouverte.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String rtbReopenCode(String code) {
@@ -31255,18 +30736,41 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get rtbClosingPreviousOpen =>
-      'La période précédente n\'est pas clôturée : clôturez-la d\'abord.';
+  String rtbClosingPreviousOpen(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'L’étape précédente n\'est pas clôturée : clôturez-la d\'abord.',
+      'other':
+          'La période précédente n\'est pas clôturée : clôturez-la d\'abord.',
+    });
+    return '$_temp0';
+  }
 
   @override
-  String get rtbClosingNotStarted => 'Cette période n\'a pas encore commencé.';
+  String rtbClosingNotStarted(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Cette étape n\'a pas encore commencé.',
+      'other': 'Cette période n\'a pas encore commencé.',
+    });
+    return '$_temp0';
+  }
 
   @override
-  String get rtbClosingAlreadyClosed => 'Cette période est déjà clôturée.';
+  String rtbClosingAlreadyClosed(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Cette étape est déjà clôturée.',
+      'other': 'Cette période est déjà clôturée.',
+    });
+    return '$_temp0';
+  }
 
   @override
-  String get rtbClosingForbidden =>
-      'Vous n\'avez pas le droit de clôturer une période.';
+  String rtbClosingForbidden(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Vous n\'avez pas le droit de clôturer une étape.',
+      'other': 'Vous n\'avez pas le droit de clôturer une période.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get rtbClosingUncertain =>
@@ -31305,10 +30809,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get rtbReopenHint =>
-      'Les bulletins de cette période sont suspendus et la saisie reprend : les notes peuvent être corrigées. Au prochain scellement, un bulletin qui change devient un rectificatif (N° suivi de « -R1 ») ; un bulletin inchangé garde son numéro.';
-
-  @override
   String rtbReopenDelivered(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -31325,12 +30825,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rtbReopenMotif => 'Motif';
 
   @override
-  String get rtbReopenHelper => 'Le motif reste dans l\'historique de clôture.';
-
-  @override
-  String get rtbReopenMotifRequired => 'Indiquez le motif de la réouverture.';
-
-  @override
   String rtbReopenMotifShort(int min) {
     return 'Le motif doit compter au moins $min caractères.';
   }
@@ -31341,23 +30835,46 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get rtbReopenNotLast =>
-      'Seule la dernière période clôturée peut être rouverte.';
+  String rtbReopenNotLast(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Seule la dernière étape clôturée peut être rouverte.',
+      'other': 'Seule la dernière période clôturée peut être rouverte.',
+    });
+    return '$_temp0';
+  }
 
   @override
-  String get rtbReopenPublished =>
-      'Un bulletin de cette période a été publié aux parents : elle ne peut plus être rouverte.';
+  String rtbReopenPublished(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape':
+          'Un bulletin de cette étape a été publié aux parents : elle ne peut plus être rouverte.',
+      'other':
+          'Un bulletin de cette période a été publié aux parents : elle ne peut plus être rouverte.',
+    });
+    return '$_temp0';
+  }
 
   @override
-  String get rtbReopenForbidden =>
-      'Vous n\'avez pas le droit de rouvrir une période.';
+  String rtbReopenForbidden(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Vous n\'avez pas le droit de rouvrir une étape.',
+      'other': 'Vous n\'avez pas le droit de rouvrir une période.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get rtbReopenNetwork =>
       'Pas de réponse du serveur. Réessayez : rien ne sera fait deux fois.';
 
   @override
-  String get rtbClosureAllClosedTitle => 'Toutes les périodes sont clôturées';
+  String rtbClosureAllClosedTitle(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Toutes les étapes sont clôturées',
+      'other': 'Toutes les périodes sont clôturées',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get rtbClosureAllClosedText =>
@@ -31369,38 +30886,23 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get rtbClosureTitleMany => 'Clôture des périodes';
-
-  @override
-  String get rtbClosureSubtitle =>
-      'Réservé à la direction, pour toute l\'école. Une fois clôturée, la période ne bouge plus : notes verrouillées, rangs figés, bulletins et palmarès disponibles.';
+  String rtbClosureTitleMany(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Clôture des étapes',
+      'other': 'Clôture des périodes',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get rtbStudentsEmptyTitle => 'Aucun élève';
 
   @override
-  String get rtbStudentsEmptyMessage =>
-      'Personne dans cette liste pour la période choisie.';
-
-  @override
-  String rtbStudentsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count élèves',
-      one: '1 élève',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String rtbStudentsCountVersus(int count, String versus) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count élèves, par rapport à $versus',
-      one: '1 élève, par rapport à $versus',
-    );
+  String rtbStudentsEmptyMessage(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Personne dans cette liste pour l’étape choisie.',
+      'other': 'Personne dans cette liste pour la période choisie.',
+    });
     return '$_temp0';
   }
 
@@ -31411,174 +30913,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rtbStudentsLoading => 'Chargement…';
 
   @override
-  String get rtbLeadersPrintBusy =>
-      'Le serveur compose déjà un document. Réessayez dans un instant.';
-
-  @override
-  String get rtbLeadersPrintForbidden =>
-      'Vous n\'avez pas le droit d\'imprimer ce palmarès.';
-
-  @override
-  String get rtbLeadersPrintFailed =>
-      'Le palmarès n\'a pas pu être imprimé. Réessayez.';
-
-  @override
-  String get rtbLeadersTitle => 'Palmarès de l\'école';
-
-  @override
-  String get rtbPalmaresNotClosedTitle => 'Période pas encore clôturée';
-
-  @override
-  String get rtbPalmaresNotClosedMessage =>
-      'Le palmarès s\'établit sur une période clôturée. Choisissez une période close.';
-
-  @override
-  String get rtbLeadersEmptyTitle => 'Aucun élève classé';
-
-  @override
-  String get rtbLeadersEmptyMessage =>
-      'Personne n\'est classé sur cette période.';
-
-  @override
-  String get rtbLeadersSchoolTitle => 'Les 10 meilleurs de l\'école';
-
-  @override
-  String get rtbLeadersSchoolSubtitle =>
-      'Toutes classes confondues. Même moyenne, même rang.';
-
-  @override
-  String get rtbLeadersPrint => 'Imprimer le palmarès de l\'école';
-
-  @override
-  String rtbLeadersCycleTitle(String cycle) {
-    return 'Cycle : $cycle';
-  }
-
-  @override
-  String get rtbLeadersCycleSubtitle => 'Les 5 premiers.';
-
-  @override
-  String get rtbLeadersLevelSubtitle => 'Les 3 premiers.';
-
-  @override
-  String get rtbBackToDashboard => 'Retour au tableau de bord';
-
-  @override
-  String get rtbPalmaresNoClosedTitle => 'Aucune période clôturée';
-
-  @override
-  String get rtbPalmaresNoClosedMessage =>
-      'Le palmarès s\'établit sur une période clôturée. Clôturez la première période depuis le tableau de bord pour le voir ici.';
-
-  @override
-  String get rtbPalmaresTitle => 'Palmarès';
-
-  @override
-  String get rtbPalmaresByClass => 'Par classe';
-
-  @override
-  String get rtbPalmaresSchoolBest => 'Meilleurs élèves de l\'école';
-
-  @override
-  String get rtbPalmaresClosedPeriod => 'Période clôturée';
-
-  @override
-  String get rtbPalmaresPickClass => 'Choisir une classe';
-
-  @override
-  String get rtbPalmaresPickClassTitle => 'Choisissez une classe';
-
-  @override
-  String get rtbPalmaresPickClassMessage =>
-      'Le palmarès de la classe choisie s\'affiche ici, sur la période clôturée.';
-
-  @override
-  String get rtbDetailByLevel => 'Par niveau';
-
-  @override
-  String get rtbDetailByClass => 'Par classe';
-
-  @override
-  String get rtbDetailByCourse => 'Par cours';
-
-  @override
-  String get rtbEvolutionTitle => 'Évolution des moyennes';
-
-  @override
-  String get rtbEvolutionSubtitle =>
-      'Moyenne par période, comparée aux périmètres au-dessus. Survolez ou touchez une période pour lire les valeurs.';
-
-  @override
-  String get rtbEvolutionSingle =>
-      'Une seule période saisie pour l\'instant : la courbe apparaîtra avec la deuxième période.';
-
-  @override
-  String rtbDetailCourseSubtitle(String cible) {
-    return 'Chaque cours · $cible.';
-  }
-
-  @override
-  String get rtbDetailDrillSubtitle =>
-      'Touchez une ligne pour descendre d\'un cran.';
-
-  @override
-  String get rtbDetailEmpty => 'Rien à détailler pour ce périmètre.';
-
-  @override
-  String get rtbDistributionTitle => 'Répartition des élèves';
-
-  @override
-  String rtbDistributionSubtitle(int count) {
-    return '$count élèves classés, par tranche de moyenne. Touchez une barre pour voir les élèves.';
-  }
-
-  @override
-  String rtbStudentsBucketTitle(String tranche, String scope) {
-    return 'Moyenne $tranche % · $scope';
-  }
-
-  @override
-  String rtbBestTitle(String scope) {
-    return 'Meilleurs élèves · $scope';
-  }
-
-  @override
-  String rtbBestSubtitleProvisional(String cible) {
-    return '$cible · rangs provisoires. Même moyenne, même rang ; les non classés n\'apparaissent pas.';
-  }
-
-  @override
-  String rtbBestSubtitleFinal(String cible) {
-    return '$cible · rangs définitifs. Même moyenne, même rang ; les non classés n\'apparaissent pas.';
-  }
-
-  @override
-  String get rtbBestFullRanking => 'Palmarès complet';
-
-  @override
-  String get rtbWatchTitle => 'À surveiller';
-
-  @override
-  String rtbWatchSubtitle(String scope) {
-    return 'Ce qui demande une action, pour $scope.';
-  }
-
-  @override
-  String rtbStudentsDroppingTitle(String since, String scope) {
-    return 'En baisse depuis $since · $scope';
-  }
-
-  @override
-  String rtbStudentsBelowTitle(int seuil, String scope) {
-    return 'Élèves sous $seuil % · $scope';
-  }
-
-  @override
-  String get rtbPageSubtitleNoYear => 'Année scolaire en cours de chargement';
-
-  @override
-  String rtbPageSubtitle(String year, String today, int seuil) {
-    return 'Année scolaire $year · au $today · seuil de réussite $seuil %';
+  String rtbPalmaresNotClosedTitle(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Étape pas encore clôturée',
+      'other': 'Période pas encore clôturée',
+    });
+    return '$_temp0';
   }
 
   @override
@@ -31592,28 +30932,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rtbEmptyAction => 'Ouvrir la saisie des notes';
 
   @override
+  String rtbUpdatingCopy(String date) {
+    return 'Chiffres du $date, mise à jour en cours…';
+  }
+
+  @override
   String rtbOfflineCopy(String date) {
     return 'Hors ligne : chiffres du $date. Ils seront remis à jour au retour du réseau.';
   }
-
-  @override
-  String coteBandSubtitle(String year, String decoupage) {
-    return 'Année scolaire $year · découpage en $decoupage · enregistrement automatique';
-  }
-
-  @override
-  String coteBandSubtitleNoClass(String year) {
-    return 'Année scolaire $year · enregistrement automatique';
-  }
-
-  @override
-  String get coteBandDecoupageTrimestres => 'trimestres';
-
-  @override
-  String get coteBandDecoupageSemestres => 'semestres';
-
-  @override
-  String get coteBandDecoupageEtapes => 'étapes';
 
   @override
   String coteBandTitle(String classe, String etape) {
@@ -31635,7 +30961,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get coteBandStepShare => 'des notes de l’étape';
+  String get coteBandStepShare => 'de l\'étape saisie';
 
   @override
   String coteBandPercent(String value) {
@@ -31649,22 +30975,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get coteModeCourseTitle => 'Par cours';
 
   @override
-  String get coteModeCourseHint => 'Un cours, toute la classe';
-
-  @override
   String get coteModeStudentTitle => 'Par élève';
-
-  @override
-  String get coteModeStudentHint => 'Le bulletin d’un élève';
-
-  @override
-  String get cotePickerTrimester => 'Trimestre';
-
-  @override
-  String get cotePickerSemester => 'Semestre';
-
-  @override
-  String get cotePickerStep => 'Étape';
 
   @override
   String coteStepPeriodLong(int numero) {
@@ -31699,13 +31010,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get coteStepStatusClosed => 'Clôturée';
 
   @override
-  String get coteStepStatusClosedGroup => 'Clôturé';
-
-  @override
   String get coteStepStatusOpen => 'Ouverte';
-
-  @override
-  String get coteStepStatusCurrent => 'En cours';
 
   @override
   String get coteStepStatusUpcoming => 'À venir';
@@ -31726,27 +31031,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get coteCourseListTitle => 'Cours';
 
   @override
-  String coteCourseListSubtitle(String etape) {
-    return '$etape · par domaine';
-  }
-
-  @override
-  String get coteCourseListDoneLabel => 'cours complets';
-
-  @override
   String coteCourseListDone(int done, int total) {
     return '$done / $total';
   }
-
-  @override
-  String get coteCourseFilterAll => 'Tous';
-
-  @override
-  String get coteCourseFilterIncomplete => 'Incomplets';
-
-  @override
-  String get coteCourseFilterEmpty =>
-      'Tous les cours de l\'étape sont complets.';
 
   @override
   String coteCourseOutOf(int max) {
@@ -31768,33 +31055,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get coteCourseDomainOther => 'Autres cours';
 
   @override
-  String coteCourseCompleteSemantics(String branche) {
-    return '$branche, complet';
-  }
-
-  @override
-  String coteCourseSheetHead(String branche, String etape) {
-    return '$branche · $etape';
-  }
-
-  @override
-  String coteCourseSheetSub(int max, int done, int total) {
-    return 'Sur $max · $done / $total saisies';
-  }
-
-  @override
-  String get coteCourseHelpLead => 'Tapez la note puis ';
-
-  @override
   String get coteCourseHelpKey => 'Entrée';
 
   @override
-  String get coteCourseHelpTail =>
-      ' pour passer à l\'élève suivant. Virgule acceptée (12,5).';
-
-  @override
   String coteCourseNextEmptyShort(String name) {
-    return 'Prochaine case vide · $name';
+    return 'Case vide suivante · $name';
   }
 
   @override
@@ -31803,26 +31068,12 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get coteCourseColBar => 'Note / maximum';
-
-  @override
   String get coteCourseStateEntered => 'Saisie';
-
-  @override
-  String get coteCourseStateInvalid => 'Hors barème';
-
-  @override
-  String coteCourseRangeHint(int max) {
-    return 'note de 0 à $max';
-  }
 
   @override
   String coteCourseCompleteGo(String next) {
     return 'Passer à $next';
   }
-
-  @override
-  String get coteRibbonEntered => 'Saisies';
 
   @override
   String get coteRibbonAverage => 'Moyenne';
@@ -31835,56 +31086,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get coteRibbonBelow => 'Sous la moitié';
-
-  @override
-  String coteRibbonOf(int total) {
-    return '/ $total';
-  }
-
-  @override
-  String coteRibbonSemantics(
-    int done,
-    int total,
-    String average,
-    String high,
-    String low,
-    int below,
-  ) {
-    return '$done sur $total saisies, moyenne $average, plus haute $high, plus basse $low, $below sous la moitié';
-  }
-
-  @override
-  String get coteLiveTitle => 'En direct';
-
-  @override
-  String coteLiveSubtitle(String branche, String etape) {
-    return '$branche · $etape';
-  }
-
-  @override
-  String get coteCourseKpiLow => 'Plus basse';
-
-  @override
-  String coteLiveBelow(int count, String half, int max) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count élèves sous $half / $max',
-      one: '1 élève sous $half / $max',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get coteLiveNoneBelow => 'Aucun élève sous la moitié';
-
-  @override
-  String coteCourseOptionDetail(int done, int total, int max) {
-    return '$done / $total · sur $max';
-  }
-
-  @override
-  String get coteCourseLocked => 'Clôturée';
 
   @override
   String coteCourseCompleteLead(String branche) {
@@ -31902,24 +31103,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get rclEyebrow => 'Résultats';
-
-  @override
   String get rclTitle => 'Résultats par classe';
-
-  @override
-  String rclSubtitle(String annee, String date, int seuil) {
-    return 'Année scolaire $annee · au $date · consultation · seuil de réussite $seuil %';
-  }
 
   @override
   String get rclPickCycle => 'Cycle';
 
   @override
   String get rclPickLevel => 'Niveau';
-
-  @override
-  String get rclPickClass => 'Classe';
 
   @override
   String get rclChooseClassTitle => 'Choisissez une classe';
@@ -31931,43 +31121,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String rclHeaderTitle(String classe, String cible) {
     return 'Classe $classe · $cible';
-  }
-
-  @override
-  String rclHeaderSubtitle(String niveau, int effectif, int classes) {
-    String _temp0 = intl.Intl.pluralLogic(
-      effectif,
-      locale: localeName,
-      other: '$effectif élèves',
-      one: '1 élève',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      classes,
-      locale: localeName,
-      other: '$classes classés',
-      one: '1 classé',
-      zero: 'aucun classé',
-    );
-    return '$niveau · $_temp0 · $_temp1';
-  }
-
-  @override
-  String get rclBadgeProvisional => 'Résultats provisoires';
-
-  @override
-  String get rclBadgeFinal => 'Résultats définitifs';
-
-  @override
-  String get rclProvisionalTitle => 'Provisoire.';
-
-  @override
-  String rclMotifNotClosed(String libelle) {
-    return '$libelle est en cours de saisie.';
-  }
-
-  @override
-  String rclMotifExamIncomplete(String libelle, int saisis, int total) {
-    return '$libelle : $saisis cours saisis sur $total. Les cours sans note d\'examen sont comptés sur leurs périodes seulement, jamais à 0.';
   }
 
   @override
@@ -31993,137 +31146,25 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get rclOpenEntry => 'Ouvrir la saisie';
-
-  @override
   String get rclFigureAverage => 'Moyenne de la classe';
 
   @override
   String get rclFigurePassRate => 'Taux de réussite';
 
   @override
-  String rclFigurePassSplit(int reussites, int echecs) {
-    return '$reussites réussites · $echecs échecs';
-  }
-
-  @override
   String get rclFigureRanked => 'Élèves classés';
-
-  @override
-  String rclFigureOutOf(int effectif) {
-    return '/ $effectif';
-  }
-
-  @override
-  String rclFigureUnranked(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count non classés (aucune note)',
-      one: '1 non classé (aucune note)',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get rclFigureAllRanked => 'Tous classés';
 
   @override
   String get rclFigureLevelPlace => 'Place dans le niveau';
 
   @override
-  String rclFigureLevelOutOf(int classes) {
-    String _temp0 = intl.Intl.pluralLogic(
-      classes,
-      locale: localeName,
-      other: '/ $classes classes',
-      one: '/ 1 classe',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String rclFigureLevelAverage(String value) {
-    return 'Niveau : $value %';
-  }
-
-  @override
-  String get rclFigureLevelAlone => 'Seule classe classée du niveau';
-
-  @override
   String get rclExAequo => 'ex æquo';
-
-  @override
-  String get rclDistributionTitle => 'Répartition des moyennes';
-
-  @override
-  String get rclDistributionHint =>
-      'Cliquez une barre pour filtrer le classement';
-
-  @override
-  String get rclLandmarksTitle => 'Repères';
-
-  @override
-  String get rclLandmarkBest => 'Meilleure moyenne';
-
-  @override
-  String get rclLandmarkLowest => 'Moyenne la plus basse';
-
-  @override
-  String rclLandmarkRise(String etape) {
-    return 'Plus forte progression vs $etape';
-  }
-
-  @override
-  String rclLandmarkDrop(String etape) {
-    return 'Plus forte baisse vs $etape';
-  }
-
-  @override
-  String get rclLandmarkBestCourse => 'Cours le mieux réussi';
-
-  @override
-  String get rclLandmarkWeakCourse => 'Cours le plus faible';
-
-  @override
-  String rclUnderHalf(int count) {
-    return '$count sous la moitié';
-  }
 
   @override
   String get rclTabRanking => 'Classement';
 
   @override
   String get rclTabCourses => 'Par cours';
-
-  @override
-  String rclFilterAll(int count) {
-    return 'Tous $count';
-  }
-
-  @override
-  String rclFilterPass(int count) {
-    return 'Réussite $count';
-  }
-
-  @override
-  String rclFilterFail(int count) {
-    return 'Échec $count';
-  }
-
-  @override
-  String rclFilterUnranked(int count) {
-    return 'Non classés $count';
-  }
-
-  @override
-  String get rclGenderAll => 'Tous';
-
-  @override
-  String get rclGenderGirls => 'Filles';
-
-  @override
-  String get rclGenderBoys => 'Garçons';
 
   @override
   String get rclGirl => 'Fille';
@@ -32135,82 +31176,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rclSearchInClass => 'Chercher dans la classe';
 
   @override
-  String rclStudentsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count élèves',
-      one: '1 élève',
-      zero: 'Aucun élève',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String rclBucketChip(String tranche) {
-    return 'Moyenne $tranche %';
-  }
-
-  @override
-  String get rclClearFilters => 'Retirer les filtres';
-
-  @override
-  String get rclNoMatchTitle => 'Aucun élève ne correspond';
-
-  @override
-  String get rclNoMatchMessage =>
-      'Aucun élève de la classe ne répond à ces filtres.';
-
-  @override
-  String get rclColPlace => '#';
-
-  @override
   String get rclColStudent => 'Élève';
 
   @override
   String get rclColAverage => 'Moyenne';
 
   @override
-  String get rclColCourse => 'Cours';
-
-  @override
-  String get rclColPath => 'Parcours';
-
-  @override
   String get rclUnranked => 'Non classé';
-
-  @override
-  String get rclUnrankedShort => 'NC';
-
-  @override
-  String rclPlaceOutOf(int place, int count) {
-    return '${place}e sur $count';
-  }
-
-  @override
-  String rclPlacesGained(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '+$count places',
-      one: '+1 place',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String rclPlacesLost(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '−$count places',
-      one: '−1 place',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get rclClassAverageRow => 'Moyenne de la classe';
 
   @override
   String get rclMentionPassable => 'Passable';
@@ -32235,14 +31207,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vérifiez la classe choisie ou la composition des classes.';
 
   @override
-  String get rclNoNotesTitle => 'Aucune note pour cette étape';
-
-  @override
-  String rclNoNotesMessage(String selection, String classe) {
-    return 'Aucune note n\'a encore été saisie pour $selection dans la classe $classe.';
-  }
-
-  @override
   String get rclNoCourseTitle => 'Aucun cours au barème';
 
   @override
@@ -32255,9 +31219,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get rclFinderLabel => 'Retrouver un élève de l\'école';
-
-  @override
-  String get rclFinderHint => 'Nom, post-nom ou prénom';
 
   @override
   String get rclFinderTooShort => 'Tapez au moins 2 lettres';
@@ -32280,9 +31241,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rclPrintRanking => 'Imprimer';
 
   @override
-  String get rclExportExcel => 'Excel';
-
-  @override
   String rclRankingDocTitle(String classe, String cible) {
     return 'Classement · $classe · $cible';
   }
@@ -32294,12 +31252,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String rclRankingReferenceNumber(String number) {
     return 'Classement n° $number';
   }
-
-  @override
-  String get rclOnlineOnly => 'Disponible en ligne seulement';
-
-  @override
-  String get rclOpenClassDetail => 'Détail de la classe';
 
   @override
   String rclSheetBack(String classe) {
@@ -32318,67 +31270,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rclSheetNext => 'Élève suivant';
 
   @override
-  String rclSheetSubtitle(String classe, String niveau) {
-    return '$classe · $niveau';
-  }
-
-  @override
   String get rclSheetBulletin => 'Bulletin';
 
   @override
   String get rclSheetEvolution => 'Feuille d\'évolution';
 
   @override
-  String get rclSheetCorrect => 'Corriger dans la Saisie';
-
-  @override
-  String rclSheetAverage(String cible) {
-    return 'Moyenne · $cible';
-  }
-
-  @override
-  String get rclSheetPlace => 'Rang';
-
-  @override
   String get rclSheetGap => 'Écart à la classe';
-
-  @override
-  String get rclSheetMention => 'Mention';
-
-  @override
-  String get rclSheetNoMention => 'Aucune';
-
-  @override
-  String get rclSheetProgress => 'Progression par période';
-
-  @override
-  String get rclSheetClassLine => 'Moyenne de la classe';
-
-  @override
-  String get rclSheetStrengths => 'Points forts';
-
-  @override
-  String get rclSheetToImprove => 'À renforcer';
-
-  @override
-  String get rclSheetNothing => 'Rien à signaler';
-
-  @override
-  String get rclSheetDetail => 'Détail par cours';
-
-  @override
-  String get rclSheetClass => 'Classe';
-
-  @override
-  String get rclSheetStudent => 'Élève';
-
-  @override
-  String get rclSheetUnrankedTitle => 'Élève non classé';
-
-  @override
-  String rclSheetUnrankedMessage(String cible) {
-    return 'Aucune note n\'a été saisie pour cet élève ($cible). Il n\'entre pas dans le classement ni dans les moyennes de la classe.';
-  }
 
   @override
   String get rclSheetNotInClass => 'Cet élève n\'est plus dans cette classe.';
@@ -32411,52 +31309,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rclDocumentOffline => 'Les documents se préparent en ligne.';
 
   @override
-  String rclPlaceShort(int place) {
-    return '${place}e';
-  }
-
-  @override
   String rclPercent(String value) {
     return '$value %';
   }
 
   @override
-  String rclOutOf(int count) {
-    return 'sur $count';
-  }
-
-  @override
-  String get rclProvisionalClose => 'Moyennes et rangs peuvent encore bouger.';
-
-  @override
-  String rclThreshold(int seuil) {
-    return 'seuil $seuil %';
-  }
-
-  @override
-  String get rclVsLevelWord => 'niveau';
-
-  @override
-  String get rclAverageProvisional => 'provisoire';
-
-  @override
-  String get rclAverageFinal => 'définitive';
-
-  @override
-  String get rclStudentsTitle => 'Élèves de la classe';
-
-  @override
-  String rclStudentsSubtitle(String vue, String cible) {
-    return '$vue · $cible';
-  }
-
-  @override
   String get rclColExam => 'Examen';
-
-  @override
-  String rclColExamCount(int saisis, int total) {
-    return '$saisis/$total cours';
-  }
 
   @override
   String get rclColExamShort => 'Ex.';
@@ -32465,92 +31323,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rclColEvolution => 'Évolution';
 
   @override
-  String get rclSameRank => '= rang';
-
-  @override
-  String rclPlaces(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count places',
-      one: '1 place',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get rclListFooter =>
-      'Cliquez un élève pour ouvrir sa fiche. Non classés : aucune note saisie, placés en fin de liste.';
-
-  @override
-  String get rclHeatAverageHint => 'et élèves sous la moitié';
-
-  @override
-  String rclUnder50(int count) {
-    return '$count sous 50';
-  }
-
-  @override
-  String get rclNoneUnder => 'aucun';
-
-  @override
-  String get rclHeatLegend => 'Couleurs :';
-
-  @override
   String get rclOpenEntryFull => 'Ouvrir la saisie des notes';
 
   @override
-  String get rclSheetEyebrow => 'Fiche de l\'élève';
-
-  @override
-  String get rclSheetBulletinHint => 'Le bulletin officiel de l\'élève';
-
-  @override
-  String get rclSheetEvolutionHint => 'Période par période, cours par cours';
-
-  @override
-  String get rclSheetCorrectHint => 'L\'étape est encore ouverte';
-
-  @override
-  String rclSheetClassAverage(String value) {
-    return 'moyenne de la classe $value %';
-  }
-
-  @override
-  String get rclSheetEvolutionFigure => 'Évolution';
-
-  @override
-  String rclSheetVersus(String etape) {
-    return 'par rapport à $etape';
-  }
-
-  @override
-  String get rclSheetFirstStep => 'première étape';
-
-  @override
-  String get rclSheetProgressHint =>
-      'Barres : l\'élève · trait : la moyenne de la classe';
-
-  @override
-  String rclSheetDetailHint(String cible) {
-    return '$cible · points obtenus sur le maximum';
-  }
-
-  @override
-  String get rclSheetKeysHint => '← → élève précédent / suivant';
-
-  @override
-  String rclWholeOf(String libelle) {
-    return 'Tout le $libelle';
-  }
-
-  @override
   String get rclBelowThreshold => 'Sous le seuil';
-
-  @override
-  String rclMotifClasses(String classes) {
-    return 'Classes concernées : $classes.';
-  }
 
   @override
   String rclDocumentOf(String document, String student) {
@@ -32568,67 +31344,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String rplHeaderCounts(int classes, int ranked, int unranked) {
-    String _temp0 = intl.Intl.pluralLogic(
-      classes,
-      locale: localeName,
-      other: '$classes classes',
-      one: '1 classe',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      ranked,
-      locale: localeName,
-      other: '$ranked élèves classés',
-      one: '1 élève classé',
-      zero: 'aucun élève classé',
-    );
-    String _temp2 = intl.Intl.pluralLogic(
-      unranked,
-      locale: localeName,
-      other: '$unranked non classés',
-      one: '1 non classé',
-      zero: 'aucun non classé',
-    );
-    return '$_temp0 · $_temp1, $_temp2';
-  }
-
-  @override
-  String rplPageSubtitle(String year, String date, int seuil) {
-    return 'Année scolaire $year · au $date · liste de proclamation · seuil de réussite $seuil %';
-  }
-
-  @override
   String get rplStatusFinal => 'Palmarès définitif';
 
   @override
   String get rplStatusProvisional => 'Palmarès provisoire';
-
-  @override
-  String get rplProvisionalTitle => 'Palmarès provisoire.';
-
-  @override
-  String get rplCeremony => 'Mode cérémonie';
-
-  @override
-  String get rplPrintAll => 'Imprimer le palmarès';
-
-  @override
-  String get rplExcel => 'Excel';
-
-  @override
-  String get rplTabByClass => 'Par classe';
-
-  @override
-  String get rplTabGrid => 'Grille des notes';
-
-  @override
-  String get rplTabLeaders => 'Meilleurs élèves';
-
-  @override
-  String get rplTabBranches => 'Par branche';
-
-  @override
-  String get rplGoTo => 'Aller à :';
 
   @override
   String rplClassTitle(String classe) {
@@ -32641,46 +31360,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String rplBlockAverage(String value) {
-    return 'Moyenne de la classe $value %';
-  }
-
-  @override
-  String rplBlockPassed(int passed, int ranked) {
-    String _temp0 = intl.Intl.pluralLogic(
-      passed,
-      locale: localeName,
-      other: '$passed réussites',
-      one: '1 réussite',
-      zero: 'aucune réussite',
-    );
-    return '$_temp0 sur $ranked élèves classés';
-  }
-
-  @override
-  String rplBlockUnranked(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count non classés',
-      one: '1 non classé',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get rplBlockCeremony => 'Cérémonie';
-
-  @override
   String get rplBlockPrint => 'Imprimer';
-
-  @override
-  String get rplBlockEmpty => 'Aucun élève classé pour cette étape.';
-
-  @override
-  String rplMentionFrom(int value) {
-    return 'à partir de $value %';
-  }
 
   @override
   String rplPlaceTied(String ordinal) {
@@ -32702,30 +31382,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get rplUnrankedTitle => 'Non classés';
 
   @override
-  String rplUnrankedList(String names) {
-    return ' (aucune note) : $names';
-  }
-
-  @override
-  String get rplEmptyScopeTitle => 'Aucun élève dans ce périmètre';
-
-  @override
-  String get rplEmptyScopeMessage =>
-      'Vérifiez le périmètre choisi ou la composition des classes.';
-
-  @override
-  String get rplEmptyRankedTitle => 'Aucun élève classé pour cette étape';
-
-  @override
-  String rplEmptyRankedMessage(String selection) {
-    return 'Aucune note n’a encore été saisie pour $selection.';
-  }
-
-  @override
   String get rplOpenEntry => 'Ouvrir la saisie des notes';
-
-  @override
-  String get rplLoading => 'Chargement du palmarès…';
 
   @override
   String get rplDocumentReference => 'Palmarès';
@@ -32734,9 +31391,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String rplDocumentReferenceNumber(String number) {
     return 'Palmarès n° $number';
   }
-
-  @override
-  String get rplGridClassroom => 'Classe';
 
   @override
   String rplGridSortedChip(String branche) {
@@ -32771,7 +31425,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get rplGridHint =>
-      'Touchez une branche pour classer les élèves dans cette branche';
+      'Touchez une branche pour classer les élèves dans cette branche.';
 
   @override
   String get rplGridBelowLegend => 'en rouge : sous la moitié';
@@ -32786,84 +31440,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get rplGridTotalSub => 'points';
-
-  @override
-  String rplBranchLaureateTied(String percent) {
-    return '$percent · ex æquo';
-  }
-
-  @override
-  String get rplLeadersTitle => 'Les 10 meilleurs';
-
-  @override
-  String rplLeadersTitleOf(String scope) {
-    return 'Les 10 meilleurs · $scope';
-  }
-
-  @override
-  String rplLeadersSubtitle(String cible) {
-    return '$cible, toutes classes confondues.';
-  }
-
-  @override
-  String rplLeadersCycle(String cycle) {
-    return 'Cycle $cycle';
-  }
-
-  @override
-  String get rplLeadersTopFive => 'Les 5 premiers.';
-
-  @override
-  String get rplLeadersTopThree => 'Les 3 premiers.';
-
-  @override
-  String rplLeadersDocumentTitle(String scope) {
-    return 'Meilleurs élèves · $scope';
-  }
-
-  @override
-  String get rplBranchesTitle => 'Lauréats par branche';
-
-  @override
-  String get rplBranchesSubtitle =>
-      'Moyenne et meilleure note de chaque branche. Touchez une branche pour voir son classement.';
-
-  @override
-  String get rplBranchesOrderBulletin => 'Ordre du bulletin';
-
-  @override
-  String get rplBranchesOrderBest => 'Mieux réussies';
-
-  @override
-  String get rplBranchesOrderWeakest => 'Plus faibles';
-
-  @override
-  String get rplBranchesPickLevelTitle => 'Choisissez un niveau';
-
-  @override
-  String get rplBranchesPickLevelMessage =>
-      'Le classement par branche se lit pour une classe ou un niveau.';
-
-  @override
-  String get rplBranchesShowGrid => 'Voir la grille des notes';
-
-  @override
-  String rplBranchOutOf(String max) {
-    return 'sur $max';
-  }
-
-  @override
-  String rplBranchBelow(int count) {
-    return '$count sous la moitié';
-  }
-
-  @override
-  String rplBranchShowAll(int count) {
-    return 'Voir les $count élèves';
-  }
-
-  @override
-  String get rplBranchShowTop => 'Voir les 10 premiers';
 
   @override
   String rplCeremonyHeader(String classe) {
@@ -33092,20 +31668,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le geste n\'a pas pu être enregistré sur cet appareil.';
 
   @override
-  String bulletinsPageSubtitle(String year, String day) {
-    return 'Année scolaire $year · au $day · bulletin officiel annuel, rempli étape par étape';
-  }
-
-  @override
-  String bulletinsPageSubtitleNoDay(String year) {
-    return 'Année scolaire $year · bulletin officiel annuel, rempli étape par étape';
-  }
-
-  @override
-  String get bulletinsPageSubtitleNoYear =>
-      'Bulletin officiel annuel, rempli étape par étape';
-
-  @override
   String bulletinsBandTitle(String classe, String etape) {
     return 'Bulletins · Classe $classe · $etape';
   }
@@ -33128,18 +31690,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String bulletinsBadgeSealedOn(String date) {
-    return 'Scellés le $date';
-  }
-
-  @override
-  String get bulletinsBadgeReady => 'Prêts à sceller';
-
-  @override
-  String get bulletinsBadgeProvisional => 'Provisoires';
-
-  @override
-  String get bulletinsPrintShort => 'Imprimer';
+  String get bulletinsPrintShort => 'Imprimer la classe';
 
   @override
   String bulletinsPeriodOrdinal(int n) {
@@ -33267,12 +31818,11 @@ class AppLocalizationsFr extends AppLocalizations {
       other: '$count bulletins incomplets.',
       one: '1 bulletin incomplet.',
     );
-    return '$_temp0 Les étapes suivantes attendent son scellement.';
+    return '$_temp0';
   }
 
   @override
-  String get bulletinsNextReady =>
-      'Tous ses bulletins sont complets. Les étapes suivantes attendent son scellement.';
+  String get bulletinsNextReady => 'Tous ses bulletins sont complets.';
 
   @override
   String get bulletinsNextPrepare => 'Préparer le scellement';
@@ -33288,10 +31838,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bulletinsPrepSubtitleReady => 'Toutes les notes sont saisies.';
-
-  @override
-  String get bulletinsPrepUnavailable =>
-      'Ce qui manque n\'a pas pu être lu. Le scellement reste possible ; réessayez pour voir le détail.';
 
   @override
   String bulletinsPrepCompleteOf(int count) {
@@ -33430,9 +31976,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get bulletinsRemiseSent => 'Envoyé aux parents';
-
-  @override
   String get bulletinsRemisePending => 'Non remis';
 
   @override
@@ -33475,18 +32018,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String bulletinsFilterDelivered(int count) {
-    return 'Remis ou envoyés $count';
+    return 'Remis $count';
   }
 
   @override
-  String get bulletinsFilterEmpty => 'Aucun bulletin dans ce filtre.';
-
-  @override
-  String get bulletinsEmptyClassTitle => 'Aucun élève dans cette classe';
-
-  @override
-  String get bulletinsEmptyClassBody =>
-      'Vérifiez la classe choisie ou la composition des classes.';
+  String get bulletinsFilterEmpty =>
+      'Aucun bulletin ne correspond à ce filtre.';
 
   @override
   String get bulletinsColState => 'Remise';
@@ -33553,20 +32090,24 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bulletinsSealAfter => 'Après le scellement :';
 
   @override
-  String get bulletinsSealNumbered =>
-      'chaque élève reçoit un bulletin numéroté, scellé par l\'école ;';
+  String bulletinsSealNumbered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '**$count bulletins** reçoivent',
+      one: '**1 bulletin** reçoit',
+    );
+    return '$_temp0 un **numéro**, une date et un code QR de vérification ;';
+  }
 
   @override
-  String get bulletinsSealFrozen =>
-      'les notes de cette étape ne se modifient plus ;';
-
-  @override
-  String get bulletinsSealQr =>
-      'chaque bulletin porte un code QR qui permet d\'en vérifier l\'authenticité ;';
+  String bulletinsSealFrozen(String classe, String etape) {
+    return 'les notes de la classe $classe ($etape) sont **verrouillées**, et les rangs figés ;';
+  }
 
   @override
   String get bulletinsSealReopen =>
-      'pour corriger une note, la direction rouvre l\'étape : le nouveau scellement produit un bulletin rectificatif.';
+      'pour corriger ensuite, la direction rouvre l\'étape au tableau de bord : un **bulletin rectificatif** remplacera l\'ancien.';
 
   @override
   String bulletinsSealIncomplete(int count) {
@@ -33592,14 +32133,6 @@ class AppLocalizationsFr extends AppLocalizations {
       one: 'Sceller le bulletin',
     );
     return '$_temp0';
-  }
-
-  @override
-  String get bulletinsCancel => 'Annuler';
-
-  @override
-  String bulletinsBackToClass(String classe) {
-    return 'Classe $classe';
   }
 
   @override
@@ -33746,12 +32279,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bulletinsSealedHelpTail =>
-      ' ; le nouveau scellement produit un bulletin rectificatif (N° suivi de « -R1 »).';
-
-  @override
-  String bulletinsRemiseSentOn(String date) {
-    return 'Envoyé le $date';
-  }
+      ' ; le nouveau scellement produit un **bulletin rectificatif** (N° suivi de « -R1 »).';
 
   @override
   String bulletinsFilledTo(String kind, String etape) {
@@ -37282,4 +35810,2786 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get guardianKinship => 'Lien de parenté';
+
+  @override
+  String rdEyebrow(String year) {
+    return 'Résultats · année scolaire $year';
+  }
+
+  @override
+  String rdStatus(String date, String rhythm, int seuil) {
+    return 'au $date · $rhythm · seuil de réussite $seuil %';
+  }
+
+  @override
+  String rdStatusEntry(String base, String code) {
+    return '$base · $code en cours de saisie';
+  }
+
+  @override
+  String get rdTrimesters => 'trimestres';
+
+  @override
+  String get rdSemesters => 'semestres';
+
+  @override
+  String get rdSteps => 'étapes';
+
+  @override
+  String get rdMixedRhythms => 'rythmes par cycle';
+
+  @override
+  String get rdDocuments => 'Documents';
+
+  @override
+  String rdFriseLabel(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Étapes de l’année',
+      'other': 'Périodes de l’année',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get rdYear => 'Année';
+
+  @override
+  String rdFriseValue(String label, String value, String status) {
+    return '$label, moyenne $value %, $status';
+  }
+
+  @override
+  String rdTileAverage(String time) {
+    return 'Moyenne · $time';
+  }
+
+  @override
+  String get rdTilePassRate => 'Taux de réussite';
+
+  @override
+  String rdTileReady(String code) {
+    return 'Classes prêtes · $code';
+  }
+
+  @override
+  String rdTileEntry(String code) {
+    return 'Notes saisies · $code';
+  }
+
+  @override
+  String get rdFigReadyClasses => 'Classes prêtes';
+
+  @override
+  String get rdClosingReservedTitle => 'Clôture réservée à la direction';
+
+  @override
+  String rdClosingReservedText(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Seule la direction clôture et rouvre les étapes.',
+      'other': 'Seule la direction clôture et rouvre les périodes.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get rdRemindYourCourses => 'vos cours';
+
+  @override
+  String rdRateTitle(String scope) {
+    return 'Taux de réussite · $scope';
+  }
+
+  @override
+  String rdRateSubtitle(String time, int seuil) {
+    return '$time · part des élèves classés à $seuil % ou plus.';
+  }
+
+  @override
+  String get rdRateCaption => 'de réussite';
+
+  @override
+  String rdStableSince(String code) {
+    return 'stable depuis $code';
+  }
+
+  @override
+  String rdDeltaSince(String delta, String code) {
+    return '$delta depuis $code';
+  }
+
+  @override
+  String get rdAverage => 'Moyenne';
+
+  @override
+  String get rdRanked => 'Élèves classés';
+
+  @override
+  String get rdRowPassing => 'élèves réussissent';
+
+  @override
+  String get rdRowNear => 'élèves proches (40-49 %)';
+
+  @override
+  String get rdRowStruggling => 'élèves en difficulté';
+
+  @override
+  String get rdByCycle => 'Par cycle';
+
+  @override
+  String get rdByClass => 'Par classe';
+
+  @override
+  String rdRateByPeriod(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Taux de réussite par étape',
+      'other': 'Taux de réussite par période',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String rdCurveSoon(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'La courbe apparaîtra avec la deuxième étape.',
+      'other': 'La courbe apparaîtra avec la deuxième période.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get rdClassesTitle => 'Les classes qui réussissent le mieux';
+
+  @override
+  String get rdClassesSubtitle =>
+      'Classées par taux de réussite. Touchez une classe pour voir ses élèves.';
+
+  @override
+  String get rdBest => 'Les meilleures';
+
+  @override
+  String get rdWorst => 'Les moins bonnes';
+
+  @override
+  String rdSeeClasses(int count) {
+    return 'Voir les $count classes';
+  }
+
+  @override
+  String get rdSeeLess => 'Voir moins';
+
+  @override
+  String rdClassesNote(String code, int seuil) {
+    return 'écart de taux en points depuis $code. Le trait marque le seuil de $seuil %.';
+  }
+
+  @override
+  String rdClassesNoteBare(int seuil) {
+    return 'Le trait marque le seuil de $seuil %.';
+  }
+
+  @override
+  String rdAverageShort(String value) {
+    return 'moy. $value %';
+  }
+
+  @override
+  String rdTopTitle(String scope) {
+    return 'Les meilleurs · $scope';
+  }
+
+  @override
+  String rdRanksFinal(String time) {
+    return 'Rangs définitifs · $time.';
+  }
+
+  @override
+  String rdRanksProvisional(String time) {
+    return 'Rangs provisoires · $time.';
+  }
+
+  @override
+  String get rdFullRanking => 'Palmarès complet';
+
+  @override
+  String get rdAlertsTitle => 'Alertes à prendre en compte';
+
+  @override
+  String rdAlertsSubtitle(String scope) {
+    return 'Ce qui demande une action, pour $scope.';
+  }
+
+  @override
+  String rdAlertBelow(int seuil) {
+    return 'Élèves sous $seuil %';
+  }
+
+  @override
+  String rdAlertBelowText(int part) {
+    return '$part % des élèves classés.';
+  }
+
+  @override
+  String get rdAlertDrop => 'En baisse de 10 points ou plus';
+
+  @override
+  String rdAlertNobody(String code) {
+    return 'Personne depuis $code.';
+  }
+
+  @override
+  String rdAlertDropText(String code) {
+    return 'Depuis $code.';
+  }
+
+  @override
+  String rdAlertNoCompare(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Pas encore d’étape à comparer.',
+      'other': 'Pas encore de période à comparer.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get rdAlertClasses => 'Classes sous la moyenne';
+
+  @override
+  String rdAlertClassesText(String average, String name, String value) {
+    return 'Sous $average %. La plus basse : $name ($value %).';
+  }
+
+  @override
+  String rdAlertClassesNone(String average) {
+    return 'Aucune sous $average %.';
+  }
+
+  @override
+  String get rdAlertCourses => 'Cours les plus faibles';
+
+  @override
+  String get rdSeeList => 'Voir la liste';
+
+  @override
+  String get rdSeeCourses => 'Voir tous les cours';
+
+  @override
+  String rdListPassing(int seuil, String scope) {
+    return 'Élèves à $seuil % ou plus · $scope';
+  }
+
+  @override
+  String rdListNear(String scope) {
+    return 'Élèves entre 40 et 49 % · $scope';
+  }
+
+  @override
+  String rdListStruggling(String scope) {
+    return 'Élèves sous 40 % · $scope';
+  }
+
+  @override
+  String rdListBelow(int seuil, String scope) {
+    return 'Élèves sous $seuil % · $scope';
+  }
+
+  @override
+  String rdListDrop(String code, String scope) {
+    return 'En baisse depuis $code · $scope';
+  }
+
+  @override
+  String rdListClass(String name) {
+    return 'Classe $name · classement';
+  }
+
+  @override
+  String rdListClasses(String average, String scope) {
+    return 'Classes sous $average % · $scope';
+  }
+
+  @override
+  String get rdListClassesHint =>
+      'Touchez une classe pour voir le classement de ses élèves.';
+
+  @override
+  String rdListCourses(String scope) {
+    return 'Moyenne par cours · $scope';
+  }
+
+  @override
+  String rdListCoursesHint(int seuil) {
+    return 'Du plus faible au plus fort. Moyenne des élèves classés et part qui atteint $seuil %.';
+  }
+
+  @override
+  String rdStudentsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves',
+      one: '1 élève',
+      zero: 'Aucun élève',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rdPassRate(String value) {
+    return '$value % de réussite';
+  }
+
+  @override
+  String rdPassShort(String value) {
+    return '$value % réussite';
+  }
+
+  @override
+  String get rdNoCourses => 'Aucun cours noté pour le moment.';
+
+  @override
+  String get rdNoRanked => 'Aucun élève classé pour le moment.';
+
+  @override
+  String rdCloseThe(String period) {
+    return 'Clôturer la $period';
+  }
+
+  @override
+  String rdCloseTheStage(String stage) {
+    return 'Clôturer l’$stage';
+  }
+
+  @override
+  String rdCloseSubtitle(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape':
+          'Réservé à la direction. Une fois clôturée, l’étape ne bouge plus : notes verrouillées, rangs figés, bulletins et palmarès disponibles.',
+      'other':
+          'Réservé à la direction. Une fois clôturée, la période ne bouge plus : notes verrouillées, rangs figés, bulletins et palmarès disponibles.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get rdLateToggle => 'À compléter';
+
+  @override
+  String get rdAllToggle => 'Toutes';
+
+  @override
+  String get rdToCompleteTitle => 'Classes à compléter';
+
+  @override
+  String rdCoursesToComplete(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cours à compléter',
+      zero: 'aucun cours à compléter',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rdIncompleteStudents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves incomplets',
+      one: '1 élève incomplet',
+      zero: 'aucun élève incomplet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rdCloseNowZero(String code) {
+    return 'Vous pouvez clôturer maintenant : les notes manquantes compteront 0 pour $code.';
+  }
+
+  @override
+  String rdCloseNowUnranked(int count, String code) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Vous pouvez clôturer maintenant : $count élèves sans aucune note seront non classés pour $code.',
+      one:
+          'Vous pouvez clôturer maintenant : 1 élève sans aucune note sera non classé pour $code.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rdClosing => 'Clôture…';
+
+  @override
+  String rdClosedLead(String code) {
+    return '$code est clôturée.';
+  }
+
+  @override
+  String rdClosedText(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape':
+          'Les bulletins et le palmarès de cette étape sont prêts à être générés.',
+      'other':
+          'Les bulletins et le palmarès de cette période sont prêts à être générés.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String rdMakeReports(String code) {
+    return 'Générer les bulletins de $code';
+  }
+
+  @override
+  String rdOlderTraces(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gestes plus anciens',
+      one: '1 geste plus ancien',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rdCloseEyebrow(String period) {
+    return 'Clôture · $period';
+  }
+
+  @override
+  String rdReopenEyebrow(String code) {
+    return 'Réouverture · $code';
+  }
+
+  @override
+  String rdCloseLocked(String code) {
+    return 'les notes de $code sont verrouillées : plus de saisie ni de correction ;';
+  }
+
+  @override
+  String rdCloseFrozen(String code) {
+    return 'les rangs sont figés ; les bulletins et le palmarès de $code deviennent disponibles ;';
+  }
+
+  @override
+  String rdCloseUnlock(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'seule la direction peut rouvrir l’étape, avec un motif.',
+      'other': 'seule la direction peut rouvrir la période, avec un motif.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String rdCloseIncomplete(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Saisie incomplète dans $count classes',
+      one: 'Saisie incomplète dans 1 classe',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rdCloseClass(String name, String percent, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cours à compléter',
+      zero: 'aucun cours à compléter',
+    );
+    return '$name ($percent %, $_temp0)';
+  }
+
+  @override
+  String rdCloseAck(int count, String code) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Je clôture quand même : $count élèves incomplets auront 0 aux notes manquantes de $code.',
+      one:
+          'Je clôture quand même : 1 élève incomplet aura 0 aux notes manquantes de $code.',
+      zero: 'Je clôture quand même.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rdCloseAckUnranked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves sans aucune note seront non classés.',
+      one: '1 élève sans aucune note sera non classé.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rdReopenText(String code) {
+    return 'La saisie de $code redevient possible ; les rangs, les bulletins et le palmarès de $code redeviennent provisoires jusqu’à la nouvelle clôture. La réouverture est tracée.';
+  }
+
+  @override
+  String get rdReopenHint => 'Ex. : erreur de saisie en Mathématiques, 6e B';
+
+  @override
+  String rdPalmaresTitle(String period) {
+    return 'Palmarès · $period';
+  }
+
+  @override
+  String rdPalmaresSubtitle(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape':
+          'Les 10 premiers de l’école sur la dernière étape clôturée. Rangs définitifs.',
+      'other':
+          'Les 10 premiers de l’école sur la dernière période clôturée. Rangs définitifs.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String rdNoClosedYet(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Aucune étape clôturée pour l’instant.',
+      'other': 'Aucune période clôturée pour l’instant.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String rdExamsMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count classes ne pourront pas être clôturées : examen sans aucune note',
+      one: '1 classe ne pourra pas être clôturée : examen sans aucune note',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rdExamsMissingClass(String name, String courses) {
+    return '$name : $courses';
+  }
+
+  @override
+  String get rdNoExamAction => 'Sans examen';
+
+  @override
+  String rdNoExamTitle(String course) {
+    return '$course sans examen';
+  }
+
+  @override
+  String rdNoExamText(String course, String name) {
+    return 'L’examen de $course sort du calcul pour toute la classe $name, points et maximum. Plus aucune note d’examen ne pourra y être saisie.';
+  }
+
+  @override
+  String get rdNoExamReason => 'Motif (facultatif)';
+
+  @override
+  String rdNoExamHint(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Ex. : cours sans épreuve cette étape',
+      'other': 'Ex. : cours sans épreuve ce trimestre',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get rdNoExamConfirm => 'Déclarer sans examen';
+
+  @override
+  String rdNoExamDone(String course) {
+    return '$course est déclaré sans examen.';
+  }
+
+  @override
+  String get rdNoExamHasNotes =>
+      'Des notes d’examen existent déjà pour ce cours.';
+
+  @override
+  String rdNoExamClosed(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'L’étape est déjà clôturée pour cette classe.',
+      'other': 'La période est déjà clôturée pour cette classe.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get rdNoExamNone => 'Ce cours n’a pas d’examen dans le barème.';
+
+  @override
+  String get rdNoExamRunning =>
+      'Une clôture est en cours pour cette classe. Réessayez dans un instant.';
+
+  @override
+  String get rdNoExamNetwork =>
+      'Pas de réponse du serveur. Vous pouvez recommencer sans risque.';
+
+  @override
+  String get rdNoExamForbidden =>
+      'Vous n’avez pas le droit de faire cette déclaration.';
+
+  @override
+  String get coteLegendBelowHalf => 'En rouge : sous la moitié';
+
+  @override
+  String get coteLegendHalfOrMore => 'En vert : la moitié ou plus';
+
+  @override
+  String get rdExamsWaived => 'Cours déclarés sans examen';
+
+  @override
+  String get rdExamRestore => 'Remettre l’examen';
+
+  @override
+  String rdExamRestoreTitle(String course) {
+    return 'Remettre l’examen de $course';
+  }
+
+  @override
+  String rdExamRestoreText(String course, String name) {
+    return 'L’examen de $course compte de nouveau pour toute la classe $name, points et maximum. Ses notes sont à saisir avant la clôture.';
+  }
+
+  @override
+  String get rdExamRestoreConfirm => 'Remettre l’examen';
+
+  @override
+  String rdExamRestored(String course) {
+    return 'L’examen de $course compte de nouveau.';
+  }
+
+  @override
+  String get rdNoExamFailed => 'La déclaration n’a pas été enregistrée.';
+
+  @override
+  String rdTileClosed(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Étapes clôturées',
+      'other': 'Périodes clôturées',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get rdTileYearOver => 'année terminée';
+
+  @override
+  String get rdTileYearClosed => 'année clôturée';
+
+  @override
+  String get rdWholeSchool => 'toute l’école';
+
+  @override
+  String rdFinal(String scope) {
+    return '$scope · définitif';
+  }
+
+  @override
+  String rdProvisional(String scope) {
+    return '$scope · provisoire';
+  }
+
+  @override
+  String rdPassing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves à 50 % ou plus',
+      one: '1 élève à 50 % ou plus',
+      zero: 'aucun élève à 50 % ou plus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rdToComplete(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count classes à compléter',
+      one: '1 classe à compléter',
+      zero: 'toutes prêtes à clôturer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rdMissing(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString notes manquantes',
+      one: '1 note manquante',
+      zero: 'aucune note manquante',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rdTabs => 'Parties du tableau de bord';
+
+  @override
+  String get rdTabFilling => 'Remplissage des notes';
+
+  @override
+  String get rdTabFillingShort => 'Remplissage';
+
+  @override
+  String get rdTabStats => 'Statistiques';
+
+  @override
+  String get rdTabStatsShort => 'Stats';
+
+  @override
+  String get rdTabClosing => 'Clôture & palmarès';
+
+  @override
+  String get rdTabClosingShort => 'Clôture';
+
+  @override
+  String rdTabBadge(String label, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count classes à compléter',
+      one: '1 classe à compléter',
+    );
+    return '$label, $_temp0';
+  }
+
+  @override
+  String get rdFilter => 'Filtrer';
+
+  @override
+  String rdClassLabel(String name) {
+    return 'Classe $name';
+  }
+
+  @override
+  String get rdOpenEntry => 'Saisie des notes';
+
+  @override
+  String get rdEnterMarks => 'Saisir les notes';
+
+  @override
+  String rdFillTitle(String period) {
+    return 'Remplissage des notes · $period';
+  }
+
+  @override
+  String rdFillSubtitle(String scope) {
+    return '$scope · une classe est prête quand chaque élève a une note dans chaque cours.';
+  }
+
+  @override
+  String get rdScopeSchool => 'Toute l’école';
+
+  @override
+  String get rdEntered => 'saisies';
+
+  @override
+  String rdReadyOf(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count classes prêtes sur $total',
+      one: '1 classe prête sur $total',
+      zero: 'Aucune classe prête sur $total',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rdEnteredOf(String total) {
+    return ' notes saisies sur $total';
+  }
+
+  @override
+  String get rdFigMissing => 'notes manquantes';
+
+  @override
+  String get rdFigEmptyCourses => 'cours sans aucune note';
+
+  @override
+  String get rdFigEmptyCoursesShort => 'cours sans note';
+
+  @override
+  String get rdFigPartialCourses => 'cours incomplets';
+
+  @override
+  String get rdFigStudents => 'élèves incomplets';
+
+  @override
+  String get rdByLevel => 'Par niveau';
+
+  @override
+  String get rdStateReady => 'Prête';
+
+  @override
+  String get rdStateAlmost => 'Presque prête';
+
+  @override
+  String get rdStateAlmostShort => 'Presque';
+
+  @override
+  String get rdStateLate => 'En retard';
+
+  @override
+  String get rdStateNoGrid => 'Sans barème';
+
+  @override
+  String get rdStateNoStudent => 'Sans élève';
+
+  @override
+  String get rdStateUpcoming => 'À venir';
+
+  @override
+  String get rdStateUnknown => 'État inconnu';
+
+  @override
+  String rdStateCount(String state, int count) {
+    return '$state $count';
+  }
+
+  @override
+  String get rdExpandAll => 'Tout déplier';
+
+  @override
+  String get rdCollapseAll => 'Tout replier';
+
+  @override
+  String rdLevelReady(int ready, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: 'classes prêtes',
+      one: 'classe prête',
+    );
+    return '$ready / $total $_temp0';
+  }
+
+  @override
+  String rdLevelLine(String ready, String missing) {
+    return '$ready · $missing';
+  }
+
+  @override
+  String rdClassSize(int students, int courses) {
+    String _temp0 = intl.Intl.pluralLogic(
+      students,
+      locale: localeName,
+      other: '$students élèves',
+      one: '1 élève',
+      zero: 'aucun élève',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      courses,
+      locale: localeName,
+      other: '$courses cours',
+      zero: 'aucun cours',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String get rdAllEntered => 'Toutes les notes sont saisies';
+
+  @override
+  String get rdNoMark => '(aucune note)';
+
+  @override
+  String get rdNoMarkTitle => 'Aucune note';
+
+  @override
+  String rdStudentsParen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves',
+      one: '1 élève',
+    );
+    return '($_temp0)';
+  }
+
+  @override
+  String rdMore(int count) {
+    return '+$count';
+  }
+
+  @override
+  String rdNothingExpected(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Rien à saisir pour cette étape',
+      'other': 'Rien à saisir pour cette période',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String rdReminded(String date) {
+    return 'Relancée le $date';
+  }
+
+  @override
+  String rdRowSemantics(String name, String percent, String state) {
+    return 'Classe $name, $percent, $state. Voir le détail';
+  }
+
+  @override
+  String rdPercentEntered(int percent) {
+    return '$percent % des notes saisies';
+  }
+
+  @override
+  String get rdNoPercent => 'aucune note attendue';
+
+  @override
+  String rdBackToLevel(String level) {
+    return 'Toutes les classes de la $level';
+  }
+
+  @override
+  String rdClassLine(String level, String size, String period) {
+    return '$level · $size · $period';
+  }
+
+  @override
+  String get rdSameLevel => 'Même niveau :';
+
+  @override
+  String get rdByCourse => 'Par cours';
+
+  @override
+  String get rdByStudent => 'Par élève';
+
+  @override
+  String rdByCourseTodo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cours à compléter, du plus en retard au moins en retard.',
+      one: '1 cours à compléter.',
+      zero: 'Tous les cours sont complets.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rdByStudentTodo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves à qui il manque des notes.',
+      one: '1 élève à qui il manque des notes.',
+      zero: 'Chaque élève a toutes ses notes.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rdEveryoneHasMarks => 'Chaque élève a une note dans chaque cours.';
+
+  @override
+  String rdCompleteCourses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cours complets',
+      one: '1 cours complet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rdCourseCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cours',
+      one: '1 cours',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rdNoTeacher => 'Aucun enseignant';
+
+  @override
+  String rdDialogEyebrow(String code, String level) {
+    return 'Remplissage · $code · $level';
+  }
+
+  @override
+  String rdDialogState(String state, String missing) {
+    return '$state · $missing';
+  }
+
+  @override
+  String get rdClose => 'Fermer';
+
+  @override
+  String get rdRemind => 'Relancer';
+
+  @override
+  String get rdRemindBack => 'Retour';
+
+  @override
+  String get rdRemindMessage => 'Message';
+
+  @override
+  String rdRemindText(String code, String classe, String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape':
+          'Bonjour, il manque des notes de $code en $classe pour : vos cours. Merci de les saisir avant la clôture de l’étape. — La direction',
+      'other':
+          'Bonjour, il manque des notes de $code en $classe pour : vos cours. Merci de les saisir avant la clôture de la période. — La direction',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String rdRemindSend(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Envoyer à $count enseignants',
+      one: 'Envoyer à 1 enseignant',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rdRemindSending => 'Envoi…';
+
+  @override
+  String get rdRemindSent => 'Relance envoyée';
+
+  @override
+  String rdRemindSentTo(int count, String classe) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count enseignants de la $classe prévenus par message.',
+      one: '1 enseignant de la $classe prévenu par message.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rdRemindNone => 'Aucun message envoyé';
+
+  @override
+  String rdRemindAlready(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count enseignants déjà relancés.',
+      one: '1 enseignant déjà relancé.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rdRemindNoNumber(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count enseignants sans numéro de téléphone.',
+      one: '1 enseignant sans numéro de téléphone.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rdRemindUncovered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cours n’ont pas d’enseignant : personne à prévenir.',
+      one: '1 cours n’a pas d’enseignant : personne à prévenir.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rdRemindOffline =>
+      'Pas de connexion : la relance n’est pas partie. Réessayez.';
+
+  @override
+  String get rdRemindFailed =>
+      'La relance n’est pas partie. Réessayez dans un instant.';
+
+  @override
+  String get rdRemindNothing =>
+      'Il ne manque plus aucune note dans cette classe.';
+
+  @override
+  String rdRemindClosed(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'L’étape est clôturée : il n’y a plus rien à relancer.',
+      'other': 'La période est clôturée : il n’y a plus rien à relancer.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get rdRemindUnavailable => 'La relance n’est pas encore disponible.';
+
+  @override
+  String rdAllClosedTitle(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Toutes les étapes sont clôturées',
+      'other': 'Toutes les périodes sont clôturées',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get rdAllClosedText => 'Plus aucune note à saisir pour cette année.';
+
+  @override
+  String get rdNoClassTitle => 'Aucune classe';
+
+  @override
+  String rdNoClassText(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Aucune classe dans ce périmètre pour cette étape.',
+      'other': 'Aucune classe dans ce périmètre pour cette période.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String rcvEyebrow(String niveau) {
+    return 'Résultats par classe · $niveau';
+  }
+
+  @override
+  String rcvStatus(
+    int effectif,
+    int classes,
+    String date,
+    int seuil,
+    String etat,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      effectif,
+      locale: localeName,
+      other: '$effectif élèves',
+      one: '1 élève',
+      zero: '0 élève',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      classes,
+      locale: localeName,
+      other: '$classes classés',
+      one: '1 classé',
+      zero: '0 classé',
+    );
+    return '$_temp0 · $_temp1 · au $date · seuil de réussite $seuil % · $etat';
+  }
+
+  @override
+  String get rcvProvisional => 'résultats provisoires';
+
+  @override
+  String get rcvFinal => 'résultats définitifs';
+
+  @override
+  String get rcvExport => 'Exporter';
+
+  @override
+  String rcvPlaceUnit(int place, int classes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      place,
+      locale: localeName,
+      other: 'e',
+      one: 'er',
+    );
+    return '$_temp0 / $classes';
+  }
+
+  @override
+  String rcvLevelAverage(String value) {
+    return 'niveau : $value %';
+  }
+
+  @override
+  String rcvLevelGap(String value, String delta) {
+    return 'niveau : $value % · classe $delta pts';
+  }
+
+  @override
+  String get rcvLevelAlone => 'seule classe classée du niveau';
+
+  @override
+  String rcvTied(String detail) {
+    return 'ex æquo · $detail';
+  }
+
+  @override
+  String rcvNoNotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sans note',
+      zero: 'tous classés',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rcvTabs => 'Vues de la classe';
+
+  @override
+  String rcvExamPartial(int saisis, int total, String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape':
+          'L’examen n’est saisi que pour $saisis cours sur $total : les autres cours comptent sur leurs étapes seulement.',
+      'other':
+          'L’examen n’est saisi que pour $saisis cours sur $total : les autres cours comptent sur leurs périodes seulement.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String rcvOngoing(String libelle) {
+    return 'Provisoire. $libelle : saisie en cours, rangs et moyennes bougeront jusqu’à la clôture.';
+  }
+
+  @override
+  String get rcvProvisionalPlain =>
+      'Provisoire. Rangs et moyennes bougeront jusqu’à la clôture.';
+
+  @override
+  String get rcvSeeFilling => 'Voir le remplissage';
+
+  @override
+  String get rcvRise => 'Plus forte progression';
+
+  @override
+  String get rcvDrop => 'Plus forte baisse';
+
+  @override
+  String get rcvNear => 'Plus proche du seuil';
+
+  @override
+  String rcvSince(String code) {
+    return 'depuis $code';
+  }
+
+  @override
+  String rcvToPass(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'à $count pts de la réussite',
+      one: 'à 1 pt de la réussite',
+      zero: 'à moins d’un pt de la réussite',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rcvNoComparison => 'Pas de comparaison';
+
+  @override
+  String get rcvNoComparisonYear => 'Pas de comparaison pour l’année';
+
+  @override
+  String rcvFirstStep(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Première étape de l’année',
+      'other': 'Première période de l’année',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String rcvYearWhole(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Les étapes se comparent entre elles',
+      'other': 'Les périodes se comparent entre elles',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get rcvNoRise => 'Aucune progression';
+
+  @override
+  String rcvNobodyRises(String code) {
+    return 'Personne ne progresse depuis $code';
+  }
+
+  @override
+  String get rcvNoDrop => 'Aucune baisse';
+
+  @override
+  String rcvNobodyDrops(String code) {
+    return 'Personne ne baisse depuis $code';
+  }
+
+  @override
+  String get rcvNoneUnder => 'Personne sous le seuil';
+
+  @override
+  String get rcvAllPass => 'Tous les élèves classés réussissent';
+
+  @override
+  String get rcvFilterAll => 'Tous';
+
+  @override
+  String get rcvFilterSupport => 'À accompagner';
+
+  @override
+  String get rcvFilterRising => 'En progrès';
+
+  @override
+  String get rcvFilterFalling => 'En baisse';
+
+  @override
+  String get rcvFilterUnranked => 'Non classés';
+
+  @override
+  String get rcvNoMatch => 'Aucun élève ne correspond.';
+
+  @override
+  String get rcvColRank => 'Rang';
+
+  @override
+  String get rcvColExam => 'Exam.';
+
+  @override
+  String get rcvColDetail => 'Détail';
+
+  @override
+  String get rcvUnranked => 'Non classé · aucune note';
+
+  @override
+  String rcvFootMoves(String code, int seuil) {
+    return '▲▼ places gagnées ou perdues depuis $code. Le trait dans la barre marque le seuil de $seuil %. L’œil ouvre le détail de l’élève.';
+  }
+
+  @override
+  String rcvFoot(int seuil) {
+    return 'Le trait dans la barre marque le seuil de $seuil %. L’œil ouvre le détail de l’élève.';
+  }
+
+  @override
+  String rcvRowRanked(String student, int place, int count, String value) {
+    return '$student, $place sur $count, $value %';
+  }
+
+  @override
+  String rcvRowUnranked(String student) {
+    return '$student, non classé';
+  }
+
+  @override
+  String rcvRanksUpdated(String cible) {
+    return 'Rangs mis à jour : $cible';
+  }
+
+  @override
+  String get rcvEmptyTitle => 'Aucun résultat pour cette classe';
+
+  @override
+  String rcvEmptyText(String temps) {
+    return 'Aucune note n’a encore été saisie pour $temps dans cette classe.';
+  }
+
+  @override
+  String rcvCoursesTitle(String classe) {
+    return 'Où la $classe est forte, où elle décroche';
+  }
+
+  @override
+  String get rcvCoursesText =>
+      'Moyenne de la classe par cours, comparée au niveau (trait). Touchez un cours pour voir ses élèves.';
+
+  @override
+  String get rcvWeakestFirst => 'Du plus faible';
+
+  @override
+  String get rcvReportOrder => 'Ordre du bulletin';
+
+  @override
+  String rcvVsLevel(String delta) {
+    return '$delta pts vs niveau';
+  }
+
+  @override
+  String rcvVsLevelShort(String delta) {
+    return '$delta vs niveau';
+  }
+
+  @override
+  String rcvUnderHalf(int count, int seuil) {
+    return '$count sous $seuil %';
+  }
+
+  @override
+  String rcvPassRate(String value) {
+    return '$value % de réussite';
+  }
+
+  @override
+  String get rcvForbidden =>
+      'Votre compte ne permet pas de voir les résultats de cette classe. Adressez-vous à la direction si vous en avez besoin.';
+
+  @override
+  String get rcvNoTeacher => 'Enseignant non affecté';
+
+  @override
+  String get rcvCourseEmpty => 'Aucune note dans ce cours.';
+
+  @override
+  String get rcvHeatTitle => 'Carte de chaleur élèves × cours';
+
+  @override
+  String rcvHeatText(int seuil) {
+    return 'Rouge : sous $seuil %. Survolez pour suivre une ligne et une colonne, touchez un nom pour ouvrir la fiche.';
+  }
+
+  @override
+  String rcvHeatTextTouch(int seuil) {
+    return 'Rouge : sous $seuil %. Touchez une case pour la lire, un nom pour ouvrir la fiche.';
+  }
+
+  @override
+  String get rcvColAverage => 'Moy.';
+
+  @override
+  String rcvSheetEyebrow(String classe, String temps) {
+    return 'Classe $classe · $temps';
+  }
+
+  @override
+  String rcvSheetRank(int place, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      place,
+      locale: localeName,
+      other: '${place}e',
+      one: '1er',
+    );
+    return '$_temp0 sur $count';
+  }
+
+  @override
+  String rcvSheetMove(int delta, String code) {
+    String _temp0 = intl.Intl.pluralLogic(
+      delta,
+      locale: localeName,
+      other: '$delta places depuis $code',
+      one: '1 place depuis $code',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rcvSheetAverage => 'Moyenne';
+
+  @override
+  String rcvSheetSince(String code) {
+    return 'Depuis $code';
+  }
+
+  @override
+  String rcvSheetPeriods(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Par étape',
+      'other': 'Par période',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get rcvSheetPeriodsHint => 'barre : l’élève · trait : la classe';
+
+  @override
+  String get rcvSheetStrong => 'Points forts';
+
+  @override
+  String get rcvSheetWeak => 'À travailler';
+
+  @override
+  String get rcvSheetCourses => 'Tous les cours';
+
+  @override
+  String get rcvSheetCoursesHint => 'trait : moyenne de la classe';
+
+  @override
+  String get rcvSheetEvolution => 'Évolution';
+
+  @override
+  String get rcvSheetUnranked =>
+      'Aucune note pour cet élève : il n’est pas classé.';
+
+  @override
+  String bulletinsHeroEyebrow(String niveau) {
+    return 'Résultats · Bulletins · $niveau';
+  }
+
+  @override
+  String bulletinsStatusSealed(String date) {
+    return 'scellés le $date';
+  }
+
+  @override
+  String get bulletinsStatusProvisional => 'bulletins provisoires';
+
+  @override
+  String bulletinsStatusToday(String date) {
+    return 'au $date';
+  }
+
+  @override
+  String get bulletinsStepsGroup => 'Étapes de l\'année';
+
+  @override
+  String get bulletinsHanded => 'en main propre';
+
+  @override
+  String get bulletinsVisible => 'Visible par les parents';
+
+  @override
+  String get bulletinsVisibleDetail => 'sur le portail';
+
+  @override
+  String get bulletinsToHand => 'à remettre';
+
+  @override
+  String get bulletinsSealedOnLabel => 'Scellés le';
+
+  @override
+  String bulletinsNumbered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bulletins numérotés',
+      one: '1 bulletin numéroté',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bulletinsComplete => 'Bulletins complets';
+
+  @override
+  String get bulletinsCompleteDetail => 'toutes notes saisies';
+
+  @override
+  String get bulletinsIncomplete => 'Incomplets';
+
+  @override
+  String bulletinsIncompleteUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'élèves',
+      one: 'élève',
+      zero: 'élève',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bulletinsIncompleteDetail => 'notes manquantes';
+
+  @override
+  String get bulletinsMissing => 'Notes manquantes';
+
+  @override
+  String bulletinsMissingUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'notes',
+      one: 'note',
+      zero: 'note',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bulletinsMissingExam => 'dont l\'examen';
+
+  @override
+  String bulletinsMissingCourses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'dans $count cours',
+      one: 'dans 1 cours',
+      zero: 'aucun cours',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bulletinsStep => 'Étape';
+
+  @override
+  String get bulletinsStepNext => 'la prochaine à sceller';
+
+  @override
+  String get bulletinsStepLater => 'pas encore à sceller';
+
+  @override
+  String get bulletinsColDetail => 'Détail';
+
+  @override
+  String get bulletinsColStatus => 'État';
+
+  @override
+  String get bulletinsNumberPending => 'attribué au scellement';
+
+  @override
+  String bulletinsRank(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '${n}e',
+      one: '1er',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bulletinsRankTied(String rang) {
+    return '$rang ex';
+  }
+
+  @override
+  String get bulletinsUnrankedShort => 'NC';
+
+  @override
+  String bulletinsPreviewEyebrow(String classe, String etape) {
+    return 'Bulletin · Classe $classe · $etape';
+  }
+
+  @override
+  String bulletinsPreviewSealed(String date) {
+    return 'Scellé le $date';
+  }
+
+  @override
+  String get bulletinsPreviewVisible => 'visible par les parents';
+
+  @override
+  String bulletinsPreviewRectified(int n) {
+    return 'rectificatif R$n';
+  }
+
+  @override
+  String get bulletinsPreviewProvisional => 'Provisoire · non scellé';
+
+  @override
+  String get bulletinsPreviewComplete =>
+      'Complet, en attente du scellement de l\'étape.';
+
+  @override
+  String bulletinsPreviewMissing(String cours) {
+    return 'Il manque : $cours.';
+  }
+
+  @override
+  String get bulletinsPreviewNoGrade =>
+      'Aucune note saisie : l\'élève ne sera pas classé.';
+
+  @override
+  String get bulletinsPreviewSays => 'Ce que dit le bulletin';
+
+  @override
+  String get bulletinsPreviewNoCourse => 'Aucun cours compté sur cette étape.';
+
+  @override
+  String get bulletinsPreviewOpen => 'Voir le bulletin';
+
+  @override
+  String bulletinsDocumentBack(String classe) {
+    return 'Bulletins · Classe $classe';
+  }
+
+  @override
+  String get bulletinsDocumentProvisional => 'Provisoire : non scellé';
+
+  @override
+  String bulletinsRectifiedLead(int n) {
+    return 'Bulletin rectificatif R$n';
+  }
+
+  @override
+  String bulletinsRectifiedBody(String date, String numero, String ancien) {
+    return ', scellé le $date après réouverture de l\'étape. Il remplace le bulletin N° $numero du $ancien, conservé dans l\'historique avec la mention « Remplacé ».';
+  }
+
+  @override
+  String get bulletinsSealReadyNote =>
+      'Toutes les notes sont saisies : les bulletins sont prêts.';
+
+  @override
+  String get bulletinsCloseExamRequired =>
+      'Personne n\'a de note d\'examen dans ces cours : saisissez-les, ou déclarez le cours « sans examen », puis scellez.';
+
+  @override
+  String rpvEyebrow(String level) {
+    return 'Résultats · Palmarès · $level';
+  }
+
+  @override
+  String rpvTitle(String step) {
+    return 'Palmarès · $step';
+  }
+
+  @override
+  String rpvStatus(String classe, String year, String day, int seuil) {
+    return 'Classe $classe · année scolaire $year · au $day · seuil de réussite $seuil %';
+  }
+
+  @override
+  String get rpvLaunch => 'Lancer la cérémonie';
+
+  @override
+  String get rpvLocked =>
+      'La cérémonie se lance quand le palmarès est définitif : les rangs peuvent encore bouger.';
+
+  @override
+  String get rpvFinalText =>
+      'Les rangs ne bougent plus : prêt à proclamer et à imprimer.';
+
+  @override
+  String get rpvProvisionalText =>
+      'Imprimable avec le filigrane « Provisoire ». Les rangs peuvent encore bouger.';
+
+  @override
+  String rpvPeriodsClosed(int closed, int total, String unit) {
+    String _temp0 = intl.Intl.pluralLogic(
+      closed,
+      locale: localeName,
+      other: '$closed étapes clôturées',
+      one: '1 étape clôturée',
+      zero: '0 étape clôturée',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      closed,
+      locale: localeName,
+      other: '$closed périodes clôturées',
+      one: '1 période clôturée',
+      zero: '0 période clôturée',
+    );
+    String _temp2 = intl.Intl.selectLogic(unit, {
+      'etape': '$_temp0 sur $total',
+      'other': '$_temp1 sur $total',
+    });
+    return '$_temp2';
+  }
+
+  @override
+  String rpvExamIn(int done, int total) {
+    return 'Examen saisi dans $done cours sur $total';
+  }
+
+  @override
+  String rpvExamInOf(int done, int total, String step) {
+    return 'Examen saisi dans $done cours sur $total ($step)';
+  }
+
+  @override
+  String get rpvExamsDone => 'Examens complets';
+
+  @override
+  String rpvToClose(String step) {
+    return '$step à clôturer';
+  }
+
+  @override
+  String get rpvCompleteExam => 'Compléter l’examen';
+
+  @override
+  String get rpvSeeClosing => 'Voir la clôture';
+
+  @override
+  String get rpvFigProclaim => 'Élèves à proclamer';
+
+  @override
+  String rpvFigPassed(int seuil) {
+    return 'à $seuil % ou plus';
+  }
+
+  @override
+  String get rpvFigDistinction => 'Distinction ou plus';
+
+  @override
+  String rpvFigDistinctionDetail(int top, int great) {
+    return '$top plus grande · $great grande';
+  }
+
+  @override
+  String get rpvFigPrinted => 'imprimés, non cités';
+
+  @override
+  String get rpvFigNoGrade => 'aucune note';
+
+  @override
+  String rpvFigStudents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'élèves',
+      one: 'élève',
+      zero: 'élève',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rpvTabs => 'Vues du palmarès';
+
+  @override
+  String get rpvTabPrizes => 'Prix';
+
+  @override
+  String get rpvTabGrid => 'Feuille de cotes';
+
+  @override
+  String get rpvTabGridShort => 'Cotes';
+
+  @override
+  String rpvListTitle(String classe) {
+    return 'Proclamation · Classe $classe';
+  }
+
+  @override
+  String rpvListText(String place, int ranked) {
+    String _temp0 = intl.Intl.pluralLogic(
+      ranked,
+      locale: localeName,
+      other: '$ranked élèves classés',
+      one: '1 élève classé',
+    );
+    return '$place · $_temp0 · dans l’ordre de lecture, par mention';
+  }
+
+  @override
+  String rpvBelowText(String students) {
+    return '$students · imprimés, non cités à la cérémonie';
+  }
+
+  @override
+  String get rpvUnranked => 'Non classés (aucune note) :';
+
+  @override
+  String get rpvWatermark => 'PROVISOIRE';
+
+  @override
+  String rpvRow(String name, String place, String percent) {
+    return '$name, $place, $percent. Voir le détail';
+  }
+
+  @override
+  String rpvPrizeRow(
+    String branch,
+    String name,
+    String classe,
+    String percent,
+  ) {
+    return '$branch : $name, $classe, $percent. Voir le détail';
+  }
+
+  @override
+  String rpvSheetEyebrow(String classe, String step) {
+    return 'Palmarès · Classe $classe · $step';
+  }
+
+  @override
+  String rpvPlaceOf(String place, int count) {
+    return '$place sur $count';
+  }
+
+  @override
+  String rpvPoints(String points) {
+    return '$points points';
+  }
+
+  @override
+  String get rpvColBranch => 'Branche';
+
+  @override
+  String get rpvColPoints => 'Points';
+
+  @override
+  String get rpvColTotal => 'Total';
+
+  @override
+  String rpvSheetExam(String periods, String step) {
+    return '$periods + Examen · $step. L’examen compte double.';
+  }
+
+  @override
+  String rpvSheetExamPartial(String periods, String step, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cours saisis',
+      one: '1 cours saisi',
+      zero: 'aucun cours saisi',
+    );
+    return '$periods + Examen · $step ($_temp0). L’examen compte double.';
+  }
+
+  @override
+  String get rpvAwardedFor => 'Prix décernés pour';
+
+  @override
+  String get rpvWholeSchool => 'Toute l’école';
+
+  @override
+  String rpvExcellence(String scope) {
+    return 'Prix d’excellence · $scope';
+  }
+
+  @override
+  String rpvExcellenceText(String step) {
+    return 'Les 10 premiers, toutes classes confondues · $step.';
+  }
+
+  @override
+  String rpvExcellenceTextProvisional(String step) {
+    return 'Les 10 premiers, toutes classes confondues · $step · provisoire.';
+  }
+
+  @override
+  String rpvBranchPrizes(String scope) {
+    return 'Prix par branche · $scope';
+  }
+
+  @override
+  String get rpvBranchPrizesText => 'Le lauréat de chaque cours, avec sa note.';
+
+  @override
+  String get rpvBranchPrizesTextProvisional =>
+      'Le lauréat de chaque cours, avec sa note · provisoire.';
+
+  @override
+  String get rpvBranchPrizesNone => 'Aucune note : pas encore de lauréat.';
+
+  @override
+  String get rpvBranchPrizesLevel =>
+      'Les cours changent d’un niveau à l’autre : les prix par branche se décernent niveau par niveau.';
+
+  @override
+  String rpvBranchPrizesSeeLevel(String level) {
+    return 'Voir les prix · $level';
+  }
+
+  @override
+  String get rpvPrizesNotOffered => 'Ce temps n’existe pas partout';
+
+  @override
+  String get rpvPrizesNotOfferedText =>
+      'Les cycles n’ont pas tous le même découpage de l’année. Choisissez l’année entière, ou un périmètre plus étroit.';
+
+  @override
+  String get rpvEmptyTitle => 'Aucun élève classé';
+
+  @override
+  String rpvEmptyText(String step) {
+    return 'Aucune note n’a encore été saisie pour $step. Le palmarès s’établit à partir des notes.';
+  }
+
+  @override
+  String rpvCeremonyText(String place, int ranked) {
+    String _temp0 = intl.Intl.pluralLogic(
+      ranked,
+      locale: localeName,
+      other: '$ranked élèves classés',
+      one: '1 élève classé',
+    );
+    return '$place · $_temp0';
+  }
+
+  @override
+  String docEyebrow(String year) {
+    return 'Résultats · Documents · année scolaire $year';
+  }
+
+  @override
+  String get docMenu => 'Documents';
+
+  @override
+  String get docTitle => 'Documents à imprimer';
+
+  @override
+  String get docIntro =>
+      'Bulletins, fiches centralisatrices, palmarès, feuilles de cotes, classements, fiches d’évolution et prix : tout s’imprime et se retrouve ici.';
+
+  @override
+  String get docTileGenerated => 'Documents générés';
+
+  @override
+  String get docTileThisYear => 'cette année';
+
+  @override
+  String docTileLast(String date) {
+    return 'dernier : $date';
+  }
+
+  @override
+  String get docTileNone => 'aucun pour l’instant';
+
+  @override
+  String get docTileOutdated => 'À régénérer';
+
+  @override
+  String docTileDocuments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'documents',
+      one: 'document',
+      zero: 'document',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String docTileOutdatedNote(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'provisoires, étape clôturée',
+      'other': 'provisoires, période clôturée',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get docTileUpToDate => 'tout est à jour';
+
+  @override
+  String docTileClosed(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Étapes clôturées',
+      'other': 'Périodes clôturées',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String docTileOf(int total) {
+    return '/ $total';
+  }
+
+  @override
+  String docTileCurrent(String period) {
+    return '$period en cours de saisie';
+  }
+
+  @override
+  String get docTileYearClosed => 'année clôturée';
+
+  @override
+  String get docTileNoCurrent => 'aucune saisie en cours';
+
+  @override
+  String get docTabs => 'Vues de la page Documents';
+
+  @override
+  String get docTabGenerate => 'Générer';
+
+  @override
+  String get docTabHistory => 'Déjà générés';
+
+  @override
+  String get docTabHistoryShort => 'Générés';
+
+  @override
+  String docTabHistoryBadge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Déjà générés, $count à régénérer',
+      one: 'Déjà générés, 1 à régénérer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get docReady => 'Prêt à imprimer';
+
+  @override
+  String docReadyBulletins(String period) {
+    return 'Bulletins de $period';
+  }
+
+  @override
+  String docReadyBulletinsNote(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Toute l’école · étape clôturée',
+      'other': 'Toute l’école · période clôturée',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String docReadyPalmares(String term) {
+    return 'Palmarès du $term';
+  }
+
+  @override
+  String get docReadyPalmaresNote => 'Toute l’école · une page par classe';
+
+  @override
+  String docReadyFiche(String period) {
+    return 'Fiches centralisatrices de $period';
+  }
+
+  @override
+  String docReadyFicheNote(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Étape en cours · provisoire',
+      'other': 'Période en cours · provisoire',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get docStepWhat => 'Quel document ?';
+
+  @override
+  String get docStepWho => 'Pour qui ?';
+
+  @override
+  String docStepWhen(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Pour quelle étape ?',
+      'other': 'Pour quelle période ?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get docWhoPrizes =>
+      'Les prix se décernent pour un niveau, un cycle ou l’école.';
+
+  @override
+  String docWhoSchool(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Les $count classes de l’école, de tous les cycles.',
+      one: 'La seule classe de l’école.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String docWhoSchoolTwo(int count) {
+    return 'Les $count classes de l’école, des deux cycles.';
+  }
+
+  @override
+  String get docWhenNote => 'La frise du bandeau suit votre choix.';
+
+  @override
+  String docWhenFiche(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Une fiche centralisatrice porte sur une étape.',
+      'other':
+          'Une fiche centralisatrice porte sur une étape : une période ou un trimestre.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String docWhenEvolution(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape':
+          'La fiche d’évolution reprend toutes les étapes déjà ouvertes : pas de choix ici.',
+      'other':
+          'La fiche d’évolution reprend toutes les périodes déjà ouvertes : pas de choix ici.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get docScopeSchool => 'Toute l’école';
+
+  @override
+  String get docScopeCycle => 'Un cycle';
+
+  @override
+  String get docScopeLevel => 'Un niveau';
+
+  @override
+  String get docScopeClassroom => 'Une classe';
+
+  @override
+  String get docScopeStudent => 'Un élève';
+
+  @override
+  String get docPickStudent => 'Élève';
+
+  @override
+  String get docPickStudentHint => 'Choisir un élève';
+
+  @override
+  String get docNoStudent => 'Aucun élève dans cette classe.';
+
+  @override
+  String get docKindBulletins => 'Bulletins';
+
+  @override
+  String get docKindBulletinsNote =>
+      'Une page par élève : points par branche, total, place, mention.';
+
+  @override
+  String get docKindFiche => 'Fiche centralisatrice';
+
+  @override
+  String get docKindFicheNote =>
+      'Les notes d’une classe pour une étape, élève par élève, branche par branche.';
+
+  @override
+  String get docKindPalmares => 'Palmarès';
+
+  @override
+  String get docKindPalmaresNote =>
+      'La liste de proclamation, par mention, une page par classe.';
+
+  @override
+  String get docKindCotes => 'Feuille de cotes';
+
+  @override
+  String get docKindCotesNote =>
+      'La grille officielle des points, total et pourcentage.';
+
+  @override
+  String get docKindClassement => 'Classement';
+
+  @override
+  String get docKindClassementNote =>
+      'Rang, moyenne et mention de chaque élève.';
+
+  @override
+  String get docKindEvolution => 'Fiches d’évolution';
+
+  @override
+  String docKindEvolutionNote(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Une page par élève : ses pourcentages étape par étape.',
+      'other': 'Une page par élève : ses pourcentages période par période.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get docKindPrix => 'Prix';
+
+  @override
+  String get docKindPrixNote =>
+      'Prix d’excellence et prix par branche, pour un niveau, un cycle ou l’école.';
+
+  @override
+  String get docPreview => 'Aperçu';
+
+  @override
+  String get docYearCurrent => 'année en cours';
+
+  @override
+  String get docYear => 'année';
+
+  @override
+  String docUnitClasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'classes',
+      one: 'classe',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String docUnitStudents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'élèves',
+      one: 'élève',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String docUnitPages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'pages',
+      one: 'page',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get docFinal => 'Définitif';
+
+  @override
+  String get docFinalNote => 'Rangs figés : document officiel.';
+
+  @override
+  String get docProvisional => 'Provisoire';
+
+  @override
+  String docProvisionalSome(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count classes sur $total provisoires',
+      one: '1 classe sur $total provisoire',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get docProvisionalNote => 'Imprimé avec le filigrane « Provisoire ».';
+
+  @override
+  String get docClassFinal => 'définitif';
+
+  @override
+  String docClassExam(String step, int done, int total) {
+    return 'examen $step : $done cours sur $total';
+  }
+
+  @override
+  String docClassExamAny(int done, int total) {
+    return 'examen : $done cours sur $total';
+  }
+
+  @override
+  String docClassOpen(String step) {
+    return '$step pas encore clôturé';
+  }
+
+  @override
+  String get docClassAhead => 'étapes encore à venir';
+
+  @override
+  String get docClassToSeal => 'notes closes, à sceller';
+
+  @override
+  String docIgnored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count classes ne sont pas comprises : autre rythme, sans cours ou sans élève.',
+      one:
+          '1 classe n’est pas comprise : autre rythme, sans cours ou sans élève.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get docOrder => 'Ordre des élèves';
+
+  @override
+  String get docOrderRank => 'Par rang';
+
+  @override
+  String get docOrderAlpha => 'Alphabétique';
+
+  @override
+  String get docFile => 'Fichier';
+
+  @override
+  String get docFileSingle => 'Un seul fichier';
+
+  @override
+  String get docFilePerClass => 'Un par classe';
+
+  @override
+  String docGenerate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Générer $count pages',
+      one: 'Générer le document',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get docGenerateAny => 'Générer le document';
+
+  @override
+  String docAlready(String date) {
+    return 'Déjà généré le $date';
+  }
+
+  @override
+  String get docReopen => 'Rouvrir le document';
+
+  @override
+  String get docRunning => 'Génération…';
+
+  @override
+  String docRunningCount(int done, int total) {
+    return '$done / $total classes';
+  }
+
+  @override
+  String docRunningOther(String document) {
+    return 'Une génération est déjà en cours dans l’école : $document. La vôtre pourra partir ensuite.';
+  }
+
+  @override
+  String get docRunningLost =>
+      'Connexion perdue : la génération continue sur le serveur.';
+
+  @override
+  String get docDone => 'Prêt · ajouté aux documents générés';
+
+  @override
+  String get docDoneAlready => 'Ce document définitif existait déjà.';
+
+  @override
+  String docSee(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Voir les $count pages',
+      one: 'Voir la page',
+      zero: 'Voir le document',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get docSeeHistory => 'Voir l’historique';
+
+  @override
+  String get docRetry => 'Réessayer';
+
+  @override
+  String get docErrorOffline =>
+      'Pas de connexion : les documents se génèrent en ligne.';
+
+  @override
+  String get docErrorForbidden =>
+      'Votre compte ne permet pas d’imprimer ce document.';
+
+  @override
+  String get docErrorBusy =>
+      'Une autre génération est en cours dans l’école. Réessayez quand elle sera finie.';
+
+  @override
+  String get docErrorNoStudent => 'Aucun élève à imprimer pour ce choix.';
+
+  @override
+  String get docErrorNotStarted => 'Cette étape n’a pas encore commencé.';
+
+  @override
+  String docErrorNotOffered(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape':
+          'Ce choix n’est pas proposé pour ce document. Changez l’étape ou le périmètre.',
+      'other':
+          'Ce choix n’est pas proposé pour ce document. Changez la période ou le périmètre.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get docErrorNotFound =>
+      'Ce choix n’existe plus. Changez la classe ou l’élève.';
+
+  @override
+  String get docErrorInterrupted =>
+      'La génération a été interrompue. Relancez-la.';
+
+  @override
+  String get docErrorExpired =>
+      'Ce fichier n’est plus gardé : un document provisoire se garde 24 heures. Régénérez-le.';
+
+  @override
+  String get docErrorOpenBusy =>
+      'Le serveur prépare un autre document. Réessayez dans un instant.';
+
+  @override
+  String get docErrorAny => 'Le document n’a pas pu être préparé. Réessayez.';
+
+  @override
+  String get docFilterAll => 'Tous les documents';
+
+  @override
+  String docFilterOutdated(int count) {
+    return 'À régénérer ($count)';
+  }
+
+  @override
+  String get docFilterLabel => 'Filtrer par document';
+
+  @override
+  String docSearch(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape': 'Classe, niveau, étape…',
+      'other': 'Classe, niveau, période…',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get docOutdated => 'À régénérer';
+
+  @override
+  String get docFailed => 'Échec';
+
+  @override
+  String get docInProgress => 'En cours';
+
+  @override
+  String docRowSize(int classes, int pages) {
+    String _temp0 = intl.Intl.pluralLogic(
+      classes,
+      locale: localeName,
+      other: '$classes classes',
+      one: '1 classe',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: '$pages pages',
+      one: '1 page',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String docRowSheet(int classes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      classes,
+      locale: localeName,
+      other: '$classes classes',
+      one: '1 classe',
+    );
+    return '$_temp0 · Excel';
+  }
+
+  @override
+  String get docYou => 'Vous';
+
+  @override
+  String docOpenDetail(String document) {
+    return 'Voir le détail de $document';
+  }
+
+  @override
+  String get docHistoryEmpty => 'Aucun document ne correspond.';
+
+  @override
+  String get docHistoryNone => 'Aucun document généré cette année.';
+
+  @override
+  String get docClearFilters => 'Effacer les filtres';
+
+  @override
+  String get docShowMore => 'Afficher la suite';
+
+  @override
+  String docDetailEyebrow(String date) {
+    return 'Document généré · $date';
+  }
+
+  @override
+  String get docDetailClasses => 'Classes';
+
+  @override
+  String get docDetailStudents => 'Élèves';
+
+  @override
+  String get docDetailPages => 'Pages';
+
+  @override
+  String get docDetailStatus => 'Statut';
+
+  @override
+  String get docDetailBy => 'Généré par';
+
+  @override
+  String docDetailByValue(String author, String date) {
+    return '$author, le $date';
+  }
+
+  @override
+  String get docDetailContent => 'Contenu';
+
+  @override
+  String get docDetailFrom => 'Depuis';
+
+  @override
+  String get docDetailFromHere => 'Documents';
+
+  @override
+  String get docDetailFromScreen => 'Un autre écran des résultats';
+
+  @override
+  String get docDetailPart => 'Partie';
+
+  @override
+  String get docDetailReplaced => 'Refait depuis';
+
+  @override
+  String get docProvisionalMark => 'Provisoire · avec filigrane';
+
+  @override
+  String docOutdatedNote(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape':
+          'L’étape a été clôturée, ou ses résultats ont changé, depuis cette génération. Régénérez ce document pour en avoir la version à jour.',
+      'other':
+          'La période a été clôturée, ou ses résultats ont changé, depuis cette génération. Régénérez ce document pour en avoir la version à jour.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get docExpiredNote =>
+      'Le fichier n’est plus gardé : un document provisoire se garde 24 heures.';
+
+  @override
+  String get docScreenNote =>
+      'Imprimé depuis un autre écran : son fichier n’est pas gardé ici.';
+
+  @override
+  String get docRegenerate => 'Régénérer';
+
+  @override
+  String get docOpenOrigin => 'Ouvrir l’écran d’origine';
+
+  @override
+  String get docFilesTitle => 'Un fichier par classe';
+
+  @override
+  String docFilesPages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pages',
+      one: '1 page',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get docNothingTitle => 'Rien à imprimer pour l’instant';
+
+  @override
+  String docNothingNote(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'etape':
+          'Les documents seront proposés dès que la première étape aura commencé.',
+      'other':
+          'Les documents seront proposés dès que la première période aura commencé.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get docForbidden =>
+      'Votre compte ne permet pas de voir les documents des résultats. Adressez-vous à la direction si vous en avez besoin.';
+
+  @override
+  String get bulletinsPartial =>
+      'Le scellement s\'est arrêté avant la fin : des élèves n\'ont pas encore leur bulletin.';
+
+  @override
+  String bulletinsPartialCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves n\'ont pas encore leur bulletin.',
+      one: '1 élève n\'a pas encore son bulletin.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bulletinsPartialResume => 'Reprendre le scellement';
+
+  @override
+  String get bulletinsNextNotStarted => 'Elle n\'a pas encore commencé.';
+
+  @override
+  String get bulletinsPrepNotStarted =>
+      'Cette étape n\'a pas encore commencé : il n\'y a rien à sceller pour l\'instant.';
+
+  @override
+  String get bulletinsRowProvisional => 'Provisoire';
+
+  @override
+  String get bulletinsPreviewUnknown => 'En attente du scellement de l\'étape.';
+
+  @override
+  String bulletinsSealZeros(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notes manquantes compteront 0.',
+      one: '1 note manquante comptera 0.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bulletinsSealExams(String cours) {
+    return 'Personne n\'a de note d\'examen en $cours. Le scellement sera refusé tant que l\'examen n\'est pas saisi, ou le cours déclaré « sans examen ».';
+  }
+
+  @override
+  String get bulletinsSealKeepNumbers =>
+      'les bulletins **gardent leur numéro**, avec une nouvelle date et un nouveau code QR ;';
+
+  @override
+  String docRunningThis(String document) {
+    return 'En cours : $document.';
+  }
+
+  @override
+  String docOutcomeOther(String document, String reason) {
+    return '$document : $reason';
+  }
+
+  @override
+  String docDoneOther(String document) {
+    return 'Prêt : $document';
+  }
+
+  @override
+  String get docOtherFinished =>
+      'L’autre génération est finie : la vôtre peut partir.';
+
+  @override
+  String get docRegenerateBusy =>
+      'Une génération est déjà en cours. Régénérez ce document quand elle sera finie.';
 }

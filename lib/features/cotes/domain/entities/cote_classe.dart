@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/unite_bulletin.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/intitule_colonne.dart';
 import 'package:school_app_flutter/features/resultats/domain/entities/decoupage.dart';
+import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_frise.dart';
 
 /// Toute l'année d'une classe, telle que la saisie la charge
 /// (`GET /academics/cotes`) : le calendrier, l'arbre du barème et les élèves
@@ -43,6 +44,18 @@ class CoteClasse extends Equatable {
   ];
 }
 
+/// Où en est une étape selon le serveur, comme sur la frise des autres pages.
+/// [saisissable] est à part : une étape à venir peut déjà porter des notes.
+class CoteAvancement extends Equatable {
+  final ResultsStatut statut;
+  final bool saisissable;
+
+  const CoteAvancement({required this.statut, required this.saisissable});
+
+  @override
+  List<Object?> get props => [statut, saisissable];
+}
+
 /// Un semestre ou un trimestre. [locked] vaut pour son examen. [examen] dit
 /// si la période a une colonne d'examen, et comment la grille la nomme.
 class CotePeriode extends Equatable {
@@ -54,6 +67,10 @@ class CotePeriode extends Equatable {
   final List<CoteSousPeriode> sousPeriodes;
   final ColonneExamen examen;
 
+  /// L'avancement de l'examen, dit par le serveur ; `null` d'un serveur plus
+  /// ancien.
+  final CoteAvancement? avancementExamen;
+
   const CotePeriode({
     required this.id,
     required this.ordre,
@@ -62,6 +79,7 @@ class CotePeriode extends Equatable {
     required this.locked,
     required this.sousPeriodes,
     this.examen = const ColonneExamen.inconnue(),
+    this.avancementExamen,
   });
 
   @override
@@ -73,6 +91,7 @@ class CotePeriode extends Equatable {
     locked,
     sousPeriodes,
     examen,
+    avancementExamen,
   ];
 }
 
@@ -86,6 +105,7 @@ class CoteSousPeriode extends Equatable {
   final bool locked;
   final IntituleColonne? intitule;
   final CoteEvalEtape? evaluation;
+  final CoteAvancement? avancement;
 
   const CoteSousPeriode({
     required this.id,
@@ -93,10 +113,18 @@ class CoteSousPeriode extends Equatable {
     required this.locked,
     this.intitule,
     this.evaluation,
+    this.avancement,
   });
 
   @override
-  List<Object?> get props => [id, ordre, locked, intitule, evaluation];
+  List<Object?> get props => [
+    id,
+    ordre,
+    locked,
+    intitule,
+    evaluation,
+    avancement,
+  ];
 }
 
 /// L'éval d'une étape : une colonne à part, d'id dérivé par le serveur, que le
@@ -154,15 +182,24 @@ class CoteCours extends Equatable {
   final int maxExamen;
   final int maxEvalSousPeriode;
 
+  /// Les périodes où la direction a déclaré ce cours « sans examen ».
+  final Set<String> sansExamen;
+
   const CoteCours({
     required this.coursId,
     required this.branche,
     required this.maxJournalier,
     required this.maxExamen,
     this.maxEvalSousPeriode = 0,
+    this.sansExamen = const {},
   });
 
-  bool get hasExamen => maxExamen > 0;
+  /// Le maximum de l'examen d'une période : 0 si elle est « sans examen ».
+  int maxExamenFor(String periodeId) =>
+      sansExamen.contains(periodeId) ? 0 : maxExamen;
+
+  bool hasExamenIn(String periodeId) => maxExamenFor(periodeId) > 0;
+
   bool get hasEvalEtape => maxEvalSousPeriode > 0;
 
   @override
@@ -172,6 +209,7 @@ class CoteCours extends Equatable {
     maxJournalier,
     maxExamen,
     maxEvalSousPeriode,
+    sansExamen,
   ];
 }
 

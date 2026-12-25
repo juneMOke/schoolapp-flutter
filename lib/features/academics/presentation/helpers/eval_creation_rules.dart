@@ -126,6 +126,11 @@ class EvalCreationRules {
     return sansExamen ? const {TypeEvaluation.examen} : const {};
   }
 
+  /// Pas d'examen pour ce cours sur la période choisie : la direction l'a
+  /// déclaré « sans examen », ou la grille n'en prévoit pas.
+  bool get isExamenAbsent =>
+      isExamen && !(periode?.intituleExamen.exists ?? true);
+
   /// Rattachement présent pour le type choisi.
   bool get hasTarget => isExamen
       ? periodeId != null && periodeId!.isNotEmpty
@@ -133,5 +138,8 @@ class EvalCreationRules {
 
   /// La cible accepte une évaluation de ce type.
   bool get isTargetOpen =>
-      !isTargetClosed && !isPlafondReached && !disabledTypes.contains(type);
+      !isTargetClosed &&
+      !isPlafondReached &&
+      !isExamenAbsent &&
+      !disabledTypes.contains(type);
 }

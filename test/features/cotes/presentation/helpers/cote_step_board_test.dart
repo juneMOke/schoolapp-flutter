@@ -5,6 +5,7 @@ import 'package:school_app_flutter/features/cotes/domain/entities/cote_classe.da
 import 'package:school_app_flutter/features/cotes/domain/services/cote_columns.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_course_domains.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_step_board.dart';
+import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_frise.dart';
 
 import '../bloc/fake_cotes_repository.dart';
 
@@ -57,6 +58,86 @@ void main() {
     });
   });
 
+  group('statut servi (Résultats v2, §4)', () {
+    CoteAvancement at(ResultsStatut statut, {required bool saisissable}) =>
+        CoteAvancement(statut: statut, saisissable: saisissable);
+
+    CoteStepBoard served(
+      CoteAvancement p1,
+      CoteAvancement p2, [
+      List<CoteCell> cells = const [],
+    ]) {
+      final classe = CoteClasse(
+        classroomId: 'c1',
+        decoupage: demoClasse.decoupage,
+        periodes: [
+          CotePeriode(
+            id: 'S1',
+            ordre: 1,
+            libelle: 'S1',
+            courant: true,
+            locked: false,
+            sousPeriodes: [
+              CoteSousPeriode(
+                id: 'P1',
+                ordre: 1,
+                locked: false,
+                avancement: p1,
+              ),
+              CoteSousPeriode(
+                id: 'P2',
+                ordre: 2,
+                locked: false,
+                avancement: p2,
+              ),
+            ],
+            avancementExamen: at(ResultsStatut.aVenir, saisissable: false),
+          ),
+        ],
+        rubriques: demoClasse.rubriques,
+        eleves: demoClasse.eleves,
+      );
+      return CoteStepBoard.of(
+        classe: classe,
+        year: yearColumns(classe),
+        eleves: classe.eleves,
+        cours: classe.allCours,
+        cells: CoteCellTable.of(cells),
+      );
+    }
+
+    test('le serveur ouvre deux étapes vierges à la fois', () {
+      final board = served(
+        at(ResultsStatut.enCours, saisissable: true),
+        at(ResultsStatut.enCours, saisissable: true),
+      );
+
+      expect(board.stepOf('P2')!.status, CoteStepStatus.open);
+      expect(board.stepOf('S1')!.selectable, isFalse);
+    });
+
+    test('à venir mais saisissable : elle se choisit', () {
+      final p1 = served(
+        at(ResultsStatut.aVenir, saisissable: true),
+        at(ResultsStatut.aVenir, saisissable: false),
+      );
+
+      expect(p1.stepOf('P1')!.status, CoteStepStatus.upcoming);
+      expect(p1.defaultStep?.id, 'P1');
+      expect(p1.stepOf('P2')!.selectable, isFalse);
+    });
+
+    test('une note saisie ici suffit à garder l\'étape ouverte', () {
+      final board = served(
+        at(ResultsStatut.enCours, saisissable: true),
+        at(ResultsStatut.aVenir, saisissable: false),
+        [_cell('P2', 'e1', 'fr', 12)],
+      );
+
+      expect(board.stepOf('P2')!.selectable, isTrue);
+    });
+  });
+
   group('étape par défaut (S4)', () {
     test('la première ouverte et incomplète', () {
       expect(_board().defaultStep?.id, 'P1');
@@ -71,7 +152,7 @@ void main() {
         ],
       ]);
 
-      expect(board.stepOf('P1')!.progress, 1);
+      expect(board.stepOf('P1')!.progress.complete, isTrue);
       expect(board.defaultStep?.id, 'P2');
     });
 

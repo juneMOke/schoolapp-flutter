@@ -49,6 +49,12 @@ abstract interface class PalmaresRepository {
     ResultsQuestion question,
   );
 
+  /// Les prix par branche : classe ou niveau seulement.
+  Future<Either<Failure, PrintableDocument>> branchesPdf(
+    String academicYearId,
+    ResultsQuestion question,
+  );
+
   Future<Either<Failure, ClassResultsSpreadsheet>> proclamationXlsx(
     String academicYearId,
     ResultsQuestion question,

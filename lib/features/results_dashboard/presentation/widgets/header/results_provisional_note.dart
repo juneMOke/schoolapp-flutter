@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
@@ -22,7 +23,7 @@ class ResultsProvisionalNote extends StatelessWidget {
     final percent = header.saisiePercent;
     final String lead;
     if (current == null) {
-      lead = l10n.rtbProvisionalSomeOpen;
+      lead = l10n.rtbProvisionalSomeOpen(ResultsUnitScope.of(context));
     } else if (percent == null) {
       lead = l10n.rtbProvisionalCurrent(current.libelle);
     } else {

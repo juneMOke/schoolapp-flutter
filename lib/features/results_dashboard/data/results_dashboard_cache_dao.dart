@@ -10,7 +10,18 @@ typedef ResultsCachedPayload = ({
   DateTime fetchedAt,
 });
 
-/// La copie de la page (`results_dashboard_cache`), par année et question.
+/// Ce qu'une copie garde : la page, ou le remplissage des notes.
+enum ResultsCachedView {
+  dashboard(''),
+  filling('remplissage|');
+
+  const ResultsCachedView(this.prefix);
+
+  /// Vide pour la page : les copies d'avant la v2 restent lisibles.
+  final String prefix;
+}
+
+/// Les copies (`results_dashboard_cache`), par année, vue et question.
 class ResultsDashboardCacheDao {
   static const String _table = 'results_dashboard_cache';
 
@@ -23,22 +34,28 @@ class ResultsDashboardCacheDao {
   const ResultsDashboardCacheDao(this._db);
 
   /// La clé d'une question : la cible et le périmètre, jamais décodés.
-  static String keyOf(ResultsQuestion question) => [
-    question.cibleKey ?? '',
-    question.scope.wire,
-    question.scopeId ?? '',
-  ].join('|');
+  static String keyOf(
+    ResultsQuestion question, [
+    ResultsCachedView view = ResultsCachedView.dashboard,
+  ]) =>
+      view.prefix +
+      [
+        question.cibleKey ?? '',
+        question.scope.wire,
+        question.scopeId ?? '',
+      ].join('|');
 
   Future<void> write({
     required String academicYearId,
     required ResultsQuestion question,
+    ResultsCachedView view = ResultsCachedView.dashboard,
     required Map<String, dynamic> payload,
     required String? etag,
     required DateTime fetchedAt,
   }) async {
     await _db.insert(_table, {
       'academic_year_id': academicYearId,
-      'question_key': keyOf(question),
+      'question_key': keyOf(question, view),
       'etag': etag,
       'payload': jsonEncode(payload),
       'fetched_at': fetchedAt.millisecondsSinceEpoch,
@@ -54,12 +71,13 @@ class ResultsDashboardCacheDao {
   Future<ResultsCachedPayload?> read({
     required String academicYearId,
     required ResultsQuestion question,
+    ResultsCachedView view = ResultsCachedView.dashboard,
   }) async {
     final rows = await _db.query(
       _table,
       columns: const ['payload', 'etag', 'fetched_at'],
       where: 'academic_year_id = ? AND question_key = ?',
-      whereArgs: [academicYearId, keyOf(question)],
+      whereArgs: [academicYearId, keyOf(question, view)],
       limit: 1,
     );
     if (rows.isEmpty) return null;
@@ -78,11 +96,12 @@ class ResultsDashboardCacheDao {
   Future<void> touch({
     required String academicYearId,
     required ResultsQuestion question,
+    ResultsCachedView view = ResultsCachedView.dashboard,
     required DateTime fetchedAt,
   }) => _db.update(
     _table,
     {'fetched_at': fetchedAt.millisecondsSinceEpoch},
     where: 'academic_year_id = ? AND question_key = ?',
-    whereArgs: [academicYearId, keyOf(question)],
+    whereArgs: [academicYearId, keyOf(question, view)],
   );
 }

@@ -243,6 +243,7 @@ class CourseOfflineRepositoryImpl implements CourseRepository {
           ownerUid: owner,
         ),
         sansExamen: (ligneBareme.maxExamenParPeriodeScolaire ?? 0) == 0,
+        periodesSansExamen: cours.sansExamen,
       );
 
       final periodeRows = await _academicsRefLocal.getPeriodesForGroup(
@@ -274,7 +275,7 @@ class CourseOfflineRepositoryImpl implements CourseRepository {
       final evals = await _academicsLocal.getEvaluationsForCours(coursId);
       final cotes =
           await _coteLocal?.readForCours(coursId) ??
-          const <String, Map<String, double>>{};
+          const <String, Map<String, CoteLue>>{};
       final noted = await _academicsLocal.notedCountByEvaluation(
         evals.map((e) => e.id).toList(growable: false),
       );
@@ -349,7 +350,7 @@ class CourseOfflineRepositoryImpl implements CourseRepository {
               ordre: p.ordre,
               statut: StatutPeriodeX.fromApiValue(p.statut),
               sousPeriodes: sousPeriodes,
-              intituleExamen: intitules.examen(p.ordre),
+              intituleExamen: intitules.examen(p.id, p.ordre),
               examen: examenRow == null
                   ? null
                   : _examen(
@@ -463,7 +464,7 @@ class CourseOfflineRepositoryImpl implements CourseRepository {
     Map<String, int> noted,
     Map<String, List<NoteEvaluationRow>> notesByEvaluation,
     List<ClassroomMemberDto> roster,
-    Map<String, double>? cotes,
+    Map<String, CoteLue>? cotes,
     int maxExamen,
   ) {
     final n = noted[row.id] ?? 0;
@@ -552,7 +553,7 @@ class CourseOfflineRepositoryImpl implements CourseRepository {
   /// à rapporter : la moyenne reste.
   List<MoyenneEleve> _withCotes(
     List<MoyenneEleve> moyennes,
-    Map<String, double>? cotes,
+    Map<String, CoteLue>? cotes,
     int max,
   ) {
     if (cotes == null || cotes.isEmpty || max <= 0) return moyennes;
@@ -564,8 +565,12 @@ class CourseOfflineRepositoryImpl implements CourseRepository {
             firstName: m.firstName,
             lastName: m.lastName,
             middleName: m.middleName,
-            moyenne: cote / max * 100,
+            moyenne: switch (cote.valeur) {
+              final valeur? => valeur / max * 100,
+              null => null,
+            },
             coteSaisie: true,
+            statut: cote.statut,
           )
         else
           m,

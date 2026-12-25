@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_filling.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_frise.dart';
 
 /// Un refus nommé par le serveur (`{code, message}`).
@@ -22,6 +23,14 @@ class ResultsClassReadiness extends Equatable {
   final bool prete;
   final bool scellee;
 
+  /// Les nombres du remplissage (v2). [elevesIncomplets] ne compte pas les
+  /// élèves sans aucune note, à l'inverse de celui du remplissage.
+  final ResultsFillState etat;
+  final int notesManquantes;
+  final int coursVides;
+  final int coursIncomplets;
+  final int elevesIncomplets;
+
   const ResultsClassReadiness({
     required this.classroomId,
     required this.classe,
@@ -30,6 +39,11 @@ class ResultsClassReadiness extends Equatable {
     this.elevesSansNote = 0,
     this.prete = false,
     this.scellee = false,
+    this.etat = ResultsFillState.unknown,
+    this.notesManquantes = 0,
+    this.coursVides = 0,
+    this.coursIncomplets = 0,
+    this.elevesIncomplets = 0,
   });
 
   @override
@@ -41,6 +55,11 @@ class ResultsClassReadiness extends Equatable {
     elevesSansNote,
     prete,
     scellee,
+    etat,
+    notesManquantes,
+    coursVides,
+    coursIncomplets,
+    elevesIncomplets,
   ];
 }
 
@@ -67,6 +86,41 @@ class ResultsReopenable extends Equatable {
   List<Object?> get props => [cibleKey, code, possible, refus, bulletinsRemis];
 }
 
+/// Un cours dont personne n'a l'examen, sur la période à clore.
+class ResultsMissingExam extends Equatable {
+  final String coursId;
+  final String libelle;
+
+  /// `null` : le serveur ne sait pas encore la nommer, rien à déclarer d'ici.
+  final String? periodeScolaireId;
+
+  const ResultsMissingExam({
+    required this.coursId,
+    required this.libelle,
+    this.periodeScolaireId,
+  });
+
+  @override
+  List<Object?> get props => [coursId, libelle, periodeScolaireId];
+}
+
+/// Une classe que la clôture refuserait : personne n'y a l'examen de ces
+/// cours.
+class ResultsMissingExams extends Equatable {
+  final String classroomId;
+  final String classe;
+  final List<ResultsMissingExam> cours;
+
+  const ResultsMissingExams({
+    required this.classroomId,
+    required this.classe,
+    this.cours = const [],
+  });
+
+  @override
+  List<Object?> get props => [classroomId, classe, cours];
+}
+
 /// Une ligne du bloc Clôture : un rythme (et son unité) de toute l'école.
 class ResultsClosureLine extends Equatable {
   final String? cibleKey;
@@ -88,6 +142,13 @@ class ResultsClosureLine extends Equatable {
   final String? tacheEnCoursId;
   final ResultsReopenable? rouvrable;
 
+  /// Vide si l'examen n'est pas exigé pour l'école.
+  final List<ResultsMissingExams> examensManquants;
+
+  /// Les cours déclarés « sans examen » sur la cible, dans les classes pas
+  /// encore scellées : la déclaration s'y annule. Vide d'un serveur plus ancien.
+  final List<ResultsMissingExams> examensDispenses;
+
   const ResultsClosureLine({
     this.cibleKey,
     this.code,
@@ -105,15 +166,35 @@ class ResultsClosureLine extends Equatable {
     this.refusCloture,
     this.tacheEnCoursId,
     this.rouvrable,
+    this.examensManquants = const [],
+    this.examensDispenses = const [],
   });
 
   /// Toutes les cibles de ce rythme sont closes : rien à préparer.
   bool get allClosed => cibleKey == null;
 
+  /// L'étape n'a commencé dans aucune classe. Sans case attendue, le serveur
+  /// la dit remplie à 100 % et toutes les classes prêtes : rien à montrer.
+  bool get notStarted =>
+      classesDetail.isNotEmpty &&
+      classesDetail.every((c) => c.etat == ResultsFillState.upcoming);
+
   List<ResultsClassReadiness> get lateClasses => [
     for (final c in classesDetail)
       if (!c.prete && !c.scellee) c,
   ];
+
+  /// Les mêmes nombres que le Remplissage (A3).
+  int get coursesToComplete =>
+      classesDetail.fold(0, (n, c) => n + c.coursVides + c.coursIncomplets);
+
+  /// Ceux à qui il manque des notes, élèves sans aucune note compris.
+  int get incompleteStudents => partialStudents + elevesSansNote;
+
+  /// Ceux à qui il manque des notes sans qu'elles manquent toutes : ils
+  /// restent classés, leurs cases vides comptent 0.
+  int get partialStudents =>
+      classesDetail.fold(0, (n, c) => n + c.elevesIncomplets);
 
   @override
   List<Object?> get props => [
@@ -133,6 +214,8 @@ class ResultsClosureLine extends Equatable {
     refusCloture,
     tacheEnCoursId,
     rouvrable,
+    examensManquants,
+    examensDispenses,
   ];
 }
 

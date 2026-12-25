@@ -6,7 +6,6 @@ import 'package:school_app_flutter/features/cotes/domain/entities/cote_scope.dar
 import 'package:school_app_flutter/features/cotes/domain/services/cote_calculator.dart';
 import 'package:school_app_flutter/features/cotes/domain/services/cote_input.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_focus_registry.dart';
-import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_grid_columns.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_grid_layout.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_labels.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_grid.dart';
@@ -29,22 +28,17 @@ class CoteCourseCells extends StatelessWidget {
       row: row,
       grid: grid,
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          for (final column in grid.gridColumns)
+          for (final column in grid.columns)
             Container(
               width: grid.metrics.widthOf(column),
-              decoration: BoxDecoration(
-                color: column.isMax ? AppColors.coteMaxSurface : null,
-                border: coteColumnEdge(column, grid),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(border: coteColumnEdge(column, grid)),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppDimensions.coteCellHorizontalPadding,
               ),
-              padding: column.isMax
-                  ? null
-                  : const EdgeInsets.symmetric(
-                      horizontal: AppDimensions.coteCellHorizontalPadding,
-                    ),
-              child: column.isMax
-                  ? _MaxCell(cours: row.cours, column: column, grid: grid)
-                  : _Cell(cours: row.cours, column: column.source, grid: grid),
+              child: CoteGridCell(cours: row.cours, column: column, grid: grid),
             ),
         ],
       ),
@@ -52,45 +46,19 @@ class CoteCourseCells extends StatelessWidget {
   }
 }
 
-/// Le maximum du cours pour cette colonne : le rappel du bulletin, jamais une
-/// saisie. Il n'entre donc pas dans l'ordre de Tab.
-class _MaxCell extends StatelessWidget {
-  final CoteCours cours;
-  final CoteGridColumn column;
-  final CoteGridContext grid;
-
-  const _MaxCell({
-    required this.cours,
-    required this.column,
-    required this.grid,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final source = column.source;
-    final applies = source.appliesTo(cours);
-    return CoteStaticCell(
-      text: applies ? '${source.maxFor(cours)}' : '—',
-      height: grid.heights.cell,
-      background: Colors.transparent,
-      ink: AppColors.bleuArdoise,
-      weight: FontWeight.w800,
-      tooltip: applies ? null : l10n.coteCellNoExam,
-      semanticLabel: l10n.coteMaxCellSemantics(
-        CoteLabels.maxLong(l10n, grid.classe, source),
-        cours.branche,
-      ),
-    );
-  }
-}
-
-class _Cell extends StatelessWidget {
+/// La case d'un cours et d'une colonne : une note à saisir, une note close,
+/// une moyenne ou un total calculés, ou « — » sans examen.
+class CoteGridCell extends StatelessWidget {
   final CoteCours cours;
   final CoteColumn column;
   final CoteGridContext grid;
 
-  const _Cell({required this.cours, required this.column, required this.grid});
+  const CoteGridCell({
+    super.key,
+    required this.cours,
+    required this.column,
+    required this.grid,
+  });
 
   static const _calculator = CoteCalculator();
 
@@ -116,10 +84,9 @@ class _Cell extends StatelessWidget {
             text: score.maxFilled == 0 ? '—' : formatCentis(score.total),
             height: height,
             background: AppColors.bleuArdoiseSoft,
-            ink:
-                coteScoreInk(score.total, score.maxFilled) ??
-                AppColors.textMuted,
-            decoration: coteScoreMark(score.total, score.maxFilled),
+            ink: score.maxFilled == 0
+                ? AppColors.textMuted
+                : AppColors.bleuProfond,
             weight: FontWeight.w700,
             semanticLabel: l10n.coteTotalSemantics(
               CoteLabels.columnLong(l10n, grid.classe, column),
@@ -142,7 +109,7 @@ class _Cell extends StatelessWidget {
       return _LockedCell(cours: cours, column: column, grid: grid);
     }
     return CoteNoteCell(
-      key: ValueKey('${grid.studentId}|${cours.coursId}|${column.id}'),
+      key: grid.cellKey(cours, column),
       cours: cours,
       column: column,
       registry: grid.registry,
@@ -178,19 +145,29 @@ class _LockedCell extends StatelessWidget {
         final cell = state.cells.cell(grid.studentId, cours.coursId, column.id);
         final value = cell?.displayedValue;
         final rejected = cell?.isRejected ?? false;
-        final score = value == null
-            ? null
-            : coteScoreInk(toCentis(value), column.maxFor(cours) * 100);
+        final score = value == null ? null : toCentis(value);
+        final max = column.maxFor(cours) * 100;
         return CoteStaticCell(
-          text: value == null ? '—' : formatCote(value),
+          text: CoteLabels.shown(l10n, cell),
           height: grid.heights.cell,
           background: rejected
               ? AppColors.coteInvalidSurface
-              : AppColors.papier,
-          ink: rejected ? AppColors.error : score ?? AppColors.textSecondary,
-          decoration: value == null
-              ? TextDecoration.none
-              : coteScoreMark(toCentis(value), column.maxFor(cours) * 100),
+              : AppColors.coteLockedSurface,
+          border: rejected
+              ? AppColors.error
+              : column.isExamen
+              ? AppColors.coteExamBorder
+              : AppColors.coteCellBorder,
+          ink: rejected
+              ? AppColors.error
+              : value == null
+              ? AppColors.textMuted
+              : coteScoreInk(score, max) ??
+                    (column.isExamen
+                        ? AppColors.coteExamInk
+                        : AppColors.bleuProfond),
+          mark: rejected ? null : coteScoreMark(score, max),
+          weight: FontWeight.w600,
           tooltip: rejected
               ? CoteLabels.rejection(l10n, cell?.rejectionReason)
               : l10n.coteCellLocked,

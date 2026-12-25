@@ -8,6 +8,7 @@ import 'package:school_app_flutter/features/class_results/presentation/bloc/clas
 import 'package:school_app_flutter/features/class_results/presentation/bloc/class_results_view_cubit.dart';
 import 'package:school_app_flutter/features/class_results/presentation/bloc/student_finder_cubit.dart';
 import 'package:school_app_flutter/features/classes/presentation/bloc/offline/classroom_offline_bloc.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_classrooms_refresh.dart';
 
 /// Portée BLoC de Résultats par classe (AGENTS.md §11) : la classe, la vue,
 /// la fiche, les documents, la recherche dans l'école, l'année et les
@@ -56,6 +57,6 @@ class _ClassResultsFeatureScopeState extends State<ClassResultsFeatureScope> {
       BlocProvider<AcademicYearContextBloc>.value(value: _year),
       BlocProvider<ClassroomOfflineBloc>.value(value: _classrooms),
     ],
-    child: widget.child,
+    child: ResultsClassroomsRefresh(child: widget.child),
   );
 }

@@ -68,6 +68,12 @@ class ResultsGauge extends StatelessWidget {
   /// Un repère vertical (la moitié des points), en % de la largeur.
   final double? marker;
 
+  /// Un dégradé, du clair au plein, dans le remplissage.
+  final bool fade;
+
+  /// Le bout du remplissage arrondi, comme celui du rail.
+  final bool roundEnd;
+
   const ResultsGauge({
     super.key,
     required this.percent,
@@ -75,7 +81,13 @@ class ResultsGauge extends StatelessWidget {
     this.track = AppColors.rtbGaugeTrack,
     this.height = AppDimensions.rtbGauge,
     this.marker,
+    this.fade = false,
+    this.roundEnd = false,
   });
+
+  Widget _end(Widget fill) => roundEnd
+      ? ClipRRect(borderRadius: BorderRadius.circular(height / 2), child: fill)
+      : fill;
 
   @override
   Widget build(BuildContext context) {
@@ -99,7 +111,20 @@ class ResultsGauge extends StatelessWidget {
                     child: FractionallySizedBox(
                       widthFactor: f,
                       heightFactor: 1,
-                      child: ColoredBox(color: c),
+                      child: _end(
+                        fade
+                            ? DecoratedBox(
+                                decoration: BoxDecoration(
+                                  gradient: LinearGradient(
+                                    colors: [
+                                      Color.lerp(c, Colors.white, 0.4)!,
+                                      c,
+                                    ],
+                                  ),
+                                ),
+                              )
+                            : ColoredBox(color: c),
+                      ),
                     ),
                   ),
                 ],
@@ -166,10 +191,14 @@ class ResultsLift extends StatelessWidget {
   final Widget child;
   final double radius;
 
+  /// De combien la carte se soulève.
+  final double rise;
+
   const ResultsLift({
     super.key,
     required this.child,
     this.radius = AppDimensions.rtbGroupRadius,
+    this.rise = AppDimensions.rtbHoverLift,
   });
 
   @override
@@ -181,11 +210,7 @@ class ResultsLift extends StatelessWidget {
         return AnimatedContainer(
           duration: motion ? AppMotion.fast : Duration.zero,
           curve: AppMotion.outCurve,
-          transform: Matrix4.translationValues(
-            0,
-            up ? -AppDimensions.rtbHoverLift : 0,
-            0,
-          ),
+          transform: Matrix4.translationValues(0, up ? -rise : 0, 0),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(radius),
             boxShadow: [

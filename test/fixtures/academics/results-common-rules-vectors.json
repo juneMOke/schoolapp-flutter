@@ -1,0 +1,752 @@
+{
+  "description": "Résultats v2, lot 0 : les règles communes, jouées par le serveur et par l'application. Colonnes : P1 (journalier), EVAL:P1 (évaluation d'étape), EX:T1 (examen). Une note NOTEE vaut 10 sur 20 ; ANJ : absence non justifiée ; AJ : absence justifiée. « ouverte » : aucune colonne figée ; « scellee » : toutes le sont ; un élève à null n'est pas classé.",
+  "classes": [
+    {
+      "id": "01",
+      "description": "les quatre états d'une case, étape ouverte puis scellée",
+      "ecoleActivee": true,
+      "parEtape": false,
+      "calendrier": [{"id": "T1", "sousPeriodes": ["P1"]}],
+      "cours": [
+        {"id": "FR", "libelle": "Français", "maxJournalier": 20, "maxExamen": 0},
+        {"id": "MA", "libelle": "Maths", "maxJournalier": 20, "maxExamen": 0},
+        {"id": "AN", "libelle": "Anglais", "maxJournalier": 20, "maxExamen": 0},
+        {"id": "GE", "libelle": "Géographie", "maxJournalier": 20, "maxExamen": 0}
+      ],
+      "eleves": ["A"],
+      "notes": [
+        {"eleve": "A", "cours": "FR", "colonne": "P1", "statut": "NOTEE"},
+        {"eleve": "A", "cours": "MA", "colonne": "P1", "statut": "ANJ"}
+      ],
+      "cotes": [{"eleve": "A", "cours": "AN", "colonne": "P1", "valeur": null, "statut": "DISPENSE"}],
+      "sansExamen": [],
+      "scellements": [],
+      "numerotes": [],
+      "cible": {"periode": "T1", "sousPeriode": "P1"},
+      "attendu": {
+        "etats": [
+          {"eleve": "A", "cours": "FR", "colonne": "P1", "etat": "NOTEE"},
+          {"eleve": "A", "cours": "MA", "colonne": "P1", "etat": "ZERO_ABSENCE"},
+          {"eleve": "A", "cours": "AN", "colonne": "P1", "etat": "NEUTRALISEE"},
+          {"eleve": "A", "cours": "GE", "colonne": "P1", "etat": "VIDE"}
+        ],
+        "examensManquants": [],
+        "ouverte": {"A": {"obtenu": 10, "max": 40}},
+        "scellee": {"A": {"obtenu": 10, "max": 60, "pourcentage": "16.67"}},
+        "annonce": {"elevesIncomplets": 1, "elevesNonClasses": 0, "notesAZero": 1, "examensAZero": 0, "bulletinsANumeroter": 1}
+      }
+    },
+    {
+      "id": "02a",
+      "description": "absence justifiée et note dans la même colonne : la note seule compte",
+      "ecoleActivee": true,
+      "parEtape": false,
+      "calendrier": [{"id": "T1", "sousPeriodes": ["P1"]}],
+      "cours": [{"id": "FR", "libelle": "Français", "maxJournalier": 20, "maxExamen": 0}],
+      "eleves": ["A"],
+      "notes": [
+        {"eleve": "A", "cours": "FR", "colonne": "P1", "statut": "NOTEE"},
+        {"eleve": "A", "cours": "FR", "colonne": "P1", "statut": "AJ", "evaluation": "2"}
+      ],
+      "cotes": [],
+      "sansExamen": [],
+      "scellements": [],
+      "numerotes": [],
+      "cible": {"periode": "T1", "sousPeriode": "P1"},
+      "attendu": {
+        "etats": [{"eleve": "A", "cours": "FR", "colonne": "P1", "etat": "NOTEE"}],
+        "examensManquants": [],
+        "ouverte": {"A": {"obtenu": 10, "max": 20}},
+        "scellee": {"A": {"obtenu": 10, "max": 20, "pourcentage": "50.00"}},
+        "annonce": {"elevesIncomplets": 0, "elevesNonClasses": 0, "notesAZero": 0, "examensAZero": 0, "bulletinsANumeroter": 1}
+      }
+    },
+    {
+      "id": "02b",
+      "description": "absence justifiée seule, règle 2 : hors calcul",
+      "ecoleActivee": true,
+      "parEtape": false,
+      "calendrier": [{"id": "T1", "sousPeriodes": ["P1"]}],
+      "cours": [
+        {"id": "FR", "libelle": "Français", "maxJournalier": 20, "maxExamen": 0},
+        {"id": "MA", "libelle": "Maths", "maxJournalier": 20, "maxExamen": 0}
+      ],
+      "eleves": ["A"],
+      "notes": [
+        {"eleve": "A", "cours": "FR", "colonne": "P1", "statut": "AJ"},
+        {"eleve": "A", "cours": "MA", "colonne": "P1", "statut": "NOTEE"}
+      ],
+      "cotes": [],
+      "sansExamen": [],
+      "scellements": [],
+      "numerotes": [],
+      "cible": {"periode": "T1", "sousPeriode": "P1"},
+      "attendu": {
+        "etats": [{"eleve": "A", "cours": "FR", "colonne": "P1", "etat": "NEUTRALISEE"}],
+        "examensManquants": [],
+        "ouverte": {"A": {"obtenu": 10, "max": 20}},
+        "scellee": {"A": {"obtenu": 10, "max": 20, "pourcentage": "50.00"}},
+        "annonce": {"elevesIncomplets": 0, "elevesNonClasses": 0, "notesAZero": 0, "examensAZero": 0, "bulletinsANumeroter": 1}
+      }
+    },
+    {
+      "id": "02c",
+      "description": "absence justifiée seule, règle 1 : 0 au scellement",
+      "ecoleActivee": false,
+      "parEtape": false,
+      "calendrier": [{"id": "T1", "sousPeriodes": ["P1"]}],
+      "cours": [
+        {"id": "FR", "libelle": "Français", "maxJournalier": 20, "maxExamen": 0},
+        {"id": "MA", "libelle": "Maths", "maxJournalier": 20, "maxExamen": 0}
+      ],
+      "eleves": ["A"],
+      "notes": [
+        {"eleve": "A", "cours": "FR", "colonne": "P1", "statut": "AJ"},
+        {"eleve": "A", "cours": "MA", "colonne": "P1", "statut": "NOTEE"}
+      ],
+      "cotes": [],
+      "sansExamen": [],
+      "scellements": [],
+      "numerotes": [],
+      "cible": {"periode": "T1", "sousPeriode": "P1"},
+      "attendu": {
+        "etats": [{"eleve": "A", "cours": "FR", "colonne": "P1", "etat": "VIDE"}],
+        "examensManquants": [],
+        "ouverte": {"A": {"obtenu": 10, "max": 20}},
+        "scellee": {"A": {"obtenu": 10, "max": 40, "pourcentage": "25.00"}},
+        "annonce": {"elevesIncomplets": 1, "elevesNonClasses": 0, "notesAZero": 1, "examensAZero": 0, "bulletinsANumeroter": 1}
+      }
+    },
+    {
+      "id": "03",
+      "description": "dispensé d'un cours entier ; absent partout, donc non classé et jamais incomplet",
+      "ecoleActivee": true,
+      "parEtape": false,
+      "calendrier": [{"id": "T1", "sousPeriodes": ["P1"]}],
+      "cours": [
+        {"id": "FR", "libelle": "Français", "maxJournalier": 20, "maxExamen": 0},
+        {"id": "MA", "libelle": "Maths", "maxJournalier": 20, "maxExamen": 0}
+      ],
+      "eleves": ["A", "B"],
+      "notes": [],
+      "cotes": [
+        {"eleve": "A", "cours": "FR", "colonne": "P1", "valeur": 14, "statut": null},
+        {"eleve": "A", "cours": "MA", "colonne": "P1", "valeur": null, "statut": "DISPENSE"},
+        {"eleve": "B", "cours": "FR", "colonne": "P1", "valeur": null, "statut": "ABSENT"},
+        {"eleve": "B", "cours": "MA", "colonne": "P1", "valeur": null, "statut": "ABSENT"}
+      ],
+      "sansExamen": [],
+      "scellements": [],
+      "numerotes": [],
+      "cible": {"periode": "T1", "sousPeriode": "P1"},
+      "attendu": {
+        "etats": [
+          {"eleve": "A", "cours": "MA", "colonne": "P1", "etat": "NEUTRALISEE"},
+          {"eleve": "B", "cours": "FR", "colonne": "P1", "etat": "NEUTRALISEE"}
+        ],
+        "examensManquants": [],
+        "ouverte": {"A": {"obtenu": 14, "max": 20}, "B": null},
+        "scellee": {"A": {"obtenu": 14, "max": 20, "pourcentage": "70.00"}, "B": null},
+        "annonce": {"elevesIncomplets": 0, "elevesNonClasses": 1, "notesAZero": 0, "examensAZero": 0, "bulletinsANumeroter": 2}
+      }
+    },
+    {
+      "id": "04",
+      "description": "étape à deux notes : l'autre vide vaut 0 ; neutralisée, l'étape vaut l'autre ; neutralisée et vide, vide ; les deux, hors calcul",
+      "ecoleActivee": true,
+      "parEtape": true,
+      "calendrier": [{"id": "T1", "sousPeriodes": ["P1"]}],
+      "cours": [
+        {"id": "FR", "libelle": "Français", "maxJournalier": 20, "maxExamen": 0, "maxEvalSousPeriode": 20},
+        {"id": "MA", "libelle": "Maths", "maxJournalier": 20, "maxExamen": 0}
+      ],
+      "eleves": ["A", "B", "C", "D"],
+      "notes": [],
+      "cotes": [
+        {"eleve": "A", "cours": "MA", "colonne": "P1", "valeur": 10, "statut": null},
+        {"eleve": "B", "cours": "MA", "colonne": "P1", "valeur": 10, "statut": null},
+        {"eleve": "C", "cours": "MA", "colonne": "P1", "valeur": 10, "statut": null},
+        {"eleve": "D", "cours": "MA", "colonne": "P1", "valeur": 10, "statut": null},
+        {"eleve": "A", "cours": "FR", "colonne": "P1", "valeur": 16, "statut": null},
+        {"eleve": "B", "cours": "FR", "colonne": "P1", "valeur": 16, "statut": null},
+        {"eleve": "B", "cours": "FR", "colonne": "EVAL:P1", "valeur": null, "statut": "ABSENT"},
+        {"eleve": "C", "cours": "FR", "colonne": "P1", "valeur": null, "statut": "DISPENSE"},
+        {"eleve": "D", "cours": "FR", "colonne": "P1", "valeur": null, "statut": "DISPENSE"},
+        {"eleve": "D", "cours": "FR", "colonne": "EVAL:P1", "valeur": null, "statut": "ABSENT"}
+      ],
+      "sansExamen": [],
+      "scellements": [],
+      "numerotes": [],
+      "cible": {"periode": "T1", "sousPeriode": "P1"},
+      "attendu": {
+        "etats": [
+          {"eleve": "B", "cours": "FR", "colonne": "EVAL:P1", "etat": "NEUTRALISEE"},
+          {"eleve": "C", "cours": "FR", "colonne": "P1", "etat": "NEUTRALISEE"},
+          {"eleve": "C", "cours": "FR", "colonne": "EVAL:P1", "etat": "VIDE"}
+        ],
+        "examensManquants": [],
+        "ouverte": {
+          "A": {"obtenu": 18, "max": 40},
+          "B": {"obtenu": 26, "max": 40},
+          "C": {"obtenu": 10, "max": 20},
+          "D": {"obtenu": 10, "max": 20}
+        },
+        "scellee": {
+          "A": {"obtenu": 18, "max": 40, "pourcentage": "45.00"},
+          "B": {"obtenu": 26, "max": 40, "pourcentage": "65.00"},
+          "C": {"obtenu": 10, "max": 40, "pourcentage": "25.00"},
+          "D": {"obtenu": 10, "max": 20, "pourcentage": "50.00"}
+        },
+        "annonce": {"elevesIncomplets": 2, "elevesNonClasses": 0, "notesAZero": 2, "examensAZero": 0, "bulletinsANumeroter": 4}
+      }
+    },
+    {
+      "id": "06",
+      "description": "examen : un seul élève, aucun élève, tous absents, cours déclaré sans examen",
+      "ecoleActivee": true,
+      "parEtape": false,
+      "calendrier": [{"id": "T1", "sousPeriodes": ["P1"]}],
+      "cours": [
+        {"id": "FR", "libelle": "Français", "maxJournalier": 20, "maxExamen": 40},
+        {"id": "MA", "libelle": "Maths", "maxJournalier": 20, "maxExamen": 40},
+        {"id": "AN", "libelle": "Anglais", "maxJournalier": 20, "maxExamen": 40},
+        {"id": "ED", "libelle": "Éducation physique", "maxJournalier": 20, "maxExamen": 40}
+      ],
+      "eleves": ["A", "B"],
+      "notes": [],
+      "cotes": [
+        {"eleve": "A", "cours": "FR", "colonne": "P1", "valeur": 10, "statut": null},
+        {"eleve": "B", "cours": "FR", "colonne": "P1", "valeur": 10, "statut": null},
+        {"eleve": "A", "cours": "FR", "colonne": "EX:T1", "valeur": 30, "statut": null},
+        {"eleve": "A", "cours": "AN", "colonne": "EX:T1", "valeur": null, "statut": "ABSENT"},
+        {"eleve": "B", "cours": "AN", "colonne": "EX:T1", "valeur": null, "statut": "DISPENSE"}
+      ],
+      "sansExamen": [{"cours": "ED", "periode": "T1"}],
+      "scellements": [],
+      "numerotes": [],
+      "cible": {"periode": "T1"},
+      "attendu": {
+        "etats": [
+          {"eleve": "A", "cours": "FR", "colonne": "EX:T1", "etat": "NOTEE"},
+          {"eleve": "B", "cours": "FR", "colonne": "EX:T1", "etat": "VIDE"},
+          {"eleve": "A", "cours": "AN", "colonne": "EX:T1", "etat": "NEUTRALISEE"},
+          {"eleve": "A", "cours": "ED", "colonne": "EX:T1", "etat": "NEUTRALISEE"}
+        ],
+        "examensManquants": ["MA"],
+        "ouverte": {"A": {"obtenu": 40, "max": 60}, "B": {"obtenu": 10, "max": 20}},
+        "scellee": {
+          "A": {"obtenu": 40, "max": 160, "pourcentage": "25.00"},
+          "B": {"obtenu": 10, "max": 160, "pourcentage": "6.25"}
+        },
+        "annonce": {"elevesIncomplets": 2, "elevesNonClasses": 0, "notesAZero": 3, "examensAZero": 3, "bulletinsANumeroter": 2}
+      }
+    },
+    {
+      "id": "08",
+      "description": "fenêtre de clôture : complet, incomplet, non classé, déjà scellé, déjà numéroté ; une cible entamée n'exige plus l'examen",
+      "ecoleActivee": true,
+      "parEtape": false,
+      "calendrier": [{"id": "T1", "sousPeriodes": ["P1"]}],
+      "cours": [
+        {"id": "FR", "libelle": "Français", "maxJournalier": 20, "maxExamen": 40},
+        {"id": "MA", "libelle": "Maths", "maxJournalier": 20, "maxExamen": 40},
+        {"id": "AN", "libelle": "Anglais", "maxJournalier": 20, "maxExamen": 40}
+      ],
+      "eleves": ["A", "B", "C", "D", "E"],
+      "notes": [],
+      "cotes": [
+        {"eleve": "A", "cours": "FR", "colonne": "EX:T1", "valeur": 30, "statut": null},
+        {"eleve": "A", "cours": "MA", "colonne": "EX:T1", "valeur": 30, "statut": null},
+        {"eleve": "B", "cours": "FR", "colonne": "EX:T1", "valeur": 30, "statut": null},
+        {"eleve": "D", "cours": "FR", "colonne": "EX:T1", "valeur": 30, "statut": null},
+        {"eleve": "E", "cours": "FR", "colonne": "EX:T1", "valeur": 30, "statut": null}
+      ],
+      "sansExamen": [],
+      "scellements": [{"eleve": "D", "cible": "T1", "regle": 2}],
+      "numerotes": ["D", "E"],
+      "cible": {"periode": "T1"},
+      "attendu": {
+        "etats": [],
+        "examensManquants": [],
+        "ouverte": {"B": {"obtenu": 30, "max": 40}, "C": null},
+        "scellee": {"B": {"obtenu": 30, "max": 180, "pourcentage": "16.67"}, "C": null},
+        "annonce": {"elevesIncomplets": 3, "elevesNonClasses": 1, "notesAZero": 5, "examensAZero": 5, "bulletinsANumeroter": 3}
+      }
+    },
+    {
+      "id": "11a",
+      "description": "P1 scellée en règle 1 garde sa règle dans un T1 en règle 2",
+      "ecoleActivee": true,
+      "parEtape": false,
+      "calendrier": [{"id": "T1", "sousPeriodes": ["P1", "P2"]}],
+      "cours": [{"id": "FR", "libelle": "Français", "maxJournalier": 20, "maxExamen": 40}],
+      "eleves": ["A"],
+      "notes": [
+        {"eleve": "A", "cours": "FR", "colonne": "P1", "statut": "AJ"},
+        {"eleve": "A", "cours": "FR", "colonne": "P2", "statut": "AJ"}
+      ],
+      "cotes": [{"eleve": "A", "cours": "FR", "colonne": "EX:T1", "valeur": 30, "statut": null}],
+      "sansExamen": [],
+      "scellements": [{"eleve": "A", "cible": "P1", "regle": 1}],
+      "numerotes": [],
+      "cible": {"periode": "T1"},
+      "attendu": {
+        "etats": [
+          {"eleve": "A", "cours": "FR", "colonne": "P1", "etat": "VIDE"},
+          {"eleve": "A", "cours": "FR", "colonne": "P2", "etat": "NEUTRALISEE"}
+        ],
+        "examensManquants": [],
+        "ouverte": {"A": {"obtenu": 30, "max": 40}},
+        "scellee": {"A": {"obtenu": 30, "max": 60, "pourcentage": "50.00"}},
+        "annonce": {"elevesIncomplets": 0, "elevesNonClasses": 0, "notesAZero": 0, "examensAZero": 0, "bulletinsANumeroter": 1}
+      }
+    },
+    {
+      "id": "11b",
+      "description": "élève scellé après les autres : la règle des bulletins déjà en vigueur",
+      "ecoleActivee": true,
+      "parEtape": false,
+      "calendrier": [{"id": "T1", "sousPeriodes": ["P1"]}],
+      "cours": [
+        {"id": "FR", "libelle": "Français", "maxJournalier": 20, "maxExamen": 0},
+        {"id": "MA", "libelle": "Maths", "maxJournalier": 20, "maxExamen": 0}
+      ],
+      "eleves": ["A", "B"],
+      "notes": [
+        {"eleve": "B", "cours": "FR", "colonne": "P1", "statut": "AJ"},
+        {"eleve": "B", "cours": "MA", "colonne": "P1", "statut": "NOTEE"},
+        {"eleve": "A", "cours": "MA", "colonne": "P1", "statut": "NOTEE"}
+      ],
+      "cotes": [],
+      "sansExamen": [],
+      "scellements": [{"eleve": "A", "cible": "P1", "regle": 1}],
+      "numerotes": ["A"],
+      "cible": {"periode": "T1", "sousPeriode": "P1"},
+      "attendu": {
+        "etats": [{"eleve": "B", "cours": "FR", "colonne": "P1", "etat": "VIDE"}],
+        "examensManquants": [],
+        "ouverte": {"B": {"obtenu": 10, "max": 20}},
+        "scellee": {"B": {"obtenu": 10, "max": 40, "pourcentage": "25.00"}},
+        "annonce": {"elevesIncomplets": 1, "elevesNonClasses": 0, "notesAZero": 1, "examensAZero": 0, "bulletinsANumeroter": 1}
+      }
+    },
+    {
+      "id": "12",
+      "description": "école non activée : la dispense sort du calcul, l'absence justifiée seule compte 0",
+      "ecoleActivee": false,
+      "parEtape": false,
+      "calendrier": [{"id": "T1", "sousPeriodes": ["P1"]}],
+      "cours": [
+        {"id": "FR", "libelle": "Français", "maxJournalier": 20, "maxExamen": 0},
+        {"id": "MA", "libelle": "Maths", "maxJournalier": 20, "maxExamen": 0},
+        {"id": "AN", "libelle": "Anglais", "maxJournalier": 20, "maxExamen": 0}
+      ],
+      "eleves": ["A"],
+      "notes": [
+        {"eleve": "A", "cours": "FR", "colonne": "P1", "statut": "AJ"},
+        {"eleve": "A", "cours": "AN", "colonne": "P1", "statut": "NOTEE"}
+      ],
+      "cotes": [{"eleve": "A", "cours": "MA", "colonne": "P1", "valeur": null, "statut": "DISPENSE"}],
+      "sansExamen": [],
+      "scellements": [],
+      "numerotes": [],
+      "cible": {"periode": "T1", "sousPeriode": "P1"},
+      "attendu": {
+        "etats": [
+          {"eleve": "A", "cours": "FR", "colonne": "P1", "etat": "VIDE"},
+          {"eleve": "A", "cours": "MA", "colonne": "P1", "etat": "NEUTRALISEE"}
+        ],
+        "examensManquants": [],
+        "ouverte": {"A": {"obtenu": 10, "max": 20}},
+        "scellee": {"A": {"obtenu": 10, "max": 40, "pourcentage": "25.00"}},
+        "annonce": {"elevesIncomplets": 1, "elevesNonClasses": 0, "notesAZero": 1, "examensAZero": 0, "bulletinsANumeroter": 1}
+      }
+    },
+    {
+      "id": "13",
+      "description": "école non activée : l'examen manquant ne bloque pas ; la déclaration sans examen a le même effet",
+      "ecoleActivee": false,
+      "parEtape": false,
+      "calendrier": [{"id": "T1", "sousPeriodes": ["P1"]}],
+      "cours": [
+        {"id": "FR", "libelle": "Français", "maxJournalier": 20, "maxExamen": 40},
+        {"id": "ED", "libelle": "Éducation physique", "maxJournalier": 20, "maxExamen": 40}
+      ],
+      "eleves": ["A"],
+      "notes": [],
+      "cotes": [
+        {"eleve": "A", "cours": "FR", "colonne": "P1", "valeur": 10, "statut": null},
+        {"eleve": "A", "cours": "ED", "colonne": "P1", "valeur": 10, "statut": null}
+      ],
+      "sansExamen": [{"cours": "ED", "periode": "T1"}],
+      "scellements": [],
+      "numerotes": [],
+      "cible": {"periode": "T1"},
+      "attendu": {
+        "etats": [{"eleve": "A", "cours": "ED", "colonne": "EX:T1", "etat": "NEUTRALISEE"}],
+        "examensManquants": [],
+        "ouverte": {"A": {"obtenu": 20, "max": 40}},
+        "scellee": {"A": {"obtenu": 20, "max": 80, "pourcentage": "25.00"}},
+        "annonce": {"elevesIncomplets": 1, "elevesNonClasses": 0, "notesAZero": 1, "examensAZero": 1, "bulletinsANumeroter": 1}
+      }
+    }
+  ],
+  "cotes": [
+    {
+      "id": "05a",
+      "description": "un statut, puis une valeur plus récente",
+      "envois": [
+        {"valeur": null, "updatedAt": "2026-10-01T08:00:00Z", "statut": "ABSENT", "verifiee": null},
+        {"valeur": 12, "updatedAt": "2026-10-01T09:00:00Z", "statut": null, "verifiee": null}
+      ],
+      "attendu": {"outcome": "APPLIED", "valeur": 12, "statut": null, "verifiee": false, "updatedAt": "2026-10-01T09:00:00Z"}
+    },
+    {
+      "id": "05b",
+      "description": "une valeur, puis un statut plus récent",
+      "envois": [
+        {"valeur": 12, "updatedAt": "2026-10-01T08:00:00Z", "statut": null, "verifiee": null},
+        {"valeur": null, "updatedAt": "2026-10-01T09:00:00Z", "statut": "DISPENSE", "verifiee": null}
+      ],
+      "attendu": {
+        "outcome": "APPLIED",
+        "valeur": null,
+        "statut": "DISPENSE",
+        "verifiee": false,
+        "updatedAt": "2026-10-01T09:00:00Z"
+      }
+    },
+    {
+      "id": "05c",
+      "description": "un statut plus ancien que la valeur retenue",
+      "envois": [
+        {"valeur": 12, "updatedAt": "2026-10-01T09:00:00Z", "statut": null, "verifiee": null},
+        {"valeur": null, "updatedAt": "2026-10-01T08:00:00Z", "statut": "ABSENT", "verifiee": null}
+      ],
+      "attendu": {"outcome": "SUPERSEDED", "valeur": 12, "statut": null, "verifiee": false, "updatedAt": "2026-10-01T09:00:00Z"}
+    },
+    {
+      "id": "05d",
+      "description": "la frappe plus récente d'une ancienne application retire le statut",
+      "envois": [
+        {"valeur": null, "updatedAt": "2026-10-01T08:00:00Z", "statut": "ABSENT", "verifiee": null},
+        {"valeur": 12, "updatedAt": "2026-10-01T09:00:00Z"}
+      ],
+      "attendu": {"outcome": "APPLIED", "valeur": 12, "statut": null, "verifiee": false, "updatedAt": "2026-10-01T09:00:00Z"}
+    },
+    {
+      "id": "05e",
+      "description": "vider la case retire aussi le statut",
+      "envois": [
+        {"valeur": null, "updatedAt": "2026-10-01T08:00:00Z", "statut": "ABSENT", "verifiee": null},
+        {"valeur": null, "updatedAt": "2026-10-01T09:00:00Z", "statut": null, "verifiee": null}
+      ],
+      "attendu": {"outcome": "APPLIED", "valeur": null, "statut": null, "verifiee": false, "updatedAt": "2026-10-01T09:00:00Z"}
+    },
+    {
+      "id": "05f",
+      "description": "une valeur et un statut ensemble",
+      "envois": [{"valeur": 12, "updatedAt": "2026-10-01T08:00:00Z", "statut": "ABSENT", "verifiee": null}],
+      "attendu": {"outcome": "REJECTED", "reason": "STATUT_WITH_VALUE"}
+    },
+    {
+      "id": "05g",
+      "description": "un statut ne se vérifie pas",
+      "envois": [{"valeur": null, "updatedAt": "2026-10-01T08:00:00Z", "statut": "ABSENT", "verifiee": true}],
+      "attendu": {
+        "outcome": "APPLIED",
+        "valeur": null,
+        "statut": "ABSENT",
+        "verifiee": false,
+        "updatedAt": "2026-10-01T08:00:00Z"
+      }
+    },
+    {
+      "id": "10a",
+      "description": "« C'est juste » sur 0 pendant qu'un autre poste a saisi 12",
+      "envois": [
+        {"valeur": 0, "updatedAt": "2026-10-01T08:00:00Z", "statut": null, "verifiee": null},
+        {"valeur": 12, "updatedAt": "2026-10-01T09:00:00Z", "statut": null, "verifiee": null},
+        {"valeur": 0, "updatedAt": "2026-10-01T08:00:00Z", "statut": null, "verifiee": true}
+      ],
+      "attendu": {"outcome": "SUPERSEDED", "valeur": 12, "statut": null, "verifiee": false, "updatedAt": "2026-10-01T09:00:00Z"}
+    },
+    {
+      "id": "10b",
+      "description": "« C'est juste » sur la valeur retenue, renvoyée à la même heure",
+      "envois": [
+        {"valeur": 0, "updatedAt": "2026-10-01T08:00:00Z", "statut": null, "verifiee": null},
+        {"valeur": 0, "updatedAt": "2026-10-01T08:00:00Z", "statut": null, "verifiee": true}
+      ],
+      "attendu": {"outcome": "APPLIED", "valeur": 0, "statut": null, "verifiee": true, "updatedAt": "2026-10-01T08:00:00Z"}
+    },
+    {
+      "id": "10c",
+      "description": "« C'est juste » sur la même valeur, ressaisie plus tard par un autre poste",
+      "envois": [
+        {"valeur": 0, "updatedAt": "2026-10-01T08:00:00Z", "statut": null, "verifiee": null},
+        {"valeur": 0, "updatedAt": "2026-10-01T09:00:00Z", "statut": null, "verifiee": null},
+        {"valeur": 0, "updatedAt": "2026-10-01T08:00:00Z", "statut": null, "verifiee": true}
+      ],
+      "attendu": {"outcome": "SUPERSEDED", "valeur": 0, "statut": null, "verifiee": true, "updatedAt": "2026-10-01T09:00:00Z"}
+    },
+    {
+      "id": "10d",
+      "description": "la même valeur renvoyée garde sa vérification",
+      "envois": [
+        {"valeur": 0, "updatedAt": "2026-10-01T08:00:00Z", "statut": null, "verifiee": true},
+        {"valeur": 0, "updatedAt": "2026-10-01T09:00:00Z", "statut": null, "verifiee": null}
+      ],
+      "attendu": {"outcome": "APPLIED", "valeur": 0, "statut": null, "verifiee": true, "updatedAt": "2026-10-01T09:00:00Z"}
+    },
+    {
+      "id": "10e",
+      "description": "une valeur qui change perd sa vérification",
+      "envois": [
+        {"valeur": 0, "updatedAt": "2026-10-01T08:00:00Z", "statut": null, "verifiee": true},
+        {"valeur": 12, "updatedAt": "2026-10-01T09:00:00Z", "statut": null, "verifiee": null}
+      ],
+      "attendu": {"outcome": "APPLIED", "valeur": 12, "statut": null, "verifiee": false, "updatedAt": "2026-10-01T09:00:00Z"}
+    }
+  ],
+  "defaut": [
+    {
+      "id": "07a",
+      "description": "rien de scellé : la première en cours",
+      "rythme": "TRIMESTER",
+      "aujourdhui": "2026-12-23",
+      "colonnes": [
+        {"debut": "2026-09-01", "close": false},
+        {"debut": "2026-10-15", "close": false},
+        {"debut": "2027-01-05", "close": false},
+        {"debut": "2027-02-15", "close": false}
+      ],
+      "groupes": [{"colonnes": [1, 2], "close": false}, {"colonnes": [3, 4], "close": false}],
+      "attendu": "TRIMESTER:SOUS_PERIODE:1"
+    },
+    {
+      "id": "07b",
+      "description": "P2 scellée : P2, le trimestre pas encore scellé",
+      "rythme": "TRIMESTER",
+      "aujourdhui": "2026-12-23",
+      "colonnes": [
+        {"debut": "2026-09-01", "close": true},
+        {"debut": "2026-10-15", "close": true},
+        {"debut": "2027-01-05", "close": false},
+        {"debut": "2027-02-15", "close": false}
+      ],
+      "groupes": [{"colonnes": [1, 2], "close": false}, {"colonnes": [3, 4], "close": false}],
+      "attendu": "TRIMESTER:SOUS_PERIODE:2"
+    },
+    {
+      "id": "07c",
+      "description": "T1 scellé : le trimestre",
+      "rythme": "TRIMESTER",
+      "aujourdhui": "2026-12-23",
+      "colonnes": [
+        {"debut": "2026-09-01", "close": true},
+        {"debut": "2026-10-15", "close": true},
+        {"debut": "2027-01-05", "close": false},
+        {"debut": "2027-02-15", "close": false}
+      ],
+      "groupes": [{"colonnes": [1, 2], "close": true}, {"colonnes": [3, 4], "close": false}],
+      "attendu": "TRIMESTER:PERIODE:1"
+    },
+    {
+      "id": "07d",
+      "description": "année finie : le dernier semestre, jamais l'année",
+      "rythme": "SEMESTER",
+      "aujourdhui": "2026-12-23",
+      "colonnes": [
+        {"debut": "2026-09-01", "close": true},
+        {"debut": "2026-10-15", "close": true},
+        {"debut": "2027-01-05", "close": true},
+        {"debut": "2027-02-15", "close": true}
+      ],
+      "groupes": [{"colonnes": [1, 2], "close": true}, {"colonnes": [3, 4], "close": true}],
+      "attendu": "SEMESTER:PERIODE:2"
+    },
+    {
+      "id": "07e",
+      "description": "P3 scellée après le semestre 1",
+      "rythme": "SEMESTER",
+      "aujourdhui": "2026-12-23",
+      "colonnes": [
+        {"debut": "2026-09-01", "close": true},
+        {"debut": "2026-10-15", "close": true},
+        {"debut": "2027-01-05", "close": true},
+        {"debut": "2027-02-15", "close": false}
+      ],
+      "groupes": [{"colonnes": [1, 2], "close": true}, {"colonnes": [3, 4], "close": false}],
+      "attendu": "SEMESTER:SOUS_PERIODE:3"
+    },
+    {
+      "id": "07f",
+      "description": "étapes : la dernière scellée",
+      "rythme": "ETAPE",
+      "aujourdhui": "2026-12-23",
+      "colonnes": [
+        {"debut": "2026-09-01", "close": true},
+        {"debut": "2026-10-15", "close": true},
+        {"debut": "2027-01-05", "close": false},
+        {"debut": "2027-02-15", "close": false}
+      ],
+      "groupes": [],
+      "attendu": "ETAPE:SOUS_PERIODE:2"
+    },
+    {
+      "id": "07g",
+      "description": "avant la rentrée, rien de scellé : la première",
+      "rythme": "TRIMESTER",
+      "aujourdhui": "2026-08-10",
+      "colonnes": [
+        {"debut": "2026-09-01", "close": false},
+        {"debut": "2026-10-15", "close": false},
+        {"debut": "2027-01-05", "close": false},
+        {"debut": "2027-02-15", "close": false}
+      ],
+      "groupes": [{"colonnes": [1, 2], "close": false}, {"colonnes": [3, 4], "close": false}],
+      "attendu": "TRIMESTER:SOUS_PERIODE:1"
+    },
+    {
+      "id": "07h",
+      "description": "un élève arrivé après P1 la laisse ouverte : P2 scellée pour tous reste la dernière",
+      "rythme": "SEMESTER",
+      "aujourdhui": "2026-12-23",
+      "colonnes": [
+        {"debut": "2026-09-01", "close": false},
+        {"debut": "2026-10-15", "close": true},
+        {"debut": "2027-01-05", "close": false},
+        {"debut": "2027-02-15", "close": false}
+      ],
+      "groupes": [{"colonnes": [1, 2], "close": false}, {"colonnes": [3, 4], "close": false}],
+      "attendu": "SEMESTER:SOUS_PERIODE:2"
+    }
+  ],
+  "saisissable": [
+    {
+      "id": "09a",
+      "description": "une étape commencée se choisit, une étape à venir non ; l'examen attend la dernière période de son trimestre",
+      "aujourdhui": "2026-10-01",
+      "calendrier": [
+        {"id": "T1", "sousPeriodes": [{"id": "P1", "debut": "2026-09-01"}, {"id": "P2", "debut": "2026-10-15"}]},
+        {"id": "T2", "sousPeriodes": [{"id": "P3", "debut": "2027-01-05"}, {"id": "P4", "debut": "2027-02-15"}]}
+      ],
+      "closes": [],
+      "verrouillees": [],
+      "renseignees": [],
+      "aExamen": true,
+      "attendu": {
+        "P1": {"statut": "EN_COURS", "saisissable": true},
+        "P2": {"statut": "A_VENIR", "saisissable": false},
+        "EX:T1": {"statut": "A_VENIR", "saisissable": false},
+        "P3": {"statut": "A_VENIR", "saisissable": false},
+        "P4": {"statut": "A_VENIR", "saisissable": false},
+        "EX:T2": {"statut": "A_VENIR", "saisissable": false}
+      }
+    },
+    {
+      "id": "09b",
+      "description": "une note saisie en avance rend l'étape à venir choisissable",
+      "aujourdhui": "2026-11-01",
+      "calendrier": [
+        {"id": "T1", "sousPeriodes": [{"id": "P1", "debut": "2026-09-01"}, {"id": "P2", "debut": "2026-10-15"}]},
+        {"id": "T2", "sousPeriodes": [{"id": "P3", "debut": "2027-01-05"}, {"id": "P4", "debut": "2027-02-15"}]}
+      ],
+      "closes": ["P1"],
+      "verrouillees": ["P1"],
+      "renseignees": ["P1", "P3"],
+      "aExamen": true,
+      "attendu": {
+        "P1": {"statut": "CLOTUREE", "saisissable": false},
+        "P2": {"statut": "EN_COURS", "saisissable": true},
+        "EX:T1": {"statut": "EN_COURS", "saisissable": true},
+        "P3": {"statut": "A_VENIR", "saisissable": true},
+        "P4": {"statut": "A_VENIR", "saisissable": false},
+        "EX:T2": {"statut": "A_VENIR", "saisissable": false}
+      }
+    },
+    {
+      "id": "09c",
+      "description": "école sans dates : tout se choisit, seule la première non close est en cours",
+      "aujourdhui": "2026-11-01",
+      "calendrier": [
+        {"id": "T1", "sousPeriodes": [{"id": "P1", "debut": null}, {"id": "P2", "debut": null}]},
+        {"id": "T2", "sousPeriodes": [{"id": "P3", "debut": null}, {"id": "P4", "debut": null}]}
+      ],
+      "closes": ["P1"],
+      "verrouillees": ["P1"],
+      "renseignees": [],
+      "aExamen": true,
+      "attendu": {
+        "P1": {"statut": "CLOTUREE", "saisissable": false},
+        "P2": {"statut": "EN_COURS", "saisissable": true},
+        "EX:T1": {"statut": "EN_COURS", "saisissable": true},
+        "P3": {"statut": "A_VENIR", "saisissable": true},
+        "P4": {"statut": "A_VENIR", "saisissable": true},
+        "EX:T2": {"statut": "A_VENIR", "saisissable": true}
+      }
+    },
+    {
+      "id": "09d",
+      "description": "avant la rentrée : la première étape",
+      "aujourdhui": "2026-08-10",
+      "calendrier": [
+        {"id": "T1", "sousPeriodes": [{"id": "P1", "debut": "2026-09-01"}, {"id": "P2", "debut": "2026-10-15"}]},
+        {"id": "T2", "sousPeriodes": [{"id": "P3", "debut": "2027-01-05"}, {"id": "P4", "debut": "2027-02-15"}]}
+      ],
+      "closes": [],
+      "verrouillees": [],
+      "renseignees": [],
+      "aExamen": true,
+      "attendu": {
+        "P1": {"statut": "A_VENIR", "saisissable": true},
+        "P2": {"statut": "A_VENIR", "saisissable": false},
+        "EX:T1": {"statut": "A_VENIR", "saisissable": false},
+        "P3": {"statut": "A_VENIR", "saisissable": false},
+        "P4": {"statut": "A_VENIR", "saisissable": false},
+        "EX:T2": {"statut": "A_VENIR", "saisissable": false}
+      }
+    },
+    {
+      "id": "09e",
+      "description": "trimestre clos, le suivant pas commencé : la première non close",
+      "aujourdhui": "2026-12-23",
+      "calendrier": [
+        {"id": "T1", "sousPeriodes": [{"id": "P1", "debut": "2026-09-01"}, {"id": "P2", "debut": "2026-10-15"}]},
+        {"id": "T2", "sousPeriodes": [{"id": "P3", "debut": "2027-01-05"}, {"id": "P4", "debut": "2027-02-15"}]}
+      ],
+      "closes": ["P1", "P2", "EX:T1"],
+      "verrouillees": ["P1", "P2", "EX:T1"],
+      "renseignees": [],
+      "aExamen": true,
+      "attendu": {
+        "P1": {"statut": "CLOTUREE", "saisissable": false},
+        "P2": {"statut": "CLOTUREE", "saisissable": false},
+        "EX:T1": {"statut": "CLOTUREE", "saisissable": false},
+        "P3": {"statut": "A_VENIR", "saisissable": true},
+        "P4": {"statut": "A_VENIR", "saisissable": false},
+        "EX:T2": {"statut": "A_VENIR", "saisissable": false}
+      }
+    },
+    {
+      "id": "09f",
+      "description": "aucun cours à examen : pas de colonne d'examen",
+      "aujourdhui": "2026-10-01",
+      "calendrier": [
+        {"id": "T1", "sousPeriodes": [{"id": "P1", "debut": "2026-09-01"}, {"id": "P2", "debut": "2026-10-15"}]},
+        {"id": "T2", "sousPeriodes": [{"id": "P3", "debut": "2027-01-05"}, {"id": "P4", "debut": "2027-02-15"}]}
+      ],
+      "closes": [],
+      "verrouillees": [],
+      "renseignees": [],
+      "aExamen": false,
+      "attendu": {
+        "P1": {"statut": "EN_COURS", "saisissable": true},
+        "P2": {"statut": "A_VENIR", "saisissable": false},
+        "P3": {"statut": "A_VENIR", "saisissable": false},
+        "P4": {"statut": "A_VENIR", "saisissable": false}
+      }
+    }
+  ]
+}

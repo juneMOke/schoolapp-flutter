@@ -1,44 +1,63 @@
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_question.dart';
 
-/// Les quatre onglets du palmarès (I3).
+/// Les trois onglets du palmarès (spec v2, B).
 enum PalmaresTab {
-  byClass('classe'),
-  grid('grille'),
-  leaders('meilleurs'),
-  branches('branches');
+  proclamation('proclamation'),
+  prizes('prix'),
+  grid('cotes');
 
   const PalmaresTab(this.word);
 
   /// Le mot de l'adresse.
   final String word;
 
-  static PalmaresTab of(String? word) =>
-      values.where((t) => t.word == word).firstOrNull ?? byClass;
+  /// Les mots des onglets d'avant la v2 restent compris.
+  static PalmaresTab of(String? word) => switch (word) {
+    'grille' => grid,
+    'meilleurs' || 'branches' => prizes,
+    _ => values.where((t) => t.word == word).firstOrNull ?? proclamation,
+  };
 }
 
-/// La page telle qu'elle vit dans l'adresse (règle 13) : périmètre, période,
-/// onglet et, pour la grille, la classe affichée. Les mots du périmètre sont
-/// ceux du tableau de bord (`perimetre`, `id`, `cible`).
+/// Pour qui les prix sont décernés (R7) : le niveau de la classe, son cycle,
+/// ou toute l'école.
+enum PalmaresPrizeScope {
+  level('niveau'),
+  cycle('cycle'),
+  school('ecole');
+
+  const PalmaresPrizeScope(this.word);
+  final String word;
+
+  static PalmaresPrizeScope of(String? word) =>
+      values.where((s) => s.word == word).firstOrNull ?? level;
+}
+
+/// La page telle qu'elle vit dans l'adresse (règle 13) : la classe, le temps,
+/// l'onglet, le périmètre des prix et l'élève ouvert.
 ///
-/// Une valeur douteuse retombe sur le défaut : une adresse retouchée à la
-/// main ne fait jamais échouer l'écran. L'ancienne adresse `?classe=…`
-/// (palmarès d'avant la v1) ouvre la classe.
+/// Un lien du tableau de bord peut nommer un périmètre plus large
+/// (`perimetre`, `id`) : il se lit dans [origin], la page en ouvre la
+/// première classe et l'adresse ne garde qu'elle. Une valeur douteuse retombe
+/// sur le défaut.
 class PalmaresPageAddress extends Equatable {
+  static const classParam = 'classe';
   static const cibleParam = 'cible';
+  static const tabParam = 'onglet';
+  static const prizesParam = 'prix';
+  static const studentParam = 'eleve';
   static const scopeParam = 'perimetre';
   static const scopeIdParam = 'id';
-  static const tabParam = 'onglet';
-  static const gridClassParam = 'grille';
-  static const legacyClassParam = 'classe';
 
   static const keys = [
+    classParam,
     cibleParam,
+    tabParam,
+    prizesParam,
+    studentParam,
     scopeParam,
     scopeIdParam,
-    tabParam,
-    gridClassParam,
-    legacyClassParam,
   ];
 
   static final _key = RegExp(r'^[A-Z0-9_:]{1,64}$');
@@ -46,64 +65,67 @@ class PalmaresPageAddress extends Equatable {
     r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$',
   );
 
-  final ResultsQuestion question;
+  final String? classroomId;
+  final String? cibleKey;
   final PalmaresTab tab;
-  final String? gridClassroomId;
+  final PalmaresPrizeScope prizes;
+  final String? studentId;
+
+  /// Le périmètre demandé par un lien, sans classe nommée.
+  final ResultsQuestion? origin;
 
   const PalmaresPageAddress({
-    this.question = ResultsQuestion.opening,
-    this.tab = PalmaresTab.byClass,
-    this.gridClassroomId,
+    this.classroomId,
+    this.cibleKey,
+    this.tab = PalmaresTab.proclamation,
+    this.prizes = PalmaresPrizeScope.level,
+    this.studentId,
+    this.origin,
   });
 
-  static String? _scopeWord(ResultsScope scope) => switch (scope) {
-    ResultsScope.school => null,
-    ResultsScope.cycle => 'cycle',
-    ResultsScope.level => 'niveau',
-    ResultsScope.classroom => 'classe',
-  };
-
-  static ResultsScope _scopeOf(String? word) => switch (word) {
-    'cycle' => ResultsScope.cycle,
-    'niveau' => ResultsScope.level,
-    'classe' => ResultsScope.classroom,
-    _ => ResultsScope.school,
-  };
-
-  /// Une valeur par défaut n'y figure pas. La classe de la grille ne s'écrit
-  /// que sur l'onglet Grille, et seulement si le périmètre n'est pas déjà
-  /// cette classe.
+  /// Une valeur par défaut n'y figure pas ; le périmètre d'un lien non plus.
   Map<String, String?> toParams() => {
-    cibleParam: question.cibleKey,
-    scopeParam: _scopeWord(question.scope),
-    scopeIdParam: question.scope == ResultsScope.school
-        ? null
-        : question.scopeId,
-    tabParam: tab == PalmaresTab.byClass ? null : tab.word,
-    gridClassParam:
-        tab == PalmaresTab.grid && question.scope != ResultsScope.classroom
-        ? gridClassroomId
-        : null,
-    legacyClassParam: null,
+    classParam: classroomId,
+    cibleParam: cibleKey,
+    tabParam: tab == PalmaresTab.proclamation ? null : tab.word,
+    prizesParam: prizes == PalmaresPrizeScope.level ? null : prizes.word,
+    studentParam: studentId,
+    scopeParam: null,
+    scopeIdParam: null,
+  };
+
+  /// Le lien d'une page qui porte la même question (tableau de bord).
+  static Map<String, String> linkTo(ResultsQuestion question) => {
+    cibleParam: ?question.cibleKey,
+    if (question.scope == ResultsScope.classroom)
+      classParam: ?question.scopeId
+    else if (question.scope != ResultsScope.school) ...{
+      scopeParam: question.scope == ResultsScope.cycle ? 'cycle' : 'niveau',
+      scopeIdParam: ?question.scopeId,
+    },
   };
 
   factory PalmaresPageAddress.fromParams(Map<String, String?> values) {
-    var scope = _scopeOf(values[scopeParam]);
-    var id = _uuidOf(values[scopeIdParam]);
-    final legacy = _uuidOf(values[legacyClassParam]);
-    if (values[scopeParam] == null && legacy != null) {
-      scope = ResultsScope.classroom;
-      id = legacy;
-    }
-    if (scope != ResultsScope.school && id == null) scope = ResultsScope.school;
+    final scope = switch (values[scopeParam]) {
+      'cycle' => ResultsScope.cycle,
+      'niveau' => ResultsScope.level,
+      'classe' => ResultsScope.classroom,
+      _ => ResultsScope.school,
+    };
+    final id = _uuidOf(values[scopeIdParam]);
+    final room =
+        _uuidOf(values[classParam]) ??
+        (scope == ResultsScope.classroom ? id : null);
+    final wide = scope == ResultsScope.cycle || scope == ResultsScope.level;
     return PalmaresPageAddress(
-      question: ResultsQuestion(
-        cibleKey: _keyOf(values[cibleParam]),
-        scope: scope,
-        scopeId: scope == ResultsScope.school ? null : id,
-      ),
+      classroomId: room,
+      cibleKey: _keyOf(values[cibleParam]),
       tab: PalmaresTab.of(values[tabParam]),
-      gridClassroomId: _uuidOf(values[gridClassParam]),
+      prizes: PalmaresPrizeScope.of(values[prizesParam]),
+      studentId: _uuidOf(values[studentParam]),
+      origin: room == null && wide && id != null
+          ? ResultsQuestion(scope: scope, scopeId: id)
+          : null,
     );
   }
 
@@ -118,5 +140,12 @@ class PalmaresPageAddress extends Equatable {
   }
 
   @override
-  List<Object?> get props => [question, tab, gridClassroomId];
+  List<Object?> get props => [
+    classroomId,
+    cibleKey,
+    tab,
+    prizes,
+    studentId,
+    origin,
+  ];
 }

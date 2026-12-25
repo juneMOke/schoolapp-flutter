@@ -1,11 +1,14 @@
 import 'dart:async';
 
+import 'package:url_launcher/url_launcher.dart';
+import 'package:school_app_flutter/features/class_results/presentation/widgets/sheet/class_sheet_dialog.dart';
+import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/layout/page_content_width.dart';
 import 'package:school_app_flutter/core/widgets/app_page_background.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_page_header.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
 import 'package:school_app_flutter/features/class_results/presentation/bloc/class_results_cubit.dart';
 import 'package:school_app_flutter/features/class_results/presentation/bloc/class_results_documents_cubit.dart';
@@ -16,14 +19,13 @@ import 'package:school_app_flutter/features/class_results/presentation/widgets/c
 import 'package:school_app_flutter/features/class_results/presentation/widgets/class_results_location.dart';
 import 'package:school_app_flutter/features/classes/presentation/bloc/offline/classroom_offline_bloc.dart';
 import 'package:school_app_flutter/features/classes/presentation/bloc/offline/classroom_offline_event.dart';
-import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_format.dart';
 import 'package:school_app_flutter/core/components/refresh/page_refresh_scope.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Résultats ▸ Résultats par classe — **comment va cette classe, et chacun
 /// de ses élèves ?** Tout est calculé par le serveur (règle 14) sur la
-/// classe et la cible de l'adresse ; la fiche d'un élève est une page à
-/// part, dans la même adresse (`eleve=`).
+/// classe et la cible de l'adresse ; la fiche d'un élève s'ouvre
+/// en fenêtre, dans la même adresse (`eleve=`).
 class ClassResultsPage extends StatelessWidget {
   const ClassResultsPage({super.key});
 
@@ -42,6 +44,45 @@ class ClassResultsView extends StatefulWidget {
 
 class _ClassResultsViewState extends State<ClassResultsView> {
   bool _asked = false;
+  bool _sheetOpen = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // Une adresse qui porte déjà un élève : la question est posée avant que
+    // les écouteurs ne vivent.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(_openSheet());
+    });
+  }
+
+  /// La fenêtre suit la question : un élève l'ouvre, plus d'élève la ferme
+  /// (elle s'en charge). Fermée à la main, elle vide l'adresse.
+  Future<void> _openSheet() async {
+    final sheet = context.read<ClassResultsSheetCubit>();
+    if (_sheetOpen || sheet.state.question == null) return;
+    _sheetOpen = true;
+    await ClassSheetDialog.show(context);
+    _sheetOpen = false;
+    if (!sheet.isClosed && sheet.state.question != null) sheet.clear();
+  }
+
+  /// Changer de temps ne se voit que par le mouvement : on le dit (Q14).
+  void _announce(BuildContext context, ClassResultsState state) {
+    final header = state.results?.entete;
+    if (header == null) return;
+    unawaited(
+      SemanticsService.sendAnnouncement(
+        View.of(context),
+        AppLocalizations.of(context)!.rcvRanksUpdated(header.cibleLibelle),
+        Directionality.of(context),
+      ),
+    );
+  }
+
+  Future<void> _contactAdmin() async {
+    await launchUrl(Uri(scheme: 'mailto', path: AppConstants.supportEmail));
+  }
 
   @override
   void didChangeDependencies() {
@@ -62,12 +103,6 @@ class _ClassResultsViewState extends State<ClassResultsView> {
     unawaited(
       ClassResultsLocation.ask(context, ClassResultsLocation.opening(context)),
     );
-  }
-
-  static String _today(BuildContext context, String? raw) {
-    if (raw == null) return '—';
-    final day = DateTime.tryParse(raw);
-    return day == null ? raw : ResultsFormat.day(context, day);
   }
 
   /// La fiche suit la cible de la page : ses listes sont les mêmes (C19).
@@ -91,7 +126,6 @@ class _ClassResultsViewState extends State<ClassResultsView> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
     return MultiBlocListener(
       listeners: [
         BlocListener<AcademicYearContextBloc, AcademicYearContextState>(
@@ -104,6 +138,18 @@ class _ClassResultsViewState extends State<ClassResultsView> {
               c.status == ClassResultsStatus.success &&
               p.results?.entete.cibleKey != c.results?.entete.cibleKey,
           listener: (context, _) => _followCible(context),
+        ),
+        BlocListener<ClassResultsCubit, ClassResultsState>(
+          listenWhen: (p, c) =>
+              c.status == ClassResultsStatus.success &&
+              p.results != null &&
+              p.classroomId == c.classroomId &&
+              p.generation != c.generation,
+          listener: _announce,
+        ),
+        BlocListener<ClassResultsSheetCubit, ClassResultsSheetState>(
+          listenWhen: (p, c) => p.question == null && c.question != null,
+          listener: (_, _) => unawaited(_openSheet()),
         ),
         BlocListener<ClassResultsSheetCubit, ClassResultsSheetState>(
           listenWhen: (p, c) => p.sheet != c.sheet && c.sheet != null,
@@ -124,25 +170,7 @@ class _ClassResultsViewState extends State<ClassResultsView> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                BlocBuilder<ClassResultsCubit, ClassResultsState>(
-                  buildWhen: (p, c) => p.results?.entete != c.results?.entete,
-                  builder: (context, state) {
-                    final header = state.results?.entete;
-                    return EteeloPageHeader(
-                      eyebrow: l10n.rclEyebrow,
-                      title: l10n.rclTitle,
-                      subtitle: header == null
-                          ? l10n.rtbPageSubtitleNoYear
-                          : l10n.rclSubtitle(
-                              header.anneeScolaire,
-                              _today(context, header.aujourdhui),
-                              header.seuil,
-                            ),
-                    );
-                  },
-                ),
-                const SizedBox(height: AppDimensions.spacingL),
-                const ClassResultsBody(),
+                ClassResultsBody(onContactAdmin: _contactAdmin),
                 const SizedBox(height: AppDimensions.spacingXL),
               ],
             ),

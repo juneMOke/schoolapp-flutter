@@ -50,14 +50,21 @@ abstract class PalmaresFetchCubit<Q, T>
     return query == null ? Future.value() : load(query);
   }
 
+  /// Oublie la réponse : l'onglet la redemandera à sa prochaine ouverture.
+  void forget() {
+    _ticket++;
+    emit(PalmaresFetchState<Q, T>());
+  }
+
   Future<void> load(Q query) async {
     final ticket = ++_ticket;
     emit(
       PalmaresFetchState<Q, T>(
         status: PalmaresFetchStatus.loading,
         query: query,
-        // La réponse précédente reste le temps du chargement.
-        value: state.value,
+        // La réponse reste le temps d'une relecture ; celle d'une autre
+        // question, jamais : elle passerait sous le nouveau titre.
+        value: state.query == query ? state.value : null,
       ),
     );
     final result = await fetch(query);

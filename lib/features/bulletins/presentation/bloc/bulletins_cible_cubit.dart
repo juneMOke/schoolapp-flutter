@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/features/academics/domain/entities/notation/scellement.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_unite.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletins_preparation.dart';
 import 'package:school_app_flutter/features/bulletins/domain/repositories/bulletins_repository.dart';
@@ -78,8 +79,11 @@ class BulletinsCibleCubit extends Cubit<BulletinsCibleState> {
 
   Future<void> load(BulletinsCibleQuestion question) async {
     final unite = question.unite;
-    final scellee = unite.etat == BulletinUniteEtat.scellee;
-    final aVenir = unite.etat == BulletinUniteEtat.aVenir;
+    // Une étape scellée en partie se prépare aussi : ses élèves manquants se
+    // scellent par une reprise.
+    final prepare =
+        unite.etat != BulletinUniteEtat.aVenir &&
+        unite.scellement != Scellement.complet;
     final same =
         state.question?.classroomId == question.classroomId &&
         state.question?.unite.id == unite.id;
@@ -89,15 +93,15 @@ class BulletinsCibleCubit extends Cubit<BulletinsCibleState> {
         resultsStatus: BulletinsCibleStatus.loading,
         // Une relecture de la même case garde ce qui est à l'écran.
         results: same ? state.results : null,
-        prepStatus: scellee || aVenir
-            ? BulletinsCibleStatus.idle
-            : BulletinsCibleStatus.loading,
-        preparation: same && !scellee ? state.preparation : null,
+        prepStatus: prepare
+            ? BulletinsCibleStatus.loading
+            : BulletinsCibleStatus.idle,
+        preparation: same && prepare ? state.preparation : null,
       ),
     );
     await Future.wait([
       _loadResults(question),
-      if (!scellee && !aVenir) _loadPreparation(question),
+      if (prepare) _loadPreparation(question),
     ]);
   }
 

@@ -526,6 +526,11 @@ class AccueilModulesFactory {
           subMenuId: MenuConstants.resultatsBulletinsId,
           title: l10n.bulletinsMenu,
         ),
+        _page(
+          menuId: menuId,
+          subMenuId: MenuConstants.resultatsDocumentsId,
+          title: l10n.docMenu,
+        ),
       ],
     );
   }

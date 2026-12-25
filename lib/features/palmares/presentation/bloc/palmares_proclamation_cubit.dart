@@ -38,6 +38,15 @@ class PalmaresProclamationState extends Equatable {
   ResultsQuestion get answered =>
       proclamation?.entete.base.question ?? question;
 
+  /// La classe de la page ; `null` tant qu'aucune n'est choisie.
+  String? get classroomId =>
+      question.scope == ResultsScope.classroom ? question.scopeId : null;
+
+  /// La cible à garder d'une classe à l'autre : celle des chiffres affichés.
+  String? get shownCible => status == PalmaresLoadStatus.success
+      ? proclamation?.entete.base.cibleKey
+      : question.cibleKey;
+
   @override
   List<Object?> get props => [
     status,
@@ -75,8 +84,11 @@ class PalmaresProclamationCubit extends Cubit<PalmaresProclamationState> {
         academicYearId: academicYearId,
         question: asked,
         corrected: corrected,
-        // Les blocs précédents restent le temps du chargement.
-        proclamation: state.academicYearId == academicYearId
+        // La même classe garde sa liste le temps du chargement ; une autre
+        // classe n'est jamais montrée sous le nom de la première.
+        proclamation:
+            state.academicYearId == academicYearId &&
+                state.answered.scopeId == asked.scopeId
             ? state.proclamation
             : null,
         generation: state.generation,
@@ -99,16 +111,19 @@ class PalmaresProclamationCubit extends Cubit<PalmaresProclamationState> {
           generation: state.generation,
         ),
       ),
-      (value) => emit(
-        PalmaresProclamationState(
-          status: PalmaresLoadStatus.success,
-          academicYearId: academicYearId,
-          question: asked,
-          corrected: corrected,
-          proclamation: value,
-          generation: state.generation + 1,
-        ),
-      ),
+      (value) {
+        final answered = asked.answeredBy(value.entete.base.question);
+        emit(
+          PalmaresProclamationState(
+            status: PalmaresLoadStatus.success,
+            academicYearId: academicYearId,
+            question: answered,
+            corrected: corrected || answered != asked,
+            proclamation: value,
+            generation: state.generation + 1,
+          ),
+        );
+      },
     );
   }
 
@@ -125,7 +140,11 @@ class PalmaresProclamationCubit extends Cubit<PalmaresProclamationState> {
         state.status == PalmaresLoadStatus.success;
     if (settled &&
         state.academicYearId == academicYearId &&
-        (state.question == question || state.answered == question)) {
+        (state.question == question ||
+            // Pendant un chargement, les chiffres affichés sont encore ceux
+            // de la question d'avant : ils ne répondent à rien.
+            (state.status == PalmaresLoadStatus.success &&
+                state.answered == question))) {
       return Future.value();
     }
     return load(academicYearId, question);

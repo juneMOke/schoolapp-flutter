@@ -242,6 +242,7 @@ class MenuConstants {
   static const String resultatsSaisieId = 'resultats-saisie';
   static const String resultatsPalmaresId = 'resultats-palmares';
   static const String resultatsBulletinsId = 'resultats-bulletins';
+  static const String resultatsDocumentsId = 'resultats-documents';
 
   static const String documentsStudentId = 'documents-eleve';
 

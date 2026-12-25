@@ -4,8 +4,13 @@ import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_cell.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_scope.dart';
 
-/// Six apparences, la légende les reprend. [CoteCellLook.of] colore le chiffre
-/// selon `scoreInk` ; une frappe hors barème garde son rouge d'erreur.
+/// L'arrondi d'une case du bulletin.
+const coteCellRadius = BorderRadius.all(
+  Radius.circular(AppDimensions.coteCellRadius),
+);
+
+/// Six apparences. Le chiffre prend l'encre de sa note (`coteScoreInk`) ; une
+/// frappe hors barème garde son rouge d'erreur, cadre et fond compris.
 class CoteCellLook {
   final Color surface;
   final Color border;
@@ -27,6 +32,7 @@ class CoteCellLook {
     required bool focused,
     required bool changed,
     required bool empty,
+    bool large = false,
     Color? scoreInk,
   }) {
     final exam = column.isExamen;
@@ -54,7 +60,8 @@ class CoteCellLook {
         borderWidth: AppDimensions.coteCellStrongBorder,
       );
     }
-    if (empty) {
+    // La grande case garde un cadre plein, même vide (maquette v2).
+    if (empty && !large) {
       return const CoteCellLook(
         surface: AppColors.coteEmptySurface,
         border: AppColors.coteEmptyBorder,

@@ -1,210 +1,126 @@
+import 'package:school_app_flutter/features/resultats/presentation/helpers/resultats_support.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/documents/eteelo_pdf_preview.dart';
-import 'package:school_app_flutter/core/components/results/results_effects.dart';
-import 'package:school_app_flutter/core/components/results/results_panel.dart';
+import 'package:school_app_flutter/core/components/motion/et_rise_in.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_skeleton.dart';
-import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
-import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/core/constants/app_text_styles.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
-import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletin_document_cubit.dart';
-import 'package:school_app_flutter/features/bulletins/presentation/helpers/bulletins_rows.dart';
-import 'package:school_app_flutter/features/bulletins/presentation/widgets/document/bulletins_editions_list.dart';
-import 'package:school_app_flutter/features/bulletins/presentation/widgets/list/bulletins_row_parts.dart';
-import 'package:school_app_flutter/l10n/app_localizations.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_event.dart';
-import 'package:school_app_flutter/features/resultats/presentation/helpers/resultats_support.dart';
+import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_scelle.dart';
+import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletin_document_cubit.dart';
+import 'package:school_app_flutter/features/bulletins/presentation/helpers/bulletins_format.dart';
+import 'package:school_app_flutter/features/bulletins/presentation/helpers/bulletins_rows.dart';
+import 'package:school_app_flutter/features/bulletins/presentation/widgets/document/bulletins_editions_list.dart';
 import 'package:school_app_flutter/features/resultats/presentation/widgets/states/resultats_results_error_state.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_board_text.dart';
+import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// La page d'un bulletin (spec §4.7) : retour à la classe, l'élève
-/// précédent ou suivant dans l'ordre de la liste, la remise, l'impression,
-/// le document lui-même ; arrive par la droite.
+/// La page d'un bulletin (R14), à la place de la liste : l'élève et ses
+/// gestes, ce que remplace un rectificatif, puis le document du serveur.
 class BulletinsDocumentView extends StatelessWidget {
-  final String classe;
-  final String? niveau;
-  final List<BulletinRow> rows;
   final BulletinRow row;
-  final VoidCallback onBack;
-  final ValueChanged<BulletinRow> onGo;
-  final VoidCallback onPrint;
-  final bool printing;
-
-  /// `null` : pas le droit, ou rien à faire pour ce bulletin.
-  final VoidCallback? onDeliver;
-  final VoidCallback? onCancelDelivery;
-  final bool delivering;
+  final Widget head;
   final VoidCallback onRetry;
 
   const BulletinsDocumentView({
     super.key,
-    required this.classe,
-    required this.niveau,
-    required this.rows,
     required this.row,
-    required this.onBack,
-    required this.onGo,
-    required this.onPrint,
-    required this.onDeliver,
-    required this.onCancelDelivery,
+    required this.head,
     required this.onRetry,
-    this.printing = false,
-    this.delivering = false,
   });
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final index = rows.indexWhere((r) => r.key == row.key);
-    final previous = index > 0 ? rows[index - 1] : null;
-    final next = index >= 0 && index < rows.length - 1 ? rows[index + 1] : null;
-    final nav = Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        IconButton(
-          tooltip: l10n.bulletinsPrevious,
-          onPressed: previous == null ? null : () => onGo(previous),
-          icon: const Icon(Icons.chevron_left),
-        ),
-        Text(
-          l10n.bulletinsPosition(index + 1, rows.length),
-          style: AppTextStyles.bodyStrong.copyWith(
-            fontFeatures: const [FontFeature.tabularFigures()],
-          ),
-        ),
-        IconButton(
-          tooltip: l10n.bulletinsNext,
-          onPressed: next == null ? null : () => onGo(next),
-          icon: const Icon(Icons.chevron_right),
-        ),
-      ],
-    );
-    final actions = Wrap(
-      spacing: AppDimensions.spacingS,
-      runSpacing: AppDimensions.spacingS,
-      children: [
-        if (onDeliver != null)
-          EteeloButton.success(
-            label: l10n.bulletinsMarkDelivered,
-            icon: Icons.check,
-            fullWidth: false,
-            isLoading: delivering,
-            onPressed: onDeliver,
-          ),
-        if (onCancelDelivery != null)
-          EteeloButton.ghost(
-            label: l10n.bulletinsCancelDelivery,
-            icon: Icons.undo,
-            fullWidth: false,
-            onPressed: delivering ? null : onCancelDelivery,
-          ),
-        EteeloButton.primary(
-          label: l10n.bulletinsPrintOne,
-          icon: Icons.print_outlined,
-          fullWidth: false,
-          isLoading: printing,
-          onPressed: onPrint,
-        ),
-      ],
-    );
-    return ResultsSlideIn(
-      fromStart: false,
-      child: Container(
-        decoration: ResultsPanel.decoration(
-          radius: AppDimensions.rtbBannerRadius,
-        ),
-        padding: const EdgeInsets.all(AppDimensions.spacingM),
+    final bulletin = row.bulletin;
+    return ResultsBoardText(
+      child: EtRiseIn(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              runSpacing: AppDimensions.spacingS,
-              children: [
-                EteeloButton.ghost(
-                  label: l10n.bulletinsBackToClass(classe),
-                  icon: Icons.arrow_back,
-                  fullWidth: false,
-                  onPressed: onBack,
-                ),
-                nav,
-              ],
-            ),
-            const SizedBox(height: AppDimensions.spacingS),
-            LayoutBuilder(
-              builder: (context, constraints) {
-                final heading = Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      [row.nom, ?row.prenom].join(' '),
-                      style: AppTextStyles.pageTitle.copyWith(
-                        color: AppColors.bleuProfond,
-                      ),
-                    ),
-                    const SizedBox(height: AppDimensions.spacingXS),
-                    Wrap(
-                      spacing: AppDimensions.spacingS,
-                      runSpacing: AppDimensions.spacingXS,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        Text(
-                          [
-                            row.scelle
-                                ? l10n.bulletinsOfficial
-                                : l10n.bulletinsProvisional,
-                            ?niveau,
-                            l10n.bulletinsClassLabel(classe),
-                          ].join(' · '),
-                          style: AppTextStyles.body.copyWith(
-                            color: AppColors.textSecondary,
-                          ),
-                        ),
-                        BulletinsStatePill(row: row),
-                      ],
-                    ),
-                  ],
-                );
-                // Les actions à côté du titre au poste seulement : plus étroit,
-                // deux boutons pleins écraseraient le nom de l'élève.
-                if (constraints.maxWidth < AppBreakpoints.classResultsFullMin) {
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      heading,
-                      const SizedBox(height: AppDimensions.spacingM),
-                      actions,
-                    ],
-                  );
-                }
-                return Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(child: heading),
-                    const SizedBox(width: AppDimensions.spacingM),
-                    Flexible(child: actions),
-                  ],
-                );
-              },
-            ),
-            const SizedBox(height: AppDimensions.spacingM),
+            head,
+            const SizedBox(height: AppSpacing.lg),
+            if (bulletin?.remplace != null) ...[
+              _Rectified(bulletin: bulletin!),
+              const SizedBox(height: AppSpacing.md),
+            ],
             _Document(onRetry: onRetry),
-            BlocBuilder<BulletinDocumentCubit, BulletinDocumentState>(
-              buildWhen: (p, c) => p.editions != c.editions,
-              builder: (context, state) => state.editions.length < 2
-                  ? const SizedBox.shrink()
-                  : Padding(
-                      padding: const EdgeInsets.only(
-                        top: AppDimensions.spacingM,
+            if (bulletin != null)
+              BlocBuilder<BulletinDocumentCubit, BulletinDocumentState>(
+                buildWhen: (p, c) => p.editions != c.editions,
+                builder: (context, state) => state.editions.length < 2
+                    ? const SizedBox.shrink()
+                    : Padding(
+                        padding: const EdgeInsets.only(top: AppSpacing.lg),
+                        child: BulletinsEditionsList(
+                          bulletinId: bulletin.id,
+                          editions: state.editions,
+                        ),
                       ),
-                      child: BulletinsEditionsList(
-                        bulletinId: row.bulletin!.id,
-                        editions: state.editions,
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// « Bulletin rectificatif R1, scellé le … Il remplace le bulletin N° … ».
+class _Rectified extends StatelessWidget {
+  final BulletinScelle bulletin;
+
+  const _Rectified({required this.bulletin});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final old = bulletin.remplace!;
+    final numero = bulletin.numero ?? BulletinsFormat.dash;
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        color: AppColors.rdAlertBlue,
+        borderRadius: AppRadius.brMd,
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.md),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Icon(
+              Icons.info_outline_rounded,
+              size: AppDimensions.rdMedallionIcon,
+              color: AppColors.bleuArdoise,
+            ),
+            const SizedBox(width: AppDimensions.rdFriseGap),
+            Expanded(
+              child: Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: l10n.bulletinsRectifiedLead(
+                        bulletin.rectificatif ?? 1,
+                      ),
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    TextSpan(
+                      text: l10n.bulletinsRectifiedBody(
+                        BulletinsFormat.day(bulletin.scelleLe),
+                        old.rectificatif == null
+                            ? numero
+                            : '$numero-R${old.rectificatif}',
+                        BulletinsFormat.day(old.scelleLe),
                       ),
                     ),
+                  ],
+                ),
+                style: AppTypography.resultsBannerText.copyWith(
+                  color: AppColors.bleuProfond,
+                ),
+              ),
             ),
           ],
         ),

@@ -67,7 +67,13 @@ class CotesLocalDataSource {
       }, conflictAlgorithm: ConflictAlgorithm.replace);
       await txn.update(
         table,
-        {'server_cote': null, 'calculee': null},
+        {
+          'server_cote': null,
+          'server_statut': null,
+          'server_verifiee': 0,
+          'calculee': null,
+          'statut_calcule': null,
+        },
         where:
             'classroom_id = ? AND superseded_at IS NULL '
             'AND (server_updated_at IS NULL OR server_updated_at < ?)',
@@ -77,15 +83,16 @@ class CotesLocalDataSource {
       for (final cell in dto.cellules) {
         batch.rawInsert(
           'INSERT INTO $table (student_id, cours_id, colonne_id, classroom_id, '
-          'examen, server_cote, calculee, server_updated_at) '
-          'VALUES (?, ?, ?, ?, ?, ?, ?, ?) '
+          'examen, server_cote, server_statut, server_verifiee, calculee, '
+          'statut_calcule, server_updated_at) '
+          'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) '
           'ON CONFLICT (student_id, cours_id, colonne_id) DO UPDATE SET '
           'calculee = excluded.calculee, '
-          'server_cote = CASE WHEN $_localIsNewer '
-          'THEN $table.server_cote ELSE excluded.server_cote END, '
-          'server_updated_at = CASE WHEN $_localIsNewer '
-          'THEN $table.server_updated_at '
-          'ELSE excluded.server_updated_at END',
+          'statut_calcule = excluded.statut_calcule, '
+          '${_unlessLocalIsNewer('server_cote')}, '
+          '${_unlessLocalIsNewer('server_statut')}, '
+          '${_unlessLocalIsNewer('server_verifiee')}, '
+          '${_unlessLocalIsNewer('server_updated_at')}',
           [
             cell.studentId,
             cell.coursId,
@@ -93,7 +100,10 @@ class CotesLocalDataSource {
             classroomId,
             cell.nature.code,
             cell.cote,
+            cell.statut?.wire,
+            cell.verifiee ? 1 : 0,
             cell.calculee,
+            cell.statutCalcule?.wire,
             cell.updatedAtMs,
           ],
         );
@@ -101,6 +111,10 @@ class CotesLocalDataSource {
       await batch.commit(noResult: true);
     });
   }
+
+  static String _unlessLocalIsNewer(String column) =>
+      '$column = CASE WHEN $_localIsNewer '
+      'THEN $table.$column ELSE excluded.$column END';
 
   static const String _localIsNewer =
       'COALESCE($table.server_updated_at, 0) > '

@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/features/resultats/presentation/widgets/states/resultats_results_error_state.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
@@ -51,8 +52,8 @@ void main() {
     expect(find.text('Bulletins · Classe 7e A · 2ème période'), findsOneWidget);
     expect(find.text('Bulletins scellés · 2ème période'), findsOneWidget);
     expect(find.text('Remis · 1'), findsOneWidget);
-    expect(find.text('Envoyé aux parents · 1'), findsOneWidget);
-    expect(find.text('Non remis · 9'), findsOneWidget);
+    expect(find.text('Visible par les parents · 2'), findsOneWidget);
+    expect(find.text('Non remis · 10'), findsOneWidget);
     expect(find.textContaining('Prochaine étape à sceller'), findsOneWidget);
     expect(find.text('ELEVE1 Prénom'), findsOneWidget);
   });
@@ -84,7 +85,7 @@ void main() {
     await tester.tap(find.text('Sceller les 11 bulletins'));
     await tester.pumpAndSettle();
     expect(h.repo.closed, isEmpty);
-    await tester.tap(find.byType(CheckboxListTile));
+    await tester.tap(find.byType(Checkbox).last);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Sceller les 11 bulletins'));
     // La clôture tourne (le bouton aussi) : pas d'attente de repos.
@@ -143,14 +144,18 @@ void main() {
     await h.pump(tester);
     await tester.tap(find.text('ELEVE3 Prénom'));
     await tester.pumpAndSettle();
+    expect(h.address['apercu'], 'b3');
+    await tester.tap(find.text('Voir le bulletin'));
+    await tester.pumpAndSettle();
     expect(h.address['eleve'], 'b3');
+    expect(h.address.containsKey('apercu'), isFalse);
     expect(find.text('3 / 11'), findsOneWidget);
     // L'échec passe par l'état d'erreur partagé (réseau : « Réessayer »).
     expect(find.byType(ResultatsResultsErrorState), findsOneWidget);
     await tester.tap(find.byTooltip('Bulletin suivant'));
     await tester.pumpAndSettle();
     expect(h.address['eleve'], 'b4');
-    await tester.tap(find.text('Classe 7e A'));
+    await tester.tap(find.text('Bulletins · Classe 7e A'));
     await tester.pumpAndSettle();
     expect(h.address.containsKey('eleve'), isFalse);
     expect(find.text('Bulletins scellés · 2ème période'), findsOneWidget);
@@ -172,5 +177,91 @@ void main() {
     setTestWindow(tester, const Size(1440, 2400));
     await h.pump(tester);
     expect(find.text('Aucune étape ni période'), findsOneWidget);
+  });
+
+  testWidgets('l\'aperçu : les cours, le voisin, la remise, Échap', (
+    tester,
+  ) async {
+    setTestWindow(tester, const Size(1440, 1200));
+    await h.pump(tester);
+    await tester.tap(find.text('ELEVE1 Prénom'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ce que dit le bulletin'), findsOneWidget);
+    expect(find.text('Mathématiques'), findsOneWidget);
+    // Remis avant-hier : la remise ne s'annule plus.
+    expect(find.text('Marquer comme remis'), findsNothing);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    await tester.pumpAndSettle();
+    expect(h.address['apercu'], 'b2');
+    expect(h.repo.coursAsked, ['b1', 'b2']);
+    await tester.tap(find.text('Marquer comme remis'));
+    await tester.pumpAndSettle();
+    expect(h.repo.delivered.single, ['b2']);
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await tester.pumpAndSettle();
+    expect(find.text('Ce que dit le bulletin'), findsNothing);
+    expect(h.address.containsKey('apercu'), isFalse);
+    expect(find.text('Bulletins scellés · 2ème période'), findsOneWidget);
+  });
+
+  testWidgets('l\'adresse rouvre un aperçu', (tester) async {
+    setTestWindow(tester, const Size(1440, 1200));
+    await h.pump(
+      tester,
+      query: 'classe=11111111-1111-4111-8111-111111111111&etape=p2&apercu=b5',
+    );
+    expect(find.text('Ce que dit le bulletin'), findsOneWidget);
+    expect(h.address['apercu'], 'b5');
+  });
+
+  testAtReferenceFormats('l\'aperçu tient à tous les formats', (
+    tester,
+    format,
+  ) async {
+    await h.pump(
+      tester,
+      query: 'classe=11111111-1111-4111-8111-111111111111&etape=p2&apercu=b2',
+    );
+    expect(find.text('Voir le bulletin'), findsOneWidget);
+  });
+
+  testWidgets('sceller sans examen : le cours est nommé, puis déclaré', (
+    tester,
+  ) async {
+    setTestWindow(tester, const Size(1440, 2400));
+    h.repo.launch = const Left(
+      ApiValidationFailure(
+        code: ApiErrorCode.businessRule,
+        detailCode: 'EXAM_REQUIRED',
+        details: {
+          'cours': [
+            {
+              'coursId': 'geo',
+              'libelle': 'Géographie',
+              'periodeScolaireId': 't1',
+            },
+          ],
+        },
+      ),
+    );
+    await h.pump(tester);
+    await tester.tap(find.text('Préparer le scellement'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sceller les bulletins · 1er trimestre'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sceller les 8 bulletins'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Géographie'), findsWidgets);
+    expect(find.textContaining('Personne n\'a de note d\'examen'), findsOne);
+    await tester.tap(find.text('Sans examen'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Déclarer sans examen'));
+    await tester.pumpAndSettle();
+    expect(h.repo.declared.single.$1, 'geo');
+    // Plus rien ne manque : le refus s'efface, la préparation se relit.
+    expect(
+      find.textContaining('Personne n\'a de note d\'examen'),
+      findsNothing,
+    );
   });
 }

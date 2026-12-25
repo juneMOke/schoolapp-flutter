@@ -43,8 +43,21 @@ class ResultsQuestion extends Equatable {
     this.scopeId,
   });
 
+  /// Sans cible, l'étape à ouvrir est la dernière scellée (règles communes
+  /// §5) ; sans ce mot, le serveur garde son défaut v1.
+  static const defaultCible = 'DERNIERE_SCELLEE';
+
+  /// À l'école, quand ses cycles n'ont pas le même rythme : le serveur répond
+  /// tout de suite sur le premier cycle, au lieu d'un `422` à reposer. Un
+  /// serveur plus ancien l'ignore.
+  static const firstCycleFallback = 'PREMIER_CYCLE';
+
   /// La question sans cible : la page s'ouvre sur ce que le serveur propose.
   static const ResultsQuestion opening = ResultsQuestion();
+
+  /// L'année entière de l'école : la seule cible commune quand ses cycles
+  /// mêlent trimestres, semestres ou étapes.
+  static const ResultsQuestion schoolYear = ResultsQuestion(cibleKey: 'ANNEE');
 
   /// Bien formée : un id hors école, aucun à l'école. Une adresse retouchée
   /// à la main qui ne l'est pas retombe sur l'école.
@@ -63,10 +76,21 @@ class ResultsQuestion extends Equatable {
         scopeId: scope == ResultsScope.school ? null : scopeId,
       );
 
+  /// La question à laquelle [served] répond : l'école demandée, un cycle servi.
+  /// Sinon elle-même.
+  ResultsQuestion answeredBy(ResultsQuestion served) =>
+      scope == ResultsScope.school &&
+          served.scope != ResultsScope.school &&
+          served.isWellFormed
+      ? served
+      : this;
+
   Map<String, dynamic> toQuery(String academicYearId) => {
     'academicYearId': academicYearId,
     'cibleKey': ?cibleKey,
+    if (cibleKey == null) 'defaut': defaultCible,
     'scope': scope.wire,
+    if (scope == ResultsScope.school) 'repli': firstCycleFallback,
     if (scope != ResultsScope.school) 'scopeId': ?scopeId,
   };
 

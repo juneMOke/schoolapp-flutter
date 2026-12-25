@@ -22,6 +22,20 @@ class AppBreakpoints {
 
   static const double detailCompactMax = 760.0;
 
+  /// Résultats par classe : les boutons à côté du titre du bandeau, les
+  /// colonnes de période, puis la courbe et la barre du classement.
+  static const double classHeroInlineMin = 900.0;
+  static const double classRankingScoresMin = 600.0;
+  static const double classRankingFullMin = 900.0;
+
+  /// Largeur reçue sous laquelle les trois repères, encore côte à côte,
+  /// laissent la photo : le titre et le nom prennent toute la carte.
+  static const double classLandmarksAvatarMin = classRankingFullMin;
+
+  /// Un cours sur une ligne, et la fiche d'un élève sur deux colonnes.
+  static const double classCourseRowMin = 560.0;
+  static const double classSheetColumnsMin = 640.0;
+
   /// Champ téléphone d'un tuteur : dès cette largeur, la pastille
   /// « Principal » et les actions se posent à droite du champ (maquette v1).
   static const double guardianPhoneActionsInlineMin = 520.0;
@@ -309,16 +323,18 @@ class AppBreakpoints {
 
   /// En deçà, un téléphone : une colonne à la fois, le total sans jauge, et
   /// plus d'aide clavier.
-  /// Saisie par cours (spec §4.1, largeur de contenu) : Cours · Saisie ·
-  /// En direct au-delà ; en deçà, les chiffres passent dans le ruban collant.
-  static const double coteCourseThreeColMin = 1240.0;
-
-  /// En deçà, la liste des cours devient une liste déroulante au-dessus de
-  /// cartes d'élèves.
+  /// En deçà, la disposition téléphone des pages Résultats : cours en rangée,
+  /// un élève à la fois.
   static const double coteCourseRailMin = 700.0;
 
-  /// En deçà, la grille perd sa colonne « Note / maximum ».
-  static const double coteCourseBarMin = 1100.0;
+  /// Au-delà, la grille de saisie gagne la colonne « Rappel ».
+  static const double coteCourseReminderMin = 1160.0;
+
+  /// Au-delà, la barre du cours tient sur une ligne.
+  static const double coteBarOneLineMin = 760.0;
+
+  /// Au-delà, les boutons du bandeau Résultats tiennent à côté de la bascule.
+  static const double resultsBannerActionsMin = 480.0;
 
   static const double coteGridPhoneMax = dataTableCardsMax;
 
@@ -449,8 +465,18 @@ class AppBreakpoints {
   /// 118, sans le genre).
   static const double palmaresCompactMax = 700.0;
 
-  /// Palmarès : la colonne Mention de la grille n'apparaît qu'au-delà.
-  static const double palmaresMentionColumnMin = 1240.0;
+  /// Largeur de la carte sous laquelle la feuille de cotes resserre Place
+  /// et Élève : à 620 (tablette, menu replié) les noms restent entiers.
+  static const double palmaresGridCompactMax = 520.0;
+
+  /// Palmarès v2 : l'état et ce qui bloque sur une ligne, puis sur deux.
+  static const double palmaresStateRowMin = 860.0;
+  static const double palmaresStateChecksMin = 520.0;
+
+  /// Les prix par branche et la suite de l'excellence : quatre colonnes,
+  /// puis deux.
+  static const double palmaresPrizeFourMin = 900.0;
+  static const double palmaresPrizeTwoMin = 500.0;
 
   // Première inscription v2 : seuils de largeur du panneau de résultats.
   /// Tête de résultats : sous cette largeur de panneau, Excel et PDF passent
@@ -468,4 +494,24 @@ class AppBreakpoints {
   /// Carte de l'étape Pièces : gestes à droite du titre à partir d'ici, sous
   /// le titre en deçà (largeur de la carte, pas de l'écran).
   static const double asstDocInlineMin = 520;
+
+  /// Résultats ▸ Tableau de bord v2 : les filtres sur une ligne, et la
+  /// synthèse à côté de ses compteurs.
+  static const double resultsFiltersRowMin = 600.0;
+  static const double resultsFillSummaryRowMin = 860.0;
+  static const double resultsFillRowMin = 760.0;
+  static const double resultsRateThreeColumnsMin = 900.0;
+  static const double resultsPodiumMin = 280.0;
+  static const double resultsRankRowMin = 440.0;
+
+  /// Bulletins v2 : la liste passe en tableau, puis montre les numéros.
+  static const double bulletinsTableMin = 700;
+  static const double bulletinsNumberMin = 940;
+
+  /// Documents v2 : l'aperçu passe à droite des étapes, et les documents sur
+  /// trois colonnes ; l'historique passe en colonnes.
+  static const double documentsPreviewSideMin = 640;
+  static const double documentsKindMin = 180;
+  static const double documentsSuggestionMin = 260;
+  static const double documentsTableMin = 760;
 }

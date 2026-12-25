@@ -2,7 +2,8 @@ import 'package:school_app_flutter/core/helpers/epoch_iso_helper.dart';
 import 'package:school_app_flutter/core/offline/keyset_page.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_cell.dart';
 
-/// Une cote du flux de la tablette. `valeur` nulle : la cote a été vidée.
+/// Une cote du flux de la tablette. `valeur` nulle sans [statut] : la cote a été
+/// vidée.
 class CoteDeltaDto {
   /// L'identifiant serveur de la ligne : celui que nomme sa pierre tombale.
   final String? id;
@@ -13,6 +14,7 @@ class CoteDeltaDto {
 
   bool get examen => nature == CoteNature.examen;
   final double? valeur;
+  final CoteStatut? statut;
   final int? updatedAtMs;
 
   const CoteDeltaDto({
@@ -22,6 +24,7 @@ class CoteDeltaDto {
     required this.colonneId,
     required this.nature,
     this.valeur,
+    this.statut,
     this.updatedAtMs,
   });
 
@@ -42,6 +45,7 @@ class CoteDeltaDto {
       colonneId: colonne.colonneId,
       nature: colonne.nature,
       valeur: valeur is num ? valeur.toDouble() : null,
+      statut: CoteStatut.tryParse(raw['statut']),
       updatedAtMs: EpochIsoHelper.tryToEpochMs(raw['updatedAt']),
     );
   }

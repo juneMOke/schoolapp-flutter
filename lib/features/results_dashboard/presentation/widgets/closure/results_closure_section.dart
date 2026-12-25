@@ -1,8 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:school_app_flutter/core/components/dialogs/eteelo_reason_dialog.dart';
-import 'package:school_app_flutter/core/constants/app_colors.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/closure/results_restore_exam_dialog.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/closure/results_without_exam_dialog.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
+import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
+import 'package:school_app_flutter/core/auth/module_access_registry.dart';
+import 'package:school_app_flutter/core/auth/permissions.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_class_filling_cubit.dart';
+import 'package:school_app_flutter/router/app_routes_names.dart';
+import 'package:school_app_flutter/core/constants/menu_constants.dart';
+import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_saisie_address.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_list_skeleton.dart';
@@ -14,10 +22,18 @@ import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/closure/results_close_dialog.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/closure/results_closure_history.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/closure/results_closure_line_view.dart';
-import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/states/results_dashboard_error_state.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:uuid/uuid.dart';
+import 'package:get_it/get_it.dart';
+import 'package:go_router/go_router.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_board_card.dart';
+import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_filling.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/closure/results_closed_banner.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/closure/results_reopen_dialog.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/filling/results_missing_dialog.dart';
 
 /// Le bloc Clôture (spec §4.9) : toujours **toute l'école**, quel que soit le
 /// périmètre regardé. Une ligne par rythme ; l'historique des gestes en bas.
@@ -33,6 +49,10 @@ class ResultsClosureSection extends StatefulWidget {
   /// Une clôture ou une réouverture a changé les chiffres.
   final VoidCallback onChanged;
 
+  /// Le palmarès et les bulletins de la période, une fois close.
+  final ValueChanged<String>? onPalmares;
+  final ValueChanged<String>? onReports;
+
   const ResultsClosureSection({
     super.key,
     required this.academicYearId,
@@ -40,6 +60,8 @@ class ResultsClosureSection extends StatefulWidget {
     required this.canClose,
     required this.canReopen,
     required this.onChanged,
+    this.onPalmares,
+    this.onReports,
   });
 
   @override
@@ -83,6 +105,12 @@ class _ResultsClosureSectionState extends State<ResultsClosureSection> {
     final key = state.cibleKey;
     if (state.status == SchoolClosingStatus.done) {
       if (key != null) _closeGestes.remove(key);
+      if ((state.task?.refusees ?? 0) == 0) {
+        AppSnackBar.showSuccess(
+          context,
+          AppLocalizations.of(context)!.rtbClosingDone(state.code ?? ''),
+        );
+      }
       context.read<ResultsClosureCubit>().refresh();
       widget.onChanged();
     } else if (state.status == SchoolClosingStatus.failure) {
@@ -100,10 +128,8 @@ class _ResultsClosureSectionState extends State<ResultsClosureSection> {
     final confirmed = await ResultsCloseDialog.show(
       context,
       ResultsCloseDialog(
-        libelle: line.libelle ?? line.code ?? '',
-        code: line.code ?? '',
-        elevesSansNote: line.elevesSansNote,
-        coursSansNote: line.coursSansNote,
+        line: line,
+        title: _title(AppLocalizations.of(context)!, line),
       ),
     );
     if (!mounted || confirmed != true) return;
@@ -119,28 +145,7 @@ class _ResultsClosureSectionState extends State<ResultsClosureSection> {
 
   Future<void> _reopen(ResultsReopenable target) async {
     final l10n = AppLocalizations.of(context)!;
-    final motif = await EteeloReasonDialog.show(
-      context,
-      EteeloReasonDialog(
-        title: l10n.rtbReopenTitle(target.code),
-        hint: [
-          l10n.rtbReopenHint,
-          if (target.bulletinsRemis > 0)
-            l10n.rtbReopenDelivered(target.bulletinsRemis),
-        ].join(' '),
-        fieldLabel: l10n.rtbReopenMotif,
-        helper: l10n.rtbReopenHelper,
-        requiredError: l10n.rtbReopenMotifRequired,
-        minLength: AppConstants.resultsDashboardReopenMotifMin,
-        minLengthError: l10n.rtbReopenMotifShort(
-          AppConstants.resultsDashboardReopenMotifMin,
-        ),
-        confirmLabel: l10n.rtbReopenCode(target.code),
-        cancelLabel: l10n.rtbCancel,
-        destructive: true,
-        maxLength: AppConstants.resultsDashboardReopenMotifMax,
-      ),
-    );
+    final motif = await ResultsReopenDialog.show(context, target);
     if (!mounted || motif == null || motif.isEmpty) return;
     final cubit = context.read<ResultsClosureCubit>();
     final geste = _reopenGestes.putIfAbsent(target.cibleKey, _uuid.v4);
@@ -160,17 +165,143 @@ class _ResultsClosureSectionState extends State<ResultsClosureSection> {
       widget.onChanged();
     } else {
       AppSnackBar.showError(context, switch (failure) {
-        ResultsReopenFailure.notLast => l10n.rtbReopenNotLast,
-        ResultsReopenFailure.published => l10n.rtbReopenPublished,
+        ResultsReopenFailure.notLast => l10n.rtbReopenNotLast(
+          ResultsUnitScope.of(context),
+        ),
+        ResultsReopenFailure.published => l10n.rtbReopenPublished(
+          ResultsUnitScope.of(context),
+        ),
         ResultsReopenFailure.motifRequired => l10n.rtbReopenMotifShort(
           AppConstants.resultsDashboardReopenMotifMin,
         ),
-        ResultsReopenFailure.forbidden => l10n.rtbReopenForbidden,
+        ResultsReopenFailure.forbidden => l10n.rtbReopenForbidden(
+          ResultsUnitScope.of(context),
+        ),
         ResultsReopenFailure.network => l10n.rtbReopenNetwork,
-        _ => cubit.state.reopenMessage ?? l10n.rtbReopenImpossible,
+        _ =>
+          cubit.state.reopenMessage ??
+              l10n.rtbReopenImpossible(ResultsUnitScope.of(context)),
       });
     }
     cubit.clearReopen();
+  }
+
+  Future<void> _withoutExam(
+    ResultsMissingExams classe,
+    ResultsMissingExam exam,
+  ) async {
+    final motif = await ResultsWithoutExamDialog.show(
+      context,
+      ResultsWithoutExamDialog(classe: classe.classe, exam: exam),
+    );
+    if (!mounted || motif == null) return;
+    final failure = await context
+        .read<ResultsClosureCubit>()
+        .declareWithoutExam(exam, motif: motif);
+    if (!mounted) return;
+    final l10n = AppLocalizations.of(context)!;
+    if (failure == null) {
+      AppSnackBar.showSuccess(context, l10n.rdNoExamDone(exam.libelle));
+      widget.onChanged();
+    } else {
+      AppSnackBar.showError(
+        context,
+        ResultsWithoutExamDialog.message(
+          l10n,
+          failure,
+          unit: ResultsUnitScope.of(context),
+        ),
+      );
+    }
+  }
+
+  /// L'examen d'un cours déclaré « sans examen » compte de nouveau.
+  Future<void> _restoreExam(
+    ResultsMissingExams classe,
+    ResultsMissingExam exam,
+  ) async {
+    final confirmed = await ResultsRestoreExamDialog.show(
+      context,
+      ResultsRestoreExamDialog(classe: classe.classe, course: exam.libelle),
+    );
+    if (!mounted || confirmed != true) return;
+    final failure = await context.read<ResultsClosureCubit>().restoreExam(exam);
+    if (!mounted) return;
+    final l10n = AppLocalizations.of(context)!;
+    if (failure == null) {
+      AppSnackBar.showSuccess(context, l10n.rdExamRestored(exam.libelle));
+      widget.onChanged();
+    } else {
+      AppSnackBar.showError(
+        context,
+        ResultsWithoutExamDialog.message(
+          l10n,
+          failure,
+          unit: ResultsUnitScope.of(context),
+        ),
+      );
+    }
+  }
+
+  /// « Clôturer la 5ème période » ; un trimestre ou un semestre est masculin.
+  static String _title(AppLocalizations l10n, ResultsClosureLine line) {
+    final label = line.libelle;
+    if (label == null) return l10n.rtbCloseCode(line.code ?? '');
+    return switch (line.uniteCloture) {
+      'PERIODE' => l10n.rdCloseThe(label),
+      'ETAPE' => l10n.rdCloseTheStage(label),
+      _ => l10n.rtbClosureTitle(label),
+    };
+  }
+
+  /// « Ce qui manque » d'une classe, sur l'étape à clore.
+  Future<void> _missing(ResultsClosureLine line, ResultsClassReadiness c) {
+    final canEnter = PermissionGate.allowsAccess(
+      context,
+      const ModuleAccess([Perm.academicsGradeEnter]),
+    );
+    return ResultsMissingDialog.show(
+      context,
+      cubit: GetIt.instance.get<ResultsClassFillingCubit>,
+      dialog: ResultsMissingDialog(
+        classroomId: c.classroomId,
+        cibleKey: line.cibleKey,
+        classe: ResultsClassFill(
+          classroomId: c.classroomId,
+          name: c.classe,
+          state: c.etat,
+          counts: ResultsFillCounts(
+            percent: c.saisiePercent == null
+                ? null
+                : c.saisiePercent! >= 100
+                ? 100
+                : c.saisiePercent!.round().clamp(0, 99),
+            missing: c.notesManquantes,
+            emptyCourses: c.coursVides,
+            partialCourses: c.coursIncomplets,
+            incompleteStudents: c.elevesIncomplets + c.elevesSansNote,
+          ),
+        ),
+        level: '',
+        stage: ResultsFillStage(
+          cibleKey: line.cibleKey,
+          code: line.code,
+          label: line.libelle,
+        ),
+        onEnter: canEnter
+            ? () => context.go(
+                Uri(
+                  path: AppRoutesNames.homeSubMenuPath(
+                    MenuConstants.resultatsSaisieId,
+                  ),
+                  queryParameters: {CoteSaisieAddress.classe: c.classroomId},
+                ).toString(),
+              )
+            : null,
+        // La relance part du Remplissage, qui sait si elle est disponible.
+        canRemind: false,
+      ),
+    );
   }
 
   /// Les cases du rythme d'une ligne : la frise qui partage ses cycles.
@@ -206,53 +337,92 @@ class _ResultsClosureSectionState extends State<ResultsClosureSection> {
           final lines = board?.lignes ?? const <ResultsClosureLine>[];
           final single = lines.length == 1 ? lines.first : null;
           final allClosed = board?.toutesCloturees ?? false;
-          return ResultsPanel(
-            icon: Icons.lock_outline,
-            tone: AppColors.textSecondary,
-            toneSoft: AppColors.surfaceAlt,
-            title: allClosed
-                ? l10n.rtbClosureAllClosedTitle
-                : single?.libelle != null
-                ? l10n.rtbClosureTitle(single!.libelle!)
-                : l10n.rtbClosureTitleMany,
-            subtitle: allClosed
-                ? l10n.rtbClosureAllClosedText
-                : l10n.rtbClosureSubtitle,
-            child: switch (state.status) {
-              ResultsClosureStatus.failure when board == null =>
-                ResultsDashboardErrorState(
-                  failure: state.failure!,
-                  onRetry: () => context.read<ResultsClosureCubit>().refresh(),
+          return ResultsBoardCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ResultsBoardHead(
+                  icon: Icons.lock_outline_rounded,
+                  ink: AppColors.rdLockInk,
+                  soft: AppColors.rdLockSoft,
+                  line: AppColors.rdLockLine,
+                  title: allClosed
+                      ? l10n.rtbClosureAllClosedTitle(
+                          ResultsUnitScope.of(context),
+                        )
+                      : single?.libelle != null
+                      ? _title(l10n, single!)
+                      : l10n.rtbClosureTitleMany(ResultsUnitScope.of(context)),
+                  subtitle: allClosed
+                      ? l10n.rtbClosureAllClosedText
+                      : l10n.rdCloseSubtitle(ResultsUnitScope.of(context)),
                 ),
-              _ when board == null => const EteeloListSkeleton(rowCount: 3),
-              _ => BlocBuilder<SchoolClosingCubit, SchoolClosingState>(
-                builder: (context, closing) => Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    for (final (i, line) in lines.indexed) ...[
-                      if (i > 0)
-                        const SizedBox(height: AppDimensions.spacingXL),
-                      ResultsClosureLineView(
-                        line: line,
-                        cases: _casesOf(line),
-                        closing: closing,
-                        caption: lines.length > 1
-                            ? line.cycles.map((c) => c.libelle).join(' · ')
-                            : null,
-                        onClose: widget.canClose ? () => _close(line) : null,
-                        onReopen: widget.canReopen && line.rouvrable != null
-                            ? () => _reopen(line.rouvrable!)
-                            : null,
-                      ),
-                    ],
-                    if (board.historique.isNotEmpty) ...[
-                      const SizedBox(height: AppDimensions.spacingM),
-                      ResultsClosureHistory(events: board.historique),
-                    ],
-                  ],
-                ),
-              ),
-            },
+                switch (state.status) {
+                  ResultsClosureStatus.failure when board == null =>
+                    ResultsDashboardErrorState(
+                      failure: state.failure!,
+                      onRetry: () =>
+                          context.read<ResultsClosureCubit>().refresh(),
+                    ),
+                  _ when board == null => const EteeloListSkeleton(rowCount: 3),
+                  _ => BlocBuilder<SchoolClosingCubit, SchoolClosingState>(
+                    builder: (context, closing) => Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (final (i, line) in lines.indexed) ...[
+                          if (i > 0)
+                            const SizedBox(
+                              height: AppDimensions.rdStatColumnGap,
+                            ),
+                          ResultsClosureLineView(
+                            line: line,
+                            cases: _casesOf(line),
+                            closing: closing,
+                            onClass: (c) => _missing(line, c),
+                            onWithoutExam: widget.canClose
+                                ? _withoutExam
+                                : null,
+                            onRestoreExam: widget.canClose
+                                ? _restoreExam
+                                : null,
+                            caption: lines.length > 1
+                                ? line.cycles.map((c) => c.libelle).join(' · ')
+                                : null,
+                            onClose: widget.canClose
+                                ? () => _close(line)
+                                : null,
+                            onReopen: widget.canReopen && line.rouvrable != null
+                                ? () => _reopen(line.rouvrable!)
+                                : null,
+                          ),
+                        ],
+                        if (closing.status == SchoolClosingStatus.done &&
+                            (closing.task?.refusees ?? 0) == 0) ...[
+                          const SizedBox(height: AppDimensions.rdTilePad),
+                          ResultsClosedBanner(
+                            code: closing.code ?? '',
+                            onPalmares:
+                                closing.cibleKey == null ||
+                                    widget.onPalmares == null
+                                ? null
+                                : () => widget.onPalmares!(closing.cibleKey!),
+                            onReports:
+                                closing.cibleKey == null ||
+                                    widget.onReports == null
+                                ? null
+                                : () => widget.onReports!(closing.cibleKey!),
+                          ),
+                        ],
+                        if (board.historique.isNotEmpty) ...[
+                          const SizedBox(height: AppSpacing.md),
+                          ResultsClosureHistory(events: board.historique),
+                        ],
+                      ],
+                    ),
+                  ),
+                },
+              ],
+            ),
           );
         },
       ),

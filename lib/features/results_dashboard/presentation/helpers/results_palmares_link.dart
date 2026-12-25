@@ -8,14 +8,10 @@ import 'package:school_app_flutter/router/app_routes_names.dart';
 /// Ouvre la page Palmarès sur [question] (I12) : même périmètre, même
 /// période que le tableau de bord.
 void openPalmaresPage(BuildContext context, ResultsQuestion question) {
-  final params = PalmaresPageAddress(question: question).toParams();
   context.go(
     Uri(
       path: AppRoutesNames.homeSubMenuPath(MenuConstants.resultatsPalmaresId),
-      queryParameters: {
-        for (final e in params.entries)
-          if (e.value != null) e.key: e.value,
-      },
+      queryParameters: PalmaresPageAddress.linkTo(question),
     ).toString(),
   );
 }

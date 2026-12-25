@@ -215,6 +215,19 @@ class AppColors {
   // Le plateau sombre des onglets, et le compteur de l'onglet choisi.
   static const enrollmentBannerTabTray = Color(0x40061724);
   static const enrollmentBannerTabBadgeSelected = Color(0x140E2D42);
+
+  // Le bandeau sombre des pages Résultats v2 : listes, pastilles de classe,
+  // frise des étapes.
+  static const resultsBannerField = Color(0x800A2233);
+  static const resultsBannerLine = Color(0x38FAFAF7);
+  static const resultsBannerSaved = feeStatusPaidOnDark;
+  static const resultsBannerWarning = Color(0xFFF0CF8E);
+  static const resultsBannerDanger = Color(0xFFF3A99C);
+  static const resultsBannerClosedSurface = Color(0x268FD0A3);
+  static const resultsBannerClosedLine = Color(0x738FD0A3);
+  static const resultsFriseTrack = Color(0x26FAFAF7);
+  static const resultsFriseOnGoldTrack = Color(0x330E2D42);
+
   static const enrollmentStatsCardSurface = surfaceRaised;
   static const enrollmentStatsChartGrid = border;
 
@@ -811,9 +824,17 @@ class AppColors {
   static const coteEmptyBorder = Color(0xFFC3CDD5);
   static const coteExamSurface = Color(0xFFFFFBF2);
   static const coteExamBorder = Color(0xFFE8D9B0);
+  static const coteExamHeader = Color(0xFFFBF5EA);
 
   /// L'encre de l'examen, 5,0:1 sur [coteExamSurface].
   static const coteExamInk = Color(0xFF8A6A1F);
+
+  /// Une case clôturée : grise, son filet gardé.
+  static const coteLockedSurface = Color(0xFFF2F3F6);
+
+  /// Les filets de la ligne sombre du total : entre zones, entre colonnes.
+  static const coteTotalRule = Color(0xFF4B677D);
+  static const coteTotalRuleSoft = Color(0xFF27465B);
   static const coteInvalidSurface = Color(0xFFFAECEA);
 
   /// Une cellule remplacée par une écriture plus récente, le temps de le voir.
@@ -830,8 +851,6 @@ class AppColors {
   static const coteHeaderKpiBorder = Color(0x24FAFAF7);
 
   // Saisie des notes — teintes des domaines du bulletin, par rotation.
-  /// Les colonnes de maxima : ni une note, ni un total.
-  static const coteMaxSurface = Color(0xFFE4ECF3);
   static const coteDomainTerreSoft = Color(0xFFF8EEE6);
   static const coteDomainVertSoft = Color(0xFFEDF5EF);
   static const coteDomainPrune = Color(0xFF7A4E68);
@@ -1097,16 +1116,6 @@ class AppColors {
   static const bulletinNextSoft = terreCuiteSoft;
   static const bulletinNextInk = terreCuiteDark;
 
-  /// « Pas encore ».
-  static const bulletinLaterSoft = papier;
-  static const bulletinLaterInk = textSecondary;
-
-  /// Les trois premières places en plein, les autres en voile, les non
-  /// classés en gris.
-  static const bulletinPodium = bleuProfond;
-  static const bulletinRankSoft = bleuArdoiseSoft;
-  static const bulletinUnrankedSoft = border;
-
   // ── Résultats ▸ Tableau de bord ────────────────────────────────────────────────
   /// « Clôturée » : le voile du vert savane (statut, pastille d'écart en hausse).
   static const rtbClosedSoft = Color(0xFFE6F0E8);
@@ -1289,6 +1298,7 @@ class AppColors {
 
   /// Le ruban collant : blanc légèrement transparent.
   static const coteRibbonSurface = Color(0xF2FFFFFF);
+  static const coteOneFooter = Color(0xFFFAFCFE);
   static const coteRibbonShadow = Color(0x1A16324F);
 
   /// « Sous la moitié » quand il y en a : l'ocre pâle.
@@ -1301,6 +1311,8 @@ class AppColors {
   static const coteGridZebra = Color(0xFFF9FBFC);
 
   /// Le message « cours complet ».
+  static const coteEnteredSurface = Color(0xFFE4F0E6);
+  static const coteStatutSurface = Color(0xFFF1EDE6);
   static const coteCompleteSurface = Color(0xFFEEF5EF);
   static const coteCompleteBorder = Color(0xFFCFE2D4);
 
@@ -1562,4 +1574,119 @@ class AppColors {
   static const finReceiptSwitchOn = Color(0xFF2F7A4A);
   static const finReceiptSwitchOff = Color(0xFFC9D3DA);
   static const finReceiptNote = Color(0xFFF1F6F2);
+
+  // --- Résultats ▸ Tableau de bord v2 (relevés sur la maquette) ---
+  static const rdReady = Color(0xFF3D8B57);
+  static const rdReadyInk = Color(0xFF2F7A4A);
+  static const rdReadySoft = Color(0xFFE7F4EC);
+  static const rdReadyCell = Color(0xFFB0D1BE);
+  static const rdReadyLine = Color(0xFFD5EADC);
+  static const rdReadyWash = Color(0xFFF5FAF6);
+  static const rdAlmost = orDoux;
+  static const rdAlmostInk = Color(0xFF8A5A00);
+  static const rdAlmostSoft = Color(0xFFFBF1DF);
+  static const rdAlmostCell = Color(0xFFF0D7AF);
+  static const rdAlmostLine = Color(0xFFF0DDB4);
+  static const rdLate = Color(0xFFC3523F);
+  static const rdLateInk = Color(0xFFA93226);
+  static const rdLateSoft = Color(0xFFFBE9E6);
+  static const rdLateCell = Color(0xFFE9B8B0);
+  static const rdNeutral = Color(0xFF9FB0BC);
+  static const rdNeutralInk = Color(0xFF5E6E7A);
+  static const rdNeutralSoft = Color(0xFFEEF2F5);
+  static const rdNeutralCell = Color(0xFFDCE4EA);
+  static const rdFigure = Color(0xFFF1EDE2);
+  static const rdMedallion = Color(0xFFF1ECE0);
+  static const rdMedallionBorder = Color(0xFFE0D7BF);
+  static const rdMedallionInk = Color(0xFF8A5A00);
+  static const rdLockSoft = Color(0xFFECECE9);
+  static const rdLockLine = Color(0xFFB9BDC0);
+  static const rdLockInk = Color(0xFF4A4A44);
+  static const rdTrackNow = Color(0xFFD98A17);
+  static const rdTrackNowHalo = Color(0xFFFBE9CD);
+  static const rdTrackNext = Color(0xFFC9C5B9);
+  static const rdTrackRail = Color(0xFFE6E2D7);
+  static const rdWarnSurface = Color(0xFFFCF1DD);
+  static const rdWarnLine = Color(0xFFEBCB8B);
+  static const rdMedalGold = [Color(0xFFF1C978), Color(0xFFC98F2E)];
+  static const rdMedalSilver = [Color(0xFFE6EAEE), Color(0xFFA3ADB9)];
+  static const rdMedalBronze = [Color(0xFFE9B08C), Color(0xFFB06436)];
+  static const rdMedalGoldInk = Color(0xFF5E3D06);
+  static const rdPodiumFirst = [Color(0xFFFFF8E8), Color(0xFFFFFDF8)];
+  static const rdPodiumLine = Color(0xFFEBCB8B);
+  static const rdPodiumGlow = Color(0x33D9A24B);
+  static const rdRateWash = Color(0xFFEAF5EE);
+  static const rdCurveFill = Color(0xFFE9F3EC);
+  static const rdAlertRed = Color(0xFFFCEEEC);
+  static const rdAlertRedLine = Color(0xFFF1CFC9);
+  static const rdAlertOchre = Color(0xFFFDF7EA);
+  static const rdAlertOchreLine = Color(0xFFF0E0BC);
+  static const rdAlertClay = Color(0xFFFBF1EC);
+  static const rdAlertClayLine = Color(0xFFEFD5C8);
+  static const rdAlertBlue = Color(0xFFEFF4F8);
+  static const rdAlertBlueLine = Color(0xFFD5E0EA);
+  static const rdOpenBorder = Color(0xFFC9D8E4);
+  static const rdHeadOpen = Color(0xFFF6FAFD);
+  static const rdRowLine = Color(0xFFEDF0F3);
+  static const rdEye = Color(0xFFEFF4F8);
+  static const rdSheet = Color(0xFFF6F8FA);
+  static const rdSelectBorder = Color(0xFFD9E3EA);
+  static const rdTileAverage = Color(0xFF99C1DA);
+  static const rdTileRate = Color(0xFF9DCEB0);
+  static const rdTileEntry = Color(0xFFE9C082);
+  static const rdTileTrack = Color(0x2EFFFFFF);
+  static const rdTileUp = Color(0xFF93D2AB);
+  static const rdFriseSelectedVeil = Color(0x29D9A24E);
+  static const rdFriseShadow = Color(0x59D9A24E);
+  static const rdBadgeSoft = Color(0xFFFBEAE7);
+
+  // Résultats par classe v2 (maquette).
+  static const rcvThresholdTick = Color(0x400A2233);
+  static const rcvHeadDark = Color(0xFF9C4A22);
+  static const rcvHeatBand = Color(0xFFF1F6FA);
+  static const rcvMentionVeil = Color(0x4DD9A24E);
+  static const rcvMentionInk = Color(0xFFF6D59A);
+  static const rcvUnderWash = Color(0xFFFFFBFA);
+  static const rcvRiseWash = Color(0xFFE4F2E9);
+  static const rcvDropWash = Color(0xFFFBE5E1);
+  static const rcvNearWash = Color(0xFFF9ECD2);
+
+  // Palmarès v2 : les rubans de mention (trait, encre, fond).
+  static const rpvGold = Color(0xFFC9A050);
+  static const rpvGoldInk = Color(0xFF7A5410);
+  static const rpvGoldSoft = Color(0xFFFAEED8);
+  static const rpvGreen = Color(0xFF4C8A5F);
+  static const rpvGreenInk = Color(0xFF1F5A38);
+  static const rpvGreenSoft = Color(0xFFE5F0E9);
+  static const rpvBlue = Color(0xFF2E6488);
+  static const rpvBlueInk = Color(0xFF1C4E70);
+  static const rpvBlueSoft = Color(0xFFDEEDF4);
+  static const rpvSlate = Color(0xFF8796A5);
+  static const rpvSlateInk = Color(0xFF46525C);
+  static const rpvSlateSoft = Color(0xFFEDEFF3);
+  static const rpvRed = Color(0xFFD8736C);
+  static const rpvRedInk = Color(0xFFA93226);
+  static const rpvRedSoft = Color(0xFFFBE4E2);
+  static const rpvHeadWash = Color(0xFFFDF8EE);
+  static const rpvTotalWash = Color(0xFFFAF7F0);
+  static const rpvWatermark = Color(0x0DB85C2C);
+  static const rpvCellBelow = Color(0xFFFBF1F1);
+  static const rpvRowWash = Color(0xFFFAFCFE);
+  static const rpvUnrankedWash = Color(0xFFFAFAF8);
+  static const rpvFootWash = Color(0xFFECF3F6);
+  static const rpvCeremonyCenter = Color(0xFF1A4668);
+  static const rpvCeremonyEdge = Color(0xFF0A2136);
+
+  // ── Résultats ▸ Documents v2 : une encre par document ────────────────────
+  static const docBulletins = bleuArdoise;
+  static const docFiche = coteDomainPrune;
+  static const docPalmares = terreCuite;
+  static const docCotes = rdAlmostInk;
+  static const docClassement = info;
+  static const docEvolution = Color(0xFF3F6B4B);
+  static const docPrix = Color(0xFFAE7630);
+  static const docOutdatedGauge = Color(0xFFF1A79A);
+  static const docCta = [Color(0xFFC46C37), Color(0xFFB4562A)];
+  static const docCtaShadow = Color(0x40B85C2B);
+  static const docCardLine = Color(0xFFE6EAEE);
 }

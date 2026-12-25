@@ -57,6 +57,13 @@ class ResultatsEditionsApi {
   Future<PrintableDocument> leadersPdf(Map<String, dynamic> query) =>
       pdfAt(AppConstants.palmaresLeadersPdfEndpoint, query, 'meilleurs.pdf');
 
+  /// ⚠️ Pièce PA : chaque appel consomme un numéro.
+  Future<PrintableDocument> branchesPdf(Map<String, dynamic> query) => pdfAt(
+    AppConstants.palmaresBranchesPdfEndpoint,
+    query,
+    'prix-par-branche.pdf',
+  );
+
   /// Un onglet par classe, non numéroté.
   Future<ClassResultsSpreadsheet> proclamationXlsx(
     Map<String, dynamic> query,
@@ -112,6 +119,16 @@ class ResultatsEditionsApi {
     ),
     {'vierge': vierge},
     'fiche-centralisatrice.pdf',
+  );
+
+  Future<PrintableDocument> ficheEtape(
+    String classroomId, {
+    required String colonneId,
+    required bool examen,
+  }) => pdfAt(
+    AppConstants.ficheEtapeEndpoint.replaceFirst('{classroomId}', classroomId),
+    {examen ? 'periodeScolaireId' : 'sousPeriodeId': colonneId},
+    'fiche-etape.pdf',
   );
 
   Future<PrintableDocument> fichesClasse(

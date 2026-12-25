@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/core/constants/app_text_styles.dart';
+import 'package:school_app_flutter/core/helpers/pointer_target.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_unite.dart';
 import 'package:school_app_flutter/features/bulletins/presentation/helpers/bulletins_format.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// « Scellez d'abord : 2ème trimestre (avec l'examen). Y aller » : l'étape
-/// à sceller avant celle-ci, et le chemin pour y aller.
+/// « Scellez d'abord : 2ème trimestre (avec l'examen). Y aller » (R4).
 class BulletinsSealFirst extends StatelessWidget {
   final BulletinUnite etape;
   final VoidCallback onGo;
@@ -26,19 +27,19 @@ class BulletinsSealFirst extends StatelessWidget {
       type: MaterialType.transparency,
       child: InkWell(
         onTap: onGo,
-        borderRadius: AppRadius.brPill,
+        borderRadius: AppRadius.brSm,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            minHeight: AppDimensions.minTouchTarget,
+          constraints: BoxConstraints(
+            minHeight: pointerTarget(context, AppSpacing.xl),
           ),
           child: Row(
             children: [
               const Icon(
-                Icons.lock_outline,
-                size: AppDimensions.detailMiniIconSize,
+                Icons.lock_outline_rounded,
+                size: AppDimensions.buStepIcon,
                 color: AppColors.textSecondary,
               ),
-              const SizedBox(width: AppDimensions.spacingXS),
+              const SizedBox(width: AppSpacing.tight),
               Expanded(
                 child: Text.rich(
                   TextSpan(
@@ -46,10 +47,7 @@ class BulletinsSealFirst extends StatelessWidget {
                       TextSpan(text: l10n.bulletinsPrepSealFirstLead),
                       TextSpan(
                         text: BulletinsFormat.uniteAvecExamen(l10n, etape),
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.textPrimary,
-                        ),
+                        style: const TextStyle(fontWeight: FontWeight.w700),
                       ),
                       const TextSpan(text: '. '),
                       TextSpan(
@@ -62,7 +60,7 @@ class BulletinsSealFirst extends StatelessWidget {
                       ),
                     ],
                   ),
-                  style: AppTextStyles.caption.copyWith(
+                  style: AppTypography.resultsBannerText.copyWith(
                     color: AppColors.textSecondary,
                   ),
                 ),

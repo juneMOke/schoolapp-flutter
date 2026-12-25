@@ -37,6 +37,8 @@ class EvalCreationCascade extends StatelessWidget {
             onChanged: onPeriodeChanged,
             errorText: rules.isPeriodeClosed
                 ? l10n.evalCreateClosedPeriodError
+                : rules.isExamenAbsent
+                ? l10n.evalCreateNoExamError
                 : null,
             items: [
               for (final p in rules.periodes)

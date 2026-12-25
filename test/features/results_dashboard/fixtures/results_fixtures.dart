@@ -3,6 +3,8 @@ import 'dart:io';
 
 import 'package:school_app_flutter/features/results_dashboard/data/wire/results_closure_wire.dart';
 import 'package:school_app_flutter/features/results_dashboard/data/wire/results_dashboard_wire.dart';
+import 'package:school_app_flutter/features/results_dashboard/data/wire/results_filling_wire.dart';
+import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_filling.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_closure.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_dashboard.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_students.dart';
@@ -39,3 +41,13 @@ ResultsStudentsPage studentsPage() =>
 
 SchoolLeaders schoolLeaders() =>
     ResultsClosureWire.leaders(resultsJson('leaders'));
+
+ResultsFilling schoolFilling() =>
+    ResultsFillingWire.filling(resultsJson('filling'));
+
+ResultsClassFilling classFilling() =>
+    ResultsFillingWire.classFilling(resultsJson('class_filling'));
+
+/// La page telle que le serveur du lot 2 la rend.
+ResultsDashboard schoolDashboardV2() =>
+    ResultsDashboardWire.dashboard(resultsJson('dashboard_school_v2'));

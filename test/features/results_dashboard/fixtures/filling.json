@@ -1,0 +1,113 @@
+{
+  "entete": {
+    "cibleKey": "TRIMESTER:SOUS_PERIODE:5",
+    "code": "P5",
+    "libelle": "5ème période",
+    "examen": false,
+    "statut": "EN_COURS",
+    "situationAt": "2027-04-15T10:00:00Z",
+    "toutCloture": false,
+    "relanceDisponible": false
+  },
+  "synthese": {
+    "attendues": 286,
+    "renseignees": 247,
+    "pourcentage": 86,
+    "notesManquantes": 39,
+    "coursVides": 2,
+    "coursIncomplets": 3,
+    "elevesIncomplets": 11,
+    "classes": 2,
+    "pretes": 1,
+    "presque": 0,
+    "enRetard": 1
+  },
+  "niveaux": [
+    {
+      "levelId": "l7",
+      "libelle": "7ème (CTEB)",
+      "cycleId": "cy2",
+      "classes": 2,
+      "pretes": 1,
+      "attendues": 286,
+      "renseignees": 247,
+      "pourcentage": 86,
+      "notesManquantes": 39,
+      "coursVides": 2,
+      "coursIncomplets": 3,
+      "elevesIncomplets": 11,
+      "lignes": [
+        {
+          "classroomId": "c1a55000-0000-0000-0000-00000000000b",
+          "nom": "7e B",
+          "effectif": 11,
+          "cours": 13,
+          "etat": "EN_RETARD",
+          "attendues": 143,
+          "renseignees": 104,
+          "pourcentage": 72,
+          "notesManquantes": 39,
+          "coursVides": 2,
+          "coursIncomplets": 3,
+          "elevesIncomplets": 11,
+          "manques": [
+            {
+              "coursId": "h",
+              "libelle": "Histoire",
+              "elevesSansNote": 11,
+              "vide": true
+            },
+            {
+              "coursId": "i",
+              "libelle": "Informatique",
+              "elevesSansNote": 11,
+              "vide": true
+            },
+            {
+              "coursId": "g",
+              "libelle": "Géographie",
+              "elevesSansNote": 7,
+              "vide": false
+            }
+          ],
+          "relance": {
+            "le": "2027-04-15T09:12:00Z",
+            "enseignants": 2
+          }
+        },
+        {
+          "classroomId": "c1a55000-0000-0000-0000-00000000000a",
+          "nom": "7e A",
+          "effectif": 11,
+          "cours": 13,
+          "etat": "PRETE",
+          "attendues": 143,
+          "renseignees": 143,
+          "pourcentage": 100,
+          "notesManquantes": 0,
+          "coursVides": 0,
+          "coursIncomplets": 0,
+          "elevesIncomplets": 0,
+          "manques": [],
+          "relance": null
+        },
+        {
+          "classroomId": "c1a55000-0000-0000-0000-00000000000d",
+          "nom": "7e D",
+          "effectif": 0,
+          "cours": 13,
+          "etat": "SANS_ELEVE",
+          "attendues": 0,
+          "renseignees": 0,
+          "pourcentage": null,
+          "notesManquantes": 0,
+          "coursVides": 0,
+          "coursIncomplets": 0,
+          "elevesIncomplets": 0,
+          "manques": [],
+          "relance": null
+        }
+      ]
+    }
+  ]
+}

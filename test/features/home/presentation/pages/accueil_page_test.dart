@@ -137,11 +137,12 @@ void main() {
     // (tableau de bord + contrôle par frais) en ont deux.
     expect(find.text('2 pages'), findsNWidgets(2));
     // Inscriptions (Réinscription rétablie le 2026-11-30, Pré-inscription
-    // toujours masquée), Classes, Disciplines et Résultats (résultats par
-    // classe, palmarès, bulletins, sans la saisie) en ont trois.
-    expect(find.text('3 pages'), findsNWidgets(4));
-    // Cours (emploi du temps, programme, journal, évaluations) en a quatre.
-    expect(find.text('4 pages'), findsOneWidget);
+    // toujours masquée), Classes et Disciplines en ont trois.
+    expect(find.text('3 pages'), findsNWidgets(3));
+    // Cours (emploi du temps, programme, journal, évaluations) et Résultats
+    // (par classe, palmarès, bulletins, documents, sans la saisie) en ont
+    // quatre.
+    expect(find.text('4 pages'), findsNWidgets(2));
   });
 
   testWidgets('l\'en-tête d\'un pavé ouvre le tableau de bord du module', (
@@ -206,8 +207,9 @@ void main() {
     // où il en a depuis deux ; plus le pavé Configuration). Inscriptions en a
     // trois : Réinscription rétablie le 2026-11-30, Pré-inscription masquée
     // (`kHiddenSubMenus`).
-    // Résultats gagne le palmarès le 2026-12-05, les bulletins le 2026-12-07.
-    expect(find.byType(AccueilSubModulePill), findsNWidgets(22));
+    // Résultats gagne le palmarès le 2026-12-05, les bulletins le 2026-12-07,
+    // les documents le 2026-12-24.
+    expect(find.byType(AccueilSubModulePill), findsNWidgets(23));
   });
 
   /// L'accueil est le **seul** chemin vers `/dev/components` et

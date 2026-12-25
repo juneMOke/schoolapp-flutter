@@ -58,10 +58,14 @@ class CoteCourseEntry {
   final int? centis;
   final int maxCentis;
 
+  /// Absent ou dispensé : la ligne est renseignée, sans note.
+  final CoteStatut? statut;
+
   const CoteCourseEntry({
     required this.status,
     required this.centis,
     required this.maxCentis,
+    this.statut,
   });
 
   double? get percent =>
@@ -104,10 +108,12 @@ class CoteCourseSummary {
     final inputs = unit.inputsOf(cours);
     var filled = 0;
     var invalid = false;
+    CoteStatut? firstStatut;
     for (final column in inputs) {
       final cell = cells.cell(studentId, cours.coursId, column.id);
+      firstStatut ??= cell?.displayedStatut;
       if (cell?.isInvalid ?? false) invalid = true;
-      if (cell?.countedValue != null) filled++;
+      if (cell?.isFilled ?? false) filled++;
     }
     final status = invalid
         ? CoteRowStatus.invalid
@@ -116,6 +122,8 @@ class CoteCourseSummary {
         : filled < inputs.length
         ? CoteRowStatus.partial
         : CoteRowStatus.complete;
+    // Une étape en deux notes n'est neutralisée que si les deux le sont.
+    final statut = status == CoteRowStatus.complete ? firstStatut : null;
     final result = unit.result;
     if (result != null) {
       final etape = _calculator.etape(
@@ -128,6 +136,7 @@ class CoteCourseSummary {
         status: status,
         centis: etape?.centis,
         maxCentis: result.maxFor(cours) * 100,
+        statut: etape == null ? statut : null,
       );
     }
     final value = cells
@@ -137,6 +146,7 @@ class CoteCourseSummary {
       status: status,
       centis: value == null ? null : toCentis(value),
       maxCentis: unit.head.maxFor(cours) * 100,
+      statut: value == null ? statut : null,
     );
   }
 
@@ -181,45 +191,51 @@ class CoteCourseSummary {
   }
 }
 
-/// Où en est une étape sur toute la classe : les lignes complètes, cours par
-/// cours, sur toutes les lignes attendues.
-abstract final class CoteCourseProgress {
-  static int completeOf({
-    required List<CoteEleve> eleves,
-    required CoteCours cours,
-    required CoteCourseUnit unit,
-    required CoteCellTable cells,
-  }) => eleves
-      .where(
-        (e) =>
-            CoteCourseSummary.rowOf(
-              studentId: e.studentId,
-              cours: cours,
-              unit: unit,
-              cells: cells,
-            ).status ==
-            CoteRowStatus.complete,
-      )
-      .length;
+/// Où en est une étape sur toute la classe : les cases renseignées sur les
+/// cases attendues, cours par cours, comme sur la fiche de l'étape. Une étape
+/// à deux notes attend deux cases ; un cours sans examen n'attend rien.
+class CoteCourseProgress {
+  final int filled;
+  final int expected;
 
-  /// De 0 à 1.
-  static double ofUnit({
+  const CoteCourseProgress(this.filled, this.expected);
+
+  factory CoteCourseProgress.ofUnit({
     required List<CoteEleve> eleves,
     required List<CoteCours> cours,
     required CoteCourseUnit unit,
     required CoteCellTable cells,
   }) {
-    // Un examen ne compte pas pour un cours qui n'en a pas.
-    final applicable = [
-      for (final c in cours)
-        if (unit.inputsOf(c).isNotEmpty) c,
-    ];
-    final expected = eleves.length * applicable.length;
-    if (expected == 0) return 0;
-    var done = 0;
-    for (final c in applicable) {
-      done += completeOf(eleves: eleves, cours: c, unit: unit, cells: cells);
+    var filled = 0, expected = 0;
+    for (final c in cours) {
+      for (final column in unit.inputsOf(c)) {
+        expected += eleves.length;
+        for (final e in eleves) {
+          final cell = cells.cell(e.studentId, c.coursId, column.id);
+          if (cell?.isFilled ?? false) filled++;
+        }
+      }
     }
-    return done / expected;
+    return CoteCourseProgress(filled, expected);
+  }
+
+  factory CoteCourseProgress.sum(Iterable<CoteCourseProgress> parts) =>
+      CoteCourseProgress(
+        parts.fold(0, (sum, p) => sum + p.filled),
+        parts.fold(0, (sum, p) => sum + p.expected),
+      );
+
+  /// De 0 à 1.
+  double get fraction => expected == 0 ? 0 : filled / expected;
+
+  bool get started => filled > 0;
+  bool get complete => expected > 0 && filled == expected;
+
+  /// Le % affiché, le même que sur la fiche (contrat lot 1, §1) : au plus
+  /// proche, mais 100 veut dire complet et 0 veut dire rien.
+  int get percent {
+    if (filled == 0 || expected == 0) return 0;
+    if (filled >= expected) return 100;
+    return roundedPercent(filled, expected)!.clamp(1, 99);
   }
 }

@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/list/cote_student_query.dart';
-import 'package:school_app_flutter/core/components/controls/segmented_tab_filter.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/list/cote_student_controls.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_cell.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_scope.dart';
@@ -69,7 +69,6 @@ Future<(CoteSaisieBloc, CoteSaveCubit)> _pump(
                   // Le bandeau (titre, bascule, listes, frise) à chaque
                   // format, au-dessus du bulletin.
                   CoteSaisieTop(
-                    yearName: '2026-2027',
                     cycleOptions: const [],
                     classroomId: 'c1',
                     classroomName: '7e A',
@@ -128,7 +127,7 @@ void main() {
         );
 
         expect(tester.takeException(), isNull);
-        expect(find.textContaining('Mbaya'), findsWidgets);
+        expect(find.textContaining('MBAYA'), findsWidgets);
       });
     }
   }
@@ -241,7 +240,7 @@ void main() {
     await tester.enterText(search, 'mba');
     await tester.tap(find.textContaining('À compléter'));
     await tester.pump();
-    expect(find.textContaining('Tshala'), findsNothing);
+    expect(find.textContaining('TSHALA'), findsNothing);
 
     // La fenêtre rétrécit : la liste cède la place au sélecteur…
     tester.view.physicalSize = const Size(800, 1280);
@@ -252,8 +251,8 @@ void main() {
     tester.view.physicalSize = const Size(1440, 900);
     await tester.pump();
     expect(tester.widget<TextField>(search).controller!.text, 'mba');
-    final filter = tester.widget<SegmentedTabFilter<CoteStudentFilter>>(
-      find.byType(SegmentedTabFilter<CoteStudentFilter>),
+    final filter = tester.widget<CoteStudentFilterBar>(
+      find.byType(CoteStudentFilterBar),
     );
     expect(filter.selected, CoteStudentFilter.todo);
     expect(tester.takeException(), isNull);

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/palmares/presentation/helpers/palmares_mention_look.dart';
 import 'package:school_app_flutter/core/components/results/results_mention.dart';
 import 'package:school_app_flutter/core/components/results/results_motion.dart';
-import 'package:school_app_flutter/core/components/results/results_status.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -15,19 +15,22 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Les largeurs de la partie qui défile, étirées à la place disponible.
 class PalmaresGradeColumns {
-  final double branch;
+  /// Par `ligneId` : un nom long élargit sa colonne au lieu de se couper.
+  final Map<String, double> branches;
   final double total;
   final double percent;
   final double mention;
 
   const PalmaresGradeColumns({
-    required this.branch,
+    required this.branches,
     required this.total,
     required this.percent,
     required this.mention,
   });
 
-  bool get showMention => mention > 0;
+  double get branchesWidth => branches.values.fold(0, (a, b) => a + b);
+
+  double get tail => total + percent + mention;
 }
 
 /// La partie qui défile d'une ligne d'élève : une case par branche, Total,
@@ -41,6 +44,7 @@ class PalmaresGradeRow extends StatelessWidget {
   final PalmaresGradeColumns columns;
   final double height;
   final bool hovered;
+  final bool stripe;
 
   const PalmaresGradeRow({
     super.key,
@@ -52,6 +56,7 @@ class PalmaresGradeRow extends StatelessWidget {
     required this.columns,
     required this.height,
     required this.hovered,
+    required this.stripe,
   });
 
   static const _cellPadding = EdgeInsets.symmetric(horizontal: AppSpacing.sm);
@@ -63,9 +68,9 @@ class PalmaresGradeRow extends StatelessWidget {
     final c = columns;
     if (eleve.nonClasse) {
       return PalmaresGridBox(
-        width: branches.length * c.branch + c.total + c.percent + c.mention,
+        width: c.branchesWidth + c.tail,
         height: height,
-        color: AppColors.surfaceAlt,
+        color: AppColors.rpvUnrankedWash,
         alignment: Alignment.centerLeft,
         padding: _cellPadding,
         child: Text(
@@ -77,7 +82,11 @@ class PalmaresGradeRow extends StatelessWidget {
       );
     }
     final duration = resultsMotion(context) ? AppMotion.fast : Duration.zero;
-    final surface = hovered ? AppColors.rtbHoverWash : AppColors.surfaceRaised;
+    final surface = hovered
+        ? AppColors.rtbHoverWash
+        : stripe
+        ? AppColors.rpvRowWash
+        : AppColors.surfaceRaised;
     Widget box(double width, Widget child, {Alignment? alignment}) =>
         AnimatedContainer(
           duration: duration,
@@ -85,6 +94,7 @@ class PalmaresGradeRow extends StatelessWidget {
           child: PalmaresGridBox(
             width: width,
             height: height,
+            divider: false,
             alignment: alignment ?? Alignment.center,
             padding: alignment == null ? _boxPadding : _cellPadding,
             child: child,
@@ -100,7 +110,8 @@ class PalmaresGradeRow extends StatelessWidget {
             mode: mode,
             sorted: b.ligneId == sortedLigneId,
             rowHovered: hovered,
-            width: c.branch,
+            stripe: stripe,
+            width: c.branches[b.ligneId]!,
             height: height,
           ),
         box(c.total, _total(eleve)),
@@ -110,24 +121,30 @@ class PalmaresGradeRow extends StatelessWidget {
           Text(
             pct == null
                 ? PalmaresFormat.dash
-                : l10n.palmaresPercentValue(pct.round().toString()),
+                : l10n.palmaresPercentValue(PalmaresFormat.unit(pct)),
             style: figures(
               PalmaresTones.isBelow(pct)
-                  ? PalmaresTones.belowInk
+                  ? AppColors.rpvRedInk
                   : AppColors.bleuProfond,
               FontWeight.w700,
             ),
           ),
         ),
-        if (c.showMention)
-          box(
-            c.mention,
+        box(
+          c.mention,
+          alignment: Alignment.centerLeft,
+          Text(
             pct == null
-                ? Text(PalmaresFormat.dash, style: muted)
-                : ResultsStatusTag(
-                    look: ResultsMentionLook.tag(l10n, eleve.mention),
-                  ),
+                ? PalmaresFormat.dash
+                : ResultsMentionLook.label(l10n, eleve.mention),
+            style: AppTypography.labelMedium.copyWith(
+              letterSpacing: 0,
+              color: pct == null
+                  ? AppColors.textMuted
+                  : palmaresMentionLook(eleve.mention).ink,
+            ),
           ),
+        ),
       ],
     );
   }

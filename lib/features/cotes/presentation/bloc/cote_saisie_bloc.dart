@@ -12,6 +12,7 @@ import 'package:school_app_flutter/features/cotes/domain/services/cote_calculato
 import 'package:school_app_flutter/features/cotes/domain/services/cote_columns.dart';
 import 'package:school_app_flutter/features/cotes/domain/services/cote_input.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_edit_step.dart';
+import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_replacement.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_event.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_state.dart';
 import 'package:school_app_flutter/features/resultats/presentation/bloc/resultats_error_type.dart';
@@ -67,6 +68,9 @@ class CoteSaisieBloc extends Bloc<CoteSaisieEvent, CoteSaisieState> {
     final CoteCellTyped e => _onTyped(e, emit),
     final CoteCellCommitted e => _onCommitted(e, emit),
     final CoteCellReverted e => _onReverted(e, emit),
+    final CoteStatutToggled e => _onStatut(e, emit),
+    final CoteValuesConfirmed e => _onConfirmed(e, emit),
+    final CoteReplacementUndone e => _onUndone(e, emit),
     final CoteRejectedDiscarded e => _onDiscarded(e, emit),
     CoteCellsRefreshed() => _onRefreshed(emit),
     CoteHighlightCleared() => _onHighlightCleared(emit),
@@ -321,24 +325,108 @@ class CoteSaisieBloc extends Bloc<CoteSaisieEvent, CoteSaisieState> {
       emit(_withCell(s, event.base, event.key.studentId));
       return;
     }
-    emit(_withCell(s, step.cell, event.key.studentId));
+    await _apply(s, step, event.base, classroomId, emit);
+  }
+
+  /// Montre [step], l'écrit, et revient à [base] si l'appareil refuse. Changer
+  /// une cote déjà posée se signale : « Annuler » la rend.
+  Future<bool> _apply(
+    CoteSaisieReady s,
+    CoteEditStep step,
+    CoteCell base,
+    String classroomId,
+    Emitter<CoteSaisieState> emit, {
+    bool announce = true,
+  }) async {
+    final studentId = base.key.studentId;
+    emit(_withCell(s, step.cell, studentId));
     final result = await step.write(classroomId);
-    result.fold(
-      (_) {
-        final current = state;
-        if (current is! CoteSaisieReady) return;
+    final current = state;
+    if (result.isLeft()) {
+      if (current is CoteSaisieReady) {
         emit(
           _withCell(
             current,
-            event.base,
-            event.key.studentId,
+            base,
+            studentId,
           ).copyWith(storageFailures: current.storageFailures + 1),
         );
-      },
-      (_) {
-        if (step.sends) onCellWritten?.call();
-      },
-    );
+      }
+      return false;
+    }
+    if (!step.sends) return true;
+    onCellWritten?.call();
+    final replaced =
+        announce && base.hasOwnEntry && !base.isRejected && !base.isInvalid;
+    if (replaced && current is CoteSaisieReady) {
+      emit(
+        current.copyWith(
+          replacement: CoteReplacement(
+            before: base,
+            after: step.cell,
+            sequence: (current.replacement?.sequence ?? 0) + 1,
+          ),
+        ),
+      );
+    }
+    return true;
+  }
+
+  CoteCell _cellOf(CoteSaisieReady s, CoteCellKey key) =>
+      s.cells.cell(key.studentId, key.coursId, key.colonneId) ??
+      CoteCell(key: key);
+
+  Future<void> _onStatut(
+    CoteStatutToggled event,
+    Emitter<CoteSaisieState> emit,
+  ) async {
+    _previews.remove(event.key);
+    _syncUncommitted();
+    final s = state;
+    final classroomId = _classroomId;
+    if (s is! CoteSaisieReady || classroomId == null) return;
+    if (_maxOf(s, event.key) == null) return;
+    final base = event.base ?? _cellOf(s, event.key);
+    final step = toggleCoteStatut(_repository, base, event.statut);
+    await _apply(s, step, base, classroomId, emit);
+  }
+
+  Future<void> _onConfirmed(
+    CoteValuesConfirmed event,
+    Emitter<CoteSaisieState> emit,
+  ) async {
+    final classroomId = _classroomId;
+    for (final key in event.keys) {
+      final s = state;
+      if (s is! CoteSaisieReady || classroomId == null) return;
+      final cell = _cellOf(s, key);
+      if (_maxOf(s, key) == null || cell.ownValue == null || cell.isVerified) {
+        continue;
+      }
+      final step = CoteEditStep(
+        cell: cell.confirmed(),
+        sends: true,
+        write: (id) => _repository.confirmValue(classroomId: id, key: key),
+      );
+      await _apply(s, step, cell, classroomId, emit, announce: false);
+    }
+  }
+
+  Future<void> _onUndone(
+    CoteReplacementUndone event,
+    Emitter<CoteSaisieState> emit,
+  ) async {
+    final s = state;
+    final classroomId = _classroomId;
+    final replacement = event.replacement;
+    if (s is! CoteSaisieReady || classroomId == null) return;
+    if (_maxOf(s, replacement.key) == null) return;
+    final cell = _cellOf(s, replacement.key);
+    // Une frappe en cours dans cette case, ou une écriture depuis : on n'y
+    // touche plus.
+    if (_previews.containsKey(cell.key) || !replacement.stillIn(cell)) return;
+    final step = restoreCoteEntry(_repository, replacement.before);
+    await _apply(s, step, cell, classroomId, emit, announce: false);
   }
 
   Future<void> _onReverted(

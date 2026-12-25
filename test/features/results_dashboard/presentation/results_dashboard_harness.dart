@@ -1,6 +1,7 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_school.dart';
 import 'package:school_app_flutter/router/app_routes_names.dart';
 import 'package:school_app_flutter/core/constants/menu_constants.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -22,8 +23,11 @@ import 'package:school_app_flutter/features/results_dashboard/domain/entities/re
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_question.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_students.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/repositories/results_dashboard_repository.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_class_filling_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_closure_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_dashboard_cubit.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_filling_cubit.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_tab_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/school_closing_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/school_leaders_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/pages/results_dashboard_page.dart';
@@ -65,6 +69,9 @@ class ResultsDashboardHarness {
     final getIt = GetIt.instance;
     getIt.registerSingleton<ResultsDashboardRepository>(repository);
     getIt.registerFactory(() => ResultsDashboardCubit(repository));
+    getIt.registerFactory(ResultsTabCubit.new);
+    getIt.registerFactory(() => ResultsFillingCubit(repository));
+    getIt.registerFactory(() => ResultsClassFillingCubit(repository));
     getIt.registerFactory(() => ResultsClosureCubit(repository));
     getIt.registerFactory(() => SchoolClosingCubit(repository));
     getIt.registerFactory(() => SchoolLeadersCubit(repository));
@@ -119,8 +126,20 @@ class ResultsDashboardHarness {
       ),
     );
     when(
+      () => repository.lastDashboard(any(), any()),
+    ).thenAnswer((_) async => null);
+    when(
+      () => repository.lastFilling(any(), any()),
+    ).thenAnswer((_) async => null);
+    when(
       () => repository.dashboard(any(), any()),
     ).thenAnswer((_) async => Right((dashboard ?? schoolDashboard)()));
+    when(
+      () => repository.filling(any(), any()),
+    ).thenAnswer((_) async => Right(schoolFilling()));
+    when(
+      () => repository.classFilling(any(), cibleKey: any(named: 'cibleKey')),
+    ).thenAnswer((_) async => Right(classFilling()));
     when(
       () => repository.closureBoard(any()),
     ).thenAnswer((_) async => Right(closureBoard()));
@@ -133,6 +152,13 @@ class ResultsDashboardHarness {
         size: any(named: 'size'),
       ),
     ).thenAnswer((_) async => Right(studentsPage()));
+    when(() => repository.courses(any(), any())).thenAnswer(
+      (_) async => const Right([
+        ResultsCourseAverage(brancheId: 'b1', libelle: 'Latin', moyenne: 41),
+        ResultsCourseAverage(brancheId: 'b2', libelle: 'Vide'),
+        ResultsCourseAverage(brancheId: 'b3', libelle: 'Chimie', moyenne: 48),
+      ]),
+    );
     when(
       () => repository.leaders(any(), any()),
     ).thenAnswer((_) async => Right(schoolLeaders()));

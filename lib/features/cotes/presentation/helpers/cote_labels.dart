@@ -136,42 +136,6 @@ abstract final class CoteLabels {
       column.intitule?.libelle ?? columnShort(l10n, classe.decoupage, column),
   };
 
-  /// L'en-tête d'une colonne de maxima : « Max pér. », « Max ex. », « Max T1 ».
-  static String maxShort(
-    AppLocalizations l10n,
-    Decoupage decoupage,
-    CoteColumn column,
-  ) => switch (column.kind) {
-    CoteColumnKind.periode ||
-    CoteColumnKind.evalEtape ||
-    CoteColumnKind.etape => l10n.coteColumnMaxPeriod,
-    CoteColumnKind.examen => switch (column.intitule) {
-      final intitule? => l10n.coteColumnMaxOf(intitule.libelleCourt),
-      null => l10n.coteColumnMaxExam,
-    },
-    CoteColumnKind.totalGroupe => l10n.coteColumnMaxOf(
-      groupShort(l10n, decoupage, column.numero),
-    ),
-  };
-
-  /// L'info-bulle et le lecteur d'écran d'une colonne de maxima.
-  static String maxLong(
-    AppLocalizations l10n,
-    CoteClasse classe,
-    CoteColumn column,
-  ) => switch (column.kind) {
-    CoteColumnKind.periode ||
-    CoteColumnKind.evalEtape ||
-    CoteColumnKind.etape => l10n.coteColumnMaxPeriodLong,
-    CoteColumnKind.examen => switch (column.intitule) {
-      final intitule? => l10n.coteColumnMaxGroupLong(intitule.libelle),
-      null => l10n.coteColumnMaxExamLong,
-    },
-    CoteColumnKind.totalGroupe => l10n.coteColumnMaxGroupLong(
-      _periodeLibelle(l10n, classe, column.periodeId),
-    ),
-  };
-
   /// La puce d'une cible : « P3 », « Examen S1 ».
   static String columnChip(
     AppLocalizations l10n,
@@ -186,6 +150,14 @@ abstract final class CoteLabels {
         : l10n.coteColumnNamedOf(intitule.libelle, group);
   }
 
+  static String _stepLong(
+    AppLocalizations l10n,
+    CoteClasse classe,
+    int numero,
+  ) => classe.unite.parEtape
+      ? l10n.coteEtapeLong(numero)
+      : l10n.coteColumnPeriodLong(numero);
+
   /// L'info-bulle et le lecteur d'écran : « 2e période », « Examen · Semestre 1 ».
   static String columnLong(
     AppLocalizations l10n,
@@ -193,14 +165,14 @@ abstract final class CoteLabels {
     CoteColumn column,
   ) => switch (column.kind) {
     CoteColumnKind.periode when column.evalId != null => l10n.coteColumnTeLong(
-      column.intitule?.libelle ?? l10n.coteColumnPeriodLong(column.numero),
+      column.intitule?.libelle ?? _stepLong(l10n, classe, column.numero),
     ),
     CoteColumnKind.periode =>
-      column.intitule?.libelle ?? l10n.coteColumnPeriodLong(column.numero),
+      column.intitule?.libelle ?? _stepLong(l10n, classe, column.numero),
     CoteColumnKind.evalEtape =>
       column.intitule?.libelle ?? l10n.coteColumnEvalEtapeLong(column.numero),
     CoteColumnKind.etape => l10n.coteColumnEtapeLong(
-      column.intitule?.libelle ?? l10n.coteColumnPeriodLong(column.numero),
+      column.intitule?.libelle ?? _stepLong(l10n, classe, column.numero),
     ),
     CoteColumnKind.examen => switch (column.intitule) {
       final intitule? => l10n.coteColumnNamedLong(
@@ -230,20 +202,71 @@ abstract final class CoteLabels {
   };
 
   /// La pastille d'examen de la légende : le nom que la grille donne à
-  /// l'examen, sinon « Examen ».
-  static String examLegend(AppLocalizations l10n, List<CoteColumn> columns) =>
-      columns.where((c) => c.isExamen).firstOrNull?.intitule?.libelle ??
-      l10n.coteLegendExam;
+  /// l'examen, sinon « Examen » ; « (max × 2) » quand chaque cours le compte
+  /// au double d'une période.
+  static String examLegend(
+    AppLocalizations l10n,
+    List<CoteColumn> columns,
+    Iterable<CoteCours> cours,
+  ) {
+    final exams = columns.where((c) => c.isExamen);
+    final label = exams.firstOrNull?.intitule?.libelle ?? l10n.coteLegendExam;
+    final marked = [
+      for (final exam in exams)
+        for (final course in cours)
+          if (exam.appliesTo(course))
+            exam.maxFor(course) == course.maxJournalier * 2,
+    ];
+    return marked.isNotEmpty && marked.every((twice) => twice)
+        ? l10n.coteLegendExamDouble(label)
+        : label;
+  }
+
+  /// « Total trimestre », dans la règle du pied ; `null` hors d'un groupe.
+  static String? footerTotal(
+    AppLocalizations l10n,
+    CoteClasse classe,
+    CoteScope scope,
+  ) => scope.portee != CotePortee.groupe
+      ? null
+      : classe.unite.parEtape
+      ? l10n.coteFooterTotalStage
+      : classe.decoupage == Decoupage.trimestre
+      ? l10n.coteFooterTotalTrimester
+      : l10n.coteFooterTotalSemester;
 
   static String rejection(AppLocalizations l10n, String? reason) =>
       switch (reason) {
         'PERIODE_CLOSE' => l10n.coteRejectedClosed,
         'OUT_OF_RANGE' => l10n.coteRejectedRange,
         'NO_EXAM' => l10n.coteRejectedNoExam,
+        'STATUT_WITH_VALUE' => l10n.coteRejectedStatutWithValue,
         'STUDENT_NOT_IN_CLASS' => l10n.coteRejectedStudent,
         'UNKNOWN_COLUMN' => l10n.coteRejectedColumn,
         _ => l10n.coteRejectedOther,
       };
+
+  /// « Abs. », « Disp. » : ce que montre la case, comme sur le bulletin.
+  static String statutShort(AppLocalizations l10n, CoteStatut statut) =>
+      switch (statut) {
+        CoteStatut.absent => l10n.coteStatutAbsent,
+        CoteStatut.dispense => l10n.coteStatutDispense,
+      };
+
+  /// « Absent », « Dispensé » : dans la grande case.
+  static String statutLong(AppLocalizations l10n, CoteStatut statut) =>
+      switch (statut) {
+        CoteStatut.absent => l10n.coteRowAbsent,
+        CoteStatut.dispense => l10n.coteRowExempt,
+      };
+
+  /// Le contenu d'une case en lecture seule : la note, le statut, ou « — ».
+  static String shown(AppLocalizations l10n, CoteCell? cell) {
+    final statut = cell?.displayedStatut;
+    if (statut != null) return statutShort(l10n, statut);
+    final value = cell?.displayedValue;
+    return value == null ? '—' : formatCote(value);
+  }
 
   /// L'aide d'une case modifiable : frappe hors barème, refus, moyenne des
   /// évaluations. La même pour l'info-bulle, le lecteur d'écran et la bande
@@ -252,6 +275,15 @@ abstract final class CoteLabels {
     if (cell == null) return null;
     if (cell.invalidRaw != null) return l10n.coteCellInvalid('$max');
     if (cell.isRejected) return rejection(l10n, cell.rejectionReason);
+    final statut = cell.displayedStatut;
+    if (statut != null) {
+      return switch (statut) {
+        CoteStatut.absent when cell.isCalculated =>
+          l10n.coteCellAbsentCalculated,
+        CoteStatut.absent => l10n.coteCellAbsent,
+        CoteStatut.dispense => l10n.coteCellDispense,
+      };
+    }
     if (cell.isCalculated) return l10n.coteCellCalculated;
     final calculee = cell.calculee;
     return calculee == null

@@ -617,6 +617,11 @@ class AppConstants {
       '/api/v1/academics/palmares/branches';
 
   /// Les meilleurs élèves du périmètre, cibles provisoires comprises.
+  /// Les prix par branche (pièce `PA`), classe ou niveau, sous
+  /// `academics.stats.read`, numérotée à CHAQUE appel.
+  static const String palmaresBranchesPdfEndpoint =
+      '/api/v1/academics/palmares/branches.pdf';
+
   /// `academics.stats.read`.
   static const String palmaresLeadersEndpoint =
       '/api/v1/academics/palmares/meilleurs';
@@ -634,6 +639,12 @@ class AppConstants {
   static const String fichesCentralisatricesClasseEndpoint =
       '/api/v1/academics/classes/{classroomId}/fiches-centralisatrices.pdf';
 
+  /// La fiche centralisatrice d'une étape (pièce `FC`) : élèves × cours, total
+  /// et %. Exactement un paramètre : `sousPeriodeId`, ou `periodeScolaireId`
+  /// pour l'examen de cette période.
+  static const String ficheEtapeEndpoint =
+      '/api/v1/academics/classes/{classroomId}/fiche-etape.pdf';
+
   /// Les bulletins d'une classe (`classroomId`, puis `sousPeriodeId` ou
   /// `periodeScolaireId`) : un par élève, scellé si `editiqueDocumentId` est
   /// posé. `academics.result.read`.
@@ -647,6 +658,10 @@ class AppConstants {
   /// La pièce scellée d'un bulletin, octet pour octet.
   static const String bulletinPdfEndpoint =
       '/api/v1/academics/bulletins/{id}/pdf';
+
+  /// Les cours d'un bulletin scellé, chiffres figés (l'aperçu).
+  static const String bulletinCoursEndpoint =
+      '/api/v1/academics/bulletins/{id}/cours';
 
   /// Toutes les pièces d'une étape ou d'une période, assemblées (pas de
   /// nouveau numéro).
@@ -677,6 +692,24 @@ class AppConstants {
   /// Les bulletins provisoires (filigrane) d'une cible non scellée, assemblés.
   static const String bulletinsClasseProvisoirePdfEndpoint =
       '/api/v1/academics/bulletins/classe-provisoire.pdf';
+
+  /// Résultats ▸ Documents : l'historique (GET) et la génération (POST), son
+  /// aperçu, son suivi et ses fichiers.
+  static const String resultDocumentsEndpoint = '/api/v1/academics/documents';
+  static const String resultDocumentsPreviewEndpoint =
+      '/api/v1/academics/documents/apercu';
+  static const String resultDocumentEndpoint =
+      '/api/v1/academics/documents/{id}';
+  static const String resultDocumentFileEndpoint =
+      '/api/v1/academics/documents/{id}/fichiers/{rang}.pdf';
+
+  /// Les lignes d'historique lues à la fois.
+  static const int resultDocumentsPageSize = 20;
+
+  /// Pause après la dernière frappe de la recherche avant de relire la liste.
+  static const Duration resultDocumentsSearchDebounce = Duration(
+    milliseconds: 350,
+  );
 
   /// Au plus 100 bulletins par lot (remise, sélection imprimée).
   static const int bulletinsBatchMax = 100;
@@ -722,6 +755,20 @@ class AppConstants {
   static const String resultsDashboardStudentsEndpoint =
       '/api/v1/academics/tableau-de-bord/eleves';
 
+  /// Tous les cours du périmètre, du plus faible au plus fort (lot 2, v2).
+  static const String resultsDashboardCoursesEndpoint =
+      '/api/v1/academics/tableau-de-bord/cours';
+
+  /// La saisie des notes d'une étape, par niveau puis par classe. ETag/304.
+  static const String resultsDashboardFillingEndpoint =
+      '/api/v1/academics/tableau-de-bord/remplissage';
+  static const String resultsDashboardClassFillingEndpoint =
+      '/api/v1/academics/tableau-de-bord/remplissage/classes/{id}';
+
+  /// Relance les enseignants d'une classe à qui il manque des notes.
+  static const String resultsDashboardRemindersEndpoint =
+      '/api/v1/academics/tableau-de-bord/relances';
+
   /// La préparation de la clôture, toujours pour toute l'école.
   static const String resultsDashboardClosureEndpoint =
       '/api/v1/academics/tableau-de-bord/cloture';
@@ -739,6 +786,10 @@ class AppConstants {
       '/api/v1/academics/tableau-de-bord/rouvrir';
 
   /// Les meilleurs élèves de l'école sur une cible close, et leur PDF (PE).
+  /// Déclare (ou annule) qu'un cours n'a pas d'examen sur une période.
+  static const String courseWithoutExamEndpoint =
+      '/api/v1/academics/cours/{coursId}/sans-examen';
+
   static const String resultsDashboardLeadersEndpoint =
       '/api/v1/academics/tableau-de-bord/meilleurs-eleves';
   static const String resultsDashboardLeadersPdfEndpoint =
@@ -749,6 +800,11 @@ class AppConstants {
 
   /// Le motif d'une réouverture : 5 caractères au moins après trim.
   static const int resultsDashboardReopenMotifMin = 5;
+
+  /// Rouvrir une cible défait les bulletins de toute l'école, en une seule
+  /// transaction : 15 s mesurées pour 19 classes sur un poste de
+  /// développement, au-delà des 12 s de l'application.
+  static const Duration resultsReopenTimeout = Duration(seconds: 60);
   static const int resultsDashboardReopenMotifMax = 500;
 
   // ─── Schedule (emploi du temps) ────────────────────────────────────────────
@@ -1203,7 +1259,10 @@ class AppConstants {
   // v208 (2026-12-18) : Encaissement v2 — `payment_tenders.rate_text`, le taux
   // exact d'une ligne de perçu (taux inverse à 12 décimales, avenant A2).
   // Nullable, aucune reprise. Palier d'école.
-  static const int offlineDbSchemaVersion = 208;
+  // v209 (2026-12-23) : Résultats v2, règles communes — statut et confirmation
+  // d'une cote (`cote_saisie`, `ref_cote_cours`), `ref_cours.sans_examen` ; les
+  // flux des cours et des cotes sont relus une fois. Palier d'école.
+  static const int offlineDbSchemaVersion = 209;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.

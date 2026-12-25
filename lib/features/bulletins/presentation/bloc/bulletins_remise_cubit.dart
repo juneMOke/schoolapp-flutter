@@ -15,6 +15,9 @@ class BulletinsRemiseState extends Equatable {
   /// Change à chaque issue : le message s'affiche une fois.
   final int serial;
   final RemiseGeste? geste;
+
+  /// Les bulletins du geste : son issue ne parle que d'eux.
+  final List<String> ids;
   final RemiseResultat? resultat;
   final ResultatsErrorType? error;
 
@@ -22,12 +25,23 @@ class BulletinsRemiseState extends Equatable {
     this.busy,
     this.serial = 0,
     this.geste,
+    this.ids = const [],
     this.resultat,
     this.error,
   });
 
+  /// La ligne d'un bulletin que le serveur a refusée, s'il y en a une.
+  RemiseLigneStatut? refusDe(String bulletinId) => resultat?.lignes
+      .where((l) => l.bulletinId == bulletinId)
+      .map((l) => l.statut)
+      .where(
+        (s) =>
+            s == RemiseLigneStatut.rejected || s == RemiseLigneStatut.notToday,
+      )
+      .firstOrNull;
+
   @override
-  List<Object?> get props => [busy, serial, geste, resultat, error];
+  List<Object?> get props => [busy, serial, geste, ids, resultat, error];
 }
 
 /// « Marquer comme remis » et son annulation le jour même (spec B14,
@@ -46,7 +60,7 @@ class BulletinsRemiseCubit extends Cubit<BulletinsRemiseState> {
 
   Future<void> _run(RemiseGeste geste, List<String> ids) async {
     if (state.busy != null || ids.isEmpty) return;
-    emit(BulletinsRemiseState(busy: geste, serial: state.serial));
+    emit(BulletinsRemiseState(busy: geste, serial: state.serial, ids: ids));
     final lignes = <RemiseLigne>[];
     // Le serveur refuse un lot de plus de 100 : on découpe.
     for (var i = 0; i < ids.length; i += AppConstants.bulletinsBatchMax) {
@@ -65,6 +79,7 @@ class BulletinsRemiseCubit extends Cubit<BulletinsRemiseState> {
           BulletinsRemiseState(
             serial: state.serial + 1,
             geste: geste,
+            ids: ids,
             // Les lots déjà passés restent acquis : on les dit aussi.
             resultat: lignes.isEmpty ? null : RemiseResultat(lignes),
             error: palmaresErrorType(failure),
@@ -77,6 +92,7 @@ class BulletinsRemiseCubit extends Cubit<BulletinsRemiseState> {
       BulletinsRemiseState(
         serial: state.serial + 1,
         geste: geste,
+        ids: ids,
         resultat: RemiseResultat(lignes),
       ),
     );

@@ -71,7 +71,7 @@ void main() {
 
     final classe = CoteClasseDto.fromJson(json).toEntity();
 
-    expect(classe.allCours.first.hasExamen, isFalse);
+    expect(classe.allCours.first.hasExamenIn('S1'), isFalse);
   });
 
   group('intitulés des colonnes', () {

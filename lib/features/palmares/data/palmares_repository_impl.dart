@@ -79,6 +79,12 @@ class PalmaresRepositoryImpl implements PalmaresRepository {
   ) => _online(() => _api.leadersPdf(question.toQuery(academicYearId)));
 
   @override
+  Future<Either<Failure, PrintableDocument>> branchesPdf(
+    String academicYearId,
+    ResultsQuestion question,
+  ) => _online(() => _api.branchesPdf(question.toQuery(academicYearId)));
+
+  @override
   Future<Either<Failure, ClassResultsSpreadsheet>> proclamationXlsx(
     String academicYearId,
     ResultsQuestion question,

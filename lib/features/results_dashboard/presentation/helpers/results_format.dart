@@ -11,6 +11,11 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// pourcentages d'élèves (meilleurs, palmarès) gardent 2 décimales : deux
 /// élèves affichés « 62 % » pourraient sinon avoir deux rangs différents.
 abstract final class ResultsFormat {
+  /// Arrondi à l'unité — vers le bas sous le seuil : 49,6 ne se lit pas
+  /// « 50 » en rouge.
+  static String rate(double? value, int seuil) =>
+      value == null ? '—' : '${value < seuil ? value.floor() : value.round()}';
+
   /// « 62 » ; « — » sans valeur (non classé, pas de donnée).
   static String whole(double? value) =>
       value == null ? '—' : value.round().toString();
@@ -99,6 +104,13 @@ abstract final class ResultsFormat {
     );
     return '${material.formatMediumDate(local)} $time';
   }
+
+  /// « 15 avril 2027 » : la date complète de Material, sans son jour de
+  /// semaine (« jeudi 15 avril 2027 », « Thursday, April 15, 2027 »).
+  static String longDay(BuildContext context, DateTime day) =>
+      MaterialLocalizations.of(
+        context,
+      ).formatFullDate(day).replaceFirst(RegExp(r'^\S+ '), '');
 
   /// « 15 avr. 2027 » pour l'historique de clôture.
   static String day(BuildContext context, DateTime at) =>

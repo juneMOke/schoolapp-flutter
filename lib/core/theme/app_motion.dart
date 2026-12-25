@@ -50,6 +50,8 @@ class AppMotion {
   // Saisie des notes : l'envoi part après ce silence, pour regrouper les
   // cellules d'une même rafale de frappes.
   static const Duration autosaveDebounce = Duration(milliseconds: 700);
+  // Saisie des notes (R8) : le temps de revenir sur une note remplacée.
+  static const Duration coteUndo = Duration(seconds: 5);
   // Assistant d'inscription (R4) : le brouillon s'enregistre après ce silence.
   static const Duration draftAutosaveDebounce = Duration(milliseconds: 900);
   // Saisie des notes : le temps qu'une cellule remplacée par une écriture plus
@@ -268,4 +270,10 @@ class AppMotion {
 
   /// « Enregistrement… » reste lisible avant le tampon « Versement annulé ».
   static const Duration finReceiptSaving = Duration(milliseconds: 500);
+
+  /// Documents v2 (§6.2, M4) : la rayure de la barre, l'envol vers l'onglet
+  /// et la ligne qui flashe.
+  static const Duration docStripe = Duration(milliseconds: 600);
+  static const Duration docFlight = Duration(milliseconds: 900);
+  static const Duration docRowFlash = Duration(milliseconds: 2400);
 }

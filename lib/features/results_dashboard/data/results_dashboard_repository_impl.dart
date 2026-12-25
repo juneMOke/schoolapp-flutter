@@ -1,33 +1,32 @@
 import 'package:dartz/dartz.dart';
-import 'package:dio/dio.dart';
 import 'package:school_app_flutter/core/components/documents/printable_document.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/network/api_error_parser.dart';
 import 'package:school_app_flutter/core/network/online_guard.dart';
 import 'package:school_app_flutter/core/offline/connectivity_service.dart';
+import 'package:school_app_flutter/features/results_dashboard/data/results_copied_reader.dart';
 import 'package:school_app_flutter/features/results_dashboard/data/results_dashboard_api.dart';
 import 'package:school_app_flutter/features/results_dashboard/data/results_dashboard_cache_dao.dart';
 import 'package:school_app_flutter/features/results_dashboard/data/wire/results_closure_wire.dart';
 import 'package:school_app_flutter/features/results_dashboard/data/wire/results_dashboard_wire.dart';
-import 'package:school_app_flutter/features/results_dashboard/data/wire/results_wire_read.dart';
+import 'package:school_app_flutter/features/results_dashboard/data/wire/results_filling_wire.dart';
+import 'package:school_app_flutter/features/results_dashboard/data/wire/results_school_wire.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_closure.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_dashboard.dart';
+import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_filling.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_question.dart';
+import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_school.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_students.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/school_leaders.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/repositories/results_dashboard_repository.dart';
 
-/// Le serveur d'abord. La page seule a une copie : `304` la reprend, une
-/// coupure l'affiche **datée** — pour la même question seulement.
-///
-/// Un 401, un 403, un 422 ou un 500 ne se replient jamais sur la copie : un
-/// droit retiré doit se voir retiré, et une panne serveur n'est pas une
-/// coupure. Le fil est lu en entités ici, jamais dans un BLoC (règle 3).
+/// La page et le remplissage ont une copie datée ([ResultsCopiedReader]) ;
+/// tout le reste demande le réseau. Le fil est lu en entités ici, jamais dans
+/// un BLoC (règle 3).
 class ResultsDashboardRepositoryImpl implements ResultsDashboardRepository {
   final ResultsDashboardApi _api;
-  final ResultsDashboardCacheDao _cache;
   final ConnectivityService _connectivity;
-  final DateTime Function() _now;
+  final ResultsCopiedReader _copied;
 
   ResultsDashboardRepositoryImpl({
     required ResultsDashboardApi api,
@@ -35,93 +34,101 @@ class ResultsDashboardRepositoryImpl implements ResultsDashboardRepository {
     required ConnectivityService connectivity,
     DateTime Function() now = DateTime.now,
   }) : _api = api,
-       _cache = cache,
        _connectivity = connectivity,
-       _now = now;
+       _copied = ResultsCopiedReader(
+         cache: cache,
+         connectivity: connectivity,
+         now: now,
+       );
 
-  static const _offlineFailure = NetworkFailure('Aucune connexion.');
+  static const _offlineFailure = ResultsCopiedReader.offline;
 
   @override
   Future<Either<Failure, ResultsDashboard>> dashboard(
     String academicYearId,
     ResultsQuestion question,
-  ) async {
-    ResultsCachedPayload? copy;
-    try {
-      copy = await _cache.read(
-        academicYearId: academicYearId,
-        question: question,
-      );
-    } catch (_) {
-      copy = null; // Une copie illisible ne vaut pas mieux que pas de copie.
-    }
+  ) => _copied.read(
+    academicYearId: academicYearId,
+    question: question,
+    view: ResultsCachedView.dashboard,
+    fetch: _api.dashboard,
+    decode: ResultsDashboardWire.dashboard,
+    dated: (value, at) => value.cached(at),
+  );
 
-    Either<Failure, ResultsDashboard> fromCopy(Failure failure) {
-      if (copy == null) return Left(failure);
-      try {
-        return Right(
-          ResultsDashboardWire.dashboard(copy.payload).cached(copy.fetchedAt),
-        );
-      } catch (_) {
-        return Left(failure);
-      }
-    }
+  @override
+  Future<Either<Failure, ResultsFilling>> filling(
+    String academicYearId,
+    ResultsQuestion question,
+  ) => _copied.read(
+    academicYearId: academicYearId,
+    question: question,
+    view: ResultsCachedView.filling,
+    fetch: _api.filling,
+    decode: ResultsFillingWire.filling,
+    dated: (value, at) => value.cached(at),
+  );
 
-    // Pré-garde, pas verdict : la radio « up » ne prouve pas la joignabilité.
-    if (!await _connectivity.isOnline()) return fromCopy(_offlineFailure);
+  @override
+  Future<ResultsDashboard?> lastDashboard(
+    String academicYearId,
+    ResultsQuestion question,
+  ) => _copied.last(
+    academicYearId: academicYearId,
+    question: question,
+    view: ResultsCachedView.dashboard,
+    decode: ResultsDashboardWire.dashboard,
+    dated: (value, at) => value.cached(at),
+  );
 
-    final Response<Object?> response;
-    try {
-      response = await _api.dashboard(
-        question.toQuery(academicYearId),
-        etag: copy?.etag,
-      );
-    } on DioException catch (e) {
-      if (e.error is NetworkFailure || e.response == null) {
-        return fromCopy(_offlineFailure);
-      }
-      return Left(ApiErrorParser.failureOf(e));
-    } catch (_) {
-      return const Left(ServerFailure('Tableau de bord illisible.'));
-    }
+  @override
+  Future<ResultsFilling?> lastFilling(
+    String academicYearId,
+    ResultsQuestion question,
+  ) => _copied.last(
+    academicYearId: academicYearId,
+    question: question,
+    view: ResultsCachedView.filling,
+    decode: ResultsFillingWire.filling,
+    dated: (value, at) => value.cached(at),
+  );
 
-    if (response.statusCode == 304 && copy != null) {
-      try {
-        final value = ResultsDashboardWire.dashboard(copy.payload);
-        await _cache.touch(
-          academicYearId: academicYearId,
-          question: question,
-          fetchedAt: _now(),
-        );
-        return Right(value);
-      } catch (_) {
-        return const Left(ServerFailure('Tableau de bord illisible.'));
-      }
-    }
+  @override
+  Future<Either<Failure, ResultsClassFilling>> classFilling(
+    String classroomId, {
+    String? cibleKey,
+  }) => _online(
+    () async => ResultsFillingWire.classFilling(
+      await _api.classFilling(classroomId, {'cibleKey': ?cibleKey}),
+    ),
+  );
 
-    final ResultsDashboard value;
-    final WireJson json;
-    try {
-      json = ResultsWireRead.map(response.data);
-      value = ResultsDashboardWire.dashboard(json);
-    } catch (_) {
-      // Réponse illisible : « erreur » plutôt qu'une page à zéro.
-      return const Left(ServerFailure('Tableau de bord illisible.'));
-    }
-    try {
-      await _cache.write(
-        academicYearId: academicYearId,
-        question: question,
-        payload: json,
-        etag: response.headers.value('etag'),
-        fetchedAt: _now(),
-      );
-    } catch (_) {
-      // La réponse est en main : une écriture de copie qui bronche ne la
-      // fait pas perdre.
-    }
-    return Right(value);
-  }
+  @override
+  Future<Either<Failure, List<ResultsCourseAverage>>> courses(
+    String academicYearId,
+    ResultsQuestion question,
+  ) => _online(
+    () async => ResultsSchoolWire.courses(
+      await _api.courses(question.toQuery(academicYearId)),
+    ),
+  );
+
+  @override
+  Future<Either<Failure, ResultsReminder>> remind({
+    required String classroomId,
+    required String cibleKey,
+    required String gesteId,
+    List<String> teacherIds = const [],
+  }) => _online(
+    () async => ResultsFillingWire.reminder(
+      await _api.remind({
+        'gesteId': gesteId,
+        'classroomId': classroomId,
+        'cibleKey': cibleKey,
+        if (teacherIds.isNotEmpty) 'teacherIds': teacherIds,
+      }),
+    ),
+  );
 
   @override
   Future<Either<Failure, ResultsStudentsPage>> students(
@@ -195,6 +202,30 @@ class ResultsDashboardRepositoryImpl implements ResultsDashboardRepository {
       }),
     ),
   );
+
+  @override
+  Future<Either<Failure, Unit>> declareWithoutExam(
+    ResultsMissingExam exam, {
+    String? motif,
+  }) => _online(() async {
+    final reason = motif?.trim() ?? '';
+    await _api.withoutExam(exam.coursId, {
+      'periodeScolaireId': exam.periodeScolaireId,
+      'sansExamen': true,
+      if (reason.isNotEmpty) 'motif': reason,
+    });
+    return unit;
+  });
+
+  @override
+  Future<Either<Failure, Unit>> restoreExam(ResultsMissingExam exam) =>
+      _online(() async {
+        await _api.withoutExam(exam.coursId, {
+          'periodeScolaireId': exam.periodeScolaireId,
+          'sansExamen': false,
+        });
+        return unit;
+      });
 
   @override
   Future<Either<Failure, SchoolLeaders>> leaders(

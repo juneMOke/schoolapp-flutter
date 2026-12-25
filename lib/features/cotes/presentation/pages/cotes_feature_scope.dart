@@ -6,6 +6,7 @@ import 'package:school_app_flutter/features/classes/presentation/bloc/offline/cl
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_bloc.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_event.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_save_cubit.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_classrooms_refresh.dart';
 
 /// Portée BLoC de la saisie des notes (AGENTS.md §11). Le scope relie les deux
 /// blocs : une cellule posée relance l'enregistrement, un vidage de la file fait
@@ -60,7 +61,7 @@ class _CotesFeatureScopeState extends State<CotesFeatureScope> {
         ),
         BlocProvider<ClassroomOfflineBloc>.value(value: _classroomOfflineBloc),
       ],
-      child: widget.child,
+      child: ResultsClassroomsRefresh(child: widget.child),
     );
   }
 }

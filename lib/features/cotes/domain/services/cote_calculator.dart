@@ -18,7 +18,7 @@ class CoteCoursCalc extends Equatable {
   });
 
   /// Pourcentage entier sur les maxima remplis ; `null` si rien n'est rempli.
-  int? get pct => roundedPercent(total, maxFilled);
+  int? get pct => gradePercent(total, maxFilled);
 
   @override
   List<Object?> get props => [total, maxFilled, maxScope];
@@ -46,7 +46,7 @@ class CoteEleveCalc extends Equatable {
     required this.cours,
   });
 
-  int? get pct => roundedPercent(total, maxFilled);
+  int? get pct => gradePercent(total, maxFilled);
 
   /// En centièmes de pour-cent : la grandeur que compare le rang.
   int? get pctHundredths => maxFilled == 0
@@ -98,6 +98,12 @@ class CoteProgress extends Equatable {
 int? roundedPercent(int total, int max) =>
     max == 0 ? null : (2 * total * 100 + max) ~/ (2 * max);
 
+/// Le pourcentage d'un résultat, comme aux autres pages : sous la moitié il se
+/// tronque, pour que 49,5 ne s'affiche pas « 50 % » en rouge.
+int? gradePercent(int total, int max) => max > 0 && total * 2 < max
+    ? total * 100 ~/ max
+    : roundedPercent(total, max);
+
 /// Le calcul de l'écran : fonctions pures, sans dépendance Flutter. Le serveur
 /// refait le sien et fait foi pour le bulletin.
 class CoteCalculator {
@@ -124,23 +130,26 @@ class CoteCalculator {
         expected++;
         final cell = cells.cell(studentId, course.coursId, column.id);
         if (cell != null && cell.isInvalid) invalid++;
-        final value = cell?.countedValue;
-        if (value != null) filled++;
+        if (cell?.isFilled ?? false) filled++;
         // L'éval d'une étape montrée en entier compte avec son total épreuves.
         if (column.isEvalEtape && inScope.contains(column.sousPeriodeId)) {
           continue;
         }
+        final paired =
+            _pairsWithEval(column, course) && inScope.contains(column.evalId);
+        final evalCell = paired
+            ? cells.cell(studentId, course.coursId, column.evalId!)
+            : null;
+        // Hors calcul : ni points ni maximum pour cet élève.
+        if ((cell?.isNeutralised ?? false) &&
+            (!paired || (evalCell?.isNeutralised ?? false))) {
+          continue;
+        }
         final max = column.maxFor(course) * 100;
         courseScope += max;
-        final int? score;
-        if (_pairsWithEval(column, course) && inScope.contains(column.evalId)) {
-          score = etapeOf(
-            value == null ? null : toCentis(value),
-            _centis(cells, studentId, course.coursId, column.evalId!),
-          )?.centis;
-        } else {
-          score = value == null ? null : toCentis(value);
-        }
+        final score = paired
+            ? _etapeOfCells(cell, evalCell)?.centis
+            : _centisOf(cell);
         if (score == null) continue;
         courseTotal += score;
         courseFilled += max;
@@ -178,26 +187,29 @@ class CoteCalculator {
         ? column.id
         : column.sousPeriodeId;
     if (sousPeriodeId == null) return null;
-    final te = _centis(cells, studentId, course.coursId, sousPeriodeId);
+    final te = cells.cell(studentId, course.coursId, sousPeriodeId);
     final evalId = column.evalId;
     if (evalId == null || !course.hasEvalEtape) {
-      return te == null ? null : CoteEtape(te);
+      final centis = _centisOf(te);
+      return centis == null ? null : CoteEtape(centis);
     }
-    return etapeOf(te, _centis(cells, studentId, course.coursId, evalId));
+    return _etapeOfCells(te, cells.cell(studentId, course.coursId, evalId));
   }
+
+  static CoteEtape? _etapeOfCells(CoteCell? te, CoteCell? ee) => etapeOf(
+    _centisOf(te),
+    _centisOf(ee),
+    teNeutralised: te?.isNeutralised ?? false,
+    eeNeutralised: ee?.isNeutralised ?? false,
+  );
 
   static bool _pairsWithEval(CoteColumn column, CoteCours course) =>
       column.kind == CoteColumnKind.periode &&
       column.evalId != null &&
       course.hasEvalEtape;
 
-  static int? _centis(
-    CoteCellTable cells,
-    String studentId,
-    String coursId,
-    String colonneId,
-  ) {
-    final value = cells.cell(studentId, coursId, colonneId)?.countedValue;
+  static int? _centisOf(CoteCell? cell) {
+    final value = cell?.countedValue;
     return value == null ? null : toCentis(value);
   }
 
@@ -254,7 +266,7 @@ class CoteCalculator {
             cells: cells,
           )?.centis;
         } else {
-          score = _centis(cells, studentId, course.coursId, source.id);
+          score = _centisOf(cells.cell(studentId, course.coursId, source.id));
         }
         if (score == null) continue;
         total += score;

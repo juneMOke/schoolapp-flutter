@@ -156,7 +156,9 @@ class ClassResultsHarness {
       final id = inv.namedArguments[#studentId] as String;
       final i = int.parse(id.substring(id.length - 2));
       // Un élève hors de la 7e A : la fiche du premier, sous son nom.
-      return Right(richSheet(i > 11 ? 1 : i, nonClasse: i == 11));
+      return Right(
+        richSheet(i > 11 ? 1 : i, nonClasse: i == 11, studentId: id),
+      );
     });
   }
 
@@ -173,6 +175,7 @@ class ClassResultsHarness {
     String query = '',
     Size size = const Size(1440, 3200),
     double textScale = 1.0,
+    ThemeData? theme,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1.0;
@@ -194,6 +197,7 @@ class ClassResultsHarness {
     );
     await tester.pumpWidget(
       MaterialApp.router(
+        theme: theme,
         locale: const Locale('fr'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
