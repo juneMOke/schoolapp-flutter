@@ -186,27 +186,27 @@ class Appli:
                       "la fin du chargement", delai)
 
     def _photo_stable(self):
-        """Deux photos identiques de suite : plus rien ne charge."""
-        avant = self._photo()
-        for _ in range(25):
+        """Deux photos identiques de suite, sans rien qui charge autour.
+
+        Une lecture peut partir juste après une autre, et finir entre une photo
+        et le contrôle : on contrôle donc avant et après chacune.
+        """
+        avant = None
+        for _ in range(40):
+            self.charge()
+            photo = self._photo()
+            if self.ordre("skeletons") != "0":
+                avant = None
+            elif avant is not None and ImageChops.difference(avant, photo).getbbox() is None:
+                return photo
+            else:
+                avant = photo
             time.sleep(0.7)
-            apres = self._photo()
-            if ImageChops.difference(avant, apres).getbbox() is None:
-                break
-            avant = apres
-        return avant
+        raise Echec("La page n'a jamais fini de charger ou de bouger.")
 
     def capture(self, nom):
         """Compare l'écran à sa capture de référence, ou la propose."""
-        # Une lecture peut partir juste après une autre : on ne garde la photo
-        # que si rien ne chargeait non plus après l'avoir prise.
-        for _ in range(5):
-            self.charge()
-            image = self._photo_stable()
-            if self.ordre("skeletons") == "0":
-                break
-        else:
-            self.verifie(False, f"« {nom} » n'a jamais fini de charger.")
+        image = self._photo_stable()
         cache = ImageDraw.Draw(image)
         for x, y, w, h, t in self.lignes():
             if MOUVANT.search(t):

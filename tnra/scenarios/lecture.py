@@ -72,3 +72,18 @@ def copie_d_abord(a):
     a.voit("Taux de réussite", 1)  # les chiffres sont déjà là
     a.charge()
     a.ne_voit_pas("mise à jour en cours|Hors ligne")
+
+
+def _apercu(ecole):
+    def apercu(a):
+        a.format("poste")
+        a.aller("documents")
+        a.voit("Documents à imprimer")
+        a.attendre(lambda: any(re.search(r"^Générer \d+ page", t) for t in a.textes()),
+                   "le nombre de pages de l'aperçu", 30)
+        a.capture(f"apercu-{ecole}-poste")
+    scenario("l'aperçu dit combien de pages sortiront", "documents", ecole, ordre=45)(apercu)
+
+
+for _ecole in ("etapes", "mixte"):
+    _apercu(_ecole)

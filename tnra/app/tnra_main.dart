@@ -18,6 +18,9 @@ final _boundary = GlobalKey();
 final _errors = <String>[];
 int _pointer = 9000;
 
+/// Une souris à part : celle du poste peut passer au-dessus de la fenêtre.
+const _mouse = 9001;
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final previous = FlutterError.onError;
@@ -110,11 +113,21 @@ Future<void> _tapAt(Offset local) async {
   final id = _pointer++;
   final b = GestureBinding.instance;
   b.handlePointerEvent(
-    PointerDownEvent(pointer: id, position: g, kind: PointerDeviceKind.mouse),
+    PointerDownEvent(
+      pointer: id,
+      position: g,
+      device: _mouse,
+      kind: PointerDeviceKind.mouse,
+    ),
   );
   await Future<void>.delayed(const Duration(milliseconds: 60));
   b.handlePointerEvent(
-    PointerUpEvent(pointer: id, position: g, kind: PointerDeviceKind.mouse),
+    PointerUpEvent(
+      pointer: id,
+      position: g,
+      device: _mouse,
+      kind: PointerDeviceKind.mouse,
+    ),
   );
   await Future<void>.delayed(const Duration(milliseconds: 500));
 }
@@ -192,6 +205,7 @@ Future<String> _handle(String path, Map<String, String> q) async {
     case '/scroll':
       GestureBinding.instance.handlePointerEvent(
         PointerScrollEvent(
+          device: _mouse,
           position: _root.localToGlobal(
             Offset(
               d('x', _size.value.width / 2),
