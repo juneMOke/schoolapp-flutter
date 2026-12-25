@@ -6505,141 +6505,16 @@
   "subMenuExpenseQueue": "Approvals",
   "accueilModuleExpenseDescription": "What the school pays out: the operating costs register and its dashboard.",
   "expenseNewAction": "New expense",
-  "expenseOpenRegister": "Open the register",
-  "expenseShowWholeMonth": "See the whole month",
   "expenseResetFilters": "Reset filters",
   "expenseTypeUnknown": "Unknown type",
-  "expenseNoSupplier": "—",
   "expenseNoValue": "—",
   "expenseNumberPending": "No. pending",
-  "expenseStatusTitle": "Status",
-  "expenseStatusAll": "All",
   "expenseStatusPending": "Pending",
   "expenseStatusApproved": "Approved",
   "expenseStatusPaid": "Paid",
   "expenseStatusRefused": "Refused",
   "expenseStatusRetracted": "Retracted",
   "expenseSyncRejected": "Needs fixing",
-  "expenseTypesTitle": "Expense types",
-  "expenseTypesShowAll": "show all",
-  "expenseTypeChipA11y": "{type}: {count, plural, =0{no expense} =1{1 expense} other{{count} expenses}} in the period",
-  "@expenseTypeChipA11y": {
-    "placeholders": {
-      "type": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "expenseSearchLabel": "Search",
-  "expenseSearchPlaceholder": "title, supplier, expense no.…",
-  "expenseGranularityDay": "Day",
-  "expenseGranularityWeek": "Week",
-  "expenseGranularityMonth": "Month",
-  "expenseGranularitySchoolYear": "Year",
-  "expensePeriodGranularityA11y": "Period size",
-  "expensePeriodPrevious": "Previous period",
-  "expensePeriodNext": "Next period",
-  "expensePeriodBackToCurrent": "Back to the current period",
-  "expensePeriodToday": "Today",
-  "expensePeriodYesterday": "Yesterday",
-  "expensePeriodDay": "Day",
-  "expensePeriodThisWeek": "This week",
-  "expensePeriodLastWeek": "Last week",
-  "expensePeriodWeek": "Week",
-  "expensePeriodThisMonth": "This month",
-  "expensePeriodLastMonth": "Last month",
-  "expensePeriodMonth": "Month",
-  "expensePeriodThisSchoolYear": "This school year",
-  "expensePeriodLastSchoolYear": "Previous school year",
-  "expensePeriodSchoolYear": "School year",
-  "expensePeriodWeekRange": "from {from} to {to}",
-  "@expensePeriodWeekRange": {
-    "placeholders": {
-      "from": {
-        "type": "String"
-      },
-      "to": {
-        "type": "String"
-      }
-    }
-  },
-  "expensePeriodSchoolYearRange": "{start}-{end}",
-  "@expensePeriodSchoolYearRange": {
-    "placeholders": {
-      "start": {
-        "type": "String"
-      },
-      "end": {
-        "type": "String"
-      }
-    }
-  },
-  "expensePeriodDemonstrative": "{granularity, select, day{this day} week{this week} month{this month} other{this school year}}",
-  "@expensePeriodDemonstrative": {
-    "placeholders": {
-      "granularity": {
-        "type": "String"
-      }
-    }
-  },
-  "expensePreviousPeriod": "{granularity, select, day{the day before} week{the previous week} month{the previous month} other{the previous school year}}",
-  "@expensePreviousPeriod": {
-    "placeholders": {
-      "granularity": {
-        "type": "String"
-      }
-    }
-  },
-  "expenseKpiApprovedCount": "{count, plural, =0{no expense approved} =1{1 expense approved} other{{count} expenses approved}}",
-  "expenseKpiTotalSpent": "Total spent",
-  "expenseKpiRemaining": "Still to pay",
-  "expenseKpiRecorded": "Expenses recorded",
-  "expenseKpiAverage": "i.e. {amount} on average",
-  "@expenseKpiAverage": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "expenseKpiMainType": "Main cost item",
-  "expenseKpiMainTypeNone": "no expense",
-  "expenseKpiMainTypeShare": "{amount} · {percent}% of the total",
-  "@expenseKpiMainTypeShare": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      },
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
-  "expenseVariation": "{variation}% vs {previous}",
-  "@expenseVariation": {
-    "placeholders": {
-      "variation": {
-        "type": "String"
-      },
-      "previous": {
-        "type": "String"
-      }
-    }
-  },
-  "expenseVariationElapsed": "{variation}% vs {previous}, same elapsed time",
-  "@expenseVariationElapsed": {
-    "placeholders": {
-      "variation": {
-        "type": "String"
-      },
-      "previous": {
-        "type": "String"
-      }
-    }
-  },
   "expenseDayCount": "{count, plural, =0{no expense} =1{1 expense} other{{count} expenses}}",
   "@expenseDayCount": {
     "placeholders": {
@@ -6648,62 +6523,10 @@
       }
     }
   },
-  "expenseUsdEquivalent": "≈ {amount}",
-  "@expenseUsdEquivalent": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
   "expenseUsdEquivalentOfDay": "≈ {amount} at today's rate",
   "@expenseUsdEquivalentOfDay": {
     "placeholders": {
       "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "expenseShowMore": "Show {count, plural, =1{1 more expense} other{{count} more expenses}} ({remaining, plural, =1{1 left} other{{remaining} left}})",
-  "@expenseShowMore": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "remaining": {
-        "type": "int"
-      }
-    }
-  },
-  "expenseEmptyPeriodTitle": "No expense in {period}",
-  "@expenseEmptyPeriodTitle": {
-    "placeholders": {
-      "period": {
-        "type": "String"
-      }
-    }
-  },
-  "expenseEmptyPeriodMessage": "Nothing was paid out in {detail}. Record an expense, or change the period.",
-  "@expenseEmptyPeriodMessage": {
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
-  "expenseEmptySearchTitle": "No matching expense",
-  "expenseEmptySearchMessage": "The active filters let nothing through in {detail}. Widen the search or record the missing expense.",
-  "@expenseEmptySearchMessage": {
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
-  "expenseDashboardEmptyMessage": "Nothing was paid out in {detail}. Widen the period or record the missing expense.",
-  "@expenseDashboardEmptyMessage": {
-    "placeholders": {
-      "detail": {
         "type": "String"
       }
     }
@@ -6729,7 +6552,6 @@
   "expenseActionDuplicate": "Duplicate",
   "expenseActionEdit": "Edit",
   "expenseActionDelete": "Delete",
-  "expenseDialogClose": "Close",
   "expenseToastCreated": "Request submitted · {amount} — awaiting a decision.",
   "@expenseToastCreated": {
     "placeholders": {
@@ -6772,22 +6594,12 @@
   "expenseRejectedPaidOnInFuture": "the payment date is in the future",
   "expenseRejectedForbidden": "your account is not allowed to record this expense",
   "expenseRejectedGeneric": "the expense was not accepted",
-  "expenseDetailEyebrow": "Expense {number}",
-  "@expenseDetailEyebrow": {
-    "placeholders": {
-      "number": {
-        "type": "String"
-      }
-    }
-  },
-  "expenseDetailEyebrowPending": "Expense · no. pending",
   "expenseDetailType": "Type",
   "expenseDetailSupplier": "Supplier / payee",
   "expenseDetailFunding": "Source of funds",
   "expenseDetailRecordedBy": "Recorded by",
   "expenseDetailDate": "Expense date",
   "expenseDetailPaidOn": "Paid on",
-  "expenseDetailNumber": "Number",
   "expenseDetailNumberPending": "Waiting for synchronisation",
   "expenseDetailNoDescription": "No description recorded.",
   "expenseDetailRejected": "Rejected by the server: {reason}. Edit the expense to fix it.",
@@ -6846,37 +6658,25 @@
   "@expenseToastFlagged": {"placeholders": {"name": {"type": "String"}}},
   "expenseToastDeclarationCancelled": "Declaration {name} cancelled.",
   "@expenseToastDeclarationCancelled": {"placeholders": {"name": {"type": "String"}}},
-  "expenseModeLabel": "This expense is",
   "expenseModeSemantics": "Expense mode",
   "expenseModeDeclaration": "Already paid",
   "expenseModeAuthorization": "For approval",
-  "expenseModeDeclarationHint": "The money is already out: declare it with the voucher photo, and the promoter signs it off afterwards. To ask for approval before paying, choose “For approval”.",
-  "expenseModeAuthorizationHint": "A request, approved before it is paid. If the money is already out, choose “Already paid”.",
   "expenseDisbursedNowNotice": "Paid now: the disbursement time is the moment you save it. It cannot be changed.",
   "expenseDisbursedRedeclaredNotice": "Paid on {date} at {time}: the original disbursement time is kept.",
   "@expenseDisbursedRedeclaredNotice": {"placeholders": {"date": {"type": "String"}, "time": {"type": "String"}}},
   "expenseVoucherLabel": "Voucher photo",
-  "expenseVoucherAdd": "Add the voucher photo",
-  "expenseVoucherReplace": "Replace the photo",
   "expenseVoucherRequired": "The voucher photo is required to declare.",
-  "expenseVoucherSize": "{size} KB",
-  "@expenseVoucherSize": {"placeholders": {"size": {"type": "int"}}},
   "expenseVoucherCaptureTitle": "Payment voucher",
   "expenseDeclarationNoteLabel": "Approval received",
   "expenseDeclarationNotePlaceholder": "Promoter's approval by WhatsApp, in person…",
-  "expenseFormDeclareTitle": "Declare an expense",
-  "expenseFormDeclareSubtitle": "An expense already paid, for the promoter to sign off.",
-  "expenseFormDeclareSubmit": "Declare",
   "expenseToastDeclared": "Expense declared: {amount}.",
   "@expenseToastDeclared": {"placeholders": {"amount": {"type": "String"}}},
   "expenseDeclareFailed": "The declaration could not be saved on this device.",
   "expenseDeclaredAfterDays": "{days, plural, =1{Declared 1 day after the disbursement} other{Declared {days} days after the disbursement}}",
   "@expenseDeclaredAfterDays": {"placeholders": {"days": {"type": "int"}}},
   "expenseFlagTitle": "Flag this declaration",
-  "expenseFlagDialogHint": "The expense stays paid and counted in the cash register. The reason shows on its record, for the cashier.",
   "expenseFlagReasonLabel": "Reason for the flag",
   "expenseFlagReasonHint": "What is wrong, for the cashier",
-  "expenseFlagReasonMissing": "A reason is required to flag.",
   "expenseFlagConfirm": "Flag",
   "expenseFlagSuggestionQuote": "Amount above the quote",
   "expenseFlagSuggestionVoucher": "Voucher unreadable or incomplete",
@@ -6884,8 +6684,6 @@
   "expenseVisaPending": "To sign off",
   "expenseVisaVisaed": "Signed off",
   "expenseVisaFlagged": "Flagged",
-  "expenseVisaFilterTitle": "Sign-off",
-  "expenseVisaFilterAll": "All",
   "expenseStatusCancelled": "Cancelled",
   "expenseSyncToRegularize": "To regularise",
   "expenseVoucherMissingTitle": "No voucher photo",
@@ -6897,78 +6695,29 @@
   "expenseToRegularizeNote": "The server refused this declaration: the money is out, but it is not recorded. Declare it again.",
   "expenseCancelBlockedNote": "The cash day is closed: this outflow can no longer be cancelled here, it is corrected by a cash adjustment.",
   "expenseActionRedeclare": "Declare again",
-  "expenseQueueTabRequests": "Requests",
-  "expenseQueueTabVisa": "To sign off",
-  "expenseQueueTabVisaCount": "To sign off · {count}",
-  "@expenseQueueTabVisaCount": {"placeholders": {"count": {"type": "int"}}},
-  "expenseQueueVisaEmptyTitle": "Nothing to sign off",
-  "expenseQueueVisaEmpty": "Every declaration is signed off.",
   "expenseGestureRefused": "That gesture is no longer possible on this request: its state has changed.",
   "expenseThreadComposerLabel": "Add a comment",
   "expenseThreadComposerHint": "A detail, a question for the requester, a payment instruction…",
   "expenseThreadPending": "not sent yet",
   "expenseThreadSendFailed": "The message could not be written on this device. Try again.",
-  "expenseQueueTitle": "Request approvals",
-  "expenseQueueSubtitle": "The queue of pending requests, from the oldest to the most recent.",
   "expenseQueueWaitingToday": "today",
   "expenseQueueWaitingDays": "{count, plural, =1{for 1 day} other{for {count} days}}",
   "@expenseQueueWaitingDays": {"placeholders": {"count": {"type": "int"}}},
   "expenseQueueReminderCount": "{count, plural, =1{1 reminder} other{{count} reminders}}",
   "@expenseQueueReminderCount": {"placeholders": {"count": {"type": "int"}}},
-  "expenseQueueDepositedOn": "Submitted on {date}",
-  "@expenseQueueDepositedOn": {"placeholders": {"date": {"type": "String"}}},
-  "expenseQueueYou": "you",
-  "expenseQueueMessageCount": "{count, plural, =1{1 msg} other{{count} msgs}}",
-  "@expenseQueueMessageCount": {"placeholders": {"count": {"type": "int"}}},
   "expenseQueueSelectAll": "Select all",
-  "expenseQueueSortTitle": "Sort by",
   "expenseQueueSortAge": "Age",
   "expenseQueueSortAmount": "Amount",
   "expenseQueueSortRequester": "Requester",
-  "expenseQueueOrderNote": "Delay shows up first: the queue opens on the request that has waited longest.",
-  "expenseQueueReadOnlyNote": "You can see the queue but not decide. On your own requests you can still correct, withdraw or send a reminder.",
-  "expenseQueueStatPending": "Awaiting a decision",
-  "expenseQueueStatPendingSub": "{count, plural, =0{no request} =1{1 request — nothing is committed until something is decided} other{{count} requests — nothing is committed until something is decided}}",
-  "@expenseQueueStatPendingSub": {"placeholders": {"count": {"type": "int"}}},
-  "expenseQueueStatOverdue": "Waiting 5 days or more",
-  "expenseQueueStatOverdueSub": "the oldest has waited {days} days",
-  "@expenseQueueStatOverdueSub": {"placeholders": {"days": {"type": "int"}}},
-  "expenseQueueStatNoOverdue": "nothing overdue",
-  "expenseQueueStatReminded": "Requests with a reminder",
-  "expenseQueueStatRemindedSub": "the requester is waiting for an answer",
-  "expenseQueueStatNoReminder": "no reminder",
-  "expenseQueueStatApproved": "Approved, left to pay",
-  "expenseQueueStatApprovedSub": "{amount} already granted",
-  "@expenseQueueStatApprovedSub": {"placeholders": {"amount": {"type": "String"}}},
   "expenseQueueEmptyTitle": "The queue is empty",
   "expenseQueueEmptyMessage": "No request is awaiting a decision: everything submitted has been settled.",
-  "expenseQueueEmptyWithApproved": "No request is awaiting a decision. {count, plural, =1{1 approved expense is} other{{count} approved expenses are}} left to pay.",
-  "@expenseQueueEmptyWithApproved": {"placeholders": {"count": {"type": "int"}}},
-  "expenseQueueOpenRequest": "Open the request",
-  "expenseQueueOpenRegister": "Open the register",
   "expenseQueueSelected": "{count, plural, =1{1 request selected} other{{count} requests selected}}",
   "@expenseQueueSelected": {"placeholders": {"count": {"type": "int"}}},
   "expenseQueueDeselect": "Deselect",
-  "expenseQueueApproveBatch": "Approve as a batch",
-  "expenseQueueRefuseBatch": "Refuse as a batch",
-  "expenseQueueBatchReasonLabel": "{count, plural, =1{Reason for refusal — 1 request} other{Shared reason for refusal — {count} requests}}",
-  "@expenseQueueBatchReasonLabel": {"placeholders": {"count": {"type": "int"}}},
   "expenseQueueBatchReasonHint": "The same reason will be written into every thread, with your name and the date.",
-  "expenseQueueBatchConfirm": "{count, plural, =1{Confirm the refusal} other{Confirm the refusal of {count} requests}}",
-  "@expenseQueueBatchConfirm": {"placeholders": {"count": {"type": "int"}}},
-  "expenseQueueBatchDone": "{count, plural, =1{1 request handled} other{{count} requests handled}} · {amount}",
-  "@expenseQueueBatchDone": {"placeholders": {"count": {"type": "int"}, "amount": {"type": "String"}}},
   "expenseQueueBatchPartial": "{done, plural, =1{1 request handled} other{{done} requests handled}} — {failed, plural, =1{1 could not be} other{{failed} could not be}}.",
   "@expenseQueueBatchPartial": {"placeholders": {"done": {"type": "int"}, "failed": {"type": "int"}}},
   "expenseQueueBatchNone": "No request could be handled: their state has changed.",
-  "expenseQueueApprovedTitle": "Approved, awaiting payment",
-  "expenseQueueApprovedSubtitle": "{count, plural, =1{1 granted expense} other{{count} granted expenses}} — payment is recorded here or from the detail sheet.",
-  "@expenseQueueApprovedSubtitle": {"placeholders": {"count": {"type": "int"}}},
-  "expenseQueueApprovedOn": "approved on {date} by {name}",
-  "@expenseQueueApprovedOn": {"placeholders": {"date": {"type": "String"}, "name": {"type": "String"}}},
-  "expenseQueueApprovedUndated": "approved — this device does not know the decider yet",
-  "expenseQueueSeeAllApproved": "See all {count} approved expenses in the register",
-  "@expenseQueueSeeAllApproved": {"placeholders": {"count": {"type": "int"}}},
   "expenseRejectedAlreadyDecided": "a colleague had already settled it",
   "expenseRejectedSelfApproval": "one does not approve one's own request",
   "expenseRejectedNotOwner": "that gesture belongs to the requester",
@@ -7011,9 +6760,6 @@
   "expenseActDeclaration": "Expense declared",
   "expenseActVisa": "Sign-off",
   "expenseActFlag": "Flag",
-  "expenseFormCreateTitle": "Record an operating expense",
-  "expenseFormCreateSubtitle": "What the school paid out: a title, a type, an amount, a status.",
-  "expenseFormEditEyebrow": "Edit the expense",
   "expenseFormEditSubtitle": "Expense {number}",
   "@expenseFormEditSubtitle": {
     "placeholders": {
@@ -7024,9 +6770,6 @@
   },
   "expenseFormTitle": "Expense title",
   "expenseFormTitlePlaceholder": "e.g. SNEL bill — August",
-  "expenseFormTitleRequired": "A title is needed to find the expense again.",
-  "expenseFormDescription": "Description (optional)",
-  "expenseFormDescriptionPlaceholder": "Details useful for control: period covered, payee, invoice reference…",
   "expenseFormType": "Type",
   "expenseFormDate": "Expense date",
   "expenseFormAmount": "Amount",
@@ -7086,162 +6829,7 @@
     }
   },
   "expenseFormCancel": "Cancel",
-  "expenseFormSaveCreate": "Save the expense",
   "expenseFormSaveEdit": "Save changes",
-  "expenseEvolutionTitle": "Spending over time",
-  "expenseEvolutionByMonth": "Month by month, over school year {detail}",
-  "@expenseEvolutionByMonth": {
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
-  "expenseEvolutionByDayOf": "Day by day, over {detail}",
-  "@expenseEvolutionByDayOf": {
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
-  "expenseEvolutionByDay": "Day by day, {detail}",
-  "@expenseEvolutionByDay": {
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
-  "expenseEvolutionLastSevenDays": "The seven days up to {detail}",
-  "@expenseEvolutionLastSevenDays": {
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
-  "expenseEvolutionNoRate": "No daily rate is published: amounts in francs and dollars do not add up, so the trend is not drawn. Totals per currency remain in the key figures.",
-  "expenseEvolutionNoteRate": "Each bar adds up the period's payments, read in dollars at today's rate ({rate} per $1). Recorded amounts stay in their commitment currency.",
-  "@expenseEvolutionNoteRate": {
-    "placeholders": {
-      "rate": {
-        "type": "String"
-      }
-    }
-  },
-  "expenseEvolutionA11y": "Spending over time, {detail}",
-  "@expenseEvolutionA11y": {
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
-  "expenseMonthShort": "{month, select, 1{Jan} 2{Feb} 3{Mar} 4{Apr} 5{May} 6{Jun} 7{Jul} 8{Aug} 9{Sep} 10{Oct} 11{Nov} other{Dec}}",
-  "@expenseMonthShort": {
-    "placeholders": {
-      "month": {
-        "type": "String"
-      }
-    }
-  },
-  "expenseWeekdayShort": "{weekday, select, 1{Mon} 2{Tue} 3{Wed} 4{Thu} 5{Fri} 6{Sat} other{Sun}}",
-  "@expenseWeekdayShort": {
-    "placeholders": {
-      "weekday": {
-        "type": "String"
-      }
-    }
-  },
-  "expenseBreakdownTitle": "Breakdown by type",
-  "expenseBreakdownSubtitle": "Share of each cost item in the total paid out",
-  "expenseTopTypesTitle": "The 5 costliest items",
-  "expenseTopTypesSubtitle": "Tap an item to open it in the register",
-  "expenseTopTypeA11y": "Open {type} in the register",
-  "@expenseTopTypeA11y": {
-    "placeholders": {
-      "type": {
-        "type": "String"
-      }
-    }
-  },
-  "expenseSharesByCountNote": "Without a published daily rate, cost items compare by number of expenses: francs and dollars do not add up.",
-  "expensePercent": "{percent}%",
-  "@expensePercent": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
-  "expenseInsightWhereTitle": "Where the money goes",
-  "expenseInsightWhereBody": "The top three items ({types}) weigh {percent}% of the total. That is where any cost negotiation happens.",
-  "@expenseInsightWhereBody": {
-    "placeholders": {
-      "types": {
-        "type": "String"
-      },
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
-  "expenseInsightWhereByCount": "The most frequent items: {types}. Without a published rate, their weight in money does not compare across currencies.",
-  "@expenseInsightWhereByCount": {
-    "placeholders": {
-      "types": {
-        "type": "String"
-      }
-    }
-  },
-  "expenseInsightWhereNone": "No cost item has moved yet in {period}.",
-  "@expenseInsightWhereNone": {
-    "placeholders": {
-      "period": {
-        "type": "String"
-      }
-    }
-  },
-  "expenseInsightRemainingTitle": "What is left to pay",
-  "expenseInsightUnpaidBody": "{count, plural, =1{1 expense is still awaiting payment} other{{count} expenses are still awaiting payment}}, for {amount}. The oldest dates from {date}.",
-  "@expenseInsightUnpaidBody": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "amount": {
-        "type": "String"
-      },
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "expenseInsightAllPaid": "Everything committed in {period} has been paid. No supplier arrears.",
-  "@expenseInsightAllPaid": {
-    "placeholders": {
-      "period": {
-        "type": "String"
-      }
-    }
-  },
-  "expenseInsightCurrencyTitle": "Two-currency reading",
-  "expenseInsightCurrencyBody": "{francs} were paid out in francs and {dollars} in dollars. The total shown is a reading in dollars at today's rate ({rate} per $1), not an accounting conversion.",
-  "@expenseInsightCurrencyBody": {
-    "placeholders": {
-      "francs": {
-        "type": "String"
-      },
-      "dollars": {
-        "type": "String"
-      },
-      "rate": {
-        "type": "String"
-      }
-    }
-  },
-  "expenseInsightNoRateBody": "No daily rate is published: each amount stays in its currency and totals do not add up. The rate is published in Configuration.",
   "expenseJoin": "{first} · {second}",
   "@expenseJoin": {
     "placeholders": {
@@ -7249,17 +6837,6 @@
         "type": "String"
       },
       "second": {
-        "type": "String"
-      }
-    }
-  },
-  "expenseReadingWithPair": "{reading} ({pair})",
-  "@expenseReadingWithPair": {
-    "placeholders": {
-      "reading": {
-        "type": "String"
-      },
-      "pair": {
         "type": "String"
       }
     }
@@ -14557,54 +14134,6 @@
   "dashboardSituationAtDate": "As of {date} at {time}",
   "@dashboardSituationAtDate": {"placeholders": {"date": {"type": "String"}, "time": {"type": "String"}}},
   "dashboardRefresh": "Refresh",
-  "expenseKpiDisbursed": "Disbursed",
-  "expenseKpiCommitted": "Committed, unpaid",
-  "expenseKpiTotal": "Total",
-  "expenseKpiBacklog": "Left to pay",
-  "expenseKpiBacklogOldest": "all dates · oldest from {date}",
-  "@expenseKpiBacklogOldest": {"placeholders": {"date": {"type": "String"}}},
-  "expenseKpiBacklogNone": "no approved expense waiting",
-  "expenseTrendCurrency": "{currency} {variation}%",
-  "@expenseTrendCurrency": {"placeholders": {"currency": {"type": "String"}, "variation": {"type": "String"}}},
-  "expenseTrendVersus": "{trends} vs {from} – {to}",
-  "@expenseTrendVersus": {"placeholders": {"trends": {"type": "String"}, "from": {"type": "String"}, "to": {"type": "String"}}},
-  "expenseTrendNotStarted": "period not started yet",
-  "expenseTrendBeforeSchoolYear": "nothing to compare before the school year",
-  "expenseTrendPreviousEmpty": "nothing in the previous period",
-  "expensePaidOnNote": "Disbursements count on the payment day, not the cash day: a payment made on a Sunday or after closing may differ by one day from the cash reports.",
-  "expenseCurrencyUsd": "In dollars",
-  "expenseCurrencyCdf": "In francs",
-  "expenseCurrencyOther": "In {currency}",
-  "@expenseCurrencyOther": {"placeholders": {"currency": {"type": "String"}}},
-  "expenseLegendDisbursed": "Disbursed",
-  "expenseLegendCommitted": "Committed",
-  "expenseBreakdownTotalSubtitle": "Share of each item in the total, disbursed and committed. Tap an item to open it in the register.",
-  "expenseBreakdownEmpty": "No expense in this currency over the period.",
-  "expenseMiscAlert": "“Miscellaneous” weighs {percent}% of the total: move these expenses to a specific item.",
-  "@expenseMiscAlert": {"placeholders": {"percent": {"type": "int"}}},
-  "expenseInsightWhereCurrency": "{currency}: {types} weigh {percent}% of the total.",
-  "@expenseInsightWhereCurrency": {"placeholders": {"currency": {"type": "String"}, "types": {"type": "String"}, "percent": {"type": "int"}}},
-  "expenseInsightBacklogBody": "{count, plural, =1{1 approved expense is waiting for payment} other{{count} approved expenses are waiting for payment}}, all dates, for {amounts}. The oldest dates from {date}: {number}.",
-  "@expenseInsightBacklogBody": {"placeholders": {"count": {"type": "int"}, "amounts": {"type": "String"}, "number": {"type": "String"}, "date": {"type": "String"}}},
-  "expenseInsightBacklogNone": "No approved expense is waiting for payment. No supplier arrears.",
-  "expenseInsightAsideTitle": "Beside the total",
-  "expenseAsidePending": "Awaiting decision, not in total: {amounts}",
-  "@expenseAsidePending": {"placeholders": {"amounts": {"type": "String"}}},
-  "expenseAsideTransfers": "Bank deposits, not in total: {amounts}",
-  "@expenseAsideTransfers": {"placeholders": {"amounts": {"type": "String"}}},
-  "expenseAsideAdvances": "Of which staff advances, included: {amounts}",
-  "@expenseAsideAdvances": {"placeholders": {"amounts": {"type": "String"}}},
-  "expenseAsideVisa": "Declarations: {toVisa} to endorse, {flagged} flagged",
-  "@expenseAsideVisa": {"placeholders": {"toVisa": {"type": "int"}, "flagged": {"type": "int"}}},
-  "expenseAsideNothing": "No pending request, no bank deposit, no staff advance.",
-  "expenseEvolutionCurrencyA11y": "Expense trend {currency}, {detail}",
-  "@expenseEvolutionCurrencyA11y": {"placeholders": {"currency": {"type": "String"}, "detail": {"type": "String"}}},
-  "expenseInsightWhereAll": "{currency}: the whole total goes to {types}.",
-  "@expenseInsightWhereAll": {"placeholders": {"currency": {"type": "String"}, "types": {"type": "String"}}},
-  "expenseBreakdownMore": "+ {count, plural, =1{1 other item} other{{count} other items}} in the ring",
-  "@expenseBreakdownMore": {"placeholders": {"count": {"type": "int"}}},
-  "expenseTrendCurrencyGap": "{currency}: {reason}",
-  "@expenseTrendCurrencyGap": {"placeholders": {"currency": {"type": "String"}, "reason": {"type": "String"}}},
   "bulletinsMenu": "Report cards",
   "bulletinsStageLabel": "Stage {n}",
   "@bulletinsStageLabel": {"placeholders": {"n": {"type": "int"}}},
@@ -18237,7 +17766,6 @@
   "depFormAmountRequired": "Enter the amount requested.",
   "depFormAmountPaidRequired": "Enter the amount paid out.",
   "depFormDeposit": "A bank deposit always leaves from the cash register. It is not counted in any expense total.",
-  "depFormAdvance": "An advance is entered with the employee and its deductions: the next step opens in Payroll.",
   "depFormSubmit": "Submit the request",
   "depFormDeclare": "Declare the expense",
   "depFormResendSubmit": "Resend the request",

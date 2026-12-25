@@ -10543,31 +10543,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseNewAction => 'New expense';
 
   @override
-  String get expenseOpenRegister => 'Open the register';
-
-  @override
-  String get expenseShowWholeMonth => 'See the whole month';
-
-  @override
   String get expenseResetFilters => 'Reset filters';
 
   @override
   String get expenseTypeUnknown => 'Unknown type';
 
   @override
-  String get expenseNoSupplier => '—';
-
-  @override
   String get expenseNoValue => '—';
 
   @override
   String get expenseNumberPending => 'No. pending';
-
-  @override
-  String get expenseStatusTitle => 'Status';
-
-  @override
-  String get expenseStatusAll => 'All';
 
   @override
   String get expenseStatusPending => 'Pending';
@@ -10588,169 +10573,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseSyncRejected => 'Needs fixing';
 
   @override
-  String get expenseTypesTitle => 'Expense types';
-
-  @override
-  String get expenseTypesShowAll => 'show all';
-
-  @override
-  String expenseTypeChipA11y(String type, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count expenses',
-      one: '1 expense',
-      zero: 'no expense',
-    );
-    return '$type: $_temp0 in the period';
-  }
-
-  @override
-  String get expenseSearchLabel => 'Search';
-
-  @override
-  String get expenseSearchPlaceholder => 'title, supplier, expense no.…';
-
-  @override
-  String get expenseGranularityDay => 'Day';
-
-  @override
-  String get expenseGranularityWeek => 'Week';
-
-  @override
-  String get expenseGranularityMonth => 'Month';
-
-  @override
-  String get expenseGranularitySchoolYear => 'Year';
-
-  @override
-  String get expensePeriodGranularityA11y => 'Period size';
-
-  @override
-  String get expensePeriodPrevious => 'Previous period';
-
-  @override
-  String get expensePeriodNext => 'Next period';
-
-  @override
-  String get expensePeriodBackToCurrent => 'Back to the current period';
-
-  @override
-  String get expensePeriodToday => 'Today';
-
-  @override
-  String get expensePeriodYesterday => 'Yesterday';
-
-  @override
-  String get expensePeriodDay => 'Day';
-
-  @override
-  String get expensePeriodThisWeek => 'This week';
-
-  @override
-  String get expensePeriodLastWeek => 'Last week';
-
-  @override
-  String get expensePeriodWeek => 'Week';
-
-  @override
-  String get expensePeriodThisMonth => 'This month';
-
-  @override
-  String get expensePeriodLastMonth => 'Last month';
-
-  @override
-  String get expensePeriodMonth => 'Month';
-
-  @override
-  String get expensePeriodThisSchoolYear => 'This school year';
-
-  @override
-  String get expensePeriodLastSchoolYear => 'Previous school year';
-
-  @override
-  String get expensePeriodSchoolYear => 'School year';
-
-  @override
-  String expensePeriodWeekRange(String from, String to) {
-    return 'from $from to $to';
-  }
-
-  @override
-  String expensePeriodSchoolYearRange(String start, String end) {
-    return '$start-$end';
-  }
-
-  @override
-  String expensePeriodDemonstrative(String granularity) {
-    String _temp0 = intl.Intl.selectLogic(granularity, {
-      'day': 'this day',
-      'week': 'this week',
-      'month': 'this month',
-      'other': 'this school year',
-    });
-    return '$_temp0';
-  }
-
-  @override
-  String expensePreviousPeriod(String granularity) {
-    String _temp0 = intl.Intl.selectLogic(granularity, {
-      'day': 'the day before',
-      'week': 'the previous week',
-      'month': 'the previous month',
-      'other': 'the previous school year',
-    });
-    return '$_temp0';
-  }
-
-  @override
-  String expenseKpiApprovedCount(num count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count expenses approved',
-      one: '1 expense approved',
-      zero: 'no expense approved',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get expenseKpiTotalSpent => 'Total spent';
-
-  @override
-  String get expenseKpiRemaining => 'Still to pay';
-
-  @override
-  String get expenseKpiRecorded => 'Expenses recorded';
-
-  @override
-  String expenseKpiAverage(String amount) {
-    return 'i.e. $amount on average';
-  }
-
-  @override
-  String get expenseKpiMainType => 'Main cost item';
-
-  @override
-  String get expenseKpiMainTypeNone => 'no expense';
-
-  @override
-  String expenseKpiMainTypeShare(String amount, int percent) {
-    return '$amount · $percent% of the total';
-  }
-
-  @override
-  String expenseVariation(String variation, String previous) {
-    return '$variation% vs $previous';
-  }
-
-  @override
-  String expenseVariationElapsed(String variation, String previous) {
-    return '$variation% vs $previous, same elapsed time';
-  }
-
-  @override
   String expenseDayCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -10763,53 +10585,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String expenseUsdEquivalent(String amount) {
-    return '≈ $amount';
-  }
-
-  @override
   String expenseUsdEquivalentOfDay(String amount) {
     return '≈ $amount at today\'s rate';
-  }
-
-  @override
-  String expenseShowMore(int count, int remaining) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count more expenses',
-      one: '1 more expense',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      remaining,
-      locale: localeName,
-      other: '$remaining left',
-      one: '1 left',
-    );
-    return 'Show $_temp0 ($_temp1)';
-  }
-
-  @override
-  String expenseEmptyPeriodTitle(String period) {
-    return 'No expense in $period';
-  }
-
-  @override
-  String expenseEmptyPeriodMessage(String detail) {
-    return 'Nothing was paid out in $detail. Record an expense, or change the period.';
-  }
-
-  @override
-  String get expenseEmptySearchTitle => 'No matching expense';
-
-  @override
-  String expenseEmptySearchMessage(String detail) {
-    return 'The active filters let nothing through in $detail. Widen the search or record the missing expense.';
-  }
-
-  @override
-  String expenseDashboardEmptyMessage(String detail) {
-    return 'Nothing was paid out in $detail. Widen the period or record the missing expense.';
   }
 
   @override
@@ -10859,9 +10636,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get expenseActionDelete => 'Delete';
-
-  @override
-  String get expenseDialogClose => 'Close';
 
   @override
   String expenseToastCreated(String amount) {
@@ -10918,14 +10692,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseRejectedGeneric => 'the expense was not accepted';
 
   @override
-  String expenseDetailEyebrow(String number) {
-    return 'Expense $number';
-  }
-
-  @override
-  String get expenseDetailEyebrowPending => 'Expense · no. pending';
-
-  @override
   String get expenseDetailType => 'Type';
 
   @override
@@ -10942,9 +10708,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get expenseDetailPaidOn => 'Paid on';
-
-  @override
-  String get expenseDetailNumber => 'Number';
 
   @override
   String get expenseDetailNumberPending => 'Waiting for synchronisation';
@@ -11097,9 +10860,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get expenseModeLabel => 'This expense is';
-
-  @override
   String get expenseModeSemantics => 'Expense mode';
 
   @override
@@ -11107,14 +10867,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get expenseModeAuthorization => 'For approval';
-
-  @override
-  String get expenseModeDeclarationHint =>
-      'The money is already out: declare it with the voucher photo, and the promoter signs it off afterwards. To ask for approval before paying, choose “For approval”.';
-
-  @override
-  String get expenseModeAuthorizationHint =>
-      'A request, approved before it is paid. If the money is already out, choose “Already paid”.';
 
   @override
   String get expenseDisbursedNowNotice =>
@@ -11129,19 +10881,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseVoucherLabel => 'Voucher photo';
 
   @override
-  String get expenseVoucherAdd => 'Add the voucher photo';
-
-  @override
-  String get expenseVoucherReplace => 'Replace the photo';
-
-  @override
   String get expenseVoucherRequired =>
       'The voucher photo is required to declare.';
-
-  @override
-  String expenseVoucherSize(int size) {
-    return '$size KB';
-  }
 
   @override
   String get expenseVoucherCaptureTitle => 'Payment voucher';
@@ -11152,16 +10893,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get expenseDeclarationNotePlaceholder =>
       'Promoter\'s approval by WhatsApp, in person…';
-
-  @override
-  String get expenseFormDeclareTitle => 'Declare an expense';
-
-  @override
-  String get expenseFormDeclareSubtitle =>
-      'An expense already paid, for the promoter to sign off.';
-
-  @override
-  String get expenseFormDeclareSubmit => 'Declare';
 
   @override
   String expenseToastDeclared(String amount) {
@@ -11187,17 +10918,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseFlagTitle => 'Flag this declaration';
 
   @override
-  String get expenseFlagDialogHint =>
-      'The expense stays paid and counted in the cash register. The reason shows on its record, for the cashier.';
-
-  @override
   String get expenseFlagReasonLabel => 'Reason for the flag';
 
   @override
   String get expenseFlagReasonHint => 'What is wrong, for the cashier';
-
-  @override
-  String get expenseFlagReasonMissing => 'A reason is required to flag.';
 
   @override
   String get expenseFlagConfirm => 'Flag';
@@ -11220,12 +10944,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get expenseVisaFlagged => 'Flagged';
-
-  @override
-  String get expenseVisaFilterTitle => 'Sign-off';
-
-  @override
-  String get expenseVisaFilterAll => 'All';
 
   @override
   String get expenseStatusCancelled => 'Cancelled';
@@ -11264,23 +10982,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseActionRedeclare => 'Declare again';
 
   @override
-  String get expenseQueueTabRequests => 'Requests';
-
-  @override
-  String get expenseQueueTabVisa => 'To sign off';
-
-  @override
-  String expenseQueueTabVisaCount(int count) {
-    return 'To sign off · $count';
-  }
-
-  @override
-  String get expenseQueueVisaEmptyTitle => 'Nothing to sign off';
-
-  @override
-  String get expenseQueueVisaEmpty => 'Every declaration is signed off.';
-
-  @override
   String get expenseGestureRefused =>
       'That gesture is no longer possible on this request: its state has changed.';
 
@@ -11297,13 +10998,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get expenseThreadSendFailed =>
       'The message could not be written on this device. Try again.';
-
-  @override
-  String get expenseQueueTitle => 'Request approvals';
-
-  @override
-  String get expenseQueueSubtitle =>
-      'The queue of pending requests, from the oldest to the most recent.';
 
   @override
   String get expenseQueueWaitingToday => 'today';
@@ -11331,29 +11025,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String expenseQueueDepositedOn(String date) {
-    return 'Submitted on $date';
-  }
-
-  @override
-  String get expenseQueueYou => 'you';
-
-  @override
-  String expenseQueueMessageCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count msgs',
-      one: '1 msg',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get expenseQueueSelectAll => 'Select all';
-
-  @override
-  String get expenseQueueSortTitle => 'Sort by';
 
   @override
   String get expenseQueueSortAge => 'Age';
@@ -11365,81 +11037,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseQueueSortRequester => 'Requester';
 
   @override
-  String get expenseQueueOrderNote =>
-      'Delay shows up first: the queue opens on the request that has waited longest.';
-
-  @override
-  String get expenseQueueReadOnlyNote =>
-      'You can see the queue but not decide. On your own requests you can still correct, withdraw or send a reminder.';
-
-  @override
-  String get expenseQueueStatPending => 'Awaiting a decision';
-
-  @override
-  String expenseQueueStatPendingSub(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          '$count requests — nothing is committed until something is decided',
-      one: '1 request — nothing is committed until something is decided',
-      zero: 'no request',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get expenseQueueStatOverdue => 'Waiting 5 days or more';
-
-  @override
-  String expenseQueueStatOverdueSub(int days) {
-    return 'the oldest has waited $days days';
-  }
-
-  @override
-  String get expenseQueueStatNoOverdue => 'nothing overdue';
-
-  @override
-  String get expenseQueueStatReminded => 'Requests with a reminder';
-
-  @override
-  String get expenseQueueStatRemindedSub =>
-      'the requester is waiting for an answer';
-
-  @override
-  String get expenseQueueStatNoReminder => 'no reminder';
-
-  @override
-  String get expenseQueueStatApproved => 'Approved, left to pay';
-
-  @override
-  String expenseQueueStatApprovedSub(String amount) {
-    return '$amount already granted';
-  }
-
-  @override
   String get expenseQueueEmptyTitle => 'The queue is empty';
 
   @override
   String get expenseQueueEmptyMessage =>
       'No request is awaiting a decision: everything submitted has been settled.';
-
-  @override
-  String expenseQueueEmptyWithApproved(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count approved expenses are',
-      one: '1 approved expense is',
-    );
-    return 'No request is awaiting a decision. $_temp0 left to pay.';
-  }
-
-  @override
-  String get expenseQueueOpenRequest => 'Open the request';
-
-  @override
-  String get expenseQueueOpenRegister => 'Open the register';
 
   @override
   String expenseQueueSelected(int count) {
@@ -11456,47 +11058,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseQueueDeselect => 'Deselect';
 
   @override
-  String get expenseQueueApproveBatch => 'Approve as a batch';
-
-  @override
-  String get expenseQueueRefuseBatch => 'Refuse as a batch';
-
-  @override
-  String expenseQueueBatchReasonLabel(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Shared reason for refusal — $count requests',
-      one: 'Reason for refusal — 1 request',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get expenseQueueBatchReasonHint =>
       'The same reason will be written into every thread, with your name and the date.';
-
-  @override
-  String expenseQueueBatchConfirm(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Confirm the refusal of $count requests',
-      one: 'Confirm the refusal',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String expenseQueueBatchDone(int count, String amount) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count requests handled',
-      one: '1 request handled',
-    );
-    return '$_temp0 · $amount';
-  }
 
   @override
   String expenseQueueBatchPartial(int done, int failed) {
@@ -11518,34 +11081,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get expenseQueueBatchNone =>
       'No request could be handled: their state has changed.';
-
-  @override
-  String get expenseQueueApprovedTitle => 'Approved, awaiting payment';
-
-  @override
-  String expenseQueueApprovedSubtitle(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count granted expenses',
-      one: '1 granted expense',
-    );
-    return '$_temp0 — payment is recorded here or from the detail sheet.';
-  }
-
-  @override
-  String expenseQueueApprovedOn(String date, String name) {
-    return 'approved on $date by $name';
-  }
-
-  @override
-  String get expenseQueueApprovedUndated =>
-      'approved — this device does not know the decider yet';
-
-  @override
-  String expenseQueueSeeAllApproved(int count) {
-    return 'See all $count approved expenses in the register';
-  }
 
   @override
   String get expenseRejectedAlreadyDecided =>
@@ -11677,16 +11212,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseActFlag => 'Flag';
 
   @override
-  String get expenseFormCreateTitle => 'Record an operating expense';
-
-  @override
-  String get expenseFormCreateSubtitle =>
-      'What the school paid out: a title, a type, an amount, a status.';
-
-  @override
-  String get expenseFormEditEyebrow => 'Edit the expense';
-
-  @override
   String expenseFormEditSubtitle(String number) {
     return 'Expense $number';
   }
@@ -11696,17 +11221,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get expenseFormTitlePlaceholder => 'e.g. SNEL bill — August';
-
-  @override
-  String get expenseFormTitleRequired =>
-      'A title is needed to find the expense again.';
-
-  @override
-  String get expenseFormDescription => 'Description (optional)';
-
-  @override
-  String get expenseFormDescriptionPlaceholder =>
-      'Details useful for control: period covered, payee, invoice reference…';
 
   @override
   String get expenseFormType => 'Type';
@@ -11786,170 +11300,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseFormCancel => 'Cancel';
 
   @override
-  String get expenseFormSaveCreate => 'Save the expense';
-
-  @override
   String get expenseFormSaveEdit => 'Save changes';
-
-  @override
-  String get expenseEvolutionTitle => 'Spending over time';
-
-  @override
-  String expenseEvolutionByMonth(String detail) {
-    return 'Month by month, over school year $detail';
-  }
-
-  @override
-  String expenseEvolutionByDayOf(String detail) {
-    return 'Day by day, over $detail';
-  }
-
-  @override
-  String expenseEvolutionByDay(String detail) {
-    return 'Day by day, $detail';
-  }
-
-  @override
-  String expenseEvolutionLastSevenDays(String detail) {
-    return 'The seven days up to $detail';
-  }
-
-  @override
-  String get expenseEvolutionNoRate =>
-      'No daily rate is published: amounts in francs and dollars do not add up, so the trend is not drawn. Totals per currency remain in the key figures.';
-
-  @override
-  String expenseEvolutionNoteRate(String rate) {
-    return 'Each bar adds up the period\'s payments, read in dollars at today\'s rate ($rate per \$1). Recorded amounts stay in their commitment currency.';
-  }
-
-  @override
-  String expenseEvolutionA11y(String detail) {
-    return 'Spending over time, $detail';
-  }
-
-  @override
-  String expenseMonthShort(String month) {
-    String _temp0 = intl.Intl.selectLogic(month, {
-      '1': 'Jan',
-      '2': 'Feb',
-      '3': 'Mar',
-      '4': 'Apr',
-      '5': 'May',
-      '6': 'Jun',
-      '7': 'Jul',
-      '8': 'Aug',
-      '9': 'Sep',
-      '10': 'Oct',
-      '11': 'Nov',
-      'other': 'Dec',
-    });
-    return '$_temp0';
-  }
-
-  @override
-  String expenseWeekdayShort(String weekday) {
-    String _temp0 = intl.Intl.selectLogic(weekday, {
-      '1': 'Mon',
-      '2': 'Tue',
-      '3': 'Wed',
-      '4': 'Thu',
-      '5': 'Fri',
-      '6': 'Sat',
-      'other': 'Sun',
-    });
-    return '$_temp0';
-  }
-
-  @override
-  String get expenseBreakdownTitle => 'Breakdown by type';
-
-  @override
-  String get expenseBreakdownSubtitle =>
-      'Share of each cost item in the total paid out';
-
-  @override
-  String get expenseTopTypesTitle => 'The 5 costliest items';
-
-  @override
-  String get expenseTopTypesSubtitle =>
-      'Tap an item to open it in the register';
-
-  @override
-  String expenseTopTypeA11y(String type) {
-    return 'Open $type in the register';
-  }
-
-  @override
-  String get expenseSharesByCountNote =>
-      'Without a published daily rate, cost items compare by number of expenses: francs and dollars do not add up.';
-
-  @override
-  String expensePercent(int percent) {
-    return '$percent%';
-  }
-
-  @override
-  String get expenseInsightWhereTitle => 'Where the money goes';
-
-  @override
-  String expenseInsightWhereBody(String types, int percent) {
-    return 'The top three items ($types) weigh $percent% of the total. That is where any cost negotiation happens.';
-  }
-
-  @override
-  String expenseInsightWhereByCount(String types) {
-    return 'The most frequent items: $types. Without a published rate, their weight in money does not compare across currencies.';
-  }
-
-  @override
-  String expenseInsightWhereNone(String period) {
-    return 'No cost item has moved yet in $period.';
-  }
-
-  @override
-  String get expenseInsightRemainingTitle => 'What is left to pay';
-
-  @override
-  String expenseInsightUnpaidBody(int count, String amount, String date) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count expenses are still awaiting payment',
-      one: '1 expense is still awaiting payment',
-    );
-    return '$_temp0, for $amount. The oldest dates from $date.';
-  }
-
-  @override
-  String expenseInsightAllPaid(String period) {
-    return 'Everything committed in $period has been paid. No supplier arrears.';
-  }
-
-  @override
-  String get expenseInsightCurrencyTitle => 'Two-currency reading';
-
-  @override
-  String expenseInsightCurrencyBody(
-    String francs,
-    String dollars,
-    String rate,
-  ) {
-    return '$francs were paid out in francs and $dollars in dollars. The total shown is a reading in dollars at today\'s rate ($rate per \$1), not an accounting conversion.';
-  }
-
-  @override
-  String get expenseInsightNoRateBody =>
-      'No daily rate is published: each amount stays in its currency and totals do not add up. The rate is published in Configuration.';
 
   @override
   String expenseJoin(String first, String second) {
     return '$first · $second';
-  }
-
-  @override
-  String expenseReadingWithPair(String reading, String pair) {
-    return '$reading ($pair)';
   }
 
   @override
@@ -29176,162 +28531,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashboardRefresh => 'Refresh';
 
   @override
-  String get expenseKpiDisbursed => 'Disbursed';
-
-  @override
-  String get expenseKpiCommitted => 'Committed, unpaid';
-
-  @override
-  String get expenseKpiTotal => 'Total';
-
-  @override
-  String get expenseKpiBacklog => 'Left to pay';
-
-  @override
-  String expenseKpiBacklogOldest(String date) {
-    return 'all dates · oldest from $date';
-  }
-
-  @override
-  String get expenseKpiBacklogNone => 'no approved expense waiting';
-
-  @override
-  String expenseTrendCurrency(String currency, String variation) {
-    return '$currency $variation%';
-  }
-
-  @override
-  String expenseTrendVersus(String trends, String from, String to) {
-    return '$trends vs $from – $to';
-  }
-
-  @override
-  String get expenseTrendNotStarted => 'period not started yet';
-
-  @override
-  String get expenseTrendBeforeSchoolYear =>
-      'nothing to compare before the school year';
-
-  @override
-  String get expenseTrendPreviousEmpty => 'nothing in the previous period';
-
-  @override
-  String get expensePaidOnNote =>
-      'Disbursements count on the payment day, not the cash day: a payment made on a Sunday or after closing may differ by one day from the cash reports.';
-
-  @override
-  String get expenseCurrencyUsd => 'In dollars';
-
-  @override
-  String get expenseCurrencyCdf => 'In francs';
-
-  @override
-  String expenseCurrencyOther(String currency) {
-    return 'In $currency';
-  }
-
-  @override
-  String get expenseLegendDisbursed => 'Disbursed';
-
-  @override
-  String get expenseLegendCommitted => 'Committed';
-
-  @override
-  String get expenseBreakdownTotalSubtitle =>
-      'Share of each item in the total, disbursed and committed. Tap an item to open it in the register.';
-
-  @override
-  String get expenseBreakdownEmpty =>
-      'No expense in this currency over the period.';
-
-  @override
-  String expenseMiscAlert(int percent) {
-    return '“Miscellaneous” weighs $percent% of the total: move these expenses to a specific item.';
-  }
-
-  @override
-  String expenseInsightWhereCurrency(
-    String currency,
-    String types,
-    int percent,
-  ) {
-    return '$currency: $types weigh $percent% of the total.';
-  }
-
-  @override
-  String expenseInsightBacklogBody(
-    int count,
-    String amounts,
-    String number,
-    String date,
-  ) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count approved expenses are waiting for payment',
-      one: '1 approved expense is waiting for payment',
-    );
-    return '$_temp0, all dates, for $amounts. The oldest dates from $date: $number.';
-  }
-
-  @override
-  String get expenseInsightBacklogNone =>
-      'No approved expense is waiting for payment. No supplier arrears.';
-
-  @override
-  String get expenseInsightAsideTitle => 'Beside the total';
-
-  @override
-  String expenseAsidePending(String amounts) {
-    return 'Awaiting decision, not in total: $amounts';
-  }
-
-  @override
-  String expenseAsideTransfers(String amounts) {
-    return 'Bank deposits, not in total: $amounts';
-  }
-
-  @override
-  String expenseAsideAdvances(String amounts) {
-    return 'Of which staff advances, included: $amounts';
-  }
-
-  @override
-  String expenseAsideVisa(int toVisa, int flagged) {
-    return 'Declarations: $toVisa to endorse, $flagged flagged';
-  }
-
-  @override
-  String get expenseAsideNothing =>
-      'No pending request, no bank deposit, no staff advance.';
-
-  @override
-  String expenseEvolutionCurrencyA11y(String currency, String detail) {
-    return 'Expense trend $currency, $detail';
-  }
-
-  @override
-  String expenseInsightWhereAll(String currency, String types) {
-    return '$currency: the whole total goes to $types.';
-  }
-
-  @override
-  String expenseBreakdownMore(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count other items',
-      one: '1 other item',
-    );
-    return '+ $_temp0 in the ring';
-  }
-
-  @override
-  String expenseTrendCurrencyGap(String currency, String reason) {
-    return '$currency: $reason';
-  }
-
-  @override
   String get bulletinsMenu => 'Report cards';
 
   @override
@@ -40207,10 +39406,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get depFormDeposit =>
       'A bank deposit always leaves from the cash register. It is not counted in any expense total.';
-
-  @override
-  String get depFormAdvance =>
-      'An advance is entered with the employee and its deductions: the next step opens in Payroll.';
 
   @override
   String get depFormSubmit => 'Submit the request';

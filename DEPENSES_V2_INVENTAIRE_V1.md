@@ -149,7 +149,7 @@ Côté front : cache de la dernière réponse, datée.
 
 ## 6. Points réglés avec le contrat
 
-Contrat **figé le 2026-12-25**. Reste ouvert : B5, chez l'utilisateur. B13 (feuille d'émargement) : avenant avant L3.
+Contrat **figé le 2026-12-25**. B13 (feuille d'émargement) : avenant avant L3.
 
 | Id | Point | Proposition front |
 |---|---|---|
@@ -157,7 +157,7 @@ Contrat **figé le 2026-12-25**. Reste ouvert : B5, chez l'utilisateur. B13 (feu
 | B2 | Attendre l'accusé : `SyncEngine.flush()` rend « ignoré » si un envoi est déjà en cours, et l'entrée peut rester en attente | le front attend l'état du **message**, avec un délai ; passé ce délai : « en cours d'envoi », jamais « refusé » |
 | B3 | Pièces jointes (contrat §2.4) : une par nature suffit à la maquette | l'envoi d'une pièce ne doit jamais retenir le paiement qui la suit |
 | B4 | Précision obligatoire pour « Divers » | nouveau code 422 ; ne pas l'opposer aux tablettes v1 |
-| B5 | Dépense payée par banque ou mobile money : la supprimer reste possible | à confirmer avec l'utilisateur : même refus que pour les espèces ? |
+| B5 | Dépense payée par banque ou mobile money : la supprimer reste possible | **RÉGLÉ (utilisateur, 25/12)** : aucune dépense payée ne se supprime, quelle que soit la source |
 | B6 | Salaires dans une autre devise que le dollar | un bloc par devise, comme le reste du module |
 | B7 | Une dépense annulée puis restaurée : que devient l'état du bon ? | le bon reprend l'état de la dépense, même numéro |
 | B8 | « Depuis l'ouverture de la caisse » | **RÉGLÉ** : 1er du mois de rentrée, déduit de `ref_academic_years.start_date`, jamais l'ouverture de caisse |

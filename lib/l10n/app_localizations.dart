@@ -16786,18 +16786,6 @@ abstract class AppLocalizations {
   /// **'New expense'**
   String get expenseNewAction;
 
-  /// No description provided for @expenseOpenRegister.
-  ///
-  /// In en, this message translates to:
-  /// **'Open the register'**
-  String get expenseOpenRegister;
-
-  /// No description provided for @expenseShowWholeMonth.
-  ///
-  /// In en, this message translates to:
-  /// **'See the whole month'**
-  String get expenseShowWholeMonth;
-
   /// No description provided for @expenseResetFilters.
   ///
   /// In en, this message translates to:
@@ -16810,12 +16798,6 @@ abstract class AppLocalizations {
   /// **'Unknown type'**
   String get expenseTypeUnknown;
 
-  /// No description provided for @expenseNoSupplier.
-  ///
-  /// In en, this message translates to:
-  /// **'—'**
-  String get expenseNoSupplier;
-
   /// No description provided for @expenseNoValue.
   ///
   /// In en, this message translates to:
@@ -16827,18 +16809,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No. pending'**
   String get expenseNumberPending;
-
-  /// No description provided for @expenseStatusTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Status'**
-  String get expenseStatusTitle;
-
-  /// No description provided for @expenseStatusAll.
-  ///
-  /// In en, this message translates to:
-  /// **'All'**
-  String get expenseStatusAll;
 
   /// No description provided for @expenseStatusPending.
   ///
@@ -16876,293 +16846,17 @@ abstract class AppLocalizations {
   /// **'Needs fixing'**
   String get expenseSyncRejected;
 
-  /// No description provided for @expenseTypesTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Expense types'**
-  String get expenseTypesTitle;
-
-  /// No description provided for @expenseTypesShowAll.
-  ///
-  /// In en, this message translates to:
-  /// **'show all'**
-  String get expenseTypesShowAll;
-
-  /// No description provided for @expenseTypeChipA11y.
-  ///
-  /// In en, this message translates to:
-  /// **'{type}: {count, plural, =0{no expense} =1{1 expense} other{{count} expenses}} in the period'**
-  String expenseTypeChipA11y(String type, int count);
-
-  /// No description provided for @expenseSearchLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Search'**
-  String get expenseSearchLabel;
-
-  /// No description provided for @expenseSearchPlaceholder.
-  ///
-  /// In en, this message translates to:
-  /// **'title, supplier, expense no.…'**
-  String get expenseSearchPlaceholder;
-
-  /// No description provided for @expenseGranularityDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Day'**
-  String get expenseGranularityDay;
-
-  /// No description provided for @expenseGranularityWeek.
-  ///
-  /// In en, this message translates to:
-  /// **'Week'**
-  String get expenseGranularityWeek;
-
-  /// No description provided for @expenseGranularityMonth.
-  ///
-  /// In en, this message translates to:
-  /// **'Month'**
-  String get expenseGranularityMonth;
-
-  /// No description provided for @expenseGranularitySchoolYear.
-  ///
-  /// In en, this message translates to:
-  /// **'Year'**
-  String get expenseGranularitySchoolYear;
-
-  /// No description provided for @expensePeriodGranularityA11y.
-  ///
-  /// In en, this message translates to:
-  /// **'Period size'**
-  String get expensePeriodGranularityA11y;
-
-  /// No description provided for @expensePeriodPrevious.
-  ///
-  /// In en, this message translates to:
-  /// **'Previous period'**
-  String get expensePeriodPrevious;
-
-  /// No description provided for @expensePeriodNext.
-  ///
-  /// In en, this message translates to:
-  /// **'Next period'**
-  String get expensePeriodNext;
-
-  /// No description provided for @expensePeriodBackToCurrent.
-  ///
-  /// In en, this message translates to:
-  /// **'Back to the current period'**
-  String get expensePeriodBackToCurrent;
-
-  /// No description provided for @expensePeriodToday.
-  ///
-  /// In en, this message translates to:
-  /// **'Today'**
-  String get expensePeriodToday;
-
-  /// No description provided for @expensePeriodYesterday.
-  ///
-  /// In en, this message translates to:
-  /// **'Yesterday'**
-  String get expensePeriodYesterday;
-
-  /// No description provided for @expensePeriodDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Day'**
-  String get expensePeriodDay;
-
-  /// No description provided for @expensePeriodThisWeek.
-  ///
-  /// In en, this message translates to:
-  /// **'This week'**
-  String get expensePeriodThisWeek;
-
-  /// No description provided for @expensePeriodLastWeek.
-  ///
-  /// In en, this message translates to:
-  /// **'Last week'**
-  String get expensePeriodLastWeek;
-
-  /// No description provided for @expensePeriodWeek.
-  ///
-  /// In en, this message translates to:
-  /// **'Week'**
-  String get expensePeriodWeek;
-
-  /// No description provided for @expensePeriodThisMonth.
-  ///
-  /// In en, this message translates to:
-  /// **'This month'**
-  String get expensePeriodThisMonth;
-
-  /// No description provided for @expensePeriodLastMonth.
-  ///
-  /// In en, this message translates to:
-  /// **'Last month'**
-  String get expensePeriodLastMonth;
-
-  /// No description provided for @expensePeriodMonth.
-  ///
-  /// In en, this message translates to:
-  /// **'Month'**
-  String get expensePeriodMonth;
-
-  /// No description provided for @expensePeriodThisSchoolYear.
-  ///
-  /// In en, this message translates to:
-  /// **'This school year'**
-  String get expensePeriodThisSchoolYear;
-
-  /// No description provided for @expensePeriodLastSchoolYear.
-  ///
-  /// In en, this message translates to:
-  /// **'Previous school year'**
-  String get expensePeriodLastSchoolYear;
-
-  /// No description provided for @expensePeriodSchoolYear.
-  ///
-  /// In en, this message translates to:
-  /// **'School year'**
-  String get expensePeriodSchoolYear;
-
-  /// No description provided for @expensePeriodWeekRange.
-  ///
-  /// In en, this message translates to:
-  /// **'from {from} to {to}'**
-  String expensePeriodWeekRange(String from, String to);
-
-  /// No description provided for @expensePeriodSchoolYearRange.
-  ///
-  /// In en, this message translates to:
-  /// **'{start}-{end}'**
-  String expensePeriodSchoolYearRange(String start, String end);
-
-  /// No description provided for @expensePeriodDemonstrative.
-  ///
-  /// In en, this message translates to:
-  /// **'{granularity, select, day{this day} week{this week} month{this month} other{this school year}}'**
-  String expensePeriodDemonstrative(String granularity);
-
-  /// No description provided for @expensePreviousPeriod.
-  ///
-  /// In en, this message translates to:
-  /// **'{granularity, select, day{the day before} week{the previous week} month{the previous month} other{the previous school year}}'**
-  String expensePreviousPeriod(String granularity);
-
-  /// No description provided for @expenseKpiApprovedCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{no expense approved} =1{1 expense approved} other{{count} expenses approved}}'**
-  String expenseKpiApprovedCount(num count);
-
-  /// No description provided for @expenseKpiTotalSpent.
-  ///
-  /// In en, this message translates to:
-  /// **'Total spent'**
-  String get expenseKpiTotalSpent;
-
-  /// No description provided for @expenseKpiRemaining.
-  ///
-  /// In en, this message translates to:
-  /// **'Still to pay'**
-  String get expenseKpiRemaining;
-
-  /// No description provided for @expenseKpiRecorded.
-  ///
-  /// In en, this message translates to:
-  /// **'Expenses recorded'**
-  String get expenseKpiRecorded;
-
-  /// No description provided for @expenseKpiAverage.
-  ///
-  /// In en, this message translates to:
-  /// **'i.e. {amount} on average'**
-  String expenseKpiAverage(String amount);
-
-  /// No description provided for @expenseKpiMainType.
-  ///
-  /// In en, this message translates to:
-  /// **'Main cost item'**
-  String get expenseKpiMainType;
-
-  /// No description provided for @expenseKpiMainTypeNone.
-  ///
-  /// In en, this message translates to:
-  /// **'no expense'**
-  String get expenseKpiMainTypeNone;
-
-  /// No description provided for @expenseKpiMainTypeShare.
-  ///
-  /// In en, this message translates to:
-  /// **'{amount} · {percent}% of the total'**
-  String expenseKpiMainTypeShare(String amount, int percent);
-
-  /// No description provided for @expenseVariation.
-  ///
-  /// In en, this message translates to:
-  /// **'{variation}% vs {previous}'**
-  String expenseVariation(String variation, String previous);
-
-  /// No description provided for @expenseVariationElapsed.
-  ///
-  /// In en, this message translates to:
-  /// **'{variation}% vs {previous}, same elapsed time'**
-  String expenseVariationElapsed(String variation, String previous);
-
   /// No description provided for @expenseDayCount.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, =0{no expense} =1{1 expense} other{{count} expenses}}'**
   String expenseDayCount(int count);
 
-  /// No description provided for @expenseUsdEquivalent.
-  ///
-  /// In en, this message translates to:
-  /// **'≈ {amount}'**
-  String expenseUsdEquivalent(String amount);
-
   /// No description provided for @expenseUsdEquivalentOfDay.
   ///
   /// In en, this message translates to:
   /// **'≈ {amount} at today\'s rate'**
   String expenseUsdEquivalentOfDay(String amount);
-
-  /// No description provided for @expenseShowMore.
-  ///
-  /// In en, this message translates to:
-  /// **'Show {count, plural, =1{1 more expense} other{{count} more expenses}} ({remaining, plural, =1{1 left} other{{remaining} left}})'**
-  String expenseShowMore(int count, int remaining);
-
-  /// No description provided for @expenseEmptyPeriodTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'No expense in {period}'**
-  String expenseEmptyPeriodTitle(String period);
-
-  /// No description provided for @expenseEmptyPeriodMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing was paid out in {detail}. Record an expense, or change the period.'**
-  String expenseEmptyPeriodMessage(String detail);
-
-  /// No description provided for @expenseEmptySearchTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'No matching expense'**
-  String get expenseEmptySearchTitle;
-
-  /// No description provided for @expenseEmptySearchMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'The active filters let nothing through in {detail}. Widen the search or record the missing expense.'**
-  String expenseEmptySearchMessage(String detail);
-
-  /// No description provided for @expenseDashboardEmptyMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing was paid out in {detail}. Widen the period or record the missing expense.'**
-  String expenseDashboardEmptyMessage(String detail);
 
   /// No description provided for @expenseErrorStorageTitle.
   ///
@@ -17248,12 +16942,6 @@ abstract class AppLocalizations {
   /// **'Delete'**
   String get expenseActionDelete;
 
-  /// No description provided for @expenseDialogClose.
-  ///
-  /// In en, this message translates to:
-  /// **'Close'**
-  String get expenseDialogClose;
-
   /// No description provided for @expenseToastCreated.
   ///
   /// In en, this message translates to:
@@ -17338,18 +17026,6 @@ abstract class AppLocalizations {
   /// **'the expense was not accepted'**
   String get expenseRejectedGeneric;
 
-  /// No description provided for @expenseDetailEyebrow.
-  ///
-  /// In en, this message translates to:
-  /// **'Expense {number}'**
-  String expenseDetailEyebrow(String number);
-
-  /// No description provided for @expenseDetailEyebrowPending.
-  ///
-  /// In en, this message translates to:
-  /// **'Expense · no. pending'**
-  String get expenseDetailEyebrowPending;
-
   /// No description provided for @expenseDetailType.
   ///
   /// In en, this message translates to:
@@ -17385,12 +17061,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Paid on'**
   String get expenseDetailPaidOn;
-
-  /// No description provided for @expenseDetailNumber.
-  ///
-  /// In en, this message translates to:
-  /// **'Number'**
-  String get expenseDetailNumber;
 
   /// No description provided for @expenseDetailNumberPending.
   ///
@@ -17626,12 +17296,6 @@ abstract class AppLocalizations {
   /// **'Declaration {name} cancelled.'**
   String expenseToastDeclarationCancelled(String name);
 
-  /// No description provided for @expenseModeLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'This expense is'**
-  String get expenseModeLabel;
-
   /// No description provided for @expenseModeSemantics.
   ///
   /// In en, this message translates to:
@@ -17649,18 +17313,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For approval'**
   String get expenseModeAuthorization;
-
-  /// No description provided for @expenseModeDeclarationHint.
-  ///
-  /// In en, this message translates to:
-  /// **'The money is already out: declare it with the voucher photo, and the promoter signs it off afterwards. To ask for approval before paying, choose “For approval”.'**
-  String get expenseModeDeclarationHint;
-
-  /// No description provided for @expenseModeAuthorizationHint.
-  ///
-  /// In en, this message translates to:
-  /// **'A request, approved before it is paid. If the money is already out, choose “Already paid”.'**
-  String get expenseModeAuthorizationHint;
 
   /// No description provided for @expenseDisbursedNowNotice.
   ///
@@ -17680,29 +17332,11 @@ abstract class AppLocalizations {
   /// **'Voucher photo'**
   String get expenseVoucherLabel;
 
-  /// No description provided for @expenseVoucherAdd.
-  ///
-  /// In en, this message translates to:
-  /// **'Add the voucher photo'**
-  String get expenseVoucherAdd;
-
-  /// No description provided for @expenseVoucherReplace.
-  ///
-  /// In en, this message translates to:
-  /// **'Replace the photo'**
-  String get expenseVoucherReplace;
-
   /// No description provided for @expenseVoucherRequired.
   ///
   /// In en, this message translates to:
   /// **'The voucher photo is required to declare.'**
   String get expenseVoucherRequired;
-
-  /// No description provided for @expenseVoucherSize.
-  ///
-  /// In en, this message translates to:
-  /// **'{size} KB'**
-  String expenseVoucherSize(int size);
 
   /// No description provided for @expenseVoucherCaptureTitle.
   ///
@@ -17721,24 +17355,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Promoter\'s approval by WhatsApp, in person…'**
   String get expenseDeclarationNotePlaceholder;
-
-  /// No description provided for @expenseFormDeclareTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Declare an expense'**
-  String get expenseFormDeclareTitle;
-
-  /// No description provided for @expenseFormDeclareSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'An expense already paid, for the promoter to sign off.'**
-  String get expenseFormDeclareSubtitle;
-
-  /// No description provided for @expenseFormDeclareSubmit.
-  ///
-  /// In en, this message translates to:
-  /// **'Declare'**
-  String get expenseFormDeclareSubmit;
 
   /// No description provided for @expenseToastDeclared.
   ///
@@ -17764,12 +17380,6 @@ abstract class AppLocalizations {
   /// **'Flag this declaration'**
   String get expenseFlagTitle;
 
-  /// No description provided for @expenseFlagDialogHint.
-  ///
-  /// In en, this message translates to:
-  /// **'The expense stays paid and counted in the cash register. The reason shows on its record, for the cashier.'**
-  String get expenseFlagDialogHint;
-
   /// No description provided for @expenseFlagReasonLabel.
   ///
   /// In en, this message translates to:
@@ -17781,12 +17391,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What is wrong, for the cashier'**
   String get expenseFlagReasonHint;
-
-  /// No description provided for @expenseFlagReasonMissing.
-  ///
-  /// In en, this message translates to:
-  /// **'A reason is required to flag.'**
-  String get expenseFlagReasonMissing;
 
   /// No description provided for @expenseFlagConfirm.
   ///
@@ -17829,18 +17433,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Flagged'**
   String get expenseVisaFlagged;
-
-  /// No description provided for @expenseVisaFilterTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign-off'**
-  String get expenseVisaFilterTitle;
-
-  /// No description provided for @expenseVisaFilterAll.
-  ///
-  /// In en, this message translates to:
-  /// **'All'**
-  String get expenseVisaFilterAll;
 
   /// No description provided for @expenseStatusCancelled.
   ///
@@ -17902,36 +17494,6 @@ abstract class AppLocalizations {
   /// **'Declare again'**
   String get expenseActionRedeclare;
 
-  /// No description provided for @expenseQueueTabRequests.
-  ///
-  /// In en, this message translates to:
-  /// **'Requests'**
-  String get expenseQueueTabRequests;
-
-  /// No description provided for @expenseQueueTabVisa.
-  ///
-  /// In en, this message translates to:
-  /// **'To sign off'**
-  String get expenseQueueTabVisa;
-
-  /// No description provided for @expenseQueueTabVisaCount.
-  ///
-  /// In en, this message translates to:
-  /// **'To sign off · {count}'**
-  String expenseQueueTabVisaCount(int count);
-
-  /// No description provided for @expenseQueueVisaEmptyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing to sign off'**
-  String get expenseQueueVisaEmptyTitle;
-
-  /// No description provided for @expenseQueueVisaEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'Every declaration is signed off.'**
-  String get expenseQueueVisaEmpty;
-
   /// No description provided for @expenseGestureRefused.
   ///
   /// In en, this message translates to:
@@ -17962,18 +17524,6 @@ abstract class AppLocalizations {
   /// **'The message could not be written on this device. Try again.'**
   String get expenseThreadSendFailed;
 
-  /// No description provided for @expenseQueueTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Request approvals'**
-  String get expenseQueueTitle;
-
-  /// No description provided for @expenseQueueSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'The queue of pending requests, from the oldest to the most recent.'**
-  String get expenseQueueSubtitle;
-
   /// No description provided for @expenseQueueWaitingToday.
   ///
   /// In en, this message translates to:
@@ -17992,35 +17542,11 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 reminder} other{{count} reminders}}'**
   String expenseQueueReminderCount(int count);
 
-  /// No description provided for @expenseQueueDepositedOn.
-  ///
-  /// In en, this message translates to:
-  /// **'Submitted on {date}'**
-  String expenseQueueDepositedOn(String date);
-
-  /// No description provided for @expenseQueueYou.
-  ///
-  /// In en, this message translates to:
-  /// **'you'**
-  String get expenseQueueYou;
-
-  /// No description provided for @expenseQueueMessageCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 msg} other{{count} msgs}}'**
-  String expenseQueueMessageCount(int count);
-
   /// No description provided for @expenseQueueSelectAll.
   ///
   /// In en, this message translates to:
   /// **'Select all'**
   String get expenseQueueSelectAll;
-
-  /// No description provided for @expenseQueueSortTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Sort by'**
-  String get expenseQueueSortTitle;
 
   /// No description provided for @expenseQueueSortAge.
   ///
@@ -18040,78 +17566,6 @@ abstract class AppLocalizations {
   /// **'Requester'**
   String get expenseQueueSortRequester;
 
-  /// No description provided for @expenseQueueOrderNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Delay shows up first: the queue opens on the request that has waited longest.'**
-  String get expenseQueueOrderNote;
-
-  /// No description provided for @expenseQueueReadOnlyNote.
-  ///
-  /// In en, this message translates to:
-  /// **'You can see the queue but not decide. On your own requests you can still correct, withdraw or send a reminder.'**
-  String get expenseQueueReadOnlyNote;
-
-  /// No description provided for @expenseQueueStatPending.
-  ///
-  /// In en, this message translates to:
-  /// **'Awaiting a decision'**
-  String get expenseQueueStatPending;
-
-  /// No description provided for @expenseQueueStatPendingSub.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{no request} =1{1 request — nothing is committed until something is decided} other{{count} requests — nothing is committed until something is decided}}'**
-  String expenseQueueStatPendingSub(int count);
-
-  /// No description provided for @expenseQueueStatOverdue.
-  ///
-  /// In en, this message translates to:
-  /// **'Waiting 5 days or more'**
-  String get expenseQueueStatOverdue;
-
-  /// No description provided for @expenseQueueStatOverdueSub.
-  ///
-  /// In en, this message translates to:
-  /// **'the oldest has waited {days} days'**
-  String expenseQueueStatOverdueSub(int days);
-
-  /// No description provided for @expenseQueueStatNoOverdue.
-  ///
-  /// In en, this message translates to:
-  /// **'nothing overdue'**
-  String get expenseQueueStatNoOverdue;
-
-  /// No description provided for @expenseQueueStatReminded.
-  ///
-  /// In en, this message translates to:
-  /// **'Requests with a reminder'**
-  String get expenseQueueStatReminded;
-
-  /// No description provided for @expenseQueueStatRemindedSub.
-  ///
-  /// In en, this message translates to:
-  /// **'the requester is waiting for an answer'**
-  String get expenseQueueStatRemindedSub;
-
-  /// No description provided for @expenseQueueStatNoReminder.
-  ///
-  /// In en, this message translates to:
-  /// **'no reminder'**
-  String get expenseQueueStatNoReminder;
-
-  /// No description provided for @expenseQueueStatApproved.
-  ///
-  /// In en, this message translates to:
-  /// **'Approved, left to pay'**
-  String get expenseQueueStatApproved;
-
-  /// No description provided for @expenseQueueStatApprovedSub.
-  ///
-  /// In en, this message translates to:
-  /// **'{amount} already granted'**
-  String expenseQueueStatApprovedSub(String amount);
-
   /// No description provided for @expenseQueueEmptyTitle.
   ///
   /// In en, this message translates to:
@@ -18123,24 +17577,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No request is awaiting a decision: everything submitted has been settled.'**
   String get expenseQueueEmptyMessage;
-
-  /// No description provided for @expenseQueueEmptyWithApproved.
-  ///
-  /// In en, this message translates to:
-  /// **'No request is awaiting a decision. {count, plural, =1{1 approved expense is} other{{count} approved expenses are}} left to pay.'**
-  String expenseQueueEmptyWithApproved(int count);
-
-  /// No description provided for @expenseQueueOpenRequest.
-  ///
-  /// In en, this message translates to:
-  /// **'Open the request'**
-  String get expenseQueueOpenRequest;
-
-  /// No description provided for @expenseQueueOpenRegister.
-  ///
-  /// In en, this message translates to:
-  /// **'Open the register'**
-  String get expenseQueueOpenRegister;
 
   /// No description provided for @expenseQueueSelected.
   ///
@@ -18154,41 +17590,11 @@ abstract class AppLocalizations {
   /// **'Deselect'**
   String get expenseQueueDeselect;
 
-  /// No description provided for @expenseQueueApproveBatch.
-  ///
-  /// In en, this message translates to:
-  /// **'Approve as a batch'**
-  String get expenseQueueApproveBatch;
-
-  /// No description provided for @expenseQueueRefuseBatch.
-  ///
-  /// In en, this message translates to:
-  /// **'Refuse as a batch'**
-  String get expenseQueueRefuseBatch;
-
-  /// No description provided for @expenseQueueBatchReasonLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{Reason for refusal — 1 request} other{Shared reason for refusal — {count} requests}}'**
-  String expenseQueueBatchReasonLabel(int count);
-
   /// No description provided for @expenseQueueBatchReasonHint.
   ///
   /// In en, this message translates to:
   /// **'The same reason will be written into every thread, with your name and the date.'**
   String get expenseQueueBatchReasonHint;
-
-  /// No description provided for @expenseQueueBatchConfirm.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{Confirm the refusal} other{Confirm the refusal of {count} requests}}'**
-  String expenseQueueBatchConfirm(int count);
-
-  /// No description provided for @expenseQueueBatchDone.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 request handled} other{{count} requests handled}} · {amount}'**
-  String expenseQueueBatchDone(int count, String amount);
 
   /// No description provided for @expenseQueueBatchPartial.
   ///
@@ -18201,36 +17607,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No request could be handled: their state has changed.'**
   String get expenseQueueBatchNone;
-
-  /// No description provided for @expenseQueueApprovedTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Approved, awaiting payment'**
-  String get expenseQueueApprovedTitle;
-
-  /// No description provided for @expenseQueueApprovedSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 granted expense} other{{count} granted expenses}} — payment is recorded here or from the detail sheet.'**
-  String expenseQueueApprovedSubtitle(int count);
-
-  /// No description provided for @expenseQueueApprovedOn.
-  ///
-  /// In en, this message translates to:
-  /// **'approved on {date} by {name}'**
-  String expenseQueueApprovedOn(String date, String name);
-
-  /// No description provided for @expenseQueueApprovedUndated.
-  ///
-  /// In en, this message translates to:
-  /// **'approved — this device does not know the decider yet'**
-  String get expenseQueueApprovedUndated;
-
-  /// No description provided for @expenseQueueSeeAllApproved.
-  ///
-  /// In en, this message translates to:
-  /// **'See all {count} approved expenses in the register'**
-  String expenseQueueSeeAllApproved(int count);
 
   /// No description provided for @expenseRejectedAlreadyDecided.
   ///
@@ -18436,24 +17812,6 @@ abstract class AppLocalizations {
   /// **'Flag'**
   String get expenseActFlag;
 
-  /// No description provided for @expenseFormCreateTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Record an operating expense'**
-  String get expenseFormCreateTitle;
-
-  /// No description provided for @expenseFormCreateSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'What the school paid out: a title, a type, an amount, a status.'**
-  String get expenseFormCreateSubtitle;
-
-  /// No description provided for @expenseFormEditEyebrow.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit the expense'**
-  String get expenseFormEditEyebrow;
-
   /// No description provided for @expenseFormEditSubtitle.
   ///
   /// In en, this message translates to:
@@ -18471,24 +17829,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'e.g. SNEL bill — August'**
   String get expenseFormTitlePlaceholder;
-
-  /// No description provided for @expenseFormTitleRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'A title is needed to find the expense again.'**
-  String get expenseFormTitleRequired;
-
-  /// No description provided for @expenseFormDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Description (optional)'**
-  String get expenseFormDescription;
-
-  /// No description provided for @expenseFormDescriptionPlaceholder.
-  ///
-  /// In en, this message translates to:
-  /// **'Details useful for control: period covered, payee, invoice reference…'**
-  String get expenseFormDescriptionPlaceholder;
 
   /// No description provided for @expenseFormType.
   ///
@@ -18616,191 +17956,17 @@ abstract class AppLocalizations {
   /// **'Cancel'**
   String get expenseFormCancel;
 
-  /// No description provided for @expenseFormSaveCreate.
-  ///
-  /// In en, this message translates to:
-  /// **'Save the expense'**
-  String get expenseFormSaveCreate;
-
   /// No description provided for @expenseFormSaveEdit.
   ///
   /// In en, this message translates to:
   /// **'Save changes'**
   String get expenseFormSaveEdit;
 
-  /// No description provided for @expenseEvolutionTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Spending over time'**
-  String get expenseEvolutionTitle;
-
-  /// No description provided for @expenseEvolutionByMonth.
-  ///
-  /// In en, this message translates to:
-  /// **'Month by month, over school year {detail}'**
-  String expenseEvolutionByMonth(String detail);
-
-  /// No description provided for @expenseEvolutionByDayOf.
-  ///
-  /// In en, this message translates to:
-  /// **'Day by day, over {detail}'**
-  String expenseEvolutionByDayOf(String detail);
-
-  /// No description provided for @expenseEvolutionByDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Day by day, {detail}'**
-  String expenseEvolutionByDay(String detail);
-
-  /// No description provided for @expenseEvolutionLastSevenDays.
-  ///
-  /// In en, this message translates to:
-  /// **'The seven days up to {detail}'**
-  String expenseEvolutionLastSevenDays(String detail);
-
-  /// No description provided for @expenseEvolutionNoRate.
-  ///
-  /// In en, this message translates to:
-  /// **'No daily rate is published: amounts in francs and dollars do not add up, so the trend is not drawn. Totals per currency remain in the key figures.'**
-  String get expenseEvolutionNoRate;
-
-  /// No description provided for @expenseEvolutionNoteRate.
-  ///
-  /// In en, this message translates to:
-  /// **'Each bar adds up the period\'s payments, read in dollars at today\'s rate ({rate} per \$1). Recorded amounts stay in their commitment currency.'**
-  String expenseEvolutionNoteRate(String rate);
-
-  /// No description provided for @expenseEvolutionA11y.
-  ///
-  /// In en, this message translates to:
-  /// **'Spending over time, {detail}'**
-  String expenseEvolutionA11y(String detail);
-
-  /// No description provided for @expenseMonthShort.
-  ///
-  /// In en, this message translates to:
-  /// **'{month, select, 1{Jan} 2{Feb} 3{Mar} 4{Apr} 5{May} 6{Jun} 7{Jul} 8{Aug} 9{Sep} 10{Oct} 11{Nov} other{Dec}}'**
-  String expenseMonthShort(String month);
-
-  /// No description provided for @expenseWeekdayShort.
-  ///
-  /// In en, this message translates to:
-  /// **'{weekday, select, 1{Mon} 2{Tue} 3{Wed} 4{Thu} 5{Fri} 6{Sat} other{Sun}}'**
-  String expenseWeekdayShort(String weekday);
-
-  /// No description provided for @expenseBreakdownTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Breakdown by type'**
-  String get expenseBreakdownTitle;
-
-  /// No description provided for @expenseBreakdownSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Share of each cost item in the total paid out'**
-  String get expenseBreakdownSubtitle;
-
-  /// No description provided for @expenseTopTypesTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'The 5 costliest items'**
-  String get expenseTopTypesTitle;
-
-  /// No description provided for @expenseTopTypesSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap an item to open it in the register'**
-  String get expenseTopTypesSubtitle;
-
-  /// No description provided for @expenseTopTypeA11y.
-  ///
-  /// In en, this message translates to:
-  /// **'Open {type} in the register'**
-  String expenseTopTypeA11y(String type);
-
-  /// No description provided for @expenseSharesByCountNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Without a published daily rate, cost items compare by number of expenses: francs and dollars do not add up.'**
-  String get expenseSharesByCountNote;
-
-  /// No description provided for @expensePercent.
-  ///
-  /// In en, this message translates to:
-  /// **'{percent}%'**
-  String expensePercent(int percent);
-
-  /// No description provided for @expenseInsightWhereTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Where the money goes'**
-  String get expenseInsightWhereTitle;
-
-  /// No description provided for @expenseInsightWhereBody.
-  ///
-  /// In en, this message translates to:
-  /// **'The top three items ({types}) weigh {percent}% of the total. That is where any cost negotiation happens.'**
-  String expenseInsightWhereBody(String types, int percent);
-
-  /// No description provided for @expenseInsightWhereByCount.
-  ///
-  /// In en, this message translates to:
-  /// **'The most frequent items: {types}. Without a published rate, their weight in money does not compare across currencies.'**
-  String expenseInsightWhereByCount(String types);
-
-  /// No description provided for @expenseInsightWhereNone.
-  ///
-  /// In en, this message translates to:
-  /// **'No cost item has moved yet in {period}.'**
-  String expenseInsightWhereNone(String period);
-
-  /// No description provided for @expenseInsightRemainingTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'What is left to pay'**
-  String get expenseInsightRemainingTitle;
-
-  /// No description provided for @expenseInsightUnpaidBody.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 expense is still awaiting payment} other{{count} expenses are still awaiting payment}}, for {amount}. The oldest dates from {date}.'**
-  String expenseInsightUnpaidBody(int count, String amount, String date);
-
-  /// No description provided for @expenseInsightAllPaid.
-  ///
-  /// In en, this message translates to:
-  /// **'Everything committed in {period} has been paid. No supplier arrears.'**
-  String expenseInsightAllPaid(String period);
-
-  /// No description provided for @expenseInsightCurrencyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Two-currency reading'**
-  String get expenseInsightCurrencyTitle;
-
-  /// No description provided for @expenseInsightCurrencyBody.
-  ///
-  /// In en, this message translates to:
-  /// **'{francs} were paid out in francs and {dollars} in dollars. The total shown is a reading in dollars at today\'s rate ({rate} per \$1), not an accounting conversion.'**
-  String expenseInsightCurrencyBody(String francs, String dollars, String rate);
-
-  /// No description provided for @expenseInsightNoRateBody.
-  ///
-  /// In en, this message translates to:
-  /// **'No daily rate is published: each amount stays in its currency and totals do not add up. The rate is published in Configuration.'**
-  String get expenseInsightNoRateBody;
-
   /// No description provided for @expenseJoin.
   ///
   /// In en, this message translates to:
   /// **'{first} · {second}'**
   String expenseJoin(String first, String second);
-
-  /// No description provided for @expenseReadingWithPair.
-  ///
-  /// In en, this message translates to:
-  /// **'{reading} ({pair})'**
-  String expenseReadingWithPair(String reading, String pair);
 
   /// No description provided for @expenseRateNote.
   ///
@@ -44293,213 +43459,6 @@ abstract class AppLocalizations {
   /// **'Refresh'**
   String get dashboardRefresh;
 
-  /// No description provided for @expenseKpiDisbursed.
-  ///
-  /// In en, this message translates to:
-  /// **'Disbursed'**
-  String get expenseKpiDisbursed;
-
-  /// No description provided for @expenseKpiCommitted.
-  ///
-  /// In en, this message translates to:
-  /// **'Committed, unpaid'**
-  String get expenseKpiCommitted;
-
-  /// No description provided for @expenseKpiTotal.
-  ///
-  /// In en, this message translates to:
-  /// **'Total'**
-  String get expenseKpiTotal;
-
-  /// No description provided for @expenseKpiBacklog.
-  ///
-  /// In en, this message translates to:
-  /// **'Left to pay'**
-  String get expenseKpiBacklog;
-
-  /// No description provided for @expenseKpiBacklogOldest.
-  ///
-  /// In en, this message translates to:
-  /// **'all dates · oldest from {date}'**
-  String expenseKpiBacklogOldest(String date);
-
-  /// No description provided for @expenseKpiBacklogNone.
-  ///
-  /// In en, this message translates to:
-  /// **'no approved expense waiting'**
-  String get expenseKpiBacklogNone;
-
-  /// No description provided for @expenseTrendCurrency.
-  ///
-  /// In en, this message translates to:
-  /// **'{currency} {variation}%'**
-  String expenseTrendCurrency(String currency, String variation);
-
-  /// No description provided for @expenseTrendVersus.
-  ///
-  /// In en, this message translates to:
-  /// **'{trends} vs {from} – {to}'**
-  String expenseTrendVersus(String trends, String from, String to);
-
-  /// No description provided for @expenseTrendNotStarted.
-  ///
-  /// In en, this message translates to:
-  /// **'period not started yet'**
-  String get expenseTrendNotStarted;
-
-  /// No description provided for @expenseTrendBeforeSchoolYear.
-  ///
-  /// In en, this message translates to:
-  /// **'nothing to compare before the school year'**
-  String get expenseTrendBeforeSchoolYear;
-
-  /// No description provided for @expenseTrendPreviousEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'nothing in the previous period'**
-  String get expenseTrendPreviousEmpty;
-
-  /// No description provided for @expensePaidOnNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Disbursements count on the payment day, not the cash day: a payment made on a Sunday or after closing may differ by one day from the cash reports.'**
-  String get expensePaidOnNote;
-
-  /// No description provided for @expenseCurrencyUsd.
-  ///
-  /// In en, this message translates to:
-  /// **'In dollars'**
-  String get expenseCurrencyUsd;
-
-  /// No description provided for @expenseCurrencyCdf.
-  ///
-  /// In en, this message translates to:
-  /// **'In francs'**
-  String get expenseCurrencyCdf;
-
-  /// No description provided for @expenseCurrencyOther.
-  ///
-  /// In en, this message translates to:
-  /// **'In {currency}'**
-  String expenseCurrencyOther(String currency);
-
-  /// No description provided for @expenseLegendDisbursed.
-  ///
-  /// In en, this message translates to:
-  /// **'Disbursed'**
-  String get expenseLegendDisbursed;
-
-  /// No description provided for @expenseLegendCommitted.
-  ///
-  /// In en, this message translates to:
-  /// **'Committed'**
-  String get expenseLegendCommitted;
-
-  /// No description provided for @expenseBreakdownTotalSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Share of each item in the total, disbursed and committed. Tap an item to open it in the register.'**
-  String get expenseBreakdownTotalSubtitle;
-
-  /// No description provided for @expenseBreakdownEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No expense in this currency over the period.'**
-  String get expenseBreakdownEmpty;
-
-  /// No description provided for @expenseMiscAlert.
-  ///
-  /// In en, this message translates to:
-  /// **'“Miscellaneous” weighs {percent}% of the total: move these expenses to a specific item.'**
-  String expenseMiscAlert(int percent);
-
-  /// No description provided for @expenseInsightWhereCurrency.
-  ///
-  /// In en, this message translates to:
-  /// **'{currency}: {types} weigh {percent}% of the total.'**
-  String expenseInsightWhereCurrency(
-    String currency,
-    String types,
-    int percent,
-  );
-
-  /// No description provided for @expenseInsightBacklogBody.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 approved expense is waiting for payment} other{{count} approved expenses are waiting for payment}}, all dates, for {amounts}. The oldest dates from {date}: {number}.'**
-  String expenseInsightBacklogBody(
-    int count,
-    String amounts,
-    String number,
-    String date,
-  );
-
-  /// No description provided for @expenseInsightBacklogNone.
-  ///
-  /// In en, this message translates to:
-  /// **'No approved expense is waiting for payment. No supplier arrears.'**
-  String get expenseInsightBacklogNone;
-
-  /// No description provided for @expenseInsightAsideTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Beside the total'**
-  String get expenseInsightAsideTitle;
-
-  /// No description provided for @expenseAsidePending.
-  ///
-  /// In en, this message translates to:
-  /// **'Awaiting decision, not in total: {amounts}'**
-  String expenseAsidePending(String amounts);
-
-  /// No description provided for @expenseAsideTransfers.
-  ///
-  /// In en, this message translates to:
-  /// **'Bank deposits, not in total: {amounts}'**
-  String expenseAsideTransfers(String amounts);
-
-  /// No description provided for @expenseAsideAdvances.
-  ///
-  /// In en, this message translates to:
-  /// **'Of which staff advances, included: {amounts}'**
-  String expenseAsideAdvances(String amounts);
-
-  /// No description provided for @expenseAsideVisa.
-  ///
-  /// In en, this message translates to:
-  /// **'Declarations: {toVisa} to endorse, {flagged} flagged'**
-  String expenseAsideVisa(int toVisa, int flagged);
-
-  /// No description provided for @expenseAsideNothing.
-  ///
-  /// In en, this message translates to:
-  /// **'No pending request, no bank deposit, no staff advance.'**
-  String get expenseAsideNothing;
-
-  /// No description provided for @expenseEvolutionCurrencyA11y.
-  ///
-  /// In en, this message translates to:
-  /// **'Expense trend {currency}, {detail}'**
-  String expenseEvolutionCurrencyA11y(String currency, String detail);
-
-  /// No description provided for @expenseInsightWhereAll.
-  ///
-  /// In en, this message translates to:
-  /// **'{currency}: the whole total goes to {types}.'**
-  String expenseInsightWhereAll(String currency, String types);
-
-  /// No description provided for @expenseBreakdownMore.
-  ///
-  /// In en, this message translates to:
-  /// **'+ {count, plural, =1{1 other item} other{{count} other items}} in the ring'**
-  String expenseBreakdownMore(int count);
-
-  /// No description provided for @expenseTrendCurrencyGap.
-  ///
-  /// In en, this message translates to:
-  /// **'{currency}: {reason}'**
-  String expenseTrendCurrencyGap(String currency, String reason);
-
   /// No description provided for @bulletinsMenu.
   ///
   /// In en, this message translates to:
@@ -59796,12 +58755,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A bank deposit always leaves from the cash register. It is not counted in any expense total.'**
   String get depFormDeposit;
-
-  /// No description provided for @depFormAdvance.
-  ///
-  /// In en, this message translates to:
-  /// **'An advance is entered with the employee and its deductions: the next step opens in Payroll.'**
-  String get depFormAdvance;
 
   /// No description provided for @depFormSubmit.
   ///
