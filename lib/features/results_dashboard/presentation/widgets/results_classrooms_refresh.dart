@@ -26,12 +26,18 @@ class ResultsClassroomsRefresh extends StatefulWidget {
 }
 
 class _ResultsClassroomsRefreshState extends State<ResultsClassroomsRefresh> {
-  late final StreamSubscription<Set<String>> _subscription;
+  StreamSubscription<Set<String>>? _subscription;
 
   @override
   void initState() {
     super.initState();
-    _subscription = (widget.bus ?? GetIt.instance<PullCompletionBus>()).stream
+    final getIt = GetIt.instance;
+    final bus =
+        widget.bus ??
+        (getIt.isRegistered<PullCompletionBus>()
+            ? getIt<PullCompletionBus>()
+            : null);
+    _subscription = bus?.stream
         .where((pulled) => pulled.any(SyncClassroomsUseCase.resources.contains))
         .listen((_) => _reload());
   }
@@ -52,7 +58,7 @@ class _ResultsClassroomsRefreshState extends State<ResultsClassroomsRefresh> {
 
   @override
   void dispose() {
-    unawaited(_subscription.cancel());
+    unawaited(_subscription?.cancel());
     super.dispose();
   }
 
