@@ -1,10 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_dossier.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_agent_cubit.dart';
@@ -29,49 +25,34 @@ class StaffAgentNavigation extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (state.isCreating) return StaffStepper(state: state, onTap: onTap);
     final seesDocuments = PermissionGate.allows(context, const [
       Perm.hrDocumentRead,
     ]);
+    // Une création compte ses pièces une fois le contrat choisi : avant, on
+    // ne sait pas lesquelles il exige.
+    final kind = state.kindAt(today);
+    final counts =
+        seesDocuments &&
+        (!state.isCreating || kind != null || state.contract == null);
     return BlocBuilder<StaffDossierCubit, StaffDossierState>(
-      buildWhen: (a, b) => a.dossier != b.dossier || a.loaded != b.loaded,
-      builder: (context, dossierState) => StaffSectionTabs(
-        state: state,
-        onTap: onTap,
-        dossier: seesDocuments && dossierState.loaded
+      buildWhen: (a, b) =>
+          a.dossier != b.dossier ||
+          a.loaded != b.loaded ||
+          a.held != b.held ||
+          a.unfiled != b.unfiled,
+      builder: (context, dossierState) {
+        final dossier = counts && dossierState.loaded
             ? StaffDossier.of(
-                kind: state.kindAt(today),
+                kind: kind,
                 types: dossierState.dossier.types,
                 documents: dossierState.dossier.documents,
+                held: dossierState.countedHeld,
               )
-            : null,
-      ),
+            : null;
+        return state.isCreating
+            ? StaffStepper(state: state, onTap: onTap, dossier: dossier)
+            : StaffSectionTabs(state: state, onTap: onTap, dossier: dossier);
+      },
     );
   }
-}
-
-/// « 2/3 » au bout de « Diplômes & pièces » : vert quand tout y est.
-class StaffDossierCount extends StatelessWidget {
-  final StaffDossier dossier;
-
-  const StaffDossierCount({super.key, required this.dossier});
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(
-      horizontal: AppSpacing.sm,
-      vertical: AppSpacing.xs / 2,
-    ),
-    decoration: BoxDecoration(
-      color: dossier.isComplete ? AppColors.success : AppColors.staffPartialInk,
-      borderRadius: AppRadius.brPill,
-    ),
-    child: Text(
-      '${dossier.done}/${dossier.total}',
-      style: AppTypography.labelSmall.copyWith(
-        color: AppColors.textOnDark,
-        fontWeight: FontWeight.w700,
-      ),
-    ),
-  );
 }

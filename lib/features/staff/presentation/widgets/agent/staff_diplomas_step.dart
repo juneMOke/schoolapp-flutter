@@ -37,11 +37,7 @@ class StaffDiplomasStep extends StatelessWidget {
     final editable = state.isProfileEditable;
     return StaffFormBlock(
       title: l10n.staffBlockDiplomas,
-      subtitle: switch ((editable, state.isCreating)) {
-        (false, _) => null,
-        (_, true) => l10n.staffBlockDiplomasCreateHint,
-        _ => l10n.staffBlockDiplomasHint,
-      },
+      subtitle: editable ? l10n.staffBlockDiplomasHint : null,
       icon: Icons.school_outlined,
       style: StaffStepStyle.of(3),
       children: editable ? _inputs(l10n) : _read(l10n),
@@ -80,7 +76,8 @@ class StaffDiplomasStep extends StatelessWidget {
       for (final (index, diploma) in rows.indexed)
         StaffDiplomaFields(
           diploma: diploma,
-          canRemove: rows.length > 1,
+          wrong: error != null && diploma.isIncomplete,
+          canRemove: rows.length > 1 || !diploma.isBlank,
           onChanged: (value) => onChanged((d) {
             final next = [..._rowsOf(d)];
             next[index] = value;

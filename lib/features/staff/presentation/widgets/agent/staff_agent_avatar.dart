@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/offline/record_sync_state.dart';
 import 'package:school_app_flutter/core/components/avatars/person_avatar.dart';
 import 'package:school_app_flutter/core/components/cards/eteelo_dashed_border.dart';
 import 'package:school_app_flutter/core/components/status/record_sync_pill.dart';
@@ -15,11 +16,15 @@ class StaffAgentAvatar extends StatelessWidget {
   final String today;
   final bool compact;
 
+  /// Où en est l'agent ([staffAgentSync]).
+  final RecordSyncState sync;
+
   const StaffAgentAvatar({
     super.key,
     required this.state,
     required this.today,
     required this.compact,
+    required this.sync,
   });
 
   @override
@@ -68,7 +73,7 @@ class StaffAgentAvatar extends StatelessWidget {
               color: AppColors.kubaBannerStart,
               shape: BoxShape.circle,
             ),
-            child: RecordSyncDot(state: member.syncState, size: 12),
+            child: RecordSyncDot(state: sync, size: 12),
           ),
         ),
       ],

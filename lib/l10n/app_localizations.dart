@@ -19192,18 +19192,6 @@ abstract class AppLocalizations {
   /// **'The file could not be read. Try again.'**
   String get documentCaptureReadError;
 
-  /// Titre de la liste du personnel.
-  ///
-  /// In en, this message translates to:
-  /// **'Staff file'**
-  String get staffFileTitle;
-
-  /// Sous-titre de la liste du personnel.
-  ///
-  /// In en, this message translates to:
-  /// **'Everyone who works at the school: teachers, administrative and support staff.'**
-  String get staffFileSubtitle;
-
   /// Libellé du champ de recherche.
   ///
   /// In en, this message translates to:
@@ -19588,12 +19576,6 @@ abstract class AppLocalizations {
   /// **'Neighbourhood'**
   String get staffFieldNeighborhood;
 
-  /// Champ libre de l'adresse.
-  ///
-  /// In en, this message translates to:
-  /// **'Address details'**
-  String get staffFieldAddress;
-
   /// Indice du complément d'adresse.
   ///
   /// In en, this message translates to:
@@ -19660,36 +19642,6 @@ abstract class AppLocalizations {
   /// **'Start date'**
   String get staffFieldEntryDate;
 
-  /// Ancienneté calculée depuis la date d'entrée.
-  ///
-  /// In en, this message translates to:
-  /// **'{years, plural, =0{Less than a year of service} =1{1 year of service} other{{years} years of service}}'**
-  String staffSeniority(int years);
-
-  /// Matières qu'un enseignant déclare.
-  ///
-  /// In en, this message translates to:
-  /// **'Subjects'**
-  String get staffFieldBranches;
-
-  /// Champ d'ajout d'une matière.
-  ///
-  /// In en, this message translates to:
-  /// **'Add a subject'**
-  String get staffBranchAdd;
-
-  /// Indice du champ matière.
-  ///
-  /// In en, this message translates to:
-  /// **'E.g. Mathematics'**
-  String get staffBranchPlaceholder;
-
-  /// Bouton d'ajout d'une matière.
-  ///
-  /// In en, this message translates to:
-  /// **'Add'**
-  String get staffBranchAddAction;
-
   /// Valeur absente en consultation.
   ///
   /// In en, this message translates to:
@@ -19708,23 +19660,17 @@ abstract class AppLocalizations {
   /// **'From the highest to the oldest'**
   String get staffBlockDiplomasHint;
 
-  /// Sous-titre du bloc Diplômes en création.
+  /// Sous-titre des pièces en création.
   ///
   /// In en, this message translates to:
   /// **'Optional now — the file can be completed later'**
-  String get staffBlockDiplomasCreateHint;
+  String get hrAgentDocumentsCreateHint;
 
   /// Champ d'un diplôme.
   ///
   /// In en, this message translates to:
   /// **'Level'**
   String get staffFieldDiplomaLevel;
-
-  /// Champ d'un diplôme.
-  ///
-  /// In en, this message translates to:
-  /// **'Title'**
-  String get staffFieldDiplomaTitle;
 
   /// Champ d'un diplôme.
   ///
@@ -19785,12 +19731,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A diploma needs a level and a title'**
   String get staffFieldDiplomaIncomplete;
-
-  /// Avertissement non bloquant d'homonymie.
-  ///
-  /// In en, this message translates to:
-  /// **'A staff member already has this full name — check it is not a duplicate.'**
-  String get staffDuplicateWarning;
 
   /// Bandeau d'erreurs d'une étape.
   ///
@@ -19918,125 +19858,11 @@ abstract class AppLocalizations {
   /// **'The announcement being written is not saved. Your changes will be lost.'**
   String get communicationEditorDiscardMessage;
 
-  /// No description provided for @staffBlockContract.
-  ///
-  /// In en, this message translates to:
-  /// **'Contract'**
-  String get staffBlockContract;
-
-  /// No description provided for @staffBlockContractHint.
-  ///
-  /// In en, this message translates to:
-  /// **'A new contract takes over from the previous one on its effective date; the previous one stays in the history.'**
-  String get staffBlockContractHint;
-
-  /// No description provided for @staffContractAdd.
-  ///
-  /// In en, this message translates to:
-  /// **'New contract'**
-  String get staffContractAdd;
-
-  /// No description provided for @staffContractAddTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'New contract'**
-  String get staffContractAddTitle;
-
-  /// No description provided for @staffContractAddSubmit.
-  ///
-  /// In en, this message translates to:
-  /// **'Record the contract'**
-  String get staffContractAddSubmit;
-
-  /// No description provided for @staffContractCorrect.
-  ///
-  /// In en, this message translates to:
-  /// **'Correct'**
-  String get staffContractCorrect;
-
-  /// No description provided for @staffContractCorrectTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Correct a period'**
-  String get staffContractCorrectTitle;
-
-  /// No description provided for @staffContractCorrectSubmit.
-  ///
-  /// In en, this message translates to:
-  /// **'Replace the period'**
-  String get staffContractCorrectSubmit;
-
-  /// No description provided for @staffContractCancelOnly.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel only'**
-  String get staffContractCancelOnly;
-
-  /// Fiche agent en création : sous-titre du bloc contrat initial.
-  ///
-  /// In en, this message translates to:
-  /// **'Optional: choose a status to set the contract with the record. Without a status, the staff member is saved as \"contract to set\".'**
-  String get staffInitialContractHint;
-
   /// Fiche agent en création : bloc contrat sans le droit hr.pay.write.
   ///
   /// In en, this message translates to:
   /// **'The contract will be set by whoever manages payroll, once the record is saved.'**
   String get staffInitialContractNoRight;
-
-  /// Contrat : titre de la question 1.
-  ///
-  /// In en, this message translates to:
-  /// **'Status'**
-  String get staffContractSectionKind;
-
-  /// Contrat : titre de la question 2.
-  ///
-  /// In en, this message translates to:
-  /// **'Pay'**
-  String get staffContractSectionPay;
-
-  /// Contrat : titre de la question 3.
-  ///
-  /// In en, this message translates to:
-  /// **'Period'**
-  String get staffContractSectionPeriod;
-
-  /// Contrat : rémunération tant qu'aucun statut n'est choisi.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a status first: the pay depends on it.'**
-  String get staffContractPayPending;
-
-  /// Contrat vacataire : explication du mode de paiement.
-  ///
-  /// In en, this message translates to:
-  /// **'Hourly: a rate per hour worked. Monthly flat: a fixed amount each month.'**
-  String get staffContractPayModeHint;
-
-  /// Contrat : explication de la période.
-  ///
-  /// In en, this message translates to:
-  /// **'Without an end date, it stays in force until the next contract.'**
-  String get staffContractPeriodHint;
-
-  /// Contrat : récapitulatif avant de valider.
-  ///
-  /// In en, this message translates to:
-  /// **'Will be set: {summary}'**
-  String staffContractRecap(String summary);
-
-  /// Fiche agent en création : oublie le contrat entamé.
-  ///
-  /// In en, this message translates to:
-  /// **'Save without a contract'**
-  String get staffInitialContractSkip;
-
-  /// No description provided for @staffContractNoneYet.
-  ///
-  /// In en, this message translates to:
-  /// **'No contract: this staff member has no contract yet.'**
-  String get staffContractNoneYet;
 
   /// No description provided for @staffContractCurrent.
   ///
@@ -20062,53 +19888,17 @@ abstract class AppLocalizations {
   /// **'Rejected by the server: {reason}'**
   String staffContractRejected(String reason);
 
-  /// No description provided for @staffContractAmountRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'An amount is required for this contract.'**
-  String get staffContractAmountRequired;
-
   /// No description provided for @staffContractAmountInvalid.
   ///
   /// In en, this message translates to:
   /// **'Invalid amount.'**
   String get staffContractAmountInvalid;
 
-  /// No description provided for @staffContractSecopeRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'The SECOPE number is required.'**
-  String get staffContractSecopeRequired;
-
   /// No description provided for @staffContractEndBeforeStart.
   ///
   /// In en, this message translates to:
   /// **'The end date is before the start date.'**
   String get staffContractEndBeforeStart;
-
-  /// No description provided for @staffContractReasonRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Say what was wrong.'**
-  String get staffContractReasonRequired;
-
-  /// No description provided for @staffContractPermanentHint.
-  ///
-  /// In en, this message translates to:
-  /// **'School employee, paid monthly.'**
-  String get staffContractPermanentHint;
-
-  /// No description provided for @staffContractVacataireHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Paid by the hour or a monthly flat fee.'**
-  String get staffContractVacataireHint;
-
-  /// No description provided for @staffContractConventionneHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Paid by the State (SECOPE), with an optional local bonus.'**
-  String get staffContractConventionneHint;
 
   /// No description provided for @staffContractSaved.
   ///
@@ -20121,54 +19911,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The contract could not be saved.'**
   String get staffContractSaveFailed;
-
-  /// No description provided for @staffFieldPayMode.
-  ///
-  /// In en, this message translates to:
-  /// **'Pay mode'**
-  String get staffFieldPayMode;
-
-  /// No description provided for @staffPayModeHourly.
-  ///
-  /// In en, this message translates to:
-  /// **'Hourly'**
-  String get staffPayModeHourly;
-
-  /// No description provided for @staffPayModeFlat.
-  ///
-  /// In en, this message translates to:
-  /// **'Monthly flat fee'**
-  String get staffPayModeFlat;
-
-  /// No description provided for @staffFieldEffectiveFrom.
-  ///
-  /// In en, this message translates to:
-  /// **'Effective from'**
-  String get staffFieldEffectiveFrom;
-
-  /// No description provided for @staffFieldEndsOn.
-  ///
-  /// In en, this message translates to:
-  /// **'Ends on (optional)'**
-  String get staffFieldEndsOn;
-
-  /// No description provided for @staffFieldSalary.
-  ///
-  /// In en, this message translates to:
-  /// **'Monthly salary'**
-  String get staffFieldSalary;
-
-  /// No description provided for @staffFieldHourlyRate.
-  ///
-  /// In en, this message translates to:
-  /// **'Hourly rate'**
-  String get staffFieldHourlyRate;
-
-  /// No description provided for @staffFieldMonthlyFlat.
-  ///
-  /// In en, this message translates to:
-  /// **'Monthly flat fee'**
-  String get staffFieldMonthlyFlat;
 
   /// Contrat conventionné : devise de la prime locale.
   ///
@@ -20188,89 +19930,11 @@ abstract class AppLocalizations {
   /// **'SECOPE number'**
   String get staffFieldSecope;
 
-  /// No description provided for @staffFieldBonus.
-  ///
-  /// In en, this message translates to:
-  /// **'Local bonus (optional)'**
-  String get staffFieldBonus;
-
-  /// No description provided for @staffFieldCorrectionReason.
-  ///
-  /// In en, this message translates to:
-  /// **'Reason for the correction'**
-  String get staffFieldCorrectionReason;
-
-  /// No description provided for @staffPaySalary.
-  ///
-  /// In en, this message translates to:
-  /// **'Salary: {amount}'**
-  String staffPaySalary(String amount);
-
-  /// No description provided for @staffPayHourlyRate.
-  ///
-  /// In en, this message translates to:
-  /// **'Hourly rate: {amount}'**
-  String staffPayHourlyRate(String amount);
-
-  /// No description provided for @staffPayMonthlyFlat.
-  ///
-  /// In en, this message translates to:
-  /// **'Flat fee: {amount}'**
-  String staffPayMonthlyFlat(String amount);
-
-  /// No description provided for @staffPaySecope.
-  ///
-  /// In en, this message translates to:
-  /// **'SECOPE: {number}'**
-  String staffPaySecope(String number);
-
-  /// No description provided for @staffPayBonus.
-  ///
-  /// In en, this message translates to:
-  /// **'Bonus: {amount}'**
-  String staffPayBonus(String amount);
-
-  /// No description provided for @staffBlockDossier.
-  ///
-  /// In en, this message translates to:
-  /// **'File documents'**
-  String get staffBlockDossier;
-
-  /// No description provided for @staffBlockDossierHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Those the contract requires, then the others'**
-  String get staffBlockDossierHint;
-
   /// No description provided for @staffDossierUnknown.
   ///
   /// In en, this message translates to:
   /// **'The document list has not reached this tablet yet.'**
   String get staffDossierUnknown;
-
-  /// No description provided for @staffDocumentRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Required'**
-  String get staffDocumentRequired;
-
-  /// No description provided for @staffDocumentOptional.
-  ///
-  /// In en, this message translates to:
-  /// **'Optional'**
-  String get staffDocumentOptional;
-
-  /// No description provided for @staffDocumentMissing.
-  ///
-  /// In en, this message translates to:
-  /// **'To be filed'**
-  String get staffDocumentMissing;
-
-  /// No description provided for @staffDocumentFiled.
-  ///
-  /// In en, this message translates to:
-  /// **'Filed on {date}'**
-  String staffDocumentFiled(String date);
 
   /// No description provided for @staffDocumentRejected.
   ///
@@ -20284,41 +19948,17 @@ abstract class AppLocalizations {
   /// **'Waiting for the staff record to be sent'**
   String get staffDocumentWaitingMember;
 
-  /// No description provided for @staffDocumentPending.
-  ///
-  /// In en, this message translates to:
-  /// **'Waiting to be sent'**
-  String get staffDocumentPending;
-
   /// No description provided for @staffDocumentView.
   ///
   /// In en, this message translates to:
   /// **'View'**
   String get staffDocumentView;
 
-  /// No description provided for @staffDocumentAdd.
-  ///
-  /// In en, this message translates to:
-  /// **'File'**
-  String get staffDocumentAdd;
-
   /// No description provided for @staffDocumentReplace.
   ///
   /// In en, this message translates to:
   /// **'Replace'**
   String get staffDocumentReplace;
-
-  /// No description provided for @staffDocumentCaptureTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'File: {label}'**
-  String staffDocumentCaptureTitle(String label);
-
-  /// No description provided for @staffDocumentSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Document saved on the tablet.'**
-  String get staffDocumentSaved;
 
   /// No description provided for @staffDocumentSaveFailed.
   ///
@@ -29816,12 +29456,6 @@ abstract class AppLocalizations {
   /// **'{document} queued again'**
   String hrAgentDocumentRetried(String document);
 
-  /// No description provided for @hrAgentDocumentOffTablet.
-  ///
-  /// In en, this message translates to:
-  /// **'Document archived on the server: it will show once the tablet is online.'**
-  String get hrAgentDocumentOffTablet;
-
   /// No description provided for @hrAgentHelpIdentity.
   ///
   /// In en, this message translates to:
@@ -30031,6 +29665,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete'**
   String get hrAgentDraftDelete;
+
+  /// No description provided for @hrAgentDocumentUnfiled.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved on this tablet. The document is kept while this record stays open.'**
+  String get hrAgentDocumentUnfiled;
+
+  /// No description provided for @hrAgentUnfiled.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Document not saved: {documents}} other{Documents not saved: {documents}}}'**
+  String hrAgentUnfiled(int count, String documents);
+
+  /// No description provided for @hrAgentLeaveUnfiled.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{This document is not saved and will be lost: {documents}.} other{These documents are not saved and will be lost: {documents}.}}'**
+  String hrAgentLeaveUnfiled(int count, String documents);
+
+  /// No description provided for @hrAgentLeaveReplaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeping this entry will replace the draft already waiting on this tablet.'**
+  String get hrAgentLeaveReplaces;
+
+  /// No description provided for @hrAgentRestartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start over?'**
+  String get hrAgentRestartTitle;
+
+  /// No description provided for @hrAgentRestartMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The draft and everything you have entered since will be erased.'**
+  String get hrAgentRestartMessage;
+
+  /// No description provided for @hrAgentContractRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'The staff member is saved, but not their contract. Your entry has been restored: it still has to be saved.'**
+  String get hrAgentContractRestored;
+
+  /// No description provided for @hrAgentLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the record…'**
+  String get hrAgentLoading;
+
+  /// No description provided for @hrAgentClearDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the date · {field}'**
+  String hrAgentClearDate(String field);
 
   /// RH · Personnel : sous-titre du tableau de bord avant l'arrivée des chiffres.
   ///

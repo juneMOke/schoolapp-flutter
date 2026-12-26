@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_dossier_count.dart';
 import 'package:school_app_flutter/core/components/motion/et_motion.dart';
 import 'package:school_app_flutter/core/components/controls/eteelo_activatable.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
@@ -11,7 +12,6 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_dossier.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_agent_cubit.dart';
 import 'package:school_app_flutter/features/staff/presentation/helpers/staff_step_style.dart';
-import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_agent_navigation.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Les quatre sections d'un agent qui existe, librement accessibles. Celle

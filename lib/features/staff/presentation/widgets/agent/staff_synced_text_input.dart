@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_error_spot.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
 
 /// Un [EteeloTextInput] dont la valeur vit dans l'état du cubit : il garde son
@@ -14,6 +16,7 @@ class StaffSyncedTextInput extends StatefulWidget {
   final String? errorText;
   final EteeloTextInputType keyboardType;
   final EteeloTextCapitalization capitalization;
+  final List<TextInputFormatter>? inputFormatters;
   final ValueChanged<String> onChanged;
 
   const StaffSyncedTextInput({
@@ -27,6 +30,7 @@ class StaffSyncedTextInput extends StatefulWidget {
     this.errorText,
     this.keyboardType = EteeloTextInputType.text,
     this.capitalization = EteeloTextCapitalization.auto,
+    this.inputFormatters,
   });
 
   @override
@@ -51,15 +55,19 @@ class _StaffSyncedTextInputState extends State<StaffSyncedTextInput> {
   }
 
   @override
-  Widget build(BuildContext context) => EteeloTextInput(
-    controller: _controller,
-    label: widget.label,
-    placeholder: widget.placeholder,
-    required: widget.required,
-    readOnly: widget.readOnly,
-    errorText: widget.errorText,
-    keyboardType: widget.keyboardType,
-    capitalization: widget.capitalization,
-    onChanged: widget.onChanged,
+  Widget build(BuildContext context) => StaffErrorSpot(
+    wrong: widget.errorText != null,
+    child: EteeloTextInput(
+      controller: _controller,
+      label: widget.label,
+      placeholder: widget.placeholder,
+      required: widget.required,
+      readOnly: widget.readOnly,
+      errorText: widget.errorText,
+      keyboardType: widget.keyboardType,
+      capitalization: widget.capitalization,
+      inputFormatters: widget.inputFormatters,
+      onChanged: widget.onChanged,
+    ),
   );
 }

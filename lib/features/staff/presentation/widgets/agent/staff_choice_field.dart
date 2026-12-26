@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_error_spot.dart';
 import 'package:school_app_flutter/core/components/motion/et_motion.dart';
 import 'package:school_app_flutter/core/components/controls/eteelo_activatable.dart';
 import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_field_label.dart';
@@ -30,25 +31,28 @@ class StaffChoiceField<T> extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    container: true,
-    explicitChildNodes: true,
-    label: label,
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ExcludeSemantics(child: StaffFieldLabel(label, required: required)),
-        const SizedBox(height: AppSpacing.tight),
-        Row(
-          children: [
-            for (final (index, option) in options.entries.indexed) ...[
-              if (index > 0) const SizedBox(width: AppSpacing.sm),
-              Expanded(child: _option(option.key, option.value)),
+  Widget build(BuildContext context) => StaffErrorSpot(
+    wrong: errorText != null,
+    child: Semantics(
+      container: true,
+      explicitChildNodes: true,
+      label: label,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ExcludeSemantics(child: StaffFieldLabel(label, required: required)),
+          const SizedBox(height: AppSpacing.tight),
+          Row(
+            children: [
+              for (final (index, option) in options.entries.indexed) ...[
+                if (index > 0) const SizedBox(width: AppSpacing.sm),
+                Expanded(child: _option(option.key, option.value)),
+              ],
             ],
-          ],
-        ),
-        if (errorText case final error?) StaffFieldErrorText(error),
-      ],
+          ),
+          if (errorText case final error?) StaffFieldErrorText(error),
+        ],
+      ),
     ),
   );
 

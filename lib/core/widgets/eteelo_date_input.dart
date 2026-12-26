@@ -50,6 +50,10 @@ class EteeloDateInput extends StatefulWidget {
   final String? cancelText;
   final String? confirmText;
 
+  /// Libellé du bouton qui retire la date, à côté du champ quand il en a une.
+  /// `null` (par défaut) : une date choisie se remplace, elle ne se retire pas.
+  final String? clearLabel;
+
   const EteeloDateInput({
     super.key,
     required this.label,
@@ -69,6 +73,7 @@ class EteeloDateInput extends StatefulWidget {
     this.helpText,
     this.cancelText,
     this.confirmText,
+    this.clearLabel,
   });
 
   @override
@@ -194,7 +199,10 @@ class _EteeloDateInputState extends State<EteeloDateInput> {
               ExcludeSemantics(child: _buildLabel()),
               const SizedBox(height: _labelGap),
             ],
-            _buildField(state, resolvedErrorText, displayText),
+            _buildClearable(
+              state,
+              _buildField(state, resolvedErrorText, displayText),
+            ),
             if (resolvedErrorText != null && resolvedErrorText.isNotEmpty) ...[
               const SizedBox(height: AppSpacing.xs),
               ExcludeSemantics(
@@ -210,6 +218,31 @@ class _EteeloDateInputState extends State<EteeloDateInput> {
           ],
         );
       },
+    );
+  }
+
+  Widget _buildClearable(FormFieldState<DateTime> state, Widget field) {
+    final clearLabel = widget.clearLabel;
+    if (clearLabel == null || !_interactive || state.value == null) {
+      return field;
+    }
+    return Row(
+      children: [
+        Expanded(child: field),
+        IconButton(
+          tooltip: clearLabel,
+          constraints: const BoxConstraints.tightFor(
+            width: AppDimensions.minTouchTarget,
+            height: AppDimensions.minTouchTarget,
+          ),
+          color: AppColors.textSecondary,
+          onPressed: () {
+            state.didChange(null);
+            widget.onChanged?.call(null);
+          },
+          icon: const Icon(Icons.close_rounded),
+        ),
+      ],
     );
   }
 

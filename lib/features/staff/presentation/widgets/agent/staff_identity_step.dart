@@ -122,6 +122,7 @@ class StaffIdentityStep extends StatelessWidget {
         value: draft.birthDate,
         errorText: _error(l10n, StaffField.birthDate),
         lastDate: DateTime.now(),
+        clearable: true,
         onChanged: (v) => onChanged((d) => d.copyWith(birthDate: () => v)),
       ),
       if (state.member != null) _number(l10n),

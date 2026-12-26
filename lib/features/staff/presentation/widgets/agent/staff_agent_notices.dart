@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/widgets/app_confirmation_dialog.dart';
 import 'package:school_app_flutter/core/components/status/eteelo_notice.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -30,7 +31,7 @@ class StaffAgentNotices extends StatelessWidget {
           _draft(l10n.hrAgentDraftRestored, [
             _button(
               l10n.hrAgentDraftRestart,
-              () => unawaited(cubit.discardDraft()),
+              () => unawaited(_restart(context, cubit)),
             ),
           ]),
         if (state.isCreating && state.draftStatus == StaffDraftStatus.offered)
@@ -41,6 +42,8 @@ class StaffAgentNotices extends StatelessWidget {
             ),
             _button(l10n.hrAgentDraftResume, cubit.resumeDraft),
           ]),
+        if (!state.isCreating && state.draftStatus == StaffDraftStatus.restored)
+          _draft(l10n.hrAgentContractRestored, const []),
         if (refused && !state.isEditable)
           Semantics(
             container: true,
@@ -63,6 +66,24 @@ class StaffAgentNotices extends StatelessWidget {
     );
   }
 
+  /// « Recommencer » efface tout : la question se pose dès que la saisie va
+  /// plus loin que le brouillon repris.
+  Future<void> _restart(BuildContext context, StaffAgentCubit cubit) async {
+    if (cubit.changedSinceDraft) {
+      final l10n = AppLocalizations.of(context)!;
+      final confirmed = await showAppConfirmationDialog(
+        context: context,
+        title: l10n.hrAgentRestartTitle,
+        message: l10n.hrAgentRestartMessage,
+        confirmLabel: l10n.hrAgentDraftRestart,
+        cancelLabel: l10n.hrAgentLeaveStay,
+        isDestructive: true,
+      );
+      if (!confirmed || cubit.isClosed) return;
+    }
+    await cubit.discardDraft();
+  }
+
   Widget _draft(String message, List<Widget> actions) => Semantics(
     container: true,
     liveRegion: true,
@@ -72,7 +93,7 @@ class StaffAgentNotices extends StatelessWidget {
       ink: AppColors.bleuArdoise,
       background: AppColors.bleuArdoiseSoft,
       margin: const EdgeInsets.only(bottom: AppSpacing.md),
-      action: Wrap(children: actions),
+      action: actions.isEmpty ? null : Wrap(children: actions),
     ),
   );
 

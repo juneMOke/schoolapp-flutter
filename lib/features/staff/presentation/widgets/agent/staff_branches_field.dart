@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_pending_text.dart';
 import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_field_label.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -79,6 +80,7 @@ class _StaffBranchesFieldState extends State<StaffBranchesField> {
       _input.clear();
       _marked = 0;
     });
+    const StaffPendingText(waiting: false).dispatch(context);
     if (add) widget.onChanged([...widget.branches, value]);
   }
 
@@ -219,7 +221,12 @@ class _StaffBranchesFieldState extends State<StaffBranchesField> {
                       color: AppColors.textMutedAa,
                     ),
                   ),
-                  onChanged: (_) => setState(() => _marked = 0),
+                  onChanged: (text) {
+                    setState(() => _marked = 0);
+                    StaffPendingText(
+                      waiting: text.trim().isNotEmpty,
+                    ).dispatch(context);
+                  },
                   onEditingComplete: () {},
                   onSubmitted: (_) => _submit(),
                 ),

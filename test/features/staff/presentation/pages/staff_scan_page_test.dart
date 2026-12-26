@@ -1,14 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
+import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/capture/camera/camera_viewfinder_gateway.dart';
 import 'package:school_app_flutter/core/capture/captured_document.dart';
+import 'package:school_app_flutter/core/capture/document_capture_policy.dart';
+import 'package:school_app_flutter/core/components/capture/document_capture_flow.dart';
 import 'package:school_app_flutter/core/theme/app_theme.dart';
 import 'package:school_app_flutter/features/staff/presentation/pages/staff_scan_page.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 import '../../../student_photo/student_photo_fakes.dart';
 import 'staff_agent_harness.dart';
+
+class _MockFlow extends Mock implements DocumentCaptureFlow {}
+
+class _MockContext extends Mock implements BuildContext {}
 
 /// « Numériser » : cadrer, relire, joindre — et importer quand la caméra
 /// manque.
@@ -17,7 +25,12 @@ void main() {
   const back = CameraLens(name: 'arrière', facing: CameraFacing.back);
   CapturedDocument? attached;
 
-  setUpAll(StaffAgentHarness.loadFonts);
+  setUpAll(() async {
+    registerFallbackValue(_MockContext());
+    registerFallbackValue(DocumentCapturePolicy.staffDocument);
+    registerFallbackValue(DocumentCaptureMode.importPdf);
+    await StaffAgentHarness.loadFonts();
+  });
   setUp(() => attached = null);
   tearDown(() async => getIt.reset());
 
@@ -93,6 +106,29 @@ void main() {
     await open(tester, cameras);
 
     expect(find.text('Caméra indisponible'), findsOneWidget);
-    expect(find.text('Importer un fichier'), findsOneWidget);
+    final file = CapturedDocument(
+      bytes: Uint8List.fromList(const [1, 2, 3]),
+      mimeType: DocumentMimeType.pdf,
+      source: DocumentCaptureSource.import,
+      sha256Hex: 'abc',
+      capturedAt: DateTime.utc(2026, 9, 29),
+      fileName: 'diplome.pdf',
+    );
+    final flow = _MockFlow();
+    when(
+      () => flow.run(
+        any(),
+        title: any(named: 'title'),
+        policy: any(named: 'policy'),
+        directMode: any(named: 'directMode'),
+      ),
+    ).thenAnswer((_) async => file);
+    getIt.registerSingleton<DocumentCaptureFlow>(flow);
+    await tester.tap(find.text('Importer un fichier'));
+    await StaffAgentHarness.settle(tester);
+    await tester.pump(const Duration(seconds: 1));
+
+    expect(attached, file);
+    expect(find.byType(StaffScanPage), findsNothing);
   });
 }

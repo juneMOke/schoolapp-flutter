@@ -1,18 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/controls/eteelo_activatable.dart';
-import 'package:school_app_flutter/core/components/status/record_sync_pill.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_agent_banner.dart';
+import 'package:school_app_flutter/core/offline/record_sync_state.dart';
+import 'package:school_app_flutter/core/components/status/sync_status_cubit.dart';
+import 'package:school_app_flutter/core/components/status/sync_indicator.dart';
+import 'package:school_app_flutter/features/hr_personnel/presentation/widgets/file/hr_file_sync_pill.dart';
+import 'package:school_app_flutter/features/staff/presentation/bloc/staff_dossier_cubit.dart';
+import 'package:school_app_flutter/features/staff/presentation/helpers/staff_agent_sync.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
-import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
-import 'package:school_app_flutter/core/widgets/kuba_pattern_layer.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_agent_cubit.dart';
 import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_agent_avatar.dart';
 import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_agent_meta.dart';
-import 'package:school_app_flutter/features/staff/presentation/widgets/documents/staff_document_row.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Le bandeau sombre de la page agent : retour, avatar cerclé de la couleur de
@@ -39,98 +41,76 @@ class StaffAgentHeader extends StatelessWidget {
     final compact =
         MediaQuery.sizeOf(context).width <
         MediaQuery.textScalerOf(context).scale(AppBreakpoints.pageHeroRowMin);
-    final trailing = _trailing(AppLocalizations.of(context)!);
+    final sync = context.select<StaffDossierCubit, RecordSyncState>(
+      (cubit) => staffAgentSync(state, cubit.state),
+    );
+    final sending =
+        context.watch<SyncStatusCubit?>()?.state.status == SyncStatus.syncing;
+    final trailing = _trailing(
+      AppLocalizations.of(context)!,
+      sync,
+      sending: sending,
+    );
     final meta = state.member == null
         ? null
         : Semantics(
             container: true,
             child: StaffAgentMeta(state: state, today: today),
           );
-    return DecoratedBox(
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            AppColors.kubaBannerStart,
-            AppColors.kubaBannerMid,
-            AppColors.kubaBannerEnd,
-          ],
-        ),
-      ),
-      child: Stack(
-        children: [
-          const KubaPatternLayer(),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              SafeArea(
-                bottom: false,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.md,
-                    AppSpacing.md,
-                    AppSpacing.lg,
-                    AppSpacing.md,
-                  ),
-                  child: compact
-                      ? Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Row(
-                              children: [
-                                ..._leading(context, compact: true),
-                                Expanded(child: _name(context)),
-                              ],
-                            ),
-                            if (meta != null) ...[
-                              const SizedBox(height: AppSpacing.sm),
-                              meta,
-                            ],
-                            if (trailing.isNotEmpty) ...[
-                              const SizedBox(height: AppSpacing.sm),
-                              Wrap(
-                                alignment: WrapAlignment.spaceBetween,
-                                crossAxisAlignment: WrapCrossAlignment.center,
-                                runSpacing: AppSpacing.sm,
-                                children: trailing,
-                              ),
-                            ],
-                          ],
-                        )
-                      : Row(
-                          children: [
-                            ..._leading(context, compact: false),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  _name(context),
-                                  if (meta != null) ...[
-                                    const SizedBox(height: AppSpacing.xs),
-                                    meta,
-                                  ],
-                                ],
-                              ),
-                            ),
-                            for (final widget in trailing) ...[
-                              const SizedBox(width: AppSpacing.md),
-                              widget,
-                            ],
-                          ],
-                        ),
+    return StaffAgentBanner(
+      child: compact
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    ..._leading(sync, compact: true),
+                    Expanded(child: _name(context)),
+                  ],
                 ),
-              ),
-              const _Stripe(),
-            ],
-          ),
-        ],
-      ),
+                if (meta != null) ...[
+                  const SizedBox(height: AppSpacing.sm),
+                  meta,
+                ],
+                if (trailing.isNotEmpty) ...[
+                  const SizedBox(height: AppSpacing.sm),
+                  Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    runSpacing: AppSpacing.sm,
+                    children: trailing,
+                  ),
+                ],
+              ],
+            )
+          : Row(
+              children: [
+                ..._leading(sync, compact: false),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _name(context),
+                      if (meta != null) ...[
+                        const SizedBox(height: AppSpacing.xs),
+                        meta,
+                      ],
+                    ],
+                  ),
+                ),
+                for (final widget in trailing) ...[
+                  const SizedBox(width: AppSpacing.md),
+                  widget,
+                ],
+              ],
+            ),
     );
   }
 
-  List<Widget> _leading(BuildContext context, {required bool compact}) => [
-    _BackTile(onBack: onBack),
+  List<Widget> _leading(RecordSyncState sync, {required bool compact}) => [
+    StaffBackTile(onBack: onBack),
     const SizedBox(width: AppSpacing.gridGap),
-    StaffAgentAvatar(state: state, today: today, compact: compact),
+    StaffAgentAvatar(state: state, today: today, compact: compact, sync: sync),
     const SizedBox(width: AppSpacing.gridGap),
   ];
 
@@ -160,27 +140,21 @@ class StaffAgentHeader extends StatelessWidget {
               eyebrow.toUpperCase(),
               style: AppTypography.eyebrow.copyWith(color: AppColors.orDoux),
             ),
-          Semantics(
-            header: true,
-            child: Text(
-              name.isEmpty ? l10n.staffAgentNew : name,
-              style: AppTypography.titleLarge.copyWith(
-                color: AppColors.kubaBannerOn,
-              ),
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
+          StaffBannerTitle(name.isEmpty ? l10n.staffAgentNew : name),
         ],
       ),
     );
   }
 
-  List<Widget> _trailing(AppLocalizations l10n) => [
-    if (state.member case final member?)
+  List<Widget> _trailing(
+    AppLocalizations l10n,
+    RecordSyncState sync, {
+    required bool sending,
+  }) => [
+    if (state.member != null)
       Semantics(
         container: true,
-        child: StaffPill(child: RecordSyncPill(state: member.syncState)),
+        child: HrFileSyncPill(state: sync, sending: sending),
       ),
     if (onEdit != null)
       EteeloButton.primary(
@@ -191,58 +165,4 @@ class StaffAgentHeader extends StatelessWidget {
         fullWidth: false,
       ),
   ];
-}
-
-class _BackTile extends StatelessWidget {
-  final VoidCallback onBack;
-
-  const _BackTile({required this.onBack});
-
-  @override
-  Widget build(BuildContext context) {
-    final label = AppLocalizations.of(context)!.staffActionBack;
-    return Tooltip(
-      message: label,
-      excludeFromSemantics: true,
-      child: EteeloActivatable(
-        semanticLabel: label,
-        onActivate: onBack,
-        builder: (context, highlight) => Container(
-          width: AppDimensions.minTouchTarget,
-          height: AppDimensions.minTouchTarget,
-          decoration: BoxDecoration(
-            color: highlight.hovered || highlight.focused
-                ? AppColors.kubaBannerTileHover
-                : AppColors.kubaBannerTile,
-            borderRadius: AppRadius.brMd,
-            border: highlight.focused
-                ? Border.all(color: AppColors.orDoux, width: 2)
-                : null,
-          ),
-          child: const Icon(Icons.arrow_back, color: AppColors.kubaBannerOn),
-        ),
-      ),
-    );
-  }
-}
-
-/// Le filet terre cuite → or → vert sous le bandeau.
-class _Stripe extends StatelessWidget {
-  const _Stripe();
-
-  @override
-  Widget build(BuildContext context) => const SizedBox(
-    height: 3,
-    child: DecoratedBox(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            AppColors.kubaBannerStripeStart,
-            AppColors.kubaBannerStripeMid,
-            AppColors.kubaBannerStripeEnd,
-          ],
-        ),
-      ),
-    ),
-  );
 }

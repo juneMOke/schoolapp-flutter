@@ -14,6 +14,7 @@ import 'package:school_app_flutter/features/staff/domain/entities/staff_member_d
 import 'package:school_app_flutter/features/staff/domain/services/staff_contract_change.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_contract_timeline.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_contract_validator.dart';
+import 'package:school_app_flutter/features/staff/domain/services/staff_draft_rebase.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_draft_validator.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_agent_ports.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_agent_rights.dart';
@@ -47,6 +48,11 @@ class StaffAgentCubit extends Cubit<StaffAgentState>
   @override
   final Future<void> Function(String staffMemberId)? _afterWrite;
 
+  /// La fiche en création fait place à une autre : ce qui l'accompagnait hors
+  /// de ce cubit (ses pièces photographiées) ne doit pas la suivre.
+  @override
+  final void Function()? _onSheetReplaced;
+
   void Function()? _unwatch;
 
   StaffAgentCubit({
@@ -57,11 +63,13 @@ class StaffAgentCubit extends Cubit<StaffAgentState>
     StaffAgentRights rights = StaffAgentRights.all,
     StaffMember? member,
     Future<void> Function(String staffMemberId)? afterWrite,
+    void Function()? onSheetReplaced,
   }) : _ports = ports,
        _others = others,
        _today = today,
        _openingDraft = draft,
        _afterWrite = afterWrite,
+       _onSheetReplaced = onSheetReplaced,
        super(
          StaffAgentState(
            mode: member == null ? StaffAgentMode.create : StaffAgentMode.view,
@@ -91,7 +99,7 @@ class StaffAgentCubit extends Cubit<StaffAgentState>
   }
 
   void updateDraft(StaffMemberDraft Function(StaffMemberDraft) change) {
-    if (!state.isProfileEditable) return;
+    if (!state.isProfileEditable || state.saving) return;
     var draft = change(state.draft);
     // Les matières n'appartiennent qu'à un enseignant : le quitter les efface,
     // sinon elles reviendraient sans avoir été revues.
@@ -116,7 +124,7 @@ class StaffAgentCubit extends Cubit<StaffAgentState>
 
   void updateContract(StaffContractDraft Function(StaffContractDraft) change) {
     final contract = state.contract;
-    if (contract == null) return;
+    if (contract == null || state.saving) return;
     final changed = change(contract);
     final followed = state.isCreating
         ? changed
@@ -192,7 +200,7 @@ class StaffAgentCubit extends Cubit<StaffAgentState>
   /// Abandonne les changements.
   void cancelEdit() {
     final member = state.member;
-    if (member == null) return;
+    if (member == null || state.saving) return;
     final draft = StaffMemberDraft.of(member);
     emit(
       state.copyWith(
@@ -201,8 +209,10 @@ class StaffAgentCubit extends Cubit<StaffAgentState>
         validation: _validate(draft),
         tried: const {},
         contract: () => null,
+        draftStatus: StaffDraftStatus.none,
       ),
     );
+    unawaited(forgetContractDraft());
     unawaited(refresh());
   }
 

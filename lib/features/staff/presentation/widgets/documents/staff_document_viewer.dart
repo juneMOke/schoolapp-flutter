@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/status/record_sync_pill.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/documents/staff_document_row.dart';
+import 'package:school_app_flutter/core/offline/record_sync_state.dart';
 import 'package:school_app_flutter/core/components/documents/eteelo_file_preview.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_document_content.dart';
 
@@ -14,10 +17,14 @@ import 'package:school_app_flutter/features/staff/domain/entities/staff_document
 Future<void> showStaffDocumentViewer(
   BuildContext context, {
   required String title,
+  required String eyebrow,
+  required RecordSyncState state,
   required StaffDocumentContent content,
 }) => showEteeloFilePreview(
   context,
   title: title,
+  eyebrow: eyebrow,
+  status: StaffPill(child: RecordSyncPill(state: state)),
   bytes: content.bytes,
   mimeType: content.mimeType,
   fileName: content.fileName,

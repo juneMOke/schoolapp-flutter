@@ -41,7 +41,7 @@ enum StaffFieldError {
   /// Dans le futur (le serveur refuse `BIRTH_DATE_IN_FUTURE`).
   dateInFuture,
 
-  /// Un diplôme a un niveau sans intitulé, ou l'inverse : le serveur le
+  /// Un diplôme entamé sans niveau ou sans intitulé : le serveur le
   /// refuserait, et l'écarter en silence perdrait la saisie.
   diplomaIncomplete,
 }
@@ -123,10 +123,7 @@ abstract final class StaffDraftValidator {
       errors[StaffField.entryDate] = StaffFieldError.required;
     }
 
-    final halfFilled = draft.diplomas.any(
-      (d) => d.level.trim().isEmpty != d.title.trim().isEmpty,
-    );
-    if (halfFilled) {
+    if (draft.diplomas.any((diploma) => diploma.isIncomplete)) {
       errors[StaffField.diplomas] = StaffFieldError.diplomaIncomplete;
     }
 

@@ -24,6 +24,9 @@ class StaffDocumentRow extends StatelessWidget {
 
   /// Prise pendant une création : elle attend la fiche en mémoire.
   final bool held;
+
+  /// Gardée ([held]), mais la fiche écrite n'a pas pu la recevoir.
+  final bool unfiled;
   final bool memberPending;
 
   /// `null` : le compte n'y a pas droit, ou un geste est en cours.
@@ -38,6 +41,7 @@ class StaffDocumentRow extends StatelessWidget {
     required this.document,
     required this.memberPending,
     this.held = false,
+    this.unfiled = false,
     this.onView,
     this.onImport,
     this.onScan,
@@ -46,16 +50,28 @@ class StaffDocumentRow extends StatelessWidget {
 
   bool get _missing => document == null && !held;
 
+  /// Refusée par le serveur, ou pas même enregistrée : la ligne est rouge.
+  bool get _failed =>
+      unfiled || (!held && document?.syncState == RecordSyncState.failed);
+
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(top: AppSpacing.gridGap),
     child: Container(
       padding: const EdgeInsets.all(AppSpacing.gridGap),
       decoration: BoxDecoration(
-        color: _missing ? AppColors.staffMissingRow : AppColors.surface,
+        color: _failed
+            ? AppColors.feeStatusDueSoft
+            : _missing
+            ? AppColors.staffMissingRow
+            : AppColors.surface,
         borderRadius: AppRadius.brLg,
         border: Border.all(
-          color: _missing ? AppColors.staffMissingBorder : AppColors.border,
+          color: _failed
+              ? AppColors.error
+              : _missing
+              ? AppColors.staffMissingBorder
+              : AppColors.border,
         ),
       ),
       child: LayoutBuilder(
@@ -105,7 +121,11 @@ class StaffDocumentRow extends StatelessWidget {
     final icon = Icon(
       StaffDocumentTexts.icon(type.code),
       size: 22,
-      color: _missing ? AppColors.staffPartialInk : AppColors.bleuArdoise,
+      color: _failed
+          ? AppColors.error
+          : _missing
+          ? AppColors.staffPartialInk
+          : AppColors.bleuArdoise,
     );
     const size = AppDimensions.staffRowIcon;
     return _missing
@@ -141,8 +161,12 @@ class StaffDocumentRow extends StatelessWidget {
           children: [
             Text(type.label, style: AppTypography.titleSmall),
             if (held)
-              const StaffPill(
-                child: RecordSyncPill(state: RecordSyncState.pending),
+              StaffPill(
+                child: RecordSyncPill(
+                  state: unfiled
+                      ? RecordSyncState.failed
+                      : RecordSyncState.pending,
+                ),
               )
             else if (document != null)
               StaffPill(child: RecordSyncPill(state: document.syncState))
@@ -161,7 +185,9 @@ class StaffDocumentRow extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.xs / 2),
         Text(
-          held
+          unfiled
+              ? l10n.hrAgentDocumentUnfiled
+              : held
               ? l10n.hrAgentDocumentHeld
               : document == null
               ? StaffDocumentTexts.help(l10n, type.code)
@@ -170,7 +196,9 @@ class StaffDocumentRow extends StatelessWidget {
                   document,
                   memberPending: memberPending,
                 ),
-          style: AppTypography.bodySmall.copyWith(color: AppColors.textMutedAa),
+          style: AppTypography.bodySmall.copyWith(
+            color: _failed ? AppColors.error : AppColors.textMutedAa,
+          ),
         ),
       ],
     );

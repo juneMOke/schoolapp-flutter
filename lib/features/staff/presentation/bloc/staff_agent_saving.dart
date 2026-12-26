@@ -18,13 +18,15 @@ mixin _StaffAgentSaving on Cubit<StaffAgentState>, _StaffAgentDraftSteps {
     final change = state.contractChange;
     final writesProfile = state.writesProfile;
     if (!writesProfile && change is NoStaffContractChange) {
+      await forgetContractDraft();
       return _finish(state.member!.id, StaffAgentNotice.unchanged);
     }
     final creating = state.isCreating;
     emit(state.copyWith(saving: true));
+    if (creating) await _secureDraft();
     var memberId = state.draft.id;
     if (writesProfile) {
-      final written = await _ports.saveMember(state.draft);
+      final written = await _ports.saveMember(await _draftToWrite());
       if (isClosed) return false;
       final failure = written.fold((f) => f, (_) => null);
       if (failure != null) {
@@ -41,9 +43,10 @@ mixin _StaffAgentSaving on Cubit<StaffAgentState>, _StaffAgentDraftSteps {
     }
     if (creating) {
       _draftClosed = true;
-      await _ports.drafts.clear();
+      _holdsContract = _offered == null;
     }
     final contractFailure = await _writeContract(memberId, change);
+    if (contractFailure == null) await forgetContractDraft();
     if (creating) await _afterWrite?.call(memberId);
     if (isClosed) return contractFailure == null;
     if (contractFailure != null) {
@@ -52,6 +55,31 @@ mixin _StaffAgentSaving on Cubit<StaffAgentState>, _StaffAgentDraftSteps {
     return _finish(
       memberId,
       creating ? StaffAgentNotice.created : StaffAgentNotice.updated,
+    );
+  }
+
+  /// Ce qui est à l'écran est aussi dans le brouillon avant d'écrire : si
+  /// l'application s'arrête entre la fiche et le contrat, il le porte seul.
+  Future<void> _secureDraft() async {
+    if (_offered != null) return;
+    _ports.drafts.schedule(_currentDraft);
+    await _ports.drafts.flush();
+  }
+
+  /// La fiche à écrire : relue, avec ce qui a été changé ici — un autre poste
+  /// l'a peut-être corrigée depuis.
+  Future<StaffMemberDraft> _draftToWrite() async {
+    final opened = state.member;
+    final mine = state.draft;
+    if (opened == null) return mine;
+    final loaded = await _ports.loadMember(opened.id);
+    return loaded.fold(
+      (_) => mine,
+      (fresh) => StaffDraftRebase.onto(
+        StaffMemberDraft.of(fresh),
+        opening: StaffMemberDraft.of(opened),
+        mine: mine,
+      ),
     );
   }
 

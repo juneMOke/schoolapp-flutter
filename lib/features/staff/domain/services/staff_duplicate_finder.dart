@@ -3,6 +3,7 @@ import 'package:school_app_flutter/core/helpers/phone_number_format.dart';
 import 'package:school_app_flutter/core/helpers/search_normalization_helper.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_member.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_member_draft.dart';
+import 'package:school_app_flutter/features/staff/domain/services/staff_search_text.dart';
 
 /// Ce qui fait penser à un doublon.
 enum StaffDuplicateReason { name, phone }
@@ -49,11 +50,13 @@ abstract final class StaffDuplicateFinder {
 
   static String _nameKey(String last, String? middle, String first) =>
       SearchNormalizationHelper.normalize(
-        [
-          last,
-          middle ?? '',
-          first,
-        ].map((part) => part.trim().replaceAll(_spaces, ' ')).join('|'),
+        StaffSearchText.fold(
+          [
+            last,
+            middle ?? '',
+            first,
+          ].map((part) => part.trim().replaceAll(_spaces, ' ')).join('|'),
+        ),
       );
 
   static final RegExp _spaces = RegExp(r'\s+');

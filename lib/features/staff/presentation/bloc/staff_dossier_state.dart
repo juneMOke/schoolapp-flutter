@@ -29,6 +29,10 @@ class StaffDossierState extends Equatable {
   /// la fiche existe pour être versées.
   final Map<String, CapturedDocument> held;
 
+  /// Parmi [held], celles que la fiche écrite n'a pas pu recevoir : gardées,
+  /// à réessayer.
+  final Set<String> unfiled;
+
   const StaffDossierState({
     this.dossier = StaffDossierSnapshot.empty,
     this.loaded = false,
@@ -38,7 +42,18 @@ class StaffDossierState extends Equatable {
     this.outcomeCode,
     this.failure,
     this.held = const {},
+    this.unfiled = const {},
   });
+
+  /// Les pièces en attente qui suivront la fiche — pas celles qu'elle n'a
+  /// pas pu recevoir.
+  Set<String> get countedHeld => held.keys.toSet().difference(unfiled);
+
+  /// Les noms des pièces de [unfiled], pour les dire.
+  List<String> get unfiledLabels => [
+    for (final type in dossier.types)
+      if (unfiled.contains(type.rawCode)) type.label,
+  ];
 
   StaffDossierState copyWith({
     StaffDossierSnapshot? dossier,
@@ -48,6 +63,7 @@ class StaffDossierState extends Equatable {
     String? outcomeCode,
     Failure? failure,
     Map<String, CapturedDocument>? held,
+    Set<String>? unfiled,
   }) => StaffDossierState(
     dossier: dossier ?? this.dossier,
     loaded: loaded ?? this.loaded,
@@ -57,6 +73,7 @@ class StaffDossierState extends Equatable {
     outcomeCode: outcome == null ? this.outcomeCode : outcomeCode,
     failure: outcome == null ? this.failure : failure,
     held: held ?? this.held,
+    unfiled: unfiled ?? this.unfiled,
   );
 
   @override
@@ -69,5 +86,6 @@ class StaffDossierState extends Equatable {
     outcomeCode,
     failure,
     held,
+    unfiled,
   ];
 }

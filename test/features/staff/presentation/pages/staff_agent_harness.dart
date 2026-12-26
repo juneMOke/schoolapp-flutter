@@ -8,6 +8,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/core/components/status/sync_status_state.dart';
+import 'package:school_app_flutter/core/components/status/sync_indicator.dart';
+import 'package:school_app_flutter/core/components/status/sync_status_cubit.dart';
 import 'package:school_app_flutter/core/offline/id_generator.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_event.dart';
@@ -64,6 +67,9 @@ class MockAgentSource extends Mock implements StaffSnapshotSource {}
 
 class _MockAuthBloc extends MockBloc<AuthEvent, AuthState>
     implements AuthBloc {}
+
+class _MockSyncStatusCubit extends MockCubit<SyncStatusState>
+    implements SyncStatusCubit {}
 
 /// La page agent montée sur des cas d'usage simulés, partagée par les tests
 /// de la page : un seul endroit qui sait ce que la page tire de `GetIt`.
@@ -190,6 +196,7 @@ class StaffAgentHarness {
           add: addDocument,
           open: openDocument,
           retry: retryDocument,
+          source: source,
         ),
       )
       ..registerFactory<StaffAgentPorts>(ports);
@@ -205,6 +212,7 @@ class StaffAgentHarness {
     double textScale = 1,
     bool reduceMotion = false,
     List<String>? permissions,
+    SyncStatus? network,
     Size size = const Size(1280, 900),
   }) async {
     tester.view
@@ -226,6 +234,17 @@ class StaffAgentHarness {
       when(() => auth.state).thenReturn(state);
       whenListen(auth, const Stream<AuthState>.empty(), initialState: state);
       page = BlocProvider<AuthBloc>.value(value: auth, child: page);
+    }
+    if (network != null) {
+      final cubit = _MockSyncStatusCubit();
+      final state = SyncStatusState(status: network);
+      when(() => cubit.state).thenReturn(state);
+      whenListen(
+        cubit,
+        const Stream<SyncStatusState>.empty(),
+        initialState: state,
+      );
+      page = BlocProvider<SyncStatusCubit>.value(value: cubit, child: page);
     }
     await tester.pumpWidget(
       MaterialApp(

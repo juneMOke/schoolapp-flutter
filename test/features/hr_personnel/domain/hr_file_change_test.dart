@@ -1,7 +1,9 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_file_change.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/helpers/hr_file_notice.dart';
+import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/l10n/app_localizations_fr.dart';
 
 import '../hr_personnel_builders.dart';
@@ -65,7 +67,44 @@ void main() {
     );
     expect(
       said(HrFileChange.between(before, after, agentId: 'a')),
-      'Diplôme ajoutée au dossier\nStockée sur la tablette',
+      'Pièce ajoutée au dossier : Diplôme\nStockée sur la tablette',
     );
+  });
+
+  testWidgets('le retour se tait quand la fiche l a déjà dit, une fois', (
+    tester,
+  ) async {
+    late BuildContext context;
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('fr'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: Builder(
+            builder: (c) {
+              context = c;
+              return const SizedBox();
+            },
+          ),
+        ),
+      ),
+    );
+    Future<void> back() async {
+      HrFileNotice.show(context, HrFileUpdated(agent('a')), online: true);
+      await tester.pump();
+    }
+
+    HrFileNotice.opening();
+    HrFileNotice.said('a');
+    await back();
+    expect(find.byType(SnackBar), findsNothing);
+
+    // Rouverte, la fiche n'a rien dit : le retour l'annonce.
+    HrFileNotice.said('a');
+    HrFileNotice.opening();
+    await back();
+    expect(find.text('Fiche mise à jour'), findsOneWidget);
+    await tester.pumpAndSettle(const Duration(seconds: 5));
   });
 }

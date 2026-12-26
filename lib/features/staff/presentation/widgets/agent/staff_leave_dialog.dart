@@ -11,13 +11,18 @@ enum StaffLeaveChoice { keep, discard }
 /// « Quitter la création ? » : garder le brouillon, abandonner, ou rester
 /// (`null`, comme la croix et Échap).
 class StaffLeaveDialog extends StatelessWidget {
-  const StaffLeaveDialog({super.key});
+  /// Garder cette saisie écraserait un autre brouillon, encore proposé.
+  final bool replacesDraft;
 
-  static Future<StaffLeaveChoice?> show(BuildContext context) =>
-      EteeloCardDialog.show<StaffLeaveChoice>(
-        context,
-        const StaffLeaveDialog(),
-      );
+  const StaffLeaveDialog({super.key, this.replacesDraft = false});
+
+  static Future<StaffLeaveChoice?> show(
+    BuildContext context, {
+    bool replacesDraft = false,
+  }) => EteeloCardDialog.show<StaffLeaveChoice>(
+    context,
+    StaffLeaveDialog(replacesDraft: replacesDraft),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +35,10 @@ class StaffLeaveDialog extends StatelessWidget {
       spreadActions: true,
       onSubmit: () => close(StaffLeaveChoice.keep),
       body: Text(
-        l10n.hrAgentLeaveMessage,
+        [
+          l10n.hrAgentLeaveMessage,
+          if (replacesDraft) l10n.hrAgentLeaveReplaces,
+        ].join('\n\n'),
         style: AppTypography.bodyMedium.copyWith(color: AppColors.textPrimary),
       ),
       actions: [

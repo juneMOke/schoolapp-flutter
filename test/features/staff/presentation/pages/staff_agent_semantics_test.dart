@@ -54,13 +54,14 @@ void main() {
       ].where((t) => t.isNotEmpty).join(' | ').replaceAll('\n', ' '),
   ];
 
-  /// Les textes [wanted] se lisent tous, dans cet ordre.
+  /// Les textes [wanted] se lisent tous, dans cet ordre, chacun dans son
+  /// propre nœud.
   void expectOrder(List<String> said, List<String> wanted) {
     var from = 0;
     for (final text in wanted) {
       final at = said.indexWhere((s) => s.contains(text), from);
       expect(at, isNot(-1), reason: '« $text » attendu dans $said');
-      from = at;
+      from = at + 1;
     }
   }
 
@@ -121,6 +122,8 @@ void main() {
     await tester.enterText(find.byType(EditableText).first, 'Av. de la Paix');
     await tester.tap(find.text('Enregistrer'));
     await StaffAgentHarness.settle(tester);
+    // Le premier refus est venu à l'œil : les onglets sont plus haut.
+    await tester.ensureVisible(find.text('Adresse').first);
     await StaffAgentHarness.openStep(tester, 'Adresse');
 
     final said = spoken(tester);

@@ -168,4 +168,41 @@ void main() {
     expect(StaffSeniority.yearsAt('2027-01-01', '2026-09-02'), isNull);
     expect(StaffSeniority.yearsAt(null, '2026-09-02'), isNull);
   });
+
+  test(
+    'un diplôme entamé par son établissement ou son année est incomplet',
+    () {
+      for (final diploma in const [
+        StaffDiploma(level: '', title: '', institution: 'ISP Gombe'),
+        StaffDiploma(level: '', title: '', graduationYear: 2018),
+      ]) {
+        expect(
+          check(
+            completeDraft().copyWith(diplomas: [diploma]),
+          ).errors[StaffField.diplomas],
+          StaffFieldError.diplomaIncomplete,
+        );
+      }
+    },
+  );
+
+  test('un doublon se voit comme la recherche le verrait', () {
+    // « N’Sélé » : apostrophe courbe, et l'accent en caractère séparé.
+    final other = member(
+      'm-9',
+      lastName: 'N\u2019Se\u0301le\u0301',
+      middleName: 'Mutombo',
+      firstName: 'Jean',
+    );
+    final found = StaffDuplicateFinder.find(
+      const StaffMemberDraft(
+        id: 'new',
+        lastName: "N'SÉLÉ",
+        middleName: 'MUTOMBO',
+        firstName: 'JEAN',
+      ),
+      [other],
+    );
+    expect(found?.member.id, 'm-9');
+  });
 }
