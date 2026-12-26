@@ -36221,6 +36221,40 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String rdCloseNowExcept(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Vous pouvez clôturer maintenant, sauf les $count classes ci-dessus.',
+      one: 'Vous pouvez clôturer maintenant, sauf la classe ci-dessus.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rdCloseNowBlocked(String code) {
+    return 'Aucune classe ne peut être clôturée pour $code : saisissez les examens, ou déclarez ces cours sans examen.';
+  }
+
+  @override
+  String rdOthersZero(String code) {
+    return 'Ailleurs, les notes manquantes compteront 0 pour $code.';
+  }
+
+  @override
+  String rdOthersUnranked(int count, String code) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Ailleurs, $count élèves sans aucune note seront non classés pour $code.',
+      one: 'Ailleurs, 1 élève sans aucune note sera non classé pour $code.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get rdClosing => 'Clôture…';
 
   @override

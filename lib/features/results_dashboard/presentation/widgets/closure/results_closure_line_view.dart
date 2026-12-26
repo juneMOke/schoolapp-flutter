@@ -55,12 +55,30 @@ class ResultsClosureLineView extends StatelessWidget {
     final refusal = line.refusCloture;
     if (refusal != null) return refusal.message ?? l10n.rtbClosureRefused;
     final code = line.code ?? '';
+    if (line.examensManquants.isNotEmpty) return _exceptRefused(l10n, code);
     if (line.elevesSansNote > 0) {
       return l10n.rdCloseNowUnranked(line.elevesSansNote, code);
     }
     return line.lateClasses.isEmpty
         ? l10n.rtbClosureAllReady
         : l10n.rdCloseNowZero(code);
+  }
+
+  /// Des classes seraient refusées faute d'examen : la clôture ne prend que
+  /// les autres, et la conséquence annoncée ne parle que d'elles.
+  String _exceptRefused(AppLocalizations l10n, String code) {
+    final others = line.closableClasses;
+    if (others.isEmpty && line.classesDetail.isNotEmpty) {
+      return l10n.rdCloseNowBlocked(code);
+    }
+    final unranked = others.fold(0, (n, c) => n + c.elevesSansNote);
+    return [
+      l10n.rdCloseNowExcept(line.examensManquants.length),
+      if (unranked > 0)
+        l10n.rdOthersUnranked(unranked, code)
+      else if (others.any((c) => !c.prete))
+        l10n.rdOthersZero(code),
+    ].join(' ');
   }
 
   @override

@@ -184,6 +184,16 @@ class ResultsClosureLine extends Equatable {
       if (!c.prete && !c.scellee) c,
   ];
 
+  /// Les classes que la clôture prendrait : ni scellées, ni refusées faute
+  /// d'examen.
+  List<ResultsClassReadiness> get closableClasses {
+    final refused = {for (final c in examensManquants) c.classroomId};
+    return [
+      for (final c in classesDetail)
+        if (!c.scellee && !refused.contains(c.classroomId)) c,
+    ];
+  }
+
   /// Les mêmes nombres que le Remplissage (A3).
   int get coursesToComplete =>
       classesDetail.fold(0, (n, c) => n + c.coursVides + c.coursIncomplets);
