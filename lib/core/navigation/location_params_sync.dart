@@ -105,9 +105,20 @@ class _LocationParamsSyncState extends State<LocationParamsSync> {
 
   /// [bareMeansDefault] : revenu à l'adresse nue (Précédent), l'écran revient
   /// à ses valeurs par défaut.
-  void _followLocation({bool bareMeansDefault = true}) {
+  void _followLocation({bool bareMeansDefault = true, bool retry = true}) {
     final router = _router;
     if (!mounted || router == null || _writePending) return;
+    if (!LocationQuery.owns(context)) {
+      // L'adresse a changé de page. Quittée, celle-ci se tait ; gardée d'une
+      // adresse à l'autre, elle suit la nouvelle au prochain rendu.
+      if (retry) {
+        WidgetsBinding.instance.addPostFrameCallback(
+          (_) =>
+              _followLocation(bareMeansDefault: bareMeansDefault, retry: false),
+        );
+      }
+      return;
+    }
     final read = _read(router);
     if (!bareMeansDefault && read.values.every((value) => value == null)) {
       return;
@@ -121,7 +132,7 @@ class _LocationParamsSyncState extends State<LocationParamsSync> {
     _writePending = false;
     _quiet = false;
     final router = _router;
-    if (!mounted || router == null) return;
+    if (!mounted || router == null || !LocationQuery.owns(context)) return;
     if (mapEquals(_read(router), widget.current)) return;
     if (quiet) {
       Router.neglect(
