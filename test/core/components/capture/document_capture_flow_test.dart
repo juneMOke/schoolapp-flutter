@@ -105,7 +105,7 @@ void main() {
 
     expect(captured, isNull);
     expect(
-      find.text('Ce fichier dépasse 5 Mo. Choisissez-en un plus léger.'),
+      find.text('Ce fichier dépasse 10 Mo. Choisissez-en un plus léger.'),
       findsOneWidget,
     );
   });
