@@ -187,7 +187,7 @@ class HrPersonnelFileScreen extends StatelessWidget {
         ),
       ];
     }
-    final rows = state.query.apply(view.all);
+    final rows = state.query.apply(view.all, today: state.today);
     final total = view.all.length;
     return [
       if (rows.isEmpty)

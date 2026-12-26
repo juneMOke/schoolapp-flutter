@@ -58818,6 +58818,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n}%'**
   String shopDashShare(int n);
+
+  /// No description provided for @hrDashTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who works at the school?'**
+  String get hrDashTitle;
+
+  /// No description provided for @hrDashYear.
+  ///
+  /// In en, this message translates to:
+  /// **'year {year}'**
+  String hrDashYear(String year);
+
+  /// No description provided for @hrDashAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'average seniority {value} years'**
+  String hrDashAverage(String value);
+
+  /// No description provided for @hrDashTileFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Files to complete'**
+  String get hrDashTileFiles;
+
+  /// No description provided for @hrDashTileFilesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Files'**
+  String get hrDashTileFilesShort;
+
+  /// No description provided for @hrDashTileFilesSome.
+  ///
+  /// In en, this message translates to:
+  /// **'documents missing from the file'**
+  String get hrDashTileFilesSome;
+
+  /// No description provided for @hrDashTileFilesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'every file is complete'**
+  String get hrDashTileFilesNone;
+
+  /// No description provided for @hrDashTileSeniorityShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Seniority'**
+  String get hrDashTileSeniorityShort;
+
+  /// No description provided for @hrDashNew.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{count} new this year}}'**
+  String hrDashNew(int count);
+
+  /// No description provided for @hrDashViewOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get hrDashViewOverview;
+
+  /// No description provided for @hrDashViewOverviewShort.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get hrDashViewOverviewShort;
+
+  /// No description provided for @hrDashViewListShort.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get hrDashViewListShort;
+
+  /// No description provided for @hrDashViewsA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff dashboard views'**
+  String get hrDashViewsA11y;
+
+  /// No description provided for @hrDashCategoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'By category'**
+  String get hrDashCategoryTitle;
+
+  /// No description provided for @hrDashCategoryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a row to see these staff members'**
+  String get hrDashCategoryHint;
+
+  /// No description provided for @hrDashShare.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of total'**
+  String hrDashShare(int percent);
+
+  /// No description provided for @hrDashSeniorityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Seniority'**
+  String get hrDashSeniorityTitle;
+
+  /// No description provided for @hrDashSeniorityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Since joining the school · tap a band to see these staff members'**
+  String get hrDashSeniorityHint;
+
+  /// No description provided for @hrDashSeniorityUndated.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 staff member without a start date is in no band} other{{count} staff members without a start date are in no band}}'**
+  String hrDashSeniorityUndated(int count);
+
+  /// No description provided for @hrBandUnderTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Under 2 years'**
+  String get hrBandUnderTwo;
+
+  /// No description provided for @hrBandTwoToFive.
+  ///
+  /// In en, this message translates to:
+  /// **'2 to 5 years'**
+  String get hrBandTwoToFive;
+
+  /// No description provided for @hrBandSixToTen.
+  ///
+  /// In en, this message translates to:
+  /// **'6 to 10 years'**
+  String get hrBandSixToTen;
+
+  /// No description provided for @hrBandOverTen.
+  ///
+  /// In en, this message translates to:
+  /// **'Over 10 years'**
+  String get hrBandOverTen;
+
+  /// No description provided for @hrDashFilesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Administrative files'**
+  String get hrDashFilesTitle;
+
+  /// No description provided for @hrDashFilesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents received per staff member'**
+  String get hrDashFilesHint;
+
+  /// No description provided for @hrDashFilesPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String hrDashFilesPercent(int percent);
+
+  /// No description provided for @hrDashFilesDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'of files are complete · {complete} of {total}'**
+  String hrDashFilesDetail(int complete, int total);
+
+  /// No description provided for @hrDashFilesSee.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{See the file to complete} other{See the {count} files to complete}}'**
+  String hrDashFilesSee(int count);
+
+  /// No description provided for @hrDashNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance and payroll have their own modules: *HR · Attendance* for clocking and punctuality, *HR · Payroll* for salaries, advances and loans.'**
+  String get hrDashNote;
+
+  /// No description provided for @hrDashTablet.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline · figures computed on this tablet, pending entries included'**
+  String get hrDashTablet;
+
+  /// No description provided for @hrDashAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get hrDashAll;
+
+  /// No description provided for @hrDashSortA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get hrDashSortA11y;
+
+  /// No description provided for @hrDashSortName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get hrDashSortName;
+
+  /// No description provided for @hrDashSortOldest.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest serving'**
+  String get hrDashSortOldest;
+
+  /// No description provided for @hrDashSortNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Most recent'**
+  String get hrDashSortNewest;
+
+  /// No description provided for @hrDashIncompleteChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Incomplete file'**
+  String get hrDashIncompleteChip;
+
+  /// No description provided for @hrDashClearChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this filter'**
+  String get hrDashClearChip;
+
+  /// No description provided for @hrDashClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get hrDashClearFilters;
+
+  /// No description provided for @hrDashRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from}–{to} of {total} staff'**
+  String hrDashRange(int from, int to, int total);
+
+  /// No description provided for @hrDashPdfReady.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF ready'**
+  String get hrDashPdfReady;
+
+  /// No description provided for @hrLegendSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'synced'**
+  String get hrLegendSynced;
+
+  /// No description provided for @hrLegendPending.
+  ///
+  /// In en, this message translates to:
+  /// **'on the tablet'**
+  String get hrLegendPending;
+
+  /// No description provided for @hrLegendFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'sending failed'**
+  String get hrLegendFailed;
 }
 
 class _AppLocalizationsDelegate

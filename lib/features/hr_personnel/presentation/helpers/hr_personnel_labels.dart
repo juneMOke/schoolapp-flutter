@@ -3,6 +3,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_category_key.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_roster_query.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_seniority.dart';
+import 'package:school_app_flutter/features/hr_personnel/domain/hr_seniority_band.dart';
 import 'package:school_app_flutter/features/staff/presentation/helpers/staff_labels.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -31,6 +32,18 @@ abstract final class HrPersonnelLabels {
     HrCategoryKey.support => AppColors.hrCategorySupportInk,
     HrCategoryKey.unknown => AppColors.hrCategoryUnknownInk,
   };
+
+  static String band(AppLocalizations l10n, HrSeniorityBand band) =>
+      switch (band) {
+        HrSeniorityBand.underTwo => l10n.hrBandUnderTwo,
+        HrSeniorityBand.twoToFive => l10n.hrBandTwoToFive,
+        HrSeniorityBand.sixToTen => l10n.hrBandSixToTen,
+        HrSeniorityBand.overTen => l10n.hrBandOverTen,
+      };
+
+  /// La part de [count] dans [total], en pour cent entier ; 0 sans total.
+  static int percent(int count, int total) =>
+      total == 0 ? 0 : (count * 100 / total).round();
 
   /// « 3 ans », « moins d'1 an », ou « entrée non renseignée ».
   static String seniority(
@@ -77,13 +90,11 @@ abstract final class HrPersonnelLabels {
     final category = query.category;
     final parts = [
       if (category != null) HrPersonnelLabels.category(l10n, category),
+      if (query.seniority case final value?) band(l10n, value),
+      if (query.incompleteOnly) l10n.hrDashIncompleteChip,
       if (query.hasText) l10n.hrRosterScopeSearch,
     ];
-    return switch (parts) {
-      [] => l10n.hrRosterScopeAll,
-      [final only] => only,
-      [final first, final second, ...] => l10n.hrJoin(first, second),
-    };
+    return parts.isEmpty ? l10n.hrRosterScopeAll : parts.join(' · ');
   }
 
   static String sort(AppLocalizations l10n, HrRosterSort sort) =>

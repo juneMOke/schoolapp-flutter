@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 
@@ -7,7 +8,14 @@ class HrBarSegment {
   final int count;
   final Color color;
 
-  const HrBarSegment({required this.count, required this.color});
+  /// Hachuré : ce qui reste à faire, plutôt qu'un acquis.
+  final bool hatched;
+
+  const HrBarSegment({
+    required this.count,
+    required this.color,
+    this.hatched = false,
+  });
 }
 
 /// Une barre arrondie sur sa piste : un segment (« Par catégorie ») ou
@@ -54,7 +62,9 @@ class HrBar extends StatelessWidget {
                   if (segment.count > 0)
                     Expanded(
                       flex: segment.count,
-                      child: ColoredBox(color: segment.color),
+                      child: segment.hatched
+                          ? CustomPaint(painter: _Hatch(segment.color))
+                          : ColoredBox(color: segment.color),
                     ),
                 if (rest > 0) Spacer(flex: rest),
               ],
@@ -64,4 +74,36 @@ class HrBar extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Des traits à 45° de la couleur du segment, sur son voile.
+class _Hatch extends CustomPainter {
+  final Color color;
+
+  const _Hatch(this.color);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas
+      ..save()
+      ..clipRect(Offset.zero & size)
+      ..drawRect(
+        Offset.zero & size,
+        Paint()..color = color.withValues(alpha: AppDimensions.hrHatchVeil),
+      );
+    final stroke = Paint()
+      ..color = color
+      ..strokeWidth = AppDimensions.hrHatchStroke;
+    for (var x = -size.height; x < size.width; x += AppDimensions.hrHatchStep) {
+      canvas.drawLine(
+        Offset(x, size.height),
+        Offset(x + size.height, 0),
+        stroke,
+      );
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_Hatch old) => old.color != color;
 }

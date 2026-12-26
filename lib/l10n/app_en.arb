@@ -18043,5 +18043,120 @@
         "type": "int"
       }
     }
-  }
+  },
+  "hrDashTitle": "Who works at the school?",
+  "hrDashYear": "year {year}",
+  "@hrDashYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "hrDashAverage": "average seniority {value} years",
+  "@hrDashAverage": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "hrDashTileFiles": "Files to complete",
+  "hrDashTileFilesShort": "Files",
+  "hrDashTileFilesSome": "documents missing from the file",
+  "hrDashTileFilesNone": "every file is complete",
+  "hrDashTileSeniorityShort": "Seniority",
+  "hrDashNew": "{count, plural, other{{count} new this year}}",
+  "@hrDashNew": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hrDashViewOverview": "Overview",
+  "hrDashViewOverviewShort": "View",
+  "hrDashViewListShort": "List",
+  "hrDashViewsA11y": "Staff dashboard views",
+  "hrDashCategoryTitle": "By category",
+  "hrDashCategoryHint": "Tap a row to see these staff members",
+  "hrDashShare": "{percent}% of total",
+  "@hrDashShare": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "hrDashSeniorityTitle": "Seniority",
+  "hrDashSeniorityHint": "Since joining the school · tap a band to see these staff members",
+  "hrDashSeniorityUndated": "{count, plural, =1{1 staff member without a start date is in no band} other{{count} staff members without a start date are in no band}}",
+  "@hrDashSeniorityUndated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hrBandUnderTwo": "Under 2 years",
+  "hrBandTwoToFive": "2 to 5 years",
+  "hrBandSixToTen": "6 to 10 years",
+  "hrBandOverTen": "Over 10 years",
+  "hrDashFilesTitle": "Administrative files",
+  "hrDashFilesHint": "Documents received per staff member",
+  "hrDashFilesPercent": "{percent}%",
+  "@hrDashFilesPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "hrDashFilesDetail": "of files are complete · {complete} of {total}",
+  "@hrDashFilesDetail": {
+    "placeholders": {
+      "complete": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "hrDashFilesSee": "{count, plural, =1{See the file to complete} other{See the {count} files to complete}}",
+  "@hrDashFilesSee": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hrDashNote": "Attendance and payroll have their own modules: *HR · Attendance* for clocking and punctuality, *HR · Payroll* for salaries, advances and loans.",
+  "hrDashTablet": "Offline · figures computed on this tablet, pending entries included",
+  "hrDashAll": "All",
+  "hrDashSortA11y": "Sort",
+  "hrDashSortName": "Name",
+  "hrDashSortOldest": "Longest serving",
+  "hrDashSortNewest": "Most recent",
+  "hrDashIncompleteChip": "Incomplete file",
+  "hrDashClearChip": "Remove this filter",
+  "hrDashClearFilters": "Clear filters",
+  "hrDashRange": "{from}–{to} of {total} staff",
+  "@hrDashRange": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "hrDashPdfReady": "PDF ready",
+  "hrLegendSynced": "synced",
+  "hrLegendPending": "on the tablet",
+  "hrLegendFailed": "sending failed"
 }

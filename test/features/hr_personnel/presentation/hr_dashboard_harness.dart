@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_category_key.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_roster_query.dart';
+import 'package:school_app_flutter/features/hr_personnel/domain/hr_seniority_band.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_staff_list_report.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_staff_member_row.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_staff_stats.dart';
@@ -80,8 +81,25 @@ HrStaffStats statsOf(List<HrStaffMemberRow> rows) {
             split: split(rows.where((r) => r.category == key)),
           ),
     ],
+    seniorityBands: {
+      for (final band in HrSeniorityBand.values)
+        band: rows
+            .where((r) => HrSeniorityBand.of(r.seniorityYears) == band)
+            .length,
+    },
+    seniorityUnknown: rows.length - dated.length,
+    dossiers: HrDossierTotals(
+      complete: rows.where((r) => !_incomplete(r)).length,
+      incomplete: rows.where(_incomplete).length,
+    ),
+    newThisYear: rows
+        .where((r) => (r.entryDate ?? '').compareTo('2026-09-01') >= 0)
+        .length,
   );
 }
+
+bool _incomplete(HrStaffMemberRow row) =>
+    row.dossier != null && row.dossier!.provided < row.dossier!.required;
 
 /// Le serveur du tableau de bord, en mémoire : filtre (catégorie, mots du nom)
 /// et trie par nom, puis découpe par pages de [pageSize]. Retient chaque
@@ -103,7 +121,7 @@ class FakeHrStaffDashboard implements HrStaffDashboardRepository {
   final List<HrRosterQuery> printed = [];
   int statsCalls = 0;
 
-  FakeHrStaffDashboard(this.rows, {this.pageSize = 20});
+  FakeHrStaffDashboard(this.rows, {this.pageSize = 12});
 
   @override
   Future<Either<Failure, HrStaffStats>> stats() async {
@@ -128,6 +146,9 @@ class FakeHrStaffDashboard implements HrStaffDashboardRepository {
     final kept = [
       for (final row in rows)
         if ((query.category == null || row.category == query.category) &&
+            (query.seniority == null ||
+                HrSeniorityBand.of(row.seniorityYears) == query.seniority) &&
+            (!query.incompleteOnly || _incomplete(row)) &&
             words.every((w) => row.fullName.toLowerCase().contains(w)))
           row,
     ]..sort((a, b) => a.fullName.compareTo(b.fullName));

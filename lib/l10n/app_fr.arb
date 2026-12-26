@@ -18088,5 +18088,120 @@
         "type": "int"
       }
     }
-  }
+  },
+  "hrDashTitle": "Qui travaille à l'école ?",
+  "hrDashYear": "année {year}",
+  "@hrDashYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "hrDashAverage": "ancienneté moyenne {value} ans",
+  "@hrDashAverage": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "hrDashTileFiles": "Dossiers à compléter",
+  "hrDashTileFilesShort": "Dossiers",
+  "hrDashTileFilesSome": "pièces manquantes au dossier",
+  "hrDashTileFilesNone": "tous les dossiers sont complets",
+  "hrDashTileSeniorityShort": "Ancienneté",
+  "hrDashNew": "{count, plural, =1{1 nouveau cette année} other{{count} nouveaux cette année}}",
+  "@hrDashNew": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hrDashViewOverview": "Vue d'ensemble",
+  "hrDashViewOverviewShort": "Vue",
+  "hrDashViewListShort": "Liste",
+  "hrDashViewsA11y": "Vues du tableau de bord du personnel",
+  "hrDashCategoryTitle": "Par catégorie",
+  "hrDashCategoryHint": "Touchez une ligne pour voir ces agents",
+  "hrDashShare": "{percent} % du total",
+  "@hrDashShare": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "hrDashSeniorityTitle": "Ancienneté",
+  "hrDashSeniorityHint": "Depuis l'entrée à l'école · touchez une tranche pour voir ces agents",
+  "hrDashSeniorityUndated": "{count, plural, =1{1 agent sans date d'entrée n'est dans aucune tranche} other{{count} agents sans date d'entrée ne sont dans aucune tranche}}",
+  "@hrDashSeniorityUndated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hrBandUnderTwo": "Moins de 2 ans",
+  "hrBandTwoToFive": "2 à 5 ans",
+  "hrBandSixToTen": "6 à 10 ans",
+  "hrBandOverTen": "Plus de 10 ans",
+  "hrDashFilesTitle": "Dossiers administratifs",
+  "hrDashFilesHint": "Pièces reçues par agent",
+  "hrDashFilesPercent": "{percent} %",
+  "@hrDashFilesPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "hrDashFilesDetail": "des dossiers sont complets · {complete} sur {total}",
+  "@hrDashFilesDetail": {
+    "placeholders": {
+      "complete": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "hrDashFilesSee": "{count, plural, =1{Voir le dossier à compléter} other{Voir les {count} dossiers à compléter}}",
+  "@hrDashFilesSee": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hrDashNote": "La présence et la paie ont leurs propres modules : *RH · Présences* pour le pointage et l'assiduité, *RH · Paie* pour les salaires, avances et prêts.",
+  "hrDashTablet": "Sans réseau · chiffres calculés sur cette tablette, saisies en attente comprises",
+  "hrDashAll": "Tous",
+  "hrDashSortA11y": "Trier",
+  "hrDashSortName": "Nom",
+  "hrDashSortOldest": "Plus anciens",
+  "hrDashSortNewest": "Plus récents",
+  "hrDashIncompleteChip": "Dossier incomplet",
+  "hrDashClearChip": "Retirer ce filtre",
+  "hrDashClearFilters": "Effacer les filtres",
+  "hrDashRange": "{from}–{to} sur {total} agents",
+  "@hrDashRange": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "hrDashPdfReady": "PDF prêt",
+  "hrLegendSynced": "synchronisé",
+  "hrLegendPending": "sur la tablette",
+  "hrLegendFailed": "échec d'envoi"
 }

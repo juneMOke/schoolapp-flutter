@@ -1544,6 +1544,16 @@ class AppDimensions {
   // ── RH · Personnel — tableau de bord et fichier ──
 
   static const hrRosterSortWidth = 220.0;
+  static const hrDotSize = 8.0;
+  static const hrRosterCategoryWidth = 134.0;
+  static const hrRosterContractWidth = 144.0;
+  static const hrRosterSeniorityWidth = 164.0;
+  static const hrRosterDossierWidth = 84.0;
+  static const hrRosterMinWidth = 820.0;
+  static const hrDossiersBarHeight = 12.0;
+  static const hrHatchVeil = 0.25;
+  static const hrHatchStroke = 3.0;
+  static const hrHatchStep = 8.0;
   static const hrCategoryBarHeight = 10.0;
   static const hrParityAllBarHeight = 14.0;
   static const hrParityBarHeight = 10.0;

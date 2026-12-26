@@ -39887,4 +39887,172 @@ class AppLocalizationsFr extends AppLocalizations {
   String shopDashShare(int n) {
     return '$n %';
   }
+
+  @override
+  String get hrDashTitle => 'Qui travaille à l\'école ?';
+
+  @override
+  String hrDashYear(String year) {
+    return 'année $year';
+  }
+
+  @override
+  String hrDashAverage(String value) {
+    return 'ancienneté moyenne $value ans';
+  }
+
+  @override
+  String get hrDashTileFiles => 'Dossiers à compléter';
+
+  @override
+  String get hrDashTileFilesShort => 'Dossiers';
+
+  @override
+  String get hrDashTileFilesSome => 'pièces manquantes au dossier';
+
+  @override
+  String get hrDashTileFilesNone => 'tous les dossiers sont complets';
+
+  @override
+  String get hrDashTileSeniorityShort => 'Ancienneté';
+
+  @override
+  String hrDashNew(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nouveaux cette année',
+      one: '1 nouveau cette année',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hrDashViewOverview => 'Vue d\'ensemble';
+
+  @override
+  String get hrDashViewOverviewShort => 'Vue';
+
+  @override
+  String get hrDashViewListShort => 'Liste';
+
+  @override
+  String get hrDashViewsA11y => 'Vues du tableau de bord du personnel';
+
+  @override
+  String get hrDashCategoryTitle => 'Par catégorie';
+
+  @override
+  String get hrDashCategoryHint => 'Touchez une ligne pour voir ces agents';
+
+  @override
+  String hrDashShare(int percent) {
+    return '$percent % du total';
+  }
+
+  @override
+  String get hrDashSeniorityTitle => 'Ancienneté';
+
+  @override
+  String get hrDashSeniorityHint =>
+      'Depuis l\'entrée à l\'école · touchez une tranche pour voir ces agents';
+
+  @override
+  String hrDashSeniorityUndated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count agents sans date d\'entrée ne sont dans aucune tranche',
+      one: '1 agent sans date d\'entrée n\'est dans aucune tranche',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hrBandUnderTwo => 'Moins de 2 ans';
+
+  @override
+  String get hrBandTwoToFive => '2 à 5 ans';
+
+  @override
+  String get hrBandSixToTen => '6 à 10 ans';
+
+  @override
+  String get hrBandOverTen => 'Plus de 10 ans';
+
+  @override
+  String get hrDashFilesTitle => 'Dossiers administratifs';
+
+  @override
+  String get hrDashFilesHint => 'Pièces reçues par agent';
+
+  @override
+  String hrDashFilesPercent(int percent) {
+    return '$percent %';
+  }
+
+  @override
+  String hrDashFilesDetail(int complete, int total) {
+    return 'des dossiers sont complets · $complete sur $total';
+  }
+
+  @override
+  String hrDashFilesSee(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Voir les $count dossiers à compléter',
+      one: 'Voir le dossier à compléter',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hrDashNote =>
+      'La présence et la paie ont leurs propres modules : *RH · Présences* pour le pointage et l\'assiduité, *RH · Paie* pour les salaires, avances et prêts.';
+
+  @override
+  String get hrDashTablet =>
+      'Sans réseau · chiffres calculés sur cette tablette, saisies en attente comprises';
+
+  @override
+  String get hrDashAll => 'Tous';
+
+  @override
+  String get hrDashSortA11y => 'Trier';
+
+  @override
+  String get hrDashSortName => 'Nom';
+
+  @override
+  String get hrDashSortOldest => 'Plus anciens';
+
+  @override
+  String get hrDashSortNewest => 'Plus récents';
+
+  @override
+  String get hrDashIncompleteChip => 'Dossier incomplet';
+
+  @override
+  String get hrDashClearChip => 'Retirer ce filtre';
+
+  @override
+  String get hrDashClearFilters => 'Effacer les filtres';
+
+  @override
+  String hrDashRange(int from, int to, int total) {
+    return '$from–$to sur $total agents';
+  }
+
+  @override
+  String get hrDashPdfReady => 'PDF prêt';
+
+  @override
+  String get hrLegendSynced => 'synchronisé';
+
+  @override
+  String get hrLegendPending => 'sur la tablette';
+
+  @override
+  String get hrLegendFailed => 'échec d\'envoi';
 }

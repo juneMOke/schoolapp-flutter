@@ -3,12 +3,13 @@ import 'package:school_app_flutter/core/components/controls/collection_view_mode
 import 'package:school_app_flutter/core/navigation/location_params_sync.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_category_key.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_roster_query.dart';
+import 'package:school_app_flutter/features/hr_personnel/domain/hr_seniority_band.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/helpers/hr_location_filters.dart';
 
 export 'package:school_app_flutter/features/hr_personnel/presentation/helpers/hr_location_filters.dart';
 
 /// Les filtres d'une liste d'agents tenus dans l'adresse :
-/// `?categorie=teacher&tri=oldest&vue=list`. F5 les retrouve sur le web,
+/// `?categorie=teacher&anciennete=overTen&dossier=incomplet&tri=oldest`. F5 les retrouve sur le web,
 /// Précédent revient aux filtres d'avant.
 ///
 /// La recherche n'y va pas : chaque frappe serait une entrée d'historique.
@@ -16,6 +17,10 @@ export 'package:school_app_flutter/features/hr_personnel/presentation/helpers/hr
 /// l'adresse nue.
 class HrQueryLocation extends StatelessWidget {
   static const categoryParam = 'categorie';
+  static const seniorityParam = 'anciennete';
+  static const dossierParam = 'dossier';
+  static const dossierIncomplete = 'incomplet';
+  static const tabParam = 'onglet';
   static const sortParam = 'tri';
   static const viewParam = 'vue';
 
@@ -27,6 +32,9 @@ class HrQueryLocation extends StatelessWidget {
   /// Faux sur un écran qui lit le serveur : « non renseignée » n'y est pas un
   /// filtre (il la refuserait), et une adresse qui la porte vaut « toutes ».
   final bool acceptsUnknownCategory;
+
+  /// L'onglet affiché ; `null` : celui par défaut, ou un écran sans onglet.
+  final String? tab;
   final void Function(HrLocationFilters filters) onLocation;
   final Widget child;
 
@@ -35,6 +43,7 @@ class HrQueryLocation extends StatelessWidget {
     required this.query,
     this.viewMode,
     this.acceptsUnknownCategory = true,
+    this.tab,
     required this.onLocation,
     required this.child,
   });
@@ -44,7 +53,10 @@ class HrQueryLocation extends StatelessWidget {
     final view = viewMode;
     return LocationParamsSync(
       current: {
+        tabParam: tab,
         categoryParam: query.category?.name,
+        seniorityParam: query.seniority?.name,
+        dossierParam: query.incompleteOnly ? dossierIncomplete : null,
         sortParam: query.sort == HrRosterSort.name ? null : query.sort.name,
         if (view != null)
           viewParam: view == CollectionViewMode.grid ? null : view.name,
@@ -58,6 +70,9 @@ class HrQueryLocation extends StatelessWidget {
             HrCategoryKey.unknown when !acceptsUnknownCategory => null,
             final key => key,
           },
+          seniority: _byName(HrSeniorityBand.values, values[seniorityParam]),
+          incompleteOnly: values[dossierParam] == dossierIncomplete,
+          tab: values[tabParam],
           sort:
               _byName(HrRosterSort.values, values[sortParam]) ??
               HrRosterSort.name,

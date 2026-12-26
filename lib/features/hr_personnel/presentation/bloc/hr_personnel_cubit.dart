@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/helpers/school_time.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_category_key.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_roster_query.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/bloc/hr_personnel_state.dart';
@@ -124,7 +125,7 @@ class HrPersonnelCubit extends Cubit<HrPersonnelState> {
   /// une seule émission. La recherche, qui n'y figure pas, reste.
   void applyLocation(HrLocationFilters filters) => emit(
     state.copyWith(
-      query: state.query.withCategory(filters.category).withSort(filters.sort),
+      query: filters.applyTo(state.query),
       viewMode: filters.viewMode,
     ),
   );
@@ -136,12 +137,10 @@ class HrPersonnelCubit extends Cubit<HrPersonnelState> {
     emit(state.copyWith(viewMode: mode));
   }
 
-  /// Le jour local de [moment], `aaaa-mm-jj` — celui des contrats.
-  static String dayOf(DateTime moment) {
-    final local = moment.toLocal();
-    String two(int value) => value.toString().padLeft(2, '0');
-    return '${local.year}-${two(local.month)}-${two(local.day)}';
-  }
+  /// Le jour **de l'école** à [moment], `aaaa-mm-jj` : une tablette réglée sur
+  /// un autre fuseau changerait sinon d'ancienneté et de contrat en vigueur.
+  static String dayOf(DateTime moment) =>
+      SchoolTime.today(moment).toIso8601String().substring(0, 10);
 
   @override
   Future<void> close() {

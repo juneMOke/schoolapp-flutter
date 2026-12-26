@@ -39582,4 +39582,171 @@ class AppLocalizationsEn extends AppLocalizations {
   String shopDashShare(int n) {
     return '$n%';
   }
+
+  @override
+  String get hrDashTitle => 'Who works at the school?';
+
+  @override
+  String hrDashYear(String year) {
+    return 'year $year';
+  }
+
+  @override
+  String hrDashAverage(String value) {
+    return 'average seniority $value years';
+  }
+
+  @override
+  String get hrDashTileFiles => 'Files to complete';
+
+  @override
+  String get hrDashTileFilesShort => 'Files';
+
+  @override
+  String get hrDashTileFilesSome => 'documents missing from the file';
+
+  @override
+  String get hrDashTileFilesNone => 'every file is complete';
+
+  @override
+  String get hrDashTileSeniorityShort => 'Seniority';
+
+  @override
+  String hrDashNew(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new this year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hrDashViewOverview => 'Overview';
+
+  @override
+  String get hrDashViewOverviewShort => 'View';
+
+  @override
+  String get hrDashViewListShort => 'List';
+
+  @override
+  String get hrDashViewsA11y => 'Staff dashboard views';
+
+  @override
+  String get hrDashCategoryTitle => 'By category';
+
+  @override
+  String get hrDashCategoryHint => 'Tap a row to see these staff members';
+
+  @override
+  String hrDashShare(int percent) {
+    return '$percent% of total';
+  }
+
+  @override
+  String get hrDashSeniorityTitle => 'Seniority';
+
+  @override
+  String get hrDashSeniorityHint =>
+      'Since joining the school · tap a band to see these staff members';
+
+  @override
+  String hrDashSeniorityUndated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count staff members without a start date are in no band',
+      one: '1 staff member without a start date is in no band',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hrBandUnderTwo => 'Under 2 years';
+
+  @override
+  String get hrBandTwoToFive => '2 to 5 years';
+
+  @override
+  String get hrBandSixToTen => '6 to 10 years';
+
+  @override
+  String get hrBandOverTen => 'Over 10 years';
+
+  @override
+  String get hrDashFilesTitle => 'Administrative files';
+
+  @override
+  String get hrDashFilesHint => 'Documents received per staff member';
+
+  @override
+  String hrDashFilesPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String hrDashFilesDetail(int complete, int total) {
+    return 'of files are complete · $complete of $total';
+  }
+
+  @override
+  String hrDashFilesSee(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'See the $count files to complete',
+      one: 'See the file to complete',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hrDashNote =>
+      'Attendance and payroll have their own modules: *HR · Attendance* for clocking and punctuality, *HR · Payroll* for salaries, advances and loans.';
+
+  @override
+  String get hrDashTablet =>
+      'Offline · figures computed on this tablet, pending entries included';
+
+  @override
+  String get hrDashAll => 'All';
+
+  @override
+  String get hrDashSortA11y => 'Sort';
+
+  @override
+  String get hrDashSortName => 'Name';
+
+  @override
+  String get hrDashSortOldest => 'Longest serving';
+
+  @override
+  String get hrDashSortNewest => 'Most recent';
+
+  @override
+  String get hrDashIncompleteChip => 'Incomplete file';
+
+  @override
+  String get hrDashClearChip => 'Remove this filter';
+
+  @override
+  String get hrDashClearFilters => 'Clear filters';
+
+  @override
+  String hrDashRange(int from, int to, int total) {
+    return '$from–$to of $total staff';
+  }
+
+  @override
+  String get hrDashPdfReady => 'PDF ready';
+
+  @override
+  String get hrLegendSynced => 'synced';
+
+  @override
+  String get hrLegendPending => 'on the tablet';
+
+  @override
+  String get hrLegendFailed => 'sending failed';
 }

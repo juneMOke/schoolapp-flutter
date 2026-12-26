@@ -1,4 +1,4 @@
-import 'package:school_app_flutter/core/components/buttons/eteelo_export_button.dart';
+import 'package:school_app_flutter/core/components/buttons/eteelo_export_status_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/documents/eteelo_document_viewer.dart';
@@ -30,23 +30,20 @@ class HrStaffListReportButton extends StatelessWidget {
       listener: _deliver,
       builder: (context, state) {
         final l10n = AppLocalizations.of(context)!;
-        final label = switch (state.status) {
-          HrStaffListReportStatus.preparing => l10n.hrStaffReportPreparing,
-          HrStaffListReportStatus.cooldown => l10n.hrStaffReportWaiting,
-          HrStaffListReportStatus.idle => l10n.hrRosterPdf,
-        };
         final asked = query;
-        return EteeloExportButton.pdf(
-          label: label,
-          icon: state.status == HrStaffListReportStatus.cooldown
-              ? Icons.hourglass_top_rounded
-              : null,
-          tooltip: state.isBusy ? label : l10n.hrRosterPdfTooltip,
-          busy: state.status == HrStaffListReportStatus.preparing,
-          // Désarmé pendant le rendu ET pendant l'attente d'un 429.
-          onPressed: state.isBusy || asked == null
+        // Un 429 est un tour de file : le bouton reste désarmé, et le dit.
+        final waiting = state.status == HrStaffListReportStatus.cooldown;
+        final cubit = context.read<HrStaffListReportCubit>();
+        return EteeloExportStatusButton.pdf(
+          label: waiting ? l10n.hrStaffReportWaiting : l10n.hrRosterPdf,
+          busyLabel: l10n.hrStaffReportPreparing,
+          doneLabel: l10n.hrDashPdfReady,
+          onPressed: waiting || asked == null
               ? null
-              : () => context.read<HrStaffListReportCubit>().download(asked),
+              : () async {
+                  await cubit.download(asked);
+                  return !cubit.isClosed && cubit.state.report != null;
+                },
         );
       },
     );

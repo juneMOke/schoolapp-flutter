@@ -595,14 +595,14 @@ class AppColors {
   // cuite, 4,6:1 sur blanc : assombrie pour le libellé).
   static const hrCategoryTeacher = bleuArdoise;
   static const hrCategoryTeacherInk = bleuArdoise; // 9,0:1
-  static const hrCategoryAdministrative = Color(0xFF7A4E68);
-  static const hrCategoryAdministrativeInk = Color(0xFF7A4E68); // 6,7:1
+  static const hrCategoryAdministrative = Color(0xFFA8762B);
+  static const hrCategoryAdministrativeInk = ambreInk; // 5,9:1
   static const hrCategorySupport = terreCuite;
   static const hrCategorySupportInk = terreCuiteDark; // 6,2:1
   static const hrCategoryUnknown = Color(0xFF8C8478);
   static const hrCategoryUnknownInk = textMutedAa;
-  static const hrParityWomen = Color(0xFF9D174D);
-  static const hrParityMen = Color(0xFF2E6E8E);
+  static const hrParityWomen = vertSavane;
+  static const hrParityMen = bleuArdoise;
 
   /// Le segment « non renseigné » : assez sombre pour se détacher de la
   /// piste (3,7:1 sur blanc), sans voler la vedette aux deux autres.
