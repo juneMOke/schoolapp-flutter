@@ -154,9 +154,11 @@ void main() {
       yearStart: null,
       documentsVisible: true,
     ).members(HrRosterQuery.none, page: 1, size: 12);
-    expect(page.totalElements, 13);
+    final total = (json['agents'] as List).length;
+    expect(total, inInclusiveRange(13, 24), reason: 'deux pages de 12');
+    expect(page.totalElements, total);
     expect(page.totalPages, 2);
-    expect(page.items, hasLength(1));
+    expect(page.items, hasLength(total - 12));
   });
 }
 
