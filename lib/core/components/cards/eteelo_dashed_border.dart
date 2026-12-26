@@ -79,3 +79,31 @@ class EteeloDashedContainer extends StatelessWidget {
     ),
   );
 }
+
+/// Un filet horizontal pointillé, sur toute la largeur : il sépare le pied
+/// d'une carte sans la couper. Son épaisseur est la hauteur du [CustomPaint].
+class DashedLinePainter extends CustomPainter {
+  final Color color;
+  final double dash;
+
+  const DashedLinePainter({required this.color, this.dash = 3});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = size.height;
+    final y = size.height / 2;
+    for (var x = 0.0; x < size.width; x += dash * 2) {
+      canvas.drawLine(
+        Offset(x, y),
+        Offset((x + dash).clamp(0, size.width), y),
+        paint,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant DashedLinePainter old) =>
+      old.color != color || old.dash != dash;
+}

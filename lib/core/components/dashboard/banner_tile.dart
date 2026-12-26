@@ -53,8 +53,16 @@ class BannerTile extends StatefulWidget {
   /// couleur du filet (Boutique) ; faux par défaut.
   final bool headArrow;
 
+  /// Le filtre que la tuile pose est actif : la coche prend la place de la
+  /// flèche, le contour s'éclaire. Faux par défaut.
+  final bool selected;
+
   /// Lignes laissées au libellé avant l'ellipse.
   final int labelLines;
+
+  /// Un libellé trop long se réduit au lieu de se couper (téléphone au texte
+  /// agrandi). Faux par défaut.
+  final bool fitLabel;
 
   const BannerTile({
     super.key,
@@ -70,7 +78,9 @@ class BannerTile extends StatefulWidget {
     this.restArrow = false,
     this.pressable = false,
     this.headArrow = false,
+    this.selected = false,
     this.labelLines = 1,
+    this.fitLabel = false,
   });
 
   @override
@@ -113,19 +123,29 @@ class _BannerTileState extends State<BannerTile> {
               ),
               const SizedBox(width: AppSpacing.tight),
               Expanded(
-                child: Text(
-                  widget.label,
-                  maxLines: widget.labelLines,
-                  overflow: TextOverflow.ellipsis,
-                  style: muted,
-                ),
+                child: widget.fitLabel
+                    ? FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Text(widget.label, maxLines: 1, style: muted),
+                      )
+                    : Text(
+                        widget.label,
+                        maxLines: widget.labelLines,
+                        overflow: TextOverflow.ellipsis,
+                        style: muted,
+                      ),
               ),
               if (widget.tag case final tag?) BannerTileTagPill(tag: tag),
               if (widget.headArrow && widget.onTap != null)
-                const Icon(
-                  Icons.arrow_forward_rounded,
+                Icon(
+                  widget.selected
+                      ? Icons.check_rounded
+                      : Icons.arrow_forward_rounded,
                   size: AppDimensions.detailMiniIconSize,
-                  color: AppColors.kubaBannerOnMuted,
+                  color: widget.selected
+                      ? AppColors.orDoux
+                      : AppColors.kubaBannerOnMuted,
                 ),
             ],
           ),
@@ -207,11 +227,15 @@ class _BannerTileState extends State<BannerTile> {
         minHeight: AppDimensions.finDashTileMinHeight,
       ),
       decoration: BoxDecoration(
-        color: hovered
+        color: hovered || widget.selected
             ? AppColors.kubaBannerTileHover
             : AppColors.kubaBannerTile,
         borderRadius: AppRadius.brMd,
-        border: Border.all(color: AppColors.calendarBannerTileBorder),
+        border: Border.all(
+          color: widget.selected
+              ? AppColors.orDoux
+              : AppColors.calendarBannerTileBorder,
+        ),
         boxShadow: hovered ? AppElevation.shadowRaised : null,
       ),
       child: Stack(
@@ -236,6 +260,7 @@ class _BannerTileState extends State<BannerTile> {
     final pressable = widget.pressable && widget.onTap != null;
     return Semantics(
       button: widget.onTap != null,
+      selected: widget.selected ? true : null,
       onTap: pressable ? widget.onTap : null,
       label: widget.semanticsLabel,
       excludeSemantics: true,

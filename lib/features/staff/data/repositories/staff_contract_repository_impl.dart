@@ -119,5 +119,22 @@ class StaffContractRepositoryImpl implements StaffContractRepository {
     );
   }
 
+  @override
+  Future<Either<Failure, Unit>> retryContract(String contractId) => _local.run(
+    'Remise en file du contrat',
+    () => _writer.retry(contractId, nowMs: _now().millisecondsSinceEpoch),
+  );
+
+  @override
+  Future<Either<Failure, Unit>> discardContract(StaffContract contract) =>
+      _local.run(
+        'Contrat écarté',
+        () => _writer.discard(
+          contract.id,
+          staffMemberId: contract.staffMemberId,
+          nowMs: _now().millisecondsSinceEpoch,
+        ),
+      );
+
   static const Failure _incomplete = ValidationFailure('Contrat incomplet');
 }

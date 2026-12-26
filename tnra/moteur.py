@@ -2,6 +2,7 @@
 import html
 import importlib
 import json
+import os
 import shutil
 import sys
 import time
@@ -10,6 +11,7 @@ from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+from relais import Relais  # noqa: E402
 from pilote import DONNEES, REFERENCES, Appli, Echec  # noqa: E402
 from scenarios import SCENARIOS  # noqa: E402
 
@@ -57,6 +59,8 @@ def jouer(appli, s):
     appli.captures, appli.ecarts = [], []
     debut, probleme = time.time(), None
     try:
+        if appli.relais:
+            appli.relais.retablir()
         appli.ordre("errors")  # repart d'une ardoise propre
         appli.connexion(s.ecole)
         appli.format("poste")
@@ -75,7 +79,14 @@ def jouer(appli, s):
             appli.ordre("shot", path=str(appli.dossier / photo))
         except Exception:
             photo = None
-        # La suite repart d'une session neuve.
+        # La suite repart d'un écran propre : une saisie abandonnée en route
+        # retiendrait la page, et tous les scénarios d'après.
+        try:
+            appli.ordre("go", to="/home")
+            if "Abandonner" in appli.textes():
+                appli.toucher("Abandonner", -1)
+        except Exception:
+            pass
     return {"nom": s.nom, "page": s.page, "ecole": s.ecole, "ecrit": s.ecrit, "probleme": probleme,
             "secondes": round(time.time() - debut), "captures": appli.captures, "photo": photo}
 
@@ -119,6 +130,8 @@ def main(args):
     dossier = RAPPORTS / f"{datetime.now():%Y-%m-%d_%Hh%M%S}"
     dossier.mkdir(parents=True)
     appli = Appli(dossier)
+    if port := os.environ.get("TNRA_PORT_RELAIS"):
+        appli.relais = Relais(int(port), int(os.environ["TNRA_PORT_SERVEUR"]))
     appli.demarree()
     if "--explorer" in args:
         print(f"Application prête : {appli.url} (textes : curl {appli.url}texts). Ctrl+C pour finir.")

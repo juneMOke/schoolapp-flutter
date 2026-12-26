@@ -372,7 +372,8 @@ void main() {
       await repo.addDocument('m-1', 'ID', await captured());
     });
 
-    test('les copies refusées partent aussi', () async {
+    test('une copie refusée reste : elle se renvoie, et n existe que '
+        'là', () async {
       when(() => account.permissions).thenReturn(const ['hr.staff.read']);
       await db.update(
         'staff_documents',
@@ -381,8 +382,8 @@ void main() {
         whereArgs: ['d-1'],
       );
 
-      expect(await guard.onSessionOpened(), 1);
-      expect(await store.read('d-1'), isA<BlobGone>());
+      expect(await guard.onSessionOpened(), 0);
+      expect(await store.read('d-1'), isA<BlobFound>());
     });
 
     test('un compte sans le droit efface les copies accusées seules', () async {

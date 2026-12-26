@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_category_key.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_roster_query.dart';
+import 'package:school_app_flutter/features/hr_personnel/domain/hr_seniority_band.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/usecases/hr_staff_dashboard_use_cases.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/bloc/dashboard/hr_staff_members_state.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/helpers/hr_location_filters.dart';
@@ -10,7 +11,7 @@ import 'package:school_app_flutter/features/hr_personnel/presentation/helpers/hr
 export 'package:school_app_flutter/features/hr_personnel/presentation/bloc/dashboard/hr_staff_members_state.dart';
 
 /// « Qui sont-ils » — la liste nominative du personnel, filtrée, triée et
-/// découpée **par le serveur**, 20 par page.
+/// découpée **par le serveur**, 12 par page.
 ///
 /// Un critère changé repart de la première page ; la recherche attend la fin
 /// de la frappe ([debounce]) pour ne pas tirer une page par lettre.
@@ -53,15 +54,25 @@ class HrStaffMembersCubit extends Cubit<HrStaffMembersState> {
   Future<void> toggleCategory(HrCategoryKey category) =>
       _ask(state.query.toggleCategory(category));
 
+  Future<void> setSeniority(HrSeniorityBand? band) =>
+      _ask(state.query.withSeniority(band));
+
+  Future<void> setIncompleteOnly({required bool value}) =>
+      _ask(state.query.withIncompleteOnly(value: value));
+
+  /// Pose toute une question d'un coup : un panneau de la vue d'ensemble
+  /// ouvre la liste sur son seul critère.
+  Future<void> ask(HrRosterQuery query) => _ask(query);
+
   Future<void> setSort(HrRosterSort sort) => _ask(state.query.withSort(sort));
 
-  /// Vide la recherche et la catégorie ; garde l'ordre choisi.
+  /// Vide tous les filtres ; garde l'ordre choisi.
   Future<void> clearFilters() => _ask(state.query.cleared());
 
-  /// L'adresse a changé (F5, Précédent) : catégorie et ordre ; la recherche,
+  /// L'adresse a changé (F5, Précédent) : filtres et ordre ; la recherche,
   /// qui n'y figure pas, reste.
   Future<void> applyLocation(HrLocationFilters filters) =>
-      _ask(state.query.withCategory(filters.category).withSort(filters.sort));
+      _ask(filters.applyTo(state.query));
 
   /// [page] à partir de 0.
   Future<void> pageChanged(int page) async {

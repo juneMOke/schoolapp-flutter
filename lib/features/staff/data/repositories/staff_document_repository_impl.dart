@@ -140,6 +140,18 @@ class StaffDocumentRepositoryImpl implements StaffDocumentRepository {
   }
 
   @override
+  Future<Either<Failure, Unit>> retryDocument(String documentId) async {
+    try {
+      await _writer.retry(documentId, nowMs: _now().millisecondsSinceEpoch);
+    } catch (e) {
+      return Left(StorageFailure('Remise en file de la pièce : $e'));
+    }
+    final engine = _syncEngine;
+    if (engine != null) unawaited(engine.flush());
+    return const Right(unit);
+  }
+
+  @override
   Future<Either<Failure, StaffDocumentContent>> open(
     StaffDocument document,
   ) async {

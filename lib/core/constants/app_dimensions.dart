@@ -134,9 +134,6 @@ class AppDimensions {
   /// L'aperçu d'un élève ancré à droite du tableau du contrôle des frais.
   static const feeControlDockedSheetWidth = 400.0;
 
-  /// La fiche d'un agent lue d'un bloc, sur deux colonnes.
-  static const staffFileViewMaxWidth = 1320.0;
-
   /// Bordure d'une tuile de liste, au repos et quand sa fiche est ouverte.
   static const tileBorderWidth = 1.0;
   static const selectedTileBorderWidth = 2.0;
@@ -1032,7 +1029,27 @@ class AppDimensions {
 
   /// Largeur plafond du formulaire de la page agent : au-delà, les lignes de
   /// champs s'étirent sans rien apporter.
-  static const staffAgentBodyMaxWidth = 960.0;
+  static const staffAgentBodyMaxWidth = 1000.0;
+
+  /// Les pièces de la page agent (maquette v2).
+  static const staffAgentAvatar = 56.0;
+  static const staffAgentAvatarCompact = 44.0;
+  static const staffStepDot = 34.0;
+  static const staffStepCheckSize = 18.0;
+  static const staffStepLinkMin = 24.0;
+  static const staffBlockIcon = 40.0;
+  static const staffBlockStripe = 4.0;
+  static const staffBlockPadding = 22.0;
+  static const staffRowIcon = 46.0;
+  static const staffRise = 12.0;
+
+  /// Largeur minimale d'un champ dans une grille ; elle suit la taille du
+  /// texte.
+  static const staffFieldMinWidth = 200.0;
+
+  /// Le cadre de numérisation : une feuille A4 en portrait.
+  static const staffScanAspect = 210 / 297;
+  static const staffScanMaxWidth = 460.0;
 
   /// Largeur minimale d'une tuile de statut dans le choix du contrat : sous
   /// trois fois cette largeur, les tuiles s'empilent sur toute la largeur.
@@ -1042,6 +1059,7 @@ class AppDimensions {
   /// la tuile choisie se lise sans compter sur la couleur seule.
   static const staffContractTileBorderWidth = 1.5;
   static const staffContractTileIconSize = 18.0;
+  static const staffContractTileIconBox = 32.0;
 
   // ── Ressources humaines — pointage du personnel (spec B, redlines) ──
   /// Largeur plancher d'une carte de la grille : autant de colonnes que
@@ -1544,12 +1562,43 @@ class AppDimensions {
   // ── RH · Personnel — tableau de bord et fichier ──
 
   static const hrRosterSortWidth = 220.0;
+  static const hrDotSize = 8.0;
+  static const hrDashBarHeight = 18.0;
+  static const hrRosterCategoryWidth = 134.0;
+  static const hrRosterContractWidth = 144.0;
+  static const hrRosterSeniorityWidth = 164.0;
+  static const hrRosterDossierWidth = 84.0;
+  static const hrRosterMinWidth = 820.0;
+  static const hrDossiersBarHeight = 12.0;
+  static const hrHatchVeil = 0.25;
+  static const hrHatchStroke = 3.0;
+  static const hrHatchStep = 8.0;
   static const hrCategoryBarHeight = 10.0;
   static const hrParityAllBarHeight = 14.0;
   static const hrParityBarHeight = 10.0;
   static const hrLegendSwatchSize = 10.0;
   static const hrLegendSwatchRadius = 3.0;
   static const hrBarLabelWidth = 132.0;
+
+  // Le Fichier : carte et tableau.
+  static const hrFileCardStripe = 4.0;
+  static const hrFileStateTextMax = 460.0;
+  static const hrFileSearchMin = 240.0;
+  static const hrFileCardAvatar = 58.0;
+  static const hrFileCardRing = 2.0;
+  static const hrFileCardBadgeMax = 150.0;
+  static const hrFileCardRoleMin = 40.0;
+  static const hrFileCardGlow = 110.0;
+  static const hrFileCardGlowOpacity = 0.12;
+  static const hrFileRowAvatar = 38.0;
+  static const hrFileJobWidth = 176.0;
+  static const hrFileContractWidth = 142.0;
+  static const hrFileDossierWidth = 160.0;
+  static const hrFileSyncWidth = 136.0;
+
+  /// Le tableau du Fichier tient sans défiler dès que ses colonnes ont cette
+  /// place ; en dessous, des lignes empilées.
+  static const hrFileTableMinWidth = 820.0;
 
   static const hrInsightIconSize = 20.0;
 

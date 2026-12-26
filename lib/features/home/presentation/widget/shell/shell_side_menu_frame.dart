@@ -46,56 +46,55 @@ class _ShellSideMenuFrameState extends State<ShellSideMenuFrame> {
   final _pageKey = GlobalKey(debugLabel: 'side-menu-page');
 
   @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, constraints) {
-      final mode = ShellNavigationMode.forWidth(constraints.maxWidth);
-      // La page est DÉPLACÉE d'une forme à l'autre, jamais remontée : sa
-      // saisie survit à une rotation qui fait paraître ou partir le menu.
-      final page = KeyedSubtree(key: _pageKey, child: widget.child);
-      if (mode.isDrawer) return page;
-      final rail = mode == ShellNavigationMode.rail;
-      return ShellNavigationProvider(
-        subMenuId: widget.subMenuId,
-        child: BlocListener<NavigationBloc, NavigationState>(
-          // La sélection initiale du sous-menu d'origine arrive par un
-          // événement, donc APRÈS l'abonnement : ce n'est pas un choix de
-          // l'utilisateur, elle ne doit pas quitter la page (sinon le
-          // dossier se referme aussitôt ouvert).
-          listenWhen: (a, b) =>
-              a.selectedSubMenuId != b.selectedSubMenuId &&
-              b.selectedSubMenuId != widget.subMenuId,
-          listener: (context, state) => GoRouter.maybeOf(
-            context,
-          )?.go(AppRoutesNames.homeSubMenuPath(state.selectedSubMenuId)),
-          child: Scaffold(
-            key: _scaffoldKey,
-            drawerScrimColor: ShellLayout.drawerScrim,
-            drawer: rail ? const ShellDrawer() : null,
-            body: Row(
-              children: [
-                Sidebar(
-                  forceCollapsed: rail,
-                  onExpandRequested: rail
-                      ? () => _scaffoldKey.currentState?.openDrawer()
-                      : null,
-                ),
-                Expanded(
-                  child: widget.topBar
-                      ? Column(
-                          children: [
-                            const TopBar(isCompact: false),
-                            Expanded(child: _sized(page, removeTop: true)),
-                          ],
-                        )
-                      : _sized(page),
-                ),
-              ],
-            ),
+  Widget build(BuildContext context) {
+    // Pas de `LayoutBuilder` ici, pour la même raison que [ShellLayout].
+    final mode = ShellNavigationMode.forWidth(MediaQuery.sizeOf(context).width);
+    // La page est DÉPLACÉE d'une forme à l'autre, jamais remontée : sa
+    // saisie survit à une rotation qui fait paraître ou partir le menu.
+    final page = KeyedSubtree(key: _pageKey, child: widget.child);
+    if (mode.isDrawer) return page;
+    final rail = mode == ShellNavigationMode.rail;
+    return ShellNavigationProvider(
+      subMenuId: widget.subMenuId,
+      child: BlocListener<NavigationBloc, NavigationState>(
+        // La sélection initiale du sous-menu d'origine arrive par un
+        // événement, donc APRÈS l'abonnement : ce n'est pas un choix de
+        // l'utilisateur, elle ne doit pas quitter la page (sinon le
+        // dossier se referme aussitôt ouvert).
+        listenWhen: (a, b) =>
+            a.selectedSubMenuId != b.selectedSubMenuId &&
+            b.selectedSubMenuId != widget.subMenuId,
+        listener: (context, state) => GoRouter.maybeOf(
+          context,
+        )?.go(AppRoutesNames.homeSubMenuPath(state.selectedSubMenuId)),
+        child: Scaffold(
+          key: _scaffoldKey,
+          drawerScrimColor: ShellLayout.drawerScrim,
+          drawer: rail ? const ShellDrawer() : null,
+          body: Row(
+            children: [
+              Sidebar(
+                forceCollapsed: rail,
+                onExpandRequested: rail
+                    ? () => _scaffoldKey.currentState?.openDrawer()
+                    : null,
+              ),
+              Expanded(
+                child: widget.topBar
+                    ? Column(
+                        children: [
+                          const TopBar(isCompact: false),
+                          Expanded(child: _sized(page, removeTop: true)),
+                        ],
+                      )
+                    : _sized(page),
+              ),
+            ],
           ),
         ),
-      );
-    },
-  );
+      ),
+    );
+  }
 
   /// La page, à qui l'on dit la largeur qu'elle occupe vraiment.
   Widget _sized(Widget page, {bool removeTop = false}) => LayoutBuilder(

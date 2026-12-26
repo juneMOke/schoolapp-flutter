@@ -15,12 +15,24 @@ class DebouncedSearchField extends StatefulWidget {
   final String hint;
   final ValueChanged<String> onChanged;
 
+  /// La pause de frappe ; zéro quand l'appelant attend déjà lui-même.
+  final Duration delay;
+
+  /// Le libellé reste dit à l'assistance vocale, sans s'écrire au-dessus.
+  final bool hideLabel;
+
+  /// Nomme la croix qui vide le champ ; `null` — le défaut — : pas de croix.
+  final String? clearLabel;
+
   const DebouncedSearchField({
     super.key,
     required this.query,
     required this.label,
     required this.hint,
     required this.onChanged,
+    this.delay = AppConstants.journalSearchDebounce,
+    this.hideLabel = false,
+    this.clearLabel,
   });
 
   @override
@@ -54,9 +66,11 @@ class _DebouncedSearchFieldState extends State<DebouncedSearchField> {
 
   @override
   Widget build(BuildContext context) {
-    return EteeloTextInput(
+    final clearLabel = widget.clearLabel;
+    final field = EteeloTextInput(
       controller: _controller,
       label: widget.label,
+      hideLabel: widget.hideLabel,
       placeholder: widget.hint,
       capitalization: EteeloTextCapitalization.none,
       textInputAction: TextInputAction.search,
@@ -65,12 +79,33 @@ class _DebouncedSearchFieldState extends State<DebouncedSearchField> {
         child: Icon(Icons.search, color: AppColors.textMuted),
       ),
       onChanged: (text) {
+        if (widget.delay == Duration.zero) return _send(text);
         _timer?.cancel();
-        _timer = Timer(AppConstants.journalSearchDebounce, () {
+        _timer = Timer(widget.delay, () {
           if (mounted) _send(text);
         });
       },
       onSubmitted: _send,
+    );
+    if (clearLabel == null) return field;
+    return Stack(
+      alignment: AlignmentDirectional.centerEnd,
+      children: [
+        field,
+        ValueListenableBuilder<TextEditingValue>(
+          valueListenable: _controller,
+          builder: (context, value, _) => value.text.isEmpty
+              ? const SizedBox.shrink()
+              : IconButton(
+                  tooltip: clearLabel,
+                  onPressed: () {
+                    _controller.clear();
+                    _send('');
+                  },
+                  icon: const Icon(Icons.close, color: AppColors.textMuted),
+                ),
+        ),
+      ],
     );
   }
 }

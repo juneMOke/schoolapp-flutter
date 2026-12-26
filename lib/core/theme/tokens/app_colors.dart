@@ -582,10 +582,16 @@ class AppColors {
   /// L'encre ambre du module RH : [warningInk].
   static const staffPartialInk = warningInk;
 
-  /// Couleur de l'étape « Diplômes & pièces » de la page agent : filet et
-  /// médaillon seulement, jamais une encre de texte. Absente des jetons de la
-  /// maquette, créée ici (amendement A10 du back).
-  static const staffStepDocuments = Color(0xFF9D174D);
+  // ---- RH · Personnel — page agent (teintes de section, maquette v2) ----
+  static const staffStepDocuments = Color(0xFF99671F); // blanc : 4,9:1
+  static const staffStepDocumentsSoft = Color(0xFFFBEAF1);
+  static const staffStepJobSoft = Color(0xFFFBEEE6);
+
+  /// La fin du dégradé d'en-tête d'un bloc, commune aux quatre sections.
+  static const staffBlockHeaderEnd = Color(0xFFFCF6EF);
+  static const staffMissingSoft = Color(0xFFFAF1DC);
+  static const staffMissingRow = Color(0xFFFEFAF0);
+  static const staffMissingBorder = Color(0xFFEBD7A8);
 
   // ---- RH · Personnel — tableau de bord ----
   //
@@ -595,14 +601,14 @@ class AppColors {
   // cuite, 4,6:1 sur blanc : assombrie pour le libellé).
   static const hrCategoryTeacher = bleuArdoise;
   static const hrCategoryTeacherInk = bleuArdoise; // 9,0:1
-  static const hrCategoryAdministrative = Color(0xFF7A4E68);
-  static const hrCategoryAdministrativeInk = Color(0xFF7A4E68); // 6,7:1
+  static const hrCategoryAdministrative = Color(0xFFA8762B);
+  static const hrCategoryAdministrativeInk = ambreInk; // 5,9:1
   static const hrCategorySupport = terreCuite;
   static const hrCategorySupportInk = terreCuiteDark; // 6,2:1
   static const hrCategoryUnknown = Color(0xFF8C8478);
   static const hrCategoryUnknownInk = textMutedAa;
-  static const hrParityWomen = Color(0xFF9D174D);
-  static const hrParityMen = Color(0xFF2E6E8E);
+  static const hrParityWomen = vertSavane;
+  static const hrParityMen = bleuArdoise;
 
   /// Le segment « non renseigné » : assez sombre pour se détacher de la
   /// piste (3,7:1 sur blanc), sans voler la vedette aux deux autres.
@@ -626,6 +632,16 @@ class AppColors {
   /// L'icône de l'alerte : l'ambre de [warning] n'y tient que 2,5:1, l'encre
   /// du titre (5,3:1) porte le sens.
   static const hrSyncInsightIcon = hrSyncInsightTitle;
+
+  // Où est la donnée, en pastille pleine (Fichier du personnel) : fond et
+  // encre par état.
+  static const hrSyncDoneSoft = Color(0xFFEDF5EF);
+  static const hrSyncDoneInk = vertSavane;
+  static const hrSyncPendingSoft = hrSyncInsightBackground;
+  static const hrSyncPendingInk = hrSyncInsightTitle;
+  static const hrSyncSendingSoft = bleuArdoiseSoft;
+  static const hrSyncSendingInk = bleuArdoise;
+  static const hrSyncFailedSoft = gestureDangerSoft;
 
   // ---- Ressources humaines — le Pointage (spec B, tokens) ----
   //

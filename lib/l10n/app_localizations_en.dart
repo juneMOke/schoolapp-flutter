@@ -11552,13 +11552,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'The file could not be read. Try again.';
 
   @override
-  String get staffFileTitle => 'Staff file';
-
-  @override
-  String get staffFileSubtitle =>
-      'Everyone who works at the school: teachers, administrative and support staff.';
-
-  @override
   String get staffSearchLabel => 'Search';
 
   @override
@@ -11640,18 +11633,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staffEmptyFileTitle => 'No staff in the file';
 
   @override
-  String get staffEmptyFileMessage =>
-      'Staff will appear here as soon as they are recorded.';
-
-  @override
   String get staffEmptySearchTitle => 'No staff member found';
-
-  @override
-  String get staffEmptySearchMessage =>
-      'No staff member matches these filters.';
-
-  @override
-  String get staffResetFilters => 'Reset filters';
 
   @override
   String get staffErrorNetworkTitle => 'No connection';
@@ -11775,9 +11757,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staffFieldNeighborhood => 'Neighbourhood';
 
   @override
-  String get staffFieldAddress => 'Address details';
-
-  @override
   String get staffFieldAddressPlaceholder => 'Number and street, landmark…';
 
   @override
@@ -11811,30 +11790,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staffFieldEntryDate => 'Start date';
 
   @override
-  String staffSeniority(int years) {
-    String _temp0 = intl.Intl.pluralLogic(
-      years,
-      locale: localeName,
-      other: '$years years of service',
-      one: '1 year of service',
-      zero: 'Less than a year of service',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get staffFieldBranches => 'Subjects';
-
-  @override
-  String get staffBranchAdd => 'Add a subject';
-
-  @override
-  String get staffBranchPlaceholder => 'E.g. Mathematics';
-
-  @override
-  String get staffBranchAddAction => 'Add';
-
-  @override
   String get staffValueNotSet => 'Not provided';
 
   @override
@@ -11844,14 +11799,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staffBlockDiplomasHint => 'From the highest to the oldest';
 
   @override
-  String get staffBlockDiplomasCreateHint =>
+  String get hrAgentDocumentsCreateHint =>
       'Optional now — the file can be completed later';
 
   @override
   String get staffFieldDiplomaLevel => 'Level';
-
-  @override
-  String get staffFieldDiplomaTitle => 'Title';
 
   @override
   String get staffFieldDiplomaInstitution => 'Institution';
@@ -11884,10 +11836,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get staffFieldDiplomaIncomplete =>
       'A diploma needs a level and a title';
-
-  @override
-  String get staffDuplicateWarning =>
-      'A staff member already has this full name — check it is not a duplicate.';
 
   @override
   String staffErrorsToFix(int count) {
@@ -11931,14 +11879,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staffActionCreateFromSearch => 'Create this staff member';
 
   @override
-  String staffSavedCreated(String name) {
-    return '$name added to the file';
-  }
-
-  @override
-  String get staffSavedUpdated => 'Record updated';
-
-  @override
   String get staffSaveError =>
       'The record could not be saved on this tablet. Try again.';
 
@@ -11966,73 +11906,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'The announcement being written is not saved. Your changes will be lost.';
 
   @override
-  String get staffBlockContract => 'Contract';
-
-  @override
-  String get staffBlockContractHint =>
-      'A new contract takes over from the previous one on its effective date; the previous one stays in the history.';
-
-  @override
-  String get staffContractAdd => 'New contract';
-
-  @override
-  String get staffContractAddTitle => 'New contract';
-
-  @override
-  String get staffContractAddSubmit => 'Record the contract';
-
-  @override
-  String get staffContractCorrect => 'Correct';
-
-  @override
-  String get staffContractCorrectTitle => 'Correct a period';
-
-  @override
-  String get staffContractCorrectSubmit => 'Replace the period';
-
-  @override
-  String get staffContractCancelOnly => 'Cancel only';
-
-  @override
-  String get staffInitialContractHint =>
-      'Optional: choose a status to set the contract with the record. Without a status, the staff member is saved as \"contract to set\".';
-
-  @override
   String get staffInitialContractNoRight =>
       'The contract will be set by whoever manages payroll, once the record is saved.';
-
-  @override
-  String get staffContractSectionKind => 'Status';
-
-  @override
-  String get staffContractSectionPay => 'Pay';
-
-  @override
-  String get staffContractSectionPeriod => 'Period';
-
-  @override
-  String get staffContractPayPending =>
-      'Choose a status first: the pay depends on it.';
-
-  @override
-  String get staffContractPayModeHint =>
-      'Hourly: a rate per hour worked. Monthly flat: a fixed amount each month.';
-
-  @override
-  String get staffContractPeriodHint =>
-      'Without an end date, it stays in force until the next contract.';
-
-  @override
-  String staffContractRecap(String summary) {
-    return 'Will be set: $summary';
-  }
-
-  @override
-  String get staffInitialContractSkip => 'Save without a contract';
-
-  @override
-  String get staffContractNoneYet =>
-      'No contract: this staff member has no contract yet.';
 
   @override
   String get staffContractCurrent => 'Current';
@@ -12053,62 +11928,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get staffContractAmountRequired =>
-      'An amount is required for this contract.';
-
-  @override
   String get staffContractAmountInvalid => 'Invalid amount.';
-
-  @override
-  String get staffContractSecopeRequired => 'The SECOPE number is required.';
 
   @override
   String get staffContractEndBeforeStart =>
       'The end date is before the start date.';
 
   @override
-  String get staffContractReasonRequired => 'Say what was wrong.';
-
-  @override
-  String get staffContractPermanentHint => 'School employee, paid monthly.';
-
-  @override
-  String get staffContractVacataireHint =>
-      'Paid by the hour or a monthly flat fee.';
-
-  @override
-  String get staffContractConventionneHint =>
-      'Paid by the State (SECOPE), with an optional local bonus.';
-
-  @override
   String get staffContractSaved => 'Contract saved on the tablet.';
 
   @override
   String get staffContractSaveFailed => 'The contract could not be saved.';
-
-  @override
-  String get staffFieldPayMode => 'Pay mode';
-
-  @override
-  String get staffPayModeHourly => 'Hourly';
-
-  @override
-  String get staffPayModeFlat => 'Monthly flat fee';
-
-  @override
-  String get staffFieldEffectiveFrom => 'Effective from';
-
-  @override
-  String get staffFieldEndsOn => 'Ends on (optional)';
-
-  @override
-  String get staffFieldSalary => 'Monthly salary';
-
-  @override
-  String get staffFieldHourlyRate => 'Hourly rate';
-
-  @override
-  String get staffFieldMonthlyFlat => 'Monthly flat fee';
 
   @override
   String get staffFieldBonusCurrency => 'Bonus currency';
@@ -12120,60 +11950,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staffFieldSecope => 'SECOPE number';
 
   @override
-  String get staffFieldBonus => 'Local bonus (optional)';
-
-  @override
-  String get staffFieldCorrectionReason => 'Reason for the correction';
-
-  @override
-  String staffPaySalary(String amount) {
-    return 'Salary: $amount';
-  }
-
-  @override
-  String staffPayHourlyRate(String amount) {
-    return 'Hourly rate: $amount';
-  }
-
-  @override
-  String staffPayMonthlyFlat(String amount) {
-    return 'Flat fee: $amount';
-  }
-
-  @override
-  String staffPaySecope(String number) {
-    return 'SECOPE: $number';
-  }
-
-  @override
-  String staffPayBonus(String amount) {
-    return 'Bonus: $amount';
-  }
-
-  @override
-  String get staffBlockDossier => 'File documents';
-
-  @override
-  String get staffBlockDossierHint =>
-      'Those the contract requires, then the others';
-
-  @override
   String get staffDossierUnknown =>
       'The document list has not reached this tablet yet.';
-
-  @override
-  String get staffDocumentRequired => 'Required';
-
-  @override
-  String get staffDocumentOptional => 'Optional';
-
-  @override
-  String get staffDocumentMissing => 'To be filed';
-
-  @override
-  String staffDocumentFiled(String date) {
-    return 'Filed on $date';
-  }
 
   @override
   String staffDocumentRejected(String reason) {
@@ -12185,24 +11963,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Waiting for the staff record to be sent';
 
   @override
-  String get staffDocumentPending => 'Waiting to be sent';
-
-  @override
   String get staffDocumentView => 'View';
 
   @override
-  String get staffDocumentAdd => 'File';
-
-  @override
   String get staffDocumentReplace => 'Replace';
-
-  @override
-  String staffDocumentCaptureTitle(String label) {
-    return 'File: $label';
-  }
-
-  @override
-  String get staffDocumentSaved => 'Document saved on the tablet.';
 
   @override
   String get staffDocumentSaveFailed => 'The document could not be saved.';
@@ -17667,17 +17431,200 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrPersonnelEyebrow => 'HR · Staff';
 
   @override
-  String hrDashboardSubtitle(String agents, String year) {
-    return 'Who works at the school · $agents · year $year';
+  String hrFileIntro(String agents) {
+    return '$agents · teachers, administrative and support staff, entered on the tablet and synced as soon as the network returns.';
   }
 
   @override
-  String hrDashboardSubtitleNoYear(String agents) {
-    return 'Who works at the school · $agents';
+  String get hrFileIntroUnknown =>
+      'Teachers, administrative and support staff, entered on the tablet and synced as soon as the network returns.';
+
+  @override
+  String get hrFileOnline => 'Online';
+
+  @override
+  String get hrFileOffline => 'Offline';
+
+  @override
+  String hrFilePending(int count) {
+    return '$count pending';
   }
 
   @override
-  String get hrDashboardActionList => 'Staff list';
+  String hrFileFailedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sending failures',
+      one: '1 sending failure',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hrFilePendingShow => 'Show staff waiting to be sent';
+
+  @override
+  String get hrFilePendingChip => 'Waiting to be sent';
+
+  @override
+  String get hrFileTileTeachers => 'Teachers';
+
+  @override
+  String get hrFileTileAdministrative => 'Administrative';
+
+  @override
+  String get hrFileTileAdministrativeShort => 'Admin.';
+
+  @override
+  String get hrFileTileSupport => 'Support staff';
+
+  @override
+  String get hrFileTileSupportShort => 'Support';
+
+  @override
+  String hrFileCountPermanent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count permanent',
+      one: '1 permanent',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hrFileCountVacataire(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hourly',
+      one: '1 hourly',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hrFileCountConventionne(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count state-paid',
+      one: '1 state-paid',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hrFileCountNoContract(int count) {
+    return '$count without contract';
+  }
+
+  @override
+  String get hrFileContractFilter => 'Filter by contract';
+
+  @override
+  String get hrFilePermanents => 'Permanent';
+
+  @override
+  String get hrFileVacataires => 'Hourly';
+
+  @override
+  String get hrFileConventionnes => 'State-paid';
+
+  @override
+  String get hrFileNoContract => 'No contract yet';
+
+  @override
+  String get hrFileCategoryAll => 'All';
+
+  @override
+  String get hrFileSyncShort => 'Synced';
+
+  @override
+  String get hrFileSending => 'Sending…';
+
+  @override
+  String get hrFileLegendSending => 'sending';
+
+  @override
+  String hrFileResendA11y(String name) {
+    return 'Retry sending $name';
+  }
+
+  @override
+  String get hrFileResendNothing =>
+      'Nothing to resend: open the record to fix what the server refused.';
+
+  @override
+  String get hrFileResendFailed =>
+      'The tablet could not restart the sending. Try again.';
+
+  @override
+  String get hrFileLoading => 'Loading the staff file';
+
+  @override
+  String hrFileNoMatchText(String text) {
+    return 'No one matches “$text” with these filters. Check the spelling or widen the filters.';
+  }
+
+  @override
+  String get hrFileNoMatch => 'No staff member matches these filters.';
+
+  @override
+  String get hrFileEmptyMessage =>
+      'Record the first staff member: identity, contract, then administrative documents. Everything works offline.';
+
+  @override
+  String get hrFileErrorNever =>
+      'The staff file has never been downloaded to this tablet. Connect it once to fetch the records.';
+
+  @override
+  String get hrFileErrorSession =>
+      'Your session has expired. Offline entries stay on the tablet; sign in again to send them.';
+
+  @override
+  String get hrFileErrorForbidden =>
+      'Your profile does not allow viewing staff records. Ask your school administrator for access.';
+
+  @override
+  String get hrFileErrorServerTitle => 'Server error';
+
+  @override
+  String get hrFileErrorServer =>
+      'The server could not return the staff file. Try again in a moment; if it persists, give the code to support.';
+
+  @override
+  String hrFileAdded(String name) {
+    return '$name added to the file';
+  }
+
+  @override
+  String get hrFileUpdated => 'Record updated';
+
+  @override
+  String hrFileDocumentAdded(String label) {
+    return '$label added to the record';
+  }
+
+  @override
+  String get hrFileSavedOnline =>
+      'Saved on the tablet · being sent to the server';
+
+  @override
+  String get hrFileSavedOffline =>
+      'Saved on the tablet — will be sent when the network returns';
+
+  @override
+  String hrFileSavedProvisional(String number) {
+    return 'Saved on the tablet · provisional number $number — will be sent when the network returns';
+  }
+
+  @override
+  String get hrFileDocumentSending => 'Being sent to the server';
+
+  @override
+  String get hrFileDocumentStored => 'Stored on the tablet';
 
   @override
   String get hrDashboardActionOpenFile => 'Open the file';
@@ -17762,17 +17709,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrKpiSeniorityNone => 'no entry date';
 
   @override
-  String hrKpiSeniorityExcluded(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count without entry date, not averaged',
-      one: '1 without entry date, not averaged',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String hrSeniorityYears(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -17799,17 +17735,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrSyncPendingBody =>
-      'Records or documents entered offline: they will reach the server when the network is back. They are not counted here yet — figures, list and PDF are the server\'s.';
-
-  @override
-  String get hrByCategoryTitle => 'By category';
-
-  @override
-  String get hrByCategoryHint => 'Tap a row to see these staff';
-
-  @override
-  String get hrFilterActive => 'active filter';
+  String hrSyncPendingBody(String source) {
+    String _temp0 = intl.Intl.selectLogic(source, {
+      'server':
+          'Records or documents entered offline: they will reach the server when the network is back. They are not counted here yet — figures, list and PDF are the server\'s.',
+      'tablet':
+          'Records or documents entered offline: they will reach the server when the network is back. They are already counted here — figures and list are this tablet\'s.',
+      'other':
+          'Records or documents entered offline: they will reach the server when the network is back.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get hrCategoryUnknown => 'Not stated';
@@ -17849,7 +17785,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrRosterScopeAll => 'all staff';
 
   @override
-  String get hrRosterScopeSearch => 'search';
+  String hrRosterScopeSearch(String text) {
+    return '“$text”';
+  }
 
   @override
   String get hrRosterSearchLabel => 'Search staff';
@@ -17861,32 +17799,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrCategoryFilterLabel => 'Category';
 
   @override
-  String hrCategoryAllCount(int count) {
-    return 'All · $count';
-  }
-
-  @override
-  String hrCategoryOptionCount(String label, int count) {
-    return '$label · $count';
-  }
-
-  @override
-  String get hrSortLabel => 'Order';
-
-  @override
-  String get hrSortName => 'Sort: name';
-
-  @override
-  String get hrSortOldest => 'Sort: longest-serving';
-
-  @override
-  String get hrSortNewest => 'Sort: most recent';
-
-  @override
   String get hrRosterPdf => 'PDF';
-
-  @override
-  String get hrRosterPdfTooltip => 'Download the list as shown, as a PDF';
 
   @override
   String hrRosterSince(String date) {
@@ -17910,13 +17823,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrRosterShowAll => 'Show all';
 
   @override
-  String get hrRosterFooter => 'Tap a staff member to open their record';
-
-  @override
-  String get hrDashboardFootnote =>
-      'Attendance and payroll have their own modules: HR · Attendance and HR · Payroll.';
-
-  @override
   String get hrDashboardEmptyTitle => 'No staff on file';
 
   @override
@@ -17925,10 +17831,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hrDashboardEmptyAction => 'Add a staff member';
-
-  @override
-  String get hrFileSubtitle =>
-      'Teachers, administrative and support staff — entered on the tablet, synced as soon as the network returns.';
 
   @override
   String hrFileFooterAll(int count) {
@@ -17962,9 +17864,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staffTableSortDescending => 'Sorted Z to A; tap to reverse';
 
   @override
-  String get hrSortNameDescending => 'Sort: name (Z to A)';
-
-  @override
   String get hrAgentNotFoundTitle => 'Staff member not found';
 
   @override
@@ -17975,7 +17874,549 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrAgentNotFoundAction => 'Back to staff';
 
   @override
-  String get hrDashboardSubtitleBare => 'Who works at the school';
+  String hrAgentStep(int step) {
+    return 'Step $step';
+  }
+
+  @override
+  String hrAgentStepOf(int step, int total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String hrAgentSectionOf(String section, int step, int total) {
+    return '$section, section $step of $total';
+  }
+
+  @override
+  String get hrAgentToFix => 'to fix';
+
+  @override
+  String get hrAgentSectionsLabel => 'File sections';
+
+  @override
+  String get hrAgentIdentityPhrase =>
+      'Who the staff member is and how to reach them';
+
+  @override
+  String get hrAgentAddressPhrase => 'Where they live in Kinshasa';
+
+  @override
+  String get hrAgentJobPhrase =>
+      'Their role at the school and how they are paid';
+
+  @override
+  String get hrAgentDocumentsPhrase => 'Their training and administrative file';
+
+  @override
+  String hrAgentFormerNumber(String number) {
+    return 'formerly $number';
+  }
+
+  @override
+  String get hrAgentRetry => 'Try again';
+
+  @override
+  String hrAgentRefused(String reason) {
+    return 'Record refused by the server: $reason';
+  }
+
+  @override
+  String get hrAgentSeniorityLabel => 'Seniority';
+
+  @override
+  String hrAgentYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count years',
+      one: '1 year',
+      zero: '0 years',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hrAgentMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count months',
+      one: '1 month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hrAgentLastNameHint => 'Mbuyi';
+
+  @override
+  String get hrAgentMiddleNameHint => 'Kalombo';
+
+  @override
+  String get hrAgentFirstNameHint => 'Jean-Pierre';
+
+  @override
+  String get hrAgentOptional => 'optional';
+
+  @override
+  String hrAgentDuplicateName(String name, String details) {
+    return 'A staff member already has this name: $name ($details). Check that this is not a duplicate before continuing.';
+  }
+
+  @override
+  String hrAgentDuplicatePhone(String name, String details) {
+    return 'A staff member already has this phone number: $name ($details). Check that this is not a duplicate before continuing.';
+  }
+
+  @override
+  String hrAgentPostalCode(String code) {
+    return 'Postal code · $code';
+  }
+
+  @override
+  String get hrAgentPostalCodeNone => 'No postal code for “others”.';
+
+  @override
+  String get hrAgentPickDistrict => 'Select a district';
+
+  @override
+  String get hrAgentPickMunicipality => 'Select a municipality';
+
+  @override
+  String get hrAgentPickNeighborhood => 'Select a neighbourhood';
+
+  @override
+  String get hrAgentAddressExtra => 'Additional address';
+
+  @override
+  String get hrAgentPickCategory => 'Choose a category';
+
+  @override
+  String get hrAgentBranches => 'Subjects taught';
+
+  @override
+  String get hrAgentBranchFirst => 'Type the first letters: math, fren, chem…';
+
+  @override
+  String get hrAgentBranchMore => 'Add a subject…';
+
+  @override
+  String get hrAgentBranchKeepTyping => 'One more letter to show the subjects…';
+
+  @override
+  String hrAgentBranchFree(String text) {
+    return 'Add “$text”';
+  }
+
+  @override
+  String hrAgentBranchRemove(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String get hrAgentContractBlock => 'Contract status & pay';
+
+  @override
+  String get hrAgentContractBlockHint =>
+      'The status sets how they are paid and which documents are required';
+
+  @override
+  String get hrAgentVacataire => 'Temporary / Service provider';
+
+  @override
+  String get hrAgentPermanentPhrase =>
+      'Employed by the school, paid monthly on a base salary.';
+
+  @override
+  String get hrAgentVacatairePhrase =>
+      'Paid for the hours actually worked (Attendance) or a flat fee.';
+
+  @override
+  String get hrAgentConventionnePhrase =>
+      'Paid by the State (SECOPE number); the school adds a local bonus.';
+
+  @override
+  String get hrAgentSalary => 'Monthly base salary';
+
+  @override
+  String get hrAgentHourlyRate => 'Hourly rate';
+
+  @override
+  String get hrAgentFlat => 'Monthly flat fee';
+
+  @override
+  String get hrAgentPayMode => 'Pay mode';
+
+  @override
+  String get hrAgentMode => 'Mode';
+
+  @override
+  String get hrAgentHours => 'Hours worked';
+
+  @override
+  String hrAgentPerHour(String amount) {
+    return '$amount / hour';
+  }
+
+  @override
+  String get hrAgentHoursInfo =>
+      'Hours will be taken automatically from Attendance for payroll.';
+
+  @override
+  String get hrAgentBonus => 'School’s local bonus';
+
+  @override
+  String get hrAgentPayrollInfo =>
+      'Bonuses, advances and deductions (IPR, CNSS) are handled in Payroll.';
+
+  @override
+  String get hrAgentSalaryRequired => 'Base salary required';
+
+  @override
+  String get hrAgentRateRequired => 'Hourly rate required';
+
+  @override
+  String get hrAgentFlatRequired => 'Flat fee required';
+
+  @override
+  String get hrAgentSecopeRequired => 'SECOPE number required';
+
+  @override
+  String get hrAgentEffectiveFrom => 'Effective from';
+
+  @override
+  String get hrAgentEndsOn => 'Planned end';
+
+  @override
+  String hrAgentPayWarning(String month) {
+    return 'Payroll for $month will be calculated entirely on this contract.';
+  }
+
+  @override
+  String get hrAgentCorrectionInfo =>
+      'A contract already starts on this date: it will be corrected, not added.';
+
+  @override
+  String hrAgentEndMoved(String date) {
+    return 'The current contract will end on $date.';
+  }
+
+  @override
+  String get hrAgentEndRemoved =>
+      'The current contract will no longer have an end date.';
+
+  @override
+  String hrAgentPreviousResumes(String date, String start) {
+    return 'After $date, the contract started on $start will apply again. To avoid this, leave the end date empty.';
+  }
+
+  @override
+  String get hrAgentRefusalDiscard => 'Dismiss';
+
+  @override
+  String get hrAgentRefusalDiscarded => 'Rejection dismissed';
+
+  @override
+  String get hrAgentCorrectionReason => 'Reason for the correction';
+
+  @override
+  String get hrAgentAmountsHidden => 'This account cannot see pay.';
+
+  @override
+  String get hrAgentAmountsMissing => 'Pay not received on this tablet yet.';
+
+  @override
+  String get hrAgentNoContract =>
+      'No contract set. Use “Edit profile” to set one.';
+
+  @override
+  String get hrAgentNoContractRead =>
+      'No contract set: whoever manages payroll will do it.';
+
+  @override
+  String get hrAgentHistory => 'Contract history';
+
+  @override
+  String hrAgentHistoryEntry(String job, String contract) {
+    return 'Joined — $job, $contract';
+  }
+
+  @override
+  String hrAgentHistoryChange(String contract) {
+    return 'Status change → $contract';
+  }
+
+  @override
+  String hrAgentHistoryTerms(String contract) {
+    return 'New terms — $contract';
+  }
+
+  @override
+  String get hrAgentPeriodUpcoming => 'Upcoming';
+
+  @override
+  String get hrAgentPeriodCorrected => 'Corrected';
+
+  @override
+  String hrAgentPeriodReason(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get hrAgentPeriodCancel => 'Cancel this period';
+
+  @override
+  String get hrAgentDiplomaTitle => 'Title / option';
+
+  @override
+  String get hrAgentDiplomasNone =>
+      'No diploma recorded. Use “Edit profile” to add one.';
+
+  @override
+  String get hrAgentDocuments => 'Administrative documents';
+
+  @override
+  String get hrAgentDocumentsHint => 'Each document syncs separately';
+
+  @override
+  String get hrAgentFileComplete => 'Administrative file complete';
+
+  @override
+  String hrAgentFileMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count missing documents',
+      one: '1 missing document',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hrAgentFileFor(String contract, int done, int total) {
+    return 'Documents required for a $contract staff member — $done of $total on file.';
+  }
+
+  @override
+  String hrAgentFileForAll(int done, int total) {
+    return 'Documents required of every staff member — $done of $total on file.';
+  }
+
+  @override
+  String get hrAgentDocumentMissing => 'Missing';
+
+  @override
+  String hrAgentDocumentScanned(String date) {
+    return 'Scanned on $date';
+  }
+
+  @override
+  String hrAgentDocumentImported(String date) {
+    return 'Imported on $date';
+  }
+
+  @override
+  String hrAgentDocumentImportedFile(String date, String file) {
+    return 'Imported on $date · $file';
+  }
+
+  @override
+  String hrAgentDocumentRefused(String details) {
+    return '$details — refused, the document stays on the tablet';
+  }
+
+  @override
+  String get hrAgentDocumentHeld =>
+      'Attached: it will be filed with the record';
+
+  @override
+  String get hrAgentDocumentImport => 'Import a file';
+
+  @override
+  String get hrAgentDocumentScan => 'Scan';
+
+  @override
+  String hrAgentDocumentAdded(String document) {
+    return '$document added to the file';
+  }
+
+  @override
+  String hrAgentDocumentRetried(String document) {
+    return '$document queued again';
+  }
+
+  @override
+  String get hrAgentHelpIdentity =>
+      'Valid voter card, passport or driving licence.';
+
+  @override
+  String get hrAgentHelpDiploma =>
+      'The diploma for the highest level declared.';
+
+  @override
+  String get hrAgentHelpAppointment => 'Signed by the owner or the management.';
+
+  @override
+  String get hrAgentHelpDecree => 'The State act carrying the SECOPE number.';
+
+  @override
+  String get hrAgentHelpEmployment =>
+      'Signed by the staff member and the school.';
+
+  @override
+  String get hrAgentHelpService => 'States the hours or the flat fee.';
+
+  @override
+  String get hrAgentPickContractFirst =>
+      'Choose the contract status first (step 3).';
+
+  @override
+  String get hrAgentCamera => 'Scanning';
+
+  @override
+  String get hrAgentCameraTip =>
+      'Lay the document flat, well lit, with all four corners in the frame';
+
+  @override
+  String get hrAgentCameraShoot => 'Capture';
+
+  @override
+  String get hrAgentCameraRetake => 'Retake';
+
+  @override
+  String get hrAgentCameraAttach => 'Attach to file';
+
+  @override
+  String get hrAgentCameraOff => 'Camera unavailable';
+
+  @override
+  String get hrAgentCameraOffMessage =>
+      'Import the document from a file on the device.';
+
+  @override
+  String get hrAgentCameraFailed => 'The photo could not be taken. Try again.';
+
+  @override
+  String get hrAgentCameraPreview => 'Photo of the document';
+
+  @override
+  String get hrAgentClose => 'Close';
+
+  @override
+  String get hrAgentContinue => 'Continue';
+
+  @override
+  String get hrAgentViewing => 'Viewing';
+
+  @override
+  String get hrAgentStepDone => 'Step complete';
+
+  @override
+  String hrAgentToComplete(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fields to complete',
+      one: '1 field to complete',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hrAgentDraft => 'Draft';
+
+  @override
+  String get hrAgentUnsaved => 'Unsaved changes';
+
+  @override
+  String get hrAgentUnchanged => 'No changes to save';
+
+  @override
+  String get hrAgentContractFailed =>
+      'The record is saved, but not the contract. Try again: your entry is kept.';
+
+  @override
+  String get hrAgentLeaveTitle => 'Leave the new record?';
+
+  @override
+  String get hrAgentLeaveMessage =>
+      'The staff member is not saved yet. The draft stays on this tablet, for your account only; document photos will have to be taken again.';
+
+  @override
+  String get hrAgentLeaveKeep => 'Keep the draft';
+
+  @override
+  String get hrAgentLeaveDiscard => 'Discard';
+
+  @override
+  String get hrAgentLeaveStay => 'Keep editing';
+
+  @override
+  String get hrAgentDraftRestored =>
+      'Draft restored: your previous entry is back.';
+
+  @override
+  String get hrAgentDraftOffered =>
+      'An unfinished new record is waiting on this tablet.';
+
+  @override
+  String get hrAgentDraftRestart => 'Start over';
+
+  @override
+  String get hrAgentDraftResume => 'Resume';
+
+  @override
+  String get hrAgentDraftDelete => 'Delete';
+
+  @override
+  String get hrAgentDocumentUnfiled =>
+      'Not saved on this tablet. The document is kept while this record stays open.';
+
+  @override
+  String hrAgentUnfiled(int count, String documents) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Documents not saved: $documents',
+      one: 'Document not saved: $documents',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hrAgentLeaveUnfiled(int count, String documents) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'These documents are not saved and will be lost: $documents.',
+      one: 'This document is not saved and will be lost: $documents.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hrAgentLeaveReplaces =>
+      'Keeping this entry will replace the draft already waiting on this tablet.';
+
+  @override
+  String get hrAgentRestartTitle => 'Start over?';
+
+  @override
+  String get hrAgentRestartMessage =>
+      'The draft and everything you have entered since will be erased.';
+
+  @override
+  String get hrAgentContractRestored =>
+      'The staff member is saved, but not their contract. Your entry has been restored: it still has to be saved.';
+
+  @override
+  String get hrAgentLoading => 'Loading the record…';
+
+  @override
+  String hrAgentClearDate(String field) {
+    return 'Clear the date · $field';
+  }
 
   @override
   String get hrRosterLoading => 'Loading the staff list';
@@ -41283,4 +41724,195 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get depRecAlreadyOpened =>
       'The series was already open: its rhythm has not changed. To end it, stop it from its details.';
+
+  @override
+  String get hrDashTitle => 'Who works at the school?';
+
+  @override
+  String hrDashYear(String year) {
+    return 'year $year';
+  }
+
+  @override
+  String hrDashAverage(String value) {
+    return 'average seniority $value years';
+  }
+
+  @override
+  String get hrDashTileFiles => 'Files to complete';
+
+  @override
+  String get hrDashTileFilesShort => 'Files';
+
+  @override
+  String get hrDashTileFilesSome => 'documents missing from the file';
+
+  @override
+  String get hrDashTileFilesNone => 'every file is complete';
+
+  @override
+  String get hrDashTileSeniorityShort => 'Seniority';
+
+  @override
+  String hrDashNew(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new this year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hrDashNewShort(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hrBandUnderTwoShort => '< 2 years';
+
+  @override
+  String get hrBandOverTenShort => '> 10 years';
+
+  @override
+  String get hrDashViewOverview => 'Overview';
+
+  @override
+  String get hrDashViewOverviewShort => 'View';
+
+  @override
+  String get hrDashViewListShort => 'List';
+
+  @override
+  String get hrDashViewsA11y => 'Staff dashboard views';
+
+  @override
+  String get hrDashCategoryTitle => 'By category';
+
+  @override
+  String get hrDashCategoryHint => 'Tap a row to see these staff members';
+
+  @override
+  String hrDashShare(int percent) {
+    return '$percent% of total';
+  }
+
+  @override
+  String get hrDashSeniorityTitle => 'Seniority';
+
+  @override
+  String get hrDashSeniorityHint =>
+      'Since joining the school · tap a band to see these staff members';
+
+  @override
+  String hrDashSeniorityUndated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count staff members without a start date are in no band',
+      one: '1 staff member without a start date is in no band',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hrBandUnderTwo => 'Under 2 years';
+
+  @override
+  String get hrBandTwoToFive => '2 to 5 years';
+
+  @override
+  String get hrBandSixToTen => '6 to 10 years';
+
+  @override
+  String get hrBandOverTen => 'Over 10 years';
+
+  @override
+  String get hrDashFilesTitle => 'Administrative files';
+
+  @override
+  String get hrDashFilesHint => 'Documents received per staff member';
+
+  @override
+  String hrDashFilesPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String hrDashFilesDetail(int complete, int total) {
+    return 'of files are complete · $complete of $total';
+  }
+
+  @override
+  String hrDashFilesSee(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'See the $count files to complete',
+      one: 'See the file to complete',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hrDashNote =>
+      'Attendance and payroll have their own modules: *HR · Attendance* for clocking and punctuality, *HR · Payroll* for salaries, advances and loans.';
+
+  @override
+  String get hrDashTablet =>
+      'Offline · figures computed on this tablet, pending entries included';
+
+  @override
+  String get hrDashAll => 'All';
+
+  @override
+  String get hrDashSortA11y => 'Sort';
+
+  @override
+  String get hrDashSortName => 'Name';
+
+  @override
+  String get hrDashSortOldest => 'Longest serving';
+
+  @override
+  String get hrDashSortNewest => 'Most recent';
+
+  @override
+  String get hrDashIncompleteChip => 'Incomplete file';
+
+  @override
+  String get hrDashClearChip => 'Remove this filter';
+
+  @override
+  String get hrDashClearFilters => 'Clear filters';
+
+  @override
+  String hrDashRange(int from, int to, int total) {
+    return '$from–$to of $total staff';
+  }
+
+  @override
+  String get hrDashPdfReady => 'PDF ready';
+
+  @override
+  String hrDashPdfReadyNotice(String agents) {
+    return 'PDF ready to print or save · $agents';
+  }
+
+  @override
+  String get hrDashLoading => 'Loading the staff figures';
+
+  @override
+  String get hrLegendSynced => 'synced';
+
+  @override
+  String get hrLegendPending => 'on the tablet';
+
+  @override
+  String get hrLegendFailed => 'sending failed';
 }

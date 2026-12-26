@@ -3,8 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/core/components/banners/kuba_banner_pill.dart';
+import 'package:school_app_flutter/core/components/dashboard/banner_tile.dart';
+import 'package:school_app_flutter/features/hr_personnel/domain/hr_seniority_band.dart';
+import 'package:school_app_flutter/features/hr_personnel/presentation/widgets/dash/hr_roster_table.dart';
 import 'package:school_app_flutter/core/components/buttons/eteelo_export_button.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_file_snapshot.dart';
 import 'package:school_app_flutter/core/components/status/record_sync_pill.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
@@ -15,11 +20,7 @@ import 'package:school_app_flutter/features/hr_personnel/presentation/bloc/dashb
 import 'package:school_app_flutter/features/hr_personnel/presentation/pages/hr_dashboard_page.dart';
 import 'package:school_app_flutter/core/components/avatars/person_avatar.dart';
 import 'package:school_app_flutter/core/components/avatars/person_sync_avatar.dart';
-import 'package:school_app_flutter/core/components/tables/index.dart';
-import 'package:school_app_flutter/core/components/cards/eteelo_stats_card.dart';
-import 'package:school_app_flutter/core/components/charts/eteelo_kpi_card.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_staff_member_row.dart';
-import 'package:school_app_flutter/features/hr_personnel/presentation/widgets/dashboard/hr_sync_insight.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_enums.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/widgets/states/hr_dashboard_results_error_state.dart';
 
@@ -35,6 +36,7 @@ void main() {
       'a',
       lastName: 'KALALA',
       firstName: 'Didier',
+      dossier: const HrDossierCount(provided: 2, required: 5),
       seniorityYears: 3,
       contractKind: StaffContractKind.vacataire,
     ),
@@ -56,9 +58,20 @@ void main() {
     ),
   ];
 
+  List<BannerTile> tiles(WidgetTester tester) =>
+      tester.widgetList<BannerTile>(find.byType(BannerTile)).toList();
+
+  Future<void> showList(WidgetTester tester) async {
+    await tester.tap(find.text('Qui sont-ils').first);
+    await tester.pumpAndSettle();
+  }
+
+  EteeloExportButton pdf(WidgetTester tester) =>
+      tester.widget<EteeloExportButton>(find.byType(EteeloExportButton));
+
   List<String> rosterIds(WidgetTester tester) => [
     for (final row
-        in tester.widget<DataTableView>(find.byType(DataTableView)).rows)
+        in tester.widget<HrRosterTable>(find.byType(HrRosterTable)).rows)
       row.id,
   ];
 
@@ -66,7 +79,7 @@ void main() {
   RecordSyncState? syncOf(WidgetTester tester, String id) => tester
       .widgetList<PersonSyncAvatar>(
         find.descendant(
-          of: find.byType(DataTableView),
+          of: find.byType(HrRosterTable),
           matching: find.byType(PersonSyncAvatar),
         ),
       )
@@ -77,26 +90,102 @@ void main() {
   HrStaffMembersCubit members(WidgetTester tester) =>
       tester.element(find.byType(HrDashboardScreen)).read();
 
-  testWidgets('les trois indicateurs sont ceux du serveur', (tester) async {
+  testWidgets('le bandeau : la question, et quatre chiffres du serveur', (
+    tester,
+  ) async {
     final server = FakeHrStaffDashboard(rows)
       ..statsOverride = statsOf(rows).withDean;
     await pumpHrDashboard(tester, server: server);
 
-    // Trois pavés pleins : l'icône et le libellé sur une ligne.
-    final cards = tester.widgetList<EteeloKpiCard>(find.byType(EteeloKpiCard));
-    expect(cards.map((card) => card.data.isFilled), [true, true, true]);
-    expect(find.text('EFFECTIF'), findsOneWidget);
-    expect(find.text('ENSEIGNANTS'), findsOneWidget);
-    expect(find.text('2 femmes · 1 homme'), findsOneWidget);
-    expect(find.text('67 % · 1 hors enseignement'), findsOneWidget);
+    expect(find.text("Qui travaille à l'école ?"), findsOneWidget);
     // (3 + 8 + 16) / 3 = 9,0
-    expect(find.text('9,0 ans'), findsOneWidget);
-    expect(find.text('doyen : Béatrice ÉLONGO · 16 ans'), findsOneWidget);
     expect(
-      find.text("Qui travaille à l'école · 3 agents · année 2026-2027"),
+      find.text('3 agents · année 2026-2027 · ancienneté moyenne 9,0 ans'),
       findsOneWidget,
     );
+    expect(tiles(tester).map((t) => t.label), [
+      'Effectif',
+      'Enseignants',
+      'Dossiers à compléter',
+      'Ancienneté moyenne',
+    ]);
+    expect(tiles(tester).map((t) => t.detail), [
+      '2 femmes · 1 homme',
+      '67 % · 1 hors enseignement',
+      'pièces manquantes au dossier',
+      'doyen : ÉLONGO · 16 ans',
+    ]);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('chaque panneau ouvre la liste sur son seul critère, du bon '
+      'nombre', (tester) async {
+    final server = FakeHrStaffDashboard(rows);
+    await pumpHrDashboard(tester, server: server);
+
+    Future<void> open(
+      String label,
+      HrRosterQuery query,
+      List<String> ids,
+    ) async {
+      await tester.tap(find.text("Vue d'ensemble"));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text(label).first);
+      await tester.tap(find.text(label).first);
+      await tester.pumpAndSettle();
+      expect(server.asked.last, (query, 0));
+      expect(rosterIds(tester), ids);
+    }
+
+    await open(
+      'Plus de 10 ans',
+      const HrRosterQuery(seniority: HrSeniorityBand.overTen),
+      ['c'],
+    );
+    expect(find.text('1 agent · Plus de 10 ans'), findsOneWidget);
+    await open(
+      'Administratif',
+      const HrRosterQuery(category: HrCategoryKey.administrative),
+      ['c'],
+    );
+    await open(
+      'Voir le dossier à compléter',
+      const HrRosterQuery(incompleteOnly: true),
+      ['a'],
+    );
+    expect(find.text('Dossier incomplet'), findsOneWidget);
+    await tester.tap(find.byTooltip('Retirer ce filtre'));
+    await tester.pumpAndSettle();
+    expect(rosterIds(tester), hasLength(3));
+  });
+
+  testWidgets('retoucher une tuile retire son filtre', (tester) async {
+    final server = FakeHrStaffDashboard(rows);
+    await pumpHrDashboard(tester, server: server);
+
+    await tester.tap(find.text('Enseignants'));
+    await tester.pumpAndSettle();
+    expect(tiles(tester)[1].selected, isTrue);
+    expect(rosterIds(tester), ['a', 'b']);
+
+    await tester.tap(find.text('Enseignants'));
+    await tester.pumpAndSettle();
+    expect(tiles(tester)[1].selected, isFalse);
+    expect(rosterIds(tester), hasLength(3));
+  });
+
+  testWidgets('sans réseau, les chiffres de la tablette se disent tels et ne '
+      's\'impriment pas', (tester) async {
+    final server = FakeHrStaffDashboard(rows)
+      ..statsOverride = countedOnTablet(statsOf(rows));
+    await pumpHrDashboard(tester, server: server);
+
+    expect(find.textContaining('Sans réseau'), findsOneWidget);
+    // Les pièces ne sont pas connues : ni tuile, ni panneau.
+    expect(tiles(tester), hasLength(3));
+    expect(find.text('Dossiers administratifs'), findsNothing);
+    await showList(tester);
+    expect(pdf(tester).onPressed, isNull);
   });
 
   testWidgets('la première page part triée par nom, sans critère', (
@@ -104,58 +193,38 @@ void main() {
   ) async {
     final server = FakeHrStaffDashboard(rows);
     await pumpHrDashboard(tester, server: server);
+    await showList(tester);
 
-    expect(server.asked.first, (HrRosterQuery.none, 0));
+    expect(server.asked, [(HrRosterQuery.none, 0)]);
     expect(rosterIds(tester), ['a', 'b', 'c']);
     expect(find.text('3 agents · tout le personnel'), findsOneWidget);
+    expect(find.text('1–3 sur 3 agents'), findsOneWidget);
   });
 
-  testWidgets('le tableau des reçus : teinté, une colonne par fait', (
-    tester,
-  ) async {
+  testWidgets('le dossier connu ouvre sa colonne', (tester) async {
     await pumpHrDashboard(tester, server: FakeHrStaffDashboard(rows));
-
-    // Toutes les sections teintées, comme à la Boutique.
+    await showList(tester);
     expect(
-      tester
-          .widgetList<EteeloStatsCard>(find.byType(EteeloStatsCard))
-          .map((card) => card.tone),
-      everyElement(isNotNull),
+      find.text('DOSSIER').evaluate().length +
+          find.text('Dossier').evaluate().length,
+      1,
     );
-    final table = tester.widget<DataTableView>(find.byType(DataTableView));
-    expect(table.config.tone, isNotNull);
-    expect(table.config.phoneLayout, DataTablePhoneLayout.cards);
-    // Sans `hr.document.read`, le serveur tait le dossier : pas de colonne.
-    expect(table.config.columns.map((column) => column.label), [
-      'Agent',
-      'Catégorie',
-      'Contrat',
-      'Ancienneté',
-    ]);
-  });
+    expect(find.text('2/5'), findsOneWidget);
 
-  testWidgets('le dossier fourni ouvre sa colonne', (tester) async {
     await pumpHrDashboard(
       tester,
-      server: FakeHrStaffDashboard([
-        serverRow('a', dossier: const HrDossierCount(provided: 2, required: 5)),
-        serverRow('b', lastName: 'MBUYI'),
-      ]),
+      server: FakeHrStaffDashboard([serverRow('b', lastName: 'MBUYI')]),
     );
-
-    final table = tester.widget<DataTableView>(find.byType(DataTableView));
-    expect(table.config.columns.last.label, 'Dossier');
-    // Chaque ligne garde une cellule par colonne, même sans compte.
-    expect(table.rows.map((row) => row.cells.length), [5, 5]);
-    expect(find.byTooltip('2 pièce(s) sur 5 au dossier'), findsOneWidget);
+    await showList(tester);
+    expect(find.text('Dossier'), findsNothing);
   });
 
-  testWidgets('rien en attente : pas d\'alerte', (tester) async {
+  testWidgets('rien en attente : pas de pastille au bandeau', (tester) async {
     await pumpHrDashboard(tester, server: FakeHrStaffDashboard(rows));
-    expect(find.byType(HrSyncInsight), findsNothing);
+    expect(find.byType(KubaBannerPill), findsNothing);
   });
 
-  testWidgets('une fiche hors ligne lève l\'alerte et marque sa ligne', (
+  testWidgets('une fiche hors ligne se dit au bandeau et marque sa ligne', (
     tester,
   ) async {
     await pumpHrDashboard(
@@ -163,29 +232,29 @@ void main() {
       server: FakeHrStaffDashboard(rows),
       local: snapshotOf([agent('a', syncState: RecordSyncState.pending)]),
     );
-
-    expect(find.byType(HrSyncInsight), findsOneWidget);
     expect(find.text('1 modification encore sur la tablette'), findsOneWidget);
+
+    await showList(tester);
     expect(syncOf(tester, 'a'), RecordSyncState.pending);
     expect(syncOf(tester, 'b'), RecordSyncState.synced);
   });
 
-  testWidgets('taper une catégorie la demande au serveur ; re-taper la '
-      'retire', (tester) async {
+  testWidgets('une catégorie du rail filtre la liste, « Tous » la rend', (
+    tester,
+  ) async {
     final server = FakeHrStaffDashboard(rows);
     await pumpHrDashboard(tester, server: server);
+    await showList(tester);
 
     await tester.tap(find.text('Administratif').first);
     await tester.pumpAndSettle();
     expect(server.asked.last.$1.category, HrCategoryKey.administrative);
     expect(rosterIds(tester), ['c']);
-    expect(find.text('filtre actif'), findsOneWidget);
     expect(find.text('1 agent · Administratif'), findsOneWidget);
 
-    await tester.tap(find.text('Administratif').first);
+    await tester.tap(find.text('Tous'));
     await tester.pumpAndSettle();
     expect(rosterIds(tester), hasLength(3));
-    expect(find.text('filtre actif'), findsNothing);
   });
 
   testWidgets('la recherche part au serveur, de la première page', (
@@ -193,6 +262,7 @@ void main() {
   ) async {
     final server = FakeHrStaffDashboard(rows);
     await pumpHrDashboard(tester, server: server);
+    await showList(tester);
 
     await tester.enterText(find.byType(EditableText).first, 'ruth');
     await tester.pump();
@@ -203,14 +273,25 @@ void main() {
   });
 
   testWidgets('l\'ordre choisi part au serveur', (tester) async {
-    final server = FakeHrStaffDashboard(rows);
+    final server = FakeHrStaffDashboard([
+      serverRow('m', lastName: 'ABEKA', entryDate: '2015-09-01'),
+      serverRow('n', lastName: 'BOPE', entryDate: '2024-09-01'),
+      serverRow('v', lastName: 'ZOLA', entryDate: '2001-09-01'),
+    ]);
     await pumpHrDashboard(tester, server: server);
+    await showList(tester);
 
-    await members(tester).setSort(HrRosterSort.nameDescending);
-    await tester.pump();
+    await tester.tap(find.text('Plus récents'));
+    await tester.pumpAndSettle();
 
-    expect(server.asked.last.$1.sort, HrRosterSort.nameDescending);
-    expect(rosterIds(tester), ['c', 'b', 'a']);
+    expect(server.asked.last.$1.sort, HrRosterSort.newest);
+    expect(server.asked.last.$2, 0);
+    expect(rosterIds(tester), ['n', 'm', 'v']);
+
+    await tester.tap(find.text('Nom'));
+    await tester.pumpAndSettle();
+    expect(server.asked.last.$1.sort, HrRosterSort.name);
+    expect(rosterIds(tester), ['m', 'n', 'v']);
   });
 
   testWidgets('par ancienneté : la date absente en fin de liste', (
@@ -222,9 +303,10 @@ void main() {
       serverRow('o', lastName: 'ANCIEN', entryDate: '2001-09-01'),
     ]);
     await pumpHrDashboard(tester, server: server);
+    await showList(tester);
 
-    await members(tester).setSort(HrRosterSort.oldest);
-    await tester.pump();
+    await tester.tap(find.text('Plus anciens'));
+    await tester.pumpAndSettle();
 
     expect(server.asked.last.$1.sort, HrRosterSort.oldest);
     expect(rosterIds(tester), ['o', 'r', 'x']);
@@ -234,6 +316,7 @@ void main() {
     tester,
   ) async {
     await pumpHrDashboard(tester, server: FakeHrStaffDashboard(rows));
+    await showList(tester);
 
     await tester.enterText(find.byType(EditableText).first, 'introuvable');
     await tester.pump();
@@ -241,7 +324,7 @@ void main() {
 
     expect(find.text('Aucun agent ne correspond'), findsOneWidget);
     final pdf = tester.widget<EteeloExportButton>(
-      find.widgetWithText(EteeloExportButton, 'PDF'),
+      find.byType(EteeloExportButton),
     );
     expect(pdf.onPressed, isNull);
 
@@ -256,37 +339,41 @@ void main() {
   ) async {
     final server = FakeHrStaffDashboard(rows);
     await pumpHrDashboard(tester, server: server);
-    await members(tester).setCategory(HrCategoryKey.teacher);
-    await tester.pump();
+    await showList(tester);
+    await tester.tap(find.bySemanticsLabel('Enseignant, 2'));
+    await tester.pumpAndSettle();
 
-    await tester.tap(find.widgetWithText(EteeloExportButton, 'PDF'));
+    await tester.tap(find.byType(EteeloExportButton));
     await tester.pump();
 
     expect(server.printed, [
       const HrRosterQuery(category: HrCategoryKey.teacher),
     ]);
+    // La durée minimale du bouton, puis « PDF prêt », se dénouent.
+    await tester.pump(AppMotion.exportBusyMin);
+    await tester.pump(AppMotion.exportDoneHold);
   });
 
-  testWidgets('au-delà de 20 agents, la liste se lit page par page', (
+  testWidgets('au-delà de 12 agents, la liste se lit page par page', (
     tester,
   ) async {
     final many = [
-      for (var i = 0; i < 25; i++)
+      for (var i = 0; i < 15; i++)
         serverRow('m$i', lastName: 'AGENT ${i.toString().padLeft(2, '0')}'),
     ];
     final server = FakeHrStaffDashboard(many);
-    await pumpHrDashboard(tester, server: server, size: const Size(1280, 3200));
+    await pumpHrDashboard(tester, server: server, size: const Size(1280, 2400));
+    await showList(tester);
 
-    expect(rosterIds(tester), hasLength(20));
-    expect(find.text('Page 1 / 2'), findsOneWidget);
+    expect(rosterIds(tester), hasLength(12));
+    expect(find.text('1–12 sur 15 agents'), findsOneWidget);
 
-    await tester.ensureVisible(find.byTooltip('Page suivante'));
-    await tester.tap(find.byTooltip('Page suivante'));
-    await tester.pump();
-    await tester.pump();
+    await tester.tap(find.text('2').last);
+    await tester.pumpAndSettle();
 
     expect(server.asked.last.$2, 1);
-    expect(rosterIds(tester), hasLength(5));
+    expect(rosterIds(tester), hasLength(3));
+    expect(find.text('13–15 sur 15 agents'), findsOneWidget);
   });
 
   testWidgets('hors ligne : l\'erreur réseau, pas des zéros', (tester) async {
@@ -296,7 +383,7 @@ void main() {
 
     expect(find.byType(HrDashboardResultsErrorState), findsOneWidget);
     expect(find.text('Pas de connexion'), findsOneWidget);
-    expect(find.text('EFFECTIF'), findsNothing);
+    expect(find.text('Effectif'), findsNothing);
   });
 
   testWidgets('un sexe non renseigné se dit, la somme tient', (tester) async {
@@ -315,7 +402,7 @@ void main() {
     await pumpHrDashboard(tester, server: FakeHrStaffDashboard(const []));
 
     expect(find.text('Aucun agent dans le fichier'), findsOneWidget);
-    expect(find.text('Liste du personnel'), findsNothing);
+    expect(find.byType(BannerTile), findsNothing);
     expect(find.text('Ouvrir le fichier'), findsOneWidget);
   });
 
@@ -327,7 +414,7 @@ void main() {
       local: snapshotOf([agent('a', syncState: RecordSyncState.pending)]),
     );
 
-    expect(find.byType(HrSyncInsight), findsOneWidget);
+    expect(find.byType(KubaBannerPill), findsOneWidget);
     expect(find.text('Rien encore sur le serveur'), findsOneWidget);
     expect(find.text('Aucun agent dans le fichier'), findsNothing);
     expect(find.text('Ajouter un agent'), findsNothing);
@@ -339,14 +426,13 @@ void main() {
     final server = FakeHrStaffDashboard(rows)
       ..membersFailure = const ServerFailure('500');
     await pumpHrDashboard(tester, server: server);
+    await showList(tester);
 
-    expect(find.text('EFFECTIF'), findsOneWidget);
+    expect(find.text('Effectif'), findsOneWidget);
     expect(find.text('Le serveur n\'a pas répondu'), findsOneWidget);
     expect(
       tester
-          .widget<EteeloExportButton>(
-            find.widgetWithText(EteeloExportButton, 'PDF'),
-          )
+          .widget<EteeloExportButton>(find.byType(EteeloExportButton))
           .onPressed,
       isNull,
     );
@@ -378,19 +464,20 @@ void main() {
         server: FakeHrStaffDashboard(rows),
         source: source,
       );
+      await showList(tester);
 
       expect(rosterIds(tester), hasLength(3));
       // La légende de la carte garde ses pastilles ; aucune ligne n'en porte.
       expect(
         find.descendant(
-          of: find.byType(DataTableView),
+          of: find.byType(HrRosterTable),
           matching: find.byType(RecordSyncDot),
         ),
         findsNothing,
       );
       expect(
         find.descendant(
-          of: find.byType(DataTableView),
+          of: find.byType(HrRosterTable),
           matching: find.byType(PersonAvatar),
         ),
         findsNWidgets(3),
@@ -406,10 +493,12 @@ void main() {
         retryAfter: Duration(seconds: 30),
       );
     await pumpHrDashboard(tester, server: server);
+    await showList(tester);
 
-    await tester.tap(find.widgetWithText(EteeloExportButton, 'PDF'));
+    await tester.tap(find.byType(EteeloExportButton));
     await tester.pump();
-    await tester.pump();
+    await tester.pump(AppMotion.exportBusyMin);
+    await tester.pumpAndSettle();
 
     final waiting = find.widgetWithText(EteeloExportButton, 'Patientez…');
     expect(waiting, findsOneWidget);
@@ -425,20 +514,25 @@ void main() {
   testWidgets('pendant la frappe, le PDF n\'imprime pas l\'ancienne liste', (
     tester,
   ) async {
-    await pumpHrDashboard(tester, server: FakeHrStaffDashboard(rows));
-    members(tester).setText('ruth');
+    await pumpHrDashboard(
+      tester,
+      server: FakeHrStaffDashboard(rows),
+      debounce: HrStaffMembersCubit.defaultDebounce,
+    );
+    await showList(tester);
+    await tester.enterText(find.byType(EditableText).first, 'ruth');
+    // L'état part d'abord, l'image suit.
+    await tester.pump();
     await tester.pump();
 
     expect(
       tester
-          .widget<EteeloExportButton>(
-            find.widgetWithText(EteeloExportButton, 'PDF'),
-          )
+          .widget<EteeloExportButton>(find.byType(EteeloExportButton))
           .onPressed,
       isNull,
     );
     // La recherche part : le minuteur de frappe se dénoue.
-    await tester.pump(const Duration(milliseconds: 1));
+    await tester.pump(HrStaffMembersCubit.defaultDebounce);
     await tester.pump();
   });
 
@@ -469,7 +563,11 @@ void main() {
     final semantics = tester.ensureSemantics();
     await pumpHrDashboard(tester, server: FakeHrStaffDashboard(rows));
 
-    tester.semantics.tap(find.semantics.byLabel('Administratif · 1 agent'));
+    // L'entrée des panneaux les tait tant qu'ils sont transparents.
+    await tester.pumpAndSettle();
+    tester.semantics.tap(
+      find.semantics.byLabel('Administratif, 33 % du total, 1 agent'),
+    );
     await tester.pumpAndSettle();
 
     expect(members(tester).state.query.category, HrCategoryKey.administrative);
@@ -494,5 +592,7 @@ extension on HrStaffStats {
       years: 16,
     ),
     categories: categories,
+    seniorityBands: seniorityBands,
+    dossiers: dossiers,
   );
 }

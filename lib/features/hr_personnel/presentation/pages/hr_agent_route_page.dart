@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:school_app_flutter/core/components/skeletons/eteelo_list_skeleton.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_agent_loading.dart';
+import 'package:school_app_flutter/features/hr_personnel/presentation/helpers/hr_file_notice.dart';
+import 'package:school_app_flutter/core/navigation/route_exit_guard.dart';
 import 'package:school_app_flutter/core/constants/menu_constants.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
@@ -12,10 +14,8 @@ import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_empty_result.dart';
 import 'package:school_app_flutter/features/home/presentation/widget/off_shell_top_bar.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/bloc/hr_personnel_cubit.dart';
-import 'package:school_app_flutter/features/staff/domain/entities/staff_enums.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_file_snapshot.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_member.dart';
-import 'package:school_app_flutter/features/staff/domain/services/staff_contract_timeline.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_snapshot_source.dart';
 import 'package:school_app_flutter/features/staff/presentation/pages/staff_agent_page.dart';
 import 'package:school_app_flutter/features/staff/presentation/widgets/states/staff_results_error_state.dart';
@@ -68,11 +68,10 @@ class HrAgentRoutePage extends StatefulWidget {
 
 enum _Lookup { loading, found, missing, failure }
 
-/// L'agent relu, son contrat du jour, et le reste du fichier pour les
+/// L'agent relu, et le reste du fichier pour les
 /// doublons.
 typedef _Agent = ({
   StaffMember? member,
-  StaffContractKind? kind,
   List<StaffMember> others,
   String today,
 });
@@ -83,9 +82,25 @@ class _HrAgentRoutePageState extends State<HrAgentRoutePage> {
   _Agent? _agent;
   Failure? _failure;
 
+  /// L'agent que la page montre déjà : son adresse vient d'elle.
+  String? _adoptedId;
+
   @override
   void initState() {
     super.initState();
+    HrFileNotice.opening();
+    unawaited(_resolve());
+  }
+
+  /// Une adresse changée à la main (ou par l'historique) garde la même page :
+  /// sans relecture, elle montrerait — et modifierait — l'agent d'avant.
+  @override
+  void didUpdateWidget(HrAgentRoutePage old) {
+    super.didUpdateWidget(old);
+    if (widget.agentId == old.agentId || widget.agentId == _adoptedId) return;
+    _adoptedId = null;
+    _agent = null;
+    _lookup = _Lookup.loading;
     unawaited(_resolve());
   }
 
@@ -98,11 +113,12 @@ class _HrAgentRoutePageState extends State<HrAgentRoutePage> {
   Future<void> _resolve() async {
     if (_lookup != _Lookup.loading) setState(() => _lookup = _Lookup.loading);
     if (await _read()) return;
+    final asked = widget.agentId;
     await _source.pull();
-    if (!mounted) return;
+    if (!mounted || asked != widget.agentId) return;
     if (await _read()) return;
     final online = await getIt<ConnectivityService>().isOnline();
-    if (!mounted) return;
+    if (!mounted || asked != widget.agentId) return;
     setState(() {
       if (online) {
         _lookup = _Lookup.missing;
@@ -113,10 +129,12 @@ class _HrAgentRoutePageState extends State<HrAgentRoutePage> {
     });
   }
 
-  /// Vrai quand la lecture a tranché (agent trouvé, ou base illisible).
+  /// Vrai quand la lecture a tranché (agent trouvé, ou base illisible), ou
+  /// quand l'adresse a changé entre-temps : la lecture suivante s'en charge.
   Future<bool> _read() async {
+    final asked = widget.agentId;
     final result = await _source.read();
-    if (!mounted) return true;
+    if (!mounted || asked != widget.agentId) return true;
     return result.fold(
       (failure) {
         setState(() {
@@ -140,25 +158,24 @@ class _HrAgentRoutePageState extends State<HrAgentRoutePage> {
   _Agent? _agentFrom(StaffFileSnapshot snapshot) {
     final today = HrPersonnelCubit.dayOf(widget.now());
     if (widget.agentId == null) {
-      return (member: null, kind: null, others: snapshot.members, today: today);
+      return (member: null, others: snapshot.members, today: today);
     }
     final member = snapshot.members
         .where((m) => m.id == widget.agentId)
         .firstOrNull;
     if (member == null) return null;
-    return (
-      member: member,
-      kind: StaffContractTimeline.currentAt(member.contracts, today)?.kind,
-      others: snapshot.members,
-      today: today,
-    );
+    return (member: member, others: snapshot.members, today: today);
   }
 
-  /// L'agent créé prend son adresse, à la place de `…/nouveau`, sans
-  /// nouvelle entrée d'historique ni nouvelle page : la fiche reste montée.
+  /// L'agent créé prend son adresse, à la place de `…/nouveau` — comme celui
+  /// dont la fiche repart sous un autre identifiant — sans nouvelle entrée d'historique ni nouvelle page : la fiche reste montée.
   void _adoptAddress(String memberId) {
+    _adoptedId = memberId;
     if (!mounted || GoRouter.maybeOf(context) == null) return;
     final extra = GoRouterState.of(context).extra;
+    // Rien n'est quitté : la saisie restée à l'écran (un contrat à renvoyer)
+    // ne doit pas faire demander si l'on abandonne.
+    RouteExitGuard.releaseOnce(context);
     Router.neglect(
       context,
       () => context.replace(
@@ -185,16 +202,22 @@ class _HrAgentRoutePageState extends State<HrAgentRoutePage> {
     if (_lookup == _Lookup.found && agent != null) {
       return StaffAgentPage(
         member: agent.member,
-        kind: agent.kind,
         others: agent.others,
         today: agent.today,
         prefill: widget.prefill,
-        onCreated: widget.agentId == null ? _adoptAddress : null,
+        onAddress: _adoptAddress,
+      );
+    }
+
+    // La sortie reste offerte pendant la lecture et le tirage.
+    if (_lookup == _Lookup.loading || _lookup == _Lookup.found) {
+      return StaffAgentLoading(
+        creating: widget.agentId == null,
+        onBack: _leave,
       );
     }
 
     final l10n = AppLocalizations.of(context)!;
-    // La sortie reste offerte pendant la lecture et le tirage.
     final bar = OffShellTopBar(
       eyebrow: l10n.hrPersonnelEyebrow,
       title: widget.subMenuId == MenuConstants.hrPersonnelDashboardId
@@ -205,15 +228,12 @@ class _HrAgentRoutePageState extends State<HrAgentRoutePage> {
     );
     return AppPageBackground(
       appBar: bar,
-      scrollable: _lookup != _Lookup.loading,
       child: switch (_lookup) {
-        _Lookup.loading ||
-        _Lookup.found => const EteeloListSkeleton(rowCount: 4),
         _Lookup.failure => StaffResultsErrorState(
           failure: _failure,
           onRetry: () => unawaited(_resolve()),
         ),
-        _Lookup.missing => EteeloEmptyResult(
+        _ => EteeloEmptyResult(
           label: l10n.hrAgentNotFoundTitle,
           description: l10n.hrAgentNotFoundMessage,
           medallionIcon: Icons.person_search_outlined,

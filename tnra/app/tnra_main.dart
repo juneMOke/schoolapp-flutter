@@ -28,14 +28,20 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final previous = FlutterError.onError;
   FlutterError.onError = (d) {
-    _errors.add('${d.exceptionAsString()} | ${d.context}');
+    // L'élément en cause, que Flutter nomme à la fin de son rapport.
+    final report = d.toString();
+    final cause = report.indexOf('error-causing');
+    _errors.add(
+      '${d.exceptionAsString()} | ${d.context}'
+      '${cause < 0 ? '' : ' | ${report.substring(cause).split('\n').take(3).join(' ')}'}',
+    );
     previous?.call(d);
   };
   await configureDependencies();
   // Le sélecteur de fichiers est une fenêtre du système : personne ne peut y
   // cliquer ici. Tout le reste de la capture est celui de l'application.
   await getIt.unregister<DocumentCaptureGateway>();
-  getIt.registerLazySingleton<DocumentCaptureGateway>(_FakePhoto.new);
+  getIt.registerLazySingleton<DocumentCaptureGateway>(_GivenFile.new);
   runApp(const _Harness());
   final server = await HttpServer.bind(
     InternetAddress.loopbackIPv4,
@@ -56,13 +62,23 @@ void main() async {
   });
 }
 
-/// Un faux bon de caisse, à la place de la photo ou du fichier choisi.
-class _FakePhoto implements DocumentCaptureGateway {
+/// Le fichier que le scénario a posé (`/fichier?path=…`), à la place de la
+/// photo ou du choix ; sans fichier, un faux bon de caisse.
+class _GivenFile implements DocumentCaptureGateway {
+  static String? path;
+
   @override
   Future<RawCapture?> acquire(
     DocumentCaptureMode mode, {
     DocumentCapturePolicy policy = DocumentCapturePolicy.staffDocument,
   }) async {
+    final given = path;
+    if (given != null) {
+      return RawCapture(
+        bytes: await File(given).readAsBytes(),
+        fileName: given.split('/').last,
+      );
+    }
     final recorder = ui.PictureRecorder();
     final canvas = Canvas(recorder)
       ..drawColor(const Color(0xFFFDFBF5), BlendMode.src);
@@ -184,6 +200,9 @@ Future<String> _handle(String path, Map<String, String> q) async {
       }
       await Future<void>.delayed(const Duration(milliseconds: 500));
       return '${router.routerDelegate.currentConfiguration.uri}';
+    case '/fichier':
+      _GivenFile.path = q['path'];
+      return 'ok';
     // Referme fenêtres et menus sans leur demander : un scénario repart net.
     case '/fermer':
       final nav = _all().whereType<StatefulElement>().firstWhere(
@@ -197,6 +216,16 @@ Future<String> _handle(String path, Map<String, String> q) async {
           .where((t) => t.text.trim().isNotEmpty)
           .map((t) => '${_r(t.rect)} | ${t.text.replaceAll('\n', ' ⏎ ')}')
           .join('\n');
+    // Ce que contiennent les champs de saisie, dans l'ordre de `/type`.
+    case '/champs':
+      return [
+        for (final e in _all())
+          if (e is StatefulElement && e.state is EditableTextState)
+            (e.state as EditableTextState).textEditingValue.text.replaceAll(
+              '\n',
+              ' ⏎ ',
+            ),
+      ].map((text) => '=$text').join('\n');
     case '/tap':
       if (q.containsKey('x')) {
         await _tapAt(Offset(d('x'), d('y')));

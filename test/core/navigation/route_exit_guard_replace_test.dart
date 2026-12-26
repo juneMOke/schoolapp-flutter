@@ -104,6 +104,22 @@ void main() {
     await adoptThenEditThenBack(tester, router);
   });
 
+  testWidgets('adoptée avec une saisie en cours : aucune question, puis la '
+      'garde reprend', (tester) async {
+    final router = await pump(tester, '/home/f/nouveau');
+    dirty = true;
+    RouteExitGuard.releaseOnce(tester.element(find.text('adopter')));
+    await tester.tap(find.text('adopter'));
+    await tester.pumpAndSettle();
+    expect(asked, 0);
+    expect(find.text('fiche a'), findsOneWidget);
+
+    router.go('/home/f');
+    await tester.pumpAndSettle();
+    expect(asked, 1);
+    expect(find.text('fiche a'), findsOneWidget);
+  });
+
   testWidgets('sortie accordée : la page partie ne garde rien', (tester) async {
     final router = await pump(tester, '/home/f/a');
     router.go('/home/f');

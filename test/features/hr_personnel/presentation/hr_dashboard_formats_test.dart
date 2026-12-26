@@ -1,10 +1,13 @@
+import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/banners/kuba_banner_pill.dart';
+import 'package:school_app_flutter/core/components/banners/kuba_banner_tabs.dart';
+import 'package:school_app_flutter/core/components/tables/eteelo_page_numbers.dart';
+import 'package:school_app_flutter/features/hr_personnel/presentation/widgets/dash/hr_dossiers_panel.dart';
+import 'package:school_app_flutter/features/hr_personnel/presentation/widgets/dash/hr_roster_table.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:school_app_flutter/core/components/tables/data_table_pagination_bar.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_category_key.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_staff_member_row.dart';
-import 'package:school_app_flutter/features/hr_personnel/presentation/widgets/common/hr_sort_select.dart';
-import 'package:school_app_flutter/features/hr_personnel/presentation/widgets/dashboard/hr_sync_insight.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_enums.dart';
 
 import '../../../test_helpers/reference_formats.dart';
@@ -56,10 +59,18 @@ void main() {
       local: snapshotOf([agent('a', syncState: RecordSyncState.pending)]),
       size: null,
     );
-    await tester.ensureVisible(find.byType(HrSortSelect));
-    expect(find.byType(HrSortSelect), findsOneWidget);
-    expect(find.byType(HrSyncInsight), findsOneWidget);
-    await tester.ensureVisible(find.byType(DataTablePaginationBar));
-    expect(find.byType(DataTablePaginationBar), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(find.byType(KubaBannerPill), findsOneWidget);
+    expect(find.byType(HrDossiersPanel), findsOneWidget);
+    final tab = find.descendant(
+      of: find.byType(KubaBannerTabs<bool>),
+      matching: find.byIcon(Icons.groups_outlined),
+    );
+    await tester.ensureVisible(tab);
+    await tester.tap(tab);
+    await tester.pumpAndSettle();
+    final pages = find.byType(EteeloPageNumbers);
+    await tester.ensureVisible(find.byType(HrRosterTable));
+    expect(pages, findsOneWidget);
   });
 }

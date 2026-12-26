@@ -29,10 +29,14 @@ abstract final class HrStaffMembersPageModel {
       sex: StaffSex.fromWire(json['sex'] as String?),
       category: HrStaffDashboardWire.categoryOf(json['category']),
       jobTitle: _textOrNull(json['jobTitle']),
+      branches: [
+        for (final branch in (json['branches'] as List<dynamic>? ?? const []))
+          if (branch is String && branch.trim().isNotEmpty) branch,
+      ],
       entryDate: _textOrNull(json['entryDate']),
       seniorityYears: (json['seniorityYears'] as num?)?.toInt(),
       contractKind: StaffContractKind.fromWire(json['contractKind'] as String?),
-      // Absent sans `hr.document.read` : rien à afficher, pas un zéro.
+      // Absent d'un serveur plus ancien : rien à afficher, pas un zéro.
       dossier: dossier == null
           ? null
           : HrDossierCount(

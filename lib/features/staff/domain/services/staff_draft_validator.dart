@@ -1,8 +1,8 @@
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/helpers/phone_number_format.dart';
-import 'package:school_app_flutter/core/helpers/search_normalization_helper.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_member.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_member_draft.dart';
+import 'package:school_app_flutter/features/staff/domain/services/staff_duplicate_finder.dart';
 
 /// Les champs de la fiche, rangés par étape du formulaire (0 à 3).
 enum StaffField {
@@ -41,7 +41,7 @@ enum StaffFieldError {
   /// Dans le futur (le serveur refuse `BIRTH_DATE_IN_FUTURE`).
   dateInFuture,
 
-  /// Un diplôme a un niveau sans intitulé, ou l'inverse : le serveur le
+  /// Un diplôme entamé sans niveau ou sans intitulé : le serveur le
   /// refuserait, et l'écarter en silence perdrait la saisie.
   diplomaIncomplete,
 }
@@ -50,14 +50,11 @@ enum StaffFieldError {
 class StaffDraftValidation extends Equatable {
   final Map<StaffField, StaffFieldError> errors;
 
-  /// Un autre agent porte déjà ce nom complet. Avertissement **non
-  /// bloquant** : deux homonymes existent, mais c'est souvent un doublon.
-  final bool possibleDuplicate;
+  /// Un agent du fichier qui ressemble à celui-ci. Avertissement **non
+  /// bloquant**.
+  final StaffDuplicate? duplicate;
 
-  const StaffDraftValidation({
-    this.errors = const {},
-    this.possibleDuplicate = false,
-  });
+  const StaffDraftValidation({this.errors = const {}, this.duplicate});
 
   bool get isValid => errors.isEmpty;
 
@@ -75,7 +72,7 @@ class StaffDraftValidation extends Equatable {
   }
 
   @override
-  List<Object?> get props => [errors, possibleDuplicate];
+  List<Object?> get props => [errors, duplicate];
 }
 
 /// Valide une fiche — fonction pure, sans base ni réseau. Les règles sont
@@ -126,32 +123,13 @@ abstract final class StaffDraftValidator {
       errors[StaffField.entryDate] = StaffFieldError.required;
     }
 
-    final halfFilled = draft.diplomas.any(
-      (d) => d.level.trim().isEmpty != d.title.trim().isEmpty,
-    );
-    if (halfFilled) {
+    if (draft.diplomas.any((diploma) => diploma.isIncomplete)) {
       errors[StaffField.diplomas] = StaffFieldError.diplomaIncomplete;
     }
 
     return StaffDraftValidation(
       errors: errors,
-      possibleDuplicate: _hasHomonym(draft, others),
-    );
-  }
-
-  static bool _hasHomonym(StaffMemberDraft draft, List<StaffMember> others) {
-    String key(String last, String? middle, String first) =>
-        SearchNormalizationHelper.normalize(
-          [last, middle ?? '', first].map((part) => part.trim()).join('|'),
-        );
-    if (draft.lastName.trim().isEmpty || draft.firstName.trim().isEmpty) {
-      return false;
-    }
-    final mine = key(draft.lastName, draft.middleName, draft.firstName);
-    return others.any(
-      (other) =>
-          other.id != draft.id &&
-          key(other.lastName, other.middleName, other.firstName) == mine,
+      duplicate: StaffDuplicateFinder.find(draft, others),
     );
   }
 }

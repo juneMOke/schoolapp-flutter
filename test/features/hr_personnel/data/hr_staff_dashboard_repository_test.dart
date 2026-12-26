@@ -1,20 +1,28 @@
 import 'dart:typed_data';
 
+import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:retrofit/retrofit.dart' hide Headers;
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/offline/connectivity_service.dart';
+import 'package:school_app_flutter/features/hr_personnel/data/hr_local_dashboard_reader.dart';
 import 'package:school_app_flutter/features/hr_personnel/data/hr_staff_dashboard_api.dart';
 import 'package:school_app_flutter/features/hr_personnel/data/repositories/hr_staff_dashboard_repository_impl.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_category_key.dart';
+import 'package:school_app_flutter/features/hr_personnel/domain/hr_local_dashboard.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_roster_query.dart';
+import 'package:school_app_flutter/features/hr_personnel/domain/hr_seniority_band.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_staff_member_row.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_staff_stats.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_enums.dart';
 
+import '../hr_personnel_builders.dart' show agent, snapshotOf;
+
 class _MockApi extends Mock implements HrStaffDashboardApi {}
+
+class _MockLocal extends Mock implements HrLocalDashboardReader {}
 
 class _MockConnectivity extends Mock implements ConnectivityService {}
 
@@ -59,6 +67,7 @@ Map<String, dynamic> _page() => {
       'entryDate': '1998-09-01',
       'seniorityYears': 28,
       'contractKind': 'PERMANENT',
+      'branches': ['Français', 'Latin'],
       'dossier': {'provided': 3, 'required': 4},
     },
     {
@@ -80,6 +89,7 @@ Map<String, dynamic> _page() => {
 void main() {
   late _MockApi api;
   late _MockConnectivity connectivity;
+  late _MockLocal local;
   late HrStaffDashboardRepositoryImpl repo;
 
   setUpAll(() => registerFallbackValue(Options()));
@@ -87,16 +97,22 @@ void main() {
   setUp(() {
     api = _MockApi();
     connectivity = _MockConnectivity();
+    local = _MockLocal();
+    when(
+      () => local.read(),
+    ).thenAnswer((_) async => const Left(NetworkFailure('hors ligne')));
     when(() => connectivity.isOnline()).thenAnswer((_) async => true);
     repo = HrStaffDashboardRepositoryImpl(
       api: api,
       connectivity: connectivity,
       requiredAuth: const {'requiresAuth': true},
+      local: local,
     );
   });
 
   void stubMembers(Future<Map<String, dynamic>> Function() answer) => when(
-    () => api.getMembers(any(), any(), any(), any(), any(), any()),
+    () =>
+        api.getMembers(any(), any(), any(), any(), any(), any(), any(), any()),
   ).thenAnswer((_) => answer());
 
   group('chiffres', () {
@@ -136,6 +152,44 @@ void main() {
       );
       expect(older.situationAt, isNull);
     });
+
+    test(
+      'tranches, dossiers et nouveaux ; absents, ils restent inconnus',
+      () async {
+        when(() => api.getStats(any())).thenAnswer(
+          (_) async => {
+            ..._stats(),
+            'seniorityBands': [
+              {'band': 'LT_2', 'count': 4},
+              {'band': 'Y2_5', 'count': 0},
+              {'band': 'Y6_10', 'count': 15},
+              {'band': 'GT_10', 'count': 20},
+            ],
+            'seniorityUnknown': 3,
+            'dossiers': {'complete': 30, 'incomplete': 12},
+            'newThisYear': 2,
+          },
+        );
+        final stats = (await repo.stats()).getOrElse(
+          () => throw StateError('échec'),
+        );
+        expect(stats.seniorityBands.values, [4, 0, 15, 20]);
+        expect(stats.seniorityUnknown, 3);
+        expect(
+          stats.dossiers,
+          const HrDossierTotals(complete: 30, incomplete: 12),
+        );
+        expect(stats.newThisYear, 2);
+        expect(stats.source, HrDashboardSource.server);
+
+        when(() => api.getStats(any())).thenAnswer((_) async => _stats());
+        final older = (await repo.stats()).getOrElse(
+          () => throw StateError('échec'),
+        );
+        expect(older.dossiers, isNull);
+        expect(older.newThisYear, isNull);
+      },
+    );
 
     test('une école sans agent : zéros, ni moyenne ni doyen', () async {
       when(() => api.getStats(any())).thenAnswer(
@@ -182,12 +236,15 @@ void main() {
       expect(result.fold((f) => f, (_) => null), isA<ServerFailure>());
     });
 
-    test('hors ligne : l\'erreur réseau, sans appel', () async {
-      when(() => connectivity.isOnline()).thenAnswer((_) async => false);
-      final result = await repo.stats();
-      expect(result.fold((f) => f, (_) => null), isA<NetworkFailure>());
-      verifyNever(() => api.getStats(any()));
-    });
+    test(
+      'hors ligne, fichier jamais descendu : l\'erreur réseau, sans appel',
+      () async {
+        when(() => connectivity.isOnline()).thenAnswer((_) async => false);
+        final result = await repo.stats();
+        expect(result.fold((f) => f, (_) => null), isA<NetworkFailure>());
+        verifyNever(() => api.getStats(any()));
+      },
+    );
 
     test('un 403 classé par l\'intercepteur remonte tel quel', () async {
       when(() => api.getStats(any())).thenThrow(
@@ -201,6 +258,69 @@ void main() {
     });
   });
 
+  group('sans réseau, la tablette calcule', () {
+    HrLocalDashboard dashboard({required bool documentsVisible}) =>
+        HrLocalDashboard.of(
+          snapshotOf([agent('a'), agent('b', lastName: 'Zola')]),
+          today: '2026-10-24',
+          yearStart: '2026-09-07',
+          documentsVisible: documentsVisible,
+        );
+
+    void onTablet({bool documentsVisible = true}) =>
+        when(() => local.read()).thenAnswer(
+          (_) async => Right(dashboard(documentsVisible: documentsVisible)),
+        );
+
+    test('les chiffres se disent de la tablette, sans appel', () async {
+      onTablet();
+      when(() => connectivity.isOnline()).thenAnswer((_) async => false);
+      final stats = (await repo.stats()).getOrElse(
+        () => throw StateError('échec'),
+      );
+      expect(stats.source, HrDashboardSource.tablet);
+      expect(stats.headcount, 2);
+      verifyNever(() => api.getStats(any()));
+    });
+
+    test('le réseau tombe pendant l\'appel : même repli', () async {
+      onTablet();
+      stubMembers(
+        () async => throw DioException(
+          requestOptions: RequestOptions(path: '/api/v1/hr/staff-stats'),
+          type: DioExceptionType.connectionError,
+        ),
+      );
+      final page = (await repo.members(
+        HrRosterQuery.none,
+        page: 0,
+      )).getOrElse(() => throw StateError('échec'));
+      expect(page.items.map((r) => r.id), ['a', 'b']);
+    });
+
+    test('une erreur du serveur ne se déguise pas en calcul local', () async {
+      onTablet();
+      when(() => api.getStats(any())).thenThrow(
+        DioException(
+          requestOptions: RequestOptions(path: '/api/v1/hr/staff-stats'),
+          error: const ServerFailure('500'),
+        ),
+      );
+      final result = await repo.stats();
+      expect(result.fold((f) => f, (_) => null), isA<ServerFailure>());
+    });
+
+    test('dossiers incomplets sans les pièces : inconnu, pas vide', () async {
+      onTablet(documentsVisible: false);
+      when(() => connectivity.isOnline()).thenAnswer((_) async => false);
+      final result = await repo.members(
+        const HrRosterQuery(incompleteOnly: true),
+        page: 0,
+      );
+      expect(result.fold((f) => f, (_) => null), isA<NetworkFailure>());
+    });
+  });
+
   group('liste', () {
     test('sans critère : seuls l\'ordre et la page partent', () async {
       stubMembers(() async => _page());
@@ -210,25 +330,38 @@ void main() {
           any(),
           any(that: isNull),
           any(that: isNull),
+          any(that: isNull),
+          any(that: isNull),
           'NAME',
           0,
-          20,
+          12,
         ),
       ).called(1);
     });
 
-    test('recherche nettoyée, catégorie et ordre sur le fil', () async {
+    test('recherche nettoyée, filtres et ordre sur le fil', () async {
       stubMembers(() async => _page());
       await repo.members(
         const HrRosterQuery(
           text: '  kalala ',
           category: HrCategoryKey.support,
+          seniority: HrSeniorityBand.twoToFive,
+          incompleteOnly: true,
           sort: HrRosterSort.newest,
         ),
         page: 2,
       );
       verify(
-        () => api.getMembers(any(), 'kalala', 'APPUI', 'NEWEST', 2, 20),
+        () => api.getMembers(
+          any(),
+          'kalala',
+          'APPUI',
+          'Y2_5',
+          'INCOMPLETE',
+          'NEWEST',
+          2,
+          12,
+        ),
       ).called(1);
     });
 
@@ -246,9 +379,11 @@ void main() {
           any(),
           any(that: isNull),
           any(that: isNull),
+          any(that: isNull),
+          any(that: isNull),
           'NAME_DESC',
           0,
-          20,
+          12,
         ),
       ).called(1);
     });
@@ -264,6 +399,7 @@ void main() {
       final full = page.items.first;
       expect(full.fullName, 'MBUYI KABEYA Béatrice');
       expect(full.sex, StaffSex.female);
+      expect(full.branches, ['Français', 'Latin']);
       expect(full.category, HrCategoryKey.teacher);
       expect(full.contractKind, StaffContractKind.permanent);
       expect(full.dossier, const HrDossierCount(provided: 3, required: 4));
@@ -309,7 +445,8 @@ void main() {
     }
 
     void stubReport(Future<HttpResponse<Uint8List>> Function() answer) => when(
-      () => api.getMembersReport(any(), any(), any(), any(), any()),
+      () =>
+          api.getMembersReport(any(), any(), any(), any(), any(), any(), any()),
     ).thenAnswer((_) => answer());
 
     test(
@@ -320,6 +457,8 @@ void main() {
           const HrRosterQuery(
             text: 'mbuyi',
             category: HrCategoryKey.teacher,
+            seniority: HrSeniorityBand.overTen,
+            incompleteOnly: true,
             sort: HrRosterSort.oldest,
           ),
         )).getOrElse(() => throw StateError('échec'));
@@ -331,6 +470,8 @@ void main() {
                     any(),
                     'mbuyi',
                     'ENSEIGNANT',
+                    'GT_10',
+                    'INCOMPLETE',
                     'OLDEST',
                     captureAny(),
                   ),

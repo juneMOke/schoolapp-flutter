@@ -4,37 +4,44 @@ import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/offline/connectivity_service.dart';
 import 'package:school_app_flutter/features/documents/data/utils/editique_failure_mapper.dart';
+import 'package:school_app_flutter/features/hr_personnel/data/hr_local_dashboard_reader.dart';
 import 'package:school_app_flutter/features/hr_personnel/data/hr_staff_dashboard_api.dart';
 import 'package:school_app_flutter/features/hr_personnel/data/hr_staff_list_report_mapper.dart';
 import 'package:school_app_flutter/features/hr_personnel/data/models/hr_staff_dashboard_wire.dart';
 import 'package:school_app_flutter/features/hr_personnel/data/models/hr_staff_members_page_model.dart';
 import 'package:school_app_flutter/features/hr_personnel/data/models/hr_staff_stats_model.dart';
+import 'package:school_app_flutter/features/hr_personnel/domain/hr_local_dashboard.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_roster_query.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_staff_list_report.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_staff_member_row.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_staff_stats.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/repositories/hr_staff_dashboard_repository.dart';
 
-/// Le tableau de bord du personnel : le serveur, et lui seul. Hors ligne,
-/// l'erreur réseau s'affiche — aucune photo ne la masque.
+/// Le tableau de bord du personnel : le serveur, et à défaut de réseau le
+/// calcul de la tablette, annoncé comme tel ([HrDashboardSource.tablet]). Les
+/// deux ne se mêlent jamais. Le PDF, lui, reste en ligne.
 class HrStaffDashboardRepositoryImpl implements HrStaffDashboardRepository {
   final HrStaffDashboardApi _api;
   final ConnectivityService _connectivity;
   final Map<String, dynamic> _requiredAuth;
+  final HrLocalDashboardReader _local;
 
   const HrStaffDashboardRepositoryImpl({
     required HrStaffDashboardApi api,
     required ConnectivityService connectivity,
     required Map<String, dynamic> requiredAuth,
+    required HrLocalDashboardReader local,
   }) : _api = api,
        _connectivity = connectivity,
-       _requiredAuth = requiredAuth;
+       _requiredAuth = requiredAuth,
+       _local = local;
 
   @override
   Future<Either<Failure, HrStaffStats>> stats() => _read(
     () async => HrStaffStatsModel.fromJson(
       await _api.getStats(_requiredAuth) as Map<String, dynamic>,
     ),
+    offline: (local) => Right(local.stats()),
   );
 
   @override
@@ -47,12 +54,25 @@ class HrStaffDashboardRepositoryImpl implements HrStaffDashboardRepository {
             _requiredAuth,
             HrStaffDashboardWire.search(query.text),
             HrStaffDashboardWire.category(query.category),
+            query.seniority?.wire,
+            HrStaffDashboardWire.dossier(query),
             HrStaffDashboardWire.sort(query.sort),
             page,
             AppConstants.hrStaffMembersPageSize,
           )
           as Map<String, dynamic>,
     ),
+    offline: (local) => query.incompleteOnly && !local.knowsDossiers
+        // Les pièces ne sont pas sur cette tablette : une liste vide dirait
+        // « aucun dossier incomplet », ce qu'on ne sait pas.
+        ? const Left(NetworkFailure('Aucune connexion.'))
+        : Right(
+            local.members(
+              query,
+              page: page,
+              size: AppConstants.hrStaffMembersPageSize,
+            ),
+          ),
   );
 
   @override
@@ -62,6 +82,8 @@ class HrStaffDashboardRepositoryImpl implements HrStaffDashboardRepository {
         _requiredAuth,
         HrStaffDashboardWire.search(query.text),
         HrStaffDashboardWire.category(query.category),
+        query.seniority?.wire,
+        HrStaffDashboardWire.dossier(query),
         HrStaffDashboardWire.sort(query.sort),
         // Le délai de guichet expirerait pendant le rendu, et l'appel suivant
         // tomberait sur le 429 d'un rendu qu'on croirait abandonné.
@@ -78,16 +100,21 @@ class HrStaffDashboardRepositoryImpl implements HrStaffDashboardRepository {
     }
   }
 
-  Future<Either<Failure, T>> _read<T>(Future<T> Function() call) async {
-    if (!await _connectivity.isOnline()) {
-      return const Left(NetworkFailure('Aucune connexion.'));
-    }
+  Future<Either<Failure, T>> _read<T>(
+    Future<T> Function() call, {
+    required Either<Failure, T> Function(HrLocalDashboard local) offline,
+  }) async {
+    Future<Either<Failure, T>> onTablet() async =>
+        (await _local.read()).fold(Left.new, offline);
+    if (!await _connectivity.isOnline()) return onTablet();
     try {
       return Right(await call());
     } on DioException catch (e) {
-      if (e.error is Failure) return Left(e.error as Failure);
+      final failure = e.error;
+      if (failure is NetworkFailure) return onTablet();
+      if (failure is Failure) return Left(failure);
       return e.response == null
-          ? const Left(NetworkFailure('Network error occurred'))
+          ? onTablet()
           : const Left(ServerFailure('Unexpected response'));
     } catch (_) {
       // Une réponse illisible est une erreur, pas un tableau de bord vide.

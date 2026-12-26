@@ -22,15 +22,16 @@ class StaffDocumentSyncDao {
     return rows.isEmpty ? null : StaffDocumentLocalModel(rows.single);
   }
 
-  /// Les pièces qui ne partiront plus d'ici : accusées (le serveur les garde
-  /// et les rendra à qui a le droit) ou refusées (elles ne partiront jamais).
-  /// Seules celles en attente d'envoi n'existent que sur le poste.
+  /// Les pièces accusées : le serveur les garde et les rendra à qui a le
+  /// droit. En attente ou refusées, elles n'existent que sur le poste — un
+  /// refus se renvoie (« Réessayer »), et sans ses octets il faudrait
+  /// reprendre la photo.
   Future<List<String>> settledIds() async {
     final rows = await _db.query(
       table,
       columns: ['id'],
-      where: 'sync_status != ?',
-      whereArgs: [RecordSyncState.pending.dbValue],
+      where: 'sync_status = ?',
+      whereArgs: [RecordSyncState.synced.dbValue],
     );
     return [for (final row in rows) row['id']! as String];
   }

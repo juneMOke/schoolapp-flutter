@@ -247,9 +247,6 @@ class AppBreakpoints {
   // Récapitulatif d'une inscription (largeur de sa carte) : au-delà, l'élève
   // et sa famille à gauche, sa scolarité et ses frais à droite.
   static const double enrollmentSummaryTwoColumnMin = 900.0;
-  // Fiche d'un agent en consultation (fenêtre, page plein écran) : au-delà,
-  // la fiche entière sur deux colonnes, sans assistant à étapes.
-  static const double staffFileViewMin = wideWindow;
   // Contrôle des frais — table à 7 colonnes (identité + attendu/payé/reste +
   // statut). En deçà, les colonnes de montant seraient tronquées par l'ellipse :
   // on replie sur 3 colonnes et Attendu/Payé passent en ligne secondaire.
@@ -384,6 +381,10 @@ class AppBreakpoints {
   /// « Parité » se tiennent côte à côte — le palier où une fiche cesse
   /// d'être compacte laisse ~370 dp à chaque carte, assez pour ses barres.
   static const double hrDashboardTwoColumnsMin = detailCompactMax;
+
+  /// RH · Personnel ▸ Tableau de bord : les panneaux vont par deux dès que
+  /// chacun garde 360 dp (2 × 360 et 16 d'écart), mesuré sur la largeur reçue.
+  static const double hrDashPanelsTwoColumnsMin = 736.0;
 
   /// RH · Personnel, « Par catégorie » : en deçà, une ligne passe sur deux
   /// niveaux (libellé et compte, puis la barre) — à côté d'un libellé de

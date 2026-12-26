@@ -77,7 +77,8 @@ const TableSchema staffMembersTable = TableSchema(
       sync_error TEXT,
       sync_error_code TEXT,
       updated_at INTEGER NOT NULL DEFAULT 0,
-      grade TEXT
+      grade TEXT,
+      provisional_number TEXT
     )
   ''',
   createIndexSql: [
@@ -164,9 +165,26 @@ const TableSchema staffDocumentsTable = TableSchema(
   ],
 );
 
+/// `staff_member_drafts` (v213) — la création d'agent interrompue, une par
+/// compte et par école : sa saisie peut porter un salaire, elle n'est donc
+/// rendue qu'à qui l'a tapée. **Locale**, jamais envoyée.
+const TableSchema staffMemberDraftsTable = TableSchema(
+  name: 'staff_member_drafts',
+  createTableSql: '''
+    CREATE TABLE staff_member_drafts (
+      school_id TEXT NOT NULL,
+      user_id TEXT NOT NULL,
+      payload TEXT NOT NULL,
+      updated_at INTEGER NOT NULL,
+      PRIMARY KEY (school_id, user_id)
+    )
+  ''',
+);
+
 const List<TableSchema> staffOfflineTables = [
   refStaffDocumentTypesTable,
   staffMembersTable,
   staffContractsTable,
   staffDocumentsTable,
+  staffMemberDraftsTable,
 ];
