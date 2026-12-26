@@ -9,6 +9,9 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:go_router/go_router.dart';
+import 'package:school_app_flutter/core/capture/captured_document.dart';
+import 'package:school_app_flutter/core/capture/document_capture_gateway.dart';
+import 'package:school_app_flutter/core/capture/document_capture_policy.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/main.dart';
 
@@ -29,6 +32,10 @@ void main() async {
     previous?.call(d);
   };
   await configureDependencies();
+  // Le sélecteur de fichiers est une fenêtre du système : personne ne peut y
+  // cliquer ici. Tout le reste de la capture est celui de l'application.
+  await getIt.unregister<DocumentCaptureGateway>();
+  getIt.registerLazySingleton<DocumentCaptureGateway>(_GivenFile.new);
   runApp(const _Harness());
   final server = await HttpServer.bind(
     InternetAddress.loopbackIPv4,
@@ -47,6 +54,25 @@ void main() async {
     }
     await r.response.close();
   });
+}
+
+/// Le fichier que le scénario a posé (`/fichier?path=…`), à la place de la
+/// photo ou du choix ; sans fichier, l'utilisateur a renoncé.
+class _GivenFile implements DocumentCaptureGateway {
+  static String? path;
+
+  @override
+  Future<RawCapture?> acquire(
+    DocumentCaptureMode mode, {
+    DocumentCapturePolicy policy = DocumentCapturePolicy.staffDocument,
+  }) async {
+    final given = path;
+    if (given == null) return null;
+    return RawCapture(
+      bytes: await File(given).readAsBytes(),
+      fileName: given.split('/').last,
+    );
+  }
 }
 
 class _Harness extends StatelessWidget {
@@ -155,6 +181,9 @@ Future<String> _handle(String path, Map<String, String> q) async {
       }
       await Future<void>.delayed(const Duration(milliseconds: 500));
       return '${router.routerDelegate.currentConfiguration.uri}';
+    case '/fichier':
+      _GivenFile.path = q['path'];
+      return 'ok';
     case '/texts':
       return _texts()
           .where((t) => t.text.trim().isNotEmpty)

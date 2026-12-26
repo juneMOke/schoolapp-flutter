@@ -78,10 +78,19 @@ curl -sf -m 3 "localhost:$TNRA_PORT_SERVEUR/actuator/health" >/dev/null || stop 
 dire "4/4 Scénarios"
 # Installation neuve, avec son trousseau à elle : rien ne vient d'un passage
 # précédent, et les mots de passe du poste ne sont pas touchés.
-XDG_DATA_HOME=$TEMP setsid dbus-run-session -- bash -c '
-  ps -o pgid= $$ | tr -d " " > "$XDG_DATA_HOME/groupe"
-  eval "$(printf tnra | gnome-keyring-daemon --unlock --components=secrets 2>/dev/null)"
-  exec "$1"' _ "$APPLI/build/linux/x64/debug/bundle/school_app_flutter" > "$TNRA_CACHE/appli.log" 2>&1 &
+# Dans un script : un scénario peut fermer l'application et la rouvrir avec ses
+# données (`appli.redemarrer()`).
+export TNRA_LANCER=$TEMP/lancer.sh TNRA_GROUPE=$TEMP/groupe
+cat > "$TNRA_LANCER" <<FIN
+#!/usr/bin/env bash
+export XDG_DATA_HOME=$TEMP
+exec setsid dbus-run-session -- bash -c '
+  ps -o pgid= \$\$ | tr -d " " > "\$XDG_DATA_HOME/groupe"
+  eval "\$(printf tnra | gnome-keyring-daemon --unlock --components=secrets 2>/dev/null)"
+  exec "\$1"' _ "$APPLI/build/linux/x64/debug/bundle/school_app_flutter" >> "$TNRA_CACHE/appli.log" 2>&1
+FIN
+: > "$TNRA_CACHE/appli.log"
+bash "$TNRA_LANCER" &
 export TNRA_BASE=$BASE_JEU
 # Sur une seule ligne : bash ne relit plus ce fichier, on peut le modifier
 # pendant un passage.
