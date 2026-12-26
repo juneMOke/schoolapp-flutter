@@ -207,7 +207,7 @@ void main() {
       expect(
         find.text(
           'Fiche mise à jour\n'
-          'Enregistré sur la tablette · partira au retour du réseau',
+          'Enregistré sur la tablette — partira au retour du réseau',
         ),
         findsOneWidget,
       );

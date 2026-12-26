@@ -14,7 +14,7 @@ def _prendre(a, nom, image, adresse, *gestes):
     """Ouvre l'adresse au format poste, joue les gestes, prend l'image."""
     a.format("poste")
     a.aller("/home")
-    a.voit("Accueil")
+    a.charge()
     # Les maquettes de 1280 ont le menu réduit, les plus larges l'ouvrent.
     a.menu(deplie=nom not in MENU_REDUIT)
     a.aller(adresse)
@@ -22,6 +22,9 @@ def _prendre(a, nom, image, adresse, *gestes):
     for geste in gestes:
         geste() if callable(geste) else a.toucher(geste)
     a.maquette(nom, image)
+    if nom in MENU_REDUIT:  # les scénarios suivants comptent sur le menu ouvert
+        a.format("poste")
+        a.menu(deplie=True)
 
 
 @scenario("le Tableau de bord contre ses maquettes", "maquette-rh-tableau", "direction", ecrit=True, ordre=10.1)
