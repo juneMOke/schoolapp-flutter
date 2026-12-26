@@ -106,6 +106,24 @@ abstract final class ExpenseErrorCodes {
   static const String bankDepositRequiresCash = 'BANK_DEPOSIT_REQUIRES_CASH';
   static const String cashDayAlreadyClosed = 'CASH_DAY_ALREADY_CLOSED';
 
+  // ── Récurrence (contrat §10.2) ───────────────────────────────────────────
+  // Tous 422. Ils refusent la demande préparée ou la case, jamais l'argent :
+  // une déclaration entre alors hors de la série.
+
+  /// L'échéance a déjà sa demande, faite ailleurs.
+  static const String recurrenceAlreadyPrepared = 'RECURRENCE_ALREADY_PREPARED';
+  static const String recurrenceUnknown = 'RECURRENCE_UNKNOWN';
+  static const String recurrenceInvalidDueDate = 'RECURRENCE_INVALID_DUE_DATE';
+  static const String recurrenceNotAllowed = 'RECURRENCE_NOT_ALLOWED';
+
+  /// Corrigée après l'un d'eux, la dépense repart hors de la série.
+  static const Set<String> recurrenceRefusals = {
+    recurrenceAlreadyPrepared,
+    recurrenceUnknown,
+    recurrenceInvalidDueDate,
+    recurrenceNotAllowed,
+  };
+
   /// Les refus qui viennent d'un **geste**, et non d'une saisie.
   ///
   /// La distinction se paie à deux endroits : l'écran ne conseille pas de

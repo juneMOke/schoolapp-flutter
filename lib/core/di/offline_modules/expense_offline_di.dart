@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/features/expense/data/repositories/expense_recurrence_repository_impl.dart';
+import 'package:school_app_flutter/features/expense/domain/repositories/expense_recurrence_repository.dart';
 import 'package:school_app_flutter/features/expense/dashboard_v2/data/expense_overview_cache_dao.dart';
 import 'package:school_app_flutter/features/expense/dashboard_v2/data/expense_overview_repository_impl.dart';
 import 'package:school_app_flutter/features/expense/dashboard_v2/domain/expense_overview_repository.dart';
@@ -100,6 +102,15 @@ void registerExpenseOffline(GetIt getIt) {
       advanceGuard: getIt.isRegistered<ExpenseAdvanceGuard>()
           ? getIt<ExpenseAdvanceGuard>()
           : null,
+    ),
+  );
+  getIt.registerLazySingleton<ExpenseRecurrenceRepository>(
+    () => ExpenseRecurrenceRepositoryImpl(
+      reader: getIt<ExpenseReadDao>(),
+      messages: getIt<ExpenseMessageDao>(),
+      currentUser: getIt<CurrentUserContext>(),
+      ids: getIt<IdGenerator>(),
+      syncEngine: getIt<SyncEngine>(),
     ),
   );
   getIt.registerFactory<LoadExpenseRegisterUseCase>(

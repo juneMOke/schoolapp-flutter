@@ -250,8 +250,9 @@ Map<String, dynamic> overviewJson({
         _todo('TO_VISA', 4, cdf: 53500000, oldest: 5),
         _todo('APPROVED_LATE', 4, cdf: 6050000, usd: 42000, oldest: 38),
         if (salaries) _todo('SALARIES_DUE', 12, usd: 154700, ids: null),
+        _todo('RECURRING_DUE', 2, usd: 45000, oldest: 6),
         _todo('MISC_OVER_15', 5, cdf: 96500000),
-        _todo('RECURRING_DUE', 1, cdf: 100),
+        _todo('CODE_INCONNU', 1, cdf: 100),
         _todo('UNUSUAL_AMOUNT', 1, usd: 90000),
       ],
   'benchmarks': {

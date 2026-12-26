@@ -185,6 +185,7 @@ class _ExpenseFormV2DialogState extends State<ExpenseFormV2Dialog> {
       // Un dépôt sort toujours de la caisse (`BANK_DEPOSIT_REQUIRES_CASH`).
       if (ExpenseFormChecks.isBankDeposit(widget.types, id)) {
         _form.funding = ExpenseFundingSource.cash;
+        _form.frequency = null;
       }
     });
   }

@@ -124,6 +124,17 @@ class ExpenseTodoPoints {
               currency: e.key,
             ),
       ],
+      ExpenseTodoCode.recurringDue => [
+        _expenses(
+          t,
+          Icons.event_repeat_outlined,
+          l10n.depTdbRecurring(t.count),
+          t.oldestDays == null
+              ? l10n.depTdbRecurringBody(amounts)
+              : l10n.depTdbRecurringLateBody(days, amounts),
+          l10n.depTdbActSee,
+        ),
+      ],
       ExpenseTodoCode.unusualAmount => [
         _expenses(
           t,

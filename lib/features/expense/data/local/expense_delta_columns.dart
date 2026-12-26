@@ -43,6 +43,8 @@ abstract final class ExpenseDeltaColumns {
       'staff_advance': null,
     'funding_source': d.fundingSource,
     'client_updated_at': d.clientUpdatedAt,
+    // Accusée, la case est devenue une série — ou a été écartée.
+    if (d.recurrence.carried) 'recurrence_wanted': null,
   };
 
   /// Le **statut et la date de règlement ont changé de famille en v2** : le
@@ -73,6 +75,7 @@ abstract final class ExpenseDeltaColumns {
     // décision optimiste et restaurable que F22.
     ...d.declaration.toMap(),
     ...d.followUp.toServerMap(),
+    ...d.recurrence.toServerMap(),
   };
 
   /// ⚠️ `last_message_at` n'est **PAS** dans [server], et ce n'est pas un

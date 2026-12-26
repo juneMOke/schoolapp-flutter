@@ -51,6 +51,9 @@ class ExpenseGesturePayload {
   final String? fundingSource;
   final String? insufficientFundsReason;
 
+  /// L'échéance écartée (`YYYY-MM-DD`), lue par `/recurrence/skip` seul.
+  final String? dueDate;
+
   /// Les colonnes d'avant le geste, et la version serveur qu'elles suivaient :
   /// un refus définitif les remet. Jamais envoyées.
   final Map<String, Object?>? undo;
@@ -67,6 +70,7 @@ class ExpenseGesturePayload {
     this.advance,
     this.fundingSource,
     this.insufficientFundsReason,
+    this.dueDate,
     this.undo,
     this.basedOn,
   });
@@ -83,6 +87,9 @@ class ExpenseGesturePayload {
     ExpenseGesture.comment => AppConstants.syncExpenseMessagesEndpoint,
     ExpenseGesture.visa => AppConstants.syncExpenseVisaEndpoint,
     ExpenseGesture.flag => AppConstants.syncExpenseFlagEndpoint,
+    ExpenseGesture.skipDue => AppConstants.syncExpenseRecurrenceSkipEndpoint,
+    ExpenseGesture.stopRecurrence =>
+      AppConstants.syncExpenseRecurrenceStopEndpoint,
   };
 
   /// Le corps de la requête.
@@ -97,6 +104,7 @@ class ExpenseGesturePayload {
     'decidedAt': decidedAt,
     'message': {'id': messageId, 'body': body},
     'expectedClientUpdatedAt': ?expectedClientUpdatedAt,
+    'dueDate': ?dueDate,
     if (gesture == ExpenseGesture.pay) ...{
       'advance': ?advance?.toJson(),
       'fundingSource': ?fundingSource,
@@ -116,6 +124,7 @@ class ExpenseGesturePayload {
     'advance': ?advance?.toJson(),
     'fundingSource': ?fundingSource,
     'insufficientFundsReason': ?insufficientFundsReason,
+    'dueDate': ?dueDate,
     'undo': ?undo,
     'basedOn': ?basedOn,
     kOutboxAuthorIdKey: ?authorId,
@@ -139,6 +148,7 @@ class ExpenseGesturePayload {
         advance: ExpenseAdvancePayment.tryParse(j['advance']),
         fundingSource: j['fundingSource'] as String?,
         insufficientFundsReason: j['insufficientFundsReason'] as String?,
+        dueDate: j['dueDate'] as String?,
         undo: j['undo'] as Map<String, dynamic>?,
         basedOn: j['basedOn'] as String?,
       );

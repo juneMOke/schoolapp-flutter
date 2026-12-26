@@ -5,7 +5,7 @@ import 'package:school_app_flutter/core/database/tenant/tenant_migrations.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 /// Palier v211 — Dépenses v2 : familles, dépôt, bon de sortie, pièces, photo
-/// du tableau de bord ; dépenses et référentiel se re-tirent en entier.
+/// du tableau de bord ; v212 — les dépenses récurrentes ; dépenses et référentiel se re-tirent en entier.
 const _added = <String, List<String>>{
   'ref_expense_types': [
     'family_code',
@@ -20,6 +20,15 @@ const _added = <String, List<String>>{
     'insufficient_funds_reason',
     'self_approved',
     'attachments',
+    // v212 : la récurrence.
+    'recurrence_id',
+    'recurrence_due_date',
+    'recurrence_frequency',
+    'recurrence_next_due_date',
+    'recurrence_stopped_at',
+    'recurrence_wanted',
+    'recurrence_skips_pending',
+    'recurrence_stop_pending',
   ],
 };
 

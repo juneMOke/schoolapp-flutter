@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/features/expense/domain/services/expense_tiles.dart';
+import 'package:school_app_flutter/features/expense/domain/services/expense_recurrence_series.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense.dart';
@@ -49,6 +51,10 @@ class ExpenseFormActions {
 
   Future<void> edit(Expense expense) => open(ExpenseFormSeed.edit(expense));
 
+  /// L'échéance d'une série : un dépôt ordinaire, prérempli.
+  Future<void> prepare(ExpenseRecurrenceSeries series) =>
+      open(ExpenseFormSeed.prepare(series, today: DateTime.now()));
+
   /// Une avance au personnel ne se duplique pas (B5) : la copie n'aurait pas
   /// de bloc R.H. et se paierait sans retenue. Caviardée, elle se reconnaît
   /// à son type.
@@ -69,7 +75,7 @@ class ExpenseFormActions {
     final l10n = AppLocalizations.of(context)!;
     // Une nouvelle demande peut être une avance au personnel : la Paie en
     // saisit le bloc R.H. (spec « PaieDepBridge »).
-    final bridge = seed.isEdit
+    final bridge = seed.isEdit || seed.isPreparing
         ? null
         : ExpenseStaffAdvanceBridge.offeredIn(context);
     final advanceType = bridge == null
@@ -82,7 +88,13 @@ class ExpenseFormActions {
       context,
       ExpenseFormV2Dialog(
         seed: seed,
-        types: [...typesFor(seed.typeId), ?advanceType],
+        types: [
+          for (final type in typesFor(seed.typeId))
+            // Une échéance ne devient pas un dépôt en banque.
+            if (!seed.isPreparing || type.code != ExpenseTiles.bankDepositCode)
+              type,
+          ?advanceType,
+        ],
         rate: cubit.snapshot.usdToCdf,
         today: DateTime.now(),
         recordedByName: agentName,
@@ -136,6 +148,10 @@ class ExpenseFormActions {
       );
       if (!attached || !context.mounted) return saved;
     }
+    if (seed.isEdit && seed.canRecur && _opened(outcome, saved)) {
+      AppSnackBar.showError(context, l10n.depRecAlreadyOpened);
+      return saved;
+    }
     if (announce) {
       AppSnackBar.showSuccess(
         context,
@@ -145,6 +161,18 @@ class ExpenseFormActions {
       );
     }
     return saved;
+  }
+
+  /// La série s'est ouverte pendant la saisie : la case changée ici n'a plus
+  /// d'effet, et il faut le dire.
+  bool _opened(ExpenseFormOutcome outcome, Expense saved) {
+    final latest = host.snapshot.expenses
+        .where((e) => e.id == saved.id)
+        .firstOrNull;
+    final opened = latest?.recurrence;
+    return opened != null &&
+        outcome is ExpenseFormRequest &&
+        outcome.draft.recurrenceFrequency != opened.frequency;
   }
 
   /// Les types offerts : actifs, plus celui de la dépense modifiée s'il a été

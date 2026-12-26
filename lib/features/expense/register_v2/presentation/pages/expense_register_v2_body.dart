@@ -40,6 +40,9 @@ class ExpenseRegisterV2Body extends StatelessWidget {
   final ValueChanged<int> onPage;
   final VoidCallback onRetry;
 
+  /// Les échéances à préparer ; rien quand il n'y en a pas.
+  final Widget? reminders;
+
   const ExpenseRegisterV2Body({
     super.key,
     required this.state,
@@ -57,6 +60,7 @@ class ExpenseRegisterV2Body extends StatelessWidget {
     required this.onToggleAll,
     required this.onPage,
     required this.onRetry,
+    this.reminders,
   });
 
   @override
@@ -93,6 +97,7 @@ class ExpenseRegisterV2Body extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.md),
       ],
+      ?reminders,
       ExpenseFilterBar(
         state: state,
         controller: controller,

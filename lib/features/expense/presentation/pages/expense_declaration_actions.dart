@@ -129,7 +129,7 @@ class ExpenseDeclarationActions {
     final form = ExpenseFormV2Dialog.show(
       context,
       ExpenseFormV2Dialog(
-        seed: ExpenseFormSeed.duplicate(expense, today: DateTime.now()),
+        seed: ExpenseFormSeed.redeclare(expense, today: DateTime.now()),
         types: types,
         rate: rate,
         today: DateTime.now(),

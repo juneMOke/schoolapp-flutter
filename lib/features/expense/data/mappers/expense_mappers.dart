@@ -56,6 +56,11 @@ extension ExpenseLocalModelX on ExpenseLocalModel {
     fundingSource: fundingSource,
     clientUpdatedAt: clientUpdatedAt,
     staffAdvance: ExpenseStaffAdvance.tryParse(staffAdvance)?.toWireJson(),
+    recurrenceFrequency: recurrence.id == null ? recurrence.wanted : null,
+    // Lu par le serveur à la création seulement : une fois numérotée, le lien
+    // est le sien.
+    recurrenceId: expenseNumber == null ? recurrence.id : null,
+    recurrenceDueDate: expenseNumber == null ? recurrence.dueDate : null,
   );
 }
 

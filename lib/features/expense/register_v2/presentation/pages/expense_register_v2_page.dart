@@ -1,3 +1,8 @@
+import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/core/auth/module_access_registry.dart';
+import 'package:school_app_flutter/features/expense/presentation/pages/expense_recurrence_actions.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/recurrence/expense_recurrence_reminders.dart';
+import 'package:school_app_flutter/features/expense/domain/services/expense_recurrence_series.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_gesture.dart';
 import 'package:school_app_flutter/features/expense/register_v2/domain/expense_register_period.dart';
 import 'package:flutter/material.dart';
@@ -155,6 +160,31 @@ class _ExpenseRegisterV2ViewState extends State<ExpenseRegisterV2View> {
     _ => _actions.applyGesture(expense, act.gesture),
   };
 
+  /// Préparer dépose une demande : le droit d'écrire l'ouvre.
+  Widget? _reminders(ExpenseRegisterV2State state, String? accountId) {
+    final due = ExpenseRecurrenceSeries.announced(
+      state.snapshot.expenses,
+      state.today,
+    );
+    if (due.isEmpty) return null;
+    return PermissionGate.access(
+      kExpenseWriteAccess,
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: AppSpacing.md),
+        child: ExpenseRecurrenceReminders(
+          series: due,
+          today: state.today,
+          onPrepare: _actions.prepare,
+          onSkip: _actions.skip,
+          stopOf: (series) =>
+              ExpenseRecurrenceActions.canStop(context, series, accountId)
+              ? () => _actions.stop(series)
+              : null,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final online = context.watch<NetworkStatusCubit>().state;
@@ -206,6 +236,7 @@ class _ExpenseRegisterV2ViewState extends State<ExpenseRegisterV2View> {
                 onToggleAll: _cubit.toggleAll,
                 onPage: _setPage,
                 onRetry: _cubit.load,
+                reminders: _reminders(state, accountId),
               ),
             ),
           ),

@@ -12,7 +12,8 @@ enum ExpenseTodoCode {
   paidWithoutFunds('PAID_WITHOUT_FUNDS'),
   selfApproved('SELF_APPROVED'),
   miscOver15('MISC_OVER_15'),
-  unusualAmount('UNUSUAL_AMOUNT');
+  unusualAmount('UNUSUAL_AMOUNT'),
+  recurringDue('RECURRING_DUE');
 
   const ExpenseTodoCode(this.wire);
 

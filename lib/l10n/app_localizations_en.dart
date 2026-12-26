@@ -41027,4 +41027,253 @@ class AppLocalizationsEn extends AppLocalizations {
   String depValBatchMixed(int done, int sending, int failed) {
     return 'Handled: $done · being sent: $sending · rejected: $failed';
   }
+
+  @override
+  String get depRecSwitch => 'Recurring expense';
+
+  @override
+  String get depRecSwitchHint =>
+      'It comes back on a fixed date. The app reminds you ten days ahead; nothing is paid on its own.';
+
+  @override
+  String get depRecMonthly => 'Every month';
+
+  @override
+  String get depRecQuarterly => 'Every quarter';
+
+  @override
+  String depRecNext(String day) {
+    return 'Next due date: $day.';
+  }
+
+  @override
+  String depRecPreparing(String day) {
+    return 'Due $day. Check the amount: the expense follows the usual process.';
+  }
+
+  @override
+  String get depRecToday => 'today';
+
+  @override
+  String depRecLate(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days late',
+      one: 'one day late',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String depRecIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'in $days days',
+      one: 'tomorrow',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String depRecDueTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count recurring expenses to prepare',
+      one: 'One recurring expense to prepare',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String depRecRow(String title, String amount) {
+    return '$title · $amount';
+  }
+
+  @override
+  String depRecRowDue(String rhythm, String day, String distance) {
+    return '$rhythm · due $day · $distance';
+  }
+
+  @override
+  String depRecMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show the $count others',
+      one: 'Show the other one',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get depRecLess => 'Show fewer';
+
+  @override
+  String get depRecPrepare => 'Prepare the request';
+
+  @override
+  String get depRecSkip => 'Skip';
+
+  @override
+  String get depRecStop => 'Stop the series';
+
+  @override
+  String get depRecSkipTitle => 'Skip this due date?';
+
+  @override
+  String depRecSkipBody(String title, String day) {
+    return '“$title”: the $day due date will not be prepared. The next one will be announced as usual.';
+  }
+
+  @override
+  String depRecSkipNote(String day) {
+    return 'Due date $day skipped.';
+  }
+
+  @override
+  String get depRecStopTitle => 'Stop this series?';
+
+  @override
+  String depRecStopBody(String title) {
+    return '“$title” will no longer be announced. This is final: to resume it, tick “Recurring expense” on a new expense.';
+  }
+
+  @override
+  String get depRecStopNote => 'Recurrence stopped.';
+
+  @override
+  String depRecSkipped(String title) {
+    return 'Due date skipped: $title';
+  }
+
+  @override
+  String depRecStopped(String title) {
+    return 'Series stopped: $title';
+  }
+
+  @override
+  String get depRecAlreadyStopped => 'This series is already stopped.';
+
+  @override
+  String get depRecRhythm => 'Rhythm';
+
+  @override
+  String get depRecDue => 'Due date covered';
+
+  @override
+  String get depRecNextLabel => 'Next due date';
+
+  @override
+  String get depRecState => 'Status';
+
+  @override
+  String get depRecSending => 'Will open once sent';
+
+  @override
+  String get depRecIsStopped => 'Stopped';
+
+  @override
+  String get depRecRejectedPrepared =>
+      'A request already exists for this due date. Delete this one; if corrected, it would be sent as a separate expense.';
+
+  @override
+  String get depRecRejectedUnknown =>
+      'The series of this expense is no longer recognised. Once corrected, it will be sent as a separate expense.';
+
+  @override
+  String get depRecRejectedNotAllowed => 'This expense cannot be recurring.';
+
+  @override
+  String depTdbRecurring(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count recurring expenses to prepare',
+      one: 'One recurring expense to prepare',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String depTdbRecurringBody(String amounts) {
+    return 'Last time: $amounts.';
+  }
+
+  @override
+  String depTdbRecurringLateBody(int days, String amounts) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days overdue',
+      one: 'One day overdue',
+    );
+    return '$_temp0. Last time: $amounts.';
+  }
+
+  @override
+  String get depSalSheet => 'Signature sheet';
+
+  @override
+  String depSalSheetHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count employees to pay in cash. Print it before paying: each signs on receiving the money.',
+      one:
+          'One employee to pay in cash. Print it before paying: they sign on receiving the money.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get depSalSheetPrint => 'Print the sheet';
+
+  @override
+  String get depSalSheetOffline =>
+      'Offline: the sheet prints once the network is back.';
+
+  @override
+  String depSalSheetWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count payments for this month are waiting to be sent',
+      one: 'One payment for this month is waiting to be sent',
+    );
+    return '$_temp0: the sheet opens afterwards, otherwise it would cause a double payment.';
+  }
+
+  @override
+  String depSalSheetRefused(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count payments refused by the server are not deducted',
+      one: 'One payment refused by the server is not deducted',
+    );
+    return '$_temp0 from this sheet.';
+  }
+
+  @override
+  String get depSalSheetFailed => 'The sheet could not be prepared. Try again.';
+
+  @override
+  String get depSalSheetNotValidated =>
+      'The server has not received this month\'s validation yet. Sync, then try again.';
+
+  @override
+  String get depSalSheetNotTracked =>
+      'This month was paid before payments were tracked: it has no sheet.';
+
+  @override
+  String get depSalSheetEmpty =>
+      'No one is left to pay in cash for this month.';
+
+  @override
+  String get depRecAlreadyOpened =>
+      'The series was already open: its rhythm has not changed. To end it, stop it from its details.';
 }

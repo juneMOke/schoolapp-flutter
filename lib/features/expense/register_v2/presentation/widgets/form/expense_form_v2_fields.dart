@@ -1,3 +1,6 @@
+import 'package:school_app_flutter/features/expense/presentation/widgets/common/expense_section_note.dart';
+import 'package:school_app_flutter/features/expense/presentation/helpers/expense_recurrence_labels.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/form/expense_form_recurrence.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/capture/captured_document.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -80,6 +83,14 @@ class ExpenseFormV2Fields extends StatelessWidget {
           ),
           gap,
         ],
+        if (form.seed.recurrenceDueDate case final due?) ...[
+          ExpenseSectionNote(
+            text: l10n.depRecPreparing(
+              ExpenseRecurrenceLabels.day(context, due),
+            ),
+          ),
+          gap,
+        ],
         if (types.isEmpty) ...[
           Text(
             l10n.expenseFormNoTypes,
@@ -153,6 +164,20 @@ class ExpenseFormV2Fields extends StatelessWidget {
           onChanged: onChanged,
         ),
         gap,
+        // Un dépôt en banque ne se répète pas (`RECURRENCE_NOT_ALLOWED`).
+        if (form.seed.canRecur &&
+            !ExpenseFormChecks.isBankDeposit(types, form.typeId))
+          ExpenseFormRecurrence(
+            frequency: form.frequency,
+            date: declaring
+                // Redéclarée, la série part du jour où l'argent est sorti.
+                ? declaration.redeclaredAt?.toLocal() ?? today
+                : form.date,
+            onChanged: (value) {
+              form.frequency = value;
+              onChanged();
+            },
+          ),
       ],
     );
   }

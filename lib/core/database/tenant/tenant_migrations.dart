@@ -392,6 +392,37 @@ Future<void> migrateTenantDatabase(
   if (upTo(211)) {
     await _expensesV2(db);
   }
+  if (upTo(212)) {
+    await _expenseRecurrences(db);
+  }
+}
+
+/// v212 — Dépenses récurrentes (contrat §10.2). Une version antérieure a pu
+/// recevoir des séries sans les lire : les dépenses oublient leur curseur.
+Future<void> _expenseRecurrences(DatabaseExecutor db) async {
+  for (final column in const [
+    'recurrence_id',
+    'recurrence_due_date',
+    'recurrence_frequency',
+    'recurrence_next_due_date',
+    'recurrence_stopped_at',
+    'recurrence_wanted',
+    'recurrence_skips_pending',
+  ]) {
+    await _addColumnIfTable(db, 'expenses', column);
+  }
+  await _addColumnIfTable(
+    db,
+    'expenses',
+    'recurrence_stop_pending',
+    type: 'INTEGER NOT NULL DEFAULT 0',
+  );
+  final hasSyncMeta = (await db.rawQuery(
+    'PRAGMA table_info(sync_meta)',
+  )).isNotEmpty;
+  if (hasSyncMeta) {
+    await db.execute("DELETE FROM sync_meta WHERE resource LIKE 'expenses@%'");
+  }
 }
 
 /// v210 — Boutique v2 (contrat `BOUTIQUE_V2_CONTRAT_BACK`) : le stock par

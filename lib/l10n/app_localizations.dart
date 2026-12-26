@@ -60891,6 +60891,300 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Handled: {done} · being sent: {sending} · rejected: {failed}'**
   String depValBatchMixed(int done, int sending, int failed);
+
+  /// No description provided for @depRecSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring expense'**
+  String get depRecSwitch;
+
+  /// No description provided for @depRecSwitchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'It comes back on a fixed date. The app reminds you ten days ahead; nothing is paid on its own.'**
+  String get depRecSwitchHint;
+
+  /// No description provided for @depRecMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every month'**
+  String get depRecMonthly;
+
+  /// No description provided for @depRecQuarterly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every quarter'**
+  String get depRecQuarterly;
+
+  /// No description provided for @depRecNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next due date: {day}.'**
+  String depRecNext(String day);
+
+  /// No description provided for @depRecPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {day}. Check the amount: the expense follows the usual process.'**
+  String depRecPreparing(String day);
+
+  /// No description provided for @depRecToday.
+  ///
+  /// In en, this message translates to:
+  /// **'today'**
+  String get depRecToday;
+
+  /// No description provided for @depRecLate.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{one day late} other{{days} days late}}'**
+  String depRecLate(int days);
+
+  /// No description provided for @depRecIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{tomorrow} other{in {days} days}}'**
+  String depRecIn(int days);
+
+  /// No description provided for @depRecDueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{One recurring expense to prepare} other{{count} recurring expenses to prepare}}'**
+  String depRecDueTitle(int count);
+
+  /// No description provided for @depRecRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} · {amount}'**
+  String depRecRow(String title, String amount);
+
+  /// No description provided for @depRecRowDue.
+  ///
+  /// In en, this message translates to:
+  /// **'{rhythm} · due {day} · {distance}'**
+  String depRecRowDue(String rhythm, String day, String distance);
+
+  /// No description provided for @depRecMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Show the other one} other{Show the {count} others}}'**
+  String depRecMore(int count);
+
+  /// No description provided for @depRecLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show fewer'**
+  String get depRecLess;
+
+  /// No description provided for @depRecPrepare.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare the request'**
+  String get depRecPrepare;
+
+  /// No description provided for @depRecSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get depRecSkip;
+
+  /// No description provided for @depRecStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop the series'**
+  String get depRecStop;
+
+  /// No description provided for @depRecSkipTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip this due date?'**
+  String get depRecSkipTitle;
+
+  /// No description provided for @depRecSkipBody.
+  ///
+  /// In en, this message translates to:
+  /// **'“{title}”: the {day} due date will not be prepared. The next one will be announced as usual.'**
+  String depRecSkipBody(String title, String day);
+
+  /// No description provided for @depRecSkipNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date {day} skipped.'**
+  String depRecSkipNote(String day);
+
+  /// No description provided for @depRecStopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop this series?'**
+  String get depRecStopTitle;
+
+  /// No description provided for @depRecStopBody.
+  ///
+  /// In en, this message translates to:
+  /// **'“{title}” will no longer be announced. This is final: to resume it, tick “Recurring expense” on a new expense.'**
+  String depRecStopBody(String title);
+
+  /// No description provided for @depRecStopNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurrence stopped.'**
+  String get depRecStopNote;
+
+  /// No description provided for @depRecSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date skipped: {title}'**
+  String depRecSkipped(String title);
+
+  /// No description provided for @depRecStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Series stopped: {title}'**
+  String depRecStopped(String title);
+
+  /// No description provided for @depRecAlreadyStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'This series is already stopped.'**
+  String get depRecAlreadyStopped;
+
+  /// No description provided for @depRecRhythm.
+  ///
+  /// In en, this message translates to:
+  /// **'Rhythm'**
+  String get depRecRhythm;
+
+  /// No description provided for @depRecDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date covered'**
+  String get depRecDue;
+
+  /// No description provided for @depRecNextLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Next due date'**
+  String get depRecNextLabel;
+
+  /// No description provided for @depRecState.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get depRecState;
+
+  /// No description provided for @depRecSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Will open once sent'**
+  String get depRecSending;
+
+  /// No description provided for @depRecIsStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped'**
+  String get depRecIsStopped;
+
+  /// No description provided for @depRecRejectedPrepared.
+  ///
+  /// In en, this message translates to:
+  /// **'A request already exists for this due date. Delete this one; if corrected, it would be sent as a separate expense.'**
+  String get depRecRejectedPrepared;
+
+  /// No description provided for @depRecRejectedUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'The series of this expense is no longer recognised. Once corrected, it will be sent as a separate expense.'**
+  String get depRecRejectedUnknown;
+
+  /// No description provided for @depRecRejectedNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'This expense cannot be recurring.'**
+  String get depRecRejectedNotAllowed;
+
+  /// No description provided for @depTdbRecurring.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{One recurring expense to prepare} other{{count} recurring expenses to prepare}}'**
+  String depTdbRecurring(int count);
+
+  /// No description provided for @depTdbRecurringBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Last time: {amounts}.'**
+  String depTdbRecurringBody(String amounts);
+
+  /// No description provided for @depTdbRecurringLateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{One day overdue} other{{days} days overdue}}. Last time: {amounts}.'**
+  String depTdbRecurringLateBody(int days, String amounts);
+
+  /// No description provided for @depSalSheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Signature sheet'**
+  String get depSalSheet;
+
+  /// No description provided for @depSalSheetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{One employee to pay in cash. Print it before paying: they sign on receiving the money.} other{{count} employees to pay in cash. Print it before paying: each signs on receiving the money.}}'**
+  String depSalSheetHint(int count);
+
+  /// No description provided for @depSalSheetPrint.
+  ///
+  /// In en, this message translates to:
+  /// **'Print the sheet'**
+  String get depSalSheetPrint;
+
+  /// No description provided for @depSalSheetOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline: the sheet prints once the network is back.'**
+  String get depSalSheetOffline;
+
+  /// No description provided for @depSalSheetWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{One payment for this month is waiting to be sent} other{{count} payments for this month are waiting to be sent}}: the sheet opens afterwards, otherwise it would cause a double payment.'**
+  String depSalSheetWaiting(int count);
+
+  /// No description provided for @depSalSheetRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{One payment refused by the server is not deducted} other{{count} payments refused by the server are not deducted}} from this sheet.'**
+  String depSalSheetRefused(int count);
+
+  /// No description provided for @depSalSheetFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The sheet could not be prepared. Try again.'**
+  String get depSalSheetFailed;
+
+  /// No description provided for @depSalSheetNotValidated.
+  ///
+  /// In en, this message translates to:
+  /// **'The server has not received this month\'s validation yet. Sync, then try again.'**
+  String get depSalSheetNotValidated;
+
+  /// No description provided for @depSalSheetNotTracked.
+  ///
+  /// In en, this message translates to:
+  /// **'This month was paid before payments were tracked: it has no sheet.'**
+  String get depSalSheetNotTracked;
+
+  /// No description provided for @depSalSheetEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No one is left to pay in cash for this month.'**
+  String get depSalSheetEmpty;
+
+  /// No description provided for @depRecAlreadyOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'The series was already open: its rhythm has not changed. To end it, stop it from its details.'**
+  String get depRecAlreadyOpened;
 }
 
 class _AppLocalizationsDelegate

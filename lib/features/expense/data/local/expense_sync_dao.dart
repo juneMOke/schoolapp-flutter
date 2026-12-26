@@ -162,6 +162,24 @@ class ExpenseSyncDao {
     await _applyThread(txn, canonical, schoolId: schoolId);
   });
 
+  /// Accusé d'un geste de série : la série et le fil, rien d'autre. Il part
+  /// hors de l'ordre du circuit — un paiement peut attendre encore, et le
+  /// statut que le serveur dit ici l'effacerait.
+  Future<void> applyRecurrenceAck(
+    ExpenseDeltaDto canonical, {
+    required String schoolId,
+    required int nowMs,
+  }) => _db.transaction((txn) async {
+    if (await ExpenseReadDao(txn).find(canonical.id) == null) return;
+    await txn.update(
+      table,
+      {...canonical.recurrence.toServerMap(), 'updated_at': nowMs},
+      where: 'id = ?',
+      whereArgs: [canonical.id],
+    );
+    await _applyThread(txn, canonical, schoolId: schoolId);
+  });
+
   /// Tant qu'un paiement posé ici n'est pas accusé, sa source et son motif
   /// restent ceux du poste : le serveur dit encore la source de la DEMANDE.
   ///
@@ -222,6 +240,33 @@ class ExpenseSyncDao {
         'sync_status': ExpenseSyncState.rejected.dbValue,
         'sync_error': reason,
         'sync_error_code': code,
+        'updated_at': nowMs,
+      },
+      where: 'id = ?',
+      whereArgs: [expenseId],
+    );
+  });
+
+  /// Un geste sur la série est réglé : il n'attend plus. [dueDate] : le saut
+  /// de cette échéance ; `null` : l'arrêt.
+  Future<void> releaseRecurrence(
+    String expenseId, {
+    required String? dueDate,
+    required int nowMs,
+  }) => _db.transaction((txn) async {
+    final row = await ExpenseReadDao(txn).find(expenseId);
+    if (row == null) return;
+    final left = [
+      for (final day in (row.recurrence.skipsPending ?? '').split(','))
+        if (day.isNotEmpty && day != dueDate) day,
+    ];
+    await txn.update(
+      table,
+      {
+        if (dueDate == null)
+          'recurrence_stop_pending': 0
+        else
+          'recurrence_skips_pending': left.isEmpty ? null : left.join(','),
         'updated_at': nowMs,
       },
       where: 'id = ?',

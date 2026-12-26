@@ -125,7 +125,11 @@ class ExpenseDetailActions extends StatelessWidget {
           // demande payée non plus, quelle que soit la source des fonds.
           if (allowShortcuts && !declaration && !expense.isPaid)
             PermissionGate.access(
-              kExpenseWithdrawAccess,
+              // Jamais entrée au serveur, elle ne se retire que d'ici : son
+              // auteur l'abandonne sans le droit de supprimer.
+              expense.isNeverAccepted && expense.isRequestedBy(accountId)
+                  ? kExpenseWriteAccess
+                  : kExpenseWithdrawAccess,
               child: TextButton.icon(
                 onPressed: () => onShortcut(ExpenseDetailChoice.withdraw),
                 style: TextButton.styleFrom(foregroundColor: AppColors.error),

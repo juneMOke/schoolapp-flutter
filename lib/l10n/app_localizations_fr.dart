@@ -41339,4 +41339,255 @@ class AppLocalizationsFr extends AppLocalizations {
   String depValBatchMixed(int done, int sending, int failed) {
     return 'Traitées : $done · en cours d\'envoi : $sending · refusées : $failed';
   }
+
+  @override
+  String get depRecSwitch => 'Dépense récurrente';
+
+  @override
+  String get depRecSwitchHint =>
+      'Elle revient à date fixe. L\'application la rappelle dix jours avant ; rien ne se paie tout seul.';
+
+  @override
+  String get depRecMonthly => 'Chaque mois';
+
+  @override
+  String get depRecQuarterly => 'Chaque trimestre';
+
+  @override
+  String depRecNext(String day) {
+    return 'Prochaine échéance : $day.';
+  }
+
+  @override
+  String depRecPreparing(String day) {
+    return 'Échéance du $day. Vérifiez le montant : la dépense suit le circuit habituel.';
+  }
+
+  @override
+  String get depRecToday => 'aujourd\'hui';
+
+  @override
+  String depRecLate(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'en retard de $days jours',
+      one: 'en retard d\'un jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String depRecIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'dans $days jours',
+      one: 'demain',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String depRecDueTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dépenses récurrentes à préparer',
+      one: 'Une dépense récurrente à préparer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String depRecRow(String title, String amount) {
+    return '$title · $amount';
+  }
+
+  @override
+  String depRecRowDue(String rhythm, String day, String distance) {
+    return '$rhythm · échéance le $day · $distance';
+  }
+
+  @override
+  String depRecMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Voir les $count autres',
+      one: 'Voir l\'autre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get depRecLess => 'Réduire la liste';
+
+  @override
+  String get depRecPrepare => 'Préparer la demande';
+
+  @override
+  String get depRecSkip => 'Sauter';
+
+  @override
+  String get depRecStop => 'Arrêter la série';
+
+  @override
+  String get depRecSkipTitle => 'Sauter cette échéance ?';
+
+  @override
+  String depRecSkipBody(String title, String day) {
+    return '« $title » : l\'échéance du $day ne sera pas préparée. La suivante sera rappelée normalement.';
+  }
+
+  @override
+  String depRecSkipNote(String day) {
+    return 'Échéance du $day sautée.';
+  }
+
+  @override
+  String get depRecStopTitle => 'Arrêter cette série ?';
+
+  @override
+  String depRecStopBody(String title) {
+    return '« $title » ne sera plus rappelée. C\'est définitif : pour la reprendre, cochez « Dépense récurrente » sur une nouvelle dépense.';
+  }
+
+  @override
+  String get depRecStopNote => 'Récurrence arrêtée.';
+
+  @override
+  String depRecSkipped(String title) {
+    return 'Échéance sautée : $title';
+  }
+
+  @override
+  String depRecStopped(String title) {
+    return 'Série arrêtée : $title';
+  }
+
+  @override
+  String get depRecAlreadyStopped => 'Cette série est déjà arrêtée.';
+
+  @override
+  String get depRecRhythm => 'Rythme';
+
+  @override
+  String get depRecDue => 'Échéance réglée';
+
+  @override
+  String get depRecNextLabel => 'Prochaine échéance';
+
+  @override
+  String get depRecState => 'État';
+
+  @override
+  String get depRecSending => 'S\'ouvrira à l\'envoi';
+
+  @override
+  String get depRecIsStopped => 'Arrêtée';
+
+  @override
+  String get depRecRejectedPrepared =>
+      'Une demande existe déjà pour cette échéance. Supprimez celle-ci ; corrigée, elle repartirait comme une dépense à part.';
+
+  @override
+  String get depRecRejectedUnknown =>
+      'La série de cette dépense n\'est plus reconnue. Corrigée, elle repartira comme une dépense à part.';
+
+  @override
+  String get depRecRejectedNotAllowed =>
+      'Cette dépense ne peut pas être récurrente.';
+
+  @override
+  String depTdbRecurring(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dépenses récurrentes à préparer',
+      one: 'Une dépense récurrente à préparer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String depTdbRecurringBody(String amounts) {
+    return 'La dernière fois : $amounts.';
+  }
+
+  @override
+  String depTdbRecurringLateBody(int days, String amounts) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Échéance passée de $days jours',
+      one: 'Échéance passée d\'un jour',
+    );
+    return '$_temp0. La dernière fois : $amounts.';
+  }
+
+  @override
+  String get depSalSheet => 'Feuille d\'émargement';
+
+  @override
+  String depSalSheetHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count agents à payer en espèces. Imprimez-la avant de verser : chacun signe en recevant son argent.',
+      one:
+          'Un agent à payer en espèces. Imprimez-la avant de verser : l\'agent signe en recevant son argent.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get depSalSheetPrint => 'Imprimer la feuille';
+
+  @override
+  String get depSalSheetOffline =>
+      'Hors ligne : la feuille s\'imprime au retour du réseau.';
+
+  @override
+  String depSalSheetWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count versements de ce mois attendent d\'être envoyés',
+      one: 'Un versement de ce mois attend d\'être envoyé',
+    );
+    return '$_temp0 : la feuille s\'ouvrira ensuite, sinon elle ferait payer deux fois.';
+  }
+
+  @override
+  String depSalSheetRefused(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count versements refusés par le serveur ne sont pas déduits',
+      one: 'Un versement refusé par le serveur n\'est pas déduit',
+    );
+    return '$_temp0 de cette feuille.';
+  }
+
+  @override
+  String get depSalSheetFailed =>
+      'La feuille n\'a pas pu être préparée. Réessayez.';
+
+  @override
+  String get depSalSheetNotValidated =>
+      'Le serveur n\'a pas encore la validation de ce mois. Synchronisez, puis réessayez.';
+
+  @override
+  String get depSalSheetNotTracked =>
+      'Ce mois a été payé avant le suivi des versements : il n\'a pas de feuille.';
+
+  @override
+  String get depSalSheetEmpty =>
+      'Plus personne n\'est à payer en espèces pour ce mois.';
+
+  @override
+  String get depRecAlreadyOpened =>
+      'La série était déjà ouverte : son rythme n\'a pas changé. Pour y mettre fin, arrêtez-la depuis sa fiche.';
 }

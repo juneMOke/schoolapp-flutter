@@ -141,7 +141,17 @@ const TableSchema expensesTable = TableSchema(
       disbursement_slip_number TEXT,
       insufficient_funds_reason TEXT,
       self_approved INTEGER NOT NULL DEFAULT 0,
-      attachments TEXT
+      attachments TEXT,
+      -- La récurrence (v212), en fin de table : le lien et l'état de la série
+      -- viennent du serveur ; ce que le poste a demandé attend à part.
+      recurrence_id TEXT,
+      recurrence_due_date TEXT,
+      recurrence_frequency TEXT,
+      recurrence_next_due_date TEXT,
+      recurrence_stopped_at TEXT,
+      recurrence_wanted TEXT,
+      recurrence_skips_pending TEXT,
+      recurrence_stop_pending INTEGER NOT NULL DEFAULT 0
     )
   ''',
   createIndexSql: [

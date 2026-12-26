@@ -92,7 +92,9 @@ class ExpenseGestureOutboxHandler
       ExpenseGesture.retract ||
       ExpenseGesture.resubmit ||
       ExpenseGesture.remind ||
-      ExpenseGesture.comment => kExpenseWriteAccess,
+      ExpenseGesture.comment ||
+      ExpenseGesture.skipDue ||
+      ExpenseGesture.stopRecurrence => kExpenseWriteAccess,
     };
   }
 
@@ -109,17 +111,45 @@ class ExpenseGestureOutboxHandler
     final hold = outboxForeignSchoolHold(entry, _currentUser.schoolId);
     if (hold != null) return hold;
 
-    final order = await _orderGuard(payload);
+    final result = await _dispatch(payload, entry);
+    // Réglé, dans un sens ou dans l'autre : le serveur dit la série.
+    if (payload.gesture.isRecurrence &&
+        (result.outcome == OutboxDispatchOutcome.acked ||
+            result.outcome == OutboxDispatchOutcome.failed)) {
+      await _dao.releaseRecurrence(
+        payload.expenseId,
+        dueDate: payload.dueDate,
+        nowMs: _now(),
+      );
+    }
+    return result;
+  }
+
+  Future<OutboxDispatchResult> _dispatch(
+    ExpenseGesturePayload payload,
+    OutboxEntry entry,
+  ) async {
+    final order = payload.gesture.isRecurrence
+        ? null
+        : await _orderGuard(payload);
     if (order != null) return order;
 
     try {
       final ack = await _send(payload);
-      await _dao.applyGestureAck(
-        ack.expense,
-        settledMessageId: payload.messageId,
-        schoolId: entry.schoolId ?? '',
-        nowMs: _now(),
-      );
+      if (payload.gesture.isRecurrence) {
+        await _dao.applyRecurrenceAck(
+          ack.expense,
+          schoolId: entry.schoolId ?? '',
+          nowMs: _now(),
+        );
+      } else {
+        await _dao.applyGestureAck(
+          ack.expense,
+          settledMessageId: payload.messageId,
+          schoolId: entry.schoolId ?? '',
+          nowMs: _now(),
+        );
+      }
       await _messages.markMessage(payload.messageId, ExpenseSyncState.synced);
       return const OutboxDispatchResult.acked();
     } on DioException catch (e) {
@@ -171,6 +201,8 @@ class ExpenseGestureOutboxHandler
       ExpenseGesture.comment => _api.commentExpense(_extras, id, body),
       ExpenseGesture.visa => _api.visaExpense(_extras, id, body),
       ExpenseGesture.flag => _api.flagExpense(_extras, id, body),
+      ExpenseGesture.skipDue => _api.skipRecurrenceDue(_extras, id, body),
+      ExpenseGesture.stopRecurrence => _api.stopRecurrence(_extras, id, body),
     };
   }
 
@@ -206,6 +238,12 @@ class ExpenseGestureOutboxHandler
     }
     if (failure.isRetriableConflict || failure.isTransient) {
       return OutboxDispatchResult.retry(failure.reason);
+    }
+    // La série n'est pas une marche du circuit : son refus ne condamne rien
+    // de ce qui suit au fil.
+    if (payload.gesture.isRecurrence) {
+      await _messages.markMessage(payload.messageId, ExpenseSyncState.rejected);
+      return OutboxDispatchResult.failed(failure.reason);
     }
     // 403 avec code, 422 : terminal (un 403 sans code, droit retiré, est
     // retenu plus haut). Le geste est défait côté serveur — il n'a jamais

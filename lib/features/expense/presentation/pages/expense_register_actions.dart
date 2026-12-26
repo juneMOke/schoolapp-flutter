@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/features/expense/presentation/pages/expense_recurrence_actions.dart';
+import 'package:school_app_flutter/features/expense/domain/services/expense_recurrence_series.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_enums.dart';
 import 'package:school_app_flutter/features/expense/presentation/pages/expense_form_actions.dart';
 import 'package:school_app_flutter/features/expense/presentation/bloc/expense_moved.dart';
@@ -78,6 +80,22 @@ class ExpenseRegisterActions {
 
   Future<void> duplicate(Expense expense) => _forms.duplicate(expense);
 
+  Future<void> prepare(ExpenseRecurrenceSeries series) =>
+      _forms.prepare(series);
+
+  Future<void> skip(ExpenseRecurrenceSeries series) =>
+      _recurrences.skip(series);
+
+  Future<void> stop(ExpenseRecurrenceSeries series) =>
+      _recurrences.stop(series);
+
+  ExpenseRecurrenceActions get _recurrences => ExpenseRecurrenceActions(
+    context,
+    host: host,
+    agentName: agentName,
+    onWritten: notifyLocalWrite,
+  );
+
   Future<void> open(Expense expense, {bool startRefusing = false}) async {
     final cubit = _cubit;
     // Le fil se lit avant d'ouvrir : une lecture locale est immédiate, et la
@@ -95,6 +113,10 @@ class ExpenseRegisterActions {
     ExpenseGesture? decided;
     Future<ExpenseReceipt?>? pending;
     var stamped = false;
+    final series = ExpenseRecurrenceSeries.containing(
+      expense,
+      snapshot.expenses,
+    );
     final sheet = ExpenseSheet.show(
       context,
       ExpenseSheet(
@@ -106,6 +128,10 @@ class ExpenseRegisterActions {
         accountId: _agentId(),
         onComment: onComment,
         declaration: declaration,
+        series: series,
+        canStopSeries:
+            series != null &&
+            ExpenseRecurrenceActions.canStop(context, series, _agentId()),
         onDecide: (gesture, note) async {
           decided = gesture;
           pending = _decisions.decide(expense, gesture, note);
@@ -137,6 +163,8 @@ class ExpenseRegisterActions {
       orElse: () => expense,
     );
     switch (outcome) {
+      case ExpenseDetailStopSeries(:final series):
+        await stop(series);
       case ExpenseDetailShortcut(:final choice):
         switch (choice) {
           case ExpenseDetailChoice.withdraw:

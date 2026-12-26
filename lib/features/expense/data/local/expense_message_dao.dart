@@ -65,6 +65,12 @@ class ExpenseMessageDao {
     };
   }
 
+  /// Marque locale d'un geste de série (sauter, arrêter). Il s'écrit au fil,
+  /// mais n'est pas une marche du circuit : il ne retient aucun geste, et
+  /// aucun refus ne l'emporte. Le serveur le rend sans acte, comme un mot.
+  static const String recurrenceAct = 'RECURRENCE';
+  static const String _inCircuit = "(act IS NULL OR act <> '$recurrenceAct')";
+
   /// Ajoute un message et remonte la fraîcheur du fil, dans une seule
   /// transaction : un message sans fraîcheur laisserait la liste muette, une
   /// fraîcheur sans message annoncerait un fil vide.
@@ -110,6 +116,7 @@ class ExpenseMessageDao {
     ExpenseMessageLocalModel message, {
     Map<String, Object?> columns = const {},
     bool bumpsReminder = false,
+    String? skippedDue,
     OutboxEntry? entry,
   }) => _db.transaction((txn) async {
     final existing = await txn.query(
@@ -133,6 +140,7 @@ class ExpenseMessageDao {
         whereArgs: [message.expenseId],
       );
     }
+    if (skippedDue != null) await _addSkip(txn, message.expenseId, skippedDue);
     // Lu et réécrit dans la transaction : deux relances simultanées comptent
     // deux, jamais une. Une carte de colonnes ne sait pas dire « + 1 ».
     if (bumpsReminder) {
@@ -150,6 +158,34 @@ class ExpenseMessageDao {
     );
     return true;
   });
+
+  /// Fusionné dans la transaction : l'accusé d'un autre saut a pu réduire la
+  /// liste depuis que l'écran l'a lue.
+  static Future<void> _addSkip(
+    DatabaseExecutor txn,
+    String expenseId,
+    String day,
+  ) async {
+    final rows = await txn.query(
+      expensesTable,
+      columns: const ['recurrence_skips_pending'],
+      where: 'id = ?',
+      whereArgs: [expenseId],
+    );
+    if (rows.isEmpty) return;
+    final held = rows.single['recurrence_skips_pending'] as String? ?? '';
+    await txn.update(
+      expensesTable,
+      {
+        'recurrence_skips_pending': {
+          ...held.split(',').where((d) => d.isNotEmpty),
+          day,
+        }.join(','),
+      },
+      where: 'id = ?',
+      whereArgs: [expenseId],
+    );
+  }
 
   /// Applique le fil descendu par le pull.
   ///
@@ -234,7 +270,7 @@ class ExpenseMessageDao {
     final rows = await _db.query(
       table,
       columns: const ['id'],
-      where: 'expense_id = ? AND sync_status = ?',
+      where: 'expense_id = ? AND sync_status = ? AND $_inCircuit',
       whereArgs: [expenseId, ExpenseSyncState.pending.dbValue],
       orderBy: 'created_at, id',
       limit: 1,
@@ -270,7 +306,9 @@ class ExpenseMessageDao {
       _db.update(
         table,
         {'sync_status': ExpenseSyncState.rejected.dbValue},
-        where: 'expense_id = ? AND created_at >= ? AND sync_status = ?',
+        where:
+            'expense_id = ? AND created_at >= ? AND sync_status = ? '
+            'AND $_inCircuit',
         whereArgs: [expenseId, fromCreatedAt, ExpenseSyncState.pending.dbValue],
       );
 

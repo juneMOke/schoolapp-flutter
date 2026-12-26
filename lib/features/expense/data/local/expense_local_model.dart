@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/expense/data/local/expense_recurrence_row.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense.dart';
 import 'package:school_app_flutter/features/expense/data/local/expense_declaration_row.dart';
 import 'package:school_app_flutter/features/expense/data/local/expense_follow_up_row.dart';
@@ -56,6 +57,9 @@ class ExpenseLocalModel {
   /// Les colonnes de la v2 (v211).
   final ExpenseFollowUpRow followUp;
 
+  /// Les colonnes de la récurrence (v212).
+  final ExpenseRecurrenceRow recurrence;
+
   const ExpenseLocalModel({
     required this.id,
     required this.schoolId,
@@ -91,6 +95,7 @@ class ExpenseLocalModel {
     this.updatedAt = 0,
     this.declaration = ExpenseDeclarationRow.none,
     this.followUp = ExpenseFollowUpRow.none,
+    this.recurrence = ExpenseRecurrenceRow.none,
   });
 
   factory ExpenseLocalModel.fromMap(Map<String, Object?> map) =>
@@ -129,6 +134,7 @@ class ExpenseLocalModel {
         updatedAt: (map['updated_at'] as num?)?.toInt() ?? 0,
         declaration: ExpenseDeclarationRow.fromMap(map),
         followUp: ExpenseFollowUpRow.fromMap(map),
+        recurrence: ExpenseRecurrenceRow.fromMap(map),
       );
 
   /// Ligne locale d'une saisie : tout ce que le serveur attribue reste tel
@@ -143,7 +149,9 @@ class ExpenseLocalModel {
     required String schoolId,
     required int nowMs,
     ExpenseLocalModel? previous,
+    ExpenseRecurrenceRow recurrence = ExpenseRecurrenceRow.none,
   }) => ExpenseLocalModel(
+    recurrence: recurrence,
     id: expense.id,
     schoolId: schoolId,
     expenseNumber: previous?.expenseNumber,
@@ -221,6 +229,7 @@ class ExpenseLocalModel {
     'updated_at': updatedAt,
     ...declaration.toMap(),
     ...followUp.toMap(),
+    ...recurrence.toMap(),
   };
 
   /// Ce qu'une saisie réécrit sur une ligne **existante** : le contenu et
@@ -246,6 +255,7 @@ class ExpenseLocalModel {
     'sync_error': syncError,
     'sync_error_code': syncErrorCode,
     'updated_at': updatedAt,
+    ...recurrence.toLocalWriteMap(),
   };
 
   /// `null` sur une ligne dont la date ne se lit plus : mieux vaut l'écarter
@@ -298,6 +308,10 @@ class ExpenseLocalModel {
       insufficientFundsReason: followUp.insufficientFundsReason,
       selfApproved: followUp.selfApproved,
       attachments: followUp.attachmentList,
+      recurrenceId: recurrence.id,
+      recurrenceDueDate: recurrence.dueDay,
+      recurrence: recurrence.series,
+      recurrenceWanted: recurrence.wantedFrequency,
     );
   }
 }

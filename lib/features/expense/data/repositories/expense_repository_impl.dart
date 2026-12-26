@@ -1,3 +1,6 @@
+import 'package:school_app_flutter/features/expense/domain/services/expense_recurrence_calendar.dart';
+import 'package:school_app_flutter/features/expense/data/sync/expense_error_codes.dart';
+import 'package:school_app_flutter/features/expense/data/local/expense_recurrence_row.dart';
 import 'package:school_app_flutter/features/expense/domain/services/expense_tiles.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -364,6 +367,16 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
         schoolId: schoolId,
         nowMs: now.millisecondsSinceEpoch,
         previous: previous,
+        recurrence: previous == null
+            ? ExpenseRecurrenceRow.forCreation(
+                frequency: draft.recurrenceFrequency,
+                id: draft.recurrenceId,
+                dueDate: draft.recurrenceDueDate,
+              )
+            : previous.recurrence.edited(
+                wanted: draft.recurrenceFrequency?.wireValue,
+                refused: await _leavesSeries(previous, schoolId),
+              ),
       );
       await _writer.saveExpense(
         row: row,
@@ -378,6 +391,31 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
     } catch (e) {
       return Left(StorageFailure('Dépense non enregistrée : $e'));
     }
+  }
+
+  /// Corrigée après un refus de sa série, la dépense en sort — sauf si
+  /// l'échéance déjà prise s'est libérée depuis : hors série, elle resterait
+  /// à préparer, et quelqu'un la préparerait deux fois.
+  Future<bool> _leavesSeries(ExpenseLocalModel row, String schoolId) async {
+    final code = row.syncErrorCode;
+    if (!ExpenseErrorCodes.recurrenceRefusals.contains(code)) return false;
+    if (code != ExpenseErrorCodes.recurrenceAlreadyPrepared) return true;
+    for (final other in await _reader.expensesForSchool(schoolId)) {
+      if (other.id != row.id &&
+          // Refusée sans jamais y entrer, elle ne tient rien au serveur.
+          (other.expenseNumber != null ||
+              other.syncStatus != ExpenseSyncState.rejected.dbValue) &&
+          other.recurrence.id == row.recurrence.id &&
+          other.recurrence.dueDate == row.recurrence.dueDate &&
+          ExpenseRecurrenceCalendar.handles((
+            dueDate: row.recurrence.dueDay ?? DateTime(0),
+            status: ExpenseStatus.fromWire(other.status),
+            deleted: other.deletedAt != null,
+          ))) {
+        return true;
+      }
+    }
+    return false;
   }
 
   @override

@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:school_app_flutter/features/expense/domain/entities/expense_recurrence.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_attachment.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_day.dart';
@@ -117,6 +118,18 @@ class Expense extends Equatable {
   /// Une fiche au plus par nature.
   final List<ExpenseAttachment> attachments;
 
+  // ── Récurrence (contrat §10.2) ──────────────────────────────────────────
+
+  /// La série qui porte cette dépense, et l'échéance qu'elle règle.
+  final String? recurrenceId;
+  final DateTime? recurrenceDueDate;
+
+  /// L'état de la série, sur son origine seulement.
+  final ExpenseRecurrence? recurrence;
+
+  /// La case « se répète », tant que le serveur n'a pas ouvert la série.
+  final ExpenseRecurrenceFrequency? recurrenceWanted;
+
   const Expense({
     required this.id,
     this.number,
@@ -158,6 +171,10 @@ class Expense extends Equatable {
     this.insufficientFundsReason,
     this.selfApproved = false,
     this.attachments = const [],
+    this.recurrenceId,
+    this.recurrenceDueDate,
+    this.recurrence,
+    this.recurrenceWanted,
   });
 
   /// Le montant **dans sa devise d'engagement** — la seule forme sous
@@ -195,6 +212,10 @@ class Expense extends Equatable {
       recordedById == accountId;
 
   bool get isRejected => syncState == ExpenseSyncState.rejected;
+
+  /// Refusée par le serveur sans jamais y être entrée : rien n'existe hors de
+  /// ce poste.
+  bool get isNeverAccepted => isRejected && number == null;
 
   bool get isDeclaration => mode == ExpenseMode.declaration;
 
@@ -254,5 +275,9 @@ class Expense extends Equatable {
     insufficientFundsReason,
     selfApproved,
     attachments,
+    recurrenceId,
+    recurrenceDueDate,
+    recurrence,
+    recurrenceWanted,
   ];
 }

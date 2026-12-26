@@ -1271,7 +1271,10 @@ class AppConstants {
   // fonds insuffisants, auto-approbation et pièces des dépenses, photo du
   // tableau de bord. Additif ; dépenses et référentiel se re-tirent en entier.
   // Palier d'école.
-  static const int offlineDbSchemaVersion = 211;
+  // v212 (2026-12-26) : dépenses récurrentes — lien, état de la série et
+  // gestes en attente sur `expenses`. Additif ; les dépenses se re-tirent en
+  // entier. Palier d'école.
+  static const int offlineDbSchemaVersion = 212;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.
@@ -1640,6 +1643,13 @@ class AppConstants {
   static const String syncExpenseMessagesEndpoint =
       '/api/v1/sync/expenses/{expenseId}/messages';
 
+  /// Dépenses récurrentes (contrat §10.2) : `{expenseId}` est la dépense
+  /// d'origine de la série.
+  static const String syncExpenseRecurrenceSkipEndpoint =
+      '/api/v1/sync/expenses/{expenseId}/recurrence/skip';
+  static const String syncExpenseRecurrenceStopEndpoint =
+      '/api/v1/sync/expenses/{expenseId}/recurrence/stop';
+
   // ── Offline sync — Fichier du personnel (RH) ──
   /// Fiche d'un agent : remontée (POST, idempotente, dernier écrit gagne) et
   /// descente (GET, flux `hr.staff-members`, frise des contrats sans montants).
@@ -1866,6 +1876,11 @@ class AppConstants {
   /// qu'un autre long rendu tourne.
   static const String payrollStatementEndpoint =
       '/api/v1/hr/payrolls/{month}/statement.pdf';
+
+  /// La feuille d'émargement des salaires en espèces (`EM`) :
+  /// `?amount=DECIDED|REMAINING`, sous `hr.pay.read`, en ligne.
+  static const String payrollSignatureSheetEndpoint =
+      '/api/v1/hr/payrolls/{month}/signature-sheet.pdf';
 
   /// Le bulletin provisoire d'un agent (P8) : le gabarit BP sur la ligne
   /// calculée à l'instant, sans numéro ni QR, filigrané « ne vaut pas

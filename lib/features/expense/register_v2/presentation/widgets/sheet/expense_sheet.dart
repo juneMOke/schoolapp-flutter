@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/sheet/expense_sheet_recurrence.dart';
+import 'package:school_app_flutter/features/expense/domain/services/expense_recurrence_series.dart';
 import 'package:school_app_flutter/core/components/documents/printable_document.dart';
 import 'package:school_app_flutter/core/components/documents/reader/document_reader.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_voucher_image.dart';
@@ -57,6 +59,10 @@ class ExpenseSheet extends StatefulWidget {
   final ExpenseDeclarationSupport? declaration;
   final ExpenseSheetSupport support;
 
+  /// La série de cette dépense, et le droit de l'arrêter d'ici.
+  final ExpenseRecurrenceSeries? series;
+  final bool canStopSeries;
+
   const ExpenseSheet({
     super.key,
     required this.expense,
@@ -70,6 +76,8 @@ class ExpenseSheet extends StatefulWidget {
     this.startRefusing = false,
     this.allowShortcuts = true,
     this.declaration,
+    this.series,
+    this.canStopSeries = false,
   });
 
   static Future<ExpenseDetailOutcome?> show(
@@ -307,6 +315,13 @@ class _ExpenseSheetState extends State<ExpenseSheet> {
             ),
           ),
         ExpenseSheetDetails(expense: _expense, type: widget.type),
+        ExpenseSheetRecurrence(
+          expense: _expense,
+          series: widget.series,
+          onStop: widget.canStopSeries
+              ? () => _close(ExpenseDetailStopSeries(widget.series!))
+              : null,
+        ),
         ExpenseSheetCard(
           child: ExpenseThreadPanel(
             messages: _thread,

@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/expense/data/local/expense_recurrence_row.dart';
 import 'package:school_app_flutter/core/offline/keyset_page.dart';
 import 'package:school_app_flutter/features/expense/data/local/expense_declaration_row.dart';
 import 'package:school_app_flutter/features/expense/data/local/expense_follow_up_row.dart';
@@ -72,6 +73,9 @@ class ExpenseDeltaDto {
   /// Les champs de la v2 (contrat §2.2).
   final ExpenseFollowUpRow followUp;
 
+  /// Le lien et l'état de la série (contrat §10.2).
+  final ExpenseRecurrenceRow recurrence;
+
   const ExpenseDeltaDto({
     required this.id,
     this.expenseNumber,
@@ -102,6 +106,7 @@ class ExpenseDeltaDto {
     this.messages = const [],
     this.declaration = ExpenseDeclarationRow.none,
     this.followUp = ExpenseFollowUpRow.none,
+    this.recurrence = ExpenseRecurrenceRow.none,
   });
 
   static ExpenseDeltaDto? tryParse(Object? raw) {
@@ -176,6 +181,7 @@ class ExpenseDeltaDto {
       messages: messages,
       declaration: ExpenseDeclarationWire.parse(raw),
       followUp: ExpenseFollowUpRow.fromWire(raw),
+      recurrence: ExpenseRecurrenceRow.fromWire(raw),
     );
   }
 }

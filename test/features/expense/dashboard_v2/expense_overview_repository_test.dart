@@ -103,6 +103,7 @@ void main() {
       ExpenseTodoCode.toVisa,
       ExpenseTodoCode.approvedLate,
       ExpenseTodoCode.salariesDue,
+      ExpenseTodoCode.recurringDue,
       ExpenseTodoCode.miscOver15,
       ExpenseTodoCode.unusualAmount,
     ]);
