@@ -44,7 +44,7 @@ class StaffFileView extends Equatable {
     required bool documentsVisible,
   }) {
     final all = <StaffFileRow>[];
-    var pending = 0;
+    var pending = snapshot.pendingContracts;
     for (final member in snapshot.members) {
       final documents = snapshot.documentsByMember[member.id] ?? const [];
       final current = StaffContractTimeline.currentAt(member.contracts, today);

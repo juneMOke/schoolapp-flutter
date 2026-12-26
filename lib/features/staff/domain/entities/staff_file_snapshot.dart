@@ -17,6 +17,10 @@ class StaffFileSnapshot extends Equatable {
   /// périodes). Vide pour un compte qui ne lit pas la paie.
   final Map<String, RecordSyncState> contractSyncByMember;
 
+  /// Les gestes de contrat (pose ou correction) pas encore acceptés par le
+  /// serveur, toutes personnes confondues.
+  final int pendingContracts;
+
   /// Les pièces du dossier et les contrats qui les exigent.
   final List<StaffDocumentType> documentTypes;
 
@@ -30,6 +34,7 @@ class StaffFileSnapshot extends Equatable {
     required this.documentTypes,
     required this.hasEverSynced,
     this.contractSyncByMember = const {},
+    this.pendingContracts = 0,
   });
 
   static const StaffFileSnapshot empty = StaffFileSnapshot(
@@ -44,6 +49,7 @@ class StaffFileSnapshot extends Equatable {
     members,
     documentsByMember,
     contractSyncByMember,
+    pendingContracts,
     documentTypes,
     hasEverSynced,
   ];

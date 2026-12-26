@@ -4,6 +4,7 @@ import 'package:school_app_flutter/core/helpers/person_name_comparator.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/core/offline/id_generator.dart';
 import 'package:school_app_flutter/core/offline/sync_engine.dart';
+import 'package:school_app_flutter/core/offline/record_sync_state.dart';
 import 'package:school_app_flutter/core/offline/sync_meta_dao.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_contract_dao.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_document_dao.dart';
@@ -108,9 +109,13 @@ class StaffRepositoryImpl implements StaffRepository {
           contractSyncByMember: {
             for (final MapEntry(:key, :value) in local.entries)
               key: value
-                  .map((contract) => contract.syncState)
+                  .map((contract) => contract.sendState)
                   .reduce(StaffFileRow.worse),
           },
+          pendingContracts: local.values.fold(
+            0,
+            (sum, contracts) => sum + _unsent(contracts),
+          ),
           documentTypes: [
             for (final type in await _types.forSchool(schoolId))
               type.toEntity(),
@@ -121,6 +126,17 @@ class StaffRepositoryImpl implements StaffRepository {
     } catch (e) {
       return Left(StorageFailure('Lecture du fichier du personnel : $e'));
     }
+  }
+
+  /// Une correction tient en deux lignes, la corrigée et son remplaçant : c'est
+  /// un seul geste, compté sur le remplaçant — ou sur elle, si elle annule.
+  static int _unsent(List<StaffContract> contracts) {
+    final open = contracts
+        .where((c) => c.syncState != RecordSyncState.synced)
+        .length;
+    final refused = contracts.where((c) => c.correctionRefused).length;
+    final cancels = open == 0 && contracts.any((c) => c.correctionPending);
+    return open + refused + (cancels ? 1 : 0);
   }
 
   @override
