@@ -45,15 +45,17 @@ void main() {
   });
   tearDown(() async => db.close());
 
-  Future<StaffFileSnapshot> load() async => (await StaffRepositoryImpl(
-    members: StaffMemberDao(db),
-    contracts: StaffContractDao(db),
-    writer: StaffMemberWriteDao(db),
-    documents: StaffDocumentDao(db),
-    types: StaffDocumentTypeDao(db),
-    syncMeta: SyncMetaDao(db),
-    currentUser: CurrentUserContext()..set('u-1', schoolId: 's-1'),
-  ).loadFile()).fold((f) => fail('$f'), (s) => s);
+  Future<StaffFileSnapshot> load({List<String>? permissions}) async =>
+      (await StaffRepositoryImpl(
+        members: StaffMemberDao(db),
+        contracts: StaffContractDao(db),
+        writer: StaffMemberWriteDao(db),
+        documents: StaffDocumentDao(db),
+        types: StaffDocumentTypeDao(db),
+        syncMeta: SyncMetaDao(db),
+        currentUser: CurrentUserContext()..set('u-1', schoolId: 's-1'),
+        permissions: () async => permissions,
+      ).loadFile()).fold((f) => fail('$f'), (s) => s);
 
   Future<void> correct(String id, String replacement) => writer.correct(
     request: StaffContractCorrectionRequestDto(
@@ -81,6 +83,16 @@ void main() {
     final file = await load();
     expect(file.contractSyncByMember['m-1'], RecordSyncState.synced);
     expect(file.pendingContracts, 0);
+  });
+
+  test('compte sans droit sur la paie : le contrat d un autre ne se voit '
+      'pas en attente', () async {
+    await correct('k-1', 'c-2');
+    final file = await load(permissions: const ['hr.staff.read']);
+    expect(file.contractSyncByMember, isEmpty);
+    expect(file.pendingContracts, 0);
+    final paid = await load(permissions: const ['hr.pay.read']);
+    expect(paid.pendingContracts, 1);
   });
 
   test('correction en attente : un seul geste, pas deux', () async {

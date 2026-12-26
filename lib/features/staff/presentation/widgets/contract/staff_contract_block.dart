@@ -23,6 +23,7 @@ class StaffContractBlock extends StatelessWidget {
   /// Gestes sur l'historique, `null` sans le droit ou hors consultation.
   final ValueChanged<StaffContract>? onCancel;
   final ValueChanged<StaffContract>? onRetry;
+  final ValueChanged<StaffContract>? onDiscard;
 
   const StaffContractBlock({
     super.key,
@@ -31,6 +32,7 @@ class StaffContractBlock extends StatelessWidget {
     required this.onChanged,
     this.onCancel,
     this.onRetry,
+    this.onDiscard,
   });
 
   @override
@@ -66,6 +68,7 @@ class StaffContractBlock extends StatelessWidget {
               today: today,
               onCancel: onCancel,
               onRetry: onRetry,
+              onDiscard: onDiscard,
             ),
           ],
         ],

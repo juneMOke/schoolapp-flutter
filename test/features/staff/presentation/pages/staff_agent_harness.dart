@@ -50,6 +50,8 @@ class MockOpenDocument extends Mock implements OpenStaffDocumentUseCase {}
 
 class MockRetryContract extends Mock implements RetryStaffContractUseCase {}
 
+class MockDiscardContract extends Mock implements DiscardStaffContractUseCase {}
+
 class MockRetryDocument extends Mock implements RetryStaffDocumentUseCase {}
 
 class MockLoadDraft extends Mock implements LoadStaffCreationDraftUseCase {}
@@ -75,6 +77,7 @@ class StaffAgentHarness {
   final addDocument = MockAddDocument();
   final openDocument = MockOpenDocument();
   final retryContract = MockRetryContract();
+  final discardContract = MockDiscardContract();
   final retryDocument = MockRetryDocument();
   final loadDraft = MockLoadDraft();
   final saveDraft = MockSaveDraft();
@@ -89,6 +92,7 @@ class StaffAgentHarness {
     addContract: addContract,
     correctContract: correctContract,
     retryContract: retryContract,
+    discardContract: discardContract,
     drafts: StaffCreationDraftKeeper(
       load: loadDraft,
       save: saveDraft,

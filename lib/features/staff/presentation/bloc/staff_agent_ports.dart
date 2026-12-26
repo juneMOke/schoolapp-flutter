@@ -12,6 +12,7 @@ class StaffAgentPorts {
   final AddStaffContractUseCase addContract;
   final CorrectStaffContractUseCase correctContract;
   final RetryStaffContractUseCase retryContract;
+  final DiscardStaffContractUseCase discardContract;
   final StaffCreationDraftKeeper drafts;
   final StaffSnapshotSource source;
 
@@ -22,6 +23,7 @@ class StaffAgentPorts {
     required this.addContract,
     required this.correctContract,
     required this.retryContract,
+    required this.discardContract,
     required this.drafts,
     required this.source,
   });

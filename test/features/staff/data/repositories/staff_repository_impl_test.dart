@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/core/offline/record_sync_state.dart';
+import 'package:school_app_flutter/features/staff/data/local/staff_resend_dao.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_member.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_member_sync_dao.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -39,6 +41,7 @@ void main() {
       types: StaffDocumentTypeDao(db),
       syncMeta: meta,
       currentUser: user,
+      resend: StaffResendDao(db),
       now: () => DateTime.utc(2026, 9, 29, 8),
     );
   });
@@ -185,5 +188,29 @@ void main() {
     expect(await sent(), contains('"grade":"L2"'));
     await repo.saveMember(completeDraft());
     expect(await sent(), contains('"grade":""'));
+  });
+
+  test('« Réessayer » une fiche dont l identifiant était pris : elle repart '
+      'sous un autre, comme depuis sa page', () async {
+    final id = (await repo.saveMember(
+      completeDraft(),
+    )).getOrElse(() => fail('non écrite'));
+    await StaffMemberSyncDao(db).markRejected(
+      id,
+      code: StaffMemberWriteDao.idConflictCode,
+      reason: 'Identifiant déjà pris',
+      sentClientUpdatedAt: DateTime.utc(2026, 9, 29, 8).toIso8601String(),
+      nowMs: 2,
+    );
+    await db.update('outbox', {'status': 'SYNC_ERROR'});
+
+    expect((await repo.resend(id)).getOrElse(() => 0), 1);
+
+    final member = (await load()).members.single;
+    expect(member.id, isNot(id));
+    expect(member.syncState, RecordSyncState.pending);
+    final entry = (await db.query('outbox')).single;
+    expect(entry['status'], 'PENDING');
+    expect(entry['payload'], contains(member.id));
   });
 }

@@ -29,15 +29,18 @@ class StaffResendDao {
     StaffDocumentWriteDao.aggregateType: StaffDocumentWriteDao.table,
   };
 
-  /// Rend le nombre d'envois remis en file.
+  /// Rend le nombre d'envois remis en file. [withContracts] : faux pour un
+  /// compte sans droit sur la paie, qui ne renvoie pas le contrat d'un autre.
   Future<int> resend(
     String staffMemberId, {
     required String schoolId,
     required int nowMs,
+    bool withContracts = true,
   }) => _db.transaction((txn) async {
     final outbox = OutboxDao(txn);
     var count = 0;
     for (final MapEntry(key: type, value: table) in _tables.entries) {
+      if (!withContracts && table == StaffContractWriteDao.table) continue;
       final entries = await txn.query(
         OutboxDao.table,
         columns: ['id'],

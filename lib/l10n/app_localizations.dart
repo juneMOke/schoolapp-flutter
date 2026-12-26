@@ -29594,6 +29594,36 @@ abstract class AppLocalizations {
   /// **'A contract already starts on this date: it will be corrected, not added.'**
   String get hrAgentCorrectionInfo;
 
+  /// No description provided for @hrAgentEndMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'The current contract will end on {date}.'**
+  String hrAgentEndMoved(String date);
+
+  /// No description provided for @hrAgentEndRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'The current contract will no longer have an end date.'**
+  String get hrAgentEndRemoved;
+
+  /// No description provided for @hrAgentPreviousResumes.
+  ///
+  /// In en, this message translates to:
+  /// **'After {date}, the contract started on {start} will apply again. To avoid this, leave the end date empty.'**
+  String hrAgentPreviousResumes(String date, String start);
+
+  /// No description provided for @hrAgentRefusalDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get hrAgentRefusalDiscard;
+
+  /// No description provided for @hrAgentRefusalDiscarded.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejection dismissed'**
+  String get hrAgentRefusalDiscarded;
+
   /// No description provided for @hrAgentCorrectionReason.
   ///
   /// In en, this message translates to:

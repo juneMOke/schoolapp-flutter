@@ -168,6 +168,9 @@ class _StaffAgentBodyState extends State<StaffAgentBody> {
           onChanged: cubit.updateContract,
           onCancel: gestures ? (c) => unawaited(cubit.cancelContract(c)) : null,
           onRetry: gestures ? (c) => unawaited(cubit.retryContract(c)) : null,
+          onDiscard: gestures
+              ? (c) => unawaited(cubit.discardContract(c))
+              : null,
         ),
       ],
       _ => [

@@ -425,6 +425,69 @@ void main() {
       expect(await row('c-2'), isNull);
     });
 
+    test('pose refusée : la correction est refusée avec elle, et tout '
+        's écarte d un geste', () async {
+      await writer.addContract(
+        request: StaffContractSyncRequestDto(
+          staffMemberId: 'm-1',
+          contract: _input('c-1'),
+          authorId: 'u-1',
+        ),
+        schoolId: 's-1',
+        nowMs: 1,
+      );
+      await correct();
+      await StaffContractSyncDao(db).markRejected(
+        'c-1',
+        code: 'CONTRACT_START_TAKEN',
+        reason: 'Date déjà prise',
+        nowMs: 3,
+      );
+
+      expect((await dispatch()).outcome, OutboxDispatchOutcome.failed);
+      verifyNever(() => api.correctStaffContract(any(), any()));
+      final pose = (await row('c-1'))!;
+      expect(pose['sync_status'], 'SYNC_ERROR');
+      expect(pose['sync_error'], 'Date déjà prise');
+      // Le salaire que le serveur n'aura jamais n'est plus à l'écran.
+      expect(await row('c-2'), isNull);
+
+      await writer.discard('c-1', staffMemberId: 'm-1', nowMs: 4);
+      expect(await row('c-1'), isNull);
+      expect(await db.query('outbox'), isEmpty);
+    });
+
+    test(
+      'correction refusée écartée : la période redevient ordinaire',
+      () async {
+        await seedSyncedContract('c-1');
+        await correct();
+        when(
+          () => api.correctStaffContract(any(), any()),
+        ).thenThrow(_http(422, detailCode: 'INVALID_CONTRACT'));
+        await dispatch();
+        await db.update('outbox', {'status': 'SYNC_ERROR'});
+
+        await writer.discard('c-1', staffMemberId: 'm-1', nowMs: 4);
+        final original = (await row('c-1'))!;
+        expect(original['sync_status'], 'SYNCED');
+        expect(original['sync_error'], isNull);
+        expect(await db.query('outbox'), isEmpty);
+      },
+    );
+
+    test('écarter ne touche ni une période acceptée ni un envoi en '
+        'attente', () async {
+      await seedSyncedContract('c-1');
+      await correct();
+
+      await writer.discard('c-1', staffMemberId: 'm-1', nowMs: 4);
+      await writer.discard('c-2', staffMemberId: 'm-1', nowMs: 4);
+      expect((await row('c-1'))!['correction_pending_id'], 'k-1');
+      expect(await row('c-2'), isNotNull);
+      expect(await db.query('outbox'), hasLength(1));
+    });
+
     test('refus : l original revient, le remplaçant s efface', () async {
       await seedSyncedContract('c-1');
       await correct();

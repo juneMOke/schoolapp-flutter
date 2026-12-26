@@ -21,6 +21,8 @@ abstract final class StaffAgentAnnouncer {
         AppSnackBar.showInfo(context, l10n.hrAgentUnchanged);
       case StaffAgentNotice.contractSaved:
         AppSnackBar.showSuccess(context, l10n.staffContractSaved);
+      case StaffAgentNotice.contractDiscarded:
+        AppSnackBar.showInfo(context, l10n.hrAgentRefusalDiscarded);
       case StaffAgentNotice.saveFailed:
         AppSnackBar.showError(
           context,

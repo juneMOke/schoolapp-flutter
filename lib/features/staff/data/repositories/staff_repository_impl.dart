@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:dartz/dartz.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/helpers/person_name_comparator.dart';
@@ -43,6 +44,9 @@ class StaffRepositoryImpl implements StaffRepository {
   final StaffLocalWriter _local;
   final DateTime Function() _now;
 
+  /// Les droits du compte ouvert ; `null` quand on ne les connaît pas.
+  final Future<List<String>?> Function()? _permissions;
+
   StaffRepositoryImpl({
     required StaffMemberDao members,
     required StaffContractDao contracts,
@@ -54,6 +58,7 @@ class StaffRepositoryImpl implements StaffRepository {
     StaffResendDao? resend,
     IdGenerator ids = const IdGenerator(Uuid()),
     SyncEngine? syncEngine,
+    Future<List<String>?> Function()? permissions,
     DateTime Function() now = DateTime.now,
   }) : _members = members,
        _contracts = contracts,
@@ -68,7 +73,13 @@ class StaffRepositoryImpl implements StaffRepository {
          currentUser: currentUser,
          syncEngine: syncEngine,
        ),
+       _permissions = permissions,
        _now = now;
+
+  /// Faux seulement quand on le sait : sur une tablette partagée, le compte
+  /// sans droit sur la paie ne voit ni ne renvoie les contrats d'un autre.
+  Future<bool> _readsPay() async =>
+      (await _permissions?.call())?.contains(Perm.hrPayRead.wire) ?? true;
 
   /// Nom → Post-nom → Prénom, accents et casse repliés : `COLLATE NOCASE`
   /// rangerait « Émile » après « Zacharie ».
@@ -94,6 +105,9 @@ class StaffRepositoryImpl implements StaffRepository {
           if (row.toEntity() case final member)
             _withLocalContracts(member, local[member.id] ?? const []),
       ]..sort(_byName);
+      final sending = await _readsPay()
+          ? local
+          : const <String, List<StaffContract>>{};
       final documents = <String, List<StaffDocument>>{};
       for (final row in await _documents.listForSchool(schoolId)) {
         final document = row.toEntity();
@@ -107,12 +121,12 @@ class StaffRepositoryImpl implements StaffRepository {
           members: members,
           documentsByMember: documents,
           contractSyncByMember: {
-            for (final MapEntry(:key, :value) in local.entries)
+            for (final MapEntry(:key, :value) in sending.entries)
               key: value
                   .map((contract) => contract.sendState)
                   .reduce(StaffFileRow.worse),
           },
-          pendingContracts: local.values.fold(
+          pendingContracts: sending.values.fold(
             0,
             (sum, contracts) => sum + _unsent(contracts),
           ),
@@ -204,14 +218,37 @@ class StaffRepositoryImpl implements StaffRepository {
       return const Left(StaffLocalWriter.noSession);
     }
     var count = 0;
+    var id = staffMemberId;
+    final row = await _refused(staffMemberId);
+    if (row != null) {
+      // La fiche repart par le même chemin que depuis sa page : une horloge
+      // neuve, et un autre identifiant si le sien était pris.
+      final saved = await saveMember(StaffMemberDraft.of(row));
+      saved.fold((_) {}, (written) {
+        id = written;
+        count++;
+      });
+    }
+    final withContracts = await _readsPay();
     final written = await _local.run('Renvoi de la fiche', () async {
-      count = await dao.resend(
-        staffMemberId,
+      count += await dao.resend(
+        id,
         schoolId: session.schoolId,
         nowMs: _now().millisecondsSinceEpoch,
+        withContracts: withContracts,
       );
     });
     return written.map((_) => count);
+  }
+
+  /// La fiche si le serveur l'a refusée, sinon `null`.
+  Future<StaffMember?> _refused(String staffMemberId) async {
+    try {
+      final member = (await _members.find(staffMemberId))?.toEntity();
+      return member?.syncState == RecordSyncState.failed ? member : null;
+    } catch (_) {
+      return null;
+    }
   }
 
   /// La frise de la fiche complétée par les périodes que le poste connaît

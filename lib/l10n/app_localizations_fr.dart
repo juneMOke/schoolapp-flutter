@@ -19105,6 +19105,26 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un contrat commence déjà à cette date : il sera corrigé, pas ajouté.';
 
   @override
+  String hrAgentEndMoved(String date) {
+    return 'Le contrat en cours prendra fin le $date.';
+  }
+
+  @override
+  String get hrAgentEndRemoved =>
+      'Le contrat en cours n’aura plus de fin prévue.';
+
+  @override
+  String hrAgentPreviousResumes(String date, String start) {
+    return 'Après le $date, le contrat commencé le $start reprendra. Pour l’éviter, laissez la fin vide.';
+  }
+
+  @override
+  String get hrAgentRefusalDiscard => 'Écarter';
+
+  @override
+  String get hrAgentRefusalDiscarded => 'Refus écarté';
+
+  @override
   String get hrAgentCorrectionReason => 'Motif de la correction';
 
   @override

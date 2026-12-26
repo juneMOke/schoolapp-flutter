@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/auth/data/local/auth_local_dao.dart';
 import 'package:dio/dio.dart';
 import 'package:school_app_flutter/core/auth/current_permissions.dart';
 import 'package:school_app_flutter/core/di/offline_modules/staff_attendance_di.dart';
@@ -118,6 +119,8 @@ void registerStaffOffline(GetIt getIt) {
       currentUser: getIt<CurrentUserContext>(),
       ids: getIt<IdGenerator>(),
       syncEngine: getIt<SyncEngine>(),
+      permissions: () async =>
+          (await getIt<AuthLocalDao>().getSessionUser())?.permissions,
     ),
   );
   getIt.registerFactory<LoadStaffFileUseCase>(
@@ -161,6 +164,9 @@ void registerStaffOffline(GetIt getIt) {
   );
   getIt.registerFactory<CorrectStaffContractUseCase>(
     () => CorrectStaffContractUseCase(getIt<StaffContractRepository>()),
+  );
+  getIt.registerFactory<DiscardStaffContractUseCase>(
+    () => DiscardStaffContractUseCase(getIt<StaffContractRepository>()),
   );
   getIt.registerFactory<RetryStaffContractUseCase>(
     () => RetryStaffContractUseCase(getIt<StaffContractRepository>()),
@@ -327,6 +333,7 @@ void registerStaffOffline(GetIt getIt) {
       addContract: getIt<AddStaffContractUseCase>(),
       correctContract: getIt<CorrectStaffContractUseCase>(),
       retryContract: getIt<RetryStaffContractUseCase>(),
+      discardContract: getIt<DiscardStaffContractUseCase>(),
       drafts: StaffCreationDraftKeeper(
         load: getIt<LoadStaffCreationDraftUseCase>(),
         save: getIt<SaveStaffCreationDraftUseCase>(),

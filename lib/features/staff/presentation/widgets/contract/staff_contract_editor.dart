@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_rise_on_change.dart';
 import 'package:school_app_flutter/core/components/status/eteelo_notice.dart';
+import 'package:school_app_flutter/core/formatters/local_date_time_format.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_contract_draft.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_enums.dart';
@@ -112,9 +113,33 @@ class StaffContractEditor extends StatelessWidget {
     if (state.isCreating || change is NoStaffContractChange || from == null) {
       return const [];
     }
+    if (change is CorrectStaffContractPeriod &&
+        change.original.effectiveFrom != contract.effectiveFrom) {
+      // Seule la fin du contrat en vigueur a bougé.
+      final end = contract.endsOn;
+      return [
+        StaffInfoLine(
+          end == null
+              ? l10n.hrAgentEndRemoved
+              : l10n.hrAgentEndMoved(formatIsoDay(end)),
+        ),
+      ];
+    }
+    final resuming = change is NewStaffContractPeriod
+        ? StaffContractChanges.resumingAfter(contract, state.contracts)
+        : null;
     return [
       if (change is CorrectStaffContractPeriod)
         StaffInfoLine(l10n.hrAgentCorrectionInfo),
+      if (resuming != null) ...[
+        const SizedBox(height: AppSpacing.md),
+        EteeloNotice.warning(
+          l10n.hrAgentPreviousResumes(
+            formatIsoDay(contract.endsOn!),
+            formatIsoDay(resuming.effectiveFrom),
+          ),
+        ),
+      ],
       const SizedBox(height: AppSpacing.md),
       EteeloNotice.warning(
         l10n.hrAgentPayWarning(

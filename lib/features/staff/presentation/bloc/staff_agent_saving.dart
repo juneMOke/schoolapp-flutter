@@ -68,7 +68,7 @@ mixin _StaffAgentSaving on Cubit<StaffAgentState>, _StaffAgentDraftSteps {
         await _ports.correctContract(
           original,
           reason: contract.reason,
-          replacement: contract,
+          replacement: StaffContractChanges.submitted(contract, change),
         ),
     };
     return written.fold((failure) => failure, (_) => null);
@@ -145,9 +145,17 @@ mixin _StaffAgentSaving on Cubit<StaffAgentState>, _StaffAgentDraftSteps {
   Future<bool> retryContract(StaffContract contract) =>
       _contractGesture(() => _ports.retryContract(contract.id));
 
+  /// « Écarter » un refus : la pose jamais acceptée, ou le motif d'une
+  /// correction refusée, quitte la tablette.
+  Future<bool> discardContract(StaffContract contract) => _contractGesture(
+    () => _ports.discardContract(contract),
+    done: StaffAgentNotice.contractDiscarded,
+  );
+
   Future<bool> _contractGesture(
-    Future<Either<Failure, Unit>> Function() write,
-  ) async {
+    Future<Either<Failure, Unit>> Function() write, {
+    StaffAgentNotice done = StaffAgentNotice.contractSaved,
+  }) async {
     final member = state.member;
     if (member == null || state.saving) return false;
     emit(state.copyWith(saving: true));
@@ -156,9 +164,7 @@ mixin _StaffAgentSaving on Cubit<StaffAgentState>, _StaffAgentDraftSteps {
     emit(
       state.copyWith(
         saving: false,
-        notice: failure == null
-            ? StaffAgentNotice.contractSaved
-            : StaffAgentNotice.contractFailed,
+        notice: failure == null ? done : StaffAgentNotice.contractFailed,
         failure: failure,
       ),
     );
@@ -215,22 +221,5 @@ mixin _StaffAgentSaving on Cubit<StaffAgentState>, _StaffAgentDraftSteps {
     final loaded = await _ports.loadContracts(id);
     if (isClosed || state.isEditable) return;
     emit(state.copyWith(contracts: loaded.getOrElse(() => const [])));
-  }
-
-  /// La saisie d'un changement de contrat part de celui en vigueur, à compter
-  /// d'aujourd'hui.
-  StaffContractDraft _openingContractOf(List<StaffContract> contracts) {
-    final current = StaffContractChanges.currentAt(contracts, _today);
-    if (current == null) return StaffContractDraft(effectiveFrom: _today);
-    return StaffContractDraft.of(
-      current,
-      amountText: AmountInput.fromCents,
-    ).copyWith(
-      effectiveFrom: () => _today,
-      // Un contrat déjà fini ne lègue pas sa fin à celui qui le suit.
-      endsOn: (current.endsOn ?? _today).compareTo(_today) < 0
-          ? () => null
-          : null,
-    );
   }
 }

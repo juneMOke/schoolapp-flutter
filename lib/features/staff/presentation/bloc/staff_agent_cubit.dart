@@ -4,7 +4,6 @@ import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
-import 'package:school_app_flutter/core/money/amount_input.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_contract.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_contract_draft.dart';
@@ -118,7 +117,16 @@ class StaffAgentCubit extends Cubit<StaffAgentState>
   void updateContract(StaffContractDraft Function(StaffContractDraft) change) {
     final contract = state.contract;
     if (contract == null) return;
-    emit(state.copyWith(contract: () => change(contract)));
+    final changed = change(contract);
+    final followed = state.isCreating
+        ? changed
+        : StaffContractChanges.follow(
+            before: contract,
+            after: changed,
+            opening: state.openingContract,
+            contracts: state.contracts,
+          );
+    emit(state.copyWith(contract: () => followed));
     _keepDraft();
   }
 
@@ -167,7 +175,7 @@ class StaffAgentCubit extends Cubit<StaffAgentState>
           hasContract: member.contracts.isNotEmpty,
         ) &&
         (member.contracts.isEmpty || state.contracts.isNotEmpty);
-    final opening = _openingContractOf(state.contracts);
+    final opening = StaffContractChanges.openingOf(state.contracts, _today);
     final draft = StaffMemberDraft.of(member);
     emit(
       state.copyWith(

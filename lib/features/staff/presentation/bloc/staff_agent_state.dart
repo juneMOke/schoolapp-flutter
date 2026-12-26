@@ -15,6 +15,9 @@ enum StaffAgentNotice {
   /// La fiche est écrite, son contrat ne l'est pas : la saisie est gardée.
   contractFailed,
   contractSaved,
+
+  /// Un refus écarté : il ne partira plus.
+  contractDiscarded,
 }
 
 /// Le brouillon d'une création précédente, et ce qu'il devient.
@@ -112,9 +115,13 @@ class StaffAgentState extends Equatable {
   /// n'est jugé que s'il a changé.
   Map<StaffContractField, StaffContractError> get contractErrors {
     final contract = this.contract;
-    return contract == null || contractChange is NoStaffContractChange
+    if (contract == null) return const {};
+    final change = contractChange;
+    return change is NoStaffContractChange
         ? const {}
-        : StaffContractValidator.validate(contract);
+        : StaffContractValidator.validate(
+            StaffContractChanges.submitted(contract, change),
+          );
   }
 
   /// La fiche part-elle à l'enregistrement ? Une fiche refusée repart même

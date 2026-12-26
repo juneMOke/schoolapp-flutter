@@ -117,4 +117,74 @@ class StaffContractWriteDao {
         );
         if (updated > 0) await OutboxDao(txn).requeue(contractEntryId(id));
       });
+
+  /// Écarte un refus, la ligne et ses envois dans la même transaction.
+  ///
+  /// Une pose refusée n'existe que sur le poste : elle s'efface, avec les
+  /// corrections qui l'attendaient. Si le serveur l'avait finalement (accusé
+  /// perdu), la descente la rapporte. Une correction refusée laisse la période
+  /// d'origine, sans son motif.
+  Future<void> discard(
+    String contractId, {
+    required String staffMemberId,
+    required int nowMs,
+  }) => _db.transaction((txn) async {
+    final rows = await txn.query(
+      table,
+      columns: ['sync_status', 'sync_error', 'correction_pending_id'],
+      where: 'id = ?',
+      whereArgs: [contractId],
+    );
+    if (rows.isEmpty) return;
+    final row = rows.single;
+    final refusedPose = row['sync_status'] == RecordSyncState.failed.dbValue;
+    final refusedCorrection =
+        row['sync_error'] != null && row['correction_pending_id'] == null;
+    if (!refusedPose && !refusedCorrection) return;
+    final corrections = await txn.query(
+      OutboxDao.table,
+      columns: ['id', 'payload'],
+      where: refusedPose
+          ? 'aggregate_type = ? AND aggregate_id = ? AND status != ?'
+          : 'aggregate_type = ? AND aggregate_id = ? AND status = ?',
+      whereArgs: [
+        correctionAggregateType,
+        staffMemberId,
+        (refusedPose ? OutboxStatus.acked : OutboxStatus.syncError).dbValue,
+      ],
+    );
+    for (final entry in corrections) {
+      final request = StaffContractCorrectionRequestDto.tryParse(
+        jsonDecode(entry['payload']! as String),
+      );
+      if (request?.contractId != contractId) continue;
+      await txn.delete(
+        OutboxDao.table,
+        where: 'id = ?',
+        whereArgs: [entry['id']],
+      );
+      if (request?.replacement?.id case final replacement?) {
+        await txn.delete(
+          table,
+          where: 'id = ? AND sync_status = ?',
+          whereArgs: [replacement, RecordSyncState.pending.dbValue],
+        );
+      }
+    }
+    if (refusedPose) {
+      await txn.delete(
+        OutboxDao.table,
+        where: 'id = ?',
+        whereArgs: [contractEntryId(contractId)],
+      );
+      await txn.delete(table, where: 'id = ?', whereArgs: [contractId]);
+      return;
+    }
+    await txn.update(
+      table,
+      {'sync_error': null, 'sync_error_code': null, 'updated_at': nowMs},
+      where: 'id = ?',
+      whereArgs: [contractId],
+    );
+  });
 }

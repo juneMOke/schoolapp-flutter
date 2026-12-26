@@ -24,6 +24,7 @@ class StaffContractHistory extends StatelessWidget {
   final String today;
   final ValueChanged<StaffContract>? onCancel;
   final ValueChanged<StaffContract>? onRetry;
+  final ValueChanged<StaffContract>? onDiscard;
 
   const StaffContractHistory({
     super.key,
@@ -31,6 +32,7 @@ class StaffContractHistory extends StatelessWidget {
     required this.today,
     this.onCancel,
     this.onRetry,
+    this.onDiscard,
   });
 
   @override
@@ -66,6 +68,7 @@ class StaffContractHistory extends StatelessWidget {
           upcoming: !dead && period.effectiveFrom.compareTo(today) > 0,
           onCancel: dead ? null : onCancel,
           onRetry: onRetry,
+          onDiscard: onDiscard,
         ),
       );
       if (!dead) {
@@ -110,6 +113,7 @@ class _Entry extends StatelessWidget {
   final bool upcoming;
   final ValueChanged<StaffContract>? onCancel;
   final ValueChanged<StaffContract>? onRetry;
+  final ValueChanged<StaffContract>? onDiscard;
 
   const _Entry({
     required this.title,
@@ -119,6 +123,7 @@ class _Entry extends StatelessWidget {
     required this.upcoming,
     required this.onCancel,
     required this.onRetry,
+    required this.onDiscard,
   });
 
   Future<void> _confirmCancel(
@@ -235,6 +240,15 @@ class _Entry extends StatelessWidget {
         icon: Icons.refresh,
         fullWidth: false,
         onPressed: () => onRetry!(contract),
+      ),
+    if (onDiscard != null &&
+        (contract.syncState == RecordSyncState.failed ||
+            contract.correctionRefused))
+      EteeloButton.ghost(
+        label: l10n.hrAgentRefusalDiscard,
+        icon: Icons.close,
+        fullWidth: false,
+        onPressed: () => onDiscard!(contract),
       ),
     if (onCancel != null)
       EteeloButton.ghost(
