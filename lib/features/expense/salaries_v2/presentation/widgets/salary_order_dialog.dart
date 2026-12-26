@@ -1,3 +1,6 @@
+import 'package:school_app_flutter/core/offline/network_status_cubit.dart';
+import 'package:school_app_flutter/features/expense/salaries_v2/presentation/widgets/salary_signature_sheet_button.dart';
+import 'package:school_app_flutter/features/expense/salaries_v2/domain/salary_signature_sheet.dart';
 import 'package:school_app_flutter/features/expense/salaries_v2/presentation/widgets/salary_mode_tabs.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -39,6 +42,9 @@ class SalaryOrderDialog extends StatefulWidget {
   final VoidCallback onBatchShown;
   final VoidCallback onLedger;
 
+  /// Le PDF de la feuille d'émargement ; `null` : la session n'y a pas droit.
+  final SalarySheetLoader? onSheet;
+
   const SalaryOrderDialog({
     super.key,
     required this.month,
@@ -48,6 +54,7 @@ class SalaryOrderDialog extends StatefulWidget {
     required this.onPayBatch,
     required this.onBatchShown,
     required this.onLedger,
+    this.onSheet,
   });
 
   @override
@@ -130,11 +137,21 @@ class _SalaryOrderDialogState extends State<SalaryOrderDialog> {
           final order = state.view.order(widget.month);
           // L'ordre a disparu sous nos yeux : la paie a été renvoyée.
           if (order == null) return const SizedBox.shrink();
-          return _dialog(context, order, state.lit);
+          return _dialog(
+            context,
+            order,
+            state.lit,
+            SalarySignatureSheet.of(order, state.snapshot.disbursements),
+          );
         },
       );
 
-  Widget _dialog(BuildContext context, SalaryOrder order, Set<String> lit) {
+  Widget _dialog(
+    BuildContext context,
+    SalaryOrder order,
+    Set<String> lit,
+    SalarySignatureSheet? sheet,
+  ) {
     final l10n = AppLocalizations.of(context)!;
     final canPay = widget.canPay && order.isOpen;
     final batchable =
@@ -175,6 +192,14 @@ class _SalaryOrderDialogState extends State<SalaryOrderDialog> {
           ),
           gap,
           if (batchable) SalaryBatchBox(order: order, onPay: _payBatch),
+          if (sheet != null)
+            if (widget.onSheet case final load?)
+              SalarySignatureSheetBox(
+                sheet: sheet,
+                online: context.watch<NetworkStatusCubit>().state,
+                reference: order.reference,
+                load: load,
+              ),
           if (_failed.isNotEmpty) ...[
             Semantics(
               liveRegion: true,

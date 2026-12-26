@@ -1,3 +1,8 @@
+import 'package:school_app_flutter/core/network/online_guard.dart';
+import 'package:get_it/get_it.dart';
+import 'package:school_app_flutter/core/offline/network_status_cubit.dart';
+import 'package:school_app_flutter/features/expense/salaries_v2/presentation/widgets/salary_signature_sheet_button.dart';
+import 'package:school_app_flutter/features/expense/salaries_v2/domain/salary_signature_sheet.dart';
 import 'package:school_app_flutter/features/payroll/presentation/helpers/payroll_local_write.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:go_router/go_router.dart';
@@ -27,7 +32,15 @@ class SalariesActions {
   final SalariesCubit cubit;
   final bool canPay;
 
-  const SalariesActions(this.context, this.cubit, {required this.canPay});
+  /// Lu à la construction : une fenêtre peut survivre à la page.
+  final NetworkStatusCubit network;
+
+  const SalariesActions(
+    this.context,
+    this.cubit, {
+    required this.canPay,
+    required this.network,
+  });
 
   Future<void> openOrder(SalaryOrder order) async {
     var batchPaid = <String>{};
@@ -58,6 +71,7 @@ class SalariesActions {
           batchPaid = {};
           _settle(paid);
         },
+        onSheet: _sheetLoader(order.month),
         onLedger: () {
           Navigator.of(dialog).pop();
           openLedger();
@@ -67,6 +81,15 @@ class SalariesActions {
     closed = true;
     // Fermé pendant le tampon : la page se met à jour quand même.
     if (batchPaid.isNotEmpty) _settle(batchPaid);
+  }
+
+  /// L'émargement, sous `hr.pay.read` — le droit même de cette page.
+  SalarySheetLoader? _sheetLoader(String month) {
+    final di = GetIt.instance;
+    if (!di.isRegistered<SalarySignatureSheetSource>()) return null;
+    return (amount) => guardOnline(
+      () => di<SalarySignatureSheetSource>().sheet(month, amount),
+    );
   }
 
   Future<void> pay(SalaryOrder order, SalaryAgent agent) async {
@@ -176,8 +199,11 @@ class SalariesActions {
 
   Future<T?> _show<T>(WidgetBuilder builder) => showEteeloAdaptiveDialog<T>(
     context: context,
-    builder: (dialog) => BlocProvider.value(
-      value: cubit,
+    builder: (dialog) => MultiBlocProvider(
+      providers: [
+        BlocProvider.value(value: cubit),
+        BlocProvider.value(value: network),
+      ],
       child: TightTextTheme(child: Builder(builder: builder)),
     ),
   );

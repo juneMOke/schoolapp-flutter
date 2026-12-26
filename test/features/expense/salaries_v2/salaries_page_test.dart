@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/core/offline/record_sync_state.dart';
+import 'package:school_app_flutter/features/expense/salaries_v2/domain/salary_signature_sheet.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/offline/connectivity_service.dart';
 import 'package:school_app_flutter/core/offline/network_status_cubit.dart';
@@ -34,6 +36,8 @@ class _Load extends Mock implements LoadPayrollUseCase {}
 
 class _Signals extends Mock implements ResourceSyncSignals {}
 
+class _Sheets extends Mock implements SalarySignatureSheetSource {}
+
 class _Draft extends Fake implements PayrollDisbursementDraft {}
 
 const _shots = String.fromEnvironment('CAPTURES');
@@ -44,17 +48,20 @@ void main() {
   late _Repository repository;
   late _Load load;
   late PayrollSnapshot snapshot;
+  late _Sheets sheets;
   final boundary = GlobalKey();
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     registerFallbackValue(_Draft());
+    registerFallbackValue(SalarySheetAmount.decided);
     await loadExpenseFonts();
   });
 
   setUp(() {
     snapshot = salariesDemo();
     repository = _Repository();
+    sheets = _Sheets();
     load = _Load();
     when(() => load()).thenAnswer((_) async => Right(snapshot));
     when(
@@ -90,6 +97,7 @@ void main() {
     await getIt.reset();
     addTearDown(getIt.reset);
     getIt
+      ..registerSingleton<SalarySignatureSheetSource>(sheets)
       ..registerFactory<SalariesCubit>(() => cubit)
       ..registerFactory<NetworkStatusCubit>(
         () => NetworkStatusCubit(connectivity),
@@ -172,6 +180,48 @@ void main() {
       });
     }
   }
+
+  group('feuille d’émargement', () {
+    Finder print() => find.text('Imprimer la feuille');
+
+    testWidgets('s’imprime avant de verser, sur la part décidée', (
+      tester,
+    ) async {
+      when(
+        () => sheets.sheet(any(), any()),
+      ).thenThrow(const FormatException('x'));
+      await pump(tester);
+      await openAugust(tester);
+      expect(find.textContaining('2 agents à payer en espèces'), findsOne);
+      await tapOn(tester, print());
+      verify(
+        () => sheets.sheet('2026-08', SalarySheetAmount.decided),
+      ).called(1);
+      expect(find.textContaining('n\'a pas pu être préparée'), findsOne);
+      await tester.pump(const Duration(seconds: 6));
+    });
+
+    testWidgets('fermée hors ligne', (tester) async {
+      await pump(tester, online: false);
+      await openAugust(tester);
+      expect(find.textContaining('Hors ligne : la feuille'), findsOne);
+      await tapOn(tester, print());
+      verifyNever(() => sheets.sheet(any(), any()));
+    });
+
+    testWidgets('fermée tant qu’un versement du mois attend', (tester) async {
+      snapshot = salariesDemo(
+        more: [
+          paid('m-3', '2026-08', 100, id: 'x', sync: RecordSyncState.pending),
+        ],
+      );
+      await pump(tester);
+      await openAugust(tester);
+      expect(find.textContaining('attend d\'être envoyé'), findsOne);
+      await tapOn(tester, print());
+      verifyNever(() => sheets.sheet(any(), any()));
+    });
+  });
 
   testWidgets('captures', (tester) async {
     await pump(tester);

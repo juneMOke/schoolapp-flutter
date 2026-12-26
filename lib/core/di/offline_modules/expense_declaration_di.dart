@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/features/expense/salaries_v2/data/salary_signature_sheet_api.dart';
+import 'package:school_app_flutter/features/expense/salaries_v2/domain/salary_signature_sheet.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
@@ -115,6 +117,9 @@ void registerExpenseDeclaration(GetIt getIt) {
 void registerExpenseAttachments(GetIt getIt) {
   getIt.registerLazySingleton<ExpenseGestureReceipts>(
     () => ExpenseGestureReceiptsImpl(getIt<Database>(), getIt<SyncEngine>()),
+  );
+  getIt.registerLazySingleton<SalarySignatureSheetSource>(
+    () => SalarySignatureSheetApi(getIt<Dio>(), getIt<Map<String, dynamic>>()),
   );
   getIt.registerLazySingleton<ExpenseSlipSource>(
     () => ExpenseSlipApi(getIt<Dio>(), getIt<Map<String, dynamic>>()),

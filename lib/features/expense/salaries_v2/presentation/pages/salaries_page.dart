@@ -81,6 +81,7 @@ class _SalariesScreenState extends State<SalariesScreen> {
         context,
         _cubit,
         canPay: PermissionGate.allowsAccess(context, kPayrollWriteAccess),
+        network: context.read<NetworkStatusCubit>(),
       );
       final online = context.watch<NetworkStatusCubit>().state;
       return BlocBuilder<SalariesCubit, SalariesState>(
