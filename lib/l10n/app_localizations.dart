@@ -52922,6 +52922,30 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{You can close now: 1 student with no mark will be unranked for {code}.} other{You can close now: {count} students with no mark will be unranked for {code}.}}'**
   String rdCloseNowUnranked(int count, String code);
 
+  /// No description provided for @rdCloseNowExcept.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{You can close now, except the class above.} other{You can close now, except the {count} classes above.}}'**
+  String rdCloseNowExcept(int count);
+
+  /// No description provided for @rdCloseNowBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'No class can be closed for {code}: enter the exams, or declare these courses without exam.'**
+  String rdCloseNowBlocked(String code);
+
+  /// No description provided for @rdOthersZero.
+  ///
+  /// In en, this message translates to:
+  /// **'Elsewhere, missing marks will count as 0 for {code}.'**
+  String rdOthersZero(String code);
+
+  /// No description provided for @rdOthersUnranked.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Elsewhere, 1 student with no mark will be unranked for {code}.} other{Elsewhere, {count} students with no mark will be unranked for {code}.}}'**
+  String rdOthersUnranked(int count, String code);
+
   /// No description provided for @rdClosing.
   ///
   /// In en, this message translates to:
