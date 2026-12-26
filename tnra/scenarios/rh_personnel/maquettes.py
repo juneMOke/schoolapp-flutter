@@ -15,6 +15,10 @@ def _prendre(a, nom, image, adresse, *gestes):
     a.format("poste")
     a.aller("/home")
     a.charge()
+    # La souris quitte le bouton touché avant : une info-bulle restée ouverte
+    # sur la page cachée fait lever Flutter lui-même au changement de format
+    # (reproduit sur une application vide, en développement seulement).
+    a.toucher_point(600, 34)
     # Les maquettes de 1280 ont le menu réduit, les plus larges l'ouvrent.
     a.menu(deplie=nom not in MENU_REDUIT)
     a.aller(adresse)
