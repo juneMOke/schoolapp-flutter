@@ -40,48 +40,47 @@ class _ShellLayoutState extends State<ShellLayout> {
 
   @override
   Widget build(BuildContext context) {
+    // La largeur de la fenêtre, et non un `LayoutBuilder` : changer de forme
+    // pendant la mise en page retirait une info-bulle ouverte à un moment où
+    // Flutter l'interdit, et l'application restait sur un écran d'erreur.
+    final mode = ShellNavigationMode.forWidth(MediaQuery.sizeOf(context).width);
     return ShellBackHandler(
       scaffoldKey: _scaffoldKey,
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final mode = ShellNavigationMode.forWidth(constraints.maxWidth);
-          return BlocBuilder<NavigationBloc, NavigationState>(
-            buildWhen: (previous, current) =>
-                previous.currentTitle != current.currentTitle ||
-                previous.selectedMenuId != current.selectedMenuId ||
-                previous.selectedSubMenuId != current.selectedSubMenuId,
-            builder: (context, state) {
-              final content = ShellPullToSync(
-                child: ShellContentFrame(
-                  state: state,
-                  isCompact: mode.isDrawer,
-                  child: KeyedSubtree(
-                    key: _screenKey,
-                    child: ShellChrome(
-                      child: ShellScreen(
-                        subMenuId: state.selectedSubMenuId,
-                        title: state.currentTitle,
-                      ),
-                    ),
+      child: BlocBuilder<NavigationBloc, NavigationState>(
+        buildWhen: (previous, current) =>
+            previous.currentTitle != current.currentTitle ||
+            previous.selectedMenuId != current.selectedMenuId ||
+            previous.selectedSubMenuId != current.selectedSubMenuId,
+        builder: (context, state) {
+          final content = ShellPullToSync(
+            child: ShellContentFrame(
+              state: state,
+              isCompact: mode.isDrawer,
+              child: KeyedSubtree(
+                key: _screenKey,
+                child: ShellChrome(
+                  child: ShellScreen(
+                    subMenuId: state.selectedSubMenuId,
+                    title: state.currentTitle,
                   ),
                 ),
-              );
-              if (mode == ShellNavigationMode.drawer) {
-                return _drawerScaffold(content);
-              }
-              // Raccourcis (aide « ? », Ctrl+B) dès que le menu tient à
-              // l'écran : une fenêtre de navigateur de 900 a un clavier.
-              // En rail, Ctrl+B ouvre le menu complet. Même arbre dans les
-              // deux formes : passer de l'une à l'autre ne remonte pas
-              // l'écran.
-              final rail = mode == ShellNavigationMode.rail;
-              return ShortcutsHelpShortcut(
-                child: SidebarToggleShortcut(
-                  onToggle: rail ? _toggleDrawer : null,
-                  child: _sidebarScaffold(content, rail: rail),
-                ),
-              );
-            },
+              ),
+            ),
+          );
+          if (mode == ShellNavigationMode.drawer) {
+            return _drawerScaffold(content);
+          }
+          // Raccourcis (aide « ? », Ctrl+B) dès que le menu tient à
+          // l'écran : une fenêtre de navigateur de 900 a un clavier.
+          // En rail, Ctrl+B ouvre le menu complet. Même arbre dans les
+          // deux formes : passer de l'une à l'autre ne remonte pas
+          // l'écran.
+          final rail = mode == ShellNavigationMode.rail;
+          return ShortcutsHelpShortcut(
+            child: SidebarToggleShortcut(
+              onToggle: rail ? _toggleDrawer : null,
+              child: _sidebarScaffold(content, rail: rail),
+            ),
           );
         },
       ),
