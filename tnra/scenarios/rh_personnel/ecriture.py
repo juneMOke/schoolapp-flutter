@@ -327,7 +327,9 @@ def ag11(a):
     enregistrer(a)
     a.attendre(lambda: len(periodes(a, agent)) == 2, "la période future", 90)
     cherche(a, "Nsimba Luzolo Béatrice")
-    a.voit("Permanent")
+    # La liste entière reste affichée le temps de la recherche.
+    a.voit(re.compile(r"^1 agent sur"))
+    a.verifie("Permanent" in a.textes(), "Le contrat actuel n'est plus en vigueur.")
     a.verifie("Conventionné" not in a.textes(), "Le contrat futur s'applique déjà.")
 
 
