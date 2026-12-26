@@ -3212,6 +3212,10 @@ class AppDimensions {
   /// part de la hauteur au-dessus, pour qu'une petite annulation se voie.
   static const double chartBelowAxisMinShare = 0.12;
 
+  /// La place d'un montant posé au sommet d'une barre : le texte, et l'écart
+  /// de 16 dp que fl_chart laisse au-dessus de la barre.
+  static const double chartBarLabelHeight = 34.0;
+
   /// Une tuile du bandeau : hauteur plancher (jamais fixe), filet de couleur.
   static const double finDashTileMinHeight = 112.0;
   static const double finDashTileAccent = 3.0;
