@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/status/record_sync_pill.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -11,7 +12,19 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 class HrSyncLegend extends StatelessWidget {
   final bool showFailed;
 
-  const HrSyncLegend({super.key, this.showFailed = false});
+  /// Un envoi est en cours : la roue des pastilles s'explique aussi.
+  final bool showSending;
+
+  /// Les mots des pastilles d'envoi (« Sur la tablette · Synchronisé »), ce
+  /// qui attend d'abord. Faux par défaut.
+  final bool asPills;
+
+  const HrSyncLegend({
+    super.key,
+    this.asPills = false,
+    this.showFailed = false,
+    this.showSending = false,
+  });
 
   static String labelOf(AppLocalizations l10n, RecordSyncState state) =>
       switch (state) {
@@ -28,8 +41,9 @@ class HrSyncLegend extends StatelessWidget {
       runSpacing: AppSpacing.xs,
       children: [
         for (final state in [
+          if (asPills) RecordSyncState.pending,
           RecordSyncState.synced,
-          RecordSyncState.pending,
+          if (!asPills) RecordSyncState.pending,
           if (showFailed) RecordSyncState.failed,
         ])
           Row(
@@ -38,7 +52,27 @@ class HrSyncLegend extends StatelessWidget {
               RecordSyncDot(state: state),
               const SizedBox(width: AppSpacing.tight),
               Text(
-                labelOf(l10n, state),
+                asPills
+                    ? RecordSyncPill.label(l10n, state)
+                    : labelOf(l10n, state),
+                style: AppTypography.bodySmall.copyWith(
+                  color: AppColors.textMutedAa,
+                ),
+              ),
+            ],
+          ),
+        if (showSending)
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(
+                Icons.sync_rounded,
+                size: AppDimensions.detailMiniIconSize,
+                color: AppColors.hrSyncSendingInk,
+              ),
+              const SizedBox(width: AppSpacing.tight),
+              Text(
+                l10n.hrFileLegendSending,
                 style: AppTypography.bodySmall.copyWith(
                   color: AppColors.textMutedAa,
                 ),

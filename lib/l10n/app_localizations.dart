@@ -19360,29 +19360,11 @@ abstract class AppLocalizations {
   /// **'No staff in the file'**
   String get staffEmptyFileTitle;
 
-  /// Explication du fichier vide.
-  ///
-  /// In en, this message translates to:
-  /// **'Staff will appear here as soon as they are recorded.'**
-  String get staffEmptyFileMessage;
-
   /// Vide : aucun agent ne passe les filtres.
   ///
   /// In en, this message translates to:
   /// **'No staff member found'**
   String get staffEmptySearchTitle;
-
-  /// Explication du vide de recherche.
-  ///
-  /// In en, this message translates to:
-  /// **'No staff member matches these filters.'**
-  String get staffEmptySearchMessage;
-
-  /// Action : retirer tous les filtres.
-  ///
-  /// In en, this message translates to:
-  /// **'Reset filters'**
-  String get staffResetFilters;
 
   /// Erreur : fichier jamais téléchargé et réseau absent.
   ///
@@ -28622,6 +28604,276 @@ abstract class AppLocalizations {
   /// **'HR · Staff'**
   String get hrPersonnelEyebrow;
 
+  /// Fichier du personnel : agents · enseignants, administratifs et personnel d'appui,
+  ///
+  /// In en, this message translates to:
+  /// **'{agents} · teachers, administrative and support staff, entered on the tablet and synced as soon as the network returns.'**
+  String hrFileIntro(String agents);
+
+  /// Fichier du personnel : Enseignants, administratifs et personnel d'appui, saisis sur
+  ///
+  /// In en, this message translates to:
+  /// **'Teachers, administrative and support staff, entered on the tablet and synced as soon as the network returns.'**
+  String get hrFileIntroUnknown;
+
+  /// Fichier du personnel : En ligne
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get hrFileOnline;
+
+  /// Fichier du personnel : Hors ligne
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get hrFileOffline;
+
+  /// Fichier du personnel : count en attente
+  ///
+  /// In en, this message translates to:
+  /// **'{count} pending'**
+  String hrFilePending(int count);
+
+  /// Fichier du personnel : Voir les agents en attente d'envoi
+  ///
+  /// In en, this message translates to:
+  /// **'Show staff waiting to be sent'**
+  String get hrFilePendingShow;
+
+  /// Fichier du personnel : En attente d'envoi
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to be sent'**
+  String get hrFilePendingChip;
+
+  /// Fichier du personnel : Enseignants
+  ///
+  /// In en, this message translates to:
+  /// **'Teachers'**
+  String get hrFileTileTeachers;
+
+  /// Fichier du personnel : Administratifs
+  ///
+  /// In en, this message translates to:
+  /// **'Administrative'**
+  String get hrFileTileAdministrative;
+
+  /// Fichier du personnel : Admin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin.'**
+  String get hrFileTileAdministrativeShort;
+
+  /// Fichier du personnel : Personnel d'appui
+  ///
+  /// In en, this message translates to:
+  /// **'Support staff'**
+  String get hrFileTileSupport;
+
+  /// Fichier du personnel : Appui
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get hrFileTileSupportShort;
+
+  /// Fichier du personnel : count, plural, =11 permanent othercount permanents
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 permanent} other{{count} permanent}}'**
+  String hrFileCountPermanent(int count);
+
+  /// Fichier du personnel : count, plural, =11 vacataire othercount vacataires
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hourly} other{{count} hourly}}'**
+  String hrFileCountVacataire(int count);
+
+  /// Fichier du personnel : count, plural, =11 conventionné othercount conventionn
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 state-paid} other{{count} state-paid}}'**
+  String hrFileCountConventionne(int count);
+
+  /// Fichier du personnel : count sans contrat
+  ///
+  /// In en, this message translates to:
+  /// **'{count} without contract'**
+  String hrFileCountNoContract(int count);
+
+  /// Fichier du personnel : Filtrer par contrat
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by contract'**
+  String get hrFileContractFilter;
+
+  /// Fichier du personnel : Permanents
+  ///
+  /// In en, this message translates to:
+  /// **'Permanent'**
+  String get hrFilePermanents;
+
+  /// Fichier du personnel : Vacataires
+  ///
+  /// In en, this message translates to:
+  /// **'Hourly'**
+  String get hrFileVacataires;
+
+  /// Fichier du personnel : Conventionnés
+  ///
+  /// In en, this message translates to:
+  /// **'State-paid'**
+  String get hrFileConventionnes;
+
+  /// Fichier du personnel : Contrat à poser
+  ///
+  /// In en, this message translates to:
+  /// **'No contract yet'**
+  String get hrFileNoContract;
+
+  /// Fichier du personnel : Toutes
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get hrFileCategoryAll;
+
+  /// Fichier du personnel : Synchro
+  ///
+  /// In en, this message translates to:
+  /// **'Synced'**
+  String get hrFileSyncShort;
+
+  /// Fichier du personnel : Envoi…
+  ///
+  /// In en, this message translates to:
+  /// **'Sending…'**
+  String get hrFileSending;
+
+  /// Fichier du personnel : envoi en cours
+  ///
+  /// In en, this message translates to:
+  /// **'sending'**
+  String get hrFileLegendSending;
+
+  /// Fichier du personnel : Réessayer l'envoi de name
+  ///
+  /// In en, this message translates to:
+  /// **'Retry sending {name}'**
+  String hrFileResendA11y(String name);
+
+  /// Fichier du personnel : Rien à renvoyer : ouvrez la fiche pour corriger ce que le se
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to resend: open the record to fix what the server refused.'**
+  String get hrFileResendNothing;
+
+  /// Fichier du personnel : L'envoi n'a pas pu être relancé sur la tablette. Réessayez.
+  ///
+  /// In en, this message translates to:
+  /// **'The tablet could not restart the sending. Try again.'**
+  String get hrFileResendFailed;
+
+  /// Fichier du personnel : Chargement du fichier du personnel
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the staff file'**
+  String get hrFileLoading;
+
+  /// Fichier du personnel : Personne ne correspond à « text » avec ces filtres. Vérifi
+  ///
+  /// In en, this message translates to:
+  /// **'No one matches “{text}” with these filters. Check the spelling or widen the filters.'**
+  String hrFileNoMatchText(String text);
+
+  /// Fichier du personnel : Aucun agent ne correspond à ces filtres.
+  ///
+  /// In en, this message translates to:
+  /// **'No staff member matches these filters.'**
+  String get hrFileNoMatch;
+
+  /// Fichier du personnel : Enregistrez le premier membre du personnel : identité, contr
+  ///
+  /// In en, this message translates to:
+  /// **'Record the first staff member: identity, contract, then administrative documents. Everything works offline.'**
+  String get hrFileEmptyMessage;
+
+  /// Fichier du personnel : Le fichier du personnel n'a encore jamais été téléchargé sur
+  ///
+  /// In en, this message translates to:
+  /// **'The staff file has never been downloaded to this tablet. Connect it once to fetch the records.'**
+  String get hrFileErrorNever;
+
+  /// Fichier du personnel : Votre session a expiré. Les saisies faites hors ligne resten
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Offline entries stay on the tablet; sign in again to send them.'**
+  String get hrFileErrorSession;
+
+  /// Fichier du personnel : Votre profil ne permet pas de consulter les dossiers du pers
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile does not allow viewing staff records. Ask your school administrator for access.'**
+  String get hrFileErrorForbidden;
+
+  /// Fichier du personnel : Erreur du serveur
+  ///
+  /// In en, this message translates to:
+  /// **'Server error'**
+  String get hrFileErrorServerTitle;
+
+  /// Fichier du personnel : Le serveur n'a pas pu renvoyer le fichier du personnel. Rées
+  ///
+  /// In en, this message translates to:
+  /// **'The server could not return the staff file. Try again in a moment; if it persists, give the code to support.'**
+  String get hrFileErrorServer;
+
+  /// Fichier du personnel : name ajouté au fichier
+  ///
+  /// In en, this message translates to:
+  /// **'{name} added to the file'**
+  String hrFileAdded(String name);
+
+  /// Fichier du personnel : Fiche mise à jour
+  ///
+  /// In en, this message translates to:
+  /// **'Record updated'**
+  String get hrFileUpdated;
+
+  /// Fichier du personnel : label ajoutée au dossier
+  ///
+  /// In en, this message translates to:
+  /// **'Document added to the record: {label}'**
+  String hrFileDocumentAdded(String label);
+
+  /// Fichier du personnel : Enregistré sur la tablette · envoi au serveur en cours
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on the tablet · being sent to the server'**
+  String get hrFileSavedOnline;
+
+  /// Fichier du personnel : Enregistré sur la tablette · partira au retour du réseau
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on the tablet · will be sent when the network returns'**
+  String get hrFileSavedOffline;
+
+  /// Fichier du personnel : Enregistré sur la tablette · matricule provisoire number —
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on the tablet · provisional number {number} — will be sent when the network returns'**
+  String hrFileSavedProvisional(String number);
+
+  /// Fichier du personnel : Envoi au serveur en cours
+  ///
+  /// In en, this message translates to:
+  /// **'Being sent to the server'**
+  String get hrFileDocumentSending;
+
+  /// Fichier du personnel : Stockée sur la tablette
+  ///
+  /// In en, this message translates to:
+  /// **'Stored on the tablet'**
+  String get hrFileDocumentStored;
+
   /// Sous-titre du tableau de bord.
   ///
   /// In en, this message translates to:
@@ -28868,30 +29120,6 @@ abstract class AppLocalizations {
   /// **'{label} · {count}'**
   String hrCategoryOptionCount(String label, int count);
 
-  /// Libellé du sélecteur de tri.
-  ///
-  /// In en, this message translates to:
-  /// **'Order'**
-  String get hrSortLabel;
-
-  /// Tri alphabétique.
-  ///
-  /// In en, this message translates to:
-  /// **'Sort: name'**
-  String get hrSortName;
-
-  /// Tri par date d'entrée croissante.
-  ///
-  /// In en, this message translates to:
-  /// **'Sort: longest-serving'**
-  String get hrSortOldest;
-
-  /// Tri par date d'entrée décroissante.
-  ///
-  /// In en, this message translates to:
-  /// **'Sort: most recent'**
-  String get hrSortNewest;
-
   /// Bouton d'export PDF.
   ///
   /// In en, this message translates to:
@@ -28964,12 +29192,6 @@ abstract class AppLocalizations {
   /// **'Add a staff member'**
   String get hrDashboardEmptyAction;
 
-  /// Sous-titre du Fichier.
-  ///
-  /// In en, this message translates to:
-  /// **'Teachers, administrative and support staff — entered on the tablet, synced as soon as the network returns.'**
-  String get hrFileSubtitle;
-
   /// Pied du Fichier sans filtre.
   ///
   /// In en, this message translates to:
@@ -29005,12 +29227,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sorted Z to A; tap to reverse'**
   String get staffTableSortDescending;
-
-  /// RH · Personnel : tri alphabétique inversé.
-  ///
-  /// In en, this message translates to:
-  /// **'Sort: name (Z to A)'**
-  String get hrSortNameDescending;
 
   /// RH · Personnel : fiche d’agent ouverte par une adresse inconnue — titre.
   ///

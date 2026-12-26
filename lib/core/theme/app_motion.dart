@@ -155,6 +155,10 @@ class AppMotion {
   /// Le message d'un geste reste affiché, puis sort (M7, Q11).
   static const Duration noticeHold = Duration(milliseconds: 2600);
 
+  /// Un accusé au retour d'une fiche (RH · Personnel) : le temps de lire deux
+  /// lignes.
+  static const Duration returnNoticeHold = Duration(milliseconds: 3800);
+
   // Tableaux de bord v2.1 (spec Inscriptions ▸ Tableau de bord §6.2, Q13 :
   // « créer les jetons communs »).
   /// Un chiffre qui défile, une jauge qui se remplit (M1).

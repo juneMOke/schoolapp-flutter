@@ -16,4 +16,8 @@ abstract class StaffRepository {
   /// transaction. La fiche doit avoir été validée : le dépôt normalise, il ne
   /// juge pas.
   Future<Either<Failure, Unit>> saveMember(StaffMemberDraft draft);
+
+  /// Remet en file les envois refusés de l'agent (fiche, contrats, pièces).
+  /// Rend leur nombre ; zéro : rien à renvoyer.
+  Future<Either<Failure, int>> resend(String staffMemberId);
 }

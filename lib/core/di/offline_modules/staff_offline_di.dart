@@ -46,6 +46,7 @@ import 'package:get_it/get_it.dart';
 import 'package:school_app_flutter/core/di/offline_modules/payroll_di.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_member_sync_dao.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_member_write_dao.dart';
+import 'package:school_app_flutter/features/staff/data/local/staff_resend_dao.dart';
 import 'package:school_app_flutter/features/staff/data/sync/staff_member_outbox_handler.dart';
 import 'package:school_app_flutter/features/staff/domain/usecases/staff_member_use_cases.dart';
 import 'package:school_app_flutter/core/offline/pull_completion_bus.dart';
@@ -111,6 +112,7 @@ void registerStaffOffline(GetIt getIt) {
       writer: getIt<StaffMemberWriteDao>(),
       documents: getIt<StaffDocumentDao>(),
       types: getIt<StaffDocumentTypeDao>(),
+      resend: StaffResendDao(getIt<Database>()),
       syncMeta: getIt<SyncMetaDao>(),
       currentUser: getIt<CurrentUserContext>(),
       syncEngine: getIt<SyncEngine>(),
@@ -166,6 +168,7 @@ void registerStaffOffline(GetIt getIt) {
   getIt.registerFactory<StaffSnapshotSource>(
     () => StaffSnapshotSource(
       load: getIt<LoadStaffFileUseCase>(),
+      resend: ResendStaffMemberUseCase(getIt<StaffRepository>()),
       pulls: getIt<SyncStaffPullsUseCase>(),
       bus: getIt<PullCompletionBus>(),
       engine: getIt<SyncEngine>(),

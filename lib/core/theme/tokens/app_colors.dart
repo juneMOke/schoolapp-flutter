@@ -627,6 +627,16 @@ class AppColors {
   /// du titre (5,3:1) porte le sens.
   static const hrSyncInsightIcon = hrSyncInsightTitle;
 
+  // Où est la donnée, en pastille pleine (Fichier du personnel) : fond et
+  // encre par état.
+  static const hrSyncDoneSoft = Color(0xFFEDF5EF);
+  static const hrSyncDoneInk = vertSavane;
+  static const hrSyncPendingSoft = hrSyncInsightBackground;
+  static const hrSyncPendingInk = hrSyncInsightTitle;
+  static const hrSyncSendingSoft = bleuArdoiseSoft;
+  static const hrSyncSendingInk = bleuArdoise;
+  static const hrSyncFailedSoft = gestureDangerSoft;
+
   // ---- Ressources humaines — le Pointage (spec B, tokens) ----
   //
   // Une teinte par statut, **fond et encre séparés** comme pour les contrats :
