@@ -1545,6 +1545,7 @@ class AppDimensions {
 
   static const hrRosterSortWidth = 220.0;
   static const hrDotSize = 8.0;
+  static const hrDashBarHeight = 18.0;
   static const hrRosterCategoryWidth = 134.0;
   static const hrRosterContractWidth = 144.0;
   static const hrRosterSeniorityWidth = 164.0;

@@ -11,6 +11,7 @@ import 'package:school_app_flutter/features/hr_personnel/presentation/bloc/hr_pe
 import 'package:school_app_flutter/features/school/presentation/cubit/school_identity_cubit.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_file_snapshot.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_snapshot_source.dart';
+import 'package:school_app_flutter/core/theme/app_theme.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 class MockStaffSnapshotSource extends Mock implements StaffSnapshotSource {}
@@ -86,6 +87,7 @@ Future<HrPersonnelCubit> pumpHrScreen(
         ...extraProviders,
       ],
       child: MaterialApp(
+        theme: AppTheme.light,
         locale: const Locale('fr'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,

@@ -9,6 +9,7 @@ import 'package:school_app_flutter/features/hr_personnel/domain/hr_seniority_ban
 import 'package:school_app_flutter/features/hr_personnel/presentation/widgets/dash/hr_roster_table.dart';
 import 'package:school_app_flutter/core/components/buttons/eteelo_export_button.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_file_snapshot.dart';
 import 'package:school_app_flutter/core/components/status/record_sync_pill.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
@@ -349,6 +350,9 @@ void main() {
     expect(server.printed, [
       const HrRosterQuery(category: HrCategoryKey.teacher),
     ]);
+    // La durée minimale du bouton, puis « PDF prêt », se dénouent.
+    await tester.pump(AppMotion.exportBusyMin);
+    await tester.pump(AppMotion.exportDoneHold);
   });
 
   testWidgets('au-delà de 12 agents, la liste se lit page par page', (
@@ -494,7 +498,8 @@ void main() {
 
     await tester.tap(find.byType(EteeloExportButton));
     await tester.pump();
-    await tester.pump();
+    await tester.pump(AppMotion.exportBusyMin);
+    await tester.pumpAndSettle();
 
     final waiting = find.widgetWithText(EteeloExportButton, 'Patientez…');
     expect(waiting, findsOneWidget);
@@ -510,9 +515,15 @@ void main() {
   testWidgets('pendant la frappe, le PDF n\'imprime pas l\'ancienne liste', (
     tester,
   ) async {
-    await pumpHrDashboard(tester, server: FakeHrStaffDashboard(rows));
+    await pumpHrDashboard(
+      tester,
+      server: FakeHrStaffDashboard(rows),
+      debounce: HrStaffMembersCubit.defaultDebounce,
+    );
     await showList(tester);
     members(tester).setText('ruth');
+    // L'état part d'abord, l'image suit.
+    await tester.pump();
     await tester.pump();
 
     expect(
@@ -522,7 +533,7 @@ void main() {
       isNull,
     );
     // La recherche part : le minuteur de frappe se dénoue.
-    await tester.pump(const Duration(milliseconds: 1));
+    await tester.pump(HrStaffMembersCubit.defaultDebounce);
     await tester.pump();
   });
 
@@ -553,8 +564,10 @@ void main() {
     final semantics = tester.ensureSemantics();
     await pumpHrDashboard(tester, server: FakeHrStaffDashboard(rows));
 
+    // L'entrée des panneaux les tait tant qu'ils sont transparents.
+    await tester.pumpAndSettle();
     tester.semantics.tap(
-      find.semantics.byLabel(RegExp('^Administratif, 1 agent')),
+      find.semantics.byLabel('Administratif, 33 % du total, 1 agent'),
     );
     await tester.pumpAndSettle();
 

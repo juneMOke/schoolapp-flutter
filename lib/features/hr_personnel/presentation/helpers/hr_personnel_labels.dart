@@ -41,6 +41,14 @@ abstract final class HrPersonnelLabels {
         HrSeniorityBand.overTen => l10n.hrBandOverTen,
       };
 
+  /// La même, quand la place manque : « < 2 ans ».
+  static String bandShort(AppLocalizations l10n, HrSeniorityBand band) =>
+      switch (band) {
+        HrSeniorityBand.underTwo => l10n.hrBandUnderTwoShort,
+        HrSeniorityBand.overTen => l10n.hrBandOverTenShort,
+        _ => HrPersonnelLabels.band(l10n, band),
+      };
+
   /// La part de [count] dans [total], en pour cent entier ; 0 sans total.
   static int percent(int count, int total) =>
       total == 0 ? 0 : (count * 100 / total).round();

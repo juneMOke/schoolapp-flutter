@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/components/charts/eteelo_bar_rows.dart';
 import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -31,6 +33,10 @@ class HrSeniorityPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    // Au texte agrandi, un téléphone n'a pas la place de « Moins de 2 ans ».
+    final brief =
+        MediaQuery.sizeOf(context).width < AppBreakpoints.dataTableCardsMax &&
+        MediaQuery.textScalerOf(context).scale(1) > 1;
     final undated = stats.seniorityUnknown;
     return ResultsPanel(
       icon: Icons.schedule_rounded,
@@ -44,11 +50,25 @@ class HrSeniorityPanel extends StatelessWidget {
           EteeloBarRows(
             scale: EteeloBarRowsScale.byMax,
             alignBars: true,
+            barHeight: AppDimensions.hrDashBarHeight,
+            labelStyle: AppTypography.labelLarge.copyWith(
+              color: AppColors.textPrimary,
+            ),
             rows: [
               for (final band in HrSeniorityBand.values)
                 if (stats.seniorityBands[band] case final count? when count > 0)
                   EteeloBarRow(
-                    label: HrPersonnelLabels.band(l10n, band),
+                    label: brief
+                        ? HrPersonnelLabels.bandShort(l10n, band)
+                        : HrPersonnelLabels.band(l10n, band),
+                    // La voix dit la tranche en entier, jamais « < 2 ans ».
+                    semanticsLabel: [
+                      HrPersonnelLabels.band(l10n, band),
+                      l10n.hrDashShare(
+                        HrPersonnelLabels.percent(count, stats.headcount),
+                      ),
+                      l10n.hrAgentsCount(count),
+                    ].join(', '),
                     value: count,
                     valueLabel: l10n.hrAgentsCount(count),
                     caption: l10n.hrDashShare(

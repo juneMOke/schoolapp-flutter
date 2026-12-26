@@ -50,7 +50,7 @@ class HrDashTiles extends StatelessWidget {
         label: l10n.hrKpiHeadcount,
         accent: AppColors.finDashTileUsd,
         value: BannerTileValue(stats.headcount, _count),
-        detail: _sexes(l10n),
+        detail: _sexes(l10n, short: short),
         onTap: () => onAsk(HrRosterQuery.none),
       ),
       _tile(
@@ -155,7 +155,7 @@ class HrDashTiles extends StatelessWidget {
     headArrow: true,
     pressable: true,
     selected: selected,
-    labelLines: 2,
+    fitLabel: true,
     semanticsLabel: l10n.finDashTileA11y(
       label,
       value.format(value.value),
@@ -165,13 +165,13 @@ class HrDashTiles extends StatelessWidget {
 
   /// « 7 femmes · 7 hommes · 2 nouveaux cette année » ; les sexes non
   /// renseignés se disent : la somme doit retomber sur l'effectif.
-  String _sexes(AppLocalizations l10n) {
+  String _sexes(AppLocalizations l10n, {required bool short}) {
     final fresh = stats.newThisYear ?? 0;
     return [
       l10n.hrCountWomen(stats.sexes.women),
       l10n.hrCountMen(stats.sexes.men),
       if (stats.sexes.unknown > 0) l10n.hrCountSexUnknown(stats.sexes.unknown),
-      if (fresh > 0) l10n.hrDashNew(fresh),
+      if (fresh > 0) short ? l10n.hrDashNewShort(fresh) : l10n.hrDashNew(fresh),
     ].join(' · ');
   }
 

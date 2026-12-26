@@ -58873,6 +58873,24 @@ abstract class AppLocalizations {
   /// **'{count, plural, other{{count} new this year}}'**
   String hrDashNew(int count);
 
+  /// No description provided for @hrDashNewShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{count} new}}'**
+  String hrDashNewShort(int count);
+
+  /// No description provided for @hrBandUnderTwoShort.
+  ///
+  /// In en, this message translates to:
+  /// **'< 2 years'**
+  String get hrBandUnderTwoShort;
+
+  /// No description provided for @hrBandOverTenShort.
+  ///
+  /// In en, this message translates to:
+  /// **'> 10 years'**
+  String get hrBandOverTenShort;
+
   /// No description provided for @hrDashViewOverview.
   ///
   /// In en, this message translates to:

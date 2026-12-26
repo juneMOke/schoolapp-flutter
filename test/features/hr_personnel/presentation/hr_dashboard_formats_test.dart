@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/banners/kuba_banner_pill.dart';
+import 'package:school_app_flutter/core/components/banners/kuba_banner_tabs.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_page_numbers.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/widgets/dash/hr_dossiers_panel.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/widgets/dash/hr_roster_table.dart';
@@ -61,7 +62,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(KubaBannerPill), findsOneWidget);
     expect(find.byType(HrDossiersPanel), findsOneWidget);
-    await tester.tap(find.byIcon(Icons.groups_outlined).last);
+    final tab = find.descendant(
+      of: find.byType(KubaBannerTabs<bool>),
+      matching: find.byIcon(Icons.groups_outlined),
+    );
+    await tester.ensureVisible(tab);
+    await tester.tap(tab);
     await tester.pumpAndSettle();
     final pages = find.byType(EteeloPageNumbers);
     await tester.ensureVisible(find.byType(HrRosterTable));

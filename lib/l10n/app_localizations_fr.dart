@@ -39928,6 +39928,23 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String hrDashNewShort(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nouveaux',
+      one: '1 nouveau',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hrBandUnderTwoShort => '< 2 ans';
+
+  @override
+  String get hrBandOverTenShort => '> 10 ans';
+
+  @override
   String get hrDashViewOverview => 'Vue d\'ensemble';
 
   @override

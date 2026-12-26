@@ -197,11 +197,12 @@ Future<HrPersonnelCubit> pumpHrDashboard(
   StaffFileSnapshot? local,
   Size? size = const Size(1280, 1400),
   MockStaffSnapshotSource? source,
+  Duration debounce = Duration.zero,
 }) {
   final stats = HrStaffStatsCubit(getStats: GetHrStaffStatsUseCase(server));
   final members = HrStaffMembersCubit(
     getMembers: GetHrStaffMembersUseCase(server),
-    debounce: Duration.zero,
+    debounce: debounce,
   );
   final report = HrStaffListReportCubit(
     getReport: GetHrStaffListReportUseCase(server),

@@ -34,6 +34,10 @@ class HrRosterFilters extends StatelessWidget {
       label: l10n.hrRosterSearchLabel,
       hint: l10n.hrRosterSearchPlaceholder,
       query: query.text,
+      // Le cubit attend la fin de la frappe : l'écran sait tout de suite que
+      // la liste affichée n'est plus la bonne, et n'imprime pas l'ancienne.
+      delay: Duration.zero,
+      hideLabel: true,
       onChanged: onText,
     );
     final category = HrSegments<HrCategoryKey?>(

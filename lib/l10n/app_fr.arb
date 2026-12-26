@@ -18119,6 +18119,16 @@
       }
     }
   },
+  "hrDashNewShort": "{count, plural, =1{1 nouveau} other{{count} nouveaux}}",
+  "@hrDashNewShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hrBandUnderTwoShort": "< 2 ans",
+  "hrBandOverTenShort": "> 10 ans",
   "hrDashViewOverview": "Vue d'ensemble",
   "hrDashViewOverviewShort": "Vue",
   "hrDashViewListShort": "Liste",

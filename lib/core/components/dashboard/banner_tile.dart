@@ -60,6 +60,10 @@ class BannerTile extends StatefulWidget {
   /// Lignes laissées au libellé avant l'ellipse.
   final int labelLines;
 
+  /// Un libellé trop long se réduit au lieu de se couper (téléphone au texte
+  /// agrandi). Faux par défaut.
+  final bool fitLabel;
+
   const BannerTile({
     super.key,
     required this.icon,
@@ -76,6 +80,7 @@ class BannerTile extends StatefulWidget {
     this.headArrow = false,
     this.selected = false,
     this.labelLines = 1,
+    this.fitLabel = false,
   });
 
   @override
@@ -118,12 +123,18 @@ class _BannerTileState extends State<BannerTile> {
               ),
               const SizedBox(width: AppSpacing.tight),
               Expanded(
-                child: Text(
-                  widget.label,
-                  maxLines: widget.labelLines,
-                  overflow: TextOverflow.ellipsis,
-                  style: muted,
-                ),
+                child: widget.fitLabel
+                    ? FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Text(widget.label, maxLines: 1, style: muted),
+                      )
+                    : Text(
+                        widget.label,
+                        maxLines: widget.labelLines,
+                        overflow: TextOverflow.ellipsis,
+                        style: muted,
+                      ),
               ),
               if (widget.tag case final tag?) BannerTileTagPill(tag: tag),
               if (widget.headArrow && widget.onTap != null)

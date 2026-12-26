@@ -18074,6 +18074,16 @@
       }
     }
   },
+  "hrDashNewShort": "{count, plural, other{{count} new}}",
+  "@hrDashNewShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hrBandUnderTwoShort": "< 2 years",
+  "hrBandOverTenShort": "> 10 years",
   "hrDashViewOverview": "Overview",
   "hrDashViewOverviewShort": "View",
   "hrDashViewListShort": "List",

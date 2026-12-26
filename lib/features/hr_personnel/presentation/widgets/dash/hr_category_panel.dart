@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/components/charts/eteelo_bar_rows.dart';
 import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -31,6 +33,10 @@ class HrCategoryPanel extends StatelessWidget {
       child: EteeloBarRows(
         scale: EteeloBarRowsScale.byMax,
         alignBars: true,
+        barHeight: AppDimensions.hrDashBarHeight,
+        labelStyle: AppTypography.labelLarge.copyWith(
+          color: AppColors.textPrimary,
+        ),
         rows: [
           for (final category in stats.categories)
             EteeloBarRow(

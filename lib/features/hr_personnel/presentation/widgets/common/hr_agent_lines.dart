@@ -33,9 +33,9 @@ class HrAgentLines extends StatelessWidget {
       row.middleName ?? '',
     ].map((part) => part.trim()).where((part) => part.isNotEmpty).join(' ');
     final role = [
-      if (row.jobTitle?.trim() case final job? when job.isNotEmpty) job,
-      if (row.branches.isNotEmpty) row.branches.join(', '),
-    ].join(' · ');
+      row.jobTitle?.trim() ?? '',
+      row.branches.join(', '),
+    ].where((part) => part.isNotEmpty).join(' · ');
     return Row(
       children: [
         _avatar(context),
