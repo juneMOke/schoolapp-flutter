@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_category_key.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_name_order.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_seniority.dart';
+import 'package:school_app_flutter/features/hr_personnel/domain/hr_seniority_band.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_file_row.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_member_search.dart';
 
@@ -27,11 +28,20 @@ class HrRosterQuery extends Equatable {
 
   /// `null` = toutes les catégories.
   final HrCategoryKey? category;
+
+  /// `null` = toutes les tranches. Un agent sans date d'entrée n'est dans
+  /// aucune.
+  final HrSeniorityBand? seniority;
+
+  /// Les dossiers incomplets seulement.
+  final bool incompleteOnly;
   final HrRosterSort sort;
 
   const HrRosterQuery({
     this.text = '',
     this.category,
+    this.seniority,
+    this.incompleteOnly = false,
     this.sort = HrRosterSort.name,
   });
 
@@ -40,35 +50,68 @@ class HrRosterQuery extends Equatable {
   bool get hasText => text.trim().isNotEmpty;
 
   /// Un filtre réduit-il la liste ? L'ordre, lui, ne retire personne.
-  bool get isFiltering => hasText || category != null;
+  bool get isFiltering =>
+      hasText || category != null || seniority != null || incompleteOnly;
 
-  HrRosterQuery withText(String value) =>
-      HrRosterQuery(text: value, category: category, sort: sort);
+  HrRosterQuery _copy({
+    String? text,
+    HrCategoryKey? Function()? category,
+    HrSeniorityBand? Function()? seniority,
+    bool? incompleteOnly,
+    HrRosterSort? sort,
+  }) => HrRosterQuery(
+    text: text ?? this.text,
+    category: category == null ? this.category : category(),
+    seniority: seniority == null ? this.seniority : seniority(),
+    incompleteOnly: incompleteOnly ?? this.incompleteOnly,
+    sort: sort ?? this.sort,
+  );
+
+  HrRosterQuery withText(String value) => _copy(text: value);
 
   HrRosterQuery withCategory(HrCategoryKey? value) =>
-      HrRosterQuery(text: text, category: value, sort: sort);
+      _copy(category: () => value);
 
   /// Un second tap sur la catégorie active la retire.
   HrRosterQuery toggleCategory(HrCategoryKey value) =>
       withCategory(value == category ? null : value);
 
-  HrRosterQuery withSort(HrRosterSort value) =>
-      HrRosterQuery(text: text, category: category, sort: value);
+  HrRosterQuery withSeniority(HrSeniorityBand? value) =>
+      _copy(seniority: () => value);
 
-  /// Vide la recherche et la catégorie ; garde l'ordre choisi.
+  /// Un second tap sur la tranche active la retire.
+  HrRosterQuery toggleSeniority(HrSeniorityBand value) =>
+      withSeniority(value == seniority ? null : value);
+
+  HrRosterQuery withIncompleteOnly({required bool value}) =>
+      _copy(incompleteOnly: value);
+
+  HrRosterQuery withSort(HrRosterSort value) => _copy(sort: value);
+
+  /// Vide tous les filtres ; garde l'ordre choisi.
   HrRosterQuery cleared() => HrRosterQuery(sort: sort);
 
-  bool accepts(StaffFileRow row) {
+  bool accepts(StaffFileRow row, {required String today}) {
     if (category != null && HrCategoryKey.of(row.member.category) != category) {
       return false;
     }
+    if (seniority != null &&
+        HrSeniorityBand.of(HrSeniority.yearsAt(row.member.entryDate, today)) !=
+            seniority) {
+      return false;
+    }
+    if (incompleteOnly && !row.isIncomplete) return false;
     return StaffMemberSearch.matches(row.member, text);
   }
 
   /// Les lignes de [rows] qui passent les filtres, dans l'ordre demandé.
-  List<StaffFileRow> apply(Iterable<StaffFileRow> rows) => [
+  /// [today] : le jour où l'ancienneté se compte.
+  List<StaffFileRow> apply(
+    Iterable<StaffFileRow> rows, {
+    required String today,
+  }) => [
     for (final row in rows)
-      if (accepts(row)) row,
+      if (accepts(row, today: today)) row,
   ]..sort(_compare);
 
   int _compare(StaffFileRow a, StaffFileRow b) => switch (sort) {
@@ -98,5 +141,5 @@ class HrRosterQuery extends Equatable {
   }
 
   @override
-  List<Object?> get props => [text, category, sort];
+  List<Object?> get props => [text, category, seniority, incompleteOnly, sort];
 }

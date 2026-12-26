@@ -388,6 +388,13 @@ Future<void> migrateTenantDatabase(
   if (upTo(210)) {
     await _boutiqueV2(db);
   }
+  // 211-212 : Dépenses v2.
+  if (upTo(213)) {
+    // RH · Personnel v2 : le matricule provisoire d'une fiche créée ici, et
+    // la création interrompue. Rien à reprendre.
+    await _addColumnIfTable(db, 'staff_members', 'provisional_number');
+    await _createTables(db, const [staffMemberDraftsTable]);
+  }
 }
 
 /// v210 — Boutique v2 (contrat `BOUTIQUE_V2_CONTRAT_BACK`) : le stock par

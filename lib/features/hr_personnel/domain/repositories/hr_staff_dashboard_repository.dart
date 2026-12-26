@@ -5,9 +5,9 @@ import 'package:school_app_flutter/features/hr_personnel/domain/hr_staff_list_re
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_staff_member_row.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_staff_stats.dart';
 
-/// Le tableau de bord du personnel — **100 % serveur** : chiffres, liste et
-/// PDF sur les mêmes critères. Pas de photo hors ligne : une vieille page se
-/// lirait comme la liste du jour. Le Fichier du personnel, lui, reste local.
+/// Le tableau de bord du personnel : chiffres, liste et PDF du serveur, sur les
+/// mêmes critères. Sans réseau, chiffres et liste sont calculés par la
+/// tablette sur son fichier du personnel ; le PDF attend le réseau.
 abstract class HrStaffDashboardRepository {
   Future<Either<Failure, HrStaffStats>> stats();
 

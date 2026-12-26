@@ -50,6 +50,7 @@ class Appli:
         self.captures = []
         self.ecarts = []
         self.ecole = None
+        self.relais = None  # le réseau, si TNRA_PORT_RELAIS est réglé
 
     # ── Ordres ──
     def ordre(self, chemin, **q):

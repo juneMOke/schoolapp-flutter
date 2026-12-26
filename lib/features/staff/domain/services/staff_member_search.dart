@@ -3,7 +3,7 @@ import 'package:school_app_flutter/features/staff/domain/entities/staff_member.d
 
 /// La recherche d'un agent, partagée par le fichier du personnel et le
 /// Pointage : chaque mot tapé doit se trouver quelque part — nom, post-nom,
-/// prénom, matricule, fonction ou matières —, sans égard à la casse ni aux
+/// prénom, matricule (provisoire compris), fonction ou matières —, sans égard à la casse ni aux
 /// accents.
 abstract final class StaffMemberSearch {
   static bool matches(StaffMember member, String text) =>
@@ -11,7 +11,7 @@ abstract final class StaffMemberSearch {
         member.lastName,
         member.middleName,
         member.firstName,
-        member.staffNumber,
+        member.displayNumber,
         member.jobTitle,
         ...member.branches,
       ], text);

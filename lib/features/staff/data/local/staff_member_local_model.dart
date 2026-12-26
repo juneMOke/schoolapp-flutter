@@ -57,6 +57,7 @@ class StaffMemberLocalModel {
     return StaffMember(
       id: text('id') ?? '',
       staffNumber: text('staff_number'),
+      provisionalNumber: text('provisional_number'),
       lastName: text('last_name') ?? '',
       middleName: text('middle_name'),
       firstName: text('first_name') ?? '',

@@ -1,4 +1,5 @@
 import 'package:school_app_flutter/features/hr_personnel/data/models/hr_staff_dashboard_wire.dart';
+import 'package:school_app_flutter/features/hr_personnel/domain/hr_seniority_band.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_staff_stats.dart';
 
 /// Miroir de `StaffStatsDto` (`GET /hr/staff-stats`).
@@ -9,6 +10,7 @@ abstract final class HrStaffStatsModel {
   static HrStaffStats fromJson(Map<String, dynamic> json) {
     final seniority = json['seniority'] as Map<String, dynamic>;
     final dean = json['dean'] as Map<String, dynamic>?;
+    final dossiers = json['dossiers'] as Map<String, dynamic>?;
     return HrStaffStats(
       asOf: json['asOf'] as String,
       headcount: (json['headcount'] as num).toInt(),
@@ -34,6 +36,22 @@ abstract final class HrStaffStatsModel {
             split: _split(raw),
           ),
       ],
+      seniorityBands: {
+        for (final raw
+            in (json['seniorityBands'] as List<dynamic>? ?? const []))
+          ?HrSeniorityBand.fromWire(
+            (raw as Map<String, dynamic>)['band'] as String?,
+          ): (raw['count'] as num)
+              .toInt(),
+      },
+      seniorityUnknown: (json['seniorityUnknown'] as num?)?.toInt() ?? 0,
+      dossiers: dossiers == null
+          ? null
+          : HrDossierTotals(
+              complete: (dossiers['complete'] as num).toInt(),
+              incomplete: (dossiers['incomplete'] as num).toInt(),
+            ),
+      newThisYear: (json['newThisYear'] as num?)?.toInt(),
       situationAt: DateTime.tryParse(json['situationAt'] as String? ?? ''),
     );
   }

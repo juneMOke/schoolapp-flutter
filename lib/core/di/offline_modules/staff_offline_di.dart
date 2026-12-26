@@ -1,7 +1,9 @@
 import 'package:dio/dio.dart';
+import 'package:school_app_flutter/core/auth/current_permissions.dart';
 import 'package:school_app_flutter/core/di/offline_modules/staff_attendance_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/staff_documents_di.dart';
 import 'package:school_app_flutter/core/offline/connectivity_service.dart';
+import 'package:school_app_flutter/features/hr_personnel/data/hr_local_dashboard_reader.dart';
 import 'package:school_app_flutter/features/hr_personnel/data/hr_staff_dashboard_api.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/bloc/agent/hr_presence_agent_args.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/bloc/agent/hr_presence_agent_month_cubit.dart';
@@ -26,6 +28,7 @@ import 'package:school_app_flutter/features/hr_personnel/presentation/bloc/dashb
 import 'package:school_app_flutter/features/hr_personnel/presentation/bloc/hr_personnel_cubit.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_attendance_dao.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_attendance_lock_dao.dart';
+import 'package:school_app_flutter/features/staff/data/local/staff_attendance_settings_dao.dart';
 import 'package:school_app_flutter/features/staff/data/sync/staff_attendance_sync_api.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_document_dao.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_document_type_dao.dart';
@@ -37,6 +40,7 @@ import 'package:school_app_flutter/features/staff/data/sync/staff_contract_corre
 import 'package:school_app_flutter/features/staff/data/sync/staff_contract_outbox_handler.dart';
 import 'package:school_app_flutter/features/staff/domain/repositories/staff_contract_repository.dart';
 import 'package:school_app_flutter/features/staff/domain/usecases/staff_contract_use_cases.dart';
+import 'package:school_app_flutter/features/staff/domain/usecases/staff_creation_draft_use_cases.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_contracts_cubit.dart';
 import 'package:get_it/get_it.dart';
 import 'package:school_app_flutter/core/di/offline_modules/payroll_di.dart';
@@ -46,7 +50,9 @@ import 'package:school_app_flutter/features/staff/data/sync/staff_member_outbox_
 import 'package:school_app_flutter/features/staff/domain/usecases/staff_member_use_cases.dart';
 import 'package:school_app_flutter/core/offline/pull_completion_bus.dart';
 import 'package:school_app_flutter/core/offline/sync_engine.dart';
+import 'package:school_app_flutter/features/staff/data/repositories/staff_creation_draft_repository_impl.dart';
 import 'package:school_app_flutter/features/staff/data/repositories/staff_repository_impl.dart';
+import 'package:school_app_flutter/features/staff/domain/repositories/staff_creation_draft_repository.dart';
 import 'package:school_app_flutter/features/staff/domain/repositories/staff_repository.dart';
 import 'package:school_app_flutter/features/staff/domain/usecases/load_staff_file_use_case.dart';
 import 'package:school_app_flutter/features/staff/domain/usecases/sync_staff_pulls_use_case.dart';
@@ -116,6 +122,21 @@ void registerStaffOffline(GetIt getIt) {
   getIt.registerFactory<SaveStaffMemberUseCase>(
     () => SaveStaffMemberUseCase(getIt<StaffRepository>()),
   );
+  getIt.registerLazySingleton<StaffCreationDraftRepository>(
+    () => StaffCreationDraftRepositoryImpl(
+      db: getIt<Database>(),
+      currentUser: getIt<CurrentUserContext>(),
+    ),
+  );
+  getIt.registerFactory<LoadStaffCreationDraftUseCase>(
+    () => LoadStaffCreationDraftUseCase(getIt<StaffCreationDraftRepository>()),
+  );
+  getIt.registerFactory<SaveStaffCreationDraftUseCase>(
+    () => SaveStaffCreationDraftUseCase(getIt<StaffCreationDraftRepository>()),
+  );
+  getIt.registerFactory<ClearStaffCreationDraftUseCase>(
+    () => ClearStaffCreationDraftUseCase(getIt<StaffCreationDraftRepository>()),
+  );
   getIt.registerFactory<LoadStaffMemberUseCase>(
     () => LoadStaffMemberUseCase(getIt<StaffRepository>()),
   );
@@ -160,11 +181,20 @@ void registerStaffOffline(GetIt getIt) {
   getIt.registerLazySingleton<HrStaffDashboardApi>(
     () => HrStaffDashboardApi(getIt<Dio>()),
   );
+  getIt.registerLazySingleton<HrLocalDashboardReader>(
+    () => HrLocalDashboardReader(
+      staff: getIt<StaffRepository>(),
+      schoolYears: getIt<StaffAttendanceSettingsDao>(),
+      currentUser: getIt<CurrentUserContext>(),
+      permissions: getIt<CurrentPermissions>(),
+    ),
+  );
   getIt.registerLazySingleton<HrStaffDashboardRepository>(
     () => HrStaffDashboardRepositoryImpl(
       api: getIt<HrStaffDashboardApi>(),
       connectivity: getIt<ConnectivityService>(),
       requiredAuth: getIt<Map<String, dynamic>>(),
+      local: getIt<HrLocalDashboardReader>(),
     ),
   );
   getIt.registerFactory<GetHrStaffStatsUseCase>(

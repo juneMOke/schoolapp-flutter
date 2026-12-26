@@ -46,6 +46,8 @@ class _HrStaffDashboardApi implements HrStaffDashboardApi {
     Map<String, dynamic> extras,
     String? search,
     String? category,
+    String? seniority,
+    String? dossier,
     String sort,
     int page,
     int size,
@@ -55,6 +57,8 @@ class _HrStaffDashboardApi implements HrStaffDashboardApi {
     final queryParameters = <String, dynamic>{
       r'q': search,
       r'category': category,
+      r'seniority': seniority,
+      r'dossier': dossier,
       r'sort': sort,
       r'page': page,
       r'size': size,
@@ -82,6 +86,8 @@ class _HrStaffDashboardApi implements HrStaffDashboardApi {
     Map<String, dynamic> extras,
     String? search,
     String? category,
+    String? seniority,
+    String? dossier,
     String sort,
     Options options,
   ) async {
@@ -90,6 +96,8 @@ class _HrStaffDashboardApi implements HrStaffDashboardApi {
     final queryParameters = <String, dynamic>{
       r'q': search,
       r'category': category,
+      r'seniority': seniority,
+      r'dossier': dossier,
       r'sort': sort,
     };
     queryParameters.removeWhere((k, v) => v == null);

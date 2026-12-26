@@ -1267,7 +1267,12 @@ class AppConstants {
   // retrait sur l'article, annulation sur la vente, remis sur la ligne,
   // arrondi sur le perçu. Le référentiel et les ventes se re-tirent en entier.
   // Palier d'école.
-  static const int offlineDbSchemaVersion = 210;
+  // v211-v212 : réservés à Dépenses v2 (branche `feat/v2-expenses`).
+  // v213 (2026-12-26) : RH · Personnel v2 — `staff_members.provisional_number`,
+  // le matricule « PROV-AG-… » affiché en attendant celui du serveur, jamais
+  // envoyé ; `staff_member_drafts`, la création d'agent interrompue. Locaux,
+  // aucune reprise. Palier d'école.
+  static const int offlineDbSchemaVersion = 213;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.
@@ -1663,7 +1668,7 @@ class AppConstants {
       '/api/v1/hr/staff-stats/members.pdf';
 
   /// Une page de « Qui sont-ils ».
-  static const int hrStaffMembersPageSize = 20;
+  static const int hrStaffMembersPageSize = 12;
 
   /// Délai de réception de la liste du personnel — celui des autres rapports.
   static const Duration hrStaffListReportTimeout = Duration(seconds: 60);

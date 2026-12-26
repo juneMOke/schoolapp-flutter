@@ -16,7 +16,11 @@ case " $* " in *" --liste "*|*" --accepter "*) exec python3 "$TNRA_DEPOT/tnra/mo
 lire_config
 [ -f "$TNRA_DONNEES/serveur.jar" ] || stop "Lancer d'abord : ./tnra/preparer.sh"
 export TNRA_PORT=${TNRA_PORT:-8798} TNRA_PORT_SERVEUR=${TNRA_PORT_SERVEUR:-8090}
-for p in "$TNRA_PORT" "$TNRA_PORT_SERVEUR"; do
+# Un port de relais (TNRA_PORT_RELAIS, facultatif) : l'application passe alors
+# par lui, et un scénario peut couper le réseau (tnra/relais.py).
+export TNRA_PORT_RELAIS=${TNRA_PORT_RELAIS:-}
+PORT_API=${TNRA_PORT_RELAIS:-$TNRA_PORT_SERVEUR}
+for p in "$TNRA_PORT" "$TNRA_PORT_SERVEUR" $TNRA_PORT_RELAIS; do
   ! ss -ltnH "sport = :$p" | grep -q . || stop "Le port $p est déjà pris : un autre TNRA tourne ?"
 done
 exiger_memoire 6000
@@ -39,12 +43,12 @@ mkdir -p "$APPLI"
 rsync -a --delete --exclude=/build --exclude=/.dart_tool --exclude=/.git \
   --exclude=/linux/flutter/ephemeral --exclude=/.flutter-plugins-dependencies "$TNRA_DEPOT/" "$APPLI/"
 empreinte=$(cd "$APPLI" && find lib tnra/app linux assets pubspec.lock -type f ! -path '*/ephemeral/*' -print0 | sort -z | xargs -0 sha256sum | sha256sum)
-empreinte="$empreinte $TNRA_PORT_SERVEUR"
+empreinte="$empreinte $PORT_API"
 if [ "$empreinte" != "$(cat "$TNRA_CACHE/appli.empreinte" 2>/dev/null)" ]; then
   echo "Le code a changé : compilation (quelques minutes)…"
   (environnement_flutter; cd "$APPLI"; flutter pub get >/dev/null
    flutter build linux --debug -t tnra/app/tnra_main.dart \
-     --dart-define=API_BASE_URL="http://localhost:$TNRA_PORT_SERVEUR") > "$TNRA_CACHE/compilation.log" 2>&1 \
+     --dart-define=API_BASE_URL="http://localhost:$PORT_API") > "$TNRA_CACHE/compilation.log" 2>&1 \
     || { tail -20 "$TNRA_CACHE/compilation.log"; stop "La compilation a échoué ($TNRA_CACHE/compilation.log)."; }
   echo "$empreinte" > "$TNRA_CACHE/appli.empreinte"
 else echo "Déjà compilée."; fi

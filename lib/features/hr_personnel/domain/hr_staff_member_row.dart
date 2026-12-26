@@ -19,15 +19,18 @@ class HrDossierCount extends Equatable {
 class HrStaffMemberRow extends Equatable {
   final String id;
 
-  /// Attribué par le serveur à la première remontée : toujours renseigné
-  /// ici, l'agent pas encore remonté n'étant pas dans la liste.
-  final String staffNumber;
+  /// Attribué par le serveur à la première remontée ; `null` seulement dans la
+  /// liste calculée par la tablette, pour un agent pas encore envoyé.
+  final String? staffNumber;
   final String lastName;
   final String? middleName;
   final String? firstName;
   final StaffSex? sex;
   final HrCategoryKey category;
   final String? jobTitle;
+
+  /// Les matières d'un enseignant, dans l'ordre de la fiche.
+  final List<String> branches;
   final String? entryDate;
 
   /// Années révolues au jour de l'école ; `null` sans date d'entrée, 0 pour
@@ -37,7 +40,7 @@ class HrStaffMemberRow extends Equatable {
   /// Le contrat en vigueur ; `null` sans contrat en cours.
   final StaffContractKind? contractKind;
 
-  /// Absent sans `hr.document.read`.
+  /// `null` quand on ne sait pas (hors ligne sans `hr.document.read`).
   final HrDossierCount? dossier;
 
   const HrStaffMemberRow({
@@ -53,6 +56,7 @@ class HrStaffMemberRow extends Equatable {
     required this.seniorityYears,
     required this.contractKind,
     required this.dossier,
+    this.branches = const [],
   });
 
   /// « KABASELE Mwamba Marie » : nom, post-nom, prénom — l'ordre du fichier.
@@ -72,6 +76,7 @@ class HrStaffMemberRow extends Equatable {
     sex,
     category,
     jobTitle,
+    branches,
     entryDate,
     seniorityYears,
     contractKind,

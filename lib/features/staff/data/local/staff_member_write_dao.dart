@@ -4,6 +4,7 @@ import 'package:school_app_flutter/core/offline/outbox_dao.dart';
 import 'package:school_app_flutter/core/offline/outbox_entry.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_member_local_model.dart';
+import 'package:school_app_flutter/features/staff/domain/services/staff_provisional_number.dart';
 import 'package:school_app_flutter/features/staff/data/sync/staff_member_push_dto.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
@@ -75,6 +76,7 @@ class StaffMemberWriteDao {
         await txn.insert(table, {
           'id': input.id,
           'school_id': schoolId,
+          'provisional_number': StaffProvisionalNumber.of(input.id),
           ...content,
         });
       }
