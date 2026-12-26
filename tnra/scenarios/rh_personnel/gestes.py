@@ -14,6 +14,7 @@ ENVOI_CONTRAT = r"POST .*/sync/staff-members/[^/]+/contracts$"
 ENVOI_CORRECTION = r"POST .*/sync/staff-contract-corrections$"
 ENVOI_PIECE = r"POST .*/sync/staff-members/[^/]+/documents$"
 AUJOURDHUI = dt.date.today()
+IMPORTER = "\U000f026b"  # l'icône d'import, lue comme un texte
 
 
 def jour(d):
@@ -94,6 +95,18 @@ def dater(a, ancienne, nouvelle, n=0):
     a.toucher("OK", -1)
 
 
+def joindre(a, chemin, n=-1):
+    """Importe un fichier sur la ligne `n`. Jamais « Numériser » : il ouvrirait
+    la caméra du poste."""
+    a.fichier(chemin)
+    a.toucher(IMPORTER, n)
+    a.voit(re.compile("Joindre au dossier|joutée au dossier"))
+    if "Joindre au dossier" in a.textes():
+        a.toucher("Joindre au dossier")
+    a.voit("joutée au dossier")
+    a.fichier(None)
+
+
 def nouvelle(a):
     a.aller(f"{FICHIER}/nouveau")
     a.voit(re.compile("^Nouvel agent · étape", re.I))
@@ -161,6 +174,14 @@ def cherche(a, mot):
     a.aller(FICHIER)
     a.voit(re.compile(r"^\d+ agents? · enseignants"))
     a.taper(mot, champ=0)
+
+
+def retrouve(a, mot):
+    """Comme `cherche`, en rouvrant l'écran : c'est à l'ouverture qu'il tire ce
+    qu'un autre poste vient d'écrire."""
+    a.aller("/home")
+    a.voit("Accueil")
+    cherche(a, mot)
 
 
 def arrivee(a, noms, delai=90):

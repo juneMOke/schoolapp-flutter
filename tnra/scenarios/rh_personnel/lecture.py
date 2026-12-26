@@ -100,7 +100,7 @@ def tb3(a):
         a.taper(mots, champ=0)
         for nom in vus:
             a.voit(re.compile(nom, re.I))
-        a.voit(re.compile(r" · recherche$"))
+        a.voit(re.compile(r" · « .+ »$"))
         # KALALA INVISIBLE, de l'autre école, répondrait aux deux premières.
         a.ne_voit_pas(r"INVISIBLE")
     _ouvrir(a, onglet="liste")

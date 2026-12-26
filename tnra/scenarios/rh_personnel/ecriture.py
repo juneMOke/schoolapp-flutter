@@ -10,7 +10,7 @@ from scenarios import scenario
 from scenarios.rh_personnel.gestes import (
     AUJOURDHUI, ENVOI_CONTRAT, ENVOI_CORRECTION, ENVOI_FICHE, ENVOI_PIECE, FICHIER, arrivee, cherche, choisir, compte,
     contrat, creer, dater, direction, ecole, enregistrer, etape_adresse, etape_identite, etape_poste, fiche, fiche_id,
-    jeu, jour, maintenant, modifier, nouvelle, ouvrir, periodes, second_poste_contrat, second_poste_fiche)
+    jeu, joindre, jour, maintenant, modifier, nouvelle, ouvrir, periodes, retrouve, second_poste_contrat, second_poste_fiche)
 
 ENTREE = date(AUJOURDHUI.year if AUJOURDHUI.month >= 9 else AUJOURDHUI.year - 1, 9, 7)
 POSTE, PIECES = "Poste & contrat", "Diplômes & pièces"
@@ -101,6 +101,14 @@ def fp6b(a):
     a.voit("Échec d'envoi", 60)
     vivantes = [p for p in periodes(a, agent) if p["effective_from"] == str(AUJOURDHUI)]
     a.verifie(len(vivantes) == 1 and vivantes[0]["amount_in_cents"] == 29000, f"Périodes du jour : {vivantes}")
+    # Le refus se clôt d'un geste, et la tablette montre le contrat du serveur.
+    ouvrir(a, agent, POSTE)
+    a.toucher("Écarter")
+    a.voit("Refus écarté")
+    a.ne_voit_plus("Refusé par le serveur")
+    a.voit("290,00")
+    _pret(a)
+    a.verifie(periodes(a, agent)[-1]["amount_in_cents"] == 29000, "Le contrat du serveur a bougé.")
 
 
 # ── Page agent ──
@@ -224,20 +232,14 @@ def ag7(a):
         chemin = a.dossier / f"piece{i}.pdf"
         chemin.write_bytes(jeu().pdf(f"Contrat de prestation {i}"))
         empreintes.append(hashlib.sha256(chemin.read_bytes()).hexdigest())
-        a.fichier(chemin)
         ouvrir(a, agent, PIECES)
-        a.toucher(geste, -1)
-        a.voit("Importer un fichier")
-        a.toucher("Importer un fichier", -1)
-        a.voit(re.compile("Joindre au dossier|ajoutée au dossier"))
-        if "Joindre au dossier" in a.textes():
-            a.toucher("Joindre au dossier")
+        a.voit(geste)
+        joindre(a, chemin)
         a.attendre(lambda: compte(a, "staff_documents", agent) == avant + i + 1, "la pièce en base", 90)
     en_base = a.base(f"select sha256 from staff_documents where staff_member_id = '{agent}' order by created_at desc limit 2")
     a.verifie(en_base.splitlines() == empreintes[::-1], f"Empreintes : {en_base} pour {empreintes}")
     ouvrir(a, agent, PIECES)
     a.voit("3/3")
-    a.fichier(None)
 
 
 @scenario("fiche, contrat et pièce faits hors ligne partent dans l'ordre", "rh-agent", "direction", ecrit=True, ordre=27)
@@ -246,18 +248,12 @@ def ag8(a):
     _pret(a)
     chemin = a.dossier / "identite.pdf"
     chemin.write_bytes(jeu().pdf("Piece d'identite hors ligne"))
-    a.fichier(chemin)
     a.relais.couper()
     creer(a, noms, "810000108", "Administratif", "Censeur", ENTREE, sorte="Permanent", montant="330")
     cherche(a, "Ordre")
     a.toucher(re.search(r"ORDRE.*", "\n".join(a.textes()))[0])
     a.toucher(PIECES)
-    a.toucher("Numériser")
-    a.toucher("Importer un fichier", -1)
-    a.voit(re.compile("Joindre au dossier|ajoutée au dossier"))
-    if "Joindre au dossier" in a.textes():
-        a.toucher("Joindre au dossier")
-    a.voit("ajoutée au dossier")
+    joindre(a, chemin, 0)
     debut = len(a.relais.appels("POST .*/sync/staff"))
     a.relais.retablir()
     f = arrivee(a, noms, 120)
@@ -265,7 +261,6 @@ def ag8(a):
     reussis = [v[1] for v in a.relais.appels("POST .*/sync/staff")[debut:] if v[3] in (200, 201)]
     rangs = [next(i for i, c in enumerate(reussis) if c.endswith(fin)) for fin in ("staff-members", "contracts", "documents")]
     a.verifie(rangs == sorted(rangs), f"Ordre d'envoi : {reussis}")
-    a.fichier(None)
 
 
 @scenario("le brouillon survit à une panne de la tablette", "rh-agent", "direction", ecrit=True, ordre=28)
@@ -283,7 +278,7 @@ def ag9(a):
     a.aller(f"{FICHIER}/nouveau")
     a.voit("Brouillon repris")
     a.toucher("Précédent")
-    a.attendre(lambda: a.champs()[:3] == ["Brouillon", "Garde", "Lise"], "la saisie d'avant la panne")
+    a.attendre(lambda: [c.upper() for c in a.champs()[:3]] == ["BROUILLON", "GARDE", "LISE"], "la saisie d'avant la panne")
     a.ordre("pop")
     a.toucher("Abandonner")
     a.verifie(a.base("select count(*) from staff_members") == avant, "Le brouillon est parti au serveur.")
@@ -344,7 +339,7 @@ def ag12(a):
     second_poste_contrat(j.fixe("ag12"), debut, j.permanent(200), endsOn=str(AUJOURDHUI - timedelta(days=10)))
 
     def vu():
-        cherche(a, "Expire")
+        retrouve(a, "Expire")
         return "Contrat à poser" in a.textes() and "0/2 pièces" in a.textes()
     a.attendre(vu, "« Contrat à poser » et « 0/2 pièces »", 120)
 
@@ -373,7 +368,7 @@ def ag15(a):
     second_poste_contrat(agent, ENTREE, j.permanent(280), endsOn=str(fin))
 
     def descendu():
-        cherche(a, "Grade Garde")
+        retrouve(a, "Grade Garde")
         return any(t.startswith("GRADE GARDE") for t in a.textes())
     a.attendre(descendu, "l'agent sur la tablette", 120)
     modifier(a, agent)
@@ -390,7 +385,7 @@ def ag16(a):
     agent = paye["agent"]
 
     def descendu():
-        cherche(a, "Paye Avant")
+        retrouve(a, "Paye Avant")
         return any(t.startswith("PAYE AVANT") for t in a.textes())
     a.attendre(descendu, "l'agent sur la tablette", 120)
     modifier(a, agent, POSTE)

@@ -124,6 +124,13 @@ class Appli:
     def taper(self, texte, champ=None):
         self.ordre("type", text=texte, **({} if champ is None else {"n": champ}))
 
+    def menu(self, deplie):
+        """Déplie ou réduit le menu latéral (à partir de 1100 px de large)."""
+        if ("Tableau de bord scolaire" in self.textes()) != deplie:
+            self.toucher_point(*((41, 41) if deplie else (232, 41)))
+            self.attendre(lambda: ("Tableau de bord scolaire" in self.textes()) == deplie,
+                          "le menu " + ("déplié" if deplie else "réduit"), 10)
+
     def champs(self):
         """Le contenu des champs de saisie, au même rang que `taper`. Les textes
         affichés, eux, comptent aussi les exemples masqués des champs."""
@@ -273,3 +280,22 @@ class Appli:
         if etat == "ecart":
             # Le parcours continue : un écart visuel ne cache pas la suite.
             self.ecarts.append(f"« {nom} » a changé ({part:.2%} de l'image).")
+
+    # ── Maquettes ──
+    def maquette(self, nom, image, defile=0):
+        """Prend l'écran au format de sa maquette (dans TNRA_MAQUETTES, hors du
+        dépôt) et garde ses textes : `tnra/maquette.py` les compare ensuite.
+        Une image « page entière » donne un écran aussi haut qu'elle."""
+        dossier = os.environ.get("TNRA_MAQUETTES")
+        if not dossier:
+            return
+        modele = Path(dossier) / f"{image}.jpg"
+        self.format(Image.open(modele).size)
+        if defile:
+            self.ordre("scroll", dy=defile)
+        photo = self._photo_stable()
+        photo.save(self.dossier / f"{nom}.png")
+        (self.dossier / f"{nom}.textes").write_text(self.ordre("texts"))
+        with open(self.dossier / "maquettes.txt", "a") as f:
+            f.write(f"{nom}\t{modele}\n")
+        self.aucune_erreur()
