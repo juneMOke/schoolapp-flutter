@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/et_motion.dart';
 import 'package:school_app_flutter/core/components/controls/eteelo_activatable.dart';
-import 'package:school_app_flutter/core/components/labels/form_field_label.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_field_label.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -36,13 +37,7 @@ class StaffChoiceField<T> extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ExcludeSemantics(
-          child: FormFieldLabel(
-            label: label,
-            requiredField: required,
-            matchesInputLabel: true,
-          ),
-        ),
+        ExcludeSemantics(child: StaffFieldLabel(label, required: required)),
         const SizedBox(height: AppSpacing.tight),
         Row(
           children: [
@@ -67,7 +62,7 @@ class StaffChoiceField<T> extends StatelessWidget {
         onActivate: () => onChanged(option),
         builder: (context, highlight) => ExcludeSemantics(
           child: AnimatedContainer(
-            duration: AppMotion.fast,
+            duration: etDuration(context, AppMotion.fast),
             constraints: const BoxConstraints(
               minHeight: AppDimensions.minTouchTarget,
             ),

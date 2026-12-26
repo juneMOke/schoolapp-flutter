@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:school_app_flutter/core/components/labels/form_field_label.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_field_label.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
@@ -124,7 +124,7 @@ class _StaffBranchesFieldState extends State<StaffBranchesField> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        FormFieldLabel(label: l10n.hrAgentBranches, matchesInputLabel: true),
+        ExcludeSemantics(child: StaffFieldLabel(l10n.hrAgentBranches)),
         const SizedBox(height: AppSpacing.tight),
         TextFieldTapRegion(
           child: Column(

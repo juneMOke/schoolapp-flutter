@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_section_backdrop.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
@@ -198,6 +199,7 @@ class _StaffAgentViewState extends State<StaffAgentView> {
           Expanded(
             child: Stack(
               children: [
+                StaffSectionBackdrop(step: state.step),
                 const KubaPatternLayer(),
                 StaffAgentBody(
                   state: state,

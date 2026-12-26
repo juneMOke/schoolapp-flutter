@@ -85,6 +85,9 @@ class AppMotion {
   /// Une étape qui glisse de 28 px en entrant (M2).
   static const Duration stepSlide = Duration(milliseconds: 380);
 
+  /// La pastille d'une étape qui éclot (page agent, M2).
+  static const double staffDotFromScale = 0.8;
+
   /// Un bloc qui monte de 14 px en apparaissant (M7, M10).
   static const Duration blockRise = Duration(milliseconds: 450);
 

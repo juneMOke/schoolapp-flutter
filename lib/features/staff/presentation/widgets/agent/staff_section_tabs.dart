@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/et_motion.dart';
 import 'package:school_app_flutter/core/components/controls/eteelo_activatable.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -108,7 +109,7 @@ class StaffSectionTabs extends StatelessWidget {
         onActivate: () => onTap(index),
         builder: (context, highlight) => ExcludeSemantics(
           child: AnimatedContainer(
-            duration: AppMotion.fast,
+            duration: etDuration(context, AppMotion.fast),
             constraints: const BoxConstraints(
               minHeight: AppDimensions.minTouchTarget,
             ),

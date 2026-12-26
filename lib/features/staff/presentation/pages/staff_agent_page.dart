@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_touch_density.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/geo/address_geo_catalog.dart';
@@ -75,7 +76,9 @@ class StaffAgentPage extends StatelessWidget {
           unawaited(cubit.start());
           return cubit;
         },
-        child: StaffAgentView(today: today, onAddress: onAddress),
+        child: StaffTouchDensity(
+          child: StaffAgentView(today: today, onAddress: onAddress),
+        ),
       ),
     );
   }

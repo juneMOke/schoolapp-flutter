@@ -199,6 +199,7 @@ class StaffAgentHarness {
     List<StaffMember> others = const [],
     String prefill = '',
     double textScale = 1,
+    bool reduceMotion = false,
     List<String>? permissions,
     Size size = const Size(1280, 900),
   }) async {
@@ -227,9 +228,10 @@ class StaffAgentHarness {
         theme: AppTheme.light,
         debugShowCheckedModeBanner: false,
         builder: (context, child) => MediaQuery(
-          data: MediaQuery.of(
-            context,
-          ).copyWith(textScaler: TextScaler.linear(textScale)),
+          data: MediaQuery.of(context).copyWith(
+            textScaler: TextScaler.linear(textScale),
+            disableAnimations: reduceMotion,
+          ),
           child: child!,
         ),
         locale: const Locale('fr'),

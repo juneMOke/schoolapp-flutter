@@ -1,6 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_touch_density.dart';
+import 'package:school_app_flutter/core/components/motion/et_motion.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:flutter/services.dart';
 import 'package:school_app_flutter/core/capture/camera/camera_viewfinder_gateway.dart';
 import 'package:school_app_flutter/core/capture/captured_document.dart';
@@ -32,9 +35,15 @@ class StaffScanPage extends StatefulWidget {
   /// Rend la pièce jointe, ou `null` si l'on renonce.
   static Future<CapturedDocument?> open(BuildContext context, String title) =>
       Navigator.of(context, rootNavigator: true).push<CapturedDocument>(
-        MaterialPageRoute(
+        // M5 : la caméra s'ouvre et se ferme en fondu, sans glisser.
+        PageRouteBuilder(
           fullscreenDialog: true,
-          builder: (_) => StaffScanPage(title: title),
+          transitionDuration: etDuration(context, AppMotion.windowVeil),
+          reverseTransitionDuration: etDuration(context, AppMotion.windowVeil),
+          pageBuilder: (_, _, _) =>
+              StaffTouchDensity(child: StaffScanPage(title: title)),
+          transitionsBuilder: (_, animation, _, child) =>
+              FadeTransition(opacity: animation, child: child),
         ),
       );
 

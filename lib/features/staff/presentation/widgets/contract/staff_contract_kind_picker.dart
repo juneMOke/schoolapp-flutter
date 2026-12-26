@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/et_motion.dart';
 import 'package:school_app_flutter/core/components/controls/eteelo_activatable.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
@@ -95,7 +96,7 @@ class _Card extends StatelessWidget {
       onActivate: onTap,
       builder: (context, highlight) => ExcludeSemantics(
         child: AnimatedContainer(
-          duration: AppMotion.fast,
+          duration: etDuration(context, AppMotion.standard),
           padding: const EdgeInsets.all(AppSpacing.gridGap),
           decoration: BoxDecoration(
             color: selected ? tone.soft : AppColors.surface,

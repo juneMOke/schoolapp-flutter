@@ -118,7 +118,9 @@ class _StaffAgentBodyState extends State<StaffAgentBody> {
               focusNode: _focus,
               autofocus: true,
               child: EtRiseIn(
-                key: ValueKey('staff-step-${state.step}'),
+                // Changer de section, entrer en saisie, revenir à la
+                // consultation : le contenu monte (M2, M6).
+                key: ValueKey('staff-step-${state.step}-${state.isEditable}'),
                 duration: AppMotion.stepSlide,
                 offset: const Offset(0, AppDimensions.staffRise),
                 curve: AppMotion.glide,

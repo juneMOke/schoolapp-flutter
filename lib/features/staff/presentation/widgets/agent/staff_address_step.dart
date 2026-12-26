@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_field_error_semantics.dart';
 import 'package:school_app_flutter/core/geo/address_geo_catalog.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_select_input.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_member_draft.dart';
@@ -125,81 +126,90 @@ class StaffAddressStep extends StatelessWidget {
           ),
         ),
       ),
-      EteeloSelectInput<String>(
-        label: l10n.staffFieldDistrict,
-        required: true,
-        placeholder: l10n.hrAgentPickDistrict,
-        value: draft.district.isEmpty ? null : draft.district,
+      StaffFieldErrorSemantics(
         errorText: error(StaffField.district),
-        items: _items(
-          geo?.districtsForCity(city, include: draft.district) ?? const [],
-        ),
-        onChanged: (v) => _change(
-          draft.district,
-          v,
-          (d) => d.copyWith(
-            city: city,
-            district: v ?? '',
-            municipality: '',
-            neighborhood: '',
+        child: EteeloSelectInput<String>(
+          label: l10n.staffFieldDistrict,
+          required: true,
+          placeholder: l10n.hrAgentPickDistrict,
+          value: draft.district.isEmpty ? null : draft.district,
+          errorText: error(StaffField.district),
+          items: _items(
+            geo?.districtsForCity(city, include: draft.district) ?? const [],
+          ),
+          onChanged: (v) => _change(
+            draft.district,
+            v,
+            (d) => d.copyWith(
+              city: city,
+              district: v ?? '',
+              municipality: '',
+              neighborhood: '',
+            ),
           ),
         ),
       ),
-      EteeloSelectInput<String>(
-        label: l10n.staffFieldMunicipality,
-        required: true,
-        enabled: draft.district.isNotEmpty,
-        placeholder: draft.district.isEmpty
-            ? l10n.staffPickDistrictFirst
-            : l10n.hrAgentPickMunicipality,
-        value: draft.municipality.isEmpty ? null : draft.municipality,
+      StaffFieldErrorSemantics(
         errorText: error(StaffField.municipality),
-        items: _items(
-          draft.district.isEmpty || geo == null
-              ? const []
-              : geo.municipalitiesForDistrict(
-                  city,
-                  draft.district,
-                  include: draft.municipality,
-                ),
-        ),
-        onChanged: (v) => _change(
-          draft.municipality,
-          v,
-          (d) => d.copyWith(municipality: v ?? '', neighborhood: ''),
-        ),
-      ),
-      EteeloSelectInput<String>(
-        label: l10n.staffFieldNeighborhood,
-        required: true,
-        enabled: draft.municipality.isNotEmpty,
-        placeholder: draft.municipality.isEmpty
-            ? l10n.staffPickMunicipalityFirst
-            : l10n.hrAgentPickNeighborhood,
-        value: display,
-        errorText: error(StaffField.neighborhood),
-        items: _items(
-          GeoOptions.withCurrent(
-            draft.municipality.isEmpty || geo == null
+        child: EteeloSelectInput<String>(
+          label: l10n.staffFieldMunicipality,
+          required: true,
+          enabled: draft.district.isNotEmpty,
+          placeholder: draft.district.isEmpty
+              ? l10n.staffPickDistrictFirst
+              : l10n.hrAgentPickMunicipality,
+          value: draft.municipality.isEmpty ? null : draft.municipality,
+          errorText: error(StaffField.municipality),
+          items: _items(
+            draft.district.isEmpty || geo == null
                 ? const []
-                : geo.neighborhoodsForMunicipality(
+                : geo.municipalitiesForDistrict(
                     city,
                     draft.district,
-                    draft.municipality,
+                    include: draft.municipality,
                   ),
-            display,
+          ),
+          onChanged: (v) => _change(
+            draft.municipality,
+            v,
+            (d) => d.copyWith(municipality: v ?? '', neighborhood: ''),
           ),
         ),
-        onChanged: (picked) => onChanged(
-          (d) => d.copyWith(
-            neighborhood: picked == null || geo == null
-                ? ''
-                : geo.neighborhoodNameFromDisplay(
-                    city,
-                    d.district,
-                    d.municipality,
-                    picked,
-                  ),
+      ),
+      StaffFieldErrorSemantics(
+        errorText: error(StaffField.neighborhood),
+        child: EteeloSelectInput<String>(
+          label: l10n.staffFieldNeighborhood,
+          required: true,
+          enabled: draft.municipality.isNotEmpty,
+          placeholder: draft.municipality.isEmpty
+              ? l10n.staffPickMunicipalityFirst
+              : l10n.hrAgentPickNeighborhood,
+          value: display,
+          errorText: error(StaffField.neighborhood),
+          items: _items(
+            GeoOptions.withCurrent(
+              draft.municipality.isEmpty || geo == null
+                  ? const []
+                  : geo.neighborhoodsForMunicipality(
+                      city,
+                      draft.district,
+                      draft.municipality,
+                    ),
+              display,
+            ),
+          ),
+          onChanged: (picked) => onChanged(
+            (d) => d.copyWith(
+              neighborhood: picked == null || geo == null
+                  ? ''
+                  : geo.neighborhoodNameFromDisplay(
+                      city,
+                      d.district,
+                      d.municipality,
+                      picked,
+                    ),
+            ),
           ),
         ),
       ),

@@ -53,6 +53,7 @@ class StaffIdentityStep extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(top: AppSpacing.md),
                   child: Semantics(
+                    container: true,
                     liveRegion: true,
                     child: EteeloNotice.warning(_duplicate(l10n, duplicate)),
                   ),

@@ -107,6 +107,7 @@ class StaffAgentFooter extends StatelessWidget {
       EteeloButton.ghost(
         label: label,
         icon: icon,
+        size: EteeloButtonSize.regular,
         fullWidth: false,
         onPressed: state.saving ? null : onPressed,
       );
@@ -115,6 +116,7 @@ class StaffAgentFooter extends StatelessWidget {
     final next = EteeloButton.secondary(
       label: l10n.staffActionNext,
       icon: Icons.chevron_right,
+      size: EteeloButtonSize.regular,
       fullWidth: false,
       onPressed: state.saving ? null : onNext,
     );
@@ -124,6 +126,7 @@ class StaffAgentFooter extends StatelessWidget {
         EteeloButton.primary(
           label: l10n.hrAgentClose,
           icon: Icons.close,
+          size: EteeloButtonSize.regular,
           fullWidth: false,
           onPressed: onLeave,
         ),
@@ -134,6 +137,7 @@ class StaffAgentFooter extends StatelessWidget {
         EteeloButton.primary(
           label: l10n.hrAgentContinue,
           icon: Icons.chevron_right,
+          size: EteeloButtonSize.regular,
           fullWidth: false,
           onPressed: onNext,
         ),
@@ -145,6 +149,7 @@ class StaffAgentFooter extends StatelessWidget {
         label: state.isCreating ? l10n.staffActionCreate : l10n.staffActionSave,
         icon: Icons.check,
         isLoading: state.saving,
+        size: EteeloButtonSize.regular,
         fullWidth: false,
         onPressed: onSave,
       ),
@@ -165,6 +170,7 @@ class _Status extends StatelessWidget {
     final (text, ink) = _content(l10n);
     if (text.isEmpty) return const SizedBox.shrink();
     return Semantics(
+      container: true,
       liveRegion: true,
       child: Row(
         children: [

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_rise_on_change.dart';
 import 'package:school_app_flutter/core/components/status/eteelo_notice.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_contract_draft.dart';
@@ -51,17 +52,25 @@ class StaffContractEditor extends StatelessWidget {
         StaffContractKindPicker(selected: contract.kind, onChanged: _pick),
         if (errors[StaffContractField.kind] case final error?)
           StaffFieldErrorText(error),
-        if (contract.kind != null) ...[
-          const SizedBox(height: AppSpacing.gridGap),
-          StaffContractPayFields(
-            draft: contract,
-            errors: errors,
-            onChanged: onChanged,
-          ),
-          const SizedBox(height: AppSpacing.gridGap),
-          StaffFieldGrid(columns: 2, children: _period(l10n, errors)),
-          ..._consequences(context, l10n),
-        ],
+        StaffRiseOnChange(
+          value: contract.kind,
+          child: contract.kind == null
+              ? const SizedBox.shrink()
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const SizedBox(height: AppSpacing.gridGap),
+                    StaffContractPayFields(
+                      draft: contract,
+                      errors: errors,
+                      onChanged: onChanged,
+                    ),
+                    const SizedBox(height: AppSpacing.gridGap),
+                    StaffFieldGrid(columns: 2, children: _period(l10n, errors)),
+                    ..._consequences(context, l10n),
+                  ],
+                ),
+        ),
       ],
     );
   }

@@ -1035,6 +1035,7 @@ class AppDimensions {
   static const staffAgentAvatar = 56.0;
   static const staffAgentAvatarCompact = 44.0;
   static const staffStepDot = 34.0;
+  static const staffStepCheckSize = 18.0;
   static const staffStepLinkMin = 24.0;
   static const staffBlockIcon = 40.0;
   static const staffBlockStripe = 4.0;

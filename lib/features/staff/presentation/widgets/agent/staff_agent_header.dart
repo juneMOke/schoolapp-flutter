@@ -42,7 +42,10 @@ class StaffAgentHeader extends StatelessWidget {
     final trailing = _trailing(AppLocalizations.of(context)!);
     final meta = state.member == null
         ? null
-        : StaffAgentMeta(state: state, today: today);
+        : Semantics(
+            container: true,
+            child: StaffAgentMeta(state: state, today: today),
+          );
     return DecoratedBox(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
@@ -147,37 +150,44 @@ class StaffAgentHeader extends StatelessWidget {
       StaffAgentMode.edit => l10n.staffAgentEditEyebrow,
       StaffAgentMode.view => state.member?.jobTitle ?? '',
     };
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        if (eyebrow.isNotEmpty)
-          Text(
-            eyebrow.toUpperCase(),
-            style: AppTypography.eyebrow.copyWith(color: AppColors.orDoux),
-          ),
-        Semantics(
-          header: true,
-          child: Text(
-            name.isEmpty ? l10n.staffAgentNew : name,
-            style: AppTypography.titleLarge.copyWith(
-              color: AppColors.kubaBannerOn,
+    // Lu d'un seul tenant : où l'on est, puis qui.
+    return MergeSemantics(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (eyebrow.isNotEmpty)
+            Text(
+              eyebrow.toUpperCase(),
+              style: AppTypography.eyebrow.copyWith(color: AppColors.orDoux),
             ),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
+          Semantics(
+            header: true,
+            child: Text(
+              name.isEmpty ? l10n.staffAgentNew : name,
+              style: AppTypography.titleLarge.copyWith(
+                color: AppColors.kubaBannerOn,
+              ),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
   List<Widget> _trailing(AppLocalizations l10n) => [
     if (state.member case final member?)
-      StaffPill(child: RecordSyncPill(state: member.syncState)),
+      Semantics(
+        container: true,
+        child: StaffPill(child: RecordSyncPill(state: member.syncState)),
+      ),
     if (onEdit != null)
       EteeloButton.primary(
         label: l10n.staffActionEdit,
         icon: Icons.edit_outlined,
         onPressed: onEdit,
+        size: EteeloButtonSize.regular,
         fullWidth: false,
       ),
   ];

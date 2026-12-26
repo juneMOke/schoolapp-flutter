@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/labels/form_field_label.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_field_label.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
@@ -31,11 +31,7 @@ class StaffReadValue extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          FormFieldLabel(
-            label: label,
-            matchesInputLabel: true,
-            labelColor: AppColors.textSecondary,
-          ),
+          StaffFieldLabel(label, color: AppColors.textSecondary),
           const SizedBox(height: AppSpacing.tight),
           Container(
             constraints: const BoxConstraints(

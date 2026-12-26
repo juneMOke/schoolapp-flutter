@@ -10,6 +10,7 @@ import 'package:school_app_flutter/core/constants/menu_constants.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/offline/connectivity_service.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/context/hr_agent_intent.dart';
+import 'package:school_app_flutter/features/hr_personnel/presentation/pages/hr_agent_route_page.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_enums.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_file_snapshot.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_snapshot_source.dart';
@@ -151,6 +152,34 @@ void main() {
     expect(agentPage('a'), findsNothing);
     expect(closed, 1);
   });
+
+  for (final reduce in [false, true]) {
+    testWidgets('la fiche arrive en fondu, sans glisser (réduit : $reduce)', (
+      tester,
+    ) async {
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          FakeAccessibilityFeatures(disableAnimations: reduce);
+      addTearDown(
+        tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+      );
+      await pump(tester, '/home/$file');
+      await tester.tap(find.text('écran $file'));
+      await tester.pump();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 1));
+
+      final page = find.byType(HrAgentRoutePage);
+      expect(tester.getTopLeft(page), Offset.zero);
+      final fades = tester.widgetList<FadeTransition>(
+        find.ancestor(of: page, matching: find.byType(FadeTransition)),
+      );
+      expect(
+        fades.any((fade) => fade.opacity.value < 1),
+        reduce ? isFalse : isTrue,
+      );
+      await settle(tester);
+    });
+  }
 
   testWidgets('refermée par l\'appli : prévenu une seule fois', (tester) async {
     final router = await pump(tester, '/home/$file');

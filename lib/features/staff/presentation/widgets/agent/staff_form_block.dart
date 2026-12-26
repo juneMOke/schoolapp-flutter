@@ -125,21 +125,23 @@ class _Heading extends StatelessWidget {
               ),
               const SizedBox(width: AppSpacing.gridGap),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Semantics(
-                      header: true,
-                      child: Text(title, style: AppTypography.titleSmall),
-                    ),
-                    if (subtitle case final subtitle?)
-                      Text(
-                        subtitle,
-                        style: AppTypography.bodySmall.copyWith(
-                          color: AppColors.textSecondary,
-                        ),
+                child: MergeSemantics(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Semantics(
+                        header: true,
+                        child: Text(title, style: AppTypography.titleSmall),
                       ),
-                  ],
+                      if (subtitle case final subtitle?)
+                        Text(
+                          subtitle,
+                          style: AppTypography.bodySmall.copyWith(
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
               ),
             ],

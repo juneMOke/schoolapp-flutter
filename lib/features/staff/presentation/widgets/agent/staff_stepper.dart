@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/et_motion.dart';
+import 'package:school_app_flutter/core/components/motion/et_rise_in.dart';
 import 'package:school_app_flutter/core/components/controls/eteelo_activatable.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -35,7 +37,8 @@ class StaffStepper extends StatelessWidget {
             for (final (index, title) in titles.indexed) ...[
               if (index > 0)
                 Expanded(
-                  child: Container(
+                  child: AnimatedContainer(
+                    duration: etDuration(context, AppMotion.layout),
                     constraints: const BoxConstraints(
                       minWidth: AppDimensions.staffStepLinkMin,
                     ),
@@ -44,11 +47,11 @@ class StaffStepper extends StatelessWidget {
                     ),
                     height: 2,
                     color: index <= state.reached
-                        ? AppColors.orDoux
+                        ? AppColors.vertSavane
                         : AppColors.border,
                   ),
                 ),
-              _step(l10n, index, title, bare: bare),
+              _step(context, l10n, index, title, bare: bare),
             ],
           ],
         );
@@ -57,6 +60,7 @@ class StaffStepper extends StatelessWidget {
   }
 
   Widget _step(
+    BuildContext context,
     AppLocalizations l10n,
     int index,
     String title, {
@@ -65,12 +69,15 @@ class StaffStepper extends StatelessWidget {
     final current = index == state.step;
     final open = index <= state.reached;
     final wrong = state.visibleErrorSteps.contains(index);
+    // La dernière étape atteinte n'est pas finie tant qu'on ne l'a pas passée.
+    final done = index < state.reached && !current && !wrong;
     return Semantics(
       selected: current,
       child: EteeloActivatable(
         semanticLabel: [
           l10n.hrAgentStep(index + 1),
           title,
+          if (done) l10n.hrAgentStepDone,
           if (wrong) l10n.hrAgentToFix,
         ].join(', '),
         onActivate: open ? () => onTap(index) : null,
@@ -84,12 +91,20 @@ class StaffStepper extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                _dot(
-                  index,
-                  current: current,
-                  done: open && !current && !wrong,
-                  wrong: wrong,
-                  focused: highlight.focused,
+                // La pastille éclot en changeant d'état (M2, M3).
+                EtRiseIn(
+                  key: ValueKey((current, done, wrong)),
+                  duration: AppMotion.standard,
+                  offset: Offset.zero,
+                  fromScale: AppMotion.staffDotFromScale,
+                  curve: AppMotion.outCurve,
+                  child: _dot(
+                    index,
+                    current: current,
+                    done: done,
+                    wrong: wrong,
+                    focused: highlight.focused,
+                  ),
                 ),
                 if (!bare) ...[
                   const SizedBox(width: AppSpacing.sm),
@@ -138,36 +153,43 @@ class StaffStepper extends StatelessWidget {
         ? AppColors.terreCuite
         : wrong
         ? AppColors.error
+        : done
+        ? AppColors.vertSavane
         : AppColors.surfaceAlt;
     final ink = current || wrong ? AppColors.textOnDark : AppColors.textMutedAa;
-    return AnimatedContainer(
-      duration: AppMotion.standard,
-      width: AppDimensions.staffStepDot,
-      height: AppDimensions.staffStepDot,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: fill,
-        shape: BoxShape.circle,
-        border: Border.all(
-          color: focused
-              ? AppColors.bleuArdoise
-              : done
-              ? AppColors.orDoux
-              : current || wrong
-              ? fill
-              : AppColors.border,
-          width: 2,
+    return SizedBox.square(
+      dimension: AppDimensions.staffStepDot,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: fill,
+          shape: BoxShape.circle,
+          border: Border.all(
+            color: focused
+                ? AppColors.bleuArdoise
+                : current || wrong || done
+                ? fill
+                : AppColors.border,
+            width: 2,
+          ),
+          boxShadow: current
+              ? const [
+                  BoxShadow(color: AppColors.terreCuiteSoft, spreadRadius: 5),
+                ]
+              : null,
         ),
-        boxShadow: current
-            ? const [
-                BoxShadow(color: AppColors.terreCuiteSoft, spreadRadius: 5),
-              ]
-            : null,
-      ),
-      child: MediaQuery.withNoTextScaling(
-        child: Text(
-          '${index + 1}',
-          style: AppTypography.titleSmall.copyWith(color: ink),
+        child: Center(
+          child: done
+              ? const Icon(
+                  Icons.check,
+                  size: AppDimensions.staffStepCheckSize,
+                  color: AppColors.textOnDark,
+                )
+              : MediaQuery.withNoTextScaling(
+                  child: Text(
+                    '${index + 1}',
+                    style: AppTypography.titleSmall.copyWith(color: ink),
+                  ),
+                ),
         ),
       ),
     );

@@ -42,30 +42,38 @@ class StaffAgentNotices extends StatelessWidget {
             _button(l10n.hrAgentDraftResume, cubit.resumeDraft),
           ]),
         if (refused && !state.isEditable)
-          EteeloNotice.tinted(
-            message: l10n.hrAgentRefused(member?.syncError ?? '—'),
-            icon: Icons.error_outline,
-            ink: AppColors.error,
-            background: AppColors.feeStatusDueSoft,
-            margin: const EdgeInsets.only(bottom: AppSpacing.md),
-            action: state.rights.profile && !state.saving
-                ? _button(
-                    l10n.hrAgentRetry,
-                    () => unawaited(cubit.retryMember()),
-                  )
-                : null,
+          Semantics(
+            container: true,
+            liveRegion: true,
+            child: EteeloNotice.tinted(
+              message: l10n.hrAgentRefused(member?.syncError ?? '—'),
+              icon: Icons.error_outline,
+              ink: AppColors.error,
+              background: AppColors.feeStatusDueSoft,
+              margin: const EdgeInsets.only(bottom: AppSpacing.md),
+              action: state.rights.profile && !state.saving
+                  ? _button(
+                      l10n.hrAgentRetry,
+                      () => unawaited(cubit.retryMember()),
+                    )
+                  : null,
+            ),
           ),
       ],
     );
   }
 
-  Widget _draft(String message, List<Widget> actions) => EteeloNotice.tinted(
-    message: message,
-    icon: Icons.edit_note_outlined,
-    ink: AppColors.bleuArdoise,
-    background: AppColors.bleuArdoiseSoft,
-    margin: const EdgeInsets.only(bottom: AppSpacing.md),
-    action: Wrap(children: actions),
+  Widget _draft(String message, List<Widget> actions) => Semantics(
+    container: true,
+    liveRegion: true,
+    child: EteeloNotice.tinted(
+      message: message,
+      icon: Icons.edit_note_outlined,
+      ink: AppColors.bleuArdoise,
+      background: AppColors.bleuArdoiseSoft,
+      margin: const EdgeInsets.only(bottom: AppSpacing.md),
+      action: Wrap(children: actions),
+    ),
   );
 
   Widget _button(String label, VoidCallback onPressed) =>

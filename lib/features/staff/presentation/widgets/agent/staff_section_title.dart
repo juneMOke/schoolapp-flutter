@@ -17,36 +17,38 @@ class StaffSectionTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final step = state.step;
-    return Wrap(
-      spacing: AppSpacing.md,
-      runSpacing: AppSpacing.xs,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        if (state.isCreating)
+    return MergeSemantics(
+      child: Wrap(
+        spacing: AppSpacing.md,
+        runSpacing: AppSpacing.xs,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          if (state.isCreating)
+            Text(
+              l10n
+                  .hrAgentStepOf(step + 1, StaffAgentState.stepCount)
+                  .toUpperCase(),
+              style: AppTypography.eyebrow.copyWith(
+                color: StaffStepStyle.of(step).color,
+              ),
+            ),
+          Semantics(
+            header: true,
+            child: Text(
+              StaffStepStyle.titles(l10n)[step],
+              style: AppTypography.titleLarge.copyWith(
+                color: AppColors.textPrimary,
+              ),
+            ),
+          ),
           Text(
-            l10n
-                .hrAgentStepOf(step + 1, StaffAgentState.stepCount)
-                .toUpperCase(),
-            style: AppTypography.eyebrow.copyWith(
-              color: StaffStepStyle.of(step).color,
+            '— ${StaffStepStyle.phrase(l10n, step)}',
+            style: AppTypography.bodyMedium.copyWith(
+              color: AppColors.textSecondary,
             ),
           ),
-        Semantics(
-          header: true,
-          child: Text(
-            StaffStepStyle.titles(l10n)[step],
-            style: AppTypography.titleLarge.copyWith(
-              color: AppColors.textPrimary,
-            ),
-          ),
-        ),
-        Text(
-          '— ${StaffStepStyle.phrase(l10n, step)}',
-          style: AppTypography.bodyMedium.copyWith(
-            color: AppColors.textSecondary,
-          ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

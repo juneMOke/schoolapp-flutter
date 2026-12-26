@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_field_error_semantics.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_select_input.dart';
 import 'package:school_app_flutter/core/formatters/local_date_time_format.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
@@ -91,43 +92,49 @@ class StaffJobStep extends StatelessWidget {
       current: draft.jobTitle,
     );
     return [
-      EteeloSelectInput<String>(
-        label: l10n.staffFieldCategory,
-        required: true,
-        placeholder: l10n.hrAgentPickCategory,
-        value: draft.category?.wire,
+      StaffFieldErrorSemantics(
         errorText: error(StaffField.category),
-        items: [
-          for (final category in StaffCategory.values)
-            EteeloSelectItem(
-              value: category.wire,
-              label: StaffLabels.category(l10n, category),
-            ),
-        ],
-        // Changer de catégorie vide la fonction : l'ancienne n'est plus dans
-        // la liste proposée. Retoucher la même ne perd rien.
-        onChanged: (wire) => onChanged(
-          (d) => wire == d.category?.wire
-              ? d
-              : d.copyWith(
-                  category: () => StaffCategory.fromWire(wire),
-                  jobTitle: '',
-                ),
+        child: EteeloSelectInput<String>(
+          label: l10n.staffFieldCategory,
+          required: true,
+          placeholder: l10n.hrAgentPickCategory,
+          value: draft.category?.wire,
+          errorText: error(StaffField.category),
+          items: [
+            for (final category in StaffCategory.values)
+              EteeloSelectItem(
+                value: category.wire,
+                label: StaffLabels.category(l10n, category),
+              ),
+          ],
+          // Changer de catégorie vide la fonction : l'ancienne n'est plus dans
+          // la liste proposée. Retoucher la même ne perd rien.
+          onChanged: (wire) => onChanged(
+            (d) => wire == d.category?.wire
+                ? d
+                : d.copyWith(
+                    category: () => StaffCategory.fromWire(wire),
+                    jobTitle: '',
+                  ),
+          ),
         ),
       ),
-      EteeloSelectInput<String>(
-        label: l10n.staffFieldJob,
-        required: true,
-        enabled: draft.category != null,
-        placeholder: draft.category == null
-            ? l10n.staffPickCategoryFirst
-            : null,
-        value: draft.jobTitle.isEmpty ? null : draft.jobTitle,
+      StaffFieldErrorSemantics(
         errorText: error(StaffField.jobTitle),
-        items: [
-          for (final job in jobs) EteeloSelectItem(value: job, label: job),
-        ],
-        onChanged: (v) => onChanged((d) => d.copyWith(jobTitle: v ?? '')),
+        child: EteeloSelectInput<String>(
+          label: l10n.staffFieldJob,
+          required: true,
+          enabled: draft.category != null,
+          placeholder: draft.category == null
+              ? l10n.staffPickCategoryFirst
+              : null,
+          value: draft.jobTitle.isEmpty ? null : draft.jobTitle,
+          errorText: error(StaffField.jobTitle),
+          items: [
+            for (final job in jobs) EteeloSelectItem(value: job, label: job),
+          ],
+          onChanged: (v) => onChanged((d) => d.copyWith(jobTitle: v ?? '')),
+        ),
       ),
       StaffDayField(
         label: l10n.staffFieldEntryDate,
