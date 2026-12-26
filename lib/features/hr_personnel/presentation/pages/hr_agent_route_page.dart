@@ -80,9 +80,24 @@ class _HrAgentRoutePageState extends State<HrAgentRoutePage> {
   _Agent? _agent;
   Failure? _failure;
 
+  /// L'agent que la page montre déjà : son adresse vient d'elle.
+  String? _adoptedId;
+
   @override
   void initState() {
     super.initState();
+    unawaited(_resolve());
+  }
+
+  /// Une adresse changée à la main (ou par l'historique) garde la même page :
+  /// sans relecture, elle montrerait — et modifierait — l'agent d'avant.
+  @override
+  void didUpdateWidget(HrAgentRoutePage old) {
+    super.didUpdateWidget(old);
+    if (widget.agentId == old.agentId || widget.agentId == _adoptedId) return;
+    _adoptedId = null;
+    _agent = null;
+    _lookup = _Lookup.loading;
     unawaited(_resolve());
   }
 
@@ -95,11 +110,12 @@ class _HrAgentRoutePageState extends State<HrAgentRoutePage> {
   Future<void> _resolve() async {
     if (_lookup != _Lookup.loading) setState(() => _lookup = _Lookup.loading);
     if (await _read()) return;
+    final asked = widget.agentId;
     await _source.pull();
-    if (!mounted) return;
+    if (!mounted || asked != widget.agentId) return;
     if (await _read()) return;
     final online = await getIt<ConnectivityService>().isOnline();
-    if (!mounted) return;
+    if (!mounted || asked != widget.agentId) return;
     setState(() {
       if (online) {
         _lookup = _Lookup.missing;
@@ -110,10 +126,12 @@ class _HrAgentRoutePageState extends State<HrAgentRoutePage> {
     });
   }
 
-  /// Vrai quand la lecture a tranché (agent trouvé, ou base illisible).
+  /// Vrai quand la lecture a tranché (agent trouvé, ou base illisible), ou
+  /// quand l'adresse a changé entre-temps : la lecture suivante s'en charge.
   Future<bool> _read() async {
+    final asked = widget.agentId;
     final result = await _source.read();
-    if (!mounted) return true;
+    if (!mounted || asked != widget.agentId) return true;
     return result.fold(
       (failure) {
         setState(() {
@@ -149,6 +167,7 @@ class _HrAgentRoutePageState extends State<HrAgentRoutePage> {
   /// L'agent créé prend son adresse, à la place de `…/nouveau` — comme celui
   /// dont la fiche repart sous un autre identifiant — sans nouvelle entrée d'historique ni nouvelle page : la fiche reste montée.
   void _adoptAddress(String memberId) {
+    _adoptedId = memberId;
     if (!mounted || GoRouter.maybeOf(context) == null) return;
     final extra = GoRouterState.of(context).extra;
     Router.neglect(

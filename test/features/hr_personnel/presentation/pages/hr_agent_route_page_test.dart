@@ -153,6 +153,22 @@ void main() {
     expect(closed, 1);
   });
 
+  testWidgets('une adresse changée pour un autre agent montre cet agent, '
+      'jamais celui d\'avant', (tester) async {
+    when(() => source.read()).thenAnswer(
+      (_) async => Right(snapshotOf([agentA, agent('b', lastName: 'Bokele')])),
+    );
+    final router = await pump(tester, '/home/$file/a');
+    await settle(tester);
+    expect(agentPage('a'), findsOneWidget);
+
+    router.go('/home/$file/b');
+    await settle(tester);
+
+    expect(agentPage('a'), findsNothing);
+    expect(agentPage('b'), findsOneWidget);
+  });
+
   for (final reduce in [false, true]) {
     testWidgets('la fiche arrive en fondu, sans glisser (réduit : $reduce)', (
       tester,
