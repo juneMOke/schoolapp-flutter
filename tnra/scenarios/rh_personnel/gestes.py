@@ -182,6 +182,15 @@ def retrouve(a, mot):
     a.aller("/home")
     a.voit("Accueil")
     cherche(a, mot)
+    a.voit(re.compile(rf"^{mot}", re.I))
+
+
+def descendus(a, flux):
+    """Ce que le serveur a rendu du flux depuis la dernière connexion, tirage
+    de la connexion compris : ce qui précède est à un autre compte."""
+    vus = a.relais.appels("")
+    debut = max(i for i, v in enumerate(vus) if v[0] == "POST" and v[1].endswith("/auth/login"))
+    return [v for v in vus[debut:] if v[0] == "GET" and v[3] == 200 and re.search(f"/sync/staff-{flux}", v[1])]
 
 
 def arrivee(a, noms, delai=90):

@@ -9,7 +9,7 @@ from datetime import date, timedelta
 from scenarios import scenario
 from scenarios.rh_personnel.gestes import (
     AUJOURDHUI, ENVOI_CONTRAT, ENVOI_CORRECTION, ENVOI_FICHE, ENVOI_PIECE, FICHIER, arrivee, cherche, choisir, compte,
-    contrat, creer, dater, direction, ecole, enregistrer, etape_adresse, etape_identite, etape_poste, fiche, fiche_id,
+    contrat, creer, dater, descendus, direction, ecole, enregistrer, etape_adresse, etape_identite, etape_poste, fiche, fiche_id,
     jeu, joindre, jour, maintenant, modifier, nouvelle, ouvrir, periodes, retrouve, second_poste_contrat, second_poste_fiche)
 
 ENTREE = date(AUJOURDHUI.year if AUJOURDHUI.month >= 9 else AUJOURDHUI.year - 1, 9, 7)
@@ -251,7 +251,7 @@ def ag8(a):
     a.relais.couper()
     creer(a, noms, "810000108", "Administratif", "Censeur", ENTREE, sorte="Permanent", montant="330")
     cherche(a, "Ordre")
-    a.toucher(re.search(r"ORDRE.*", "\n".join(a.textes()))[0])
+    a.toucher(next(t for t in a.textes() if t.startswith("ORDRE") and "ajouté" not in t))
     a.toucher(PIECES)
     joindre(a, chemin, 0)
     debut = len(a.relais.appels("POST .*/sync/staff"))
@@ -439,14 +439,13 @@ def ag13_secretariat(a):
     a.voit("Ce compte ne voit pas la rémunération.")
     a.ne_voit_pas(r"320,00")
     # DR2 : ce que l'appareil n'a jamais demandé ne peut pas être dessus.
-    a.verifie(not [v for v in a.relais.appels("GET .*/sync/staff-contracts") if v[3] == 200], "Des montants sont descendus.")
+    a.verifie(not descendus(a, "contracts"), "Des montants sont descendus.")
 
 
 @scenario("la comptabilité pose le contrat, sans jamais voir une pièce", "rh-droits", "comptabilite", ecrit=True, ordre=51)
 def ag13_comptabilite(a):
     f = fiche(a, "Relais", "Contrat")
     a.verifie(f, "Le secrétariat n'a pas créé l'agent.")
-    pieces = len([v for v in a.relais.appels("GET .*/sync/staff-documents") if v[3] == 200])
     _pret(a)
     cherche(a, "Relais")
     a.ne_voit_pas("Dossiers à compléter")
@@ -456,8 +455,7 @@ def ag13_comptabilite(a):
     enregistrer(a)
     p = a.attendre(lambda: periodes(a, f["id"]), "le contrat en base", 90)
     a.verifie(len(p) == 1 and p[0]["amount_in_cents"] == 26000, f"{p}")
-    a.verifie(len([v for v in a.relais.appels("GET .*/sync/staff-documents") if v[3] == 200]) == pieces,
-              "Des pièces sont descendues.")
+    a.verifie(not descendus(a, "documents"), "Des pièces sont descendues.")
     # U2 : le nombre de dossiers incomplets, lui, se voit au tableau de bord.
     a.aller("/home/rh-personnel-tableau-de-bord")
     a.voit("Dossiers à compléter")
@@ -465,7 +463,6 @@ def ag13_comptabilite(a):
 
 @scenario("le préfet lit les fiches, sans montant, pièce ni modification", "rh-droits", "prefet", ecrit=True, ordre=52)
 def dr1_prefet(a):
-    montants = len([v for v in a.relais.appels("GET .*/sync/staff-(contracts|documents)") if v[3] == 200])
     _pret(a)
     a.aller("/home/rh-personnel-tableau-de-bord")
     a.voit("Dossiers à compléter")
@@ -475,5 +472,4 @@ def dr1_prefet(a):
     a.ne_voit_pas("Modifier le profil")
     a.ne_voit_pas(r"320,00")
     a.voit("Permanent")
-    a.verifie(len([v for v in a.relais.appels("GET .*/sync/staff-(contracts|documents)") if v[3] == 200]) == montants,
-              "Des montants ou des pièces sont descendus.")
+    a.verifie(not descendus(a, "(contracts|documents)"), "Des montants ou des pièces sont descendus.")

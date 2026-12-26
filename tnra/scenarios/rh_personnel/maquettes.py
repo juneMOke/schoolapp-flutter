@@ -37,7 +37,8 @@ def mq1(a):
         enregistrer(a)
     for image in ("01", "02", "03", "04", "05", "06", "07", "08", "09", "10"):
         _prendre(a, f"tdb-{image}", f"tdb/{image}", TABLEAU)
-    a.voit("Encore sur la tablette")
+    # En pastille, la 4e tuile restant l'ancienneté (spec, Q3).
+    a.voit("4 modifications encore sur la tablette")
     a.relais.retablir()
     a.attendre(lambda: fiche_id(a, jeu().fixe("mbala"))["email"] == "mbala@exemple.test", "les envois au retour du réseau", 120)
 
