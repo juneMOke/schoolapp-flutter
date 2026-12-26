@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_segmented.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/buttons/eteelo_export_status_button.dart';
-import 'package:school_app_flutter/core/components/controls/segmented_tab_filter.dart';
 import 'package:school_app_flutter/core/components/controls/status_chips.dart';
 import 'package:school_app_flutter/core/components/motion/dashboard_arrival.dart';
 import 'package:school_app_flutter/core/components/results/results_panel.dart';
@@ -202,21 +202,18 @@ class _ShopJournalTabState extends State<ShopJournalTab> {
             (value: status, label: label, icon: null, alarm: false),
         ],
       ),
-      SegmentedTabFilter<ShopJournalView>(
-        semanticsLabel: l10n.shopJournalViewA11y,
-        wrap: true,
-        selected: filter.view,
-        onSelected: (v) => actions.onFilter(filter.copyWith(view: v)),
-        options: [
-          SegmentedTabOption(
-            value: ShopJournalView.sale,
-            label: l10n.shopJournalBySale,
-          ),
-          SegmentedTabOption(
-            value: ShopJournalView.student,
-            label: l10n.shopJournalByStudent,
-          ),
-        ],
+      Semantics(
+        label: l10n.shopJournalViewA11y,
+        container: true,
+        explicitChildNodes: true,
+        child: ResultsSegmented<ShopJournalView>(
+          value: filter.view,
+          onChanged: (v) => actions.onFilter(filter.copyWith(view: v)),
+          options: [
+            (ShopJournalView.sale, l10n.shopJournalBySale),
+            (ShopJournalView.student, l10n.shopJournalByStudent),
+          ],
+        ),
       ),
     ],
   );

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_button.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/money/money_bag.dart';
@@ -60,6 +62,15 @@ void main() {
       final side = find.byType(PosBottomBar).evaluate().isEmpty;
       expect(side, size.width >= 1280);
       if (!side) {
+        final bar = find.byType(PosBottomBar);
+        final button = find.descendant(
+          of: bar,
+          matching: find.byType(KubaButton),
+        );
+        expect(
+          tester.getRect(button).right,
+          closeTo(tester.getRect(bar).right - AppSpacing.lg, 0.5),
+        );
         await tester.tap(find.text('Voir le panier'));
         await tester.pumpAndSettle();
         expect(find.text('Polo Lacoste'), findsWidgets);

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/article_family.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/article_size.dart';
@@ -154,6 +156,24 @@ void main() {
     await tapText(tester, 'Valider le comptage');
     expect(h.repo.gestures.single.kind, StockGestureKind.opening);
     await tester.pumpAndSettle(const Duration(seconds: 2));
+  });
+
+  testWidgets('la mention sous le prix a toute la case, crayon compris', (
+    tester,
+  ) async {
+    await h.pump(tester);
+    await openTab(tester, 'Grille des prix');
+    final mentions = find.text('selon le niveau');
+    expect(mentions, findsWidgets);
+    for (final element in mentions.evaluate()) {
+      final text = element.renderObject! as RenderBox;
+      expect(
+        text.constraints.maxWidth,
+        greaterThanOrEqualTo(
+          AppDimensions.boutiqueStockGridField - AppSpacing.sm,
+        ),
+      );
+    }
   });
 
   testWidgets('prix : Entrée descend, tout part ensemble', (tester) async {

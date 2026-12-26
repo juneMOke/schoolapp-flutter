@@ -84,27 +84,29 @@ class PriceCellView extends StatelessWidget {
     final cents = PriceGridCubit.priceOf(article, levelId);
     final onEdit = this.onEdit;
     final unique = article.pricingMode == PricingMode.prixUnique;
-    final content = Row(
-      mainAxisAlignment: MainAxisAlignment.end,
+    // Le crayon tient sur la ligne du prix : la mention garde toute la case.
+    final content = Column(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      mainAxisAlignment: MainAxisAlignment.center,
+      mainAxisSize: MainAxisSize.min,
       children: [
-        if (onEdit != null)
-          // Au doigt, pas de survol : le crayon se voit au repos (Q11).
-          AnimatedOpacity(
-            opacity: hovered || !isMousePlatform(context) ? 1 : 0,
-            duration: etDuration(context, AppMotion.micro),
-            child: const Icon(
-              Icons.edit_outlined,
-              size: AppDimensions.finFeesMarkerIcon,
-              color: AppColors.textMutedAa,
-            ),
-          ),
-        const SizedBox(width: AppSpacing.tight),
-        Flexible(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
+        Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+            if (onEdit != null)
+              // Au doigt, pas de survol : le crayon se voit au repos (Q11).
+              AnimatedOpacity(
+                opacity: hovered || !isMousePlatform(context) ? 1 : 0,
+                duration: etDuration(context, AppMotion.micro),
+                child: const Icon(
+                  Icons.edit_outlined,
+                  size: AppDimensions.finFeesMarkerIcon,
+                  color: AppColors.textMutedAa,
+                ),
+              ),
+            const SizedBox(width: AppSpacing.tight),
+            Flexible(
+              child: Text(
                 cents == null
                     ? '—'
                     : BoutiqueMoneyFormat.compact(cents, article.currency),
@@ -114,19 +116,18 @@ class PriceCellView extends StatelessWidget {
                   fontFeatures: const [FontFeature.tabularFigures()],
                 ),
               ),
-              if (cents != null)
-                Text(
-                  unique
-                      ? l10n.boutiqueStockUniquePrice
-                      : l10n.boutiqueStockPerLevel,
-                  style: AppTypography.labelSmall.copyWith(
-                    color: AppColors.textMutedAa,
-                    fontWeight: FontWeight.w400,
-                  ),
-                ),
-            ],
-          ),
+            ),
+          ],
         ),
+        if (cents != null)
+          Text(
+            unique ? l10n.boutiqueStockUniquePrice : l10n.boutiqueStockPerLevel,
+            textAlign: TextAlign.end,
+            style: AppTypography.labelSmall.copyWith(
+              color: AppColors.textMutedAa,
+              fontWeight: FontWeight.w400,
+            ),
+          ),
       ],
     );
     final box = ConstrainedBox(

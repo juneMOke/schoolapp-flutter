@@ -7,6 +7,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/boutique/presentation/pos/bloc/pos_cubit.dart';
 import 'package:school_app_flutter/features/boutique/presentation/pos/helpers/pos_text.dart';
+import 'package:school_app_flutter/features/boutique/presentation/pos/widgets/pos_cart_button.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Sans panier latéral, le total et « Voir le panier » restent en bas.
@@ -39,8 +40,10 @@ class PosBottomBar extends StatelessWidget {
             vertical: AppSpacing.sm,
           ),
           child: Row(
+            // Le bouton reste au bord, quelle que soit sa largeur.
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Expanded(
+              Flexible(
                 child: EtPulse(
                   trigger: arrivals,
                   child: Column(
@@ -69,15 +72,27 @@ class PosBottomBar extends StatelessWidget {
               const SizedBox(width: AppSpacing.md),
               Flexible(
                 flex: 2,
-                child: Align(
-                  widthFactor: 1,
-                  heightFactor: 1,
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: KubaButton(
-                    icon: Icons.shopping_bag_outlined,
-                    label: l10n.boutiquePosSeeCart,
-                    onPressed: onOpen,
-                  ),
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    KubaButton(
+                      icon: Icons.shopping_bag_outlined,
+                      label: l10n.boutiquePosSeeCart,
+                      onPressed: onOpen,
+                    ),
+                    if (cart.articleCount > 0)
+                      PositionedDirectional(
+                        top: -AppSpacing.xs,
+                        end: -AppSpacing.xs,
+                        child: ExcludeSemantics(
+                          child: PosCartBadge(
+                            count: cart.articleCount,
+                            color: AppColors.financeInk,
+                            ringed: true,
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
               ),
             ],

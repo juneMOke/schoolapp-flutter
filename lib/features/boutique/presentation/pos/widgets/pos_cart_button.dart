@@ -123,29 +123,47 @@ class PosCartIcon extends StatelessWidget {
           Positioned(
             top: -AppSpacing.xs,
             right: -AppSpacing.xs,
-            child: EtBump(
-              trigger: count,
-              child: Container(
-                constraints: const BoxConstraints(
-                  minWidth: AppDimensions.boutiquePosCartBadge,
-                  minHeight: AppDimensions.boutiquePosCartBadge,
-                ),
-                alignment: Alignment.center,
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
-                decoration: const BoxDecoration(
-                  color: AppColors.terreCuite,
-                  borderRadius: AppRadius.brPill,
-                ),
-                child: Text(
-                  '$count',
-                  style: AppTextStyles.badge.copyWith(
-                    color: AppColors.textOnDark,
-                  ),
-                ),
-              ),
-            ),
+            child: PosCartBadge(count: count, color: AppColors.terreCuite),
           ),
       ],
+    ),
+  );
+}
+
+/// Le nombre d'articles, sur le sac ou sur « Voir le panier ».
+class PosCartBadge extends StatelessWidget {
+  final int count;
+  final Color color;
+
+  /// Un liseré clair détache la pastille d'un bouton de couleur.
+  final bool ringed;
+
+  const PosCartBadge({
+    super.key,
+    required this.count,
+    required this.color,
+    this.ringed = false,
+  });
+
+  @override
+  Widget build(BuildContext context) => EtBump(
+    trigger: count,
+    child: Container(
+      constraints: const BoxConstraints(
+        minWidth: AppDimensions.boutiquePosCartBadge,
+        minHeight: AppDimensions.boutiquePosCartBadge,
+      ),
+      alignment: Alignment.center,
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: AppRadius.brPill,
+        border: ringed ? Border.all(color: AppColors.surfaceRaised) : null,
+      ),
+      child: Text(
+        '$count',
+        style: AppTextStyles.badge.copyWith(color: AppColors.textOnDark),
+      ),
     ),
   );
 }
