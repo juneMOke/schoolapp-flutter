@@ -257,8 +257,7 @@ def fp3(a):
     a.voit("Aucun agent trouvé")
     a.toucher("Créer cet agent")
     a.voit(re.compile("^Nouvel agent · étape 1 sur 4$", re.I))
-    for mot in ("Ilunga", "Kabongo", "Prosper"):
-        a.verifie(mot in a.textes(), f"« {mot} » manque à la fiche préremplie : {a.textes()}")
+    a.verifie(a.champs()[:3] == ["Ilunga", "Kabongo", "Prosper"], f"Mal prérempli : {a.champs()}")
     a.ordre("pop")
 
 

@@ -124,6 +124,11 @@ class Appli:
     def taper(self, texte, champ=None):
         self.ordre("type", text=texte, **({} if champ is None else {"n": champ}))
 
+    def champs(self):
+        """Le contenu des champs de saisie, au même rang que `taper`. Les textes
+        affichés, eux, comptent aussi les exemples masqués des champs."""
+        return [l[1:] for l in self.ordre("champs").splitlines() if l.startswith("=")]
+
     def lignes(self):
         """Les textes affichés : [(x, y, largeur, hauteur, texte)]."""
         out = []

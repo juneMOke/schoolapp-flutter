@@ -189,6 +189,16 @@ Future<String> _handle(String path, Map<String, String> q) async {
           .where((t) => t.text.trim().isNotEmpty)
           .map((t) => '${_r(t.rect)} | ${t.text.replaceAll('\n', ' ⏎ ')}')
           .join('\n');
+    // Ce que contiennent les champs de saisie, dans l'ordre de `/type`.
+    case '/champs':
+      return [
+        for (final e in _all())
+          if (e is StatefulElement && e.state is EditableTextState)
+            (e.state as EditableTextState).textEditingValue.text.replaceAll(
+              '\n',
+              ' ⏎ ',
+            ),
+      ].map((text) => '=$text').join('\n');
     case '/tap':
       if (q.containsKey('x')) {
         await _tapAt(Offset(d('x'), d('y')));
