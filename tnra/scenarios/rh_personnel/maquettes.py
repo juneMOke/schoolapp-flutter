@@ -2,7 +2,7 @@
 format de son image, une fois Kiala saisi — les 14 agents des maquettes. Sans
 TNRA_MAQUETTES, rien n'est pris, mais chaque vue doit s'ouvrir sans erreur."""
 from scenarios import scenario
-from scenarios.rh_personnel.gestes import FICHIER, jeu
+from scenarios.rh_personnel.gestes import FICHIER, enregistrer, fiche_id, jeu, modifier
 
 TABLEAU = "/home/rh-personnel-tableau-de-bord"
 PARTOUT = [(360, 740), (740, 360), (600, 960), (800, 1280), (960, 600), (1280, 800), (1440, 900), (1920, 1080)]
@@ -29,8 +29,17 @@ def _prendre(a, nom, image, adresse, *gestes):
 
 @scenario("le Tableau de bord contre ses maquettes", "maquette-rh-tableau", "direction", ecrit=True, ordre=10.1)
 def mq1(a):
+    # Les maquettes montrent quatre modifications encore sur la tablette.
+    a.relais.couper()
+    for cle in ("kanku", "mputu", "kasongo", "mbala"):
+        modifier(a, jeu().fixe(cle))
+        a.taper(f"{cle}@exemple.test", champ=4)
+        enregistrer(a)
     for image in ("01", "02", "03", "04", "05", "06", "07", "08", "09", "10"):
         _prendre(a, f"tdb-{image}", f"tdb/{image}", TABLEAU)
+    a.voit("Encore sur la tablette")
+    a.relais.retablir()
+    a.attendre(lambda: fiche_id(a, jeu().fixe("mbala"))["email"] == "mbala@exemple.test", "les envois au retour du réseau", 120)
 
 
 @scenario("les listes du Tableau de bord contre leurs maquettes", "maquette-rh-tableau", "direction", ecrit=True, ordre=10.2)
