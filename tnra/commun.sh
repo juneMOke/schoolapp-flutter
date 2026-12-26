@@ -5,9 +5,6 @@ TNRA_DONNEES=${TNRA_DONNEES:-$HOME/.local/share/eteelo-tnra}
 TNRA_CACHE=${TNRA_CACHE:-$HOME/.cache/eteelo-tnra}
 TNRA_CONFIG=${TNRA_CONFIG:-$HOME/.config/eteelo-tnra/config.env}
 
-BASE_REF=schoolapp_tnra_ref   # la copie de référence, jamais modifiée
-BASE_JEU=schoolapp_tnra       # recréée à chaque passage
-
 dire() { printf '\n\033[1m▸ %s\033[0m\n' "$*"; }
 stop() { printf '\n\033[31m✗ %s\033[0m\n' "$*" >&2; exit 1; }
 
@@ -15,6 +12,15 @@ lire_config() {
   [ -f "$TNRA_CONFIG" ] || stop "Première fois sur ce poste ? Lancer d'abord : ./tnra/preparer.sh"
   # shellcheck disable=SC1090
   set -a; . "$TNRA_CONFIG"; set +a
+  BASE_REF=${TNRA_BASE_REF:-schoolapp_tnra_ref}   # la copie de référence, jamais modifiée
+  BASE_JEU=${TNRA_BASE_JEU:-schoolapp_tnra}       # recréée à chaque passage
+  # Ces deux bases sont effacées puis refaites : jamais une vraie base.
+  local b
+  for b in "$BASE_REF" "$BASE_JEU"; do
+    [[ $b =~ ^[a-z0-9_]*tnra[a-z0-9_]*$ && $b != "${TNRA_BASE_SOURCE:-}" ]] \
+      || stop "Base « $b » refusée : son nom doit contenir « tnra » et différer de la source."
+  done
+  [ "$BASE_REF" != "$BASE_JEU" ] || stop "TNRA_BASE_REF et TNRA_BASE_JEU doivent différer."
 }
 
 sql() { docker exec -i "$TNRA_PG_CONTENEUR" psql -v ON_ERROR_STOP=1 -U "$TNRA_PG_USER" -d "${2:-postgres}" -Atqc "$1"; }

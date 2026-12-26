@@ -21,6 +21,8 @@ TNRA_BASE_SOURCE=
 # L'école en étapes, et l'école qui mélange trimestres et semestres.
 TNRA_ETAPES_EMAIL=
 TNRA_MIXTE_EMAIL=
+# Un autre compte : TNRA_<NOM>_EMAIL, et TNRA_<NOM>_MOT_DE_PASSE si le sien
+# n'est pas le mot de passe commun.
 TNRA_MOT_DE_PASSE=
 C
   )

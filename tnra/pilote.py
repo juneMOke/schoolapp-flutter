@@ -22,6 +22,18 @@ MOUVANT = re.compile(
     r"à jour|il y a|à l.instant|\d{1,2}[:h]\d{2}|\d{1,2}/\d{1,2}/\d{4}"
     r"|\d{1,2}(er)? (janv|févr|mars|avr|mai|juin|juil|août|sept|oct|nov|déc)", re.I)
 
+
+def _sans_coquille(image):
+    """Cache le logo de l'école et le voyant de synchronisation : ils arrivent
+    plus ou moins vite, et ne disent rien de la page."""
+    image = image.copy()
+    if image.width >= 1000:
+        cache = ImageDraw.Draw(image)
+        cache.rectangle((20, 20, 62, 62), fill=(128, 128, 128))
+        cache.rectangle((image.width - 335, 20, image.width - 188, 48), fill=(128, 128, 128))
+    return image
+
+
 # Au-delà de cette part de pixels différents, l'écran a changé.
 TOLERANCE = 0.0005
 
@@ -63,9 +75,10 @@ class Appli:
         return self.ordre("where")
 
     def aller(self, page, **question):
-        """Ouvre une page Résultats : tableau, saisie, classe, palmares…"""
+        """Ouvre une adresse (« /home/boutique-stock »), ou une page Résultats
+        par son nom court : tableau, saisie, classe, palmares…"""
         q = "?" + urllib.parse.urlencode(question) if question else ""
-        self.ordre("go", to=f"/home/resultats-{page}{q}")
+        self.ordre("go", to=(page if page.startswith("/") else f"/home/resultats-{page}") + q)
 
     def format(self, nom, texte=1):
         w, h = FORMATS[nom] if isinstance(nom, str) else nom
@@ -168,7 +181,7 @@ class Appli:
             self.attendre(lambda: self.adresse() == "/login", "la déconnexion")
         self.voit("Se connecter")
         self.taper(os.environ[f"TNRA_{ecole.upper()}_EMAIL"], champ=0)
-        self.taper(os.environ["TNRA_MOT_DE_PASSE"], champ=1)
+        self.taper(os.environ.get(f"TNRA_{ecole.upper()}_MOT_DE_PASSE") or os.environ["TNRA_MOT_DE_PASSE"], champ=1)
         self.toucher("Se connecter")
         self.attendre(lambda: self.adresse() == "/home", "l'accueil après la connexion", 60)
         self.ecole = ecole
@@ -222,7 +235,7 @@ class Appli:
         if avant.size != image.size:
             part = 1.0
         else:
-            delta = ImageChops.difference(avant, image).convert("L").point(lambda v: 255 if v > 24 else 0)
+            delta = ImageChops.difference(_sans_coquille(avant), _sans_coquille(image)).convert("L").point(lambda v: 255 if v > 24 else 0)
             part = delta.histogram()[255] / (image.width * image.height)
             if part > TOLERANCE:
                 montre = Image.blend(image, Image.new("RGB", image.size, "white"), 0.6)

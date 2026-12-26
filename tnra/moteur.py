@@ -18,16 +18,21 @@ GARDES = 10
 
 
 def charger():
-    for f in sorted((Path(__file__).parent / "scenarios").glob("[a-z]*.py")):
-        importlib.import_module(f"scenarios.{f.stem}")
+    # Un dossier par module de l'application.
+    for f in sorted((Path(__file__).parent / "scenarios").glob("[a-z]*/[a-z]*.py")):
+        importlib.import_module(f"scenarios.{f.parent.name}.{f.stem}")
     # Les scénarios qui écrivent passent en dernier : les autres lisent la base
-    # telle qu'elle est livrée. Puis par école, pour se connecter moins souvent.
-    return sorted(SCENARIOS, key=lambda s: (s.ecrit, s.ordre, s.ecole))
+    # telle qu'elle est livrée. Ceux-là se suivent module
+    # par module. Puis par école, pour se connecter moins souvent.
+    return sorted(SCENARIOS, key=lambda s: (s.ecrit, s.module if s.ecrit else "", s.ordre, s.ecole))
 
 
 def choisir(scenarios, args):
     if "--lecture" in args:
         scenarios = [s for s in scenarios if not s.ecrit]
+    modules = [a.removeprefix("--module=") for a in args if a.startswith("--module=")]
+    if modules:
+        scenarios = [s for s in scenarios if s.module in modules]
     mots = [a.lower() for a in args if not a.startswith("--")]
     return [s for s in scenarios if not mots or any(m in f"{s.page} {s.nom}".lower() for m in mots)]
 
@@ -109,7 +114,7 @@ def main(args):
         return accepter([a for a in args if not a.startswith("--")])
     if "--liste" in args:
         for s in scenarios:
-            print(f"  {s.page:<13} {s.ecole:<7} {s.nom}{'  (écrit)' if s.ecrit else ''}")
+            print(f"  {s.module:<10} {s.page:<13} {s.ecole:<7} {s.nom}{'  (écrit)' if s.ecrit else ''}")
         return
     dossier = RAPPORTS / f"{datetime.now():%Y-%m-%d_%Hh%M%S}"
     dossier.mkdir(parents=True)

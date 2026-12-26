@@ -2,6 +2,7 @@
 # Rejoue les parcours réels de l'application (TNRA).
 #   ./tnra/tnra.sh                 tout
 #   ./tnra/tnra.sh saisie          une page (ou un mot du nom d'un scénario)
+#   ./tnra/tnra.sh --module=resultats   un seul module (dossier de scenarios/)
 #   ./tnra/tnra.sh --lecture       sans les scénarios qui écrivent
 #   ./tnra/tnra.sh --liste         la liste des scénarios
 #   ./tnra/tnra.sh --explorer      ouvre la scène et attend (pour écrire un scénario)

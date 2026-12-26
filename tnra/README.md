@@ -7,6 +7,7 @@ compare l'écran, la base et les captures à ce qui est attendu.
 ./tnra/preparer.sh             # une fois : base de référence + serveur
 ./tnra/tnra.sh                 # tout rejouer
 ./tnra/tnra.sh saisie          # une page, ou un mot du nom d'un scénario
+./tnra/tnra.sh --module=resultats   # un seul module
 ./tnra/tnra.sh --lecture       # sans les scénarios qui écrivent
 ./tnra/tnra.sh --explorer      # ouvrir la scène, pour écrire un scénario
 ./tnra/tnra.sh --accepter      # les captures du dernier passage font référence
@@ -21,5 +22,17 @@ compare l'écran, la base et les captures à ce qui est attendu.
 - **Mémoire** : 6 Go libres au moins. Ne pas compiler autre chose à côté.
 - **Après un changement du serveur** : `./tnra/preparer.sh serveur`.
 
-Un scénario est une fonction décorée de `tnra/scenarios/`. Ceux qui écrivent
-portent `ecrit=True` et passent en dernier, dans l'ordre de `ordre`.
+Un scénario est une fonction décorée, dans `tnra/scenarios/<module>/`. Ceux qui
+écrivent portent `ecrit=True` et passent en dernier, module par module, dans
+l'ordre de `ordre`.
+
+## Ajouter un module
+
+1. Créer `tnra/scenarios/<module>/lecture.py` (et `ecriture.py`) ; une page
+   s'ouvre par son adresse : `a.aller("/home/boutique-stock")`.
+2. Un autre compte : `TNRA_<NOM>_EMAIL` dans `config.env`, puis `<nom>` à la
+   place de « etapes » ou « mixte ». Mot de passe commun, sauf
+   `TNRA_<NOM>_MOT_DE_PASSE`.
+3. Deux TNRA en même temps sur un poste : donner au second ses propres
+   `TNRA_BASE_REF`, `TNRA_BASE_JEU`, `TNRA_PORT`, `TNRA_PORT_SERVEUR`,
+   `TNRA_DONNEES`, `TNRA_CACHE` et `TNRA_CONFIG`.

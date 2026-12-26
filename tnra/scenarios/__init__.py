@@ -9,6 +9,7 @@ SCENARIOS = []
 @dataclass
 class Scenario:
     nom: str
+    module: str
     page: str
     ecole: str
     ecrit: bool
@@ -18,10 +19,12 @@ class Scenario:
 
 
 def scenario(nom, page, ecole, ecrit=False, ordre=50):
-    """`ecole` : « etapes » ou « mixte » (voir config.env). `ecrit` : le parcours
+    """`ecole` : le compte, « etapes » ou « mixte » (TNRA_<NOM>_EMAIL dans
+    config.env). Le module est le nom du dossier. `ecrit` : le parcours
     modifie la base ; il passe après tous ceux qui ne font que lire."""
     def deco(f):
-        cle = re.sub(r"\W+", "-", f"{f.__module__.split('.')[-1]}-{f.__name__}-{ecole}")
-        SCENARIOS.append(Scenario(nom, page, ecole, ecrit, ordre, f, cle))
+        module = f.__module__.split(".")[1]
+        cle = re.sub(r"\W+", "-", f"{module}-{f.__name__}-{ecole}")
+        SCENARIOS.append(Scenario(nom, module, page, ecole, ecrit, ordre, f, cle))
         return f
     return deco

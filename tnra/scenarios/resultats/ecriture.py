@@ -1,7 +1,7 @@
-"""Les gestes qui changent la base : noter, clôturer, rouvrir.
+"""Les gestes qui changent la base : noter, clôturer, rouvrir, dispenser.
 
-Ils se suivent, sur l'école en étapes : chacun part de ce que le précédent a
-laissé, et relit la base pour ne pas croire l'écran sur parole."""
+Ils se suivent dans chaque école : chacun part de ce que le précédent a laissé,
+et relit la base pour ne pas croire l'écran sur parole."""
 import re
 
 from scenarios import scenario
@@ -76,3 +76,37 @@ def rouvrir(a):
     a.voit("Clôturer l’Étape 2", 90)
     a.voit("Rouvrir É1")
     a.aucune_erreur()
+
+
+@scenario("un cours déclaré sans examen retrouve son examen", "cloture", "mixte", ecrit=True, ordre=90)
+def remettre_examen(a):
+    def declaration():
+        return a.base("select sans_examen from cours_sans_examen order by created_at desc limit 1")
+
+    a.aller("tableau", vue="cloture")
+    a.voit("Clôture des périodes")
+    a.charge()
+    # L'examen ne se juge qu'une fois les périodes du trimestre closes. Le premier
+    # bouton est celui du bandeau, le deuxième celui du premier cycle.
+    a.toucher("Clôturer P2", n=1)
+    a.toucher("Je clôture quand même")
+    a.toucher("Clôturer P2", n=-1)
+    a.voit("P2 est clôturée", 400)  # 195 s déjà vues, machine chargée
+    a.voit(re.compile(r"pas être clôturées? : examen sans aucune note"))
+
+    a.toucher("Sans examen", n=0)
+    cours = a.voit(re.compile(r" sans examen$")).removesuffix(" sans examen")
+    a.taper("Essai du TNRA", champ=0)
+    a.toucher("Déclarer sans examen", n=-1)
+    a.voit(f"{cours} est déclaré sans examen.")
+    a.voit("Cours déclarés sans examen")
+    a.verifie(declaration() == "t", "La base ne dit pas le cours sans examen.")
+
+    # Le message de réussite recouvre le bas de la page, bouton compris.
+    a.ne_voit_plus("est déclaré sans examen")
+    a.toucher("Remettre l’examen", n=0)
+    a.voit(f"Remettre l’examen de {cours}")
+    a.toucher("Remettre l’examen", n=-1)
+    a.voit(f"L’examen de {cours} compte de nouveau.")
+    a.ne_voit_plus("Cours déclarés sans examen")
+    a.verifie(declaration() == "f", "La base dit encore le cours sans examen.")
