@@ -28,7 +28,13 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final previous = FlutterError.onError;
   FlutterError.onError = (d) {
-    _errors.add('${d.exceptionAsString()} | ${d.context}');
+    // L'élément en cause, que Flutter nomme à la fin de son rapport.
+    final report = d.toString();
+    final cause = report.indexOf('error-causing');
+    _errors.add(
+      '${d.exceptionAsString()} | ${d.context}'
+      '${cause < 0 ? '' : ' | ${report.substring(cause).split('\n').take(3).join(' ')}'}',
+    );
     previous?.call(d);
   };
   await configureDependencies();

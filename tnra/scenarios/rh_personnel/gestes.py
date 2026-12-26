@@ -167,6 +167,9 @@ def creer(a, noms, tel, categorie, fonction, entree, matiere=None, **pose):
 
 def enregistrer(a):
     a.toucher("Enregistrer")
+    # Le message d'un enregistrement précédent peut encore être affiché : c'est
+    # le retour en consultation qui dit que celui-ci est écrit.
+    a.voit("Modifier le profil")
     a.voit("Fiche mise à jour")
 
 
