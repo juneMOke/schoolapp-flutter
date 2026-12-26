@@ -1,3 +1,6 @@
+import 'package:school_app_flutter/features/expense/data/sync/expense_error_codes.dart';
+import 'package:school_app_flutter/features/expense/domain/services/expense_recurrence_series.dart';
+import 'package:school_app_flutter/features/expense/domain/entities/expense_recurrence.dart';
 import 'package:school_app_flutter/core/money/currency_code.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_day.dart';
@@ -24,6 +27,14 @@ class ExpenseFormSeed {
   final String supplier;
   final ExpenseFundingSource fundingSource;
 
+  /// La case « se répète » : offerte, et cochée à l'ouverture.
+  final bool canRecur;
+  final ExpenseRecurrenceFrequency? recurrenceFrequency;
+
+  /// « Préparer la demande » : la série et l'échéance réglées.
+  final String? recurrenceId;
+  final DateTime? recurrenceDueDate;
+
   const ExpenseFormSeed._({
     required this.mode,
     this.id,
@@ -36,6 +47,10 @@ class ExpenseFormSeed {
     required this.expenseDate,
     required this.supplier,
     required this.fundingSource,
+    this.canRecur = true,
+    this.recurrenceFrequency,
+    this.recurrenceId,
+    this.recurrenceDueDate,
   });
 
   /// Création : le premier type offert — l'ordre du référentiel de l'école,
@@ -72,6 +87,14 @@ class ExpenseFormSeed {
     expenseDate: expense.expenseDate,
     supplier: expense.supplier ?? '',
     fundingSource: expense.fundingSource,
+    canRecur:
+        expense.recurrenceId == null &&
+        expense.status != ExpenseStatus.approved &&
+        expense.status != ExpenseStatus.paid,
+    recurrenceFrequency:
+        expense.syncErrorCode == ExpenseErrorCodes.recurrenceNotAllowed
+        ? null
+        : expense.recurrenceWanted,
   );
 
   /// Duplication : le report d'une charge récurrente — id vidé et **date du
@@ -82,6 +105,41 @@ class ExpenseFormSeed {
   factory ExpenseFormSeed.duplicate(
     Expense expense, {
     required DateTime today,
+  }) => ExpenseFormSeed._copy(expense, today: today);
+
+  /// L'échéance d'une série : le contenu de sa dernière dépense en vigueur,
+  /// daté du jour. Tout reste modifiable, et suit le circuit ordinaire.
+  factory ExpenseFormSeed.prepare(
+    ExpenseRecurrenceSeries series, {
+    required DateTime today,
+  }) => ExpenseFormSeed._copy(
+    series.model,
+    today: today,
+    recurrenceId: series.origin.recurrenceId,
+    recurrenceDueDate: series.nextDueDate,
+  );
+
+  /// La déclaration refusée, reprise : elle garde sa case ou son échéance.
+  factory ExpenseFormSeed.redeclare(
+    Expense expense, {
+    required DateTime today,
+  }) => ExpenseFormSeed._copy(
+    expense,
+    today: today,
+    recurrenceFrequency:
+        expense.syncErrorCode == ExpenseErrorCodes.recurrenceNotAllowed
+        ? null
+        : expense.recurrenceWanted,
+    recurrenceId: expense.recurrenceId,
+    recurrenceDueDate: expense.recurrenceDueDate,
+  );
+
+  factory ExpenseFormSeed._copy(
+    Expense expense, {
+    required DateTime today,
+    ExpenseRecurrenceFrequency? recurrenceFrequency,
+    String? recurrenceId,
+    DateTime? recurrenceDueDate,
   }) => ExpenseFormSeed._(
     mode: ExpenseFormMode.duplicate,
     typeId: expense.typeId,
@@ -92,7 +150,13 @@ class ExpenseFormSeed {
     expenseDate: ExpenseDay.of(today),
     supplier: expense.supplier ?? '',
     fundingSource: expense.fundingSource,
+    canRecur: recurrenceId == null,
+    recurrenceFrequency: recurrenceFrequency,
+    recurrenceId: recurrenceId,
+    recurrenceDueDate: recurrenceDueDate,
   );
+
+  bool get isPreparing => recurrenceId != null;
 
   bool get isEdit => mode == ExpenseFormMode.edit;
 

@@ -186,6 +186,8 @@ class AppRoutesNames {
       '/${MenuConstants.communicationMenuId}/${MenuConstants.communicationTemplatesId}';
   static const String expenseQueue =
       '/${MenuConstants.expenseMenuId}/${MenuConstants.expenseQueueId}';
+  static const String expenseSalaries =
+      '/${MenuConstants.expenseMenuId}/${MenuConstants.expenseSalariesId}';
   static const String treasuryDashboard =
       '/${MenuConstants.treasuryMenuId}/${MenuConstants.treasuryDashboardId}';
   static const String treasuryClosing =

@@ -1,5 +1,5 @@
+import 'package:school_app_flutter/features/expense/domain/entities/expense_enums.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
 import 'package:school_app_flutter/core/auth/permission_policy.dart';
@@ -10,7 +10,6 @@ import 'package:school_app_flutter/features/auth/presentation/widgets/permission
 import 'package:school_app_flutter/features/expense/domain/entities/expense.dart';
 import 'package:school_app_flutter/core/capture/captured_document.dart';
 import 'package:school_app_flutter/core/money/exchange_rate.dart';
-import 'package:school_app_flutter/features/expense/domain/entities/expense_declaration_draft.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_type.dart';
 import 'package:school_app_flutter/features/expense/domain/repositories/expense_voucher_repository.dart';
 import 'package:school_app_flutter/features/expense/domain/services/expense_declaration_cancellation.dart';
@@ -18,9 +17,11 @@ import 'package:school_app_flutter/features/expense/presentation/helpers/expense
 import 'package:school_app_flutter/features/expense/presentation/helpers/expense_declaration_support.dart';
 import 'package:school_app_flutter/features/expense/presentation/helpers/expense_form_outcome.dart';
 import 'package:school_app_flutter/features/expense/presentation/helpers/expense_form_seed.dart';
-import 'package:school_app_flutter/features/expense/presentation/bloc/expense_register_cubit.dart';
+import 'package:school_app_flutter/features/expense/presentation/bloc/expense_register_host.dart';
 import 'package:school_app_flutter/features/expense/presentation/helpers/expense_money_text.dart';
-import 'package:school_app_flutter/features/expense/presentation/widgets/form/expense_form_dialog.dart';
+import 'package:school_app_flutter/features/expense/presentation/widgets/form/expense_voucher_capture.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/helpers/expense_pay_flow.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/form/expense_form_v2_dialog.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Ce que le registre fait **en plus** pour déclarer (v3) : savoir si la
@@ -29,7 +30,10 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 class ExpenseDeclarationActions {
   final BuildContext context;
 
-  const ExpenseDeclarationActions(this.context);
+  /// L'écran qui déclare.
+  final ExpenseRegisterHost host;
+
+  const ExpenseDeclarationActions(this.context, {required this.host});
 
   List<String>? get _permissions =>
       PermissionGate.maybeBlocOf(context)?.state.permissions;
@@ -59,23 +63,15 @@ class ExpenseDeclarationActions {
     permissions: _permissions,
   );
 
-  /// Écrit la déclaration et l'annonce ; rend la dépense écrite, ou `null`.
-  Future<Expense?> declare(ExpenseDeclarationDraft draft) async {
+  /// La déclaration est écrite : on dit ce qui l'attend.
+  void announce(Expense declared) {
     final l10n = AppLocalizations.of(context)!;
-    final result = await context.read<ExpenseRegisterCubit>().declare(draft);
-    if (!context.mounted) return null;
-    return result.fold(
-      (_) {
-        AppSnackBar.showError(context, l10n.expenseDeclareFailed);
-        return null;
-      },
-      (declared) {
-        AppSnackBar.showSuccess(
-          context,
-          l10n.expenseToastDeclared(ExpenseMoneyText.of(declared)),
-        );
-        return declared;
-      },
+    final amount = ExpenseMoneyText.of(declared);
+    AppSnackBar.showSuccess(
+      context,
+      declared.visaStatus == ExpenseVisaStatus.pending
+          ? l10n.depToastDeclaredToVisa(amount)
+          : l10n.expenseToastDeclared(amount),
     );
   }
 
@@ -116,31 +112,43 @@ class ExpenseDeclarationActions {
     final mime = DocumentMimeType.values
         .where((m) => m.value == image?.contentType)
         .firstOrNull;
-    final outcome = await showExpenseFormDialog(
+    final redeclaration = ExpenseRedeclaration(
+      expenseId: expense.id,
+      disbursedAt: disbursedAt,
+      voucher: image == null || mime == null
+          ? null
+          : CapturedDocument(
+              bytes: image.bytes,
+              mimeType: mime,
+              source: DocumentCaptureSource.import,
+              sha256Hex: '',
+              capturedAt: DateTime.now(),
+            ),
+    );
+    Expense? declared;
+    final form = ExpenseFormV2Dialog.show(
       context,
-      seed: ExpenseFormSeed.duplicate(expense, today: DateTime.now()),
-      types: types,
-      rate: rate,
-      today: DateTime.now(),
-      recordedByName: recordedByName,
-      captureVoucher: voucherCapture,
-      visaOnDeclare: visaOnDeclare,
-      redeclaration: ExpenseRedeclaration(
-        expenseId: expense.id,
-        disbursedAt: disbursedAt,
-        voucher: image == null || mime == null
-            ? null
-            : CapturedDocument(
-                bytes: image.bytes,
-                mimeType: mime,
-                source: DocumentCaptureSource.import,
-                sha256Hex: '',
-                capturedAt: DateTime.now(),
-              ),
+      ExpenseFormV2Dialog(
+        seed: ExpenseFormSeed.redeclare(expense, today: DateTime.now()),
+        types: types,
+        rate: rate,
+        today: DateTime.now(),
+        recordedByName: recordedByName,
+        captureVoucher: voucherCapture,
+        visaOnDeclare: visaOnDeclare,
+        redeclaration: redeclaration,
+        cashBalance: (currency) => ExpensePayFlow.balanceOf(context, currency),
+        onConfirm: (outcome) async {
+          if (outcome is! ExpenseFormDeclaration) return false;
+          final result = await host.declare(outcome.draft);
+          declared = result.fold((_) => null, (written) => written);
+          return declared != null;
+        },
       ),
     );
+    await form;
     if (!context.mounted) return;
-    if (outcome is ExpenseFormDeclaration) await declare(outcome.draft);
+    if (declared case final written?) announce(written);
   }
 
   /// Rejuge l'annulation **au moment du geste** (F44) : une clôture a pu

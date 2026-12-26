@@ -262,6 +262,13 @@ const ModuleAccess kExpenseWithdrawAccess = ModuleAccess([Perm.expenseDelete]);
 /// `SELF_APPROVAL_FORBIDDEN`, le code n'est plus reconnu qu'en lecture).
 const ModuleAccess kExpenseDecideAccess = ModuleAccess([Perm.expenseDecide]);
 
+/// Arrêter une dépense récurrente : son demandeur, ou la direction. La
+/// propriété se juge à l'écran, puis au serveur.
+const ModuleAccess kExpenseStopRecurrenceAccess = ModuleAccess([
+  Perm.expenseWrite,
+  Perm.expenseDecide,
+]);
+
 /// Constater le décaissement d'une demande accordée
 /// (`POST /sync/expenses/{id}/payment`).
 ///
@@ -270,6 +277,13 @@ const ModuleAccess kExpenseDecideAccess = ModuleAccess([Perm.expenseDecide]);
 /// même compte le fera en lui donnant les deux droits — c'est son choix, et il
 /// reste lisible.
 const ModuleAccess kExpensePayAccess = ModuleAccess([Perm.expensePay]);
+
+/// Joindre une pièce facultative à une dépense (v2 §2.4) : celui qui dépose
+/// la demande, ou celui qui la paie.
+const ModuleAccess kExpenseAttachAccess = ModuleAccess([
+  Perm.expenseWrite,
+  Perm.expensePay,
+]);
 
 /// Annuler une décision déjà rendue et ramener la demande en attente
 /// (`POST /sync/expenses/{id}/reopen`).
@@ -474,6 +488,9 @@ const Map<String, Map<String, ModuleAccess>> kModuleAccessRegistry = {
     // `expense.decide` la fermerait à celui qui dépose — or il doit y voir sa
     // demande attendre, et pouvoir la relancer ou la retirer.
     MenuConstants.expenseQueueId: ModuleAccess([Perm.expenseRead]),
+    // La Paie vue de la caisse : le droit de la Paie, pas celui des dépenses.
+    // Verser est gardé geste par geste ([kPayrollWriteAccess]).
+    MenuConstants.expenseSalariesId: ModuleAccess([Perm.hrPayRead]),
   },
   // Les trois écrans de la trésorerie se LISENT sous `treasury.read` ; créer,
   // ajuster et clôturer sont gardés geste par geste.

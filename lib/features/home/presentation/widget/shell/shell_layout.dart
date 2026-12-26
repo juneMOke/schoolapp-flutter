@@ -28,7 +28,11 @@ class ShellLayout extends StatefulWidget {
   /// latéral des pages hors accueil.
   static final drawerScrim = AppColors.bleuProfond.withValues(alpha: 0.4);
 
-  const ShellLayout({super.key});
+  /// L'écran d'un test, à la place de celui que choisit le menu.
+  @visibleForTesting
+  final Widget? screen;
+
+  const ShellLayout({super.key, this.screen});
 
   @override
   State<ShellLayout> createState() => _ShellLayoutState();
@@ -40,9 +44,8 @@ class _ShellLayoutState extends State<ShellLayout> {
 
   @override
   Widget build(BuildContext context) {
-    // La largeur de la fenêtre, et non un `LayoutBuilder` : changer de forme
-    // pendant la mise en page retirait une info-bulle ouverte à un moment où
-    // Flutter l'interdit, et l'application restait sur un écran d'erreur.
+    // Lue et non mesurée (`LayoutBuilder`) : déplacer l'écran pendant la mise
+    // en page fait planter toute bulle ou tout menu qu'il tient ouvert.
     final mode = ShellNavigationMode.forWidth(MediaQuery.sizeOf(context).width);
     return ShellBackHandler(
       scaffoldKey: _scaffoldKey,
@@ -59,10 +62,12 @@ class _ShellLayoutState extends State<ShellLayout> {
               child: KeyedSubtree(
                 key: _screenKey,
                 child: ShellChrome(
-                  child: ShellScreen(
-                    subMenuId: state.selectedSubMenuId,
-                    title: state.currentTitle,
-                  ),
+                  child:
+                      widget.screen ??
+                      ShellScreen(
+                        subMenuId: state.selectedSubMenuId,
+                        title: state.currentTitle,
+                      ),
                 ),
               ),
             ),

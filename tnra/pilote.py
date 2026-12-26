@@ -102,6 +102,17 @@ class Appli:
         q = "?" + urllib.parse.urlencode(question) if question else ""
         self.ordre("go", to=(page if page.startswith("/") else f"/home/resultats-{page}") + q)
 
+    def fermer(self):
+        """Referme toute fenêtre restée ouverte par-dessus la page."""
+        self.ordre("fermer")
+
+    def menu(self, deplie):
+        """Déplie ou réduit le menu latéral (à partir de 1100 px de large)."""
+        if ("Tableau de bord scolaire" in self.textes()) != deplie:
+            self.toucher_point(*((41, 41) if deplie else (232, 41)))
+            self.attendre(lambda: ("Tableau de bord scolaire" in self.textes()) == deplie,
+                          "le menu " + ("déplié" if deplie else "réduit"), 10)
+
     def format(self, nom, texte=1):
         w, h = FORMATS[nom] if isinstance(nom, str) else nom
         self.ordre("size", w=w, h=h, ts=texte)
@@ -123,13 +134,6 @@ class Appli:
 
     def taper(self, texte, champ=None):
         self.ordre("type", text=texte, **({} if champ is None else {"n": champ}))
-
-    def menu(self, deplie):
-        """Déplie ou réduit le menu latéral (à partir de 1100 px de large)."""
-        if ("Tableau de bord scolaire" in self.textes()) != deplie:
-            self.toucher_point(*((41, 41) if deplie else (232, 41)))
-            self.attendre(lambda: ("Tableau de bord scolaire" in self.textes()) == deplie,
-                          "le menu " + ("déplié" if deplie else "réduit"), 10)
 
     def champs(self):
         """Le contenu des champs de saisie, au même rang que `taper`. Les textes

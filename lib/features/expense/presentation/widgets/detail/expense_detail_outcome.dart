@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/expense/domain/services/expense_recurrence_series.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_gesture.dart';
 
 /// Ce que la fiche demande à l'écran de faire **après** sa fermeture.
@@ -30,4 +31,11 @@ final class ExpenseDetailGesture extends ExpenseDetailOutcome {
   final String note;
 
   const ExpenseDetailGesture(this.gesture, {this.note = ''});
+}
+
+/// Arrêter la série de cette dépense : la fiche se ferme, l'écran confirme.
+final class ExpenseDetailStopSeries extends ExpenseDetailOutcome {
+  final ExpenseRecurrenceSeries series;
+
+  const ExpenseDetailStopSeries(this.series);
 }

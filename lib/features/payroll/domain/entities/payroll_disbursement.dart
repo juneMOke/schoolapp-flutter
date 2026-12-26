@@ -24,6 +24,9 @@ class PayrollDisbursement extends Equatable {
   final String? bankAccount;
   final bool signedRegister;
 
+  /// Le lot dont ce versement fait partie ; `null` : versé seul.
+  final String? batchId;
+
   /// Instant UTC ISO-8601.
   final String paidAt;
   final String? authorName;
@@ -46,6 +49,7 @@ class PayrollDisbursement extends Equatable {
     this.bankName,
     this.bankAccount,
     this.signedRegister = false,
+    this.batchId,
     this.authorName,
     this.cancellation,
     this.syncState = RecordSyncState.synced,
@@ -79,6 +83,7 @@ class PayrollDisbursement extends Equatable {
     bankName,
     bankAccount,
     signedRegister,
+    batchId,
     paidAt,
     authorName,
     cancellation,

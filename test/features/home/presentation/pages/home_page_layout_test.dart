@@ -59,8 +59,8 @@ void main() {
   });
 
   testWidgets('HomePage renders mobile scaffold with drawer', (tester) async {
-    tester.view.physicalSize = const Size(360, 740);
     tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(360, 740);
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(buildShellHarness());
@@ -83,8 +83,8 @@ void main() {
   testWidgets('HomePage compact : le hamburger ouvre le tiroir', (
     tester,
   ) async {
-    tester.view.physicalSize = const Size(700, 740);
     tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(700, 740);
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(buildShellHarness());
@@ -110,8 +110,8 @@ void main() {
   testWidgets('HomePage keeps compact drawer below 760 breakpoint', (
     tester,
   ) async {
-    tester.view.physicalSize = const Size(700, 740);
     tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(700, 740);
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(buildShellHarness());
@@ -129,8 +129,8 @@ void main() {
   testWidgets(
     'HomePage compact : taper l\'entrée « Accueil » ferme le tiroir',
     (tester) async {
-      tester.view.physicalSize = const Size(700, 740);
       tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(700, 740);
       addTearDown(tester.view.reset);
 
       await tester.pumpWidget(buildShellHarness());

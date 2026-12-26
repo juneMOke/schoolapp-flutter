@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:dartz/dartz.dart';
+import 'package:school_app_flutter/features/expense/data/local/expense_recurrence_row.dart';
 import 'package:school_app_flutter/core/capture/document_capture_policy.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/helpers/school_time.dart';
@@ -154,6 +155,11 @@ class ExpenseDeclarationRepositoryImpl implements ExpenseDeclarationRepository {
       clientUpdatedAt: nowIso,
       syncStatus: ExpenseSyncState.pending.dbValue,
       updatedAt: nowMs,
+      recurrence: ExpenseRecurrenceRow.forCreation(
+        frequency: draft.recurrenceFrequency,
+        id: draft.recurrenceId,
+        dueDate: draft.recurrenceDueDate,
+      ),
       declaration: ExpenseDeclarationRow(
         mode: ExpenseMode.declaration.wireValue,
         visaStatus:

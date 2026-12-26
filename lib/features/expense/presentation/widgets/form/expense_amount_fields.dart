@@ -26,6 +26,9 @@ class ExpenseAmountFields extends StatelessWidget {
 
   /// La soumission a été tentée : l'erreur du montant peut s'afficher.
   final bool touched;
+
+  /// Le message d'un montant absent ; `null` : celui de la v1.
+  final String? requiredMessage;
   final ValueChanged<String> onCurrencyChanged;
   final VoidCallback onAmountChanged;
 
@@ -38,6 +41,7 @@ class ExpenseAmountFields extends StatelessWidget {
     required this.touched,
     required this.onCurrencyChanged,
     required this.onAmountChanged,
+    this.requiredMessage,
   });
 
   @override
@@ -70,7 +74,7 @@ class ExpenseAmountFields extends StatelessWidget {
                 keyboardType: EteeloTextInputType.number,
                 capitalization: EteeloTextCapitalization.none,
                 errorText: touched && cents == null
-                    ? l10n.expenseFormAmountRequired
+                    ? requiredMessage ?? l10n.expenseFormAmountRequired
                     : null,
                 onChanged: (_) => onAmountChanged(),
               ),

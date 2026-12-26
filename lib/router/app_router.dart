@@ -43,10 +43,11 @@ import 'package:school_app_flutter/features/enrollment/presentation/pages/enroll
 import 'package:school_app_flutter/features/enrollment/presentation/pages/pre_registrations_page.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_launch.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/pages/assistant_page.dart';
-import 'package:school_app_flutter/features/expense/presentation/pages/expense_dashboard_page.dart';
+import 'package:school_app_flutter/features/expense/dashboard_v2/presentation/pages/expense_overview_page.dart';
 import 'package:school_app_flutter/features/expense/presentation/pages/expense_feature_scope.dart';
-import 'package:school_app_flutter/features/expense/presentation/pages/expense_queue_page.dart';
-import 'package:school_app_flutter/features/expense/presentation/pages/expense_register_page.dart';
+import 'package:school_app_flutter/features/expense/queue_v2/presentation/pages/expense_queue_v2_page.dart';
+import 'package:school_app_flutter/features/expense/salaries_v2/presentation/pages/salaries_page.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/pages/expense_register_v2_page.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/navigation/cashier_account_transition.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/pages/cashier_account_page.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/pages/cashier_collect_page.dart';
@@ -620,15 +621,19 @@ class AppRouter {
       routes: [
         GoRoute(
           path: AppRoutesNames.expenseDashboard,
-          builder: (context, state) => const ExpenseDashboardPage(),
+          builder: (context, state) => const ExpenseOverviewPage(),
         ),
         GoRoute(
           path: AppRoutesNames.expenseRegister,
-          builder: (context, state) => const ExpenseRegisterPage(),
+          builder: (context, state) => const ExpenseRegisterV2Page(),
         ),
         GoRoute(
           path: AppRoutesNames.expenseQueue,
-          builder: (context, state) => const ExpenseQueuePage(),
+          builder: (context, state) => const ExpenseQueueV2Page(),
+        ),
+        GoRoute(
+          path: AppRoutesNames.expenseSalaries,
+          builder: (context, state) => const SalariesPage(),
         ),
       ],
     ),

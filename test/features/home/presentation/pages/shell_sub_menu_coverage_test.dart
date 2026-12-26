@@ -96,6 +96,7 @@ const Map<String, String> _constants = {
   'expenseDashboardId': 'depenses-tableau-de-bord',
   'expenseRegisterId': 'depenses-frais-fonctionnement',
   'expenseQueueId': 'depenses-validations',
+  'expenseSalariesId': 'depenses-salaires',
   'treasuryDashboardId': 'tr-dash',
   'treasuryConfigId': 'tr-config',
   'schoolCalendarId': 'agenda-calendrier',

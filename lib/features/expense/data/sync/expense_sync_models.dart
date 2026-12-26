@@ -35,6 +35,13 @@ class ExpenseInputDto {
   /// compare à la ligne locale pour savoir si une saisie plus récente attend.
   final String clientUpdatedAt;
 
+  /// Ouvre une série (`MONTHLY`, `QUARTERLY`) ; absent ailleurs.
+  final String? recurrenceFrequency;
+
+  /// « Préparer la demande » : la série et son échéance, à la création.
+  final String? recurrenceId;
+  final String? recurrenceDueDate;
+
   const ExpenseInputDto({
     required this.id,
     required this.typeId,
@@ -49,6 +56,9 @@ class ExpenseInputDto {
     required this.fundingSource,
     required this.clientUpdatedAt,
     this.staffAdvance,
+    this.recurrenceFrequency,
+    this.recurrenceId,
+    this.recurrenceDueDate,
   });
 
   Map<String, dynamic> toJson() => {
@@ -64,6 +74,9 @@ class ExpenseInputDto {
     'supplier': supplier,
     'fundingSource': fundingSource,
     'clientUpdatedAt': clientUpdatedAt,
+    'recurrenceFrequency': ?recurrenceFrequency,
+    'recurrenceId': ?recurrenceId,
+    'recurrenceDueDate': ?recurrenceDueDate,
     'staffAdvance': ?staffAdvance,
   };
 
@@ -85,6 +98,9 @@ class ExpenseInputDto {
     staffAdvance: j['staffAdvance'] is Map
         ? Map<String, dynamic>.from(j['staffAdvance'] as Map)
         : null,
+    recurrenceFrequency: j['recurrenceFrequency'] as String?,
+    recurrenceId: j['recurrenceId'] as String?,
+    recurrenceDueDate: j['recurrenceDueDate'] as String?,
   );
 }
 

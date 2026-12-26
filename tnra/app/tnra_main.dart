@@ -63,7 +63,7 @@ void main() async {
 }
 
 /// Le fichier que le scénario a posé (`/fichier?path=…`), à la place de la
-/// photo ou du choix ; sans fichier, l'utilisateur a renoncé.
+/// photo ou du choix ; sans fichier, un faux bon de caisse.
 class _GivenFile implements DocumentCaptureGateway {
   static String? path;
 
@@ -73,11 +73,24 @@ class _GivenFile implements DocumentCaptureGateway {
     DocumentCapturePolicy policy = DocumentCapturePolicy.staffDocument,
   }) async {
     final given = path;
-    if (given == null) return null;
-    return RawCapture(
-      bytes: await File(given).readAsBytes(),
-      fileName: given.split('/').last,
-    );
+    if (given != null) {
+      return RawCapture(
+        bytes: await File(given).readAsBytes(),
+        fileName: given.split('/').last,
+      );
+    }
+    final recorder = ui.PictureRecorder();
+    final canvas = Canvas(recorder)
+      ..drawColor(const Color(0xFFFDFBF5), BlendMode.src);
+    for (var y = 60.0; y < 330; y += 40) {
+      canvas.drawRect(
+        Rect.fromLTWH(50, y, 200 - y % 60, 8),
+        Paint()..color = const Color(0xFF6B7B8A),
+      );
+    }
+    final image = await recorder.endRecording().toImage(300, 400);
+    final data = await image.toByteData(format: ui.ImageByteFormat.png);
+    return RawCapture(bytes: data!.buffer.asUint8List(), fileName: 'bon.png');
   }
 }
 
@@ -189,6 +202,14 @@ Future<String> _handle(String path, Map<String, String> q) async {
       return '${router.routerDelegate.currentConfiguration.uri}';
     case '/fichier':
       _GivenFile.path = q['path'];
+      return 'ok';
+    // Referme fenêtres et menus sans leur demander : un scénario repart net.
+    case '/fermer':
+      final nav = _all().whereType<StatefulElement>().firstWhere(
+        (e) => e.state is NavigatorState,
+      );
+      (nav.state as NavigatorState).popUntil((r) => r is! PopupRoute);
+      await Future<void>.delayed(const Duration(milliseconds: 300));
       return 'ok';
     case '/texts':
       return _texts()

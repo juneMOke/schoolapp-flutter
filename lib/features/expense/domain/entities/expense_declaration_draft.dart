@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:equatable/equatable.dart';
+import 'package:school_app_flutter/features/expense/domain/entities/expense_recurrence.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_enums.dart';
 
 /// Ce que l'agent saisit pour **déclarer** une dépense déjà payée (v3).
@@ -38,6 +39,13 @@ class ExpenseDeclarationDraft extends Equatable {
   /// sien.
   final String? recordedByName;
 
+  /// La case « se répète ».
+  final ExpenseRecurrenceFrequency? recurrenceFrequency;
+
+  /// L'échéance que cette dépense prépare, et sa série.
+  final String? recurrenceId;
+  final DateTime? recurrenceDueDate;
+
   /// La déclaration refusée que celle-ci régularise (F45), ou `null`.
   final String? replacing;
 
@@ -55,6 +63,9 @@ class ExpenseDeclarationDraft extends Equatable {
     required this.voucherContentType,
     this.visaOnDeclare = false,
     this.recordedByName,
+    this.recurrenceFrequency,
+    this.recurrenceId,
+    this.recurrenceDueDate,
     this.replacing,
   });
 
@@ -73,6 +84,9 @@ class ExpenseDeclarationDraft extends Equatable {
     voucherContentType,
     visaOnDeclare,
     recordedByName,
+    recurrenceFrequency,
+    recurrenceId,
+    recurrenceDueDate,
     replacing,
   ];
 }

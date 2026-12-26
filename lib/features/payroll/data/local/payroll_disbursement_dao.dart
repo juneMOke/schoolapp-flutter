@@ -246,6 +246,7 @@ class PayrollDisbursementDao {
         bankName: disbursement.bankName,
         bankAccount: disbursement.bankAccount,
         signedRegister: disbursement.signedRegister,
+        batchId: disbursement.batchId,
       );
 
   static PayrollDisbursement _toEntity(Map<String, Object?> row) =>
@@ -265,6 +266,7 @@ class PayrollDisbursementDao {
         bankName: row['bank_name'] as String?,
         bankAccount: row['bank_account'] as String?,
         signedRegister: (row['signed_register'] as int? ?? 0) == 1,
+        batchId: row['batch_id'] as String?,
         paidAt: row['paid_at']! as String,
         authorName: row['author_name'] as String?,
         cancellation: PayrollCancellationStore.fromRow(row),
@@ -286,6 +288,7 @@ class PayrollDisbursementDao {
     'bank_name': item.bankName,
     'bank_account': item.bankAccount,
     'signed_register': item.signedRegister ? 1 : 0,
+    'batch_id': item.batchId,
     'paid_at': item.paidAt,
   };
 }

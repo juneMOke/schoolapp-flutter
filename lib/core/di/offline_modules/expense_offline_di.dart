@@ -1,5 +1,23 @@
+import 'package:school_app_flutter/features/expense/data/repositories/expense_recurrence_repository_impl.dart';
+import 'package:school_app_flutter/features/expense/domain/repositories/expense_recurrence_repository.dart';
+import 'package:school_app_flutter/features/expense/dashboard_v2/data/expense_overview_cache_dao.dart';
+import 'package:school_app_flutter/features/expense/dashboard_v2/data/expense_overview_repository_impl.dart';
+import 'package:school_app_flutter/features/expense/dashboard_v2/domain/expense_overview_repository.dart';
+import 'package:school_app_flutter/features/expense/dashboard_v2/presentation/bloc/expense_overview_cubit.dart';
+import 'package:school_app_flutter/core/offline/connectivity_service.dart';
+import 'package:school_app_flutter/features/payroll/domain/repositories/payroll_pull_repository.dart';
+import 'package:school_app_flutter/features/staff/presentation/bloc/staff_sync_signals.dart';
+import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_read_use_cases.dart';
+import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_money_use_cases.dart';
+import 'package:school_app_flutter/features/expense/salaries_v2/presentation/bloc/salaries_cubit.dart';
+import 'package:school_app_flutter/features/staff/domain/usecases/sync_staff_pulls_use_case.dart';
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
+import 'package:school_app_flutter/core/helpers/school_time.dart';
+import 'package:school_app_flutter/features/expense/presentation/bloc/expense_writes.dart';
+import 'package:school_app_flutter/features/expense/register_v2/domain/expense_register_handoff.dart';
+import 'package:school_app_flutter/features/expense/queue_v2/presentation/bloc/expense_queue_v2_cubit.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/bloc/expense_register_v2_cubit.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/core/money/exchange_rate_reader.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
@@ -19,8 +37,6 @@ import 'package:school_app_flutter/features/expense/data/local/expense_type_dao.
 import 'package:school_app_flutter/features/expense/data/local/expense_write_dao.dart';
 import 'package:school_app_flutter/features/expense/data/repositories/expense_pull_repository_impl.dart';
 import 'package:school_app_flutter/features/expense/data/repositories/expense_repository_impl.dart';
-import 'package:school_app_flutter/features/expense/data/stats/expense_stats_api.dart';
-import 'package:school_app_flutter/features/expense/data/stats/expense_stats_repository_impl.dart';
 import 'package:school_app_flutter/features/expense/data/sync/expense_gesture_outbox_handler.dart';
 import 'package:school_app_flutter/features/expense/data/sync/expense_outbox_handler.dart';
 import 'package:school_app_flutter/features/expense/data/sync/expense_pull_handler.dart';
@@ -29,17 +45,12 @@ import 'package:school_app_flutter/features/expense/data/sync/expense_withdrawal
 import 'package:school_app_flutter/features/expense/domain/repositories/expense_pull_repository.dart';
 import 'package:school_app_flutter/features/expense/domain/repositories/expense_advance_guard.dart';
 import 'package:school_app_flutter/features/expense/domain/repositories/expense_repository.dart';
-import 'package:school_app_flutter/features/expense/domain/repositories/expense_stats_repository.dart';
 import 'package:school_app_flutter/features/expense/domain/usecases/declare_expense_use_case.dart';
 import 'package:school_app_flutter/features/expense/domain/usecases/expense_write_use_cases.dart';
 import 'package:school_app_flutter/features/expense/domain/usecases/find_expense_use_case.dart';
 import 'package:school_app_flutter/features/expense/domain/usecases/load_expense_register_use_case.dart';
 import 'package:school_app_flutter/features/expense/domain/usecases/load_expense_thread_use_case.dart';
 import 'package:school_app_flutter/features/expense/domain/usecases/sync_expense_pulls_use_case.dart';
-import 'package:school_app_flutter/features/expense/presentation/bloc/expense_dashboard_cubit.dart';
-import 'package:school_app_flutter/features/expense/presentation/bloc/expense_period_memory.dart';
-import 'package:school_app_flutter/features/expense/presentation/bloc/expense_queue_cubit.dart';
-import 'package:school_app_flutter/features/expense/presentation/bloc/expense_register_cubit.dart';
 import 'package:school_app_flutter/features/expense/presentation/bloc/expense_snapshot_source.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 
@@ -93,6 +104,15 @@ void registerExpenseOffline(GetIt getIt) {
           : null,
     ),
   );
+  getIt.registerLazySingleton<ExpenseRecurrenceRepository>(
+    () => ExpenseRecurrenceRepositoryImpl(
+      reader: getIt<ExpenseReadDao>(),
+      messages: getIt<ExpenseMessageDao>(),
+      currentUser: getIt<CurrentUserContext>(),
+      ids: getIt<IdGenerator>(),
+      syncEngine: getIt<SyncEngine>(),
+    ),
+  );
   getIt.registerFactory<LoadExpenseRegisterUseCase>(
     () => LoadExpenseRegisterUseCase(getIt<ExpenseRepository>()),
   );
@@ -122,10 +142,6 @@ void registerExpenseOffline(GetIt getIt) {
   // La période se partage entre les deux écrans : un porteur mémoire, pas un
   // BLoC — les cubits restent des factories (règle n°2). Scopé au compte et à
   // l'école : la période d'une autre session n'a rien à faire ici.
-  getIt.registerLazySingleton<ExpensePeriodMemory>(
-    () =>
-        ExpensePeriodMemory(owner: () => getIt<CurrentUserContext>().ownerKey),
-  );
   getIt.registerFactory<ExpenseSnapshotSource>(
     () => ExpenseSnapshotSource(
       load: getIt<LoadExpenseRegisterUseCase>(),
@@ -133,41 +149,78 @@ void registerExpenseOffline(GetIt getIt) {
       engine: getIt<SyncEngine>(),
     ),
   );
-  getIt.registerFactory<ExpenseRegisterCubit>(
-    () => ExpenseRegisterCubit(
+  getIt.registerLazySingleton<ExpenseRegisterMemory>(
+    () => ExpenseRegisterMemory(
+      owner: () => getIt<CurrentUserContext>().ownerKey,
+    ),
+  );
+  getIt.registerFactory<ExpenseRegisterV2Cubit>(
+    () => ExpenseRegisterV2Cubit(
       source: getIt<ExpenseSnapshotSource>(),
-      memory: getIt<ExpensePeriodMemory>(),
-      save: getIt<SaveExpenseUseCase>(),
-      withdraw: getIt<WithdrawExpenseUseCase>(),
-      restore: getIt<RestoreExpenseUseCase>(),
-      gesture: getIt<ApplyExpenseGestureUseCase>(),
-      thread: getIt<LoadExpenseThreadUseCase>(),
-      declare: getIt<DeclareExpenseUseCase>(),
+      memory: getIt<ExpenseRegisterMemory>(),
+      writes: ExpenseWrites(
+        save: getIt<SaveExpenseUseCase>(),
+        declare: getIt<DeclareExpenseUseCase>(),
+        gesture: getIt<ApplyExpenseGestureUseCase>(),
+        withdraw: getIt<WithdrawExpenseUseCase>(),
+        restore: getIt<RestoreExpenseUseCase>(),
+        thread: getIt<LoadExpenseThreadUseCase>(),
+      ),
+      today: () => SchoolTime.today(DateTime.now()),
     ),
   );
-  getIt.registerFactory<ExpenseQueueCubit>(
-    () => ExpenseQueueCubit(
+  getIt.registerFactory<ExpenseQueueV2Cubit>(
+    () => ExpenseQueueV2Cubit(
       source: getIt<ExpenseSnapshotSource>(),
-      gesture: getIt<ApplyExpenseGestureUseCase>(),
-      thread: getIt<LoadExpenseThreadUseCase>(),
+      memory: getIt<ExpenseRegisterMemory>(),
+      writes: ExpenseWrites(
+        save: getIt<SaveExpenseUseCase>(),
+        declare: getIt<DeclareExpenseUseCase>(),
+        gesture: getIt<ApplyExpenseGestureUseCase>(),
+        withdraw: getIt<WithdrawExpenseUseCase>(),
+        restore: getIt<RestoreExpenseUseCase>(),
+        thread: getIt<LoadExpenseThreadUseCase>(),
+      ),
+      today: () => SchoolTime.today(DateTime.now()),
     ),
   );
-  // ── Tableau de bord, calculé par le serveur (v4) ────────────────────────
-  getIt.registerLazySingleton<ExpenseStatsApi>(
-    () => ExpenseStatsApi(getIt<Dio>(), getIt<Map<String, dynamic>>()),
-  );
-  getIt.registerLazySingleton<ExpenseStatsRepository>(
-    () => ExpenseStatsRepositoryImpl(
-      getIt<ExpenseStatsApi>(),
-      getIt<AcademicYearContextRepository>(),
-      getIt<ExpenseTypeDao>(),
-      getIt<CurrentUserContext>(),
+  getIt.registerFactory<SalariesCubit>(
+    () => SalariesCubit(
+      load: getIt<LoadPayrollUseCase>(),
+      disburse: getIt<DisbursePayrollUseCase>(),
+      signals: StaffSyncSignals(
+        pulls: SyncStaffPullsUseCase(
+          getIt<PullCoordinator>(),
+          resources: kPayrollScreenResources,
+        ),
+        bus: getIt<PullCompletionBus>(),
+        engine: getIt<SyncEngine>(),
+      ),
+      memory: getIt<ExpenseRegisterMemory>(),
+      ids: getIt<IdGenerator>(),
+      now: () => SchoolTime.today(DateTime.now()),
     ),
   );
-  getIt.registerFactory<ExpenseDashboardCubit>(
-    () => ExpenseDashboardCubit(
-      repository: getIt<ExpenseStatsRepository>(),
-      memory: getIt<ExpensePeriodMemory>(),
+
+  // ── Tableau de bord v2 ──────────────────────────────────────────────────
+  getIt.registerLazySingleton<ExpenseOverviewCacheDao>(
+    () => ExpenseOverviewCacheDao(getIt<Database>()),
+  );
+  getIt.registerLazySingleton<ExpenseOverviewRepository>(
+    () => ExpenseOverviewRepositoryImpl(
+      dio: getIt<Dio>(),
+      extras: getIt<Map<String, dynamic>>(),
+      cache: getIt<ExpenseOverviewCacheDao>(),
+      currentUser: getIt<CurrentUserContext>(),
+      connectivity: getIt<ConnectivityService>(),
+    ),
+  );
+  getIt.registerFactory<ExpenseOverviewCubit>(
+    () => ExpenseOverviewCubit(
+      repository: getIt<ExpenseOverviewRepository>(),
+      source: getIt<ExpenseSnapshotSource>(),
+      memory: getIt<ExpenseRegisterMemory>(),
+      today: () => SchoolTime.today(DateTime.now()),
     ),
   );
 

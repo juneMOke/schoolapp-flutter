@@ -65,7 +65,7 @@ class ExpenseSyncDao {
         canonical.deletedAt == null;
     await txn.update(
       table,
-      {
+      await _keepingPaymentSource(txn, canonical.id, {
         ...ExpenseDeltaColumns.server(canonical),
         if (latest)
           ...ExpenseDeltaColumns.content(
@@ -78,7 +78,7 @@ class ExpenseSyncDao {
           'deleted_at': canonical.deletedAt,
         if (orphanWithdrawal) 'withdrawal_pending_at': row.deletedAt,
         'updated_at': nowMs,
-      },
+      }),
       where: 'id = ?',
       whereArgs: [canonical.id],
     );
@@ -109,12 +109,12 @@ class ExpenseSyncDao {
     final latest = _same(row.withdrawalPendingAt, sentChangedAt);
     await txn.update(
       table,
-      {
+      await _keepingPaymentSource(txn, canonical.id, {
         ...ExpenseDeltaColumns.server(canonical),
         if (latest) 'deleted_at': canonical.deletedAt,
         if (latest) 'withdrawal_pending_at': null,
         'updated_at': nowMs,
-      },
+      }),
       where: 'id = ?',
       whereArgs: [canonical.id],
     );
@@ -127,8 +127,11 @@ class ExpenseSyncDao {
   /// dit rien de l'intitulé ni du montant, et les réécrire depuis son accusé
   /// effacerait une correction saisie entre-temps. L'état de synchro du
   /// CONTENU n'est pas touché non plus : le geste voyage seul.
+  ///
+  /// [settledMessageId] : le geste que cet accusé règle — il n'attend plus.
   Future<void> applyGestureAck(
     ExpenseDeltaDto canonical, {
+    String? settledMessageId,
     required String schoolId,
     required int nowMs,
   }) => _db.transaction((txn) async {
@@ -144,38 +147,135 @@ class ExpenseSyncDao {
     );
     await txn.update(
       table,
-      {
+      await _keepingPaymentSource(txn, canonical.id, {
         ...ExpenseDeltaColumns.server(canonical),
+        // Un paiement peut changer la source, et son annulation la rend : le
+        // serveur la dit, sauf si une saisie locale attend encore.
+        if (clears || row.syncStatus == ExpenseSyncState.synced.dbValue)
+          'funding_source': canonical.fundingSource,
         if (clears) ...ExpenseDeltaColumns.synced,
         'updated_at': nowMs,
-      },
+      }, settledMessageId: settledMessageId),
       where: 'id = ?',
       whereArgs: [canonical.id],
     );
     await _applyThread(txn, canonical, schoolId: schoolId);
   });
 
+  /// Accusé d'un geste de série : la série et le fil, rien d'autre. Il part
+  /// hors de l'ordre du circuit — un paiement peut attendre encore, et le
+  /// statut que le serveur dit ici l'effacerait.
+  Future<void> applyRecurrenceAck(
+    ExpenseDeltaDto canonical, {
+    required String schoolId,
+    required int nowMs,
+  }) => _db.transaction((txn) async {
+    if (await ExpenseReadDao(txn).find(canonical.id) == null) return;
+    await txn.update(
+      table,
+      {...canonical.recurrence.toServerMap(), 'updated_at': nowMs},
+      where: 'id = ?',
+      whereArgs: [canonical.id],
+    );
+    await _applyThread(txn, canonical, schoolId: schoolId);
+  });
+
+  /// Tant qu'un paiement posé ici n'est pas accusé, sa source et son motif
+  /// restent ceux du poste : le serveur dit encore la source de la DEMANDE.
+  ///
+  /// Sans cela, une demande « Banque » payée en espèces redeviendrait
+  /// « Banque » au premier pull, et la clôture de caisse (`cash_pending_probe`)
+  /// ne verrait plus l'argent sorti du tiroir.
+  static Future<Map<String, Object?>> _keepingPaymentSource(
+    DatabaseExecutor txn,
+    String expenseId,
+    Map<String, Object?> columns, {
+    String? settledMessageId,
+  }) async {
+    final waiting = await txn.query(
+      ExpenseMessageDao.table,
+      columns: ['id'],
+      where: 'expense_id = ? AND act = ? AND sync_status = ? AND id <> ?',
+      whereArgs: [
+        expenseId,
+        ExpenseAct.payment.wireValue,
+        ExpenseSyncState.pending.dbValue,
+        settledMessageId ?? '',
+      ],
+      limit: 1,
+    );
+    if (waiting.isEmpty) return columns;
+    return {...columns}
+      ..remove('funding_source')
+      ..remove('insufficient_funds_reason');
+  }
+
   /// Refus terminal d'un geste : la ligne porte son motif (A4).
   ///
   /// À la différence du contenu, **aucune horloge à comparer** : un geste ne
   /// s'écrase pas, il s'ajoute — et celui qu'on vient de refuser est bien
   /// celui qui vient d'être tenté.
+  ///
+  /// [undo] remet la ligne telle qu'avant le geste : le serveur n'a rien
+  /// changé, donc rien ne redescendrait la corriger, et un paiement refusé
+  /// resterait « payé » ici. Si un pull est passé depuis ([basedOn]), la
+  /// ligne dit déjà le serveur : seule la source, qu'il a laissée au poste,
+  /// est rendue.
   Future<void> markGestureRejected(
     String expenseId, {
     required String? code,
     required String reason,
     required int nowMs,
-  }) => _db.update(
-    table,
-    {
-      'sync_status': ExpenseSyncState.rejected.dbValue,
-      'sync_error': reason,
-      'sync_error_code': code,
-      'updated_at': nowMs,
-    },
-    where: 'id = ?',
-    whereArgs: [expenseId],
-  );
+    Map<String, Object?>? undo,
+    String? basedOn,
+  }) => _db.transaction((txn) async {
+    final row = await ExpenseReadDao(txn).find(expenseId);
+    if (row == null) return;
+    final untouched = row.serverUpdatedAt == basedOn;
+    await txn.update(
+      table,
+      {
+        for (final MapEntry(:key, :value) in (undo ?? const {}).entries)
+          if (untouched || _leftToThePost.contains(key)) key: value,
+        'sync_status': ExpenseSyncState.rejected.dbValue,
+        'sync_error': reason,
+        'sync_error_code': code,
+        'updated_at': nowMs,
+      },
+      where: 'id = ?',
+      whereArgs: [expenseId],
+    );
+  });
+
+  /// Un geste sur la série est réglé : il n'attend plus. [dueDate] : le saut
+  /// de cette échéance ; `null` : l'arrêt.
+  Future<void> releaseRecurrence(
+    String expenseId, {
+    required String? dueDate,
+    required int nowMs,
+  }) => _db.transaction((txn) async {
+    final row = await ExpenseReadDao(txn).find(expenseId);
+    if (row == null) return;
+    final left = [
+      for (final day in (row.recurrence.skipsPending ?? '').split(','))
+        if (day.isNotEmpty && day != dueDate) day,
+    ];
+    await txn.update(
+      table,
+      {
+        if (dueDate == null)
+          'recurrence_stop_pending': 0
+        else
+          'recurrence_skips_pending': left.isEmpty ? null : left.join(','),
+        'updated_at': nowMs,
+      },
+      where: 'id = ?',
+      whereArgs: [expenseId],
+    );
+  });
+
+  /// Ce que [_keepingPaymentSource] retient tant qu'un paiement attend.
+  static const _leftToThePost = {'funding_source', 'insufficient_funds_reason'};
 
   /// Refus terminal d'un contenu : la ligne porte son motif (A4).
   ///
@@ -289,7 +389,7 @@ class ExpenseSyncDao {
         final synced = row.syncStatus == ExpenseSyncState.synced.dbValue;
         await txn.update(
           table,
-          {
+          await _keepingPaymentSource(txn, delta.id, {
             ...ExpenseDeltaColumns.server(delta),
             if (synced)
               ...ExpenseDeltaColumns.content(
@@ -299,7 +399,7 @@ class ExpenseSyncDao {
               ),
             if (row.withdrawalPendingAt == null) 'deleted_at': delta.deletedAt,
             'updated_at': nowMs,
-          },
+          }),
           where: 'id = ?',
           whereArgs: [delta.id],
         );

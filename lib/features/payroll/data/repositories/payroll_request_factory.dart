@@ -149,6 +149,7 @@ class PayrollRequestFactory {
         bankName: bank ? _blankToNull(draft.bankName) : null,
         bankAccount: bank ? _blankToNull(draft.bankAccount) : null,
         signedRegister: draft.mode == PayoutMode.cash && draft.signedRegister,
+        batchId: draft.mode == PayoutMode.cash ? null : draft.batchId,
         paidAt: stamp,
       ),
       authorId: authorId,
