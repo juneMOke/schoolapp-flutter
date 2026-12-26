@@ -24,6 +24,8 @@ import 'package:school_app_flutter/features/expense/domain/entities/expense_draf
 import 'package:school_app_flutter/features/expense/domain/entities/expense_recurrence.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_gesture.dart';
 import 'package:school_app_flutter/features/expense/domain/services/expense_gesture_policy.dart';
+import 'package:school_app_flutter/core/auth/permissions.dart';
+import 'package:school_app_flutter/features/expense/presentation/helpers/expense_gesture_access.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 
 import '../../offline_full_db.dart';
@@ -262,6 +264,16 @@ void main() {
       expect(origin.isRejected, isFalse);
     },
   );
+
+  test('arrêter s’ouvre à qui décide, sauter à qui saisit', () {
+    expect(expenseGestureAccess(ExpenseGesture.stopRecurrence).requires, [
+      Perm.expenseWrite,
+      Perm.expenseDecide,
+    ]);
+    expect(expenseGestureAccess(ExpenseGesture.skipDue).requires, [
+      Perm.expenseWrite,
+    ]);
+  });
 
   group('hors de l’ordre du circuit', () {
     test(

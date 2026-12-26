@@ -27,17 +27,16 @@ class ExpenseRecurrenceActions {
     required this.onWritten,
   });
 
-  /// Son demandeur, ou la direction ; la route du serveur exige aussi
-  /// `expense.write`, sans quoi l'arrêt resterait en file.
+  /// Son demandeur, ou la direction.
   static bool canStop(
     BuildContext context,
     ExpenseRecurrenceSeries series,
     String? accountId,
   ) =>
       GetIt.instance.isRegistered<ExpenseRecurrenceRepository>() &&
-      PermissionGate.allowsAccess(context, kExpenseWriteAccess) &&
-      (series.origin.isRequestedBy(accountId) ||
-          PermissionGate.allowsAccess(context, kExpenseDecideAccess));
+      (PermissionGate.allowsAccess(context, kExpenseDecideAccess) ||
+          (series.origin.isRequestedBy(accountId) &&
+              PermissionGate.allowsAccess(context, kExpenseWriteAccess)));
 
   Future<void> skip(ExpenseRecurrenceSeries series) async {
     final due = series.nextDueDate;

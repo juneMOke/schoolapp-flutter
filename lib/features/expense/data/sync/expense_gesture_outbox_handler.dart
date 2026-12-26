@@ -93,8 +93,8 @@ class ExpenseGestureOutboxHandler
       ExpenseGesture.resubmit ||
       ExpenseGesture.remind ||
       ExpenseGesture.comment ||
-      ExpenseGesture.skipDue ||
-      ExpenseGesture.stopRecurrence => kExpenseWriteAccess,
+      ExpenseGesture.skipDue => kExpenseWriteAccess,
+      ExpenseGesture.stopRecurrence => kExpenseStopRecurrenceAccess,
     };
   }
 

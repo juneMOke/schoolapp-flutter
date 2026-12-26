@@ -262,6 +262,13 @@ const ModuleAccess kExpenseWithdrawAccess = ModuleAccess([Perm.expenseDelete]);
 /// `SELF_APPROVAL_FORBIDDEN`, le code n'est plus reconnu qu'en lecture).
 const ModuleAccess kExpenseDecideAccess = ModuleAccess([Perm.expenseDecide]);
 
+/// Arrêter une dépense récurrente : son demandeur, ou la direction. La
+/// propriété se juge à l'écran, puis au serveur.
+const ModuleAccess kExpenseStopRecurrenceAccess = ModuleAccess([
+  Perm.expenseWrite,
+  Perm.expenseDecide,
+]);
+
 /// Constater le décaissement d'une demande accordée
 /// (`POST /sync/expenses/{id}/payment`).
 ///
