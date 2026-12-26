@@ -41,6 +41,10 @@ class EteeloErrorResult extends StatelessWidget {
   final String? semanticsLabel;
   final bool autofocusPrimaryAction;
 
+  /// Largeur au-delà de laquelle le texte passe à la ligne ; `null` — le
+  /// défaut — : celle de la carte.
+  final double? messageMaxWidth;
+
   const EteeloErrorResult({
     super.key,
     required this.type,
@@ -55,6 +59,7 @@ class EteeloErrorResult extends StatelessWidget {
     this.cardPadding = const EdgeInsets.fromLTRB(32, 52, 32, 44),
     this.semanticsLabel,
     this.autofocusPrimaryAction = true,
+    this.messageMaxWidth,
   });
 
   @override
@@ -114,11 +119,16 @@ class EteeloErrorResult extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.sm),
-          Text(
-            message,
-            textAlign: TextAlign.center,
-            style: AppTypography.bodyMedium.copyWith(
-              color: AppColors.textSecondary,
+          ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: messageMaxWidth ?? double.infinity,
+            ),
+            child: Text(
+              message,
+              textAlign: TextAlign.center,
+              style: AppTypography.bodyMedium.copyWith(
+                color: AppColors.textSecondary,
+              ),
             ),
           ),
           if (incidentCodeLabel != null &&

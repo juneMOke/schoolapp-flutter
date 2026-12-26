@@ -10,6 +10,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_empty_result.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_error_result.dart';
+import 'package:school_app_flutter/core/components/cards/eteelo_dashed_border.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_list_skeleton.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_skeleton.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
@@ -41,6 +42,9 @@ class HrFileNoMatch extends StatelessWidget {
           : l10n.hrFileNoMatchText(searched),
       medallionIcon: Icons.search_rounded,
       fullWidthCard: true,
+      // Sans plancher de hauteur : il écarterait la carte de la barre.
+      minHeight: 0,
+      messageMaxWidth: AppDimensions.hrFileStateTextMax,
       primaryAction: EteeloButton.secondary(
         label: l10n.hrDashClearFilters,
         icon: Icons.close,
@@ -76,6 +80,9 @@ class HrFileEmpty extends StatelessWidget {
       description: l10n.hrFileEmptyMessage,
       medallionIcon: Icons.groups_outlined,
       fullWidthCard: true,
+      // Sans plancher de hauteur : il écarterait la carte de la barre.
+      minHeight: 0,
+      messageMaxWidth: AppDimensions.hrFileStateTextMax,
       primaryAction: PermissionGate.access(
         kStaffWriteAccess,
         child: EteeloButton.primary(
@@ -132,6 +139,9 @@ class HrFileErrorState extends StatelessWidget {
     return EteeloErrorResult(
       type: type,
       title: title,
+      // Sans plancher de hauteur : il écarterait la carte de la barre.
+      minHeight: 0,
+      messageMaxWidth: AppDimensions.hrFileStateTextMax,
       message: message,
       primaryAction: switch (type) {
         EteeloErrorType.forbidden => null,
@@ -233,6 +243,10 @@ class _CardGhost extends StatelessWidget {
           ],
         ),
         EteeloSkeletonBox(height: _line),
+        CustomPaint(
+          size: Size(double.infinity, 1),
+          painter: DashedLinePainter(color: AppColors.border),
+        ),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [

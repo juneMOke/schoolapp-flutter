@@ -3,6 +3,7 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/components/status/sync_status_cubit.dart';
 import 'package:school_app_flutter/core/components/status/sync_status_state.dart';
@@ -46,7 +47,10 @@ MockSyncStatusCubit networkAt(SyncStatus status) {
 Future<HrPersonnelCubit> pumpHrScreen(
   WidgetTester tester, {
   required StaffFileSnapshot snapshot,
-  required Widget screen,
+  Widget screen = const SizedBox.shrink(),
+
+  // Monte ce routeur au lieu de [screen] : l'adresse compte.
+  GoRouter? router,
   Size? size = const Size(1280, 1400),
   List<BlocProvider> extraProviders = const [],
   MockStaffSnapshotSource? source,
@@ -107,13 +111,21 @@ Future<HrPersonnelCubit> pumpHrScreen(
           BlocProvider<SyncStatusCubit>.value(value: network),
         ...extraProviders,
       ],
-      child: MaterialApp(
-        theme: AppTheme.light,
-        locale: const Locale('fr'),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: Scaffold(body: screen),
-      ),
+      child: router == null
+          ? MaterialApp(
+              theme: AppTheme.light,
+              locale: const Locale('fr'),
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: Scaffold(body: screen),
+            )
+          : MaterialApp.router(
+              theme: AppTheme.light,
+              locale: const Locale('fr'),
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              routerConfig: router,
+            ),
     ),
   );
   await tester.pump();
