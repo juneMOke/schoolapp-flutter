@@ -4,6 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/device/device_identity_service.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/core/money/money.dart';
+import 'package:school_app_flutter/core/money/money_bag.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/core/offline/id_generator.dart';
 import 'package:school_app_flutter/features/boutique/data/local/boutique_sale_write_dao.dart';
@@ -14,6 +16,7 @@ import 'package:school_app_flutter/features/boutique/domain/entities/boutique_ca
 import 'package:school_app_flutter/features/boutique/domain/entities/cart_line.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/cart_payer.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/pricing_mode.dart';
+import 'package:school_app_flutter/features/boutique/domain/rules/cart_checkout.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 import 'package:uuid/uuid.dart';
 
@@ -92,6 +95,7 @@ void main() {
     final result = await repoWith().recordSale(
       cart: _readyCart(),
       academicYearId: 'ay-1',
+      expectedDue: MoneyBag.from(const Money(3000, 'USD')),
     );
 
     expect(result.isRight(), isTrue);
@@ -106,7 +110,11 @@ void main() {
   test(
     'le payload porte les montants en CENTS et le total du produit',
     () async {
-      await repoWith().recordSale(cart: _readyCart(), academicYearId: 'ay-1');
+      await repoWith().recordSale(
+        cart: _readyCart(),
+        academicYearId: 'ay-1',
+        expectedDue: MoneyBag.from(const Money(3000, 'USD')),
+      );
 
       final payload =
           jsonDecode((await db.query('outbox')).single['payload'] as String)
@@ -130,7 +138,11 @@ void main() {
   test('AUCUN `payerName` ne part sur le fil', () async {
     // Le nom composé est dérivé serveur : en envoyer un laisserait croire que
     // le client décide de ce qui s'imprime.
-    await repoWith().recordSale(cart: _readyCart(), academicYearId: 'ay-1');
+    await repoWith().recordSale(
+      cart: _readyCart(),
+      academicYearId: 'ay-1',
+      expectedDue: MoneyBag.from(const Money(3000, 'USD')),
+    );
 
     final payload =
         jsonDecode((await db.query('outbox')).single['payload'] as String)
@@ -145,7 +157,11 @@ void main() {
 
   test('le nom composé local suit l\'ordre du serveur', () async {
     // Le ticket imprimé au guichet doit dire la même chose que le reçu scellé.
-    await repoWith().recordSale(cart: _readyCart(), academicYearId: 'ay-1');
+    await repoWith().recordSale(
+      cart: _readyCart(),
+      academicYearId: 'ay-1',
+      expectedDue: MoneyBag.from(const Money(3000, 'USD')),
+    );
 
     final sale = (await db.query('boutique_sales')).single;
     expect(sale['payer_name'], 'NDOMBO LELO WILLY');
@@ -154,7 +170,11 @@ void main() {
   test('le téléphone est normalisé en E.164', () async {
     // La clé du répertoire : deux écritures du même numéro feraient deux
     // payeurs à la prochaine recherche.
-    await repoWith().recordSale(cart: _readyCart(), academicYearId: 'ay-1');
+    await repoWith().recordSale(
+      cart: _readyCart(),
+      academicYearId: 'ay-1',
+      expectedDue: MoneyBag.from(const Money(3000, 'USD')),
+    );
 
     final sale = (await db.query('boutique_sales')).single;
     expect(sale['payer_phone_number'], '+243810220145');
@@ -163,7 +183,11 @@ void main() {
   test('le libellé de l\'article est RECOPIÉ sur la ligne', () async {
     // Le catalogue est remplacé en bloc à chaque bundle : une vente d'hier doit
     // rester lisible après le retrait de son article.
-    await repoWith().recordSale(cart: _readyCart(), academicYearId: 'ay-1');
+    await repoWith().recordSale(
+      cart: _readyCart(),
+      academicYearId: 'ay-1',
+      expectedDue: MoneyBag.from(const Money(3000, 'USD')),
+    );
 
     final line = (await db.query('boutique_sale_lines')).single;
     expect(line['article_label'], 'Polo Lacoste');
@@ -180,6 +204,7 @@ void main() {
         ),
       ),
       academicYearId: 'ay-1',
+      expectedDue: MoneyBag.from(const Money(3000, 'USD')),
     );
 
     final line = (await db.query('boutique_sale_lines')).single;
@@ -194,18 +219,25 @@ void main() {
     // attendre le prochain battement de synchro ferait patienter le client.
     test('une vente écrite déclenche la synchro', () async {
       var flushes = 0;
-      final result = await repoWith(
-        flush: () async => flushes++,
-      ).recordSale(cart: _readyCart(), academicYearId: 'ay-1');
+      final result = await repoWith(flush: () async => flushes++).recordSale(
+        cart: _readyCart(),
+        academicYearId: 'ay-1',
+        expectedDue: MoneyBag.from(const Money(3000, 'USD')),
+      );
 
       expect(result.isRight(), isTrue);
       expect(flushes, 1);
     });
 
     test('une synchro qui lève ne reprend pas la vente', () async {
-      final result = await repoWith(
-        flush: () async => throw StateError('réseau'),
-      ).recordSale(cart: _readyCart(), academicYearId: 'ay-1');
+      final result =
+          await repoWith(
+            flush: () async => throw StateError('réseau'),
+          ).recordSale(
+            cart: _readyCart(),
+            academicYearId: 'ay-1',
+            expectedDue: MoneyBag.from(const Money(3000, 'USD')),
+          );
 
       expect(result.isRight(), isTrue);
       expect(await db.query('boutique_sales'), hasLength(1));
@@ -213,12 +245,26 @@ void main() {
 
     test('un panier refusé ne déclenche rien', () async {
       var flushes = 0;
-      await repoWith(
-        flush: () async => flushes++,
-      ).recordSale(cart: const BoutiqueCart(), academicYearId: 'ay-1');
+      await repoWith(flush: () async => flushes++).recordSale(
+        cart: const BoutiqueCart(),
+        academicYearId: 'ay-1',
+        expectedDue: MoneyBag.from(const Money(3000, 'USD')),
+      );
 
       expect(flushes, 0);
     });
+  });
+
+  test('un montant qui n\'est plus celui de l\'écran ne vend rien', () async {
+    final result = await repoWith().recordSale(
+      cart: _readyCart(),
+      academicYearId: 'ay-1',
+      expectedDue: MoneyBag.from(const Money(2900, 'USD')),
+    );
+
+    expect(result.fold((f) => f, (_) => null), isA<SaleAmountChangedFailure>());
+    expect(await db.query('boutique_sales'), isEmpty);
+    expect(await db.query('outbox'), isEmpty);
   });
 
   group('gardes locales — ne jamais subir un refus serveur', () {
@@ -226,6 +272,7 @@ void main() {
       final result = await repoWith().recordSale(
         cart: const BoutiqueCart(),
         academicYearId: 'ay-1',
+        expectedDue: MoneyBag.from(const Money(3000, 'USD')),
       );
 
       expect(result.isLeft(), isTrue);
@@ -234,9 +281,11 @@ void main() {
     });
 
     test('sans école : refus — l\'outbox serait inéligible au flush', () async {
-      final result = await repoWith(
-        schoolId: null,
-      ).recordSale(cart: _readyCart(), academicYearId: 'ay-1');
+      final result = await repoWith(schoolId: null).recordSale(
+        cart: _readyCart(),
+        academicYearId: 'ay-1',
+        expectedDue: MoneyBag.from(const Money(3000, 'USD')),
+      );
 
       expect(result.isLeft(), isTrue);
       expect(await db.query('boutique_sales'), isEmpty);
@@ -246,9 +295,11 @@ void main() {
       // `authorId` est vérifié côté serveur : on ne pousse que son propre
       // outbox. Pousser sans lui produirait un refus terminal sur de l'argent
       // déjà reçu.
-      final result = await repoWith(
-        uid: null,
-      ).recordSale(cart: _readyCart(), academicYearId: 'ay-1');
+      final result = await repoWith(uid: null).recordSale(
+        cart: _readyCart(),
+        academicYearId: 'ay-1',
+        expectedDue: MoneyBag.from(const Money(3000, 'USD')),
+      );
 
       expect(result.isLeft(), isTrue);
       expect(result.fold((f) => f, (_) => null), isA<ValidationFailure>());
@@ -264,6 +315,7 @@ void main() {
       final result = await repoWith().recordSale(
         cart: _readyCart(),
         academicYearId: 'ay-1',
+        expectedDue: MoneyBag.from(const Money(3000, 'USD')),
       );
 
       expect(result.isRight(), isTrue);
@@ -272,7 +324,11 @@ void main() {
   });
 
   test('la vente naît PENDING_SYNC', () async {
-    await repoWith().recordSale(cart: _readyCart(), academicYearId: 'ay-1');
+    await repoWith().recordSale(
+      cart: _readyCart(),
+      academicYearId: 'ay-1',
+      expectedDue: MoneyBag.from(const Money(3000, 'USD')),
+    );
 
     expect(
       (await db.query('boutique_sales')).single['sync_status'],

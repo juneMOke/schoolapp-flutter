@@ -1,0 +1,40 @@
+{
+  "description": "Heure retenue = receivedAt - (sentAt - happenedAt) ; receivedAt si sentAt est avant happenedAt.",
+  "cases": [
+    {
+      "name": "horloge juste, envoi immediat",
+      "happenedAt": "2026-09-07T09:00:00Z",
+      "sentAt": "2026-09-07T09:00:00Z",
+      "receivedAt": "2026-09-07T09:00:00Z",
+      "expected": "2026-09-07T09:00:00Z"
+    },
+    {
+      "name": "horloge juste, envoi trois heures apres",
+      "happenedAt": "2026-09-07T09:00:00Z",
+      "sentAt": "2026-09-07T12:00:00Z",
+      "receivedAt": "2026-09-07T12:00:00Z",
+      "expected": "2026-09-07T09:00:00Z"
+    },
+    {
+      "name": "horloge en retard d'un an",
+      "happenedAt": "2025-09-07T09:00:00Z",
+      "sentAt": "2025-09-07T10:00:00Z",
+      "receivedAt": "2026-09-07T12:00:00Z",
+      "expected": "2026-09-07T11:00:00Z"
+    },
+    {
+      "name": "horloge en avance de deux heures",
+      "happenedAt": "2026-09-07T11:00:00Z",
+      "sentAt": "2026-09-07T12:00:00Z",
+      "receivedAt": "2026-09-07T10:00:00Z",
+      "expected": "2026-09-07T09:00:00Z"
+    },
+    {
+      "name": "envoi date d'avant le geste : l'heure de reception",
+      "happenedAt": "2026-09-07T11:00:00Z",
+      "sentAt": "2026-09-07T09:00:00Z",
+      "receivedAt": "2026-09-07T12:00:00Z",
+      "expected": "2026-09-07T12:00:00Z"
+    }
+  ]
+}

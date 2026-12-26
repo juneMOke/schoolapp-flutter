@@ -221,6 +221,11 @@ class MenuFactory {
           title: l10n.subMenuBoutiqueTill,
           route: AppRoutesNames.boutiqueAchats,
         ),
+        SubMenuItem(
+          id: MenuConstants.boutiqueStockId,
+          title: l10n.boutiqueStockMenu,
+          route: AppRoutesNames.boutiqueStock,
+        ),
       ],
     );
   }

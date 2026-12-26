@@ -7,8 +7,8 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/entities/cashier_account.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/helpers/account_text.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/widgets/account_payment_tile.dart';
-import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_buttons.dart';
-import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_popin.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_button.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Ce que la caissière choisit dans le volet d'un frais.
@@ -34,7 +34,7 @@ Future<AccountFeeChoice?> showAccountFeeSheet(
   required List<AccountPayment> payments,
   required bool canCollect,
   required Color Function(String? feeKey) feeColor,
-}) => showCollectPopin<AccountFeeChoice>(
+}) => showKubaPopin<AccountFeeChoice>(
   context,
   AccountFeeSheet(
     fee: fee,
@@ -67,7 +67,7 @@ class AccountFeeSheet extends StatelessWidget {
     final muted = AppTypography.bodySmall.copyWith(
       color: AppColors.textSecondary,
     );
-    return CollectPopin(
+    return KubaPopin(
       overtitle: l10n.finBillAccountFees,
       title: fee.name,
       width: AppDimensions.finBillPopinWidth,
@@ -117,13 +117,13 @@ class AccountFeeSheet extends StatelessWidget {
         ],
       ),
       actions: [
-        CollectButton(
+        KubaButton(
           label: l10n.finBillFeeSheetClose,
-          tone: CollectButtonTone.outline,
+          tone: KubaButtonTone.outline,
           onPressed: () => Navigator.of(context).pop(),
         ),
         if (canCollect && !fee.settled)
-          CollectButton(
+          KubaButton(
             label: l10n.finBillFeeSheetCollect,
             icon: Icons.payments_outlined,
             onPressed: () =>

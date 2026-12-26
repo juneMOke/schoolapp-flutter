@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/boutique/data/sync/shop_change_given.dart';
 import 'package:school_app_flutter/core/money/exchange_rate.dart';
 import 'package:school_app_flutter/core/offline/keyset_page.dart';
 import 'package:school_app_flutter/core/money/money.dart';
@@ -71,7 +72,15 @@ class BoutiqueSaleDeltaDto {
   /// lecture des lignes, qui ferait deux voies de lecture.
   final List<BoutiqueSaleTenderDeltaDto> tenders;
 
+  /// La monnaie rendue en francs, en centimes ; `null` : aucune.
+  final int? changeGivenInCents;
+
   final String serverUpdatedAt;
+
+  final String? cancelledAt;
+  final String? cancelledByName;
+  final String? cancellationReasonCode;
+  final String? cancellationNote;
 
   const BoutiqueSaleDeltaDto({
     required this.id,
@@ -91,7 +100,12 @@ class BoutiqueSaleDeltaDto {
     this.receiptVerificationUrl,
     this.lines = const [],
     this.tenders = const [],
+    this.changeGivenInCents,
     required this.serverUpdatedAt,
+    this.cancelledAt,
+    this.cancelledByName,
+    this.cancellationReasonCode,
+    this.cancellationNote,
   });
 
   factory BoutiqueSaleDeltaDto.fromJson(Map<String, dynamic> j) =>
@@ -130,7 +144,12 @@ class BoutiqueSaleDeltaDto {
             if (tender is Map<String, dynamic>)
               BoutiqueSaleTenderDeltaDto.fromJson(tender),
         ],
+        changeGivenInCents: ShopChangeGiven.fromWire(j['changeGiven']),
         serverUpdatedAt: j['serverUpdatedAt'] as String,
+        cancelledAt: j['cancelledAt'] as String?,
+        cancelledByName: j['cancelledByName'] as String?,
+        cancellationReasonCode: j['cancellationReasonCode'] as String?,
+        cancellationNote: j['cancellationNote'] as String?,
       );
 }
 
@@ -153,15 +172,22 @@ class BoutiqueSaleTenderDeltaDto {
   /// même.
   final double? rate;
 
+  /// Le taux exact, quand six décimales ne le tiennent pas.
+  final String? rateText;
+
   /// La devise du **catalogue** que cette entrée règle. `null` vaut [currency].
   final String? pivotCurrency;
+
+  final int roundingInCents;
 
   const BoutiqueSaleTenderDeltaDto({
     required this.id,
     required this.amountInCents,
     required this.currency,
     this.rate,
+    this.rateText,
     this.pivotCurrency,
+    this.roundingInCents = 0,
   });
 
   /// Lecture **tolérante** : un poste qui refuserait une ligne d'encaissement
@@ -172,8 +198,10 @@ class BoutiqueSaleTenderDeltaDto {
         id: (j['id'] as String?) ?? '',
         amountInCents: (j['amountInCents'] as num?)?.toInt() ?? 0,
         currency: (j['currency'] as String?) ?? '',
-        rate: (j['rate'] as num?)?.toDouble(),
+        rate: double.tryParse('${j['rate']}'),
+        rateText: ShopChangeGiven.exactRate(j['rate']),
         pivotCurrency: j['pivotCurrency'] as String?,
+        roundingInCents: (j['roundingInCents'] as num?)?.toInt() ?? 0,
       );
 
   /// Le taux en micro-unités, tel que la base le porte. Un taux absent, nul ou
@@ -200,6 +228,9 @@ class BoutiqueSaleLineDeltaDto {
   /// La devise de CETTE ligne, telle que la caisse l'a encaissée.
   final String currency;
 
+  /// `null` : serveur d'avant la v2, la ligne est réputée remise.
+  final int? deliveredQuantity;
+
   const BoutiqueSaleLineDeltaDto({
     required this.id,
     required this.articleId,
@@ -211,6 +242,7 @@ class BoutiqueSaleLineDeltaDto {
     required this.unitPriceInCents,
     required this.lineTotalInCents,
     required this.currency,
+    this.deliveredQuantity,
   });
 
   factory BoutiqueSaleLineDeltaDto.fromJson(Map<String, dynamic> j) =>
@@ -225,6 +257,7 @@ class BoutiqueSaleLineDeltaDto {
         unitPriceInCents: (j['unitPriceInCents'] as num).toInt(),
         lineTotalInCents: (j['lineTotalInCents'] as num).toInt(),
         currency: (j['currency'] as String?) ?? '',
+        deliveredQuantity: (j['deliveredQuantity'] as num?)?.toInt(),
       );
 }
 

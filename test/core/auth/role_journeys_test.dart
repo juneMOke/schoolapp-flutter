@@ -53,8 +53,9 @@ const _secretariat = <String>[
   'academics.bulletin.deliver',
 ];
 
-/// ⚠️ Elle tient la caisse boutique, et le seul droit boutique qui lui manque
-/// est `boutique.catalog.write` : qui encaisse ne réécrit pas la grille des
+/// ⚠️ Elle tient la caisse boutique. Il lui manque trois droits boutique :
+/// `boutique.stock.adjust` et `boutique.sale.cancel`, réservés à la direction
+/// (Boutique v2, contrat §5), et `boutique.catalog.write` : qui encaisse ne réécrit pas la grille des
 /// prix, sans quoi le garde-fou anti-coulage de l'ADR-020 ne garderait plus
 /// rien — il suffirait de baisser le prix, de vendre, puis de le remettre.
 /// C'est le **seul** des cinq rôles applicatifs à détenir un droit boutique :
@@ -72,6 +73,7 @@ const _comptabilite = <String>[
   'boutique.catalog.read',
   'boutique.sale.read',
   'boutique.sale.write',
+  'boutique.stock.write',
   // L'économat tient le registre des dépenses — et en corrige les erreurs.
   'expense.read',
   'expense.write',
@@ -345,6 +347,19 @@ void main() {
           isNot(contains(MenuConstants.configurationSchoolId)),
           reason: '${role.key} ne provisionne pas l\'école',
         );
+      }
+    });
+
+    test('boutique : corriger, annuler et tarifer, la direction seule', () {
+      for (final access in const [
+        kBoutiqueStockAdjustAccess,
+        kBoutiqueSaleCancelAccess,
+        kBoutiqueCatalogWriteAccess,
+      ]) {
+        expect(can(access, _direction), isTrue);
+        for (final role in _rolesActifs.entries) {
+          expect(can(access, role.value), isFalse, reason: role.key);
+        }
       }
     });
 

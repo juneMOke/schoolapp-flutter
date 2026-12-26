@@ -36,8 +36,8 @@ void main() {
     for (final r in await db.rawQuery('PRAGMA table_info($table)')) r['name'],
   };
 
-  test('le palier courant est 209', () {
-    expect(AppConstants.offlineDbSchemaVersion, 209);
+  test('le palier courant est au moins 209', () {
+    expect(AppConstants.offlineDbSchemaVersion, greaterThanOrEqualTo(209));
   });
 
   test(

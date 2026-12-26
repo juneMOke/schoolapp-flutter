@@ -17,6 +17,12 @@ String syncAggregateLabel(AppLocalizations l10n, String aggregateType) {
     // Le reçu de vente qu'un accusé n'a pas rapporté.
     case 'BOUTIQUE_SALE_RECEIPT':
       return l10n.syncAggregateSaleReceipt;
+    case 'BOUTIQUE_SALE':
+      return l10n.syncAggregateBoutiqueSale;
+    case 'BOUTIQUE_DELIVERY':
+      return l10n.syncAggregateBoutiqueDelivery;
+    case 'BOUTIQUE_STOCK_GESTURE':
+      return l10n.syncAggregateBoutiqueStock;
     case 'ATTENDANCE':
       return l10n.syncAggregateAttendance;
     case 'DISCIPLINARY_CASE':

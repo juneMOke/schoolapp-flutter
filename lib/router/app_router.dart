@@ -21,8 +21,9 @@ import 'package:school_app_flutter/features/auth/presentation/pages/forgot_passw
 import 'package:school_app_flutter/features/auth/presentation/pages/forgot_password_otp_page.dart';
 import 'package:school_app_flutter/features/auth/presentation/pages/login_page.dart';
 import 'package:school_app_flutter/features/auth/presentation/pages/reset_password_page.dart';
-import 'package:school_app_flutter/features/boutique/presentation/pages/boutique_dashboard_page.dart';
-import 'package:school_app_flutter/features/boutique/presentation/pages/boutique_page.dart';
+import 'package:school_app_flutter/features/boutique/presentation/stock/pages/boutique_stock_page.dart';
+import 'package:school_app_flutter/features/boutique/presentation/dash/pages/shop_dash_scope.dart';
+import 'package:school_app_flutter/features/boutique/presentation/pos/pages/boutique_pos_page.dart';
 import 'package:school_app_flutter/features/classes/presentation/context/classes_list_intent.dart';
 import 'package:school_app_flutter/features/classes/presentation/pages/classes_feature_scope.dart';
 import 'package:school_app_flutter/features/classes/presentation/pages/classes_list_page.dart';
@@ -591,20 +592,25 @@ class AppRouter {
     // du module (I-4) commencerait à se défaire par le partage d'un scope.
     GoRoute(
       path: AppRoutesNames.boutiqueAchats,
-      // Précédent du navigateur : le panier en cours pose la question.
-      onExit: RouteExitGuard.onExit,
-      builder: (context, state) => const BoutiquePage(),
+      builder: (context, state) => const BoutiquePosPage(),
     ),
     GoRoute(
       path: AppRoutesNames.boutiqueDashboard,
-      builder: (context, state) => const BoutiqueDashboardPage(),
+      builder: (context, state) => const ShopDashScreen(),
       routes: [BoutiqueSaleRoutes.sale()],
     ),
-    // L'historique a laissé place au tableau de bord : un favori sur l'ancienne
-    // adresse y mène au lieu d'une page introuvable.
+    GoRoute(
+      path: AppRoutesNames.boutiqueStock,
+      // Précédent du navigateur : les prix en cours de saisie posent la
+      // question.
+      onExit: RouteExitGuard.onExit,
+      builder: (context, state) => const BoutiqueStockPage(),
+    ),
+    // L'ancienne page « Ventes » est l'onglet Journal du tableau de bord.
     GoRoute(
       path: AppRoutesNames.boutiqueLegacyHistory,
-      redirect: (context, state) => AppRoutesNames.boutiqueDashboard,
+      redirect: (context, state) =>
+          BoutiqueSaleRoutes.journalOf(AppRoutesNames.boutiqueDashboard),
     ),
     // Les dépenses ont leur menu et leur scope : il hydrate le registre et le
     // taux du jour au montage. Aucun partage avec Finances — la source de fonds

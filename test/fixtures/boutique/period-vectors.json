@@ -1,0 +1,205 @@
+{
+  "description": "Bornes comprises, au jour de Kinshasa. TODAY : comparé au même jour la semaine d'avant, sept barres. WEEK : du lundi à aujourd'hui, mêmes jours une semaine avant. MONTH : du 1er à aujourd'hui, même tranche du mois d'avant (le 31 devient le dernier jour). YEAR : de la rentrée, ou de la première vente si elle est avant, à aujourd'hui, à la fin de l'année ou à la dernière vente ; sans comparaison. Barres par jour jusqu'à 45 jours, sinon par semaine depuis rhythmFrom ; la dernière peut être courte.",
+  "cases": [
+    {
+      "name": "aujourd'hui",
+      "period": "TODAY",
+      "today": "2026-09-05",
+      "yearStart": "2026-09-07",
+      "yearEnd": "2027-07-02",
+      "firstSale": null,
+      "lastSale": null,
+      "from": "2026-09-05",
+      "to": "2026-09-05",
+      "comparedFrom": "2026-08-29",
+      "comparedTo": "2026-08-29",
+      "rhythmFrom": "2026-08-30",
+      "granularity": "DAY",
+      "buckets": 7,
+      "lastBucket": [
+        "2026-09-05",
+        "2026-09-05"
+      ]
+    },
+    {
+      "name": "semaine, un samedi",
+      "period": "WEEK",
+      "today": "2026-09-05",
+      "yearStart": "2026-09-07",
+      "yearEnd": "2027-07-02",
+      "firstSale": null,
+      "lastSale": null,
+      "from": "2026-08-31",
+      "to": "2026-09-05",
+      "comparedFrom": "2026-08-24",
+      "comparedTo": "2026-08-29",
+      "rhythmFrom": "2026-08-31",
+      "granularity": "DAY",
+      "buckets": 6,
+      "lastBucket": [
+        "2026-09-05",
+        "2026-09-05"
+      ]
+    },
+    {
+      "name": "semaine, un lundi",
+      "period": "WEEK",
+      "today": "2026-09-07",
+      "yearStart": "2026-09-07",
+      "yearEnd": "2027-07-02",
+      "firstSale": null,
+      "lastSale": null,
+      "from": "2026-09-07",
+      "to": "2026-09-07",
+      "comparedFrom": "2026-08-31",
+      "comparedTo": "2026-08-31",
+      "rhythmFrom": "2026-09-07",
+      "granularity": "DAY",
+      "buckets": 1,
+      "lastBucket": [
+        "2026-09-07",
+        "2026-09-07"
+      ]
+    },
+    {
+      "name": "mois, le 5",
+      "period": "MONTH",
+      "today": "2026-09-05",
+      "yearStart": "2026-09-07",
+      "yearEnd": "2027-07-02",
+      "firstSale": null,
+      "lastSale": null,
+      "from": "2026-09-01",
+      "to": "2026-09-05",
+      "comparedFrom": "2026-08-01",
+      "comparedTo": "2026-08-05",
+      "rhythmFrom": "2026-09-01",
+      "granularity": "DAY",
+      "buckets": 5,
+      "lastBucket": [
+        "2026-09-05",
+        "2026-09-05"
+      ]
+    },
+    {
+      "name": "mois, le 31 mars face à février",
+      "period": "MONTH",
+      "today": "2027-03-31",
+      "yearStart": "2026-09-07",
+      "yearEnd": "2027-07-02",
+      "firstSale": null,
+      "lastSale": null,
+      "from": "2027-03-01",
+      "to": "2027-03-31",
+      "comparedFrom": "2027-02-01",
+      "comparedTo": "2027-02-28",
+      "rhythmFrom": "2027-03-01",
+      "granularity": "DAY",
+      "buckets": 31,
+      "lastBucket": [
+        "2027-03-31",
+        "2027-03-31"
+      ]
+    },
+    {
+      "name": "année à ses débuts, ventes d'août comprises",
+      "period": "YEAR",
+      "today": "2026-09-12",
+      "yearStart": "2026-09-07",
+      "yearEnd": "2027-07-02",
+      "firstSale": "2026-08-10",
+      "lastSale": "2026-09-12",
+      "from": "2026-08-10",
+      "to": "2026-09-12",
+      "comparedFrom": null,
+      "comparedTo": null,
+      "rhythmFrom": "2026-08-10",
+      "granularity": "DAY",
+      "buckets": 34,
+      "lastBucket": [
+        "2026-09-12",
+        "2026-09-12"
+      ]
+    },
+    {
+      "name": "année, 45 jours : par jour",
+      "period": "YEAR",
+      "today": "2026-10-21",
+      "yearStart": "2026-09-07",
+      "yearEnd": "2027-07-02",
+      "firstSale": null,
+      "lastSale": null,
+      "from": "2026-09-07",
+      "to": "2026-10-21",
+      "comparedFrom": null,
+      "comparedTo": null,
+      "rhythmFrom": "2026-09-07",
+      "granularity": "DAY",
+      "buckets": 45,
+      "lastBucket": [
+        "2026-10-21",
+        "2026-10-21"
+      ]
+    },
+    {
+      "name": "année, 46 jours : par semaine",
+      "period": "YEAR",
+      "today": "2026-10-22",
+      "yearStart": "2026-09-07",
+      "yearEnd": "2027-07-02",
+      "firstSale": null,
+      "lastSale": null,
+      "from": "2026-09-07",
+      "to": "2026-10-22",
+      "comparedFrom": null,
+      "comparedTo": null,
+      "rhythmFrom": "2026-09-07",
+      "granularity": "WEEK",
+      "buckets": 7,
+      "lastBucket": [
+        "2026-10-19",
+        "2026-10-22"
+      ]
+    },
+    {
+      "name": "année finie, une vente après sa fin",
+      "period": "YEAR",
+      "today": "2027-12-01",
+      "yearStart": "2026-09-07",
+      "yearEnd": "2027-07-02",
+      "firstSale": "2026-09-08",
+      "lastSale": "2027-07-10",
+      "from": "2026-09-07",
+      "to": "2027-07-10",
+      "comparedFrom": null,
+      "comparedTo": null,
+      "rhythmFrom": "2026-09-07",
+      "granularity": "WEEK",
+      "buckets": 44,
+      "lastBucket": [
+        "2027-07-05",
+        "2027-07-10"
+      ]
+    },
+    {
+      "name": "année pas commencée, sans vente",
+      "period": "YEAR",
+      "today": "2026-08-01",
+      "yearStart": "2026-09-07",
+      "yearEnd": "2027-07-02",
+      "firstSale": null,
+      "lastSale": null,
+      "from": "2026-09-07",
+      "to": "2026-09-07",
+      "comparedFrom": null,
+      "comparedTo": null,
+      "rhythmFrom": "2026-09-07",
+      "granularity": "DAY",
+      "buckets": 1,
+      "lastBucket": [
+        "2026-09-07",
+        "2026-09-07"
+      ]
+    }
+  ]
+}

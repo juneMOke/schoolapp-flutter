@@ -1075,7 +1075,7 @@
   "menuRecouvrement": "Recouvrement",
   "subMenuFeeControl": "Contrôle par frais",
   "menuBoutique": "Boutique",
-  "subMenuBoutiqueTill": "Caisse",
+  "subMenuBoutiqueTill": "Point de vente",
   "subMenuOrganization": "Composition\ndes classes",
   "classesOrganisationHeroTitle": "Composition des classes",
   "classesOrganisationHeroSubtitle": "Repartissez les élèves d'un niveau en sous-classes (ex. 1ere année A, 1ere année B, 1ere année C) et visualisez la liste des élèves par sous-classe.",
@@ -4326,36 +4326,6 @@
       }
     }
   },
-  "boutiqueTenderCurrency": "Le client règle {due} en",
-  "@boutiqueTenderCurrency": {
-    "description": "La question se pose par devise du panier : c'est le sous-total dû dans cette unité qui sert de point de départ.",
-    "placeholders": {
-      "due": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueTenderReceivedLabel": "Reçu au comptoir",
-  "@boutiqueTenderReceivedLabel": {
-    "description": "Pré-rempli par la conversion et modifiable : le client tend un billet rond, l'écart repart en monnaie rendue."
-  },
-  "boutiqueTenderShortfall": "Il manque · {amount}",
-  "@boutiqueTenderShortfall": {
-    "description": "Le client a posé moins que le dû. Une vente est comptant intégral : on le dit au comptoir plutôt que d'écrire une vente à moitié payée.",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueTenderChangeDue": "Monnaie à rendre · {amount}",
-  "@boutiqueTenderChangeDue": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
   "facturationCreatePaymentTenderCurrency": "Le parent règle en",
   "@facturationCreatePaymentTenderCurrency": {
     "description": "La question se pose sur le frais coché, parce que c'est la devise de CE frais qui sert de point de départ."
@@ -4944,6 +4914,9 @@
   },
   "syncAggregateEnrollment": "Inscription",
   "syncAggregatePayment": "Paiement",
+  "syncAggregateBoutiqueSale": "Vente boutique",
+  "syncAggregateBoutiqueDelivery": "Remise d'articles",
+  "syncAggregateBoutiqueStock": "Mouvement de stock",
   "syncAggregateSaleReceipt": "Reçu de vente",
   "syncAggregatePaymentReceipt": "Reçu d'un paiement",
   "syncAggregateAttendance": "Présence",
@@ -5857,11 +5830,6 @@
     }
   },
   "documentsBlockedEnrollmentUnreadableNotice": "Dossier illisible sur cette tablette : l'attestation n'est pas disponible ici.",
-  "boutiqueEyebrow": "Boutique ▸ Achats",
-  "boutiqueTitle": "Caisse",
-  "boutiqueSubtitle": "Vente au comptant d'articles de l'école. Aucune dette, aucun reste.",
-  "boutiqueSearchPlaceholder": "Chercher un article ou un code…",
-  "boutiqueFilterAll": "Toutes",
   "boutiqueFamilyUniforme": "Uniforme",
   "boutiqueFamilyFournitures": "Fournitures",
   "boutiqueFamilyActivites": "Activités",
@@ -5874,100 +5842,19 @@
       }
     }
   },
-  "boutiqueInCartBadge": "{count} au panier",
-  "@boutiqueInCartBadge": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueLevelBadge": "par niveau",
-  "boutiquePriceRange": "{min} – {max}",
-  "@boutiquePriceRange": {
-    "placeholders": {
-      "min": {
-        "type": "String"
-      },
-      "max": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueGridReminder": "Les prix viennent toujours de la grille du catalogue. À la caisse, on désigne un élève ou un niveau — jamais un montant.",
-  "boutiqueCartTitle": "Panier",
-  "boutiqueCartEmpty": "Panier vide. Touchez un article pour l'ajouter.",
-  "boutiqueCartClear": "Vider le panier",
-  "boutiqueTotalLabel": "Total à encaisser",
-  "boutiqueCollectAction": "Encaisser en espèces",
-  "boutiquePriceUnresolved": "Prix à résoudre",
-  "boutiqueLevelRequired": "Niveau requis…",
-  "boutiqueBeneficiaryPlaceholder": "Bénéficiaire",
-  "boutiqueSizeLabel": "Taille",
-  "boutiqueLineMeta": "{unitPrice} × {quantity}",
-  "@boutiqueLineMeta": {
-    "placeholders": {
-      "unitPrice": {
-        "type": "String"
-      },
-      "quantity": {
-        "type": "int"
-      }
-    }
-  },
+  "boutiqueSizeAge": "{age} ans",
+  "@boutiqueSizeAge": {"placeholders": {"age": {"type": "int"}}},
+  "boutiqueStepperMore": "Ajouter un",
+  "boutiqueStepperLess": "Retirer un",
   "boutiquePayerSection": "Payeur",
-  "boutiquePayerKnownBadge": "Payeur connu",
   "boutiquePayerPhoneLabel": "Téléphone",
   "boutiquePayerLastNameLabel": "Nom",
   "boutiquePayerMiddleNameLabel": "Post-nom",
   "boutiquePayerFirstNameLabel": "Prénom",
-  "boutiquePayerOptionalNotice": "Ces informations sont facultatives : une vente peut être encaissée sans nommer le payeur. Renseignées, elles figurent sur le reçu.",
-  "boutiquePayerUnknownNotice": "Numéro inconnu — ce payeur sera enregistré au répertoire avec la vente.",
-  "boutiqueBlockersPrefix": "À compléter :",
-  "boutiqueBlockerEmptyCart": "Panier vide",
-  "boutiqueBlockerPhoneIncomplete": "Téléphone incomplet",
-  "boutiqueBlockerLinesWithoutLevel": "{count, plural, one{{count} ligne sans niveau} other{{count} lignes sans niveau}}",
-  "@boutiqueBlockerLinesWithoutLevel": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueBlockerMixedCurrency": "Devises mélangées",
   "boutiqueEmptyCatalogTitle": "Aucun article au catalogue",
   "boutiqueEmptyCatalogMessage": "La boutique n'a pas encore d'article. Créez-en un dans le catalogue pour pouvoir encaisser une vente.",
   "boutiqueWithheldCatalogTitle": "Catalogue non communiqué",
   "boutiqueWithheldCatalogMessage": "Votre compte n'a pas le droit de lire le catalogue de la boutique. Demandez-le à la direction : sans lui, aucun article ne peut être vendu depuis ce poste.",
-  "boutiqueNoMatchTitle": "Aucun article ne correspond",
-  "boutiqueNoMatchMessage": "Rien pour « {query} » dans « {family} ». Élargissez la recherche.",
-  "@boutiqueNoMatchMessage": {
-    "placeholders": {
-      "query": {
-        "type": "String"
-      },
-      "family": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueNoMatchMessageAll": "Rien pour « {query} ». Élargissez la recherche.",
-  "@boutiqueNoMatchMessageAll": {
-    "placeholders": {
-      "query": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueResetFilters": "Réinitialiser les filtres",
-  "boutiqueUnsellableNotice": "{count, plural, one{{count} article de ce catalogue n'est pas vendable depuis cette version de l'application.} other{{count} articles de ce catalogue ne sont pas vendables depuis cette version de l'application.}}",
-  "@boutiqueUnsellableNotice": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "boutiqueErrorNetworkTitle": "Pas de connexion",
   "boutiqueErrorNetwork": "Le catalogue n'a pas pu être lu. Le panier en cours est conservé : une coupure ne fait pas perdre une vente en composition.",
   "boutiqueErrorUnauthorizedTitle": "Session expirée",
@@ -5986,22 +5873,6 @@
       }
     }
   },
-  "boutiqueBeneficiaryEyebrow": "Bénéficiaire de la ligne",
-  "boutiqueBeneficiaryTitle": "Désigner un élève",
-  "boutiqueBeneficiaryHint": "Le niveau de l'élève résout le prix automatiquement — vous ne saisissez jamais de montant.",
-  "boutiqueBeneficiarySearchLabel": "Nom, post-nom ou prénom",
-  "boutiqueBeneficiarySearchPlaceholder": "ex. Dylan Ndombo",
-  "boutiqueBeneficiaryTooShort": "Tapez au moins 2 lettres, ou passez par « Par niveau ».",
-  "boutiqueBeneficiaryNoResult": "Aucun élève ne correspond à « {query} ». Vérifiez l'orthographe ou cherchez par niveau.",
-  "@boutiqueBeneficiaryNoResult": {
-    "placeholders": {
-      "query": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueBeneficiaryPickLevel": "Choisissez un niveau pour voir ses élèves.",
-  "boutiqueBeneficiaryLevelEmpty": "Aucun élève inscrit à ce niveau.",
   "boutiqueBeneficiaryNotSynced": "Inscription pas encore synchronisée — vendez au niveau, sans bénéficiaire : le prix est le même.",
   "boutiqueBeneficiaryNoLevel": "Cette inscription ne porte pas de niveau — vendez au niveau, sans bénéficiaire.",
   "boutiqueBeneficiaryLoadFailed": "La liste des élèves n'a pas pu être lue.",
@@ -6014,37 +5885,6 @@
     }
   },
   "boutiquePayerUse": "Utiliser",
-  "boutiqueConfirmEyebrow": "Encaissement comptant",
-  "boutiqueConfirmTitle": "Confirmer la vente",
-  "boutiqueSaleDateLabel": "Date de la vente",
-  "boutiqueSaleDateBackdated": "Vente antidatée — la date figurera sur le ticket.",
-  "boutiqueConfirmDate": "Date",
-  "boutiqueConfirmPayer": "Payeur",
-  "boutiqueConfirmPhone": "Téléphone",
-  "boutiqueConfirmArticles": "Articles",
-  "boutiqueConfirmMethod": "Moyen",
-  "boutiqueConfirmMethodCash": "Espèces",
-  "boutiqueConfirmAmountReceived": "Montant reçu",
-  "boutiqueConfirmNotice": "Le total est payé en une fois : pas de paiement partiel, pas de créance boutique.",
-  "boutiqueConfirmNewPayerPrefix": "Ce payeur est nouveau : son numéro et son identité entrent au répertoire avec la vente.",
-  "boutiqueConfirmOfflineSuffix": "Hors ligne : la vente est enregistrée, et le ticket s'imprimera depuis sa fiche une fois le reçu scellé à la synchronisation.",
-  "boutiqueConfirmCancel": "Annuler",
-  "boutiqueConfirmAction": "Encaisser {total}",
-  "@boutiqueConfirmAction": {
-    "placeholders": {
-      "total": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueSaleRecorded": "Vente encaissée · {total}",
-  "@boutiqueSaleRecorded": {
-    "placeholders": {
-      "total": {
-        "type": "String"
-      }
-    }
-  },
   "boutiqueSaleFailed": "La vente n'a pas pu être enregistrée. Rien n'a été encaissé — réessayez.",
   "editiqueViewerSaleReceiptTitle": "Reçu de vente",
   "documentsHintSaleReceipt": "Reçu d'une vente de la boutique. Il ne concerne ni le minerval ni les frais scolaires, et se retrouve depuis la caisse — pas depuis le dossier d'un élève.",
@@ -6057,115 +5897,12 @@
   "boutiqueTicketSizePrefix": "T.",
   "boutiqueTicketUnitSuffix": "/u",
   "boutiqueTicketNoRefundNotice": "Aucun remboursement après remise de l'article.",
-  "boutiqueReceiptBannerTitle": "Vente encaissée · {total}",
-  "@boutiqueReceiptBannerTitle": {
-    "placeholders": {
-      "total": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueReceiptBannerAwaiting": "Reçu en cours de scellement : le ticket s'imprime dès son numéro.",
-  "boutiqueReceiptBannerDeferred": "Reçu pas encore scellé : le ticket s'imprimera depuis la fiche de la vente, après la synchronisation.",
-  "boutiqueReceiptBannerSealed": "{reference} · scellé",
-  "@boutiqueReceiptBannerSealed": {
-    "placeholders": {
-      "reference": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueReceiptPrint": "Imprimer",
-  "boutiqueReceiptNewSale": "Nouvelle vente",
   "boutiqueReceiptPrintFailed": "Le ticket n'a pas pu être imprimé. La vente est enregistrée — vous pouvez réessayer.",
   "boutiqueReceiptPrinted": "Ticket imprimé.",
-  "boutiqueOpenCart": "Voir le panier",
   "boutiqueOpenCartWithCount": "Voir le panier, {count, plural, one{{count} article} other{{count} articles}}",
-  "boutiqueCartPageEyebrow": "Boutique ▸ Panier",
-  "boutiqueBackToCatalog": "Retour au catalogue",
-  "boutiqueAddToCart": "Ajouter au panier",
-  "boutiqueAddOneMore": "Ajouter un {article}",
-  "boutiqueRemoveOne": "Retirer un {article}",
-  "boutiqueSuccessTitle": "Vente encaissée",
-  "boutiqueSuccessMessage": "Le client a payé {total} en espèces. Remettez-lui son ticket.",
-  "boutiqueSuccessDone": "Terminer",
-  "@boutiqueAddOneMore": {
-    "placeholders": {
-      "article": {
-        "type": "String"
-      }
-    }
-  },
-  "@boutiqueRemoveOne": {
-    "placeholders": {
-      "article": {
-        "type": "String"
-      }
-    }
-  },
-  "@boutiqueSuccessMessage": {
-    "placeholders": {
-      "total": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueHistoryArticleCount": "{count, plural, one{{count} article} other{{count} articles}}",
-  "boutiqueHistoryPendingBadge": "En attente",
-  "boutiqueHistoryPayerUnknown": "Payeur non renseigné",
-  "boutiqueHistorySaleTime": "{time} · {reference}",
-  "@boutiqueHistoryArticleCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@boutiqueHistorySaleTime": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      },
-      "reference": {
-        "type": "String"
-      }
-    }
-  },
   "boutiqueHistoryErrorServerTitle": "Vente illisible",
   "boutiqueHistoryErrorServer": "La vente n'a pas pu être relue sur ce poste. Réessayez ; elle n'est pas perdue — elle est écrite en base, c'est sa relecture qui a échoué.",
   "boutiqueHistoryErrorNetwork": "Une vente se relit en local et n'a pas besoin du réseau. Réessayez ; si elle ne revient pas, c'est la base locale qui est en cause.",
-  "boutiqueDashboardEyebrow": "Boutique ▸ Tableau de bord",
-  "boutiqueDashboardTitle": "Tableau de bord",
-  "boutiqueDashboardSubtitleDay": "Ventes au comptant du {day}",
-  "@boutiqueDashboardSubtitleDay": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueDashboardSubtitleToday": "Ventes au comptant d'aujourd'hui · {day}",
-  "@boutiqueDashboardSubtitleToday": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueDashboardSubtitleRange": "Ventes au comptant sur {days} jours · du {from} au {to}",
-  "@boutiqueDashboardSubtitleRange": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      },
-      "from": {
-        "type": "String"
-      },
-      "to": {
-        "type": "String"
-      }
-    }
-  },
   "dashboardPeriodToday": "Aujourd'hui",
   "dashboardPeriodWeek": "Cette semaine",
   "dashboardPeriodMonth": "Ce mois",
@@ -6174,414 +5911,10 @@
   "dashboardRangeFieldFrom": "Du",
   "dashboardRangeFieldTo": "Au",
   "dashboardPeriodA11y": "Période du tableau de bord",
-  "boutiqueDashboardOpenTill": "Ouvrir la caisse",
-  "boutiqueDashboardCachedBadge": "Hors ligne — chiffres du {date}",
-  "@boutiqueDashboardCachedBadge": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueDashboardProvisionalNotice": "{count, plural, =0{Aucun ticket provisoire} one{1 ticket provisoire en attente de synchronisation} other{{count} tickets provisoires en attente de synchronisation}} — encaissés sur ce poste pour {amounts}. Ils ne sont pas encore comptés ici : ils le seront une fois reçus par le serveur, avec leur reçu scellé.",
-  "@boutiqueDashboardProvisionalNotice": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "amounts": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueDashboardTopRank": "{rank}. {label}",
-  "@boutiqueDashboardTopRank": {
-    "placeholders": {
-      "rank": {
-        "type": "int"
-      },
-      "label": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueDashboardQuoted": "« {text} »",
-  "@boutiqueDashboardQuoted": {
-    "placeholders": {
-      "text": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueDashboardRefresh": "Actualiser",
-  "boutiqueDashboardKpiRevenue": "Recettes",
-  "boutiqueDashboardKpiSales": "Ventes",
-  "boutiqueDashboardKpiAverageBasket": "Panier moyen",
-  "boutiqueDashboardKpiArticles": "Articles vendus",
-  "boutiqueDashboardKpiPrevious": "vs {amounts} la période précédente",
-  "@boutiqueDashboardKpiPrevious": {
-    "placeholders": {
-      "amounts": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueDashboardKpiDelta": "{delta} vs période précédente",
-  "@boutiqueDashboardKpiDelta": {
-    "placeholders": {
-      "delta": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueDashboardKpiNoComparable": "Pas de période comparable avant la rentrée",
-  "boutiqueDashboardKpiNone": "—",
-  "boutiqueDashboardChartHourly": "Recettes heure par heure",
-  "boutiqueDashboardChartDaily": "Recettes jour par jour",
-  "boutiqueDashboardChartMonthly": "Recettes mois par mois",
-  "boutiqueDashboardChartSubtitle": "Ce qui a été vendu, au jour de la vente",
-  "boutiqueDashboardChartA11y": "{title} : {count} barres, maximum {amount} ({label})",
-  "@boutiqueDashboardChartA11y": {
-    "placeholders": {
-      "title": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      },
-      "amount": {
-        "type": "String"
-      },
-      "label": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueDashboardHourLabel": "{hour} h",
-  "@boutiqueDashboardHourLabel": {
-    "placeholders": {
-      "hour": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueDashboardCurrencyA11y": "Devise affichée",
-  "boutiqueDashboardFamiliesTitle": "Par famille",
-  "boutiqueDashboardFamiliesSubtitle": "Ce que pèse chaque famille du catalogue",
-  "boutiqueDashboardFamilyMeta": "{percent} % du total · {count, plural, =0{aucun article} one{1 article} other{{count} articles}}",
-  "@boutiqueDashboardFamilyMeta": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueDashboardFamilyUnknown": "Autre",
-  "boutiqueDashboardTopTitle": "Articles les plus vendus",
-  "boutiqueDashboardTopSubtitle": "Classés par quantité · touchez un article pour voir les élèves",
-  "boutiqueDashboardTopQuantity": "× {count}",
-  "@boutiqueDashboardTopQuantity": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueDashboardTopA11y": "Voir les élèves ayant reçu {article}",
-  "@boutiqueDashboardTopA11y": {
-    "placeholders": {
-      "article": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueDashboardFooterNote": "Les ventes boutique sont réglées comptant : elles n'entrent ni dans l'attendu ni dans le taux de recouvrement, et n'apparaissent pas sur le relevé de l'élève.",
-  "boutiqueDashboardEmptyTitleToday": "Aucune vente aujourd'hui",
-  "boutiqueDashboardEmptyTitleDay": "Aucune vente le {day}",
-  "@boutiqueDashboardEmptyTitleDay": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueDashboardEmptyTitleRange": "Aucune vente sur {days} jours",
-  "@boutiqueDashboardEmptyTitleRange": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueDashboardEmptyWiden": "Rien d'encaissé sur cette période. Élargissez la période ou ouvrez la caisse pour enregistrer une vente.",
-  "boutiqueDashboardEmptyFirst": "Les ventes apparaîtront ici dès le premier reçu.",
   "boutiqueDashboardErrorServerTitle": "Chiffres indisponibles",
   "boutiqueDashboardErrorServer": "Le serveur n'a pas pu calculer les chiffres de la boutique. Réessayez ; aucune vente n'est perdue.",
   "boutiqueDashboardErrorNetwork": "Les chiffres de la boutique se calculent sur le serveur, et aucune photo n'est encore gardée sur ce poste. Réessayez une fois la connexion revenue.",
-  "boutiqueBeneficiariesTitle": "Élèves concernés",
-  "boutiqueBeneficiariesSubtitleAll": "Bénéficiaires des achats · {count, plural, =0{aucun élève} one{1 élève} other{{count} élèves}}",
-  "@boutiqueBeneficiariesSubtitleAll": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueBeneficiariesSubtitleArticle": "Ont reçu « {article} » · {count, plural, =0{aucun élève} one{1 élève} other{{count} élèves}}",
-  "@boutiqueBeneficiariesSubtitleArticle": {
-    "placeholders": {
-      "article": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueBeneficiariesSearchLabel": "Élève",
-  "boutiqueBeneficiariesSearchHint": "Chercher un élève…",
-  "boutiqueBeneficiariesArticleLabel": "Article",
-  "boutiqueBeneficiariesClassLabel": "Classe",
-  "boutiqueBeneficiariesAllArticles": "Tous les articles",
-  "boutiqueBeneficiariesAllClasses": "Toutes les classes",
-  "boutiqueBeneficiariesNoClass": "Sans classe",
-  "boutiqueBeneficiariesLastPurchase": "{classLabel} · dernier achat {date}",
-  "@boutiqueBeneficiariesLastPurchase": {
-    "placeholders": {
-      "classLabel": {
-        "type": "String"
-      },
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueBeneficiariesArticleChip": "{quantity}× {label}",
-  "@boutiqueBeneficiariesArticleChip": {
-    "placeholders": {
-      "quantity": {
-        "type": "int"
-      },
-      "label": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueBeneficiariesSizes": "T. {sizes}",
-  "@boutiqueBeneficiariesSizes": {
-    "placeholders": {
-      "sizes": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueBeneficiariesShowAll": "Voir les {count} élèves",
-  "@boutiqueBeneficiariesShowAll": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueBeneficiariesCollapse": "Réduire",
-  "boutiqueBeneficiariesLoadMore": "Charger la suite",
-  "boutiqueBeneficiariesLoadMoreOffline": "Connexion perdue : la suite de la liste n'a pas pu être chargée.",
-  "boutiqueBeneficiariesLoadMoreForbidden": "Vous n'avez plus accès à cette liste : la suite n'a pas été chargée.",
-  "boutiqueBeneficiariesLoadMoreUnauthorized": "Session expirée : reconnectez-vous pour charger la suite.",
-  "boutiqueBeneficiariesLoadMoreFailed": "La suite de la liste n'a pas pu être chargée.",
-  "boutiqueBeneficiariesWalkIn": "{count, plural, =0{Aucun achat sans élève désigné.} one{1 achat sans élève désigné (niveau choisi à la caisse) n'est pas listé ici.} other{{count} achats sans élève désigné (niveau choisi à la caisse) ne sont pas listés ici.}}",
-  "@boutiqueBeneficiariesWalkIn": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueBeneficiariesPartial": "Hors ligne : recherche faite sur les {count} élèves gardés sur ce poste, la liste complète reviendra avec le réseau.",
-  "@boutiqueBeneficiariesPartial": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueBeneficiariesEmptyTitle": "Aucun élève ne correspond",
-  "boutiqueBeneficiariesEmptyFiltered": "Aucun élève ne correspond sur cette période : {filters}.",
-  "@boutiqueBeneficiariesEmptyFiltered": {
-    "placeholders": {
-      "filters": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueBeneficiariesEmptyNone": "Aucun achat de la période ne désigne un élève.",
-  "boutiqueBeneficiariesReset": "Réinitialiser les filtres",
-  "boutiqueLatestSalesColumnDate": "Date",
-  "boutiqueLatestSalesColumnReceipt": "Reçu",
-  "boutiqueLatestSalesColumnAmount": "Montant",
-  "boutiqueLatestSalesOpen": "Revoir la vente",
-  "boutiqueBeneficiariesColumnStudent": "Élève",
-  "boutiqueBeneficiariesColumnArticles": "Articles reçus",
-  "boutiqueBeneficiariesColumnLastPurchase": "Dernier achat",
-  "boutiqueBeneficiariesColumnAmount": "Montant",
-  "boutiqueSalesTitle": "Ventes de la période",
-  "boutiqueSalesSubtitle": "{count, plural, =0{Aucune vente} one{{count} vente} other{{count} ventes}} — touchez-en une pour la revoir ou la réimprimer",
-  "@boutiqueSalesSubtitle": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueSalesFilterLabel": "Filtrer par",
-  "boutiqueSalesFilterSemantics": "Critère de filtre des ventes",
-  "boutiqueSalesFilterFamily": "Type d'article",
-  "boutiqueSalesFilterClass": "Classe",
-  "boutiqueSalesAllFamilies": "Tous les types",
-  "boutiqueSalesAllClasses": "Toutes les classes",
-  "boutiqueSalesColumnStudents": "Élève(s)",
-  "boutiqueSalesPayer": "Payeur : {name}",
-  "@boutiqueSalesPayer": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueSalesAnonymous": "Vente anonyme",
-  "boutiqueSalesStudentUnknown": "Élève introuvable",
-  "boutiqueSalesNoClass": "Sans classe",
-  "boutiqueSalesReceiptPending": "Reçu non émis",
-  "boutiqueSalesCount": "{count, plural, one{{count} vente} other{{count} ventes}}",
-  "@boutiqueSalesCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueSalesUnit": "ventes",
-  "boutiqueSalesEmptyTitle": "Aucune vente",
-  "boutiqueSalesEmptyNone": "Aucune vente sur cette période.",
-  "boutiqueSalesEmptyFiltered": "Aucune vente de la période pour « {filter} ».",
-  "@boutiqueSalesEmptyFiltered": {
-    "placeholders": {
-      "filter": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueSalesReset": "Retirer le filtre",
-  "boutiqueSalesProvisionalNote": "{count, plural, one{{count} vente pas encore envoyée n'apparaît ni ici ni dans le PDF.} other{{count} ventes pas encore envoyées n'apparaissent ni ici ni dans le PDF.}}",
-  "@boutiqueSalesProvisionalNote": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueSalesReportDownload": "Télécharger le PDF",
-  "boutiqueSalesReportTooltip": "Toutes les ventes de la période, filtre compris, en PDF",
-  "boutiqueSalesReportPreparing": "Préparation…",
-  "boutiqueSalesReportWaiting": "Patientez…",
-  "boutiqueSalesReportTitle": "Ventes de la boutique",
-  "boutiqueSalesReportBusy": "Un rapport est déjà en préparation. Réessayez dans {seconds} s.",
-  "@boutiqueSalesReportBusy": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueSalesReportForbidden": "Vous n'avez pas accès aux ventes de la boutique.",
-  "boutiqueSalesReportTooLarge": "{lines} ventes, au-delà des {cap} du rapport : resserrez la période ou ajoutez un filtre.",
-  "@boutiqueSalesReportTooLarge": {
-    "placeholders": {
-      "lines": {
-        "type": "int"
-      },
-      "cap": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueSalesReportFailed": "Le rapport des ventes n'a pas pu être préparé.",
-  "boutiqueLatestSalesNewSale": "Nouvelle vente",
-  "boutiqueClearEyebrow": "Boutique ▸ Panier",
-  "boutiqueClearTitle": "Vider le panier ?",
-  "boutiqueClearMessage": "Les lignes composées et l'identité du payeur seront effacées. Rien n'a encore été encaissé — il n'y a donc rien à annuler côté argent.",
-  "boutiqueClearLinesSummary": "{count, plural, one{{count} article} other{{count} articles}} au panier",
-  "boutiqueClearPayerSummary": "Payeur saisi : {payer}",
-  "boutiqueClearCancel": "Garder le panier",
-  "boutiqueClearConfirm": "Vider",
-  "@boutiqueClearLinesSummary": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@boutiqueClearPayerSummary": {
-    "placeholders": {
-      "payer": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueSuccessEyebrow": "Boutique ▸ Encaissement",
-  "boutiqueSaleDetailEyebrow": "Boutique ▸ Vente",
-  "boutiqueSaleDetailTitle": "Détail de la vente",
-  "boutiqueSaleDetailBack": "Retour au tableau de bord",
-  "boutiqueSaleDetailPayer": "Payeur",
-  "boutiqueSaleDetailPhone": "Téléphone",
-  "boutiqueSaleDetailSoldAt": "Encaissée le",
-  "boutiqueSaleDetailCollectedBy": "Encaissé par",
-  "boutiqueSaleDetailCollectedByUnknown": "Caissier non renseigné",
-  "boutiqueSaleDetailReceipt": "Reçu",
-  "boutiqueSaleDetailLines": "Articles vendus",
-  "boutiqueSaleDetailStudents": "Élèves servis",
-  "boutiqueSaleDetailStudentUnknown": "Élève introuvable sur cette tablette",
-  "boutiqueSaleDetailStudentNoClass": "Classe inconnue",
-  "boutiqueSaleDetailBeneficiary": "pour {name}",
-  "boutiqueSaleDetailSizePrefix": "Taille {size}",
-  "boutiqueSaleDetailPrintTicket": "Imprimer le ticket",
-  "boutiqueSaleDetailReprintTicket": "Réimprimer le ticket",
-  "boutiqueSaleDetailTicketPrintedAt": "Ticket imprimé le {date}",
-  "boutiqueSaleDetailTicketAwaitingNumber": "Le ticket s'imprimera dès que le reçu aura son numéro.",
-  "boutiqueSaleDetailTicketNeverPrinted": "Ticket jamais imprimé depuis cette tablette.",
-  "boutiqueSaleDetailOpenReceipt": "Ouvrir le reçu scellé",
-  "boutiqueSaleDetailReceiptPending": "Le reçu sera scellé à la synchronisation : le ticket s'imprime avec son numéro.",
-  "boutiqueSaleDetailClaimReceipt": "Réclamer le reçu scellé",
-  "boutiqueSaleDetailClaimReceiptFailed": "Le reçu n'a pas pu être réclamé. Le ticket fait foi, et la réclamation peut être refaite sans risque.",
-  "boutiqueSaleDetailReceiptNumberMissing": "Le reçu est scellé mais son numéro n'a pas été communiqué : la référence ci-dessus reste provisoire. Réclamez-le pour obtenir le numéro définitif.",
   "boutiqueSaleDetailReceiptTitle": "Reçu de vente",
-  "boutiqueSaleDetailNotFoundTitle": "Vente introuvable",
-  "boutiqueSaleDetailNotFound": "Cette vente n'est plus dans la base locale de cet établissement. Rien n'est perdu côté serveur si elle y était déjà partie.",
-  "boutiqueSaleDetailPendingNotice": "Cette vente n'est pas encore partie au serveur. Elle partira à la prochaine synchronisation, sans intervention.",
-  "@boutiqueSaleDetailBeneficiary": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@boutiqueSaleDetailSizePrefix": {
-    "placeholders": {
-      "size": {
-        "type": "String"
-      }
-    }
-  },
-  "@boutiqueSaleDetailTicketPrintedAt": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
   "@boutiqueOpenCartWithCount": {
     "placeholders": {
       "count": {
@@ -8770,10 +8103,6 @@
   "evalSaisieDiscardMessage": "Les notes saisies et non enregistrées seront perdues.",
   "@evalSaisieDiscardMessage": {
     "description": "Confirmation d'abandon : notes non enregistrées."
-  },
-  "boutiqueCartDiscardMessage": "Le panier en cours sera vidé.",
-  "@boutiqueCartDiscardMessage": {
-    "description": "Confirmation d'abandon : panier boutique non encaissé."
   },
   "communicationEditorDiscardMessage": "Le communiqué en cours de rédaction n'est pas enregistré. Vos modifications seront perdues.",
   "@communicationEditorDiscardMessage": {
@@ -17808,5 +17137,956 @@
   "docDoneOther": "Prêt : {document}",
   "@docDoneOther": {"placeholders": {"document": {"type": "String"}}},
   "docOtherFinished": "L’autre génération est finie : la vôtre peut partir.",
-  "docRegenerateBusy": "Une génération est déjà en cours. Régénérez ce document quand elle sera finie."
+  "docRegenerateBusy": "Une génération est déjà en cours. Régénérez ce document quand elle sera finie.",
+  "boutiquePosOvertitle": "Boutique · point de vente",
+  "boutiquePosTitle": "Point de vente",
+  "boutiquePosSubtitle": "Choisissez les articles, attachez chaque article à son élève, encaissez comptant. Le reçu sort tout de suite.",
+  "boutiquePosSaleMark": "Vente du {date} · heure fixée à l'encaissement",
+  "@boutiquePosSaleMark": {"placeholders": {"date": {"type": "DateTime", "format": "yMMMMEEEEd"}}},
+  "boutiquePosSaleMarkBy": "Vente du {date} · heure fixée à l'encaissement · {cashier}",
+  "@boutiquePosSaleMarkBy": {"placeholders": {"cashier": {"type": "String"}, "date": {"type": "DateTime", "format": "yMMMMEEEEd"}}},
+  "boutiquePosCartEmpty": "Panier vide",
+  "boutiquePosCartCount": "Panier · {n, plural, one{{n} article} other{{n} articles}}",
+  "@boutiquePosCartCount": {"placeholders": {"n": {"type": "int"}}},
+  "boutiquePosArticles": "{n, plural, one{{n} article} other{{n} articles}}",
+  "@boutiquePosArticles": {"placeholders": {"n": {"type": "int"}}},
+  "boutiquePosUnpriced": "+ {n} à prix selon élève",
+  "@boutiquePosUnpriced": {"placeholders": {"n": {"type": "int"}}},
+  "boutiquePosSeeCart": "Voir le panier",
+  "boutiquePosSearch": "Chercher un article…",
+  "boutiquePosSearchClear": "Effacer la recherche",
+  "boutiquePosAll": "Tout",
+  "boutiquePosByLevel": "selon niveau",
+  "boutiquePosInStock": "{n} en stock",
+  "@boutiquePosInStock": {"placeholders": {"n": {"type": "int"}}},
+  "boutiquePosInStockLow": "{n} en stock · bas",
+  "@boutiquePosInStockLow": {"placeholders": {"n": {"type": "int"}}},
+  "boutiquePosInStockGaps": "{n} en stock · tailles manquantes",
+  "@boutiquePosInStockGaps": {"placeholders": {"n": {"type": "int"}}},
+  "boutiquePosOut": "Rupture",
+  "boutiquePosUntracked": "Hors stock",
+  "boutiquePosUncounted": "Stock non compté",
+  "boutiquePosNoMatchTitle": "Aucun article",
+  "boutiquePosNoMatch": "Aucun article ne correspond à cette recherche.",
+  "boutiquePosUniquePrice": "Prix unique {price}",
+  "@boutiquePosUniquePrice": {"placeholders": {"price": {"type": "String"}}},
+  "boutiquePosLevelPrice": "Prix selon le niveau : {range} · la taille ne change pas le prix",
+  "@boutiquePosLevelPrice": {"placeholders": {"range": {"type": "String"}}},
+  "boutiquePosLevelPriceNoSize": "Prix selon le niveau : {range}",
+  "@boutiquePosLevelPriceNoSize": {"placeholders": {"range": {"type": "String"}}},
+  "boutiquePosFamilyByAge": "{family} · tailles par âge",
+  "@boutiquePosFamilyByAge": {"placeholders": {"family": {"type": "String"}}},
+  "boutiquePosFamilyByLetter": "{family} · tailles S à XL",
+  "@boutiquePosFamilyByLetter": {"placeholders": {"family": {"type": "String"}}},
+  "boutiquePosQuantityBySize": "Quantité par taille",
+  "boutiquePosQuantity": "Quantité",
+  "boutiquePosNothingSelected": "Rien de sélectionné",
+  "boutiquePosSelected": "{n, plural, one{{n} article sélectionné} other{{n} articles sélectionnés}}",
+  "@boutiquePosSelected": {"placeholders": {"n": {"type": "int"}}},
+  "boutiquePosAvailable": "{n, plural, one{{n} disponible} other{{n} disponibles}}",
+  "@boutiquePosAvailable": {"placeholders": {"n": {"type": "int"}}},
+  "boutiquePosAvailableLater": "{n, plural, one{{n} disponible} other{{n} disponibles}} · {later} à remettre",
+  "@boutiquePosAvailableLater": {"placeholders": {"later": {"type": "int"}, "n": {"type": "int"}}},
+  "boutiquePosOutSellable": "Rupture · vendable, à remettre",
+  "boutiquePosInCart": "{n} au panier",
+  "@boutiquePosInCart": {"placeholders": {"n": {"type": "int"}}},
+  "boutiquePosAddLater": "{n, plural, one{{n} article sera encaissé maintenant et remis} other{{n} articles seront encaissés maintenant et remis}} au réassort. Prévenez le parent.",
+  "@boutiquePosAddLater": {"placeholders": {"n": {"type": "int"}}},
+  "boutiquePosForWhom": "Pour quel élève ?",
+  "boutiquePosOptionalHere": "facultatif ici",
+  "boutiquePosChooseStudent": "Choisir l'élève",
+  "boutiquePosChooseStudentPrice": "Choisir l'élève (fixe le prix)",
+  "boutiquePosStudentLater": "Vous pourrez aussi l'indiquer ligne par ligne dans le panier.",
+  "boutiquePosTimesPrice": "{n} × {price} = {total}",
+  "@boutiquePosTimesPrice": {"placeholders": {"n": {"type": "int"}, "price": {"type": "String"}, "total": {"type": "String"}}},
+  "boutiquePosTimesLevel": "{n} × prix selon niveau",
+  "@boutiquePosTimesLevel": {"placeholders": {"n": {"type": "int"}}},
+  "boutiquePosAfterAdd": "Panier après ajout : {total}",
+  "@boutiquePosAfterAdd": {"placeholders": {"total": {"type": "String"}}},
+  "boutiquePosPriceWithStudent": "(prix fixé avec l'élève)",
+  "boutiquePosAdd": "Ajouter {n} au panier",
+  "@boutiquePosAdd": {"placeholders": {"n": {"type": "int"}}},
+  "boutiquePosAdded": "{n, plural, one{{n} {article} ajouté} other{{n} {article} ajoutés}} au panier · {total}",
+  "@boutiquePosAdded": {"placeholders": {"article": {"type": "String"}, "n": {"type": "int"}, "total": {"type": "String"}}},
+  "boutiquePosCancel": "Annuler",
+  "boutiquePosCart": "Panier",
+  "boutiquePosClear": "Vider",
+  "boutiquePosCartHint": "Touchez un article pour l'ajouter.\nChaque article se rattache à son élève.",
+  "boutiquePosLinePrice": "{price} × {n}",
+  "@boutiquePosLinePrice": {"placeholders": {"n": {"type": "int"}, "price": {"type": "String"}}},
+  "boutiquePosLineByLevel": "Prix selon le niveau",
+  "boutiquePosLineLater": "{n} à remettre",
+  "@boutiquePosLineLater": {"placeholders": {"n": {"type": "int"}}},
+  "boutiquePosStudent": "Élève",
+  "boutiquePosStudentRemove": "Retirer {student}",
+  "@boutiquePosStudentRemove": {"placeholders": {"student": {"type": "String"}}},
+  "boutiquePosOrLevel": "ou niveau…",
+  "boutiquePosNoLevel": "Aucun niveau",
+  "boutiquePosRemoveLine": "Retirer {article}",
+  "@boutiquePosRemoveLine": {"placeholders": {"article": {"type": "String"}}},
+  "boutiquePosLater": "{n, plural, one{{n} article à remettre} other{{n} articles à remettre}}",
+  "@boutiquePosLater": {"placeholders": {"n": {"type": "int"}}},
+  "boutiquePosLaterNote": ": la vente est encaissée maintenant, l'article sera remis au réassort. Prévenez le parent.",
+  "boutiquePosDollars": "Dollars",
+  "boutiquePosFrancs": "Francs",
+  "boutiquePosDollarPrices": "Prix en dollars, payés en",
+  "boutiquePosFrancPrices": "Prix en francs, payés en",
+  "boutiquePosBoth": "Les deux",
+  "boutiquePosGivenDollars": "Donné en dollars",
+  "boutiquePosRestFrancs": "Reste en francs",
+  "boutiquePosMissingDollars": "le montant donné en dollars",
+  "boutiquePosDollarsCoverAll": "les dollars donnés couvrent tout le prix : choisissez « Dollars »",
+  "boutiquePosClearTitle": "Vider le panier ?",
+  "boutiquePosClearBody": "{articles}, les élèves et le payeur seront effacés.",
+  "@boutiquePosClearBody": {"placeholders": {"articles": {"type": "String"}}},
+  "boutiquePosClearKeep": "Garder le panier",
+  "boutiquePosStudentMore": "D’autres élèves correspondent. Précisez le nom ou choisissez une classe.",
+  "boutiquePosTooSmall": "un montant assez grand pour des francs (moins de 250 FC : encaissez en dollars)",
+  "boutiquePosNoRate": "Taux du jour non saisi",
+  "boutiquePosDue": "À encaisser",
+  "boutiquePosGridPrice": "prix grille {price}",
+  "@boutiquePosGridPrice": {"placeholders": {"price": {"type": "String"}}},
+  "boutiquePosDayRate": "taux du jour {rate}",
+  "@boutiquePosDayRate": {"placeholders": {"rate": {"type": "String"}}},
+  "boutiquePosRounding": "arrondi à 500 FC : {delta}",
+  "@boutiquePosRounding": {"placeholders": {"delta": {"type": "String"}}},
+  "boutiquePosReceived": "Montant reçu (facultatif)",
+  "boutiquePosChange": "Monnaie à rendre",
+  "boutiquePosShort": "Il manque",
+  "boutiquePosNamePayer": "Nommer le payeur (facultatif)",
+  "boutiquePosWalkIn": "Client de passage, sans nom",
+  "boutiquePosPayerNote": "Le reçu est nominatif au payeur ; les élèves bénéficiaires s'attachent à chaque ligne.",
+  "boutiquePosCollect": "Encaisser {amount}",
+  "@boutiquePosCollect": {"placeholders": {"amount": {"type": "String"}}},
+  "boutiquePosCollectPlain": "Encaisser",
+  "boutiquePosMissing": "Il manque : {list}",
+  "@boutiquePosMissing": {"placeholders": {"list": {"type": "String"}}},
+  "boutiquePosMissingLines": "{n, plural, one{{n} ligne sans élève ni niveau} other{{n} lignes sans élève ni niveau}}",
+  "@boutiquePosMissingLines": {"placeholders": {"n": {"type": "int"}}},
+  "boutiquePosMissingCash": "Montant reçu insuffisant",
+  "boutiquePosMissingPhone": "Téléphone du payeur incomplet",
+  "boutiquePosNoRight": "Votre compte ne permet pas d'encaisser une vente.",
+  "boutiquePosAmountChanged": "Le montant à encaisser vient de changer. Relisez-le avant d'encaisser.",
+  "boutiquePosStudentHint": "Le niveau de l'élève fixe le prix des articles à prix par niveau.",
+  "boutiquePosStudentSearch": "Nom, post-nom, prénom ou classe",
+  "boutiquePosStudentStart": "Tapez au moins deux lettres ou choisissez une classe.",
+  "boutiquePosStudentNone": "Aucun élève ne correspond.",
+  "boutiquePosDone": "Vente encaissée",
+  "boutiquePosDoneReceipt": "Reçu {number} · {date} à {time}",
+  "@boutiquePosDoneReceipt": {"placeholders": {"date": {"type": "DateTime", "format": "yMd"}, "number": {"type": "String"}, "time": {"type": "DateTime", "format": "Hm"}}},
+  "boutiquePosDonePending": "Reçu en attente de numéro · {date} à {time}",
+  "@boutiquePosDonePending": {"placeholders": {"date": {"type": "DateTime", "format": "yMd"}, "time": {"type": "DateTime", "format": "Hm"}}},
+  "boutiquePosDoneCash": "espèces",
+  "boutiquePosDoneChange": "espèces · monnaie rendue {change}",
+  "@boutiquePosDoneChange": {"placeholders": {"change": {"type": "String"}}},
+  "boutiquePosDoneLater": "Le reçu fait foi : l'article sera remis au réassort, depuis Boutique › Journal des ventes.",
+  "boutiquePosTicketPending": "en attente de numéro",
+  "boutiquePosTicketLater": "à remettre :",
+  "boutiquePosJournal": "Voir au journal",
+  "boutiquePosPrint": "Imprimer",
+  "boutiquePosNewSale": "Nouvelle vente",
+  "shopDashTitle": "Boutique de l’école",
+  "shopDashOvertitle": "Boutique · tableau de bord",
+  "shopDashIntro": "Uniformes, fournitures, activités et actes : ce qui entre en caisse, ce qui reste à remettre aux élèves et ce qui manque en stock.",
+  "shopDashNewSale": "Nouvelle vente",
+  "shopDashPeriodYear": "Cette année",
+  "shopDashSince": "depuis le {day}",
+  "@shopDashSince": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashCaption": "· {detail}",
+  "@shopDashCaption": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashTileRevenue": "Recettes encaissées",
+  "shopDashTileRevenueSub": "{count, plural, =0{0 vente} =1{1 vente} other{{n} ventes}} · chaque caisse dans sa devise",
+  "@shopDashTileRevenueSub": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashTileArticles": "Articles vendus",
+  "shopDashTileArticlesSub": "{count, plural, =0{pour 0 élève} =1{pour 1 élève} other{pour {n} élèves}}",
+  "@shopDashTileArticlesSub": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashTileToDeliver": "À remettre",
+  "shopDashTileToDeliverSub": "{count, plural, =0{aucune vente en attente} =1{1 vente payée, toutes années} other{{n} ventes payées, toutes années}}",
+  "@shopDashTileToDeliverSub": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashTileStock": "Stock à surveiller",
+  "shopDashOutCount": "{count, plural, =0{0 rupture} =1{1 rupture} other{{n} ruptures}}",
+  "@shopDashOutCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashTileStockSub": "{out} · {low} stock bas",
+  "@shopDashTileStockSub": {
+    "placeholders": {
+      "out": {
+        "type": "String"
+      },
+      "low": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashViewsA11y": "Vues du tableau de bord de la boutique",
+  "shopDashJournal": "Journal des ventes",
+  "shopDashTodoSubtitle": "Ce qui demande un geste, du plus urgent au moins urgent.",
+  "shopDashTodoNone": "Rien à traiter : tout est remis, rien ne manque.",
+  "shopDashOverdueTitle": "{count, plural, =1{1 vente à remettre depuis plus de 7 jours} other{{n} ventes à remettre depuis plus de 7 jours}}",
+  "@shopDashOverdueTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashOverdueBody": "Le parent a payé ; l’article attend le réassort.",
+  "shopDashOutTitle": "{count, plural, =1{1 référence en rupture} other{{n} références en rupture}}",
+  "@shopDashOutTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashCancelledTitle": "{count, plural, =1{1 vente annulée sur la période} other{{n} ventes annulées sur la période}}",
+  "@shopDashCancelledTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashGapsTitle": "{count, plural, =1{1 écart d’inventaire} other{{n} écarts d’inventaire}}",
+  "@shopDashGapsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashGapsBody": "Le comptage ne correspond pas au stock attendu.",
+  "shopDashAnomaliesTitle": "{count, plural, =1{1 anomalie à vérifier} other{{n} anomalies à vérifier}}",
+  "@shopDashAnomaliesTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashAnomaliesBody": "Prix, taux ou quantité différents de ce que le serveur attendait.",
+  "shopDashRhythmTitle": "Rythme des recettes",
+  "shopDashRhythmDay": "{detail} · une barre par jour · en rouge sous l’axe : les ventes annulées",
+  "@shopDashRhythmDay": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashRhythmWeek": "{detail} · une barre par semaine · en rouge sous l’axe : les ventes annulées",
+  "@shopDashRhythmWeek": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashLastSevenDays": "7 derniers jours",
+  "shopDashSeeSales": "Cliquer pour voir les ventes",
+  "shopDashNoSale": "Aucune vente sur la période.",
+  "shopDashFamilies": "Par famille",
+  "shopDashFamiliesSub": "Articles vendus · cliquer pour voir les ventes",
+  "shopDashTop": "Articles les plus vendus",
+  "shopDashTopSub": "En quantité · cliquer pour voir les ventes",
+  "shopDashSizes": "Tailles les plus demandées",
+  "shopDashSizesSub": "Pour préparer la prochaine commande",
+  "shopDashSizesAges": "Uniformes, par âge",
+  "shopDashSizesLetters": "Tenue de sport, S à XL",
+  "shopDashSizeCount": "{size} : {count, plural, =0{aucun article} =1{1 article} other{{n} articles}}",
+  "@shopDashSizeCount": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashEmptyTitle": "Aucune vente pour l’instant",
+  "shopDashEmptyBody": "La boutique n’a encore rien encaissé. La première vente se fait au point de vente.",
+  "shopDashEmptyPeriodTitle": "Aucune vente · {period}",
+  "@shopDashEmptyPeriodTitle": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashEmptyPeriodBody": "La boutique n’a rien encaissé sur cette période.",
+  "shopDashOpenTill": "Ouvrir le point de vente",
+  "shopDashErrorNetwork": "Le tableau de bord de la boutique se lit sur le serveur. Vérifiez la connexion puis réessayez.",
+  "shopDashErrorSession": "Votre session a expiré. Reconnectez-vous pour voir la boutique.",
+  "shopDashErrorForbidden": "Votre compte n’a pas les droits pour consulter la boutique. Demandez l’accès à l’administrateur de votre école.",
+  "shopDashOffline": "Hors ligne · chiffres du {at}",
+  "@shopDashOffline": {
+    "placeholders": {
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashUnsent": "{count, plural, =1{1 vente de cet appareil n’est pas encore envoyée} other{{n} ventes de cet appareil ne sont pas encore envoyées}} : {amounts}, non compris dans ces chiffres.",
+  "@shopDashUnsent": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      },
+      "amounts": {
+        "type": "String"
+      }
+    }
+  },
+  "shopJournalSubtitle": "{detail} · {count, plural, =0{0 vente} =1{1 vente} other{{n} ventes}} · {amounts} encaissés",
+  "@shopJournalSubtitle": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      },
+      "amounts": {
+        "type": "String"
+      }
+    }
+  },
+  "shopJournalSubtitleStudents": "{detail} · {count, plural, =0{0 élève} =1{1 élève} other{{n} élèves}}",
+  "@shopJournalSubtitleStudents": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopJournalReport": "Rapport des ventes",
+  "shopJournalBusy": "Préparation…",
+  "shopJournalReportDone": "Rapport prêt",
+  "shopJournalSaved": "Fichier enregistré : {name}",
+  "@shopJournalSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shopJournalSaveFailed": "Le fichier n’a pas pu être préparé. Réessayez.",
+  "shopJournalTooLarge": "{lines} ventes : le fichier s’arrête à {cap}. Resserrez la période ou les filtres.",
+  "@shopJournalTooLarge": {
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      },
+      "cap": {
+        "type": "int"
+      }
+    }
+  },
+  "shopJournalStatusA11y": "Statut des ventes",
+  "shopJournalAll": "Toutes",
+  "shopJournalDelivered": "Remises",
+  "shopJournalToDeliver": "À remettre",
+  "shopJournalCancelled": "Annulées",
+  "shopJournalViewA11y": "Présentation du journal",
+  "shopJournalBySale": "Par vente",
+  "shopJournalByStudent": "Par élève",
+  "shopJournalSearchHint": "Payeur, élève, n° de vente…",
+  "shopJournalFamily": "Famille",
+  "shopJournalClear": "Retirer les filtres",
+  "shopJournalClearChip": "Retirer ce filtre",
+  "shopJournalChipOverdue": "Depuis plus de 7 jours",
+  "shopJournalChipAll": "Toutes les années",
+  "shopJournalChipArticle": "Article choisi",
+  "shopJournalColPayer": "Payeur",
+  "shopJournalColSoldAt": "Vendu le",
+  "shopJournalColSale": "Vente",
+  "shopJournalColItems": "Articles",
+  "shopJournalColAmount": "Montant",
+  "shopJournalColDelivery": "Remise",
+  "shopJournalWalkIn": "Client de passage",
+  "shopJournalFor": "pour {names}",
+  "@shopJournalFor": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "shopJournalNoNumber": "sans numéro",
+  "shopJournalTagDelivered": "Remis",
+  "shopJournalTagAllDelivered": "Tout remis",
+  "shopJournalTagCancelled": "Annulée",
+  "shopJournalTagLeft": "{count, plural, other{{n} à remettre}}",
+  "@shopJournalTagLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopJournalOpen": "Voir la vente {number}",
+  "@shopJournalOpen": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "shopJournalOpenLast": "Voir la dernière vente de {name}",
+  "@shopJournalOpenLast": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shopJournalRange": "{from}–{to} sur {total} {view, select, STUDENT{élèves} other{ventes}}",
+  "@shopJournalRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "view": {
+        "type": "String"
+      }
+    }
+  },
+  "shopJournalEmpty": "Aucune vente ne correspond",
+  "shopJournalEmptyHint": "Changez le statut, un filtre ou la recherche.",
+  "shopJournalLoading": "Chargement du journal des ventes",
+  "shopSaleOvertitle": "Boutique · vente",
+  "shopSaleTitle": "Reçu {number}",
+  "@shopSaleTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "shopSaleTitlePending": "Vente sans numéro de reçu",
+  "shopSaleAt": "{day} à {time}",
+  "@shopSaleAt": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "shopSaleCollected": "Encaissé · espèces",
+  "shopSaleItems": "Articles · {n}",
+  "@shopSaleItems": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopSaleDeliver": "Remettre",
+  "shopSaleDeliverN": "Remettre {n}",
+  "@shopSaleDeliverN": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopSaleDeliveredOn": "Remis le {day}",
+  "@shopSaleDeliveredOn": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "shopSaleWaiting": "À remettre · attend le réassort",
+  "shopSaleDeliverDone": "Article remis",
+  "shopSaleDeliverDoneSub": "{article} sort du stock.",
+  "@shopSaleDeliverDoneSub": {
+    "placeholders": {
+      "article": {
+        "type": "String"
+      }
+    }
+  },
+  "shopSaleDeliverFailed": "L’article n’a pas pu être remis. Réessayez.",
+  "shopSaleDeliverAbsent": "Cette vente n’est pas encore sur cet appareil : synchronisez, puis remettez l’article.",
+  "shopSalePayment": "Paiement",
+  "shopSaleMode": "Mode",
+  "shopSaleModeCash": "Espèces, comptant",
+  "shopSaleTill": "Caisse",
+  "shopSaleListPrice": "Prix grille",
+  "shopSaleListPriceValue": "{amount} au taux de {rate} FC",
+  "@shopSaleListPriceValue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "shopSalePayer": "Payeur",
+  "shopSaleName": "Nom",
+  "shopSalePhone": "Téléphone",
+  "shopSaleTicket": "Ticket",
+  "shopSaleTicketAbsent": "Le ticket s’imprime depuis l’appareil qui a fait la vente, une fois son numéro reçu. Ouvrez le reçu A4.",
+  "shopSaleReceipt": "Reçu A4",
+  "shopSaleReceiptFailed": "Le reçu n’a pas pu être obtenu. Réessayez avec le réseau.",
+  "shopSaleCancelHint": "Seule la Direction peut annuler une vente, le jour même, avec un motif.",
+  "shopSaleCancelOffline": "Sans réseau, une vente ne peut pas être annulée.",
+  "shopSaleCancelNotToday": "Une vente ne s’annule que le jour même.",
+  "shopSaleCancelCashClosed": "La caisse de cette journée est clôturée : la vente ne s’annule plus.",
+  "shopSaleCancelAlready": "Cette vente est déjà annulée.",
+  "shopSaleCancel": "Annuler la vente",
+  "shopSaleCancelTitle": "Annuler cette vente",
+  "shopSaleCancelBody": "La vente n’est pas supprimée : elle reste au journal, barrée. {amounts} ressortent de la caisse et les articles déjà remis reviennent en stock. Pensez à récupérer les articles auprès du parent.",
+  "@shopSaleCancelBody": {
+    "placeholders": {
+      "amounts": {
+        "type": "String"
+      }
+    }
+  },
+  "shopSaleCancelChange": "Reprenez aussi au parent la monnaie rendue : {amount}, qui rentrent en caisse.",
+  "@shopSaleCancelChange": {"placeholders": {"amount": {"type": "String"}}},
+  "shopJournalChange": "Rendu {amount}",
+  "@shopJournalChange": {"placeholders": {"amount": {"type": "String"}}},
+  "shopSaleCancelReason": "Motif (obligatoire)",
+  "shopSaleCancelNote": "Précision (facultatif)",
+  "shopSaleCancelBack": "Revenir",
+  "shopSaleCancelConfirm": "Confirmer l’annulation",
+  "shopSaleCancelDone": "Vente annulée",
+  "shopSaleCancelFailed": "La vente n’a pas pu être annulée. Vérifiez le réseau puis réessayez.",
+  "shopSaleCancelledBy": "Vente annulée le {date} par {name}",
+  "@shopSaleCancelledBy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shopSaleCancelledOn": "Vente annulée le {date}",
+  "@shopSaleCancelledOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "shopSaleReason": "{code, select, WRONG_ARTICLE{Erreur d’article} WRONG_QUANTITY{Erreur de quantité} WRONG_STUDENT{Mauvais élève} PAYER_WITHDREW{Le parent renonce} DUPLICATE{Doublon} other{Autre motif}}",
+  "@shopSaleReason": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "shopAnomalyTitle": "Anomalies à vérifier",
+  "shopAnomalyPrices": "Vendu {applied}, catalogue {expected}",
+  "@shopAnomalyPrices": {"placeholders": {"applied": {"type": "String"}, "expected": {"type": "String"}}},
+  "shopAnomalyNone": "Aucune anomalie sur la période.",
+  "shopAnomalySource": "{source, select, SALE{Vente} DELIVERY{Remise} COUNT{Inventaire} other{Boutique}}",
+  "@shopAnomalySource": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "shopAnomalyType": "{type, select, PRICE_DIVERGENCE{Prix différent du catalogue} CATALOG_UNRESOLVABLE{Prix introuvable au catalogue} RATE_DIVERGENCE{Taux différent de celui de l’école} TENDER_UNDECLARED{Montant reçu non déclaré} SOLD_AT_OUT_OF_YEAR{Date hors de l’année scolaire} SIZE_UNKNOWN{Taille inconnue du stock} DELIVERED_BEYOND_DUE{Remise au-delà de ce qui était dû} DELIVERED_AFTER_CANCELLATION{Remise après annulation} COUNT_DIFFERS_FROM_SERVER{Comptage différent du calcul du serveur} other{Écart à vérifier}}",
+  "@shopAnomalyType": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "boutiqueStockMenu": "Articles et stock",
+  "boutiqueStockOvertitle": "Boutique · articles et stock",
+  "boutiqueStockTitle": "Articles et stock",
+  "boutiqueStockSubtitle": "Le catalogue, ses prix par niveau et le stock taille par taille. Chaque vente fait sortir l'article remis ; chaque réception et chaque inventaire s'écrivent ici.",
+  "boutiqueStockLoading": "Chargement du catalogue et du stock",
+  "boutiqueStockActionCatalog": "Catalogue des prix",
+  "boutiqueStockActionNew": "Nouvel article",
+  "boutiqueStockActionInventory": "Inventaire",
+  "boutiqueStockActionReception": "Réception de stock",
+  "boutiqueStockActionPrices": "Modifier les prix",
+  "boutiqueStockNeedsNetwork": "Hors ligne : ce geste demande une connexion.",
+  "boutiqueStockOfflineNote": "Hors ligne. Réceptions et inventaires sont gardés et partiront au retour du réseau. Les prix et les articles ne se modifient pas.",
+  "boutiqueStockCatalogPreparing": "Préparation…",
+  "boutiqueStockTabArticles": "Articles et stock",
+  "boutiqueStockTabArticlesShort": "Articles",
+  "boutiqueStockTabPrices": "Grille des prix",
+  "boutiqueStockTabPricesShort": "Prix",
+  "boutiqueStockTabMovements": "Mouvements",
+  "boutiqueStockTabsA11y": "Onglets de la page",
+  "boutiqueStockTileAvailable": "Articles en stock",
+  "boutiqueStockTileAvailableDetail": "{tracked, plural, one{{tracked} article suivi} other{{tracked} articles suivis}} · {untracked} hors stock",
+  "@boutiqueStockTileAvailableDetail": {"placeholders": {"tracked": {"type": "int"}, "untracked": {"type": "int"}}},
+  "boutiqueStockTileOut": "En rupture",
+  "boutiqueStockTileOutDetail": "tailles ou articles à 0 disponible",
+  "boutiqueStockTileLow": "Stock bas",
+  "boutiqueStockTileLowDetail": "au seuil d'alerte ou moins",
+  "boutiqueStockTileReserved": "Réservé, à remettre",
+  "boutiqueStockTileReservedDetail": "payé, pas encore remis",
+  "boutiqueStockSearchHint": "Chercher un article, un code…",
+  "boutiqueStockSearchClear": "Effacer la recherche",
+  "boutiqueStockCards": "Cartes",
+  "boutiqueStockList": "Liste",
+  "boutiqueStockAllFamilies": "Toutes les familles",
+  "boutiqueStockFilterRemove": "Retirer le filtre {filter}",
+  "@boutiqueStockFilterRemove": {"placeholders": {"filter": {"type": "String"}}},
+  "boutiqueStockPerLevel": "selon le niveau",
+  "boutiqueStockUniquePrice": "prix unique",
+  "boutiqueStockNoPrice": "sans prix",
+  "boutiqueStockReserved": "{count, plural, one{{count} réservé} other{{count} réservés}}",
+  "@boutiqueStockReserved": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockOuts": "{count, plural, one{{count} rupture} other{{count} ruptures}}",
+  "@boutiqueStockOuts": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockLows": "{count, plural, one{{count} taille basse} other{{count} tailles basses}}",
+  "@boutiqueStockLows": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockLowSingle": "Stock bas",
+  "boutiqueStockOutSingle": "Rupture",
+  "boutiqueStockCorrect": "Stock correct",
+  "boutiqueStockAlertUnder": "alerte sous {threshold}",
+  "@boutiqueStockAlertUnder": {"placeholders": {"threshold": {"type": "int"}}},
+  "boutiqueStockCellReserved": "{count} rés.",
+  "@boutiqueStockCellReserved": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockUntracked": "Hors stock",
+  "boutiqueStockUntrackedNote": "Hors stock : vendu sans sortie de stock.",
+  "boutiqueStockUntrackedActe": "Hors stock : un acte administratif, vendu sans sortie de stock.",
+  "boutiqueStockUntrackedActivity": "Hors stock : une activité, vendue sans sortie de stock.",
+  "boutiqueStockAvailableWord": "{count, plural, one{disponible} other{disponibles}}",
+  "@boutiqueStockAvailableWord": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockAvailableShort": "{count} dispo",
+  "@boutiqueStockAvailableShort": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockNeverCounted": "Pas encore compté",
+  "boutiqueStockNeverCountedNote": "Vendu sans contrôle de stock tant qu'il n'a pas été reçu ou compté.",
+  "boutiqueStockRetired": "Retiré de la vente",
+  "boutiqueStockReceive": "Réception",
+  "boutiqueStockCount": "Compter",
+  "boutiqueStockOpenSheet": "Voir la fiche de {article}",
+  "@boutiqueStockOpenSheet": {"placeholders": {"article": {"type": "String"}}},
+  "boutiqueStockReceiveOf": "Réception de {article}",
+  "@boutiqueStockReceiveOf": {"placeholders": {"article": {"type": "String"}}},
+  "boutiqueStockCountOf": "Compter {article}",
+  "@boutiqueStockCountOf": {"placeholders": {"article": {"type": "String"}}},
+  "boutiqueStockColArticle": "Article",
+  "boutiqueStockColPrice": "Prix",
+  "boutiqueStockColSizes": "Stock par taille",
+  "boutiqueStockColAvailable": "Disponible",
+  "boutiqueStockColActions": "Actions",
+  "boutiqueStockEmptyTitle": "Aucun article au catalogue",
+  "boutiqueStockEmptyMessage": "Ajoutez un premier article, puis enregistrez sa réception pour ouvrir le stock.",
+  "boutiqueStockEmptyReadOnly": "La Direction n'a pas encore ajouté d'article pour cette année.",
+  "boutiqueStockNoMatchTitle": "Aucun article ne correspond",
+  "boutiqueStockNoMatchMessage": "Vérifiez l'orthographe ou changez de famille.",
+  "boutiqueStockNothingTitle": "Rien à signaler ici",
+  "boutiqueStockNothingMessage": "Aucun article de cette sélection n'est concerné.",
+  "boutiqueStockShowAll": "Tout afficher",
+  "boutiqueStockCarryAction": "Reprendre le catalogue de {year}",
+  "@boutiqueStockCarryAction": {"placeholders": {"year": {"type": "String"}}},
+  "boutiqueStockCarryDone": "{count, plural, =0{Aucun article repris} one{1 article repris} other{{count} articles repris}}",
+  "@boutiqueStockCarryDone": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockCarryMessage": "Les articles et leurs prix reviennent pour {year}. Le stock suit chaque article.",
+  "@boutiqueStockCarryMessage": {"placeholders": {"year": {"type": "String"}}},
+  "boutiqueStockCarryMissing": "{count, plural, one{{count} prix reste à saisir : son niveau a changé.} other{{count} prix restent à saisir : leurs niveaux ont changé.}}",
+  "@boutiqueStockCarryMissing": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockCarrySkipped": "Laissés de côté :",
+  "boutiqueStockCarrySkipAlready": "déjà au catalogue",
+  "boutiqueStockCarrySkipCode": "code déjà pris",
+  "boutiqueStockCarrySkipLevels": "aucun niveau ne correspond",
+  "boutiqueStockCarrySkipOther": "non repris",
+  "boutiqueStockClose": "Fermer",
+  "boutiqueStockCancel": "Annuler",
+  "boutiqueStockPopinOvertitle": "Articles et stock",
+  "boutiqueStockReceptionIntro": "Ce qui arrive du fournisseur, taille par taille. Les articles « à remettre » pourront ensuite être remis.",
+  "boutiqueStockChooseArticle": "Choisir un article…",
+  "boutiqueStockQuantities": "Quantités reçues",
+  "boutiqueStockQuantityHint": "dispo {available} · {reserved} rés.",
+  "@boutiqueStockQuantityHint": {"placeholders": {"available": {"type": "int"}, "reserved": {"type": "int"}}},
+  "boutiqueStockExpectedCounted": "théorique {expected}, compté {counted}",
+  "@boutiqueStockExpectedCounted": {"placeholders": {"expected": {"type": "int"}, "counted": {"type": "int"}}},
+  "boutiqueStockQuantityHintPlain": "dispo {available}",
+  "@boutiqueStockQuantityHintPlain": {"placeholders": {"available": {"type": "int"}}},
+  "boutiqueStockNoSize": "Quantité",
+  "boutiqueStockSupplier": "Fournisseur",
+  "boutiqueStockSupplierHint": "Nom du fournisseur",
+  "boutiqueStockSupplierKnown": "Déjà utilisés",
+  "boutiqueStockReceptionStamp": "Enregistré le {date} par {name}. Le paiement du fournisseur se fait en Dépenses.",
+  "@boutiqueStockReceptionStamp": {"placeholders": {"date": {"type": "String"}, "name": {"type": "String"}}},
+  "boutiqueStockReceptionSave": "Enregistrer +{count}",
+  "@boutiqueStockReceptionSave": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockReceptionSaveEmpty": "Enregistrer",
+  "boutiqueStockReceptionDone": "Réception enregistrée",
+  "boutiqueStockInventoryIntro": "On compte ce qui est sur l'étagère et on le compare au stock théorique (reçu, moins remis). Tout écart s'explique par un motif.",
+  "boutiqueStockOpeningIntro": "Premier comptage : ce que vous saisissez devient le stock de départ. Comptez toutes les tailles, 0 compris.",
+  "boutiqueStockCountedArticle": "Article compté",
+  "boutiqueStockCounting": "Comptage",
+  "boutiqueStockOpeningTitle": "Stock de départ",
+  "boutiqueStockExpected": "théo.",
+  "boutiqueStockCounted": "compté",
+  "boutiqueStockMatches": "conforme",
+  "boutiqueStockReason": "Motif de l'écart (obligatoire)",
+  "boutiqueStockReasonDamaged": "Casse ou article abîmé",
+  "boutiqueStockReasonLost": "Perte ou vol",
+  "boutiqueStockReasonError": "Erreur de comptage précédente",
+  "boutiqueStockReasonUnsold": "Remis sans vente enregistrée",
+  "boutiqueStockGapDirection": "Un écart s'enregistre par la Direction. Recomptez, ou demandez-lui de valider ce comptage.",
+  "boutiqueStockOpeningDirection": "Cet article n'a jamais été compté. Seule la Direction pose le stock de départ.",
+  "boutiqueStockInventorySave": "Valider le comptage",
+  "boutiqueStockInventoryOk": "Inventaire conforme",
+  "boutiqueStockInventoryGap": "Inventaire enregistré avec écart",
+  "boutiqueStockOpeningDone": "Stock de départ enregistré",
+  "boutiqueStockQueuedSub": "Partira au serveur au retour du réseau",
+  "boutiqueStockGestureFailed": "Ce geste n'a pas pu être gardé sur la tablette. Réessayez.",
+  "boutiqueStockSheetOvertitle": "Article · {family}",
+  "@boutiqueStockSheetOvertitle": {"placeholders": {"family": {"type": "String"}}},
+  "boutiqueStockSheetTracked": "Suivi en stock, par taille",
+  "boutiqueStockSheetTrackedNoSize": "Suivi en stock",
+  "boutiqueStockSheetSold": "{count, plural, =0{aucune vente depuis la rentrée} one{1 vendu depuis la rentrée} other{{count} vendus depuis la rentrée}}",
+  "@boutiqueStockSheetSold": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockSheetPrices": "Prix par niveau",
+  "boutiqueStockSheetPrice": "Prix unique",
+  "boutiqueStockSheetPriceNote": "la taille ne change jamais le prix",
+  "boutiqueStockSheetStock": "Stock · seuil d'alerte {threshold}",
+  "@boutiqueStockSheetStock": {"placeholders": {"threshold": {"type": "int"}}},
+  "boutiqueStockSheetReceived": "reçu",
+  "boutiqueStockSheetOnHand": "en rayon",
+  "boutiqueStockSheetReserved": "réservé",
+  "boutiqueStockSheetNoReceived": "Le total reçu et les ventes demandent une connexion.",
+  "boutiqueStockSheetLocked": "Modifier l'article : Direction",
+  "boutiqueStockEdit": "Modifier",
+  "boutiqueStockEditorNew": "Nouvel article",
+  "boutiqueStockEditorEdit": "Modifier · {label}",
+  "@boutiqueStockEditorEdit": {"placeholders": {"label": {"type": "String"}}},
+  "boutiqueStockEditorNewIntro": "Le prix vient toujours de la grille : la caisse ne le saisit jamais.",
+  "boutiqueStockEditorEditIntro": "Les ventes déjà faites gardent leur prix, figé au moment de la vente.",
+  "boutiqueStockLabel": "Libellé",
+  "boutiqueStockLabelHint": "ex. Short bleu marine",
+  "boutiqueStockCode": "Code",
+  "boutiqueStockCodeAuto": "auto",
+  "boutiqueStockFamily": "Famille",
+  "boutiqueStockPrice": "Prix",
+  "boutiqueStockPriceUnique": "Prix unique",
+  "boutiqueStockPriceLevels": "Par niveau",
+  "boutiqueStockPriceIn": "Prix ({currency})",
+  "@boutiqueStockPriceIn": {"placeholders": {"currency": {"type": "String"}}},
+  "boutiqueStockSameForAll": "Même prix pour tous",
+  "boutiqueStockApply": "Appliquer",
+  "boutiqueStockPriceKept": "Le nouveau prix vaut pour les prochaines ventes.",
+  "boutiqueStockPriceKeptSales": "Le nouveau prix vaut pour les prochaines ventes. {count, plural, one{La vente déjà faite garde le sien.} other{Les {count} ventes déjà faites gardent le leur.}}",
+  "@boutiqueStockPriceKeptSales": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockStock": "Stock",
+  "boutiqueStockTracked": "Suivi en stock",
+  "boutiqueStockSizesNone": "Sans taille",
+  "boutiqueStockSizesAge": "Par âge",
+  "boutiqueStockSizesLetter": "S à XL",
+  "boutiqueStockThreshold": "Seuil d'alerte",
+  "boutiqueStockSettingsLocked": "Du stock a déjà été reçu ou compté : le suivi et le découpage en tailles ne changent plus, pour garder les comptes justes.",
+  "boutiqueStockThresholdHint": "À ce nombre ou moins, l'article passe en « stock bas ».",
+  "boutiqueStockSettingsShared": "Ces réglages valent pour toutes les années de cet article.",
+  "boutiqueStockQuantitiesElsewhere": "Les quantités ne se modifient pas ici : elles changent par une réception ou un inventaire.",
+  "boutiqueStockRetire": "Retirer de la vente",
+  "boutiqueStockRestore": "Remettre en vente",
+  "boutiqueStockCreate": "Créer l'article",
+  "boutiqueStockSave": "Enregistrer",
+  "boutiqueStockMissing": "Il manque : {what}",
+  "@boutiqueStockMissing": {"placeholders": {"what": {"type": "String"}}},
+  "boutiqueStockMissingLabel": "le libellé",
+  "boutiqueStockMissingPrice": "le prix",
+  "boutiqueStockCreated": "Article créé",
+  "boutiqueStockUpdated": "Article mis à jour",
+  "boutiqueStockRetiredDone": "Article retiré de la vente",
+  "boutiqueStockRestoredDone": "Article remis en vente",
+  "boutiqueStockGridRead": "Consultation : seule la Direction modifie les prix. Les prix s'appliquent automatiquement au point de vente selon le niveau de l'élève.",
+  "boutiqueStockGridReadDirection": "Les prix s'appliquent automatiquement au point de vente selon le niveau de l'élève.",
+  "boutiqueStockGridEditing": "Modification des prix en cours.",
+  "boutiqueStockGridEditingHint": "Tapez le nouveau prix dans la case ; Entrée descend au niveau suivant, Tab passe à l'article suivant. Rien n'est enregistré avant la vérification.",
+  "boutiqueStockGridCycleMeta": "{levels, plural, one{{levels} niveau} other{{levels} niveaux}} · {articles, plural, one{{articles} article} other{{articles} articles}}",
+  "@boutiqueStockGridCycleMeta": {"placeholders": {"levels": {"type": "int"}, "articles": {"type": "int"}}},
+  "boutiqueStockGridLevel": "Niveau",
+  "boutiqueStockGridCell": "Prix de {article}, {level}",
+  "@boutiqueStockGridCell": {"placeholders": {"article": {"type": "String"}, "level": {"type": "String"}}},
+  "boutiqueStockGridNone": "Aucun article en vente : la grille s'ouvrira avec le premier article.",
+  "boutiqueStockShortcut": "Raccourci",
+  "boutiqueStockSamePrice": "même prix",
+  "boutiqueStockPriceEverywhere": "{price} partout",
+  "@boutiqueStockPriceEverywhere": {"placeholders": {"price": {"type": "String"}}},
+  "boutiqueStockChanges": "{count, plural, =0{Aucun changement pour l'instant} one{1 prix modifié} other{{count} prix modifiés}}",
+  "@boutiqueStockChanges": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockInvalidPrices": "Un prix est vide ou illisible.",
+  "boutiqueStockQuit": "Quitter",
+  "boutiqueStockReview": "Vérifier et enregistrer",
+  "boutiqueStockReviewTitle": "Vérifier les nouveaux prix",
+  "boutiqueStockReviewIntro": "Ils s'appliquent dès la prochaine vente.",
+  "boutiqueStockReviewAll": "Tous les niveaux",
+  "boutiqueStockReviewStale": "Un autre poste a changé ces prix entre-temps. Voici leur valeur actuelle : vérifiez, puis enregistrez.",
+  "boutiqueStockBack": "Revenir à la grille",
+  "boutiqueStockSavePrices": "{count, plural, one{Enregistrer {count} prix} other{Enregistrer {count} prix}}",
+  "@boutiqueStockSavePrices": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockPricesSaved": "{count, plural, one{{count} prix enregistré} other{{count} prix enregistrés}}",
+  "@boutiqueStockPricesSaved": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockLeaveTitle": "Que faire des changements ?",
+  "boutiqueStockLeaveMessage": "{count, plural, one{{count} prix modifié n'est pas enregistré.} other{{count} prix modifiés ne sont pas enregistrés.}}",
+  "@boutiqueStockLeaveMessage": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockLeaveInvalid": "Un prix en cours de saisie n'est pas enregistré.",
+  "boutiqueStockLeaveDiscard": "Annuler les modifications",
+  "boutiqueStockLeaveStay": "Continuer la saisie",
+  "boutiqueStockMovementsTitle": "Mouvements de stock",
+  "boutiqueStockMovementsSubtitle": "Réceptions, inventaires, modifications d'articles et de prix. Les sorties sont les remises, visibles dans le journal des ventes.",
+  "boutiqueStockMovementsCount": "{count, plural, one{{count} mouvement} other{{count} mouvements}}",
+  "@boutiqueStockMovementsCount": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockMovementsMore": "Afficher la suite",
+  "boutiqueStockMovementsEmptyTitle": "Aucun mouvement cette année",
+  "boutiqueStockMovementsEmptyMessage": "La première réception ou le premier comptage s'écrira ici.",
+  "boutiqueStockKindReception": "Réception",
+  "boutiqueStockKindInventory": "Inventaire",
+  "boutiqueStockKindOpening": "Stock de départ",
+  "boutiqueStockKindCreated": "Création",
+  "boutiqueStockKindUpdated": "Modification",
+  "boutiqueStockKindPrices": "Modification des prix",
+  "boutiqueStockKindRetired": "Retiré de la vente",
+  "boutiqueStockKindRestored": "Remis en vente",
+  "boutiqueStockKindOther": "Autre mouvement",
+  "boutiqueStockCountedUnits": "{count} comptés",
+  "@boutiqueStockCountedUnits": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockAgeUnit": "(ans)",
+  "boutiqueStockAnomaly": "Comptage à revoir : le stock avait bougé entre-temps.",
+  "boutiqueStockLocalPending": "{count, plural, one{{count} geste de stock attend le réseau} other{{count} gestes de stock attendent le réseau}}",
+  "@boutiqueStockLocalPending": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockLocalRefused": "{count, plural, one{{count} geste de stock refusé par le serveur} other{{count} gestes de stock refusés par le serveur}}",
+  "@boutiqueStockLocalRefused": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockLocalRefusedHint": "Le stock affiché ne les compte pas. Refaites le geste après avoir corrigé la cause.",
+  "boutiqueStockRefOpeningRequired": "un premier comptage par la Direction est nécessaire",
+  "boutiqueStockRefAlreadyOpened": "le stock de départ était déjà posé",
+  "boutiqueStockRefReason": "il manquait le motif de l'écart",
+  "boutiqueStockRefSize": "une taille n'existe plus pour cet article",
+  "boutiqueStockRefUntracked": "cet article n'est plus suivi en stock",
+  "boutiqueStockRefForbidden": "l'écart demande la Direction",
+  "boutiqueStockRefUnknownArticle": "cet article n'existe plus au serveur",
+  "boutiqueStockRefOther": "le serveur ne l'a pas accepté",
+  "boutiqueStockErrNetwork": "Le serveur n'a pas répondu. Votre saisie est gardée : réessayez.",
+  "boutiqueStockErrSession": "Votre session a expiré. Reconnectez-vous : votre saisie reste ici tant que la fenêtre est ouverte.",
+  "boutiqueStockErrForbidden": "Votre compte n'a pas ce droit. Demandez à la Direction.",
+  "boutiqueStockErrServer": "Le serveur n'a pas pu enregistrer. Votre saisie est gardée : réessayez.",
+  "boutiqueStockErrIncident": "Code : {code}",
+  "@boutiqueStockErrIncident": {"placeholders": {"code": {"type": "String"}}},
+  "boutiqueStockErrCodeTaken": "Ce code est déjà pris par un autre article.",
+  "boutiqueStockErrLocked": "Du stock a été reçu ou compté : suivi et tailles ne changent plus.",
+  "boutiqueStockErrInvalid": "Le serveur a refusé ces valeurs. Vérifiez le code, les prix et les tailles.",
+  "boutiqueStockErrBusy": "Un autre document est en préparation. Réessayez dans un instant.",
+  "boutiqueStockErrCatalog": "Le catalogue n'a pas pu être préparé. Réessayez.",
+  "boutiqueStockRetry": "Réessayer",
+  "boutiqueStockReconnect": "Se reconnecter",
+  "boutiqueStockNetworkTitle": "Pas de connexion",
+  "boutiqueStockNetworkMessage": "Cette liste vient du serveur. Vérifiez le réseau, puis réessayez.",
+  "boutiqueStockSessionTitle": "Session expirée",
+  "boutiqueStockSessionMessage": "Reconnectez-vous pour continuer.",
+  "boutiqueStockForbiddenTitle": "Accès refusé",
+  "boutiqueStockForbiddenMessage": "Votre compte ne peut pas consulter les articles et le stock. Contactez l'administrateur.",
+  "boutiqueStockServerTitle": "Le stock n'a pas pu être lu",
+  "boutiqueStockServerMessage": "Une erreur est survenue. Réessayez ; si elle revient, donnez le code à l'administrateur.",
+  "shopDashShare": "{n} %",
+  "@shopDashShare": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

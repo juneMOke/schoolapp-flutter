@@ -7,7 +7,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/domain/entities/fin_dash_blocks.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/helpers/fin_dash_labels.dart';
-import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/widgets/overview/fin_dash_point_card.dart';
+import 'package:school_app_flutter/core/components/dashboard/todo_point_card.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Bloc B (R4) : un point n'apparaît que s'il compte au moins 1, dans
@@ -34,7 +34,7 @@ class FinDashToProcessPanel extends StatelessWidget {
     final authors = t.withoutReasonAuthors.where((a) => a.trim().isNotEmpty);
     final points = [
       if (t.withoutReasonCount > 0)
-        FinDashPoint(
+        TodoPoint(
           icon: Icons.error_outline_rounded,
           tone: AppColors.finDashPointRed,
           toneSoft: AppColors.finDashPointRedSoft,
@@ -49,7 +49,7 @@ class FinDashToProcessPanel extends StatelessWidget {
           onTap: onNoReason,
         ),
       if (t.cancelledCount > 0)
-        FinDashPoint(
+        TodoPoint(
           icon: Icons.cancel_outlined,
           tone: AppColors.finDashPointOcre,
           toneSoft: AppColors.finDashPointOcreSoft,
@@ -65,7 +65,7 @@ class FinDashToProcessPanel extends StatelessWidget {
         ),
       // Q4 : une annulation faite plus d'un jour après la perception.
       if (t.lateCancellationCount > 0)
-        FinDashPoint(
+        TodoPoint(
           icon: Icons.history_rounded,
           tone: AppColors.finDashPointOcre,
           toneSoft: AppColors.finDashPointOcreSoft,
@@ -80,7 +80,7 @@ class FinDashToProcessPanel extends StatelessWidget {
       // U7 : aucune liste ne compte encore les remboursements ; le point
       // informe sans lien.
       if (t.refundsDueCount > 0)
-        FinDashPoint(
+        TodoPoint(
           icon: Icons.undo_rounded,
           tone: AppColors.finDashPointOcre,
           toneSoft: AppColors.finDashPointOcreSoft,
@@ -123,7 +123,7 @@ class FinDashToProcessPanel extends StatelessWidget {
                     for (final p in points)
                       SizedBox(
                         width: w,
-                        child: FinDashPointCard(point: p),
+                        child: TodoPointCard(point: p),
                       ),
                   ],
                 );

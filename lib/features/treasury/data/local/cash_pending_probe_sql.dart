@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/money/currency_code.dart';
 import 'package:school_app_flutter/core/offline/outbox_dao.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/expense/data/local/expense_declaration_dao.dart';
@@ -111,14 +112,19 @@ class CashPendingProbeSql implements CashPendingProbe {
         AND ${_outboxPending('PAYMENT_CORRECTION', 'pc.id')}
       ''';
 
-  /// (c) Ventes boutique encore à envoyer, perçues dans la devise.
+  /// (c) Ventes boutique encore à envoyer, perçues dans la devise, ou dont la
+  /// monnaie est sortie de la caisse en francs.
   static String get _shopSales =>
       '''
-      SELECT COUNT(DISTINCT s.id) AS c
+      SELECT COUNT(*) AS c
       FROM boutique_sales s
-      JOIN boutique_sale_tenders t ON t.sale_id = s.id
       WHERE s.sync_status = '$_pendingSync'
-        AND t.currency = ? AND t.amount_in_cents > 0
+        AND (
+          EXISTS (SELECT 1 FROM boutique_sale_tenders t
+            WHERE t.sale_id = s.id AND t.currency = ?1
+              AND t.amount_in_cents > 0)
+          OR (?1 = '${CurrencyCode.cdf}' AND s.change_given_in_cents > 0)
+        )
         AND ${_outboxPending('BOUTIQUE_SALE', 's.id')}
       ''';
 

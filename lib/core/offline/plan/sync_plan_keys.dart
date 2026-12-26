@@ -165,6 +165,10 @@ abstract final class SyncPlanKeys {
   /// précisément ce qu'une arête d'entraînement commencerait à défaire.
   static const String boutiqueSales = 'boutique.sales';
 
+  /// Le stock de la boutique, par produit et taille (Boutique v2, contrat
+  /// §3.4), sous `boutique.catalog.read`.
+  static const String boutiqueStockLevels = 'boutique.stock-levels';
+
   /// Le registre des dépenses de l'école, retraits compris. **Jamais
   /// entraîné** : aucun écran d'un autre module ne lit le registre. Il
   /// entraîne, lui, le taux de guichet en dégradé (`expense.read →
@@ -290,6 +294,7 @@ const Map<String, List<String>> kSyncPlanAliases = {
   SyncPlanKeys.academicsJournal: ['academics_journal'],
   SyncPlanKeys.editiqueDocuments: ['editique_documents'],
   SyncPlanKeys.boutiqueSales: ['boutique_sales'],
+  SyncPlanKeys.boutiqueStockLevels: ['boutique_stock_levels'],
   SyncPlanKeys.expenseExpenses: ['expenses'],
   SyncPlanKeys.hrStaffMembers: ['staff_members'],
   SyncPlanKeys.hrStaffContracts: ['staff_contracts'],
@@ -391,6 +396,7 @@ Set<String> pullCompletionSubjectsOf(String resource) {
 /// | `schedule_sessions` | `schedule_sessions@<uid>` |
 /// | `editique_documents` | `editique_documents@<schoolId>` |
 /// | `boutique_sales` | `boutique_sales@<schoolId>` |
+/// | `boutique_stock_levels` | `boutique_stock_levels@<schoolId>` |
 /// | `enrollment_reenrollment_cohort` | `…:<yearId>`, nue en repli |
 /// | `recovery_marks`, `payment_promises` | `…@<schoolId>@<yearId>` |
 /// | `refund_dues` | `refund_dues@<schoolId>` |
@@ -415,6 +421,7 @@ const Set<String> _kCursorKeyPrefixes = {
   // ferait sinon reprendre le second établissement au point où le premier
   // s'était arrêté, et ses ventes ne descendraient jamais.
   'boutique_sales',
+  'boutique_stock_levels',
   // Même raison : le registre est cadré par l'école du jeton.
   'expenses',
   // Les trois flux du fichier du personnel, cadrés par l'école du jeton.

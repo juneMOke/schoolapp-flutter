@@ -5,7 +5,7 @@ import 'package:school_app_flutter/core/money/decimal_rate.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/money/tender_composition.dart';
 import 'package:school_app_flutter/features/finance/domain/rules/charge_cascade_allocation.dart';
-import 'package:school_app_flutter/features/finance/domain/rules/counter_conversion.dart';
+import 'package:school_app_flutter/core/money/counter_conversion.dart';
 import 'package:school_app_flutter/features/finance/domain/rules/counter_payment_plan.dart';
 import 'package:school_app_flutter/features/finance/domain/rules/counter_reconciliation.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/entities/finance_offline_enums.dart';

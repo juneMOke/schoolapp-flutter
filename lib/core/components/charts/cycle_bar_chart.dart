@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/charts/chart_height.dart';
@@ -221,6 +223,18 @@ class CycleBarChart extends StatelessWidget {
     return (maxVal * 1.25).ceilToDouble().clamp(minTop, double.infinity);
   }
 
+  /// Le haut de l'axe quand des retraits descendent dessous : l'étiquette au
+  /// sommet garde sa hauteur, en dp, même si une grosse annulation écrase les
+  /// barres. Sans retrait ni étiquette, c'est [_topY], inchangé.
+  double _topFor(double plotHeight, double labelHeight) {
+    final bottom = _bottomY;
+    if (bottom >= 0 || plotHeight <= 0) return _topY;
+    final share = labelHeight / plotHeight;
+    if (share >= 0.5) return _topY;
+    final maxVal = items.fold<double>(0, (m, e) => math.max(m, e.value));
+    return math.max(_topY, (maxVal - share * bottom) / (1 - share));
+  }
+
   /// Le bas de l'axe : 0, sauf quand les retraits se dessinent dessous — on
   /// leur réserve alors la plus forte, avec la même marge, et au moins un
   /// huitième du haut pour qu'une petite annulation reste lisible.
@@ -273,8 +287,6 @@ class CycleBarChart extends StatelessWidget {
   Widget build(BuildContext context) {
     if (items.isEmpty) return const SizedBox.shrink();
 
-    final topY = _topY;
-
     // Des libellés pivotés mangent la hauteur du tracé : on rend au dessinateur
     // ce que l'axe lui prend, pour que les barres gardent leur amplitude.
     final axisWidth = showLeftAxis
@@ -316,6 +328,14 @@ class CycleBarChart extends StatelessWidget {
               // offerte au tracé — sans quoi le même plancher vaudrait deux choses
               // différentes sur deux graphiques de hauteurs différentes.
               final plotHeight = chartHeight - bottomReservedSize;
+              final topY = showValueLabels || labelHighlightedBars
+                  ? _topFor(
+                      plotHeight,
+                      MediaQuery.textScalerOf(
+                        context,
+                      ).scale(AppDimensions.chartBarLabelHeight),
+                    )
+                  : _topY;
               final minToY = (minimumBarHeight <= 0 || plotHeight <= 0)
                   ? 0.0
                   : topY * (minimumBarHeight / plotHeight);
@@ -417,10 +437,14 @@ class CycleBarChart extends StatelessWidget {
                     gridData: FlGridData(
                       show: true,
                       drawVerticalLine: false,
-                      horizontalInterval: (topY / gridDivisions).clamp(
-                        1,
-                        double.infinity,
-                      ),
+                      // Le plus grand des deux côtés de l'axe : une annulation
+                      // bien plus forte que les recettes ne doit pas hachurer
+                      // tout le tracé.
+                      horizontalInterval:
+                          (math.max(topY, -_bottomY) / gridDivisions).clamp(
+                            1,
+                            double.infinity,
+                          ),
                       getDrawingHorizontalLine: (_) => const FlLine(
                         color: AppColors.enrollmentStatsChartGrid,
                         strokeWidth: 1,

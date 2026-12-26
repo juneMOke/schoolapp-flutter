@@ -1,0 +1,25 @@
+{
+  "description": "CANCELLED l'emporte, puis TO_DELIVER des qu'un article reste a remettre, sinon DELIVERED.",
+  "cases": [
+    {
+      "cancelled": false,
+      "remaining": 0,
+      "status": "DELIVERED"
+    },
+    {
+      "cancelled": false,
+      "remaining": 1,
+      "status": "TO_DELIVER"
+    },
+    {
+      "cancelled": true,
+      "remaining": 0,
+      "status": "CANCELLED"
+    },
+    {
+      "cancelled": true,
+      "remaining": 3,
+      "status": "CANCELLED"
+    }
+  ]
+}

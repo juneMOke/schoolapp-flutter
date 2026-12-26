@@ -1262,7 +1262,12 @@ class AppConstants {
   // v209 (2026-12-23) : Résultats v2, règles communes — statut et confirmation
   // d'une cote (`cote_saisie`, `ref_cote_cours`), `ref_cours.sans_examen` ; les
   // flux des cours et des cotes sont relus une fois. Palier d'école.
-  static const int offlineDbSchemaVersion = 209;
+  // v210 (2026-12-24) : Boutique v2 — `boutique_stock_levels`,
+  // `boutique_stock_gestures`, `boutique_sale_deliveries` ; stock, tailles et
+  // retrait sur l'article, annulation sur la vente, remis sur la ligne,
+  // arrondi sur le perçu. Le référentiel et les ventes se re-tirent en entier.
+  // Palier d'école.
+  static const int offlineDbSchemaVersion = 210;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.
@@ -1487,6 +1492,28 @@ class AppConstants {
   /// `boutique.catalog.read`.
   static const String syncBoutiqueSalesEndpoint = '/api/v1/sync/boutique/sales';
 
+  /// Boutique v2 (contrat §3) : le stock descendu par produit et taille, les
+  /// remises et les gestes de stock montés par lots, un résultat chacun.
+  static const String syncBoutiqueStockLevelsEndpoint =
+      '/api/v1/sync/boutique/stock-levels';
+  static const String syncBoutiqueDeliveriesEndpoint =
+      '/api/v1/sync/boutique/deliveries';
+  static const String syncBoutiqueStockGesturesEndpoint =
+      '/api/v1/sync/boutique/stock-gestures';
+
+  /// Boutique v2 (contrat §4), en ligne : tableau de bord, journal et ses
+  /// exports, fiche (`{id}`), et l'annulation d'une vente.
+  static const String shopDashboardEndpoint = '/api/v1/boutique/v2/dashboard';
+  static const String shopSalesEndpoint = '/api/v1/boutique/v2/sales';
+  static const String shopSalesPdfEndpoint = '/api/v1/boutique/v2/sales.pdf';
+  static const String shopSalesXlsxEndpoint = '/api/v1/boutique/v2/sales.xlsx';
+  static const String shopAnomaliesEndpoint = '/api/v1/boutique/v2/anomalies';
+  static String shopSaleEndpoint(String saleId) => '$shopSalesEndpoint/$saleId';
+  static String shopSaleCancelEndpoint(String saleId) =>
+      '/api/v1/boutique/sales/$saleId/cancel';
+  static const int shopJournalPageSize = 15;
+  static const Duration shopExportTimeout = Duration(seconds: 60);
+
   /// Réclame (ou réimprime) le reçu de vente scellé — rend les **octets** du
   /// PDF et pose l'en-tête `X-Document-Id`.
   ///
@@ -1497,42 +1524,32 @@ class AppConstants {
   static const String emitBoutiqueSaleReceiptEndpoint =
       '/api/v1/boutique/sales/{saleId}/receipt';
 
-  /// Écarts constatés à l'ingestion des ventes (`PRICE_DIVERGENCE`,
-  /// `CATALOG_UNRESOLVABLE`), fenêtre `since` — écran de contrôle, hors V1.
-  static const String boutiqueSaleAnomaliesEndpoint =
-      '/api/v1/boutique/sales/anomalies';
-
-  /// Tableau de bord de la boutique (R8) : recettes, série, familles et top
-  /// articles d'une fenêtre `from`/`to` incluse, **par devise de catalogue**,
-  /// découpée sur `soldAt` dans le fuseau de l'école. `boutique.sale.read`.
-  static const String boutiqueStatsEndpoint = '/api/v1/boutique/stats';
-
-  /// « Qui a reçu quoi » (R9) : une ligne par élève bénéficiaire, filtrable
-  /// par article, classe et nom, paginée. `boutique.sale.read` **seule** : la
-  /// route nomme des élèves et ce qu'ils ont reçu.
-  static const String boutiqueBeneficiariesEndpoint =
-      '/api/v1/boutique/beneficiaries';
-
   /// Les ventes de la période, **une ligne par vente**, 10 par page, la plus
   /// récente en tête. Filtrables par `family` **ou** `classId`, jamais les
   /// deux : le serveur refuse le couple en 400. `boutique.sale.read`.
   static const String boutiqueSalesEndpoint = '/api/v1/boutique/sales';
 
-  /// Le rapport PDF des mêmes ventes — pièce **VB**, numérotée et horodatée,
-  /// non archivée. Mêmes paramètres que [boutiqueSalesEndpoint], sans
-  /// pagination ; plafonné à 5 000 ventes ; un rendu à la fois (429).
-  static const String boutiqueSalesReportEndpoint =
-      '/api/v1/boutique/sales.pdf';
+  /// Boutique v2, page Articles et stock (contrat §4) : articles, grille des
+  /// prix, reprise d'une année, fiche, mouvements, fournisseurs, catalogue PDF.
+  static const String boutiqueArticlesEndpoint = '/api/v1/boutique/articles';
+  static const String boutiqueArticleEndpoint =
+      '/api/v1/boutique/articles/{id}';
+  static const String boutiqueArticleSheetEndpoint =
+      '/api/v1/boutique/articles/{id}/sheet';
+  static const String boutiquePricesEndpoint = '/api/v1/boutique/prices';
+  static const String boutiqueCarryOverEndpoint =
+      '/api/v1/boutique/catalog/carry-over';
+  static const String boutiqueCatalogPdfEndpoint =
+      '/api/v1/boutique/catalog.pdf';
+  static const String boutiqueStockMovementsEndpoint =
+      '/api/v1/boutique/stock/movements';
+  static const String boutiqueStockSuppliersEndpoint =
+      '/api/v1/boutique/stock/suppliers';
+  static const int boutiqueStockMovementsPageSize = 30;
 
   /// Délai de réception du rapport des ventes — celui des autres rapports :
   /// le délai de guichet du client expirerait pendant le rendu d'une année.
   static const Duration boutiqueSalesReportTimeout = Duration(seconds: 60);
-
-  /// L'attente retenue quand un 429 du rapport n'annonce pas la sienne (cf.
-  /// [enrollmentEntriesReportRetryFallback]).
-  static const Duration boutiqueSalesReportRetryFallback = Duration(
-    seconds: 60,
-  );
 
   // ── Offline sync — Dépenses (registre des frais de fonctionnement) ──
   /// Registre des dépenses :
@@ -2412,5 +2429,10 @@ class AppConstants {
 
   /// Pause après la dernière frappe de la recherche du journal (100 %
   /// serveur) avant de relire.
-  static const Duration finDashSearchDebounce = Duration(milliseconds: 400);
+  /// Nom d'un payeur, d'un fournisseur : la limite du serveur.
+  static const int shopNameMaxLength = 120;
+
+  /// Précision d'une annulation de vente : la limite du serveur.
+  static const int shopCancelNoteMaxLength = 300;
+  static const Duration journalSearchDebounce = Duration(milliseconds: 400);
 }

@@ -9,7 +9,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_correction.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/helpers/collect_look.dart';
-import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_buttons.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_button.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/entities/payment_correction_target.dart';
 import 'package:school_app_flutter/features/finance/presentation/bloc/finance/payment_correction_target_cubit.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -121,10 +121,10 @@ class _CollectStudentStepState extends State<CollectStudentStep> {
     const SizedBox(height: AppSpacing.sm),
     Align(
       alignment: Alignment.centerLeft,
-      child: CollectButton(
+      child: KubaButton(
         label: l10n.paymentCorrectionRestoreStudent,
         icon: Icons.undo_rounded,
-        tone: CollectButtonTone.outline,
+        tone: KubaButtonTone.outline,
         onPressed: () => widget.onChanged(null),
       ),
     ),

@@ -73,7 +73,7 @@ class BoutiqueSaleOutboxHandler
     if (blocked != null) return blocked;
 
     try {
-      final ack = await _api.commitSale(_extras, request);
+      final ack = await _api.commitSale(_extras, request.readyToSend(_now()));
       await _dao.applySaleAck(request.sale.id, ack, nowMs: _now());
       return const OutboxDispatchResult.acked();
     } on DioException catch (e) {

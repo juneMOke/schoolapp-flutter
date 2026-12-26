@@ -36,3 +36,7 @@ l'ordre de `ordre`.
 3. Deux TNRA en même temps sur un poste : donner au second ses propres
    `TNRA_BASE_REF`, `TNRA_BASE_JEU`, `TNRA_PORT`, `TNRA_PORT_SERVEUR`,
    `TNRA_DONNEES`, `TNRA_CACHE` et `TNRA_CONFIG`.
+4. Besoin de données que la recette n'a pas ? Un script dans
+   `tnra/jeux/<module>.py` les crée par l'API, scène ouverte (`--explorer`),
+   sans doublon s'il est rejoué. Scène refermée, la base du jeu devient la base
+   de référence (`CREATE DATABASE <ref> TEMPLATE <jeu>`).

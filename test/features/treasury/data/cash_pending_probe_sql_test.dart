@@ -129,6 +129,24 @@ void main() {
     expect(await usd(), 0);
   });
 
+  test('une vente en dollars qui rend des francs bloque les deux', () async {
+    await _insert(db, 'boutique_sales', {
+      'id': 's1',
+      'sold_at': _inDay,
+      'sync_status': 'PENDING_SYNC',
+      'change_given_in_cents': 50000,
+    });
+    await _insert(db, 'boutique_sale_tenders', {
+      'id': 'st1',
+      'sale_id': 's1',
+      'currency': 'USD',
+      'amount_in_cents': 200,
+    });
+    await _outbox(db, type: 'BOUTIQUE_SALE', id: 's1');
+    expect(await usd(), 1);
+    expect(await cdf(), 1);
+  });
+
   test('un paiement de dépense en espèces compte ; par banque, non', () async {
     await _insert(db, 'expenses', {
       'id': 'e1',

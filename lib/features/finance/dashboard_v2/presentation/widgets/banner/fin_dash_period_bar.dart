@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/banners/kuba_banner_segments.dart';
 import 'package:school_app_flutter/core/components/controls/segmented_tab_filter.dart';
 import 'package:school_app_flutter/core/components/dashboard/dashboard_range_fields.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -30,28 +31,13 @@ class FinDashPeriodBar extends StatelessWidget {
     this.yearStart,
   });
 
-  static const _style = SegmentedTabFilterStyle(
-    backgroundColor: AppColors.enrollmentBannerTabTray,
-    borderColor: AppColors.calendarBannerTileBorder,
-    borderRadius: AppDimensions.enrollmentDashboardTabsRadius,
-    containerPadding: EdgeInsets.all(AppSpacing.xs),
-    containerHeight: null,
-    itemHeight: AppDimensions.enrollmentDashboardTabMinHeight,
-    itemBorderRadius: AppDimensions.enrollmentDashboardTabRadius,
-    selectedBackgroundColor: AppColors.blancCasse,
-    selectedForegroundColor: AppColors.bleuProfond,
-    unselectedForegroundColor: AppColors.kubaBannerOn,
-    selectedShadow: [],
-    minimumTapTarget: AppDimensions.minTouchTarget,
-  );
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final tabs = SegmentedTabFilter<FinDashPeriod>(
       semanticsLabel: l10n.finDashPeriodA11y,
       wrap: true,
-      style: _style,
+      style: kubaBannerSegments,
       selected: window.period,
       onSelected: (p) {
         if (p == window.period) return;

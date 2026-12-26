@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/formatters/dash_labels.dart';
 import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/money/money_format.dart';
@@ -28,7 +29,7 @@ class FinDashSettledPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final cards = [
-      for (final s in FinDashLabels.byCurrency(settled, (s) => s.currency))
+      for (final s in DashLabels.byCurrency(settled, (s) => s.currency))
         _Card(settled: s),
     ];
     return ResultsPanel(

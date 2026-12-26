@@ -39,6 +39,7 @@ import 'package:school_app_flutter/features/classes/data/repositories/offline/cl
 import 'package:school_app_flutter/features/classes/data/repositories/offline/classroom_transfer_pull_repository_impl.dart';
 import 'package:school_app_flutter/features/documents/data/repositories/offline/editique_document_pull_repository_impl.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/repositories/enrollment_pull_repository_impl.dart';
+import 'package:school_app_flutter/features/boutique/data/sync/boutique_stock_level_pull_handler.dart';
 import 'package:school_app_flutter/features/boutique/data/repositories/boutique_pull_repository_impl.dart';
 import 'package:school_app_flutter/features/class_journal/data/repositories/journal_pull_repository.dart';
 import 'package:school_app_flutter/features/expense/domain/repositories/expense_pull_repository.dart';
@@ -285,17 +286,14 @@ void main() {
   group('le registre lui-même', () {
     // Le compte fige la surface : un flux ajouté sans arête déclarée fait
     // rougir ici, ce qui force à trancher sa place plutôt qu'à la subir.
-    test(
-      'cinquante-quatre handlers, aucune ressource enregistrée deux fois',
-      () {
-        expect(coordinator.registered, hasLength(54));
-        expect(
-          order().toSet(),
-          hasLength(54),
-          reason: 'Doublon de ressource : ${order()}',
-        );
-      },
-    );
+    test('cinquante-cinq handlers, aucune ressource enregistrée deux fois', () {
+      expect(coordinator.registered, hasLength(55));
+      expect(
+        order().toSet(),
+        hasLength(55),
+        reason: 'Doublon de ressource : ${order()}',
+      );
+    });
 
     // CORRECTIF A — le socle est une exception au filtre de permission, donc
     // une porte ouverte. Un second porteur du drapeau doit être une décision,
@@ -326,7 +324,7 @@ void main() {
     // assertion, le test ci-dessus passerait aussi si le drapeau avait disparu
     // du contrat et rendait `false` partout.
     test(
-      'les cinquante-deux autres flux déclarent tous une exigence de lecture',
+      'les cinquante-trois autres flux déclarent tous une exigence de lecture',
       () {
         final sansExigence = coordinator.registered
             .where((h) => !h.isBaseline && h.requiredPermissions.isEmpty)
@@ -338,7 +336,7 @@ void main() {
         expect(sansExigence, isEmpty);
         expect(
           coordinator.registered.where((h) => !h.isBaseline),
-          hasLength(52),
+          hasLength(53),
         );
       },
     );
@@ -367,67 +365,65 @@ void main() {
   // handlers, tous les tests ci-dessus deviendraient verts par vacuité pour les
   // arêtes qu'ils ne trouveraient plus. On vérifie donc que les
   // ressources attendues sont là, nommément.
-  test(
-    'les cinquante-quatre ressources attendues sont toutes enregistrées',
-    () {
-      expect(order().toSet(), {
-        kTombstonesResource,
-        kStudentDocumentsResource,
-        EnrollmentPullRepositoryImpl.referentialResource,
-        EnrollmentPullRepositoryImpl.cohortResource,
-        EnrollmentPullRepositoryImpl.preEnrollmentsResource,
-        EnrollmentPullRepositoryImpl.snapshotsResource,
-        EnrollmentPullRepositoryImpl.deltaResource,
-        FinancePullRepositoryImpl.exchangeRatesResource,
-        FinancePullRepositoryImpl.chargesResource,
-        FinancePullRepositoryImpl.paymentsResource,
-        kRefundDuesResource,
-        kClassroomsResource,
-        kClassroomMembersResource,
-        kClassroomTransfersResource,
-        kAttendanceResource,
-        kAttendanceClosuresResource,
-        kAttendanceJustificationsResource,
-        kDisciplinaryResource,
-        kScheduleTimeSlotsResource,
-        kScheduleSessionsResource,
-        kGradesReferentialResource,
-        kAcademicsCoursResourcePrefix,
-        kAcademicsEvaluationsResourcePrefix,
-        kAcademicsNotesResourcePrefix,
-        kAcademicsChapitresResourcePrefix,
-        kAcademicsJournalResourcePrefix,
-        kEditiqueDocumentsResource,
-        kBoutiqueSalesResource,
-        kExpensesResource,
-        kStaffMembersResource,
-        kStaffContractsResource,
-        kStaffDocumentsResource,
-        kStaffAttendanceResource,
-        kStaffAttendanceLocksResource,
-        kPayrollsResource,
-        kStaffPayProfilesResource,
-        kStaffAttendanceSummariesResource,
-        kSalaryAdvancesResource,
-        kPayrollDisbursementsResource,
-        kPayrollArrearsPrioritiesResource,
-        kStudentPhotosResource,
-        kEnrollmentSuspensionsResource,
-        kTreasuryClosuresResource,
-        kAcademicsCotesResourcePrefix,
-        kScheduleTimeGridsResource,
-        kScheduleProgrammesResource,
-        kScheduleTimetablesResource,
-        kScheduleTimetableCellsResource,
-        kCalendarFrameworkResource,
-        kCalendarCalendarsResource,
-        kCalendarEventsResource,
-        kRecoveryMarksResource,
-        kPaymentPromisesResource,
-        kEnrollmentDossierEventsResource,
-      });
-    },
-  );
+  test('les cinquante-cinq ressources attendues sont toutes enregistrées', () {
+    expect(order().toSet(), {
+      kTombstonesResource,
+      kStudentDocumentsResource,
+      EnrollmentPullRepositoryImpl.referentialResource,
+      EnrollmentPullRepositoryImpl.cohortResource,
+      EnrollmentPullRepositoryImpl.preEnrollmentsResource,
+      EnrollmentPullRepositoryImpl.snapshotsResource,
+      EnrollmentPullRepositoryImpl.deltaResource,
+      FinancePullRepositoryImpl.exchangeRatesResource,
+      FinancePullRepositoryImpl.chargesResource,
+      FinancePullRepositoryImpl.paymentsResource,
+      kRefundDuesResource,
+      kClassroomsResource,
+      kClassroomMembersResource,
+      kClassroomTransfersResource,
+      kAttendanceResource,
+      kAttendanceClosuresResource,
+      kAttendanceJustificationsResource,
+      kDisciplinaryResource,
+      kScheduleTimeSlotsResource,
+      kScheduleSessionsResource,
+      kGradesReferentialResource,
+      kAcademicsCoursResourcePrefix,
+      kAcademicsEvaluationsResourcePrefix,
+      kAcademicsNotesResourcePrefix,
+      kAcademicsChapitresResourcePrefix,
+      kAcademicsJournalResourcePrefix,
+      kEditiqueDocumentsResource,
+      kBoutiqueSalesResource,
+      kBoutiqueStockLevelsResource,
+      kExpensesResource,
+      kStaffMembersResource,
+      kStaffContractsResource,
+      kStaffDocumentsResource,
+      kStaffAttendanceResource,
+      kStaffAttendanceLocksResource,
+      kPayrollsResource,
+      kStaffPayProfilesResource,
+      kStaffAttendanceSummariesResource,
+      kSalaryAdvancesResource,
+      kPayrollDisbursementsResource,
+      kPayrollArrearsPrioritiesResource,
+      kStudentPhotosResource,
+      kEnrollmentSuspensionsResource,
+      kTreasuryClosuresResource,
+      kAcademicsCotesResourcePrefix,
+      kScheduleTimeGridsResource,
+      kScheduleProgrammesResource,
+      kScheduleTimetablesResource,
+      kScheduleTimetableCellsResource,
+      kCalendarFrameworkResource,
+      kCalendarCalendarsResource,
+      kCalendarEventsResource,
+      kRecoveryMarksResource,
+      kPaymentPromisesResource,
+      kEnrollmentDossierEventsResource,
+    });
+  });
 
   group('le seam paiements du grand-livre passe par le coordinateur', () {
     // ⚠️ Treizième porte dérobée du lot F6, refermée après coup. L'exemption

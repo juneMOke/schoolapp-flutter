@@ -1,4 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:school_app_flutter/core/money/exchange_rate.dart';
+import 'package:school_app_flutter/core/money/money.dart';
+import 'package:school_app_flutter/core/money/money_bag.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/article_family.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/boutique_article.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/boutique_cart.dart';
@@ -6,6 +9,7 @@ import 'package:school_app_flutter/features/boutique/domain/entities/cart_blocke
 import 'package:school_app_flutter/features/boutique/domain/entities/cart_line.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/cart_payer.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/pricing_mode.dart';
+import 'package:school_app_flutter/features/boutique/domain/rules/cart_checkout.dart';
 
 BoutiqueArticle _polo({String currency = 'USD'}) => BoutiqueArticle(
   id: 'art-polo',
@@ -18,17 +22,20 @@ BoutiqueArticle _polo({String currency = 'USD'}) => BoutiqueArticle(
   currency: currency,
 );
 
-BoutiqueArticle _ecusson({String currency = 'USD', String id = 'art-ecu'}) =>
-    BoutiqueArticle(
-      id: id,
-      academicYearId: 'ay-1',
-      code: 'ECUS',
-      label: 'Écusson brodé',
-      family: ArticleFamily.uniforme,
-      pricingMode: PricingMode.prixUnique,
-      unitPriceInCents: 1000,
-      currency: currency,
-    );
+BoutiqueArticle _ecusson({
+  String currency = 'USD',
+  String id = 'art-ecu',
+  int price = 1000,
+}) => BoutiqueArticle(
+  id: id,
+  academicYearId: 'ay-1',
+  code: 'ECUS',
+  label: 'Écusson brodé',
+  family: ArticleFamily.uniforme,
+  pricingMode: PricingMode.prixUnique,
+  unitPriceInCents: price,
+  currency: currency,
+);
 
 const _david = CartBeneficiary(
   studentId: 'elv-1',
@@ -48,273 +55,218 @@ const _payeurComplet = CartPayer(
 int _n = 0;
 String _key() => 'k${_n++}';
 
+BoutiqueCart _with(
+  BoutiqueArticle article, {
+  BoutiqueCart cart = const BoutiqueCart(),
+  String? size,
+  int quantity = 1,
+  CartBeneficiary? student,
+}) => cart.add(
+  article,
+  quantities: {size: quantity},
+  beneficiary: student,
+  keyOf: _key,
+);
+
+List<CartBlockerKind> _blockers(BoutiqueCart cart, {ExchangeRate? rate}) => [
+  for (final blocker in CartCheckout.of(cart, usdToCdf: rate).blockers)
+    blocker.kind,
+];
+
+final _rate = ExchangeRate(
+  base: 'USD',
+  quote: 'CDF',
+  effectiveFrom: DateTime.utc(2026),
+  rateMicros: 2850000000,
+);
+
 void main() {
   setUp(() => _n = 0);
 
-  group('ajouter un article', () {
-    test('une ligne nue du même article s\'incrémente', () {
-      var cart = const BoutiqueCart().addArticle(_ecusson(), keyOf: _key);
-      cart = cart.addArticle(_ecusson(), keyOf: _key);
+  group('ajouter un article (R4)', () {
+    test('une ligne identique absorbe la quantité', () {
+      final cart = _with(_ecusson(), cart: _with(_ecusson()), quantity: 2);
 
-      expect(cart.lines, hasLength(1));
-      expect(cart.lines.single.quantity, 2);
-      expect(cart.articleCount, 2);
+      expect(cart.lines.single.quantity, 3);
     });
 
-    test('une ligne DÉJÀ destinée à un enfant ne s\'incrémente pas', () {
-      // Elle porte une intention que le second exemplaire ne partage pas
-      // forcément : l'incrémenter habillerait deux fois le même enfant sans
-      // qu'on l'ait demandé.
-      var cart = const BoutiqueCart().addArticle(_polo(), keyOf: _key);
-      cart = cart.setBeneficiary(cart.lines.single.key, _david);
+    test('un autre élève ou une autre taille fait une autre ligne', () {
+      var cart = _with(_polo(), size: 'AGE_6');
+      cart = _with(_polo(), cart: cart, size: 'AGE_6', student: _david);
+      cart = _with(_polo(), cart: cart, size: 'AGE_8');
 
-      cart = cart.addArticle(_polo(), keyOf: _key);
-
-      expect(cart.lines, hasLength(2));
-      expect(cart.lines.first.beneficiary, _david);
-      expect(cart.lines.last.beneficiary, isNull);
+      expect(cart.lines, hasLength(3));
+      expect(cart.quantityOfArticle('art-polo'), 3);
+      expect(cart.quantityOfSize('art-polo', 'AGE_6'), 2);
     });
 
-    test('une ligne portant une taille ne s\'incrémente pas non plus', () {
-      var cart = const BoutiqueCart().addArticle(_polo(), keyOf: _key);
-      cart = cart.setSize(cart.lines.single.key, 'M');
-
-      cart = cart.addArticle(_polo(), keyOf: _key);
-
-      expect(cart.lines, hasLength(2));
-    });
-
-    test('la pastille compte les quantités de TOUTES les lignes', () {
-      var cart = const BoutiqueCart().addArticle(_polo(), keyOf: _key);
-      cart = cart.setBeneficiary(cart.lines.single.key, _david);
-      cart = cart.addArticle(_polo(), keyOf: _key);
-      cart = cart.setQuantity(cart.lines.last.key, 3);
-
-      expect(cart.quantityOfArticle('art-polo'), 4);
+    test('une quantité nulle n\'ajoute rien', () {
+      expect(_with(_ecusson(), quantity: 0).isEmpty, isTrue);
     });
   });
 
-  group('exclusion bénéficiaire ⊕ niveau', () {
-    test('poser un bénéficiaire efface le niveau déclaré', () {
-      var cart = const BoutiqueCart().addArticle(_polo(), keyOf: _key);
-      final key = cart.lines.single.key;
-      cart = cart.setDeclaredLevel(key, 'primaire');
-
-      cart = cart.setBeneficiary(key, _david);
-
-      expect(cart.lines.single.declaredLevelId, isNull);
-      // Et le prix suit le niveau de l'élève, pas celui qui avait été choisi.
-      expect(cart.lines.single.unitPriceInCents, 1500);
-    });
-
-    test('un niveau déclaré est IGNORÉ tant qu\'un bénéficiaire est posé', () {
-      // L'exclusion est tenue par le domaine, pas par l'écran : aucun chemin
-      // — restauration d'un panier, rejeu — ne doit produire une ligne portant
-      // les deux, sinon le prix dépendrait de qui l'a écrite en dernier.
-      var cart = const BoutiqueCart().addArticle(_polo(), keyOf: _key);
-      final key = cart.lines.single.key;
-      cart = cart.setBeneficiary(key, _david);
-
-      cart = cart.setDeclaredLevel(key, 'primaire');
+  group('élève ou niveau', () {
+    test('l\'élève efface le niveau choisi à la main', () {
+      final cart = _with(
+        _polo(),
+      ).setDeclaredLevel('k0', 'primaire').setBeneficiary('k0', _david);
 
       expect(cart.lines.single.declaredLevelId, isNull);
       expect(cart.lines.single.unitPriceInCents, 1500);
+      expect(
+        cart.setDeclaredLevel('k0', 'primaire').lines.single.unitPriceInCents,
+        1500,
+      );
     });
 
-    test('retirer le bénéficiaire fait réclamer un niveau', () {
-      var cart = const BoutiqueCart().addArticle(_polo(), keyOf: _key);
-      final key = cart.lines.single.key;
-      cart = cart.setBeneficiary(key, _david);
+    test('retirer l\'élève fait réclamer un niveau', () {
+      final cart = _with(_polo(), student: _david).clearBeneficiary('k0');
 
-      cart = cart.clearBeneficiary(key);
-
-      expect(cart.lines.single.needsLevel, isTrue);
-      expect(cart.lines.single.unitPriceInCents, isNull);
-    });
-  });
-
-  group('totaux', () {
-    test('une ligne non résolue compte pour zéro à l\'affichage', () {
-      var cart = const BoutiqueCart().addArticle(_ecusson(), keyOf: _key);
-      cart = cart.addArticle(_polo(), keyOf: _key); // sans niveau
-
-      expect(cart.totalInCents, 1000);
-      // Mais elle BLOQUE : sans cela le guichet encaisserait 10 $ pour ce
-      // qu'il remet à 25 $.
-      expect(cart.canCollect, isFalse);
-    });
-
-    test('le total est la somme des produits', () {
-      var cart = const BoutiqueCart().addArticle(_polo(), keyOf: _key);
-      cart = cart.setDeclaredLevel(cart.lines.single.key, 'humanites');
-      cart = cart.setQuantity(cart.lines.single.key, 2);
-      cart = cart.addArticle(_ecusson(), keyOf: _key);
-
-      expect(cart.totalInCents, 1500 * 2 + 1000);
-    });
-
-    test('la quantité ne descend jamais sous 1', () {
-      // Le retrait se fait par la corbeille : un compteur qui supprime surprend.
-      var cart = const BoutiqueCart().addArticle(_ecusson(), keyOf: _key);
-
-      cart = cart.setQuantity(cart.lines.single.key, 0);
-
-      expect(cart.lines.single.quantity, 1);
-      expect(cart.lines, hasLength(1));
+      expect(cart.unresolvedLines, 1);
+      expect(_blockers(cart), [CartBlockerKind.linesWithoutLevel]);
     });
   });
 
-  group('blocages nommés', () {
-    test('panier vide : SEUL, les autres manques sont muets', () {
-      const cart = BoutiqueCart();
+  test('descendre sous 1 retire la ligne (I4)', () {
+    expect(_with(_ecusson()).setQuantity('k0', 0).isEmpty, isTrue);
+  });
 
-      expect(cart.blockers.map((b) => b.kind), [CartBlockerKind.emptyCart]);
+  group('blocages (R11)', () {
+    test('un panier vide se dit seul', () {
+      expect(_blockers(const BoutiqueCart()), [CartBlockerKind.emptyCart]);
     });
 
-    test('payeur entièrement vide : plus AUCUN blocage d\'identité', () {
-      // Depuis la V114 serveur, l'identité du payeur ne conditionne plus
-      // l'encaissement : ni nom, ni post-nom, ni prénom, ni même le fait
-      // d'avoir un numéro. Seule la ligne sans niveau reste — elle, empêche
-      // toujours de savoir COMBIEN encaisser.
-      final cart = const BoutiqueCart()
-          .addArticle(_polo(), keyOf: _key)
-          .withPayer(const CartPayer());
+    test('le payeur est facultatif, un numéro entamé ne l\'est plus', () {
+      final cart = _with(_ecusson());
 
-      expect(cart.blockers.map((b) => b.kind), [
-        CartBlockerKind.linesWithoutLevel,
-      ]);
-    });
-
-    /// Le cas que la V114 a ouvert : quelqu'un achète un cahier, on ne lui
-    /// demande rien, et la vente part. Aucune dette à rattacher, personne à
-    /// recontacter — la contrepartie est remise sur-le-champ.
-    test('panier garni, payeur entièrement vide : on encaisse', () {
-      var cart = const BoutiqueCart().addArticle(_ecusson(), keyOf: _key);
-      cart = cart.withPayer(const CartPayer());
-
-      expect(cart.blockers, isEmpty);
-      expect(cart.canCollect, isTrue);
-    });
-
-    test('téléphone entamé mais court : « incomplet », pas « absent »', () {
-      final cart = const BoutiqueCart()
-          .addArticle(_ecusson(), keyOf: _key)
-          .withPayer(
-            const CartPayer(
-              lastName: 'Ndombo',
-              middleName: 'Lelo',
-              firstName: 'Willy',
-              phoneNumber: '0810',
-            ),
-          );
-
-      expect(cart.blockers.map((b) => b.kind), [
+      expect(_blockers(cart), isEmpty);
+      expect(_blockers(cart.withPayer(_payeurComplet)), isEmpty);
+      expect(_blockers(cart.withPayer(const CartPayer(phoneNumber: '0810'))), [
         CartBlockerKind.incompletePhone,
       ]);
     });
 
-    test('les lignes sans niveau se comptent', () {
-      var cart = const BoutiqueCart().withPayer(_payeurComplet);
-      cart = cart.addArticle(_polo(), keyOf: _key);
-      // La taille rend la ligne non fusionnable : la suivante s'empile.
-      cart = cart.setSize(cart.lines.single.key, 'M');
-      cart = cart.addArticle(_polo(), keyOf: _key);
+    test('un montant reçu insuffisant bloque, l\'absent non', () {
+      final cart = _with(_ecusson());
 
-      final blocker = cart.blockers.single;
-      expect(blocker.kind, CartBlockerKind.linesWithoutLevel);
-      expect(blocker.count, 2);
+      expect(_blockers(cart.withReceived('USD', 900)), [
+        CartBlockerKind.insufficientCash,
+      ]);
+      final paid = CartCheckout.of(cart.withReceived('USD', 1500));
+      expect(paid.canCollect, isTrue);
+      expect(paid.change, MoneyBag.from(const Money(500, 'USD')));
     });
 
-    test('panier complet : aucun blocage', () {
-      var cart = const BoutiqueCart().withPayer(_payeurComplet);
-      cart = cart.addArticle(_ecusson(), keyOf: _key);
+    test('des francs sans taux du jour bloquent (Q4)', () {
+      final cart = _with(_ecusson()).withPayMode(CartPayMode.francs);
 
-      expect(cart.blockers, isEmpty);
-      expect(cart.canCollect, isTrue);
+      expect(_blockers(cart), [CartBlockerKind.missingRate]);
+      expect(_blockers(cart, rate: _rate), isEmpty);
     });
   });
 
-  group('multi-devises : détecté ET bloqué', () {
-    // TESTS RETOURNÉS UNE SECONDE FOIS, par la branche multi-devises.
-    //
-    // Le 2026-08-29, la garde bloquante avait été retirée sur décision produit,
-    // et ces tests épinglaient ce retrait — « le trou que la branche
-    // multi-devises devra fermer », disait leur propre commentaire. C'est cette
-    // branche-ci, et le trou se referme.
-    //
-    // Ce qu'il laissait passer : le contrat de vente porte un `totalInCents`
-    // SCALAIRE, et l'invariant serveur (`totalInCents == Σ lineTotalInCents`)
-    // est satisfait *numériquement* par la somme brute de deux unités. Un
-    // panier USD + CDF était donc encaissé et **scellé** avec un total qui ne
-    // veut rien dire, sans que rien ne le signale au caissier — et un ticket
-    // scellé ne se corrige pas.
-    test('deux devises n\'empêchent PAS d\'encaisser', () {
-      // TEST RETOURNÉ une troisième fois, et cette fois par le contrat : la
-      // vente porte `amounts[]` et chaque ligne SA devise. Un panier qui règle
-      // 450,00 $ d'uniformes et 90 000 FC de manuels est un acte de caisse —
-      // une vente, un reçu. Imposer deux gestes au caissier serait laisser le
-      // schéma dicter le métier.
-      var cart = const BoutiqueCart().withPayer(_payeurComplet);
-      cart = cart.addArticle(_ecusson(), keyOf: _key);
-      cart = cart.addArticle(
-        _ecusson(currency: 'CDF', id: 'art-journal-cdf'),
-        keyOf: _key,
-      );
+  group('francs', () {
+    test('15 \$ à 2 850 : 43 000 FC, arrondis une fois', () {
+      final cart = _with(
+        _polo(),
+        student: _david,
+      ).withPayMode(CartPayMode.francs);
 
-      expect(cart.canCollect, isTrue);
-      expect(cart.blockers, isEmpty);
+      expect(
+        CartCheckout.of(cart, usdToCdf: _rate).due,
+        MoneyBag.from(const Money(4300000, 'CDF')),
+      );
     });
 
-    test('les totaux sont ventilés, jamais sommés', () {
-      var cart = const BoutiqueCart().withPayer(_payeurComplet);
-      cart = cart.addArticle(_ecusson(), keyOf: _key);
-      cart = cart.addArticle(
-        _ecusson(currency: 'CDF', id: 'art-journal-cdf'),
-        keyOf: _key,
+    test('un article en francs se paie en francs, le reste en dollars', () {
+      final cart = _with(
+        _ecusson(currency: 'CDF', id: 'art-fc'),
+        cart: _with(_ecusson()),
       );
+      final checkout = CartCheckout.of(cart);
 
-      expect(cart.totals.isMultiCurrency, isTrue);
-      expect(cart.totals.length, 2);
+      expect(
+        checkout.due,
+        MoneyBag.of(const [Money(1000, 'USD'), Money(1000, 'CDF')]),
+      );
+      expect(checkout.receivable, ['USD', 'CDF']);
+      expect(checkout.canCollect, isTrue);
+    });
+  });
+
+  group('un prix en francs payé en dollars', () {
+    final cart = _with(
+      _ecusson(currency: 'CDF', id: 'art-fc', price: 500000),
+    ).withFrancsInDollars(true);
+
+    test('5 000 FC à 2 850 : 2 \$ reçus, 500 FC rendus', () {
+      final checkout = CartCheckout.of(cart, usdToCdf: _rate);
+      final tender = checkout.settlement!.tenders.single;
+
+      expect(checkout.due, MoneyBag.from(const Money(200, 'USD')));
+      expect(checkout.change, MoneyBag.from(const Money(50000, 'CDF')));
+      expect(tender.rateText, '0.000350877193');
+      expect((tender.pivotCurrency, tender.roundingInCents), ('CDF', 20000));
     });
 
-    test('la devise du panier est NULLE quand il en mêle deux', () {
-      // Elle valait « celle de la première ligne » : une unité choisie au
-      // hasard de l'ordre d'ajout. Nulle, elle force l'appelant à lire
-      // `totals` — qui, lui, dit la vérité.
-      var cart = const BoutiqueCart().withPayer(_payeurComplet);
-      cart = cart.addArticle(_ecusson(), keyOf: _key);
-      cart = cart.addArticle(
-        _ecusson(currency: 'CDF', id: 'art-journal-cdf'),
-        keyOf: _key,
+    test('un billet plus gros : les dollars en trop, et les francs', () {
+      final checkout = CartCheckout.of(
+        cart.withReceived('USD', 500),
+        usdToCdf: _rate,
       );
 
-      expect(cart.currency, isNull);
+      expect(
+        checkout.change,
+        MoneyBag.of(const [Money(300, 'USD'), Money(50000, 'CDF')]),
+      );
     });
 
-    test(
-      'le mélange reste DÉTECTABLE — c\'est sur quoi le blocage s\'appuie',
-      () {
-        var cart = const BoutiqueCart().withPayer(_payeurComplet);
-        cart = cart.addArticle(_ecusson(), keyOf: _key);
-        cart = cart.addArticle(
-          _ecusson(currency: 'CDF', id: 'art-journal-cdf'),
-          keyOf: _key,
-        );
+    test('sans taux du jour, rien ne s\'encaisse', () {
+      expect(_blockers(cart), [CartBlockerKind.missingRate]);
+    });
 
-        expect(cart.isMultiCurrency, isTrue);
-        expect(cart.currencies, {'USD', 'CDF'});
-      },
-    );
+    test('avec un prix en dollars, les dollars s\'ajoutent', () {
+      final both = _with(_ecusson(), cart: cart);
 
-    test('une seule devise : rien à détecter', () {
-      var cart = const BoutiqueCart().withPayer(_payeurComplet);
-      cart = cart.addArticle(_ecusson(), keyOf: _key);
-      cart = cart.addArticle(_polo(), keyOf: _key);
-      cart = cart.setDeclaredLevel(cart.lines.last.key, 'primaire');
+      expect(
+        CartCheckout.of(both, usdToCdf: _rate).due,
+        MoneyBag.from(const Money(1200, 'USD')),
+      );
+    });
+  });
 
-      expect(cart.isMultiCurrency, isFalse);
-      expect(cart.currencies, {'USD'});
-      expect(cart.canCollect, isTrue);
+  group('les deux monnaies', () {
+    final split = _with(
+      _polo(),
+      student: _david,
+    ).withPayMode(CartPayMode.both).withPayer(_payeurComplet);
+
+    test('10 \$ donnés sur 15 : le reste en francs, la monnaie en francs', () {
+      final checkout = CartCheckout.of(
+        split.withDollars(1000).withReceived('CDF', 2000000),
+        usdToCdf: _rate,
+      );
+
+      expect(
+        checkout.due,
+        MoneyBag.of(const [Money(1000, 'USD'), Money(1450000, 'CDF')]),
+      );
+      expect(checkout.receivable, ['CDF']);
+      expect(checkout.change, MoneyBag.from(const Money(550000, 'CDF')));
+      expect(checkout.canCollect, isTrue);
+    });
+
+    test('sans part en dollars, ou avec trop, rien ne s\'encaisse', () {
+      expect(_blockers(split, rate: _rate), [CartBlockerKind.missingDollars]);
+      expect(_blockers(split.withDollars(1500), rate: _rate), [
+        CartBlockerKind.dollarsCoverAll,
+      ]);
+      expect(_blockers(split.withDollars(1000)), [CartBlockerKind.missingRate]);
+    });
+
+    test('la vente suivante ne se partage pas d\'office', () {
+      expect(split.withDollars(1000).cleared().payMode, CartPayMode.dollars);
+      expect(split.withDollars(1000).cleared().dollarsCents, isNull);
     });
   });
 
@@ -366,13 +318,13 @@ void main() {
     });
   });
 
-  test('vider le panier emporte AUSSI le payeur', () {
-    var cart = const BoutiqueCart().withPayer(_payeurComplet);
-    cart = cart.addArticle(_ecusson(), keyOf: _key);
-
-    cart = cart.cleared();
+  test('vider le panier emporte le payeur et garde la devise', () {
+    final cart = _with(
+      _ecusson(),
+    ).withPayer(_payeurComplet).withPayMode(CartPayMode.francs).cleared();
 
     expect(cart.isEmpty, isTrue);
     expect(cart.payer, const CartPayer());
+    expect(cart.payMode, CartPayMode.francs);
   });
 }

@@ -30,6 +30,22 @@ enum CartBlockerKind {
 
   /// n lignes dont le prix n'est pas résolu, faute de niveau.
   linesWithoutLevel,
+
+  /// Des francs à poser, et aucun taux du jour : le montant est inconnu.
+  missingRate,
+
+  /// Des dollars si peu nombreux que l'arrondi à 500 FC les ramène à zéro.
+  tooSmallForFrancs,
+
+  /// Le client paie dans les deux monnaies, et la part en dollars manque.
+  missingDollars,
+
+  /// Les dollars donnés couvrent déjà toute la part en dollars : il ne reste
+  /// rien à régler en francs.
+  dollarsCoverAll,
+
+  /// Le montant reçu saisi ne couvre pas ce qui est dû (R8).
+  insufficientCash,
 }
 
 /// Un manque, et ce qu'il faut pour l'énoncer.

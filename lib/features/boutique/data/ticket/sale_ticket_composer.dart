@@ -25,13 +25,19 @@ class SaleTicketComposer {
 
   const SaleTicketComposer(this._db);
 
+  /// [sizeText] traduit une taille codée (`AGE_6`). [pendingNumber] : ce qui
+  /// s'affiche à la place du numéro tant que le reçu n'est pas scellé — pour
+  /// l'écran seulement ; sans lui, pas de numéro, pas de ticket.
   Future<Either<Failure, SaleTicketModel>> compose(
     RecordedSale recorded, {
     required SaleTicketLabels labels,
     required Map<String, String> levelLabels,
+    String Function(String size)? sizeText,
+    String? pendingNumber,
   }) async {
     final sale = recorded.sale;
-    final number = sale.receiptNumber?.trim() ?? '';
+    final sealed = sale.receiptNumber?.trim() ?? '';
+    final number = sealed.isEmpty ? pendingNumber ?? '' : sealed;
     if (number.isEmpty) return const Left(ReceiptAwaitingNumberFailure());
 
     try {
@@ -67,7 +73,10 @@ class SaleTicketComposer {
                 levelLabel: line.schoolLevelId == null
                     ? null
                     : levelLabels[line.schoolLevelId],
-                size: line.size,
+                size: line.size == null
+                    ? null
+                    : sizeText?.call(line.size!) ?? line.size,
+                later: line.remaining,
                 beneficiaryName: line.beneficiaryName,
               ),
           ],
@@ -76,6 +85,7 @@ class SaleTicketComposer {
           tenders: tenders.isEmpty
               ? TicketTenderLine.identityFrom(recorded.lines.totals)
               : tenders,
+          changeGivenInCents: sale.changeGivenInCents ?? 0,
           labels: labels,
         ),
       );
@@ -141,7 +151,9 @@ class SaleTicketComposer {
         amountInCents: tender.amountInCents,
         currency: tender.currency,
         rateMicros: tender.rateMicros,
+        rateText: tender.rateText,
         pivotCurrency: tender.pivotCurrency,
+        roundingInCents: tender.roundingInCents,
       );
 
   /// Rend `null` plutôt qu'une chaîne vide ou blanche.

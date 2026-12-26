@@ -8,7 +8,12 @@
 /// `INCONSISTENT_TOTAL` — sur une vente déjà encaissée.
 library;
 
+import 'package:school_app_flutter/features/boutique/data/sync/shop_change_given.dart';
+import 'package:school_app_flutter/core/money/currency_code.dart';
+import 'package:school_app_flutter/core/money/decimal_rate.dart';
+import 'package:school_app_flutter/core/helpers/json_fields.dart';
 import 'package:school_app_flutter/core/money/exchange_rate.dart';
+import 'package:school_app_flutter/features/boutique/data/sync/boutique_stock_sync_models.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/features/documents/domain/receipt_emission_day.dart';
 import 'package:school_app_flutter/features/documents/domain/receipt_verification_url.dart';
@@ -63,9 +68,40 @@ class BoutiqueSaleInput {
   /// sur une journée où le tiroir n'a vu que des francs.
   final List<TenderDraft> tenders;
 
+  /// La monnaie rendue en francs, en centimes ; `null` : aucune.
+  final int? changeGivenInCents;
+
   /// Heure **métier** de la vente, potentiellement bien antérieure au push.
   /// Clampée sur l'horloge serveur, et jamais un curseur de synchro.
   final String soldAt;
+
+  /// `2` : la vente porte ses lignes identifiées, ses remises et ses arrondis
+  /// (Boutique v2, contrat §3.1). `null` : vente figée par une version d'avant,
+  /// envoyée selon les règles v1.
+  final int? saleContract;
+
+  /// L'heure de CET envoi : le serveur en déduit l'heure de la vente malgré
+  /// une horloge décalée. Posée à chaque tentative, jamais figée.
+  final String? sentAt;
+
+  static const int contractV2 = 2;
+
+  bool get isV2 => (saleContract ?? 0) >= contractV2;
+
+  BoutiqueSaleInput withSentAt(String value) => BoutiqueSaleInput(
+    id: id,
+    academicYearId: academicYearId,
+    payerLastName: payerLastName,
+    payerFirstName: payerFirstName,
+    payerMiddleName: payerMiddleName,
+    payerPhoneNumber: payerPhoneNumber,
+    amounts: amounts,
+    tenders: tenders,
+    changeGivenInCents: changeGivenInCents,
+    soldAt: soldAt,
+    saleContract: saleContract,
+    sentAt: value,
+  );
 
   const BoutiqueSaleInput({
     required this.id,
@@ -76,7 +112,10 @@ class BoutiqueSaleInput {
     this.payerPhoneNumber,
     required this.amounts,
     this.tenders = const [],
+    this.changeGivenInCents,
     required this.soldAt,
+    this.saleContract,
+    this.sentAt,
   });
 
   /// ⚠️ **Aucun `payerName` sur le fil** : le nom composé est *dérivé serveur*
@@ -115,11 +154,19 @@ class BoutiqueSaleInput {
             'currency': tender.currency,
             // Le taux en décimal, comme le `numeric(18,6)` du serveur : les
             // micro-unités sont une convention LOCALE, elles ne voyagent pas.
-            'rate': tender.rateMicros / ExchangeRate.scale,
+            // Le taux inverse part en chaîne, à douze décimales.
+            'rate': tender.rateText ?? tender.rateMicros / ExchangeRate.scale,
             'pivotCurrency': tender.pivotCurrency,
+            if (isV2) 'roundingInCents': tender.roundingInCents,
           },
       ],
+    if (changeGivenInCents case final cents?)
+      'changeGiven': [
+        {'amountInCents': cents, 'currency': CurrencyCode.cdf},
+      ],
     'soldAt': soldAt,
+    'saleContract': ?saleContract,
+    'sentAt': ?sentAt,
   };
 
   factory BoutiqueSaleInput.fromJson(Map<String, dynamic> j) =>
@@ -132,7 +179,10 @@ class BoutiqueSaleInput {
         payerPhoneNumber: j['payerPhoneNumber'] as String?,
         amounts: _amountsOf(j),
         tenders: _tendersOf(j),
+        changeGivenInCents: ShopChangeGiven.fromWire(j['changeGiven']),
         soldAt: j['soldAt'] as String,
+        saleContract: (j['saleContract'] as num?)?.toInt(),
+        sentAt: j['sentAt'] as String?,
       );
 
   /// Relit les lignes d'encaissement, **sans jamais échouer**.
@@ -152,13 +202,14 @@ class BoutiqueSaleInput {
             amountInCents: (entry['amountInCents'] as num?)?.toInt() ?? 0,
             currency: (entry['currency'] as String?) ?? '',
             rateMicros:
-                (((entry['rate'] as num?)?.toDouble() ?? 1) *
-                        ExchangeRate.scale)
-                    .round(),
+                DecimalRate.fromWire(entry['rate'])?.roundedMicros ??
+                ExchangeRate.scale,
+            rateText: ShopChangeGiven.exactRate(entry['rate']),
             pivotCurrency:
                 (entry['pivotCurrency'] as String?) ??
                 (entry['currency'] as String?) ??
                 '',
+            roundingInCents: (entry['roundingInCents'] as num?)?.toInt() ?? 0,
           ),
     ];
   }
@@ -189,6 +240,11 @@ class BoutiqueSaleInput {
 
 /// Une ligne du panier.
 class BoutiqueSaleLineInput {
+  /// Donné par la tablette en v2 : les remises ultérieures visent la ligne.
+  final String? id;
+
+  final int? deliveredQuantity;
+
   final String articleId;
 
   /// L'enfant, ou `null` en walk-in.
@@ -227,6 +283,8 @@ class BoutiqueSaleLineInput {
   final String currency;
 
   const BoutiqueSaleLineInput({
+    this.id,
+    this.deliveredQuantity,
     required this.articleId,
     this.beneficiaryStudentId,
     this.schoolLevelId,
@@ -246,10 +304,14 @@ class BoutiqueSaleLineInput {
     'unitPriceInCents': unitPriceInCents,
     'lineTotalInCents': lineTotalInCents,
     'currency': currency,
+    'id': ?id,
+    'deliveredQuantity': ?deliveredQuantity,
   };
 
   factory BoutiqueSaleLineInput.fromJson(Map<String, dynamic> j) =>
       BoutiqueSaleLineInput(
+        id: j['id'] as String?,
+        deliveredQuantity: (j['deliveredQuantity'] as num?)?.toInt(),
         articleId: j['articleId'] as String,
         beneficiaryStudentId: j['beneficiaryStudentId'] as String?,
         schoolLevelId: j['schoolLevelId'] as String?,
@@ -279,6 +341,15 @@ class BoutiqueSaleRequest {
     required this.lines,
     required this.authorId,
   });
+
+  /// Prête à partir : une vente v2 dit l'heure de cet envoi.
+  BoutiqueSaleRequest readyToSend(int nowMs) => sale.isV2
+      ? BoutiqueSaleRequest(
+          sale: sale.withSentAt(boutiqueWireInstant(nowMs)),
+          lines: lines,
+          authorId: authorId,
+        )
+      : this;
 
   Map<String, dynamic> toJson() => {
     'sale': sale.toJson(),
@@ -386,6 +457,15 @@ class BoutiqueSaleResponse {
 
   final List<PriceDivergenceSignal> divergences;
 
+  /// L'heure retenue par le serveur (v2).
+  final String? soldAt;
+
+  /// Ce que le serveur tient pour remis, par ligne (v2).
+  final Map<String, int> deliveredByLine;
+
+  /// Le stock des produits de la vente, après elle (v2).
+  final List<StockLevelDto> stockLevels;
+
   const BoutiqueSaleResponse({
     this.saleId,
     this.receiptDocumentId,
@@ -393,6 +473,9 @@ class BoutiqueSaleResponse {
     this.currency,
     this.documents = const [],
     this.divergences = const [],
+    this.soldAt,
+    this.deliveredByLine = const {},
+    this.stockLevels = const [],
   });
 
   /// Vrai si le serveur annonce un reçu scellé.
@@ -431,6 +514,23 @@ class BoutiqueSaleResponse {
           if (signal is Map<String, dynamic>)
             PriceDivergenceSignal.fromJson(signal),
       ],
+      soldAt: saleMap.instant('soldAt') ?? j.instant('soldAt'),
+      deliveredByLine: _deliveredOf(saleMap['lines'] ?? j['lines']),
+      stockLevels: StockLevelDto.listOf(
+        j['stockLevels'] ?? saleMap['stockLevels'],
+      ),
     );
+  }
+
+  static Map<String, int> _deliveredOf(Object? raw) {
+    if (raw is! List) return const {};
+    final delivered = <String, int>{};
+    for (final line in raw) {
+      if (line is! Map) continue;
+      final id = line.text('id');
+      final quantity = line.integer('deliveredQuantity');
+      if (id != null && quantity != null) delivered[id] = quantity;
+    }
+    return delivered;
   }
 }

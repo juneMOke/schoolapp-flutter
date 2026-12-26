@@ -1,4 +1,4 @@
-import 'package:school_app_flutter/features/boutique/domain/entities/dashboard/boutique_sale_row.dart';
+import 'package:school_app_flutter/features/boutique/domain/entities/sale_beneficiary.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 
 /// Qui sont les élèves servis par une vente, et dans quelle classe de l'année.

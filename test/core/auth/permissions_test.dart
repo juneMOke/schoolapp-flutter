@@ -36,6 +36,9 @@ void main() {
     Perm.boutiqueCatalogWrite: 'boutique.catalog.write',
     Perm.boutiqueSaleRead: 'boutique.sale.read',
     Perm.boutiqueSaleWrite: 'boutique.sale.write',
+    Perm.boutiqueStockWrite: 'boutique.stock.write',
+    Perm.boutiqueStockAdjust: 'boutique.stock.adjust',
+    Perm.boutiqueSaleCancel: 'boutique.sale.cancel',
     Perm.communicationAnnouncementRead: 'communication.announcement.read',
     Perm.communicationAnnouncementSend: 'communication.announcement.send',
     Perm.communicationTemplateWrite: 'communication.template.write',
@@ -117,7 +120,7 @@ void main() {
   };
 
   test(
-    'le catalogue compte 100 permissions (v1.8 du catalogue serveur + RH + programme + publication + désactivation + réouverture + trésorerie)',
+    'le catalogue compte 103 permissions (v1.8 du catalogue serveur + RH + programme + publication + désactivation + réouverture + trésorerie)',
     () {
       // 48 → 49 : `attendance.amend` sépare corriger un appel d'un jour révolu de
       // le prendre. Un ajout, pas un renommage — aucune ligne de
@@ -222,7 +225,11 @@ void main() {
       // SECRETARY, back V256). ⚠️ Déclarée avant que le serveur ne la sème.
       // 99 → 100 : `academics.teacher.remind`, relancer les enseignants à qui il
       // manque des notes (Résultats v2, lot 2 ; direction et préfet des études).
-      expect(Perm.values, hasLength(100));
+      // 100 → 103 : `boutique.stock.write` (réception et inventaire conforme,
+      // comptabilité et direction), `boutique.stock.adjust` et
+      // `boutique.sale.cancel` (direction) — Boutique v2, contrat §5.
+      // ⚠️ Déclarées avant que le serveur ne les sème.
+      expect(Perm.values, hasLength(103));
     },
   );
 

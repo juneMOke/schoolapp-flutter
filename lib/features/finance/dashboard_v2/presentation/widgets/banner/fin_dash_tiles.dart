@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/formatters/dash_labels.dart';
 import 'package:school_app_flutter/core/components/motion/dashboard_arrival.dart';
 import 'package:school_app_flutter/core/components/motion/dashboard_motion_scope.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
@@ -9,8 +10,8 @@ import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/domain/entities/fin_dashboard.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/helpers/fin_dash_labels.dart';
-import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/widgets/banner/fin_dash_tile.dart';
-import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/widgets/banner/fin_dash_tile_parts.dart';
+import 'package:school_app_flutter/core/components/dashboard/banner_tile.dart';
+import 'package:school_app_flutter/core/components/dashboard/banner_tile_parts.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Les quatre tuiles du bandeau (R1) : caisse dollars, caisse francs, mobile
@@ -52,15 +53,15 @@ class FinDashTiles extends StatelessWidget {
       final detail = unknown
           ? l10n.finDashNoValue
           : l10n.finDashCashReceipts(count, formatCount(count));
-      return FinDashTile(
+      return BannerTile(
         icon: Icons.account_balance_wallet_outlined,
         label: FinDashLabels.till(currency, l10n),
         accent: accent,
-        values: [FinDashTileValue(amount, shown(_money(currency)))],
+        values: [BannerTileValue(amount, shown(_money(currency)))],
         detail: detail,
         trend: percent == null
             ? null
-            : FinDashTrendPill(
+            : BannerTrendPill(
                 percent: percent,
                 text: FinDashLabels.percent(percent, l10n),
               ),
@@ -74,7 +75,7 @@ class FinDashTiles extends StatelessWidget {
     }
 
     final mm = d?.mobileMoney;
-    final mmAmounts = FinDashLabels.byCurrency(
+    final mmAmounts = DashLabels.byCurrency(
       mm?.amounts ?? const <Money>[],
       (m) => m.currency,
     );
@@ -84,19 +85,19 @@ class FinDashTiles extends StatelessWidget {
             mm?.count ?? 0,
             formatCount(mm?.count ?? 0),
           );
-    final mmTile = FinDashTile(
+    final mmTile = BannerTile(
       icon: Icons.phone_android_rounded,
       label: l10n.finDashMobileMoney,
       accent: AppColors.finDashTileMm,
-      tag: FinDashTileTag(
+      tag: BannerTileTag(
         l10n.finDashSeparateAccount,
         fill: AppColors.finDashTagMmFill,
         ink: AppColors.finDashTagMmInk,
       ),
       values: [
-        if (mmAmounts.isEmpty) FinDashTileValue(0, shown(_money('USD'))),
+        if (mmAmounts.isEmpty) BannerTileValue(0, shown(_money('USD'))),
         for (final (i, m) in mmAmounts.indexed)
-          FinDashTileValue(
+          BannerTileValue(
             m.amountInCents,
             _money(m.currency, prefix: i == 0 ? '' : '+ '),
           ),
@@ -124,17 +125,17 @@ class FinDashTiles extends StatelessWidget {
     final eqText = noRate || unknown
         ? l10n.finDashNoValue
         : '≈ ${MoneyFormat.compact(eqAmount)}';
-    final eqTile = FinDashTile(
+    final eqTile = BannerTile(
       icon: Icons.swap_horiz_rounded,
       label: l10n.finDashEquivalent,
       accent: AppColors.finDashTileEquivalent,
-      tag: FinDashTileTag(
+      tag: BannerTileTag(
         l10n.finDashIndicative,
         fill: AppColors.finDashTagGoldFill,
         ink: AppColors.orDoux,
       ),
       values: [
-        FinDashTileValue(
+        BannerTileValue(
           eqAmount.amountInCents,
           noRate || unknown
               ? (_) => l10n.finDashNoValue

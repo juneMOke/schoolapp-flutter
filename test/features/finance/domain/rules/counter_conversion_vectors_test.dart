@@ -3,8 +3,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/core/money/exchange_rate.dart';
-import 'package:school_app_flutter/features/finance/domain/rules/counter_cash_rounding.dart';
-import 'package:school_app_flutter/features/finance/domain/rules/counter_conversion.dart';
+import 'package:school_app_flutter/core/money/counter_cash_rounding.dart';
+import 'package:school_app_flutter/core/money/counter_conversion.dart';
 
 /// Les vecteurs du serveur (`finance/v2/cash-conversion-vectors.json`, copiés
 /// tels quels du commit back 29a888c0) : la tablette calcule au centime près

@@ -4,14 +4,14 @@ import 'package:school_app_flutter/core/widgets/eteelo_phone_input.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_select_input.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/bloc/cashier_collect_state.dart';
-import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_buttons.dart';
-import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_popin.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_button.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// « Nouveau payeur » (R8) : Nom *, Post-nom, Prénom *, Téléphone *, lien.
 /// Il ne crée pas de tuteur : il est imprimé sur le reçu, c'est tout.
 Future<CollectPayer?> showCollectNewPayerDialog(BuildContext context) =>
-    showCollectPopin<CollectPayer>(context, const _NewPayerDialog());
+    showKubaPopin<CollectPayer>(context, const _NewPayerDialog());
 
 class _NewPayerDialog extends StatefulWidget {
   const _NewPayerDialog();
@@ -67,11 +67,11 @@ class _NewPayerDialogState extends State<_NewPayerDialog> {
     ];
     void refresh(_) => setState(() {});
     const gap = SizedBox(height: AppSpacing.md);
-    return CollectPopin(
+    return KubaPopin(
       overtitle: l10n.finCollectStep2Title,
       title: l10n.finCollectNewPayer,
       onSubmit: _valid ? _save : null,
-      body: CollectPopinCard(
+      body: KubaPopinCard(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
@@ -116,12 +116,12 @@ class _NewPayerDialogState extends State<_NewPayerDialog> {
         ),
       ),
       actions: [
-        CollectButton(
+        KubaButton(
           label: l10n.cancel,
-          tone: CollectButtonTone.outline,
+          tone: KubaButtonTone.outline,
           onPressed: () => Navigator.of(context).pop(),
         ),
-        CollectButton(
+        KubaButton(
           label: l10n.finCollectPayerSave,
           onPressed: _valid ? _save : null,
         ),

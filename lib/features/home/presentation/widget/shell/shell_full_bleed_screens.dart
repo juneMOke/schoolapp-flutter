@@ -20,6 +20,7 @@ const Set<String> shellFullBleedSubMenuIds = {
   MenuConstants.recouvrementControlId,
   MenuConstants.boutiqueDashboardId,
   MenuConstants.boutiqueAchatsId,
+  MenuConstants.boutiqueStockId,
   MenuConstants.expenseDashboardId,
   MenuConstants.expenseRegisterId,
   MenuConstants.expenseQueueId,

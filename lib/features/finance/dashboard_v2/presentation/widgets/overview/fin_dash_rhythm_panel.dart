@@ -5,7 +5,7 @@ import 'package:school_app_flutter/features/finance/dashboard_v2/domain/entities
 import 'package:school_app_flutter/features/finance/dashboard_v2/domain/entities/fin_dashboard.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/helpers/fin_dash_labels.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/widgets/overview/fin_dash_rhythm_card.dart';
-import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/widgets/overview/fin_dash_two_up.dart';
+import 'package:school_app_flutter/core/components/dashboard/dashboard_two_up.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Bloc C : un graphique par caisse, côte à côte en large.
@@ -33,7 +33,7 @@ class FinDashRhythmPanel extends StatelessWidget {
       subtitle: dashboard.step == FinRhythmStep.week
           ? l10n.finDashRhythmSubtitleWeek(window)
           : l10n.finDashRhythmSubtitleDay(window),
-      child: FinDashTwoUp(
+      child: DashboardTwoUp(
         width: width,
         children: [
           for (final c in const ['USD', 'CDF'])

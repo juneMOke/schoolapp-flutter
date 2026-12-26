@@ -115,6 +115,36 @@ const ModuleAccess kBoutiqueCollectAccess = ModuleAccess([
   Perm.editiqueWrite,
 ], requiresAll: true);
 
+/// Remettre un article déjà payé (`POST /sync/boutique/deliveries`). Aucune
+/// pièce n'est scellée : le droit de vendre suffit.
+const ModuleAccess kBoutiqueDeliverAccess = ModuleAccess([
+  Perm.boutiqueSaleWrite,
+]);
+
+/// Réceptionner, ou confirmer un inventaire sans écart.
+const ModuleAccess kBoutiqueStockWriteAccess = ModuleAccess([
+  Perm.boutiqueStockWrite,
+]);
+
+/// Inventaire avec écart et comptage de départ : même point d'entrée, avec le
+/// droit de corriger en plus. La direction seule : hors de
+/// [kGuardedWriteActions], comme [kBoutiqueSaleCancelAccess] et
+/// [kBoutiqueCatalogWriteAccess].
+const ModuleAccess kBoutiqueStockAdjustAccess = ModuleAccess([
+  Perm.boutiqueStockWrite,
+  Perm.boutiqueStockAdjust,
+], requiresAll: true);
+
+/// Annuler une vente du jour.
+const ModuleAccess kBoutiqueSaleCancelAccess = ModuleAccess([
+  Perm.boutiqueSaleCancel,
+]);
+
+/// Créer, modifier, tarifer ou retirer un article, et reprendre un catalogue.
+const ModuleAccess kBoutiqueCatalogWriteAccess = ModuleAccess([
+  Perm.boutiqueCatalogWrite,
+]);
+
 /// Enregistrer un appel — le geste de celui qui constate (`POST /sync/attendance`).
 const ModuleAccess kAttendanceRecordAccess = ModuleAccess([
   Perm.attendanceWrite,
@@ -335,6 +365,8 @@ const Map<String, ModuleAccess> kGuardedWriteActions = {
   'valider une inscription': kEnrollmentSubmitAccess,
   'encaisser un paiement': kPaymentCollectAccess,
   'encaisser une vente boutique': kBoutiqueCollectAccess,
+  'remettre un article payé': kBoutiqueDeliverAccess,
+  'réceptionner un article': kBoutiqueStockWriteAccess,
   'émettre une pièce': ModuleAccess([Perm.editiqueWrite]),
   'clôturer une étape (bulletins)': kBulletinsClotureAccess,
   'marquer un bulletin comme remis': kBulletinsRemiseAccess,
@@ -417,7 +449,7 @@ const Map<String, Map<String, ModuleAccess>> kModuleAccessRegistry = {
     // fermerait l'écran à qui a le droit de consulter la caisse du jour sans
     // tenir le guichet.
     //
-    // `boutique.catalog.read` n'y figure PAS, et c'est délibéré : sans elle le
+    // `boutique.catalog.read` n'est PAS exigé de la caisse, et c'est délibéré : sans elle le
     // serveur caviarde la section `boutiqueArticles` du référentiel à `null`,
     // et l'écran doit dire « catalogue non communiqué » — pas rester
     // inatteignable. Un écran fermé n'apprend rien ; un écran qui nomme le
@@ -427,6 +459,9 @@ const Map<String, Map<String, ModuleAccess>> kModuleAccessRegistry = {
     // n'inventerait qu'une permission que le serveur ne connaît pas.
     MenuConstants.boutiqueDashboardId: ModuleAccess([Perm.boutiqueSaleRead]),
     MenuConstants.boutiqueAchatsId: ModuleAccess([Perm.boutiqueSaleRead]),
+    // Cette page EST le catalogue : sans le droit de le lire, elle n'aurait
+    // rien à montrer.
+    MenuConstants.boutiqueStockId: ModuleAccess([Perm.boutiqueCatalogRead]),
   },
   MenuConstants.expenseMenuId: {
     // Les deux écrans lisent la MÊME liste locale : même droit. Écrire et

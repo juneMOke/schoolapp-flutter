@@ -10,7 +10,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_line.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/collect/collect_plan.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/helpers/collect_look.dart';
-import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_popin.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Le corps de la vérification : « Frais réglés » (point du frais, soldée ou
@@ -38,7 +38,7 @@ class CollectConfirmSections extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (correcting) ...[
-          CollectPopinCard(
+          KubaPopinCard(
             child: Text(
               l10n.paymentCorrectionConfirmNotice,
               style: CollectLook.text(AppColors.finDashCancel),
@@ -121,7 +121,7 @@ class _Section extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) => CollectPopinCard(
+  Widget build(BuildContext context) => KubaPopinCard(
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

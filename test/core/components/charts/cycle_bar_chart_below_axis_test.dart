@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/core/components/charts/bar_chart_item.dart';
 import 'package:school_app_flutter/core/components/charts/cycle_bar_chart.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 
 void main() {
   const items = [
@@ -64,5 +65,69 @@ void main() {
     final second = data.barGroups.last.barRods.single;
     expect(second.fromY, 0);
     expect(second.rodStackItems, isEmpty);
+  });
+
+  testWidgets('une annulation bien plus forte que les recettes ne hachure pas '
+      'le trace', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: SizedBox(
+            width: 600,
+            child: CycleBarChart(
+              showBelowAxis: true,
+              items: [
+                BarChartItem(
+                  label: 'lun',
+                  value: 10000,
+                  color: AppColors.enrollmentStatsAccent,
+                  below: 200000,
+                  belowColor: AppColors.error,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final data = tester.widget<BarChart>(find.byType(BarChart)).data;
+    final lines = (data.maxY - data.minY) / data.gridData.horizontalInterval!;
+    expect(lines, lessThanOrEqualTo(10));
+  });
+
+  testWidgets('une forte annulation laisse au montant sa place au sommet', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: SizedBox(
+            width: 600,
+            child: CycleBarChart(
+              items: [
+                BarChartItem(
+                  label: 'lun',
+                  value: 46,
+                  color: AppColors.enrollmentStatsAccent,
+                  below: 900,
+                  belowColor: AppColors.error,
+                ),
+              ],
+              showBelowAxis: true,
+              showValueLabels: true,
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final finder = find.byType(BarChart);
+    final data = tester.widget<BarChart>(finder).data;
+    final plot =
+        tester.getSize(finder).height -
+        AppDimensions.enrollmentStatsChartBottomTitleHeight;
+    final free = (data.maxY - 46) / (data.maxY - data.minY) * plot;
+    expect(free, greaterThanOrEqualTo(AppDimensions.chartBarLabelHeight - 0.5));
   });
 }

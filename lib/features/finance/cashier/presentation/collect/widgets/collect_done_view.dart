@@ -19,7 +19,7 @@ import 'package:school_app_flutter/features/documents/domain/entities/editique_d
 import 'package:school_app_flutter/features/documents/presentation/widgets/editique_document_dialog.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/bloc/collect_receipt_cubit.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/helpers/collect_look.dart';
-import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_buttons.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_button.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_done_receipt.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/collect/widgets/collect_done_seal.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/payment_receipt_resolver.dart';
@@ -218,22 +218,22 @@ class _CollectDoneViewState extends State<CollectDoneView>
             runSpacing: AppSpacing.sm,
             children: [
               if (_canPrint)
-                CollectButton(
+                KubaButton(
                   label: l10n.finDashPrintTicket,
                   icon: Icons.print_outlined,
                   busy: printing,
                   onPressed: _ticket,
                 ),
-              CollectButton(
+              KubaButton(
                 label: l10n.finDashPrintA4,
                 icon: Icons.description_outlined,
-                tone: CollectButtonTone.outline,
+                tone: KubaButtonTone.outline,
                 onPressed: _a4(receipt, l10n),
               ),
-              CollectButton(
+              KubaButton(
                 label: l10n.finCollectBackToAccount,
                 icon: Icons.arrow_back,
-                tone: CollectButtonTone.outline,
+                tone: KubaButtonTone.outline,
                 onPressed: widget.onBack,
               ),
             ],

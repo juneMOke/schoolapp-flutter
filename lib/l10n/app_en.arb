@@ -1113,7 +1113,7 @@
   "@menuBoutique": {
     "description": "Shop till menu title"
   },
-  "subMenuBoutiqueTill": "Till",
+  "subMenuBoutiqueTill": "Point of sale",
   "@subMenuBoutiqueTill": {
     "description": "Shop till counter sub-menu title"
   },
@@ -4377,31 +4377,6 @@
       }
     }
   },
-  "boutiqueTenderCurrency": "Customer pays {due} in",
-  "@boutiqueTenderCurrency": {
-    "placeholders": {
-      "due": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueTenderReceivedLabel": "Received at the counter",
-  "boutiqueTenderShortfall": "Still due · {amount}",
-  "@boutiqueTenderShortfall": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueTenderChangeDue": "Change due · {amount}",
-  "@boutiqueTenderChangeDue": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
   "facturationCreatePaymentTenderCurrency": "Parent pays in",
   "facturationCreatePaymentTenderAmountLabel": "Received at the counter",
   "facturationCreatePaymentChangeDue": "Change due · {amount}",
@@ -4974,6 +4949,9 @@
   },
   "syncAggregateEnrollment": "Enrollment",
   "syncAggregatePayment": "Payment",
+  "syncAggregateBoutiqueSale": "Shop sale",
+  "syncAggregateBoutiqueDelivery": "Item handover",
+  "syncAggregateBoutiqueStock": "Stock movement",
   "syncAggregateSaleReceipt": "Sale receipt",
   "syncAggregatePaymentReceipt": "Payment receipt",
   "syncAggregateAttendance": "Attendance",
@@ -5871,11 +5849,6 @@
     }
   },
   "documentsBlockedEnrollmentUnreadableNotice": "Enrolment not readable on this tablet: the certificate is unavailable here.",
-  "boutiqueEyebrow": "Shop ▸ Purchases",
-  "boutiqueTitle": "Till",
-  "boutiqueSubtitle": "Cash sale of school items. No debt, no balance.",
-  "boutiqueSearchPlaceholder": "Search an item or a code…",
-  "boutiqueFilterAll": "All",
   "boutiqueFamilyUniforme": "Uniform",
   "boutiqueFamilyFournitures": "Supplies",
   "boutiqueFamilyActivites": "Activities",
@@ -5888,100 +5861,19 @@
       }
     }
   },
-  "boutiqueInCartBadge": "{count} in cart",
-  "@boutiqueInCartBadge": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueLevelBadge": "by level",
-  "boutiquePriceRange": "{min} – {max}",
-  "@boutiquePriceRange": {
-    "placeholders": {
-      "min": {
-        "type": "String"
-      },
-      "max": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueGridReminder": "Prices always come from the catalogue grid. At the till you pick a student or a level — never an amount.",
-  "boutiqueCartTitle": "Cart",
-  "boutiqueCartEmpty": "Cart is empty. Tap an item to add it.",
-  "boutiqueCartClear": "Empty the cart",
-  "boutiqueTotalLabel": "Total to collect",
-  "boutiqueCollectAction": "Collect in cash",
-  "boutiquePriceUnresolved": "Price unresolved",
-  "boutiqueLevelRequired": "Level required…",
-  "boutiqueBeneficiaryPlaceholder": "Recipient",
-  "boutiqueSizeLabel": "Size",
-  "boutiqueLineMeta": "{unitPrice} × {quantity}",
-  "@boutiqueLineMeta": {
-    "placeholders": {
-      "unitPrice": {
-        "type": "String"
-      },
-      "quantity": {
-        "type": "int"
-      }
-    }
-  },
+  "boutiqueSizeAge": "{age} yrs",
+  "@boutiqueSizeAge": {"placeholders": {"age": {"type": "int"}}},
+  "boutiqueStepperMore": "Add one",
+  "boutiqueStepperLess": "Remove one",
   "boutiquePayerSection": "Payer",
-  "boutiquePayerKnownBadge": "Known payer",
   "boutiquePayerPhoneLabel": "Phone",
   "boutiquePayerLastNameLabel": "Last name",
   "boutiquePayerMiddleNameLabel": "Middle name",
   "boutiquePayerFirstNameLabel": "First name",
-  "boutiquePayerOptionalNotice": "These details are optional: a sale can be collected without naming the payer. When filled in, they appear on the receipt.",
-  "boutiquePayerUnknownNotice": "Unknown number — this payer will be added to the directory with the sale.",
-  "boutiqueBlockersPrefix": "Still missing:",
-  "boutiqueBlockerEmptyCart": "Cart is empty",
-  "boutiqueBlockerPhoneIncomplete": "Incomplete phone",
-  "boutiqueBlockerLinesWithoutLevel": "{count, plural, one{1 line without a level} other{{count} lines without a level}}",
-  "@boutiqueBlockerLinesWithoutLevel": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueBlockerMixedCurrency": "Mixed currencies",
   "boutiqueEmptyCatalogTitle": "No item in the catalogue",
   "boutiqueEmptyCatalogMessage": "The shop has no item yet. Create one in the catalogue to be able to make a sale.",
   "boutiqueWithheldCatalogTitle": "Catalogue not shared",
   "boutiqueWithheldCatalogMessage": "Your account is not allowed to read the shop catalogue. Ask the head office for it: without it, nothing can be sold from this till.",
-  "boutiqueNoMatchTitle": "No matching item",
-  "boutiqueNoMatchMessage": "Nothing for “{query}” in “{family}”. Broaden the search.",
-  "@boutiqueNoMatchMessage": {
-    "placeholders": {
-      "query": {
-        "type": "String"
-      },
-      "family": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueNoMatchMessageAll": "Nothing for “{query}”. Broaden the search.",
-  "@boutiqueNoMatchMessageAll": {
-    "placeholders": {
-      "query": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueResetFilters": "Reset filters",
-  "boutiqueUnsellableNotice": "{count, plural, one{1 item in this catalogue cannot be sold from this version of the app.} other{{count} items in this catalogue cannot be sold from this version of the app.}}",
-  "@boutiqueUnsellableNotice": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "boutiqueErrorNetworkTitle": "No connection",
   "boutiqueErrorNetwork": "The catalogue could not be read. The cart in progress is kept: a network drop never loses a sale being composed.",
   "boutiqueErrorUnauthorizedTitle": "Session expired",
@@ -6000,22 +5892,6 @@
       }
     }
   },
-  "boutiqueBeneficiaryEyebrow": "Line recipient",
-  "boutiqueBeneficiaryTitle": "Pick a student",
-  "boutiqueBeneficiaryHint": "The student's level resolves the price automatically — you never enter an amount.",
-  "boutiqueBeneficiarySearchLabel": "Last name, middle name or first name",
-  "boutiqueBeneficiarySearchPlaceholder": "e.g. Dylan Ndombo",
-  "boutiqueBeneficiaryTooShort": "Type at least 2 letters, or switch to “By level”.",
-  "boutiqueBeneficiaryNoResult": "No student matches “{query}”. Check the spelling or search by level.",
-  "@boutiqueBeneficiaryNoResult": {
-    "placeholders": {
-      "query": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueBeneficiaryPickLevel": "Pick a level to list its students.",
-  "boutiqueBeneficiaryLevelEmpty": "No student enrolled at this level.",
   "boutiqueBeneficiaryNotSynced": "Enrolment not synced yet — sell by level, without a recipient: the price is the same.",
   "boutiqueBeneficiaryNoLevel": "This enrolment carries no level — sell by level, without a recipient.",
   "boutiqueBeneficiaryLoadFailed": "The student list could not be read.",
@@ -6028,37 +5904,6 @@
     }
   },
   "boutiquePayerUse": "Use",
-  "boutiqueConfirmEyebrow": "Cash collection",
-  "boutiqueConfirmTitle": "Confirm the sale",
-  "boutiqueSaleDateLabel": "Sale date",
-  "boutiqueSaleDateBackdated": "Backdated sale — this date will be printed on the ticket.",
-  "boutiqueConfirmDate": "Date",
-  "boutiqueConfirmPayer": "Payer",
-  "boutiqueConfirmPhone": "Phone",
-  "boutiqueConfirmArticles": "Items",
-  "boutiqueConfirmMethod": "Method",
-  "boutiqueConfirmMethodCash": "Cash",
-  "boutiqueConfirmAmountReceived": "Amount received",
-  "boutiqueConfirmNotice": "The total is paid in one go: no partial payment, no shop debt.",
-  "boutiqueConfirmNewPayerPrefix": "This payer is new: their number and identity join the directory with the sale.",
-  "boutiqueConfirmOfflineSuffix": "Offline: the sale is recorded, and its ticket can be printed from the sale record once the receipt is sealed on sync.",
-  "boutiqueConfirmCancel": "Cancel",
-  "boutiqueConfirmAction": "Collect {total}",
-  "@boutiqueConfirmAction": {
-    "placeholders": {
-      "total": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueSaleRecorded": "Sale collected · {total}",
-  "@boutiqueSaleRecorded": {
-    "placeholders": {
-      "total": {
-        "type": "String"
-      }
-    }
-  },
   "boutiqueSaleFailed": "The sale could not be recorded. Nothing was collected — try again.",
   "editiqueViewerSaleReceiptTitle": "Sale receipt",
   "documentsHintSaleReceipt": "Receipt for a shop sale. It concerns neither tuition nor school fees, and is found from the till — not from a student's file.",
@@ -6071,115 +5916,12 @@
   "boutiqueTicketSizePrefix": "Sz.",
   "boutiqueTicketUnitSuffix": "/ea",
   "boutiqueTicketNoRefundNotice": "No refund once the item is handed over.",
-  "boutiqueReceiptBannerTitle": "Sale collected · {total}",
-  "@boutiqueReceiptBannerTitle": {
-    "placeholders": {
-      "total": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueReceiptBannerAwaiting": "Receipt being sealed: the ticket prints as soon as it has its number.",
-  "boutiqueReceiptBannerDeferred": "Receipt not sealed yet: print the ticket from the sale record after sync.",
-  "boutiqueReceiptBannerSealed": "{reference} · sealed",
-  "@boutiqueReceiptBannerSealed": {
-    "placeholders": {
-      "reference": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueReceiptPrint": "Print",
-  "boutiqueReceiptNewSale": "New sale",
   "boutiqueReceiptPrintFailed": "The ticket could not be printed. The sale is recorded — you can try again.",
   "boutiqueReceiptPrinted": "Ticket printed.",
-  "boutiqueOpenCart": "View the cart",
   "boutiqueOpenCartWithCount": "View the cart, {count, plural, one{1 item} other{{count} items}}",
-  "boutiqueCartPageEyebrow": "Shop ▸ Cart",
-  "boutiqueBackToCatalog": "Back to catalogue",
-  "boutiqueAddToCart": "Add to cart",
-  "boutiqueAddOneMore": "Add one {article}",
-  "boutiqueRemoveOne": "Remove one {article}",
-  "boutiqueSuccessTitle": "Sale collected",
-  "boutiqueSuccessMessage": "The customer paid {total} in cash. Hand them their ticket.",
-  "boutiqueSuccessDone": "Done",
-  "@boutiqueAddOneMore": {
-    "placeholders": {
-      "article": {
-        "type": "String"
-      }
-    }
-  },
-  "@boutiqueRemoveOne": {
-    "placeholders": {
-      "article": {
-        "type": "String"
-      }
-    }
-  },
-  "@boutiqueSuccessMessage": {
-    "placeholders": {
-      "total": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueHistoryArticleCount": "{count, plural, one{1 item} other{{count} items}}",
-  "boutiqueHistoryPendingBadge": "Pending",
-  "boutiqueHistoryPayerUnknown": "Payer not recorded",
-  "boutiqueHistorySaleTime": "{time} · {reference}",
-  "@boutiqueHistoryArticleCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@boutiqueHistorySaleTime": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      },
-      "reference": {
-        "type": "String"
-      }
-    }
-  },
   "boutiqueHistoryErrorServerTitle": "Unreadable sale",
   "boutiqueHistoryErrorServer": "The sale could not be read back on this device. Try again; it is not lost — it is written to the database, reading it back failed.",
   "boutiqueHistoryErrorNetwork": "A sale is read locally and does not need the network. Try again; if it does not come back, the local database is at fault.",
-  "boutiqueDashboardEyebrow": "Shop ▸ Dashboard",
-  "boutiqueDashboardTitle": "Dashboard",
-  "boutiqueDashboardSubtitleDay": "Cash sales on {day}",
-  "@boutiqueDashboardSubtitleDay": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueDashboardSubtitleToday": "Cash sales today · {day}",
-  "@boutiqueDashboardSubtitleToday": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueDashboardSubtitleRange": "Cash sales over {days} days · from {from} to {to}",
-  "@boutiqueDashboardSubtitleRange": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      },
-      "from": {
-        "type": "String"
-      },
-      "to": {
-        "type": "String"
-      }
-    }
-  },
   "dashboardPeriodToday": "Today",
   "dashboardPeriodWeek": "This week",
   "dashboardPeriodMonth": "This month",
@@ -6188,414 +5930,10 @@
   "dashboardRangeFieldFrom": "From",
   "dashboardRangeFieldTo": "To",
   "dashboardPeriodA11y": "Dashboard period",
-  "boutiqueDashboardOpenTill": "Open the till",
-  "boutiqueDashboardCachedBadge": "Offline — figures from {date}",
-  "@boutiqueDashboardCachedBadge": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueDashboardProvisionalNotice": "{count, plural, =0{No provisional ticket} one{1 provisional ticket awaiting sync} other{{count} provisional tickets awaiting sync}} — collected on this device for {amounts}. They are not counted here yet: they will be once the server receives them, with their sealed receipt.",
-  "@boutiqueDashboardProvisionalNotice": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "amounts": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueDashboardTopRank": "{rank}. {label}",
-  "@boutiqueDashboardTopRank": {
-    "placeholders": {
-      "rank": {
-        "type": "int"
-      },
-      "label": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueDashboardQuoted": "“{text}”",
-  "@boutiqueDashboardQuoted": {
-    "placeholders": {
-      "text": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueDashboardRefresh": "Refresh",
-  "boutiqueDashboardKpiRevenue": "Revenue",
-  "boutiqueDashboardKpiSales": "Sales",
-  "boutiqueDashboardKpiAverageBasket": "Average basket",
-  "boutiqueDashboardKpiArticles": "Items sold",
-  "boutiqueDashboardKpiPrevious": "vs {amounts} the previous period",
-  "@boutiqueDashboardKpiPrevious": {
-    "placeholders": {
-      "amounts": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueDashboardKpiDelta": "{delta} vs previous period",
-  "@boutiqueDashboardKpiDelta": {
-    "placeholders": {
-      "delta": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueDashboardKpiNoComparable": "No comparable period before the start of the school year",
-  "boutiqueDashboardKpiNone": "—",
-  "boutiqueDashboardChartHourly": "Revenue hour by hour",
-  "boutiqueDashboardChartDaily": "Revenue day by day",
-  "boutiqueDashboardChartMonthly": "Revenue month by month",
-  "boutiqueDashboardChartSubtitle": "What was sold, on the day of the sale",
-  "boutiqueDashboardChartA11y": "{title}: {count} bars, peak {amount} ({label})",
-  "@boutiqueDashboardChartA11y": {
-    "placeholders": {
-      "title": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      },
-      "amount": {
-        "type": "String"
-      },
-      "label": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueDashboardHourLabel": "{hour}:00",
-  "@boutiqueDashboardHourLabel": {
-    "placeholders": {
-      "hour": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueDashboardCurrencyA11y": "Displayed currency",
-  "boutiqueDashboardFamiliesTitle": "By family",
-  "boutiqueDashboardFamiliesSubtitle": "What each catalogue family weighs",
-  "boutiqueDashboardFamilyMeta": "{percent}% of total · {count, plural, one{1 item} other{{count} items}}",
-  "@boutiqueDashboardFamilyMeta": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueDashboardFamilyUnknown": "Other",
-  "boutiqueDashboardTopTitle": "Best-selling items",
-  "boutiqueDashboardTopSubtitle": "Ranked by quantity · tap an item to see the students",
-  "boutiqueDashboardTopQuantity": "× {count}",
-  "@boutiqueDashboardTopQuantity": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueDashboardTopA11y": "See the students who received {article}",
-  "@boutiqueDashboardTopA11y": {
-    "placeholders": {
-      "article": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueDashboardFooterNote": "Shop sales are paid in cash: they are neither part of what is owed nor of the collection rate, and do not appear on the student's statement.",
-  "boutiqueDashboardEmptyTitleToday": "No sales today",
-  "boutiqueDashboardEmptyTitleDay": "No sales on {day}",
-  "@boutiqueDashboardEmptyTitleDay": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueDashboardEmptyTitleRange": "No sales over {days} days",
-  "@boutiqueDashboardEmptyTitleRange": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueDashboardEmptyWiden": "Nothing collected over this period. Widen the period or open the till to record a sale.",
-  "boutiqueDashboardEmptyFirst": "Sales will show here from the first receipt.",
   "boutiqueDashboardErrorServerTitle": "Figures unavailable",
   "boutiqueDashboardErrorServer": "The server could not compute the shop figures. Try again; no sale is lost.",
   "boutiqueDashboardErrorNetwork": "Shop figures are computed on the server, and no snapshot is kept on this device yet. Try again once the connection is back.",
-  "boutiqueBeneficiariesTitle": "Students concerned",
-  "boutiqueBeneficiariesSubtitleAll": "Purchase beneficiaries · {count, plural, one{1 student} other{{count} students}}",
-  "@boutiqueBeneficiariesSubtitleAll": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueBeneficiariesSubtitleArticle": "Received “{article}” · {count, plural, one{1 student} other{{count} students}}",
-  "@boutiqueBeneficiariesSubtitleArticle": {
-    "placeholders": {
-      "article": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueBeneficiariesSearchLabel": "Student",
-  "boutiqueBeneficiariesSearchHint": "Search a student…",
-  "boutiqueBeneficiariesArticleLabel": "Item",
-  "boutiqueBeneficiariesClassLabel": "Class",
-  "boutiqueBeneficiariesAllArticles": "All items",
-  "boutiqueBeneficiariesAllClasses": "All classes",
-  "boutiqueBeneficiariesNoClass": "No class",
-  "boutiqueBeneficiariesLastPurchase": "{classLabel} · last purchase {date}",
-  "@boutiqueBeneficiariesLastPurchase": {
-    "placeholders": {
-      "classLabel": {
-        "type": "String"
-      },
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueBeneficiariesArticleChip": "{quantity}× {label}",
-  "@boutiqueBeneficiariesArticleChip": {
-    "placeholders": {
-      "quantity": {
-        "type": "int"
-      },
-      "label": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueBeneficiariesSizes": "Size {sizes}",
-  "@boutiqueBeneficiariesSizes": {
-    "placeholders": {
-      "sizes": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueBeneficiariesShowAll": "See the {count} students",
-  "@boutiqueBeneficiariesShowAll": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueBeneficiariesCollapse": "Collapse",
-  "boutiqueBeneficiariesLoadMore": "Load more",
-  "boutiqueBeneficiariesLoadMoreOffline": "Connection lost: the rest of the list could not be loaded.",
-  "boutiqueBeneficiariesLoadMoreForbidden": "You no longer have access to this list: the rest was not loaded.",
-  "boutiqueBeneficiariesLoadMoreUnauthorized": "Session expired: sign in again to load the rest.",
-  "boutiqueBeneficiariesLoadMoreFailed": "The rest of the list could not be loaded.",
-  "boutiqueBeneficiariesWalkIn": "{count, plural, one{1 purchase with no named student (level chosen at the till) is not listed here.} other{{count} purchases with no named student (level chosen at the till) are not listed here.}}",
-  "@boutiqueBeneficiariesWalkIn": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueBeneficiariesPartial": "Offline: searched among the {count} students kept on this device; the full list comes back with the network.",
-  "@boutiqueBeneficiariesPartial": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueBeneficiariesEmptyTitle": "No student matches",
-  "boutiqueBeneficiariesEmptyFiltered": "No student matches over this period: {filters}.",
-  "@boutiqueBeneficiariesEmptyFiltered": {
-    "placeholders": {
-      "filters": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueBeneficiariesEmptyNone": "No purchase over this period names a student.",
-  "boutiqueBeneficiariesReset": "Reset filters",
-  "boutiqueLatestSalesColumnDate": "Date",
-  "boutiqueLatestSalesColumnReceipt": "Receipt",
-  "boutiqueLatestSalesColumnAmount": "Amount",
-  "boutiqueLatestSalesOpen": "Open the sale",
-  "boutiqueBeneficiariesColumnStudent": "Student",
-  "boutiqueBeneficiariesColumnArticles": "Items received",
-  "boutiqueBeneficiariesColumnLastPurchase": "Last purchase",
-  "boutiqueBeneficiariesColumnAmount": "Amount",
-  "boutiqueSalesTitle": "Sales of the period",
-  "boutiqueSalesSubtitle": "{count, plural, =0{No sale} one{{count} sale} other{{count} sales}} — tap one to review or reprint it",
-  "@boutiqueSalesSubtitle": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueSalesFilterLabel": "Filter by",
-  "boutiqueSalesFilterSemantics": "Sales filter criterion",
-  "boutiqueSalesFilterFamily": "Article type",
-  "boutiqueSalesFilterClass": "Class",
-  "boutiqueSalesAllFamilies": "All types",
-  "boutiqueSalesAllClasses": "All classes",
-  "boutiqueSalesColumnStudents": "Student(s)",
-  "boutiqueSalesPayer": "Payer: {name}",
-  "@boutiqueSalesPayer": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueSalesAnonymous": "Anonymous sale",
-  "boutiqueSalesStudentUnknown": "Student not found",
-  "boutiqueSalesNoClass": "No class",
-  "boutiqueSalesReceiptPending": "Receipt not issued",
-  "boutiqueSalesCount": "{count, plural, one{{count} sale} other{{count} sales}}",
-  "@boutiqueSalesCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueSalesUnit": "sales",
-  "boutiqueSalesEmptyTitle": "No sale",
-  "boutiqueSalesEmptyNone": "No sale over this period.",
-  "boutiqueSalesEmptyFiltered": "No sale over the period for “{filter}”.",
-  "@boutiqueSalesEmptyFiltered": {
-    "placeholders": {
-      "filter": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueSalesReset": "Clear the filter",
-  "boutiqueSalesProvisionalNote": "{count, plural, one{1 sale not yet sent appears neither here nor in the PDF.} other{{count} sales not yet sent appear neither here nor in the PDF.}}",
-  "@boutiqueSalesProvisionalNote": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueSalesReportDownload": "Download the PDF",
-  "boutiqueSalesReportTooltip": "Every sale of the period, filter included, as a PDF",
-  "boutiqueSalesReportPreparing": "Preparing…",
-  "boutiqueSalesReportWaiting": "Please wait…",
-  "boutiqueSalesReportTitle": "Shop sales",
-  "boutiqueSalesReportBusy": "A report is already being prepared. Try again in {seconds} s.",
-  "@boutiqueSalesReportBusy": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueSalesReportForbidden": "You do not have access to the shop sales.",
-  "boutiqueSalesReportTooLarge": "{lines} sales, beyond the report's {cap}: narrow the period or add a filter.",
-  "@boutiqueSalesReportTooLarge": {
-    "placeholders": {
-      "lines": {
-        "type": "int"
-      },
-      "cap": {
-        "type": "int"
-      }
-    }
-  },
-  "boutiqueSalesReportFailed": "The sales report could not be prepared.",
-  "boutiqueLatestSalesNewSale": "New sale",
-  "boutiqueClearEyebrow": "Shop ▸ Cart",
-  "boutiqueClearTitle": "Empty the cart?",
-  "boutiqueClearMessage": "The composed lines and the payer's identity will be cleared. Nothing has been collected yet — so there is nothing to reverse on the money side.",
-  "boutiqueClearLinesSummary": "{count, plural, one{1 item} other{{count} items}} in the cart",
-  "boutiqueClearPayerSummary": "Payer entered: {payer}",
-  "boutiqueClearCancel": "Keep the cart",
-  "boutiqueClearConfirm": "Empty",
-  "@boutiqueClearLinesSummary": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@boutiqueClearPayerSummary": {
-    "placeholders": {
-      "payer": {
-        "type": "String"
-      }
-    }
-  },
-  "boutiqueSuccessEyebrow": "Shop ▸ Collection",
-  "boutiqueSaleDetailEyebrow": "Shop ▸ Sale",
-  "boutiqueSaleDetailTitle": "Sale details",
-  "boutiqueSaleDetailBack": "Back to the dashboard",
-  "boutiqueSaleDetailPayer": "Payer",
-  "boutiqueSaleDetailPhone": "Phone",
-  "boutiqueSaleDetailSoldAt": "Collected on",
-  "boutiqueSaleDetailCollectedBy": "Collected by",
-  "boutiqueSaleDetailCollectedByUnknown": "Cashier not recorded",
-  "boutiqueSaleDetailReceipt": "Receipt",
-  "boutiqueSaleDetailLines": "Items sold",
-  "boutiqueSaleDetailStudents": "Students served",
-  "boutiqueSaleDetailStudentUnknown": "Student not found on this tablet",
-  "boutiqueSaleDetailStudentNoClass": "Class unknown",
-  "boutiqueSaleDetailBeneficiary": "for {name}",
-  "boutiqueSaleDetailSizePrefix": "Size {size}",
-  "boutiqueSaleDetailPrintTicket": "Print the ticket",
-  "boutiqueSaleDetailReprintTicket": "Reprint the ticket",
-  "boutiqueSaleDetailTicketPrintedAt": "Ticket printed on {date}",
-  "boutiqueSaleDetailTicketAwaitingNumber": "The ticket can be printed once the receipt has its number.",
-  "boutiqueSaleDetailTicketNeverPrinted": "Ticket never printed from this tablet.",
-  "boutiqueSaleDetailOpenReceipt": "Open the sealed receipt",
-  "boutiqueSaleDetailReceiptPending": "The receipt will be sealed on sync: the ticket prints with its number.",
-  "boutiqueSaleDetailClaimReceipt": "Claim the sealed receipt",
-  "boutiqueSaleDetailClaimReceiptFailed": "The receipt could not be claimed. The ticket stands, and claiming it again is safe.",
-  "boutiqueSaleDetailReceiptNumberMissing": "The receipt is sealed but its number was not sent: the reference above stays provisional. Claim it to obtain the final number.",
   "boutiqueSaleDetailReceiptTitle": "Sale receipt",
-  "boutiqueSaleDetailNotFoundTitle": "Sale not found",
-  "boutiqueSaleDetailNotFound": "This sale is no longer in this school's local database. Nothing is lost server-side if it had already been sent.",
-  "boutiqueSaleDetailPendingNotice": "This sale has not reached the server yet. It will be sent at the next synchronisation, with no action needed.",
-  "@boutiqueSaleDetailBeneficiary": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@boutiqueSaleDetailSizePrefix": {
-    "placeholders": {
-      "size": {
-        "type": "String"
-      }
-    }
-  },
-  "@boutiqueSaleDetailTicketPrintedAt": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
   "@boutiqueOpenCartWithCount": {
     "placeholders": {
       "count": {
@@ -8637,7 +7975,6 @@
   },
   "discardChangesMessage": "What you entered will be lost.",
   "evalSaisieDiscardMessage": "The marks entered and not saved will be lost.",
-  "boutiqueCartDiscardMessage": "The current cart will be emptied.",
   "communicationEditorDiscardMessage": "The announcement being written is not saved. Your changes will be lost.",
   "staffBlockContract": "Contract",
   "staffBlockContractHint": "A new contract takes over from the previous one on its effective date; the previous one stays in the history.",
@@ -17755,5 +17092,956 @@
   "docDoneOther": "Ready: {document}",
   "@docDoneOther": {"placeholders": {"document": {"type": "String"}}},
   "docOtherFinished": "The other generation is finished: yours can start.",
-  "docRegenerateBusy": "A generation is already in progress. Regenerate this document once it is finished."
+  "docRegenerateBusy": "A generation is already in progress. Regenerate this document once it is finished.",
+  "boutiquePosOvertitle": "Shop · point of sale",
+  "boutiquePosTitle": "Point of sale",
+  "boutiquePosSubtitle": "Pick the articles, attach each one to its student, collect cash. The receipt comes out right away.",
+  "boutiquePosSaleMark": "Sale of {date} · time set at checkout",
+  "@boutiquePosSaleMark": {"placeholders": {"date": {"type": "DateTime", "format": "yMMMMEEEEd"}}},
+  "boutiquePosSaleMarkBy": "Sale of {date} · time set at checkout · {cashier}",
+  "@boutiquePosSaleMarkBy": {"placeholders": {"cashier": {"type": "String"}, "date": {"type": "DateTime", "format": "yMMMMEEEEd"}}},
+  "boutiquePosCartEmpty": "Empty cart",
+  "boutiquePosCartCount": "Cart · {n, plural, one{{n} article} other{{n} articles}}",
+  "@boutiquePosCartCount": {"placeholders": {"n": {"type": "int"}}},
+  "boutiquePosArticles": "{n, plural, one{{n} article} other{{n} articles}}",
+  "@boutiquePosArticles": {"placeholders": {"n": {"type": "int"}}},
+  "boutiquePosUnpriced": "+ {n} priced by student",
+  "@boutiquePosUnpriced": {"placeholders": {"n": {"type": "int"}}},
+  "boutiquePosSeeCart": "See the cart",
+  "boutiquePosSearch": "Search an article…",
+  "boutiquePosSearchClear": "Clear the search",
+  "boutiquePosAll": "All",
+  "boutiquePosByLevel": "by level",
+  "boutiquePosInStock": "{n} in stock",
+  "@boutiquePosInStock": {"placeholders": {"n": {"type": "int"}}},
+  "boutiquePosInStockLow": "{n} in stock · low",
+  "@boutiquePosInStockLow": {"placeholders": {"n": {"type": "int"}}},
+  "boutiquePosInStockGaps": "{n} in stock · sizes missing",
+  "@boutiquePosInStockGaps": {"placeholders": {"n": {"type": "int"}}},
+  "boutiquePosOut": "Out of stock",
+  "boutiquePosUntracked": "Not stocked",
+  "boutiquePosUncounted": "Stock not counted",
+  "boutiquePosNoMatchTitle": "No article",
+  "boutiquePosNoMatch": "No article matches this search.",
+  "boutiquePosUniquePrice": "Single price {price}",
+  "@boutiquePosUniquePrice": {"placeholders": {"price": {"type": "String"}}},
+  "boutiquePosLevelPrice": "Price by level: {range} · size does not change the price",
+  "@boutiquePosLevelPrice": {"placeholders": {"range": {"type": "String"}}},
+  "boutiquePosLevelPriceNoSize": "Price by level: {range}",
+  "@boutiquePosLevelPriceNoSize": {"placeholders": {"range": {"type": "String"}}},
+  "boutiquePosFamilyByAge": "{family} · sizes by age",
+  "@boutiquePosFamilyByAge": {"placeholders": {"family": {"type": "String"}}},
+  "boutiquePosFamilyByLetter": "{family} · sizes S to XL",
+  "@boutiquePosFamilyByLetter": {"placeholders": {"family": {"type": "String"}}},
+  "boutiquePosQuantityBySize": "Quantity by size",
+  "boutiquePosQuantity": "Quantity",
+  "boutiquePosNothingSelected": "Nothing selected",
+  "boutiquePosSelected": "{n, plural, one{{n} article selected} other{{n} articles selected}}",
+  "@boutiquePosSelected": {"placeholders": {"n": {"type": "int"}}},
+  "boutiquePosAvailable": "{n} available",
+  "@boutiquePosAvailable": {"placeholders": {"n": {"type": "int"}}},
+  "boutiquePosAvailableLater": "{n} available · {later} to hand over",
+  "@boutiquePosAvailableLater": {"placeholders": {"later": {"type": "int"}, "n": {"type": "int"}}},
+  "boutiquePosOutSellable": "Out of stock · sellable, to hand over",
+  "boutiquePosInCart": "{n} in the cart",
+  "@boutiquePosInCart": {"placeholders": {"n": {"type": "int"}}},
+  "boutiquePosAddLater": "{n, plural, one{{n} article will be paid now and handed over} other{{n} articles will be paid now and handed over}} at restocking. Tell the parent.",
+  "@boutiquePosAddLater": {"placeholders": {"n": {"type": "int"}}},
+  "boutiquePosForWhom": "For which student?",
+  "boutiquePosOptionalHere": "optional here",
+  "boutiquePosChooseStudent": "Choose the student",
+  "boutiquePosChooseStudentPrice": "Choose the student (sets the price)",
+  "boutiquePosStudentLater": "You can also set it line by line in the cart.",
+  "boutiquePosTimesPrice": "{n} × {price} = {total}",
+  "@boutiquePosTimesPrice": {"placeholders": {"n": {"type": "int"}, "price": {"type": "String"}, "total": {"type": "String"}}},
+  "boutiquePosTimesLevel": "{n} × price by level",
+  "@boutiquePosTimesLevel": {"placeholders": {"n": {"type": "int"}}},
+  "boutiquePosAfterAdd": "Cart after adding: {total}",
+  "@boutiquePosAfterAdd": {"placeholders": {"total": {"type": "String"}}},
+  "boutiquePosPriceWithStudent": "(price set with the student)",
+  "boutiquePosAdd": "Add {n} to the cart",
+  "@boutiquePosAdd": {"placeholders": {"n": {"type": "int"}}},
+  "boutiquePosAdded": "{n, plural, one{{n} {article} added} other{{n} {article} added}} to the cart · {total}",
+  "@boutiquePosAdded": {"placeholders": {"article": {"type": "String"}, "n": {"type": "int"}, "total": {"type": "String"}}},
+  "boutiquePosCancel": "Cancel",
+  "boutiquePosCart": "Cart",
+  "boutiquePosClear": "Clear",
+  "boutiquePosCartHint": "Tap an article to add it.\nEach article is attached to its student.",
+  "boutiquePosLinePrice": "{price} × {n}",
+  "@boutiquePosLinePrice": {"placeholders": {"n": {"type": "int"}, "price": {"type": "String"}}},
+  "boutiquePosLineByLevel": "Price by level",
+  "boutiquePosLineLater": "{n} to hand over",
+  "@boutiquePosLineLater": {"placeholders": {"n": {"type": "int"}}},
+  "boutiquePosStudent": "Student",
+  "boutiquePosStudentRemove": "Remove {student}",
+  "@boutiquePosStudentRemove": {"placeholders": {"student": {"type": "String"}}},
+  "boutiquePosOrLevel": "or level…",
+  "boutiquePosNoLevel": "No level",
+  "boutiquePosRemoveLine": "Remove {article}",
+  "@boutiquePosRemoveLine": {"placeholders": {"article": {"type": "String"}}},
+  "boutiquePosLater": "{n, plural, one{{n} article to hand over} other{{n} articles to hand over}}",
+  "@boutiquePosLater": {"placeholders": {"n": {"type": "int"}}},
+  "boutiquePosLaterNote": ": the sale is paid now, the article is handed over at restocking. Tell the parent.",
+  "boutiquePosDollars": "Dollars",
+  "boutiquePosFrancs": "Francs",
+  "boutiquePosDollarPrices": "Dollar prices, paid in",
+  "boutiquePosFrancPrices": "Franc prices, paid in",
+  "boutiquePosBoth": "Both",
+  "boutiquePosGivenDollars": "Given in dollars",
+  "boutiquePosRestFrancs": "Rest in francs",
+  "boutiquePosMissingDollars": "the amount given in dollars",
+  "boutiquePosDollarsCoverAll": "the dollars given cover the full price: choose “Dollars”",
+  "boutiquePosClearTitle": "Empty the cart?",
+  "boutiquePosClearBody": "{articles}, the students and the payer will be cleared.",
+  "@boutiquePosClearBody": {"placeholders": {"articles": {"type": "String"}}},
+  "boutiquePosClearKeep": "Keep the cart",
+  "boutiquePosStudentMore": "More students match. Refine the name or pick a class.",
+  "boutiquePosTooSmall": "an amount large enough for francs (under 250 FC: take dollars)",
+  "boutiquePosNoRate": "No rate entered for today",
+  "boutiquePosDue": "To collect",
+  "boutiquePosGridPrice": "list price {price}",
+  "@boutiquePosGridPrice": {"placeholders": {"price": {"type": "String"}}},
+  "boutiquePosDayRate": "rate of the day {rate}",
+  "@boutiquePosDayRate": {"placeholders": {"rate": {"type": "String"}}},
+  "boutiquePosRounding": "rounded to 500 FC: {delta}",
+  "@boutiquePosRounding": {"placeholders": {"delta": {"type": "String"}}},
+  "boutiquePosReceived": "Amount received (optional)",
+  "boutiquePosChange": "Change to give",
+  "boutiquePosShort": "Missing",
+  "boutiquePosNamePayer": "Name the payer (optional)",
+  "boutiquePosWalkIn": "Walk-in customer, no name",
+  "boutiquePosPayerNote": "The receipt is in the payer's name; students are attached to each line.",
+  "boutiquePosCollect": "Collect {amount}",
+  "@boutiquePosCollect": {"placeholders": {"amount": {"type": "String"}}},
+  "boutiquePosCollectPlain": "Collect",
+  "boutiquePosMissing": "Missing: {list}",
+  "@boutiquePosMissing": {"placeholders": {"list": {"type": "String"}}},
+  "boutiquePosMissingLines": "{n, plural, one{{n} line without student or level} other{{n} lines without student or level}}",
+  "@boutiquePosMissingLines": {"placeholders": {"n": {"type": "int"}}},
+  "boutiquePosMissingCash": "Amount received too low",
+  "boutiquePosMissingPhone": "Payer phone incomplete",
+  "boutiquePosNoRight": "Your account cannot collect a sale.",
+  "boutiquePosAmountChanged": "The amount to collect has just changed. Check it before collecting.",
+  "boutiquePosStudentHint": "The student's level sets the price of articles priced by level.",
+  "boutiquePosStudentSearch": "Last, middle or first name, or class",
+  "boutiquePosStudentStart": "Type at least two letters or pick a class.",
+  "boutiquePosStudentNone": "No student matches.",
+  "boutiquePosDone": "Sale collected",
+  "boutiquePosDoneReceipt": "Receipt {number} · {date} at {time}",
+  "@boutiquePosDoneReceipt": {"placeholders": {"date": {"type": "DateTime", "format": "yMd"}, "number": {"type": "String"}, "time": {"type": "DateTime", "format": "Hm"}}},
+  "boutiquePosDonePending": "Receipt awaiting its number · {date} at {time}",
+  "@boutiquePosDonePending": {"placeholders": {"date": {"type": "DateTime", "format": "yMd"}, "time": {"type": "DateTime", "format": "Hm"}}},
+  "boutiquePosDoneCash": "cash",
+  "boutiquePosDoneChange": "cash · change given {change}",
+  "@boutiquePosDoneChange": {"placeholders": {"change": {"type": "String"}}},
+  "boutiquePosDoneLater": "The receipt is proof: the article is handed over at restocking, from Shop › Sales journal.",
+  "boutiquePosTicketPending": "awaiting number",
+  "boutiquePosTicketLater": "to hand over:",
+  "boutiquePosJournal": "See in the journal",
+  "boutiquePosPrint": "Print",
+  "boutiquePosNewSale": "New sale",
+  "shopDashTitle": "School shop",
+  "shopDashOvertitle": "Shop · dashboard",
+  "shopDashIntro": "Uniforms, supplies, activities and paperwork: what comes in, what students are still owed and what is missing from stock.",
+  "shopDashNewSale": "New sale",
+  "shopDashPeriodYear": "This year",
+  "shopDashSince": "since {day}",
+  "@shopDashSince": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashCaption": "· {detail}",
+  "@shopDashCaption": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashTileRevenue": "Money collected",
+  "shopDashTileRevenueSub": "{count, plural, =0{0 sales} =1{1 sale} other{{n} sales}} · each till in its own currency",
+  "@shopDashTileRevenueSub": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashTileArticles": "Items sold",
+  "shopDashTileArticlesSub": "{count, plural, =0{for 0 students} =1{for 1 student} other{for {n} students}}",
+  "@shopDashTileArticlesSub": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashTileToDeliver": "To hand over",
+  "shopDashTileToDeliverSub": "{count, plural, =0{no sale waiting} =1{1 paid sale, all years} other{{n} paid sales, all years}}",
+  "@shopDashTileToDeliverSub": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashTileStock": "Stock to watch",
+  "shopDashOutCount": "{count, plural, =0{0 out of stock} other{{n} out of stock}}",
+  "@shopDashOutCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashTileStockSub": "{out} · {low} running low",
+  "@shopDashTileStockSub": {
+    "placeholders": {
+      "out": {
+        "type": "String"
+      },
+      "low": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashViewsA11y": "Shop dashboard views",
+  "shopDashJournal": "Sales journal",
+  "shopDashTodoSubtitle": "What needs action, most urgent first.",
+  "shopDashTodoNone": "Nothing to do: everything is handed over, nothing is missing.",
+  "shopDashOverdueTitle": "{count, plural, =1{1 sale waiting for over 7 days} other{{n} sales waiting for over 7 days}}",
+  "@shopDashOverdueTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashOverdueBody": "The parent has paid; the item awaits restocking.",
+  "shopDashOutTitle": "{count, plural, =1{1 item out of stock} other{{n} items out of stock}}",
+  "@shopDashOutTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashCancelledTitle": "{count, plural, =1{1 sale cancelled in the period} other{{n} sales cancelled in the period}}",
+  "@shopDashCancelledTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashGapsTitle": "{count, plural, =1{1 stock count gap} other{{n} stock count gaps}}",
+  "@shopDashGapsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashGapsBody": "The count does not match the expected stock.",
+  "shopDashAnomaliesTitle": "{count, plural, =1{1 anomaly to check} other{{n} anomalies to check}}",
+  "@shopDashAnomaliesTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashAnomaliesBody": "Price, rate or quantity differing from what the server expected.",
+  "shopDashRhythmTitle": "Revenue rhythm",
+  "shopDashRhythmDay": "{detail} · one bar per day · in red below the axis: cancelled sales",
+  "@shopDashRhythmDay": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashRhythmWeek": "{detail} · one bar per week · in red below the axis: cancelled sales",
+  "@shopDashRhythmWeek": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashLastSevenDays": "last 7 days",
+  "shopDashSeeSales": "Click to see the sales",
+  "shopDashNoSale": "No sale in the period.",
+  "shopDashFamilies": "By family",
+  "shopDashFamiliesSub": "Items sold · click to see the sales",
+  "shopDashTop": "Best-selling items",
+  "shopDashTopSub": "By quantity · click to see the sales",
+  "shopDashSizes": "Most requested sizes",
+  "shopDashSizesSub": "To prepare the next order",
+  "shopDashSizesAges": "Uniforms, by age",
+  "shopDashSizesLetters": "Sportswear, S to XL",
+  "shopDashSizeCount": "{size}: {count, plural, =0{no item} =1{1 item} other{{n} items}}",
+  "@shopDashSizeCount": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashEmptyTitle": "No sale yet",
+  "shopDashEmptyBody": "The shop has not collected anything yet. The first sale is made at the point of sale.",
+  "shopDashEmptyPeriodTitle": "No sale · {period}",
+  "@shopDashEmptyPeriodTitle": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashEmptyPeriodBody": "The shop collected nothing in this period.",
+  "shopDashOpenTill": "Open the point of sale",
+  "shopDashErrorNetwork": "The shop dashboard is read from the server. Check the connection and try again.",
+  "shopDashErrorSession": "Your session has expired. Sign in again to see the shop.",
+  "shopDashErrorForbidden": "Your account is not allowed to view the shop. Ask your school administrator for access.",
+  "shopDashOffline": "Offline · figures from {at}",
+  "@shopDashOffline": {
+    "placeholders": {
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDashUnsent": "{count, plural, =1{1 sale on this device has not been sent yet} other{{n} sales on this device have not been sent yet}}: {amounts}, not included in these figures.",
+  "@shopDashUnsent": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      },
+      "amounts": {
+        "type": "String"
+      }
+    }
+  },
+  "shopJournalSubtitle": "{detail} · {count, plural, =0{0 sales} =1{1 sale} other{{n} sales}} · {amounts} collected",
+  "@shopJournalSubtitle": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      },
+      "amounts": {
+        "type": "String"
+      }
+    }
+  },
+  "shopJournalSubtitleStudents": "{detail} · {count, plural, =0{0 students} =1{1 student} other{{n} students}}",
+  "@shopJournalSubtitleStudents": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopJournalReport": "Sales report",
+  "shopJournalBusy": "Preparing…",
+  "shopJournalReportDone": "Report ready",
+  "shopJournalSaved": "File saved: {name}",
+  "@shopJournalSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shopJournalSaveFailed": "The file could not be prepared. Try again.",
+  "shopJournalTooLarge": "{lines} sales: the file stops at {cap}. Narrow the period or the filters.",
+  "@shopJournalTooLarge": {
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      },
+      "cap": {
+        "type": "int"
+      }
+    }
+  },
+  "shopJournalStatusA11y": "Sale status",
+  "shopJournalAll": "All",
+  "shopJournalDelivered": "Handed over",
+  "shopJournalToDeliver": "To hand over",
+  "shopJournalCancelled": "Cancelled",
+  "shopJournalViewA11y": "Journal layout",
+  "shopJournalBySale": "By sale",
+  "shopJournalByStudent": "By student",
+  "shopJournalSearchHint": "Payer, student, sale no.…",
+  "shopJournalFamily": "Family",
+  "shopJournalClear": "Clear filters",
+  "shopJournalClearChip": "Remove this filter",
+  "shopJournalChipOverdue": "For over 7 days",
+  "shopJournalChipAll": "All years",
+  "shopJournalChipArticle": "Chosen item",
+  "shopJournalColPayer": "Payer",
+  "shopJournalColSoldAt": "Sold on",
+  "shopJournalColSale": "Sale",
+  "shopJournalColItems": "Items",
+  "shopJournalColAmount": "Amount",
+  "shopJournalColDelivery": "Handover",
+  "shopJournalWalkIn": "Walk-in customer",
+  "shopJournalFor": "for {names}",
+  "@shopJournalFor": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "shopJournalNoNumber": "no number",
+  "shopJournalTagDelivered": "Handed over",
+  "shopJournalTagAllDelivered": "All handed over",
+  "shopJournalTagCancelled": "Cancelled",
+  "shopJournalTagLeft": "{count, plural, other{{n} to hand over}}",
+  "@shopJournalTagLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopJournalOpen": "See sale {number}",
+  "@shopJournalOpen": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "shopJournalOpenLast": "See the last sale of {name}",
+  "@shopJournalOpenLast": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shopJournalRange": "{from}–{to} of {total} {view, select, STUDENT{students} other{sales}}",
+  "@shopJournalRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "view": {
+        "type": "String"
+      }
+    }
+  },
+  "shopJournalEmpty": "No matching sale",
+  "shopJournalEmptyHint": "Change the status, a filter or the search.",
+  "shopJournalLoading": "Loading the sales journal",
+  "shopSaleOvertitle": "Shop · sale",
+  "shopSaleTitle": "Receipt {number}",
+  "@shopSaleTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "shopSaleTitlePending": "Sale without a receipt number",
+  "shopSaleAt": "{day} at {time}",
+  "@shopSaleAt": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "shopSaleCollected": "Collected · cash",
+  "shopSaleItems": "Items · {n}",
+  "@shopSaleItems": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopSaleDeliver": "Hand over",
+  "shopSaleDeliverN": "Hand over {n}",
+  "@shopSaleDeliverN": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "shopSaleDeliveredOn": "Handed over {day}",
+  "@shopSaleDeliveredOn": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "shopSaleWaiting": "To hand over · awaiting restock",
+  "shopSaleDeliverDone": "Item handed over",
+  "shopSaleDeliverDoneSub": "{article} leaves the stock.",
+  "@shopSaleDeliverDoneSub": {
+    "placeholders": {
+      "article": {
+        "type": "String"
+      }
+    }
+  },
+  "shopSaleDeliverFailed": "The item could not be handed over. Try again.",
+  "shopSaleDeliverAbsent": "This sale is not on this device yet: sync, then hand over the item.",
+  "shopSalePayment": "Payment",
+  "shopSaleMode": "Method",
+  "shopSaleModeCash": "Cash, in full",
+  "shopSaleTill": "Till",
+  "shopSaleListPrice": "List price",
+  "shopSaleListPriceValue": "{amount} at a rate of {rate} FC",
+  "@shopSaleListPriceValue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "shopSalePayer": "Payer",
+  "shopSaleName": "Name",
+  "shopSalePhone": "Phone",
+  "shopSaleTicket": "Slip",
+  "shopSaleTicketAbsent": "The slip prints from the device that made the sale, once numbered. Open the A4 receipt.",
+  "shopSaleReceipt": "A4 receipt",
+  "shopSaleReceiptFailed": "The receipt could not be fetched. Try again online.",
+  "shopSaleCancelHint": "Only management can cancel a sale, on the same day, with a reason.",
+  "shopSaleCancelOffline": "A sale cannot be cancelled offline.",
+  "shopSaleCancelNotToday": "A sale can only be cancelled on the same day.",
+  "shopSaleCancelCashClosed": "That day’s till is closed: the sale can no longer be cancelled.",
+  "shopSaleCancelAlready": "This sale is already cancelled.",
+  "shopSaleCancel": "Cancel the sale",
+  "shopSaleCancelTitle": "Cancel this sale",
+  "shopSaleCancelBody": "The sale is not deleted: it stays in the journal, struck through. {amounts} leave the till and items already handed over return to stock. Remember to get the items back from the parent.",
+  "@shopSaleCancelBody": {
+    "placeholders": {
+      "amounts": {
+        "type": "String"
+      }
+    }
+  },
+  "shopSaleCancelChange": "Also take back the change given to the parent: {amount}, which return to the till.",
+  "@shopSaleCancelChange": {"placeholders": {"amount": {"type": "String"}}},
+  "shopJournalChange": "Change {amount}",
+  "@shopJournalChange": {"placeholders": {"amount": {"type": "String"}}},
+  "shopSaleCancelReason": "Reason (required)",
+  "shopSaleCancelNote": "Details (optional)",
+  "shopSaleCancelBack": "Go back",
+  "shopSaleCancelConfirm": "Confirm cancellation",
+  "shopSaleCancelDone": "Sale cancelled",
+  "shopSaleCancelFailed": "The sale could not be cancelled. Check the connection and try again.",
+  "shopSaleCancelledBy": "Sale cancelled on {date} by {name}",
+  "@shopSaleCancelledBy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shopSaleCancelledOn": "Sale cancelled on {date}",
+  "@shopSaleCancelledOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "shopSaleReason": "{code, select, WRONG_ARTICLE{Wrong item} WRONG_QUANTITY{Wrong quantity} WRONG_STUDENT{Wrong student} PAYER_WITHDREW{Parent changed their mind} DUPLICATE{Duplicate} other{Other reason}}",
+  "@shopSaleReason": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "shopAnomalyTitle": "Anomalies to check",
+  "shopAnomalyPrices": "Sold at {applied}, catalogue {expected}",
+  "@shopAnomalyPrices": {"placeholders": {"applied": {"type": "String"}, "expected": {"type": "String"}}},
+  "shopAnomalyNone": "No anomaly in the period.",
+  "shopAnomalySource": "{source, select, SALE{Sale} DELIVERY{Handover} COUNT{Stock count} other{Shop}}",
+  "@shopAnomalySource": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "shopAnomalyType": "{type, select, PRICE_DIVERGENCE{Price differs from the catalogue} CATALOG_UNRESOLVABLE{Price not found in the catalogue} RATE_DIVERGENCE{Rate differs from the school rate} TENDER_UNDECLARED{Amount received not declared} SOLD_AT_OUT_OF_YEAR{Date outside the school year} SIZE_UNKNOWN{Size unknown to stock} DELIVERED_BEYOND_DUE{Handed over beyond what was due} DELIVERED_AFTER_CANCELLATION{Handed over after cancellation} COUNT_DIFFERS_FROM_SERVER{Count differs from the server figure} other{Gap to check}}",
+  "@shopAnomalyType": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "boutiqueStockMenu": "Items and stock",
+  "boutiqueStockOvertitle": "Shop · items and stock",
+  "boutiqueStockTitle": "Items and stock",
+  "boutiqueStockSubtitle": "The catalog, its prices per level and the stock size by size. Each sale takes out the item handed over; each delivery and each count is written here.",
+  "boutiqueStockLoading": "Loading the catalog and the stock",
+  "boutiqueStockActionCatalog": "Price catalog",
+  "boutiqueStockActionNew": "New item",
+  "boutiqueStockActionInventory": "Stock count",
+  "boutiqueStockActionReception": "Stock delivery",
+  "boutiqueStockActionPrices": "Edit prices",
+  "boutiqueStockNeedsNetwork": "Offline: this action needs a connection.",
+  "boutiqueStockOfflineNote": "Offline. Deliveries and counts are kept and will be sent when the network returns. Prices and items cannot be edited.",
+  "boutiqueStockCatalogPreparing": "Preparing…",
+  "boutiqueStockTabArticles": "Items and stock",
+  "boutiqueStockTabArticlesShort": "Items",
+  "boutiqueStockTabPrices": "Price grid",
+  "boutiqueStockTabPricesShort": "Prices",
+  "boutiqueStockTabMovements": "Movements",
+  "boutiqueStockTabsA11y": "Page tabs",
+  "boutiqueStockTileAvailable": "Items in stock",
+  "boutiqueStockTileAvailableDetail": "{tracked, plural, one{{tracked} tracked item} other{{tracked} tracked items}} · {untracked} untracked",
+  "@boutiqueStockTileAvailableDetail": {"placeholders": {"tracked": {"type": "int"}, "untracked": {"type": "int"}}},
+  "boutiqueStockTileOut": "Out of stock",
+  "boutiqueStockTileOutDetail": "sizes or items with 0 available",
+  "boutiqueStockTileLow": "Low stock",
+  "boutiqueStockTileLowDetail": "at or below the alert threshold",
+  "boutiqueStockTileReserved": "Reserved, to hand over",
+  "boutiqueStockTileReservedDetail": "paid, not handed over yet",
+  "boutiqueStockSearchHint": "Search for an item, a code…",
+  "boutiqueStockSearchClear": "Clear the search",
+  "boutiqueStockCards": "Cards",
+  "boutiqueStockList": "List",
+  "boutiqueStockAllFamilies": "All families",
+  "boutiqueStockFilterRemove": "Remove the {filter} filter",
+  "@boutiqueStockFilterRemove": {"placeholders": {"filter": {"type": "String"}}},
+  "boutiqueStockPerLevel": "by level",
+  "boutiqueStockUniquePrice": "single price",
+  "boutiqueStockNoPrice": "no price",
+  "boutiqueStockReserved": "{count} reserved",
+  "@boutiqueStockReserved": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockOuts": "{count} out of stock",
+  "@boutiqueStockOuts": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockLows": "{count, plural, one{{count} size low} other{{count} sizes low}}",
+  "@boutiqueStockLows": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockLowSingle": "Low stock",
+  "boutiqueStockOutSingle": "Out of stock",
+  "boutiqueStockCorrect": "Stock is fine",
+  "boutiqueStockAlertUnder": "alert under {threshold}",
+  "@boutiqueStockAlertUnder": {"placeholders": {"threshold": {"type": "int"}}},
+  "boutiqueStockCellReserved": "{count} res.",
+  "@boutiqueStockCellReserved": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockUntracked": "Not tracked",
+  "boutiqueStockUntrackedNote": "Not tracked: sold without leaving stock.",
+  "boutiqueStockUntrackedActe": "Not tracked: an administrative document, sold without leaving stock.",
+  "boutiqueStockUntrackedActivity": "Not tracked: an activity, sold without leaving stock.",
+  "boutiqueStockAvailableWord": "available",
+  "@boutiqueStockAvailableWord": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockAvailableShort": "{count} avail.",
+  "@boutiqueStockAvailableShort": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockNeverCounted": "Not counted yet",
+  "boutiqueStockNeverCountedNote": "Sold without stock control until it is received or counted.",
+  "boutiqueStockRetired": "Withdrawn from sale",
+  "boutiqueStockReceive": "Delivery",
+  "boutiqueStockCount": "Count",
+  "boutiqueStockOpenSheet": "Open {article}",
+  "@boutiqueStockOpenSheet": {"placeholders": {"article": {"type": "String"}}},
+  "boutiqueStockReceiveOf": "Delivery of {article}",
+  "@boutiqueStockReceiveOf": {"placeholders": {"article": {"type": "String"}}},
+  "boutiqueStockCountOf": "Count {article}",
+  "@boutiqueStockCountOf": {"placeholders": {"article": {"type": "String"}}},
+  "boutiqueStockColArticle": "Item",
+  "boutiqueStockColPrice": "Price",
+  "boutiqueStockColSizes": "Stock by size",
+  "boutiqueStockColAvailable": "Available",
+  "boutiqueStockColActions": "Actions",
+  "boutiqueStockEmptyTitle": "No item in the catalog",
+  "boutiqueStockEmptyMessage": "Add a first item, then record its delivery to open the stock.",
+  "boutiqueStockEmptyReadOnly": "Management has not added any item for this year yet.",
+  "boutiqueStockNoMatchTitle": "No item matches",
+  "boutiqueStockNoMatchMessage": "Check the spelling or change the family.",
+  "boutiqueStockNothingTitle": "Nothing to report here",
+  "boutiqueStockNothingMessage": "No item in this selection is affected.",
+  "boutiqueStockShowAll": "Show all",
+  "boutiqueStockCarryAction": "Bring back the {year} catalog",
+  "@boutiqueStockCarryAction": {"placeholders": {"year": {"type": "String"}}},
+  "boutiqueStockCarryDone": "{count, plural, =0{No item brought back} one{1 item brought back} other{{count} items brought back}}",
+  "@boutiqueStockCarryDone": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockCarryMessage": "Items and their prices return for {year}. Stock follows each item.",
+  "@boutiqueStockCarryMessage": {"placeholders": {"year": {"type": "String"}}},
+  "boutiqueStockCarryMissing": "{count, plural, one{{count} price is left to enter: its level changed.} other{{count} prices are left to enter: their levels changed.}}",
+  "@boutiqueStockCarryMissing": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockCarrySkipped": "Left aside:",
+  "boutiqueStockCarrySkipAlready": "already in the catalog",
+  "boutiqueStockCarrySkipCode": "code already used",
+  "boutiqueStockCarrySkipLevels": "no level matches",
+  "boutiqueStockCarrySkipOther": "not brought back",
+  "boutiqueStockClose": "Close",
+  "boutiqueStockCancel": "Cancel",
+  "boutiqueStockPopinOvertitle": "Items and stock",
+  "boutiqueStockReceptionIntro": "What comes from the supplier, size by size. Items \"to hand over\" can then be handed over.",
+  "boutiqueStockChooseArticle": "Choose an item…",
+  "boutiqueStockQuantities": "Quantities received",
+  "boutiqueStockQuantityHint": "avail. {available} · {reserved} res.",
+  "@boutiqueStockQuantityHint": {"placeholders": {"available": {"type": "int"}, "reserved": {"type": "int"}}},
+  "boutiqueStockExpectedCounted": "expected {expected}, counted {counted}",
+  "@boutiqueStockExpectedCounted": {"placeholders": {"expected": {"type": "int"}, "counted": {"type": "int"}}},
+  "boutiqueStockQuantityHintPlain": "avail. {available}",
+  "@boutiqueStockQuantityHintPlain": {"placeholders": {"available": {"type": "int"}}},
+  "boutiqueStockNoSize": "Quantity",
+  "boutiqueStockSupplier": "Supplier",
+  "boutiqueStockSupplierHint": "Supplier name",
+  "boutiqueStockSupplierKnown": "Already used",
+  "boutiqueStockReceptionStamp": "Recorded on {date} by {name}. The supplier is paid in Expenses.",
+  "@boutiqueStockReceptionStamp": {"placeholders": {"date": {"type": "String"}, "name": {"type": "String"}}},
+  "boutiqueStockReceptionSave": "Save +{count}",
+  "@boutiqueStockReceptionSave": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockReceptionSaveEmpty": "Save",
+  "boutiqueStockReceptionDone": "Delivery recorded",
+  "boutiqueStockInventoryIntro": "Count what is on the shelf and compare it with the expected stock (received, minus handed over). Every gap needs a reason.",
+  "boutiqueStockOpeningIntro": "First count: what you enter becomes the opening stock. Count every size, including 0.",
+  "boutiqueStockCountedArticle": "Item counted",
+  "boutiqueStockCounting": "Count",
+  "boutiqueStockOpeningTitle": "Opening stock",
+  "boutiqueStockExpected": "exp.",
+  "boutiqueStockCounted": "counted",
+  "boutiqueStockMatches": "matches",
+  "boutiqueStockReason": "Reason for the gap (required)",
+  "boutiqueStockReasonDamaged": "Broken or damaged item",
+  "boutiqueStockReasonLost": "Loss or theft",
+  "boutiqueStockReasonError": "Earlier counting error",
+  "boutiqueStockReasonUnsold": "Handed over without a recorded sale",
+  "boutiqueStockGapDirection": "Only management can record a gap. Count again, or ask them to confirm this count.",
+  "boutiqueStockOpeningDirection": "This item was never counted. Only management sets the opening stock.",
+  "boutiqueStockInventorySave": "Confirm the count",
+  "boutiqueStockInventoryOk": "Count matches",
+  "boutiqueStockInventoryGap": "Count recorded with a gap",
+  "boutiqueStockOpeningDone": "Opening stock recorded",
+  "boutiqueStockQueuedSub": "Will be sent when the network returns",
+  "boutiqueStockGestureFailed": "This action could not be kept on the tablet. Try again.",
+  "boutiqueStockSheetOvertitle": "Item · {family}",
+  "@boutiqueStockSheetOvertitle": {"placeholders": {"family": {"type": "String"}}},
+  "boutiqueStockSheetTracked": "Stock tracked, by size",
+  "boutiqueStockSheetTrackedNoSize": "Stock tracked",
+  "boutiqueStockSheetSold": "{count, plural, =0{no sale since the start of the year} one{1 sold since the start of the year} other{{count} sold since the start of the year}}",
+  "@boutiqueStockSheetSold": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockSheetPrices": "Prices by level",
+  "boutiqueStockSheetPrice": "Single price",
+  "boutiqueStockSheetPriceNote": "size never changes the price",
+  "boutiqueStockSheetStock": "Stock · alert threshold {threshold}",
+  "@boutiqueStockSheetStock": {"placeholders": {"threshold": {"type": "int"}}},
+  "boutiqueStockSheetReceived": "received",
+  "boutiqueStockSheetOnHand": "on shelf",
+  "boutiqueStockSheetReserved": "reserved",
+  "boutiqueStockSheetNoReceived": "Total received and sales need a connection.",
+  "boutiqueStockSheetLocked": "Edit the item: management",
+  "boutiqueStockEdit": "Edit",
+  "boutiqueStockEditorNew": "New item",
+  "boutiqueStockEditorEdit": "Edit · {label}",
+  "@boutiqueStockEditorEdit": {"placeholders": {"label": {"type": "String"}}},
+  "boutiqueStockEditorNewIntro": "The price always comes from the grid: the till never types it.",
+  "boutiqueStockEditorEditIntro": "Past sales keep their price, frozen at the time of sale.",
+  "boutiqueStockLabel": "Name",
+  "boutiqueStockLabelHint": "e.g. Navy shorts",
+  "boutiqueStockCode": "Code",
+  "boutiqueStockCodeAuto": "auto",
+  "boutiqueStockFamily": "Family",
+  "boutiqueStockPrice": "Price",
+  "boutiqueStockPriceUnique": "Single price",
+  "boutiqueStockPriceLevels": "By level",
+  "boutiqueStockPriceIn": "Price ({currency})",
+  "@boutiqueStockPriceIn": {"placeholders": {"currency": {"type": "String"}}},
+  "boutiqueStockSameForAll": "Same price for all",
+  "boutiqueStockApply": "Apply",
+  "boutiqueStockPriceKept": "The new price applies to future sales.",
+  "boutiqueStockPriceKeptSales": "The new price applies to future sales. {count, plural, one{The sale already made keeps its own.} other{The {count} sales already made keep theirs.}}",
+  "@boutiqueStockPriceKeptSales": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockStock": "Stock",
+  "boutiqueStockTracked": "Track stock",
+  "boutiqueStockSizesNone": "No size",
+  "boutiqueStockSizesAge": "By age",
+  "boutiqueStockSizesLetter": "S to XL",
+  "boutiqueStockThreshold": "Alert threshold",
+  "boutiqueStockSettingsLocked": "Stock was already received or counted: tracking and sizes no longer change, to keep the accounts right.",
+  "boutiqueStockThresholdHint": "At this number or below, the item shows as \"low stock\".",
+  "boutiqueStockSettingsShared": "These settings apply to every year of this item.",
+  "boutiqueStockQuantitiesElsewhere": "Quantities are not edited here: they change through a delivery or a count.",
+  "boutiqueStockRetire": "Withdraw from sale",
+  "boutiqueStockRestore": "Put back on sale",
+  "boutiqueStockCreate": "Create the item",
+  "boutiqueStockSave": "Save",
+  "boutiqueStockMissing": "Missing: {what}",
+  "@boutiqueStockMissing": {"placeholders": {"what": {"type": "String"}}},
+  "boutiqueStockMissingLabel": "the name",
+  "boutiqueStockMissingPrice": "the price",
+  "boutiqueStockCreated": "Item created",
+  "boutiqueStockUpdated": "Item updated",
+  "boutiqueStockRetiredDone": "Item withdrawn from sale",
+  "boutiqueStockRestoredDone": "Item back on sale",
+  "boutiqueStockGridRead": "Read only: only management edits prices. Prices apply automatically at the till according to the student's level.",
+  "boutiqueStockGridReadDirection": "Prices apply automatically at the till according to the student's level.",
+  "boutiqueStockGridEditing": "Editing prices.",
+  "boutiqueStockGridEditingHint": "Type the new price in the cell; Enter goes down to the next level, Tab moves to the next item. Nothing is saved before you check.",
+  "boutiqueStockGridCycleMeta": "{levels, plural, one{{levels} level} other{{levels} levels}} · {articles, plural, one{{articles} item} other{{articles} items}}",
+  "@boutiqueStockGridCycleMeta": {"placeholders": {"levels": {"type": "int"}, "articles": {"type": "int"}}},
+  "boutiqueStockGridLevel": "Level",
+  "boutiqueStockGridCell": "Price of {article}, {level}",
+  "@boutiqueStockGridCell": {"placeholders": {"article": {"type": "String"}, "level": {"type": "String"}}},
+  "boutiqueStockGridNone": "No item on sale: the grid opens with the first item.",
+  "boutiqueStockShortcut": "Shortcut",
+  "boutiqueStockSamePrice": "same price",
+  "boutiqueStockPriceEverywhere": "{price} everywhere",
+  "@boutiqueStockPriceEverywhere": {"placeholders": {"price": {"type": "String"}}},
+  "boutiqueStockChanges": "{count, plural, =0{No change yet} one{1 price changed} other{{count} prices changed}}",
+  "@boutiqueStockChanges": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockInvalidPrices": "A price is empty or unreadable.",
+  "boutiqueStockQuit": "Leave",
+  "boutiqueStockReview": "Check and save",
+  "boutiqueStockReviewTitle": "Check the new prices",
+  "boutiqueStockReviewIntro": "They apply from the next sale.",
+  "boutiqueStockReviewAll": "All levels",
+  "boutiqueStockReviewStale": "Another device changed these prices meanwhile. Here is their current value: check, then save.",
+  "boutiqueStockBack": "Back to the grid",
+  "boutiqueStockSavePrices": "{count, plural, one{Save {count} price} other{Save {count} prices}}",
+  "@boutiqueStockSavePrices": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockPricesSaved": "{count, plural, one{{count} price saved} other{{count} prices saved}}",
+  "@boutiqueStockPricesSaved": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockLeaveTitle": "What about the changes?",
+  "boutiqueStockLeaveMessage": "{count, plural, one{{count} changed price is not saved.} other{{count} changed prices are not saved.}}",
+  "@boutiqueStockLeaveMessage": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockLeaveInvalid": "A price being typed is not saved.",
+  "boutiqueStockLeaveDiscard": "Discard the changes",
+  "boutiqueStockLeaveStay": "Keep editing",
+  "boutiqueStockMovementsTitle": "Stock movements",
+  "boutiqueStockMovementsSubtitle": "Deliveries, counts, item and price changes. Outgoing stock is hand-overs, shown in the sales journal.",
+  "boutiqueStockMovementsCount": "{count, plural, one{{count} movement} other{{count} movements}}",
+  "@boutiqueStockMovementsCount": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockMovementsMore": "Show more",
+  "boutiqueStockMovementsEmptyTitle": "No movement this year",
+  "boutiqueStockMovementsEmptyMessage": "The first delivery or count will be written here.",
+  "boutiqueStockKindReception": "Delivery",
+  "boutiqueStockKindInventory": "Count",
+  "boutiqueStockKindOpening": "Opening stock",
+  "boutiqueStockKindCreated": "Creation",
+  "boutiqueStockKindUpdated": "Change",
+  "boutiqueStockKindPrices": "Price change",
+  "boutiqueStockKindRetired": "Withdrawn from sale",
+  "boutiqueStockKindRestored": "Back on sale",
+  "boutiqueStockKindOther": "Other movement",
+  "boutiqueStockCountedUnits": "{count} counted",
+  "@boutiqueStockCountedUnits": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockAgeUnit": "(years)",
+  "boutiqueStockAnomaly": "Count to check: the stock had moved meanwhile.",
+  "boutiqueStockLocalPending": "{count, plural, one{{count} stock action is waiting for the network} other{{count} stock actions are waiting for the network}}",
+  "@boutiqueStockLocalPending": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockLocalRefused": "{count, plural, one{{count} stock action refused by the server} other{{count} stock actions refused by the server}}",
+  "@boutiqueStockLocalRefused": {"placeholders": {"count": {"type": "int"}}},
+  "boutiqueStockLocalRefusedHint": "The stock shown does not include them. Repeat the action once the cause is fixed.",
+  "boutiqueStockRefOpeningRequired": "a first count by management is needed",
+  "boutiqueStockRefAlreadyOpened": "the opening stock was already set",
+  "boutiqueStockRefReason": "the reason for the gap was missing",
+  "boutiqueStockRefSize": "a size no longer exists for this item",
+  "boutiqueStockRefUntracked": "this item is no longer tracked",
+  "boutiqueStockRefForbidden": "the gap needs management",
+  "boutiqueStockRefUnknownArticle": "this item no longer exists on the server",
+  "boutiqueStockRefOther": "the server did not accept it",
+  "boutiqueStockErrNetwork": "The server did not answer. Your entry is kept: try again.",
+  "boutiqueStockErrSession": "Your session expired. Sign in again: your entry stays here while the window is open.",
+  "boutiqueStockErrForbidden": "Your account does not have this right. Ask management.",
+  "boutiqueStockErrServer": "The server could not save. Your entry is kept: try again.",
+  "boutiqueStockErrIncident": "Code: {code}",
+  "@boutiqueStockErrIncident": {"placeholders": {"code": {"type": "String"}}},
+  "boutiqueStockErrCodeTaken": "This code is already used by another item.",
+  "boutiqueStockErrLocked": "Stock was received or counted: tracking and sizes no longer change.",
+  "boutiqueStockErrInvalid": "The server refused these values. Check the code, prices and sizes.",
+  "boutiqueStockErrBusy": "Another document is being prepared. Try again in a moment.",
+  "boutiqueStockErrCatalog": "The catalog could not be prepared. Try again.",
+  "boutiqueStockRetry": "Try again",
+  "boutiqueStockReconnect": "Sign in again",
+  "boutiqueStockNetworkTitle": "No connection",
+  "boutiqueStockNetworkMessage": "This list comes from the server. Check the network, then try again.",
+  "boutiqueStockSessionTitle": "Session expired",
+  "boutiqueStockSessionMessage": "Sign in again to continue.",
+  "boutiqueStockForbiddenTitle": "Access denied",
+  "boutiqueStockForbiddenMessage": "Your account cannot view items and stock. Contact the administrator.",
+  "boutiqueStockServerTitle": "The stock could not be read",
+  "boutiqueStockServerMessage": "Something went wrong. Try again; if it returns, give the code to the administrator.",
+  "shopDashShare": "{n}%",
+  "@shopDashShare": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }
