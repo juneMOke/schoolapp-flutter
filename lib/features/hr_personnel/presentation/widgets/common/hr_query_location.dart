@@ -38,6 +38,10 @@ class HrQueryLocation extends StatelessWidget {
   /// filtre (il la refuserait), et une adresse qui la porte vaut « toutes ».
   final bool acceptsUnknownCategory;
 
+  /// Faux pour qui ne voit pas les pièces : « dossier incomplet » dans une
+  /// adresse n'est pas une question qu'on puisse lui poser.
+  final bool acceptsIncomplete;
+
   /// L'onglet affiché ; `null` : celui par défaut, ou un écran sans onglet.
   final String? tab;
 
@@ -52,6 +56,7 @@ class HrQueryLocation extends StatelessWidget {
     required this.query,
     this.viewMode,
     this.acceptsUnknownCategory = true,
+    this.acceptsIncomplete = true,
     this.tab,
     this.page,
     required this.onLocation,
@@ -89,7 +94,8 @@ class HrQueryLocation extends StatelessWidget {
             final key => key,
           },
           seniority: _byName(HrSeniorityBand.values, values[seniorityParam]),
-          incompleteOnly: values[dossierParam] == dossierIncomplete,
+          incompleteOnly:
+              acceptsIncomplete && values[dossierParam] == dossierIncomplete,
           contract: _byName(StaffContractFilter.values, values[contractParam]),
           unsentOnly: values[syncParam] == syncUnsent,
           tab: values[tabParam],

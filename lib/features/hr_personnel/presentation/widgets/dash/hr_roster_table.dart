@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/results/results_effects.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_column_row_scope.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_column_table.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_row_eye_button.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/listing_tones.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -38,6 +40,16 @@ class HrRosterTable extends StatelessWidget {
     required this.onOpen,
     this.flash,
   });
+
+  /// Les lignes arrivent en cascade (M2). Un filtre ou un ordre neuf remonte
+  /// le tableau, une autre page change les lignes : la cascade se rejoue seule.
+  Widget _cascade(int index, HrStaffMemberRow row, Widget child) =>
+      ResultsCascade(
+        key: ValueKey(row.id),
+        index: index,
+        stagger: AppMotion.rowStagger,
+        child: child,
+      );
 
   /// La colonne n'existe que si l'on connaît au moins un dossier.
   bool get _withDossier => rows.any((row) => row.dossier != null);
@@ -94,20 +106,24 @@ class HrRosterTable extends StatelessWidget {
       rowCount: rows.length,
       row: (context, i) {
         final row = rows[i];
-        return _row(row, widths, [
-          Padding(
-            padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
-            child: HrAgentLines(row: row, sync: syncOf(row.id)),
-          ),
-          HrCategoryDot(category: row.category),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: StaffContractBadge(kind: row.contractKind),
-          ),
-          _seniority(row, l10n, stacked: true),
-          if (dossier) HrDossierMark(count: row.dossier),
-          _eye(row, l10n),
-        ]);
+        return _cascade(
+          i,
+          row,
+          _row(row, widths, [
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
+              child: HrAgentLines(row: row, sync: syncOf(row.id)),
+            ),
+            HrCategoryDot(category: row.category),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: StaffContractBadge(kind: row.contractKind),
+            ),
+            _seniority(row, l10n, stacked: true),
+            if (dossier) HrDossierMark(count: row.dossier),
+            _eye(row, l10n),
+          ]),
+        );
       },
     );
   }
@@ -121,9 +137,13 @@ class HrRosterTable extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           for (final (i, row) in rows.indexed)
-            EteeloColumnRowScope(
-              zebra: i.isOdd ? tone.zebra : null,
-              child: _row(row, const [null], [_card(row, l10n)]),
+            _cascade(
+              i,
+              row,
+              EteeloColumnRowScope(
+                zebra: i.isOdd ? tone.zebra : null,
+                child: _row(row, const [null], [_card(row, l10n)]),
+              ),
             ),
         ],
       ),

@@ -38,6 +38,7 @@ class HrFileTable extends StatelessWidget {
   /// L'en-tête « Agent » inverse l'ordre alphabétique.
   final VoidCallback onAgentSort;
   final bool agentDescending;
+  final Object? replayKey;
 
   const HrFileTable({
     super.key,
@@ -49,6 +50,7 @@ class HrFileTable extends StatelessWidget {
     required this.onAgentSort,
     required this.agentDescending,
     this.flash,
+    this.replayKey,
   });
 
   @override
@@ -88,6 +90,7 @@ class HrFileTable extends StatelessWidget {
     key: ValueKey(row.member.id),
     index: index,
     stagger: AppMotion.rowStagger,
+    replayKey: replayKey,
     child: child,
   );
 

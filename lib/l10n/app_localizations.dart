@@ -28634,6 +28634,12 @@ abstract class AppLocalizations {
   /// **'{count} pending'**
   String hrFilePending(int count);
 
+  /// Fichier du personnel : envois refusés, dits au lecteur d'écran
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 sending failure} other{{count} sending failures}}'**
+  String hrFileFailedCount(int count);
+
   /// Fichier du personnel : Voir les agents en attente d'envoi
   ///
   /// In en, this message translates to:
@@ -28841,7 +28847,7 @@ abstract class AppLocalizations {
   /// Fichier du personnel : label ajoutée au dossier
   ///
   /// In en, this message translates to:
-  /// **'Document added to the record: {label}'**
+  /// **'{label} added to the record'**
   String hrFileDocumentAdded(String label);
 
   /// Fichier du personnel : Enregistré sur la tablette · envoi au serveur en cours
@@ -28850,10 +28856,10 @@ abstract class AppLocalizations {
   /// **'Saved on the tablet · being sent to the server'**
   String get hrFileSavedOnline;
 
-  /// Fichier du personnel : Enregistré sur la tablette · partira au retour du réseau
+  /// Fichier du personnel : Enregistré sur la tablette — partira au retour du réseau
   ///
   /// In en, this message translates to:
-  /// **'Saved on the tablet · will be sent when the network returns'**
+  /// **'Saved on the tablet — will be sent when the network returns'**
   String get hrFileSavedOffline;
 
   /// Fichier du personnel : Enregistré sur la tablette · matricule provisoire number —
@@ -28994,11 +29000,11 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 change still on the tablet} other{{count} changes still on the tablet}}'**
   String hrSyncPendingTitle(int count);
 
-  /// Corps de l'alerte de synchronisation.
+  /// Corps de l'alerte de synchronisation, selon qui a compté (serveur, tablette, ou pas encore de chiffres).
   ///
   /// In en, this message translates to:
-  /// **'Records or documents entered offline: they will reach the server when the network is back. They are not counted here yet — figures, list and PDF are the server\'s.'**
-  String get hrSyncPendingBody;
+  /// **'{source, select, server{Records or documents entered offline: they will reach the server when the network is back. They are not counted here yet — figures, list and PDF are the server\'s.} tablet{Records or documents entered offline: they will reach the server when the network is back. They are already counted here — figures and list are this tablet\'s.} other{Records or documents entered offline: they will reach the server when the network is back.}}'**
+  String hrSyncPendingBody(String source);
 
   /// Carte de répartition par catégorie.
   ///
@@ -29084,11 +29090,11 @@ abstract class AppLocalizations {
   /// **'all staff'**
   String get hrRosterScopeAll;
 
-  /// Portée : une recherche est active.
+  /// Portée : le texte cherché.
   ///
   /// In en, this message translates to:
-  /// **'search'**
-  String get hrRosterScopeSearch;
+  /// **'“{text}”'**
+  String hrRosterScopeSearch(String text);
 
   /// Libellé du champ de recherche.
   ///
@@ -60042,6 +60048,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'PDF ready'**
   String get hrDashPdfReady;
+
+  /// Tableau de bord RH : message quand la liste PDF est prête
+  ///
+  /// In en, this message translates to:
+  /// **'PDF ready to print or save · {agents}'**
+  String hrDashPdfReadyNotice(String agents);
+
+  /// No description provided for @hrDashLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the staff figures'**
+  String get hrDashLoading;
 
   /// No description provided for @hrLegendSynced.
   ///

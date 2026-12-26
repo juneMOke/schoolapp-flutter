@@ -18431,6 +18431,17 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String hrFileFailedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count échecs d\'envoi',
+      one: '1 échec d\'envoi',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get hrFilePendingShow => 'Voir les agents en attente d\'envoi';
 
   @override
@@ -18573,7 +18584,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String hrFileDocumentAdded(String label) {
-    return 'Pièce ajoutée au dossier : $label';
+    return '$label ajoutée au dossier';
   }
 
   @override
@@ -18582,7 +18593,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get hrFileSavedOffline =>
-      'Enregistré sur la tablette · partira au retour du réseau';
+      'Enregistré sur la tablette — partira au retour du réseau';
 
   @override
   String hrFileSavedProvisional(String number) {
@@ -18728,8 +18739,17 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get hrSyncPendingBody =>
-      'Fiches ou pièces saisies hors ligne : elles partiront au serveur au retour du réseau. Elles ne sont pas encore comptées ici — chiffres, liste et PDF sont ceux du serveur.';
+  String hrSyncPendingBody(String source) {
+    String _temp0 = intl.Intl.selectLogic(source, {
+      'server':
+          'Fiches ou pièces saisies hors ligne : elles partiront au serveur au retour du réseau. Elles ne sont pas encore comptées ici — chiffres, liste et PDF sont ceux du serveur.',
+      'tablet':
+          'Fiches ou pièces saisies hors ligne : elles partiront au serveur au retour du réseau. Elles sont déjà comptées ici — chiffres et liste sont ceux de cette tablette.',
+      'other':
+          'Fiches ou pièces saisies hors ligne : elles partiront au serveur au retour du réseau.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get hrByCategoryTitle => 'Par catégorie';
@@ -18778,7 +18798,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get hrRosterScopeAll => 'tout le personnel';
 
   @override
-  String get hrRosterScopeSearch => 'recherche';
+  String hrRosterScopeSearch(String text) {
+    return '« $text »';
+  }
 
   @override
   String get hrRosterSearchLabel => 'Rechercher un agent';
@@ -40694,6 +40716,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get hrDashPdfReady => 'PDF prêt';
+
+  @override
+  String hrDashPdfReadyNotice(String agents) {
+    return 'PDF prêt à imprimer ou enregistrer · $agents';
+  }
+
+  @override
+  String get hrDashLoading => 'Chargement des chiffres du personnel';
 
   @override
   String get hrLegendSynced => 'synchronisé';

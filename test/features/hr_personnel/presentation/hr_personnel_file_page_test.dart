@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/core/components/dashboard/banner_tile.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_button.dart';
 import 'package:school_app_flutter/core/components/status/sync_indicator.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
@@ -144,6 +145,82 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(HrFileCard), findsNWidgets(4));
     expect(find.text("En attente d'envoi"), findsOneWidget);
+  });
+
+  testWidgets('une seule zone vivante dit les envois, échecs compris', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await pumpHrScreen(
+      tester,
+      snapshot: mockupFile(sync: {'kasongo': RecordSyncState.failed}),
+      screen: screen,
+      network: networkAt(SyncStatus.offline),
+    );
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(
+        of: find.byType(HrFileCard),
+        matching: find.byWidgetPredicate(
+          (w) => w is Semantics && (w.properties.liveRegion ?? false),
+        ),
+      ),
+      findsNothing,
+    );
+    expect(
+      find.bySemanticsLabel("Hors ligne, 4 en attente, 1 échec d'envoi"),
+      findsOneWidget,
+    );
+    semantics.dispose();
+  });
+
+  testWidgets('un filtre rejoue la cascade des cartes et des lignes ; une '
+      'frappe, non', (tester) async {
+    await pumpHrScreen(tester, snapshot: mockupFile(), screen: screen);
+    await tester.pumpAndSettle();
+
+    /// L'opacité de la ligne ou de la carte de Bokele, premier avant comme après :
+    /// une carte qui change de place se remonte, et rejouerait de toute façon.
+    double bokele() => tester
+        .widget<Opacity>(
+          find
+              .descendant(
+                of: find.byKey(const ValueKey('bokele')),
+                matching: find.byType(Opacity),
+              )
+              .first,
+        )
+        .opacity;
+
+    for (final mode in ['Cartes', 'Liste']) {
+      await tester.tap(find.text(mode));
+      await tester.pumpAndSettle();
+      expect(bokele(), 1);
+
+      await tester.tap(find.text('Permanents'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 60));
+      expect(bokele(), lessThan(1), reason: mode);
+      await tester.pumpAndSettle();
+      expect(bokele(), 1);
+
+      await tester.tap(find.text('Tous'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(EditableText), 'bokele');
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump();
+      expect(find.text('1 agent sur 14'), findsOneWidget);
+      expect(bokele(), 1, reason: mode);
+      await tester.enterText(find.byType(EditableText), '');
+      await tester.pumpAndSettle(const Duration(seconds: 1));
+    }
+
+    reduceMotion(tester);
+    await tester.pump();
+    await tester.tap(find.text('Permanents'));
+    await tester.pump();
+    expect(bokele(), 1);
+    await tester.pumpAndSettle();
   });
 
   testWidgets('pendant un envoi, ce qui attend part ; le reste ne bouge pas', (
@@ -285,6 +362,14 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('Lecture impossible'), findsOneWidget);
+    // Affiché, mais désarmé : la fiche ne s'enregistrerait pas.
+    expect(find.text('Nouvel agent'), findsOneWidget);
+    expect(
+      tester
+          .widget<KubaButton>(find.widgetWithText(KubaButton, 'Nouvel agent'))
+          .onPressed,
+      isNull,
+    );
     expect(find.byType(BannerTile), findsNothing);
   });
 

@@ -53,43 +53,41 @@ class HrFileSyncPill extends StatelessWidget {
         : short && state == RecordSyncState.synced
         ? l10n.hrFileSyncShort
         : RecordSyncPill.label(l10n, state);
-    // Le changement d'état s'annonce : il arrive sans geste.
-    return Semantics(
-      liveRegion: state != RecordSyncState.synced,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: soft,
-          borderRadius: AppRadius.brPill,
-          border: Border.all(color: ink.withValues(alpha: _edgeAlpha)),
+    // Pas de zone vivante ici : une page en aurait douze. L'annonce, unique,
+    // est celle de la pastille du réseau.
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: soft,
+        borderRadius: AppRadius.brPill,
+        border: Border.all(color: ink.withValues(alpha: _edgeAlpha)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.sm,
+          vertical: AppSpacing.xs / 2,
         ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.sm,
-            vertical: AppSpacing.xs / 2,
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (_leaving)
-                ResultsSpin(
-                  child: Icon(
-                    Icons.sync_rounded,
-                    size: AppDimensions.detailMiniIconSize,
-                    color: ink,
-                  ),
-                )
-              else
-                RecordSyncDot(state: state),
-              const SizedBox(width: AppSpacing.tight),
-              Flexible(
-                child: Text(
-                  text,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppTypography.labelSmall.copyWith(color: ink),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (_leaving)
+              ResultsSpin(
+                child: Icon(
+                  Icons.sync_rounded,
+                  size: AppDimensions.detailMiniIconSize,
+                  color: ink,
                 ),
+              )
+            else
+              RecordSyncDot(state: state),
+            const SizedBox(width: AppSpacing.tight),
+            Flexible(
+              child: Text(
+                text,
+                overflow: TextOverflow.ellipsis,
+                style: AppTypography.labelSmall.copyWith(color: ink),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

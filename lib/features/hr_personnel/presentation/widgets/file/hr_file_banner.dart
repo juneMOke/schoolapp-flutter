@@ -12,6 +12,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_category_key.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_roster_query.dart';
+import 'package:school_app_flutter/features/hr_personnel/presentation/helpers/hr_window.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/widgets/common/hr_segments.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/widgets/file/hr_file_tiles.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_file_query.dart';
@@ -61,7 +62,7 @@ class HrFileBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final narrow = width < AppBreakpoints.detailCompactMax;
+    final narrow = HrWindow.isNarrow(context);
     final file = view;
     return KubaBanner(
       stripe: false,
@@ -190,7 +191,9 @@ class HrFileBanner extends StatelessWidget {
         ),
       ],
     );
-    if (narrow) {
+    // Le réseau et « Nouvel agent » ne tiennent à côté du texte que sur une
+    // page large : une tablette en portrait les a dessous, en taille normale.
+    if (width < AppBreakpoints.detailCompactMax) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

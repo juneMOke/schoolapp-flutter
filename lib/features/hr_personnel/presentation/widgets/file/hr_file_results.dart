@@ -35,6 +35,9 @@ class HrFileResults extends StatelessWidget {
   final bool sending;
   final HrRowFlash? flash;
   final bool agentDescending;
+
+  /// Change quand un filtre ou l'ordre change : la cascade se rejoue (M3).
+  final Object? replayKey;
   final ValueChanged<StaffFileRow> onOpen;
   final ValueChanged<StaffFileRow> onResend;
   final VoidCallback onAgentSort;
@@ -51,6 +54,7 @@ class HrFileResults extends StatelessWidget {
     required this.sending,
     required this.flash,
     required this.agentDescending,
+    this.replayKey,
     required this.onOpen,
     required this.onResend,
     required this.onAgentSort,
@@ -77,6 +81,7 @@ class HrFileResults extends StatelessWidget {
             showDossier: showDossier,
             sending: sending,
             flash: flash,
+            replayKey: replayKey,
             onOpen: onOpen,
             onResend: onResend,
             onAgentSort: onAgentSort,
@@ -97,6 +102,7 @@ class HrFileResults extends StatelessWidget {
       return ResultsCascade(
         key: ValueKey(row.member.id),
         index: i,
+        replayKey: replayKey,
         rise: AppDimensions.listCascadeRise,
         curve: AppMotion.glide,
         child: HrFileCard(

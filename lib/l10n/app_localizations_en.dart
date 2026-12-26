@@ -18321,6 +18321,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String hrFileFailedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sending failures',
+      one: '1 sending failure',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get hrFilePendingShow => 'Show staff waiting to be sent';
 
   @override
@@ -18463,7 +18474,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String hrFileDocumentAdded(String label) {
-    return 'Document added to the record: $label';
+    return '$label added to the record';
   }
 
   @override
@@ -18472,7 +18483,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hrFileSavedOffline =>
-      'Saved on the tablet · will be sent when the network returns';
+      'Saved on the tablet — will be sent when the network returns';
 
   @override
   String hrFileSavedProvisional(String number) {
@@ -18618,8 +18629,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrSyncPendingBody =>
-      'Records or documents entered offline: they will reach the server when the network is back. They are not counted here yet — figures, list and PDF are the server\'s.';
+  String hrSyncPendingBody(String source) {
+    String _temp0 = intl.Intl.selectLogic(source, {
+      'server':
+          'Records or documents entered offline: they will reach the server when the network is back. They are not counted here yet — figures, list and PDF are the server\'s.',
+      'tablet':
+          'Records or documents entered offline: they will reach the server when the network is back. They are already counted here — figures and list are this tablet\'s.',
+      'other':
+          'Records or documents entered offline: they will reach the server when the network is back.',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get hrByCategoryTitle => 'By category';
@@ -18668,7 +18688,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrRosterScopeAll => 'all staff';
 
   @override
-  String get hrRosterScopeSearch => 'search';
+  String hrRosterScopeSearch(String text) {
+    return '“$text”';
+  }
 
   @override
   String get hrRosterSearchLabel => 'Search staff';
@@ -40391,6 +40413,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hrDashPdfReady => 'PDF ready';
+
+  @override
+  String hrDashPdfReadyNotice(String agents) {
+    return 'PDF ready to print or save · $agents';
+  }
+
+  @override
+  String get hrDashLoading => 'Loading the staff figures';
 
   @override
   String get hrLegendSynced => 'synced';

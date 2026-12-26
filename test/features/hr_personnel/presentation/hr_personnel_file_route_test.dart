@@ -1,11 +1,17 @@
+import 'package:bloc_test/bloc_test.dart';
 import 'package:dartz/dartz.dart' hide State;
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/core/components/status/sync_indicator.dart';
 import 'package:school_app_flutter/core/constants/menu_constants.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
+import 'package:school_app_flutter/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:school_app_flutter/features/auth/presentation/bloc/auth_state.dart';
+import 'package:school_app_flutter/features/auth/presentation/bloc/auth_event.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_category_key.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/bloc/hr_personnel_cubit.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/context/hr_agent_intent.dart';
@@ -44,6 +50,23 @@ class _AgentStubState extends State<_AgentStub> {
       Scaffold(body: Text('fiche ${widget.route.pathParameters['agentId']}'));
 }
 
+class _MockAuthBloc extends MockBloc<AuthEvent, AuthState>
+    implements AuthBloc {}
+
+/// Qui lit le personnel, sans voir les pièces.
+BlocProvider<AuthBloc> readerWithoutPieces() {
+  final auth = _MockAuthBloc();
+  whenListen(
+    auth,
+    const Stream<AuthState>.empty(),
+    initialState: AuthState(
+      status: AuthStatus.authenticated,
+      permissions: [Perm.hrStaffRead.wire],
+    ),
+  );
+  return BlocProvider<AuthBloc>.value(value: auth);
+}
+
 void main() {
   const path = '/home/${MenuConstants.hrPersonnelFileId}';
   late GoRouter router;
@@ -53,6 +76,7 @@ void main() {
     WidgetTester tester, {
     String query = '',
     SyncStatus status = SyncStatus.offline,
+    List<BlocProvider> providers = const [],
   }) async {
     router = GoRouter(
       initialLocation: '$path$query',
@@ -80,6 +104,7 @@ void main() {
       router: router,
       source: source,
       network: networkAt(status),
+      extraProviders: providers,
     );
     await tester.pumpAndSettle();
     return cubit;
@@ -130,6 +155,27 @@ void main() {
       expect(shown(tester).first, 'tshibola');
     });
 
+    testWidgets('« dossier incomplet » sans droit sur les pièces : ni puce, ni '
+        'compte filtré', (tester) async {
+      final cubit = await pump(
+        tester,
+        query: '?dossier=incomplet',
+        providers: [readerWithoutPieces()],
+      );
+      expect(find.text('Dossier incomplet'), findsNothing);
+      expect(find.text('Effacer les filtres'), findsNothing);
+      expect(find.text('1–12 sur 14 agents'), findsOneWidget);
+      expect(cubit.state.query.isFiltering, isFalse);
+    });
+
+    testWidgets('« dossier incomplet » avec ce droit : six agents', (
+      tester,
+    ) async {
+      await pump(tester, query: '?dossier=incomplet');
+      expect(find.text('Dossier incomplet'), findsOneWidget);
+      expect(find.text('6 agents sur 14'), findsOneWidget);
+    });
+
     testWidgets('une valeur inconnue vaut le défaut', (tester) async {
       await pump(tester, query: '?contrat=stagiaire&synchro=oui&page=x');
       expect(find.text('1–12 sur 14 agents'), findsOneWidget);
@@ -160,6 +206,35 @@ void main() {
       await tester.tap(find.text('Effacer les filtres'));
       await tester.pumpAndSettle();
       expect(address(), isEmpty);
+    });
+  });
+
+  group('créer', () {
+    Map<String, String> asked() => router.state.uri.queryParameters;
+
+    testWidgets('sans résultat : « Créer cet agent » emporte la recherche', (
+      tester,
+    ) async {
+      file = mockupFile();
+      await pump(tester);
+      await tester.enterText(find.byType(EditableText), 'Mbuyi Tshala Rose');
+      await tester.pumpAndSettle(const Duration(seconds: 1));
+      await tester.tap(find.text('Créer cet agent'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('fiche nouveau'), findsOneWidget);
+      expect(asked(), {'nom': 'Mbuyi Tshala Rose'});
+    });
+
+    testWidgets('fichier vide : « Ajouter le premier agent » ouvre une fiche '
+        'neuve', (tester) async {
+      file = snapshotOf(const []);
+      await pump(tester);
+      await tester.tap(find.text('Ajouter le premier agent'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('fiche nouveau'), findsOneWidget);
+      expect(asked(), isEmpty);
     });
   });
 
@@ -220,7 +295,7 @@ void main() {
         expect(
           find.text(
             'Fiche mise à jour\n'
-            'Enregistré sur la tablette · partira au retour du réseau',
+            'Enregistré sur la tablette — partira au retour du réseau',
           ),
           findsOneWidget,
         );

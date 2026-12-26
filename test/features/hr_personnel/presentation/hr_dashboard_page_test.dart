@@ -176,19 +176,8 @@ void main() {
 
   testWidgets('sans réseau, les chiffres de la tablette se disent tels et ne '
       's\'impriment pas', (tester) async {
-    final figures = statsOf(rows);
     final server = FakeHrStaffDashboard(rows)
-      ..statsOverride = HrStaffStats(
-        asOf: figures.asOf,
-        headcount: figures.headcount,
-        sexes: figures.sexes,
-        averageSeniority: figures.averageSeniority,
-        seniorityBase: figures.seniorityBase,
-        dean: null,
-        categories: figures.categories,
-        seniorityBands: figures.seniorityBands,
-        source: HrDashboardSource.tablet,
-      );
+      ..statsOverride = countedOnTablet(statsOf(rows));
     await pumpHrDashboard(tester, server: server);
 
     expect(find.textContaining('Sans réseau'), findsOneWidget);
@@ -284,15 +273,25 @@ void main() {
   });
 
   testWidgets('l\'ordre choisi part au serveur', (tester) async {
-    final server = FakeHrStaffDashboard(rows);
+    final server = FakeHrStaffDashboard([
+      serverRow('m', lastName: 'ABEKA', entryDate: '2015-09-01'),
+      serverRow('n', lastName: 'BOPE', entryDate: '2024-09-01'),
+      serverRow('v', lastName: 'ZOLA', entryDate: '2001-09-01'),
+    ]);
     await pumpHrDashboard(tester, server: server);
     await showList(tester);
 
-    await members(tester).setSort(HrRosterSort.nameDescending);
-    await tester.pump();
+    await tester.tap(find.text('Plus récents'));
+    await tester.pumpAndSettle();
 
-    expect(server.asked.last.$1.sort, HrRosterSort.nameDescending);
-    expect(rosterIds(tester), ['c', 'b', 'a']);
+    expect(server.asked.last.$1.sort, HrRosterSort.newest);
+    expect(server.asked.last.$2, 0);
+    expect(rosterIds(tester), ['n', 'm', 'v']);
+
+    await tester.tap(find.text('Nom'));
+    await tester.pumpAndSettle();
+    expect(server.asked.last.$1.sort, HrRosterSort.name);
+    expect(rosterIds(tester), ['m', 'n', 'v']);
   });
 
   testWidgets('par ancienneté : la date absente en fin de liste', (
@@ -306,8 +305,8 @@ void main() {
     await pumpHrDashboard(tester, server: server);
     await showList(tester);
 
-    await members(tester).setSort(HrRosterSort.oldest);
-    await tester.pump();
+    await tester.tap(find.text('Plus anciens'));
+    await tester.pumpAndSettle();
 
     expect(server.asked.last.$1.sort, HrRosterSort.oldest);
     expect(rosterIds(tester), ['o', 'r', 'x']);
@@ -341,8 +340,8 @@ void main() {
     final server = FakeHrStaffDashboard(rows);
     await pumpHrDashboard(tester, server: server);
     await showList(tester);
-    await members(tester).setCategory(HrCategoryKey.teacher);
-    await tester.pump();
+    await tester.tap(find.bySemanticsLabel('Enseignant, 2'));
+    await tester.pumpAndSettle();
 
     await tester.tap(find.byType(EteeloExportButton));
     await tester.pump();
@@ -521,7 +520,7 @@ void main() {
       debounce: HrStaffMembersCubit.defaultDebounce,
     );
     await showList(tester);
-    members(tester).setText('ruth');
+    await tester.enterText(find.byType(EditableText).first, 'ruth');
     // L'état part d'abord, l'image suit.
     await tester.pump();
     await tester.pump();

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/dashboard_motion_scope.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 
@@ -42,6 +44,26 @@ class HrBar extends StatelessWidget {
     required this.height,
   });
 
+  /// La barre se remplit depuis la gauche, au tempo de la page (M1) ; posée
+  /// d'emblée quand le mouvement est réduit.
+  Widget _fill(BuildContext context, Widget bar) {
+    final tempo = DashboardMotion.of(context);
+    if (MediaQuery.disableAnimationsOf(context) || !tempo.figuresMove) {
+      return bar;
+    }
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: tempo.bars,
+      curve: AppMotion.outCurve,
+      child: bar,
+      builder: (context, t, child) => FractionallySizedBox(
+        alignment: AlignmentDirectional.centerStart,
+        widthFactor: t,
+        child: child,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final filled = segments.fold<int>(0, (sum, s) => sum + s.count);
@@ -55,19 +77,22 @@ class HrBar extends StatelessWidget {
             color: AppColors.surfaceAlt,
             // `stretch` : sans hauteur imposée, un `ColoredBox` sans enfant se
             // réduit à 0 dp — seule la piste se voyait.
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (final segment in segments)
-                  if (segment.count > 0)
-                    Expanded(
-                      flex: segment.count,
-                      child: segment.hatched
-                          ? CustomPaint(painter: _Hatch(segment.color))
-                          : ColoredBox(color: segment.color),
-                    ),
-                if (rest > 0) Spacer(flex: rest),
-              ],
+            child: _fill(
+              context,
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (final segment in segments)
+                    if (segment.count > 0)
+                      Expanded(
+                        flex: segment.count,
+                        child: segment.hatched
+                            ? CustomPaint(painter: _Hatch(segment.color))
+                            : ColoredBox(color: segment.color),
+                      ),
+                  if (rest > 0) Spacer(flex: rest),
+                ],
+              ),
             ),
           ),
         ),
