@@ -42,3 +42,13 @@ class CorrectStaffContractUseCase {
     replacement: replacement,
   );
 }
+
+/// Remet en file une pose refusée.
+class RetryStaffContractUseCase {
+  final StaffContractRepository _repository;
+
+  const RetryStaffContractUseCase(this._repository);
+
+  Future<Either<Failure, Unit>> call(String contractId) =>
+      _repository.retryContract(contractId);
+}

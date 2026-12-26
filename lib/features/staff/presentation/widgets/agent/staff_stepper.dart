@@ -1,0 +1,175 @@
+import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/controls/eteelo_activatable.dart';
+import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
+import 'package:school_app_flutter/features/staff/presentation/bloc/staff_agent_cubit.dart';
+import 'package:school_app_flutter/features/staff/presentation/helpers/staff_step_style.dart';
+import 'package:school_app_flutter/l10n/app_localizations.dart';
+
+/// Les quatre étapes d'une création : on revient librement, on n'avance qu'une
+/// fois l'étape validée. À l'étroit, les titres s'effacent — celui de l'étape
+/// courante est déjà au-dessus du formulaire.
+class StaffStepper extends StatelessWidget {
+  final StaffAgentState state;
+  final ValueChanged<int> onTap;
+
+  const StaffStepper({super.key, required this.state, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final titles = StaffStepStyle.titles(l10n);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final bare =
+            constraints.maxWidth <
+            MediaQuery.textScalerOf(
+              context,
+            ).scale(AppBreakpoints.formGridThreeColMin);
+        return Row(
+          children: [
+            for (final (index, title) in titles.indexed) ...[
+              if (index > 0)
+                Expanded(
+                  child: Container(
+                    constraints: const BoxConstraints(
+                      minWidth: AppDimensions.staffStepLinkMin,
+                    ),
+                    margin: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.sm,
+                    ),
+                    height: 2,
+                    color: index <= state.reached
+                        ? AppColors.orDoux
+                        : AppColors.border,
+                  ),
+                ),
+              _step(l10n, index, title, bare: bare),
+            ],
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _step(
+    AppLocalizations l10n,
+    int index,
+    String title, {
+    required bool bare,
+  }) {
+    final current = index == state.step;
+    final open = index <= state.reached;
+    final wrong = state.visibleErrorSteps.contains(index);
+    return Semantics(
+      selected: current,
+      child: EteeloActivatable(
+        semanticLabel: [
+          l10n.hrAgentStep(index + 1),
+          title,
+          if (wrong) l10n.hrAgentToFix,
+        ].join(', '),
+        onActivate: open ? () => onTap(index) : null,
+        builder: (context, highlight) => ExcludeSemantics(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minHeight: AppDimensions.minTouchTarget,
+              minWidth: AppDimensions.minTouchTarget,
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                _dot(
+                  index,
+                  current: current,
+                  done: open && !current && !wrong,
+                  wrong: wrong,
+                  focused: highlight.focused,
+                ),
+                if (!bare) ...[
+                  const SizedBox(width: AppSpacing.sm),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.hrAgentStep(index + 1).toUpperCase(),
+                        style: AppTypography.eyebrow.copyWith(
+                          fontSize: 10,
+                          color: AppColors.textMutedAa,
+                        ),
+                      ),
+                      Text(
+                        title,
+                        style: AppTypography.labelMedium.copyWith(
+                          color: current
+                              ? AppColors.terreCuite
+                              : wrong
+                              ? AppColors.error
+                              : AppColors.textSecondary,
+                          fontWeight: current
+                              ? FontWeight.w700
+                              : FontWeight.w500,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _dot(
+    int index, {
+    required bool current,
+    required bool done,
+    required bool wrong,
+    required bool focused,
+  }) {
+    final fill = current
+        ? AppColors.terreCuite
+        : wrong
+        ? AppColors.error
+        : AppColors.surfaceAlt;
+    final ink = current || wrong ? AppColors.textOnDark : AppColors.textMutedAa;
+    return AnimatedContainer(
+      duration: AppMotion.standard,
+      width: AppDimensions.staffStepDot,
+      height: AppDimensions.staffStepDot,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: fill,
+        shape: BoxShape.circle,
+        border: Border.all(
+          color: focused
+              ? AppColors.bleuArdoise
+              : done
+              ? AppColors.orDoux
+              : current || wrong
+              ? fill
+              : AppColors.border,
+          width: 2,
+        ),
+        boxShadow: current
+            ? const [
+                BoxShadow(color: AppColors.terreCuiteSoft, spreadRadius: 5),
+              ]
+            : null,
+      ),
+      child: MediaQuery.withNoTextScaling(
+        child: Text(
+          '${index + 1}',
+          style: AppTypography.titleSmall.copyWith(color: ink),
+        ),
+      ),
+    );
+  }
+}

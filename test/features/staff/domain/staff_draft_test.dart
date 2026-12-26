@@ -1,9 +1,11 @@
+import 'package:school_app_flutter/core/offline/record_sync_state.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_diploma.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_enums.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_member.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_member_draft.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_draft_validator.dart';
+import 'package:school_app_flutter/features/staff/domain/services/staff_duplicate_finder.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_job_catalog.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_seniority.dart';
 
@@ -95,11 +97,37 @@ void main() {
     ];
 
     final validation = check(completeDraft(), others: others);
-    expect(validation.possibleDuplicate, isTrue);
+    expect(validation.duplicate?.reason, StaffDuplicateReason.name);
     expect(validation.isValid, isTrue);
 
     final self = StaffMemberDraft.of(others.single);
-    expect(check(self, others: others).possibleDuplicate, isFalse);
+    expect(check(self, others: others).duplicate, isNull);
+  });
+
+  test('un nom sans ses accents, ou le même téléphone, avertissent aussi', () {
+    final accented = member(
+      'm-1',
+      lastName: 'Kâlala',
+      middleName: 'Mutombo',
+      firstName: 'Didier',
+    );
+    expect(
+      check(completeDraft(), others: [accented]).duplicate?.reason,
+      StaffDuplicateReason.name,
+    );
+
+    const phoned = StaffMember(
+      id: 'm-2',
+      lastName: 'Autre',
+      firstName: 'Nom',
+      category: null,
+      phoneNumber: '+243824401276',
+      syncState: RecordSyncState.synced,
+    );
+    expect(
+      check(completeDraft(), others: const [phoned]).duplicate?.reason,
+      StaffDuplicateReason.phone,
+    );
   });
 
   test('fromSearch range les mots dans l ordre de l état civil', () {

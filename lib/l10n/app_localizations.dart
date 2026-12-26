@@ -29246,6 +29246,756 @@ abstract class AppLocalizations {
   /// **'Back to staff'**
   String get hrAgentNotFoundAction;
 
+  /// No description provided for @hrAgentStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step}'**
+  String hrAgentStep(int step);
+
+  /// No description provided for @hrAgentStepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}'**
+  String hrAgentStepOf(int step, int total);
+
+  /// No description provided for @hrAgentSectionOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{section}, section {step} of {total}'**
+  String hrAgentSectionOf(String section, int step, int total);
+
+  /// No description provided for @hrAgentToFix.
+  ///
+  /// In en, this message translates to:
+  /// **'to fix'**
+  String get hrAgentToFix;
+
+  /// No description provided for @hrAgentSectionsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'File sections'**
+  String get hrAgentSectionsLabel;
+
+  /// No description provided for @hrAgentIdentityPhrase.
+  ///
+  /// In en, this message translates to:
+  /// **'Who the staff member is and how to reach them'**
+  String get hrAgentIdentityPhrase;
+
+  /// No description provided for @hrAgentAddressPhrase.
+  ///
+  /// In en, this message translates to:
+  /// **'Where they live in Kinshasa'**
+  String get hrAgentAddressPhrase;
+
+  /// No description provided for @hrAgentJobPhrase.
+  ///
+  /// In en, this message translates to:
+  /// **'Their role at the school and how they are paid'**
+  String get hrAgentJobPhrase;
+
+  /// No description provided for @hrAgentDocumentsPhrase.
+  ///
+  /// In en, this message translates to:
+  /// **'Their training and administrative file'**
+  String get hrAgentDocumentsPhrase;
+
+  /// No description provided for @hrAgentFormerNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'formerly {number}'**
+  String hrAgentFormerNumber(String number);
+
+  /// No description provided for @hrAgentRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get hrAgentRetry;
+
+  /// No description provided for @hrAgentRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Record refused by the server: {reason}'**
+  String hrAgentRefused(String reason);
+
+  /// No description provided for @hrAgentSeniorityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Seniority'**
+  String get hrAgentSeniorityLabel;
+
+  /// No description provided for @hrAgentYears.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{0 years} =1{1 year} other{{count} years}}'**
+  String hrAgentYears(int count);
+
+  /// No description provided for @hrAgentMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 month} other{{count} months}}'**
+  String hrAgentMonths(int count);
+
+  /// No description provided for @hrAgentLastNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Mbuyi'**
+  String get hrAgentLastNameHint;
+
+  /// No description provided for @hrAgentMiddleNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Kalombo'**
+  String get hrAgentMiddleNameHint;
+
+  /// No description provided for @hrAgentFirstNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Jean-Pierre'**
+  String get hrAgentFirstNameHint;
+
+  /// No description provided for @hrAgentOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'optional'**
+  String get hrAgentOptional;
+
+  /// No description provided for @hrAgentDuplicateName.
+  ///
+  /// In en, this message translates to:
+  /// **'A staff member already has this name: {name} ({details}). Check that this is not a duplicate before continuing.'**
+  String hrAgentDuplicateName(String name, String details);
+
+  /// No description provided for @hrAgentDuplicatePhone.
+  ///
+  /// In en, this message translates to:
+  /// **'A staff member already has this phone number: {name} ({details}). Check that this is not a duplicate before continuing.'**
+  String hrAgentDuplicatePhone(String name, String details);
+
+  /// No description provided for @hrAgentPostalCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Postal code · {code}'**
+  String hrAgentPostalCode(String code);
+
+  /// No description provided for @hrAgentPostalCodeNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No postal code for “others”.'**
+  String get hrAgentPostalCodeNone;
+
+  /// No description provided for @hrAgentPickDistrict.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a district'**
+  String get hrAgentPickDistrict;
+
+  /// No description provided for @hrAgentPickMunicipality.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a municipality'**
+  String get hrAgentPickMunicipality;
+
+  /// No description provided for @hrAgentPickNeighborhood.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a neighbourhood'**
+  String get hrAgentPickNeighborhood;
+
+  /// No description provided for @hrAgentAddressExtra.
+  ///
+  /// In en, this message translates to:
+  /// **'Additional address'**
+  String get hrAgentAddressExtra;
+
+  /// No description provided for @hrAgentPickCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a category'**
+  String get hrAgentPickCategory;
+
+  /// No description provided for @hrAgentBranches.
+  ///
+  /// In en, this message translates to:
+  /// **'Subjects taught'**
+  String get hrAgentBranches;
+
+  /// No description provided for @hrAgentBranchFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the first letters: math, fren, chem…'**
+  String get hrAgentBranchFirst;
+
+  /// No description provided for @hrAgentBranchMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a subject…'**
+  String get hrAgentBranchMore;
+
+  /// No description provided for @hrAgentBranchKeepTyping.
+  ///
+  /// In en, this message translates to:
+  /// **'One more letter to show the subjects…'**
+  String get hrAgentBranchKeepTyping;
+
+  /// No description provided for @hrAgentBranchFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Add “{text}”'**
+  String hrAgentBranchFree(String text);
+
+  /// No description provided for @hrAgentBranchRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String hrAgentBranchRemove(String name);
+
+  /// No description provided for @hrAgentContractBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract status & pay'**
+  String get hrAgentContractBlock;
+
+  /// No description provided for @hrAgentContractBlockHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The status sets how they are paid and which documents are required'**
+  String get hrAgentContractBlockHint;
+
+  /// No description provided for @hrAgentVacataire.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporary / Service provider'**
+  String get hrAgentVacataire;
+
+  /// No description provided for @hrAgentPermanentPhrase.
+  ///
+  /// In en, this message translates to:
+  /// **'Employed by the school, paid monthly on a base salary.'**
+  String get hrAgentPermanentPhrase;
+
+  /// No description provided for @hrAgentVacatairePhrase.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid for the hours actually worked (Attendance) or a flat fee.'**
+  String get hrAgentVacatairePhrase;
+
+  /// No description provided for @hrAgentConventionnePhrase.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by the State (SECOPE number); the school adds a local bonus.'**
+  String get hrAgentConventionnePhrase;
+
+  /// No description provided for @hrAgentSalary.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly base salary'**
+  String get hrAgentSalary;
+
+  /// No description provided for @hrAgentHourlyRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Hourly rate'**
+  String get hrAgentHourlyRate;
+
+  /// No description provided for @hrAgentFlat.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly flat fee'**
+  String get hrAgentFlat;
+
+  /// No description provided for @hrAgentPayMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay mode'**
+  String get hrAgentPayMode;
+
+  /// No description provided for @hrAgentMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Mode'**
+  String get hrAgentMode;
+
+  /// No description provided for @hrAgentHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours worked'**
+  String get hrAgentHours;
+
+  /// No description provided for @hrAgentPerHour.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} / hour'**
+  String hrAgentPerHour(String amount);
+
+  /// No description provided for @hrAgentHoursInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours will be taken automatically from Attendance for payroll.'**
+  String get hrAgentHoursInfo;
+
+  /// No description provided for @hrAgentBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'School’s local bonus'**
+  String get hrAgentBonus;
+
+  /// No description provided for @hrAgentPayrollInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonuses, advances and deductions (IPR, CNSS) are handled in Payroll.'**
+  String get hrAgentPayrollInfo;
+
+  /// No description provided for @hrAgentSalaryRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Base salary required'**
+  String get hrAgentSalaryRequired;
+
+  /// No description provided for @hrAgentRateRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Hourly rate required'**
+  String get hrAgentRateRequired;
+
+  /// No description provided for @hrAgentFlatRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Flat fee required'**
+  String get hrAgentFlatRequired;
+
+  /// No description provided for @hrAgentSecopeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'SECOPE number required'**
+  String get hrAgentSecopeRequired;
+
+  /// No description provided for @hrAgentEffectiveFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Effective from'**
+  String get hrAgentEffectiveFrom;
+
+  /// No description provided for @hrAgentEndsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned end'**
+  String get hrAgentEndsOn;
+
+  /// No description provided for @hrAgentPayWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Payroll for {month} will be calculated entirely on this contract.'**
+  String hrAgentPayWarning(String month);
+
+  /// No description provided for @hrAgentCorrectionInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'A contract already starts on this date: it will be corrected, not added.'**
+  String get hrAgentCorrectionInfo;
+
+  /// No description provided for @hrAgentCorrectionReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason for the correction'**
+  String get hrAgentCorrectionReason;
+
+  /// No description provided for @hrAgentAmountsHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'This account cannot see pay.'**
+  String get hrAgentAmountsHidden;
+
+  /// No description provided for @hrAgentAmountsMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay not received on this tablet yet.'**
+  String get hrAgentAmountsMissing;
+
+  /// No description provided for @hrAgentNoContract.
+  ///
+  /// In en, this message translates to:
+  /// **'No contract set. Use “Edit profile” to set one.'**
+  String get hrAgentNoContract;
+
+  /// No description provided for @hrAgentNoContractRead.
+  ///
+  /// In en, this message translates to:
+  /// **'No contract set: whoever manages payroll will do it.'**
+  String get hrAgentNoContractRead;
+
+  /// No description provided for @hrAgentHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract history'**
+  String get hrAgentHistory;
+
+  /// No description provided for @hrAgentHistoryEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined — {job}, {contract}'**
+  String hrAgentHistoryEntry(String job, String contract);
+
+  /// No description provided for @hrAgentHistoryChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Status change → {contract}'**
+  String hrAgentHistoryChange(String contract);
+
+  /// No description provided for @hrAgentHistoryTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'New terms — {contract}'**
+  String hrAgentHistoryTerms(String contract);
+
+  /// No description provided for @hrAgentPeriodUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get hrAgentPeriodUpcoming;
+
+  /// No description provided for @hrAgentPeriodCorrected.
+  ///
+  /// In en, this message translates to:
+  /// **'Corrected'**
+  String get hrAgentPeriodCorrected;
+
+  /// No description provided for @hrAgentPeriodReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String hrAgentPeriodReason(String reason);
+
+  /// No description provided for @hrAgentPeriodCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this period'**
+  String get hrAgentPeriodCancel;
+
+  /// No description provided for @hrAgentDiplomaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title / option'**
+  String get hrAgentDiplomaTitle;
+
+  /// No description provided for @hrAgentDiplomasNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No diploma recorded. Use “Edit profile” to add one.'**
+  String get hrAgentDiplomasNone;
+
+  /// No description provided for @hrAgentDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'Administrative documents'**
+  String get hrAgentDocuments;
+
+  /// No description provided for @hrAgentDocumentsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Each document syncs separately'**
+  String get hrAgentDocumentsHint;
+
+  /// No description provided for @hrAgentFileComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Administrative file complete'**
+  String get hrAgentFileComplete;
+
+  /// No description provided for @hrAgentFileMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 missing document} other{{count} missing documents}}'**
+  String hrAgentFileMissing(int count);
+
+  /// No description provided for @hrAgentFileFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents required for a {contract} staff member — {done} of {total} on file.'**
+  String hrAgentFileFor(String contract, int done, int total);
+
+  /// No description provided for @hrAgentFileForAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents required of every staff member — {done} of {total} on file.'**
+  String hrAgentFileForAll(int done, int total);
+
+  /// No description provided for @hrAgentDocumentMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing'**
+  String get hrAgentDocumentMissing;
+
+  /// No description provided for @hrAgentDocumentScanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanned on {date}'**
+  String hrAgentDocumentScanned(String date);
+
+  /// No description provided for @hrAgentDocumentImported.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported on {date}'**
+  String hrAgentDocumentImported(String date);
+
+  /// No description provided for @hrAgentDocumentImportedFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported on {date} · {file}'**
+  String hrAgentDocumentImportedFile(String date, String file);
+
+  /// No description provided for @hrAgentDocumentRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'{details} — refused, the document stays on the tablet'**
+  String hrAgentDocumentRefused(String details);
+
+  /// No description provided for @hrAgentDocumentHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'Attached: it will be filed with the record'**
+  String get hrAgentDocumentHeld;
+
+  /// No description provided for @hrAgentDocumentImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import a file'**
+  String get hrAgentDocumentImport;
+
+  /// No description provided for @hrAgentDocumentScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan'**
+  String get hrAgentDocumentScan;
+
+  /// No description provided for @hrAgentDocumentAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{document} added to the file'**
+  String hrAgentDocumentAdded(String document);
+
+  /// No description provided for @hrAgentDocumentRetried.
+  ///
+  /// In en, this message translates to:
+  /// **'{document} queued again'**
+  String hrAgentDocumentRetried(String document);
+
+  /// No description provided for @hrAgentDocumentOffTablet.
+  ///
+  /// In en, this message translates to:
+  /// **'Document archived on the server: it will show once the tablet is online.'**
+  String get hrAgentDocumentOffTablet;
+
+  /// No description provided for @hrAgentHelpIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid voter card, passport or driving licence.'**
+  String get hrAgentHelpIdentity;
+
+  /// No description provided for @hrAgentHelpDiploma.
+  ///
+  /// In en, this message translates to:
+  /// **'The diploma for the highest level declared.'**
+  String get hrAgentHelpDiploma;
+
+  /// No description provided for @hrAgentHelpAppointment.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed by the owner or the management.'**
+  String get hrAgentHelpAppointment;
+
+  /// No description provided for @hrAgentHelpDecree.
+  ///
+  /// In en, this message translates to:
+  /// **'The State act carrying the SECOPE number.'**
+  String get hrAgentHelpDecree;
+
+  /// No description provided for @hrAgentHelpEmployment.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed by the staff member and the school.'**
+  String get hrAgentHelpEmployment;
+
+  /// No description provided for @hrAgentHelpService.
+  ///
+  /// In en, this message translates to:
+  /// **'States the hours or the flat fee.'**
+  String get hrAgentHelpService;
+
+  /// No description provided for @hrAgentPickContractFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the contract status first (step 3).'**
+  String get hrAgentPickContractFirst;
+
+  /// No description provided for @hrAgentCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanning'**
+  String get hrAgentCamera;
+
+  /// No description provided for @hrAgentCameraTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Lay the document flat, well lit, with all four corners in the frame'**
+  String get hrAgentCameraTip;
+
+  /// No description provided for @hrAgentCameraShoot.
+  ///
+  /// In en, this message translates to:
+  /// **'Capture'**
+  String get hrAgentCameraShoot;
+
+  /// No description provided for @hrAgentCameraRetake.
+  ///
+  /// In en, this message translates to:
+  /// **'Retake'**
+  String get hrAgentCameraRetake;
+
+  /// No description provided for @hrAgentCameraAttach.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach to file'**
+  String get hrAgentCameraAttach;
+
+  /// No description provided for @hrAgentCameraOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera unavailable'**
+  String get hrAgentCameraOff;
+
+  /// No description provided for @hrAgentCameraOffMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Import the document from a file on the device.'**
+  String get hrAgentCameraOffMessage;
+
+  /// No description provided for @hrAgentCameraFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo could not be taken. Try again.'**
+  String get hrAgentCameraFailed;
+
+  /// No description provided for @hrAgentCameraPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of the document'**
+  String get hrAgentCameraPreview;
+
+  /// No description provided for @hrAgentClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get hrAgentClose;
+
+  /// No description provided for @hrAgentContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get hrAgentContinue;
+
+  /// No description provided for @hrAgentViewing.
+  ///
+  /// In en, this message translates to:
+  /// **'Viewing'**
+  String get hrAgentViewing;
+
+  /// No description provided for @hrAgentStepDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Step complete'**
+  String get hrAgentStepDone;
+
+  /// No description provided for @hrAgentToComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 field to complete} other{{count} fields to complete}}'**
+  String hrAgentToComplete(int count);
+
+  /// No description provided for @hrAgentDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get hrAgentDraft;
+
+  /// No description provided for @hrAgentUnsaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsaved changes'**
+  String get hrAgentUnsaved;
+
+  /// No description provided for @hrAgentUnchanged.
+  ///
+  /// In en, this message translates to:
+  /// **'No changes to save'**
+  String get hrAgentUnchanged;
+
+  /// No description provided for @hrAgentContractFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The record is saved, but not the contract. Try again: your entry is kept.'**
+  String get hrAgentContractFailed;
+
+  /// No description provided for @hrAgentLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the new record?'**
+  String get hrAgentLeaveTitle;
+
+  /// No description provided for @hrAgentLeaveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The staff member is not saved yet. The draft stays on this tablet, for your account only; document photos will have to be taken again.'**
+  String get hrAgentLeaveMessage;
+
+  /// No description provided for @hrAgentLeaveKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the draft'**
+  String get hrAgentLeaveKeep;
+
+  /// No description provided for @hrAgentLeaveDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get hrAgentLeaveDiscard;
+
+  /// No description provided for @hrAgentLeaveStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get hrAgentLeaveStay;
+
+  /// No description provided for @hrAgentDraftRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft restored: your previous entry is back.'**
+  String get hrAgentDraftRestored;
+
+  /// No description provided for @hrAgentDraftOffered.
+  ///
+  /// In en, this message translates to:
+  /// **'An unfinished new record is waiting on this tablet.'**
+  String get hrAgentDraftOffered;
+
+  /// No description provided for @hrAgentDraftRestart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start over'**
+  String get hrAgentDraftRestart;
+
+  /// No description provided for @hrAgentDraftResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get hrAgentDraftResume;
+
+  /// No description provided for @hrAgentDraftDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get hrAgentDraftDelete;
+
   /// RH · Personnel : sous-titre du tableau de bord avant l'arrivée des chiffres.
   ///
   /// In en, this message translates to:

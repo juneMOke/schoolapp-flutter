@@ -2,266 +2,385 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/core/money/money.dart';
+import 'package:school_app_flutter/core/offline/record_sync_state.dart';
+import 'package:school_app_flutter/features/staff/domain/entities/staff_contract.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_contract_draft.dart';
+import 'package:school_app_flutter/features/staff/domain/entities/staff_creation_draft.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_enums.dart';
+import 'package:school_app_flutter/features/staff/domain/entities/staff_member.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_member_draft.dart';
+import 'package:school_app_flutter/features/staff/domain/services/staff_contract_change.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_contract_validator.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_draft_validator.dart';
-import 'package:school_app_flutter/features/staff/domain/usecases/staff_member_use_cases.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_agent_cubit.dart';
-import 'package:school_app_flutter/features/staff/presentation/bloc/staff_agent_state.dart';
+import 'package:school_app_flutter/features/staff/presentation/bloc/staff_agent_rights.dart';
 
 import '../../staff_builders.dart';
-import 'package:school_app_flutter/core/offline/record_sync_state.dart';
+import '../pages/staff_agent_harness.dart';
 
-class _MockSave extends Mock implements SaveStaffMemberUseCase {}
-
-class _MockLoad extends Mock implements LoadStaffMemberUseCase {}
+const _today = '2026-12-26';
+const _contract = StaffContract(
+  id: 'c-1',
+  staffMemberId: 'm-1',
+  kind: StaffContractKind.permanent,
+  effectiveFrom: '2025-09-01',
+  recordedAt: '2025-09-01T08:00:00Z',
+  syncState: RecordSyncState.synced,
+  amount: Money(32000, 'USD'),
+);
+const _noPay = StaffAgentRights(profile: true, payRead: false, payWrite: false);
+const _salary = StaffContractDraft(
+  kind: StaffContractKind.permanent,
+  effectiveFrom: '2026-12-01',
+  amount: '250',
+);
 
 void main() {
-  late _MockSave save;
-  late _MockLoad load;
+  late StaffAgentHarness h;
 
-  setUpAll(() => registerFallbackValue(const StaffMemberDraft(id: 'x')));
-
+  setUpAll(StaffAgentHarness.registerFallbacks);
   setUp(() {
-    save = _MockSave();
-    load = _MockLoad();
+    h = StaffAgentHarness()..stub();
+    when(() => h.load(any())).thenAnswer(
+      (call) async => Right(member(call.positionalArguments.single as String)),
+    );
   });
 
-  StaffAgentCubit creating([
+  StaffAgentCubit creating({
     StaffMemberDraft draft = const StaffMemberDraft(id: 'new'),
-  ]) => StaffAgentCubit(
-    save: save,
-    load: load,
-    others: const [],
-    today: '2026-09-29',
-    draft: draft,
-  );
+    StaffAgentRights rights = StaffAgentRights.all,
+    List<StaffMember> others = const [],
+  }) {
+    final cubit = StaffAgentCubit(
+      ports: h.ports(),
+      others: others,
+      today: _today,
+      draft: draft,
+      rights: rights,
+    );
+    addTearDown(cubit.close);
+    return cubit;
+  }
 
-  test('création : aucune erreur au premier regard', () {
-    final cubit = creating();
+  Future<StaffAgentCubit> editing({
+    List<StaffContract> contracts = const [_contract],
+    StaffAgentRights rights = StaffAgentRights.all,
+    StaffMember? agent,
+  }) async {
+    final existing =
+        agent ??
+        member('m-1', contracts: [for (final c in contracts) c.asPeriod]);
+    when(
+      () => h.loadContracts(any()),
+    ).thenAnswer((_) async => Right(contracts));
+    when(() => h.load(any())).thenAnswer((_) async => Right(existing));
+    final cubit = StaffAgentCubit(
+      ports: h.ports(),
+      others: const [],
+      today: _today,
+      draft: StaffMemberDraft.of(existing),
+      rights: rights,
+      member: existing,
+    );
+    addTearDown(cubit.close);
+    await cubit.start();
+    await cubit.startEdit();
+    return cubit;
+  }
 
-    expect(cubit.state.mode, StaffAgentMode.create);
-    expect(cubit.state.visibleErrors, isEmpty);
-  });
+  group('création', () {
+    test('aucune erreur au premier regard, puis on reste sur l étape', () {
+      final cubit = creating();
+      expect(cubit.state.visibleErrors, isEmpty);
 
-  test(
-    'Suivant sur une étape fautive : on reste, et ses erreurs paraissent',
-    () {
-      final cubit = creating()..next();
-
+      cubit.next();
       expect(cubit.state.step, 0);
       expect(cubit.state.visibleErrors.keys.every((f) => f.step == 0), isTrue);
       expect(cubit.state.visibleErrorSteps, {0});
-    },
-  );
+    });
 
-  test('on n atteint une étape qu après avoir validé la précédente', () {
-    final cubit = creating(completeDraft())..goTo(2);
-    expect(cubit.state.step, 0);
-
-    cubit
-      ..next()
-      ..next()
-      ..goTo(0)
-      ..goTo(2);
-    expect(cubit.state.step, 2);
-    expect(cubit.state.reached, 2);
-  });
-
-  test(
-    'enregistrer une fiche fautive saute à la première étape en erreur',
-    () async {
-      final draft = completeDraft().copyWith(district: '');
-      final cubit = creating(draft)
-        ..next()
-        ..next()
-        ..next();
-
-      expect(await cubit.save(), isFalse);
-      expect(cubit.state.step, 1);
-      expect(cubit.state.visibleErrors.keys, [StaffField.district]);
-      verifyNever(() => save(any()));
-    },
-  );
-
-  test('enregistrer une fiche juste bascule en consultation', () async {
-    when(() => save(any())).thenAnswer((_) async => const Right(unit));
-    when(() => load(any())).thenAnswer(
-      (_) async => Right(
-        member(
-          'new',
-          lastName: 'Kalala',
-          staffNumber: null,
-          syncState: RecordSyncState.pending,
-        ),
-      ),
-    );
-    final cubit = creating(completeDraft());
-
-    expect(await cubit.save(), isTrue);
-    expect(cubit.state.mode, StaffAgentMode.view);
-    expect(cubit.state.justSaved, isTrue);
-    expect(cubit.state.member?.syncState, RecordSyncState.pending);
-  });
-
-  test('un échec d écriture reste en saisie, sans rien perdre', () async {
-    when(
-      () => save(any()),
-    ).thenAnswer((_) async => const Left(StorageFailure()));
-    final cubit = creating(completeDraft());
-
-    expect(await cubit.save(), isFalse);
-    expect(cubit.state.mode, StaffAgentMode.create);
-    expect(cubit.state.failure, isA<StorageFailure>());
-    expect(cubit.state.draft, completeDraft());
-  });
-
-  test(
-    'consultation : lecture seule ; Modifier puis Annuler rend la fiche',
-    () {
-      final existing = member('m-1', firstName: 'Jean');
-      final cubit = StaffAgentCubit(
-        save: save,
-        load: load,
-        others: const [],
-        today: '2026-09-29',
-        draft: StaffMemberDraft.of(existing),
-        member: existing,
-      );
-
-      cubit.updateDraft((d) => d.copyWith(firstName: 'Ignoré'));
-      expect(cubit.state.draft.firstName, 'Jean');
+    test('on n atteint une étape qu après avoir validé la précédente', () {
+      final cubit = creating(draft: completeDraft())..goTo(2);
+      expect(cubit.state.step, 0);
 
       cubit
-        ..startEdit()
+        ..next()
+        ..next()
+        ..goTo(0)
+        ..goTo(2);
+      expect(cubit.state.step, 2);
+    });
+
+    test('le contrat est exigé, et prend la date d entrée', () async {
+      final cubit = creating(draft: completeDraft());
+      expect(await cubit.save(), isFalse);
+      expect(cubit.state.step, StaffAgentState.jobStep);
+      expect(
+        cubit.state.visibleContractErrors.keys,
+        contains(StaffContractField.kind),
+      );
+      verifyNever(() => h.save(any()));
+
+      cubit.updateDraft((d) => d.copyWith(entryDate: () => '2026-12-01'));
+      cubit.updateContract(
+        (d) => d.copyWith(
+          kind: () => StaffContractKind.permanent,
+          effectiveFrom: () => '2026-12-01',
+        ),
+      );
+      cubit.updateDraft((d) => d.copyWith(entryDate: () => '2026-12-05'));
+      expect(cubit.state.contract?.effectiveFrom, '2026-12-05');
+    });
+
+    test('sans droit sur la paie : aucun contrat demandé ni posé', () async {
+      final cubit = creating(draft: completeDraft(), rights: _noPay);
+
+      expect(await cubit.save(), isTrue);
+      expect(cubit.state.notice, StaffAgentNotice.created);
+      verifyNever(() => h.addContract(any(), any()));
+      verifyNever(() => h.loadContracts(any()));
+    });
+
+    test('la fiche, puis son contrat, une seule fois', () async {
+      final cubit = creating(draft: completeDraft())
+        ..updateContract((_) => _salary);
+
+      expect(await cubit.save(), isTrue);
+      verifyInOrder([() => h.save(any()), () => h.addContract('new', _salary)]);
+      expect(cubit.state.mode, StaffAgentMode.view);
+      expect(cubit.state.contract, isNull);
+      expect(await cubit.save(), isFalse);
+      verifyNever(() => h.addContract(any(), any()));
+    });
+
+    test('un échec d écriture reste en saisie, sans rien perdre', () async {
+      when(
+        () => h.save(any()),
+      ).thenAnswer((_) async => const Left(StorageFailure()));
+      final cubit = creating(draft: completeDraft(), rights: _noPay);
+
+      expect(await cubit.save(), isFalse);
+      expect(cubit.state.mode, StaffAgentMode.create);
+      expect(cubit.state.notice, StaffAgentNotice.saveFailed);
+      expect(cubit.state.draft, completeDraft());
+    });
+
+    test('contrat en échec : la fiche ne se crée pas deux fois', () async {
+      when(
+        () => h.addContract(any(), any()),
+      ).thenAnswer((_) async => const Left(StorageFailure()));
+      final cubit = creating(draft: completeDraft())
+        ..updateContract((_) => _salary);
+
+      expect(await cubit.save(), isFalse);
+      expect(cubit.state.mode, StaffAgentMode.edit);
+      expect(cubit.state.contract, _salary);
+
+      when(
+        () => h.addContract(any(), any()),
+      ).thenAnswer((_) async => const Right(unit));
+      expect(await cubit.save(), isTrue);
+      verify(() => h.save(any())).called(1);
+      verify(() => h.addContract('new', _salary)).called(2);
+    });
+
+    test('quitter Enseignant efface les matières', () {
+      final cubit = creating(
+        draft: completeDraft().copyWith(branches: const ['Physique']),
+      )..updateDraft((d) => d.copyWith(category: () => StaffCategory.support));
+
+      expect(cubit.state.draft.branches, isEmpty);
+    });
+  });
+
+  group('brouillon', () {
+    final kept = StaffCreationDraft(member: completeDraft(), step: 1);
+
+    test('repris de lui-même sur une page vierge', () async {
+      when(() => h.loadDraft()).thenAnswer((_) async => Right(kept));
+      final cubit = creating();
+      await cubit.start();
+
+      expect(cubit.state.draft, completeDraft());
+      expect(cubit.state.step, 1);
+      expect(cubit.state.draftStatus, StaffDraftStatus.restored);
+    });
+
+    test('proposé, jamais imposé, sur une page préremplie', () async {
+      when(() => h.loadDraft()).thenAnswer((_) async => Right(kept));
+      final cubit = creating(
+        draft: const StaffMemberDraft(id: 'new', lastName: 'Zola'),
+      );
+      await cubit.start();
+      expect(cubit.state.draft.lastName, 'Zola');
+      expect(cubit.state.draftStatus, StaffDraftStatus.offered);
+
+      cubit.resumeDraft();
+      expect(cubit.state.draft, completeDraft());
+    });
+
+    test('oublié si la fiche existe déjà', () async {
+      when(() => h.loadDraft()).thenAnswer((_) async => Right(kept));
+      final cubit = creating(others: [member('new')]);
+      await cubit.start();
+
+      expect(cubit.state.draftStatus, StaffDraftStatus.none);
+      verify(() => h.clearDraft()).called(1);
+    });
+
+    test(
+      'gardé en partant, effacé à l abandon et à l enregistrement',
+      () async {
+        final leaving = creating()
+          ..updateDraft((d) => d.copyWith(firstName: 'Paul'));
+        await leaving.keepDraftAndLeave();
+        final written =
+            verify(() => h.saveDraft(captureAny())).captured.single
+                as StaffCreationDraft;
+        expect(written.member.firstName, 'Paul');
+
+        final dropping = creating()
+          ..updateDraft((d) => d.copyWith(firstName: 'Paul'));
+        await dropping.abandonCreation();
+        await dropping.close();
+        verify(() => h.clearDraft()).called(1);
+        verifyNever(() => h.saveDraft(any()));
+
+        await creating(draft: completeDraft(), rights: _noPay).save();
+        verify(() => h.clearDraft()).called(1);
+      },
+    );
+  });
+
+  group('modification', () {
+    test('rien changé : rien ne part', () async {
+      final cubit = await editing();
+
+      expect(cubit.state.contract?.effectiveFrom, _today);
+      expect(await cubit.save(), isTrue);
+      expect(cubit.state.notice, StaffAgentNotice.unchanged);
+      verifyNever(() => h.save(any()));
+      verifyNever(() => h.addContract(any(), any()));
+    });
+
+    test('l identité seule : le contrat ne bouge pas', () async {
+      final cubit = await editing(
+        agent: member(
+          'm-1',
+          contracts: [_contract.asPeriod],
+        ).withContracts([_contract.asPeriod]),
+      );
+      // Une fiche incomplète ne se laisse pas enregistrer : on la complète.
+      cubit.updateDraft((_) => completeDraft().copyWith(firstName: 'Paul'));
+      expect(cubit.state.contractChange, const NoStaffContractChange());
+
+      expect(await cubit.save(), isTrue);
+      verify(() => h.save(any())).called(1);
+      verifyNever(() => h.addContract(any(), any()));
+      verifyNever(
+        () => h.correctContract(
+          any(),
+          reason: any(named: 'reason'),
+          replacement: any(named: 'replacement'),
+        ),
+      );
+    });
+
+    test(
+      'même date, autre montant : une correction, motif facultatif',
+      () async {
+        final cubit = await editing(rights: _payOnly)
+          ..updateContract(
+            (d) => d.copyWith(effectiveFrom: () => '2025-09-01', amount: '400'),
+          );
+        expect(
+          cubit.state.contractChange,
+          const CorrectStaffContractPeriod(_contract),
+        );
+
+        expect(await cubit.save(), isTrue);
+        verify(
+          () => h.correctContract(
+            _contract,
+            reason: '',
+            replacement: any(named: 'replacement'),
+          ),
+        ).called(1);
+        verifyNever(() => h.addContract(any(), any()));
+      },
+    );
+
+    test('autre date : une nouvelle période', () async {
+      final cubit = await editing(rights: _payOnly)
+        ..updateContract((d) => d.copyWith(amount: '400'));
+
+      expect(await cubit.save(), isTrue);
+      verify(() => h.addContract('m-1', any())).called(1);
+    });
+
+    test('« 320 » et « 320,00 » sont le même salaire', () async {
+      final cubit = await editing()
+        ..updateContract((d) => d.copyWith(amount: '320,00'));
+
+      expect(cubit.state.contractChange, const NoStaffContractChange());
+    });
+
+    test(
+      'sans voir les montants, un contrat existant ne se saisit pas',
+      () async {
+        final cubit = await editing(
+          rights: const StaffAgentRights(
+            profile: true,
+            payRead: false,
+            payWrite: true,
+          ),
+        );
+
+        expect(cubit.state.contract, isNull);
+      },
+    );
+
+    test('Annuler rend la fiche', () async {
+      final cubit = await editing()
         ..updateDraft((d) => d.copyWith(firstName: 'Paul'));
       expect(cubit.hasChanges, isTrue);
-      expect(cubit.state.step, 0);
 
       cubit.cancelEdit();
       expect(cubit.state.mode, StaffAgentMode.view);
       expect(cubit.state.draft.firstName, 'Jean');
-    },
-  );
-
-  test('création : entamée seulement quand la saisie s écarte de la fiche '
-      'ouverte, ou qu un contrat initial commence', () {
-    StaffAgentCubit opened() => StaffAgentCubit(
-      save: save,
-      load: load,
-      others: const [],
-      today: '2026-09-29',
-      // Pré-remplie par la recherche : ce n'est pas encore une saisie.
-      draft: const StaffMemberDraft(id: 'new', lastName: 'Kalala'),
-    );
-
-    final typed = opened();
-    addTearDown(typed.close);
-    expect(typed.hasChanges, isFalse);
-    typed.updateDraft((d) => d.copyWith(firstName: 'Paul'));
-    expect(typed.hasChanges, isTrue);
-
-    final contracted = opened();
-    addTearDown(contracted.close);
-    contracted.updateInitialContract(
-      (c) => c.copyWith(effectiveFrom: () => '2026-09-01'),
-    );
-    expect(contracted.hasChanges, isTrue);
-  });
-
-  group('contrat initial', () {
-    const contract = StaffContractDraft(
-      kind: StaffContractKind.permanent,
-      effectiveFrom: '2026-09-01',
-      amount: '250',
-    );
-
-    test('le premier statut choisi date le contrat de l entrée', () {
-      final cubit = creating(completeDraft())
-        ..updateInitialContract(
-          (d) => d.copyWith(kind: () => StaffContractKind.permanent),
-        );
-
-      expect(
-        cubit.state.initialContract?.effectiveFrom,
-        completeDraft().entryDate,
-      );
-      expect(cubit.state.contractToPose, isNotNull);
     });
 
-    test('sans statut, rien à poser : la saisie entamée ne retient pas', () {
-      final cubit = creating(completeDraft())
-        ..updateInitialContract((d) => d.copyWith(amount: '250'));
-
-      expect(cubit.state.contractToPose, isNull);
-      expect(cubit.state.contractErrors, isEmpty);
-    });
-
-    test('« sans contrat » oublie la saisie', () {
-      final cubit = creating()
-        ..updateInitialContract((_) => contract)
-        ..clearInitialContract();
-
-      expect(cubit.state.initialContract, isNull);
-    });
-
-    test('ignoré hors création : la fiche pose ses contrats elle-même', () {
-      final cubit = StaffAgentCubit(
-        save: save,
-        load: load,
-        others: const [],
-        today: '2026-09-29',
-        draft: completeDraft(),
-        member: member('a'),
-      )..updateInitialContract((_) => contract);
-
-      expect(cubit.state.initialContract, isNull);
-    });
-
-    test('un contrat incomplet retient « Poste & contrat »', () {
-      final cubit = creating(completeDraft())
-        ..goTo(0)
-        ..next()
-        ..next()
-        ..updateInitialContract(
-          (d) => d.copyWith(kind: () => StaffContractKind.permanent),
-        )
-        ..next();
-
-      expect(cubit.state.step, StaffAgentState.jobStep);
-      expect(
-        cubit.state.visibleContractErrors.keys,
-        contains(StaffContractField.amount),
-      );
-      expect(cubit.state.visibleErrorSteps, {StaffAgentState.jobStep});
-    });
-
-    test('à l enregistrement, un contrat incomplet ramène à son étape, sans '
-        'rien écrire', () async {
-      final cubit = creating(completeDraft())
-        ..updateInitialContract(
-          (d) => d.copyWith(kind: () => StaffContractKind.permanent),
-        );
+    test('une fiche fautive saute à sa section', () async {
+      final cubit = await editing(agent: member('m-1'));
+      cubit
+        ..updateDraft((_) => completeDraft().copyWith(district: ''))
+        ..goTo(3);
 
       expect(await cubit.save(), isFalse);
-      expect(cubit.state.step, StaffAgentState.jobStep);
-      verifyNever(() => save(any()));
+      expect(cubit.state.step, 1);
+      expect(cubit.state.visibleErrors.keys, [StaffField.district]);
     });
-
-    test(
-      'l enregistrement le consomme : il ne repart jamais deux fois',
-      () async {
-        when(() => save(any())).thenAnswer((_) async => const Right(unit));
-        when(() => load(any())).thenAnswer((_) async => Right(member('new')));
-        final cubit = creating(completeDraft())
-          ..updateInitialContract((_) => contract);
-
-        expect(await cubit.save(), isTrue);
-        expect(cubit.state.justSaved, isTrue);
-        expect(cubit.state.initialContract, isNull);
-      },
-    );
   });
+
+  test(
+    'renvoyer une fiche au numéro déjà pris la retrouve sous le nouveau',
+    () async {
+      final cubit = await editing(
+        agent: member('m-1', syncState: RecordSyncState.failed),
+      );
+      cubit.cancelEdit();
+      when(() => h.save(any())).thenAnswer((_) async => const Right('m-2'));
+      when(() => h.load('m-2')).thenAnswer((_) async => Right(member('m-2')));
+
+      expect(await cubit.retryMember(), isTrue);
+      expect(cubit.state.member?.id, 'm-2');
+    },
+  );
 }
+
+const _payOnly = StaffAgentRights(
+  profile: false,
+  payRead: true,
+  payWrite: true,
+);

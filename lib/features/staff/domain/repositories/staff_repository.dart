@@ -15,7 +15,11 @@ abstract class StaffRepository {
   /// Écrit la fiche sur la tablette et la met en file d'envoi, dans une seule
   /// transaction. La fiche doit avoir été validée : le dépôt normalise, il ne
   /// juge pas.
-  Future<Either<Failure, Unit>> saveMember(StaffMemberDraft draft);
+  ///
+  /// Rend l'identifiant sous lequel elle est rangée : le même, sauf si le
+  /// serveur a refusé celui-ci comme déjà pris ailleurs — la fiche, ses
+  /// contrats et ses pièces passent alors sous un identifiant neuf.
+  Future<Either<Failure, String>> saveMember(StaffMemberDraft draft);
 
   /// Remet en file les envois refusés de l'agent (fiche, contrats, pièces).
   /// Rend leur nombre ; zéro : rien à renvoyer.

@@ -1,207 +1,117 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
+import 'package:school_app_flutter/core/components/status/eteelo_notice.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_contract_draft.dart';
+import 'package:school_app_flutter/features/staff/domain/entities/staff_enums.dart';
+import 'package:school_app_flutter/features/staff/domain/services/staff_contract_change.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_contract_validator.dart';
-import 'package:school_app_flutter/features/staff/presentation/helpers/staff_contract_draft_summary.dart';
-import 'package:school_app_flutter/features/staff/presentation/helpers/staff_contract_tone.dart';
+import 'package:school_app_flutter/features/staff/presentation/bloc/staff_agent_cubit.dart';
+import 'package:school_app_flutter/features/staff/presentation/helpers/staff_contract_messages.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_choice_field.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_day_field.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_form_block.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_info_line.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_synced_text_input.dart';
 import 'package:school_app_flutter/features/staff/presentation/widgets/contract/staff_contract_fields.dart';
 import 'package:school_app_flutter/features/staff/presentation/widgets/contract/staff_contract_kind_picker.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// La saisie d'un contrat en trois questions : quel statut, ce qu'il paie, à
-/// partir de quand — puis, une fois le statut choisi, la ligne qui sera posée.
-///
-/// Partagée par la page « Nouveau contrat » (et sa correction) et l'étape
-/// « Poste & contrat » d'une création : un seul formulaire, une seule
-/// validation.
+/// La saisie d'un contrat : son statut, ce qu'il paie, à partir de quand — et
+/// ce que l'enregistrement en fera pour un agent qui en a déjà un.
 class StaffContractEditor extends StatelessWidget {
-  final StaffContractDraft draft;
-
-  /// Les refus à montrer, déjà rédigés — vides tant qu'aucune tentative.
-  final Map<StaffContractField, String> errors;
+  final StaffAgentState state;
+  final StaffContractDraft contract;
   final ValueChanged<StaffContractDraft Function(StaffContractDraft)> onChanged;
 
   const StaffContractEditor({
     super.key,
-    required this.draft,
-    required this.errors,
+    required this.state,
+    required this.contract,
     required this.onChanged,
   });
 
+  /// Changer de statut vide le mode de paie, propre au vacataire ; retoucher
+  /// le même ne perd rien.
+  void _pick(StaffContractKind kind) => onChanged(
+    (d) =>
+        kind == d.kind ? d : d.copyWith(kind: () => kind, payMode: () => null),
+  );
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final errors = StaffContractMessages.of(
+      l10n,
+      state.visibleContractErrors,
+      draft: contract,
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _Section(
-          number: 1,
-          title: l10n.staffContractSectionKind,
-          error: errors[StaffContractField.kind],
-          child: StaffContractKindPicker(
-            selected: draft.kind,
-            // Re-toucher le statut choisi ne doit pas effacer le mode de
-            // paiement déjà saisi.
-            onChanged: (kind) {
-              if (kind == draft.kind) return;
-              onChanged(
-                (d) => d.copyWith(kind: () => kind, payMode: () => null),
-              );
-            },
-          ),
-        ),
-        _Section(
-          number: 2,
-          title: l10n.staffContractSectionPay,
-          child: draft.kind == null
-              ? Text(
-                  l10n.staffContractPayPending,
-                  style: AppTypography.bodySmall.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
-                )
-              : StaffContractPayFields(
-                  draft: draft,
-                  errors: errors,
-                  onChanged: onChanged,
-                ),
-        ),
-        _Section(
-          number: 3,
-          title: l10n.staffContractSectionPeriod,
-          hint: l10n.staffContractPeriodHint,
-          child: StaffContractPeriodFields(
-            draft: draft,
+        StaffContractKindPicker(selected: contract.kind, onChanged: _pick),
+        if (errors[StaffContractField.kind] case final error?)
+          StaffFieldErrorText(error),
+        if (contract.kind != null) ...[
+          const SizedBox(height: AppSpacing.gridGap),
+          StaffContractPayFields(
+            draft: contract,
             errors: errors,
             onChanged: onChanged,
           ),
-        ),
-        if (draft.kind != null) _Recap(draft: draft),
+          const SizedBox(height: AppSpacing.gridGap),
+          StaffFieldGrid(columns: 2, children: _period(l10n, errors)),
+          ..._consequences(context, l10n),
+        ],
       ],
     );
   }
-}
 
-/// Une question du contrat : son numéro, son titre, et ce qui y répond.
-class _Section extends StatelessWidget {
-  final int number;
-  final String title;
-  final String? hint;
-  final String? error;
-  final Widget child;
-
-  const _Section({
-    required this.number,
-    required this.title,
-    required this.child,
-    this.hint,
-    this.error,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final hint = this.hint;
-    final error = this.error;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.lg),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              ExcludeSemantics(
-                child: Container(
-                  width: AppSpacing.xl,
-                  height: AppSpacing.xl,
-                  alignment: Alignment.center,
-                  decoration: const BoxDecoration(
-                    color: AppColors.surfaceAlt,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Text(
-                    '$number',
-                    style: AppTypography.labelMedium.copyWith(
-                      color: AppColors.textSecondary,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(width: AppSpacing.sm),
-              Expanded(
-                child: Semantics(
-                  header: true,
-                  child: Text(
-                    title,
-                    style: AppTypography.titleSmall.copyWith(
-                      color: AppColors.textPrimary,
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          if (hint != null) ...[
-            const SizedBox(height: AppSpacing.xs),
-            Text(
-              hint,
-              style: AppTypography.bodySmall.copyWith(
-                color: AppColors.textSecondary,
-              ),
-            ),
-          ],
-          const SizedBox(height: AppSpacing.sm),
-          child,
-          if (error != null)
-            Padding(
-              padding: const EdgeInsets.only(top: AppSpacing.xs),
-              child: Text(
-                error,
-                style: AppTypography.bodySmall.copyWith(color: AppColors.error),
-              ),
-            ),
-        ],
+  List<Widget> _period(
+    AppLocalizations l10n,
+    Map<StaffContractField, String> errors,
+  ) => [
+    StaffDayField(
+      label: l10n.hrAgentEffectiveFrom,
+      value: contract.effectiveFrom,
+      required: true,
+      errorText: errors[StaffContractField.effectiveFrom],
+      onChanged: (v) => onChanged((d) => d.copyWith(effectiveFrom: () => v)),
+    ),
+    StaffDayField(
+      label: l10n.hrAgentEndsOn,
+      value: contract.endsOn,
+      errorText: errors[StaffContractField.endsOn],
+      onChanged: (v) => onChanged((d) => d.copyWith(endsOn: () => v)),
+    ),
+    if (state.contractChange is CorrectStaffContractPeriod)
+      StaffFieldSpan(
+        span: 2,
+        child: StaffSyncedTextInput(
+          value: contract.reason,
+          label: l10n.hrAgentCorrectionReason,
+          placeholder: l10n.hrAgentOptional,
+          onChanged: (v) => onChanged((d) => d.copyWith(reason: v)),
+        ),
       ),
-    );
-  }
-}
+  ];
 
-/// Ce qui sera posé, relu avant de valider.
-class _Recap extends StatelessWidget {
-  final StaffContractDraft draft;
-
-  const _Recap({required this.draft});
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final tone = StaffContractTone.of(draft.kind);
-    return Container(
-      padding: const EdgeInsets.all(AppSpacing.md),
-      decoration: BoxDecoration(
-        color: tone.soft,
-        borderRadius: AppRadius.brMd,
-        border: Border.all(color: tone.outline),
+  /// La paie d'un mois se calcule sur un seul contrat : le dire avant
+  /// d'enregistrer, pas à la paie.
+  List<Widget> _consequences(BuildContext context, AppLocalizations l10n) {
+    final change = state.contractChange;
+    final from = DateTime.tryParse(contract.effectiveFrom ?? '');
+    if (state.isCreating || change is NoStaffContractChange || from == null) {
+      return const [];
+    }
+    return [
+      if (change is CorrectStaffContractPeriod)
+        StaffInfoLine(l10n.hrAgentCorrectionInfo),
+      const SizedBox(height: AppSpacing.md),
+      EteeloNotice.warning(
+        l10n.hrAgentPayWarning(
+          MaterialLocalizations.of(context).formatMonthYear(from),
+        ),
       ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(tone.icon, size: AppSpacing.lg, color: tone.ink),
-          const SizedBox(width: AppSpacing.sm),
-          Expanded(
-            child: Text(
-              l10n.staffContractRecap(
-                StaffContractDraftSummary.line(l10n, draft),
-              ),
-              style: AppTypography.bodyMedium.copyWith(
-                color: AppColors.textPrimary,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
+    ];
   }
 }

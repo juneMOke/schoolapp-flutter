@@ -1,19 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/geo/address_geo_catalog.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_select_input.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_member_draft.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_draft_validator.dart';
-import 'package:school_app_flutter/features/staff/presentation/bloc/staff_agent_state.dart';
+import 'package:school_app_flutter/features/staff/presentation/bloc/staff_agent_cubit.dart';
 import 'package:school_app_flutter/features/staff/presentation/helpers/staff_field_messages.dart';
 import 'package:school_app_flutter/features/staff/presentation/helpers/staff_step_style.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_address_trail.dart';
 import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_form_block.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_read_value.dart';
 import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_synced_text_input.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// Étape 2 · Adresse — la cascade Ville → District → Commune → Quartier, sur
+/// Section 2 · Adresse — la cascade Ville → District → Commune → Quartier, sur
 /// le référentiel partagé avec l'inscription.
 ///
 /// Changer un niveau vide les niveaux inférieurs ; un niveau reste fermé tant
@@ -33,152 +32,196 @@ class StaffAddressStep extends StatelessWidget {
     required this.onChanged,
   });
 
+  String get _city => state.draft.city.isEmpty
+      ? AddressGeoCatalog.defaultCity
+      : state.draft.city;
+
+  /// Le quartier tel que le référentiel l'écrit, code postal compris.
+  String? get _neighborhoodDisplay {
+    final draft = state.draft;
+    if (draft.neighborhood.isEmpty || catalog == null) return null;
+    return catalog!.neighborhoodDisplayFromName(
+      _city,
+      draft.district,
+      draft.municipality,
+      draft.neighborhood,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final draft = state.draft;
-    final readOnly = !state.isEditable;
-    final geo = catalog;
-    String? error(StaffField field) =>
-        StaffFieldMessages.forField(l10n, state.visibleErrors, field);
-    final city = draft.city.isEmpty
-        ? AddressGeoCatalog.defaultCity
-        : draft.city;
-
-    List<EteeloSelectItem<String>> items(List<String> values) => [
-      for (final value in values) EteeloSelectItem(value: value, label: value),
-    ];
-    final districts =
-        geo?.districtsForCity(city, include: draft.district) ??
-        const <String>[];
-    final municipalities = draft.district.isEmpty || geo == null
-        ? const <String>[]
-        : geo.municipalitiesForDistrict(
-            city,
-            draft.district,
-            include: draft.municipality,
-          );
-    final neighborhoods = draft.municipality.isEmpty || geo == null
-        ? const <String>[]
-        : geo.neighborhoodsForMunicipality(
-            city,
-            draft.district,
-            draft.municipality,
-          );
-    final neighborhoodDisplay = draft.neighborhood.isEmpty || geo == null
-        ? null
-        : geo.neighborhoodDisplayFromName(
-            city,
-            draft.district,
-            draft.municipality,
-            draft.neighborhood,
-          );
-
+    final editable = state.isProfileEditable;
+    final display = _neighborhoodDisplay;
     return StaffFormBlock(
       title: l10n.staffBlockAddress,
-      subtitle: l10n.staffBlockAddressHint,
+      subtitle: editable ? l10n.staffBlockAddressHint : null,
       icon: Icons.place_outlined,
-      color: StaffStepStyle.of(1).color,
+      style: StaffStepStyle.of(1),
       children: [
-        StaffFieldRow(
-          children: [
-            EteeloSelectInput<String>(
-              label: l10n.staffFieldCity,
-              readOnly: readOnly,
-              value: city,
-              items: items(geo?.cityOptions(include: city) ?? [city]),
-              onChanged: (v) => onChanged(
-                (d) => d.copyWith(
-                  city: v ?? '',
-                  district: '',
-                  municipality: '',
-                  neighborhood: '',
-                ),
-              ),
-            ),
-            EteeloSelectInput<String>(
-              label: l10n.staffFieldDistrict,
-              required: !readOnly,
-              readOnly: readOnly,
-              value: draft.district.isEmpty ? null : draft.district,
-              errorText: error(StaffField.district),
-              items: items(districts),
-              onChanged: (v) => onChanged(
-                (d) => d.copyWith(
-                  city: city,
-                  district: v ?? '',
-                  municipality: '',
-                  neighborhood: '',
-                ),
-              ),
-            ),
-          ],
+        StaffFieldGrid(
+          columns: 2,
+          children: editable ? _inputs(l10n) : _read(l10n),
         ),
-        StaffFieldRow(
-          children: [
-            EteeloSelectInput<String>(
-              label: l10n.staffFieldMunicipality,
-              required: !readOnly,
-              readOnly: readOnly,
-              enabled: draft.district.isNotEmpty,
-              placeholder: draft.district.isEmpty
-                  ? l10n.staffPickDistrictFirst
-                  : null,
-              value: draft.municipality.isEmpty ? null : draft.municipality,
-              errorText: error(StaffField.municipality),
-              items: items(municipalities),
-              onChanged: (v) => onChanged(
-                (d) => d.copyWith(municipality: v ?? '', neighborhood: ''),
-              ),
-            ),
-            EteeloSelectInput<String>(
-              label: l10n.staffFieldNeighborhood,
-              required: !readOnly,
-              readOnly: readOnly,
-              enabled: draft.municipality.isNotEmpty,
-              placeholder: draft.municipality.isEmpty
-                  ? l10n.staffPickMunicipalityFirst
-                  : null,
-              value: neighborhoodDisplay,
-              errorText: error(StaffField.neighborhood),
-              items: items(
-                GeoOptions.withCurrent(neighborhoods, neighborhoodDisplay),
-              ),
-              onChanged: (display) => onChanged(
-                (d) => d.copyWith(
-                  neighborhood: display == null || geo == null
-                      ? ''
-                      : geo.neighborhoodNameFromDisplay(
-                          city,
-                          d.district,
-                          d.municipality,
-                          display,
-                        ),
-                ),
-              ),
-            ),
-          ],
-        ),
-        StaffSyncedTextInput(
-          value: draft.address,
-          label: l10n.staffFieldAddress,
-          placeholder: l10n.staffFieldAddressPlaceholder,
-          readOnly: readOnly,
-          onChanged: (v) => onChanged((d) => d.copyWith(address: v)),
-        ),
-        if (neighborhoodDisplay != null) ...[
-          const SizedBox(height: AppSpacing.md),
-          _AddressTrail(
+        if (display != null)
+          StaffAddressTrail(
+            neighborhoodDisplay: display,
             parts: [
-              city,
+              _city,
               draft.district,
               draft.municipality,
-              neighborhoodDisplay,
+              draft.neighborhood,
             ],
           ),
-        ],
       ],
     );
+  }
+
+  List<Widget> _read(AppLocalizations l10n) => [
+    StaffReadValue(label: l10n.staffFieldCity, value: state.draft.city),
+    StaffReadValue(label: l10n.staffFieldDistrict, value: state.draft.district),
+    StaffReadValue(
+      label: l10n.staffFieldMunicipality,
+      value: state.draft.municipality,
+    ),
+    StaffReadValue(
+      label: l10n.staffFieldNeighborhood,
+      value: state.draft.neighborhood,
+    ),
+    StaffFieldSpan(
+      span: 2,
+      child: StaffReadValue(
+        label: l10n.hrAgentAddressExtra,
+        value: state.draft.address,
+      ),
+    ),
+  ];
+
+  static List<EteeloSelectItem<String>> _items(List<String> values) => [
+    for (final value in values) EteeloSelectItem(value: value, label: value),
+  ];
+
+  List<Widget> _inputs(AppLocalizations l10n) {
+    final draft = state.draft;
+    final geo = catalog;
+    final city = _city;
+    final display = _neighborhoodDisplay;
+    String? error(StaffField field) =>
+        StaffFieldMessages.forField(l10n, state.visibleErrors, field);
+    return [
+      EteeloSelectInput<String>(
+        label: l10n.staffFieldCity,
+        value: city,
+        items: _items(geo?.cityOptions(include: city) ?? [city]),
+        onChanged: (v) => _change(
+          city,
+          v,
+          (d) => d.copyWith(
+            city: v ?? '',
+            district: '',
+            municipality: '',
+            neighborhood: '',
+          ),
+        ),
+      ),
+      EteeloSelectInput<String>(
+        label: l10n.staffFieldDistrict,
+        required: true,
+        placeholder: l10n.hrAgentPickDistrict,
+        value: draft.district.isEmpty ? null : draft.district,
+        errorText: error(StaffField.district),
+        items: _items(
+          geo?.districtsForCity(city, include: draft.district) ?? const [],
+        ),
+        onChanged: (v) => _change(
+          draft.district,
+          v,
+          (d) => d.copyWith(
+            city: city,
+            district: v ?? '',
+            municipality: '',
+            neighborhood: '',
+          ),
+        ),
+      ),
+      EteeloSelectInput<String>(
+        label: l10n.staffFieldMunicipality,
+        required: true,
+        enabled: draft.district.isNotEmpty,
+        placeholder: draft.district.isEmpty
+            ? l10n.staffPickDistrictFirst
+            : l10n.hrAgentPickMunicipality,
+        value: draft.municipality.isEmpty ? null : draft.municipality,
+        errorText: error(StaffField.municipality),
+        items: _items(
+          draft.district.isEmpty || geo == null
+              ? const []
+              : geo.municipalitiesForDistrict(
+                  city,
+                  draft.district,
+                  include: draft.municipality,
+                ),
+        ),
+        onChanged: (v) => _change(
+          draft.municipality,
+          v,
+          (d) => d.copyWith(municipality: v ?? '', neighborhood: ''),
+        ),
+      ),
+      EteeloSelectInput<String>(
+        label: l10n.staffFieldNeighborhood,
+        required: true,
+        enabled: draft.municipality.isNotEmpty,
+        placeholder: draft.municipality.isEmpty
+            ? l10n.staffPickMunicipalityFirst
+            : l10n.hrAgentPickNeighborhood,
+        value: display,
+        errorText: error(StaffField.neighborhood),
+        items: _items(
+          GeoOptions.withCurrent(
+            draft.municipality.isEmpty || geo == null
+                ? const []
+                : geo.neighborhoodsForMunicipality(
+                    city,
+                    draft.district,
+                    draft.municipality,
+                  ),
+            display,
+          ),
+        ),
+        onChanged: (picked) => onChanged(
+          (d) => d.copyWith(
+            neighborhood: picked == null || geo == null
+                ? ''
+                : geo.neighborhoodNameFromDisplay(
+                    city,
+                    d.district,
+                    d.municipality,
+                    picked,
+                  ),
+          ),
+        ),
+      ),
+      StaffFieldSpan(
+        span: 2,
+        child: StaffSyncedTextInput(
+          value: draft.address,
+          label: l10n.hrAgentAddressExtra,
+          placeholder: l10n.staffFieldAddressPlaceholder,
+          onChanged: (v) => onChanged((d) => d.copyWith(address: v)),
+        ),
+      ),
+    ];
+  }
+
+  /// Rechoisir la même valeur ne vide pas les niveaux du dessous.
+  void _change(
+    String current,
+    String? picked,
+    StaffMemberDraft Function(StaffMemberDraft) change,
+  ) {
+    if ((picked ?? '') != current) onChanged(change);
   }
 }
 
@@ -188,28 +231,4 @@ abstract final class GeoOptions {
     if (current == null || options.contains(current)) return options;
     return [current, ...options];
   }
-}
-
-/// « Kinshasa › Funa › Kalamu › Matonge (1234) » — le chemin choisi, code
-/// postal compris.
-class _AddressTrail extends StatelessWidget {
-  final List<String> parts;
-
-  const _AddressTrail({required this.parts});
-
-  @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      const Icon(Icons.place_outlined, size: 16, color: AppColors.bleuArdoise),
-      const SizedBox(width: AppSpacing.xs),
-      Expanded(
-        child: Text(
-          parts.where((p) => p.isNotEmpty).join(' › '),
-          style: AppTypography.bodySmall.copyWith(
-            color: AppColors.textSecondary,
-          ),
-        ),
-      ),
-    ],
-  );
 }

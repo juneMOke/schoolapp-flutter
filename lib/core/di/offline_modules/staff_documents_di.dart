@@ -80,12 +80,16 @@ void registerStaffDocuments(GetIt getIt) {
   getIt.registerFactory<OpenStaffDocumentUseCase>(
     () => OpenStaffDocumentUseCase(getIt<StaffDocumentRepository>()),
   );
+  getIt.registerFactory<RetryStaffDocumentUseCase>(
+    () => RetryStaffDocumentUseCase(getIt<StaffDocumentRepository>()),
+  );
 
   getIt.registerFactory<StaffDossierCubit>(
     () => StaffDossierCubit(
       load: getIt<LoadStaffDossierUseCase>(),
       add: getIt<AddStaffDocumentUseCase>(),
       open: getIt<OpenStaffDocumentUseCase>(),
+      retry: getIt<RetryStaffDocumentUseCase>(),
     ),
   );
 

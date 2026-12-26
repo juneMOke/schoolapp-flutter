@@ -28,4 +28,7 @@ abstract class StaffContractRepository {
     required String reason,
     StaffContractDraft? replacement,
   });
+
+  /// Remet en file une pose que le serveur a refusée.
+  Future<Either<Failure, Unit>> retryContract(String contractId);
 }
