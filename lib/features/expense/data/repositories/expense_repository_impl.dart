@@ -1,7 +1,12 @@
+import 'package:school_app_flutter/features/expense/domain/services/expense_recurrence_calendar.dart';
+import 'package:school_app_flutter/features/expense/data/sync/expense_error_codes.dart';
+import 'package:school_app_flutter/features/expense/data/local/expense_recurrence_row.dart';
+import 'package:school_app_flutter/features/expense/domain/services/expense_tiles.dart';
 import 'dart:async';
 import 'dart:convert';
 
 import 'package:dartz/dartz.dart';
+import 'package:school_app_flutter/features/expense/domain/entities/expense_payment_choice.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/money/currency_code.dart';
 import 'package:school_app_flutter/core/money/exchange_rate.dart';
@@ -102,12 +107,16 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
         quote: CurrencyCode.cdf,
         moment: _now(),
       );
+      final yearStart = await _yearStart();
       return Right(
         ExpenseRegisterSnapshot(
           types: [for (final t in types) t.toEntity()],
           expenses: [for (final r in rows) ?r.toEntity()],
           usdToCdf: rate,
-          anchor: SchoolYearAnchor.fromStartDate(await _yearStart()),
+          anchor: SchoolYearAnchor.fromStartDate(yearStart),
+          yearStart: yearStart,
+          messageCounts: await _messages.countsForSchool(schoolId),
+          declarationNotes: await _messages.declarationNotesForSchool(schoolId),
         ),
       );
     } catch (e) {
@@ -141,13 +150,9 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
     }
   }
 
-  Future<bool> _isStaffAdvanceType(String schoolId, Expense expense) async {
+  Future<bool> _hasType(String schoolId, Expense expense, String code) async {
     final types = await _types.typesForSchool(schoolId);
-    return types.any(
-      (type) =>
-          type.id == expense.typeId &&
-          type.code == ExpenseStaffAdvance.typeCode,
-    );
+    return types.any((t) => t.id == expense.typeId && t.code == code);
   }
 
   @override
@@ -157,12 +162,19 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
     String note = '',
     String? actorName,
     ExpenseAdvancePayment? advancePayment,
+    ExpensePaymentChoice? payment,
   }) async {
     final schoolId = _currentUser.schoolId ?? '';
     if (schoolId.isEmpty) return const Left(StorageFailure('Aucune école'));
     final actorId = _currentUser.uid;
     if (actorId == null) return const Left(_noAgent);
-    final body = note.trim();
+    // Le motif de « Payer quand même » s'écrit aussi au fil (contrat §2.3).
+    final paid = gesture == ExpenseGesture.pay ? payment : null;
+    final shortfall = paid?.insufficientFundsReason?.trim();
+    if (shortfall != null && !ExpensePaymentChoice.acceptsReason(shortfall)) {
+      return const Left(_noReason);
+    }
+    final body = shortfall ?? note.trim();
     // Le miroir local des deux refus que le serveur oppose (`REASON_REQUIRED`,
     // et un commentaire vide qui n'est pas un commentaire). Les attraper ici
     // évite de fabriquer un geste qui mourrait terminal à l'accusé.
@@ -174,8 +186,9 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
       // La demande passée peut dater : un pull ou une décision prise sur ce
       // poste a pu la déplacer depuis que l'écran l'a lue. C'est la ligne
       // relue qui juge, jamais la copie de l'appelant.
-      final current = (await _reader.find(expense.id))?.toEntity();
-      if (current == null) {
+      final row = await _reader.find(expense.id);
+      final current = row?.toEntity();
+      if (row == null || current == null) {
         return const Left(NotFoundFailure('Dépense inconnue'));
       }
       if (!ExpenseGesturePolicy.allows(gesture, current, accountId: actorId)) {
@@ -186,13 +199,17 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
       // son type qui la nomme, et sa caisse doit tout de même porter le mois
       // et la preuve.
       final isAdvance =
-          staffAdvance != null || await _isStaffAdvanceType(schoolId, current);
+          staffAdvance != null ||
+          await _hasType(schoolId, current, ExpenseStaffAdvance.typeCode);
       final advance = gesture == ExpenseGesture.pay && isAdvance
           ? advancePayment
           : null;
       if (gesture == ExpenseGesture.pay && isAdvance) {
         if (advance == null ||
-            !ExpenseAdvanceRules.proves(advance, current.fundingSource)) {
+            !ExpenseAdvanceRules.proves(
+              advance,
+              paid?.source ?? current.fundingSource,
+            )) {
           return const Left(ExpenseAdvanceRules.proofRequired);
         }
         // La paie choisie a pu se fermer depuis l'ouverture de la modale
@@ -201,6 +218,14 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
             true)) {
           return const Left(ExpenseAdvanceRules.monthClosed);
         }
+      }
+      // Le miroir de `BANK_DEPOSIT_REQUIRES_CASH` : l'argent déposé sort du
+      // tiroir, d'où qu'on dise le payer.
+      if (gesture == ExpenseGesture.pay &&
+          (paid?.source ?? current.fundingSource) !=
+              ExpenseFundingSource.cash &&
+          await _hasType(schoolId, current, ExpenseTiles.bankDepositCode)) {
+        return const Left(_depositNeedsCash);
       }
       // Le serveur ne consulte la Paie qu'à la réouverture d'une avance
       // payée : avant, aucune avance n'est née.
@@ -228,6 +253,28 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
           ? last.add(const Duration(milliseconds: 1))
           : clock;
       final messageId = _ids.newId();
+      final before = row.toMap();
+      final columns = <String, Object?>{
+        ...ExpenseGestureColumns.of(
+          gesture,
+          actorId: actorId,
+          actorName: actorName,
+          at: now,
+          reason: body,
+          mode: current.mode,
+        ),
+        // La caisse suit la source du paiement, pas celle de la demande.
+        if (paid != null) ...{
+          'funding_source': paid.source.wireValue,
+          'insufficient_funds_reason': shortfall,
+        },
+        // La première retenue est connue de la tablette dès le paiement :
+        // la Paie projette l'avance sans attendre l'accusé.
+        if (advance != null && staffAdvance != null)
+          'staff_advance': staffAdvance
+              .withFirstMonth(advance.firstMonth)
+              .encode(),
+      };
       await _messages.appendGesture(
         ExpenseMessageLocalModel.at(
           now,
@@ -239,22 +286,7 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
           authorId: actorId,
           authorName: actorName,
         ),
-        columns: {
-          ...ExpenseGestureColumns.of(
-            gesture,
-            actorId: actorId,
-            actorName: actorName,
-            at: now,
-            reason: body,
-            mode: current.mode,
-          ),
-          // La première retenue est connue de la tablette dès le paiement :
-          // la Paie projette l'avance sans attendre l'accusé.
-          if (advance != null && staffAdvance != null)
-            'staff_advance': staffAdvance
-                .withFirstMonth(advance.firstMonth)
-                .encode(),
-        },
+        columns: columns,
         bumpsReminder: gesture == ExpenseGesture.remind,
         entry: OutboxEntry(
           id: ExpenseWriteDao.gestureEntryId(messageId),
@@ -277,6 +309,10 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
                   : null,
               authorId: actorId,
               advance: advance,
+              fundingSource: paid?.source.wireValue,
+              insufficientFundsReason: shortfall,
+              undo: {for (final key in columns.keys) key: before[key]},
+              basedOn: row.serverUpdatedAt,
             ).toJson(),
           ),
           // Sans école, l'entrée deviendrait inéligible au flush scopé.
@@ -331,6 +367,16 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
         schoolId: schoolId,
         nowMs: now.millisecondsSinceEpoch,
         previous: previous,
+        recurrence: previous == null
+            ? ExpenseRecurrenceRow.forCreation(
+                frequency: draft.recurrenceFrequency,
+                id: draft.recurrenceId,
+                dueDate: draft.recurrenceDueDate,
+              )
+            : previous.recurrence.edited(
+                wanted: draft.recurrenceFrequency?.wireValue,
+                refused: await _leavesSeries(previous, schoolId),
+              ),
       );
       await _writer.saveExpense(
         row: row,
@@ -345,6 +391,31 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
     } catch (e) {
       return Left(StorageFailure('Dépense non enregistrée : $e'));
     }
+  }
+
+  /// Corrigée après un refus de sa série, la dépense en sort — sauf si
+  /// l'échéance déjà prise s'est libérée depuis : hors série, elle resterait
+  /// à préparer, et quelqu'un la préparerait deux fois.
+  Future<bool> _leavesSeries(ExpenseLocalModel row, String schoolId) async {
+    final code = row.syncErrorCode;
+    if (!ExpenseErrorCodes.recurrenceRefusals.contains(code)) return false;
+    if (code != ExpenseErrorCodes.recurrenceAlreadyPrepared) return true;
+    for (final other in await _reader.expensesForSchool(schoolId)) {
+      if (other.id != row.id &&
+          // Refusée sans jamais y entrer, elle ne tient rien au serveur.
+          (other.expenseNumber != null ||
+              other.syncStatus != ExpenseSyncState.rejected.dbValue) &&
+          other.recurrence.id == row.recurrence.id &&
+          other.recurrence.dueDate == row.recurrence.dueDate &&
+          ExpenseRecurrenceCalendar.handles((
+            dueDate: row.recurrence.dueDay ?? DateTime(0),
+            status: ExpenseStatus.fromWire(other.status),
+            deleted: other.deletedAt != null,
+          ))) {
+        return true;
+      }
+    }
+    return false;
   }
 
   @override
@@ -366,6 +437,12 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
     try {
       final row = await _reader.find(expenseId);
       if (row == null) return const Left(NotFoundFailure('Dépense inconnue'));
+      // L'argent est sorti : elle ne s'efface plus, quelle que soit la source
+      // (le serveur répondrait `EXPENSE_PAID_LOCKED`). Relu en base, pas sur
+      // l'écran : elle a pu être payée depuis.
+      if (deleted && row.status == ExpenseStatus.paid.wireValue) {
+        return const Left(ConflictFailure('Dépense payée'));
+      }
       final now = _now();
       final changedAt = now.toUtc().toIso8601String();
       final nowMs = now.millisecondsSinceEpoch;
@@ -405,6 +482,9 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
     'Aucun utilisateur courant : dépense non enregistrée.',
   );
 
+  static const _depositNeedsCash = ValidationFailure(
+    'Un dépôt en banque sort toujours de la caisse',
+  );
   static const _noReason = ValidationFailure(
     'Ce geste demande un motif : dépense inchangée.',
   );

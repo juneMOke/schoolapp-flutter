@@ -19,7 +19,24 @@ extension ExpenseTypeLocalModelX on ExpenseTypeLocalModel {
     defaultCurrency: defaultCurrency,
     sortOrder: sortOrder,
     active: active,
+    family: _family,
   );
+
+  ExpenseFamily? get _family {
+    final code = familyCode;
+    final name = familyLabel;
+    if (code == null || code.isEmpty || name == null || name.isEmpty) {
+      return null;
+    }
+    final short = familyShortLabel;
+    return ExpenseFamily(
+      code: code,
+      label: name,
+      shortLabel: short == null || short.isEmpty ? name : short,
+      accounts: familyAccounts,
+      sortOrder: familySortOrder,
+    );
+  }
 }
 
 extension ExpenseLocalModelX on ExpenseLocalModel {
@@ -39,6 +56,11 @@ extension ExpenseLocalModelX on ExpenseLocalModel {
     fundingSource: fundingSource,
     clientUpdatedAt: clientUpdatedAt,
     staffAdvance: ExpenseStaffAdvance.tryParse(staffAdvance)?.toWireJson(),
+    recurrenceFrequency: recurrence.id == null ? recurrence.wanted : null,
+    // Lu par le serveur à la création seulement : une fois numérotée, le lien
+    // est le sien.
+    recurrenceId: expenseNumber == null ? recurrence.id : null,
+    recurrenceDueDate: expenseNumber == null ? recurrence.dueDate : null,
   );
 }
 

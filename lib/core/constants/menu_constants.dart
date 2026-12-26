@@ -137,6 +137,10 @@ class MenuConstants {
   /// écrans — une demande déposée le mois dernier attend toujours.
   static const String expenseQueueId = 'depenses-validations';
 
+  /// Dépenses ▸ Dépenses salariales : les ordres de paiement des salaires,
+  /// lus dans la Paie de la tablette.
+  static const String expenseSalariesId = 'depenses-salaires';
+
   /// Tableau de bord de la trésorerie : combien chaque caisse détient, et
   /// leur évolution.
   static const String treasuryDashboardId = 'tr-dash';

@@ -21,6 +21,10 @@ class EteeloSearchField extends StatelessWidget {
   /// L'Encaissement l'aligne sur ses sélecteurs (`AppRadius.brSm`).
   final BorderRadius? radius;
 
+  /// Hauteur imposée, la même sur poste et sur tablette ; `null` — le
+  /// défaut — : celle de la densité de l'appareil.
+  final double? height;
+
   const EteeloSearchField({
     super.key,
     required this.controller,
@@ -32,6 +36,7 @@ class EteeloSearchField extends StatelessWidget {
     this.enabled = true,
     this.filled = false,
     this.radius,
+    this.height,
   });
 
   @override
@@ -54,6 +59,13 @@ class EteeloSearchField extends StatelessWidget {
         style: AppTextStyles.body.copyWith(color: AppColors.textPrimary),
         decoration: InputDecoration(
           isDense: true,
+          visualDensity: height == null ? null : VisualDensity.standard,
+          constraints: height == null
+              ? null
+              : BoxConstraints(minHeight: height!),
+          prefixIconConstraints: height == null
+              ? null
+              : BoxConstraints(minWidth: height!, minHeight: height!),
           filled: true,
           fillColor: filled ? AppColors.surfaceAlt : AppColors.surfaceRaised,
           hintText: hint,
@@ -63,6 +75,9 @@ class EteeloSearchField extends StatelessWidget {
             color: AppColors.textMuted,
             size: AppDimensions.detailHeaderIconSize - AppDimensions.spacingXS,
           ),
+          suffixIconConstraints: height == null
+              ? null
+              : BoxConstraints(minHeight: height!, maxHeight: height!),
           suffixIcon: ValueListenableBuilder<TextEditingValue>(
             valueListenable: controller,
             builder: (context, value, _) => value.text.isEmpty

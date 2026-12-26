@@ -48,6 +48,13 @@ abstract final class ExpenseErrorCodes {
   /// relancer, modifier le contenu).
   static const String notRequestOwner = 'NOT_REQUEST_OWNER';
 
+  /// **422** (v2) — une dépense payée ne se supprime plus, quelle que soit la
+  /// source : on annule d'abord le paiement.
+  static const String expensePaidLocked = 'EXPENSE_PAID_LOCKED';
+
+  /// **409** (v2) — une pièce arrive avant sa dépense : à rejouer.
+  static const String expenseNotYetSynced = 'EXPENSE_NOT_YET_SYNCED';
+
   // ── Avance au personnel (Paie v2, B5-B7) ────────────────────────────────
 
   /// **403** — déposer ou modifier une avance sans `hr.pay.read` : on ne
@@ -94,7 +101,28 @@ abstract final class ExpenseErrorCodes {
   static const String expenseModeLocked = 'EXPENSE_MODE_LOCKED';
   static const String notADeclaration = 'NOT_A_DECLARATION';
   static const String declarationCancelled = 'DECLARATION_CANCELLED';
+
+  /// **422** — un dépôt en banque se paie toujours en espèces.
+  static const String bankDepositRequiresCash = 'BANK_DEPOSIT_REQUIRES_CASH';
   static const String cashDayAlreadyClosed = 'CASH_DAY_ALREADY_CLOSED';
+
+  // ── Récurrence (contrat §10.2) ───────────────────────────────────────────
+  // Tous 422. Ils refusent la demande préparée ou la case, jamais l'argent :
+  // une déclaration entre alors hors de la série.
+
+  /// L'échéance a déjà sa demande, faite ailleurs.
+  static const String recurrenceAlreadyPrepared = 'RECURRENCE_ALREADY_PREPARED';
+  static const String recurrenceUnknown = 'RECURRENCE_UNKNOWN';
+  static const String recurrenceInvalidDueDate = 'RECURRENCE_INVALID_DUE_DATE';
+  static const String recurrenceNotAllowed = 'RECURRENCE_NOT_ALLOWED';
+
+  /// Corrigée après l'un d'eux, la dépense repart hors de la série.
+  static const Set<String> recurrenceRefusals = {
+    recurrenceAlreadyPrepared,
+    recurrenceUnknown,
+    recurrenceInvalidDueDate,
+    recurrenceNotAllowed,
+  };
 
   /// Les refus qui viennent d'un **geste**, et non d'une saisie.
   ///
@@ -109,6 +137,7 @@ abstract final class ExpenseErrorCodes {
     selfApprovalForbidden,
     notRequestOwner,
     staffAdvancePaid,
+    expensePaidLocked,
     staffAdvanceDetailsRequired,
     invalidStaffAdvance,
     advanceMonthLocked,
@@ -120,5 +149,6 @@ abstract final class ExpenseErrorCodes {
     notADeclaration,
     declarationCancelled,
     cashDayAlreadyClosed,
+    bankDepositRequiresCash,
   };
 }

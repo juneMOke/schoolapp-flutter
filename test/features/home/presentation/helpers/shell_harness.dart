@@ -43,7 +43,9 @@ const _tousDroits = <String>[
 /// (`BlocBuilder<SyncStatusCubit>`) fournie à la racine en production ; ici un
 /// cubit mocké figé sur « synced ». L'`AuthBloc` est requis depuis ADR-014 :
 /// la coquille construit son arborescence sur ses permissions.
-Widget buildShellHarness({String? subMenuId}) {
+///
+/// [page] : une autre page que l'accueil, sous les mêmes blocs.
+Widget buildShellHarness({String? subMenuId, Widget? page}) {
   final syncStatusCubit = _MockSyncStatusCubit();
   whenListen(
     syncStatusCubit,
@@ -72,7 +74,7 @@ Widget buildShellHarness({String? subMenuId}) {
         BlocProvider<SyncStatusCubit>.value(value: syncStatusCubit),
         BlocProvider<AuthBloc>.value(value: authBloc),
       ],
-      child: HomePage(subMenuId: subMenuId),
+      child: page ?? HomePage(subMenuId: subMenuId),
     ),
   );
 }

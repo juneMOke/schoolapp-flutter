@@ -74,6 +74,10 @@ String expenseRejectionLabel(
   ExpenseErrorCodes.advanceCurrencyMismatch =>
     l10n.expenseRejectedAdvanceCurrency,
   ExpenseErrorCodes.staffNotOnPayroll => l10n.expenseRejectedAdvanceNoContract,
+  ExpenseErrorCodes.recurrenceAlreadyPrepared => l10n.depRecRejectedPrepared,
+  ExpenseErrorCodes.recurrenceUnknown ||
+  ExpenseErrorCodes.recurrenceInvalidDueDate => l10n.depRecRejectedUnknown,
+  ExpenseErrorCodes.recurrenceNotAllowed => l10n.depRecRejectedNotAllowed,
   'HTTP_403' => l10n.expenseRejectedForbidden,
   _ => l10n.expenseRejectedGeneric,
 };
@@ -113,6 +117,8 @@ String expenseGestureLabel(
         ExpenseGesture.comment => l10n.expenseGestureComment,
         ExpenseGesture.visa => l10n.expenseGestureVisa,
         ExpenseGesture.flag => l10n.expenseGestureFlag,
+        ExpenseGesture.skipDue => l10n.depRecSkip,
+        ExpenseGesture.stopRecurrence => l10n.depRecStop,
       };
 
 /// L'accusé d'un geste posé, nommant la demande.
@@ -121,12 +127,16 @@ String expenseGestureToast(
   ExpenseGesture gesture,
   String name, {
   bool declaration = false,
+  String? slip,
 }) => declaration && gesture == ExpenseGesture.reopen
     ? l10n.expenseToastDeclarationCancelled(name)
     : switch (gesture) {
         ExpenseGesture.approve => l10n.expenseToastApproved(name),
         ExpenseGesture.refuse => l10n.expenseToastRefused(name),
-        ExpenseGesture.pay => l10n.expenseToastPaid(name),
+        ExpenseGesture.pay =>
+          slip == null
+              ? l10n.expenseToastPaid(name)
+              : l10n.depToastPaidSlip(name, slip),
         ExpenseGesture.retract => l10n.expenseToastRetracted(name),
         ExpenseGesture.resubmit => l10n.expenseToastResubmitted(name),
         ExpenseGesture.reopen => l10n.expenseToastReopened(name),
@@ -134,6 +144,8 @@ String expenseGestureToast(
         ExpenseGesture.comment => l10n.expenseToastCommented(name),
         ExpenseGesture.visa => l10n.expenseToastVisaed(name),
         ExpenseGesture.flag => l10n.expenseToastFlagged(name),
+        ExpenseGesture.skipDue => l10n.depRecSkipped(name),
+        ExpenseGesture.stopRecurrence => l10n.depRecStopped(name),
       };
 
 /// Les trois lectures de la file.

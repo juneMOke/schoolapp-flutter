@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/kuba_pattern_layer.dart';
 
@@ -34,6 +35,10 @@ class EteeloDialogDarkHeader extends StatelessWidget {
   /// Absent par défaut.
   final Widget? bottom;
 
+  /// Les deux couleurs du bandeau ; `null` : le bleu du socle. Un changement
+  /// passe en fondu.
+  final List<Color>? colors;
+
   const EteeloDialogDarkHeader({
     super.key,
     required this.eyebrow,
@@ -45,16 +50,21 @@ class EteeloDialogDarkHeader extends StatelessWidget {
     this.titleStyle,
     this.titleMaxLines = 1,
     this.bottom,
+    this.colors,
   });
 
   @override
   Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: const BoxDecoration(
+    return AnimatedContainer(
+      duration: MediaQuery.disableAnimationsOf(context)
+          ? Duration.zero
+          : AppMotion.modeSwitch,
+      decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.centerLeft,
           end: Alignment.centerRight,
-          colors: [AppColors.bleuProfond, AppColors.bleuArdoise],
+          colors:
+              colors ?? const [AppColors.bleuProfond, AppColors.bleuArdoise],
         ),
       ),
       child: Stack(

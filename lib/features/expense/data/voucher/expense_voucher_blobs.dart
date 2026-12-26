@@ -21,8 +21,10 @@ class ExpenseVoucherBlobs {
   /// Scelle [bytes] ; `false` si rien n'a pu être écrit — l'appelant ne
   /// doit alors rien mettre en file : une déclaration sans ses octets ne
   /// partirait jamais.
-  Future<bool> write(String expenseId, Uint8List bytes) async {
-    final id = idOf(expenseId);
+  Future<bool> write(String expenseId, Uint8List bytes) =>
+      _seal(idOf(expenseId), bytes);
+
+  Future<bool> _seal(String id, Uint8List bytes) async {
     final stored = await _store.stage(id: id, bytes: bytes);
     if (stored == null || !await _store.commit(id)) {
       await _store.discard(id);
@@ -30,6 +32,19 @@ class ExpenseVoucherBlobs {
     }
     return true;
   }
+
+  /// Le nom d'une pièce facultative (v2) : `a_` + son uuid. Elle vit dans le
+  /// même magasin, jamais sous le nom de la photo du bon.
+  static String attachmentIdOf(String attachmentId) => 'a_$attachmentId';
+
+  Future<bool> writeAttachment(String attachmentId, Uint8List bytes) =>
+      _seal(attachmentIdOf(attachmentId), bytes);
+
+  Future<BlobRead> readAttachment(String attachmentId) =>
+      _store.read(attachmentIdOf(attachmentId));
+
+  Future<void> deleteAttachment(String attachmentId) =>
+      _store.delete(attachmentIdOf(attachmentId));
 
   Future<BlobRead> read(String expenseId) => _store.read(idOf(expenseId));
 

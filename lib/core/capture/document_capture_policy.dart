@@ -74,6 +74,18 @@ class DocumentCapturePolicy {
     imageJpegQuality: 80,
   );
 
+  /// Pièce facultative d'une dépense (devis, facture du fournisseur).
+  static const DocumentCapturePolicy expenseAttachment = DocumentCapturePolicy(
+    maxMegabytes: 10,
+    acceptedTypes: {
+      DocumentMimeType.jpeg,
+      DocumentMimeType.png,
+      DocumentMimeType.pdf,
+    },
+    fileExtensions: ['pdf'],
+    imageMaxDimension: 1600,
+  );
+
   /// Pièces jointes du dossier d'un élève (R10, Q3) : ~300 Ko par page
   /// d'image (1600 px, JPEG 80), 10 Mo au plus par fichier comme le serveur.
   static const DocumentCapturePolicy studentDocument = DocumentCapturePolicy(

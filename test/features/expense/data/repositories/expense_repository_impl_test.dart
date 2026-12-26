@@ -20,6 +20,8 @@ import 'package:school_app_flutter/features/expense/domain/entities/expense_enum
 import 'package:school_app_flutter/features/expense/domain/entities/expense_gesture.dart';
 import 'package:school_app_flutter/features/expense/domain/repositories/expense_advance_guard.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_advance_payment.dart';
+import 'package:school_app_flutter/features/expense/domain/entities/expense_payment_choice.dart';
+import 'package:school_app_flutter/features/expense/data/sync/expense_gesture_payload.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_staff_advance.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 
@@ -211,6 +213,24 @@ void main() {
   });
 
   group('retrait', () {
+    test(
+      'payée depuis l’ouverture de la fiche : refusée, rien en file',
+      () async {
+        final expense = await saved(_draft());
+        await db.update('expenses', {
+          'expense_number': 'DEP-1',
+          'status': 'PAID',
+          'funding_source': 'BANK',
+        });
+
+        expect((await repo.withdraw(expense)).isLeft(), isTrue);
+
+        final row = (await ExpenseReadDao(db).find('e-new'))!;
+        expect(row.deletedAt, isNull);
+        expect(await outbox(), hasLength(1), reason: 'la seule création');
+      },
+    );
+
     test('dépense connue du serveur : retrait local + geste en file', () async {
       final expense = await saved(_draft());
       await db.update('expenses', {'expense_number': 'DEP-1'});
@@ -634,6 +654,54 @@ void main() {
       // Payer ne décide pas : l'écran continue de nommer qui a accordé.
       expect(ligne['decided_by_name'], 'Mbala Thérèse');
       expect(await fil(), hasLength(2));
+    });
+
+    test('payer d’une autre source, sans assez en caisse : la ligne, le fil et '
+        'l’envoi portent la source réelle et le motif', () async {
+      final expense = await deposeeParUnCollegue();
+      await gestes.applyGesture(expense, ExpenseGesture.approve);
+
+      final result = await gestes.applyGesture(
+        expense,
+        ExpenseGesture.pay,
+        payment: const ExpensePaymentChoice(
+          source: ExpenseFundingSource.mobileMoney,
+          insufficientFundsReason: '  Dépôt en cours  ',
+        ),
+      );
+
+      expect(result.isRight(), isTrue);
+      final ligne = await row('e-new');
+      expect(ligne['funding_source'], 'MOBILE_MONEY');
+      expect(ligne['insufficient_funds_reason'], 'Dépôt en cours');
+      expect((await fil()).last['body'], 'Dépôt en cours');
+      final sent = [
+        for (final entry in await outbox())
+          jsonDecode(entry['payload']! as String) as Map<String, dynamic>,
+      ].firstWhere((p) => p['gesture'] == 'pay');
+      expect(sent['fundingSource'], 'MOBILE_MONEY');
+      expect(sent['insufficientFundsReason'], 'Dépôt en cours');
+      final wire = ExpenseGesturePayload.fromJson(sent).toWireJson();
+      expect(wire['fundingSource'], 'MOBILE_MONEY');
+      expect((wire['message'] as Map)['body'], 'Dépôt en cours');
+    });
+
+    test('un motif de « Payer quand même » trop court ne part pas', () async {
+      final expense = await deposeeParUnCollegue();
+      await gestes.applyGesture(expense, ExpenseGesture.approve);
+      final before = (await outbox()).length;
+
+      final result = await gestes.applyGesture(
+        expense,
+        ExpenseGesture.pay,
+        payment: const ExpensePaymentChoice(
+          source: ExpenseFundingSource.cash,
+          insufficientFundsReason: ' x ',
+        ),
+      );
+
+      expect(result.isLeft(), isTrue);
+      expect(await outbox(), hasLength(before));
     });
 
     test('relancer sa demande monte le compteur sans la déplacer', () async {

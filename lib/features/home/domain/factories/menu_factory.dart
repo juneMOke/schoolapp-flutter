@@ -263,6 +263,11 @@ class MenuFactory {
           title: l10n.subMenuExpenseQueue,
           route: AppRoutesNames.expenseQueue,
         ),
+        SubMenuItem(
+          id: MenuConstants.expenseSalariesId,
+          title: l10n.subMenuExpenseSalaries,
+          route: AppRoutesNames.expenseSalaries,
+        ),
       ],
     );
   }

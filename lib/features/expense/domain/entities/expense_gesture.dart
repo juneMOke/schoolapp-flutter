@@ -73,7 +73,14 @@ enum ExpenseGesture {
 
   /// Signaler une déclaration, toujours avec motif. Un simple signalement :
   /// la sortie de caisse reste, et la déclaration reste visable.
-  flag(act: ExpenseAct.flag, visaTarget: ExpenseVisaStatus.flagged);
+  flag(act: ExpenseAct.flag, visaTarget: ExpenseVisaStatus.flagged),
+
+  /// Écarter une échéance d'une série, sur sa dépense d'origine. Le fil n'en
+  /// garde qu'un commentaire.
+  skipDue(),
+
+  /// Arrêter une série, pour de bon.
+  stopRecurrence();
 
   const ExpenseGesture({
     this.act,
@@ -102,6 +109,17 @@ enum ExpenseGesture {
   /// C'est ce qui rend la ligne « à corriger » quand il est refusé ; un
   /// commentaire, lui, ne la touche pas.
   bool get changesState => target != null || visaTarget != null;
+
+  /// Un geste sur la série, et non sur la dépense : il ne la rend jamais
+  /// « à corriger ».
+  bool get isRecurrence =>
+      this == ExpenseGesture.skipDue || this == ExpenseGesture.stopRecurrence;
+
+  /// Trancher, viser, signaler : la direction, et le réseau exigé (v2).
+  bool get decides => switch (this) {
+    approve || refuse || visa || flag => true,
+    _ => false,
+  };
 
   /// Un refus sans motif laisse le demandeur sans issue : l'écran l'interdit,
   /// et le serveur aussi (`422 REASON_REQUIRED`).

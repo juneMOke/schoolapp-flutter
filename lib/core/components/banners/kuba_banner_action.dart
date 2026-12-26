@@ -30,6 +30,18 @@ class KubaBannerAction extends StatelessWidget {
   /// Hauteur dessinée ; la cible tactile reste de 48. `null` : 48 dessinés.
   final double? height;
 
+  /// Le style du libellé ; `null` : celui de tous les bandeaux.
+  final TextStyle? labelStyle;
+
+  /// L'ombre portée du bouton (Dépenses) ; aucune par défaut.
+  final List<BoxShadow>? glow;
+
+  /// La couleur de l'icône ; `null` : celle du libellé.
+  final Color? iconColor;
+
+  /// Les coins ; `null` : une pilule.
+  final BorderRadius? corners;
+
   const KubaBannerAction({
     super.key,
     required this.label,
@@ -41,6 +53,10 @@ class KubaBannerAction extends StatelessWidget {
     this.ink,
     this.tooltip,
     this.height,
+    this.labelStyle,
+    this.glow,
+    this.iconColor,
+    this.corners,
   });
 
   @override
@@ -55,15 +71,16 @@ class KubaBannerAction extends StatelessWidget {
       padding: const WidgetStatePropertyAll(
         EdgeInsets.symmetric(horizontal: AppSpacing.lg),
       ),
-      shape: const WidgetStatePropertyAll(
-        RoundedRectangleBorder(borderRadius: BorderRadius.all(AppRadius.pill)),
+      shape: WidgetStatePropertyAll(
+        RoundedRectangleBorder(borderRadius: corners ?? AppRadius.brPill),
       ),
       tapTargetSize: height == null ? null : MaterialTapTargetSize.padded,
       visualDensity: height == null ? null : VisualDensity.standard,
       textStyle: WidgetStatePropertyAll(
-        height == null
-            ? AppTypography.labelLarge
-            : AppTypography.finance.copyWith(fontWeight: FontWeight.w600),
+        labelStyle ??
+            (height == null
+                ? AppTypography.labelLarge
+                : AppTypography.finance.copyWith(fontWeight: FontWeight.w600)),
       ),
       foregroundColor: WidgetStateProperty.resolveWith(
         (states) => states.contains(WidgetState.disabled)
@@ -98,10 +115,35 @@ class KubaBannerAction extends StatelessWidget {
         : OutlinedButton.icon(
             onPressed: onPressed,
             style: style,
-            icon: Icon(icon, size: AppDimensions.kubaBannerActionIcon),
+            icon: Icon(
+              icon,
+              size: AppDimensions.kubaBannerActionIcon,
+              color: iconColor,
+            ),
             label: label,
           );
     final tip = tooltip;
-    return tip == null ? button : Tooltip(message: tip, child: button);
+    final glow = this.glow;
+    // L'ombre suit la forme dessinée, pas la cible tactile autour.
+    final lit = glow == null
+        ? button
+        : Stack(
+            alignment: Alignment.center,
+            children: [
+              Positioned.fill(
+                child: Center(
+                  child: Container(
+                    height: height ?? AppDimensions.minTouchTarget,
+                    decoration: BoxDecoration(
+                      borderRadius: corners ?? AppRadius.brPill,
+                      boxShadow: glow,
+                    ),
+                  ),
+                ),
+              ),
+              button,
+            ],
+          );
+    return tip == null ? lit : Tooltip(message: tip, child: lit);
   }
 }

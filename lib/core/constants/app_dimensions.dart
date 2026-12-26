@@ -3580,4 +3580,123 @@ class AppDimensions {
   static const double docDetailLabel = 84.0;
   static const double docFlightSize = 40.0;
   static const double docStickyTop = 13.0;
+  // ── Dépenses v2 (registre) ────────────────────────────────────────────
+  /// Relevés sur la maquette du 18 décembre 2026, au pixel.
+  static const double depHeroTop = 8.0;
+  static const double depHeroTextMax = 640.0;
+
+  /// À partir de cette largeur, le bouton du bandeau tient à droite du titre.
+  static const double depHeroBeside = 480.0;
+  static const double depFilterMenuMax = 190.0;
+  static const double depSearchHeight = 44.0;
+  static const double depFilterRow = 640.0;
+  static const double depReminderRow = 700.0;
+  static const double depHeroFoot = 20.0;
+  static const double depBlockGap = 18.0;
+  static const double depHeroAction = 44.0;
+  static const double depSegment = 32.0;
+  static const double depSegmentPad = 3.0;
+  static const double depSegmentTray = 40.0;
+  static const double depTilePadH = 18.0;
+  static const double depPeriodIcon = 13.0;
+  static const double depTileIcon = 14.0;
+  static const double depPillButton = 34.0;
+  static const double depReminderTile = 34.0;
+  static const double depReminderMedallion = 30.0;
+  static const double depDaysHead = 37.0;
+  static const double depDaysHeadStacked = 60.0;
+  static const double depTileMinHeight = 96.0;
+  static const double depTileHoverRise = 3.0;
+  static const double depTileEdge = 3.0;
+  static const double depFilterHeight = 42.0;
+  static const double depFilterMenuWidth = 260.0;
+  static const double depFilterMenuWideWidth = 320.0;
+  static const double depFilterMenuMaxHeight = 420.0;
+  static const double depStatusDot = 8.0;
+  static const double depDayTile = 36.0;
+
+  /// Le retrait des lignes et des filtres du journal des sorties.
+  static const double depFlowPadH = 18.0;
+  static const double depDayChevron = 24.0;
+  static const double depDayTypeIcon = 16.0;
+  static const double depDayTypeGlyph = 11.0;
+  static const double depDayBarWidth = 70.0;
+  static const double depDayBarHeight = 6.0;
+  static const double depRowEdge = 3.0;
+  static const double depRowMedallion = 38.0;
+  static const double depRowTypeIcon = 24.0;
+  static const double depTrackDot = 8.0;
+  static const double depTrackLink = 12.0;
+  static const double depRowDrop = -6.0;
+  static const double depRowActionSize = 48.0;
+  static const double depRowActionFace = 34.0;
+  static const double depRowActionIcon = 16.0;
+  static const double depRowIdleActions = 0.55;
+  static const int depColExpense = 34;
+  static const int depColType = 17;
+  static const int depColAmount = 13;
+  static const int depColCircuit = 16;
+  static const int depColActions = 20;
+  static const double depPayMaxWidth = 560.0;
+  static const double depSheetEdge = 3.0;
+  static const double depSheetThumb = 56.0;
+  static const double depTabsTray = 56.0;
+  static const double depTabsPill = 44.0;
+  static const double depTdbHeadIcon = 34.0;
+  static const double depTdbHeadGlyph = 18.0;
+  static const double depTdbCardPad = 14.0;
+  static const double depTdbSourceIcon = 28.0;
+  static const double depTdbMarkIcon = 36.0;
+  static const double depTdbFamilyIcon = 32.0;
+  static const double depDialogMinPinned = 420.0;
+  static const double depDayRow = 57.0;
+  static const double depRowButton = 36.0;
+  static const double depMedallionIcon = 20.0;
+  static const double depVoucherThumb = 64.0;
+  static const double depFormThumb = 46.0;
+  static const double depFormMaxWidth = 620.0;
+  static const double depDialogPad = 22.0;
+  static const double depDialogClose = 38.0;
+  static const double depDialogCloseIcon = 18.0;
+  static const double depDialogButton = 40.0;
+  static const double depDialogButtonIcon = 16.0;
+  static const double depSheetMedallion = 46.0;
+  static const double depSheetMaxWidth = 660.0;
+  static const double depSheetBar = 4.0;
+  static const double depSheetLabelWidth = 150.0;
+  static const double depPaySourceStack = 420.0;
+  // Validations : une ligne tranchée tient sa teinte avant de glisser.
+  static const double depLeaveHold = 0.35;
+  static const double depLeaveVeil = 0.92;
+  static const double depVisaCardMin = 440.0;
+  static const double depQueueAgeWidth = 168.0;
+
+  /// Sous cette largeur, « Signaler » tient en une icône sur la carte à viser.
+  static const double depVisaActionsMin = 300.0;
+
+  /// Dépenses salariales : une carte d'ordre par colonne d'au moins 340, la
+  /// barre des modes, les fenêtres.
+  static const double depOrderCardMin = 340.0;
+  static const double depSalaryBar = 6.0;
+  static const double depMonthCardMin = 220.0;
+  static const double depOrderProgressWidth = 260.0;
+  static const double depOrderDialogWidth = 780.0;
+  static const double depAgentDialogWidth = 620.0;
+  static const double depFlowDialogWidth = 520.0;
+
+  // Dépenses ▸ Tableau de bord v2.
+  static const double depTdbChartHeight = 190.0;
+  static const double depTdbAxisWidth = 44.0;
+  static const double depTdbChartHeadroom = 22.0;
+  static const double depTdbLabelRow = 26.0;
+  static const double depTdbBarFill = 0.56;
+  static const double depTdbGhostFill = 0.78;
+  static const double depTdbBarRadius = 3.0;
+  static const double depTdbValueLabelMin = 34.0;
+  static const double depTdbTooltipWidth = 214.0;
+  static const double depTdbLine = 2.5;
+  static const double depTdbDot = 4.0;
+  static const double depTdbShareBar = 8.0;
+  static const double depTdbSplitBar = 12.0;
+  static const double depTdbSkeletonPanel = 220.0;
 }

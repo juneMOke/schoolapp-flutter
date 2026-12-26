@@ -293,7 +293,9 @@ const TableSchema payrollDisbursementsTable = TableSchema(
       sync_status TEXT NOT NULL DEFAULT 'SYNCED',
       sync_error TEXT,
       sync_error_code TEXT,
-      created_at INTEGER NOT NULL DEFAULT 0
+      created_at INTEGER NOT NULL DEFAULT 0,
+      -- Le lot (v211), en fin de table : mobile money et virement seulement.
+      batch_id TEXT
     )
   ''',
   createIndexSql: [

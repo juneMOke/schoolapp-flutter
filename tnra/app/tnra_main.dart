@@ -9,6 +9,9 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:go_router/go_router.dart';
+import 'package:school_app_flutter/core/capture/captured_document.dart';
+import 'package:school_app_flutter/core/capture/document_capture_gateway.dart';
+import 'package:school_app_flutter/core/capture/document_capture_policy.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/main.dart';
 
@@ -29,6 +32,10 @@ void main() async {
     previous?.call(d);
   };
   await configureDependencies();
+  // Le sélecteur de fichiers est une fenêtre du système : personne ne peut y
+  // cliquer ici. Tout le reste de la capture est celui de l'application.
+  await getIt.unregister<DocumentCaptureGateway>();
+  getIt.registerLazySingleton<DocumentCaptureGateway>(_FakePhoto.new);
   runApp(const _Harness());
   final server = await HttpServer.bind(
     InternetAddress.loopbackIPv4,
@@ -47,6 +54,28 @@ void main() async {
     }
     await r.response.close();
   });
+}
+
+/// Un faux bon de caisse, à la place de la photo ou du fichier choisi.
+class _FakePhoto implements DocumentCaptureGateway {
+  @override
+  Future<RawCapture?> acquire(
+    DocumentCaptureMode mode, {
+    DocumentCapturePolicy policy = DocumentCapturePolicy.staffDocument,
+  }) async {
+    final recorder = ui.PictureRecorder();
+    final canvas = Canvas(recorder)
+      ..drawColor(const Color(0xFFFDFBF5), BlendMode.src);
+    for (var y = 60.0; y < 330; y += 40) {
+      canvas.drawRect(
+        Rect.fromLTWH(50, y, 200 - y % 60, 8),
+        Paint()..color = const Color(0xFF6B7B8A),
+      );
+    }
+    final image = await recorder.endRecording().toImage(300, 400);
+    final data = await image.toByteData(format: ui.ImageByteFormat.png);
+    return RawCapture(bytes: data!.buffer.asUint8List(), fileName: 'bon.png');
+  }
 }
 
 class _Harness extends StatelessWidget {
@@ -155,6 +184,14 @@ Future<String> _handle(String path, Map<String, String> q) async {
       }
       await Future<void>.delayed(const Duration(milliseconds: 500));
       return '${router.routerDelegate.currentConfiguration.uri}';
+    // Referme fenêtres et menus sans leur demander : un scénario repart net.
+    case '/fermer':
+      final nav = _all().whereType<StatefulElement>().firstWhere(
+        (e) => e.state is NavigatorState,
+      );
+      (nav.state as NavigatorState).popUntil((r) => r is! PopupRoute);
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+      return 'ok';
     case '/texts':
       return _texts()
           .where((t) => t.text.trim().isNotEmpty)

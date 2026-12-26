@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_paper_line.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_skeleton.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -35,7 +37,7 @@ class ExpenseVoucherLoaded extends ExpenseVoucherLoad {
 }
 
 /// La place de la chaîne de validation dans la fiche d'une **déclaration** :
-/// la photo du bon en grand — c'est ce que le promoteur vient viser —, puis
+/// la photo du bon, agrandie d'un toucher, puis
 /// ce que la déclaration attend.
 ///
 /// Les trois états partagés de la règle n°10 : squelette au chargement,
@@ -59,7 +61,15 @@ class ExpenseVoucherPanel extends StatelessWidget {
     required this.onRetry,
     this.cancelBlocked = false,
     this.onImageError,
+    this.onOpenPdf,
+    this.onOpenImage,
   });
+
+  /// Lit un bon en PDF : le panneau n'en montre que l'icône.
+  final ValueChanged<ExpenseVoucherImage>? onOpenPdf;
+
+  /// Montre la photo en grand.
+  final ValueChanged<ExpenseVoucherImage>? onOpenImage;
 
   @override
   Widget build(BuildContext context) {
@@ -86,7 +96,7 @@ class ExpenseVoucherPanel extends StatelessWidget {
 
   Widget _photo(AppLocalizations l10n) => switch (load) {
     ExpenseVoucherLoading() => const EteeloSkeletonBox(
-      height: AppDimensions.expenseVoucherDetailHeight,
+      height: AppDimensions.depVoucherThumb,
     ),
     ExpenseVoucherFailed(:final failure) => ExpenseResultsErrorState(
       failure: failure,
@@ -97,57 +107,41 @@ class ExpenseVoucherPanel extends StatelessWidget {
       description: l10n.expenseVoucherMissing,
       medallionIcon: Icons.no_photography_outlined,
     ),
-    ExpenseVoucherLoaded(:final image?) => ClipRRect(
-      borderRadius: BorderRadius.circular(AppDimensions.expenseInsetRadius),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(
-          maxHeight: AppDimensions.expenseVoucherDetailHeight,
-        ),
-        child: image.isPdf
-            ? _PdfMark(label: l10n.expenseVoucherPdf)
-            : InteractiveViewer(
-                child: Image.memory(
-                  image.bytes,
-                  fit: BoxFit.contain,
-                  semanticLabel: l10n.expenseVoucherLabel,
-                  errorBuilder: (_, _, _) {
-                    onImageError?.call();
-                    return _PdfMark(
-                      label: l10n.expenseVoucherLabel,
-                      icon: Icons.broken_image_outlined,
-                    );
-                  },
-                ),
-              ),
-      ),
-    ),
+    ExpenseVoucherLoaded(:final image?) => _paper(l10n, image),
   };
-}
 
-class _PdfMark extends StatelessWidget {
-  final String label;
-  final IconData icon;
-
-  const _PdfMark({
-    required this.label,
-    this.icon = Icons.picture_as_pdf_outlined,
-  });
-
-  @override
-  Widget build(BuildContext context) => ColoredBox(
-    color: AppColors.surfaceAlt,
-    child: Padding(
-      padding: const EdgeInsets.all(AppDimensions.spacingL),
-      child: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, color: AppColors.textSecondary),
-            const SizedBox(height: AppDimensions.spacingS),
-            Text(label, textAlign: TextAlign.center),
-          ],
+  /// La photo en vignette ; la toucher l'ouvre en grand.
+  Widget _paper(AppLocalizations l10n, ExpenseVoucherImage image) {
+    final pdf = image.isPdf;
+    final open = pdf ? onOpenPdf : onOpenImage;
+    return Semantics(
+      button: open != null,
+      child: InkWell(
+        onTap: open == null ? null : () => open(image),
+        borderRadius: AppRadius.brMd,
+        child: ExpensePaperLine(
+          thumb: ExpensePaperThumb(
+            size: AppDimensions.depVoucherThumb,
+            icon: Icons.picture_as_pdf_outlined,
+            image: pdf
+                ? null
+                : Image.memory(
+                    image.bytes,
+                    fit: BoxFit.cover,
+                    semanticLabel: l10n.expenseVoucherLabel,
+                    errorBuilder: (_, _, _) {
+                      onImageError?.call();
+                      return const Icon(
+                        Icons.broken_image_outlined,
+                        color: AppColors.textSecondary,
+                      );
+                    },
+                  ),
+          ),
+          title: TextSpan(text: l10n.depSheetVoucherAttached),
+          hint: pdf ? l10n.expenseVoucherPdf : l10n.depSheetVoucherZoom,
         ),
       ),
-    ),
-  );
+    );
+  }
 }

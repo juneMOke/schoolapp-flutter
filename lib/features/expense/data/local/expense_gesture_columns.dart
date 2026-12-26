@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/helpers/school_time.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_day.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_enums.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_gesture.dart';
@@ -70,7 +71,8 @@ abstract final class ExpenseGestureColumns {
       },
       // Le paiement pose la date de règlement, et lui seul (F20) : c'est le
       // jour du décaissement, pas celui de la dépense ni celui de l'accord.
-      if (gesture == ExpenseGesture.pay) 'paid_on': ExpenseDay.format(at),
+      if (gesture == ExpenseGesture.pay)
+        'paid_on': ExpenseDay.format(SchoolTime.today(at)),
       // Le retour en attente efface la décision, la date de règlement et le
       // compteur — jamais le fil : l'historique reste lisible, seule la
       // situation courante est réécrite.
@@ -81,6 +83,10 @@ abstract final class ExpenseGestureColumns {
         'decision_reason': null,
         'paid_on': null,
         'reminder_count': 0,
+        // L'attente repart de ce retour (contrat v2 §1.2).
+        'submitted_at': at.toUtc().toIso8601String(),
+        'insufficient_funds_reason': null,
+        'self_approved': 0,
       },
     };
   }

@@ -61,6 +61,9 @@ class ExpenseDeclarationFormState {
       visaOnDeclare: visaOnDeclare,
       recordedByName: content.recordedByName,
       replacing: replacing,
+      recurrenceFrequency: content.recurrenceFrequency,
+      recurrenceId: content.recurrenceId,
+      recurrenceDueDate: content.recurrenceDueDate,
     );
   }
 

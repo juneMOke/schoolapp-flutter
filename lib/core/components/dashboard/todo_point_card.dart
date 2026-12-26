@@ -29,18 +29,50 @@ class TodoPoint {
   });
 }
 
+/// Où se pose l'action : partagée avec le texte (défaut), à sa largeur en
+/// bout de carte, ou sous le texte quand la carte est étroite.
+enum TodoPointAction { shared, end, below }
+
 class TodoPointCard extends StatelessWidget {
   final TodoPoint point;
 
   /// Se soulève au survol et se resserre à l'appui ; faux par défaut.
   final bool lively;
+  final TodoPointAction actionPlace;
 
-  const TodoPointCard({super.key, required this.point, this.lively = false});
+  const TodoPointCard({
+    super.key,
+    required this.point,
+    this.lively = false,
+    this.actionPlace = TodoPointAction.shared,
+  });
 
   @override
   Widget build(BuildContext context) {
     final p = point;
     final action = p.actionLabel;
+    final link = action == null
+        ? null
+        : Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(
+                child: Text(
+                  action,
+                  textAlign: TextAlign.end,
+                  style: AppTypography.labelLarge.copyWith(
+                    color: AppColors.bleuProfond,
+                  ),
+                ),
+              ),
+              const SizedBox(width: AppSpacing.xs),
+              const Icon(
+                Icons.arrow_forward_rounded,
+                size: AppDimensions.detailMiniIconSize,
+                color: AppColors.bleuProfond,
+              ),
+            ],
+          );
     final content = Padding(
       padding: const EdgeInsets.all(AppSpacing.md),
       child: Row(
@@ -76,6 +108,10 @@ class TodoPointCard extends StatelessWidget {
                     color: AppColors.textSecondary,
                   ),
                 ),
+                if (link != null && actionPlace == TodoPointAction.below) ...[
+                  const SizedBox(height: AppSpacing.xs),
+                  link,
+                ],
               ],
             ),
           ),
@@ -94,32 +130,14 @@ class TodoPointCard extends StatelessWidget {
                 color: AppColors.bleuArdoise,
               ),
             ),
-          if (action != null) ...[
+          if (link != null && actionPlace != TodoPointAction.below) ...[
             const SizedBox(width: AppSpacing.sm),
             // Sur téléphone, l'action se replie sur deux lignes plutôt que de
             // pousser le texte hors de la carte.
-            Flexible(
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Flexible(
-                    child: Text(
-                      action,
-                      textAlign: TextAlign.end,
-                      style: AppTypography.labelLarge.copyWith(
-                        color: AppColors.bleuProfond,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: AppSpacing.xs),
-                  const Icon(
-                    Icons.arrow_forward_rounded,
-                    size: AppDimensions.detailMiniIconSize,
-                    color: AppColors.bleuProfond,
-                  ),
-                ],
-              ),
-            ),
+            if (actionPlace == TodoPointAction.shared)
+              Flexible(child: link)
+            else
+              link,
           ],
         ],
       ),

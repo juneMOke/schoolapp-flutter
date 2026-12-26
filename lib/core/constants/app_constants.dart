@@ -1267,7 +1267,14 @@ class AppConstants {
   // retrait sur l'article, annulation sur la vente, remis sur la ligne,
   // arrondi sur le perçu. Le référentiel et les ventes se re-tirent en entier.
   // Palier d'école.
-  static const int offlineDbSchemaVersion = 210;
+  // v211 (2026-12-25) : Dépenses v2 — famille des types, dépôt, bon de sortie,
+  // fonds insuffisants, auto-approbation et pièces des dépenses, photo du
+  // tableau de bord. Additif ; dépenses et référentiel se re-tirent en entier.
+  // Palier d'école.
+  // v212 (2026-12-26) : dépenses récurrentes — lien, état de la série et
+  // gestes en attente sur `expenses`. Additif ; les dépenses se re-tirent en
+  // entier. Palier d'école.
+  static const int offlineDbSchemaVersion = 212;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.
@@ -1569,6 +1576,11 @@ class AppConstants {
   static const String expenseDashboardEndpoint =
       '/api/v1/expense-stats/dashboard';
 
+  /// Dépenses ▸ Tableau de bord v2 : salaires compris, points à traiter,
+  /// familles et sources. En ligne, sous `expense.read`.
+  static const String expenseOverviewEndpoint =
+      '/api/v1/expense-stats/overview';
+
   /// Déclarer une dépense, photo du bon comprise (multipart `declaration` +
   /// `voucher`, v3).
   static const String syncExpenseDeclarationsEndpoint =
@@ -1578,6 +1590,17 @@ class AppConstants {
   /// jamais ; `404` sans photo).
   static const String expenseVoucherEndpoint =
       '/api/v1/expenses/{expenseId}/voucher';
+
+  /// Dépenses v2 §2.4 — les pièces facultatives (devis, facture) : l'envoi
+  /// (multipart `id`, `kind`, `authorId`, `file`) et la relecture.
+  static const String syncExpenseAttachmentsEndpoint =
+      '/api/v1/sync/expenses/{expenseId}/attachments';
+  static const String expenseAttachmentEndpoint =
+      '/api/v1/expenses/{expenseId}/attachments/{attachmentId}';
+
+  /// Dépenses v2 §2.1 — le bon de sortie, scellé par le serveur.
+  static const String expenseDisbursementSlipEndpoint =
+      '/api/v1/expenses/{expenseId}/disbursement-slip.pdf';
 
   /// Retrait (`deleted: true`) ou restauration (`deleted: false`) d'une
   /// dépense — le « Annuler » du toast. Exige `expense.delete` : saisir ne
@@ -1619,6 +1642,13 @@ class AppConstants {
   /// c'est ce qui permet au validateur d'écrire dans le fil d'un collègue.
   static const String syncExpenseMessagesEndpoint =
       '/api/v1/sync/expenses/{expenseId}/messages';
+
+  /// Dépenses récurrentes (contrat §10.2) : `{expenseId}` est la dépense
+  /// d'origine de la série.
+  static const String syncExpenseRecurrenceSkipEndpoint =
+      '/api/v1/sync/expenses/{expenseId}/recurrence/skip';
+  static const String syncExpenseRecurrenceStopEndpoint =
+      '/api/v1/sync/expenses/{expenseId}/recurrence/stop';
 
   // ── Offline sync — Fichier du personnel (RH) ──
   /// Fiche d'un agent : remontée (POST, idempotente, dernier écrit gagne) et
@@ -1846,6 +1876,11 @@ class AppConstants {
   /// qu'un autre long rendu tourne.
   static const String payrollStatementEndpoint =
       '/api/v1/hr/payrolls/{month}/statement.pdf';
+
+  /// La feuille d'émargement des salaires en espèces (`EM`) :
+  /// `?amount=DECIDED|REMAINING`, sous `hr.pay.read`, en ligne.
+  static const String payrollSignatureSheetEndpoint =
+      '/api/v1/hr/payrolls/{month}/signature-sheet.pdf';
 
   /// Le bulletin provisoire d'un agent (P8) : le gabarit BP sur la ligne
   /// calculée à l'instant, sans numéro ni QR, filigrané « ne vaut pas

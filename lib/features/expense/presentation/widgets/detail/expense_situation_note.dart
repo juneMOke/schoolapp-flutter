@@ -1,6 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/helpers/school_time.dart';
+import 'package:school_app_flutter/features/expense/domain/services/expense_age.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/list/expense_row_badges.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_card_edge.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
-import 'package:school_app_flutter/core/constants/app_colors.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
@@ -23,6 +29,7 @@ class ExpenseSituationNote extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final reason = expense.decisionReason;
+    final age = ExpenseAge.of(expense, today: SchoolTime.today(DateTime.now()));
     return switch (expense.status) {
       // Le masquage est **réactif** : la phrase suit le droit, sans que la
       // fiche ait à se reconstruire. Le repli n'est pas vide — celui qui ne
@@ -31,17 +38,19 @@ class ExpenseSituationNote extends StatelessWidget {
         kExpenseDecideAccess,
         fallback: _Note(
           icon: Icons.schedule,
-          ink: AppColors.feeStatusPartialInk,
-          soft: AppColors.feeStatusPartialSoft,
+          ink: AppColors.orDoux,
+          soft: AppColors.depPaper,
           border: AppColors.feeStatusPartialBorder,
           body: l10n.expenseSituationAwaitingDecision,
+          age: age,
         ),
         child: _Note(
           icon: Icons.schedule,
-          ink: AppColors.feeStatusPartialInk,
-          soft: AppColors.feeStatusPartialSoft,
+          ink: AppColors.orDoux,
+          soft: AppColors.depPaper,
           border: AppColors.feeStatusPartialBorder,
           body: l10n.expenseSituationDecide,
+          age: age,
         ),
       ),
       // Un refus sans motif n'existe pas côté serveur ; s'il arrivait, mieux
@@ -69,6 +78,9 @@ class _Note extends StatelessWidget {
   final String? title;
   final String body;
 
+  /// Depuis quand elle attend.
+  final ExpenseAge? age;
+
   const _Note({
     required this.icon,
     required this.ink,
@@ -76,46 +88,53 @@ class _Note extends StatelessWidget {
     required this.border,
     required this.body,
     this.title,
+    this.age,
   });
 
   @override
   Widget build(BuildContext context) {
     final title = this.title;
-    return Container(
-      margin: const EdgeInsets.only(top: AppDimensions.spacingM),
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppDimensions.spacingS + AppDimensions.spacingXS,
-        vertical: AppDimensions.expenseNotePaddingV,
-      ),
-      decoration: BoxDecoration(
-        color: soft,
-        border: Border.all(color: border),
-        borderRadius: BorderRadius.circular(AppDimensions.expenseIconBoxRadius),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(icon, size: AppDimensions.detailMiniIconSize, color: ink),
-          const SizedBox(width: AppDimensions.spacingS),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (title != null)
-                  Text(
-                    title,
-                    style: AppTextStyles.caption.copyWith(color: ink),
-                  ),
+    final age = this.age;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.md),
+      child: CustomPaint(
+        foregroundPainter: ExpenseCardEdge(color: ink, radius: AppRadius.brLg),
+        child: Container(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.lg,
+            vertical: AppSpacing.gridGap,
+          ),
+          decoration: BoxDecoration(
+            color: soft,
+            border: Border.all(color: border),
+            borderRadius: AppRadius.brLg,
+          ),
+          child: Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.xs,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              if (age != null)
+                ExpenseAgeLabel(age: age, reminders: 0)
+              else
+                Icon(icon, size: AppDimensions.detailMiniIconSize, color: ink),
+              if (title != null)
                 Text(
-                  body,
+                  title,
                   style: AppTextStyles.caption.copyWith(
-                    color: AppColors.textSecondary,
+                    color: ink,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
-              ],
-            ),
+              Text(
+                body,
+                style: AppTextStyles.caption.copyWith(
+                  color: AppColors.textSecondary,
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

@@ -16,6 +16,7 @@ import 'package:school_app_flutter/core/database/schema/bulletins_cache_schema.d
 import 'package:school_app_flutter/core/database/schema/recouvrement_dashboard_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/enrollment_dashboard_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/enrollment_dossier_event_schema.dart';
+import 'package:school_app_flutter/core/database/schema/expense_offline_schema.dart';
 import 'package:school_app_flutter/core/database/schema/finance_v2_schema.dart';
 import 'package:school_app_flutter/core/database/schema/results_dashboard_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/class_journal_schema.dart';
@@ -388,6 +389,40 @@ Future<void> migrateTenantDatabase(
   if (upTo(210)) {
     await _boutiqueV2(db);
   }
+  if (upTo(211)) {
+    await _expensesV2(db);
+  }
+  if (upTo(212)) {
+    await _expenseRecurrences(db);
+  }
+}
+
+/// v212 — Dépenses récurrentes (contrat §10.2). Une version antérieure a pu
+/// recevoir des séries sans les lire : les dépenses oublient leur curseur.
+Future<void> _expenseRecurrences(DatabaseExecutor db) async {
+  for (final column in const [
+    'recurrence_id',
+    'recurrence_due_date',
+    'recurrence_frequency',
+    'recurrence_next_due_date',
+    'recurrence_stopped_at',
+    'recurrence_wanted',
+    'recurrence_skips_pending',
+  ]) {
+    await _addColumnIfTable(db, 'expenses', column);
+  }
+  await _addColumnIfTable(
+    db,
+    'expenses',
+    'recurrence_stop_pending',
+    type: 'INTEGER NOT NULL DEFAULT 0',
+  );
+  final hasSyncMeta = (await db.rawQuery(
+    'PRAGMA table_info(sync_meta)',
+  )).isNotEmpty;
+  if (hasSyncMeta) {
+    await db.execute("DELETE FROM sync_meta WHERE resource LIKE 'expenses@%'");
+  }
 }
 
 /// v210 — Boutique v2 (contrat `BOUTIQUE_V2_CONTRAT_BACK`) : le stock par
@@ -471,6 +506,55 @@ Future<void> _resultatsV2ReglesCommunes(DatabaseExecutor db) async {
     "OR substr(resource, 1, 16) = 'academics_cours@' "
     "OR substr(resource, 1, 16) = 'academics_cotes:'",
   );
+}
+
+/// v211 — Dépenses v2 (contrat `DEPENSES_V2_CONTRAT_BACK`) : la famille des
+/// types (§1.4), les champs que la dépense descend en plus (§2.2) et la photo
+/// du tableau de bord (§5).
+///
+/// Dépenses et référentiel oublient leur curseur : sans cela, les lignes déjà
+/// connues resteraient sans numéro de bon ni date de dépôt.
+Future<void> _expensesV2(DatabaseExecutor db) async {
+  await _createTables(db, const [expenseOverviewCacheTable]);
+  // Le lot d'un versement de salaire (§4) ; aucune reprise.
+  await _addColumnIfTable(db, 'payroll_disbursements', 'batch_id');
+  for (final column in const [
+    'family_code',
+    'family_label',
+    'family_short_label',
+    'family_accounts',
+  ]) {
+    await _addColumnIfTable(db, 'ref_expense_types', column);
+  }
+  await _addColumnIfTable(
+    db,
+    'ref_expense_types',
+    'family_sort_order',
+    type: 'INTEGER NOT NULL DEFAULT 0',
+  );
+  for (final column in const [
+    'submitted_at',
+    'disbursement_slip_number',
+    'insufficient_funds_reason',
+  ]) {
+    await _addColumnIfTable(db, 'expenses', column);
+  }
+  await _addColumnIfTable(
+    db,
+    'expenses',
+    'self_approved',
+    type: 'INTEGER NOT NULL DEFAULT 0',
+  );
+  await _addColumnIfTable(db, 'expenses', 'attachments');
+  final hasSyncMeta = (await db.rawQuery(
+    'PRAGMA table_info(sync_meta)',
+  )).isNotEmpty;
+  if (hasSyncMeta) {
+    await db.execute(
+      "DELETE FROM sync_meta WHERE resource LIKE 'expenses@%' "
+      "OR resource LIKE 'enrollment_referential%'",
+    );
+  }
 }
 
 /// v207 — Finances v2 (contrat `FINANCES_V2_CONTRAT_BACK`) : les frais et le
