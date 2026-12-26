@@ -9,7 +9,6 @@ import 'package:school_app_flutter/features/expense/domain/entities/expense_enum
 import 'package:school_app_flutter/features/expense/presentation/helpers/expense_form_model.dart';
 import 'package:school_app_flutter/features/expense/presentation/helpers/expense_labels.dart';
 import 'package:school_app_flutter/features/expense/presentation/widgets/form/expense_amount_fields.dart';
-import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/form/expense_form_balance.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Combien, d'où et à qui.
@@ -20,7 +19,6 @@ class ExpenseFormMoney extends StatelessWidget {
   final bool bankDeposit;
   final Key? amountKey;
   final bool amountMissing;
-  final Future<int?> Function(String currency)? cashBalance;
   final VoidCallback onChanged;
 
   const ExpenseFormMoney({
@@ -31,14 +29,12 @@ class ExpenseFormMoney extends StatelessWidget {
     required this.bankDeposit,
     required this.amountKey,
     required this.amountMissing,
-    required this.cashBalance,
     required this.onChanged,
   });
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final cashBalance = this.cashBalance;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -83,16 +79,6 @@ class ExpenseFormMoney extends StatelessWidget {
               onChanged();
             },
           ),
-        if (declaring &&
-            cashBalance != null &&
-            form.funding == ExpenseFundingSource.cash) ...[
-          const SizedBox(height: AppSpacing.xs),
-          ExpenseFormBalance(
-            currency: form.currency,
-            amountInCents: form.cents,
-            read: cashBalance,
-          ),
-        ],
         const SizedBox(height: AppSpacing.md),
         EteeloTextInput(
           controller: form.supplier,

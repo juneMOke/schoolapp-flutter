@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_pill_button.dart';
 import 'package:school_app_flutter/core/components/motion/et_motion.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/motion/et_flash_halo.dart';
@@ -8,12 +9,10 @@ import 'package:school_app_flutter/core/money/money_format.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/list/expense_row_actions_v2.dart';
 import 'package:school_app_flutter/features/expense/salaries_v2/domain/salary_order.dart';
 import 'package:school_app_flutter/features/expense/salaries_v2/presentation/helpers/salary_labels.dart';
 import 'package:school_app_flutter/features/expense/salaries_v2/presentation/widgets/salary_parts.dart';
-import 'package:school_app_flutter/features/payroll/presentation/widgets/common/payroll_settlement_pill.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Un agent de l'ordre (D3) : par où il est payé, où en est son règlement,
@@ -75,7 +74,7 @@ class SalaryAgentRow extends StatelessWidget {
                         const SizedBox(height: AppSpacing.xs),
                         Row(
                           children: [
-                            PayrollSettlementPill(status: agent.status),
+                            SalarySettlementPill(status: agent.status),
                             const SizedBox(width: AppSpacing.sm),
                             Expanded(child: _actions(l10n)),
                           ],
@@ -86,7 +85,7 @@ class SalaryAgentRow extends StatelessWidget {
                       children: [
                         Expanded(child: _who(l10n)),
                         const SizedBox(width: AppSpacing.sm),
-                        PayrollSettlementPill(status: agent.status),
+                        SalarySettlementPill(status: agent.status),
                         const SizedBox(width: AppSpacing.md),
                         _amount(l10n),
                         const SizedBox(width: AppSpacing.md),
@@ -189,13 +188,15 @@ class SalaryAgentRow extends StatelessWidget {
           ),
         )
       else if (agent.remainingInCents > 0 && onPay != null)
-        EteeloButton.primary(
+        ExpensePillButton.row(
+          primary: true,
+          squared: true,
           label: l10n.depSalPay,
           icon: SalaryLabels.modeIcon(agent.mode),
           onPressed: onPay,
-          fullWidth: false,
         ),
       ExpenseRowButton(
+        face: AppDimensions.depRowButton,
         icon: Icons.visibility_outlined,
         color: AppColors.bleuArdoise,
         fill: AppColors.depFilterOn,

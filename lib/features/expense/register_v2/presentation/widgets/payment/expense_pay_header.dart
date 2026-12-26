@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/dialogs/eteelo_dialog_dark_header.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_dialog_header.dart';
 import 'package:school_app_flutter/core/money/money_format.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense.dart';
@@ -34,42 +33,23 @@ class ExpensePayHeader extends StatelessWidget {
         ),
       if (supplier != null) l10n.depPayBeneficiary(supplier),
     ].join(' · ');
-    final soft = AppColors.textOnDark.withValues(alpha: 0.8);
-    return EteeloDialogDarkHeader(
+    return ExpenseDialogHeader(
       eyebrow: l10n.depPayEyebrow(
         expense.number ?? l10n.expenseDetailNumberPending,
         typeLabel,
       ),
-      uppercaseEyebrow: false,
       title: expense.title,
-      titleMaxLines: 3,
       onClose: () => Navigator.of(context).pop(),
-      bottom: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      hint: situation.isEmpty ? null : situation,
+      bottom: Wrap(
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: AppSpacing.sm,
         children: [
-          if (situation.isNotEmpty)
-            Text(
-              situation,
-              style: AppTypography.bodySmall.copyWith(color: soft),
-            ),
-          const SizedBox(height: AppSpacing.sm),
-          Wrap(
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: AppSpacing.sm,
-            children: [
-              Text(
-                MoneyFormat.compact(expense.money),
-                style: AppTypography.headlineMedium.copyWith(
-                  color: AppColors.textOnDark,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              Text(
-                l10n.depPayToday,
-                style: AppTypography.bodySmall.copyWith(color: soft),
-              ),
-            ],
+          Text(
+            MoneyFormat.compact(expense.money),
+            style: AppTypography.depDialogAmount,
           ),
+          Text(l10n.depPayToday, style: ExpenseDialogHeader.soft),
         ],
       ),
     );

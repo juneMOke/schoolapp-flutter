@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_layout.dart';
 import 'package:school_app_flutter/core/components/banners/kuba_banner_action.dart';
-import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -41,7 +44,9 @@ class SalariesHero extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final tab = state.question.tab;
-    const gap = SizedBox(height: AppSpacing.md);
+    final gap = SizedBox(
+      height: ExpenseLayout.isNarrow(context) ? AppSpacing.md : AppSpacing.lg,
+    );
     return ExpenseHeroFrame(
       overtitle: l10n.depSalOvertitle,
       title: l10n.depSalTitle,
@@ -56,6 +61,12 @@ class SalariesHero extends StatelessWidget {
               label: l10n.depSalLedger,
               icon: Icons.menu_book_outlined,
               onPressed: onLedger,
+              height: AppDimensions.depDialogButton,
+              labelStyle: AppTypography.depControl.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
+              iconColor: AppColors.orDoux,
+              corners: AppRadius.brMd,
             ),
       children: [
         gap,
@@ -77,7 +88,7 @@ class SalariesHero extends StatelessWidget {
         ],
         LayoutBuilder(
           builder: (context, box) {
-            final tight = box.maxWidth < AppBreakpoints.detailCompactMax;
+            final tight = ExpenseLayout.isNarrow(context);
             final tabs = ExpenseSlidingTabs<SalariesTab>(
               dark: true,
               selected: tab,

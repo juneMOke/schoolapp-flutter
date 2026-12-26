@@ -1,9 +1,9 @@
 import 'package:school_app_flutter/features/expense/dashboard_v2/domain/expense_overview.dart';
 import 'package:school_app_flutter/core/components/motion/dashboard_arrival.dart';
 import 'package:school_app_flutter/features/expense/dashboard_v2/presentation/widgets/todo/expense_todo_points.dart';
-import 'package:school_app_flutter/core/components/dashboard/todo_point_card.dart';
+import 'package:school_app_flutter/features/expense/dashboard_v2/presentation/widgets/todo/expense_todo_card.dart';
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/results/results_panel.dart';
+import 'package:school_app_flutter/features/expense/dashboard_v2/presentation/widgets/common/expense_overview_panel.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -34,7 +34,7 @@ class ExpenseTodoPanel extends StatelessWidget {
         : width >= AppBreakpoints.detailCompactMax
         ? 2
         : 1;
-    return ResultsPanel(
+    return ExpenseOverviewPanel(
       icon: Icons.checklist_rounded,
       tone: AppColors.finDashPointRed,
       toneSoft: AppColors.finDashPointRedSoft,
@@ -63,13 +63,11 @@ class ExpenseTodoPanel extends StatelessWidget {
                             child: j < points.length
                                 ? DashboardArrival(
                                     index: j,
-                                    child: TodoPointCard(
+                                    child: ExpenseTodoCard(
                                       point: points[j],
-                                      actionPlace:
-                                          width >=
-                                              AppBreakpoints.detailCompactMax
-                                          ? TodoPointAction.end
-                                          : TodoPointAction.below,
+                                      narrow:
+                                          width <
+                                          AppBreakpoints.detailCompactMax,
                                     ),
                                   )
                                 : const SizedBox.shrink(),

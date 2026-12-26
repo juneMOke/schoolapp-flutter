@@ -111,8 +111,9 @@ void main() {
   group('formulaire', () {
     testWidgets('choisir « Avance / prêt au personnel » passe la main à la '
         'Paie : la modale se ferme sans brouillon', (tester) async {
-      await tester.binding.setSurfaceSize(const Size(1280, 1600));
-      addTearDown(() => tester.binding.setSurfaceSize(null));
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(1280, 1600);
+      addTearDown(tester.view.reset);
       const advance = ExpenseType(
         id: 't-adv',
         code: 'STAFF_ADVANCE',
@@ -156,8 +157,9 @@ void main() {
     testWidgets(
       'en francs, avec un taux : l’équivalent se lit sous le montant',
       (tester) async {
-        await tester.binding.setSurfaceSize(const Size(1280, 1600));
-        addTearDown(() => tester.binding.setSurfaceSize(null));
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = const Size(1280, 1600);
+        addTearDown(tester.view.reset);
         await _pumpHost(
           tester,
           (context) => showExpenseFormDialog(
@@ -199,8 +201,9 @@ void main() {
   group('fiche', () {
     testWidgets('la fiche nomme l’état du circuit, et n’offre AUCUN geste de '
         'décision : décider n’est pas un clic de liste', (tester) async {
-      await tester.binding.setSurfaceSize(const Size(1280, 1600));
-      addTearDown(() => tester.binding.setSurfaceSize(null));
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(1280, 1600);
+      addTearDown(tester.view.reset);
       await _pumpHost(
         tester,
         (context) => showExpenseDetailDialog(
@@ -221,8 +224,9 @@ void main() {
     testWidgets('payée : le badge et la date de règlement (A2)', (
       tester,
     ) async {
-      await tester.binding.setSurfaceSize(const Size(1280, 1600));
-      addTearDown(() => tester.binding.setSurfaceSize(null));
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(1280, 1600);
+      addTearDown(tester.view.reset);
       await _pumpHost(
         tester,
         (context) => showExpenseDetailDialog(
@@ -243,8 +247,9 @@ void main() {
     });
 
     testWidgets('supprimer ferme la fiche et rend le choix', (tester) async {
-      await tester.binding.setSurfaceSize(const Size(1280, 1600));
-      addTearDown(() => tester.binding.setSurfaceSize(null));
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(1280, 1600);
+      addTearDown(tester.view.reset);
       ExpenseDetailOutcome? outcome;
       await _pumpHost(tester, (context) async {
         outcome = await showExpenseDetailDialog(
@@ -275,8 +280,9 @@ void main() {
     testWidgets('refusée : la fiche porte le motif du serveur (A4)', (
       tester,
     ) async {
-      await tester.binding.setSurfaceSize(const Size(1280, 1600));
-      addTearDown(() => tester.binding.setSurfaceSize(null));
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(1280, 1600);
+      addTearDown(tester.view.reset);
       await _pumpHost(
         tester,
         (context) => showExpenseDetailDialog(
@@ -320,8 +326,9 @@ void main() {
       List<ExpenseMessage>? thread, {
       String? accountId,
     }) async {
-      await tester.binding.setSurfaceSize(const Size(1280, 2000));
-      addTearDown(() => tester.binding.setSurfaceSize(null));
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(1280, 2000);
+      addTearDown(tester.view.reset);
       await _pumpHost(
         tester,
         (context) => showExpenseDetailDialog(
@@ -405,8 +412,9 @@ void main() {
       List<ExpenseMessage>? thread = const [],
       Future<ExpenseCommentResult> Function(String body)? onComment,
     }) async {
-      await tester.binding.setSurfaceSize(const Size(1280, 2000));
-      addTearDown(() => tester.binding.setSurfaceSize(null));
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(1280, 2000);
+      addTearDown(tester.view.reset);
       await _pumpHost(
         tester,
         (context) => showExpenseDetailDialog(
@@ -515,8 +523,9 @@ void main() {
       WidgetTester tester, {
       required bool allowShortcuts,
     }) async {
-      await tester.binding.setSurfaceSize(const Size(1280, 2000));
-      addTearDown(() => tester.binding.setSurfaceSize(null));
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(1280, 2000);
+      addTearDown(tester.view.reset);
       await _pumpHost(
         tester,
         (context) => showExpenseDetailDialog(
@@ -554,8 +563,9 @@ void main() {
   });
 
   testWidgets('un message REFUSÉ ne se lit pas comme accusé', (tester) async {
-    await tester.binding.setSurfaceSize(const Size(1280, 2000));
-    addTearDown(() => tester.binding.setSurfaceSize(null));
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(1280, 2000);
+    addTearDown(tester.view.reset);
     await _pumpHost(
       tester,
       (context) => showExpenseDetailDialog(

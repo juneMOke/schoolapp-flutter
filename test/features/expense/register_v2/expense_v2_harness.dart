@@ -57,8 +57,9 @@ Future<T? Function()> pumpExpenseDialog<T>(
   Size size = const Size(1148, 1500),
   double scale = 1,
 }) async {
-  await tester.binding.setSurfaceSize(size);
-  addTearDown(() => tester.binding.setSurfaceSize(null));
+  tester.view.devicePixelRatio = 1;
+  tester.view.physicalSize = size;
+  addTearDown(tester.view.reset);
   T? result;
   await tester.pumpWidget(
     RepaintBoundary(

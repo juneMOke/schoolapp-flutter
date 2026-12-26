@@ -51,12 +51,13 @@ class ExpenseTrendCard extends StatelessWidget {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [FinDashLook.wash(currency), AppColors.surfaceRaised],
+          stops: const [0, 0.45],
         ),
         borderRadius: AppRadius.brMd,
         border: Border.all(color: FinDashLook.washBorder(currency)),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.md),
+        padding: const EdgeInsets.all(AppDimensions.depTdbCardPad),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -66,15 +67,17 @@ class ExpenseTrendCard extends StatelessWidget {
               children: [
                 Text(
                   ExpenseOverviewLabels.title(l10n, currency),
-                  style: AppTypography.titleSmall.copyWith(color: ink),
+                  style: AppTypography.depTdbTitle.copyWith(
+                    fontSize: 13.5,
+                    color: ink,
+                  ),
                 ),
                 EtCountUp(
                   value: block.disbursed.amount,
                   format: (v) =>
                       ExpenseRegisterLabels.amount(v.round(), currency),
-                  style: AppTypography.titleLarge.copyWith(
+                  style: AppTypography.depTdbFigure.copyWith(
                     color: AppColors.financeInk,
-                    fontWeight: FontWeight.w700,
                     fontFeatures: const [FontFeature.tabularFigures()],
                   ),
                 ),

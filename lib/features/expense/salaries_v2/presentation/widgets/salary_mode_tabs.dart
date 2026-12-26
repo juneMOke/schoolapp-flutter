@@ -33,7 +33,11 @@ class SalaryModeTabs extends StatelessWidget {
         mode == null ? l10n.depSalAllModes : PayrollLabels.mode(l10n, mode);
     return LayoutBuilder(
       builder: (context, box) {
-        if (box.maxWidth >= AppBreakpoints.detailCompactMax) {
+        // Sans compte, le rang est plus court ; un texte agrandi l'allonge.
+        final needed = countOf == null
+            ? AppBreakpoints.dialogCompactMax
+            : AppBreakpoints.detailCompactMax;
+        if (box.maxWidth >= MediaQuery.textScalerOf(context).scale(needed)) {
           return ExpenseSlidingTabs<PayoutMode?>(
             selected: selected,
             onSelected: onSelected,
@@ -43,7 +47,10 @@ class SalaryModeTabs extends StatelessWidget {
                   value: mode,
                   label: label(mode),
                   dot: mode == null ? null : SalaryLabels.modeInk(mode),
-                  count: countOf?.call(mode),
+                  count: switch (countOf?.call(mode)) {
+                    0 => null,
+                    final count => count,
+                  },
                 ),
             ],
           );

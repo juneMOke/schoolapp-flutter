@@ -47,8 +47,13 @@ class ExpenseDaysPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final from = page * daysPerPage;
-    return DecoratedBox(
+    return Container(
       decoration: ResultsPanel.decoration(),
+      // Le bord passe par-dessus les bandes de couleur des jours.
+      foregroundDecoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(AppDimensions.rtbPanelRadius),
+        border: Border.all(color: AppColors.border),
+      ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(AppDimensions.rtbPanelRadius),
         child: LayoutBuilder(
@@ -58,15 +63,16 @@ class ExpenseDaysPanel extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 ?header,
-                _head(l10n),
-                for (final (i, day) in days.indexed)
-                  EtRiseIn(
-                    key: ValueKey(day),
-                    delay: AppMotion.groupStagger * i,
-                    duration: AppMotion.slideIn,
-                    offset: const Offset(0, AppDimensions.finBillRise),
-                    child: dayBuilder(i, wide),
-                  ),
+                _days(l10n, box.maxWidth < AppDimensions.depHeroBeside, [
+                  for (final (i, day) in days.indexed)
+                    EtRiseIn(
+                      key: ValueKey(day),
+                      delay: AppMotion.groupStagger * i,
+                      duration: AppMotion.slideIn,
+                      offset: const Offset(0, AppDimensions.finBillRise),
+                      child: dayBuilder(i, wide),
+                    ),
+                ]),
                 if (pageCount > 1)
                   Padding(
                     padding: const EdgeInsets.all(AppSpacing.md),
@@ -89,48 +95,85 @@ class ExpenseDaysPanel extends StatelessWidget {
     );
   }
 
-  Widget _head(AppLocalizations l10n) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+  /// « Tout déplier » se dessine dans la bande de titre (37) mais se touche
+  /// sur 48 : il est posé par-dessus, et déborde un peu sur le premier jour.
+  Widget _days(AppLocalizations l10n, bool stacked, List<Widget> days) {
+    final band = stacked
+        ? AppDimensions.depDaysHeadStacked
+        : AppDimensions.depDaysHead;
+    return Builder(
+      builder: (context) {
+        final height = MediaQuery.textScalerOf(context).scale(band);
+        final line = MediaQuery.textScalerOf(
+          context,
+        ).scale(AppDimensions.depDaysHead);
+        return Stack(
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [_head(l10n, height, stacked), ...days],
+            ),
+            PositionedDirectional(
+              end: AppSpacing.sm,
+              top:
+                  height -
+                  line / 2 -
+                  AppDimensions.minTouchTarget / 2 -
+                  (stacked ? 0 : 1),
+              child: _toggle(l10n),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _toggle(AppLocalizations l10n) => TextButton.icon(
+    onPressed: onToggleAll,
+    style: TextButton.styleFrom(
+      minimumSize: const Size(0, AppDimensions.minTouchTarget),
+      visualDensity: VisualDensity.standard,
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+      foregroundColor: AppColors.bleuArdoise,
+      textStyle: AppTypography.depControl.copyWith(fontWeight: FontWeight.w700),
+    ),
+    icon: Icon(
+      everyDayOpen ? Icons.unfold_less_rounded : Icons.unfold_more_rounded,
+      size: AppDimensions.depTileIcon,
+    ),
+    label: Text(everyDayOpen ? l10n.depRegCollapseAll : l10n.depRegExpandAll),
+  );
+
+  Widget _head(AppLocalizations l10n, double height, bool stacked) => Container(
+    height: height,
+    padding: EdgeInsets.fromLTRB(
+      AppSpacing.lg,
+      stacked ? AppSpacing.sm + 2 : 0,
+      AppSpacing.lg,
+      0,
+    ),
+    alignment: stacked
+        ? AlignmentDirectional.topStart
+        : AlignmentDirectional.centerStart,
     decoration: const BoxDecoration(
       color: AppColors.rtbGroupSurface,
       border: Border(bottom: BorderSide(color: AppColors.border)),
     ),
-    child: Wrap(
-      alignment: WrapAlignment.spaceBetween,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        Text.rich(
+    child: Text.rich(
+      TextSpan(
+        children: [
           TextSpan(
-            children: [
-              TextSpan(
-                text: '${l10n.depRegDays(total)}   ',
-                style: AppTypography.labelMedium.copyWith(
-                  color: AppColors.financeInk,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              TextSpan(text: hint),
-            ],
+            text: '${l10n.depRegDays(total)}   ',
+            style: AppTypography.resultsBannerControl.copyWith(
+              color: AppColors.financeInk,
+            ),
           ),
-          style: AppTypography.bodySmall.copyWith(color: AppColors.textMutedAa),
-        ),
-        TextButton.icon(
-          onPressed: onToggleAll,
-          style: TextButton.styleFrom(
-            minimumSize: const Size(0, AppDimensions.minTouchTarget),
-            foregroundColor: AppColors.bleuArdoise,
-          ),
-          icon: Icon(
-            everyDayOpen
-                ? Icons.unfold_less_rounded
-                : Icons.unfold_more_rounded,
-            size: AppDimensions.kubaBannerActionIcon,
-          ),
-          label: Text(
-            everyDayOpen ? l10n.depRegCollapseAll : l10n.depRegExpandAll,
-          ),
-        ),
-      ],
+          TextSpan(text: hint),
+        ],
+      ),
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: AppTypography.bodySmall.copyWith(color: AppColors.textMutedAa),
     ),
   );
 }

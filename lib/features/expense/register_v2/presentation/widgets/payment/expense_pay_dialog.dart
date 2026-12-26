@@ -1,15 +1,14 @@
+import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_pill_button.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_dialog_frame.dart';
 import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/payment/expense_pay_slip_note.dart';
 import 'package:school_app_flutter/core/components/motion/et_confirm_overlay.dart';
 import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_stamped_body.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/capture/captured_document.dart';
-import 'package:school_app_flutter/core/components/dialogs/eteelo_adaptive_dialog.dart';
-import 'package:school_app_flutter/core/components/dialogs/eteelo_dialog_body.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/money/money_format.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_advance_payment.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_enums.dart';
@@ -62,7 +61,7 @@ class ExpensePayDialog extends StatefulWidget {
   static Future<ExpensePaymentRequest?> show(
     BuildContext context,
     ExpensePayDialog dialog,
-  ) => showEteeloAdaptiveDialog<ExpensePaymentRequest>(
+  ) => showExpenseDialog<ExpensePaymentRequest>(
     context: context,
     builder: (_) => dialog,
   );
@@ -172,11 +171,10 @@ class _ExpensePayDialogState extends State<ExpensePayDialog> {
     // facture jointe en dépend.
     return PopScope(
       canPop: !_busy,
-      child: EteeloAdaptiveDialog(
+      child: ExpenseDialogFrame(
+        footPad: AppSpacing.md,
         maxWidth: AppDimensions.depPayMaxWidth,
-        clipBehavior: Clip.antiAlias,
-        insetPadding: const EdgeInsets.all(AppSpacing.lg),
-        child: ExpenseStampedBody(
+        wrap: (child) => ExpenseStampedBody(
           busy: _busy,
           stamp: _paid == null
               ? null
@@ -185,52 +183,27 @@ class _ExpensePayDialogState extends State<ExpensePayDialog> {
                   sub: widget.expense.slipNumber,
                   onDone: () => Navigator.of(context).pop(_paid),
                 ),
-          child: EteeloDialogBody(
-            header: ExpensePayHeader(
-              expense: widget.expense,
-              typeLabel: widget.typeLabel,
-            ),
-            body: Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.md,
-                AppSpacing.md,
-                AppSpacing.md,
-                0,
-              ),
-              child: _body(l10n),
-            ),
-            footer: [
-              Padding(
-                padding: const EdgeInsets.all(AppSpacing.md),
-                child: SizedBox(
-                  width: double.infinity,
-                  child: Wrap(
-                    alignment: WrapAlignment.end,
-                    spacing: AppSpacing.sm,
-                    runSpacing: AppSpacing.sm,
-                    children: [
-                      EteeloButton.ghost(
-                        label: l10n.expenseFormCancel,
-                        // L'écriture partie, « Annuler » mentirait.
-                        onPressed: _busy
-                            ? null
-                            : () => Navigator.of(context).pop(),
-                        fullWidth: false,
-                      ),
-                      EteeloButton.primary(
-                        label: l10n.depPayConfirm,
-                        icon: Icons.check_circle_outline,
-                        onPressed: _advanceProven && !_busy ? _submit : null,
-                        isLoading: _busy,
-                        fullWidth: false,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
+          child: child,
         ),
+        header: ExpensePayHeader(
+          expense: widget.expense,
+          typeLabel: widget.typeLabel,
+        ),
+        body: _body(l10n),
+        actions: [
+          // L'écriture partie, « Annuler » mentirait.
+          ExpenseDialogCancel(
+            onPressed: _busy ? null : () => Navigator.of(context).pop(),
+          ),
+          ExpensePillButton.dialog(
+            label: l10n.depPayConfirm,
+            icon: Icons.check_circle_outline,
+            primary: true,
+            height: AppDimensions.minTouchTarget,
+            onPressed: _advanceProven && !_busy ? _submit : null,
+            loading: _busy,
+          ),
+        ],
       ),
     );
   }

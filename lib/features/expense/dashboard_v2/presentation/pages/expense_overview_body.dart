@@ -125,7 +125,7 @@ class ExpenseOverviewBody extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             for (final (i, panel) in panels.indexed) ...[
-              if (i > 0) const SizedBox(height: AppSpacing.sectionGap),
+              if (i > 0) const SizedBox(height: AppSpacing.lg),
               EteeloScrollReveal(index: i, child: panel),
             ],
           ],

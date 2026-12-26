@@ -41,18 +41,18 @@ class ExpenseVisaIdentity extends StatelessWidget {
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: AppSpacing.xs,
+      spacing: AppSpacing.xs / 2,
       children: [
         Text(
           expense.title,
-          style: AppTypography.titleSmall.copyWith(color: AppColors.financeInk),
+          style: AppTypography.depAction.copyWith(color: AppColors.financeInk),
         ),
         Wrap(
           spacing: AppSpacing.sm,
           runSpacing: AppSpacing.xs,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            ExpenseTypeTag(type: type, small: true),
+            ExpenseTypeTag(type: type, small: true, plain: true),
             Text(
               [
                 MaterialLocalizations.of(
@@ -111,7 +111,8 @@ class ExpenseVisaAmount extends StatelessWidget {
       children: [
         Text(
           ExpenseRegisterLabels.amount(expense.amountInCents, expense.currency),
-          style: AppTypography.titleSmall.copyWith(
+          style: AppTypography.depAction.copyWith(
+            fontSize: 16,
             color: AppColors.financeInk,
             fontWeight: FontWeight.w700,
             fontFeatures: const [FontFeature.tabularFigures()],

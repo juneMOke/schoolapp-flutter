@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/form/expense_form_balance.dart';
 import 'package:school_app_flutter/features/expense/presentation/widgets/common/expense_section_note.dart';
 import 'package:school_app_flutter/features/expense/presentation/helpers/expense_recurrence_labels.dart';
 import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/form/expense_form_recurrence.dart';
@@ -16,7 +17,6 @@ import 'package:school_app_flutter/features/expense/presentation/helpers/expense
 import 'package:school_app_flutter/features/expense/presentation/helpers/expense_form_model.dart';
 import 'package:school_app_flutter/features/expense/presentation/widgets/form/expense_disbursement_notice.dart';
 import 'package:school_app_flutter/features/expense/register_v2/presentation/helpers/expense_form_checks.dart';
-import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_sheet_card.dart';
 import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/form/expense_circuit_choice.dart';
 import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/form/expense_form_category.dart';
 import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/form/expense_form_money.dart';
@@ -66,7 +66,7 @@ class ExpenseFormV2Fields extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    const gap = SizedBox(height: AppSpacing.md);
+    const gap = SizedBox(height: AppSpacing.gridGap);
     final onMode = this.onMode;
     final misc =
         ExpenseFormChecks.codeOf(types, form.typeId) ==
@@ -160,7 +160,6 @@ class ExpenseFormV2Fields extends StatelessWidget {
           bankDeposit: ExpenseFormChecks.isBankDeposit(types, form.typeId),
           amountKey: anchors[ExpenseFormIssue.amount],
           amountMissing: issues.contains(ExpenseFormIssue.amount),
-          cashBalance: cashBalance,
           onChanged: onChanged,
         ),
         gap,
@@ -199,7 +198,14 @@ class ExpenseFormV2Fields extends StatelessWidget {
           ),
       ];
     }
+    final cashBalance = this.cashBalance;
     return [
+      if (cashBalance != null && form.funding == ExpenseFundingSource.cash)
+        ExpenseFormBalance(
+          currency: form.currency,
+          amountInCents: form.cents,
+          read: cashBalance,
+        ),
       KeyedSubtree(
         key: anchors[ExpenseFormIssue.voucher],
         child: ExpenseAttachmentPicker(
@@ -212,21 +218,19 @@ class ExpenseFormV2Fields extends StatelessWidget {
           replaceLabel: l10n.depPayInvoiceReplace,
           document: declaration.voucher,
           onCapture: onVoucher,
-        ),
-      ),
-      ExpenseSheetCard(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: AppSpacing.md,
-          children: [
-            ExpenseDisbursementNotice(redeclaredAt: declaration.redeclaredAt),
-            EteeloTextInput(
-              controller: declaration.note,
-              label: l10n.expenseDeclarationNoteLabel,
-              placeholder: l10n.expenseDeclarationNotePlaceholder,
-              capitalization: EteeloTextCapitalization.sentence,
-            ),
-          ],
+          below: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: AppSpacing.sm + 2,
+            children: [
+              EteeloTextInput(
+                controller: declaration.note,
+                label: l10n.expenseDeclarationNoteLabel,
+                placeholder: l10n.expenseDeclarationNotePlaceholder,
+                capitalization: EteeloTextCapitalization.sentence,
+              ),
+              ExpenseDisbursementNotice(redeclaredAt: declaration.redeclaredAt),
+            ],
+          ),
         ),
       ),
     ];

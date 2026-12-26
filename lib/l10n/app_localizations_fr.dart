@@ -10602,7 +10602,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get menuExpenses => 'Dépenses';
 
   @override
-  String get subMenuExpenseRegister => 'Frais de fonctionnement';
+  String get subMenuExpenseRegister => 'Registre des dépenses';
 
   @override
   String get subMenuExpenseQueue => 'Validations';
@@ -10804,7 +10804,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get expenseSituationDecide =>
-      'À vous de décider : approuver ou refuser avec motif.';
+      'À vous de décider : approuver, ou refuser avec un motif.';
 
   @override
   String get expenseSituationAwaitingDecision =>
@@ -39726,12 +39726,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String depFormBalance(String amount) {
-    return 'Caisse : $amount disponibles';
+    return 'Caisse de l\'école : $amount disponibles. Un bon de sortie numéroté sera émis.';
   }
 
   @override
   String depFormBalanceShort(String amount) {
-    return 'Caisse : $amount disponibles, moins que ce montant';
+    return 'Caisse de l\'école : $amount disponibles, moins que ce montant.';
   }
 
   @override
@@ -40666,8 +40666,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get depSalCashOutHint => 'à rapprocher du comptage';
 
   @override
+  String get depSalCashRepayLead =>
+      'Remboursement d\'une avance : 0 en caisse.';
+
+  @override
   String get depSalCashRepay =>
-      'Remboursement d\'une avance : 0 en caisse. L\'avance sort le jour où elle est accordée ; son remboursement est retenu sur le salaire et réduit le net. Le compter aussi comme une entrée fausserait la caisse.';
+      'L\'avance sort le jour où elle est accordée ; son remboursement est retenu sur le salaire et réduit le net. Le compter aussi comme une entrée fausserait la caisse.';
 
   @override
   String get depSalRecTitle => 'Rapprochement par mois';
@@ -40753,8 +40757,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get depTdbTitle => 'Argent dépensé';
 
   @override
-  String get depTdbSubtitle =>
-      'Ce qui est sorti de l\'école, ce qui reste à payer et ce qui attend une décision.';
+  String get depTdbYear => 'Année scolaire';
 
   @override
   String depTdbRate(String rate) {
@@ -41291,6 +41294,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get depValPdfOpen => 'Ouvrez la fiche pour lire le bon en PDF';
 
   @override
+  String get depSheetVoucherAttached => 'Photo du bon jointe';
+
+  @override
+  String get depSheetVoucherZoom => 'Touchez la photo pour la voir en grand.';
+
+  @override
   String get depSheetPdfRead => 'Lire le bon';
 
   @override
@@ -41394,20 +41403,19 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count dépenses récurrentes à préparer',
-      one: 'Une dépense récurrente à préparer',
+      one: '1 dépense récurrente à préparer',
     );
     return '$_temp0';
   }
 
   @override
-  String depRecRow(String title, String amount) {
-    return '$title · $amount';
+  String depRecRowDue(String rhythm, String day, String amount) {
+    return '$rhythm · prochaine le $day · dernière $amount';
   }
 
   @override
-  String depRecRowDue(String rhythm, String day, String distance) {
-    return '$rhythm · échéance le $day · $distance';
-  }
+  String get depRecDueHint =>
+      'L\'échéance approche : la demande est pré-remplie, il reste à la vérifier et la déposer.';
 
   @override
   String depRecMore(int count) {

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/dialogs/eteelo_dialog_dark_header.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_split_wrap.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_dialog_header.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/money/money_format.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -38,46 +39,36 @@ class ExpenseSheetHeader extends StatelessWidget {
     final number = expense.number ?? l10n.expenseDetailNumberPending;
     final typeLabel = type?.label ?? l10n.expenseTypeUnknown;
     final who = expense.recordedByName ?? l10n.expenseNoValue;
-    final soft = AppColors.textOnDark.withValues(alpha: 0.8);
-    return EteeloDialogDarkHeader(
+    return ExpenseDialogHeader(
+      glow: declaration || expense.status != ExpenseStatus.pending
+          ? null
+          : AppColors.orDoux,
       eyebrow: declaration
           ? l10n.depSheetDeclaration(number, typeLabel)
           : l10n.depSheetRequest(number, typeLabel),
-      uppercaseEyebrow: false,
       title: expense.title,
-      titleMaxLines: 3,
       onClose: onClose,
-      bottom: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            declaration
-                ? l10n.depSheetDeclaredBy(
-                    who,
-                    dates.formatFullDate(expense.paidOn ?? expense.expenseDate),
-                  )
-                : l10n.depSheetRequestedBy(
-                    who,
-                    dates.formatFullDate(
-                      expense.submittedAt?.toLocal() ?? expense.expenseDate,
-                    ),
-                  ),
-            style: AppTypography.bodySmall.copyWith(color: soft),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: AppSpacing.md,
-            runSpacing: AppSpacing.sm,
-            children: [_amount(l10n, soft), _state(l10n, soft)],
-          ),
-        ],
+      hint: declaration
+          ? l10n.depSheetDeclaredBy(
+              who,
+              dates.formatFullDate(expense.paidOn ?? expense.expenseDate),
+            )
+          : l10n.depSheetRequestedBy(
+              who,
+              dates.formatFullDate(
+                expense.submittedAt?.toLocal() ?? expense.expenseDate,
+              ),
+            ),
+      bottom: ExpenseSplitWrap(
+        spacing: AppSpacing.md,
+        runSpacing: AppSpacing.sm,
+        start: _amount(l10n),
+        end: _state(l10n),
       ),
     );
   }
 
-  Widget _amount(AppLocalizations l10n, Color soft) {
+  Widget _amount(AppLocalizations l10n) {
     final usd = ExpenseMoneyText.showsUsdEquivalent(expense.currency)
         ? reader.usdCentsOf(expense.money)
         : null;
@@ -108,15 +99,12 @@ class ExpenseSheetHeader extends StatelessWidget {
             children: [
               Text(
                 MoneyFormat.compact(expense.money),
-                style: AppTypography.headlineMedium.copyWith(
-                  color: AppColors.textOnDark,
-                  fontWeight: FontWeight.w700,
-                ),
+                style: AppTypography.depDialogAmount,
               ),
               if (usd != null)
                 Text(
                   l10n.expenseUsdEquivalentOfDay(ExpenseMoneyText.usd(usd)),
-                  style: AppTypography.bodySmall.copyWith(color: soft),
+                  style: ExpenseDialogHeader.soft,
                 ),
             ],
           ),
@@ -125,20 +113,30 @@ class ExpenseSheetHeader extends StatelessWidget {
     );
   }
 
-  Widget _state(AppLocalizations l10n, Color soft) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
+  Widget _state(AppLocalizations l10n) => Column(
+    crossAxisAlignment: CrossAxisAlignment.end,
     mainAxisSize: MainAxisSize.min,
     children: [
-      Wrap(
-        spacing: AppSpacing.xs,
-        runSpacing: AppSpacing.xs,
-        children: [
-          ExpenseStatusBadge.of(expense),
-          ExpenseVisaBadge(expense: expense, small: false),
-        ],
+      DecoratedBox(
+        decoration: const BoxDecoration(
+          color: AppColors.surfaceRaised,
+          borderRadius: AppRadius.brPill,
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.xs - 1),
+          child: Wrap(
+            spacing: AppSpacing.xs,
+            runSpacing: AppSpacing.xs,
+            children: [
+              ExpenseStatusBadge.of(expense, small: true),
+              if (expense.visaStatus != null)
+                ExpenseVisaBadge(expense: expense),
+            ],
+          ),
+        ),
       ),
       const SizedBox(height: AppSpacing.xs),
-      Text(_say(l10n), style: AppTypography.bodySmall.copyWith(color: soft)),
+      Text(_say(l10n), style: ExpenseDialogHeader.soft),
     ],
   );
 

@@ -97,8 +97,9 @@ void main() {
     ExpenseQueueTab tab = ExpenseQueueTab.requests,
     Either<Failure, ExpenseRegisterSnapshot>? read,
   }) async {
-    await tester.binding.setSurfaceSize(size);
-    addTearDown(() => tester.binding.setSurfaceSize(null));
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = size;
+    addTearDown(tester.view.reset);
     when(
       () => source.read(),
     ).thenAnswer((_) async => read ?? Right(queueDemo()));
@@ -202,7 +203,8 @@ void main() {
     cubit.setVisa(ExpenseVisaList.flagged);
     await tester.pumpAndSettle();
     await shoot(tester, 'val-signalee');
-    await tester.binding.setSurfaceSize(const Size(360, 1900));
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(360, 1900);
     cubit.setTab(ExpenseQueueTab.requests);
     await tester.pumpAndSettle();
     await shoot(tester, 'val-tel');

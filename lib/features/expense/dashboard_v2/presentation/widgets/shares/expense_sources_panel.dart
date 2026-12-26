@@ -5,7 +5,7 @@ import 'package:school_app_flutter/features/expense/dashboard_v2/presentation/he
 import 'package:school_app_flutter/features/expense/domain/entities/expense_enums.dart';
 import 'package:school_app_flutter/core/components/motion/et_count_up.dart';
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/results/results_panel.dart';
+import 'package:school_app_flutter/features/expense/dashboard_v2/presentation/widgets/common/expense_overview_panel.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -28,7 +28,7 @@ class ExpenseSourcesPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return ResultsPanel(
+    return ExpenseOverviewPanel(
       icon: Icons.account_balance_wallet_outlined,
       tone: AppColors.feeStatusPaid,
       toneSoft: AppColors.finDashPaidFill,
@@ -56,7 +56,7 @@ class ExpenseSourcesPanel extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 for (final (i, card) in cards.indexed) ...[
-                  if (i > 0) const SizedBox(width: AppSpacing.sm),
+                  if (i > 0) const SizedBox(width: AppSpacing.sm + 2),
                   Expanded(child: card),
                 ],
               ],
@@ -100,23 +100,37 @@ class ExpenseSourcesPanel extends StatelessWidget {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [wash, AppColors.surfaceRaised],
+            stops: const [0, 0.5],
           ),
           borderRadius: AppRadius.brMd,
           border: Border.all(color: AppColors.border),
         ),
         child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.md),
+          padding: const EdgeInsets.all(AppDimensions.depTdbCardPad),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
-                  Icon(icon, size: AppDimensions.depRowActionIcon, color: ink),
+                  Container(
+                    width: AppDimensions.depTdbSourceIcon,
+                    height: AppDimensions.depTdbSourceIcon,
+                    decoration: const BoxDecoration(
+                      color: AppColors.surfaceRaised,
+                      borderRadius: AppRadius.brSm,
+                    ),
+                    child: Icon(
+                      icon,
+                      size: AppDimensions.depRowActionIcon,
+                      color: ink,
+                    ),
+                  ),
                   const SizedBox(width: AppSpacing.sm),
                   Expanded(
                     child: Text(
                       label,
-                      style: AppTypography.titleSmall.copyWith(
+                      style: AppTypography.depTdbTitle.copyWith(
+                        fontSize: 13,
                         color: AppColors.financeInk,
                       ),
                     ),
@@ -124,13 +138,15 @@ class ExpenseSourcesPanel extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: AppSpacing.sm),
-              for (final figure in ExpenseOverviewLabels.figures(tallies))
+              for (final (i, figure) in ExpenseOverviewLabels.figures(
+                tallies,
+              ).indexed)
                 EtCountUp(
                   value: figure.value,
                   format: (v) => figure.format(v.round()),
-                  style: AppTypography.titleMedium.copyWith(
+                  style: AppTypography.depTdbFigure.copyWith(
+                    fontSize: i == 0 ? 17 : 14.5,
                     color: AppColors.financeInk,
-                    fontWeight: FontWeight.w700,
                     fontFeatures: const [FontFeature.tabularFigures()],
                   ),
                 ),
@@ -141,7 +157,7 @@ class ExpenseSourcesPanel extends StatelessWidget {
                   if (source == ExpenseFundingSource.mobileMoney)
                     l10n.depTdbSourceDistinct,
                 ].join(' · '),
-                style: AppTypography.bodySmall.copyWith(
+                style: AppTypography.depMicro.copyWith(
                   color: AppColors.textMutedAa,
                 ),
               ),

@@ -1,3 +1,6 @@
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/sheet/expense_sheet_image.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_dialog_frame.dart';
 import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/sheet/expense_sheet_recurrence.dart';
 import 'package:school_app_flutter/features/expense/domain/services/expense_recurrence_series.dart';
 import 'package:school_app_flutter/core/components/documents/printable_document.dart';
@@ -8,8 +11,6 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_stamped_body.dart';
 import 'package:school_app_flutter/core/components/motion/et_motion.dart';
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/dialogs/eteelo_adaptive_dialog.dart';
-import 'package:school_app_flutter/core/components/dialogs/eteelo_dialog_body.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense.dart';
@@ -83,7 +84,7 @@ class ExpenseSheet extends StatefulWidget {
   static Future<ExpenseDetailOutcome?> show(
     BuildContext context,
     ExpenseSheet sheet,
-  ) => showEteeloAdaptiveDialog<ExpenseDetailOutcome>(
+  ) => showExpenseDialog<ExpenseDetailOutcome>(
     context: context,
     builder: (_) => sheet,
   );
@@ -208,53 +209,35 @@ class _ExpenseSheetState extends State<ExpenseSheet> {
   }
 
   @override
-  Widget build(BuildContext context) => EteeloAdaptiveDialog(
+  Widget build(BuildContext context) => ExpenseDialogFrame(
     maxWidth: AppDimensions.depSheetMaxWidth,
-    clipBehavior: Clip.antiAlias,
-    insetPadding: const EdgeInsets.all(AppSpacing.lg),
-    child: ExpenseStampedBody(
-      busy: _busy,
-      stamp: _stamp(context),
-      child: EteeloDialogBody(
-        header: ExpenseSheetHeader(
-          expense: _expense,
-          type: widget.type,
-          reader: widget.reader,
-          onClose: _close,
-        ),
-        body: Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.md,
-            AppSpacing.md,
-            AppSpacing.md,
-            0,
-          ),
-          child: _body(),
-        ),
-        footer: [
-          SizedBox(
-            width: double.infinity,
-            child: ExpenseDetailActions(
-              expense: _expense,
-              isStaffAdvance:
-                  _expense.staffAdvance != null ||
-                  widget.type?.code == ExpenseStaffAdvance.typeCode,
-              accountId: widget.accountId,
-              onShortcut: (choice) => _close(ExpenseDetailShortcut(choice)),
-              onGesture: _gesture,
-              onRefuse: () => _ask(ExpenseGesture.refuse),
-              onFlag: () => _ask(ExpenseGesture.flag),
-              voucherSeen: _voucherSeen,
-              cancelAllowed:
-                  !_expense.isDeclaration || (_cancelAllowed ?? false),
-              canRedeclare: widget.declaration?.canRedeclare ?? false,
-              allowShortcuts: widget.allowShortcuts,
-              canDecide: widget.support.online,
-            ),
-          ),
-        ],
-      ),
+    wrap: (child) =>
+        ExpenseStampedBody(busy: _busy, stamp: _stamp(context), child: child),
+    header: ExpenseSheetHeader(
+      expense: _expense,
+      type: widget.type,
+      reader: widget.reader,
+      onClose: _close,
     ),
+    body: _body(),
+    actions: [
+      ExpenseDetailActions(
+        expense: _expense,
+        isStaffAdvance:
+            _expense.staffAdvance != null ||
+            widget.type?.code == ExpenseStaffAdvance.typeCode,
+        accountId: widget.accountId,
+        onShortcut: (choice) => _close(ExpenseDetailShortcut(choice)),
+        onGesture: _gesture,
+        onRefuse: () => _ask(ExpenseGesture.refuse),
+        onFlag: () => _ask(ExpenseGesture.flag),
+        voucherSeen: _voucherSeen,
+        cancelAllowed: !_expense.isDeclaration || (_cancelAllowed ?? false),
+        canRedeclare: widget.declaration?.canRedeclare ?? false,
+        allowShortcuts: widget.allowShortcuts,
+        canDecide: widget.support.online,
+      ),
+    ],
   );
 
   Widget? _stamp(BuildContext context) {
@@ -296,19 +279,23 @@ class _ExpenseSheetState extends State<ExpenseSheet> {
         else if (!_expense.isDeclaration &&
             (_expense.status == ExpenseStatus.pending ||
                 _expense.status == ExpenseStatus.refused))
-          Padding(
-            padding: const EdgeInsets.only(bottom: AppSpacing.md),
-            child: ExpenseSituationNote(expense: _expense),
-          ),
+          ExpenseSituationNote(expense: _expense),
         ExpenseSheetAttachments(expense: _expense, support: widget.support),
         if (_expense.isDeclaration && widget.declaration != null)
           ExpenseSheetCard(
+            fill: AppColors.depPaper,
             child: ExpenseVoucherPanel(
               expense: _expense,
               load: _voucher,
               onRetry: _loadVoucher,
               onImageError: _onVoucherBroken,
               onOpenPdf: _readPdf,
+              onOpenImage: (image) => ExpenseSheetImage.show(
+                context,
+                eyebrow: _expense.title,
+                title: AppLocalizations.of(context)!.expenseVoucherLabel,
+                bytes: image.bytes,
+              ),
               cancelBlocked:
                   _expense.status == ExpenseStatus.paid &&
                   _cancelAllowed == false,

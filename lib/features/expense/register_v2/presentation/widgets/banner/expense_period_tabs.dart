@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/controls/segmented_tab_filter.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_layout.dart';
 import 'package:school_app_flutter/core/components/dashboard/dashboard_range_fields.dart';
 import 'package:school_app_flutter/core/entities/dashboard_window.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -11,6 +11,7 @@ import 'package:school_app_flutter/features/expense/domain/entities/expense_day.
 import 'package:school_app_flutter/features/expense/domain/entities/expense_period.dart';
 import 'package:school_app_flutter/features/expense/register_v2/domain/expense_register_period.dart';
 import 'package:school_app_flutter/features/expense/register_v2/presentation/helpers/expense_register_labels.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_segments.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Les cinq périodes, les deux dates de « Période » et les jours comptés.
@@ -25,6 +26,10 @@ class ExpensePeriodTabs extends StatelessWidget {
   final bool overridden;
   final ValueChanged<ExpenseRegisterPeriod> onChanged;
 
+  /// L'année et ses dates, dites autrement que « Cette année ».
+  final String? yearLabel;
+  final String? yearWindow;
+
   /// Posées sur un panneau blanc (Dépenses salariales) et non sur le bandeau.
   final bool light;
 
@@ -37,37 +42,9 @@ class ExpensePeriodTabs extends StatelessWidget {
     required this.overridden,
     required this.onChanged,
     this.light = false,
+    this.yearLabel,
+    this.yearWindow,
   });
-
-  static const _style = SegmentedTabFilterStyle(
-    backgroundColor: AppColors.enrollmentBannerTabTray,
-    borderColor: AppColors.calendarBannerTileBorder,
-    borderRadius: AppDimensions.enrollmentDashboardTabsRadius,
-    containerPadding: EdgeInsets.all(AppSpacing.xs),
-    containerHeight: null,
-    itemHeight: AppDimensions.enrollmentDashboardTabMinHeight,
-    itemBorderRadius: AppDimensions.enrollmentDashboardTabRadius,
-    selectedBackgroundColor: AppColors.blancCasse,
-    selectedForegroundColor: AppColors.bleuProfond,
-    unselectedForegroundColor: AppColors.kubaBannerOn,
-    selectedShadow: [],
-    minimumTapTarget: AppDimensions.minTouchTarget,
-  );
-
-  static const _lightStyle = SegmentedTabFilterStyle(
-    backgroundColor: AppColors.depDayTrack,
-    borderColor: AppColors.border,
-    borderRadius: AppDimensions.enrollmentDashboardTabsRadius,
-    containerPadding: EdgeInsets.all(AppSpacing.xs),
-    containerHeight: null,
-    itemHeight: AppDimensions.enrollmentDashboardTabMinHeight,
-    itemBorderRadius: AppDimensions.enrollmentDashboardTabRadius,
-    selectedBackgroundColor: AppColors.surfaceRaised,
-    selectedForegroundColor: AppColors.financeInk,
-    unselectedForegroundColor: AppColors.textSecondary,
-    selectedShadow: [],
-    minimumTapTarget: AppDimensions.minTouchTarget,
-  );
 
   void _select(ExpenseRegisterScope scope) {
     if (scope != ExpenseRegisterScope.custom) {
@@ -90,23 +67,22 @@ class ExpensePeriodTabs extends StatelessWidget {
     final custom = period.range;
     return Wrap(
       spacing: AppSpacing.md,
-      runSpacing: AppSpacing.sm,
+      runSpacing: AppSpacing.xs,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        SegmentedTabFilter<ExpenseRegisterScope>(
+        ExpenseSegments<ExpenseRegisterScope>(
           semanticsLabel: l10n.depRegPeriodA11y,
-          wrap: true,
-          style: light ? _lightStyle : _style,
-          selected: overridden ? ExpenseRegisterScope.all : period.scope,
+          dark: !light,
+          wraps: yearLabel != null && ExpenseLayout.isPhone(context),
+          selected: overridden ? null : period.scope,
           onSelected: _select,
-          options: [
+          options: {
             for (final scope in ExpenseRegisterScope.values)
               if (scope != ExpenseRegisterScope.all)
-                SegmentedTabOption(
-                  value: scope,
-                  label: ExpenseRegisterLabels.scope(l10n, scope),
-                ),
-          ],
+                scope: scope == ExpenseRegisterScope.year && yearLabel != null
+                    ? yearLabel!
+                    : ExpenseRegisterLabels.scope(l10n, scope),
+          },
         ),
         if (custom != null && !overridden)
           DecoratedBox(
@@ -132,14 +108,17 @@ class ExpensePeriodTabs extends StatelessWidget {
           children: [
             const Icon(
               Icons.calendar_today_outlined,
-              size: AppDimensions.detailMiniIconSize,
+              size: AppDimensions.depPeriodIcon,
               color: AppColors.orDoux,
             ),
-            const SizedBox(width: AppSpacing.tight),
+            const SizedBox(width: AppSpacing.xs),
             Flexible(
               child: Text(
-                ExpenseRegisterLabels.window(context, period, range),
-                style: AppTypography.bodySmall.copyWith(
+                period.scope == ExpenseRegisterScope.year && yearWindow != null
+                    ? yearWindow!
+                    : ExpenseRegisterLabels.window(context, period, range),
+                style: AppTypography.depControl.copyWith(
+                  fontWeight: FontWeight.w400,
                   color: light
                       ? AppColors.textSecondary
                       : AppColors.kubaBannerOnMuted,

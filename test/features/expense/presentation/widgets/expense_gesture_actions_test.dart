@@ -58,8 +58,9 @@ void main() {
     required List<String> permissions,
     required Expense on,
   }) async {
-    await tester.binding.setSurfaceSize(const Size(1280, 900));
-    addTearDown(() => tester.binding.setSurfaceSize(null));
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(1280, 900);
+    addTearDown(tester.view.reset);
     final auth = _MockAuthBloc();
     final state = AuthState(
       status: AuthStatus.authenticated,
@@ -222,8 +223,9 @@ void main() {
   ) async {
     ExpenseGesture? fired;
     var asked = 0;
-    await tester.binding.setSurfaceSize(const Size(1280, 900));
-    addTearDown(() => tester.binding.setSurfaceSize(null));
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(1280, 900);
+    addTearDown(tester.view.reset);
     final auth = _MockAuthBloc();
     const state = AuthState(
       status: AuthStatus.authenticated,

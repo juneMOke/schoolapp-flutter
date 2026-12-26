@@ -2,7 +2,7 @@ import 'package:school_app_flutter/features/expense/dashboard_v2/presentation/he
 import 'package:school_app_flutter/core/components/charts/chart_entrance.dart';
 import 'package:school_app_flutter/features/expense/dashboard_v2/domain/expense_overview_money.dart';
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/results/results_panel.dart';
+import 'package:school_app_flutter/features/expense/dashboard_v2/presentation/widgets/common/expense_overview_panel.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
@@ -20,7 +20,7 @@ class ExpenseMarksPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final salaries = marks.salariesSharePercent ?? const {};
-    return ResultsPanel(
+    return ExpenseOverviewPanel(
       icon: Icons.auto_awesome_outlined,
       tone: AppColors.bleuArdoise,
       toneSoft: AppColors.depFilterOn,
@@ -90,27 +90,29 @@ class ExpenseMarksPanel extends StatelessWidget {
       child: Row(
         children: [
           Container(
-            width: AppDimensions.depRowActionFace,
-            height: AppDimensions.depRowActionFace,
+            width: AppDimensions.depTdbMarkIcon,
+            height: AppDimensions.depTdbMarkIcon,
             decoration: BoxDecoration(
               color: soft,
-              borderRadius: AppRadius.brSm,
+              borderRadius: AppRadius.brMd,
             ),
             child: Icon(icon, size: AppDimensions.depRowActionIcon, color: ink),
           ),
-          const SizedBox(width: AppSpacing.sm),
+          const SizedBox(width: AppSpacing.md),
           Expanded(
             child: Text(
               label,
-              style: AppTypography.bodyMedium.copyWith(
-                color: AppColors.financeInk,
+              style: AppTypography.depControl.copyWith(
+                fontSize: 13,
+                fontWeight: FontWeight.w400,
+                color: AppColors.textSecondary,
               ),
             ),
           ),
           const SizedBox(width: AppSpacing.sm),
           Text(
             value,
-            style: AppTypography.titleSmall.copyWith(
+            style: AppTypography.depTdbTitle.copyWith(
               color: AppColors.financeInk,
               fontWeight: FontWeight.w700,
             ),
@@ -141,10 +143,11 @@ class _Split extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final label = AppTypography.bodySmall.copyWith(
+    final label = AppTypography.depControl.copyWith(
       color: AppColors.textSecondary,
     );
-    final value = AppTypography.labelLarge.copyWith(
+    final value = AppTypography.depControl.copyWith(
+      fontSize: 13,
       color: AppColors.financeInk,
       fontWeight: FontWeight.w700,
     );

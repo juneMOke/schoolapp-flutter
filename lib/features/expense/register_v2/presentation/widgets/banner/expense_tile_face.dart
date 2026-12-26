@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_layout.dart';
 import 'package:school_app_flutter/core/components/motion/et_count_up.dart';
 import 'package:school_app_flutter/core/components/motion/et_pressable.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -46,6 +47,9 @@ class ExpenseTileFace extends StatefulWidget {
   /// Ce qui alarme, à la suite du détail : « 7 signalées ».
   final String? alert;
   final bool active;
+
+  /// Les deux chiffres en grand : le Tableau de bord.
+  final bool large;
   final VoidCallback? onTap;
 
   const ExpenseTileFace({
@@ -58,6 +62,7 @@ class ExpenseTileFace extends StatefulWidget {
     this.tag,
     this.alert,
     this.active = false,
+    this.large = false,
     this.onTap,
   });
 
@@ -74,10 +79,43 @@ class _ExpenseTileFaceState extends State<ExpenseTileFace> {
     final still = MediaQuery.disableAnimationsOf(context);
     final label = widget.label;
     final edge = widget.edge;
-    final muted = AppTypography.bodySmall.copyWith(
+    final muted = AppTypography.depMicro.copyWith(
       color: AppColors.kubaBannerOnMuted,
     );
+    final narrow = ExpenseLayout.isNarrow(context);
     final lifted = _hover && !still && widget.onTap != null;
+
+    final name = Text(
+      label,
+      maxLines: 3,
+      overflow: TextOverflow.ellipsis,
+      style: AppTypography.depControl.copyWith(
+        color: AppColors.kubaBannerOnMuted,
+      ),
+    );
+    final tag = widget.tag;
+    final tagged = tag == null
+        ? null
+        : Wrap(
+            spacing: AppSpacing.tight,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              name,
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.tight,
+                ),
+                decoration: BoxDecoration(
+                  borderRadius: AppRadius.brPill,
+                  border: Border.all(color: edge),
+                ),
+                child: Text(
+                  tag,
+                  style: AppTypography.labelSmall.copyWith(color: edge),
+                ),
+              ),
+            ],
+          );
 
     final face = AnimatedContainer(
       duration: still ? Duration.zero : AppMotion.standard,
@@ -107,8 +145,8 @@ class _ExpenseTileFaceState extends State<ExpenseTileFace> {
         children: [
           PositionedDirectional(
             start: 0,
-            top: AppSpacing.sm,
-            bottom: AppSpacing.sm,
+            top: AppSpacing.md,
+            bottom: AppSpacing.md,
             child: Container(
               width: AppDimensions.depTileEdge,
               decoration: BoxDecoration(
@@ -118,7 +156,12 @@ class _ExpenseTileFaceState extends State<ExpenseTileFace> {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
+            padding: EdgeInsetsDirectional.fromSTEB(
+              narrow ? AppSpacing.gridGap : AppDimensions.depTilePadH,
+              narrow ? AppSpacing.sm + 2 : AppSpacing.md,
+              narrow ? AppSpacing.md : AppSpacing.gridGap,
+              AppSpacing.md,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
@@ -127,48 +170,17 @@ class _ExpenseTileFaceState extends State<ExpenseTileFace> {
                   children: [
                     Icon(
                       widget.icon,
-                      size: AppDimensions.detailMiniIconSize,
+                      size: AppDimensions.depTileIcon,
                       color: edge,
                     ),
                     const SizedBox(width: AppSpacing.tight),
-                    Expanded(
-                      child: Wrap(
-                        spacing: AppSpacing.tight,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [
-                          Text(
-                            label,
-                            maxLines: 3,
-                            overflow: TextOverflow.ellipsis,
-                            style: muted.copyWith(
-                              color: AppColors.kubaBannerOn,
-                            ),
-                          ),
-                          if (widget.tag case final tag?)
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: AppSpacing.tight,
-                              ),
-                              decoration: BoxDecoration(
-                                borderRadius: AppRadius.brPill,
-                                border: Border.all(color: edge),
-                              ),
-                              child: Text(
-                                tag,
-                                style: AppTypography.labelSmall.copyWith(
-                                  color: edge,
-                                ),
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
+                    Expanded(child: tagged ?? name),
                     if (widget.active || widget.onTap != null)
                       Icon(
                         widget.active
                             ? Icons.check_rounded
                             : Icons.arrow_forward_rounded,
-                        size: AppDimensions.detailMiniIconSize,
+                        size: AppDimensions.depTileIcon,
                         color: widget.active
                             ? AppColors.orDoux
                             : AppColors.kubaBannerOnMuted,
@@ -185,18 +197,21 @@ class _ExpenseTileFaceState extends State<ExpenseTileFace> {
                       format: (v) => figure.format(v.round()),
                       style:
                           (i == 0
-                                  ? AppTypography.titleLarge
-                                  : AppTypography.titleSmall)
+                                  ? AppTypography.depTileFigure
+                                  : AppTypography.depTileFigureNext)
                               .copyWith(
                                 color: AppColors.kubaBannerOn,
-                                fontWeight: FontWeight.w700,
-                                fontFeatures: const [
-                                  FontFeature.tabularFigures(),
-                                ],
+                                fontSize: widget.figures.length == 1
+                                    ? (narrow ? 22 : 27)
+                                    : widget.large
+                                    ? (i == 0 ? 26 : 22)
+                                    : narrow
+                                    ? (i == 0 ? 17 : 14.5)
+                                    : null,
                               ),
                     ),
                   ),
-                const SizedBox(height: AppSpacing.xs),
+                const SizedBox(height: AppSpacing.tight),
                 Text.rich(
                   TextSpan(
                     text: widget.detail,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/expense/domain/services/expense_declaration_delay.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
@@ -28,7 +29,7 @@ class ExpenseSheetChain extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: AppSpacing.md),
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        borderRadius: AppRadius.brCard,
+        borderRadius: AppRadius.brLg,
         border: Border.all(color: AppColors.border),
       ),
       child: IntrinsicHeight(
@@ -116,9 +117,14 @@ class ExpenseSheetChain extends StatelessWidget {
 
   List<_Step> _declaration(AppLocalizations l10n, MaterialLocalizations dates) {
     final paidOn = expense.paidOn ?? expense.expenseDate;
-    final declaredAt = expense.submittedAt?.toLocal();
-    final sameDay =
-        declaredAt == null || DateUtils.isSameDay(declaredAt, paidOn);
+    // La réception par le serveur, comme l'encart « déclarée N jours après » :
+    // la date du poste dirait « le jour même » d'un envoi tardif.
+    final declaredAt = (expense.voucher?.uploadedAt ?? expense.submittedAt)
+        ?.toLocal();
+    final late = ExpenseDeclarationDelay.days(expense);
+    final sameDay = late == null
+        ? declaredAt == null || DateUtils.isSameDay(declaredAt, paidOn)
+        : late == 0;
     final visa = expense.visaStatus;
     final visaAt = expense.visaAt?.toLocal();
     final cancelled = expense.isCancelledDeclaration;
@@ -142,7 +148,7 @@ class ExpenseSheetChain extends StatelessWidget {
                 dates.formatCompactDate(paidOn),
                 l10n.depSheetChainSameDay,
               )
-            : dates.formatCompactDate(declaredAt),
+            : dates.formatCompactDate(declaredAt!),
         tone: cancelled ? _Tone.unreachable : _Tone.done,
       ),
       if (cancelled)
@@ -218,7 +224,10 @@ class _Cell extends StatelessWidget {
         ? AppDimensions.expenseChainDimmedOpacity
         : 1,
     child: Container(
-      padding: const EdgeInsets.all(AppSpacing.sm),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.gridGap,
+        vertical: AppSpacing.sm + 2,
+      ),
       decoration: BoxDecoration(
         color: step.tone.soft,
         border: divided
@@ -230,7 +239,7 @@ class _Cell extends StatelessWidget {
         children: [
           Wrap(
             crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: AppSpacing.xs,
+            spacing: AppSpacing.tight,
             children: [
               Icon(
                 step.tone == _Tone.waiting ? Icons.circle_outlined : step.icon,
@@ -242,7 +251,8 @@ class _Cell extends StatelessWidget {
                 alignment: Alignment.centerLeft,
                 child: Text(
                   step.label,
-                  style: AppTypography.labelLarge.copyWith(
+                  style: AppTypography.depAction.copyWith(
+                    fontWeight: FontWeight.w500,
                     color: step.tone.ink,
                   ),
                 ),
@@ -253,7 +263,7 @@ class _Cell extends StatelessWidget {
             step.detail,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: AppTypography.bodySmall.copyWith(
+            style: AppTypography.depMicro.copyWith(
               color: AppColors.textSecondary,
             ),
           ),

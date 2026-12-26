@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_pill_button.dart';
 import 'package:school_app_flutter/core/components/motion/et_rise_in.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
@@ -6,7 +7,6 @@ import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_gesture.dart';
 import 'package:school_app_flutter/features/expense/domain/services/expense_tiles.dart';
@@ -77,28 +77,27 @@ class _ExpenseQueueBatchBarState extends State<ExpenseQueueBatchBar> {
                   spacing: AppSpacing.sm,
                   runSpacing: AppSpacing.sm,
                   children: [
-                    EteeloButton.ghost(
+                    ExpenseDialogCancel(
                       label: l10n.expenseQueueDeselect,
                       onPressed: widget.onClear,
-                      fullWidth: false,
                     ),
-                    EteeloButton.dangerOutline(
+                    ExpensePillButton.row(
+                      ink: AppColors.feeStatusDue,
                       label: l10n.expenseGestureRefuse,
                       icon: Icons.cancel_outlined,
                       tooltip: offline,
                       onPressed: widget.online
                           ? () => setState(() => _refusing = true)
                           : null,
-                      fullWidth: false,
                     ),
-                    EteeloButton.primary(
+                    ExpensePillButton.row(
+                      primary: true,
                       label: l10n.expenseGestureApprove,
                       icon: Icons.how_to_reg_outlined,
                       tooltip: offline,
                       onPressed: widget.online
                           ? () => widget.onDecide(ExpenseGesture.approve, '')
                           : null,
-                      fullWidth: false,
                     ),
                   ],
                 ),

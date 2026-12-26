@@ -209,8 +209,9 @@ void main() {
     double scale = 1,
     Either<Failure, ExpenseRegisterSnapshot>? read,
   }) async {
-    await tester.binding.setSurfaceSize(size);
-    addTearDown(() => tester.binding.setSurfaceSize(null));
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = size;
+    addTearDown(tester.view.reset);
     when(() => source.read()).thenAnswer((_) async => read ?? Right(_demo()));
     final connectivity = _Connectivity();
     when(
@@ -293,7 +294,8 @@ void main() {
     cubit.toggleDay(cubit.state.days.first);
     await tester.pumpAndSettle();
     await shoot(tester, 'entier-1148');
-    await tester.binding.setSurfaceSize(const Size(328, 2600));
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(328, 2600);
     await tester.pumpAndSettle();
     await shoot(tester, 'entier-328');
     expect(tester.takeException(), isNull);

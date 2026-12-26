@@ -76,8 +76,9 @@ void main() {
     bool online = true,
     SalariesTab tab = SalariesTab.orders,
   }) async {
-    await tester.binding.setSurfaceSize(size);
-    addTearDown(() => tester.binding.setSurfaceSize(null));
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = size;
+    addTearDown(tester.view.reset);
     final connectivity = _Connectivity();
     when(
       () => connectivity.onStatusChange,

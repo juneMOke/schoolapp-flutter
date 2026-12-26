@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_pill_button.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_paper_line.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_enums.dart';
 import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_sheet_card.dart';
@@ -47,74 +47,43 @@ class ExpenseSheetSlip extends StatelessWidget {
               l10n.depSheetSlipSigned,
           ].join(' ');
     return ExpenseSheetCard(
+      fill: AppColors.depPaper,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: AppSpacing.md,
-            runSpacing: AppSpacing.sm,
-            children: [
-              ConstrainedBox(
-                constraints: const BoxConstraints(
-                  maxWidth: AppDimensions.depFilterMenuMaxHeight,
+          ExpensePaperLine(
+            thumb: const ExpensePaperThumb(
+              icon: Icons.receipt_long_outlined,
+              size: AppDimensions.depSheetMedallion,
+              color: AppColors.terreCuite,
+              fill: AppColors.surfaceRaised,
+            ),
+            title: TextSpan(
+              children: [
+                TextSpan(
+                  text: number == null
+                      ? l10n.depSheetSlipPending
+                      : l10n.depSheetSlip(number),
+                  style: voided
+                      ? const TextStyle(decoration: TextDecoration.lineThrough)
+                      : null,
                 ),
-                child: Row(
-                  children: [
-                    const Icon(
-                      Icons.receipt_long_outlined,
-                      color: AppColors.terreCuite,
-                    ),
-                    const SizedBox(width: AppSpacing.md),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text.rich(
-                            TextSpan(
-                              children: [
-                                TextSpan(
-                                  text: number == null
-                                      ? l10n.depSheetSlipPending
-                                      : l10n.depSheetSlip(number),
-                                  style: voided
-                                      ? const TextStyle(
-                                          decoration:
-                                              TextDecoration.lineThrough,
-                                        )
-                                      : null,
-                                ),
-                                const TextSpan(text: ' · '),
-                                TextSpan(
-                                  text: label,
-                                  style: TextStyle(color: ink),
-                                ),
-                              ],
-                            ),
-                            style: AppTypography.labelLarge,
-                          ),
-                          Text(
-                            lines,
-                            style: AppTypography.bodySmall.copyWith(
-                              color: AppColors.textSecondary,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
+                const TextSpan(text: ' · '),
+                TextSpan(
+                  text: label,
+                  style: TextStyle(color: ink),
                 ),
-              ),
-              if (number != null)
-                EteeloButton.secondary(
-                  label: l10n.depSheetSlipPrint,
-                  icon: Icons.print_outlined,
-                  onPressed: printing ? null : onPrint,
-                  isLoading: printing,
-                  fullWidth: false,
-                ),
-            ],
+              ],
+            ),
+            hint: lines,
+            action: number == null
+                ? null
+                : ExpensePillButton.dialog(
+                    label: l10n.depSheetSlipPrint,
+                    icon: Icons.print_outlined,
+                    onPressed: printing ? null : onPrint,
+                    loading: printing,
+                  ),
           ),
           if (!voided && !expense.isDeclaration) ...[
             const SizedBox(height: AppSpacing.sm),

@@ -53,8 +53,9 @@ void main() {
     bool cumulative = false,
     Either<Failure, ExpenseOverview>? reply,
   }) async {
-    await tester.binding.setSurfaceSize(size);
-    addTearDown(() => tester.binding.setSurfaceSize(null));
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = size;
+    addTearDown(tester.view.reset);
     memory = ExpenseRegisterMemory()
       ..period = ExpenseRegisterPeriod(scope)
       ..cumulative = cumulative;

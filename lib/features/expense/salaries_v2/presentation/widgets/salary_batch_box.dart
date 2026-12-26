@@ -71,17 +71,12 @@ class _SalaryBatchBoxState extends State<SalaryBatchBox> {
     final batch = batches[_mode];
     return ExpenseSheetCard(
       icon: Icons.layers_outlined,
+      accent: AppColors.bleuArdoise,
       title: l10n.depSalBatch,
+      hint: l10n.depSalBatchHint,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            l10n.depSalBatchHint,
-            style: AppTypography.bodySmall.copyWith(
-              color: AppColors.textMutedAa,
-            ),
-          ),
-          const SizedBox(height: AppSpacing.sm),
           Wrap(
             alignment: WrapAlignment.end,
             spacing: AppSpacing.sm,
@@ -109,10 +104,23 @@ class _SalaryBatchBoxState extends State<SalaryBatchBox> {
     return OutlinedButton.icon(
       onPressed: count == 0 || _busy ? null : () => _pick(mode),
       style: OutlinedButton.styleFrom(
-        minimumSize: const Size(0, AppDimensions.minTouchTarget),
+        minimumSize: const Size(0, AppDimensions.depRowButton),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+        tapTargetSize: MaterialTapTargetSize.padded,
+        visualDensity: VisualDensity.standard,
+        textStyle: AppTypography.depControl.copyWith(
+          fontSize: 13.5,
+          fontWeight: FontWeight.w600,
+        ),
         foregroundColor: ink,
         backgroundColor: on ? SalaryLabels.modeSoft(mode) : null,
-        side: BorderSide(color: on ? ink : AppColors.borderStrong),
+        side: BorderSide(
+          color: on
+              ? ink
+              : count == 0
+              ? AppColors.borderStrong
+              : AppColors.financeInk,
+        ),
       ),
       icon: Icon(
         SalaryLabels.modeIcon(mode),

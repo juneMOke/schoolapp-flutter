@@ -72,7 +72,7 @@ class ExpenseRegisterV2Body extends StatelessWidget {
         fallback: _hero(null),
         child: _hero(onCreate),
       ),
-      const SizedBox(height: AppSpacing.lg),
+      const SizedBox(height: AppDimensions.depBlockGap),
       ..._content(context),
     ],
   );
@@ -113,7 +113,7 @@ class ExpenseRegisterV2Body extends StatelessWidget {
           onClearAll: onClearAll,
         ),
       ],
-      const SizedBox(height: AppSpacing.md),
+      const SizedBox(height: AppDimensions.depBlockGap),
       KeyedSubtree(
         key: listKey,
         child: state.view.count == 0

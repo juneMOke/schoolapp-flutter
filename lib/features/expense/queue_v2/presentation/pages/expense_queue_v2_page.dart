@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_layout.dart';
 import 'package:school_app_flutter/core/components/refresh/page_refresh_scope.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/layout/page_content_width.dart';
@@ -132,6 +133,7 @@ class _ExpenseQueueV2ScreenState extends State<ExpenseQueueV2Screen> {
             refreshOnSynced: true,
             child: AppPageBackground(
               width: PageContentWidth.wide,
+              topPadding: ExpenseLayout.pageTop(context),
               child: ExpenseQueueV2Body(
                 state: state,
                 cubit: _cubit,

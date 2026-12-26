@@ -1,9 +1,10 @@
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_split_wrap.dart';
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_pill_button.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_gesture.dart';
 import 'package:school_app_flutter/features/expense/domain/services/expense_age.dart';
@@ -85,10 +86,14 @@ class ExpenseQueueRow extends StatelessWidget {
         ],
       ),
       const SizedBox(height: AppSpacing.xs),
-      _age(),
-      Align(
-        alignment: AlignmentDirectional.centerEnd,
-        child: _actions(context),
+      ExpenseSplitWrap(
+        spacing: AppSpacing.sm,
+        runSpacing: 0,
+        start: Padding(
+          padding: const EdgeInsetsDirectional.only(start: AppSpacing.sm),
+          child: _age(),
+        ),
+        end: _actions(context),
       ),
     ],
   );
@@ -123,7 +128,7 @@ class ExpenseQueueRow extends StatelessWidget {
           expense.title,
           maxLines: maxLines,
           overflow: TextOverflow.ellipsis,
-          style: AppTypography.titleSmall.copyWith(color: AppColors.financeInk),
+          style: AppTypography.depAction.copyWith(color: AppColors.financeInk),
         ),
         const SizedBox(height: AppSpacing.xs / 2),
         Text(
@@ -144,7 +149,8 @@ class ExpenseQueueRow extends StatelessWidget {
 
   Widget _amount() => Text(
     ExpenseRegisterLabels.amount(expense.amountInCents, expense.currency),
-    style: AppTypography.titleSmall.copyWith(
+    style: AppTypography.depAction.copyWith(
+      fontSize: 14.5,
       color: AppColors.financeInk,
       fontWeight: FontWeight.w700,
       fontFeatures: const [FontFeature.tabularFigures()],
@@ -168,14 +174,14 @@ class ExpenseQueueRow extends StatelessWidget {
       children: [
         if (scope.canDecide) ...[
           if (wide)
-            EteeloButton.dangerOutline(
+            ExpensePillButton.row(
+              ink: AppColors.feeStatusDue,
               label: l10n.expenseGestureRefuse,
               icon: Icons.cancel_outlined,
               tooltip: offline,
               onPressed: scope.online
                   ? () => scope.onOpen(expense, refusing: true)
                   : null,
-              fullWidth: false,
             )
           else
             ExpenseRowButton(
@@ -186,14 +192,14 @@ class ExpenseQueueRow extends StatelessWidget {
                   ? () => scope.onOpen(expense, refusing: true)
                   : null,
             ),
-          EteeloButton.primary(
+          ExpensePillButton.row(
+            primary: true,
             label: l10n.expenseGestureApprove,
             icon: Icons.how_to_reg_outlined,
             tooltip: offline,
             onPressed: scope.online
                 ? () => scope.onGesture(expense, ExpenseGesture.approve)
                 : null,
-            fullWidth: false,
           ),
         ] else if (scope.canWrite && scope.isMine(expense)) ...[
           ExpenseRowButton(
@@ -216,6 +222,7 @@ class ExpenseQueueRow extends StatelessWidget {
           ),
         ],
         ExpenseRowButton(
+          face: AppDimensions.depRowButton,
           icon: Icons.visibility_outlined,
           color: AppColors.bleuArdoise,
           fill: AppColors.depFilterOn,

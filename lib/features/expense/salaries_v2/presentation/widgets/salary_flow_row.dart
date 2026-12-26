@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_member.dart';
 import 'package:school_app_flutter/core/components/status/record_sync_pill.dart';
 import 'package:flutter/material.dart';
@@ -79,6 +80,19 @@ class SalaryFlowRow extends StatelessWidget {
         fontFeatures: const [FontFeature.tabularFigures()],
       ),
     );
+    final syncInk = RecordSyncPill.colorOf(flow.syncState);
+    final sync = Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.sm,
+        vertical: AppSpacing.xs / 2,
+      ),
+      decoration: BoxDecoration(
+        color: syncInk.withValues(alpha: 0.08),
+        borderRadius: AppRadius.brPill,
+        border: Border.all(color: syncInk.withValues(alpha: 0.25)),
+      ),
+      child: RecordSyncPill(state: flow.syncState),
+    );
     final eye = ExpenseRowButton(
       icon: Icons.visibility_outlined,
       color: AppColors.bleuArdoise,
@@ -94,7 +108,7 @@ class SalaryFlowRow extends StatelessWidget {
           children: [
             Container(
               padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.md,
+                horizontal: AppDimensions.depFlowPadH,
                 vertical: AppSpacing.sm,
               ),
               decoration: const BoxDecoration(
@@ -120,11 +134,7 @@ class SalaryFlowRow extends StatelessWidget {
                                   spacing: AppSpacing.sm,
                                   runSpacing: AppSpacing.xs,
                                   crossAxisAlignment: WrapCrossAlignment.center,
-                                  children: [
-                                    mode,
-                                    proof,
-                                    RecordSyncPill(state: flow.syncState),
-                                  ],
+                                  children: [mode, proof, sync],
                                 ),
                               ),
                               eye,
@@ -147,7 +157,7 @@ class SalaryFlowRow extends StatelessWidget {
                           const SizedBox(width: AppSpacing.md),
                           amount,
                           const SizedBox(width: AppSpacing.md),
-                          RecordSyncPill(state: flow.syncState),
+                          sync,
                           const SizedBox(width: AppSpacing.sm),
                           eye,
                         ],

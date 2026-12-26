@@ -85,6 +85,7 @@ class ExpenseRowButton extends StatelessWidget {
   final Color fill;
   final String tooltip;
   final VoidCallback? onPressed;
+  final double face;
 
   const ExpenseRowButton({
     super.key,
@@ -93,6 +94,7 @@ class ExpenseRowButton extends StatelessWidget {
     required this.tooltip,
     required this.onPressed,
     this.fill = AppColors.surfaceRaised,
+    this.face = AppDimensions.depRowActionFace,
   });
 
   @override
@@ -105,8 +107,8 @@ class ExpenseRowButton extends StatelessWidget {
       height: AppDimensions.depRowActionSize,
     ),
     icon: Container(
-      width: AppDimensions.depRowActionFace,
-      height: AppDimensions.depRowActionFace,
+      width: face,
+      height: face,
       decoration: BoxDecoration(
         color: fill,
         borderRadius: AppRadius.brSm,

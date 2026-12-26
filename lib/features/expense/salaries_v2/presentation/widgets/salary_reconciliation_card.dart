@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_card_edge.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/money/money.dart';
@@ -38,101 +39,107 @@ class SalaryReconciliationCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onOpen,
-        child: Stack(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(AppSpacing.md),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Wrap(
-                    alignment: WrapAlignment.spaceBetween,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    spacing: AppSpacing.sm,
-                    runSpacing: AppSpacing.xs,
-                    children: [
-                      Text(
-                        SalaryLabels.month(context, r.order.month),
-                        style: AppTypography.titleSmall.copyWith(
-                          color: AppColors.financeInk,
-                        ),
+        child: CustomPaint(
+          foregroundPainter: ExpenseCardEdge(
+            color: SalaryStatusPill.inkOf(r.order.status),
+            radius: AppRadius.brMd,
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.xs,
+                  children: [
+                    Text(
+                      SalaryLabels.month(context, r.order.month),
+                      style: AppTypography.titleSmall.copyWith(
+                        color: AppColors.financeInk,
                       ),
-                      if (r.isReconciled)
-                        Text(
-                          l10n.depSalRecDone,
-                          style: AppTypography.labelSmall.copyWith(
+                    ),
+                    if (r.isReconciled)
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(
+                            Icons.check_circle_outline_rounded,
+                            size: AppDimensions.expenseStatusIconSizeSmall,
                             color: AppColors.feeStatusPaid,
-                            fontWeight: FontWeight.w700,
                           ),
-                        )
-                      else
-                        SalaryStatusPill(status: r.order.status),
-                    ],
-                  ),
-                  const SizedBox(height: AppSpacing.sm),
-                  _line(l10n.depSalRecGross, money(r.grossInCents)),
+                          const SizedBox(width: AppSpacing.xs),
+                          Text(
+                            l10n.depSalRecDone,
+                            style: AppTypography.labelSmall.copyWith(
+                              color: AppColors.feeStatusPaid,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                      )
+                    else
+                      SalaryStatusPill(status: r.order.status),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                _line(l10n.depSalRecGross, money(r.grossInCents)),
+                _line(
+                  l10n.depSalRecAdvances,
+                  minus(r.advancesInCents),
+                  ink: r.advancesInCents == 0 ? null : AppColors.feeStatusDue,
+                ),
+                if (r.otherDeductionsInCents != 0)
                   _line(
-                    l10n.depSalRecAdvances,
-                    minus(r.advancesInCents),
-                    ink: r.advancesInCents == 0 ? null : AppColors.feeStatusDue,
+                    l10n.depSalRecOther,
+                    minus(r.otherDeductionsInCents),
+                    ink: AppColors.feeStatusDue,
                   ),
-                  if (r.otherDeductionsInCents != 0)
-                    _line(
-                      l10n.depSalRecOther,
-                      minus(r.otherDeductionsInCents),
-                      ink: AppColors.feeStatusDue,
+                _line(
+                  l10n.depSalRecNet,
+                  money(r.netInCents),
+                  ink: AppColors.financeInk,
+                  strong: true,
+                ),
+                _line(
+                  l10n.depSalRecPaid,
+                  r.isValidated ? money(r.paidInCents) : l10n.expenseNoValue,
+                ),
+                if (r.remainingInCents > 0)
+                  Container(
+                    margin: const EdgeInsets.only(top: AppSpacing.sm),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.sm,
+                      vertical: AppSpacing.xs,
                     ),
-                  _line(
-                    l10n.depSalRecNet,
-                    money(r.netInCents),
-                    ink: AppColors.financeInk,
-                    strong: true,
-                  ),
-                  _line(
-                    l10n.depSalRecPaid,
-                    r.isValidated ? money(r.paidInCents) : l10n.expenseNoValue,
-                  ),
-                  if (r.remainingInCents > 0)
-                    Container(
-                      margin: const EdgeInsets.only(top: AppSpacing.sm),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: AppSpacing.sm,
-                        vertical: AppSpacing.xs,
-                      ),
-                      decoration: const BoxDecoration(
-                        color: AppColors.feeStatusPartialSoft,
-                        borderRadius: AppRadius.brSm,
-                      ),
-                      child: Text(
-                        l10n.depSalRecLeft(money(r.remainingInCents)),
-                        style: AppTypography.labelSmall.copyWith(
-                          color: AppColors.feeStatusPartialInk,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
+                    decoration: const BoxDecoration(
+                      color: AppColors.feeStatusPartialSoft,
+                      borderRadius: AppRadius.brSm,
                     ),
-                  if (r.hasGap)
-                    Padding(
-                      padding: const EdgeInsets.only(top: AppSpacing.sm),
-                      child: Text(
-                        l10n.depSalRecGap,
-                        style: AppTypography.labelSmall.copyWith(
-                          color: AppColors.feeStatusDue,
-                          fontWeight: FontWeight.w700,
-                        ),
+                    child: Text(
+                      l10n.depSalRecLeft(money(r.remainingInCents)),
+                      style: AppTypography.labelSmall.copyWith(
+                        color: AppColors.feeStatusPartialInk,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
-                ],
-              ),
+                  ),
+                if (r.hasGap)
+                  Padding(
+                    padding: const EdgeInsets.only(top: AppSpacing.sm),
+                    child: Text(
+                      l10n.depSalRecGap,
+                      style: AppTypography.labelSmall.copyWith(
+                        color: AppColors.feeStatusDue,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+              ],
             ),
-            PositionedDirectional(
-              start: 0,
-              top: 0,
-              bottom: 0,
-              width: AppDimensions.depRowEdge,
-              child: ColoredBox(color: SalaryStatusPill.inkOf(r.order.status)),
-            ),
-          ],
+          ),
         ),
       ),
     );

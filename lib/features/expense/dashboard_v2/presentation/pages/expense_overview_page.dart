@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_layout.dart';
 import 'package:school_app_flutter/features/expense/presentation/helpers/expense_navigation.dart';
 import 'package:school_app_flutter/core/widgets/app_page_background.dart';
 import 'package:school_app_flutter/features/expense/register_v2/presentation/helpers/expense_register_address.dart';
@@ -133,6 +134,7 @@ class _ExpenseOverviewScreenState extends State<ExpenseOverviewScreen> {
                 motion: DashboardMotion.v21,
                 child: AppPageBackground(
                   width: PageContentWidth.wide,
+                  topPadding: ExpenseLayout.pageTop(context),
                   child: ExpenseOverviewBody(
                     state: state,
                     cubit: _cubit,

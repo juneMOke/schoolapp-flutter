@@ -5,7 +5,7 @@ import 'package:school_app_flutter/features/expense/dashboard_v2/presentation/wi
 import 'package:school_app_flutter/features/expense/dashboard_v2/presentation/helpers/expense_overview_labels.dart';
 import 'package:school_app_flutter/features/expense/dashboard_v2/domain/expense_overview.dart';
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/results/results_panel.dart';
+import 'package:school_app_flutter/features/expense/dashboard_v2/presentation/widgets/common/expense_overview_panel.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -41,7 +41,7 @@ class ExpenseFamiliesPanel extends StatelessWidget {
       0,
       (max, f) => f.tally.amount > max ? f.tally.amount : max,
     );
-    return ResultsPanel(
+    return ExpenseOverviewPanel(
       icon: Icons.layers_outlined,
       tone: FinDashLook.ink(block.currency),
       toneSoft: FinDashLook.wash(block.currency),

@@ -10530,7 +10530,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get menuExpenses => 'Expenses';
 
   @override
-  String get subMenuExpenseRegister => 'Operating costs';
+  String get subMenuExpenseRegister => 'Expense register';
 
   @override
   String get subMenuExpenseQueue => 'Approvals';
@@ -39418,7 +39418,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String depFormBalance(String amount) {
-    return 'Cash register: $amount available';
+    return 'School cash: $amount available. A numbered voucher will be issued.';
   }
 
   @override
@@ -40357,8 +40357,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depSalCashOutHint => 'to compare with the count';
 
   @override
+  String get depSalCashRepayLead => 'Advance repayment: 0 in the till.';
+
+  @override
   String get depSalCashRepay =>
-      'Advance repayment: 0 in the till. An advance leaves on the day it is granted; its repayment is withheld from pay and reduces the net. Counting it as income too would distort the till.';
+      'An advance leaves on the day it is granted; its repayment is withheld from pay and reduces the net. Counting it as income too would distort the till.';
 
   @override
   String get depSalRecTitle => 'Reconciliation by month';
@@ -40444,8 +40447,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depTdbTitle => 'Money spent';
 
   @override
-  String get depTdbSubtitle =>
-      'What left the school, what is still to pay and what awaits a decision.';
+  String get depTdbYear => 'School year';
 
   @override
   String depTdbRate(String rate) {
@@ -40979,6 +40981,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depValPdfOpen => 'Open the sheet to read the PDF receipt';
 
   @override
+  String get depSheetVoucherAttached => 'Voucher photo attached';
+
+  @override
+  String get depSheetVoucherZoom => 'Tap the photo to enlarge it.';
+
+  @override
   String get depSheetPdfRead => 'Read the receipt';
 
   @override
@@ -41082,20 +41090,19 @@ class AppLocalizationsEn extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count recurring expenses to prepare',
-      one: 'One recurring expense to prepare',
+      one: '1 recurring expense to prepare',
     );
     return '$_temp0';
   }
 
   @override
-  String depRecRow(String title, String amount) {
-    return '$title · $amount';
+  String depRecRowDue(String rhythm, String day, String amount) {
+    return '$rhythm · next on $day · last $amount';
   }
 
   @override
-  String depRecRowDue(String rhythm, String day, String distance) {
-    return '$rhythm · due $day · $distance';
-  }
+  String get depRecDueHint =>
+      'It is due soon: the request is pre-filled, just check and submit it.';
 
   @override
   String depRecMore(int count) {

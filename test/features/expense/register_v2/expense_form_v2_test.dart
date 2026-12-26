@@ -104,6 +104,8 @@ void main() {
   );
 
   Future<void> pick(WidgetTester tester, String from, String to) async {
+    await tester.ensureVisible(find.text(from).last);
+    await tester.pumpAndSettle();
     await tester.tap(find.text(from).last);
     await tester.pumpAndSettle();
     await tester.tap(find.text(to).last);
@@ -133,6 +135,7 @@ void main() {
     expect(find.text('Indiquez le montant demandé.'), findsOneWidget);
     await shootExpense(tester, 'form-erreurs');
 
+    await tester.ensureVisible(find.text('Joindre'));
     await tester.tap(find.text('Joindre'));
     await tester.pumpAndSettle();
     await tester.enterText(field('Intitulé'), 'Craies');

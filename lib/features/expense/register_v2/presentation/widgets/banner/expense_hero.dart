@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/banners/kuba_banner_action.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/expense/domain/services/expense_tiles.dart';
 import 'package:school_app_flutter/features/expense/register_v2/presentation/bloc/expense_register_v2_state.dart';
 import 'package:school_app_flutter/features/expense/register_v2/domain/expense_register_period.dart';
@@ -55,6 +58,7 @@ class ExpenseHero extends StatelessWidget {
     const gap = SizedBox(height: AppSpacing.md);
     return ExpenseHeroFrame(
       overtitle: l10n.depRegOvertitle,
+      foot: AppDimensions.depHeroFoot,
       title: l10n.depRegTitle,
       subtitle: l10n.depRegSubtitle,
       action: onCreate == null
@@ -63,6 +67,15 @@ class ExpenseHero extends StatelessWidget {
               label: l10n.expenseNewAction,
               icon: Icons.add_rounded,
               primary: true,
+              height: AppDimensions.depHeroAction,
+              labelStyle: AppTypography.depAction,
+              glow: const [
+                BoxShadow(
+                  color: AppColors.depActionGlow,
+                  blurRadius: AppSpacing.lg,
+                  offset: Offset(0, AppSpacing.xs),
+                ),
+              ],
               onPressed: onCreate,
             ),
       children: [

@@ -16765,7 +16765,7 @@ abstract class AppLocalizations {
   /// No description provided for @subMenuExpenseRegister.
   ///
   /// In en, this message translates to:
-  /// **'Operating costs'**
+  /// **'Expense register'**
   String get subMenuExpenseRegister;
 
   /// No description provided for @subMenuExpenseQueue.
@@ -58777,7 +58777,7 @@ abstract class AppLocalizations {
   /// No description provided for @depFormBalance.
   ///
   /// In en, this message translates to:
-  /// **'Cash register: {amount} available'**
+  /// **'School cash: {amount} available. A numbered voucher will be issued.'**
   String depFormBalance(String amount);
 
   /// No description provided for @depFormBalanceShort.
@@ -60046,10 +60046,16 @@ abstract class AppLocalizations {
   /// **'to compare with the count'**
   String get depSalCashOutHint;
 
+  /// No description provided for @depSalCashRepayLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance repayment: 0 in the till.'**
+  String get depSalCashRepayLead;
+
   /// No description provided for @depSalCashRepay.
   ///
   /// In en, this message translates to:
-  /// **'Advance repayment: 0 in the till. An advance leaves on the day it is granted; its repayment is withheld from pay and reduces the net. Counting it as income too would distort the till.'**
+  /// **'An advance leaves on the day it is granted; its repayment is withheld from pay and reduces the net. Counting it as income too would distort the till.'**
   String get depSalCashRepay;
 
   /// No description provided for @depSalRecTitle.
@@ -60196,11 +60202,11 @@ abstract class AppLocalizations {
   /// **'Money spent'**
   String get depTdbTitle;
 
-  /// No description provided for @depTdbSubtitle.
+  /// No description provided for @depTdbYear.
   ///
   /// In en, this message translates to:
-  /// **'What left the school, what is still to pay and what awaits a decision.'**
-  String get depTdbSubtitle;
+  /// **'School year'**
+  String get depTdbYear;
 
   /// No description provided for @depTdbRate.
   ///
@@ -60820,6 +60826,18 @@ abstract class AppLocalizations {
   /// **'Open the sheet to read the PDF receipt'**
   String get depValPdfOpen;
 
+  /// No description provided for @depSheetVoucherAttached.
+  ///
+  /// In en, this message translates to:
+  /// **'Voucher photo attached'**
+  String get depSheetVoucherAttached;
+
+  /// No description provided for @depSheetVoucherZoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the photo to enlarge it.'**
+  String get depSheetVoucherZoom;
+
   /// No description provided for @depSheetPdfRead.
   ///
   /// In en, this message translates to:
@@ -60949,20 +60967,20 @@ abstract class AppLocalizations {
   /// No description provided for @depRecDueTitle.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{One recurring expense to prepare} other{{count} recurring expenses to prepare}}'**
+  /// **'{count, plural, =1{1 recurring expense to prepare} other{{count} recurring expenses to prepare}}'**
   String depRecDueTitle(int count);
-
-  /// No description provided for @depRecRow.
-  ///
-  /// In en, this message translates to:
-  /// **'{title} · {amount}'**
-  String depRecRow(String title, String amount);
 
   /// No description provided for @depRecRowDue.
   ///
   /// In en, this message translates to:
-  /// **'{rhythm} · due {day} · {distance}'**
-  String depRecRowDue(String rhythm, String day, String distance);
+  /// **'{rhythm} · next on {day} · last {amount}'**
+  String depRecRowDue(String rhythm, String day, String amount);
+
+  /// No description provided for @depRecDueHint.
+  ///
+  /// In en, this message translates to:
+  /// **'It is due soon: the request is pre-filled, just check and submit it.'**
+  String get depRecDueHint;
 
   /// No description provided for @depRecMore.
   ///

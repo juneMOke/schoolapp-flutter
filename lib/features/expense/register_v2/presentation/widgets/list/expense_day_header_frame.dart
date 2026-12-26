@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -8,6 +7,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_type.dart';
 import 'package:school_app_flutter/features/expense/presentation/widgets/common/expense_type_tag.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_split_wrap.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// L'en-tête d'un jour, commun au Registre et à Validations : flèche, date,
@@ -24,9 +24,8 @@ class ExpenseDayHeaderFrame extends StatelessWidget {
   final Widget middle;
   final Widget amounts;
 
-  /// Le milieu suit la date (Validations) au lieu de tomber dans la colonne
-  /// des états (Registre).
-  final bool inline;
+  /// [middle] se touche : il garde 48 sans grandir la ligne.
+  final bool tappable;
 
   const ExpenseDayHeaderFrame({
     super.key,
@@ -38,7 +37,7 @@ class ExpenseDayHeaderFrame extends StatelessWidget {
     required this.onToggle,
     required this.middle,
     required this.amounts,
-    this.inline = false,
+    this.tappable = false,
   });
 
   @override
@@ -53,9 +52,9 @@ class ExpenseDayHeaderFrame extends StatelessWidget {
       mainAxisSize: shrink ? MainAxisSize.min : MainAxisSize.max,
       children: [
         _Chevron(open: open),
-        const SizedBox(width: AppSpacing.sm),
-        _DateTile(day: day),
-        const SizedBox(width: AppSpacing.sm),
+        const SizedBox(width: AppSpacing.sm + 2),
+        ExpenseDateTile(day: day),
+        const SizedBox(width: AppSpacing.sm + 2),
         Flexible(
           fit: shrink ? FlexFit.loose : FlexFit.tight,
           child: Column(
@@ -63,7 +62,8 @@ class ExpenseDayHeaderFrame extends StatelessWidget {
             children: [
               Text(
                 date,
-                style: AppTypography.titleSmall.copyWith(
+                style: AppTypography.depAction.copyWith(
+                  fontSize: 13.5,
                   color: AppColors.financeInk,
                 ),
               ),
@@ -108,66 +108,44 @@ class ExpenseDayHeaderFrame extends StatelessWidget {
               border: Border(bottom: BorderSide(color: AppColors.border)),
             ),
             constraints: const BoxConstraints(
-              minHeight: AppDimensions.minTouchTarget,
+              minHeight: AppDimensions.depDayRow,
             ),
+            alignment: Alignment.center,
             padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.md,
-              vertical: AppSpacing.sm,
+              horizontal: AppSpacing.lg,
+              vertical: AppSpacing.xs,
             ),
             child: LayoutBuilder(
               builder: (context, box) {
-                if (box.maxWidth < AppBreakpoints.detailCompactMax) {
+                if (box.maxWidth < AppDimensions.depHeroBeside) {
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      const SizedBox(height: AppSpacing.tight),
                       title(),
-                      const SizedBox(height: AppSpacing.sm),
-                      if (inline) ...[
-                        middle,
-                        Align(
-                          alignment: AlignmentDirectional.centerEnd,
-                          child: amounts,
-                        ),
-                      ] else
-                        Wrap(
-                          alignment: WrapAlignment.spaceBetween,
-                          runSpacing: AppSpacing.xs,
-                          crossAxisAlignment: WrapCrossAlignment.center,
-                          children: [middle, amounts],
-                        ),
+                      if (!tappable) const SizedBox(height: AppSpacing.sm),
+                      ExpenseSplitWrap(
+                        spacing: AppSpacing.md,
+                        runSpacing: AppSpacing.tight,
+                        start: middle,
+                        end: amounts,
+                      ),
+                      if (!tappable) const SizedBox(height: AppSpacing.tight),
                     ],
                   );
                 }
-                if (inline) {
-                  return Row(
+                return ExpenseSplitWrap(
+                  spacing: AppSpacing.md,
+                  runSpacing: AppSpacing.tight,
+                  start: Row(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      Expanded(
-                        child: Row(
-                          children: [
-                            Flexible(child: title(shrink: true)),
-                            const SizedBox(width: AppSpacing.md),
-                            middle,
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: AppSpacing.md),
-                      amounts,
+                      Flexible(child: title(shrink: true)),
+                      const SizedBox(width: AppSpacing.sm + 2),
+                      middle,
                     ],
-                  );
-                }
-                return Row(
-                  children: [
-                    Expanded(flex: AppDimensions.depColExpense, child: title()),
-                    const SizedBox(width: AppSpacing.md),
-                    Expanded(flex: AppDimensions.depColType, child: middle),
-                    Expanded(
-                      flex: AppDimensions.depColExpense,
-                      child: Align(
-                        alignment: AlignmentDirectional.centerEnd,
-                        child: amounts,
-                      ),
-                    ),
-                  ],
+                  ),
+                  end: amounts,
                 );
               },
             ),
@@ -209,10 +187,11 @@ class _Chevron extends StatelessWidget {
   }
 }
 
-class _DateTile extends StatelessWidget {
+/// La pastille d'un jour : son chiffre, son mois court.
+class ExpenseDateTile extends StatelessWidget {
   final DateTime day;
 
-  const _DateTile({required this.day});
+  const ExpenseDateTile({super.key, required this.day});
 
   @override
   Widget build(BuildContext context) {
@@ -225,7 +204,7 @@ class _DateTile extends StatelessWidget {
     return ExcludeSemantics(
       child: Container(
         width: AppDimensions.depDayTile,
-        padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs / 2),
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs - 1),
         decoration: BoxDecoration(
           color: AppColors.surfaceRaised,
           borderRadius: AppRadius.brSm,
@@ -236,7 +215,8 @@ class _DateTile extends StatelessWidget {
           children: [
             Text(
               '${day.day}',
-              style: AppTypography.titleSmall.copyWith(
+              style: AppTypography.depAction.copyWith(
+                height: 1.2,
                 color: AppColors.financeInk,
                 fontWeight: FontWeight.w700,
               ),
@@ -245,7 +225,7 @@ class _DateTile extends StatelessWidget {
               fit: BoxFit.scaleDown,
               child: Text(
                 month.toUpperCase(),
-                style: AppTypography.labelSmall.copyWith(
+                style: AppTypography.depMonth.copyWith(
                   color: AppColors.terreCuiteDark,
                   fontWeight: FontWeight.w700,
                 ),

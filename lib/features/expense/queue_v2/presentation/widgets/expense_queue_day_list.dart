@@ -81,11 +81,11 @@ class ExpenseQueueDayList extends StatelessWidget {
           types: scope.types,
           open: open,
           onToggle: () => onToggleDay(day),
-          inline: true,
+          tappable: _requests && scope.canDecide,
           middle: _middle(l10n, day),
           amounts: Text(
             ExpenseRegisterLabels.tallies(day.totals),
-            style: AppTypography.finance.copyWith(
+            style: AppTypography.resultsBannerControl.copyWith(
               color: AppColors.financeInk,
               fontWeight: FontWeight.w700,
             ),
@@ -112,10 +112,15 @@ class ExpenseQueueDayList extends StatelessWidget {
             style: TextButton.styleFrom(
               minimumSize: const Size(0, AppDimensions.minTouchTarget),
               foregroundColor: AppColors.bleuArdoise,
+              visualDensity: VisualDensity.standard,
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+              textStyle: AppTypography.bodySmall.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
             ),
             icon: Icon(
               selected ? Icons.close_rounded : Icons.check_rounded,
-              size: AppDimensions.detailMiniIconSize,
+              size: AppDimensions.expenseStatusIconSizeSmall,
             ),
             label: Text(
               selected ? l10n.depValUnselectDay : l10n.depValSelectDay,
@@ -151,7 +156,7 @@ class ExpenseQueueDayList extends StatelessWidget {
     width: double.infinity,
     color: AppColors.rtbGroupSurface,
     child: Padding(
-      padding: EdgeInsets.all(wide ? AppSpacing.md : AppSpacing.sm),
+      padding: EdgeInsets.all(wide ? AppSpacing.gridGap : AppSpacing.sm),
       child: LayoutBuilder(
         builder: (context, box) {
           final two =
@@ -215,9 +220,10 @@ class _Late extends StatelessWidget {
           const SizedBox(width: AppSpacing.xs),
           Text(
             AppLocalizations.of(context)!.depValLateCount(count),
-            style: AppTypography.labelSmall.copyWith(
+            style: AppTypography.depMicro.copyWith(
+              height: 1.2,
               color: AppColors.feeStatusDue,
-              fontWeight: FontWeight.w700,
+              fontWeight: FontWeight.w600,
             ),
           ),
         ],

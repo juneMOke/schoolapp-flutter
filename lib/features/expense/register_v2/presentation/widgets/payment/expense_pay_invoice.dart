@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_pill_button.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_paper_line.dart';
 import 'package:school_app_flutter/core/capture/captured_document.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_sheet_card.dart';
 
 /// Une pièce facultative à joindre : vignette, pourquoi elle sert, un bouton.
@@ -21,6 +20,9 @@ class ExpenseAttachmentPicker extends StatelessWidget {
   final String? error;
   final VoidCallback onCapture;
 
+  /// Sous la pièce, dans le même cadre : ce qui l'accompagne.
+  final Widget? below;
+
   const ExpenseAttachmentPicker({
     super.key,
     required this.title,
@@ -30,88 +32,47 @@ class ExpenseAttachmentPicker extends StatelessWidget {
     required this.document,
     required this.onCapture,
     this.error,
+    this.below,
   });
 
   @override
   Widget build(BuildContext context) {
     final document = this.document;
     final error = this.error;
+    final line = ExpensePaperLine(
+      thumb: ExpensePaperThumb(
+        size: AppDimensions.depFormThumb,
+        icon: document == null
+            ? Icons.no_photography_outlined
+            : Icons.picture_as_pdf_outlined,
+        image: document != null && document.mimeType.isImage
+            ? Image.memory(
+                document.bytes,
+                fit: BoxFit.cover,
+                errorBuilder: (_, _, _) => const Icon(Icons.image_outlined),
+              )
+            : null,
+      ),
+      title: TextSpan(text: title),
+      hint: error ?? hint,
+      hintColor: error == null ? null : AppColors.error,
+      action: ExpensePillButton.dialog(
+        label: document == null ? addLabel : replaceLabel,
+        icon: Icons.photo_camera_outlined,
+        onPressed: onCapture,
+      ),
+    );
+    final below = this.below;
     return ExpenseSheetCard(
       alert: error != null,
-      child: Wrap(
-        alignment: WrapAlignment.spaceBetween,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        spacing: AppSpacing.md,
-        runSpacing: AppSpacing.sm,
-        children: [
-          ConstrainedBox(
-            constraints: const BoxConstraints(
-              maxWidth: AppDimensions.depFilterMenuWideWidth,
+      fill: below == null ? AppColors.depDialogBody : AppColors.depPaper,
+      child: below == null
+          ? line
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: AppSpacing.sm,
+              children: [line, below],
             ),
-            child: Row(
-              children: [
-                _Thumb(document: document),
-                const SizedBox(width: AppSpacing.md),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(title, style: AppTypography.labelLarge),
-                      Text(
-                        error ?? hint,
-                        style: AppTypography.bodySmall.copyWith(
-                          color: error != null
-                              ? AppColors.error
-                              : AppColors.textSecondary,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-          EteeloButton.secondary(
-            label: document == null ? addLabel : replaceLabel,
-            icon: Icons.photo_camera_outlined,
-            onPressed: onCapture,
-            fullWidth: false,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _Thumb extends StatelessWidget {
-  final CapturedDocument? document;
-
-  const _Thumb({required this.document});
-
-  @override
-  Widget build(BuildContext context) {
-    final document = this.document;
-    final icon = Icon(
-      document == null
-          ? Icons.no_photography_outlined
-          : Icons.picture_as_pdf_outlined,
-      color: AppColors.textMuted,
-    );
-    return ClipRRect(
-      borderRadius: AppRadius.brMd,
-      child: ColoredBox(
-        color: AppColors.surfaceAlt,
-        child: SizedBox.square(
-          dimension: AppDimensions.depSheetThumb,
-          child: document != null && document.mimeType.isImage
-              ? Image.memory(
-                  document.bytes,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, _, _) => const Icon(Icons.image_outlined),
-                )
-              : icon,
-        ),
-      ),
     );
   }
 }

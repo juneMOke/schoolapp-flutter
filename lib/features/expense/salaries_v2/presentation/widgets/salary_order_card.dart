@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_dashed_line.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_card_edge.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_pill_button.dart';
 import 'package:school_app_flutter/core/components/motion/et_hover_lift.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/money/money.dart';
@@ -7,7 +10,6 @@ import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/list/expense_row_actions_v2.dart';
 import 'package:school_app_flutter/features/expense/salaries_v2/domain/salary_order.dart';
 import 'package:school_app_flutter/features/expense/salaries_v2/presentation/helpers/salary_labels.dart';
@@ -34,35 +36,35 @@ class SalaryOrderCard extends StatelessWidget {
     final edge = SalaryStatusPill.inkOf(order.status);
     return EtHoverLift(
       borderRadius: AppRadius.brCard,
-      builder: (context, _) => Container(
-        clipBehavior: Clip.antiAlias,
-        decoration: BoxDecoration(
-          color: order.isValidated
-              ? AppColors.surfaceRaised
-              : AppColors.rtbGroupSurface,
-          borderRadius: AppRadius.brCard,
-          border: Border.all(color: AppColors.border),
+      builder: (context, _) => CustomPaint(
+        foregroundPainter: ExpenseCardEdge(
+          color: edge,
+          radius: AppRadius.brCard,
         ),
-        child: Stack(
-          children: [
-            Material(
-              type: MaterialType.transparency,
-              child: InkWell(
-                onTap: onOpen,
-                child: Padding(
-                  padding: const EdgeInsets.all(AppSpacing.md),
-                  child: _content(context),
+        child: Container(
+          clipBehavior: Clip.antiAlias,
+          decoration: BoxDecoration(
+            color: order.isValidated
+                ? AppColors.surfaceRaised
+                : AppColors.rtbGroupSurface,
+            borderRadius: AppRadius.brCard,
+            border: Border.all(color: AppColors.border),
+          ),
+          child: Material(
+            type: MaterialType.transparency,
+            child: InkWell(
+              onTap: onOpen,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.lg,
+                  AppSpacing.gridGap,
+                  AppSpacing.lg,
+                  AppSpacing.gridGap,
                 ),
+                child: _content(context),
               ),
             ),
-            PositionedDirectional(
-              start: 0,
-              top: 0,
-              bottom: 0,
-              width: AppDimensions.depRowEdge,
-              child: ColoredBox(color: edge),
-            ),
-          ],
+          ),
         ),
       ),
     );
@@ -87,7 +89,7 @@ class SalaryOrderCard extends StatelessWidget {
                 SalaryLabels.month(context, order.month),
                 style: AppTypography.serifTitle.copyWith(
                   color: AppColors.financeInk,
-                  fontSize: AppDimensions.feBannerTitleCompact,
+                  fontSize: 16,
                 ),
               ),
             ),
@@ -97,7 +99,7 @@ class SalaryOrderCard extends StatelessWidget {
         ),
         Text(
           l10n.depSalOrderRef(order.reference, order.agents.length),
-          style: small,
+          style: small.copyWith(fontFamily: 'Roboto Mono'),
         ),
         const SizedBox(height: AppSpacing.sm),
         // Les agents soldés se comptent une fois, pas une par devise.
@@ -111,20 +113,22 @@ class SalaryOrderCard extends StatelessWidget {
               fontWeight: FontWeight.w600,
             ),
           ),
-        const Divider(height: AppSpacing.lg, color: AppColors.border),
+        const ExpenseDashedLine(),
         Wrap(
           alignment: WrapAlignment.end,
           spacing: AppSpacing.sm,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             if (order.isOpen && canPay)
-              EteeloButton.primary(
+              ExpensePillButton.row(
+                primary: true,
+                squared: true,
                 label: l10n.depSalPayOut,
                 icon: Icons.payments_outlined,
                 onPressed: onOpen,
-                fullWidth: false,
               ),
             ExpenseRowButton(
+              face: AppDimensions.depRowButton,
               icon: Icons.visibility_outlined,
               color: AppColors.bleuArdoise,
               fill: AppColors.depFilterOn,
@@ -152,7 +156,8 @@ class SalaryOrderCard extends StatelessWidget {
         children: [
           Text(
             money(order.net[currency] ?? 0),
-            style: AppTypography.titleLarge.copyWith(
+            style: AppTypography.depTileFigure.copyWith(
+              fontSize: 24,
               color: order.isValidated
                   ? AppColors.financeInk
                   : AppColors.textSecondary,

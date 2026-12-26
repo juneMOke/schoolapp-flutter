@@ -73,7 +73,7 @@ class _ExpenseFamilyRowState extends State<ExpenseFamilyRow> {
         family.types.any((t) => t.code == _miscCode);
     return AnimatedContainer(
       duration: still ? Duration.zero : AppMotion.medium,
-      margin: const EdgeInsets.symmetric(vertical: AppSpacing.xs / 2),
+      margin: EdgeInsets.zero,
       decoration: BoxDecoration(
         color: _open ? AppColors.depDayOpen : AppColors.surfaceRaised,
         borderRadius: AppRadius.brMd,
@@ -88,12 +88,12 @@ class _ExpenseFamilyRowState extends State<ExpenseFamilyRow> {
               onTap: onTap,
               borderRadius: AppRadius.brMd,
               child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.sm),
+                padding: const EdgeInsets.all(AppSpacing.sm + 2),
                 child: Row(
                   children: [
                     Container(
-                      width: AppDimensions.depRowActionFace,
-                      height: AppDimensions.depRowActionFace,
+                      width: AppDimensions.depTdbFamilyIcon,
+                      height: AppDimensions.depTdbFamilyIcon,
                       decoration: BoxDecoration(
                         color: ink,
                         borderRadius: AppRadius.brSm,
@@ -104,7 +104,7 @@ class _ExpenseFamilyRowState extends State<ExpenseFamilyRow> {
                         color: AppColors.textOnDark,
                       ),
                     ),
-                    const SizedBox(width: AppSpacing.sm),
+                    const SizedBox(width: AppSpacing.sm + 2),
                     Expanded(
                       child: LayoutBuilder(
                         builder: (context, box) {
@@ -129,7 +129,7 @@ class _ExpenseFamilyRowState extends State<ExpenseFamilyRow> {
                         },
                       ),
                     ),
-                    const SizedBox(width: AppSpacing.xs),
+                    const SizedBox(width: AppSpacing.sm + 2),
                     AnimatedRotation(
                       turns: _open ? 0.5 : 0,
                       duration: still ? Duration.zero : AppMotion.medium,
@@ -187,7 +187,8 @@ class _ExpenseFamilyRowState extends State<ExpenseFamilyRow> {
         children: [
           Text(
             _family.label,
-            style: AppTypography.titleSmall.copyWith(
+            style: AppTypography.depTdbTitle.copyWith(
+              fontSize: 13.5,
               color: AppColors.financeInk,
             ),
           ),
@@ -197,7 +198,7 @@ class _ExpenseFamilyRowState extends State<ExpenseFamilyRow> {
                 l10n.depTdbAccounts(accounts),
               l10n.depTdbTileOutDetail(_family.tally.count),
             ].join(' · '),
-            style: AppTypography.labelSmall.copyWith(
+            style: AppTypography.depMicro.copyWith(
               color: AppColors.textMutedAa,
             ),
           ),
@@ -243,7 +244,7 @@ class _ExpenseFamilyRowState extends State<ExpenseFamilyRow> {
     children: [
       Text(
         ExpenseRegisterLabels.amount(_family.tally.amount, widget.currency),
-        style: AppTypography.titleSmall.copyWith(
+        style: AppTypography.depTdbTitle.copyWith(
           color: AppColors.financeInk,
           fontWeight: FontWeight.w700,
           fontFeatures: const [FontFeature.tabularFigures()],
@@ -251,7 +252,10 @@ class _ExpenseFamilyRowState extends State<ExpenseFamilyRow> {
       ),
       Text(
         l10n.depTdbPercent(_family.sharePercent),
-        style: AppTypography.labelSmall.copyWith(color: AppColors.textMutedAa),
+        style: AppTypography.depMicro.copyWith(
+          height: 1.2,
+          color: AppColors.textMutedAa,
+        ),
       ),
     ],
   );

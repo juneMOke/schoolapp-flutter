@@ -52,7 +52,7 @@ class ExpenseQueueV2Body extends StatelessWidget {
         onToPay: onToPay,
         onVisa: cubit.setVisa,
       ),
-      const SizedBox(height: AppSpacing.lg),
+      const SizedBox(height: AppDimensions.depBlockGap),
       ..._content(context),
     ],
   );
@@ -108,7 +108,7 @@ class ExpenseQueueV2Body extends StatelessWidget {
   Widget _header(Widget toolbar, List<Expense> selected) => Padding(
     padding: const EdgeInsets.symmetric(
       horizontal: AppSpacing.md,
-      vertical: AppSpacing.sm,
+      vertical: AppSpacing.tight,
     ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -8,7 +9,6 @@ import 'package:school_app_flutter/features/expense/salaries_v2/domain/salaries_
 import 'package:school_app_flutter/features/expense/salaries_v2/domain/salary_flow.dart';
 import 'package:school_app_flutter/features/expense/salaries_v2/presentation/helpers/salary_labels.dart';
 import 'package:school_app_flutter/features/expense/salaries_v2/presentation/widgets/salary_panel.dart';
-import 'package:school_app_flutter/features/payroll/presentation/helpers/payroll_tone.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// La caisse du jour (R8) : salaires + avances en espèces = sortie de caisse.
@@ -76,14 +76,47 @@ class SalaryCashPanel extends StatelessWidget {
             },
           ),
           const SizedBox(height: AppSpacing.md),
-          PayrollTone.submitted.notice(
-            l10n.depSalCashRepay,
-            icon: Icons.info_outline,
-          ),
+          _repay(l10n),
         ],
       ),
     );
   }
+
+  Widget _repay(AppLocalizations l10n) => Container(
+    padding: const EdgeInsets.all(AppSpacing.md),
+    decoration: BoxDecoration(
+      color: AppColors.feeStatusPartialSoft.withValues(alpha: 0.5),
+      borderRadius: AppRadius.brMd,
+      border: Border.all(color: AppColors.orDoux.withValues(alpha: 0.35)),
+    ),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Icon(
+          Icons.info_outline,
+          size: AppDimensions.depRowActionIcon,
+          color: AppColors.feeStatusPartialInk,
+        ),
+        const SizedBox(width: AppSpacing.sm),
+        Expanded(
+          child: Text.rich(
+            TextSpan(
+              children: [
+                TextSpan(
+                  text: '${l10n.depSalCashRepayLead} ',
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+                TextSpan(text: l10n.depSalCashRepay),
+              ],
+            ),
+            style: AppTypography.bodySmall.copyWith(
+              color: AppColors.textSecondary,
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
 
   Widget _sign(String sign) => Padding(
     padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
@@ -101,7 +134,12 @@ class SalaryCashPanel extends StatelessWidget {
       Container(
         padding: const EdgeInsets.all(AppSpacing.md),
         decoration: BoxDecoration(
-          color: total ? AppColors.bleuProfond : AppColors.rtbGroupSurface,
+          color: total ? null : AppColors.rtbGroupSurface,
+          gradient: total
+              ? const LinearGradient(
+                  colors: [AppColors.bleuProfond, AppColors.bleuArdoise],
+                )
+              : null,
           borderRadius: AppRadius.brMd,
           border: total ? null : Border.all(color: AppColors.border),
         ),
@@ -110,20 +148,20 @@ class SalaryCashPanel extends StatelessWidget {
           children: [
             Text(
               label,
-              style: AppTypography.labelSmall.copyWith(
+              style: AppTypography.bodySmall.copyWith(
                 color: total ? AppColors.orDoux : AppColors.textMutedAa,
               ),
             ),
             Text(
               amount,
-              style: AppTypography.titleLarge.copyWith(
+              style: AppTypography.depTdbFigure.copyWith(
                 color: total ? AppColors.kubaBannerOn : AppColors.financeInk,
                 fontWeight: FontWeight.w700,
               ),
             ),
             Text(
               hint,
-              style: AppTypography.labelSmall.copyWith(
+              style: AppTypography.bodySmall.copyWith(
                 color: total
                     ? AppColors.kubaBannerOnMuted
                     : AppColors.textMutedAa,

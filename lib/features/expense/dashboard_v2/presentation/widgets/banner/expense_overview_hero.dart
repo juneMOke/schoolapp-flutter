@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/core/formatters/long_date_format.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_layout.dart';
 import 'package:school_app_flutter/features/expense/dashboard_v2/domain/expense_overview.dart';
 import 'package:school_app_flutter/features/expense/presentation/helpers/expense_money_text.dart';
 import 'package:school_app_flutter/features/expense/dashboard_v2/presentation/helpers/expense_overview_labels.dart';
@@ -38,18 +40,18 @@ class ExpenseOverviewHero extends StatelessWidget {
     final overview = state.overview;
     final rate = state.local.usdToCdf;
     final range = state.range;
-    const gap = SizedBox(height: AppSpacing.md);
+    final gap = SizedBox(
+      height: ExpenseLayout.isNarrow(context) ? AppSpacing.md : AppSpacing.lg,
+    );
     return ExpenseHeroFrame(
+      foot: AppSpacing.lg,
       overtitle: overview == null
           ? l10n.depTdbOverPlain
           : l10n.depTdbOver(overview.context.schoolYear),
       title: l10n.depTdbTitle,
-      subtitle: l10n.depTdbSubtitle,
       action: rate == null
           ? null
-          : _RateChip(
-              label: l10n.depTdbRate('1 \$ = ${ExpenseMoneyText.rate(rate)}'),
-            ),
+          : _RateChip(rate: '1 \$ = ${ExpenseMoneyText.rate(rate)}'),
       children: [
         gap,
         ExpensePeriodTabs(
@@ -58,6 +60,10 @@ class ExpenseOverviewHero extends StatelessWidget {
           today: state.today,
           yearStart: state.local.yearStart,
           overridden: false,
+          yearLabel: l10n.depTdbYear,
+          yearWindow: range == null
+              ? null
+              : l10n.finDashWindowSchoolYear(formatLongDay(range.from, l10n)),
           onChanged: onPeriod,
         ),
         if (overview != null) ...[
@@ -76,6 +82,7 @@ class ExpenseOverviewHero extends StatelessWidget {
     final oldest = toDate.toPay.oldestDays;
     return [
       ExpenseTileFace(
+        large: true,
         icon: Icons.payments_outlined,
         edge: AppColors.depTileDisbursed,
         label: l10n.depTdbTileOut,
@@ -91,6 +98,7 @@ class ExpenseOverviewHero extends StatelessWidget {
         ].join(' · '),
       ),
       ExpenseTileFace(
+        large: true,
         icon: Icons.how_to_reg_outlined,
         edge: AppColors.depTileToPay,
         label: l10n.depTdbTileToPay,
@@ -103,6 +111,7 @@ class ExpenseOverviewHero extends StatelessWidget {
         onTap: onToPay,
       ),
       ExpenseTileFace(
+        large: true,
         icon: Icons.schedule,
         edge: AppColors.depTilePending,
         label: l10n.depTdbTilePending,
@@ -112,6 +121,7 @@ class ExpenseOverviewHero extends StatelessWidget {
         onTap: onPending,
       ),
       ExpenseTileFace(
+        large: true,
         icon: Icons.approval_outlined,
         edge: AppColors.depTileToVisa,
         label: l10n.depTdbTileVisa,
@@ -127,41 +137,58 @@ class ExpenseOverviewHero extends StatelessWidget {
 }
 
 class _RateChip extends StatelessWidget {
-  final String label;
+  final String rate;
 
-  const _RateChip({required this.label});
+  const _RateChip({required this.rate});
 
   @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      color: AppColors.kubaBannerTile,
-      borderRadius: AppRadius.brPill,
-      border: Border.all(color: AppColors.calendarBannerTileBorder),
-    ),
-    child: Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.md,
-        vertical: AppSpacing.tight,
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(
-            Icons.currency_exchange_rounded,
-            size: AppDimensions.detailMiniIconSize,
-            color: AppColors.orDoux,
+  Widget build(BuildContext context) {
+    final name = AppLocalizations.of(context)!.depTdbRate('').trim();
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.sm),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: AppColors.kubaBannerTile,
+          borderRadius: AppRadius.brPill,
+          border: Border.all(color: AppColors.calendarBannerTileBorder),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.md,
+            vertical: AppSpacing.tight,
           ),
-          const SizedBox(width: AppSpacing.tight),
-          Flexible(
-            child: Text(
-              label,
-              style: AppTypography.bodySmall.copyWith(
-                color: AppColors.kubaBannerOn,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(
+                Icons.currency_exchange_rounded,
+                size: AppDimensions.detailMiniIconSize,
+                color: AppColors.orDoux,
               ),
-            ),
+              const SizedBox(width: AppSpacing.tight),
+              Flexible(
+                child: Text.rich(
+                  TextSpan(
+                    text: '$name  ',
+                    children: [
+                      TextSpan(
+                        text: rate,
+                        style: const TextStyle(
+                          color: AppColors.kubaBannerOn,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                  style: AppTypography.depControl.copyWith(
+                    color: AppColors.kubaBannerOnMuted,
+                  ),
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }

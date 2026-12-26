@@ -1695,6 +1695,14 @@ class AppColors {
   static const depTilePending = Color(0xFFF1B5A8);
   static const depTileToVisa = Color(0xFFF0CF9A);
   static const depTileActive = Color(0x33FFFFFF);
+  static const depDialogBody = Color(0xFFF6F8FB);
+  static const depDialogLine = Color(0xFFE6E9ED);
+  static const depMobileMoney = Color(0xFF2E6F8F);
+  static const depPaper = Color(0xFFFBF8F1);
+  static const depReminderWash = Color(0xFFE6EFF6);
+  static const depReminderBorder = Color(0xFFCFE0EA);
+  static const depPillBorder = Color(0xFFB9CDD9);
+  static const depActionGlow = Color(0x59B85C2B);
   static const depDayOpen = Color(0xFFEFF5F9);
   static const depDayTrack = Color(0xFFEDEFF1);
   static const depFilterOn = Color(0xFFE9F1F6);

@@ -1,15 +1,15 @@
+import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_sheet_card.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_dialog_frame.dart';
 import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/form/expense_form_chrome.dart';
 import 'package:school_app_flutter/features/expense/presentation/widgets/common/expense_section_note.dart';
 import 'package:school_app_flutter/core/components/motion/et_confirm_overlay.dart';
 import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_stamped_body.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/capture/captured_document.dart';
-import 'package:school_app_flutter/core/components/dialogs/eteelo_adaptive_dialog.dart';
-import 'package:school_app_flutter/core/components/dialogs/eteelo_dialog_body.dart';
 import 'package:school_app_flutter/core/components/keyboard/eteelo_submit_shortcut.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/money/exchange_rate.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_enums.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_type.dart';
 import 'package:school_app_flutter/features/expense/presentation/helpers/expense_declaration_form_state.dart';
@@ -78,7 +78,7 @@ class ExpenseFormV2Dialog extends StatefulWidget {
   static Future<ExpenseFormOutcome?> show(
     BuildContext context,
     ExpenseFormV2Dialog dialog,
-  ) => showEteeloAdaptiveDialog<ExpenseFormOutcome>(
+  ) => showExpenseDialog<ExpenseFormOutcome>(
     context: context,
     barrierDismissible: false,
     builder: (_) => dialog,
@@ -201,50 +201,31 @@ class _ExpenseFormV2DialogState extends State<ExpenseFormV2Dialog> {
     final onSubmit = widget.types.isEmpty || _busy ? null : _submit;
     return PopScope(
       canPop: !_busy,
-      child: EteeloAdaptiveDialog(
-        maxWidth: AppDimensions.depSheetMaxWidth,
-        clipBehavior: Clip.antiAlias,
-        insetPadding: const EdgeInsets.all(AppSpacing.lg),
-        child: EteeloSubmitShortcut(
+      child: ExpenseDialogFrame(
+        footPad: AppSpacing.md,
+        maxWidth: AppDimensions.depFormMaxWidth,
+        wrap: (child) => EteeloSubmitShortcut(
           onSubmit: onSubmit,
           onCancel: () => Navigator.of(context).maybePop(),
-          child: ExpenseStampedBody(
-            busy: _busy,
-            stamp: _stamp(),
-            child: EteeloDialogBody(
-              header: ExpenseFormHeader(
-                seed: widget.seed,
-                declaring: _declaring,
-                resending: widget.resending,
-              ),
-              body: Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.md,
-                  AppSpacing.md,
-                  AppSpacing.md,
-                  0,
-                ),
-                child: _fields(),
-              ),
-              footer: [
-                if (_failed)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.md,
-                    ),
-                    child: ExpenseSectionNote(
-                      text: AppLocalizations.of(context)!.expenseWriteFailed,
-                    ),
-                  ),
-                ExpenseFormFooter(
-                  edit: widget.seed.isEdit,
-                  declaring: _declaring,
-                  resending: widget.resending,
-                  onSubmit: onSubmit,
-                ),
-              ],
-            ),
-          ),
+          child: ExpenseStampedBody(busy: _busy, stamp: _stamp(), child: child),
+        ),
+        header: ExpenseFormHeader(
+          seed: widget.seed,
+          declaring: _declaring,
+          resending: widget.resending,
+        ),
+        body: ExpenseSheetCard(child: _fields()),
+        notice: _failed
+            ? ExpenseSectionNote(
+                text: AppLocalizations.of(context)!.expenseWriteFailed,
+              )
+            : null,
+        actions: ExpenseFormFooter.actions(
+          context,
+          edit: widget.seed.isEdit,
+          declaring: _declaring,
+          resending: widget.resending,
+          onSubmit: onSubmit,
         ),
       ),
     );

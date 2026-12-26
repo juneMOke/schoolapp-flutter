@@ -36,7 +36,7 @@ class ExpenseDayHeaderV2 extends StatelessWidget {
     open: open,
     onToggle: onToggle,
     middle: Wrap(
-      spacing: AppSpacing.sm,
+      spacing: AppSpacing.sm + 2,
       runSpacing: AppSpacing.xs,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
@@ -75,9 +75,10 @@ class _Pending extends StatelessWidget {
           const SizedBox(width: AppSpacing.xs),
           Text(
             AppLocalizations.of(context)!.depRegPendingCount(count),
-            style: AppTypography.labelSmall.copyWith(
+            style: AppTypography.depMicro.copyWith(
+              height: 1.2,
               color: AppColors.feeStatusPartialInk,
-              fontWeight: FontWeight.w700,
+              fontWeight: FontWeight.w600,
             ),
           ),
         ],
@@ -141,9 +142,7 @@ class _Amounts extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final muted = AppTypography.bodySmall.copyWith(
-      color: AppColors.textMutedAa,
-    );
+    final muted = AppTypography.depMicro.copyWith(color: AppColors.textMutedAa);
     if (day.hasNoAmount) return Text(l10n.depRegDayNothing, style: muted);
     Widget part(String word, Map<String, ExpenseTally> sums, Color ink) =>
         Text.rich(
@@ -152,7 +151,7 @@ class _Amounts extends StatelessWidget {
               TextSpan(text: '$word  '),
               TextSpan(
                 text: ExpenseRegisterLabels.tallies(sums),
-                style: AppTypography.finance.copyWith(
+                style: AppTypography.resultsBannerControl.copyWith(
                   color: ink,
                   fontWeight: FontWeight.w700,
                 ),

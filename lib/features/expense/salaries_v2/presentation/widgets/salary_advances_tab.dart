@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/features/expense/salaries_v2/presentation/widgets/salary_advance_line.dart';
 import 'package:school_app_flutter/features/expense/salaries_v2/presentation/widgets/salary_cash_panel.dart';
 import 'package:school_app_flutter/features/expense/salaries_v2/presentation/widgets/salary_reconciliation_card.dart';
@@ -62,15 +63,23 @@ class SalaryAdvancesTab extends StatelessWidget {
                   label: l10n.depSalAdvEmpty,
                   description: l10n.depSalAdvEmptyHint,
                 )
-              : Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    for (final (i, flow) in view.advances.indexed) ...[
-                      if (i > 0)
-                        const Divider(height: 1, color: AppColors.border),
-                      _advance(l10n, flow),
+              : Material(
+                  color: AppColors.surfaceRaised,
+                  clipBehavior: Clip.antiAlias,
+                  shape: const RoundedRectangleBorder(
+                    borderRadius: AppRadius.brMd,
+                    side: BorderSide(color: AppColors.border),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (final (i, flow) in view.advances.indexed) ...[
+                        if (i > 0)
+                          const Divider(height: 1, color: AppColors.border),
+                        _advance(l10n, flow),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
         ),
       ],
@@ -118,7 +127,10 @@ class SalaryAdvancesTab extends StatelessWidget {
     return InkWell(
       onTap: () => onOpenAgent(id),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.md,
+          vertical: AppSpacing.sm,
+        ),
         child: Row(
           children: [
             SalaryAvatar(

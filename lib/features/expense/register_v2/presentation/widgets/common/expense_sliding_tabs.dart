@@ -1,5 +1,7 @@
-import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_elevation.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_sliding_row.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_layout.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -25,7 +27,7 @@ class ExpenseSlidingTab<T> {
   });
 }
 
-/// Des onglets de même largeur ; le fond blanc glisse sous l'onglet choisi
+/// Des onglets à leur largeur ; le fond blanc glisse sous l'onglet choisi
 /// (M2, M3). [dark] : posés sur le bandeau bleu.
 class ExpenseSlidingTabs<T> extends StatelessWidget {
   final List<ExpenseSlidingTab<T>> tabs;
@@ -42,79 +44,73 @@ class ExpenseSlidingTabs<T> extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, box) =>
-        _bar(context, box.maxWidth < AppBreakpoints.detailCompactMax),
-  );
-
-  /// Ce que pèse un onglet serré, en caractères : son libellé, ses signes.
-  static int _weight(ExpenseSlidingTab<Object?> tab) =>
-      tab.label.length +
-      4 +
-      (tab.icon == null ? 0 : 4) +
-      (tab.dot == null ? 0 : 2) +
-      (tab.count == null ? 0 : 5);
-
-  Widget _bar(BuildContext context, bool tight) {
+  Widget build(BuildContext context) {
+    final narrow = ExpenseLayout.isNarrow(context);
     final index = tabs.indexWhere((t) => t.value == selected);
-    // Serrés, des parts égales réduiraient le plus long libellé seul.
-    final weights = [for (final tab in tabs) tight ? _weight(tab) : 1];
-    final total = weights.fold(0, (a, b) => a + b);
-    final share = index < 0 ? 0.0 : weights[index] / total;
-    final before = index < 0
-        ? 0.0
-        : weights.take(index).fold(0, (a, b) => a + b) / total;
-    return Container(
-      padding: const EdgeInsets.all(AppSpacing.xs),
-      decoration: BoxDecoration(
-        color: dark ? AppColors.enrollmentBannerTabTray : AppColors.depDayTrack,
-        borderRadius: AppRadius.brMd,
-        border: Border.all(
-          color: dark ? AppColors.calendarBannerTileBorder : AppColors.border,
+    final still = MediaQuery.disableAnimationsOf(context);
+    final pill = dark ? AppDimensions.depTabsPill : AppDimensions.depSegment;
+    final tray = dark
+        ? AppDimensions.depTabsTray
+        : AppDimensions.depSegment + 2 * AppDimensions.depSegmentPad;
+    final radius = dark ? AppRadius.brLg : AppRadius.brMd;
+    final row = TweenAnimationBuilder<double>(
+      tween: Tween(end: index.toDouble()),
+      duration: still ? Duration.zero : AppMotion.layout,
+      curve: AppMotion.outCurve,
+      builder: (context, position, _) => ExpenseSlidingRow(
+        position: position,
+        pillHeight: pill,
+        fill: dark && narrow,
+        pill: DecoratedBox(
+          decoration: BoxDecoration(
+            color: AppColors.surfaceRaised,
+            borderRadius: dark
+                ? AppRadius.brMd
+                : const BorderRadius.all(AppRadius.sm),
+            boxShadow: AppElevation.shadowKpi,
+          ),
         ),
-      ),
-      child: IntrinsicWidth(
-        child: Stack(
-          children: [
-            Positioned.fill(
-              child: AnimatedFractionallySizedBox(
-                duration: MediaQuery.disableAnimationsOf(context)
-                    ? Duration.zero
-                    : AppMotion.layout,
-                curve: AppMotion.outCurve,
-                alignment: AlignmentDirectional(
-                  share >= 1 ? 0 : -1 + 2 * before / (1 - share),
-                  0,
-                ),
-                widthFactor: share,
-                heightFactor: 1,
-                child: const DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: AppColors.surfaceRaised,
-                    borderRadius: AppRadius.brSm,
-                  ),
-                ),
-              ),
+        tabs: [
+          for (final tab in tabs)
+            _Tab(
+              tab: tab,
+              dark: dark,
+              active: tab.value == selected,
+              tight: narrow,
+              onTap: () => onSelected(tab.value),
             ),
-            Row(
-              children: [
-                for (final (i, tab) in tabs.indexed)
-                  Expanded(
-                    flex: weights[i],
-                    child: _Tab(
-                      tab: tab,
-                      dark: dark,
-                      active: tab.value == selected,
-                      tight: tight,
-                      onTap: () => onSelected(tab.value),
-                    ),
-                  ),
-              ],
-            ),
-          ],
-        ),
+        ],
       ),
     );
+    // Le plateau est dessiné à sa hauteur ; la cible en garde 48.
+    final frame = Stack(
+      children: [
+        Positioned.fill(
+          child: Center(
+            child: Container(
+              height: tray,
+              decoration: BoxDecoration(
+                color: dark
+                    ? AppColors.enrollmentBannerTabTray
+                    : AppColors.depDayTrack,
+                borderRadius: radius,
+                border: dark
+                    ? Border.all(color: AppColors.calendarBannerTileBorder)
+                    : null,
+              ),
+            ),
+          ),
+        ),
+        Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: dark ? AppSpacing.tight : AppDimensions.depSegmentPad,
+            vertical: dark ? AppSpacing.xs : 0,
+          ),
+          child: row,
+        ),
+      ],
+    );
+    return dark && narrow ? frame : IntrinsicWidth(child: frame);
   }
 }
 
@@ -154,7 +150,9 @@ class _Tab<T> extends StatelessWidget {
               minHeight: AppDimensions.minTouchTarget,
             ),
             padding: EdgeInsets.symmetric(
-              horizontal: tight ? AppSpacing.xs : AppSpacing.md,
+              horizontal: dark
+                  ? (tight ? AppSpacing.sm : AppDimensions.depTilePadH)
+                  : AppSpacing.md,
             ),
             alignment: Alignment.center,
             child: FittedBox(
@@ -181,19 +179,25 @@ class _Tab<T> extends StatelessWidget {
                   Text(
                     tab.label,
                     style:
-                        (tight
-                                ? AppTypography.labelMedium
-                                : AppTypography.labelLarge)
+                        (dark
+                                ? AppTypography.depAction.copyWith(
+                                    fontSize: tight ? 13.5 : null,
+                                  )
+                                : AppTypography.depControl)
                             .copyWith(
                               color: ink,
-                              fontWeight: active
-                                  ? FontWeight.w700
-                                  : FontWeight.w600,
+                              fontWeight: active || dark
+                                  ? FontWeight.w600
+                                  : FontWeight.w500,
                             ),
                   ),
                   if (count != null) ...[
                     const SizedBox(width: AppSpacing.sm),
-                    _Count(count: count, gold: dark && count > 0),
+                    _Count(
+                      count: count,
+                      gold: dark && count > 0,
+                      full: dark && !active,
+                    ),
                   ],
                 ],
               ),
@@ -210,12 +214,19 @@ class _Count extends StatelessWidget {
   final int count;
   final bool gold;
 
-  const _Count({required this.count, required this.gold});
+  /// Pleine sur le bandeau, pâle sur l'onglet ouvert.
+  final bool full;
+
+  const _Count({required this.count, required this.gold, required this.full});
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
-      color: gold ? AppColors.feeStatusPartialSoft : AppColors.depDayTrack,
+      color: !gold
+          ? AppColors.depDayTrack
+          : full
+          ? AppColors.feeStatusPartial
+          : AppColors.feeStatusPartialSoft,
       borderRadius: AppRadius.brPill,
     ),
     child: Padding(
@@ -226,7 +237,11 @@ class _Count extends StatelessWidget {
       child: Text(
         '$count',
         style: AppTypography.labelSmall.copyWith(
-          color: gold ? AppColors.feeStatusPartialInk : AppColors.textSecondary,
+          color: !gold
+              ? AppColors.textSecondary
+              : full
+              ? AppColors.kubaBannerOn
+              : AppColors.feeStatusPartialInk,
           fontWeight: FontWeight.w700,
         ),
       ),

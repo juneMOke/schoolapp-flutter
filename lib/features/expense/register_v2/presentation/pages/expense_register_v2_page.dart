@@ -1,4 +1,5 @@
-import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_layout.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
 import 'package:school_app_flutter/features/expense/presentation/pages/expense_recurrence_actions.dart';
 import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/recurrence/expense_recurrence_reminders.dart';
@@ -170,9 +171,10 @@ class _ExpenseRegisterV2ViewState extends State<ExpenseRegisterV2View> {
     return PermissionGate.access(
       kExpenseWriteAccess,
       child: Padding(
-        padding: const EdgeInsets.only(bottom: AppSpacing.md),
+        padding: const EdgeInsets.only(bottom: AppDimensions.depBlockGap),
         child: ExpenseRecurrenceReminders(
           series: due,
+          types: state.snapshot.typesById,
           today: state.today,
           onPrepare: _actions.prepare,
           onSkip: _actions.skip,
@@ -206,6 +208,7 @@ class _ExpenseRegisterV2ViewState extends State<ExpenseRegisterV2View> {
             refreshOnSynced: true,
             child: AppPageBackground(
               width: PageContentWidth.wide,
+              topPadding: ExpenseLayout.pageTop(context),
               child: ExpenseRegisterV2Body(
                 state: state,
                 listKey: _listKey,

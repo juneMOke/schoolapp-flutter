@@ -130,8 +130,9 @@ void main() {
       List<ExpenseDetailOutcome?>? outcomes,
     }) {
       return () async {
-        await tester.binding.setSurfaceSize(const Size(1280, 1800));
-        addTearDown(() => tester.binding.setSurfaceSize(null));
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = const Size(1280, 1800);
+        addTearDown(tester.view.reset);
         await tester.pumpWidget(
           _app(
             Builder(
@@ -279,11 +280,14 @@ void main() {
         _declared(),
         image: ExpenseVoucherImage(bytes: _png, contentType: 'image/png'),
       )();
-      await tester.binding.setSurfaceSize(const Size(360, 740));
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(360, 740);
       tester.platformDispatcher.textScaleFactorTestValue = 1.3;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       await tester.pumpAndSettle();
 
+      await tester.ensureVisible(find.text('Signaler'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Signaler'));
       await tester.pumpAndSettle();
 

@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class AppTypography {
@@ -515,5 +516,102 @@ class AppTypography {
     height: 1.2,
     letterSpacing: 0,
     fontFeatures: [FontFeature.tabularFigures()],
+  );
+
+  // Dépenses v2 : tailles relevées sur la maquette.
+  static const depHeroOver = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 11,
+    height: 1.2,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 1.6,
+  );
+  static const depHeroTitle = TextStyle(
+    fontFamily: 'Lora',
+    fontSize: 28,
+    height: 1.2,
+    fontWeight: FontWeight.w600,
+    letterSpacing: 0,
+  );
+  static const depDialogTitle = TextStyle(
+    fontFamily: 'Lora',
+    fontSize: 21,
+    height: 1.25,
+    fontWeight: FontWeight.w600,
+    letterSpacing: 0,
+    color: AppColors.kubaBannerOn,
+  );
+  static const depDialogAmount = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 30,
+    height: 1.1,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 0,
+    color: AppColors.kubaBannerOn,
+  );
+  static const depHeroText = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 13.5,
+    height: 1.5,
+    fontWeight: FontWeight.w400,
+    letterSpacing: 0,
+  );
+  static const depControl = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 12.5,
+    height: 1.4,
+    fontWeight: FontWeight.w500,
+    letterSpacing: 0,
+  );
+  static const depMicro = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 11.5,
+    height: 1.4,
+    fontWeight: FontWeight.w400,
+    letterSpacing: 0,
+  );
+  static const depMonth = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 9,
+    height: 1.2,
+    fontWeight: FontWeight.w600,
+    letterSpacing: 0.2,
+  );
+  static const depAction = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 14,
+    height: 1.3,
+    fontWeight: FontWeight.w600,
+    letterSpacing: 0,
+  );
+
+  /// Le chiffre d'une carte du Tableau de bord.
+  static const depTdbFigure = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 20,
+    height: 1.3,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 0,
+  );
+  static const depTdbTitle = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 14,
+    height: 1.35,
+    fontWeight: FontWeight.w600,
+    letterSpacing: 0,
+  );
+  static const depTileFigure = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 20.5,
+    height: 1.15,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 0,
+  );
+  static const depTileFigureNext = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 17,
+    height: 1.2,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 0,
   );
 }

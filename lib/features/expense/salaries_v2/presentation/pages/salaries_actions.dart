@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_dialog_frame.dart';
 import 'package:school_app_flutter/core/network/online_guard.dart';
 import 'package:get_it/get_it.dart';
 import 'package:school_app_flutter/core/offline/network_status_cubit.dart';
@@ -12,7 +13,6 @@ import 'package:school_app_flutter/core/constants/menu_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/theme/tight_text_theme.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:school_app_flutter/core/components/dialogs/eteelo_adaptive_dialog.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/features/expense/salaries_v2/domain/salary_flow.dart';
 import 'package:school_app_flutter/features/expense/salaries_v2/domain/salary_order.dart';
@@ -197,7 +197,7 @@ class SalariesActions {
     cubit.unlight();
   }
 
-  Future<T?> _show<T>(WidgetBuilder builder) => showEteeloAdaptiveDialog<T>(
+  Future<T?> _show<T>(WidgetBuilder builder) => showExpenseDialog<T>(
     context: context,
     builder: (dialog) => MultiBlocProvider(
       providers: [

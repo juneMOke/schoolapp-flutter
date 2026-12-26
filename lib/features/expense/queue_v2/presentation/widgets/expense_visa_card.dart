@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_dashed_line.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_card_edge.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_pill_button.dart';
 import 'package:school_app_flutter/core/components/motion/et_hover_lift.dart';
 import 'package:school_app_flutter/core/components/motion/et_rise_in.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -7,7 +10,6 @@ import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_enums.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_gesture.dart';
@@ -102,35 +104,35 @@ class _ExpenseVisaCardState extends State<ExpenseVisaCard> {
   @override
   Widget build(BuildContext context) => EtHoverLift(
     borderRadius: AppRadius.brCard,
-    builder: (context, _) => Container(
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        color: AppColors.surfaceRaised,
-        borderRadius: AppRadius.brCard,
-        border: Border.all(
-          color: _flagging ? AppColors.feeStatusDueBorder : AppColors.border,
-        ),
+    builder: (context, _) => CustomPaint(
+      foregroundPainter: ExpenseCardEdge(
+        color: _edge,
+        radius: AppRadius.brCard,
       ),
-      child: Stack(
-        children: [
-          Material(
-            type: MaterialType.transparency,
-            child: InkWell(
-              onTap: () => _scope.onOpen(_e),
-              child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.md),
-                child: _content(context),
+      child: Container(
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          color: AppColors.surfaceRaised,
+          borderRadius: AppRadius.brCard,
+          border: Border.all(
+            color: _flagging ? AppColors.feeStatusDueBorder : AppColors.border,
+          ),
+        ),
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            onTap: () => _scope.onOpen(_e),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.lg,
+                AppSpacing.gridGap,
+                AppSpacing.lg,
+                AppSpacing.gridGap,
               ),
+              child: _content(context),
             ),
           ),
-          PositionedDirectional(
-            start: 0,
-            top: 0,
-            bottom: 0,
-            width: AppDimensions.depRowEdge,
-            child: ColoredBox(color: _edge),
-          ),
-        ],
+        ),
       ),
     ),
   );
@@ -164,7 +166,7 @@ class _ExpenseVisaCardState extends State<ExpenseVisaCard> {
           ),
         ],
       ),
-      const Divider(height: AppSpacing.lg, color: AppColors.border),
+      const ExpenseDashedLine(),
       _footer(context),
       if (_flagging) _reason(context),
     ],
@@ -174,6 +176,7 @@ class _ExpenseVisaCardState extends State<ExpenseVisaCard> {
     final l10n = AppLocalizations.of(context)!;
     final offline = _scope.online ? null : l10n.depRegNeedsNetwork;
     final open = ExpenseRowButton(
+      face: AppDimensions.depRowButton,
       icon: Icons.visibility_outlined,
       color: AppColors.bleuArdoise,
       fill: AppColors.depFilterOn,
@@ -216,14 +219,15 @@ class _ExpenseVisaCardState extends State<ExpenseVisaCard> {
                       onPressed: onFlag,
                     )
                   else
-                    EteeloButton.dangerOutline(
+                    ExpensePillButton.row(
+                      ink: AppColors.feeStatusDue,
                       label: l10n.expenseGestureFlag,
                       icon: Icons.warning_amber_rounded,
                       tooltip: offline,
                       onPressed: onFlag,
-                      fullWidth: false,
                     ),
-                  EteeloButton.primary(
+                  ExpensePillButton.row(
+                    primary: true,
                     label: l10n.expenseGestureVisa,
                     icon: Icons.approval_outlined,
                     tooltip:
@@ -236,7 +240,6 @@ class _ExpenseVisaCardState extends State<ExpenseVisaCard> {
                     onPressed: _scope.online && _seen
                         ? () => _scope.onGesture(_e, ExpenseGesture.visa)
                         : null,
-                    fullWidth: false,
                   ),
                 ],
                 open,

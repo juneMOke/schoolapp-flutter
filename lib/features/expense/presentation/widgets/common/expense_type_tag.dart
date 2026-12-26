@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
@@ -13,7 +14,15 @@ class ExpenseTypeTag extends StatelessWidget {
   final ExpenseType? type;
   final bool small;
 
-  const ExpenseTypeTag({super.key, required this.type, this.small = false});
+  /// Sans carré : l'icône et le nom, à la couleur du type.
+  final bool plain;
+
+  const ExpenseTypeTag({
+    super.key,
+    required this.type,
+    this.small = false,
+    this.plain = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -21,18 +30,29 @@ class ExpenseTypeTag extends StatelessWidget {
     final size = small
         ? AppDimensions.expenseTypeTagSizeSmall
         : AppDimensions.expenseTypeTagSize;
+    final ink = ExpenseTypeColors.of(type).color;
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        ExpenseTypeMedallion(type: type, size: size),
-        const SizedBox(width: AppDimensions.spacingS),
+        if (plain)
+          Icon(
+            type == null
+                ? ExpenseTypeVisuals.fallbackIcon
+                : ExpenseTypeVisuals.icon(type!.icon),
+            size: AppDimensions.expenseTypeTagIconSizeSmall,
+            color: ink,
+          )
+        else
+          ExpenseTypeMedallion(type: type, size: size),
+        SizedBox(width: plain ? AppSpacing.xs : AppDimensions.spacingS),
         Flexible(
           child: Text(
             type?.shortLabel ?? l10n.expenseTypeUnknown,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: AppTextStyles.caption.copyWith(
-              color: AppColors.textSecondary,
+              color: plain ? ink : AppColors.textSecondary,
+              fontWeight: plain ? FontWeight.w600 : null,
             ),
           ),
         ),

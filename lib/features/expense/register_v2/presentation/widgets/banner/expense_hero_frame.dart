@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_layout.dart';
 import 'package:school_app_flutter/core/components/banners/kuba_banner.dart';
-import 'package:school_app_flutter/core/components/banners/kuba_banner_overtitle.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_elevation.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 
@@ -12,76 +14,98 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 class ExpenseHeroFrame extends StatelessWidget {
   final String overtitle;
   final String title;
-  final String subtitle;
+  final String? subtitle;
   final Widget? action;
   final List<Widget> children;
+
+  /// L'air sous le dernier bloc, en plus de la marge du bandeau.
+  final double foot;
 
   const ExpenseHeroFrame({
     super.key,
     required this.overtitle,
     required this.title,
-    required this.subtitle,
+    this.subtitle,
     required this.children,
     this.action,
+    this.foot = AppSpacing.xs,
   });
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
-      final wide = box.maxWidth >= AppBreakpoints.detailCompactMax;
+      final wide = !ExpenseLayout.isNarrow(context);
+      final beside = box.maxWidth >= AppDimensions.depHeroBeside;
       final action = this.action;
       final head = Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          KubaBannerOvertitle(overtitle),
-          const SizedBox(height: AppSpacing.xs),
+          Text(
+            overtitle.toUpperCase(),
+            style: AppTypography.depHeroOver.copyWith(color: AppColors.orDoux),
+          ),
+          const SizedBox(height: AppSpacing.tight),
           Text(
             title,
-            style: AppTypography.serifTitle.copyWith(
+            style: AppTypography.depHeroTitle.copyWith(
               color: AppColors.kubaBannerOn,
-              fontSize: wide
-                  ? AppDimensions.finBillHeroTitle
-                  : AppDimensions.feBannerTitleCompact,
+              fontSize: wide ? null : AppDimensions.feBannerTitleCompact,
             ),
           ),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            subtitle,
-            style: AppTypography.finance.copyWith(
-              color: AppColors.kubaBannerOnMuted,
+          if (subtitle case final subtitle?) ...[
+            const SizedBox(height: AppSpacing.tight),
+            ConstrainedBox(
+              constraints: const BoxConstraints(
+                maxWidth: AppDimensions.depHeroTextMax,
+              ),
+              child: Text(
+                subtitle,
+                style: AppTypography.depHeroText.copyWith(
+                  color: AppColors.kubaBannerOnMuted,
+                ),
+              ),
             ),
-          ),
+          ],
         ],
       );
-      return KubaBanner(
-        stripe: false,
-        goldFilet: true,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (wide)
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(child: head),
-                  if (action != null) ...[
-                    const SizedBox(width: AppSpacing.lg),
-                    action,
+      return DecoratedBox(
+        decoration: const BoxDecoration(
+          borderRadius: AppRadius.brCard,
+          boxShadow: AppElevation.shadowRaised,
+        ),
+        child: KubaBanner(
+          stripe: false,
+          goldFilet: true,
+          side: wide ? AppDimensions.rdSide : AppSpacing.lg,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SizedBox(height: wide ? AppDimensions.depHeroTop : AppSpacing.xs),
+              if (beside)
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(child: head),
+                    if (action != null) ...[
+                      const SizedBox(width: AppSpacing.lg),
+                      action,
+                    ],
                   ],
+                )
+              else ...[
+                head,
+                if (action != null) ...[
+                  const SizedBox(height: AppSpacing.md),
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: action,
+                  ),
                 ],
-              )
-            else ...[
-              head,
-              if (action != null) ...[
-                const SizedBox(height: AppSpacing.md),
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: action,
-                ),
               ],
+              ...children,
+              SizedBox(height: foot),
             ],
-            ...children,
-          ],
+          ),
         ),
       );
     },
@@ -92,7 +116,7 @@ class ExpenseHeroFrame extends StatelessWidget {
 class ExpenseTileGrid extends StatelessWidget {
   final List<Widget> tiles;
 
-  /// L'une sous l'autre sur un téléphone, au lieu de deux par deux.
+  /// L'une sous l'autre sur un écran étroit, au lieu de deux par deux.
   final bool stacks;
 
   const ExpenseTileGrid({super.key, required this.tiles, this.stacks = false});
@@ -102,20 +126,23 @@ class ExpenseTileGrid extends StatelessWidget {
     builder: (context, box) {
       final perRow = box.maxWidth >= AppBreakpoints.sideBySideMin
           ? 4
-          : stacks && box.maxWidth < AppBreakpoints.phoneNarrowMax
+          : stacks && ExpenseLayout.isNarrow(context)
           ? 1
           : 2;
+      final gap = ExpenseLayout.isNarrow(context)
+          ? AppSpacing.sm
+          : AppSpacing.md;
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           for (var i = 0; i < tiles.length; i += perRow) ...[
-            if (i > 0) const SizedBox(height: AppSpacing.sm),
+            if (i > 0) SizedBox(height: gap),
             IntrinsicHeight(
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   for (var j = i; j < i + perRow; j++) ...[
-                    if (j > i) const SizedBox(width: AppSpacing.sm),
+                    if (j > i) SizedBox(width: gap),
                     Expanded(child: tiles[j]),
                   ],
                 ],

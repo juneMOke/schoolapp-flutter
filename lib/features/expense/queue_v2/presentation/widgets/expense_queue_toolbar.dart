@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_split_wrap.dart';
 import 'package:school_app_flutter/core/components/results/results_filter_chip.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -34,77 +35,75 @@ class ExpenseQueueToolbar extends StatelessWidget {
     final view = state.view;
     final question = state.question;
     final onToggleAll = this.onToggleAll;
-    return Wrap(
-      alignment: WrapAlignment.spaceBetween,
-      crossAxisAlignment: WrapCrossAlignment.center,
+    return ExpenseSplitWrap(
       spacing: AppSpacing.md,
-      runSpacing: AppSpacing.sm,
-      children: [
-        Wrap(
-          crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: AppSpacing.md,
-          runSpacing: AppSpacing.sm,
-          children: question.tab == ExpenseQueueTab.requests
-              ? [
-                  if (onToggleAll != null) _all(l10n, onToggleAll),
-                  ExpenseSlidingTabs<ExpenseQueueV2Sort>(
-                    selected: question.sort,
-                    onSelected: onSort,
-                    tabs: [
-                      ExpenseSlidingTab(
-                        value: ExpenseQueueV2Sort.oldest,
-                        label: l10n.depValSortOldest,
-                      ),
-                      ExpenseSlidingTab(
-                        value: ExpenseQueueV2Sort.amount,
-                        label: l10n.expenseQueueSortAmount,
-                      ),
-                      ExpenseSlidingTab(
-                        value: ExpenseQueueV2Sort.requester,
-                        label: l10n.expenseQueueSortRequester,
-                      ),
-                    ],
-                  ),
-                ]
-              : [
-                  ExpenseSlidingTabs<ExpenseVisaList>(
-                    selected: question.visa,
-                    onSelected: onVisa,
-                    tabs: [
-                      ExpenseSlidingTab(
-                        value: ExpenseVisaList.toVisa,
-                        label: l10n.depValTabVisa,
-                        dot: AppColors.feeStatusPartial,
-                        count: view.toVisa.expenses.length,
-                      ),
-                      ExpenseSlidingTab(
-                        value: ExpenseVisaList.visaed,
-                        label: l10n.expenseVisaVisaed,
-                        dot: AppColors.feeStatusPaid,
-                        count: view.visaedCount,
-                      ),
-                      ExpenseSlidingTab(
-                        value: ExpenseVisaList.flagged,
-                        label: l10n.expenseVisaFlagged,
-                        dot: AppColors.feeStatusDue,
-                        count: view.flaggedCount,
-                      ),
-                    ],
-                  ),
-                  if (question.visa == ExpenseVisaList.visaed &&
-                      question.recent)
-                    ResultsFilterChip(
-                      label: l10n.depValLast30,
-                      clearLabel: l10n.depRegRemoveFilter(l10n.depValLast30),
-                      onClear: () => onVisa(ExpenseVisaList.visaed),
+      runSpacing: AppSpacing.xs,
+      start: Wrap(
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: AppSpacing.md,
+        runSpacing: AppSpacing.sm,
+        children: question.tab == ExpenseQueueTab.requests
+            ? [
+                if (onToggleAll != null) _all(l10n, onToggleAll),
+                ExpenseSlidingTabs<ExpenseQueueV2Sort>(
+                  selected: question.sort,
+                  onSelected: onSort,
+                  tabs: [
+                    ExpenseSlidingTab(
+                      value: ExpenseQueueV2Sort.oldest,
+                      label: l10n.depValSortOldest,
                     ),
-                ],
+                    ExpenseSlidingTab(
+                      value: ExpenseQueueV2Sort.amount,
+                      label: l10n.expenseQueueSortAmount,
+                    ),
+                    ExpenseSlidingTab(
+                      value: ExpenseQueueV2Sort.requester,
+                      label: l10n.expenseQueueSortRequester,
+                    ),
+                  ],
+                ),
+              ]
+            : [
+                ExpenseSlidingTabs<ExpenseVisaList>(
+                  selected: question.visa,
+                  onSelected: onVisa,
+                  tabs: [
+                    ExpenseSlidingTab(
+                      value: ExpenseVisaList.toVisa,
+                      label: l10n.depValTabVisa,
+                      dot: AppColors.feeStatusPartial,
+                      count: view.toVisa.expenses.length,
+                    ),
+                    ExpenseSlidingTab(
+                      value: ExpenseVisaList.visaed,
+                      label: l10n.expenseVisaVisaed,
+                      dot: AppColors.feeStatusPaid,
+                      count: view.visaedCount,
+                    ),
+                    ExpenseSlidingTab(
+                      value: ExpenseVisaList.flagged,
+                      label: l10n.expenseVisaFlagged,
+                      dot: AppColors.feeStatusDue,
+                      count: view.flaggedCount,
+                    ),
+                  ],
+                ),
+                if (question.visa == ExpenseVisaList.visaed && question.recent)
+                  ResultsFilterChip(
+                    label: l10n.depValLast30,
+                    clearLabel: l10n.depRegRemoveFilter(l10n.depValLast30),
+                    onClear: () => onVisa(ExpenseVisaList.visaed),
+                  ),
+              ],
+      ),
+      end: Text(
+        ExpenseRegisterLabels.tallies(view.totals),
+        style: AppTypography.depControl.copyWith(
+          color: AppColors.textSecondary,
+          fontWeight: FontWeight.w400,
         ),
-        Text(
-          ExpenseRegisterLabels.tallies(view.totals),
-          style: AppTypography.finance.copyWith(color: AppColors.textSecondary),
-        ),
-      ],
+      ),
     );
   }
 
@@ -129,7 +128,7 @@ class ExpenseQueueToolbar extends StatelessWidget {
         ExcludeSemantics(
           child: Text(
             l10n.depValAll,
-            style: AppTypography.labelLarge.copyWith(
+            style: AppTypography.depControl.copyWith(
               color: AppColors.textSecondary,
             ),
           ),

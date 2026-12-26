@@ -514,4 +514,7 @@ class AppBreakpoints {
   static const double documentsKindMin = 180;
   static const double documentsSuggestionMin = 260;
   static const double documentsTableMin = 760;
+
+  /// Journal des sorties : mode, nature et recherche sur un même rang.
+  static const double salaryFlowFiltersOneLineMin = 1000.0;
 }

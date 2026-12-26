@@ -1,7 +1,7 @@
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_pill_button.dart';
 import 'package:school_app_flutter/core/components/documents/reader/document_reader.dart';
 import 'package:dartz/dartz.dart' show Either;
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/components/documents/printable_document.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -79,29 +79,34 @@ class _SalarySignatureSheetBoxState extends State<SalarySignatureSheetBox> {
         : (l10n.depSalSheetHint(sheet.agents), false);
     return ExpenseSheetCard(
       icon: Icons.draw_outlined,
+      accent: AppColors.bleuArdoise,
       title: l10n.depSalSheet,
+      hint: alert ? null : text,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppSpacing.sm,
         children: [
-          Text(
-            text,
-            style: AppTypography.bodySmall.copyWith(
-              color: alert
-                  ? AppColors.feeStatusPartialInk
-                  : AppColors.textSecondary,
+          if (alert)
+            Text(
+              text,
+              style: AppTypography.bodySmall.copyWith(
+                color: AppColors.feeStatusPartialInk,
+              ),
             ),
-          ),
           if (sheet.refused > 0)
             Text(
               l10n.depSalSheetRefused(sheet.refused),
               style: AppTypography.bodySmall.copyWith(color: AppColors.error),
             ),
-          EteeloButton.secondary(
-            label: l10n.depSalSheetPrint,
-            icon: Icons.print_outlined,
-            onPressed: widget.online && sheet.isReady && !_busy ? _print : null,
-            fullWidth: false,
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: ExpensePillButton.row(
+              label: l10n.depSalSheetPrint,
+              icon: Icons.print_outlined,
+              onPressed: widget.online && sheet.isReady && !_busy
+                  ? _print
+                  : null,
+            ),
           ),
         ],
       ),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_layout.dart';
 import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:school_app_flutter/core/components/search/eteelo_search_field.dart';
-import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
@@ -128,48 +128,75 @@ class ExpenseFilterBar extends StatelessWidget {
           ),
         ],
       ),
-      style: AppTypography.finance.copyWith(color: AppColors.financeInk),
+      textAlign: TextAlign.end,
+      style: AppTypography.depControl.copyWith(
+        color: AppColors.financeInk,
+        fontWeight: FontWeight.w400,
+      ),
     );
     return DecoratedBox(
       decoration: ResultsPanel.decoration(),
       child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.sm),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.sm,
+          vertical: AppSpacing.tight,
+        ),
         child: LayoutBuilder(
           builder: (context, box) {
-            final wide = box.maxWidth >= AppBreakpoints.detailCompactMax;
+            final wide = !ExpenseLayout.isNarrow(context);
+            final row = box.maxWidth >= AppDimensions.depFilterRow;
             final field = EteeloSearchField(
               controller: controller,
               focusNode: focusNode,
               radius: AppRadius.brMd,
+              height: AppDimensions.depSearchHeight,
               hint: wide ? l10n.depRegSearchHint : l10n.depRegSearchHintShort,
               clearLabel: l10n.depRegSearchClear,
               onChanged: (text) => onFilter(state.filter.withText(text)),
             );
-            if (!wide) {
+            const gap = SizedBox(width: AppSpacing.sm);
+            Widget bounded(Widget menu) => ConstrainedBox(
+              constraints: const BoxConstraints(
+                maxWidth: AppDimensions.depFilterMenuMax,
+              ),
+              child: menu,
+            );
+            if (box.maxWidth < AppDimensions.depHeroBeside) {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   field,
-                  const SizedBox(height: AppSpacing.sm),
-                  Wrap(
-                    spacing: AppSpacing.sm,
-                    runSpacing: AppSpacing.sm,
-                    children: menus,
+                  Wrap(spacing: AppSpacing.sm, children: menus),
+                ],
+              );
+            }
+            if (!row) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(child: field),
+                      for (final menu in menus.take(2)) ...[gap, bounded(menu)],
+                    ],
                   ),
-                  const SizedBox(height: AppSpacing.sm),
-                  summary,
+                  menus.last,
                 ],
               );
             }
             return Row(
               children: [
-                Expanded(flex: AppDimensions.finDashSearchFlex, child: field),
-                for (final menu in menus) ...[
-                  const SizedBox(width: AppSpacing.sm),
-                  menu,
+                Expanded(child: field),
+                for (final menu in menus) ...[gap, bounded(menu)],
+                // Étroit, la maquette se passe du compte.
+                if (wide) ...[
+                  gap,
+                  ConstrainedBox(
+                    constraints: BoxConstraints(maxWidth: box.maxWidth / 3),
+                    child: summary,
+                  ),
+                  gap,
                 ],
-                const SizedBox(width: AppSpacing.md),
-                Flexible(flex: AppDimensions.finDashFilterFlex, child: summary),
               ],
             );
           },

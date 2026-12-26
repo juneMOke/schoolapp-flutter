@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_pill_button.dart';
 import 'package:school_app_flutter/core/offline/network_status_cubit.dart';
 import 'package:school_app_flutter/features/expense/salaries_v2/presentation/widgets/salary_signature_sheet_button.dart';
 import 'package:school_app_flutter/features/expense/salaries_v2/domain/salary_signature_sheet.dart';
@@ -12,7 +13,6 @@ import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_sliding_tabs.dart';
 import 'package:school_app_flutter/features/expense/salaries_v2/domain/salary_batch.dart';
 import 'package:school_app_flutter/features/expense/salaries_v2/domain/salary_order.dart';
@@ -21,6 +21,7 @@ import 'package:school_app_flutter/features/expense/salaries_v2/presentation/hel
 import 'package:school_app_flutter/features/expense/salaries_v2/presentation/widgets/salary_batch_box.dart';
 import 'package:school_app_flutter/features/expense/salaries_v2/presentation/widgets/salary_dialog_frame.dart';
 import 'package:school_app_flutter/features/expense/salaries_v2/presentation/widgets/salary_order_agents.dart';
+import 'package:school_app_flutter/features/expense/salaries_v2/presentation/widgets/salary_order_counters.dart';
 import 'package:school_app_flutter/features/expense/salaries_v2/presentation/widgets/salary_order_header.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_enums.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_settlement.dart';
@@ -165,6 +166,8 @@ class _SalaryOrderDialogState extends State<SalaryOrderDialog> {
         PayrollLabels.month(context, order.month),
       ),
       title: l10n.depSalOrderTitle,
+      hint: SalaryOrderHeader.hintOf(context, order),
+      glow: AppColors.terreCuite,
       headerBottom: SalaryOrderHeader(order: order),
       overlay: switch (_stamp) {
         (:final label, :final sub) => EtConfirmOverlay(
@@ -219,7 +222,8 @@ class _SalaryOrderDialogState extends State<SalaryOrderDialog> {
             controller: _search,
             hint: l10n.depSalSearch,
             clearLabel: l10n.depSalClearFilters,
-            radius: AppRadius.brSm,
+            radius: AppRadius.brMd,
+            height: AppDimensions.depSearchHeight,
             onChanged: (_) => setState(() {}),
           ),
           const SizedBox(height: AppSpacing.sm),
@@ -249,18 +253,21 @@ class _SalaryOrderDialogState extends State<SalaryOrderDialog> {
         if (order.isValidated)
           Text(
             order.isOpen
-                ? l10n.depSalLeft(SalaryLabels.amounts(order.remaining))
+                ? _capitalized(
+                    l10n.depSalLeft(SalaryLabels.amounts(order.remaining)),
+                  )
                 : l10n.depSalAllPaid,
-            style: AppTypography.labelLarge.copyWith(
+            style: AppTypography.depControl.copyWith(
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
               color: order.isOpen
                   ? AppColors.feeStatusPartialInk
                   : AppColors.feeStatusPaid,
             ),
           ),
-        EteeloButton.secondary(
+        ExpensePillButton.dialog(
           label: l10n.depSalClose,
           onPressed: () => Navigator.of(context).pop(),
-          fullWidth: false,
         ),
       ],
     );
@@ -297,3 +304,6 @@ class _SalaryOrderDialogState extends State<SalaryOrderDialog> {
     ],
   );
 }
+
+String _capitalized(String text) =>
+    text.isEmpty ? text : '${text[0].toUpperCase()}${text.substring(1)}';

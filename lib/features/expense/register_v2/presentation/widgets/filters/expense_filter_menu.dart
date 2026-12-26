@@ -64,6 +64,8 @@ class _ExpenseFilterMenuState extends State<ExpenseFilterMenu> {
             controller.isOpen ? controller.close() : controller.open(),
         style: OutlinedButton.styleFrom(
           minimumSize: const Size(0, AppDimensions.depFilterHeight),
+          tapTargetSize: MaterialTapTargetSize.padded,
+          visualDensity: VisualDensity.standard,
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
           backgroundColor: widget.active || _open
               ? AppColors.depFilterOn
@@ -75,8 +77,8 @@ class _ExpenseFilterMenuState extends State<ExpenseFilterMenu> {
                 : AppColors.borderStrong,
           ),
           shape: const RoundedRectangleBorder(borderRadius: AppRadius.brMd),
-          textStyle: AppTypography.labelMedium.copyWith(
-            fontWeight: FontWeight.w600,
+          textStyle: AppTypography.depAction.copyWith(
+            fontSize: AppTypography.resultsBannerControl.fontSize,
           ),
         ),
         child: Row(
@@ -85,7 +87,7 @@ class _ExpenseFilterMenuState extends State<ExpenseFilterMenu> {
             if (widget.dot case final dot?)
               ExpenseStatusDot(color: dot)
             else
-              Icon(widget.icon, size: AppDimensions.kubaBannerActionIcon),
+              Icon(widget.icon, size: AppDimensions.detailMiniIconSize),
             const SizedBox(width: AppSpacing.sm),
             Flexible(
               child: Text(widget.label, overflow: TextOverflow.ellipsis),
@@ -117,7 +119,7 @@ class _ExpenseFilterMenuState extends State<ExpenseFilterMenu> {
               duration: still ? Duration.zero : AppMotion.standard,
               child: const Icon(
                 Icons.keyboard_arrow_down_rounded,
-                size: AppDimensions.kubaBannerActionIcon,
+                size: AppDimensions.detailMiniIconSize,
                 color: AppColors.textSecondary,
               ),
             ),

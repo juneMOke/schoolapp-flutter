@@ -4,7 +4,7 @@ import 'package:school_app_flutter/features/expense/domain/entities/expense_peri
 import 'package:school_app_flutter/features/expense/dashboard_v2/domain/expense_overview.dart';
 import 'package:school_app_flutter/core/components/dashboard/dashboard_two_up.dart';
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/results/results_panel.dart';
+import 'package:school_app_flutter/features/expense/dashboard_v2/presentation/widgets/common/expense_overview_panel.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -53,7 +53,7 @@ class ExpenseEvolutionPanel extends StatelessWidget {
     final note = AppTypography.bodySmall.copyWith(
       color: AppColors.textSecondary,
     );
-    return ResultsPanel(
+    return ExpenseOverviewPanel(
       icon: Icons.trending_up_rounded,
       tone: AppColors.terreCuite,
       toneSoft: AppColors.finDashPointRedSoft,

@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_layout.dart';
 import 'package:school_app_flutter/core/offline/network_status_cubit.dart';
 import 'package:school_app_flutter/core/navigation/location_query.dart';
 import 'package:school_app_flutter/core/components/refresh/page_refresh_scope.dart';
@@ -92,6 +93,7 @@ class _SalariesScreenState extends State<SalariesScreen> {
             onRefresh: _cubit.syncAndRefresh,
             child: AppPageBackground(
               width: PageContentWidth.wide,
+              topPadding: ExpenseLayout.pageTop(context),
               child: SalariesBody(
                 state: state,
                 cubit: _cubit,

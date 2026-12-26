@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_layout.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -31,7 +31,9 @@ class ExpenseQueueHero extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final tab = state.question.tab;
     final view = state.view;
-    const gap = SizedBox(height: AppSpacing.md);
+    final gap = SizedBox(
+      height: ExpenseLayout.isNarrow(context) ? AppSpacing.md : AppSpacing.lg,
+    );
     final still = MediaQuery.disableAnimationsOf(context);
     return ExpenseHeroFrame(
       overtitle: l10n.depValOvertitle,
@@ -76,7 +78,7 @@ class ExpenseQueueHero extends StatelessWidget {
                 ),
               ],
             );
-            return box.maxWidth < AppBreakpoints.detailCompactMax
+            return ExpenseLayout.isNarrow(context)
                 ? tabs
                 : Align(
                     alignment: AlignmentDirectional.centerStart,

@@ -27,7 +27,6 @@ class ExpenseCircuitChoice extends StatelessWidget {
         icon: Icons.how_to_reg_outlined,
         title: l10n.expenseModeAuthorization,
         hint: l10n.depFormAuthorize,
-        accent: AppColors.bleuArdoise,
         selected: mode == ExpenseMode.authorization,
         onTap: () => onChanged(ExpenseMode.authorization),
       ),
@@ -35,7 +34,6 @@ class ExpenseCircuitChoice extends StatelessWidget {
         icon: Icons.receipt_long_outlined,
         title: l10n.expenseModeDeclaration,
         hint: l10n.depFormPaid,
-        accent: AppColors.terreCuite,
         selected: mode == ExpenseMode.declaration,
         onTap: () => onChanged(ExpenseMode.declaration),
       ),
@@ -70,7 +68,6 @@ class _Card extends StatelessWidget {
   final IconData icon;
   final String title;
   final String hint;
-  final Color accent;
   final bool selected;
   final VoidCallback onTap;
 
@@ -78,7 +75,6 @@ class _Card extends StatelessWidget {
     required this.icon,
     required this.title,
     required this.hint,
-    required this.accent,
     required this.selected,
     required this.onTap,
   });
@@ -97,36 +93,54 @@ class _Card extends StatelessWidget {
           duration: MediaQuery.disableAnimationsOf(context)
               ? Duration.zero
               : AppMotion.modeSwitch,
-          padding: const EdgeInsets.all(AppSpacing.md),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.gridGap,
+            vertical: AppSpacing.md,
+          ),
           decoration: BoxDecoration(
-            color: selected ? accent.withValues(alpha: 0.08) : null,
+            color: selected
+                ? AppColors.bleuArdoiseSoft
+                : AppColors.surfaceRaised,
             borderRadius: AppRadius.brMd,
-            border: Border.all(color: selected ? accent : AppColors.border),
+            border: Border.all(
+              color: selected ? AppColors.bleuArdoise : AppColors.border,
+            ),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Row(
                 children: [
                   Icon(
                     icon,
                     size: AppDimensions.depRowActionIcon,
-                    color: accent,
+                    color: selected
+                        ? AppColors.terreCuite
+                        : AppColors.textSecondary,
                   ),
                   const SizedBox(width: AppSpacing.sm),
-                  Expanded(child: Text(title, style: AppTypography.labelLarge)),
+                  Expanded(
+                    child: Text(
+                      title,
+                      style: AppTypography.depAction.copyWith(
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.bleuProfond,
+                      ),
+                    ),
+                  ),
                   if (selected)
-                    Icon(
+                    const Icon(
                       Icons.check_circle_outline,
                       size: AppDimensions.depRowActionIcon,
-                      color: accent,
+                      color: AppColors.bleuArdoise,
                     ),
                 ],
               ),
               Text(
                 hint,
                 style: AppTypography.bodySmall.copyWith(
-                  color: AppColors.textSecondary,
+                  color: AppColors.textMutedAa,
                 ),
               ),
             ],

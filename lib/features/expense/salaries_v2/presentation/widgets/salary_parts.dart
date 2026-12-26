@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/payroll/domain/entities/payroll_settlement.dart';
+import 'package:school_app_flutter/features/payroll/presentation/widgets/common/payroll_settlement_pill.dart';
 import 'package:school_app_flutter/core/components/avatars/person_avatar.dart';
 import 'package:school_app_flutter/core/components/avatars/person_sync_avatar.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -46,6 +48,35 @@ class SalaryStatusPill extends StatelessWidget {
   );
 }
 
+/// Où en est un agent, avec son signe.
+class SalarySettlementPill extends StatelessWidget {
+  final PayrollSettlementStatus status;
+
+  const SalarySettlementPill({super.key, required this.status});
+
+  static IconData iconOf(PayrollSettlementStatus status) => switch (status) {
+    PayrollSettlementStatus.unpaid => Icons.highlight_off_rounded,
+    PayrollSettlementStatus.partial => Icons.schedule,
+    PayrollSettlementStatus.deferred => Icons.event_repeat_outlined,
+    PayrollSettlementStatus.settled => Icons.check_circle_outline,
+    PayrollSettlementStatus.nothingToPay => Icons.remove_circle_outline,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final tone = PayrollSettlementPill.toneOf(status);
+    return _Pill(
+      icon: iconOf(status),
+      label: PayrollSettlementPill.labelOf(
+        AppLocalizations.of(context)!,
+        status,
+      ),
+      ink: tone.ink,
+      soft: tone.soft,
+    );
+  }
+}
+
 /// Par où l'argent passe : caisse, opérateur, banque.
 class SalaryModePill extends StatelessWidget {
   final PayoutMode mode;
@@ -81,7 +112,11 @@ class _Pill extends StatelessWidget {
       horizontal: AppSpacing.sm,
       vertical: AppSpacing.xs / 2,
     ),
-    decoration: BoxDecoration(color: soft, borderRadius: AppRadius.brPill),
+    decoration: BoxDecoration(
+      color: soft,
+      borderRadius: AppRadius.brPill,
+      border: Border.all(color: ink.withValues(alpha: 0.25)),
+    ),
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -174,10 +209,13 @@ class SalaryShareBar extends StatelessWidget {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(
-                    Icons.circle,
-                    size: AppDimensions.depStatusDot,
-                    color: SalaryLabels.modeInk(e.key),
+                  Container(
+                    width: AppDimensions.depStatusDot,
+                    height: AppDimensions.depStatusDot,
+                    decoration: BoxDecoration(
+                      color: SalaryLabels.modeInk(e.key),
+                      borderRadius: BorderRadius.circular(AppSpacing.xs / 2),
+                    ),
                   ),
                   const SizedBox(width: AppSpacing.xs),
                   Text(

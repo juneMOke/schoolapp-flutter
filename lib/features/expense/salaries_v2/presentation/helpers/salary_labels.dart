@@ -91,7 +91,7 @@ abstract final class SalaryLabels {
 
   static Color modeInk(PayoutMode mode) => switch (mode) {
     PayoutMode.cash => AppColors.terreCuite,
-    PayoutMode.mobileMoney => AppColors.bleuArdoise,
+    PayoutMode.mobileMoney => AppColors.depMobileMoney,
     PayoutMode.bank => AppColors.feeStatusPaid,
   };
 
