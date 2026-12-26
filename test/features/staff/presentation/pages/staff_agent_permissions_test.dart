@@ -1,8 +1,11 @@
 import 'package:dartz/dartz.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_dossier_snapshot.dart';
+import 'package:school_app_flutter/features/staff/presentation/bloc/staff_agent_cubit.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/contract/staff_contract_editor.dart';
 
 import '../../staff_builders.dart';
 import 'staff_agent_harness.dart';
@@ -104,8 +107,27 @@ void main() {
       tester,
       permissions: const ['hr.staff.read', 'hr.staff.write'],
     );
-    expect(find.text('Continuer'), findsOneWidget);
+    final cubit = tester
+        .element(find.text('Continuer'))
+        .read<StaffAgentCubit>();
+    cubit.updateDraft((_) => completeDraft());
+    await StaffAgentHarness.settle(tester);
+    for (var step = 1; step < 3; step++) {
+      await tester.tap(find.text('Continuer'));
+      await StaffAgentHarness.settle(tester);
+    }
+    expect(find.text('ÉTAPE 3 SUR 4'), findsOneWidget);
+    expect(find.textContaining('Salaire'), findsNothing);
+    expect(find.byType(StaffContractEditor), findsNothing);
+
+    await tester.tap(find.text('Continuer'));
+    await StaffAgentHarness.settle(tester);
+    await tester.tap(find.text("Enregistrer l'agent"));
+    await StaffAgentHarness.settle(tester);
+    verify(() => h.save(any())).called(1);
+    verifyNever(() => h.addContract(any(), any()));
     verifyNever(() => h.loadContracts(any()));
+    await tester.pumpAndSettle(const Duration(seconds: 5));
   });
 
   testWidgets('sans hr.document.read : verser, jamais voir', (tester) async {

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/features/staff/presentation/helpers/staff_document_texts.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/core/capture/captured_document.dart';
 import 'package:school_app_flutter/core/capture/document_capture_policy.dart';
@@ -44,32 +45,40 @@ class StaffDossierPanel extends StatelessWidget {
     required this.today,
   });
 
+  /// Range la pièce que [take] rapporte. La page a pu changer pendant la prise
+  /// : l'agent est peut-être créé (elle lui est versée), ou un autre a pris sa
+  /// place (elle n'est à personne).
   Future<void> _keep(
-    StaffDossierCubit cubit,
+    BuildContext context,
     StaffDocumentType type,
-    CapturedDocument? captured,
+    Future<CapturedDocument?> take,
   ) async {
-    if (captured == null || cubit.isClosed) return;
-    final member = state.member;
-    if (member == null) return cubit.hold(type.rawCode, captured);
-    await cubit.add(member.id, type.rawCode, captured);
+    final dossier = context.read<StaffDossierCubit>();
+    final agent = context.read<StaffAgentCubit>();
+    final sheet = agent.state.draft.id;
+    final captured = await take;
+    if (captured == null || dossier.isClosed) return;
+    final member = agent.state.member;
+    if (member == null) {
+      if (agent.state.draft.id != sheet) return;
+      return dossier.hold(type.rawCode, captured);
+    }
+    await dossier.add(member.id, type.rawCode, captured);
   }
 
-  Future<void> _import(BuildContext context, StaffDocumentType type) async {
-    final cubit = context.read<StaffDossierCubit>();
-    final captured = await getIt<DocumentCaptureFlow>().run(
+  Future<void> _import(BuildContext context, StaffDocumentType type) => _keep(
+    context,
+    type,
+    getIt<DocumentCaptureFlow>().run(
       context,
       title: type.label,
       policy: DocumentCapturePolicy.staffDocument,
       directMode: DocumentCaptureMode.importPdf,
-    );
-    await _keep(cubit, type, captured);
-  }
+    ),
+  );
 
-  Future<void> _scan(BuildContext context, StaffDocumentType type) async {
-    final cubit = context.read<StaffDossierCubit>();
-    await _keep(cubit, type, await StaffScanPage.open(context, type.label));
-  }
+  Future<void> _scan(BuildContext context, StaffDocumentType type) =>
+      _keep(context, type, StaffScanPage.open(context, type.label));
 
   Future<void> _view(
     BuildContext context,
@@ -85,7 +94,24 @@ class StaffDossierPanel extends StatelessWidget {
           )
         : await context.read<StaffDossierCubit>().open(document!);
     if (content == null || !context.mounted) return;
-    await showStaffDocumentViewer(context, title: type.label, content: content);
+    final l10n = AppLocalizations.of(context)!;
+    final draft = state.draft;
+    final name = [
+      draft.lastName,
+      draft.middleName,
+      draft.firstName,
+    ].map((part) => part.trim()).where((part) => part.isNotEmpty).join(' ');
+    final day = StaffDocumentTexts.day(
+      l10n,
+      held?.capturedAt.toIso8601String() ?? document!.capturedAt,
+    );
+    await showStaffDocumentViewer(
+      context,
+      title: type.label,
+      eyebrow: '$name · $day',
+      state: held != null ? RecordSyncState.pending : document!.syncState,
+      content: content,
+    );
   }
 
   @override
@@ -101,12 +127,15 @@ class StaffDossierPanel extends StatelessWidget {
           previous.dossier != current.dossier ||
           previous.loaded != current.loaded ||
           previous.held != current.held ||
+          previous.unfiled != current.unfiled ||
           previous.busy != current.busy,
       builder: (context, dossierState) => Padding(
         padding: const EdgeInsets.only(top: AppSpacing.sectionGap),
         child: StaffFormBlock(
           title: l10n.hrAgentDocuments,
-          subtitle: l10n.hrAgentDocumentsHint,
+          subtitle: state.isCreating
+              ? l10n.hrAgentDocumentsCreateHint
+              : l10n.hrAgentDocumentsHint,
           icon: Icons.file_copy_outlined,
           style: StaffStepStyle.of(3),
           children: _content(
@@ -148,7 +177,7 @@ class StaffDossierPanel extends StatelessWidget {
       kind: kind,
       types: snapshot.types,
       documents: snapshot.documents,
-      held: dossierState.held.keys.toSet(),
+      held: dossierState.countedHeld,
     );
     final required = {for (final type in dossier.required) type.rawCode};
     final types = [
@@ -160,7 +189,7 @@ class StaffDossierPanel extends StatelessWidget {
           type,
     ];
     if (types.isEmpty) return [_note(l10n.staffDossierUnknown)];
-    final writes = canWrite && !dossierState.busy;
+    final writes = canWrite && !dossierState.busy && !state.saving;
     return [
       // Un versement ou un téléchargement peut prendre du temps : les boutons
       // se taisent, la barre dit que quelque chose se passe.
@@ -184,11 +213,13 @@ class StaffDossierPanel extends StatelessWidget {
   }) {
     final document = dossierState.dossier.currentOf(type.rawCode);
     final held = dossierState.held[type.rawCode];
+    final unfiled = dossierState.unfiled.contains(type.rawCode);
     final seen = canRead && !dossierState.busy;
     return StaffDocumentRow(
       type: type,
       document: document,
       held: held != null,
+      unfiled: unfiled,
       memberPending:
           state.member != null &&
           state.member!.syncState != RecordSyncState.synced,
@@ -197,7 +228,13 @@ class StaffDossierPanel extends StatelessWidget {
           : null,
       onImport: writes ? () => unawaited(_import(context, type)) : null,
       onScan: writes ? () => unawaited(_scan(context, type)) : null,
-      onRetry: writes && document?.syncState == RecordSyncState.failed
+      onRetry: !writes
+          ? null
+          : unfiled
+          ? () => unawaited(
+              context.read<StaffDossierCubit>().retryHeld(type.rawCode),
+            )
+          : held == null && document?.syncState == RecordSyncState.failed
           ? () => unawaited(context.read<StaffDossierCubit>().retry(document!))
           : null,
     );

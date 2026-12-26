@@ -67,6 +67,7 @@ class StaffAgentFooter extends StatelessWidget {
           heightFactor: 1,
           child: compact
               ? Column(
+                  mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Row(

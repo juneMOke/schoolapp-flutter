@@ -1,16 +1,19 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_contract.dart';
+import 'package:school_app_flutter/features/staff/domain/entities/staff_creation_draft.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_dossier_snapshot.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_enums.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_member.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_member_draft.dart';
+import 'package:school_app_flutter/features/staff/presentation/bloc/staff_agent_cubit.dart';
 import 'package:school_app_flutter/features/staff/presentation/pages/staff_agent_page.dart';
 import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_branches_field.dart';
 
@@ -30,6 +33,7 @@ const contract = StaffContract(
 StaffMember fullAgent({
   RecordSyncState syncState = RecordSyncState.synced,
   String? syncError,
+  String? phone,
 }) {
   final draft = completeDraft();
   return StaffMember(
@@ -38,7 +42,7 @@ StaffMember fullAgent({
     middleName: draft.middleName,
     firstName: draft.firstName,
     sex: draft.sex,
-    phoneNumber: draft.phone,
+    phoneNumber: phone ?? draft.phone,
     city: 'Kinshasa',
     district: draft.district,
     municipality: draft.municipality,
@@ -165,6 +169,22 @@ void main() {
       find.textContaining('a déjà ce numéro de téléphone'),
       findsOneWidget,
     );
+
+    // Même nom, casse et espaces compris, avec un autre numéro : prévenu
+    // aussi, et l'étape se passe quand même.
+    await tester.enterText(field('Nom').first, 'kalala');
+    await tester.enterText(field('Post-nom').first, 'mutombo ');
+    await tester.enterText(field('Prénom').first, 'didier');
+    await tester.enterText(field('Téléphone').first, '824401277');
+    await tester.tap(find.text('Masculin'));
+    await StaffAgentHarness.settle(tester);
+    expect(find.textContaining('numéro de téléphone'), findsNothing);
+    expect(find.textContaining('Kalala Mutombo Didier'), findsOneWidget);
+
+    await tester.tap(find.text('Continuer'));
+    await StaffAgentHarness.settle(tester);
+    expect(find.text('ÉTAPE 2 SUR 4'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 2));
   });
 
   testWidgets('modification : enregistrer sans rien changer n envoie rien', (
@@ -247,6 +267,35 @@ void main() {
     await tester.pump(const Duration(seconds: 2));
   });
 
+  for (final (label, keeps) in [
+    ('Garder le brouillon', true),
+    ('Abandonner', false),
+  ]) {
+    testWidgets('Échap puis « $label »', (tester) async {
+      await h.pump(tester);
+      await tester.enterText(field('Nom').first, 'mbuyi');
+      await StaffAgentHarness.settle(tester);
+      clearInteractions(h.saveDraft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await StaffAgentHarness.settle(tester);
+      await tester.tap(find.text(label));
+      await tester.pumpAndSettle(const Duration(seconds: 1));
+
+      expect(find.byType(StaffAgentPage), findsNothing);
+      if (keeps) {
+        final kept =
+            verify(() => h.saveDraft(captureAny())).captured.last
+                as StaffCreationDraft;
+        expect(kept.member.lastName, 'MBUYI');
+        verifyNever(() => h.clearDraft());
+      } else {
+        // Le brouillon écrit en route est effacé, et plus rien ne le récrit.
+        verifyInOrder([() => h.saveDraft(any()), () => h.clearDraft()]);
+        verifyNoMoreInteractions(h.saveDraft);
+      }
+    });
+  }
+
   testWidgets('abandonner une modification demande confirmation', (
     tester,
   ) async {
@@ -326,6 +375,25 @@ void main() {
           await tester.pumpWidget(const SizedBox());
           await h.pump(tester, size: size, textScale: scale);
           expect(tester.takeException(), isNull, reason: 'création');
+          final cubit = tester
+              .element(find.text('Continuer'))
+              .read<StaffAgentCubit>();
+          cubit
+            ..updateDraft((_) => completeDraft())
+            ..updateContract(
+              (d) => d.copyWith(
+                kind: () => StaffContractKind.vacataire,
+                payMode: () => StaffPayMode.hourly,
+                amount: '4',
+              ),
+            );
+          await StaffAgentHarness.settle(tester);
+          for (var step = 2; step <= 4; step++) {
+            await tester.tap(find.text('Continuer'));
+            await StaffAgentHarness.settle(tester);
+            expect(cubit.state.step, step - 1);
+            expect(tester.takeException(), isNull, reason: 'étape $step');
+          }
         });
       }
     }

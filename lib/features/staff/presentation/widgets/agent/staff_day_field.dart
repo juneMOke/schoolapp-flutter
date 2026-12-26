@@ -12,6 +12,9 @@ class StaffDayField extends StatelessWidget {
   final bool required;
   final String? errorText;
   final DateTime? lastDate;
+
+  /// Une date facultative peut aussi se retirer.
+  final bool clearable;
   final ValueChanged<String?> onChanged;
 
   const StaffDayField({
@@ -23,6 +26,7 @@ class StaffDayField extends StatelessWidget {
     this.required = false,
     this.errorText,
     this.lastDate,
+    this.clearable = false,
   });
 
   @override
@@ -37,6 +41,9 @@ class StaffDayField extends StatelessWidget {
       errorText: errorText,
       firstDate: DateTime(1900),
       lastDate: lastDate ?? DateTime(2100),
+      clearLabel: clearable
+          ? AppLocalizations.of(context)!.hrAgentClearDate(label)
+          : null,
       onChanged: (date) => onChanged(date == null ? null : format(date)),
     ),
   );

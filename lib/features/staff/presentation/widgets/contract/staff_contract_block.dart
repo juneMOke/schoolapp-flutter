@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/staff/domain/services/staff_contract_validator.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_error_spot.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
@@ -45,10 +47,17 @@ class StaffContractBlock extends StatelessWidget {
       style: StaffStepStyle.of(2),
       children: [
         if (contract != null)
-          StaffContractEditor(
-            state: state,
-            contract: contract,
-            onChanged: onChanged,
+          // Sans statut, l'éditeur n'est que ses trois cartes : c'est là
+          // qu'on ramène.
+          StaffErrorSpot(
+            wrong: state.visibleContractErrors.containsKey(
+              StaffContractField.kind,
+            ),
+            child: StaffContractEditor(
+              state: state,
+              contract: contract,
+              onChanged: onChanged,
+            ),
           )
         else if (member == null)
           Text(

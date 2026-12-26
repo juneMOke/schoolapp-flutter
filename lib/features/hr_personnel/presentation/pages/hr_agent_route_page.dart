@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:school_app_flutter/core/components/skeletons/eteelo_list_skeleton.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_agent_loading.dart';
+import 'package:school_app_flutter/features/hr_personnel/presentation/helpers/hr_file_notice.dart';
+import 'package:school_app_flutter/core/navigation/route_exit_guard.dart';
 import 'package:school_app_flutter/core/constants/menu_constants.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
@@ -86,6 +88,7 @@ class _HrAgentRoutePageState extends State<HrAgentRoutePage> {
   @override
   void initState() {
     super.initState();
+    HrFileNotice.opening();
     unawaited(_resolve());
   }
 
@@ -170,6 +173,9 @@ class _HrAgentRoutePageState extends State<HrAgentRoutePage> {
     _adoptedId = memberId;
     if (!mounted || GoRouter.maybeOf(context) == null) return;
     final extra = GoRouterState.of(context).extra;
+    // Rien n'est quitté : la saisie restée à l'écran (un contrat à renvoyer)
+    // ne doit pas faire demander si l'on abandonne.
+    RouteExitGuard.releaseOnce(context);
     Router.neglect(
       context,
       () => context.replace(
@@ -203,8 +209,15 @@ class _HrAgentRoutePageState extends State<HrAgentRoutePage> {
       );
     }
 
-    final l10n = AppLocalizations.of(context)!;
     // La sortie reste offerte pendant la lecture et le tirage.
+    if (_lookup == _Lookup.loading || _lookup == _Lookup.found) {
+      return StaffAgentLoading(
+        creating: widget.agentId == null,
+        onBack: _leave,
+      );
+    }
+
+    final l10n = AppLocalizations.of(context)!;
     final bar = OffShellTopBar(
       eyebrow: l10n.hrPersonnelEyebrow,
       title: widget.subMenuId == MenuConstants.hrPersonnelDashboardId
@@ -215,15 +228,12 @@ class _HrAgentRoutePageState extends State<HrAgentRoutePage> {
     );
     return AppPageBackground(
       appBar: bar,
-      scrollable: _lookup != _Lookup.loading,
       child: switch (_lookup) {
-        _Lookup.loading ||
-        _Lookup.found => const EteeloListSkeleton(rowCount: 4),
         _Lookup.failure => StaffResultsErrorState(
           failure: _failure,
           onRetry: () => unawaited(_resolve()),
         ),
-        _Lookup.missing => EteeloEmptyResult(
+        _ => EteeloEmptyResult(
           label: l10n.hrAgentNotFoundTitle,
           description: l10n.hrAgentNotFoundMessage,
           medallionIcon: Icons.person_search_outlined,

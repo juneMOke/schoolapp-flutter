@@ -72,6 +72,7 @@ class StaffAgentPage extends StatelessWidget {
             draft: draft,
             rights: rights,
             afterWrite: context.read<StaffDossierCubit>().releaseHeld,
+            onSheetReplaced: context.read<StaffDossierCubit>().dropHeld,
           );
           unawaited(cubit.start());
           return cubit;

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/formatters/long_date_format.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_document.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_enums.dart';
@@ -28,15 +27,26 @@ abstract final class StaffDocumentTexts {
     null => Icons.description_outlined,
   };
 
-  /// « Numérisée le 4 juillet 2025 », « Importée le … · diplome.pdf » ; refusée
+  /// « 4 juil. 2025 », le jour d'une pièce ; un tiret s'il ne se lit pas.
+  static String day(AppLocalizations l10n, String capturedAt) {
+    final at = DateTime.tryParse(capturedAt)?.toLocal();
+    return at == null
+        ? '—'
+        : l10n.longDatePattern(
+            at.day == 1 ? l10n.longDateFirstDay : '${at.day}',
+            l10n.hrPresenceMonthShort('${at.month}'),
+            '${at.year}',
+          );
+  }
+
+  /// « Numérisée le 4 juil. 2025 », « Importée le … · diplome.pdf » ; refusée
   /// ou en attente de la fiche, elle le dit.
   static String details(
     AppLocalizations l10n,
     StaffDocument document, {
     required bool memberPending,
   }) {
-    final at = DateTime.tryParse(document.capturedAt)?.toLocal();
-    final day = at == null ? '—' : formatLongDay(at, l10n);
+    final day = StaffDocumentTexts.day(l10n, document.capturedAt);
     final name = document.fileName?.trim() ?? '';
     final text = switch (document.source) {
       StaffDocumentSource.import when name.isNotEmpty =>

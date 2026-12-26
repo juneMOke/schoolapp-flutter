@@ -7459,14 +7459,6 @@
   "@documentCaptureReadError": {
     "description": "The platform did not return the file."
   },
-  "staffFileTitle": "Staff file",
-  "@staffFileTitle": {
-    "description": "Titre de la liste du personnel."
-  },
-  "staffFileSubtitle": "Everyone who works at the school: teachers, administrative and support staff.",
-  "@staffFileSubtitle": {
-    "description": "Sous-titre de la liste du personnel."
-  },
   "staffSearchLabel": "Search",
   "@staffSearchLabel": {
     "description": "Libellé du champ de recherche."
@@ -7744,10 +7736,6 @@
   "@staffFieldNeighborhood": {
     "description": "Champ de l'adresse."
   },
-  "staffFieldAddress": "Address details",
-  "@staffFieldAddress": {
-    "description": "Champ libre de l'adresse."
-  },
   "staffFieldAddressPlaceholder": "Number and street, landmark…",
   "@staffFieldAddressPlaceholder": {
     "description": "Indice du complément d'adresse."
@@ -7786,31 +7774,6 @@
   "@staffFieldEntryDate": {
     "description": "Champ du poste."
   },
-  "staffSeniority": "{years, plural, =0{Less than a year of service} =1{1 year of service} other{{years} years of service}}",
-  "@staffSeniority": {
-    "description": "Ancienneté calculée depuis la date d'entrée.",
-    "placeholders": {
-      "years": {
-        "type": "int"
-      }
-    }
-  },
-  "staffFieldBranches": "Subjects",
-  "@staffFieldBranches": {
-    "description": "Matières qu'un enseignant déclare."
-  },
-  "staffBranchAdd": "Add a subject",
-  "@staffBranchAdd": {
-    "description": "Champ d'ajout d'une matière."
-  },
-  "staffBranchPlaceholder": "E.g. Mathematics",
-  "@staffBranchPlaceholder": {
-    "description": "Indice du champ matière."
-  },
-  "staffBranchAddAction": "Add",
-  "@staffBranchAddAction": {
-    "description": "Bouton d'ajout d'une matière."
-  },
   "staffValueNotSet": "Not provided",
   "@staffValueNotSet": {
     "description": "Valeur absente en consultation."
@@ -7823,16 +7786,12 @@
   "@staffBlockDiplomasHint": {
     "description": "Sous-titre du bloc Diplômes."
   },
-  "staffBlockDiplomasCreateHint": "Optional now — the file can be completed later",
-  "@staffBlockDiplomasCreateHint": {
-    "description": "Sous-titre du bloc Diplômes en création."
+  "hrAgentDocumentsCreateHint": "Optional now — the file can be completed later",
+  "@hrAgentDocumentsCreateHint": {
+    "description": "Sous-titre des pièces en création."
   },
   "staffFieldDiplomaLevel": "Level",
   "@staffFieldDiplomaLevel": {
-    "description": "Champ d'un diplôme."
-  },
-  "staffFieldDiplomaTitle": "Title",
-  "@staffFieldDiplomaTitle": {
     "description": "Champ d'un diplôme."
   },
   "staffFieldDiplomaInstitution": "Institution",
@@ -7874,10 +7833,6 @@
   "staffFieldDiplomaIncomplete": "A diploma needs a level and a title",
   "@staffFieldDiplomaIncomplete": {
     "description": "Erreur d'un diplôme à moitié rempli."
-  },
-  "staffDuplicateWarning": "A staff member already has this full name — check it is not a duplicate.",
-  "@staffDuplicateWarning": {
-    "description": "Avertissement non bloquant d'homonymie."
   },
   "staffErrorsToFix": "{count, plural, =1{1 field to fix} other{{count} fields to fix}}",
   "@staffErrorsToFix": {
@@ -7964,61 +7919,10 @@
   "discardChangesMessage": "What you entered will be lost.",
   "evalSaisieDiscardMessage": "The marks entered and not saved will be lost.",
   "communicationEditorDiscardMessage": "The announcement being written is not saved. Your changes will be lost.",
-  "staffBlockContract": "Contract",
-  "staffBlockContractHint": "A new contract takes over from the previous one on its effective date; the previous one stays in the history.",
-  "staffContractAdd": "New contract",
-  "staffContractAddTitle": "New contract",
-  "staffContractAddSubmit": "Record the contract",
-  "staffContractCorrect": "Correct",
-  "staffContractCorrectTitle": "Correct a period",
-  "staffContractCorrectSubmit": "Replace the period",
-  "staffContractCancelOnly": "Cancel only",
-  "staffInitialContractHint": "Optional: choose a status to set the contract with the record. Without a status, the staff member is saved as \"contract to set\".",
-  "@staffInitialContractHint": {
-    "description": "Fiche agent en création : sous-titre du bloc contrat initial."
-  },
   "staffInitialContractNoRight": "The contract will be set by whoever manages payroll, once the record is saved.",
   "@staffInitialContractNoRight": {
     "description": "Fiche agent en création : bloc contrat sans le droit hr.pay.write."
   },
-  "staffContractSectionKind": "Status",
-  "@staffContractSectionKind": {
-    "description": "Contrat : titre de la question 1."
-  },
-  "staffContractSectionPay": "Pay",
-  "@staffContractSectionPay": {
-    "description": "Contrat : titre de la question 2."
-  },
-  "staffContractSectionPeriod": "Period",
-  "@staffContractSectionPeriod": {
-    "description": "Contrat : titre de la question 3."
-  },
-  "staffContractPayPending": "Choose a status first: the pay depends on it.",
-  "@staffContractPayPending": {
-    "description": "Contrat : rémunération tant qu'aucun statut n'est choisi."
-  },
-  "staffContractPayModeHint": "Hourly: a rate per hour worked. Monthly flat: a fixed amount each month.",
-  "@staffContractPayModeHint": {
-    "description": "Contrat vacataire : explication du mode de paiement."
-  },
-  "staffContractPeriodHint": "Without an end date, it stays in force until the next contract.",
-  "@staffContractPeriodHint": {
-    "description": "Contrat : explication de la période."
-  },
-  "staffContractRecap": "Will be set: {summary}",
-  "@staffContractRecap": {
-    "description": "Contrat : récapitulatif avant de valider.",
-    "placeholders": {
-      "summary": {
-        "type": "String"
-      }
-    }
-  },
-  "staffInitialContractSkip": "Save without a contract",
-  "@staffInitialContractSkip": {
-    "description": "Fiche agent en création : oublie le contrat entamé."
-  },
-  "staffContractNoneYet": "No contract: this staff member has no contract yet.",
   "staffContractCurrent": "Current",
   "staffContractFrom": "Since {from}",
   "@staffContractFrom": {"placeholders": {"from": {"type": "String"}}},
@@ -8026,60 +7930,22 @@
   "@staffContractBetween": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
   "staffContractRejected": "Rejected by the server: {reason}",
   "@staffContractRejected": {"placeholders": {"reason": {"type": "String"}}},
-  "staffContractAmountRequired": "An amount is required for this contract.",
   "staffContractAmountInvalid": "Invalid amount.",
-  "staffContractSecopeRequired": "The SECOPE number is required.",
   "staffContractEndBeforeStart": "The end date is before the start date.",
-  "staffContractReasonRequired": "Say what was wrong.",
-  "staffContractPermanentHint": "School employee, paid monthly.",
-  "staffContractVacataireHint": "Paid by the hour or a monthly flat fee.",
-  "staffContractConventionneHint": "Paid by the State (SECOPE), with an optional local bonus.",
   "staffContractSaved": "Contract saved on the tablet.",
   "staffContractSaveFailed": "The contract could not be saved.",
-  "staffFieldPayMode": "Pay mode",
-  "staffPayModeHourly": "Hourly",
-  "staffPayModeFlat": "Monthly flat fee",
-  "staffFieldEffectiveFrom": "Effective from",
-  "staffFieldEndsOn": "Ends on (optional)",
-  "staffFieldSalary": "Monthly salary",
-  "staffFieldHourlyRate": "Hourly rate",
-  "staffFieldMonthlyFlat": "Monthly flat fee",
   "staffFieldBonusCurrency": "Bonus currency",
   "@staffFieldBonusCurrency": {
     "description": "Contrat conventionné : devise de la prime locale."
   },
   "staffFieldCurrency": "Currency",
   "staffFieldSecope": "SECOPE number",
-  "staffFieldBonus": "Local bonus (optional)",
-  "staffFieldCorrectionReason": "Reason for the correction",
-  "staffPaySalary": "Salary: {amount}",
-  "@staffPaySalary": {"placeholders": {"amount": {"type": "String"}}},
-  "staffPayHourlyRate": "Hourly rate: {amount}",
-  "@staffPayHourlyRate": {"placeholders": {"amount": {"type": "String"}}},
-  "staffPayMonthlyFlat": "Flat fee: {amount}",
-  "@staffPayMonthlyFlat": {"placeholders": {"amount": {"type": "String"}}},
-  "staffPaySecope": "SECOPE: {number}",
-  "@staffPaySecope": {"placeholders": {"number": {"type": "String"}}},
-  "staffPayBonus": "Bonus: {amount}",
-  "@staffPayBonus": {"placeholders": {"amount": {"type": "String"}}},
-  "staffBlockDossier": "File documents",
-  "staffBlockDossierHint": "Those the contract requires, then the others",
   "staffDossierUnknown": "The document list has not reached this tablet yet.",
-  "staffDocumentRequired": "Required",
-  "staffDocumentOptional": "Optional",
-  "staffDocumentMissing": "To be filed",
-  "staffDocumentFiled": "Filed on {date}",
-  "@staffDocumentFiled": {"placeholders": {"date": {"type": "String"}}},
   "staffDocumentRejected": "Rejected: {reason}",
   "@staffDocumentRejected": {"placeholders": {"reason": {"type": "String"}}},
   "staffDocumentWaitingMember": "Waiting for the staff record to be sent",
-  "staffDocumentPending": "Waiting to be sent",
   "staffDocumentView": "View",
-  "staffDocumentAdd": "File",
   "staffDocumentReplace": "Replace",
-  "staffDocumentCaptureTitle": "File: {label}",
-  "@staffDocumentCaptureTitle": {"placeholders": {"label": {"type": "String"}}},
-  "staffDocumentSaved": "Document saved on the tablet.",
   "staffDocumentSaveFailed": "The document could not be saved.",
   "staffDocumentOpenFailed": "Document unavailable: it is not on this tablet and the server did not return it.",
   "staffDocumentOpenOffline": "Offline: this document is not on the tablet yet.",
@@ -10817,7 +10683,6 @@
   "@hrAgentDocumentAdded": { "placeholders": { "document": { "type": "String" } } },
   "hrAgentDocumentRetried": "{document} queued again",
   "@hrAgentDocumentRetried": { "placeholders": { "document": { "type": "String" } } },
-  "hrAgentDocumentOffTablet": "Document archived on the server: it will show once the tablet is online.",
   "hrAgentHelpIdentity": "Valid voter card, passport or driving licence.",
   "hrAgentHelpDiploma": "The diploma for the highest level declared.",
   "hrAgentHelpAppointment": "Signed by the owner or the management.",
@@ -10854,6 +10719,18 @@
   "hrAgentDraftRestart": "Start over",
   "hrAgentDraftResume": "Resume",
   "hrAgentDraftDelete": "Delete",
+  "hrAgentDocumentUnfiled": "Not saved on this tablet. The document is kept while this record stays open.",
+  "hrAgentUnfiled": "{count, plural, =1{Document not saved: {documents}} other{Documents not saved: {documents}}}",
+  "@hrAgentUnfiled": {"placeholders": {"count": {"type": "int"}, "documents": {"type": "String"}}},
+  "hrAgentLeaveUnfiled": "{count, plural, =1{This document is not saved and will be lost: {documents}.} other{These documents are not saved and will be lost: {documents}.}}",
+  "@hrAgentLeaveUnfiled": {"placeholders": {"count": {"type": "int"}, "documents": {"type": "String"}}},
+  "hrAgentLeaveReplaces": "Keeping this entry will replace the draft already waiting on this tablet.",
+  "hrAgentRestartTitle": "Start over?",
+  "hrAgentRestartMessage": "The draft and everything you have entered since will be erased.",
+  "hrAgentContractRestored": "The staff member is saved, but not their contract. Your entry has been restored: it still has to be saved.",
+  "hrAgentLoading": "Loading the record…",
+  "hrAgentClearDate": "Clear the date · {field}",
+  "@hrAgentClearDate": {"placeholders": {"field": {"type": "String"}}},
   "@hrAgentNotFoundAction": {
     "description": "RH · Personnel : fiche d’agent introuvable — retour à l’écran."
   },

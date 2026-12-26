@@ -113,7 +113,10 @@ class _StaffAgentBodyState extends State<StaffAgentBody> {
           children: [
             widget.navigation,
             const SizedBox(height: AppSpacing.lg),
-            StaffAgentNotices(state: state),
+            AbsorbPointer(
+              absorbing: state.saving,
+              child: StaffAgentNotices(state: state),
+            ),
             Focus(
               focusNode: _focus,
               autofocus: true,
@@ -129,7 +132,18 @@ class _StaffAgentBodyState extends State<StaffAgentBody> {
                   children: [
                     StaffSectionTitle(state: state),
                     const SizedBox(height: AppSpacing.lg),
-                    ..._section(context, state),
+                    // Ce qui se saisirait pendant l'écriture serait écrasé
+                    // par la relecture qui la suit.
+                    ExcludeFocus(
+                      excluding: state.saving,
+                      child: AbsorbPointer(
+                        absorbing: state.saving,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: _section(context, state),
+                        ),
+                      ),
+                    ),
                   ],
                 ),
               ),

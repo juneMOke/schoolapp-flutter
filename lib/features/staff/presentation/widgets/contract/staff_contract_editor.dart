@@ -89,6 +89,7 @@ class StaffContractEditor extends StatelessWidget {
     StaffDayField(
       label: l10n.hrAgentEndsOn,
       value: contract.endsOn,
+      clearable: true,
       errorText: errors[StaffContractField.endsOn],
       onChanged: (v) => onChanged((d) => d.copyWith(endsOn: () => v)),
     ),

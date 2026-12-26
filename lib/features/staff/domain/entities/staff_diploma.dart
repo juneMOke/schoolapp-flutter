@@ -15,6 +15,17 @@ class StaffDiploma extends Equatable {
     this.graduationYear,
   });
 
+  /// Une ligne ouverte où rien n'a encore été saisi.
+  bool get isBlank =>
+      level.trim().isEmpty &&
+      title.trim().isEmpty &&
+      (institution?.trim().isEmpty ?? true) &&
+      graduationYear == null;
+
+  /// Entamée, sans niveau ou sans intitulé.
+  bool get isIncomplete =>
+      !isBlank && (level.trim().isEmpty || title.trim().isEmpty);
+
   @override
   List<Object?> get props => [level, title, institution, graduationYear];
 }

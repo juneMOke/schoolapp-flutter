@@ -7576,14 +7576,6 @@
   "@documentCaptureReadError": {
     "description": "La plateforme n'a pas rendu le fichier."
   },
-  "staffFileTitle": "Fichier du personnel",
-  "@staffFileTitle": {
-    "description": "Titre de la liste du personnel."
-  },
-  "staffFileSubtitle": "Tous les agents de l'école : enseignants, administratifs et personnel d'appui.",
-  "@staffFileSubtitle": {
-    "description": "Sous-titre de la liste du personnel."
-  },
   "staffSearchLabel": "Rechercher",
   "@staffSearchLabel": {
     "description": "Libellé du champ de recherche."
@@ -7905,15 +7897,6 @@
   "@staffFieldEntryDate": {
     "description": "Champ du poste."
   },
-  "staffSeniority": "{years, plural, =0{Moins d'un an d'ancienneté} =1{1 an d'ancienneté} other{{years} ans d'ancienneté}}",
-  "@staffSeniority": {
-    "description": "Ancienneté calculée depuis la date d'entrée.",
-    "placeholders": {
-      "years": {
-        "type": "int"
-      }
-    }
-  },
   "staffValueNotSet": "Non renseigné",
   "@staffValueNotSet": {
     "description": "Valeur absente en consultation."
@@ -7926,9 +7909,9 @@
   "@staffBlockDiplomasHint": {
     "description": "Sous-titre du bloc Diplômes."
   },
-  "staffBlockDiplomasCreateHint": "Facultatif maintenant — le dossier peut être complété plus tard",
-  "@staffBlockDiplomasCreateHint": {
-    "description": "Sous-titre du bloc Diplômes en création."
+  "hrAgentDocumentsCreateHint": "Facultatif maintenant — le dossier peut être complété plus tard",
+  "@hrAgentDocumentsCreateHint": {
+    "description": "Sous-titre des pièces en création."
   },
   "staffFieldDiplomaLevel": "Niveau",
   "@staffFieldDiplomaLevel": {
@@ -10641,6 +10624,18 @@
   "hrAgentDraftRestart": "Recommencer",
   "hrAgentDraftResume": "Reprendre",
   "hrAgentDraftDelete": "Supprimer",
+  "hrAgentDocumentUnfiled": "Pas enregistrée sur la tablette. La pièce est gardée tant que la fiche reste ouverte.",
+  "hrAgentUnfiled": "{count, plural, =1{Pièce non enregistrée : {documents}} other{Pièces non enregistrées : {documents}}}",
+  "@hrAgentUnfiled": {"placeholders": {"count": {"type": "int"}, "documents": {"type": "String"}}},
+  "hrAgentLeaveUnfiled": "{count, plural, =1{Cette pièce n’est pas enregistrée et sera perdue : {documents}.} other{Ces pièces ne sont pas enregistrées et seront perdues : {documents}.}}",
+  "@hrAgentLeaveUnfiled": {"placeholders": {"count": {"type": "int"}, "documents": {"type": "String"}}},
+  "hrAgentLeaveReplaces": "Garder cette saisie remplacera le brouillon qui attend déjà sur cette tablette.",
+  "hrAgentRestartTitle": "Recommencer la saisie ?",
+  "hrAgentRestartMessage": "Le brouillon et tout ce que vous avez saisi depuis seront effacés.",
+  "hrAgentContractRestored": "L’agent est enregistré, mais pas son contrat. Votre saisie est reprise : il reste à l’enregistrer.",
+  "hrAgentLoading": "Chargement de la fiche…",
+  "hrAgentClearDate": "Effacer la date · {field}",
+  "@hrAgentClearDate": {"placeholders": {"field": {"type": "String"}}},
   "hrDashboardSubtitleBare": "Qui travaille à l'école",
   "hrRosterLoading": "Chargement de la liste du personnel",
   "hrRosterColumnAgent": "Agent",

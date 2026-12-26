@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_dossier_count.dart';
+import 'package:school_app_flutter/features/staff/domain/services/staff_dossier.dart';
 import 'package:school_app_flutter/core/components/motion/et_motion.dart';
 import 'package:school_app_flutter/core/components/motion/et_rise_in.dart';
 import 'package:school_app_flutter/core/components/controls/eteelo_activatable.dart';
@@ -19,7 +21,16 @@ class StaffStepper extends StatelessWidget {
   final StaffAgentState state;
   final ValueChanged<int> onTap;
 
-  const StaffStepper({super.key, required this.state, required this.onTap});
+  /// Les pièces du dossier, comptées au bout de la dernière étape ; `null` :
+  /// rien à compter encore.
+  final StaffDossier? dossier;
+
+  const StaffStepper({
+    super.key,
+    required this.state,
+    required this.onTap,
+    this.dossier,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -71,12 +82,17 @@ class StaffStepper extends StatelessWidget {
     final wrong = state.visibleErrorSteps.contains(index);
     // La dernière étape atteinte n'est pas finie tant qu'on ne l'a pas passée.
     final done = index < state.reached && !current && !wrong;
+    final counted =
+        index == StaffAgentState.documentsStep && (dossier?.isKnown ?? false)
+        ? dossier
+        : null;
     return Semantics(
       selected: current,
       child: EteeloActivatable(
         semanticLabel: [
           l10n.hrAgentStep(index + 1),
           title,
+          if (counted != null) '${counted.done}/${counted.total}',
           if (done) l10n.hrAgentStepDone,
           if (wrong) l10n.hrAgentToFix,
         ].join(', '),
@@ -133,6 +149,10 @@ class StaffStepper extends StatelessWidget {
                       ),
                     ],
                   ),
+                ],
+                if (counted != null) ...[
+                  const SizedBox(width: AppSpacing.xs),
+                  StaffDossierCount(dossier: counted),
                 ],
               ],
             ),
