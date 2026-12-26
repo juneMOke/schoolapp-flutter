@@ -1,9 +1,13 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:dartz/dartz.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:school_app_flutter/core/components/status/sync_status_cubit.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_category_key.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_roster_query.dart';
@@ -117,6 +121,9 @@ class FakeHrStaffDashboard implements HrStaffDashboardRepository {
   /// Le PDF échoue (429, 403, plafond…).
   Failure? reportFailure;
   final int pageSize;
+
+  /// Retient chaque réponse jusqu'à ce qu'il se termine.
+  Completer<void>? gate;
   final List<(HrRosterQuery, int)> asked = [];
   final List<HrRosterQuery> printed = [];
   int statsCalls = 0;
@@ -126,6 +133,7 @@ class FakeHrStaffDashboard implements HrStaffDashboardRepository {
   @override
   Future<Either<Failure, HrStaffStats>> stats() async {
     statsCalls++;
+    await gate?.future;
     final failed = failure;
     if (failed != null) return Left(failed);
     return Right(statsOverride ?? statsOf(rows));
@@ -137,6 +145,7 @@ class FakeHrStaffDashboard implements HrStaffDashboardRepository {
     required int page,
   }) async {
     asked.add((query, page));
+    await gate?.future;
     final failed = membersFailure ?? failure;
     if (failed != null) return Left(failed);
     final words = query.text
@@ -178,6 +187,7 @@ class FakeHrStaffDashboard implements HrStaffDashboardRepository {
   @override
   Future<Either<Failure, HrStaffListReport>> report(HrRosterQuery query) async {
     printed.add(query);
+    await gate?.future;
     final failed = reportFailure;
     if (failed != null) return Left(failed);
     return Right(
@@ -198,6 +208,12 @@ Future<HrPersonnelCubit> pumpHrDashboard(
   Size? size = const Size(1280, 1400),
   MockStaffSnapshotSource? source,
   Duration debounce = Duration.zero,
+  SyncStatusCubit? network,
+  GoRouter? router,
+  List<BlocProvider> extraProviders = const [],
+
+  // Le menu réduit de la coquille, 84 dp à gauche du contenu.
+  bool rail = false,
 }) {
   final stats = HrStaffStatsCubit(getStats: GetHrStaffStatsUseCase(server));
   final members = HrStaffMembersCubit(
@@ -213,13 +229,32 @@ Future<HrPersonnelCubit> pumpHrDashboard(
   return pumpHrScreen(
     tester,
     snapshot: local ?? snapshotOf(const []),
-    screen: const HrDashboardScreen(),
+    screen: Padding(
+      padding: EdgeInsets.only(left: rail ? 84 : 0),
+      child: const HrDashboardScreen(),
+    ),
+    router: router,
+    network: network,
     size: size,
     source: source,
     extraProviders: [
+      ...extraProviders,
       BlocProvider<HrStaffStatsCubit>.value(value: stats..load()),
       BlocProvider<HrStaffMembersCubit>.value(value: members..load()),
       BlocProvider<HrStaffListReportCubit>.value(value: report),
     ],
   );
 }
+
+/// Les mêmes chiffres, comptés par la tablette : ni pièces, ni PDF.
+HrStaffStats countedOnTablet(HrStaffStats figures) => HrStaffStats(
+  asOf: figures.asOf,
+  headcount: figures.headcount,
+  sexes: figures.sexes,
+  averageSeniority: figures.averageSeniority,
+  seniorityBase: figures.seniorityBase,
+  dean: null,
+  categories: figures.categories,
+  seniorityBands: figures.seniorityBands,
+  source: HrDashboardSource.tablet,
+);

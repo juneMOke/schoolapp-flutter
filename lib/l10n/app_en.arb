@@ -10103,6 +10103,15 @@
       }
     }
   },
+  "hrFileFailedCount": "{count, plural, =1{1 sending failure} other{{count} sending failures}}",
+  "@hrFileFailedCount": {
+    "description": "Fichier du personnel : envois refusés, dits au lecteur d'écran",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hrFilePendingShow": "Show staff waiting to be sent",
   "@hrFilePendingShow": {
     "description": "Fichier du personnel : Voir les agents en attente d'envoi"
@@ -10274,7 +10283,7 @@
   "@hrFileUpdated": {
     "description": "Fichier du personnel : Fiche mise à jour"
   },
-  "hrFileDocumentAdded": "Document added to the record: {label}",
+  "hrFileDocumentAdded": "{label} added to the record",
   "@hrFileDocumentAdded": {
     "description": "Fichier du personnel : label ajoutée au dossier",
     "placeholders": {
@@ -10287,9 +10296,9 @@
   "@hrFileSavedOnline": {
     "description": "Fichier du personnel : Enregistré sur la tablette · envoi au serveur en cours"
   },
-  "hrFileSavedOffline": "Saved on the tablet · will be sent when the network returns",
+  "hrFileSavedOffline": "Saved on the tablet — will be sent when the network returns",
   "@hrFileSavedOffline": {
-    "description": "Fichier du personnel : Enregistré sur la tablette · partira au retour du réseau"
+    "description": "Fichier du personnel : Enregistré sur la tablette — partira au retour du réseau"
   },
   "hrFileSavedProvisional": "Saved on the tablet · provisional number {number} — will be sent when the network returns",
   "@hrFileSavedProvisional": {
@@ -10465,9 +10474,14 @@
       }
     }
   },
-  "hrSyncPendingBody": "Records or documents entered offline: they will reach the server when the network is back. They are not counted here yet — figures, list and PDF are the server's.",
+  "hrSyncPendingBody": "{source, select, server{Records or documents entered offline: they will reach the server when the network is back. They are not counted here yet — figures, list and PDF are the server's.} tablet{Records or documents entered offline: they will reach the server when the network is back. They are already counted here — figures and list are this tablet's.} other{Records or documents entered offline: they will reach the server when the network is back.}}",
   "@hrSyncPendingBody": {
-    "description": "Corps de l'alerte de synchronisation."
+    "description": "Corps de l'alerte de synchronisation, selon qui a compté (serveur, tablette, ou pas encore de chiffres).",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
   },
   "hrByCategoryTitle": "By category",
   "@hrByCategoryTitle": {
@@ -10544,9 +10558,14 @@
   "@hrRosterScopeAll": {
     "description": "Portée de la liste sans filtre."
   },
-  "hrRosterScopeSearch": "search",
+  "hrRosterScopeSearch": "“{text}”",
   "@hrRosterScopeSearch": {
-    "description": "Portée : une recherche est active."
+    "description": "Portée : le texte cherché.",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
   },
   "hrRosterSearchLabel": "Search staff",
   "@hrRosterSearchLabel": {
@@ -18525,6 +18544,16 @@
     }
   },
   "hrDashPdfReady": "PDF ready",
+  "hrDashPdfReadyNotice": "PDF ready to print or save · {agents}",
+  "@hrDashPdfReadyNotice": {
+    "description": "Tableau de bord RH : message quand la liste PDF est prête",
+    "placeholders": {
+      "agents": {
+        "type": "String"
+      }
+    }
+  },
+  "hrDashLoading": "Loading the staff figures",
   "hrLegendSynced": "synced",
   "hrLegendPending": "on the tablet",
   "hrLegendFailed": "sending failed"

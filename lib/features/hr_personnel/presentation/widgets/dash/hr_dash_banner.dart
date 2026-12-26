@@ -4,7 +4,6 @@ import 'package:school_app_flutter/core/components/banners/kuba_banner_overtitle
 import 'package:school_app_flutter/core/components/banners/kuba_banner_pill.dart';
 import 'package:school_app_flutter/core/components/banners/kuba_banner_tabs.dart';
 import 'package:school_app_flutter/core/components/popins/kuba_button.dart';
-import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -12,6 +11,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_roster_query.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_staff_stats.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/helpers/hr_personnel_labels.dart';
+import 'package:school_app_flutter/features/hr_personnel/presentation/helpers/hr_window.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/widgets/dash/hr_dash_tiles.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -61,7 +61,7 @@ class HrDashBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final narrow = width < AppBreakpoints.detailCompactMax;
+    final narrow = HrWindow.isNarrow(context);
     final figures = stats;
     final filled = figures != null && figures.headcount > 0 ? figures : null;
     return KubaBanner(
@@ -78,7 +78,7 @@ class HrDashBanner extends StatelessWidget {
               Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: Tooltip(
-                  message: l10n.hrSyncPendingBody,
+                  message: l10n.hrSyncPendingBody(stats?.source.name ?? ''),
                   triggerMode: TooltipTriggerMode.tap,
                   child: KubaBannerPill(
                     icon: Icons.cloud_off_outlined,

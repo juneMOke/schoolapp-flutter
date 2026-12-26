@@ -10,14 +10,16 @@ import 'package:school_app_flutter/features/hr_personnel/domain/hr_category_key.
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_roster_query.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_staff_stats.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/helpers/hr_personnel_labels.dart';
+import 'package:school_app_flutter/features/hr_personnel/presentation/helpers/hr_window.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Ce que le bandeau et les panneaux demandent à la liste.
 typedef HrDashAsk = ValueChanged<HrRosterQuery>;
 
 /// Les tuiles du bandeau : effectif, enseignants, dossiers à compléter (quand
-/// on les connaît) et ancienneté moyenne. Quatre de front dès 820 dp reçus,
-/// deux par deux en dessous.
+/// on les connaît) et ancienneté moyenne. De front dès
+/// [AppBreakpoints.sideBySideMin] reçus, deux par deux en dessous (une 7″ en
+/// paysage comprise).
 class HrDashTiles extends StatelessWidget {
   final HrStaffStats stats;
   final double width;
@@ -38,7 +40,7 @@ class HrDashTiles extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final short = width < AppBreakpoints.detailCompactMax;
+    final short = HrWindow.isNarrow(context);
     final teachersOn = active?.category == HrCategoryKey.teacher;
     final incompleteOn = active?.incompleteOnly ?? false;
     final dossiers = stats.dossiers;
@@ -106,7 +108,7 @@ class HrDashTiles extends StatelessWidget {
       ),
     ];
     final arriving = DashboardMotion.of(context).figuresMove;
-    final perRow = width >= AppBreakpoints.searchUnfoldMin ? tiles.length : 2;
+    final perRow = width >= AppBreakpoints.sideBySideMin ? tiles.length : 2;
     final gap = short ? AppSpacing.sm : AppSpacing.md;
     return Column(
       children: [

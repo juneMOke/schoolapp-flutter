@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/controls/debounced_search_field.dart';
 import 'package:school_app_flutter/core/components/results/results_filter_chip.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_category_key.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_roster_query.dart';
@@ -80,12 +81,25 @@ class HrRosterFilters extends StatelessWidget {
           builder: (context, box) =>
               box.maxWidth >= AppBreakpoints.sideBySideMin
               ? Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
                   spacing: AppSpacing.sm,
                   children: [
                     Expanded(child: search),
-                    category,
-                    sort,
+                    // La recherche garde sa part : au-delà, les choix passent
+                    // à la ligne plutôt que de l'écraser.
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxWidth:
+                            box.maxWidth -
+                            AppDimensions.hrFileSearchMin -
+                            AppSpacing.sm,
+                      ),
+                      child: Wrap(
+                        alignment: WrapAlignment.end,
+                        spacing: AppSpacing.sm,
+                        runSpacing: AppSpacing.sm,
+                        children: [category, sort],
+                      ),
+                    ),
                   ],
                 )
               : Column(

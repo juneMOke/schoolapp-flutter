@@ -9,6 +9,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_category_key.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_roster_query.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/helpers/hr_personnel_labels.dart';
+import 'package:school_app_flutter/features/hr_personnel/presentation/helpers/hr_window.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_enums.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_file_row.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_file_view.dart';
@@ -36,7 +37,7 @@ class HrFileTiles extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final short = width < AppBreakpoints.dataTableCardsMax;
+    final short = HrWindow.isNarrow(context);
     final incomplete = view.incomplete;
     final tiles = [
       for (final (key, label, accent) in [

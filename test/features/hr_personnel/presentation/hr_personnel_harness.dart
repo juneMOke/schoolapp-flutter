@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bloc_test/bloc_test.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
@@ -5,9 +7,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/core/components/status/sync_indicator.dart';
 import 'package:school_app_flutter/core/components/status/sync_status_cubit.dart';
 import 'package:school_app_flutter/core/components/status/sync_status_state.dart';
-import 'package:school_app_flutter/core/components/status/sync_indicator.dart';
+import 'package:school_app_flutter/core/theme/app_theme.dart';
 import 'package:school_app_flutter/features/academic_year/domain/entities/academic_year.dart';
 import 'package:school_app_flutter/features/academic_year/domain/entities/academic_year_context.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
@@ -15,7 +18,6 @@ import 'package:school_app_flutter/features/hr_personnel/presentation/bloc/hr_pe
 import 'package:school_app_flutter/features/school/presentation/cubit/school_identity_cubit.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_file_snapshot.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_snapshot_source.dart';
-import 'package:school_app_flutter/core/theme/app_theme.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 class MockStaffSnapshotSource extends Mock implements StaffSnapshotSource {}
@@ -131,4 +133,34 @@ Future<HrPersonnelCubit> pumpHrScreen(
   await tester.pump();
   await tester.pump();
   return cubit;
+}
+
+/// Un réseau qui change en cours de test : chaque [push] arrive à l'écran.
+class LiveNetwork {
+  final MockSyncStatusCubit cubit = MockSyncStatusCubit();
+  final _states = StreamController<SyncStatusState>.broadcast(sync: true);
+
+  LiveNetwork(SyncStatus initial) {
+    whenListen(
+      cubit,
+      _states.stream,
+      initialState: SyncStatusState(status: initial),
+    );
+    addTearDown(_states.close);
+  }
+
+  void push(SyncStatus status) => _states.add(SyncStatusState(status: status));
+}
+
+/// Texte agrandi, le temps du test.
+void scaleText(WidgetTester tester, double factor) {
+  tester.platformDispatcher.textScaleFactorTestValue = factor;
+  addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+}
+
+/// Mouvement réduit, le temps du test.
+void reduceMotion(WidgetTester tester) {
+  tester.platformDispatcher.accessibilityFeaturesTestValue =
+      const FakeAccessibilityFeatures(disableAnimations: true);
+  addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
 }

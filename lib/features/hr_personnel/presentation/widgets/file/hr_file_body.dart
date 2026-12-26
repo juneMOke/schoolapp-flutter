@@ -61,16 +61,22 @@ class HrFileBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final cubit = context.read<HrPersonnelCubit>();
-    final query = state.query;
+    final documentsVisible = PermissionGate.allows(context, const [
+      Perm.hrDocumentRead,
+    ]);
+    // « Dossier incomplet » venu de l'adresse : sans droit sur les pièces, il
+    // ne filtrerait rien. Il sort de la question, donc aussi de la puce, du
+    // compte et du pied.
+    final query = documentsVisible
+        ? state.query
+        : state.query.withIncompleteOnly(value: false);
     final loading = state.status == HrPersonnelStatus.loading;
     final view = state.status == HrPersonnelStatus.ready
         ? StaffFileView.build(
             state.snapshot,
             query: StaffFileQuery.none,
             today: state.today,
-            documentsVisible: PermissionGate.allows(context, const [
-              Perm.hrDocumentRead,
-            ]),
+            documentsVisible: documentsVisible,
           )
         : null;
     // Jamais descendu et rien de saisi ici : ce n'est pas un fichier vide,
@@ -86,6 +92,10 @@ class HrFileBody extends StatelessWidget {
     final file = failed ? null : view;
     final pending =
         view?.all.where((row) => row.sync != RecordSyncState.synced).length ??
+        0;
+
+    final failedSends =
+        view?.all.where((row) => row.sync == RecordSyncState.failed).length ??
         0;
 
     return Column(
@@ -106,6 +116,7 @@ class HrFileBody extends StatelessWidget {
                 : HrFileNetworkPill(
                     online: network != SyncStatus.offline,
                     pending: pending,
+                    failed: failedSends,
                     selected: query.unsentOnly,
                     onTap: () => cubit.setUnsentOnly(value: !query.unsentOnly),
                   ),
@@ -152,21 +163,19 @@ class HrFileBody extends StatelessWidget {
                 )
               : file == null
               ? HrFileSkeleton(viewMode: state.viewMode)
-              : _agents(cubit, file),
+              : _agents(cubit, file, query),
         ),
       ],
     );
   }
 
-  Widget _agents(HrPersonnelCubit cubit, StaffFileView file) {
+  Widget _agents(
+    HrPersonnelCubit cubit,
+    StaffFileView file,
+    HrRosterQuery query,
+  ) {
     if (file.isFileEmpty) return HrFileEmpty(onCreate: () => onCreate(''));
-    final query = state.query;
-    // « Dossier incomplet » venu de l'adresse : sans droit sur les pièces, il
-    // ne trouverait personne et ne dirait pas pourquoi.
-    final asked = file.documentsVisible
-        ? query
-        : query.withIncompleteOnly(value: false);
-    final rows = asked.apply(file.all, today: state.today);
+    final rows = query.apply(file.all, today: state.today);
     if (rows.isEmpty) {
       return HrFileNoMatch(
         text: query.text,
@@ -183,6 +192,9 @@ class HrFileBody extends StatelessWidget {
       showDossier: file.documentsVisible,
       sending: network == SyncStatus.syncing,
       flash: flash,
+      // Une frappe ne rejoue pas l'arrivée : la liste clignoterait à chaque
+      // lettre.
+      replayKey: query.withText(''),
       agentDescending: query.sort == HrRosterSort.nameDescending,
       onOpen: onOpen,
       onResend: onResend,

@@ -13,6 +13,10 @@ class HrFileNetworkPill extends StatelessWidget {
 
   /// Les agents dont quelque chose n'est pas au serveur.
   final int pending;
+
+  /// Parmi eux, ceux que le serveur a refusés : dits au lecteur d'écran, pour
+  /// qui cette pastille est la seule annonce de la page.
+  final int failed;
   final bool selected;
   final VoidCallback onTap;
 
@@ -20,6 +24,7 @@ class HrFileNetworkPill extends StatelessWidget {
     super.key,
     required this.online,
     required this.pending,
+    this.failed = 0,
     required this.selected,
     required this.onTap,
   });
@@ -46,7 +51,11 @@ class HrFileNetworkPill extends StatelessWidget {
       liveRegion: true,
       button: active,
       selected: active ? selected : null,
-      label: pending > 0 ? '$state, ${l10n.hrFilePending(pending)}' : state,
+      label: [
+        state,
+        if (pending > 0) l10n.hrFilePending(pending),
+        if (failed > 0) l10n.hrFileFailedCount(failed),
+      ].join(', '),
       hint: active ? l10n.hrFilePendingShow : null,
       onTap: active ? onTap : null,
       excludeSemantics: true,

@@ -101,13 +101,21 @@ abstract final class HrPersonnelLabels {
   /// Ce que la liste montre : la catégorie et/ou « recherche », sinon « tout le
   /// personnel ». Le sous-titre de la liste, le vide filtré et le PDF la
   /// partagent.
-  static String scope(AppLocalizations l10n, HrRosterQuery query) {
+  ///
+  /// [quoted] : le texte cherché entre guillemets. Faux dans une phrase qui
+  /// met déjà toute la portée entre guillemets.
+  static String scope(
+    AppLocalizations l10n,
+    HrRosterQuery query, {
+    bool quoted = true,
+  }) {
+    final text = query.text.trim();
     final category = query.category;
     final parts = [
       if (category != null) HrPersonnelLabels.category(l10n, category),
       if (query.seniority case final value?) band(l10n, value),
       if (query.incompleteOnly) l10n.hrDashIncompleteChip,
-      if (query.hasText) l10n.hrRosterScopeSearch,
+      if (query.hasText) quoted ? l10n.hrRosterScopeSearch(text) : text,
     ];
     return parts.isEmpty ? l10n.hrRosterScopeAll : parts.join(' · ');
   }

@@ -32,6 +32,7 @@ import 'package:school_app_flutter/features/hr_personnel/presentation/context/hr
 import 'package:school_app_flutter/features/hr_personnel/presentation/widgets/common/hr_query_location.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/widgets/dash/hr_dash_banner.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/widgets/dash/hr_dash_body.dart';
+import 'package:school_app_flutter/features/hr_personnel/presentation/widgets/dash/hr_dash_reread.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/widgets/dash/hr_roster_table.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_file_query.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_file_view.dart';
@@ -83,15 +84,9 @@ class _HrDashboardScreenState extends State<HrDashboardScreen> {
   bool _listShown = false;
   HrRowFlash? _flash;
 
-  /// Le serveur a pu recevoir quelque chose : les chiffres et la page se
-  /// relisent, sans fantômes.
-  void _rereadServer() {
+  Future<void> _reload() async {
     unawaited(context.read<HrStaffStatsCubit>().load());
     unawaited(context.read<HrStaffMembersCubit>().reload());
-  }
-
-  Future<void> _reload() async {
-    _rereadServer();
     await context.read<HrPersonnelCubit>().reload();
   }
 
@@ -193,6 +188,7 @@ class _HrDashboardScreenState extends State<HrDashboardScreen> {
     return HrQueryLocation(
       query: query,
       acceptsUnknownCategory: false,
+      acceptsIncomplete: documentsVisible,
       tab: _listShown ? _listTab : null,
       onLocation: _onLocation,
       child: PageRefreshScope(
@@ -209,33 +205,29 @@ class _HrDashboardScreenState extends State<HrDashboardScreen> {
                     eyebrow: l10n.hrPersonnelEyebrow,
                     title: l10n.subMenuDashboard,
                   ),
-            // Un envoi achevé change ce que le serveur sait : relire.
-            child: BlocConsumer<HrPersonnelCubit, HrPersonnelState>(
-              listenWhen: (previous, current) =>
-                  previous.status == HrPersonnelStatus.ready &&
-                  current.status == HrPersonnelStatus.ready &&
-                  previous.snapshot != current.snapshot,
-              listener: (_, _) => _rereadServer(),
-              buildWhen: (previous, current) =>
-                  previous.status != current.status ||
-                  previous.snapshot != current.snapshot,
-              builder: (context, local) =>
-                  BlocBuilder<HrStaffStatsCubit, HrStaffStatsState>(
-                    builder: (context, stats) => LayoutBuilder(
-                      builder: (context, box) => _content(
-                        width: box.maxWidth,
-                        query: query,
-                        listCount: listCount,
-                        yearName: yearName,
-                        pending: _pending(
-                          local,
-                          documentsVisible: documentsVisible,
+            child: HrDashReread(
+              child: BlocBuilder<HrPersonnelCubit, HrPersonnelState>(
+                buildWhen: (previous, current) =>
+                    previous.status != current.status ||
+                    previous.snapshot != current.snapshot,
+                builder: (context, local) =>
+                    BlocBuilder<HrStaffStatsCubit, HrStaffStatsState>(
+                      builder: (context, stats) => LayoutBuilder(
+                        builder: (context, box) => _content(
+                          width: box.maxWidth,
+                          query: query,
+                          listCount: listCount,
+                          yearName: yearName,
+                          pending: _pending(
+                            local,
+                            documentsVisible: documentsVisible,
+                          ),
+                          local: local,
+                          stats: stats,
                         ),
-                        local: local,
-                        stats: stats,
                       ),
                     ),
-                  ),
+              ),
             ),
           ),
         ),

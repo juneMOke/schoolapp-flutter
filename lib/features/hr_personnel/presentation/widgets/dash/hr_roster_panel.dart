@@ -72,7 +72,10 @@ class HrRosterPanel extends StatelessWidget {
       subtitle: page == null
           ? scope
           : l10n.hrJoin(l10n.hrAgentsCount(page.totalElements), scope),
-      action: HrStaffListReportButton(query: printable),
+      action: HrStaffListReportButton(
+        query: printable,
+        count: page?.totalElements ?? 0,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppSpacing.md,
@@ -83,13 +86,13 @@ class HrRosterPanel extends StatelessWidget {
             onText: onText,
             onAsk: onAsk,
           ),
-          ..._results(l10n, scope),
+          ..._results(l10n),
         ],
       ),
     );
   }
 
-  List<Widget> _results(AppLocalizations l10n, String scope) {
+  List<Widget> _results(AppLocalizations l10n) {
     final page = members.page;
     if (members.status == HrStaffMembersStatus.failure) {
       return [
@@ -108,7 +111,9 @@ class HrRosterPanel extends StatelessWidget {
       return [
         EteeloEmptyResult(
           label: l10n.hrRosterEmptyTitle,
-          description: l10n.hrRosterEmptyMessage(scope),
+          description: l10n.hrRosterEmptyMessage(
+            HrPersonnelLabels.scope(l10n, members.query, quoted: false),
+          ),
           medallionIcon: Icons.search_rounded,
           fullWidthCard: true,
           primaryAction: EteeloButton.secondary(

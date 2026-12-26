@@ -11,6 +11,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_category_key.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_roster_query.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/helpers/hr_personnel_labels.dart';
+import 'package:school_app_flutter/features/hr_personnel/presentation/helpers/hr_window.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/widgets/common/hr_segments.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -73,10 +74,7 @@ class HrFileToolbar extends StatelessWidget {
         child: LayoutBuilder(
           builder: (context, box) {
             final wide = box.maxWidth >= AppBreakpoints.sideBySideMin;
-            final category = _category(
-              l10n,
-              icons: box.maxWidth < AppBreakpoints.dataTableCardsMax,
-            );
+            final category = _category(l10n, icons: HrWindow.isNarrow(context));
             final mode = _mode(l10n);
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,

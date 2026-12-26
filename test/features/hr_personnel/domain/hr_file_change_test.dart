@@ -52,7 +52,7 @@ void main() {
     expect(
       said(HrFileChange.between(before, after, agentId: 'a')),
       'Fiche mise à jour\n'
-      'Enregistré sur la tablette · partira au retour du réseau',
+      'Enregistré sur la tablette — partira au retour du réseau',
     );
   });
 
@@ -65,7 +65,7 @@ void main() {
     );
     expect(
       said(HrFileChange.between(before, after, agentId: 'a')),
-      'Pièce ajoutée au dossier : Diplôme\nStockée sur la tablette',
+      'Diplôme ajoutée au dossier\nStockée sur la tablette',
     );
   });
 }

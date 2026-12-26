@@ -382,6 +382,10 @@ class AppBreakpoints {
   /// d'être compacte laisse ~370 dp à chaque carte, assez pour ses barres.
   static const double hrDashboardTwoColumnsMin = detailCompactMax;
 
+  /// RH · Personnel ▸ Tableau de bord : les panneaux vont par deux dès que
+  /// chacun garde 360 dp (2 × 360 et 16 d'écart), mesuré sur la largeur reçue.
+  static const double hrDashPanelsTwoColumnsMin = 736.0;
+
   /// RH · Personnel, « Par catégorie » : en deçà, une ligne passe sur deux
   /// niveaux (libellé et compte, puis la barre) — à côté d'un libellé de
   /// 132 dp et d'un compte au texte ×1,3, la barre n'avait plus de place.
