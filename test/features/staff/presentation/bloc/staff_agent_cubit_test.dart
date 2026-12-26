@@ -319,6 +319,61 @@ void main() {
       verify(() => h.addContract('m-1', any())).called(1);
     });
 
+    group('fin prévue', () {
+      const dated = StaffContract(
+        id: 'c-1',
+        staffMemberId: 'm-1',
+        kind: StaffContractKind.permanent,
+        effectiveFrom: '2025-09-01',
+        endsOn: '2027-06-30',
+        recordedAt: '2025-09-01T08:00:00Z',
+        syncState: RecordSyncState.synced,
+        amount: Money(32000, 'USD'),
+      );
+      Future<StaffAgentCubit> open() =>
+          editing(contracts: const [dated], rights: _payOnly);
+
+      test('lue telle quelle : rien ne part', () async {
+        final cubit = await open();
+
+        expect(cubit.state.contract?.endsOn, '2027-06-30');
+        expect(cubit.state.contractChange, const NoStaffContractChange());
+      });
+
+      test('gardée par une nouvelle période', () async {
+        final cubit = await open()
+          ..updateContract((d) => d.copyWith(amount: '400'));
+
+        expect(await cubit.save(), isTrue);
+        final sent =
+            verify(() => h.addContract('m-1', captureAny())).captured.single
+                as StaffContractDraft;
+        expect(sent.endsOn, '2027-06-30');
+      });
+
+      test('gardée par une correction', () async {
+        final cubit = await open()
+          ..updateContract(
+            (d) => d.copyWith(
+              effectiveFrom: () => dated.effectiveFrom,
+              amount: '400',
+            ),
+          );
+
+        expect(await cubit.save(), isTrue);
+        final sent =
+            verify(
+                  () => h.correctContract(
+                    any(),
+                    reason: any(named: 'reason'),
+                    replacement: captureAny(named: 'replacement'),
+                  ),
+                ).captured.single
+                as StaffContractDraft;
+        expect(sent.endsOn, '2027-06-30');
+      });
+    });
+
     test('« 320 » et « 320,00 » sont le même salaire', () async {
       final cubit = await editing()
         ..updateContract((d) => d.copyWith(amount: '320,00'));
