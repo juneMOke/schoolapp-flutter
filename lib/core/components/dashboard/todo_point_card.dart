@@ -108,8 +108,7 @@ class TodoPointCard extends StatelessWidget {
                     color: AppColors.textSecondary,
                   ),
                 ),
-                if (link != null &&
-                    actionPlace == TodoPointAction.below) ...[
+                if (link != null && actionPlace == TodoPointAction.below) ...[
                   const SizedBox(height: AppSpacing.xs),
                   link,
                 ],

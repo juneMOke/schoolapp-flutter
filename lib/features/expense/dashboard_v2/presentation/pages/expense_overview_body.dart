@@ -12,7 +12,7 @@ import 'package:school_app_flutter/features/expense/dashboard_v2/presentation/bl
 import 'package:school_app_flutter/features/expense/presentation/widgets/states/expense_results_error_state.dart';
 import 'package:school_app_flutter/features/expense/dashboard_v2/domain/expense_overview_todo.dart';
 import 'package:school_app_flutter/features/expense/dashboard_v2/presentation/helpers/expense_overview_labels.dart';
-import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/widgets/overview/fin_dash_two_up.dart';
+import 'package:school_app_flutter/core/components/dashboard/dashboard_two_up.dart';
 import 'package:school_app_flutter/features/expense/dashboard_v2/presentation/widgets/evolution/expense_evolution_panel.dart';
 import 'package:school_app_flutter/core/components/motion/eteelo_scroll_reveal.dart';
 import 'package:school_app_flutter/features/expense/dashboard_v2/domain/expense_overview.dart';
@@ -172,7 +172,7 @@ class ExpenseOverviewBody extends StatelessWidget {
           currency: block.currency,
         ),
       ),
-      FinDashTwoUp(
+      DashboardTwoUp(
         width: width,
         children: [
           for (final block in overview.currencies)
@@ -190,7 +190,7 @@ class ExpenseOverviewBody extends StatelessWidget {
             ),
         ],
       ),
-      FinDashTwoUp(
+      DashboardTwoUp(
         width: width,
         children: [
           ExpenseSourcesPanel(

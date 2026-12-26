@@ -2,7 +2,7 @@ import 'package:school_app_flutter/features/expense/dashboard_v2/presentation/wi
 import 'package:school_app_flutter/features/expense/dashboard_v2/domain/expense_bucket_range.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_period.dart';
 import 'package:school_app_flutter/features/expense/dashboard_v2/domain/expense_overview.dart';
-import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/widgets/overview/fin_dash_two_up.dart';
+import 'package:school_app_flutter/core/components/dashboard/dashboard_two_up.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -78,7 +78,7 @@ class ExpenseEvolutionPanel extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          FinDashTwoUp(
+          DashboardTwoUp(
             width: width,
             children: [
               for (final block in overview.currencies)

@@ -1,7 +1,7 @@
 import 'package:school_app_flutter/features/expense/dashboard_v2/domain/expense_overview.dart';
 import 'package:school_app_flutter/core/components/motion/dashboard_arrival.dart';
 import 'package:school_app_flutter/features/expense/dashboard_v2/presentation/widgets/todo/expense_todo_points.dart';
-import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/widgets/overview/fin_dash_point_card.dart';
+import 'package:school_app_flutter/core/components/dashboard/todo_point_card.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
@@ -63,13 +63,13 @@ class ExpenseTodoPanel extends StatelessWidget {
                             child: j < points.length
                                 ? DashboardArrival(
                                     index: j,
-                                    child: FinDashPointCard(
+                                    child: TodoPointCard(
                                       point: points[j],
                                       actionPlace:
                                           width >=
                                               AppBreakpoints.detailCompactMax
-                                          ? FinDashPointAction.end
-                                          : FinDashPointAction.below,
+                                          ? TodoPointAction.end
+                                          : TodoPointAction.below,
                                     ),
                                   )
                                 : const SizedBox.shrink(),

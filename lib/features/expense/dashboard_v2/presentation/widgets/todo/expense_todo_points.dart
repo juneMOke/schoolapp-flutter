@@ -1,4 +1,4 @@
-import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/widgets/overview/fin_dash_point_card.dart';
+import 'package:school_app_flutter/core/components/dashboard/todo_point_card.dart';
 import 'package:school_app_flutter/features/expense/dashboard_v2/domain/expense_overview_todo.dart';
 import 'package:school_app_flutter/features/expense/dashboard_v2/domain/expense_overview.dart';
 import 'package:school_app_flutter/features/expense/dashboard_v2/presentation/helpers/expense_overview_labels.dart';
@@ -32,11 +32,11 @@ class ExpenseTodoPoints {
 
   const ExpenseTodoPoints(this.l10n, this.overview, this.actions);
 
-  List<FinDashPoint> build() => [
+  List<TodoPoint> build() => [
     for (final todo in overview.todo) ..._points(todo),
   ];
 
-  List<FinDashPoint> _points(ExpenseOverviewTodo t) {
+  List<TodoPoint> _points(ExpenseOverviewTodo t) {
     final amounts = ExpenseOverviewLabels.amounts(t.byCurrency);
     final days = t.oldestDays ?? 0;
     return switch (t.code) {
@@ -147,7 +147,7 @@ class ExpenseTodoPoints {
     };
   }
 
-  FinDashPoint _expenses(
+  TodoPoint _expenses(
     ExpenseOverviewTodo t,
     IconData icon,
     String title,
@@ -168,14 +168,14 @@ class ExpenseTodoPoints {
           );
   }
 
-  FinDashPoint _point(
+  TodoPoint _point(
     ExpenseOverviewTodo t,
     IconData icon,
     String title,
     String body,
     String? action,
     VoidCallback? onTap,
-  ) => FinDashPoint(
+  ) => TodoPoint(
     icon: icon,
     tone: t.high ? AppColors.finDashPointRed : AppColors.finDashPointOcre,
     toneSoft: t.high

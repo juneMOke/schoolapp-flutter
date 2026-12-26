@@ -1,5 +1,5 @@
 import 'package:school_app_flutter/core/components/skeletons/eteelo_skeleton.dart';
-import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/widgets/overview/fin_dash_two_up.dart';
+import 'package:school_app_flutter/core/components/dashboard/dashboard_two_up.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_empty_result.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -29,7 +29,7 @@ class ExpenseOverviewLoading extends StatelessWidget {
         children: [
           box,
           const SizedBox(height: AppSpacing.sectionGap),
-          FinDashTwoUp(width: width, children: const [box, box]),
+          DashboardTwoUp(width: width, children: const [box, box]),
         ],
       ),
     );
