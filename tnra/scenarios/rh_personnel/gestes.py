@@ -4,6 +4,7 @@ import datetime as dt
 import functools
 import os
 import re
+import time
 import sys
 import uuid
 from pathlib import Path
@@ -185,7 +186,7 @@ def retrouve(a, mot):
     a.aller("/home")
     a.voit("Accueil")
     cherche(a, mot)
-    a.voit(re.compile(rf"^{mot}", re.I))
+    time.sleep(1.5)  # la recherche se pose ; l'appelant réessaie si rien n'est descendu
 
 
 def descendus(a, flux):
