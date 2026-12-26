@@ -5,6 +5,7 @@ import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/core/offline/outbox_entry.dart';
 import 'package:school_app_flutter/core/offline/outbox_school_guard.dart';
 import 'package:school_app_flutter/core/offline/outbox_sync_handler.dart';
+import 'package:school_app_flutter/core/offline/record_sync_state.dart';
 import 'package:school_app_flutter/core/offline/sync_engine.dart'
     show Clock, systemClock;
 import 'package:school_app_flutter/features/staff/data/local/staff_contract_sync_dao.dart';
@@ -65,7 +66,21 @@ class StaffContractCorrectionOutboxHandler
     }
     final hold = outboxForeignSchoolHold(entry, _currentUser.schoolId);
     if (hold != null) return hold;
-    if (!await _dao.isSynced(request.contractId)) {
+    final pose = await _dao.poseOf(request.contractId);
+    if (pose == null || pose.state == RecordSyncState.failed) {
+      // La pose est refusée (ou écartée) : l'attendre serait attendre pour
+      // toujours, et le remplaçant passerait pour le contrat de l'agent.
+      final reason = pose?.error ?? 'Période absente du poste';
+      await _dao.rejectCorrection(
+        contractId: request.contractId,
+        replacementId: request.replacement?.id,
+        code: pose?.code,
+        reason: reason,
+        nowMs: _now(),
+      );
+      return OutboxDispatchResult.failed(reason);
+    }
+    if (pose.state != RecordSyncState.synced) {
       return const OutboxDispatchResult.blocked('Période pas encore accusée');
     }
 

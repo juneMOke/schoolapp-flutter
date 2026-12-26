@@ -1,6 +1,7 @@
 """Les mains et les yeux du TNRA : des ordres simples envoyés à l'application."""
 import os
 import re
+import signal
 import subprocess
 import tempfile
 import time
@@ -50,6 +51,7 @@ class Appli:
         self.captures = []
         self.ecarts = []
         self.ecole = None
+        self.relais = None  # le réseau, si TNRA_PORT_RELAIS est réglé
 
     # ── Ordres ──
     def ordre(self, chemin, **q):
@@ -70,6 +72,26 @@ class Appli:
                 pass
             time.sleep(1)
         raise Echec("L'application ne s'est pas ouverte sur la connexion.")
+
+    def redemarrer(self):
+        """Ferme l'application d'un coup, comme une panne de batterie, et la
+        rouvre avec ses données."""
+        groupe = int(Path(os.environ["TNRA_GROUPE"]).read_text())
+        os.killpg(groupe, signal.SIGKILL)
+        self.attendre(lambda: not self._repond(), "l'arrêt de l'application", 20)
+        subprocess.Popen(["bash", os.environ["TNRA_LANCER"]])
+        self.attendre(self._repond, "le redémarrage", 90)
+        self.ecole = None if self.adresse() == "/login" else self.ecole
+
+    def _repond(self):
+        try:
+            return bool(self.adresse())
+        except (OSError, Echec):
+            return False
+
+    def fichier(self, chemin):
+        """Le fichier que rendra la prochaine photo ou le prochain choix."""
+        self.ordre("fichier", **({"path": str(chemin)} if chemin else {}))
 
     def adresse(self):
         return self.ordre("where")
@@ -112,6 +134,11 @@ class Appli:
 
     def taper(self, texte, champ=None):
         self.ordre("type", text=texte, **({} if champ is None else {"n": champ}))
+
+    def champs(self):
+        """Le contenu des champs de saisie, au même rang que `taper`. Les textes
+        affichés, eux, comptent aussi les exemples masqués des champs."""
+        return [l[1:] for l in self.ordre("champs").splitlines() if l.startswith("=")]
 
     def lignes(self):
         """Les textes affichés : [(x, y, largeur, hauteur, texte)]."""

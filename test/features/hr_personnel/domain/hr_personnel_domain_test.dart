@@ -91,7 +91,7 @@ void main() {
         [
           for (final row in const HrRosterQuery(
             sort: HrRosterSort.oldest,
-          ).apply(view.all))
+          ).apply(view.all, today: '2026-10-24'))
             row.member.id,
         ],
         ['b', 'a'],
@@ -121,7 +121,7 @@ void main() {
     ]).all;
 
     List<String> ids(HrRosterQuery query) => [
-      for (final row in query.apply(rows)) row.member.id,
+      for (final row in query.apply(rows, today: '2026-10-24')) row.member.id,
     ];
 
     test('tri par nom, sans égard aux accents', () {

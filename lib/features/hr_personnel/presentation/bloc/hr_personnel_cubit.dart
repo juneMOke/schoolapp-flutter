@@ -1,11 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/helpers/school_time.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_category_key.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_roster_query.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/bloc/hr_personnel_state.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/helpers/hr_location_filters.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_file_snapshot.dart';
+import 'package:school_app_flutter/features/staff/domain/services/staff_file_query.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_snapshot_source.dart';
 
 /// Un écran RH · Personnel : lecture **locale** du fichier du personnel —
@@ -82,6 +84,15 @@ class HrPersonnelCubit extends Cubit<HrPersonnelState> {
     await _source.pull();
   }
 
+  /// « Réessayer » : les envois refusés de l'agent repartent. Rend leur nombre
+  /// — zéro, il n'y a rien à renvoyer —, ou `null` si la tablette n'a pas pu
+  /// les remettre en file.
+  Future<int?> resend(String staffMemberId) async {
+    final result = await _source.resend(staffMemberId);
+    await refresh();
+    return result.fold((_) => null, (count) => count);
+  }
+
   void _emitReady(StaffFileSnapshot snapshot) => emit(
     state.copyWith(
       status: HrPersonnelStatus.ready,
@@ -93,25 +104,32 @@ class HrPersonnelCubit extends Cubit<HrPersonnelState> {
 
   // ── Filtres ───────────────────────────────────────────────────────────
 
-  void setText(String text) {
-    if (text == state.query.text) return;
-    emit(state.copyWith(query: state.query.withText(text)));
+  /// Une autre question : la liste repart de sa première page.
+  void _ask(HrRosterQuery query) {
+    if (query == state.query) return;
+    emit(state.copyWith(query: query, page: 0));
   }
 
-  void setCategory(HrCategoryKey? category) {
-    if (category == state.query.category) return;
-    emit(state.copyWith(query: state.query.withCategory(category)));
-  }
+  void setText(String text) => _ask(state.query.withText(text));
+
+  void setCategory(HrCategoryKey? category) =>
+      _ask(state.query.withCategory(category));
 
   /// La ligne « Par catégorie » touchée : pose le filtre, ou le retire si
   /// c'était déjà le sien.
   void toggleCategory(HrCategoryKey category) =>
-      emit(state.copyWith(query: state.query.toggleCategory(category)));
+      _ask(state.query.toggleCategory(category));
 
-  void setSort(HrRosterSort sort) {
-    if (sort == state.query.sort) return;
-    emit(state.copyWith(query: state.query.withSort(sort)));
-  }
+  void setContract(StaffContractFilter? contract) =>
+      _ask(state.query.withContract(contract));
+
+  void setIncompleteOnly({required bool value}) =>
+      _ask(state.query.withIncompleteOnly(value: value));
+
+  void setUnsentOnly({required bool value}) =>
+      _ask(state.query.withUnsentOnly(value: value));
+
+  void setSort(HrRosterSort sort) => _ask(state.query.withSort(sort));
 
   /// L'en-tête « Agent » du Fichier : alphabétique, puis inversé.
   void toggleNameOrder() => setSort(
@@ -124,24 +142,29 @@ class HrPersonnelCubit extends Cubit<HrPersonnelState> {
   /// une seule émission. La recherche, qui n'y figure pas, reste.
   void applyLocation(HrLocationFilters filters) => emit(
     state.copyWith(
-      query: state.query.withCategory(filters.category).withSort(filters.sort),
+      query: filters.applyTo(state.query),
       viewMode: filters.viewMode,
+      page: filters.page,
     ),
   );
 
-  void clearFilters() => emit(state.copyWith(query: state.query.cleared()));
+  void clearFilters() => _ask(state.query.cleared());
+
+  /// À partir de 0.
+  void setPage(int page) {
+    if (page == state.page) return;
+    emit(state.copyWith(page: page));
+  }
 
   void setViewMode(CollectionViewMode mode) {
     if (mode == state.viewMode) return;
     emit(state.copyWith(viewMode: mode));
   }
 
-  /// Le jour local de [moment], `aaaa-mm-jj` — celui des contrats.
-  static String dayOf(DateTime moment) {
-    final local = moment.toLocal();
-    String two(int value) => value.toString().padLeft(2, '0');
-    return '${local.year}-${two(local.month)}-${two(local.day)}';
-  }
+  /// Le jour **de l'école** à [moment], `aaaa-mm-jj` : une tablette réglée sur
+  /// un autre fuseau changerait sinon d'ancienneté et de contrat en vigueur.
+  static String dayOf(DateTime moment) =>
+      SchoolTime.today(moment).toIso8601String().substring(0, 10);
 
   @override
   Future<void> close() {

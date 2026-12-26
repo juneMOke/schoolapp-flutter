@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_category_key.dart';
+import 'package:school_app_flutter/features/hr_personnel/domain/hr_seniority_band.dart';
 
 /// Femmes, hommes, et fiches dont le sexe n'est pas renseigné. Les trois
 /// somment toujours à [total] : un sexe absent n'est jamais rangé d'office
@@ -65,6 +66,21 @@ class HrDean extends Equatable {
   ];
 }
 
+/// Dossiers complets et incomplets ; leur somme est l'effectif.
+class HrDossierTotals extends Equatable {
+  final int complete;
+  final int incomplete;
+
+  const HrDossierTotals({required this.complete, required this.incomplete});
+
+  @override
+  List<Object?> get props => [complete, incomplete];
+}
+
+/// D'où viennent les chiffres : du serveur, ou de la tablette quand le réseau
+/// manque — l'écran le dit alors.
+enum HrDashboardSource { server, tablet }
+
 /// Les chiffres du tableau de bord RH · Personnel, **calculés par le serveur**
 /// (`GET /hr/staff-stats`) au jour de l'école [asOf], sur les seules fiches
 /// déjà remontées : la même source que la liste et le PDF, pour que l'écran et
@@ -92,6 +108,22 @@ class HrStaffStats extends Equatable {
   /// appui.
   final List<HrCategoryCount> categories;
 
+  /// L'effectif de chaque tranche d'ancienneté ; vide d'un serveur qui ne les
+  /// envoie pas encore.
+  final Map<HrSeniorityBand, int> seniorityBands;
+
+  /// Agents sans date d'entrée : dans aucune tranche.
+  final int seniorityUnknown;
+
+  /// `null` quand on ne sait pas : hors ligne sans `hr.document.read`, les
+  /// pièces ne sont pas sur la tablette.
+  final HrDossierTotals? dossiers;
+
+  /// Entrés depuis le début de l'année scolaire ; `null` si l'école n'a pas
+  /// d'année courante.
+  final int? newThisYear;
+  final HrDashboardSource source;
+
   /// L'instant où le serveur a calculé ces chiffres (`situationAt`) ; `null`
   /// d'un serveur qui ne l'envoie pas encore.
   final DateTime? situationAt;
@@ -104,6 +136,11 @@ class HrStaffStats extends Equatable {
     required this.seniorityBase,
     required this.dean,
     required this.categories,
+    this.seniorityBands = const {},
+    this.seniorityUnknown = 0,
+    this.dossiers,
+    this.newThisYear,
+    this.source = HrDashboardSource.server,
     this.situationAt,
   });
 
@@ -126,6 +163,11 @@ class HrStaffStats extends Equatable {
     seniorityBase,
     dean,
     categories,
+    seniorityBands,
+    seniorityUnknown,
+    dossiers,
+    newThisYear,
+    source,
     situationAt,
   ];
 }

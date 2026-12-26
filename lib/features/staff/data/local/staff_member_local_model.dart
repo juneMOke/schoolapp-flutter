@@ -57,6 +57,7 @@ class StaffMemberLocalModel {
     return StaffMember(
       id: text('id') ?? '',
       staffNumber: text('staff_number'),
+      provisionalNumber: text('provisional_number'),
       lastName: text('last_name') ?? '',
       middleName: text('middle_name'),
       firstName: text('first_name') ?? '',
@@ -72,7 +73,10 @@ class StaffMemberLocalModel {
       address: text('address'),
       category: StaffCategory.fromWire(text('category')),
       jobTitle: text('job_title'),
-      grade: text('grade'),
+      grade: switch (text('grade')) {
+        '' => null,
+        final grade => grade,
+      },
       branches: [
         for (final item in _jsonList(text('branches')))
           if (item is String) item,
@@ -99,6 +103,7 @@ class StaffMemberLocalModel {
             ),
       ],
       syncState: RecordSyncState.fromDb(text('sync_status')),
+      syncError: text('sync_error'),
     );
   }
 

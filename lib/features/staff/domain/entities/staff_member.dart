@@ -17,6 +17,10 @@ class StaffMember extends Equatable {
   /// (« en attente »). Affiché tel quel, jamais construit ni découpé.
   final String? staffNumber;
 
+  /// « PROV-AG-24189 », posé par la tablette qui a créé la fiche ; reste après
+  /// l'envoi pour rappeler l'ancien (« ex-PROV-… »). Écran seulement.
+  final String? provisionalNumber;
+
   final String lastName;
   final String? middleName;
   final String firstName;
@@ -54,6 +58,9 @@ class StaffMember extends Equatable {
 
   final RecordSyncState syncState;
 
+  /// Pourquoi le serveur a refusé la fiche.
+  final String? syncError;
+
   const StaffMember({
     required this.id,
     required this.lastName,
@@ -61,6 +68,7 @@ class StaffMember extends Equatable {
     required this.category,
     required this.syncState,
     this.staffNumber,
+    this.provisionalNumber,
     this.middleName,
     this.sex,
     this.birthDate,
@@ -77,6 +85,7 @@ class StaffMember extends Equatable {
     this.branches = const [],
     this.diplomas = const [],
     this.contracts = const [],
+    this.syncError,
   });
 
   /// La même fiche, portant [periods] pour frise — celle du serveur, complétée
@@ -84,6 +93,7 @@ class StaffMember extends Equatable {
   StaffMember withContracts(List<StaffContractPeriod> periods) => StaffMember(
     id: id,
     staffNumber: staffNumber,
+    provisionalNumber: provisionalNumber,
     lastName: lastName,
     middleName: middleName,
     firstName: firstName,
@@ -104,7 +114,14 @@ class StaffMember extends Equatable {
     diplomas: diplomas,
     contracts: periods,
     syncState: syncState,
+    syncError: syncError,
   );
+
+  /// Le matricule à montrer : celui du serveur, à défaut le provisoire.
+  String? get displayNumber => staffNumber ?? provisionalNumber;
+
+  bool get hasProvisionalNumber =>
+      staffNumber == null && provisionalNumber != null;
 
   /// « Nom Post-nom Prénom », l'ordre de l'état civil congolais.
   String get fullName => [
@@ -117,6 +134,7 @@ class StaffMember extends Equatable {
   List<Object?> get props => [
     id,
     staffNumber,
+    provisionalNumber,
     lastName,
     middleName,
     firstName,
@@ -137,5 +155,6 @@ class StaffMember extends Equatable {
     diplomas,
     contracts,
     syncState,
+    syncError,
   ];
 }

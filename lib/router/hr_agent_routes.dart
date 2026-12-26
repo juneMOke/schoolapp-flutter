@@ -1,4 +1,7 @@
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:school_app_flutter/core/components/motion/et_motion.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/features/payroll/presentation/helpers/payroll_agent_navigation.dart';
 import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_agent_page.dart';
 import 'package:school_app_flutter/core/constants/menu_constants.dart';
@@ -45,14 +48,18 @@ abstract final class HrAgentRoutes {
           ? null
           : AppRoutesNames.homeSubMenuPath(subMenuId);
     },
-    builder: (context, state) {
+    pageBuilder: (context, state) {
       final extra = state.extra;
-      return HrAgentRoutePage.create(
-        subMenuId: state.pathParameters['subMenuId'] ?? '',
-        prefill:
-            state.uri.queryParameters[AppRoutesNames.hrNewAgentPrefillParam] ??
-            '',
-        onClosed: extra is HrAgentIntent ? extra.onClosed : null,
+      return _staffPage(
+        state,
+        HrAgentRoutePage.create(
+          subMenuId: state.pathParameters['subMenuId'] ?? '',
+          prefill:
+              state.uri.queryParameters[AppRoutesNames
+                  .hrNewAgentPrefillParam] ??
+              '',
+          onClosed: extra is HrAgentIntent ? extra.onClosed : null,
+        ),
       );
     },
   );
@@ -63,55 +70,83 @@ abstract final class HrAgentRoutes {
     onExit: RouteExitGuard.onExit,
     redirect: (context, state) =>
         redirectFor(state.pathParameters['subMenuId']),
-    builder: (context, state) {
+    pageBuilder: (context, state) {
       final extra = state.extra;
       final onClosed = extra is HrAgentIntent ? extra.onClosed : null;
       final subMenuId = state.pathParameters['subMenuId'];
       if (subMenuId == MenuConstants.hrPresenceDashboardId) {
-        return HrPresenceAgentPage(
-          args: (
-            agentId: state.pathParameters['agentId'] ?? '',
-            month: state.uri.queryParameters[HrAgentAddress.monthParam],
-            yearStart: null,
+        return MaterialPage<void>(
+          key: state.pageKey,
+          child: HrPresenceAgentPage(
+            args: (
+              agentId: state.pathParameters['agentId'] ?? '',
+              month: state.uri.queryParameters[HrAgentAddress.monthParam],
+              yearStart: null,
+            ),
+            onClosed: onClosed,
           ),
-          onClosed: onClosed,
         );
       }
       if (subMenuId == MenuConstants.hrPresenceFicheId ||
           subMenuId == MenuConstants.hrPresenceRecapId) {
         final query = state.uri.queryParameters;
-        return HrPresenceFicheAgentPage(
-          args: (
-            agentId: state.pathParameters['agentId'] ?? '',
-            yearly: query[HrAgentAddress.viewParam] == HrAgentAddress.yearValue,
-            month: query[HrAgentAddress.monthParam],
-            yearStart: null,
+        return MaterialPage<void>(
+          key: state.pageKey,
+          child: HrPresenceFicheAgentPage(
+            args: (
+              agentId: state.pathParameters['agentId'] ?? '',
+              yearly:
+                  query[HrAgentAddress.viewParam] == HrAgentAddress.yearValue,
+              month: query[HrAgentAddress.monthParam],
+              yearStart: null,
+            ),
+            onClosed: onClosed,
+            shellSubMenuId: subMenuId!,
           ),
-          onClosed: onClosed,
-          shellSubMenuId: subMenuId!,
         );
       }
       if (PayrollAgentNavigation.origins.contains(subMenuId)) {
         final query = state.uri.queryParameters;
-        return PayrollAgentPage(
-          args: (
-            agentId: state.pathParameters['agentId'] ?? '',
-            month: query[HrAgentAddress.monthParam],
-            shownMonth: query[HrAgentAddress.shownMonthParam],
-            payslip:
-                query[HrAgentAddress.viewParam] == HrAgentAddress.payslipValue,
+        return MaterialPage<void>(
+          key: state.pageKey,
+          child: PayrollAgentPage(
+            args: (
+              agentId: state.pathParameters['agentId'] ?? '',
+              month: query[HrAgentAddress.monthParam],
+              shownMonth: query[HrAgentAddress.shownMonthParam],
+              payslip:
+                  query[HrAgentAddress.viewParam] ==
+                  HrAgentAddress.payslipValue,
+            ),
+            onClosed: onClosed,
+            shellSubMenuId: subMenuId!,
           ),
-          onClosed: onClosed,
-          shellSubMenuId: subMenuId!,
         );
       }
-      return HrAgentRoutePage(
-        subMenuId: state.pathParameters['subMenuId'] ?? '',
-        agentId: state.pathParameters['agentId'] ?? '',
-        onClosed: onClosed,
+      return _staffPage(
+        state,
+        HrAgentRoutePage(
+          subMenuId: state.pathParameters['subMenuId'] ?? '',
+          agentId: state.pathParameters['agentId'] ?? '',
+          onClosed: onClosed,
+        ),
       );
     },
   );
+
+  /// Spec Page agent M1, M7 : la fiche arrive et s'efface en fondu — d'un
+  /// coup en mouvement réduit.
+  static Page<void> _staffPage(GoRouterState state, Widget child) =>
+      CustomTransitionPage<void>(
+        key: state.pageKey,
+        transitionDuration: AppMotion.windowVeil,
+        reverseTransitionDuration: AppMotion.windowVeil,
+        transitionsBuilder: (context, animation, _, child) =>
+            etReduceMotion(context)
+            ? child
+            : FadeTransition(opacity: animation, child: child),
+        child: child,
+      );
 
   /// `null` sous un écran de RH · Personnel ; sinon l'écran lui-même.
   static String? redirectFor(String? subMenuId) =>

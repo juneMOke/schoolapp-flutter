@@ -12,7 +12,7 @@ import 'package:school_app_flutter/core/capture/document_type_sniffer.dart';
 import 'capture_fixtures.dart';
 
 /// Une politique par usage : les ressources d'un chapitre acceptent Word et
-/// montent à 10 Mo ; les pièces du personnel restent à 5 Mo, sans Word.
+/// montent à 10 Mo ; les pièces du personnel aussi, sans Word.
 void main() {
   final docx = Uint8List.fromList([
     0x50,
@@ -72,9 +72,9 @@ void main() {
     },
   );
 
-  test('10 Mo pour une ressource, 5 Mo pour une pièce', () {
+  test('10 Mo pour une ressource comme pour une pièce, Word en moins', () {
     expect(DocumentCapturePolicy.courseResource.maxBytes, 10 * 1024 * 1024);
-    expect(DocumentCapturePolicy.staffDocument.maxBytes, 5 * 1024 * 1024);
+    expect(DocumentCapturePolicy.staffDocument.maxBytes, 10 * 1024 * 1024);
     expect(DocumentCapturePolicy.courseResource.acceptsWord, isTrue);
     expect(DocumentCapturePolicy.staffDocument.acceptsWord, isFalse);
   });

@@ -85,6 +85,9 @@ class AppMotion {
   /// Une étape qui glisse de 28 px en entrant (M2).
   static const Duration stepSlide = Duration(milliseconds: 380);
 
+  /// La pastille d'une étape qui éclot (page agent, M2).
+  static const double staffDotFromScale = 0.8;
+
   /// Un bloc qui monte de 14 px en apparaissant (M7, M10).
   static const Duration blockRise = Duration(milliseconds: 450);
 
@@ -154,6 +157,10 @@ class AppMotion {
 
   /// Le message d'un geste reste affiché, puis sort (M7, Q11).
   static const Duration noticeHold = Duration(milliseconds: 2600);
+
+  /// Un accusé au retour d'une fiche (RH · Personnel) : le temps de lire deux
+  /// lignes.
+  static const Duration returnNoticeHold = Duration(milliseconds: 3800);
 
   // Tableaux de bord v2.1 (spec Inscriptions ▸ Tableau de bord §6.2, Q13 :
   // « créer les jetons communs »).

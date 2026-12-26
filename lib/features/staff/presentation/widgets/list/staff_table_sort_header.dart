@@ -42,7 +42,7 @@ class StaffTableSortHeader extends StatelessWidget {
               Icon(
                 descending ? Icons.arrow_downward : Icons.arrow_upward,
                 size: AppDimensions.detailMiniIconSize,
-                color: ListingTones.inkEnteteTable,
+                color: ListingTones.financeTable.headerInk,
               ),
             ],
           ),

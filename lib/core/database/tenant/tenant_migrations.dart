@@ -395,6 +395,12 @@ Future<void> migrateTenantDatabase(
   if (upTo(212)) {
     await _expenseRecurrences(db);
   }
+  if (upTo(213)) {
+    // RH · Personnel v2 : le matricule provisoire d'une fiche créée ici, et
+    // la création interrompue. Rien à reprendre.
+    await _addColumnIfTable(db, 'staff_members', 'provisional_number');
+    await _createTables(db, const [staffMemberDraftsTable]);
+  }
 }
 
 /// v212 — Dépenses récurrentes (contrat §10.2). Une version antérieure a pu

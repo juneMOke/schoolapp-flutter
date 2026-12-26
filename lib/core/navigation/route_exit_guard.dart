@@ -170,6 +170,18 @@ class RouteExitGuard extends StatefulWidget {
               _mounted.lastOrNull)
           ?._release();
 
+  /// [release] pour un seul changement d'adresse que la page fait **sans
+  /// partir** (`replace` vers sa nouvelle adresse) : la garde reprend dès
+  /// l'image suivante, la saisie en cours reste protégée.
+  static void releaseOnce(BuildContext context) {
+    final guard =
+        context.findAncestorStateOfType<_RouteExitGuardState>() ??
+        _mounted.lastOrNull;
+    guard
+      ?.._release()
+      .._rearmIfStillShown();
+  }
+
   @override
   State<RouteExitGuard> createState() => _RouteExitGuardState();
 }

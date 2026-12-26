@@ -18,7 +18,7 @@ class StaffFileRow extends Equatable {
   /// ne peut pas voir.
   final StaffDossier? dossier;
 
-  /// Le pire état entre la fiche et ses pièces : échec, puis en attente, puis
+  /// Le pire état entre la fiche, ses contrats et ses pièces : échec, puis en attente, puis
   /// synchronisé.
   final RecordSyncState sync;
 

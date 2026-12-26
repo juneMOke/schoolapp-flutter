@@ -12,16 +12,25 @@ class StaffContractSyncDao {
 
   static const String table = StaffContractLocalModel.table;
 
-  /// La période est-elle connue du serveur ? Une correction ne part qu'après.
-  Future<bool> isSynced(String contractId) async {
+  /// Où en est la pose de la période, et pourquoi elle a été refusée ; `null`
+  /// si le poste ne la connaît plus. Une correction ne part qu'une fois la
+  /// période accusée.
+  Future<({RecordSyncState state, String? error, String? code})?> poseOf(
+    String contractId,
+  ) async {
     final rows = await _db.query(
       table,
-      columns: ['sync_status'],
+      columns: ['sync_status', 'sync_error', 'sync_error_code'],
       where: 'id = ?',
       whereArgs: [contractId],
     );
-    return rows.isNotEmpty &&
-        rows.single['sync_status'] == RecordSyncState.synced.dbValue;
+    if (rows.isEmpty) return null;
+    final row = rows.single;
+    return (
+      state: RecordSyncState.fromDb(row['sync_status'] as String?),
+      error: row['sync_error'] as String?,
+      code: row['sync_error_code'] as String?,
+    );
   }
 
   /// Accusé d'une pose : la période devient celle du serveur.

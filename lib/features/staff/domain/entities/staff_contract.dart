@@ -60,6 +60,21 @@ class StaffContract extends Equatable {
 
   bool get isCorrected => correctedAt != null || correctionPending;
 
+  /// Le serveur a refusé la correction : la période d'origine est revenue,
+  /// synchronisée, et porte le motif.
+  bool get correctionRefused =>
+      syncState == RecordSyncState.synced && syncError != null && !isCorrected;
+
+  /// Où en est ce qui part de cette période : la pose **ou** sa correction.
+  /// [syncState] seul dirait « synchronisé » d'une correction refusée.
+  RecordSyncState get sendState {
+    if (correctionRefused) return RecordSyncState.failed;
+    final waits = correctionPending && correctedAt == null;
+    return waits && syncState == RecordSyncState.synced
+        ? RecordSyncState.pending
+        : syncState;
+  }
+
   /// Cette période telle que la frise la montre : statut et dates, sans
   /// montant.
   StaffContractPeriod get asPeriod => StaffContractPeriod(

@@ -48,7 +48,7 @@ void main() {
     await openSheet(tester);
 
     expect(find.text("Pièce d'identité"), findsOneWidget);
-    expect(find.text('JPEG, PNG ou PDF · 5 Mo au plus'), findsOneWidget);
+    expect(find.text('JPEG, PNG ou PDF · 10 Mo au plus'), findsOneWidget);
     expect(find.text('Numériser'), findsOneWidget);
     expect(find.text('Importer une photo'), findsOneWidget);
     expect(find.text('Importer un PDF'), findsOneWidget);

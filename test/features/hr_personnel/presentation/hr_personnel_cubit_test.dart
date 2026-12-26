@@ -8,6 +8,7 @@ import 'package:school_app_flutter/features/hr_personnel/presentation/bloc/hr_pe
 import 'package:school_app_flutter/features/hr_personnel/presentation/bloc/hr_personnel_state.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/helpers/hr_location_filters.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_file_snapshot.dart';
+import 'package:school_app_flutter/features/staff/domain/services/staff_file_query.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_snapshot_source.dart';
 
 import '../hr_personnel_builders.dart';
@@ -134,5 +135,31 @@ void main() {
     await subscription.cancel();
 
     expect(states, isNot(contains(HrPersonnelStatus.loading)));
+  });
+
+  test('un filtre ramène à la première page, le même filtre non', () {
+    cubit
+      ..setPage(2)
+      ..setContract(StaffContractFilter.vacataire);
+    expect(cubit.state.page, 0);
+    cubit
+      ..setPage(1)
+      ..setContract(StaffContractFilter.vacataire);
+    expect(cubit.state.page, 1);
+    cubit.clearFilters();
+    expect(cubit.state.query.contract, isNull);
+    expect(cubit.state.page, 0);
+  });
+
+  test("« Réessayer » rend le nombre d'envois, `null` en panne", () async {
+    when(
+      () => source.read(),
+    ).thenAnswer((_) async => Right(snapshotOf([agent('a')])));
+    when(() => source.resend('a')).thenAnswer((_) async => const Right(2));
+    expect(await cubit.resend('a'), 2);
+    when(
+      () => source.resend('a'),
+    ).thenAnswer((_) async => const Left(StorageFailure('disque')));
+    expect(await cubit.resend('a'), isNull);
   });
 }

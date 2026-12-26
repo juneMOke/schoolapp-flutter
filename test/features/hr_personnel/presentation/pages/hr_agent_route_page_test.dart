@@ -2,17 +2,23 @@ import 'dart:async';
 
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/core/components/skeletons/eteelo_list_skeleton.dart';
 import 'package:school_app_flutter/core/constants/menu_constants.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/offline/connectivity_service.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/context/hr_agent_intent.dart';
+import 'package:school_app_flutter/features/hr_personnel/presentation/pages/hr_agent_route_page.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_enums.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_file_snapshot.dart';
+import 'package:school_app_flutter/features/staff/domain/entities/staff_contract_draft.dart';
+import 'package:school_app_flutter/features/staff/presentation/bloc/staff_agent_cubit.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_snapshot_source.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_section_tabs.dart';
 import 'package:school_app_flutter/features/staff/presentation/pages/staff_agent_page.dart';
 import 'package:school_app_flutter/features/staff/presentation/widgets/states/staff_results_error_state.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -21,6 +27,7 @@ import 'package:school_app_flutter/router/hr_agent_routes.dart';
 import 'package:school_app_flutter/router/reflected_records_parser.dart';
 
 import '../../../staff/presentation/pages/staff_agent_harness.dart';
+import '../../../staff/staff_builders.dart' as staff;
 import '../../hr_personnel_builders.dart';
 import '../hr_personnel_harness.dart';
 
@@ -32,6 +39,7 @@ class _MockConnectivity extends Mock implements ConnectivityService {}
 void main() {
   final getIt = GetIt.instance;
   late MockStaffSnapshotSource source;
+  late StaffAgentHarness h;
   late _MockConnectivity connectivity;
   const file = MenuConstants.hrPersonnelFileId;
   final agentA = agent(
@@ -42,8 +50,9 @@ void main() {
 
   setUpAll(StaffAgentHarness.registerFallbacks);
   setUp(() {
-    StaffAgentHarness().register(getIt);
+    (h = StaffAgentHarness()).register(getIt);
     source = MockStaffSnapshotSource();
+    when(() => source.watch(any())).thenReturn(() {});
     when(() => source.pull()).thenAnswer((_) async {});
     when(
       () => source.read(),
@@ -151,6 +160,50 @@ void main() {
     expect(closed, 1);
   });
 
+  testWidgets('une adresse changée pour un autre agent montre cet agent, '
+      'jamais celui d\'avant', (tester) async {
+    when(() => source.read()).thenAnswer(
+      (_) async => Right(snapshotOf([agentA, agent('b', lastName: 'Bokele')])),
+    );
+    final router = await pump(tester, '/home/$file/a');
+    await settle(tester);
+    expect(agentPage('a'), findsOneWidget);
+
+    router.go('/home/$file/b');
+    await settle(tester);
+
+    expect(agentPage('a'), findsNothing);
+    expect(agentPage('b'), findsOneWidget);
+  });
+
+  for (final reduce in [false, true]) {
+    testWidgets('la fiche arrive en fondu, sans glisser (réduit : $reduce)', (
+      tester,
+    ) async {
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          FakeAccessibilityFeatures(disableAnimations: reduce);
+      addTearDown(
+        tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+      );
+      await pump(tester, '/home/$file');
+      await tester.tap(find.text('écran $file'));
+      await tester.pump();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 1));
+
+      final page = find.byType(HrAgentRoutePage);
+      expect(tester.getTopLeft(page), Offset.zero);
+      final fades = tester.widgetList<FadeTransition>(
+        find.ancestor(of: page, matching: find.byType(FadeTransition)),
+      );
+      expect(
+        fades.any((fade) => fade.opacity.value < 1),
+        reduce ? isFalse : isTrue,
+      );
+      await settle(tester);
+    });
+  }
+
   testWidgets('refermée par l\'appli : prévenu une seule fois', (tester) async {
     final router = await pump(tester, '/home/$file');
     await tester.tap(find.text('écran $file'));
@@ -167,7 +220,7 @@ void main() {
     final router = await pump(tester, '/home/$file/a');
 
     final page = tester.widget<StaffAgentPage>(agentPage('a'));
-    expect(page.kind, StaffContractKind.vacataire);
+    expect(page.member?.contracts.single.kind, StaffContractKind.vacataire);
     expect(page.others.map((m) => m.id), ['a']);
     verifyNever(() => source.pull());
 
@@ -243,6 +296,10 @@ void main() {
     await pump(tester, '/home/$file/a');
 
     expect(find.byTooltip('Retour'), findsOneWidget);
+    // Le bandeau et les sections sont déjà là, le chargement se lit.
+    expect(find.text('Chargement de la fiche…'), findsOneWidget);
+    expect(find.byType(StaffSectionTabs), findsOneWidget);
+    expect(find.byType(EteeloListSkeleton), findsOneWidget);
     slow.complete(Right(snapshotOf([agentA])));
     await settle(tester);
   });
@@ -304,13 +361,47 @@ void main() {
       expect(reflected(router), '/home/$file/nouveau?nom=Kabeya');
       final element = tester.element(find.byType(StaffAgentPage));
 
-      tester.widget<StaffAgentPage>(find.byType(StaffAgentPage)).onCreated!(
+      tester.widget<StaffAgentPage>(find.byType(StaffAgentPage)).onAddress!(
         'a',
       );
       await settle(tester);
 
       expect(reflected(router), '/home/$file/a');
       expect(tester.element(find.byType(StaffAgentPage)), same(element));
+    });
+
+    testWidgets('son contrat échoue : l\'adresse change sans question, et la '
+        'saisie reste gardée', (tester) async {
+      when(
+        () => h.addContract(any(), any()),
+      ).thenAnswer((_) async => const Left(StorageFailure('disque plein')));
+      when(
+        () => h.load(any()),
+      ).thenAnswer((_) async => Right(staff.member('ecrit')));
+      final router = await pump(tester, '/home/$file/nouveau');
+      await settle(tester);
+      final cubit = tester
+          .element(find.text('Continuer'))
+          .read<StaffAgentCubit>();
+      cubit
+        ..updateDraft((_) => staff.completeDraft())
+        ..updateContract(
+          (_) => const StaffContractDraft(
+            kind: StaffContractKind.permanent,
+            effectiveFrom: '2026-09-29',
+            amount: '250',
+          ),
+        );
+      expect(await cubit.save(), isFalse);
+      await settle(tester);
+
+      expect(reflected(router), '/home/$file/ecrit');
+      expect(find.text('Abandonner les modifications ?'), findsNothing);
+      expect(cubit.state.contract?.amount, '250');
+
+      router.go('/home/$file');
+      await settle(tester);
+      expect(find.text('Abandonner les modifications ?'), findsOneWidget);
     });
 
     testWidgets('contre-épreuve : hors de RH · Personnel, l\'adresse retombe '

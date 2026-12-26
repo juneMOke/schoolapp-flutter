@@ -33,9 +33,8 @@ StaffContract contract(
 void main() {
   group('StaffContractValidator', () {
     Map<StaffContractField, StaffContractError> validate(
-      StaffContractDraft draft, {
-      bool correcting = false,
-    }) => StaffContractValidator.validate(draft, correcting: correcting);
+      StaffContractDraft draft,
+    ) => StaffContractValidator.validate(draft);
 
     test('un brouillon vide réclame le statut et la date d effet', () {
       expect(validate(const StaffContractDraft()), {
@@ -97,25 +96,6 @@ void main() {
       expect(validate(draft), {
         StaffContractField.endsOn: StaffContractError.endBeforeStart,
       });
-    });
-
-    test('en correction, le motif est exigé — seul pour annuler', () {
-      const draft = StaffContractDraft(
-        kind: StaffContractKind.permanent,
-        effectiveFrom: '2026-10-01',
-        amount: '320',
-      );
-      expect(validate(draft), isEmpty);
-      expect(validate(draft, correcting: true), {
-        StaffContractField.reason: StaffContractError.required,
-      });
-      expect(
-        StaffContractValidator.reasonErrors(
-          const StaffContractDraft(reason: ' doublon '),
-          correcting: true,
-        ),
-        isEmpty,
-      );
     });
   });
 

@@ -19,13 +19,15 @@ abstract class HrStaffDashboardApi {
   @GET(AppConstants.hrStaffStatsEndpoint)
   Future<dynamic> getStats(@Extras() Map<String, dynamic> extras);
 
-  /// Retrofit omet un paramètre `null` : sans recherche ni catégorie, seuls
+  /// Retrofit omet un paramètre `null` : sans filtre, seuls
   /// `sort`, `page` et `size` partent.
   @GET(AppConstants.hrStaffMembersEndpoint)
   Future<dynamic> getMembers(
     @Extras() Map<String, dynamic> extras,
     @Query('q') String? search,
     @Query('category') String? category,
+    @Query('seniority') String? seniority,
+    @Query('dossier') String? dossier,
     @Query('sort') String sort,
     @Query('page') int page,
     @Query('size') int size,
@@ -42,6 +44,8 @@ abstract class HrStaffDashboardApi {
     @Extras() Map<String, dynamic> extras,
     @Query('q') String? search,
     @Query('category') String? category,
+    @Query('seniority') String? seniority,
+    @Query('dossier') String? dossier,
     @Query('sort') String sort,
     @DioOptions() Options options,
   );

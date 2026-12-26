@@ -7,10 +7,9 @@ import 'package:school_app_flutter/features/staff/data/local/staff_document_sync
 ///
 /// Un compte sans `hr.document.read` ne doit pas trouver sur la tablette les
 /// pièces d'identité et les diplômes qu'un autre y a ouverts : leurs copies
-/// sont effacées : celles **accusées** — le serveur les garde et les rendra à
-/// qui a le droit — et celles **refusées**, qui ne partiront jamais. Une pièce
-/// encore en attente d'envoi n'existe que là : l'effacer la perdrait, elle
-/// reste chiffrée jusqu'à son envoi.
+/// **accusées** sont effacées — le serveur les garde et les rendra à qui a le
+/// droit. Une pièce en attente ou refusée n'existe que là : l'effacer la
+/// perdrait, elle reste chiffrée jusqu'à son envoi.
 ///
 /// Des permissions inconnues (compte jamais revu par le serveur) n'effacent
 /// rien : on ne sait pas.
@@ -29,7 +28,7 @@ class StaffDocumentSessionGuard {
        _documents = documents,
        _authLocalDao = authLocalDao;
 
-  /// Rend le nombre de pièces réglées dont il ne reste plus de copie.
+  /// Rend le nombre de pièces accusées dont il ne reste plus de copie.
   Future<int> onSessionOpened() async {
     try {
       final user = await _authLocalDao.getSessionUser();

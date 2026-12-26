@@ -19,11 +19,13 @@ class StaffDossier extends Equatable {
   /// (`null` : contrat à poser — seules les pièces communes sont exigées).
   ///
   /// Une pièce versée puis devenue inutile (changement de contrat) reste au
-  /// dossier, simplement non comptée.
+  /// dossier, simplement non comptée. [held] : les codes des pièces prises
+  /// pendant une création, qui attendent la fiche.
   factory StaffDossier.of({
     required StaffContractKind? kind,
     required List<StaffDocumentType> types,
     required List<StaffDocument> documents,
+    Set<String> held = const {},
   }) {
     final required = [
       for (final type in types)
@@ -31,6 +33,7 @@ class StaffDossier extends Equatable {
     ];
     // Une pièce refusée n'est pas au dossier : le serveur ne l'a pas.
     final present = {
+      ...held,
       for (final document in documents)
         if (document.syncState != RecordSyncState.failed) document.rawCode,
     };

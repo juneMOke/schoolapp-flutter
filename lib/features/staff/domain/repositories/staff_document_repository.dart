@@ -18,6 +18,9 @@ abstract class StaffDocumentRepository {
     CapturedDocument document,
   );
 
+  /// Remet en file une pièce que le serveur a refusée.
+  Future<Either<Failure, Unit>> retryDocument(String documentId);
+
   /// Les octets d'une pièce : la copie du poste, sinon demandés au serveur
   /// (en ligne seulement) et gardés chiffrés pour la fois suivante.
   Future<Either<Failure, StaffDocumentContent>> open(StaffDocument document);

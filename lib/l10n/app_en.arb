@@ -7036,14 +7036,6 @@
   "@documentCaptureReadError": {
     "description": "The platform did not return the file."
   },
-  "staffFileTitle": "Staff file",
-  "@staffFileTitle": {
-    "description": "Titre de la liste du personnel."
-  },
-  "staffFileSubtitle": "Everyone who works at the school: teachers, administrative and support staff.",
-  "@staffFileSubtitle": {
-    "description": "Sous-titre de la liste du personnel."
-  },
   "staffSearchLabel": "Search",
   "@staffSearchLabel": {
     "description": "Libellé du champ de recherche."
@@ -7156,21 +7148,9 @@
   "@staffEmptyFileTitle": {
     "description": "Vide : le fichier ne compte aucun agent."
   },
-  "staffEmptyFileMessage": "Staff will appear here as soon as they are recorded.",
-  "@staffEmptyFileMessage": {
-    "description": "Explication du fichier vide."
-  },
   "staffEmptySearchTitle": "No staff member found",
   "@staffEmptySearchTitle": {
     "description": "Vide : aucun agent ne passe les filtres."
-  },
-  "staffEmptySearchMessage": "No staff member matches these filters.",
-  "@staffEmptySearchMessage": {
-    "description": "Explication du vide de recherche."
-  },
-  "staffResetFilters": "Reset filters",
-  "@staffResetFilters": {
-    "description": "Action : retirer tous les filtres."
   },
   "staffErrorNetworkTitle": "No connection",
   "@staffErrorNetworkTitle": {
@@ -7333,10 +7313,6 @@
   "@staffFieldNeighborhood": {
     "description": "Champ de l'adresse."
   },
-  "staffFieldAddress": "Address details",
-  "@staffFieldAddress": {
-    "description": "Champ libre de l'adresse."
-  },
   "staffFieldAddressPlaceholder": "Number and street, landmark…",
   "@staffFieldAddressPlaceholder": {
     "description": "Indice du complément d'adresse."
@@ -7375,31 +7351,6 @@
   "@staffFieldEntryDate": {
     "description": "Champ du poste."
   },
-  "staffSeniority": "{years, plural, =0{Less than a year of service} =1{1 year of service} other{{years} years of service}}",
-  "@staffSeniority": {
-    "description": "Ancienneté calculée depuis la date d'entrée.",
-    "placeholders": {
-      "years": {
-        "type": "int"
-      }
-    }
-  },
-  "staffFieldBranches": "Subjects",
-  "@staffFieldBranches": {
-    "description": "Matières qu'un enseignant déclare."
-  },
-  "staffBranchAdd": "Add a subject",
-  "@staffBranchAdd": {
-    "description": "Champ d'ajout d'une matière."
-  },
-  "staffBranchPlaceholder": "E.g. Mathematics",
-  "@staffBranchPlaceholder": {
-    "description": "Indice du champ matière."
-  },
-  "staffBranchAddAction": "Add",
-  "@staffBranchAddAction": {
-    "description": "Bouton d'ajout d'une matière."
-  },
   "staffValueNotSet": "Not provided",
   "@staffValueNotSet": {
     "description": "Valeur absente en consultation."
@@ -7412,16 +7363,12 @@
   "@staffBlockDiplomasHint": {
     "description": "Sous-titre du bloc Diplômes."
   },
-  "staffBlockDiplomasCreateHint": "Optional now — the file can be completed later",
-  "@staffBlockDiplomasCreateHint": {
-    "description": "Sous-titre du bloc Diplômes en création."
+  "hrAgentDocumentsCreateHint": "Optional now — the file can be completed later",
+  "@hrAgentDocumentsCreateHint": {
+    "description": "Sous-titre des pièces en création."
   },
   "staffFieldDiplomaLevel": "Level",
   "@staffFieldDiplomaLevel": {
-    "description": "Champ d'un diplôme."
-  },
-  "staffFieldDiplomaTitle": "Title",
-  "@staffFieldDiplomaTitle": {
     "description": "Champ d'un diplôme."
   },
   "staffFieldDiplomaInstitution": "Institution",
@@ -7463,10 +7410,6 @@
   "staffFieldDiplomaIncomplete": "A diploma needs a level and a title",
   "@staffFieldDiplomaIncomplete": {
     "description": "Erreur d'un diplôme à moitié rempli."
-  },
-  "staffDuplicateWarning": "A staff member already has this full name — check it is not a duplicate.",
-  "@staffDuplicateWarning": {
-    "description": "Avertissement non bloquant d'homonymie."
   },
   "staffErrorsToFix": "{count, plural, =1{1 field to fix} other{{count} fields to fix}}",
   "@staffErrorsToFix": {
@@ -7517,19 +7460,6 @@
   "@staffActionCreateFromSearch": {
     "description": "Action du vide de recherche : crée un agent au nom cherché."
   },
-  "staffSavedCreated": "{name} added to the file",
-  "@staffSavedCreated": {
-    "description": "Toast après création.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "staffSavedUpdated": "Record updated",
-  "@staffSavedUpdated": {
-    "description": "Toast après modification."
-  },
   "staffSaveError": "The record could not be saved on this tablet. Try again.",
   "@staffSaveError": {
     "description": "Échec d'écriture locale."
@@ -7553,61 +7483,10 @@
   "discardChangesMessage": "What you entered will be lost.",
   "evalSaisieDiscardMessage": "The marks entered and not saved will be lost.",
   "communicationEditorDiscardMessage": "The announcement being written is not saved. Your changes will be lost.",
-  "staffBlockContract": "Contract",
-  "staffBlockContractHint": "A new contract takes over from the previous one on its effective date; the previous one stays in the history.",
-  "staffContractAdd": "New contract",
-  "staffContractAddTitle": "New contract",
-  "staffContractAddSubmit": "Record the contract",
-  "staffContractCorrect": "Correct",
-  "staffContractCorrectTitle": "Correct a period",
-  "staffContractCorrectSubmit": "Replace the period",
-  "staffContractCancelOnly": "Cancel only",
-  "staffInitialContractHint": "Optional: choose a status to set the contract with the record. Without a status, the staff member is saved as \"contract to set\".",
-  "@staffInitialContractHint": {
-    "description": "Fiche agent en création : sous-titre du bloc contrat initial."
-  },
   "staffInitialContractNoRight": "The contract will be set by whoever manages payroll, once the record is saved.",
   "@staffInitialContractNoRight": {
     "description": "Fiche agent en création : bloc contrat sans le droit hr.pay.write."
   },
-  "staffContractSectionKind": "Status",
-  "@staffContractSectionKind": {
-    "description": "Contrat : titre de la question 1."
-  },
-  "staffContractSectionPay": "Pay",
-  "@staffContractSectionPay": {
-    "description": "Contrat : titre de la question 2."
-  },
-  "staffContractSectionPeriod": "Period",
-  "@staffContractSectionPeriod": {
-    "description": "Contrat : titre de la question 3."
-  },
-  "staffContractPayPending": "Choose a status first: the pay depends on it.",
-  "@staffContractPayPending": {
-    "description": "Contrat : rémunération tant qu'aucun statut n'est choisi."
-  },
-  "staffContractPayModeHint": "Hourly: a rate per hour worked. Monthly flat: a fixed amount each month.",
-  "@staffContractPayModeHint": {
-    "description": "Contrat vacataire : explication du mode de paiement."
-  },
-  "staffContractPeriodHint": "Without an end date, it stays in force until the next contract.",
-  "@staffContractPeriodHint": {
-    "description": "Contrat : explication de la période."
-  },
-  "staffContractRecap": "Will be set: {summary}",
-  "@staffContractRecap": {
-    "description": "Contrat : récapitulatif avant de valider.",
-    "placeholders": {
-      "summary": {
-        "type": "String"
-      }
-    }
-  },
-  "staffInitialContractSkip": "Save without a contract",
-  "@staffInitialContractSkip": {
-    "description": "Fiche agent en création : oublie le contrat entamé."
-  },
-  "staffContractNoneYet": "No contract: this staff member has no contract yet.",
   "staffContractCurrent": "Current",
   "staffContractFrom": "Since {from}",
   "@staffContractFrom": {"placeholders": {"from": {"type": "String"}}},
@@ -7615,60 +7494,22 @@
   "@staffContractBetween": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
   "staffContractRejected": "Rejected by the server: {reason}",
   "@staffContractRejected": {"placeholders": {"reason": {"type": "String"}}},
-  "staffContractAmountRequired": "An amount is required for this contract.",
   "staffContractAmountInvalid": "Invalid amount.",
-  "staffContractSecopeRequired": "The SECOPE number is required.",
   "staffContractEndBeforeStart": "The end date is before the start date.",
-  "staffContractReasonRequired": "Say what was wrong.",
-  "staffContractPermanentHint": "School employee, paid monthly.",
-  "staffContractVacataireHint": "Paid by the hour or a monthly flat fee.",
-  "staffContractConventionneHint": "Paid by the State (SECOPE), with an optional local bonus.",
   "staffContractSaved": "Contract saved on the tablet.",
   "staffContractSaveFailed": "The contract could not be saved.",
-  "staffFieldPayMode": "Pay mode",
-  "staffPayModeHourly": "Hourly",
-  "staffPayModeFlat": "Monthly flat fee",
-  "staffFieldEffectiveFrom": "Effective from",
-  "staffFieldEndsOn": "Ends on (optional)",
-  "staffFieldSalary": "Monthly salary",
-  "staffFieldHourlyRate": "Hourly rate",
-  "staffFieldMonthlyFlat": "Monthly flat fee",
   "staffFieldBonusCurrency": "Bonus currency",
   "@staffFieldBonusCurrency": {
     "description": "Contrat conventionné : devise de la prime locale."
   },
   "staffFieldCurrency": "Currency",
   "staffFieldSecope": "SECOPE number",
-  "staffFieldBonus": "Local bonus (optional)",
-  "staffFieldCorrectionReason": "Reason for the correction",
-  "staffPaySalary": "Salary: {amount}",
-  "@staffPaySalary": {"placeholders": {"amount": {"type": "String"}}},
-  "staffPayHourlyRate": "Hourly rate: {amount}",
-  "@staffPayHourlyRate": {"placeholders": {"amount": {"type": "String"}}},
-  "staffPayMonthlyFlat": "Flat fee: {amount}",
-  "@staffPayMonthlyFlat": {"placeholders": {"amount": {"type": "String"}}},
-  "staffPaySecope": "SECOPE: {number}",
-  "@staffPaySecope": {"placeholders": {"number": {"type": "String"}}},
-  "staffPayBonus": "Bonus: {amount}",
-  "@staffPayBonus": {"placeholders": {"amount": {"type": "String"}}},
-  "staffBlockDossier": "File documents",
-  "staffBlockDossierHint": "Those the contract requires, then the others",
   "staffDossierUnknown": "The document list has not reached this tablet yet.",
-  "staffDocumentRequired": "Required",
-  "staffDocumentOptional": "Optional",
-  "staffDocumentMissing": "To be filed",
-  "staffDocumentFiled": "Filed on {date}",
-  "@staffDocumentFiled": {"placeholders": {"date": {"type": "String"}}},
   "staffDocumentRejected": "Rejected: {reason}",
   "@staffDocumentRejected": {"placeholders": {"reason": {"type": "String"}}},
   "staffDocumentWaitingMember": "Waiting for the staff record to be sent",
-  "staffDocumentPending": "Waiting to be sent",
   "staffDocumentView": "View",
-  "staffDocumentAdd": "File",
   "staffDocumentReplace": "Replace",
-  "staffDocumentCaptureTitle": "File: {label}",
-  "@staffDocumentCaptureTitle": {"placeholders": {"label": {"type": "String"}}},
-  "staffDocumentSaved": "Document saved on the tablet.",
   "staffDocumentSaveFailed": "The document could not be saved.",
   "staffDocumentOpenFailed": "Document unavailable: it is not on this tablet and the server did not return it.",
   "staffDocumentOpenOffline": "Offline: this document is not on the tablet yet.",
@@ -9662,30 +9503,249 @@
   "@hrPersonnelEyebrow": {
     "description": "Sur-titre des écrans RH · Personnel."
   },
-  "hrDashboardSubtitle": "Who works at the school · {agents} · year {year}",
-  "@hrDashboardSubtitle": {
-    "description": "Sous-titre du tableau de bord.",
-    "placeholders": {
-      "agents": {
-        "type": "String"
-      },
-      "year": {
-        "type": "String"
-      }
-    }
-  },
-  "hrDashboardSubtitleNoYear": "Who works at the school · {agents}",
-  "@hrDashboardSubtitleNoYear": {
-    "description": "Sous-titre sans année connue.",
+  "hrFileIntro": "{agents} · teachers, administrative and support staff, entered on the tablet and synced as soon as the network returns.",
+  "@hrFileIntro": {
+    "description": "Fichier du personnel : agents · enseignants, administratifs et personnel d'appui,",
     "placeholders": {
       "agents": {
         "type": "String"
       }
     }
   },
-  "hrDashboardActionList": "Staff list",
-  "@hrDashboardActionList": {
-    "description": "Bouton : descendre à la liste."
+  "hrFileIntroUnknown": "Teachers, administrative and support staff, entered on the tablet and synced as soon as the network returns.",
+  "@hrFileIntroUnknown": {
+    "description": "Fichier du personnel : Enseignants, administratifs et personnel d'appui, saisis sur"
+  },
+  "hrFileOnline": "Online",
+  "@hrFileOnline": {
+    "description": "Fichier du personnel : En ligne"
+  },
+  "hrFileOffline": "Offline",
+  "@hrFileOffline": {
+    "description": "Fichier du personnel : Hors ligne"
+  },
+  "hrFilePending": "{count} pending",
+  "@hrFilePending": {
+    "description": "Fichier du personnel : count en attente",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hrFileFailedCount": "{count, plural, =1{1 sending failure} other{{count} sending failures}}",
+  "@hrFileFailedCount": {
+    "description": "Fichier du personnel : envois refusés, dits au lecteur d'écran",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hrFilePendingShow": "Show staff waiting to be sent",
+  "@hrFilePendingShow": {
+    "description": "Fichier du personnel : Voir les agents en attente d'envoi"
+  },
+  "hrFilePendingChip": "Waiting to be sent",
+  "@hrFilePendingChip": {
+    "description": "Fichier du personnel : En attente d'envoi"
+  },
+  "hrFileTileTeachers": "Teachers",
+  "@hrFileTileTeachers": {
+    "description": "Fichier du personnel : Enseignants"
+  },
+  "hrFileTileAdministrative": "Administrative",
+  "@hrFileTileAdministrative": {
+    "description": "Fichier du personnel : Administratifs"
+  },
+  "hrFileTileAdministrativeShort": "Admin.",
+  "@hrFileTileAdministrativeShort": {
+    "description": "Fichier du personnel : Admin."
+  },
+  "hrFileTileSupport": "Support staff",
+  "@hrFileTileSupport": {
+    "description": "Fichier du personnel : Personnel d'appui"
+  },
+  "hrFileTileSupportShort": "Support",
+  "@hrFileTileSupportShort": {
+    "description": "Fichier du personnel : Appui"
+  },
+  "hrFileCountPermanent": "{count, plural, =1{1 permanent} other{{count} permanent}}",
+  "@hrFileCountPermanent": {
+    "description": "Fichier du personnel : count, plural, =11 permanent othercount permanents",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hrFileCountVacataire": "{count, plural, =1{1 hourly} other{{count} hourly}}",
+  "@hrFileCountVacataire": {
+    "description": "Fichier du personnel : count, plural, =11 vacataire othercount vacataires",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hrFileCountConventionne": "{count, plural, =1{1 state-paid} other{{count} state-paid}}",
+  "@hrFileCountConventionne": {
+    "description": "Fichier du personnel : count, plural, =11 conventionné othercount conventionn",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hrFileCountNoContract": "{count} without contract",
+  "@hrFileCountNoContract": {
+    "description": "Fichier du personnel : count sans contrat",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hrFileContractFilter": "Filter by contract",
+  "@hrFileContractFilter": {
+    "description": "Fichier du personnel : Filtrer par contrat"
+  },
+  "hrFilePermanents": "Permanent",
+  "@hrFilePermanents": {
+    "description": "Fichier du personnel : Permanents"
+  },
+  "hrFileVacataires": "Hourly",
+  "@hrFileVacataires": {
+    "description": "Fichier du personnel : Vacataires"
+  },
+  "hrFileConventionnes": "State-paid",
+  "@hrFileConventionnes": {
+    "description": "Fichier du personnel : Conventionnés"
+  },
+  "hrFileNoContract": "No contract yet",
+  "@hrFileNoContract": {
+    "description": "Fichier du personnel : Contrat à poser"
+  },
+  "hrFileCategoryAll": "All",
+  "@hrFileCategoryAll": {
+    "description": "Fichier du personnel : Toutes"
+  },
+  "hrFileSyncShort": "Synced",
+  "@hrFileSyncShort": {
+    "description": "Fichier du personnel : Synchro"
+  },
+  "hrFileSending": "Sending…",
+  "@hrFileSending": {
+    "description": "Fichier du personnel : Envoi…"
+  },
+  "hrFileLegendSending": "sending",
+  "@hrFileLegendSending": {
+    "description": "Fichier du personnel : envoi en cours"
+  },
+  "hrFileResendA11y": "Retry sending {name}",
+  "@hrFileResendA11y": {
+    "description": "Fichier du personnel : Réessayer l'envoi de name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hrFileResendNothing": "Nothing to resend: open the record to fix what the server refused.",
+  "@hrFileResendNothing": {
+    "description": "Fichier du personnel : Rien à renvoyer : ouvrez la fiche pour corriger ce que le se"
+  },
+  "hrFileResendFailed": "The tablet could not restart the sending. Try again.",
+  "@hrFileResendFailed": {
+    "description": "Fichier du personnel : L'envoi n'a pas pu être relancé sur la tablette. Réessayez."
+  },
+  "hrFileLoading": "Loading the staff file",
+  "@hrFileLoading": {
+    "description": "Fichier du personnel : Chargement du fichier du personnel"
+  },
+  "hrFileNoMatchText": "No one matches “{text}” with these filters. Check the spelling or widen the filters.",
+  "@hrFileNoMatchText": {
+    "description": "Fichier du personnel : Personne ne correspond à « text » avec ces filtres. Vérifi",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "hrFileNoMatch": "No staff member matches these filters.",
+  "@hrFileNoMatch": {
+    "description": "Fichier du personnel : Aucun agent ne correspond à ces filtres."
+  },
+  "hrFileEmptyMessage": "Record the first staff member: identity, contract, then administrative documents. Everything works offline.",
+  "@hrFileEmptyMessage": {
+    "description": "Fichier du personnel : Enregistrez le premier membre du personnel : identité, contr"
+  },
+  "hrFileErrorNever": "The staff file has never been downloaded to this tablet. Connect it once to fetch the records.",
+  "@hrFileErrorNever": {
+    "description": "Fichier du personnel : Le fichier du personnel n'a encore jamais été téléchargé sur"
+  },
+  "hrFileErrorSession": "Your session has expired. Offline entries stay on the tablet; sign in again to send them.",
+  "@hrFileErrorSession": {
+    "description": "Fichier du personnel : Votre session a expiré. Les saisies faites hors ligne resten"
+  },
+  "hrFileErrorForbidden": "Your profile does not allow viewing staff records. Ask your school administrator for access.",
+  "@hrFileErrorForbidden": {
+    "description": "Fichier du personnel : Votre profil ne permet pas de consulter les dossiers du pers"
+  },
+  "hrFileErrorServerTitle": "Server error",
+  "@hrFileErrorServerTitle": {
+    "description": "Fichier du personnel : Erreur du serveur"
+  },
+  "hrFileErrorServer": "The server could not return the staff file. Try again in a moment; if it persists, give the code to support.",
+  "@hrFileErrorServer": {
+    "description": "Fichier du personnel : Le serveur n'a pas pu renvoyer le fichier du personnel. Rées"
+  },
+  "hrFileAdded": "{name} added to the file",
+  "@hrFileAdded": {
+    "description": "Fichier du personnel : name ajouté au fichier",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hrFileUpdated": "Record updated",
+  "@hrFileUpdated": {
+    "description": "Fichier du personnel : Fiche mise à jour"
+  },
+  "hrFileDocumentAdded": "{label} added to the record",
+  "@hrFileDocumentAdded": {
+    "description": "Fichier du personnel : label ajoutée au dossier",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "hrFileSavedOnline": "Saved on the tablet · being sent to the server",
+  "@hrFileSavedOnline": {
+    "description": "Fichier du personnel : Enregistré sur la tablette · envoi au serveur en cours"
+  },
+  "hrFileSavedOffline": "Saved on the tablet — will be sent when the network returns",
+  "@hrFileSavedOffline": {
+    "description": "Fichier du personnel : Enregistré sur la tablette — partira au retour du réseau"
+  },
+  "hrFileSavedProvisional": "Saved on the tablet · provisional number {number} — will be sent when the network returns",
+  "@hrFileSavedProvisional": {
+    "description": "Fichier du personnel : Enregistré sur la tablette · matricule provisoire number —",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "hrFileDocumentSending": "Being sent to the server",
+  "@hrFileDocumentSending": {
+    "description": "Fichier du personnel : Envoi au serveur en cours"
+  },
+  "hrFileDocumentStored": "Stored on the tablet",
+  "@hrFileDocumentStored": {
+    "description": "Fichier du personnel : Stockée sur la tablette"
   },
   "hrDashboardActionOpenFile": "Open the file",
   "@hrDashboardActionOpenFile": {
@@ -9788,15 +9848,6 @@
   "@hrKpiSeniorityNone": {
     "description": "Aucun agent n'a de date d'entrée."
   },
-  "hrKpiSeniorityExcluded": "{count, plural, =1{1 without entry date, not averaged} other{{count} without entry date, not averaged}}",
-  "@hrKpiSeniorityExcluded": {
-    "description": "Agents exclus de la moyenne.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "hrSeniorityYears": "{count, plural, =0{under 1 yr} =1{1 yr} other{{count} yrs}}",
   "@hrSeniorityYears": {
     "description": "Ancienneté d'un agent.",
@@ -9819,21 +9870,14 @@
       }
     }
   },
-  "hrSyncPendingBody": "Records or documents entered offline: they will reach the server when the network is back. They are not counted here yet — figures, list and PDF are the server's.",
+  "hrSyncPendingBody": "{source, select, server{Records or documents entered offline: they will reach the server when the network is back. They are not counted here yet — figures, list and PDF are the server's.} tablet{Records or documents entered offline: they will reach the server when the network is back. They are already counted here — figures and list are this tablet's.} other{Records or documents entered offline: they will reach the server when the network is back.}}",
   "@hrSyncPendingBody": {
-    "description": "Corps de l'alerte de synchronisation."
-  },
-  "hrByCategoryTitle": "By category",
-  "@hrByCategoryTitle": {
-    "description": "Carte de répartition par catégorie."
-  },
-  "hrByCategoryHint": "Tap a row to see these staff",
-  "@hrByCategoryHint": {
-    "description": "Indice de la carte Par catégorie."
-  },
-  "hrFilterActive": "active filter",
-  "@hrFilterActive": {
-    "description": "Ligne de catégorie qui filtre la liste."
+    "description": "Corps de l'alerte de synchronisation, selon qui a compté (serveur, tablette, ou pas encore de chiffres).",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
   },
   "hrCategoryUnknown": "Not stated",
   "@hrCategoryUnknown": {
@@ -9898,9 +9942,14 @@
   "@hrRosterScopeAll": {
     "description": "Portée de la liste sans filtre."
   },
-  "hrRosterScopeSearch": "search",
+  "hrRosterScopeSearch": "“{text}”",
   "@hrRosterScopeSearch": {
-    "description": "Portée : une recherche est active."
+    "description": "Portée : le texte cherché.",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
   },
   "hrRosterSearchLabel": "Search staff",
   "@hrRosterSearchLabel": {
@@ -9914,50 +9963,9 @@
   "@hrCategoryFilterLabel": {
     "description": "Libellé du sélecteur de catégorie."
   },
-  "hrCategoryAllCount": "All · {count}",
-  "@hrCategoryAllCount": {
-    "description": "Option toutes catégories.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "hrCategoryOptionCount": "{label} · {count}",
-  "@hrCategoryOptionCount": {
-    "description": "Option d'une catégorie avec son effectif.",
-    "placeholders": {
-      "label": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "hrSortLabel": "Order",
-  "@hrSortLabel": {
-    "description": "Libellé du sélecteur de tri."
-  },
-  "hrSortName": "Sort: name",
-  "@hrSortName": {
-    "description": "Tri alphabétique."
-  },
-  "hrSortOldest": "Sort: longest-serving",
-  "@hrSortOldest": {
-    "description": "Tri par date d'entrée croissante."
-  },
-  "hrSortNewest": "Sort: most recent",
-  "@hrSortNewest": {
-    "description": "Tri par date d'entrée décroissante."
-  },
   "hrRosterPdf": "PDF",
   "@hrRosterPdf": {
     "description": "Bouton d'export PDF."
-  },
-  "hrRosterPdfTooltip": "Download the list as shown, as a PDF",
-  "@hrRosterPdfTooltip": {
-    "description": "Infobulle du bouton PDF."
   },
   "hrRosterSince": "since {date}",
   "@hrRosterSince": {
@@ -9997,14 +10005,6 @@
   "@hrRosterShowAll": {
     "description": "Vide recherche et catégorie."
   },
-  "hrRosterFooter": "Tap a staff member to open their record",
-  "@hrRosterFooter": {
-    "description": "Pied de la liste."
-  },
-  "hrDashboardFootnote": "Attendance and payroll have their own modules: HR · Attendance and HR · Payroll.",
-  "@hrDashboardFootnote": {
-    "description": "Note de renvoi en bas du tableau de bord."
-  },
   "hrDashboardEmptyTitle": "No staff on file",
   "@hrDashboardEmptyTitle": {
     "description": "Tableau de bord vide."
@@ -10016,10 +10016,6 @@
   "hrDashboardEmptyAction": "Add a staff member",
   "@hrDashboardEmptyAction": {
     "description": "Action du tableau de bord vide."
-  },
-  "hrFileSubtitle": "Teachers, administrative and support staff — entered on the tablet, synced as soon as the network returns.",
-  "@hrFileSubtitle": {
-    "description": "Sous-titre du Fichier."
   },
   "hrFileFooterAll": "{count, plural, =0{No staff on file} =1{1 staff member on file} other{{count} staff on file}}",
   "@hrFileFooterAll": {
@@ -10066,10 +10062,6 @@
   "@staffTableSortDescending": {
     "description": "Tri de la colonne Agent."
   },
-  "hrSortNameDescending": "Sort: name (Z to A)",
-  "@hrSortNameDescending": {
-    "description": "RH · Personnel : tri alphabétique inversé."
-  },
   "hrAgentNotFoundTitle": "Staff member not found",
   "@hrAgentNotFoundTitle": {
     "description": "RH · Personnel : fiche d’agent ouverte par une adresse inconnue — titre."
@@ -10079,12 +10071,179 @@
     "description": "RH · Personnel : fiche d’agent introuvable — explication."
   },
   "hrAgentNotFoundAction": "Back to staff",
+  "hrAgentStep": "Step {step}",
+  "@hrAgentStep": { "placeholders": { "step": { "type": "int" } } },
+  "hrAgentStepOf": "Step {step} of {total}",
+  "@hrAgentStepOf": { "placeholders": { "step": { "type": "int" }, "total": { "type": "int" } } },
+  "hrAgentSectionOf": "{section}, section {step} of {total}",
+  "@hrAgentSectionOf": { "placeholders": { "section": { "type": "String" }, "step": { "type": "int" }, "total": { "type": "int" } } },
+  "hrAgentToFix": "to fix",
+  "hrAgentSectionsLabel": "File sections",
+  "hrAgentIdentityPhrase": "Who the staff member is and how to reach them",
+  "hrAgentAddressPhrase": "Where they live in Kinshasa",
+  "hrAgentJobPhrase": "Their role at the school and how they are paid",
+  "hrAgentDocumentsPhrase": "Their training and administrative file",
+  "hrAgentFormerNumber": "formerly {number}",
+  "@hrAgentFormerNumber": { "placeholders": { "number": { "type": "String" } } },
+  "hrAgentRetry": "Try again",
+  "hrAgentRefused": "Record refused by the server: {reason}",
+  "@hrAgentRefused": { "placeholders": { "reason": { "type": "String" } } },
+  "hrAgentSeniorityLabel": "Seniority",
+  "hrAgentYears": "{count, plural, =0{0 years} =1{1 year} other{{count} years}}",
+  "@hrAgentYears": { "placeholders": { "count": { "type": "int" } } },
+  "hrAgentMonths": "{count, plural, =1{1 month} other{{count} months}}",
+  "@hrAgentMonths": { "placeholders": { "count": { "type": "int" } } },
+  "hrAgentLastNameHint": "Mbuyi",
+  "hrAgentMiddleNameHint": "Kalombo",
+  "hrAgentFirstNameHint": "Jean-Pierre",
+  "hrAgentOptional": "optional",
+  "hrAgentDuplicateName": "A staff member already has this name: {name} ({details}). Check that this is not a duplicate before continuing.",
+  "@hrAgentDuplicateName": { "placeholders": { "name": { "type": "String" }, "details": { "type": "String" } } },
+  "hrAgentDuplicatePhone": "A staff member already has this phone number: {name} ({details}). Check that this is not a duplicate before continuing.",
+  "@hrAgentDuplicatePhone": { "placeholders": { "name": { "type": "String" }, "details": { "type": "String" } } },
+  "hrAgentPostalCode": "Postal code · {code}",
+  "@hrAgentPostalCode": { "placeholders": { "code": { "type": "String" } } },
+  "hrAgentPostalCodeNone": "No postal code for “others”.",
+  "hrAgentPickDistrict": "Select a district",
+  "hrAgentPickMunicipality": "Select a municipality",
+  "hrAgentPickNeighborhood": "Select a neighbourhood",
+  "hrAgentAddressExtra": "Additional address",
+  "hrAgentPickCategory": "Choose a category",
+  "hrAgentBranches": "Subjects taught",
+  "hrAgentBranchFirst": "Type the first letters: math, fren, chem…",
+  "hrAgentBranchMore": "Add a subject…",
+  "hrAgentBranchKeepTyping": "One more letter to show the subjects…",
+  "hrAgentBranchFree": "Add “{text}”",
+  "@hrAgentBranchFree": { "placeholders": { "text": { "type": "String" } } },
+  "hrAgentBranchRemove": "Remove {name}",
+  "@hrAgentBranchRemove": { "placeholders": { "name": { "type": "String" } } },
+  "hrAgentContractBlock": "Contract status & pay",
+  "hrAgentContractBlockHint": "The status sets how they are paid and which documents are required",
+  "hrAgentVacataire": "Temporary / Service provider",
+  "hrAgentPermanentPhrase": "Employed by the school, paid monthly on a base salary.",
+  "hrAgentVacatairePhrase": "Paid for the hours actually worked (Attendance) or a flat fee.",
+  "hrAgentConventionnePhrase": "Paid by the State (SECOPE number); the school adds a local bonus.",
+  "hrAgentSalary": "Monthly base salary",
+  "hrAgentHourlyRate": "Hourly rate",
+  "hrAgentFlat": "Monthly flat fee",
+  "hrAgentPayMode": "Pay mode",
+  "hrAgentMode": "Mode",
+  "hrAgentHours": "Hours worked",
+  "hrAgentPerHour": "{amount} / hour",
+  "@hrAgentPerHour": { "placeholders": { "amount": { "type": "String" } } },
+  "hrAgentHoursInfo": "Hours will be taken automatically from Attendance for payroll.",
+  "hrAgentBonus": "School’s local bonus",
+  "hrAgentPayrollInfo": "Bonuses, advances and deductions (IPR, CNSS) are handled in Payroll.",
+  "hrAgentSalaryRequired": "Base salary required",
+  "hrAgentRateRequired": "Hourly rate required",
+  "hrAgentFlatRequired": "Flat fee required",
+  "hrAgentSecopeRequired": "SECOPE number required",
+  "hrAgentEffectiveFrom": "Effective from",
+  "hrAgentEndsOn": "Planned end",
+  "hrAgentPayWarning": "Payroll for {month} will be calculated entirely on this contract.",
+  "@hrAgentPayWarning": { "placeholders": { "month": { "type": "String" } } },
+  "hrAgentCorrectionInfo": "A contract already starts on this date: it will be corrected, not added.",
+  "hrAgentEndMoved": "The current contract will end on {date}.",
+  "@hrAgentEndMoved": { "placeholders": { "date": { "type": "String" } } },
+  "hrAgentEndRemoved": "The current contract will no longer have an end date.",
+  "hrAgentPreviousResumes": "After {date}, the contract started on {start} will apply again. To avoid this, leave the end date empty.",
+  "@hrAgentPreviousResumes": { "placeholders": { "date": { "type": "String" }, "start": { "type": "String" } } },
+  "hrAgentRefusalDiscard": "Dismiss",
+  "hrAgentRefusalDiscarded": "Rejection dismissed",
+  "hrAgentCorrectionReason": "Reason for the correction",
+  "hrAgentAmountsHidden": "This account cannot see pay.",
+  "hrAgentAmountsMissing": "Pay not received on this tablet yet.",
+  "hrAgentNoContract": "No contract set. Use “Edit profile” to set one.",
+  "hrAgentNoContractRead": "No contract set: whoever manages payroll will do it.",
+  "hrAgentHistory": "Contract history",
+  "hrAgentHistoryEntry": "Joined — {job}, {contract}",
+  "@hrAgentHistoryEntry": { "placeholders": { "job": { "type": "String" }, "contract": { "type": "String" } } },
+  "hrAgentHistoryChange": "Status change → {contract}",
+  "@hrAgentHistoryChange": { "placeholders": { "contract": { "type": "String" } } },
+  "hrAgentHistoryTerms": "New terms — {contract}",
+  "@hrAgentHistoryTerms": { "placeholders": { "contract": { "type": "String" } } },
+  "hrAgentPeriodUpcoming": "Upcoming",
+  "hrAgentPeriodCorrected": "Corrected",
+  "hrAgentPeriodReason": "Reason: {reason}",
+  "@hrAgentPeriodReason": { "placeholders": { "reason": { "type": "String" } } },
+  "hrAgentPeriodCancel": "Cancel this period",
+  "hrAgentDiplomaTitle": "Title / option",
+  "hrAgentDiplomasNone": "No diploma recorded. Use “Edit profile” to add one.",
+  "hrAgentDocuments": "Administrative documents",
+  "hrAgentDocumentsHint": "Each document syncs separately",
+  "hrAgentFileComplete": "Administrative file complete",
+  "hrAgentFileMissing": "{count, plural, =1{1 missing document} other{{count} missing documents}}",
+  "@hrAgentFileMissing": { "placeholders": { "count": { "type": "int" } } },
+  "hrAgentFileFor": "Documents required for a {contract} staff member — {done} of {total} on file.",
+  "@hrAgentFileFor": { "placeholders": { "contract": { "type": "String" }, "done": { "type": "int" }, "total": { "type": "int" } } },
+  "hrAgentFileForAll": "Documents required of every staff member — {done} of {total} on file.",
+  "@hrAgentFileForAll": { "placeholders": { "done": { "type": "int" }, "total": { "type": "int" } } },
+  "hrAgentDocumentMissing": "Missing",
+  "hrAgentDocumentScanned": "Scanned on {date}",
+  "@hrAgentDocumentScanned": { "placeholders": { "date": { "type": "String" } } },
+  "hrAgentDocumentImported": "Imported on {date}",
+  "@hrAgentDocumentImported": { "placeholders": { "date": { "type": "String" } } },
+  "hrAgentDocumentImportedFile": "Imported on {date} · {file}",
+  "@hrAgentDocumentImportedFile": { "placeholders": { "date": { "type": "String" }, "file": { "type": "String" } } },
+  "hrAgentDocumentRefused": "{details} — refused, the document stays on the tablet",
+  "@hrAgentDocumentRefused": { "placeholders": { "details": { "type": "String" } } },
+  "hrAgentDocumentHeld": "Attached: it will be filed with the record",
+  "hrAgentDocumentImport": "Import a file",
+  "hrAgentDocumentScan": "Scan",
+  "hrAgentDocumentAdded": "{document} added to the file",
+  "@hrAgentDocumentAdded": { "placeholders": { "document": { "type": "String" } } },
+  "hrAgentDocumentRetried": "{document} queued again",
+  "@hrAgentDocumentRetried": { "placeholders": { "document": { "type": "String" } } },
+  "hrAgentHelpIdentity": "Valid voter card, passport or driving licence.",
+  "hrAgentHelpDiploma": "The diploma for the highest level declared.",
+  "hrAgentHelpAppointment": "Signed by the owner or the management.",
+  "hrAgentHelpDecree": "The State act carrying the SECOPE number.",
+  "hrAgentHelpEmployment": "Signed by the staff member and the school.",
+  "hrAgentHelpService": "States the hours or the flat fee.",
+  "hrAgentPickContractFirst": "Choose the contract status first (step 3).",
+  "hrAgentCamera": "Scanning",
+  "hrAgentCameraTip": "Lay the document flat, well lit, with all four corners in the frame",
+  "hrAgentCameraShoot": "Capture",
+  "hrAgentCameraRetake": "Retake",
+  "hrAgentCameraAttach": "Attach to file",
+  "hrAgentCameraOff": "Camera unavailable",
+  "hrAgentCameraOffMessage": "Import the document from a file on the device.",
+  "hrAgentCameraFailed": "The photo could not be taken. Try again.",
+  "hrAgentCameraPreview": "Photo of the document",
+  "hrAgentClose": "Close",
+  "hrAgentContinue": "Continue",
+  "hrAgentViewing": "Viewing",
+  "hrAgentStepDone": "Step complete",
+  "hrAgentToComplete": "{count, plural, =1{1 field to complete} other{{count} fields to complete}}",
+  "@hrAgentToComplete": { "placeholders": { "count": { "type": "int" } } },
+  "hrAgentDraft": "Draft",
+  "hrAgentUnsaved": "Unsaved changes",
+  "hrAgentUnchanged": "No changes to save",
+  "hrAgentContractFailed": "The record is saved, but not the contract. Try again: your entry is kept.",
+  "hrAgentLeaveTitle": "Leave the new record?",
+  "hrAgentLeaveMessage": "The staff member is not saved yet. The draft stays on this tablet, for your account only; document photos will have to be taken again.",
+  "hrAgentLeaveKeep": "Keep the draft",
+  "hrAgentLeaveDiscard": "Discard",
+  "hrAgentLeaveStay": "Keep editing",
+  "hrAgentDraftRestored": "Draft restored: your previous entry is back.",
+  "hrAgentDraftOffered": "An unfinished new record is waiting on this tablet.",
+  "hrAgentDraftRestart": "Start over",
+  "hrAgentDraftResume": "Resume",
+  "hrAgentDraftDelete": "Delete",
+  "hrAgentDocumentUnfiled": "Not saved on this tablet. The document is kept while this record stays open.",
+  "hrAgentUnfiled": "{count, plural, =1{Document not saved: {documents}} other{Documents not saved: {documents}}}",
+  "@hrAgentUnfiled": {"placeholders": {"count": {"type": "int"}, "documents": {"type": "String"}}},
+  "hrAgentLeaveUnfiled": "{count, plural, =1{This document is not saved and will be lost: {documents}.} other{These documents are not saved and will be lost: {documents}.}}",
+  "@hrAgentLeaveUnfiled": {"placeholders": {"count": {"type": "int"}, "documents": {"type": "String"}}},
+  "hrAgentLeaveReplaces": "Keeping this entry will replace the draft already waiting on this tablet.",
+  "hrAgentRestartTitle": "Start over?",
+  "hrAgentRestartMessage": "The draft and everything you have entered since will be erased.",
+  "hrAgentContractRestored": "The staff member is saved, but not their contract. Your entry has been restored: it still has to be saved.",
+  "hrAgentLoading": "Loading the record…",
+  "hrAgentClearDate": "Clear the date · {field}",
+  "@hrAgentClearDate": {"placeholders": {"field": {"type": "String"}}},
   "@hrAgentNotFoundAction": {
     "description": "RH · Personnel : fiche d’agent introuvable — retour à l’écran."
-  },
-  "hrDashboardSubtitleBare": "Who works at the school",
-  "@hrDashboardSubtitleBare": {
-    "description": "RH · Personnel : sous-titre du tableau de bord avant l'arrivée des chiffres."
   },
   "hrRosterLoading": "Loading the staff list",
   "@hrRosterLoading": {
@@ -18305,5 +18464,140 @@
   "depSalSheetNotValidated": "The server has not received this month's validation yet. Sync, then try again.",
   "depSalSheetNotTracked": "This month was paid before payments were tracked: it has no sheet.",
   "depSalSheetEmpty": "No one is left to pay in cash for this month.",
-  "depRecAlreadyOpened": "The series was already open: its rhythm has not changed. To end it, stop it from its details."
+  "depRecAlreadyOpened": "The series was already open: its rhythm has not changed. To end it, stop it from its details.",
+  "hrDashTitle": "Who works at the school?",
+  "hrDashYear": "year {year}",
+  "@hrDashYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "hrDashAverage": "average seniority {value} years",
+  "@hrDashAverage": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "hrDashTileFiles": "Files to complete",
+  "hrDashTileFilesShort": "Files",
+  "hrDashTileFilesSome": "documents missing from the file",
+  "hrDashTileFilesNone": "every file is complete",
+  "hrDashTileSeniorityShort": "Seniority",
+  "hrDashNew": "{count, plural, other{{count} new this year}}",
+  "@hrDashNew": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hrDashNewShort": "{count, plural, other{{count} new}}",
+  "@hrDashNewShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hrBandUnderTwoShort": "< 2 years",
+  "hrBandOverTenShort": "> 10 years",
+  "hrDashViewOverview": "Overview",
+  "hrDashViewOverviewShort": "View",
+  "hrDashViewListShort": "List",
+  "hrDashViewsA11y": "Staff dashboard views",
+  "hrDashCategoryTitle": "By category",
+  "hrDashCategoryHint": "Tap a row to see these staff members",
+  "hrDashShare": "{percent}% of total",
+  "@hrDashShare": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "hrDashSeniorityTitle": "Seniority",
+  "hrDashSeniorityHint": "Since joining the school · tap a band to see these staff members",
+  "hrDashSeniorityUndated": "{count, plural, =1{1 staff member without a start date is in no band} other{{count} staff members without a start date are in no band}}",
+  "@hrDashSeniorityUndated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hrBandUnderTwo": "Under 2 years",
+  "hrBandTwoToFive": "2 to 5 years",
+  "hrBandSixToTen": "6 to 10 years",
+  "hrBandOverTen": "Over 10 years",
+  "hrDashFilesTitle": "Administrative files",
+  "hrDashFilesHint": "Documents received per staff member",
+  "hrDashFilesPercent": "{percent}%",
+  "@hrDashFilesPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "hrDashFilesDetail": "of files are complete · {complete} of {total}",
+  "@hrDashFilesDetail": {
+    "placeholders": {
+      "complete": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "hrDashFilesSee": "{count, plural, =1{See the file to complete} other{See the {count} files to complete}}",
+  "@hrDashFilesSee": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hrDashNote": "Attendance and payroll have their own modules: *HR · Attendance* for clocking and punctuality, *HR · Payroll* for salaries, advances and loans.",
+  "hrDashTablet": "Offline · figures computed on this tablet, pending entries included",
+  "hrDashAll": "All",
+  "hrDashSortA11y": "Sort",
+  "hrDashSortName": "Name",
+  "hrDashSortOldest": "Longest serving",
+  "hrDashSortNewest": "Most recent",
+  "hrDashIncompleteChip": "Incomplete file",
+  "hrDashClearChip": "Remove this filter",
+  "hrDashClearFilters": "Clear filters",
+  "hrDashRange": "{from}–{to} of {total} staff",
+  "@hrDashRange": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "hrDashPdfReady": "PDF ready",
+  "hrDashPdfReadyNotice": "PDF ready to print or save · {agents}",
+  "@hrDashPdfReadyNotice": {
+    "description": "Tableau de bord RH : message quand la liste PDF est prête",
+    "placeholders": {
+      "agents": {
+        "type": "String"
+      }
+    }
+  },
+  "hrDashLoading": "Loading the staff figures",
+  "hrLegendSynced": "synced",
+  "hrLegendPending": "on the tablet",
+  "hrLegendFailed": "sending failed"
 }

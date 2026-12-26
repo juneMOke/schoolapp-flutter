@@ -98,5 +98,37 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(DatePickerDialog), findsNothing);
     });
+
+    testWidgets('par défaut une date ne se retire pas ; avec un libellé, oui', (
+      tester,
+    ) async {
+      DateTime? value = DateTime(2012, 5, 20);
+      Future<void> pump({String? clearLabel}) => tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: StatefulBuilder(
+              builder: (context, setState) => EteeloDateInput(
+                label: 'Date',
+                value: value,
+                clearLabel: clearLabel,
+                onChanged: (date) => setState(() => value = date),
+              ),
+            ),
+          ),
+        ),
+      );
+      await pump();
+      expect(find.byType(IconButton), findsNothing);
+
+      await pump(clearLabel: 'Effacer');
+      final clear = find.byTooltip('Effacer');
+      expect(tester.getSize(clear), const Size(48, 48));
+      await tester.tap(clear);
+      await tester.pumpAndSettle();
+
+      expect(value, isNull);
+      expect(find.text('20/05/2012'), findsNothing);
+      expect(clear, findsNothing);
+    });
   });
 }

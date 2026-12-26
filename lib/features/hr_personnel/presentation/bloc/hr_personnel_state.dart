@@ -21,6 +21,10 @@ class HrPersonnelState extends Equatable {
   final HrRosterQuery query;
   final CollectionViewMode viewMode;
 
+  /// La page de la liste, à partir de 0 — telle que demandée : une liste
+  /// raccourcie depuis la borne à sa dernière.
+  final int page;
+
   /// Le jour, `YYYY-MM-DD` : contrat en vigueur et ancienneté s'y lisent.
   final String today;
   final Failure? failure;
@@ -30,6 +34,7 @@ class HrPersonnelState extends Equatable {
     required this.snapshot,
     required this.query,
     required this.viewMode,
+    this.page = 0,
     required this.today,
     this.failure,
   });
@@ -47,6 +52,7 @@ class HrPersonnelState extends Equatable {
     StaffFileSnapshot? snapshot,
     HrRosterQuery? query,
     CollectionViewMode? viewMode,
+    int? page,
     String? today,
     Failure? failure,
     bool clearFailure = false,
@@ -55,6 +61,7 @@ class HrPersonnelState extends Equatable {
     snapshot: snapshot ?? this.snapshot,
     query: query ?? this.query,
     viewMode: viewMode ?? this.viewMode,
+    page: page ?? this.page,
     today: today ?? this.today,
     failure: clearFailure ? null : failure ?? this.failure,
   );
@@ -65,6 +72,7 @@ class HrPersonnelState extends Equatable {
     snapshot,
     query,
     viewMode,
+    page,
     today,
     failure,
   ];

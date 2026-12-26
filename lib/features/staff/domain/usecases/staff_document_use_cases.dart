@@ -38,3 +38,13 @@ class OpenStaffDocumentUseCase {
   Future<Either<Failure, StaffDocumentContent>> call(StaffDocument document) =>
       _repository.open(document);
 }
+
+/// Remet en file une pièce refusée.
+class RetryStaffDocumentUseCase {
+  final StaffDocumentRepository _repository;
+
+  const RetryStaffDocumentUseCase(this._repository);
+
+  Future<Either<Failure, Unit>> call(String documentId) =>
+      _repository.retryDocument(documentId);
+}

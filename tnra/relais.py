@@ -1,0 +1,133 @@
+"""Le réseau du TNRA : un relais entre l'application et le serveur, qui sait
+tomber en panne sur commande. Le serveur, lui, n'en sait rien.
+
+    relais.couper()                       plus aucun réseau
+    relais.perdre_reponse("sync/staff")   le serveur écrit, l'app ne le sait pas
+    relais.repondre(503, "sync/staff")    une panne passagère
+    relais.retablir()                     tout redevient normal
+
+Chaque panne vise les n prochaines requêtes dont « MÉTHODE chemin » contient
+le motif : `POST .*/sync/staff-members$` épargne la descente."""
+import http.client
+import json
+import re
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+A_NE_PAS_RELAYER = {"connection", "keep-alive", "transfer-encoding", "content-length", "host"}
+
+
+class Relais:
+    def __init__(self, port, port_serveur):
+        self.port_serveur = port_serveur
+        self._verrou = threading.Lock()
+        self._coupe = False
+        self._pannes = []
+        self.vus = []
+        self.pdf = []  # [(chemin, octets, Content-Disposition)] : ce que l'app a reçu
+        relais = self
+
+        class Main(BaseHTTPRequestHandler):
+            protocol_version = "HTTP/1.1"
+
+            def _passer(self):
+                relais._traiter(self)
+
+            do_GET = do_POST = do_PUT = do_PATCH = do_DELETE = do_HEAD = do_OPTIONS = _passer
+
+            def log_message(self, *_):
+                pass
+
+        self._http = ThreadingHTTPServer(("127.0.0.1", port), Main)
+        self._http.daemon_threads = True
+        threading.Thread(target=self._http.serve_forever, daemon=True).start()
+
+    # ── Ordres ──
+    def couper(self):
+        with self._verrou:
+            self._coupe = True
+
+    def retablir(self):
+        with self._verrou:
+            self._coupe, self._pannes = False, []
+
+    def perdre_reponse(self, motif, fois=1):
+        self._panne("perdre", motif, fois, None)
+
+    def repondre(self, code, motif, fois=1):
+        self._panne("repondre", motif, fois, code)
+
+    def appels(self, motif, depuis=0):
+        """[(méthode, chemin, corps, issue)] dont le chemin contient le motif ;
+        l'issue est le code rendu à l'app, « coupé » ou « perdu <code> »."""
+        with self._verrou:
+            return [v for v in self.vus if re.search(motif, f"{v[0]} {v[1]}")][depuis:]
+
+    def _panne(self, sorte, motif, fois, code):
+        with self._verrou:
+            self._pannes.append({"sorte": sorte, "motif": motif, "reste": fois, "code": code})
+
+    def _prochaine(self, chemin):
+        with self._verrou:
+            if self._coupe:
+                return {"sorte": "couper"}
+            for p in self._pannes:
+                if p["reste"] > 0 and re.search(p["motif"], chemin):
+                    p["reste"] -= 1
+                    return p
+        return None
+
+    def _noter(self, main, corps, issue):
+        with self._verrou:
+            self.vus.append((main.command, main.path, corps, issue))
+
+    # ── Passage ──
+    def _traiter(self, main):
+        corps = main.rfile.read(int(main.headers.get("Content-Length") or 0))
+        panne = self._prochaine(f"{main.command} {main.path}")
+        sorte = panne and panne["sorte"]
+        if sorte == "couper":
+            self._noter(main, corps, "coupé")
+            return self._raccrocher(main)
+        if sorte == "repondre":
+            self._noter(main, corps, panne["code"])
+            texte = json.dumps({"status": panne["code"], "message": "Panne du relais TNRA"}).encode()
+            return self._rendre(main, panne["code"], [("Content-Type", "application/json")], texte)
+        try:
+            lien = http.client.HTTPConnection("127.0.0.1", self.port_serveur, timeout=90)
+            entetes = {k: v for k, v in main.headers.items() if k.lower() not in A_NE_PAS_RELAYER}
+            lien.request(main.command, main.path, body=corps or None, headers=entetes)
+            r = lien.getresponse()
+            reponse = r.read()
+            lien.close()
+        except OSError:
+            self._noter(main, corps, "serveur muet")
+            return self._raccrocher(main)
+        if sorte == "perdre":
+            self._noter(main, corps, f"perdu {r.status}")
+            return self._raccrocher(main)
+        self._noter(main, corps, r.status)
+        if reponse[:5] == b"%PDF-":
+            with self._verrou:
+                self.pdf.append((main.path, reponse, r.getheader("Content-Disposition") or ""))
+        self._rendre(main, r.status,
+                     [(k, v) for k, v in r.getheaders() if k.lower() not in A_NE_PAS_RELAYER], reponse)
+
+    @staticmethod
+    def _rendre(main, code, entetes, corps):
+        main.send_response_only(code)
+        for k, v in entetes:
+            main.send_header(k, v)
+        main.send_header("Content-Length", str(len(corps)))
+        main.end_headers()
+        if main.command != "HEAD":
+            main.wfile.write(corps)
+
+    @staticmethod
+    def _raccrocher(main):
+        """Ferme sans un mot, comme un réseau qui tombe."""
+        main.close_connection = True
+        try:
+            main.connection.shutdown(2)
+        except OSError:
+            pass
