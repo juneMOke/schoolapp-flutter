@@ -12597,14 +12597,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get staffActionCreateFromSearch => 'Créer cet agent';
 
   @override
-  String staffSavedCreated(String name) {
-    return '$name ajouté au fichier';
-  }
-
-  @override
-  String get staffSavedUpdated => 'Fiche mise à jour';
-
-  @override
   String get staffSaveError =>
       'La fiche n\'a pas pu être enregistrée sur la tablette. Réessayez.';
 
@@ -18390,19 +18382,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get hrFileDocumentStored => 'Stockée sur la tablette';
 
   @override
-  String hrDashboardSubtitle(String agents, String year) {
-    return 'Qui travaille à l\'école · $agents · année $year';
-  }
-
-  @override
-  String hrDashboardSubtitleNoYear(String agents) {
-    return 'Qui travaille à l\'école · $agents';
-  }
-
-  @override
-  String get hrDashboardActionList => 'Liste du personnel';
-
-  @override
   String get hrDashboardActionOpenFile => 'Ouvrir le fichier';
 
   @override
@@ -18485,17 +18464,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get hrKpiSeniorityNone => 'aucune date d\'entrée';
 
   @override
-  String hrKpiSeniorityExcluded(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count agents sans date d\'entrée, hors moyenne',
-      one: '1 agent sans date d\'entrée, hors moyenne',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String hrSeniorityYears(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -18533,15 +18501,6 @@ class AppLocalizationsFr extends AppLocalizations {
     });
     return '$_temp0';
   }
-
-  @override
-  String get hrByCategoryTitle => 'Par catégorie';
-
-  @override
-  String get hrByCategoryHint => 'Touchez une ligne pour voir ces agents';
-
-  @override
-  String get hrFilterActive => 'filtre actif';
 
   @override
   String get hrCategoryUnknown => 'Non renseignée';
@@ -18595,20 +18554,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get hrCategoryFilterLabel => 'Catégorie';
 
   @override
-  String hrCategoryAllCount(int count) {
-    return 'Tous · $count';
-  }
-
-  @override
-  String hrCategoryOptionCount(String label, int count) {
-    return '$label · $count';
-  }
-
-  @override
   String get hrRosterPdf => 'PDF';
-
-  @override
-  String get hrRosterPdfTooltip => 'Télécharger la liste affichée en PDF';
 
   @override
   String hrRosterSince(String date) {
@@ -18630,13 +18576,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get hrRosterShowAll => 'Tout afficher';
-
-  @override
-  String get hrRosterFooter => 'Touchez un agent pour ouvrir sa fiche';
-
-  @override
-  String get hrDashboardFootnote =>
-      'La présence et la paie ont leurs propres modules : RH · Présences et RH · Paie.';
 
   @override
   String get hrDashboardEmptyTitle => 'Aucun agent dans le fichier';
@@ -19232,9 +19171,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String hrAgentClearDate(String field) {
     return 'Effacer la date · $field';
   }
-
-  @override
-  String get hrDashboardSubtitleBare => 'Qui travaille à l\'école';
 
   @override
   String get hrRosterLoading => 'Chargement de la liste du personnel';

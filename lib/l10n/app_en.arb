@@ -7883,19 +7883,6 @@
   "@staffActionCreateFromSearch": {
     "description": "Action du vide de recherche : crée un agent au nom cherché."
   },
-  "staffSavedCreated": "{name} added to the file",
-  "@staffSavedCreated": {
-    "description": "Toast après création.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "staffSavedUpdated": "Record updated",
-  "@staffSavedUpdated": {
-    "description": "Toast après modification."
-  },
   "staffSaveError": "The record could not be saved on this tablet. Try again.",
   "@staffSaveError": {
     "description": "Échec d'écriture locale."
@@ -10183,31 +10170,6 @@
   "@hrFileDocumentStored": {
     "description": "Fichier du personnel : Stockée sur la tablette"
   },
-  "hrDashboardSubtitle": "Who works at the school · {agents} · year {year}",
-  "@hrDashboardSubtitle": {
-    "description": "Sous-titre du tableau de bord.",
-    "placeholders": {
-      "agents": {
-        "type": "String"
-      },
-      "year": {
-        "type": "String"
-      }
-    }
-  },
-  "hrDashboardSubtitleNoYear": "Who works at the school · {agents}",
-  "@hrDashboardSubtitleNoYear": {
-    "description": "Sous-titre sans année connue.",
-    "placeholders": {
-      "agents": {
-        "type": "String"
-      }
-    }
-  },
-  "hrDashboardActionList": "Staff list",
-  "@hrDashboardActionList": {
-    "description": "Bouton : descendre à la liste."
-  },
   "hrDashboardActionOpenFile": "Open the file",
   "@hrDashboardActionOpenFile": {
     "description": "Bouton : ouvrir le Fichier du personnel."
@@ -10309,15 +10271,6 @@
   "@hrKpiSeniorityNone": {
     "description": "Aucun agent n'a de date d'entrée."
   },
-  "hrKpiSeniorityExcluded": "{count, plural, =1{1 without entry date, not averaged} other{{count} without entry date, not averaged}}",
-  "@hrKpiSeniorityExcluded": {
-    "description": "Agents exclus de la moyenne.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "hrSeniorityYears": "{count, plural, =0{under 1 yr} =1{1 yr} other{{count} yrs}}",
   "@hrSeniorityYears": {
     "description": "Ancienneté d'un agent.",
@@ -10348,18 +10301,6 @@
         "type": "String"
       }
     }
-  },
-  "hrByCategoryTitle": "By category",
-  "@hrByCategoryTitle": {
-    "description": "Carte de répartition par catégorie."
-  },
-  "hrByCategoryHint": "Tap a row to see these staff",
-  "@hrByCategoryHint": {
-    "description": "Indice de la carte Par catégorie."
-  },
-  "hrFilterActive": "active filter",
-  "@hrFilterActive": {
-    "description": "Ligne de catégorie qui filtre la liste."
   },
   "hrCategoryUnknown": "Not stated",
   "@hrCategoryUnknown": {
@@ -10445,34 +10386,9 @@
   "@hrCategoryFilterLabel": {
     "description": "Libellé du sélecteur de catégorie."
   },
-  "hrCategoryAllCount": "All · {count}",
-  "@hrCategoryAllCount": {
-    "description": "Option toutes catégories.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "hrCategoryOptionCount": "{label} · {count}",
-  "@hrCategoryOptionCount": {
-    "description": "Option d'une catégorie avec son effectif.",
-    "placeholders": {
-      "label": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "hrRosterPdf": "PDF",
   "@hrRosterPdf": {
     "description": "Bouton d'export PDF."
-  },
-  "hrRosterPdfTooltip": "Download the list as shown, as a PDF",
-  "@hrRosterPdfTooltip": {
-    "description": "Infobulle du bouton PDF."
   },
   "hrRosterSince": "since {date}",
   "@hrRosterSince": {
@@ -10511,14 +10427,6 @@
   "hrRosterShowAll": "Show all",
   "@hrRosterShowAll": {
     "description": "Vide recherche et catégorie."
-  },
-  "hrRosterFooter": "Tap a staff member to open their record",
-  "@hrRosterFooter": {
-    "description": "Pied de la liste."
-  },
-  "hrDashboardFootnote": "Attendance and payroll have their own modules: HR · Attendance and HR · Payroll.",
-  "@hrDashboardFootnote": {
-    "description": "Note de renvoi en bas du tableau de bord."
   },
   "hrDashboardEmptyTitle": "No staff on file",
   "@hrDashboardEmptyTitle": {
@@ -10759,10 +10667,6 @@
   "@hrAgentClearDate": {"placeholders": {"field": {"type": "String"}}},
   "@hrAgentNotFoundAction": {
     "description": "RH · Personnel : fiche d’agent introuvable — retour à l’écran."
-  },
-  "hrDashboardSubtitleBare": "Who works at the school",
-  "@hrDashboardSubtitleBare": {
-    "description": "RH · Personnel : sous-titre du tableau de bord avant l'arrivée des chiffres."
   },
   "hrRosterLoading": "Loading the staff list",
   "@hrRosterLoading": {

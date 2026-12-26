@@ -8006,19 +8006,6 @@
   "@staffActionCreateFromSearch": {
     "description": "Action du vide de recherche : crée un agent au nom cherché."
   },
-  "staffSavedCreated": "{name} ajouté au fichier",
-  "@staffSavedCreated": {
-    "description": "Toast après création.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "staffSavedUpdated": "Fiche mise à jour",
-  "@staffSavedUpdated": {
-    "description": "Toast après modification."
-  },
   "staffSaveError": "La fiche n'a pas pu être enregistrée sur la tablette. Réessayez.",
   "@staffSaveError": {
     "description": "Échec d'écriture locale."
@@ -10411,9 +10398,6 @@
   "hrFileSavedProvisional": "Enregistré sur la tablette · matricule provisoire {number} — partira au retour du réseau",
   "hrFileDocumentSending": "Envoi au serveur en cours",
   "hrFileDocumentStored": "Stockée sur la tablette",
-  "hrDashboardSubtitle": "Qui travaille à l'école · {agents} · année {year}",
-  "hrDashboardSubtitleNoYear": "Qui travaille à l'école · {agents}",
-  "hrDashboardActionList": "Liste du personnel",
   "hrDashboardActionOpenFile": "Ouvrir le fichier",
   "hrAgentsCount": "{count, plural, =0{0 agent} =1{1 agent} other{{count} agents}}",
   "hrCountWomen": "{count, plural, =0{0 femme} =1{1 femme} other{{count} femmes}}",
@@ -10427,14 +10411,10 @@
   "hrKpiSeniorityValue": "{value} ans",
   "hrKpiSeniorityDean": "doyen : {name} · {seniority}",
   "hrKpiSeniorityNone": "aucune date d'entrée",
-  "hrKpiSeniorityExcluded": "{count, plural, =1{1 agent sans date d'entrée, hors moyenne} other{{count} agents sans date d'entrée, hors moyenne}}",
   "hrSeniorityYears": "{count, plural, =0{moins d'1 an} =1{1 an} other{{count} ans}}",
   "hrSeniorityUnknown": "entrée non renseignée",
   "hrSyncPendingTitle": "{count, plural, =1{1 modification encore sur la tablette} other{{count} modifications encore sur la tablette}}",
   "hrSyncPendingBody": "{source, select, server{Fiches ou pièces saisies hors ligne : elles partiront au serveur au retour du réseau. Elles ne sont pas encore comptées ici — chiffres, liste et PDF sont ceux du serveur.} tablet{Fiches ou pièces saisies hors ligne : elles partiront au serveur au retour du réseau. Elles sont déjà comptées ici — chiffres et liste sont ceux de cette tablette.} other{Fiches ou pièces saisies hors ligne : elles partiront au serveur au retour du réseau.}}",
-  "hrByCategoryTitle": "Par catégorie",
-  "hrByCategoryHint": "Touchez une ligne pour voir ces agents",
-  "hrFilterActive": "filtre actif",
   "hrCategoryUnknown": "Non renseignée",
   "hrParityTitle": "Parité",
   "hrParityHint": "Femmes et hommes, par catégorie",
@@ -10450,17 +10430,12 @@
   "hrRosterSearchLabel": "Rechercher un agent",
   "hrRosterSearchPlaceholder": "Nom, fonction, matière, matricule…",
   "hrCategoryFilterLabel": "Catégorie",
-  "hrCategoryAllCount": "Tous · {count}",
-  "hrCategoryOptionCount": "{label} · {count}",
   "hrRosterPdf": "PDF",
-  "hrRosterPdfTooltip": "Télécharger la liste affichée en PDF",
   "hrRosterSince": "depuis {date}",
   "hrRosterDossierTooltip": "{done} pièce(s) sur {total} au dossier",
   "hrRosterEmptyTitle": "Aucun agent ne correspond",
   "hrRosterEmptyMessage": "Modifiez la recherche ou retirez le filtre « {scope} ».",
   "hrRosterShowAll": "Tout afficher",
-  "hrRosterFooter": "Touchez un agent pour ouvrir sa fiche",
-  "hrDashboardFootnote": "La présence et la paie ont leurs propres modules : RH · Présences et RH · Paie.",
   "hrDashboardEmptyTitle": "Aucun agent dans le fichier",
   "hrDashboardEmptyMessage": "Le fichier du personnel est vide. Enregistrez le premier agent : sa fiche, son contrat et les pièces de son dossier.",
   "hrDashboardEmptyAction": "Ajouter un agent",
@@ -10644,7 +10619,6 @@
   "hrAgentLoading": "Chargement de la fiche…",
   "hrAgentClearDate": "Effacer la date · {field}",
   "@hrAgentClearDate": {"placeholders": {"field": {"type": "String"}}},
-  "hrDashboardSubtitleBare": "Qui travaille à l'école",
   "hrRosterLoading": "Chargement de la liste du personnel",
   "hrRosterColumnAgent": "Agent",
   "hrRosterColumnCategory": "Catégorie",

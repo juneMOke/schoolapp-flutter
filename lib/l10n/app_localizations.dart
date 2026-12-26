@@ -19798,18 +19798,6 @@ abstract class AppLocalizations {
   /// **'Create this staff member'**
   String get staffActionCreateFromSearch;
 
-  /// Toast après création.
-  ///
-  /// In en, this message translates to:
-  /// **'{name} added to the file'**
-  String staffSavedCreated(String name);
-
-  /// Toast après modification.
-  ///
-  /// In en, this message translates to:
-  /// **'Record updated'**
-  String get staffSavedUpdated;
-
   /// Échec d'écriture locale.
   ///
   /// In en, this message translates to:
@@ -28520,24 +28508,6 @@ abstract class AppLocalizations {
   /// **'Stored on the tablet'**
   String get hrFileDocumentStored;
 
-  /// Sous-titre du tableau de bord.
-  ///
-  /// In en, this message translates to:
-  /// **'Who works at the school · {agents} · year {year}'**
-  String hrDashboardSubtitle(String agents, String year);
-
-  /// Sous-titre sans année connue.
-  ///
-  /// In en, this message translates to:
-  /// **'Who works at the school · {agents}'**
-  String hrDashboardSubtitleNoYear(String agents);
-
-  /// Bouton : descendre à la liste.
-  ///
-  /// In en, this message translates to:
-  /// **'Staff list'**
-  String get hrDashboardActionList;
-
   /// Bouton : ouvrir le Fichier du personnel.
   ///
   /// In en, this message translates to:
@@ -28616,12 +28586,6 @@ abstract class AppLocalizations {
   /// **'no entry date'**
   String get hrKpiSeniorityNone;
 
-  /// Agents exclus de la moyenne.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 without entry date, not averaged} other{{count} without entry date, not averaged}}'**
-  String hrKpiSeniorityExcluded(int count);
-
   /// Ancienneté d'un agent.
   ///
   /// In en, this message translates to:
@@ -28645,24 +28609,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{source, select, server{Records or documents entered offline: they will reach the server when the network is back. They are not counted here yet — figures, list and PDF are the server\'s.} tablet{Records or documents entered offline: they will reach the server when the network is back. They are already counted here — figures and list are this tablet\'s.} other{Records or documents entered offline: they will reach the server when the network is back.}}'**
   String hrSyncPendingBody(String source);
-
-  /// Carte de répartition par catégorie.
-  ///
-  /// In en, this message translates to:
-  /// **'By category'**
-  String get hrByCategoryTitle;
-
-  /// Indice de la carte Par catégorie.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap a row to see these staff'**
-  String get hrByCategoryHint;
-
-  /// Ligne de catégorie qui filtre la liste.
-  ///
-  /// In en, this message translates to:
-  /// **'active filter'**
-  String get hrFilterActive;
 
   /// Catégorie absente ou inconnue de la tablette.
   ///
@@ -28754,29 +28700,11 @@ abstract class AppLocalizations {
   /// **'Category'**
   String get hrCategoryFilterLabel;
 
-  /// Option toutes catégories.
-  ///
-  /// In en, this message translates to:
-  /// **'All · {count}'**
-  String hrCategoryAllCount(int count);
-
-  /// Option d'une catégorie avec son effectif.
-  ///
-  /// In en, this message translates to:
-  /// **'{label} · {count}'**
-  String hrCategoryOptionCount(String label, int count);
-
   /// Bouton d'export PDF.
   ///
   /// In en, this message translates to:
   /// **'PDF'**
   String get hrRosterPdf;
-
-  /// Infobulle du bouton PDF.
-  ///
-  /// In en, this message translates to:
-  /// **'Download the list as shown, as a PDF'**
-  String get hrRosterPdfTooltip;
 
   /// Mois d'entrée d'un agent (MM/AAAA).
   ///
@@ -28807,18 +28735,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show all'**
   String get hrRosterShowAll;
-
-  /// Pied de la liste.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap a staff member to open their record'**
-  String get hrRosterFooter;
-
-  /// Note de renvoi en bas du tableau de bord.
-  ///
-  /// In en, this message translates to:
-  /// **'Attendance and payroll have their own modules: HR · Attendance and HR · Payroll.'**
-  String get hrDashboardFootnote;
 
   /// Tableau de bord vide.
   ///
@@ -29719,12 +29635,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear the date · {field}'**
   String hrAgentClearDate(String field);
-
-  /// RH · Personnel : sous-titre du tableau de bord avant l'arrivée des chiffres.
-  ///
-  /// In en, this message translates to:
-  /// **'Who works at the school'**
-  String get hrDashboardSubtitleBare;
 
   /// RH · Personnel : libellé d'accessibilité du chargement de « Qui sont-ils ».
   ///
