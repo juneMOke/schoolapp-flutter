@@ -21,6 +21,9 @@ class DebouncedSearchField extends StatefulWidget {
   /// Le libellé reste dit à l'assistance vocale, sans s'écrire au-dessus.
   final bool hideLabel;
 
+  /// Nomme la croix qui vide le champ ; `null` — le défaut — : pas de croix.
+  final String? clearLabel;
+
   const DebouncedSearchField({
     super.key,
     required this.query,
@@ -29,6 +32,7 @@ class DebouncedSearchField extends StatefulWidget {
     required this.onChanged,
     this.delay = AppConstants.journalSearchDebounce,
     this.hideLabel = false,
+    this.clearLabel,
   });
 
   @override
@@ -62,7 +66,8 @@ class _DebouncedSearchFieldState extends State<DebouncedSearchField> {
 
   @override
   Widget build(BuildContext context) {
-    return EteeloTextInput(
+    final clearLabel = widget.clearLabel;
+    final field = EteeloTextInput(
       controller: _controller,
       label: widget.label,
       hideLabel: widget.hideLabel,
@@ -81,6 +86,26 @@ class _DebouncedSearchFieldState extends State<DebouncedSearchField> {
         });
       },
       onSubmitted: _send,
+    );
+    if (clearLabel == null) return field;
+    return Stack(
+      alignment: AlignmentDirectional.centerEnd,
+      children: [
+        field,
+        ValueListenableBuilder<TextEditingValue>(
+          valueListenable: _controller,
+          builder: (context, value, _) => value.text.isEmpty
+              ? const SizedBox.shrink()
+              : IconButton(
+                  tooltip: clearLabel,
+                  onPressed: () {
+                    _controller.clear();
+                    _send('');
+                  },
+                  icon: const Icon(Icons.close, color: AppColors.textMuted),
+                ),
+        ),
+      ],
     );
   }
 }

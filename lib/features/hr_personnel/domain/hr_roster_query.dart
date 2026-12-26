@@ -1,8 +1,10 @@
 import 'package:equatable/equatable.dart';
+import 'package:school_app_flutter/core/offline/record_sync_state.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_category_key.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_name_order.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_seniority.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_seniority_band.dart';
+import 'package:school_app_flutter/features/staff/domain/services/staff_file_query.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_file_row.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_member_search.dart';
 
@@ -35,6 +37,13 @@ class HrRosterQuery extends Equatable {
 
   /// Les dossiers incomplets seulement.
   final bool incompleteOnly;
+
+  /// Le contrat en vigueur ; `null` = tous. Le Fichier seul le propose.
+  final StaffContractFilter? contract;
+
+  /// Les agents dont quelque chose attend sur la tablette (fiche, contrat ou
+  /// pièce, refus compris). Le Fichier seul le propose.
+  final bool unsentOnly;
   final HrRosterSort sort;
 
   const HrRosterQuery({
@@ -42,6 +51,8 @@ class HrRosterQuery extends Equatable {
     this.category,
     this.seniority,
     this.incompleteOnly = false,
+    this.contract,
+    this.unsentOnly = false,
     this.sort = HrRosterSort.name,
   });
 
@@ -51,19 +62,28 @@ class HrRosterQuery extends Equatable {
 
   /// Un filtre réduit-il la liste ? L'ordre, lui, ne retire personne.
   bool get isFiltering =>
-      hasText || category != null || seniority != null || incompleteOnly;
+      hasText ||
+      category != null ||
+      seniority != null ||
+      incompleteOnly ||
+      contract != null ||
+      unsentOnly;
 
   HrRosterQuery _copy({
     String? text,
     HrCategoryKey? Function()? category,
     HrSeniorityBand? Function()? seniority,
     bool? incompleteOnly,
+    StaffContractFilter? Function()? contract,
+    bool? unsentOnly,
     HrRosterSort? sort,
   }) => HrRosterQuery(
     text: text ?? this.text,
     category: category == null ? this.category : category(),
     seniority: seniority == null ? this.seniority : seniority(),
     incompleteOnly: incompleteOnly ?? this.incompleteOnly,
+    contract: contract == null ? this.contract : contract(),
+    unsentOnly: unsentOnly ?? this.unsentOnly,
     sort: sort ?? this.sort,
   );
 
@@ -86,6 +106,12 @@ class HrRosterQuery extends Equatable {
   HrRosterQuery withIncompleteOnly({required bool value}) =>
       _copy(incompleteOnly: value);
 
+  HrRosterQuery withContract(StaffContractFilter? value) =>
+      _copy(contract: () => value);
+
+  HrRosterQuery withUnsentOnly({required bool value}) =>
+      _copy(unsentOnly: value);
+
   HrRosterQuery withSort(HrRosterSort value) => _copy(sort: value);
 
   /// Vide tous les filtres ; garde l'ordre choisi.
@@ -101,6 +127,8 @@ class HrRosterQuery extends Equatable {
       return false;
     }
     if (incompleteOnly && !row.isIncomplete) return false;
+    if (contract != null && !contract!.matches(row.kind)) return false;
+    if (unsentOnly && row.sync == RecordSyncState.synced) return false;
     return StaffMemberSearch.matches(row.member, text);
   }
 
@@ -141,5 +169,13 @@ class HrRosterQuery extends Equatable {
   }
 
   @override
-  List<Object?> get props => [text, category, seniority, incompleteOnly, sort];
+  List<Object?> get props => [
+    text,
+    category,
+    seniority,
+    incompleteOnly,
+    contract,
+    unsentOnly,
+    sort,
+  ];
 }

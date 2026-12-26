@@ -58,7 +58,10 @@ class StaffFileView extends Equatable {
                 documents: documents,
               )
             : null,
-        sync: StaffFileRow.worstOf(member.syncState, documents),
+        sync: StaffFileRow.worse(
+          StaffFileRow.worstOf(member.syncState, documents),
+          snapshot.contractSyncByMember[member.id] ?? RecordSyncState.synced,
+        ),
       );
       all.add(row);
       if (member.syncState != RecordSyncState.synced) pending++;

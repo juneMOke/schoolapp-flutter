@@ -1562,6 +1562,25 @@ class AppDimensions {
   static const hrLegendSwatchRadius = 3.0;
   static const hrBarLabelWidth = 132.0;
 
+  // Le Fichier : carte et tableau.
+  static const hrFileCardStripe = 4.0;
+  static const hrFileSearchMin = 240.0;
+  static const hrFileCardAvatar = 58.0;
+  static const hrFileCardRing = 2.0;
+  static const hrFileCardBadgeMax = 150.0;
+  static const hrFileCardRoleMin = 40.0;
+  static const hrFileCardGlow = 110.0;
+  static const hrFileCardGlowOpacity = 0.12;
+  static const hrFileRowAvatar = 38.0;
+  static const hrFileJobWidth = 176.0;
+  static const hrFileContractWidth = 142.0;
+  static const hrFileDossierWidth = 160.0;
+  static const hrFileSyncWidth = 136.0;
+
+  /// Le tableau du Fichier tient sans défiler dès que ses colonnes ont cette
+  /// place ; en dessous, des lignes empilées.
+  static const hrFileTableMinWidth = 820.0;
+
   static const hrInsightIconSize = 20.0;
 
   /// RH · Présences : le texte d'une alerte de tableau de bord ne s'étire pas

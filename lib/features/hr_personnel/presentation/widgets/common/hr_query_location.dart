@@ -5,6 +5,7 @@ import 'package:school_app_flutter/features/hr_personnel/domain/hr_category_key.
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_roster_query.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_seniority_band.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/helpers/hr_location_filters.dart';
+import 'package:school_app_flutter/features/staff/domain/services/staff_file_query.dart';
 
 export 'package:school_app_flutter/features/hr_personnel/presentation/helpers/hr_location_filters.dart';
 
@@ -20,6 +21,10 @@ class HrQueryLocation extends StatelessWidget {
   static const seniorityParam = 'anciennete';
   static const dossierParam = 'dossier';
   static const dossierIncomplete = 'incomplet';
+  static const contractParam = 'contrat';
+  static const syncParam = 'synchro';
+  static const syncUnsent = 'attente';
+  static const pageParam = 'page';
   static const tabParam = 'onglet';
   static const sortParam = 'tri';
   static const viewParam = 'vue';
@@ -35,6 +40,10 @@ class HrQueryLocation extends StatelessWidget {
 
   /// L'onglet affiché ; `null` : celui par défaut, ou un écran sans onglet.
   final String? tab;
+
+  /// La page affichée, à partir de 0 ; `null` : le Tableau de bord, qui n'a
+  /// ni page ni filtres du Fichier dans son adresse.
+  final int? page;
   final void Function(HrLocationFilters filters) onLocation;
   final Widget child;
 
@@ -44,6 +53,7 @@ class HrQueryLocation extends StatelessWidget {
     this.viewMode,
     this.acceptsUnknownCategory = true,
     this.tab,
+    this.page,
     required this.onLocation,
     required this.child,
   });
@@ -51,6 +61,7 @@ class HrQueryLocation extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final view = viewMode;
+    final shown = page;
     return LocationParamsSync(
       current: {
         tabParam: tab,
@@ -60,6 +71,13 @@ class HrQueryLocation extends StatelessWidget {
         sortParam: query.sort == HrRosterSort.name ? null : query.sort.name,
         if (view != null)
           viewParam: view == CollectionViewMode.grid ? null : view.name,
+        // Le contrat et l'envoi ne filtrent que le Fichier : ailleurs, une
+        // adresse qui les porte n'en dit rien.
+        if (shown != null) ...{
+          contractParam: query.contract?.name,
+          syncParam: query.unsentOnly ? syncUnsent : null,
+          pageParam: shown == 0 ? null : '${shown + 1}',
+        },
       },
       onLocation: (values) => onLocation(
         HrLocationFilters(
@@ -72,7 +90,13 @@ class HrQueryLocation extends StatelessWidget {
           },
           seniority: _byName(HrSeniorityBand.values, values[seniorityParam]),
           incompleteOnly: values[dossierParam] == dossierIncomplete,
+          contract: _byName(StaffContractFilter.values, values[contractParam]),
+          unsentOnly: values[syncParam] == syncUnsent,
           tab: values[tabParam],
+          page: switch (int.tryParse(values[pageParam] ?? '')) {
+            final number? when number > 1 => number - 1,
+            _ => 0,
+          },
           sort:
               _byName(HrRosterSort.values, values[sortParam]) ??
               HrRosterSort.name,
@@ -81,6 +105,9 @@ class HrQueryLocation extends StatelessWidget {
               CollectionViewMode.grid,
         ),
       ),
+      // Une page rebornée (liste raccourcie) corrige l'adresse sans y laisser
+      // d'étape.
+      quietKeys: const {pageParam},
       child: child,
     );
   }

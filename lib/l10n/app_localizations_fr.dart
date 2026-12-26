@@ -12358,18 +12358,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get staffEmptyFileTitle => 'Aucun agent dans le fichier';
 
   @override
-  String get staffEmptyFileMessage =>
-      'Les agents apparaîtront ici dès qu\'ils seront enregistrés.';
-
-  @override
   String get staffEmptySearchTitle => 'Aucun agent trouvé';
-
-  @override
-  String get staffEmptySearchMessage =>
-      'Aucun agent ne correspond à ces critères.';
-
-  @override
-  String get staffResetFilters => 'Réinitialiser les filtres';
 
   @override
   String get staffErrorNetworkTitle => 'Pas de connexion';
@@ -18423,6 +18412,191 @@ class AppLocalizationsFr extends AppLocalizations {
   String get hrPersonnelEyebrow => 'RH · Personnel';
 
   @override
+  String hrFileIntro(String agents) {
+    return '$agents · enseignants, administratifs et personnel d\'appui, saisis sur la tablette et synchronisés dès que le réseau revient.';
+  }
+
+  @override
+  String get hrFileIntroUnknown =>
+      'Enseignants, administratifs et personnel d\'appui, saisis sur la tablette et synchronisés dès que le réseau revient.';
+
+  @override
+  String get hrFileOnline => 'En ligne';
+
+  @override
+  String get hrFileOffline => 'Hors ligne';
+
+  @override
+  String hrFilePending(int count) {
+    return '$count en attente';
+  }
+
+  @override
+  String get hrFilePendingShow => 'Voir les agents en attente d\'envoi';
+
+  @override
+  String get hrFilePendingChip => 'En attente d\'envoi';
+
+  @override
+  String get hrFileTileTeachers => 'Enseignants';
+
+  @override
+  String get hrFileTileAdministrative => 'Administratifs';
+
+  @override
+  String get hrFileTileAdministrativeShort => 'Admin.';
+
+  @override
+  String get hrFileTileSupport => 'Personnel d\'appui';
+
+  @override
+  String get hrFileTileSupportShort => 'Appui';
+
+  @override
+  String hrFileCountPermanent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count permanents',
+      one: '1 permanent',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hrFileCountVacataire(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count vacataires',
+      one: '1 vacataire',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hrFileCountConventionne(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count conventionnés',
+      one: '1 conventionné',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hrFileCountNoContract(int count) {
+    return '$count sans contrat';
+  }
+
+  @override
+  String get hrFileContractFilter => 'Filtrer par contrat';
+
+  @override
+  String get hrFilePermanents => 'Permanents';
+
+  @override
+  String get hrFileVacataires => 'Vacataires';
+
+  @override
+  String get hrFileConventionnes => 'Conventionnés';
+
+  @override
+  String get hrFileNoContract => 'Contrat à poser';
+
+  @override
+  String get hrFileCategoryAll => 'Toutes';
+
+  @override
+  String get hrFileSyncShort => 'Synchro';
+
+  @override
+  String get hrFileSending => 'Envoi…';
+
+  @override
+  String get hrFileLegendSending => 'envoi en cours';
+
+  @override
+  String hrFileResendA11y(String name) {
+    return 'Réessayer l\'envoi de $name';
+  }
+
+  @override
+  String get hrFileResendNothing =>
+      'Rien à renvoyer : ouvrez la fiche pour corriger ce que le serveur a refusé.';
+
+  @override
+  String get hrFileResendFailed =>
+      'L\'envoi n\'a pas pu être relancé sur la tablette. Réessayez.';
+
+  @override
+  String get hrFileLoading => 'Chargement du fichier du personnel';
+
+  @override
+  String hrFileNoMatchText(String text) {
+    return 'Personne ne correspond à « $text » avec ces filtres. Vérifiez l\'orthographe ou élargissez les filtres.';
+  }
+
+  @override
+  String get hrFileNoMatch => 'Aucun agent ne correspond à ces filtres.';
+
+  @override
+  String get hrFileEmptyMessage =>
+      'Enregistrez le premier membre du personnel : identité, contrat puis pièces administratives. Tout fonctionne hors ligne.';
+
+  @override
+  String get hrFileErrorNever =>
+      'Le fichier du personnel n\'a encore jamais été téléchargé sur cette tablette. Connectez-la une première fois pour récupérer les dossiers.';
+
+  @override
+  String get hrFileErrorSession =>
+      'Votre session a expiré. Les saisies faites hors ligne restent sur la tablette ; reconnectez-vous pour les envoyer.';
+
+  @override
+  String get hrFileErrorForbidden =>
+      'Votre profil ne permet pas de consulter les dossiers du personnel. Demandez l\'accès à l\'administrateur de votre école.';
+
+  @override
+  String get hrFileErrorServerTitle => 'Erreur du serveur';
+
+  @override
+  String get hrFileErrorServer =>
+      'Le serveur n\'a pas pu renvoyer le fichier du personnel. Réessayez dans un instant ; si le problème persiste, transmettez le code au support.';
+
+  @override
+  String hrFileAdded(String name) {
+    return '$name ajouté au fichier';
+  }
+
+  @override
+  String get hrFileUpdated => 'Fiche mise à jour';
+
+  @override
+  String hrFileDocumentAdded(String label) {
+    return 'Pièce ajoutée au dossier : $label';
+  }
+
+  @override
+  String get hrFileSavedOnline =>
+      'Enregistré sur la tablette · envoi au serveur en cours';
+
+  @override
+  String get hrFileSavedOffline =>
+      'Enregistré sur la tablette · partira au retour du réseau';
+
+  @override
+  String hrFileSavedProvisional(String number) {
+    return 'Enregistré sur la tablette · matricule provisoire $number — partira au retour du réseau';
+  }
+
+  @override
+  String get hrFileDocumentSending => 'Envoi au serveur en cours';
+
+  @override
+  String get hrFileDocumentStored => 'Stockée sur la tablette';
+
+  @override
   String hrDashboardSubtitle(String agents, String year) {
     return 'Qui travaille à l\'école · $agents · année $year';
   }
@@ -18627,18 +18801,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get hrSortLabel => 'Ordre';
-
-  @override
-  String get hrSortName => 'Trier : nom';
-
-  @override
-  String get hrSortOldest => 'Trier : plus anciens';
-
-  @override
-  String get hrSortNewest => 'Trier : plus récents';
-
-  @override
   String get hrRosterPdf => 'PDF';
 
   @override
@@ -18683,10 +18845,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get hrDashboardEmptyAction => 'Ajouter un agent';
 
   @override
-  String get hrFileSubtitle =>
-      'Enseignants, administratifs et personnel d\'appui — saisis sur la tablette, synchronisés dès que le réseau revient.';
-
-  @override
   String hrFileFooterAll(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -18717,9 +18875,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get staffTableSortDescending =>
       'Trié de Z à A ; touchez pour inverser';
-
-  @override
-  String get hrSortNameDescending => 'Trier : nom (Z à A)';
 
   @override
   String get hrAgentNotFoundTitle => 'Agent introuvable';

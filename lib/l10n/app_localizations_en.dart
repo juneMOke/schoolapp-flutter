@@ -12285,18 +12285,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staffEmptyFileTitle => 'No staff in the file';
 
   @override
-  String get staffEmptyFileMessage =>
-      'Staff will appear here as soon as they are recorded.';
-
-  @override
   String get staffEmptySearchTitle => 'No staff member found';
-
-  @override
-  String get staffEmptySearchMessage =>
-      'No staff member matches these filters.';
-
-  @override
-  String get staffResetFilters => 'Reset filters';
 
   @override
   String get staffErrorNetworkTitle => 'No connection';
@@ -18312,6 +18301,191 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrPersonnelEyebrow => 'HR · Staff';
 
   @override
+  String hrFileIntro(String agents) {
+    return '$agents · teachers, administrative and support staff, entered on the tablet and synced as soon as the network returns.';
+  }
+
+  @override
+  String get hrFileIntroUnknown =>
+      'Teachers, administrative and support staff, entered on the tablet and synced as soon as the network returns.';
+
+  @override
+  String get hrFileOnline => 'Online';
+
+  @override
+  String get hrFileOffline => 'Offline';
+
+  @override
+  String hrFilePending(int count) {
+    return '$count pending';
+  }
+
+  @override
+  String get hrFilePendingShow => 'Show staff waiting to be sent';
+
+  @override
+  String get hrFilePendingChip => 'Waiting to be sent';
+
+  @override
+  String get hrFileTileTeachers => 'Teachers';
+
+  @override
+  String get hrFileTileAdministrative => 'Administrative';
+
+  @override
+  String get hrFileTileAdministrativeShort => 'Admin.';
+
+  @override
+  String get hrFileTileSupport => 'Support staff';
+
+  @override
+  String get hrFileTileSupportShort => 'Support';
+
+  @override
+  String hrFileCountPermanent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count permanent',
+      one: '1 permanent',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hrFileCountVacataire(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hourly',
+      one: '1 hourly',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hrFileCountConventionne(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count state-paid',
+      one: '1 state-paid',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hrFileCountNoContract(int count) {
+    return '$count without contract';
+  }
+
+  @override
+  String get hrFileContractFilter => 'Filter by contract';
+
+  @override
+  String get hrFilePermanents => 'Permanent';
+
+  @override
+  String get hrFileVacataires => 'Hourly';
+
+  @override
+  String get hrFileConventionnes => 'State-paid';
+
+  @override
+  String get hrFileNoContract => 'No contract yet';
+
+  @override
+  String get hrFileCategoryAll => 'All';
+
+  @override
+  String get hrFileSyncShort => 'Synced';
+
+  @override
+  String get hrFileSending => 'Sending…';
+
+  @override
+  String get hrFileLegendSending => 'sending';
+
+  @override
+  String hrFileResendA11y(String name) {
+    return 'Retry sending $name';
+  }
+
+  @override
+  String get hrFileResendNothing =>
+      'Nothing to resend: open the record to fix what the server refused.';
+
+  @override
+  String get hrFileResendFailed =>
+      'The tablet could not restart the sending. Try again.';
+
+  @override
+  String get hrFileLoading => 'Loading the staff file';
+
+  @override
+  String hrFileNoMatchText(String text) {
+    return 'No one matches “$text” with these filters. Check the spelling or widen the filters.';
+  }
+
+  @override
+  String get hrFileNoMatch => 'No staff member matches these filters.';
+
+  @override
+  String get hrFileEmptyMessage =>
+      'Record the first staff member: identity, contract, then administrative documents. Everything works offline.';
+
+  @override
+  String get hrFileErrorNever =>
+      'The staff file has never been downloaded to this tablet. Connect it once to fetch the records.';
+
+  @override
+  String get hrFileErrorSession =>
+      'Your session has expired. Offline entries stay on the tablet; sign in again to send them.';
+
+  @override
+  String get hrFileErrorForbidden =>
+      'Your profile does not allow viewing staff records. Ask your school administrator for access.';
+
+  @override
+  String get hrFileErrorServerTitle => 'Server error';
+
+  @override
+  String get hrFileErrorServer =>
+      'The server could not return the staff file. Try again in a moment; if it persists, give the code to support.';
+
+  @override
+  String hrFileAdded(String name) {
+    return '$name added to the file';
+  }
+
+  @override
+  String get hrFileUpdated => 'Record updated';
+
+  @override
+  String hrFileDocumentAdded(String label) {
+    return 'Document added to the record: $label';
+  }
+
+  @override
+  String get hrFileSavedOnline =>
+      'Saved on the tablet · being sent to the server';
+
+  @override
+  String get hrFileSavedOffline =>
+      'Saved on the tablet · will be sent when the network returns';
+
+  @override
+  String hrFileSavedProvisional(String number) {
+    return 'Saved on the tablet · provisional number $number — will be sent when the network returns';
+  }
+
+  @override
+  String get hrFileDocumentSending => 'Being sent to the server';
+
+  @override
+  String get hrFileDocumentStored => 'Stored on the tablet';
+
+  @override
   String hrDashboardSubtitle(String agents, String year) {
     return 'Who works at the school · $agents · year $year';
   }
@@ -18516,18 +18690,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrSortLabel => 'Order';
-
-  @override
-  String get hrSortName => 'Sort: name';
-
-  @override
-  String get hrSortOldest => 'Sort: longest-serving';
-
-  @override
-  String get hrSortNewest => 'Sort: most recent';
-
-  @override
   String get hrRosterPdf => 'PDF';
 
   @override
@@ -18572,10 +18734,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrDashboardEmptyAction => 'Add a staff member';
 
   @override
-  String get hrFileSubtitle =>
-      'Teachers, administrative and support staff — entered on the tablet, synced as soon as the network returns.';
-
-  @override
   String hrFileFooterAll(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -18605,9 +18763,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get staffTableSortDescending => 'Sorted Z to A; tap to reverse';
-
-  @override
-  String get hrSortNameDescending => 'Sort: name (Z to A)';
 
   @override
   String get hrAgentNotFoundTitle => 'Staff member not found';

@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/core/components/status/sync_status_cubit.dart';
+import 'package:school_app_flutter/core/components/status/sync_status_state.dart';
+import 'package:school_app_flutter/core/components/status/sync_indicator.dart';
 import 'package:school_app_flutter/features/academic_year/domain/entities/academic_year.dart';
 import 'package:school_app_flutter/features/academic_year/domain/entities/academic_year_context.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
@@ -23,6 +26,21 @@ class MockAcademicYearContextBloc
 class MockSchoolIdentityCubit extends MockCubit<SchoolIdentityState>
     implements SchoolIdentityCubit {}
 
+class MockSyncStatusCubit extends MockCubit<SyncStatusState>
+    implements SyncStatusCubit {}
+
+/// Le réseau tel qu'un écran le voit.
+MockSyncStatusCubit networkAt(SyncStatus status) {
+  final cubit = MockSyncStatusCubit();
+  whenListen(
+    cubit,
+    const Stream<SyncStatusState>.empty(),
+    initialState: SyncStatusState(status: status),
+  );
+  when(cubit.notifyLocalWrite).thenAnswer((_) async {});
+  return cubit;
+}
+
 /// Monte un écran RH · Personnel sur un fichier local donné, avec l'année
 /// 2026-2027 et une école sans nom connu.
 Future<HrPersonnelCubit> pumpHrScreen(
@@ -32,6 +50,7 @@ Future<HrPersonnelCubit> pumpHrScreen(
   Size? size = const Size(1280, 1400),
   List<BlocProvider> extraProviders = const [],
   MockStaffSnapshotSource? source,
+  SyncStatusCubit? network,
 }) async {
   // `physicalSize`, pas `setSurfaceSize` : seul le premier change
   // `MediaQuery`. `null` : le format est déjà posé (test aux formats).
@@ -84,6 +103,8 @@ Future<HrPersonnelCubit> pumpHrScreen(
         BlocProvider<AcademicYearContextBloc>.value(value: year),
         BlocProvider<SchoolIdentityCubit>.value(value: school),
         BlocProvider<HrPersonnelCubit>.value(value: cubit..load()),
+        if (network != null)
+          BlocProvider<SyncStatusCubit>.value(value: network),
         ...extraProviders,
       ],
       child: MaterialApp(

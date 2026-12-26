@@ -4,6 +4,7 @@ import 'package:school_app_flutter/core/offline/pull_completion_bus.dart';
 import 'package:school_app_flutter/core/offline/sync_engine.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_file_snapshot.dart';
 import 'package:school_app_flutter/features/staff/domain/usecases/load_staff_file_use_case.dart';
+import 'package:school_app_flutter/features/staff/domain/usecases/staff_member_use_cases.dart';
 import 'package:school_app_flutter/features/staff/domain/usecases/sync_staff_pulls_use_case.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_sync_signals.dart';
 
@@ -13,19 +14,26 @@ import 'package:school_app_flutter/features/staff/presentation/bloc/staff_sync_s
 /// ligne.
 class StaffSnapshotSource {
   final LoadStaffFileUseCase _load;
+  final ResendStaffMemberUseCase _resend;
   final StaffSyncSignals _signals;
 
   StaffSnapshotSource({
     required LoadStaffFileUseCase load,
+    required ResendStaffMemberUseCase resend,
     required SyncStaffPullsUseCase pulls,
     required PullCompletionBus bus,
     required SyncEngine engine,
   }) : _load = load,
+       _resend = resend,
        _signals = StaffSyncSignals(pulls: pulls, bus: bus, engine: engine);
 
   Set<String> get watchedResources => _signals.watchedResources;
 
   Future<Either<Failure, StaffFileSnapshot>> read() => _load();
+
+  /// Remet en file les envois refusés d'un agent ; rend leur nombre.
+  Future<Either<Failure, int>> resend(String staffMemberId) =>
+      _resend(staffMemberId);
 
   /// Tire les trois flux par le coordinateur (le plan décide lesquels).
   Future<void> pull() => _signals.pull();

@@ -10,6 +10,7 @@ import 'package:school_app_flutter/features/staff/data/local/staff_document_type
 import 'package:school_app_flutter/features/staff/data/local/staff_document_type_mapping.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_member_dao.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_member_write_dao.dart';
+import 'package:school_app_flutter/features/staff/data/local/staff_resend_dao.dart';
 import 'package:school_app_flutter/features/staff/data/repositories/staff_local_writer.dart';
 import 'package:school_app_flutter/features/staff/data/repositories/staff_member_input_mapper.dart';
 import 'package:school_app_flutter/features/staff/data/repositories/staff_pull_repository_impl.dart';
@@ -21,6 +22,7 @@ import 'package:school_app_flutter/features/staff/domain/entities/staff_member.d
 import 'package:school_app_flutter/features/staff/domain/entities/staff_member_draft.dart';
 import 'package:school_app_flutter/features/staff/domain/repositories/staff_pull_repository.dart';
 import 'package:school_app_flutter/features/staff/domain/repositories/staff_repository.dart';
+import 'package:school_app_flutter/features/staff/domain/services/staff_file_row.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_timeline_merge.dart';
 
 /// Le fichier du personnel lu sur la tablette, modèles convertis en entités
@@ -30,6 +32,7 @@ class StaffRepositoryImpl implements StaffRepository {
   final StaffContractDao _contracts;
   final StaffMemberWriteDao _writer;
   final StaffDocumentDao _documents;
+  final StaffResendDao? _resend;
   final StaffDocumentTypeDao _types;
   final SyncMetaDao _syncMeta;
   final CurrentUserContext _currentUser;
@@ -44,12 +47,14 @@ class StaffRepositoryImpl implements StaffRepository {
     required StaffDocumentTypeDao types,
     required SyncMetaDao syncMeta,
     required CurrentUserContext currentUser,
+    StaffResendDao? resend,
     SyncEngine? syncEngine,
     DateTime Function() now = DateTime.now,
   }) : _members = members,
        _contracts = contracts,
        _writer = writer,
        _documents = documents,
+       _resend = resend,
        _types = types,
        _syncMeta = syncMeta,
        _currentUser = currentUser,
@@ -95,6 +100,12 @@ class StaffRepositoryImpl implements StaffRepository {
         StaffFileSnapshot(
           members: members,
           documentsByMember: documents,
+          contractSyncByMember: {
+            for (final MapEntry(:key, :value) in local.entries)
+              key: value
+                  .map((contract) => contract.syncState)
+                  .reduce(StaffFileRow.worse),
+          },
           documentTypes: [
             for (final type in await _types.forSchool(schoolId))
               type.toEntity(),
@@ -147,6 +158,24 @@ class StaffRepositoryImpl implements StaffRepository {
         nowMs: now.millisecondsSinceEpoch,
       ),
     );
+  }
+
+  @override
+  Future<Either<Failure, int>> resend(String staffMemberId) async {
+    final dao = _resend;
+    final session = _local.session();
+    if (session == null || dao == null) {
+      return const Left(StaffLocalWriter.noSession);
+    }
+    var count = 0;
+    final written = await _local.run('Renvoi de la fiche', () async {
+      count = await dao.resend(
+        staffMemberId,
+        schoolId: session.schoolId,
+        nowMs: _now().millisecondsSinceEpoch,
+      );
+    });
+    return written.map((_) => count);
   }
 
   /// La frise de la fiche complétée par les périodes que le poste connaît
