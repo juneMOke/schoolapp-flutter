@@ -79,7 +79,14 @@ def jouer(appli, s):
             appli.ordre("shot", path=str(appli.dossier / photo))
         except Exception:
             photo = None
-        # La suite repart d'une session neuve.
+        # La suite repart d'un écran propre : une saisie abandonnée en route
+        # retiendrait la page, et tous les scénarios d'après.
+        try:
+            appli.ordre("go", to="/home")
+            if "Abandonner" in appli.textes():
+                appli.toucher("Abandonner", -1)
+        except Exception:
+            pass
     return {"nom": s.nom, "page": s.page, "ecole": s.ecole, "ecrit": s.ecrit, "probleme": probleme,
             "secondes": round(time.time() - debut), "captures": appli.captures, "photo": photo}
 

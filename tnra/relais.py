@@ -6,7 +6,8 @@ tomber en panne sur commande. Le serveur, lui, n'en sait rien.
     relais.repondre(503, "sync/staff")    une panne passagère
     relais.retablir()                     tout redevient normal
 
-Chaque panne vise les n prochaines requêtes dont le chemin contient le motif."""
+Chaque panne vise les n prochaines requêtes dont « MÉTHODE chemin » contient
+le motif : `POST .*/sync/staff-members$` épargne la descente."""
 import http.client
 import json
 import re
@@ -60,7 +61,7 @@ class Relais:
         """[(méthode, chemin, corps, issue)] dont le chemin contient le motif ;
         l'issue est le code rendu à l'app, « coupé » ou « perdu <code> »."""
         with self._verrou:
-            return [v for v in self.vus if re.search(motif, v[1])][depuis:]
+            return [v for v in self.vus if re.search(motif, f"{v[0]} {v[1]}")][depuis:]
 
     def _panne(self, sorte, motif, fois, code):
         with self._verrou:
@@ -83,7 +84,7 @@ class Relais:
     # ── Passage ──
     def _traiter(self, main):
         corps = main.rfile.read(int(main.headers.get("Content-Length") or 0))
-        panne = self._prochaine(main.path)
+        panne = self._prochaine(f"{main.command} {main.path}")
         sorte = panne and panne["sorte"]
         if sorte == "couper":
             self._noter(main, corps, "coupé")
