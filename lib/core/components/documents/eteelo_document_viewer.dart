@@ -43,6 +43,7 @@ Future<void> showEteeloDocumentViewer(
   required PrintableDocument document,
   String? eyebrow,
   String? description,
+  Widget? status,
   Future<void> Function()? onPrint,
   bool canShare = true,
   bool canPrint = true,
@@ -61,6 +62,7 @@ Future<void> showEteeloDocumentViewer(
       document: document,
       eyebrow: eyebrow,
       description: description,
+      status: status,
       onPrint: onPrint,
       canShare: canShare,
       canPrint: canPrint,
@@ -84,6 +86,9 @@ class EteeloDocumentViewerView extends StatelessWidget {
   /// publiée »), et une phrase sur le contenu sous l'en-tête. `null` : rien.
   final String? eyebrow;
   final String? description;
+
+  /// Où en est la pièce (une pastille), sous l'aperçu. `null` : rien.
+  final Widget? status;
 
   /// Le geste d'impression. `null` ⇒ remise au spouleur système.
   final Future<void> Function()? onPrint;
@@ -132,6 +137,7 @@ class EteeloDocumentViewerView extends StatelessWidget {
     required this.document,
     this.eyebrow,
     this.description,
+    this.status,
     this.onPrint,
     this.canShare = true,
     this.canPrint = true,
@@ -276,6 +282,16 @@ class EteeloDocumentViewerView extends StatelessWidget {
                   : preview(context, document),
             ),
             const Divider(height: 1, color: AppColors.border),
+            if (status case final pill?)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppDimensions.spacingM,
+                  AppDimensions.spacingM,
+                  AppDimensions.spacingM,
+                  0,
+                ),
+                child: pill,
+              ),
             if (printOptions case final options? when canPrint) ...[
               Padding(
                 padding: const EdgeInsets.symmetric(
