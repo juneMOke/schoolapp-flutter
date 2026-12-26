@@ -79,4 +79,6 @@ XDG_DATA_HOME=$TEMP setsid dbus-run-session -- bash -c '
   eval "$(printf tnra | gnome-keyring-daemon --unlock --components=secrets 2>/dev/null)"
   exec "$1"' _ "$APPLI/build/linux/x64/debug/bundle/school_app_flutter" > "$TNRA_CACHE/appli.log" 2>&1 &
 export TNRA_BASE=$BASE_JEU
-python3 "$TNRA_DEPOT/tnra/moteur.py" "$@"
+# Sur une seule ligne : bash ne relit plus ce fichier, on peut le modifier
+# pendant un passage.
+python3 "$TNRA_DEPOT/tnra/moteur.py" "$@"; exit $?
