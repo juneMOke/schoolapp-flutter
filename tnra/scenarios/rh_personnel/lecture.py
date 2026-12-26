@@ -1,4 +1,5 @@
-"""RH · Personnel ▸ Tableau de bord, en lecture (TB1 à TB8 du catalogue).
+"""RH · Personnel en lecture : tableau de bord (TB1 à TB8) et fichier (FP1, FP2,
+FP3, FP7 du catalogue).
 
 Le jeu vient de `jeux/rh_personnel.py` : 13 agents par l'API avant la mise en
 scène, 14 après. Rien n'est écrit en dur : l'attendu se lit dans la base."""
@@ -189,3 +190,85 @@ def tb8(a):
     a.ne_voit_pas(r"^Effectif$")
     a.toucher("Ajouter un agent")
     a.voit("Nouvel agent")  # page empilée : l'adresse, elle, ne bouge pas
+
+
+# ── Fichier du personnel ──
+FICHIER = "/home/rh-personnel-fichier"
+TIRET = "–"
+
+
+def _fichier(a, **question):
+    a.aller(FICHIER, **question)
+    a.voit(re.compile(r"^\d+ agents? · enseignants, administratifs"))
+
+
+def _cartes(a):
+    """Les agents en cartes : une fiche par nom, comptée sous le bandeau."""
+    return sum(1 for t in a.textes() if re.match(r"[A-ZÀ-Þ'’-]{3,} [A-ZÀ-Þ]", t) and "ETEELO" not in t)
+
+
+def _pied(a, n, total):
+    a.voit(f"{n} agent{'s' if n > 1 else ''} sur {total}")
+
+
+@scenario("les tuiles, les filtres combinés et le pied disent la base", "rh-fichier", "direction")
+def fp1(a):
+    ou = ECOLE.format(os.environ["TNRA_DIRECTION_EMAIL"])
+    e = _effectifs(a)
+    total = sum(e.values())
+    _fichier(a)
+    for titre in ("Enseignants", "Administratifs", "Personnel d'appui", "Dossiers à compléter"):
+        a.voit(titre)
+    # Le contrat en vigueur : la dernière période commencée parmi celles qui couvrent le jour.
+    en_vigueur = ("select distinct on (c.staff_member_id) m.category, c.kind from staff_contracts c "
+                  f"join staff_members m on m.id = c.staff_member_id where m.{ou} and c.replaced_by is null "
+                  "and c.effective_from <= current_date "
+                  "and (c.ends_on is null or c.ends_on >= current_date) order by c.staff_member_id, c.effective_from desc")
+    compte = {tuple(l.split("|")[:2]): int(l.split("|")[2]) for l in a.base(
+        f"select category, kind, count(*) from ({en_vigueur}) v group by 1, 2").splitlines()}
+    for cat, code_cat in (("teacher", "ENSEIGNANT"), ("administrative", "ADMINISTRATIF"), ("support", "APPUI")):
+        _fichier(a, categorie=cat)
+        _pied(a, e[code_cat], total)
+    for contrat, kind in (("Permanents", "PERMANENT"), ("Vacataires", "VACATAIRE"), ("Conventionnés", "CONVENTIONNE")):
+        n = compte.get(("ENSEIGNANT", kind), 0)
+        if not n:
+            continue
+        _fichier(a, categorie="teacher")
+        a.toucher(contrat)
+        _pied(a, n, total)
+        a.verifie(_cartes(a) == n, f"{_cartes(a)} cartes pour {n} annoncées ({contrat}).")
+
+
+@scenario("cartes et liste : douze par page, puis la suite", "rh-fichier", "direction")
+def fp2(a):
+    total = sum(_effectifs(a).values())
+    for vue in ("Cartes", "Liste"):
+        _fichier(a)
+        a.toucher(vue)
+        a.voit(f"1{TIRET}12 sur {total} agents")
+        a.toucher("2", n=-1)
+        a.voit(f"13{TIRET}{total} sur {total} agents")
+
+
+@scenario("une recherche sans résultat propose de créer cet agent", "rh-fichier", "direction")
+def fp3(a):
+    _fichier(a)
+    a.taper("Ilunga Kabongo Prosper", champ=0)
+    a.voit("Aucun agent trouvé")
+    a.toucher("Créer cet agent")
+    a.voit(re.compile("^Nouvel agent · étape 1 sur 4$", re.I))
+    for mot in ("Ilunga", "Kabongo", "Prosper"):
+        a.verifie(mot in a.textes(), f"« {mot} » manque à la fiche préremplie : {a.textes()}")
+    a.ordre("pop")
+
+
+@scenario("l'agent de l'autre école ne se trouve jamais", "rh-fichier", "direction")
+def fp7(a):
+    a.verifie(int(a.base("select count(*) from staff_members where middle_name = 'INVISIBLE'")) == 1,
+              "L'agent témoin manque à la base.")
+    _fichier(a)
+    a.taper("Kalala", champ=0)
+    a.voit(re.compile(r"KALALA MUTOMBO", re.I))
+    a.ne_voit_pas("INVISIBLE")
+    a.taper("Invisible", champ=0)
+    a.voit("Aucun agent trouvé")
