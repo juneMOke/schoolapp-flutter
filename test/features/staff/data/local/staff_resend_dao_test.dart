@@ -4,6 +4,7 @@ import 'package:school_app_flutter/core/offline/outbox_entry.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_contract_dao.dart';
+import 'package:school_app_flutter/features/staff/data/local/staff_contract_sync_dao.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_document_dao.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_member_dao.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_resend_dao.dart';
@@ -126,5 +127,44 @@ void main() {
       (await row('staff_documents', 'd-1'))['sync_status'],
       RecordSyncState.failed.dbValue,
     );
+  });
+
+  test('une correction refusée ne repart pas : sa période, rendue à la frise, '
+      'se corrige de nouveau', () async {
+    // Ce que laisse le refus : le motif sur la période, elle-même intacte.
+    await StaffContractSyncDao(db).rejectCorrection(
+      contractId: 'c-1',
+      replacementId: 'c-2',
+      code: 'CONTRACT_START_TAKEN',
+      reason: 'Une période commence déjà ce jour',
+      nowMs: 5,
+    );
+    const id = 'STAFF_CONTRACT_CORRECTION:g-1';
+    await outbox.enqueue(
+      const OutboxEntry(
+        id: id,
+        aggregateType: 'STAFF_CONTRACT_CORRECTION',
+        aggregateId: 'm-1',
+        operation: OutboxOperation.create,
+        payload: '{}',
+        schoolId: 'school-1',
+        createdAt: 1,
+      ),
+    );
+    await db.update(
+      'outbox',
+      {'status': OutboxStatus.syncError.dbValue},
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+
+    expect(await resend(), 0);
+
+    expect((await outbox.byId(id))!.status, OutboxStatus.syncError);
+    final period = await row('staff_contracts', 'c-1');
+    // Synchronisée et sans correction en vol : la fiche y offre « Corriger ».
+    expect(period['sync_status'], RecordSyncState.synced.dbValue);
+    expect(period['correction_pending_id'], isNull);
+    expect(period['sync_error'], 'Une période commence déjà ce jour');
   });
 }

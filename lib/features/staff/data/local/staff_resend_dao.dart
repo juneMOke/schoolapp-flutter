@@ -13,8 +13,11 @@ import 'package:sqflite_common/sqlite_api.dart';
 /// transaction : une ligne dite « sur la tablette » a toujours son envoi en
 /// file. Une ligne refusée dont l'envoi n'existe plus reste refusée.
 ///
-/// Une correction de contrat refusée n'est pas du lot : son refus a déjà
-/// effacé le remplaçant du poste, elle se refait depuis la fiche.
+/// Une correction de contrat refusée n'est pas du lot, exprès : son refus a
+/// déjà rendu la période d'origine et effacé le remplaçant du poste
+/// (`StaffContractSyncDao.rejectCorrection`). La fiche montre le refus sur la
+/// période et y rouvre « Corriger » ; la rejouer ici enverrait un remplaçant
+/// que plus aucun écran ne montre.
 class StaffResendDao {
   final Database _db;
 
