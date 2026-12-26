@@ -197,22 +197,40 @@ class ExpenseSyncDao {
   /// À la différence du contenu, **aucune horloge à comparer** : un geste ne
   /// s'écrase pas, il s'ajoute — et celui qu'on vient de refuser est bien
   /// celui qui vient d'être tenté.
+  ///
+  /// [undo] remet la ligne telle qu'avant le geste : le serveur n'a rien
+  /// changé, donc rien ne redescendrait la corriger, et un paiement refusé
+  /// resterait « payé » ici. Si un pull est passé depuis ([basedOn]), la
+  /// ligne dit déjà le serveur : seule la source, qu'il a laissée au poste,
+  /// est rendue.
   Future<void> markGestureRejected(
     String expenseId, {
     required String? code,
     required String reason,
     required int nowMs,
-  }) => _db.update(
-    table,
-    {
-      'sync_status': ExpenseSyncState.rejected.dbValue,
-      'sync_error': reason,
-      'sync_error_code': code,
-      'updated_at': nowMs,
-    },
-    where: 'id = ?',
-    whereArgs: [expenseId],
-  );
+    Map<String, Object?>? undo,
+    String? basedOn,
+  }) => _db.transaction((txn) async {
+    final row = await ExpenseReadDao(txn).find(expenseId);
+    if (row == null) return;
+    final untouched = row.serverUpdatedAt == basedOn;
+    await txn.update(
+      table,
+      {
+        for (final MapEntry(:key, :value) in (undo ?? const {}).entries)
+          if (untouched || _leftToThePost.contains(key)) key: value,
+        'sync_status': ExpenseSyncState.rejected.dbValue,
+        'sync_error': reason,
+        'sync_error_code': code,
+        'updated_at': nowMs,
+      },
+      where: 'id = ?',
+      whereArgs: [expenseId],
+    );
+  });
+
+  /// Ce que [_keepingPaymentSource] retient tant qu'un paiement attend.
+  static const _leftToThePost = {'funding_source', 'insufficient_funds_reason'};
 
   /// Refus terminal d'un contenu : la ligne porte son motif (A4).
   ///

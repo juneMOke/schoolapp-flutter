@@ -13,7 +13,8 @@ class ExpenseTodoActions {
   final VoidCallback? onSalaries;
 
   /// Ouvre le Registre sur ces dépenses, sous ce libellé.
-  final void Function(Set<String> ids, String label) onExpenses;
+  final void Function(Set<String> ids, String label, {String? currency})
+  onExpenses;
 
   const ExpenseTodoActions({
     required this.onRequests,
@@ -120,6 +121,7 @@ class ExpenseTodoPoints {
                 ExpenseOverviewLabels.amounts({e.key: e.value}),
               ),
               l10n.depTdbActReclass,
+              currency: e.key,
             ),
       ],
       ExpenseTodoCode.unusualAmount => [
@@ -139,8 +141,9 @@ class ExpenseTodoPoints {
     IconData icon,
     String title,
     String body,
-    String action,
-  ) {
+    String action, {
+    String? currency,
+  }) {
     final ids = t.expenseIds;
     return ids == null
         ? _point(t, icon, title, body, null, null)
@@ -150,7 +153,7 @@ class ExpenseTodoPoints {
             title,
             body,
             action,
-            () => actions.onExpenses(ids, title),
+            () => actions.onExpenses(ids, title, currency: currency),
           );
   }
 

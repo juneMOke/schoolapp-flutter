@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/expense/domain/services/expense_gesture_receipts.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -62,7 +63,14 @@ void main() {
       sent.add((expense.id, call.namedArguments[#note] as String));
       stored = queueSnapshot([
         for (final e in stored.expenses)
-          if (e.id != expense.id) e,
+          if (e.id == expense.id)
+            queueRequest(
+              e.id,
+              e.expenseDate.day,
+              status: ExpenseStatus.approved,
+            )
+          else
+            e,
       ]);
       return const Right(unit);
     });
@@ -89,23 +97,66 @@ void main() {
     // Ouvert à la main, il le reste quand il devient le premier.
     cubit.toggleDay(days[1]);
     cubit.toggleSelectedDay(days[0]);
-    await cubit.applyBatch(cubit.state.selected, ExpenseGesture.approve);
+    final sent = await cubit.applyBatch(
+      cubit.state.selected,
+      ExpenseGesture.approve,
+    );
+    await cubit.concludeAll({
+      for (final e in sent) e.id: ExpenseReceipt.accepted,
+    }, ExpenseGesture.approve);
     expect(cubit.state.days.first.day, days[1].day);
     expect(cubit.state.isOpen(cubit.state.days.first), isTrue);
   });
 
-  test('une ligne tranchée part avant que la file ne change', () async {
+  test('rien n’est annoncé avant la réponse du serveur', () async {
     final cubit = await open();
     final row = cubit.state.days.first.expenses.first;
-    final done = cubit.applyGesture(row, ExpenseGesture.approve);
-    await Future<void>.delayed(Duration.zero);
-    expect(cubit.state.leaving, {row.id: ExpenseGesture.approve});
-    // Une synchro qui tombe à ce moment n'enlève pas la ligne d'un coup.
+    await cubit.applyGesture(row, ExpenseGesture.approve);
+    // Écrite ici, sans réponse : la ligne s'éteint, sans un mot, et une
+    // synchro qui tombe à ce moment ne l'enlève pas.
+    expect(cubit.state.sending, {row.id});
+    expect(cubit.state.leaving, isEmpty);
     await cubit.refresh();
     expect(cubit.state.view.pending.expenses, contains(row));
+    final done = cubit.conclude(
+      row.id,
+      ExpenseGesture.approve,
+      ExpenseReceipt.accepted,
+    );
+    await Future<void>.delayed(Duration.zero);
+    expect(cubit.state.leaving, {row.id: ExpenseGesture.approve});
     await done;
     expect(cubit.state.leaving, isEmpty);
+    expect(cubit.state.sending, isEmpty);
     expect(cubit.state.view.pending.expenses, isNot(contains(row)));
+  });
+
+  test(
+    'refusée ou sans réponse, la ligne ne dit jamais « approuvée »',
+    () async {
+      for (final receipt in [ExpenseReceipt.refused, ExpenseReceipt.sending]) {
+        final cubit = await open();
+        final row = cubit.state.days.first.expenses.first;
+        final words = <ExpenseGesture>[];
+        final sub = cubit.stream.listen((s) => words.addAll(s.leaving.values));
+        await cubit.applyGesture(row, ExpenseGesture.approve);
+        await cubit.conclude(row.id, ExpenseGesture.approve, receipt);
+        await sub.cancel();
+        expect(words, isEmpty, reason: receipt.name);
+        expect(cubit.state.sending, isEmpty);
+      }
+    },
+  );
+
+  test('un second appui sur le lot ne repose rien', () async {
+    final cubit = await open();
+    cubit.toggleEvery();
+    final first = cubit.applyBatch(
+      cubit.state.selected,
+      ExpenseGesture.approve,
+    );
+    expect(cubit.state.selected, isEmpty);
+    expect(await first, hasLength(4));
   });
 
   test('un geste refusé ne fait partir personne', () async {
@@ -138,8 +189,11 @@ void main() {
       ('0431', 'Devis manquant'),
       ('0006', 'Devis manquant'),
     ]);
+    await cubit.concludeAll({
+      for (final e in written) e.id: ExpenseReceipt.accepted,
+    }, ExpenseGesture.refuse);
     // La demande en échec reste, et reste cochée.
-    expect(cubit.state.selection, {'0419'});
+    expect(cubit.state.selected.map((e) => e.id), ['0419']);
   });
 
   test('une demande qui n’attend plus se décoche seule', () async {

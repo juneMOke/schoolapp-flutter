@@ -31,6 +31,7 @@ class SalariesActions {
 
   Future<void> openOrder(SalaryOrder order) async {
     var batchPaid = <String>{};
+    var closed = false;
     await _show<void>(
       (dialog) => SalaryOrderDialog(
         month: order.month,
@@ -42,6 +43,13 @@ class SalariesActions {
           if (outcome.paid.isNotEmpty) {
             batchPaid = {for (final agent in outcome.paid) agent.id};
             _notify();
+            // Fermé pendant l'écriture : la vue se relit quand même, sinon le
+            // lot se reproposerait sur les mêmes agents.
+            if (closed) {
+              final paid = batchPaid;
+              batchPaid = {};
+              await _settle(paid);
+            }
           }
           return outcome;
         },
@@ -56,6 +64,7 @@ class SalariesActions {
         },
       ),
     );
+    closed = true;
     // Fermé pendant le tampon : la page se met à jour quand même.
     if (batchPaid.isNotEmpty) _settle(batchPaid);
   }

@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/expense/dashboard_v2/presentation/helpers/expense_overview_labels.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/results/results_filter_chip.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -63,6 +64,11 @@ class ExpenseFilterChips extends StatelessWidget {
           chip(
             expenseFundingLabel(l10n, source),
             () => onFilter(filter.withoutSource()),
+          ),
+        if (filter.currency case final currency?)
+          chip(
+            ExpenseOverviewLabels.title(l10n, currency),
+            () => onFilter(filter.withoutCurrency()),
           ),
         TextButton.icon(
           onPressed: onClearAll,

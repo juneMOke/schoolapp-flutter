@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/expense/domain/services/expense_gesture_receipts.dart';
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -77,14 +78,21 @@ class ExpenseRegisterV2Cubit extends Cubit<ExpenseRegisterV2State>
     result.fold((_) {}, _emitReady);
   }
 
-  void _emitReady(ExpenseRegisterSnapshot snapshot) => emit(
-    state.copyWith(
-      status: ExpenseRegisterStatus.ready,
-      snapshot: snapshot,
-      today: _today(),
-      clearFailure: true,
-    ),
-  );
+  /// La page de l'adresse : une liste vide n'en a qu'une, elle attend.
+  int? _wantedPage;
+
+  void _emitReady(ExpenseRegisterSnapshot snapshot) {
+    emit(
+      state.copyWith(
+        status: ExpenseRegisterStatus.ready,
+        snapshot: snapshot,
+        today: _today(),
+        page: _wantedPage,
+        clearFailure: true,
+      ),
+    );
+    _wantedPage = null;
+  }
 
   /// « Nouvelle demande » demandée depuis le Tableau de bord, une fois.
   bool takeNewRequest() => _memory.takeNewRequest();
@@ -142,6 +150,19 @@ class ExpenseRegisterV2Cubit extends Cubit<ExpenseRegisterV2State>
     emit(state.copyWith(toggledDays: next));
   }
 
+  /// Une dépense vient de bouger : sa page et son jour s'ouvrent, sinon son
+  /// éclat ne se verrait pas.
+  void reveal(String expenseId) {
+    for (var page = 0; page < state.view.pageCount; page++) {
+      for (final day in state.view.pageOf(page)) {
+        if (!day.expenses.any((e) => e.id == expenseId)) continue;
+        if (page != state.page) setPage(page);
+        if (!state.isOpen(day)) toggleDay(day);
+        return;
+      }
+    }
+  }
+
   /// « Tout déplier » / « Tout replier », sur les jours de la page.
   void toggleAll() {
     final close = state.everyDayOpen;
@@ -167,6 +188,7 @@ class ExpenseRegisterV2Cubit extends Cubit<ExpenseRegisterV2State>
         page == state.page) {
       return;
     }
+    if (state.status != ExpenseRegisterStatus.ready) _wantedPage = page;
     if (period.scope != ExpenseRegisterScope.all) _memory.period = period;
     final same = period == state.period && filter == state.filter;
     emit(
@@ -209,6 +231,13 @@ class ExpenseRegisterV2Cubit extends Cubit<ExpenseRegisterV2State>
       payment: payment,
     ),
   );
+
+  @override
+  Future<void> conclude(
+    String expenseId,
+    ExpenseGesture gesture,
+    ExpenseReceipt receipt,
+  ) => refresh();
 
   @override
   Future<Either<Failure, Unit>> withdraw(Expense expense) =>

@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/expense/register_v2/presentation/helpers/expense_register_labels.dart';
 import 'package:school_app_flutter/features/expense/salaries_v2/presentation/widgets/salary_mode_tabs.dart';
 import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/banner/expense_period_tabs.dart';
 import 'package:flutter/material.dart';
@@ -57,7 +58,9 @@ class SalaryFlowsTab extends StatelessWidget {
         if (flows.isEmpty)
           EteeloEmptyResult(
             medallionIcon: Icons.payments_outlined,
-            label: l10n.depSalEmptyFlows,
+            label: l10n.depSalEmptyFlowsFor(
+              ExpenseRegisterLabels.scope(l10n, state.question.period.scope),
+            ),
             description: l10n.depSalEmptyFlowsHint,
             primaryAction: state.question.hasFilter
                 ? EteeloButton.secondary(

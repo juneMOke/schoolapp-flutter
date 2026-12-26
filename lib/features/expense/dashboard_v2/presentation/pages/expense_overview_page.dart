@@ -90,16 +90,20 @@ class _ExpenseOverviewScreenState extends State<ExpenseOverviewScreen> {
           ? () =>
                 openExpenseSalaries(context, title: l10n.subMenuExpenseSalaries)
           : null,
-      onExpenses: (ids, label) {
-        _cubit.handOffIds(ids, label);
+      onExpenses: (ids, label, {currency}) {
+        _cubit.handOffIds(ids, label, currency: currency);
         _openRegister();
       },
-      onPaid: (label, {range, typeIds = const {}, source}) {
+      onSource: (label, source) {
+        _cubit.handOffPaid(label: label, source: source);
+        _openRegister();
+      },
+      onPaid: (label, {required currency, range, typeIds = const {}}) {
         _cubit.handOffPaid(
           label: label,
           range: range,
           typeIds: typeIds,
-          source: source,
+          currency: currency,
         );
         _openRegister();
       },

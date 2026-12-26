@@ -139,6 +139,7 @@ class ExpenseQueueDayList extends StatelessWidget {
           offset: const Offset(0, AppDimensions.depRowDrop),
           child: ExpenseQueueLeave(
             gesture: scope.leaving[expense.id],
+            sending: scope.sending.contains(expense.id),
             child: ExpenseQueueRow(expense: expense, scope: scope, wide: wide),
           ),
         ),
@@ -170,6 +171,7 @@ class ExpenseQueueDayList extends StatelessWidget {
                     offset: const Offset(0, AppDimensions.depRowDrop),
                     child: ExpenseQueueLeave(
                       gesture: scope.leaving[expense.id],
+                      sending: scope.sending.contains(expense.id),
                       child: ExpenseVisaCard(
                         expense: expense,
                         scope: scope,

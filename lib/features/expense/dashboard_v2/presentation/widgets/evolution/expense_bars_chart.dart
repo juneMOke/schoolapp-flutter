@@ -20,7 +20,12 @@ class ExpenseBarsChart extends StatefulWidget {
   final ExpenseOverview overview;
   final ExpenseOverviewCurrency block;
   final Color ink;
-  final void Function(ExpenseDateRange days) onBucket;
+  final void Function(
+    ExpenseDateRange days,
+    ExpenseOverviewCurrency block,
+    bool salaries,
+  )
+  onBucket;
 
   const ExpenseBarsChart({
     super.key,
@@ -57,7 +62,11 @@ class _ExpenseBarsChartState extends State<ExpenseBarsChart> {
 
   void _tap(int i) {
     if (_active == i && _opens(i)) {
-      widget.onBucket(_days(i));
+      widget.onBucket(
+        _days(i),
+        widget.block,
+        (_series[i].ofWhichSalaries ?? 0) > 0,
+      );
       return;
     }
     setState(() => _active = i);
@@ -76,7 +85,9 @@ class _ExpenseBarsChartState extends State<ExpenseBarsChart> {
           if (salaries > 0) l10n.depTdbOfSalaries(money(salaries)),
         ].join(' · ')
       else if (_days(i).from.isAfter(widget.overview.today))
-        l10n.depTdbTipFuture
+        ExpenseBucketRange.isMonth(b)
+            ? l10n.depTdbTipFuture
+            : l10n.depTdbTipFutureDays
       else
         l10n.depTdbTipNone,
       if (b.committed > 0) l10n.depTdbLegendCommitted(money(b.committed)),

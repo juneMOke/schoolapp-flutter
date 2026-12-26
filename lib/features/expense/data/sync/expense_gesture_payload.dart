@@ -51,6 +51,11 @@ class ExpenseGesturePayload {
   final String? fundingSource;
   final String? insufficientFundsReason;
 
+  /// Les colonnes d'avant le geste, et la version serveur qu'elles suivaient :
+  /// un refus définitif les remet. Jamais envoyées.
+  final Map<String, Object?>? undo;
+  final String? basedOn;
+
   const ExpenseGesturePayload({
     required this.expenseId,
     required this.gesture,
@@ -62,6 +67,8 @@ class ExpenseGesturePayload {
     this.advance,
     this.fundingSource,
     this.insufficientFundsReason,
+    this.undo,
+    this.basedOn,
   });
 
   /// La route du geste, identifiant compris.
@@ -109,6 +116,8 @@ class ExpenseGesturePayload {
     'advance': ?advance?.toJson(),
     'fundingSource': ?fundingSource,
     'insufficientFundsReason': ?insufficientFundsReason,
+    'undo': ?undo,
+    'basedOn': ?basedOn,
     kOutboxAuthorIdKey: ?authorId,
   };
 
@@ -130,5 +139,7 @@ class ExpenseGesturePayload {
         advance: ExpenseAdvancePayment.tryParse(j['advance']),
         fundingSource: j['fundingSource'] as String?,
         insufficientFundsReason: j['insufficientFundsReason'] as String?,
+        undo: j['undo'] as Map<String, dynamic>?,
+        basedOn: j['basedOn'] as String?,
       );
 }

@@ -14,6 +14,7 @@ abstract final class ExpenseRegisterAddress {
   static const visaParam = 'visa';
   static const typesParam = 'types';
   static const sourceParam = 'source';
+  static const currencyParam = 'devise';
   static const textParam = 'q';
   static const pageParam = 'page';
 
@@ -25,6 +26,7 @@ abstract final class ExpenseRegisterAddress {
     visaParam,
     typesParam,
     sourceParam,
+    currencyParam,
     textParam,
     pageParam,
   ];
@@ -44,6 +46,7 @@ abstract final class ExpenseRegisterAddress {
         ? null
         : (filter.typeIds.toList()..sort()).join(','),
     sourceParam: filter.source?.wireValue,
+    currencyParam: filter.currency,
     textParam: filter.hasText ? filter.text.trim() : null,
     pageParam: page > 0 ? '${page + 1}' : null,
   };
@@ -75,6 +78,10 @@ abstract final class ExpenseRegisterAddress {
       source: ExpenseFundingSource.values
           .where((s) => s.wireValue == v[sourceParam])
           .firstOrNull,
+      currency: switch (v[currencyParam]?.trim()) {
+        final code? when code.isNotEmpty => code,
+        _ => null,
+      },
       text: v[textParam] ?? '',
     );
   }

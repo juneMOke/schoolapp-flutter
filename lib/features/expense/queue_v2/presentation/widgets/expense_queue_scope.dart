@@ -17,7 +17,11 @@ class ExpenseQueueScope {
   /// Le compte détient `expense.write` : le demandeur agit sur les siennes.
   final bool canWrite;
   final Set<String> selection;
+
+  /// L'accord reçu, par déclaration.
+  final Map<String, String> notes;
   final Map<String, ExpenseGesture> leaving;
+  final Set<String> sending;
   final ValueChanged<String> onSelect;
   final void Function(Expense expense, {bool refusing}) onOpen;
   final void Function(Expense expense, ExpenseGesture gesture, {String note})
@@ -32,7 +36,9 @@ class ExpenseQueueScope {
     required this.canDecide,
     required this.canWrite,
     required this.selection,
+    this.notes = const {},
     required this.leaving,
+    required this.sending,
     required this.onSelect,
     required this.onOpen,
     required this.onGesture,

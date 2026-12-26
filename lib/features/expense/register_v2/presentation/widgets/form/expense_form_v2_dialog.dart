@@ -1,3 +1,6 @@
+import 'package:school_app_flutter/features/expense/presentation/widgets/common/expense_section_note.dart';
+import 'package:school_app_flutter/core/components/motion/et_confirm_overlay.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_stamped_body.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/capture/captured_document.dart';
 import 'package:school_app_flutter/core/components/dialogs/eteelo_adaptive_dialog.dart';
@@ -49,6 +52,10 @@ class ExpenseFormV2Dialog extends StatefulWidget {
   /// La demande refusée repart après correction.
   final bool resending;
 
+  /// Écrit la saisie, formulaire ouvert : `true` ⇒ tampon, puis fermeture ;
+  /// `false` ⇒ il reste, rien n'est perdu. `null` : il rend la saisie.
+  final Future<bool> Function(ExpenseFormOutcome outcome)? onConfirm;
+
   /// Le solde de la caisse ; `null` s'il est inconnu.
   final Future<int?> Function(String currency)? cashBalance;
 
@@ -67,6 +74,7 @@ class ExpenseFormV2Dialog extends StatefulWidget {
     this.redeclaration,
     this.resending = false,
     this.cashBalance,
+    this.onConfirm,
   });
 
   /// Le voile ne ferme pas : une saisie est du travail non enregistré.
@@ -96,6 +104,11 @@ class _ExpenseFormV2DialogState extends State<ExpenseFormV2Dialog> {
   };
   CapturedDocument? _supporting;
   bool _touched = false;
+  bool _busy = false;
+  bool _failed = false;
+
+  /// Écrite : ce que le formulaire rendra, une fois le tampon posé.
+  ExpenseFormOutcome? _written;
 
   bool get _canDeclare => widget.captureVoucher != null && !widget.seed.isEdit;
   bool get _declaring => _canDeclare && _mode == ExpenseMode.declaration;
@@ -124,9 +137,7 @@ class _ExpenseFormV2DialogState extends State<ExpenseFormV2Dialog> {
     final content = _form.draft(recordedByName: widget.recordedByName);
     if (content == null) return;
     if (!_declaring) {
-      Navigator.of(
-        context,
-      ).pop(ExpenseFormRequest(content, supporting: _supporting));
+      _finish(ExpenseFormRequest(content, supporting: _supporting));
       return;
     }
     final declaration = _declaration.draft(
@@ -134,9 +145,28 @@ class _ExpenseFormV2DialogState extends State<ExpenseFormV2Dialog> {
       visaOnDeclare: widget.visaOnDeclare,
       now: DateTime.now(),
     );
-    if (declaration != null) {
-      Navigator.of(context).pop(ExpenseFormDeclaration(declaration));
+    if (declaration != null) _finish(ExpenseFormDeclaration(declaration));
+  }
+
+  Future<void> _finish(ExpenseFormOutcome outcome) async {
+    final confirm = widget.onConfirm;
+    if (confirm == null) return Navigator.of(context).pop(outcome);
+    if (_busy) return;
+    setState(() {
+      _busy = true;
+      _failed = false;
+    });
+    final written = await confirm(outcome);
+    if (!mounted) return;
+    // Une correction n'a pas de tampon : l'accusé de l'écran suffit.
+    if (written && widget.seed.isEdit) {
+      return Navigator.of(context).pop(outcome);
     }
+    setState(() {
+      _busy = written;
+      _failed = !written;
+      _written = written ? outcome : null;
+    });
   }
 
   Future<void> _capture(
@@ -170,28 +200,58 @@ class _ExpenseFormV2DialogState extends State<ExpenseFormV2Dialog> {
 
   @override
   Widget build(BuildContext context) {
-    final onSubmit = widget.types.isEmpty ? null : _submit;
-    return EteeloAdaptiveDialog(
-      maxWidth: AppDimensions.depSheetMaxWidth,
-      clipBehavior: Clip.antiAlias,
-      insetPadding: const EdgeInsets.all(AppSpacing.lg),
-      child: EteeloSubmitShortcut(
-        onSubmit: onSubmit,
-        onCancel: () => Navigator.of(context).pop(),
-        child: EteeloDialogBody(
-          header: _header(),
-          body: Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.md,
-              AppSpacing.md,
-              AppSpacing.md,
-              0,
+    final onSubmit = widget.types.isEmpty || _busy ? null : _submit;
+    return PopScope(
+      canPop: !_busy,
+      child: EteeloAdaptiveDialog(
+        maxWidth: AppDimensions.depSheetMaxWidth,
+        clipBehavior: Clip.antiAlias,
+        insetPadding: const EdgeInsets.all(AppSpacing.lg),
+        child: EteeloSubmitShortcut(
+          onSubmit: onSubmit,
+          onCancel: () => Navigator.of(context).maybePop(),
+          child: ExpenseStampedBody(
+            busy: _busy,
+            stamp: _stamp(),
+            child: EteeloDialogBody(
+              header: _header(),
+              body: Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.md,
+                  AppSpacing.md,
+                  AppSpacing.md,
+                  0,
+                ),
+                child: _fields(),
+              ),
+              footer: [
+                if (_failed)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.md,
+                    ),
+                    child: ExpenseSectionNote(
+                      text: AppLocalizations.of(context)!.expenseWriteFailed,
+                    ),
+                  ),
+                _footer(onSubmit),
+              ],
             ),
-            child: _fields(),
           ),
-          footer: [_footer(onSubmit)],
         ),
       ),
+    );
+  }
+
+  Widget? _stamp() {
+    final written = _written;
+    if (written == null) return null;
+    final l10n = AppLocalizations.of(context)!;
+    return EtConfirmOverlay(
+      label: written is ExpenseFormDeclaration
+          ? l10n.depStampDeclared
+          : l10n.depStampSubmitted,
+      onDone: () => Navigator.of(context).pop(written),
     );
   }
 

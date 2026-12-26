@@ -25,6 +25,9 @@ class ExpenseQueueV2State extends Equatable {
 
   /// Les lignes tranchées, le temps de quitter la file (M6, M8).
   final Map<String, ExpenseGesture> leaving;
+
+  /// Les décisions parties dont le serveur n'a pas encore accusé réception.
+  final Set<String> sending;
   final ExpenseQueueV2View view;
 
   const ExpenseQueueV2State._({
@@ -37,6 +40,7 @@ class ExpenseQueueV2State extends Equatable {
     required this.selection,
     required this.openDays,
     required this.leaving,
+    required this.sending,
     required this.view,
   });
 
@@ -53,6 +57,7 @@ class ExpenseQueueV2State extends Equatable {
     selection: const {},
     openDays: const {},
     leaving: const {},
+    sending: const {},
     view: ExpenseQueueV2View.compute(
       snapshot: ExpenseRegisterSnapshot.empty,
       question: question,
@@ -71,6 +76,7 @@ class ExpenseQueueV2State extends Equatable {
     Set<String>? selection,
     Map<String, bool>? openDays,
     Map<String, ExpenseGesture>? leaving,
+    Set<String>? sending,
   }) {
     final same = snapshot == null && question == null && today == null;
     final view = same
@@ -92,6 +98,7 @@ class ExpenseQueueV2State extends Equatable {
       selection: wanted.intersection(pending),
       openDays: openDays ?? this.openDays,
       leaving: leaving ?? this.leaving,
+      sending: sending ?? this.sending,
       view: view,
     );
   }
@@ -105,11 +112,15 @@ class ExpenseQueueV2State extends Equatable {
 
   bool get everyDayOpen => days.isNotEmpty && days.every(isOpen);
 
-  /// Les demandes cochées, dans l'ordre de la file.
+  /// Les demandes cochées, dans l'ordre de la file. Une décision en route
+  /// n'en est plus : un second appui ne la reposerait pas.
   List<Expense> get selected => [
     for (final day in view.days)
       for (final e in day.expenses)
-        if (selection.contains(e.id)) e,
+        if (selection.contains(e.id) &&
+            !sending.contains(e.id) &&
+            !leaving.containsKey(e.id))
+          e,
   ];
 
   bool get allSelected =>
@@ -134,5 +145,6 @@ class ExpenseQueueV2State extends Equatable {
     selection,
     openDays,
     leaving,
+    sending,
   ];
 }

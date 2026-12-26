@@ -53,7 +53,6 @@ class ExpenseDecisions {
     final receipt = di.isRegistered<ExpenseGestureReceipts>()
         ? await di<ExpenseGestureReceipts>().ofLatest(expense.id)
         : ExpenseReceipt.accepted;
-    if (receipt == ExpenseReceipt.refused) await host.refresh();
     return receipt;
   }
 
@@ -67,7 +66,10 @@ class ExpenseDecisions {
     bool stamped = false,
   }) {
     final l10n = AppLocalizations.of(context)!;
-    if (receipt != null) onMoved?.call(expense.id);
+    if (receipt != null) {
+      host.conclude(expense.id, gesture, receipt).ignore();
+      onMoved?.call(expense.id);
+    }
     switch (receipt) {
       case null:
         AppSnackBar.showError(

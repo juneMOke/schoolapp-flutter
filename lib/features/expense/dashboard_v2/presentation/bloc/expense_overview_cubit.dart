@@ -62,18 +62,25 @@ class ExpenseOverviewCubit extends Cubit<ExpenseOverviewState> {
     result.fold((_) {}, (local) => emit(state.copyWith(local: local)));
   }
 
-  Future<void> _fetch({bool changed = false}) async {
+  Future<void> _fetch() async {
     final ticket = ++_ticket;
+    final asked = state.period;
     final today = _today();
     emit(state.copyWith(today: today, busy: true, clearFailure: true));
-    final result = await _repository.overview(state.period, today: today);
+    final result = await _repository.overview(asked, today: today);
     if (isClosed || ticket != _ticket) return;
     result.fold(
       // Les chiffres d'une autre période ne répondent pas à celle-ci.
       (failure) => emit(
-        state.copyWith(busy: false, failure: failure, clearOverview: changed),
+        state.copyWith(
+          busy: false,
+          failure: failure,
+          clearOverview: state.answered != asked,
+        ),
       ),
-      (overview) => emit(state.copyWith(busy: false, overview: overview)),
+      (overview) => emit(
+        state.copyWith(busy: false, overview: overview, answered: asked),
+      ),
     );
   }
 
@@ -81,7 +88,7 @@ class ExpenseOverviewCubit extends Cubit<ExpenseOverviewState> {
     if (period == state.period) return;
     _memory.period = period;
     emit(state.copyWith(period: period));
-    unawaited(_fetch(changed: true));
+    unawaited(_fetch());
   }
 
   void setCumulative(bool value) {
@@ -108,17 +115,20 @@ class ExpenseOverviewCubit extends Cubit<ExpenseOverviewState> {
   );
 
   /// Un point à traiter ouvre exactement les dépenses qu'il compte.
-  void handOffIds(Set<String> ids, String label) => _handOff(
-    const ExpenseRegisterPeriod(ExpenseRegisterScope.all),
-    ExpenseRegisterFilter.none,
-    label,
-    ids: ids,
-  );
+  /// [currency] : seulement celles-là, quand le point n'en nomme qu'une.
+  void handOffIds(Set<String> ids, String label, {String? currency}) =>
+      _handOff(
+        const ExpenseRegisterPeriod(ExpenseRegisterScope.all),
+        ExpenseRegisterFilter(currency: currency),
+        label,
+        ids: ids,
+      );
 
   /// Une barre, une rubrique ou une source : ce qui est sorti sur [range],
   /// ou sur toute la période.
   void handOffPaid({
     required String label,
+    String? currency,
     ExpenseDateRange? range,
     Set<String> typeIds = const {},
     ExpenseFundingSource? source,
@@ -131,6 +141,7 @@ class ExpenseOverviewCubit extends Cubit<ExpenseOverviewState> {
       status: ExpenseStatus.paid,
       typeIds: typeIds,
       source: source,
+      currency: currency,
     ),
     label,
   );

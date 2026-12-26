@@ -17107,7 +17107,7 @@ abstract class AppLocalizations {
   /// No description provided for @expenseSituationAwaitingDecision.
   ///
   /// In en, this message translates to:
-  /// **'Awaiting a decision from the approver.'**
+  /// **'Awaiting a decision from management.'**
   String get expenseSituationAwaitingDecision;
 
   /// No description provided for @expenseRefusalReasonBy.
@@ -17353,7 +17353,7 @@ abstract class AppLocalizations {
   /// No description provided for @expenseDeclarationNotePlaceholder.
   ///
   /// In en, this message translates to:
-  /// **'Promoter\'s approval by WhatsApp, in person…'**
+  /// **'Management\'s approval by WhatsApp, in person…'**
   String get expenseDeclarationNotePlaceholder;
 
   /// No description provided for @expenseToastDeclared.
@@ -58435,7 +58435,7 @@ abstract class AppLocalizations {
   /// No description provided for @depSheetChainByManager.
   ///
   /// In en, this message translates to:
-  /// **'by the promoter'**
+  /// **'by management'**
   String get depSheetChainByManager;
 
   /// No description provided for @depSheetSlip.
@@ -58651,7 +58651,7 @@ abstract class AppLocalizations {
   /// No description provided for @depFormAuthorize.
   ///
   /// In en, this message translates to:
-  /// **'The promoter decides before the money goes out.'**
+  /// **'Management decides before the money goes out.'**
   String get depFormAuthorize;
 
   /// No description provided for @depFormPaid.
@@ -58669,7 +58669,7 @@ abstract class AppLocalizations {
   /// No description provided for @depFormSupportingHint.
   ///
   /// In en, this message translates to:
-  /// **'Optional: a quote or an invoice helps the approver.'**
+  /// **'Optional: a quote or an invoice helps management decide.'**
   String get depFormSupportingHint;
 
   /// No description provided for @depFormAttach.
@@ -58687,7 +58687,7 @@ abstract class AppLocalizations {
   /// No description provided for @depFormJustification.
   ///
   /// In en, this message translates to:
-  /// **'Justification for the approver'**
+  /// **'Justification for management'**
   String get depFormJustification;
 
   /// No description provided for @depFormJustificationHint.
@@ -58807,7 +58807,7 @@ abstract class AppLocalizations {
   /// No description provided for @depValSubtitleVisa.
   ///
   /// In en, this message translates to:
-  /// **'Expenses already paid by the cash desk with the manager\'s agreement: they sign them off, or flag them with a reason.'**
+  /// **'Expenses already paid by the cash desk with management\'s agreement: management signs them off, or flags them with a reason.'**
   String get depValSubtitleVisa;
 
   /// No description provided for @depValTabRequests.
@@ -59029,7 +59029,7 @@ abstract class AppLocalizations {
   /// No description provided for @depValVisaReadOnly.
   ///
   /// In en, this message translates to:
-  /// **'Only the manager signs off or flags a declaration.'**
+  /// **'Only management signs off or flags a declaration.'**
   String get depValVisaReadOnly;
 
   /// No description provided for @depValBatchReason.
@@ -59113,7 +59113,7 @@ abstract class AppLocalizations {
   /// No description provided for @depValFlagUnagreed.
   ///
   /// In en, this message translates to:
-  /// **'Expense not agreed with the manager'**
+  /// **'Expense not agreed with management'**
   String get depValFlagUnagreed;
 
   /// No description provided for @depValFlagSupplier.
@@ -60807,6 +60807,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'First withholding'**
   String get depSheetAdvanceFirst;
+
+  /// No description provided for @depValAgreement.
+  ///
+  /// In en, this message translates to:
+  /// **'Approval received: {note}'**
+  String depValAgreement(String note);
+
+  /// No description provided for @depValPdfOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the sheet to read the PDF receipt'**
+  String get depValPdfOpen;
+
+  /// No description provided for @depSheetPdfRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the receipt'**
+  String get depSheetPdfRead;
+
+  /// No description provided for @depTdbExceptSalaries.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} · excluding salaries'**
+  String depTdbExceptSalaries(String label);
+
+  /// No description provided for @depTdbTipFutureDays.
+  ///
+  /// In en, this message translates to:
+  /// **'To come'**
+  String get depTdbTipFutureDays;
+
+  /// No description provided for @depTdbLegendCommittedPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Committed over the period {amount}'**
+  String depTdbLegendCommittedPeriod(String amount);
+
+  /// No description provided for @depTdbTapBar.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a bar to read its details, then tap again to see its payments.'**
+  String get depTdbTapBar;
+
+  /// No description provided for @depSalOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline: the orders are those on this device. A payment is saved here and will be sent once the network is back.'**
+  String get depSalOffline;
+
+  /// No description provided for @depSalEmptyFlowsFor.
+  ///
+  /// In en, this message translates to:
+  /// **'No payout · {period}'**
+  String depSalEmptyFlowsFor(String period);
+
+  /// No description provided for @depStampSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Request submitted'**
+  String get depStampSubmitted;
+
+  /// No description provided for @depStampDeclared.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense declared'**
+  String get depStampDeclared;
+
+  /// No description provided for @depToastDeclaredToVisa.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense declared: {amount}, to be signed off by management.'**
+  String depToastDeclaredToVisa(String amount);
+
+  /// No description provided for @depToastPaidSlip.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense {name} paid. Voucher {slip} to be signed by the payee.'**
+  String depToastPaidSlip(String name, String slip);
+
+  /// No description provided for @depValBatchMixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Handled: {done} · being sent: {sending} · rejected: {failed}'**
+  String depValBatchMixed(int done, int sending, int failed);
 }
 
 class _AppLocalizationsDelegate

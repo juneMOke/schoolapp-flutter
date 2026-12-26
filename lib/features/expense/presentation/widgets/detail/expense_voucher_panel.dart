@@ -59,7 +59,11 @@ class ExpenseVoucherPanel extends StatelessWidget {
     required this.onRetry,
     this.cancelBlocked = false,
     this.onImageError,
+    this.onOpenPdf,
   });
+
+  /// Lit un bon en PDF : le panneau n'en montre que l'icône.
+  final ValueChanged<ExpenseVoucherImage>? onOpenPdf;
 
   @override
   Widget build(BuildContext context) {
@@ -104,7 +108,10 @@ class ExpenseVoucherPanel extends StatelessWidget {
           maxHeight: AppDimensions.expenseVoucherDetailHeight,
         ),
         child: image.isPdf
-            ? _PdfMark(label: l10n.expenseVoucherPdf)
+            ? _PdfMark(
+                label: l10n.expenseVoucherPdf,
+                onOpen: onOpenPdf == null ? null : () => onOpenPdf!(image),
+              )
             : InteractiveViewer(
                 child: Image.memory(
                   image.bytes,
@@ -127,9 +134,11 @@ class ExpenseVoucherPanel extends StatelessWidget {
 class _PdfMark extends StatelessWidget {
   final String label;
   final IconData icon;
+  final VoidCallback? onOpen;
 
   const _PdfMark({
     required this.label,
+    this.onOpen,
     this.icon = Icons.picture_as_pdf_outlined,
   });
 
@@ -145,6 +154,12 @@ class _PdfMark extends StatelessWidget {
             Icon(icon, color: AppColors.textSecondary),
             const SizedBox(height: AppDimensions.spacingS),
             Text(label, textAlign: TextAlign.center),
+            if (onOpen != null)
+              TextButton.icon(
+                onPressed: onOpen,
+                icon: const Icon(Icons.visibility_outlined),
+                label: Text(AppLocalizations.of(context)!.depSheetPdfRead),
+              ),
           ],
         ),
       ),

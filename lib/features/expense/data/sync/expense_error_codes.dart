@@ -101,6 +101,9 @@ abstract final class ExpenseErrorCodes {
   static const String expenseModeLocked = 'EXPENSE_MODE_LOCKED';
   static const String notADeclaration = 'NOT_A_DECLARATION';
   static const String declarationCancelled = 'DECLARATION_CANCELLED';
+
+  /// **422** — un dépôt en banque se paie toujours en espèces.
+  static const String bankDepositRequiresCash = 'BANK_DEPOSIT_REQUIRES_CASH';
   static const String cashDayAlreadyClosed = 'CASH_DAY_ALREADY_CLOSED';
 
   /// Les refus qui viennent d'un **geste**, et non d'une saisie.
@@ -128,5 +131,6 @@ abstract final class ExpenseErrorCodes {
     notADeclaration,
     declarationCancelled,
     cashDayAlreadyClosed,
+    bankDepositRequiresCash,
   };
 }

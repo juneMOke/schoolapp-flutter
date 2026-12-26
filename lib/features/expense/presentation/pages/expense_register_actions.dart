@@ -114,6 +114,7 @@ class ExpenseRegisterActions {
         : ExpenseStaffAdvanceBridge.typeOf(cubit.snapshot.activeTypes);
     var bridged = false;
     final declaration = ExpenseDeclarationActions(context, host: host);
+    Expense? written;
     final form = ExpenseFormV2Dialog.show(
       context,
       ExpenseFormV2Dialog(
@@ -133,6 +134,15 @@ class ExpenseRegisterActions {
         // « Corriger et renvoyer » tait l'accusé de la correction.
         resending: seed.isEdit && !announce,
         cashBalance: (currency) => ExpensePayFlow.balanceOf(context, currency),
+        // Un échec garde le formulaire, et la saisie avec lui.
+        onConfirm: (outcome) async {
+          final result = await switch (outcome) {
+            ExpenseFormRequest(:final draft) => cubit.save(draft),
+            ExpenseFormDeclaration(:final draft) => cubit.declare(draft),
+          };
+          written = result.fold((_) => null, (saved) => saved);
+          return written != null;
+        },
       ),
     );
     final outcome = await form;
@@ -145,49 +155,33 @@ class ExpenseRegisterActions {
       if (context.mounted) notifyLocalWrite();
       return null;
     }
-    final draft = switch (outcome) {
-      null => null,
-      ExpenseFormRequest(:final draft) => draft,
-      ExpenseFormDeclaration(:final draft) =>
-        await declaration.declare(draft).then((_) => null),
-    };
-    if (draft == null || !context.mounted) return null;
-    final result = await cubit.save(draft);
-    if (!context.mounted) return null;
+    final saved = written;
+    if (outcome == null || saved == null) return null;
+    notifyLocalWrite();
+    onMoved?.call(saved.id);
+    if (outcome is ExpenseFormDeclaration) {
+      declaration.announce(saved);
+      return null;
+    }
     // La pièce suit la demande, et ne la retient pas : son échec se dit seul.
-    final supporting = outcome is ExpenseFormRequest
-        ? outcome.supporting
-        : null;
-    final written = result.fold((_) => null, (saved) => saved);
-    var attached = true;
-    if (supporting != null && written != null) {
-      attached = await ExpenseAttachments.attach(
+    if (outcome case ExpenseFormRequest(:final supporting?)) {
+      final attached = await ExpenseAttachments.attach(
         context,
-        expenseId: written.id,
+        expenseId: saved.id,
         kind: ExpenseAttachmentKind.supporting,
         document: supporting,
       );
-      if (!context.mounted) return written;
+      if (!attached || !context.mounted) return saved;
     }
-    return result.fold(
-      (_) {
-        AppSnackBar.showError(context, l10n.expenseWriteFailed);
-        return null;
-      },
-      (saved) {
-        notifyLocalWrite();
-        onMoved?.call(saved.id);
-        if (announce && attached) {
-          AppSnackBar.showSuccess(
-            context,
-            seed.isEdit
-                ? l10n.expenseToastUpdated(_name(saved))
-                : l10n.expenseToastCreated(ExpenseMoneyText.of(saved)),
-          );
-        }
-        return saved;
-      },
-    );
+    if (announce) {
+      AppSnackBar.showSuccess(
+        context,
+        seed.isEdit
+            ? l10n.expenseToastUpdated(_name(saved))
+            : l10n.expenseToastCreated(ExpenseMoneyText.of(saved)),
+      );
+    }
+    return saved;
   }
 
   Future<void> open(Expense expense, {bool startRefusing = false}) async {
@@ -397,6 +391,7 @@ class ExpenseRegisterActions {
             gesture,
             _name(expense),
             declaration: expense.isDeclaration,
+            slip: expense.slipNumber,
           ),
         );
       },

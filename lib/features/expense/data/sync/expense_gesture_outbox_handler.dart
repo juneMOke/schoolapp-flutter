@@ -209,7 +209,7 @@ class ExpenseGestureOutboxHandler
     }
     // 403 avec code, 422 : terminal (un 403 sans code, droit retiré, est
     // retenu plus haut). Le geste est défait côté serveur — il n'a jamais
-    // eu lieu — et la ligne passe « à corriger » (A4, F22).
+    // eu lieu —, défait ici aussi, et la ligne passe « à corriger » (A4, F22).
     //
     // Et la suite meurt avec lui : une séquence dont la première marche a
     // cédé est incohérente, et la laisser en attente la gèlerait pour
@@ -226,6 +226,8 @@ class ExpenseGestureOutboxHandler
         code: failure.storedCode,
         reason: failure.reason,
         nowMs: _now(),
+        undo: payload.undo,
+        basedOn: payload.basedOn,
       );
     }
     return OutboxDispatchResult.failed(failure.reason);

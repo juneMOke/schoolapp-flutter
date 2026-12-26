@@ -100,6 +100,16 @@ void main() {
     },
   );
 
+  test('une relecture pendant le changement ne laisse pas les anciens '
+      'chiffres sous la nouvelle période', () async {
+    await cubit.load();
+    answer(month, () async => const Left(NetworkFailure('coupure')));
+    cubit.setPeriod(month);
+    await cubit.refresh();
+    expect(cubit.state.period, month);
+    expect(cubit.state.overview, isNull);
+  });
+
   test('« reste à payer » ouvre toutes les dates, comme la tuile', () {
     cubit.handOffToPay('Approuvé, reste à payer');
     final handoff = memory.takeHandoff()!;
@@ -109,8 +119,10 @@ void main() {
   });
 
   test('un point ouvre exactement ses dépenses', () {
-    cubit.handOffIds({'e1', 'e2'}, 'x');
-    expect(memory.takeHandoff()!.ids, {'e1', 'e2'});
+    cubit.handOffIds({'e1', 'e2'}, 'x', currency: 'CDF');
+    final handoff = memory.takeHandoff()!;
+    expect(handoff.ids, {'e1', 'e2'});
+    expect(handoff.filter.currency, 'CDF');
   });
 
   test('une source porte sa période, son statut et sa source', () async {

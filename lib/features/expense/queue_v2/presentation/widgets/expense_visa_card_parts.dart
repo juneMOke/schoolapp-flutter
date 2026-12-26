@@ -20,11 +20,15 @@ class ExpenseVisaIdentity extends StatelessWidget {
   /// Aucune photo du bon : cela se dit, et le visa est fermé.
   final bool missing;
 
+  /// L'accord reçu, tel que la caisse l'a écrit.
+  final String? note;
+
   const ExpenseVisaIdentity({
     super.key,
     required this.expense,
     required this.type,
     required this.missing,
+    this.note,
   });
 
   @override
@@ -66,6 +70,13 @@ class ExpenseVisaIdentity extends StatelessWidget {
               : l10n.depValDeclaredLate(by, late),
           style: small,
         ),
+        if (note case final note?)
+          Text(
+            l10n.depValAgreement(note),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: small.copyWith(color: AppColors.financeInk),
+          ),
         if (missing)
           Text(
             l10n.depValNoPhoto,

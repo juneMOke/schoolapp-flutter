@@ -12,12 +12,17 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 class ExpenseQueueLeave extends StatelessWidget {
   /// `null` : la ligne reste.
   final ExpenseGesture? gesture;
+
+  /// La décision est partie, le serveur n'a pas répondu : la ligne s'éteint
+  /// et ne répond plus, sans rien annoncer.
+  final bool sending;
   final Widget child;
 
   const ExpenseQueueLeave({
     super.key,
     required this.gesture,
     required this.child,
+    this.sending = false,
   });
 
   static (Color, Color) _tone(ExpenseGesture gesture) => switch (gesture) {
@@ -52,7 +57,7 @@ class ExpenseQueueLeave extends StatelessWidget {
     final gesture = this.gesture;
     // L'arbre garde sa forme : la ligne ne perd pas son état en partant.
     return IgnorePointer(
-      ignoring: gesture != null,
+      ignoring: gesture != null || sending,
       child: TweenAnimationBuilder<double>(
         tween: Tween(begin: 0, end: gesture == null ? 0 : 1),
         duration: gesture == null || MediaQuery.disableAnimationsOf(context)
@@ -60,7 +65,16 @@ class ExpenseQueueLeave extends StatelessWidget {
             : _total,
         child: Stack(
           fit: StackFit.passthrough,
-          children: [child, if (gesture != null) _veil(context, gesture)],
+          children: [
+            AnimatedOpacity(
+              opacity: sending ? AppDimensions.depRowIdleActions : 1,
+              duration: MediaQuery.disableAnimationsOf(context)
+                  ? Duration.zero
+                  : AppMotion.fast,
+              child: child,
+            ),
+            if (gesture != null) _veil(context, gesture),
+          ],
         ),
         builder: (context, t, child) {
           final slide = Interval(

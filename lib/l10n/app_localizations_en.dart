@@ -10735,7 +10735,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get expenseSituationAwaitingDecision =>
-      'Awaiting a decision from the approver.';
+      'Awaiting a decision from management.';
 
   @override
   String expenseRefusalReasonBy(String decider) {
@@ -10892,7 +10892,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get expenseDeclarationNotePlaceholder =>
-      'Promoter\'s approval by WhatsApp, in person…';
+      'Management\'s approval by WhatsApp, in person…';
 
   @override
   String expenseToastDeclared(String amount) {
@@ -39223,7 +39223,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depSheetChainToVisa => 'To sign off';
 
   @override
-  String get depSheetChainByManager => 'by the promoter';
+  String get depSheetChainByManager => 'by management';
 
   @override
   String depSheetSlip(String number) {
@@ -39347,7 +39347,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get depFormAuthorize =>
-      'The promoter decides before the money goes out.';
+      'Management decides before the money goes out.';
 
   @override
   String get depFormPaid =>
@@ -39358,7 +39358,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get depFormSupportingHint =>
-      'Optional: a quote or an invoice helps the approver.';
+      'Optional: a quote or an invoice helps management decide.';
 
   @override
   String get depFormAttach => 'Attach';
@@ -39368,7 +39368,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Required: management endorses the expense from this photo.';
 
   @override
-  String get depFormJustification => 'Justification for the approver';
+  String get depFormJustification => 'Justification for management';
 
   @override
   String get depFormJustificationHint =>
@@ -39438,7 +39438,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get depValSubtitleVisa =>
-      'Expenses already paid by the cash desk with the manager\'s agreement: they sign them off, or flag them with a reason.';
+      'Expenses already paid by the cash desk with management\'s agreement: management signs them off, or flags them with a reason.';
 
   @override
   String get depValTabRequests => 'Requests';
@@ -39612,7 +39612,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get depValVisaReadOnly =>
-      'Only the manager signs off or flags a declaration.';
+      'Only management signs off or flags a declaration.';
 
   @override
   String depValBatchReason(int count) {
@@ -39685,7 +39685,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depValFlagAmount => 'Amount higher than agreed';
 
   @override
-  String get depValFlagUnagreed => 'Expense not agreed with the manager';
+  String get depValFlagUnagreed => 'Expense not agreed with management';
 
   @override
   String get depValFlagSupplier => 'Supplier to check';
@@ -40969,4 +40969,62 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get depSheetAdvanceFirst => 'First withholding';
+
+  @override
+  String depValAgreement(String note) {
+    return 'Approval received: $note';
+  }
+
+  @override
+  String get depValPdfOpen => 'Open the sheet to read the PDF receipt';
+
+  @override
+  String get depSheetPdfRead => 'Read the receipt';
+
+  @override
+  String depTdbExceptSalaries(String label) {
+    return '$label · excluding salaries';
+  }
+
+  @override
+  String get depTdbTipFutureDays => 'To come';
+
+  @override
+  String depTdbLegendCommittedPeriod(String amount) {
+    return 'Committed over the period $amount';
+  }
+
+  @override
+  String get depTdbTapBar =>
+      'Tap a bar to read its details, then tap again to see its payments.';
+
+  @override
+  String get depSalOffline =>
+      'Offline: the orders are those on this device. A payment is saved here and will be sent once the network is back.';
+
+  @override
+  String depSalEmptyFlowsFor(String period) {
+    return 'No payout · $period';
+  }
+
+  @override
+  String get depStampSubmitted => 'Request submitted';
+
+  @override
+  String get depStampDeclared => 'Expense declared';
+
+  @override
+  String depToastDeclaredToVisa(String amount) {
+    return 'Expense declared: $amount, to be signed off by management.';
+  }
+
+  @override
+  String depToastPaidSlip(String name, String slip) {
+    return 'Expense $name paid. Voucher $slip to be signed by the payee.';
+  }
+
+  @override
+  String depValBatchMixed(int done, int sending, int failed) {
+    return 'Handled: $done · being sent: $sending · rejected: $failed';
+  }
 }

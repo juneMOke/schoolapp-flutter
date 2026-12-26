@@ -51,6 +51,20 @@ class ExpenseMessageDao {
     return {for (final r in rows) r['expense_id'] as String: r['n'] as int};
   }
 
+  /// Le mot qui accompagnait chaque déclaration de l'école.
+  Future<Map<String, String>> declarationNotesForSchool(String schoolId) async {
+    final rows = await _db.query(
+      table,
+      columns: ['expense_id', 'body'],
+      where: "school_id = ? AND act = ? AND TRIM(body) <> ''",
+      whereArgs: [schoolId, ExpenseAct.declaration.wireValue],
+    );
+    return {
+      for (final r in rows)
+        r['expense_id'] as String: (r['body'] as String).trim(),
+    };
+  }
+
   /// Ajoute un message et remonte la fraîcheur du fil, dans une seule
   /// transaction : un message sans fraîcheur laisserait la liste muette, une
   /// fraîcheur sans message annoncerait un fil vide.

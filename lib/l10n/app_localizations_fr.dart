@@ -10808,7 +10808,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get expenseSituationAwaitingDecision =>
-      'En attente d\'une décision du validateur.';
+      'En attente d\'une décision de la direction.';
 
   @override
   String expenseRefusalReasonBy(String decider) {
@@ -10965,7 +10965,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get expenseDeclarationNotePlaceholder =>
-      'Accord du promoteur par WhatsApp, de vive voix…';
+      'Accord de la direction par WhatsApp, de vive voix…';
 
   @override
   String expenseToastDeclared(String amount) {
@@ -39531,7 +39531,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get depSheetChainToVisa => 'À viser';
 
   @override
-  String get depSheetChainByManager => 'par le promoteur';
+  String get depSheetChainByManager => 'par la direction';
 
   @override
   String depSheetSlip(String number) {
@@ -39654,7 +39654,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get depFormAuthorize =>
-      'Le promoteur décide avant que l\'argent sorte.';
+      'La direction décide avant que l\'argent sorte.';
 
   @override
   String get depFormPaid => 'L\'argent est sorti avec son accord : il visera.';
@@ -39664,7 +39664,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get depFormSupportingHint =>
-      'Facultative : un devis ou une facture aide le validateur.';
+      'Facultative : un devis ou une facture aide la direction à décider.';
 
   @override
   String get depFormAttach => 'Joindre';
@@ -39675,7 +39675,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get depFormJustification =>
-      'Justification à l\'attention du validateur';
+      'Justification à l\'attention de la direction';
 
   @override
   String get depFormJustificationHint =>
@@ -39745,7 +39745,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get depValSubtitleVisa =>
-      'Les dépenses déjà payées par la caisse avec l\'accord du promoteur : il les vise, ou les signale avec un motif.';
+      'Les dépenses déjà payées par la caisse avec l\'accord de la direction : elle les vise, ou les signale avec un motif.';
 
   @override
   String get depValTabRequests => 'Demandes';
@@ -39919,7 +39919,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get depValVisaReadOnly =>
-      'Seul le promoteur vise ou signale une déclaration.';
+      'Seule la direction vise ou signale une déclaration.';
 
   @override
   String depValBatchReason(int count) {
@@ -39992,7 +39992,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get depValFlagAmount => 'Montant plus élevé que convenu';
 
   @override
-  String get depValFlagUnagreed => 'Dépense non convenue avec le promoteur';
+  String get depValFlagUnagreed => 'Dépense non convenue avec la direction';
 
   @override
   String get depValFlagSupplier => 'Fournisseur à vérifier';
@@ -41280,4 +41280,62 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get depSheetAdvanceFirst => 'Première retenue';
+
+  @override
+  String depValAgreement(String note) {
+    return 'Accord reçu : $note';
+  }
+
+  @override
+  String get depValPdfOpen => 'Ouvrez la fiche pour lire le bon en PDF';
+
+  @override
+  String get depSheetPdfRead => 'Lire le bon';
+
+  @override
+  String depTdbExceptSalaries(String label) {
+    return '$label · hors salaires';
+  }
+
+  @override
+  String get depTdbTipFutureDays => 'À venir';
+
+  @override
+  String depTdbLegendCommittedPeriod(String amount) {
+    return 'Engagé sur la période $amount';
+  }
+
+  @override
+  String get depTdbTapBar =>
+      'Touchez une barre pour lire son détail, puis une seconde fois pour voir ses sorties.';
+
+  @override
+  String get depSalOffline =>
+      'Hors ligne : les ordres sont ceux de l\'appareil. Un versement s\'enregistre ici et partira au retour du réseau.';
+
+  @override
+  String depSalEmptyFlowsFor(String period) {
+    return 'Aucun décaissement · $period';
+  }
+
+  @override
+  String get depStampSubmitted => 'Demande déposée';
+
+  @override
+  String get depStampDeclared => 'Dépense déclarée';
+
+  @override
+  String depToastDeclaredToVisa(String amount) {
+    return 'Dépense déclarée : $amount, à viser par la direction.';
+  }
+
+  @override
+  String depToastPaidSlip(String name, String slip) {
+    return 'Dépense $name payée. Bon $slip à faire signer par le bénéficiaire.';
+  }
+
+  @override
+  String depValBatchMixed(int done, int sending, int failed) {
+    return 'Traitées : $done · en cours d\'envoi : $sending · refusées : $failed';
+  }
 }

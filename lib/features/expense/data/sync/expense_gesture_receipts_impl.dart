@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/expense/data/local/expense_read_dao.dart';
 import 'package:school_app_flutter/core/offline/outbox_dao.dart';
 import 'package:school_app_flutter/core/offline/sync_engine.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
@@ -29,14 +30,29 @@ class ExpenseGestureReceiptsImpl implements ExpenseGestureReceipts {
     if (id == null) return ExpenseReceipt.accepted;
     for (var round = 0; ; round++) {
       final status = await _statusOf(id);
-      if (status == null || status == OutboxStatus.acked) {
-        return ExpenseReceipt.accepted;
+      if (status == null) return ExpenseReceipt.accepted;
+      if (status == OutboxStatus.acked) {
+        // Purgée par le serveur (410) : le geste n'a rien décidé.
+        return await _exists(expenseId)
+            ? ExpenseReceipt.accepted
+            : ExpenseReceipt.refused;
       }
       if (status == OutboxStatus.syncError) return ExpenseReceipt.refused;
       if (round >= _rounds) return ExpenseReceipt.sending;
       if (!_engine.isFlushing) _engine.flush().ignore();
       await Future<void>.delayed(_step);
     }
+  }
+
+  Future<bool> _exists(String expenseId) async {
+    final rows = await _db.query(
+      ExpenseReadDao.table,
+      columns: ['id'],
+      where: 'id = ?',
+      whereArgs: [expenseId],
+      limit: 1,
+    );
+    return rows.isNotEmpty;
   }
 
   Future<String?> _latestEntry(String expenseId) async {

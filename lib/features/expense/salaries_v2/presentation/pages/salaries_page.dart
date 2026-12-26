@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/offline/network_status_cubit.dart';
 import 'package:school_app_flutter/core/navigation/location_query.dart';
 import 'package:school_app_flutter/core/components/refresh/page_refresh_scope.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
@@ -77,6 +78,7 @@ class _SalariesScreenState extends State<SalariesScreen> {
         _cubit,
         canPay: PermissionGate.allowsAccess(context, kPayrollWriteAccess),
       );
+      final online = context.watch<NetworkStatusCubit>().state;
       return BlocBuilder<SalariesCubit, SalariesState>(
         builder: (context, state) => LocationParamsSync(
           current: SalariesAddress.toParams(state.question),
@@ -89,6 +91,7 @@ class _SalariesScreenState extends State<SalariesScreen> {
                 state: state,
                 cubit: _cubit,
                 actions: actions,
+                online: online,
                 search: _search,
               ),
             ),

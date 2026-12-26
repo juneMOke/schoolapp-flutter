@@ -70,7 +70,13 @@ class _ExpenseVisaCardState extends State<ExpenseVisaCard> {
   }
 
   bool get _seen => switch (_voucher) {
-    ExpenseVoucherLoaded(:final image) => image != null && !_broken,
+    // Un PDF ne se voit pas dans une vignette : il se lit dans la fiche.
+    ExpenseVoucherLoaded(:final image?) => !image.isPdf && !_broken,
+    _ => false,
+  };
+
+  bool get _isPdf => switch (_voucher) {
+    ExpenseVoucherLoaded(:final image?) => image.isPdf,
     _ => false,
   };
 
@@ -146,6 +152,7 @@ class _ExpenseVisaCardState extends State<ExpenseVisaCard> {
               expense: _e,
               type: _scope.types[_e.typeId],
               missing: _missing,
+              note: _scope.notes[_e.id],
             ),
           ),
           const SizedBox(width: AppSpacing.sm),
@@ -219,7 +226,13 @@ class _ExpenseVisaCardState extends State<ExpenseVisaCard> {
                   EteeloButton.primary(
                     label: l10n.expenseGestureVisa,
                     icon: Icons.approval_outlined,
-                    tooltip: offline ?? (_seen ? null : l10n.depValPhotoWait),
+                    tooltip:
+                        offline ??
+                        (_seen
+                            ? null
+                            : _isPdf
+                            ? l10n.depValPdfOpen
+                            : l10n.depValPhotoWait),
                     onPressed: _scope.online && _seen
                         ? () => _scope.onGesture(_e, ExpenseGesture.visa)
                         : null,

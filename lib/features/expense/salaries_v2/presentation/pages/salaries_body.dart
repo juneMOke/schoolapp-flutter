@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/components/states/dashboard_offline_note.dart';
 import 'package:school_app_flutter/features/expense/presentation/widgets/states/expense_results_error_state.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_list_skeleton.dart';
 import 'package:flutter/material.dart';
@@ -25,6 +26,7 @@ class SalariesBody extends StatelessWidget {
   final SalariesCubit cubit;
   final SalariesActions actions;
   final TextEditingController search;
+  final bool online;
 
   const SalariesBody({
     super.key,
@@ -32,6 +34,7 @@ class SalariesBody extends StatelessWidget {
     required this.cubit,
     required this.actions,
     required this.search,
+    required this.online,
   });
 
   void _clear() {
@@ -82,6 +85,10 @@ class SalariesBody extends StatelessWidget {
     }
     final refused = state.toRegularize.length;
     return [
+      if (!online) ...[
+        DashboardOfflineNote(message: l10n.depSalOffline),
+        const SizedBox(height: AppSpacing.md),
+      ],
       if (refused > 0) ...[
         Material(
           type: MaterialType.transparency,

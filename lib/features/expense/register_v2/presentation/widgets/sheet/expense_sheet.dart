@@ -1,3 +1,6 @@
+import 'package:school_app_flutter/core/components/documents/printable_document.dart';
+import 'package:school_app_flutter/core/components/documents/reader/document_reader.dart';
+import 'package:school_app_flutter/features/expense/domain/entities/expense_voucher_image.dart';
 import 'package:school_app_flutter/core/components/motion/et_confirm_overlay.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_stamped_body.dart';
@@ -86,6 +89,9 @@ class _ExpenseSheetState extends State<ExpenseSheet> {
   ExpenseVoucherLoad _voucher = const ExpenseVoucherLoading();
   bool _voucherBroken = false;
 
+  /// Un bon en PDF compte comme vu une fois ouvert.
+  bool _pdfRead = false;
+
   /// Prudent tant que la règle n'a pas répondu : « Annuler » caché.
   bool? _cancelAllowed;
 
@@ -128,7 +134,8 @@ class _ExpenseSheetState extends State<ExpenseSheet> {
   /// « Viser » attend que la photo se soit montrée : on ne vise pas un bon
   /// qu'on n'a pas vu.
   bool get _voucherSeen => switch (_voucher) {
-    ExpenseVoucherLoaded(:final image) => image != null && !_voucherBroken,
+    ExpenseVoucherLoaded(:final image?) =>
+      image.isPdf ? _pdfRead : !_voucherBroken,
     _ => false,
   };
 
@@ -140,6 +147,19 @@ class _ExpenseSheetState extends State<ExpenseSheet> {
     });
   }
 
+  Future<void> _readPdf(ExpenseVoucherImage image) async {
+    setState(() => _pdfRead = true);
+    await showDocumentReader(
+      context,
+      title: AppLocalizations.of(context)!.expenseVoucherLabel,
+      subtitle: _expense.title,
+      document: PrintableDocument(
+        bytes: image.bytes,
+        fileName: '${_expense.id}.pdf',
+      ),
+    );
+  }
+
   Future<ExpenseCommentResult> _send(String body) async {
     final result = await widget.onComment!(body);
     if (!mounted) return result;
@@ -148,8 +168,13 @@ class _ExpenseSheetState extends State<ExpenseSheet> {
     return result;
   }
 
-  void _close([ExpenseDetailOutcome? outcome]) =>
+  /// Déjà refermée par Échap, son tampon finit sans elle : un second `pop`
+  /// fermerait la page du dessous.
+  void _close([ExpenseDetailOutcome? outcome]) {
+    if (ModalRoute.of(context)?.isCurrent ?? true) {
       Navigator.of(context).pop(outcome);
+    }
+  }
 
   Future<void> _gesture(ExpenseGesture gesture, {String note = ''}) async {
     final decide = widget.onDecide;
@@ -275,6 +300,7 @@ class _ExpenseSheetState extends State<ExpenseSheet> {
               load: _voucher,
               onRetry: _loadVoucher,
               onImageError: _onVoucherBroken,
+              onOpenPdf: _readPdf,
               cancelBlocked:
                   _expense.status == ExpenseStatus.paid &&
                   _cancelAllowed == false,

@@ -21,7 +21,12 @@ class ExpenseTrendCard extends StatelessWidget {
   final ExpenseOverviewCurrency block;
   final bool isYear;
   final bool cumulative;
-  final void Function(ExpenseDateRange days) onBucket;
+  final void Function(
+    ExpenseDateRange days,
+    ExpenseOverviewCurrency block,
+    bool salaries,
+  )
+  onBucket;
 
   const ExpenseTrendCard({
     super.key,
@@ -136,7 +141,7 @@ class ExpenseTrendCard extends StatelessWidget {
       ),
       if (!cumulative && block.committed > 0)
         _Key(
-          label: l10n.depTdbLegendCommitted(
+          label: l10n.depTdbLegendCommittedPeriod(
             ExpenseRegisterLabels.amount(block.committed, block.currency),
           ),
           color: AppColors.orDoux,

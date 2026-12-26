@@ -36,6 +36,9 @@ class ExpensePayDialog extends StatefulWidget {
   final List<String> advanceMonths;
   final String Function(String month) monthLabel;
 
+  /// Un dépôt en banque : l'argent sort toujours du tiroir.
+  final bool cashOnly;
+
   /// Prend la photo de la facture ; `null` : le poste ne sait pas la joindre.
   final Future<CapturedDocument?> Function(BuildContext context)?
   captureInvoice;
@@ -53,6 +56,7 @@ class ExpensePayDialog extends StatefulWidget {
     this.advanceMonths = const [],
     this.captureInvoice,
     this.onConfirm,
+    this.cashOnly = false,
   });
 
   static Future<ExpensePaymentRequest?> show(
@@ -68,7 +72,9 @@ class ExpensePayDialog extends StatefulWidget {
 }
 
 class _ExpensePayDialogState extends State<ExpensePayDialog> {
-  late ExpenseFundingSource _source = widget.expense.fundingSource;
+  late ExpenseFundingSource _source = widget.cashOnly
+      ? ExpenseFundingSource.cash
+      : widget.expense.fundingSource;
   late String _month = widget.advanceMonths.firstOrNull ?? '';
   final TextEditingController _reason = TextEditingController();
   final TextEditingController _reference = TextEditingController();
@@ -171,6 +177,7 @@ class _ExpensePayDialogState extends State<ExpensePayDialog> {
         clipBehavior: Clip.antiAlias,
         insetPadding: const EdgeInsets.all(AppSpacing.lg),
         child: ExpenseStampedBody(
+          busy: _busy,
           stamp: _paid == null
               ? null
               : EtConfirmOverlay(
@@ -204,7 +211,10 @@ class _ExpensePayDialogState extends State<ExpensePayDialog> {
                     children: [
                       EteeloButton.ghost(
                         label: l10n.expenseFormCancel,
-                        onPressed: () => Navigator.of(context).pop(),
+                        // L'écriture partie, « Annuler » mentirait.
+                        onPressed: _busy
+                            ? null
+                            : () => Navigator.of(context).pop(),
                         fullWidth: false,
                       ),
                       EteeloButton.primary(
@@ -236,6 +246,9 @@ class _ExpensePayDialogState extends State<ExpensePayDialog> {
           title: l10n.depPaySource,
           child: ExpensePaySources(
             selected: _source,
+            sources: widget.cashOnly
+                ? const [ExpenseFundingSource.cash]
+                : ExpenseFundingSource.values,
             amount: widget.expense.money,
             cashBalanceInCents: _balance,
             onSelected: (source) => setState(() => _source = source),

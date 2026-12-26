@@ -121,12 +121,16 @@ String expenseGestureToast(
   ExpenseGesture gesture,
   String name, {
   bool declaration = false,
+  String? slip,
 }) => declaration && gesture == ExpenseGesture.reopen
     ? l10n.expenseToastDeclarationCancelled(name)
     : switch (gesture) {
         ExpenseGesture.approve => l10n.expenseToastApproved(name),
         ExpenseGesture.refuse => l10n.expenseToastRefused(name),
-        ExpenseGesture.pay => l10n.expenseToastPaid(name),
+        ExpenseGesture.pay =>
+          slip == null
+              ? l10n.expenseToastPaid(name)
+              : l10n.depToastPaidSlip(name, slip),
         ExpenseGesture.retract => l10n.expenseToastRetracted(name),
         ExpenseGesture.resubmit => l10n.expenseToastResubmitted(name),
         ExpenseGesture.reopen => l10n.expenseToastReopened(name),

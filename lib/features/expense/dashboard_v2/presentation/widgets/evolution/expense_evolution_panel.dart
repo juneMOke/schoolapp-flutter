@@ -21,7 +21,12 @@ class ExpenseEvolutionPanel extends StatelessWidget {
   final bool isYear;
   final bool cumulative;
   final ValueChanged<bool> onCumulative;
-  final void Function(ExpenseDateRange days) onBucket;
+  final void Function(
+    ExpenseDateRange days,
+    ExpenseOverviewCurrency block,
+    bool salaries,
+  )
+  onBucket;
 
   const ExpenseEvolutionPanel({
     super.key,
@@ -99,6 +104,7 @@ class ExpenseEvolutionPanel extends StatelessWidget {
               Expanded(
                 child: Text(
                   [
+                    if (!cumul) l10n.depTdbTapBar,
                     l10n.depTdbNote,
                     if (isYear && overview.salariesVisible)
                       l10n.depTdbNotePayroll,

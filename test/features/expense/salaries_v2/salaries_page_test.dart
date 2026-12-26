@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/core/offline/connectivity_service.dart';
+import 'package:school_app_flutter/core/offline/network_status_cubit.dart';
 import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_read_use_cases.dart';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -37,6 +39,8 @@ class _Draft extends Fake implements PayrollDisbursementDraft {}
 
 const _shots = String.fromEnvironment('CAPTURES');
 
+class _Connectivity extends Mock implements ConnectivityService {}
+
 void main() {
   late _Repository repository;
   late _Load load;
@@ -63,10 +67,16 @@ void main() {
     WidgetTester tester, {
     Size size = const Size(1148, 1400),
     double scale = 1,
+    bool online = true,
     SalariesTab tab = SalariesTab.orders,
   }) async {
     await tester.binding.setSurfaceSize(size);
     addTearDown(() => tester.binding.setSurfaceSize(null));
+    final connectivity = _Connectivity();
+    when(
+      () => connectivity.onStatusChange,
+    ).thenAnswer((_) => const Stream.empty());
+    when(connectivity.isOnline).thenAnswer((_) async => online);
     final signals = _Signals();
     when(() => signals.watch(any())).thenReturn(() {});
     when(signals.pull).thenAnswer((_) async {});
@@ -98,8 +108,13 @@ void main() {
             child: child!,
           ),
           home: Scaffold(
-            body: BlocProvider.value(
-              value: cubit,
+            body: MultiBlocProvider(
+              providers: [
+                BlocProvider.value(value: cubit),
+                BlocProvider(
+                  create: (_) => NetworkStatusCubit(connectivity)..start(),
+                ),
+              ],
               child: const TightTextTheme(child: SalariesScreen()),
             ),
           ),
@@ -212,6 +227,11 @@ void main() {
     expect(find.text('Ordre de paiement des salaires'), findsOneWidget);
     // La part décidée du mois, moins ce qu'il a déjà reçu.
     expect(sent().single.amount.amountInCents, 28680 - 10000);
+  });
+
+  testWidgets('hors ligne, la page le dit et reste utilisable', (tester) async {
+    await pump(tester, online: false);
+    expect(find.textContaining('Hors ligne'), findsOneWidget);
   });
 
   testWidgets('un refus se lit dans la fenêtre, la saisie reste', (

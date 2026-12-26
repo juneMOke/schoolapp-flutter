@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/expense/register_v2/domain/expense_register_period.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/keyboard/page_action_shortcut.dart';
@@ -57,10 +58,13 @@ class _ExpenseRegisterV2ViewState extends State<ExpenseRegisterV2View> {
     context,
     host: _cubit,
     online: () => context.read<NetworkStatusCubit>().state,
-    onMoved: (id) => setState(() {
-      _flashId = id;
-      _flashes++;
-    }),
+    onMoved: (id) {
+      _cubit.reveal(id);
+      setState(() {
+        _flashId = id;
+        _flashes++;
+      });
+    },
   );
 
   @override
@@ -98,8 +102,15 @@ class _ExpenseRegisterV2ViewState extends State<ExpenseRegisterV2View> {
   void _applyLocation(Map<String, String?> values) {
     final filter = ExpenseRegisterAddress.filterOf(values);
     if (_text.text != filter.text) _text.text = filter.text;
+    final asked = ExpenseRegisterAddress.periodOf(values);
+    // « Toutes dates » n'appartient qu'à un renvoi : rechargée sans lui et
+    // sans filtre, l'adresse ne dit plus rien.
+    final orphan =
+        asked?.scope == ExpenseRegisterScope.all &&
+        !filter.isActive &&
+        _cubit.state.origin == null;
     _cubit.applyAddress(
-      ExpenseRegisterAddress.periodOf(values) ?? _cubit.state.period,
+      (orphan ? null : asked) ?? _cubit.state.period,
       filter,
       ExpenseRegisterAddress.pageOf(values),
     );

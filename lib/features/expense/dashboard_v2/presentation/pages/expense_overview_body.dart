@@ -30,14 +30,18 @@ class ExpenseOverviewLinks {
 
   /// `null` : le compte n'entre pas dans les Dépenses salariales.
   final VoidCallback? onSalaries;
-  final void Function(Set<String> ids, String label) onExpenses;
+  final void Function(Set<String> ids, String label, {String? currency})
+  onExpenses;
   final void Function(
     String label, {
+    required String currency,
     ExpenseDateRange? range,
     Set<String> typeIds,
-    ExpenseFundingSource? source,
   })
   onPaid;
+
+  /// Une source, toutes devises : la carte les montre ensemble.
+  final void Function(String label, ExpenseFundingSource source) onSource;
 
   /// `null` : le compte ne dépose pas de demande.
   final VoidCallback? onNew;
@@ -49,6 +53,7 @@ class ExpenseOverviewLinks {
     required this.onSalaries,
     required this.onExpenses,
     required this.onPaid,
+    required this.onSource,
     required this.onNew,
   });
 }
@@ -129,11 +134,17 @@ class ExpenseOverviewBody extends StatelessWidget {
     ];
   }
 
+  /// Les salaires comptent dans le chiffre, mais ne sont pas au Registre : la
+  /// pastille le dit.
+  static String _label(AppLocalizations l10n, String label, bool salaries) =>
+      salaries ? l10n.depTdbExceptSalaries(label) : label;
+
   List<Widget> _panels(
     BuildContext context,
     ExpenseOverview overview,
     double width,
   ) {
+    final l10n = AppLocalizations.of(context)!;
     final misc = overview.todo
         .where((t) => t.code == ExpenseTodoCode.miscOver15)
         .firstOrNull
@@ -155,9 +166,10 @@ class ExpenseOverviewBody extends StatelessWidget {
         isYear: state.isYear,
         cumulative: state.cumulative,
         onCumulative: cubit.setCumulative,
-        onBucket: (days) => links.onPaid(
-          ExpenseOverviewLabels.days(context, days),
+        onBucket: (days, block, salaries) => links.onPaid(
+          _label(l10n, ExpenseOverviewLabels.days(context, days), salaries),
           range: days,
+          currency: block.currency,
         ),
       ),
       FinDashTwoUp(
@@ -170,8 +182,11 @@ class ExpenseOverviewBody extends StatelessWidget {
               miscHigh: (misc?[block.currency]?.count ?? 0) > 0,
               types: state.local.typesById,
               onSalaries: links.onSalaries,
-              onType: (type, label) =>
-                  links.onPaid(label, typeIds: {type.typeId}),
+              onType: (type, label) => links.onPaid(
+                label,
+                typeIds: {type.typeId},
+                currency: block.currency,
+              ),
             ),
         ],
       ),
@@ -180,7 +195,10 @@ class ExpenseOverviewBody extends StatelessWidget {
         children: [
           ExpenseSourcesPanel(
             overview: overview,
-            onSource: (source, label) => links.onPaid(label, source: source),
+            onSource: (source, label) => links.onSource(
+              _label(l10n, label, overview.salariesVisible),
+              source,
+            ),
           ),
           ExpenseMarksPanel(marks: overview.benchmarks),
         ],

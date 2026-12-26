@@ -14,7 +14,9 @@ abstract final class ExpenseOverviewWire {
     final json = _Json.of(raw);
     return ExpenseOverview(
       context: StatsContextModel.fromJson(
-        json.object('context').raw,
+        // Une école sans année scolaire répond quand même au jour et au mois.
+        {...json.object('context').raw}
+          ..update('schoolYear', (year) => year ?? '', ifAbsent: () => ''),
       ).toEntity(),
       academicYearId: json.textOrNull('academicYearId'),
       today: json.day('today'),

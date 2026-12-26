@@ -15,6 +15,7 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// n'existe que pour la caisse (contrat §2.3) ; ailleurs, aucun chiffre.
 class ExpensePaySources extends StatelessWidget {
   final ExpenseFundingSource selected;
+  final List<ExpenseFundingSource> sources;
   final Money amount;
 
   /// Le solde de la caisse dans la devise ; `null` : inconnu.
@@ -27,6 +28,7 @@ class ExpensePaySources extends StatelessWidget {
     required this.amount,
     required this.cashBalanceInCents,
     required this.onSelected,
+    this.sources = ExpenseFundingSource.values,
   });
 
   @override
@@ -38,7 +40,7 @@ class ExpensePaySources extends StatelessWidget {
             context,
           ).scale(AppDimensions.depPaySourceStack);
       final cards = [
-        for (final source in ExpenseFundingSource.values)
+        for (final source in sources)
           _SourceCard(
             source: source,
             selected: source == selected,

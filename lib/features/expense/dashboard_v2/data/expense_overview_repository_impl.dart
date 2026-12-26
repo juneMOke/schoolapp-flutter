@@ -39,6 +39,7 @@ class ExpenseOverviewRepositoryImpl implements ExpenseOverviewRepository {
        _connectivity = connectivity,
        _now = now;
 
+  static const _oneYear = 366;
   static const _unreadable = ServerFailure('Tableau de bord illisible.');
 
   /// La question telle que le serveur la lit. Le jour, la semaine et le mois
@@ -85,7 +86,13 @@ class ExpenseOverviewRepositoryImpl implements ExpenseOverviewRepository {
       try {
         final payload = await _cache.read(schoolId: schoolId, questionKey: key);
         if (payload == null) return Left(failure);
-        return Right(ExpenseOverviewWire.overview(payload).cached());
+        final value = ExpenseOverviewWire.overview(payload);
+        // « Cette année » n'est pas ancrée : passé la rentrée, la photo de
+        // l'an dernier ne répond plus.
+        if (today.difference(value.context.periodStart).inDays > _oneYear) {
+          return Left(failure);
+        }
+        return Right(value.cached());
       } catch (_) {
         return Left(failure);
       }

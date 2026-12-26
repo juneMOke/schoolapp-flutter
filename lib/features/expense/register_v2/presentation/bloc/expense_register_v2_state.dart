@@ -76,17 +76,10 @@ class ExpenseRegisterV2State extends Equatable {
     final view = ExpenseRegisterV2View.compute(
       snapshot: ids == null
           ? snapshot
-          : ExpenseRegisterSnapshot(
-              types: snapshot.types,
-              expenses: [
-                for (final e in snapshot.expenses)
-                  if (ids.contains(e.id)) e,
-              ],
-              usdToCdf: snapshot.usdToCdf,
-              anchor: snapshot.anchor,
-              yearStart: snapshot.yearStart,
-              messageCounts: snapshot.messageCounts,
-            ),
+          : snapshot.withExpenses([
+              for (final e in snapshot.expenses)
+                if (ids.contains(e.id)) e,
+            ]),
       period: period,
       filter: filter,
       today: today,

@@ -154,7 +154,9 @@ class _ExpenseQueueV2ScreenState extends State<ExpenseQueueV2Screen> {
                     kExpenseWriteAccess,
                   ),
                   selection: state.selection,
+                  notes: state.snapshot.declarationNotes,
                   leaving: state.leaving,
+                  sending: state.sending,
                   onSelect: _cubit.toggleOne,
                   onOpen: (expense, {refusing = false}) =>
                       _actions.open(expense, startRefusing: refusing),

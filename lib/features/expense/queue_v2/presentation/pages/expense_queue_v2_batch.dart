@@ -44,22 +44,32 @@ class ExpenseQueueV2Batch {
         answers.where((a) => a == receipt).length;
     final failed =
         asked.length - written.length + count(ExpenseReceipt.refused);
+    final sending = count(ExpenseReceipt.sending);
     final done = [
       for (final (i, e) in written.indexed)
         if (answers[i] == ExpenseReceipt.accepted) e,
     ];
-    if (count(ExpenseReceipt.refused) > 0) await cubit.refresh();
+    final leaving = cubit.concludeAll({
+      for (final (i, e) in written.indexed) e.id: answers[i],
+    }, gesture);
+    if (failed > 0) {
+      await leaving;
+    } else {
+      leaving.ignore();
+    }
     if (!context.mounted) return;
     if (failed > 0) {
       AppSnackBar.showError(
         context,
         failed == asked.length
             ? l10n.expenseQueueBatchNone
-            : l10n.expenseQueueBatchPartial(asked.length - failed, failed),
+            : sending > 0
+            ? l10n.depValBatchMixed(done.length, sending, failed)
+            : l10n.expenseQueueBatchPartial(done.length, failed),
       );
       return;
     }
-    if (count(ExpenseReceipt.sending) case final sending when sending > 0) {
+    if (sending > 0) {
       AppSnackBar.showInfo(context, l10n.depValBatchSending(sending));
       return;
     }

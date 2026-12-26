@@ -36,12 +36,16 @@ class ExpenseRegisterFilter extends Equatable {
   /// renvoi du Tableau de bord.
   final ExpenseFundingSource? source;
 
+  /// Une seule devise : posée par le même renvoi.
+  final String? currency;
+
   const ExpenseRegisterFilter({
     this.typeIds = const {},
     this.status,
     this.visa,
     this.text = '',
     this.source,
+    this.currency,
   });
 
   static const none = ExpenseRegisterFilter();
@@ -53,6 +57,7 @@ class ExpenseRegisterFilter extends Equatable {
       status != null ||
       visa != null ||
       source != null ||
+      currency != null ||
       hasText;
 
   ExpenseRegisterFilter withTypes(Set<String> value) => ExpenseRegisterFilter(
@@ -61,6 +66,7 @@ class ExpenseRegisterFilter extends Equatable {
     visa: visa,
     text: text,
     source: source,
+    currency: currency,
   );
 
   ExpenseRegisterFilter toggleType(String id) => withTypes(
@@ -79,6 +85,7 @@ class ExpenseRegisterFilter extends Equatable {
         visa: visa,
         text: text,
         source: source,
+        currency: currency,
       );
 
   ExpenseRegisterFilter withVisa(ExpenseVisaFilter? value) =>
@@ -88,6 +95,7 @@ class ExpenseRegisterFilter extends Equatable {
         visa: value,
         text: text,
         source: source,
+        currency: currency,
       );
 
   ExpenseRegisterFilter withoutSource() => ExpenseRegisterFilter(
@@ -95,6 +103,15 @@ class ExpenseRegisterFilter extends Equatable {
     status: status,
     visa: visa,
     text: text,
+    currency: currency,
+  );
+
+  ExpenseRegisterFilter withoutCurrency() => ExpenseRegisterFilter(
+    typeIds: typeIds,
+    status: status,
+    visa: visa,
+    text: text,
+    source: source,
   );
 
   ExpenseRegisterFilter withText(String value) => ExpenseRegisterFilter(
@@ -103,6 +120,7 @@ class ExpenseRegisterFilter extends Equatable {
     visa: visa,
     text: value,
     source: source,
+    currency: currency,
   );
 
   /// La tuile qui correspond exactement au statut et au visa choisis (R2).
@@ -123,6 +141,7 @@ class ExpenseRegisterFilter extends Equatable {
       typeIds: typeIds,
       text: text,
       source: source,
+      currency: currency,
       status: off
           ? null
           : switch (tile) {
@@ -149,6 +168,7 @@ class ExpenseRegisterFilter extends Equatable {
     if (status != null && (outside || expense.status != status)) return false;
     if (visa != null && (outside || !visa!.matches(expense))) return false;
     if (source != null && expense.fundingSource != source) return false;
+    if (currency != null && expense.currency != currency) return false;
     if (!hasText) return true;
     return SearchNormalizationHelper.contains(
       [
@@ -166,5 +186,5 @@ class ExpenseRegisterFilter extends Equatable {
   }
 
   @override
-  List<Object?> get props => [typeIds, status, visa, text, source];
+  List<Object?> get props => [typeIds, status, visa, text, source, currency];
 }

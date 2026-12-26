@@ -296,6 +296,10 @@ void main() {
       await OutboxDao(db).markSyncError(await gesture(1), 'refus');
       expect(await receipts.ofLatest('e-1'), ExpenseReceipt.refused);
       await OutboxDao(db).markAcked(await gesture(2));
+      await db.delete('expenses');
+      // Purgée par le serveur (410) : rien n'a été décidé.
+      expect(await receipts.ofLatest('e-1'), ExpenseReceipt.refused);
+      await seed();
       expect(await receipts.ofLatest('e-1'), ExpenseReceipt.accepted);
     });
   });

@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/expense/domain/services/expense_gesture_receipts.dart';
 import 'dart:async';
 
 import 'package:dartz/dartz.dart';
@@ -90,19 +91,27 @@ class ExpenseQueueV2Cubit extends Cubit<ExpenseQueueV2State>
     result.fold((_) {}, _emitReady);
   }
 
-  void _emitReady(ExpenseRegisterSnapshot snapshot) => emit(
-    state.copyWith(
-      status: ExpenseQueueV2Status.ready,
-      snapshot: snapshot,
-      today: _today(),
-      clearFailure: true,
-    ),
-  );
+  /// La page de l'adresse : une file vide n'en a qu'une, elle attend.
+  int? _wantedPage;
+
+  void _emitReady(ExpenseRegisterSnapshot snapshot) {
+    emit(
+      state.copyWith(
+        status: ExpenseQueueV2Status.ready,
+        snapshot: _holding(snapshot),
+        today: _today(),
+        page: _wantedPage,
+        clearFailure: true,
+      ),
+    );
+    _wantedPage = null;
+  }
 
   // ── Lecture ───────────────────────────────────────────────────────────
 
   void ask(ExpenseQueueQuestion question, {int page = 0}) {
     _memory.visaTab = question.tab == ExpenseQueueTab.visa;
+    if (state.status != ExpenseQueueV2Status.ready) _wantedPage = page;
     if (question == state.question && page == state.page) return;
     emit(
       state.copyWith(
@@ -179,8 +188,28 @@ class ExpenseQueueV2Cubit extends Cubit<ExpenseQueueV2State>
 
   // ── Écritures ─────────────────────────────────────────────────────────
 
-  static bool _leaves(ExpenseGesture gesture) =>
-      gesture.decides || gesture == ExpenseGesture.retract;
+  /// Les décisions sans réponse, telles qu'elles étaient : la ligne reste en
+  /// place, éteinte, tant que le serveur n'a rien dit.
+  final Map<String, Expense> _held = {};
+
+  ExpenseRegisterSnapshot _holding(ExpenseRegisterSnapshot snapshot) =>
+      _held.isEmpty
+      ? snapshot
+      : snapshot.withExpenses([
+          for (final e in snapshot.expenses) _held[e.id] ?? e,
+        ]);
+
+  void _hold(Iterable<Expense> expenses) {
+    for (final e in expenses) {
+      _held[e.id] = e;
+    }
+    if (!isClosed) emit(state.copyWith(sending: {..._held.keys}));
+  }
+
+  void _release(Iterable<String> ids) {
+    ids.forEach(_held.remove);
+    if (!isClosed) emit(state.copyWith(sending: {..._held.keys}));
+  }
 
   @override
   Future<Either<Failure, Unit>> applyGesture(
@@ -191,6 +220,7 @@ class ExpenseQueueV2Cubit extends Cubit<ExpenseQueueV2State>
     ExpenseAdvancePayment? advancePayment,
     ExpensePaymentChoice? payment,
   }) async {
+    if (gesture.decides) _hold([expense]);
     final result = await _writes.gesture(
       expense,
       gesture,
@@ -199,20 +229,25 @@ class ExpenseQueueV2Cubit extends Cubit<ExpenseQueueV2State>
       advancePayment: advancePayment,
       payment: payment,
     );
+    // Une décision écrite attend [conclude] ; le reste se montre aussitôt.
+    if (gesture.decides && result.isRight()) return result;
+    if (gesture.decides) _release([expense.id]);
     await _settle({
-      if (result.isRight() && _leaves(gesture)) expense.id: gesture,
+      if (result.isRight() && gesture == ExpenseGesture.retract)
+        expense.id: gesture,
     });
     return result;
   }
 
   /// Un lot : un geste par demande, l'un après l'autre ; un échec n'arrête
-  /// pas les autres. Rend les demandes écrites.
+  /// pas les autres. Rend les demandes écrites, à passer à [concludeAll].
   Future<List<Expense>> applyBatch(
     List<Expense> expenses,
     ExpenseGesture gesture, {
     String note = '',
     String? actorName,
   }) async {
+    _hold(expenses);
     final written = <Expense>[];
     for (final expense in expenses) {
       final result = await _writes.gesture(
@@ -223,8 +258,32 @@ class ExpenseQueueV2Cubit extends Cubit<ExpenseQueueV2State>
       );
       if (result.isRight()) written.add(expense);
     }
-    await _settle({for (final e in written) e.id: gesture});
+    final kept = {for (final e in written) e.id};
+    _release([
+      for (final e in expenses)
+        if (!kept.contains(e.id)) e.id,
+    ]);
     return written;
+  }
+
+  @override
+  Future<void> conclude(
+    String expenseId,
+    ExpenseGesture gesture,
+    ExpenseReceipt receipt,
+  ) => concludeAll({expenseId: receipt}, gesture);
+
+  /// Le mot de la décision ne se montre que sur un accord du serveur ; sans
+  /// réponse, la ligne part sans un mot, et l'accusé dit « en cours ».
+  Future<void> concludeAll(
+    Map<String, ExpenseReceipt> receipts,
+    ExpenseGesture gesture,
+  ) {
+    _release(receipts.keys);
+    return _settle({
+      for (final MapEntry(:key, :value) in receipts.entries)
+        if (value == ExpenseReceipt.accepted) key: gesture,
+    });
   }
 
   /// Les lignes visibles glissent, puis la file se relit.
@@ -243,7 +302,11 @@ class ExpenseQueueV2Cubit extends Cubit<ExpenseQueueV2State>
     result.fold(
       (_) => emit(state.copyWith(leaving: leaving)),
       (snapshot) => emit(
-        state.copyWith(snapshot: snapshot, today: _today(), leaving: leaving),
+        state.copyWith(
+          snapshot: _holding(snapshot),
+          today: _today(),
+          leaving: leaving,
+        ),
       ),
     );
   }

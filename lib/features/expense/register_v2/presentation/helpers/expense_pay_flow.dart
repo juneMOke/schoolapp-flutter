@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/expense/domain/services/expense_tiles.dart';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
@@ -45,6 +46,7 @@ abstract final class ExpensePayFlow {
         monthLabel: (month) => PresenceLabels.month(material, month),
         captureInvoice: captureInvoice,
         onConfirm: onConfirm,
+        cashOnly: type?.code == ExpenseTiles.bankDepositCode,
       ),
     );
   }

@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/expense/domain/entities/expense_enums.dart';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
@@ -9,7 +10,6 @@ import 'package:school_app_flutter/features/auth/presentation/widgets/permission
 import 'package:school_app_flutter/features/expense/domain/entities/expense.dart';
 import 'package:school_app_flutter/core/capture/captured_document.dart';
 import 'package:school_app_flutter/core/money/exchange_rate.dart';
-import 'package:school_app_flutter/features/expense/domain/entities/expense_declaration_draft.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_type.dart';
 import 'package:school_app_flutter/features/expense/domain/repositories/expense_voucher_repository.dart';
 import 'package:school_app_flutter/features/expense/domain/services/expense_declaration_cancellation.dart';
@@ -63,23 +63,15 @@ class ExpenseDeclarationActions {
     permissions: _permissions,
   );
 
-  /// Écrit la déclaration et l'annonce ; rend la dépense écrite, ou `null`.
-  Future<Expense?> declare(ExpenseDeclarationDraft draft) async {
+  /// La déclaration est écrite : on dit ce qui l'attend.
+  void announce(Expense declared) {
     final l10n = AppLocalizations.of(context)!;
-    final result = await host.declare(draft);
-    if (!context.mounted) return null;
-    return result.fold(
-      (_) {
-        AppSnackBar.showError(context, l10n.expenseDeclareFailed);
-        return null;
-      },
-      (declared) {
-        AppSnackBar.showSuccess(
-          context,
-          l10n.expenseToastDeclared(ExpenseMoneyText.of(declared)),
-        );
-        return declared;
-      },
+    final amount = ExpenseMoneyText.of(declared);
+    AppSnackBar.showSuccess(
+      context,
+      declared.visaStatus == ExpenseVisaStatus.pending
+          ? l10n.depToastDeclaredToVisa(amount)
+          : l10n.expenseToastDeclared(amount),
     );
   }
 
@@ -133,6 +125,7 @@ class ExpenseDeclarationActions {
               capturedAt: DateTime.now(),
             ),
     );
+    Expense? declared;
     final form = ExpenseFormV2Dialog.show(
       context,
       ExpenseFormV2Dialog(
@@ -145,11 +138,17 @@ class ExpenseDeclarationActions {
         visaOnDeclare: visaOnDeclare,
         redeclaration: redeclaration,
         cashBalance: (currency) => ExpensePayFlow.balanceOf(context, currency),
+        onConfirm: (outcome) async {
+          if (outcome is! ExpenseFormDeclaration) return false;
+          final result = await host.declare(outcome.draft);
+          declared = result.fold((_) => null, (written) => written);
+          return declared != null;
+        },
       ),
     );
-    final outcome = await form;
+    await form;
     if (!context.mounted) return;
-    if (outcome is ExpenseFormDeclaration) await declare(outcome.draft);
+    if (declared case final written?) announce(written);
   }
 
   /// Rejuge l'annulation **au moment du geste** (F44) : une clôture a pu

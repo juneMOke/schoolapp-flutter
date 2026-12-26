@@ -30,6 +30,9 @@ class ExpenseRegisterSnapshot extends Equatable {
   /// Combien de messages porte le fil de chaque dépense.
   final Map<String, int> messageCounts;
 
+  /// Ce que la caisse a écrit en déclarant : l'accord reçu.
+  final Map<String, String> declarationNotes;
+
   const ExpenseRegisterSnapshot({
     required this.types,
     required this.expenses,
@@ -37,12 +40,24 @@ class ExpenseRegisterSnapshot extends Equatable {
     this.anchor = SchoolYearAnchor.september,
     this.yearStart,
     this.messageCounts = const {},
+    this.declarationNotes = const {},
   });
 
   static const ExpenseRegisterSnapshot empty = ExpenseRegisterSnapshot(
     types: [],
     expenses: [],
   );
+
+  ExpenseRegisterSnapshot withExpenses(List<Expense> expenses) =>
+      ExpenseRegisterSnapshot(
+        types: types,
+        expenses: expenses,
+        usdToCdf: usdToCdf,
+        anchor: anchor,
+        yearStart: yearStart,
+        messageCounts: messageCounts,
+        declarationNotes: declarationNotes,
+      );
 
   ExpenseUsdReader get usdReader => ExpenseUsdReader(usdToCdf);
 
@@ -63,5 +78,6 @@ class ExpenseRegisterSnapshot extends Equatable {
     anchor,
     yearStart,
     messageCounts,
+    declarationNotes,
   ];
 }

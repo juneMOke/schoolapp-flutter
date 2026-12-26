@@ -11,6 +11,9 @@ class ExpenseOverviewState extends Equatable {
   final bool busy;
   final ExpenseOverview? overview;
 
+  /// La période à laquelle [overview] répond.
+  final ExpenseRegisterPeriod? answered;
+
   /// Avec [overview] : la dernière lecture a échoué, ces chiffres datent.
   final Failure? failure;
 
@@ -23,6 +26,7 @@ class ExpenseOverviewState extends Equatable {
     this.cumulative = false,
     this.busy = false,
     this.overview,
+    this.answered,
     this.failure,
     this.local = ExpenseRegisterSnapshot.empty,
   });
@@ -43,6 +47,7 @@ class ExpenseOverviewState extends Equatable {
     DateTime? today,
     bool? busy,
     ExpenseOverview? overview,
+    ExpenseRegisterPeriod? answered,
     Failure? failure,
     ExpenseRegisterSnapshot? local,
     bool clearOverview = false,
@@ -53,6 +58,7 @@ class ExpenseOverviewState extends Equatable {
     today: today ?? this.today,
     busy: busy ?? this.busy,
     overview: clearOverview ? null : overview ?? this.overview,
+    answered: clearOverview ? null : answered ?? this.answered,
     failure: clearFailure ? null : failure ?? this.failure,
     local: local ?? this.local,
   );
@@ -64,6 +70,7 @@ class ExpenseOverviewState extends Equatable {
     today,
     busy,
     overview,
+    answered,
     failure,
     local,
   ];

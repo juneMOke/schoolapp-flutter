@@ -128,7 +128,9 @@ class _SalaryPayDialogState extends State<SalaryPayDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final refusal = _tried
+    // Plus que le reste : cela se voit en tapant, et le bouton se ferme.
+    final over = _paid == null && _cents > _settlement.remainingInCents;
+    final refusal = _tried || over
         ? DisbursePayrollUseCase.refusalOf(widget.order.view, _draft)
         : null;
     final problem =
@@ -149,7 +151,10 @@ class _SalaryPayDialogState extends State<SalaryPayDialog> {
           label: l10n.depSalStamp(MoneyFormat.format(paid.amount)),
           sub: _sub(l10n, paid),
           onDone: () {
-            if (context.mounted) Navigator.of(context).pop(true);
+            if (context.mounted &&
+                (ModalRoute.of(context)?.isCurrent ?? true)) {
+              Navigator.of(context).pop(true);
+            }
           },
         ),
         null => null,
@@ -225,7 +230,7 @@ class _SalaryPayDialogState extends State<SalaryPayDialog> {
                 )
               : l10n.depSalPay,
           icon: SalaryLabels.modeIcon(_mode),
-          onPressed: _busy ? null : _submit,
+          onPressed: _busy || over ? null : _submit,
           fullWidth: false,
         ),
       ],

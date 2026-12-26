@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/expense/domain/services/expense_gesture_receipts.dart';
 import 'package:dartz/dartz.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_payment_choice.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_message.dart';
@@ -28,6 +29,13 @@ abstract interface class ExpenseRegisterHost {
     ExpenseAdvancePayment? advancePayment,
     ExpensePaymentChoice? payment,
   });
+
+  /// Le serveur a répondu à une décision : l'écran la montre.
+  Future<void> conclude(
+    String expenseId,
+    ExpenseGesture gesture,
+    ExpenseReceipt receipt,
+  );
 
   Future<Either<Failure, Unit>> withdraw(Expense expense);
 

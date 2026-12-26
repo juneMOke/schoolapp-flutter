@@ -36,7 +36,8 @@ class ExpenseHero extends StatelessWidget {
   String _detail(AppLocalizations l10n, ExpenseTile tile) {
     final tiles = state.view.tiles;
     final count = tiles[tile]?.count ?? 0;
-    return switch (tile) {
+    final off = tiles[tile]?.offExpenseCount ?? 0;
+    final detail = switch (tile) {
       ExpenseTile.disbursed => l10n.depRegTileDisbursedDetail(count),
       ExpenseTile.toPay => l10n.depRegTileToPayDetail(count),
       ExpenseTile.pending => l10n.depRegTilePendingDetail(count),
@@ -45,6 +46,7 @@ class ExpenseHero extends StatelessWidget {
         tiles[ExpenseTile.flagged]?.count ?? 0,
       ),
     };
+    return off == 0 ? detail : '$detail · ${l10n.depValOffExpense(off)}';
   }
 
   @override
