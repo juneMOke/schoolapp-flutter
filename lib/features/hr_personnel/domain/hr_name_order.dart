@@ -1,5 +1,6 @@
 import 'package:school_app_flutter/core/helpers/search_normalization_helper.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_member.dart';
+import 'package:school_app_flutter/features/staff/domain/services/staff_search_text.dart';
 
 /// L'ordre alphabétique du personnel : nom, puis post-nom, puis prénom — l'ordre
 /// de l'état civil —, sans égard à la casse ni aux accents. « Élongo » se range
@@ -21,6 +22,7 @@ abstract final class HrNameOrder {
     return a.id.compareTo(b.id);
   }
 
-  static String _key(String? value) =>
-      SearchNormalizationHelper.normalize(value?.trim() ?? '');
+  static String _key(String? value) => SearchNormalizationHelper.normalize(
+    StaffSearchText.foldAccents(value?.trim() ?? ''),
+  );
 }
