@@ -52,3 +52,6 @@ app.*.map.json
 
 # Captures du banc screenshot_test (hors CI)
 screenshot_test/goldens/
+
+# TNRA : tout ce que tnra/ produit vit hors du dépôt, sauf ce cache Python
+__pycache__/

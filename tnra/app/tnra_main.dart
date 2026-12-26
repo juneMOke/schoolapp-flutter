@@ -1,0 +1,235 @@
+// Point d'entrée du TNRA : la vraie application, pilotée en HTTP depuis ce
+// poste seulement (127.0.0.1). Il n'est compilé que par `tnra/tnra.sh` ; rien
+// dans `lib/` ne l'importe, il ne part donc jamais dans une version livrée.
+import 'dart:convert';
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:go_router/go_router.dart';
+import 'package:school_app_flutter/core/di/injection.dart';
+import 'package:school_app_flutter/main.dart';
+
+final _size = ValueNotifier<Size>(const Size(1440, 900));
+final _scale = ValueNotifier<double>(1);
+final _boundary = GlobalKey();
+final _errors = <String>[];
+int _pointer = 9000;
+
+/// Une souris à part : celle du poste peut passer au-dessus de la fenêtre.
+const _mouse = 9001;
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final previous = FlutterError.onError;
+  FlutterError.onError = (d) {
+    _errors.add('${d.exceptionAsString()} | ${d.context}');
+    previous?.call(d);
+  };
+  await configureDependencies();
+  runApp(const _Harness());
+  final server = await HttpServer.bind(
+    InternetAddress.loopbackIPv4,
+    int.parse(Platform.environment['TNRA_PORT'] ?? '8798'),
+  );
+  server.listen((r) async {
+    try {
+      final out = await _handle(r.uri.path, r.uri.queryParameters);
+      r.response.headers.contentType = ContentType.text;
+      r.response.add(utf8.encode('$out\n'));
+    } catch (e, s) {
+      r.response.statusCode = 500;
+      r.response.add(
+        utf8.encode('$e\n${s.toString().split('\n').take(6).join('\n')}\n'),
+      );
+    }
+    await r.response.close();
+  });
+}
+
+class _Harness extends StatelessWidget {
+  const _Harness();
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: Listenable.merge([_size, _scale]),
+    builder: (context, _) => Directionality(
+      textDirection: TextDirection.ltr,
+      child: FittedBox(
+        alignment: Alignment.topLeft,
+        child: RepaintBoundary(
+          key: _boundary,
+          child: SizedBox.fromSize(
+            size: _size.value,
+            child: MediaQuery(
+              data: MediaQuery.of(context).copyWith(
+                size: _size.value,
+                textScaler: TextScaler.linear(_scale.value),
+                // Des captures stables, quel que soit le réglage du poste.
+                disableAnimations: true,
+              ),
+              child: const MyApp(),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+RenderRepaintBoundary get _root =>
+    _boundary.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+
+Iterable<Element> _all() sync* {
+  final stack = <Element>[_boundary.currentContext! as Element];
+  while (stack.isNotEmpty) {
+    final e = stack.removeLast();
+    yield e;
+    final kids = <Element>[];
+    e.debugVisitOnstageChildren(kids.add);
+    stack.addAll(kids.reversed);
+  }
+}
+
+typedef _Hit = ({String text, Rect rect, RenderBox box});
+
+List<_Hit> _texts() => [
+  for (final e in _all())
+    if (e.renderObject case final RenderParagraph p
+        when e is RenderObjectElement && p.hasSize && p.attached)
+      (
+        text: p.text.toPlainText(includePlaceholders: false),
+        rect: MatrixUtils.transformRect(
+          p.getTransformTo(_root),
+          Offset.zero & p.size,
+        ),
+        box: p,
+      ),
+];
+
+Future<void> _tapAt(Offset local) async {
+  final g = _root.localToGlobal(local);
+  final id = _pointer++;
+  final b = GestureBinding.instance;
+  b.handlePointerEvent(
+    PointerDownEvent(
+      pointer: id,
+      position: g,
+      device: _mouse,
+      kind: PointerDeviceKind.mouse,
+    ),
+  );
+  await Future<void>.delayed(const Duration(milliseconds: 60));
+  b.handlePointerEvent(
+    PointerUpEvent(
+      pointer: id,
+      position: g,
+      device: _mouse,
+      kind: PointerDeviceKind.mouse,
+    ),
+  );
+  await Future<void>.delayed(const Duration(milliseconds: 500));
+}
+
+String _r(Rect r) =>
+    '${r.left.round()},${r.top.round()} ${r.width.round()}x${r.height.round()}';
+
+Future<String> _handle(String path, Map<String, String> q) async {
+  double d(String k, [double v = 0]) => double.tryParse(q[k] ?? '') ?? v;
+  switch (path) {
+    case '/size':
+      _size.value = Size(d('w', 1440), d('h', 900));
+      _scale.value = d('ts', 1);
+      await Future<void>.delayed(const Duration(milliseconds: 600));
+      return 'ok';
+    case '/go' || '/where' || '/pop':
+      final ctx = _all().firstWhere((e) => GoRouter.maybeOf(e) != null);
+      final router = GoRouter.of(ctx);
+      if (path == '/go') router.go(q['to']!);
+      if (path == '/pop') {
+        final nav = _all().whereType<StatefulElement>().firstWhere(
+          (e) => e.state is NavigatorState,
+        );
+        await (nav.state as NavigatorState).maybePop();
+      }
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+      return '${router.routerDelegate.currentConfiguration.uri}';
+    case '/texts':
+      return _texts()
+          .where((t) => t.text.trim().isNotEmpty)
+          .map((t) => '${_r(t.rect)} | ${t.text.replaceAll('\n', ' ⏎ ')}')
+          .join('\n');
+    case '/tap':
+      if (q.containsKey('x')) {
+        await _tapAt(Offset(d('x'), d('y')));
+        return 'ok';
+      }
+      final w = q['text']!;
+      final exact = _texts().where((t) => t.text.trim() == w).toList();
+      final hits = exact.isNotEmpty
+          ? exact
+          : _texts().where((t) => t.text.contains(w)).toList();
+      if (hits.isEmpty) return 'INTROUVABLE $w';
+      final h = hits[d('n').toInt().clamp(0, hits.length - 1)];
+      h.box.showOnScreen();
+      await Future<void>.delayed(const Duration(milliseconds: 400));
+      final p = h.box;
+      await _tapAt(
+        MatrixUtils.transformRect(
+          p.getTransformTo(_root),
+          Offset.zero & p.size,
+        ).center,
+      );
+      return 'tap ${_r(h.rect)} (${hits.length} trouvés)';
+    case '/type':
+      final fields = [
+        for (final e in _all())
+          if (e is StatefulElement && e.state is EditableTextState)
+            e.state as EditableTextState,
+      ];
+      final f = q.containsKey('n')
+          ? fields[d('n').toInt()]
+          : fields.firstWhere((s) => s.widget.focusNode.hasFocus);
+      f.widget.focusNode.requestFocus();
+      final v = q['text'] ?? '';
+      f.userUpdateTextEditingValue(
+        TextEditingValue(
+          text: v,
+          selection: TextSelection.collapsed(offset: v.length),
+        ),
+        SelectionChangedCause.keyboard,
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 400));
+      return 'ok (${fields.length} champs)';
+    case '/scroll':
+      GestureBinding.instance.handlePointerEvent(
+        PointerScrollEvent(
+          device: _mouse,
+          position: _root.localToGlobal(
+            Offset(
+              d('x', _size.value.width / 2),
+              d('y', _size.value.height / 2),
+            ),
+          ),
+          scrollDelta: Offset(d('dx'), d('dy')),
+        ),
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 400));
+      return 'ok';
+    case '/shot':
+      final img = await _root.toImage(pixelRatio: d('r', 1));
+      final bytes = await img.toByteData(format: ui.ImageByteFormat.png);
+      await File(q['path']!).writeAsBytes(bytes!.buffer.asUint8List());
+      return '${img.width}x${img.height}';
+    // Les squelettes ne bougent pas, animations coupées : seul l'arbre les
+    // distingue d'une page finie.
+    case '/skeletons':
+      return '${_all().where((e) => '${e.widget.runtimeType}'.contains('Skeleton')).length}';
+    case '/errors':
+      final out = _errors.join('\n---\n');
+      _errors.clear();
+      return out.isEmpty ? 'aucune' : out;
+  }
+  return 'inconnu $path';
+}
