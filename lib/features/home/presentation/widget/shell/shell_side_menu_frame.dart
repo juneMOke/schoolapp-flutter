@@ -47,11 +47,10 @@ class _ShellSideMenuFrameState extends State<ShellSideMenuFrame> {
 
   @override
   Widget build(BuildContext context) {
-    // Pas de `LayoutBuilder` ici, pour la même raison que [ShellLayout].
+    // Lue et non mesurée (`LayoutBuilder`) : déplacer la page pendant la mise
+    // en page fait planter toute bulle ou tout menu qu'elle tient ouvert.
     final mode = ShellNavigationMode.forWidth(MediaQuery.sizeOf(context).width);
-    // La page est DÉPLACÉE d'une forme à l'autre, jamais remontée : sa
-    // saisie survit à une rotation qui fait paraître ou partir le menu.
-    final page = KeyedSubtree(key: _pageKey, child: widget.child);
+    final page = _page(besideMenu: !mode.isDrawer);
     if (mode.isDrawer) return page;
     final rail = mode == ShellNavigationMode.rail;
     return ShellNavigationProvider(
@@ -84,10 +83,10 @@ class _ShellSideMenuFrameState extends State<ShellSideMenuFrame> {
                     ? Column(
                         children: [
                           const TopBar(isCompact: false),
-                          Expanded(child: _sized(page, removeTop: true)),
+                          Expanded(child: page),
                         ],
                       )
-                    : _sized(page),
+                    : page,
               ),
             ],
           ),
@@ -97,15 +96,26 @@ class _ShellSideMenuFrameState extends State<ShellSideMenuFrame> {
   }
 
   /// La page, à qui l'on dit la largeur qu'elle occupe vraiment.
-  Widget _sized(Widget page, {bool removeTop = false}) => LayoutBuilder(
-    builder: (context, inner) {
-      final media = MediaQuery.of(context);
-      return MediaQuery(
-        data: media
-            .copyWith(size: Size(inner.maxWidth, media.size.height))
-            .removePadding(removeLeft: true, removeTop: removeTop),
-        child: page,
-      );
-    },
+  ///
+  /// DÉPLACÉE d'une forme à l'autre, jamais remontée : sa saisie survit à une
+  /// rotation qui fait paraître ou partir le menu. La clé est AU-DESSUS du
+  /// `LayoutBuilder`, qui part avec elle : dessous, le déplacement se ferait
+  /// pendant la mise en page. Même arbre avec ou sans menu, pour la même
+  /// raison.
+  Widget _page({required bool besideMenu}) => KeyedSubtree(
+    key: _pageKey,
+    child: LayoutBuilder(
+      builder: (context, inner) {
+        final media = MediaQuery.of(context);
+        return MediaQuery(
+          data: besideMenu
+              ? media
+                    .copyWith(size: Size(inner.maxWidth, media.size.height))
+                    .removePadding(removeLeft: true, removeTop: widget.topBar)
+              : media,
+          child: widget.child,
+        );
+      },
+    ),
   );
 }
