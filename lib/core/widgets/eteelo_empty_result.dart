@@ -24,6 +24,10 @@ class EteeloEmptyResult extends StatelessWidget {
   final bool autofocusPrimaryAction;
   final bool fullWidthCard;
 
+  /// Largeur au-delà de laquelle le texte passe à la ligne ; `null` — le
+  /// défaut — : celle de la carte.
+  final double? messageMaxWidth;
+
   const EteeloEmptyResult({
     super.key,
     required this.label,
@@ -41,6 +45,7 @@ class EteeloEmptyResult extends StatelessWidget {
     this.semanticsLabel,
     this.autofocusPrimaryAction = false,
     this.fullWidthCard = false,
+    this.messageMaxWidth,
   });
 
   @override
@@ -98,11 +103,16 @@ class EteeloEmptyResult extends StatelessWidget {
           ),
           if (description != null && description!.trim().isNotEmpty) ...[
             const SizedBox(height: AppSpacing.sm),
-            Text(
-              description!,
-              textAlign: TextAlign.center,
-              style: AppTypography.bodyMedium.copyWith(
-                color: AppColors.textSecondary,
+            ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: messageMaxWidth ?? double.infinity,
+              ),
+              child: Text(
+                description!,
+                textAlign: TextAlign.center,
+                style: AppTypography.bodyMedium.copyWith(
+                  color: AppColors.textSecondary,
+                ),
               ),
             ),
           ],

@@ -1564,6 +1564,7 @@ class AppDimensions {
 
   // Le Fichier : carte et tableau.
   static const hrFileCardStripe = 4.0;
+  static const hrFileStateTextMax = 460.0;
   static const hrFileSearchMin = 240.0;
   static const hrFileCardAvatar = 58.0;
   static const hrFileCardRing = 2.0;
