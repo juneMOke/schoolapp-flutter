@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/expense/domain/entities/expense_gesture.dart';
 import 'package:school_app_flutter/features/expense/register_v2/domain/expense_register_period.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -50,6 +51,7 @@ class _ExpenseRegisterV2ViewState extends State<ExpenseRegisterV2View> {
   final _listKey = GlobalKey();
   bool _started = false;
   String? _flashId;
+  ExpenseGesture? _flashDone;
   int _flashes = 0;
 
   ExpenseRegisterV2Cubit get _cubit => context.read<ExpenseRegisterV2Cubit>();
@@ -58,10 +60,11 @@ class _ExpenseRegisterV2ViewState extends State<ExpenseRegisterV2View> {
     context,
     host: _cubit,
     online: () => context.read<NetworkStatusCubit>().state,
-    onMoved: (id) {
+    onMoved: (id, {done}) {
       _cubit.reveal(id);
       setState(() {
         _flashId = id;
+        _flashDone = done;
         _flashes++;
       });
     },
@@ -187,6 +190,7 @@ class _ExpenseRegisterV2ViewState extends State<ExpenseRegisterV2View> {
                   messageCounts: state.snapshot.messageCounts,
                   flashId: _flashId,
                   flashTrigger: _flashes,
+                  flashDone: _flashDone,
                 ),
                 onCreate: _actions.create,
                 onPeriod: _cubit.setPeriod,

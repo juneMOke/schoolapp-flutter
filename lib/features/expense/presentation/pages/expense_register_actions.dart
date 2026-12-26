@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/features/expense/presentation/pages/expense_form_actions.dart';
+import 'package:school_app_flutter/features/expense/presentation/bloc/expense_moved.dart';
 import 'package:school_app_flutter/features/expense/presentation/pages/expense_decisions.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
@@ -7,12 +9,9 @@ import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense.dart';
-import 'package:school_app_flutter/features/expense/domain/entities/expense_staff_advance.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_gesture.dart';
-import 'package:school_app_flutter/features/expense/domain/entities/expense_type.dart';
 import 'package:school_app_flutter/features/expense/domain/services/expense_gesture_receipts.dart';
 import 'package:school_app_flutter/features/expense/presentation/bloc/expense_register_host.dart';
-import 'package:school_app_flutter/features/expense/presentation/helpers/expense_form_outcome.dart';
 import 'package:school_app_flutter/features/expense/presentation/helpers/expense_form_seed.dart';
 import 'package:school_app_flutter/features/expense/presentation/pages/expense_declaration_actions.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_attachment.dart';
@@ -20,12 +19,9 @@ import 'package:school_app_flutter/features/expense/register_v2/presentation/hel
 import 'package:school_app_flutter/features/expense/register_v2/domain/expense_payment_request.dart';
 import 'package:school_app_flutter/features/expense/register_v2/presentation/helpers/expense_pay_flow.dart';
 import 'package:school_app_flutter/features/expense/presentation/helpers/expense_labels.dart';
-import 'package:school_app_flutter/features/expense/presentation/helpers/expense_money_text.dart';
 import 'package:school_app_flutter/features/expense/presentation/widgets/detail/expense_detail_outcome.dart';
 import 'package:school_app_flutter/features/expense/presentation/widgets/detail/expense_thread_composer.dart';
-import 'package:school_app_flutter/features/expense/presentation/bridge/expense_staff_advance_bridge.dart';
 import 'package:school_app_flutter/features/expense/register_v2/presentation/helpers/expense_sheet_support_factory.dart';
-import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/form/expense_form_v2_dialog.dart';
 import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/sheet/expense_sheet.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -41,7 +37,7 @@ class ExpenseRegisterActions {
   final ExpenseRegisterHost host;
 
   /// Une dépense vient de bouger ici : l'écran l'éclaire.
-  final ValueChanged<String>? onMoved;
+  final ExpenseMoved? onMoved;
 
   /// Le poste joint-il le serveur, au moment où on le demande : décider
   /// l'exige, imprimer le bon aussi.
@@ -67,122 +63,19 @@ class ExpenseRegisterActions {
     onWritten: notifyLocalWrite,
   );
 
-  Future<void> create() {
-    final snapshot = _cubit.snapshot;
-    return _openForm(
-      ExpenseFormSeed.blank(
-        types: [
-          for (final type in snapshot.activeTypes)
-            if (type.code != ExpenseStaffAdvance.typeCode) type,
-        ],
-        today: DateTime.now(),
-      ),
-    );
-  }
+  ExpenseFormActions get _forms => ExpenseFormActions(
+    context,
+    host: host,
+    onMoved: onMoved,
+    agentName: agentName,
+    onWritten: notifyLocalWrite,
+  );
 
-  Future<void> edit(Expense expense) =>
-      _openForm(ExpenseFormSeed.edit(expense));
+  Future<void> create() => _forms.create();
 
-  /// Une avance au personnel ne se duplique pas (B5) : la copie n'aurait pas
-  /// de bloc R.H. et se paierait sans retenue. Caviardée, elle se reconnaît
-  /// à son type.
-  Future<void> duplicate(Expense expense) async {
-    final type = _cubit.snapshot.typesById[expense.typeId];
-    if (expense.staffAdvance != null ||
-        type?.code == ExpenseStaffAdvance.typeCode) {
-      return;
-    }
-    await _openForm(ExpenseFormSeed.duplicate(expense, today: DateTime.now()));
-  }
+  Future<void> edit(Expense expense) => _forms.edit(expense);
 
-  /// Rend la dépense enregistrée, ou `null` si la saisie a été abandonnée ou
-  /// refusée. [announce] se tait quand un second geste suit — « corriger et
-  /// renvoyer » n'a qu'un accusé, celui du renvoi.
-  Future<Expense?> _openForm(
-    ExpenseFormSeed seed, {
-    bool announce = true,
-  }) async {
-    final cubit = _cubit;
-    final l10n = AppLocalizations.of(context)!;
-    // Une nouvelle demande peut être une avance au personnel : la Paie en
-    // saisit le bloc R.H. (spec « PaieDepBridge »).
-    final bridge = seed.isEdit
-        ? null
-        : ExpenseStaffAdvanceBridge.offeredIn(context);
-    final advanceType = bridge == null
-        ? null
-        : ExpenseStaffAdvanceBridge.typeOf(cubit.snapshot.activeTypes);
-    var bridged = false;
-    final declaration = ExpenseDeclarationActions(context, host: host);
-    Expense? written;
-    final form = ExpenseFormV2Dialog.show(
-      context,
-      ExpenseFormV2Dialog(
-        seed: seed,
-        types: [..._formTypes(seed.typeId), ?advanceType],
-        rate: cubit.snapshot.usdToCdf,
-        today: DateTime.now(),
-        recordedByName: agentName,
-        staffAdvanceTypeId: advanceType?.id,
-        onStaffAdvance: () => bridged = true,
-        captureVoucher: seed.isEdit ? null : declaration.voucherCapture,
-        captureSupporting: ExpenseAttachments.captureFor(
-          context,
-          (l10n) => l10n.depFormSupporting,
-        ),
-        visaOnDeclare: declaration.visaOnDeclare,
-        // « Corriger et renvoyer » tait l'accusé de la correction.
-        resending: seed.isEdit && !announce,
-        cashBalance: (currency) => ExpensePayFlow.balanceOf(context, currency),
-        // Un échec garde le formulaire, et la saisie avec lui.
-        onConfirm: (outcome) async {
-          final result = await switch (outcome) {
-            ExpenseFormRequest(:final draft) => cubit.save(draft),
-            ExpenseFormDeclaration(:final draft) => cubit.declare(draft),
-          };
-          written = result.fold((_) => null, (saved) => saved);
-          return written != null;
-        },
-      ),
-    );
-    final outcome = await form;
-    if (!context.mounted) return null;
-    if (bridged) {
-      final written = await bridge?.request(context) ?? false;
-      if (!written) return null;
-      // La demande est écrite par la Paie : le registre la relit.
-      await cubit.refresh();
-      if (context.mounted) notifyLocalWrite();
-      return null;
-    }
-    final saved = written;
-    if (outcome == null || saved == null) return null;
-    notifyLocalWrite();
-    onMoved?.call(saved.id);
-    if (outcome is ExpenseFormDeclaration) {
-      declaration.announce(saved);
-      return null;
-    }
-    // La pièce suit la demande, et ne la retient pas : son échec se dit seul.
-    if (outcome case ExpenseFormRequest(:final supporting?)) {
-      final attached = await ExpenseAttachments.attach(
-        context,
-        expenseId: saved.id,
-        kind: ExpenseAttachmentKind.supporting,
-        document: supporting,
-      );
-      if (!attached || !context.mounted) return saved;
-    }
-    if (announce) {
-      AppSnackBar.showSuccess(
-        context,
-        seed.isEdit
-            ? l10n.expenseToastUpdated(_name(saved))
-            : l10n.expenseToastCreated(ExpenseMoneyText.of(saved)),
-      );
-    }
-    return saved;
-  }
+  Future<void> duplicate(Expense expense) => _forms.duplicate(expense);
 
   Future<void> open(Expense expense, {bool startRefusing = false}) async {
     final cubit = _cubit;
@@ -254,7 +147,7 @@ class ExpenseRegisterActions {
           case ExpenseDetailChoice.redeclare:
             await ExpenseDeclarationActions(context, host: host).redeclare(
               latest,
-              types: _formTypes(latest.typeId),
+              types: _forms.typesFor(latest.typeId),
               rate: snapshot.usdToCdf,
               recordedByName: agentName,
             );
@@ -291,7 +184,7 @@ class ExpenseRegisterActions {
   }
 
   Future<void> correctAndResend(Expense expense) async {
-    final saved = await _openForm(
+    final saved = await _forms.open(
       ExpenseFormSeed.edit(expense),
       announce: false,
     );
@@ -442,27 +335,6 @@ class ExpenseRegisterActions {
         );
       },
     );
-  }
-
-  /// Les types offerts : actifs, plus celui de la dépense modifiée s'il a été
-  /// masqué depuis — il la nomme encore.
-  /// Les types que le formulaire propose. Une avance au personnel ne se
-  /// dépose que depuis la Paie, avec son bloc R.H. (B5) ; corrigée ici, elle
-  /// garde son type — en changer laisserait le bloc sur une dépense ordinaire.
-  List<ExpenseType> _formTypes(String currentTypeId) {
-    final types = _cubit.snapshot.types;
-    for (final type in types) {
-      if (type.id == currentTypeId &&
-          type.code == ExpenseStaffAdvance.typeCode) {
-        return [type];
-      }
-    }
-    return [
-      for (final type in types)
-        if ((type.active || type.id == currentTypeId) &&
-            type.code != ExpenseStaffAdvance.typeCode)
-          type,
-    ];
   }
 
   static String _name(Expense expense) => expense.number ?? expense.title;

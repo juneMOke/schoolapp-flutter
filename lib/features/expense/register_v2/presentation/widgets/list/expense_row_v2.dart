@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_done_veil.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show RendererBinding;
 import 'package:school_app_flutter/core/components/motion/eteelo_row_motion.dart';
@@ -60,34 +61,50 @@ class _ExpenseRowV2State extends State<ExpenseRowV2> {
   @override
   Widget build(BuildContext context) {
     final flash = widget.scope.flashId == _e.id;
-    return EteeloRowFlash(
-      color: flash ? expenseStatusVisuals(_e.status).color : null,
-      trigger: widget.scope.flashTrigger,
-      child: Material(
-        color: AppColors.surfaceRaised,
-        child: InkWell(
-          onTap: () => widget.scope.onOpen(_e),
-          onHover: (v) => setState(() => _hover = v),
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              border: BorderDirectional(
-                start: BorderSide(
-                  color: ExpenseRowV2.edgeOf(_e),
-                  width: AppDimensions.depRowEdge,
+    final done = flash && !MediaQuery.disableAnimationsOf(context)
+        ? widget.scope.flashDone
+        : null;
+    // L'arbre garde sa forme : la ligne ne perd pas son état.
+    return Stack(
+      fit: StackFit.passthrough,
+      children: [
+        EteeloRowFlash(
+          color: flash ? expenseStatusVisuals(_e.status).color : null,
+          trigger: widget.scope.flashTrigger,
+          child: Material(
+            color: AppColors.surfaceRaised,
+            child: InkWell(
+              onTap: () => widget.scope.onOpen(_e),
+              onHover: (v) => setState(() => _hover = v),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  border: BorderDirectional(
+                    start: BorderSide(
+                      color: ExpenseRowV2.edgeOf(_e),
+                      width: AppDimensions.depRowEdge,
+                    ),
+                    bottom: const BorderSide(color: AppColors.border),
+                  ),
                 ),
-                bottom: const BorderSide(color: AppColors.border),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.md,
+                    vertical: AppSpacing.sm,
+                  ),
+                  child: widget.wide ? _columns(context) : _card(context),
+                ),
               ),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.md,
-                vertical: AppSpacing.sm,
-              ),
-              child: widget.wide ? _columns(context) : _card(context),
             ),
           ),
         ),
-      ),
+        if (done != null)
+          Positioned.fill(
+            child: ExpenseDoneFlash(
+              key: ValueKey(widget.scope.flashTrigger),
+              gesture: done,
+            ),
+          ),
+      ],
     );
   }
 

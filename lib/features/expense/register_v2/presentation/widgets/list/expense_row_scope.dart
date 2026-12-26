@@ -1,5 +1,5 @@
-import 'package:school_app_flutter/features/expense/domain/entities/expense.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_gesture.dart';
+import 'package:school_app_flutter/features/expense/domain/entities/expense.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_staff_advance.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_type.dart';
 import 'package:school_app_flutter/features/expense/domain/services/expense_gesture_policy.dart';
@@ -39,6 +39,9 @@ class ExpenseRowScope {
   final String? flashId;
   final Object? flashTrigger;
 
+  /// Ce que le serveur vient d'accepter sur [flashId], à dire un instant.
+  final ExpenseGesture? flashDone;
+
   const ExpenseRowScope({
     required this.types,
     required this.today,
@@ -50,6 +53,7 @@ class ExpenseRowScope {
     this.messageCounts = const {},
     this.flashId,
     this.flashTrigger,
+    this.flashDone,
   });
 
   ExpenseType? typeOf(Expense expense) => types[expense.typeId];

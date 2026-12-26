@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/expense/presentation/bloc/expense_moved.dart';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
@@ -14,7 +15,7 @@ class ExpenseDecisions {
   final BuildContext context;
   final ExpenseRegisterHost host;
   final bool Function() online;
-  final ValueChanged<String>? onMoved;
+  final ExpenseMoved? onMoved;
   final String? actorName;
 
   /// La pastille de synchro se réveille.
@@ -68,7 +69,10 @@ class ExpenseDecisions {
     final l10n = AppLocalizations.of(context)!;
     if (receipt != null) {
       host.conclude(expense.id, gesture, receipt).ignore();
-      onMoved?.call(expense.id);
+      onMoved?.call(
+        expense.id,
+        done: receipt == ExpenseReceipt.accepted && !stamped ? gesture : null,
+      );
     }
     switch (receipt) {
       case null:

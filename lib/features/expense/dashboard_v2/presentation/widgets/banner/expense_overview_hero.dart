@@ -62,7 +62,7 @@ class ExpenseOverviewHero extends StatelessWidget {
         ),
         if (overview != null) ...[
           gap,
-          ExpenseTileGrid(tiles: _tiles(l10n, overview)),
+          ExpenseTileGrid(stacks: true, tiles: _tiles(l10n, overview)),
         ],
       ],
     );

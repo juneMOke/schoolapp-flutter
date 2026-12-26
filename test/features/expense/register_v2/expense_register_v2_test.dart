@@ -207,6 +207,17 @@ void main() {
       expect(cubit.state.everyDayOpen, isTrue);
     });
 
+    test('une dépense qui vient de bouger ouvre son jour', () async {
+      final cubit = await ready();
+      final day = cubit.state.days.last;
+      expect(cubit.state.isOpen(day), isFalse);
+      cubit.reveal(day.expenses.first.id);
+      expect(cubit.state.isOpen(cubit.state.days.last), isTrue);
+      // Déjà ouvert : elle ne le referme pas.
+      cubit.reveal(day.expenses.first.id);
+      expect(cubit.state.isOpen(cubit.state.days.last), isTrue);
+    });
+
     test('un renvoi ouvre sa liste une fois ; la croix rend la période de la '
         'session', () async {
       memory.handOff(

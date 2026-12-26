@@ -92,12 +92,19 @@ class ExpenseHeroFrame extends StatelessWidget {
 class ExpenseTileGrid extends StatelessWidget {
   final List<Widget> tiles;
 
-  const ExpenseTileGrid({super.key, required this.tiles});
+  /// L'une sous l'autre sur un téléphone, au lieu de deux par deux.
+  final bool stacks;
+
+  const ExpenseTileGrid({super.key, required this.tiles, this.stacks = false});
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
-      final perRow = box.maxWidth >= AppBreakpoints.sideBySideMin ? 4 : 2;
+      final perRow = box.maxWidth >= AppBreakpoints.sideBySideMin
+          ? 4
+          : stacks && box.maxWidth < AppBreakpoints.phoneNarrowMax
+          ? 1
+          : 2;
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
