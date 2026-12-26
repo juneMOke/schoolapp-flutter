@@ -143,6 +143,7 @@ class ShopTodoPanel extends StatelessWidget {
           todo.cancelledCount,
           todo.cancelledReasonCodes.map(l10n.shopSaleReason).toSet().join(', '),
           actions.onCancelled,
+          red: true,
         ),
       if (todo.inventoryGaps > 0)
         point(

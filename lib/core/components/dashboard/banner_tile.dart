@@ -134,18 +134,24 @@ class _BannerTileState extends State<BannerTile> {
             FittedBox(
               fit: BoxFit.scaleDown,
               alignment: AlignmentDirectional.centerStart,
-              child: EtCountUp(
-                value: v.value,
-                format: v.format,
-                duration: motion.figuresMove ? motion.count : Duration.zero,
-                style:
-                    (i == 0
-                            ? AppTypography.headlineLarge
-                            : AppTypography.titleLarge)
-                        .copyWith(
-                          color: AppColors.kubaBannerOn,
-                          fontFeatures: const [FontFeature.tabularFigures()],
-                        ),
+              // Une ligne, toujours : sinon la hauteur intrinsèque compterait
+              // un montant replié, et la tuile garderait un vide dessous.
+              child: DefaultTextStyle.merge(
+                maxLines: 1,
+                softWrap: false,
+                child: EtCountUp(
+                  value: v.value,
+                  format: v.format,
+                  duration: motion.figuresMove ? motion.count : Duration.zero,
+                  style:
+                      (i == 0
+                              ? AppTypography.headlineLarge
+                              : AppTypography.titleLarge)
+                          .copyWith(
+                            color: AppColors.kubaBannerOn,
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                          ),
+                ),
               ),
             ),
           const SizedBox(height: AppSpacing.xs),

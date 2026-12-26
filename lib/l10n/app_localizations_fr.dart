@@ -37956,7 +37956,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get boutiquePosCartHint =>
-      'Touchez un article pour l\'ajouter. Chaque article se rattache à son élève.';
+      'Touchez un article pour l\'ajouter.\nChaque article se rattache à son élève.';
 
   @override
   String boutiquePosLinePrice(int n, String price) {

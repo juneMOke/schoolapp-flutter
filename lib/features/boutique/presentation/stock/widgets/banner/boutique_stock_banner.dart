@@ -6,6 +6,7 @@ import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
+import 'package:school_app_flutter/features/boutique/presentation/v2/boutique_banner_inset.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Le bandeau : titre, actions (à droite dès que la page est large), tuiles
@@ -43,14 +44,7 @@ class BoutiqueStockBanner extends StatelessWidget {
         stripe: false,
         goldFilet: true,
         child: Padding(
-          padding: phone
-              ? EdgeInsets.zero
-              : const EdgeInsets.fromLTRB(
-                  AppDimensions.finFeesBannerInset,
-                  AppDimensions.finFeesBannerTop,
-                  AppDimensions.finFeesBannerInset,
-                  AppDimensions.finFeesBannerInsetV,
-                ),
+          padding: phone ? EdgeInsets.zero : BoutiqueBannerInset.wide,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

@@ -15,6 +15,7 @@ import 'package:school_app_flutter/features/boutique/domain/dash/shop_dashboard.
 import 'package:school_app_flutter/features/boutique/presentation/dash/helpers/shop_dash_address.dart';
 import 'package:school_app_flutter/features/boutique/presentation/dash/helpers/shop_dash_labels.dart';
 import 'package:school_app_flutter/features/boutique/presentation/dash/widgets/banner/shop_dash_tiles.dart';
+import 'package:school_app_flutter/features/boutique/presentation/v2/boutique_banner_inset.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Bloc A : titre, « Nouvelle vente », période, tuiles et onglets. Il reste
@@ -58,46 +59,49 @@ class ShopDashBanner extends StatelessWidget {
     return KubaBanner(
       stripe: false,
       goldFilet: true,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _head(l10n, narrow),
-          const SizedBox(height: AppSpacing.lg),
-          _period(l10n),
-          if (d != null) ...[
+      child: Padding(
+        padding: narrow ? EdgeInsets.zero : BoutiqueBannerInset.wide,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _head(l10n, narrow),
             const SizedBox(height: AppSpacing.lg),
-            ShopDashTiles(dashboard: d, width: width, actions: actions),
-          ],
-          const SizedBox(height: AppSpacing.lg),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: KubaBannerTabs<ShopDashView>(
-              semanticsLabel: l10n.shopDashViewsA11y,
-              expand: narrow,
-              selected: address.view,
-              onSelected: onView,
-              tabs: [
-                KubaBannerTab(
-                  value: ShopDashView.overview,
-                  label: narrow
-                      ? l10n.finDashViewOverviewShort
-                      : l10n.finDashViewOverview,
-                  icon: Icons.grid_view_rounded,
-                ),
-                KubaBannerTab(
-                  value: ShopDashView.journal,
-                  label: narrow
-                      ? l10n.finDashViewJournalShort
-                      : l10n.shopDashJournal,
-                  icon: Icons.receipt_long_outlined,
-                  count: d == null
-                      ? null
-                      : d.tiles.saleCount + d.todo.cancelledCount,
-                ),
-              ],
+            _period(l10n),
+            if (d != null) ...[
+              const SizedBox(height: AppSpacing.lg),
+              ShopDashTiles(dashboard: d, width: width, actions: actions),
+            ],
+            const SizedBox(height: AppSpacing.lg),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: KubaBannerTabs<ShopDashView>(
+                semanticsLabel: l10n.shopDashViewsA11y,
+                expand: narrow,
+                selected: address.view,
+                onSelected: onView,
+                tabs: [
+                  KubaBannerTab(
+                    value: ShopDashView.overview,
+                    label: narrow
+                        ? l10n.finDashViewOverviewShort
+                        : l10n.finDashViewOverview,
+                    icon: Icons.grid_view_rounded,
+                  ),
+                  KubaBannerTab(
+                    value: ShopDashView.journal,
+                    label: narrow
+                        ? l10n.finDashViewJournalShort
+                        : l10n.shopDashJournal,
+                    icon: Icons.receipt_long_outlined,
+                    count: d == null
+                        ? null
+                        : d.tiles.saleCount + d.todo.cancelledCount,
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -171,7 +175,6 @@ class ShopDashBanner extends StatelessWidget {
       children: [
         SegmentedTabFilter<ShopPeriod>(
           semanticsLabel: l10n.finDashPeriodA11y,
-          wrap: true,
           style: kubaBannerSegments,
           selected: address.dashPeriod,
           onSelected: onPeriod,

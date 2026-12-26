@@ -37682,7 +37682,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get boutiquePosCartHint =>
-      'Tap an article to add it. Each article is attached to its student.';
+      'Tap an article to add it.\nEach article is attached to its student.';
 
   @override
   String boutiquePosLinePrice(int n, String price) {

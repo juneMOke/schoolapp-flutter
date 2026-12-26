@@ -7,6 +7,7 @@ import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
+import 'package:school_app_flutter/features/boutique/presentation/v2/boutique_banner_inset.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Bloc A : le titre, l'aide, le panier et le repère de la vente. Sur une
@@ -66,34 +67,39 @@ class PosBanner extends StatelessWidget {
           child: KubaBanner(
             stripe: false,
             goldFilet: true,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (beside)
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(child: head),
-                      const SizedBox(width: AppSpacing.lg),
-                      Flexible(
-                        child: Align(
-                          heightFactor: 1,
-                          alignment: AlignmentDirectional.topEnd,
-                          child: cartButton,
+            child: Padding(
+              padding: phone || low
+                  ? EdgeInsets.zero
+                  : BoutiqueBannerInset.wide,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (beside)
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(child: head),
+                        const SizedBox(width: AppSpacing.lg),
+                        Flexible(
+                          child: Align(
+                            heightFactor: 1,
+                            alignment: AlignmentDirectional.topEnd,
+                            child: cartButton,
+                          ),
                         ),
-                      ),
-                    ],
-                  )
-                else ...[
-                  head,
-                  const SizedBox(height: AppSpacing.md),
-                  cartButton,
+                      ],
+                    )
+                  else ...[
+                    head,
+                    const SizedBox(height: AppSpacing.md),
+                    cartButton,
+                  ],
+                  if (!low) ...[
+                    const SizedBox(height: AppSpacing.md),
+                    KubaBannerPill(icon: Icons.lock_outline, text: _mark(l10n)),
+                  ],
                 ],
-                if (!low) ...[
-                  const SizedBox(height: AppSpacing.md),
-                  KubaBannerPill(icon: Icons.lock_outline, text: _mark(l10n)),
-                ],
-              ],
+              ),
             ),
           ),
         );

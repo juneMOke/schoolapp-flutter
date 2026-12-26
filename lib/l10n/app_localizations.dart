@@ -56081,7 +56081,7 @@ abstract class AppLocalizations {
   /// No description provided for @boutiquePosCartHint.
   ///
   /// In en, this message translates to:
-  /// **'Tap an article to add it. Each article is attached to its student.'**
+  /// **'Tap an article to add it.\nEach article is attached to its student.'**
   String get boutiquePosCartHint;
 
   /// No description provided for @boutiquePosLinePrice.

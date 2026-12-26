@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/charts/chart_height.dart';
@@ -417,10 +419,14 @@ class CycleBarChart extends StatelessWidget {
                     gridData: FlGridData(
                       show: true,
                       drawVerticalLine: false,
-                      horizontalInterval: (topY / gridDivisions).clamp(
-                        1,
-                        double.infinity,
-                      ),
+                      // Le plus grand des deux côtés de l'axe : une annulation
+                      // bien plus forte que les recettes ne doit pas hachurer
+                      // tout le tracé.
+                      horizontalInterval:
+                          (math.max(topY, -_bottomY) / gridDivisions).clamp(
+                            1,
+                            double.infinity,
+                          ),
                       getDrawingHorizontalLine: (_) => const FlLine(
                         color: AppColors.enrollmentStatsChartGrid,
                         strokeWidth: 1,

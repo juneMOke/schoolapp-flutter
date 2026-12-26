@@ -68,9 +68,17 @@ void main() {
   }
 
   for (final e in formats.entries) {
-    testWidgets('${e.key} : rien ne déborde', (tester) async {
-      await check(tester, e.value, 1);
-    });
+    // Au doigt puis à la souris : les cibles n'ont pas la même taille.
+    testWidgets(
+      '${e.key} : rien ne déborde',
+      (tester) async {
+        await check(tester, e.value, 1);
+      },
+      variant: const TargetPlatformVariant({
+        TargetPlatform.android,
+        TargetPlatform.linux,
+      }),
+    );
     testWidgets('${e.key} : les fenêtres tiennent', (tester) async {
       await popins(tester, e.value);
     });

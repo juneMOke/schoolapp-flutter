@@ -19,6 +19,10 @@ class KubaButton extends StatelessWidget {
 
   /// La hauteur de la maquette ; jamais sous 48 au doigt.
   final double height;
+
+  /// Texte à 12, icône et marges serrées (gestes posés dans une carte) ;
+  /// faux par défaut.
+  final bool dense;
   final VoidCallback? onPressed;
 
   const KubaButton({
@@ -28,6 +32,7 @@ class KubaButton extends StatelessWidget {
     this.tone = KubaButtonTone.primary,
     this.busy = false,
     this.height = AppDimensions.finCollectPopinButton,
+    this.dense = false,
     required this.onPressed,
   });
 
@@ -61,7 +66,9 @@ class KubaButton extends StatelessWidget {
               : height,
         ),
         visualDensity: VisualDensity.standard,
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+        padding: EdgeInsets.symmetric(
+          horizontal: dense ? AppSpacing.md : AppSpacing.lg,
+        ),
         side: outline
             ? BorderSide(
                 color: tone == KubaButtonTone.caution
@@ -70,9 +77,9 @@ class KubaButton extends StatelessWidget {
               )
             : null,
         shape: const StadiumBorder(),
-        textStyle: AppTypography.labelLarge.copyWith(
-          fontWeight: FontWeight.w600,
-        ),
+        textStyle:
+            (dense ? AppTypography.labelMedium : AppTypography.labelLarge)
+                .copyWith(fontWeight: FontWeight.w600),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -86,7 +93,12 @@ class KubaButton extends StatelessWidget {
               ),
             )
           else if (icon case final i?)
-            Icon(i, size: AppDimensions.finCollectHeadPadding),
+            Icon(
+              i,
+              size: dense
+                  ? AppDimensions.detailMiniIconSize
+                  : AppDimensions.finCollectHeadPadding,
+            ),
           if (busy || icon != null) const SizedBox(width: AppSpacing.sm),
           Flexible(child: Text(label, textAlign: TextAlign.center)),
         ],

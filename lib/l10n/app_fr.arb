@@ -17203,7 +17203,7 @@
   "boutiquePosCancel": "Annuler",
   "boutiquePosCart": "Panier",
   "boutiquePosClear": "Vider",
-  "boutiquePosCartHint": "Touchez un article pour l'ajouter. Chaque article se rattache à son élève.",
+  "boutiquePosCartHint": "Touchez un article pour l'ajouter.\nChaque article se rattache à son élève.",
   "boutiquePosLinePrice": "{price} × {n}",
   "@boutiquePosLinePrice": {"placeholders": {"n": {"type": "int"}, "price": {"type": "String"}}},
   "boutiquePosLineByLevel": "Prix selon le niveau",

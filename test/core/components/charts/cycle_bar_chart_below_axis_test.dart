@@ -65,4 +65,33 @@ void main() {
     expect(second.fromY, 0);
     expect(second.rodStackItems, isEmpty);
   });
+
+  testWidgets('une annulation bien plus forte que les recettes ne hachure pas '
+      'le trace', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: SizedBox(
+            width: 600,
+            child: CycleBarChart(
+              showBelowAxis: true,
+              items: [
+                BarChartItem(
+                  label: 'lun',
+                  value: 10000,
+                  color: AppColors.enrollmentStatsAccent,
+                  below: 200000,
+                  belowColor: AppColors.error,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final data = tester.widget<BarChart>(find.byType(BarChart)).data;
+    final lines = (data.maxY - data.minY) / data.gridData.horizontalInterval!;
+    expect(lines, lessThanOrEqualTo(10));
+  });
 }

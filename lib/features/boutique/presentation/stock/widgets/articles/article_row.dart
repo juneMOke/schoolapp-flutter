@@ -222,6 +222,7 @@ class ArticleRow extends StatelessWidget {
           ),
         EteeloRowEyeButton(
           tooltip: l10n.boutiqueStockOpenSheet(article.label),
+          rowIsTarget: true,
           onPressed: () => gestures.open(article),
         ),
       ],

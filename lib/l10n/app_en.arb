@@ -17158,7 +17158,7 @@
   "boutiquePosCancel": "Cancel",
   "boutiquePosCart": "Cart",
   "boutiquePosClear": "Clear",
-  "boutiquePosCartHint": "Tap an article to add it. Each article is attached to its student.",
+  "boutiquePosCartHint": "Tap an article to add it.\nEach article is attached to its student.",
   "boutiquePosLinePrice": "{price} × {n}",
   "@boutiquePosLinePrice": {"placeholders": {"n": {"type": "int"}, "price": {"type": "String"}}},
   "boutiquePosLineByLevel": "Price by level",

@@ -174,6 +174,7 @@ class ArticleCard extends StatelessWidget {
                   icon: Icons.download_rounded,
                   tone: KubaButtonTone.outline,
                   height: AppDimensions.boutiqueStockButton,
+                  dense: true,
                   onPressed: receive,
                 ),
               if (count != null)
@@ -182,6 +183,7 @@ class ArticleCard extends StatelessWidget {
                   icon: Icons.checklist_rounded,
                   tone: KubaButtonTone.outline,
                   height: AppDimensions.boutiqueStockButton,
+                  dense: true,
                   onPressed: count,
                 ),
             ],
