@@ -1,45 +1,26 @@
 import 'package:dartz/dartz.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:school_app_flutter/core/money/money.dart';
-import 'package:school_app_flutter/features/staff/domain/entities/staff_contract.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_dossier_snapshot.dart';
-import 'package:school_app_flutter/features/staff/domain/entities/staff_enums.dart';
-import 'package:school_app_flutter/features/staff/presentation/pages/staff_contract_form_page.dart';
-import 'package:school_app_flutter/features/staff/domain/entities/staff_contract_draft.dart';
-import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 import '../../staff_builders.dart';
 import 'staff_agent_harness.dart';
-import 'package:school_app_flutter/core/offline/record_sync_state.dart';
+import 'staff_agent_page_test.dart' show contract, fullAgent;
 
-const _contract = StaffContract(
-  id: 'c-1',
-  staffMemberId: 'm-1',
-  kind: StaffContractKind.permanent,
-  effectiveFrom: '2025-09-01',
-  recordedAt: '2025-09-01T08:00:00Z',
-  syncState: RecordSyncState.synced,
-  amount: Money(32000, 'USD'),
-);
-
+/// La fiche, les contrats et les pièces ont chacun leur droit.
 void main() {
   final getIt = GetIt.instance;
   late StaffAgentHarness h;
-  final agent = member(
-    'm-1',
-    contracts: [period(StaffContractKind.permanent, from: '2025-09-01')],
-  );
 
   setUpAll(StaffAgentHarness.registerFallbacks);
   setUp(() {
     (h = StaffAgentHarness()).register(getIt);
+    when(() => h.load(any())).thenAnswer((_) async => Right(fullAgent()));
     when(
       () => h.loadContracts('m-1'),
-    ).thenAnswer((_) async => const Right([_contract]));
-    when(() => h.loadDossier('m-1')).thenAnswer(
+    ).thenAnswer((_) async => const Right([contract]));
+    when(() => h.loadDossier(any())).thenAnswer(
       (_) async => Right(
         StaffDossierSnapshot(
           types: documentTypes,
@@ -50,140 +31,101 @@ void main() {
   });
   tearDown(() async => getIt.reset());
 
-  Future<void> contractsOf(WidgetTester tester, List<String> perms) async {
-    await h.pump(tester, member: agent, permissions: perms);
-    await StaffAgentHarness.openStep(tester, 'Poste & contrat');
+  Future<void> open(
+    WidgetTester tester,
+    String step,
+    List<String> perms,
+  ) async {
+    await h.pump(
+      tester,
+      member: fullAgent(),
+      permissions: ['hr.staff.read', ...perms],
+    );
+    await StaffAgentHarness.openStep(tester, step);
   }
 
-  Future<void> documentsOf(WidgetTester tester, List<String> perms) async {
-    await h.pump(tester, member: agent, permissions: perms);
-    await StaffAgentHarness.openStep(tester, 'Diplômes & pièces');
-  }
+  testWidgets('sans hr.pay.read : la frise, jamais un montant', (tester) async {
+    await open(tester, 'Poste & contrat', const ['hr.pay.write']);
 
-  group('contrats', () {
-    testWidgets('sans hr.pay.read : la frise, jamais un montant', (
-      tester,
-    ) async {
-      await contractsOf(tester, const ['hr.staff.read', 'hr.pay.write']);
-
-      expect(find.text('Depuis le 01/09/2025'), findsOneWidget);
-      expect(find.textContaining('Salaire'), findsNothing);
-      expect(find.text('Nouveau contrat'), findsOneWidget);
-      // Corriger exige de voir ce qu'on corrige.
-      expect(find.text('Corriger'), findsNothing);
-    });
-
-    testWidgets('sans hr.pay.write : lecture seule', (tester) async {
-      await contractsOf(tester, const ['hr.staff.read', 'hr.pay.read']);
-
-      expect(find.textContaining('Salaire'), findsOneWidget);
-      expect(find.text('Nouveau contrat'), findsNothing);
-      expect(find.text('Corriger'), findsNothing);
-    });
-
-    testWidgets('lecture et écriture : poser et corriger', (tester) async {
-      await contractsOf(tester, const [
-        'hr.staff.read',
-        'hr.pay.read',
-        'hr.pay.write',
-      ]);
-
-      expect(find.text('Nouveau contrat'), findsOneWidget);
-      expect(find.text('Corriger'), findsOneWidget);
-    });
+    expect(find.text('Depuis le 01/09/2025'), findsOneWidget);
+    expect(find.textContaining('320'), findsNothing);
+    expect(find.textContaining('Salaire de base mensuel'), findsNothing);
+    expect(find.text('Annuler cette période'), findsNothing);
+    expect(find.text('Modifier le profil'), findsNothing);
+    verifyNever(() => h.loadContracts(any()));
   });
 
-  group('pièces', () {
-    testWidgets('sans hr.document.read : verser, jamais voir', (tester) async {
-      await documentsOf(tester, const ['hr.staff.read', 'hr.document.write']);
+  testWidgets('hr.pay.read seul : lecture seule', (tester) async {
+    await open(tester, 'Poste & contrat', const ['hr.pay.read']);
 
-      expect(find.text('Remplacer'), findsOneWidget);
-      expect(find.text('Voir'), findsNothing);
-    });
-
-    testWidgets('sans hr.document.write : voir, jamais verser', (tester) async {
-      await documentsOf(tester, const ['hr.staff.read', 'hr.document.read']);
-
-      expect(find.text('Voir'), findsOneWidget);
-      expect(find.text('Verser'), findsNothing);
-      expect(find.text('Remplacer'), findsNothing);
-    });
-
-    testWidgets('ni l un ni l autre : aucun bloc de pièces', (tester) async {
-      await documentsOf(tester, const ['hr.staff.read']);
-
-      expect(find.text('Pièces du dossier'), findsNothing);
-    });
+    expect(find.textContaining('320,00'), findsWidgets);
+    expect(find.text('Annuler cette période'), findsNothing);
+    expect(find.text('Modifier le profil'), findsNothing);
   });
 
-  group('correction', () {
-    Future<StaffContractFormResult?> openCorrection(
-      WidgetTester tester, {
-      Size size = const Size(1280, 900),
-    }) async {
-      await tester.binding.setSurfaceSize(size);
-      addTearDown(() => tester.binding.setSurfaceSize(null));
-      StaffContractFormResult? result;
-      await tester.pumpWidget(
-        MaterialApp(
-          locale: const Locale('fr'),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: Builder(
-            builder: (context) => TextButton(
-              onPressed: () async => result = await StaffContractFormPage.open(
-                context,
-                initial: const StaffContractDraft(
-                  kind: StaffContractKind.vacataire,
-                  payMode: StaffPayMode.hourly,
-                  effectiveFrom: '2025-09-01',
-                  amount: '5',
-                  reason: 'Doublon',
-                ),
-                correcting: true,
-              ),
-              child: const Text('ouvrir'),
-            ),
-          ),
-        ),
-      );
-      await tester.tap(find.text('ouvrir'));
-      await tester.pumpAndSettle();
-      return result;
-    }
+  testWidgets('la paie sans la fiche : le contrat seul se saisit', (
+    tester,
+  ) async {
+    await open(tester, 'Poste & contrat', const [
+      'hr.pay.read',
+      'hr.pay.write',
+    ]);
+    expect(find.text('Annuler cette période'), findsOneWidget);
 
-    testWidgets('à 360 dp, les deux boutons tiennent', (tester) async {
-      await openCorrection(tester, size: const Size(360, 640));
+    await tester.tap(find.text('Modifier le profil'));
+    await StaffAgentHarness.settle(tester);
+    expect(find.text('À compter du *'), findsWidgets);
+    expect(find.text('Choisissez une catégorie'), findsNothing);
+    expect(
+      find.text('Matières enseignées', findRichText: true),
+      findsOneWidget,
+    );
+    expect(find.text('Ajouter une matière…'), findsNothing);
+  });
 
-      expect(tester.takeException(), isNull);
-      expect(find.text('Annuler seulement'), findsOneWidget);
-      expect(find.text('Remplacer la période'), findsOneWidget);
-    });
+  testWidgets('annuler une période se confirme', (tester) async {
+    await open(tester, 'Poste & contrat', const [
+      'hr.pay.read',
+      'hr.pay.write',
+    ]);
+    await tester.ensureVisible(find.text('Annuler cette période'));
+    await tester.tap(find.text('Annuler cette période'));
+    await StaffAgentHarness.settle(tester);
+    expect(find.text('Annuler cette période ?'), findsOneWidget);
+    await tester.tap(find.text('Revenir'));
+    await StaffAgentHarness.settle(tester);
+    verifyNever(() => h.correctContract(any(), reason: any(named: 'reason')));
+  });
 
-    testWidgets('re-toucher le statut choisi garde le mode de paiement', (
+  testWidgets('la fiche sans la paie : aucun salaire à la création', (
+    tester,
+  ) async {
+    await h.pump(
       tester,
-    ) async {
-      await openCorrection(tester);
+      permissions: const ['hr.staff.read', 'hr.staff.write'],
+    );
+    expect(find.text('Continuer'), findsOneWidget);
+    verifyNever(() => h.loadContracts(any()));
+  });
 
-      await tester.tap(find.text('Vacataire').first);
-      await tester.pump();
-      await tester.tap(find.text('Remplacer la période'));
-      await tester.pumpAndSettle();
+  testWidgets('sans hr.document.read : verser, jamais voir', (tester) async {
+    await open(tester, 'Diplômes & pièces', const ['hr.document.write']);
 
-      expect(find.text('Champ requis'), findsNothing);
-      expect(find.byType(StaffContractFormPage), findsNothing);
-    });
+    expect(find.text('Remplacer'), findsOneWidget);
+    expect(find.text('Voir'), findsNothing);
+  });
 
-    testWidgets('annuler seulement se confirme', (tester) async {
-      await openCorrection(tester);
+  testWidgets('sans hr.document.write : voir, jamais verser', (tester) async {
+    await open(tester, 'Diplômes & pièces', const ['hr.document.read']);
 
-      await tester.tap(find.text('Annuler seulement'));
-      await tester.pumpAndSettle();
-      expect(find.text('Annuler cette période ?'), findsOneWidget);
+    expect(find.text('Voir'), findsOneWidget);
+    expect(find.text('Numériser'), findsNothing);
+    expect(find.text('Remplacer'), findsNothing);
+  });
 
-      await tester.tap(find.text('Revenir'));
-      await tester.pumpAndSettle();
-      expect(find.byType(StaffContractFormPage), findsOneWidget);
-    });
+  testWidgets('ni l un ni l autre : aucun bloc de pièces', (tester) async {
+    await open(tester, 'Diplômes & pièces', const []);
+
+    expect(find.text('Pièces administratives'), findsNothing);
   });
 }

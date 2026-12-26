@@ -1,118 +1,177 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/components/motion/et_rise_in.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/geo/address_geo_catalog.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/features/staff/domain/entities/staff_member_draft.dart';
-import 'package:school_app_flutter/features/staff/presentation/bloc/staff_agent_state.dart';
+import 'package:school_app_flutter/core/widgets/content_max_width.dart';
+import 'package:school_app_flutter/features/staff/presentation/bloc/staff_agent_cubit.dart';
+import 'package:school_app_flutter/features/staff/presentation/helpers/staff_step_style.dart';
 import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_address_step.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_agent_notices.dart';
 import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_diplomas_step.dart';
 import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_identity_step.dart';
 import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_job_step.dart';
-import 'package:school_app_flutter/core/components/status/eteelo_notice.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_section_title.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/contract/staff_contract_block.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/documents/staff_dossier_panel.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// Le contenu de l'étape courante, défilant, précédé — après une tentative —
-/// du nombre de champs à corriger.
-class StaffAgentBody extends StatelessWidget {
+/// La section courante, défilante, sous sa navigation. En changer la remonte
+/// en haut, l'annonce au lecteur d'écran et y porte le focus.
+class StaffAgentBody extends StatefulWidget {
   final StaffAgentState state;
   final AddressGeoCatalog? catalog;
   final String today;
-  final ValueChanged<StaffMemberDraft Function(StaffMemberDraft)> onChanged;
+  final Widget navigation;
 
-  /// Ce qui suit une étape hors saisie, par étape : les contrats sous
-  /// « Poste », les pièces sous « Diplômes » — des gestes à part, pas des
-  /// champs de la fiche.
-  final Map<int, Widget> appendices;
-
-  /// Consultation sur grand écran : les quatre étapes à la fois, sur deux
-  /// colonnes, au lieu d'une étape à la fois.
-  final bool wholeFile;
+  /// Le bandeau, quand la hauteur manque (téléphone couché, clavier ouvert) :
+  /// il défile avec la section au lieu de lui prendre sa place.
+  final Widget? header;
 
   const StaffAgentBody({
     super.key,
     required this.state,
     required this.catalog,
     required this.today,
-    required this.onChanged,
-    this.appendices = const {},
-    this.wholeFile = false,
+    required this.navigation,
+    this.header,
   });
 
-  Widget _step(int index) => switch (index) {
-    0 => StaffIdentityStep(state: state, onChanged: onChanged),
-    1 => StaffAddressStep(state: state, catalog: catalog, onChanged: onChanged),
-    2 => StaffJobStep(state: state, today: today, onChanged: onChanged),
-    _ => StaffDiplomasStep(state: state, onChanged: onChanged),
-  };
+  @override
+  State<StaffAgentBody> createState() => _StaffAgentBodyState();
+}
 
-  /// Une étape et ce qui la suit (contrats, pièces).
-  Widget _section(int index) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      KeyedSubtree(key: ValueKey('staff-step-$index'), child: _step(index)),
-      if (appendices[index] case final appendix?) ...[
-        const SizedBox(height: AppSpacing.lg),
-        appendix,
-      ],
-      const SizedBox(height: AppSpacing.lg),
-    ],
-  );
-
-  /// L'identité et l'adresse à gauche, le poste et les diplômes à droite.
-  Widget _wholeFile() => SingleChildScrollView(
-    padding: const EdgeInsets.all(AppSpacing.lg),
-    child: Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(
-          maxWidth: AppDimensions.staffFileViewMaxWidth,
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(child: Column(children: [_section(0), _section(1)])),
-            const SizedBox(width: AppSpacing.lg),
-            Expanded(child: Column(children: [_section(2), _section(3)])),
-          ],
-        ),
-      ),
-    ),
+class _StaffAgentBodyState extends State<StaffAgentBody> {
+  final ScrollController _scroll = ScrollController();
+  final FocusNode _focus = FocusNode(
+    debugLabel: 'staff-section',
+    skipTraversal: true,
   );
 
   @override
-  Widget build(BuildContext context) {
-    if (wholeFile) return _wholeFile();
-    final l10n = AppLocalizations.of(context)!;
-    final stepErrors =
-        state.visibleErrors.keys
-            .where((field) => field.step == state.step)
-            .length +
-        (state.step == StaffAgentState.jobStep
-            ? state.visibleContractErrors.length
-            : 0);
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            maxWidth: AppDimensions.staffAgentBodyMaxWidth,
+  void dispose() {
+    _scroll.dispose();
+    _focus.dispose();
+    super.dispose();
+  }
+
+  @override
+  void didUpdateWidget(covariant StaffAgentBody oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.state.step == widget.state.step) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (_scroll.hasClients) _scroll.jumpTo(0);
+      _focus.requestFocus();
+      final l10n = AppLocalizations.of(context)!;
+      unawaited(
+        SemanticsService.sendAnnouncement(
+          View.of(context),
+          l10n.hrAgentSectionOf(
+            StaffStepStyle.titles(l10n)[widget.state.step],
+            widget.state.step + 1,
+            StaffAgentState.stepCount,
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (stepErrors > 0)
-                EteeloNotice.error(l10n.staffErrorsToFix(stepErrors)),
-              KeyedSubtree(
-                key: ValueKey('staff-step-${state.step}'),
-                child: _step(state.step),
-              ),
-              if (appendices[state.step] case final appendix?) ...[
-                const SizedBox(height: AppSpacing.lg),
-                appendix,
-              ],
-            ],
-          ),
+          Directionality.of(context),
         ),
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final state = widget.state;
+    return SingleChildScrollView(
+      controller: _scroll,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          widget.header ?? const SizedBox.shrink(),
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.lg,
+              vertical: AppSpacing.xl,
+            ),
+            child: _content(context, state),
+          ),
+        ],
       ),
     );
+  }
+
+  Widget _content(BuildContext context, StaffAgentState state) =>
+      ContentMaxWidth(
+        maxWidth: AppDimensions.staffAgentBodyMaxWidth,
+        heightFactor: 1,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            widget.navigation,
+            const SizedBox(height: AppSpacing.lg),
+            StaffAgentNotices(state: state),
+            Focus(
+              focusNode: _focus,
+              autofocus: true,
+              child: EtRiseIn(
+                key: ValueKey('staff-step-${state.step}'),
+                duration: AppMotion.stepSlide,
+                offset: const Offset(0, AppDimensions.staffRise),
+                curve: AppMotion.glide,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    StaffSectionTitle(state: state),
+                    const SizedBox(height: AppSpacing.lg),
+                    ..._section(context, state),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+
+  List<Widget> _section(BuildContext context, StaffAgentState state) {
+    final cubit = context.read<StaffAgentCubit>();
+    // Annuler ou renvoyer une période est un geste à part : en saisie, il se
+    // mêlerait à ce qui n'est pas encore enregistré.
+    final gestures =
+        !state.isEditable &&
+        !state.saving &&
+        state.rights.canWriteContract(hasContract: true);
+    return switch (state.step) {
+      0 => [StaffIdentityStep(state: state, onChanged: cubit.updateDraft)],
+      1 => [
+        StaffAddressStep(
+          state: state,
+          catalog: widget.catalog,
+          onChanged: cubit.updateDraft,
+        ),
+      ],
+      2 => [
+        StaffJobStep(
+          state: state,
+          today: widget.today,
+          onChanged: cubit.updateDraft,
+        ),
+        const SizedBox(height: AppSpacing.sectionGap),
+        StaffContractBlock(
+          state: state,
+          today: widget.today,
+          onChanged: cubit.updateContract,
+          onCancel: gestures ? (c) => unawaited(cubit.cancelContract(c)) : null,
+          onRetry: gestures ? (c) => unawaited(cubit.retryContract(c)) : null,
+        ),
+      ],
+      _ => [
+        StaffDiplomasStep(state: state, onChanged: cubit.updateDraft),
+        StaffDossierPanel(state: state, today: widget.today),
+      ],
+    };
   }
 }

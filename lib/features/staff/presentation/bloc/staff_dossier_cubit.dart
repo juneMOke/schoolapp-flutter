@@ -10,14 +10,17 @@ class StaffDossierCubit extends Cubit<StaffDossierState> {
   final LoadStaffDossierUseCase _load;
   final AddStaffDocumentUseCase _add;
   final OpenStaffDocumentUseCase _open;
+  final RetryStaffDocumentUseCase _retry;
 
   StaffDossierCubit({
     required LoadStaffDossierUseCase load,
     required AddStaffDocumentUseCase add,
     required OpenStaffDocumentUseCase open,
+    required RetryStaffDocumentUseCase retry,
   }) : _load = load,
        _add = add,
        _open = open,
+       _retry = retry,
        super(const StaffDossierState());
 
   /// Relit le dossier. Une lecture ratée le laisse tel quel — rien n'est
@@ -47,6 +50,7 @@ class StaffDossierCubit extends Cubit<StaffDossierState> {
         state.copyWith(
           busy: false,
           outcome: StaffDocumentOutcome.saveFailed,
+          outcomeCode: rawCode,
           failure: failure,
         ),
       );
@@ -54,8 +58,67 @@ class StaffDossierCubit extends Cubit<StaffDossierState> {
     }
     await load(staffMemberId);
     if (isClosed) return false;
-    emit(state.copyWith(busy: false, outcome: StaffDocumentOutcome.saved));
+    emit(
+      state.copyWith(
+        busy: false,
+        outcome: StaffDocumentOutcome.saved,
+        outcomeCode: rawCode,
+      ),
+    );
     return true;
+  }
+
+  /// Création : la fiche n'existe pas encore, la pièce attend en mémoire.
+  void hold(String rawCode, CapturedDocument document) => emit(
+    state.copyWith(
+      held: {...state.held, rawCode: document},
+      outcome: StaffDocumentOutcome.saved,
+      outcomeCode: rawCode,
+    ),
+  );
+
+  /// La fiche vient d'être écrite : les pièces retenues sont versées, une à
+  /// une. Celle qui échoue le dit et redevient manquante.
+  Future<void> releaseHeld(String staffMemberId) async {
+    for (final MapEntry(key: rawCode, value: document)
+        in state.held.entries.toList()) {
+      final result = await _add(staffMemberId, rawCode, document);
+      if (isClosed) continue;
+      result.fold(
+        (failure) => emit(
+          state.copyWith(
+            outcome: StaffDocumentOutcome.saveFailed,
+            outcomeCode: rawCode,
+            failure: failure,
+          ),
+        ),
+        (_) {},
+      );
+    }
+    if (isClosed) return;
+    emit(state.copyWith(held: const {}));
+    await load(staffMemberId);
+  }
+
+  /// « Réessayer » une pièce refusée.
+  Future<void> retry(StaffDocument document) async {
+    if (state.busy) return;
+    emit(state.copyWith(busy: true));
+    final result = await _retry(document.id);
+    if (isClosed) return;
+    await load(document.staffMemberId);
+    if (isClosed) return;
+    final failure = result.fold((f) => f, (_) => null);
+    emit(
+      state.copyWith(
+        busy: false,
+        outcome: failure == null
+            ? StaffDocumentOutcome.retried
+            : StaffDocumentOutcome.saveFailed,
+        outcomeCode: document.rawCode,
+        failure: failure,
+      ),
+    );
   }
 
   /// Les octets de [document], ou `null` — l'échec s'annonce par l'état.

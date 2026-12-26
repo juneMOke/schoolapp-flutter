@@ -58,6 +58,9 @@ class StaffMember extends Equatable {
 
   final RecordSyncState syncState;
 
+  /// Pourquoi le serveur a refusé la fiche.
+  final String? syncError;
+
   const StaffMember({
     required this.id,
     required this.lastName,
@@ -82,6 +85,7 @@ class StaffMember extends Equatable {
     this.branches = const [],
     this.diplomas = const [],
     this.contracts = const [],
+    this.syncError,
   });
 
   /// La même fiche, portant [periods] pour frise — celle du serveur, complétée
@@ -110,6 +114,7 @@ class StaffMember extends Equatable {
     diplomas: diplomas,
     contracts: periods,
     syncState: syncState,
+    syncError: syncError,
   );
 
   /// Le matricule à montrer : celui du serveur, à défaut le provisoire.
@@ -150,5 +155,6 @@ class StaffMember extends Equatable {
     diplomas,
     contracts,
     syncState,
+    syncError,
   ];
 }

@@ -41,7 +41,8 @@ import 'package:school_app_flutter/features/staff/data/sync/staff_contract_outbo
 import 'package:school_app_flutter/features/staff/domain/repositories/staff_contract_repository.dart';
 import 'package:school_app_flutter/features/staff/domain/usecases/staff_contract_use_cases.dart';
 import 'package:school_app_flutter/features/staff/domain/usecases/staff_creation_draft_use_cases.dart';
-import 'package:school_app_flutter/features/staff/presentation/bloc/staff_contracts_cubit.dart';
+import 'package:school_app_flutter/features/staff/presentation/bloc/staff_agent_ports.dart';
+import 'package:school_app_flutter/features/staff/presentation/bloc/staff_creation_draft_keeper.dart';
 import 'package:get_it/get_it.dart';
 import 'package:school_app_flutter/core/di/offline_modules/payroll_di.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_member_sync_dao.dart';
@@ -113,6 +114,7 @@ void registerStaffOffline(GetIt getIt) {
       types: getIt<StaffDocumentTypeDao>(),
       syncMeta: getIt<SyncMetaDao>(),
       currentUser: getIt<CurrentUserContext>(),
+      ids: getIt<IdGenerator>(),
       syncEngine: getIt<SyncEngine>(),
     ),
   );
@@ -157,6 +159,9 @@ void registerStaffOffline(GetIt getIt) {
   );
   getIt.registerFactory<CorrectStaffContractUseCase>(
     () => CorrectStaffContractUseCase(getIt<StaffContractRepository>()),
+  );
+  getIt.registerFactory<RetryStaffContractUseCase>(
+    () => RetryStaffContractUseCase(getIt<StaffContractRepository>()),
   );
   getIt.registerFactory<SyncStaffPullsUseCase>(
     () => SyncStaffPullsUseCase(getIt<PullCoordinator>()),
@@ -309,11 +314,22 @@ void registerStaffOffline(GetIt getIt) {
     () =>
         HrStaffListReportCubit(getReport: getIt<GetHrStaffListReportUseCase>()),
   );
-  getIt.registerFactory<StaffContractsCubit>(
-    () => StaffContractsCubit(
-      load: getIt<LoadStaffContractsUseCase>(),
-      add: getIt<AddStaffContractUseCase>(),
-      correct: getIt<CorrectStaffContractUseCase>(),
+  // Page agent : ce qu'elle lit et écrit, une instance par page (le gardien
+  // du brouillon porte la saisie en cours).
+  getIt.registerFactory<StaffAgentPorts>(
+    () => StaffAgentPorts(
+      saveMember: getIt<SaveStaffMemberUseCase>(),
+      loadMember: getIt<LoadStaffMemberUseCase>(),
+      loadContracts: getIt<LoadStaffContractsUseCase>(),
+      addContract: getIt<AddStaffContractUseCase>(),
+      correctContract: getIt<CorrectStaffContractUseCase>(),
+      retryContract: getIt<RetryStaffContractUseCase>(),
+      drafts: StaffCreationDraftKeeper(
+        load: getIt<LoadStaffCreationDraftUseCase>(),
+        save: getIt<SaveStaffCreationDraftUseCase>(),
+        clear: getIt<ClearStaffCreationDraftUseCase>(),
+      ),
+      source: getIt<StaffSnapshotSource>(),
     ),
   );
 

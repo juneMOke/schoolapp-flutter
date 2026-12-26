@@ -26,6 +26,8 @@ class StaffMemberInputDto {
   final String? address;
   final String category;
   final String jobTitle;
+
+  /// `null` : le serveur garde le sien. Vide : il l'efface.
   final String? grade;
   final String entryDate;
   final List<String> branches;
@@ -54,6 +56,30 @@ class StaffMemberInputDto {
     this.branches = const [],
     this.diplomas = const [],
   });
+
+  /// La même fiche sous un autre identifiant.
+  StaffMemberInputDto withId(String id) => StaffMemberInputDto(
+    id: id,
+    lastName: lastName,
+    middleName: middleName,
+    firstName: firstName,
+    sex: sex,
+    birthDate: birthDate,
+    phoneNumber: phoneNumber,
+    email: email,
+    city: city,
+    district: district,
+    municipality: municipality,
+    neighborhood: neighborhood,
+    address: address,
+    category: category,
+    jobTitle: jobTitle,
+    grade: grade,
+    entryDate: entryDate,
+    branches: branches,
+    diplomas: diplomas,
+    clientUpdatedAt: clientUpdatedAt,
+  );
 
   Map<String, dynamic> toJson() => {
     'id': id,
@@ -120,7 +146,11 @@ class StaffMemberInputDto {
       address: raw.text('address'),
       category: required['category']!,
       jobTitle: required['jobTitle']!,
-      grade: raw.text('grade'),
+      // Pas `text()` : il confondrait « effacer » (vide) et « garder » (null).
+      grade: switch (raw['grade']) {
+        final String grade => grade.trim(),
+        _ => null,
+      },
       entryDate: entryDate,
       branches: raw.texts('branches'),
       diplomas: [

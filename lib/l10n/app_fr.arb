@@ -7873,10 +7873,6 @@
   "@staffFieldNeighborhood": {
     "description": "Champ de l'adresse."
   },
-  "staffFieldAddress": "Complément",
-  "@staffFieldAddress": {
-    "description": "Champ libre de l'adresse."
-  },
   "staffFieldAddressPlaceholder": "N° et avenue, repère…",
   "@staffFieldAddressPlaceholder": {
     "description": "Indice du complément d'adresse."
@@ -7930,22 +7926,6 @@
       }
     }
   },
-  "staffFieldBranches": "Matières",
-  "@staffFieldBranches": {
-    "description": "Matières qu'un enseignant déclare."
-  },
-  "staffBranchAdd": "Ajouter une matière",
-  "@staffBranchAdd": {
-    "description": "Champ d'ajout d'une matière."
-  },
-  "staffBranchPlaceholder": "Ex. Mathématiques",
-  "@staffBranchPlaceholder": {
-    "description": "Indice du champ matière."
-  },
-  "staffBranchAddAction": "Ajouter",
-  "@staffBranchAddAction": {
-    "description": "Bouton d'ajout d'une matière."
-  },
   "staffValueNotSet": "Non renseigné",
   "@staffValueNotSet": {
     "description": "Valeur absente en consultation."
@@ -7964,10 +7944,6 @@
   },
   "staffFieldDiplomaLevel": "Niveau",
   "@staffFieldDiplomaLevel": {
-    "description": "Champ d'un diplôme."
-  },
-  "staffFieldDiplomaTitle": "Intitulé",
-  "@staffFieldDiplomaTitle": {
     "description": "Champ d'un diplôme."
   },
   "staffFieldDiplomaInstitution": "Établissement",
@@ -8009,10 +7985,6 @@
   "staffFieldDiplomaIncomplete": "Un diplôme doit avoir un niveau et un intitulé",
   "@staffFieldDiplomaIncomplete": {
     "description": "Erreur d'un diplôme à moitié rempli."
-  },
-  "staffDuplicateWarning": "Un agent porte déjà ce nom complet — vérifiez qu'il ne s'agit pas d'un doublon.",
-  "@staffDuplicateWarning": {
-    "description": "Avertissement non bloquant d'homonymie."
   },
   "staffErrorsToFix": "{count, plural, =1{1 champ à corriger} other{{count} champs à corriger}}",
   "@staffErrorsToFix": {
@@ -8108,63 +8080,7 @@
   "@communicationEditorDiscardMessage": {
     "description": "Confirmation d'abandon : communiqué non enregistré."
   },
-  "staffBlockContract": "Contrat",
-  "@staffBlockContract": {
-    "description": "Bloc des contrats de la fiche agent."
-  },
-  "staffBlockContractHint": "Un nouveau contrat prend la suite du précédent à sa date d'effet ; le précédent reste dans l'historique.",
-  "@staffBlockContractHint": {
-    "description": "Sous-titre du bloc des contrats."
-  },
-  "staffContractAdd": "Nouveau contrat",
-  "@staffContractAdd": {
-    "description": "Bouton : poser un contrat à compter d'une date."
-  },
-  "staffContractAddTitle": "Nouveau contrat",
-  "@staffContractAddTitle": {
-    "description": "Titre de la page de pose d'un contrat."
-  },
-  "staffContractAddSubmit": "Poser le contrat",
-  "@staffContractAddSubmit": {
-    "description": "Valider la pose d'un contrat."
-  },
-  "staffContractCorrect": "Corriger",
-  "@staffContractCorrect": {
-    "description": "Corriger une période de contrat saisie par erreur."
-  },
-  "staffContractCorrectTitle": "Corriger une période",
-  "@staffContractCorrectTitle": {
-    "description": "Titre de la page de correction."
-  },
-  "staffContractCorrectSubmit": "Remplacer la période",
-  "@staffContractCorrectSubmit": {
-    "description": "Valider la correction avec un remplaçant."
-  },
-  "staffContractCancelOnly": "Annuler seulement",
-  "@staffContractCancelOnly": {
-    "description": "Corriger sans remplaçant : la période était un doublon."
-  },
-  "staffInitialContractHint": "Facultatif : choisissez un statut pour poser le contrat avec la fiche. Sans statut, l'agent est enregistré « contrat à poser ».",
   "staffInitialContractNoRight": "Le contrat sera posé par la personne qui gère la paie, une fois la fiche enregistrée.",
-  "staffContractSectionKind": "Statut",
-  "staffContractSectionPay": "Rémunération",
-  "staffContractSectionPeriod": "Période",
-  "staffContractPayPending": "Choisissez d'abord un statut : la rémunération en dépend.",
-  "staffContractPayModeHint": "À l'heure : un taux par heure prestée. Forfait mensuel : un montant fixe chaque mois.",
-  "staffContractPeriodHint": "Sans date de fin, il reste en vigueur jusqu'au contrat suivant.",
-  "staffContractRecap": "Sera posé : {summary}",
-  "@staffContractRecap": {
-    "placeholders": {
-      "summary": {
-        "type": "String"
-      }
-    }
-  },
-  "staffInitialContractSkip": "Enregistrer sans contrat",
-  "staffContractNoneYet": "Aucun contrat : l'agent est « contrat à poser ».",
-  "@staffContractNoneYet": {
-    "description": "Frise vide."
-  },
   "staffContractCurrent": "En vigueur",
   "@staffContractCurrent": {
     "description": "Marque de la période en vigueur aujourd'hui."
@@ -8199,37 +8115,13 @@
       }
     }
   },
-  "staffContractAmountRequired": "Le montant est obligatoire pour ce contrat.",
-  "@staffContractAmountRequired": {
-    "description": "Montant manquant."
-  },
   "staffContractAmountInvalid": "Montant invalide.",
   "@staffContractAmountInvalid": {
     "description": "Montant illisible."
   },
-  "staffContractSecopeRequired": "Le matricule SECOPE est obligatoire.",
-  "@staffContractSecopeRequired": {
-    "description": "Matricule manquant."
-  },
   "staffContractEndBeforeStart": "La fin précède le début.",
   "@staffContractEndBeforeStart": {
     "description": "Fin avant début."
-  },
-  "staffContractReasonRequired": "Dites ce qui était faux.",
-  "@staffContractReasonRequired": {
-    "description": "Motif de correction manquant."
-  },
-  "staffContractPermanentHint": "Salarié de l'école, payé au mois.",
-  "@staffContractPermanentHint": {
-    "description": "Aide du statut permanent."
-  },
-  "staffContractVacataireHint": "Payé aux heures ou au forfait mensuel.",
-  "@staffContractVacataireHint": {
-    "description": "Aide du statut vacataire."
-  },
-  "staffContractConventionneHint": "Pris en charge par l'État (SECOPE), prime locale possible.",
-  "@staffContractConventionneHint": {
-    "description": "Aide du statut conventionné."
   },
   "staffContractSaved": "Contrat enregistré sur la tablette.",
   "@staffContractSaved": {
@@ -8238,38 +8130,6 @@
   "staffContractSaveFailed": "Le contrat n'a pas pu être enregistré.",
   "@staffContractSaveFailed": {
     "description": "Échec d'écriture locale."
-  },
-  "staffFieldPayMode": "Mode de paiement",
-  "@staffFieldPayMode": {
-    "description": "Champ du mode de paiement d'un vacataire."
-  },
-  "staffPayModeHourly": "À l'heure",
-  "@staffPayModeHourly": {
-    "description": "Vacataire payé à l'heure."
-  },
-  "staffPayModeFlat": "Forfait mensuel",
-  "@staffPayModeFlat": {
-    "description": "Vacataire payé au forfait."
-  },
-  "staffFieldEffectiveFrom": "Prend effet le",
-  "@staffFieldEffectiveFrom": {
-    "description": "Date d'effet."
-  },
-  "staffFieldEndsOn": "Se termine le (facultatif)",
-  "@staffFieldEndsOn": {
-    "description": "Date de fin."
-  },
-  "staffFieldSalary": "Salaire mensuel",
-  "@staffFieldSalary": {
-    "description": "Montant d'un permanent."
-  },
-  "staffFieldHourlyRate": "Taux horaire",
-  "@staffFieldHourlyRate": {
-    "description": "Montant d'un vacataire à l'heure."
-  },
-  "staffFieldMonthlyFlat": "Forfait mensuel",
-  "@staffFieldMonthlyFlat": {
-    "description": "Montant d'un vacataire au forfait."
   },
   "staffFieldBonusCurrency": "Devise de la prime",
   "staffFieldCurrency": "Devise",
@@ -8280,91 +8140,9 @@
   "@staffFieldSecope": {
     "description": "Matricule d'un conventionné."
   },
-  "staffFieldBonus": "Prime locale (facultative)",
-  "@staffFieldBonus": {
-    "description": "Prime d'un conventionné."
-  },
-  "staffFieldCorrectionReason": "Motif de la correction",
-  "@staffFieldCorrectionReason": {
-    "description": "Ce qui était faux."
-  },
-  "staffPaySalary": "Salaire : {amount}",
-  "@staffPaySalary": {
-    "description": "Montant affiché d'un permanent.",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "staffPayHourlyRate": "Taux horaire : {amount}",
-  "@staffPayHourlyRate": {
-    "description": "Montant affiché d'un vacataire à l'heure.",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "staffPayMonthlyFlat": "Forfait : {amount}",
-  "@staffPayMonthlyFlat": {
-    "description": "Montant affiché d'un vacataire au forfait.",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "staffPaySecope": "SECOPE : {number}",
-  "@staffPaySecope": {
-    "description": "Matricule affiché.",
-    "placeholders": {
-      "number": {
-        "type": "String"
-      }
-    }
-  },
-  "staffPayBonus": "Prime : {amount}",
-  "@staffPayBonus": {
-    "description": "Prime affichée.",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "staffBlockDossier": "Pièces du dossier",
-  "@staffBlockDossier": {
-    "description": "Bloc des pièces de la page agent."
-  },
-  "staffBlockDossierHint": "Celles que le contrat exige, puis les autres",
-  "@staffBlockDossierHint": {
-    "description": "Sous-titre du bloc des pièces."
-  },
   "staffDossierUnknown": "Le référentiel des pièces n'est pas encore arrivé sur la tablette.",
   "@staffDossierUnknown": {
     "description": "Référentiel absent."
-  },
-  "staffDocumentRequired": "Exigée",
-  "@staffDocumentRequired": {
-    "description": "Pièce exigée par le contrat."
-  },
-  "staffDocumentOptional": "Facultative",
-  "@staffDocumentOptional": {
-    "description": "Pièce non exigée."
-  },
-  "staffDocumentMissing": "À verser",
-  "@staffDocumentMissing": {
-    "description": "Pièce manquante."
-  },
-  "staffDocumentFiled": "Versée le {date}",
-  "@staffDocumentFiled": {
-    "description": "Pièce versée et accusée.",
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
   },
   "staffDocumentRejected": "Refusée : {reason}",
   "@staffDocumentRejected": {
@@ -8379,34 +8157,13 @@
   "@staffDocumentWaitingMember": {
     "description": "Pièce bloquée par une fiche pas encore accusée."
   },
-  "staffDocumentPending": "En attente d'envoi",
-  "@staffDocumentPending": {
-    "description": "Pièce versée sur la tablette, pas encore envoyée."
-  },
   "staffDocumentView": "Voir",
   "@staffDocumentView": {
     "description": "Ouvrir une pièce."
   },
-  "staffDocumentAdd": "Verser",
-  "@staffDocumentAdd": {
-    "description": "Verser une pièce manquante."
-  },
   "staffDocumentReplace": "Remplacer",
   "@staffDocumentReplace": {
     "description": "Verser une nouvelle version d'une pièce."
-  },
-  "staffDocumentCaptureTitle": "Verser : {label}",
-  "@staffDocumentCaptureTitle": {
-    "description": "Titre de la feuille de capture.",
-    "placeholders": {
-      "label": {
-        "type": "String"
-      }
-    }
-  },
-  "staffDocumentSaved": "Pièce enregistrée sur la tablette.",
-  "@staffDocumentSaved": {
-    "description": "Confirmation d'un versement."
   },
   "staffDocumentSaveFailed": "La pièce n'a pas pu être enregistrée.",
   "@staffDocumentSaveFailed": {
@@ -10705,6 +10462,158 @@
   "hrAgentNotFoundTitle": "Agent introuvable",
   "hrAgentNotFoundMessage": "Cette fiche n'est pas dans le fichier du personnel de la tablette : l'agent a pu être retiré, ou le lien vient d'une autre école.",
   "hrAgentNotFoundAction": "Retour au personnel",
+  "hrAgentStep": "Étape {step}",
+  "@hrAgentStep": { "placeholders": { "step": { "type": "int" } } },
+  "hrAgentStepOf": "Étape {step} sur {total}",
+  "@hrAgentStepOf": { "placeholders": { "step": { "type": "int" }, "total": { "type": "int" } } },
+  "hrAgentSectionOf": "{section}, section {step} sur {total}",
+  "@hrAgentSectionOf": { "placeholders": { "section": { "type": "String" }, "step": { "type": "int" }, "total": { "type": "int" } } },
+  "hrAgentToFix": "à corriger",
+  "hrAgentSectionsLabel": "Sections du dossier",
+  "hrAgentIdentityPhrase": "Qui est l’agent et comment le joindre",
+  "hrAgentAddressPhrase": "Où il habite à Kinshasa",
+  "hrAgentJobPhrase": "Sa fonction à l’école et comment il est payé",
+  "hrAgentDocumentsPhrase": "Sa formation et son dossier administratif",
+  "hrAgentFormerNumber": "ex-{number}",
+  "@hrAgentFormerNumber": { "placeholders": { "number": { "type": "String" } } },
+  "hrAgentRetry": "Réessayer",
+  "hrAgentRefused": "Fiche refusée par le serveur : {reason}",
+  "@hrAgentRefused": { "placeholders": { "reason": { "type": "String" } } },
+  "hrAgentSeniorityLabel": "Ancienneté",
+  "hrAgentYears": "{count, plural, =0{0 an} =1{1 an} other{{count} ans}}",
+  "@hrAgentYears": { "placeholders": { "count": { "type": "int" } } },
+  "hrAgentMonths": "{count} mois",
+  "@hrAgentMonths": { "placeholders": { "count": { "type": "int" } } },
+  "hrAgentLastNameHint": "Mbuyi",
+  "hrAgentMiddleNameHint": "Kalombo",
+  "hrAgentFirstNameHint": "Jean-Pierre",
+  "hrAgentOptional": "facultatif",
+  "hrAgentDuplicateName": "Un agent porte déjà ce nom : {name} ({details}). Vérifiez qu’il ne s’agit pas d’un doublon avant de continuer.",
+  "@hrAgentDuplicateName": { "placeholders": { "name": { "type": "String" }, "details": { "type": "String" } } },
+  "hrAgentDuplicatePhone": "Un agent a déjà ce numéro de téléphone : {name} ({details}). Vérifiez qu’il ne s’agit pas d’un doublon avant de continuer.",
+  "@hrAgentDuplicatePhone": { "placeholders": { "name": { "type": "String" }, "details": { "type": "String" } } },
+  "hrAgentPostalCode": "Code postal · {code}",
+  "@hrAgentPostalCode": { "placeholders": { "code": { "type": "String" } } },
+  "hrAgentPostalCodeNone": "Aucun code postal pour « autres ».",
+  "hrAgentPickDistrict": "Sélectionnez un district",
+  "hrAgentPickMunicipality": "Sélectionnez une commune",
+  "hrAgentPickNeighborhood": "Sélectionnez un quartier",
+  "hrAgentAddressExtra": "Adresse complémentaire",
+  "hrAgentPickCategory": "Choisissez une catégorie",
+  "hrAgentBranches": "Matières enseignées",
+  "hrAgentBranchFirst": "Tapez les premières lettres : math, fran, chim…",
+  "hrAgentBranchMore": "Ajouter une matière…",
+  "hrAgentBranchKeepTyping": "Encore une lettre pour afficher les matières…",
+  "hrAgentBranchFree": "Ajouter « {text} »",
+  "@hrAgentBranchFree": { "placeholders": { "text": { "type": "String" } } },
+  "hrAgentBranchRemove": "Retirer {name}",
+  "@hrAgentBranchRemove": { "placeholders": { "name": { "type": "String" } } },
+  "hrAgentContractBlock": "Statut du contrat & rémunération",
+  "hrAgentContractBlockHint": "Le statut détermine le mode de paie et les pièces exigées au dossier",
+  "hrAgentVacataire": "Vacataire / Prestataire",
+  "hrAgentPermanentPhrase": "Salarié de l’école, payé au mois sur un salaire de base.",
+  "hrAgentVacatairePhrase": "Payé aux heures réellement prestées (Pointage) ou au forfait.",
+  "hrAgentConventionnePhrase": "Pris en charge par l’État (matricule SECOPE) ; l’école verse une prime locale.",
+  "hrAgentSalary": "Salaire de base mensuel",
+  "hrAgentHourlyRate": "Taux horaire",
+  "hrAgentFlat": "Forfait mensuel",
+  "hrAgentPayMode": "Mode de rémunération",
+  "hrAgentMode": "Mode",
+  "hrAgentHours": "Heures prestées",
+  "hrAgentPerHour": "{amount} / heure",
+  "@hrAgentPerHour": { "placeholders": { "amount": { "type": "String" } } },
+  "hrAgentHoursInfo": "Les heures seront reprises automatiquement du Pointage pour la paie.",
+  "hrAgentBonus": "Prime locale de l’école",
+  "hrAgentPayrollInfo": "Primes, avances et retenues (IPR, CNSS) se gèrent dans le sous-module Paie.",
+  "hrAgentSalaryRequired": "Salaire de base requis",
+  "hrAgentRateRequired": "Taux horaire requis",
+  "hrAgentFlatRequired": "Forfait requis",
+  "hrAgentSecopeRequired": "Matricule SECOPE requis",
+  "hrAgentEffectiveFrom": "À compter du",
+  "hrAgentEndsOn": "Fin prévue",
+  "hrAgentPayWarning": "La paie de {month} sera calculée en entier sur ce contrat.",
+  "@hrAgentPayWarning": { "placeholders": { "month": { "type": "String" } } },
+  "hrAgentCorrectionInfo": "Un contrat commence déjà à cette date : il sera corrigé, pas ajouté.",
+  "hrAgentCorrectionReason": "Motif de la correction",
+  "hrAgentAmountsHidden": "Ce compte ne voit pas la rémunération.",
+  "hrAgentAmountsMissing": "Rémunération pas encore reçue sur cette tablette.",
+  "hrAgentNoContract": "Aucun contrat posé. Utilisez « Modifier le profil » pour en poser un.",
+  "hrAgentNoContractRead": "Aucun contrat posé : la personne qui gère la paie s’en charge.",
+  "hrAgentHistory": "Historique du contrat",
+  "hrAgentHistoryEntry": "Entrée — {job}, {contract}",
+  "@hrAgentHistoryEntry": { "placeholders": { "job": { "type": "String" }, "contract": { "type": "String" } } },
+  "hrAgentHistoryChange": "Changement de statut → {contract}",
+  "@hrAgentHistoryChange": { "placeholders": { "contract": { "type": "String" } } },
+  "hrAgentHistoryTerms": "Nouvelles conditions — {contract}",
+  "@hrAgentHistoryTerms": { "placeholders": { "contract": { "type": "String" } } },
+  "hrAgentPeriodUpcoming": "À venir",
+  "hrAgentPeriodCorrected": "Corrigée",
+  "hrAgentPeriodReason": "Motif : {reason}",
+  "@hrAgentPeriodReason": { "placeholders": { "reason": { "type": "String" } } },
+  "hrAgentPeriodCancel": "Annuler cette période",
+  "hrAgentDiplomaTitle": "Intitulé / option",
+  "hrAgentDiplomasNone": "Aucun diplôme renseigné. Utilisez « Modifier le profil » pour en ajouter.",
+  "hrAgentDocuments": "Pièces administratives",
+  "hrAgentDocumentsHint": "Chaque pièce se synchronise séparément",
+  "hrAgentFileComplete": "Dossier administratif complet",
+  "hrAgentFileMissing": "{count, plural, =1{1 pièce manquante} other{{count} pièces manquantes}}",
+  "@hrAgentFileMissing": { "placeholders": { "count": { "type": "int" } } },
+  "hrAgentFileFor": "Pièces exigées pour un agent {contract} — {done} sur {total} au dossier.",
+  "@hrAgentFileFor": { "placeholders": { "contract": { "type": "String" }, "done": { "type": "int" }, "total": { "type": "int" } } },
+  "hrAgentFileForAll": "Pièces exigées de tout agent — {done} sur {total} au dossier.",
+  "@hrAgentFileForAll": { "placeholders": { "done": { "type": "int" }, "total": { "type": "int" } } },
+  "hrAgentDocumentMissing": "Manquante",
+  "hrAgentDocumentScanned": "Numérisée le {date}",
+  "@hrAgentDocumentScanned": { "placeholders": { "date": { "type": "String" } } },
+  "hrAgentDocumentImported": "Importée le {date}",
+  "@hrAgentDocumentImported": { "placeholders": { "date": { "type": "String" } } },
+  "hrAgentDocumentImportedFile": "Importée le {date} · {file}",
+  "@hrAgentDocumentImportedFile": { "placeholders": { "date": { "type": "String" }, "file": { "type": "String" } } },
+  "hrAgentDocumentRefused": "{details} — envoi refusé, la pièce reste sur la tablette",
+  "@hrAgentDocumentRefused": { "placeholders": { "details": { "type": "String" } } },
+  "hrAgentDocumentHeld": "Jointe : elle sera versée avec la fiche",
+  "hrAgentDocumentImport": "Importer un fichier",
+  "hrAgentDocumentScan": "Numériser",
+  "hrAgentDocumentAdded": "{document} ajoutée au dossier",
+  "@hrAgentDocumentAdded": { "placeholders": { "document": { "type": "String" } } },
+  "hrAgentDocumentRetried": "{document} remise en file d’envoi",
+  "@hrAgentDocumentRetried": { "placeholders": { "document": { "type": "String" } } },
+  "hrAgentHelpIdentity": "Carte d’électeur, passeport ou permis en cours de validité.",
+  "hrAgentHelpDiploma": "Le diplôme du niveau le plus élevé déclaré.",
+  "hrAgentHelpAppointment": "Signée par le promoteur ou la direction.",
+  "hrAgentHelpDecree": "L’acte de l’État qui porte le matricule SECOPE.",
+  "hrAgentHelpEmployment": "Signé par l’agent et par l’école.",
+  "hrAgentHelpService": "Précise le volume horaire ou le forfait.",
+  "hrAgentPickContractFirst": "Choisissez d’abord le statut du contrat (étape 3).",
+  "hrAgentCamera": "Numérisation",
+  "hrAgentCameraTip": "Posez la pièce à plat, bien éclairée, les quatre coins dans le cadre",
+  "hrAgentCameraShoot": "Capturer",
+  "hrAgentCameraRetake": "Reprendre",
+  "hrAgentCameraAttach": "Joindre au dossier",
+  "hrAgentCameraOff": "Caméra indisponible",
+  "hrAgentCameraOffMessage": "Importez la pièce depuis un fichier de l’appareil.",
+  "hrAgentCameraFailed": "La photo n’a pas pu être prise. Réessayez.",
+  "hrAgentCameraPreview": "Photo de la pièce",
+  "hrAgentClose": "Fermer",
+  "hrAgentContinue": "Continuer",
+  "hrAgentViewing": "Consultation",
+  "hrAgentStepDone": "Étape complétée",
+  "hrAgentToComplete": "{count, plural, =1{1 champ à compléter} other{{count} champs à compléter}}",
+  "@hrAgentToComplete": { "placeholders": { "count": { "type": "int" } } },
+  "hrAgentDraft": "Brouillon",
+  "hrAgentUnsaved": "Modifications non enregistrées",
+  "hrAgentUnchanged": "Aucun changement à enregistrer",
+  "hrAgentContractFailed": "La fiche est enregistrée, mais pas le contrat. Réessayez : votre saisie est gardée.",
+  "hrAgentLeaveTitle": "Quitter la création ?",
+  "hrAgentLeaveMessage": "L’agent n’est pas encore enregistré. Le brouillon reste sur cette tablette, pour votre compte seulement ; les photos de pièces, elles, seront à reprendre.",
+  "hrAgentLeaveKeep": "Garder le brouillon",
+  "hrAgentLeaveDiscard": "Abandonner",
+  "hrAgentLeaveStay": "Continuer la saisie",
+  "hrAgentDraftRestored": "Brouillon repris : votre saisie précédente est là.",
+  "hrAgentDraftOffered": "Une création restée en brouillon attend sur cette tablette.",
+  "hrAgentDraftRestart": "Recommencer",
+  "hrAgentDraftResume": "Reprendre",
+  "hrAgentDraftDelete": "Supprimer",
   "hrDashboardSubtitleBare": "Qui travaille à l'école",
   "hrRosterLoading": "Chargement de la liste du personnel",
   "hrRosterColumnAgent": "Agent",

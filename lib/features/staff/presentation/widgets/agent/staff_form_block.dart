@@ -1,72 +1,70 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_elevation.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
+import 'package:school_app_flutter/features/staff/presentation/helpers/staff_step_style.dart';
 
-/// Un bloc de formulaire : médaillon et filet à la couleur de l'étape, titre,
-/// sous-titre, puis les champs.
+/// Un bloc de la page agent : un bandeau à la teinte de sa section — filet,
+/// médaillon, titre — puis son contenu.
 class StaffFormBlock extends StatelessWidget {
   final String title;
   final String? subtitle;
   final IconData icon;
-  final Color color;
+  final StaffStepStyle style;
   final List<Widget> children;
 
   const StaffFormBlock({
     super.key,
     required this.title,
     required this.icon,
-    required this.color,
+    required this.style,
     required this.children,
     this.subtitle,
   });
 
-  static const double _stripeWidth = 4;
-
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
+    final compact =
+        MediaQuery.sizeOf(context).width < AppBreakpoints.dataTableCardsMax;
+    final side = compact ? AppSpacing.lg : AppDimensions.staffBlockPadding;
+    return DecoratedBox(
+      decoration: const BoxDecoration(
         color: AppColors.surfaceRaised,
-        borderRadius: AppRadius.brLg,
-        border: Border.all(color: AppColors.border),
+        borderRadius: AppRadius.brCard,
+        boxShadow: AppElevation.shadowRaised,
       ),
-      clipBehavior: Clip.antiAlias,
-      // Le filet se pose en `Positioned` : un `IntrinsicHeight` le calerait
-      // sur la hauteur du bloc, mais les rangées de champs mesurent leur
-      // largeur (`LayoutBuilder`), ce qu'une mesure intrinsèque interdit.
-      child: Stack(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.lg + _stripeWidth,
-              AppSpacing.lg,
-              AppSpacing.lg,
-              AppSpacing.lg,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _Heading(
-                  title: title,
-                  subtitle: subtitle,
-                  icon: icon,
-                  color: color,
+      child: ClipRRect(
+        borderRadius: AppRadius.brCard,
+        child: DecoratedBox(
+          position: DecorationPosition.foreground,
+          decoration: BoxDecoration(
+            borderRadius: AppRadius.brCard,
+            border: Border.all(color: AppColors.border),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _Heading(
+                title: title,
+                subtitle: subtitle,
+                icon: icon,
+                style: style,
+                side: side,
+              ),
+              Padding(
+                padding: EdgeInsets.all(side),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: children,
                 ),
-                const SizedBox(height: AppSpacing.lg),
-                ...children,
-              ],
-            ),
+              ),
+            ],
           ),
-          Positioned(
-            left: 0,
-            top: 0,
-            bottom: 0,
-            width: _stripeWidth,
-            child: ColoredBox(color: color),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -76,75 +74,134 @@ class _Heading extends StatelessWidget {
   final String title;
   final String? subtitle;
   final IconData icon;
-  final Color color;
+  final StaffStepStyle style;
+  final double side;
 
   const _Heading({
     required this.title,
     required this.subtitle,
     required this.icon,
-    required this.color,
+    required this.style,
+    required this.side,
   });
 
   @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      Container(
-        width: 36,
-        height: 36,
-        decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.12),
-          borderRadius: AppRadius.brMd,
-        ),
-        child: Icon(icon, size: 18, color: color),
+  Widget build(BuildContext context) => Container(
+    decoration: BoxDecoration(
+      gradient: LinearGradient(
+        colors: [style.soft, AppColors.staffBlockHeaderEnd],
       ),
-      const SizedBox(width: AppSpacing.md),
-      Expanded(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(title, style: AppTypography.titleSmall),
-            if (subtitle != null)
-              Text(
-                subtitle!,
-                style: AppTypography.bodySmall.copyWith(
-                  color: AppColors.textSecondary,
+      border: const Border(bottom: BorderSide(color: AppColors.border)),
+    ),
+    child: Stack(
+      children: [
+        Positioned(
+          left: 0,
+          top: 0,
+          bottom: 0,
+          width: AppDimensions.staffBlockStripe,
+          child: ColoredBox(color: style.color),
+        ),
+        Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: side,
+            vertical: AppSpacing.lg,
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: AppDimensions.staffBlockIcon,
+                height: AppDimensions.staffBlockIcon,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [style.color, style.color.withValues(alpha: 0.86)],
+                  ),
+                  borderRadius: AppRadius.brMd,
+                  boxShadow: AppElevation.shadowCard,
+                ),
+                child: Icon(icon, size: 20, color: AppColors.textOnDark),
+              ),
+              const SizedBox(width: AppSpacing.gridGap),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Semantics(
+                      header: true,
+                      child: Text(title, style: AppTypography.titleSmall),
+                    ),
+                    if (subtitle case final subtitle?)
+                      Text(
+                        subtitle,
+                        style: AppTypography.bodySmall.copyWith(
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                  ],
                 ),
               ),
-          ],
+            ],
+          ),
         ),
-      ),
-    ],
+      ],
+    ),
   );
 }
 
-/// Une rangée de champs qui passe à la ligne quand la place manque, chaque
-/// champ gardant une largeur lisible.
-class StaffFieldRow extends StatelessWidget {
+/// Une grille de champs : [columns] colonnes tant que chaque champ garde une
+/// largeur lisible, une seule sur un téléphone.
+class StaffFieldGrid extends StatelessWidget {
+  final int columns;
   final List<Widget> children;
 
-  const StaffFieldRow({super.key, required this.children});
+  const StaffFieldGrid({
+    super.key,
+    required this.columns,
+    required this.children,
+  });
 
-  static const double _minFieldWidth = 220;
+  static const double _gap = AppSpacing.gridGap;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: AppSpacing.md),
-    child: LayoutBuilder(
-      builder: (context, constraints) {
-        final columns = (constraints.maxWidth / _minFieldWidth).floor().clamp(
-          1,
-          children.length,
-        );
-        final width =
-            (constraints.maxWidth - AppSpacing.md * (columns - 1)) / columns;
-        return Wrap(
-          spacing: AppSpacing.md,
-          runSpacing: AppSpacing.md,
-          children: [
-            for (final child in children) SizedBox(width: width, child: child),
-          ],
-        );
-      },
-    ),
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final available = constraints.maxWidth;
+      final minField = MediaQuery.textScalerOf(
+        context,
+      ).scale(AppDimensions.staffFieldMinWidth);
+      final count = available < AppBreakpoints.formGridTwoColMin
+          ? 1
+          : ((available + _gap) / (minField + _gap)).floor().clamp(1, columns);
+      final cell = (available - _gap * (count - 1)) / count;
+      return Wrap(
+        spacing: _gap,
+        runSpacing: AppSpacing.md,
+        children: [
+          for (final child in children)
+            SizedBox(
+              width: switch (child) {
+                StaffFieldSpan(:final span) =>
+                  cell * span.clamp(1, count) +
+                      _gap * (span.clamp(1, count) - 1),
+                _ => cell,
+              },
+              child: child,
+            ),
+        ],
+      );
+    },
   );
+}
+
+/// Un champ qui occupe plusieurs colonnes d'une [StaffFieldGrid].
+class StaffFieldSpan extends StatelessWidget {
+  final int span;
+  final Widget child;
+
+  const StaffFieldSpan({super.key, required this.span, required this.child});
+
+  @override
+  Widget build(BuildContext context) => child;
 }

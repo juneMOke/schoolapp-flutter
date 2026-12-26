@@ -10,7 +10,7 @@ class SaveStaffMemberUseCase {
 
   const SaveStaffMemberUseCase(this._repository);
 
-  Future<Either<Failure, Unit>> call(StaffMemberDraft draft) =>
+  Future<Either<Failure, String>> call(StaffMemberDraft draft) =>
       _repository.saveMember(draft);
 }
 

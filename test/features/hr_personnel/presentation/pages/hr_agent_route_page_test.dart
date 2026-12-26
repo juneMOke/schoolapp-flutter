@@ -44,6 +44,7 @@ void main() {
   setUp(() {
     StaffAgentHarness().register(getIt);
     source = MockStaffSnapshotSource();
+    when(() => source.watch(any())).thenReturn(() {});
     when(() => source.pull()).thenAnswer((_) async {});
     when(
       () => source.read(),
@@ -167,7 +168,7 @@ void main() {
     final router = await pump(tester, '/home/$file/a');
 
     final page = tester.widget<StaffAgentPage>(agentPage('a'));
-    expect(page.kind, StaffContractKind.vacataire);
+    expect(page.member?.contracts.single.kind, StaffContractKind.vacataire);
     expect(page.others.map((m) => m.id), ['a']);
     verifyNever(() => source.pull());
 
@@ -304,7 +305,7 @@ void main() {
       expect(reflected(router), '/home/$file/nouveau?nom=Kabeya');
       final element = tester.element(find.byType(StaffAgentPage));
 
-      tester.widget<StaffAgentPage>(find.byType(StaffAgentPage)).onCreated!(
+      tester.widget<StaffAgentPage>(find.byType(StaffAgentPage)).onAddress!(
         'a',
       );
       await settle(tester);

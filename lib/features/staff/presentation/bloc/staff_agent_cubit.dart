@@ -1,94 +1,142 @@
+import 'dart:async';
+
+import 'package:dartz/dartz.dart';
+import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/core/money/amount_input.dart';
+import 'package:school_app_flutter/core/offline/record_sync_state.dart';
+import 'package:school_app_flutter/features/staff/domain/entities/staff_contract.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_contract_draft.dart';
+import 'package:school_app_flutter/features/staff/domain/entities/staff_creation_draft.dart';
+import 'package:school_app_flutter/features/staff/domain/entities/staff_enums.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_member.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_member_draft.dart';
+import 'package:school_app_flutter/features/staff/domain/services/staff_contract_change.dart';
+import 'package:school_app_flutter/features/staff/domain/services/staff_contract_timeline.dart';
+import 'package:school_app_flutter/features/staff/domain/services/staff_contract_validator.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_draft_validator.dart';
-import 'package:school_app_flutter/features/staff/domain/usecases/staff_member_use_cases.dart';
-import 'package:school_app_flutter/features/staff/presentation/bloc/staff_agent_state.dart';
+import 'package:school_app_flutter/features/staff/presentation/bloc/staff_agent_ports.dart';
+import 'package:school_app_flutter/features/staff/presentation/bloc/staff_agent_rights.dart';
 
-/// La page d'un agent : création en assistant, consultation, modification.
+part 'staff_agent_draft_steps.dart';
+part 'staff_agent_saving.dart';
+part 'staff_agent_state.dart';
+
+/// La page d'un agent : création en étapes, consultation, modification.
 ///
-/// Une saisie réussit **localement** d'abord : la fiche est écrite sur la
-/// tablette et mise en file ; le serveur répondra plus tard, dans l'accusé.
-class StaffAgentCubit extends Cubit<StaffAgentState> {
-  final SaveStaffMemberUseCase _save;
-  final LoadStaffMemberUseCase _load;
+/// Une saisie réussit **localement** d'abord : la fiche et son contrat sont
+/// écrits sur la tablette et mis en file ; le serveur répondra plus tard.
+class StaffAgentCubit extends Cubit<StaffAgentState>
+    with _StaffAgentDraftSteps, _StaffAgentSaving {
+  @override
+  final StaffAgentPorts _ports;
 
-  /// Les autres agents du fichier, pour l'avertissement d'homonymie.
+  /// Les autres agents du fichier, pour l'avertissement de doublon.
+  @override
   final List<StaffMember> _others;
+  @override
   final String _today;
 
   /// La fiche telle qu'ouverte : une création n'est entamée que si la saisie
-  /// s'en écarte (le brouillon peut naître pré-rempli par la recherche).
+  /// s'en écarte (elle peut naître préremplie par la recherche).
+  @override
   final StaffMemberDraft _openingDraft;
 
+  /// Ce qui doit suivre la fiche avant que la page ne se dise enregistrée :
+  /// les pièces prises pendant la création.
+  @override
+  final Future<void> Function(String staffMemberId)? _afterWrite;
+
+  void Function()? _unwatch;
+
   StaffAgentCubit({
-    required SaveStaffMemberUseCase save,
-    required LoadStaffMemberUseCase load,
+    required StaffAgentPorts ports,
     required List<StaffMember> others,
     required String today,
     required StaffMemberDraft draft,
+    StaffAgentRights rights = StaffAgentRights.all,
     StaffMember? member,
-  }) : _save = save,
-       _load = load,
+    Future<void> Function(String staffMemberId)? afterWrite,
+  }) : _ports = ports,
        _others = others,
        _today = today,
        _openingDraft = draft,
+       _afterWrite = afterWrite,
        super(
          StaffAgentState(
            mode: member == null ? StaffAgentMode.create : StaffAgentMode.view,
+           rights: rights,
            draft: draft,
            member: member,
            reached: member == null ? 0 : StaffAgentState.stepCount - 1,
+           contract: member == null && rights.payWrite
+               ? const StaffContractDraft()
+               : null,
            validation: StaffDraftValidator.validate(
              draft,
              today: today,
              others: others,
            ),
          ),
-       );
+       ) {
+    _unwatch = ports.source.watch(() => unawaited(refresh()));
+  }
+
+  /// Première lecture : les contrats d'un agent, ou le brouillon d'une
+  /// création restée en plan.
+  Future<void> start() async {
+    final member = state.member;
+    if (member == null) return _restoreDraft();
+    await _reloadContracts(member.id);
+  }
 
   void updateDraft(StaffMemberDraft Function(StaffMemberDraft) change) {
-    if (!state.isEditable) return;
-    final draft = change(state.draft);
-    emit(state.copyWith(draft: draft, validation: _validate(draft)));
-  }
-
-  /// Saisit le contrat initial d'une création. Sans effet hors création : un
-  /// agent enregistré pose ses contrats depuis sa fiche.
-  ///
-  /// Le premier statut choisi date le contrat de l'entrée de l'agent, à
-  /// défaut d'aujourd'hui — la date reste modifiable.
-  void updateInitialContract(
-    StaffContractDraft Function(StaffContractDraft) change,
-  ) {
-    if (state.mode != StaffAgentMode.create) return;
-    var contract = change(state.initialContract ?? const StaffContractDraft());
-    if (contract.kind != null && contract.effectiveFrom == null) {
-      contract = contract.copyWith(
-        effectiveFrom: () => state.draft.entryDate ?? _today,
-      );
+    if (!state.isProfileEditable) return;
+    var draft = change(state.draft);
+    // Les matières n'appartiennent qu'à un enseignant : le quitter les efface,
+    // sinon elles reviendraient sans avoir été revues.
+    if (!draft.isTeacher && draft.branches.isNotEmpty) {
+      draft = draft.copyWith(branches: const []);
     }
-    emit(state.copyWith(initialContract: () => contract));
+    var contract = state.contract;
+    if (state.isCreating &&
+        contract != null &&
+        contract.effectiveFrom == state.draft.entryDate) {
+      contract = contract.copyWith(effectiveFrom: () => draft.entryDate);
+    }
+    emit(
+      state.copyWith(
+        draft: draft,
+        validation: _validate(draft),
+        contract: () => contract,
+      ),
+    );
+    _keepDraft();
   }
 
-  /// « Enregistrer sans contrat » : la saisie entamée est oubliée.
-  void clearInitialContract() {
-    if (state.mode != StaffAgentMode.create) return;
-    emit(state.copyWith(initialContract: () => null));
+  void updateContract(StaffContractDraft Function(StaffContractDraft) change) {
+    final contract = state.contract;
+    if (contract == null) return;
+    emit(state.copyWith(contract: () => change(contract)));
+    _keepDraft();
   }
 
   /// En création, on n'atteint une étape qu'après avoir validé la précédente ;
-  /// en consultation et en modification, les étapes sont libres.
+  /// ailleurs, les sections sont libres.
   void goTo(int step) {
     if (step < 0 || step >= StaffAgentState.stepCount) return;
-    if (state.mode == StaffAgentMode.create && step > state.reached) return;
+    if (state.isCreating && step > state.reached) return;
     emit(state.copyWith(step: step));
+    _keepDraft();
   }
 
-  /// « Suivant » : l'étape est tentée ; ses erreurs apparaissent, et on
-  /// reste tant qu'il y en a.
+  void previous() => goTo(state.step - 1);
+
+  /// « Suivant » d'une section, ou « Continuer » d'une étape : l'étape est
+  /// alors tentée, et on y reste tant qu'elle a des erreurs.
   void next() {
+    if (!state.isCreating) return goTo(state.step + 1);
     final tried = {...state.tried, state.step};
     if (state.stepHasErrors(state.step)) {
       emit(state.copyWith(tried: tried));
@@ -102,13 +150,24 @@ class StaffAgentCubit extends Cubit<StaffAgentState> {
         reached: step > state.reached ? step : state.reached,
       ),
     );
+    _keepDraft();
   }
 
-  void previous() => goTo(state.step - 1);
-
-  void startEdit() {
+  Future<void> startEdit() async {
     final member = state.member;
-    if (member == null) return;
+    if (member == null || !state.canEdit || state.isEditable) return;
+    // Un contrat ne se corrige que lu : ouvert sur une saisie vierge, il
+    // semblerait effacé.
+    if (member.contracts.isNotEmpty && state.contracts.isEmpty) {
+      await _reloadContracts(member.id);
+      if (isClosed || state.isEditable) return;
+    }
+    final canWriteContract =
+        state.rights.canWriteContract(
+          hasContract: member.contracts.isNotEmpty,
+        ) &&
+        (member.contracts.isEmpty || state.contracts.isNotEmpty);
+    final opening = _openingContractOf(state.contracts);
     final draft = StaffMemberDraft.of(member);
     emit(
       state.copyWith(
@@ -116,11 +175,13 @@ class StaffAgentCubit extends Cubit<StaffAgentState> {
         draft: draft,
         validation: _validate(draft),
         tried: const {},
+        contract: () => canWriteContract ? opening : null,
+        openingContract: opening,
       ),
     );
   }
 
-  /// Retour en modification = abandon des changements.
+  /// Abandonne les changements.
   void cancelEdit() {
     final member = state.member;
     if (member == null) return;
@@ -131,86 +192,37 @@ class StaffAgentCubit extends Cubit<StaffAgentState> {
         draft: draft,
         validation: _validate(draft),
         tried: const {},
-        clearFailure: true,
+        contract: () => null,
       ),
     );
+    unawaited(refresh());
   }
 
-  /// La fiche modifiée diffère-t-elle de celle enregistrée ? En création :
-  /// la saisie s'écarte-t-elle de la fiche ouverte, ou un contrat initial
-  /// est-il commencé ?
-  bool get hasChanges {
+  /// Quelque chose serait-il perdu en partant ?
+  bool get hasChanges => switch (state.mode) {
+    StaffAgentMode.view => false,
+    StaffAgentMode.create => _creationStarted,
+    StaffAgentMode.edit =>
+      state.draft != StaffMemberDraft.of(state.member!) ||
+          (state.contract != null && state.contract != state.openingContract),
+  };
+
+  /// Relit la fiche et ses contrats : un accusé ou une descente les a changés.
+  /// Sans effet en saisie, pour ne pas écraser ce qui est tapé.
+  Future<void> refresh() async {
     final member = state.member;
-    if (member == null) {
-      return state.draft != _openingDraft || state.initialContract != null;
+    if (member == null || state.mode != StaffAgentMode.view || state.saving) {
+      return;
     }
-    return state.draft != StaffMemberDraft.of(member);
+    await _reloadMember(member.id);
+    await _reloadContracts(member.id);
   }
 
-  /// Enregistre. Toutes les étapes sont validées ; s'il reste une erreur, on
-  /// saute à la première étape fautive et rien n'est écrit.
-  Future<bool> save() async {
-    if (!state.isEditable || state.saving) return false;
-    final validation = _validate(state.draft);
-    final contractInvalid = state.contractErrors.isNotEmpty;
-    if (!validation.isValid || contractInvalid) {
-      emit(
-        state.copyWith(
-          validation: validation,
-          tried: {for (var i = 0; i < StaffAgentState.stepCount; i++) i},
-          // La première étape fautive, contrat compris.
-          step: [
-            ?validation.firstInvalidStep,
-            if (contractInvalid) StaffAgentState.jobStep,
-          ].reduce((a, b) => a < b ? a : b),
-        ),
-      );
-      return false;
-    }
-    emit(state.copyWith(saving: true, clearFailure: true));
-    final written = await _save(state.draft);
-    if (isClosed) return false;
-    final failure = written.fold((f) => f, (_) => null);
-    if (failure != null) {
-      emit(state.copyWith(saving: false, failure: failure));
-      return false;
-    }
-    final reloaded = await _load(state.draft.id);
-    if (isClosed) return false;
-    final member = reloaded.fold((_) => state.member, (m) => m);
-    emit(
-      state.copyWith(
-        mode: StaffAgentMode.view,
-        member: member,
-        draft: member == null ? state.draft : StaffMemberDraft.of(member),
-        saving: false,
-        tried: const {},
-        reached: StaffAgentState.stepCount - 1,
-        justSaved: true,
-        // L'écran le lit sur l'état d'avant, et le pose : il ne doit pas
-        // survivre à la création, ni repartir une seconde fois.
-        initialContract: () => null,
-      ),
-    );
-    return true;
+  @override
+  Future<void> close() async {
+    _unwatch?.call();
+    final kept = _ports.drafts.flush();
+    await super.close();
+    await kept;
   }
-
-  /// Relit la fiche après un geste qui ne passe pas par elle — un contrat :
-  /// sa frise a changé. Sans effet en saisie, pour ne pas écraser un
-  /// brouillon.
-  Future<void> refreshMember() async {
-    final member = state.member;
-    if (member == null || state.mode != StaffAgentMode.view) return;
-    final reloaded = await _load(member.id);
-    if (isClosed || state.mode != StaffAgentMode.view) return;
-    reloaded.fold(
-      (_) {},
-      (fresh) => emit(
-        state.copyWith(member: fresh, draft: StaffMemberDraft.of(fresh)),
-      ),
-    );
-  }
-
-  StaffDraftValidation _validate(StaffMemberDraft draft) =>
-      StaffDraftValidator.validate(draft, today: _today, others: _others);
 }

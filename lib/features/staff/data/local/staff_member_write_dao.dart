@@ -3,6 +3,9 @@ import 'dart:convert';
 import 'package:school_app_flutter/core/offline/outbox_dao.dart';
 import 'package:school_app_flutter/core/offline/outbox_entry.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
+import 'package:school_app_flutter/features/staff/data/local/staff_attendance_dao.dart';
+import 'package:school_app_flutter/features/staff/data/local/staff_contract_local_model.dart';
+import 'package:school_app_flutter/features/staff/data/local/staff_document_local_model.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_member_local_model.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_provisional_number.dart';
 import 'package:school_app_flutter/features/staff/data/sync/staff_member_push_dto.dart';
@@ -24,6 +27,10 @@ class StaffMemberWriteDao {
 
   static const String table = StaffMemberLocalModel.table;
   static const String aggregateType = 'STAFF_MEMBER';
+
+  /// Le refus « cet identifiant est déjà pris ailleurs » : le rejouer sous le
+  /// même identifiant ne passerait jamais.
+  static const String idConflictCode = 'STAFF_MEMBER_ID_CONFLICT';
 
   static String entryId(String staffMemberId) =>
       '$aggregateType:$staffMemberId';
@@ -94,4 +101,47 @@ class StaffMemberWriteDao {
       );
     });
   }
+
+  /// Fait passer un agent sous [newId], avec tout ce qui le nomme : ses
+  /// contrats, ses pièces, ses pointages et leurs envois en attente. La fiche
+  /// garde son matricule provisoire — l'école l'a peut-être déjà noté.
+  ///
+  /// Le remplacement se fait dans le texte des envois : un uuid ne peut y
+  /// désigner que cet agent.
+  Future<void> rekey({required String oldId, required String newId}) =>
+      _db.transaction((txn) async {
+        await txn.update(
+          table,
+          {'id': newId},
+          where: 'id = ?',
+          whereArgs: [oldId],
+        );
+        for (final dependent in const [
+          StaffContractLocalModel.table,
+          StaffDocumentLocalModel.table,
+          StaffAttendanceDao.table,
+        ]) {
+          await txn.update(
+            dependent,
+            {'staff_member_id': newId},
+            where: 'staff_member_id = ?',
+            whereArgs: [oldId],
+          );
+        }
+        // L'entrée de la fiche porte l'identifiant refusé : l'enregistrement
+        // qui suit en pose une neuve.
+        await txn.delete(
+          OutboxDao.table,
+          where: 'id = ?',
+          whereArgs: [entryId(oldId)],
+        );
+        await txn.rawUpdate(
+          'UPDATE ${OutboxDao.table} SET '
+          'aggregate_id = CASE WHEN aggregate_id = ? THEN ? '
+          'ELSE aggregate_id END, '
+          'payload = REPLACE(payload, ?, ?) '
+          'WHERE instr(payload, ?) > 0',
+          [oldId, newId, oldId, newId, oldId],
+        );
+      });
 }

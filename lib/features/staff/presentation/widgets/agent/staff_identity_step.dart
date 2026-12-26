@@ -1,24 +1,25 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/controls/segmented_tab_filter.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
+import 'package:school_app_flutter/core/components/status/eteelo_notice.dart';
+import 'package:school_app_flutter/core/formatters/local_date_time_format.dart';
+import 'package:school_app_flutter/core/helpers/phone_number_format.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_enums.dart';
+import 'package:school_app_flutter/features/staff/domain/entities/staff_member_draft.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_draft_validator.dart';
-import 'package:school_app_flutter/features/staff/presentation/bloc/staff_agent_state.dart';
+import 'package:school_app_flutter/features/staff/domain/services/staff_duplicate_finder.dart';
+import 'package:school_app_flutter/features/staff/presentation/bloc/staff_agent_cubit.dart';
 import 'package:school_app_flutter/features/staff/presentation/helpers/staff_field_messages.dart';
 import 'package:school_app_flutter/features/staff/presentation/helpers/staff_step_style.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_choice_field.dart';
 import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_day_field.dart';
 import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_form_block.dart';
-import 'package:school_app_flutter/core/components/status/eteelo_notice.dart';
 import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_phone_field.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_read_value.dart';
 import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_synced_text_input.dart';
-import 'package:school_app_flutter/features/staff/presentation/widgets/common/staff_identity_lines.dart';
-import 'package:school_app_flutter/features/staff/domain/entities/staff_member_draft.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// Étape 1 · Identité & contacts.
+/// Section 1 · Identité & contacts.
 class StaffIdentityStep extends StatelessWidget {
   final StaffAgentState state;
   final ValueChanged<StaffMemberDraft Function(StaffMemberDraft)> onChanged;
@@ -32,173 +33,174 @@ class StaffIdentityStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final draft = state.draft;
-    final readOnly = !state.isEditable;
-    final errors = state.visibleErrors;
-    String? error(StaffField field) =>
-        StaffFieldMessages.forField(l10n, errors, field);
     final style = StaffStepStyle.of(0);
-
+    final editable = state.isProfileEditable;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         StaffFormBlock(
           title: l10n.staffBlockIdentification,
-          subtitle: l10n.staffBlockIdentificationHint,
-          icon: Icons.badge_outlined,
-          color: style.color,
+          subtitle: editable ? l10n.staffBlockIdentificationHint : null,
+          icon: Icons.person_outline,
+          style: style,
           children: [
-            StaffFieldRow(
-              children: [
-                StaffSyncedTextInput(
-                  value: draft.lastName,
-                  label: l10n.staffFieldLastName,
-                  capitalization: EteeloTextCapitalization.upper,
-                  required: !readOnly,
-                  readOnly: readOnly,
-                  errorText: error(StaffField.lastName),
-                  onChanged: (v) => onChanged((d) => d.copyWith(lastName: v)),
-                ),
-                StaffSyncedTextInput(
-                  value: draft.middleName,
-                  label: l10n.staffFieldMiddleName,
-                  capitalization: EteeloTextCapitalization.upper,
-                  required: !readOnly,
-                  readOnly: readOnly,
-                  errorText: error(StaffField.middleName),
-                  onChanged: (v) => onChanged((d) => d.copyWith(middleName: v)),
-                ),
-                StaffSyncedTextInput(
-                  value: draft.firstName,
-                  label: l10n.staffFieldFirstName,
-                  capitalization: EteeloTextCapitalization.upper,
-                  required: !readOnly,
-                  readOnly: readOnly,
-                  errorText: error(StaffField.firstName),
-                  onChanged: (v) => onChanged((d) => d.copyWith(firstName: v)),
-                ),
-              ],
+            StaffFieldGrid(
+              columns: 3,
+              children: editable ? _identityInputs(l10n) : _identityRead(l10n),
             ),
-            if (state.mode == StaffAgentMode.create &&
-                state.validation.possibleDuplicate)
-              EteeloNotice.warning(l10n.staffDuplicateWarning),
-            StaffFieldRow(
-              children: [
-                _SexField(
-                  value: draft.sex,
-                  readOnly: readOnly,
-                  error: error(StaffField.sex),
-                  onChanged: (v) => onChanged((d) => d.copyWith(sex: () => v)),
+            if (state.isCreating)
+              if (state.validation.duplicate case final duplicate?)
+                Padding(
+                  padding: const EdgeInsets.only(top: AppSpacing.md),
+                  child: Semantics(
+                    liveRegion: true,
+                    child: EteeloNotice.warning(_duplicate(l10n, duplicate)),
+                  ),
                 ),
-                StaffDayField(
-                  label: l10n.staffFieldBirthDate,
-                  value: draft.birthDate,
-                  readOnly: readOnly,
-                  errorText: error(StaffField.birthDate),
-                  lastDate: DateTime.now(),
-                  onChanged: (v) =>
-                      onChanged((d) => d.copyWith(birthDate: () => v)),
-                ),
-                if (state.mode != StaffAgentMode.create)
-                  _StaffNumberField(staffNumber: state.member?.staffNumber),
-              ],
-            ),
           ],
         ),
-        const SizedBox(height: AppSpacing.lg),
+        const SizedBox(height: AppSpacing.sectionGap),
         StaffFormBlock(
           title: l10n.staffBlockContacts,
           icon: Icons.call_outlined,
-          color: style.color,
+          style: style,
           children: [
-            StaffFieldRow(
-              children: [
-                StaffPhoneField(
-                  value: draft.phone,
-                  label: l10n.staffFieldPhone,
-                  readOnly: readOnly,
-                  errorText: error(StaffField.phone),
-                  onChanged: (v) => onChanged((d) => d.copyWith(phone: v)),
-                ),
-                StaffSyncedTextInput(
-                  value: draft.email,
-                  label: l10n.staffFieldEmail,
-                  readOnly: readOnly,
-                  keyboardType: EteeloTextInputType.email,
-                  errorText: error(StaffField.email),
-                  onChanged: (v) => onChanged((d) => d.copyWith(email: v)),
-                ),
-              ],
+            StaffFieldGrid(
+              columns: 2,
+              children: editable ? _contactInputs(l10n) : _contactRead(l10n),
             ),
           ],
         ),
       ],
     );
   }
-}
 
-class _SexField extends StatelessWidget {
-  final StaffSex? value;
-  final bool readOnly;
-  final String? error;
-  final ValueChanged<StaffSex> onChanged;
+  String? _error(AppLocalizations l10n, StaffField field) =>
+      StaffFieldMessages.forField(l10n, state.visibleErrors, field);
 
-  const _SexField({
-    required this.value,
-    required this.readOnly,
-    required this.error,
-    required this.onChanged,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(l10n.staffFieldSex, style: AppTypography.labelMedium),
-        const SizedBox(height: AppSpacing.xs),
-        SegmentedTabFilter<String>(
-          semanticsLabel: l10n.staffFieldSex,
-          enabled: !readOnly,
-          selected: value?.wire ?? '',
-          onSelected: (wire) {
-            final sex = StaffSex.fromWire(wire);
-            if (sex != null) onChanged(sex);
-          },
-          options: [
-            SegmentedTabOption(label: l10n.staffSexMale, value: 'M'),
-            SegmentedTabOption(label: l10n.staffSexFemale, value: 'F'),
-          ],
-        ),
-        if (error != null)
-          Padding(
-            padding: const EdgeInsets.only(top: AppSpacing.xs),
-            child: Text(
-              error!,
-              style: AppTypography.bodySmall.copyWith(color: AppColors.error),
-            ),
-          ),
-      ],
-    );
-  }
-}
-
-class _StaffNumberField extends StatelessWidget {
-  final String? staffNumber;
-
-  const _StaffNumberField({required this.staffNumber});
-
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(
-        AppLocalizations.of(context)!.staffFieldStaffNumber,
-        style: AppTypography.labelMedium,
+  List<Widget> _identityInputs(AppLocalizations l10n) {
+    final draft = state.draft;
+    return [
+      StaffSyncedTextInput(
+        value: draft.lastName,
+        label: l10n.staffFieldLastName,
+        placeholder: l10n.hrAgentLastNameHint,
+        capitalization: EteeloTextCapitalization.upper,
+        required: true,
+        errorText: _error(l10n, StaffField.lastName),
+        onChanged: (v) => onChanged((d) => d.copyWith(lastName: v)),
       ),
-      const SizedBox(height: AppSpacing.sm),
-      StaffNumberText(staffNumber: staffNumber),
-    ],
-  );
+      StaffSyncedTextInput(
+        value: draft.middleName,
+        label: l10n.staffFieldMiddleName,
+        placeholder: l10n.hrAgentMiddleNameHint,
+        capitalization: EteeloTextCapitalization.upper,
+        required: true,
+        errorText: _error(l10n, StaffField.middleName),
+        onChanged: (v) => onChanged((d) => d.copyWith(middleName: v)),
+      ),
+      StaffSyncedTextInput(
+        value: draft.firstName,
+        label: l10n.staffFieldFirstName,
+        placeholder: l10n.hrAgentFirstNameHint,
+        capitalization: EteeloTextCapitalization.upper,
+        required: true,
+        errorText: _error(l10n, StaffField.firstName),
+        onChanged: (v) => onChanged((d) => d.copyWith(firstName: v)),
+      ),
+      StaffChoiceField<StaffSex>(
+        label: l10n.staffFieldSex,
+        required: true,
+        value: draft.sex,
+        errorText: _error(l10n, StaffField.sex),
+        options: {for (final sex in StaffSex.values) sex: _sex(l10n, sex)},
+        onChanged: (v) => onChanged((d) => d.copyWith(sex: () => v)),
+      ),
+      StaffDayField(
+        label: l10n.staffFieldBirthDate,
+        value: draft.birthDate,
+        errorText: _error(l10n, StaffField.birthDate),
+        lastDate: DateTime.now(),
+        onChanged: (v) => onChanged((d) => d.copyWith(birthDate: () => v)),
+      ),
+      if (state.member != null) _number(l10n),
+    ];
+  }
+
+  List<Widget> _identityRead(AppLocalizations l10n) {
+    final draft = state.draft;
+    final birth = draft.birthDate;
+    return [
+      StaffReadValue(label: l10n.staffFieldLastName, value: draft.lastName),
+      StaffReadValue(label: l10n.staffFieldMiddleName, value: draft.middleName),
+      StaffReadValue(label: l10n.staffFieldFirstName, value: draft.firstName),
+      StaffReadValue(
+        label: l10n.staffFieldSex,
+        value: draft.sex == null ? null : _sex(l10n, draft.sex!),
+      ),
+      StaffReadValue(
+        label: l10n.staffFieldBirthDate,
+        value: birth == null ? null : formatIsoDay(birth),
+      ),
+      _number(l10n),
+    ];
+  }
+
+  Widget _number(AppLocalizations l10n) {
+    final number = state.member?.displayNumber;
+    return StaffReadValue(
+      label: l10n.staffFieldStaffNumber,
+      value: number ?? l10n.staffNumberPending,
+      mono: number != null,
+    );
+  }
+
+  List<Widget> _contactInputs(AppLocalizations l10n) => [
+    StaffPhoneField(
+      value: state.draft.phone,
+      label: l10n.staffFieldPhone,
+      errorText: _error(l10n, StaffField.phone),
+      onChanged: (v) => onChanged((d) => d.copyWith(phone: v)),
+    ),
+    StaffSyncedTextInput(
+      value: state.draft.email,
+      label: l10n.staffFieldEmail,
+      placeholder: l10n.hrAgentOptional,
+      keyboardType: EteeloTextInputType.email,
+      errorText: _error(l10n, StaffField.email),
+      onChanged: (v) => onChanged((d) => d.copyWith(email: v)),
+    ),
+  ];
+
+  List<Widget> _contactRead(AppLocalizations l10n) => [
+    StaffReadValue(
+      label: l10n.staffFieldPhone,
+      value: state.draft.phone.isEmpty
+          ? null
+          : PhoneNumberFormat.display(state.draft.phone),
+    ),
+    StaffReadValue(label: l10n.staffFieldEmail, value: state.draft.email),
+  ];
+
+  static String _sex(AppLocalizations l10n, StaffSex sex) =>
+      sex.wire == 'M' ? l10n.staffSexMale : l10n.staffSexFemale;
+
+  static String _duplicate(AppLocalizations l10n, StaffDuplicate duplicate) {
+    final member = duplicate.member;
+    final job = member.jobTitle?.trim() ?? '';
+    final details = [
+      if (job.isNotEmpty) job,
+      member.displayNumber ?? l10n.staffNumberPending,
+    ].join(', ');
+    return switch (duplicate.reason) {
+      StaffDuplicateReason.name => l10n.hrAgentDuplicateName(
+        member.fullName,
+        details,
+      ),
+      StaffDuplicateReason.phone => l10n.hrAgentDuplicatePhone(
+        member.fullName,
+        details,
+      ),
+    };
+  }
 }

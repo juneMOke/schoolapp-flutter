@@ -12493,7 +12493,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get staffFieldNeighborhood => 'Quartier';
 
   @override
-  String get staffFieldAddress => 'Complément';
+  String get staffFieldAddress => 'Address details';
 
   @override
   String get staffFieldAddressPlaceholder => 'N° et avenue, repère…';
@@ -12541,16 +12541,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get staffFieldBranches => 'Matières';
+  String get staffFieldBranches => 'Subjects';
 
   @override
-  String get staffBranchAdd => 'Ajouter une matière';
+  String get staffBranchAdd => 'Add a subject';
 
   @override
-  String get staffBranchPlaceholder => 'Ex. Mathématiques';
+  String get staffBranchPlaceholder => 'E.g. Mathematics';
 
   @override
-  String get staffBranchAddAction => 'Ajouter';
+  String get staffBranchAddAction => 'Add';
 
   @override
   String get staffValueNotSet => 'Non renseigné';
@@ -12569,7 +12569,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get staffFieldDiplomaLevel => 'Niveau';
 
   @override
-  String get staffFieldDiplomaTitle => 'Intitulé';
+  String get staffFieldDiplomaTitle => 'Title';
 
   @override
   String get staffFieldDiplomaInstitution => 'Établissement';
@@ -12605,7 +12605,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get staffDuplicateWarning =>
-      'Un agent porte déjà ce nom complet — vérifiez qu\'il ne s\'agit pas d\'un doublon.';
+      'A staff member already has this full name — check it is not a duplicate.';
 
   @override
   String staffErrorsToFix(int count) {
@@ -12685,73 +12685,73 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le communiqué en cours de rédaction n\'est pas enregistré. Vos modifications seront perdues.';
 
   @override
-  String get staffBlockContract => 'Contrat';
+  String get staffBlockContract => 'Contract';
 
   @override
   String get staffBlockContractHint =>
-      'Un nouveau contrat prend la suite du précédent à sa date d\'effet ; le précédent reste dans l\'historique.';
+      'A new contract takes over from the previous one on its effective date; the previous one stays in the history.';
 
   @override
-  String get staffContractAdd => 'Nouveau contrat';
+  String get staffContractAdd => 'New contract';
 
   @override
-  String get staffContractAddTitle => 'Nouveau contrat';
+  String get staffContractAddTitle => 'New contract';
 
   @override
-  String get staffContractAddSubmit => 'Poser le contrat';
+  String get staffContractAddSubmit => 'Record the contract';
 
   @override
-  String get staffContractCorrect => 'Corriger';
+  String get staffContractCorrect => 'Correct';
 
   @override
-  String get staffContractCorrectTitle => 'Corriger une période';
+  String get staffContractCorrectTitle => 'Correct a period';
 
   @override
-  String get staffContractCorrectSubmit => 'Remplacer la période';
+  String get staffContractCorrectSubmit => 'Replace the period';
 
   @override
-  String get staffContractCancelOnly => 'Annuler seulement';
+  String get staffContractCancelOnly => 'Cancel only';
 
   @override
   String get staffInitialContractHint =>
-      'Facultatif : choisissez un statut pour poser le contrat avec la fiche. Sans statut, l\'agent est enregistré « contrat à poser ».';
+      'Optional: choose a status to set the contract with the record. Without a status, the staff member is saved as \"contract to set\".';
 
   @override
   String get staffInitialContractNoRight =>
       'Le contrat sera posé par la personne qui gère la paie, une fois la fiche enregistrée.';
 
   @override
-  String get staffContractSectionKind => 'Statut';
+  String get staffContractSectionKind => 'Status';
 
   @override
-  String get staffContractSectionPay => 'Rémunération';
+  String get staffContractSectionPay => 'Pay';
 
   @override
-  String get staffContractSectionPeriod => 'Période';
+  String get staffContractSectionPeriod => 'Period';
 
   @override
   String get staffContractPayPending =>
-      'Choisissez d\'abord un statut : la rémunération en dépend.';
+      'Choose a status first: the pay depends on it.';
 
   @override
   String get staffContractPayModeHint =>
-      'À l\'heure : un taux par heure prestée. Forfait mensuel : un montant fixe chaque mois.';
+      'Hourly: a rate per hour worked. Monthly flat: a fixed amount each month.';
 
   @override
   String get staffContractPeriodHint =>
-      'Sans date de fin, il reste en vigueur jusqu\'au contrat suivant.';
+      'Without an end date, it stays in force until the next contract.';
 
   @override
   String staffContractRecap(String summary) {
-    return 'Sera posé : $summary';
+    return 'Will be set: $summary';
   }
 
   @override
-  String get staffInitialContractSkip => 'Enregistrer sans contrat';
+  String get staffInitialContractSkip => 'Save without a contract';
 
   @override
   String get staffContractNoneYet =>
-      'Aucun contrat : l\'agent est « contrat à poser ».';
+      'No contract: this staff member has no contract yet.';
 
   @override
   String get staffContractCurrent => 'En vigueur';
@@ -12773,31 +12773,30 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get staffContractAmountRequired =>
-      'Le montant est obligatoire pour ce contrat.';
+      'An amount is required for this contract.';
 
   @override
   String get staffContractAmountInvalid => 'Montant invalide.';
 
   @override
-  String get staffContractSecopeRequired =>
-      'Le matricule SECOPE est obligatoire.';
+  String get staffContractSecopeRequired => 'The SECOPE number is required.';
 
   @override
   String get staffContractEndBeforeStart => 'La fin précède le début.';
 
   @override
-  String get staffContractReasonRequired => 'Dites ce qui était faux.';
+  String get staffContractReasonRequired => 'Say what was wrong.';
 
   @override
-  String get staffContractPermanentHint => 'Salarié de l\'école, payé au mois.';
+  String get staffContractPermanentHint => 'School employee, paid monthly.';
 
   @override
   String get staffContractVacataireHint =>
-      'Payé aux heures ou au forfait mensuel.';
+      'Paid by the hour or a monthly flat fee.';
 
   @override
   String get staffContractConventionneHint =>
-      'Pris en charge par l\'État (SECOPE), prime locale possible.';
+      'Paid by the State (SECOPE), with an optional local bonus.';
 
   @override
   String get staffContractSaved => 'Contrat enregistré sur la tablette.';
@@ -12807,28 +12806,28 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le contrat n\'a pas pu être enregistré.';
 
   @override
-  String get staffFieldPayMode => 'Mode de paiement';
+  String get staffFieldPayMode => 'Pay mode';
 
   @override
-  String get staffPayModeHourly => 'À l\'heure';
+  String get staffPayModeHourly => 'Hourly';
 
   @override
-  String get staffPayModeFlat => 'Forfait mensuel';
+  String get staffPayModeFlat => 'Monthly flat fee';
 
   @override
-  String get staffFieldEffectiveFrom => 'Prend effet le';
+  String get staffFieldEffectiveFrom => 'Effective from';
 
   @override
-  String get staffFieldEndsOn => 'Se termine le (facultatif)';
+  String get staffFieldEndsOn => 'Ends on (optional)';
 
   @override
-  String get staffFieldSalary => 'Salaire mensuel';
+  String get staffFieldSalary => 'Monthly salary';
 
   @override
-  String get staffFieldHourlyRate => 'Taux horaire';
+  String get staffFieldHourlyRate => 'Hourly rate';
 
   @override
-  String get staffFieldMonthlyFlat => 'Forfait mensuel';
+  String get staffFieldMonthlyFlat => 'Monthly flat fee';
 
   @override
   String get staffFieldBonusCurrency => 'Devise de la prime';
@@ -12840,59 +12839,59 @@ class AppLocalizationsFr extends AppLocalizations {
   String get staffFieldSecope => 'Matricule SECOPE';
 
   @override
-  String get staffFieldBonus => 'Prime locale (facultative)';
+  String get staffFieldBonus => 'Local bonus (optional)';
 
   @override
-  String get staffFieldCorrectionReason => 'Motif de la correction';
+  String get staffFieldCorrectionReason => 'Reason for the correction';
 
   @override
   String staffPaySalary(String amount) {
-    return 'Salaire : $amount';
+    return 'Salary: $amount';
   }
 
   @override
   String staffPayHourlyRate(String amount) {
-    return 'Taux horaire : $amount';
+    return 'Hourly rate: $amount';
   }
 
   @override
   String staffPayMonthlyFlat(String amount) {
-    return 'Forfait : $amount';
+    return 'Flat fee: $amount';
   }
 
   @override
   String staffPaySecope(String number) {
-    return 'SECOPE : $number';
+    return 'SECOPE: $number';
   }
 
   @override
   String staffPayBonus(String amount) {
-    return 'Prime : $amount';
+    return 'Bonus: $amount';
   }
 
   @override
-  String get staffBlockDossier => 'Pièces du dossier';
+  String get staffBlockDossier => 'File documents';
 
   @override
   String get staffBlockDossierHint =>
-      'Celles que le contrat exige, puis les autres';
+      'Those the contract requires, then the others';
 
   @override
   String get staffDossierUnknown =>
       'Le référentiel des pièces n\'est pas encore arrivé sur la tablette.';
 
   @override
-  String get staffDocumentRequired => 'Exigée';
+  String get staffDocumentRequired => 'Required';
 
   @override
-  String get staffDocumentOptional => 'Facultative';
+  String get staffDocumentOptional => 'Optional';
 
   @override
-  String get staffDocumentMissing => 'À verser';
+  String get staffDocumentMissing => 'To be filed';
 
   @override
   String staffDocumentFiled(String date) {
-    return 'Versée le $date';
+    return 'Filed on $date';
   }
 
   @override
@@ -12904,24 +12903,24 @@ class AppLocalizationsFr extends AppLocalizations {
   String get staffDocumentWaitingMember => 'Attend l\'envoi de la fiche';
 
   @override
-  String get staffDocumentPending => 'En attente d\'envoi';
+  String get staffDocumentPending => 'Waiting to be sent';
 
   @override
   String get staffDocumentView => 'Voir';
 
   @override
-  String get staffDocumentAdd => 'Verser';
+  String get staffDocumentAdd => 'File';
 
   @override
   String get staffDocumentReplace => 'Remplacer';
 
   @override
   String staffDocumentCaptureTitle(String label) {
-    return 'Verser : $label';
+    return 'File: $label';
   }
 
   @override
-  String get staffDocumentSaved => 'Pièce enregistrée sur la tablette.';
+  String get staffDocumentSaved => 'Document saved on the tablet.';
 
   @override
   String get staffDocumentSaveFailed =>
@@ -18730,6 +18729,483 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get hrAgentNotFoundAction => 'Retour au personnel';
+
+  @override
+  String hrAgentStep(int step) {
+    return 'Étape $step';
+  }
+
+  @override
+  String hrAgentStepOf(int step, int total) {
+    return 'Étape $step sur $total';
+  }
+
+  @override
+  String hrAgentSectionOf(String section, int step, int total) {
+    return '$section, section $step sur $total';
+  }
+
+  @override
+  String get hrAgentToFix => 'à corriger';
+
+  @override
+  String get hrAgentSectionsLabel => 'Sections du dossier';
+
+  @override
+  String get hrAgentIdentityPhrase => 'Qui est l’agent et comment le joindre';
+
+  @override
+  String get hrAgentAddressPhrase => 'Où il habite à Kinshasa';
+
+  @override
+  String get hrAgentJobPhrase => 'Sa fonction à l’école et comment il est payé';
+
+  @override
+  String get hrAgentDocumentsPhrase =>
+      'Sa formation et son dossier administratif';
+
+  @override
+  String hrAgentFormerNumber(String number) {
+    return 'ex-$number';
+  }
+
+  @override
+  String get hrAgentRetry => 'Réessayer';
+
+  @override
+  String hrAgentRefused(String reason) {
+    return 'Fiche refusée par le serveur : $reason';
+  }
+
+  @override
+  String get hrAgentSeniorityLabel => 'Ancienneté';
+
+  @override
+  String hrAgentYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ans',
+      one: '1 an',
+      zero: '0 an',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hrAgentMonths(int count) {
+    return '$count mois';
+  }
+
+  @override
+  String get hrAgentLastNameHint => 'Mbuyi';
+
+  @override
+  String get hrAgentMiddleNameHint => 'Kalombo';
+
+  @override
+  String get hrAgentFirstNameHint => 'Jean-Pierre';
+
+  @override
+  String get hrAgentOptional => 'facultatif';
+
+  @override
+  String hrAgentDuplicateName(String name, String details) {
+    return 'Un agent porte déjà ce nom : $name ($details). Vérifiez qu’il ne s’agit pas d’un doublon avant de continuer.';
+  }
+
+  @override
+  String hrAgentDuplicatePhone(String name, String details) {
+    return 'Un agent a déjà ce numéro de téléphone : $name ($details). Vérifiez qu’il ne s’agit pas d’un doublon avant de continuer.';
+  }
+
+  @override
+  String hrAgentPostalCode(String code) {
+    return 'Code postal · $code';
+  }
+
+  @override
+  String get hrAgentPostalCodeNone => 'Aucun code postal pour « autres ».';
+
+  @override
+  String get hrAgentPickDistrict => 'Sélectionnez un district';
+
+  @override
+  String get hrAgentPickMunicipality => 'Sélectionnez une commune';
+
+  @override
+  String get hrAgentPickNeighborhood => 'Sélectionnez un quartier';
+
+  @override
+  String get hrAgentAddressExtra => 'Adresse complémentaire';
+
+  @override
+  String get hrAgentPickCategory => 'Choisissez une catégorie';
+
+  @override
+  String get hrAgentBranches => 'Matières enseignées';
+
+  @override
+  String get hrAgentBranchFirst =>
+      'Tapez les premières lettres : math, fran, chim…';
+
+  @override
+  String get hrAgentBranchMore => 'Ajouter une matière…';
+
+  @override
+  String get hrAgentBranchKeepTyping =>
+      'Encore une lettre pour afficher les matières…';
+
+  @override
+  String hrAgentBranchFree(String text) {
+    return 'Ajouter « $text »';
+  }
+
+  @override
+  String hrAgentBranchRemove(String name) {
+    return 'Retirer $name';
+  }
+
+  @override
+  String get hrAgentContractBlock => 'Statut du contrat & rémunération';
+
+  @override
+  String get hrAgentContractBlockHint =>
+      'Le statut détermine le mode de paie et les pièces exigées au dossier';
+
+  @override
+  String get hrAgentVacataire => 'Vacataire / Prestataire';
+
+  @override
+  String get hrAgentPermanentPhrase =>
+      'Salarié de l’école, payé au mois sur un salaire de base.';
+
+  @override
+  String get hrAgentVacatairePhrase =>
+      'Payé aux heures réellement prestées (Pointage) ou au forfait.';
+
+  @override
+  String get hrAgentConventionnePhrase =>
+      'Pris en charge par l’État (matricule SECOPE) ; l’école verse une prime locale.';
+
+  @override
+  String get hrAgentSalary => 'Salaire de base mensuel';
+
+  @override
+  String get hrAgentHourlyRate => 'Taux horaire';
+
+  @override
+  String get hrAgentFlat => 'Forfait mensuel';
+
+  @override
+  String get hrAgentPayMode => 'Mode de rémunération';
+
+  @override
+  String get hrAgentMode => 'Mode';
+
+  @override
+  String get hrAgentHours => 'Heures prestées';
+
+  @override
+  String hrAgentPerHour(String amount) {
+    return '$amount / heure';
+  }
+
+  @override
+  String get hrAgentHoursInfo =>
+      'Les heures seront reprises automatiquement du Pointage pour la paie.';
+
+  @override
+  String get hrAgentBonus => 'Prime locale de l’école';
+
+  @override
+  String get hrAgentPayrollInfo =>
+      'Primes, avances et retenues (IPR, CNSS) se gèrent dans le sous-module Paie.';
+
+  @override
+  String get hrAgentSalaryRequired => 'Salaire de base requis';
+
+  @override
+  String get hrAgentRateRequired => 'Taux horaire requis';
+
+  @override
+  String get hrAgentFlatRequired => 'Forfait requis';
+
+  @override
+  String get hrAgentSecopeRequired => 'Matricule SECOPE requis';
+
+  @override
+  String get hrAgentEffectiveFrom => 'À compter du';
+
+  @override
+  String get hrAgentEndsOn => 'Fin prévue';
+
+  @override
+  String hrAgentPayWarning(String month) {
+    return 'La paie de $month sera calculée en entier sur ce contrat.';
+  }
+
+  @override
+  String get hrAgentCorrectionInfo =>
+      'Un contrat commence déjà à cette date : il sera corrigé, pas ajouté.';
+
+  @override
+  String get hrAgentCorrectionReason => 'Motif de la correction';
+
+  @override
+  String get hrAgentAmountsHidden => 'Ce compte ne voit pas la rémunération.';
+
+  @override
+  String get hrAgentAmountsMissing =>
+      'Rémunération pas encore reçue sur cette tablette.';
+
+  @override
+  String get hrAgentNoContract =>
+      'Aucun contrat posé. Utilisez « Modifier le profil » pour en poser un.';
+
+  @override
+  String get hrAgentNoContractRead =>
+      'Aucun contrat posé : la personne qui gère la paie s’en charge.';
+
+  @override
+  String get hrAgentHistory => 'Historique du contrat';
+
+  @override
+  String hrAgentHistoryEntry(String job, String contract) {
+    return 'Entrée — $job, $contract';
+  }
+
+  @override
+  String hrAgentHistoryChange(String contract) {
+    return 'Changement de statut → $contract';
+  }
+
+  @override
+  String hrAgentHistoryTerms(String contract) {
+    return 'Nouvelles conditions — $contract';
+  }
+
+  @override
+  String get hrAgentPeriodUpcoming => 'À venir';
+
+  @override
+  String get hrAgentPeriodCorrected => 'Corrigée';
+
+  @override
+  String hrAgentPeriodReason(String reason) {
+    return 'Motif : $reason';
+  }
+
+  @override
+  String get hrAgentPeriodCancel => 'Annuler cette période';
+
+  @override
+  String get hrAgentDiplomaTitle => 'Intitulé / option';
+
+  @override
+  String get hrAgentDiplomasNone =>
+      'Aucun diplôme renseigné. Utilisez « Modifier le profil » pour en ajouter.';
+
+  @override
+  String get hrAgentDocuments => 'Pièces administratives';
+
+  @override
+  String get hrAgentDocumentsHint => 'Chaque pièce se synchronise séparément';
+
+  @override
+  String get hrAgentFileComplete => 'Dossier administratif complet';
+
+  @override
+  String hrAgentFileMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pièces manquantes',
+      one: '1 pièce manquante',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hrAgentFileFor(String contract, int done, int total) {
+    return 'Pièces exigées pour un agent $contract — $done sur $total au dossier.';
+  }
+
+  @override
+  String hrAgentFileForAll(int done, int total) {
+    return 'Pièces exigées de tout agent — $done sur $total au dossier.';
+  }
+
+  @override
+  String get hrAgentDocumentMissing => 'Manquante';
+
+  @override
+  String hrAgentDocumentScanned(String date) {
+    return 'Numérisée le $date';
+  }
+
+  @override
+  String hrAgentDocumentImported(String date) {
+    return 'Importée le $date';
+  }
+
+  @override
+  String hrAgentDocumentImportedFile(String date, String file) {
+    return 'Importée le $date · $file';
+  }
+
+  @override
+  String hrAgentDocumentRefused(String details) {
+    return '$details — envoi refusé, la pièce reste sur la tablette';
+  }
+
+  @override
+  String get hrAgentDocumentHeld => 'Jointe : elle sera versée avec la fiche';
+
+  @override
+  String get hrAgentDocumentImport => 'Importer un fichier';
+
+  @override
+  String get hrAgentDocumentScan => 'Numériser';
+
+  @override
+  String hrAgentDocumentAdded(String document) {
+    return '$document ajoutée au dossier';
+  }
+
+  @override
+  String hrAgentDocumentRetried(String document) {
+    return '$document remise en file d’envoi';
+  }
+
+  @override
+  String get hrAgentDocumentOffTablet =>
+      'Document archived on the server: it will show once the tablet is online.';
+
+  @override
+  String get hrAgentHelpIdentity =>
+      'Carte d’électeur, passeport ou permis en cours de validité.';
+
+  @override
+  String get hrAgentHelpDiploma =>
+      'Le diplôme du niveau le plus élevé déclaré.';
+
+  @override
+  String get hrAgentHelpAppointment =>
+      'Signée par le promoteur ou la direction.';
+
+  @override
+  String get hrAgentHelpDecree =>
+      'L’acte de l’État qui porte le matricule SECOPE.';
+
+  @override
+  String get hrAgentHelpEmployment => 'Signé par l’agent et par l’école.';
+
+  @override
+  String get hrAgentHelpService => 'Précise le volume horaire ou le forfait.';
+
+  @override
+  String get hrAgentPickContractFirst =>
+      'Choisissez d’abord le statut du contrat (étape 3).';
+
+  @override
+  String get hrAgentCamera => 'Numérisation';
+
+  @override
+  String get hrAgentCameraTip =>
+      'Posez la pièce à plat, bien éclairée, les quatre coins dans le cadre';
+
+  @override
+  String get hrAgentCameraShoot => 'Capturer';
+
+  @override
+  String get hrAgentCameraRetake => 'Reprendre';
+
+  @override
+  String get hrAgentCameraAttach => 'Joindre au dossier';
+
+  @override
+  String get hrAgentCameraOff => 'Caméra indisponible';
+
+  @override
+  String get hrAgentCameraOffMessage =>
+      'Importez la pièce depuis un fichier de l’appareil.';
+
+  @override
+  String get hrAgentCameraFailed =>
+      'La photo n’a pas pu être prise. Réessayez.';
+
+  @override
+  String get hrAgentCameraPreview => 'Photo de la pièce';
+
+  @override
+  String get hrAgentClose => 'Fermer';
+
+  @override
+  String get hrAgentContinue => 'Continuer';
+
+  @override
+  String get hrAgentViewing => 'Consultation';
+
+  @override
+  String get hrAgentStepDone => 'Étape complétée';
+
+  @override
+  String hrAgentToComplete(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count champs à compléter',
+      one: '1 champ à compléter',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hrAgentDraft => 'Brouillon';
+
+  @override
+  String get hrAgentUnsaved => 'Modifications non enregistrées';
+
+  @override
+  String get hrAgentUnchanged => 'Aucun changement à enregistrer';
+
+  @override
+  String get hrAgentContractFailed =>
+      'La fiche est enregistrée, mais pas le contrat. Réessayez : votre saisie est gardée.';
+
+  @override
+  String get hrAgentLeaveTitle => 'Quitter la création ?';
+
+  @override
+  String get hrAgentLeaveMessage =>
+      'L’agent n’est pas encore enregistré. Le brouillon reste sur cette tablette, pour votre compte seulement ; les photos de pièces, elles, seront à reprendre.';
+
+  @override
+  String get hrAgentLeaveKeep => 'Garder le brouillon';
+
+  @override
+  String get hrAgentLeaveDiscard => 'Abandonner';
+
+  @override
+  String get hrAgentLeaveStay => 'Continuer la saisie';
+
+  @override
+  String get hrAgentDraftRestored =>
+      'Brouillon repris : votre saisie précédente est là.';
+
+  @override
+  String get hrAgentDraftOffered =>
+      'Une création restée en brouillon attend sur cette tablette.';
+
+  @override
+  String get hrAgentDraftRestart => 'Recommencer';
+
+  @override
+  String get hrAgentDraftResume => 'Reprendre';
+
+  @override
+  String get hrAgentDraftDelete => 'Supprimer';
 
   @override
   String get hrDashboardSubtitleBare => 'Qui travaille à l\'école';

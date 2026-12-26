@@ -12,10 +12,8 @@ import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_empty_result.dart';
 import 'package:school_app_flutter/features/home/presentation/widget/off_shell_top_bar.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/bloc/hr_personnel_cubit.dart';
-import 'package:school_app_flutter/features/staff/domain/entities/staff_enums.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_file_snapshot.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_member.dart';
-import 'package:school_app_flutter/features/staff/domain/services/staff_contract_timeline.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_snapshot_source.dart';
 import 'package:school_app_flutter/features/staff/presentation/pages/staff_agent_page.dart';
 import 'package:school_app_flutter/features/staff/presentation/widgets/states/staff_results_error_state.dart';
@@ -68,11 +66,10 @@ class HrAgentRoutePage extends StatefulWidget {
 
 enum _Lookup { loading, found, missing, failure }
 
-/// L'agent relu, son contrat du jour, et le reste du fichier pour les
+/// L'agent relu, et le reste du fichier pour les
 /// doublons.
 typedef _Agent = ({
   StaffMember? member,
-  StaffContractKind? kind,
   List<StaffMember> others,
   String today,
 });
@@ -140,22 +137,17 @@ class _HrAgentRoutePageState extends State<HrAgentRoutePage> {
   _Agent? _agentFrom(StaffFileSnapshot snapshot) {
     final today = HrPersonnelCubit.dayOf(widget.now());
     if (widget.agentId == null) {
-      return (member: null, kind: null, others: snapshot.members, today: today);
+      return (member: null, others: snapshot.members, today: today);
     }
     final member = snapshot.members
         .where((m) => m.id == widget.agentId)
         .firstOrNull;
     if (member == null) return null;
-    return (
-      member: member,
-      kind: StaffContractTimeline.currentAt(member.contracts, today)?.kind,
-      others: snapshot.members,
-      today: today,
-    );
+    return (member: member, others: snapshot.members, today: today);
   }
 
-  /// L'agent créé prend son adresse, à la place de `…/nouveau`, sans
-  /// nouvelle entrée d'historique ni nouvelle page : la fiche reste montée.
+  /// L'agent créé prend son adresse, à la place de `…/nouveau` — comme celui
+  /// dont la fiche repart sous un autre identifiant — sans nouvelle entrée d'historique ni nouvelle page : la fiche reste montée.
   void _adoptAddress(String memberId) {
     if (!mounted || GoRouter.maybeOf(context) == null) return;
     final extra = GoRouterState.of(context).extra;
@@ -185,11 +177,10 @@ class _HrAgentRoutePageState extends State<HrAgentRoutePage> {
     if (_lookup == _Lookup.found && agent != null) {
       return StaffAgentPage(
         member: agent.member,
-        kind: agent.kind,
         others: agent.others,
         today: agent.today,
         prefill: widget.prefill,
-        onCreated: widget.agentId == null ? _adoptAddress : null,
+        onAddress: _adoptAddress,
       );
     }
 

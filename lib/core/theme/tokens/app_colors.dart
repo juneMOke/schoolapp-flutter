@@ -582,10 +582,16 @@ class AppColors {
   /// L'encre ambre du module RH : [warningInk].
   static const staffPartialInk = warningInk;
 
-  /// Couleur de l'étape « Diplômes & pièces » de la page agent : filet et
-  /// médaillon seulement, jamais une encre de texte. Absente des jetons de la
-  /// maquette, créée ici (amendement A10 du back).
-  static const staffStepDocuments = Color(0xFF9D174D);
+  // ---- RH · Personnel — page agent (teintes de section, maquette v2) ----
+  static const staffStepDocuments = Color(0xFF99671F); // blanc : 4,9:1
+  static const staffStepDocumentsSoft = Color(0xFFFBEAF1);
+  static const staffStepJobSoft = Color(0xFFFBEEE6);
+
+  /// La fin du dégradé d'en-tête d'un bloc, commune aux quatre sections.
+  static const staffBlockHeaderEnd = Color(0xFFFCF6EF);
+  static const staffMissingSoft = Color(0xFFFAF1DC);
+  static const staffMissingRow = Color(0xFFFEFAF0);
+  static const staffMissingBorder = Color(0xFFEBD7A8);
 
   // ---- RH · Personnel — tableau de bord ----
   //

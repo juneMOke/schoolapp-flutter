@@ -10,7 +10,6 @@ enum StaffContractField {
   amount,
   secope,
   bonus,
-  reason,
 }
 
 /// Pourquoi un champ de contrat est refusé — les règles du serveur, jugées
@@ -20,15 +19,12 @@ enum StaffContractError { required, amountInvalid, endBeforeStart }
 
 /// Valide un contrat — fonction pure.
 abstract final class StaffContractValidator {
-  /// En [correcting], le motif est exigé : le serveur garde « ce qui était
-  /// faux » avec la période corrigée.
+  /// Le motif d'une correction n'est jamais exigé : il aide à relire
+  /// l'historique, il ne conditionne rien.
   static Map<StaffContractField, StaffContractError> validate(
-    StaffContractDraft draft, {
-    bool correcting = false,
-  }) {
-    final errors = <StaffContractField, StaffContractError>{
-      ...reasonErrors(draft, correcting: correcting),
-    };
+    StaffContractDraft draft,
+  ) {
+    final errors = <StaffContractField, StaffContractError>{};
     if (draft.kind == null) {
       errors[StaffContractField.kind] = StaffContractError.required;
     }
@@ -61,13 +57,4 @@ abstract final class StaffContractValidator {
     }
     return errors;
   }
-
-  /// Le seul contrôle d'« annuler seulement » : sans remplaçant, il ne reste
-  /// que le motif à juger.
-  static Map<StaffContractField, StaffContractError> reasonErrors(
-    StaffContractDraft draft, {
-    required bool correcting,
-  }) => correcting && draft.reason.trim().isEmpty
-      ? const {StaffContractField.reason: StaffContractError.required}
-      : const {};
 }

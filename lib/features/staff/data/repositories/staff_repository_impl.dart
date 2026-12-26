@@ -2,6 +2,7 @@ import 'package:dartz/dartz.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/helpers/person_name_comparator.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
+import 'package:school_app_flutter/core/offline/id_generator.dart';
 import 'package:school_app_flutter/core/offline/sync_engine.dart';
 import 'package:school_app_flutter/core/offline/sync_meta_dao.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_contract_dao.dart';
@@ -22,6 +23,7 @@ import 'package:school_app_flutter/features/staff/domain/entities/staff_member_d
 import 'package:school_app_flutter/features/staff/domain/repositories/staff_pull_repository.dart';
 import 'package:school_app_flutter/features/staff/domain/repositories/staff_repository.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_timeline_merge.dart';
+import 'package:uuid/uuid.dart';
 
 /// Le fichier du personnel lu sur la tablette, modèles convertis en entités
 /// ici et nulle part ailleurs (règle n°3).
@@ -33,6 +35,7 @@ class StaffRepositoryImpl implements StaffRepository {
   final StaffDocumentTypeDao _types;
   final SyncMetaDao _syncMeta;
   final CurrentUserContext _currentUser;
+  final IdGenerator _ids;
   final StaffLocalWriter _local;
   final DateTime Function() _now;
 
@@ -44,6 +47,7 @@ class StaffRepositoryImpl implements StaffRepository {
     required StaffDocumentTypeDao types,
     required SyncMetaDao syncMeta,
     required CurrentUserContext currentUser,
+    IdGenerator ids = const IdGenerator(Uuid()),
     SyncEngine? syncEngine,
     DateTime Function() now = DateTime.now,
   }) : _members = members,
@@ -53,6 +57,7 @@ class StaffRepositoryImpl implements StaffRepository {
        _types = types,
        _syncMeta = syncMeta,
        _currentUser = currentUser,
+       _ids = ids,
        _local = StaffLocalWriter(
          currentUser: currentUser,
          syncEngine: syncEngine,
@@ -125,28 +130,43 @@ class StaffRepositoryImpl implements StaffRepository {
   }
 
   @override
-  Future<Either<Failure, Unit>> saveMember(StaffMemberDraft draft) async {
+  Future<Either<Failure, String>> saveMember(StaffMemberDraft draft) async {
     final session = _local.session();
     if (session == null) return const Left(StaffLocalWriter.noSession);
     final now = _now();
-    final input = StaffMemberInputMapper.of(
-      draft,
-      clientUpdatedAt: now.toUtc().toIso8601String(),
-    );
-    if (input == null) {
-      return const Left(ValidationFailure('Fiche incomplète'));
+    var id = draft.id;
+    StaffMemberInputDto? input;
+    try {
+      final row = (await _members.find(draft.id))?.row;
+      input = StaffMemberInputMapper.of(
+        draft,
+        clientUpdatedAt: now.toUtc().toIso8601String(),
+        gradeKnown: row?['grade'] != null,
+      );
+      if (input == null) {
+        return const Left(ValidationFailure('Fiche incomplète'));
+      }
+      if (row?['sync_error_code'] == StaffMemberWriteDao.idConflictCode) {
+        id = _ids.newId();
+        await _writer.rekey(oldId: draft.id, newId: id);
+        input = input.withId(id);
+      }
+    } catch (e) {
+      return Left(StorageFailure('Écriture de la fiche : $e'));
     }
-    return _local.run(
+    final request = StaffMemberSyncRequestDto(
+      staffMember: input,
+      authorId: session.authorId,
+    );
+    final written = await _local.run(
       'Écriture de la fiche',
       () => _writer.save(
-        request: StaffMemberSyncRequestDto(
-          staffMember: input,
-          authorId: session.authorId,
-        ),
+        request: request,
         schoolId: session.schoolId,
         nowMs: now.millisecondsSinceEpoch,
       ),
     );
+    return written.map((_) => id);
   }
 
   /// La frise de la fiche complétée par les périodes que le poste connaît

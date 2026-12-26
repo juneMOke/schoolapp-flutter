@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:school_app_flutter/core/offline/outbox_dao.dart';
 import 'package:school_app_flutter/core/offline/outbox_entry.dart';
+import 'package:school_app_flutter/core/offline/record_sync_state.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_document_local_model.dart';
 import 'package:school_app_flutter/features/staff/data/sync/staff_document_push_dto.dart';
@@ -48,4 +49,23 @@ class StaffDocumentWriteDao {
       ),
     );
   });
+
+  /// Remet en file une pièce refusée : la ligne redevient « en attente » et son
+  /// entrée repart, dans la même transaction. Sans effet sur ce qui n'est pas
+  /// refusé.
+  Future<void> retry(String id, {required int nowMs}) =>
+      _db.transaction((txn) async {
+        final updated = await txn.update(
+          table,
+          {
+            'sync_status': RecordSyncState.pending.dbValue,
+            'sync_error': null,
+            'sync_error_code': null,
+            'updated_at': nowMs,
+          },
+          where: 'id = ? AND sync_status = ?',
+          whereArgs: [id, RecordSyncState.failed.dbValue],
+        );
+        if (updated > 0) await OutboxDao(txn).requeue(entryId(id));
+      });
 }
