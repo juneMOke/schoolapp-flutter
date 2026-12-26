@@ -99,8 +99,10 @@ class SalariesCubit extends Cubit<SalariesState> {
 
   // ── Lecture ───────────────────────────────────────────────────────────
 
-  void ask(SalariesQuestion question) {
-    _memory.salaries = question.copyWith(search: '');
+  /// [remember] : un geste se retient ; ce que dit l'adresse, non. En quittant
+  /// la page, l'adresse nue rendrait sinon l'onglet par défaut.
+  void ask(SalariesQuestion question, {bool remember = true}) {
+    if (remember) _memory.salaries = question.copyWith(search: '');
     if (question != state.question) emit(state.copyWith(question: question));
   }
 

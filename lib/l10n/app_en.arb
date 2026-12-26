@@ -17749,7 +17749,7 @@
   "depFormRequestHint": "What the school has to pay out: a title, a type, an amount. The request will wait for approval.",
   "depFormDeclareHint": "The money is already out: the expense will be recorded as paid, then endorsed by management.",
   "depFormAuthorize": "Management decides before the money goes out.",
-  "depFormPaid": "The money went out with their agreement: they will endorse it.",
+  "depFormPaid": "The money went out with management's approval: they will endorse it.",
   "depFormSupporting": "Supporting document",
   "depFormSupportingHint": "Optional: a quote or an invoice helps management decide.",
   "depFormAttach": "Attach",

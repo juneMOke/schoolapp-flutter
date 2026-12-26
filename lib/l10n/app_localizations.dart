@@ -58657,7 +58657,7 @@ abstract class AppLocalizations {
   /// No description provided for @depFormPaid.
   ///
   /// In en, this message translates to:
-  /// **'The money went out with their agreement: they will endorse it.'**
+  /// **'The money went out with management\'s approval: they will endorse it.'**
   String get depFormPaid;
 
   /// No description provided for @depFormSupporting.

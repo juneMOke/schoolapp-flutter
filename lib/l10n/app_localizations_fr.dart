@@ -39657,7 +39657,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'La direction décide avant que l\'argent sorte.';
 
   @override
-  String get depFormPaid => 'L\'argent est sorti avec son accord : il visera.';
+  String get depFormPaid =>
+      'L\'argent est sorti avec l\'accord de la direction : elle visera.';
 
   @override
   String get depFormSupporting => 'Pièce justificative';

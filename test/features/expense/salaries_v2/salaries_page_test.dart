@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/offline/connectivity_service.dart';
 import 'package:school_app_flutter/core/offline/network_status_cubit.dart';
 import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_read_use_cases.dart';
@@ -7,14 +8,12 @@ import 'dart:ui' as ui;
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/offline/id_generator.dart';
 import 'package:school_app_flutter/core/offline/resource_sync_signals.dart';
 import 'package:school_app_flutter/core/theme/app_theme.dart';
-import 'package:school_app_flutter/core/theme/tight_text_theme.dart';
 import 'package:school_app_flutter/features/expense/register_v2/domain/expense_register_handoff.dart';
 import 'package:school_app_flutter/features/expense/salaries_v2/domain/salaries_question.dart';
 import 'package:school_app_flutter/features/expense/salaries_v2/presentation/bloc/salaries_cubit.dart';
@@ -88,7 +87,13 @@ void main() {
       ids: const IdGenerator(Uuid()),
       now: () => salariesToday,
     );
-    addTearDown(cubit.close);
+    await getIt.reset();
+    addTearDown(getIt.reset);
+    getIt
+      ..registerFactory<SalariesCubit>(() => cubit)
+      ..registerFactory<NetworkStatusCubit>(
+        () => NetworkStatusCubit(connectivity),
+      );
     await tester.pumpWidget(
       RepaintBoundary(
         key: boundary,
@@ -107,16 +112,9 @@ void main() {
             ),
             child: child!,
           ),
-          home: Scaffold(
-            body: MultiBlocProvider(
-              providers: [
-                BlocProvider.value(value: cubit),
-                BlocProvider(
-                  create: (_) => NetworkStatusCubit(connectivity)..start(),
-                ),
-              ],
-              child: const TightTextTheme(child: SalariesScreen()),
-            ),
+          home: const Scaffold(
+            // La vraie page : ce qu'elle fournit est éprouvé aussi.
+            body: SalariesPage(),
           ),
         ),
       ),

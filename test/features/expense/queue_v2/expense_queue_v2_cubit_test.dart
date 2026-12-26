@@ -88,6 +88,15 @@ void main() {
     return cubit;
   }
 
+  test('l’onglet choisi se retient, celui de l’adresse non', () async {
+    final cubit = await open();
+    cubit.setTab(ExpenseQueueTab.visa);
+    expect(memory.visaTab, isTrue);
+    // En partant, la page lit l'adresse nue de l'écran suivant.
+    cubit.ask(const ExpenseQueueQuestion(), remember: false);
+    expect(memory.visaTab, isTrue);
+  });
+
   test('le premier jour est ouvert ; décidé, le suivant s’ouvre', () async {
     final cubit = await open();
     cubit.animates = false;

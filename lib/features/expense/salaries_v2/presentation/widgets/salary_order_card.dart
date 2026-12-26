@@ -100,7 +100,9 @@ class SalaryOrderCard extends StatelessWidget {
           style: small,
         ),
         const SizedBox(height: AppSpacing.sm),
-        for (final currency in currencies) ..._currency(l10n, currency, small),
+        // Les agents soldés se comptent une fois, pas une par devise.
+        for (final (i, currency) in currencies.indexed)
+          ..._currency(l10n, currency, small, counted: i == 0),
         if (order.priorityCount > 0)
           Text(
             l10n.depSalPriority(order.priorityCount),
@@ -138,8 +140,9 @@ class SalaryOrderCard extends StatelessWidget {
   List<Widget> _currency(
     AppLocalizations l10n,
     String currency,
-    TextStyle small,
-  ) {
+    TextStyle small, {
+    required bool counted,
+  }) {
     String money(int cents) => MoneyFormat.format(Money(cents, currency));
     final left = order.remaining[currency] ?? 0;
     return [
@@ -169,10 +172,12 @@ class SalaryOrderCard extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                l10n.depSalSettledCount(
-                  order.settledCount,
-                  order.agents.length,
-                ),
+                counted
+                    ? l10n.depSalSettledCount(
+                        order.settledCount,
+                        order.agents.length,
+                      )
+                    : '',
                 style: small.copyWith(color: AppColors.financeInk),
               ),
             ),

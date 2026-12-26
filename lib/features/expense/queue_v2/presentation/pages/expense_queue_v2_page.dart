@@ -51,11 +51,15 @@ class _ExpenseQueueV2ScreenState extends State<ExpenseQueueV2Screen> {
 
   ExpenseQueueV2Cubit get _cubit => context.read<ExpenseQueueV2Cubit>();
 
-  ExpenseRegisterActions get _actions => ExpenseRegisterActions(
-    context,
-    host: _cubit,
-    online: () => context.read<NetworkStatusCubit>().state,
-  );
+  ExpenseRegisterActions get _actions {
+    // Lu maintenant : une fiche peut survivre à l'écran qui l'a ouverte.
+    final network = context.read<NetworkStatusCubit>();
+    return ExpenseRegisterActions(
+      context,
+      host: _cubit,
+      online: () => network.state,
+    );
+  }
 
   @override
   void didChangeDependencies() {
@@ -78,6 +82,7 @@ class _ExpenseQueueV2ScreenState extends State<ExpenseQueueV2Screen> {
   void _applyLocation(Map<String, String?> values) => _cubit.ask(
     ExpenseQueueAddress.questionOf(values),
     page: ExpenseQueueAddress.pageOf(values),
+    remember: false,
   );
 
   void _setPage(int page) {

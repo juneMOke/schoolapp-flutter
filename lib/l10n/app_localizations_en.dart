@@ -39351,7 +39351,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get depFormPaid =>
-      'The money went out with their agreement: they will endorse it.';
+      'The money went out with management\'s approval: they will endorse it.';
 
   @override
   String get depFormSupporting => 'Supporting document';

@@ -109,8 +109,14 @@ class ExpenseQueueV2Cubit extends Cubit<ExpenseQueueV2State>
 
   // ── Lecture ───────────────────────────────────────────────────────────
 
-  void ask(ExpenseQueueQuestion question, {int page = 0}) {
-    _memory.visaTab = question.tab == ExpenseQueueTab.visa;
+  /// [remember] : un geste se retient ; ce que dit l'adresse, non. En quittant
+  /// la page, l'adresse nue rendrait sinon l'onglet par défaut.
+  void ask(
+    ExpenseQueueQuestion question, {
+    int page = 0,
+    bool remember = true,
+  }) {
+    if (remember) _memory.visaTab = question.tab == ExpenseQueueTab.visa;
     if (state.status != ExpenseQueueV2Status.ready) _wantedPage = page;
     if (question == state.question && page == state.page) return;
     emit(

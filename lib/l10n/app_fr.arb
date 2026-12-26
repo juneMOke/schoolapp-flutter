@@ -17786,7 +17786,7 @@
   "depFormRequestHint": "Ce que l'école doit décaisser : un intitulé, un type, un montant. La demande partira en attente de validation.",
   "depFormDeclareHint": "L'argent est déjà sorti : la dépense sera enregistrée comme payée, puis visée par la direction.",
   "depFormAuthorize": "La direction décide avant que l'argent sorte.",
-  "depFormPaid": "L'argent est sorti avec son accord : il visera.",
+  "depFormPaid": "L'argent est sorti avec l'accord de la direction : elle visera.",
   "depFormSupporting": "Pièce justificative",
   "depFormSupportingHint": "Facultative : un devis ou une facture aide la direction à décider.",
   "depFormAttach": "Joindre",

@@ -56,19 +56,23 @@ class _ExpenseRegisterV2ViewState extends State<ExpenseRegisterV2View> {
 
   ExpenseRegisterV2Cubit get _cubit => context.read<ExpenseRegisterV2Cubit>();
 
-  ExpenseRegisterActions get _actions => ExpenseRegisterActions(
-    context,
-    host: _cubit,
-    online: () => context.read<NetworkStatusCubit>().state,
-    onMoved: (id, {done}) {
-      _cubit.reveal(id);
-      setState(() {
-        _flashId = id;
-        _flashDone = done;
-        _flashes++;
-      });
-    },
-  );
+  ExpenseRegisterActions get _actions {
+    // Lu maintenant : une fiche peut survivre à l'écran qui l'a ouverte.
+    final network = context.read<NetworkStatusCubit>();
+    return ExpenseRegisterActions(
+      context,
+      host: _cubit,
+      online: () => network.state,
+      onMoved: (id, {done}) {
+        _cubit.reveal(id);
+        setState(() {
+          _flashId = id;
+          _flashDone = done;
+          _flashes++;
+        });
+      },
+    );
+  }
 
   @override
   void didChangeDependencies() {

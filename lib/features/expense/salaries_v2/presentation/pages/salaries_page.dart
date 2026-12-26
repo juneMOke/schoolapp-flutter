@@ -22,8 +22,11 @@ class SalariesPage extends StatelessWidget {
   const SalariesPage({super.key});
 
   @override
-  Widget build(BuildContext context) => BlocProvider(
-    create: (_) => getIt<SalariesCubit>(),
+  Widget build(BuildContext context) => MultiBlocProvider(
+    providers: [
+      BlocProvider(create: (_) => getIt<SalariesCubit>()),
+      BlocProvider(create: (_) => getIt<NetworkStatusCubit>()..start()),
+    ],
     child: const TightTextTheme(child: SalariesScreen()),
   );
 }
@@ -68,6 +71,7 @@ class _SalariesScreenState extends State<SalariesScreen> {
     SalariesAddress.questionOf(
       values,
     ).copyWith(search: _cubit.state.question.search),
+    remember: false,
   );
 
   @override

@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/expense/domain/entities/expense_enums.dart';
 import 'package:school_app_flutter/features/expense/presentation/pages/expense_form_actions.dart';
 import 'package:school_app_flutter/features/expense/presentation/bloc/expense_moved.dart';
 import 'package:school_app_flutter/features/expense/presentation/pages/expense_decisions.dart';
@@ -284,7 +285,10 @@ class ExpenseRegisterActions {
             gesture,
             _name(expense),
             declaration: expense.isDeclaration,
-            slip: expense.slipNumber,
+            // Seul un paiement en espèces se signe.
+            slip: payment?.choice.source == ExpenseFundingSource.cash
+                ? expense.slipNumber
+                : null,
           ),
         );
       },
