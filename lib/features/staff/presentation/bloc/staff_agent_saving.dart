@@ -175,10 +175,17 @@ mixin _StaffAgentSaving on Cubit<StaffAgentState>, _StaffAgentDraftSteps {
 
   /// « Écarter » un refus : la pose jamais acceptée, ou le motif d'une
   /// correction refusée, quitte la tablette.
-  Future<bool> discardContract(StaffContract contract) => _contractGesture(
-    () => _ports.discardContract(contract),
-    done: StaffAgentNotice.contractDiscarded,
-  );
+  ///
+  /// Un refus dit souvent qu'un autre poste a déjà écrit : le fichier est
+  /// relu au serveur aussitôt, pour montrer le contrat que le serveur a gardé.
+  Future<bool> discardContract(StaffContract contract) async {
+    final done = await _contractGesture(
+      () => _ports.discardContract(contract),
+      done: StaffAgentNotice.contractDiscarded,
+    );
+    if (done) unawaited(_ports.source.pull());
+    return done;
+  }
 
   Future<bool> _contractGesture(
     Future<Either<Failure, Unit>> Function() write, {

@@ -110,6 +110,7 @@ class StaffAgentHarness {
   /// Les réponses par défaut : tout s'écrit, rien n'existe.
   void stub() {
     when(() => source.watch(any())).thenReturn(() {});
+    when(source.pull).thenAnswer((_) async {});
     when(() => save(any())).thenAnswer(
       (call) async =>
           Right((call.positionalArguments.single as StaffMemberDraft).id),

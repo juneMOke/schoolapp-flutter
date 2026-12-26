@@ -319,6 +319,18 @@ void main() {
       verify(() => h.addContract('m-1', any())).called(1);
     });
 
+    test('écarter un refus relit le serveur aussitôt', () async {
+      final cubit = await editing();
+      when(
+        () => h.discardContract(_contract),
+      ).thenAnswer((_) async => const Right(unit));
+
+      expect(await cubit.discardContract(_contract), isTrue);
+
+      expect(cubit.state.notice, StaffAgentNotice.contractDiscarded);
+      verify(h.source.pull).called(1);
+    });
+
     group('fin prévue', () {
       const dated = StaffContract(
         id: 'c-1',
