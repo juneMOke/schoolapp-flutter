@@ -17,15 +17,13 @@ import urllib.error
 import urllib.request
 import uuid
 import zlib
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timezone
 
 API = f"http://127.0.0.1:{os.environ['TNRA_PORT_SERVEUR']}/api/v1"
 BASE = os.environ["TNRA_BASE_JEU"]
 assert "tnra" in BASE
 PASSE = os.environ["TNRA_MOT_DE_PASSE"]
 JOUR = date.today()
-# Les maquettes sont datées de ce jour : toutes les dates glissent avec lui.
-GLISSE = JOUR - date(2026, 12, 26)
 RENTREE = JOUR.year if JOUR.month >= 9 else JOUR.year - 1
 
 ECOLE = "direction.rh@tnra.eteelo.test"
@@ -40,6 +38,14 @@ def base(requete):
         ["docker", "exec", os.environ["TNRA_PG_CONTENEUR"], "psql", "-v", "ON_ERROR_STOP=1", "-U",
          os.environ["TNRA_PG_USER"], "-d", BASE, "-Atqc", requete],
         capture_output=True, text=True, check=True).stdout.strip()
+
+
+@functools.cache
+def glisse():
+    """L'écart avec le jour des maquettes, figé au premier passage : un rejeu un autre jour retrouve
+    les mêmes dates, donc les mêmes fiches et les mêmes contrats."""
+    deja = base(f"select entry_date from staff_members where id = '{fixe('bokele')}'")
+    return date.fromisoformat(deja) - date(2015, 9, 1) if deja else JOUR - date(2026, 12, 26)
 
 
 def appel(methode, chemin, corps=None, jeton=None, brut=None):
@@ -191,7 +197,8 @@ VERSE = {"ID": date(2025, 7, 4), "DP": date(2025, 8, 7), "LD": date(2025, 9, 10)
 
 # ── Écoles ──
 def ouvrir_ecole(plateforme, nom, code, commune, email):
-    """L'école, sa direction, l'année en cours et la précédente. Rend la session de sa direction."""
+    """L'école, sa direction et l'année en cours, rien d'autre : une année précédente qui déborderait
+    sur août obligerait à clore son pointage avant de valider la paie d'AG16. Rend la session."""
     if not base(f"select 1 from app_user where email = '{email}'"):
         appel("POST", "/schools", {
             "school": {"name": nom, "country": "RDC", "city": "Kinshasa", "district": "Lukunga",
@@ -232,20 +239,20 @@ def remplir():
                                      "password": PASSE, "role": role}, qui["jeton"])
 
     for numero, cle, nom, sexe, cat, fonction, entree, matieres, contrat, pieces, tel, lieu, diplome in AGENTS:
-        entree = date(*entree) + GLISSE
+        entree = date(*entree) + glisse()
         if not base(f"select 1 from staff_members where id = '{fixe(cle)}'"):
             compteur(qui["ecole"], numero - 1)
         naissance = date(1987, 10, 13) if cle == "bokele" else date(1975 + numero % 13, 1 + numero % 12, 5 + numero % 20)
         poser_agent(qui, cle, nom, sexe, cat, fonction, entree, matieres, tel, lieu, diplome, naissance)
         poser_contrat(qui, cle, contrat, entree)
         for code in pieces:
-            verser(qui, cle, code, VERSE[code] + GLISSE)
+            verser(qui, cle, code, VERSE[code] + glisse())
         assert base(f"select staff_number from staff_members where id = '{fixe(cle)}'") == f"ETL-AG-{numero:04d}"
 
     # Dans l'autre école, un agent que la recherche « Kalala » trouverait s'il fuyait.
-    poser_agent(temoin, "temoin", ("Kalala", "Invisible", "Paul"), "M", ENS, COURS, JOUR - timedelta(days=900),
+    poser_agent(temoin, "temoin", ("Kalala", "Invisible", "Paul"), "M", ENS, COURS, date(2024, 7, 9) + glisse(),
                 ("Mathématiques",))
-    poser_contrat(temoin, "temoin", permanent(200), JOUR - timedelta(days=900))
+    poser_contrat(temoin, "temoin", permanent(200), date(2024, 7, 9) + glisse())
     print("RH · Personnel de test prêt : 13 agents, trois écoles.")
 
 

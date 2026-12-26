@@ -2,6 +2,7 @@
 
 Le jeu vient de `jeux/rh_personnel.py` : 13 agents par l'API avant la mise en
 scène, 14 après. Rien n'est écrit en dur : l'attendu se lit dans la base."""
+import os
 import re
 import subprocess
 import time
@@ -19,10 +20,20 @@ def _ouvrir(a, **question):
 
 def _effectifs(a):
     """{catégorie: effectif}, compté dans la base sans passer par le serveur."""
-    import os
     ou = ECOLE.format(os.environ[f"TNRA_{a.ecole.upper()}_EMAIL"])
     return {c: int(n) for c, n in (l.split("|") for l in a.base(
         f"select category, count(*) from staff_members where {ou} group by 1").splitlines())}
+
+
+def _noms(a):
+    """Les agents du tableau, de haut en bas : ce qui s'aligne sous « AGENT »."""
+    lignes = a.lignes()
+    tete = next((l for l in lignes if l[4] == "AGENT"), None)
+    if not tete:
+        return []
+    return [l[4] for l in sorted(lignes, key=lambda l: l[1])
+            if l[1] > tete[1] and tete[0] < l[0] < tete[0] + 80
+            and re.match(r"[A-ZÀ-Þ'’-]{3,} [A-ZÀ-Þ]", l[4])]
 
 
 def _agents(n):
@@ -37,6 +48,14 @@ def tb1(a):
     a.voit(re.compile(rf"^{_agents(total)} · année .* · ancienneté moyenne \d+,\d ans$"))
     profs = e.get("ENSEIGNANT", 0)
     a.voit(f"{round(profs * 100 / total)} % · {total - profs} hors enseignement")
+    # Relu après la mise en scène, ce nombre passe de 0 à 1.
+    neufs = int(a.base(
+        "select count(*) from staff_members m join academic_years y on y.school_id = m.school_id and y.is_current "
+        f"where m.{ECOLE.format(os.environ['TNRA_DIRECTION_EMAIL'])} and m.entry_date >= y.start_date::date"))
+    if neufs:
+        a.voit(f"{neufs} nouveau{'x' if neufs > 1 else ''} cette année")
+    else:
+        a.ne_voit_pas(r"nouveaux? cette année")
     for titre in ("Par catégorie", "Parité", "Ancienneté", "Dossiers administratifs"):
         a.voit(titre)
     for code, nom in (("ENSEIGNANT", "Enseignant"), ("ADMINISTRATIF", "Administratif"), ("APPUI", "Appui")):
@@ -92,7 +111,6 @@ def tb3(a):
 
 @scenario("les tris, la page 2 et le retour en page 1", "rh-tableau", "direction")
 def tb4(a):
-    import os
     ou = ECOLE.format(os.environ["TNRA_DIRECTION_EMAIL"])
     total = sum(_effectifs(a).values())
     _ouvrir(a, onglet="liste")
@@ -105,8 +123,7 @@ def tb4(a):
     cadet = a.base(f"select last_name from staff_members where {ou} order by entry_date desc, last_name limit 1")
 
     def premier():
-        noms = [l for l in a.lignes() if l[1] > 0 and re.match(r"[A-ZÉÈ-]{3,} ", l[4])]
-        return min(noms, key=lambda l: l[1])[4] if noms else ""
+        return next(iter(_noms(a)), "")
     a.attendre(lambda: premier().startswith(doyen.upper()), f"{doyen} en tête")
     a.toucher("Plus récents")
     a.attendre(lambda: premier().startswith(cadet.upper()), f"{cadet} en tête")
@@ -117,14 +134,18 @@ def tb5(a):
     a.verifie(a.relais, "TNRA_PORT_RELAIS n'est pas réglé.")
     _ouvrir(a, onglet="liste", categorie="administrative", tri="oldest")
     a.voit(f"{_agents(_effectifs(a)['ADMINISTRATIF'])} · Administratif")
-    noms = [l[4] for l in sorted(a.lignes(), key=lambda l: l[1])
-            if re.match(r"[A-ZÉÈ'-]{3,} [A-ZÉÈ][a-zéè]", l[4])]
-    a.verifie(noms, "Aucun agent lu à l'écran.")
+    noms = a.attendre(lambda: _noms(a), "des agents à l'écran")
     deja = len(a.relais.pdf)
     a.toucher("PDF")
     a.attendre(lambda: len(a.relais.pdf) > deja, "le PDF")
+    # Refermée tout de suite : elle couvrirait la page des scénarios suivants.
+    a.voit("Liste du personnel")
+    a.toucher("Fermer")
+    a.ne_voit_plus("Liste du personnel")
     texte = subprocess.run(["pdftotext", "-layout", "-", "-"], input=a.relais.pdf[-1][1],
                            capture_output=True, check=True).stdout.decode()
+    nom = a.relais.pdf[-1][2]
+    a.verifie(re.search(r"personnel-administratif-\d{8}\.pdf", nom), f"Le nom du PDF surprend : {nom}")
     a.verifie("Administratif" in texte, "Le PDF ne dit pas son critère.")
     places = [texte.upper().find(nom.split()[0]) for nom in noms]
     a.verifie(-1 not in places, f"Des agents manquent au PDF : {noms} → {places}")
@@ -167,4 +188,4 @@ def tb8(a):
     a.voit("Aucun agent dans le fichier")
     a.ne_voit_pas(r"^Effectif$")
     a.toucher("Ajouter un agent")
-    a.attendre(lambda: "/nouveau" in a.adresse(), "la page de création")
+    a.voit("Nouvel agent")  # page empilée : l'adresse, elle, ne bouge pas

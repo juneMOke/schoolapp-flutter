@@ -23,7 +23,7 @@ class Relais:
         self._coupe = False
         self._pannes = []
         self.vus = []
-        self.pdf = []  # [(chemin, octets)] : ce que l'app a vraiment reçu
+        self.pdf = []  # [(chemin, octets, Content-Disposition)] : ce que l'app a reçu
         relais = self
 
         class Main(BaseHTTPRequestHandler):
@@ -108,7 +108,7 @@ class Relais:
         self._noter(main, corps, r.status)
         if reponse[:5] == b"%PDF-":
             with self._verrou:
-                self.pdf.append((main.path, reponse))
+                self.pdf.append((main.path, reponse, r.getheader("Content-Disposition") or ""))
         self._rendre(main, r.status,
                      [(k, v) for k, v in r.getheaders() if k.lower() not in A_NE_PAS_RELAYER], reponse)
 

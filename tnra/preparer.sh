@@ -44,9 +44,13 @@ fi
 
 if [ "$QUOI" = tout ] || [ "$QUOI" = base ]; then
   dire "Base de référence : copie de $TNRA_BASE_SOURCE (seulement lue)"
+  # Une source disparue ne laisserait qu'une copie vide : le tube cache l'échec.
+  [ "$(sql "SELECT count(*) FROM pg_database WHERE datname = '$TNRA_BASE_SOURCE'")" = 1 ] \
+    || stop "La base source « $TNRA_BASE_SOURCE » n'existe pas (TNRA_BASE_SOURCE, $TNRA_CONFIG)."
   sql "DROP DATABASE IF EXISTS $BASE_REF WITH (FORCE)"
   sql "CREATE DATABASE $BASE_REF"
   docker exec "$TNRA_PG_CONTENEUR" sh -c \
     "pg_dump -U '$TNRA_PG_USER' '$TNRA_BASE_SOURCE' | psql -v ON_ERROR_STOP=1 -q -U '$TNRA_PG_USER' -d $BASE_REF" > /dev/null
+  [ -n "$(sql "SELECT to_regclass('app_user')" "$BASE_REF")" ] || stop "La copie de $TNRA_BASE_SOURCE a échoué : base vide."
 fi
 dire "Prêt. Lancer : ./tnra/tnra.sh"
