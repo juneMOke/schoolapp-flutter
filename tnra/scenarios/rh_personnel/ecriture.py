@@ -251,7 +251,7 @@ def ag8(a):
     a.relais.couper()
     creer(a, noms, "810000108", "Administratif", "Censeur", ENTREE, sorte="Permanent", montant="330")
     cherche(a, "Ordre")
-    a.toucher(next(t for t in a.textes() if t.startswith("ORDRE") and "ajouté" not in t))
+    a.toucher(a.voit(re.compile(r"^ORDRE(?!.*ajouté)")))
     a.toucher(PIECES)
     joindre(a, chemin, 0)
     debut = len(a.relais.appels("POST .*/sync/staff"))
