@@ -40128,7 +40128,7 @@ class AppLocalizationsFr extends AppLocalizations {
       n,
       locale: localeName,
       other: '$n prioritaires',
-      one: '1 prioritaire',
+      one: '$n prioritaire',
     );
     return '$_temp0';
   }
@@ -40236,7 +40236,7 @@ class AppLocalizationsFr extends AppLocalizations {
       n,
       locale: localeName,
       other: '$n agents',
-      one: '1 agent',
+      one: '$n agent',
     );
     return '$reference · $_temp0';
   }
@@ -40293,7 +40293,7 @@ class AppLocalizationsFr extends AppLocalizations {
       other:
           '$n versements refusés par le serveur : l\'argent est sorti, ils restent à régulariser dans le Livre de paie.',
       one:
-          '1 versement refusé par le serveur : l\'argent est sorti, il reste à régulariser dans le Livre de paie.',
+          '$n versement refusé par le serveur : l\'argent est sorti, il reste à régulariser dans le Livre de paie.',
     );
     return '$_temp0';
   }
@@ -40368,7 +40368,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other:
           '$n agents recevront leur part décidée du mois, soit $amount : $names',
-      one: '1 agent recevra sa part décidée du mois, soit $amount : $names',
+      one: '$n agent recevra sa part décidée du mois, soit $amount : $names',
     );
     return '$_temp0';
   }
@@ -40474,7 +40474,7 @@ class AppLocalizationsFr extends AppLocalizations {
       n,
       locale: localeName,
       other: '$n agents payés',
-      one: '1 agent payé',
+      one: '$n agent payé',
     );
     return 'Lot $reference · $_temp0 par $mode · $amount';
   }
@@ -40485,7 +40485,7 @@ class AppLocalizationsFr extends AppLocalizations {
       n,
       locale: localeName,
       other: '$n versements du lot n\'ont pas été enregistrés : $names',
-      one: '1 versement du lot n\'a pas été enregistré : $names',
+      one: '$n versement du lot n\'a pas été enregistré : $names',
     );
     return '$_temp0';
   }
@@ -40853,7 +40853,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count signalées',
-      one: '1 signalée',
+      one: '$count signalée',
     );
     return '$_temp0';
   }
@@ -40875,7 +40875,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count demandes en attente depuis 7 jours ou plus',
-      one: '1 demande en attente depuis 7 jours ou plus',
+      one: '$count demande en attente depuis 7 jours ou plus',
     );
     return '$_temp0';
   }
@@ -40886,7 +40886,7 @@ class AppLocalizationsFr extends AppLocalizations {
       days,
       locale: localeName,
       other: '$days jours',
-      one: '1 jour',
+      one: '$days jour',
     );
     return 'La plus ancienne attend depuis $_temp0 · $amounts.';
   }
@@ -40897,7 +40897,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count déclarations de la caisse à viser',
-      one: '1 déclaration de la caisse à viser',
+      one: '$count déclaration de la caisse à viser',
     );
     return '$_temp0';
   }
@@ -40920,7 +40920,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count déclarations signalées par la direction',
-      one: '1 déclaration signalée par la direction',
+      one: '$count déclaration signalée par la direction',
     );
     return '$_temp0';
   }
@@ -40936,7 +40936,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count dépenses approuvées non payées depuis 7 jours ou plus',
-      one: '1 dépense approuvée non payée depuis 7 jours ou plus',
+      one: '$count dépense approuvée non payée depuis 7 jours ou plus',
     );
     return '$_temp0';
   }
@@ -40957,7 +40957,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count agents pas encore soldés.',
-      one: '1 agent pas encore soldé.',
+      one: '$count agent pas encore soldé.',
     );
     return '$_temp0';
   }
@@ -40968,7 +40968,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count paiements malgré un solde insuffisant',
-      one: '1 paiement malgré un solde insuffisant',
+      one: '$count paiement malgré un solde insuffisant',
     );
     return '$_temp0';
   }
@@ -40983,7 +40983,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count dépenses auto-approuvées par la direction',
-      one: '1 dépense auto-approuvée par la direction',
+      one: '$count dépense auto-approuvée par la direction',
     );
     return '$_temp0';
   }
@@ -41009,7 +41009,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count montants inhabituels sur la période',
-      one: '1 montant inhabituel sur la période',
+      one: '$count montant inhabituel sur la période',
     );
     return '$_temp0';
   }
