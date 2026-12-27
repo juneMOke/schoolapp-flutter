@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_figure.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
@@ -6,8 +7,9 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/cash_movement.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/treasury_day.dart';
-import 'package:school_app_flutter/features/treasury/presentation/helpers/treasury_format.dart';
+import 'package:school_app_flutter/features/treasury/domain/entities/treasury_currency.dart';
 import 'package:school_app_flutter/features/treasury/presentation/helpers/treasury_tones.dart';
+import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_motion.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Les trois cases chiffrées d'une carte du jour : Ouverture (fixe), Entrées
@@ -33,70 +35,43 @@ class DayCardFigures extends StatelessWidget {
       _Figure(
         label: l10n.treasuryOpening,
         icon: Icons.calendar_today_outlined,
-        value: TreasuryFormat.money(summary.openingInCents, currency),
+        cents: summary.openingInCents,
+        currency: currency,
         tone: TreasuryTones.opening,
       ),
       _Figure(
         label: l10n.treasuryInflows,
-        icon: Icons.download,
+        icon: Icons.download_outlined,
         count: summary.inflowsCount,
-        value: TreasuryFormat.signedMoney(summary.inflowsInCents, currency),
+        cents: summary.inflowsInCents,
+        currency: currency,
+        signed: true,
         tone: TreasuryTones.inflow,
         expanded: open == MovementDirection.inflow,
         onTap: () => onToggle(MovementDirection.inflow),
       ),
       _Figure(
         label: l10n.treasuryOutflows,
-        icon: Icons.upload,
+        icon: Icons.upload_outlined,
         count: summary.outflowsCount,
-        value: TreasuryFormat.signedMoney(-summary.outflowsInCents, currency),
+        cents: -summary.outflowsInCents,
+        currency: currency,
+        signed: true,
         tone: TreasuryTones.outflow,
         expanded: open == MovementDirection.outflow,
         onTap: () => onToggle(MovementDirection.outflow),
       ),
     ];
-    // Autant de cases par rangée que la largeur en tient (3 au plus), à parts
-    // égales : un `Wrap` seul les empilerait, chaque case prenant toute la
-    // largeur que lui laisse sa rangée.
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        const gap = AppSpacing.sm;
-        final perRow =
-            ((constraints.maxWidth + gap) /
-                    (AppDimensions.treasuryFigureMinWidth + gap))
-                .floor()
-                .clamp(1, figures.length);
-        // Arrondi vers le bas : un reste flottant renverrait la dernière case
-        // à la ligne.
-        final width = ((constraints.maxWidth - gap * (perRow - 1)) / perRow)
-            .floorToDouble();
-        // Les cases de la dernière rangée, incomplète, se partagent toute la
-        // largeur (flex 1 1 120 de la spec).
-        final lastRow = figures.length % perRow;
-        final lastWidth = lastRow == 0
-            ? width
-            : ((constraints.maxWidth - gap * (lastRow - 1)) / lastRow)
-                  .floorToDouble();
-        return Wrap(
-          spacing: gap,
-          runSpacing: gap,
-          children: [
-            for (final (i, figure) in figures.indexed)
-              SizedBox(
-                width: i >= figures.length - lastRow ? lastWidth : width,
-                child: figure,
-              ),
-          ],
-        );
-      },
-    );
+    return TreasuryFigureGrid(fillLastRow: true, children: figures);
   }
 }
 
 class _Figure extends StatelessWidget {
   final String label;
   final IconData icon;
-  final String value;
+  final int cents;
+  final TreasuryCurrency currency;
+  final bool signed;
   final TreasuryTone tone;
   final int? count;
   final bool expanded;
@@ -105,8 +80,10 @@ class _Figure extends StatelessWidget {
   const _Figure({
     required this.label,
     required this.icon,
-    required this.value,
+    required this.cents,
+    required this.currency,
     required this.tone,
+    this.signed = false,
     this.count,
     this.expanded = false,
     this.onTap,
@@ -123,6 +100,7 @@ class _Figure extends StatelessWidget {
         vertical: AppSpacing.sm + 2,
       ),
       child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
@@ -143,9 +121,10 @@ class _Figure extends StatelessWidget {
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
-            child: Text(
-              value,
-              softWrap: false,
+            child: TreasuryRollingAmount(
+              cents: cents,
+              currency: currency,
+              signed: signed,
               style: AppTextStyles.moneyTabular.copyWith(
                 color: ink,
                 fontWeight: FontWeight.w700,

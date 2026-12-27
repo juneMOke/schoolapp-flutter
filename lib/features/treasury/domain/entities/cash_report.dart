@@ -109,14 +109,18 @@ class CashReportPage extends Equatable {
   final int number;
   final int totalPages;
 
+  /// Le nombre de rapports de la liste ; `null` si le serveur ne le dit pas.
+  final int? totalElements;
+
   const CashReportPage({
     required this.items,
     required this.number,
     required this.totalPages,
+    this.totalElements,
   });
 
   @override
-  List<Object?> get props => [items, number, totalPages];
+  List<Object?> get props => [items, number, totalPages, totalElements];
 }
 
 /// Le fichier d'un rapport, généré à chaque appel.

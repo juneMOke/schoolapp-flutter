@@ -31,6 +31,7 @@ import 'package:school_app_flutter/core/database/schema/student_photo_schema.dar
 import 'package:school_app_flutter/core/database/schema/ticket_print_jobs_schema.dart';
 import 'package:school_app_flutter/core/database/schema/class_timetable_schema.dart';
 import 'package:school_app_flutter/core/database/schema/school_calendar_schema.dart';
+import 'package:school_app_flutter/core/database/schema/treasury_snapshots_schema.dart';
 import 'package:school_app_flutter/core/database/schema/treasury_schema.dart';
 import 'package:school_app_flutter/core/database/table_schema.dart';
 
@@ -160,6 +161,7 @@ List<TableSchema> buildOfflineSchema() => [
   ...studentDocumentTables, // Inscriptions — pièces jointes du dossier
   ...receiptBookTables, // Finances — carnet de reçus (FAC-01, v96)
   ...bulletinsCacheTables, // Résultats — bulletins scellés gardés (v97)
+  ...treasurySnapshotsTables, // Trésorerie v2 — dernières réponses datées (v214)
   ...resultsDashboardCacheTables, // Résultats — tableau de bord gardé (v98)
   ...recoveryFollowUpTables, // Recouvrement — marques à renvoyer et promesses (v100)
 ];

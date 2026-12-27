@@ -56,6 +56,22 @@ enum MovementNature {
   }
 }
 
+/// L'annulation d'un reçu, portée par son **entrée d'origine** : la ligne reste
+/// où elle est, en rouge, et dit pourquoi.
+class ReceiptCancellation extends Equatable {
+  final String? reason;
+
+  /// `null` pour une annulation ancienne : on ne sait pas si l'argent a été
+  /// rendu, et l'écran ne le prétend pas.
+  final bool? cashReturned;
+  final DateTime? cancelledAt;
+
+  const ReceiptCancellation({this.reason, this.cashReturned, this.cancelledAt});
+
+  @override
+  List<Object?> get props => [reason, cashReturned, cancelledAt];
+}
+
 /// Une ligne du registre d'une caisse — jamais modifiée (ajout seul).
 class CashMovement extends Equatable {
   final String id;
@@ -91,6 +107,9 @@ class CashMovement extends Equatable {
   /// La ligne que celle-ci défait (une annulation, une compensation R19).
   final String? undoesMovementId;
 
+  /// Le reçu de cette entrée a été annulé ; `null` sinon.
+  final ReceiptCancellation? cancellation;
+
   /// `awaitsAnswer` du serveur (PR back #230) : seul il distingue une ligne
   /// qui attend de celle dont la question est passée au remplaçant d'une
   /// correction. `null` pour un serveur plus ancien.
@@ -113,6 +132,7 @@ class CashMovement extends Equatable {
     this.afterClosure = false,
     this.alreadyCounted,
     this.undoesMovementId,
+    this.cancellation,
     bool? awaitsAnswer,
   }) : _awaitsAnswer = awaitsAnswer;
 
@@ -144,6 +164,7 @@ class CashMovement extends Equatable {
     afterClosure,
     alreadyCounted,
     undoesMovementId,
+    cancellation,
     _awaitsAnswer,
   ];
 }

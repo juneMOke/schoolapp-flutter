@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:school_app_flutter/features/treasury/data/local/treasury_snapshot_store.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/features/treasury/data/wire/treasury_wire.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/treasury_dashboard.dart';
@@ -8,16 +9,26 @@ class TreasuryDashboardApi {
   final Dio _dio;
   final Map<String, dynamic> _extras;
 
-  const TreasuryDashboardApi(this._dio, this._extras);
+  /// Garde chaque réponse lue, pour le hors ligne ; `null` sans base locale.
+  final TreasurySnapshotStore? _snapshots;
+
+  const TreasuryDashboardApi(
+    this._dio,
+    this._extras, {
+    TreasurySnapshotStore? snapshots,
+  }) : _snapshots = snapshots;
 
   Options get _options => Options(extra: _extras);
 
   Future<TreasuryOverview> overview() async {
+    final keep = _snapshots?.keeping(TreasurySnapshotStore.overviewKind);
     final response = await _dio.get<Object?>(
       AppConstants.treasuryOverviewEndpoint,
       options: _options,
     );
-    return TreasuryWire.overviewFromJson(response.data);
+    final overview = TreasuryWire.overviewFromJson(response.data);
+    await keep?.call(response.data);
+    return overview;
   }
 
   Future<TreasuryEvolution> evolution(
@@ -26,6 +37,9 @@ class TreasuryDashboardApi {
     DateTime? to,
   }) async {
     final custom = period == EvolutionPeriod.custom;
+    final keep = custom
+        ? null
+        : _snapshots?.keeping(TreasurySnapshotStore.evolutionKind(period));
     final response = await _dio.get<Object?>(
       AppConstants.treasuryEvolutionEndpoint,
       queryParameters: {
@@ -35,6 +49,8 @@ class TreasuryDashboardApi {
       },
       options: _options,
     );
-    return TreasuryWire.evolutionFromJson(response.data);
+    final evolution = TreasuryWire.evolutionFromJson(response.data);
+    await keep?.call(response.data);
+    return evolution;
   }
 }

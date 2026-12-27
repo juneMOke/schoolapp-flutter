@@ -13,6 +13,7 @@ void main() {
   late List<(int, int, String)> sent;
   late List<Either<Failure, CashAdjustment>> answers;
   CashAdjustment? result;
+  late Either<Failure, List<int>> banknotes;
 
   Future<void> open(WidgetTester tester) async {
     setTestWindow(tester, const Size(1280, 900));
@@ -27,6 +28,7 @@ void main() {
                 sent.add((shown, next, reason));
                 return answers.removeAt(0);
               },
+              banknotes: (_) async => banknotes,
             ),
             child: const Text('ouvrir'),
           ),
@@ -44,6 +46,7 @@ void main() {
   }
 
   setUp(() {
+    banknotes = const Right([10000, 5000, 100]);
     sent = [];
     answers = [];
     result = null;
@@ -107,6 +110,17 @@ void main() {
     },
   );
 
+  testWidgets('le motif s écrit comme une phrase, pas comme un nom', (
+    tester,
+  ) async {
+    await open(tester);
+    await tester.enterText(
+      find.byType(TextField).at(1),
+      'recomptage de la caisse',
+    );
+    expect(find.text('Recomptage de la caisse'), findsWidgets);
+  });
+
   testWidgets('une suggestion de motif remplace le texte', (tester) async {
     await open(tester);
     await fill(tester, '4900', 'abc');
@@ -116,5 +130,64 @@ void main() {
     await tester.tap(find.text('Apport du promoteur'));
     await tester.pumpAndSettle();
     expect(find.text('Apport du promoteur'), findsNWidgets(2));
+  });
+
+  testWidgets('par billetage : rien n est rempli avant de compter, puis le '
+      'total remplit le montant', (tester) async {
+    await open(tester);
+    await tester.tap(find.text('Par billetage'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Ajustement de'), findsNothing);
+    await tester.enterText(find.byType(TextField).at(0), '49');
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Ajustement de +80,00'), findsOneWidget);
+    await tester.tap(find.byTooltip('Un billet de 50 en plus'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Ajustement de +130,00'), findsOneWidget);
+
+    // Le montant tapé reprend le total compté.
+    await tester.ensureVisible(find.text('Montant'));
+    await tester.tap(find.text('Montant'));
+    await tester.pumpAndSettle();
+    expect(find.text('4\u00A0950'), findsOneWidget);
+  });
+
+  testWidgets('coupures illisibles : la raison, et le montant reste offert', (
+    tester,
+  ) async {
+    banknotes = const Left(NetworkFailure());
+    await open(tester);
+    await tester.tap(find.text('Par billetage'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Coupures indisponibles'), findsOneWidget);
+    await tester.tap(find.text('Montant'));
+    await tester.pumpAndSettle();
+    expect(find.text('4\u00A0820'), findsOneWidget);
+  });
+
+  testWidgets('billetage : les billets comptés restent, un billetage vide met '
+      'le montant tapé de côté', (tester) async {
+    await open(tester);
+    await fill(tester, '4900', 'Recomptage');
+    await tester.tap(find.text('Par billetage'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Ajustement de'), findsNothing);
+    await tester.tap(find.text('Montant'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Ajustement de +80,00'), findsOneWidget);
+
+    await tester.tap(find.text('Par billetage'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).at(0), '50');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Montant'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Par billetage'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<TextField>(find.byType(TextField).at(0)).controller!.text,
+      '50',
+    );
+    expect(find.textContaining('Ajustement de +180,00'), findsOneWidget);
   });
 }

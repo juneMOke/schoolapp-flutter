@@ -34,16 +34,14 @@ class PeriodView extends StatelessWidget {
 
   /// Les filtres Journalier · Hebdomadaire · Mensuel, dans la même carte.
   final Widget? filters;
-
-  /// La journée ouverte à côté (écran large), marquée dans la liste.
-  final DateTime? selectedDay;
+  final bool online;
 
   const PeriodView({
     super.key,
     required this.onOpenDay,
     required this.today,
     this.filters,
-    this.selectedDay,
+    this.online = true,
   });
 
   @override
@@ -100,6 +98,20 @@ class PeriodView extends StatelessWidget {
     );
   }
 
+  /// Définitif (R8), comme le serveur en décide : la dernière journée de
+  /// caisse de la période est atteinte — le samedi pour une fin un dimanche —
+  /// et toutes ses journées sont clôturées.
+  bool _finished(TreasuryPeriod period, DateTime to) {
+    final last = to.weekday == DateTime.sunday
+        ? DateTime(to.year, to.month, to.day - 1)
+        : to;
+    return !today.isBefore(last) &&
+        period.days.isNotEmpty &&
+        period.days.every(
+          (day) => day.cells.every((c) => c.status == ClosureStatus.closed),
+        );
+  }
+
   Widget _content(
     BuildContext context,
     CashPeriodState state,
@@ -124,6 +136,17 @@ class PeriodView extends StatelessWidget {
           reportId: week
               ? CashReportIds.weekly(from, to)
               : CashReportIds.monthly(from, to),
+          status: _finished(period, to)
+              ? ClosingReportStatus.finalReport
+              : today.isAfter(to)
+              ? ClosingReportStatus.missed
+              : ClosingReportStatus.running,
+          gaps: [
+            for (final day in period.days)
+              for (final cell in day.cells)
+                if (cell.gapInCents != 0) cell,
+          ].length,
+          online: online,
         ),
         const SizedBox(height: AppSpacing.lg),
         EteeloGridView(
@@ -134,45 +157,52 @@ class PeriodView extends StatelessWidget {
           itemBuilder: (context, index) =>
               PeriodTotalsCard(totals: period.registers[index]),
         ),
-        const SizedBox(height: AppSpacing.xl),
-        TreasurySectionHeader(
-          icon: Icons.list,
-          title: l10n.treasuryDayByDay,
-          subtitle: l10n.treasuryDayByDayHint,
-        ),
-        if (period.days.isEmpty)
-          Text(
-            l10n.treasuryPeriodEmpty,
-            style: AppTypography.bodySmall.copyWith(
-              color: AppColors.textSecondary,
-            ),
-          )
-        else
-          EteeloColumnTable(
-            raised: true,
-            tone: TreasuryTones.table,
-            cardsBelow: AppBreakpoints.dataTableCardsMax,
-            minWidth: PeriodDayColumns.minWidth(registers.length),
-            widths: PeriodDayColumns.widths(registers.length),
-            headers: [
-              l10n.treasuryDayColumn,
-              for (final r in registers) l10n.treasuryDayRegisterColumn(r.name),
-              l10n.treasuryClosureColumn,
+        const SizedBox(height: AppSpacing.lg),
+        TreasuryPanel(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              TreasurySectionHeader(
+                icon: Icons.list,
+                title: l10n.treasuryDayByDay,
+                subtitle: l10n.treasuryDayByDayHint,
+              ),
+              if (period.days.isEmpty)
+                Text(
+                  l10n.treasuryPeriodEmpty,
+                  style: AppTypography.bodySmall.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
+                )
+              else
+                EteeloColumnTable(
+                  raised: true,
+                  tone: TreasuryTones.table,
+                  cardsBelow: AppBreakpoints.dataTableCardsMax,
+                  minWidth: PeriodDayColumns.minWidth(registers.length),
+                  widths: PeriodDayColumns.widths(registers.length),
+                  headers: [
+                    l10n.treasuryDayColumn,
+                    for (final r in registers)
+                      l10n.treasuryDayRegisterColumn(r.name),
+                    l10n.treasuryClosureColumn,
+                  ],
+                  endAligned: {registers.length + 1},
+                  rowCount: period.days.length,
+                  row: (context, index) {
+                    final row = period.days[index];
+                    return periodDayRow(
+                      context,
+                      row: row,
+                      registers: registers,
+                      isToday: row.day == today,
+                      onOpen: () => onOpenDay(row.day),
+                    );
+                  },
+                ),
             ],
-            endAligned: {registers.length + 1},
-            rowCount: period.days.length,
-            row: (context, index) {
-              final row = period.days[index];
-              return periodDayRow(
-                context,
-                row: row,
-                registers: registers,
-                isToday: row.day == today,
-                selected: row.day == selectedDay,
-                onOpen: () => onOpenDay(row.day),
-              );
-            },
           ),
+        ),
       ],
     );
   }

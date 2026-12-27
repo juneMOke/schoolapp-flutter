@@ -1,0 +1,473 @@
+{
+  "description": "Le calendrier de la caisse. cashDays : un jour civil, sa journée de caisse (un dimanche compte pour le lundi), puis la suivante et la précédente. recentDays : la courbe du tableau de bord (R3), jours de caisse des 10 derniers jours civils, jamais avant la mise en service. months : le mois en semaines coupées à ses bornes (R5) et le rapport qu'un point ouvre (R7) : RH si ses six journées y sont, sinon RP sur la plage exacte ; un dimanche seul n'est pas un point. reportIds : l'id de chaque rapport ; une fin s'écrit à quatre chiffres dans l'année du début. invalidReportIds : 400 INVALID_REPORT_ID.",
+  "cashDays": [
+    {
+      "day": "2026-10-22",
+      "cashDay": "2026-10-22",
+      "next": "2026-10-23",
+      "previous": "2026-10-21"
+    },
+    {
+      "day": "2026-10-24",
+      "cashDay": "2026-10-24",
+      "next": "2026-10-26",
+      "previous": "2026-10-23"
+    },
+    {
+      "day": "2026-10-25",
+      "cashDay": "2026-10-26",
+      "next": "2026-10-26",
+      "previous": "2026-10-24"
+    },
+    {
+      "day": "2026-10-26",
+      "cashDay": "2026-10-26",
+      "next": "2026-10-27",
+      "previous": "2026-10-24"
+    },
+    {
+      "day": "2026-12-31",
+      "cashDay": "2026-12-31",
+      "next": "2027-01-01",
+      "previous": "2026-12-30"
+    },
+    {
+      "day": "2027-01-03",
+      "cashDay": "2027-01-04",
+      "next": "2027-01-04",
+      "previous": "2027-01-02"
+    },
+    {
+      "day": "2028-02-29",
+      "cashDay": "2028-02-29",
+      "next": "2028-03-01",
+      "previous": "2028-02-28"
+    }
+  ],
+  "recentDays": [
+    {
+      "name": "un jeudi : un seul dimanche, neuf points",
+      "businessDate": "2026-10-22",
+      "inServiceOn": "2026-09-01",
+      "days": [
+        "2026-10-13",
+        "2026-10-14",
+        "2026-10-15",
+        "2026-10-16",
+        "2026-10-17",
+        "2026-10-19",
+        "2026-10-20",
+        "2026-10-21",
+        "2026-10-22"
+      ]
+    },
+    {
+      "name": "un lundi : deux dimanches, huit points",
+      "businessDate": "2026-10-26",
+      "inServiceOn": "2026-09-01",
+      "days": [
+        "2026-10-17",
+        "2026-10-19",
+        "2026-10-20",
+        "2026-10-21",
+        "2026-10-22",
+        "2026-10-23",
+        "2026-10-24",
+        "2026-10-26"
+      ]
+    },
+    {
+      "name": "un mardi : deux dimanches, huit points",
+      "businessDate": "2026-10-20",
+      "inServiceOn": "2026-09-01",
+      "days": [
+        "2026-10-12",
+        "2026-10-13",
+        "2026-10-14",
+        "2026-10-15",
+        "2026-10-16",
+        "2026-10-17",
+        "2026-10-19",
+        "2026-10-20"
+      ]
+    },
+    {
+      "name": "un samedi : neuf points",
+      "businessDate": "2026-10-24",
+      "inServiceOn": "2026-09-01",
+      "days": [
+        "2026-10-15",
+        "2026-10-16",
+        "2026-10-17",
+        "2026-10-19",
+        "2026-10-20",
+        "2026-10-21",
+        "2026-10-22",
+        "2026-10-23",
+        "2026-10-24"
+      ]
+    },
+    {
+      "name": "caisse née il y a trois journées",
+      "businessDate": "2026-10-22",
+      "inServiceOn": "2026-10-20",
+      "days": [
+        "2026-10-20",
+        "2026-10-21",
+        "2026-10-22"
+      ]
+    },
+    {
+      "name": "caisse née aujourd'hui : un point",
+      "businessDate": "2026-10-22",
+      "inServiceOn": "2026-10-22",
+      "days": [
+        "2026-10-22"
+      ]
+    },
+    {
+      "name": "à cheval sur deux années",
+      "businessDate": "2027-01-05",
+      "inServiceOn": "2026-09-01",
+      "days": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-04",
+        "2027-01-05"
+      ]
+    }
+  ],
+  "months": [
+    {
+      "month": "2026-10",
+      "reportId": "RM-20261001-1031",
+      "weeks": [
+        {
+          "firstDay": "2026-10-01",
+          "lastDay": "2026-10-04",
+          "reportId": "RP-20261001-1004"
+        },
+        {
+          "firstDay": "2026-10-05",
+          "lastDay": "2026-10-11",
+          "reportId": "RH-20261005-1010"
+        },
+        {
+          "firstDay": "2026-10-12",
+          "lastDay": "2026-10-18",
+          "reportId": "RH-20261012-1017"
+        },
+        {
+          "firstDay": "2026-10-19",
+          "lastDay": "2026-10-25",
+          "reportId": "RH-20261019-1024"
+        },
+        {
+          "firstDay": "2026-10-26",
+          "lastDay": "2026-10-31",
+          "reportId": "RH-20261026-1031"
+        }
+      ]
+    },
+    {
+      "month": "2026-11",
+      "reportId": "RM-20261101-1130",
+      "weeks": [
+        {
+          "firstDay": "2026-11-02",
+          "lastDay": "2026-11-08",
+          "reportId": "RH-20261102-1107"
+        },
+        {
+          "firstDay": "2026-11-09",
+          "lastDay": "2026-11-15",
+          "reportId": "RH-20261109-1114"
+        },
+        {
+          "firstDay": "2026-11-16",
+          "lastDay": "2026-11-22",
+          "reportId": "RH-20261116-1121"
+        },
+        {
+          "firstDay": "2026-11-23",
+          "lastDay": "2026-11-29",
+          "reportId": "RH-20261123-1128"
+        },
+        {
+          "firstDay": "2026-11-30",
+          "lastDay": "2026-11-30",
+          "reportId": "RP-20261130-1130"
+        }
+      ]
+    },
+    {
+      "month": "2026-08",
+      "reportId": "RM-20260801-0831",
+      "weeks": [
+        {
+          "firstDay": "2026-08-01",
+          "lastDay": "2026-08-02",
+          "reportId": "RP-20260801-0802"
+        },
+        {
+          "firstDay": "2026-08-03",
+          "lastDay": "2026-08-09",
+          "reportId": "RH-20260803-0808"
+        },
+        {
+          "firstDay": "2026-08-10",
+          "lastDay": "2026-08-16",
+          "reportId": "RH-20260810-0815"
+        },
+        {
+          "firstDay": "2026-08-17",
+          "lastDay": "2026-08-23",
+          "reportId": "RH-20260817-0822"
+        },
+        {
+          "firstDay": "2026-08-24",
+          "lastDay": "2026-08-30",
+          "reportId": "RH-20260824-0829"
+        },
+        {
+          "firstDay": "2026-08-31",
+          "lastDay": "2026-08-31",
+          "reportId": "RP-20260831-0831"
+        }
+      ]
+    },
+    {
+      "month": "2027-02",
+      "reportId": "RM-20270201-0228",
+      "weeks": [
+        {
+          "firstDay": "2027-02-01",
+          "lastDay": "2027-02-07",
+          "reportId": "RH-20270201-0206"
+        },
+        {
+          "firstDay": "2027-02-08",
+          "lastDay": "2027-02-14",
+          "reportId": "RH-20270208-0213"
+        },
+        {
+          "firstDay": "2027-02-15",
+          "lastDay": "2027-02-21",
+          "reportId": "RH-20270215-0220"
+        },
+        {
+          "firstDay": "2027-02-22",
+          "lastDay": "2027-02-28",
+          "reportId": "RH-20270222-0227"
+        }
+      ]
+    },
+    {
+      "month": "2026-12",
+      "reportId": "RM-20261201-1231",
+      "weeks": [
+        {
+          "firstDay": "2026-12-01",
+          "lastDay": "2026-12-06",
+          "reportId": "RP-20261201-1206"
+        },
+        {
+          "firstDay": "2026-12-07",
+          "lastDay": "2026-12-13",
+          "reportId": "RH-20261207-1212"
+        },
+        {
+          "firstDay": "2026-12-14",
+          "lastDay": "2026-12-20",
+          "reportId": "RH-20261214-1219"
+        },
+        {
+          "firstDay": "2026-12-21",
+          "lastDay": "2026-12-27",
+          "reportId": "RH-20261221-1226"
+        },
+        {
+          "firstDay": "2026-12-28",
+          "lastDay": "2026-12-31",
+          "reportId": "RP-20261228-1231"
+        }
+      ]
+    },
+    {
+      "month": "2027-01",
+      "reportId": "RM-20270101-0131",
+      "weeks": [
+        {
+          "firstDay": "2027-01-01",
+          "lastDay": "2027-01-03",
+          "reportId": "RP-20270101-0103"
+        },
+        {
+          "firstDay": "2027-01-04",
+          "lastDay": "2027-01-10",
+          "reportId": "RH-20270104-0109"
+        },
+        {
+          "firstDay": "2027-01-11",
+          "lastDay": "2027-01-17",
+          "reportId": "RH-20270111-0116"
+        },
+        {
+          "firstDay": "2027-01-18",
+          "lastDay": "2027-01-24",
+          "reportId": "RH-20270118-0123"
+        },
+        {
+          "firstDay": "2027-01-25",
+          "lastDay": "2027-01-31",
+          "reportId": "RH-20270125-0130"
+        }
+      ]
+    },
+    {
+      "month": "2027-05",
+      "reportId": "RM-20270501-0531",
+      "weeks": [
+        {
+          "firstDay": "2027-05-01",
+          "lastDay": "2027-05-02",
+          "reportId": "RP-20270501-0502"
+        },
+        {
+          "firstDay": "2027-05-03",
+          "lastDay": "2027-05-09",
+          "reportId": "RH-20270503-0508"
+        },
+        {
+          "firstDay": "2027-05-10",
+          "lastDay": "2027-05-16",
+          "reportId": "RH-20270510-0515"
+        },
+        {
+          "firstDay": "2027-05-17",
+          "lastDay": "2027-05-23",
+          "reportId": "RH-20270517-0522"
+        },
+        {
+          "firstDay": "2027-05-24",
+          "lastDay": "2027-05-30",
+          "reportId": "RH-20270524-0529"
+        },
+        {
+          "firstDay": "2027-05-31",
+          "lastDay": "2027-05-31",
+          "reportId": "RP-20270531-0531"
+        }
+      ]
+    },
+    {
+      "month": "2027-07",
+      "reportId": "RM-20270701-0731",
+      "weeks": [
+        {
+          "firstDay": "2027-07-01",
+          "lastDay": "2027-07-04",
+          "reportId": "RP-20270701-0704"
+        },
+        {
+          "firstDay": "2027-07-05",
+          "lastDay": "2027-07-11",
+          "reportId": "RH-20270705-0710"
+        },
+        {
+          "firstDay": "2027-07-12",
+          "lastDay": "2027-07-18",
+          "reportId": "RH-20270712-0717"
+        },
+        {
+          "firstDay": "2027-07-19",
+          "lastDay": "2027-07-25",
+          "reportId": "RH-20270719-0724"
+        },
+        {
+          "firstDay": "2027-07-26",
+          "lastDay": "2027-07-31",
+          "reportId": "RH-20270726-0731"
+        }
+      ]
+    }
+  ],
+  "reportIds": [
+    {
+      "kind": "DAILY",
+      "from": "2026-10-22",
+      "to": "2026-10-22",
+      "id": "RJ-20261022"
+    },
+    {
+      "kind": "WEEKLY",
+      "from": "2026-10-19",
+      "to": "2026-10-24",
+      "id": "RH-20261019-1024"
+    },
+    {
+      "kind": "WEEKLY",
+      "from": "2026-12-28",
+      "to": "2027-01-02",
+      "id": "RH-20261228-20270102"
+    },
+    {
+      "kind": "MONTHLY",
+      "from": "2026-10-01",
+      "to": "2026-10-31",
+      "id": "RM-20261001-1031"
+    },
+    {
+      "kind": "MONTHLY",
+      "from": "2028-02-01",
+      "to": "2028-02-29",
+      "id": "RM-20280201-0229"
+    },
+    {
+      "kind": "YEARLY",
+      "from": "2026-09-01",
+      "to": "2027-07-02",
+      "id": "RA-20260901-20270702"
+    },
+    {
+      "kind": "YEARLY",
+      "from": "2026-01-05",
+      "to": "2026-12-18",
+      "id": "RA-20260105-20261218"
+    },
+    {
+      "kind": "PERIOD",
+      "from": "2026-10-01",
+      "to": "2026-10-04",
+      "id": "RP-20261001-1004"
+    },
+    {
+      "kind": "PERIOD",
+      "from": "2026-12-14",
+      "to": "2027-01-15",
+      "id": "RP-20261214-20270115"
+    },
+    {
+      "kind": "PERIOD",
+      "from": "2026-10-22",
+      "to": "2026-10-22",
+      "id": "RP-20261022-1022"
+    }
+  ],
+  "invalidReportIds": [
+    "RJ-20261025",
+    "RJ-20261022-1022",
+    "RH-20261020-1025",
+    "RM-20261002-1031",
+    "RA-20260901-0702",
+    "RP-20261001-20261004",
+    "RP-20261004-1001",
+    "RJ-20261322",
+    "RX-20261022",
+    ""
+  ]
+}

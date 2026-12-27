@@ -2,17 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
-import 'package:school_app_flutter/core/constants/menu_constants.dart';
-import 'package:school_app_flutter/core/layout/page_content_width.dart';
 import 'package:school_app_flutter/core/offline/id_generator.dart';
-import 'package:school_app_flutter/core/offline/online_only.dart';
-import 'package:school_app_flutter/core/widgets/app_page_background.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
-import 'package:school_app_flutter/features/home/presentation/bloc/navigation_bloc.dart';
 import 'package:school_app_flutter/features/treasury/presentation/bloc/cash_closing_cubit.dart';
+import 'package:school_app_flutter/features/treasury/presentation/bloc/treasury_overview_cubit.dart';
 import 'package:school_app_flutter/features/treasury/presentation/helpers/closing_actions.dart';
+import 'package:school_app_flutter/features/treasury/presentation/helpers/treasury_navigation.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/closing/closing_screen.dart';
-import 'package:school_app_flutter/core/components/refresh/page_refresh_scope.dart';
+import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_page_frame.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Trésorerie ▸ Clôture de caisse.
@@ -29,36 +26,31 @@ class _CashClosingPageState extends State<CashClosingPage> {
   final _screen = GlobalKey<ClosingScreenState>();
 
   @override
-  Widget build(BuildContext context) => BlocProvider<CashClosingCubit>(
-    // L'écran lance la première lecture, sur la journée de l'adresse.
-    create: (_) => GetIt.instance<CashClosingCubit>(),
-    child: PageRefreshScope(
-      keyboard: false,
-      // La file d'envoi vidée, le compteur « pas encore envoyés » tombe : on
-      // relit, sinon le bouton resterait bloqué jusqu'au prochain changement
-      // de jour. La page tirée synchronise d'abord, puis relit une fois.
-      refreshOnSynced: true,
-      onRefresh: () async => _screen.currentState?.refresh(),
-      child: AppPageBackground(
-        width: PageContentWidth.wide,
-        scrollable: true,
-        child: _ClosingBody(screenKey: _screen),
+  Widget build(BuildContext context) => MultiBlocProvider(
+    providers: [
+      // L'écran lance la première lecture, sur la journée de l'adresse.
+      BlocProvider<CashClosingCubit>(
+        create: (_) => GetIt.instance<CashClosingCubit>(),
       ),
+      BlocProvider<TreasuryOverviewCubit>(
+        create: (_) => GetIt.instance<TreasuryOverviewCubit>()..load(),
+      ),
+    ],
+    child: TreasuryPageFrame(
+      title: AppLocalizations.of(context)!.subMenuTreasuryClosing,
+      // L'écran tient son propre F5.
+      keyboard: false,
+      onRefresh: () async => _screen.currentState?.refresh(),
+      builder: (context, online) => _screenOf(context, online),
     ),
   );
-}
 
-class _ClosingBody extends StatelessWidget {
-  final GlobalKey<ClosingScreenState> screenKey;
-
-  const _ClosingBody({required this.screenKey});
-
-  @override
-  Widget build(BuildContext context) {
+  Widget _screenOf(BuildContext context, bool online) {
     final actions = ClosingActions(
       context,
       context.read<CashClosingCubit>(),
       GetIt.instance<IdGenerator>(),
+      onChanged: context.read<TreasuryOverviewCubit>().load,
     );
     // Le serveur vérifie les droits ; l'écran ne fait que masquer les gestes.
     final canClose = PermissionGate.allowsAccess(context, kTreasuryCloseAccess);
@@ -66,54 +58,18 @@ class _ClosingBody extends StatelessWidget {
       context,
       kTreasuryRegisterWriteAccess,
     );
-    return OnlineOnly(
-      builder: (context, online) => _RefreshOnReconnect(
-        online: online,
-        child: ClosingScreen(
-          key: screenKey,
-          online: online,
-          callbacks: ClosingCallbacks(
-            close: canClose ? actions.close : null,
-            answer: canClose ? actions.answer : null,
-            reopen: canWrite ? actions.reopen : null,
-            configure: canWrite ? () => _openConfiguration(context) : null,
-          ),
-        ),
+    return ClosingScreen(
+      key: _screen,
+      online: online,
+      callbacks: ClosingCallbacks(
+        close: canClose ? actions.close : null,
+        answer: canClose ? actions.answer : null,
+        reopen: canWrite ? actions.reopen : null,
+        openReport: actions.openReport,
+        configure: canWrite
+            ? () => TreasuryNavigation.openConfiguration(context)
+            : null,
       ),
     );
   }
-
-  static void _openConfiguration(BuildContext context) =>
-      context.read<NavigationBloc>().add(
-        SubMenuItemSelected(
-          menuId: MenuConstants.treasuryMenuId,
-          subMenuId: MenuConstants.treasuryConfigId,
-          title: AppLocalizations.of(context)!.subMenuTreasuryConfig,
-        ),
-      );
-}
-
-/// Relit la journée quand la tablette revient en ligne : hors ligne, la
-/// journée affichée et ses envois en attente datent du dernier chargement.
-class _RefreshOnReconnect extends StatefulWidget {
-  final bool online;
-  final Widget child;
-
-  const _RefreshOnReconnect({required this.online, required this.child});
-
-  @override
-  State<_RefreshOnReconnect> createState() => _RefreshOnReconnectState();
-}
-
-class _RefreshOnReconnectState extends State<_RefreshOnReconnect> {
-  @override
-  void didUpdateWidget(_RefreshOnReconnect oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (!oldWidget.online && widget.online) {
-      context.read<CashClosingCubit>().refresh();
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) => widget.child;
 }

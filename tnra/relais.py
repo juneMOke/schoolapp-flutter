@@ -4,6 +4,7 @@ tomber en panne sur commande. Le serveur, lui, n'en sait rien.
     relais.couper()                       plus aucun réseau
     relais.perdre_reponse("sync/staff")   le serveur écrit, l'app ne le sait pas
     relais.repondre(503, "sync/staff")    une panne passagère
+    relais.retenir("staff-stats")          une lecture qui n'en finit pas
     relais.retablir()                     tout redevient normal
 
 Chaque panne vise les n prochaines requêtes dont « MÉTHODE chemin » contient
@@ -12,6 +13,7 @@ import http.client
 import json
 import re
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 A_NE_PAS_RELAYER = {"connection", "keep-alive", "transfer-encoding", "content-length", "host"}
@@ -57,6 +59,10 @@ class Relais:
     def repondre(self, code, motif, fois=1):
         self._panne("repondre", motif, fois, code)
 
+    def retenir(self, motif, fois=50):
+        """Garde ces lectures en attente jusqu'à `retablir` (écran qui charge)."""
+        self._panne("retenir", motif, fois, None)
+
     def appels(self, motif, depuis=0):
         """[(méthode, chemin, corps, issue)] dont le chemin contient le motif ;
         l'issue est le code rendu à l'app, « coupé » ou « perdu <code> »."""
@@ -89,9 +95,13 @@ class Relais:
         if sorte == "couper":
             self._noter(main, corps, "coupé")
             return self._raccrocher(main)
+        fin = time.time() + 60
+        while sorte == "retenir" and panne in self._pannes and time.time() < fin:
+            time.sleep(0.2)
         if sorte == "repondre":
             self._noter(main, corps, panne["code"])
-            texte = json.dumps({"status": panne["code"], "message": "Panne du relais TNRA"}).encode()
+            texte = json.dumps({"status": panne["code"], "message": "Panne du relais TNRA",
+                                **({"incidentId": "ETL-500-TR22"} if panne["code"] >= 500 else {})}).encode()
             return self._rendre(main, panne["code"], [("Content-Type", "application/json")], texte)
         try:
             lien = http.client.HTTPConnection("127.0.0.1", self.port_serveur, timeout=90)

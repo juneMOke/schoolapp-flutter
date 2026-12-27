@@ -206,6 +206,19 @@ class AppMotion {
   static const Duration windowRise = Duration(milliseconds: 360);
   static const Duration windowVeil = Duration(milliseconds: 200);
 
+  /// Trésorerie ▸ Clôture : la lueur de la carte qu'on vient de clôturer,
+  /// celle du rapport qui se déverrouille (trois fois), et l'attente avant
+  /// que ce rapport s'ouvre seul.
+  static const Duration treasuryCardGlow = Duration(milliseconds: 1600);
+  static const Duration treasuryReportGlow = Duration(milliseconds: 1400);
+  static const Duration treasuryReportOpens = Duration(milliseconds: 1200);
+
+  /// Une liste qui se déplie sous sa case.
+  static const Duration treasuryDetail = Duration(milliseconds: 240);
+
+  /// Entre deux essais d'un rapport que le serveur compose encore (429).
+  static const Duration treasuryReportRetry = Duration(seconds: 2);
+
   /// Trajet doux, sans dépassement : cubic-bezier(.2, .75, .2, 1).
   static const Curve glide = Cubic(0.2, 0.75, 0.2, 1);
 

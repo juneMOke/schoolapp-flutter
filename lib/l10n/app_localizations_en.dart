@@ -22956,9 +22956,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get treasuryAdjustmentsHide => 'Hide';
-
-  @override
   String get treasuryAdjustmentsEmpty => 'No adjustment.';
 
   @override
@@ -22983,10 +22980,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get treasuryClosedShort =>
       'Closed today: adjustment possible tomorrow';
-
-  @override
-  String get treasuryGoodToKnow =>
-      'Good to know. Dollar and franc amounts are never added together or converted. Changing the amount of an existing register creates a dated adjustment with a reason: the past is never rewritten. Bank and mobile money accounts are not handled in this version.';
 
   @override
   String get treasuryEmptyTitle => 'No register';
@@ -23092,11 +23085,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'The new amount equals the current amount.';
 
   @override
-  String treasuryAdjustExpectedChanged(String before, String after) {
-    return 'The current amount changed while you were typing: it went from $before to $after. Check the new amount before saving.';
-  }
-
-  @override
   String get treasuryMotif1 => 'Register recount';
 
   @override
@@ -23109,16 +23097,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treasuryMotif4 => 'Withdrawal by the promoter';
 
   @override
-  String treasuryRegisterCreated(String name, String amount) {
-    return '$name created · $amount in the register';
-  }
-
-  @override
-  String treasuryRegisterAdjusted(String name, String delta, String reference) {
-    return '$name amount adjusted · $delta · $reference';
-  }
-
-  @override
   String treasurySaveFailed(String reason) {
     return 'Could not save: $reason';
   }
@@ -23128,20 +23106,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get treasuryErrorNetwork =>
-      'The treasury is read online. Check the tablet connection, then try again.';
+      'These figures have not been read on this tablet yet. Connect it, then try again.';
 
   @override
   String get treasuryErrorUnauthorizedTitle => 'Session expired';
 
   @override
-  String get treasuryErrorUnauthorized => 'Sign in again to continue.';
+  String get treasuryErrorUnauthorized =>
+      'Your session has expired. Payments already entered stay on the tablet; sign in again to send them.';
 
   @override
   String get treasuryErrorForbiddenTitle => 'Access denied';
 
   @override
   String get treasuryErrorForbidden =>
-      'Your account cannot access the treasury. If this is a mistake, contact the administrator.';
+      'Your profile cannot view the treasury. Only the promoter, the principal and the cashier have access.';
 
   @override
   String get treasuryErrorServerTitle => 'The server did not respond';
@@ -23388,24 +23367,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treasuryReopenButton => 'Reopen the day';
 
   @override
-  String treasuryReopenTitle(String register) {
-    return 'Reopen the closing of $register';
-  }
-
-  @override
   String get treasuryReopenReason => 'Reason for reopening (required)';
-
-  @override
-  String get treasuryReopenHint =>
-      'The closing stays readable: it is marked reopened, never deleted. Its gap is reversed, the day\'s report becomes provisional again, and the register can be closed again.';
-
-  @override
-  String get treasuryReopenSave => 'Reopen';
-
-  @override
-  String treasuryReopened(String register, String time) {
-    return '$register reopened · the $time closing is cancelled. The day\'s report is provisional again.';
-  }
 
   @override
   String get treasuryMovesTime => 'Time';
@@ -23503,20 +23465,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treasuryAfterClosureAnsweredToday => 'counted today';
 
   @override
-  String get treasuryAfterClosureToastAlready =>
-      'Payment confirmed · already in the register yesterday: it is not counted twice.';
-
-  @override
-  String get treasuryAfterClosureToastToday =>
-      'Payment confirmed · arrived today: it counts in the day.';
-
-  @override
   String get treasuryCloseAfterClosureWhere =>
       'Answer them in the inflow or outflow detail of the day they are recorded on.';
 
   @override
   String treasuryCloseEyebrow(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMEd(localeName);
+    final intl.DateFormat dateDateFormat = intl.DateFormat(
+      'EEEE d MMM',
+      localeName,
+    );
     final String dateString = dateDateFormat.format(date);
 
     return 'Closing · $dateString';
@@ -23604,21 +23561,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get treasuryLockWarning =>
       'After closing, this register takes no more cash collection today. Outflows (expenses, payroll) remain possible and count for the next day. A correction will go through an adjustment dated the next day.';
-
-  @override
-  String treasuryClosedToastMatched(String register, String amount) {
-    return '$register closed · remaining confirmed: $amount';
-  }
-
-  @override
-  String treasuryClosedToastGap(String register, String gap) {
-    return '$register closed · justified gap of $gap, included in the day\'s report';
-  }
-
-  @override
-  String treasuryAlreadyClosedToast(String time, String name) {
-    return 'Register already closed at $time by $name: the figures have been updated.';
-  }
 
   @override
   String treasuryExpectedChangedMessage(String before, String after) {
@@ -23985,12 +23927,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treasuryDayByDay => 'Day by day';
 
   @override
-  String get treasuryDayByDayHint =>
-      'Tap a day to see its detail and its gaps.';
+  String treasuryDayWeekday(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat(
+      'EEEE, MMM d',
+      localeName,
+    );
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
 
   @override
   String treasuryDayShort(DateTime date) {
     final intl.DateFormat dateDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String treasuryDayBand(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat(
+      'EEEE d MMM',
+      localeName,
+    );
     final String dateString = dateDateFormat.format(date);
 
     return '$dateString';
@@ -24026,7 +23986,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get treasuryReportsSubtitle =>
-      'Look at a report before downloading, printing or sharing it.';
+      'Open a report as PDF or Excel to read, print, download or share it.';
 
   @override
   String get treasuryReportKindDaily => 'Daily';
@@ -24048,6 +24008,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get treasuryReportProvisionalDay => 'Provisional · not closed';
+
+  @override
+  String get treasuryReportProvisionalMissed => 'Provisional · day not closed';
+
+  @override
+  String get treasuryServerFailedTitle => 'Server error';
+
+  @override
+  String get treasuryServerFailed =>
+      'The server could not answer. Try again in a moment.';
+
+  @override
+  String get treasuryServerFailedWithCode =>
+      'The server could not answer. Try again in a moment; if the problem persists, send the code to support.';
 
   @override
   String get treasuryReportProvisionalPeriod => 'Provisional · in progress';
@@ -24077,6 +24051,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get treasuryReportExcel => 'Excel';
+
+  @override
+  String get treasuryReportXls => 'XLS';
 
   @override
   String get treasuryReportOpenPdf => 'View the PDF';
@@ -24119,10 +24096,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treasuryReportAfterClose => 'PDF · Excel after closing';
 
   @override
-  String get treasuryReportNeverClosed =>
-      'Day not closed: its report stays provisional, available on the dashboard.';
-
-  @override
   String get treasuryPagePrev => 'Previous page';
 
   @override
@@ -24146,23 +24119,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String treasuryEyebrowYear(String year) {
     return 'Treasury · $year';
   }
-
-  @override
-  String get treasuryKpiToClose => 'To close';
-
-  @override
-  String treasuryKpiClosedAt(String time) {
-    return 'Closed $time';
-  }
-
-  @override
-  String get treasuryKpiToday => 'today';
-
-  @override
-  String get treasuryKpiLast8Days => 'Last 8 days';
-
-  @override
-  String get treasuryKpiSeeClosing => 'See the register\'s closing';
 
   @override
   String get treasuryDashboardLoading => 'Loading the dashboard';
@@ -41915,4 +41871,411 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hrLegendFailed => 'sending failed';
+
+  @override
+  String treasuryTileDay(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Day of $dateString';
+  }
+
+  @override
+  String get treasuryTileDayShort => 'Day';
+
+  @override
+  String treasuryTileDayToday(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Today, $dateString';
+  }
+
+  @override
+  String get treasuryTileDayAllClosed => 'all registers are closed';
+
+  @override
+  String treasuryTileDayPending(int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: 'registers closed · the report follows the last one',
+      one: 'register closed · the report follows the closing',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get treasuryTileReports => 'Provisional reports';
+
+  @override
+  String get treasuryTileReportsShort => 'Provisional';
+
+  @override
+  String treasuryTileReportsDetail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'past days not closed',
+      one: 'past day not closed',
+      zero: 'no past day left open',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String treasuryTileRegisterProvisional(String name) {
+    return '$name · provisional';
+  }
+
+  @override
+  String get treasuryTileToClose => 'today · to close';
+
+  @override
+  String treasuryTileClosedAt(String time) {
+    return 'today · closed at $time';
+  }
+
+  @override
+  String get treasuryTileSunday => 'counts for Monday';
+
+  @override
+  String treasuryPillOffline(String at) {
+    return 'Offline · figures from $at';
+  }
+
+  @override
+  String get treasuryPillOfflineNoFigures => 'Offline';
+
+  @override
+  String treasuryReadOn(String date, String time) {
+    return '$date at $time';
+  }
+
+  @override
+  String treasuryOfflineLead(String at) {
+    return 'Server figures, read at $at.';
+  }
+
+  @override
+  String treasuryOfflineLeadOn(String at) {
+    return 'Server figures, read on $at.';
+  }
+
+  @override
+  String get treasuryOfflineBody =>
+      'The tablet is offline: anything that moved since then is not included. You can keep collecting payments. Closing and reports wait for the network.';
+
+  @override
+  String treasuryOfflinePending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count movements on this tablet have not been sent yet and are not counted.',
+      one:
+          '1 movement on this tablet has not been sent yet and is not counted.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get treasuryTabOverview => 'Overview';
+
+  @override
+  String get treasuryTabOverviewShort => 'View';
+
+  @override
+  String get treasuryTabReports => 'Cash reports';
+
+  @override
+  String get treasuryTabReportsShort => 'Reports';
+
+  @override
+  String get treasuryTabsA11y => 'Dashboard views';
+
+  @override
+  String treasuryReportsRange(int start, int end, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total reports',
+      one: '1 report',
+    );
+    return '$start–$end of $_temp0';
+  }
+
+  @override
+  String get treasuryReportConsultEye => 'View the report';
+
+  @override
+  String get treasuryReportNeedsNetwork =>
+      'Reports are composed by the server: they wait for the network.';
+
+  @override
+  String get treasuryEvening => 'Tonight';
+
+  @override
+  String get treasuryEveningClose => 'close';
+
+  @override
+  String get treasuryEveningOpen => 'open';
+
+  @override
+  String get treasuryEveningOpenTip => 'Not closed yet';
+
+  @override
+  String treasuryEveningClosedTip(String time) {
+    return 'Closed at $time';
+  }
+
+  @override
+  String get treasuryEveningReport => 'Daily report';
+
+  @override
+  String get treasuryEveningReportAfter => 'after the last closing';
+
+  @override
+  String get treasuryDayMissedTitle => 'Day not closed';
+
+  @override
+  String get treasuryDayMissedHint =>
+      'no closing after the fact: the report for this day stays provisional.';
+
+  @override
+  String get treasuryDayMissedLead => 'Day not closed.';
+
+  @override
+  String get treasuryDayMissedFoot =>
+      'No closing after the fact: the expected balance opened the next day, and the next count revealed the real gap. The report for this day stays provisional.';
+
+  @override
+  String get treasurySeeAndConfirm => 'See and confirm';
+
+  @override
+  String get treasuryArrowsTip => 'Tip: the ← → arrow keys change the day.';
+
+  @override
+  String get treasuryReceiptCancelled => 'Receipt cancelled';
+
+  @override
+  String treasuryReceiptCancelledReason(String reason) {
+    return 'Receipt cancelled — $reason';
+  }
+
+  @override
+  String get treasuryReceiptCashReturned =>
+      'cash returned (see the “Cancellation” outflow)';
+
+  @override
+  String get treasuryReceiptCashKept => 'cash not returned';
+
+  @override
+  String treasuryReopenEyebrow(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMEd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Reopening · $dateString';
+  }
+
+  @override
+  String get treasuryReopenReasonHint =>
+      'e.g. Payment recorded on the wrong register';
+
+  @override
+  String treasuryReopenedAlreadyBy(String time, String name) {
+    return 'This day was already reopened at $time by $name.';
+  }
+
+  @override
+  String treasuryClosedToastTitle(String register) {
+    return '$register closed';
+  }
+
+  @override
+  String get treasuryAlreadyClosedTitle => 'Register already closed';
+
+  @override
+  String get treasuryAfterClosureToastTitle => 'Payment confirmed';
+
+  @override
+  String treasuryReopenedTitle(String register) {
+    return '$register reopened';
+  }
+
+  @override
+  String treasuryPromoterName(String name) {
+    return '$name (promoter)';
+  }
+
+  @override
+  String treasuryGapsJustified(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count justified gaps',
+      one: '1 justified gap',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String treasuryReopenTitle(String register) {
+    return 'Reopen the day of $register';
+  }
+
+  @override
+  String treasuryReopenHint(String time, String name) {
+    return 'The $time closing ($name) will be marked cancelled, never erased. The daily report becomes provisional again and the cashier can take payments again.';
+  }
+
+  @override
+  String get treasuryReopenSave => 'Reopen the day';
+
+  @override
+  String treasuryReopened(String time) {
+    return 'The $time closing is cancelled. The daily report becomes provisional again.';
+  }
+
+  @override
+  String treasuryClosedToastMatched(String amount) {
+    return 'Balance confirmed: $amount.';
+  }
+
+  @override
+  String treasuryClosedToastGap(String gap) {
+    return 'Gap of $gap justified · included in the daily report.';
+  }
+
+  @override
+  String treasuryAlreadyClosedToast(String time) {
+    return 'Someone else closed it at $time. The figures were updated.';
+  }
+
+  @override
+  String get treasuryAfterClosureToastAlready =>
+      'Already in the register yesterday: it is not counted twice.';
+
+  @override
+  String get treasuryAfterClosureToastToday =>
+      'Arrived today: it counts for the day.';
+
+  @override
+  String get treasuryDayByDayHint =>
+      'Tap a day to see its detail, gaps and report.';
+
+  @override
+  String treasuryRegistersUsd(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count registers',
+      one: '1 register',
+    );
+    return '$_temp0 in dollars';
+  }
+
+  @override
+  String treasuryRegistersCdf(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count registers',
+      one: '1 register',
+    );
+    return '$_temp0 in francs';
+  }
+
+  @override
+  String get treasuryModeAmount => 'Amount';
+
+  @override
+  String get treasuryModeNotes => 'By banknotes';
+
+  @override
+  String get treasuryModeLabel => 'How to enter the amount';
+
+  @override
+  String get treasuryNotesValue => 'Banknote';
+
+  @override
+  String get treasuryNotesCount => 'Count';
+
+  @override
+  String get treasuryNotesSubtotal => 'Subtotal';
+
+  @override
+  String get treasuryNotesTotal => 'Counted total';
+
+  @override
+  String treasuryNotesOf(String value) {
+    return '$value banknotes';
+  }
+
+  @override
+  String treasuryNotesLess(String value) {
+    return 'One $value banknote less';
+  }
+
+  @override
+  String treasuryNotesMore(String value) {
+    return 'One $value banknote more';
+  }
+
+  @override
+  String get treasuryNotesLoading => 'Loading banknotes';
+
+  @override
+  String treasuryNotesFailed(String reason) {
+    return 'Banknotes unavailable: $reason Enter the amount.';
+  }
+
+  @override
+  String get treasuryPreview => 'Preview';
+
+  @override
+  String treasuryPreviewOpening(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'opening balance on $dateString';
+  }
+
+  @override
+  String get treasuryNewRegisterUsd => 'in dollars';
+
+  @override
+  String get treasuryNewRegisterCdf => 'in Congolese francs';
+
+  @override
+  String get treasuryGoodToKnowLead => 'Good to know.';
+
+  @override
+  String treasuryRegisterCreatedTitle(String name) {
+    return '$name created';
+  }
+
+  @override
+  String treasuryRegisterAdjustedTitle(String name) {
+    return '$name amount adjusted';
+  }
+
+  @override
+  String treasuryRegisterCreated(String amount) {
+    return '$amount in the register · shown on the dashboard';
+  }
+
+  @override
+  String treasuryRegisterAdjusted(String delta, String reference) {
+    return '$delta · $reference · shown in the daily report';
+  }
+
+  @override
+  String treasuryAdjustExpectedChanged(String before, String after) {
+    return 'The current amount changed in the meantime: it went from $before to $after. Check the new amount.';
+  }
+
+  @override
+  String get treasuryGoodToKnow =>
+      'The school has one register per currency: one in dollars, one in Congolese francs. Amounts in dollars and francs are never added together or converted. Changing the amount of an existing register creates a dated, reasoned adjustment: the past is never rewritten. Bank and mobile money accounts are not handled in this version.';
 }

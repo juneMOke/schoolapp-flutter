@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/database/schema/treasury_snapshots_schema.dart';
 import 'package:school_app_flutter/core/database/schema/boutique_offline_schema.dart';
 import 'package:school_app_flutter/core/database/schema/receipt_book_schema.dart';
 import 'package:school_app_flutter/core/database/schema/recovery_follow_up_schema.dart';
@@ -400,6 +401,10 @@ Future<void> migrateTenantDatabase(
     // la création interrompue. Rien à reprendre.
     await _addColumnIfTable(db, 'staff_members', 'provisional_number');
     await _createTables(db, const [staffMemberDraftsTable]);
+  }
+  if (upTo(214)) {
+    // Trésorerie v2 : les dernières réponses du serveur, datées.
+    await _createTables(db, treasurySnapshotsTables);
   }
 }
 

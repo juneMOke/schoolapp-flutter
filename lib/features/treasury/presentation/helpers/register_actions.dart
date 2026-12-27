@@ -14,7 +14,15 @@ class RegisterActions {
   final CashRegistersCubit cubit;
   final IdGenerator ids;
 
-  const RegisterActions(this.context, this.cubit, this.ids);
+  /// Un geste a réussi : le bandeau relit ses chiffres.
+  final Future<void> Function() onChanged;
+
+  const RegisterActions(
+    this.context,
+    this.cubit,
+    this.ids, {
+    required this.onChanged,
+  });
 
   Future<void> create() async {
     final created = await showRegisterCreateDialog(
@@ -25,15 +33,18 @@ class RegisterActions {
         name: name,
         openingAmountInCents: amount,
       ),
+      banknotes: cubit.denominations,
     );
     if (created == null || !context.mounted) return;
+    final l10n = AppLocalizations.of(context)!;
     AppSnackBar.showSuccess(
       context,
-      AppLocalizations.of(context)!.treasuryRegisterCreated(
-        created.name,
-        TreasuryFormat.money(created.amountInCents, created.currency),
+      l10n.treasuryRegisterCreated(
+        TreasuryFormat.money(created.openingAmountInCents, created.currency),
       ),
+      title: l10n.treasuryRegisterCreatedTitle(created.name),
     );
+    await _shown(created.id);
   }
 
   Future<void> adjust(RegisterConfig config) async {
@@ -50,18 +61,25 @@ class RegisterActions {
         newAmountInCents: next,
         reason: reason,
       ),
+      banknotes: cubit.denominations,
     );
     if (adjustment == null || !context.mounted) return;
+    final l10n = AppLocalizations.of(context)!;
     AppSnackBar.showSuccess(
       context,
-      AppLocalizations.of(context)!.treasuryRegisterAdjusted(
-        config.register.name,
+      l10n.treasuryRegisterAdjusted(
         TreasuryFormat.signedMoney(
           adjustment.deltaInCents,
           config.register.currency,
         ),
         adjustment.number,
       ),
+      title: l10n.treasuryRegisterAdjustedTitle(config.register.name),
     );
+    await _shown(config.register.id);
   }
+
+  /// La fenêtre fermée, la carte se met à jour et luit ; le bandeau suit.
+  Future<void> _shown(String registerId) =>
+      Future.wait([cubit.showChanged(registerId), onChanged()]);
 }

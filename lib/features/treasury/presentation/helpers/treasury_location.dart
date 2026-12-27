@@ -17,6 +17,10 @@ abstract final class TreasuryLocation {
   static const weekValue = 'semaine';
   static const monthValue = 'mois';
 
+  /// L'onglet du tableau de bord : absent pour la vue d'ensemble.
+  static const tabParam = 'onglet';
+  static const reportsTabValue = 'rapports';
+
   static const evolutionParam = 'evolution';
   static const evolutionFromParam = 'evolution-du';
   static const evolutionToParam = 'evolution-au';

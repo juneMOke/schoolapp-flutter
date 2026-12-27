@@ -1,10 +1,11 @@
+import 'package:school_app_flutter/core/theme/listing_tones.dart';
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_elevation.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/components/controls/segmented_tab_filter.dart';
 import 'package:school_app_flutter/core/components/tables/data_table_tone.dart';
-import 'package:school_app_flutter/core/constants/app_colors.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/core/theme/color_mix.dart';
-import 'package:school_app_flutter/core/theme/dashboard_tones.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/treasury_currency.dart';
 
 /// Un ton de la trésorerie : l'encre, le fond clair, la bordure.
@@ -34,6 +35,11 @@ abstract final class TreasuryTones {
     ink: AppColors.treasuryPendingInk,
     soft: AppColors.treasuryPendingSoft,
     border: AppColors.treasuryPendingBorder,
+  );
+  static const TreasuryTone neutral = (
+    ink: AppColors.textSecondary,
+    soft: AppColors.surfaceAlt,
+    border: AppColors.border,
   );
 
   /// Ce qui est propre à une caisse : sa courbe, son encadré, sa pastille.
@@ -70,20 +76,19 @@ abstract final class TreasuryTones {
     },
   );
 
-  /// Les tableaux (rapports, jour par jour) : bandeau terre cuite assombri
-  /// de 20 % vers le bleu profond, zébrure, cadre terre cuite à 26 %.
-  static DataTableTone get table => DataTableTone(
-    header: DashboardTones.entete(AppColors.terreCuite),
-    headerInk: AppColors.treasuryTableHeaderInk,
-    headerInkSorted: AppColors.treasuryTableHeaderInk,
-    zebra: AppColors.treasuryTableZebra,
-    border: ColorMix.tint(AppColors.border, AppColors.terreCuite, 26),
-  );
+  /// Les tableaux (rapports, jour par jour) : l'en-tête clair des écrans de
+  /// la v2, zébrure à peine posée.
+  static DataTableTone get table => ListingTones.financeTable;
 
-  /// Le contrôle segmenté « terre cuite » des périodes et des rapports.
+  /// Le même contrôle sur téléphone : les cinq périodes tiennent de front.
+  static SegmentedTabFilterStyle filterOf({required bool short}) =>
+      short ? _filterShort : filter;
+
+  /// Le contrôle segmenté des périodes, des rapports et des vues : rail gris,
+  /// choix actif en blanc, icône terre cuite (v2.1).
   static const SegmentedTabFilterStyle filter = SegmentedTabFilterStyle(
-    backgroundColor: AppColors.papier,
-    borderColor: AppColors.treasuryOpeningBorder,
+    backgroundColor: AppColors.finFeesDateSoft,
+    borderColor: AppColors.finFeesDateSoft,
     borderRadius: AppDimensions.treasuryFilterRadius,
     containerHeight: null,
     itemHeight: AppDimensions.treasuryFilterItemHeight,
@@ -91,15 +96,28 @@ abstract final class TreasuryTones {
     itemPadding: EdgeInsets.symmetric(
       horizontal: AppDimensions.treasuryFilterItemPaddingH,
     ),
-    selectedBackgroundColor: AppColors.terreCuite,
-    selectedShadow: [
-      BoxShadow(
-        color: AppColors.treasuryFilterShadow,
-        offset: Offset(0, 4),
-        blurRadius: 10,
-        spreadRadius: -4,
-      ),
-    ],
+    itemContentGap: AppSpacing.tight,
+    selectedBackgroundColor: AppColors.surfaceRaised,
+    selectedForegroundColor: AppColors.financeInk,
+    selectedIconColor: AppColors.terreCuite,
+    selectedShadow: AppElevation.shadowKpi,
+    minimumTapTarget: AppDimensions.minTouchTarget,
+  );
+
+  static const SegmentedTabFilterStyle _filterShort = SegmentedTabFilterStyle(
+    backgroundColor: AppColors.finFeesDateSoft,
+    borderColor: AppColors.finFeesDateSoft,
+    borderRadius: AppDimensions.treasuryFilterRadius,
+    containerHeight: null,
+    itemHeight: AppDimensions.treasuryFilterItemHeight,
+    itemBorderRadius: AppDimensions.treasuryFilterItemRadius,
+    itemPadding: EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+    itemContentGap: AppSpacing.tight,
+    selectedBackgroundColor: AppColors.surfaceRaised,
+    selectedForegroundColor: AppColors.financeInk,
+    selectedIconColor: AppColors.terreCuite,
+    selectedShadow: AppElevation.shadowKpi,
+    minimumTapTarget: AppDimensions.minTouchTarget,
   );
 
   /// L'ombre des cartes et panneaux blancs.

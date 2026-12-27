@@ -1,21 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/grid/eteelo_grid_view.dart';
-import 'package:school_app_flutter/core/components/skeletons/eteelo_list_skeleton.dart';
+import 'package:school_app_flutter/core/components/motion/et_rise_in.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_empty_result.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/cash_movement.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/cash_report.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/treasury_day.dart';
-import 'package:school_app_flutter/features/treasury/domain/services/cash_closing_rules.dart';
 import 'package:school_app_flutter/features/treasury/presentation/bloc/cash_closing_cubit.dart';
+import 'package:school_app_flutter/features/treasury/presentation/helpers/treasury_window.dart';
+import 'package:school_app_flutter/features/treasury/presentation/widgets/closing/closing_blocks.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/closing/day_card.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/closing/day_nav_bar.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/closing/day_status_banner.dart';
+import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_scroll_target.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/reports/closing_report_bar.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/states/treasury_results_error_state.dart';
+import 'package:school_app_flutter/features/treasury/presentation/widgets/states/treasury_blocks_skeleton.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Les gestes de l'écran, câblés par la page ; `null` quand ils ne sont pas
@@ -27,24 +33,33 @@ class ClosingCallbacks {
   answer;
   final VoidCallback? configure;
 
+  /// Le rapport du jour, dans sa visionneuse.
+  final void Function(TreasuryDay day)? openReport;
+
   const ClosingCallbacks({
     this.close,
     this.reopen,
     this.answer,
     this.configure,
+    this.openReport,
   });
 }
 
 /// La journée de Clôture de caisse (B2–B5) : son état, une carte par caisse
-/// et le rapport du jour. Seule en Journalier ; à côté de la semaine ou du
-/// mois sur un écran large.
+/// et le rapport du jour.
 class ClosingDayView extends StatelessWidget {
   final CashClosingState state;
   final ClosingCallbacks callbacks;
   final bool online;
 
+  /// La caisse à amener en vue ; `null` : aucune.
+  final String? targetRegister;
+  final VoidCallback onTargetReached;
+
   const ClosingDayView({
     super.key,
+    required this.onTargetReached,
+    this.targetRegister,
     required this.state,
     required this.callbacks,
     required this.online,
@@ -58,10 +73,8 @@ class ClosingDayView extends StatelessWidget {
     final day = state.day;
     final configure = callbacks.configure;
     return switch (state.status) {
-      CashClosingStatus.loading => EteeloListSkeleton(
-        rowCount: 2,
-        pillCount: 2,
-        showAvatar: false,
+      CashClosingStatus.loading => TreasuryBlocksSkeleton(
+        wide: true,
         semanticsLabel: l10n.treasuryDayLoading,
       ),
       CashClosingStatus.failure => TreasuryResultsErrorState(
@@ -82,39 +95,34 @@ class ClosingDayView extends StatelessWidget {
                 fullWidth: false,
               ),
       ),
-      _ => _day(context, state, day),
+      // La journée d'arrivée monte de 4 dp à la place de la précédente (M3).
+      _ => EtRiseIn(
+        key: ValueKey(day.date),
+        duration: AppMotion.layout,
+        offset: const Offset(0, AppSpacing.xs),
+        child: _day(context, state, day),
+      ),
     };
   }
 
   Widget _day(BuildContext context, CashClosingState state, TreasuryDay day) {
-    final blocks = {
-      for (final summary in day.registers)
-        summary.register.id: CashClosingRules.blockOf(
-          isToday: day.isToday,
-          sunday: state.sunday,
-          closed: summary.isClosed,
-          canClose: callbacks.close != null,
-          online: online,
-          pendingSyncCount: state.pendingSync[summary.register.currency] ?? 0,
-          pendingAfterClosureCount: summary.pendingAfterClosureCount,
-        ),
-    };
+    final l10n = AppLocalizations.of(context)!;
     final close = callbacks.close;
-    final next = day.registers
-        .where((s) => blocks[s.register.id] == null)
-        .firstOrNull;
+    final blocks = closingBlocksOf(
+      state,
+      day,
+      canClose: close != null,
+      online: online,
+    );
     // Une ligne arrivée après une clôture se règle sur sa propre journée,
     // même passée : le serveur compte toutes celles qui attendent jusqu'à
     // aujourd'hui, et refuserait la clôture du jour tant qu'il en reste une.
     final answer = online ? callbacks.answer : null;
+    final reopen = callbacks.reopen;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        DayStatusBanner(
-          day: day,
-          nextRegisterName: next?.register.name,
-          onCloseNext: next == null || close == null ? null : () => close(next),
-        ),
+        DayStatusBanner(day: day),
         const SizedBox(height: AppSpacing.lg),
         EteeloGridView(
           itemCount: day.registers.length,
@@ -126,34 +134,50 @@ class ClosingDayView extends StatelessWidget {
           spacing: AppSpacing.lg,
           itemBuilder: (context, index) {
             final summary = day.registers[index];
-            final reopen = callbacks.reopen;
-            return DayCard(
-              key: ValueKey('${summary.register.id}-${day.date}'),
-              summary: summary,
-              date: day.date,
-              isToday: day.isToday,
-              block: blocks[summary.register.id],
-              pendingSyncCount:
-                  state.pendingSync[summary.register.currency] ?? 0,
-              onClose: close == null ? null : () => close(summary),
-              onReopen:
-                  reopen != null && online && day.isToday && summary.isClosed
-                  ? () => reopen(summary)
-                  : null,
-              onAnswer: answer,
+            final register = summary.register;
+            return TreasuryScrollTarget(
+              active: register.id == targetRegister,
+              onReached: onTargetReached,
+              child: DayCard(
+                key: ValueKey('${register.id}-${day.date}'),
+                summary: summary,
+                date: day.date,
+                isToday: day.isToday,
+                block: blocks[register.id],
+                pendingSyncCount: state.pendingSync[register.currency] ?? 0,
+                onClose: close == null ? null : () => close(summary),
+                onReopen:
+                    reopen != null && online && day.isToday && summary.isClosed
+                    ? () => reopen(summary)
+                    : null,
+                onAnswer: answer,
+              ),
             );
           },
         ),
         const SizedBox(height: AppSpacing.lg),
         ClosingReportBar(
-          label: AppLocalizations.of(context)!.treasuryReportOneDaily,
-          title: capitalizeFirst(
-            AppLocalizations.of(context)!.treasuryDayLong(day.date),
-          ),
+          // La barre du jour voisin ne luit pas : elle n'a rien déverrouillé.
+          key: ValueKey(day.date),
+          label: l10n.treasuryReportOneDaily,
+          title: capitalizeFirst(l10n.treasuryDayLong(day.date)),
           reportId: CashReportIds.daily(day.date),
-          remainingRegisters: day.registers.length - day.closedCount,
-          pastNotClosed: !day.isToday && day.closedCount < day.registers.length,
+          status: day.dayClosed
+              ? ClosingReportStatus.finalReport
+              : ClosingReportStatus.notClosed,
+          lockedBy: day.isToday ? day.registers.length - day.closedCount : 0,
+          online: online,
         ),
+        if (!TreasuryWindow.isNarrow(context)) ...[
+          const SizedBox(height: AppSpacing.md),
+          Text(
+            l10n.treasuryArrowsTip,
+            textAlign: TextAlign.center,
+            style: AppTypography.labelSmall.copyWith(
+              color: AppColors.textSecondary,
+            ),
+          ),
+        ],
       ],
     );
   }

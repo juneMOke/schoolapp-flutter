@@ -88,8 +88,13 @@ void main() {
     final probe = _Probe();
     when(() => probe.pendingFor(any())).thenAnswer((_) async => 0);
     // Comme la page : l'écran lance la première lecture.
-    return BlocProvider(
-      create: (_) => CashClosingCubit(days, probe, initialDate: demoDay),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (_) => CashClosingCubit(days, probe, initialDate: demoDay),
+        ),
+        BlocProvider(create: (_) => loadedOverviewCubit()),
+      ],
       child: const ClosingScreen(online: true, callbacks: ClosingCallbacks()),
     );
   }

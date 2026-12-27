@@ -11,6 +11,7 @@ import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/money/money_format.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/dashboard/balance_chart_painters.dart';
+import 'package:school_app_flutter/features/treasury/presentation/widgets/dashboard/opening_label_side.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Une tranche de la courbe : son libellé d'axe, son solde (`null` : à venir)
@@ -105,14 +106,26 @@ class TreasuryBalanceLine extends StatelessWidget {
           width: constraints.maxWidth - axisReserved,
           minSpacing: AppDimensions.chartAxisLabelMinSpacing,
         );
+        final range = maxY - minY;
+        final openingSide = openingLabelSide(
+          points: [
+            for (final spot in plotted) (spot.x.toInt(), spot.y / range),
+          ],
+          opening: (opening - minY) / range,
+          slots: slots.length,
+          plot: Size(
+            constraints.maxWidth - axisReserved,
+            constraints.maxHeight - _bottomReserved,
+          ),
+        );
         final lastKnown = known.isEmpty ? -1 : known.last.x.toInt();
         final chart = LineChart(
           LineChartData(
             // Un solde négatif (le serveur ne refuse jamais un fait d'argent)
             // ne déborde pas sur les libellés.
             clipData: const FlClipData.all(),
-            minX: 0,
-            maxX: (slots.length - 1).clamp(1, 1 << 30).toDouble(),
+            minX: -0.5,
+            maxX: slots.length - 0.5,
             minY: 0,
             maxY: maxY - minY,
             gridData: FlGridData(
@@ -133,7 +146,11 @@ class TreasuryBalanceLine extends StatelessWidget {
                   dashArray: const [5, 5],
                   label: HorizontalLineLabel(
                     show: true,
-                    alignment: Alignment.topRight,
+                    alignment: openingSide,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.xs,
+                      vertical: 1,
+                    ),
                     style: AppTypography.labelSmall.copyWith(
                       color: AppColors.treasuryOpeningLine,
                       fontWeight: FontWeight.w600,
@@ -159,6 +176,7 @@ class TreasuryBalanceLine extends StatelessWidget {
                     child: Text(
                       axisLabel(value + minY),
                       textAlign: TextAlign.end,
+                      softWrap: false,
                       style: AppTypography.labelMedium.copyWith(
                         color: AppColors.treasuryChartAxisInk,
                         fontFeatures: const [FontFeature.tabularFigures()],
@@ -202,6 +220,9 @@ class TreasuryBalanceLine extends StatelessWidget {
               ),
             ),
             lineTouchData: LineTouchData(
+              // Toute la largeur de la tranche se touche, pas le seul point.
+              touchSpotThreshold:
+                  (constraints.maxWidth - axisReserved) / slots.length / 2,
               touchCallback: (event, response) {
                 final open = onOpenSlot;
                 final spot = response?.lineBarSpots?.firstOrNull;

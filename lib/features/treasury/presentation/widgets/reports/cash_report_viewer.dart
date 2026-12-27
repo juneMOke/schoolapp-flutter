@@ -17,6 +17,7 @@ import 'package:school_app_flutter/features/treasury/domain/repositories/treasur
 import 'package:school_app_flutter/features/treasury/presentation/helpers/treasury_tones.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/reports/cash_report_reader.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/reports/cash_report_viewer_footer.dart';
+import 'package:school_app_flutter/features/treasury/presentation/widgets/reports/provisional_report_note.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/reports/xlsx_sheet_view.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/states/treasury_results_error_state.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -163,6 +164,7 @@ class _CashReportViewerState extends State<CashReportViewer> {
           child: _formats(l10n),
         ),
         body: _body(l10n, loaded),
+        notice: provisional ? const ProvisionalReportNote() : null,
         pdfPreviewBuilder: widget.pdfPreviewBuilder,
       );
     }
@@ -196,29 +198,7 @@ class _CashReportViewerState extends State<CashReportViewer> {
                 child: _formats(l10n),
               ),
             ),
-          if (provisional)
-            Container(
-              margin: const EdgeInsets.fromLTRB(
-                AppSpacing.md,
-                AppSpacing.sm,
-                AppSpacing.md,
-                0,
-              ),
-              padding: const EdgeInsets.all(AppSpacing.sm),
-              decoration: BoxDecoration(
-                color: AppColors.treasuryPendingSoft,
-                border: Border.all(color: AppColors.treasuryPendingBorder),
-                borderRadius: BorderRadius.circular(
-                  AppDimensions.treasuryFormatButtonRadius,
-                ),
-              ),
-              child: Text(
-                l10n.treasuryViewerProvisional,
-                style: AppTypography.bodySmall.copyWith(
-                  color: AppColors.treasuryPendingInk,
-                ),
-              ),
-            ),
+          if (provisional) const ProvisionalReportNote(),
           const SizedBox(height: AppSpacing.sm),
           const Divider(height: 1, color: AppColors.border),
           Expanded(child: _body(l10n, loaded)),

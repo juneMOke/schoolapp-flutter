@@ -204,11 +204,15 @@ Future<String> _handle(String path, Map<String, String> q) async {
       _GivenFile.path = q['path'];
       return 'ok';
     // Referme fenêtres et menus sans leur demander : un scénario repart net.
+    // Les popins v2 ne sont pas des PopupRoute : tout ce qui n'est pas une page
+    // du routeur s'en va.
     case '/fermer':
       final nav = _all().whereType<StatefulElement>().firstWhere(
         (e) => e.state is NavigatorState,
       );
-      (nav.state as NavigatorState).popUntil((r) => r is! PopupRoute);
+      (nav.state as NavigatorState).popUntil(
+        (r) => r.isFirst || r.settings is Page,
+      );
       await Future<void>.delayed(const Duration(milliseconds: 300));
       return 'ok';
     case '/texts':

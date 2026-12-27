@@ -75,8 +75,8 @@ class TreasurySectionHeader extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: AppTypography.titleMedium.copyWith(
-                      color: AppColors.bleuProfond,
+                    style: AppTypography.titleSmall.copyWith(
+                      color: AppColors.textPrimary,
                     ),
                   ),
                   Text(
@@ -172,17 +172,4 @@ class TreasuryNoteBand extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Le titre des écrans de la trésorerie (spec A1) : Lora 32, bleu profond ;
-/// 26 sur téléphone.
-abstract final class TreasuryTitle {
-  static TextStyle style(BuildContext context) =>
-      AppTypography.displayMedium.copyWith(
-        color: AppColors.bleuProfond,
-        fontSize:
-            MediaQuery.sizeOf(context).width < AppBreakpoints.phoneNarrowMax
-            ? AppDimensions.treasuryKpiAmountSizeCompact
-            : null,
-      );
 }

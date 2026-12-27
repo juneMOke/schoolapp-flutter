@@ -40,3 +40,23 @@ l'ordre de `ordre`.
    `tnra/jeux/<module>.py` les crée par l'API, scène ouverte (`--explorer`),
    sans doublon s'il est rejoué. Scène refermée, la base du jeu devient la base
    de référence (`CREATE DATABASE <ref> TEMPLATE <jeu>`).
+
+## Rejouer à une date simulée
+
+Une maquette datée (la Trésorerie est au jeudi 22 octobre 2026, 14 h) se compare à cette date-là. `TNRA_DATE`,
+dans `config.env`, y met le serveur, PostgreSQL et l'application ; le reste du poste garde son heure.
+
+```bash
+export TNRA_CONFIG=~/.config/eteelo-tnra/tresorerie.env
+export TNRA_DONNEES=~/.local/share/eteelo-tnra-tresorerie TNRA_CACHE=~/.cache/eteelo-tnra-tresorerie
+./tnra/preparer.sh serveur                 # le serveur
+./tnra/horloge/horloge.sh jeu tresorerie   # une fois : l'historique, jour par jour (une dizaine de minutes)
+./tnra/tnra.sh --module=tresorerie         # autant de fois que voulu
+./tnra/horloge/horloge.sh arreter          # quand c'est fini
+```
+
+- Un PostgreSQL à part est nécessaire : `TNRA_PG_CONTENEUR` et `TNRA_PG_PORT` le nomment, `TNRA_PG_SOURCE` est celui
+  de `TNRA_BASE_SOURCE`, seulement lu. Après un redémarrage du poste : `./tnra/horloge/horloge.sh postgres`.
+- Le décalage tient en secondes dans `$TNRA_HORLOGE/decalage`, relu chaque seconde. Un scénario change de jour en
+  remplaçant ce fichier d'un coup (`os.replace`), jamais en le réécrivant sur place.
+- libfaketime ne convient pas : il fige les minuteries de Dart et fait tourner la machine Java à vide.

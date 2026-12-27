@@ -57,6 +57,68 @@ void main() {
     expect(find.text('Archivé'), findsNothing);
   });
 
+  testWidgets('semaine finie, un jour jamais clôturé : pas « en cours »', (
+    tester,
+  ) async {
+    setTestWindow(tester, const Size(1280, 600));
+    for (final (inProgress, label) in [
+      (false, 'Provisoire · journée non clôturée'),
+      (true, 'Provisoire · en cours'),
+    ]) {
+      await tester.pumpWidget(
+        treasuryHost(
+          ReportsTable(
+            key: UniqueKey(),
+            reports: [
+              TreasuryWire.reportFromJson({
+                ..._json(),
+                'id': 'RH-20261012-1017',
+                'kind': 'WEEKLY',
+                'from': '2026-10-12',
+                'to': '2026-10-17',
+                'status': 'PROVISIONAL',
+                'inProgress': inProgress,
+              }),
+            ],
+            today: demoDay,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text(label), findsOneWidget);
+    }
+  });
+
+  testWidgets('semaine en cours : la période s arrête à aujourd hui', (
+    tester,
+  ) async {
+    setTestWindow(tester, const Size(1280, 600));
+    await tester.pumpWidget(
+      treasuryHost(
+        ReportsTable(
+          reports: [
+            TreasuryWire.reportFromJson({
+              ..._json(),
+              'id': 'RH-20261019-1024',
+              'kind': 'WEEKLY',
+              'from': '2026-10-19',
+              'to': '2026-10-24',
+              'status': 'PROVISIONAL',
+              'inProgress': true,
+            }),
+          ],
+          today: demoDay,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(
+      find.textContaining('22 oct. 2026 jusqu\'à aujourd\'hui'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('24 oct.'), findsNothing);
+  });
+
   testWidgets('au doigt, un appui sur « Archivé » dit pourquoi', (
     tester,
   ) async {

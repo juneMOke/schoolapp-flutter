@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:school_app_flutter/features/treasury/data/local/treasury_snapshot_store.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/features/treasury/data/wire/treasury_wire.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/cash_closure.dart';
@@ -12,16 +13,26 @@ class TreasuryDayApi {
   final Dio _dio;
   final Map<String, dynamic> _extras;
 
-  const TreasuryDayApi(this._dio, this._extras);
+  /// Garde la journée en cours, pour le hors ligne ; `null` sans base locale.
+  final TreasurySnapshotStore? _snapshots;
+
+  const TreasuryDayApi(
+    this._dio,
+    this._extras, {
+    TreasurySnapshotStore? snapshots,
+  }) : _snapshots = snapshots;
 
   Options get _options => Options(extra: _extras);
 
   Future<TreasuryDay> day(DateTime date) async {
+    final keep = _snapshots?.keeping(TreasurySnapshotStore.dayKind);
     final response = await _dio.get<Object?>(
       _withDate(AppConstants.treasuryDayEndpoint, date),
       options: _options,
     );
-    return TreasuryWire.dayFromJson(response.data);
+    final day = TreasuryWire.dayFromJson(response.data);
+    if (day.isToday) await keep?.call(response.data);
+    return day;
   }
 
   Future<List<CashMovement>> movements(

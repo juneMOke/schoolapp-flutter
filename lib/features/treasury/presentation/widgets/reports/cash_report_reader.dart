@@ -29,6 +29,9 @@ class CashReportReader extends StatefulWidget {
   final Widget body;
   final Widget Function(CashReportFile file)? pdfPreviewBuilder;
 
+  /// Une mise en garde au-dessus du document ; aucune par défaut.
+  final Widget? notice;
+
   const CashReportReader({
     super.key,
     required this.title,
@@ -38,6 +41,7 @@ class CashReportReader extends StatefulWidget {
     required this.lead,
     required this.body,
     this.pdfPreviewBuilder,
+    this.notice,
   });
 
   @override
@@ -82,6 +86,24 @@ class _CashReportReaderState extends State<CashReportReader> {
     void close() => Navigator.of(context).maybePop();
     final print = pdf && ready ? () => _print(file) : null;
     final preview = widget.pdfPreviewBuilder;
+    final notice = widget.notice;
+    final body = pdf && file != null
+        ? ReaderPdfDesk(
+            lead: widget.lead,
+            document: PrintableDocument(
+              bytes: file.bytes,
+              fileName: file.fileName,
+            ),
+            previewBuilder: preview == null ? null : (_, _) => preview(file),
+          )
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ReaderBar(lead: widget.lead),
+              const Divider(height: 1, color: AppColors.finReceiptBorder),
+              Expanded(child: widget.body),
+            ],
+          );
     return ReaderWindow(
       onPrint: print,
       header: ReaderHeader(
@@ -89,21 +111,13 @@ class _CashReportReaderState extends State<CashReportReader> {
         subtitle: widget.subtitle,
         onClose: close,
       ),
-      body: pdf && file != null
-          ? ReaderPdfDesk(
-              lead: widget.lead,
-              document: PrintableDocument(
-                bytes: file.bytes,
-                fileName: file.fileName,
-              ),
-              previewBuilder: preview == null ? null : (_, _) => preview(file),
-            )
+      body: notice == null
+          ? body
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                ReaderBar(lead: widget.lead),
-                const Divider(height: 1, color: AppColors.finReceiptBorder),
-                Expanded(child: widget.body),
+                notice,
+                Expanded(child: body),
               ],
             ),
       footer: ReaderFooter(

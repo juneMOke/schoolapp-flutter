@@ -1,6 +1,5 @@
 import 'package:dartz/dartz.dart' show Either;
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/dialogs/eteelo_form_dialog.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
@@ -13,6 +12,8 @@ import 'package:school_app_flutter/features/treasury/presentation/helpers/treasu
 import 'package:school_app_flutter/features/treasury/presentation/widgets/signatories/signatories_message.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/signatories/signatory_row_fields.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_button.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
 
 typedef SignatoriesSave =
     Future<Either<Failure, ReportSignatories>> Function(
@@ -28,7 +29,7 @@ Future<SignatoriesOutcome?> showSignatoriesEditDialog(
   BuildContext context, {
   required ReportSignatories current,
   required SignatoriesSave onSave,
-}) => EteeloFormDialog.show<SignatoriesOutcome>(
+}) => showKubaPopin<SignatoriesOutcome>(
   context,
   _SignatoriesEditDialog(current: current, onSave: onSave),
 );
@@ -143,11 +144,7 @@ class _SignatoriesEditDialogState extends State<_SignatoriesEditDialog> {
     final canAdd = _drafts.length < ReportSignatoryRules.maxSignatories;
     // Actif même sur une saisie incomplète : l'appui montre ce qui manque.
     final VoidCallback? submit = _saving || _unchanged ? null : _save;
-    // Pendant l'envoi, ni la barrière ni Échap ne ferment la modale.
-    return PopScope(
-      canPop: !_saving,
-      child: _dialog(context, l10n, failure, canAdd, submit),
-    );
+    return _dialog(context, l10n, failure, canAdd, submit);
   }
 
   Widget _dialog(
@@ -157,10 +154,11 @@ class _SignatoriesEditDialogState extends State<_SignatoriesEditDialog> {
     bool canAdd,
     VoidCallback? submit,
   ) {
-    return EteeloFormDialog(
+    return KubaPopin(
       onSubmit: submit,
-      maxWidth: AppDimensions.treasuryRegisterModalMaxWidth,
-      eyebrow: l10n.treasuryFormEyebrow,
+      locked: _saving,
+      width: AppDimensions.treasuryRegisterModalMaxWidth,
+      overtitle: l10n.treasuryFormEyebrow,
       title: l10n.treasurySignatoriesTitle,
       body: Column(
         mainAxisSize: MainAxisSize.min,
@@ -229,25 +227,21 @@ class _SignatoriesEditDialogState extends State<_SignatoriesEditDialog> {
           ],
         ],
       ),
-      leading: _shown.defaults
-          ? null
-          : EteeloButton.ghost(
-              label: l10n.treasurySignatoriesUseDefaults,
-              onPressed: _saving ? null : _restoreDefaults,
-              fullWidth: false,
-            ),
       actions: [
-        EteeloButton.secondary(
-          label: l10n.treasuryCancel,
+        if (!_shown.defaults)
+          TextButton(
+            onPressed: _saving ? null : _restoreDefaults,
+            child: Text(l10n.treasurySignatoriesUseDefaults),
+          ),
+        TextButton(
           onPressed: _saving ? null : () => Navigator.of(context).pop(),
-          fullWidth: false,
+          child: Text(l10n.treasuryCancel),
         ),
-        EteeloButton.primary(
+        KubaButton(
           label: l10n.treasurySignatoriesSave,
           icon: Icons.check,
-          isLoading: _saving,
+          busy: _saving,
           onPressed: submit,
-          fullWidth: false,
         ),
       ],
     );
