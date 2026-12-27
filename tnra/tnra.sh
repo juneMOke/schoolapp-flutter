@@ -14,6 +14,7 @@ export TNRA_DONNEES TNRA_CACHE PYTHONDONTWRITEBYTECODE=1
 case " $* " in *" --liste "*|*" --accepter "*) exec python3 "$TNRA_DEPOT/tnra/moteur.py" "$@" ;; esac
 
 lire_config
+regler_horloge
 [ -f "$TNRA_DONNEES/serveur.jar" ] || stop "Lancer d'abord : ./tnra/preparer.sh"
 export TNRA_PORT=${TNRA_PORT:-8798} TNRA_PORT_SERVEUR=${TNRA_PORT_SERVEUR:-8090}
 # Un port de relais (TNRA_PORT_RELAIS, facultatif) : l'application passe alors
@@ -60,12 +61,15 @@ sql "CREATE DATABASE $BASE_JEU TEMPLATE $BASE_REF"
 dire "3/4 Serveur ($(cat "$TNRA_DONNEES/serveur.txt"))"
 (
   while IFS= read -r l; do k=${l%%=*}; [[ $l == *=* && $k =~ ^[A-Z_]+$ ]] && export "$k=${l#*=}"; done < "$TNRA_BACK_ENV"
-  export POSTGRES_DB=$BASE_JEU DB_URL="jdbc:postgresql://localhost:5432/$BASE_JEU"
+  export POSTGRES_DB=$BASE_JEU POSTGRES_PORT=${TNRA_PG_PORT:-5432}
+  export DB_URL="jdbc:postgresql://localhost:$POSTGRES_PORT/$BASE_JEU"
   # Aucun envoi réel : ni WhatsApp, ni SMS, ni notification aux parents.
   export WHATSAPP_PROVIDER=noop TWILIO_ACCOUNT_SID= TWILIO_AUTH_TOKEN= TWILIO_FROM_NUMBER=
   export PARENT_PUSH_VAPID_PUBLIC_KEY= PARENT_PUSH_VAPID_PRIVATE_KEY= ANNOUNCEMENTS_SCHEDULER_ENABLED=false
   export SPRING_PROFILES_ACTIVE=dev SPRING_FLYWAY_OUT_OF_ORDER=true SERVER_PORT=$TNRA_PORT_SERVEUR
-  exec java -Xmx1200m -XX:TieredStopAtLevel=1 -Duser.timezone=UTC -jar "$TNRA_DONNEES/serveur.jar"
+  # Un passage change de personne plus de cinq fois par minute.
+  export APP_AUTH_RATELIMIT_LOGIN_PERIP_CAPACITY=500 APP_AUTH_RATELIMIT_LOGIN_PEREMAIL_CAPACITY=500
+  sous_horloge java -Xmx1200m -XX:TieredStopAtLevel=1 -Duser.timezone=UTC -jar "$TNRA_DONNEES/serveur.jar"
 ) > "$TNRA_CACHE/serveur.log" 2>&1 &
 PID_SERVEUR=$!
 for _ in $(seq 300); do  # machine chargée : 150 s déjà vues
@@ -83,10 +87,11 @@ dire "4/4 Scénarios"
 export TNRA_LANCER=$TEMP/lancer.sh TNRA_GROUPE=$TEMP/groupe
 cat > "$TNRA_LANCER" <<FIN
 #!/usr/bin/env bash
-export XDG_DATA_HOME=$TEMP
+export XDG_DATA_HOME=$TEMP TNRA_PRECHARGE=${TNRA_DATE:+$TNRA_HORLOGE/horloge.so}
 exec setsid dbus-run-session -- bash -c '
   ps -o pgid= \$\$ | tr -d " " > "\$XDG_DATA_HOME/groupe"
   eval "\$(printf tnra | gnome-keyring-daemon --unlock --components=secrets 2>/dev/null)"
+  export LD_PRELOAD=\$TNRA_PRECHARGE
   exec "\$1"' _ "$APPLI/build/linux/x64/debug/bundle/school_app_flutter" >> "$TNRA_CACHE/appli.log" 2>&1
 FIN
 : > "$TNRA_CACHE/appli.log"
