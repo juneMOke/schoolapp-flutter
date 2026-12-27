@@ -5,13 +5,26 @@ import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/presence/domain/presence_status.dart';
 import 'package:school_app_flutter/core/presence/presentation/presence_profile_tone.dart';
 import 'package:school_app_flutter/core/presence/presentation/presence_tone.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_profiles.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/bloc/profiles/hr_presence_profiles_cubit.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/helpers/hr_presence_file_labels.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
+
+/// La clé d'une ligne : un tri ou un filtre rejoue l'arrivée de la liste, une
+/// relecture ou une frappe dans la recherche ne rejoue rien.
+Key ficheRowKey(HrPresenceProfilesState state, HrAttendanceProfileRow row) =>
+    ValueKey((
+      row.agent.staffMemberId,
+      state.sort,
+      state.ascending,
+      state.profile,
+      state.category,
+    ));
 
 /// Une ligne de la liste : le liseré du profil, le survol qui remplit l'œil,
 /// toute la surface qui ouvre la fenêtre. Pour le lecteur d'écran, le geste
@@ -54,6 +67,8 @@ class _FicheRowShellState extends State<FicheRowShell> {
     return InkWell(
       onTap: widget.onOpen,
       onHover: (value) => setState(() => _hovered = value),
+      hoverColor: AppColors.rowHoverWarm,
+      hoverDuration: AppMotion.medium,
       excludeFromSemantics: true,
       canRequestFocus: false,
       child: Stack(

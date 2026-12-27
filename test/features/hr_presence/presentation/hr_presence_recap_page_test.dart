@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/core/components/popins/kuba_button.dart';
-import 'package:school_app_flutter/core/components/skeletons/eteelo_list_skeleton.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
 import 'package:school_app_flutter/core/theme/app_theme.dart';
@@ -13,6 +12,7 @@ import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_atten
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_presence_source.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/bloc/recap/hr_presence_recap_cubit.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/pages/hr_presence_recap_page.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/recap/recap_skeleton.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/recap/recap_table.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/states/hr_presence_results_error_state.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/window/hr_presence_agent_window.dart';
@@ -652,7 +652,12 @@ void main() {
       );
       await tester.pump();
       await tester.pump();
-      expect(find.byType(EteeloListSkeleton), findsOneWidget);
+      expect(find.byType(RecapSkeleton), findsOneWidget);
+      expect(find.text('ABSENCES · RETARDS'), findsOneWidget);
+      expect(
+        find.bySemanticsLabel(RegExp('Chargement du récapitulatif')),
+        findsOneWidget,
+      );
       expect(find.text('Octobre 2026'), findsOneWidget);
       expect(find.text('Clôture du mois'), findsNothing);
     });

@@ -20489,6 +20489,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get hrPresRecapLoading => 'Chargement du récapitulatif';
+
+  @override
   String get hrPresRecapNoAgent => 'Aucun agent trouvé';
 
   @override

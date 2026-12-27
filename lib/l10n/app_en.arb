@@ -10883,6 +10883,7 @@
   "hrPresRecapNoDeduction": "no deduction",
   "hrPresRecapOpenAgent": "Open {name}’s sheet",
   "@hrPresRecapOpenAgent": {"placeholders": {"name": {"type": "String"}}},
+  "hrPresRecapLoading": "Loading the summary",
   "hrPresRecapNoAgent": "No staff member found",
   "hrPresRecapNoDeducted": "No absence deduction",
   "hrPresRecapRule": "Deduction = base salary ÷ {days} working days (Payroll rule) × unexcused absence days · amounts before income tax, social security and repayments, computed in Payroll",

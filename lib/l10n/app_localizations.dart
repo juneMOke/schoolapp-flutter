@@ -31467,6 +31467,12 @@ abstract class AppLocalizations {
   /// **'Open {name}’s sheet'**
   String hrPresRecapOpenAgent(String name);
 
+  /// No description provided for @hrPresRecapLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the summary'**
+  String get hrPresRecapLoading;
+
   /// No description provided for @hrPresRecapNoAgent.
   ///
   /// In en, this message translates to:

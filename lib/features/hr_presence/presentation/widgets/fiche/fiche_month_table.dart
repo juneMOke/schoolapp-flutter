@@ -65,11 +65,7 @@ class FicheMonthTable extends StatelessWidget {
         for (final (index, row) in rows.indexed) ...[
           if (index > 0) const Divider(height: 1, color: AppColors.border),
           EtRiseIn(
-            key: ValueKey((
-              row.agent.staffMemberId,
-              state.sort,
-              state.ascending,
-            )),
+            key: ficheRowKey(state, row),
             delay: etCascadeDelay(index),
             child: _line(context, l10n, row),
           ),
@@ -168,6 +164,7 @@ class FicheMonthTable extends StatelessWidget {
       onTimePct: presence - late,
       latePct: late,
       absentPct: absent,
+      fill: true,
       semanticsLabel: row.presenceRatePct == null
           ? null
           : l10n.hrPresFileShareA11y(presence - late, late, absent),

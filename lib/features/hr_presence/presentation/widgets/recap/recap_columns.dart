@@ -16,6 +16,13 @@ class RecapColumns extends StatelessWidget {
   final List<Widget> figures;
   final Widget? eye;
 
+  /// La marge de l'en-tête, des lignes et du total : le liseré d'une ligne y
+  /// tient, pour que les colonnes tombent les unes sous les autres.
+  static const padding = EdgeInsetsDirectional.only(
+    start: AppDimensions.hrPresRecapEdge + AppSpacing.md,
+    end: AppSpacing.md,
+  );
+
   const RecapColumns({
     super.key,
     required this.agent,
@@ -48,7 +55,14 @@ class RecapColumns extends StatelessWidget {
 class RecapTableHeader extends StatelessWidget {
   final bool money;
 
-  const RecapTableHeader({super.key, required this.money});
+  /// Pendant la lecture : l'en-tête crème des lignes fantômes.
+  final bool waiting;
+
+  const RecapTableHeader({
+    super.key,
+    required this.money,
+    this.waiting = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -57,15 +71,14 @@ class RecapTableHeader extends StatelessWidget {
       text.toUpperCase(),
       textAlign: align,
       style: AppTypography.labelSmall.copyWith(
-        color: AppColors.textOnDark,
+        color: waiting ? AppColors.textMutedAa : AppColors.textOnDark,
         fontWeight: FontWeight.w700,
       ),
     );
     return Container(
-      color: AppColors.terreCuite,
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.lg,
-        vertical: AppSpacing.md,
+      color: waiting ? AppColors.papier : AppColors.terreCuite,
+      padding: RecapColumns.padding.add(
+        const EdgeInsets.symmetric(vertical: AppSpacing.md),
       ),
       child: RecapColumns(
         agent: title(l10n.hrPresRecapColAgent),

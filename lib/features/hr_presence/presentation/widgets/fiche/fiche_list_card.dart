@@ -13,6 +13,7 @@ import 'package:school_app_flutter/features/hr_personnel/presentation/helpers/hr
 import 'package:school_app_flutter/features/hr_presence/presentation/bloc/profiles/hr_presence_profiles_cubit.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/fiche/fiche_filters.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/fiche/fiche_legend.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/fiche/fiche_list_skeleton.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/fiche/fiche_month_cards.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/fiche/fiche_month_table.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/fiche/fiche_year_table.dart';
@@ -31,7 +32,8 @@ class FicheListCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final cubit = context.read<HrPresenceProfilesCubit>();
-    if (state.staff.isEmpty) {
+    final loading = state.status == HrPresenceProfilesStatus.loading;
+    if (state.staff.isEmpty && !loading) {
       return EteeloEmptyResult(
         label: l10n.hrPresFileEmptyTitle,
         description: l10n.hrPresFileEmptyMessage,
@@ -44,7 +46,7 @@ class FicheListCard extends StatelessWidget {
       MaterialLocalizations.of(context),
       state.month,
     );
-    if (state.isHoliday) {
+    if (state.isHoliday && !loading) {
       return EteeloEmptyResult(
         label: l10n.presenceMarkHolidayTitle(month),
         description: l10n.hrPresFileHolidayMessage,
@@ -88,7 +90,10 @@ class FicheListCard extends StatelessWidget {
                 : l10n.hrPresFileListHint,
           ),
           FicheFilters(state: state, narrow: narrow),
-          ..._rows(context, l10n, cubit),
+          if (loading)
+            FicheListSkeleton(narrow: narrow)
+          else
+            ..._rows(context, l10n, cubit),
         ],
       ),
     );
@@ -140,7 +145,11 @@ class FicheListCard extends StatelessWidget {
                     onOpen: (id, month) => cubit.openAgent(id, month: month),
                   )
                 : narrow
-                ? FicheMonthCards(rows: shown, onOpen: cubit.openAgent)
+                ? FicheMonthCards(
+                    state: state,
+                    rows: shown,
+                    onOpen: cubit.openAgent,
+                  )
                 : FicheMonthTable(
                     state: state,
                     rows: shown,

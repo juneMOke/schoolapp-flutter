@@ -181,21 +181,42 @@ class _RecapClosureCardState extends State<RecapClosureCard> {
                 ),
               ),
             ),
-            Text(
-              [
-                l10n.hrPresRecapStepsDone(widget.closing.doneCount),
-                if (widget.state.isCurrentMonth && !widget.closing.isClosed)
-                  l10n.hrPresRecapCurrentMonth,
-              ].join(' · '),
-              style: AppTypography.bodySmall.copyWith(
-                color: AppColors.textSecondary,
-              ),
-            ),
+            _progress(l10n),
           ],
         ),
       ),
     ],
   );
+
+  /// Où en est la clôture. Une étape franchie s'annonce, avec celle qui
+  /// s'ouvre.
+  Widget _progress(AppLocalizations l10n) {
+    final closing = widget.closing;
+    final text = [
+      l10n.hrPresRecapStepsDone(closing.doneCount),
+      if (widget.state.isCurrentMonth && !closing.isClosed)
+        l10n.hrPresRecapCurrentMonth,
+    ].join(' · ');
+    final next = closing.current;
+    return Semantics(
+      liveRegion: true,
+      label: closing.doneCount == HrRecapStep.values.length
+          ? text
+          : [
+              text,
+              l10n.hrPresRecapStepA11y(
+                next.index + 1,
+                RecapStepTexts.label(l10n, next),
+                l10n.hrPresRecapStepStateCurrent,
+              ),
+            ].join(' · '),
+      excludeSemantics: true,
+      child: Text(
+        text,
+        style: AppTypography.bodySmall.copyWith(color: AppColors.textSecondary),
+      ),
+    );
+  }
 
   /// Une réouverture en attente, ou refusée : le motif du refus dit si
   /// recommencer a un sens.

@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/motion/et_count_up.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_recap.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/recap/recap_text.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/recap/recap_tile.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// « Salaires prévus − Retenues = À payer », une équation **par devise** :
@@ -117,9 +117,9 @@ class _Line extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Expanded(child: planned),
-                  const _Sign('−'),
+                  const RecapSign('−'),
                   Expanded(child: deducted),
-                  const _Sign('='),
+                  const RecapSign('='),
                   Expanded(child: toPay),
                 ],
               ),
@@ -169,83 +169,6 @@ class _Line extends StatelessWidget {
         color: minus && cents > 0
             ? AppColors.resultsBannerDanger
             : AppColors.kubaBannerOn,
-      ),
-    ),
-  );
-}
-
-/// Une tuile du bandeau : intitulé en capitales, chiffre, précision.
-class RecapTile extends StatelessWidget {
-  final String label;
-  final String? hint;
-  final Widget child;
-
-  /// Le résultat : fond plus clair, bord or.
-  final bool strong;
-  final bool narrow;
-
-  const RecapTile({
-    super.key,
-    required this.label,
-    required this.child,
-    this.hint,
-    this.strong = false,
-    this.narrow = false,
-  });
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: EdgeInsets.symmetric(
-      horizontal: narrow ? AppSpacing.md : AppSpacing.lg,
-      vertical: AppSpacing.md,
-    ),
-    decoration: BoxDecoration(
-      color: strong ? AppColors.kubaBannerTileHover : AppColors.kubaBannerTile,
-      borderRadius: AppRadius.brLg,
-      border: Border.all(
-        color: strong ? AppColors.orDoux : AppColors.calendarBannerTileBorder,
-      ),
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Text(
-          label.toUpperCase(),
-          style: AppTypography.labelSmall.copyWith(
-            color: AppColors.kubaBannerOnMuted,
-            fontWeight: FontWeight.w600,
-            letterSpacing: AppDimensions.enrollmentBannerOvertitleSpacing / 2,
-          ),
-        ),
-        child,
-        if (hint case final text?)
-          Text(
-            text,
-            style: AppTypography.bodySmall.copyWith(
-              color: AppColors.kubaBannerOnMuted,
-            ),
-          ),
-      ],
-    ),
-  );
-}
-
-class _Sign extends StatelessWidget {
-  final String sign;
-
-  const _Sign(this.sign);
-
-  @override
-  Widget build(BuildContext context) => SizedBox(
-    width: AppDimensions.hrPresRecapSign,
-    child: Center(
-      child: Text(
-        sign,
-        style: AppTypography.titleLarge.copyWith(
-          color: AppColors.orDoux,
-          fontWeight: FontWeight.w700,
-        ),
       ),
     ),
   );

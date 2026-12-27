@@ -20263,6 +20263,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get hrPresRecapLoading => 'Loading the summary';
+
+  @override
   String get hrPresRecapNoAgent => 'No staff member found';
 
   @override

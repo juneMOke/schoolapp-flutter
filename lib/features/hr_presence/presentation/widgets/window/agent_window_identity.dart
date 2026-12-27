@@ -51,8 +51,10 @@ class AgentWindowIdentity extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // L'agent suivant ou précédent s'annonce (§9).
               Semantics(
                 header: true,
+                liveRegion: true,
                 child: Text.rich(
                   TextSpan(
                     text: HrPresenceFileLabels.family(agent),

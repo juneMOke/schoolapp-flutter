@@ -18,6 +18,7 @@ import 'package:school_app_flutter/features/hr_presence/presentation/widgets/com
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/common/hr_presence_network_pill.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/recap/recap_equation.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/recap/recap_text.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/recap/recap_tile.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/register_day_parts.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 

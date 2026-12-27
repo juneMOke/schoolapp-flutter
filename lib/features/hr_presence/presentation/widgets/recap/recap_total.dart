@@ -22,9 +22,8 @@ class RecapTotal extends StatelessWidget {
         : const <HrAttendanceRecapAmount>[];
     return Container(
       color: AppColors.rowHoverWash,
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.lg,
-        vertical: AppSpacing.md,
+      padding: RecapColumns.padding.add(
+        const EdgeInsets.symmetric(vertical: AppSpacing.md),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

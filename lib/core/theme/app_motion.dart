@@ -297,4 +297,9 @@ class AppMotion {
   static const Duration hrPresRegPill = Duration(milliseconds: 380);
   static const Duration hrPresRegWave = Duration(milliseconds: 600);
   static const Duration hrPresRegBloom = Duration(milliseconds: 350);
+
+  /// RH · Présences ▸ Tableau de bord (§6.2 M1) : les points de la tendance
+  /// éclosent après le tracé, 70 ms d'écart.
+  static const Duration hrPresDashDot = Duration(milliseconds: 350);
+  static const Duration hrPresDashDotStep = Duration(milliseconds: 70);
 }

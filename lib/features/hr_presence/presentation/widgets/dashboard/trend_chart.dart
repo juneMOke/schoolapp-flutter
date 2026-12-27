@@ -5,11 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/charts/chart_entrance.dart';
 import 'package:school_app_flutter/core/components/charts/chart_label_density.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_overview.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/helpers/hr_presence_dash_labels.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/dashboard/trend_chart_data.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Les deux courbes de la tendance et la moyenne de présence en pointillés.
@@ -18,7 +18,6 @@ class TrendChart extends StatelessWidget {
   /// Le bas de l'axe tant qu'aucun taux ne passe dessous.
   static const int defaultFloor = 70;
   static const int _step = 10;
-  static const double _top = 100;
 
   final List<HrAttendanceWeek> weeks;
 
@@ -76,172 +75,93 @@ class TrendChart extends StatelessWidget {
               clipper: _Reveal(motion.progress),
               child: Padding(
                 padding: const EdgeInsetsDirectional.only(end: AppSpacing.md),
-                child: LineChart(
-                  _data(
-                    l10n,
-                    sentences,
-                    axis: axis,
-                    axisHeight: scaler.scale(
-                      AppDimensions.hrPresDashTrendAxisHeight,
-                    ),
-                    step: chartLabelStep(
-                      count: weeks.length,
-                      width: box.maxWidth - axis,
-                      minSpacing: AppDimensions.chartAxisLabelMinSpacing,
-                    ),
-                  ),
-                  duration: motion.duration,
-                  curve: motion.curve,
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  LineChartData _data(
-    AppLocalizations l10n,
-    List<String> sentences, {
-    required double axis,
-    required double axisHeight,
-    required int step,
-  }) {
-    final floor = floorOf(weeks).toDouble();
-    // fl_chart cale ses graduations sur zéro : on trace au-dessus du bas.
-    final half = (_top - floor) / 2;
-    final mean = average(weeks);
-    final ink = AppTypography.labelSmall.copyWith(color: AppColors.textMutedAa);
-    return LineChartData(
-      minX: 0,
-      maxX: math.max(1, weeks.length - 1).toDouble(),
-      minY: 0,
-      maxY: _top - floor,
-      borderData: FlBorderData(
-        border: const Border.symmetric(
-          horizontal: BorderSide(color: AppColors.border),
-        ),
-      ),
-      gridData: FlGridData(
-        drawVerticalLine: false,
-        horizontalInterval: half,
-        getDrawingHorizontalLine: (_) =>
-            const FlLine(color: AppColors.border, strokeWidth: 1),
-      ),
-      extraLinesData: ExtraLinesData(
-        horizontalLines: [
-          if (mean != null)
-            HorizontalLine(
-              y: mean - floor,
-              color: AppColors.textMutedAa,
-              strokeWidth: 1,
-              dashArray: AppDimensions.hrPresDashTrendDash,
-              label: HorizontalLineLabel(
-                show: true,
-                alignment: Alignment.bottomRight,
-                style: ink.copyWith(
-                  color: AppColors.presenceMarkPresentInk,
-                  fontWeight: FontWeight.w600,
-                ),
-                labelResolver: (_) => l10n.hrPresDashTrendAverage(mean),
-              ),
-            ),
-        ],
-      ),
-      titlesData: FlTitlesData(
-        topTitles: const AxisTitles(),
-        rightTitles: const AxisTitles(),
-        leftTitles: AxisTitles(
-          sideTitles: SideTitles(
-            showTitles: true,
-            reservedSize: axis,
-            interval: half,
-            getTitlesWidget: (value, _) => Padding(
-              padding: const EdgeInsets.only(right: AppSpacing.tight),
-              child: Text(
-                l10n.presenceRateValue((value + floor).round()),
-                textAlign: TextAlign.end,
-                style: ink,
-              ),
-            ),
-          ),
-        ),
-        bottomTitles: AxisTitles(
-          sideTitles: SideTitles(
-            showTitles: true,
-            reservedSize: axisHeight,
-            interval: 1,
-            getTitlesWidget: (value, _) {
-              final index = value.toInt();
-              // Compté depuis la dernière semaine, toujours étiquetée.
-              final shown =
-                  value == index &&
-                  index < weeks.length &&
-                  (weeks.length - 1 - index) % step == 0;
-              return shown
-                  ? Padding(
-                      padding: const EdgeInsets.only(top: AppSpacing.xs),
-                      child: Text(weekLabel(weeks[index]), style: ink),
-                    )
-                  : const SizedBox.shrink();
-            },
-          ),
-        ),
-      ),
-      lineTouchData: LineTouchData(
-        touchTooltipData: LineTouchTooltipData(
-          fitInsideHorizontally: true,
-          fitInsideVertically: true,
-          getTooltipColor: (_) => AppColors.bleuProfond,
-          getTooltipItems: (touched) => [
-            for (final (index, spot) in touched.indexed)
-              index > 0
-                  ? null
-                  : LineTooltipItem(
-                      sentences[spot.x.toInt()],
-                      AppTypography.labelMedium.copyWith(
-                        color: AppColors.surfaceRaised,
+                child: _Dots(
+                  count: weeks.length,
+                  traced: motion.progress >= 1,
+                  builder: (context, dots) => LineChart(
+                    TrendChartData(
+                      weeks: weeks,
+                      floor: floorOf(weeks).toDouble(),
+                      mean: average(weeks),
+                      sentences: sentences,
+                      l10n: l10n,
+                      axis: axis,
+                      axisHeight: scaler.scale(
+                        AppDimensions.hrPresDashTrendAxisHeight,
                       ),
-                    ),
-          ],
-        ),
-      ),
-      lineBarsData: [
-        _line(
-          [for (final week in weeks) week.presenceRatePct],
-          floor,
-          HrPresenceDashLabels.onTime,
-        ),
-        _line(
-          [for (final week in weeks) week.punctualityPct],
-          floor,
-          HrPresenceDashLabels.late,
-        ),
-      ],
-    );
-  }
-
-  static LineChartBarData _line(List<int?> rates, double floor, Color color) =>
-      LineChartBarData(
-        spots: [
-          for (final (index, rate) in rates.indexed)
-            rate == null
-                ? FlSpot.nullSpot
-                : FlSpot(index.toDouble(), rate - floor),
-        ],
-        color: color,
-        barWidth: AppDimensions.hrPresDashTrendStroke,
-        isStrokeJoinRound: true,
-        dotData: FlDotData(
-          getDotPainter: (_, _, _, _) => FlDotCirclePainter(
-            radius: AppDimensions.hrPresDashTrendDot,
-            color: color,
-            strokeWidth: 1,
-            strokeColor: AppColors.surfaceRaised,
+                      step: chartLabelStep(
+                        count: weeks.length,
+                        width: box.maxWidth - axis,
+                        minSpacing: AppDimensions.chartAxisLabelMinSpacing,
+                      ),
+                      dotScale: dots.scaleOf,
+                    ).build(),
+                    // fl_chart n'interpole qu'une fois les points posés :
+                    // avant, il courrait derrière leur éclosion.
+                    duration: dots.settled ? motion.duration : Duration.zero,
+                    curve: motion.curve,
+                  ),
+                ),
+              ),
+            ),
           ),
         ),
-      );
+      ),
+    );
+  }
+}
+
+/// Les points éclosent l'un après l'autre, une fois la courbe tracée ; posés
+/// d'emblée quand la courbe l'est.
+class _Dots extends StatefulWidget {
+  final int count;
+  final bool traced;
+  final Widget Function(BuildContext context, _DotsClock dots) builder;
+
+  const _Dots({
+    required this.count,
+    required this.traced,
+    required this.builder,
+  });
+
+  @override
+  State<_Dots> createState() => _DotsState();
+}
+
+class _DotsState extends State<_Dots> {
+  /// La courbe était là au premier affichage : ses points aussi.
+  late final bool _still = widget.traced;
+
+  @override
+  Widget build(BuildContext context) {
+    final total =
+        AppMotion.hrPresDashDot +
+        AppMotion.hrPresDashDotStep * math.max(0, widget.count - 1);
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: _still ? 1 : 0, end: widget.traced ? 1 : 0),
+      duration: _still ? Duration.zero : total,
+      builder: (context, time, _) =>
+          widget.builder(context, _DotsClock(total * time, total)),
+    );
+  }
+}
+
+class _DotsClock {
+  final Duration elapsed;
+  final Duration total;
+
+  const _DotsClock(this.elapsed, this.total);
+
+  bool get settled => elapsed >= total;
+
+  /// L'échelle du point de rang [index].
+  double scaleOf(int index) {
+    if (settled) return 1;
+    final own = elapsed - AppMotion.hrPresDashDotStep * index;
+    return AppMotion.outCurve.transform(
+      (own.inMicroseconds / AppMotion.hrPresDashDot.inMicroseconds).clamp(0, 1),
+    );
+  }
 }
 
 /// Dévoile le tracé de gauche à droite. Les points des bords dépassent un

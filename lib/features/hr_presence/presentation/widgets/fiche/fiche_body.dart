@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/motion/dashboard_motion_scope.dart';
-import 'package:school_app_flutter/core/components/skeletons/eteelo_list_skeleton.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_empty_result.dart';
@@ -41,10 +40,7 @@ class FicheBody extends StatelessWidget {
             FicheBanner(state: state, width: box.maxWidth),
             ...switch (state.status) {
               HrPresenceProfilesStatus.loading => [
-                EteeloListSkeleton(
-                  rowCount: 7,
-                  semanticsLabel: l10n.hrPresenceProfilesLoading,
-                ),
+                FicheListCard(state: state, narrow: narrow),
               ],
               HrPresenceProfilesStatus.failure => [
                 HrPresenceResultsErrorState(
