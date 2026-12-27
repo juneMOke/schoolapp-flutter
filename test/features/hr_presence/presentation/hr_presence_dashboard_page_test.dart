@@ -77,6 +77,30 @@ void main() {
     });
   });
 
+  testWidgets('la tuile des non-pointés ouvre le premier jour incomplet', (
+    tester,
+  ) async {
+    final h = await pumpHrPresenceDashboard(
+      tester,
+      location: '/rh-presences/tableau',
+      server: FakeHrAttendanceStats(
+        dashboardOf(
+          kpis: kpisOf(unscored: 3),
+          series: [
+            barOf('2026-10-21', rate: 86),
+            barOf('2026-10-22', rate: 100, unscored: 1),
+            barOf('2026-10-23', rate: null, unscored: 2),
+          ],
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Jours-agent non pointés'));
+    await tester.pumpAndSettle();
+    expect(h.address, endsWith('?jour=2026-10-22'));
+  });
+
   testWidgets('un jour ouvre son registre, par son adresse', (tester) async {
     final h = await pumpHrPresenceDashboard(
       tester,

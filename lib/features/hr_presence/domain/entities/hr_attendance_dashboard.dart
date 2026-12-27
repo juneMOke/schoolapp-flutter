@@ -126,6 +126,23 @@ class HrAttendanceDashboard extends Equatable {
     this.source = HrPresenceSource.server,
   });
 
+  /// Le premier jour où un agent attendu n'est pas pointé : celui que la tuile
+  /// « Jours-agent non pointés » ouvre. `null` si tout est pointé.
+  ///
+  /// Une barre par mois ne dit pas le jour : [knownHole], le premier trou de la
+  /// vue d'ensemble, sert s'il tombe dans le premier mois incomplet.
+  String? firstUnscoredDay({String? knownHole}) {
+    final holes = [
+      for (final bar in series)
+        if (bar.unscored > 0) bar.key,
+    ]..sort();
+    if (holes.isEmpty) return null;
+    if (granularity == HrAttendanceGranularity.day) return holes.first;
+    return knownHole != null && knownHole.startsWith(holes.first)
+        ? knownHole
+        : null;
+  }
+
   @override
   List<Object?> get props => [
     from,

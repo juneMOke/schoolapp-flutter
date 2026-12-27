@@ -34,6 +34,12 @@ class DashView extends StatelessWidget {
     required this.actions,
   });
 
+  /// Aujourd'hui quand la période ne dit pas quel jour compléter.
+  void _openFirstHole(String? knownHole) {
+    final day = state.dashboard?.firstUnscoredDay(knownHole: knownHole);
+    day == null ? actions.onRegister() : actions.onRegisterDay(day);
+  }
+
   @override
   Widget build(BuildContext context) {
     final schoolYear = context.select<AcademicYearContextBloc, String?>(
@@ -85,7 +91,8 @@ class DashView extends StatelessWidget {
             onPeriod: (period) => unawaited(cubit.setPeriod(period)),
             onRange: (range) => unawaited(cubit.setRange(range)),
             onMark: writes ? actions.onRegister : null,
-            onRegister: actions.onRegister,
+            onUnscored: () =>
+                _openFirstHole(today.overview?.todo.firstUnscoredDate),
             onRecap: actions.onRecap,
           ),
         ),

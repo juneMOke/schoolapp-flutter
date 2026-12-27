@@ -62,7 +62,9 @@ def tb1(a):
     ouvrir(a, TABLEAU, "Le personnel est-il là ?")
     _tuiles(a, k)
     a.toucher("Jours-agent non pointés")
-    a.attendre(lambda: REGISTRE in a.adresse(), "le registre du premier jour à compléter")
+    premier = {"A": "2026-09-04", "C": "2026-10-21"}[ETAT]
+    a.attendre(lambda: REGISTRE in a.adresse() and (premier in a.adresse() or premier == str(AUJOURDHUI)),
+               "le registre du premier jour à compléter")
     a.capture(f"presences-tableau-{ETAT.lower()}")
 
 

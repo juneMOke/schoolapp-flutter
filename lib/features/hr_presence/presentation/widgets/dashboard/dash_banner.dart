@@ -39,7 +39,9 @@ class DashBanner extends StatelessWidget {
 
   /// `null` : le compte ne pointe pas.
   final VoidCallback? onMark;
-  final VoidCallback onRegister;
+
+  /// La tuile des non-pointés : le registre du premier jour à compléter.
+  final VoidCallback onUnscored;
   final VoidCallback onRecap;
 
   const DashBanner({
@@ -55,7 +57,7 @@ class DashBanner extends StatelessWidget {
     required this.onPeriod,
     required this.onRange,
     required this.onMark,
-    required this.onRegister,
+    required this.onUnscored,
     required this.onRecap,
   });
 
@@ -98,7 +100,7 @@ class DashBanner extends StatelessWidget {
             width: width,
             onLate: () => onTab(true),
             onUnjustified: onRecap,
-            onUnscored: onRegister,
+            onUnscored: onUnscored,
           ),
         if (controls)
           Wrap(
