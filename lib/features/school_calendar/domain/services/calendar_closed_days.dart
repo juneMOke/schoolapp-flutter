@@ -13,24 +13,41 @@ typedef CalendarCycle = ({String code, PeriodRhythm? rhythm});
 class CalendarClosedDays {
   const CalendarClosedDays._();
 
-  static const _closing = {
+  static const _closing = [
     CalendarNature.publicHoliday,
     CalendarNature.holidayBreak,
-  };
+  ];
 
   /// [elements] : remplacements nationaux déjà résolus.
   static bool closes(
     DateTime day, {
     required Iterable<CalendarElement> elements,
     required Iterable<CalendarCycle> cycles,
+  }) => closingOf(day, elements: elements, cycles: cycles).isNotEmpty;
+
+  /// Les éléments qui ferment [day], les fériés avant les congés ; vide si au
+  /// moins un cycle a cours. Un élément de toute l'école suffit seul ; sinon,
+  /// tous ceux qui, ensemble, couvrent les cycles.
+  static List<CalendarElement> closingOf(
+    DateTime day, {
+    required Iterable<CalendarElement> elements,
+    required Iterable<CalendarCycle> cycles,
   }) {
-    final scopes = [
-      for (final e in elements)
-        if (_closing.contains(e.nature) && e.covers(day)) e.scope,
+    final covering = [
+      for (final nature in _closing)
+        for (final e in elements)
+          if (e.nature == nature && e.covers(day)) e,
     ];
-    if (scopes.any((scope) => scope is SchoolScope)) return true;
-    return cycles.isNotEmpty &&
-        cycles.every((cycle) => scopes.any((s) => _concerns(s, cycle)));
+    final school = covering.where((e) => e.scope is SchoolScope).firstOrNull;
+    if (school != null) return [school];
+    final closed =
+        cycles.isNotEmpty &&
+        cycles.every((c) => covering.any((e) => _concerns(e.scope, c)));
+    if (!closed) return const [];
+    return [
+      for (final e in covering)
+        if (cycles.any((c) => _concerns(e.scope, c))) e,
+    ];
   }
 
   static bool _concerns(CalendarScope scope, CalendarCycle cycle) =>

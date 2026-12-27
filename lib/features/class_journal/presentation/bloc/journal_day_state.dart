@@ -31,15 +31,16 @@ final class JournalDayLoading extends JournalDayState {
 final class JournalDayReady extends JournalDayState {
   final JournalDay day;
 
-  /// Le jour est fermé pour toute l'école (férié, vacances) : « Pas de
-  /// cours » (E13). Les séances restent saisissables (rattrapage).
-  final CalendarElement? closedBy;
+  /// Les fériés et congés qui laissent tous les cycles sans cours : « Pas de
+  /// cours » (E13) ; vide si l'école a cours. Les séances restent saisissables
+  /// (rattrapage).
+  final List<CalendarElement> closedBy;
 
   const JournalDayReady({
     required this.day,
     required super.date,
     required super.today,
-    this.closedBy,
+    this.closedBy = const [],
   });
 
   @override

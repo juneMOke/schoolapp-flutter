@@ -12,7 +12,7 @@ import 'package:school_app_flutter/features/school_calendar/domain/services/scho
 
 DateTime _day(Object? raw) => CalendarDays.tryParse(raw as String)!;
 
-/// Les jours fermés du registre du personnel, sur le fichier du serveur
+/// Les jours fermés du registre du personnel et de Mon journal, sur le fichier du serveur
 /// (`src/test/resources/calendar/closed-days-vectors.json`), copié tel quel.
 void main() {
   final cases =

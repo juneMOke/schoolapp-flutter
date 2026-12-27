@@ -64,13 +64,14 @@ class JournalView extends StatelessWidget {
               children: [
                 // E13 : le calendrier dit « Pas de cours », sans rien
                 // retirer — une séance de rattrapage reste saisissable.
-                if (closedBy != null) ...[
+                if (closedBy.isNotEmpty) ...[
                   EteeloNotice.warning(
                     AppLocalizations.of(context)!.journalClosedDay(
                       AppLocalizations.of(
                         context,
-                      )!.classTimetablePeriodKind(closedBy.nature.wire),
-                      closedBy.title,
+                      )!.classTimetablePeriodKind(closedBy.first.nature.wire),
+                      // Un congé par cycle : chaque intitulé, une seule fois.
+                      {for (final e in closedBy) e.title}.join(', '),
                     ),
                   ),
                   const SizedBox(height: AppSpacing.md),
