@@ -84,6 +84,12 @@ void main() {
     await tester.pump();
   }
 
+  testWidgets('la pastille prend ses teintes de fond sombre', (tester) async {
+    await pumpActions(tester, status: SyncStatus.synced);
+    final indicator = tester.widget<SyncIndicator>(find.byType(SyncIndicator));
+    expect(indicator.onDark, isTrue);
+  });
+
   /// Le geste d'ouverture de la feuille, tel que la pastille l'expose.
   VoidCallback? tapHandler(WidgetTester tester) =>
       tester.widget<SyncIndicator>(find.byType(SyncIndicator)).onTap;
