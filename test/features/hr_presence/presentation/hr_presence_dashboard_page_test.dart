@@ -14,6 +14,8 @@ import 'package:school_app_flutter/features/home/presentation/bloc/navigation_bl
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_dashboard.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_presence_source.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/dashboard/day_column.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/window/hr_presence_agent_window.dart';
+import 'package:school_app_flutter/router/app_routes_names.dart';
 
 import '../hr_presence_builders.dart';
 import 'hr_presence_dashboard_harness.dart';
@@ -253,6 +255,57 @@ void main() {
       closing.complete(false);
       await tester.pumpAndSettle();
       expect(h.address, '/rh-presences/tableau?vue=agents');
+    });
+
+    Future<bool> window(
+      BuildContext context,
+      HrPresenceAgentWindowRequest request,
+    ) async {
+      await showDialog<void>(
+        context: context,
+        builder: (_) => Text('fenêtre de ${request.staffMemberId}'),
+      );
+      return false;
+    }
+
+    testWidgets('Précédent ferme la fenêtre posée sur la coquille ; un autre '
+        'agent dans l\'adresse la remplace', (tester) async {
+      const list = '/rh-presences/tableau?vue=agents';
+      final h = await pumpHrPresenceDashboard(
+        tester,
+        location: '$list&agent=a-3',
+        openAgent: window,
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('fenêtre de a-3'), findsOneWidget);
+
+      h.router!.go('$list&agent=a-1');
+      await tester.pumpAndSettle();
+      expect(find.text('fenêtre de a-3'), findsNothing);
+      expect(find.text('fenêtre de a-1'), findsOneWidget);
+      expect(h.address, '$list&agent=a-1');
+
+      h.router!.go(list);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('fenêtre de'), findsNothing);
+      expect(find.text('Assiduité par agent'), findsWidgets);
+      expect(h.address, list);
+      expect(h.opened, hasLength(2));
+    });
+
+    testWidgets('l\'écran quitté emporte sa fenêtre', (tester) async {
+      final h = await pumpHrPresenceDashboard(
+        tester,
+        location: '/rh-presences/tableau?agent=a-3',
+        openAgent: window,
+      );
+      await tester.pumpAndSettle();
+      h.router!.go(
+        AppRoutesNames.homeSubMenuPath(MenuConstants.hrPresenceRegisterId),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('registre'), findsOneWidget);
+      expect(find.textContaining('fenêtre de'), findsNothing);
     });
   });
 

@@ -82,6 +82,13 @@ Future<bool> showHrPresenceAgentWindow(
   return changed;
 }
 
+/// Ferme la fenêtre d'un agent, et ce qui serait posé dessus. Elle vit au-dessus
+/// de la coquille : [root] est le navigateur racine, pas celui de la page.
+void dismissHrPresenceAgentWindow(NavigatorState root) {
+  if (!root.mounted) return;
+  root.popUntil((route) => route.isFirst || route.settings is Page<dynamic>);
+}
+
 /// La fenêtre : le clavier (← → d'un agent à l'autre, Échap ferme), le mois et
 /// l'agent annoncés à la page derrière.
 class HrPresenceAgentWindow extends StatefulWidget {

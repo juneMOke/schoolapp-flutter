@@ -22,6 +22,7 @@ import 'package:school_app_flutter/features/staff/domain/entities/staff_attendan
 import 'package:school_app_flutter/features/staff/domain/entities/staff_enums.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_file_snapshot.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_member.dart';
+import 'package:school_app_flutter/features/staff/domain/usecases/staff_attendance_document_use_cases.dart';
 import 'package:school_app_flutter/features/staff/domain/usecases/staff_attendance_use_cases.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_attendance_commands.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_snapshot_source.dart';
@@ -29,6 +30,9 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 import '../../staff/staff_builders.dart';
 import '../hr_presence_builders.dart';
+
+class _MockLoadDocument extends Mock
+    implements LoadStaffAttendanceDocumentUseCase {}
 
 class MockAgentMonth extends Mock implements GetHrAttendanceAgentMonthUseCase {}
 
@@ -137,6 +141,9 @@ class HrPresenceFileHarness {
         profile: any(named: 'profile'),
       ),
     ).thenAnswer((_) async => const Left(ServerFailure('—')));
+    // Aucune pièce jointe.
+    final document = _MockLoadDocument();
+    when(() => document(any())).thenAnswer((_) async => const Right(null));
     getIt
       ..registerFactoryParam<HrPresenceProfilesCubit, DateTime?, void>(
         (_, _) => HrPresenceProfilesCubit(
@@ -164,6 +171,7 @@ class HrPresenceFileHarness {
         ),
       )
       ..registerFactory<LoadStaffAttendanceUseCase>(() => load)
+      ..registerFactory<LoadStaffAttendanceDocumentUseCase>(() => document)
       ..registerFactory<StaffAttendanceCommands>(
         () => StaffAttendanceCommands(
           save: save,

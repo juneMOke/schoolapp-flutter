@@ -359,7 +359,13 @@ Future<HrPresenceDashboardHarness> pumpHrPresenceDashboard(
     router = GoRouter(
       initialLocation: location,
       routes: [
-        GoRoute(path: '/rh-presences/:ecran', builder: (_, _) => page),
+        // Dans une coquille, comme l'app : une fenêtre s'ouvre au-dessus.
+        ShellRoute(
+          builder: (_, _, child) => child,
+          routes: [
+            GoRoute(path: '/rh-presences/:ecran', builder: (_, _) => page),
+          ],
+        ),
         GoRoute(
           path: AppRoutesNames.homeSubMenuPath(
             MenuConstants.hrPresenceRegisterId,

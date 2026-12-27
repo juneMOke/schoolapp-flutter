@@ -44,8 +44,31 @@ class _HrPresenceDashboardScreenState extends State<HrPresenceDashboardScreen> {
   /// L'agent dont la fenêtre est ouverte, que l'adresse suit.
   String? _agent;
 
-  /// L'agent demandé par l'adresse avant que les chiffres soient là.
+  /// L'agent demandé par l'adresse, que rien ne montre encore : les chiffres
+  /// se lisent, ou la fenêtre d'avant se ferme.
   String? _wanted;
+
+  /// Une fenêtre est posée sur l'écran, même en train de se fermer.
+  bool _showing = false;
+  late NavigatorState _root;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _root = Navigator.of(context, rootNavigator: true);
+  }
+
+  @override
+  void dispose() {
+    // L'écran quitté par l'adresse : sa fenêtre part avec lui.
+    if (_showing) {
+      final root = _root;
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => dismissHrPresenceAgentWindow(root),
+      );
+    }
+    super.dispose();
+  }
 
   HrPresenceDashboardCubit get _period =>
       context.read<HrPresenceDashboardCubit>();
@@ -59,20 +82,21 @@ class _HrPresenceDashboardScreenState extends State<HrPresenceDashboardScreen> {
 
   void _onLocation({required bool agentsShown, String? agent}) {
     _showTab(agentsShown);
-    if (agent == _agent) return;
-    // Précédent, ou un autre agent dans l'adresse : la fenêtre se ferme.
-    if (_agent != null) {
-      final page = ModalRoute.of(context);
-      Navigator.of(context).popUntil((route) => route == page || route.isFirst);
-    }
+    if (agent == (_agent ?? _wanted)) return;
     _wanted = agent;
+    // Précédent, ou un autre agent dans l'adresse : la fenêtre se ferme, et
+    // la suivante attend qu'elle soit partie.
+    if (_agent != null) {
+      setState(() => _agent = null);
+      dismissHrPresenceAgentWindow(_root);
+    }
     _openWanted();
   }
 
   void _openWanted() {
     final agent = _wanted;
     final state = _period.state;
-    if (agent == null || !state.opened) return;
+    if (agent == null || _showing || !state.opened) return;
     _wanted = null;
     unawaited(
       _open(agent, [
@@ -91,6 +115,7 @@ class _HrPresenceDashboardScreenState extends State<HrPresenceDashboardScreen> {
         ? _today.state.today
         : SchoolDayCalendar.dayOf(end);
     if (day.isEmpty) return;
+    _showing = true;
     setState(() => _agent = agent);
     final changed = await widget.openAgent(
       context,
@@ -103,9 +128,11 @@ class _HrPresenceDashboardScreenState extends State<HrPresenceDashboardScreen> {
         },
       ),
     );
+    _showing = false;
     if (!mounted) return;
     setState(() => _agent = null);
-    if (changed) await _reload();
+    if (changed) unawaited(_reload());
+    _openWanted();
   }
 
   DashActions _actions(BuildContext context) => DashActions(

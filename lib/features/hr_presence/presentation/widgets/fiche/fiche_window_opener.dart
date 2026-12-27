@@ -73,12 +73,7 @@ class _FicheWindowOpenerState extends State<FicheWindowOpener> {
   }
 
   /// La fenêtre, et ce qui serait posé dessus.
-  void _dismiss() {
-    if (!_navigator.mounted) return;
-    _navigator.popUntil(
-      (route) => route.isFirst || route.settings is Page<dynamic>,
-    );
-  }
+  void _dismiss() => dismissHrPresenceAgentWindow(_navigator);
 
   @override
   Widget build(BuildContext context) =>
