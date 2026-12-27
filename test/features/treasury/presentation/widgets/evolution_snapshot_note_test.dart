@@ -53,6 +53,8 @@ void main() {
     expect(lead, findsOneWidget);
     await pump(tester, photoAt);
     expect(lead, findsNothing);
+    await pump(tester, photoAt.add(const Duration(minutes: 1)));
+    expect(lead, findsNothing);
     await pump(tester, photoAt.subtract(const Duration(days: 2)));
     expect(lead, findsOneWidget);
   });

@@ -48,13 +48,14 @@ class TreasuryResultsErrorState extends StatelessWidget {
         EteeloErrorType.network => l10n.treasuryErrorNetworkTitle,
         EteeloErrorType.unauthorized => l10n.treasuryErrorUnauthorizedTitle,
         EteeloErrorType.forbidden => l10n.treasuryErrorForbiddenTitle,
-        _ => l10n.treasuryErrorServerTitle,
+        _ => l10n.treasuryServerFailedTitle,
       },
       message: switch (type) {
         EteeloErrorType.network => l10n.treasuryErrorNetwork,
         EteeloErrorType.unauthorized => l10n.treasuryErrorUnauthorized,
         EteeloErrorType.forbidden => l10n.treasuryErrorForbidden,
-        _ => l10n.treasuryErrorServer,
+        _ when incident != null => l10n.treasuryServerFailedWithCode,
+        _ => l10n.treasuryServerFailed,
       },
       primaryAction: treasuryErrorAction(
         context,

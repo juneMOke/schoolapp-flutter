@@ -47,7 +47,8 @@ class ClosingBanner extends StatelessWidget {
         // vienne d'une photo suffit, et la plus ancienne date le bandeau.
         final photos = [?snapshotAt, ?state.snapshotAt]..sort();
         final offline = !online || photos.isNotEmpty;
-        final readAt = photos.firstOrNull ?? state.readAt;
+        // En erreur, la page ne montre aucun chiffre : elle ne les date pas.
+        final readAt = failed ? null : photos.firstOrNull ?? state.readAt;
         final tiled =
             overview != null && overview.registers.isNotEmpty && !failed;
         return Column(

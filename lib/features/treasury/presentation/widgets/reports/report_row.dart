@@ -200,7 +200,9 @@ class ReportStatusCell extends StatelessWidget {
           ? l10n.treasuryReportFinal
           : report.kind == CashReportKind.daily
           ? l10n.treasuryReportProvisionalDay
-          : l10n.treasuryReportProvisionalPeriod,
+          : report.inProgress
+          ? l10n.treasuryReportProvisionalPeriod
+          : l10n.treasuryReportProvisionalMissed,
       ink: tone.ink,
       fill: tone.soft,
       border: tone.border,

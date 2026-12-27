@@ -138,6 +138,8 @@ class PeriodView extends StatelessWidget {
               : CashReportIds.monthly(from, to),
           status: _finished(period, to)
               ? ClosingReportStatus.finalReport
+              : today.isAfter(to)
+              ? ClosingReportStatus.missed
               : ClosingReportStatus.running,
           gaps: [
             for (final day in period.days)

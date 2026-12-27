@@ -19,8 +19,11 @@ enum ClosingReportStatus {
   /// Un jour passé qu'on n'a pas clôturé, et qui ne le sera jamais.
   notClosed,
 
-  /// Une semaine ou un mois qui n'est pas entièrement clôturé.
+  /// Une semaine ou un mois en cours.
   running,
+
+  /// Une semaine ou un mois fini, dont une journée n'a jamais été clôturée.
+  missed,
 }
 
 /// La barre de rapport de l'écran Clôture (B6). Le journalier
@@ -161,6 +164,7 @@ class ClosingReportBar extends StatelessWidget {
         ClosingReportStatus.finalReport => l10n.treasuryReportFinal,
         ClosingReportStatus.notClosed => l10n.treasuryReportProvisionalDay,
         ClosingReportStatus.running => l10n.treasuryReportProvisionalPeriod,
+        ClosingReportStatus.missed => l10n.treasuryReportProvisionalMissed,
       },
       ink: tone.ink,
       fill: tone.soft,

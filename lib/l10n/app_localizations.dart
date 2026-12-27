@@ -37050,6 +37050,30 @@ abstract class AppLocalizations {
   /// **'Provisional · not closed'**
   String get treasuryReportProvisionalDay;
 
+  /// No description provided for @treasuryReportProvisionalMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Provisional · day not closed'**
+  String get treasuryReportProvisionalMissed;
+
+  /// No description provided for @treasuryServerFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Server error'**
+  String get treasuryServerFailedTitle;
+
+  /// No description provided for @treasuryServerFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The server could not answer. Try again in a moment.'**
+  String get treasuryServerFailed;
+
+  /// No description provided for @treasuryServerFailedWithCode.
+  ///
+  /// In en, this message translates to:
+  /// **'The server could not answer. Try again in a moment; if the problem persists, send the code to support.'**
+  String get treasuryServerFailedWithCode;
+
   /// No description provided for @treasuryReportProvisionalPeriod.
   ///
   /// In en, this message translates to:

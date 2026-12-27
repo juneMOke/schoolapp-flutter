@@ -24146,6 +24146,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get treasuryReportProvisionalDay => 'Provisoire · non clôturé';
 
   @override
+  String get treasuryReportProvisionalMissed =>
+      'Provisoire · journée non clôturée';
+
+  @override
+  String get treasuryServerFailedTitle => 'Erreur du serveur';
+
+  @override
+  String get treasuryServerFailed =>
+      'Le serveur n\'a pas pu répondre. Réessayez dans un instant.';
+
+  @override
+  String get treasuryServerFailedWithCode =>
+      'Le serveur n\'a pas pu répondre. Réessayez dans un instant ; si le problème persiste, transmettez le code au support.';
+
+  @override
   String get treasuryReportProvisionalPeriod => 'Provisoire · en cours';
 
   @override

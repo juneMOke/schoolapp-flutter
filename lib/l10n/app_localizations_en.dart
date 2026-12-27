@@ -24010,6 +24010,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treasuryReportProvisionalDay => 'Provisional · not closed';
 
   @override
+  String get treasuryReportProvisionalMissed => 'Provisional · day not closed';
+
+  @override
+  String get treasuryServerFailedTitle => 'Server error';
+
+  @override
+  String get treasuryServerFailed =>
+      'The server could not answer. Try again in a moment.';
+
+  @override
+  String get treasuryServerFailedWithCode =>
+      'The server could not answer. Try again in a moment; if the problem persists, send the code to support.';
+
+  @override
   String get treasuryReportProvisionalPeriod => 'Provisional · in progress';
 
   @override

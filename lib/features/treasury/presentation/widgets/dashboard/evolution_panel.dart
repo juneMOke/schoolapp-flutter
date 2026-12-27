@@ -125,11 +125,13 @@ class EvolutionPanel extends StatelessWidget {
     );
   }
 
-  bool _announced(AppLocalizations l10n, DateTime at) {
+  /// Les courbes se lisent juste après les soldes : à quelques minutes près,
+  /// c'est la même photo, dite une seule fois.
+  static const _sameReading = Duration(minutes: 5);
+
+  bool _announced(DateTime at) {
     final said = announcedAt;
-    return said != null &&
-        TreasuryFormat.snapshotLead(l10n, said) ==
-            TreasuryFormat.snapshotLead(l10n, at);
+    return said != null && said.difference(at).abs() < _sameReading;
   }
 
   Widget _body(BuildContext context, TreasuryEvolutionState state) {
@@ -158,7 +160,7 @@ class EvolutionPanel extends StatelessWidget {
       TreasuryEvolutionStatus.ready when evolution != null => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (snapshotAt != null && !_announced(l10n, snapshotAt)) ...[
+          if (snapshotAt != null && !_announced(snapshotAt)) ...[
             TreasuryNote(
               icon: Icons.cloud_off_outlined,
               tone: TreasuryTones.pending,

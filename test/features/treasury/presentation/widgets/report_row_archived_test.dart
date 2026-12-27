@@ -57,6 +57,38 @@ void main() {
     expect(find.text('Archivé'), findsNothing);
   });
 
+  testWidgets('semaine finie, un jour jamais clôturé : pas « en cours »', (
+    tester,
+  ) async {
+    setTestWindow(tester, const Size(1280, 600));
+    for (final (inProgress, label) in [
+      (false, 'Provisoire · journée non clôturée'),
+      (true, 'Provisoire · en cours'),
+    ]) {
+      await tester.pumpWidget(
+        treasuryHost(
+          ReportsTable(
+            key: UniqueKey(),
+            reports: [
+              TreasuryWire.reportFromJson({
+                ..._json(),
+                'id': 'RH-20261012-1017',
+                'kind': 'WEEKLY',
+                'from': '2026-10-12',
+                'to': '2026-10-17',
+                'status': 'PROVISIONAL',
+                'inProgress': inProgress,
+              }),
+            ],
+            today: demoDay,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text(label), findsOneWidget);
+    }
+  });
+
   testWidgets('au doigt, un appui sur « Archivé » dit pourquoi', (
     tester,
   ) async {
