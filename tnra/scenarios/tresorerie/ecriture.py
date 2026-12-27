@@ -48,6 +48,9 @@ def cf4(a):
     a.verifie(nombre(a, "cash_movements", "source = 'ADJUSTMENT' and amount_in_cents = 8000") == 1, "Une ligne attendue.")
     a.verifie(journee(USD, HIER) == passe, "La journée d'hier a changé.")
     montre(a, "4 900,00 $")
+    for image in ("15", "18"):
+        a.maquette(f"Configuration-{image}", f"Configuration/{image}")
+    a.format("poste")
 
 
 @scenario("ajuster : le montant change pendant la saisie", "tresorerie-configuration", "promoteur", ecrit=True, ordre=21)
@@ -171,6 +174,9 @@ def cl12_envois(a):
         time.sleep(1)
         cache(a, "LE POINT DE LA JOURNÉE")
         a.verifie(len(a.relais.appels(CLORE)) == deja, "Une clôture est partie avec un envoi en attente.")
+        for image in ("16", "22"):
+            a.maquette(f"Cloture-Caisse-{image}", f"Cloture-Caisse/{image}")
+        a.format("poste")
     finally:
         a.relais.retablir()
 
@@ -263,6 +269,8 @@ def cl5_cl9_cl13(a):
     texte = texte_pdf(next(o for p, o, _ in reversed(a.relais.pdf) if f"RJ-{AUJOURDHUI:%Y%m%d}" in p))
     a.verifie("chiffres provisoires" not in texte and "Erreur de rendu de monnaie" in texte, "Le rapport n'est pas le définitif.")
     a.attendre(lambda: _archives(a) == (1, 1), "l'archive neuve", 60)
+    a.maquette("Cloture-Caisse-13", "Cloture-Caisse/13")
+    a.format("poste")
     a.fermer()
     ouvrir(a, CLOTURE, "Journée clôturée")
     montre(a, "avec un écart justifié", "« Erreur de rendu de monnaie »", "Définitif")

@@ -153,6 +153,37 @@ def mq7(a):
     _fin(a)
 
 
+@scenario("chargement, session expirée et réseau contre leurs maquettes", "maquette-tresorerie-etats", "caissiere", ordre=86.5)
+def mq7_attentes(a):
+    for dossier, chargement, expiree, page, chemin in (
+            ("Tableau-Bord", (36, 37), 40, TABLEAU, "/treasury/overview"),
+            ("Cloture-Caisse", (39, 40), 43, CLOTURE, "/treasury/days/"),
+            ("Configuration", (21, 22), 25, CONFIG, r"/treasury/cash-registers$")):
+        a.relais.repondre(401, chemin, fois=6)
+        _prendre(a, f"{dossier}/{expiree}", page, lambda: montre(a, "Se reconnecter"))
+        a.relais.retablir()
+        a.fermer()
+        a.format("poste")
+        a.aller("/home")
+        a.menu(deplie=False)
+        a.relais.retenir(chemin)
+        try:
+            a.aller(page)
+            a.attendre(lambda: a.ordre("skeletons") != "0", "le chargement")
+            for image in chargement:
+                a.maquette(f"{dossier}-{image}", f"{dossier}/{image}", fige=False)
+        finally:
+            a.relais.retablir()
+        a.charge()
+    # Une journée jamais lue n'a pas de photo : c'est la panne de réseau.
+    a.relais.couper()
+    try:
+        _prendre(a, "Cloture-Caisse/42", CLOTURE, lambda: montre(a, "Connexion impossible"), jour="2026-10-13")
+    finally:
+        a.relais.retablir()
+    _fin(a)
+
+
 @scenario("le préfet et l'école vide contre leurs maquettes", "maquette-tresorerie-etats", "prefet", ordre=87)
 def mq7_prefet(a):
     for image, page in (("Tableau-Bord/45", TABLEAU), ("Cloture-Caisse/48", CLOTURE), ("Configuration/30", CONFIG)):

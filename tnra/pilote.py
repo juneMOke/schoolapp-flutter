@@ -291,7 +291,7 @@ class Appli:
             self.ecarts.append(f"« {nom} » a changé ({part:.2%} de l'image).")
 
     # ── Maquettes ──
-    def maquette(self, nom, image, defile=0, texte=1):
+    def maquette(self, nom, image, defile=0, texte=1, fige=True):
         """Prend l'écran au format de sa maquette (dans TNRA_MAQUETTES, hors du
         dépôt) et garde ses textes : `tnra/maquette.py` les compare ensuite.
         Une image « page entière » donne un écran aussi haut qu'elle ; `defile`
@@ -303,7 +303,8 @@ class Appli:
         self.format(Image.open(modele).size, texte)
         if defile:
             self.ordre("scroll", dy=defile() if callable(defile) else defile)
-        photo = self._photo_stable()
+        # Un écran qui charge bat sans fin : il se prend tel quel.
+        photo = self._photo_stable() if fige else self._photo()
         photo.save(self.dossier / f"{nom}.png")
         (self.dossier / f"{nom}.textes").write_text(self.ordre("texts"))
         with open(self.dossier / "maquettes.txt", "a") as f:
