@@ -2578,6 +2578,173 @@
     "etCascade / EtRiseIn"
    ],
    "video": null
+  },
+  {
+   "spec": "RH · Présences ▸ Registre du jour",
+   "id": "M1",
+   "fichier_spec": "ui_kits/app/Registre-Jour-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#rh-pres-registre",
+   "moment": "Arrivée",
+   "de_a": "fantômes à la forme de l'affichage, puis la file et les arrivées en cascade ; l'anneau se remplit",
+   "duree_courbe": "lignes 450 ms · 35 ms d'écart",
+   "durees_ms": [
+    450,
+    35
+   ],
+   "jetons": {
+    "450": "cascade",
+    "35": "cascadeStagger"
+   },
+   "enchainement": "une seule fois, à l'ouverture",
+   "reduit": "posé d'emblée",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EtRiseIn",
+    "etCascadeDelay"
+   ],
+   "video": null
+  },
+  {
+   "spec": "RH · Présences ▸ Registre du jour",
+   "id": "M2",
+   "fichier_spec": "ui_kits/app/Registre-Jour-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#rh-pres-registre",
+   "moment": "Arrivé",
+   "de_a": "voile vert (ocre en retard) et coche ; la ligne part à droite ; elle entre dans « Arrivés », fond qui luit",
+   "duree_courbe": "voile 220 ms puis départ 300 ms",
+   "durees_ms": [
+    220,
+    300
+   ],
+   "jetons": {
+    "220": "standard",
+    "300": "hrPresRegLeave"
+   },
+   "enchainement": "le geste est écrit avant ; « Annuler » l'interrompt ; les places vides se referment ensemble",
+   "reduit": "sans voile ni glissement",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "RowDeparture",
+    "ArrivingRow",
+    "EtFlash"
+   ],
+   "video": null
+  },
+  {
+   "spec": "RH · Présences ▸ Registre du jour",
+   "id": "M3",
+   "fichier_spec": "ui_kits/app/Registre-Jour-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#rh-pres-registre",
+   "moment": "Absent",
+   "de_a": "à l'enregistrement, voile rouge, la ligne part à gauche et entre dans « Absents »",
+   "duree_courbe": "idem M2",
+   "durees_ms": [
+    220,
+    300
+   ],
+   "jetons": {
+    "220": "standard",
+    "300": "hrPresRegLeave"
+   },
+   "enchainement": "idem M2",
+   "reduit": "idem M2",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "RowDeparture",
+    "ArrivingRow",
+    "EtFlash"
+   ],
+   "video": null
+  },
+  {
+   "spec": "RH · Présences ▸ Registre du jour",
+   "id": "M4",
+   "fichier_spec": "ui_kits/app/Registre-Jour-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#rh-pres-registre",
+   "moment": "Annuler · remettre à pointer",
+   "de_a": "l'agent revient dans « À pointer » sans animation",
+   "duree_courbe": "—",
+   "durees_ms": [],
+   "jetons": {},
+   "enchainement": "—",
+   "reduit": "—",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [],
+   "video": null
+  },
+  {
+   "spec": "RH · Présences ▸ Registre du jour",
+   "id": "M5",
+   "fichier_spec": "ui_kits/app/Registre-Jour-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#rh-pres-registre",
+   "moment": "Tous présents · rapport",
+   "de_a": "« Tout le monde est pointé » éclot avec une lueur ; validation : bandeau vert, liste voilée",
+   "duree_courbe": "éclosion 350 ms · voile 150 ms",
+   "durees_ms": [
+    350,
+    150
+   ],
+   "jetons": {
+    "350": "hrPresRegBloom",
+    "150": "fast"
+   },
+   "enchainement": "après la dernière ligne partie",
+   "reduit": "sans éclosion",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EveryoneMarked",
+    "EtRiseIn"
+   ],
+   "video": null
+  },
+  {
+   "spec": "RH · Présences ▸ Registre du jour",
+   "id": "M6",
+   "fichier_spec": "ui_kits/app/Registre-Jour-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#rh-pres-registre",
+   "moment": "Statut en liste",
+   "de_a": "la pastille éclot à la couleur du statut ; une vague de cette couleur traverse la ligne",
+   "duree_courbe": "pastille 380 ms · vague 600 ms",
+   "durees_ms": [
+    380,
+    600
+   ],
+   "jetons": {
+    "380": "hrPresRegPill",
+    "600": "hrPresRegWave"
+   },
+   "enchainement": "aussi pour « Tous présents » ; rien au changement de jour",
+   "reduit": "sans vague",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "BloomPill",
+    "StatusWave"
+   ],
+   "video": null
+  },
+  {
+   "spec": "RH · Présences ▸ Registre du jour",
+   "id": "M7",
+   "fichier_spec": "ui_kits/app/Registre-Jour-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#rh-pres-registre",
+   "moment": "Glisser (téléphone)",
+   "de_a": "la ligne suit le doigt ; fond « Présent » (« Retard » passé l'heure) à droite, « Absent » à gauche ; au-delà de 90 px elle part, sinon elle revient",
+   "duree_courbe": "départ 220 ms · retour 250 ms",
+   "durees_ms": [
+    220,
+    250
+   ],
+   "jetons": {
+    "220": "standard",
+    "250": "entrance"
+   },
+   "enchainement": "absence annulée : elle revient",
+   "reduit": "sans retour animé",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "SwipeToMark"
+   ],
+   "video": null
   }
  ]
 }
