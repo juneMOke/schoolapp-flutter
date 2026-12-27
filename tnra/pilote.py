@@ -1,4 +1,5 @@
 """Les mains et les yeux du TNRA : des ordres simples envoyés à l'application."""
+import json
 import os
 import re
 import signal
@@ -156,6 +157,14 @@ class Appli:
     def textes(self):
         return [t for *_, t in self.lignes()]
 
+    def session(self):
+        """{ecole, jeton: {uid, ecole}, attente, erreurs} : l'école ouverte sur
+        l'appareil, celle du jeton, et ce qui attend de partir."""
+        return json.loads(self.ordre("session"))
+
+    def survoler(self, x, y):
+        self.ordre("survol", x=x, y=y)
+
     # ── Attentes et contrôles ──
     def attendre(self, condition, quoi, delai=45):
         fin = time.time() + delai
@@ -218,16 +227,22 @@ class Appli:
         self.fermer()  # une fenêtre laissée par un échec prendrait l'appui
         self.format("poste")
         if self.adresse() != "/login":
-            self.ordre("go", to="/home")
-            self.voit("Accueil")
-            self.toucher_point(1331, 34)
-            self.attendre(lambda: self.adresse() == "/login", "la déconnexion")
+            self.deconnexion()
         self.voit("Se connecter")
         self.taper(os.environ[f"TNRA_{ecole.upper()}_EMAIL"], champ=0)
         self.taper(os.environ.get(f"TNRA_{ecole.upper()}_MOT_DE_PASSE") or os.environ["TNRA_MOT_DE_PASSE"], champ=1)
         self.toucher("Se connecter")
-        self.attendre(lambda: self.adresse() == "/home", "l'accueil après la connexion", 60)
+        # Un compte à plusieurs écoles, ou l'équipe ETEELO, arrive sur la liste.
+        self.attendre(lambda: self.adresse() in ("/home", "/ecoles"), "l'arrivée après la connexion", 60)
         self.ecole = ecole
+
+    def deconnexion(self):
+        if self.adresse().split("?")[0] != "/ecoles":
+            self.ordre("go", to="/home")
+            self.voit("Accueil")
+        self.toucher_point(1331, 34)  # la même place dans les deux barres
+        self.attendre(lambda: self.adresse() == "/login", "la déconnexion")
+        self.ecole = None
 
     # ── Captures ──
     def _photo(self):

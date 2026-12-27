@@ -60,3 +60,16 @@ export TNRA_DONNEES=~/.local/share/eteelo-tnra-tresorerie TNRA_CACHE=~/.cache/et
 - Le décalage tient en secondes dans `$TNRA_HORLOGE/decalage`, relu chaque seconde. Un scénario change de jour en
   remplaçant ce fichier d'un coup (`os.replace`), jamais en le réécrivant sur place.
 - libfaketime ne convient pas : il fige les minuteries de Dart et fait tourner la machine Java à vide.
+
+## Multi-école (`--module=multi_ecole`)
+
+Demande une date simulée (vendredi 11 décembre 2026, 10 h), le relais (`TNRA_PORT_RELAIS`) et le jeu
+`tnra/jeux/multi_ecole.py`. Sept comptes : `promoteur`, `equipe`, `enseignant2`, `mixte2`, `seule`, `sans_ecole`, `temoin`.
+
+- `relais.garder(motif)` puis `relais.liberer()` : le serveur a répondu, l'app l'apprend plus tard. C'est ainsi que la
+  réponse d'une école arrive quand une autre est ouverte.
+- `relais.passages(motif, depuis)` : chaque requête avec le compte et l'école de son jeton, jamais le jeton.
+- `appli.session()` : l'école ouverte, celle du jeton, et ce qui attend de partir.
+- Le serveur garde une photo des chiffres : un scénario la fait recalculer avant de comparer.
+
+Les onglets du navigateur ne sont pas couverts : l'outil pilote l'application Linux.
