@@ -8,6 +8,7 @@ import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_atten
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_recap.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_dashboard.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_kpis.dart';
+import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_presence_source.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_enums.dart';
 
 /// Des entités de statistiques de présence, valeurs par défaut lisibles.
@@ -115,9 +116,17 @@ HrAttendanceAgentMonth agentMonthOf({
   StaffPayMode? payMode,
   HrAttendanceKpis? kpis,
   List<HrAttendanceDay>? days,
+  int classDays = 17,
+  PresenceProfile profile = PresenceProfile.absentee,
+  HrAttendanceAgentPay? payEffect,
+  String? averageArrival,
+  HrPresenceSource source = HrPresenceSource.server,
 }) => HrAttendanceAgentMonth(
+  payEffect: payEffect,
+  averageArrival: averageArrival,
+  source: source,
   month: month,
-  classDays: 17,
+  classDays: classDays,
   toDate: true,
   agent: HrAttendanceAgent(
     staffMemberId: id,
@@ -130,7 +139,7 @@ HrAttendanceAgentMonth agentMonthOf({
     contractKind: StaffContractKind.permanent,
     payMode: payMode,
   ),
-  profile: PresenceProfile.absentee,
+  profile: profile,
   kpis:
       kpis ??
       kpisOf(
@@ -194,7 +203,17 @@ HrAttendanceProfileRow profileRow(
   int? presence = 92,
   int? late = 6,
   int? absent = 8,
+  int lateCount = 0,
+  int lateMinutes = 0,
+  int justified = 0,
+  int unjustified = 0,
+  List<HrAttendanceMonthSummary> months = const [],
 }) => HrAttendanceProfileRow(
+  late: lateCount,
+  lateMinutes: lateMinutes,
+  justifiedAbsences: justified,
+  unjustifiedAbsences: unjustified,
+  months: months,
   agent: HrAttendanceAgent(
     staffMemberId: id,
     staffNumber: 'AG-$id',
@@ -214,7 +233,11 @@ HrAttendanceProfiles profilesOf({
   String? month = '2026-10',
   int classDays = 17,
   List<HrAttendanceProfileRow>? staff,
+  int? presenceRatePct,
+  HrPresenceSource source = HrPresenceSource.server,
 }) => HrAttendanceProfiles(
+  presenceRatePct: presenceRatePct,
+  source: source,
   month: month,
   schoolYear: const HrSchoolYear(
     name: '2026-2027',
@@ -250,6 +273,31 @@ HrAttendanceProfiles profilesOf({
         ),
         profileRow('a-3', lastName: 'KALALA', firstName: 'Didier'),
       ],
+);
+
+/// L'effet d'une absence non justifiée sur un salaire de base de 320 $.
+HrAttendanceAgentPay payEffectOf({
+  int unjustified = 1,
+  int deduction = 1455,
+  bool enabled = true,
+  String currency = 'USD',
+  int base = 32000,
+  int? hourlyRate,
+  int workedMinutes = 0,
+}) => HrAttendanceAgentPay(
+  pay: HrAttendanceRecapPay(
+    currency: currency,
+    baseInCents: base,
+    grossInCents: base,
+    absenceDeductionInCents: hourlyRate == null ? deduction : null,
+    grossAfterAbsenceInCents: base - (hourlyRate == null ? deduction : 0),
+    hourlyRateInCents: hourlyRate,
+  ),
+  workingDays: 22,
+  unjustifiedAbsences: unjustified,
+  workedMinutes: workedMinutes,
+  deductionEnabled: enabled,
+  payrollStatus: HrRecapPayrollStatus.draft,
 );
 
 HrAttendanceAgentYear agentYearOf({String id = 'a-1'}) => HrAttendanceAgentYear(

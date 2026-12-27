@@ -283,4 +283,10 @@ class AppMotion {
   static const Duration docStripe = Duration(milliseconds: 600);
   static const Duration docFlight = Duration(milliseconds: 900);
   static const Duration docRowFlash = Duration(milliseconds: 2400);
+
+  /// RH · Présences ▸ fenêtre d'un agent (§6.2) : les jours éclosent en
+  /// 320 ms, 22 ms d'écart ; les cases de l'année en 400 ms.
+  static const Duration hrPresFileDay = Duration(milliseconds: 320);
+  static const Duration hrPresFileDayStep = Duration(milliseconds: 22);
+  static const Duration hrPresFileHeat = Duration(milliseconds: 400);
 }

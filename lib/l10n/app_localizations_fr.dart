@@ -18901,6 +18901,605 @@ class AppLocalizationsFr extends AppLocalizations {
   String get hrPresRegPageSize => 'Agents par page';
 
   @override
+  String get hrPresFileWindowTitle => 'Fiche de présence';
+
+  @override
+  String hrPresFilePosition(int index, int total) {
+    return '$index / $total';
+  }
+
+  @override
+  String get hrPresFilePrevious => 'Agent précédent';
+
+  @override
+  String get hrPresFileNext => 'Agent suivant';
+
+  @override
+  String get hrPresFilePresence => 'présence';
+
+  @override
+  String hrPresFilePresenceA11y(int pct) {
+    return '$pct % de présence';
+  }
+
+  @override
+  String get hrPresFilePresenceNoneA11y => 'Aucun jour pointé';
+
+  @override
+  String get hrPresFileScopeMonth => 'Mois';
+
+  @override
+  String get hrPresFileScopeYear => 'Année';
+
+  @override
+  String hrPresFileYear(String year) {
+    return 'Année $year';
+  }
+
+  @override
+  String hrPresFileSchoolYear(String year) {
+    return 'Année scolaire $year';
+  }
+
+  @override
+  String get hrPresFileSchoolYearBare => 'Année scolaire';
+
+  @override
+  String get hrPresFileOnTime => 'À l’heure';
+
+  @override
+  String hrPresFileDays(int count) {
+    return '$count j';
+  }
+
+  @override
+  String hrPresFileOnTimeDetail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jours pointés',
+      one: '1 jour pointé',
+      zero: '0 jour pointé',
+    );
+    return 'sur $_temp0';
+  }
+
+  @override
+  String get hrPresFileLate => 'Retards';
+
+  @override
+  String hrPresFileLateDetail(int minutes) {
+    return '$minutes min cumulées';
+  }
+
+  @override
+  String get hrPresFileAbsences => 'Absences';
+
+  @override
+  String hrPresFileAbsencesDetail(int justified, int unjustified) {
+    String _temp0 = intl.Intl.pluralLogic(
+      justified,
+      locale: localeName,
+      other: '$justified justifiées',
+      one: '1 justifiée',
+      zero: '0 justifiée',
+    );
+    return '$_temp0 · $unjustified non';
+  }
+
+  @override
+  String get hrPresFileUnscored => 'Non pointés';
+
+  @override
+  String hrPresFileUnscoredDetail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'jours à compléter',
+      one: 'jour à compléter',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hrPresFileUnscoredNone => 'registre complet';
+
+  @override
+  String get hrPresFileHours => 'Heures prestées';
+
+  @override
+  String get hrPresFileMonthTitle => 'Le mois jour par jour';
+
+  @override
+  String get hrPresFileLegendLate => 'En retard';
+
+  @override
+  String get hrPresFileLegendUnjustified => 'Absence non justifiée';
+
+  @override
+  String get hrPresFileLegendJustified => 'Absence justifiée';
+
+  @override
+  String get hrPresFileLegendUnscored => 'Non pointé';
+
+  @override
+  String hrPresFileWeekday(String day) {
+    String _temp0 = intl.Intl.selectLogic(day, {
+      '1': 'Lun',
+      '2': 'Mar',
+      '3': 'Mer',
+      '4': 'Jeu',
+      'other': 'Ven',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String hrPresFileDayLate(int minutes) {
+    return '+$minutes′';
+  }
+
+  @override
+  String hrPresFileDayStatus(String day, String status) {
+    return '$day : $status';
+  }
+
+  @override
+  String get hrPresFileDayFuture => 'à venir';
+
+  @override
+  String get hrPresFileDayClosed => 'pas de classe';
+
+  @override
+  String get hrPresFileArrivals => 'Heures d’arrivée';
+
+  @override
+  String get hrPresFileArrivalAverage => 'Arrivée moyenne';
+
+  @override
+  String get hrPresFileBeyond => 'Au-delà de la tolérance';
+
+  @override
+  String hrPresFileDayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jours',
+      one: '1 jour',
+      zero: 'aucun jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hrPresFileArrivalsNone =>
+      'Aucune heure d’arrivée saisie ce mois-ci.';
+
+  @override
+  String get hrPresFileIncidents => 'Retards et absences';
+
+  @override
+  String hrPresFileToJustify(int count) {
+    return '$count à justifier';
+  }
+
+  @override
+  String hrPresFileLateLine(int minutes) {
+    return 'Retard de $minutes min';
+  }
+
+  @override
+  String hrPresFileArrivedAt(String time) {
+    return 'arrivée à $time';
+  }
+
+  @override
+  String get hrPresFileJustified => 'Justifié';
+
+  @override
+  String get hrPresFileIncidentsNone => 'Aucun retard ni absence ce mois-ci.';
+
+  @override
+  String get hrPresFileMonthClosed =>
+      'Mois clos : les justifications ne changent plus.';
+
+  @override
+  String hrPresFilePay(String month) {
+    return 'Effet sur la paie · $month';
+  }
+
+  @override
+  String get hrPresFilePayRule => 'règle de la Paie';
+
+  @override
+  String get hrPresFilePayBase => 'salaire de base';
+
+  @override
+  String get hrPresFilePayWorkingDays => 'jours ouvrés';
+
+  @override
+  String get hrPresFilePayUnjustified => 'absences non justifiées';
+
+  @override
+  String get hrPresFilePayDeduction => 'retenue';
+
+  @override
+  String hrPresFilePayAfter(String amount) {
+    return 'Brut après absences : $amount.';
+  }
+
+  @override
+  String get hrPresFilePayFree =>
+      'Les absences justifiées ne sont pas retenues.';
+
+  @override
+  String get hrPresFilePayHourly =>
+      'Aucune retenue, seules les heures prestées sont payées.';
+
+  @override
+  String get hrPresFilePayHours => 'heures prestées';
+
+  @override
+  String get hrPresFilePayRate => 'taux horaire';
+
+  @override
+  String get hrPresFilePayGross => 'brut';
+
+  @override
+  String get hrPresFilePayOff =>
+      'La retenue pour absence est désactivée dans la configuration de la paie.';
+
+  @override
+  String hrPresFileProfile(String rule) {
+    return 'Profil : $rule';
+  }
+
+  @override
+  String get hrPresFileRuleNotEvaluated =>
+      'moins de 10 jours pointés sur la période';
+
+  @override
+  String get hrPresFileRuleAbsentee => 'absences ≥ 10 % ou 3 non justifiées';
+
+  @override
+  String get hrPresFileRuleLate => 'retards > 15 % des jours pointés';
+
+  @override
+  String get hrPresFileRuleExemplary => 'présence ≥ 97 % et retards ≤ 5 %';
+
+  @override
+  String get hrPresFileRuleRegular => 'présence > 90 %, peu de retards';
+
+  @override
+  String get hrPresFileRemind => 'Envoyer un rappel';
+
+  @override
+  String get hrPresFileRemindTooltip =>
+      'Ouvre WhatsApp avec un message à relire avant l’envoi';
+
+  @override
+  String hrPresFileRemindMessage(
+    String name,
+    String month,
+    int late,
+    int absences,
+    int toJustify,
+    String school,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      late,
+      locale: localeName,
+      other: '$late retards',
+      one: '1 retard',
+      zero: 'aucun retard',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      absences,
+      locale: localeName,
+      other: '$absences absences',
+      one: '1 absence',
+      zero: 'aucune absence',
+    );
+    return 'Bonjour $name, voici votre présence de $month : $_temp0, $_temp1, dont $toJustify à justifier. Merci de passer au bureau. $school';
+  }
+
+  @override
+  String hrPresFileRemindPlain(String name, String school) {
+    return 'Bonjour $name, merci de penser à votre pointage chaque matin à l’arrivée. $school';
+  }
+
+  @override
+  String get hrPresFileRemindFailed =>
+      'WhatsApp n’a pas pu s’ouvrir sur cet appareil.';
+
+  @override
+  String hrPresFileHoliday(String month) {
+    return 'Vacances : pas de pointage en $month.';
+  }
+
+  @override
+  String get hrPresFileYearTitle => 'L’année mois par mois';
+
+  @override
+  String get hrPresFileYearHint => 'Touchez un mois pour l’ouvrir.';
+
+  @override
+  String hrPresFileYearBar(String month, int pct, int late, int absent) {
+    return '$month : $pct % de présence, $late % de retards, $absent % d’absences';
+  }
+
+  @override
+  String hrPresFileYearBarEmpty(String month) {
+    return '$month : rien de pointé';
+  }
+
+  @override
+  String get hrPresFilePdfOffline => 'Le PDF demande une connexion';
+
+  @override
+  String get hrPresFileLoading => 'Chargement de la fiche de présence';
+
+  @override
+  String get hrPresFileTileAll => 'Tout le personnel';
+
+  @override
+  String get hrPresFileTileAllShort => 'Tous';
+
+  @override
+  String hrPresFileTileAllDetail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count agents',
+      one: '1 agent',
+    );
+    return '$_temp0 · présence moyenne';
+  }
+
+  @override
+  String hrPresFileTileExemplary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Exemplaires',
+      one: 'Exemplaire',
+      zero: 'Exemplaire',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hrPresFileTileRegular(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Réguliers',
+      one: 'Régulier',
+      zero: 'Régulier',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hrPresFileTileLate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Retardataires',
+      one: 'Retardataire',
+      zero: 'Retardataire',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hrPresFileTileAbsentee(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Absentéistes',
+      one: 'Absentéiste',
+      zero: 'Absentéiste',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hrPresFileTileNotEvaluated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Non évalués',
+      one: 'Non évalué',
+      zero: 'Non évalué',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hrPresFileTilesA11y => 'Filtrer par profil';
+
+  @override
+  String get hrPresFileWatch => 'À surveiller';
+
+  @override
+  String get hrPresFileWatchHint =>
+      'Au moins une absence non justifiée, ou trois retards.';
+
+  @override
+  String hrPresFileWatchUnjustified(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count absences non justifiées',
+      one: '1 absence non justifiée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hrPresFileWatchLate(int count, int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count retards',
+      one: '1 retard',
+    );
+    return '$_temp0 · $minutes min';
+  }
+
+  @override
+  String hrPresFileWatchMore(int count) {
+    return 'Voir les $count autres';
+  }
+
+  @override
+  String get hrPresFileWatchLess => 'Réduire';
+
+  @override
+  String hrPresFileListTitle(String month) {
+    return 'Profil de présence · $month';
+  }
+
+  @override
+  String get hrPresFileListHint =>
+      'Triez par assiduité, retards ou absences ; l’œil ouvre la fiche complète.';
+
+  @override
+  String get hrPresFileYearListTitle => 'Présence mois par mois';
+
+  @override
+  String get hrPresFileYearListHint =>
+      'Chaque case = taux de présence du mois. Touchez une case pour ouvrir la fiche sur ce mois.';
+
+  @override
+  String get hrPresFileSearch => 'Nom, fonction, matricule…';
+
+  @override
+  String get hrPresFileSearchLabel => 'Rechercher un agent';
+
+  @override
+  String get hrPresFileCategoryTeacherShort => 'Ensei.';
+
+  @override
+  String get hrPresFileCategoryAdministrativeShort => 'Admin.';
+
+  @override
+  String get hrPresFileCategorySupportShort => 'Appui';
+
+  @override
+  String get hrPresFileSort => 'Trier par';
+
+  @override
+  String get hrPresFileSortName => 'Nom';
+
+  @override
+  String get hrPresFileSortRate => 'Assiduité';
+
+  @override
+  String get hrPresFileSortFlip => 'Inverser l’ordre du tri';
+
+  @override
+  String hrPresFileSortAscending(String column) {
+    return '$column, tri croissant';
+  }
+
+  @override
+  String hrPresFileSortDescending(String column) {
+    return '$column, tri décroissant';
+  }
+
+  @override
+  String get hrPresFileColAgent => 'Agent';
+
+  @override
+  String get hrPresFileColProfile => 'Profil';
+
+  @override
+  String get hrPresFileColYear => 'Année';
+
+  @override
+  String get hrPresFileColYearShort => 'An';
+
+  @override
+  String get hrPresFileLateNone => 'Aucun';
+
+  @override
+  String get hrPresFileAbsenceNone => 'Aucune';
+
+  @override
+  String hrPresFileCardAbsences(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count absences',
+      one: '1 absence',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hrPresFileOpen(String name) {
+    return 'Ouvrir la fiche de $name';
+  }
+
+  @override
+  String hrPresFileHeatCell(String name, String month, int pct) {
+    return '$name, $month : $pct % de présence';
+  }
+
+  @override
+  String get hrPresFileHeatHigh => '≥ 97 %';
+
+  @override
+  String get hrPresFileHeatGood => '90–96 %';
+
+  @override
+  String get hrPresFileHeatFair => '80–89 %';
+
+  @override
+  String get hrPresFileHeatLow => '< 80 %';
+
+  @override
+  String get hrPresFileHeatEmpty => 'rien de pointé';
+
+  @override
+  String get hrPresFileLegendPresence => 'Présence';
+
+  @override
+  String get hrPresFileLegendLateBar => 'Retard';
+
+  @override
+  String get hrPresFileLegendAbsence => 'Absence';
+
+  @override
+  String hrPresFileShareA11y(int present, int late, int absent) {
+    return '$present % à l’heure, $late % en retard, $absent % absent';
+  }
+
+  @override
+  String get hrPresFileHolidayMessage =>
+      'Aucun jour de classe ce mois-ci. Revenez au mois en cours ou passez en vue annuelle.';
+
+  @override
+  String get hrPresFileCurrentMonth => 'Mois en cours';
+
+  @override
+  String get hrPresFileEmptyTitle => 'Aucun agent';
+
+  @override
+  String get hrPresFileEmptyMessage => 'Le fichier du personnel est vide.';
+
+  @override
+  String get hrPresFileNoMatch =>
+      'Modifiez la recherche, la catégorie ou le profil sélectionné.';
+
+  @override
+  String hrPresFileClearProfile(String profile) {
+    return 'Retirer le filtre $profile';
+  }
+
+  @override
   String hrPresRegValidatedCounts(int present, int late, int absent) {
     String _temp0 = intl.Intl.pluralLogic(
       present,

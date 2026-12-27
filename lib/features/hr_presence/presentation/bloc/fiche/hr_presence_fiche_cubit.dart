@@ -7,6 +7,7 @@ import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/helpers/school_time.dart';
 import 'package:school_app_flutter/core/presence/domain/school_day_calendar.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_agent_month.dart';
+import 'package:school_app_flutter/features/hr_presence/domain/usecases/hr_absence_retention_use_cases.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/usecases/hr_attendance_stats_use_cases.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_snapshot_source.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/services/hr_presence_day_check.dart';
@@ -23,6 +24,7 @@ class HrPresenceFicheCubit extends Cubit<HrPresenceFicheState> {
   final GetHrAttendanceAgentYearUseCase _getYear;
   final StaffSnapshotSource _source;
   final LoadStaffAttendanceUseCase? _loadAttendance;
+  final ForgetHrAbsenceRetentionUseCase? _forgetRetention;
   int _ticket = 0;
   int _localTicket = 0;
   void Function()? _unwatch;
@@ -32,19 +34,20 @@ class HrPresenceFicheCubit extends Cubit<HrPresenceFicheState> {
     required GetHrAttendanceAgentYearUseCase getYear,
     required StaffSnapshotSource source,
     LoadStaffAttendanceUseCase? loadAttendance,
+    ForgetHrAbsenceRetentionUseCase? forgetRetention,
     required HrPresenceFicheArgs args,
     DateTime Function() now = DateTime.now,
   }) : _getMonth = getMonth,
        _getYear = getYear,
        _source = source,
        _loadAttendance = loadAttendance,
+       _forgetRetention = forgetRetention,
        super(_initial(args, now()));
 
   static HrPresenceFicheState _initial(HrPresenceFicheArgs args, DateTime now) {
-    final current = SchoolDayCalendar.monthOf(
-      // Le mois de l'école, comme le serveur : pas celui de la tablette.
-      SchoolDayCalendar.dayOf(SchoolTime.today(now)),
-    );
+    // Le jour de l'école, comme le serveur : pas celui de la tablette.
+    final today = SchoolDayCalendar.dayOf(SchoolTime.today(now));
+    final current = SchoolDayCalendar.monthOf(today);
     final yearStart = args.yearStart;
     final first = yearStart == null
         ? null
@@ -60,11 +63,16 @@ class HrPresenceFicheCubit extends Cubit<HrPresenceFicheState> {
       yearly: args.yearly,
       month: month,
       currentMonth: current,
+      today: today,
       firstMonth: first,
     );
   }
 
   Future<void> load() async {
+    // Un pointage envoyé ou reçu change les chiffres : relire en silence.
+    _unwatch ??= _source.watch(
+      () => unawaited(state.localDays.isEmpty ? refresh() : _reread()),
+    );
     unawaited(_readMembers());
     await _read();
   }
@@ -104,12 +112,58 @@ class HrPresenceFicheCubit extends Cubit<HrPresenceFicheState> {
 
   Future<void> retry() => _read();
 
+  /// Un jour vient d'être justifié : le choix « à retenir » du Récapitulatif
+  /// ne vaut plus, puis les chiffres se relisent.
+  Future<void> justified(String day) async {
+    await _forgetRetention?.call(staffMemberId: state.agentId, day: day);
+    if (!isClosed) await refresh();
+  }
+
+  /// Relecture **silencieuse** de la portée affichée (fin d'un envoi,
+  /// justification) : jamais de squelette, un échec garde l'écran.
+  Future<void> refresh() async {
+    final ticket = ++_ticket;
+    unawaited(_readLocal());
+    if (state.yearly) {
+      final result = await _getYear(state.agentId);
+      if (isClosed || ticket != _ticket) return;
+      result.fold(
+        (_) => _settle(),
+        (data) => emit(
+          state.copyWith(
+            status: HrPresenceFicheStatus.ready,
+            yearData: data,
+            failure: null,
+          ),
+        ),
+      );
+      return;
+    }
+    final result = await _getMonth(state.agentId, month: state.month);
+    if (isClosed || ticket != _ticket) return;
+    result.fold(
+      (_) => _settle(),
+      (data) => emit(
+        state.copyWith(
+          status: HrPresenceFicheStatus.ready,
+          monthData: data,
+          failure: null,
+        ),
+      ),
+    );
+  }
+
+  /// Une relecture manquée a pu doubler une première lecture en cours : on
+  /// relance celle-ci plutôt que de laisser le squelette.
+  void _settle() {
+    if (state.status == HrPresenceFicheStatus.loading) unawaited(_read());
+  }
+
   /// Un jour corrigé depuis la fiche : la ligne que la tablette vient
   /// d'écrire. Le calendrier la montre tout de suite ; la fiche se relit du
   /// serveur à chaque synchro, jusqu'à ce qu'il dise la même chose.
   void noteLocalDay(String day, StaffAttendanceRecord? record) {
     emit(state.copyWith(localDays: {...state.localDays, day: record}));
-    _unwatch ??= _source.watch(() => unawaited(_reread()));
     unawaited(_readLocal());
   }
 
@@ -132,6 +186,7 @@ class HrPresenceFicheCubit extends Cubit<HrPresenceFicheState> {
       final records = snapshot.records[state.agentId]?.values ?? const [];
       emit(
         state.copyWith(
+          schedule: snapshot.settings,
           local: (
             monthClosed: !state.yearly && snapshot.isMonthClosed(state.month),
             unsent: records

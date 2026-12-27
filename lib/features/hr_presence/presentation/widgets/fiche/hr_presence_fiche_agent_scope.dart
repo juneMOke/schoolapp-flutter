@@ -6,7 +6,7 @@ import 'package:school_app_flutter/core/presence/presentation/widgets/presence_p
 import 'package:school_app_flutter/features/hr_presence/presentation/bloc/fiche/hr_presence_fiche_cubit.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/fiche/hr_presence_scope_bar.dart';
-import 'package:school_app_flutter/features/hr_presence/presentation/widgets/fiche/hr_presence_sheet_button.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/window/agent_window_sheet_button.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_member.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_member_search.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -78,7 +78,7 @@ class HrPresenceFicheAgentScope extends StatelessWidget {
               matches: StaffMemberSearch.matches,
               onSelected: (picked) => unawaited(cubit.openAgent(picked.id)),
             ),
-          HrPresenceSheetButton(state: state),
+          AgentWindowSheetButton(state: state),
         ],
       ),
     );

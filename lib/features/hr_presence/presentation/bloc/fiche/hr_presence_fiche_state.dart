@@ -1,5 +1,9 @@
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/core/presence/domain/presence_schedule.dart';
+import 'package:school_app_flutter/core/presence/domain/presence_profile.dart';
+import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_agent.dart';
+import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_kpis.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_agent_month.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_agent_year.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_member.dart';
@@ -29,6 +33,9 @@ class HrPresenceFicheState extends Equatable {
   /// `AAAA-MM` de la vue mensuelle — gardé en vue annuelle.
   final String month;
   final String currentMonth;
+
+  /// `AAAA-MM-JJ`, le jour de l'école.
+  final String today;
   final String? firstMonth;
   final HrPresenceFicheStatus status;
   final HrAttendanceAgentMonth? monthData;
@@ -45,10 +52,15 @@ class HrPresenceFicheState extends Equatable {
   /// avertissement.
   final HrPresenceSheetLocal? local;
 
+  /// L'heure de début et la tolérance de l'école ; `null` tant que la
+  /// tablette ne les a pas lues.
+  final PresenceSchedule? schedule;
+
   const HrPresenceFicheState({
     required this.agentId,
     required this.month,
     required this.currentMonth,
+    this.today = '',
     this.yearly = false,
     this.firstMonth,
     this.status = HrPresenceFicheStatus.loading,
@@ -58,7 +70,35 @@ class HrPresenceFicheState extends Equatable {
     this.members = const [],
     this.localDays = const {},
     this.local,
+    this.schedule,
   });
+
+  /// La fiche du personnel de l'agent, lue sur la tablette.
+  StaffMember? get member =>
+      members.where((member) => member.id == agentId).firstOrNull;
+
+  /// L'agent de la réponse ; à défaut (lecture, échec), celui du fichier.
+  HrAttendanceAgent? get agent {
+    if (monthData?.agent ?? yearData?.agent case final served?) return served;
+    final member = this.member;
+    if (member == null) return null;
+    return HrAttendanceAgent(
+      staffMemberId: member.id,
+      staffNumber: member.staffNumber ?? '',
+      lastName: member.lastName,
+      middleName: member.middleName,
+      firstName: member.firstName,
+      jobTitle: member.jobTitle,
+      category: member.category,
+    );
+  }
+
+  PresenceProfile? get profile => monthData?.profile ?? yearData?.profile;
+
+  HrAttendanceKpis? get kpis => monthData?.kpis ?? yearData?.kpis;
+
+  /// Le mois affiché n'a aucun jour de classe.
+  bool get isHoliday => !yearly && monthData?.classDays == 0;
 
   bool get isCurrentMonth => month == currentMonth;
 
@@ -78,11 +118,13 @@ class HrPresenceFicheState extends Equatable {
     List<StaffMember>? members,
     Map<String, StaffAttendanceRecord?>? localDays,
     Object? local = _undefined,
+    PresenceSchedule? schedule,
   }) => HrPresenceFicheState(
     agentId: agentId ?? this.agentId,
     yearly: yearly ?? this.yearly,
     month: month ?? this.month,
     currentMonth: currentMonth,
+    today: today,
     firstMonth: firstMonth,
     status: status ?? this.status,
     monthData: identical(monthData, _undefined)
@@ -99,6 +141,7 @@ class HrPresenceFicheState extends Equatable {
     local: identical(local, _undefined)
         ? this.local
         : local as HrPresenceSheetLocal?,
+    schedule: schedule ?? this.schedule,
   );
 
   @override
@@ -107,6 +150,7 @@ class HrPresenceFicheState extends Equatable {
     yearly,
     month,
     currentMonth,
+    today,
     firstMonth,
     status,
     monthData,
@@ -115,5 +159,6 @@ class HrPresenceFicheState extends Equatable {
     members,
     localDays,
     local,
+    schedule,
   ];
 }

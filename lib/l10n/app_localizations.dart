@@ -29426,6 +29426,793 @@ abstract class AppLocalizations {
   /// **'Staff per page'**
   String get hrPresRegPageSize;
 
+  /// No description provided for @hrPresFileWindowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance record'**
+  String get hrPresFileWindowTitle;
+
+  /// No description provided for @hrPresFilePosition.
+  ///
+  /// In en, this message translates to:
+  /// **'{index} / {total}'**
+  String hrPresFilePosition(int index, int total);
+
+  /// No description provided for @hrPresFilePrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous staff member'**
+  String get hrPresFilePrevious;
+
+  /// No description provided for @hrPresFileNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next staff member'**
+  String get hrPresFileNext;
+
+  /// No description provided for @hrPresFilePresence.
+  ///
+  /// In en, this message translates to:
+  /// **'attendance'**
+  String get hrPresFilePresence;
+
+  /// No description provided for @hrPresFilePresenceA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% attendance'**
+  String hrPresFilePresenceA11y(int pct);
+
+  /// No description provided for @hrPresFilePresenceNoneA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'No marked day'**
+  String get hrPresFilePresenceNoneA11y;
+
+  /// No description provided for @hrPresFileScopeMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get hrPresFileScopeMonth;
+
+  /// No description provided for @hrPresFileScopeYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get hrPresFileScopeYear;
+
+  /// No description provided for @hrPresFileYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year {year}'**
+  String hrPresFileYear(String year);
+
+  /// No description provided for @hrPresFileSchoolYear.
+  ///
+  /// In en, this message translates to:
+  /// **'School year {year}'**
+  String hrPresFileSchoolYear(String year);
+
+  /// No description provided for @hrPresFileSchoolYearBare.
+  ///
+  /// In en, this message translates to:
+  /// **'School year'**
+  String get hrPresFileSchoolYearBare;
+
+  /// No description provided for @hrPresFileOnTime.
+  ///
+  /// In en, this message translates to:
+  /// **'On time'**
+  String get hrPresFileOnTime;
+
+  /// No description provided for @hrPresFileDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} d'**
+  String hrPresFileDays(int count);
+
+  /// No description provided for @hrPresFileOnTimeDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'of {count, plural, =1{1 marked day} other{{count} marked days}}'**
+  String hrPresFileOnTimeDetail(int count);
+
+  /// No description provided for @hrPresFileLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Late'**
+  String get hrPresFileLate;
+
+  /// No description provided for @hrPresFileLateDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min in total'**
+  String hrPresFileLateDetail(int minutes);
+
+  /// No description provided for @hrPresFileAbsences.
+  ///
+  /// In en, this message translates to:
+  /// **'Absences'**
+  String get hrPresFileAbsences;
+
+  /// No description provided for @hrPresFileAbsencesDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{justified} excused · {unjustified} not'**
+  String hrPresFileAbsencesDetail(int justified, int unjustified);
+
+  /// No description provided for @hrPresFileUnscored.
+  ///
+  /// In en, this message translates to:
+  /// **'Not marked'**
+  String get hrPresFileUnscored;
+
+  /// No description provided for @hrPresFileUnscoredDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{day to complete} other{days to complete}}'**
+  String hrPresFileUnscoredDetail(int count);
+
+  /// No description provided for @hrPresFileUnscoredNone.
+  ///
+  /// In en, this message translates to:
+  /// **'register complete'**
+  String get hrPresFileUnscoredNone;
+
+  /// No description provided for @hrPresFileHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours worked'**
+  String get hrPresFileHours;
+
+  /// No description provided for @hrPresFileMonthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The month day by day'**
+  String get hrPresFileMonthTitle;
+
+  /// No description provided for @hrPresFileLegendLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Late'**
+  String get hrPresFileLegendLate;
+
+  /// No description provided for @hrPresFileLegendUnjustified.
+  ///
+  /// In en, this message translates to:
+  /// **'Unexcused absence'**
+  String get hrPresFileLegendUnjustified;
+
+  /// No description provided for @hrPresFileLegendJustified.
+  ///
+  /// In en, this message translates to:
+  /// **'Excused absence'**
+  String get hrPresFileLegendJustified;
+
+  /// No description provided for @hrPresFileLegendUnscored.
+  ///
+  /// In en, this message translates to:
+  /// **'Not marked'**
+  String get hrPresFileLegendUnscored;
+
+  /// No description provided for @hrPresFileWeekday.
+  ///
+  /// In en, this message translates to:
+  /// **'{day, select, 1{Mon} 2{Tue} 3{Wed} 4{Thu} other{Fri}}'**
+  String hrPresFileWeekday(String day);
+
+  /// No description provided for @hrPresFileDayLate.
+  ///
+  /// In en, this message translates to:
+  /// **'+{minutes}′'**
+  String hrPresFileDayLate(int minutes);
+
+  /// No description provided for @hrPresFileDayStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}: {status}'**
+  String hrPresFileDayStatus(String day, String status);
+
+  /// No description provided for @hrPresFileDayFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'upcoming'**
+  String get hrPresFileDayFuture;
+
+  /// No description provided for @hrPresFileDayClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'no class'**
+  String get hrPresFileDayClosed;
+
+  /// No description provided for @hrPresFileArrivals.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrival times'**
+  String get hrPresFileArrivals;
+
+  /// No description provided for @hrPresFileArrivalAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average arrival'**
+  String get hrPresFileArrivalAverage;
+
+  /// No description provided for @hrPresFileBeyond.
+  ///
+  /// In en, this message translates to:
+  /// **'Beyond the tolerance'**
+  String get hrPresFileBeyond;
+
+  /// No description provided for @hrPresFileDayCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no day} =1{1 day} other{{count} days}}'**
+  String hrPresFileDayCount(int count);
+
+  /// No description provided for @hrPresFileArrivalsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No arrival time entered this month.'**
+  String get hrPresFileArrivalsNone;
+
+  /// No description provided for @hrPresFileIncidents.
+  ///
+  /// In en, this message translates to:
+  /// **'Lateness and absences'**
+  String get hrPresFileIncidents;
+
+  /// No description provided for @hrPresFileToJustify.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} to justify'**
+  String hrPresFileToJustify(int count);
+
+  /// No description provided for @hrPresFileLateLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min late'**
+  String hrPresFileLateLine(int minutes);
+
+  /// No description provided for @hrPresFileArrivedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'arrived at {time}'**
+  String hrPresFileArrivedAt(String time);
+
+  /// No description provided for @hrPresFileJustified.
+  ///
+  /// In en, this message translates to:
+  /// **'Justified'**
+  String get hrPresFileJustified;
+
+  /// No description provided for @hrPresFileIncidentsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No lateness or absence this month.'**
+  String get hrPresFileIncidentsNone;
+
+  /// No description provided for @hrPresFileMonthClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Month closed: justifications can no longer change.'**
+  String get hrPresFileMonthClosed;
+
+  /// No description provided for @hrPresFilePay.
+  ///
+  /// In en, this message translates to:
+  /// **'Effect on pay · {month}'**
+  String hrPresFilePay(String month);
+
+  /// No description provided for @hrPresFilePayRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Payroll rule'**
+  String get hrPresFilePayRule;
+
+  /// No description provided for @hrPresFilePayBase.
+  ///
+  /// In en, this message translates to:
+  /// **'base salary'**
+  String get hrPresFilePayBase;
+
+  /// No description provided for @hrPresFilePayWorkingDays.
+  ///
+  /// In en, this message translates to:
+  /// **'working days'**
+  String get hrPresFilePayWorkingDays;
+
+  /// No description provided for @hrPresFilePayUnjustified.
+  ///
+  /// In en, this message translates to:
+  /// **'unexcused absences'**
+  String get hrPresFilePayUnjustified;
+
+  /// No description provided for @hrPresFilePayDeduction.
+  ///
+  /// In en, this message translates to:
+  /// **'deduction'**
+  String get hrPresFilePayDeduction;
+
+  /// No description provided for @hrPresFilePayAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Gross after absences: {amount}.'**
+  String hrPresFilePayAfter(String amount);
+
+  /// No description provided for @hrPresFilePayFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Excused absences are not deducted.'**
+  String get hrPresFilePayFree;
+
+  /// No description provided for @hrPresFilePayHourly.
+  ///
+  /// In en, this message translates to:
+  /// **'No deduction: only hours worked are paid.'**
+  String get hrPresFilePayHourly;
+
+  /// No description provided for @hrPresFilePayHours.
+  ///
+  /// In en, this message translates to:
+  /// **'hours worked'**
+  String get hrPresFilePayHours;
+
+  /// No description provided for @hrPresFilePayRate.
+  ///
+  /// In en, this message translates to:
+  /// **'hourly rate'**
+  String get hrPresFilePayRate;
+
+  /// No description provided for @hrPresFilePayGross.
+  ///
+  /// In en, this message translates to:
+  /// **'gross'**
+  String get hrPresFilePayGross;
+
+  /// No description provided for @hrPresFilePayOff.
+  ///
+  /// In en, this message translates to:
+  /// **'The absence deduction is turned off in the payroll settings.'**
+  String get hrPresFilePayOff;
+
+  /// No description provided for @hrPresFileProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile: {rule}'**
+  String hrPresFileProfile(String rule);
+
+  /// No description provided for @hrPresFileRuleNotEvaluated.
+  ///
+  /// In en, this message translates to:
+  /// **'fewer than 10 marked days in the period'**
+  String get hrPresFileRuleNotEvaluated;
+
+  /// No description provided for @hrPresFileRuleAbsentee.
+  ///
+  /// In en, this message translates to:
+  /// **'absences ≥ 10% or 3 unexcused'**
+  String get hrPresFileRuleAbsentee;
+
+  /// No description provided for @hrPresFileRuleLate.
+  ///
+  /// In en, this message translates to:
+  /// **'late on > 15% of marked days'**
+  String get hrPresFileRuleLate;
+
+  /// No description provided for @hrPresFileRuleExemplary.
+  ///
+  /// In en, this message translates to:
+  /// **'attendance ≥ 97% and late ≤ 5%'**
+  String get hrPresFileRuleExemplary;
+
+  /// No description provided for @hrPresFileRuleRegular.
+  ///
+  /// In en, this message translates to:
+  /// **'attendance > 90%, rarely late'**
+  String get hrPresFileRuleRegular;
+
+  /// No description provided for @hrPresFileRemind.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a reminder'**
+  String get hrPresFileRemind;
+
+  /// No description provided for @hrPresFileRemindTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens WhatsApp with a message to review before sending'**
+  String get hrPresFileRemindTooltip;
+
+  /// No description provided for @hrPresFileRemindMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello {name}, here is your attendance for {month}: {late, plural, =0{never late} =1{late once} other{late {late} times}}, {absences, plural, =0{no absence} =1{1 absence} other{{absences} absences}}, {toJustify} to justify. Please stop by the office. {school}'**
+  String hrPresFileRemindMessage(
+    String name,
+    String month,
+    int late,
+    int absences,
+    int toJustify,
+    String school,
+  );
+
+  /// No description provided for @hrPresFileRemindPlain.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello {name}, please remember to be marked present every morning on arrival. {school}'**
+  String hrPresFileRemindPlain(String name, String school);
+
+  /// No description provided for @hrPresFileRemindFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp could not be opened on this device.'**
+  String get hrPresFileRemindFailed;
+
+  /// No description provided for @hrPresFileHoliday.
+  ///
+  /// In en, this message translates to:
+  /// **'Holidays: no attendance in {month}.'**
+  String hrPresFileHoliday(String month);
+
+  /// No description provided for @hrPresFileYearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The year month by month'**
+  String get hrPresFileYearTitle;
+
+  /// No description provided for @hrPresFileYearHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a month to open it.'**
+  String get hrPresFileYearHint;
+
+  /// No description provided for @hrPresFileYearBar.
+  ///
+  /// In en, this message translates to:
+  /// **'{month}: {pct}% attendance, {late}% late, {absent}% absent'**
+  String hrPresFileYearBar(String month, int pct, int late, int absent);
+
+  /// No description provided for @hrPresFileYearBarEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'{month}: nothing marked'**
+  String hrPresFileYearBarEmpty(String month);
+
+  /// No description provided for @hrPresFilePdfOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'The PDF needs a connection'**
+  String get hrPresFilePdfOffline;
+
+  /// No description provided for @hrPresFileLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the attendance record'**
+  String get hrPresFileLoading;
+
+  /// No description provided for @hrPresFileTileAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All staff'**
+  String get hrPresFileTileAll;
+
+  /// No description provided for @hrPresFileTileAllShort.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get hrPresFileTileAllShort;
+
+  /// No description provided for @hrPresFileTileAllDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 staff member} other{{count} staff}} · average attendance'**
+  String hrPresFileTileAllDetail(int count);
+
+  /// No description provided for @hrPresFileTileExemplary.
+  ///
+  /// In en, this message translates to:
+  /// **'Exemplary'**
+  String hrPresFileTileExemplary(int count);
+
+  /// No description provided for @hrPresFileTileRegular.
+  ///
+  /// In en, this message translates to:
+  /// **'Regular'**
+  String hrPresFileTileRegular(int count);
+
+  /// No description provided for @hrPresFileTileLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Often late'**
+  String hrPresFileTileLate(int count);
+
+  /// No description provided for @hrPresFileTileAbsentee.
+  ///
+  /// In en, this message translates to:
+  /// **'Often absent'**
+  String hrPresFileTileAbsentee(int count);
+
+  /// No description provided for @hrPresFileTileNotEvaluated.
+  ///
+  /// In en, this message translates to:
+  /// **'Not evaluated'**
+  String hrPresFileTileNotEvaluated(int count);
+
+  /// No description provided for @hrPresFileTilesA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by profile'**
+  String get hrPresFileTilesA11y;
+
+  /// No description provided for @hrPresFileWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'To watch'**
+  String get hrPresFileWatch;
+
+  /// No description provided for @hrPresFileWatchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'At least one unexcused absence, or three late arrivals.'**
+  String get hrPresFileWatchHint;
+
+  /// No description provided for @hrPresFileWatchUnjustified.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 unexcused absence} other{{count} unexcused absences}}'**
+  String hrPresFileWatchUnjustified(int count);
+
+  /// No description provided for @hrPresFileWatchLate.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{late once} other{late {count} times}} · {minutes} min'**
+  String hrPresFileWatchLate(int count, int minutes);
+
+  /// No description provided for @hrPresFileWatchMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the {count} others'**
+  String hrPresFileWatchMore(int count);
+
+  /// No description provided for @hrPresFileWatchLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get hrPresFileWatchLess;
+
+  /// No description provided for @hrPresFileListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance profile · {month}'**
+  String hrPresFileListTitle(String month);
+
+  /// No description provided for @hrPresFileListHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by attendance, lateness or absences; the eye opens the full record.'**
+  String get hrPresFileListHint;
+
+  /// No description provided for @hrPresFileYearListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance month by month'**
+  String get hrPresFileYearListTitle;
+
+  /// No description provided for @hrPresFileYearListHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Each cell = attendance rate of the month. Tap a cell to open the record on that month.'**
+  String get hrPresFileYearListHint;
+
+  /// No description provided for @hrPresFileSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, position, staff number…'**
+  String get hrPresFileSearch;
+
+  /// No description provided for @hrPresFileSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a staff member'**
+  String get hrPresFileSearchLabel;
+
+  /// No description provided for @hrPresFileCategoryTeacherShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Teach.'**
+  String get hrPresFileCategoryTeacherShort;
+
+  /// No description provided for @hrPresFileCategoryAdministrativeShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin.'**
+  String get hrPresFileCategoryAdministrativeShort;
+
+  /// No description provided for @hrPresFileCategorySupportShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Supp.'**
+  String get hrPresFileCategorySupportShort;
+
+  /// No description provided for @hrPresFileSort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get hrPresFileSort;
+
+  /// No description provided for @hrPresFileSortName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get hrPresFileSortName;
+
+  /// No description provided for @hrPresFileSortRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance'**
+  String get hrPresFileSortRate;
+
+  /// No description provided for @hrPresFileSortFlip.
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse the sort order'**
+  String get hrPresFileSortFlip;
+
+  /// No description provided for @hrPresFileSortAscending.
+  ///
+  /// In en, this message translates to:
+  /// **'{column}, sorted ascending'**
+  String hrPresFileSortAscending(String column);
+
+  /// No description provided for @hrPresFileSortDescending.
+  ///
+  /// In en, this message translates to:
+  /// **'{column}, sorted descending'**
+  String hrPresFileSortDescending(String column);
+
+  /// No description provided for @hrPresFileColAgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff member'**
+  String get hrPresFileColAgent;
+
+  /// No description provided for @hrPresFileColProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get hrPresFileColProfile;
+
+  /// No description provided for @hrPresFileColYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get hrPresFileColYear;
+
+  /// No description provided for @hrPresFileColYearShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Yr'**
+  String get hrPresFileColYearShort;
+
+  /// No description provided for @hrPresFileLateNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get hrPresFileLateNone;
+
+  /// No description provided for @hrPresFileAbsenceNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get hrPresFileAbsenceNone;
+
+  /// No description provided for @hrPresFileCardAbsences.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 absence} other{{count} absences}}'**
+  String hrPresFileCardAbsences(int count);
+
+  /// No description provided for @hrPresFileOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the record of {name}'**
+  String hrPresFileOpen(String name);
+
+  /// No description provided for @hrPresFileHeatCell.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {month}: {pct}% attendance'**
+  String hrPresFileHeatCell(String name, String month, int pct);
+
+  /// No description provided for @hrPresFileHeatHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'≥ 97%'**
+  String get hrPresFileHeatHigh;
+
+  /// No description provided for @hrPresFileHeatGood.
+  ///
+  /// In en, this message translates to:
+  /// **'90–96%'**
+  String get hrPresFileHeatGood;
+
+  /// No description provided for @hrPresFileHeatFair.
+  ///
+  /// In en, this message translates to:
+  /// **'80–89%'**
+  String get hrPresFileHeatFair;
+
+  /// No description provided for @hrPresFileHeatLow.
+  ///
+  /// In en, this message translates to:
+  /// **'< 80%'**
+  String get hrPresFileHeatLow;
+
+  /// No description provided for @hrPresFileHeatEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'nothing marked'**
+  String get hrPresFileHeatEmpty;
+
+  /// No description provided for @hrPresFileLegendPresence.
+  ///
+  /// In en, this message translates to:
+  /// **'Present'**
+  String get hrPresFileLegendPresence;
+
+  /// No description provided for @hrPresFileLegendLateBar.
+  ///
+  /// In en, this message translates to:
+  /// **'Late'**
+  String get hrPresFileLegendLateBar;
+
+  /// No description provided for @hrPresFileLegendAbsence.
+  ///
+  /// In en, this message translates to:
+  /// **'Absent'**
+  String get hrPresFileLegendAbsence;
+
+  /// No description provided for @hrPresFileShareA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'{present}% on time, {late}% late, {absent}% absent'**
+  String hrPresFileShareA11y(int present, int late, int absent);
+
+  /// No description provided for @hrPresFileHolidayMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No school day this month. Go back to the current month or switch to the yearly view.'**
+  String get hrPresFileHolidayMessage;
+
+  /// No description provided for @hrPresFileCurrentMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Current month'**
+  String get hrPresFileCurrentMonth;
+
+  /// No description provided for @hrPresFileEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No staff'**
+  String get hrPresFileEmptyTitle;
+
+  /// No description provided for @hrPresFileEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The staff file is empty.'**
+  String get hrPresFileEmptyMessage;
+
+  /// No description provided for @hrPresFileNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the search, the category or the selected profile.'**
+  String get hrPresFileNoMatch;
+
+  /// No description provided for @hrPresFileClearProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the {profile} filter'**
+  String hrPresFileClearProfile(String profile);
+
   /// No description provided for @hrPresRegValidatedCounts.
   ///
   /// In en, this message translates to:

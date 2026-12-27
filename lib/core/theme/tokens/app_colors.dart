@@ -672,6 +672,11 @@ class AppColors {
   static const presenceProfileRegularBorder = Color(0xFFBFD3E1);
   static const presenceProfileRegularInk = bleuArdoise; // 8,0:1 sur son voile
 
+  /// RH · Présences ▸ Fiche individuelle : les cases 90–96 % et 80–89 % de
+  /// l'année, sous une encre bleu nuit (≥ 7:1).
+  static const hrPresFileHeatGood = Color(0xFF9BC2A5);
+  static const hrPresFileHeatFair = Color(0xFFE0AC4F);
+
   /// Le bandeau du jour : un dégradé d'ardoise profonde, et son filet
   /// terre cuite → or → vert.
   static const presenceMarkBannerStart = Color(0xFF0E2D42);
