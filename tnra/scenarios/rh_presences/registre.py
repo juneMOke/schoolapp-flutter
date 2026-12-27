@@ -212,6 +212,8 @@ def rj19(a):
     montre(a, "Refusé : jour déjà validé", delai=120)
     a.verifie((pointage(a, "lokwa") or {}).get("status") in (None, "NONE"), "Le pointage refusé est au serveur.")
     verrou_ailleurs("REOPEN_DAY", motif="Reprise du registre")
+    # Page ouverte, la réouverture se lit au cycle complet (~15 min) ; rouvrir la page la lit aussitôt.
+    _liste(a)
     a.attendre(lambda: (pointage(a, "lokwa") or {}).get("status") in ("PRESENT", "RETARD"),
                "le pointage gardé, reparti après la réouverture", 120)
     montre(a, "Valider le rapport", delai=120)
