@@ -24,8 +24,9 @@ def et1(a):
     montre(a, "ÉQUIPE ETEELO · SUIVI DES ÉCOLES", "Bonjour, Grâce",
            f"24 écoles clientes · {nombre(page['totals']['students'])} élèves", "Nouvelle école")
     vus = lit(a)
-    for etat, mot in ETATS.items():
+    for (etat, mot), prevu in zip(ETATS.items(), (14, 8, 2)):
         n = sum(s["state"] == etat for s in page["schools"])
+        a.verifie(n == prevu, f"« {mot} » : le serveur en compte {n}, le jeu en prévoit {prevu}.")
         rang = vus.index(mot)
         a.verifie(vus[rang + 1] == str(n), f"« {mot} » : {vus[rang + 1]} à l'écran, {n} au serveur.")
 

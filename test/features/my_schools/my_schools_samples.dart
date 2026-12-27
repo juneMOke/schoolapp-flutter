@@ -149,7 +149,9 @@ Map<String, dynamic> dashboardJson() => {
           'date': '2026-12-10',
         }),
         issueJson('EXPENSES_TO_APPROVE', 'TODO', 'MONEY', {'count': 3}),
-        issueJson('REPORT_CARDS_READY', 'TODO', 'PEDAGOGY', {'stage': 'S1'}),
+        issueJson('REPORT_CARDS_READY', 'TODO', 'PEDAGOGY', {
+          'stage': '1er trimestre',
+        }),
       ],
     ),
     _figures(
@@ -171,7 +173,7 @@ Map<String, dynamic> dashboardJson() => {
         issueJson('EXPENSES_TO_APPROVE', 'TODO', 'MONEY', {'count': 1}),
         issueJson('EXAM_GRADES_LOW', 'TODO', 'PEDAGOGY', {
           'percent': 52,
-          'stage': 'S1',
+          'stage': '1er trimestre',
         }),
       ],
     ),
@@ -185,7 +187,7 @@ Map<String, dynamic> dashboardJson() => {
       issues: [
         issueJson('EXAM_GRADES_LOW', 'TODO', 'PEDAGOGY', {
           'percent': 38,
-          'stage': 'S1',
+          'stage': '1er trimestre',
         }),
       ],
     ),
@@ -273,10 +275,10 @@ Map<String, dynamic> fullDashboardJson({String period = 'CURRENT_MONTH'}) {
       'results': {
         'gradesPercent': r.$11,
         'gradesLevel': level(r.$11, 90, 60),
-        'stage': 'S1',
+        'stage': '1er trimestre',
         'successPercent': r.$12 == 0 ? null : r.$12,
         'successLevel': r.$12 == 0 ? null : level(r.$12, 70, 50),
-        'lastSealedStage': r.$12 == 0 ? null : 'P2',
+        'lastSealedStage': r.$12 == 0 ? null : 'Période 2',
       },
       'incidents': {'month': r.$13, 'open': 0, 'level': null},
       'monthly': [
