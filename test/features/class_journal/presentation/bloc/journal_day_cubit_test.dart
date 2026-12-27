@@ -143,12 +143,12 @@ void main() {
       final cubit = JournalDayCubit(
         load: load,
         source: source,
-        closedDayOf: (day) async => day == today ? holiday : null,
+        closedDayOf: (day) async => day == today ? [holiday] : [],
       );
       await cubit.start(year);
-      expect((cubit.state as JournalDayReady).closedBy, holiday);
+      expect((cubit.state as JournalDayReady).closedBy, [holiday]);
       await cubit.previous();
-      expect((cubit.state as JournalDayReady).closedBy, isNull);
+      expect((cubit.state as JournalDayReady).closedBy, isEmpty);
       await cubit.close();
     },
   );
@@ -161,7 +161,7 @@ void main() {
     );
     await cubit.start(year);
     expect(cubit.state, isA<JournalDayReady>());
-    expect((cubit.state as JournalDayReady).closedBy, isNull);
+    expect((cubit.state as JournalDayReady).closedBy, isEmpty);
     await cubit.close();
   });
 }

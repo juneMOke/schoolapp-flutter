@@ -4,21 +4,18 @@ import 'package:school_app_flutter/features/school_calendar/data/local/calendar_
 import 'package:school_app_flutter/features/school_calendar/data/local/calendar_reference_dao.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_element.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
-import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_scope.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/services/calendar_closed_days.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/services/calendar_replacements.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/services/school_year_label.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 
-/// Le jour fermé pour **toute l'école** (E13) : un jour férié ou des
-/// vacances du calendrier **publié**, de portée « l'école ». Mon journal le
-/// dit (« Pas de cours ») sans rien refuser — un rattrapage reste possible.
-/// Un congé d'un seul cycle ne ferme pas la journée d'un enseignant qui a
-/// cours ailleurs.
+/// Les jours où l'école n'a cours pour **aucun** cycle, d'après le calendrier
+/// **publié** : une seule règle ([CalendarClosedDays]) pour le registre du
+/// personnel ([closedDays]) et pour Mon journal ([closingOf]).
 ///
-/// Le registre du personnel ferme **aussi** les jours où chaque cycle est en
-/// congé ([closedDays]) ; Mon journal garde la portée « l'école » seule
-/// ([closingOf]).
+/// Mon journal le dit (« Pas de cours », E13) sans rien refuser — un
+/// rattrapage reste possible. Un congé d'un seul cycle ne ferme pas la journée
+/// d'un enseignant qui a cours ailleurs.
 class SchoolClosedDayReader {
   final DatabaseExecutor _db;
   final String? Function() _schoolId;
@@ -26,26 +23,26 @@ class SchoolClosedDayReader {
   const SchoolClosedDayReader(this._db, {required String? Function() schoolId})
     : _schoolId = schoolId;
 
-  static const _closing = [
-    CalendarNature.publicHoliday,
-    CalendarNature.holidayBreak,
-  ];
-
-  /// L'élément qui ferme [day] (jour civil), le férié avant les vacances ;
-  /// `null` si l'école a cours, ou sans calendrier publié.
-  Future<CalendarElement?> closingOf(DateTime day) async {
+  /// Ce qui ferme [day] (jour civil), les fériés avant les congés ; vide si
+  /// un cycle a cours, ou sans calendrier publié.
+  Future<List<CalendarElement>> closingOf(DateTime day) async {
     final date = CalendarDays.of(day);
-    final calendar = (await _published()).where(
-      (c) => CalendarDays.within(date, c.startDate, c.endDate),
+    final calendar = (await _published())
+        .where((c) => CalendarDays.within(date, c.startDate, c.endDate))
+        .firstOrNull;
+    if (calendar == null) return const [];
+    final year = (await _years())
+        .where(
+          (y) =>
+              y.label == calendar.yearLabel &&
+              CalendarDays.within(date, y.start, y.end),
+        )
+        .firstOrNull;
+    return CalendarClosedDays.closingOf(
+      date,
+      elements: await _elementsOf(calendar),
+      cycles: year == null ? const [] : await _cyclesOf(year.id),
     );
-    if (calendar.isEmpty) return null;
-    final closings = await _closingsOf(calendar.first);
-    for (final nature in _closing) {
-      for (final e in closings) {
-        if (e.nature == nature && e.covers(date)) return e;
-      }
-    }
-    return null;
   }
 
   /// Tous les jours des années scolaires où aucun cycle n'a cours
@@ -115,12 +112,6 @@ class SchoolClosedDayReader {
       _db,
     ).calendars(_schoolId() ?? ''))
       if (c.isPublished) c,
-  ];
-
-  /// Les fériés et vacances de portée « l'école » de [calendar].
-  Future<List<CalendarElement>> _closingsOf(SchoolCalendar calendar) async => [
-    for (final e in await _elementsOf(calendar))
-      if (_closing.contains(e.nature) && e.scope is SchoolScope) e,
   ];
 
   /// Les cycles de l'année [yearId]. Le référentiel les apporte avec leur
