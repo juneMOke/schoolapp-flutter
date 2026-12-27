@@ -19074,11 +19074,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrPresRegToJustify => 'to justify';
+  String get hrPresRegToJustify => 'to excuse';
 
   @override
   String hrPresRegJustifiedBy(String reason) {
-    return 'justified ($reason)';
+    return 'excused ($reason)';
   }
 
   @override
@@ -19099,7 +19099,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrPresRegPutBack => 'Put back to mark';
 
   @override
-  String get hrPresRegJustify => 'Justify';
+  String get hrPresRegJustify => 'Excuse';
 
   @override
   String get hrPresRegNobodyYet =>
@@ -19110,7 +19110,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String hrPresRegAbsentJustified(String reason) {
-    return 'Justified · $reason';
+    return 'Excused · $reason';
   }
 
   @override
@@ -19122,11 +19122,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrPresRegAbsentQuestion => 'Is the absence justified?';
+  String get hrPresRegAbsentQuestion => 'Is the absence excused?';
 
   @override
   String get hrPresRegAbsentWithReason =>
-      'Justified absence: nothing deducted from pay.';
+      'Excused absence: nothing deducted from pay.';
 
   @override
   String get hrPresRegAbsentNoReason =>
@@ -19136,7 +19136,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrPresRegConfirmUnjustified => 'Absent · unexcused';
 
   @override
-  String get hrPresRegConfirmJustified => 'Absent · justified';
+  String get hrPresRegConfirmJustified => 'Absent · excused';
 
   @override
   String hrPresRegToastPresent(String name) {
@@ -19154,11 +19154,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String hrPresRegToastCleared(String name) {
-    return '$name · to mark';
-  }
-
-  @override
   String hrPresRegToastArrivedAt(String time) {
     return 'Arrived at $time';
   }
@@ -19167,13 +19162,57 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrPresRegToastUndo => 'Undo';
 
   @override
+  String get hrPresRegLoading => 'Loading the daily register';
+
+  @override
+  String hrPresRegToastLateAt(String time, int minutes) {
+    return 'Arrived at $time ($minutes min)';
+  }
+
+  @override
+  String get hrPresRegToastUnjustified =>
+      'Unexcused: counts in this month’s deduction';
+
+  @override
+  String get hrPresRegToastSending => 'Sending to the server';
+
+  @override
+  String get hrPresRegToastStored => 'Stored on the tablet';
+
+  @override
+  String get hrPresRegToastReportSending => 'Being sent to the server';
+
+  @override
+  String get hrPresRegToastReportStored =>
+      'Saved on the tablet · will be sent once back online';
+
+  @override
+  String get hrPresRegToastReopened => 'Report reopened';
+
+  @override
+  String get hrPresRegToastReopenedDetail => 'Attendance can be edited again';
+
+  @override
+  String get hrPresRegToastFrozen => 'Daily report validated';
+
+  @override
+  String get hrPresRegToastFrozenDetail =>
+      'Reopen the report to change attendance';
+
+  @override
+  String get hrPresRegToastJustified => 'Excuse saved';
+
+  @override
+  String get hrPresRegToastJustificationRemoved => 'Excuse removed';
+
+  @override
   String get hrPresRegColAgent => 'Agent · times';
 
   @override
   String get hrPresRegColStatus => 'Status';
 
   @override
-  String get hrPresRegColLate => 'Lateness · justification';
+  String get hrPresRegColLate => 'Lateness · excuse';
 
   @override
   String get hrPresRegLegend => 'Tap a status (tap again to clear it):';
@@ -19186,7 +19225,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String hrPresRegRowJustified(String reason) {
-    return 'Justified · $reason';
+    return 'Excused · $reason';
   }
 
   @override

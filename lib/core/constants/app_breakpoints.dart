@@ -286,6 +286,14 @@ class AppBreakpoints {
   /// se tiennent à droite du texte.
   static const double hrRegisterValidatedRowMin = 640.0;
 
+  /// En dessous, les gestes d'un agent arrivé passent sous son nom, qui sinon
+  /// se casse mot à mot.
+  static const double hrRegisterArrivalActionsMin = 480.0;
+
+  /// Au-dessus, le bandeau du registre écrit son avancement sur une ligne à
+  /// côté du jour, de l'horaire et des gestes ; en dessous, sur deux.
+  static const double hrRegisterBannerRoomyMin = 1240.0;
+
   /// RH · Présences ▸ Tableau de bord : deux cartes côte à côte dès que
   /// chacune garde 380 dp.
   static const double hrPresDashTwoColumnsMin = 776.0;

@@ -289,4 +289,12 @@ class AppMotion {
   static const Duration hrPresFileDay = Duration(milliseconds: 320);
   static const Duration hrPresFileDayStep = Duration(milliseconds: 22);
   static const Duration hrPresFileHeat = Duration(milliseconds: 400);
+
+  /// RH · Présences ▸ Registre (§6.2) : le voile balaie la ligne ([standard]),
+  /// puis elle part ; la pastille d'un statut éclot, une vague traverse la
+  /// ligne ; « Tout le monde est pointé » éclot.
+  static const Duration hrPresRegLeave = Duration(milliseconds: 300);
+  static const Duration hrPresRegPill = Duration(milliseconds: 380);
+  static const Duration hrPresRegWave = Duration(milliseconds: 600);
+  static const Duration hrPresRegBloom = Duration(milliseconds: 350);
 }

@@ -1594,6 +1594,19 @@ class AppDimensions {
   static const double hrPresRegDayFont = 18;
   static const double hrPresRegHoursStepper = 168;
 
+  /// La hauteur d'une ligne de petit texte, pour un corps de 1.
+  static const double hrPresRegTextLine = 1.25;
+  static const double hrPresRegAvatarRing = 2;
+  static const double hrPresRegBloomFrom = 0.6;
+  static const double hrPresRegBloomGlow = 14;
+
+  /// La vague d'un statut : sa part de la ligne, et sa force.
+  static const double hrPresRegWavePart = 0.45;
+  static const double hrPresRegWaveOpacity = 0.3;
+  static const double hrPresRegGhostButton = 88;
+  static const int hrPresRegGhostRows = 6;
+  static const int hrPresRegGhostArrivals = 4;
+
   // ── RH · Présences — tableau de bord ─────────────────────────────────────
   static const double hrPresDashCardIcon = 34;
   static const double hrPresDashFigure = 34;

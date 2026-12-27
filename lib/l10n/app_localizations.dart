@@ -29777,13 +29777,13 @@ abstract class AppLocalizations {
   /// No description provided for @hrPresRegToJustify.
   ///
   /// In en, this message translates to:
-  /// **'to justify'**
+  /// **'to excuse'**
   String get hrPresRegToJustify;
 
   /// No description provided for @hrPresRegJustifiedBy.
   ///
   /// In en, this message translates to:
-  /// **'justified ({reason})'**
+  /// **'excused ({reason})'**
   String hrPresRegJustifiedBy(String reason);
 
   /// No description provided for @hrPresRegLeftAt.
@@ -29819,7 +29819,7 @@ abstract class AppLocalizations {
   /// No description provided for @hrPresRegJustify.
   ///
   /// In en, this message translates to:
-  /// **'Justify'**
+  /// **'Excuse'**
   String get hrPresRegJustify;
 
   /// No description provided for @hrPresRegNobodyYet.
@@ -29837,7 +29837,7 @@ abstract class AppLocalizations {
   /// No description provided for @hrPresRegAbsentJustified.
   ///
   /// In en, this message translates to:
-  /// **'Justified · {reason}'**
+  /// **'Excused · {reason}'**
   String hrPresRegAbsentJustified(String reason);
 
   /// No description provided for @hrPresRegAbsentUnjustified.
@@ -29855,13 +29855,13 @@ abstract class AppLocalizations {
   /// No description provided for @hrPresRegAbsentQuestion.
   ///
   /// In en, this message translates to:
-  /// **'Is the absence justified?'**
+  /// **'Is the absence excused?'**
   String get hrPresRegAbsentQuestion;
 
   /// No description provided for @hrPresRegAbsentWithReason.
   ///
   /// In en, this message translates to:
-  /// **'Justified absence: nothing deducted from pay.'**
+  /// **'Excused absence: nothing deducted from pay.'**
   String get hrPresRegAbsentWithReason;
 
   /// No description provided for @hrPresRegAbsentNoReason.
@@ -29879,7 +29879,7 @@ abstract class AppLocalizations {
   /// No description provided for @hrPresRegConfirmJustified.
   ///
   /// In en, this message translates to:
-  /// **'Absent · justified'**
+  /// **'Absent · excused'**
   String get hrPresRegConfirmJustified;
 
   /// No description provided for @hrPresRegToastPresent.
@@ -29900,12 +29900,6 @@ abstract class AppLocalizations {
   /// **'{name} · absent'**
   String hrPresRegToastAbsent(String name);
 
-  /// No description provided for @hrPresRegToastCleared.
-  ///
-  /// In en, this message translates to:
-  /// **'{name} · to mark'**
-  String hrPresRegToastCleared(String name);
-
   /// No description provided for @hrPresRegToastArrivedAt.
   ///
   /// In en, this message translates to:
@@ -29917,6 +29911,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Undo'**
   String get hrPresRegToastUndo;
+
+  /// No description provided for @hrPresRegLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the daily register'**
+  String get hrPresRegLoading;
+
+  /// No description provided for @hrPresRegToastLateAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrived at {time} ({minutes} min)'**
+  String hrPresRegToastLateAt(String time, int minutes);
+
+  /// No description provided for @hrPresRegToastUnjustified.
+  ///
+  /// In en, this message translates to:
+  /// **'Unexcused: counts in this month’s deduction'**
+  String get hrPresRegToastUnjustified;
+
+  /// No description provided for @hrPresRegToastSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending to the server'**
+  String get hrPresRegToastSending;
+
+  /// No description provided for @hrPresRegToastStored.
+  ///
+  /// In en, this message translates to:
+  /// **'Stored on the tablet'**
+  String get hrPresRegToastStored;
+
+  /// No description provided for @hrPresRegToastReportSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Being sent to the server'**
+  String get hrPresRegToastReportSending;
+
+  /// No description provided for @hrPresRegToastReportStored.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on the tablet · will be sent once back online'**
+  String get hrPresRegToastReportStored;
+
+  /// No description provided for @hrPresRegToastReopened.
+  ///
+  /// In en, this message translates to:
+  /// **'Report reopened'**
+  String get hrPresRegToastReopened;
+
+  /// No description provided for @hrPresRegToastReopenedDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance can be edited again'**
+  String get hrPresRegToastReopenedDetail;
+
+  /// No description provided for @hrPresRegToastFrozen.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily report validated'**
+  String get hrPresRegToastFrozen;
+
+  /// No description provided for @hrPresRegToastFrozenDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen the report to change attendance'**
+  String get hrPresRegToastFrozenDetail;
+
+  /// No description provided for @hrPresRegToastJustified.
+  ///
+  /// In en, this message translates to:
+  /// **'Excuse saved'**
+  String get hrPresRegToastJustified;
+
+  /// No description provided for @hrPresRegToastJustificationRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Excuse removed'**
+  String get hrPresRegToastJustificationRemoved;
 
   /// No description provided for @hrPresRegColAgent.
   ///
@@ -29933,7 +30005,7 @@ abstract class AppLocalizations {
   /// No description provided for @hrPresRegColLate.
   ///
   /// In en, this message translates to:
-  /// **'Lateness · justification'**
+  /// **'Lateness · excuse'**
   String get hrPresRegColLate;
 
   /// No description provided for @hrPresRegLegend.
@@ -29957,7 +30029,7 @@ abstract class AppLocalizations {
   /// No description provided for @hrPresRegRowJustified.
   ///
   /// In en, this message translates to:
-  /// **'Justified · {reason}'**
+  /// **'Excused · {reason}'**
   String hrPresRegRowJustified(String reason);
 
   /// No description provided for @hrPresRegRowUnjustified.

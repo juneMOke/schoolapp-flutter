@@ -23,6 +23,7 @@ class EtFlash extends StatefulWidget {
     this.delay = AppMotion.flashDelay,
     this.duration = AppMotion.confirm,
     this.borderRadius = BorderRadius.zero,
+    this.playOnMount = false,
   });
 
   final Object? flashId;
@@ -31,6 +32,10 @@ class EtFlash extends StatefulWidget {
   final Duration delay;
   final Duration duration;
   final BorderRadius borderRadius;
+
+  /// Une ligne qui entre dans la liste déjà désignée par [flashId] s'éclaire
+  /// en apparaissant. Éteint par défaut : l'éclat n'attend qu'un changement.
+  final bool playOnMount;
 
   @override
   State<EtFlash> createState() => _EtFlashState();
@@ -47,18 +52,28 @@ class _EtFlashState extends State<EtFlash> with SingleTickerProviderStateMixin {
     curve: AppMotion.easeOut,
   );
   Timer? _timer;
+  bool _started = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    if (widget.playOnMount) _play();
+  }
 
   @override
   void didUpdateWidget(EtFlash old) {
     super.didUpdateWidget(old);
-    if (widget.flashId != null &&
-        widget.flashId != old.flashId &&
-        !etReduceMotion(context)) {
-      _timer?.cancel();
-      _timer = Timer(widget.delay, () {
-        if (mounted) _c.forward(from: 0);
-      });
-    }
+    if (widget.flashId != old.flashId) _play();
+  }
+
+  void _play() {
+    if (widget.flashId == null || etReduceMotion(context)) return;
+    _timer?.cancel();
+    _timer = Timer(widget.delay, () {
+      if (mounted) _c.forward(from: 0);
+    });
   }
 
   @override
