@@ -289,4 +289,9 @@ class AppMotion {
   static const Duration hrPresFileDay = Duration(milliseconds: 320);
   static const Duration hrPresFileDayStep = Duration(milliseconds: 22);
   static const Duration hrPresFileHeat = Duration(milliseconds: 400);
+
+  /// RH · Présences ▸ Tableau de bord (§6.2 M1) : les points de la tendance
+  /// éclosent après le tracé, 70 ms d'écart.
+  static const Duration hrPresDashDot = Duration(milliseconds: 350);
+  static const Duration hrPresDashDotStep = Duration(milliseconds: 70);
 }

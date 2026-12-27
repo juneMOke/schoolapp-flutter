@@ -1179,13 +1179,6 @@ class AppDimensions {
   static const staffAttendanceRecapColSync = 104.0;
   static const staffAttendanceRecapMinWidth = 820.0;
 
-  /// La colonne « Absences et retards » de la fiche d'un agent.
-  static const hrPresenceRecapColAbsences = 168.0;
-
-  /// « Assiduité par agent » : sous cette largeur, la table défile plutôt
-  /// que d'écraser ses six colonnes (7″ et 10″ en portrait).
-  static const hrPresenceStaffTableMinWidth = 760.0;
-
   /// Opacité de la grille d'un jour validé : lisible, visiblement figée.
   static const presenceMarkFrozenOpacity = 0.78;
 
@@ -1572,10 +1565,6 @@ class AppDimensions {
 
   static const hrInsightIconSize = 20.0;
 
-  /// RH · Présences : le texte d'une alerte de tableau de bord ne s'étire pas
-  /// sur tout un poste — l'action se range à sa droite.
-  static const hrPresenceInsightTextMaxWidth = 560.0;
-
   // RH · Présences v2 — Registre du jour.
   static const double hrPresRegRing = 64;
   static const double hrPresRegRingStroke = 7;
@@ -1660,6 +1649,7 @@ class AppDimensions {
   static const double hrPresFileBarMaxWidth = 68;
   static const double hrPresFileIncidentIcon = 30;
   static const double hrPresFileTile = 222;
+  static const double hrPresFileTileLift = 2;
   static const double hrPresFileTileMedallion = 46;
   static const double hrPresFileTileZero = 0.5;
   static const double hrPresFileRowRing = 38;
@@ -3172,6 +3162,9 @@ class AppDimensions {
   /// Survol d'une carte (`EtHoverLift`) et reflet d'un bouton (`EtShine`,
   /// largeur de la bande en part du bouton).
   static const motionHoverLift = 3.0;
+
+  /// L'échelle de départ d'une case qui éclôt (`EtBloom`).
+  static const motionBloomFrom = 0.6;
   static const motionLiftBlur = 22.0;
   static const motionLiftShadowY = 8.0;
   static const motionShineWidth = 0.45;
