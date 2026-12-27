@@ -1,6 +1,10 @@
 import 'package:school_app_flutter/features/staff/domain/repositories/staff_attendance_repository.dart';
 import 'package:school_app_flutter/features/payroll/domain/repositories/payroll_repository.dart';
 import 'package:school_app_flutter/features/school_calendar/data/local/school_closed_day_reader.dart';
+import 'package:school_app_flutter/features/hr_presence/data/local/hr_absence_retention_dao.dart';
+import 'package:school_app_flutter/features/hr_presence/data/repositories/hr_absence_retention_repository_impl.dart';
+import 'package:school_app_flutter/features/hr_presence/domain/repositories/hr_absence_retention_repository.dart';
+import 'package:school_app_flutter/features/hr_presence/domain/usecases/hr_absence_retention_use_cases.dart';
 import 'package:school_app_flutter/features/hr_presence/data/local/hr_presence_local_dao.dart';
 import 'package:school_app_flutter/features/hr_presence/data/local/hr_local_presence_reader.dart';
 import 'package:school_app_flutter/features/auth/data/local/auth_local_dao.dart';
@@ -316,6 +320,14 @@ void registerStaffOffline(GetIt getIt) {
       args: args,
     ),
   );
+  getIt.registerLazySingleton<HrAbsenceRetentionRepository>(
+    () => HrAbsenceRetentionRepositoryImpl(
+      HrAbsenceRetentionDao(getIt<Database>()),
+    ),
+  );
+  getIt.registerFactory<HrAbsenceRetentionUseCases>(
+    () => HrAbsenceRetentionUseCases(getIt<HrAbsenceRetentionRepository>()),
+  );
   getIt.registerFactoryParam<HrPresenceRecapCubit, DateTime?, void>(
     (yearStart, _) => HrPresenceRecapCubit(
       getRecap: getIt<GetHrAttendanceRecapUseCase>(),
@@ -323,6 +335,8 @@ void registerStaffOffline(GetIt getIt) {
       countUnsynced: getIt<CountUnsyncedStaffAttendanceUseCase>(),
       commands: getIt<StaffAttendanceCommands>(),
       signals: getIt<StaffSyncSignals>(),
+      retentions: getIt<HrAbsenceRetentionUseCases>(),
+      schoolId: () => getIt<CurrentUserContext>().schoolId,
       yearStart: yearStart,
     ),
   );

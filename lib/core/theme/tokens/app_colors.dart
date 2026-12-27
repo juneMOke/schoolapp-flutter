@@ -665,6 +665,9 @@ class AppColors {
   static const presenceMarkNoneBorder = Color(0xFFD9D3C7);
   static const presenceMarkNoneInk = textMutedAa;
 
+  /// La fin claire d'une barre de présence du récapitulatif pour la paie.
+  static const hrPresRecapBarEnd = Color(0xFF6FA57E);
+
   /// Le profil « régulier » (RH · Présences §11), le seul sans statut jumeau :
   /// le bleu ardoise neutre des tableaux de bord.
   static const presenceProfileRegular = bleuArdoise;

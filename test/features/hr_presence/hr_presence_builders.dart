@@ -7,6 +7,7 @@ import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_atten
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_profiles.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_recap.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_dashboard.dart';
+import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_presence_source.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_kpis.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_enums.dart';
 
@@ -345,6 +346,11 @@ HrAttendanceRecap recapOf({
   bool withCdf = false,
   HrRecapPayrollStatus payrollStatus = HrRecapPayrollStatus.draft,
   List<HrAttendanceRecapRow>? staff,
+  int unscored = 6,
+  List<HrAttendanceUnscoredDay> unscoredDays = const [],
+  List<HrAttendanceUnjustifiedDay> unjustifiedDays = const [],
+  String? closableFrom,
+  HrPresenceSource source = HrPresenceSource.server,
 }) => HrAttendanceRecap(
   month: month,
   classDays: classDays,
@@ -357,7 +363,11 @@ HrAttendanceRecap recapOf({
   absenceDeductionEnabled: absenceDeductionEnabled,
   workingDays: 22,
   payrollStatus: payrollStatus,
-  unscored: 6,
+  unscored: unscored,
+  unscoredDays: unscoredDays,
+  unjustifiedDays: unjustifiedDays,
+  closableFrom: closableFrom,
+  source: source,
   totals: HrAttendanceRecapTotals(
     presenceRatePct: 92,
     workedMinutes: 2760,
