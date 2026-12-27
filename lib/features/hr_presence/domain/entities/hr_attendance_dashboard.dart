@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_presence_source.dart';
+import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_calendar.dart';
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_agent.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_kpis.dart';
@@ -31,6 +33,17 @@ class HrAttendanceBar extends Equatable {
   final int? presenceRatePct;
   final int? absenceRatePct;
 
+  /// À l'heure, en retard : les deux parts de [presences].
+  final int onTime;
+  final int late;
+
+  /// Jours attendus non pointés — la tuile.
+  final int unscored;
+
+  /// Vacataires à l'heure sous contrat et non pointés : hachurés avec
+  /// [unscored], jamais comptés dans la tuile.
+  final int hourlyUnscored;
+
   const HrAttendanceBar({
     required this.key,
     required this.scored,
@@ -38,9 +51,16 @@ class HrAttendanceBar extends Equatable {
     required this.absences,
     required this.presenceRatePct,
     required this.absenceRatePct,
+    this.onTime = 0,
+    this.late = 0,
+    this.unscored = 0,
+    this.hourlyUnscored = 0,
   });
 
   bool get isEmpty => scored == 0;
+
+  /// La part hachurée de la colonne.
+  int get notScored => unscored + hourlyUnscored;
 
   @override
   List<Object?> get props => [
@@ -50,6 +70,10 @@ class HrAttendanceBar extends Equatable {
     absences,
     presenceRatePct,
     absenceRatePct,
+    onTime,
+    late,
+    unscored,
+    hourlyUnscored,
   ];
 }
 
@@ -84,6 +108,10 @@ class HrAttendanceDashboard extends Equatable {
   /// d'un serveur qui ne l'envoie pas encore.
   final DateTime? situationAt;
 
+  /// Une case par agent et par jour ; `null` au-delà de 31 jours civils.
+  final HrAttendanceCalendar? calendar;
+  final HrPresenceSource source;
+
   const HrAttendanceDashboard({
     required this.from,
     required this.to,
@@ -94,6 +122,8 @@ class HrAttendanceDashboard extends Equatable {
     required this.series,
     required this.staff,
     this.situationAt,
+    this.calendar,
+    this.source = HrPresenceSource.server,
   });
 
   @override
@@ -107,5 +137,7 @@ class HrAttendanceDashboard extends Equatable {
     series,
     staff,
     situationAt,
+    calendar,
+    source,
   ];
 }

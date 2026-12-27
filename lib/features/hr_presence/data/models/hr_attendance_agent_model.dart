@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/features/hr_presence/data/models/hr_attendance_recap_model.dart';
+import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_recap.dart';
 import 'package:school_app_flutter/core/presence/domain/presence_status.dart';
 import 'package:school_app_flutter/features/hr_presence/data/models/hr_attendance_json.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_agent_month.dart';
@@ -25,7 +27,25 @@ abstract final class HrAttendanceAgentModel {
               presenceRatePct: HrAttendanceJson.rate(point, 'presenceRatePct'),
             ),
         ],
+        payEffect: json['payEffect'] == null
+            ? null
+            : _payEffect(HrAttendanceJson.map(json['payEffect'])),
       );
+
+  static HrAttendanceAgentPay? _payEffect(Map<String, dynamic> json) {
+    final pay = HrAttendanceRecapModel.pay(json);
+    if (pay == null) return null;
+    return HrAttendanceAgentPay(
+      pay: pay,
+      workingDays: HrAttendanceJson.count(json, 'workingDays'),
+      unjustifiedAbsences: HrAttendanceJson.count(json, 'unjustifiedAbsences'),
+      workedMinutes: HrAttendanceJson.count(json, 'workedMinutes'),
+      deductionEnabled: json['deductionEnabled'] as bool,
+      payrollStatus: HrRecapPayrollStatus.fromWire(
+        json['payrollStatus'] as String?,
+      ),
+    );
+  }
 
   static HrAttendanceAgentYear yearFromJson(Map<String, dynamic> json) =>
       HrAttendanceAgentYear(

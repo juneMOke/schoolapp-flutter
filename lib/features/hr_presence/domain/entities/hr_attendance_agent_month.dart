@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_presence_source.dart';
+import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_recap.dart';
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/presence/domain/presence_profile.dart';
 import 'package:school_app_flutter/core/presence/domain/presence_status.dart';
@@ -70,6 +72,42 @@ class HrAttendanceTrendPoint extends Equatable {
   List<Object?> get props => [month, presenceRatePct];
 }
 
+/// Ce que la paie du mois fera du pointage d'un agent : sa ligne du
+/// récapitulatif, avec ce qu'il faut pour l'écrire en clair.
+class HrAttendanceAgentPay extends Equatable {
+  final HrAttendanceRecapPay pay;
+
+  /// J, les jours ouvrés du mois : le diviseur de la retenue.
+  final int workingDays;
+
+  /// Les absences que la paie retient, quel que soit le jour.
+  final int unjustifiedAbsences;
+  final int workedMinutes;
+
+  /// La retenue d'absence est-elle active à l'école ?
+  final bool deductionEnabled;
+  final HrRecapPayrollStatus payrollStatus;
+
+  const HrAttendanceAgentPay({
+    required this.pay,
+    required this.workingDays,
+    required this.unjustifiedAbsences,
+    required this.workedMinutes,
+    required this.deductionEnabled,
+    required this.payrollStatus,
+  });
+
+  @override
+  List<Object?> get props => [
+    pay,
+    workingDays,
+    unjustifiedAbsences,
+    workedMinutes,
+    deductionEnabled,
+    payrollStatus,
+  ];
+}
+
 /// Le mois d'un agent (`GET /hr/attendance-stats/staff/{id}?month=`) : le
 /// détail du tableau de bord et la vue mensuelle de la fiche individuelle.
 class HrAttendanceAgentMonth extends Equatable {
@@ -89,6 +127,10 @@ class HrAttendanceAgentMonth extends Equatable {
   /// Les six derniers mois de classe jusqu'à [month].
   final List<HrAttendanceTrendPoint> trend;
 
+  /// `null` pour qui ne voit pas la paie, ou sans ligne de paie.
+  final HrAttendanceAgentPay? payEffect;
+  final HrPresenceSource source;
+
   const HrAttendanceAgentMonth({
     required this.month,
     required this.classDays,
@@ -98,6 +140,8 @@ class HrAttendanceAgentMonth extends Equatable {
     required this.kpis,
     required this.days,
     required this.trend,
+    this.payEffect,
+    this.source = HrPresenceSource.server,
   });
 
   /// Les retards et absences du mois, dans l'ordre des jours.
@@ -116,5 +160,7 @@ class HrAttendanceAgentMonth extends Equatable {
     kpis,
     days,
     trend,
+    payEffect,
+    source,
   ];
 }

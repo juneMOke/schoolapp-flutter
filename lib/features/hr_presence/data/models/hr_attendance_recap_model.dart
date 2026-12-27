@@ -34,6 +34,7 @@ abstract final class HrAttendanceRecapModel {
           totals,
           'unjustifiedAbsences',
         ),
+        lateMinutes: HrAttendanceJson.added(totals, 'lateMinutes'),
         amounts: amounts == null
             ? null
             : [for (final amount in amounts) _amount(amount)],
@@ -54,9 +55,26 @@ abstract final class HrAttendanceRecapModel {
             unscored: HrAttendanceJson.count(row, 'unscored'),
             workedMinutes: HrAttendanceJson.count(row, 'workedMinutes'),
             amount: HrAttendanceJson.money(row['amount']),
-            pay: _pay(row),
+            pay: pay(row),
           ),
       ],
+      unscoredDays: [
+        for (final day in HrAttendanceJson.addedList(json['unscoredDays']))
+          HrAttendanceUnscoredDay(
+            date: day['date'] as String,
+            staffCount: HrAttendanceJson.count(day, 'staffCount'),
+          ),
+      ],
+      unjustifiedDays: [
+        for (final day in HrAttendanceJson.addedList(json['unjustifiedDays']))
+          HrAttendanceUnjustifiedDay(
+            staffMemberId: day['staffMemberId'] as String,
+            date: day['date'] as String,
+            currency: day['currency'] as String?,
+            deductionInCents: _cents(day, 'deductionInCents'),
+          ),
+      ],
+      closableFrom: json['closableFrom'] as String?,
     );
   }
 
@@ -66,7 +84,7 @@ abstract final class HrAttendanceRecapModel {
   /// Les montants d'une ligne : tous `null` sans `hr.pay.read` ou sans ligne
   /// de paie — la devise suffit à le dire. Une devise sans ses montants ne
   /// s'affiche pas en « 0,00 » : la ligne reste sans argent.
-  static HrAttendanceRecapPay? _pay(Map<String, dynamic> row) {
+  static HrAttendanceRecapPay? pay(Map<String, dynamic> row) {
     final currency = row['currency'] as String?;
     final base = _cents(row, 'baseInCents');
     final gross = _cents(row, 'grossInCents');
