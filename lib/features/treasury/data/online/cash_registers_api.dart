@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:school_app_flutter/features/treasury/data/local/treasury_snapshot_store.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/features/treasury/data/wire/treasury_wire.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/cash_adjustment.dart';
@@ -10,16 +11,26 @@ class CashRegistersApi {
   final Dio _dio;
   final Map<String, dynamic> _extras;
 
-  const CashRegistersApi(this._dio, this._extras);
+  /// Garde la liste lue, pour le hors ligne ; `null` sans base locale.
+  final TreasurySnapshotStore? _snapshots;
+
+  const CashRegistersApi(
+    this._dio,
+    this._extras, {
+    TreasurySnapshotStore? snapshots,
+  }) : _snapshots = snapshots;
 
   Options get _options => Options(extra: _extras);
 
   Future<List<RegisterConfig>> list() async {
+    final keep = _snapshots?.keeping(TreasurySnapshotStore.registersKind);
     final response = await _dio.get<Object?>(
       AppConstants.treasuryCashRegistersEndpoint,
       options: _options,
     );
-    return TreasuryWire.registerConfigsFromJson(response.data);
+    final registers = TreasuryWire.registerConfigsFromJson(response.data);
+    await keep?.call(response.data);
+    return registers;
   }
 
   Future<CashRegister> create({
@@ -65,6 +76,14 @@ class CashRegistersApi {
       options: _options,
     );
     return TreasuryWire.adjustmentsFromJson(response.data);
+  }
+
+  Future<Map<TreasuryCurrency, List<int>>> denominations() async {
+    final response = await _dio.get<Object?>(
+      AppConstants.treasuryDenominationsEndpoint,
+      options: _options,
+    );
+    return TreasuryWire.denominationsFromJson(response.data);
   }
 
   static String _adjustments(String registerId) => AppConstants

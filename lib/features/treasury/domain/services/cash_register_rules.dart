@@ -59,6 +59,11 @@ abstract final class CashRegisterRules {
       currency.acceptsCents(newAmountInCents) &&
       isReasonValid(reason);
 
-  static bool isNew(CashRegister register, DateTime now) =>
-      now.difference(register.inServiceAt) < newRegisterWindow;
+  /// Mise en service il y a moins de 7 jours, au calendrier de l'école.
+  static bool isNew(CashRegister register, DateTime today) =>
+      _day(today).difference(_day(register.inServiceOn)) < newRegisterWindow;
+
+  /// En UTC : un jour y fait toujours 24 heures.
+  static DateTime _day(DateTime date) =>
+      DateTime.utc(date.year, date.month, date.day);
 }

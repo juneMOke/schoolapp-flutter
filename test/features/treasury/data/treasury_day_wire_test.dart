@@ -243,4 +243,38 @@ void main() {
       expect((failure! as TreasuryRefusalFailure).closure, isNull);
     },
   );
+
+  test('un reçu annulé dit son motif et si l argent est sorti', () {
+    CashMovement read(Object? cancellation) => TreasuryWire.movementFromJson({
+      'id': 'mv-1',
+      'registerId': 'reg-usd',
+      'currency': 'USD',
+      'cashDay': '2026-10-22',
+      'businessDay': '2026-10-22',
+      'occurredAt': '2026-10-22T09:30:00Z',
+      'direction': 'IN',
+      'amountInCents': 2000,
+      'source': 'FEES',
+      'nature': 'ENTRY',
+      'label': 'Frais de scolarité — Kabongo Mwamba · 6e A',
+      'reference': 'RC-2627-000012',
+      'cancellation': cancellation,
+    });
+    final cancelled = read({
+      'reason': 'Paiement saisi deux fois',
+      'cashReturned': true,
+      'cancelledAt': '2026-10-22T10:00:00Z',
+    }).cancellation!;
+    expect(cancelled.reason, 'Paiement saisi deux fois');
+    expect(cancelled.cashReturned, isTrue);
+    // Un reçu corrigé : le remplaçant garde l'argent, rien n'est affirmé.
+    expect(
+      read({
+        'reason': 'Erreur',
+        'cashReturned': null,
+      }).cancellation!.cashReturned,
+      isNull,
+    );
+    expect(read(null).cancellation, isNull);
+  });
 }

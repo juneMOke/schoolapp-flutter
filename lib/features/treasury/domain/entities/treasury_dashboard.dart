@@ -35,6 +35,10 @@ class RegisterOverview extends Equatable {
 
   /// Les 8 derniers jours de caisse, du plus ancien au plus récent.
   final List<DayBalance> last8Days;
+
+  /// Les jours de caisse des 10 derniers jours civils (8 ou 9 points), que la
+  /// tuile dessine ; [last8Days] d'un serveur plus ancien.
+  final List<DayBalance> recentDays;
   final CashClosure? todayClosure;
 
   const RegisterOverview({
@@ -42,8 +46,12 @@ class RegisterOverview extends Equatable {
     required this.balanceInCents,
     required this.deltaTodayInCents,
     required this.last8Days,
+    List<DayBalance>? recentDays,
     this.todayClosure,
-  });
+  }) : recentDays = recentDays ?? last8Days;
+
+  /// Clôturée aujourd'hui (une clôture rouverte ne compte plus).
+  bool get isClosedToday => todayClosure?.locksRegister ?? false;
 
   @override
   List<Object?> get props => [
@@ -51,6 +59,7 @@ class RegisterOverview extends Equatable {
     balanceInCents,
     deltaTodayInCents,
     last8Days,
+    recentDays,
     todayClosure,
   ];
 }
@@ -65,12 +74,26 @@ class TreasuryOverview extends Equatable {
   /// d'un serveur qui ne l'envoie pas encore.
   final DateTime? situationAt;
 
+  /// Les journées passées restées provisoires, aujourd'hui exclu : la tuile et
+  /// la pastille de l'onglet. `null` d'un serveur qui ne l'envoie pas encore.
+  final int? unclosedPastDays;
+
+  /// Faux le dimanche : la journée affichée est le lundi, elle ne se clôture
+  /// pas encore.
+  final bool? closableToday;
+
   const TreasuryOverview({
     required this.businessDate,
     required this.academicYear,
     required this.registers,
     this.situationAt,
+    this.unclosedPastDays,
+    this.closableToday,
   });
+
+  int get closedToday => registers.where((r) => r.isClosedToday).length;
+
+  bool get dayClosed => registers.isNotEmpty && closedToday == registers.length;
 
   @override
   List<Object?> get props => [
@@ -78,6 +101,8 @@ class TreasuryOverview extends Equatable {
     academicYear,
     registers,
     situationAt,
+    unclosedPastDays,
+    closableToday,
   ];
 }
 
