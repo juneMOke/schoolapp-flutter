@@ -13,13 +13,12 @@ import 'package:school_app_flutter/features/treasury/presentation/widgets/closin
 import 'package:school_app_flutter/features/treasury/presentation/helpers/treasury_tones.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// Les colonnes du tableau « Jour par jour » (B7) : JOURNÉE (130) · une
+/// Les colonnes du tableau « Jour par jour » (B7) : JOURNÉE (190) · une
 /// colonne par caisse (200 au moins) · CLÔTURE (150, à droite). Deux caisses
-/// tiennent en 696 : la période garde son tableau entier à côté du volet de
-/// la journée (`AppBreakpoints.treasuryPeriodSideBySideMin`). Une cellule de
-/// caisse passe sur deux lignes plutôt que de déborder.
+/// tiennent en 756. Une cellule de caisse passe sur deux lignes plutôt que de
+/// déborder.
 abstract final class PeriodDayColumns {
-  static const double day = 130;
+  static const double day = 190;
   static const double register = 200;
   static const double closure = 150;
 
@@ -42,7 +41,6 @@ EteeloColumnTableRow periodDayRow(
   required List<CashRegister> registers,
   required bool isToday,
   required VoidCallback onOpen,
-  bool selected = false,
 }) {
   final l10n = AppLocalizations.of(context)!;
   final cells = [
@@ -54,29 +52,31 @@ EteeloColumnTableRow periodDayRow(
   return EteeloColumnTableRow(
     widths: PeriodDayColumns.widths(registers.length),
     onTap: onOpen,
-    // La journée ouverte à côté, sur un écran large.
-    background: selected ? AppColors.treasuryOpeningSoft : null,
     cells: [
       ConstrainedBox(
         constraints: const BoxConstraints(
           minHeight: AppDimensions.minTouchTarget - 2 * AppSpacing.sm,
         ),
-        child: Wrap(
-          spacing: AppSpacing.sm,
-          runSpacing: AppSpacing.xs,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            Text(
-              capitalizeFirst(l10n.treasuryDayShort(row.day)),
-              style: AppTypography.titleSmall,
-            ),
-            if (isToday)
-              _Tag(
-                label: l10n.treasuryToday,
-                ink: AppColors.surfaceRaised,
-                fill: AppColors.terreCuite,
+        child: Align(
+          alignment: AlignmentDirectional.centerStart,
+          heightFactor: 1,
+          child: Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.xs,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(
+                capitalizeFirst(l10n.treasuryDayWeekday(row.day)),
+                style: AppTypography.titleSmall,
               ),
-          ],
+              if (isToday)
+                _Tag(
+                  label: l10n.treasuryToday,
+                  ink: AppColors.surfaceRaised,
+                  fill: AppColors.terreCuite,
+                ),
+            ],
+          ),
         ),
       ),
       for (final register in registers)

@@ -1,40 +1,50 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_column_table.dart';
-import 'package:school_app_flutter/core/constants/app_colors.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/cash_report.dart';
 import 'package:school_app_flutter/features/treasury/presentation/helpers/treasury_tones.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/reports/report_format_buttons.dart';
+import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_badge.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Les colonnes du tableau des rapports (A5) : RAPPORT (le reste, 220 au
 /// moins) · PÉRIODE COUVERTE · STATUT · CONSULTER (à droite).
 abstract final class ReportColumns {
-  static const List<double?> widths = [
+  static List<double?> widths({required bool period, bool wide = false}) => [
     null,
-    AppDimensions.treasuryReportPeriodWidth,
-    AppDimensions.treasuryReportStatusWidth,
+    if (period)
+      wide
+          ? AppDimensions.treasuryReportPeriodWideWidth
+          : AppDimensions.treasuryReportPeriodWidth,
+    wide
+        ? AppDimensions.treasuryReportStatusWideWidth
+        : AppDimensions.treasuryReportStatusWidth,
     AppDimensions.treasuryReportConsultWidth,
   ];
 
-  static const double minWidth =
+  static double minWidth({required bool period}) =>
       AppDimensions.treasuryReportTitleMinWidth +
-      AppDimensions.treasuryReportPeriodWidth +
+      (period ? AppDimensions.treasuryReportPeriodWidth : 0) +
       AppDimensions.treasuryReportStatusWidth +
       AppDimensions.treasuryReportConsultWidth +
-      2 * AppSpacing.sm;
+      2 * AppSpacing.lg;
 
-  static List<String> headers(AppLocalizations l10n) => [
-    l10n.treasuryReportColReport,
-    l10n.treasuryReportColPeriod,
-    l10n.treasuryReportColStatus,
-    l10n.treasuryReportColConsult,
-  ];
+  static List<String> headers(AppLocalizations l10n, {required bool period}) =>
+      [
+        l10n.treasuryReportColReport,
+        if (period) l10n.treasuryReportColPeriod,
+        l10n.treasuryReportColStatus,
+        l10n.treasuryReportColConsult,
+      ];
+
+  /// Le liseré : vert définitif, ocre provisoire.
+  static Color accentOf(CashReport report) =>
+      report.isFinal ? AppColors.treasuryCdfInk : AppColors.orDoux;
 
   static IconData iconOf(CashReportKind kind) => switch (kind) {
     CashReportKind.daily => Icons.schedule,
@@ -51,30 +61,48 @@ EteeloColumnTableRow reportRow(
   BuildContext context, {
   required CashReport report,
   required bool isToday,
-  required VoidCallback onOpen,
+  required VoidCallback? onOpen,
+  bool showPeriod = true,
+  bool wide = false,
 }) {
   final l10n = AppLocalizations.of(context)!;
   final period = report.from == report.to
       ? l10n.treasuryReportDay(report.from)
       : l10n.treasuryRangeLabel(report.from, report.to);
   return EteeloColumnTableRow(
-    widths: ReportColumns.widths,
+    widths: ReportColumns.widths(period: showPeriod, wide: wide),
+    padding: const EdgeInsets.symmetric(
+      horizontal: AppSpacing.lg,
+      vertical: AppDimensions.treasuryReportRowPadding,
+    ),
     onTap: onOpen,
+    // Le liseré dit le statut avant qu'on lise la pastille.
+    accent: ReportColumns.accentOf(report),
+    hoverBackground: AppColors.surfaceAlt,
+    focusOutline: AppColors.orDoux,
     cells: [
       _TitleCell(report: report, isToday: isToday),
-      Text(
-        report.inProgress && report.kind != CashReportKind.daily
-            ? '$period ${l10n.treasuryReportUntilToday}'
-            : period,
-        style: AppTypography.bodySmall.copyWith(color: AppColors.textSecondary),
-      ),
+      if (showPeriod)
+        Text(
+          report.inProgress && report.kind != CashReportKind.daily
+              ? '$period ${l10n.treasuryReportUntilToday}'
+              : period,
+          style: AppTypography.bodySmall.copyWith(
+            color: AppColors.textSecondary,
+          ),
+        ),
       Align(
         alignment: AlignmentDirectional.centerStart,
-        child: _StatusCell(report: report),
+        child: ReportStatusCell(report: report),
       ),
       Align(
         alignment: AlignmentDirectional.centerEnd,
-        child: ReportFormatButtons(reportId: report.id, title: report.title),
+        child: ReportFormatButtons(
+          reportId: report.id,
+          title: report.title,
+          eye: true,
+          enabled: onOpen != null,
+        ),
       ),
     ],
   );
@@ -92,7 +120,9 @@ class _TitleCell extends StatelessWidget {
     final running = !report.isFinal;
     return ConstrainedBox(
       constraints: const BoxConstraints(
-        minHeight: AppDimensions.treasuryReportRowMinHeight - 2 * AppSpacing.sm,
+        minHeight:
+            AppDimensions.treasuryReportRowMinHeight -
+            2 * AppDimensions.treasuryReportRowPadding,
       ),
       child: Row(
         children: [
@@ -137,10 +167,11 @@ class _TitleCell extends StatelessWidget {
                       style: AppTextStyles.codeMuted,
                     ),
                     if (isToday)
-                      _Badge(
+                      TreasuryBadge(
                         label: l10n.treasuryToday,
                         ink: AppColors.surfaceRaised,
                         fill: AppColors.terreCuite,
+                        dense: true,
                       ),
                   ],
                 ),
@@ -153,17 +184,17 @@ class _TitleCell extends StatelessWidget {
   }
 }
 
-class _StatusCell extends StatelessWidget {
+class ReportStatusCell extends StatelessWidget {
   final CashReport report;
 
-  const _StatusCell({required this.report});
+  const ReportStatusCell({super.key, required this.report});
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final provisional = !report.isFinal;
     final tone = provisional ? TreasuryTones.pending : TreasuryTones.inflow;
-    final status = _Badge(
+    final status = TreasuryBadge(
       icon: provisional ? Icons.schedule : Icons.check,
       label: !provisional
           ? l10n.treasuryReportFinal
@@ -185,7 +216,7 @@ class _StatusCell extends StatelessWidget {
         if (report.archived)
           _Hint(
             message: l10n.treasuryReportArchivedHint,
-            child: _Badge(
+            child: TreasuryBadge(
               icon: Icons.inventory_2_outlined,
               label: l10n.treasuryReportArchived,
               ink: AppColors.textSecondary,
@@ -213,55 +244,4 @@ class _Hint extends StatelessWidget {
     showDuration: AppMotion.tooltipShowDuration,
     child: child,
   );
-}
-
-class _Badge extends StatelessWidget {
-  final String label;
-  final Color ink;
-  final Color fill;
-  final Color? border;
-  final IconData? icon;
-
-  const _Badge({
-    required this.label,
-    required this.ink,
-    required this.fill,
-    this.border,
-    this.icon,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final glyph = icon;
-    final border = this.border;
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.sm,
-        vertical: AppSpacing.xs / 2,
-      ),
-      decoration: BoxDecoration(
-        color: fill,
-        border: border == null ? null : Border.all(color: border),
-        borderRadius: AppRadius.brPill,
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (glyph != null) ...[
-            Icon(glyph, size: AppSpacing.md, color: ink),
-            const SizedBox(width: AppSpacing.xs),
-          ],
-          Flexible(
-            child: Text(
-              label,
-              style: AppTypography.labelSmall.copyWith(
-                color: ink,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 }

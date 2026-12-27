@@ -26,11 +26,10 @@ class ClosingScopeTabs extends StatelessWidget {
     return Align(
       alignment: Alignment.centerLeft,
       child: SegmentedTabFilter<ClosingScope>(
-        style: TreasuryTones.filter,
+        style: TreasuryTones.filterOf(short: compact),
         semanticsLabel: l10n.treasuryScopeLabel,
         selected: scope,
         onSelected: onChanged,
-        expand: compact,
         options: [
           SegmentedTabOption(
             label: compact ? l10n.treasuryScopeDayShort : l10n.treasuryScopeDay,

@@ -12,6 +12,7 @@ import 'package:school_app_flutter/features/treasury/presentation/bloc/register_
 import 'package:school_app_flutter/features/treasury/presentation/helpers/treasury_failure_text.dart';
 import 'package:school_app_flutter/features/treasury/presentation/helpers/treasury_format.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 
 /// L'historique déplié d'une caisse : chaque ajustement avec son écart signé,
 /// son numéro, son motif, sa date et son auteur — le plus récent en tête.
@@ -82,25 +83,26 @@ class _AdjustmentRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final up = adjustment.deltaInCents > 0;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+    final ink = up ? AppColors.success : AppColors.error;
+    return Container(
+      margin: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+      padding: const EdgeInsets.all(AppSpacing.sm + 2),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceAlt,
+        border: Border.all(color: AppColors.border),
+        borderRadius: AppRadius.brMd,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(
-                up ? Icons.trending_up : Icons.trending_down,
-                size: AppSpacing.lg,
-                color: up ? AppColors.success : AppColors.error,
-              ),
-              const SizedBox(width: AppSpacing.xs),
               Text(
                 TreasuryFormat.signedMoney(adjustment.deltaInCents, currency),
                 softWrap: false,
                 style: AppTextStyles.moneyTabular.copyWith(
                   fontWeight: FontWeight.w600,
-                  color: up ? AppColors.success : AppColors.error,
+                  color: ink,
                 ),
               ),
               const SizedBox(width: AppSpacing.sm),
@@ -109,6 +111,7 @@ class _AdjustmentRow extends StatelessWidget {
                 child: Text(
                   adjustment.number,
                   maxLines: 1,
+                  textAlign: TextAlign.end,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.codeMuted,
                 ),

@@ -1,22 +1,25 @@
 import 'package:dartz/dartz.dart' show Either;
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/dialogs/eteelo_form_dialog.dart';
-import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/cash_adjustment.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/cash_register.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/treasury_refusal.dart';
 import 'package:school_app_flutter/features/treasury/domain/services/cash_register_rules.dart';
-import 'package:school_app_flutter/features/treasury/presentation/helpers/treasury_failure_text.dart';
 import 'package:school_app_flutter/features/treasury/presentation/helpers/treasury_format.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_amount_field.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/registers/adjust_amount_summary.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_button.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
+import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_failure_note.dart';
+import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_form_parts.dart';
+import 'package:school_app_flutter/features/treasury/presentation/widgets/registers/banknote_count.dart';
+import 'package:school_app_flutter/features/treasury/presentation/widgets/registers/register_amount_entry.dart';
+import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_note.dart';
+import 'package:school_app_flutter/features/treasury/presentation/helpers/treasury_tones.dart';
 
 /// Ce que la modale envoie : le montant actuel **qu'elle a montré**, le
 /// nouveau, le motif. Rend l'ajustement, ou l'échec.
@@ -33,16 +36,26 @@ Future<CashAdjustment?> showRegisterAdjustDialog(
   BuildContext context, {
   required RegisterConfig config,
   required RegisterAdjust onAdjust,
-}) => EteeloFormDialog.show<CashAdjustment>(
+  required BanknotesLoader banknotes,
+}) => showKubaPopin<CashAdjustment>(
   context,
-  _RegisterAdjustDialog(config: config, onAdjust: onAdjust),
+  _RegisterAdjustDialog(
+    config: config,
+    onAdjust: onAdjust,
+    banknotes: banknotes,
+  ),
 );
 
 class _RegisterAdjustDialog extends StatefulWidget {
   final RegisterConfig config;
   final RegisterAdjust onAdjust;
+  final BanknotesLoader banknotes;
 
-  const _RegisterAdjustDialog({required this.config, required this.onAdjust});
+  const _RegisterAdjustDialog({
+    required this.config,
+    required this.onAdjust,
+    required this.banknotes,
+  });
 
   @override
   State<_RegisterAdjustDialog> createState() => _RegisterAdjustDialogState();
@@ -56,6 +69,7 @@ class _RegisterAdjustDialogState extends State<_RegisterAdjustDialog> {
     text: TreasuryAmountField.formatForInput(_current),
   );
   final _reason = TextEditingController();
+  var _byNotes = false;
   var _showErrors = false;
   var _saving = false;
   Failure? _failure;
@@ -82,6 +96,7 @@ class _RegisterAdjustDialogState extends State<_RegisterAdjustDialog> {
   );
 
   Future<void> _save() async {
+    if (_saving) return;
     final next = _newAmount;
     if (!_valid || next == null) {
       setState(() => _showErrors = true);
@@ -126,10 +141,12 @@ class _RegisterAdjustDialogState extends State<_RegisterAdjustDialog> {
     final reasonTooShort =
         _showErrors && !CashRegisterRules.isReasonValid(_reason.text);
     final VoidCallback? submit = _saving || !_valid ? null : _save;
-    return EteeloFormDialog(
+    final next = _newAmount;
+    return KubaPopin(
       onSubmit: submit,
-      maxWidth: AppDimensions.treasuryRegisterModalMaxWidth,
-      eyebrow: l10n.treasuryFormEyebrow,
+      locked: _saving,
+      width: AppDimensions.treasuryRegisterModalMaxWidth,
+      overtitle: l10n.treasuryFormEyebrow,
       title: l10n.treasuryAdjustTitle(_register.name),
       body: Column(
         mainAxisSize: MainAxisSize.min,
@@ -142,100 +159,83 @@ class _RegisterAdjustDialogState extends State<_RegisterAdjustDialog> {
           ),
           if (movedFrom != null) ...[
             const SizedBox(height: AppSpacing.sm),
-            _Message(
-              text: l10n.treasuryAdjustExpectedChanged(
-                TreasuryFormat.money(movedFrom, currency),
-                TreasuryFormat.money(_current, currency),
+            Semantics(
+              liveRegion: true,
+              child: TreasuryNote(
+                icon: Icons.sync_problem_outlined,
+                tone: TreasuryTones.pending,
+                text: l10n.treasuryAdjustExpectedChanged(
+                  TreasuryFormat.money(movedFrom, currency),
+                  TreasuryFormat.money(_current, currency),
+                ),
               ),
-              color: AppColors.financeCrossedAccent,
             ),
           ],
           const SizedBox(height: AppSpacing.lg),
-          TreasuryAmountField(
+          RegisterAmountEntry(
             controller: _amount,
             label: l10n.treasuryAdjustActual,
             currency: currency,
+            loader: widget.banknotes,
+            byNotes: _byNotes,
+            onMode: (byNotes) => setState(() => _byNotes = byNotes),
             enabled: !_saving && !closed,
             showError: _showErrors,
-            onChanged: (_) => setState(() {}),
+            onChanged: () => setState(() {}),
           ),
+          if (next != null && next != _current) ...[
+            const SizedBox(height: AppSpacing.lg),
+            AdjustDeltaBanner(delta: next - _current, currency: currency),
+          ],
           const SizedBox(height: AppSpacing.lg),
           EteeloTextInput(
             controller: _reason,
             label: l10n.treasuryAdjustReason,
             placeholder: l10n.treasuryAdjustReasonHint,
-            required: true,
             enabled: !_saving && !closed,
             errorText: reasonTooShort ? l10n.treasuryAdjustReasonShort : null,
             onChanged: (_) => setState(() {}),
           ),
           const SizedBox(height: AppSpacing.sm),
-          Wrap(
-            spacing: AppSpacing.sm,
-            runSpacing: AppSpacing.sm,
-            children: [
-              for (final motif in [
-                l10n.treasuryMotif1,
-                l10n.treasuryMotif2,
-                l10n.treasuryMotif3,
-                l10n.treasuryMotif4,
-              ])
-                ActionChip(
-                  label: Text(motif),
-                  // Une suggestion de motif remplace le texte (§14 bis).
-                  onPressed: _saving || closed
-                      ? null
-                      : () => setState(() => _reason.text = motif),
-                ),
+          TreasurySuggestions(
+            suggestions: [
+              l10n.treasuryMotif1,
+              l10n.treasuryMotif2,
+              l10n.treasuryMotif3,
+              l10n.treasuryMotif4,
             ],
+            // Une suggestion de motif remplace le texte (§14 bis).
+            onPick: _saving || closed
+                ? null
+                : (motif) => setState(() => _reason.text = motif),
           ),
           const SizedBox(height: AppSpacing.md),
           if (closed)
-            _Message(
+            TreasuryNote(
+              icon: Icons.lock_outline,
+              tone: TreasuryTones.pending,
               text: l10n.treasuryAdjustClosedWarning,
-              color: AppColors.financeCrossedAccent,
             )
           else
-            _Message(
-              text: l10n.treasuryAdjustHint,
-              color: AppColors.textSecondary,
-            ),
+            TreasuryHint(l10n.treasuryAdjustHint),
           if (failure != null) ...[
-            const SizedBox(height: AppSpacing.sm),
-            _Message(
-              text: l10n.treasurySaveFailed(
-                l10n.treasuryFailureReason(failure),
-              ),
-              color: AppColors.error,
-            ),
+            const SizedBox(height: AppSpacing.md),
+            TreasuryFailureNote(failure: failure),
           ],
         ],
       ),
       actions: [
-        EteeloButton.secondary(
-          label: l10n.treasuryCancel,
+        TextButton(
           onPressed: _saving ? null : () => Navigator.of(context).pop(),
-          fullWidth: false,
+          child: Text(l10n.treasuryCancel),
         ),
-        EteeloButton.primary(
+        KubaButton(
           label: l10n.treasuryAdjustSave,
           icon: Icons.check,
-          isLoading: _saving,
+          busy: _saving,
           onPressed: submit,
-          fullWidth: false,
         ),
       ],
     );
   }
-}
-
-class _Message extends StatelessWidget {
-  final String text;
-  final Color color;
-
-  const _Message({required this.text, required this.color});
-
-  @override
-  Widget build(BuildContext context) =>
-      Text(text, style: AppTypography.bodySmall.copyWith(color: color));
 }

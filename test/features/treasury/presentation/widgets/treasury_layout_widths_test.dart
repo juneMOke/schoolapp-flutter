@@ -31,8 +31,6 @@ class _MockProbe extends Mock implements CashPendingProbe {}
 /// donc la largeur reçue. Audit adaptatif Trésorerie, matrice des largeurs.
 const _laptop1366 = 1038.0; // 1 366 − 280 − 48
 const _laptop1440 = 1112.0; // 1 440 − 280 − 48
-const _tablet10Landscape = 1148.0; // 1 280 − 84 − 48
-const _threshold = 1140.0; // AppBreakpoints.treasuryPeriodSideBySideMin
 const _laptop1536 = 1208.0; // 1 536 − 280 − 48
 const _desk1920 = 1592.0; // 1 920 − 280 − 48
 
@@ -100,8 +98,13 @@ Future<void> _pump(
   when(() => probe.pendingFor(any())).thenAnswer((_) async => 0);
   await tester.pumpWidget(
     treasuryHost(
-      BlocProvider(
-        create: (_) => CashClosingCubit(repo, probe, initialDate: day.date),
+      MultiBlocProvider(
+        providers: [
+          BlocProvider(
+            create: (_) => CashClosingCubit(repo, probe, initialDate: day.date),
+          ),
+          BlocProvider(create: (_) => loadedOverviewCubit()),
+        ],
         child: ClosingScreen(
           online: true,
           callbacks: ClosingCallbacks(close: (_) {}),
@@ -114,7 +117,9 @@ Future<void> _pump(
 
 Future<void> _openWeek(WidgetTester tester) async {
   // « Semaine » sur un écran étroit (libellés courts).
-  await tester.tap(find.textContaining(RegExp(r'^(Hebdomadaire|Semaine)$')));
+  final week = find.textContaining(RegExp(r'^(Hebdomadaire|Semaine)$'));
+  await tester.ensureVisible(week);
+  await tester.tap(week);
   await tester.pumpAndSettle();
 }
 
@@ -125,12 +130,6 @@ Finder _sideScroll() => find.descendant(
     (w) => w is SingleChildScrollView && w.scrollDirection == Axis.horizontal,
   ),
 );
-
-/// La journée à côté de la période : un `ClosingDayPane` à côté d'une
-/// `PeriodView`.
-bool _sideBySide(WidgetTester tester) =>
-    find.byType(PeriodView).evaluate().isNotEmpty &&
-    find.byType(ClosingDayPane).evaluate().isNotEmpty;
 
 void main() {
   setUpAll(() {
@@ -145,28 +144,8 @@ void main() {
   });
 
   group('Clôture S/M : le tableau « Jour par jour » reste entier', () {
-    for (final width in [
-      _threshold,
-      _tablet10Landscape,
-      _laptop1536,
-      _desk1920,
-    ]) {
-      testWidgets('à ${width.toInt()} de contenu : la journée à côté, le '
-          'tableau sans défilement de côté', (tester) async {
-        setTestWindow(tester, Size(width, 1400));
-        await _pump(tester);
-        await _openWeek(tester);
-        await tester.tap(find.text('Mer. 21 oct.'));
-        await tester.pumpAndSettle();
-        expect(_sideBySide(tester), isTrue);
-        expect(_sideScroll(), findsNothing);
-        expect(find.byType(EteeloColumnTableCards), findsNothing);
-        expect(find.byType(EteeloColumnTable), findsOneWidget);
-      });
-    }
-
-    for (final width in [_laptop1366, _laptop1440]) {
-      testWidgets('à ${width.toInt()} de contenu (portable) : la période en '
+    for (final width in [_laptop1366, _laptop1440, _laptop1536, _desk1920]) {
+      testWidgets('à ${width.toInt()} de contenu : la période en '
           'tableau entier, la journée la remplace', (tester) async {
         setTestWindow(tester, Size(width, 1400));
         await _pump(tester);
@@ -175,7 +154,7 @@ void main() {
         expect(_sideScroll(), findsNothing);
         expect(find.byType(EteeloColumnTableCards), findsNothing);
 
-        await tester.tap(find.text('Mer. 21 oct.'));
+        await tester.tap(find.text('Mercredi 21 oct.'));
         await tester.pumpAndSettle();
         expect(find.byType(PeriodView), findsNothing);
         expect(find.text('Mercredi 21 octobre 2026'), findsOneWidget);
@@ -183,68 +162,14 @@ void main() {
     }
   });
 
-  testWidgets('une journée choisie en bas du mois ramène son volet à '
-      'l écran', (tester) async {
-    setTestWindow(tester, const Size(_desk1920, 800));
-    await _pump(tester, period: _month());
-    await _openWeek(tester);
-    final last = find.byType(EteeloColumnTableRow).last;
-    await tester.ensureVisible(last);
-    await tester.pumpAndSettle();
-    // Le contraste : le volet est passé au-dessus de l'écran.
-    expect(tester.getTopLeft(find.byType(ClosingDayPane)).dy, lessThan(0));
-
-    await tester.tap(last);
-    await tester.pumpAndSettle();
-    final top = tester.getTopLeft(find.byType(ClosingDayPane)).dy;
-    expect(top, greaterThanOrEqualTo(0));
-    expect(top, lessThan(800));
-  });
-
-  testWidgets('retoucher la journée déjà ouverte ramène aussi son volet', (
+  testWidgets('un montant CDF à 8 chiffres reste entier, texte ×1,3', (
     tester,
   ) async {
-    setTestWindow(tester, const Size(_desk1920, 800));
-    await _pump(tester, period: _month());
-    await _openWeek(tester);
-    final last = find.byType(EteeloColumnTableRow).last;
-    await tester.ensureVisible(last);
-    await tester.tap(last);
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(last);
-    await tester.pumpAndSettle();
-    expect(tester.getTopLeft(find.byType(ClosingDayPane)).dy, lessThan(0));
-
-    await tester.tap(last);
-    await tester.pumpAndSettle();
-    expect(
-      tester.getTopLeft(find.byType(ClosingDayPane)).dy,
-      greaterThanOrEqualTo(0),
-    );
-  });
-
-  testWidgets('volet déjà visible : choisir une journée ne fait pas défiler', (
-    tester,
-  ) async {
-    setTestWindow(tester, const Size(_desk1920, 1400));
-    await _pump(tester);
-    await _openWeek(tester);
-    final before = tester.getTopLeft(find.byType(PeriodView)).dy;
-    await tester.tap(find.text('Mer. 21 oct.'));
-    await tester.pumpAndSettle();
-    expect(tester.getTopLeft(find.byType(PeriodView)).dy, before);
-  });
-
-  testWidgets('un montant CDF à 8 chiffres reste entier à côté du volet, '
-      'texte ×1,3', (tester) async {
-    setTestWindow(tester, const Size(_threshold, 1400));
+    setTestWindow(tester, const Size(_laptop1366, 1400));
     tester.platformDispatcher.textScaleFactorTestValue = 1.3;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await _pump(tester, period: _month(cdfInflowsInCents: 1250000000));
     await _openWeek(tester);
-    await tester.tap(find.byType(EteeloColumnTableRow).first);
-    await tester.pumpAndSettle();
-    expect(_sideBySide(tester), isTrue);
     final amount = TreasuryFormat.signedMoney(1250000000, TreasuryCurrency.cdf);
     final texts = find.text(amount);
     expect(texts, findsWidgets);
@@ -268,7 +193,7 @@ void main() {
     await _pump(tester, period: _month());
     await _openWeek(tester);
     // Une ligne de tableau ou une carte, selon la largeur : son libellé.
-    final day = find.text('Sam. 31 oct.');
+    final day = find.text('Samedi 31 oct.');
     await tester.ensureVisible(day);
     await tester.pumpAndSettle();
     await tester.tap(day);

@@ -1,24 +1,27 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
-import 'package:school_app_flutter/core/constants/app_colors.dart';
-import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/core/constants/app_text_styles.dart';
+import 'package:school_app_flutter/core/components/motion/eteelo_disclosure.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
+import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/cash_movement.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/treasury_day.dart';
 import 'package:school_app_flutter/features/treasury/domain/repositories/treasury_day_repository.dart';
 import 'package:school_app_flutter/features/treasury/domain/services/cash_closing_rules.dart';
 import 'package:school_app_flutter/features/treasury/presentation/bloc/day_movements_cubit.dart';
-import 'package:school_app_flutter/features/treasury/presentation/helpers/treasury_format.dart';
+import 'package:school_app_flutter/features/treasury/presentation/helpers/treasury_tones.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/closing/day_card_figures.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/closing/day_card_footer.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/closing/day_card_header.dart';
+import 'package:school_app_flutter/features/treasury/presentation/widgets/closing/day_card_remaining.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/closing/movement_row.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/closing/movements_list.dart';
-import 'package:school_app_flutter/features/treasury/presentation/helpers/treasury_tones.dart';
+import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_motion.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Une caisse sur la journée affichée (B3) : l'ouverture, les entrées et les
@@ -63,164 +66,158 @@ class _DayCardState extends State<DayCard> {
   /// Une seule liste ouverte par carte.
   MovementDirection? _open;
 
+  /// La liste montrée, gardée le temps qu'elle se replie.
+  DayMovementsCubit? _moves;
+
+  /// « Voir et confirmer » cherche la ligne qui attend, d'un côté ou de
+  /// l'autre.
+  bool _seeking = false;
+
+  @override
+  void didUpdateWidget(DayCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // La journée relue (clôture, écart, réouverture) change le résumé : la
+    // liste dépliée se relit avec lui, sinon son total ne tomberait plus sur
+    // la case.
+    if (oldWidget.summary != widget.summary && _open != null) {
+      unawaited(_moves?.refresh());
+    }
+  }
+
+  @override
+  void dispose() {
+    _moves?.close();
+    super.dispose();
+  }
+
+  void _toggle(MovementDirection direction) =>
+      _open == direction ? setState(() => _open = null) : _show(direction);
+
+  void _show(MovementDirection direction) {
+    final previous = _moves;
+    setState(() {
+      _open = direction;
+      _moves = DayMovementsCubit(
+        GetIt.instance<TreasuryDayRepository>(),
+        date: widget.date,
+        registerId: widget.summary.register.id,
+        direction: direction,
+      )..load();
+    });
+    previous?.close();
+  }
+
+  void _seeAwaiting() {
+    _seeking = true;
+    _show(MovementDirection.inflow);
+  }
+
+  /// La ligne n'est pas dans les entrées : on ouvre les sorties. Ni l'une ni
+  /// l'autre : elle est inscrite sur une autre journée, on dit où.
+  void _sought(DayMovementsState state) {
+    if (!_seeking || state.status != DayMovementsStatus.ready) return;
+    _seeking = false;
+    if (state.awaitingHere) return;
+    if (state.awaitingElsewhere) {
+      _show(
+        _open == MovementDirection.inflow
+            ? MovementDirection.outflow
+            : MovementDirection.inflow,
+      );
+      return;
+    }
+    AppSnackBar.showInfo(
+      context,
+      AppLocalizations.of(context)!.treasuryCloseAfterClosureWhere,
+    );
+  }
+
+  Future<void> _answer(CashMovement movement, bool already) async {
+    final before = widget.summary;
+    await widget.onAnswer!(movement, already);
+    if (mounted && widget.summary == before) await _moves?.refresh();
+  }
+
   @override
   Widget build(BuildContext context) {
     final summary = widget.summary;
-    final open = _open;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: AppColors.surfaceRaised,
-        borderRadius: AppRadius.brLg,
-        border: Border.all(color: AppColors.border),
-        boxShadow: TreasuryTones.cardShadow,
-      ),
-      child: ClipRRect(
-        borderRadius: AppRadius.brLg,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            DayCardHeader(
-              summary: summary,
-              date: widget.date,
-              isToday: widget.isToday,
-            ),
-            Padding(
-              padding: const EdgeInsets.all(DayCard._padding),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  DayCardFigures(
-                    summary: summary,
-                    open: open,
-                    onToggle: (direction) => setState(
-                      () => _open = _open == direction ? null : direction,
+    final moves = _moves;
+    return TreasuryGlow(
+      lit: summary.isClosed,
+      color: TreasuryTones.inflow.ink,
+      borderRadius: AppRadius.brLg,
+      duration: AppMotion.treasuryCardGlow,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: AppColors.surfaceRaised,
+          borderRadius: AppRadius.brLg,
+          border: Border.all(color: AppColors.border),
+          boxShadow: TreasuryTones.cardShadow,
+        ),
+        child: ClipRRect(
+          borderRadius: AppRadius.brLg,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              DayCardHeader(
+                summary: summary,
+                date: widget.date,
+                isToday: widget.isToday,
+              ),
+              Padding(
+                padding: const EdgeInsets.all(DayCard._padding),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    DayCardFigures(
+                      summary: summary,
+                      open: _open,
+                      onToggle: _toggle,
                     ),
-                  ),
-                  if (open != null) ...[
+                    EteeloDisclosure(
+                      open: _open != null,
+                      duration: AppMotion.treasuryDetail,
+                      child: moves == null
+                          ? const SizedBox.shrink()
+                          : Padding(
+                              padding: const EdgeInsets.only(
+                                top: AppSpacing.md,
+                              ),
+                              child: _movements(moves),
+                            ),
+                    ),
+                    const SizedBox(height: AppSpacing.lg),
+                    DayCardRemaining(summary: summary, isToday: widget.isToday),
                     const SizedBox(height: AppSpacing.md),
-                    BlocProvider(
-                      // La journée relue (clôture, écart, réouverture) change
-                      // le résumé : la liste dépliée se relit avec lui, sinon
-                      // son total ne tomberait plus sur la case.
-                      key: ValueKey((open, summary)),
-                      create: (_) => DayMovementsCubit(
-                        GetIt.instance<TreasuryDayRepository>(),
-                        date: widget.date,
-                        registerId: summary.register.id,
-                        direction: open,
-                      )..load(),
-                      child: Builder(
-                        builder: (context) => MovementsList(
-                          currency: summary.register.currency,
-                          direction: open,
-                          onAnswer: widget.onAnswer == null
-                              ? null
-                              : (movement, already) async {
-                                  await widget.onAnswer!(movement, already);
-                                  if (context.mounted) {
-                                    await context
-                                        .read<DayMovementsCubit>()
-                                        .load();
-                                  }
-                                },
-                        ),
-                      ),
+                    DayCardFooter(
+                      summary: summary,
+                      block: widget.block,
+                      pendingSyncCount: widget.pendingSyncCount,
+                      onClose: widget.onClose,
+                      onReopen: widget.onReopen,
+                      onSeeAwaiting: _seeAwaiting,
                     ),
                   ],
-                  const SizedBox(height: AppSpacing.md),
-                  _Remaining(summary: summary, isToday: widget.isToday),
-                  const SizedBox(height: AppSpacing.md),
-                  DayCardFooter(
-                    summary: summary,
-                    block: widget.block,
-                    pendingSyncCount: widget.pendingSyncCount,
-                    onClose: widget.onClose,
-                    onReopen: widget.onReopen,
-                  ),
-                ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
-}
 
-/// Le reste (B3) : attendu tant que la caisse est ouverte, déclaré quand elle
-/// est clôturée avec un écart.
-class _Remaining extends StatelessWidget {
-  final CashDaySummary summary;
-  final bool isToday;
-
-  const _Remaining({required this.summary, required this.isToday});
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final currency = summary.register.currency;
-    final tone = TreasuryTones.currency(currency);
-    final closure = summary.closure;
-    final withGap = closure != null && closure.locksRegister && closure.hasGap;
-    final title = withGap
-        ? l10n.treasuryRemainingDeclared
-        : summary.isClosed || !isToday
-        ? l10n.treasuryRemaining
-        : l10n.treasuryRemainingExpected;
-    final hint = withGap
-        ? l10n.treasuryExpectedShort(
-            TreasuryFormat.money(closure.expectedInCents, currency),
-          )
-        : l10n.treasuryRemainingHint;
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.md + 2,
-        vertical: AppSpacing.md,
+  Widget _movements(DayMovementsCubit moves) => BlocProvider.value(
+    value: moves,
+    child: BlocListener<DayMovementsCubit, DayMovementsState>(
+      listener: (_, state) => _sought(state),
+      child: MovementsList(
+        // Une autre liste repart de sa propre recherche.
+        key: ObjectKey(moves),
+        currency: widget.summary.register.currency,
+        direction: moves.direction,
+        onAnswer: widget.onAnswer == null ? null : _answer,
       ),
-      decoration: BoxDecoration(
-        color: tone.soft,
-        borderRadius: BorderRadius.circular(
-          AppDimensions.treasuryRemainingRadius,
-        ),
-        border: Border.all(color: tone.border),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title.toUpperCase(),
-                  style: AppTypography.labelCaps.copyWith(color: tone.ink),
-                ),
-                Text(
-                  hint,
-                  style: AppTypography.bodySmall.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: AppSpacing.sm),
-          Flexible(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerRight,
-              child: Text(
-                TreasuryFormat.money(summary.closingBalanceInCents, currency),
-                softWrap: false,
-                style: AppTextStyles.moneyTabular.copyWith(
-                  color: withGap ? TreasuryTones.outflow.ink : tone.ink,
-                  fontWeight: FontWeight.w800,
-                  fontSize: AppDimensions.treasuryRemainingAmountSize,
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+    ),
+  );
 }

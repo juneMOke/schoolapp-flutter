@@ -21,9 +21,14 @@ abstract final class MovementColumns {
 
   /// « Frais de scolarité — Kabongo Mwamba · 6e A » → (« Frais de
   /// scolarité », « Kabongo Mwamba · 6e A ») ; sans « — », le libellé seul.
-  /// Le libellé est écrit par le serveur avec ce séparateur.
-  static (String, String?) split(String label) {
-    final at = label.indexOf(' — ');
+  /// Le libellé est écrit par le serveur avec ce séparateur, que le nom d'un
+  /// frais porte parfois aussi (« Minerval — tranche 1/7 — Kabongo ») : pour
+  /// un encaissement de frais, la personne est après le **dernier**.
+  static (String, String?) split(CashMovement movement) {
+    final label = movement.label;
+    final at = movement.source == MovementSource.fees
+        ? label.lastIndexOf(' — ')
+        : label.indexOf(' — ');
     if (at < 0) return (label, null);
     return (label.substring(0, at), label.substring(at + 3));
   }
@@ -70,7 +75,8 @@ class _MovementRowState extends State<MovementRow> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final m = widget.movement;
-    final ink = m.direction == MovementDirection.inflow
+    final ink =
+        m.direction == MovementDirection.inflow && m.cancellation == null
         ? TreasuryTones.inflow.ink
         : TreasuryTones.outflow.ink;
     final extras = <Widget>[
@@ -100,6 +106,7 @@ class _MovementRowState extends State<MovementRow> {
             _wideRow(m, ink, extras)
           else
             _narrowRow(m, ink, extras),
+          if (m.cancellation case final cancelled?) _cancelled(l10n, cancelled),
           if (m.afterClosure) _afterClosure(l10n, m),
         ],
       ),
@@ -109,7 +116,7 @@ class _MovementRowState extends State<MovementRow> {
   /// Large : HEURE · N° REÇU · ÉLÈVE · FRAIS · MONTANT, comme le tableau des
   /// entrées du rapport.
   Widget _wideRow(CashMovement m, Color ink, List<Widget> extras) {
-    final (motif, who) = MovementColumns.split(m.label);
+    final (motif, who) = MovementColumns.split(m);
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -171,7 +178,7 @@ class _MovementRowState extends State<MovementRow> {
 
   /// Étroit : l'heure, le n° et le montant, puis l'élève, puis les frais.
   Widget _narrowRow(CashMovement m, Color ink, List<Widget> extras) {
-    final (motif, who) = MovementColumns.split(m.label);
+    final (motif, who) = MovementColumns.split(m);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -238,6 +245,33 @@ class _MovementRowState extends State<MovementRow> {
       fontWeight: FontWeight.w700,
     ),
   );
+
+  /// Le reçu annulé reste dans les entrées, en rouge ; la sortie
+  /// « Annulation » n'existe que si l'argent a été rendu (R18).
+  Widget _cancelled(AppLocalizations l10n, ReceiptCancellation cancelled) {
+    final reason = cancelled.reason?.trim() ?? '';
+    final returned = cancelled.cashReturned;
+    return Padding(
+      padding: const EdgeInsets.only(
+        left: AppDimensions.treasuryMovesTimeColumn,
+        top: AppSpacing.xs,
+      ),
+      child: Text(
+        [
+          reason.isEmpty
+              ? l10n.treasuryReceiptCancelled
+              : l10n.treasuryReceiptCancelledReason(reason),
+          if (returned != null)
+            returned
+                ? l10n.treasuryReceiptCashReturned
+                : l10n.treasuryReceiptCashKept,
+        ].join(' · '),
+        style: AppTypography.labelSmall.copyWith(
+          color: TreasuryTones.outflow.ink,
+        ),
+      ),
+    );
+  }
 
   Widget _afterClosure(AppLocalizations l10n, CashMovement m) {
     final answered = m.alreadyCounted;

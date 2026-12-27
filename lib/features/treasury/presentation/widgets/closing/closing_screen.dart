@@ -1,29 +1,31 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
-import 'package:school_app_flutter/features/treasury/domain/repositories/treasury_day_repository.dart';
-import 'package:school_app_flutter/features/treasury/presentation/bloc/cash_period_cubit.dart';
-import 'package:school_app_flutter/features/treasury/presentation/widgets/closing/closing_scope_tabs.dart';
-import 'package:school_app_flutter/features/treasury/presentation/widgets/period/period_view.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_page_header.dart';
-import 'package:school_app_flutter/features/treasury/domain/services/cash_closing_rules.dart';
-import 'package:school_app_flutter/features/treasury/presentation/bloc/cash_closing_cubit.dart';
-import 'package:school_app_flutter/features/treasury/presentation/widgets/closing/closing_day_pane.dart';
-import 'package:school_app_flutter/features/treasury/presentation/widgets/closing/closing_period_split.dart';
-import 'package:school_app_flutter/features/treasury/presentation/widgets/closing/closing_day_view.dart';
-import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_panel.dart';
-import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_location_sync.dart';
 import 'package:school_app_flutter/core/components/refresh/page_refresh_scope.dart';
 import 'package:school_app_flutter/core/navigation/location_params_sync.dart';
 import 'package:school_app_flutter/core/navigation/screen_back_scope.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/features/treasury/domain/entities/treasury_day.dart';
+import 'package:school_app_flutter/features/treasury/domain/repositories/treasury_day_repository.dart';
+import 'package:school_app_flutter/features/treasury/domain/services/cash_closing_rules.dart';
+import 'package:school_app_flutter/features/treasury/presentation/bloc/cash_closing_cubit.dart';
+import 'package:school_app_flutter/features/treasury/presentation/bloc/cash_period_cubit.dart';
+import 'package:school_app_flutter/features/treasury/presentation/bloc/treasury_overview_cubit.dart';
 import 'package:school_app_flutter/features/treasury/presentation/helpers/treasury_location.dart';
-import 'package:school_app_flutter/l10n/app_localizations.dart';
-import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_refresh_button.dart';
+import 'package:school_app_flutter/features/treasury/presentation/helpers/treasury_navigation.dart';
+import 'package:school_app_flutter/features/treasury/presentation/widgets/closing/closing_banner.dart';
+import 'package:school_app_flutter/features/treasury/presentation/widgets/closing/closing_blocks.dart';
+import 'package:school_app_flutter/features/treasury/presentation/widgets/closing/closing_day_pane.dart';
+import 'package:school_app_flutter/features/treasury/presentation/widgets/closing/closing_day_view.dart';
+import 'package:school_app_flutter/features/treasury/presentation/widgets/closing/closing_scope_tabs.dart';
+import 'package:school_app_flutter/features/treasury/presentation/widgets/closing/evening_strip.dart';
+import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_location_sync.dart';
+import 'package:school_app_flutter/features/treasury/presentation/widgets/period/period_view.dart';
 
 export 'closing_day_view.dart' show ClosingCallbacks;
 
-/// Trésorerie ▸ Clôture de caisse, vue journalière (B1–B5).
+/// Trésorerie ▸ Clôture de caisse (v2.1) : le bandeau et sa frise « Ce
+/// soir », puis la journée, la semaine ou le mois.
 class ClosingScreen extends StatefulWidget {
   final ClosingCallbacks callbacks;
   final bool online;
@@ -50,12 +52,17 @@ class ClosingScreenState extends State<ClosingScreen> {
   /// période en cours.
   DateTime? _periodFrom;
 
-  /// La semaine ou le mois, d'une forme d'écran à l'autre.
-  final _periodKey = GlobalKey(debugLabel: 'closing-period');
-
   /// La vue d'où l'on a ouvert la journée affichée : le retour Android y
   /// remonte au lieu de quitter l'écran.
   ClosingScope? _returnTo;
+
+  /// La caisse à amener en vue : celle qu'on a touchée au tableau de bord, ou
+  /// dans les tuiles du bandeau.
+  late String? _target = TreasuryNavigation.takeRegister();
+
+  /// La dernière journée lue : la frise reste en place pendant qu'une autre
+  /// se charge.
+  TreasuryDay? _lastDay;
 
   var _started = false;
 
@@ -69,9 +76,6 @@ class ClosingScreenState extends State<ClosingScreen> {
     context.read<CashClosingCubit>().load(closingDayOf(context));
   }
 
-  ClosingCallbacks get callbacks => widget.callbacks;
-  bool get online => widget.online;
-
   void _openDay(DateTime day) {
     setState(() {
       _returnTo = _scope == ClosingScope.day ? null : _scope;
@@ -80,12 +84,24 @@ class ClosingScreenState extends State<ClosingScreen> {
     context.read<CashClosingCubit>().load(day);
   }
 
+  /// Une tuile du bandeau (R24) : la journée en cours, à la hauteur de la
+  /// caisse touchée.
+  void _openToday(String? registerId) {
+    setState(() {
+      _scope = ClosingScope.day;
+      _returnTo = null;
+      _target = registerId;
+    });
+    context.read<CashClosingCubit>().goToday();
+  }
+
   /// F5 ou la page tirée : la journée, et la semaine ou le mois s'ils sont
   /// affichés.
   Future<void> refresh() async {
     final period = _scope == ClosingScope.day ? null : _period;
     await Future.wait([
       context.read<CashClosingCubit>().refresh(),
+      context.read<TreasuryOverviewCubit>().load(),
       if (period != null && !period.isClosed) period.load(),
     ]);
   }
@@ -130,20 +146,19 @@ class ClosingScreenState extends State<ClosingScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return ScreenBackScope(
-      canPop: _returnTo == null || _scope != ClosingScope.day,
-      onBack: _backToPeriod,
-      // La page tirée se pose au-dessus du défilement, dans la page.
-      child: PageRefreshScope(
-        onRefresh: refresh,
-        pull: false,
-        child: BlocBuilder<CashClosingCubit, CashClosingState>(
-          buildWhen: (previous, current) =>
-              previous.date != current.date ||
-              previous.businessDate != current.businessDate,
-          builder: (context, state) => LocationParamsSync(
+  Widget build(BuildContext context) => ScreenBackScope(
+    canPop: _returnTo == null || _scope != ClosingScope.day,
+    onBack: _backToPeriod,
+    // La page tirée se pose au-dessus du défilement, dans la page.
+    child: PageRefreshScope(
+      onRefresh: refresh,
+      pull: false,
+      child: BlocBuilder<CashClosingCubit, CashClosingState>(
+        builder: (context, state) {
+          _lastDay =
+              state.day ??
+              (state.status == CashClosingStatus.loading ? _lastDay : null);
+          return LocationParamsSync(
             current: TreasuryLocation.closing(
               scope: _scope,
               date: state.date,
@@ -151,111 +166,121 @@ class ClosingScreenState extends State<ClosingScreen> {
               periodFrom: _periodFrom,
             ),
             onLocation: _followLocation,
-            child: _build(context, l10n),
-          ),
-        ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _banner(context, state),
+                const SizedBox(height: AppSpacing.sectionGap),
+                _content(context, state),
+              ],
+            ),
+          );
+        },
       ),
+    ),
+  );
+
+  /// En direct : le réseau est là, et la journée n'est pas une photo. Hors de
+  /// là, tout se lit et rien ne se clôture.
+  bool _live(CashClosingState state) =>
+      widget.online && state.snapshotAt == null;
+
+  Widget _banner(BuildContext context, CashClosingState state) {
+    final day = _lastDay;
+    final shown = _scope == ClosingScope.day;
+    return ClosingBanner(
+      online: widget.online,
+      snapshotAt: state.snapshotAt,
+      failed: state.status == CashClosingStatus.failure,
+      elsewhere:
+          !shown ||
+          (state.businessDate != null && state.date != state.businessDate),
+      onOpenToday: _openToday,
+      onReports: () => TreasuryNavigation.openReports(context),
+      strip: day == null || day.registers.isEmpty || !shown
+          ? null
+          : _strip(state, day),
     );
   }
 
-  Widget _build(BuildContext context, AppLocalizations l10n) {
-    return BlocBuilder<CashClosingCubit, CashClosingState>(
-      builder: (context, state) {
-        final businessDate = state.businessDate;
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            EteeloPageHeader(
-              actions: TreasuryRefreshButton.headerActions(context),
-              titleStyle: TreasuryTitle.style(context),
-              eyebrow: l10n.menuTreasury,
-              title: l10n.treasuryClosingTitle,
-              subtitle: l10n.treasuryClosingSubtitle,
-            ),
-            const SizedBox(height: AppSpacing.xl),
-            // Semaine et mois ne s'offrent qu'une fois les caisses connues :
-            // leurs bornes viennent du jour du serveur et de la première mise
-            // en service.
-            if (_scope != ClosingScope.day &&
-                businessDate != null &&
-                state.historyStart != null)
-              _periodArea(context, state, businessDate)
-            else
-              ClosingDayPane(
-                state: state,
-                callbacks: callbacks,
-                online: online,
-                filters: _tabs(),
-              ),
-          ],
-        );
+  Widget _strip(CashClosingState state, TreasuryDay day) {
+    final close = widget.callbacks.close;
+    final live = _live(state);
+    final openReport = widget.callbacks.openReport;
+    return EveningStrip(
+      // Un autre jour se pose : seul un changement d'état surgit (M8).
+      key: ValueKey(day.date),
+      day: day,
+      blocks: closingBlocksOf(
+        state,
+        day,
+        canClose: close != null,
+        // Pendant une lecture, la frise montre la journée d'avant : elle se
+        // lit, elle ne se touche pas.
+        online: live && state.day != null,
+      ),
+      onClose: (summary) => close?.call(summary),
+      onOpenReport: !live || !day.dayClosed || openReport == null
+          ? null
+          : () => openReport(day),
+    );
+  }
+
+  Widget _content(BuildContext context, CashClosingState state) {
+    final businessDate = state.businessDate;
+    final historyStart = state.historyStart;
+    // Semaine et mois ne s'offrent qu'une fois les caisses connues : leurs
+    // bornes viennent du jour du serveur et de la première mise en service.
+    if (_scope != ClosingScope.day &&
+        businessDate != null &&
+        historyStart != null) {
+      return _periodView(businessDate, historyStart);
+    }
+    // Le bandeau grandit quand ses tuiles arrivent : la caisse visée attend
+    // qu'il soit en place pour venir en vue.
+    final settled = context.select<TreasuryOverviewCubit, bool>(
+      (cubit) => cubit.state.status != TreasuryOverviewStatus.loading,
+    );
+    return ClosingDayPane(
+      state: state,
+      callbacks: widget.callbacks,
+      online: _live(state),
+      filters: _tabs(),
+      targetRegister:
+          settled && (businessDate == null || state.date == businessDate)
+          ? _target
+          : null,
+      onTargetReached: () {
+        if (mounted) setState(() => _target = null);
       },
     );
   }
 
-  /// La semaine ou le mois. Sur un écran large (10″ paysage, poste), la
-  /// journée touchée s'ouvre à côté : on contrôle les six jours sans perdre
-  /// la période. Plus étroit, elle remplace la période (retour : la période).
-  Widget _periodArea(
-    BuildContext context,
-    CashClosingState state,
-    DateTime businessDate,
-  ) {
-    final cubit = context.read<CashClosingCubit>();
-    return ClosingPeriodSplit(
-      // La période garde son état quand l'écran change de forme.
-      period: (sideBySide, reveal) => KeyedSubtree(
-        key: _periodKey,
-        child: _periodProvider(
-          businessDate,
-          state,
-          onOpenDay: sideBySide
-              ? (day) {
-                  cubit.load(day);
-                  reveal();
-                }
-              : _openDay,
-          selectedDay: sideBySide ? state.date : null,
+  Widget _periodView(DateTime businessDate, DateTime historyStart) =>
+      BlocProvider(
+        key: ValueKey(_scope),
+        create: (_) => _period = CashPeriodCubit(
+          GetIt.instance<TreasuryDayRepository>(),
+          scope: _scope,
+          today: businessDate,
+          historyStart: historyStart,
+          from: _periodFrom,
+        )..load(),
+        child: BlocListener<CashPeriodCubit, CashPeriodState>(
+          listenWhen: (previous, current) => previous.from != current.from,
+          listener: (context, period) => setState(
+            () => _periodFrom = context.read<CashPeriodCubit>().isCurrent
+                ? null
+                : period.from,
+          ),
+          child: PeriodView(
+            onOpenDay: _openDay,
+            today: businessDate,
+            filters: _tabs(),
+            online: widget.online,
+          ),
         ),
-      ),
-      pane: ClosingDayPane(
-        state: state,
-        callbacks: callbacks,
-        online: online,
-        standalone: false,
-      ),
-    );
-  }
-
-  Widget _periodProvider(
-    DateTime businessDate,
-    CashClosingState state, {
-    required ValueChanged<DateTime> onOpenDay,
-    DateTime? selectedDay,
-  }) => BlocProvider(
-    key: ValueKey(_scope),
-    create: (_) => _period = CashPeriodCubit(
-      GetIt.instance<TreasuryDayRepository>(),
-      scope: _scope,
-      today: businessDate,
-      historyStart: state.historyStart!,
-      from: _periodFrom,
-    )..load(),
-    child: BlocListener<CashPeriodCubit, CashPeriodState>(
-      listenWhen: (previous, current) => previous.from != current.from,
-      listener: (context, period) => setState(
-        () => _periodFrom = context.read<CashPeriodCubit>().isCurrent
-            ? null
-            : period.from,
-      ),
-      child: PeriodView(
-        onOpenDay: onOpenDay,
-        selectedDay: selectedDay,
-        today: businessDate,
-        filters: _tabs(),
-      ),
-    ),
-  );
+      );
 
   Widget _tabs() => ClosingScopeTabs(scope: _scope, onChanged: _scopeChanged);
 }

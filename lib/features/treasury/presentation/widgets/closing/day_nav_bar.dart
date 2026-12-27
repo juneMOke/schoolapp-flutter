@@ -50,9 +50,7 @@ class DayNavBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final label = capitalizeFirst(this.label ?? l10n.treasuryDayLong(date));
-    final today = onToday;
     final filters = this.filters;
-    final pick = onPickDate;
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md + 2),
       decoration: BoxDecoration(
@@ -61,85 +59,124 @@ class DayNavBar extends StatelessWidget {
         border: Border.all(color: AppColors.border),
         boxShadow: TreasuryTones.cardShadow,
       ),
-      child: Wrap(
-        alignment: WrapAlignment.spaceBetween,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        spacing: AppSpacing.md,
-        runSpacing: AppSpacing.md,
-        children: [
-          ?filters,
-          Wrap(
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: AppSpacing.sm,
-            runSpacing: AppSpacing.sm,
-            children: [
-              // La date et ses flèches cèdent la largeur : sur téléphone, la date
-              // passe sur deux lignes plutôt que de déborder.
-              ConstrainedBox(
-                constraints: const BoxConstraints(
-                  maxWidth: AppDimensions.treasuryDayNavMaxWidth,
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    _Arrow(
-                      icon: Icons.chevron_left,
-                      tooltip: periodTooltips
-                          ? l10n.treasuryPrevPeriod
-                          : l10n.treasuryPrevDay,
-                      onPressed: onPrevious,
-                    ),
-                    Flexible(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            label,
-                            textAlign: TextAlign.center,
-                            style: AppTypography.titleSmall,
-                          ),
-                          if (isToday)
-                            Text(
-                              currentHint ?? l10n.treasuryTodayLower,
-                              style: AppTypography.labelSmall.copyWith(
-                                color: AppColors.textSecondary,
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
-                    _Arrow(
-                      icon: Icons.chevron_right,
-                      tooltip: periodTooltips
-                          ? l10n.treasuryNextPeriod
-                          : l10n.treasuryNextDay,
-                      onPressed: onNext,
-                    ),
-                  ],
-                ),
-              ),
-              if (pick != null)
-                OutlinedButton.icon(
-                  onPressed: pick,
-                  icon: const Icon(
-                    Icons.calendar_today_outlined,
-                    size: AppSpacing.lg - 2,
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final beside = box.maxWidth >= AppDimensions.treasuryNavBesideMin;
+          final nav = _steps(l10n, label, fill: !beside);
+          final extras = _extras(l10n);
+          if (beside) {
+            return Row(
+              children: [
+                ?filters,
+                const SizedBox(width: AppSpacing.md),
+                Expanded(
+                  child: Wrap(
+                    alignment: WrapAlignment.end,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: AppSpacing.sm,
+                    runSpacing: AppSpacing.sm,
+                    children: [nav, ...extras],
                   ),
-                  label: Text(l10n.treasuryNumericDate(date)),
-                  style: _boxStyle(),
                 ),
-              if (!isToday && today != null)
-                EteeloButton.ghost(
-                  label: goCurrentLabel ?? l10n.treasuryToday,
-                  icon: Icons.today_outlined,
-                  onPressed: today,
-                  fullWidth: false,
+              ],
+            );
+          }
+          // Téléphone : les filtres, la date entre ses flèches sur toute la
+          // largeur, puis le choix de la date à droite.
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (filters != null) ...[
+                filters,
+                const SizedBox(height: AppSpacing.sm),
+              ],
+              nav,
+              if (extras.isNotEmpty)
+                Wrap(
+                  alignment: WrapAlignment.end,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: AppSpacing.sm,
+                  children: extras,
                 ),
             ],
+          );
+        },
+      ),
+    );
+  }
+
+  /// ‹ jeudi 22 octobre 2026 › ; [fill] : les flèches aux deux bords.
+  Widget _steps(AppLocalizations l10n, String label, {required bool fill}) {
+    final words = Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            label,
+            textAlign: TextAlign.center,
+            style: AppTypography.titleSmall,
+          ),
+          if (isToday)
+            Text(
+              currentHint ?? l10n.treasuryTodayLower,
+              style: AppTypography.labelSmall.copyWith(
+                color: AppColors.textSecondary,
+              ),
+            ),
+        ],
+      ),
+    );
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        maxWidth: fill ? double.infinity : AppDimensions.treasuryDayNavMaxWidth,
+      ),
+      child: Row(
+        mainAxisSize: fill ? MainAxisSize.max : MainAxisSize.min,
+        children: [
+          _Arrow(
+            icon: Icons.chevron_left,
+            tooltip: periodTooltips
+                ? l10n.treasuryPrevPeriod
+                : l10n.treasuryPrevDay,
+            onPressed: onPrevious,
+          ),
+          if (fill) Expanded(child: words) else Flexible(child: words),
+          _Arrow(
+            icon: Icons.chevron_right,
+            tooltip: periodTooltips
+                ? l10n.treasuryNextPeriod
+                : l10n.treasuryNextDay,
+            onPressed: onNext,
           ),
         ],
       ),
     );
+  }
+
+  /// Le choix de la date, puis « Aujourd'hui » quand on est ailleurs.
+  List<Widget> _extras(AppLocalizations l10n) {
+    final today = onToday;
+    final pick = onPickDate;
+    return [
+      if (pick != null)
+        OutlinedButton.icon(
+          onPressed: pick,
+          icon: const Icon(
+            Icons.calendar_today_outlined,
+            size: AppSpacing.lg - 2,
+          ),
+          label: Text(l10n.treasuryNumericDate(date)),
+          style: _boxStyle(),
+        ),
+      if (!isToday && today != null)
+        EteeloButton.ghost(
+          label: goCurrentLabel ?? l10n.treasuryToday,
+          icon: Icons.replay,
+          onPressed: today,
+          fullWidth: false,
+        ),
+    ];
   }
 }
 

@@ -1,8 +1,10 @@
+import 'package:school_app_flutter/features/treasury/domain/entities/treasury_period.dart';
+import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_figure.dart';
+import 'package:school_app_flutter/features/treasury/domain/entities/cash_register.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/core/helpers/school_time.dart';
 import 'package:school_app_flutter/core/theme/currency_tones.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -53,7 +55,6 @@ class RegisterBalanceChart extends StatelessWidget {
     final compact = screen.width < AppBreakpoints.treasuryChartCompactMax;
     // La hauteur aussi : en paysage, un téléphone est large mais bas.
     final low = screen.height < AppBreakpoints.treasuryChartLowHeightMax;
-    final variation = s.variationPercent;
     return Semantics(
       label: l10n.treasuryChartSemantics(
         register.name,
@@ -75,17 +76,13 @@ class RegisterBalanceChart extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _Header(
-                series: series,
+                register: register,
                 subtitle: l10n.treasuryChartBalance(
                   granularityLabel(l10n, granularity),
                 ),
               ),
-              const SizedBox(height: AppSpacing.sm),
-              _BalanceBand(
-                currency: currency,
-                closingInCents: s.closingInCents,
-                variation: variation,
-              ),
+              const SizedBox(height: AppSpacing.md),
+              _Figures(synthesis: s, currency: currency),
               const SizedBox(height: AppSpacing.lg),
               if (known.isEmpty)
                 Text(
@@ -163,168 +160,61 @@ class RegisterBalanceChart extends StatelessWidget {
 }
 
 class _Header extends StatelessWidget {
-  final RegisterSeries series;
+  final CashRegister register;
   final String subtitle;
 
-  const _Header({required this.series, required this.subtitle});
+  const _Header({required this.register, required this.subtitle});
 
   @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final register = series.register;
-    final currency = register.currency;
-    final s = series.synthesis;
-    return Wrap(
-      alignment: WrapAlignment.spaceBetween,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      spacing: AppSpacing.md,
-      runSpacing: AppSpacing.sm,
-      children: [
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: AppDimensions.treasuryIconBox,
-              height: AppDimensions.treasuryIconBox,
-              decoration: BoxDecoration(
-                gradient: TreasuryTones.gradient(currency),
-                borderRadius: BorderRadius.circular(
-                  AppDimensions.treasuryIconBoxRadius,
-                ),
-              ),
-              child: const Icon(
-                Icons.payments_outlined,
-                size: AppSpacing.lg + 2,
-                color: AppColors.surfaceRaised,
-              ),
-            ),
-            const SizedBox(width: AppSpacing.md),
-            Flexible(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(register.name, style: AppTypography.titleSmall),
-                  Text(
-                    subtitle,
-                    style: AppTypography.bodySmall.copyWith(
-                      color: AppColors.textSecondary,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-        Wrap(
-          spacing: AppSpacing.sm,
-          runSpacing: AppSpacing.sm,
-          alignment: WrapAlignment.end,
-          children: [
-            _Figure(
-              icon: Icons.calendar_today_outlined,
-              label: l10n.treasuryOpening,
-              value: TreasuryFormat.money(s.openingInCents, currency),
-              tone: TreasuryTones.opening,
-            ),
-            _Figure(
-              icon: Icons.download_outlined,
-              label: l10n.treasuryInflows,
-              value: TreasuryFormat.signedMoney(s.inflowsInCents, currency),
-              tone: TreasuryTones.inflow,
-            ),
-            _Figure(
-              icon: Icons.upload_outlined,
-              label: l10n.treasuryOutflows,
-              value: TreasuryFormat.signedMoney(-s.outflowsInCents, currency),
-              tone: TreasuryTones.outflow,
-            ),
-            // R17 : sans les écarts, ouverture + entrées − sorties ne
-            // tomberait pas sur le solde.
-            if (s.gapsInCents != 0)
-              _Figure(
-                icon: Icons.error_outline,
-                label: l10n.treasuryChartGaps,
-                value: TreasuryFormat.signedMoney(s.gapsInCents, currency),
-                tone: TreasuryTones.outflow,
-              ),
-          ],
-        ),
-      ],
-    );
-  }
-}
-
-/// Une pastille chiffrée : icône et libellé en capitales, montant exact.
-class _Figure extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final String value;
-  final TreasuryTone tone;
-
-  const _Figure({
-    required this.icon,
-    required this.label,
-    required this.value,
-    required this.tone,
-  });
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(
-      horizontal: AppDimensions.treasuryFigurePadH,
-      vertical: AppDimensions.treasuryFigurePadV,
-    ),
-    decoration: BoxDecoration(
-      color: tone.soft,
-      border: Border.all(color: tone.border),
-      borderRadius: BorderRadius.circular(AppDimensions.treasuryFigureRadius),
-    ),
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.end,
-      children: [
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: AppSpacing.md - 1, color: tone.ink),
-            const SizedBox(width: AppSpacing.xs),
-            Text(
-              label.toUpperCase(),
-              style: AppTypography.labelCaps.copyWith(color: tone.ink),
-            ),
-          ],
-        ),
-        Text(
-          value,
-          softWrap: false,
-          style: AppTextStyles.moneyTabular.copyWith(
-            color: tone.ink,
-            fontWeight: FontWeight.w700,
+  Widget build(BuildContext context) => Row(
+    children: [
+      Container(
+        width: AppDimensions.treasuryIconBox,
+        height: AppDimensions.treasuryIconBox,
+        decoration: BoxDecoration(
+          gradient: TreasuryTones.gradient(register.currency),
+          borderRadius: BorderRadius.circular(
+            AppDimensions.treasuryIconBoxRadius,
           ),
         ),
-      ],
-    ),
+        child: const Icon(
+          Icons.payments_outlined,
+          size: AppSpacing.lg + 2,
+          color: AppColors.surfaceRaised,
+        ),
+      ),
+      const SizedBox(width: AppSpacing.md),
+      Expanded(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(register.name, style: AppTypography.titleSmall),
+            Text(
+              subtitle,
+              style: AppTypography.bodySmall.copyWith(
+                color: AppColors.textSecondary,
+              ),
+            ),
+          ],
+        ),
+      ),
+    ],
   );
 }
 
-/// Le solde de la plage, sur toute la largeur, au ton de la devise, et sa
+/// Ouverture, entrées, sorties, écarts s'il y en a, puis le solde et sa
 /// variation (entrées − sorties) / ouverture ; « — » si l'ouverture vaut 0.
-class _BalanceBand extends StatelessWidget {
+class _Figures extends StatelessWidget {
+  final CashSynthesis synthesis;
   final TreasuryCurrency currency;
-  final int closingInCents;
-  final int? variation;
 
-  const _BalanceBand({
-    required this.currency,
-    required this.closingInCents,
-    required this.variation,
-  });
+  const _Figures({required this.synthesis, required this.currency});
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final tone = TreasuryTones.currency(currency);
-    final variation = this.variation;
+    final s = synthesis;
+    final variation = s.variationPercent;
     final trend = variation == null
         ? '—'
         : '${variation > 0
@@ -337,51 +227,56 @@ class _BalanceBand extends StatelessWidget {
         : variation > 0
         ? TreasuryTones.inflow.ink
         : TreasuryTones.outflow.ink;
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppDimensions.treasuryFigurePadH,
-        vertical: AppDimensions.treasuryFigurePadV,
-      ),
-      decoration: BoxDecoration(
-        color: tone.soft,
-        border: Border.all(color: tone.border),
-        borderRadius: BorderRadius.circular(AppDimensions.treasuryFigureRadius),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          Text(
-            l10n.treasuryChartBalanceLabel.toUpperCase(),
-            style: AppTypography.labelCaps.copyWith(color: tone.ink),
+    return TreasuryFigureGrid(
+      lastSpan: 2,
+      children: [
+        TreasuryFigure(
+          icon: Icons.calendar_today_outlined,
+          label: l10n.treasuryOpening,
+          value: TreasuryFormat.money(s.openingInCents, currency),
+          tone: TreasuryTones.opening,
+          alignEnd: true,
+        ),
+        TreasuryFigure(
+          icon: Icons.download_outlined,
+          label: l10n.treasuryInflows,
+          value: TreasuryFormat.signedMoney(s.inflowsInCents, currency),
+          tone: TreasuryTones.inflow,
+          alignEnd: true,
+        ),
+        TreasuryFigure(
+          icon: Icons.upload_outlined,
+          label: l10n.treasuryOutflows,
+          value: TreasuryFormat.signedMoney(-s.outflowsInCents, currency),
+          tone: TreasuryTones.outflow,
+          alignEnd: true,
+        ),
+        // R17 : sans les écarts, ouverture + entrées − sorties ne tomberait
+        // pas sur le solde.
+        if (s.gapsInCents != 0)
+          TreasuryFigure(
+            icon: Icons.error_outline,
+            label: l10n.treasuryChartGaps,
+            value: TreasuryFormat.signedMoney(s.gapsInCents, currency),
+            tone: TreasuryTones.outflow,
+            alignEnd: true,
           ),
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerRight,
-            child: Text.rich(
-              TextSpan(
-                children: [
-                  TextSpan(
-                    text: TreasuryFormat.money(closingInCents, currency),
-                    style: AppTextStyles.moneyTabular.copyWith(
-                      color: AppColors.textPrimary,
-                      fontWeight: FontWeight.w800,
-                      fontSize: AppDimensions.treasuryPeriodTotalSize - 3,
-                    ),
-                  ),
-                  TextSpan(
-                    text: '  $trend',
-                    style: AppTypography.labelSmall.copyWith(
-                      color: trendInk,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ],
-              ),
-              softWrap: false,
+        TreasuryFigure(
+          label: l10n.treasuryChartBalanceLabel,
+          value: TreasuryFormat.money(s.closingInCents, currency),
+          tone: TreasuryTones.currency(currency),
+          alignEnd: true,
+          valueInk: AppColors.textPrimary,
+          valueSize: AppDimensions.treasuryPeriodTotalSize - 3,
+          trailing: TextSpan(
+            text: '  $trend',
+            style: AppTypography.labelSmall.copyWith(
+              color: trendInk,
+              fontWeight: FontWeight.w700,
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

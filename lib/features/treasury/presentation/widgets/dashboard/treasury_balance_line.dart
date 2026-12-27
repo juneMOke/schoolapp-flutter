@@ -111,8 +111,8 @@ class TreasuryBalanceLine extends StatelessWidget {
             // Un solde négatif (le serveur ne refuse jamais un fait d'argent)
             // ne déborde pas sur les libellés.
             clipData: const FlClipData.all(),
-            minX: 0,
-            maxX: (slots.length - 1).clamp(1, 1 << 30).toDouble(),
+            minX: -0.5,
+            maxX: slots.length - 0.5,
             minY: 0,
             maxY: maxY - minY,
             gridData: FlGridData(
@@ -159,6 +159,7 @@ class TreasuryBalanceLine extends StatelessWidget {
                     child: Text(
                       axisLabel(value + minY),
                       textAlign: TextAlign.end,
+                      softWrap: false,
                       style: AppTypography.labelMedium.copyWith(
                         color: AppColors.treasuryChartAxisInk,
                         fontFeatures: const [FontFeature.tabularFigures()],
@@ -202,6 +203,9 @@ class TreasuryBalanceLine extends StatelessWidget {
               ),
             ),
             lineTouchData: LineTouchData(
+              // Toute la largeur de la tranche se touche, pas le seul point.
+              touchSpotThreshold:
+                  (constraints.maxWidth - axisReserved) / slots.length / 2,
               touchCallback: (event, response) {
                 final open = onOpenSlot;
                 final spot = response?.lineBarSpots?.firstOrNull;
