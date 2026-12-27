@@ -13,7 +13,7 @@ import 'package:school_app_flutter/features/home/presentation/bloc/navigation_bl
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_dashboard.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/bloc/dashboard/hr_attendance_report_cubit.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/bloc/dashboard/hr_presence_dashboard_cubit.dart';
-import 'package:school_app_flutter/features/hr_presence/presentation/pages/hr_presence_agent_page.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/window/hr_presence_agent_window.dart';
 import 'package:school_app_flutter/core/presence/domain/school_day_calendar.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/dashboard/hr_presence_dashboard_body.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/hr_dashboard_location.dart';
@@ -42,17 +42,22 @@ class HrPresenceDashboardPage extends StatelessWidget {
     ],
     child: HrPresenceDashboardScreen(
       onOpenAgent: (context, row) {
-        final window = context.read<HrPresenceDashboardCubit>().state.window;
+        final cubit = context.read<HrPresenceDashboardCubit>();
+        final window = cubit.state.window;
         if (window == null) return;
         unawaited(
-          HrPresenceAgentPage.open(
+          showHrPresenceAgentWindow(
             context,
-            agentId: row.agent.staffMemberId,
-            // Le mois de fin de période (spec §4).
-            month: SchoolDayCalendar.monthOf(
-              SchoolDayCalendar.dayOf(window.to),
+            HrPresenceAgentWindowRequest(
+              staffMemberId: row.agent.staffMemberId,
+              // Le mois de fin de période (spec §4).
+              month: SchoolDayCalendar.monthOf(
+                SchoolDayCalendar.dayOf(window.to),
+              ),
             ),
-          ),
+          ).then((changed) {
+            if (changed && !cubit.isClosed) unawaited(cubit.reload());
+          }),
         );
       },
     ),

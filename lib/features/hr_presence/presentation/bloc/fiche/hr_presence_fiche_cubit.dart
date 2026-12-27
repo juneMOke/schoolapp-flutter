@@ -6,14 +6,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/helpers/school_time.dart';
 import 'package:school_app_flutter/core/presence/domain/school_day_calendar.dart';
-import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_agent_month.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/usecases/hr_absence_retention_use_cases.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/usecases/hr_attendance_stats_use_cases.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_snapshot_source.dart';
-import 'package:school_app_flutter/features/hr_presence/domain/services/hr_presence_day_check.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/bloc/fiche/hr_presence_fiche_state.dart';
-import 'package:school_app_flutter/features/staff/domain/entities/staff_attendance_record.dart';
-import 'package:school_app_flutter/core/presence/domain/presence_status.dart';
 
 export 'package:school_app_flutter/features/hr_presence/presentation/bloc/fiche/hr_presence_fiche_state.dart';
 
@@ -70,9 +66,7 @@ class HrPresenceFicheCubit extends Cubit<HrPresenceFicheState> {
 
   Future<void> load() async {
     // Un pointage envoyé ou reçu change les chiffres : relire en silence.
-    _unwatch ??= _source.watch(
-      () => unawaited(state.localDays.isEmpty ? refresh() : _reread()),
-    );
+    _unwatch ??= _source.watch(() => unawaited(refresh()));
     unawaited(_readMembers());
     await _read();
   }
@@ -106,7 +100,7 @@ class HrPresenceFicheCubit extends Cubit<HrPresenceFicheState> {
 
   Future<void> openAgent(String agentId) {
     if (agentId == state.agentId) return Future.value();
-    emit(state.copyWith(agentId: agentId, localDays: const {}));
+    emit(state.copyWith(agentId: agentId));
     return _read();
   }
 
@@ -159,14 +153,6 @@ class HrPresenceFicheCubit extends Cubit<HrPresenceFicheState> {
     if (state.status == HrPresenceFicheStatus.loading) unawaited(_read());
   }
 
-  /// Un jour corrigé depuis la fiche : la ligne que la tablette vient
-  /// d'écrire. Le calendrier la montre tout de suite ; la fiche se relit du
-  /// serveur à chaque synchro, jusqu'à ce qu'il dise la même chose.
-  void noteLocalDay(String day, StaffAttendanceRecord? record) {
-    emit(state.copyWith(localDays: {...state.localDays, day: record}));
-    unawaited(_readLocal());
-  }
-
   /// Le verrou du mois et les pointages de l'agent pas encore envoyés, sur la
   /// portée affichée — lus sur la tablette, sans réseau.
   Future<void> _readLocal() async {
@@ -196,35 +182,6 @@ class HrPresenceFicheCubit extends Cubit<HrPresenceFicheState> {
         ),
       );
     });
-  }
-
-  /// Relecture **silencieuse** du mois : jamais de squelette, un échec garde
-  /// l'écran. Les jours que le serveur a rattrapés quittent la tablette.
-  Future<void> _reread() async {
-    if (isClosed || state.yearly || state.localDays.isEmpty) return;
-    final ticket = ++_ticket;
-    final result = await _getMonth(state.agentId, month: state.month);
-    if (isClosed || ticket != _ticket) return;
-    result.fold((_) {}, (data) {
-      final served = {for (final day in data.days) day.date: day};
-      emit(
-        state.copyWith(
-          monthData: data,
-          localDays: {
-            for (final MapEntry(key: day, value: local)
-                in state.localDays.entries)
-              if (!_caughtUp(served[day], local)) day: local,
-          },
-        ),
-      );
-    });
-  }
-
-  /// Le serveur dit-il déjà ce que la tablette a écrit ?
-  static bool _caughtUp(HrAttendanceDay? server, StaffAttendanceRecord? local) {
-    if (server == null) return false;
-    if (local == null) return server.status == PresenceStatus.none;
-    return HrPresenceDayCheck.matches(server, local);
   }
 
   @override

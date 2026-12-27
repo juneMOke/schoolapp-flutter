@@ -15,8 +15,6 @@ import 'package:school_app_flutter/core/di/offline_modules/staff_documents_di.da
 import 'package:school_app_flutter/core/offline/connectivity_service.dart';
 import 'package:school_app_flutter/features/hr_personnel/data/hr_local_dashboard_reader.dart';
 import 'package:school_app_flutter/features/hr_personnel/data/hr_staff_dashboard_api.dart';
-import 'package:school_app_flutter/features/hr_presence/presentation/bloc/agent/hr_presence_agent_args.dart';
-import 'package:school_app_flutter/features/hr_presence/presentation/bloc/agent/hr_presence_agent_month_cubit.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/bloc/fiche/hr_presence_fiche_cubit.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/bloc/profiles/hr_presence_profiles_cubit.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/bloc/recap/hr_presence_recap_cubit.dart';
@@ -304,22 +302,11 @@ void registerStaffOffline(GetIt getIt) {
       signals: getIt<StaffSyncSignals>(),
     ),
   );
-  getIt.registerFactoryParam<
-    HrPresenceAgentMonthCubit,
-    HrPresenceAgentArgs,
-    void
-  >(
-    (args, _) => HrPresenceAgentMonthCubit(
-      getMonth: getIt<GetHrAttendanceAgentMonthUseCase>(),
-      source: getIt<StaffSnapshotSource>(),
-      agentId: args.agentId,
-      month: args.month,
-      yearStart: args.yearStart,
-    ),
-  );
   getIt.registerFactoryParam<HrPresenceProfilesCubit, DateTime?, void>(
     (yearStart, _) => HrPresenceProfilesCubit(
       getProfiles: getIt<GetHrAttendanceProfilesUseCase>(),
+      countUnsynced: getIt<CountUnsyncedStaffAttendanceUseCase>(),
+      signals: getIt<StaffSyncSignals>(),
       yearStart: yearStart,
     ),
   );

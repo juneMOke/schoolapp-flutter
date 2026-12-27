@@ -1125,21 +1125,6 @@ class AppDimensions {
   static const presenceProfileRingWidth = 2.0;
   static const presenceProfileHeaderRingWidth = 3.0;
 
-  /// La règle du profil, à droite de l'en-tête de fiche : lisible sans
-  /// s'étirer.
-  static const hrPresenceProfileRuleMaxWidth = 360.0;
-
-  /// La colonne du nom de mois dans la vue annuelle.
-  static const hrPresenceYearMonthWidth = 132.0;
-
-  /// Vue annuelle en table : la barre de répartition, un taux, les jours
-  /// pointés, le profil ; sous la largeur plancher, elle défile de côté.
-  static const hrPresenceYearColShare = 144.0;
-  static const hrPresenceYearColRate = 96.0;
-  static const hrPresenceYearColScored = 104.0;
-  static const hrPresenceYearColProfile = 152.0;
-  static const hrPresenceYearMinWidth = 880.0;
-
   /// Le médaillon d'icône d'une tête de fiche (dépense, rapport validé).
   static const medallionSize = 44.0;
   static const medallionIconSize = 22.0;
@@ -1651,14 +1636,12 @@ class AppDimensions {
   static const double hrPresFileBarMaxWidth = 68;
   static const double hrPresFileIncidentIcon = 30;
   static const double hrPresFileTile = 222;
-  static const double hrPresFileTilePhone = 168;
   static const double hrPresFileTileMedallion = 46;
   static const double hrPresFileTileZero = 0.5;
   static const double hrPresFileRowRing = 38;
   static const double hrPresFileRowRingStroke = 4;
   static const double hrPresFileCardRing = 46;
   static const double hrPresFileRowEdge = 4;
-  static const double hrPresFileShareBar = 8;
   static const double hrPresFileRowMin = 58;
   static const double hrPresFileHeatHeight = 30;
   static const double hrPresFileYearColumn = 84;

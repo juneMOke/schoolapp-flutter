@@ -7,7 +7,6 @@ import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_atten
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_agent_month.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_agent_year.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_member.dart';
-import 'package:school_app_flutter/features/staff/domain/entities/staff_attendance_record.dart';
 
 enum HrPresenceFicheStatus { loading, ready, failure }
 
@@ -43,11 +42,6 @@ class HrPresenceFicheState extends Equatable {
   final Failure? failure;
   final List<StaffMember> members;
 
-  /// Les jours corrigés depuis la fiche et pas encore relus du serveur :
-  /// la ligne de la tablette (`null` : remise « à pointer »). Le calendrier
-  /// les montre ; les taux, eux, attendent le serveur.
-  final Map<String, StaffAttendanceRecord?> localDays;
-
   /// `null` : pas encore lu, ou illisible — le bouton PDF reste offert, sans
   /// avertissement.
   final HrPresenceSheetLocal? local;
@@ -68,7 +62,6 @@ class HrPresenceFicheState extends Equatable {
     this.yearData,
     this.failure,
     this.members = const [],
-    this.localDays = const {},
     this.local,
     this.schedule,
   });
@@ -116,7 +109,6 @@ class HrPresenceFicheState extends Equatable {
     Object? yearData = _undefined,
     Object? failure = _undefined,
     List<StaffMember>? members,
-    Map<String, StaffAttendanceRecord?>? localDays,
     Object? local = _undefined,
     PresenceSchedule? schedule,
   }) => HrPresenceFicheState(
@@ -137,7 +129,6 @@ class HrPresenceFicheState extends Equatable {
         ? this.failure
         : failure as Failure?,
     members: members ?? this.members,
-    localDays: localDays ?? this.localDays,
     local: identical(local, _undefined)
         ? this.local
         : local as HrPresenceSheetLocal?,
@@ -157,7 +148,6 @@ class HrPresenceFicheState extends Equatable {
     yearData,
     failure,
     members,
-    localDays,
     local,
     schedule,
   ];
