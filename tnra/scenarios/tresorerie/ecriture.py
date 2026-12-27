@@ -361,7 +361,9 @@ def cf2_cf3(a):
     import os
     lu = a.base("select opening_amount_in_cents from cash_registers where currency = 'CDF' and school_id = "
                 f"(select school_id from app_user where email = '{os.environ['TNRA_USDSEUL_EMAIL']}')")
-    a.verifie(lu and argent(int(lu), CDF) in lit(a), f"En base {lu}, à l'écran {total}.")
+    a.verifie(lu and argent(int(lu), CDF) == total, f"En base {lu}, au billetage {total}.")
+    # L'accusé paraît avant la liste relue : la carte de la caisse suit.
+    a.attendre(lambda: total in lit(a) and "Nouvelle caisse" not in lit(a), "la carte de la caisse en francs")
     code, refus = api("POST", "/treasury/cash-registers", {"currency": "CDF", "openingAmountInCents": 100}, "USDSEUL")
     a.verifie(code == 409, f"Une seconde caisse en francs : {code} {refus}")
 
