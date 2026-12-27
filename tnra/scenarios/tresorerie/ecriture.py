@@ -19,8 +19,9 @@ HIER = date(2026, 10, 21)
 OUI, NON = "Oui, c'est juste", "Non, il y a une différence"
 
 
-def _toast_passe(a):
-    time.sleep(1)
+def _toast_passe(a, texte):
+    """L'accusé couvre le bas de la page : un appui trop tôt tomberait dessus."""
+    a.attendre(lambda: not any(texte in t for t in lit(a)), "la fin de l'accusé", 20)
     a.aucune_erreur()
 
 
@@ -89,7 +90,7 @@ def cl10_cl11(a):
                     {"id": str(uuid.uuid4()), "alreadyCounted": not deja})
         a.verifie(rejeu == 200 and autre[0] == 409 and "AFTER_CLOSURE_ALREADY_CONFIRMED" in json.dumps(autre[1]),
                   f"Rejeu {rejeu}, autre réponse {autre}")
-        _toast_passe(a)
+        _toast_passe(a, titre)
 
 
 @scenario("un encaissement arrive pendant la question, puis « Oui »", "tresorerie-cloture", "caissiere", ecrit=True, ordre=23)
@@ -120,10 +121,10 @@ def _encaisser(a, rang, devise):
     a.aller(f"/finances/facturations/compte/{eleve}/encaisser")
     a.charge()
     montre(a, "Cochez au moins un frais")
-    # La première ligne dont le reste est dans la devise voulue.
+    # Le premier reste à payer dans la devise voulue (pas le récapitulatif, à droite).
     lignes = sorted(a.lignes(), key=lambda l: l[1])
-    fin = re.compile(r"\d \$$" if devise == USD else r"\d FC$")
-    montant = next(l for l in lignes if l[0] > 300 and l[1] > 200 and fin.search(lisse(l[4])))
+    fin = re.compile(r"[\d ]+(,\d\d)? \$" if devise == USD else r"[\d ]+ FC")
+    montant = next(l for l in lignes if 300 < l[0] < 1090 and fin.fullmatch(lisse(l[4])))
     a.toucher_point(montant[0] + montant[2] // 2, montant[1] + montant[3] // 2)
     a.charge()
 
@@ -168,7 +169,7 @@ def cl12_envois(a):
         deja = len(a.relais.appels(CLORE))
         a.toucher("Clôturer la caisse")
         time.sleep(1)
-        cache(a, "Le point de la journée")
+        cache(a, "LE POINT DE LA JOURNÉE")
         a.verifie(len(a.relais.appels(CLORE)) == deja, "Une clôture est partie avec un envoi en attente.")
     finally:
         a.relais.retablir()
@@ -295,7 +296,7 @@ def cl12(a):
         ouvrir(a, CLOTURE, "Clôture impossible hors ligne")
         a.toucher("Clôturer la caisse")
         time.sleep(1)
-        cache(a, "Le point de la journée")
+        cache(a, "LE POINT DE LA JOURNÉE")
         a.verifie(len(a.relais.appels(CLORE)) == deja, "Une clôture est partie hors ligne.")
     finally:
         a.relais.retablir()
@@ -307,7 +308,8 @@ def cf7(a):
     a.toucher("Modifier les signataires")
     montre(a, "Bloc 1")
     avant = api("GET", "/treasury/report-signatories", role="PROMOTEUR")[1]
-    blocs = avant["signatories"]
+    # Rien de désigné : l'écran part des blocs par défaut.
+    blocs = avant["signatories"] or avant["defaultSignatories"]
     blocs[0]["caption"] = "VU PAR"
     code, corps = api("PUT", "/treasury/report-signatories",
                       {"expectedUpdatedAt": avant.get("updatedAt"), "signatories": blocs}, "PROMOTEUR")
@@ -378,4 +380,4 @@ def cl19(a):
     ouvrir(a, CLOTURE, "Le dimanche ne se clôture pas")
     a.toucher("Clôturer la caisse")
     time.sleep(1)
-    cache(a, "Le point de la journée")
+    cache(a, "LE POINT DE LA JOURNÉE")

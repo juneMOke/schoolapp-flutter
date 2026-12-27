@@ -215,6 +215,7 @@ class Appli:
     def connexion(self, ecole):
         if self.ecole == ecole:
             return
+        self.fermer()  # une fenêtre laissée par un échec prendrait l'appui
         self.format("poste")
         if self.adresse() != "/login":
             self.ordre("go", to="/home")

@@ -42,16 +42,17 @@ def lit(a):
 
 
 def montre(a, *textes, delai=45):
-    """Chaque texte finit par s'afficher, espaces et apostrophes à plat."""
+    """Chaque texte finit par s'afficher ; espaces, apostrophes et casse à plat."""
     for t in textes:
-        cherche = (lambda v, t=t: t.search(v)) if isinstance(t, re.Pattern) else (lambda v, t=lisse(t): t in v)
+        cherche = (lambda v, t=t: t.search(v)) if isinstance(t, re.Pattern) else (lambda v, t=lisse(t).casefold(): t in v.casefold())
         a.attendre(lambda: any(cherche(v) for v in lit(a)), f"« {getattr(t, 'pattern', t)} »", delai)
 
 
 def cache(a, *textes):
-    vus = lit(a)
+    """Casse à plat : un texte affiché en capitales ne passe pas pour absent."""
+    vus = [v.casefold() for v in lit(a)]
     for t in textes:
-        a.verifie(not any(lisse(t) in v for v in vus), f"« {t} » ne devrait pas s'afficher.")
+        a.verifie(not any(lisse(t).casefold() in v for v in vus), f"« {t} » ne devrait pas s'afficher.")
 
 
 # ── Second poste ──
@@ -162,7 +163,7 @@ def demander(a, devise, page=CLOTURE):
     ouvrir(a, page, "Clôture de caisse")
     n = 1 if devise == CDF and sum("Clôturer la caisse" == lisse(t) for t in a.textes()) > 1 else 0
     a.toucher("Clôturer la caisse", n)
-    montre(a, "Le point de la journée", "Avez-vous bien")
+    montre(a, "LE POINT DE LA JOURNÉE", "Avez-vous bien")
 
 
 def a_la_date(a, jour, heure="14:00"):
