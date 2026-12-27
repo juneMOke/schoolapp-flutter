@@ -9,7 +9,7 @@ from scenarios.rh_presences.gestes import (AUJOURDHUI, REGISTRE, a_l_heure, api,
                                            ouvrir, pointage, pointer_ailleurs, scene, sur_la_ligne, verrou_ailleurs,
                                            verrouille)
 
-PAGE, QUI = "presences-registre", "pres_direction"
+PAGE, QUI = "presences-registre", "direction"
 JEUDI = date(2026, 9, 3)
 MOTIFS = {"Maladie": "MALADIE", "Transport / embouteillage": "TRANSPORT", "Deuil": "DEUIL",
           "Raison familiale": "FAMILLE", "Mission de service": "MISSION", "Formation": "FORMATION", "Autre": "AUTRE"}
