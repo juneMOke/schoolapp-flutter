@@ -27,7 +27,10 @@ class FeeCodeSectionCacheRepositoryImpl
   /// l'autre. Un échec réseau, lui, doit pouvoir être retenté au prochain écran,
   /// sans quoi une tablette démarrée hors couverture nommerait ses frais par la
   /// nature jusqu'à la déconnexion.
-  bool _synced = false;
+  ///
+  /// Il porte la clé du compte ET de l'école : une autre école a ses propres
+  /// intitulés.
+  String? _syncedFor;
 
   FeeCodeSectionCacheRepositoryImpl({
     required ProvisioningRemoteDataSource remote,
@@ -43,7 +46,8 @@ class FeeCodeSectionCacheRepositoryImpl
 
   @override
   Future<Either<Failure, int>> ensureFeeSectionTitles() async {
-    if (_synced) return const Right(0);
+    final owner = _currentUser.ownerKey;
+    if (_syncedFor == owner) return const Right(0);
     final schoolId = _currentUser.schoolId ?? '';
     // Sans école résolue, on ne touche à rien : écrire sous la clé `''` rendrait
     // la ligne invisible à toute lecture scopée, et purger sous cette clé
@@ -70,14 +74,14 @@ class FeeCodeSectionCacheRepositoryImpl
         // base qui échoue laisserait sinon la session avec un cache vide et une
         // garde fermée : les frais seraient nommés par la nature jusqu'à la
         // déconnexion, alors que le serveur avait répondu.
-        _synced = true;
+        _syncedFor = owner;
         return written;
       },
       // Un profil qui a les créances sans le barème (rôle édité) est refusé :
       // chaque écran qui monte le cubit relancerait sinon l'appel, et chaque
       // refus s'inscrirait au journal du serveur. Ses titres lui viennent de
       // toute façon par le socle référentiel, qui ne les caviarde pas.
-      onRefused: () => _synced = true,
+      onRefused: () => _syncedFor = owner,
     );
   }
 
@@ -85,6 +89,7 @@ class FeeCodeSectionCacheRepositoryImpl
   Future<Either<Failure, Unit>> cacheFeeCodeSections(
     List<FeeCodeOption> sections,
   ) async {
+    final owner = _currentUser.ownerKey;
     final schoolId = _currentUser.schoolId ?? '';
     if (schoolId.isEmpty) return const Right(unit);
 
@@ -96,7 +101,7 @@ class FeeCodeSectionCacheRepositoryImpl
       await _persist(sections, schoolId: schoolId);
       // Ce qu'on vient d'écrire sort du serveur : la session n'a plus rien à
       // tirer.
-      _synced = true;
+      _syncedFor = owner;
       return const Right(unit);
     } catch (error) {
       return Left(StorageFailure(error.toString()));

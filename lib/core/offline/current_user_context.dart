@@ -24,6 +24,26 @@ class CurrentUserContext {
   /// appartient à une session qui n'existe plus.
   int get generation => _generation;
 
+  final List<void Function()> _sessionListeners = [];
+
+  /// Appelle [listener] à chaque changement de session. C'est par ici que se
+  /// vide **toute mémoire gardée entre deux écrans** et qui ne porte pas sa
+  /// propre clé de propriétaire ([ownerKey]) : sans cela, ce qui a été lu dans
+  /// une école s'afficherait dans la suivante.
+  void addSessionListener(void Function() listener) =>
+      _sessionListeners.add(listener);
+
+  void _advance() {
+    _generation++;
+    for (final listener in List.of(_sessionListeners)) {
+      try {
+        listener();
+      } catch (_) {
+        // Une mémoire qui échoue à se vider ne doit pas retenir la session.
+      }
+    }
+  }
+
   /// Uid courant, ou `null` si aucune session active.
   String? get uid => _uid;
 
@@ -41,9 +61,10 @@ class CurrentUserContext {
     final nextSchool = (schoolId != null && schoolId.isNotEmpty)
         ? schoolId
         : null;
-    if (newSession || nextUid != _uid || nextSchool != _schoolId) _generation++;
+    final changed = newSession || nextUid != _uid || nextSchool != _schoolId;
     _uid = nextUid;
     _schoolId = nextSchool;
+    if (changed) _advance();
   }
 
   /// La clé du « propriétaire » d'une mémoire de session : le compte ET
@@ -51,8 +72,8 @@ class CurrentUserContext {
   String get ownerKey => '$_uid@$_schoolId';
 
   void clear() {
-    _generation++;
     _uid = null;
     _schoolId = null;
+    _advance();
   }
 }

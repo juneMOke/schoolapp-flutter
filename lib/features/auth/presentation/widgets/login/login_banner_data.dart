@@ -129,6 +129,8 @@ class LoginBannerData {
         );
       case AuthErrorKind.server:
       case AuthErrorKind.generic:
+      // Se dit dans l'école où l'on est resté, jamais sur la connexion.
+      case AuthErrorKind.schoolSwitchFailed:
         return LoginBannerData(
           tone: LoginBannerTone.error,
           icon: Icons.warning_amber_rounded,

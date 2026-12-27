@@ -12,7 +12,8 @@ import 'package:school_app_flutter/features/auth/presentation/tab_session/tab_se
 /// stockage de la session.
 ///
 /// - Cet onglet se connecte ou se déconnecte : il l'annonce.
-/// - Un autre se déconnecte, ou y connecte un AUTRE agent : cet onglet revient
+/// - Un autre se déconnecte, ou y connecte un AUTRE agent, ou y ouvre une
+///   AUTRE école (un seul jeu de jetons pour tous les onglets) : il revient
 ///   à la connexion ([AuthSessionEndedElsewhere]) — sans quoi il garderait à
 ///   l'écran les données de la session précédente, en signant ses requêtes
 ///   avec le jeton du nouvel agent.
@@ -67,7 +68,9 @@ class _TabSessionSyncState extends State<TabSessionSync> {
     if (current.status != AuthStatus.authenticated) return;
     final endsHere = switch (message) {
       TabSignedOut() => true,
-      TabSignedIn(:final userId) => userId != current.user?.id,
+      TabSignedIn(:final userId, :final schoolId) =>
+        userId != current.user?.id ||
+            (schoolId != null && schoolId != current.user?.schoolId),
     };
     if (!endsHere) return;
     _endedElsewhere = true;
@@ -79,7 +82,7 @@ class _TabSessionSyncState extends State<TabSessionSync> {
     if (state.status == AuthStatus.authenticated && user != null) {
       _hadSession = true;
       _endedElsewhere = false;
-      _channel.post(TabSignedIn(user.id).encode());
+      _channel.post(TabSignedIn(user.id, schoolId: user.schoolId).encode());
       return;
     }
     if (state.status != AuthStatus.unauthenticated || !_hadSession) return;

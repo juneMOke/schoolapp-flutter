@@ -42,6 +42,13 @@ class EnrollmentListLaunch {
     return q;
   }
 
+  /// L'école a changé : un filtre demandé là-bas ne s'ouvre pas ici.
+  void onSessionChanged() {
+    _arrears = null;
+    _firstEnrollment = null;
+    _arrival = null;
+  }
+
   void requestArrears(ArrearsFilter filter) => _arrears = filter;
 
   /// Rend le filtre demandé, puis l'oublie.

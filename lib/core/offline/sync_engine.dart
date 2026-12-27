@@ -122,14 +122,15 @@ class SyncEngine {
   /// humain et, sur de l'argent, un doute.
   static const int _defaultMaxAttempts = 1000;
 
-  bool _flushing = false;
+  /// L'époque d'école dont un lot est en vol.
+  int? _flushingEpoch;
   final List<void Function()> _flushCompleteListeners = [];
 
   /// S'abonne à la **fin** de chaque flush, quelle qu'en soit l'issue.
   ///
   /// Indispensable parce que le flush n'est pas toujours déclenché par l'UI :
   /// les repositories flushent en direct après une écriture, et `flush()` pose
-  /// `_flushing = true` de façon SYNCHRONE. Un rafraîchissement d'état déclenché
+  /// son verrou de façon SYNCHRONE. Un rafraîchissement d'état déclenché
   /// juste après l'écriture observe donc « synchronisation en cours » et, sans
   /// ce signal, personne ne le rappelle quand le flush se termine : la pastille
   /// reste figée sur `syncing` et n'affiche jamais le conflit qui vient
@@ -197,7 +198,7 @@ class SyncEngine {
     }
   }
 
-  bool get isFlushing => _flushing;
+  bool get isFlushing => _flushingEpoch == _scope.epoch;
 
   /// Vide l'outbox. Ne lève pas : encapsule tout dans un [SyncFlushReport].
   ///
@@ -214,8 +215,9 @@ class SyncEngine {
   }
 
   Future<SyncFlushReport> _flush(int batchLimit) async {
-    if (_flushing) return const SyncFlushReport.skipped();
-    _flushing = true;
+    final epoch = _scope.epoch;
+    if (_flushingEpoch == epoch) return const SyncFlushReport.skipped();
+    _flushingEpoch = epoch;
     try {
       if (!await _connectivity.isOnline()) {
         return const SyncFlushReport.offline();
@@ -394,7 +396,7 @@ class SyncEngine {
         blocked: blocked,
       );
     } finally {
-      _flushing = false;
+      if (_flushingEpoch == epoch) _flushingEpoch = null;
       _notifyFlushComplete();
     }
   }

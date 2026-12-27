@@ -84,6 +84,19 @@ void main() {
     verify(() => auth.add(const AuthSessionEndedElsewhere())).called(1);
   });
 
+  testWidgets(
+    'le même agent ouvre une AUTRE école ailleurs : cet onglet sort ; '
+    'un onglet d une version sans école : rien',
+    (tester) async {
+      await pump(tester, _signedIn('a'));
+      await receive(tester, const TabSignedIn('a'));
+      await receive(tester, const TabSignedIn('a', schoolId: 'ecole'));
+      verifyNever(() => auth.add(any()));
+      await receive(tester, const TabSignedIn('a', schoolId: 'autre'));
+      verify(() => auth.add(const AuthSessionEndedElsewhere())).called(1);
+    },
+  );
+
   testWidgets('un AUTRE agent connecté ailleurs : cet onglet sort ; le même '
       'agent : rien', (tester) async {
     await pump(tester, _signedIn('a'));

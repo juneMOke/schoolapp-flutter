@@ -2,7 +2,16 @@ import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/features/auth/domain/entities/authenticated_user.dart';
 import 'package:school_app_flutter/features/auth/domain/entities/session_mode.dart';
 
-enum AuthStatus { initial, loading, authenticated, unauthenticated, failure }
+enum AuthStatus {
+  initial,
+  loading,
+  authenticated,
+
+  /// Une école se ferme, l'autre s'ouvre : aucun écran d'école n'est monté.
+  switching,
+  unauthenticated,
+  failure,
+}
 
 /// Catégorie d'échec de connexion — pilote la tonalité et l'action du bandeau
 /// d'erreur (spec Connexion §08). Découple l'UI du texte brut de la [Failure].
@@ -25,6 +34,9 @@ enum AuthErrorKind {
   /// Hors ligne ET fenêtre de travail offline close (borne refresh dépassée ou
   /// brûlée par une révocation) : reconnexion en ligne exigée (ADR-010 D-07/D-09).
   offlineWindowExpired,
+
+  /// La base de l'école demandée ne s'ouvre pas : on est resté dans l'autre.
+  schoolSwitchFailed,
 }
 
 // Sentinel object used to distinguish "not provided" from explicit null in copyWith.

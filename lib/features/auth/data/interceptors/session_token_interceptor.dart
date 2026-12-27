@@ -15,6 +15,10 @@ import 'package:school_app_flutter/features/auth/data/services/token_storage_ser
 /// demandée ; le travail qui la porte appartient à une école fermée ; le jeton
 /// en place est celui d'une autre école et n'a pas pu être aligné. Dans le
 /// doute, rien ne part : la file attend.
+///
+/// Au retour, une réponse demandée sous une session fermée **n'est remise à
+/// personne** : une vingtaine de dépôts lisent en ligne puis rangent en local,
+/// et rangeraient les données de A dans la base de B.
 class SessionTokenInterceptor extends Interceptor {
   final TokenStorageService _tokenStorage;
   final TokenRefresher _refresher;
@@ -101,8 +105,23 @@ class SessionTokenInterceptor extends Interceptor {
     ResponseInterceptorHandler handler,
   ) {
     _observeAccess(response);
+    final options = response.requestOptions;
+    final sentUnder = options.extra[generationExtra];
+    if (sentUnder is int && sentUnder != _currentUser.generation) {
+      return handler.reject(_orphaned(options));
+    }
     handler.next(response);
   }
+
+  /// Une lecture se redemande ; une écriture, elle, a été reçue par l'école
+  /// d'avant : son sort est incertain pour l'écran qui l'attendait.
+  static DioException _orphaned(RequestOptions options) => DioException(
+    requestOptions: options,
+    type: DioExceptionType.cancel,
+    error: const {'GET', 'HEAD'}.contains(options.method.toUpperCase())
+        ? const SchoolChangedFailure()
+        : const UncertainOutcomeFailure(),
+  );
 
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) {

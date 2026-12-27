@@ -17,6 +17,8 @@ import 'package:school_app_flutter/features/enrollment/data/repositories/enrollm
 import 'package:school_app_flutter/features/enrollment/domain/repositories/enrollment_directory_repository.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/bloc/directory/student_directory_cubit.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/widgets.dart' show WidgetsBinding;
+import 'package:school_app_flutter/features/recouvrement/presentation/pages/fee_control_question.dart';
 import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform, kDebugMode, kIsWeb;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -285,6 +287,17 @@ Future<String?> _readPackageVersion() async {
     return (await PackageInfo.fromPlatform()).version;
   } catch (_) {
     return null;
+  }
+}
+
+/// Deux images : le routeur quitte l'école, puis ses écrans se démontent.
+/// Bornée — une application en arrière-plan ne peint plus aucune image.
+Future<void> _screensClosed() async {
+  for (var frame = 0; frame < 2; frame++) {
+    await Future.any<void>([
+      WidgetsBinding.instance.endOfFrame,
+      Future<void>.delayed(const Duration(milliseconds: 250)),
+    ]);
   }
 }
 
@@ -646,6 +659,8 @@ Future<void> configureDependencies({
       repository: getIt<AuthRepository>(),
       sessionManager: getIt<AuthSessionManager>(),
       revocationBus: getIt<SessionRevocationBus>(),
+      schoolSwitcher: getIt<SchoolSwitcher>(),
+      screensClosed: _screensClosed,
     ),
   );
 
@@ -733,7 +748,14 @@ Future<void> configureDependencies({
       EnrollmentDirectoryApi(getIt<Dio>(), getIt<Map<String, dynamic>>()),
     ),
   );
-  getIt.registerLazySingleton<EnrollmentListLaunch>(EnrollmentListLaunch.new);
+  getIt.registerLazySingleton<EnrollmentListLaunch>(() {
+    final launch = EnrollmentListLaunch();
+    getIt<CurrentUserContext>().addSessionListener(launch.onSessionChanged);
+    return launch;
+  });
+  getIt<CurrentUserContext>().addSessionListener(
+    () => FeeControlQuestion.lastVisit = null,
+  );
   getIt.registerFactory<StudentDirectoryCubit>(
     () => StudentDirectoryCubit(getIt<EnrollmentDirectoryRepository>()),
   );

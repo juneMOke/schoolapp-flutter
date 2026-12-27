@@ -237,7 +237,9 @@ class AppRouter {
   }) {
     final isAuthenticated = authStatus == AuthStatus.authenticated;
     final isAuthLoading =
-        authStatus == AuthStatus.loading || authStatus == AuthStatus.initial;
+        authStatus == AuthStatus.loading ||
+        authStatus == AuthStatus.switching ||
+        authStatus == AuthStatus.initial;
     final isOnSplash = matchedLocation == '/splash';
     final isOnAuthFlow =
         matchedLocation == '/login' ||

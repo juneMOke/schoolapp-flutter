@@ -349,6 +349,7 @@ class SyncStatusCubit extends Cubit<SyncStatusState> {
   /// interrogerait la sonde de crédentiels d'une session qui n'en a plus.
   void onSessionClosed() {
     _heartbeat.sessionClosed();
+    _cycle.forgetStamps();
     // ⚠️ Les drapeaux de lecture dégradée appartiennent au compte qui part.
     //
     // Ce cubit vit aussi longtemps que l'application, et ces deux drapeaux ne

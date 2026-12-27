@@ -740,6 +740,20 @@ Bypass en urgence : `git commit --no-verify` / `git push --no-verify`.
 - **Storage issues**: `TokenStorageService.readAuthSession()` to inspect stored data
 - **Route issues**: Check `RouterNotifier._snapshot` in `app_router.dart`
 
+## Un compte, plusieurs écoles
+
+Un même compte change d'école sans se déconnecter. Trois règles :
+
+- **Rien ne survit à l'école.** Une mémoire gardée hors d'un écran (singleton,
+  champ `static`) porte `CurrentUserContext.ownerKey` dans sa clé, ou se vide
+  par `CurrentUserContext.addSessionListener`. Une liste gardée en mémoire sans
+  l'un des deux montre les données de l'école précédente.
+- **Une réponse appartient à l'école qui l'a demandée.** L'intercepteur rejette
+  celle qui arrive après la bascule (`SchoolChangedFailure`) : aucun dépôt n'a
+  à le vérifier, à condition de passer par le `Dio` authentifié commun.
+- **Un travail long passe par `TenantScope.run`** et un verrou de synchro se
+  prend pour une époque (`TenantScope.epoch`), jamais pour l'application.
+
 ## Gotchas & Pitfalls
 
 1. **Always check Either.fold()** - Don't unwrap Left/Right directly; use `.fold()` to handle both

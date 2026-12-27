@@ -289,7 +289,8 @@ class _MyAppState extends State<MyApp> {
               // processus contre une session morte, sans aucun chemin de retour.
               _syncStatusCubit.onSessionClosed();
 
-              if (state.status == AuthStatus.unauthenticated) {
+              if (state.status == AuthStatus.unauthenticated ||
+                  state.status == AuthStatus.switching) {
                 _academicYearContextBloc.add(
                   const AcademicYearContextResetRequested(),
                 );

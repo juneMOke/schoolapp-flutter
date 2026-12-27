@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:school_app_flutter/features/auth/data/services/school_switcher.dart';
 
 abstract class AuthEvent extends Equatable {
   const AuthEvent();
@@ -50,6 +51,17 @@ class AuthSessionEndedElsewhere extends AuthEvent {
 /// obligatoire.
 class AuthRefreshExpired extends AuthEvent {
   const AuthRefreshExpired();
+}
+
+/// Entrer dans une autre école du compte. Le serveur a déjà répondu
+/// ([SchoolSwitcher.prepare]) : il ne reste qu'à fermer l'une et ouvrir l'autre.
+class AuthSchoolEntered extends AuthEvent {
+  final SchoolEntry entry;
+
+  const AuthSchoolEntered(this.entry);
+
+  @override
+  List<Object?> get props => [entry];
 }
 
 class AuthResetPasswordRequested extends AuthEvent {

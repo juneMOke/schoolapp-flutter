@@ -528,6 +528,16 @@ class AuthSessionManager
     final user = await _authLocalDao.getSessionUser();
     final sessionRow = await _authLocalDao.getSession();
     if (user == null || sessionRow == null) return null;
+    // Web : un autre onglet a ouvert une autre école (ou un autre compte) dans
+    // la base partagée. Cette session n'est pas celle de CET onglet : l'ouvrir
+    // sous ses écrans les ferait écrire ailleurs.
+    final open = _currentUser;
+    if (open != null &&
+        open.uid != null &&
+        open.schoolId != null &&
+        (open.uid != user.userId || open.schoolId != user.schoolId)) {
+      return null;
+    }
 
     // Restaure l'uid/schoolId courants (ex. après redémarrage : la session
     // existe mais le contexte mémoire est vide) — nécessaire pour estampiller

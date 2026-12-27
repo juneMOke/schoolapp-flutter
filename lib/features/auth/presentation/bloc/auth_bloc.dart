@@ -1,6 +1,8 @@
 import 'dart:async';
 
+import 'package:dartz/dartz.dart' show Either, Left;
 import 'package:flutter/foundation.dart' show listEquals;
+import 'package:school_app_flutter/features/auth/data/services/school_switcher.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/auth/data/services/auth_session_manager.dart';
@@ -27,6 +29,10 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final AuthRepository _repository;
   final AuthSessionManager _sessionManager;
   final SessionRevocationBus? _revocationBus;
+  final SchoolSwitcher? _schoolSwitcher;
+
+  /// Rend la main une fois les écrans de l'école quittée démontés.
+  final Future<void> Function()? _screensClosed;
 
   /// Recalcul périodique de la dégradation (ADR-010 D-08). Sans réseau.
   Timer? _freshnessTimer;
@@ -47,6 +53,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     required AuthRepository repository,
     required AuthSessionManager sessionManager,
     SessionRevocationBus? revocationBus,
+    SchoolSwitcher? schoolSwitcher,
+    Future<void> Function()? screensClosed,
   }) : _loginUseCase = loginUseCase,
        _checkAuthStatusUseCase = checkAuthStatusUseCase,
        _logoutUseCase = logoutUseCase,
@@ -54,6 +62,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
        _repository = repository,
        _sessionManager = sessionManager,
        _revocationBus = revocationBus,
+       _schoolSwitcher = schoolSwitcher,
+       _screensClosed = screensClosed,
        super(AuthState.initial()) {
     on<AuthCheckRequested>(_onAuthCheckRequested);
     on<AuthLoginRequested>(_onAuthLoginRequested);
@@ -63,6 +73,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<AuthSessionRevoked>(_onSessionRevoked);
     on<AuthSessionEndedElsewhere>(_onSessionEndedElsewhere);
     on<AuthRefreshExpired>(_onRefreshExpired);
+    on<AuthSchoolEntered>(_onSchoolEntered);
     _revocationSub = _revocationBus?.stream.listen(
       (_) => add(const AuthSessionRevoked()),
     );
@@ -381,6 +392,48 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     _stopFreshnessTimer();
     await _sessionManager.wipeSession();
     emit(const AuthState(status: AuthStatus.unauthenticated));
+  }
+
+  Future<void> _onSchoolEntered(
+    AuthSchoolEntered event,
+    Emitter<AuthState> emit,
+  ) async {
+    final switcher = _schoolSwitcher;
+    final departure = state;
+    if (switcher == null || departure.status != AuthStatus.authenticated) {
+      return;
+    }
+    _stopFreshnessTimer();
+    // Le routeur quitte l'école sur ce statut : un écran de A encore monté à
+    // l'ouverture de B écrirait dans la base de B.
+    emit(departure.copyWith(status: AuthStatus.switching));
+    await _screensClosed?.call();
+    Either<Failure, AuthSession> result;
+    try {
+      result = await switcher.enter(event.entry);
+    } catch (_) {
+      result = const Left(StorageFailure());
+    }
+    // La session a pu se fermer entre-temps (révocation, déconnexion).
+    if (state.status != AuthStatus.switching) return;
+    result.fold(
+      (failure) => emit(
+        departure.copyWith(
+          errorKind: AuthErrorKind.schoolSwitchFailed,
+          errorMessage: failure.message,
+        ),
+      ),
+      (session) => emit(
+        AuthState(
+          status: AuthStatus.authenticated,
+          user: session.user,
+          sessionMode: departure.sessionMode,
+          isOffline: event.entry.fresh == null,
+          permissions: session.permissions,
+        ),
+      ),
+    );
+    _startFreshnessTimer();
   }
 
   void _startFreshnessTimer() {

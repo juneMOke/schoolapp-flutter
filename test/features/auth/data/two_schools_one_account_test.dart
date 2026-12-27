@@ -8,6 +8,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/auth/current_permissions.dart';
+import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/core/database/database_key_service.dart';
 import 'package:school_app_flutter/core/database/tenant/offline_database_files.dart';
 import 'package:school_app_flutter/core/database/tenant/tenant_database.dart';
@@ -15,6 +16,8 @@ import 'package:school_app_flutter/core/database/tenant/tenant_session.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/offline/connectivity_service.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
+import 'package:school_app_flutter/core/offline/pull_coordinator.dart';
+import 'package:school_app_flutter/core/offline/pull_handler.dart';
 import 'package:school_app_flutter/core/offline/school_access.dart';
 import 'package:school_app_flutter/features/auth/data/interceptors/auth_refresh_interceptor.dart';
 import 'package:school_app_flutter/features/auth/data/interceptors/session_token_interceptor.dart';
@@ -112,6 +115,20 @@ class _FakeServer implements HttpClientAdapter {
 
   @override
   void close({bool force = false}) {}
+}
+
+class _Pull extends PullHandler {
+  final Future<PullOutcome> Function() body;
+  _Pull(this.body);
+
+  @override
+  String get resource => 'essai';
+
+  @override
+  List<Perm> get requiredPermissions => const [];
+
+  @override
+  Future<PullOutcome> pull() => body();
 }
 
 void main() {
@@ -333,6 +350,54 @@ void main() {
       expect(await tokens.readRefreshToken(), isNotNull);
     });
   }
+
+  test('D10 — une lecture demandée chez A et rendue après la bascule n est '
+      'remise à personne', () async {
+    for (final (method, next, expected) in [
+      ('GET', 'B', isA<SchoolChangedFailure>()),
+      // L'école d'avant l'a reçue : l'écran ne peut pas dire « pas envoyé ».
+      ('POST', 'A', isA<UncertainOutcomeFailure>()),
+    ]) {
+      final gate = Completer<void>();
+      server.answers['/$method'] = (_) async {
+        await gate.future;
+        return _FakeServer.json({'eleve': 'de l école quittée'});
+      };
+      final sent = api
+          .request<dynamic>('/$method', options: auth.copyWith(method: method))
+          .then<Object?>((r) => r, onError: (Object e) => e);
+      await until(() => hitsOn('/$method') == 1);
+      await go(next);
+      gate.complete();
+      expect(errorOf(await sent), expected);
+    }
+  });
+
+  test(
+    'D9 — un cycle de A encore en vol ne fait pas sauter celui de B',
+    () async {
+      final gate = Completer<void>();
+      var pulls = 0;
+      final connectivity = _MockConnectivity();
+      when(connectivity.isOnline).thenAnswer((_) async => true);
+      final coordinator =
+          PullCoordinator(connectivity: connectivity, scope: tenant)
+            ..registerHandler(
+              _Pull(() async {
+                if (pulls++ == 0) await gate.future;
+                await tenant.query('outbox');
+                return const PullOutcome.updated();
+              }),
+            );
+      final fromA = coordinator.pullAll();
+      await until(() => pulls == 1);
+      await go('B');
+      final fromB = await coordinator.pullAll();
+      expect(fromB.updated, 1);
+      gate.complete();
+      expect((await fromA).skipped, isTrue);
+    },
+  );
 
   test('D6 — un tic de fraîcheur commencé sous A ne rouvre pas A', () async {
     final entry = (await switcher.prepare('B')).getOrElse(() => throw 'x');
