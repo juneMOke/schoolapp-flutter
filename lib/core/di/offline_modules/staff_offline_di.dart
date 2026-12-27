@@ -20,6 +20,7 @@ import 'package:school_app_flutter/features/hr_presence/presentation/bloc/recap/
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_attendance_commands.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/bloc/dashboard/hr_attendance_report_cubit.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/bloc/dashboard/hr_presence_dashboard_cubit.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/bloc/dashboard/hr_presence_today_cubit.dart';
 import 'package:school_app_flutter/features/staff/domain/usecases/staff_attendance_use_cases.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_sync_signals.dart';
 import 'package:school_app_flutter/features/hr_presence/data/hr_attendance_stats_api.dart';
@@ -286,6 +287,13 @@ void registerStaffOffline(GetIt getIt) {
     () => HrPresenceDashboardCubit(
       getDashboard: getIt<GetHrAttendanceDashboardUseCase>(),
       countUnsynced: getIt<CountUnsyncedStaffAttendanceUseCase>(),
+      signals: getIt<StaffSyncSignals>(),
+    ),
+  );
+  getIt.registerFactory<HrPresenceTodayCubit>(
+    () => HrPresenceTodayCubit(
+      loadRegister: getIt<LoadStaffAttendanceUseCase>(),
+      getOverview: getIt<GetHrAttendanceOverviewUseCase>(),
       signals: getIt<StaffSyncSignals>(),
     ),
   );

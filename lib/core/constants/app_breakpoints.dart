@@ -289,6 +289,14 @@ class AppBreakpoints {
   /// se tiennent à droite du texte.
   static const double hrRegisterValidatedRowMin = 640.0;
 
+  /// RH · Présences ▸ Tableau de bord : deux cartes côte à côte dès que
+  /// chacune garde 380 dp.
+  static const double hrPresDashTwoColumnsMin = 776.0;
+
+  /// RH · Présences ▸ Tableau de bord : en deçà, « Récapitulatif pour la
+  /// paie » passe sous le texte de sa carte.
+  static const double hrPresDashPayRowMin = 600.0;
+
   // Composition des classes — vue répartie.
   // Bandeau de synthèse : au-delà, KPI et basculeur sur une même ligne ;
   // en deçà, le basculeur passe dessous.

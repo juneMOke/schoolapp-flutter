@@ -18705,6 +18705,496 @@ class AppLocalizationsFr extends AppLocalizations {
   String get hrPresenceEyebrow => 'RH · Présences';
 
   @override
+  String get hrPresDashTitle => 'Le personnel est-il là ?';
+
+  @override
+  String hrPresDashIntro(String period, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days jours de classe',
+      one: '1 jour de classe',
+      zero: 'aucun jour de classe',
+    );
+    return 'Pointage du personnel · $period · $_temp0';
+  }
+
+  @override
+  String get hrPresDashYear => 'Cette année';
+
+  @override
+  String get hrPresDashLoading => 'Chargement des présences du personnel';
+
+  @override
+  String get hrPresDashViewsA11y => 'Vues du tableau de bord';
+
+  @override
+  String get hrPresDashOverview => 'Vue d’ensemble';
+
+  @override
+  String get hrPresDashOverviewShort => 'Vue';
+
+  @override
+  String get hrPresDashAgents => 'Assiduité par agent';
+
+  @override
+  String get hrPresDashAgentsShort => 'Assiduité';
+
+  @override
+  String get hrPresDashTileRateShort => 'Présence';
+
+  @override
+  String hrPresDashTileRateDetail(int scored, int unscored) {
+    String _temp0 = intl.Intl.pluralLogic(
+      scored,
+      locale: localeName,
+      other: '$scored jours-agent pointés',
+      one: '1 jour-agent pointé',
+      zero: '0 jour-agent pointé',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      unscored,
+      locale: localeName,
+      other: '$unscored non pointés',
+      one: '1 non pointé',
+      zero: '0 non pointé',
+    );
+    return 'sur $_temp0 · $_temp1';
+  }
+
+  @override
+  String get hrPresDashTileUnjustifiedShort => 'Abs. non justif.';
+
+  @override
+  String get hrPresDashTileUnjustifiedDeducted => 'retenues sur la paie';
+
+  @override
+  String get hrPresDashTileUnjustifiedKept =>
+      'sans retenue : l’école ne l’applique pas';
+
+  @override
+  String get hrPresDashTileUnjustifiedNeutral => 'signalées à la paie';
+
+  @override
+  String get hrPresDashTileUnscored => 'Jours-agent non pointés';
+
+  @override
+  String get hrPresDashTileUnscoredShort => 'Non pointés';
+
+  @override
+  String get hrPresDashTileUnscoredSome =>
+      'ni présence ni absence · à compléter';
+
+  @override
+  String get hrPresDashTileUnscoredNone => 'tout est pointé';
+
+  @override
+  String get hrPresDashSectionToday => 'Aujourd’hui';
+
+  @override
+  String hrPresDashSectionPeriod(String period) {
+    return 'Sur la période · $period';
+  }
+
+  @override
+  String get hrPresDashTablet =>
+      'Chiffres calculés par la tablette, pointages non envoyés compris. Le PDF revient une fois en ligne et tout envoyé.';
+
+  @override
+  String get hrPresDashMorning => 'Ce matin';
+
+  @override
+  String hrPresDashMorningHint(String date, String start, int minutes) {
+    return '$date · début $start, tolérance $minutes min';
+  }
+
+  @override
+  String get hrPresDashRegister => 'Registre';
+
+  @override
+  String hrPresDashArrivedOf(int total) {
+    return '/ $total arrivés';
+  }
+
+  @override
+  String hrPresDashArrivedA11y(int arrived, int total) {
+    return '$arrived arrivés sur $total';
+  }
+
+  @override
+  String hrPresDashIncludingLate(int count) {
+    return 'dont $count en retard';
+  }
+
+  @override
+  String get hrPresDashOnTime => 'À l’heure';
+
+  @override
+  String get hrPresDashLate => 'En retard';
+
+  @override
+  String get hrPresDashAbsents => 'Absents';
+
+  @override
+  String get hrPresDashWaiting => 'Pas encore pointés';
+
+  @override
+  String get hrPresDashNotMarked => 'Non pointés';
+
+  @override
+  String get hrPresDashNotHereYet => 'Pas encore là';
+
+  @override
+  String hrPresDashOthersInRegister(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'et $count autres dans le registre',
+      one: 'et 1 autre dans le registre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hrPresDashAllMarked => 'Tout le monde est pointé ce matin.';
+
+  @override
+  String get hrPresDashNoClassToday =>
+      'Pas de classe aujourd’hui : personne n’est attendu.';
+
+  @override
+  String get hrPresDashNobodyToday => 'Aucun agent sous contrat aujourd’hui.';
+
+  @override
+  String get hrPresDashMorningFailed =>
+      'Le registre de la tablette n’a pas pu être lu.';
+
+  @override
+  String hrPresDashLateChip(String name, String time) {
+    return '$name · $time';
+  }
+
+  @override
+  String hrPresDashCall(String name, String phone) {
+    return 'Appeler $name · $phone';
+  }
+
+  @override
+  String hrPresDashText(String name) {
+    return 'Envoyer un SMS à $name';
+  }
+
+  @override
+  String get hrPresDashTodo => 'À traiter';
+
+  @override
+  String get hrPresDashTodoHint =>
+      'Touchez une ligne pour aller au bon endroit';
+
+  @override
+  String get hrPresDashTodoNone => 'Rien en attente';
+
+  @override
+  String get hrPresDashTodoDone => 'Les présences sont à jour.';
+
+  @override
+  String get hrPresDashTodoPartial => 'La suite n’a pas pu être lue.';
+
+  @override
+  String hrPresDashTodoWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count agents pas encore pointés ce matin',
+      one: '1 agent pas encore pointé ce matin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hrPresDashTodoOpenRegister => 'Ouvrir le registre du jour';
+
+  @override
+  String hrPresDashTodoUnjustified(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count absences non justifiées ce mois',
+      one: '1 absence non justifiée ce mois',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hrPresDashTodoLate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count agents avec 3 retards ou plus',
+      one: '1 agent avec 3 retards ou plus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hrPresDashTodoUnscored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jours-agent non pointés les jours précédents',
+      one: '1 jour-agent non pointé les jours précédents',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hrPresDashTodoFirstHole(String date) {
+    return 'Premier trou : $date';
+  }
+
+  @override
+  String hrPresDashTodoRepeated(String name) {
+    return '$name · absences répétées';
+  }
+
+  @override
+  String hrPresDashTodoRepeatedHint(int count) {
+    return '$count absences non justifiées ce mois';
+  }
+
+  @override
+  String hrPresDashNamesMore(String names, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count autres',
+      one: '1 autre',
+    );
+    return '$names et $_temp0';
+  }
+
+  @override
+  String get hrPresDashUnknownAgent => 'Agent inconnu de la tablette';
+
+  @override
+  String hrPresDashPayNone(String elided, String month) {
+    String _temp0 = intl.Intl.selectLogic(elided, {
+      'true': 'd’$month',
+      'other': 'de $month',
+    });
+    return 'Aucune retenue prévue sur la paie $_temp0';
+  }
+
+  @override
+  String get hrPresDashPayNoneHint =>
+      'Les absences non justifiées du mois sont retenues sur la paie, au prorata des jours ouvrés.';
+
+  @override
+  String get hrPresDashPayOffHint =>
+      'L’école n’applique pas la retenue pour absence.';
+
+  @override
+  String hrPresDashPayDue(String elided, String month, String amount) {
+    String _temp0 = intl.Intl.selectLogic(elided, {
+      'true': 'd’$month',
+      'other': 'de $month',
+    });
+    return 'Retenues prévues sur la paie $_temp0 : $amount';
+  }
+
+  @override
+  String hrPresDashPayAgent(String name, String amount) {
+    return '$name : $amount';
+  }
+
+  @override
+  String hrPresDashPayHidden(String elided, String month) {
+    String _temp0 = intl.Intl.selectLogic(elided, {
+      'true': 'd’$month',
+      'other': 'de $month',
+    });
+    return 'Effet des absences sur la paie $_temp0';
+  }
+
+  @override
+  String get hrPresDashPayHiddenHint =>
+      'Les montants sont réservés à la direction.';
+
+  @override
+  String get hrPresDashPayRecap => 'Récapitulatif pour la paie';
+
+  @override
+  String hrPresDashTrend(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tendance sur $count semaines',
+      one: 'Tendance sur 1 semaine',
+      zero: 'Tendance',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hrPresDashTrendHint =>
+      'Présence et ponctualité, semaine par semaine';
+
+  @override
+  String get hrPresDashTrendTooFew =>
+      'Pas encore assez de semaines pointées pour une tendance.';
+
+  @override
+  String hrPresDashTrendAverage(int rate) {
+    return 'moyenne $rate %';
+  }
+
+  @override
+  String hrPresDashTrendPoint(
+    String date,
+    String presence,
+    String punctuality,
+  ) {
+    return 'Semaine du $date · présence $presence · ponctualité $punctuality';
+  }
+
+  @override
+  String get hrPresDashPresence => 'Présence';
+
+  @override
+  String get hrPresDashPunctuality => 'Ponctualité';
+
+  @override
+  String hrPresDashCategory(String month) {
+    return 'Par catégorie · $month';
+  }
+
+  @override
+  String get hrPresDashCategoryHint => 'Présence et ponctualité du mois';
+
+  @override
+  String get hrPresDashCategoryNone => 'Personne n’était attendu ce mois-ci.';
+
+  @override
+  String get hrPresDashDaysHint =>
+      'Agents par statut · touchez un jour pour ouvrir son registre';
+
+  @override
+  String get hrPresDashMonthsHint => 'Jours-agent par statut';
+
+  @override
+  String hrPresDashDayBar(
+    String when,
+    int onTime,
+    int late,
+    int absent,
+    int unscored,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      absent,
+      locale: localeName,
+      other: '$absent absents',
+      one: '1 absent',
+      zero: '0 absent',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      unscored,
+      locale: localeName,
+      other: '$unscored non pointés',
+      one: '1 non pointé',
+      zero: '0 non pointé',
+    );
+    return '$when · $onTime à l’heure · $late en retard · $_temp0 · $_temp1';
+  }
+
+  @override
+  String get hrPresDashCalendar => 'Calendrier de présence';
+
+  @override
+  String get hrPresDashCalendarHint =>
+      'Une ligne par agent, une case par jour · l’œil ouvre le détail, une case ouvre le registre du jour';
+
+  @override
+  String get hrPresDashCalendarDetail => 'Détail';
+
+  @override
+  String hrPresDashCalendarDay(String weekday, int day) {
+    String _temp0 = intl.Intl.selectLogic(weekday, {
+      '1': 'L',
+      '2': 'M',
+      '3': 'M',
+      '4': 'J',
+      '5': 'V',
+      '6': 'S',
+      'other': 'D',
+    });
+    return '$_temp0$day';
+  }
+
+  @override
+  String hrPresDashCalendarCell(String name, String when, String status) {
+    return '$name · $when · $status';
+  }
+
+  @override
+  String get hrPresDashCellPresent => 'à l’heure';
+
+  @override
+  String get hrPresDashCellLate => 'en retard';
+
+  @override
+  String get hrPresDashCellJustified => 'absence justifiée';
+
+  @override
+  String get hrPresDashCellUnjustified => 'absence non justifiée';
+
+  @override
+  String get hrPresDashCellNone => 'non pointé';
+
+  @override
+  String get hrPresDashCellOff => 'hors contrat';
+
+  @override
+  String get hrPresDashLegendJustified => 'Absence justifiée';
+
+  @override
+  String get hrPresDashLegendUnjustified => 'Absence non justifiée';
+
+  @override
+  String hrPresDashOpenAgent(String name) {
+    return 'Voir le détail · $name';
+  }
+
+  @override
+  String hrPresDashAgentsHint(String period) {
+    return '$period · du moins au plus assidu · l’œil ouvre le détail de l’agent';
+  }
+
+  @override
+  String get hrPresDashPdfDone => 'PDF prêt';
+
+  @override
+  String get hrPresDashPdfOffline =>
+      'Le PDF se prépare au serveur : disponible une fois en ligne et tout envoyé.';
+
+  @override
+  String get hrPresDashEmptyTitle => 'Aucun agent à pointer';
+
+  @override
+  String get hrPresDashEmptyMessage =>
+      'Le fichier du personnel est vide. Les présences apparaîtront dès que des agents seront enregistrés dans RH · Personnel.';
+
+  @override
+  String get hrPresDashEmptyAction => 'Ouvrir le fichier du personnel';
+
+  @override
+  String get hrPresDashNoContract =>
+      'Aucun agent n’est sous contrat sur cette période. Choisissez une autre période.';
+
+  @override
+  String get hrPresDashNoClass =>
+      'Week-end ou vacances scolaires : aucun pointage à afficher. Choisissez une autre période.';
+
+  @override
   String get hrPresRegIntro =>
       'Le préfet ou le censeur pointe depuis la tablette, en classe ou à l’accueil — même sans réseau.';
 

@@ -1624,6 +1624,45 @@ class AppDimensions {
   static const double hrPresRegDayFont = 18;
   static const double hrPresRegHoursStepper = 168;
 
+  // ── RH · Présences — tableau de bord ─────────────────────────────────────
+  static const double hrPresDashCardIcon = 34;
+  static const double hrPresDashFigure = 34;
+  static const double hrPresDashMorningBar = 12;
+  static const double hrPresDashLegendDot = 9;
+  static const double hrPresDashAvatar = 30;
+  static const double hrPresDashRoundAction = 32;
+  static const double hrPresDashTodoIcon = 32;
+  static const double hrPresDashPayIcon = 40;
+  static const double hrPresDashCategoryBar = 8;
+  static const double hrPresDashCategoryLabel = 74;
+  static const double hrPresDashCategoryValue = 48;
+  static const double hrPresDashTrendHeight = 176;
+  static const double hrPresDashTrendAxis = 44;
+  static const double hrPresDashTrendAxisHeight = 24;
+  static const double hrPresDashTrendStroke = 2.5;
+  static const double hrPresDashTrendDot = 4;
+  static const List<int> hrPresDashTrendDash = [4, 4];
+  static const double hrPresDashDaysHeight = 150;
+  static const double hrPresDashDaySlotMax = 106;
+  static const double hrPresDashDayGap = 10;
+  static const double hrPresDashDayHoverGrow = 4;
+  static const double hrPresDashHatchStep = 6;
+  static const double hrPresDashHatchStroke = 1.6;
+  static const double hrPresDashCalendarAgent = 244;
+  static const double hrPresDashCalendarAgentNarrow = 132;
+  static const double hrPresDashCalendarAvatar = 26;
+  static const double hrPresDashCellWidth = 34;
+  static const double hrPresDashCellHeight = 22;
+  static const double hrPresDashCellSlot = 38;
+  static const double hrPresDashSearchWidth = 280;
+  static const double hrPresDashJobWidth = 230;
+  static const double hrPresDashRateWidth = 124;
+  static const double hrPresDashRateBar = 44;
+  static const double hrPresDashRowInner = 40;
+  static const double hrPresDashLateWidth = 116;
+  static const double hrPresDashAbsenceWidth = 84;
+  static const double hrPresDashTableMinWidth = 880;
+
   // ── Saisie des notes — par cours ─────────────────────────────────────────
   static const coteCourseRail = 250.0;
   static const coteCourseStats = 300.0;
