@@ -117,6 +117,12 @@ def _bouton(a, site, texte):
 def fiche(a, site):
     _bouton(a, site, "Fiche")
     montre(a, "FICHE DE L'ÉCOLE")
+    # Elle glisse depuis le bord : un appui parti trop tôt tombe à côté et la ferme.
+    ou = lambda: next((l[0] for l in a.lignes() if lisse(l[4]) == "FICHE DE L'ÉCOLE"), None)
+    x = None
+    while x is None or x != ou():
+        x = ou()
+        time.sleep(0.3)
 
 
 def entrer(a, code):

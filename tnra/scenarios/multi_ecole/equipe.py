@@ -73,7 +73,7 @@ def et4(a):
     a.aller(ECOLES, onglet="tableau", province=province)
     page = api("GET", f"/my-schools/dashboard?period=CURRENT_MONTH&province={province}", compte="equipe")[1]
     montre(a, nombre(page["totals"]["students"]), "Complexe scolaire Losako")
-    cache(a, "Institut Kimia")
+    a.attendre(lambda: "Institut Kimia" not in lit(a), "le départ des écoles des autres provinces", 20)
 
 
 @scenario("ET9 « Nouvelle école » n'est pas au promoteur", "ecoles-equipe", "promoteur", ordre=74)
