@@ -12588,6 +12588,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get hrPresTabletNote =>
+      'Chiffres calculés sur cette tablette, saisies en attente comprises';
+
+  @override
   String get staffAttendanceReportConfirm => 'Valider';
 
   @override

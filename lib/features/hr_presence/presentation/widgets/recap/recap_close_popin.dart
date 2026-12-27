@@ -65,7 +65,10 @@ class _RecapClosePopinState extends State<RecapClosePopin> {
     }
     setState(() => _phase = _Phase.done);
     await Future<void>.delayed(AppMotion.confirm);
-    if (mounted) Navigator.of(context).pop(true);
+    // Refermée entre-temps, elle emporterait la page du dessous.
+    if (mounted && (ModalRoute.of(context)?.isActive ?? false)) {
+      Navigator.of(context).pop(true);
+    }
   }
 
   @override

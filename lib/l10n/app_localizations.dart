@@ -19924,6 +19924,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{Offline: the report stays on the tablet until the next connection.} =1{Offline: the report and 1 mark stay on the tablet until the next connection.} other{Offline: the report and {count} marks stay on the tablet until the next connection.}}'**
   String staffAttendanceReportKept(int count);
 
+  /// No description provided for @hrPresTabletNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Figures worked out on this tablet, including entries waiting to be sent'**
+  String get hrPresTabletNote;
+
   /// No description provided for @staffAttendanceReportConfirm.
   ///
   /// In en, this message translates to:

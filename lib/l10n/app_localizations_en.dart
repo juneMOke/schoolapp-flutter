@@ -12511,6 +12511,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get hrPresTabletNote =>
+      'Figures worked out on this tablet, including entries waiting to be sent';
+
+  @override
   String get staffAttendanceReportConfirm => 'Validate';
 
   @override

@@ -141,7 +141,8 @@ def rp8_rp16(a):
     ouvrir(a, RECAP, "Clôture du mois")
     a.format((1440, 2400))
     _clore(a)
-    montre(a, "Clôturé, en attente du réseau")
+    # Le relais coupé, la tablette reste reliée : elle dit « Envoi », pas « hors ligne ».
+    montre(a, re.compile("Clôturé, en attente du réseau|Envoi à la Paie"))
     a.verifie(not _mois_clos(a), "La clôture est passée sans réseau.")
     a.relais.retablir()
     a.attendre(lambda: _mois_clos(a), "la clôture au serveur", 120)

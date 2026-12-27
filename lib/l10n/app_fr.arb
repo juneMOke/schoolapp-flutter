@@ -7864,6 +7864,7 @@
   "staffAttendanceReportSubmit": "Valider le rapport",
   "staffAttendanceReportSent": "Le rapport sera transmis au serveur immédiatement.",
   "staffAttendanceReportKept": "{count, plural, =0{Hors ligne : le rapport reste sur la tablette jusqu’à la prochaine connexion.} =1{Hors ligne : le rapport et 1 pointage restent sur la tablette jusqu’à la prochaine connexion.} other{Hors ligne : le rapport et {count} pointages restent sur la tablette jusqu’à la prochaine connexion.}}",
+  "hrPresTabletNote": "Chiffres calculés sur cette tablette, saisies en attente comprises",
   "staffAttendanceReportConfirm": "Valider",
   "staffAttendanceValidatedTitle": "Rapport journalier validé — pointages verrouillés",
   "presenceMarkValidatedBadge": "Validé",

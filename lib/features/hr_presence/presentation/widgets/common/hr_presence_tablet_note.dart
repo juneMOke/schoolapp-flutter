@@ -4,7 +4,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// « Sans réseau · chiffres calculés sur cette tablette ».
+/// « Chiffres calculés sur cette tablette » : sans réseau, ou des saisies en attente.
 class HrPresenceTabletNote extends StatelessWidget {
   const HrPresenceTabletNote({super.key});
 
@@ -22,7 +22,7 @@ class HrPresenceTabletNote extends StatelessWidget {
         const SizedBox(width: AppSpacing.sm),
         Expanded(
           child: Text(
-            AppLocalizations.of(context)!.hrDashTablet,
+            AppLocalizations.of(context)!.hrPresTabletNote,
             style: AppTypography.bodySmall.copyWith(
               color: AppColors.presenceMarkLateInk,
             ),

@@ -74,7 +74,7 @@ class RecapBody extends StatelessWidget {
     if (recap.classDays == 0) return [_holiday(context, l10n, cubit)];
     return [
       if (recap.source == HrPresenceSource.tablet)
-        DashboardOfflineNote(message: l10n.hrDashTablet),
+        DashboardOfflineNote(message: l10n.hrPresTabletNote),
       RecapClosureCard(state: state, closing: state.closing!),
       RecapFilters(state: state, width: width),
       if (state.visibleRows.isEmpty)
