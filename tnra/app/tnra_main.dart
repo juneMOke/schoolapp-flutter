@@ -17,6 +17,10 @@ import 'package:school_app_flutter/core/offline/outbox_dao.dart';
 import 'package:school_app_flutter/features/auth/data/services/auth_session_manager.dart';
 import 'package:school_app_flutter/features/auth/data/services/token_storage_service.dart';
 import 'package:school_app_flutter/main.dart';
+// ignore: depend_on_referenced_packages
+import 'package:url_launcher_platform_interface/link.dart';
+// ignore: depend_on_referenced_packages
+import 'package:url_launcher_platform_interface/url_launcher_platform_interface.dart';
 
 final _size = ValueNotifier<Size>(const Size(1440, 900));
 final _scale = ValueNotifier<double>(1);
@@ -45,6 +49,7 @@ void main() async {
   // cliquer ici. Tout le reste de la capture est celui de l'application.
   await getIt.unregister<DocumentCaptureGateway>();
   getIt.registerLazySingleton<DocumentCaptureGateway>(_GivenFile.new);
+  UrlLauncherPlatform.instance = _NotedLinks();
   runApp(const _Harness());
   final server = await HttpServer.bind(
     InternetAddress.loopbackIPv4,
@@ -94,6 +99,24 @@ class _GivenFile implements DocumentCaptureGateway {
     final image = await recorder.endRecording().toImage(300, 400);
     final data = await image.toByteData(format: ui.ImageByteFormat.png);
     return RawCapture(bytes: data!.buffer.asUint8List(), fileName: 'bon.png');
+  }
+}
+
+/// Un lien externe (WhatsApp, téléphone) se note au lieu de s'ouvrir : aucun
+/// message ne part du poste. Le scénario le relit par `/lien`.
+class _NotedLinks extends UrlLauncherPlatform {
+  static String? last;
+
+  @override
+  LinkDelegate? get linkDelegate => null;
+
+  @override
+  Future<bool> canLaunch(String url) async => true;
+
+  @override
+  Future<bool> launchUrl(String url, LaunchOptions options) async {
+    last = url;
+    return true;
   }
 }
 
@@ -213,6 +236,10 @@ Future<String> _handle(String path, Map<String, String> q) async {
       }
       await Future<void>.delayed(const Duration(milliseconds: 500));
       return '${router.routerDelegate.currentConfiguration.uri}';
+    case '/lien':
+      final link = _NotedLinks.last;
+      _NotedLinks.last = null;
+      return link ?? '';
     case '/fichier':
       _GivenFile.path = q['path'];
       return 'ok';

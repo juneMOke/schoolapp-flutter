@@ -2,6 +2,10 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
+import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_recap.dart';
+import 'package:school_app_flutter/features/hr_presence/domain/recap/hr_recap_closing.dart';
+import 'package:school_app_flutter/features/hr_presence/domain/usecases/hr_absence_retention_use_cases.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/usecases/hr_attendance_stats_use_cases.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/bloc/recap/hr_presence_recap_cubit.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_attendance_enums.dart';
@@ -25,6 +29,8 @@ class _MockCount extends Mock implements CountUnsyncedStaffAttendanceUseCase {}
 
 class _MockCommands extends Mock implements StaffAttendanceCommands {}
 
+class _MockRetentions extends Mock implements HrAbsenceRetentionUseCases {}
+
 class _MockSignals extends Mock implements StaffSyncSignals {}
 
 StaffAttendanceSnapshot snapshotWith({
@@ -45,6 +51,7 @@ void main() {
   late _MockLoad load;
   late _MockCount count;
   late _MockCommands commands;
+  late _MockRetentions retentions;
   void Function()? onSignal;
 
   setUp(() {
@@ -52,6 +59,16 @@ void main() {
     load = _MockLoad();
     count = _MockCount();
     commands = _MockCommands();
+    retentions = _MockRetentions();
+    when(
+      () => retentions.ofMonth(any(), any()),
+    ).thenAnswer((_) async => const Right(<String>{}));
+    when(
+      () => retentions.retain(any(), any(), nowMs: any(named: 'nowMs')),
+    ).thenAnswer((_) async => const Right(unit));
+    when(
+      () => retentions.forget(any(), any(), any()),
+    ).thenAnswer((_) async => const Right(unit));
     when(() => recap(any())).thenAnswer((_) async => Right(recapOf()));
     when(
       () => load(
@@ -79,6 +96,8 @@ void main() {
       countUnsynced: count,
       commands: commands,
       signals: signals,
+      retentions: retentions,
+      schoolId: () => 'school-1',
       yearStart: DateTime(2026, 9, 1),
       now: () => DateTime(2026, 10, 23, 10),
     );
@@ -143,7 +162,7 @@ void main() {
 
     verify(() => commands.closeMonth('2026-09')).called(1);
     expect(notice?.kind, StaffAttendanceNoticeKind.monthClosed);
-    expect(cubit.state.closing, isFalse);
+    expect(cubit.state.closingBusy, isFalse);
   });
 
   test('un envoi achevé relit sans squelette', () async {
@@ -169,9 +188,9 @@ void main() {
       StaffContractFilter.vacataire: 1,
       StaffContractFilter.conventionne: 1,
     });
-    cubit.toggleContract(StaffContractFilter.vacataire);
+    cubit.applyContract(StaffContractFilter.vacataire);
     expect(cubit.state.visibleRows.single.agent.staffMemberId, 'a-2');
-    cubit.toggleContract(StaffContractFilter.vacataire);
+    cubit.applyContract(null);
     expect(cubit.state.visibleRows, hasLength(3));
     cubit.setText('mayala');
     expect(cubit.state.visibleRows.single.agent.staffMemberId, 'a-3');
@@ -235,5 +254,145 @@ void main() {
     expect(cubit.state.deductedFilter, isFalse);
     expect(cubit.state.hasFilters, isFalse);
     expect(cubit.state.visibleRows.length, cubit.state.recap!.staff.length);
+  });
+
+  const absence = HrAttendanceUnjustifiedDay(
+    staffMemberId: 'a-1',
+    date: '2026-10-05',
+    currency: 'USD',
+    deductionInCents: 2182,
+  );
+
+  test(
+    '« Retenir » s\'écrit sur la tablette et ne change aucun montant',
+    () async {
+      when(() => recap(any())).thenAnswer(
+        (_) async => Right(recapOf(unjustifiedDays: const [absence])),
+      );
+      final cubit = build();
+      await cubit.load();
+      await settle();
+      final before = cubit.state.recap;
+      expect(cubit.state.closing!.toDecide, [absence]);
+
+      expect(await cubit.retain([absence]), isTrue);
+
+      verify(
+        () => retentions.retain('school-1', [
+          (staffMemberId: 'a-1', day: '2026-10-05'),
+        ], nowMs: DateTime(2026, 10, 23, 10).millisecondsSinceEpoch),
+      ).called(1);
+      expect(cubit.state.closing!.toDecide, isEmpty);
+      expect(cubit.state.recap, same(before));
+      verify(() => recap('2026-10')).called(1);
+    },
+  );
+
+  test('un choix qui ne s\'écrit pas laisse l\'absence à trancher', () async {
+    when(
+      () => recap(any()),
+    ).thenAnswer((_) async => Right(recapOf(unjustifiedDays: const [absence])));
+    when(
+      () => retentions.retain(any(), any(), nowMs: any(named: 'nowMs')),
+    ).thenAnswer((_) async => const Left(StorageFailure('disque plein')));
+    final cubit = build();
+    await cubit.load();
+    await settle();
+
+    expect(await cubit.retain([absence]), isFalse);
+    expect(cubit.state.closing!.toDecide, [absence]);
+  });
+
+  test(
+    'un choix déjà fait est lu avec le mois : jamais « à trancher »',
+    () async {
+      when(() => recap(any())).thenAnswer(
+        (_) async => Right(recapOf(unjustifiedDays: const [absence])),
+      );
+      when(
+        () => retentions.ofMonth('school-1', '2026-10'),
+      ).thenAnswer((_) async => const Right({'a-1|2026-10-05'}));
+      final cubit = build();
+      final toDecide = <int>[];
+      final sub = cubit.stream.listen(
+        (s) => toDecide.add(s.closing?.toDecide.length ?? 0),
+      );
+      await cubit.load();
+      await settle();
+      await sub.cancel();
+
+      expect(toDecide, everyElement(0));
+    },
+  );
+
+  test('justifier efface le choix et relit les chiffres', () async {
+    final cubit = build();
+    await cubit.load();
+    await settle();
+    await cubit.justified('a-1', '2026-10-05');
+
+    verify(() => retentions.forget('school-1', 'a-1', '2026-10-05')).called(1);
+    verify(() => recap('2026-10')).called(2);
+  });
+
+  test('le tableau : la plus grosse retenue, puis le nom ; les devises ne se '
+      'comparent pas', () async {
+    HrAttendanceRecapPay pay(String currency, int deducted) =>
+        HrAttendanceRecapPay(
+          currency: currency,
+          baseInCents: 10000000,
+          grossInCents: 10000000,
+          absenceDeductionInCents: deducted,
+          grossAfterAbsenceInCents: 10000000 - deducted,
+        );
+    when(() => recap(any())).thenAnswer(
+      (_) async => Right(
+        recapOf(
+          withCdf: true,
+          staff: [
+            recapRow('z', lastName: 'ZOLA', pay: pay('USD', 0)),
+            recapRow('b', lastName: 'BOKO', pay: pay('USD', 1000)),
+            recapRow('c', lastName: 'CIZA', pay: pay('CDF', 900000)),
+            recapRow('d', lastName: 'DIBA', pay: pay('USD', 2000)),
+            recapRow('a', lastName: 'ALOKI', pay: pay('USD', 0)),
+          ],
+        ),
+      ),
+    );
+    final cubit = build();
+    await cubit.load();
+    await settle();
+
+    expect(
+      [for (final r in cubit.state.visibleRows) r.agent.staffMemberId],
+      ['d', 'b', 'c', 'a', 'z'],
+    );
+  });
+
+  test('un envoi refusé ramène à l\'étape 4', () async {
+    when(
+      () => load(
+        from: any(named: 'from'),
+        to: any(named: 'to'),
+      ),
+    ).thenAnswer(
+      (_) async => Right(
+        snapshotWith(
+          lock: const StaffAttendanceLock(
+            kind: StaffAttendanceLockKind.month,
+            periodStart: '2026-10-01',
+            locked: false,
+            syncState: RecordSyncState.failed,
+          ),
+        ),
+      ),
+    );
+    final cubit = build();
+    await cubit.load();
+    await settle();
+
+    expect(cubit.state.closing!.sending, HrRecapSending.failed);
+    expect(cubit.state.closing!.current, HrRecapStep.sent);
+    expect(cubit.state.isClosed, isFalse);
   });
 }

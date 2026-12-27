@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_presence_source.dart';
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/presence/domain/presence_profile.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_agent.dart';
@@ -95,6 +96,7 @@ class HrAttendanceAgentYear extends Equatable {
 
   /// De septembre à juin — les bornes de l'année, pas un calendrier en dur.
   final List<HrAttendanceMonthSummary> months;
+  final HrPresenceSource source;
 
   const HrAttendanceAgentYear({
     required this.schoolYear,
@@ -102,8 +104,9 @@ class HrAttendanceAgentYear extends Equatable {
     required this.profile,
     required this.kpis,
     required this.months,
+    this.source = HrPresenceSource.server,
   });
 
   @override
-  List<Object?> get props => [schoolYear, agent, profile, kpis, months];
+  List<Object?> get props => [schoolYear, agent, profile, kpis, months, source];
 }

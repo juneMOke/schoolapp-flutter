@@ -17,12 +17,20 @@ class StaffContractTimeline {
   static StaffContractPeriod? currentAt(
     List<StaffContractPeriod> periods,
     String day,
+  ) => over(periods, day, day);
+
+  /// La période d'une fenêtre de jours : la dernière commencée parmi celles
+  /// qui la recoupent — le contrat que la Paie lirait sur ce mois.
+  static StaffContractPeriod? over(
+    List<StaffContractPeriod> periods,
+    String from,
+    String to,
   ) {
     StaffContractPeriod? current;
     for (final period in periods) {
-      if (period.effectiveFrom.compareTo(day) > 0) continue;
+      if (period.effectiveFrom.compareTo(to) > 0) continue;
       final endsOn = period.endsOn;
-      if (endsOn != null && endsOn.compareTo(day) < 0) continue;
+      if (endsOn != null && endsOn.compareTo(from) < 0) continue;
       if (current == null ||
           period.effectiveFrom.compareTo(current.effectiveFrom) > 0) {
         current = period;

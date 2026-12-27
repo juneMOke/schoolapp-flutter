@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_presence_source.dart';
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_agent.dart';
@@ -151,12 +152,60 @@ class HrAttendanceRecapRow extends Equatable {
   ];
 }
 
+/// Un jour de classe où des agents attendus restent sans pointage.
+class HrAttendanceUnscoredDay extends Equatable {
+  /// `AAAA-MM-JJ`.
+  final String date;
+  final int staffCount;
+
+  const HrAttendanceUnscoredDay({required this.date, required this.staffCount});
+
+  @override
+  List<Object?> get props => [date, staffCount];
+}
+
+/// Une absence non justifiée du mois, à justifier ou à retenir.
+class HrAttendanceUnjustifiedDay extends Equatable {
+  final String staffMemberId;
+
+  /// `AAAA-MM-JJ`.
+  final String date;
+  final String? currency;
+
+  /// Faux : un samedi ou un jour fermé — hors des taux, mais retenu.
+  final bool classDay;
+
+  /// Base ÷ J arrondie, à titre **indicatif** : la retenue d'un agent se
+  /// calcule en une seule division, seul son total fait foi. `null` sans
+  /// `hr.pay.read`.
+  final int? deductionInCents;
+
+  const HrAttendanceUnjustifiedDay({
+    required this.staffMemberId,
+    required this.date,
+    this.currency,
+    this.deductionInCents,
+    this.classDay = true,
+  });
+
+  @override
+  List<Object?> get props => [
+    staffMemberId,
+    date,
+    currency,
+    deductionInCents,
+    classDay,
+  ];
+}
+
 /// Les totaux du bandeau du récapitulatif.
 class HrAttendanceRecapTotals extends Equatable {
-  /// Hors vacataires à l'heure ; `null` sans pointage.
+  /// Sur les jours pointés, comme les trois autres écrans (U1) ; `null` sans
+  /// pointage.
   final int? presenceRatePct;
   final int workedMinutes;
   final int unjustifiedAbsences;
+  final int lateMinutes;
 
   /// Une entrée par devise ; `null` sans `hr.pay.read` — l'écran masque alors
   /// les tuiles et les colonnes d'argent.
@@ -167,6 +216,7 @@ class HrAttendanceRecapTotals extends Equatable {
     required this.workedMinutes,
     required this.unjustifiedAbsences,
     required this.amounts,
+    this.lateMinutes = 0,
   });
 
   /// Le montant des heures de vacation, par devise : celles qui en ont.
@@ -183,6 +233,7 @@ class HrAttendanceRecapTotals extends Equatable {
     workedMinutes,
     unjustifiedAbsences,
     amounts,
+    lateMinutes,
   ];
 }
 
@@ -224,6 +275,15 @@ class HrAttendanceRecap extends Equatable {
   final HrAttendanceRecapTotals totals;
   final List<HrAttendanceRecapRow> staff;
 
+  /// Les jours à compléter, puis les absences à trancher, dans l'ordre.
+  final List<HrAttendanceUnscoredDay> unscoredDays;
+  final List<HrAttendanceUnjustifiedDay> unjustifiedDays;
+
+  /// Le dernier jour de classe du mois : il se clôt à partir de ce jour.
+  /// `null` d'un serveur qui ne le dit pas encore, ou hors année scolaire.
+  final String? closableFrom;
+  final HrPresenceSource source;
+
   const HrAttendanceRecap({
     required this.month,
     required this.classDays,
@@ -239,6 +299,10 @@ class HrAttendanceRecap extends Equatable {
     required this.unscored,
     required this.totals,
     required this.staff,
+    this.unscoredDays = const [],
+    this.unjustifiedDays = const [],
+    this.closableFrom,
+    this.source = HrPresenceSource.server,
   });
 
   /// L'argent du mois, pour qui lit la paie : les lignes le portent. Pas
@@ -265,5 +329,9 @@ class HrAttendanceRecap extends Equatable {
     unscored,
     totals,
     staff,
+    unscoredDays,
+    unjustifiedDays,
+    closableFrom,
+    source,
   ];
 }

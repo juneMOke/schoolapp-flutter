@@ -9,6 +9,7 @@ import 'package:school_app_flutter/features/staff/domain/entities/staff_attendan
 /// comme celles du fichier sous `<ressource>@<école>`.
 const String kStaffAttendanceResource = 'staff_attendance';
 const String kStaffAttendanceLocksResource = 'staff_attendance_locks';
+const String kStaffAttendanceDocumentsResource = 'staff_attendance_documents';
 
 /// Refus locaux, avant toute écriture : le jour est validé, ou le mois clos.
 /// Mêmes codes que le serveur, pour un seul message à l'écran.

@@ -1,8 +1,8 @@
 import 'package:equatable/equatable.dart';
 
 /// La justification d'un retard ou d'une absence : un motif, une précision.
-/// Chaque module tient sa liste de motifs ([R]) ; la pièce jointe est
-/// reportée (V1.1).
+/// Chaque module tient sa liste de motifs ([R]). La pièce jointe, quand le
+/// module en garde une, vit à part.
 class PresenceJustification<R extends Object> extends Equatable {
   final R reason;
 

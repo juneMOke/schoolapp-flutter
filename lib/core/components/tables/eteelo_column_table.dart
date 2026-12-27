@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/motion/eteelo_row_motion.dart';
 import 'package:school_app_flutter/core/components/tables/data_table_tone.dart';
@@ -31,12 +33,17 @@ class EteeloColumns extends StatelessWidget {
   /// Marge gauche de la rangée qui porte ces cellules, que le masque couvre.
   final double frozenInset;
 
+  /// Marge du haut et du bas de cette rangée ; `null` : [frozenInset]. Au-delà
+  /// de la sienne, le masque mordrait sur les lignes voisines.
+  final double? frozenOverflow;
+
   const EteeloColumns({
     super.key,
     required this.widths,
     required this.cells,
     this.frozenBackground = AppColors.surfaceRaised,
     this.frozenInset = AppSpacing.sm,
+    this.frozenOverflow,
   }) : assert(widths.length == cells.length);
 
   Widget _sized(
@@ -93,8 +100,8 @@ class EteeloColumns extends StatelessWidget {
         // qu'elle laisserait voir ce qui passe au-dessus et au-dessous.
         Positioned(
           left: -frozenInset,
-          top: -frozenInset,
-          bottom: -frozenInset,
+          top: -(frozenOverflow ?? frozenInset),
+          bottom: -(frozenOverflow ?? frozenInset),
           right: 0,
           child: ColoredBox(color: frozenBackground),
         ),
@@ -321,6 +328,10 @@ class EteeloColumnTableRow extends StatefulWidget {
   /// `null` — le défaut — : aucun.
   final Color? accent;
 
+  /// Le même liseré, seulement sous la souris (calendrier de présence du
+  /// personnel) ; demande un [hoverBackground]. `null` — le défaut — : aucun.
+  final Color? hoverAccent;
+
   /// Le fond de la ligne sous la souris, qui s'installe en douceur, avec le
   /// curseur main sur une ligne qui s'ouvre ; les cellules savent qu'elle
   /// est survolée par [EteeloColumnRowHover.of]. `null` — le défaut — : le
@@ -349,6 +360,7 @@ class EteeloColumnTableRow extends StatefulWidget {
     this.background,
     this.labelInk,
     this.accent,
+    this.hoverAccent,
     this.hoverBackground,
     this.focusOutline,
     this.flash,
@@ -385,7 +397,7 @@ class _EteeloColumnTableRowState extends State<EteeloColumnTableRow> {
     final background = lifted && widget.background == null
         ? widget.hoverBackground
         : base;
-    final accent = widget.accent;
+    final accent = lifted ? widget.hoverAccent ?? widget.accent : widget.accent;
     final outline = widget.focusOutline;
     final motion = !MediaQuery.disableAnimationsOf(context);
     final ring =
@@ -433,6 +445,7 @@ class _EteeloColumnTableRowState extends State<EteeloColumnTableRow> {
               widths: widget.widths,
               cells: widget.cells,
               frozenBackground: color ?? AppColors.surfaceRaised,
+              frozenOverflow: math.min(widget.padding.top, AppSpacing.sm),
             ),
           ),
         ),

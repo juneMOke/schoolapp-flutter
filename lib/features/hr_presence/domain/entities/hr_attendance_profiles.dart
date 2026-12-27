@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_presence_source.dart';
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/presence/domain/presence_profile.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_agent.dart';
@@ -27,6 +28,14 @@ class HrAttendanceProfileRow extends Equatable {
   final int? lateRatePct;
   final int? absenceRatePct;
   final PresenceProfile profile;
+  final int late;
+  final int lateMinutes;
+  final int justifiedAbsences;
+  final int unjustifiedAbsences;
+  final int unscored;
+
+  /// Mois par mois, sur l'année seulement ; vide sur un mois.
+  final List<HrAttendanceMonthSummary> months;
 
   const HrAttendanceProfileRow({
     required this.agent,
@@ -35,7 +44,15 @@ class HrAttendanceProfileRow extends Equatable {
     required this.lateRatePct,
     required this.absenceRatePct,
     required this.profile,
+    this.late = 0,
+    this.lateMinutes = 0,
+    this.justifiedAbsences = 0,
+    this.unjustifiedAbsences = 0,
+    this.unscored = 0,
+    this.months = const [],
   });
+
+  int get absences => justifiedAbsences + unjustifiedAbsences;
 
   @override
   List<Object?> get props => [
@@ -45,6 +62,12 @@ class HrAttendanceProfileRow extends Equatable {
     lateRatePct,
     absenceRatePct,
     profile,
+    late,
+    lateMinutes,
+    justifiedAbsences,
+    unjustifiedAbsences,
+    unscored,
+    months,
   ];
 }
 
@@ -64,6 +87,10 @@ class HrAttendanceProfiles extends Equatable {
   final Map<PresenceProfile, int> profileCounts;
   final List<HrAttendanceProfileRow> staff;
 
+  /// Le taux de tout le personnel ; `null` sans pointage.
+  final int? presenceRatePct;
+  final HrPresenceSource source;
+
   const HrAttendanceProfiles({
     required this.month,
     required this.schoolYear,
@@ -72,6 +99,8 @@ class HrAttendanceProfiles extends Equatable {
     required this.classDays,
     required this.profileCounts,
     required this.staff,
+    this.presenceRatePct,
+    this.source = HrPresenceSource.server,
   });
 
   @override
@@ -83,5 +112,7 @@ class HrAttendanceProfiles extends Equatable {
     classDays,
     profileCounts,
     staff,
+    presenceRatePct,
+    source,
   ];
 }

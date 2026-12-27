@@ -13,6 +13,7 @@ import 'package:school_app_flutter/features/staff/presentation/bloc/staff_attend
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_sync_signals.dart';
 import 'package:school_app_flutter/core/components/controls/collection_view_mode.dart';
 import 'package:school_app_flutter/core/presence/domain/presence_status.dart';
+import 'package:school_app_flutter/features/staff/data/local/staff_register_view_store.dart';
 
 /// Le registre du Pointage (RH · Présences ▸ Registre) : lecture locale,
 /// filtres en mémoire, gestes en file d'envoi.
@@ -25,9 +26,14 @@ class StaffAttendanceCubit extends Cubit<StaffAttendanceState>
   final StaffSyncSignals _signals;
   final StaffAttendanceCommands commands;
   final DateTime Function() _now;
+  final StaffRegisterViewStore? _viewStore;
   void Function()? _unwatch;
   int _seq = 0;
   int _readSeq = 0;
+
+  /// L'affichage que l'adresse impose, et celui que la tablette retient.
+  CollectionViewMode? _addressView;
+  CollectionViewMode? _rememberedView;
 
   final _edited = PresenceEditedDays();
 
@@ -39,9 +45,11 @@ class StaffAttendanceCubit extends Cubit<StaffAttendanceState>
     required StaffSyncSignals signals,
     required this.commands,
     DateTime Function() now = DateTime.now,
+    StaffRegisterViewStore? viewStore,
   }) : _load = load,
        _signals = signals,
        _now = now,
+       _viewStore = viewStore,
        super(_initial(now()));
 
   static StaffAttendanceState _initial(DateTime now) {
@@ -56,6 +64,8 @@ class StaffAttendanceCubit extends Cubit<StaffAttendanceState>
   Future<void> load() async {
     emit(state.copyWith(load: StaffAttendanceLoad.loading, clearFailure: true));
     _unwatch ??= _signals.watch(() => unawaited(refresh()));
+    await _recallView();
+    if (isClosed) return;
     await _read(loading: true);
     if (isClosed) return;
     // Ce que la tablette sait s'affiche d'abord ; le réseau enrichit ensuite.
@@ -73,6 +83,7 @@ class StaffAttendanceCubit extends Cubit<StaffAttendanceState>
 
   Future<void> _read({required bool loading}) async {
     if (isClosed) return;
+    _followClock();
     // Deux lectures se croisent (un lien ?jour= juste après load, un signal
     // de synchro) : seule la dernière demandée écrit.
     final ticket = ++_readSeq;
@@ -91,7 +102,6 @@ class StaffAttendanceCubit extends Cubit<StaffAttendanceState>
         state.copyWith(
           load: StaffAttendanceLoad.ready,
           snapshot: snapshot,
-          today: SchoolDayCalendar.dayOf(_now()),
           clearFailure: true,
         ),
       ),
@@ -177,8 +187,39 @@ class StaffAttendanceCubit extends Cubit<StaffAttendanceState>
 
   void resetDayFilters() => emit(state.copyWith(dayQuery: StaffDayQuery.none));
 
+  /// Un affichage choisi à l'écran : la tablette le retient.
   void setViewMode(CollectionViewMode mode) {
+    _rememberedView = mode;
+    unawaited(_viewStore?.write(mode));
     if (mode != state.viewMode) emit(state.copyWith(viewMode: mode));
+  }
+
+  /// L'affichage demandé par l'adresse ; `null` : celui que la tablette
+  /// retient, « Arrivées » à défaut. Un lien ouvert ne change pas la
+  /// préférence.
+  void showViewMode(CollectionViewMode? mode) {
+    _addressView = mode;
+    final shown = mode ?? _rememberedView ?? CollectionViewMode.grid;
+    if (shown != state.viewMode) emit(state.copyWith(viewMode: shown));
+  }
+
+  Future<void> _recallView() async {
+    final stored = await _viewStore?.read();
+    if (isClosed || stored == null || _rememberedView != null) return;
+    _rememberedView = stored;
+    showViewMode(_addressView);
+  }
+
+  /// La date a changé, écran ouvert : le registre du jour suit ; celui d'un
+  /// jour passé reste où il est. Vrai si le jour affiché a bougé.
+  bool _followClock() {
+    final today = SchoolDayCalendar.dayOf(_now());
+    if (today == state.today) return false;
+    final onLatest = state.isToday;
+    final shown = state.day;
+    emit(state.copyWith(today: today));
+    if (onLatest) emit(state.copyWith(day: state.lastWorkDay));
+    return state.day != shown;
   }
 
   // ── Gestes ────────────────────────────────────────────────────────────
@@ -190,13 +231,29 @@ class StaffAttendanceCubit extends Cubit<StaffAttendanceState>
   /// Exécute un geste des [commands], relit la tablette et annonce l'issue.
   ///
   /// [touchesDay] : faux pour un geste qui n'écrit pas le jour affiché
-  /// (réglages, clôture du mois).
+  /// (réglages, clôture du mois). [day] : le jour écrit, s'il n'est plus celui
+  /// qu'on affiche (« Annuler »).
   Future<void> perform(
     Future<StaffAttendanceNotice?> Function(StaffAttendanceCommands commands)
     gesture, {
     bool touchesDay = true,
+    String? day,
   }) async {
-    if (touchesDay) _edited.mark(state.day);
+    // Le registre du jour, resté ouvert après minuit : le geste viserait la
+    // veille. Il passe au nouveau jour et le dit, sans rien écrire.
+    if (_followClock() && touchesDay && day == null) {
+      await refresh();
+      if (!isClosed) {
+        announce(
+          StaffAttendanceNotice(
+            StaffAttendanceNoticeKind.dayChanged,
+            day: state.day,
+          ),
+        );
+      }
+      return;
+    }
+    if (touchesDay) _edited.mark(day ?? state.day);
     final notice = await gesture(commands);
     if (isClosed) return;
     await refresh();

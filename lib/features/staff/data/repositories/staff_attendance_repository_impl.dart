@@ -149,9 +149,10 @@ class StaffAttendanceRepositoryImpl implements StaffAttendanceRepository {
   ) async {
     final session = _local.session();
     if (session == null) return const Left(StaffLocalWriter.noSession);
+    final justifications = await _justificationsOnly(records);
     final refusal = await _frozenRefusal(session.schoolId, {
       for (final record in records) record.workDate,
-    });
+    }, justifiable: _daysOnlyJustified(records, justifications));
     if (refusal != null) return Left(refusal);
     final now = _now();
     final stamp = now.toUtc().toIso8601String();
@@ -170,8 +171,34 @@ class StaffAttendanceRepositoryImpl implements StaffAttendanceRepository {
         ],
         schoolId: session.schoolId,
         nowMs: now.millisecondsSinceEpoch,
+        keepRank: justifications,
       ),
     );
+  }
+
+  /// Les pointages de [records] dont seule la justification change.
+  Future<Set<String>> _justificationsOnly(
+    List<StaffAttendanceRecord> records,
+  ) async => {
+    for (final record in records)
+      if ((await _records.find(record.id))?.toEntity() case final stored?
+          when record.differsOnlyByJustification(stored))
+        record.id,
+  };
+
+  /// Les jours où l'on ne fait que justifier.
+  static Set<String> _daysOnlyJustified(
+    List<StaffAttendanceRecord> records,
+    Set<String> justifications,
+  ) {
+    final edited = {
+      for (final record in records)
+        if (!justifications.contains(record.id)) record.workDate,
+    };
+    return {
+      for (final record in records)
+        if (!edited.contains(record.workDate)) record.workDate,
+    };
   }
 
   @override
@@ -227,8 +254,13 @@ class StaffAttendanceRepositoryImpl implements StaffAttendanceRepository {
   }
 
   /// Un jour validé ou un mois clos refuse l'écriture, avant qu'elle ne parte
-  /// pour revenir en refus définitif.
-  Future<Failure?> _frozenRefusal(String schoolId, Set<String> days) async {
+  /// pour revenir en refus définitif. Un jour [justifiable] — où l'on ne fait
+  /// que justifier — ne se refuse qu'une fois le mois clos.
+  Future<Failure?> _frozenRefusal(
+    String schoolId,
+    Set<String> days, {
+    Set<String> justifiable = const {},
+  }) async {
     if (days.isEmpty) return null;
     final sorted = days.toList()..sort();
     final locks = await _locks.effective(
@@ -239,7 +271,8 @@ class StaffAttendanceRepositoryImpl implements StaffAttendanceRepository {
     for (final lock in locks) {
       if (!lock.locked) continue;
       final hit = lock.kind == StaffAttendanceLockKind.day
-          ? days.contains(lock.periodStart)
+          ? days.contains(lock.periodStart) &&
+                !justifiable.contains(lock.periodStart)
           : days.any((day) => day.startsWith(lock.periodStart.substring(0, 7)));
       if (!hit) continue;
       return ValidationFailure(

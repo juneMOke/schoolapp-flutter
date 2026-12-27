@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/core/offline/id_generator.dart';
@@ -6,6 +7,7 @@ import 'package:school_app_flutter/core/offline/pull_completion_bus.dart';
 import 'package:school_app_flutter/core/offline/pull_coordinator.dart';
 import 'package:school_app_flutter/core/offline/sync_engine.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_attendance_dao.dart';
+import 'package:school_app_flutter/features/staff/data/local/staff_attendance_document_dao.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_attendance_gesture_dao.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_attendance_lock_dao.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_attendance_settings_dao.dart';
@@ -13,6 +15,7 @@ import 'package:school_app_flutter/features/staff/data/local/staff_attendance_sy
 import 'package:school_app_flutter/features/staff/data/local/staff_attendance_write_dao.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_contract_dao.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_member_dao.dart';
+import 'package:school_app_flutter/features/staff/data/local/staff_register_view_store.dart';
 import 'package:school_app_flutter/features/staff/data/repositories/staff_attendance_repository_impl.dart';
 import 'package:school_app_flutter/features/staff/data/repositories/staff_local_writer.dart';
 import 'package:school_app_flutter/features/staff/data/sync/staff_attendance_gesture_outbox_handler.dart';
@@ -21,6 +24,7 @@ import 'package:school_app_flutter/features/staff/data/sync/staff_attendance_set
 import 'package:school_app_flutter/features/staff/data/sync/staff_attendance_sync_api.dart';
 import 'package:school_app_flutter/features/staff/domain/repositories/staff_attendance_repository.dart';
 import 'package:school_app_flutter/features/staff/domain/repositories/staff_repository.dart';
+import 'package:school_app_flutter/features/staff/domain/usecases/staff_attendance_document_use_cases.dart';
 import 'package:school_app_flutter/features/staff/domain/usecases/staff_attendance_use_cases.dart';
 import 'package:school_app_flutter/features/staff/domain/usecases/sync_staff_pulls_use_case.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_attendance_commands.dart';
@@ -42,6 +46,9 @@ void registerStaffAttendanceStorage(GetIt getIt) {
   );
   getIt.registerLazySingleton<StaffAttendanceLockDao>(
     () => StaffAttendanceLockDao(getIt<Database>()),
+  );
+  getIt.registerLazySingleton<StaffAttendanceDocumentDao>(
+    () => StaffAttendanceDocumentDao(getIt<Database>()),
   );
   getIt.registerLazySingleton<StaffAttendanceGestureDao>(
     () => StaffAttendanceGestureDao(getIt<Database>()),
@@ -109,6 +116,8 @@ void registerStaffAttendance(GetIt getIt) {
       save: getIt<SaveStaffAttendanceUseCase>(),
       gesture: getIt<RecordStaffAttendanceGestureUseCase>(),
       settings: getIt<SaveStaffAttendanceSettingsUseCase>(),
+      holdAttachment: getIt<HoldStaffAttendanceDocumentUseCase>(),
+      restoreAttachment: getIt<RestoreStaffAttendanceDocumentUseCase>(),
     ),
   );
   getIt.registerFactory<StaffAttendanceCubit>(
@@ -116,6 +125,7 @@ void registerStaffAttendance(GetIt getIt) {
       load: getIt<LoadStaffAttendanceUseCase>(),
       signals: getIt<StaffSyncSignals>(),
       commands: getIt<StaffAttendanceCommands>(),
+      viewStore: StaffRegisterViewStore(getIt<FlutterSecureStorage>()),
     ),
   );
 
@@ -141,6 +151,7 @@ void registerStaffAttendance(GetIt getIt) {
       locks: getIt<StaffAttendanceLockDao>(),
       gestures: getIt<StaffAttendanceGestureDao>(),
       records: getIt<StaffAttendanceDao>(),
+      documents: getIt<StaffAttendanceDocumentDao>(),
       members: getIt<StaffMemberDao>(),
       currentUser: getIt<CurrentUserContext>(),
       extras: extras,

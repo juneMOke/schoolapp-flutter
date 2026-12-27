@@ -407,6 +407,14 @@ Future<void> migrateTenantDatabase(
     // Trésorerie v2 : les dernières réponses du serveur, datées.
     await _createTables(db, treasurySnapshotsTables);
   }
+  if (upTo(215)) {
+    // RH · Présences v2 : les absences que l'on a choisi de retenir, et la
+    // pièce jointe d'une justification.
+    await _createTables(db, const [
+      hrAbsenceRetentionsTable,
+      staffAttendanceDocumentsTable,
+    ]);
+  }
 }
 
 /// v212 — Dépenses récurrentes (contrat §10.2). Une version antérieure a pu

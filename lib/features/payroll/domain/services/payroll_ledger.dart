@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/payroll/domain/entities/attendance_summary.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_deduction.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_disbursement.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_enums.dart';
@@ -115,29 +116,34 @@ abstract final class PayrollLedger {
       entry.key: [for (final deduction in entry.value) ?deduction.counted],
   };
 
-  static PayrollEngineInput inputOf(PayrollSnapshot snapshot, String month) =>
-      PayrollEngineInput(
-        month: month,
-        settings: snapshot.settings,
-        contractsByMember: {
-          for (final member in snapshot.members)
-            member.id: snapshot.contractsByMember[member.id] ?? const [],
-        },
-        variables: snapshot.variables[month] ?? const {},
-        profiles: snapshot.profiles,
-        deductionTypes: snapshot.deductionTypes,
-        deductions: _countedDeductions(snapshot, month),
-        attendance: snapshot.summaries[month],
-        payoutRatePercent:
-            snapshot.payoutPolicies[month]?.ratePercent ??
-            PayrollPayoutPolicy.full,
-        payoutReason: snapshot.payoutPolicies[month]?.reason,
-        advances: PayrollAdvanceSchedule.statesOf(
-          snapshot.advances,
-          month,
-          priorLinesOf(snapshot, month),
-        ),
-      );
+  ///
+  /// [attendance] remplace le résumé du mois clos : le récapitulatif des
+  /// présences y passe le pointage en direct d'un mois encore ouvert.
+  static PayrollEngineInput inputOf(
+    PayrollSnapshot snapshot,
+    String month, {
+    AttendanceSummary? attendance,
+  }) => PayrollEngineInput(
+    month: month,
+    settings: snapshot.settings,
+    contractsByMember: {
+      for (final member in snapshot.members)
+        member.id: snapshot.contractsByMember[member.id] ?? const [],
+    },
+    variables: snapshot.variables[month] ?? const {},
+    profiles: snapshot.profiles,
+    deductionTypes: snapshot.deductionTypes,
+    deductions: _countedDeductions(snapshot, month),
+    attendance: attendance ?? snapshot.summaries[month],
+    payoutRatePercent:
+        snapshot.payoutPolicies[month]?.ratePercent ?? PayrollPayoutPolicy.full,
+    payoutReason: snapshot.payoutPolicies[month]?.reason,
+    advances: PayrollAdvanceSchedule.statesOf(
+      snapshot.advances,
+      month,
+      priorLinesOf(snapshot, month),
+    ),
+  );
 
   /// La ligne qu'aurait [variables] — l'aperçu en direct des éléments
   /// variables, par le même moteur. [entries] remplace les saisies de

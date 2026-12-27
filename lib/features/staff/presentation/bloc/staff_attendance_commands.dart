@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/staff/presentation/helpers/staff_display_name.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_attendance_enums.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_attendance_record.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_attendance_settings.dart';
@@ -7,6 +8,7 @@ import 'package:school_app_flutter/features/staff/domain/services/staff_attendan
 import 'package:school_app_flutter/core/presence/domain/presence_rules.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_day_register.dart';
 import 'package:school_app_flutter/core/presence/domain/school_day_calendar.dart';
+import 'package:school_app_flutter/features/staff/domain/usecases/staff_attendance_document_use_cases.dart';
 import 'package:school_app_flutter/features/staff/domain/usecases/staff_attendance_use_cases.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_attendance_notice.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_command_outcome.dart';
@@ -18,21 +20,28 @@ import 'package:school_app_flutter/core/presence/domain/presence_status.dart';
 ///
 /// **Un jour figé** (rapport validé, mois clos) refuse tout geste avant
 /// d'écrire : l'écran l'annonce au lieu de laisser partir une écriture vouée
-/// au refus.
+/// au refus. Seule exception : justifier un jour validé, jusqu'à la clôture du
+/// mois.
 class StaffAttendanceCommands {
   final SaveStaffAttendanceUseCase _save;
   final RecordStaffAttendanceGestureUseCase _gesture;
   final SaveStaffAttendanceSettingsUseCase _settings;
+  final HoldStaffAttendanceDocumentUseCase? _hold;
+  final RestoreStaffAttendanceDocumentUseCase? _restore;
   final DateTime Function() _now;
 
   const StaffAttendanceCommands({
     required SaveStaffAttendanceUseCase save,
     required RecordStaffAttendanceGestureUseCase gesture,
     required SaveStaffAttendanceSettingsUseCase settings,
+    HoldStaffAttendanceDocumentUseCase? holdAttachment,
+    RestoreStaffAttendanceDocumentUseCase? restoreAttachment,
     DateTime Function() now = DateTime.now,
   }) : _save = save,
        _gesture = gesture,
        _settings = settings,
+       _hold = holdAttachment,
+       _restore = restoreAttachment,
        _now = now;
 
   /// Un toucher sur une carte : le statut suivant du cycle.
@@ -52,7 +61,61 @@ class StaffAttendanceCommands {
       snapshot,
       row,
       (editor, record) => editor.mark(record, status, ClockTime.of(_now())),
+      tellsStatus: true,
     );
+  }
+
+  /// « Arrivé » : l'heure de la tablette, ou celle du début des cours pour un
+  /// jour passé. Le statut suit le classement.
+  Future<StaffAttendanceNotice?> arrive(
+    StaffAttendanceSnapshot snapshot,
+    StaffDayRow row, {
+    required bool isToday,
+  }) => setArrival(
+    snapshot,
+    row,
+    isToday ? ClockTime.of(_now()) : snapshot.settings.start,
+    tellsStatus: true,
+  );
+
+  /// « Absent », justifié d'emblée quand un motif est choisi.
+  Future<StaffAttendanceNotice?> markAbsent(
+    StaffAttendanceSnapshot snapshot,
+    StaffDayRow row,
+    StaffAttendanceJustification? justification,
+  ) => _edit(
+    snapshot,
+    row,
+    (editor, record) => editor.justify(
+      editor.mark(record, PresenceStatus.absent, ClockTime.of(_now())),
+      justification,
+    ),
+    tellsStatus: true,
+  );
+
+  /// « Annuler » : remet les pointages tels qu'ils étaient avant le geste, et
+  /// la pièce que le motif retiré avait emportée.
+  Future<StaffAttendanceNotice?> undo(
+    StaffAttendanceSnapshot snapshot,
+    StaffAttendanceNotice notice,
+  ) async {
+    if (notice.before.isEmpty) return null;
+    final frozen = StaffCommandOutcome.frozen(
+      snapshot,
+      notice.before.first.workDate,
+    );
+    if (frozen != null) return frozen;
+    final saved = await _save(notice.before);
+    final held = notice.held;
+    if (saved.isRight() && held != null) {
+      final back = await _restore?.call(notice.before.single, held);
+      if (back?.isLeft() ?? false) {
+        return const StaffAttendanceNotice(
+          StaffAttendanceNoticeKind.attachmentLost,
+        );
+      }
+    }
+    return StaffCommandOutcome.of(saved, null);
   }
 
   /// Renvoie tel quel un pointage refusé (après correction de la cause).
@@ -77,18 +140,21 @@ class StaffAttendanceCommands {
     (editor, record) => editor.clear(record),
     done: StaffAttendanceNotice(
       StaffAttendanceNoticeKind.cleared,
-      name: row.member.fullName,
+      name: row.member.displayName,
+      before: [_recordOf(row)],
     ),
   );
 
   Future<StaffAttendanceNotice?> setArrival(
     StaffAttendanceSnapshot snapshot,
     StaffDayRow row,
-    ClockTime arrival,
-  ) => _edit(
+    ClockTime arrival, {
+    bool tellsStatus = false,
+  }) => _edit(
     snapshot,
     row,
     (editor, record) => editor.setArrival(record, arrival),
+    tellsStatus: tellsStatus,
   );
 
   Future<StaffAttendanceNotice?> setDeparture(
@@ -120,11 +186,13 @@ class StaffAttendanceCommands {
     snapshot,
     row,
     (editor, record) => editor.justify(record, justification),
+    frozen: StaffCommandOutcome.closedToJustification,
     done: StaffAttendanceNotice(
       justification == null
           ? StaffAttendanceNoticeKind.justificationRemoved
           : StaffAttendanceNoticeKind.justified,
-      name: row.member.fullName,
+      name: row.member.displayName,
+      reason: justification?.reason,
     ),
   );
 
@@ -141,12 +209,15 @@ class StaffAttendanceCommands {
     if (frozen != null) return frozen;
     final editor = StaffAttendanceEditor(PresenceRules(snapshot.settings));
     final now = ClockTime.of(_now());
-    final records = [
+    final touched = [
       for (final row in rows)
-        if (row.status == PresenceStatus.none && row.hasContract)
-          status == PresenceStatus.absent
-              ? editor.mark(_recordOf(row), PresenceStatus.absent, now)
-              : editor.setArrival(_recordOf(row), snapshot.settings.start),
+        if (row.status == PresenceStatus.none && row.hasContract) row,
+    ];
+    final records = [
+      for (final row in touched)
+        status == PresenceStatus.absent
+            ? editor.mark(_recordOf(row), PresenceStatus.absent, now)
+            : editor.setArrival(_recordOf(row), snapshot.settings.start),
     ];
     if (records.isEmpty) return null;
     return StaffCommandOutcome.of(
@@ -156,6 +227,7 @@ class StaffAttendanceCommands {
             ? StaffAttendanceNoticeKind.remainingMarkedAbsent
             : StaffAttendanceNoticeKind.remainingMarked,
         count: records.length,
+        before: [for (final row in touched) _recordOf(row)],
       ),
     );
   }
@@ -242,15 +314,50 @@ class StaffAttendanceCommands {
     )
     change, {
     StaffAttendanceNotice? done,
+    bool tellsStatus = false,
+    StaffAttendanceNotice? Function(StaffAttendanceSnapshot, String) frozen =
+        StaffCommandOutcome.frozen,
   }) async {
-    final frozen = StaffCommandOutcome.frozen(snapshot, row.day);
-    if (frozen != null) return frozen;
+    final refusal = frozen(snapshot, row.day);
+    if (refusal != null) return refusal;
     final record = _recordOf(row);
     final editor = StaffAttendanceEditor(PresenceRules(snapshot.settings));
     final changed = change(editor, record);
     if (changed == record) return null;
-    return StaffCommandOutcome.of(await _save([changed]), done);
+    final notice = tellsStatus ? _marked(row, record, changed) : done;
+    // Avant d'écrire : l'envoi part aussitôt, et le motif retiré efface la
+    // pièce au serveur.
+    final undoable = notice != null && notice.before.isNotEmpty;
+    final held =
+        undoable &&
+            record.justification != null &&
+            changed.justification == null
+        ? await _hold?.call(record.id)
+        : null;
+    return StaffCommandOutcome.of(
+      await _save([changed]),
+      held == null ? notice : notice?.holding(held),
+    );
   }
+
+  static StaffAttendanceNotice _marked(
+    StaffDayRow row,
+    StaffAttendanceRecord before,
+    StaffAttendanceRecord after,
+  ) => StaffAttendanceNotice(
+    switch (after.status) {
+      PresenceStatus.late => StaffAttendanceNoticeKind.markedLate,
+      PresenceStatus.absent => StaffAttendanceNoticeKind.markedAbsent,
+      PresenceStatus.present ||
+      PresenceStatus.none => StaffAttendanceNoticeKind.markedPresent,
+    },
+    name: row.member.displayName,
+    time: after.arrival,
+    lateMinutes: after.lateMinutes,
+    reason: after.justification?.reason,
+    isHourly: row.isHourly,
+    before: [before],
+  );
 
   /// La ligne d'un agent pour le jour du registre, vierge s'il n'a pas de
   /// pointage.

@@ -4,7 +4,10 @@ import 'package:school_app_flutter/core/presence/domain/presence_status.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_agent.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_agent_month.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_agent_year.dart';
+import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_calendar.dart';
+import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_overview.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_profiles.dart';
+import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_presence_source.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_recap.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_dashboard.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_kpis.dart';
@@ -54,15 +57,23 @@ HrAttendanceStaffRow staffRow(
   kpis: kpis ?? kpisOf(),
 );
 
-HrAttendanceBar barOf(String key, {int scored = 10, int? rate = 90}) =>
-    HrAttendanceBar(
-      key: key,
-      scored: rate == null ? 0 : scored,
-      presences: rate == null ? 0 : scored * rate ~/ 100,
-      absences: rate == null ? 0 : scored - scored * rate ~/ 100,
-      presenceRatePct: rate,
-      absenceRatePct: rate == null ? null : 100 - rate,
-    );
+HrAttendanceBar barOf(
+  String key, {
+  int scored = 10,
+  int? rate = 90,
+  int late = 0,
+  int unscored = 0,
+}) => HrAttendanceBar(
+  key: key,
+  onTime: rate == null ? 0 : scored * rate ~/ 100 - late,
+  late: late,
+  unscored: unscored,
+  scored: rate == null ? 0 : scored,
+  presences: rate == null ? 0 : scored * rate ~/ 100,
+  absences: rate == null ? 0 : scored - scored * rate ~/ 100,
+  presenceRatePct: rate,
+  absenceRatePct: rate == null ? null : 100 - rate,
+);
 
 HrAttendanceDashboard dashboardOf({
   String from = '2026-10-01',
@@ -73,7 +84,11 @@ HrAttendanceDashboard dashboardOf({
   HrAttendanceKpis? kpis,
   List<HrAttendanceBar>? series,
   List<HrAttendanceStaffRow>? staff,
+  HrAttendanceCalendar? calendar,
+  HrPresenceSource source = HrPresenceSource.server,
 }) => HrAttendanceDashboard(
+  calendar: calendar,
+  source: source,
   from: from,
   to: to,
   classDays: classDays,
@@ -107,6 +122,52 @@ HrAttendanceDashboard dashboardOf({
       ],
 );
 
+/// La vue d'ensemble d'octobre 2026, lue le vendredi 23.
+HrAttendanceOverview overviewOf({
+  bool classDay = true,
+  List<HrAttendanceWeek>? trend,
+  List<HrAttendanceCategory>? categories,
+  HrAttendanceTodo todo = HrAttendanceTodo.none,
+  HrAttendancePayEffect? payEffect,
+}) => HrAttendanceOverview(
+  date: '2026-10-23',
+  classDay: classDay,
+  trend:
+      trend ??
+      const [
+        HrAttendanceWeek(
+          weekStart: '2026-10-12',
+          scored: 30,
+          presenceRatePct: 90,
+          punctualityPct: 80,
+        ),
+        HrAttendanceWeek(
+          weekStart: '2026-10-19',
+          scored: 10,
+          presenceRatePct: 98,
+          punctualityPct: 60,
+        ),
+      ],
+  categories:
+      categories ??
+      const [
+        HrAttendanceCategory(
+          category: StaffCategory.teacher,
+          staffCount: 7,
+          presenceRatePct: 96,
+          punctualityPct: 88,
+        ),
+        HrAttendanceCategory(
+          category: StaffCategory.administrative,
+          staffCount: 5,
+          presenceRatePct: null,
+          punctualityPct: null,
+        ),
+      ],
+  todo: todo,
+  payEffect: payEffect,
+);
+
 /// Le mois d'octobre 2026 d'un agent : trois jours pointés (présent, retard
 /// de 12 min, absence non justifiée), le reste à venir.
 HrAttendanceAgentMonth agentMonthOf({
@@ -115,9 +176,17 @@ HrAttendanceAgentMonth agentMonthOf({
   StaffPayMode? payMode,
   HrAttendanceKpis? kpis,
   List<HrAttendanceDay>? days,
+  int classDays = 17,
+  PresenceProfile profile = PresenceProfile.absentee,
+  HrAttendanceAgentPay? payEffect,
+  String? averageArrival,
+  HrPresenceSource source = HrPresenceSource.server,
 }) => HrAttendanceAgentMonth(
+  payEffect: payEffect,
+  averageArrival: averageArrival,
+  source: source,
   month: month,
-  classDays: 17,
+  classDays: classDays,
   toDate: true,
   agent: HrAttendanceAgent(
     staffMemberId: id,
@@ -130,7 +199,7 @@ HrAttendanceAgentMonth agentMonthOf({
     contractKind: StaffContractKind.permanent,
     payMode: payMode,
   ),
-  profile: PresenceProfile.absentee,
+  profile: profile,
   kpis:
       kpis ??
       kpisOf(
@@ -194,7 +263,17 @@ HrAttendanceProfileRow profileRow(
   int? presence = 92,
   int? late = 6,
   int? absent = 8,
+  int lateCount = 0,
+  int lateMinutes = 0,
+  int justified = 0,
+  int unjustified = 0,
+  List<HrAttendanceMonthSummary> months = const [],
 }) => HrAttendanceProfileRow(
+  late: lateCount,
+  lateMinutes: lateMinutes,
+  justifiedAbsences: justified,
+  unjustifiedAbsences: unjustified,
+  months: months,
   agent: HrAttendanceAgent(
     staffMemberId: id,
     staffNumber: 'AG-$id',
@@ -214,7 +293,11 @@ HrAttendanceProfiles profilesOf({
   String? month = '2026-10',
   int classDays = 17,
   List<HrAttendanceProfileRow>? staff,
+  int? presenceRatePct,
+  HrPresenceSource source = HrPresenceSource.server,
 }) => HrAttendanceProfiles(
+  presenceRatePct: presenceRatePct,
+  source: source,
   month: month,
   schoolYear: const HrSchoolYear(
     name: '2026-2027',
@@ -250,6 +333,31 @@ HrAttendanceProfiles profilesOf({
         ),
         profileRow('a-3', lastName: 'KALALA', firstName: 'Didier'),
       ],
+);
+
+/// L'effet d'une absence non justifiée sur un salaire de base de 320 $.
+HrAttendanceAgentPay payEffectOf({
+  int unjustified = 1,
+  int deduction = 1455,
+  bool enabled = true,
+  String currency = 'USD',
+  int base = 32000,
+  int? hourlyRate,
+  int workedMinutes = 0,
+}) => HrAttendanceAgentPay(
+  pay: HrAttendanceRecapPay(
+    currency: currency,
+    baseInCents: base,
+    grossInCents: base,
+    absenceDeductionInCents: hourlyRate == null ? deduction : null,
+    grossAfterAbsenceInCents: base - (hourlyRate == null ? deduction : 0),
+    hourlyRateInCents: hourlyRate,
+  ),
+  workingDays: 22,
+  unjustifiedAbsences: unjustified,
+  workedMinutes: workedMinutes,
+  deductionEnabled: enabled,
+  payrollStatus: HrRecapPayrollStatus.draft,
 );
 
 HrAttendanceAgentYear agentYearOf({String id = 'a-1'}) => HrAttendanceAgentYear(
@@ -345,6 +453,11 @@ HrAttendanceRecap recapOf({
   bool withCdf = false,
   HrRecapPayrollStatus payrollStatus = HrRecapPayrollStatus.draft,
   List<HrAttendanceRecapRow>? staff,
+  int unscored = 6,
+  List<HrAttendanceUnscoredDay> unscoredDays = const [],
+  List<HrAttendanceUnjustifiedDay> unjustifiedDays = const [],
+  String? closableFrom,
+  HrPresenceSource source = HrPresenceSource.server,
 }) => HrAttendanceRecap(
   month: month,
   classDays: classDays,
@@ -357,7 +470,11 @@ HrAttendanceRecap recapOf({
   absenceDeductionEnabled: absenceDeductionEnabled,
   workingDays: 22,
   payrollStatus: payrollStatus,
-  unscored: 6,
+  unscored: unscored,
+  unscoredDays: unscoredDays,
+  unjustifiedDays: unjustifiedDays,
+  closableFrom: closableFrom,
+  source: source,
   totals: HrAttendanceRecapTotals(
     presenceRatePct: 92,
     workedMinutes: 2760,

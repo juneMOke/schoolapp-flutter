@@ -296,4 +296,23 @@ class AppMotion {
   static const Duration docStripe = Duration(milliseconds: 600);
   static const Duration docFlight = Duration(milliseconds: 900);
   static const Duration docRowFlash = Duration(milliseconds: 2400);
+
+  /// RH · Présences ▸ fenêtre d'un agent (§6.2) : les jours éclosent en
+  /// 320 ms, 22 ms d'écart ; les cases de l'année en 400 ms.
+  static const Duration hrPresFileDay = Duration(milliseconds: 320);
+  static const Duration hrPresFileDayStep = Duration(milliseconds: 22);
+  static const Duration hrPresFileHeat = Duration(milliseconds: 400);
+
+  /// RH · Présences ▸ Registre (§6.2) : le voile balaie la ligne ([standard]),
+  /// puis elle part ; la pastille d'un statut éclot, une vague traverse la
+  /// ligne ; « Tout le monde est pointé » éclot.
+  static const Duration hrPresRegLeave = Duration(milliseconds: 300);
+  static const Duration hrPresRegPill = Duration(milliseconds: 380);
+  static const Duration hrPresRegWave = Duration(milliseconds: 600);
+  static const Duration hrPresRegBloom = Duration(milliseconds: 350);
+
+  /// RH · Présences ▸ Tableau de bord (§6.2 M1) : les points de la tendance
+  /// éclosent après le tracé, 70 ms d'écart.
+  static const Duration hrPresDashDot = Duration(milliseconds: 350);
+  static const Duration hrPresDashDotStep = Duration(milliseconds: 70);
 }

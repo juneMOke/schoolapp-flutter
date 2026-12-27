@@ -18,6 +18,8 @@ import 'package:school_app_flutter/core/network/api_error_parser.dart';
 ///   annulation arrive avant le fait qu'elle annule — même attente ;
 /// - `DEDUCTION_TYPE_NOT_YET_SYNCED` : une saisie vise une rubrique que le
 ///   serveur n'a pas reçue — même attente ;
+/// - `STAFF_ATTENDANCE_NOT_YET_SYNCED` : une pièce jointe arrive avant le
+///   pointage qu'elle justifie — même attente ;
 /// - sans code : le même identifiant est encore en vol — un rejeu ordinaire.
 class StaffPushFailure {
   final int? status;
@@ -45,6 +47,9 @@ class StaffPushFailure {
   static const String deductionTypeNotYetSynced =
       'DEDUCTION_TYPE_NOT_YET_SYNCED';
 
+  static const String attendanceNotYetSynced =
+      'STAFF_ATTENDANCE_NOT_YET_SYNCED';
+
   /// Les 409 d'attente du module RH : rejoués sans consommer de tentative.
   static const Set<String> dependencyWaitCodes = {
     memberNotYetSynced,
@@ -53,6 +58,7 @@ class StaffPushFailure {
     advanceNotYetSynced,
     disbursementNotYetSynced,
     deductionTypeNotYetSynced,
+    attendanceNotYetSynced,
   };
 
   /// Un refus décidé sur la tablette, sans réponse du serveur (une fiche

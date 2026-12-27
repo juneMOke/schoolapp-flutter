@@ -22,6 +22,15 @@ abstract final class StaffCommandOutcome {
     return null;
   }
 
+  /// Le refus d'une **justification seule** : un jour validé l'accepte
+  /// encore, un mois clos non.
+  static StaffAttendanceNotice? closedToJustification(
+    StaffAttendanceSnapshot snapshot,
+    String day,
+  ) => snapshot.isMonthClosed(SchoolDayCalendar.monthOf(day))
+      ? const StaffAttendanceNotice(StaffAttendanceNoticeKind.monthFrozen)
+      : null;
+
   /// Un refus local du dépôt se lit comme l'annonce correspondante.
   static StaffAttendanceNotice? of(
     Either<Failure, Unit> result,

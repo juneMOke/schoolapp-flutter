@@ -8,14 +8,12 @@ import 'package:school_app_flutter/core/constants/menu_constants.dart';
 import 'package:school_app_flutter/core/navigation/route_exit_guard.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/context/hr_agent_intent.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/pages/hr_agent_route_page.dart';
-import 'package:school_app_flutter/features/hr_presence/presentation/pages/hr_presence_agent_page.dart';
-import 'package:school_app_flutter/features/hr_presence/presentation/pages/hr_presence_fiche_agent_page.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/helpers/hr_presence_context.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/hr_fiche_location.dart';
 import 'package:school_app_flutter/router/app_routes_names.dart';
 
 /// La fiche d'un agent, enfant de l'écran de la coquille qui l'a ouverte :
 /// `/home/{sousMenu}/{agentId}` — sa fiche du personnel sous RH · Personnel,
-/// sa présence du mois (`?mois=`) sous le tableau de bord de RH · Présences,
 /// sa situation de paie sous RH · Paie ▸ Paie. Une adresse rechargée rebâtit la coquille
 /// (même clé de page) et pose la fiche par-dessus ; Retour rend l'écran.
 abstract final class HrAgentRoutes {
@@ -24,10 +22,16 @@ abstract final class HrAgentRoutes {
   static const subMenuIds = {
     MenuConstants.hrPersonnelDashboardId,
     MenuConstants.hrPersonnelFileId,
+    ...PayrollAgentNavigation.origins,
+  };
+
+  /// Les écrans de RH · Présences qui avaient une page d'agent : c'est
+  /// maintenant une fenêtre de la Fiche individuelle, où mènent leurs
+  /// anciennes adresses.
+  static const presenceSubMenuIds = {
     MenuConstants.hrPresenceDashboardId,
     MenuConstants.hrPresenceFicheId,
     MenuConstants.hrPresenceRecapId,
-    ...PayrollAgentNavigation.origins,
   };
 
   /// Les écrans qui créent un agent.
@@ -69,42 +73,12 @@ abstract final class HrAgentRoutes {
     // Précédent du navigateur : la même question qu'une saisie quittée.
     onExit: RouteExitGuard.onExit,
     redirect: (context, state) =>
+        presenceWindowFor(state) ??
         redirectFor(state.pathParameters['subMenuId']),
     pageBuilder: (context, state) {
       final extra = state.extra;
       final onClosed = extra is HrAgentIntent ? extra.onClosed : null;
       final subMenuId = state.pathParameters['subMenuId'];
-      if (subMenuId == MenuConstants.hrPresenceDashboardId) {
-        return MaterialPage<void>(
-          key: state.pageKey,
-          child: HrPresenceAgentPage(
-            args: (
-              agentId: state.pathParameters['agentId'] ?? '',
-              month: state.uri.queryParameters[HrAgentAddress.monthParam],
-              yearStart: null,
-            ),
-            onClosed: onClosed,
-          ),
-        );
-      }
-      if (subMenuId == MenuConstants.hrPresenceFicheId ||
-          subMenuId == MenuConstants.hrPresenceRecapId) {
-        final query = state.uri.queryParameters;
-        return MaterialPage<void>(
-          key: state.pageKey,
-          child: HrPresenceFicheAgentPage(
-            args: (
-              agentId: state.pathParameters['agentId'] ?? '',
-              yearly:
-                  query[HrAgentAddress.viewParam] == HrAgentAddress.yearValue,
-              month: query[HrAgentAddress.monthParam],
-              yearStart: null,
-            ),
-            onClosed: onClosed,
-            shellSubMenuId: subMenuId!,
-          ),
-        );
-      }
       if (PayrollAgentNavigation.origins.contains(subMenuId)) {
         final query = state.uri.queryParameters;
         return MaterialPage<void>(
@@ -153,4 +127,21 @@ abstract final class HrAgentRoutes {
       subMenuIds.contains(subMenuId)
       ? null
       : AppRoutesNames.homeSubMenuPath(subMenuId);
+
+  /// `/home/{présences}/{agentId}?mois-agent=…|vue-agent=an` : la Fiche
+  /// individuelle, la fenêtre de l'agent ouverte.
+  static String? presenceWindowFor(GoRouterState state) {
+    if (!presenceSubMenuIds.contains(state.pathParameters['subMenuId'])) {
+      return null;
+    }
+    final query = state.uri.queryParameters;
+    return Uri(
+      path: AppRoutesNames.homeSubMenuPath(MenuConstants.hrPresenceFicheId),
+      queryParameters: HrFicheLocation.openingParams(
+        agentId: state.pathParameters['agentId'] ?? '',
+        yearly: query[HrAgentAddress.viewParam] == HrAgentAddress.yearValue,
+        month: query[HrAgentAddress.monthParam],
+      ),
+    ).toString();
+  }
 }

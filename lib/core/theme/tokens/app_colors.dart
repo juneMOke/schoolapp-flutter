@@ -674,12 +674,26 @@ class AppColors {
   static const presenceMarkNoneBorder = Color(0xFFD9D3C7);
   static const presenceMarkNoneInk = textMutedAa;
 
+  /// RH · Présences ▸ Tableau de bord : la piste des « pas encore pointés ».
+  static const hrPresDashWaiting = Color(0xFFDAE2EA);
+
+  /// Une ligne sur deux du calendrier de présence.
+  static const hrPresDashCalendarZebra = Color(0xFFFAFCFD);
+
+  /// La fin claire d'une barre de présence du récapitulatif pour la paie.
+  static const hrPresRecapBarEnd = Color(0xFF6FA57E);
+
   /// Le profil « régulier » (RH · Présences §11), le seul sans statut jumeau :
   /// le bleu ardoise neutre des tableaux de bord.
   static const presenceProfileRegular = bleuArdoise;
   static const presenceProfileRegularSoft = bleuArdoiseSoft;
   static const presenceProfileRegularBorder = Color(0xFFBFD3E1);
   static const presenceProfileRegularInk = bleuArdoise; // 8,0:1 sur son voile
+
+  /// RH · Présences ▸ Fiche individuelle : les cases 90–96 % et 80–89 % de
+  /// l'année, sous une encre bleu nuit (≥ 7:1).
+  static const hrPresFileHeatGood = Color(0xFF9BC2A5);
+  static const hrPresFileHeatFair = Color(0xFFE0AC4F);
 
   /// Le bandeau du jour : un dégradé d'ardoise profonde, et son filet
   /// terre cuite → or → vert.
