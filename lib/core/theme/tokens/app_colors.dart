@@ -119,6 +119,15 @@ class AppColors {
 
   /// Appui sur une surface sombre : blanc cassé à 10 %.
   static const statePressedOnDark = Color(0x1AFAFAF7);
+
+  // Pastille de synchronisation posée sur la barre du haut (dégradé
+  // `bleuProfond` → `bleuArdoise`). Le texte y est [textOnDark] ; ces teintes
+  // claires ne portent que l'icône et le voile : ≥ 3:1 même au survol, là où
+  // `success`, `info` et `error` tombent sous 2:1.
+  static const syncSuccessOnDark = Color(0xFF9FD9B4);
+  static const syncInfoOnDark = Color(0xFF9CCBE3);
+  static const syncWarningOnDark = Color(0xFFF2B84B);
+  static const syncErrorOnDark = Color(0xFFF4B4A8);
   static const stateDisabled = border;
 
   /// Anneau de focus clavier d'un bouton : opaque, séparé du bouton par un
