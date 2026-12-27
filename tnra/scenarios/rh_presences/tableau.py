@@ -3,7 +3,7 @@ recomptent dans la base ; l'écran et l'API doivent dire la même chose."""
 import re
 from datetime import date
 
-from scenarios.rh_presences.gestes import (AUJOURDHUI, ETAT, FICHE, RECAP, REGISTRE, TABLEAU, api, arrive, cache, jeu,
+from scenarios.rh_presences.gestes import (AUJOURDHUI, ETAT, RECAP, REGISTRE, TABLEAU, api, arrive, cache, jeu,
                                            lisse, lit, montre, nom, ouvrir, scene, sur_la_ligne, texte_pdf)
 
 PAGE, QUI = "presences-tableau", "direction"

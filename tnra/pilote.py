@@ -93,6 +93,10 @@ class Appli:
         """Le fichier que rendra la prochaine photo ou le prochain choix."""
         self.ordre("fichier", **({"path": str(chemin)} if chemin else {}))
 
+    def lien(self):
+        """Le dernier lien externe demandé (WhatsApp, téléphone), ou « ». Il ne s'ouvre jamais."""
+        return self.ordre("lien").strip()
+
     def adresse(self):
         return self.ordre("where")
 
