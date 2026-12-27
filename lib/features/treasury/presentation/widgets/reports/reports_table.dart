@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:school_app_flutter/core/components/motion/et_rise_in.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -62,7 +64,10 @@ class ReportsTable extends StatelessWidget {
           final report = reports[index];
           return EtRiseIn(
             key: ValueKey(report.id),
-            delay: AppMotion.stagger * index,
+            // Une ligne toutes les 30 ms (M2), les dernières ensemble.
+            delay:
+                AppMotion.cascadeStep *
+                math.min(index, AppMotion.cascadeMaxSteps),
             child: reportRow(
               context,
               report: report,

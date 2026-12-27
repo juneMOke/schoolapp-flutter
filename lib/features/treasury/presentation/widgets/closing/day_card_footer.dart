@@ -81,11 +81,12 @@ class DayCardFooter extends StatelessWidget {
     if (text == null) return null;
     final awaiting = block == ClosingBlock.pendingAfterClosure;
     return TreasuryNote(
-      icon: awaiting
-          ? Icons.history
-          : block == ClosingBlock.offline
-          ? Icons.cloud_off_outlined
-          : Icons.info_outline,
+      icon: switch (block) {
+        ClosingBlock.pendingAfterClosure => Icons.history,
+        ClosingBlock.offline => Icons.cloud_off_outlined,
+        ClosingBlock.pendingSync => Icons.upload_outlined,
+        _ => Icons.info_outline,
+      },
       tone: TreasuryTones.pending,
       text: text,
       action: !awaiting
