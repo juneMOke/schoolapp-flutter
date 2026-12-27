@@ -1770,11 +1770,23 @@ class AppDimensions {
 
   /// Largeur maximale de la navigation ‹ date › : au-delà, la date ne
   /// s'étire pas.
+  static const treasuryNavBesideMin = 720.0;
   static const treasuryDayNavMaxWidth = 420.0;
 
-  /// Volet de la journée à côté de la semaine ou du mois (Clôture) : une
-  /// carte de caisse (340 au moins) et la barre de navigation du jour.
-  static const treasuryDayPaneWidth = 420.0;
+  /// Trésorerie ▸ Clôture : une pastille de la frise « Ce soir », et la
+  /// largeur sous laquelle un encadré pose son geste dessous.
+  static const treasuryEveningChipHeight = 34.0;
+  static const treasuryNoteInlineMin = 340.0;
+
+  /// La lueur d'une caisse qu'on vient de clôturer, d'un rapport déverrouillé.
+  static const treasuryGlowBlur = 22.0;
+  static const treasuryGlowSpread = 2.0;
+
+  /// La jauge du bandeau de la journée, et le montant d'une réponse « Non ».
+  static const treasuryGaugeMaxWidth = 360.0;
+  static const treasuryGaugeHeight = 6.0;
+  static const treasuryAnswerDot = 36.0;
+  static const treasuryAnswersTwoColumnsMin = 420.0;
 
   /// Case chiffrée d'une carte du jour (Ouverture, Entrées, Sorties).
   static const treasuryFigureMinWidth = 120.0;
@@ -1786,16 +1798,12 @@ class AppDimensions {
   static const treasuryClosingModalMaxWidth = 560.0;
 
   // ── Trésorerie · Tableau de bord ────────────────────────────────────────
-  /// Largeur minimale d'une carte KPI de caisse (grille auto-remplie : deux
-  /// colonnes sur tablette, une sur téléphone).
-  static const treasuryKpiCardMinWidth = 300.0;
-
-  /// La courbe des 8 derniers jours d'une carte KPI.
-  static const treasurySparklineWidth = 120.0;
-  static const treasurySparklineHeight = 34.0;
 
   /// Le montant d'une carte KPI (A2) et le reste d'une carte de totaux (B7).
-  static const treasuryKpiAmountSize = 32.0;
+  /// La petite courbe d'une tuile du bandeau (v2.1).
+  static const treasuryTileSparklineWidth = 58.0;
+  static const treasuryTileSparklineHeight = 26.0;
+
   static const treasuryPeriodTotalSize = 18.0;
 
   /// Le trait et le dernier point de la courbe des 8 jours.
@@ -1830,13 +1838,10 @@ class AppDimensions {
   static const treasuryFilterItemHeight = 40.0;
   static const treasuryFilterItemPaddingH = 15.0;
 
-  /// Les cartes de caisse (A2) : rayon 20, pad 18 × 20, boîte d'icône 38.
-  static const treasuryRegisterCardRadius = 20.0;
+  /// Les cartes de caisse (A2) : boîte d'icône 38.
   static const treasuryRegisterCardPadV = 18.0;
-  static const treasuryRegisterCardPadH = 20.0;
   static const treasuryIconBox = 38.0;
   static const treasuryIconBoxRadius = 12.0;
-  static const treasuryKpiAmountSizeCompact = 26.0;
 
   /// Les panneaux blancs (A3, A5) : rayon 16, pad 20.
   static const treasuryPanelRadius = 16.0;
@@ -1852,11 +1857,32 @@ class AppDimensions {
   /// colonne « Consulter » de 190, cartes sous 760.
   static const treasuryReportRowMinHeight = 62.0;
   static const treasuryReportPictogram = 36.0;
-  static const treasuryReportConsultWidth = 180.0;
+  static const treasuryReportConsultWidth = 176.0;
   static const treasuryReportPeriodWidth = 150.0;
   static const treasuryReportStatusWidth = 180.0;
+
+  /// Le tableau des rapports au large (à partir de 1000 reçus) : la période
+  /// et le statut s'écartent, le titre ne prend plus tout le reste.
+  static const treasuryReportWideFrom = 1000.0;
+  static const treasuryReportPeriodWideWidth = 252.0;
+  static const treasuryReportStatusWideWidth = 197.0;
+  static const treasuryReportHeadPadding = 11.0;
+  static const treasuryReportRowPadding = 7.0;
+
+  /// La pastille d'état d'une caisse, à côté de son nom.
+  static const treasuryStatePillMax = 164.0;
+
+  /// Une carte ou un bouton de la trésorerie monte sous la souris.
+  static const treasuryHoverRise = 2.0;
+
+  /// L'étiquette « PDF » ou « XLS » au coin d'un bouton de format.
+  static const treasuryFormatBadgeSize = 9.0;
+  static const treasuryFormatBadgeRadius = 5.0;
   static const treasuryReportTitleMinWidth = 220.0;
-  static const treasuryReportCardsBelow = 760.0;
+
+  /// De la table de contenu à cette largeur, « Période couverte » s'efface :
+  /// le titre la dit déjà. En dessous de `dataTableCardsMax`, des cartes.
+  static const treasuryReportPeriodFrom = 760.0;
   static const treasuryFormatButtonHeight = exportButtonHeight;
   static const treasuryFormatButtonRadius = exportButtonRadius;
 
@@ -1866,6 +1892,18 @@ class AppDimensions {
 
   /// Montant d'une carte de configuration (C1) : 700 28.
   static const treasuryConfigAmountSize = 28.0;
+
+  /// Le montant qu'on saisit, et celui de l'aperçu d'une caisse à créer.
+  static const treasuryAmountFieldSize = 22.0;
+
+  /// La carte fantôme d'une caisse, pendant le chargement.
+  static const treasuryRegisterSkeletonHeight = 326.0;
+
+  /// Par billetage : la vignette d'un billet, le nombre, et ses boutons.
+  static const treasuryNoteSwatchWidth = 30.0;
+  static const treasuryNoteSwatchHeight = 18.0;
+  static const treasuryNoteCountWidth = 54.0;
+  static const treasuryNoteStep = 44.0;
 
   /// Les flèches ‹ › de la navigation de période (B1) : 40 × 40, r11.
   static const treasuryNavButton = 40.0;

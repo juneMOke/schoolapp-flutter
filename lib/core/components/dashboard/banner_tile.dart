@@ -38,6 +38,13 @@ class BannerTile extends StatefulWidget {
   final List<BannerTileValue> values;
   final String? detail;
   final Widget? trend;
+
+  /// Un détail à plusieurs encres (« −113 USD aujourd'hui »), à la place de
+  /// [detail] ; `null` par défaut.
+  final InlineSpan? detailSpan;
+
+  /// Posé à droite des montants (une petite courbe) ; `null` par défaut.
+  final Widget? aside;
   final BannerTileTag? tag;
   final VoidCallback? onTap;
   final String semanticsLabel;
@@ -73,6 +80,8 @@ class BannerTile extends StatefulWidget {
     required this.semanticsLabel,
     this.detail,
     this.trend,
+    this.detailSpan,
+    this.aside,
     this.tag,
     this.onTap,
     this.restArrow = false,
@@ -150,30 +159,21 @@ class _BannerTileState extends State<BannerTile> {
             ],
           ),
           const SizedBox(height: AppSpacing.xs),
-          for (final (i, v) in widget.values.indexed)
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: AlignmentDirectional.centerStart,
-              // Une ligne, toujours : sinon la hauteur intrinsèque compterait
-              // un montant replié, et la tuile garderait un vide dessous.
-              child: DefaultTextStyle.merge(
-                maxLines: 1,
-                softWrap: false,
-                child: EtCountUp(
-                  value: v.value,
-                  format: v.format,
-                  duration: motion.figuresMove ? motion.count : Duration.zero,
-                  style:
-                      (i == 0
-                              ? AppTypography.headlineLarge
-                              : AppTypography.titleLarge)
-                          .copyWith(
-                            color: AppColors.kubaBannerOn,
-                            fontFeatures: const [FontFeature.tabularFigures()],
-                          ),
+          if (widget.aside case final aside?)
+            Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: _values(motion),
+                  ),
                 ),
-              ),
-            ),
+                const SizedBox(width: AppSpacing.sm),
+                aside,
+              ],
+            )
+          else
+            ..._values(motion),
           const SizedBox(height: AppSpacing.xs),
           Row(
             children: [
@@ -183,7 +183,10 @@ class _BannerTileState extends State<BannerTile> {
                   runSpacing: AppSpacing.xs,
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
-                    if (widget.detail case final d?) Text(d, style: muted),
+                    if (widget.detailSpan case final span?)
+                      Text.rich(span, style: muted)
+                    else if (widget.detail case final d?)
+                      Text(d, style: muted),
                     ?widget.trend,
                   ],
                 ),
@@ -284,4 +287,31 @@ class _BannerTileState extends State<BannerTile> {
       ),
     );
   }
+
+  List<Widget> _values(DashboardMotion motion) => [
+    for (final (i, v) in widget.values.indexed)
+      FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: AlignmentDirectional.centerStart,
+        // Une ligne, toujours : sinon la hauteur intrinsèque compterait
+        // un montant replié, et la tuile garderait un vide dessous.
+        child: DefaultTextStyle.merge(
+          maxLines: 1,
+          softWrap: false,
+          child: EtCountUp(
+            value: v.value,
+            format: v.format,
+            duration: motion.figuresMove ? motion.count : Duration.zero,
+            style:
+                (i == 0
+                        ? AppTypography.headlineLarge
+                        : AppTypography.titleLarge)
+                    .copyWith(
+                      color: AppColors.kubaBannerOn,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+          ),
+        ),
+      ),
+  ];
 }

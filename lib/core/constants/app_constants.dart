@@ -1278,7 +1278,10 @@ class AppConstants {
   // le matricule « PROV-AG-… » affiché en attendant celui du serveur, jamais
   // envoyé ; `staff_member_drafts`, la création d'agent interrompue. Locaux,
   // aucune reprise. Palier d'école.
-  static const int offlineDbSchemaVersion = 213;
+  //
+  // v214 : Trésorerie v2 — `treasury_snapshots`, les dernières réponses du
+  // serveur montrées datées hors ligne. Locale, aucune reprise.
+  static const int offlineDbSchemaVersion = 214;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.
@@ -2220,6 +2223,11 @@ class AppConstants {
   /// devise (promoteur).
   static const String treasuryCashRegistersEndpoint =
       '/api/v1/treasury/cash-registers';
+
+  /// Les coupures de chaque devise, de la plus grande à la plus petite : une
+  /// aide de saisie (Configuration ▸ « Par billetage »).
+  static const String treasuryDenominationsEndpoint =
+      '/api/v1/treasury/denominations';
 
   /// **GET** = l'historique des ajustements d'une caisse ; **POST** = ajuster
   /// le montant qu'elle détient (promoteur).
