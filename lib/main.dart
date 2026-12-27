@@ -204,6 +204,17 @@ class _MyAppState extends State<MyApp> {
     }
   }
 
+  /// Une session reprise hors ligne n'a pas toujours la liste des écoles — la
+  /// première fois après une mise à jour, l'appareil n'en a aucune copie. Sans
+  /// relecture, le sélecteur manquerait jusqu'au redémarrage.
+  void _reloadMySchools() {
+    final status = _authBloc.state.status;
+    if (status == AuthStatus.authenticated ||
+        status == AuthStatus.choosingSchool) {
+      unawaited(_mySchoolsCubit.load());
+    }
+  }
+
   @override
   void dispose() {
     _academicYearContextBloc.close();
@@ -340,6 +351,7 @@ class _MyAppState extends State<MyApp> {
                 const AcademicYearContextRequested(),
               );
               unawaited(_schoolIdentityCubit.load());
+              _reloadMySchools();
             },
           ),
           // Un cycle de pull vient de ramener des données : le référentiel a pu
@@ -358,8 +370,10 @@ class _MyAppState extends State<MyApp> {
           BlocListener<SyncStatusCubit, SyncStatusState>(
             listenWhen: (previous, current) =>
                 previous.lastSyncAtMs != current.lastSyncAtMs,
-            listener: (context, state) =>
-                unawaited(_schoolIdentityCubit.load()),
+            listener: (context, state) {
+              unawaited(_schoolIdentityCubit.load());
+              if (_mySchoolsCubit.state.schools == null) _reloadMySchools();
+            },
           ),
         ],
         // Troisième déclencheur global de la boucle de synchro (les deux
