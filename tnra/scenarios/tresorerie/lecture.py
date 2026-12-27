@@ -238,7 +238,7 @@ def tb11(a):
         ouvrir(a, CLOTURE, "Hors ligne")
         montre(a, "Clôture impossible hors ligne")
         a.verifie(not a.relais.appels(CLORE_), "Une clôture est partie hors ligne.")
-        ouvrir(a, CLOTURE, "Connexion impossible", jour="2026-10-14")
+        ouvrir(a, CLOTURE, "Pas de connexion", jour="2026-10-14")
         ouvrir(a, CONFIG, "4 820,00 $")
     finally:
         a.relais.retablir()
@@ -335,6 +335,9 @@ def cl17(a):
 
 def _fleche(a, sens):
     """‹ ou › autour de la date affichée dans la barre de navigation."""
+    # Les tuiles du bandeau, en arrivant, poussent la barre vers le bas.
+    montre(a, "Rapports provisoires")
+    a._photo_stable()
     date_ = next(l for l in a.lignes() if re.match(r"(Lundi|Mardi|Mercredi|Jeudi|Vendredi|Samedi) \d", l[4]) and 90 < l[1] < 640)
     boutons = [l for l in a.lignes() if abs(l[1] + l[3] / 2 - date_[1] - date_[3] / 2) < 26 and len(l[4]) == 1 and ord(l[4]) > 0xE000]
     cote = [b for b in boutons if (b[0] - date_[0]) * sens > 0]

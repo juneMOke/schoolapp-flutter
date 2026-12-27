@@ -178,7 +178,7 @@ def mq7_attentes(a):
     # Une journée jamais lue n'a pas de photo : c'est la panne de réseau.
     a.relais.couper()
     try:
-        _prendre(a, "Cloture-Caisse/42", CLOTURE, lambda: montre(a, "Connexion impossible"), jour="2026-10-13")
+        _prendre(a, "Cloture-Caisse/42", CLOTURE, lambda: montre(a, "Pas de connexion"), jour="2026-10-13")
     finally:
         a.relais.retablir()
     _fin(a)

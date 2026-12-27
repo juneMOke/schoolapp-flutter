@@ -148,7 +148,10 @@ def cl20(a):
     montre(a, "La caisse USD est clôturée pour aujourd'hui")
     a.verifie(len(a.relais.appels(envois)) == deja, "Un encaissement retenu est parti au serveur.")
     a.fermer()
-    a.toucher("Abandonner", -1) if "Abandonner" in a.textes() else None
+    # Quitter la saisie demande confirmation : la page garde ses frais cochés.
+    a.aller("/home")
+    a.toucher("Abandonner", -1)
+    a.attendre(lambda: a.adresse() == "/home", "l'abandon de l'encaissement")
     _encaisser(a, 13, CDF)
     _confirmer(a)
     montre(a, "Paiement encaissé")
@@ -163,6 +166,7 @@ def cl20(a):
 
 @scenario("clôture retenue : un encaissement pas encore envoyé", "tresorerie-cloture", "caissiere", ecrit=True, ordre=24.6)
 def cl12_envois(a):
+    recus = journee(CDF)["inflowsCount"]
     a.relais.repondre(503, r"POST .*/sync/payments", fois=50)
     try:
         _encaisser(a, 15, CDF)
@@ -180,6 +184,10 @@ def cl12_envois(a):
         a.format("poste")
     finally:
         a.relais.retablir()
+    # Le réseau revient : l'envoi part, la clôture se débloque.
+    a.attendre(lambda: journee(CDF)["inflowsCount"] == recus + 1, "l'encaissement au serveur", 150)
+    ouvrir(a, CLOTURE)
+    a.attendre(lambda: not any("pas encore envoyé" in t for t in lit(a)), "la clôture débloquée", 60)
 
 
 @scenario("caisse close : l'ajustement attend demain", "tresorerie-configuration", "promoteur", ecrit=True, ordre=24)
@@ -272,8 +280,10 @@ def cl5_cl9_cl13(a):
     a.verifie("chiffres provisoires" not in texte and "Erreur de rendu de monnaie" in texte, "Le rapport n'est pas le définitif.")
     a.attendre(lambda: _archives(a) == (1, 1), "l'archive neuve", 60)
     a.maquette("Cloture-Caisse-13", "Cloture-Caisse/13")
-    a.format("poste")
+    # Fermé avant de changer de format : `printing` redessine le PDF à chaque
+    # largeur, et signale une erreur s'il est fermé pendant ce rendu.
     a.fermer()
+    a.format("poste")
     ouvrir(a, CLOTURE, "Journée clôturée")
     montre(a, "avec un écart justifié", "« Erreur de rendu de monnaie »", "Définitif")
 
