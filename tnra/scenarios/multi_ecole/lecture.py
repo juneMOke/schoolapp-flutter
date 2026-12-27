@@ -6,7 +6,7 @@ import time
 from scenarios import scenario
 from scenarios.multi_ecole.gestes import (
     ECOLES, SITES, api, arrive, basculer, cache, chiffres, choisir, dedans, demander, entrer, fiche, ids, jeu, lisse, lit,
-    mes_ecoles, montre, ouvrir_selecteur, recalculer, textes_de)
+    mes_ecoles, montre, ouvrir_selecteur, recalculer, textes_de, toucher_ligne)
 
 
 def nombre(n):
@@ -15,7 +15,7 @@ def nombre(n):
 
 def _tableau(a, **question):
     recalculer()
-    mes_ecoles(a, onglet="dashboard", **question)
+    mes_ecoles(a, onglet="tableau", **question)
     montre(a, "À traiter dans vos écoles")
 
 
@@ -32,7 +32,9 @@ def en1(a):
 @scenario("EN3 un compte sans école est refusé à la connexion", "ecoles-entree", "promoteur", ordre=95)
 def en3(a):
     import os
+    a.fermer()
     a.format("poste")
+    a.aller(ECOLES)  # sans la fiche qu'une photo a pu laisser dans l'adresse
     a.deconnexion()
     a.voit("Se connecter")
     a.taper(os.environ["TNRA_SANS_ECOLE_EMAIL"], champ=0)
@@ -71,7 +73,9 @@ def en5(a):
     ouvrir_selecteur(a)
     a.toucher("Toutes mes écoles")
     a.attendre(lambda: a.adresse().startswith(ECOLES), "la liste des écoles")
-    a.verifie(a.session()["ecole"] is None, f"Une école est restée ouverte : {a.session()}")
+    # L'école reste ouverte derrière la liste, sans écran ni synchro
+    # (`leaveForSchoolList`) : plus rien d'elle ne doit se voir.
+    a.ne_voit_pas("^(Inscriptions|Trésorerie|CHANGER D'ÉCOLE)$")
 
 
 # ── Mes écoles ──
@@ -104,7 +108,7 @@ def me3(a):
     mes_ecoles(a)
     time.sleep(2)
     depuis = a.relais.rang()
-    a.aller(ECOLES, onglet="dashboard")
+    a.aller(ECOLES, onglet="tableau")
     a.charge()
     a.aller(ECOLES)
     time.sleep(5)
@@ -123,8 +127,8 @@ def me5(a):
 @scenario("ME7 hors ligne, les écoles déjà ouvertes", "ecoles-liste", "promoteur", ordre=34)
 def me7(a):
     mes_ecoles(a)
-    a.relais.couper()
-    a.aller("/ecoles", onglet="dashboard")
+    a.relais.debrancher()
+    a.aller("/ecoles", onglet="tableau")
     a.redemarrer()
     a.attendre(lambda: a.adresse() != "/login", "le réveil")
     if a.adresse().startswith(ECOLES):
@@ -234,7 +238,7 @@ def fi2(a):
 def en6(a):
     if a.adresse().startswith(ECOLES):
         entrer(a, "GO")
-    for page in ("/home", "/home/eleves", "/home/tr-dash", "/home/depenses-registre"):
+    for page in ("/home", "/home/eleves", "/home/tr-dash", "/home/depenses-frais-fonctionnement"):
         a.fermer()
         a.aller(page)
         a.charge()
@@ -245,7 +249,7 @@ def en6(a):
 @scenario("EN7 l'équipe cherche son école dans le sélecteur", "ecoles-entree", "equipe", ordre=27)
 def en7(a):
     if a.adresse().startswith(ECOLES):
-        mes_ecoles(a, cherche="Gombe")
+        mes_ecoles(a, cherche="Eteelo · Gombe")
         a.toucher("Entrer")
         dedans(a, "GO")
     ouvrir_selecteur(a)
@@ -260,10 +264,10 @@ def en8(a):
     if a.adresse().startswith(ECOLES):
         entrer(a, "GO")
     ou, autre = ("GO", "LI") if a.session()["ecole"] == ids()["GO"] else ("LI", "GO")
-    a.relais.couper()
+    a.relais.debrancher()
     demander(a, "TNRA EN9")
     ouvrir_selecteur(a)
-    choisir(a, autre)
+    choisir(a, autre, quitte=False)
     montre(a, "Saisies pas encore envoyées")
     a.toucher("Rester")
     a.verifie(a.session()["ecole"] == ids()[ou], "« Rester » devait garder l'école.")
@@ -291,9 +295,11 @@ def me6(a):
 @scenario("TB9 une case ouvre la page, un nom ouvre la fiche", "ecoles-tableau", "promoteur", ordre=44)
 def tb9(a):
     _tableau(a)
-    y = next(l[1] for l in a.lignes() if lisse(l[4]) == "Comparer les écoles")
-    x, yy, w, h, _ = next(l for l in a.lignes() if l[1] > y and lisse(l[4]) == "Ngaliema")
-    a.toucher_point(x + w / 2, yy + h / 2)
+
+    def ngaliema():
+        y = next(l[1] for l in a.lignes() if lisse(l[4]) == "Comparer les écoles")
+        return next(l for l in a.lignes() if l[1] > y and lisse(l[4]) == "Ngaliema")
+    toucher_ligne(a, ngaliema)
     montre(a, "FICHE DE L'ÉCOLE")
     a.verifie("fiche=" in a.adresse(), f"La fiche manque dans l'adresse : {a.adresse()}")
     a.toucher("Fermer")
@@ -309,7 +315,7 @@ def tb10(a):
 
 @scenario("FI5 « Appeler » porte le numéro de l'école", "ecoles-fiche", "promoteur", ordre=51)
 def fi5(a):
-    s = next(x for x in chiffres()["schools"] if x["id"] == ids()["GO"])
+    s = api("GET", f"/my-schools/{ids()['GO']}")[1]  # le numéro ne vient qu'avec le détail
     mes_ecoles(a)
     fiche(a, "Gombe")
     chiffres_de = "".join(c for c in s["phone"] if c.isdigit())[-9:]

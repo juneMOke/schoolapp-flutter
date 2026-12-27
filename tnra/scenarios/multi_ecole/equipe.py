@@ -13,7 +13,7 @@ ETATS = {"ACTIVE": "Active", "WATCH": "À surveiller", "STOPPED": "À l'arrêt"}
 
 def ouvrir(a, site):
     """Cherche l'école, puis « Entrer »."""
-    mes_ecoles(a, cherche=site)
+    mes_ecoles(a, cherche=f"Eteelo · {site}")  # une autre école est à Gombe
     a.toucher("Entrer")
 
 
@@ -65,12 +65,12 @@ def et3(a):
 @scenario("ET4 et ET10 montants, provinces et courbes", "ecoles-equipe", "equipe", ordre=73)
 def et4(a):
     recalculer()
-    mes_ecoles(a, onglet="dashboard")
+    mes_ecoles(a, onglet="tableau")
     for m in chiffres("equipe")["totals"]["money"]:
         montre(a, f"{nombre(m['collectedInCents'] // 100)} {'$' if m['currency'] == 'USD' else 'FC'}")
     montre(a, "Par province éducationnelle", "Écoles clientes", "Lukunga", "Mont-Amba")
     province = "Kinshasa-Tshangu"
-    a.aller(ECOLES, onglet="dashboard", province=province)
+    a.aller(ECOLES, onglet="tableau", province=province)
     page = api("GET", f"/my-schools/dashboard?period=CURRENT_MONTH&province={province}", compte="equipe")[1]
     montre(a, nombre(page["totals"]["students"]), "Complexe scolaire Losako")
     cache(a, "Institut Kimia")
@@ -80,8 +80,15 @@ def et4(a):
 def et9(a):
     mes_ecoles(a)
     cache(a, "Nouvelle école")
-    code = api("POST", "/schools", {}, ecole="GO")[0]
-    a.verifie(code in (400, 403), f"Le serveur répond {code}.")
+    # Un corps complet : un corps vide serait refusé pour sa forme, pas pour le droit.
+    code = api("POST", "/schools", {
+        "school": {"name": "TNRA ET9", "country": "CD", "city": "Kinshasa", "district": "Kinshasa-Lukunga",
+                   "municipality": "Gombe", "address": "Avenue du Port 1", "phone": "+243810000999",
+                   "email": "tnra.et9@example.org"},
+        "administrator": {"firstName": "Et", "lastName": "Neuf", "email": "tnra.et9.chef@example.org",
+                          "password": "Tnra-Et9-2026!"}}, ecole="GO")[0]
+    a.verifie(code == 403, f"Le serveur répond {code}, attendu 403.")
+    a.verifie(jeu().base("select count(*) from schools where name = 'TNRA ET9'") == "0", "Le promoteur a créé une école.")
 
 
 @scenario("ET5 et ET7 écrire dans une école, au nom de l'équipe", "ecoles-equipe", "equipe", ecrit=True, ordre=40)
@@ -98,16 +105,13 @@ def et5(a):
 
 @scenario("ET6 l'équipe clôture : l'écran ne dit pas « promoteur »", "ecoles-equipe", "equipe", ecrit=True, ordre=41)
 def et6(a):
-    if a.adresse().startswith(ECOLES):
-        ouvrir(a, "Gombe")
-        dedans(a, "GO")
-    else:
-        basculer(a, "GO")
+    ouvrir(a, "Gombe")
+    dedans(a, "GO")
     a.aller("/home/tr-cloture")
     a.charge()
     a.toucher("Clôturer la caisse")
     montre(a, "LE POINT DE LA JOURNÉE")
-    a.toucher("Oui, le compte est bon")
+    a.toucher("Oui, c'est juste")
     a.toucher("Clôturer la caisse", -1)
     montre(a, "par Grâce Lukusa (équipe ETEELO)")
     cache(a, "(promoteur)")
@@ -120,7 +124,7 @@ def et8(a):
         dedans(a, "LI")
     a.charge()
     mes_ecoles(a)
-    a.relais.couper()
+    a.relais.debrancher()
     a.taper("limete", champ=0)
     a.toucher("Entrer")
     a.attendre(lambda: a.session()["ecole"] == ids()["LI"], "Limete, hors ligne")
@@ -133,23 +137,29 @@ def et_creer(a):
     montre(a, "Créer l'école")
     depart = len(a.champs()) - 8
     for i, texte in enumerate(("École TNRA", "12, avenue du Test", "816939060", "ecole@tnra.eteelo.test", "Banza", "Paul",
-                               "directeur.neuf@tnra.eteelo.test", "Provisoire-2026")):
+                               "directeur.neuf@tnra.eteelo.test", os.environ["TNRA_MOT_DE_PASSE"])):
         a.taper(texte, champ=depart + i)
-    a.toucher("District", -1)
+    a.toucher("Choisir", -1)
     a.toucher("Funa", -1)
-    a.toucher("Commune", -1)
+    a.toucher("Choisir", -1)  # la commune, une fois le district connu
     a.toucher("Bandalungwa", -1)
     a.toucher("Créer l'école", -1)
     neuve = a.attendre(lambda: jeu().base("select id from schools where name ilike 'École TNRA'"), "l'école en base")
     a.attendre(lambda: a.session()["ecole"] == neuve, "l'entrée dans l'école créée", 90)
     a.verifie("config" in a.adresse(), f"Arrivée sur {a.adresse()}")
     a.verifie(jeu().base(f"select count(*) from user_school where school_id = '{neuve}'") == "1", "Une seule direction.")
+    # Pas encore d'année scolaire : l'écran le dit, et on peut en ressortir.
+    a.ordre("go", to="/home")
+    cache(a, "Connexion impossible")
+    a.toucher("Toutes les écoles clientes")
+    a.attendre(lambda: a.adresse().startswith(ECOLES), "le retour à la liste")
 
 
 @scenario("ET12 droit de plateforme retiré pendant une visite", "ecoles-equipe", "equipe", ecrit=True, ordre=90)
 def et12(a):
     drapeau = f"update app_user set platform_admin = {{}} where email = '{os.environ['TNRA_EQUIPE_EMAIL']}'"
-    ouvrir(a, "Limete") if a.adresse().startswith(ECOLES) else basculer(a, "LI")
+    ouvrir(a, "Limete")
+    dedans(a, "LI")
     jeu().base(drapeau.format("false"))
     try:
         depuis = a.relais.rang()

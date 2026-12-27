@@ -12,7 +12,7 @@ def _prendre(a, images, *gestes, texte=1, fige=True, **question):
         a.charge()
         for geste in gestes:
             geste()
-        a.toucher_point(700, 5)  # la souris quitte ce qu'elle survolait
+        a.survoler(700, 5)  # la souris quitte ce qu'elle survolait, sans fermer la fiche
         a.maquette(f"ecoles-{image}", image, texte=texte, fige=fige)
     a.format("poste")
 
@@ -33,8 +33,8 @@ def mq1(a):
 @scenario("le tableau de bord contre ses maquettes", "maquette-ecoles", "promoteur", ordre=81)
 def mq2(a):
     _pret(a)
-    _prendre(a, "12 14 19 21", onglet="dashboard")
-    _prendre(a, "13", onglet="dashboard", periode="sinceStart")
+    _prendre(a, "12 14 19 21", onglet="tableau")
+    _prendre(a, "13", onglet="tableau", periode="sinceStart")
 
 
 @scenario("la fiche contre ses maquettes", "maquette-ecoles", "promoteur", ordre=82)
@@ -72,5 +72,5 @@ def mq5(a):
 def mq6(a):
     _pret(a)
     losako = next(s["id"] for s in api("GET", "/my-schools", compte="equipe")[1]["schools"] if s["name"].endswith("Losako"))
-    _prendre(a, "30", onglet="dashboard")
+    _prendre(a, "30", onglet="tableau")
     _prendre(a, "31 32", fiche=losako)

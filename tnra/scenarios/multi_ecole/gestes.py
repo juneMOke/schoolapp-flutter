@@ -12,7 +12,7 @@ from pathlib import Path
 from scenarios.tresorerie.gestes import cache, lisse, lit, montre  # noqa: F401 (repris par les scénarios)
 
 ECOLES = "/ecoles"
-REGISTRE = "/home/depenses-registre"
+REGISTRE = "/home/depenses-frais-fonctionnement"
 SITES = {"GO": "Gombe", "LI": "Limete", "NG": "Ngaliema", "KI": "Kintambo"}
 BASCULE = r"POST /auth/switch-school|POST .*/auth/switch-school"
 RENOUVELLEMENT = r"POST .*/auth/refresh"
@@ -66,7 +66,12 @@ def mes_ecoles(a, **question):
     a.format("poste")
     if not a.adresse().startswith(ECOLES):
         ouvrir_selecteur(a)
-        a.toucher("Toutes mes écoles" if a.ecole != "equipe" else "Toutes les écoles clientes")
+        # Sous le titre du menu : un message peut porter le même texte.
+        gauche, haut = next(l[:2] for l in a.lignes() if lisse(l[4]) == "CHANGER D'ÉCOLE")
+        toutes = "Toutes mes écoles" if a.ecole != "equipe" else "Toutes les écoles clientes"
+        x, y, w, h, _ = next(l for l in a.lignes() if lisse(l[4]) == toutes and l[1] > haut and gauche <= l[0] < gauche + 300)
+        a.toucher_point(x + w / 2, y + h / 2)
+        quitter(a)
         a.attendre(lambda: a.adresse().startswith(ECOLES), "la liste des écoles")
     a.aller(ECOLES, **question)
     a.charge()
@@ -88,12 +93,25 @@ def textes_de(a, site):
     return [lisse(l[4]) for l in a.lignes() if g <= l[0] < d and h <= l[1] < b]
 
 
+def toucher_ligne(a, trouver):
+    """Touche la ligne que rend `trouver`, amenée d'abord à l'écran : les textes
+    se lisent aussi sous le pli, mais un appui n'y touche rien."""
+    y = trouver()[1]
+    if not 80 <= y <= 1040:
+        a.ordre("scroll", dy=y - 500)
+        time.sleep(0.6)
+    x, y, w, h, texte = trouver()
+    a.verifie(68 <= y <= 1090, f"« {texte} » reste hors de l'écran (y = {y}).")
+    a.toucher_point(x + w / 2, y + h / 2)
+
+
 def _bouton(a, site, texte):
-    g, h, d, b = carte(a, site)
-    la = [l for l in a.lignes() if g <= l[0] < d and h <= l[1] < b and lisse(l[4]) == texte]
-    a.verifie(la, f"Pas de « {texte} » sur la carte de {site}.")
-    x, y, w, haut, _ = la[-1]
-    a.toucher_point(x + w / 2, y + haut / 2)
+    def la():
+        g, h, d, b = carte(a, site)
+        vus = [l for l in a.lignes() if g <= l[0] < d and h <= l[1] < b and lisse(l[4]) == texte]
+        a.verifie(vus, f"Pas de « {texte} » sur la carte de {site}.")
+        return vus[-1]
+    toucher_ligne(a, la)
 
 
 def fiche(a, site):
@@ -127,12 +145,24 @@ def ouvrir_selecteur(a):
     montre(a, "CHANGER D'ÉCOLE")
 
 
-def choisir(a, code):
-    haut = next(l[1] for l in a.lignes() if lisse(l[4]) == "CHANGER D'ÉCOLE")
-    la = [l for l in a.lignes() if l[1] > haut and l[0] > 900 and lisse(l[4]) == SITES[code]]
+def choisir(a, code, quitte=True):
+    gauche, haut = next(l[:2] for l in a.lignes() if lisse(l[4]) == "CHANGER D'ÉCOLE")
+    la = [l for l in a.lignes() if l[1] > haut and gauche <= l[0] < gauche + 300 and lisse(l[4]) == SITES[code]]
     a.verifie(la, f"{SITES[code]} manque dans la liste.")
     x, y, w, h, _ = la[0]
     a.toucher_point(x + w / 2, y + h / 2)
+    if quitte:
+        quitter(a)
+
+
+def quitter(a):
+    """Des saisies attendent leur envoi : l'app essaie (6 s au plus), prévient,
+    et on part quand même. Rien en attente : elle part tout de suite."""
+    ecole, ici, fin = a.session()["ecole"], a.adresse(), time.time() + 8
+    while time.time() < fin and a.session()["ecole"] == ecole and a.adresse() == ici:
+        if "Quitter l'école" in [lisse(t) for t in a.textes()]:
+            return a.toucher("Quitter l'école")
+        time.sleep(0.3)
 
 
 def basculer(a, code):

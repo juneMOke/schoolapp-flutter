@@ -226,7 +226,7 @@ class Appli:
 
     # ── Connexion ──
     def connexion(self, ecole):
-        if self.ecole == ecole:
+        if self.ecole == ecole and self.adresse().split("?")[0] != "/login":
             return
         self.fermer()  # une fenêtre laissée par un échec prendrait l'appui
         self.format("poste")

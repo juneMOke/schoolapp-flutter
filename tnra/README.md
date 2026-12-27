@@ -9,6 +9,7 @@ compare l'écran, la base et les captures à ce qui est attendu.
 ./tnra/tnra.sh saisie          # une page, ou un mot du nom d'un scénario
 ./tnra/tnra.sh --module=resultats   # un seul module
 ./tnra/tnra.sh --lecture       # sans les scénarios qui écrivent
+./tnra/tnra.sh --ecriture      # seulement ceux qui écrivent
 ./tnra/tnra.sh --explorer      # ouvrir la scène, pour écrire un scénario
 ./tnra/tnra.sh --accepter      # les captures du dernier passage font référence
 ```

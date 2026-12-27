@@ -2,6 +2,7 @@
 chez l'autre, quel que soit le moment où le réseau répond. Ces scénarios
 demandent le relais (TNRA_PORT_RELAIS)."""
 import os
+import re
 import time
 
 from scenarios import scenario
@@ -32,6 +33,22 @@ def se1(a):
     rien_de_travers(a, depuis)
 
 
+@scenario("SE19 un directeur sans cours finit « À jour »", "ecoles-session", "promoteur", ordre=11)
+def se19(a):
+    # Trois flux d'enseignant lui répondent 404 : c'est prévu, pas une panne.
+    _a(a, "LI")
+    depuis = a.relais.rang()
+    basculer(a, "GO")
+    a.aller("/home")
+    # Le cycle entier, inscriptions comprises : la pastille ne vaut qu'après.
+    a.attendre(lambda: a.relais.passages(r"GET .*/sync/enrollments/snapshots", depuis), "la descente des inscriptions", 90)
+    vus = -1
+    while vus != (vus := len(a.relais.passages(r"/sync/", depuis))):
+        time.sleep(4)
+    a.voit(re.compile("^À jour"), 30)
+    a.ne_voit_pas("^Partiellement")
+
+
 @scenario("SE3 le renouvellement de Gombe arrive après l'ouverture de Limete", "ecoles-session", "promoteur", ecrit=True, ordre=20)
 def se3(a):
     _a(a, "GO")
@@ -42,7 +59,7 @@ def se3(a):
     a.aller("/home/tr-dash")
     a.attendre(lambda: a.relais.gardees(), "le renouvellement de Gombe")
     ouvrir_selecteur(a)
-    choisir(a, "LI")
+    choisir(a, "LI", quitte=False)
     time.sleep(3)
     a.relais.liberer()
     dedans(a, "LI")
@@ -89,9 +106,9 @@ def se5(a):
 def se8(a):
     _a(a, "LI")
     _a(a, "GO")
-    a.relais.couper()
+    a.relais.debrancher()
     ouvrir_selecteur(a)
-    choisir(a, "LI")
+    choisir(a, "LI", quitte=False)
     a.attendre(lambda: a.session()["ecole"] == ids()["LI"], "Limete, hors ligne")
     demander(a, "TNRA SE8")
     a.verifie(a.session()["attente"] == 1, f"Une saisie devrait attendre : {a.session()}")
@@ -111,8 +128,8 @@ def se10(a):
     for panne in (lambda: a.relais.perdre_reponse(BASCULE, fois=3), lambda: a.relais.repondre(503, BASCULE, fois=3)):
         panne()
         ouvrir_selecteur(a)
-        choisir(a, "NG")
-        a.voit("L'école n'a pas pu s'ouvrir")
+        choisir(a, "NG", quitte=False)
+        a.voit(re.compile("L'école n'a pas pu s'ouvrir"))
         a.verifie(a.session()["ecole"] == ids()["GO"], "On devait rester à Gombe.")
         a.relais.retablir()
         demander(a, f"TNRA SE10 {time.time_ns() % 10**6}")
@@ -122,23 +139,23 @@ def se10(a):
 @scenario("SE9 hors ligne, une école jamais ouverte", "ecoles-session", "promoteur", ordre=15)
 def se9(a):
     _a(a, "GO")
-    a.relais.couper()
+    a.relais.debrancher()
     ouvrir_selecteur(a)
-    choisir(a, "KI")
-    a.voit("Cette école n'a jamais été ouverte sur cet appareil")
+    choisir(a, "KI", quitte=False)
+    a.voit(re.compile("Cette école n'a jamais été ouverte sur cet appareil"))
     a.verifie(a.session()["ecole"] == ids()["GO"], "On devait rester à Gombe.")
 
 
 @scenario("SE11 l'application s'arrête au milieu d'une bascule", "ecoles-session", "promoteur", ecrit=True, ordre=25)
 def se11(a):
     _a(a, "GO")
-    a.relais.couper()
+    a.relais.debrancher()
     demander(a, "TNRA SE11")
     a.relais.retablir()
     a.relais.garder(BASCULE)
     # L'envoi en attente part d'abord ; la bascule, elle, n'aboutit pas.
     ouvrir_selecteur(a)
-    choisir(a, "LI")
+    choisir(a, "LI", quitte=False)
     a.attendre(lambda: a.relais.gardees(), "la bascule en route")
     a.redemarrer()
     a.relais.liberer()
@@ -150,7 +167,7 @@ def se11(a):
 @scenario("SE12 et SE13 accès retiré, puis rendu", "ecoles-session", "promoteur", ecrit=True, ordre=26)
 def se12(a):
     _a(a, "LI")
-    a.relais.couper()
+    a.relais.debrancher()
     demander(a, "TNRA SE12")
     acces = (f"update user_school set enabled = {{}} where school_id = '{ids()['LI']}' and user_id = "
              f"(select id from app_user where email = '{jeu().PROMOTEUR}')")
@@ -159,7 +176,8 @@ def se12(a):
         a.relais.retablir()
         a.attendre(lambda: a.relais.passages(r" /", 0) and any(
             p[2] == 403 for p in a.relais.passages(r"/api/v1/")), "le refus du serveur", 90)
-        time.sleep(3)
+        montre(a, "Accès retiré")
+        montre(a, "Vous n'avez plus accès à cette école. Vos saisies restent sur cet appareil.")
         a.verifie(not depenses("TNRA SE12"), "Rien ne devait s'écrire sans accès.")
         if not a.adresse().startswith("/ecoles"):
             a.verifie(a.session()["erreurs"] == 0, f"Une saisie est passée en erreur : {a.session()}")
@@ -237,8 +255,7 @@ def se14(a):
     _a(a, "LI")
     jeu().base(actif.format("false"))
     try:
-        a.aller("/home/eleves")
-        a.relais.repondre(401, r"GET /api/v1/", corps={"code": "TOKEN_EXPIRED"})
+        a.aller("/home/tr-dash")  # une lecture, et le serveur répond 401
         a.attendre(lambda: a.adresse().startswith("/login"), "le retour à la connexion", 90)
         a.ecole = None
     finally:
@@ -248,7 +265,7 @@ def se14(a):
 @scenario("SE16 tablette partagée : les saisies attendent leur auteur", "ecoles-session", "promoteur", ecrit=True, ordre=92)
 def se16(a):
     _a(a, "GO")
-    a.relais.couper()
+    a.relais.debrancher()
     demander(a, "TNRA SE16")
     a.deconnexion()
     a.relais.retablir()
@@ -259,3 +276,17 @@ def se16(a):
     a.connexion("promoteur")
     _a(a, "GO")
     arrive(a, "TNRA SE16", "GO", delai=120)
+
+
+@scenario("SE15 deux appareils, même compte, deux écoles", "ecoles-session", "promoteur", ecrit=True, ordre=29)
+def se15(a):
+    _a(a, "GO")
+    # Le second appareil : une autre connexion du même compte, ouverte à Limete.
+    j = jeu()
+    ailleurs = j.connexion(j.PROMOTEUR, ids()["LI"])
+    a.verifie(ailleurs["jeton"], "Le second appareil devait se connecter.")
+    demander(a, "TNRA SE15")
+    arrive(a, "TNRA SE15", "GO")
+    dedans(a, "GO")
+    code = api("GET", "/treasury/overview", ecole="LI")[0]
+    a.verifie(code == 200, f"Le second appareil a perdu sa session à Limete : {code}")

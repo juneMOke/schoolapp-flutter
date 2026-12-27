@@ -1,7 +1,8 @@
 """Le réseau du TNRA : un relais entre l'application et le serveur, qui sait
 tomber en panne sur commande. Le serveur, lui, n'en sait rien.
 
-    relais.couper()                       plus aucun réseau
+    relais.couper()                       chaque requête est raccrochée
+    relais.debrancher()                   plus aucun réseau : connexion refusée
     relais.perdre_reponse("sync/staff")   le serveur écrit, l'app ne le sait pas
     relais.repondre(503, "sync/staff")    une panne passagère
     relais.retenir("staff-stats")          une lecture qui n'en finit pas
@@ -45,10 +46,19 @@ class Relais:
         self.vus = []
         self.porteurs = []  # au même rang que `vus` : (compte, école, X-School-Id)
         self.pdf = []  # [(chemin, octets, Content-Disposition)] : ce que l'app a reçu
+        self._liens = set()  # les connexions que l'app garde ouvertes
         relais = self
 
         class Main(BaseHTTPRequestHandler):
             protocol_version = "HTTP/1.1"
+
+            def setup(self):
+                super().setup()
+                relais._liens.add(self.connection)
+
+            def finish(self):
+                relais._liens.discard(self.connection)
+                super().finish()
 
             def _passer(self):
                 relais._traiter(self)
@@ -58,18 +68,39 @@ class Relais:
             def log_message(self, *_):
                 pass
 
-        self._http = ThreadingHTTPServer(("127.0.0.1", port), Main)
+        self._port, self._main, self._http = port, Main, None
+        self._ecouter()
+
+    def _ecouter(self):
+        if self._http:
+            return
+        self._http = ThreadingHTTPServer(("127.0.0.1", self._port), self._main)
         self._http.daemon_threads = True
-        threading.Thread(target=self._http.serve_forever, daemon=True).start()
+        threading.Thread(target=self._http.serve_forever, args=(0.1,), daemon=True).start()
 
     # ── Ordres ──
     def couper(self):
         with self._verrou:
             self._coupe = True
 
+    def debrancher(self):
+        """Hors ligne pour de bon : la connexion est REFUSÉE. `couper`, lui,
+        l'accepte puis raccroche — l'app y voit une réponse perdue."""
+        self.couper()
+        if self._http:
+            self._http.shutdown()
+            self._http.server_close()
+            self._http = None
+            for lien in list(self._liens):
+                try:
+                    lien.shutdown(2)
+                except OSError:
+                    pass
+
     def retablir(self):
         with self._verrou:
             self._coupe, self._pannes = False, []
+        self._ecouter()
 
     def perdre_reponse(self, motif, fois=1):
         self._panne("perdre", motif, fois, None)
