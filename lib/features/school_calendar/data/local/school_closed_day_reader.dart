@@ -5,7 +5,9 @@ import 'package:school_app_flutter/features/school_calendar/data/local/calendar_
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_element.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_scope.dart';
+import 'package:school_app_flutter/features/school_calendar/domain/services/calendar_closed_days.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/services/calendar_replacements.dart';
+import 'package:school_app_flutter/features/school_calendar/domain/services/school_year_label.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 
 /// Le jour fermé pour **toute l'école** (E13) : un jour férié ou des
@@ -13,6 +15,10 @@ import 'package:sqflite_common/sqlite_api.dart';
 /// dit (« Pas de cours ») sans rien refuser — un rattrapage reste possible.
 /// Un congé d'un seul cycle ne ferme pas la journée d'un enseignant qui a
 /// cours ailleurs.
+///
+/// Le registre du personnel ferme **aussi** les jours où chaque cycle est en
+/// congé ([closedDays]) ; Mon journal garde la portée « l'école » seule
+/// ([closingOf]).
 class SchoolClosedDayReader {
   final DatabaseExecutor _db;
   final String? Function() _schoolId;
@@ -42,25 +48,67 @@ class SchoolClosedDayReader {
     return null;
   }
 
-  /// Tous les jours fermés des calendriers publiés, `yyyy-MM-dd` — la même
-  /// règle que [closingOf], lue une fois pour compter une année entière.
+  /// Tous les jours des années scolaires où aucun cycle n'a cours
+  /// ([CalendarClosedDays]), `yyyy-MM-dd`. Une année sans calendrier publié
+  /// n'a aucun jour fermé.
+  ///
+  /// On part des années, pas des calendriers : les jours lus sont ceux que le
+  /// registre compte, comme côté serveur.
   Future<Set<String>> closedDays() async {
+    final published = await _published();
+    if (published.isEmpty) return const {};
     final days = <String>{};
-    // Deux calendriers couvrent-ils un même jour, le premier fait foi, comme
-    // pour [closingOf].
-    final decided = <String>{};
-    for (final calendar in await _published()) {
-      final closings = await _closingsOf(calendar);
-      final length = CalendarDays.between(calendar.startDate, calendar.endDate);
+    for (final year in await _years()) {
+      final calendar = published
+          .where((c) => c.yearLabel == year.label)
+          .firstOrNull;
+      if (calendar == null) continue;
+      final elements = await _elementsOf(calendar);
+      final cycles = await _cyclesOf(year.id);
+      final length = CalendarDays.between(year.start, year.end);
       for (var i = 0; i <= length; i++) {
-        final day = CalendarDays.addDays(calendar.startDate, i);
-        final key = CalendarDays.format(day);
-        if (!decided.add(key)) continue;
-        if (closings.any((e) => e.covers(day))) days.add(key);
+        final day = CalendarDays.addDays(year.start, i);
+        if (CalendarClosedDays.closes(
+          day,
+          elements: elements,
+          cycles: cycles,
+        )) {
+          days.add(CalendarDays.format(day));
+        }
       }
     }
     return days;
   }
+
+  Future<List<({String id, String label, DateTime start, DateTime end})>>
+  _years() async {
+    final rows = await _db.query(
+      'ref_academic_years',
+      columns: ['id', 'name', 'start_date', 'end_date'],
+      where: 'school_id = ?',
+      whereArgs: [_schoolId() ?? ''],
+    );
+    return [
+      for (final row in rows)
+        if ((_day(row['start_date']), _day(row['end_date'])) case (
+          final start?,
+          final end?,
+        ))
+          (
+            id: row['id']! as String,
+            label: SchoolYearLabel.of(
+              name: row['name'] as String? ?? '',
+              start: start,
+            ),
+            start: start,
+            end: end,
+          ),
+    ];
+  }
+
+  static DateTime? _day(Object? value) => value is String && value.length >= 10
+      ? CalendarDays.tryParse(value.substring(0, 10))
+      : null;
 
   Future<List<SchoolCalendar>> _published() async => [
     for (final c in await CalendarReferenceDao(
@@ -69,20 +117,39 @@ class SchoolClosedDayReader {
       if (c.isPublished) c,
   ];
 
-  /// Les fériés et vacances de portée « l'école » de [calendar], éléments
-  /// nationaux remplacés compris.
-  Future<List<CalendarElement>> _closingsOf(SchoolCalendar calendar) async {
+  /// Les fériés et vacances de portée « l'école » de [calendar].
+  Future<List<CalendarElement>> _closingsOf(SchoolCalendar calendar) async => [
+    for (final e in await _elementsOf(calendar))
+      if (_closing.contains(e.nature) && e.scope is SchoolScope) e,
+  ];
+
+  /// Les cycles de l'année [yearId]. Le référentiel les apporte avec leur
+  /// année : toute année dont la tablette compte les jours a les siens.
+  Future<List<CalendarCycle>> _cyclesOf(String yearId) async {
+    final rows = await _db.query(
+      'ref_school_level_groups',
+      columns: ['code', 'period_type'],
+      where: 'academic_year_id = ?',
+      whereArgs: [yearId],
+    );
+    return [
+      for (final row in rows)
+        (
+          code: row['code']! as String,
+          rhythm: PeriodRhythm.fromWire(row['period_type'] as String?),
+        ),
+    ];
+  }
+
+  /// Le calendrier affiché de l'année, éléments nationaux remplacés compris.
+  Future<List<CalendarElement>> _elementsOf(SchoolCalendar calendar) async {
     final framework = (await CalendarReferenceDao(_db).frameworks(
       _schoolId() ?? '',
     )).where((f) => f.yearLabel == calendar.yearLabel).firstOrNull;
-    final elements = CalendarReplacements.resolveForDisplay([
+    return CalendarReplacements.resolveForDisplay([
       ...?framework?.items,
       for (final e in await CalendarEventDao(_db).eventsOf(calendar.id))
         if (!e.isRejectedCreation) e.element,
     ]);
-    return [
-      for (final e in elements)
-        if (_closing.contains(e.nature) && e.scope is SchoolScope) e,
-    ];
   }
 }
