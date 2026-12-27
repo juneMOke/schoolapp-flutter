@@ -130,12 +130,15 @@ class AppBreakpoints {
   /// (Trésorerie ▸ Clôture : Jour · Semaine · Mois, spec B1).
   static const double periodFilterShortLabelsMax = 560.0;
 
-  /// Sous ce seuil, la courbe d'une caisse (Trésorerie ▸ Tableau de bord)
-  /// passe à sa hauteur compacte (spec A4).
+  /// Largeur reçue sous laquelle la courbe d'une caisse (Trésorerie ▸ Tableau
+  /// de bord) passe à sa hauteur compacte, ses chiffres sous son nom (A4).
   static const double treasuryChartCompactMax = 520.0;
 
+  /// Largeur reçue sous laquelle elle prend sa hauteur de téléphone.
+  static const double treasuryChartPhoneMax = 360.0;
+
   /// Hauteur de fenêtre sous laquelle la courbe d'une caisse passe à sa
-  /// hauteur basse : un téléphone en paysage (360 dp) n'a pas 230 dp à lui
+  /// hauteur basse : un téléphone en paysage (360 dp) n'a pas 208 dp à lui
   /// donner sans cacher son en-tête chiffré.
   static const double treasuryChartLowHeightMax = 480.0;
 

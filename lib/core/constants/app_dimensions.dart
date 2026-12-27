@@ -1814,9 +1814,14 @@ class AppDimensions {
   static const treasuryConfigSparklineWidth = 90.0;
   static const treasuryConfigSparklineHeight = 30.0;
 
-  /// Hauteur de la courbe d'une caisse ; plus basse sous 520 dp.
-  static const treasuryChartHeight = 230.0;
-  static const treasuryChartHeightCompact = 200.0;
+  /// Hauteur de la courbe d'une caisse, étiquettes d'axe comprises (30) ;
+  /// elle suit la largeur reçue.
+  static const treasuryChartHeight = 208.0;
+  static const treasuryChartHeightCompact = 178.0;
+  static const treasuryChartHeightPhone = 162.0;
+
+  /// La part de la carte laissée au nom de la caisse, à côté de ses chiffres.
+  static const treasuryChartHeadShare = 0.4;
 
   /// Hauteur de la courbe sur un écran bas (téléphone en paysage).
   static const treasuryChartHeightLow = 160.0;

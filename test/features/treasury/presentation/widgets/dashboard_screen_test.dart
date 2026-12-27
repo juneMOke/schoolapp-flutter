@@ -157,8 +157,8 @@ void main() {
     }
 
     await _pump(tester);
-    expect(await chartHeight(const Size(1280, 800)), 230);
-    expect(await chartHeight(const Size(360, 740)), 200);
+    expect(await chartHeight(const Size(1280, 800)), 208);
+    expect(await chartHeight(const Size(360, 740)), 162);
     // Téléphone en paysage : large, mais bas.
     expect(await chartHeight(const Size(740, 360)), 160);
   });

@@ -51,10 +51,10 @@ class RegisterBalanceChart extends StatelessWidget {
       for (final (index, p) in series.points.indexed)
         if (p.balanceInCents != null) (index, p),
     ];
-    final screen = MediaQuery.sizeOf(context);
-    final compact = screen.width < AppBreakpoints.treasuryChartCompactMax;
-    // La hauteur aussi : en paysage, un téléphone est large mais bas.
-    final low = screen.height < AppBreakpoints.treasuryChartLowHeightMax;
+    // En paysage, un téléphone est large mais bas.
+    final low =
+        MediaQuery.sizeOf(context).height <
+        AppBreakpoints.treasuryChartLowHeightMax;
     return Semantics(
       label: l10n.treasuryChartSemantics(
         register.name,
@@ -72,55 +72,76 @@ class RegisterBalanceChart extends StatelessWidget {
         ),
         child: Padding(
           padding: const EdgeInsets.all(AppDimensions.treasuryRegisterCardPadV),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              _Header(
-                register: register,
-                subtitle: l10n.treasuryChartBalance(
-                  granularityLabel(l10n, granularity),
-                ),
-              ),
-              const SizedBox(height: AppSpacing.md),
-              _Figures(synthesis: s, currency: currency),
-              const SizedBox(height: AppSpacing.lg),
-              if (known.isEmpty)
-                Text(
-                  l10n.treasuryChartNoPoint,
-                  style: AppTypography.bodySmall.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
-                )
-              else
-                SelectableBalanceLine(
-                  height: low
-                      ? AppDimensions.treasuryChartHeightLow
-                      : compact
-                      ? AppDimensions.treasuryChartHeightCompact
-                      : AppDimensions.treasuryChartHeight,
-                  currency: currency,
-                  openingInCents: s.openingInCents,
-                  lineColor: accent,
-                  onOpenSlot: onOpenPoint == null
-                      ? null
-                      : (index) => onOpenPoint!(series.points[index]),
-                  slots: [
-                    for (final (index, p) in series.points.indexed)
-                      BalanceSlot(
-                        label: bucketLabel(l10n, granularity, period, p, index),
-                        balanceInCents: p.balanceInCents,
-                        inflowsInCents: p.inflowsInCents,
-                        outflowsInCents: p.outflowsInCents,
-                        partial: p.partial,
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final width = constraints.maxWidth;
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _Head(
+                    header: _Header(
+                      register: register,
+                      subtitle: l10n.treasuryChartBalance(
+                        granularityLabel(l10n, granularity),
                       ),
-                  ],
-                ),
-            ],
+                    ),
+                    figures: _Figures(synthesis: s, currency: currency),
+                    beside: width >= AppBreakpoints.treasuryChartCompactMax,
+                    width: width,
+                  ),
+                  const SizedBox(height: AppSpacing.lg),
+                  if (known.isEmpty)
+                    Text(
+                      l10n.treasuryChartNoPoint,
+                      style: AppTypography.bodySmall.copyWith(
+                        color: AppColors.textSecondary,
+                      ),
+                    )
+                  else
+                    SelectableBalanceLine(
+                      height: low
+                          ? AppDimensions.treasuryChartHeightLow
+                          : _heightFor(width),
+                      currency: currency,
+                      openingInCents: s.openingInCents,
+                      lineColor: accent,
+                      onOpenSlot: onOpenPoint == null
+                          ? null
+                          : (index) => onOpenPoint!(series.points[index]),
+                      slots: [
+                        for (final (index, p) in series.points.indexed)
+                          BalanceSlot(
+                            label: bucketLabel(
+                              l10n,
+                              granularity,
+                              period,
+                              p,
+                              index,
+                            ),
+                            balanceInCents: p.balanceInCents,
+                            inflowsInCents: p.inflowsInCents,
+                            outflowsInCents: p.outflowsInCents,
+                            partial: p.partial,
+                          ),
+                      ],
+                    ),
+                ],
+              );
+            },
           ),
         ),
       ),
     );
   }
+
+  /// La hauteur suit la largeur reçue par la courbe, comme dans la maquette.
+  static double _heightFor(double width) => switch (width) {
+    < AppBreakpoints.treasuryChartPhoneMax =>
+      AppDimensions.treasuryChartHeightPhone,
+    < AppBreakpoints.treasuryChartCompactMax =>
+      AppDimensions.treasuryChartHeightCompact,
+    _ => AppDimensions.treasuryChartHeight,
+  };
 
   static String granularityLabel(
     AppLocalizations l10n,
@@ -159,6 +180,45 @@ class RegisterBalanceChart extends StatelessWidget {
   }
 }
 
+/// La caisse et ses chiffres : côte à côte quand la carte le permet, sinon
+/// l'un sous l'autre.
+class _Head extends StatelessWidget {
+  final Widget header;
+  final Widget figures;
+  final bool beside;
+  final double width;
+
+  const _Head({
+    required this.header,
+    required this.figures,
+    required this.beside,
+    required this.width,
+  });
+
+  @override
+  Widget build(BuildContext context) => beside
+      ? Row(
+          children: [
+            ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: width * AppDimensions.treasuryChartHeadShare,
+              ),
+              child: header,
+            ),
+            const SizedBox(width: AppSpacing.lg),
+            Expanded(child: figures),
+          ],
+        )
+      : Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            header,
+            const SizedBox(height: AppSpacing.md),
+            figures,
+          ],
+        );
+}
+
 class _Header extends StatelessWidget {
   final CashRegister register;
   final String subtitle;
@@ -167,6 +227,7 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
     children: [
       Container(
         width: AppDimensions.treasuryIconBox,
@@ -184,7 +245,7 @@ class _Header extends StatelessWidget {
         ),
       ),
       const SizedBox(width: AppSpacing.md),
-      Expanded(
+      Flexible(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
