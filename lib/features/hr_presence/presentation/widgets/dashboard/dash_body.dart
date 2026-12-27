@@ -125,7 +125,8 @@ class DashBody extends StatelessWidget {
       );
     }
     if (dashboard.staffCount == 0 || dashboard.classDays == 0) {
-      final nobody = dashboard.staffCount == 0;
+      // Sans jour de classe, personne n'est dû : c'est la période qu'on dit.
+      final nobody = dashboard.classDays > 0;
       return EteeloEmptyResult(
         label: nobody
             ? l10n.hrPresDashEmptyTitle

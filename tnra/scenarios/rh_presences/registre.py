@@ -6,7 +6,7 @@ from datetime import date
 from pathlib import Path
 
 from scenarios.rh_presences.gestes import (AUJOURDHUI, REGISTRE, a_l_heure, api, arrive, cache, jeu, montre, nom,
-                                           ouvrir, pointage, pointer_ailleurs, scene, sur_la_ligne, verrou_ailleurs,
+                                           ouvrir, pointage, pointer_ailleurs, poste, scene, sur_la_ligne, verrou_ailleurs,
                                            verrouille)
 
 PAGE, QUI = "presences-registre", "direction"
@@ -153,7 +153,7 @@ def rj4(a):
     _chercher(a, "kasongo")
     a.toucher("Tous présents")
     arrive(a, "kasongo", status="PRESENT")
-    a.verifie(pointage(a, "tshibangu") is None, "Un agent hors du filtre a été pointé.")
+    a.verifie((pointage(a, "tshibangu") or {}).get("status") in (None, "NONE"), "Un agent hors du filtre a été pointé.")
     a.toucher("Annuler", -1)
     arrive(a, "kasongo", status="NONE")
 
@@ -167,7 +167,7 @@ def rj11(a):
         sur_la_ligne(a, nom(cle), "Arrivé")
         montre(a, f"{nom(cle)} · présent")
     montre(a, "2 sur la tablette")
-    a.verifie(pointage(a, "tshibangu") is None, "Un pointage est passé sans réseau.")
+    a.verifie((pointage(a, "tshibangu") or {}).get("status") in (None, "NONE"), "Un pointage est passé sans réseau.")
     a.relais.retablir()
     a.toucher_point(600, 34)
     for cle in ("tshibangu", "kasongo"):
@@ -192,7 +192,10 @@ def rj15(a):
     a.toucher("Enregistrer", -1)
     montre(a, "tolérance 15 min")
     a.verifie(pointage(a, "mputu", date(2026, 9, 2)) == avant, "Un ancien pointage a changé.")
-    code, _ = api("PUT", "/sync/staff-attendance-settings", {}, role="ACADEMIC_ADMIN")
+    code, _ = api("PUT", "/sync/staff-attendance-settings",
+                  {"authorId": poste("ACADEMIC_ADMIN")["id"],
+                   "settings": {"startTime": "07:30", "toleranceMinutes": 10,
+                                "clientUpdatedAt": jeu().a(AUJOURDHUI, "08:10")}}, role="ACADEMIC_ADMIN")
     a.verifie(code == 403, f"Le préfet règle le pointage : {code}")
 
 
