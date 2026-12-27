@@ -54,7 +54,7 @@ case ${1:-} in
       export JWT_ACCESS_TOKEN_EXPIRATION_MS=31536000000
       sous_horloge java -Xmx1200m -XX:TieredStopAtLevel=1 -Duser.timezone=UTC -jar "$TNRA_DONNEES/serveur.jar"
     ) > "$TNRA_CACHE/serveur.log" 2>&1 &
-    PID=$!; trap 'kill $PID 2>/dev/null; wait 2>/dev/null' EXIT
+    PID=$!; trap 'kill $PID 2>/dev/null || true; wait 2>/dev/null || true' EXIT
     for _ in $(seq 600); do
       curl -sf -m 3 "localhost:$TNRA_PORT_SERVEUR/actuator/health" >/dev/null && break
       kill -0 $PID 2>/dev/null || { tail -15 "$TNRA_CACHE/serveur.log"; stop "Le serveur s'est arrêté."; }
