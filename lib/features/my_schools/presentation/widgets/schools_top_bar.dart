@@ -9,6 +9,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/home/presentation/widget/home_navigation_ui_tokens.dart';
 import 'package:school_app_flutter/features/home/presentation/widget/top_bar_parts/top_bar_logout_button.dart';
+import 'package:school_app_flutter/features/my_schools/presentation/helpers/my_schools_dimensions.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// La barre de « Mes écoles » : l'application, pas une école — ni sélecteur, ni
@@ -35,6 +36,10 @@ class SchoolsTopBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    // Au téléphone, le titre « Écoles clientes » dit déjà qui regarde.
+    final hasPill =
+        isTeam &&
+        MediaQuery.sizeOf(context).width >= MySchoolsDimensions.narrowMax;
     return AppBar(
       automaticallyImplyLeading: false,
       backgroundColor: Colors.transparent,
@@ -86,7 +91,7 @@ class SchoolsTopBar extends StatelessWidget implements PreferredSizeWidget {
         ],
       ),
       actions: [
-        if (isTeam) const _TeamPill(),
+        if (hasPill) const _TeamPill(),
         const TopBarLogoutButton(),
         const SizedBox(width: AppSpacing.md),
         Container(

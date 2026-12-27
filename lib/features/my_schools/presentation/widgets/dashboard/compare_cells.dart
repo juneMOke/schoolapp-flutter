@@ -136,9 +136,9 @@ class CompareNames extends StatelessWidget {
                       AppColors.bleuProfond,
                     ).copyWith(fontSize: narrow ? 13 : 14),
                   ),
-                  if (!narrow && look.site.isNotEmpty)
+                  if (!narrow && look.detail.isNotEmpty)
                     Text(
-                      look.shortName,
+                      look.detail,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: _note(

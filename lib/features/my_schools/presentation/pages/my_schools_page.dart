@@ -22,10 +22,12 @@ import 'package:school_app_flutter/features/my_schools/presentation/helpers/my_s
 import 'package:school_app_flutter/features/my_schools/presentation/helpers/open_school.dart';
 import 'package:school_app_flutter/features/my_schools/presentation/helpers/school_look.dart';
 import 'package:school_app_flutter/features/my_schools/presentation/helpers/schools_address.dart';
+import 'package:school_app_flutter/features/my_schools/presentation/helpers/schools_list_query.dart';
 import 'package:school_app_flutter/features/my_schools/presentation/widgets/dashboard/schools_dashboard_view.dart';
+import 'package:school_app_flutter/features/my_schools/presentation/widgets/list/schools_browser.dart';
+import 'package:school_app_flutter/features/my_schools/presentation/widgets/new_school_popin.dart';
 import 'package:school_app_flutter/features/my_schools/presentation/widgets/school_card.dart';
 import 'package:school_app_flutter/features/my_schools/presentation/widgets/schools_banner.dart';
-import 'package:school_app_flutter/features/my_schools/presentation/widgets/schools_grid.dart';
 import 'package:school_app_flutter/features/my_schools/presentation/widgets/schools_states.dart';
 import 'package:school_app_flutter/features/my_schools/presentation/widgets/schools_tabs.dart';
 import 'package:school_app_flutter/features/my_schools/presentation/widgets/schools_top_bar.dart';
@@ -57,17 +59,27 @@ class _MySchoolsPageState extends State<MySchoolsPage> {
   @override
   void initState() {
     super.initState();
-    final cubit = context.read<MySchoolsCubit>();
-    if (cubit.state.period != widget.address.period) {
-      cubit.showPeriod(widget.address.period);
-    }
+    _follow();
   }
 
   @override
   void didUpdateWidget(MySchoolsPage old) {
     super.didUpdateWidget(old);
-    if (old.address.period != widget.address.period) {
-      context.read<MySchoolsCubit>().showPeriod(widget.address.period);
+    _follow();
+  }
+
+  /// Demande les chiffres que nomme l'adresse. La province est un choix de
+  /// l'équipe : pour un autre compte elle ne fait que filtrer la liste.
+  void _follow({bool again = false}) {
+    final cubit = context.read<MySchoolsCubit>();
+    final period = widget.address.period;
+    final province = (cubit.state.schools?.value.isPlatform ?? false)
+        ? widget.address.list.province
+        : null;
+    if (again ||
+        cubit.state.period != period ||
+        cubit.state.province != province) {
+      cubit.showPeriod(period, province: province);
     }
   }
 
@@ -83,7 +95,11 @@ class _MySchoolsPageState extends State<MySchoolsPage> {
     final user = context.select<AuthBloc, AuthenticatedUser?>(
       (bloc) => bloc.state.user,
     );
-    return BlocBuilder<MySchoolsCubit, MySchoolsState>(
+    return BlocConsumer<MySchoolsCubit, MySchoolsState>(
+      // On ne sait qu'on est de l'équipe qu'une fois la liste lue.
+      listenWhen: (before, after) =>
+          before.schools?.value.isPlatform != after.schools?.value.isPlatform,
+      listener: (_, _) => _follow(),
       builder: (context, state) {
         final schools = state.schools?.value;
         final isTeam = schools?.isPlatform ?? false;
@@ -147,7 +163,10 @@ class _MySchoolsPageState extends State<MySchoolsPage> {
     }
     final schools = dated.value;
     if (schools.schools.isEmpty) {
-      return SchoolsEmpty(isPlatform: schools.isPlatform);
+      return SchoolsEmpty(
+        isPlatform: schools.isPlatform,
+        action: const NewSchoolButton(),
+      );
     }
     final address = widget.address;
     final onDashboard = address.tab == SchoolsTab.dashboard;
@@ -170,13 +189,13 @@ class _MySchoolsPageState extends State<MySchoolsPage> {
                     theme: () => null,
                   ),
                 ),
+          action: schools.isPlatform ? const NewSchoolButton() : null,
           tabs: LayoutBuilder(
             builder: (context, constraints) => SchoolsTabs(
               selected: address.tab,
               count: schools.schools.length,
-              shortLabel:
-                  schools.isPlatform ||
-                  constraints.maxWidth < MySchoolsDimensions.narrowMax,
+              isTeam: schools.isPlatform,
+              shortLabel: constraints.maxWidth < MySchoolsDimensions.narrowMax,
               onSelected: select,
             ),
           ),
@@ -192,18 +211,22 @@ class _MySchoolsPageState extends State<MySchoolsPage> {
           const SizedBox(height: MySchoolsDimensions.cardGap),
         ],
         if (onDashboard)
-          _dashboard(state, looks)
+          _dashboard(state, looks, isTeam: schools.isPlatform)
         else
-          SchoolsGrid(
-            count: schools.schools.length,
-            itemBuilder: (index, fill) => _card(
-              context,
-              state,
-              looks[schools.schools[index].id]!,
-              schools,
-              figures?.value,
-              fill,
+          SchoolsBrowser(
+            listing: SchoolsListing(schools, figures?.value, address.list),
+            looks: looks,
+            asOf: SchoolTime.wallClock(
+              figures?.value.computedAt ?? widget.now(),
             ),
+            enteringId: state.enteringId,
+            onQuery: (query) => widget.onAddress(address.copyWith(list: query)),
+            onSheet: _openSheet,
+            onEnter: state.enteringId == null
+                ? (id) => openSchool(context, id)
+                : null,
+            card: (look, fill) =>
+                _card(context, state, look, schools, figures?.value, fill),
           ),
         const SizedBox(height: AppSpacing.xxl),
         ExcludeSemantics(
@@ -223,13 +246,16 @@ class _MySchoolsPageState extends State<MySchoolsPage> {
     );
   }
 
-  Widget _dashboard(MySchoolsState state, Map<String, SchoolLook> looks) {
-    final cubit = context.read<MySchoolsCubit>();
+  Widget _dashboard(
+    MySchoolsState state,
+    Map<String, SchoolLook> looks, {
+    required bool isTeam,
+  }) {
     final failure = state.figures == null ? state.figuresFailure : null;
     if (failure != null) {
       return SchoolsResultsErrorState(
         failure: failure,
-        onRetry: () => cubit.showPeriod(widget.address.period),
+        onRetry: () => _follow(again: true),
       );
     }
     // Une autre période arrive : les chiffres d'avant restent lisibles, sous
@@ -242,6 +268,12 @@ class _MySchoolsPageState extends State<MySchoolsPage> {
       child: SchoolsDashboardView(
         dashboard: figures,
         looks: looks,
+        isTeam: isTeam,
+        provinces: SchoolsListing(
+          state.schools!.value,
+          null,
+          widget.address.list,
+        ).provinces,
         asOf: SchoolTime.wallClock(figures.computedAt),
         address: widget.address,
         onAddress: widget.onAddress,
@@ -254,13 +286,17 @@ class _MySchoolsPageState extends State<MySchoolsPage> {
 
   Widget _sheet(MySchoolsState state, SchoolLook? look, String id) {
     if (look == null) return const SizedBox.shrink();
-    final dashboard = (state.figures ?? state.dashboard)?.value;
+    final shown = state.figures?.value;
+    // Une école hors de la province choisie se lit dans les chiffres du mois.
+    final dashboard = shown?.byId(id) == null ? state.dashboard?.value : shown;
     return SchoolSheet(
       look: look,
       dashboard: dashboard,
       period: widget.address.period,
       asOf: SchoolTime.wallClock(dashboard?.computedAt ?? widget.now()),
       isEntering: state.enteringId == id,
+      canAdminister:
+          (state.schools?.value.isPlatform ?? false) || look.isPromoter,
       onClose: _closeSheet,
       onOpen: state.enteringId == null
           ? (landing) => openSchool(context, id, landing: landing)

@@ -23,7 +23,12 @@ class DayCardClosed extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final time = TreasuryFormat.time(closure.closedAt);
-    final by = closure.closedByCashier
+    final by = closure.closedByTeam
+        ? l10n.treasuryClosedBy(
+            time,
+            l10n.treasuryTeamName(closure.closedByName),
+          )
+        : closure.closedByCashier
         ? l10n.treasuryClosedBy(time, closure.closedByName)
         : l10n.treasuryClosedByPromoter(time, closure.closedByName);
     final head = l10n.treasuryEveningClosedTip(time);
@@ -136,6 +141,8 @@ class _Gap extends StatelessWidget {
                   l10n.treasuryGapAuthor(
                     closure.closedByCashier
                         ? closure.closedByName
+                        : closure.closedByTeam
+                        ? l10n.treasuryTeamName(closure.closedByName)
                         : l10n.treasuryPromoterName(closure.closedByName),
                     TreasuryFormat.time(closure.closedAt),
                   ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/formatters/count_format.dart';
 import 'package:school_app_flutter/core/formatters/dash_labels.dart';
 import 'package:school_app_flutter/core/money/money_format.dart';
+import 'package:school_app_flutter/core/helpers/school_time.dart';
 import 'package:school_app_flutter/features/my_schools/domain/my_schools.dart';
 import 'package:school_app_flutter/features/my_schools/domain/schools_dashboard.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -51,6 +52,22 @@ abstract final class SchoolTexts {
 
   static bool isDayBefore(DateTime day, DateTime asOf) =>
       DateUtils.isSameDay(day, DateTime(asOf.year, asOf.month, asOf.day - 1));
+
+  /// « il y a 22 h », « hier », « il y a 6 jours » : le temps écoulé, en jours
+  /// de calendrier. [asOf] est à l'heure de l'école.
+  static String since(DateTime? at, DateTime asOf, AppLocalizations l10n) {
+    if (at == null) return '—';
+    final wall = SchoolTime.wallClock(at);
+    final hours = asOf.difference(wall).inHours;
+    if (hours < 1) return l10n.msJustNow;
+    if (hours < 24) return l10n.msHoursAgo(hours);
+    final days = DateTime.utc(
+      asOf.year,
+      asOf.month,
+      asOf.day,
+    ).difference(DateTime.utc(wall.year, wall.month, wall.day)).inDays;
+    return days < 2 ? l10n.msYesterday : l10n.msDaysAgo(days);
+  }
 
   /// « +14 », « -15 », « 0 ».
   static String signed(int value) =>

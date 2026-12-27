@@ -2,7 +2,7 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:bloc_test/bloc_test.dart';
-import 'package:dartz/dartz.dart';
+import 'package:dartz/dartz.dart' hide State;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -18,8 +18,11 @@ import 'package:school_app_flutter/features/auth/presentation/bloc/auth_state.da
 import 'package:school_app_flutter/features/my_schools/data/my_schools_wire.dart';
 import 'package:school_app_flutter/features/my_schools/domain/my_schools.dart';
 import 'package:school_app_flutter/features/my_schools/domain/my_schools_repository.dart';
+import 'package:school_app_flutter/features/my_schools/domain/new_school.dart';
 import 'package:school_app_flutter/features/my_schools/domain/schools_dashboard.dart';
 import 'package:school_app_flutter/features/my_schools/presentation/cubit/my_schools_cubit.dart';
+import 'package:school_app_flutter/features/my_schools/presentation/helpers/schools_address.dart';
+import 'package:school_app_flutter/features/my_schools/presentation/pages/my_schools_page.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 import '../my_schools_samples.dart';
@@ -49,6 +52,9 @@ class FakeMySchoolsRepository implements MySchoolsRepository {
   );
   Dated<MySchools>? savedList;
 
+  /// Les chiffres demandés : période et province.
+  final asked = <(CollectionPeriod, String?)>[];
+
   @override
   Future<Either<Failure, Dated<MySchools>>> schools() async => list;
 
@@ -57,19 +63,33 @@ class FakeMySchoolsRepository implements MySchoolsRepository {
 
   @override
   Future<Either<Failure, Dated<SchoolsDashboard>>> dashboard(
-    CollectionPeriod period,
-  ) async => figures;
+    CollectionPeriod period, {
+    String? province,
+  }) async {
+    asked.add((period, province));
+    return figures;
+  }
 
   @override
   Future<Dated<SchoolsDashboard>?> savedDashboard(
-    CollectionPeriod period,
-  ) async => null;
+    CollectionPeriod period, {
+    String? province,
+  }) async => null;
 
   @override
   Future<Either<Failure, Dated<SchoolFigures>>> school(
     String id,
     CollectionPeriod period,
   ) async => figures.map((d) => Dated(d.value.byId(id)!));
+
+  final created = <NewSchool>[];
+  Either<Failure, String> creation = const Right('neuve');
+
+  @override
+  Future<Either<Failure, String>> createSchool(NewSchool school) async {
+    created.add(school);
+    return creation;
+  }
 }
 
 class MySchoolsBench {
@@ -156,6 +176,28 @@ class MySchoolsBench {
       await File('$_shots/$name.png').writeAsBytes(bytes!.buffer.asUint8List());
     });
   }
+}
+
+/// Tient l'adresse, comme le routeur.
+class PageHost extends StatefulWidget {
+  final SchoolsAddress address;
+
+  const PageHost(this.address, {super.key});
+
+  @override
+  State<PageHost> createState() => PageHostState();
+}
+
+class PageHostState extends State<PageHost> {
+  late var address = widget.address;
+
+  @override
+  Widget build(BuildContext context) => MySchoolsPage(
+    now: () => DateTime.utc(2026, 12, 11, 9),
+    // Par l'adresse écrite : ce qui n'y tient pas se perdrait ici aussi.
+    address: SchoolsAddress.of(Uri.parse(address.location)),
+    onAddress: (a) => setState(() => address = a),
+  );
 }
 
 Future<void> loadFonts() async {

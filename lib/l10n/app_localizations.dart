@@ -62314,6 +62314,12 @@ abstract class AppLocalizations {
   /// **'{register} reopened'**
   String treasuryReopenedTitle(String register);
 
+  /// No description provided for @treasuryTeamName.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (ETEELO team)'**
+  String treasuryTeamName(String name);
+
   /// No description provided for @treasuryPromoterName.
   ///
   /// In en, this message translates to:
@@ -63430,12 +63436,6 @@ abstract class AppLocalizations {
   /// **'{n, plural, =0{today} =1{1 day ago} other{{n} days ago}}'**
   String msDaysAgo(int n);
 
-  /// No description provided for @msSchoolDays.
-  ///
-  /// In en, this message translates to:
-  /// **'school days'**
-  String get msSchoolDays;
-
   /// No description provided for @msSortBy.
   ///
   /// In en, this message translates to:
@@ -63651,6 +63651,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter the school'**
   String get msEnterSchool;
+
+  /// No description provided for @msSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a school, a district, a head'**
+  String get msSearchHint;
+
+  /// No description provided for @msClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get msClearSearch;
+
+  /// No description provided for @msProvince.
+  ///
+  /// In en, this message translates to:
+  /// **'Education province'**
+  String get msProvince;
+
+  /// No description provided for @msAllProvinces.
+  ///
+  /// In en, this message translates to:
+  /// **'All provinces'**
+  String get msAllProvinces;
+
+  /// No description provided for @msSort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get msSort;
+
+  /// No description provided for @msSortName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get msSortName;
+
+  /// No description provided for @msSortHeadcount.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of students'**
+  String get msSortHeadcount;
+
+  /// No description provided for @msSortIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'No recent activity'**
+  String get msSortIdle;
+
+  /// No description provided for @msLayoutCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards'**
+  String get msLayoutCards;
+
+  /// No description provided for @msLayoutList.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get msLayoutList;
+
+  /// No description provided for @msStateAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get msStateAll;
+
+  /// No description provided for @msColTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'Items to handle'**
+  String get msColTodo;
+
+  /// No description provided for @msColTodoShort.
+  ///
+  /// In en, this message translates to:
+  /// **'To handle'**
+  String get msColTodoShort;
+
+  /// No description provided for @msNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get msNothing;
+
+  /// No description provided for @msNoMatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching school'**
+  String get msNoMatchTitle;
+
+  /// No description provided for @msNoMatchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the search or the filters.'**
+  String get msNoMatchBody;
+
+  /// No description provided for @msClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get msClearFilters;
+
+  /// No description provided for @msRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from}–{to} of {total} schools'**
+  String msRange(String from, String to, String total);
+
+  /// No description provided for @msRecoveredShare.
+  ///
+  /// In en, this message translates to:
+  /// **'{rates} recovered'**
+  String msRecoveredShare(String rates);
+
+  /// No description provided for @msAdminister.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage'**
+  String get msAdminister;
+
+  /// No description provided for @msNewSchoolLead.
+  ///
+  /// In en, this message translates to:
+  /// **'The school and its head. The setup assistant opens next.'**
+  String get msNewSchoolLead;
+
+  /// No description provided for @msNewSchoolHead.
+  ///
+  /// In en, this message translates to:
+  /// **'School head'**
+  String get msNewSchoolHead;
+
+  /// No description provided for @msNewSchoolLastName.
+  ///
+  /// In en, this message translates to:
+  /// **'Last name'**
+  String get msNewSchoolLastName;
+
+  /// No description provided for @msNewSchoolFirstName.
+  ///
+  /// In en, this message translates to:
+  /// **'First name'**
+  String get msNewSchoolFirstName;
+
+  /// No description provided for @msNewSchoolEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in email'**
+  String get msNewSchoolEmail;
+
+  /// No description provided for @msNewSchoolPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporary password'**
+  String get msNewSchoolPassword;
+
+  /// No description provided for @msNewSchoolPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters. An existing account keeps its own.'**
+  String get msNewSchoolPasswordHint;
+
+  /// No description provided for @msNewSchoolCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create the school'**
+  String get msNewSchoolCreate;
+
+  /// No description provided for @msNewSchoolRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'The school was not created. Check the information entered.'**
+  String get msNewSchoolRefused;
+
+  /// No description provided for @msNewSchoolForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account cannot create a school.'**
+  String get msNewSchoolForbidden;
+
+  /// No description provided for @msNewSchoolUnsure.
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not answer. Check the list before trying again: the school may already exist.'**
+  String get msNewSchoolUnsure;
+
+  /// No description provided for @msTeamStates.
+  ///
+  /// In en, this message translates to:
+  /// **'{active} active · {watch} to watch · {stopped} stopped'**
+  String msTeamStates(int active, int watch, int stopped);
+
+  /// No description provided for @msHoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} h ago'**
+  String msHoursAgo(int n);
+
+  /// No description provided for @msYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'yesterday'**
+  String get msYesterday;
+
+  /// No description provided for @msJustNow.
+  ///
+  /// In en, this message translates to:
+  /// **'just now'**
+  String get msJustNow;
+
+  /// No description provided for @msEntryWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'entry {when}'**
+  String msEntryWhen(String when);
+
+  /// No description provided for @msTodoCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} to handle'**
+  String msTodoCount(int n);
 }
 
 class _AppLocalizationsDelegate

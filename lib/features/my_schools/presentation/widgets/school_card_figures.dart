@@ -26,15 +26,30 @@ class SchoolCardFigures extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final largeText = MediaQuery.textScalerOf(context).scale(1) > 1.1;
     final cells = [
       if (figures.students case final students? when students.count != null)
         _students(students, l10n),
       if (figures.recovery case final recovery?) _recovery(recovery, l10n),
-      if (figures.registers case final registers?)
-        _register(
-          registers,
-          l10n,
-          largeText: MediaQuery.textScalerOf(context).scale(1) > 1.1,
+      // L'équipe ETEELO suit l'usage ; le promoteur, sa caisse. Le serveur
+      // n'envoie l'usage qu'à l'équipe.
+      if (figures.usage case final usage?)
+        _status(
+          label: l10n.msLastEntry,
+          text: SchoolTexts.since(usage.lastEntryAt, asOf, l10n),
+          icon: Icons.edit_outlined,
+          tone: SchoolTone.ofLevel(usage.level),
+          largeText: largeText,
+        )
+      else if (figures.registers case final registers?)
+        _status(
+          label: l10n.msRegister,
+          text: SchoolTexts.register(registers, asOf, l10n),
+          icon: registers.isOpen
+              ? Icons.lock_outline_rounded
+              : Icons.check_circle_outline_rounded,
+          tone: SchoolTone.ofLevel(registers.level),
+          largeText: largeText,
         ),
     ];
     if (cells.isEmpty) return const SizedBox.shrink();
@@ -131,15 +146,15 @@ class SchoolCardFigures extends StatelessWidget {
     );
   }
 
-  Widget _register(
-    RegisterFigures register,
-    AppLocalizations l10n, {
+  Widget _status({
+    required String label,
+    required String text,
+    required IconData icon,
+    required SchoolTone tone,
     required bool largeText,
   }) {
-    final tone = SchoolTone.ofLevel(register.level);
-    final text = SchoolTexts.register(register, asOf, l10n);
     return _Cell(
-      label: l10n.msRegister,
+      label: label,
       children: [
         const SizedBox(height: 3),
         if (text == '—')
@@ -154,25 +169,19 @@ class SchoolCardFigures extends StatelessWidget {
                 ? CrossAxisAlignment.start
                 : CrossAxisAlignment.center,
             children: [
-              Icon(
-                register.isOpen
-                    ? Icons.lock_outline_rounded
-                    : Icons.check_circle_outline_rounded,
-                size: 15,
-                color: tone.ink,
-              ),
+              Icon(icon, size: 15, color: tone.ink),
               const SizedBox(width: 5),
               if (largeText)
-                _registerText(text, tone)
+                _statusText(text, tone)
               else
-                Expanded(child: _registerText(text, tone)),
+                Expanded(child: _statusText(text, tone)),
             ],
           ),
       ],
     );
   }
 
-  Widget _registerText(String text, SchoolTone tone) => Text(
+  Widget _statusText(String text, SchoolTone tone) => Text(
     text,
     style: AppTextStyles.action.copyWith(
       fontSize: 13,

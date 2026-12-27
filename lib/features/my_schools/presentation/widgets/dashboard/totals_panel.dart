@@ -23,11 +23,15 @@ class TotalsPanel extends StatelessWidget {
   final Map<String, SchoolLook> looks;
   final DateTime asOf;
 
+  /// L'équipe ETEELO compte ses écoles, par état.
+  final bool isTeam;
+
   const TotalsPanel({
     super.key,
     required this.dashboard,
     required this.looks,
     required this.asOf,
+    this.isTeam = false,
   });
 
   @override
@@ -37,10 +41,22 @@ class TotalsPanel extends StatelessWidget {
     final students = totals.students;
     final top = [
       if (students != null) _students(context, students, l10n),
+      if (isTeam)
+        _Tile(
+          icon: Icons.domain_rounded,
+          tint: SchoolTint.plum,
+          title: l10n.msClientSchools,
+          note: l10n.msTeamStates(
+            _inState(SchoolState.active),
+            _inState(SchoolState.watch),
+            _inState(SchoolState.stopped),
+          ),
+          child: _Count(dashboard.schools.length, size: 30),
+        ),
       if (totals.staff case final staff?)
         _Tile(
           icon: Icons.work_outline_rounded,
-          tint: SchoolTint.plum,
+          tint: isTeam ? SchoolTint.lake : SchoolTint.plum,
           title: l10n.msThemeStaff,
           note: l10n.msAgentsIn(
             dashboard.schools.where((s) => s.staff != null).length,
@@ -90,9 +106,9 @@ class TotalsPanel extends StatelessWidget {
                   if (top.isNotEmpty)
                     _TileRow(
                       top,
-                      flexes: top.length == 2 && students != null
-                          ? const [2, 1]
-                          : null,
+                      flexes: students == null || top.length < 2
+                          ? null
+                          : [2, for (final _ in top.skip(1)) 1],
                     ),
                   if (money.isNotEmpty) _TileRow(money),
                 ],
@@ -112,6 +128,9 @@ class TotalsPanel extends StatelessWidget {
       ),
     );
   }
+
+  int _inState(SchoolState state) =>
+      dashboard.schools.where((s) => s.state == state).length;
 
   /// « Encaissé en décembre (au 11) », « … en novembre », « … depuis la
   /// rentrée ».

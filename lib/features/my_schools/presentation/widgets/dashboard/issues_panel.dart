@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/results/results_panel.dart';
-import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
-import 'package:school_app_flutter/core/helpers/pointer_target.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/my_schools/domain/schools_dashboard.dart';
 import 'package:school_app_flutter/features/my_schools/presentation/helpers/school_look.dart';
 import 'package:school_app_flutter/features/my_schools/presentation/helpers/school_tones.dart';
+import 'package:school_app_flutter/features/my_schools/presentation/widgets/count_chip.dart';
 import 'package:school_app_flutter/features/my_schools/presentation/widgets/dashboard/issue_row.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -83,7 +81,9 @@ class _IssuesPanelState extends State<IssuesPanel> {
       icon: Icons.checklist_rounded,
       tone: tone.ink,
       toneSoft: tone.soft,
-      wash: points.isEmpty ? null : tone.soft.withValues(alpha: 0.5),
+      wash: points.isEmpty
+          ? null
+          : Color.lerp(tone.soft, AppColors.surfaceRaised, 0.45),
       title: l10n.msTodoTitle,
       subtitle: points.isEmpty
           ? l10n.msTodoNone
@@ -150,76 +150,17 @@ class _IssuesPanelState extends State<IssuesPanel> {
   }
 
   Widget _chip(IssueTheme? theme, int count, AppLocalizations l10n) {
-    final selected = widget.theme == theme;
     final label = switch (theme) {
       null => l10n.msThemeAll,
       IssueTheme.money => l10n.msThemeMoney,
       IssueTheme.pedagogy => l10n.msThemePedagogy,
       IssueTheme.usage => l10n.msThemeUsage,
     };
-    return Semantics(
-      button: true,
-      selected: selected,
-      inMutuallyExclusiveGroup: true,
-      label: '$label, $count',
-      excludeSemantics: true,
+    return CountChip(
+      label: label,
+      count: count,
+      selected: widget.theme == theme,
       onTap: () => _choose(theme),
-      child: Material(
-        color: selected ? AppColors.bleuArdoiseSoft : AppColors.surfaceRaised,
-        shape: StadiumBorder(
-          side: BorderSide(
-            color: selected
-                ? AppColors.bleuArdoise
-                : AppColors.finCollectFieldBorder,
-          ),
-        ),
-        child: InkWell(
-          customBorder: const StadiumBorder(),
-          onTap: () => _choose(theme),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              minHeight: pointerTarget(context, 34),
-              minWidth: AppDimensions.minTouchTarget,
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    label,
-                    style: AppTextStyles.body.copyWith(
-                      fontSize: 13,
-                      fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-                      color: selected
-                          ? AppColors.bleuProfond
-                          : AppColors.textSecondary,
-                    ),
-                  ),
-                  const SizedBox(width: 7),
-                  DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: selected
-                          ? AppColors.surfaceRaised
-                          : AppColors.surfaceAlt,
-                      borderRadius: AppRadius.brPill,
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 7),
-                      child: Text(
-                        '$count',
-                        style: AppTextStyles.caption.copyWith(
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
     );
   }
 

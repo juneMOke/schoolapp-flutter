@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/motion/et_motion.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
-import 'package:school_app_flutter/core/export/csv_writer.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_elevation.dart';
@@ -163,20 +162,19 @@ class _Menu extends StatefulWidget {
 class _MenuState extends State<_Menu> {
   String _query = '';
 
-  static String _fold(String text) =>
-      CsvWriter.removeDiacritics(text).toLowerCase().trim();
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final schools = widget.state.schools?.value;
     final all = schools?.schools ?? const <MySchool>[];
     final looks = SchoolLook.of(all);
-    final query = _fold(_query);
+    final query = SchoolLook.fold(_query);
     final shown = [
       for (final school in all)
         if (query.isEmpty ||
-            _fold('${school.name} ${school.municipality}').contains(query))
+            SchoolLook.fold(
+              '${school.name} ${school.municipality}',
+            ).contains(query))
           school,
     ];
     final radius = BorderRadius.circular(MySchoolsDimensions.menuRadius);

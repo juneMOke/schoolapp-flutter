@@ -15,7 +15,10 @@ class SchoolsTabs extends StatelessWidget {
   final SchoolsTab selected;
   final int count;
 
-  /// « Écoles » au lieu de « Mes écoles » : téléphone, ou équipe ETEELO.
+  /// « Écoles clientes » au lieu de « Mes écoles ».
+  final bool isTeam;
+
+  /// « Écoles » tout court, au téléphone.
   final bool shortLabel;
   final ValueChanged<SchoolsTab> onSelected;
 
@@ -23,6 +26,7 @@ class SchoolsTabs extends StatelessWidget {
     super.key,
     required this.selected,
     required this.count,
+    required this.isTeam,
     required this.shortLabel,
     required this.onSelected,
   });
@@ -42,7 +46,11 @@ class SchoolsTabs extends StatelessWidget {
                   child: _tab(
                     SchoolsTab.schools,
                     Icons.domain_rounded,
-                    shortLabel ? l10n.msSchoolsShort : l10n.msTitle,
+                    shortLabel
+                        ? l10n.msSchoolsShort
+                        : isTeam
+                        ? l10n.msClientSchools
+                        : l10n.msTitle,
                     count,
                   ),
                 ),

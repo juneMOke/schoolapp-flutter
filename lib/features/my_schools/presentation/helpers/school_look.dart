@@ -65,7 +65,7 @@ class SchoolLook {
   static Map<String, SchoolLook> of(List<MySchool> schools) {
     final ordered = [...schools]
       ..sort((a, b) {
-        final byName = _fold(a.name).compareTo(_fold(b.name));
+        final byName = fold(a.name).compareTo(fold(b.name));
         return byName != 0 ? byName : a.id.compareTo(b.id);
       });
     return {
@@ -77,8 +77,10 @@ class SchoolLook {
     };
   }
 
-  static String _fold(String text) =>
-      CsvWriter.removeDiacritics(text).toLowerCase();
+  /// À plat pour comparer. Les minuscules d'abord : la table des accents ne
+  /// connaît qu'elles.
+  static String fold(String text) =>
+      CsvWriter.removeDiacritics(text.toLowerCase()).trim();
 
   /// « Complexe scolaire Eteelo · Gombe » → « Complexe scolaire Eteelo ».
   String get shortName => school.name.split('·').first.trim();
@@ -94,23 +96,51 @@ class SchoolLook {
   /// « Gombe · Kinshasa-Lukunga », en entier.
   String get fullPlace => [?school.municipality, ?school.province].join(' · ');
 
-  /// Le site seul quand il suffit à distinguer l'école, sinon son nom.
-  String get label => site.isEmpty ? shortName : site;
+  /// Le site seul quand le nom en porte un (« Limete »), sinon le nom.
+  String get label => school.name.contains('·') ? site : shortName;
 
-  /// « Gombe · Lukunga » : la commune, puis la province éducationnelle sans
-  /// « Kinshasa- », que toutes répètent.
+  /// Le promoteur règle son école ; un directeur, depuis l'école.
+  bool get isPromoter => fold(school.title ?? '').startsWith('promot');
+
+  /// Ce qui complète [label] sur une seconde ligne.
+  String get detail => label == shortName ? place : shortName;
+
+  /// « Gombe · Lukunga » : la commune, puis la province éducationnelle.
   String get place => [
     school.municipality,
-    school.province?.replaceFirst(RegExp('^Kinshasa[- ]+'), ''),
+    if (school.province case final province?) provinceName(province),
   ].whereType<String>().where((t) => t.trim().isNotEmpty).join(' · ');
 
-  /// Les deux premières lettres du mot qui distingue l'école : le dernier.
+  /// Sans « Kinshasa- », que toutes les provinces répètent.
+  static String provinceName(String province) => province.trim().replaceFirst(
+    RegExp('^Kinshasa[- ]+', caseSensitive: false),
+    '',
+  );
+
+  /// Ce que le nom a de propre : « École Bonne Espérance » → « BE »,
+  /// « Institut Kimia » → « KI », « … · Gombe » → « GO ».
   String get initials {
-    final words = CsvWriter.removeDiacritics(
-      school.name,
-    ).split(RegExp('[^A-Za-z0-9]+')).where((w) => w.isNotEmpty).toList();
+    final words = [
+      for (final word in school.name.split('·').last.split(_notWord))
+        if (word.isNotEmpty) word,
+    ];
     if (words.isEmpty) return '?';
-    final word = words.last;
-    return word.substring(0, word.length < 2 ? 1 : 2).toUpperCase();
+    final own = [
+      for (final word in words)
+        if (!_common.contains(fold(word))) word,
+    ];
+    final initials = own.length > 1
+        ? '${own[0][0]}${own[1][0]}'
+        : (own.firstOrNull ?? words.last);
+    return initials.substring(0, initials.length < 2 ? 1 : 2).toUpperCase();
   }
+
+  static final _notWord = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
+
+  /// Les mots que portent la plupart des écoles.
+  static const _common = {
+    'ecole', 'complexe', 'groupe', 'scolaire', 'institut', 'college', //
+    'lycee', 'maternelle', 'primaire', 'secondaire', //
+    'l', 'd', 'la', 'le', 'les', 'de', 'du', 'des',
+  };
 }

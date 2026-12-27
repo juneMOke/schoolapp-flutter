@@ -337,3 +337,69 @@ Map<String, dynamic> fullDashboardJson({String period = 'CURRENT_MONTH'}) {
       ],
     };
 }
+
+/// Des écoles clientes pour l'équipe ETEELO : la première est à l'arrêt et
+/// porte une urgence, l'effectif décroît.
+Map<String, dynamic> teamSchoolsJson({int count = 24}) => {
+  'audience': 'PLATFORM',
+  'group': null,
+  'schools': [
+    for (var i = 0; i < count; i++)
+      {
+        'id': 's$i',
+        'name': 'École $i',
+        'municipality': i.isEven ? 'Gombe' : 'Kalamu',
+        // Deux casses d'une même province.
+        'province': i.isEven
+            ? (i % 4 == 0 ? 'Kinshasa-Lukunga' : 'kinshasa-lukunga')
+            : 'Funa',
+        'role': null,
+        'title': null,
+        'isDefault': false,
+        'lastOpenedAt': null,
+      },
+  ],
+};
+
+Map<String, dynamic> teamDashboardJson({int count = 24}) {
+  final member = fullDashboardJson();
+  final models = (member['schools'] as List).cast<Map<String, dynamic>>();
+  return {
+    ...member,
+    'schools': [
+      for (var i = 0; i < count; i++)
+        {
+          ...models[i % models.length],
+          'id': 's$i',
+          'state': i % 12 == 0
+              ? 'STOPPED'
+              : i.isEven
+              ? 'WATCH'
+              : 'ACTIVE',
+          'principal': i == 0 ? 'Kitenge Banza Paul' : 'Direction $i',
+          'students': {
+            'count': 1000 - i,
+            'sinceStart': 3,
+            'attendancePercent': 94,
+            'level': 'GOOD',
+          },
+          'issues': [
+            if (i % 12 == 0)
+              issueJson('NO_ACTIVITY', 'URGENT', 'USAGE', {
+                'days': 5,
+                'lastEntryAt': '2026-12-04T09:00:00Z',
+              }),
+            if (i.isEven)
+              issueJson('EXPENSES_TO_APPROVE', 'TODO', 'MONEY', {'count': 2}),
+          ],
+          'usage': {
+            'lastEntryAt': i % 12 == 0
+                ? '2026-12-05T09:00:00Z'
+                : '2026-12-11T07:00:00Z',
+            'idleSchoolDays': i % 12 == 0 ? 5 : 0,
+            'level': i % 12 == 0 ? 'ALERT' : 'GOOD',
+          },
+        },
+    ],
+  };
+}

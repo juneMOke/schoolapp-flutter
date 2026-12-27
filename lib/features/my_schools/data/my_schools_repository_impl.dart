@@ -8,6 +8,7 @@ import 'package:school_app_flutter/features/my_schools/data/my_schools_api.dart'
 import 'package:school_app_flutter/features/my_schools/data/my_schools_wire.dart';
 import 'package:school_app_flutter/features/my_schools/domain/my_schools.dart';
 import 'package:school_app_flutter/features/my_schools/domain/my_schools_repository.dart';
+import 'package:school_app_flutter/features/my_schools/domain/new_school.dart';
 import 'package:school_app_flutter/features/my_schools/domain/schools_dashboard.dart';
 
 /// En ligne d'abord, et chaque réponse laisse une copie sur l'appareil. La
@@ -44,16 +45,19 @@ class MySchoolsRepositoryImpl implements MySchoolsRepository {
 
   @override
   Future<Either<Failure, Dated<SchoolsDashboard>>> dashboard(
-    CollectionPeriod period,
-  ) => _load(
-    _dashboardKind(period),
-    () => _api.dashboard(period),
+    CollectionPeriod period, {
+    String? province,
+  }) => _load(
+    _dashboardKind(period, province),
+    () => _api.dashboard(period, province: province),
     MySchoolsWire.dashboard,
   );
 
   @override
-  Future<Dated<SchoolsDashboard>?> savedDashboard(CollectionPeriod period) =>
-      _saved(_dashboardKind(period), MySchoolsWire.dashboard);
+  Future<Dated<SchoolsDashboard>?> savedDashboard(
+    CollectionPeriod period, {
+    String? province,
+  }) => _saved(_dashboardKind(period, province), MySchoolsWire.dashboard);
 
   @override
   Future<Either<Failure, Dated<SchoolFigures>>> school(
@@ -65,8 +69,13 @@ class MySchoolsRepositoryImpl implements MySchoolsRepository {
     MySchoolsWire.school,
   );
 
-  static String _dashboardKind(CollectionPeriod period) =>
-      'dashboard:${period.wire}';
+  @override
+  Future<Either<Failure, String>> createSchool(NewSchool school) => guardOnline(
+    () async => (await _api.createSchool(school))['id'] as String,
+  );
+
+  static String _dashboardKind(CollectionPeriod period, String? province) =>
+      ['dashboard', period.wire, ?province?.toLowerCase()].join(':');
 
   Future<Either<Failure, Dated<T>>> _load<T>(
     String kind,

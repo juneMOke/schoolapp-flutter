@@ -10,6 +10,7 @@ import 'package:school_app_flutter/features/my_schools/presentation/helpers/scho
 import 'package:school_app_flutter/features/my_schools/presentation/widgets/sheet/school_sheet_body.dart';
 import 'package:school_app_flutter/features/my_schools/presentation/widgets/sheet/school_sheet_header.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
+import 'package:school_app_flutter/router/app_routes_names.dart';
 
 /// La fiche d'une école. Les chiffres déjà à l'écran s'affichent tout de
 /// suite ; le téléphone et les cycles arrivent avec la réponse de l'école.
@@ -20,6 +21,9 @@ class SchoolSheet extends StatefulWidget {
   final DateTime asOf;
   final bool isEntering;
   final VoidCallback onClose;
+
+  /// L'équipe ETEELO règle l'école depuis sa fiche.
+  final bool canAdminister;
 
   /// `null` pendant qu'une école s'ouvre. L'adresse `null` = son accueil.
   final ValueChanged<String?>? onOpen;
@@ -32,6 +36,7 @@ class SchoolSheet extends StatefulWidget {
     required this.asOf,
     required this.isEntering,
     required this.onClose,
+    this.canAdminister = false,
     required this.onOpen,
   });
 
@@ -95,6 +100,15 @@ class _SchoolSheetState extends State<SchoolSheet> {
     );
   }
 
+  static ButtonStyle _outlined(double height, TextStyle text) =>
+      OutlinedButton.styleFrom(
+        minimumSize: Size(0, height),
+        shape: const StadiumBorder(),
+        foregroundColor: AppColors.bleuProfond,
+        side: const BorderSide(color: AppColors.finCollectFieldBorder),
+        textStyle: text,
+      );
+
   Widget _footer(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final height = pointerTarget(context, 44);
@@ -122,17 +136,18 @@ class _SchoolSheetState extends State<SchoolSheet> {
             children: [
               OutlinedButton(
                 onPressed: widget.onClose,
-                style: OutlinedButton.styleFrom(
-                  minimumSize: Size(0, height),
-                  shape: const StadiumBorder(),
-                  foregroundColor: AppColors.bleuProfond,
-                  side: const BorderSide(
-                    color: AppColors.finCollectFieldBorder,
-                  ),
-                  textStyle: text,
-                ),
+                style: _outlined(height, text),
                 child: Text(l10n.msClose),
               ),
+              if (widget.canAdminister)
+                OutlinedButton.icon(
+                  onPressed: onOpen == null
+                      ? null
+                      : () => onOpen(AppRoutesNames.configurationSettingsPath),
+                  style: _outlined(height, text),
+                  icon: const Icon(Icons.settings_outlined, size: 18),
+                  label: Text(l10n.msAdminister),
+                ),
               FilledButton(
                 onPressed: onOpen == null ? null : () => onOpen(null),
                 style: FilledButton.styleFrom(

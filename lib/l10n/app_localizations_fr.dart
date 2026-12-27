@@ -42420,6 +42420,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String treasuryTeamName(String name) {
+    return '$name (équipe ETEELO)';
+  }
+
+  @override
   String treasuryPromoterName(String name) {
     return '$name (promoteur)';
   }
@@ -43294,9 +43299,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get msSchoolDays => 'jours d\'école';
-
-  @override
   String msSortBy(String column) {
     return 'Trier par $column';
   }
@@ -43431,4 +43433,137 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get msEnterSchool => 'Entrer dans l\'école';
+
+  @override
+  String get msSearchHint => 'Rechercher une école, une commune, un directeur';
+
+  @override
+  String get msClearSearch => 'Effacer la recherche';
+
+  @override
+  String get msProvince => 'Province éducationnelle';
+
+  @override
+  String get msAllProvinces => 'Toutes les provinces';
+
+  @override
+  String get msSort => 'Trier par';
+
+  @override
+  String get msSortName => 'Nom';
+
+  @override
+  String get msSortHeadcount => 'Nombre d\'élèves';
+
+  @override
+  String get msSortIdle => 'Sans activité récente';
+
+  @override
+  String get msLayoutCards => 'Cartes';
+
+  @override
+  String get msLayoutList => 'Liste';
+
+  @override
+  String get msStateAll => 'Toutes';
+
+  @override
+  String get msColTodo => 'Points à traiter';
+
+  @override
+  String get msColTodoShort => 'À traiter';
+
+  @override
+  String get msNothing => 'Rien';
+
+  @override
+  String get msNoMatchTitle => 'Aucune école ne correspond';
+
+  @override
+  String get msNoMatchBody => 'Modifiez la recherche ou les filtres.';
+
+  @override
+  String get msClearFilters => 'Effacer les filtres';
+
+  @override
+  String msRange(String from, String to, String total) {
+    return '$from–$to sur $total écoles';
+  }
+
+  @override
+  String msRecoveredShare(String rates) {
+    return '$rates recouvré';
+  }
+
+  @override
+  String get msAdminister => 'Administrer';
+
+  @override
+  String get msNewSchoolLead =>
+      'L\'école et sa direction. L\'assistant de configuration s\'ouvre ensuite.';
+
+  @override
+  String get msNewSchoolHead => 'Direction de l\'école';
+
+  @override
+  String get msNewSchoolLastName => 'Nom';
+
+  @override
+  String get msNewSchoolFirstName => 'Prénom';
+
+  @override
+  String get msNewSchoolEmail => 'E-mail de connexion';
+
+  @override
+  String get msNewSchoolPassword => 'Mot de passe provisoire';
+
+  @override
+  String get msNewSchoolPasswordHint =>
+      '8 caractères au moins. Un compte qui existe déjà garde le sien.';
+
+  @override
+  String get msNewSchoolCreate => 'Créer l\'école';
+
+  @override
+  String get msNewSchoolRefused =>
+      'L\'école n\'a pas été créée. Vérifiez les informations saisies.';
+
+  @override
+  String get msNewSchoolForbidden => 'Votre compte ne peut pas créer d\'école.';
+
+  @override
+  String get msNewSchoolUnsure =>
+      'La réponse du serveur n\'est pas arrivée. Vérifiez la liste avant de recommencer : l\'école existe peut-être déjà.';
+
+  @override
+  String msTeamStates(int active, int watch, int stopped) {
+    String _temp0 = intl.Intl.pluralLogic(
+      active,
+      locale: localeName,
+      other: '$active actives',
+      one: '1 active',
+    );
+    return '$_temp0 · $watch à surveiller · $stopped à l\'arrêt';
+  }
+
+  @override
+  String msHoursAgo(int n) {
+    return 'il y a $n h';
+  }
+
+  @override
+  String get msYesterday => 'hier';
+
+  @override
+  String get msJustNow => 'à l\'instant';
+
+  @override
+  String msEntryWhen(String when) {
+    return 'saisie $when';
+  }
+
+  @override
+  String msTodoCount(int n) {
+    return '$n à traiter';
+  }
 }

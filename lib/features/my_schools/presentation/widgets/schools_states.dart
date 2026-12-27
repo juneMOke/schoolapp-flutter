@@ -34,7 +34,10 @@ class SchoolsSkeleton extends StatelessWidget {
 class SchoolsEmpty extends StatelessWidget {
   final bool isPlatform;
 
-  const SchoolsEmpty({super.key, required this.isPlatform});
+  /// « Nouvelle école », pour l'équipe ETEELO.
+  final Widget? action;
+
+  const SchoolsEmpty({super.key, required this.isPlatform, this.action});
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +47,7 @@ class SchoolsEmpty extends StatelessWidget {
       label: isPlatform ? l10n.msEmptyTeamTitle : l10n.msEmptyTitle,
       description: isPlatform ? l10n.msEmptyTeamBody : l10n.msEmptyBody,
       fullWidthCard: true,
-      primaryAction: isPlatform ? null : const _SignOut(),
+      primaryAction: isPlatform ? action : const _SignOut(),
     );
   }
 }

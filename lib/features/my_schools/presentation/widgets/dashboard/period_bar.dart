@@ -14,12 +14,19 @@ class PeriodBar extends StatelessWidget {
   final DateTime asOf;
   final ValueChanged<CollectionPeriod> onChanged;
 
+  /// Le choix de province, pour l'équipe ETEELO.
+  final Widget? province;
+
   const PeriodBar({
     super.key,
     required this.period,
     required this.asOf,
     required this.onChanged,
+    this.province,
   });
+
+  /// Province, périodes et note tiennent sur une ligne.
+  static const double _oneLine = 1000;
 
   @override
   Widget build(BuildContext context) {
@@ -29,58 +36,80 @@ class PeriodBar extends StatelessWidget {
       return name[0].toUpperCase() + name.substring(1);
     }
 
-    return Wrap(
-      alignment: WrapAlignment.spaceBetween,
-      crossAxisAlignment: WrapCrossAlignment.end,
-      spacing: AppSpacing.lg,
-      runSpacing: AppSpacing.sm,
+    final periods = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              l10n.msPeriodLabel,
-              style: AppTextStyles.body.copyWith(
-                fontSize: 13,
-                color: AppColors.textSecondary,
-              ),
-            ),
-            const SizedBox(height: AppSpacing.xs),
-            ResultsSegmented<CollectionPeriod>(
-              value: period,
-              proportional: true,
-              options: [
-                (CollectionPeriod.currentMonth, month(0)),
-                (CollectionPeriod.previousMonth, month(1)),
-                (CollectionPeriod.sinceStart, l10n.msPeriodSinceStart),
-              ],
-              onChanged: onChanged,
-            ),
-          ],
+        Text(
+          l10n.msPeriodLabel,
+          style: AppTextStyles.body.copyWith(
+            fontSize: 13,
+            color: AppColors.textSecondary,
+          ),
         ),
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(
-              Icons.info_outline_rounded,
-              size: 15,
-              color: AppColors.textMutedAa,
-            ),
-            const SizedBox(width: AppSpacing.tight),
-            Flexible(
-              child: Text(
-                l10n.msNoConversion,
-                style: AppTextStyles.body.copyWith(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.textMutedAa,
-                ),
-              ),
-            ),
+        const SizedBox(height: AppSpacing.xs),
+        ResultsSegmented<CollectionPeriod>(
+          value: period,
+          proportional: true,
+          options: [
+            (CollectionPeriod.currentMonth, month(0)),
+            (CollectionPeriod.previousMonth, month(1)),
+            (CollectionPeriod.sinceStart, l10n.msPeriodSinceStart),
           ],
+          onChanged: onChanged,
         ),
       ],
+    );
+    final note = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const Icon(
+          Icons.info_outline_rounded,
+          size: 15,
+          color: AppColors.textMutedAa,
+        ),
+        const SizedBox(width: AppSpacing.tight),
+        Flexible(
+          child: Text(
+            l10n.msNoConversion,
+            style: AppTextStyles.body.copyWith(
+              fontSize: 13,
+              fontWeight: FontWeight.w400,
+              color: AppColors.textMutedAa,
+            ),
+          ),
+        ),
+      ],
+    );
+    final province = this.province;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final scale = MediaQuery.textScalerOf(context).scale(1);
+        if (province != null && constraints.maxWidth >= _oneLine * scale) {
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            spacing: AppSpacing.md,
+            children: [
+              Expanded(child: province),
+              periods,
+              note,
+            ],
+          );
+        }
+        final bar = Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.end,
+          spacing: AppSpacing.lg,
+          runSpacing: AppSpacing.sm,
+          children: [periods, note],
+        );
+        if (province == null) return bar;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: AppSpacing.md,
+          children: [province, bar],
+        );
+      },
     );
   }
 }

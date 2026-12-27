@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/my_schools/domain/my_schools.dart';
+import 'package:school_app_flutter/features/my_schools/domain/new_school.dart';
 import 'package:school_app_flutter/features/my_schools/domain/schools_dashboard.dart';
 
 abstract interface class MySchoolsRepository {
@@ -11,13 +12,20 @@ abstract interface class MySchoolsRepository {
   Future<Dated<MySchools>?> savedSchools();
 
   Future<Either<Failure, Dated<SchoolsDashboard>>> dashboard(
-    CollectionPeriod period,
-  );
+    CollectionPeriod period, {
+    String? province,
+  });
 
-  Future<Dated<SchoolsDashboard>?> savedDashboard(CollectionPeriod period);
+  Future<Dated<SchoolsDashboard>?> savedDashboard(
+    CollectionPeriod period, {
+    String? province,
+  });
 
   Future<Either<Failure, Dated<SchoolFigures>>> school(
     String id,
     CollectionPeriod period,
   );
+
+  /// Crée une école et sa direction ; rend son identifiant.
+  Future<Either<Failure, String>> createSchool(NewSchool school);
 }

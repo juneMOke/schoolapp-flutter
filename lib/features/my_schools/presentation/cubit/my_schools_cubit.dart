@@ -7,6 +7,7 @@ import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/auth/data/services/school_switcher.dart';
 import 'package:school_app_flutter/features/my_schools/domain/my_schools.dart';
 import 'package:school_app_flutter/features/my_schools/domain/my_schools_repository.dart';
+import 'package:school_app_flutter/features/my_schools/domain/new_school.dart';
 import 'package:school_app_flutter/features/my_schools/domain/schools_dashboard.dart';
 
 part 'my_schools_state.dart';
@@ -64,35 +65,40 @@ class MySchoolsCubit extends Cubit<MySchoolsState> {
     if (gone()) return;
     // Le sélecteur s'en passe ; le tableau de bord, lui, dira pourquoi.
     result.fold((failure) {
-      if (state.period == CollectionPeriod.currentMonth) {
+      if (state._isDefault) {
         emit(state.copyWith(figuresFailure: () => failure));
       }
     }, (d) => emit(state.copyWith(dashboard: d)));
   }
 
-  /// Les chiffres de [period], pour la page. Ceux du mois en cours sont déjà
-  /// chargés avec la liste.
-  Future<void> showPeriod(CollectionPeriod period) async {
+  /// Les chiffres de [period], dans une [province] ou dans toutes, pour la
+  /// page. Ceux du mois en cours sont déjà chargés avec la liste.
+  Future<void> showPeriod(CollectionPeriod period, {String? province}) async {
     final account = _account;
-    bool gone() => isClosed || account != _account || state.period != period;
+    bool gone() =>
+        isClosed ||
+        account != _account ||
+        state.period != period ||
+        state.province != province;
     emit(
       state.copyWith(
         period: period,
+        province: () => province,
         otherPeriod: () => null,
         figuresFailure: () => null,
       ),
     );
-    if (period == CollectionPeriod.currentMonth) {
+    if (state._isDefault) {
       // Rien n'est encore lu : `load` s'en charge.
       if (state.dashboard == null && state.schools != null) {
         await _loadFigures(gone);
       }
       return;
     }
-    final saved = await _repository.savedDashboard(period);
+    final saved = await _repository.savedDashboard(period, province: province);
     if (gone()) return;
     if (saved != null) emit(state.copyWith(otherPeriod: () => saved));
-    final result = await _repository.dashboard(period);
+    final result = await _repository.dashboard(period, province: province);
     if (gone()) return;
     emit(
       result.fold(
@@ -107,6 +113,14 @@ class MySchoolsCubit extends Cubit<MySchoolsState> {
   Future<SchoolFigures?> sheet(String schoolId, CollectionPeriod period) async {
     final result = await _repository.school(schoolId, period);
     return result.fold((_) => null, (figures) => figures.value);
+  }
+
+  /// Crée une école, puis relit la liste — même sans réponse : l'école existe
+  /// peut-être.
+  Future<Either<Failure, String>> createSchool(NewSchool school) async {
+    final result = await _repository.createSchool(school);
+    if (!isClosed) await load();
+    return result;
   }
 
   /// Demande au serveur l'entrée dans [schoolId]. `null` si une autre est déjà

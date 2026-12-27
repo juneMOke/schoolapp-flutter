@@ -72,12 +72,7 @@ class SchoolSheetBody extends StatelessWidget {
             children: [
               SheetRow(
                 label: l10n.msLastEntry,
-                value: usage.lastEntryAt == null
-                    ? '—'
-                    : l10n.msDaysAgo(usage.idleSchoolDays),
-                note: usage.lastEntryAt == null || usage.idleSchoolDays == 0
-                    ? null
-                    : l10n.msSchoolDays,
+                value: SchoolTexts.since(usage.lastEntryAt, asOf, l10n),
                 level: usage.level,
               ),
             ],

@@ -56,7 +56,10 @@ class SchoolTone {
     SchoolState.stopped => alert,
   };
 
-  /// Rouge dès qu'un point est urgent, ocre sinon.
-  static SchoolTone ofIssues(List<SchoolIssue> issues) =>
-      issues.any((i) => i.severity == IssueSeverity.urgent) ? alert : watch;
+  /// Vert sans aucun point, rouge dès qu'un seul est urgent, ocre sinon.
+  static SchoolTone ofIssues(List<SchoolIssue> issues) => issues.isEmpty
+      ? good
+      : issues.any((i) => i.severity == IssueSeverity.urgent)
+      ? alert
+      : watch;
 }

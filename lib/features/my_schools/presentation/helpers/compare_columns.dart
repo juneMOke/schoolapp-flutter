@@ -224,8 +224,7 @@ class CompareGrid {
         final usage = s.usage!;
         if (usage.lastEntryAt == null) return CompareCell.none;
         return CompareCell(
-          l10n.msDaysAgo(usage.idleSchoolDays),
-          note: usage.idleSchoolDays == 0 ? null : l10n.msSchoolDays,
+          SchoolTexts.since(usage.lastEntryAt, asOf, l10n),
           level: usage.level,
           rank: -usage.idleSchoolDays,
         );

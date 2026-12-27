@@ -11,6 +11,7 @@ import 'package:school_app_flutter/features/my_schools/presentation/widgets/dash
 import 'package:school_app_flutter/features/my_schools/presentation/widgets/dashboard/period_bar.dart';
 import 'package:school_app_flutter/features/my_schools/presentation/widgets/dashboard/rates_panels.dart';
 import 'package:school_app_flutter/features/my_schools/presentation/widgets/dashboard/totals_panel.dart';
+import 'package:school_app_flutter/features/my_schools/presentation/widgets/province_select.dart';
 
 /// L'onglet « Tableau de bord » : ce qui presse, les totaux, la comparaison,
 /// les tendances — tout sort de la même réponse du serveur.
@@ -20,6 +21,10 @@ class SchoolsDashboardView extends StatelessWidget {
 
   /// Le jour des chiffres, à l'heure de l'école.
   final DateTime asOf;
+  final bool isTeam;
+
+  /// Les provinces des écoles suivies, pour l'équipe.
+  final List<String> provinces;
   final SchoolsAddress address;
   final ValueChanged<SchoolsAddress> onAddress;
   final void Function(String schoolId, String landing)? onOpen;
@@ -29,6 +34,8 @@ class SchoolsDashboardView extends StatelessWidget {
     required this.dashboard,
     required this.looks,
     required this.asOf,
+    this.isTeam = false,
+    this.provinces = const [],
     required this.address,
     required this.onAddress,
     required this.onOpen,
@@ -39,6 +46,17 @@ class SchoolsDashboardView extends StatelessWidget {
     void openSheet(String id) => onAddress(address.copyWith(sheetId: () => id));
     final blocks = [
       PeriodBar(
+        province: isTeam && provinces.length > 1
+            ? ProvinceSelect(
+                provinces: provinces,
+                value: address.list.province,
+                onChanged: (value) => onAddress(
+                  address.copyWith(
+                    list: address.list.copyWith(province: () => value),
+                  ),
+                ),
+              )
+            : null,
         period: address.period,
         asOf: asOf,
         onChanged: (period) => onAddress(address.copyWith(period: period)),
@@ -51,7 +69,12 @@ class SchoolsDashboardView extends StatelessWidget {
         onSheet: openSheet,
         onOpen: onOpen,
       ),
-      TotalsPanel(dashboard: dashboard, looks: looks, asOf: asOf),
+      TotalsPanel(
+        dashboard: dashboard,
+        looks: looks,
+        asOf: asOf,
+        isTeam: isTeam,
+      ),
       ComparePanel(
         dashboard: dashboard,
         looks: looks,

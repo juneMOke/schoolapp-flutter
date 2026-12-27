@@ -50,9 +50,9 @@ class SchoolSeries {
     // espaces ne font pas deux provinces.
     final groups = <String, (String, List<SchoolFigures>)>{};
     for (final (school, look) in known) {
-      final province = look.school.province?.trim() ?? '';
+      final province = SchoolLook.provinceName(look.school.province ?? '');
       final (_, members) = groups.putIfAbsent(
-        province.toLowerCase(),
+        SchoolLook.fold(province),
         () => (province.isEmpty ? l10n.msNoProvince : province, []),
       );
       members.add(school);

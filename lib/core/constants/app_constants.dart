@@ -180,6 +180,7 @@ class AppConstants {
   /// Identité de l'établissement. L'identifiant du chemin est confronté à celui
   /// du jeton : un écart rend **403**, pas 404 — toujours passer le `schoolId`
   /// de la session en cours.
+  static const String schoolsEndpoint = '/api/v1/schools';
   static const String schoolByIdEndpoint = '/api/v1/schools/{schoolId}';
 
   /// La règle « en ordre » présélectionnée par l'école (Recouvrement v3,

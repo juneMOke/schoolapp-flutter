@@ -370,7 +370,9 @@ class AppRouter {
       name: AppRoutesNames.mySchools,
       builder: (context, state) => MySchoolsPage(
         address: SchoolsAddress.of(state.uri),
-        onAddress: (address) => context.go(address.location),
+        onAddress: (address) => address.sameStepAs(SchoolsAddress.of(state.uri))
+            ? Router.neglect(context, () => context.go(address.location))
+            : context.go(address.location),
       ),
     ),
     GoRoute(

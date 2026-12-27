@@ -7,32 +7,9 @@ import 'package:school_app_flutter/features/my_schools/data/my_schools_wire.dart
 import 'package:school_app_flutter/features/my_schools/domain/my_schools.dart';
 import 'package:school_app_flutter/features/my_schools/domain/schools_dashboard.dart';
 import 'package:school_app_flutter/features/my_schools/presentation/helpers/schools_address.dart';
-import 'package:school_app_flutter/features/my_schools/presentation/pages/my_schools_page.dart';
 
 import '../my_schools_samples.dart';
 import 'my_schools_harness.dart';
-
-/// Tient l'adresse, comme le routeur.
-class _Host extends StatefulWidget {
-  final SchoolsAddress address;
-
-  const _Host(this.address, {super.key});
-
-  @override
-  State<_Host> createState() => _HostState();
-}
-
-class _HostState extends State<_Host> {
-  late var address = widget.address;
-
-  @override
-  Widget build(BuildContext context) => MySchoolsPage(
-    now: () => DateTime.utc(2026, 12, 11, 9),
-    // Par l'adresse écrite : ce qui n'y tient pas se perdrait ici aussi.
-    address: SchoolsAddress.of(Uri.parse(address.location)),
-    onAddress: (a) => setState(() => address = a),
-  );
-}
 
 void main() {
   setUpAll(loadFonts);
@@ -46,7 +23,7 @@ void main() {
     );
 
   SchoolsAddress addressOf(WidgetTester tester) =>
-      tester.state<_HostState>(find.byType(_Host)).address;
+      tester.state<PageHostState>(find.byType(PageHost)).address;
 
   Future<void> tapText(WidgetTester tester, Finder finder) async {
     await tester.ensureVisible(finder);
@@ -61,7 +38,7 @@ void main() {
         final bench = full();
         await bench.pump(
           tester,
-          const _Host(onDashboard),
+          const PageHost(onDashboard),
           size: size,
           scale: scale,
         );
@@ -73,7 +50,7 @@ void main() {
         final bench = full();
         await bench.pump(
           tester,
-          const _Host(onSheet),
+          const PageHost(onSheet),
           size: size,
           scale: scale,
         );
@@ -92,13 +69,13 @@ void main() {
       final bench = full();
       await bench.pump(
         tester,
-        _Host(onDashboard, key: ValueKey(name)),
+        PageHost(onDashboard, key: ValueKey(name)),
         size: Size(width, height),
       );
       await bench.shoot(tester, 'tableau-$name');
       await bench.pump(
         tester,
-        _Host(onSheet, key: ValueKey('fiche $name')),
+        PageHost(onSheet, key: ValueKey('fiche $name')),
         size: Size(width, 1600),
       );
       await bench.shoot(tester, 'fiche-pied-$name');
@@ -106,7 +83,7 @@ void main() {
   });
 
   testWidgets('la pastille des points mène au tableau de bord', (tester) async {
-    await full().pump(tester, const _Host(SchoolsAddress()));
+    await full().pump(tester, const PageHost(SchoolsAddress()));
     await tester.tap(find.text('10 points à traiter, dont 3 urgents'));
     await tester.pumpAndSettle();
     expect(find.text('À traiter dans vos écoles'), findsOneWidget);
@@ -115,7 +92,7 @@ void main() {
 
   testWidgets('à traiter : urgences d abord, sept lignes, le reste à la '
       'demande ; un constat sans bouton', (tester) async {
-    await full().pump(tester, const _Host(onDashboard));
+    await full().pump(tester, const PageHost(onDashboard));
     double top(String text) => tester.getTopLeft(find.text(text).first).dy;
     expect(
       top('Incident grave signalé le 09/12'),
@@ -131,7 +108,7 @@ void main() {
   });
 
   testWidgets('un thème filtre et s écrit dans l adresse', (tester) async {
-    await full().pump(tester, const _Host(onDashboard));
+    await full().pump(tester, const PageHost(onDashboard));
     await tapText(tester, find.text('Pédagogie').first);
     expect(addressOf(tester).theme, IssueTheme.pedagogy);
     expect(find.text('2 dépenses à valider'), findsNothing);
@@ -140,14 +117,14 @@ void main() {
 
   testWidgets('« Ouvrir » demande l école du point', (tester) async {
     final bench = full();
-    await bench.pump(tester, const _Host(onDashboard));
+    await bench.pump(tester, const PageHost(onDashboard));
     await tapText(tester, find.text('Ouvrir').at(1));
     // La deuxième ligne ouvrable : la paie de Ngaliema.
     expect(bench.entered, ['ng']);
   });
 
   testWidgets('les totaux gardent les monnaies à part', (tester) async {
-    await full().pump(tester, const _Host(onDashboard));
+    await full().pump(tester, const PageHost(onDashboard));
     String plain(String s) => s.replaceAll(RegExp('[\u00a0\u202f]'), ' ');
     final texts = tester
         .widgetList<Text>(find.byType(Text))
@@ -162,7 +139,7 @@ void main() {
   });
 
   testWidgets('la grille se trie et retient son tri', (tester) async {
-    await full().pump(tester, const _Host(onDashboard));
+    await full().pump(tester, const PageHost(onDashboard));
     double row(String name) => tester
         .getTopLeft(
           find.descendant(
@@ -183,7 +160,7 @@ void main() {
     tester,
   ) async {
     // Le jeu réduit : effectif, recouvrement et caisses seulement.
-    await MySchoolsBench().pump(tester, const _Host(onDashboard));
+    await MySchoolsBench().pump(tester, const PageHost(onDashboard));
     expect(tester.takeException(), isNull);
     expect(find.text('Personnel'), findsNothing);
     expect(find.text('Dépenses'), findsNothing);
@@ -194,7 +171,7 @@ void main() {
 
   testWidgets('changer de période redemande les chiffres', (tester) async {
     final bench = full();
-    await bench.pump(tester, const _Host(onDashboard));
+    await bench.pump(tester, const PageHost(onDashboard));
     bench.repository.figures = Right(
       Dated(
         MySchoolsWire.dashboard(fullDashboardJson(period: 'PREVIOUS_MONTH')),
@@ -212,7 +189,7 @@ void main() {
 
   testWidgets('une période en panne se réessaie', (tester) async {
     final bench = full();
-    await bench.pump(tester, const _Host(onDashboard));
+    await bench.pump(tester, const PageHost(onDashboard));
     bench.repository.figures = const Left(ServerFailure());
     await tapText(tester, find.text('Novembre'));
     expect(find.text('Comparer les écoles'), findsNothing);
@@ -226,7 +203,7 @@ void main() {
   testWidgets('la fiche s ouvre, Échap la ferme et rend la page', (
     tester,
   ) async {
-    await full().pump(tester, const _Host(SchoolsAddress()));
+    await full().pump(tester, const PageHost(SchoolsAddress()));
     await tapText(tester, find.text('Fiche').first);
     expect(find.text('Direction de l\'école'), findsOneWidget);
     expect(addressOf(tester).sheetId, 'go');
@@ -239,7 +216,7 @@ void main() {
   testWidgets('une adresse qui nomme une école fermée n ouvre rien', (
     tester,
   ) async {
-    await full().pump(tester, const _Host(SchoolsAddress(sheetId: 'zz')));
+    await full().pump(tester, const PageHost(SchoolsAddress(sheetId: 'zz')));
     expect(find.text('Entrer dans l\'école'), findsNothing);
     expect(find.text('Bonjour, Junior'), findsOneWidget);
   });

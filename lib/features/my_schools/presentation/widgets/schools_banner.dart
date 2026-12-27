@@ -32,6 +32,9 @@ class SchoolsBanner extends StatelessWidget {
   final VoidCallback? onTodo;
   final Widget? tabs;
 
+  /// « Nouvelle école », pour l'équipe ETEELO.
+  final Widget? action;
+
   const SchoolsBanner({
     super.key,
     required this.firstName,
@@ -41,6 +44,7 @@ class SchoolsBanner extends StatelessWidget {
     required this.now,
     this.onTodo,
     this.tabs,
+    this.action,
   });
 
   /// À partir de cette heure, « Bonsoir ».
@@ -97,6 +101,7 @@ class SchoolsBanner extends StatelessWidget {
                       ],
                     ),
                   ),
+                  if (!narrow && action != null) action!,
                   if (!narrow && !schools.isPlatform)
                     for (final (index, school)
                         in schools.schools
@@ -128,6 +133,10 @@ class SchoolsBanner extends StatelessWidget {
                     _TodoPill(totals: totals, onTap: onTodo),
                 ],
               ),
+              if (narrow && action != null) ...[
+                const SizedBox(height: AppSpacing.md),
+                Align(alignment: Alignment.centerLeft, child: action),
+              ],
               if (tabs != null) ...[
                 const SizedBox(height: 20),
                 Divider(
