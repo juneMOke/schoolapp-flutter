@@ -205,7 +205,7 @@ class _Progress extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final toMark = register.count(PresenceStatus.none);
+    final toMark = register.unmarked.length;
     final detail = [
       if (register.isEmpty)
         l10n.staffAttendanceEmptyTitle
@@ -221,7 +221,7 @@ class _Progress extends StatelessWidget {
         children: [
           RegisterProgressRing(
             marked: register.marked,
-            total: register.all.length,
+            total: register.expected.length,
           ),
           const SizedBox(width: AppSpacing.md),
           Flexible(
@@ -233,7 +233,7 @@ class _Progress extends StatelessWidget {
                     text: '${register.marked}',
                     children: [
                       TextSpan(
-                        text: ' / ${register.all.length}',
+                        text: ' / ${register.expected.length}',
                         style: const TextStyle(
                           color: AppColors.kubaBannerOnMuted,
                           fontWeight: FontWeight.w400,

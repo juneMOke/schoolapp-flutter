@@ -46,8 +46,7 @@ class RegisterValidatedBar extends StatelessWidget {
         ?when,
       // Un jour validé compte présents ceux qu'on n'a pas pointés.
       l10n.hrPresRegValidatedCounts(
-        register.count(PresenceStatus.present) +
-            register.count(PresenceStatus.none),
+        register.count(PresenceStatus.present) + register.unmarked.length,
         register.count(PresenceStatus.late),
         register.count(PresenceStatus.absent),
       ),

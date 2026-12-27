@@ -175,6 +175,30 @@ void main() {
     expect(find.textContaining('Le préfet ou le censeur pointe'), findsOne);
   });
 
+  testWidgets('sans contrat ce jour-là, l\'agent reste affiché mais n\'est '
+      'pas attendu', (tester) async {
+    setTestWindow(tester, const Size(1280, 900));
+    final contract = [period(StaffContractKind.permanent)];
+    final cubit = await pump(
+      tester,
+      data: StaffAttendanceSnapshot(
+        members: [
+          member('m-1', lastName: 'Kalala', contracts: contract),
+          member('m-2', lastName: 'Mayala', contracts: const []),
+        ],
+        records: const {},
+        locks: const {},
+        settings: StaffAttendanceSettings.defaults,
+        schoolYear: const SchoolYearBounds(start: '2026-09-01'),
+        hasEverSynced: true,
+      ),
+    );
+
+    expect(find.byType(ToMarkRow), findsNWidgets(2));
+    expect(cubit.state.register.expected.single.member.id, 'm-1');
+    expect(find.textContaining(' / 1', findRichText: true), findsOneWidget);
+  });
+
   testAtReferenceFormats('la file d\'arrivée tient', (tester, format) async {
     await pump(tester);
     expect(find.byType(ToMarkRow), findsWidgets);

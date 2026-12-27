@@ -33,14 +33,11 @@ class MorningBoard extends Equatable {
   }) => MorningBoard(
     day: day,
     schedule: snapshot.settings,
-    rows: [
-      for (final row in StaffDayRegister.build(
-        snapshot,
-        day: day,
-        query: StaffDayQuery.none,
-      ).all)
-        if (row.hasContract || row.status.isMarked) row,
-    ],
+    rows: StaffDayRegister.build(
+      snapshot,
+      day: day,
+      query: StaffDayQuery.none,
+    ).expected,
   );
 
   List<StaffDayRow> _where(PresenceStatus status) => [

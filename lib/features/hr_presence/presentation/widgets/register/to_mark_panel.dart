@@ -86,7 +86,7 @@ class ToMarkPanel extends StatelessWidget {
           ? _EveryoneMarked(
               // La validation n'est à portée que si elle a un sens : tout le
               // registre pointé, pas seulement la liste filtrée.
-              onValidate: canEdit && register.count(PresenceStatus.none) == 0
+              onValidate: canEdit && register.unmarked.isEmpty
                   ? () => actions.validate(register)
                   : null,
             )
