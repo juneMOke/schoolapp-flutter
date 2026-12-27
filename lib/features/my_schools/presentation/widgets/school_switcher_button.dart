@@ -94,6 +94,10 @@ class SchoolSwitcherButton extends StatelessWidget {
       ..showSnackBar(
         SnackBar(
           content: Text(l10n.msOpenRevoked),
+          // La pastille, elle, reste : le message ne suit pas dans les autres
+          // écoles.
+          persist: false,
+          duration: const Duration(seconds: 10),
           action: leaveLabel != null
               ? SnackBarAction(
                   label: leaveLabel,
