@@ -51,7 +51,9 @@ class RegisterBannerButton extends StatelessWidget {
 class RegisterDayButton extends StatelessWidget {
   /// `YYYY-MM-DD`.
   final String day;
-  final VoidCallback onPick;
+
+  /// `null` : le jour se lit seulement.
+  final VoidCallback? onPick;
 
   const RegisterDayButton({super.key, required this.day, required this.onPick});
 
@@ -59,7 +61,7 @@ class RegisterDayButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = PresenceLabels.longDay(MaterialLocalizations.of(context), day);
     return Semantics(
-      button: true,
+      button: onPick != null,
       child: Tooltip(
         message: AppLocalizations.of(context)!.presenceMarkPickDay,
         child: OnDarkInkWell(

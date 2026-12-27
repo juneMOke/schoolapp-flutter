@@ -8,9 +8,12 @@ import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/staff/presentation/helpers/staff_display_name.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/arrivals_motion.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/arriving_row.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/register_gestures.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/register_icon_button.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/register_panel.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/register_sync_mark.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_day_register.dart';
 import 'package:school_app_flutter/features/staff/presentation/helpers/staff_attendance_labels.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -20,12 +23,14 @@ class AbsentsPanel extends StatelessWidget {
   final List<StaffDayRow> rows;
   final bool frozen;
   final bool canEdit;
+  final ArrivalsMotion motion;
 
   const AbsentsPanel({
     super.key,
     required this.rows,
     required this.frozen,
     required this.canEdit,
+    required this.motion,
   });
 
   @override
@@ -53,7 +58,13 @@ class AbsentsPanel extends StatelessWidget {
                 for (final (index, row) in rows.indexed) ...[
                   if (index > 0)
                     const Divider(height: 1, color: AppColors.border),
-                  _line(context, l10n, row),
+                  ArrivingRow(
+                    key: ValueKey(row.member.id),
+                    id: row.member.id,
+                    status: row.status,
+                    landed: motion.hasLanded(row.member.id),
+                    child: _line(context, l10n, row),
+                  ),
                 ],
               ],
             ),
@@ -62,36 +73,51 @@ class AbsentsPanel extends StatelessWidget {
 
   Widget _line(BuildContext context, AppLocalizations l10n, StaffDayRow row) {
     final gestures = RegisterGestures(context, row, frozen: frozen);
-    final justification = row.record?.justification;
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.md,
         vertical: AppSpacing.tight,
       ),
-      child: Row(
+      child: Column(
         children: [
-          PersonAvatar(
-            firstName: row.member.firstName,
-            lastName: row.member.lastName,
-            personId: row.member.id,
-            size: AppDimensions.hrPresRegAvatarSmall,
-          ),
-          const SizedBox(width: AppSpacing.sm),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  row.member.displayName,
-                  style: AppTypography.labelLarge.copyWith(
-                    color: AppColors.financeInk,
-                    fontWeight: FontWeight.w600,
-                  ),
+          _person(l10n, gestures, row),
+          if (canEdit) RegisterRetryLine(row: row, onRetry: gestures.retry),
+        ],
+      ),
+    );
+  }
+
+  Widget _person(
+    AppLocalizations l10n,
+    RegisterGestures gestures,
+    StaffDayRow row,
+  ) {
+    final justification = row.record?.justification;
+    return Row(
+      children: [
+        PersonAvatar(
+          firstName: row.member.firstName,
+          lastName: row.member.lastName,
+          personId: row.member.id,
+          size: AppDimensions.hrPresRegAvatarSmall,
+        ),
+        const SizedBox(width: AppSpacing.sm),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                row.member.displayName,
+                style: AppTypography.labelLarge.copyWith(
+                  color: AppColors.financeInk,
+                  fontWeight: FontWeight.w600,
                 ),
-                Text(
-                  // Un vacataire à l'heure n'a pas de retenue : il n'est payé
-                  // que de ses heures.
-                  justification == null
+              ),
+              Text.rich(
+                TextSpan(
+                  // Un vacataire à l'heure n'a pas de retenue : il n'est
+                  // payé que de ses heures.
+                  text: justification == null
                       ? row.isHourly
                             ? l10n.hrPresRegRowUnjustified
                             : l10n.hrPresRegAbsentUnjustified
@@ -101,38 +127,42 @@ class AbsentsPanel extends StatelessWidget {
                             justification.reason,
                           ),
                         ),
-                  style: AppTypography.bodySmall.copyWith(
-                    color: justification == null
-                        ? AppColors.presenceMarkAbsentInk
-                        : AppColors.presenceMarkPresentInk,
-                  ),
+                  children: [
+                    WidgetSpan(
+                      alignment: PlaceholderAlignment.middle,
+                      child: RegisterSyncDot(row: row),
+                    ),
+                  ],
                 ),
-              ],
-            ),
-          ),
-          if (gestures.canWrite)
-            OutlinedButton(
-              onPressed: () => unawaited(gestures.justify()),
-              style: OutlinedButton.styleFrom(
-                minimumSize: const Size(0, AppDimensions.minTouchTarget),
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
-                foregroundColor: AppColors.financeInk,
-                textStyle: AppTypography.labelMedium,
-                side: const BorderSide(color: AppColors.border),
-                shape: const RoundedRectangleBorder(
-                  borderRadius: AppRadius.brSm,
+                style: AppTypography.bodySmall.copyWith(
+                  color: justification == null
+                      ? AppColors.presenceMarkAbsentInk
+                      : AppColors.presenceMarkPresentInk,
                 ),
               ),
-              child: Text(l10n.hrPresRegJustify),
+            ],
+          ),
+        ),
+        if (gestures.canWrite)
+          OutlinedButton(
+            onPressed: () => unawaited(gestures.justify()),
+            style: OutlinedButton.styleFrom(
+              minimumSize: const Size(0, AppDimensions.minTouchTarget),
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+              foregroundColor: AppColors.financeInk,
+              textStyle: AppTypography.labelMedium,
+              side: const BorderSide(color: AppColors.border),
+              shape: const RoundedRectangleBorder(borderRadius: AppRadius.brSm),
             ),
-          if (canEdit)
-            RegisterIconButton(
-              icon: Icons.replay_rounded,
-              label: l10n.hrPresRegPutBack,
-              onPressed: gestures.clear,
-            ),
-        ],
-      ),
+            child: Text(l10n.hrPresRegJustify),
+          ),
+        if (canEdit)
+          RegisterIconButton(
+            icon: Icons.replay_rounded,
+            label: l10n.hrPresRegPutBack,
+            onPressed: gestures.clear,
+          ),
+      ],
     );
   }
 }

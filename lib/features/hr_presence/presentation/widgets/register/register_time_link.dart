@@ -39,29 +39,50 @@ class RegisterTimeLink extends StatelessWidget {
           onTap: onTap,
           borderRadius: AppRadius.brSm,
           child: ConstrainedBox(
-            constraints: BoxConstraints(
-              minHeight: TapTargetHeight.of(context),
+            constraints: const BoxConstraints(
               minWidth: AppDimensions.minTouchTarget,
             ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              // L'heure se lit contre le nom ; sa zone d'appui descend.
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(icon, size: AppSpacing.md, color: color),
-                const SizedBox(width: AppSpacing.xs),
-                Text(
-                  time?.wire ?? empty,
-                  style: AppTypography.bodySmall.copyWith(
-                    color: color,
-                    fontWeight: known ? FontWeight.w600 : null,
+            child: TapZoneFoot(
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(icon, size: AppSpacing.md, color: color),
+                  const SizedBox(width: AppSpacing.xs),
+                  Text(
+                    time?.wire ?? empty,
+                    style: AppTypography.bodySmall.copyWith(
+                      color: color,
+                      fontWeight: known ? FontWeight.w600 : null,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
       ),
     );
   }
+}
+
+/// Une petite ligne posée au pied d'une zone d'appui de pleine hauteur, à
+/// [AppSpacing.sm] du bas : le reste de la zone passe sur le nom, au-dessus.
+class TapZoneFoot extends StatelessWidget {
+  final Widget child;
+
+  const TapZoneFoot({super.key, required this.child});
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: BoxConstraints(minHeight: TapTargetHeight.of(context)),
+    child: Align(
+      alignment: AlignmentDirectional.bottomStart,
+      widthFactor: 1,
+      heightFactor: 1,
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+        child: child,
+      ),
+    ),
+  );
 }

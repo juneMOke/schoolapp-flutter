@@ -1,20 +1,15 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/avatars/person_avatar.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/core/offline/record_sync_state.dart';
-import 'package:school_app_flutter/core/presence/domain/presence_status.dart';
 import 'package:school_app_flutter/core/presence/presentation/presence_tone.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/arrival_card.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/register_gestures.dart';
-import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/register_icon_button.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_day_register.dart';
-import 'package:school_app_flutter/features/staff/presentation/helpers/staff_attendance_labels.dart';
-import 'package:school_app_flutter/features/staff/presentation/helpers/staff_display_name.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// L'heure, le point sur le fil, et la carte de l'agent.
@@ -22,12 +17,14 @@ class ArrivalLine extends StatelessWidget {
   final StaffDayRow row;
   final bool frozen;
   final bool canEdit;
+  final bool compact;
 
   const ArrivalLine({
     super.key,
     required this.row,
     required this.frozen,
     required this.canEdit,
+    required this.compact,
   });
 
   @override
@@ -75,118 +72,16 @@ class ArrivalLine extends StatelessWidget {
           _Thread(color: tone.color),
           const SizedBox(width: AppSpacing.sm),
           Expanded(
-            child: Container(
-              margin: const EdgeInsets.symmetric(vertical: AppSpacing.xs / 2),
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.sm,
-                vertical: AppSpacing.xs / 2,
-              ),
-              decoration: BoxDecoration(
-                borderRadius: AppRadius.brMd,
-                border: Border.all(color: AppColors.border),
-              ),
-              child: _card(l10n, gestures, tone),
+            child: ArrivalCard(
+              row: row,
+              gestures: gestures,
+              canEdit: canEdit,
+              compact: compact,
             ),
           ),
         ],
       ),
     );
-  }
-
-  Widget _card(
-    AppLocalizations l10n,
-    RegisterGestures gestures,
-    PresenceTone tone,
-  ) {
-    final late = row.status == PresenceStatus.late;
-    return Row(
-      children: [
-        PersonAvatar(
-          firstName: row.member.firstName,
-          lastName: row.member.lastName,
-          personId: row.member.id,
-          size: AppDimensions.hrPresRegAvatarSmall,
-        ),
-        const SizedBox(width: AppSpacing.sm),
-        Expanded(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                row.member.displayName,
-                style: AppTypography.labelLarge.copyWith(
-                  color: AppColors.financeInk,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              Text.rich(
-                TextSpan(
-                  children: [
-                    WidgetSpan(
-                      alignment: PlaceholderAlignment.middle,
-                      child: Padding(
-                        padding: const EdgeInsets.only(right: AppSpacing.xs),
-                        child: Icon(
-                          tone.icon,
-                          size: AppSpacing.md,
-                          color: tone.ink,
-                        ),
-                      ),
-                    ),
-                    TextSpan(text: _status(l10n)),
-                    if (row.sync != RecordSyncState.synced)
-                      WidgetSpan(
-                        alignment: PlaceholderAlignment.middle,
-                        child: _SyncDot(label: l10n.hrPresRegOnTablet),
-                      ),
-                  ],
-                ),
-                style: AppTypography.bodySmall.copyWith(color: tone.ink),
-              ),
-            ],
-          ),
-        ),
-        // Justifier reste offert sur un jour validé, jusqu'à la clôture.
-        if (late && gestures.canWrite)
-          RegisterIconButton(
-            icon: Icons.edit_note_rounded,
-            label: l10n.hrPresRegJustify,
-            onPressed: () => unawaited(gestures.justify()),
-          ),
-        if (canEdit) ...[
-          RegisterIconButton(
-            icon: Icons.logout_rounded,
-            label: l10n.hrPresRegDeparture,
-            onPressed: () => unawaited(gestures.editDeparture()),
-          ),
-          RegisterIconButton(
-            icon: Icons.replay_rounded,
-            label: l10n.hrPresRegPutBack,
-            onPressed: gestures.clear,
-          ),
-        ],
-      ],
-    );
-  }
-
-  String _status(AppLocalizations l10n) {
-    final record = row.record;
-    final justification = record?.justification;
-    return [
-      if (row.status == PresenceStatus.late) ...[
-        l10n.hrPresRegLateBy(record?.lateMinutes ?? 0),
-        if (justification == null)
-          l10n.hrPresRegToJustify
-        else
-          l10n.hrPresRegJustifiedBy(
-            StaffAttendanceLabels.reason(l10n, justification.reason),
-          ),
-      ] else
-        l10n.hrPresRegOnTime,
-      if (record?.departure case final departure?)
-        l10n.hrPresRegLeftAt(departure.wire),
-    ].join(' · ');
   }
 }
 
@@ -208,30 +103,6 @@ class _Thread extends StatelessWidget {
           decoration: BoxDecoration(color: color, shape: BoxShape.circle),
         ),
       ],
-    ),
-  );
-}
-
-/// Le point orange : pas encore au serveur.
-class _SyncDot extends StatelessWidget {
-  final String label;
-
-  const _SyncDot({required this.label});
-
-  @override
-  Widget build(BuildContext context) => Tooltip(
-    message: label,
-    child: Semantics(
-      label: label,
-      child: Container(
-        margin: const EdgeInsets.only(left: AppSpacing.tight),
-        width: AppDimensions.hrPresRegSyncDot,
-        height: AppDimensions.hrPresRegSyncDot,
-        decoration: const BoxDecoration(
-          color: AppColors.presenceMarkLate,
-          shape: BoxShape.circle,
-        ),
-      ),
     ),
   );
 }

@@ -13,17 +13,17 @@ class RegisterGestures extends StaffRowActions {
 
   StaffAttendanceCubit get _cubit => context.read<StaffAttendanceCubit>();
 
-  void arrive() {
-    if (intercept()) return;
-    unawaited(
-      _cubit.perform(
-        (c) => c.arrive(
-          _cubit.state.snapshot,
-          current,
-          isToday: _cubit.state.isClockDay,
-        ),
+  /// Rend `false` si le geste est refusé avant d'écrire.
+  Future<bool> arrive() async {
+    if (intercept()) return false;
+    await _cubit.perform(
+      (c) => c.arrive(
+        _cubit.state.snapshot,
+        current,
+        isToday: _cubit.state.isClockDay,
       ),
     );
+    return true;
   }
 
   /// Rend `true` si l'absence est posée : la ligne glissée part, sinon elle

@@ -93,6 +93,8 @@ class RegisterFilters extends StatelessWidget {
 
   Widget _status(AppLocalizations l10n, StaffAttendanceCubit cubit) {
     final register = state.register;
+    // Pas de nombre avant la première lecture : « 0 » serait faux.
+    final known = state.load == StaffAttendanceLoad.ready;
     return HrSegments<PresenceStatus?>(
       semanticsLabel: l10n.hrPresRegStatusA11y,
       selected: state.dayQuery.status,
@@ -102,14 +104,14 @@ class RegisterFilters extends StatelessWidget {
           value: null,
           label: l10n.presenceMarkFilterAll,
           dot: null,
-          count: register.all.length,
+          count: known ? register.all.length : null,
         ),
         for (final status in PresenceStatus.values)
           (
             value: status,
             label: PresenceLabels.filter(l10n, status),
             dot: PresenceTone.of(status).color,
-            count: register.count(status),
+            count: known ? register.count(status) : null,
           ),
       ],
     );

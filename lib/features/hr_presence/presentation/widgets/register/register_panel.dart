@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/skeletons/eteelo_skeleton.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_elevation.dart';
@@ -11,7 +12,9 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 class RegisterPanel extends StatelessWidget {
   final IconData icon;
   final String title;
-  final int count;
+
+  /// `null` pendant le chargement : la pastille est un fantôme.
+  final int? count;
 
   /// La teinte de l'icône et de la pastille.
   final Color color;
@@ -19,6 +22,9 @@ class RegisterPanel extends StatelessWidget {
   final Widget? action;
   final Widget child;
   final String? footer;
+
+  /// Le pied s'annonce au lecteur d'écran quand il change.
+  final bool footerLive;
 
   const RegisterPanel({
     super.key,
@@ -30,6 +36,7 @@ class RegisterPanel extends StatelessWidget {
     required this.child,
     this.action,
     this.footer,
+    this.footerLive = false,
   });
 
   @override
@@ -55,10 +62,13 @@ class RegisterPanel extends StatelessWidget {
                 horizontal: AppSpacing.lg,
                 vertical: AppSpacing.sm,
               ),
-              child: Text(
-                note,
-                style: AppTypography.bodySmall.copyWith(
-                  color: AppColors.textMutedAa,
+              child: Semantics(
+                liveRegion: footerLive,
+                child: Text(
+                  note,
+                  style: AppTypography.bodySmall.copyWith(
+                    color: AppColors.textMutedAa,
+                  ),
                 ),
               ),
             ),
@@ -101,23 +111,7 @@ class RegisterPanel extends StatelessWidget {
               ),
             ),
           ),
-          Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.sm,
-              vertical: AppSpacing.xs / 2,
-            ),
-            decoration: BoxDecoration(
-              color: color,
-              borderRadius: AppRadius.brPill,
-            ),
-            child: Text(
-              '$count',
-              style: AppTypography.labelMedium.copyWith(
-                color: AppColors.textOnDark,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
+          _count(),
           if (action case final gesture?) ...[
             const SizedBox(width: AppSpacing.sm),
             gesture,
@@ -126,4 +120,29 @@ class RegisterPanel extends StatelessWidget {
       ),
     ),
   );
+
+  Widget _count() {
+    final count = this.count;
+    if (count == null) {
+      return const EteeloSkeletonBox(
+        width: AppSpacing.xxl,
+        height: AppSpacing.xl,
+        borderRadius: AppRadius.brPill,
+      );
+    }
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.sm,
+        vertical: AppSpacing.xs / 2,
+      ),
+      decoration: BoxDecoration(color: color, borderRadius: AppRadius.brPill),
+      child: Text(
+        '$count',
+        style: AppTypography.labelMedium.copyWith(
+          color: AppColors.textOnDark,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+    );
+  }
 }

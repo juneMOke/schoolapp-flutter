@@ -22,6 +22,12 @@ class ToMarkRow extends StatelessWidget {
   final bool canEdit;
   final bool compact;
 
+  /// Le pointage est écrit, la ligne s'en va.
+  final bool leaving;
+
+  /// Par où passe chaque geste de la ligne, pour que son départ s'anime.
+  final Future<void> Function(Future<bool> Function() gesture) point;
+
   const ToMarkRow({
     super.key,
     required this.row,
@@ -29,6 +35,8 @@ class ToMarkRow extends StatelessWidget {
     required this.frozen,
     required this.canEdit,
     required this.compact,
+    required this.leaving,
+    required this.point,
   });
 
   @override
@@ -36,13 +44,15 @@ class ToMarkRow extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final gestures = RegisterGestures(context, row, frozen: frozen);
     final name = row.member.displayName;
+    Future<void> arrive() => point(gestures.arrive);
+    Future<void> askAbsent() => point(gestures.askAbsent);
     final arrivedColor = late
         ? AppColors.presenceMarkLate
         : AppColors.presenceMarkPresent;
     final absent = Tooltip(
       message: l10n.hrPresRegMarkAbsentA11y(name),
       child: OutlinedButton(
-        onPressed: () => unawaited(gestures.askAbsent()),
+        onPressed: () => unawaited(askAbsent()),
         style: _style(
           background: AppColors.surfaceRaised,
           ink: AppColors.textSecondary,
@@ -56,10 +66,10 @@ class ToMarkRow extends StatelessWidget {
       label: late
           ? l10n.hrPresRegMarkArrivedLateA11y(name)
           : l10n.hrPresRegMarkArrivedA11y(name),
-      onTap: gestures.arrive,
+      onTap: () => unawaited(arrive()),
       excludeSemantics: true,
       child: FilledButton(
-        onPressed: gestures.arrive,
+        onPressed: () => unawaited(arrive()),
         style: _style(background: arrivedColor, ink: AppColors.textOnDark),
         child: _content(
           Icons.login_rounded,
@@ -75,11 +85,12 @@ class ToMarkRow extends StatelessWidget {
       enabled: compact && canEdit,
       rightLabel: late
           ? l10n.hrPresRegMarkLateShort
-          : l10n.hrPresRegMarkArrived,
+          : l10n.presenceMarkStatusPresent,
       leftLabel: l10n.hrPresRegMarkAbsent,
       rightColor: arrivedColor,
-      onRight: gestures.arrive,
-      onLeft: gestures.askAbsent,
+      onRight: arrive,
+      onLeft: askAbsent,
+      leaving: leaving,
       child: Padding(
         padding: EdgeInsets.symmetric(
           horizontal: compact ? AppSpacing.md : AppSpacing.lg,

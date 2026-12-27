@@ -4,17 +4,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/app_bars/module_top_bar.dart';
 import 'package:school_app_flutter/core/components/keyboard/page_action_shortcut.dart';
-import 'package:school_app_flutter/core/components/controls/collection_view_mode.dart';
 import 'package:school_app_flutter/core/components/status/eteelo_notice.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/register_banner.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/register_body.dart';
-import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/register_skeleton.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/undo_toast.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/layout/page_content_width.dart';
 import 'package:school_app_flutter/core/layout/shell_chrome.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/widgets/app_page_background.dart';
+import 'package:school_app_flutter/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:school_app_flutter/features/auth/presentation/bloc/auth_event.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/hr_register_location.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_attendance_cubit.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_attendance_state.dart';
@@ -98,21 +98,15 @@ class HrPresenceRegisterScreen extends StatelessWidget {
             children: [
               RegisterBanner(state: state, width: width),
               if (neverSynced) EteeloNotice.warning(l10n.staffFileNotYetSynced),
-              switch (state.load) {
-                StaffAttendanceLoad.failure => StaffResultsErrorState(
+              if (state.load == StaffAttendanceLoad.failure)
+                StaffResultsErrorState(
                   failure: state.failure,
                   onRetry: context.read<StaffAttendanceCubit>().load,
-                ),
-                StaffAttendanceLoad.loading => RegisterSkeleton(
-                  width: width,
-                  list: state.viewMode == CollectionViewMode.list,
-                ),
-                StaffAttendanceLoad.ready => RegisterBody(
-                  state: state,
-                  width: width,
-                  now: now,
-                ),
-              },
+                  onReconnect: () =>
+                      context.read<AuthBloc>().add(const AuthLogoutRequested()),
+                )
+              else
+                RegisterBody(state: state, width: width, now: now),
             ],
           );
         },

@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/presence/domain/presence_status.dart';
 import 'package:school_app_flutter/core/presence/presentation/presence_tone.dart';
-import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/bloom_pill.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// « Présent · Retard · Absent » d'une ligne : l'actif se remplit de sa
@@ -76,19 +75,9 @@ class StatusSegment extends StatelessWidget {
       child: InkWell(
         onTap: () => onChoose(status),
         borderRadius: AppRadius.brSm,
-        child: AnimatedContainer(
-          duration: MediaQuery.disableAnimationsOf(context)
-              ? Duration.zero
-              : AppMotion.standard,
-          curve: AppMotion.glide,
-          constraints: const BoxConstraints(
-            minHeight: AppDimensions.minTouchTarget,
-          ),
-          decoration: BoxDecoration(
-            color: active ? tone.color : null,
-            borderRadius: AppRadius.brSm,
-          ),
-          alignment: Alignment.center,
+        child: BloomPill(
+          active: active,
+          color: tone.color,
           child: FittedBox(
             fit: BoxFit.scaleDown,
             child: Row(

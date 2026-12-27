@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/motion/et_rise_in.dart';
-import 'package:school_app_flutter/core/components/popins/kuba_button.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/presence/domain/presence_status.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/arrivals_motion.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/everyone_marked.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/register_panel.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/row_departure.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/to_mark_row.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_day_register.dart';
 import 'package:school_app_flutter/features/staff/presentation/widgets/attendance/register/staff_register_actions.dart';
@@ -16,7 +19,8 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// Ce que vaut une arrivée pointée maintenant.
 enum ArrivalNow { onTime, late, past }
 
-/// « À pointer » : une ligne par agent, « Absent » et « Arrivé ».
+/// « À pointer » : une ligne par agent, « Absent » et « Arrivé ». [rows] garde
+/// aussi, le temps de leur départ, les agents qu'on vient de pointer.
 class ToMarkPanel extends StatelessWidget {
   final List<StaffDayRow> rows;
   final StaffDayRegister register;
@@ -24,6 +28,14 @@ class ToMarkPanel extends StatelessWidget {
 
   /// Une disposition de téléphone : boutons réduits, lignes qui glissent.
   final bool compact;
+  final ArrivalsMotion motion;
+
+  /// Une étape du départ d'une ligne est finie : relire [motion].
+  final VoidCallback onMoved;
+
+  /// Le délai d'une ligne à l'ouverture de l'écran ; `null` ensuite : une ligne
+  /// remise à pointer reparaît sans animation (M4).
+  final Duration Function(int index)? arrival;
 
   const ToMarkPanel({
     super.key,
@@ -31,6 +43,9 @@ class ToMarkPanel extends StatelessWidget {
     required this.register,
     required this.now,
     required this.compact,
+    required this.motion,
+    required this.onMoved,
+    required this.arrival,
   });
 
   @override
@@ -42,7 +57,7 @@ class ToMarkPanel extends StatelessWidget {
     return RegisterPanel(
       icon: Icons.front_hand_outlined,
       title: l10n.hrPresRegToMark,
-      count: rows.length,
+      count: rows.where((row) => _counts(row.member.id)).length,
       color: AppColors.presenceMarkNone,
       soft: AppColors.presenceMarkNoneSoft,
       action: !bulk
@@ -82,8 +97,10 @@ class ToMarkPanel extends StatelessWidget {
               ArrivalNow.late => l10n.hrPresRegHintLate,
               ArrivalNow.past => l10n.hrPresRegHintPast,
             },
+      // « Arrivé » devient « Arrivé · en retard » sans qu'on touche l'écran.
+      footerLive: true,
       child: rows.isEmpty
-          ? _EveryoneMarked(
+          ? EveryoneMarked(
               // La validation n'est à portée que si elle a un sens : tout le
               // registre pointé, pas seulement la liste filtrée.
               onValidate: canEdit && register.unmarked.isEmpty
@@ -92,72 +109,47 @@ class ToMarkPanel extends StatelessWidget {
             )
           : Column(
               children: [
-                for (final (index, row) in rows.indexed) ...[
-                  if (index > 0)
-                    const Divider(height: 1, color: AppColors.border),
-                  ToMarkRow(
-                    key: ValueKey(row.member.id),
-                    row: row,
-                    late: now == ArrivalNow.late,
-                    frozen: register.frozen,
-                    canEdit: canEdit,
-                    compact: compact,
-                  ),
-                ],
+                for (final (index, row) in rows.indexed)
+                  _slot(index, row, canEdit),
               ],
             ),
     );
   }
-}
 
-class _EveryoneMarked extends StatelessWidget {
-  final VoidCallback? onValidate;
+  /// Une ligne compte tant qu'elle n'est pas entrée dans l'autre panneau.
+  bool _counts(String id) => !motion.isDeparting(id) || motion.isOnItsWay(id);
 
-  const _EveryoneMarked({required this.onValidate});
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+  Widget _slot(int index, StaffDayRow row, bool canEdit) {
+    final id = row.member.id;
+    final status = motion.departureOf(id);
     return EtRiseIn(
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.xl),
+      key: ValueKey(id),
+      delay: arrival?.call(index) ?? Duration.zero,
+      duration: arrival == null ? Duration.zero : AppMotion.cascade,
+      child: RowDeparture(
+        status: status,
+        collapsing: motion.isCollapsing(id),
+        onGone: () {
+          motion.onGone(id);
+          onMoved();
+        },
+        onCollapsed: () {
+          motion.onCollapsed(id);
+          onMoved();
+        },
         child: Column(
           children: [
-            Container(
-              width: AppDimensions.hrPresRegDoneMedallion,
-              height: AppDimensions.hrPresRegDoneMedallion,
-              decoration: const BoxDecoration(
-                color: AppColors.presenceMarkPresent,
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(Icons.check, color: AppColors.textOnDark),
+            if (index > 0) const Divider(height: 1, color: AppColors.border),
+            ToMarkRow(
+              key: const ValueKey('row'),
+              row: row,
+              late: now == ArrivalNow.late,
+              frozen: register.frozen,
+              canEdit: canEdit,
+              compact: compact,
+              leaving: status != null,
+              point: (gesture) => motion.point(id, gesture),
             ),
-            const SizedBox(height: AppSpacing.md),
-            Text(
-              l10n.hrPresRegEveryoneMarked,
-              textAlign: TextAlign.center,
-              style: AppTypography.serifTitle.copyWith(
-                color: AppColors.financeInk,
-                fontSize: AppTypography.titleLarge.fontSize,
-              ),
-            ),
-            const SizedBox(height: AppSpacing.xs),
-            Text(
-              l10n.hrPresRegDoneBody,
-              textAlign: TextAlign.center,
-              style: AppTypography.bodyMedium.copyWith(
-                color: AppColors.textSecondary,
-              ),
-            ),
-            if (onValidate case final validate?) ...[
-              const SizedBox(height: AppSpacing.lg),
-              KubaButton(
-                label: l10n.staffAttendanceValidateReport,
-                icon: Icons.task_outlined,
-                height: AppDimensions.minTouchTarget,
-                onPressed: validate,
-              ),
-            ],
           ],
         ),
       ),
