@@ -96,6 +96,7 @@ const TableSchema deviceMetaTable = TableSchema(
 const Set<String> kDeviceLevelTables = {
   'auth_local_user',
   'auth_local_session',
+  'auth_local_membership',
   'editique_cache_entries',
 };
 

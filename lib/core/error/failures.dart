@@ -86,6 +86,29 @@ class ConflictFailure extends Failure {
   const ConflictFailure([super.message = 'Conflict']);
 }
 
+/// L'école ouverte a changé avant que la requête ne parte (ou après que le
+/// serveur l'a refusée) : **rien n'a été enregistré**, et rien ne sera rejoué
+/// dans l'autre école.
+class SchoolChangedFailure extends Failure {
+  const SchoolChangedFailure([super.message = 'The open school has changed']);
+}
+
+/// Ce compte n'a plus accès à cette école. Ses données et ses écritures en
+/// attente restent sur l'appareil.
+class SchoolAccessRevokedFailure extends Failure {
+  const SchoolAccessRevokedFailure([
+    super.message = 'Access to this school has been withdrawn',
+  ]);
+}
+
+/// Hors ligne, cette école ne peut pas s'ouvrir : ce compte ne l'a jamais
+/// ouverte sur cet appareil, ou sa fenêtre hors ligne est close.
+class SchoolNotOnDeviceFailure extends Failure {
+  const SchoolNotOnDeviceFailure([
+    super.message = 'School never opened on this device',
+  ]);
+}
+
 /// L'imprimante thermique n'a pas pu recevoir le ticket, et **la raison est
 /// actionnable par le caissier**.
 ///

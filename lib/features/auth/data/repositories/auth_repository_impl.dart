@@ -182,7 +182,8 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<Either<Failure, AuthSession?>> getCurrentSession() async {
     try {
       final session = await localDataSource.getSession();
-      return Right(session);
+      if (session == null) return const Right(null);
+      return Right(await sessionManager.withOpenSchool(session));
     } catch (_) {
       return const Left(StorageFailure('Failed to read session'));
     }

@@ -65,7 +65,7 @@ void main() {
     when(
       () => mockSessionManager.evaluateFreshness(),
     ).thenAnswer((_) async => null);
-    when(() => mockSessionManager.wipeSession()).thenAnswer((_) async {});
+    when(() => mockSessionManager.wipeSession()).thenAnswer((_) async => true);
     when(() => mockSessionManager.primeCurrentUser(any())).thenReturn(null);
     when(() => mockSessionManager.attachSchool(any())).thenAnswer((_) async {});
     // Par défaut : aucune copie durable — l'état reste « jamais renseigné »

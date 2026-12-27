@@ -1,3 +1,7 @@
+import 'package:school_app_flutter/core/database/tenant/tenant_scope.dart';
+import 'package:school_app_flutter/core/offline/school_access.dart';
+import 'package:school_app_flutter/features/auth/data/interceptors/session_token_interceptor.dart';
+import 'package:school_app_flutter/features/auth/data/services/school_switcher.dart';
 import 'package:school_app_flutter/features/result_documents/presentation/bloc/document_open_cubit.dart';
 import 'package:school_app_flutter/features/result_documents/presentation/bloc/document_history_cubit.dart';
 import 'package:school_app_flutter/features/result_documents/presentation/bloc/document_generation_cubit.dart';
@@ -263,7 +267,6 @@ import 'package:school_app_flutter/features/student/domain/usecases/update_stude
 import 'package:school_app_flutter/features/student/domain/usecases/update_student_personal_info_use_case.dart';
 import 'package:school_app_flutter/features/student/presentation/bloc/parent_bloc.dart';
 import 'package:school_app_flutter/features/student/presentation/bloc/student_bloc.dart';
-import 'package:school_app_flutter/core/database/tenant/tenant_scope.dart';
 import 'package:school_app_flutter/core/database/tenant/tenant_session.dart';
 import 'package:school_app_flutter/features/finance/presentation/bloc/ticket_printer/ticket_printer_settings_cubit.dart';
 import 'package:school_app_flutter/core/device/desktop_platform.dart';
@@ -377,6 +380,15 @@ Future<void> configureDependencies({
       tokenStorage: getIt<TokenStorageService>(),
       sessionManager: getIt<AuthSessionManager>(),
       revocationBus: getIt<SessionRevocationBus>(),
+      schoolAccess: getIt<SchoolAccess>(),
+    ),
+  );
+  getIt.registerLazySingleton<SchoolAccess>(() => SchoolAccess());
+  getIt.registerLazySingleton<SchoolSwitcher>(
+    () => SchoolSwitcher(
+      tokens: getIt<TokenRefresher>(),
+      sessions: getIt<AuthSessionManager>(),
+      connectivity: getIt<ConnectivityService>(),
     ),
   );
 
@@ -386,6 +398,7 @@ Future<void> configureDependencies({
     () => TokenRefreshReauthenticator(
       tokenStorage: getIt<TokenStorageService>(),
       refresher: getIt<TokenRefresher>(),
+      currentUser: getIt<CurrentUserContext>(),
     ),
   );
 
@@ -405,7 +418,24 @@ Future<void> configureDependencies({
     // Refresh transparent AVANT le mapping d'erreurs : sur 401 authentifié,
     // refresh + rejeu ; sinon laisse le 401 suivre vers le mapping ci-dessous.
     dio.interceptors.add(
-      AuthRefreshInterceptor(refresher: refresher, retryDio: bareDio),
+      AuthRefreshInterceptor(
+        refresher: refresher,
+        retryDio: bareDio,
+        currentUser: getIt<CurrentUserContext>(),
+      ),
+    );
+
+    // Le jeton de l'école ouverte, ou rien. APRÈS le refresh pour observer
+    // aussi les réponses d'un rejeu, AVANT le mapping d'erreurs qui les
+    // remplace.
+    dio.interceptors.add(
+      SessionTokenInterceptor(
+        tokenStorage: getIt<TokenStorageService>(),
+        refresher: refresher,
+        currentUser: getIt<CurrentUserContext>(),
+        scope: getIt<TenantScope>(),
+        schoolAccess: getIt<SchoolAccess>(),
+      ),
     );
 
     // Sonde de permission de la file d'écritures (ADR-014 §13.3), APRÈS le
@@ -417,38 +447,6 @@ Future<void> configureDependencies({
 
     dio.interceptors.add(
       InterceptorsWrapper(
-        onRequest: (RequestOptions options, handler) async {
-          final requiresAuth = options.extra['requiresAuth'] ?? false;
-          if (requiresAuth) {
-            final tokenStorage = getIt<TokenStorageService>();
-            var session = await tokenStorage.readAuthSession();
-            if (session == null || session.accessToken.isEmpty) {
-              // Mint PROACTIF (V1.1, revue adversariale) : après une
-              // déconsignation, l'access est vide. Ne pas compter sur un 401
-              // « header absent » du serveur — certaines configs Spring
-              // répondent 403, que les handlers d'outbox classent TERMINAL
-              // (SYNC_ERROR immédiat, argent compris). Single-flight : les
-              // rafales d'un flush ne mintent qu'une fois ; sans refresh
-              // token, `refresh()` retourne null sans effet.
-              final minted = await refresher.refresh();
-              if (minted != null) {
-                session = await tokenStorage.readAuthSession();
-              }
-            }
-            if (session != null && session.accessToken.isNotEmpty) {
-              options.headers['Authorization'] =
-                  'Bearer ${session.accessToken}';
-              // Trace l'identité du JWT attaché : le ServerContactInterceptor
-              // ne doit créditer un contact serveur qu'à l'utilisateur sous le
-              // JWT duquel la requête est réellement partie (ADR-010, filtre
-              // d'identité — une réponse tardive d'un autre compte ne doit ni
-              // ré-ancrer la fraîcheur ni alimenter la révocation).
-              options.extra[ServerContactInterceptor.authUidExtra] =
-                  session.user.id;
-            }
-          }
-          return handler.next(options);
-        },
         onError: (DioException e, handler) {
           if (e.response?.statusCode == 401) {
             return handler.reject(
@@ -565,6 +563,7 @@ Future<void> configureDependencies({
       verifier: getIt<PasswordVerifierService>(),
       revocationBus: getIt<SessionRevocationBus>(),
       currentUser: getIt<CurrentUserContext>(),
+      schoolAccess: getIt<SchoolAccess>(),
       currentPermissions: getIt<CurrentPermissions>(),
       sharedDocumentCache: getIt<SharedDocumentCache>(),
       attachmentCache: getIt<EphemeralAttachmentCache>(),

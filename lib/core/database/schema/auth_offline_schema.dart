@@ -65,10 +65,52 @@ const TableSchema authLocalSessionTable = TableSchema(
       degraded_mode      TEXT NOT NULL DEFAULT 'NORMAL'
                            CHECK (degraded_mode IN ('NORMAL','WARNING','READ_ONLY')),
       refresh_expires_at INTEGER NOT NULL,
-      last_evaluated_at  INTEGER NOT NULL
+      last_evaluated_at  INTEGER NOT NULL,
+      -- L'école OUVERTE (v216). Un compte peut en avoir plusieurs : c'est cette
+      -- colonne, jamais le profil ni le jeton, qui dit dans laquelle on
+      -- travaille. NULL = ligne antérieure : l'école du profil fait foi.
+      school_id          TEXT
     )
   ''',
 );
+
+/// Les écoles qu'un compte a déjà ouvertes sur cet appareil (v216), avec le
+/// rôle et les droits qu'il a DANS chacune.
+///
+/// `auth_local_user` garde ce qui est au compte (mot de passe, version, borne
+/// hors ligne) ; ses colonnes école, rôle et droits sont la copie de la
+/// dernière école ouverte.
+const TableSchema authLocalMembershipTable = TableSchema(
+  name: 'auth_local_membership',
+  createTableSql: '''
+    CREATE TABLE auth_local_membership (
+      user_id        TEXT NOT NULL,
+      school_id      TEXT NOT NULL,
+      role           TEXT NOT NULL,
+      -- NULL = jamais renseigné, distinct de l'ensemble vide (ADR-014 §4).
+      permissions    TEXT,
+      last_opened_at INTEGER NOT NULL,
+      PRIMARY KEY (user_id, school_id)
+    )
+  ''',
+);
+
+/// Donne à chaque compte connu la ligne de SON école, et à la session ouverte
+/// l'école de son compte. Rejouable : n'écrase jamais une ligne présente.
+const List<String> authMembershipBackfillSql = [
+  '''
+    INSERT OR IGNORE INTO auth_local_membership
+      (user_id, school_id, role, permissions, last_opened_at)
+    SELECT user_id, school_id, role, permissions, last_server_seen_at
+    FROM auth_local_user WHERE school_id <> ''
+  ''',
+  '''
+    UPDATE auth_local_session SET school_id =
+      (SELECT u.school_id FROM auth_local_user u
+       WHERE u.user_id = auth_local_session.user_id)
+    WHERE school_id IS NULL
+  ''',
+];
 
 /// Contribution de schéma de la session offline, agrégée par `buildOfflineSchema()`.
 ///
@@ -79,4 +121,5 @@ const TableSchema authLocalSessionTable = TableSchema(
 const List<TableSchema> authOfflineTables = [
   authLocalUserTable,
   authLocalSessionTable,
+  authLocalMembershipTable,
 ];

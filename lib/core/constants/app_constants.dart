@@ -11,6 +11,7 @@ class AppConstants {
 
   static const String loginEndpoint = '/api/v1/auth/login';
   static const String refreshEndpoint = '/api/v1/auth/refresh';
+  static const String switchSchoolEndpoint = '/api/v1/auth/switch-school';
   static const String generateOtpEndpoint = '/api/v1/auth/otp/generate';
   static const String validateOtpEndpoint = '/api/v1/auth/otp/validate';
   static const String resetPasswordEndpoint = '/api/v1/auth/reset-password';
@@ -1281,7 +1282,13 @@ class AppConstants {
   //
   // v214 : Trésorerie v2 — `treasury_snapshots`, les dernières réponses du
   // serveur montrées datées hors ligne. Locale, aucune reprise.
-  static const int offlineDbSchemaVersion = 214;
+  //
+  // v215 : réservée à RH · Présences v2 (`feat/v2-hr-presence`).
+  //
+  // v216 (2026-12-27) : un compte, plusieurs écoles — `auth_local_membership`
+  // (rôle et droits par école) et `auth_local_session.school_id`. Palier de
+  // l'APPAREIL ; chaque compte connu reçoit la ligne de son école.
+  static const int offlineDbSchemaVersion = 216;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.

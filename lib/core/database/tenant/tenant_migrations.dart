@@ -4,6 +4,7 @@ import 'package:school_app_flutter/core/database/schema/receipt_book_schema.dart
 import 'package:school_app_flutter/core/database/schema/recovery_follow_up_schema.dart';
 import 'package:school_app_flutter/core/database/schema/student_document_schema.dart';
 import 'package:school_app_flutter/core/database/schema/reenrollment_batch_schema.dart';
+import 'package:school_app_flutter/core/database/schema/auth_offline_schema.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/core/database/app_database.dart';
@@ -932,6 +933,22 @@ Future<void> migrateDeviceDatabase(
   }
   if (upTo(73)) {
     await _admitReceiptEditionsInEditiqueCache(db);
+  }
+  if (upTo(216)) {
+    await _accountMemberships(db);
+  }
+}
+
+/// v216 — un compte, plusieurs écoles : `auth_local_membership` et l'école de
+/// la session ouverte. Personne n'est déconnecté : le profil connu donne la
+/// première ligne de chacun.
+Future<void> _accountMemberships(DatabaseExecutor db) async {
+  await _createTables(db, const [authLocalMembershipTable]);
+  await _addColumnIfTable(db, 'auth_local_session', 'school_id');
+  final known = await db.rawQuery('PRAGMA table_info(auth_local_user)');
+  if (known.isEmpty) return;
+  for (final statement in authMembershipBackfillSql) {
+    await db.execute(statement);
   }
 }
 

@@ -55,7 +55,7 @@ void main() {
     when(
       () => sessionManager.evaluateFreshness(),
     ).thenAnswer((_) async => null);
-    when(() => sessionManager.wipeSession()).thenAnswer((_) async {});
+    when(() => sessionManager.wipeSession()).thenAnswer((_) async => true);
     when(
       () => sessionManager.primeCurrentUser(
         any(),

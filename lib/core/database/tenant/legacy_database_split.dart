@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/database/schema/auth_offline_schema.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/core/database/app_database.dart';
@@ -228,6 +229,9 @@ class LegacyDatabaseSplit {
               if (columns.contains(cell.key)) cell.key: cell.value,
           }, conflictAlgorithm: ConflictAlgorithm.ignore);
         }
+      }
+      for (final statement in authMembershipBackfillSql) {
+        await txn.execute(statement);
       }
       for (final cursor in cursors) {
         await txn.insert(

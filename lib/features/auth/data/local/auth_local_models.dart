@@ -95,6 +95,66 @@ class AuthLocalUserRecord {
         ? null
         : SessionPermissions.encode(permissions!),
   };
+
+  /// Le même compte, vu depuis [membership] : son rôle et ses droits LÀ-BAS.
+  AuthLocalUserRecord inSchool(AuthLocalMembershipRecord membership) =>
+      AuthLocalUserRecord(
+        userId: userId,
+        email: email,
+        firstName: firstName,
+        lastName: lastName,
+        role: membership.role,
+        schoolId: membership.schoolId,
+        passwordVerifier: passwordVerifier,
+        verifierSalt: verifierSalt,
+        userVersion: userVersion,
+        firstOnlineLoginAt: firstOnlineLoginAt,
+        lastServerSeenAt: lastServerSeenAt,
+        sessionStartedAt: sessionStartedAt,
+        refreshExpiresAt: refreshExpiresAt,
+        permissions: membership.permissions,
+      );
+}
+
+/// Ligne de `auth_local_membership` — une école qu'un compte a déjà ouverte
+/// sur cet appareil, et ce qu'il a le droit d'y faire.
+class AuthLocalMembershipRecord {
+  final String userId;
+  final String schoolId;
+  final String role;
+
+  /// `null` = jamais renseigné, distinct de l'ensemble vide.
+  final List<String>? permissions;
+  final int lastOpenedAt;
+
+  const AuthLocalMembershipRecord({
+    required this.userId,
+    required this.schoolId,
+    required this.role,
+    required this.lastOpenedAt,
+    this.permissions,
+  });
+
+  factory AuthLocalMembershipRecord.fromMap(Map<String, Object?> map) =>
+      AuthLocalMembershipRecord(
+        userId: map['user_id'] as String,
+        schoolId: map['school_id'] as String,
+        role: map['role'] as String,
+        permissions: SessionPermissions.decodeOrNull(
+          map['permissions'] as String?,
+        ),
+        lastOpenedAt: map['last_opened_at'] as int,
+      );
+
+  Map<String, Object?> toMap() => {
+    'user_id': userId,
+    'school_id': schoolId,
+    'role': role,
+    'permissions': permissions == null
+        ? null
+        : SessionPermissions.encode(permissions!),
+    'last_opened_at': lastOpenedAt,
+  };
 }
 
 /// Ligne de `auth_local_session` — singleton (`id = 1`).
@@ -104,11 +164,15 @@ class AuthLocalSessionRecord {
   final int refreshExpiresAt;
   final int lastEvaluatedAt;
 
+  /// L'école ouverte. `null` = ligne antérieure à la v216 : celle du profil.
+  final String? schoolId;
+
   const AuthLocalSessionRecord({
     required this.userId,
     required this.degradedMode,
     required this.refreshExpiresAt,
     required this.lastEvaluatedAt,
+    this.schoolId,
   });
 
   factory AuthLocalSessionRecord.fromMap(Map<String, Object?> map) {
@@ -117,6 +181,7 @@ class AuthLocalSessionRecord {
       degradedMode: SessionMode.fromWire(map['degraded_mode'] as String?),
       refreshExpiresAt: map['refresh_expires_at'] as int,
       lastEvaluatedAt: map['last_evaluated_at'] as int,
+      schoolId: map['school_id'] as String?,
     );
   }
 
@@ -126,5 +191,6 @@ class AuthLocalSessionRecord {
     'degraded_mode': degradedMode.wire,
     'refresh_expires_at': refreshExpiresAt,
     'last_evaluated_at': lastEvaluatedAt,
+    'school_id': schoolId,
   };
 }
