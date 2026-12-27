@@ -6,6 +6,7 @@ import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/my_schools/data/my_schools_wire.dart';
 import 'package:school_app_flutter/features/my_schools/domain/my_schools.dart';
 import 'package:school_app_flutter/features/my_schools/domain/schools_dashboard.dart';
+import 'package:school_app_flutter/features/my_schools/presentation/helpers/school_money.dart';
 import 'package:school_app_flutter/features/my_schools/presentation/helpers/schools_address.dart';
 
 import '../my_schools_samples.dart';
@@ -136,6 +137,36 @@ void main() {
     );
     expect(find.text('Encaissé en décembre (au 11)'), findsOneWidget);
     expect(find.text('1 caisse non clôturée'), findsOneWidget);
+  });
+
+  test('la fiche dit les dollars en entier, la grille les abrège', () {
+    const amounts = [
+      MoneyAmount('USD', 8472000),
+      MoneyAmount('CDF', 123400000),
+    ];
+    String? plain(String? text) =>
+        text?.replaceAll(RegExp(r'[\u00a0\u202f]'), ' ');
+    expect(plain(SchoolMoney.joined(amounts)), '84,7 k \$ · 1,2 M FC');
+    expect(
+      plain(SchoolMoney.joined(amounts, fullDollars: true)),
+      '84 720 \$ · 1,2 M FC',
+    );
+  });
+
+  test('aux bornes, la couleur est celle du serveur', () {
+    final bounds = MySchoolsWire.dashboard(fullDashboardJson()).thresholds;
+    for (final (rate, good, alert) in [
+      ('recovery', 70, 50),
+      ('studentAttendance', 92, 85),
+      ('staffPresence', 95, 88),
+      ('grades', 90, 60),
+    ]) {
+      final level = bounds[rate]!.levelOf;
+      expect(level(good), FigureLevel.good, reason: rate);
+      expect(level(good - 1), FigureLevel.watch, reason: rate);
+      expect(level(alert), FigureLevel.watch, reason: rate);
+      expect(level(alert - 1), FigureLevel.alert, reason: rate);
+    }
   });
 
   testWidgets('la grille se trie et retient son tri', (tester) async {

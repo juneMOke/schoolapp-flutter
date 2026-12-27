@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/core/formatters/count_format.dart';
 import 'package:school_app_flutter/core/helpers/initials_helper.dart';
+import 'package:school_app_flutter/core/helpers/phone_number_format.dart';
 import 'package:school_app_flutter/core/helpers/pointer_target.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -95,6 +96,9 @@ class SchoolSheetBody extends StatelessWidget {
     return onOpen == null ? null : () => onOpen(link);
   }
 
+  static String? _amounts(List<MoneyAmount>? amounts) =>
+      SchoolMoney.joined(amounts, fullDollars: true);
+
   Widget _principal(BuildContext context, AppLocalizations l10n) {
     final name = figures.principal;
     final phone = figures.phone;
@@ -148,7 +152,9 @@ class SchoolSheetBody extends StatelessWidget {
                     _button(
                       context,
                       // Étroit, le numéro ne tient pas : le geste seul.
-                      narrow ? l10n.msCallShort : phone,
+                      narrow
+                          ? l10n.msCallShort
+                          : PhoneNumberFormat.display(phone),
                       semantics: l10n.msCall(phone),
                       icon: Icons.phone_outlined,
                       onTap: () => launchUrl(
@@ -331,20 +337,20 @@ class SchoolSheetBody extends StatelessWidget {
                     .fold(0, (sum, m) => sum + m.amount.cents),
               ),
           ];
-    final due = SchoolMoney.joined(figures.outstanding);
+    final due = _amounts(figures.outstanding);
     return [
       if (monthly != null && monthly.isNotEmpty)
         MonthBars(monthly: monthly, color: look.tint.solid),
       if (figures.collected case final collected?)
         SheetRow(
           label: TotalsPanel.collectedTitle(period, asOf, l10n),
-          value: SchoolMoney.joined(collected) ?? '0',
+          value: _amounts(collected) ?? '0',
           onTap: _to(SchoolLinks.collected),
         ),
       if (sinceStart != null && period != CollectionPeriod.sinceStart)
         SheetRow(
           label: l10n.msCollectedSinceStart,
-          value: SchoolMoney.joined(sinceStart) ?? '0',
+          value: _amounts(sinceStart) ?? '0',
           onTap: _to(SchoolLinks.collected),
         ),
       if (figures.recovery case final recovery?)
@@ -359,14 +365,14 @@ class SchoolSheetBody extends StatelessWidget {
         SheetRow(
           label: l10n.msTills,
           note: SchoolTexts.register(register, asOf, l10n),
-          value: SchoolMoney.joined(register.balances) ?? '0',
+          value: _amounts(register.balances) ?? '0',
           level: register.level,
           onTap: _to(SchoolLinks.registers),
         ),
       if (figures.expenses case final expenses?)
         SheetRow(
           label: l10n.msSheetExpenses,
-          value: SchoolMoney.joined(expenses) ?? '0',
+          value: _amounts(expenses) ?? '0',
           onTap: _to(SchoolLinks.expenses),
         ),
       if (figures.payroll case final payroll?)

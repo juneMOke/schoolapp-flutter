@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/core/formatters/count_format.dart';
+import 'package:school_app_flutter/core/money/money_format.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/features/my_schools/domain/schools_dashboard.dart';
@@ -119,7 +120,7 @@ class SchoolCardFigures extends StatelessWidget {
           else
             for (final rate in rates)
               Text(
-                '${rate.percent} % ${rate.currency}',
+                '${rate.percent} % ${MoneyFormat.symbolOf(rate.currency)}',
                 style: AppTextStyles.sectionTitle.copyWith(
                   height: 1.3,
                   // La couleur du serveur est celle de la monnaie la plus basse.

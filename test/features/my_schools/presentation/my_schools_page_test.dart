@@ -1,9 +1,11 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/my_schools/data/my_schools_wire.dart';
 import 'package:school_app_flutter/features/my_schools/domain/my_schools.dart';
+import 'package:school_app_flutter/features/my_schools/presentation/helpers/schools_list_query.dart';
 import 'package:school_app_flutter/features/my_schools/presentation/pages/my_schools_page.dart';
 
 import '../my_schools_samples.dart';
@@ -43,10 +45,45 @@ void main() {
     expect(find.text('Incident grave signalé le 09/12'), findsOneWidget);
     expect(find.text('et 2 autres'), findsNWidgets(2));
     // Deux monnaies : deux taux, jamais une moyenne.
-    expect(find.text('63 % USD'), findsOneWidget);
-    expect(find.text('71 % CDF'), findsOneWidget);
+    expect(find.text('63 % \$'), findsOneWidget);
+    expect(find.text('71 % FC'), findsOneWidget);
     expect(find.text('10 points à traiter, dont 3 urgents'), findsOneWidget);
   });
+
+  testWidgets('au téléphone, texte ×1,3, le nom de chaque école est entier', (
+    tester,
+  ) async {
+    final bench = MySchoolsBench();
+    await bench.pump(tester, page(), size: const Size(360, 4600), scale: 1.3);
+    // Le site finit le nom : c'est lui que la coupe effaçait.
+    for (final site in ['Gombe', 'Limete', 'Ngaliema', 'Kintambo']) {
+      final name = find.textContaining('· $site');
+      expect(name, findsOneWidget);
+      final text = tester.renderObject<RenderParagraph>(
+        find.descendant(of: name, matching: find.byType(RichText)),
+      );
+      expect(text.didExceedMaxLines, isFalse, reason: site);
+    }
+  });
+
+  test(
+    'jusqu à 8 écoles des cartes, à partir de 9 la liste et ses filtres',
+    () {
+      SchoolsListing of(int count) => SchoolsListing(
+        MySchoolsWire.list({
+          ...teamSchoolsJson(count: count),
+          'audience': 'MEMBER',
+        }),
+        null,
+        const SchoolsListQuery(),
+      );
+      expect(of(8).schools.schools, hasLength(8));
+      expect(of(8).layout, SchoolsLayout.cards);
+      expect(of(8).hasFilters, isFalse);
+      expect(of(9).layout, SchoolsLayout.list);
+      expect(of(9).hasFilters, isTrue);
+    },
+  );
 
   testWidgets('Entrer demande cette école, et un refus garde la page', (
     tester,

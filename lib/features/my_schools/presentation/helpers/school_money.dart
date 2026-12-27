@@ -31,12 +31,18 @@ abstract final class SchoolMoney {
     return full(amount);
   }
 
-  /// « 29 770 $ · 1,2 M FC » ; `null` si rien n'y est.
-  static String? joined(List<MoneyAmount>? amounts) {
+  /// « 29,8 k $ · 1,2 M FC » ; `null` si rien n'y est. Une fiche a la place de
+  /// dire les dollars en entier ([fullDollars]) : « 29 770 $ · 1,2 M FC ».
+  static String? joined(
+    List<MoneyAmount>? amounts, {
+    bool fullDollars = false,
+  }) {
     final parts = [
       for (final currency in currencies)
         if (of(amounts, currency) case final cents? when cents != 0)
-          short(MoneyAmount(currency, cents)),
+          fullDollars && currency == 'USD'
+              ? full(MoneyAmount(currency, cents))
+              : short(MoneyAmount(currency, cents)),
     ];
     return parts.isEmpty ? null : parts.join(' · ');
   }

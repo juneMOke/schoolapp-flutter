@@ -54,7 +54,7 @@ abstract final class MySchoolsWire {
         issues: _int(issues['total']) ?? 0,
         urgentIssues: _int(issues['urgent']) ?? 0,
         money: [
-          for (final m in _maps(totals['money']))
+          for (final m in _byCurrency(totals['money']))
             MoneyTotals(
               currency: m['currency'] as String,
               collected: _int(m['collectedInCents']),
@@ -107,7 +107,7 @@ abstract final class MySchoolsWire {
       (m) => RecoveryFigures(
         level: _level(m['level']),
         byCurrency: [
-          for (final c in _maps(m['byCurrency']))
+          for (final c in _byCurrency(m['byCurrency']))
             CurrencyRate(c['currency'] as String, _int(c['percent']) ?? 0),
         ],
       ),
@@ -240,12 +240,22 @@ abstract final class MySchoolsWire {
       json.containsKey(key) ? _amounts(json[key]) : null;
 
   static List<MoneyAmount> _amounts(Object? list) => [
-    for (final m in _maps(list))
+    for (final m in _byCurrency(list))
       MoneyAmount(m['currency'] as String, _int(m['amountInCents']) ?? 0),
   ];
 
   static Map<String, dynamic>? _map(Object? value) =>
       value is Map<String, dynamic> ? value : null;
+
+  /// Une ligne par monnaie, les dollars d'abord : l'ordre de tous les écrans
+  /// d'argent. Le serveur, lui, les range par code.
+  static List<Map<String, dynamic>> _byCurrency(Object? value) {
+    final rows = _maps(value).toList();
+    return [
+      ...rows.where((m) => m['currency'] == 'USD'),
+      ...rows.where((m) => m['currency'] != 'USD'),
+    ];
+  }
 
   static Iterable<Map<String, dynamic>> _maps(Object? value) =>
       value is List ? value.whereType<Map<String, dynamic>>() : const [];

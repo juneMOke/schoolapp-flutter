@@ -67,6 +67,13 @@ class ThresholdBounds extends Equatable {
 
   const ThresholdBounds({required this.good, required this.alert});
 
+  /// La règle du serveur : bon dès [good], alerte SOUS [alert].
+  FigureLevel levelOf(num percent) => percent >= good
+      ? FigureLevel.good
+      : percent < alert
+      ? FigureLevel.alert
+      : FigureLevel.watch;
+
   @override
   List<Object?> get props => [good, alert];
 }

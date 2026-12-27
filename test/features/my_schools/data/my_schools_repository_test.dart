@@ -8,6 +8,7 @@ import 'package:school_app_flutter/core/offline/connectivity_service.dart';
 import 'package:school_app_flutter/features/my_schools/data/account_cache_dao.dart';
 import 'package:school_app_flutter/features/my_schools/data/my_schools_api.dart';
 import 'package:school_app_flutter/features/my_schools/data/my_schools_repository_impl.dart';
+import 'package:school_app_flutter/features/my_schools/data/my_schools_wire.dart';
 import 'package:school_app_flutter/features/my_schools/domain/schools_dashboard.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
@@ -63,6 +64,31 @@ void main() {
       statusCode: status,
     ),
   );
+
+  test('les dollars passent avant les francs, quel que soit le serveur', () {
+    final board = MySchoolsWire.dashboard({
+      ...dashboardJson(),
+      'schools': <Object?>[],
+      'totals': {
+        'money': [
+          {'currency': 'CDF', 'recoveryPercent': 84},
+          {'currency': 'USD', 'recoveryPercent': 63},
+        ],
+      },
+    });
+    expect(board.totals.money.map((m) => m.currency), ['USD', 'CDF']);
+    final school = MySchoolsWire.school({
+      ...((dashboardJson()['schools']! as List).first as Map<String, dynamic>),
+      'recovery': {
+        'level': 'WATCH',
+        'byCurrency': [
+          {'currency': 'CDF', 'percent': 84},
+          {'currency': 'USD', 'percent': 63},
+        ],
+      },
+    });
+    expect(school.recovery!.byCurrency.map((c) => c.currency), ['USD', 'CDF']);
+  });
 
   test('en ligne : la réponse du serveur, sans date de copie', () async {
     final answer = (await repository.schools()).getOrElse(() => fail('échec'));

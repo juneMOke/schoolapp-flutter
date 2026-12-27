@@ -304,7 +304,7 @@ Map<String, dynamic> fullDashboardJson({String period = 'CURRENT_MONTH'}) {
     ..['thresholds'] = {
       'recovery': {'good': 70, 'alert': 50},
       'studentAttendance': {'good': 92, 'alert': 85},
-      'staffPresence': {'good': 95, 'alert': 85},
+      'staffPresence': {'good': 95, 'alert': 88},
       'grades': {'good': 90, 'alert': 60},
       'success': {'good': 70, 'alert': 50},
     }

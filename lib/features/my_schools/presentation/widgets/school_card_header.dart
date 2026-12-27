@@ -79,7 +79,9 @@ class SchoolCardHeader extends StatelessWidget {
         header: true,
         child: Text(
           look.school.name,
-          maxLines: 3,
+          // Le site finit le nom : le couper rendrait deux écoles d'un même
+          // groupe indiscernables au téléphone.
+          maxLines: 6,
           overflow: TextOverflow.ellipsis,
           style: AppTextStyles.sectionTitle.copyWith(
             fontFamily: AppTypography.serifTitle.fontFamily,
@@ -103,7 +105,7 @@ class SchoolCardHeader extends StatelessWidget {
               Expanded(
                 child: Text(
                   look.place,
-                  maxLines: 1,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.body.copyWith(
                     fontSize: 13,

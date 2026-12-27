@@ -98,21 +98,12 @@ class RatesPanels extends StatelessWidget {
             // même seuil.
             rate.percent == recovery.lowest
                 ? recovery.level
-                : _judge(rate.percent, dashboard.thresholds['recovery']),
+                : dashboard.thresholds['recovery']?.levelOf(rate.percent),
             suffix: recovery.byCurrency.length > 1
                 ? MoneyFormat.symbolOf(rate.currency)
                 : null,
           ),
   ];
-
-  static FigureLevel? _judge(int percent, ThresholdBounds? bounds) =>
-      bounds == null
-      ? null
-      : percent >= bounds.good
-      ? FigureLevel.good
-      : percent < bounds.alert
-      ? FigureLevel.alert
-      : FigureLevel.watch;
 
   List<_Rate> _success() => [
     for (final school in dashboard.schools)
