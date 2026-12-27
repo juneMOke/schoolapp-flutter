@@ -220,7 +220,7 @@ def rj8_rj9(a):
     montre(a, "Rapport journalier validé")
     avant = pointage(a, "ngoyi")
     sur_la_ligne(a, nom("ngoyi"), "Absent")
-    montre(a, "rouvrez-le pour modifier un pointage")
+    montre(a, "Rouvrez le rapport pour modifier un pointage")
     a.verifie(pointage(a, "ngoyi") == avant, "Un jour validé a été modifié.")
     # Une justification passe encore, jusqu'à la clôture du mois.
     sur_la_ligne(a, nom("ngoyi"), "Justifier")

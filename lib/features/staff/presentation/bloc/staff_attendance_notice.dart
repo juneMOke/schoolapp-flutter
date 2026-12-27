@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/presence/domain/clock_time.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_attendance_document.dart';
+import 'package:school_app_flutter/features/staff/domain/entities/staff_attendance_enums.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_attendance_record.dart';
 
 /// Ce qu'un geste du Pointage annonce à l'écran (un toast), sans texte : les
@@ -71,6 +72,15 @@ class StaffAttendanceNotice extends Equatable {
   /// L'heure d'arrivée posée, quand il y en a une.
   final ClockTime? time;
 
+  /// Le retard posé, en minutes.
+  final int? lateMinutes;
+
+  /// Le motif posé avec l'absence, ou par « Justifier ».
+  final StaffAbsenceReason? reason;
+
+  /// Un vacataire à l'heure : son absence ne se retient pas sur la paie.
+  final bool isHourly;
+
   /// Les pointages tels qu'ils étaient avant le geste : « Annuler » les
   /// remet. Vide : le geste ne s'annule pas.
   final List<StaffAttendanceRecord> before;
@@ -86,6 +96,9 @@ class StaffAttendanceNotice extends Equatable {
     this.day,
     this.seq = 0,
     this.time,
+    this.lateMinutes,
+    this.reason,
+    this.isHourly = false,
     this.before = const [],
     this.held,
   });
@@ -104,10 +117,25 @@ class StaffAttendanceNotice extends Equatable {
         day: day,
         seq: seq ?? this.seq,
         time: time,
+        lateMinutes: lateMinutes,
+        reason: reason,
+        isHourly: isHourly,
         before: before,
         held: held ?? this.held,
       );
 
   @override
-  List<Object?> get props => [kind, name, count, month, day, seq, time, before];
+  List<Object?> get props => [
+    kind,
+    name,
+    count,
+    month,
+    day,
+    seq,
+    time,
+    lateMinutes,
+    reason,
+    isHourly,
+    before,
+  ];
 }

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/motion/et_rise_in.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/presence/domain/clock_time.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -7,6 +6,8 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/register/arrivals_board.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/arrival_line.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/arrivals_motion.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/arriving_row.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/register_panel.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -19,6 +20,11 @@ class ArrivalsTimeline extends StatelessWidget {
   /// Faux sur un jour validé ou sans droit : les heures se lisent, les gestes
   /// disparaissent.
   final bool canEdit;
+  final bool compact;
+  final ArrivalsMotion motion;
+
+  /// Le délai d'une ligne à l'ouverture de l'écran ; `null` ensuite.
+  final Duration Function(int index)? arrival;
 
   const ArrivalsTimeline({
     super.key,
@@ -26,11 +32,15 @@ class ArrivalsTimeline extends StatelessWidget {
     required this.start,
     required this.frozen,
     required this.canEdit,
+    required this.compact,
+    required this.motion,
+    required this.arrival,
   });
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    var index = 0;
     return RegisterPanel(
       icon: Icons.login_rounded,
       title: l10n.hrPresRegArrived,
@@ -62,12 +72,17 @@ class ArrivalsTimeline extends StatelessWidget {
                       ArrivalMoment.late => l10n.hrPresRegLateGroup,
                     }),
                     for (final row in group.rows)
-                      EtRiseIn(
+                      ArrivingRow(
                         key: ValueKey(row.member.id),
+                        id: row.member.id,
+                        status: row.status,
+                        landed: motion.hasLanded(row.member.id),
+                        delay: arrival?.call(index++) ?? Duration.zero,
                         child: ArrivalLine(
                           row: row,
                           frozen: frozen,
                           canEdit: canEdit,
+                          compact: compact,
                         ),
                       ),
                   ],

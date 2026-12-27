@@ -1,16 +1,21 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/et_motion.dart';
+import 'package:school_app_flutter/core/components/motion/et_rise_in.dart';
+import 'package:school_app_flutter/core/components/results/results_sticky_side.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/presence/domain/clock_time.dart';
 import 'package:school_app_flutter/core/presence/domain/presence_rules.dart';
 import 'package:school_app_flutter/core/presence/domain/presence_status.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/widgets/common/hr_segments.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/register/arrivals_board.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/absents_panel.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/arrivals_motion.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/arrivals_timeline.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/to_mark_panel.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_attendance_state.dart';
@@ -41,13 +46,30 @@ class ArrivalsView extends StatefulWidget {
 }
 
 class _ArrivalsViewState extends State<ArrivalsView> {
+  final _motion = ArrivalsMotion();
   _Tab _tab = _Tab.toMark;
   Timer? _minute;
+
+  /// L'écran vient de s'ouvrir : ses lignes arrivent en cascade, une fois.
+  bool _opening = true;
 
   @override
   void initState() {
     super.initState();
     _arm();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _opening = false);
+  }
+
+  @override
+  void didUpdateWidget(ArrivalsView old) {
+    super.didUpdateWidget(old);
+    final before = old.state;
+    final state = widget.state;
+    if (before.day != state.day || before.dayQuery != state.dayQuery) {
+      _motion.reset();
+    } else if (before.snapshot != state.snapshot) {
+      _motion.follow(state.register, reduced: etReduceMotion(context));
+    }
   }
 
   @override
@@ -76,6 +98,17 @@ class _ArrivalsViewState extends State<ArrivalsView> {
         : ArrivalNow.onTime;
   }
 
+  static Duration _cascade(int index) =>
+      etCascadeDelay(index, step: AppMotion.cascadeStagger);
+
+  void _moved() => setState(() {});
+
+  void _show(_Tab tab) => setState(() {
+    // L'onglet quitté se démonte : une ligne en route arrive tout de suite.
+    _motion.reset();
+    _tab = tab;
+  });
+
   @override
   Widget build(BuildContext context) {
     final state = widget.state;
@@ -87,43 +120,55 @@ class _ArrivalsViewState extends State<ArrivalsView> {
       schedule: state.snapshot.settings,
     );
     final tabs = widget.width < AppBreakpoints.hrRegisterTwoColumnsMin;
+    final compact = widget.width < AppBreakpoints.hrRegisterPhoneMax;
+    final arrival = _opening ? _cascade : null;
+    final waiting = {for (final row in board.toMark) row.member.id};
     final toMark = ToMarkPanel(
-      rows: board.toMark,
+      rows: [
+        for (final row in register.all)
+          if (waiting.contains(row.member.id) ||
+              _motion.isDeparting(row.member.id))
+            row,
+      ],
       register: register,
       now: _arrivalNow,
-      compact: widget.width < AppBreakpoints.hrRegisterPhoneMax,
+      compact: compact,
+      motion: _motion,
+      onMoved: _moved,
+      arrival: arrival,
     );
+    final landed = board.without(_motion.isOnItsWay);
     final arrived = ArrivalsTimeline(
-      board: board,
+      board: landed,
       start: state.snapshot.settings.start,
       frozen: register.frozen,
       canEdit: canEdit,
+      compact: widget.width < AppBreakpoints.hrRegisterArrivalActionsMin,
+      motion: _motion,
+      arrival: arrival,
     );
     final absents = AbsentsPanel(
-      rows: board.absents,
+      rows: landed.absents,
       frozen: register.frozen,
       canEdit: canEdit,
+      motion: _motion,
     );
     if (!tabs) {
-      return Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(flex: 10, child: toMark),
-          const SizedBox(width: AppSpacing.gridGap),
-          Expanded(
-            flex: 11,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                arrived,
-                if (board.absents.isNotEmpty) ...[
-                  const SizedBox(height: AppSpacing.gridGap),
-                  absents,
-                ],
-              ],
-            ),
-          ),
-        ],
+      return ResultsStickySide(
+        side: toMark,
+        sideWidth: (widget.width - AppSpacing.gridGap) * 10 / 21,
+        gap: AppSpacing.gridGap,
+        top: AppSpacing.lg,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            arrived,
+            if (landed.absents.isNotEmpty) ...[
+              const SizedBox(height: AppSpacing.gridGap),
+              EtRiseIn(child: absents),
+            ],
+          ],
+        ),
       );
     }
     return Column(
@@ -142,7 +187,7 @@ class _ArrivalsViewState extends State<ArrivalsView> {
         if (_tab == _Tab.toMark &&
             canEdit &&
             board.toMark.isNotEmpty &&
-            widget.width < AppBreakpoints.hrRegisterPhoneMax) ...[
+            compact) ...[
           const SizedBox(height: AppSpacing.sm),
           Text(
             AppLocalizations.of(context)!.hrPresRegSwipeHint,
@@ -167,7 +212,7 @@ class _ArrivalsViewState extends State<ArrivalsView> {
     return HrSegments<_Tab>(
       semanticsLabel: l10n.hrPresRegStatusA11y,
       selected: _tab,
-      onSelected: (value) => setState(() => _tab = value),
+      onSelected: _show,
       options: [
         tab(_Tab.toMark, l10n.hrPresRegToMark, board.toMark.length),
         tab(_Tab.arrived, l10n.hrPresRegArrived, board.arrivedCount),

@@ -192,6 +192,7 @@ class StaffAttendanceCommands {
           ? StaffAttendanceNoticeKind.justificationRemoved
           : StaffAttendanceNoticeKind.justified,
       name: row.member.displayName,
+      reason: justification?.reason,
     ),
   );
 
@@ -352,6 +353,9 @@ class StaffAttendanceCommands {
     },
     name: row.member.displayName,
     time: after.arrival,
+    lateMinutes: after.lateMinutes,
+    reason: after.justification?.reason,
+    isHourly: row.isHourly,
     before: [before],
   );
 

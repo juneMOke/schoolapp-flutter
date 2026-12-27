@@ -13,6 +13,7 @@ import 'package:school_app_flutter/features/hr_presence/presentation/widgets/reg
 import 'package:school_app_flutter/features/staff/domain/services/staff_day_register.dart';
 import 'package:school_app_flutter/features/staff/presentation/helpers/staff_attendance_labels.dart';
 import 'package:school_app_flutter/features/staff/presentation/helpers/staff_presence_view.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/attendance/register/staff_row_controls.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Le retard et la justification d'un agent de la liste, avec « Justifier »
@@ -26,6 +27,9 @@ class RegisterListDetail extends StatelessWidget {
     required this.row,
     required this.gestures,
   });
+
+  /// Les heures prestées d'un vacataire arrivé.
+  bool get showsHours => row.status.hasArrival && row.isHourly;
 
   @override
   Widget build(BuildContext context) {
@@ -64,24 +68,44 @@ class RegisterListDetail extends StatelessWidget {
               fontWeight: FontWeight.w600,
             ),
           ),
-        if (incident && gestures.canWrite)
-          OutlinedButton(
-            onPressed: () => unawaited(gestures.justify()),
-            style: OutlinedButton.styleFrom(
-              minimumSize: const Size(0, AppDimensions.minTouchTarget),
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-              foregroundColor: AppColors.financeInk,
-              textStyle: AppTypography.labelMedium,
-              side: const BorderSide(color: AppColors.border),
-              shape: const RoundedRectangleBorder(borderRadius: AppRadius.brSm),
+        if (incident && gestures.canWrite) _justify(l10n, tone),
+        if (showsHours)
+          SizedBox(
+            width: AppDimensions.hrPresRegHoursStepper,
+            child: StaffHoursStepper(
+              minutes: record?.workedMinutes,
+              onStep: gestures.adjustHours,
             ),
-            child: Text(l10n.hrPresRegJustify),
           ),
         PresenceRetryButton(
           row: row.presenceView(l10n),
           onRetry: gestures.retry,
         ),
       ],
+    );
+  }
+
+  /// Plein, à la teinte du statut, tant qu'un motif manque ; discret ensuite.
+  Widget _justify(AppLocalizations l10n, PresenceTone tone) {
+    final missing = row.record?.justification == null;
+    return OutlinedButton.icon(
+      onPressed: () => unawaited(gestures.justify()),
+      icon: const Icon(
+        Icons.description_outlined,
+        size: AppDimensions.hrInsightIconSize,
+      ),
+      label: Text(l10n.hrPresRegJustify),
+      style: OutlinedButton.styleFrom(
+        minimumSize: const Size(0, AppDimensions.minTouchTarget),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+        backgroundColor: missing ? tone.color : null,
+        foregroundColor: missing ? AppColors.textOnDark : AppColors.financeInk,
+        textStyle: AppTypography.labelMedium,
+        side: missing
+            ? BorderSide.none
+            : const BorderSide(color: AppColors.border),
+        shape: const RoundedRectangleBorder(borderRadius: AppRadius.brMd),
+      ),
     );
   }
 }

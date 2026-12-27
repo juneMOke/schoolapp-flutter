@@ -19308,17 +19308,57 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String hrPresRegToastCleared(String name) {
-    return '$name · à pointer';
-  }
-
-  @override
   String hrPresRegToastArrivedAt(String time) {
     return 'Arrivée à $time';
   }
 
   @override
   String get hrPresRegToastUndo => 'Annuler';
+
+  @override
+  String get hrPresRegLoading => 'Chargement du registre du jour';
+
+  @override
+  String hrPresRegToastLateAt(String time, int minutes) {
+    return 'Arrivée à $time ($minutes min)';
+  }
+
+  @override
+  String get hrPresRegToastUnjustified =>
+      'Non justifiée : compte dans la retenue du mois';
+
+  @override
+  String get hrPresRegToastSending => 'Envoi au serveur en cours';
+
+  @override
+  String get hrPresRegToastStored => 'Stocké sur la tablette';
+
+  @override
+  String get hrPresRegToastReportSending => 'Transmission au serveur en cours';
+
+  @override
+  String get hrPresRegToastReportStored =>
+      'Enregistré sur la tablette · envoi à la prochaine connexion';
+
+  @override
+  String get hrPresRegToastReopened => 'Rapport rouvert';
+
+  @override
+  String get hrPresRegToastReopenedDetail =>
+      'Les pointages sont de nouveau modifiables';
+
+  @override
+  String get hrPresRegToastFrozen => 'Rapport du jour validé';
+
+  @override
+  String get hrPresRegToastFrozenDetail =>
+      'Rouvrez le rapport pour modifier un pointage';
+
+  @override
+  String get hrPresRegToastJustified => 'Justification enregistrée';
+
+  @override
+  String get hrPresRegToastJustificationRemoved => 'Justification retirée';
 
   @override
   String get hrPresRegColAgent => 'Agent · heures';

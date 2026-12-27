@@ -58,6 +58,25 @@ class ArrivalsBoard extends Equatable {
   int get arrivedCount =>
       arrivals.fold(0, (count, group) => count + group.rows.length);
 
+  /// Les arrivées et les absents, moins ceux que [hidden] retient encore.
+  ArrivalsBoard without(bool Function(String memberId) hidden) => ArrivalsBoard(
+    toMark: toMark,
+    arrivals: [
+      for (final group in arrivals)
+        if (_keep(group.rows, hidden) case final rows when rows.isNotEmpty)
+          (moment: group.moment, rows: rows),
+    ],
+    absents: _keep(absents, hidden),
+  );
+
+  static List<StaffDayRow> _keep(
+    List<StaffDayRow> rows,
+    bool Function(String memberId) hidden,
+  ) => [
+    for (final row in rows)
+      if (!hidden(row.member.id)) row,
+  ];
+
   bool get isEmpty => toMark.isEmpty && arrivals.isEmpty && absents.isEmpty;
 
   /// Le statut d'abord : un retard posé sous un ancien réglage reste un
