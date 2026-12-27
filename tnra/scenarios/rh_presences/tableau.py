@@ -235,6 +235,6 @@ def tb12_erreurs(a):
         a.relais.repondre(code, r"GET .*/hr/attendance-stats", fois=20)
         try:
             ouvrir(a, TABLEAU, texte)
-            montre(a, "Ce matin") if code == 500 else cache(a, "Réessayer")
+            montre(a, "Réessayer") if code == 500 else cache(a, "Réessayer")
         finally:
             a.relais.retablir()

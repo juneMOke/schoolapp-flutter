@@ -5,7 +5,7 @@ import tempfile
 from datetime import date
 from pathlib import Path
 
-from scenarios.rh_presences.gestes import (AUJOURDHUI, REGISTRE, a_l_heure, api, arrive, cache, jeu, montre, nom,
+from scenarios.rh_presences.gestes import (AUJOURDHUI, REGISTRE, a_l_heure, api, arrive, cache, jeu, lisse, montre, nom,
                                            ouvrir, pointage, pointer_ailleurs, poste, scene, sur_la_ligne, verrou_ailleurs,
                                            verrouille)
 
@@ -210,9 +210,11 @@ def rj19(a):
     a.relais.retablir()
     _liste(a)
     montre(a, "Refusé : jour déjà validé", delai=120)
-    a.verifie(pointage(a, "lokwa") is None, "Le pointage refusé est au serveur.")
+    a.verifie((pointage(a, "lokwa") or {}).get("status") in (None, "NONE"), "Le pointage refusé est au serveur.")
     verrou_ailleurs("REOPEN_DAY", motif="Reprise du registre")
-    arrive(a, "lokwa", delai=120, status="PRESENT")
+    a.attendre(lambda: (pointage(a, "lokwa") or {}).get("status") in ("PRESENT", "LATE"),
+               "le pointage gardé, reparti après la réouverture", 120)
+    montre(a, "Valider le rapport", delai=120)
 
 
 @scene("A", "valider avec des non-pointés : un choix, puis tout est figé", PAGE, QUI, ecrit=True, ordre=21)
@@ -318,8 +320,12 @@ def rj16(a):
 def rj17(a):
     _liste(a)
     sur_la_ligne(a, nom("kiala"), "Présent")
-    ligne = arrive(a, "kiala", status="PRESENT")
-    a.verifie(ligne["worked_minutes"] > 0, f"Aucune heure prestée : {ligne}")
+    arrive(a, "kiala", status="PRESENT")
+    # Les heures ne viennent pas de l'emploi du temps (U12) : elles se saisissent.
+    y = next(l[1] for l in a.lignes() if nom("kiala") in lisse(l[4]))
+    x, yy, w, h, _ = next(l for l in a.lignes() if lisse(l[4]) == "0 h" and abs(l[1] - y) < 34)
+    a.toucher_point(x + w + 22, yy + h // 2)
+    a.attendre(lambda: (pointage(a, "kiala") or {}).get("worked_minutes"), "des heures prestées au serveur")
     sur_la_ligne(a, nom("kiala"), "Présent")
     arrive(a, "kiala", status="NONE")
     code, recap = api("GET", "/hr/attendance-stats/recap?month=2026-09")

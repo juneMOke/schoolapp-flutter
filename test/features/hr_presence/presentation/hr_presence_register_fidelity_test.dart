@@ -252,6 +252,32 @@ void main() {
       expect(tablet.saved.single.arrival?.wire, '07:14');
       await tester.pumpAndSettle();
     });
+
+    testWidgets('dit son motif en clair dans la liste détaillée aussi', (
+      tester,
+    ) async {
+      tablet.put(
+        _record(
+          'm-1',
+          PresenceStatus.present,
+          arrival: '07:14',
+          sync: RecordSyncState.failed,
+        ),
+      );
+      await pump(tester);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Liste détaillée'));
+      await tester.pumpAndSettle();
+
+      final retry = find.text('Envoi refusé — Réessayer');
+      expect(retry, findsOneWidget);
+      await tester.ensureVisible(retry);
+      await tester.tap(retry);
+      await tester.pump();
+      expect(tablet.saved.single.staffMemberId, 'm-1');
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    });
   });
 
   testWidgets('session expirée : « Se reconnecter » ferme la session', (
