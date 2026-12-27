@@ -8,6 +8,8 @@ import 'package:school_app_flutter/features/academic_year/presentation/bloc/acad
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_event.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_state.dart';
+import 'package:school_app_flutter/features/my_schools/domain/my_schools.dart';
+import 'package:school_app_flutter/features/my_schools/presentation/cubit/my_schools_cubit.dart';
 import 'package:school_app_flutter/features/splash/presentation/pages/splash_page.dart';
 import 'package:school_app_flutter/features/splash/presentation/widgets/eteelo_animated_symbol.dart';
 import 'package:school_app_flutter/features/splash/presentation/widgets/splash_error_view.dart';
@@ -22,6 +24,9 @@ class _MockAuthBloc extends MockBloc<AuthEvent, AuthState>
 class _MockAcademicYearContextBloc
     extends MockBloc<AcademicYearContextEvent, AcademicYearContextState>
     implements AcademicYearContextBloc {}
+
+class _MockMySchoolsCubit extends MockCubit<MySchoolsState>
+    implements MySchoolsCubit {}
 
 void main() {
   setUp(installCommonTestPluginMocks);
@@ -39,6 +44,7 @@ void main() {
     required Size size,
     AcademicYearContextState state = loadingState,
     double keyboardDp = 0,
+    MySchools? schools,
   }) async {
     // L'AuthBloc est requis depuis ADR-014 : la variante 403 offre une sortie
     // par déconnexion, sans quoi le routeur épingle l'appareil sur le splash.
@@ -59,6 +65,16 @@ void main() {
       Stream<AcademicYearContextState>.value(state),
       initialState: state,
     );
+
+    final mySchools = _MockMySchoolsCubit();
+    whenListen(
+      mySchools,
+      const Stream<MySchoolsState>.empty(),
+      initialState: MySchoolsState(
+        schools: schools == null ? null : Dated(schools),
+      ),
+    );
+    addTearDown(mySchools.close);
 
     tester.view.devicePixelRatio = 1.0;
     tester.view.physicalSize = size;
@@ -81,6 +97,8 @@ void main() {
           providers: [
             BlocProvider<AcademicYearContextBloc>.value(value: bloc),
             BlocProvider<AuthBloc>.value(value: authBloc),
+            if (schools != null)
+              BlocProvider<MySchoolsCubit>.value(value: mySchools),
           ],
           child: const SplashPage(),
         ),
@@ -221,5 +239,71 @@ void main() {
     await tester.pump();
 
     verify(() => blocs.auth.add(const AuthLogoutRequested())).called(1);
+  });
+
+  MySchools schoolsOf(int count, {bool isPlatform = false}) => MySchools(
+    isPlatform: isPlatform,
+    groupName: null,
+    schools: [
+      for (var i = 0; i < count; i++)
+        MySchool(
+          id: '$i',
+          name: 'École $i',
+          municipality: null,
+          province: null,
+          role: null,
+          title: null,
+          isDefault: false,
+          lastOpenedAt: null,
+        ),
+    ],
+  );
+
+  const notProvisioned = AcademicYearContextState(
+    status: AcademicYearContextLoadStatus.failure,
+    context: null,
+    schoolNotProvisioned: true,
+  );
+
+  for (final (name, state) in [
+    ('en panne', failureState),
+    ('à paramétrer', notProvisioned),
+  ]) {
+    testWidgets('école $name : plusieurs écoles, retour à leur liste', (
+      tester,
+    ) async {
+      final blocs = await pumpSplash(
+        tester,
+        size: const Size(360, 740),
+        state: state,
+        schools: schoolsOf(2),
+      );
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.text('Toutes mes écoles'));
+      verify(() => blocs.auth.add(const AuthSchoolListRequested())).called(1);
+    });
+  }
+
+  testWidgets('école en panne : l\'équipe revient aux écoles clientes', (
+    tester,
+  ) async {
+    await pumpSplash(
+      tester,
+      size: const Size(800, 900),
+      state: failureState,
+      schools: schoolsOf(1, isPlatform: true),
+    );
+    expect(find.text('Toutes les écoles clientes'), findsOneWidget);
+  });
+
+  testWidgets('école en panne : une seule école, pas de liste', (tester) async {
+    await pumpSplash(
+      tester,
+      size: const Size(800, 900),
+      state: failureState,
+      schools: schoolsOf(1),
+    );
+    expect(find.text('Réessayer'), findsOneWidget);
+    expect(find.text('Toutes mes écoles'), findsNothing);
   });
 }
