@@ -7783,6 +7783,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get statusAuthRequired => 'Reconnexion requise';
 
   @override
+  String get statusAccessRevoked => 'Accès retiré';
+
+  @override
   String get syncLastSyncJustNow => 'À l\'instant';
 
   @override
@@ -44000,6 +44003,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String treasuryTeamName(String name) {
+    return '$name (équipe ETEELO)';
+  }
+
+  @override
   String treasuryPromoterName(String name) {
     return '$name (promoteur)';
   }
@@ -44176,4 +44184,969 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get treasuryGoodToKnow =>
       'L\'école a une caisse par devise : une en dollars, une en francs congolais. Les montants en dollars et en francs ne sont jamais additionnés ni convertis. Changer le montant d\'une caisse existante crée un ajustement daté et motivé : le passé n\'est jamais réécrit. Les comptes bancaires et mobile money ne sont pas gérés dans cette version.';
+
+  @override
+  String get loginErrorNoSchool =>
+      'Aucune école n\'est ouverte à votre compte. Demandez à la direction de l\'école, ou à l\'équipe ETEELO, de vous ajouter.';
+
+  @override
+  String get msTitle => 'Mes écoles';
+
+  @override
+  String get msClientSchools => 'Écoles clientes';
+
+  @override
+  String get msSchoolsShort => 'Écoles';
+
+  @override
+  String get msDashboard => 'Tableau de bord';
+
+  @override
+  String get msTeam => 'Équipe ETEELO';
+
+  @override
+  String get msTeamScope => 'Équipe ETEELO · Suivi des écoles';
+
+  @override
+  String msHello(String name) {
+    return 'Bonjour, $name';
+  }
+
+  @override
+  String msGoodEvening(String name) {
+    return 'Bonsoir, $name';
+  }
+
+  @override
+  String get msAccessLead => 'Vous avez accès à ';
+
+  @override
+  String get msFollowLead => 'Vous suivez ';
+
+  @override
+  String msSchoolCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n écoles',
+      one: '1 école',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String msClientSchoolCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n écoles clientes',
+      one: '1 école cliente',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String msStudentCount(String count) {
+    return '$count élèves';
+  }
+
+  @override
+  String msSchoolYear(String year) {
+    return 'année scolaire $year';
+  }
+
+  @override
+  String msTodo(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n points à traiter',
+      one: '1 point à traiter',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String msTodoUrgent(int n, int urgent) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n points à traiter',
+      one: '1 point à traiter',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      urgent,
+      locale: localeName,
+      other: '$urgent urgents',
+      one: '1 urgent',
+    );
+    return '$_temp0, dont $_temp1';
+  }
+
+  @override
+  String get msStateActive => 'Active';
+
+  @override
+  String get msStateWatch => 'À surveiller';
+
+  @override
+  String get msStateStopped => 'À l\'arrêt';
+
+  @override
+  String msYou(String role) {
+    return 'Vous : $role';
+  }
+
+  @override
+  String get msLastOpened => 'Ouverte en dernier';
+
+  @override
+  String msPrincipal(String name) {
+    return 'Direction : $name';
+  }
+
+  @override
+  String get msStudents => 'Élèves';
+
+  @override
+  String msSinceStart(String delta) {
+    return '$delta depuis la rentrée';
+  }
+
+  @override
+  String get msRecovered => 'Recouvré';
+
+  @override
+  String get msRegister => 'Caisse';
+
+  @override
+  String get msRegisterClosedYesterday => 'Clôturée hier';
+
+  @override
+  String msRegisterClosedOn(String date) {
+    return 'Clôturée le $date';
+  }
+
+  @override
+  String msRegisterOpenOn(String date) {
+    return 'Du $date ouverte';
+  }
+
+  @override
+  String get msLastEntry => 'Dernière saisie';
+
+  @override
+  String get msNothingTodo => 'Rien à traiter';
+
+  @override
+  String msMore(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'et $n autres',
+      one: 'et 1 autre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get msSheet => 'Fiche';
+
+  @override
+  String get msEnter => 'Entrer';
+
+  @override
+  String get msEntering => 'Ouverture…';
+
+  @override
+  String msFiguresOn(String date) {
+    return 'Chiffres du $date';
+  }
+
+  @override
+  String get msSignOut => 'Se déconnecter';
+
+  @override
+  String get msSwitchSchool => 'Changer d\'école';
+
+  @override
+  String get msSearchSchool => 'Rechercher une école';
+
+  @override
+  String get msAllMine => 'Toutes mes écoles';
+
+  @override
+  String get msAllClients => 'Toutes les écoles clientes';
+
+  @override
+  String get msCurrentSchool => 'école ouverte';
+
+  @override
+  String get msEmptyTitle => 'Aucune école ne vous est rattachée';
+
+  @override
+  String get msEmptyBody =>
+      'Votre compte n\'a encore accès à aucune école. Demandez à la direction de l\'école, ou à l\'équipe ETEELO, de vous ajouter.';
+
+  @override
+  String get msEmptyTeamTitle => 'Aucune école cliente pour l\'instant';
+
+  @override
+  String get msEmptyTeamBody =>
+      'Créez la première école : l\'assistant vous guide de l\'identité de l\'école jusqu\'à son activation.';
+
+  @override
+  String get msNewSchool => 'Nouvelle école';
+
+  @override
+  String get msMotto => 'eteyelo · l\'école en lingala';
+
+  @override
+  String get msErrorNetwork =>
+      'Vos écoles n\'ont pas pu être chargées. Vérifiez la connexion.';
+
+  @override
+  String get msErrorSession =>
+      'Votre session a expiré. Reconnectez-vous pour voir vos écoles.';
+
+  @override
+  String get msErrorForbidden =>
+      'Votre compte n\'a pas accès à la liste de vos écoles.';
+
+  @override
+  String get msErrorServer =>
+      'Le serveur n\'a pas pu donner vos écoles. Réessayez dans un instant.';
+
+  @override
+  String get msOpenNotOnDevice =>
+      'Pas de connexion. Cette école n\'a jamais été ouverte sur cet appareil : ouvrez-la une première fois en ligne.';
+
+  @override
+  String get msOpenRevoked =>
+      'Vous n\'avez plus accès à cette école. Vos saisies restent sur cet appareil.';
+
+  @override
+  String get msOpenFailed => 'L\'école n\'a pas pu s\'ouvrir. Réessayez.';
+
+  @override
+  String get msRequestDropped =>
+      'L\'école a changé. Cette opération n\'a pas été envoyée.';
+
+  @override
+  String get msPendingTitle => 'Saisies pas encore envoyées';
+
+  @override
+  String msPendingBody(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          '$n saisies de cette école ne sont pas encore envoyées. Elles partiront quand vous reviendrez dans l\'école.',
+      one:
+          '1 saisie de cette école n\'est pas encore envoyée. Elle partira quand vous reviendrez dans l\'école.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get msPendingLeave => 'Quitter l\'école';
+
+  @override
+  String get msPendingStay => 'Rester';
+
+  @override
+  String msRole(String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'DIRECTOR': 'Directeur',
+      'SECRETARY': 'Secrétaire',
+      'ACCOUNTANT': 'Comptable',
+      'ACADEMIC_ADMIN': 'Conseiller pédagogique',
+      'DISCIPLINE_SUPERVISOR': 'Discipline',
+      'TEACHER': 'Enseignant',
+      'GRADE_CLERK': 'Saisie des notes',
+      'SUPER_ADMIN': 'Équipe ETEELO',
+      'PARENT': 'Parent',
+      'STUDENT': 'Élève',
+      'other': '$role',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String msIssueNoActivity(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n jours',
+      one: '1 jour',
+    );
+    return 'Aucune saisie depuis $_temp0';
+  }
+
+  @override
+  String get msIssueNoActivityNever => 'Aucune saisie';
+
+  @override
+  String get msIssueNoActivityBody => 'Appeler la direction.';
+
+  @override
+  String msIssueIncident(String date) {
+    return 'Incident grave signalé le $date';
+  }
+
+  @override
+  String msIssueIncidents(int n) {
+    return '$n incidents graves sans décision';
+  }
+
+  @override
+  String get msIssueIncidentBody =>
+      'Dossier disciplinaire ouvert, sans décision.';
+
+  @override
+  String msIssueRegister(String date) {
+    return 'Caisse du $date non clôturée';
+  }
+
+  @override
+  String get msIssueRegisterBody =>
+      'Les encaissements de la journée ne sont pas arrêtés.';
+
+  @override
+  String msIssuePayroll(String month) {
+    return 'Paie de $month non versée';
+  }
+
+  @override
+  String msIssuePayrollBody(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n agents en attente.',
+      one: '1 agent en attente.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String msIssueRecovery(int percent) {
+    return 'Recouvrement à $percent %';
+  }
+
+  @override
+  String msIssueRecoveryBody(int threshold) {
+    return 'Sous le seuil de $threshold %.';
+  }
+
+  @override
+  String msIssueExpenses(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n dépenses à valider',
+      one: '1 dépense à valider',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get msIssueExpensesBody => 'En attente de la direction.';
+
+  @override
+  String msIssueReportCards(String stage) {
+    return 'Bulletins prêts, non scellés : $stage';
+  }
+
+  @override
+  String get msIssueReportCardsBody => 'Toutes les notes sont saisies.';
+
+  @override
+  String msIssueGrades(int percent) {
+    return 'Notes de l\'examen : $percent % saisies';
+  }
+
+  @override
+  String msIssueGradesBody(String stage) {
+    return '$stage : examens en cours de saisie.';
+  }
+
+  @override
+  String get msPeriodLabel => 'Période des encaissements';
+
+  @override
+  String get msPeriodSinceStart => 'Depuis la rentrée';
+
+  @override
+  String get msNoConversion =>
+      'Dollars et francs sont toujours comptés à part, sans conversion.';
+
+  @override
+  String get msTodoTitle => 'À traiter dans vos écoles';
+
+  @override
+  String msTodoLead(String points, String schools) {
+    return '$points dans $schools, du plus urgent au moins urgent. « Ouvrir » vous emmène directement sur la bonne page.';
+  }
+
+  @override
+  String get msTodoNone => 'Rien à traiter dans vos écoles.';
+
+  @override
+  String get msTodoNoneHere => 'Rien à traiter dans cette catégorie.';
+
+  @override
+  String msPoints(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n points',
+      one: '1 point',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get msThemeAll => 'Tout';
+
+  @override
+  String get msThemeMoney => 'Argent';
+
+  @override
+  String get msThemePedagogy => 'Pédagogie';
+
+  @override
+  String get msThemeUsage => 'Usage';
+
+  @override
+  String get msThemeStudents => 'Élèves';
+
+  @override
+  String get msThemeStaff => 'Personnel';
+
+  @override
+  String get msOpen => 'Ouvrir';
+
+  @override
+  String msOpenIn(String what, String school) {
+    return 'Ouvrir : $what, $school';
+  }
+
+  @override
+  String msSeeMore(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Voir les $n autres',
+      one: 'Voir l\'autre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get msSeeLess => 'Réduire';
+
+  @override
+  String get msEnrolled => 'Élèves inscrits';
+
+  @override
+  String msVsStart(String delta) {
+    return '$delta élèves vs la rentrée';
+  }
+
+  @override
+  String msAgentsIn(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'agents dans $n écoles',
+      one: 'agents dans 1 école',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String msCollectedIn(String period) {
+    return 'Encaissé en $period';
+  }
+
+  @override
+  String get msCollectedSinceStart => 'Encaissé depuis la rentrée';
+
+  @override
+  String msUpTo(String month, String day) {
+    return '$month (au $day)';
+  }
+
+  @override
+  String get msCollectedNote => 'Frais scolaires et boutique';
+
+  @override
+  String get msOutstanding => 'Reste à percevoir';
+
+  @override
+  String get msOutstandingNote => 'Frais échus, non payés';
+
+  @override
+  String get msTills => 'Solde des caisses';
+
+  @override
+  String msTillsOpen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n caisses non clôturées',
+      one: '1 caisse non clôturée',
+      zero: 'Toutes les caisses sont clôturées',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get msCompareTitle => 'Comparer les écoles';
+
+  @override
+  String get msCompareLead =>
+      'Une ligne par école, une colonne par indicateur. La couleur dit si la valeur est bonne, à surveiller ou en alerte par rapport au seuil. Touchez une case pour ouvrir la page dans l\'école ; le nom pour sa fiche.';
+
+  @override
+  String get msLevelGood => 'Bon';
+
+  @override
+  String get msLevelWatch => 'À surveiller';
+
+  @override
+  String get msLevelAlert => 'Alerte';
+
+  @override
+  String get msLevelNone => 'Sans seuil';
+
+  @override
+  String get msSeeThresholds => 'Voir les seuils';
+
+  @override
+  String get msHideThresholds => 'Masquer les seuils';
+
+  @override
+  String msThresholdLine(String name, String good, String alert) {
+    return '$name : bon dès $good %, alerte sous $alert %.';
+  }
+
+  @override
+  String get msThresholdStudents => 'Présence des élèves';
+
+  @override
+  String get msThresholdStaff => 'Présence du personnel';
+
+  @override
+  String get msColSchool => 'École';
+
+  @override
+  String get msColHeadcount => 'Effectif';
+
+  @override
+  String msColCollected(String currency) {
+    return 'Encaissé $currency';
+  }
+
+  @override
+  String get msColTills => 'Caisses';
+
+  @override
+  String get msColExpenses => 'Dépenses';
+
+  @override
+  String get msColPresence => 'Présence';
+
+  @override
+  String get msColPayroll => 'Paie';
+
+  @override
+  String msColPayrollOf(String month) {
+    return 'Paie de $month';
+  }
+
+  @override
+  String get msColGrades => 'Notes saisies';
+
+  @override
+  String get msColSuccess => 'Réussite';
+
+  @override
+  String get msColIncidents => 'Incidents';
+
+  @override
+  String get msAll => 'Ensemble';
+
+  @override
+  String msAllNote(String schools) {
+    return '$schools · taux pondérés';
+  }
+
+  @override
+  String msDue(String amounts) {
+    return '$amounts dus';
+  }
+
+  @override
+  String msPerStudent(String amount) {
+    return '$amount par élève';
+  }
+
+  @override
+  String get msInFrancs => 'frais en francs';
+
+  @override
+  String get msTillOpen => 'Ouverte';
+
+  @override
+  String get msTillsClosed => 'Clôturées';
+
+  @override
+  String msSince(String date) {
+    return 'depuis le $date';
+  }
+
+  @override
+  String get msYesterdayEvening => 'hier soir';
+
+  @override
+  String msOn(String date) {
+    return 'le $date';
+  }
+
+  @override
+  String msOpenCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n ouvertes',
+      one: '1 ouverte',
+      zero: 'toutes clôturées',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get msThisMonth => 'ce mois';
+
+  @override
+  String msStaffCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n agents',
+      one: '1 agent',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get msPaid => 'Versée';
+
+  @override
+  String get msUnpaid => 'Non versée';
+
+  @override
+  String msUnpaidStaff(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n agents en attente',
+      one: '1 agent en attente',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String msOpenIncidents(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n ouverts',
+      one: '1 ouvert',
+      zero: 'aucun ouvert',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String msDaysAgo(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'il y a $n jours',
+      one: 'il y a 1 jour',
+      zero: 'aujourd\'hui',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String msSortBy(String column) {
+    return 'Trier par $column';
+  }
+
+  @override
+  String get msGridHint =>
+      'Faites glisser la grille vers la gauche pour voir les autres colonnes.';
+
+  @override
+  String get msNextColumns => 'Colonnes suivantes';
+
+  @override
+  String get msCurvesTitle => 'Encaissements mois par mois';
+
+  @override
+  String msCurvesLead(String split, String month) {
+    return '$split. $month est en cours (pointillé) ; la légende donne le total depuis la rentrée. Survolez ou touchez un mois pour lire les valeurs.';
+  }
+
+  @override
+  String get msBySchool => 'Par école';
+
+  @override
+  String get msByProvince => 'Par province éducationnelle';
+
+  @override
+  String get msNoProvince => 'Province non précisée';
+
+  @override
+  String get msDollars => 'Dollars';
+
+  @override
+  String get msFrancs => 'Francs';
+
+  @override
+  String get msNoCollection => 'Aucun encaissement dans cette monnaie.';
+
+  @override
+  String get msRecoveryTitle => 'Recouvrement par école';
+
+  @override
+  String msRecoveryLead(String good) {
+    return 'Part des frais échus déjà payés. Le trait marque l\'objectif de $good %.';
+  }
+
+  @override
+  String get msSuccessTitle => 'Réussite par école';
+
+  @override
+  String get msSuccessLead =>
+      'Élèves à 50 % ou plus, jusqu\'à la dernière étape scellée.';
+
+  @override
+  String msWithoutSealed(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n écoles sans étape scellée.',
+      one: '1 école sans étape scellée.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get msNoValue => 'Aucune valeur pour l\'instant.';
+
+  @override
+  String get msSheetTitle => 'Fiche de l\'école';
+
+  @override
+  String get msSheetPrincipal => 'Direction de l\'école';
+
+  @override
+  String get msCallShort => 'Appeler';
+
+  @override
+  String msCall(String phone) {
+    return 'Appeler $phone';
+  }
+
+  @override
+  String get msSheetNothing => 'Aucun point en attente dans cette école.';
+
+  @override
+  String get msSheetPeople => 'Élèves et personnel';
+
+  @override
+  String msSheetPresence(String percent) {
+    return 'présence $percent %';
+  }
+
+  @override
+  String msSheetBars(String currency) {
+    return 'Encaissements en $currency, par mois';
+  }
+
+  @override
+  String msSheetDue(String amounts) {
+    return 'Reste à percevoir : $amounts';
+  }
+
+  @override
+  String get msSheetExpenses => 'Dépenses du mois';
+
+  @override
+  String get msSheetAttendance => 'Présence des élèves ce mois';
+
+  @override
+  String msSheetGrades(String stage) {
+    return 'Notes de l\'examen : $stage';
+  }
+
+  @override
+  String get msSheetGradesPlain => 'Notes de l\'examen';
+
+  @override
+  String msSheetEntered(String percent) {
+    return '$percent % saisies';
+  }
+
+  @override
+  String get msSheetSealed => 'Dernière étape scellée';
+
+  @override
+  String get msSheetIncidents => 'Incidents ce mois';
+
+  @override
+  String get msSheetUsage => 'Usage de l\'app';
+
+  @override
+  String get msClose => 'Fermer';
+
+  @override
+  String get msEnterSchool => 'Entrer dans l\'école';
+
+  @override
+  String get msSearchHint => 'Rechercher une école, une commune, un directeur';
+
+  @override
+  String get msClearSearch => 'Effacer la recherche';
+
+  @override
+  String get msProvince => 'Province éducationnelle';
+
+  @override
+  String get msAllProvinces => 'Toutes les provinces';
+
+  @override
+  String get msSort => 'Trier par';
+
+  @override
+  String get msSortName => 'Nom';
+
+  @override
+  String get msSortHeadcount => 'Nombre d\'élèves';
+
+  @override
+  String get msSortIdle => 'Sans activité récente';
+
+  @override
+  String get msLayoutCards => 'Cartes';
+
+  @override
+  String get msLayoutList => 'Liste';
+
+  @override
+  String get msStateAll => 'Toutes';
+
+  @override
+  String get msColTodo => 'Points à traiter';
+
+  @override
+  String get msColTodoShort => 'À traiter';
+
+  @override
+  String get msNothing => 'Rien';
+
+  @override
+  String get msNoMatchTitle => 'Aucune école ne correspond';
+
+  @override
+  String get msNoMatchBody => 'Modifiez la recherche ou les filtres.';
+
+  @override
+  String get msClearFilters => 'Effacer les filtres';
+
+  @override
+  String msRange(String from, String to, String total) {
+    return '$from–$to sur $total écoles';
+  }
+
+  @override
+  String msRecoveredShare(String rates) {
+    return '$rates recouvré';
+  }
+
+  @override
+  String get msAdminister => 'Administrer';
+
+  @override
+  String get msNewSchoolLead =>
+      'L\'école et sa direction. L\'assistant de configuration s\'ouvre ensuite.';
+
+  @override
+  String get msNewSchoolHead => 'Direction de l\'école';
+
+  @override
+  String get msNewSchoolLastName => 'Nom';
+
+  @override
+  String get msNewSchoolFirstName => 'Prénom';
+
+  @override
+  String get msNewSchoolEmail => 'E-mail de connexion';
+
+  @override
+  String get msNewSchoolPassword => 'Mot de passe provisoire';
+
+  @override
+  String get msNewSchoolPasswordHint =>
+      '8 caractères au moins. Un compte qui existe déjà garde le sien.';
+
+  @override
+  String get msNewSchoolCreate => 'Créer l\'école';
+
+  @override
+  String get msNewSchoolRefused =>
+      'L\'école n\'a pas été créée. Vérifiez les informations saisies.';
+
+  @override
+  String get msNewSchoolForbidden => 'Votre compte ne peut pas créer d\'école.';
+
+  @override
+  String get msNewSchoolUnsure =>
+      'La réponse du serveur n\'est pas arrivée. Vérifiez la liste avant de recommencer : l\'école existe peut-être déjà.';
+
+  @override
+  String msTeamStates(int active, int watch, int stopped) {
+    String _temp0 = intl.Intl.pluralLogic(
+      active,
+      locale: localeName,
+      other: '$active actives',
+      one: '1 active',
+    );
+    return '$_temp0 · $watch à surveiller · $stopped à l\'arrêt';
+  }
+
+  @override
+  String msHoursAgo(int n) {
+    return 'il y a $n h';
+  }
+
+  @override
+  String get msYesterday => 'hier';
+
+  @override
+  String get msJustNow => 'à l\'instant';
+
+  @override
+  String msEntryWhen(String when) {
+    return 'saisie $when';
+  }
+
+  @override
+  String msTodoCount(int n) {
+    return '$n à traiter';
+  }
 }

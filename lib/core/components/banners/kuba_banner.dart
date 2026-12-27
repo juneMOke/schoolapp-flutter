@@ -26,6 +26,9 @@ class KubaBanner extends StatelessWidget {
   /// La marge de chaque côté ; 16 par défaut.
   final double side;
 
+  /// La marge du bas ; 16 par défaut, 0 quand des onglets touchent le bord.
+  final double bottom;
+
   const KubaBanner({
     super.key,
     required this.child,
@@ -33,6 +36,7 @@ class KubaBanner extends StatelessWidget {
     this.stripe = true,
     this.goldFilet = false,
     this.side = AppSpacing.lg,
+    this.bottom = AppSpacing.lg,
   });
 
   @override
@@ -88,7 +92,7 @@ class KubaBanner extends StatelessWidget {
               side,
               AppSpacing.lg,
               side,
-              AppSpacing.lg + (stripe ? AppDimensions.kubaBannerStripe : 0),
+              bottom + (stripe ? AppDimensions.kubaBannerStripe : 0),
             ),
             child: child,
           ),

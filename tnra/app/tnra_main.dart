@@ -13,6 +13,9 @@ import 'package:school_app_flutter/core/capture/captured_document.dart';
 import 'package:school_app_flutter/core/capture/document_capture_gateway.dart';
 import 'package:school_app_flutter/core/capture/document_capture_policy.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
+import 'package:school_app_flutter/core/offline/outbox_dao.dart';
+import 'package:school_app_flutter/features/auth/data/services/auth_session_manager.dart';
+import 'package:school_app_flutter/features/auth/data/services/token_storage_service.dart';
 import 'package:school_app_flutter/main.dart';
 // ignore: depend_on_referenced_packages
 import 'package:url_launcher_platform_interface/link.dart';
@@ -200,6 +203,16 @@ Future<void> _tapAt(Offset local) async {
   await Future<void>.delayed(const Duration(milliseconds: 500));
 }
 
+/// Le compte et l'école que porte un jeton, ou rien.
+Map<String, Object?>? _claims(String? token) {
+  final parts = (token ?? '').split('.');
+  if (parts.length != 3) return null;
+  final json =
+      jsonDecode(utf8.decode(base64Url.decode(base64Url.normalize(parts[1]))))
+          as Map<String, dynamic>;
+  return {'uid': json['uid'], 'ecole': json['schoolId']};
+}
+
 String _r(Rect r) =>
     '${r.left.round()},${r.top.round()} ${r.width.round()}x${r.height.round()}';
 
@@ -319,6 +332,28 @@ Future<String> _handle(String path, Map<String, String> q) async {
       final bytes = await img.toByteData(format: ui.ImageByteFormat.png);
       await File(q['path']!).writeAsBytes(bytes!.buffer.asUint8List());
       return '${img.width}x${img.height}';
+    // Une souris qui passe sans appuyer : survols de carte et de grille.
+    case '/survol':
+      GestureBinding.instance.handlePointerEvent(
+        PointerHoverEvent(
+          device: _mouse,
+          position: _root.localToGlobal(Offset(d('x'), d('y'))),
+        ),
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+      return 'ok';
+    // Qui travaille, dans quelle école, avec le jeton de quelle école : la base
+    // de l'appareil est chiffrée. Le jeton lui-même ne sort pas.
+    case '/session':
+      final manager = getIt<AuthSessionManager>();
+      final session = await getIt<TokenStorageService>().readAuthSession();
+      final open = manager.openSchoolId;
+      return jsonEncode({
+        'ecole': open,
+        'jeton': _claims(session?.accessToken),
+        'attente': open == null ? 0 : await getIt<OutboxDao>().pendingCount(),
+        'erreurs': open == null ? 0 : await getIt<OutboxDao>().errorCount(),
+      });
     // Les squelettes ne bougent pas, animations coupées : seul l'arbre les
     // distingue d'une page finie.
     case '/skeletons':

@@ -12,7 +12,8 @@ import 'package:school_app_flutter/features/auth/presentation/tab_session/tab_se
 /// stockage de la session.
 ///
 /// - Cet onglet se connecte ou se déconnecte : il l'annonce.
-/// - Un autre se déconnecte, ou y connecte un AUTRE agent : cet onglet revient
+/// - Un autre se déconnecte, ou y connecte un AUTRE agent, ou y ouvre une
+///   AUTRE école (un seul jeu de jetons pour tous les onglets) : il revient
 ///   à la connexion ([AuthSessionEndedElsewhere]) — sans quoi il garderait à
 ///   l'écran les données de la session précédente, en signant ses requêtes
 ///   avec le jeton du nouvel agent.
@@ -64,10 +65,15 @@ class _TabSessionSyncState extends State<TabSessionSync> {
     if (!mounted || message == null) return;
     final auth = context.read<AuthBloc>();
     final current = auth.state;
-    if (current.status != AuthStatus.authenticated) return;
+    if (!current.isSignedIn) return;
     final endsHere = switch (message) {
       TabSignedOut() => true,
-      TabSignedIn(:final userId) => userId != current.user?.id,
+      TabSignedIn(:final userId, :final schoolId) =>
+        userId != current.user?.id ||
+            // Devant la liste des écoles, aucune n'est à l'écran.
+            (current.status == AuthStatus.authenticated &&
+                schoolId != null &&
+                schoolId != current.user?.schoolId),
     };
     if (!endsHere) return;
     _endedElsewhere = true;
@@ -76,10 +82,16 @@ class _TabSessionSyncState extends State<TabSessionSync> {
 
   void _announce(BuildContext context, AuthState state) {
     final user = state.user;
-    if (state.status == AuthStatus.authenticated && user != null) {
+    if (state.isSignedIn && user != null) {
       _hadSession = true;
       _endedElsewhere = false;
-      _channel.post(TabSignedIn(user.id).encode());
+      // Sur la liste, aucune école n'est ouverte : rien à dire aux onglets du
+      // même agent, mais ceux d'un autre doivent sortir.
+      if (state.status == AuthStatus.choosingSchool) {
+        _channel.post(TabSignedIn(user.id).encode());
+        return;
+      }
+      _channel.post(TabSignedIn(user.id, schoolId: user.schoolId).encode());
       return;
     }
     if (state.status != AuthStatus.unauthenticated || !_hadSession) return;
@@ -97,8 +109,7 @@ class _TabSessionSyncState extends State<TabSessionSync> {
     // s'annonce pas.
     listenWhen: (previous, current) =>
         previous.status != current.status &&
-        (current.status == AuthStatus.authenticated ||
-            current.status == AuthStatus.unauthenticated),
+        (current.isSignedIn || current.status == AuthStatus.unauthenticated),
     listener: _announce,
     child: widget.child,
   );

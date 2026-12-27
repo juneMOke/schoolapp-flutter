@@ -116,9 +116,12 @@ class FinancePullRepositoryImpl implements FinancePullRepository {
   /// cycle en attente n'est pas parti, il satisfait tous les arrivants, qui s'y
   /// coalescent. Les cycles surnuméraires ne coûtent qu'un 304.
   Future<Either<Failure, FinancePullOutcome>> _guarded(
-    String resource,
+    String pulled,
     Future<Either<Failure, FinancePullOutcome>> Function() cycle,
   ) {
+    // La file est celle d'UNE école : coalescé sur un cycle de l'école quittée,
+    // l'arrivant recevrait l'arrêt d'un travail qui n'est pas le sien.
+    final resource = '${_currentUser?.generation}|$pulled';
     // Un cycle est programmé mais pas encore parti → il lira le curseur après
     // nous : il fait l'affaire.
     final queued = _queued[resource];

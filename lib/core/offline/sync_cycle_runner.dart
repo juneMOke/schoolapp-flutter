@@ -128,6 +128,12 @@ class SyncCycleRunner {
   /// cache, et donc la seule que consulte [isFullCycleDue].
   int? _lastPullAtMs;
 
+  /// L'école se ferme : l'âge du cache et les reprises étaient les siens.
+  void forgetStamps() {
+    _lastCycleAttemptAtMs = null;
+    _lastPullAtMs = null;
+  }
+
   /// Dernière tentative de cycle, pour la politique de reprise de l'appelant.
   int? get lastCycleAttemptAtMs => _lastCycleAttemptAtMs;
 

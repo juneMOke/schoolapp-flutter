@@ -740,6 +740,25 @@ void main() {
     );
 
     test(
+      "accès à l'école retiré → le statut le dit, pas « Reconnexion »",
+      () async {
+        when(() => probe.canAuthenticate()).thenAnswer((_) async => false);
+        when(() => outbox.pendingCount()).thenAnswer((_) async => 2);
+        final cubit = SyncStatusCubit(
+          outbox: outbox,
+          connectivity: connectivity,
+          syncEngine: syncEngine,
+          syncMetaDao: syncMetaDao,
+          credentialsProbe: probe,
+          isAccessRevoked: () => true,
+        );
+        await pumpEventQueue();
+        expect(cubit.state.status, SyncStatus.accessRevoked);
+        await cubit.close();
+      },
+    );
+
+    test(
       'sans jetons + écritures en attente → authRequired, AUCUN flush ni pull',
       () async {
         when(() => probe.canAuthenticate()).thenAnswer((_) async => false);

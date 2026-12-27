@@ -45,7 +45,8 @@ class WebOnlineGate extends StatefulWidget {
     SyncStatus.offline => true,
     SyncStatus.synced ||
     SyncStatus.partiallySynced ||
-    SyncStatus.authRequired => state.hasHeldWork,
+    SyncStatus.authRequired ||
+    SyncStatus.accessRevoked => state.hasHeldWork,
   };
 
   @override

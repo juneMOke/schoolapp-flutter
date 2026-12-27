@@ -11,6 +11,10 @@ class AppConstants {
 
   static const String loginEndpoint = '/api/v1/auth/login';
   static const String refreshEndpoint = '/api/v1/auth/refresh';
+  static const String switchSchoolEndpoint = '/api/v1/auth/switch-school';
+  static const String mySchoolsEndpoint = '/api/v1/my-schools';
+  static const String mySchoolsDashboardEndpoint =
+      '/api/v1/my-schools/dashboard';
   static const String generateOtpEndpoint = '/api/v1/auth/otp/generate';
   static const String validateOtpEndpoint = '/api/v1/auth/otp/validate';
   static const String resetPasswordEndpoint = '/api/v1/auth/reset-password';
@@ -176,6 +180,7 @@ class AppConstants {
   /// Identité de l'établissement. L'identifiant du chemin est confronté à celui
   /// du jeton : un écart rend **403**, pas 404 — toujours passer le `schoolId`
   /// de la session en cours.
+  static const String schoolsEndpoint = '/api/v1/schools';
   static const String schoolByIdEndpoint = '/api/v1/schools/{schoolId}';
 
   /// La règle « en ordre » présélectionnée par l'école (Recouvrement v3,
@@ -1286,7 +1291,11 @@ class AppConstants {
   // que l'on choisit de retenir avant la clôture (locale), et
   // `staff_attendance_documents`, la pièce jointe d'une justification. Aucune
   // reprise. Palier d'école.
-  static const int offlineDbSchemaVersion = 215;
+  //
+  // v216 (2026-12-27) : un compte, plusieurs écoles — `auth_local_membership`
+  // (rôle et droits par école) et `auth_local_session.school_id`. Palier de
+  // l'APPAREIL ; chaque compte connu reçoit la ligne de son école.
+  static const int offlineDbSchemaVersion = 216;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.

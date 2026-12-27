@@ -32,6 +32,8 @@ def charger():
 def choisir(scenarios, args):
     if "--lecture" in args:
         scenarios = [s for s in scenarios if not s.ecrit]
+    if "--ecriture" in args:
+        scenarios = [s for s in scenarios if s.ecrit]
     modules = [a.removeprefix("--module=") for a in args if a.startswith("--module=")]
     if modules:
         scenarios = [s for s in scenarios if s.module in modules]
@@ -119,6 +121,33 @@ figure{{margin:.5rem 0;width:320px}}img{{width:100%;border:1px solid #ccc}}figca
 <p>{len(resultats)} scénarios joués le {datetime.now():%d/%m/%Y à %H:%M} · serveur {e(serveur)}</p>{"".join(corps)}</html>""")
 
 
+def explorer(appli, args):
+    """La scène reste ouverte. Écrire des noms dans `jouer` (à côté des
+    rapports) déroule ces scénarios, relus sur le disque : on corrige, on rejoue."""
+    demande = RAPPORTS.parent / "jouer"
+    demande.unlink(missing_ok=True)
+    print(f"Application prête : {appli.url} (textes : curl {appli.url}texts). Ctrl+C pour finir.\n"
+          f"Rejouer : echo SE3 > {demande}", flush=True)
+    while True:
+        time.sleep(0.5)
+        if not demande.exists():
+            continue
+        # Un scénario par ligne ; le module reste celui de la commande.
+        mots = [m for m in demande.read_text().splitlines() if m]
+        demande.unlink()
+        for nom in [m for m in sys.modules if m.split(".")[0] == "scenarios"]:
+            del sys.modules[nom]
+        try:
+            global SCENARIOS
+            from scenarios import SCENARIOS
+            for s in choisir(charger(), [a for a in args if a.startswith("--module=")] + mots):
+                r = jouer(appli, s)
+                print(f"{'✗' if r['probleme'] else '✓'} {s.nom} ({r['secondes']} s)\n{r['probleme'] or ''}", flush=True)
+        except Exception:
+            traceback.print_exc()
+        print("— fini —", flush=True)
+
+
 def main(args):
     scenarios = choisir(charger(), args)
     if "--accepter" in args:
@@ -134,9 +163,7 @@ def main(args):
         appli.relais = Relais(int(port), int(os.environ["TNRA_PORT_SERVEUR"]))
     appli.demarree()
     if "--explorer" in args:
-        print(f"Application prête : {appli.url} (textes : curl {appli.url}texts). Ctrl+C pour finir.")
-        while True:
-            time.sleep(60)
+        return explorer(appli, args)
     if not scenarios:
         sys.exit("Aucun scénario ne correspond.")
     resultats = []

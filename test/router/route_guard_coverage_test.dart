@@ -47,6 +47,9 @@ void main() {
         'fiche d\'une vente de la boutique — gardée, comme le tableau de bord '
         'qui l\'ouvre, par son second segment ; sous un autre sous-menu, '
         '`BoutiqueSaleRoutes` la ramène à l\'écran',
+    '/ecoles':
+        '« Mes écoles » — hors de toute école : le serveur n\'y rend que '
+        'celles du compte, et le routeur n\'y mène qu\'une session ouverte',
     '/dev/components': 'galerie de composants, kDebugMode uniquement',
     '/dev/ticket-print': 'banc de calage thermique, kDebugMode uniquement',
     '/ressources-humaines/fichier-du-personnel':

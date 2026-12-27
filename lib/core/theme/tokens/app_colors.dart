@@ -1745,4 +1745,27 @@ class AppColors {
   static const depDayOpen = Color(0xFFEFF5F9);
   static const depDayTrack = Color(0xFFEDEFF1);
   static const depFilterOn = Color(0xFFE9F1F6);
+
+  // « Mes écoles » — la couleur d'IDENTITÉ d'une école : début et fin du
+  // dégradé de sa bande, puis l'aplat de ses boutons.
+  static const schoolBlueStart = Color(0xFF1B4D6B);
+  static const schoolBlueEnd = Color(0xFF144059);
+  static const schoolBlueSolid = Color(0xFF134464);
+  static const schoolTerracottaStart = Color(0xFFB85C2C);
+  static const schoolTerracottaEnd = Color(0xFF794935);
+  static const schoolTerracottaSolid = Color(0xFF97512F);
+  static const schoolGreenStart = Color(0xFF3D6B4A);
+  static const schoolGreenEnd = Color(0xFF2E5447);
+  static const schoolGreenSolid = Color(0xFF2E5B46);
+  static const schoolPlumStart = Color(0xFF7A4B66);
+  static const schoolPlumEnd = Color(0xFF524358);
+  static const schoolPlumSolid = Color(0xFF644662);
+  static const schoolLakeStart = Color(0xFF2E6E8E);
+  static const schoolLakeEnd = Color(0xFF1F4F69);
+  static const schoolLakeSolid = Color(0xFF245C78);
+  static const schoolBronzeStart = Color(0xFF8A6A3D);
+  static const schoolBronzeEnd = Color(0xFF5E4A30);
+  static const schoolBronzeSolid = Color(0xFF6E5432);
+  static const schoolRoleInk = Color(0xFF6B4A2B);
+  static const schoolRoleSoft = Color(0xFFF6F0E4);
 }

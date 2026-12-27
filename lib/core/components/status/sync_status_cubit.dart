@@ -140,12 +140,14 @@ class SyncStatusCubit extends Cubit<SyncStatusState> {
     RevocationEvaluator? revocationEvaluator,
     SessionCredentialsProbe? credentialsProbe,
     SessionReauthenticator? reauthenticator,
+    bool Function()? isAccessRevoked,
     Clock now = systemClock,
     Duration heartbeatInterval = kDefaultHeartbeatInterval,
   }) : _outbox = outbox,
        _connectivity = connectivity,
        _syncEngine = syncEngine,
        _syncMetaDao = syncMetaDao,
+       _isAccessRevoked = isAccessRevoked,
        _now = now,
        super(const SyncStatusState(status: SyncStatus.synced)) {
     _heartbeat = SyncHeartbeat(
@@ -173,6 +175,9 @@ class SyncStatusCubit extends Cubit<SyncStatusState> {
   }
 
   void Function()? _unsubscribeFlush;
+
+  /// L'accès à l'école ouverte vient-il d'être retiré ? (cf. `SchoolAccess`)
+  final bool Function()? _isAccessRevoked;
 
   /// Restaure la date de dernière synchro persistée (survit au redémarrage)
   /// avant le premier calcul de statut — défensif : une base indisponible
@@ -349,6 +354,7 @@ class SyncStatusCubit extends Cubit<SyncStatusState> {
   /// interrogerait la sonde de crédentiels d'une session qui n'en a plus.
   void onSessionClosed() {
     _heartbeat.sessionClosed();
+    _cycle.forgetStamps();
     // ⚠️ Les drapeaux de lecture dégradée appartiennent au compte qui part.
     //
     // Ce cubit vit aussi longtemps que l'application, et ces deux drapeaux ne
@@ -474,6 +480,10 @@ class SyncStatusCubit extends Cubit<SyncStatusState> {
       }
       if (_syncEngine.isFlushing) {
         _safeEmit(SyncStatus.syncing);
+        return;
+      }
+      if (_isAccessRevoked?.call() ?? false) {
+        _safeEmit(SyncStatus.accessRevoked);
         return;
       }
       final pending = await _outbox.pendingCount();

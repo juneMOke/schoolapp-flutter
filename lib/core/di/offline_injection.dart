@@ -32,6 +32,7 @@ import 'package:school_app_flutter/core/di/offline_modules/treasury_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/enrollment_finance_offline_di.dart';
 import 'package:school_app_flutter/core/database/database_key_service.dart';
 import 'package:school_app_flutter/core/device/device_identity_service.dart';
+import 'package:school_app_flutter/core/offline/school_access.dart';
 import 'package:school_app_flutter/core/offline/connectivity_service.dart';
 import 'package:school_app_flutter/core/offline/network_status_cubit.dart';
 import 'package:school_app_flutter/core/auth/current_permissions.dart';
@@ -275,12 +276,16 @@ Future<void> registerOfflineCore(GetIt getIt, {Database? database}) async {
   // (logout, wipe) fait OUBLIER le plan plutôt que le marquer périmé. Sous F5,
   // un plan survivant ne décide plus d'un affichage mais de ce que le compte
   // suivant TIRE.
-  getIt.registerLazySingleton<SyncPlanHolder>(
-    () => SyncPlanHolder(
+  getIt.registerLazySingleton<SyncPlanHolder>(() {
+    final holder = SyncPlanHolder(
       repository: getIt<SyncPlanRepository>(),
       permissions: getIt<CurrentPermissions>(),
-    ),
-  );
+    );
+    // Deux écoles aux droits identiques n'ont pas le même plan, et les droits
+    // seuls ne diraient rien.
+    getIt<CurrentUserContext>().addSessionListener(holder.clear);
+    return holder;
+  });
 
   getIt.registerLazySingleton<PullCoordinator>(
     () => PullCoordinator(
@@ -328,6 +333,8 @@ Future<void> registerOfflineCore(GetIt getIt, {Database? database}) async {
       // que de laisser la première écriture métier découvrir le jeton mort.
       // Lazy comme ci-dessus : enregistré plus loin dans `configureDependencies`.
       reauthenticator: getIt<SessionReauthenticator>(),
+      isAccessRevoked: () =>
+          getIt<SchoolAccess>().isRevoked(getIt<CurrentUserContext>().schoolId),
     ),
   );
 

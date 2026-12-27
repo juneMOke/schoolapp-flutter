@@ -11,6 +11,8 @@ import 'package:school_app_flutter/core/navigation/route_exit_guard.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/dev/component_gallery_page.dart';
 import 'package:school_app_flutter/dev/ticket_print_bench_page.dart';
+import 'package:school_app_flutter/features/my_schools/presentation/helpers/schools_address.dart';
+import 'package:school_app_flutter/features/my_schools/presentation/pages/my_schools_page.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
 import 'package:school_app_flutter/features/attendances/presentation/justifications/pages/justification_queue_page.dart';
 import 'package:school_app_flutter/features/attendances/presentation/pages/attendance_feature_scope.dart';
@@ -208,8 +210,9 @@ class AppRouter {
           matchedLocation: state.matchedLocation,
           location: state.uri,
           isColdStart: isColdStart,
+          landing: authBloc.state.landing,
         );
-        if (authBloc.state.status == AuthStatus.authenticated) {
+        if (authBloc.state.isSignedIn) {
           isColdStart = false;
         }
         return redirect;
@@ -234,6 +237,7 @@ class AppRouter {
     required String matchedLocation,
     required Uri location,
     bool isColdStart = false,
+    String? landing,
   }) {
     final isAuthenticated = authStatus == AuthStatus.authenticated;
     final isAuthLoading =
@@ -256,8 +260,27 @@ class AppRouter {
         ? sanitizeReturnLocation(location.toString())
         : null;
 
+    // Une école se ferme, l'autre s'ouvre : l'adresse de l'une ne vaut rien dans
+    // l'autre. Seule celle qu'on a demandée ([landing]) y mène.
+    if (authStatus == AuthStatus.switching) {
+      return isOnSplash
+          ? null
+          : withReturnLocation('/splash', sanitizeReturnLocation(landing));
+    }
+
     if (isAuthLoading) {
       return isOnSplash ? null : withReturnLocation('/splash', pendingReturn);
+    }
+
+    final isOnMySchools = matchedLocation.startsWith(
+      AppRoutesNames.mySchoolsPath,
+    );
+    if (authStatus == AuthStatus.choosingSchool) {
+      if (isOnMySchools) return null;
+      return pendingReturn != null &&
+              pendingReturn.startsWith(AppRoutesNames.mySchoolsPath)
+          ? pendingReturn
+          : AppRoutesNames.mySchoolsPath;
     }
 
     if (!isAuthenticated) {
@@ -301,6 +324,10 @@ class AppRouter {
       return isOnSplash ? null : splashHold;
     }
 
+    // Dans une école, leur liste s'atteint par le sélecteur, qui la quitte
+    // d'abord ; son adresse seule ramène à l'accueil.
+    if (isOnMySchools) return AppRoutesNames.homePath;
+
     if (isOnAuthFlow || isOnSplash) {
       // La garde de permission s'applique à l'adresse rendue comme à toute
       // autre : un lien profond ne contourne pas ADR-014 §2.9.
@@ -336,6 +363,17 @@ class AppRouter {
       path: '/login',
       name: AppRoutesNames.login,
       builder: (context, state) => const LoginPage(),
+    ),
+    // Hors de la coquille et de toute école : le choix de l'école.
+    GoRoute(
+      path: AppRoutesNames.mySchoolsPath,
+      name: AppRoutesNames.mySchools,
+      builder: (context, state) => MySchoolsPage(
+        address: SchoolsAddress.of(state.uri),
+        onAddress: (address) => address.sameStepAs(SchoolsAddress.of(state.uri))
+            ? Router.neglect(context, () => context.go(address.location))
+            : context.go(address.location),
+      ),
     ),
     GoRoute(
       path: '/forgot-password/email',

@@ -4,6 +4,7 @@
 #   ./tnra/tnra.sh saisie          une page (ou un mot du nom d'un scénario)
 #   ./tnra/tnra.sh --module=resultats   un seul module (dossier de scenarios/)
 #   ./tnra/tnra.sh --lecture       sans les scénarios qui écrivent
+#   ./tnra/tnra.sh --ecriture      seulement ceux qui écrivent
 #   ./tnra/tnra.sh --liste         la liste des scénarios
 #   ./tnra/tnra.sh --explorer      ouvre la scène et attend (pour écrire un scénario)
 #   ./tnra/tnra.sh --accepter      les captures du dernier passage font référence
@@ -84,17 +85,21 @@ dire "4/4 Scénarios"
 # précédent, et les mots de passe du poste ne sont pas touchés.
 # Dans un script : un scénario peut fermer l'application et la rouvrir avec ses
 # données (`appli.redemarrer()`).
-export TNRA_LANCER=$TEMP/lancer.sh TNRA_GROUPE=$TEMP/groupe
+export TNRA_LANCER=$TEMP/lancer.sh TNRA_GROUPE=$TEMP/groupe TNRA_TEMP=$TEMP
 cat > "$TNRA_LANCER" <<FIN
 #!/usr/bin/env bash
-export XDG_DATA_HOME=$TEMP TNRA_PRECHARGE=${TNRA_DATE:+$TNRA_HORLOGE/horloge.so}
+# « installation » (écrit par appli.installer) : une autre version, d'autres données.
+APPLI_VUE=$APPLI/build/linux/x64/debug/bundle/school_app_flutter
+export XDG_DATA_HOME=$TEMP
+[ -f $TEMP/installation ] && . $TEMP/installation
+export TNRA_PRECHARGE=${TNRA_DATE:+$TNRA_HORLOGE/horloge.so}
 # La tablette est à Kinshasa ; le poste, lui, change d'heure en été.
 export TZ=Africa/Kinshasa
 exec setsid dbus-run-session -- bash -c '
-  ps -o pgid= \$\$ | tr -d " " > "\$XDG_DATA_HOME/groupe"
+  ps -o pgid= \$\$ | tr -d " " > "$TEMP/groupe"
   eval "\$(printf tnra | gnome-keyring-daemon --unlock --components=secrets 2>/dev/null)"
   export LD_PRELOAD=\$TNRA_PRECHARGE
-  exec "\$1"' _ "$APPLI/build/linux/x64/debug/bundle/school_app_flutter" >> "$TNRA_CACHE/appli.log" 2>&1
+  exec "\$1"' _ "\$APPLI_VUE" >> "$TNRA_CACHE/appli.log" 2>&1
 FIN
 : > "$TNRA_CACHE/appli.log"
 bash "$TNRA_LANCER" &

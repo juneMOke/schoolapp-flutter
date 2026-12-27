@@ -41,6 +41,20 @@ final _promoterClosure = CashClosure(
   gapInCents: 0,
 );
 
+final _teamClosure = CashClosure(
+  id: 'clo-usd',
+  registerId: 'reg-usd',
+  currency: TreasuryCurrency.usd,
+  cashDay: demoDay,
+  closedAt: DateTime.utc(2026, 10, 22, 16, 45),
+  closedByName: 'Lukusa Grâce',
+  closedByRole: 'SUPER_ADMIN',
+  matches: true,
+  expectedInCents: 481900,
+  declaredInCents: 481900,
+  gapInCents: 0,
+);
+
 Future<void> _pump(
   WidgetTester tester,
   TreasuryDay day, {
@@ -315,6 +329,18 @@ void main() {
     await _pump(tester, treasuryDay([usdDay()]), canClose: false);
     expect(find.textContaining('Consultation seule'), findsOneWidget);
     expect(find.text('Clôturer la caisse'), findsNothing);
+  });
+
+  testWidgets('clôturée par l équipe ETEELO : jamais « (promoteur) »', (
+    tester,
+  ) async {
+    setTestWindow(tester, const Size(1280, 1400));
+    await _pump(tester, treasuryDay([usdDay(closure: _teamClosure)]));
+    expect(
+      find.textContaining('par Lukusa Grâce (équipe ETEELO)'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('(promoteur)'), findsNothing);
   });
 
   testWidgets('clôturée par le promoteur : dit « (promoteur) » et offre la '

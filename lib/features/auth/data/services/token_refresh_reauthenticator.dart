@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/core/offline/current_user_context.dart';
+import 'package:school_app_flutter/features/auth/data/jwt_claims.dart';
 import 'package:school_app_flutter/core/offline/session_reauthenticator.dart';
 import 'package:school_app_flutter/features/auth/data/services/token_refresher.dart';
 import 'package:school_app_flutter/features/auth/data/services/token_storage_service.dart';
@@ -10,14 +12,17 @@ import 'package:school_app_flutter/features/auth/data/services/token_storage_ser
 class TokenRefreshReauthenticator implements SessionReauthenticator {
   final TokenStorageService _tokenStorage;
   final TokenRefresher _refresher;
+  final CurrentUserContext? _currentUser;
   final int Function() _now;
 
   TokenRefreshReauthenticator({
     required TokenStorageService tokenStorage,
     required TokenRefresher refresher,
+    CurrentUserContext? currentUser,
     int Function()? now,
   }) : _tokenStorage = tokenStorage,
        _refresher = refresher,
+       _currentUser = currentUser,
        _now = now ?? (() => DateTime.now().millisecondsSinceEpoch);
 
   /// Marge de sécurité : un access qui expire dans moins de 30 s serait périmé
@@ -28,7 +33,9 @@ class TokenRefreshReauthenticator implements SessionReauthenticator {
   Future<bool> ensureFreshAccess() async {
     try {
       final session = await _tokenStorage.readAuthSession();
-      if (session != null && session.accessToken.isNotEmpty) {
+      if (session != null &&
+          session.accessToken.isNotEmpty &&
+          JwtClaims.servesSchool(session.accessToken, _currentUser?.schoolId)) {
         final expiresAt = session.accessExpiresAt;
         // Borne absente (backend qui ne la fournit pas) : on fait confiance au
         // jeton — l'interceptor de refresh rattrapera un éventuel 401.

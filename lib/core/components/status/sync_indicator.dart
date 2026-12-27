@@ -14,6 +14,9 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// la boucle ne flushe PAS (zéro 401, zéro tentative consommée) tant qu'un
 /// login online n'a pas eu lieu.
 ///
+/// [accessRevoked] : le serveur a retiré à ce compte l'accès à l'école
+/// ouverte. Se reconnecter n'y changerait rien ; les saisies attendent.
+///
 /// [partiallySynced] (ADR-015 F1) : la file de push est vide, mais le dernier
 /// cycle de **lecture** n'a pas tout ramené. Ce n'est **pas** une panne, et
 /// c'est ce qui le distingue de [syncConflict] : rien n'est perdu, rien n'est à
@@ -28,6 +31,7 @@ enum SyncStatus {
   pendingUpload,
   syncConflict,
   authRequired,
+  accessRevoked,
 }
 
 /// Pastille de synchronisation pour l'AppBar.
@@ -162,7 +166,8 @@ class SyncIndicator extends StatelessWidget {
     SyncStatus.syncing => AppColors.syncInfoOnDark,
     SyncStatus.partiallySynced || SyncStatus.offline => AppColors.textOnDark,
     SyncStatus.pendingUpload ||
-    SyncStatus.authRequired => AppColors.syncWarningOnDark,
+    SyncStatus.authRequired ||
+    SyncStatus.accessRevoked => AppColors.syncWarningOnDark,
     SyncStatus.syncConflict => AppColors.syncErrorOnDark,
   };
 
@@ -204,6 +209,11 @@ class SyncIndicator extends StatelessWidget {
       SyncStatus.authRequired => _SyncAppearance(
         icon: Icons.lock_person_outlined,
         label: l10n.statusAuthRequired,
+        color: AppColors.warning,
+      ),
+      SyncStatus.accessRevoked => _SyncAppearance(
+        icon: Icons.block_rounded,
+        label: l10n.statusAccessRevoked,
         color: AppColors.warning,
       ),
     };

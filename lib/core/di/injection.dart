@@ -1,3 +1,15 @@
+import 'package:school_app_flutter/core/offline/outbox_dao.dart';
+import 'package:school_app_flutter/core/offline/sync_engine.dart';
+import 'package:school_app_flutter/features/my_schools/domain/my_schools_repository.dart';
+import 'package:school_app_flutter/features/my_schools/data/my_schools_repository_impl.dart';
+import 'package:school_app_flutter/features/my_schools/data/my_schools_api.dart';
+import 'package:school_app_flutter/features/my_schools/data/account_cache_dao.dart';
+import 'package:school_app_flutter/core/database/tenant/device_database.dart';
+import 'package:school_app_flutter/features/my_schools/presentation/cubit/my_schools_cubit.dart';
+import 'package:school_app_flutter/core/database/tenant/tenant_scope.dart';
+import 'package:school_app_flutter/core/offline/school_access.dart';
+import 'package:school_app_flutter/features/auth/data/interceptors/session_token_interceptor.dart';
+import 'package:school_app_flutter/features/auth/data/services/school_switcher.dart';
 import 'package:school_app_flutter/features/result_documents/presentation/bloc/document_open_cubit.dart';
 import 'package:school_app_flutter/features/result_documents/presentation/bloc/document_history_cubit.dart';
 import 'package:school_app_flutter/features/result_documents/presentation/bloc/document_generation_cubit.dart';
@@ -13,6 +25,8 @@ import 'package:school_app_flutter/features/enrollment/data/repositories/enrollm
 import 'package:school_app_flutter/features/enrollment/domain/repositories/enrollment_directory_repository.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/bloc/directory/student_directory_cubit.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/widgets.dart' show WidgetsBinding;
+import 'package:school_app_flutter/features/recouvrement/presentation/pages/fee_control_question.dart';
 import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform, kDebugMode, kIsWeb;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -263,7 +277,6 @@ import 'package:school_app_flutter/features/student/domain/usecases/update_stude
 import 'package:school_app_flutter/features/student/domain/usecases/update_student_personal_info_use_case.dart';
 import 'package:school_app_flutter/features/student/presentation/bloc/parent_bloc.dart';
 import 'package:school_app_flutter/features/student/presentation/bloc/student_bloc.dart';
-import 'package:school_app_flutter/core/database/tenant/tenant_scope.dart';
 import 'package:school_app_flutter/core/database/tenant/tenant_session.dart';
 import 'package:school_app_flutter/features/finance/presentation/bloc/ticket_printer/ticket_printer_settings_cubit.dart';
 import 'package:school_app_flutter/core/device/desktop_platform.dart';
@@ -282,6 +295,32 @@ Future<String?> _readPackageVersion() async {
     return (await PackageInfo.fromPlatform()).version;
   } catch (_) {
     return null;
+  }
+}
+
+/// Tente l'envoi de ce qui attend dans l'école ouverte, puis compte ce qui
+/// reste. Borné : quitter une école n'attend pas un réseau lent.
+Future<int> _sendPending() async {
+  final outbox = getIt<OutboxDao>();
+  final before = await outbox.pendingCount();
+  if (before == 0 || !await getIt<ConnectivityService>().isOnline()) {
+    return before;
+  }
+  await getIt<SyncEngine>()
+      .flush()
+      .then<void>((_) {}, onError: (Object _) {})
+      .timeout(const Duration(seconds: 6), onTimeout: () {});
+  return outbox.pendingCount();
+}
+
+/// Deux images : le routeur quitte l'école, puis ses écrans se démontent.
+/// Bornée — une application en arrière-plan ne peint plus aucune image.
+Future<void> _screensClosed() async {
+  for (var frame = 0; frame < 2; frame++) {
+    await Future.any<void>([
+      WidgetsBinding.instance.endOfFrame,
+      Future<void>.delayed(const Duration(milliseconds: 250)),
+    ]);
   }
 }
 
@@ -377,6 +416,15 @@ Future<void> configureDependencies({
       tokenStorage: getIt<TokenStorageService>(),
       sessionManager: getIt<AuthSessionManager>(),
       revocationBus: getIt<SessionRevocationBus>(),
+      schoolAccess: getIt<SchoolAccess>(),
+    ),
+  );
+  getIt.registerLazySingleton<SchoolAccess>(() => SchoolAccess());
+  getIt.registerLazySingleton<SchoolSwitcher>(
+    () => SchoolSwitcher(
+      tokens: getIt<TokenRefresher>(),
+      sessions: getIt<AuthSessionManager>(),
+      connectivity: getIt<ConnectivityService>(),
     ),
   );
 
@@ -386,6 +434,7 @@ Future<void> configureDependencies({
     () => TokenRefreshReauthenticator(
       tokenStorage: getIt<TokenStorageService>(),
       refresher: getIt<TokenRefresher>(),
+      currentUser: getIt<CurrentUserContext>(),
     ),
   );
 
@@ -405,7 +454,24 @@ Future<void> configureDependencies({
     // Refresh transparent AVANT le mapping d'erreurs : sur 401 authentifié,
     // refresh + rejeu ; sinon laisse le 401 suivre vers le mapping ci-dessous.
     dio.interceptors.add(
-      AuthRefreshInterceptor(refresher: refresher, retryDio: bareDio),
+      AuthRefreshInterceptor(
+        refresher: refresher,
+        retryDio: bareDio,
+        currentUser: getIt<CurrentUserContext>(),
+      ),
+    );
+
+    // Le jeton de l'école ouverte, ou rien. APRÈS le refresh pour observer
+    // aussi les réponses d'un rejeu, AVANT le mapping d'erreurs qui les
+    // remplace.
+    dio.interceptors.add(
+      SessionTokenInterceptor(
+        tokenStorage: getIt<TokenStorageService>(),
+        refresher: refresher,
+        currentUser: getIt<CurrentUserContext>(),
+        scope: getIt<TenantScope>(),
+        schoolAccess: getIt<SchoolAccess>(),
+      ),
     );
 
     // Sonde de permission de la file d'écritures (ADR-014 §13.3), APRÈS le
@@ -417,38 +483,6 @@ Future<void> configureDependencies({
 
     dio.interceptors.add(
       InterceptorsWrapper(
-        onRequest: (RequestOptions options, handler) async {
-          final requiresAuth = options.extra['requiresAuth'] ?? false;
-          if (requiresAuth) {
-            final tokenStorage = getIt<TokenStorageService>();
-            var session = await tokenStorage.readAuthSession();
-            if (session == null || session.accessToken.isEmpty) {
-              // Mint PROACTIF (V1.1, revue adversariale) : après une
-              // déconsignation, l'access est vide. Ne pas compter sur un 401
-              // « header absent » du serveur — certaines configs Spring
-              // répondent 403, que les handlers d'outbox classent TERMINAL
-              // (SYNC_ERROR immédiat, argent compris). Single-flight : les
-              // rafales d'un flush ne mintent qu'une fois ; sans refresh
-              // token, `refresh()` retourne null sans effet.
-              final minted = await refresher.refresh();
-              if (minted != null) {
-                session = await tokenStorage.readAuthSession();
-              }
-            }
-            if (session != null && session.accessToken.isNotEmpty) {
-              options.headers['Authorization'] =
-                  'Bearer ${session.accessToken}';
-              // Trace l'identité du JWT attaché : le ServerContactInterceptor
-              // ne doit créditer un contact serveur qu'à l'utilisateur sous le
-              // JWT duquel la requête est réellement partie (ADR-010, filtre
-              // d'identité — une réponse tardive d'un autre compte ne doit ni
-              // ré-ancrer la fraîcheur ni alimenter la révocation).
-              options.extra[ServerContactInterceptor.authUidExtra] =
-                  session.user.id;
-            }
-          }
-          return handler.next(options);
-        },
         onError: (DioException e, handler) {
           if (e.response?.statusCode == 401) {
             return handler.reject(
@@ -565,6 +599,7 @@ Future<void> configureDependencies({
       verifier: getIt<PasswordVerifierService>(),
       revocationBus: getIt<SessionRevocationBus>(),
       currentUser: getIt<CurrentUserContext>(),
+      schoolAccess: getIt<SchoolAccess>(),
       currentPermissions: getIt<CurrentPermissions>(),
       sharedDocumentCache: getIt<SharedDocumentCache>(),
       attachmentCache: getIt<EphemeralAttachmentCache>(),
@@ -647,6 +682,29 @@ Future<void> configureDependencies({
       repository: getIt<AuthRepository>(),
       sessionManager: getIt<AuthSessionManager>(),
       revocationBus: getIt<SessionRevocationBus>(),
+      schoolSwitcher: getIt<SchoolSwitcher>(),
+      screensClosed: _screensClosed,
+      hasSchoolChoice: () async =>
+          (await getIt<MySchoolsRepository>().schools()).fold(
+            (_) => false,
+            (schools) => schools.value.needsChoice,
+          ),
+    ),
+  );
+
+  getIt.registerLazySingleton<MySchoolsRepository>(
+    () => MySchoolsRepositoryImpl(
+      api: MySchoolsApi(getIt<Dio>(), getIt<Map<String, dynamic>>()),
+      cache: AccountCacheDao(getIt<DeviceDatabase>().db),
+      currentUser: getIt<CurrentUserContext>(),
+      connectivity: getIt<ConnectivityService>(),
+    ),
+  );
+  getIt.registerFactory<MySchoolsCubit>(
+    () => MySchoolsCubit(
+      repository: getIt<MySchoolsRepository>(),
+      prepare: (schoolId) => getIt<SchoolSwitcher>().prepare(schoolId),
+      sendPending: _sendPending,
     ),
   );
 
@@ -734,7 +792,14 @@ Future<void> configureDependencies({
       EnrollmentDirectoryApi(getIt<Dio>(), getIt<Map<String, dynamic>>()),
     ),
   );
-  getIt.registerLazySingleton<EnrollmentListLaunch>(EnrollmentListLaunch.new);
+  getIt.registerLazySingleton<EnrollmentListLaunch>(() {
+    final launch = EnrollmentListLaunch();
+    getIt<CurrentUserContext>().addSessionListener(launch.onSessionChanged);
+    return launch;
+  });
+  getIt<CurrentUserContext>().addSessionListener(
+    () => FeeControlQuestion.lastVisit = null,
+  );
   getIt.registerFactory<StudentDirectoryCubit>(
     () => StudentDirectoryCubit(getIt<EnrollmentDirectoryRepository>()),
   );

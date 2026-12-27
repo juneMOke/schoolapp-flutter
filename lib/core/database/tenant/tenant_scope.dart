@@ -43,6 +43,10 @@ abstract interface class TenantScope {
   /// Vrai si le travail en cours a été lié à une école qui n'est plus
   /// attachée. Faux hors de toute portée.
   bool get isStale;
+
+  /// Change à chaque attachement et détachement. Un verrou de synchro se prend
+  /// POUR une époque : le cycle de A qui finit ne fait pas sauter celui de B.
+  int get epoch;
 }
 
 /// Portée qui ne lie rien : moteurs construits sans base par école (tests).
@@ -54,4 +58,7 @@ class UnboundTenantScope implements TenantScope {
 
   @override
   bool get isStale => false;
+
+  @override
+  int get epoch => 0;
 }

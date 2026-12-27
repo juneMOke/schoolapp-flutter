@@ -4,12 +4,15 @@ import 'package:school_app_flutter/core/auth/current_permissions.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/core/attachments/ephemeral_attachment_cache.dart';
 import 'package:school_app_flutter/core/storage/shared_document_cache.dart';
+import 'package:school_app_flutter/core/offline/school_access.dart';
 import 'package:school_app_flutter/core/offline/revocation_evaluator.dart';
 import 'package:school_app_flutter/core/offline/outbox_author_directory.dart';
 import 'package:school_app_flutter/core/offline/session_credentials_probe.dart';
 import 'package:school_app_flutter/features/auth/data/local/auth_local_dao.dart';
 import 'package:school_app_flutter/features/auth/domain/session_revocation_bus.dart';
 import 'package:school_app_flutter/features/auth/data/local/auth_local_models.dart';
+import 'package:school_app_flutter/features/auth/data/jwt_claims.dart';
+import 'package:school_app_flutter/features/auth/data/services/session_transition_queue.dart';
 import 'package:school_app_flutter/features/auth/data/services/password_verifier_service.dart';
 import 'package:school_app_flutter/features/auth/data/services/token_storage_service.dart';
 import 'package:school_app_flutter/features/auth/domain/entities/auth_session.dart';
@@ -44,6 +47,7 @@ class AuthSessionManager
   final PasswordVerifierService _verifier;
   final SessionRevocationBus? _revocationBus;
   final CurrentUserContext? _currentUser;
+  final SchoolAccess? _schoolAccess;
 
   /// L'école de la session (MULTI_ECOLE_PLAN.md §10.2), attachée aux MÊMES
   /// points que [_currentUser] est posé — et AVANT lui : un contexte posé sur
@@ -74,10 +78,14 @@ class AuthSessionManager
   /// Triche horloge détectée (D-10) : force READ_ONLY jusqu'au prochain contact.
   bool _clockTampered = false;
 
-  /// Incrémenté à chaque [wipeSession] : permet à [applyRefresh] de détecter
-  /// qu'un wipe est survenu pendant que le refresh était en vol et d'annuler
-  /// la réécriture des jetons (anti-résurrection, revue adversariale).
-  int _wipeGeneration = 0;
+  /// Toute écriture de session passe par ici, l'une après l'autre.
+  final SessionTransitionQueue _transitions = SessionTransitionQueue();
+
+  /// Numéro de la session ouverte (cf. [CurrentUserContext.generation]).
+  int get generation => _currentUser?.generation ?? 0;
+
+  /// L'école ouverte, ou `null`.
+  String? get openSchoolId => _currentUser?.schoolId;
 
   AuthSessionManager({
     required TokenStorageService tokenStorage,
@@ -85,6 +93,7 @@ class AuthSessionManager
     required PasswordVerifierService verifier,
     SessionRevocationBus? revocationBus,
     CurrentUserContext? currentUser,
+    SchoolAccess? schoolAccess,
     CurrentPermissions? currentPermissions,
     SharedDocumentCache? sharedDocumentCache,
     EphemeralAttachmentCache? attachmentCache,
@@ -95,6 +104,7 @@ class AuthSessionManager
        _verifier = verifier,
        _revocationBus = revocationBus,
        _currentUser = currentUser,
+       _schoolAccess = schoolAccess,
        _currentPermissions = currentPermissions,
        _sharedDocumentCache = sharedDocumentCache,
        _attachmentCache = attachmentCache,
@@ -132,12 +142,27 @@ class AuthSessionManager
       saltBase64: salt,
     );
 
+    await _transitions.run(() => _anchorLogin(session, verifier, salt, nowMs));
+  }
+
+  Future<void> _anchorLogin(
+    AuthSession session,
+    String verifier,
+    String salt,
+    int nowMs,
+  ) async {
+    final uid = session.user.id;
     final refreshExpiresAt =
         session.refreshExpiresAt ?? nowMs + _defaultRefreshTtlMs;
     final existing = await _authLocalDao.getUser(uid);
     // Un ensemble vide COMMUNIQUÉ écrase (retrait de droits) ; un ensemble
-    // absent laisse la copie durable en place.
-    final permissions = session.permissions ?? existing?.permissions;
+    // absent laisse la copie durable en place — celle de CETTE école.
+    final permissions =
+        session.permissions ??
+        (await _authLocalDao.getMembership(
+          uid,
+          session.user.schoolId,
+        ))?.permissions;
     await _authLocalDao.upsertUser(
       AuthLocalUserRecord(
         userId: uid,
@@ -173,13 +198,14 @@ class AuthSessionManager
         degradedMode: SessionMode.normal,
         refreshExpiresAt: refreshExpiresAt,
         lastEvaluatedAt: nowMs,
+        schoolId: session.user.schoolId,
       ),
     );
     _observedUserVersion = session.userVersion;
     _clockTampered = false;
     await _tenants?.attach(session.user.schoolId);
     // estampillage authorId + schoolId au write-time (D-05)
-    _currentUser?.set(uid, schoolId: session.user.schoolId);
+    _currentUser?.set(uid, schoolId: session.user.schoolId, newSession: true);
     _currentPermissions?.set(permissions);
 
     // Des jetons frais rendent la consigne de CE compte obsolète. Celle d'un
@@ -269,11 +295,21 @@ class AuthSessionManager
       );
     }
 
-    // L'école du compte, avant d'ouvrir quoi que ce soit : si son fichier ne
+    return _transitions.run(() => _openOffline(user, bound, eval.mode, nowMs));
+  }
+
+  Future<Either<Failure, AuthSessionSnapshot>> _openOffline(
+    AuthLocalUserRecord user,
+    int bound,
+    SessionMode evaluatedMode,
+    int nowMs,
+  ) async {
+    // La dernière école ouverte par ce compte sur cet appareil, avant d'ouvrir
+    // quoi que ce soit : si son fichier ne
     // s'ouvre pas, aucune session locale ne doit rester derrière.
     await _tenants?.attach(user.schoolId);
 
-    final mode = _clockTampered ? SessionMode.readOnly : eval.mode;
+    final mode = _clockTampered ? SessionMode.readOnly : evaluatedMode;
     await _authLocalDao.markSessionStarted(user.userId, at: nowMs);
     await _authLocalDao.upsertSession(
       AuthLocalSessionRecord(
@@ -281,6 +317,7 @@ class AuthSessionManager
         degradedMode: mode,
         refreshExpiresAt: bound,
         lastEvaluatedAt: nowMs,
+        schoolId: user.schoolId,
       ),
     );
 
@@ -301,6 +338,9 @@ class AuthSessionManager
       var reused = stored.copyWith(
         userVersion: user.userVersion,
         permissions: user.permissions,
+        // Les jetons peuvent être ceux d'une autre école du compte : l'école
+        // ouverte est celle de la session locale, le jeton s'alignera.
+        user: _userFromRecord(user),
       );
       // État partiel (crash du `clearAuthSession` au logout, deletes non
       // ordonnés) : access présent mais refresh ABSENT alors que la consigne
@@ -366,21 +406,147 @@ class AuthSessionManager
     }
 
     // estampillage authorId + schoolId au write-time (D-05)
-    _currentUser?.set(user.userId, schoolId: user.schoolId);
+    _currentUser?.set(user.userId, schoolId: user.schoolId, newSession: true);
     _currentPermissions?.set(user.permissions);
     return Right(
       AuthSessionSnapshot(session: session, mode: mode, isOffline: true),
     );
   }
 
+  // ── Bascule d'école ──────────────────────────────────────────────────────────
+
+  /// Vrai si le compte ouvert peut entrer dans [schoolId] SANS réseau : il l'a
+  /// déjà ouverte ici, et sa borne hors ligne tient encore.
+  Future<bool> canOpenOffline(String schoolId) async {
+    final user = await _authLocalDao.getSessionUser();
+    final bound = user?.refreshExpiresAt;
+    if (user == null || bound == null || _now() >= bound) return false;
+    return await _authLocalDao.getMembership(user.userId, schoolId) != null;
+  }
+
+  /// Le compte est sur « Mes écoles ». Sa dernière base d'école reste attachée,
+  /// sans écran ni synchro : c'est [openSchool] qui l'en sort.
+  Future<void> leaveForSchoolList() =>
+      _transitions.run(() => _authLocalDao.setChoosingSchool(true));
+
+  /// Au redémarrage : faut-il rouvrir « Mes écoles » plutôt qu'une école ?
+  Future<bool> isOnSchoolList() async =>
+      (await _authLocalDao.getSession())?.choosingSchool ?? false;
+
+  /// Ferme l'école ouverte et ouvre [schoolId]. [fresh] porte les jetons que le
+  /// serveur vient d'émettre pour elle ; `null` = hors ligne, les jetons en
+  /// place s'aligneront au retour du réseau.
+  ///
+  /// Si la base de [schoolId] ne s'ouvre pas, l'école de départ est rouverte :
+  /// rien n'a encore été écrit. La session locale s'écrit AVANT les jetons : un
+  /// arrêt entre les deux redémarre dans la bonne école.
+  Future<Either<Failure, AuthSession>> openSchool(
+    String schoolId, {
+    AuthSession? fresh,
+    int? ifGeneration,
+  }) => _transitions.run(() async {
+    if (ifGeneration != null && ifGeneration != generation) {
+      return const Left(SchoolChangedFailure());
+    }
+    final user = await _authLocalDao.getSessionUser();
+    final sessionRow = await _authLocalDao.getSession();
+    if (user == null || sessionRow == null) {
+      return const Left(AuthFailure('Aucune session ouverte'));
+    }
+    if (fresh != null &&
+        (fresh.user.id != user.userId ||
+            !JwtClaims.servesSchool(fresh.accessToken, schoolId))) {
+      return const Left(ServerFailure('Jetons d\'une autre session'));
+    }
+    final nowMs = _now();
+    final known = await _authLocalDao.getMembership(user.userId, schoolId);
+    if (fresh == null && known == null) {
+      return const Left(SchoolNotOnDeviceFailure());
+    }
+    final membership = AuthLocalMembershipRecord(
+      userId: user.userId,
+      schoolId: schoolId,
+      role: fresh?.user.role ?? known!.role,
+      permissions: fresh?.permissions ?? known?.permissions,
+      lastOpenedAt: nowMs,
+    );
+
+    _currentUser?.clear();
+    _currentPermissions?.clear();
+    try {
+      await _tenants?.attach(schoolId);
+    } catch (_) {
+      await _tenants?.attach(user.schoolId);
+      _currentUser?.set(user.userId, schoolId: user.schoolId);
+      _currentPermissions?.set(user.permissions);
+      return const Left(StorageFailure('School database unavailable'));
+    }
+
+    final bound = fresh?.refreshExpiresAt ?? sessionRow.refreshExpiresAt;
+    await _authLocalDao.openMembership(membership);
+    await _authLocalDao.markSessionStarted(user.userId, at: nowMs);
+    await _authLocalDao.upsertSession(
+      AuthLocalSessionRecord(
+        userId: user.userId,
+        degradedMode: sessionRow.degradedMode,
+        refreshExpiresAt: bound,
+        lastEvaluatedAt: nowMs,
+        schoolId: schoolId,
+      ),
+    );
+    final profile = _userFromRecord(user.inSchool(membership));
+    final AuthSession opened;
+    if (fresh != null) {
+      opened = fresh.copyWith(
+        user: profile,
+        permissions: membership.permissions,
+      );
+      await _tokenStorage.saveAuthSession(opened);
+      await _authLocalDao.updateLastServerSeen(user.userId, nowMs);
+      await _authLocalDao.updateRefreshExpiresAt(user.userId, bound);
+      _observedUserVersion = fresh.userVersion;
+    } else {
+      final stored = await _tokenStorage.readAuthSession();
+      opened =
+          (stored ??
+                  AuthSession(
+                    accessToken: '',
+                    tokenType: 'Bearer',
+                    expiresIn: 0,
+                    userVersion: user.userVersion,
+                    user: profile,
+                  ))
+              .copyWith(user: profile, permissions: membership.permissions);
+    }
+    _currentUser?.set(user.userId, schoolId: schoolId, newSession: true);
+    _currentPermissions?.set(membership.permissions);
+    // Pièces en clair de l'école quittée.
+    await _sharedDocumentCache?.purge();
+    await _attachmentCache?.purge();
+    return Right(opened);
+  });
+
   // ── Fraîcheur périodique (D-08) ──────────────────────────────────────────────
 
   /// Recalcule le mode sans réseau. Retourne `null` s'il n'y a pas de session
   /// active. `refreshExpired` remonté via [SessionEvaluation.refreshExpired].
-  Future<SessionEvaluation?> evaluateFreshness() async {
+  Future<SessionEvaluation?> evaluateFreshness() =>
+      _transitions.run(_evaluateFreshness);
+
+  Future<SessionEvaluation?> _evaluateFreshness() async {
     final user = await _authLocalDao.getSessionUser();
     final sessionRow = await _authLocalDao.getSession();
     if (user == null || sessionRow == null) return null;
+    // Web : un autre onglet a ouvert une autre école (ou un autre compte) dans
+    // la base partagée. Cette session n'est pas celle de CET onglet : l'ouvrir
+    // sous ses écrans les ferait écrire ailleurs.
+    final open = _currentUser;
+    if (open != null &&
+        open.uid != null &&
+        open.schoolId != null &&
+        (open.uid != user.userId || open.schoolId != user.schoolId)) {
+      return null;
+    }
 
     // Restaure l'uid/schoolId courants (ex. après redémarrage : la session
     // existe mais le contexte mémoire est vide) — nécessaire pour estampiller
@@ -435,16 +601,26 @@ class AuthSessionManager
   /// guardian comparera `observed > DB` et wipera si divergence — sinon une
   /// révocation matérialisée via le chemin refresh serait silencieusement
   /// blanchie (contournement de révocation).
-  Future<void> applyRefresh(AuthSession session) async {
+  ///
+  /// [generation] est le numéro de session sous lequel l'appel est parti. S'il
+  /// a changé, la réponse est abandonnée sans rien nettoyer. Rend `false` quand
+  /// le jeton reçu n'est pas celui de la session ouverte : l'appelant ne doit
+  /// pas s'en servir.
+  Future<bool> applyRefresh(AuthSession session, {int? generation}) =>
+      _transitions.run(() => _applyRefresh(session, generation));
+
+  Future<bool> _applyRefresh(AuthSession session, int? expected) async {
     // Garde anti-résurrection (revue adversariale) : si la session a été wipée
     // pendant que le refresh était en vol (révocation D-09, logout), ne RIEN
     // réécrire — sinon des jetons frais réapparaissent en secure storage après
     // le wipe : au prochain démarrage le révoqué serait `authenticated`, et la
     // ligne de session ayant disparu, le guardian serait désarmé
     // (`getSessionUser() == null` court-circuite `evaluateRevocation`).
-    final generation = _wipeGeneration;
+    if (expected != null && expected != generation) return false;
     final user = await _authLocalDao.getSessionUser();
-    if (user == null) return;
+    // Session héritée, jamais ancrée ici : rien à écrire, mais le jeton est
+    // bien le sien.
+    if (user == null) return true;
 
     // Filtre d'identité (même discipline que `recordServerContact`) : la garde
     // anti-résurrection ci-dessus ne couvre que la fenêtre lecture→écriture,
@@ -459,21 +635,26 @@ class AuthSessionManager
     // On abandonne sans rien nettoyer : la session de B est saine, ce sont les
     // jetons de A qui n'ont plus de destinataire.
     final refreshedUid = session.user.id;
-    if (refreshedUid.isEmpty || refreshedUid != user.userId) return;
-
-    await _tokenStorage.updateTokens(session);
-    if (generation != _wipeGeneration) {
-      // Wipe survenu entre la lecture et l'écriture (TOCTOU) : on annule.
-      await _tokenStorage.clearAuthSession();
-      return;
+    if (refreshedUid.isEmpty || refreshedUid != user.userId) return false;
+    // Même compte, autre école : ce jeton ferait écrire la file de l'école
+    // ouverte dans l'autre, et ses droits remplaceraient les siens.
+    if (!JwtClaims.servesSchool(session.accessToken, user.schoolId)) {
+      return false;
     }
+
+    // Aucun wipe ne peut s'intercaler : il attend son tour dans la file.
+    await _tokenStorage.updateTokens(session);
     final nowMs = _now();
     await _authLocalDao.updateLastServerSeen(user.userId, nowMs);
     // Le refresh est le SEUL canal par lequel un changement de droits redescend
     // (ADR-014 §4) : la copie durable suit, ensemble vide compris. Contrairement
     // à `user_version`, il n'y a rien à blanchir ici — les permissions ne sont
     // qu'une projection d'affichage, jamais l'autorité.
-    await _authLocalDao.updatePermissions(user.userId, session.permissions);
+    await _authLocalDao.updatePermissions(
+      user.userId,
+      session.permissions,
+      schoolId: user.schoolId,
+    );
     // Même règle que la ligne au-dessus, qui ne fait rien sur `null` : un
     // ensemble ABSENT ne dit rien et ne doit pas reposer l'état « inconnu » en
     // mémoire, sinon le holder et la copie durable se contredisent — le premier
@@ -491,6 +672,8 @@ class AuthSessionManager
           degradedMode: sessionRow.degradedMode,
           refreshExpiresAt: session.refreshExpiresAt!,
           lastEvaluatedAt: nowMs,
+          schoolId: sessionRow.schoolId ?? user.schoolId,
+          choosingSchool: sessionRow.choosingSchool,
         ),
       );
       // La borne par utilisateur suit (amendement m4) : un refresh réussi est
@@ -500,6 +683,7 @@ class AuthSessionManager
         session.refreshExpiresAt!,
       );
     }
+    return true;
   }
 
   // ── Contact serveur & révocation (D-07/D-09) ─────────────────────────────────
@@ -544,7 +728,9 @@ class AuthSessionManager
   /// `userVersion` observé diverge du local → wipe de session (jamais l'outbox),
   /// puis publie sur le bus (l'`AuthBloc` repasse à `unauthenticated`).
   @override
-  Future<bool> evaluateRevocation() async {
+  Future<bool> evaluateRevocation() => _transitions.run(_evaluateRevocation);
+
+  Future<bool> _evaluateRevocation() async {
     final observed = _observedUserVersion;
     if (observed == null) return false;
     final user = await _authLocalDao.getSessionUser();
@@ -554,7 +740,7 @@ class AuthSessionManager
     // révocation. Comparer avec `>` (et non `!=`) neutralise une réponse en vol
     // périmée (version antérieure) arrivant après un re-login — sinon faux wipe.
     if (observed > user.userVersion) {
-      await wipeSession(revokeOfflineWindow: true);
+      await _wipeSession(revokeOfflineWindow: true);
       _revocationBus?.notifyRevoked();
       return true;
     }
@@ -575,8 +761,20 @@ class AuthSessionManager
   /// - `true` (révocation D-09 / refresh rejeté définitivement) : la fenêtre
   ///   est brûlée ET la consigne du compte détruite — le prochain login de ce
   ///   compte devra être online.
-  Future<void> wipeSession({bool revokeOfflineWindow = false}) async {
-    _wipeGeneration++; // invalide tout applyRefresh en vol (anti-résurrection)
+  ///
+  /// [ifGeneration] : ne ferme que CETTE session. Un refus arrivé après une
+  /// bascule ou une reconnexion ne concerne plus celle qui est ouverte. Rend
+  /// `false` si rien n'a été fermé.
+  Future<bool> wipeSession({
+    bool revokeOfflineWindow = false,
+    int? ifGeneration,
+  }) => _transitions.run(() async {
+    if (ifGeneration != null && ifGeneration != generation) return false;
+    await _wipeSession(revokeOfflineWindow: revokeOfflineWindow);
+    return true;
+  });
+
+  Future<void> _wipeSession({required bool revokeOfflineWindow}) async {
     final user = await _authLocalDao.getSessionUser();
     // Le propriétaire RÉEL des jetons actifs est le profil du TOKEN STORE (les
     // jetons et le profil y sont toujours écrits ensemble). La session DB peut
@@ -680,12 +878,16 @@ class AuthSessionManager
   @override
   Future<bool> canAuthenticate() async {
     try {
+      // Accès retiré : la file de cette école attend, sans marteler.
+      if (_schoolAccess?.isRevoked(openSchoolId) ?? false) return false;
       final nowMs = _now();
       final stored = await _tokenStorage.readAuthSession();
-      if (stored != null && stored.accessToken.isNotEmpty) {
+      if (stored != null &&
+          stored.accessToken.isNotEmpty &&
+          JwtClaims.servesSchool(stored.accessToken, openSchoolId)) {
         final accessExp = stored.accessExpiresAt;
         if (accessExp == null || nowMs < accessExp) return true;
-        // Access périmé : utilisable seulement si un refresh peut minter.
+        // Access périmé, ou d'une autre école du compte : utilisable seulement si un refresh peut minter.
       }
       final refresh =
           stored?.refreshToken ?? await _tokenStorage.readRefreshToken();
@@ -695,6 +897,19 @@ class AuthSessionManager
     } catch (_) {
       return false;
     }
+  }
+
+  /// La session restaurée du stockage, avec l'école OUVERTE — celle de la
+  /// session locale, jamais celle du profil rangé près des jetons : un arrêt au
+  /// milieu d'une bascule peut les désaccorder.
+  Future<AuthSession> withOpenSchool(AuthSession session) async {
+    final user = await _authLocalDao.getSessionUser();
+    if (user == null || user.userId != session.user.id) return session;
+    if (user.schoolId == session.user.schoolId) return session;
+    return session.copyWith(
+      user: _userFromRecord(user),
+      permissions: user.permissions,
+    );
   }
 
   AuthenticatedUser _userFromRecord(AuthLocalUserRecord r) => AuthenticatedUser(

@@ -4,6 +4,11 @@ class AppRoutesNames {
   static const String splash = 'splash';
   static const String login = 'login';
   static const String home = 'home';
+
+  /// « Mes écoles » : hors de toute école.
+  static const String mySchoolsPath = '/ecoles';
+  static const String mySchools = 'mySchools';
+
   static const String homePath = '/home';
 
   /// Un écran de la coquille : `/home/{sousMenu}`.

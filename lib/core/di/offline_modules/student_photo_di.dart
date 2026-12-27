@@ -121,12 +121,14 @@ void registerStudentPhoto(GetIt getIt) {
   );
   // La source des avatars : un service de longue vie, posé à la racine par
   // `PersonPhotoScope`. Ce n'est pas un BLoC — il sert tous les écrans.
-  getIt.registerLazySingleton<StudentPhotoRegistry>(
-    () => StudentPhotoRegistry(
+  getIt.registerLazySingleton<StudentPhotoRegistry>(() {
+    final registry = StudentPhotoRegistry(
       loadIndex: getIt<LoadStudentPhotoIndexUseCase>(),
       read: getIt<ReadStudentPhotoUseCase>(),
-    ),
-  );
+    );
+    getIt<CurrentUserContext>().addSessionListener(registry.onSessionChanged);
+    return registry;
+  });
 
   // ── Prise de vue (modale, séance) ───────────────────────────────────────
   getIt.registerLazySingleton<CameraViewfinderGateway>(

@@ -12246,6 +12246,12 @@ abstract class AppLocalizations {
   /// **'Sign-in required'**
   String get statusAuthRequired;
 
+  /// Sync pill: the server withdrew this account's access to the open school
+  ///
+  /// In en, this message translates to:
+  /// **'Access removed'**
+  String get statusAccessRevoked;
+
   /// No description provided for @syncLastSyncJustNow.
   ///
   /// In en, this message translates to:
@@ -64412,6 +64418,12 @@ abstract class AppLocalizations {
   /// **'{register} reopened'**
   String treasuryReopenedTitle(String register);
 
+  /// No description provided for @treasuryTeamName.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (ETEELO team)'**
+  String treasuryTeamName(String name);
+
   /// No description provided for @treasuryPromoterName.
   ///
   /// In en, this message translates to:
@@ -64633,6 +64645,1338 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The school has one register per currency: one in dollars, one in Congolese francs. Amounts in dollars and francs are never added together or converted. Changing the amount of an existing register creates a dated, reasoned adjustment: the past is never rewritten. Bank and mobile money accounts are not handled in this version.'**
   String get treasuryGoodToKnow;
+
+  /// No description provided for @loginErrorNoSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'No school is open to your account. Ask the school\'s management, or the ETEELO team, to add you.'**
+  String get loginErrorNoSchool;
+
+  /// No description provided for @msTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My schools'**
+  String get msTitle;
+
+  /// No description provided for @msClientSchools.
+  ///
+  /// In en, this message translates to:
+  /// **'Client schools'**
+  String get msClientSchools;
+
+  /// No description provided for @msSchoolsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Schools'**
+  String get msSchoolsShort;
+
+  /// No description provided for @msDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get msDashboard;
+
+  /// No description provided for @msTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'ETEELO team'**
+  String get msTeam;
+
+  /// No description provided for @msTeamScope.
+  ///
+  /// In en, this message translates to:
+  /// **'ETEELO team · School follow-up'**
+  String get msTeamScope;
+
+  /// No description provided for @msHello.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning, {name}'**
+  String msHello(String name);
+
+  /// No description provided for @msGoodEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening, {name}'**
+  String msGoodEvening(String name);
+
+  /// No description provided for @msAccessLead.
+  ///
+  /// In en, this message translates to:
+  /// **'You have access to '**
+  String get msAccessLead;
+
+  /// No description provided for @msFollowLead.
+  ///
+  /// In en, this message translates to:
+  /// **'You follow '**
+  String get msFollowLead;
+
+  /// No description provided for @msSchoolCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 school} other{{n} schools}}'**
+  String msSchoolCount(int n);
+
+  /// No description provided for @msClientSchoolCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 client school} other{{n} client schools}}'**
+  String msClientSchoolCount(int n);
+
+  /// No description provided for @msStudentCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} students'**
+  String msStudentCount(String count);
+
+  /// No description provided for @msSchoolYear.
+  ///
+  /// In en, this message translates to:
+  /// **'school year {year}'**
+  String msSchoolYear(String year);
+
+  /// No description provided for @msTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 item to handle} other{{n} items to handle}}'**
+  String msTodo(int n);
+
+  /// No description provided for @msTodoUrgent.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 item to handle} other{{n} items to handle}}, {urgent, plural, =1{1 urgent} other{{urgent} urgent}}'**
+  String msTodoUrgent(int n, int urgent);
+
+  /// No description provided for @msStateActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get msStateActive;
+
+  /// No description provided for @msStateWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'To watch'**
+  String get msStateWatch;
+
+  /// No description provided for @msStateStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped'**
+  String get msStateStopped;
+
+  /// No description provided for @msYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You: {role}'**
+  String msYou(String role);
+
+  /// No description provided for @msLastOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'Last opened'**
+  String get msLastOpened;
+
+  /// No description provided for @msPrincipal.
+  ///
+  /// In en, this message translates to:
+  /// **'Principal: {name}'**
+  String msPrincipal(String name);
+
+  /// No description provided for @msStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'Students'**
+  String get msStudents;
+
+  /// No description provided for @msSinceStart.
+  ///
+  /// In en, this message translates to:
+  /// **'{delta} since the start of the year'**
+  String msSinceStart(String delta);
+
+  /// No description provided for @msRecovered.
+  ///
+  /// In en, this message translates to:
+  /// **'Collected'**
+  String get msRecovered;
+
+  /// No description provided for @msRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash register'**
+  String get msRegister;
+
+  /// No description provided for @msRegisterClosedYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed yesterday'**
+  String get msRegisterClosedYesterday;
+
+  /// No description provided for @msRegisterClosedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed on {date}'**
+  String msRegisterClosedOn(String date);
+
+  /// No description provided for @msRegisterOpenOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} still open'**
+  String msRegisterOpenOn(String date);
+
+  /// No description provided for @msLastEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Last entry'**
+  String get msLastEntry;
+
+  /// No description provided for @msNothingTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to handle'**
+  String get msNothingTodo;
+
+  /// No description provided for @msMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{and 1 more} other{and {n} more}}'**
+  String msMore(int n);
+
+  /// No description provided for @msSheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get msSheet;
+
+  /// No description provided for @msEnter.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter'**
+  String get msEnter;
+
+  /// No description provided for @msEntering.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening…'**
+  String get msEntering;
+
+  /// No description provided for @msFiguresOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Figures from {date}'**
+  String msFiguresOn(String date);
+
+  /// No description provided for @msSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get msSignOut;
+
+  /// No description provided for @msSwitchSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch school'**
+  String get msSwitchSchool;
+
+  /// No description provided for @msSearchSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a school'**
+  String get msSearchSchool;
+
+  /// No description provided for @msAllMine.
+  ///
+  /// In en, this message translates to:
+  /// **'All my schools'**
+  String get msAllMine;
+
+  /// No description provided for @msAllClients.
+  ///
+  /// In en, this message translates to:
+  /// **'All client schools'**
+  String get msAllClients;
+
+  /// No description provided for @msCurrentSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'current school'**
+  String get msCurrentSchool;
+
+  /// No description provided for @msEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No school is linked to you'**
+  String get msEmptyTitle;
+
+  /// No description provided for @msEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account does not have access to any school yet. Ask the school\'s management, or the ETEELO team, to add you.'**
+  String get msEmptyBody;
+
+  /// No description provided for @msEmptyTeamTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No client school yet'**
+  String get msEmptyTeamTitle;
+
+  /// No description provided for @msEmptyTeamBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Create the first school: the assistant guides you from its identity to its activation.'**
+  String get msEmptyTeamBody;
+
+  /// No description provided for @msNewSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'New school'**
+  String get msNewSchool;
+
+  /// No description provided for @msMotto.
+  ///
+  /// In en, this message translates to:
+  /// **'eteyelo · school in Lingala'**
+  String get msMotto;
+
+  /// No description provided for @msErrorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Your schools could not be loaded. Check the connection.'**
+  String get msErrorNetwork;
+
+  /// No description provided for @msErrorSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Sign in again to see your schools.'**
+  String get msErrorSession;
+
+  /// No description provided for @msErrorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account cannot access the list of your schools.'**
+  String get msErrorForbidden;
+
+  /// No description provided for @msErrorServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server could not return your schools. Try again in a moment.'**
+  String get msErrorServer;
+
+  /// No description provided for @msOpenNotOnDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. This school has never been opened on this device: open it online once first.'**
+  String get msOpenNotOnDevice;
+
+  /// No description provided for @msOpenRevoked.
+  ///
+  /// In en, this message translates to:
+  /// **'You no longer have access to this school. Your entries stay on this device.'**
+  String get msOpenRevoked;
+
+  /// No description provided for @msOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The school could not be opened. Try again.'**
+  String get msOpenFailed;
+
+  /// No description provided for @msRequestDropped.
+  ///
+  /// In en, this message translates to:
+  /// **'The school has changed. This operation was not sent.'**
+  String get msRequestDropped;
+
+  /// No description provided for @msPendingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Entries not sent yet'**
+  String get msPendingTitle;
+
+  /// No description provided for @msPendingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 entry of this school has not been sent yet. It will be sent when you come back to the school.} other{{n} entries of this school have not been sent yet. They will be sent when you come back to the school.}}'**
+  String msPendingBody(int n);
+
+  /// No description provided for @msPendingLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the school'**
+  String get msPendingLeave;
+
+  /// No description provided for @msPendingStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get msPendingStay;
+
+  /// No description provided for @msRole.
+  ///
+  /// In en, this message translates to:
+  /// **'{role, select, DIRECTOR{Principal} SECRETARY{Secretary} ACCOUNTANT{Accountant} ACADEMIC_ADMIN{Academic advisor} DISCIPLINE_SUPERVISOR{Discipline} TEACHER{Teacher} GRADE_CLERK{Grade entry} SUPER_ADMIN{ETEELO team} PARENT{Parent} STUDENT{Student} other{{role}}}'**
+  String msRole(String role);
+
+  /// No description provided for @msIssueNoActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'No entry for {n, plural, =1{1 day} other{{n} days}}'**
+  String msIssueNoActivity(int n);
+
+  /// No description provided for @msIssueNoActivityNever.
+  ///
+  /// In en, this message translates to:
+  /// **'No entry'**
+  String get msIssueNoActivityNever;
+
+  /// No description provided for @msIssueNoActivityBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Call the management.'**
+  String get msIssueNoActivityBody;
+
+  /// No description provided for @msIssueIncident.
+  ///
+  /// In en, this message translates to:
+  /// **'Serious incident reported on {date}'**
+  String msIssueIncident(String date);
+
+  /// No description provided for @msIssueIncidents.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} serious incidents undecided'**
+  String msIssueIncidents(int n);
+
+  /// No description provided for @msIssueIncidentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Disciplinary case open, no decision.'**
+  String get msIssueIncidentBody;
+
+  /// No description provided for @msIssueRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} register not closed'**
+  String msIssueRegister(String date);
+
+  /// No description provided for @msIssueRegisterBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The day\'s collections are not settled.'**
+  String get msIssueRegisterBody;
+
+  /// No description provided for @msIssuePayroll.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} payroll not paid'**
+  String msIssuePayroll(String month);
+
+  /// No description provided for @msIssuePayrollBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 staff member waiting.} other{{n} staff members waiting.}}'**
+  String msIssuePayrollBody(int n);
+
+  /// No description provided for @msIssueRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee collection at {percent}%'**
+  String msIssueRecovery(int percent);
+
+  /// No description provided for @msIssueRecoveryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Below the {threshold}% threshold.'**
+  String msIssueRecoveryBody(int threshold);
+
+  /// No description provided for @msIssueExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 expense to approve} other{{n} expenses to approve}}'**
+  String msIssueExpenses(int n);
+
+  /// No description provided for @msIssueExpensesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the management.'**
+  String get msIssueExpensesBody;
+
+  /// No description provided for @msIssueReportCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Report cards ready, not sealed: {stage}'**
+  String msIssueReportCards(String stage);
+
+  /// No description provided for @msIssueReportCardsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All grades are entered.'**
+  String get msIssueReportCardsBody;
+
+  /// No description provided for @msIssueGrades.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam grades: {percent}% entered'**
+  String msIssueGrades(int percent);
+
+  /// No description provided for @msIssueGradesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{stage}: exams being entered.'**
+  String msIssueGradesBody(String stage);
+
+  /// No description provided for @msPeriodLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection period'**
+  String get msPeriodLabel;
+
+  /// No description provided for @msPeriodSinceStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Since the start of the year'**
+  String get msPeriodSinceStart;
+
+  /// No description provided for @msNoConversion.
+  ///
+  /// In en, this message translates to:
+  /// **'Dollars and francs are always counted separately, without conversion.'**
+  String get msNoConversion;
+
+  /// No description provided for @msTodoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'To handle in your schools'**
+  String get msTodoTitle;
+
+  /// No description provided for @msTodoLead.
+  ///
+  /// In en, this message translates to:
+  /// **'{points} in {schools}, from most to least urgent. “Open” takes you straight to the right page.'**
+  String msTodoLead(String points, String schools);
+
+  /// No description provided for @msTodoNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to handle in your schools.'**
+  String get msTodoNone;
+
+  /// No description provided for @msTodoNoneHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to handle in this category.'**
+  String get msTodoNoneHere;
+
+  /// No description provided for @msPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 item} other{{n} items}}'**
+  String msPoints(int n);
+
+  /// No description provided for @msThemeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get msThemeAll;
+
+  /// No description provided for @msThemeMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get msThemeMoney;
+
+  /// No description provided for @msThemePedagogy.
+  ///
+  /// In en, this message translates to:
+  /// **'Teaching'**
+  String get msThemePedagogy;
+
+  /// No description provided for @msThemeUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage'**
+  String get msThemeUsage;
+
+  /// No description provided for @msThemeStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'Students'**
+  String get msThemeStudents;
+
+  /// No description provided for @msThemeStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff'**
+  String get msThemeStaff;
+
+  /// No description provided for @msOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get msOpen;
+
+  /// No description provided for @msOpenIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Open: {what}, {school}'**
+  String msOpenIn(String what, String school);
+
+  /// No description provided for @msSeeMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{See the other} other{See the {n} others}}'**
+  String msSeeMore(int n);
+
+  /// No description provided for @msSeeLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get msSeeLess;
+
+  /// No description provided for @msEnrolled.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled students'**
+  String get msEnrolled;
+
+  /// No description provided for @msVsStart.
+  ///
+  /// In en, this message translates to:
+  /// **'{delta} students vs the start of the year'**
+  String msVsStart(String delta);
+
+  /// No description provided for @msAgentsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{staff in 1 school} other{staff in {n} schools}}'**
+  String msAgentsIn(int n);
+
+  /// No description provided for @msCollectedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Collected in {period}'**
+  String msCollectedIn(String period);
+
+  /// No description provided for @msCollectedSinceStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Collected since the start of the year'**
+  String get msCollectedSinceStart;
+
+  /// No description provided for @msUpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} (to the {day})'**
+  String msUpTo(String month, String day);
+
+  /// No description provided for @msCollectedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'School fees and shop'**
+  String get msCollectedNote;
+
+  /// No description provided for @msOutstanding.
+  ///
+  /// In en, this message translates to:
+  /// **'Outstanding'**
+  String get msOutstanding;
+
+  /// No description provided for @msOutstandingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees due, not paid'**
+  String get msOutstandingNote;
+
+  /// No description provided for @msTills.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash register balance'**
+  String get msTills;
+
+  /// No description provided for @msTillsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{All registers are closed} =1{1 register not closed} other{{n} registers not closed}}'**
+  String msTillsOpen(int n);
+
+  /// No description provided for @msCompareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare the schools'**
+  String get msCompareTitle;
+
+  /// No description provided for @msCompareLead.
+  ///
+  /// In en, this message translates to:
+  /// **'One row per school, one column per indicator. The colour tells whether the value is good, to watch or in alert against the threshold. Tap a cell to open the page in the school; the name for its details.'**
+  String get msCompareLead;
+
+  /// No description provided for @msLevelGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get msLevelGood;
+
+  /// No description provided for @msLevelWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'To watch'**
+  String get msLevelWatch;
+
+  /// No description provided for @msLevelAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert'**
+  String get msLevelAlert;
+
+  /// No description provided for @msLevelNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No threshold'**
+  String get msLevelNone;
+
+  /// No description provided for @msSeeThresholds.
+  ///
+  /// In en, this message translates to:
+  /// **'See the thresholds'**
+  String get msSeeThresholds;
+
+  /// No description provided for @msHideThresholds.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide the thresholds'**
+  String get msHideThresholds;
+
+  /// No description provided for @msThresholdLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: good from {good}%, alert below {alert}%.'**
+  String msThresholdLine(String name, String good, String alert);
+
+  /// No description provided for @msThresholdStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'Student attendance'**
+  String get msThresholdStudents;
+
+  /// No description provided for @msThresholdStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff attendance'**
+  String get msThresholdStaff;
+
+  /// No description provided for @msColSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'School'**
+  String get msColSchool;
+
+  /// No description provided for @msColHeadcount.
+  ///
+  /// In en, this message translates to:
+  /// **'Headcount'**
+  String get msColHeadcount;
+
+  /// No description provided for @msColCollected.
+  ///
+  /// In en, this message translates to:
+  /// **'Collected {currency}'**
+  String msColCollected(String currency);
+
+  /// No description provided for @msColTills.
+  ///
+  /// In en, this message translates to:
+  /// **'Registers'**
+  String get msColTills;
+
+  /// No description provided for @msColExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get msColExpenses;
+
+  /// No description provided for @msColPresence.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance'**
+  String get msColPresence;
+
+  /// No description provided for @msColPayroll.
+  ///
+  /// In en, this message translates to:
+  /// **'Payroll'**
+  String get msColPayroll;
+
+  /// No description provided for @msColPayrollOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} payroll'**
+  String msColPayrollOf(String month);
+
+  /// No description provided for @msColGrades.
+  ///
+  /// In en, this message translates to:
+  /// **'Grades entered'**
+  String get msColGrades;
+
+  /// No description provided for @msColSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Success'**
+  String get msColSuccess;
+
+  /// No description provided for @msColIncidents.
+  ///
+  /// In en, this message translates to:
+  /// **'Incidents'**
+  String get msColIncidents;
+
+  /// No description provided for @msAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All together'**
+  String get msAll;
+
+  /// No description provided for @msAllNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{schools} · weighted rates'**
+  String msAllNote(String schools);
+
+  /// No description provided for @msDue.
+  ///
+  /// In en, this message translates to:
+  /// **'{amounts} due'**
+  String msDue(String amounts);
+
+  /// No description provided for @msPerStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} per student'**
+  String msPerStudent(String amount);
+
+  /// No description provided for @msInFrancs.
+  ///
+  /// In en, this message translates to:
+  /// **'fees in francs'**
+  String get msInFrancs;
+
+  /// No description provided for @msTillOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get msTillOpen;
+
+  /// No description provided for @msTillsClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get msTillsClosed;
+
+  /// No description provided for @msSince.
+  ///
+  /// In en, this message translates to:
+  /// **'since {date}'**
+  String msSince(String date);
+
+  /// No description provided for @msYesterdayEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'yesterday evening'**
+  String get msYesterdayEvening;
+
+  /// No description provided for @msOn.
+  ///
+  /// In en, this message translates to:
+  /// **'on {date}'**
+  String msOn(String date);
+
+  /// No description provided for @msOpenCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{all closed} =1{1 open} other{{n} open}}'**
+  String msOpenCount(int n);
+
+  /// No description provided for @msThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'this month'**
+  String get msThisMonth;
+
+  /// No description provided for @msStaffCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 staff member} other{{n} staff members}}'**
+  String msStaffCount(int n);
+
+  /// No description provided for @msPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get msPaid;
+
+  /// No description provided for @msUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Not paid'**
+  String get msUnpaid;
+
+  /// No description provided for @msUnpaidStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 waiting} other{{n} waiting}}'**
+  String msUnpaidStaff(int n);
+
+  /// No description provided for @msOpenIncidents.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{none open} =1{1 open} other{{n} open}}'**
+  String msOpenIncidents(int n);
+
+  /// No description provided for @msDaysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{today} =1{1 day ago} other{{n} days ago}}'**
+  String msDaysAgo(int n);
+
+  /// No description provided for @msSortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by {column}'**
+  String msSortBy(String column);
+
+  /// No description provided for @msGridHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Slide the grid to the left to see the other columns.'**
+  String get msGridHint;
+
+  /// No description provided for @msNextColumns.
+  ///
+  /// In en, this message translates to:
+  /// **'Next columns'**
+  String get msNextColumns;
+
+  /// No description provided for @msCurvesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Collections month by month'**
+  String get msCurvesTitle;
+
+  /// No description provided for @msCurvesLead.
+  ///
+  /// In en, this message translates to:
+  /// **'{split}. {month} is in progress (dotted); the legend gives the total since the start of the year. Hover or tap a month to read the values.'**
+  String msCurvesLead(String split, String month);
+
+  /// No description provided for @msBySchool.
+  ///
+  /// In en, this message translates to:
+  /// **'By school'**
+  String get msBySchool;
+
+  /// No description provided for @msByProvince.
+  ///
+  /// In en, this message translates to:
+  /// **'By education province'**
+  String get msByProvince;
+
+  /// No description provided for @msNoProvince.
+  ///
+  /// In en, this message translates to:
+  /// **'Province not specified'**
+  String get msNoProvince;
+
+  /// No description provided for @msDollars.
+  ///
+  /// In en, this message translates to:
+  /// **'Dollars'**
+  String get msDollars;
+
+  /// No description provided for @msFrancs.
+  ///
+  /// In en, this message translates to:
+  /// **'Francs'**
+  String get msFrancs;
+
+  /// No description provided for @msNoCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'No collection in this currency.'**
+  String get msNoCollection;
+
+  /// No description provided for @msRecoveryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee collection by school'**
+  String get msRecoveryTitle;
+
+  /// No description provided for @msRecoveryLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Share of due fees already paid. The line marks the {good}% target.'**
+  String msRecoveryLead(String good);
+
+  /// No description provided for @msSuccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Success by school'**
+  String get msSuccessTitle;
+
+  /// No description provided for @msSuccessLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Students at 50% or more, up to the last sealed stage.'**
+  String get msSuccessLead;
+
+  /// No description provided for @msWithoutSealed.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 school without a sealed stage.} other{{n} schools without a sealed stage.}}'**
+  String msWithoutSealed(int n);
+
+  /// No description provided for @msNoValue.
+  ///
+  /// In en, this message translates to:
+  /// **'No value yet.'**
+  String get msNoValue;
+
+  /// No description provided for @msSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'School details'**
+  String get msSheetTitle;
+
+  /// No description provided for @msSheetPrincipal.
+  ///
+  /// In en, this message translates to:
+  /// **'School management'**
+  String get msSheetPrincipal;
+
+  /// No description provided for @msCallShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get msCallShort;
+
+  /// No description provided for @msCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call {phone}'**
+  String msCall(String phone);
+
+  /// No description provided for @msSheetNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No pending item in this school.'**
+  String get msSheetNothing;
+
+  /// No description provided for @msSheetPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Students and staff'**
+  String get msSheetPeople;
+
+  /// No description provided for @msSheetPresence.
+  ///
+  /// In en, this message translates to:
+  /// **'attendance {percent}%'**
+  String msSheetPresence(String percent);
+
+  /// No description provided for @msSheetBars.
+  ///
+  /// In en, this message translates to:
+  /// **'Collections in {currency}, by month'**
+  String msSheetBars(String currency);
+
+  /// No description provided for @msSheetDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Outstanding: {amounts}'**
+  String msSheetDue(String amounts);
+
+  /// No description provided for @msSheetExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses this month'**
+  String get msSheetExpenses;
+
+  /// No description provided for @msSheetAttendance.
+  ///
+  /// In en, this message translates to:
+  /// **'Student attendance this month'**
+  String get msSheetAttendance;
+
+  /// No description provided for @msSheetGrades.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam grades: {stage}'**
+  String msSheetGrades(String stage);
+
+  /// No description provided for @msSheetGradesPlain.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam grades'**
+  String get msSheetGradesPlain;
+
+  /// No description provided for @msSheetEntered.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% entered'**
+  String msSheetEntered(String percent);
+
+  /// No description provided for @msSheetSealed.
+  ///
+  /// In en, this message translates to:
+  /// **'Last sealed stage'**
+  String get msSheetSealed;
+
+  /// No description provided for @msSheetIncidents.
+  ///
+  /// In en, this message translates to:
+  /// **'Incidents this month'**
+  String get msSheetIncidents;
+
+  /// No description provided for @msSheetUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'App usage'**
+  String get msSheetUsage;
+
+  /// No description provided for @msClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get msClose;
+
+  /// No description provided for @msEnterSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the school'**
+  String get msEnterSchool;
+
+  /// No description provided for @msSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a school, a district, a head'**
+  String get msSearchHint;
+
+  /// No description provided for @msClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get msClearSearch;
+
+  /// No description provided for @msProvince.
+  ///
+  /// In en, this message translates to:
+  /// **'Education province'**
+  String get msProvince;
+
+  /// No description provided for @msAllProvinces.
+  ///
+  /// In en, this message translates to:
+  /// **'All provinces'**
+  String get msAllProvinces;
+
+  /// No description provided for @msSort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get msSort;
+
+  /// No description provided for @msSortName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get msSortName;
+
+  /// No description provided for @msSortHeadcount.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of students'**
+  String get msSortHeadcount;
+
+  /// No description provided for @msSortIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'No recent activity'**
+  String get msSortIdle;
+
+  /// No description provided for @msLayoutCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards'**
+  String get msLayoutCards;
+
+  /// No description provided for @msLayoutList.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get msLayoutList;
+
+  /// No description provided for @msStateAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get msStateAll;
+
+  /// No description provided for @msColTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'Items to handle'**
+  String get msColTodo;
+
+  /// No description provided for @msColTodoShort.
+  ///
+  /// In en, this message translates to:
+  /// **'To handle'**
+  String get msColTodoShort;
+
+  /// No description provided for @msNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get msNothing;
+
+  /// No description provided for @msNoMatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching school'**
+  String get msNoMatchTitle;
+
+  /// No description provided for @msNoMatchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the search or the filters.'**
+  String get msNoMatchBody;
+
+  /// No description provided for @msClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get msClearFilters;
+
+  /// No description provided for @msRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from}–{to} of {total} schools'**
+  String msRange(String from, String to, String total);
+
+  /// No description provided for @msRecoveredShare.
+  ///
+  /// In en, this message translates to:
+  /// **'{rates} recovered'**
+  String msRecoveredShare(String rates);
+
+  /// No description provided for @msAdminister.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage'**
+  String get msAdminister;
+
+  /// No description provided for @msNewSchoolLead.
+  ///
+  /// In en, this message translates to:
+  /// **'The school and its head. The setup assistant opens next.'**
+  String get msNewSchoolLead;
+
+  /// No description provided for @msNewSchoolHead.
+  ///
+  /// In en, this message translates to:
+  /// **'School head'**
+  String get msNewSchoolHead;
+
+  /// No description provided for @msNewSchoolLastName.
+  ///
+  /// In en, this message translates to:
+  /// **'Last name'**
+  String get msNewSchoolLastName;
+
+  /// No description provided for @msNewSchoolFirstName.
+  ///
+  /// In en, this message translates to:
+  /// **'First name'**
+  String get msNewSchoolFirstName;
+
+  /// No description provided for @msNewSchoolEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in email'**
+  String get msNewSchoolEmail;
+
+  /// No description provided for @msNewSchoolPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporary password'**
+  String get msNewSchoolPassword;
+
+  /// No description provided for @msNewSchoolPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters. An existing account keeps its own.'**
+  String get msNewSchoolPasswordHint;
+
+  /// No description provided for @msNewSchoolCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create the school'**
+  String get msNewSchoolCreate;
+
+  /// No description provided for @msNewSchoolRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'The school was not created. Check the information entered.'**
+  String get msNewSchoolRefused;
+
+  /// No description provided for @msNewSchoolForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account cannot create a school.'**
+  String get msNewSchoolForbidden;
+
+  /// No description provided for @msNewSchoolUnsure.
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not answer. Check the list before trying again: the school may already exist.'**
+  String get msNewSchoolUnsure;
+
+  /// No description provided for @msTeamStates.
+  ///
+  /// In en, this message translates to:
+  /// **'{active} active · {watch} to watch · {stopped} stopped'**
+  String msTeamStates(int active, int watch, int stopped);
+
+  /// No description provided for @msHoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} h ago'**
+  String msHoursAgo(int n);
+
+  /// No description provided for @msYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'yesterday'**
+  String get msYesterday;
+
+  /// No description provided for @msJustNow.
+  ///
+  /// In en, this message translates to:
+  /// **'just now'**
+  String get msJustNow;
+
+  /// No description provided for @msEntryWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'entry {when}'**
+  String msEntryWhen(String when);
+
+  /// No description provided for @msTodoCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} to handle'**
+  String msTodoCount(int n);
 }
 
 class _AppLocalizationsDelegate

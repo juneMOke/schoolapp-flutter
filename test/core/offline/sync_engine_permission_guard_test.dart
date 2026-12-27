@@ -532,7 +532,7 @@ void main() {
       'la sonde est posée APRÈS le refresh et AVANT le mapping d\'erreurs',
       () {
         final source = File('lib/core/di/injection.dart').readAsStringSync();
-        final refresh = source.indexOf('AuthRefreshInterceptor(refresher:');
+        final refresh = source.indexOf('AuthRefreshInterceptor(');
         final probe = source.indexOf('OutboxPermissionProbeInterceptor()');
         final mapping = source.indexOf('InterceptorsWrapper(', refresh);
         expect(refresh, greaterThan(0));
