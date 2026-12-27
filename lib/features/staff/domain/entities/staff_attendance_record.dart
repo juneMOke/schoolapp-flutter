@@ -65,6 +65,19 @@ class StaffAttendanceRecord extends Equatable {
 
   bool get isJustified => justification != null;
 
+  /// Seule la justification diffère de [other] : même statut, mêmes heures,
+  /// même jour. C'est la seule écriture qu'un jour validé accepte, jusqu'à la
+  /// clôture du mois.
+  bool differsOnlyByJustification(StaffAttendanceRecord other) =>
+      status.isIncident &&
+      id == other.id &&
+      workDate == other.workDate &&
+      status == other.status &&
+      arrival == other.arrival &&
+      departure == other.departure &&
+      lateMinutes == other.lateMinutes &&
+      (workedMinutes ?? 0) == (other.workedMinutes ?? 0);
+
   /// Un retard ou une absence sans justification.
   bool get needsJustification => status.isIncident && !isJustified;
 

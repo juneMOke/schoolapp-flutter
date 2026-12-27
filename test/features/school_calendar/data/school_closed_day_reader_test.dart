@@ -97,4 +97,16 @@ void main() {
     final reader = SchoolClosedDayReader(db, schoolId: () => 's');
     expect(await reader.closingOf(DateTime(2026, 6, 30)), isNull);
   });
+
+  test('tous les jours fermés d’un coup : la même règle', () async {
+    await seed(CalendarStatus.published);
+    final reader = SchoolClosedDayReader(db, schoolId: () => 's');
+    expect(await reader.closedDays(), {'2026-06-30'});
+  });
+
+  test('un brouillon ne ferme aucun jour', () async {
+    await seed(CalendarStatus.draft);
+    final reader = SchoolClosedDayReader(db, schoolId: () => 's');
+    expect(await reader.closedDays(), isEmpty);
+  });
 }

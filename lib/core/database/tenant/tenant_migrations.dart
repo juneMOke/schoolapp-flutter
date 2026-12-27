@@ -401,6 +401,11 @@ Future<void> migrateTenantDatabase(
     await _addColumnIfTable(db, 'staff_members', 'provisional_number');
     await _createTables(db, const [staffMemberDraftsTable]);
   }
+  // v214 : Trésorerie v2, sur sa propre branche.
+  if (upTo(215)) {
+    // RH · Présences v2 : les absences que l'on a choisi de retenir.
+    await _createTables(db, const [hrAbsenceRetentionsTable]);
+  }
 }
 
 /// v212 — Dépenses récurrentes (contrat §10.2). Une version antérieure a pu

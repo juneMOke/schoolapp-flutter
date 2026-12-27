@@ -25,10 +25,16 @@ class StaffAttendanceWriteDao {
   static String entryId(String recordId) => '$aggregateType:$recordId';
 
   /// Enregistre les pointages et les met en file, tous ou aucun.
+  ///
+  /// [keepRank] : les pointages d'un jour **validé** dont seule la
+  /// justification change. S'ils attendaient encore leur envoi, ils gardent
+  /// leur rang : rajeunis, ils partiraient après la validation du jour, et le
+  /// serveur refuserait le statut qu'ils portent (`DAY_LOCKED`).
   Future<void> save(
     List<StaffAttendanceSyncRequestDto> requests, {
     required String schoolId,
     required int nowMs,
+    Set<String> keepRank = const {},
   }) => _db.transaction((txn) async {
     final outbox = OutboxDao(txn);
     for (final request in requests) {
@@ -61,9 +67,23 @@ class StaffAttendanceWriteDao {
           operation: OutboxOperation.upsert,
           payload: jsonEncode(request.toJson()),
           schoolId: schoolId,
-          createdAt: nowMs,
+          createdAt: keepRank.contains(record.id)
+              ? await _queuedAt(txn, record.id) ?? nowMs
+              : nowMs,
         ),
       );
     }
   });
+
+  /// L'instant de mise en file d'un pointage qui attend encore ; `null` s'il
+  /// n'attend rien.
+  static Future<int?> _queuedAt(DatabaseExecutor txn, String recordId) async {
+    final rows = await txn.query(
+      OutboxDao.table,
+      columns: ['created_at'],
+      where: 'id = ? AND status = ?',
+      whereArgs: [entryId(recordId), OutboxStatus.pending.dbValue],
+    );
+    return rows.isEmpty ? null : rows.single['created_at'] as int?;
+  }
 }

@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/core/presence/domain/clock_time.dart';
+import 'package:school_app_flutter/features/payroll/domain/services/payroll_math.dart';
 import 'package:school_app_flutter/core/presence/domain/presence_profile.dart';
 import 'package:school_app_flutter/core/presence/domain/presence_status.dart';
 import 'package:school_app_flutter/core/presence/domain/school_day_calendar.dart';
@@ -96,16 +98,7 @@ class HrLocalProfiles {
       justifiedAbsences: tally.justifiedAbsences,
       unjustifiedAbsences: tally.unjustifiedAbsences,
       unscored: tally.unscored,
-      months: [
-        if (schoolYear != null)
-          for (final month in _months(row.member, schoolYear))
-            HrAttendanceProfileMonth(
-              month: month.month,
-              state: month.state,
-              scored: month.scored,
-              presenceRatePct: month.presenceRatePct,
-            ),
-      ],
+      months: schoolYear == null ? const [] : _months(row.member, schoolYear),
     );
   }
 
@@ -205,8 +198,22 @@ class HrLocalProfiles {
           ),
       ],
       payEffect: pay,
+      averageArrival: _averageArrival(member, held),
       source: HrPresenceSource.tablet,
     );
+  }
+
+  /// À la minute la plus proche, demi vers le haut.
+  String? _averageArrival(StaffMember member, List<String> held) {
+    final arrivals = [
+      for (final day in held) ?sheet.marked(member.id, day)?.arrival?.minutes,
+    ];
+    if (arrivals.isEmpty) return null;
+    final average = PayrollMath.roundDiv(
+      arrivals.fold(0, (sum, minutes) => sum + minutes),
+      arrivals.length,
+    );
+    return ClockTime.fromMinutes(average).wire;
   }
 
   /// Les derniers mois de classe jusqu'à [month], dans l'année courante : la

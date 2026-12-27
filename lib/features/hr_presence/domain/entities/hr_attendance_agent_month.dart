@@ -129,6 +129,10 @@ class HrAttendanceAgentMonth extends Equatable {
 
   /// `null` pour qui ne voit pas la paie, ou sans ligne de paie.
   final HrAttendanceAgentPay? payEffect;
+
+  /// L'heure moyenne d'arrivée des jours présents ou en retard, `HH:mm` ;
+  /// `null` sans heure saisie.
+  final String? averageArrival;
   final HrPresenceSource source;
 
   const HrAttendanceAgentMonth({
@@ -141,6 +145,7 @@ class HrAttendanceAgentMonth extends Equatable {
     required this.days,
     required this.trend,
     this.payEffect,
+    this.averageArrival,
     this.source = HrPresenceSource.server,
   });
 
@@ -161,6 +166,7 @@ class HrAttendanceAgentMonth extends Equatable {
     days,
     trend,
     payEffect,
+    averageArrival,
     source,
   ];
 }

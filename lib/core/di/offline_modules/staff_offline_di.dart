@@ -1,3 +1,8 @@
+import 'package:school_app_flutter/features/staff/domain/repositories/staff_attendance_repository.dart';
+import 'package:school_app_flutter/features/payroll/domain/repositories/payroll_repository.dart';
+import 'package:school_app_flutter/features/school_calendar/data/local/school_closed_day_reader.dart';
+import 'package:school_app_flutter/features/hr_presence/data/local/hr_presence_local_dao.dart';
+import 'package:school_app_flutter/features/hr_presence/data/local/hr_local_presence_reader.dart';
 import 'package:school_app_flutter/features/auth/data/local/auth_local_dao.dart';
 import 'package:dio/dio.dart';
 import 'package:school_app_flutter/core/auth/current_permissions.dart';
@@ -231,10 +236,25 @@ void registerStaffOffline(GetIt getIt) {
       api: getIt<HrAttendanceStatsApi>(),
       connectivity: getIt<ConnectivityService>(),
       requiredAuth: getIt<Map<String, dynamic>>(),
+      local: HrLocalPresenceReader(
+        attendance: getIt<StaffAttendanceRepository>(),
+        // La paie s'enregistre après le personnel : lue à l'appel.
+        payroll: () => getIt<PayrollRepository>(),
+        dao: HrPresenceLocalDao(getIt<Database>()),
+        closedDays: SchoolClosedDayReader(
+          getIt<Database>(),
+          schoolId: () => getIt<CurrentUserContext>().schoolId,
+        ),
+        currentUser: getIt<CurrentUserContext>(),
+        permissions: getIt<CurrentPermissions>(),
+      ),
     ),
   );
   getIt.registerFactory<GetHrAttendanceDashboardUseCase>(
     () => GetHrAttendanceDashboardUseCase(getIt<HrAttendanceStatsRepository>()),
+  );
+  getIt.registerFactory<GetHrAttendanceOverviewUseCase>(
+    () => GetHrAttendanceOverviewUseCase(getIt<HrAttendanceStatsRepository>()),
   );
   getIt.registerFactory<GetHrAttendanceAgentMonthUseCase>(
     () =>

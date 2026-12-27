@@ -19,26 +19,6 @@ class HrProfileScope extends Equatable {
   List<Object?> get props => [month];
 }
 
-/// Un mois de la carte de chaleur annuelle d'un agent ; `null` sans pointage :
-/// la case reste vide.
-class HrAttendanceProfileMonth extends Equatable {
-  /// `AAAA-MM`.
-  final String month;
-  final HrAttendanceMonthState state;
-  final int scored;
-  final int? presenceRatePct;
-
-  const HrAttendanceProfileMonth({
-    required this.month,
-    required this.state,
-    required this.scored,
-    required this.presenceRatePct,
-  });
-
-  @override
-  List<Object?> get props => [month, state, scored, presenceRatePct];
-}
-
 /// Une ligne de la liste du personnel de la fiche : ses trois taux et son
 /// profil sur la portée choisie.
 class HrAttendanceProfileRow extends Equatable {
@@ -55,7 +35,7 @@ class HrAttendanceProfileRow extends Equatable {
   final int unscored;
 
   /// Mois par mois, sur l'année seulement ; vide sur un mois.
-  final List<HrAttendanceProfileMonth> months;
+  final List<HrAttendanceMonthSummary> months;
 
   const HrAttendanceProfileRow({
     required this.agent,

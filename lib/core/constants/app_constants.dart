@@ -1278,7 +1278,11 @@ class AppConstants {
   // le matricule « PROV-AG-… » affiché en attendant celui du serveur, jamais
   // envoyé ; `staff_member_drafts`, la création d'agent interrompue. Locaux,
   // aucune reprise. Palier d'école.
-  static const int offlineDbSchemaVersion = 213;
+  // v214 : Trésorerie v2, livrée par sa propre branche.
+  // v215 (2026-12-27) : RH · Présences v2 — `hr_absence_retentions`, les absences
+  // que l'on choisit de retenir avant la clôture. Locale, aucune reprise. Palier
+  // d'école.
+  static const int offlineDbSchemaVersion = 215;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.
@@ -1709,6 +1713,10 @@ class AppConstants {
   /// Le tableau de bord d'une période : `from` / `to` (`AAAA-MM-JJ`, 366 jours
   /// au plus, `to` ramené à aujourd'hui). `hr.attendance.read`.
   static const String hrAttendanceStatsEndpoint = '/api/v1/hr/attendance-stats';
+
+  /// Les cartes du tableau de bord des présences qui ne suivent pas la période.
+  static const String hrAttendanceOverviewEndpoint =
+      '/api/v1/hr/attendance-stats/overview';
 
   /// Le mois d'un agent : `month=AAAA-MM`, jusqu'au mois courant ; 404 pour un
   /// agent d'une autre école.

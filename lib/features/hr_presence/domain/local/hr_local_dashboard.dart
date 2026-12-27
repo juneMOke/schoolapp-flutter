@@ -44,7 +44,7 @@ abstract final class HrLocalDashboardView {
             kpis: row.tally.kpis,
           ),
       ],
-      calendar: _calendar(sheet, period, from: from, to: to),
+      calendar: _calendar(sheet, period),
       source: HrPresenceSource.tablet,
     );
   }
@@ -63,19 +63,17 @@ abstract final class HrLocalDashboardView {
         hourlyUnscored: tally.hourlyUnscored,
       );
 
+  /// Le seuil se juge sur la période ramenée à aujourd'hui : « Cette année »,
+  /// dix jours après la rentrée, a encore un calendrier.
   static HrAttendanceCalendar? _calendar(
     PresenceSheet sheet,
-    PresencePeriod period, {
-    required String from,
-    required String to,
-  }) {
-    final span = SchoolDayCalendar.localDateOf(
-      to,
-    ).difference(SchoolDayCalendar.localDateOf(from));
-    // Arrondi : un changement d'heure ne doit pas retirer un jour.
-    if ((span.inHours / 24).round() + 1 > HrAttendanceCalendar.maxDays) {
-      return null;
-    }
+    PresencePeriod period,
+  ) {
+    final lastShown = SchoolDayCalendar.addDays(
+      period.from,
+      HrAttendanceCalendar.maxDays - 1,
+    );
+    if (period.to.compareTo(lastShown) > 0) return null;
     return HrAttendanceCalendar(
       days: period.classDays,
       staff: [

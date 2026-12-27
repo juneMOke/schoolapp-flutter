@@ -172,6 +172,9 @@ class HrAttendanceUnjustifiedDay extends Equatable {
   final String date;
   final String? currency;
 
+  /// Faux : un samedi ou un jour fermé — hors des taux, mais retenu.
+  final bool classDay;
+
   /// Base ÷ J arrondie, à titre **indicatif** : la retenue d'un agent se
   /// calcule en une seule division, seul son total fait foi. `null` sans
   /// `hr.pay.read`.
@@ -182,10 +185,17 @@ class HrAttendanceUnjustifiedDay extends Equatable {
     required this.date,
     this.currency,
     this.deductionInCents,
+    this.classDay = true,
   });
 
   @override
-  List<Object?> get props => [staffMemberId, date, currency, deductionInCents];
+  List<Object?> get props => [
+    staffMemberId,
+    date,
+    currency,
+    deductionInCents,
+    classDay,
+  ];
 }
 
 /// Les totaux du bandeau du récapitulatif.

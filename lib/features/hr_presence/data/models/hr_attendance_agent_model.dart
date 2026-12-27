@@ -27,6 +27,7 @@ abstract final class HrAttendanceAgentModel {
               presenceRatePct: HrAttendanceJson.rate(point, 'presenceRatePct'),
             ),
         ],
+        averageArrival: json['averageArrival'] as String?,
         payEffect: json['payEffect'] == null
             ? null
             : _payEffect(HrAttendanceJson.map(json['payEffect'])),
@@ -55,20 +56,24 @@ abstract final class HrAttendanceAgentModel {
         agent: HrAttendanceJson.agent(HrAttendanceJson.map(json['agent'])),
         profile: HrAttendanceJson.profile(json),
         kpis: HrAttendanceJson.kpis(HrAttendanceJson.map(json['kpis'])),
-        months: [
-          for (final month in HrAttendanceJson.list(json['months']))
-            HrAttendanceMonthSummary(
-              month: month['month'] as String,
-              state: HrAttendanceMonthState.fromWire(month['state'] as String?),
-              classDays: HrAttendanceJson.count(month, 'classDays'),
-              scored: HrAttendanceJson.count(month, 'scored'),
-              presenceRatePct: HrAttendanceJson.rate(month, 'presenceRatePct'),
-              lateRatePct: HrAttendanceJson.rate(month, 'lateRatePct'),
-              absenceRatePct: HrAttendanceJson.rate(month, 'absenceRatePct'),
-              profile: HrAttendanceJson.profile(month),
-            ),
-        ],
+        months: monthSummaries(json['months']),
       );
+
+  /// Les mois d'une année, à la fiche d'un agent et sur chaque ligne des
+  /// profils : la même forme.
+  static List<HrAttendanceMonthSummary> monthSummaries(Object? json) => [
+    for (final month in HrAttendanceJson.list(json))
+      HrAttendanceMonthSummary(
+        month: month['month'] as String,
+        state: HrAttendanceMonthState.fromWire(month['state'] as String?),
+        classDays: HrAttendanceJson.count(month, 'classDays'),
+        scored: HrAttendanceJson.count(month, 'scored'),
+        presenceRatePct: HrAttendanceJson.rate(month, 'presenceRatePct'),
+        lateRatePct: HrAttendanceJson.rate(month, 'lateRatePct'),
+        absenceRatePct: HrAttendanceJson.rate(month, 'absenceRatePct'),
+        profile: HrAttendanceJson.profile(month),
+      ),
+  ];
 
   static HrSchoolYear schoolYear(Map<String, dynamic> json) => HrSchoolYear(
     name: json['name'] as String,

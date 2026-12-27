@@ -1,3 +1,10 @@
+import 'package:dartz/dartz.dart';
+import 'package:school_app_flutter/features/staff/domain/entities/staff_attendance_snapshot.dart';
+import 'package:school_app_flutter/features/hr_presence/domain/local/school_class_days.dart';
+import 'package:school_app_flutter/features/hr_presence/domain/local/presence_sheet.dart';
+import 'package:school_app_flutter/features/hr_presence/domain/local/hr_local_presence.dart';
+import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_presence_source.dart';
+import 'package:school_app_flutter/features/hr_presence/data/local/hr_local_presence_reader.dart';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
@@ -23,6 +30,8 @@ import 'hr_attendance_fixtures.dart' as fx;
 
 class _MockApi extends Mock implements HrAttendanceStatsApi {}
 
+class _MockLocal extends Mock implements HrLocalPresenceReader {}
+
 class _MockConnectivity extends Mock implements ConnectivityService {}
 
 T _right<L, T>(dynamic either) =>
@@ -31,9 +40,24 @@ T _right<L, T>(dynamic either) =>
 Failure? _left(dynamic either) =>
     either.fold((Failure f) => f, (_) => null) as Failure?;
 
+HrLocalPresence tablet() => HrLocalPresence(
+  sheet: const PresenceSheet(
+    members: [],
+    records: {},
+    days: SchoolClassDays(years: [], closedDays: {}, today: '2026-10-23'),
+  ),
+  snapshot: StaffAttendanceSnapshot.empty,
+  year: null,
+  payroll: null,
+  canClose: false,
+  canReopen: false,
+  knownFrom: '2026-09-01',
+);
+
 void main() {
   late _MockApi api;
   late _MockConnectivity connectivity;
+  late _MockLocal local;
   late HrAttendanceStatsRepositoryImpl repo;
   final october = DashboardWindow(
     from: DateTime(2026, 10, 1),
@@ -45,11 +69,17 @@ void main() {
   setUp(() {
     api = _MockApi();
     connectivity = _MockConnectivity();
+    local = _MockLocal();
+    when(() => local.hasUnsent()).thenAnswer((_) async => false);
+    when(
+      () => local.read(),
+    ).thenAnswer((_) async => const Left(NetworkFailure('hors ligne')));
     when(() => connectivity.isOnline()).thenAnswer((_) async => true);
     repo = HrAttendanceStatsRepositoryImpl(
       api: api,
       connectivity: connectivity,
       requiredAuth: const {'requiresAuth': true},
+      local: local,
     );
   });
 
@@ -107,6 +137,36 @@ void main() {
       when(() => connectivity.isOnline()).thenAnswer((_) async => false);
       expect(_left(await repo.dashboard(october)), isA<NetworkFailure>());
       verifyNever(() => api.getDashboard(any(), any(), any()));
+    });
+
+    test('hors ligne : la tablette calcule et le dit', () async {
+      when(() => connectivity.isOnline()).thenAnswer((_) async => false);
+      when(() => local.read()).thenAnswer((_) async => Right(tablet()));
+      final HrAttendanceDashboard dashboard = _right(
+        await repo.dashboard(october),
+      );
+      expect(dashboard.source, HrPresenceSource.tablet);
+    });
+
+    test('un pointage en file : la tablette, même en ligne', () async {
+      when(() => local.hasUnsent()).thenAnswer((_) async => true);
+      when(() => local.read()).thenAnswer((_) async => Right(tablet()));
+      final HrAttendanceDashboard dashboard = _right(
+        await repo.dashboard(october),
+      );
+      expect(dashboard.source, HrPresenceSource.tablet);
+      verifyNever(() => api.getDashboard(any(), any(), any()));
+    });
+
+    test('un 403 ne bascule pas sur la tablette', () async {
+      when(() => api.getDashboard(any(), any(), any())).thenThrow(
+        DioException(
+          requestOptions: RequestOptions(path: '/api/v1/hr/attendance-stats'),
+          error: const UnauthorizedFailure(),
+        ),
+      );
+      await repo.dashboard(october);
+      verifyNever(() => local.read());
     });
 
     test('un 403 classé par l’intercepteur remonte tel quel', () async {

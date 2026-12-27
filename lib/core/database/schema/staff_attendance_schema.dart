@@ -119,9 +119,27 @@ const TableSchema refStaffAttendanceSettingsTable = TableSchema(
   ''',
 );
 
+/// `hr_absence_retentions` (v215) — les absences non justifiées que l'on a
+/// choisi de retenir avant la clôture. **Locale**, jamais envoyée : sans motif
+/// une absence est déjà retenue, ce choix ne fait que la retirer de la liste
+/// « à trancher » de ce poste. Clôturer vaut confirmation.
+const TableSchema hrAbsenceRetentionsTable = TableSchema(
+  name: 'hr_absence_retentions',
+  createTableSql: '''
+    CREATE TABLE hr_absence_retentions (
+      school_id TEXT NOT NULL,
+      staff_member_id TEXT NOT NULL,
+      work_date TEXT NOT NULL,
+      retained_at INTEGER NOT NULL,
+      PRIMARY KEY (school_id, staff_member_id, work_date)
+    )
+  ''',
+);
+
 const List<TableSchema> staffAttendanceTables = [
   staffAttendanceRecordsTable,
   staffAttendanceLocksTable,
   staffAttendanceGesturesTable,
   refStaffAttendanceSettingsTable,
+  hrAbsenceRetentionsTable,
 ];

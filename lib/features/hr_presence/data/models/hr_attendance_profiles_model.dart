@@ -1,4 +1,3 @@
-import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_agent_year.dart';
 import 'package:school_app_flutter/core/presence/domain/presence_profile.dart';
 import 'package:school_app_flutter/features/hr_presence/data/models/hr_attendance_agent_model.dart';
 import 'package:school_app_flutter/features/hr_presence/data/models/hr_attendance_json.dart';
@@ -40,20 +39,9 @@ abstract final class HrAttendanceProfilesModel {
               'unjustifiedAbsences',
             ),
             unscored: HrAttendanceJson.added(row, 'unscored'),
-            months: [
-              for (final month in HrAttendanceJson.addedList(row['months']))
-                HrAttendanceProfileMonth(
-                  month: month['month'] as String,
-                  state: HrAttendanceMonthState.fromWire(
-                    month['state'] as String?,
-                  ),
-                  scored: HrAttendanceJson.count(month, 'scored'),
-                  presenceRatePct: HrAttendanceJson.rate(
-                    month,
-                    'presenceRatePct',
-                  ),
-                ),
-            ],
+            months: HrAttendanceAgentModel.monthSummaries(
+              row['months'] ?? const [],
+            ),
           ),
       ],
       presenceRatePct: HrAttendanceJson.rate(json, 'presenceRatePct'),

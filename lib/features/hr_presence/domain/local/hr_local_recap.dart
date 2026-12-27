@@ -188,6 +188,7 @@ class HrLocalRecap {
           HrAttendanceUnjustifiedDay(
             staffMemberId: row.member.id,
             date: day,
+            classDay: sheet.days.isClassDay(day),
             currency: book?.dailyDeductionOf(row.member.id)?.currency,
             deductionInCents: book
                 ?.dailyDeductionOf(row.member.id)

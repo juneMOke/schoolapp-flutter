@@ -72,6 +72,7 @@ abstract final class HrAttendanceRecapModel {
             date: day['date'] as String,
             currency: day['currency'] as String?,
             deductionInCents: _cents(day, 'deductionInCents'),
+            classDay: day['classDay'] as bool? ?? true,
           ),
       ],
       closableFrom: json['closableFrom'] as String?,

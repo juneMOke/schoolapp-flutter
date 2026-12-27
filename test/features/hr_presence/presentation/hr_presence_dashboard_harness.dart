@@ -21,6 +21,7 @@ import 'package:school_app_flutter/features/home/presentation/bloc/navigation_bl
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_agent_month.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_agent_year.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_dashboard.dart';
+import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_overview.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_profiles.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_recap.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_report.dart';
@@ -68,6 +69,10 @@ class FakeHrAttendanceStats implements HrAttendanceStatsRepository {
     final failed = failure;
     return failed == null ? Right(answer) : Left(failed);
   }
+
+  @override
+  Future<Either<Failure, HrAttendanceOverview>> overview() =>
+      throw UnimplementedError();
 
   @override
   Future<Either<Failure, HrAttendanceReport>> report(
