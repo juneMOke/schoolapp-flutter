@@ -665,6 +665,12 @@ class AppColors {
   static const presenceMarkNoneBorder = Color(0xFFD9D3C7);
   static const presenceMarkNoneInk = textMutedAa;
 
+  /// RH · Présences ▸ Tableau de bord : la piste des « pas encore pointés ».
+  static const hrPresDashWaiting = Color(0xFFDAE2EA);
+
+  /// Une ligne sur deux du calendrier de présence.
+  static const hrPresDashCalendarZebra = Color(0xFFFAFCFD);
+
   /// Le profil « régulier » (RH · Présences §11), le seul sans statut jumeau :
   /// le bleu ardoise neutre des tableaux de bord.
   static const presenceProfileRegular = bleuArdoise;

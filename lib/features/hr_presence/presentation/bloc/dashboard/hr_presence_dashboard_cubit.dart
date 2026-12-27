@@ -14,7 +14,7 @@ import 'package:school_app_flutter/features/staff/presentation/bloc/staff_sync_s
 export 'package:school_app_flutter/features/hr_presence/presentation/bloc/dashboard/hr_presence_dashboard_state.dart';
 
 /// Le tableau de bord des présences : **une seule question au serveur** par
-/// fenêtre — indicateurs, graphique, liste et PDF sur les mêmes `from` / `to`
+/// fenêtre — indicateurs, graphique, calendrier, liste et PDF sur les mêmes `from` / `to`
 /// (règle 14).
 ///
 /// Changer de fenêtre montre le squelette : les chiffres d'avant ne
@@ -128,6 +128,7 @@ class HrPresenceDashboardCubit extends Cubit<HrPresenceDashboardState> {
           status: HrPresenceDashboardStatus.ready,
           dashboard: dashboard,
           failure: null,
+          opened: true,
         ),
       ),
     );

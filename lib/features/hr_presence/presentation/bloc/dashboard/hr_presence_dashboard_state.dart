@@ -32,6 +32,10 @@ class HrPresenceDashboardState extends Equatable {
   /// compte pas encore (D1).
   final int unsynced;
 
+  /// Une réponse est arrivée depuis l'ouverture : les onglets et la période
+  /// restent en place pendant les lectures suivantes, et sous une erreur.
+  final bool opened;
+
   const HrPresenceDashboardState({
     this.period = defaultPeriod,
     this.window,
@@ -40,6 +44,7 @@ class HrPresenceDashboardState extends Equatable {
     this.failure,
     this.text = '',
     this.unsynced = 0,
+    this.opened = false,
   });
 
   /// Les lignes de la liste, dans l'ordre du serveur : jamais retriées.
@@ -71,6 +76,7 @@ class HrPresenceDashboardState extends Equatable {
     Object? failure = _undefined,
     String? text,
     int? unsynced,
+    bool? opened,
   }) => HrPresenceDashboardState(
     period: period ?? this.period,
     window: identical(window, _undefined)
@@ -85,6 +91,7 @@ class HrPresenceDashboardState extends Equatable {
         : failure as Failure?,
     text: text ?? this.text,
     unsynced: unsynced ?? this.unsynced,
+    opened: opened ?? this.opened,
   );
 
   @override
@@ -96,5 +103,6 @@ class HrPresenceDashboardState extends Equatable {
     failure,
     text,
     unsynced,
+    opened,
   ];
 }
