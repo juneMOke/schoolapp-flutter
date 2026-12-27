@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/motion/dashboard_motion_scope.dart';
-import 'package:school_app_flutter/core/components/skeletons/eteelo_list_skeleton.dart';
 import 'package:school_app_flutter/core/components/states/dashboard_offline_note.dart';
+import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_empty_result.dart';
@@ -14,6 +14,8 @@ import 'package:school_app_flutter/features/hr_presence/presentation/bloc/recap/
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/recap/recap_banner.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/recap/recap_closure_card.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/recap/recap_filters.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/recap/recap_gestures.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/recap/recap_skeleton.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/recap/recap_table.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/recap/recap_text.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/states/hr_presence_results_error_state.dart';
@@ -59,7 +61,12 @@ class RecapBody extends StatelessWidget {
       ];
     }
     if (state.status == HrPresenceRecapStatus.loading || recap == null) {
-      return const [EteeloListSkeleton(rowCount: 8)];
+      return [
+        RecapSkeleton(
+          stacked: width < AppBreakpoints.hrRecapStackedMax,
+          money: RecapGestures(context).canOpenPayroll,
+        ),
+      ];
     }
     if (recap.staff.isEmpty && recap.classDays > 0) {
       return const [StaffRegisterEmpty()];

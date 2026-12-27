@@ -29783,7 +29783,7 @@ abstract class AppLocalizations {
   /// No description provided for @hrPresRegJustifiedBy.
   ///
   /// In en, this message translates to:
-  /// **'justified ({reason})'**
+  /// **'excused ({reason})'**
   String hrPresRegJustifiedBy(String reason);
 
   /// No description provided for @hrPresRegLeftAt.
@@ -29837,7 +29837,7 @@ abstract class AppLocalizations {
   /// No description provided for @hrPresRegAbsentJustified.
   ///
   /// In en, this message translates to:
-  /// **'Justified · {reason}'**
+  /// **'Excused · {reason}'**
   String hrPresRegAbsentJustified(String reason);
 
   /// No description provided for @hrPresRegAbsentUnjustified.
@@ -29855,13 +29855,13 @@ abstract class AppLocalizations {
   /// No description provided for @hrPresRegAbsentQuestion.
   ///
   /// In en, this message translates to:
-  /// **'Is the absence justified?'**
+  /// **'Is the absence excused?'**
   String get hrPresRegAbsentQuestion;
 
   /// No description provided for @hrPresRegAbsentWithReason.
   ///
   /// In en, this message translates to:
-  /// **'Justified absence: nothing deducted from pay.'**
+  /// **'Excused absence: nothing deducted from pay.'**
   String get hrPresRegAbsentWithReason;
 
   /// No description provided for @hrPresRegAbsentNoReason.
@@ -29879,7 +29879,7 @@ abstract class AppLocalizations {
   /// No description provided for @hrPresRegConfirmJustified.
   ///
   /// In en, this message translates to:
-  /// **'Absent · justified'**
+  /// **'Absent · excused'**
   String get hrPresRegConfirmJustified;
 
   /// No description provided for @hrPresRegToastPresent.
@@ -29957,7 +29957,7 @@ abstract class AppLocalizations {
   /// No description provided for @hrPresRegRowJustified.
   ///
   /// In en, this message translates to:
-  /// **'Justified · {reason}'**
+  /// **'Excused · {reason}'**
   String hrPresRegRowJustified(String reason);
 
   /// No description provided for @hrPresRegRowUnjustified.
@@ -31394,6 +31394,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open {name}’s sheet'**
   String hrPresRecapOpenAgent(String name);
+
+  /// No description provided for @hrPresRecapLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the summary'**
+  String get hrPresRecapLoading;
 
   /// No description provided for @hrPresRecapNoAgent.
   ///

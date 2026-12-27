@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/avatars/person_avatar.dart';
 import 'package:school_app_flutter/core/components/status/record_sync_pill.dart';
+import 'package:school_app_flutter/core/components/tables/eteelo_row_eye_button.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_recap.dart';
@@ -19,7 +20,7 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Un agent : toute la ligne ouvre sa fiche. Le liseré gauche est rouge quand
 /// le mois lui retient quelque chose.
-class RecapRow extends StatelessWidget {
+class RecapRow extends StatefulWidget {
   final HrAttendanceRecapRow row;
   final HrAttendanceRecap recap;
   final bool unsynced;
@@ -36,21 +37,40 @@ class RecapRow extends StatelessWidget {
   });
 
   @override
+  State<RecapRow> createState() => _RecapRowState();
+}
+
+class _RecapRowState extends State<RecapRow> {
+  bool _hovered = false;
+
+  HrAttendanceRecapRow get row => widget.row;
+  HrAttendanceRecap get recap => widget.recap;
+
+  @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final stacked = widget.stacked;
     final deducted = RecapMoneyCells.deducted(row);
     final edge = deducted
         ? AppColors.presenceMarkAbsent
         : stacked
         ? StaffContractTone.of(row.agent.contractKind).color
         : Colors.transparent;
+    // En colonnes, le geste est celui de l'œil : il nomme l'agent et prend le
+    // focus. Empilée, sans œil, la ligne est elle-même le bouton.
     return Semantics(
       container: true,
-      button: true,
-      hint: l10n.hrPresRecapOpenAgent(RecapText.name(row.agent)),
+      button: stacked,
+      hint: stacked
+          ? l10n.hrPresRecapOpenAgent(RecapText.name(row.agent))
+          : null,
       child: InkWell(
-        onTap: onOpen,
+        onTap: widget.onOpen,
+        onHover: (value) => setState(() => _hovered = value),
         hoverColor: AppColors.rowHoverWash,
+        hoverDuration: AppMotion.medium,
+        excludeFromSemantics: !stacked,
+        canRequestFocus: stacked,
         child: Container(
           decoration: BoxDecoration(
             border: Border(
@@ -92,25 +112,11 @@ class RecapRow extends StatelessWidget {
       ] else
         RecapMoneyCells.hours(l10n, row),
     ],
-    // La ligne entière s'ouvre : l'œil le montre, il n'est pas un second
-    // bouton.
-    eye: ExcludeSemantics(
-      child: Center(
-        child: Container(
-          width: AppDimensions.hrPresRecapStepCircle,
-          height: AppDimensions.hrPresRecapStepCircle,
-          decoration: BoxDecoration(
-            color: AppColors.bleuArdoiseSoft,
-            borderRadius: AppRadius.brSm,
-            border: Border.all(color: AppColors.border),
-          ),
-          child: const Icon(
-            Icons.visibility_outlined,
-            size: AppSpacing.lg,
-            color: AppColors.bleuArdoise,
-          ),
-        ),
-      ),
+    eye: EteeloRowEyeButton(
+      tooltip: l10n.hrPresRecapOpenAgent(RecapText.name(row.agent)),
+      onPressed: widget.onOpen,
+      hovered: _hovered,
+      rowIsTarget: true,
     ),
   );
 
@@ -195,7 +201,8 @@ class RecapRow extends StatelessWidget {
           final needed = MediaQuery.textScalerOf(
             context,
           ).scale(AppDimensions.hrPresRecapIdentityRowMin);
-          final oneLine = title != null && !unsynced && box.maxWidth >= needed;
+          final oneLine =
+              title != null && !widget.unsynced && box.maxWidth >= needed;
           final children = [
             StaffContractBadge(kind: row.agent.contractKind),
             // Sur une ligne, la fonction cède la place ; l'infobulle la dit.
@@ -205,7 +212,8 @@ class RecapRow extends StatelessWidget {
               )
             else if (title != null)
               _job(title),
-            if (unsynced) const RecordSyncPill(state: RecordSyncState.pending),
+            if (widget.unsynced)
+              const RecordSyncPill(state: RecordSyncState.pending),
           ];
           return oneLine
               ? Row(spacing: AppSpacing.sm, children: children)

@@ -19078,7 +19078,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String hrPresRegJustifiedBy(String reason) {
-    return 'justified ($reason)';
+    return 'excused ($reason)';
   }
 
   @override
@@ -19110,7 +19110,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String hrPresRegAbsentJustified(String reason) {
-    return 'Justified · $reason';
+    return 'Excused · $reason';
   }
 
   @override
@@ -19122,11 +19122,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrPresRegAbsentQuestion => 'Is the absence justified?';
+  String get hrPresRegAbsentQuestion => 'Is the absence excused?';
 
   @override
   String get hrPresRegAbsentWithReason =>
-      'Justified absence: nothing deducted from pay.';
+      'Excused absence: nothing deducted from pay.';
 
   @override
   String get hrPresRegAbsentNoReason =>
@@ -19136,7 +19136,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrPresRegConfirmUnjustified => 'Absent · unexcused';
 
   @override
-  String get hrPresRegConfirmJustified => 'Absent · justified';
+  String get hrPresRegConfirmJustified => 'Absent · excused';
 
   @override
   String hrPresRegToastPresent(String name) {
@@ -19186,7 +19186,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String hrPresRegRowJustified(String reason) {
-    return 'Justified · $reason';
+    return 'Excused · $reason';
   }
 
   @override
@@ -20224,6 +20224,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String hrPresRecapOpenAgent(String name) {
     return 'Open $name’s sheet';
   }
+
+  @override
+  String get hrPresRecapLoading => 'Loading the summary';
 
   @override
   String get hrPresRecapNoAgent => 'No staff member found';

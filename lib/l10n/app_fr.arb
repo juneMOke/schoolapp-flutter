@@ -10696,6 +10696,7 @@
   "hrPresRecapNoDeduction": "sans retenue",
   "hrPresRecapOpenAgent": "Ouvrir la fiche de {name}",
   "@hrPresRecapOpenAgent": {"placeholders": {"name": {"type": "String"}}},
+  "hrPresRecapLoading": "Chargement du récapitulatif",
   "hrPresRecapNoAgent": "Aucun agent trouvé",
   "hrPresRecapNoDeducted": "Aucune retenue pour absence",
   "hrPresRecapRule": "Retenue = salaire de base ÷ {days} jours ouvrés (règle de la Paie) × jours d’absence non justifiée · montants avant IPR, CNSS et remboursements, calculés dans la Paie",
