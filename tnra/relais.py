@@ -100,7 +100,8 @@ class Relais:
             time.sleep(0.2)
         if sorte == "repondre":
             self._noter(main, corps, panne["code"])
-            texte = json.dumps({"status": panne["code"], "message": "Panne du relais TNRA"}).encode()
+            texte = json.dumps({"status": panne["code"], "message": "Panne du relais TNRA",
+                                **({"incidentId": "ETL-500-TR22"} if panne["code"] >= 500 else {})}).encode()
             return self._rendre(main, panne["code"], [("Content-Type", "application/json")], texte)
         try:
             lien = http.client.HTTPConnection("127.0.0.1", self.port_serveur, timeout=90)

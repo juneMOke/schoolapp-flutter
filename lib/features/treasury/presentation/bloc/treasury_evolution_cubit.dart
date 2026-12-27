@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/treasury/domain/repositories/treasury_snapshots.dart';
 import 'package:school_app_flutter/features/treasury/data/wire/treasury_wire.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/treasury_refusal.dart';
 import 'package:equatable/equatable.dart';
@@ -23,6 +24,9 @@ class TreasuryEvolutionState extends Equatable {
   final TreasuryEvolution? evolution;
   final Failure? failure;
 
+  /// L'heure de la photo affichée faute de réseau ; `null` en direct.
+  final DateTime? snapshotAt;
+
   const TreasuryEvolutionState({
     required this.customFrom,
     required this.customTo,
@@ -31,6 +35,7 @@ class TreasuryEvolutionState extends Equatable {
     this.rangeError = false,
     this.evolution,
     this.failure,
+    this.snapshotAt,
   });
 
   TreasuryEvolutionState copyWith({
@@ -41,6 +46,7 @@ class TreasuryEvolutionState extends Equatable {
     bool? rangeError,
     TreasuryEvolution? evolution,
     Failure? failure,
+    DateTime? snapshotAt,
     bool clearEvolution = false,
   }) => TreasuryEvolutionState(
     status: status ?? this.status,
@@ -50,6 +56,7 @@ class TreasuryEvolutionState extends Equatable {
     rangeError: rangeError ?? this.rangeError,
     evolution: clearEvolution ? null : (evolution ?? this.evolution),
     failure: failure,
+    snapshotAt: snapshotAt,
   );
 
   @override
@@ -61,6 +68,7 @@ class TreasuryEvolutionState extends Equatable {
     rangeError,
     evolution,
     failure,
+    snapshotAt,
   ];
 }
 
@@ -71,15 +79,20 @@ class TreasuryEvolutionState extends Equatable {
 /// lecture porte un numéro.
 class TreasuryEvolutionCubit extends Cubit<TreasuryEvolutionState> {
   final TreasuryDashboardRepository _repository;
+  final TreasurySnapshots? _snapshots;
   var _generation = 0;
 
-  TreasuryEvolutionCubit(this._repository, {required DateTime today})
-    : super(
-        TreasuryEvolutionState(
-          customFrom: DateTime(today.year, today.month, today.day - 29),
-          customTo: DateTime(today.year, today.month, today.day),
-        ),
-      );
+  TreasuryEvolutionCubit(
+    this._repository, {
+    required DateTime today,
+    TreasurySnapshots? snapshots,
+  }) : _snapshots = snapshots,
+       super(
+         TreasuryEvolutionState(
+           customFrom: DateTime(today.year, today.month, today.day - 29),
+           customTo: DateTime(today.year, today.month, today.day),
+         ),
+       );
 
   Future<void> periodChanged(EvolutionPeriod period) async {
     emit(state.copyWith(period: period, rangeError: false));
@@ -148,6 +161,22 @@ class TreasuryEvolutionCubit extends Cubit<TreasuryEvolutionState> {
       );
       await load();
       return;
+    }
+    // Sans réseau : la dernière courbe de cette période, si le serveur l'a
+    // déjà donnée, à son heure à elle : les soldes peuvent dater d'une autre.
+    if (result.fold((f) => f is NetworkFailure, (_) => false)) {
+      final photo = await _snapshots?.evolution(state.period);
+      if (isClosed || generation != _generation) return;
+      if (photo != null) {
+        emit(
+          state.copyWith(
+            status: TreasuryEvolutionStatus.ready,
+            evolution: photo.value,
+            snapshotAt: photo.at,
+          ),
+        );
+        return;
+      }
     }
     emit(
       result.fold(

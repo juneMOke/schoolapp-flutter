@@ -7,28 +7,28 @@ import 'package:school_app_flutter/features/treasury/presentation/widgets/closin
 import 'package:school_app_flutter/features/treasury/presentation/widgets/closing/day_nav_bar.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_step_gestures.dart';
 
-/// La journée et sa navigation ‹ date › : seule en Journalier (avec les
-/// filtres, le sélecteur de date, le glissement et les flèches du clavier),
-/// ou dans le volet de droite à côté de la semaine ou du mois (sans eux — la
-/// période garde les siens).
+/// La journée et sa navigation ‹ date › : les filtres, le sélecteur de date,
+/// le glissement et les flèches du clavier.
 class ClosingDayPane extends StatelessWidget {
   final CashClosingState state;
   final ClosingCallbacks callbacks;
   final bool online;
 
-  /// Journalier · Hebdomadaire · Mensuel ; `null` dans le volet de droite.
-  final Widget? filters;
+  /// Journalier · Hebdomadaire · Mensuel.
+  final Widget filters;
 
-  /// Seule à l'écran : sélecteur de date, glissement, ← →.
-  final bool standalone;
+  /// La caisse à amener en vue ; `null` : aucune.
+  final String? targetRegister;
+  final VoidCallback onTargetReached;
 
   const ClosingDayPane({
     super.key,
     required this.state,
     required this.callbacks,
     required this.online,
-    this.filters,
-    this.standalone = true,
+    required this.filters,
+    required this.onTargetReached,
+    this.targetRegister,
   });
 
   @override
@@ -36,19 +36,23 @@ class ClosingDayPane extends StatelessWidget {
     final cubit = context.read<CashClosingCubit>();
     final businessDate = state.businessDate;
     final known = state.historyStart != null;
+    // Sans caisse, aucune journée n'est à parcourir.
+    final none = state.day?.registers.isEmpty ?? false;
     final previous = cubit.nextDay(-1) == null ? null : () => cubit.step(-1);
     final next = cubit.nextDay(1) == null ? null : () => cubit.step(1);
     final day = ClosingDayView(
       state: state,
       callbacks: callbacks,
       online: online,
+      targetRegister: targetRegister,
+      onTargetReached: onTargetReached,
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         // La barre reste dès que le serveur a dit quel jour on est, même si
         // la journée affichée échoue : on peut toujours en sortir.
-        if (businessDate != null) ...[
+        if (businessDate != null && !none) ...[
           DayNavBar(
             date: state.date,
             isToday: state.date == businessDate,
@@ -56,14 +60,11 @@ class ClosingDayPane extends StatelessWidget {
             onNext: next,
             onToday: cubit.goToday,
             filters: known ? filters : null,
-            onPickDate: standalone && known ? () => _pickDate(context) : null,
+            onPickDate: known ? () => _pickDate(context) : null,
           ),
           const SizedBox(height: AppSpacing.lg),
         ],
-        if (standalone)
-          TreasuryStepGestures(onPrevious: previous, onNext: next, child: day)
-        else
-          day,
+        TreasuryStepGestures(onPrevious: previous, onNext: next, child: day),
       ],
     );
   }

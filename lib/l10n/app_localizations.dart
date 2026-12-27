@@ -37510,12 +37510,6 @@ abstract class AppLocalizations {
   /// **'{count} · view'**
   String treasuryAdjustmentsSee(int count);
 
-  /// No description provided for @treasuryAdjustmentsHide.
-  ///
-  /// In en, this message translates to:
-  /// **'Hide'**
-  String get treasuryAdjustmentsHide;
-
   /// No description provided for @treasuryAdjustmentsEmpty.
   ///
   /// In en, this message translates to:
@@ -37551,12 +37545,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Closed today: adjustment possible tomorrow'**
   String get treasuryClosedShort;
-
-  /// No description provided for @treasuryGoodToKnow.
-  ///
-  /// In en, this message translates to:
-  /// **'Good to know. Dollar and franc amounts are never added together or converted. Changing the amount of an existing register creates a dated adjustment with a reason: the past is never rewritten. Bank and mobile money accounts are not handled in this version.'**
-  String get treasuryGoodToKnow;
 
   /// No description provided for @treasuryEmptyTitle.
   ///
@@ -37726,12 +37714,6 @@ abstract class AppLocalizations {
   /// **'The new amount equals the current amount.'**
   String get treasuryAdjustNoChange;
 
-  /// No description provided for @treasuryAdjustExpectedChanged.
-  ///
-  /// In en, this message translates to:
-  /// **'The current amount changed while you were typing: it went from {before} to {after}. Check the new amount before saving.'**
-  String treasuryAdjustExpectedChanged(String before, String after);
-
   /// No description provided for @treasuryMotif1.
   ///
   /// In en, this message translates to:
@@ -37756,18 +37738,6 @@ abstract class AppLocalizations {
   /// **'Withdrawal by the promoter'**
   String get treasuryMotif4;
 
-  /// No description provided for @treasuryRegisterCreated.
-  ///
-  /// In en, this message translates to:
-  /// **'{name} created · {amount} in the register'**
-  String treasuryRegisterCreated(String name, String amount);
-
-  /// No description provided for @treasuryRegisterAdjusted.
-  ///
-  /// In en, this message translates to:
-  /// **'{name} amount adjusted · {delta} · {reference}'**
-  String treasuryRegisterAdjusted(String name, String delta, String reference);
-
   /// No description provided for @treasurySaveFailed.
   ///
   /// In en, this message translates to:
@@ -37783,7 +37753,7 @@ abstract class AppLocalizations {
   /// No description provided for @treasuryErrorNetwork.
   ///
   /// In en, this message translates to:
-  /// **'The treasury is read online. Check the tablet connection, then try again.'**
+  /// **'These figures have not been read on this tablet yet. Connect it, then try again.'**
   String get treasuryErrorNetwork;
 
   /// No description provided for @treasuryErrorUnauthorizedTitle.
@@ -37795,7 +37765,7 @@ abstract class AppLocalizations {
   /// No description provided for @treasuryErrorUnauthorized.
   ///
   /// In en, this message translates to:
-  /// **'Sign in again to continue.'**
+  /// **'Your session has expired. Payments already entered stay on the tablet; sign in again to send them.'**
   String get treasuryErrorUnauthorized;
 
   /// No description provided for @treasuryErrorForbiddenTitle.
@@ -37807,7 +37777,7 @@ abstract class AppLocalizations {
   /// No description provided for @treasuryErrorForbidden.
   ///
   /// In en, this message translates to:
-  /// **'Your account cannot access the treasury. If this is a mistake, contact the administrator.'**
+  /// **'Your profile cannot view the treasury. Only the promoter, the principal and the cashier have access.'**
   String get treasuryErrorForbidden;
 
   /// No description provided for @treasuryErrorServerTitle.
@@ -38158,35 +38128,11 @@ abstract class AppLocalizations {
   /// **'Reopen the day'**
   String get treasuryReopenButton;
 
-  /// No description provided for @treasuryReopenTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Reopen the closing of {register}'**
-  String treasuryReopenTitle(String register);
-
   /// No description provided for @treasuryReopenReason.
   ///
   /// In en, this message translates to:
   /// **'Reason for reopening (required)'**
   String get treasuryReopenReason;
-
-  /// No description provided for @treasuryReopenHint.
-  ///
-  /// In en, this message translates to:
-  /// **'The closing stays readable: it is marked reopened, never deleted. Its gap is reversed, the day\'s report becomes provisional again, and the register can be closed again.'**
-  String get treasuryReopenHint;
-
-  /// No description provided for @treasuryReopenSave.
-  ///
-  /// In en, this message translates to:
-  /// **'Reopen'**
-  String get treasuryReopenSave;
-
-  /// No description provided for @treasuryReopened.
-  ///
-  /// In en, this message translates to:
-  /// **'{register} reopened · the {time} closing is cancelled. The day\'s report is provisional again.'**
-  String treasuryReopened(String register, String time);
 
   /// No description provided for @treasuryMovesTime.
   ///
@@ -38325,18 +38271,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'counted today'**
   String get treasuryAfterClosureAnsweredToday;
-
-  /// No description provided for @treasuryAfterClosureToastAlready.
-  ///
-  /// In en, this message translates to:
-  /// **'Payment confirmed · already in the register yesterday: it is not counted twice.'**
-  String get treasuryAfterClosureToastAlready;
-
-  /// No description provided for @treasuryAfterClosureToastToday.
-  ///
-  /// In en, this message translates to:
-  /// **'Payment confirmed · arrived today: it counts in the day.'**
-  String get treasuryAfterClosureToastToday;
 
   /// No description provided for @treasuryCloseAfterClosureWhere.
   ///
@@ -38487,24 +38421,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'After closing, this register takes no more cash collection today. Outflows (expenses, payroll) remain possible and count for the next day. A correction will go through an adjustment dated the next day.'**
   String get treasuryLockWarning;
-
-  /// No description provided for @treasuryClosedToastMatched.
-  ///
-  /// In en, this message translates to:
-  /// **'{register} closed · remaining confirmed: {amount}'**
-  String treasuryClosedToastMatched(String register, String amount);
-
-  /// No description provided for @treasuryClosedToastGap.
-  ///
-  /// In en, this message translates to:
-  /// **'{register} closed · justified gap of {gap}, included in the day\'s report'**
-  String treasuryClosedToastGap(String register, String gap);
-
-  /// No description provided for @treasuryAlreadyClosedToast.
-  ///
-  /// In en, this message translates to:
-  /// **'Register already closed at {time} by {name}: the figures have been updated.'**
-  String treasuryAlreadyClosedToast(String time, String name);
 
   /// No description provided for @treasuryExpectedChangedMessage.
   ///
@@ -39094,17 +39010,23 @@ abstract class AppLocalizations {
   /// **'Day by day'**
   String get treasuryDayByDay;
 
-  /// No description provided for @treasuryDayByDayHint.
+  /// No description provided for @treasuryDayWeekday.
   ///
   /// In en, this message translates to:
-  /// **'Tap a day to see its detail and its gaps.'**
-  String get treasuryDayByDayHint;
+  /// **'{date}'**
+  String treasuryDayWeekday(DateTime date);
 
   /// No description provided for @treasuryDayShort.
   ///
   /// In en, this message translates to:
   /// **'{date}'**
   String treasuryDayShort(DateTime date);
+
+  /// No description provided for @treasuryDayBand.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String treasuryDayBand(DateTime date);
 
   /// No description provided for @treasuryStatusClosed.
   ///
@@ -39157,7 +39079,7 @@ abstract class AppLocalizations {
   /// No description provided for @treasuryReportsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Look at a report before downloading, printing or sharing it.'**
+  /// **'Open a report as PDF or Excel to read, print, download or share it.'**
   String get treasuryReportsSubtitle;
 
   /// No description provided for @treasuryReportKindDaily.
@@ -39201,6 +39123,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Provisional · not closed'**
   String get treasuryReportProvisionalDay;
+
+  /// No description provided for @treasuryReportProvisionalMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Provisional · day not closed'**
+  String get treasuryReportProvisionalMissed;
+
+  /// No description provided for @treasuryServerFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Server error'**
+  String get treasuryServerFailedTitle;
+
+  /// No description provided for @treasuryServerFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The server could not answer. Try again in a moment.'**
+  String get treasuryServerFailed;
+
+  /// No description provided for @treasuryServerFailedWithCode.
+  ///
+  /// In en, this message translates to:
+  /// **'The server could not answer. Try again in a moment; if the problem persists, send the code to support.'**
+  String get treasuryServerFailedWithCode;
 
   /// No description provided for @treasuryReportProvisionalPeriod.
   ///
@@ -39255,6 +39201,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Excel'**
   String get treasuryReportExcel;
+
+  /// No description provided for @treasuryReportXls.
+  ///
+  /// In en, this message translates to:
+  /// **'XLS'**
+  String get treasuryReportXls;
 
   /// No description provided for @treasuryReportOpenPdf.
   ///
@@ -39322,12 +39274,6 @@ abstract class AppLocalizations {
   /// **'PDF · Excel after closing'**
   String get treasuryReportAfterClose;
 
-  /// No description provided for @treasuryReportNeverClosed.
-  ///
-  /// In en, this message translates to:
-  /// **'Day not closed: its report stays provisional, available on the dashboard.'**
-  String get treasuryReportNeverClosed;
-
   /// No description provided for @treasuryPagePrev.
   ///
   /// In en, this message translates to:
@@ -39363,36 +39309,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Treasury · {year}'**
   String treasuryEyebrowYear(String year);
-
-  /// No description provided for @treasuryKpiToClose.
-  ///
-  /// In en, this message translates to:
-  /// **'To close'**
-  String get treasuryKpiToClose;
-
-  /// No description provided for @treasuryKpiClosedAt.
-  ///
-  /// In en, this message translates to:
-  /// **'Closed {time}'**
-  String treasuryKpiClosedAt(String time);
-
-  /// No description provided for @treasuryKpiToday.
-  ///
-  /// In en, this message translates to:
-  /// **'today'**
-  String get treasuryKpiToday;
-
-  /// No description provided for @treasuryKpiLast8Days.
-  ///
-  /// In en, this message translates to:
-  /// **'Last 8 days'**
-  String get treasuryKpiLast8Days;
-
-  /// No description provided for @treasuryKpiSeeClosing.
-  ///
-  /// In en, this message translates to:
-  /// **'See the register\'s closing'**
-  String get treasuryKpiSeeClosing;
 
   /// No description provided for @treasuryDashboardLoading.
   ///
@@ -64189,6 +64105,534 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open this day’s register'**
   String get hrPresFileDayOpen;
+
+  /// No description provided for @treasuryTileDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of {date}'**
+  String treasuryTileDay(DateTime date);
+
+  /// No description provided for @treasuryTileDayShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get treasuryTileDayShort;
+
+  /// No description provided for @treasuryTileDayToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today, {date}'**
+  String treasuryTileDayToday(DateTime date);
+
+  /// No description provided for @treasuryTileDayAllClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'all registers are closed'**
+  String get treasuryTileDayAllClosed;
+
+  /// No description provided for @treasuryTileDayPending.
+  ///
+  /// In en, this message translates to:
+  /// **'{total, plural, =1{register closed · the report follows the closing} other{registers closed · the report follows the last one}}'**
+  String treasuryTileDayPending(int total);
+
+  /// No description provided for @treasuryTileReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Provisional reports'**
+  String get treasuryTileReports;
+
+  /// No description provided for @treasuryTileReportsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Provisional'**
+  String get treasuryTileReportsShort;
+
+  /// No description provided for @treasuryTileReportsDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no past day left open} =1{past day not closed} other{past days not closed}}'**
+  String treasuryTileReportsDetail(int count);
+
+  /// No description provided for @treasuryTileRegisterProvisional.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · provisional'**
+  String treasuryTileRegisterProvisional(String name);
+
+  /// No description provided for @treasuryTileToClose.
+  ///
+  /// In en, this message translates to:
+  /// **'today · to close'**
+  String get treasuryTileToClose;
+
+  /// No description provided for @treasuryTileClosedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'today · closed at {time}'**
+  String treasuryTileClosedAt(String time);
+
+  /// No description provided for @treasuryTileSunday.
+  ///
+  /// In en, this message translates to:
+  /// **'counts for Monday'**
+  String get treasuryTileSunday;
+
+  /// No description provided for @treasuryPillOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline · figures from {at}'**
+  String treasuryPillOffline(String at);
+
+  /// No description provided for @treasuryPillOfflineNoFigures.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get treasuryPillOfflineNoFigures;
+
+  /// No description provided for @treasuryReadOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} at {time}'**
+  String treasuryReadOn(String date, String time);
+
+  /// No description provided for @treasuryOfflineLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Server figures, read at {at}.'**
+  String treasuryOfflineLead(String at);
+
+  /// No description provided for @treasuryOfflineLeadOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Server figures, read on {at}.'**
+  String treasuryOfflineLeadOn(String at);
+
+  /// No description provided for @treasuryOfflineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The tablet is offline: anything that moved since then is not included. You can keep collecting payments. Closing and reports wait for the network.'**
+  String get treasuryOfflineBody;
+
+  /// No description provided for @treasuryOfflinePending.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 movement on this tablet has not been sent yet and is not counted.} other{{count} movements on this tablet have not been sent yet and are not counted.}}'**
+  String treasuryOfflinePending(int count);
+
+  /// No description provided for @treasuryTabOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get treasuryTabOverview;
+
+  /// No description provided for @treasuryTabOverviewShort.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get treasuryTabOverviewShort;
+
+  /// No description provided for @treasuryTabReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash reports'**
+  String get treasuryTabReports;
+
+  /// No description provided for @treasuryTabReportsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get treasuryTabReportsShort;
+
+  /// No description provided for @treasuryTabsA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard views'**
+  String get treasuryTabsA11y;
+
+  /// No description provided for @treasuryReportsRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{start}–{end} of {total, plural, =1{1 report} other{{total} reports}}'**
+  String treasuryReportsRange(int start, int end, int total);
+
+  /// No description provided for @treasuryReportConsultEye.
+  ///
+  /// In en, this message translates to:
+  /// **'View the report'**
+  String get treasuryReportConsultEye;
+
+  /// No description provided for @treasuryReportNeedsNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports are composed by the server: they wait for the network.'**
+  String get treasuryReportNeedsNetwork;
+
+  /// No description provided for @treasuryEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonight'**
+  String get treasuryEvening;
+
+  /// No description provided for @treasuryEveningClose.
+  ///
+  /// In en, this message translates to:
+  /// **'close'**
+  String get treasuryEveningClose;
+
+  /// No description provided for @treasuryEveningOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'open'**
+  String get treasuryEveningOpen;
+
+  /// No description provided for @treasuryEveningOpenTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Not closed yet'**
+  String get treasuryEveningOpenTip;
+
+  /// No description provided for @treasuryEveningClosedTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed at {time}'**
+  String treasuryEveningClosedTip(String time);
+
+  /// No description provided for @treasuryEveningReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily report'**
+  String get treasuryEveningReport;
+
+  /// No description provided for @treasuryEveningReportAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'after the last closing'**
+  String get treasuryEveningReportAfter;
+
+  /// No description provided for @treasuryDayMissedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Day not closed'**
+  String get treasuryDayMissedTitle;
+
+  /// No description provided for @treasuryDayMissedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'no closing after the fact: the report for this day stays provisional.'**
+  String get treasuryDayMissedHint;
+
+  /// No description provided for @treasuryDayMissedLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Day not closed.'**
+  String get treasuryDayMissedLead;
+
+  /// No description provided for @treasuryDayMissedFoot.
+  ///
+  /// In en, this message translates to:
+  /// **'No closing after the fact: the expected balance opened the next day, and the next count revealed the real gap. The report for this day stays provisional.'**
+  String get treasuryDayMissedFoot;
+
+  /// No description provided for @treasurySeeAndConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'See and confirm'**
+  String get treasurySeeAndConfirm;
+
+  /// No description provided for @treasuryArrowsTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip: the ← → arrow keys change the day.'**
+  String get treasuryArrowsTip;
+
+  /// No description provided for @treasuryReceiptCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt cancelled'**
+  String get treasuryReceiptCancelled;
+
+  /// No description provided for @treasuryReceiptCancelledReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt cancelled — {reason}'**
+  String treasuryReceiptCancelledReason(String reason);
+
+  /// No description provided for @treasuryReceiptCashReturned.
+  ///
+  /// In en, this message translates to:
+  /// **'cash returned (see the “Cancellation” outflow)'**
+  String get treasuryReceiptCashReturned;
+
+  /// No description provided for @treasuryReceiptCashKept.
+  ///
+  /// In en, this message translates to:
+  /// **'cash not returned'**
+  String get treasuryReceiptCashKept;
+
+  /// No description provided for @treasuryReopenEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopening · {date}'**
+  String treasuryReopenEyebrow(DateTime date);
+
+  /// No description provided for @treasuryReopenReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Payment recorded on the wrong register'**
+  String get treasuryReopenReasonHint;
+
+  /// No description provided for @treasuryReopenedAlreadyBy.
+  ///
+  /// In en, this message translates to:
+  /// **'This day was already reopened at {time} by {name}.'**
+  String treasuryReopenedAlreadyBy(String time, String name);
+
+  /// No description provided for @treasuryClosedToastTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{register} closed'**
+  String treasuryClosedToastTitle(String register);
+
+  /// No description provided for @treasuryAlreadyClosedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Register already closed'**
+  String get treasuryAlreadyClosedTitle;
+
+  /// No description provided for @treasuryAfterClosureToastTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment confirmed'**
+  String get treasuryAfterClosureToastTitle;
+
+  /// No description provided for @treasuryReopenedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{register} reopened'**
+  String treasuryReopenedTitle(String register);
+
+  /// No description provided for @treasuryPromoterName.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (promoter)'**
+  String treasuryPromoterName(String name);
+
+  /// No description provided for @treasuryGapsJustified.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 justified gap} other{{count} justified gaps}}'**
+  String treasuryGapsJustified(int count);
+
+  /// No description provided for @treasuryReopenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen the day of {register}'**
+  String treasuryReopenTitle(String register);
+
+  /// No description provided for @treasuryReopenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The {time} closing ({name}) will be marked cancelled, never erased. The daily report becomes provisional again and the cashier can take payments again.'**
+  String treasuryReopenHint(String time, String name);
+
+  /// No description provided for @treasuryReopenSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen the day'**
+  String get treasuryReopenSave;
+
+  /// No description provided for @treasuryReopened.
+  ///
+  /// In en, this message translates to:
+  /// **'The {time} closing is cancelled. The daily report becomes provisional again.'**
+  String treasuryReopened(String time);
+
+  /// No description provided for @treasuryClosedToastMatched.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance confirmed: {amount}.'**
+  String treasuryClosedToastMatched(String amount);
+
+  /// No description provided for @treasuryClosedToastGap.
+  ///
+  /// In en, this message translates to:
+  /// **'Gap of {gap} justified · included in the daily report.'**
+  String treasuryClosedToastGap(String gap);
+
+  /// No description provided for @treasuryAlreadyClosedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone else closed it at {time}. The figures were updated.'**
+  String treasuryAlreadyClosedToast(String time);
+
+  /// No description provided for @treasuryAfterClosureToastAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'Already in the register yesterday: it is not counted twice.'**
+  String get treasuryAfterClosureToastAlready;
+
+  /// No description provided for @treasuryAfterClosureToastToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrived today: it counts for the day.'**
+  String get treasuryAfterClosureToastToday;
+
+  /// No description provided for @treasuryDayByDayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a day to see its detail, gaps and report.'**
+  String get treasuryDayByDayHint;
+
+  /// No description provided for @treasuryRegistersUsd.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 register} other{{count} registers}} in dollars'**
+  String treasuryRegistersUsd(int count);
+
+  /// No description provided for @treasuryRegistersCdf.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 register} other{{count} registers}} in francs'**
+  String treasuryRegistersCdf(int count);
+
+  /// No description provided for @treasuryModeAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get treasuryModeAmount;
+
+  /// No description provided for @treasuryModeNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'By banknotes'**
+  String get treasuryModeNotes;
+
+  /// No description provided for @treasuryModeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'How to enter the amount'**
+  String get treasuryModeLabel;
+
+  /// No description provided for @treasuryNotesValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Banknote'**
+  String get treasuryNotesValue;
+
+  /// No description provided for @treasuryNotesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Count'**
+  String get treasuryNotesCount;
+
+  /// No description provided for @treasuryNotesSubtotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtotal'**
+  String get treasuryNotesSubtotal;
+
+  /// No description provided for @treasuryNotesTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted total'**
+  String get treasuryNotesTotal;
+
+  /// No description provided for @treasuryNotesOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} banknotes'**
+  String treasuryNotesOf(String value);
+
+  /// No description provided for @treasuryNotesLess.
+  ///
+  /// In en, this message translates to:
+  /// **'One {value} banknote less'**
+  String treasuryNotesLess(String value);
+
+  /// No description provided for @treasuryNotesMore.
+  ///
+  /// In en, this message translates to:
+  /// **'One {value} banknote more'**
+  String treasuryNotesMore(String value);
+
+  /// No description provided for @treasuryNotesLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading banknotes'**
+  String get treasuryNotesLoading;
+
+  /// No description provided for @treasuryNotesFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Banknotes unavailable: {reason} Enter the amount.'**
+  String treasuryNotesFailed(String reason);
+
+  /// No description provided for @treasuryPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get treasuryPreview;
+
+  /// No description provided for @treasuryPreviewOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'opening balance on {date}'**
+  String treasuryPreviewOpening(DateTime date);
+
+  /// No description provided for @treasuryNewRegisterUsd.
+  ///
+  /// In en, this message translates to:
+  /// **'in dollars'**
+  String get treasuryNewRegisterUsd;
+
+  /// No description provided for @treasuryNewRegisterCdf.
+  ///
+  /// In en, this message translates to:
+  /// **'in Congolese francs'**
+  String get treasuryNewRegisterCdf;
+
+  /// No description provided for @treasuryGoodToKnowLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Good to know.'**
+  String get treasuryGoodToKnowLead;
+
+  /// No description provided for @treasuryRegisterCreatedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} created'**
+  String treasuryRegisterCreatedTitle(String name);
+
+  /// No description provided for @treasuryRegisterAdjustedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} amount adjusted'**
+  String treasuryRegisterAdjustedTitle(String name);
+
+  /// No description provided for @treasuryRegisterCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} in the register · shown on the dashboard'**
+  String treasuryRegisterCreated(String amount);
+
+  /// No description provided for @treasuryRegisterAdjusted.
+  ///
+  /// In en, this message translates to:
+  /// **'{delta} · {reference} · shown in the daily report'**
+  String treasuryRegisterAdjusted(String delta, String reference);
+
+  /// No description provided for @treasuryAdjustExpectedChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The current amount changed in the meantime: it went from {before} to {after}. Check the new amount.'**
+  String treasuryAdjustExpectedChanged(String before, String after);
+
+  /// No description provided for @treasuryGoodToKnow.
+  ///
+  /// In en, this message translates to:
+  /// **'The school has one register per currency: one in dollars, one in Congolese francs. Amounts in dollars and francs are never added together or converted. Changing the amount of an existing register creates a dated, reasoned adjustment: the past is never rewritten. Bank and mobile money accounts are not handled in this version.'**
+  String get treasuryGoodToKnow;
 }
 
 class _AppLocalizationsDelegate

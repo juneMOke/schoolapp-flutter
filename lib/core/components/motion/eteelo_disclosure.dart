@@ -8,7 +8,15 @@ class EteeloDisclosure extends StatefulWidget {
   final bool open;
   final Widget child;
 
-  const EteeloDisclosure({super.key, required this.open, required this.child});
+  /// [AppMotion.disclose] par défaut.
+  final Duration duration;
+
+  const EteeloDisclosure({
+    super.key,
+    required this.open,
+    required this.child,
+    this.duration = AppMotion.disclose,
+  });
 
   @override
   State<EteeloDisclosure> createState() => _EteeloDisclosureState();
@@ -18,7 +26,7 @@ class _EteeloDisclosureState extends State<EteeloDisclosure>
     with SingleTickerProviderStateMixin {
   late final AnimationController _size = AnimationController(
     vsync: this,
-    duration: AppMotion.disclose,
+    duration: widget.duration,
     value: widget.open ? 1 : 0,
   );
   late final Animation<double> _curve = CurvedAnimation(

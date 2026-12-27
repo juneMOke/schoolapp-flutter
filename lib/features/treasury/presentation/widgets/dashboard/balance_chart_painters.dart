@@ -3,9 +3,10 @@ import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 
 /// Le repère du tracé d'une courbe fl_chart à [count] tranches : l'axe des
-/// montants à gauche ([left]), celui des tranches en bas ([bottom]).
+/// montants à gauche ([left]), celui des tranches en bas ([bottom]). Chaque
+/// tranche a son point au milieu.
 double _xOf(Size size, double left, int count, double index) =>
-    left + (size.width - left) * (count <= 1 ? 0 : index / (count - 1));
+    left + (size.width - left) * (index + 0.5) / count;
 
 /// Les tranches à venir, hachurées à 45° (spec A4) : elles gardent leur place
 /// sur l'axe, sans point.

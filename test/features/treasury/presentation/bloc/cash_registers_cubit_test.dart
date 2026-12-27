@@ -56,15 +56,18 @@ void main() {
       ).thenAnswer((_) async => Right(cdfRegister));
       await cubit.load();
 
-      final failure = await cubit.create(
+      final result = await cubit.create(
         currency: TreasuryCurrency.cdf,
         name: null,
         openingAmountInCents: 75000000,
       );
 
-      expect(failure, isNull);
+      expect(result, Right(cdfRegister));
+      verify(() => repo.list()).called(1);
+      await cubit.showChanged(cdfRegister.id);
+      expect(cubit.state.changed, cdfRegister.id);
       expect(cubit.state.registers, [usdConfig, cdfConfig]);
-      verify(() => repo.list()).called(2);
+      verify(() => repo.list()).called(1);
     },
   );
 
@@ -83,11 +86,12 @@ void main() {
     );
     await cubit.load();
 
-    final failure = await cubit.create(
+    final result = await cubit.create(
       currency: TreasuryCurrency.usd,
       name: null,
       openingAmountInCents: 0,
     );
+    final failure = result.fold((f) => f, (_) => null);
 
     expect(
       (failure! as TreasuryRefusalFailure).refusal,
@@ -120,11 +124,12 @@ void main() {
       );
 
       expect(result, Right(adjustment));
-      verify(() => repo.list()).called(2);
+      verify(() => repo.list()).called(1);
     },
   );
 
-  test('une relecture ratée après un geste ne vide pas l écran', () async {
+  // L'ancien montant sous « Montant ajusté » se lirait comme le nouveau.
+  test('une relecture ratée après un geste se dit', () async {
     var calls = 0;
     when(() => repo.list()).thenAnswer(
       (_) async =>
@@ -148,8 +153,20 @@ void main() {
       newAmountInCents: 490000,
       reason: 'Recomptage',
     );
+    await cubit.showChanged('reg-usd');
 
-    expect(cubit.state.status, CashRegistersStatus.ready);
-    expect(cubit.state.registers, [usdConfig]);
+    expect(cubit.state.status, CashRegistersStatus.failure);
+    expect(cubit.state.registers, isEmpty);
+  });
+
+  test('les coupures se lisent une fois', () async {
+    when(() => repo.denominations()).thenAnswer(
+      (_) async => const Right({
+        TreasuryCurrency.usd: [10000, 5000],
+      }),
+    );
+    expect(await cubit.denominations(TreasuryCurrency.usd), isA<Right>());
+    await cubit.denominations(TreasuryCurrency.usd);
+    verify(() => repo.denominations()).called(1);
   });
 }

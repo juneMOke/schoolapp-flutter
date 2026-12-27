@@ -17,6 +17,20 @@ abstract final class TreasuryWire {
   static List<RegisterConfig> registerConfigsFromJson(Object? body) =>
       _list(body).map(registerConfigFromJson).toList(growable: false);
 
+  /// Les coupures par devise ; une devise inconnue est ignorée.
+  static Map<TreasuryCurrency, List<int>> denominationsFromJson(Object? body) {
+    final byCurrency = <TreasuryCurrency, List<int>>{};
+    for (final entry in _list(body)) {
+      final currency = TreasuryCurrency.fromCode(entry['currency'] as String?);
+      if (currency == null) continue;
+      byCurrency[currency] = [
+        for (final value in entry['valuesInCents'] as List)
+          (value as num).toInt(),
+      ];
+    }
+    return byCurrency;
+  }
+
   static RegisterConfig registerConfigFromJson(Map<String, dynamic> json) {
     final closure = json['todayClosure'];
     return RegisterConfig(
@@ -192,6 +206,17 @@ abstract final class TreasuryWire {
       alreadyCounted: json['alreadyCounted'] as bool?,
       awaitsAnswer: json['awaitsAnswer'] as bool?,
       undoesMovementId: json['undoesMovementId'] as String?,
+      cancellation: _cancellationFromJson(json['cancellation']),
+    );
+  }
+
+  static ReceiptCancellation? _cancellationFromJson(Object? body) {
+    if (body == null) return null;
+    final json = _map(body);
+    return ReceiptCancellation(
+      reason: json['reason'] as String?,
+      cashReturned: json['cashReturned'] as bool?,
+      cancelledAt: DateTime.tryParse(json['cancelledAt'] as String? ?? ''),
     );
   }
 
@@ -270,22 +295,29 @@ abstract final class TreasuryWire {
             register: registerFromJson(entry['register']),
             balanceInCents: _int(entry, 'balanceInCents'),
             deltaTodayInCents: _int(entry, 'deltaTodayInCents'),
-            last8Days: [
-              for (final d in _list(entry['last8Days']))
-                DayBalance(
-                  day: _date(d, 'day'),
-                  balanceInCents: _int(d, 'balanceInCents'),
-                  closed: d['closed'] == true,
-                ),
-            ],
+            last8Days: _dayBalances(entry['last8Days']),
+            recentDays: entry['recentDays'] == null
+                ? null
+                : _dayBalances(entry['recentDays']),
             todayClosure: entry['todayClosure'] == null
                 ? null
                 : closureFromJson(entry['todayClosure']),
           ),
       ],
       situationAt: DateTime.tryParse(json['situationAt'] as String? ?? ''),
+      unclosedPastDays: (json['unclosedPastDays'] as num?)?.toInt(),
+      closableToday: json['closableToday'] as bool?,
     );
   }
+
+  static List<DayBalance> _dayBalances(Object? body) => [
+    for (final d in _list(body))
+      DayBalance(
+        day: _date(d, 'day'),
+        balanceInCents: _int(d, 'balanceInCents'),
+        closed: d['closed'] == true,
+      ),
+  ];
 
   static TreasuryEvolution evolutionFromJson(Object? body) {
     final json = _map(body);
@@ -356,6 +388,7 @@ abstract final class TreasuryWire {
       items: [for (final r in _list(json['content'])) reportFromJson(r)],
       number: _int(json, 'number'),
       totalPages: _int(json, 'totalPages'),
+      totalElements: (json['totalElements'] as num?)?.toInt(),
     );
   }
 

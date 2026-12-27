@@ -121,7 +121,7 @@ void main() {
     await tapText(tester, 'Non, il y a une différence');
     await tester.enterText(find.byType(TextField).at(0), '3 445 000');
     await tester.pumpAndSettle();
-    expect(find.text('Écart -5 000 FC · il manque 5 000 FC'), findsOneWidget);
+    expect(find.text('Écart −5 000 FC · il manque 5 000 FC'), findsOneWidget);
     await tapText(tester, 'Erreur de rendu de monnaie');
     await tapText(tester, 'Clôturer avec cet écart');
     expect(sent.single.matches, isFalse);

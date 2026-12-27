@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/features/treasury/domain/repositories/treasury_snapshots.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/treasury/data/wire/treasury_wire.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/cash_closure.dart';
@@ -37,6 +38,10 @@ class CashClosingState extends Equatable {
   final bool sunday;
   final Failure? failure;
 
+  /// L'heure de la photo affichée faute de réseau ; `null` en direct. Une
+  /// photo se lit, elle ne se clôture jamais.
+  final DateTime? snapshotAt;
+
   const CashClosingState({
     required this.date,
     this.status = CashClosingStatus.loading,
@@ -46,6 +51,7 @@ class CashClosingState extends Equatable {
     this.pendingSync = const {},
     this.sunday = false,
     this.failure,
+    this.snapshotAt,
   });
 
   @override
@@ -58,6 +64,7 @@ class CashClosingState extends Equatable {
     pendingSync,
     sunday,
     failure,
+    snapshotAt,
   ];
 }
 
@@ -73,6 +80,7 @@ class CashClosingState extends Equatable {
 class CashClosingCubit extends Cubit<CashClosingState> {
   final TreasuryDayRepository _repository;
   final CashPendingProbe _pending;
+  final TreasurySnapshots? _snapshots;
 
   /// Le jour civil de l'école, relu à chaque chargement (le dimanche).
   final DateTime Function() _schoolToday;
@@ -83,7 +91,9 @@ class CashClosingCubit extends Cubit<CashClosingState> {
     this._pending, {
     required DateTime initialDate,
     DateTime Function()? schoolToday,
-  }) : _schoolToday = schoolToday ?? (() => initialDate),
+    TreasurySnapshots? snapshots,
+  }) : _snapshots = snapshots,
+       _schoolToday = schoolToday ?? (() => initialDate),
        super(CashClosingState(date: CashClosingRules.cashDayOf(initialDate)));
 
   Future<void> load([DateTime? date]) async {
@@ -117,8 +127,16 @@ class CashClosingCubit extends Cubit<CashClosingState> {
     if (today != null && today != state.date) await load(today);
   }
 
-  /// Relit la journée affichée sans repasser par le squelette.
-  Future<void> refresh() => _fetch(state.date, quiet: true);
+  /// Relit la journée affichée sans repasser par le squelette. La photo d'une
+  /// journée en cours peut dater d'hier : on relit alors celle d'aujourd'hui.
+  Future<void> refresh() {
+    final wasToday =
+        state.snapshotAt != null && state.date == state.businessDate;
+    return _fetch(
+      wasToday ? CashClosingRules.cashDayOf(_schoolToday()) : state.date,
+      quiet: true,
+    );
+  }
 
   Future<Either<Failure, CashClosure>> closeRegister({
     required String id,
@@ -181,7 +199,10 @@ class CashClosingCubit extends Cubit<CashClosingState> {
           await load(today);
           return;
         }
-        if (quiet && state.day != null) return;
+        if (failure is NetworkFailure && await _showSnapshot(date, stale)) {
+          return;
+        }
+        if (stale() || (quiet && _keepsDayOn(failure))) return;
         emit(
           CashClosingState(
             date: date,
@@ -210,6 +231,42 @@ class CashClosingCubit extends Cubit<CashClosingState> {
         );
       },
     );
+  }
+
+  /// Une relecture manquée garde la journée à l'écran, sauf si le droit a été
+  /// retiré, ou si cette journée n'était qu'une photo et que le serveur répond.
+  bool _keepsDayOn(Failure failure) =>
+      state.day != null &&
+      failure is! AuthFailure &&
+      failure is! UnauthorizedFailure &&
+      (failure is NetworkFailure || state.snapshotAt == null);
+
+  /// La dernière photo de la journée en cours, si c'est elle qu'on demande.
+  /// Une journée passée n'est pas gardée : elle attend le réseau.
+  Future<bool> _showSnapshot(DateTime date, bool Function() stale) async {
+    final photo = await _snapshots?.day();
+    if (photo == null) return false;
+    final day = photo.value;
+    final wanted =
+        date == day.date ||
+        (state.businessDate == null &&
+            date == CashClosingRules.cashDayOf(_schoolToday()));
+    if (!wanted) return false;
+    final pending = await _pendingOf(day);
+    if (stale()) return true;
+    emit(
+      CashClosingState(
+        date: day.date,
+        status: CashClosingStatus.ready,
+        day: day,
+        businessDate: day.businessDate,
+        historyStart: _historyStartOf(day) ?? state.historyStart,
+        pendingSync: pending,
+        sunday: _sundayOf(day),
+        snapshotAt: photo.at,
+      ),
+    );
+    return true;
   }
 
   /// Le serveur le dit (`closableToday`) ; un serveur plus ancien, non :

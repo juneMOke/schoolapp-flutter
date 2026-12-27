@@ -1,4 +1,6 @@
+import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
+import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/cash_adjustment.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/cash_closure.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/cash_movement.dart';
@@ -8,6 +10,8 @@ import 'package:school_app_flutter/features/treasury/domain/entities/cash_report
 import 'package:school_app_flutter/features/treasury/domain/entities/treasury_dashboard.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/treasury_day.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/treasury_period.dart';
+import 'package:school_app_flutter/features/treasury/domain/repositories/treasury_dashboard_repository.dart';
+import 'package:school_app_flutter/features/treasury/presentation/bloc/treasury_overview_cubit.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Une caisse USD de 4 820,00 $, en service depuis le 1er octobre 2026.
@@ -240,6 +244,8 @@ TreasuryPeriod treasuryWeek() => TreasuryPeriod(
 TreasuryOverview treasuryOverview({List<RegisterOverview>? registers}) =>
     TreasuryOverview(
       businessDate: demoDay,
+      unclosedPastDays: 1,
+      closableToday: true,
       academicYear: TreasuryAcademicYear(
         id: 'ay-1',
         name: '2026-2027',
@@ -347,3 +353,12 @@ CashReport cashReport({
   inProgress: true,
   currencies: const [TreasuryCurrency.usd, TreasuryCurrency.cdf],
 );
+
+class _OverviewRepository extends Mock implements TreasuryDashboardRepository {}
+
+/// Le bandeau d'un écran de la trésorerie, déjà lu en direct.
+TreasuryOverviewCubit loadedOverviewCubit() {
+  final repo = _OverviewRepository();
+  when(repo.overview).thenAnswer((_) async => Right(treasuryOverview()));
+  return TreasuryOverviewCubit(repo)..load();
+}

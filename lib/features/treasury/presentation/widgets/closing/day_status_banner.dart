@@ -1,30 +1,25 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/constants/app_colors.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/treasury_day.dart';
 import 'package:school_app_flutter/features/treasury/presentation/helpers/treasury_tones.dart';
-import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/features/treasury/presentation/helpers/treasury_window.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Le bandeau de la journée (B2) : « Journée en cours · 1 caisse sur 2
-/// clôturée », une jauge, et le raccourci vers la première caisse à clôturer.
+/// clôturée », sa jauge ; « Journée clôturée », ou « Journée non clôturée »
+/// pour un jour passé qu'on n'a pas clôturé (R10).
+///
+/// La clôture se lance depuis la carte ou la frise « Ce soir » : un troisième
+/// bouton ici serait de trop.
 class DayStatusBanner extends StatelessWidget {
   final TreasuryDay day;
 
-  /// `null` quand le raccourci n'a pas lieu d'être (jour passé, rien à
-  /// clôturer, pas le droit).
-  final VoidCallback? onCloseNext;
-  final String? nextRegisterName;
-
-  const DayStatusBanner({
-    super.key,
-    required this.day,
-    this.onCloseNext,
-    this.nextRegisterName,
-  });
+  const DayStatusBanner({super.key, required this.day});
 
   @override
   Widget build(BuildContext context) {
@@ -33,14 +28,46 @@ class DayStatusBanner extends StatelessWidget {
     final closed = day.closedCount;
     final done = total > 0 && closed == total;
     final tone = done ? TreasuryTones.inflow : TreasuryTones.pending;
-    final ink = tone.ink;
-    final close = onCloseNext;
-    final next = nextRegisterName;
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.lg,
-        vertical: AppSpacing.md,
+    final (title, hint) = done
+        ? (l10n.treasuryDayClosedTitle, l10n.treasuryDayReportAvailable)
+        : day.isToday
+        ? (l10n.treasuryDayOpenTitle, l10n.treasuryDayReportPending)
+        : (l10n.treasuryDayMissedTitle, l10n.treasuryDayMissedHint);
+    final mark = Container(
+      width: AppDimensions.treasuryReportPictogram,
+      height: AppDimensions.treasuryReportPictogram,
+      decoration: BoxDecoration(
+        color: tone.ink,
+        borderRadius: BorderRadius.circular(
+          AppDimensions.treasuryFormatButtonRadius,
+        ),
       ),
+      child: Icon(
+        done
+            ? Icons.lock_outline
+            : day.isToday
+            ? Icons.schedule
+            : Icons.warning_amber_rounded,
+        size: AppSpacing.lg + 2,
+        color: AppColors.surfaceRaised,
+      ),
+    );
+    final words = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(title, style: AppTypography.titleSmall.copyWith(color: tone.ink)),
+        const SizedBox(height: AppSpacing.xs / 2),
+        Text(
+          '${l10n.treasuryClosedCount(closed, total)} · $hint',
+          style: AppTypography.bodySmall,
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        _Gauge(part: total == 0 ? 0 : closed / total, ink: tone.ink),
+      ],
+    );
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
         color: tone.soft,
         borderRadius: BorderRadius.circular(
@@ -48,98 +75,51 @@ class DayStatusBanner extends StatelessWidget {
         ),
         border: Border.all(color: tone.border),
       ),
-      child: Wrap(
-        alignment: WrapAlignment.spaceBetween,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        spacing: AppSpacing.lg,
-        runSpacing: AppSpacing.sm,
-        children: [
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: AppDimensions.treasuryReportPictogram,
-                height: AppDimensions.treasuryReportPictogram,
-                decoration: BoxDecoration(
-                  color: ink,
-                  borderRadius: BorderRadius.circular(
-                    AppDimensions.treasuryFormatButtonRadius,
-                  ),
-                ),
-                child: Icon(
-                  done ? Icons.lock_outline : Icons.schedule,
-                  size: AppSpacing.lg + 2,
-                  color: AppColors.surfaceRaised,
-                ),
-              ),
-              const SizedBox(width: AppSpacing.md),
-              Flexible(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Wrap(
-                      spacing: AppSpacing.sm,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        Text(
-                          done
-                              ? l10n.treasuryDayClosedTitle
-                              : l10n.treasuryDayOpenTitle,
-                          style: AppTypography.titleSmall.copyWith(color: ink),
-                        ),
-                        // Une pastille par caisse : pleine si clôturée.
-                        for (final r in day.registers)
-                          Tooltip(
-                            message: r.register.name,
-                            child: Container(
-                              width: AppSpacing.md,
-                              height: AppSpacing.md,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: r.isClosed
-                                    ? TreasuryTones.inflow.ink
-                                    : null,
-                                border: Border.all(
-                                  color: r.isClosed
-                                      ? TreasuryTones.inflow.ink
-                                      : TreasuryTones.pending.ink,
-                                  width: 2,
-                                ),
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                    Text(
-                      '${l10n.treasuryClosedCount(closed, total)} · '
-                      '${done ? l10n.treasuryDayReportAvailable : l10n.treasuryDayReportPending}',
-                      style: AppTypography.bodySmall,
-                    ),
-                    const SizedBox(height: AppSpacing.xs),
-                    SizedBox(
-                      width: AppSpacing.xxxl * 7,
-                      child: LinearProgressIndicator(
-                        value: total == 0 ? 0 : closed / total,
-                        color: ink,
-                        backgroundColor: ink.withValues(alpha: 0.15),
-                        borderRadius: AppRadius.brPill,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          if (close != null && next != null)
-            EteeloButton.secondary(
-              label: l10n.treasuryCloseShortcut(next),
-              icon: Icons.lock_outline,
-              onPressed: close,
-              fullWidth: false,
+      child: TreasuryWindow.isNarrow(context)
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                mark,
+                const SizedBox(height: AppSpacing.md),
+                words,
+              ],
+            )
+          : Row(
+              children: [
+                mark,
+                const SizedBox(width: AppSpacing.md),
+                Expanded(child: words),
+              ],
             ),
-        ],
-      ),
     );
   }
+}
+
+/// La part des caisses clôturées, qui avance à chaque clôture.
+class _Gauge extends StatelessWidget {
+  final double part;
+  final Color ink;
+
+  const _Gauge({required this.part, required this.ink});
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: const BoxConstraints(
+      maxWidth: AppDimensions.treasuryGaugeMaxWidth,
+    ),
+    child: TweenAnimationBuilder<double>(
+      tween: Tween(end: part),
+      duration: MediaQuery.disableAnimationsOf(context)
+          ? Duration.zero
+          : AppMotion.dashBars,
+      curve: AppMotion.glide,
+      builder: (context, value, _) => LinearProgressIndicator(
+        value: value,
+        minHeight: AppDimensions.treasuryGaugeHeight,
+        color: ink,
+        backgroundColor: AppColors.surfaceRaised,
+        borderRadius: AppRadius.brPill,
+      ),
+    ),
+  );
 }

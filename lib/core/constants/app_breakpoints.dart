@@ -130,12 +130,15 @@ class AppBreakpoints {
   /// (Trésorerie ▸ Clôture : Jour · Semaine · Mois, spec B1).
   static const double periodFilterShortLabelsMax = 560.0;
 
-  /// Sous ce seuil, la courbe d'une caisse (Trésorerie ▸ Tableau de bord)
-  /// passe à sa hauteur compacte (spec A4).
+  /// Largeur reçue sous laquelle la courbe d'une caisse (Trésorerie ▸ Tableau
+  /// de bord) passe à sa hauteur compacte, ses chiffres sous son nom (A4).
   static const double treasuryChartCompactMax = 520.0;
 
+  /// Largeur reçue sous laquelle elle prend sa hauteur de téléphone.
+  static const double treasuryChartPhoneMax = 360.0;
+
   /// Hauteur de fenêtre sous laquelle la courbe d'une caisse passe à sa
-  /// hauteur basse : un téléphone en paysage (360 dp) n'a pas 230 dp à lui
+  /// hauteur basse : un téléphone en paysage (360 dp) n'a pas 208 dp à lui
   /// donner sans cacher son en-tête chiffré.
   static const double treasuryChartLowHeightMax = 480.0;
 
@@ -143,15 +146,6 @@ class AppBreakpoints {
   /// temps se replie en une ligne + « Changer » (EDT §4.6 A, même seuil).
   static const double timetablePickerCollapseMaxHeight =
       treasuryChartLowHeightMax;
-
-  /// Trésorerie ▸ Clôture, semaine ou mois (largeur reçue) : au-delà, la
-  /// journée touchée s'ouvre à côté de la période. Le volet de la journée
-  /// (`AppDimensions.treasuryDayPaneWidth`, 420), 16 d'écart
-  /// (`AppSpacing.lg`), et le tableau « Jour par jour » entier pour deux
-  /// caisses (`PeriodDayColumns.minWidth`, 696) : 1 132, arrondi à 1 140.
-  /// Un test pose 1 140 tout juste. En deçà — un portable de 1 366, barre dépliée, laisse
-  /// 1 038 — la journée remplace la période, comme sur tablette.
-  static const double treasuryPeriodSideBySideMin = 1140.0;
   static const double formGridThreeColMin = 880.0;
 
   /// Écran de fin de l'assistant (v2.2, R16) : les trois actions et les

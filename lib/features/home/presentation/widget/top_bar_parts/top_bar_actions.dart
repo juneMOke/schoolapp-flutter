@@ -26,6 +26,7 @@ class TopBarActions extends StatelessWidget {
             status: state.status,
             lastSyncAtMs: state.lastSyncAtMs,
             iconOnly: isCompact,
+            onDark: true,
             // Seul chemin de sortie de l'état terminal `SYNC_ERROR` : sans lui
             // la pastille « Conflit » est un cul-de-sac, l'écriture rejetée
             // étant invisible et non rejouable.

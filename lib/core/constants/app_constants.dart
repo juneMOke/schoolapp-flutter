@@ -1278,7 +1278,10 @@ class AppConstants {
   // le matricule « PROV-AG-… » affiché en attendant celui du serveur, jamais
   // envoyé ; `staff_member_drafts`, la création d'agent interrompue. Locaux,
   // aucune reprise. Palier d'école.
-  // v214 : Trésorerie v2, livrée par sa propre branche.
+  //
+  // v214 : Trésorerie v2 — `treasury_snapshots`, les dernières réponses du
+  // serveur montrées datées hors ligne. Locale, aucune reprise.
+  //
   // v215 (2026-12-27) : RH · Présences v2 — `hr_absence_retentions`, les absences
   // que l'on choisit de retenir avant la clôture (locale), et
   // `staff_attendance_documents`, la pièce jointe d'une justification. Aucune
@@ -2246,6 +2249,11 @@ class AppConstants {
   /// devise (promoteur).
   static const String treasuryCashRegistersEndpoint =
       '/api/v1/treasury/cash-registers';
+
+  /// Les coupures de chaque devise, de la plus grande à la plus petite : une
+  /// aide de saisie (Configuration ▸ « Par billetage »).
+  static const String treasuryDenominationsEndpoint =
+      '/api/v1/treasury/denominations';
 
   /// **GET** = l'historique des ajustements d'une caisse ; **POST** = ajuster
   /// le montant qu'elle détient (promoteur).

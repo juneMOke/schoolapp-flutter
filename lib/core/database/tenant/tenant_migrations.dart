@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/database/schema/treasury_snapshots_schema.dart';
 import 'package:school_app_flutter/core/database/schema/boutique_offline_schema.dart';
 import 'package:school_app_flutter/core/database/schema/receipt_book_schema.dart';
 import 'package:school_app_flutter/core/database/schema/recovery_follow_up_schema.dart';
@@ -401,7 +402,10 @@ Future<void> migrateTenantDatabase(
     await _addColumnIfTable(db, 'staff_members', 'provisional_number');
     await _createTables(db, const [staffMemberDraftsTable]);
   }
-  // v214 : Trésorerie v2, sur sa propre branche.
+  if (upTo(214)) {
+    // Trésorerie v2 : les dernières réponses du serveur, datées.
+    await _createTables(db, treasurySnapshotsTables);
+  }
   if (upTo(215)) {
     // RH · Présences v2 : les absences que l'on a choisi de retenir, et la
     // pièce jointe d'une justification.

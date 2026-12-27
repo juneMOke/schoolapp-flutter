@@ -22,7 +22,10 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 class ReportSignatoriesSection extends StatelessWidget {
   final VoidCallback? onEdit;
 
-  const ReportSignatoriesSection({super.key, this.onEdit});
+  /// Hors ligne, « Modifier » reste, grisé.
+  final bool online;
+
+  const ReportSignatoriesSection({super.key, this.onEdit, this.online = true});
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +51,7 @@ class ReportSignatoriesSection extends StatelessWidget {
                   child: EteeloButton.secondary(
                     label: l10n.treasurySignatoriesEdit,
                     icon: Icons.edit_outlined,
-                    onPressed: edit,
+                    onPressed: online ? edit : null,
                     fullWidth: false,
                   ),
                 ),

@@ -53,12 +53,18 @@ class SyncIndicator extends StatelessWidget {
   /// y a 12 min », ~190 dp) ne laissait qu'une cinquantaine de dp au titre.
   final bool iconOnly;
 
+  /// Pastille posée sur une surface sombre (barre du haut) : texte clair,
+  /// statut porté par l'icône. Les teintes par défaut, faites pour un fond
+  /// clair, y sont illisibles (« À jour » : 1,7:1).
+  final bool onDark;
+
   const SyncIndicator({
     super.key,
     required this.status,
     this.lastSyncAtMs,
     this.onTap,
     this.iconOnly = false,
+    this.onDark = false,
   });
 
   @override
@@ -66,15 +72,17 @@ class SyncIndicator extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final _SyncAppearance appearance = _appearanceFor(status, l10n);
     final isNeutral = appearance.color == AppColors.textMuted;
+    final tint = onDark ? _tintOnDark(status) : appearance.color;
+    final ink = onDark ? AppColors.textOnDark : appearance.color;
     final relative = _relativeLastSync(l10n);
 
     // Au survol, le fond se densifie ; au focus clavier, un bord à la
     // couleur du statut — la pastille est la porte du détail de synchro.
     Color bgColor(ActivatableHighlight highlight) {
-      if (isNeutral) {
+      if (isNeutral && !onDark) {
         return highlight.hovered ? AppColors.border : AppColors.surfaceAlt;
       }
-      return appearance.color.withValues(
+      return tint.withValues(
         alpha: highlight.hovered ? _hoverFillAlpha : _restFillAlpha,
       );
     }
@@ -86,27 +94,21 @@ class SyncIndicator extends StatelessWidget {
     final content = iconOnly
         ? Padding(
             padding: const EdgeInsets.all(AppDimensions.spacingS),
-            child: Icon(
-              appearance.icon,
-              size: _iconSize,
-              color: appearance.color,
-            ),
+            child: Icon(appearance.icon, size: _iconSize, color: tint),
           )
         : Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(appearance.icon, size: _iconSize, color: appearance.color),
+                Icon(appearance.icon, size: _iconSize, color: tint),
                 const SizedBox(width: 4),
                 Flexible(
                   child: Text(
                     label,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTypography.labelSmall.copyWith(
-                      color: appearance.color,
-                    ),
+                    style: AppTypography.labelSmall.copyWith(color: ink),
                   ),
                 ),
               ],
@@ -118,10 +120,7 @@ class SyncIndicator extends StatelessWidget {
         color: bgColor(highlight),
         borderRadius: BorderRadius.circular(999),
         border: highlight.focused
-            ? Border.all(
-                color: appearance.color,
-                width: AppDimensions.focusRingWidth,
-              )
+            ? Border.all(color: tint, width: AppDimensions.focusRingWidth)
             : null,
       ),
       child: content,
@@ -155,6 +154,17 @@ class SyncIndicator extends StatelessWidget {
   /// contredire à quelques minutes près.
   String? _relativeLastSync(AppLocalizations l10n) =>
       relativeLastSyncLabel(l10n, lastSyncAtMs);
+
+  /// Même partage des sens que [_appearanceFor], en teintes claires : les
+  /// états neutres le restent, ni ambre ni rouge.
+  static Color _tintOnDark(SyncStatus status) => switch (status) {
+    SyncStatus.synced => AppColors.syncSuccessOnDark,
+    SyncStatus.syncing => AppColors.syncInfoOnDark,
+    SyncStatus.partiallySynced || SyncStatus.offline => AppColors.textOnDark,
+    SyncStatus.pendingUpload ||
+    SyncStatus.authRequired => AppColors.syncWarningOnDark,
+    SyncStatus.syncConflict => AppColors.syncErrorOnDark,
+  };
 
   _SyncAppearance _appearanceFor(SyncStatus status, AppLocalizations l10n) {
     return switch (status) {

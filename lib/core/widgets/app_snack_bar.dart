@@ -12,9 +12,13 @@ abstract final class AppSnackBar {
   /// [actionLabel] + [onAction] posent un geste sur l'accusé — le « Annuler »
   /// d'un retrait, par exemple, qui ne ralentit pas le cas nominal comme le
   /// ferait une confirmation.
+  ///
+  /// [title] : une première ligne en gras, le message dessous ; aucune par
+  /// défaut.
   static void showSuccess(
     BuildContext context,
     String message, {
+    String? title,
     VoidCallback? onAction,
     String? actionLabel,
     Duration duration = const Duration(seconds: 4),
@@ -22,6 +26,7 @@ abstract final class AppSnackBar {
     _show(
       context,
       message: message,
+      title: title,
       variant: _AppSnackBarVariant.success,
       duration: duration,
       onAction: onAction,
@@ -57,11 +62,13 @@ abstract final class AppSnackBar {
   static void showInfo(
     BuildContext context,
     String message, {
+    String? title,
     Duration duration = const Duration(seconds: 4),
   }) {
     _show(
       context,
       message: message,
+      title: title,
       variant: _AppSnackBarVariant.info,
       duration: duration,
     );
@@ -94,6 +101,7 @@ abstract final class AppSnackBar {
     BuildContext context, {
     required String message,
     required _AppSnackBarVariant variant,
+    String? title,
     Duration duration = const Duration(seconds: 4),
     VoidCallback? onAction,
     String? actionLabel,
@@ -125,6 +133,11 @@ abstract final class AppSnackBar {
       ),
     };
 
+    final text = theme.textTheme.bodyMedium?.copyWith(
+      color: style.foreground,
+      fontWeight: FontWeight.w600,
+    );
+
     messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(
@@ -152,13 +165,22 @@ abstract final class AppSnackBar {
               Icon(style.icon, size: 20, color: style.foreground),
               const SizedBox(width: AppDimensions.spacingS),
               Expanded(
-                child: Text(
-                  message,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: style.foreground,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
+                child: title == null
+                    ? Text(message, style: text)
+                    : Text.rich(
+                        TextSpan(
+                          text: '$title\n',
+                          children: [
+                            TextSpan(
+                              text: message,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                          ],
+                        ),
+                        style: text,
+                      ),
               ),
             ],
           ),
