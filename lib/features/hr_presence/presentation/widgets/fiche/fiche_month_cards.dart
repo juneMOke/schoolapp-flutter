@@ -6,6 +6,7 @@ import 'package:school_app_flutter/core/presence/domain/presence_status.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_profiles.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/bloc/profiles/hr_presence_profiles_cubit.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/fiche/fiche_parts.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/fiche/fiche_rate_ring.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/window/agent_window_identity.dart';
@@ -13,10 +14,16 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Le mois sous 900 : une carte par agent, son nom entier.
 class FicheMonthCards extends StatelessWidget {
+  final HrPresenceProfilesState state;
   final List<HrAttendanceProfileRow> rows;
   final ValueChanged<String> onOpen;
 
-  const FicheMonthCards({super.key, required this.rows, required this.onOpen});
+  const FicheMonthCards({
+    super.key,
+    required this.state,
+    required this.rows,
+    required this.onOpen,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +34,7 @@ class FicheMonthCards extends StatelessWidget {
         for (final (index, row) in rows.indexed) ...[
           if (index > 0) const Divider(height: 1, color: AppColors.border),
           EtRiseIn(
-            key: ValueKey(row.agent.staffMemberId),
+            key: ficheRowKey(state, row),
             delay: etCascadeDelay(index),
             child: FicheRowShell(
               row: row,

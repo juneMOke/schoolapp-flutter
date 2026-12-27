@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/et_bloom.dart';
 import 'package:school_app_flutter/core/components/motion/et_motion.dart';
 import 'package:school_app_flutter/core/components/motion/et_rise_in.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -76,23 +77,24 @@ class FicheYearTable extends StatelessWidget {
         for (final (index, row) in rows.indexed) ...[
           if (index > 0) const Divider(height: 1, color: AppColors.border),
           EtRiseIn(
-            key: ValueKey((
-              row.agent.staffMemberId,
-              state.sort,
-              state.ascending,
-            )),
+            key: ficheRowKey(state, row),
             delay: etCascadeDelay(index),
-            duration: AppMotion.hrPresFileHeat,
-            child: FicheRowShell(
-              row: row,
-              onOpen: () => onOpen(row.agent.staffMemberId, null),
-              padding: EdgeInsets.symmetric(
-                horizontal: stacked ? AppSpacing.sm : AppSpacing.md,
-                vertical: AppSpacing.xs,
+            child: EtBloomScope(
+              count: months.length,
+              duration: AppMotion.hrPresFileHeat,
+              step: AppMotion.hrPresFileDayStep,
+              delay: etCascadeDelay(index),
+              child: FicheRowShell(
+                row: row,
+                onOpen: () => onOpen(row.agent.staffMemberId, null),
+                padding: EdgeInsets.symmetric(
+                  horizontal: stacked ? AppSpacing.sm : AppSpacing.md,
+                  vertical: AppSpacing.xs,
+                ),
+                builder: (context, eye) => stacked
+                    ? _stacked(l10n, row, months, eye)
+                    : _line(l10n, row, months, eye),
               ),
-              builder: (context, eye) => stacked
-                  ? _stacked(l10n, row, months, eye)
-                  : _line(l10n, row, months, eye),
             ),
           ),
         ],
@@ -163,14 +165,17 @@ class FicheYearTable extends StatelessWidget {
   List<Widget> _cells(HrAttendanceProfileRow row, List<String> months) {
     final byMonth = {for (final month in row.months) month.month: month};
     return [
-      for (final month in months)
+      for (final (index, month) in months.indexed)
         Expanded(
           flex: _month,
-          child: FicheHeatCell(
-            row: row,
-            month: month,
-            summary: byMonth[month],
-            onOpen: () => onOpen(row.agent.staffMemberId, month),
+          child: EtBloom(
+            index: index,
+            child: FicheHeatCell(
+              row: row,
+              month: month,
+              summary: byMonth[month],
+              onOpen: () => onOpen(row.agent.staffMemberId, month),
+            ),
           ),
         ),
     ];

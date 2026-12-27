@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/motion/dashboard_arrival.dart';
+import 'package:school_app_flutter/core/components/motion/et_hover_lift.dart';
 import 'package:school_app_flutter/core/components/motion/et_motion.dart';
 import 'package:school_app_flutter/core/components/results/results_motion.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -158,63 +159,72 @@ class _FicheTile extends StatelessWidget {
     button: true,
     selected: selected,
     inMutuallyExclusiveGroup: true,
-    child: Material(
-      color: AppColors.surfaceRaised,
+    child: EtHoverLift(
       borderRadius: AppRadius.brLg,
-      child: InkWell(
-        onTap: onTap,
+      lift: AppDimensions.hrPresFileTileLift,
+      builder: (context, _) => Material(
+        color: AppColors.surfaceRaised,
         borderRadius: AppRadius.brLg,
-        child: AnimatedContainer(
-          duration: etDuration(context, AppMotion.standard),
-          padding: const EdgeInsets.all(AppSpacing.md),
-          decoration: BoxDecoration(
-            // Opaque : le halo ne doit pas passer sous la tuile.
-            color: selected
-                ? Color.alphaBlend(
-                    tint.withValues(alpha: 0.06),
-                    AppColors.surfaceRaised,
-                  )
-                : AppColors.surfaceRaised,
-            borderRadius: AppRadius.brLg,
-            border: Border.all(color: selected ? tint : AppColors.border),
-            boxShadow: selected
-                ? [
-                    BoxShadow(
-                      color: tint.withValues(alpha: 0.18),
-                      spreadRadius: AppSpacing.xs - 1,
+        child: InkWell(
+          onTap: onTap,
+          // L'ombre et la montée disent le survol, le contour or le focus.
+          hoverColor: Colors.transparent,
+          focusColor: Colors.transparent,
+          borderRadius: AppRadius.brLg,
+          child: AnimatedContainer(
+            duration: etDuration(context, AppMotion.standard),
+            padding: const EdgeInsets.all(AppSpacing.md),
+            decoration: BoxDecoration(
+              // Opaque : le halo ne doit pas passer sous la tuile.
+              color: selected
+                  ? Color.alphaBlend(
+                      tint.withValues(alpha: 0.06),
+                      AppColors.surfaceRaised,
+                    )
+                  : AppColors.surfaceRaised,
+              borderRadius: AppRadius.brLg,
+              border: Border.all(color: selected ? tint : AppColors.border),
+              boxShadow: selected
+                  ? [
+                      BoxShadow(
+                        color: tint.withValues(alpha: 0.18),
+                        spreadRadius: AppSpacing.xs - 1,
+                      ),
+                    ]
+                  : null,
+            ),
+            child: Opacity(
+              opacity: empty && !selected
+                  ? AppDimensions.hrPresFileTileZero
+                  : 1,
+              child: Row(
+                children: [
+                  medallion,
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          title,
+                          style: AppTypography.labelLarge.copyWith(
+                            color: ink,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        Text(
+                          detail,
+                          style: AppTypography.labelSmall.copyWith(
+                            color: AppColors.textSecondary,
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ),
+                      ],
                     ),
-                  ]
-                : null,
-          ),
-          child: Opacity(
-            opacity: empty && !selected ? AppDimensions.hrPresFileTileZero : 1,
-            child: Row(
-              children: [
-                medallion,
-                const SizedBox(width: AppSpacing.md),
-                Expanded(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title,
-                        style: AppTypography.labelLarge.copyWith(
-                          color: ink,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      Text(
-                        detail,
-                        style: AppTypography.labelSmall.copyWith(
-                          color: AppColors.textSecondary,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
-                    ],
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
