@@ -23106,13 +23106,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get treasuryErrorNetwork =>
-      'The treasury is read online. Check the tablet connection, then try again.';
+      'These figures have not been read on this tablet yet. Connect it, then try again.';
 
   @override
   String get treasuryErrorUnauthorizedTitle => 'Session expired';
 
   @override
-  String get treasuryErrorUnauthorized => 'Sign in again to continue.';
+  String get treasuryErrorUnauthorized =>
+      'Your session has expired. Payments already entered stay on the tablet; sign in again to send them.';
 
   @override
   String get treasuryErrorForbiddenTitle => 'Access denied';

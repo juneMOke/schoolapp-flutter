@@ -35679,7 +35679,7 @@ abstract class AppLocalizations {
   /// No description provided for @treasuryErrorNetwork.
   ///
   /// In en, this message translates to:
-  /// **'The treasury is read online. Check the tablet connection, then try again.'**
+  /// **'These figures have not been read on this tablet yet. Connect it, then try again.'**
   String get treasuryErrorNetwork;
 
   /// No description provided for @treasuryErrorUnauthorizedTitle.
@@ -35691,7 +35691,7 @@ abstract class AppLocalizations {
   /// No description provided for @treasuryErrorUnauthorized.
   ///
   /// In en, this message translates to:
-  /// **'Sign in again to continue.'**
+  /// **'Your session has expired. Payments already entered stay on the tablet; sign in again to send them.'**
   String get treasuryErrorUnauthorized;
 
   /// No description provided for @treasuryErrorForbiddenTitle.

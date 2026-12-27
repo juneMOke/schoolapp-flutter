@@ -4,11 +4,9 @@ import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/core/components/keyboard/page_action_shortcut.dart';
 import 'package:school_app_flutter/core/components/motion/dashboard_arrival.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_empty_result.dart';
-import 'package:school_app_flutter/core/components/skeletons/eteelo_skeleton.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/helpers/school_time.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/cash_register.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/treasury_currency.dart';
@@ -21,6 +19,7 @@ import 'package:school_app_flutter/features/treasury/presentation/widgets/regist
 import 'package:school_app_flutter/features/treasury/presentation/widgets/registers/register_card.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/registers/registers_banner.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/states/treasury_results_error_state.dart';
+import 'package:school_app_flutter/features/treasury/presentation/widgets/states/treasury_blocks_skeleton.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Trésorerie ▸ Configuration des caisses (v2.1) : le bandeau, une carte par
@@ -108,17 +107,8 @@ class RegistersScreen extends StatelessWidget {
   }) {
     final l10n = AppLocalizations.of(context)!;
     return switch (state.status) {
-      CashRegistersStatus.loading => Semantics(
-        label: l10n.treasuryRegistersLoading,
-        child: _RegisterGrid(
-          children: [
-            for (final _ in TreasuryCurrency.values)
-              const EteeloSkeletonBox(
-                height: AppDimensions.treasuryRegisterSkeletonHeight,
-                borderRadius: AppRadius.brLg,
-              ),
-          ],
-        ),
+      CashRegistersStatus.loading => TreasuryBlocksSkeleton(
+        semanticsLabel: l10n.treasuryRegistersLoading,
       ),
       CashRegistersStatus.failure => TreasuryResultsErrorState(
         failure: state.failure ?? const ServerFailure(),

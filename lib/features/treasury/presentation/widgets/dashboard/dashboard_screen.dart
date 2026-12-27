@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/banners/kuba_banner_tabs.dart';
 import 'package:school_app_flutter/core/components/motion/dashboard_arrival.dart';
-import 'package:school_app_flutter/core/components/skeletons/eteelo_list_skeleton.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/navigation/location_params_sync.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
@@ -22,6 +21,7 @@ import 'package:school_app_flutter/features/treasury/presentation/widgets/banner
 import 'package:school_app_flutter/features/treasury/presentation/widgets/banner/treasury_tiles.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/dashboard/dashboard_views.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/states/treasury_results_error_state.dart';
+import 'package:school_app_flutter/features/treasury/presentation/widgets/states/treasury_blocks_skeleton.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Trésorerie ▸ Tableau de bord (v2.1) : combien chaque caisse détient, dans
@@ -132,10 +132,9 @@ class _TreasuryDashboardScreenState extends State<TreasuryDashboardScreen> {
                 onRetry: context.read<TreasuryOverviewCubit>().load,
               )
             else if (overview == null)
-              EteeloListSkeleton(
-                rowCount: 3,
-                pillCount: 2,
-                showAvatar: false,
+              TreasuryBlocksSkeleton(
+                rows: 2,
+                wide: true,
                 semanticsLabel: AppLocalizations.of(
                   context,
                 )!.treasuryDashboardLoading,

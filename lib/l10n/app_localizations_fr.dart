@@ -23234,17 +23234,18 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get treasuryErrorNetworkTitle => 'Connexion impossible';
+  String get treasuryErrorNetworkTitle => 'Pas de connexion';
 
   @override
   String get treasuryErrorNetwork =>
-      'La trésorerie se lit en ligne. Vérifiez la connexion de la tablette, puis réessayez.';
+      'Ces chiffres n\'ont pas encore été lus sur cette tablette. Connectez-la, puis réessayez.';
 
   @override
   String get treasuryErrorUnauthorizedTitle => 'Session expirée';
 
   @override
-  String get treasuryErrorUnauthorized => 'Reconnectez-vous pour continuer.';
+  String get treasuryErrorUnauthorized =>
+      'Votre session a expiré. Les paiements saisis restent sur la tablette ; reconnectez-vous pour les envoyer.';
 
   @override
   String get treasuryErrorForbiddenTitle => 'Accès refusé';

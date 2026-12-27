@@ -192,6 +192,7 @@ class _RegisterAdjustDialogState extends State<_RegisterAdjustDialog> {
             controller: _reason,
             label: l10n.treasuryAdjustReason,
             placeholder: l10n.treasuryAdjustReasonHint,
+            capitalization: EteeloTextCapitalization.sentence,
             enabled: !_saving && !closed,
             errorText: reasonTooShort ? l10n.treasuryAdjustReasonShort : null,
             onChanged: (_) => setState(() {}),

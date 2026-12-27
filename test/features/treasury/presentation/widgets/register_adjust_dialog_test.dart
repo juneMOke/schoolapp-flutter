@@ -110,6 +110,17 @@ void main() {
     },
   );
 
+  testWidgets('le motif s écrit comme une phrase, pas comme un nom', (
+    tester,
+  ) async {
+    await open(tester);
+    await tester.enterText(
+      find.byType(TextField).at(1),
+      'recomptage de la caisse',
+    );
+    expect(find.text('Recomptage de la caisse'), findsWidgets);
+  });
+
   testWidgets('une suggestion de motif remplace le texte', (tester) async {
     await open(tester);
     await fill(tester, '4900', 'abc');

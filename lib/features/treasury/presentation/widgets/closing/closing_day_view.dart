@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/grid/eteelo_grid_view.dart';
 import 'package:school_app_flutter/core/components/motion/et_rise_in.dart';
-import 'package:school_app_flutter/core/components/skeletons/eteelo_list_skeleton.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -22,6 +21,7 @@ import 'package:school_app_flutter/features/treasury/presentation/widgets/closin
 import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_scroll_target.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/reports/closing_report_bar.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/states/treasury_results_error_state.dart';
+import 'package:school_app_flutter/features/treasury/presentation/widgets/states/treasury_blocks_skeleton.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Les gestes de l'écran, câblés par la page ; `null` quand ils ne sont pas
@@ -73,10 +73,8 @@ class ClosingDayView extends StatelessWidget {
     final day = state.day;
     final configure = callbacks.configure;
     return switch (state.status) {
-      CashClosingStatus.loading => EteeloListSkeleton(
-        rowCount: 2,
-        pillCount: 2,
-        showAvatar: false,
+      CashClosingStatus.loading => TreasuryBlocksSkeleton(
+        wide: true,
         semanticsLabel: l10n.treasuryDayLoading,
       ),
       CashClosingStatus.failure => TreasuryResultsErrorState(

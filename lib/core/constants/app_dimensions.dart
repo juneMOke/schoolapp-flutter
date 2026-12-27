@@ -1792,7 +1792,7 @@ class AppDimensions {
   static const treasuryAnswersTwoColumnsMin = 420.0;
 
   /// Case chiffrée d'une carte du jour (Ouverture, Entrées, Sorties).
-  static const treasuryFigureMinWidth = 120.0;
+  static const treasuryFigureMinWidth = 112.0;
 
   /// Colonne « Heure » de la liste des mouvements.
   static const treasuryMovesTimeColumn = 54.0;
@@ -1905,7 +1905,10 @@ class AppDimensions {
   static const treasuryAmountFieldSize = 22.0;
 
   /// La carte fantôme d'une caisse, pendant le chargement.
-  static const treasuryRegisterSkeletonHeight = 326.0;
+  /// Les blocs fantômes d'une page qui charge.
+  static const treasurySkeletonIcon = 34.0;
+  static const treasurySkeletonFigure = 26.0;
+  static const treasurySkeletonLine = 10.0;
 
   /// Par billetage : la vignette d'un billet, le nombre, et ses boutons.
   static const treasuryNoteSwatchWidth = 30.0;
