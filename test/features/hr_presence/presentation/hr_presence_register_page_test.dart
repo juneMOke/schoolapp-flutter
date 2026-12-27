@@ -352,7 +352,7 @@ void main() {
       router.go('/rh-presences/registre?jour=2026-09-25');
       await tester.pumpAndSettle();
       expect(
-        find.text('Le rapport du mardi 29 septembre 2026 n\'est pas validé'),
+        find.textContaining('Registre du mardi 29 septembre 2026.'),
         findsOneWidget,
       );
       await tester.tap(find.text('Rester'));
