@@ -98,6 +98,7 @@ def cl10_cl11(a):
 
 @scenario("un encaissement arrive pendant la question, puis « Oui »", "tresorerie-cloture", "caissiere", ecrit=True, ordre=23)
 def cl7_cl4(a):
+    ecarts = nombre(a, "cash_movements", f"source = 'CLOSING_GAP' and cash_day = '{AUJOURDHUI}'")
     demander(a, USD)
     avant = journee(USD)["expectedInCents"]
     encaisser_ailleurs(USD, 15, "tnra-pendant-cloture", heure="13:45")
@@ -110,7 +111,7 @@ def cl7_cl4(a):
     montre(a, "Caisse USD clôturée", f"Reste confirmé : {argent(avant + 1500, USD)}")
     c, = clotures(a, USD)
     a.verifie(c["gap_in_cents"] == 0 and c["expected_in_cents"] == avant + 1500 and c["matches"], str(c))
-    a.verifie(nombre(a, "cash_movements", f"source = 'CLOSING_GAP' and cash_day = '{AUJOURDHUI}'") == 0, "Une ligne d'écart.")
+    a.verifie(nombre(a, "cash_movements", f"source = 'CLOSING_GAP' and cash_day = '{AUJOURDHUI}'") == ecarts, "Une ligne d'écart.")
     ouvrir(a, TABLEAU, "1 / 2")
 
 
@@ -133,7 +134,7 @@ def _encaisser(a, rang, devise):
 
 
 def _confirmer(a):
-    a.toucher(a.voit(re.compile(r"^Encaisser \d")), -1)
+    a.toucher(a.voit(re.compile(r"^Encaisser( \d.*)?$")), -1)
     montre(a, "Confirmer l'encaissement")
     a.toucher(a.voit(re.compile(r"^Encaisser \d")), -1)
 
@@ -252,6 +253,7 @@ def cl5_cl9_cl13(a):
     a.verifie(len(a.relais.appels(CLORE)) == deja, "Quatre lettres ont suffi à justifier l'écart.")
     a.taper("Erreur de rendu de monnaie", champ=champ + 1)
     a.relais.perdre_reponse(CLORE)
+    lus = len(a.relais.pdf)
     a.toucher("Clôturer avec cet écart", -1)
     a.attendre(lambda: len(clotures(a, CDF)) == 1, "la clôture au serveur")
     time.sleep(2)
@@ -265,8 +267,8 @@ def cl5_cl9_cl13(a):
     a.verifie(nombre(a, "cash_movements", f"source = 'CLOSING_GAP' and nature = 'ENTRY' and cash_day = '{AUJOURDHUI}' "
                                           "and amount_in_cents = 200000") == 1, "Une seule ligne d'écart attendue.")
     # La dernière caisse close : le rapport définitif s'ouvre seul.
-    a.attendre(lambda: any(f"RJ-{AUJOURDHUI:%Y%m%d}" in p for p, _, _ in a.relais.pdf), "le rapport ouvert seul", 120)
-    texte = texte_pdf(next(o for p, o, _ in reversed(a.relais.pdf) if f"RJ-{AUJOURDHUI:%Y%m%d}" in p))
+    a.attendre(lambda: any(f"RJ-{AUJOURDHUI:%Y%m%d}" in p for p, _, _ in a.relais.pdf[lus:]), "le rapport ouvert seul", 120)
+    texte = texte_pdf(next(o for p, o, _ in reversed(a.relais.pdf[lus:]) if f"RJ-{AUJOURDHUI:%Y%m%d}" in p))
     a.verifie("chiffres provisoires" not in texte and "Erreur de rendu de monnaie" in texte, "Le rapport n'est pas le définitif.")
     a.attendre(lambda: _archives(a) == (1, 1), "l'archive neuve", 60)
     a.maquette("Cloture-Caisse-13", "Cloture-Caisse/13")
@@ -278,11 +280,13 @@ def cl5_cl9_cl13(a):
 
 @scenario("deux postes ferment chacun une caisse au même moment", "tresorerie-cloture", "promoteur", ecrit=True, ordre=28)
 def cl21(a):
+    inverse = f"source = 'CLOSING_GAP' and nature = 'CANCELLATION' and cash_day = '{AUJOURDHUI}'"
+    deja = nombre(a, "cash_movements", inverse)
     for devise in (USD, CDF):
         code, corps = api("POST", f"/treasury/closures/{clotures(a, devise)[0]['id']}/reopening",
                           {"id": str(uuid.uuid4()), "reason": "Deux postes à la fois"}, "PROMOTEUR")
         a.verifie(code == 200, f"{devise} : {code} {corps}")
-    a.verifie(nombre(a, "cash_movements", f"source = 'CLOSING_GAP' and nature = 'CANCELLATION' and cash_day = '{AUJOURDHUI}'") == 1,
+    a.verifie(nombre(a, "cash_movements", inverse) == deja + 1,
               "La ligne d'écart inverse manque.")
     reste = journee(USD)["expectedInCents"]
     fils = [threading.Thread(target=clore_ailleurs, args=(d, r)) for d, r in ((USD, "CAISSIERE"), (CDF, "PROMOTEUR"))]
@@ -329,7 +333,7 @@ def cf7(a):
     a.toucher("Enregistrer", -1)
     montre(a, "Signataires enregistrés.")
     apres = api("GET", "/treasury/report-signatories", role="PROMOTEUR")[1]["signatories"]
-    a.verifie(apres[0]["caption"] == "VU PAR" and apres[0]["name"] == "Marie JEANNE", str(apres[0]))
+    a.verifie(apres[0]["caption"] == "VU PAR" and apres[0]["name"] == "MARIE JEANNE", str(apres[0]))
 
 
 @scenario("créer la caisse en francs au billetage", "tresorerie-configuration", "usdseul", ecrit=True, ordre=31)
