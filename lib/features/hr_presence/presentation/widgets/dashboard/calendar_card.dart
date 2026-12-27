@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/et_bloom.dart';
+import 'package:school_app_flutter/core/components/motion/et_motion.dart';
 import 'package:school_app_flutter/core/components/results/results_effects.dart';
 import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:school_app_flutter/core/components/tables/data_table_tone.dart';
@@ -153,33 +155,41 @@ class CalendarCard extends StatelessWidget {
             key: ValueKey(row.agent.staffMemberId),
             index: index,
             stagger: AppMotion.rowStagger,
-            child: EteeloColumnTableRow(
-              widths: widths,
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
-              hoverBackground: AppColors.finFeesDateSoft,
-              focusOutline: AppColors.orDoux,
-              onTap: () => onAgent(row.agent),
-              cells: [
-                CalendarAgentCell(agent: row.agent, compact: narrow),
-                for (final (i, day) in days.indexed)
-                  CalendarDayCell(
-                    cell: i < row.cells.length
-                        ? row.cells[i]
-                        : HrAttendanceCell.off,
-                    day: day,
-                    agent: row.agent,
-                    onTap: () => onDay(day),
-                  ),
-                const SizedBox.shrink(),
-                Center(
-                  child: EteeloRowEyeButton(
-                    tooltip: l10n.hrPresDashOpenAgent(
-                      HrPresenceDashLabels.name(row.agent),
+            child: EtBloomScope(
+              count: days.length,
+              duration: AppMotion.hrPresFileDay,
+              step: AppMotion.hrPresFileDayStep,
+              delay: etCascadeDelay(index, step: AppMotion.rowStagger),
+              child: EteeloColumnTableRow(
+                widths: widths,
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+                hoverBackground: AppColors.finFeesDateSoft,
+                hoverAccent: AppColors.bleuProfond,
+                focusOutline: AppColors.orDoux,
+                onTap: () => onAgent(row.agent),
+                cells: [
+                  CalendarAgentCell(agent: row.agent, compact: narrow),
+                  for (final (i, day) in days.indexed)
+                    CalendarDayCell(
+                      cell: i < row.cells.length
+                          ? row.cells[i]
+                          : HrAttendanceCell.off,
+                      day: day,
+                      index: i,
+                      agent: row.agent,
+                      onTap: () => onDay(day),
                     ),
-                    onPressed: () => onAgent(row.agent),
+                  const SizedBox.shrink(),
+                  Center(
+                    child: EteeloRowEyeButton(
+                      tooltip: l10n.hrPresDashOpenAgent(
+                        HrPresenceDashLabels.name(row.agent),
+                      ),
+                      onPressed: () => onAgent(row.agent),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           );
         },

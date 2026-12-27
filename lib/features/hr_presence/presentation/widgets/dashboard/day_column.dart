@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/et_focus_ring.dart';
 import 'package:school_app_flutter/core/components/motion/et_motion.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/presence/presentation/presence_rate_tone.dart';
@@ -67,55 +68,59 @@ class _DayColumnState extends State<DayColumn> {
         button: widget.onTap != null,
         excludeSemantics: true,
         onTap: widget.onTap,
-        child: InkWell(
-          onTap: widget.onTap,
-          onHover: (hovered) => setState(() => _hovered = hovered),
-          hoverColor: Colors.transparent,
+        child: EtFocusRing(
           borderRadius: AppRadius.brSm,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                HrPresenceDashLabels.percent(rate, l10n),
-                maxLines: 1,
-                softWrap: false,
-                style: AppTypography.labelMedium.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: rate == null
-                      ? AppColors.textMutedAa
-                      : PresenceRateTone.of(rate / 100).ink,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.xs),
-              SizedBox(
-                height: height * widget.growth,
-                width: double.infinity,
-                child: AnimatedPadding(
-                  duration: etReduceMotion(context)
-                      ? Duration.zero
-                      : AppMotion.medium,
-                  padding: EdgeInsets.symmetric(
-                    horizontal:
-                        (AppDimensions.hrPresDashDayGap -
-                            (_hovered
-                                ? AppDimensions.hrPresDashDayHoverGrow
-                                : 0)) /
-                        2,
+          child: InkWell(
+            onTap: widget.onTap,
+            focusColor: Colors.transparent,
+            onHover: (hovered) => setState(() => _hovered = hovered),
+            hoverColor: Colors.transparent,
+            borderRadius: AppRadius.brSm,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  HrPresenceDashLabels.percent(rate, l10n),
+                  maxLines: 1,
+                  softWrap: false,
+                  style: AppTypography.labelMedium.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: rate == null
+                        ? AppColors.textMutedAa
+                        : PresenceRateTone.of(rate / 100).ink,
                   ),
-                  child: _stack(),
                 ),
-              ),
-              const Divider(height: 1, color: AppColors.border),
-              const SizedBox(height: AppSpacing.sm),
-              Text(
-                widget.label,
-                maxLines: 1,
-                softWrap: false,
-                style: AppTypography.labelSmall.copyWith(
-                  color: AppColors.textMutedAa,
+                const SizedBox(height: AppSpacing.xs),
+                SizedBox(
+                  height: height * widget.growth,
+                  width: double.infinity,
+                  child: AnimatedPadding(
+                    duration: etReduceMotion(context)
+                        ? Duration.zero
+                        : AppMotion.medium,
+                    padding: EdgeInsets.symmetric(
+                      horizontal:
+                          (AppDimensions.hrPresDashDayGap -
+                              (_hovered
+                                  ? AppDimensions.hrPresDashDayHoverGrow
+                                  : 0)) /
+                          2,
+                    ),
+                    child: _stack(),
+                  ),
                 ),
-              ),
-            ],
+                const Divider(height: 1, color: AppColors.border),
+                const SizedBox(height: AppSpacing.sm),
+                Text(
+                  widget.label,
+                  maxLines: 1,
+                  softWrap: false,
+                  style: AppTypography.labelSmall.copyWith(
+                    color: AppColors.textMutedAa,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/motion/eteelo_scroll_reveal.dart';
@@ -5,6 +7,8 @@ import 'package:school_app_flutter/core/components/popins/kuba_button.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_dashboard_skeletons.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_list_skeleton.dart';
 import 'package:school_app_flutter/core/components/states/dashboard_offline_note.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/core/entities/dashboard_period.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_empty_result.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_presence_source.dart';
@@ -133,6 +137,19 @@ class DashBody extends StatelessWidget {
             ? Icons.groups_outlined
             : Icons.event_busy_outlined,
         fullWidthCard: true,
+        primaryAction: nobody || state.period == DashboardPeriod.month
+            ? null
+            : KubaButton(
+                label: l10n.dashboardPeriodMonth,
+                icon: Icons.calendar_today_outlined,
+                tone: KubaButtonTone.outline,
+                height: AppDimensions.minTouchTarget,
+                onPressed: () => unawaited(
+                  context.read<HrPresenceDashboardCubit>().setPeriod(
+                    DashboardPeriod.month,
+                  ),
+                ),
+              ),
       );
     }
     if (list) {

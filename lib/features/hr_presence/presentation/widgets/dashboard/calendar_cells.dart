@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/et_bloom.dart';
+import 'package:school_app_flutter/core/components/motion/et_focus_ring.dart';
 import 'package:school_app_flutter/core/components/avatars/person_avatar.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -75,6 +77,9 @@ class CalendarAgentCell extends StatelessWidget {
 class CalendarDayCell extends StatelessWidget {
   final HrAttendanceCell cell;
   final String day;
+
+  /// Le rang du jour, donc son tour dans l'éclosion de la ligne.
+  final int index;
   final HrAttendanceAgent agent;
   final VoidCallback onTap;
 
@@ -82,6 +87,7 @@ class CalendarDayCell extends StatelessWidget {
     super.key,
     required this.cell,
     required this.day,
+    required this.index,
     required this.agent,
     required this.onTap,
   });
@@ -102,20 +108,27 @@ class CalendarDayCell extends StatelessWidget {
         button: true,
         excludeSemantics: true,
         onTap: onTap,
-        child: InkWell(
-          onTap: onTap,
+        child: EtFocusRing(
           borderRadius: AppRadius.brSm,
-          child: SizedBox(
-            height: AppDimensions.minTouchTarget,
-            child: Center(
-              child: cell == HrAttendanceCell.off
-                  ? const SizedBox.shrink()
-                  : DashSwatch(
-                      color: HrPresenceDashLabels.cellColor(cell),
-                      width: AppDimensions.hrPresDashCellWidth,
-                      height: AppDimensions.hrPresDashCellHeight,
-                      radius: AppSpacing.tight,
-                    ),
+          child: InkWell(
+            onTap: onTap,
+            focusColor: Colors.transparent,
+            borderRadius: AppRadius.brSm,
+            child: SizedBox(
+              height: AppDimensions.minTouchTarget,
+              child: Center(
+                child: cell == HrAttendanceCell.off
+                    ? const SizedBox.shrink()
+                    : EtBloom(
+                        index: index,
+                        child: DashSwatch(
+                          color: HrPresenceDashLabels.cellColor(cell),
+                          width: AppDimensions.hrPresDashCellWidth,
+                          height: AppDimensions.hrPresDashCellHeight,
+                          radius: AppSpacing.tight,
+                        ),
+                      ),
+              ),
             ),
           ),
         ),
