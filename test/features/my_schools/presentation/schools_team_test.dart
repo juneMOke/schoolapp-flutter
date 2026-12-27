@@ -267,6 +267,30 @@ void main() {
     expect(find.text('Province éducationnelle'), findsNothing);
   });
 
+  testWidgets('une province sans école se lit sans erreur', (tester) async {
+    final bench = team();
+    bench.repository.figures = Right(
+      Dated(
+        MySchoolsWire.dashboard({
+          ...teamDashboardJson(),
+          'schools': <Object?>[],
+          'totals': {
+            'money': [
+              {'currency': 'CDF'},
+              {'currency': 'USD'},
+            ],
+          },
+        }),
+      ),
+    );
+    await bench.pump(
+      tester,
+      const PageHost(SchoolsAddress(tab: SchoolsTab.dashboard)),
+    );
+    expect(tester.takeException(), isNull);
+    expect(find.text('Province éducationnelle'), findsOneWidget);
+  });
+
   testWidgets('« Administrer » : l équipe, ou le promoteur de l école', (
     tester,
   ) async {
