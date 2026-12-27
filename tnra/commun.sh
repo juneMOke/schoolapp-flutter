@@ -25,6 +25,23 @@ lire_config() {
 
 sql() { docker exec -i "$TNRA_PG_CONTENEUR" psql -v ON_ERROR_STOP=1 -U "$TNRA_PG_USER" -d "${2:-postgres}" -Atqc "$1"; }
 
+# Date simulée (facultatif) : TNRA_DATE, à l'heure de Kinshasa (« 2026-10-22 14:00 »). Le serveur,
+# PostgreSQL et l'application lisent le même décalage, en secondes, relu chaque seconde : l'écrire en
+# cours de passage change le jour (tnra/horloge/). Demande le PostgreSQL de ./tnra/horloge/horloge.sh.
+regler_horloge() {
+  [ -n "${TNRA_DATE:-}" ] || return 0
+  export TNRA_HORLOGE=${TNRA_HORLOGE:-$TNRA_DONNEES/horloge}
+  export TNRA_DECALAGE_FICHIER=$TNRA_HORLOGE/decalage
+  mkdir -p "$TNRA_HORLOGE"
+  [ "$TNRA_HORLOGE/horloge.so" -nt "$TNRA_DEPOT/tnra/horloge/horloge.c" ] \
+    || gcc -shared -fPIC -O2 -o "$TNRA_HORLOGE/horloge.so" "$TNRA_DEPOT/tnra/horloge/horloge.c"
+  echo $(($(date -d "$TNRA_DATE +0100" +%s) - $(date +%s))) > "$TNRA_DECALAGE_FICHIER.neuf"
+  chmod 644 "$TNRA_DECALAGE_FICHIER.neuf"
+  mv "$TNRA_DECALAGE_FICHIER.neuf" "$TNRA_DECALAGE_FICHIER"
+}
+# À mettre devant la seule commande qui doit vivre à la date simulée.
+sous_horloge() { [ -z "${TNRA_DATE:-}" ] || export LD_PRELOAD=$TNRA_HORLOGE/horloge.so; exec "$@"; }
+
 memoire_libre() { free -m | awk 'NR==2{print $7}'; }
 
 exiger_memoire() {

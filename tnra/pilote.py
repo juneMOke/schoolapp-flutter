@@ -108,10 +108,14 @@ class Appli:
 
     def menu(self, deplie):
         """Déplie ou réduit le menu latéral (à partir de 1100 px de large)."""
-        if ("Tableau de bord scolaire" in self.textes()) != deplie:
+        def fait():
+            return ("Tableau de bord scolaire" in self.textes()) == deplie
+        for _ in range(3):  # juste après une connexion, le premier appui se perd
+            if fait():
+                return
             self.toucher_point(*((41, 41) if deplie else (232, 41)))
-            self.attendre(lambda: ("Tableau de bord scolaire" in self.textes()) == deplie,
-                          "le menu " + ("déplié" if deplie else "réduit"), 10)
+            time.sleep(1)
+        self.attendre(fait, "le menu " + ("déplié" if deplie else "réduit"), 10)
 
     def format(self, nom, texte=1):
         w, h = FORMATS[nom] if isinstance(nom, str) else nom
@@ -286,17 +290,18 @@ class Appli:
             self.ecarts.append(f"« {nom} » a changé ({part:.2%} de l'image).")
 
     # ── Maquettes ──
-    def maquette(self, nom, image, defile=0):
+    def maquette(self, nom, image, defile=0, texte=1):
         """Prend l'écran au format de sa maquette (dans TNRA_MAQUETTES, hors du
         dépôt) et garde ses textes : `tnra/maquette.py` les compare ensuite.
-        Une image « page entière » donne un écran aussi haut qu'elle."""
+        Une image « page entière » donne un écran aussi haut qu'elle ; `defile`
+        est un nombre de points, ou la fonction qui le calcule une fois au format."""
         dossier = os.environ.get("TNRA_MAQUETTES")
         if not dossier:
             return
         modele = Path(dossier) / f"{image}.jpg"
-        self.format(Image.open(modele).size)
+        self.format(Image.open(modele).size, texte)
         if defile:
-            self.ordre("scroll", dy=defile)
+            self.ordre("scroll", dy=defile() if callable(defile) else defile)
         photo = self._photo_stable()
         photo.save(self.dossier / f"{nom}.png")
         (self.dossier / f"{nom}.textes").write_text(self.ordre("texts"))
