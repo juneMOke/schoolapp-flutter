@@ -84,6 +84,15 @@ class Appli:
         self.attendre(self._repond, "le redémarrage", 90)
         self.ecole = None if self.adresse() == "/login" else self.ecole
 
+    def installer(self, donnees, version=None):
+        """Repart sur l'appareil `donnees` (un nom ; neuf la première fois), avec
+        l'application en cours d'essai ou une autre `version` (son exécutable)."""
+        temp = Path(os.environ["TNRA_TEMP"])
+        (temp / donnees).mkdir(exist_ok=True)
+        lignes = [f"export XDG_DATA_HOME={temp / donnees}"] + ([f"APPLI_VUE={version}"] if version else [])
+        (temp / "installation").write_text("\n".join(lignes) + "\n")
+        self.redemarrer()
+
     def _repond(self):
         try:
             return bool(self.adresse())

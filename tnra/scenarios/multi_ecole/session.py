@@ -290,3 +290,33 @@ def se15(a):
     dedans(a, "GO")
     code = api("GET", "/treasury/overview", ecole="LI")[0]
     a.verifie(code == 200, f"Le second appareil a perdu sa session à Limete : {code}")
+
+
+@scenario("SE17 mise à jour d'un appareil déjà utilisé, un envoi en attente", "ecoles-session", "promoteur", ecrit=True, ordre=99)
+def se17(a):
+    avant = os.environ.get("TNRA_AVANT")  # l'exécutable de la version d'avant
+    a.verifie(avant and os.path.exists(avant), "TNRA_AVANT doit désigner l'application d'avant, compilée.")
+    appareil = f"deja-utilise-{int(time.time())}"  # neuf à chaque essai
+    a.installer(appareil, version=avant)
+    a.ecole = None
+    a.connexion("promoteur")
+    a.charge()
+    a.relais.debrancher()
+    demander(a, "TNRA SE17")
+    a.verifie(not depenses("TNRA SE17"), "Hors ligne, rien ne devait partir.")
+
+    # Encore hors ligne : la mise à jour ne doit rien demander au serveur.
+    a.installer(appareil)
+    a.attendre(lambda: a.adresse() not in ("/login", "/splash"), "la session, gardée par la mise à jour", 60)
+    a.format("poste")
+    vu = a.session()
+    a.verifie(vu["attente"] == 1 and vu["erreurs"] == 0, f"L'envoi devait attendre, intact : {vu}")
+    a.verifie(vu["ecole"] == ids()["GO"], f"L'école ouverte a changé : {vu}")
+    a.aller(REGISTRE)
+    a.toucher("Tout déplier")
+    montre(a, "TNRA SE17")
+
+    a.relais.retablir()
+    arrive(a, "TNRA SE17", "GO", delai=120)
+    a.verifie(a.session()["attente"] == 0, "Il reste un envoi en attente.")
+    basculer(a, "LI")  # et les autres écoles du compte s'ouvrent

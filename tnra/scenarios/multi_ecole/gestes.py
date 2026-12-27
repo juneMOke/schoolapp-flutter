@@ -128,7 +128,7 @@ def entrer(a, code):
 
 
 def dedans(a, code, delai=60):
-    a.attendre(lambda: a.session()["ecole"] == ids()[code] and not a.adresse().startswith(ECOLES),
+    a.attendre(lambda: a.session()["ecole"] == ids()[code] and not a.adresse().startswith((ECOLES, "/splash")),
                f"l'ouverture de {SITES[code]}", delai)
     s = a.session()
     a.verifie(s["jeton"] and s["jeton"]["ecole"] == ids()[code],
