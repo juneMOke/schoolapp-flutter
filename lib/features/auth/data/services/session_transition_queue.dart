@@ -8,12 +8,21 @@
 /// s'attend lui-même. Et **aucun appel réseau dedans** : une requête lente
 /// retiendrait la déconnexion.
 class SessionTransitionQueue {
-  Future<void> _tail = Future<void>.value();
+  /// La dernière transition en cours ; `null` quand la file est vide.
+  Future<void>? _tail;
 
   Future<T> run<T>(Future<T> Function() body) {
-    final result = _tail.then((_) => body());
+    // File vide : on part tout de suite, sans s'accrocher à une étape finie.
+    final ahead = _tail;
+    final result = ahead == null ? body() : ahead.then((_) => body());
+    late final Future<void> tail;
+    void release() {
+      if (identical(_tail, tail)) _tail = null;
+    }
+
     // Une transition qui échoue ne bloque pas les suivantes.
-    _tail = result.then<void>((_) {}, onError: (Object _) {});
+    tail = result.then((_) => release(), onError: (Object _) => release());
+    _tail = tail;
     return result;
   }
 }
