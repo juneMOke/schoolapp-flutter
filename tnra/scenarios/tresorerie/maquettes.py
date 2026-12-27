@@ -57,7 +57,7 @@ def mq1(a):
 
 @scenario("les périodes et les rapports contre leurs maquettes", "maquette-tresorerie-tableau", "promoteur", ordre=81)
 def mq2(a):
-    libre = {"evolution": "custom", "evolution-du": "2026-10-05", "evolution-au": "2026-10-21"}
+    libre = {"evolution": "custom", "evolution-du": "2026-09-23", "evolution-au": "2026-10-22"}
     for rang, geste in enumerate(("Aujourd'hui", "Cette semaine", "Ce mois", "Cette année", None)):
         for premiere in (11, 16):
             # À 360, les périodes se touchent aussi : même geste au format poste.
@@ -74,9 +74,10 @@ def mq2(a):
     for image in ("25", "28"):
         _prendre(a, f"Tableau-Bord/{image}", TABLEAU, lambda: a.toucher("Période", -1), "Générer le rapport",
                  defile=_jusqua(a, "Rapports de caisse", 306) if image == "28" else 0, **rapports)
-    for images, bouton in ((("29", "32"), "PDF"), (("30", "33"), "Excel")):
+    # Le premier rapport de la liste : celui d'aujourd'hui, encore provisoire.
+    for images, bouton in ((("29", "32"), "PDF"), (("30", "33"), "XLS")):
         for image in images:
-            _prendre(a, f"Tableau-Bord/{image}", CLOTURE, bouton, jour="2026-10-21")
+            _prendre(a, f"Tableau-Bord/{image}", TABLEAU, bouton, lambda: montre(a, "Rapport provisoire"), **rapports)
     _prendre(a, "Tableau-Bord/35", TABLEAU, texte=1.3)
     _fin(a)
 
@@ -100,7 +101,8 @@ def mq4(a):
         _prendre(a, f"Cloture-Caisse/{image}", CLOTURE, jour=jour,
                  defile=_jusqua(a, "Jour", 291) if image in ("24", "25") else 0)
     for images, gestes in ((("26", "30"), ()), (("27", "31"), ("Oui, c'est juste",)),
-                           (("28", "32"), ("Non, il y a une différence",))):
+                           (("28", "32"), ("Non, il y a une différence", lambda: a.taper("4790", champ=0),
+                                         lambda: a.taper("Erreur de rendu de monnaie sur deux paiements", champ=1)))):
         for image in images:
             _prendre(a, f"Cloture-Caisse/{image}", CLOTURE, "Clôturer la caisse", *gestes)
     for image in ("34", "36"):
@@ -116,8 +118,10 @@ def mq6(a):
         _prendre(a, f"Configuration/{n:02}", CONFIG)
     ajuster = "Ajuster le montant détenu"
     for image in ("14", "17"):
-        _prendre(a, f"Configuration/{image}", CONFIG, ajuster)
-    _prendre(a, "Configuration/11", CONFIG, ajuster, "Par billetage")
+        _prendre(a, f"Configuration/{image}", CONFIG, ajuster, lambda: a.taper("4900", champ=0),
+                 lambda: a.taper("Recomptage de la caisse", champ=1))
+    _prendre(a, "Configuration/11", CONFIG, ajuster, "Par billetage",
+             *(lambda rang=rang, n=n: a.taper(n, champ=rang) for rang, n in enumerate(("40", "15", "10"))))
     _prendre(a, "Configuration/20", CONFIG, texte=1.3)
     _fin(a)
 
@@ -127,7 +131,7 @@ def mq6_une(a):
     for image in ("12", "13"):
         _prendre(a, f"Configuration/{image}", CONFIG)
     for image in ("16", "19"):
-        _prendre(a, f"Configuration/{image}", CONFIG, "Nouvelle caisse")
+        _prendre(a, f"Configuration/{image}", CONFIG, "Nouvelle caisse", lambda: a.taper("2760000", champ=1))
     _fin(a)
 
 
@@ -228,13 +232,14 @@ def mq8(a):
           ecrit=True, ordre=15)
 def mq4_close(a):
     clore_ailleurs(USD)
-    _prendre(a, "Cloture-Caisse/12", CLOTURE)
+    _prendre(a, "Cloture-Caisse/12", CLOTURE, defile=_jusqua(a, "Journalier", 108))
     for image in ("29", "33"):
         _prendre(a, f"Cloture-Caisse/{image}", CLOTURE, "Rouvrir la journée")
     _rouvrir(a)
     clore_ailleurs(USD, manque=3000, pourquoi="Erreur de rendu de monnaie sur deux paiements")
     for image in ("17", "23"):
-        _prendre(a, f"Cloture-Caisse/{image}", CLOTURE)
+        _prendre(a, f"Cloture-Caisse/{image}", CLOTURE,
+                 defile=_jusqua(a, "RESTE DÉCLARÉ À LA CLÔTURE", 311) if image == "23" else 0)
     _rouvrir(a)
     _fin(a)
 

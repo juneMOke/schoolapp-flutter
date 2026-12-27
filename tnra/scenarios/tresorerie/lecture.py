@@ -253,7 +253,7 @@ CLORE_ = r"POST .*/treasury/days/[^/]+/closures"
 def tb12(a):
     for page, chemin in ((TABLEAU, "/treasury/overview"), (CLOTURE, r"/treasury/days/"), (CONFIG, r"/treasury/cash-registers$")):
         for code, titre, action in ((403, "Accès refusé", "Contacter l'administrateur"),
-                                    (500, "Le serveur n'a pas répondu", "Réessayer")):
+                                    (500, "Erreur du serveur", "Réessayer")):
             a.relais.repondre(code, chemin, fois=4)
             ouvrir(a, page, titre)
             montre(a, action)
@@ -262,7 +262,7 @@ def tb12(a):
             a.relais.retablir()
         a.toucher("Réessayer")
         a.charge()
-        a.attendre(lambda: "Le serveur n'a pas répondu" not in lit(a), "la page relue")
+        a.attendre(lambda: "Erreur du serveur" not in lit(a), "la page relue")
 
 
 # ── Clôture ──
