@@ -12467,6 +12467,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get staffAttachmentWithdrawn =>
+      'Retirée par un autre poste, renvoyée à l’enregistrement';
+
+  @override
   String get staffAttachmentLabel => 'Pièce justificative (facultatif)';
 
   @override

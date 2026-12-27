@@ -7639,6 +7639,7 @@
   "@staffAttachmentSizeKb": {"placeholders": {"size": {"type": "String"}}},
   "staffAttachmentSizeMb": "{whole}.{tenth} MB",
   "@staffAttachmentSizeMb": {"placeholders": {"whole": {"type": "String"}, "tenth": {"type": "String"}}},
+  "staffAttachmentWithdrawn": "Removed on another device, sent again when you save",
   "staffAttachmentLabel": "Supporting document (optional)",
   "staffAttachmentTitle": "Supporting document",
   "staffAttachmentScan": "Scan",

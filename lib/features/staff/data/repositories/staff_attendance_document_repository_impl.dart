@@ -73,7 +73,41 @@ class StaffAttendanceDocumentRepositoryImpl
   Future<Either<Failure, Unit>> attach(
     StaffAttendanceRecord record,
     CapturedDocument document,
+  ) => _deposit(
+    record,
+    document.bytes,
+    mimeType: document.mimeType.value,
+    sha256: document.sha256Hex,
+    fileName: document.fileName,
+  );
+
+  @override
+  Future<Either<Failure, Unit>> resend(
+    StaffAttendanceRecord record,
+    StaffAttendanceDocument document,
   ) async {
+    // La copie d'ici, seule : le serveur n'a pas, ou plus, cette pièce.
+    final local = await _store.read(document.id);
+    if (local is! BlobFound) {
+      return const Left(StorageFailure('Octets de la pièce perdus'));
+    }
+    final bytes = local.blob.bytes;
+    return _deposit(
+      record,
+      bytes,
+      mimeType: document.mimeType,
+      sha256: await sha256Hex(bytes),
+      fileName: document.fileName,
+    );
+  }
+
+  Future<Either<Failure, Unit>> _deposit(
+    StaffAttendanceRecord record,
+    Uint8List bytes, {
+    required String mimeType,
+    required String sha256,
+    String? fileName,
+  }) async {
     final schoolId = _currentUser.schoolId ?? '';
     final authorId = _currentUser.uid;
     if (schoolId.isEmpty || authorId == null) {
@@ -81,7 +115,7 @@ class StaffAttendanceDocumentRepositoryImpl
     }
     final id = _ids.newId();
     // Les octets d'abord : la ligne ne désigne jamais une pièce absente.
-    if (await _store.stage(id: id, bytes: document.bytes) == null ||
+    if (await _store.stage(id: id, bytes: bytes) == null ||
         !await _store.commit(id)) {
       await _store.discard(id);
       return const Left(StorageFailure('Pièce non scellée sur la tablette'));
@@ -93,10 +127,10 @@ class StaffAttendanceDocumentRepositoryImpl
           attendanceId: record.id,
           staffMemberId: record.staffMemberId,
           workDate: record.workDate,
-          fileName: document.fileName,
-          mimeType: document.mimeType.value,
-          sizeBytes: document.sizeBytes,
-          sha256: document.sha256Hex,
+          fileName: fileName,
+          mimeType: mimeType,
+          sizeBytes: bytes.length,
+          sha256: sha256,
         ),
         authorId: authorId,
         schoolId: schoolId,

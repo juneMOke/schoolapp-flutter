@@ -19756,6 +19756,12 @@ abstract class AppLocalizations {
   /// **'{whole}.{tenth} MB'**
   String staffAttachmentSizeMb(String whole, String tenth);
 
+  /// No description provided for @staffAttachmentWithdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed on another device, sent again when you save'**
+  String get staffAttachmentWithdrawn;
+
   /// No description provided for @staffAttachmentLabel.
   ///
   /// In en, this message translates to:

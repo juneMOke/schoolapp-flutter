@@ -27,7 +27,8 @@ class StaffAttendanceDocumentDao {
   static String entryId(String documentId) => '$aggregateType:$documentId';
 
   /// La pièce vivante d'un pointage **justifié** : celle de la tablette
-  /// d'abord, sinon la dernière du serveur.
+  /// d'abord, sinon la dernière du serveur. Sans motif, seule se montre celle
+  /// qu'un autre poste a retirée et que l'on peut remettre.
   Future<StaffAttendanceDocumentLocalModel?> current(
     String attendanceId,
   ) async {
@@ -35,9 +36,13 @@ class StaffAttendanceDocumentDao {
       'SELECT d.* FROM $table d '
       'JOIN ${StaffAttendanceLocalModel.table} r ON r.id = d.attendance_id '
       'WHERE d.attendance_id = ? AND d.removal_pending = 0 '
-      'AND r.justification_reason IS NOT NULL '
+      'AND (r.justification_reason IS NOT NULL OR d.sync_error_code = ?) '
       'ORDER BY d.sync_status = ?, d.server_updated_at DESC LIMIT 1',
-      [attendanceId, RecordSyncState.synced.dbValue],
+      [
+        attendanceId,
+        StaffAttendanceDocumentLocalModel.withdrawnCode,
+        RecordSyncState.synced.dbValue,
+      ],
     );
     return rows.isEmpty ? null : StaffAttendanceDocumentLocalModel(rows.single);
   }
@@ -73,15 +78,15 @@ class StaffAttendanceDocumentDao {
         whereArgs: [entryId(id)],
       );
     }
-    await txn.insert(
-      table,
-      StaffAttendanceDocumentLocalModel.columns(
+    await txn.insert(table, {
+      ...StaffAttendanceDocumentLocalModel.columns(
         document,
         schoolId: schoolId,
         nowMs: nowMs,
         state: RecordSyncState.pending,
       ),
-    );
+      'deposited_here': 1,
+    });
     await _enqueue(
       txn,
       StaffAttendanceDocumentGestureDto(
@@ -220,6 +225,7 @@ class StaffAttendanceDocumentDao {
     final gone = <String>[];
     for (final delta in deltas) {
       if (delta.removedAt != null) {
+        if (await _keepWithdrawn(txn, delta, nowMs)) continue;
         gone.add(delta.id);
         await txn.delete(table, where: 'id = ?', whereArgs: [delta.id]);
         continue;
@@ -231,18 +237,46 @@ class StaffAttendanceDocumentDao {
         whereArgs: [delta.id],
       );
       if (hidden.isNotEmpty) continue;
-      await txn.insert(
-        table,
-        StaffAttendanceDocumentLocalModel.columns(
-          delta,
-          schoolId: schoolId,
-          nowMs: nowMs,
-        ),
-        conflictAlgorithm: ConflictAlgorithm.replace,
+      final columns = StaffAttendanceDocumentLocalModel.columns(
+        delta,
+        schoolId: schoolId,
+        nowMs: nowMs,
       );
+      // Mise à jour d'abord : `deposited_here` est propre au poste.
+      final updated = await txn.update(
+        table,
+        columns,
+        where: 'id = ?',
+        whereArgs: [delta.id],
+      );
+      if (updated == 0) await txn.insert(table, columns);
     }
     return gone;
   });
+
+  /// Un autre poste a retiré le motif, et la pièce avec lui : celui qui l'a
+  /// jointe garde la sienne. Remplacée, ou retirée seule (le motif est resté),
+  /// c'est un geste voulu : rien n'est gardé.
+  static Future<bool> _keepWithdrawn(
+    DatabaseExecutor txn,
+    StaffAttendanceDocumentDto delta,
+    int nowMs,
+  ) async {
+    if (delta.replacedById != null) return false;
+    final kept = await txn.rawUpdate(
+      'UPDATE $table SET sync_status = ?, sync_error_code = ?, updated_at = ? '
+      'WHERE id = ? AND deposited_here = 1 AND removal_pending = 0 '
+      'AND EXISTS (SELECT 1 FROM ${StaffAttendanceLocalModel.table} r '
+      'WHERE r.id = attendance_id AND r.justification_reason IS NULL)',
+      [
+        RecordSyncState.failed.dbValue,
+        StaffAttendanceDocumentLocalModel.withdrawnCode,
+        nowMs,
+        delta.id,
+      ],
+    );
+    return kept > 0;
+  }
 
   /// Les pièces que le serveur garde : leurs octets peuvent quitter le poste.
   Future<List<String>> settledIds() async {

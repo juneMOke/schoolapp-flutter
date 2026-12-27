@@ -178,20 +178,24 @@ void main() {
         entry,
   ];
 
-  StaffAttendanceDocumentDto server(String id, {String? removedAt}) =>
-      StaffAttendanceDocumentDto(
-        id: id,
-        attendanceId: 'r-1',
-        staffMemberId: 'm-1',
-        workDate: day,
-        fileName: '$id.pdf',
-        mimeType: 'application/pdf',
-        sizeBytes: 64,
-        sha256: 'abc',
-        version: 0,
-        removedAt: removedAt,
-        serverUpdatedAt: '2026-09-04T09:00:00Z',
-      );
+  StaffAttendanceDocumentDto server(
+    String id, {
+    String? removedAt,
+    String? replacedById,
+  }) => StaffAttendanceDocumentDto(
+    id: id,
+    attendanceId: 'r-1',
+    staffMemberId: 'm-1',
+    workDate: day,
+    fileName: '$id.pdf',
+    mimeType: 'application/pdf',
+    sizeBytes: 64,
+    sha256: 'abc',
+    version: 0,
+    removedAt: removedAt,
+    replacedById: replacedById,
+    serverUpdatedAt: '2026-09-04T09:00:00Z',
+  );
 
   void answer(Future<StaffAttendanceDocumentDto> Function(String id) reply) =>
       when(
@@ -333,6 +337,65 @@ void main() {
     expect((await repo.sync()).isRight(), isTrue);
     expect(await shown(), isNull);
     expect(await store.read('d'), isA<BlobGone>());
+  });
+
+  group('retirée au serveur, jointe ici', () {
+    late String id;
+    Future<void> sent() async {
+      await seedRecord();
+      await attach();
+      id = (await shown())!.id;
+      answer((id) async => server(id));
+      await send();
+      await db.delete('outbox');
+    }
+
+    Future<void> removed({String? by}) => dao.applyPulled(
+      [server(id, removedAt: '2026-09-04T10:00:00Z', replacedById: by)],
+      schoolId: 's-1',
+      nowMs: 3,
+    );
+
+    test('avec le motif, par un autre poste : la copie reste et repart sous '
+        'un nouvel identifiant', () async {
+      await sent();
+      await db.update('staff_attendance_records', {
+        'justification_reason': null,
+      });
+      await removed();
+      final kept = (await shown())!;
+      expect(kept.isWithdrawn, isTrue);
+
+      await seedRecord();
+      expect((await repo.resend(record, kept)).isRight(), isTrue);
+      final again = (await shown())!;
+      expect(again.id, isNot(id));
+      expect(again.isWithdrawn, isFalse);
+      expect(again.fileName, kept.fileName);
+      expect(await store.read(id), isA<BlobGone>());
+    });
+
+    test('seule, le motif resté : un retrait voulu, rien ne reste', () async {
+      await sent();
+      await removed();
+      expect(await shown(), isNull);
+    });
+
+    test('remplacée : rien ne reste', () async {
+      await sent();
+      await db.update('staff_attendance_records', {
+        'justification_reason': null,
+      });
+      await removed(by: 'autre');
+      expect(await shown(), isNull);
+    });
+
+    test('motif retiré par ce poste : rien ne reste', () async {
+      await sent();
+      await seedRecord(justified: false);
+      await removed();
+      expect(await shown(), isNull);
+    });
   });
 
   test('la clôture attend une pièce en file, pas celle d’un pointage '

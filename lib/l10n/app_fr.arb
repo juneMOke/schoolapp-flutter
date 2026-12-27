@@ -7834,6 +7834,7 @@
   "@staffAttachmentSizeKb": {"placeholders": {"size": {"type": "String"}}},
   "staffAttachmentSizeMb": "{whole},{tenth} Mo",
   "@staffAttachmentSizeMb": {"placeholders": {"whole": {"type": "String"}, "tenth": {"type": "String"}}},
+  "staffAttachmentWithdrawn": "Retirée par un autre poste, renvoyée à l’enregistrement",
   "staffAttachmentLabel": "Pièce justificative (facultatif)",
   "staffAttachmentTitle": "Pièce justificative",
   "staffAttachmentScan": "Numériser",

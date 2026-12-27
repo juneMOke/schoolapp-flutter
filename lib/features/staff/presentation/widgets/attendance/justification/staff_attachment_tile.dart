@@ -18,6 +18,9 @@ class StaffAttachmentTile extends StatelessWidget {
 
   /// `null` : prise à l'instant, pas encore enregistrée.
   final RecordSyncState? state;
+
+  /// Retirée par un autre poste : « Enregistrer » la remet.
+  final bool isWithdrawn;
   final VoidCallback onView;
   final VoidCallback onRemove;
 
@@ -27,6 +30,7 @@ class StaffAttachmentTile extends StatelessWidget {
     required this.sizeBytes,
     required this.isPdf,
     required this.state,
+    this.isWithdrawn = false,
     required this.onView,
     required this.onRemove,
   });
@@ -36,6 +40,8 @@ class StaffAttachmentTile extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final where = state == null
         ? l10n.staffAttachmentHeld
+        : isWithdrawn
+        ? l10n.staffAttachmentWithdrawn
         : RecordSyncPill.label(l10n, state!);
     return Material(
       color: AppColors.surfaceAlt,

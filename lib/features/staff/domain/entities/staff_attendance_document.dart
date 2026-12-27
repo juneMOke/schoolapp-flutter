@@ -12,6 +12,10 @@ class StaffAttendanceDocument extends Equatable {
   final int sizeBytes;
   final RecordSyncState syncState;
 
+  /// Retirée au serveur par un autre poste ; ce poste en garde la copie et la
+  /// remettra avec le motif.
+  final bool isWithdrawn;
+
   const StaffAttendanceDocument({
     required this.id,
     required this.attendanceId,
@@ -19,6 +23,7 @@ class StaffAttendanceDocument extends Equatable {
     required this.sizeBytes,
     required this.syncState,
     this.fileName,
+    this.isWithdrawn = false,
   });
 
   @override
@@ -29,5 +34,6 @@ class StaffAttendanceDocument extends Equatable {
     mimeType,
     sizeBytes,
     syncState,
+    isWithdrawn,
   ];
 }

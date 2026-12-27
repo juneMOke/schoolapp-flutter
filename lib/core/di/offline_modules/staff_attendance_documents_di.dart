@@ -48,6 +48,9 @@ void registerStaffAttendanceDocuments(GetIt getIt) {
   getIt.registerFactory<AttachStaffAttendanceDocumentUseCase>(
     () => AttachStaffAttendanceDocumentUseCase(repository),
   );
+  getIt.registerFactory<ResendStaffAttendanceDocumentUseCase>(
+    () => ResendStaffAttendanceDocumentUseCase(repository),
+  );
   getIt.registerFactory<RemoveStaffAttendanceDocumentUseCase>(
     () => RemoveStaffAttendanceDocumentUseCase(repository),
   );

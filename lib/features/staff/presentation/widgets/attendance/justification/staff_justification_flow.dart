@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
+import 'package:school_app_flutter/core/offline/record_sync_state.dart';
 import 'package:school_app_flutter/core/presence/presentation/widgets/presence_justification_dialog.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_attendance_enums.dart';
@@ -54,7 +55,7 @@ class StaffJustificationAnswer {
     this._draft,
   );
 
-  /// Joint ou retire la pièce, **une fois la justification écrite** : elle
+  /// Joint, renvoie ou retire la pièce, **une fois la justification écrite** : elle
   /// part après elle.
   Future<void> settleAttachment(BuildContext context) async {
     if (justification == null) return;
@@ -63,6 +64,11 @@ class StaffJustificationAnswer {
         ? await getIt<AttachStaffAttendanceDocumentUseCase>()(_record, picked)
         : _draft.removesInitial
         ? await getIt<RemoveStaffAttendanceDocumentUseCase>()(_record.id)
+        : _draft.kept?.syncState == RecordSyncState.failed
+        ? await getIt<ResendStaffAttendanceDocumentUseCase>()(
+            _record,
+            _draft.kept!,
+          )
         : null;
     if (result == null || !context.mounted) return;
     result.fold(

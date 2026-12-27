@@ -18,6 +18,13 @@ abstract class StaffAttendanceDocumentRepository {
     CapturedDocument document,
   );
 
+  /// Dépose de nouveau, sous un nouvel identifiant, une pièce refusée ou
+  /// retirée par un autre poste.
+  Future<Either<Failure, Unit>> resend(
+    StaffAttendanceRecord record,
+    StaffAttendanceDocument document,
+  );
+
   /// Retire la pièce du pointage [attendanceId].
   Future<Either<Failure, Unit>> remove(String attendanceId);
 

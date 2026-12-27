@@ -28,6 +28,18 @@ class AttachStaffAttendanceDocumentUseCase {
   ) => _repository.attach(record, document);
 }
 
+/// Dépose de nouveau une pièce refusée, ou retirée par un autre poste.
+class ResendStaffAttendanceDocumentUseCase {
+  final StaffAttendanceDocumentRepository _repository;
+
+  const ResendStaffAttendanceDocumentUseCase(this._repository);
+
+  Future<Either<Failure, Unit>> call(
+    StaffAttendanceRecord record,
+    StaffAttendanceDocument document,
+  ) => _repository.resend(record, document);
+}
+
 /// Retire la pièce d'un pointage.
 class RemoveStaffAttendanceDocumentUseCase {
   final StaffAttendanceDocumentRepository _repository;

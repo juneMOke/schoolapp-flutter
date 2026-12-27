@@ -141,7 +141,9 @@ const TableSchema hrAbsenceRetentionsTable = TableSchema(
 /// même `id`). Une seule vit par pointage : la suivante la remplace.
 ///
 /// `removal_pending` : retirée ici, le serveur ne le sait pas encore — cachée,
-/// et la descente ne la fait pas revenir.
+/// et la descente ne la fait pas revenir. `deposited_here` : ce poste l'a
+/// jointe et n'a pas retiré le motif depuis ; si un autre poste les retire, il
+/// garde sa copie pour pouvoir la remettre.
 const TableSchema staffAttendanceDocumentsTable = TableSchema(
   name: 'staff_attendance_documents',
   createTableSql: '''
@@ -156,6 +158,7 @@ const TableSchema staffAttendanceDocumentsTable = TableSchema(
       size_bytes INTEGER NOT NULL,
       sha256 TEXT NOT NULL,
       removal_pending INTEGER NOT NULL DEFAULT 0,
+      deposited_here INTEGER NOT NULL DEFAULT 0,
       version INTEGER,
       server_updated_at TEXT,
       sync_status TEXT NOT NULL DEFAULT 'SYNCED',

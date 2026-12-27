@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:school_app_flutter/core/offline/outbox_dao.dart';
 import 'package:school_app_flutter/core/offline/outbox_entry.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
+import 'package:school_app_flutter/features/staff/data/local/staff_attendance_document_local_model.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_attendance_local_model.dart';
 import 'package:school_app_flutter/features/staff/data/sync/staff_attendance_dto.dart';
 import 'package:sqflite_common/sqlite_api.dart';
@@ -58,6 +59,15 @@ class StaffAttendanceWriteDao {
           'school_id': schoolId,
           ...content,
         });
+      }
+      // Le motif retiré ici emporte la pièce : ce poste n'a plus à la garder.
+      if (record.justificationReason == null) {
+        await txn.update(
+          StaffAttendanceDocumentLocalModel.table,
+          {'deposited_here': 0},
+          where: 'attendance_id = ?',
+          whereArgs: [record.id],
+        );
       }
       await outbox.enqueue(
         OutboxEntry(

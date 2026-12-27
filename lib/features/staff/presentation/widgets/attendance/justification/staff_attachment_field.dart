@@ -100,6 +100,7 @@ class StaffAttachmentField extends StatelessWidget {
                   (draft.picked?.mimeType.value ?? draft.kept!.mimeType) ==
                   DocumentMimeType.pdf.value,
               state: draft.kept?.syncState,
+              isWithdrawn: draft.kept?.isWithdrawn ?? false,
               onView: () => _view(context, name),
               onRemove: draft.remove,
             );

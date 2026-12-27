@@ -15,6 +15,9 @@ class StaffAttendanceDocumentDto {
 
   /// Retirée ou remplacée : ses octets n'existent plus au serveur.
   final String? removedAt;
+
+  /// La pièce qui l'a remplacée.
+  final String? replacedById;
   final int? version;
   final String? serverUpdatedAt;
 
@@ -28,6 +31,7 @@ class StaffAttendanceDocumentDto {
     required this.sha256,
     this.fileName,
     this.removedAt,
+    this.replacedById,
     this.version,
     this.serverUpdatedAt,
   });
@@ -60,6 +64,7 @@ class StaffAttendanceDocumentDto {
       sizeBytes: sizeBytes,
       sha256: sha256,
       removedAt: raw.instant('removedAt'),
+      replacedById: raw.text('replacedById'),
       version: raw.integer('version'),
       serverUpdatedAt: raw.instant('serverUpdatedAt'),
     );

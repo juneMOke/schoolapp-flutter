@@ -34,6 +34,12 @@ class StaffAttendanceDocumentLocalModel {
     'updated_at': nowMs,
   };
 
+  /// Retirée au serveur par un autre poste, avec le motif : la copie d'ici
+  /// attend d'être remise.
+  static const String withdrawnCode = 'WITHDRAWN_ELSEWHERE';
+
+  bool get isWithdrawn => row['sync_error_code'] == withdrawnCode;
+
   String get id => row['id'] as String? ?? '';
   String get mimeType => row['mime_type'] as String? ?? '';
   String? get fileName => row['file_name'] as String?;
@@ -52,5 +58,6 @@ class StaffAttendanceDocumentLocalModel {
     mimeType: mimeType,
     sizeBytes: (row['size_bytes'] as num?)?.toInt() ?? 0,
     syncState: syncState,
+    isWithdrawn: isWithdrawn,
   );
 }

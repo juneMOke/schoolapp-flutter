@@ -12390,6 +12390,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get staffAttachmentWithdrawn =>
+      'Removed on another device, sent again when you save';
+
+  @override
   String get staffAttachmentLabel => 'Supporting document (optional)';
 
   @override
