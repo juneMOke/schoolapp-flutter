@@ -139,6 +139,13 @@ def _confirmer(a):
     a.toucher(a.voit(re.compile(r"^Encaisser \d")), -1)
 
 
+def _encaisse(a):
+    """Payé, et la confirmation refermée d'elle-même : la fermer de force dans
+    la seconde où elle tient ferait partir la page avec elle."""
+    montre(a, "Paiement encaissé")
+    a.attendre(lambda: not any("confirmer l'encaissement" in v.casefold() for v in lit(a)), "la confirmation refermée", 20)
+
+
 @scenario("caisse en dollars close : l'app retient les dollars, prend les francs", "tresorerie-cloture", "caissiere", ecrit=True, ordre=24.5)
 def cl20(a):
     envois = r"POST .*/sync/payments"
@@ -154,7 +161,7 @@ def cl20(a):
     a.attendre(lambda: a.adresse() == "/home", "l'abandon de l'encaissement")
     _encaisser(a, 13, CDF)
     _confirmer(a)
-    montre(a, "Paiement encaissé")
+    _encaisse(a)
     a.attendre(lambda: journee(CDF)["inflowsCount"] == avant + 1, "l'encaissement en francs au serveur", 90)
     # Le mobile money n'entre dans aucune caisse : il passe, caisse close ou non.
     lignes = nombre(a, "cash_movements", "true")
@@ -171,7 +178,7 @@ def cl12_envois(a):
     try:
         _encaisser(a, 15, CDF)
         _confirmer(a)
-        montre(a, "Paiement encaissé")
+        _encaisse(a)
         a.fermer()
         ouvrir(a, CLOTURE, "1 mouvement pas encore envoyé au serveur")
         deja = len(a.relais.appels(CLORE))
@@ -179,9 +186,11 @@ def cl12_envois(a):
         time.sleep(1)
         cache(a, "LE POINT DE LA JOURNÉE")
         a.verifie(len(a.relais.appels(CLORE)) == deja, "Une clôture est partie avec un envoi en attente.")
+        a.menu(deplie=False)  # comme la maquette : les deux caisses côte à côte
         for image in ("16", "22"):
             a.maquette(f"Cloture-Caisse-{image}", f"Cloture-Caisse/{image}")
         a.format("poste")
+        a.menu(deplie=True)
     finally:
         a.relais.retablir()
     # Le réseau revient : l'envoi part, la clôture se débloque.

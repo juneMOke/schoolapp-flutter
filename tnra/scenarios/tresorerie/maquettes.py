@@ -234,7 +234,8 @@ def mq4_close(a):
     clore_ailleurs(USD)
     _prendre(a, "Cloture-Caisse/12", CLOTURE, defile=_jusqua(a, "Journalier", 108))
     for image in ("29", "33"):
-        _prendre(a, f"Cloture-Caisse/{image}", CLOTURE, "Rouvrir la journée")
+        _prendre(a, f"Cloture-Caisse/{image}", CLOTURE, "Rouvrir la journée",
+                 lambda: a.taper("Paiement saisi sur la mauvaise caisse", champ=0))
     _rouvrir(a)
     clore_ailleurs(USD, manque=3000, pourquoi="Erreur de rendu de monnaie sur deux paiements")
     for image in ("17", "23"):
