@@ -21,8 +21,8 @@ class PresenceJustificationChoice<R extends Object> {
 }
 
 /// Justifier un retard ou une absence : un motif parmi [reasons] (requis),
-/// une précision. La pièce jointe est reportée en V1.1 : ni Numériser, ni
-/// Importer. Chaque module passe sa liste de motifs et leurs libellés.
+/// une précision. Chaque module passe sa liste de motifs et leurs libellés, et,
+/// s'il en garde une, le bloc de sa pièce jointe ([attachment]).
 class PresenceJustificationDialog<R extends Object> extends StatefulWidget {
   final String name;
   final PresenceStatus status;
@@ -34,6 +34,9 @@ class PresenceJustificationDialog<R extends Object> extends StatefulWidget {
   final List<R> reasons;
   final String Function(R reason) reasonLabel;
 
+  /// Sous la précision ; absent quand le module ne garde pas de pièce.
+  final Widget? attachment;
+
   const PresenceJustificationDialog({
     super.key,
     required this.name,
@@ -43,6 +46,7 @@ class PresenceJustificationDialog<R extends Object> extends StatefulWidget {
     required this.initial,
     required this.reasons,
     required this.reasonLabel,
+    this.attachment,
   });
 
   /// Ouvre la modale pour une ligne : le jour se lit en toutes lettres.
@@ -56,6 +60,7 @@ class PresenceJustificationDialog<R extends Object> extends StatefulWidget {
     required PresenceJustification<R>? initial,
     required List<R> reasons,
     required String Function(R reason) reasonLabel,
+    Widget? attachment,
   }) => EteeloFormDialog.show<PresenceJustificationChoice<R>>(
     context,
     PresenceJustificationDialog<R>(
@@ -65,6 +70,7 @@ class PresenceJustificationDialog<R extends Object> extends StatefulWidget {
       initial: initial,
       reasons: reasons,
       reasonLabel: reasonLabel,
+      attachment: attachment,
       dayLabel: PresenceLabels.longDay(MaterialLocalizations.of(context), day),
     ),
   );
@@ -144,6 +150,10 @@ class _PresenceJustificationDialogState<R extends Object>
               ),
             ],
           ),
+          if (widget.attachment case final attachment?) ...[
+            const SizedBox(height: AppSpacing.lg),
+            attachment,
+          ],
         ],
       ),
       leading: widget.initial != null

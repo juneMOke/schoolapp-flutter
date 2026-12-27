@@ -12380,6 +12380,55 @@ class AppLocalizationsEn extends AppLocalizations {
       'e.g. medical certificate handed in tomorrow';
 
   @override
+  String staffAttachmentSizeKb(String size) {
+    return '$size KB';
+  }
+
+  @override
+  String staffAttachmentSizeMb(String whole, String tenth) {
+    return '$whole.$tenth MB';
+  }
+
+  @override
+  String get staffAttachmentLabel => 'Supporting document (optional)';
+
+  @override
+  String get staffAttachmentTitle => 'Supporting document';
+
+  @override
+  String get staffAttachmentScan => 'Scan';
+
+  @override
+  String get staffAttachmentImport => 'Import';
+
+  @override
+  String get staffAttachmentRemove => 'Remove';
+
+  @override
+  String get staffAttachmentScanned => 'Scanned document';
+
+  @override
+  String staffAttachmentOpen(String name) {
+    return 'View the document: $name';
+  }
+
+  @override
+  String staffAttachmentRemoveNamed(String name) {
+    return 'Remove the document: $name';
+  }
+
+  @override
+  String get staffAttachmentHeld => 'Attached when you save';
+
+  @override
+  String get staffAttachmentFailed =>
+      'The document could not be saved on the tablet. The justification itself is kept.';
+
+  @override
+  String get staffAttachmentOpenFailed =>
+      'This document cannot be opened. Check the network, then try again.';
+
+  @override
   String get presenceMarkRemoveJustification => 'Remove the justification';
 
   @override

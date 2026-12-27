@@ -31,6 +31,7 @@ class SyncStaffPullsUseCase {
     kStaffContractsResource,
     kStaffAttendanceResource,
     kStaffAttendanceLocksResource,
+    kStaffAttendanceDocumentsResource,
   };
 
   Set<String> get watched => _resources;

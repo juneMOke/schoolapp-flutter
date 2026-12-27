@@ -31,6 +31,8 @@ void main() {
     ], nowMs: 1);
     expect(await dao.ofMonth('s', '2026-09'), {'a|2026-09-04'});
 
+    expect(await db.query('staff_attendance_documents'), isEmpty);
+
     await dao.forget('s', 'a', '2026-09-04');
     expect(await dao.ofMonth('s', '2026-09'), isEmpty);
   });

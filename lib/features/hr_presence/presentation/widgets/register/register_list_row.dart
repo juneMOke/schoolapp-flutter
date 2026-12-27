@@ -5,22 +5,18 @@ import 'package:school_app_flutter/core/components/avatars/person_avatar.dart';
 import 'package:school_app_flutter/core/components/avatars/person_sync_avatar.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/helpers/person_name_format.dart';
-import 'package:school_app_flutter/core/layout/tap_target_height.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
-import 'package:school_app_flutter/core/presence/domain/clock_time.dart';
 import 'package:school_app_flutter/core/presence/domain/presence_status.dart';
 import 'package:school_app_flutter/core/presence/presentation/presence_tone.dart';
-import 'package:school_app_flutter/core/presence/presentation/widgets/presence_row_controls.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
-import 'package:school_app_flutter/features/staff/presentation/helpers/staff_display_name.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/register_gestures.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/register_list_detail.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/register_time_link.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/status_segment.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_day_register.dart';
-import 'package:school_app_flutter/features/staff/presentation/helpers/staff_attendance_labels.dart';
-import 'package:school_app_flutter/features/staff/presentation/helpers/staff_presence_view.dart';
+import 'package:school_app_flutter/features/staff/presentation/helpers/staff_display_name.dart';
 import 'package:school_app_flutter/features/staff/presentation/widgets/attendance/register/staff_hourly_badge.dart';
 import 'package:school_app_flutter/features/staff/presentation/widgets/attendance/register/staff_row_controls.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -51,7 +47,7 @@ class RegisterListRow extends StatelessWidget {
       onChoose: gestures.choose,
     );
     final identity = _identity(l10n, gestures);
-    final detail = _detail(context, l10n, gestures);
+    final detail = RegisterListDetail(row: row, gestures: gestures);
     return Container(
       decoration: BoxDecoration(
         border: Border(
@@ -167,14 +163,14 @@ class RegisterListRow extends StatelessWidget {
                     ),
                   ),
                   if (came) ...[
-                    _TimeLink(
+                    RegisterTimeLink(
                       icon: Icons.login_rounded,
                       time: record?.arrival,
                       empty: l10n.presenceMarkArrival,
                       action: l10n.hrPresRegFixTime,
                       onTap: () => unawaited(gestures.editArrival()),
                     ),
-                    _TimeLink(
+                    RegisterTimeLink(
                       icon: Icons.logout_rounded,
                       time: record?.departure,
                       empty: l10n.hrPresRegAddDeparture,
@@ -196,124 +192,6 @@ class RegisterListRow extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-
-  Widget _detail(
-    BuildContext context,
-    AppLocalizations l10n,
-    RegisterGestures gestures,
-  ) {
-    final record = row.record;
-    final justification = record?.justification;
-    final text = switch (row.status) {
-      PresenceStatus.none => l10n.hrPresRegNotMarked,
-      PresenceStatus.present => l10n.hrPresRegOnTime,
-      PresenceStatus.late => l10n.hrPresRegLatePlus(record?.lateMinutes ?? 0),
-      PresenceStatus.absent =>
-        justification == null ? l10n.hrPresRegRowUnjustified : '',
-    };
-    final incident = row.status.isIncident;
-    final tone = PresenceTone.of(row.status);
-    return Wrap(
-      spacing: AppSpacing.sm,
-      runSpacing: AppSpacing.xs,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        if (text.isNotEmpty)
-          Text(
-            text,
-            style: AppTypography.bodySmall.copyWith(
-              color: incident ? tone.ink : AppColors.textMutedAa,
-              fontWeight: incident ? FontWeight.w600 : null,
-            ),
-          ),
-        if (justification != null)
-          Text(
-            l10n.hrPresRegRowJustified(
-              StaffAttendanceLabels.reason(l10n, justification.reason),
-            ),
-            style: AppTypography.bodySmall.copyWith(
-              color: AppColors.presenceMarkPresentInk,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        if (incident && gestures.canWrite)
-          OutlinedButton(
-            onPressed: () => unawaited(gestures.justify()),
-            style: OutlinedButton.styleFrom(
-              minimumSize: const Size(0, AppDimensions.minTouchTarget),
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-              foregroundColor: AppColors.financeInk,
-              textStyle: AppTypography.labelMedium,
-              side: const BorderSide(color: AppColors.border),
-              shape: const RoundedRectangleBorder(borderRadius: AppRadius.brSm),
-            ),
-            child: Text(l10n.hrPresRegJustify),
-          ),
-        PresenceRetryButton(
-          row: row.presenceView(l10n),
-          onRetry: gestures.retry,
-        ),
-      ],
-    );
-  }
-}
-
-/// Une heure sous le nom : petite à lire, 48 dp à toucher.
-class _TimeLink extends StatelessWidget {
-  final IconData icon;
-  final ClockTime? time;
-  final String empty;
-  final String action;
-  final VoidCallback onTap;
-
-  const _TimeLink({
-    required this.icon,
-    required this.time,
-    required this.empty,
-    required this.action,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final known = time != null;
-    final color = known ? AppColors.textSecondary : AppColors.textMutedAa;
-    return Tooltip(
-      message: action,
-      child: Semantics(
-        button: true,
-        label: '$action ${time?.wire ?? ''}',
-        excludeSemantics: true,
-        onTap: onTap,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: AppRadius.brSm,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              minHeight: TapTargetHeight.of(context),
-              minWidth: AppDimensions.minTouchTarget,
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              // L'heure se lit contre le nom ; sa zone d'appui descend.
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(icon, size: AppSpacing.md, color: color),
-                const SizedBox(width: AppSpacing.xs),
-                Text(
-                  time?.wire ?? empty,
-                  style: AppTypography.bodySmall.copyWith(
-                    color: color,
-                    fontWeight: known ? FontWeight.w600 : null,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

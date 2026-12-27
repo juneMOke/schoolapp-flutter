@@ -2,17 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
 import 'package:school_app_flutter/core/presence/domain/school_day_calendar.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
-import 'package:school_app_flutter/core/presence/presentation/widgets/presence_justification_dialog.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
-import 'package:school_app_flutter/features/staff/domain/entities/staff_attendance_enums.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_attendance_snapshot.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_day_register.dart';
 import 'package:school_app_flutter/features/staff/domain/usecases/staff_attendance_use_cases.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_attendance_commands.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_attendance_notice.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_command_outcome.dart';
-import 'package:school_app_flutter/features/staff/presentation/helpers/staff_attendance_labels.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/attendance/justification/staff_justification_flow.dart';
 import 'package:school_app_flutter/features/staff/presentation/widgets/attendance/staff_attendance_notices.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -52,23 +50,18 @@ Future<bool> justifyHrPresenceDay(
     showStaffAttendanceNotice(context, closed);
     return false;
   }
-  final l10n = AppLocalizations.of(context)!;
-  final choice = await PresenceJustificationDialog.show<StaffAbsenceReason>(
+  final answer = await StaffJustificationFlow.ask(
     context,
     name: row.member.fullName,
-    status: record.status,
-    lateMinutes: record.lateMinutes,
-    day: day,
-    initial: record.justification,
-    reasons: StaffAbsenceReason.values,
-    reasonLabel: (reason) => StaffAttendanceLabels.reason(l10n, reason),
+    record: record,
   );
-  if (choice == null || !context.mounted) return false;
+  if (answer == null || !context.mounted) return false;
   final notice = await getIt<StaffAttendanceCommands>().justify(
     snapshot,
     row,
-    choice.justification,
+    answer.justification,
   );
+  if (context.mounted) await answer.settleAttachment(context);
   if (notice == null) return false;
   if (context.mounted) showStaffAttendanceNotice(context, notice);
   return notice.kind == StaffAttendanceNoticeKind.justified ||

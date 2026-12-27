@@ -7,6 +7,7 @@ import 'package:school_app_flutter/core/offline/pull_completion_bus.dart';
 import 'package:school_app_flutter/core/offline/pull_coordinator.dart';
 import 'package:school_app_flutter/core/offline/sync_engine.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_attendance_dao.dart';
+import 'package:school_app_flutter/features/staff/data/local/staff_attendance_document_dao.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_attendance_gesture_dao.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_attendance_lock_dao.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_attendance_settings_dao.dart';
@@ -44,6 +45,9 @@ void registerStaffAttendanceStorage(GetIt getIt) {
   );
   getIt.registerLazySingleton<StaffAttendanceLockDao>(
     () => StaffAttendanceLockDao(getIt<Database>()),
+  );
+  getIt.registerLazySingleton<StaffAttendanceDocumentDao>(
+    () => StaffAttendanceDocumentDao(getIt<Database>()),
   );
   getIt.registerLazySingleton<StaffAttendanceGestureDao>(
     () => StaffAttendanceGestureDao(getIt<Database>()),
@@ -144,6 +148,7 @@ void registerStaffAttendance(GetIt getIt) {
       locks: getIt<StaffAttendanceLockDao>(),
       gestures: getIt<StaffAttendanceGestureDao>(),
       records: getIt<StaffAttendanceDao>(),
+      documents: getIt<StaffAttendanceDocumentDao>(),
       members: getIt<StaffMemberDao>(),
       currentUser: getIt<CurrentUserContext>(),
       extras: extras,

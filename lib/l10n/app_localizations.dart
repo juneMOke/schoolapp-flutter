@@ -19744,6 +19744,84 @@ abstract class AppLocalizations {
   /// **'e.g. medical certificate handed in tomorrow'**
   String get presenceMarkNotePlaceholder;
 
+  /// No description provided for @staffAttachmentSizeKb.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} KB'**
+  String staffAttachmentSizeKb(String size);
+
+  /// No description provided for @staffAttachmentSizeMb.
+  ///
+  /// In en, this message translates to:
+  /// **'{whole}.{tenth} MB'**
+  String staffAttachmentSizeMb(String whole, String tenth);
+
+  /// No description provided for @staffAttachmentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Supporting document (optional)'**
+  String get staffAttachmentLabel;
+
+  /// No description provided for @staffAttachmentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Supporting document'**
+  String get staffAttachmentTitle;
+
+  /// No description provided for @staffAttachmentScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan'**
+  String get staffAttachmentScan;
+
+  /// No description provided for @staffAttachmentImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get staffAttachmentImport;
+
+  /// No description provided for @staffAttachmentRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get staffAttachmentRemove;
+
+  /// No description provided for @staffAttachmentScanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanned document'**
+  String get staffAttachmentScanned;
+
+  /// No description provided for @staffAttachmentOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'View the document: {name}'**
+  String staffAttachmentOpen(String name);
+
+  /// No description provided for @staffAttachmentRemoveNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the document: {name}'**
+  String staffAttachmentRemoveNamed(String name);
+
+  /// No description provided for @staffAttachmentHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'Attached when you save'**
+  String get staffAttachmentHeld;
+
+  /// No description provided for @staffAttachmentFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The document could not be saved on the tablet. The justification itself is kept.'**
+  String get staffAttachmentFailed;
+
+  /// No description provided for @staffAttachmentOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This document cannot be opened. Check the network, then try again.'**
+  String get staffAttachmentOpenFailed;
+
   /// No description provided for @presenceMarkRemoveJustification.
   ///
   /// In en, this message translates to:

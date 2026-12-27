@@ -12457,6 +12457,55 @@ class AppLocalizationsFr extends AppLocalizations {
       'ex. certificat médical remis demain';
 
   @override
+  String staffAttachmentSizeKb(String size) {
+    return '$size Ko';
+  }
+
+  @override
+  String staffAttachmentSizeMb(String whole, String tenth) {
+    return '$whole,$tenth Mo';
+  }
+
+  @override
+  String get staffAttachmentLabel => 'Pièce justificative (facultatif)';
+
+  @override
+  String get staffAttachmentTitle => 'Pièce justificative';
+
+  @override
+  String get staffAttachmentScan => 'Numériser';
+
+  @override
+  String get staffAttachmentImport => 'Importer';
+
+  @override
+  String get staffAttachmentRemove => 'Retirer';
+
+  @override
+  String get staffAttachmentScanned => 'Pièce numérisée';
+
+  @override
+  String staffAttachmentOpen(String name) {
+    return 'Voir la pièce : $name';
+  }
+
+  @override
+  String staffAttachmentRemoveNamed(String name) {
+    return 'Retirer la pièce : $name';
+  }
+
+  @override
+  String get staffAttachmentHeld => 'Jointe à l’enregistrement';
+
+  @override
+  String get staffAttachmentFailed =>
+      'La pièce n’a pas pu être enregistrée sur la tablette. La justification, elle, est gardée.';
+
+  @override
+  String get staffAttachmentOpenFailed =>
+      'Cette pièce ne peut pas être ouverte. Vérifiez le réseau, puis réessayez.';
+
+  @override
   String get presenceMarkRemoveJustification => 'Retirer la justification';
 
   @override

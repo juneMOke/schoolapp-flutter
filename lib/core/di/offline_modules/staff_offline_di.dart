@@ -7,6 +7,7 @@ import 'package:school_app_flutter/features/auth/data/local/auth_local_dao.dart'
 import 'package:dio/dio.dart';
 import 'package:school_app_flutter/core/auth/current_permissions.dart';
 import 'package:school_app_flutter/core/di/offline_modules/staff_attendance_di.dart';
+import 'package:school_app_flutter/core/di/offline_modules/staff_attendance_documents_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/staff_documents_di.dart';
 import 'package:school_app_flutter/core/offline/connectivity_service.dart';
 import 'package:school_app_flutter/features/hr_personnel/data/hr_local_dashboard_reader.dart';
@@ -421,5 +422,6 @@ void registerStaffOffline(GetIt getIt) {
 
   registerStaffDocuments(getIt);
   registerStaffAttendance(getIt);
+  registerStaffAttendanceDocuments(getIt);
   registerPayroll(getIt);
 }

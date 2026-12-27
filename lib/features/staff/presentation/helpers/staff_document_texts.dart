@@ -39,6 +39,16 @@ abstract final class StaffDocumentTexts {
           );
   }
 
+  /// « 312 Ko », « 1,4 Mo ».
+  static String size(AppLocalizations l10n, int bytes) {
+    const kilo = 1024;
+    if (bytes < kilo * kilo) {
+      return l10n.staffAttachmentSizeKb('${(bytes / kilo).ceil()}');
+    }
+    final tenths = (bytes * 10 / (kilo * kilo)).round();
+    return l10n.staffAttachmentSizeMb('${tenths ~/ 10}', '${tenths % 10}');
+  }
+
   /// « Numérisée le 4 juil. 2025 », « Importée le … · diplome.pdf » ; refusée
   /// ou en attente de la fiche, elle le dit.
   static String details(

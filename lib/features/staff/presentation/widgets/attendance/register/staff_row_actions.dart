@@ -12,10 +12,8 @@ import 'package:school_app_flutter/features/staff/presentation/bloc/staff_attend
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_command_outcome.dart';
 import 'package:school_app_flutter/core/components/dialogs/eteelo_form_dialog.dart';
 import 'package:school_app_flutter/core/presence/presentation/presence_row_view.dart';
-import 'package:school_app_flutter/core/presence/presentation/widgets/presence_justification_dialog.dart';
-import 'package:school_app_flutter/features/staff/domain/entities/staff_attendance_enums.dart';
-import 'package:school_app_flutter/features/staff/presentation/helpers/staff_attendance_labels.dart';
 import 'package:school_app_flutter/core/presence/presentation/widgets/presence_time_dialog.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/attendance/justification/staff_justification_flow.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/core/presence/domain/presence_status.dart';
 
@@ -178,21 +176,16 @@ class StaffRowActions implements PresenceRowActions {
     if (closed != null) return _cubit.announce(closed);
     final StaffAttendanceRecord? record = current.record;
     if (record == null || !record.status.isIncident) return;
-    final l10n = AppLocalizations.of(context)!;
-    final choice = await PresenceJustificationDialog.show<StaffAbsenceReason>(
+    final answer = await StaffJustificationFlow.ask(
       context,
       name: _name,
-      status: record.status,
-      lateMinutes: record.lateMinutes,
-      day: row.day,
-      initial: record.justification,
-      reasons: StaffAbsenceReason.values,
-      reasonLabel: (reason) => StaffAttendanceLabels.reason(l10n, reason),
+      record: record,
     );
-    if (choice == null || !context.mounted) return;
+    if (answer == null || !context.mounted) return;
     await _cubit.perform(
-      (c) => c.justify(_cubit.state.snapshot, current, choice.justification),
+      (c) => c.justify(_cubit.state.snapshot, current, answer.justification),
     );
+    if (context.mounted) await answer.settleAttachment(context);
   }
 
   String get _name => row.member.fullName;

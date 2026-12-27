@@ -18,6 +18,7 @@ import 'package:school_app_flutter/core/storage/encrypted_blob/blob_key_service.
 import 'package:school_app_flutter/core/storage/encrypted_blob/encrypted_blob_store.dart';
 import 'package:school_app_flutter/features/auth/data/local/auth_local_dao.dart';
 import 'package:school_app_flutter/features/auth/data/local/auth_local_models.dart';
+import 'package:school_app_flutter/features/staff/data/local/staff_attendance_document_dao.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_document_dao.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_document_session_guard.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_document_sync_dao.dart';
@@ -358,6 +359,7 @@ void main() {
       account = _MockUser();
       when(() => auth.getSessionUser()).thenAnswer((_) async => account);
       guard = StaffDocumentSessionGuard(
+        attendanceDocuments: StaffAttendanceDocumentDao(db),
         store: store,
         documents: StaffDocumentSyncDao(db),
         authLocalDao: auth,

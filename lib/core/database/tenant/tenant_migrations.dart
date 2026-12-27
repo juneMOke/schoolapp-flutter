@@ -403,8 +403,12 @@ Future<void> migrateTenantDatabase(
   }
   // v214 : Trésorerie v2, sur sa propre branche.
   if (upTo(215)) {
-    // RH · Présences v2 : les absences que l'on a choisi de retenir.
-    await _createTables(db, const [hrAbsenceRetentionsTable]);
+    // RH · Présences v2 : les absences que l'on a choisi de retenir, et la
+    // pièce jointe d'une justification.
+    await _createTables(db, const [
+      hrAbsenceRetentionsTable,
+      staffAttendanceDocumentsTable,
+    ]);
   }
 }
 

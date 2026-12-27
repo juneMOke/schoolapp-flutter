@@ -136,10 +136,45 @@ const TableSchema hrAbsenceRetentionsTable = TableSchema(
   ''',
 );
 
+/// `staff_attendance_documents` (v215) — la pièce jointe d'une justification,
+/// sans ses octets (chiffrés dans le magasin des pièces du personnel, sous le
+/// même `id`). Une seule vit par pointage : la suivante la remplace.
+///
+/// `removal_pending` : retirée ici, le serveur ne le sait pas encore — cachée,
+/// et la descente ne la fait pas revenir.
+const TableSchema staffAttendanceDocumentsTable = TableSchema(
+  name: 'staff_attendance_documents',
+  createTableSql: '''
+    CREATE TABLE staff_attendance_documents (
+      id TEXT PRIMARY KEY,
+      school_id TEXT NOT NULL,
+      attendance_id TEXT NOT NULL,
+      staff_member_id TEXT NOT NULL,
+      work_date TEXT NOT NULL,
+      file_name TEXT,
+      mime_type TEXT NOT NULL,
+      size_bytes INTEGER NOT NULL,
+      sha256 TEXT NOT NULL,
+      removal_pending INTEGER NOT NULL DEFAULT 0,
+      version INTEGER,
+      server_updated_at TEXT,
+      sync_status TEXT NOT NULL DEFAULT 'SYNCED',
+      sync_error TEXT,
+      sync_error_code TEXT,
+      updated_at INTEGER NOT NULL DEFAULT 0
+    )
+  ''',
+  createIndexSql: [
+    'CREATE INDEX idx_staff_attendance_documents_attendance '
+        'ON staff_attendance_documents(attendance_id)',
+  ],
+);
+
 const List<TableSchema> staffAttendanceTables = [
   staffAttendanceRecordsTable,
   staffAttendanceLocksTable,
   staffAttendanceGesturesTable,
   refStaffAttendanceSettingsTable,
   hrAbsenceRetentionsTable,
+  staffAttendanceDocumentsTable,
 ];
