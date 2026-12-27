@@ -221,15 +221,29 @@ def ouvrir():
     return qui, temoin
 
 
+CYCLES = (("PRI", "Primaire", "TRIMESTER"), ("HUM", "Humanités", "SEMESTER"))
+
+
 def publier_le_conge(qui):
-    calendrier, evenement = rh.fixe("calendrier/2026-2027"), rh.fixe("conge/2026-10-14")
+    """La fête du 14 : un congé par cycle, aucun de portée « école ». Le registre ferme parce que tous
+    les cycles sont en congé. Le 21, le primaire seul est en congé : le registre reste ouvert."""
+    calendrier = rh.fixe("calendrier/2026-2027")
     regler(date(2026, 10, 5), "09:00")
+    annee = rh.base(f"select id from academic_years where school_id = '{qui['ecole']}' and is_current")
+    for rang, (code, nom, rythme) in enumerate(CYCLES, 1):
+        appel("POST", f"/school-level-groups?academicYearId={annee}",
+              {"name": nom, "code": code, "periodType": rythme, "displayOrder": rang}, qui["jeton"])
+
+    def conge(code, jour, titre):
+        return {"id": rh.fixe(f"conge/{jour}/{code}"), "calendarId": calendrier, "nature": "BREAK", "title": titre,
+                "startDate": str(jour), "endDate": str(jour), "scope": f"CYCLE:{code}", "note": None,
+                "toVerify": False, "deleted": False, "clientUpdatedAt": a(date(2026, 10, 5), "08:55"),
+                "replacesItemId": None}
     appel("POST", "/calendar/calendars", {"id": calendrier, "yearLabel": "2026-2027"}, qui["jeton"])
-    lot = appel("POST", "/sync/calendar/events", {"events": [{
-        "id": evenement, "calendarId": calendrier, "nature": "BREAK", "title": "Fête de l’école",
-        "startDate": str(CONGE), "endDate": str(CONGE), "scope": "SCHOOL", "note": None, "toVerify": False,
-        "deleted": False, "clientUpdatedAt": a(date(2026, 10, 5), "08:55"), "replacesItemId": None}]}, qui["jeton"])
-    assert "APPLIED" in json.dumps(lot), lot
+    lot = appel("POST", "/sync/calendar/events", {"events": [
+        *(conge(code, CONGE, "Fête de l’école") for code, _, _ in CYCLES),
+        conge("PRI", date(2026, 10, 21), "Congé du primaire")]}, qui["jeton"])
+    assert json.dumps(lot).count("APPLIED") == 3, lot
     entete = next(c for c in appel("GET", "/calendar/calendars", jeton=qui["jeton"])["calendars"]
                   if c["id"] == calendrier)
     appel("POST", f"/calendar/calendars/{calendrier}/publish", {"revision": entete["revision"]}, qui["jeton"])
