@@ -539,4 +539,8 @@ class AppBreakpoints {
 
   /// Journal des sorties : mode, nature et recherche sur un même rang.
   static const double salaryFlowFiltersOneLineMin = 1000.0;
+
+  /// RH · Présences ▸ Fiche individuelle : sous 900 de fenêtre, le tableau
+  /// devient des cartes, les tuiles défilent et l'année montre cinq mois.
+  static const double hrPresFileNarrowMax = 900.0;
 }

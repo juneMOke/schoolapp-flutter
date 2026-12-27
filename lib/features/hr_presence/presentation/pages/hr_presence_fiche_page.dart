@@ -8,17 +8,17 @@ import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/layout/page_content_width.dart';
 import 'package:school_app_flutter/core/layout/shell_chrome.dart';
 import 'package:school_app_flutter/core/widgets/app_page_background.dart';
-import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_profiles.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/bloc/dashboard/hr_attendance_report_cubit.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/bloc/profiles/hr_presence_profiles_cubit.dart';
-import 'package:school_app_flutter/features/hr_presence/presentation/pages/hr_presence_fiche_agent_page.dart';
-import 'package:school_app_flutter/features/hr_presence/presentation/widgets/fiche/hr_presence_profiles_body.dart';
-import 'package:school_app_flutter/features/hr_presence/presentation/widgets/hr_fiche_location.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/helpers/hr_presence_context.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/fiche/fiche_body.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/fiche/fiche_window_opener.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/hr_fiche_location.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// RH · Présences ▸ Fiche individuelle — le profil de présence de chaque
-/// agent, sur le mois ou l'année, **en ligne** (route 4).
+/// agent, sur le mois ou l'année, et la fenêtre de l'un d'eux. En ligne, les
+/// chiffres du serveur ; hors ligne, ceux de la tablette.
 class HrPresenceFichePage extends StatelessWidget {
   const HrPresenceFichePage({super.key});
 
@@ -34,28 +34,12 @@ class HrPresenceFichePage extends StatelessWidget {
         create: (_) => getIt<HrAttendanceReportCubit>(),
       ),
     ],
-    child: HrPresenceFicheScreen(
-      onOpenAgent: (context, row) {
-        final state = context.read<HrPresenceProfilesCubit>().state;
-        unawaited(
-          HrPresenceFicheAgentPage.open(
-            context,
-            agentId: row.agent.staffMemberId,
-            yearly: state.yearly,
-            month: state.month,
-          ),
-        );
-      },
-    ),
+    child: const HrPresenceFicheScreen(),
   );
 }
 
 class HrPresenceFicheScreen extends StatelessWidget {
-  /// `null` : les lignes ne s'ouvrent pas.
-  final void Function(BuildContext context, HrAttendanceProfileRow row)?
-  onOpenAgent;
-
-  const HrPresenceFicheScreen({super.key, this.onOpenAgent});
+  const HrPresenceFicheScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -63,7 +47,7 @@ class HrPresenceFicheScreen extends StatelessWidget {
     final cubit = context.read<HrPresenceProfilesCubit>();
     return PageActionShortcut(
       action: PageAction.refresh,
-      onInvoke: () => unawaited(cubit.retry()),
+      onInvoke: () => unawaited(cubit.refresh()),
       child: AppPageBackground(
         width: PageContentWidth.wide,
         appBar: ShellChrome.wraps(context)
@@ -72,13 +56,12 @@ class HrPresenceFicheScreen extends StatelessWidget {
                 eyebrow: l10n.hrPresenceEyebrow,
                 title: l10n.subMenuHrPresenceFiche,
               ),
-        child: BlocBuilder<HrPresenceProfilesCubit, HrPresenceProfilesState>(
-          builder: (context, state) => HrFicheLocation(
-            state: state,
-            cubit: cubit,
-            child: HrPresenceProfilesBody(
+        child: FicheWindowOpener(
+          child: BlocBuilder<HrPresenceProfilesCubit, HrPresenceProfilesState>(
+            builder: (context, state) => HrFicheLocation(
               state: state,
-              onOpen: (row) => onOpenAgent?.call(context, row),
+              cubit: cubit,
+              child: FicheBody(state: state),
             ),
           ),
         ),

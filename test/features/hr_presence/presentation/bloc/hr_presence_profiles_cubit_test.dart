@@ -1,8 +1,10 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/presence/domain/presence_profile.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_profiles.dart';
+import 'package:school_app_flutter/features/hr_presence/domain/services/hr_presence_profile_ranking.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/usecases/hr_attendance_stats_use_cases.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/bloc/profiles/hr_presence_profiles_cubit.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_enums.dart';
@@ -45,35 +47,27 @@ void main() {
     expect(cubit.state.month, '2026-10');
   });
 
-  test(
-    'les puces comptent la sélection ; un second appui retire le filtre',
-    () async {
-      final cubit = build();
-      await cubit.load();
-      expect(cubit.state.profileCounts, {
-        PresenceProfile.absentee: 1,
-        PresenceProfile.exemplary: 1,
-        PresenceProfile.regular: 1,
-      });
-
-      cubit.toggleProfile(PresenceProfile.exemplary);
-      expect(ids(cubit.state), ['a-2']);
-      // Les comptes ne bougent pas avec la puce : ils disent la sélection.
-      expect(cubit.state.profileCounts.length, 3);
-      cubit.toggleProfile(PresenceProfile.exemplary);
-      expect(ids(cubit.state), ['a-1', 'a-2', 'a-3']);
-    },
-  );
-
-  test('la puce active reste, même vidée par la recherche', () async {
+  test('les tuiles comptent tout le personnel, filtres ou pas', () async {
     final cubit = build();
     await cubit.load();
+    const counts = {
+      PresenceProfile.exemplary: 1,
+      PresenceProfile.regular: 1,
+      PresenceProfile.late: 0,
+      PresenceProfile.absentee: 1,
+      PresenceProfile.notEvaluated: 0,
+    };
+    expect(cubit.state.profileCounts, counts);
     cubit
-      ..toggleProfile(PresenceProfile.absentee)
-      ..setText('mayala');
-    expect(cubit.state.profileCounts[PresenceProfile.absentee], 0);
-    cubit.toggleProfile(PresenceProfile.absentee);
+      ..toggleProfile(PresenceProfile.exemplary)
+      ..setText('ruth');
     expect(ids(cubit.state), ['a-2']);
+    expect(cubit.state.profileCounts, counts);
+    // Un second appui retire le filtre.
+    cubit
+      ..toggleProfile(PresenceProfile.exemplary)
+      ..setText('');
+    expect(ids(cubit.state), ['a-3', 'a-2', 'a-1']);
   });
 
   test('recherche (nom, fonction, matricule) et catégorie', () async {
@@ -86,13 +80,24 @@ void main() {
     cubit
       ..setText('')
       ..setCategory(StaffCategory.teacher);
-    expect(ids(cubit.state), ['a-2', 'a-3']);
-    expect(cubit.state.profileCounts.keys, [
-      PresenceProfile.exemplary,
-      PresenceProfile.regular,
-    ]);
+    expect(ids(cubit.state), ['a-3', 'a-2']);
     cubit.clearFilters();
     expect(cubit.state.hasFilters, isFalse);
+  });
+
+  test('un tri prend son sens d\'usage, puis s\'inverse ; la page revient '
+      'à la première', () async {
+    final cubit = build();
+    await cubit.load();
+    cubit
+      ..setPage(2)
+      ..sortBy(HrProfileSort.rate);
+    expect(cubit.state.page, 1);
+    expect(ids(cubit.state), ['a-1', 'a-3', 'a-2']);
+    cubit.sortBy(HrProfileSort.rate);
+    expect(ids(cubit.state), ['a-2', 'a-3', 'a-1']);
+    cubit.sortBy(HrProfileSort.late);
+    expect(cubit.state.ascending, isFalse);
   });
 
   test('le mois en cours est celui de l\'école, pas de la tablette', () {
@@ -126,21 +131,64 @@ void main() {
     expect(cubit.state.yearly, isTrue);
   });
 
+  test('l\'adresse : tri, sens, et l\'agent ouvert sur son mois ou son '
+      'année', () async {
+    final cubit = build();
+    await cubit.load();
+    await cubit.applyLocation(
+      yearly: true,
+      sort: HrProfileSort.late,
+      ascending: true,
+      agentId: 'a-2',
+    );
+    expect(cubit.state.sort, HrProfileSort.late);
+    expect(cubit.state.ascending, isTrue);
+    expect(cubit.state.openAgent, (id: 'a-2', annual: true));
+    await cubit.applyLocation(yearly: true, month: '2026-09', agentId: 'a-2');
+    expect(cubit.state.openAgent, (id: 'a-2', annual: false));
+    expect(cubit.state.month, '2026-09');
+  });
+
   test(
-    'le sélecteur : un mois permis quitte l\'année ; hors bornes, rien',
+    'la fenêtre change de mois : en mensuel la page relit, en annuel non',
     () async {
       final cubit = build();
       await cubit.load();
+      cubit.openAgent('a-1');
+      expect(cubit.state.openAgent, (id: 'a-1', annual: false));
+      await cubit.followMonth('2026-09');
+      verify(() => get(const HrProfileScope.month('2026-09'))).called(1);
+      cubit.closeAgent();
+
       await cubit.setYearly(true);
-      await cubit.showMonth('2026-09');
-      expect(cubit.state.month, '2026-09');
-      expect(cubit.state.yearly, isFalse);
       clearInteractions(get);
-      await cubit.showMonth('2026-11');
-      await cubit.showMonth('2026-08');
-      await cubit.showMonth('2026-09');
-      expect(cubit.state.month, '2026-09');
+      cubit.openAgent('a-1');
+      expect(cubit.state.openAgent, (id: 'a-1', annual: true));
+      await cubit.followMonth('2026-10');
+      expect(cubit.state.openAgent, (id: 'a-1', annual: false));
+      expect(cubit.state.yearly, isTrue);
       verifyNever(() => get(any()));
+      // Une case de l'année ouvre son mois.
+      cubit
+        ..closeAgent()
+        ..openAgent('a-3', month: '2026-09');
+      expect(cubit.state.month, '2026-09');
+      expect(cubit.state.openAgent, (id: 'a-3', annual: false));
     },
   );
+
+  test('la relecture silencieuse garde la liste sur un échec', () async {
+    final cubit = build();
+    await cubit.load();
+    when(
+      () => get(any()),
+    ).thenAnswer((_) async => const Left(NetworkFailure('—')));
+    final seen = <HrPresenceProfilesStatus>[];
+    final sub = cubit.stream.listen((state) => seen.add(state.status));
+    await cubit.refresh();
+    await sub.cancel();
+    expect(seen, isEmpty);
+    expect(cubit.state.status, HrPresenceProfilesStatus.ready);
+    expect(cubit.state.staff, hasLength(3));
+  });
 }

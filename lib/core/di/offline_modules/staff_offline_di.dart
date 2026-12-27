@@ -1,6 +1,10 @@
 import 'package:school_app_flutter/features/staff/domain/repositories/staff_attendance_repository.dart';
 import 'package:school_app_flutter/features/payroll/domain/repositories/payroll_repository.dart';
 import 'package:school_app_flutter/features/school_calendar/data/local/school_closed_day_reader.dart';
+import 'package:school_app_flutter/features/hr_presence/data/local/hr_absence_retention_dao.dart';
+import 'package:school_app_flutter/features/hr_presence/data/repositories/hr_absence_retention_repository_impl.dart';
+import 'package:school_app_flutter/features/hr_presence/domain/repositories/hr_absence_retention_repository.dart';
+import 'package:school_app_flutter/features/hr_presence/domain/usecases/hr_absence_retention_use_cases.dart';
 import 'package:school_app_flutter/features/hr_presence/data/local/hr_presence_local_dao.dart';
 import 'package:school_app_flutter/features/hr_presence/data/local/hr_local_presence_reader.dart';
 import 'package:school_app_flutter/features/auth/data/local/auth_local_dao.dart';
@@ -12,8 +16,6 @@ import 'package:school_app_flutter/core/di/offline_modules/staff_documents_di.da
 import 'package:school_app_flutter/core/offline/connectivity_service.dart';
 import 'package:school_app_flutter/features/hr_personnel/data/hr_local_dashboard_reader.dart';
 import 'package:school_app_flutter/features/hr_personnel/data/hr_staff_dashboard_api.dart';
-import 'package:school_app_flutter/features/hr_presence/presentation/bloc/agent/hr_presence_agent_args.dart';
-import 'package:school_app_flutter/features/hr_presence/presentation/bloc/agent/hr_presence_agent_month_cubit.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/bloc/fiche/hr_presence_fiche_cubit.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/bloc/profiles/hr_presence_profiles_cubit.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/bloc/recap/hr_presence_recap_cubit.dart';
@@ -252,6 +254,18 @@ void registerStaffOffline(GetIt getIt) {
       ),
     ),
   );
+  // Les absences « à retenir », un repère de ce poste.
+  getIt.registerLazySingleton<HrAbsenceRetentionRepository>(
+    () => HrAbsenceRetentionRepositoryImpl(
+      HrAbsenceRetentionDao(getIt<Database>()),
+    ),
+  );
+  getIt.registerFactory<ForgetHrAbsenceRetentionUseCase>(
+    () => ForgetHrAbsenceRetentionUseCase(
+      getIt<HrAbsenceRetentionRepository>(),
+      getIt<CurrentUserContext>(),
+    ),
+  );
   getIt.registerFactory<GetHrAttendanceDashboardUseCase>(
     () => GetHrAttendanceDashboardUseCase(getIt<HrAttendanceStatsRepository>()),
   );
@@ -297,22 +311,11 @@ void registerStaffOffline(GetIt getIt) {
       signals: getIt<StaffSyncSignals>(),
     ),
   );
-  getIt.registerFactoryParam<
-    HrPresenceAgentMonthCubit,
-    HrPresenceAgentArgs,
-    void
-  >(
-    (args, _) => HrPresenceAgentMonthCubit(
-      getMonth: getIt<GetHrAttendanceAgentMonthUseCase>(),
-      source: getIt<StaffSnapshotSource>(),
-      agentId: args.agentId,
-      month: args.month,
-      yearStart: args.yearStart,
-    ),
-  );
   getIt.registerFactoryParam<HrPresenceProfilesCubit, DateTime?, void>(
     (yearStart, _) => HrPresenceProfilesCubit(
       getProfiles: getIt<GetHrAttendanceProfilesUseCase>(),
+      countUnsynced: getIt<CountUnsyncedStaffAttendanceUseCase>(),
+      signals: getIt<StaffSyncSignals>(),
       yearStart: yearStart,
     ),
   );
@@ -322,6 +325,7 @@ void registerStaffOffline(GetIt getIt) {
       getYear: getIt<GetHrAttendanceAgentYearUseCase>(),
       source: getIt<StaffSnapshotSource>(),
       loadAttendance: getIt<LoadStaffAttendanceUseCase>(),
+      forgetRetention: getIt<ForgetHrAbsenceRetentionUseCase>(),
       args: args,
     ),
   );

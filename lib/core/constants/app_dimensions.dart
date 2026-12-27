@@ -1125,21 +1125,6 @@ class AppDimensions {
   static const presenceProfileRingWidth = 2.0;
   static const presenceProfileHeaderRingWidth = 3.0;
 
-  /// La règle du profil, à droite de l'en-tête de fiche : lisible sans
-  /// s'étirer.
-  static const hrPresenceProfileRuleMaxWidth = 360.0;
-
-  /// La colonne du nom de mois dans la vue annuelle.
-  static const hrPresenceYearMonthWidth = 132.0;
-
-  /// Vue annuelle en table : la barre de répartition, un taux, les jours
-  /// pointés, le profil ; sous la largeur plancher, elle défile de côté.
-  static const hrPresenceYearColShare = 144.0;
-  static const hrPresenceYearColRate = 96.0;
-  static const hrPresenceYearColScored = 104.0;
-  static const hrPresenceYearColProfile = 152.0;
-  static const hrPresenceYearMinWidth = 880.0;
-
   /// Le médaillon d'icône d'une tête de fiche (dépense, rapport validé).
   static const medallionSize = 44.0;
   static const medallionIconSize = 22.0;
@@ -1662,6 +1647,45 @@ class AppDimensions {
   static const double hrPresDashLateWidth = 116;
   static const double hrPresDashAbsenceWidth = 84;
   static const double hrPresDashTableMinWidth = 880;
+
+  // RH · Présences v2 — Fiche individuelle et fenêtre d'un agent.
+  static const double hrPresFileWindowWidth = 820;
+  static const double hrPresFileWindowPinnedMin = 620;
+  static const double hrPresFileAvatar = 64;
+  static const double hrPresFileAvatarBorder = 3;
+  static const double hrPresFileRing = 68;
+  static const double hrPresFileRingStroke = 7;
+  static const double hrPresFileSquare = 34;
+  static const double hrPresFileName = 24;
+  static const double hrPresFileTileMin = 150;
+  static const double hrPresFileDayHeight = 42;
+  static const double hrPresFileDayNote = 10;
+  static const double hrPresFileDayFrom = 0.6;
+  static const double hrPresFileLegendDot = 11;
+  static const double hrPresFileCardsMin = 640;
+  static const double hrPresFileCurveHeight = 172;
+  static const double hrPresFileCurveLeft = 40;
+  static const double hrPresFileCurveBottom = 20;
+  static const double hrPresFileCurveStroke = 1.6;
+  static const double hrPresFileCurveDot = 3.6;
+  static const int hrPresFileCurveMargin = 12;
+  static const int hrPresFileCurveLabels = 8;
+  static const double hrPresFileBar = 130;
+  static const double hrPresFileBarEmpty = 30;
+  static const double hrPresFileBarMaxWidth = 68;
+  static const double hrPresFileIncidentIcon = 30;
+  static const double hrPresFileTile = 222;
+  static const double hrPresFileTileMedallion = 46;
+  static const double hrPresFileTileZero = 0.5;
+  static const double hrPresFileRowRing = 38;
+  static const double hrPresFileRowRingStroke = 4;
+  static const double hrPresFileCardRing = 46;
+  static const double hrPresFileRowEdge = 4;
+  static const double hrPresFileRowMin = 58;
+  static const double hrPresFileHeatHeight = 30;
+  static const double hrPresFileYearColumn = 84;
+  static const double hrPresFileSortMenu = 180;
+  static const double hrPresFileSquareNav = 40;
 
   // ── Saisie des notes — par cours ─────────────────────────────────────────
   static const coteCourseRail = 250.0;
