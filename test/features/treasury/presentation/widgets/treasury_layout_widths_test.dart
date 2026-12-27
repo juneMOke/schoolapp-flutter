@@ -217,17 +217,20 @@ void main() {
       expect(find.text('N° REÇU'), findsOneWidget);
     });
 
-    testWidgets('poste de 1 536 : les deux cartes côte à côte', (tester) async {
-      setTestWindow(tester, const Size(_laptop1536, 1600));
-      await _pump(tester, movements: [afterClosurePayment]);
-      final cards = find.byType(DayCard);
-      expect(
-        tester.getTopLeft(cards.at(1)).dy,
-        tester.getTopLeft(cards.at(0)).dy,
-      );
-      await tester.tap(find.text('Voir le détail').first);
-      await tester.pumpAndSettle();
-      expect(find.text('N° REÇU'), findsOneWidget);
-    });
+    for (final width in [_laptop1440, _laptop1536]) {
+      testWidgets('à ${width.toInt()} de contenu : les deux cartes côte à '
+          'côte', (tester) async {
+        setTestWindow(tester, Size(width, 1600));
+        await _pump(tester, movements: [afterClosurePayment]);
+        final cards = find.byType(DayCard);
+        expect(
+          tester.getTopLeft(cards.at(1)).dy,
+          tester.getTopLeft(cards.at(0)).dy,
+        );
+        await tester.tap(find.text('Voir le détail').first);
+        await tester.pumpAndSettle();
+        expect(find.text('N° REÇU'), findsOneWidget);
+      });
+    }
   });
 }

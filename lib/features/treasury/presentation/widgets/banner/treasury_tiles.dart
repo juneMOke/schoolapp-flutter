@@ -102,6 +102,9 @@ class TreasuryTiles extends StatelessWidget {
       label: offline
           ? l10n.treasuryTileRegisterProvisional(register.name)
           : register.name,
+      // Au téléphone, « Caisse USD · provisoire » réduit ne se lit plus : il se
+      // coupe, et la bande « hors ligne » dit déjà le reste.
+      fitLabel: !(short && offline),
       accent: switch (currency) {
         TreasuryCurrency.usd => AppColors.finDashTileUsd,
         TreasuryCurrency.cdf => AppColors.finDashTileCdf,
@@ -201,6 +204,7 @@ class TreasuryTiles extends StatelessWidget {
     required VoidCallback onTap,
     InlineSpan? span,
     Widget? aside,
+    bool fitLabel = true,
   }) => BannerTile(
     icon: icon,
     label: label,
@@ -212,7 +216,7 @@ class TreasuryTiles extends StatelessWidget {
     onTap: onTap,
     headArrow: true,
     pressable: true,
-    fitLabel: true,
+    fitLabel: fitLabel,
     semanticsLabel: l10n.finDashTileA11y(
       label,
       value.format(value.value),

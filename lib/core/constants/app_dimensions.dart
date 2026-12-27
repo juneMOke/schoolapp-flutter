@@ -1771,6 +1771,9 @@ class AppDimensions {
   /// Largeur maximale de la navigation ‹ date › : au-delà, la date ne
   /// s'étire pas.
   static const treasuryNavBesideMin = 720.0;
+
+  /// En deçà, les flèches vont aux deux bords, la date choisie dessous.
+  static const treasuryNavStackedMin = 480.0;
   static const treasuryDayNavMaxWidth = 420.0;
 
   /// Trésorerie ▸ Clôture : une pastille de la frise « Ce soir », et la

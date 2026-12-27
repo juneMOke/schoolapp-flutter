@@ -36,6 +36,8 @@ class ClosingDayPane extends StatelessWidget {
     final cubit = context.read<CashClosingCubit>();
     final businessDate = state.businessDate;
     final known = state.historyStart != null;
+    // Sans caisse, aucune journée n'est à parcourir.
+    final none = state.day?.registers.isEmpty ?? false;
     final previous = cubit.nextDay(-1) == null ? null : () => cubit.step(-1);
     final next = cubit.nextDay(1) == null ? null : () => cubit.step(1);
     final day = ClosingDayView(
@@ -50,7 +52,7 @@ class ClosingDayPane extends StatelessWidget {
       children: [
         // La barre reste dès que le serveur a dit quel jour on est, même si
         // la journée affichée échoue : on peut toujours en sortir.
-        if (businessDate != null) ...[
+        if (businessDate != null && !none) ...[
           DayNavBar(
             date: state.date,
             isToday: state.date == businessDate,

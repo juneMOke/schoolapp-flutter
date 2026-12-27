@@ -16,7 +16,9 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// entrées du rapport : HEURE · N° REÇU · ÉLÈVE · FRAIS · MONTANT.
 abstract final class MovementColumns {
   /// Au-delà de cette largeur, les colonnes ; en deçà, deux lignes.
-  static const double wideMin = 520;
+  /// 512 : deux cartes tiennent côte à côte sur un portable de 1 440, menu
+  /// ouvert (1 112 de contenu).
+  static const double wideMin = 512;
   static const double reference = 128;
 
   /// « Frais de scolarité — Kabongo Mwamba · 6e A » → (« Frais de
@@ -96,7 +98,12 @@ class _MovementRowState extends State<MovementRow> {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
       decoration: BoxDecoration(
-        color: m.afterClosure ? TreasuryTones.pending.soft : null,
+        // Un reçu annulé reste dans les entrées, en rouge.
+        color: m.cancellation != null
+            ? TreasuryTones.outflow.soft
+            : m.afterClosure
+            ? TreasuryTones.pending.soft
+            : null,
         border: const Border(top: BorderSide(color: AppColors.border)),
       ),
       child: Column(
@@ -144,7 +151,7 @@ class _MovementRowState extends State<MovementRow> {
               who ?? motif,
               style: AppTypography.bodySmall.copyWith(
                 fontWeight: FontWeight.w600,
-                color: AppColors.textPrimary,
+                color: _nameInk(m),
               ),
             ),
           ),
@@ -214,7 +221,7 @@ class _MovementRowState extends State<MovementRow> {
                 who ?? motif,
                 style: AppTypography.bodySmall.copyWith(
                   fontWeight: FontWeight.w600,
-                  color: AppColors.textPrimary,
+                  color: _nameInk(m),
                 ),
               ),
               if (who != null)
@@ -236,6 +243,10 @@ class _MovementRowState extends State<MovementRow> {
       ],
     );
   }
+
+  static Color _nameInk(CashMovement m) => m.cancellation == null
+      ? AppColors.textPrimary
+      : TreasuryTones.outflow.ink;
 
   Widget _amount(CashMovement m, Color ink) => Text(
     TreasuryFormat.signedMoney(m.signedInCents, widget.currency),

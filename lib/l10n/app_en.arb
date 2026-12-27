@@ -12280,7 +12280,7 @@
   "treasuryErrorUnauthorizedTitle": "Session expired",
   "treasuryErrorUnauthorized": "Sign in again to continue.",
   "treasuryErrorForbiddenTitle": "Access denied",
-  "treasuryErrorForbidden": "Your account cannot access the treasury. If this is a mistake, contact the administrator.",
+  "treasuryErrorForbidden": "Your profile cannot view the treasury. Only the promoter, the principal and the cashier have access.",
   "treasuryErrorServerTitle": "The server did not respond",
   "treasuryErrorServer": "A server error occurred. Try again in a moment.",
   "treasuryErrorContactAdmin": "Contact the administrator",

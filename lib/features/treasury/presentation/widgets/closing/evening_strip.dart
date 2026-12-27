@@ -8,7 +8,6 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/treasury_day.dart';
 import 'package:school_app_flutter/features/treasury/domain/services/cash_closing_rules.dart';
 import 'package:school_app_flutter/features/treasury/presentation/helpers/treasury_format.dart';
-import 'package:school_app_flutter/features/treasury/presentation/helpers/treasury_window.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_motion.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -48,13 +47,7 @@ class EveningStrip extends StatelessWidget {
       const _Then(),
       _report(l10n),
     ];
-    if (!TreasuryWindow.isNarrow(context)) {
-      return Wrap(
-        spacing: AppSpacing.sm,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: parts,
-      );
-    }
+    // Une seule ligne, qui défile quand elle ne tient pas.
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(

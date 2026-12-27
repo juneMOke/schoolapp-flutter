@@ -35703,7 +35703,7 @@ abstract class AppLocalizations {
   /// No description provided for @treasuryErrorForbidden.
   ///
   /// In en, this message translates to:
-  /// **'Your account cannot access the treasury. If this is a mistake, contact the administrator.'**
+  /// **'Your profile cannot view the treasury. Only the promoter, the principal and the cashier have access.'**
   String get treasuryErrorForbidden;
 
   /// No description provided for @treasuryErrorServerTitle.

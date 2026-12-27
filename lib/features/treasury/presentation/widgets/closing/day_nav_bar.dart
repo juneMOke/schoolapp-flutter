@@ -62,22 +62,40 @@ class DayNavBar extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, box) {
           final beside = box.maxWidth >= AppDimensions.treasuryNavBesideMin;
-          final nav = _steps(l10n, label, fill: !beside);
+          // Tablette debout : les filtres, puis la date et son choix à droite
+          // sur une seconde ligne.
+          final stacked =
+              !beside && box.maxWidth >= AppDimensions.treasuryNavStackedMin;
+          final nav = _steps(l10n, label, fill: !beside && !stacked);
           final extras = _extras(l10n);
+          final choices = Wrap(
+            alignment: WrapAlignment.end,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
+            children: [nav, ...extras],
+          );
           if (beside) {
             return Row(
               children: [
                 ?filters,
                 const SizedBox(width: AppSpacing.md),
-                Expanded(
-                  child: Wrap(
-                    alignment: WrapAlignment.end,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    spacing: AppSpacing.sm,
-                    runSpacing: AppSpacing.sm,
-                    children: [nav, ...extras],
+                Expanded(child: choices),
+              ],
+            );
+          }
+          if (stacked) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (filters != null) ...[
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: filters,
                   ),
-                ),
+                  const SizedBox(height: AppSpacing.sm),
+                ],
+                choices,
               ],
             );
           }

@@ -23251,7 +23251,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get treasuryErrorForbidden =>
-      'Votre compte n\'a pas accès à la trésorerie. Si c\'est une erreur, contactez l\'administrateur.';
+      'Votre profil ne permet pas de consulter la trésorerie. Seuls le promoteur, le préfet et la caissière y ont accès.';
 
   @override
   String get treasuryErrorServerTitle => 'Le serveur n\'a pas répondu';

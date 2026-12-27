@@ -32,6 +32,9 @@ class TreasuryDashboardViews extends StatefulWidget {
   final bool reportsShown;
   final bool online;
 
+  /// L'heure dite par la bande « hors ligne », quand elle est affichée.
+  final DateTime? announcedAt;
+
   /// Les rapports « Période » déjà générés, gardés par l'écran.
   final List<CashReport> periodReports;
   final ValueChanged<List<CashReport>>? onPeriodReports;
@@ -44,6 +47,7 @@ class TreasuryDashboardViews extends StatefulWidget {
     required this.readAt,
     required this.reportsShown,
     required this.online,
+    this.announcedAt,
     this.periodReports = const [],
     this.onPeriodReports,
     this.evolutionCubit,
@@ -128,6 +132,7 @@ class _TreasuryDashboardViewsState extends State<TreasuryDashboardViews> {
                       firstDay: firstDay,
                       today: today,
                       online: widget.online,
+                      announcedAt: widget.announcedAt,
                     ),
             ),
           ),

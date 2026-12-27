@@ -23119,7 +23119,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get treasuryErrorForbidden =>
-      'Your account cannot access the treasury. If this is a mistake, contact the administrator.';
+      'Your profile cannot view the treasury. Only the promoter, the principal and the cashier have access.';
 
   @override
   String get treasuryErrorServerTitle => 'The server did not respond';

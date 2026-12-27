@@ -163,6 +163,18 @@ void main() {
     expect(await chartHeight(const Size(740, 360)), 160);
   });
 
+  testWidgets('au téléphone hors ligne, le nom de la caisse se coupe sans '
+      'rapetisser', (tester) async {
+    setTestWindow(tester, const Size(360, 740));
+    await _pump(tester, online: false);
+    final label = find.text('Caisse USD · provisoire');
+    expect(label, findsOneWidget);
+    expect(
+      find.ancestor(of: label, matching: find.byType(FittedBox)),
+      findsNothing,
+    );
+  });
+
   testWidgets('une tuile de caisse ouvre la clôture sur elle ; la journée, '
       'sans caisse ; les rapports provisoires, leur onglet', (tester) async {
     setTestWindow(tester, const Size(1280, 1600));

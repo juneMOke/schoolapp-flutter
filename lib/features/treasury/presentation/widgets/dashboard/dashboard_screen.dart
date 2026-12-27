@@ -150,6 +150,7 @@ class _TreasuryDashboardScreenState extends State<TreasuryDashboardScreen> {
                 readAt: state.snapshotAt == null ? readAt : null,
                 reportsShown: _reports,
                 online: !offline,
+                announcedAt: offline ? readAt : null,
                 periodReports: _periodReports,
                 onPeriodReports: (reports) => _periodReports = reports,
                 evolutionCubit: widget.evolutionCubit,

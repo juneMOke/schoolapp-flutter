@@ -33,11 +33,16 @@ class EvolutionPanel extends StatelessWidget {
   /// Sans réseau, un point ne s'ouvre pas : son rapport vient du serveur.
   final bool online;
 
+  /// L'heure déjà annoncée par la bande « hors ligne » de la page : la même
+  /// ne se redit pas au-dessus des courbes.
+  final DateTime? announcedAt;
+
   const EvolutionPanel({
     super.key,
     required this.firstDay,
     required this.today,
     this.online = true,
+    this.announcedAt,
   });
 
   @override
@@ -120,6 +125,13 @@ class EvolutionPanel extends StatelessWidget {
     );
   }
 
+  bool _announced(AppLocalizations l10n, DateTime at) {
+    final said = announcedAt;
+    return said != null &&
+        TreasuryFormat.snapshotLead(l10n, said) ==
+            TreasuryFormat.snapshotLead(l10n, at);
+  }
+
   Widget _body(BuildContext context, TreasuryEvolutionState state) {
     final l10n = AppLocalizations.of(context)!;
     if (state.rangeError) {
@@ -146,7 +158,7 @@ class EvolutionPanel extends StatelessWidget {
       TreasuryEvolutionStatus.ready when evolution != null => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (snapshotAt != null) ...[
+          if (snapshotAt != null && !_announced(l10n, snapshotAt)) ...[
             TreasuryNote(
               icon: Icons.cloud_off_outlined,
               tone: TreasuryTones.pending,

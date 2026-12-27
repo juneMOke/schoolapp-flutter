@@ -15,6 +15,7 @@ import 'package:school_app_flutter/features/treasury/domain/repositories/treasur
 import 'package:school_app_flutter/features/treasury/domain/services/cash_pending_probe.dart';
 import 'package:school_app_flutter/features/treasury/presentation/bloc/cash_closing_cubit.dart';
 import 'package:school_app_flutter/features/treasury/presentation/helpers/treasury_format.dart';
+import 'package:school_app_flutter/features/treasury/presentation/helpers/treasury_tones.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/closing/closing_screen.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/closing/day_card.dart';
 
@@ -120,6 +121,28 @@ void main() {
     );
     expect(find.text('Clôture de caisse'), findsOneWidget);
     expect(find.text('Jeudi 22 octobre 2026'), findsOneWidget);
+  });
+
+  testWidgets('sans caisse, aucune date à parcourir', (tester) async {
+    setTestWindow(tester, const Size(1280, 1400));
+    await _pump(tester, treasuryDay(const []));
+    expect(find.text('Aucune caisse'), findsOneWidget);
+    expect(find.text('Jeudi 22 octobre 2026'), findsNothing);
+  });
+
+  testWidgets('tablette debout : la frise sur une ligne, la date et son choix '
+      'sur la même', (tester) async {
+    setTestWindow(tester, const Size(700, 1400));
+    await _pump(tester, treasuryDay([usdDay(), cdfDay()]));
+    double middle(Finder text) => tester.getCenter(text).dy;
+    expect(
+      middle(find.textContaining('Rapport du jour').first),
+      closeTo(middle(find.text('Ce soir')), 6),
+    );
+    expect(
+      middle(find.text('22/10/2026').last),
+      closeTo(middle(find.text('Jeudi 22 octobre 2026')), 16),
+    );
   });
 
   testWidgets('F5 relit la journée affichée', (tester) async {
@@ -577,6 +600,8 @@ void main() {
       ),
       findsOneWidget,
     );
+    final name = tester.widget<Text>(find.text('Kabongo Mwamba · 6e A'));
+    expect(name.style?.color, TreasuryTones.outflow.ink);
   });
 }
 
