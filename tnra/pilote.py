@@ -244,6 +244,9 @@ class Appli:
         if self.adresse().split("?")[0] != "/ecoles":
             self.ordre("go", to="/home")
             self.voit("Accueil")
+        else:
+            self.ordre("go", to="/ecoles")  # ferme une fiche, tenue par l'adresse
+            time.sleep(1)
         self.toucher_point(1331, 34)  # la même place dans les deux barres
         self.attendre(lambda: self.adresse() == "/login", "la déconnexion")
         self.ecole = None

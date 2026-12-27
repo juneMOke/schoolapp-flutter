@@ -928,6 +928,8 @@ def etape_fin():
     base("update app_user set school_id = (select id from schools where establishment_code = 'GO') where platform_admin; "
          "delete from user_school where school_id in (select id from schools where establishment_code is null); "
          "delete from schools where establishment_code is null")
+    # Sans statistiques, PostgreSQL choisit de mauvais plans sur les lignes posées en masse : 75 s au lieu de 11 s pour les chiffres.
+    base("analyze")
     ecarts = []
 
     def egal(quoi, vu, attendu):
