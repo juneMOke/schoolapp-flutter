@@ -89,6 +89,36 @@ void main() {
     }
   });
 
+  testWidgets('semaine en cours : la période s arrête à aujourd hui', (
+    tester,
+  ) async {
+    setTestWindow(tester, const Size(1280, 600));
+    await tester.pumpWidget(
+      treasuryHost(
+        ReportsTable(
+          reports: [
+            TreasuryWire.reportFromJson({
+              ..._json(),
+              'id': 'RH-20261019-1024',
+              'kind': 'WEEKLY',
+              'from': '2026-10-19',
+              'to': '2026-10-24',
+              'status': 'PROVISIONAL',
+              'inProgress': true,
+            }),
+          ],
+          today: demoDay,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(
+      find.textContaining('22 oct. 2026 jusqu\'à aujourd\'hui'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('24 oct.'), findsNothing);
+  });
+
   testWidgets('au doigt, un appui sur « Archivé » dit pourquoi', (
     tester,
   ) async {

@@ -60,15 +60,19 @@ abstract final class ReportColumns {
 EteeloColumnTableRow reportRow(
   BuildContext context, {
   required CashReport report,
-  required bool isToday,
+  required DateTime today,
   required VoidCallback? onOpen,
   bool showPeriod = true,
   bool wide = false,
 }) {
   final l10n = AppLocalizations.of(context)!;
-  final period = report.from == report.to
+  final daily = report.kind == CashReportKind.daily;
+  // Une période en cours s'arrête à aujourd'hui, comme ses chiffres.
+  final running = report.inProgress && !daily;
+  final to = running && report.to.isAfter(today) ? today : report.to;
+  final period = report.from == to
       ? l10n.treasuryReportDay(report.from)
-      : l10n.treasuryRangeLabel(report.from, report.to);
+      : l10n.treasuryRangeLabel(report.from, to);
   return EteeloColumnTableRow(
     widths: ReportColumns.widths(period: showPeriod, wide: wide),
     padding: const EdgeInsets.symmetric(
@@ -81,12 +85,10 @@ EteeloColumnTableRow reportRow(
     hoverBackground: AppColors.surfaceAlt,
     focusOutline: AppColors.orDoux,
     cells: [
-      _TitleCell(report: report, isToday: isToday),
+      _TitleCell(report: report, isToday: daily && report.from == today),
       if (showPeriod)
         Text(
-          report.inProgress && report.kind != CashReportKind.daily
-              ? '$period ${l10n.treasuryReportUntilToday}'
-              : period,
+          running ? '$period ${l10n.treasuryReportUntilToday}' : period,
           style: AppTypography.bodySmall.copyWith(
             color: AppColors.textSecondary,
           ),

@@ -1873,7 +1873,7 @@ class AppDimensions {
   /// et le statut s'écartent, le titre ne prend plus tout le reste.
   static const treasuryReportWideFrom = 1000.0;
   static const treasuryReportPeriodWideWidth = 252.0;
-  static const treasuryReportStatusWideWidth = 197.0;
+  static const treasuryReportStatusWideWidth = 236.0;
   static const treasuryReportHeadPadding = 11.0;
   static const treasuryReportRowPadding = 7.0;
 

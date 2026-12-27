@@ -68,8 +68,7 @@ class ReportsTable extends StatelessWidget {
               report: report,
               showPeriod: period,
               wide: wide,
-              isToday:
-                  report.kind == CashReportKind.daily && report.from == today,
+              today: today,
               onOpen: _opener(context, report),
             ),
           );
