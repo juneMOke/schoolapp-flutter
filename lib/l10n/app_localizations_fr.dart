@@ -12641,9 +12641,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get staffAttendanceRecapColContract => 'Contrat';
 
   @override
-  String get staffAttendanceRecapColHours => 'Heures vac.';
-
-  @override
   String get staffAttendanceRecapColSync => 'Synchro';
 
   @override
@@ -12659,39 +12656,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get presenceMarkTotalNotMarked => 'Jours non pointés';
 
   @override
-  String get staffAttendanceClose => 'Clôturer le mois';
-
-  @override
-  String staffAttendanceCloseTitle(String month) {
-    return 'Clôturer $month ?';
-  }
-
-  @override
-  String staffAttendanceCloseHours(String hours) {
-    return '$hours de vacation, que la Paie relit dans les pointages';
-  }
-
-  @override
-  String staffAttendanceCloseAbsences(int count) {
-    return '$count absences non justifiées, signalées sur le bulletin';
-  }
-
-  @override
-  String staffAttendanceCloseLates(int minutes) {
-    return '$minutes min de retard, à titre indicatif';
-  }
-
-  @override
-  String staffAttendanceCloseNotMarked(int count) {
-    return '$count jours-agent sans pointage : un jour non pointé d\'un vacataire vaut 0 h payée';
-  }
-
-  @override
   String get presenceMarkCloseIrreversible =>
       'La clôture verrouille le mois : elle ne se rouvre pas depuis la tablette.';
-
-  @override
-  String get staffAttendanceCloseConfirm => 'Clôturer';
 
   @override
   String get staffAttendanceEmptyTitle => 'Aucun agent à pointer';
@@ -12711,9 +12677,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get presenceMarkShowAll => 'Tout afficher';
-
-  @override
-  String get staffAttendanceRecapEmptyFilter => 'Aucun agent trouvé';
 
   @override
   String staffAttendanceToastRemaining(int count) {
@@ -20066,6 +20029,676 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get hrPresRecapIntro =>
+      'Totaux de présence par agent, à clôturer puis transmettre à la Paie.';
+
+  @override
+  String hrPresRecapClosedOn(String when) {
+    return 'clôturé le $when';
+  }
+
+  @override
+  String get hrPresRecapFrozen => 'paie validée, chiffres figés';
+
+  @override
+  String get hrPresRecapNoClassDays => '0 jour de classe';
+
+  @override
+  String get hrPresRecapPlanned => 'Salaires prévus';
+
+  @override
+  String get hrPresRecapPlannedHint => 'avant absences';
+
+  @override
+  String get hrPresRecapDeductions => 'Retenues pour absences';
+
+  @override
+  String get hrPresRecapDeductionsShort => 'Retenues';
+
+  @override
+  String hrPresRecapDeductionsHint(int agents, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      agents,
+      locale: localeName,
+      other: '$agents agents',
+      one: '1 agent',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days j non justifiés',
+      one: '1 j non justifié',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String get hrPresRecapDeductionsNone => 'aucune absence non justifiée';
+
+  @override
+  String get hrPresRecapDeductionsHourly => 'aucune retenue';
+
+  @override
+  String get hrPresRecapDeductionsOff => 'retenue non activée dans la Paie';
+
+  @override
+  String get hrPresRecapToPay => 'À payer';
+
+  @override
+  String hrPresRecapRate(int rate) {
+    return 'taux de présence $rate %';
+  }
+
+  @override
+  String get hrPresRecapRateNone => 'taux de présence —';
+
+  @override
+  String hrPresRecapEquationA11y(
+    String planned,
+    String deducted,
+    String toPay,
+  ) {
+    return '$planned de salaires prévus, moins $deducted de retenues, égale $toPay à payer';
+  }
+
+  @override
+  String get hrPresRecapTileRate => 'Taux de présence';
+
+  @override
+  String get hrPresRecapTileUnjustified => 'Absences non justifiées';
+
+  @override
+  String get hrPresRecapTileUnscored => 'Jours-agent non pointés';
+
+  @override
+  String get hrPresRecapCloseCard => 'Clôture du mois';
+
+  @override
+  String hrPresRecapStepsDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count étapes',
+      one: '1 étape',
+      zero: '0 étape',
+    );
+    return '$_temp0 sur 4';
+  }
+
+  @override
+  String get hrPresRecapCurrentMonth => 'mois en cours';
+
+  @override
+  String get hrPresRecapCloseSend => 'Clôturer et transmettre';
+
+  @override
+  String get hrPresRecapStepScored => 'Pointage complet';
+
+  @override
+  String hrPresRecapStepScoredTodo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jours-agent non pointés',
+      one: '1 jour-agent non pointé',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hrPresRecapStepScoredDone => 'Tous les jours sont pointés';
+
+  @override
+  String hrPresRecapStepScoredClosed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jours-agent comptés présents',
+      one: '1 jour-agent compté présent',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hrPresRecapStepDecided => 'Absences tranchées';
+
+  @override
+  String hrPresRecapStepDecidedTodo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count absences : justifier ou confirmer la retenue',
+      one: '1 absence : justifier ou confirmer la retenue',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hrPresRecapStepDecidedKept(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count retenues confirmées',
+      one: '1 retenue confirmée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hrPresRecapStepDecidedSeen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count absences confirmées',
+      one: '1 absence confirmée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hrPresRecapStepDecidedNone => 'Aucune absence non justifiée';
+
+  @override
+  String get hrPresRecapStepClosed => 'Mois clôturé';
+
+  @override
+  String hrPresRecapStepClosedFrom(String day) {
+    return 'Possible à partir du $day';
+  }
+
+  @override
+  String get hrPresRecapStepClosedWait => 'À la fin du mois';
+
+  @override
+  String get hrPresRecapStepClosedRole => 'Réservé à la direction';
+
+  @override
+  String get hrPresRecapStepClosedReady => 'Prêt : les chiffres seront figés';
+
+  @override
+  String get hrPresRecapStepClosedAfter => 'Après les absences à trancher';
+
+  @override
+  String hrPresRecapStepClosedOn(String when) {
+    return 'Le $when';
+  }
+
+  @override
+  String get hrPresRecapStepClosedHere => 'Clôturé sur la tablette';
+
+  @override
+  String get hrPresRecapStepSent => 'Transmis à la Paie';
+
+  @override
+  String get hrPresRecapStepSentTodo => 'Après la clôture';
+
+  @override
+  String get hrPresRecapStepSentPending => 'En attente d’envoi';
+
+  @override
+  String get hrPresRecapStepSentDone => 'Repris dans la paie du mois';
+
+  @override
+  String get hrPresRecapStepSentFailed => 'Échec, à relancer';
+
+  @override
+  String hrPresRecapStepA11y(int number, String label, String state) {
+    return 'Étape $number sur 4, $label, $state';
+  }
+
+  @override
+  String get hrPresRecapStepStateDone => 'faite';
+
+  @override
+  String get hrPresRecapStepStateCurrent => 'en cours';
+
+  @override
+  String get hrPresRecapStepStateTodo => 'à venir';
+
+  @override
+  String get hrPresRecapScoredBody =>
+      'Des agents n’ont pas été pointés. Touchez un jour pour ouvrir son registre ; sans correction, ils seront comptés présents à la clôture.';
+
+  @override
+  String hrPresRecapDayChip(int count, String day) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count agents',
+      one: '1 agent',
+    );
+    return '$day · $_temp0';
+  }
+
+  @override
+  String hrPresRecapAbsentOn(String day) {
+    return 'Absent $day';
+  }
+
+  @override
+  String hrPresRecapAbsentIfKept(String amount) {
+    return '− $amount si retenue';
+  }
+
+  @override
+  String get hrPresRecapAbsentHourly => 'payé à l’heure : rien à retenir';
+
+  @override
+  String get hrPresRecapAbsentOff =>
+      'sans retenue : l’école ne l’a pas activée';
+
+  @override
+  String get hrPresRecapAbsentClosedDay =>
+      'samedi ou jour fermé : hors du taux, mais compté par la Paie';
+
+  @override
+  String get hrPresRecapJustify => 'Justifier';
+
+  @override
+  String get hrPresRecapKeep => 'Retenir';
+
+  @override
+  String hrPresRecapKeepAll(int count) {
+    return 'Retenir les $count';
+  }
+
+  @override
+  String get hrPresRecapConfirm => 'Confirmer';
+
+  @override
+  String hrPresRecapConfirmAll(int count) {
+    return 'Confirmer les $count';
+  }
+
+  @override
+  String hrPresRecapJustifyA11y(String name, String day) {
+    return 'Justifier l’absence de $name, $day';
+  }
+
+  @override
+  String hrPresRecapKeepA11y(String name, String day) {
+    return 'Retenir l’absence de $name, $day';
+  }
+
+  @override
+  String hrPresRecapConfirmA11y(String name, String day) {
+    return 'Confirmer l’absence de $name, $day';
+  }
+
+  @override
+  String hrPresRecapToastKept(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count retenues confirmées',
+      one: 'Retenue confirmée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hrPresRecapToastSeen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count absences confirmées',
+      one: 'Absence confirmée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hrPresRecapToastKeepFailed =>
+      'Le choix n’a pas pu être gardé sur la tablette. Réessayez.';
+
+  @override
+  String get hrPresRecapDecidedNoneBody =>
+      'Aucune absence non justifiée ce mois-ci.';
+
+  @override
+  String get hrPresRecapClosedBody =>
+      'Clôturer fige les pointages du mois : la Paie se calcule sur ces chiffres.';
+
+  @override
+  String hrPresRecapClosedUnsynced(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pointages encore sur la tablette.',
+      one: '1 pointage encore sur la tablette.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hrPresRecapSentBody =>
+      'L’envoi à la Paie part automatiquement après la clôture.';
+
+  @override
+  String get hrPresRecapSendOffline => 'Clôturé, en attente du réseau';
+
+  @override
+  String get hrPresRecapSendRunning => 'Envoi à la Paie…';
+
+  @override
+  String get hrPresRecapSendDone => 'Mois clôturé et transmis à la Paie';
+
+  @override
+  String get hrPresRecapSendFailed => 'L’envoi à la Paie a échoué';
+
+  @override
+  String get hrPresRecapSendFailedBody =>
+      'Le serveur a refusé la clôture : le mois reste ouvert. Vérifiez-le, puis réessayez.';
+
+  @override
+  String get hrPresRecapSendForbidden =>
+      'Le serveur a refusé la clôture : ce compte n’a pas le droit de clore un mois.';
+
+  @override
+  String hrPresRecapSendClosedOn(String when) {
+    return 'Clôturé le $when';
+  }
+
+  @override
+  String get hrPresRecapSendNoDeduction => 'aucune retenue';
+
+  @override
+  String hrPresRecapSendDeduction(String amount) {
+    return '$amount de retenues';
+  }
+
+  @override
+  String get hrPresRecapSendRetry => 'Réessayer';
+
+  @override
+  String hrPresRecapOpenPayroll(String month) {
+    return 'Ouvrir la paie de $month';
+  }
+
+  @override
+  String get hrPresRecapContract => 'Filtrer par contrat';
+
+  @override
+  String get hrPresRecapContractPermanent => 'Permanents';
+
+  @override
+  String get hrPresRecapContractVacataire => 'Vacataires';
+
+  @override
+  String get hrPresRecapContractConventionne => 'Conventionnés';
+
+  @override
+  String get hrPresRecapContractNone => 'Sans contrat';
+
+  @override
+  String get hrPresRecapDeductionFilter => 'Filtrer par retenue';
+
+  @override
+  String get hrPresRecapSearch => 'Rechercher un agent';
+
+  @override
+  String get hrPresRecapColAgent => 'Agent';
+
+  @override
+  String get hrPresRecapColPresence => 'Présences';
+
+  @override
+  String get hrPresRecapColAbsence => 'Absences · retards';
+
+  @override
+  String get hrPresRecapColPlanned => 'Salaire prévu';
+
+  @override
+  String get hrPresRecapColDeduction => 'Retenue';
+
+  @override
+  String get hrPresRecapColHours => 'Heures prestées';
+
+  @override
+  String hrPresRecapDaysOf(int total) {
+    return ' / $total j';
+  }
+
+  @override
+  String hrPresRecapDaysWorked(String hours) {
+    return ' j prestés · $hours';
+  }
+
+  @override
+  String hrPresRecapDaysA11y(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jours présents',
+      one: '1 jour présent',
+      zero: '0 jour présent',
+    );
+    return '$_temp0 sur $total';
+  }
+
+  @override
+  String hrPresRecapLates(int count, int minutes) {
+    return '$count ret. · $minutes min';
+  }
+
+  @override
+  String get hrPresRecapPaidHourly => 'payé à l’heure';
+
+  @override
+  String get hrPresRecapNoDeduction => 'sans retenue';
+
+  @override
+  String hrPresRecapOpenAgent(String name) {
+    return 'Ouvrir la fiche de $name';
+  }
+
+  @override
+  String get hrPresRecapNoAgent => 'Aucun agent trouvé';
+
+  @override
+  String get hrPresRecapNoDeducted => 'Aucune retenue pour absence';
+
+  @override
+  String hrPresRecapRule(int days) {
+    return 'Retenue = salaire de base ÷ $days jours ouvrés (règle de la Paie) × jours d’absence non justifiée · montants avant IPR, CNSS et remboursements, calculés dans la Paie';
+  }
+
+  @override
+  String get hrPresRecapLegend =>
+      'NJ = non justifiée · J = justifiée · touchez une ligne pour ouvrir la fiche';
+
+  @override
+  String get hrPresRecapDialogOvertitle => 'Clôture du pointage';
+
+  @override
+  String hrPresRecapDialogTitle(String month) {
+    return 'Transmettre $month à la Paie ?';
+  }
+
+  @override
+  String get hrPresRecapDialogPlanned => 'Prévus';
+
+  @override
+  String hrPresRecapDialogHours(String hours) {
+    return '$hours de vacation';
+  }
+
+  @override
+  String get hrPresRecapDialogHoursBody => 'Ajoutées au salaire des vacataires';
+
+  @override
+  String hrPresRecapDialogAbsences(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count absences non justifiées',
+      one: '1 absence non justifiée',
+      zero: '0 absence non justifiée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hrPresRecapDialogAbsencesKept(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Retenues sur le salaire de $count agents dans le Livre de paie',
+      one: 'Retenues sur le salaire de 1 agent dans le Livre de paie',
+      zero: 'Aucune retenue dans le Livre de paie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hrPresRecapDialogAbsencesOff =>
+      'Signalées dans le Livre de paie, sans retenue';
+
+  @override
+  String get hrPresRecapDialogAbsencesPlain =>
+      'Lues par la Paie avec le mois clôturé';
+
+  @override
+  String hrPresRecapDialogLates(int minutes) {
+    return '$minutes min de retard cumulées';
+  }
+
+  @override
+  String get hrPresRecapDialogLatesBody => 'À titre indicatif';
+
+  @override
+  String hrPresRecapDialogUnscored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Je confirme : $count jours-agent non pointés seront comptés présents',
+      one: 'Je confirme : 1 jour-agent non pointé sera compté présent',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hrPresRecapDialogUnscoredHint => 'À cocher pour pouvoir clôturer';
+
+  @override
+  String get hrPresRecapTitle => 'Récapitulatif pour la paie';
+
+  @override
+  String hrPresRecapDialogHourly(int count, String day) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count agents sont payés à l’heure',
+      one: '1 agent est payé à l’heure',
+    );
+    return '$_temp0 : les heures prestées après le $day ne pourront plus être pointées. Le mois peut être rouvert tant que sa paie n’est pas validée.';
+  }
+
+  @override
+  String hrPresRecapWeekday(String weekday, int day) {
+    String _temp0 = intl.Intl.selectLogic(weekday, {
+      '1': 'lundi',
+      '2': 'mardi',
+      '3': 'mercredi',
+      '4': 'jeudi',
+      '5': 'vendredi',
+      '6': 'samedi',
+      'other': 'dimanche',
+    });
+    return '$_temp0 $day';
+  }
+
+  @override
+  String get hrPresRecapDialogCancel => 'Annuler';
+
+  @override
+  String get hrPresRecapDialogClose => 'Clôturer';
+
+  @override
+  String get hrPresRecapDialogBusy => 'Verrouillage du mois…';
+
+  @override
+  String get hrPresRecapDialogDone => 'Mois clôturé';
+
+  @override
+  String hrPresRecapToastClosed(String month) {
+    return '$month clôturé';
+  }
+
+  @override
+  String get hrPresRecapToastClosedOnline => 'Envoi à la Paie en cours';
+
+  @override
+  String get hrPresRecapToastClosedOffline => 'Stocké sur la tablette';
+
+  @override
+  String hrPresRecapBarToMark(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jours-agent à pointer',
+      one: '1 jour-agent à pointer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hrPresRecapBarToMarkAction => 'Compléter';
+
+  @override
+  String hrPresRecapBarToDecide(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count absences à trancher',
+      one: '1 absence à trancher',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hrPresRecapBarReady => 'Prêt à clôturer';
+
+  @override
+  String hrPresRecapBarToPay(String amount) {
+    return '$amount à payer';
+  }
+
+  @override
+  String hrPresRecapBarFrom(String day) {
+    return 'Clôture possible le $day';
+  }
+
+  @override
+  String hrPresRecapHolidayTitle(String month) {
+    return 'Vacances — $month';
+  }
+
+  @override
+  String get hrPresRecapHolidayBody =>
+      'Aucun jour de classe ce mois-ci : rien à transmettre à la Paie.';
+
+  @override
+  String get hrPresRecapHolidayBack => 'Revenir au mois en cours';
+
+  @override
+  String hrPresRecapSendBy(String when, String name) {
+    return '$when par $name';
+  }
+
+  @override
+  String hrPresRecapUnscored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count non pointés',
+      one: '1 non pointé',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get hrPresenceRegisterSubtitle =>
       'Le préfet ou le censeur pointe depuis la tablette, en classe ou à l\'accueil — même sans réseau.';
 
@@ -20377,10 +21010,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get subMenuHrPresenceRecap => 'Récapitulatif';
 
   @override
-  String get hrPresenceRecapSubtitle =>
-      'Les totaux de présence du mois par agent, puis sa clôture : la paie du mois se calcule sur ces chiffres.';
-
-  @override
   String hrPresenceRecapClassDays(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -20401,53 +21030,6 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get hrPresenceRecapUnsynced => 'Encore sur la tablette';
-
-  @override
-  String get hrPresenceRecapCurrentMonth => 'Mois en cours';
-
-  @override
-  String get hrPresenceRecapNotClosed => 'Mois non clôturé';
-
-  @override
-  String get hrPresenceRecapCloseExplain =>
-      'Clôturer fige les pointages du mois : la paie de ce mois pourra être calculée sur eux.';
-
-  @override
-  String hrPresenceRecapCloseFrom(String day) {
-    return 'Clôture possible à partir du $day';
-  }
-
-  @override
-  String get hrPresenceRecapClosedOnTablet =>
-      'Clôture enregistrée sur la tablette, en attente d\'envoi';
-
-  @override
-  String hrPresenceRecapClosedBy(String when, String by) {
-    return 'le $when par $by';
-  }
-
-  @override
-  String hrPresenceRecapDaysWorked(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count jours prestés',
-      one: '1 jour presté',
-      zero: 'aucun jour presté',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get hrPresenceRecapLegend =>
-      'NJ = non justifiée · J = justifiée · une ligne ouvre la fiche individuelle';
-
-  @override
-  String get staffAttendanceCloseIrreversible =>
-      'Seule la direction rouvre un mois clôturé, tant que sa paie n\'est pas validée.';
 
   @override
   String get hrPresenceNoYearTitle => 'Aucune année scolaire en cours';
@@ -21542,12 +22124,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get hrPresenceRecapEyebrow => 'Récapitulatif pour la paie';
-
-  @override
-  String get hrPresenceRecapRateDetail => 'hors vacataires payés à l\'heure';
-
-  @override
   String get hrPresenceRecapColAbsences => 'Absences et retards';
 
   @override
@@ -21562,17 +22138,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get hrPresenceRecapNoAbsence => 'Aucune';
-
-  @override
-  String hrPresenceRecapLates(int count, int minutes) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count retards · $minutes min',
-      one: '1 retard · $minutes min',
-    );
-    return '$_temp0';
-  }
 
   @override
   String hrPresenceRecapTotal(int count) {
@@ -21624,42 +22189,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String hrPresenceRecapCost(String month) {
-    return 'Coût de la paie de $month';
-  }
-
-  @override
-  String hrPresenceRecapCostPlanned(String next) {
-    return 'Prévu · versée début $next · hors charges patronales';
-  }
-
-  @override
-  String get hrPresenceRecapCostFrozen => 'Paie validée : chiffres figés';
-
-  @override
-  String get hrPresenceRecapDeduction => 'Retenue pour absences';
-
-  @override
-  String hrPresenceRecapDeductionDetail(int days) {
-    return '÷ $days jours ouvrés';
-  }
-
-  @override
-  String get hrPresenceRecapColGross => 'Brut prévu';
-
-  @override
-  String get hrPresenceRecapColDeduction => 'Retenue';
-
-  @override
-  String get hrPresenceRecapColGrossAfter => 'Brut après absences';
-
-  @override
   String hrPresenceRecapHourlyRate(String hours, String rate) {
     return '$hours × $rate';
   }
-
-  @override
-  String get hrPresenceRecapPaidHourly => 'payé à l\'heure';
 
   @override
   String hrPresenceRecapDeductionDays(int days, String rate) {
@@ -21668,22 +22200,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get hrPresenceRecapWithDeduction => 'Avec retenue';
-
-  @override
-  String hrPresenceRecapLegendPay(int days) {
-    return 'Retenue = salaire de base ÷ $days jours ouvrés du mois × jours NJ · brut avant IPR, CNSS et avances, hors charges patronales';
-  }
-
-  @override
-  String hrPresenceRecapTotalCurrency(String currency) {
-    return 'Total · $currency';
-  }
-
-  @override
-  String get hrPresenceRecapStatusPlanned => 'Prévu';
-
-  @override
-  String get hrPresenceRecapStatusFrozen => 'Figé';
 
   @override
   String get payrollRuleDeductionTypeInUse =>

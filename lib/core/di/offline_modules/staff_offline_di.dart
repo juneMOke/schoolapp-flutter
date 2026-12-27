@@ -329,6 +329,9 @@ void registerStaffOffline(GetIt getIt) {
       args: args,
     ),
   );
+  getIt.registerFactory<HrAbsenceRetentionUseCases>(
+    () => HrAbsenceRetentionUseCases(getIt<HrAbsenceRetentionRepository>()),
+  );
   getIt.registerFactoryParam<HrPresenceRecapCubit, DateTime?, void>(
     (yearStart, _) => HrPresenceRecapCubit(
       getRecap: getIt<GetHrAttendanceRecapUseCase>(),
@@ -336,6 +339,8 @@ void registerStaffOffline(GetIt getIt) {
       countUnsynced: getIt<CountUnsyncedStaffAttendanceUseCase>(),
       commands: getIt<StaffAttendanceCommands>(),
       signals: getIt<StaffSyncSignals>(),
+      retentions: getIt<HrAbsenceRetentionUseCases>(),
+      schoolId: () => getIt<CurrentUserContext>().schoolId,
       yearStart: yearStart,
     ),
   );

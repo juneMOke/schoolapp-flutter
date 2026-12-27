@@ -273,9 +273,6 @@ class AppBreakpoints {
   static const double payrollAgentTwoColumnsMin = 820.0;
   // Bandeau de la fiche : quatre tuiles en ligne au-delà, 2 × 2 en deçà.
   static const double payrollAgentTilesInRowMin = 720.0;
-  // Bandeau du récapitulatif des présences : ses cinq tuiles en ligne
-  // au-delà, deux par ligne en deçà.
-  static const double hrPresenceRecapTilesInRowMin = 840.0;
 
   /// RH · Présences ▸ Registre, vue Arrivées : « À pointer » et la chronologie
   /// côte à côte dès que chacune garde ~470 dp ; en deçà, des onglets.
@@ -296,6 +293,10 @@ class AppBreakpoints {
   /// RH · Présences ▸ Tableau de bord : en deçà, « Récapitulatif pour la
   /// paie » passe sous le texte de sa carte.
   static const double hrPresDashPayRowMin = 600.0;
+
+  /// RH · Présences ▸ Récapitulatif : largeur reçue sous laquelle le tableau
+  /// s'empile. La fenêtre, elle, passe au téléphone sous [detailCompactMax].
+  static const double hrRecapStackedMax = 760.0;
 
   // Composition des classes — vue répartie.
   // Bandeau de synthèse : au-delà, KPI et basculeur sur une même ligne ;

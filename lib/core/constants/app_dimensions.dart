@@ -1176,26 +1176,11 @@ class AppDimensions {
 
   /// Le récapitulatif : ses colonnes.
   static const staffAttendanceRecapColContract = 112.0;
-  static const staffAttendanceRecapColCount = 96.0;
   static const staffAttendanceRecapColSync = 104.0;
   static const staffAttendanceRecapMinWidth = 820.0;
 
-  /// RH · Présences ▸ Récapitulatif : les heures et leur montant.
-  static const hrPresenceRecapColHours = 136.0;
-
-  /// … le ratio et sa barre, les absences et retards sur deux lignes, et la
-  /// largeur sous laquelle le tableau défile de côté.
-  static const hrPresenceRecapColPresence = 132.0;
+  /// La colonne « Absences et retards » de la fiche d'un agent.
   static const hrPresenceRecapColAbsences = 168.0;
-  static const hrPresenceRecapMinWidth = 920.0;
-
-  /// … une colonne d'argent (brut prévu, retenue, brut après absences), et
-  /// la largeur plancher quand elles remplacent les heures.
-  static const hrPresenceRecapColMoney = 128.0;
-  static const hrPresenceRecapPayMinWidth = 1160.0;
-
-  /// … une tuile du bandeau, au plus étroit.
-  static const hrPresenceRecapTileMin = payrollAgentTileMin;
 
   /// « Assiduité par agent » : sous cette largeur, la table défile plutôt
   /// que d'écraser ses six colonnes (7″ et 10″ en portrait).
@@ -1686,6 +1671,33 @@ class AppDimensions {
   static const double hrPresFileYearColumn = 84;
   static const double hrPresFileSortMenu = 180;
   static const double hrPresFileSquareNav = 40;
+
+  // RH · Présences v2 — Récapitulatif pour la paie.
+  static const double hrPresRecapFigure = 24;
+  static const double hrPresRecapFigureBig = 30;
+  static const double hrPresRecapFigurePhone = 20;
+  static const double hrPresRecapSign = 40;
+  static const double hrPresRecapMonth = 150;
+  static const double hrPresRecapCardIcon = 34;
+  static const double hrPresRecapStepCircle = 36;
+  static const double hrPresRecapStepLine = 3;
+  static const double hrPresRecapStepHalo = 8;
+  static const double hrPresRecapAvatar = 34;
+
+  /// … le montant d'une ligne au téléphone, au plus large.
+  static const hrPresRecapMoneyMax = 144.0;
+  static const double hrPresRecapEdge = 4;
+  static const double hrPresRecapBar = 6;
+  static const double hrPresRecapBarWidth = 110;
+  static const double hrPresRecapBarWidthPhone = 44;
+  static const double hrPresRecapSearch = 240;
+  static const double hrPresRecapSendTile = 40;
+  static const double hrPresRecapFlightWidth = 114;
+  static const double hrPresRecapFlightDash = 5;
+  static const double hrPresRecapDialog = 540;
+  static const Duration hrPresRecapCount = Duration(milliseconds: 750);
+  static const Duration hrPresRecapFill = Duration(milliseconds: 700);
+  static const Duration hrPresRecapFlight = Duration(milliseconds: 1600);
 
   // ── Saisie des notes — par cours ─────────────────────────────────────────
   static const coteCourseRail = 250.0;

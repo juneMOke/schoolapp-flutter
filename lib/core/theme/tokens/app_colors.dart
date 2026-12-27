@@ -671,6 +671,9 @@ class AppColors {
   /// Une ligne sur deux du calendrier de présence.
   static const hrPresDashCalendarZebra = Color(0xFFFAFCFD);
 
+  /// La fin claire d'une barre de présence du récapitulatif pour la paie.
+  static const hrPresRecapBarEnd = Color(0xFF6FA57E);
+
   /// Le profil « régulier » (RH · Présences §11), le seul sans statut jumeau :
   /// le bleu ardoise neutre des tableaux de bord.
   static const presenceProfileRegular = bleuArdoise;
