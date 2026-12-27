@@ -278,7 +278,8 @@ def cl1(a):
                            f"where r.school_id = {ecole()} and r.currency = '{devise}' and m.cash_day = '{AUJOURDHUI}' "
                            f"and m.direction = '{code}'"))
             a.verifie(n == j[sens], f"{devise} {sens} : base {n}, serveur {j[sens]}")
-            a.verifie(f"{n} mouvement{'s' if n > 1 else ''}" in vus, f"« {n} mouvements » absent ({devise}).")
+            titre = "ENTRÉES" if code == "IN" else "SORTIES"
+            a.verifie(f"{titre} | {n} |" in vus, f"« {titre} {n} » absent ({devise}) de {vus[:400]}")
 
 
 def _deplier(a, n=0):
@@ -295,8 +296,8 @@ def cl2(a):
     _deplier(a)
     montre(a, "N° REÇU", "ÉLÈVE")
     a.taper("mpiana", champ=0)
-    montre(a, "Mpiana")
-    a.attendre(lambda: not any("Kalala Banza" in t for t in lit(a)), "le tri par élève")
+    montre(a, "MPIANA")
+    a.attendre(lambda: not any("KALALA" in t for t in lit(a)), "le tri par élève")
     a.taper(vente["reference"], champ=0)
     montre(a, vente["reference"])
     a.taper("zzzz", champ=0)
