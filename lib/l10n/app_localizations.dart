@@ -12246,6 +12246,12 @@ abstract class AppLocalizations {
   /// **'Sign-in required'**
   String get statusAuthRequired;
 
+  /// Sync pill: the server withdrew this account's access to the open school
+  ///
+  /// In en, this message translates to:
+  /// **'Access removed'**
+  String get statusAccessRevoked;
+
   /// No description provided for @syncLastSyncJustNow.
   ///
   /// In en, this message translates to:

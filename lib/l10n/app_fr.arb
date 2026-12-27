@@ -4848,6 +4848,10 @@
   "@statusAuthRequired": {
     "description": "Pastille synchro : réseau présent mais session sans jetons (login offline) — un login online est requis pour synchroniser"
   },
+  "statusAccessRevoked": "Accès retiré",
+  "@statusAccessRevoked": {
+    "description": "Pastille synchro : le serveur a retiré à ce compte l'accès à l'école ouverte"
+  },
   "syncLastSyncJustNow": "À l'instant",
   "syncLastSyncMinutesAgo": "{count, plural, =0{Il y a 0 min} =1{Il y a 1 min} other{Il y a {count} min}}",
   "@syncLastSyncMinutesAgo": {

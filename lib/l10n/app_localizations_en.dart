@@ -7743,6 +7743,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusAuthRequired => 'Sign-in required';
 
   @override
+  String get statusAccessRevoked => 'Access removed';
+
+  @override
   String get syncLastSyncJustNow => 'Just now';
 
   @override

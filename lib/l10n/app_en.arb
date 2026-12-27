@@ -4892,6 +4892,10 @@
   "@statusAuthRequired": {
     "description": "Sync pill: network is back but the session has no tokens (offline login) — an online sign-in is required to synchronize"
   },
+  "statusAccessRevoked": "Access removed",
+  "@statusAccessRevoked": {
+    "description": "Sync pill: the server withdrew this account's access to the open school"
+  },
   "syncLastSyncJustNow": "Just now",
   "syncLastSyncMinutesAgo": "{count, plural, =0{0 min ago} =1{1 min ago} other{{count} min ago}}",
   "@syncLastSyncMinutesAgo": {

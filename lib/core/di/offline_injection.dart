@@ -32,6 +32,7 @@ import 'package:school_app_flutter/core/di/offline_modules/treasury_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/enrollment_finance_offline_di.dart';
 import 'package:school_app_flutter/core/database/database_key_service.dart';
 import 'package:school_app_flutter/core/device/device_identity_service.dart';
+import 'package:school_app_flutter/core/offline/school_access.dart';
 import 'package:school_app_flutter/core/offline/connectivity_service.dart';
 import 'package:school_app_flutter/core/offline/network_status_cubit.dart';
 import 'package:school_app_flutter/core/auth/current_permissions.dart';
@@ -332,6 +333,8 @@ Future<void> registerOfflineCore(GetIt getIt, {Database? database}) async {
       // que de laisser la première écriture métier découvrir le jeton mort.
       // Lazy comme ci-dessus : enregistré plus loin dans `configureDependencies`.
       reauthenticator: getIt<SessionReauthenticator>(),
+      isAccessRevoked: () =>
+          getIt<SchoolAccess>().isRevoked(getIt<CurrentUserContext>().schoolId),
     ),
   );
 

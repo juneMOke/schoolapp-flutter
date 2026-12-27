@@ -1,8 +1,13 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:bloc_test/bloc_test.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/core/components/status/sync_indicator.dart';
+import 'package:school_app_flutter/core/components/status/sync_status_cubit.dart';
+import 'package:school_app_flutter/core/components/status/sync_status_state.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_event.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_state.dart';
 import 'package:school_app_flutter/features/my_schools/data/my_schools_wire.dart';
@@ -11,6 +16,8 @@ import 'package:school_app_flutter/features/my_schools/presentation/widgets/scho
 
 import '../my_schools_samples.dart';
 import 'my_schools_harness.dart';
+
+class _MockSync extends MockCubit<SyncStatusState> implements SyncStatusCubit {}
 
 void main() {
   setUpAll(loadFonts);
@@ -94,6 +101,50 @@ void main() {
     await tester.tap(find.text('Toutes mes écoles'));
     await tester.pumpAndSettle();
     verify(() => b.auth.add(const AuthSchoolListRequested())).called(1);
+  });
+
+  testWidgets('accès retiré : cela se dit, et la liste reste à un appui', (
+    tester,
+  ) async {
+    final b = bench();
+    final sync = _MockSync();
+    whenListen(
+      sync,
+      Stream.value(const SyncStatusState(status: SyncStatus.accessRevoked)),
+      initialState: const SyncStatusState(status: SyncStatus.synced),
+    );
+    await b.pump(
+      tester,
+      BlocProvider<SyncStatusCubit>.value(value: sync, child: bar()),
+      size: const Size(360, 740),
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining("Vous n'avez plus accès"), findsOneWidget);
+    await tester.tap(find.text('Toutes mes écoles'));
+    await tester.pumpAndSettle();
+    verify(() => b.auth.add(const AuthSchoolListRequested())).called(1);
+  });
+
+  testWidgets('école ouverte sortie de la liste : on peut en changer', (
+    tester,
+  ) async {
+    final all = MySchoolsWire.list(mySchoolsJson());
+    final b = bench()
+      ..repository.list = Right(
+        Dated(
+          MySchools(
+            isPlatform: false,
+            groupName: all.groupName,
+            schools: [all.schools.firstWhere((s) => s.id == 'li')],
+          ),
+        ),
+      );
+    await b.pump(tester, bar(), size: const Size(1280, 800));
+    await tester.tap(find.byType(SchoolSwitcherButton));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Limete'));
+    await tester.pumpAndSettle();
+    expect(b.entered, ['li']);
   });
 
   testWidgets('Échap referme la liste', (tester) async {

@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/components/status/sync_indicator.dart';
+import 'package:school_app_flutter/core/components/status/sync_status_cubit.dart';
+import 'package:school_app_flutter/core/components/status/sync_status_state.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_event.dart';
+import 'package:school_app_flutter/features/my_schools/domain/my_schools.dart';
 import 'package:school_app_flutter/features/my_schools/presentation/cubit/my_schools_cubit.dart';
 import 'package:school_app_flutter/features/my_schools/presentation/helpers/my_schools_dimensions.dart';
 import 'package:school_app_flutter/features/my_schools/presentation/helpers/open_school.dart';
@@ -33,21 +37,71 @@ class SchoolSwitcherButton extends StatelessWidget {
           a.schools != b.schools || a.enteringId != b.enteringId,
       builder: (context, state) {
         final schools = state.schools?.value;
-        final look = openId == null || schools == null
-            ? null
-            : SchoolLook.of(schools.schools)[openId];
-        if (schools == null || look == null) return const SizedBox.shrink();
-        return Padding(
-          padding: const EdgeInsets.only(right: AppSpacing.sm),
-          child: _Button(
-            look: look,
-            canSwitch: schools.needsChoice,
-            isBusy: state.enteringId != null,
-            onTap: () => _open(context, openId!),
+        final Widget button;
+        final bool canLeave;
+        if (openId == null || schools == null) {
+          button = const SizedBox.shrink();
+          canLeave = false;
+        } else {
+          // Accès retiré : l'école ouverte n'est plus dans la liste, et le
+          // bouton reste la seule sortie vers les autres.
+          final look = SchoolLook.of(schools.schools)[openId];
+          canLeave =
+              schools.needsChoice ||
+              (look == null && schools.schools.isNotEmpty);
+          button = look == null && !canLeave
+              ? const SizedBox.shrink()
+              : Padding(
+                  padding: const EdgeInsets.only(right: AppSpacing.sm),
+                  child: _Button(
+                    look: look,
+                    allLabel: _allLabel(context, schools),
+                    canSwitch: canLeave,
+                    isBusy: state.enteringId != null,
+                    onTap: () => _open(context, openId),
+                  ),
+                );
+        }
+        final sync = context.read<SyncStatusCubit?>();
+        if (sync == null) return button;
+        return BlocListener<SyncStatusCubit, SyncStatusState>(
+          bloc: sync,
+          listenWhen: (a, b) =>
+              a.status != b.status && b.status == SyncStatus.accessRevoked,
+          listener: (context, _) => _tellRevoked(
+            context,
+            leaveLabel: canLeave ? _allLabel(context, schools!) : null,
           ),
+          child: button,
         );
       },
     );
+  }
+
+  static String _allLabel(BuildContext context, MySchools schools) {
+    final l10n = AppLocalizations.of(context)!;
+    return schools.isPlatform ? l10n.msAllClients : l10n.msAllMine;
+  }
+
+  /// L'accès retiré se dit, avec le chemin vers les autres écoles : la pastille
+  /// seule n'expliquerait pas pourquoi plus rien ne part.
+  void _tellRevoked(BuildContext context, {required String? leaveLabel}) {
+    if (!(ModalRoute.of(context)?.isCurrent ?? true)) return;
+    final l10n = AppLocalizations.of(context)!;
+    final auth = context.read<AuthBloc>();
+    ScaffoldMessenger.maybeOf(context)
+      ?..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(l10n.msOpenRevoked),
+          action: leaveLabel != null
+              ? SnackBarAction(
+                  label: leaveLabel,
+                  onPressed: () => auth.add(const AuthSchoolListRequested()),
+                )
+              : null,
+        ),
+      );
   }
 
   Future<void> _open(BuildContext context, String openId) async {
@@ -65,13 +119,16 @@ class SchoolSwitcherButton extends StatelessWidget {
 }
 
 class _Button extends StatelessWidget {
-  final SchoolLook look;
+  /// `null` : l'école ouverte n'est plus dans la liste.
+  final SchoolLook? look;
+  final String allLabel;
   final bool canSwitch;
   final bool isBusy;
   final VoidCallback onTap;
 
   const _Button({
     required this.look,
+    required this.allLabel,
     required this.canSwitch,
     required this.isBusy,
     required this.onTap,
@@ -80,6 +137,8 @@ class _Button extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final look = this.look;
+    final name = look?.school.name ?? allLabel;
     final isFull =
         MediaQuery.sizeOf(context).width >= MySchoolsDimensions.switcherFullMin;
     final radius = BorderRadius.circular(MySchoolsDimensions.switcherRadius);
@@ -88,9 +147,7 @@ class _Button extends StatelessWidget {
       container: true,
       button: canSwitch,
       enabled: active,
-      label: canSwitch
-          ? '${look.school.name}, ${l10n.msSwitchSchool}'
-          : look.school.name,
+      label: canSwitch ? '$name, ${l10n.msSwitchSchool}' : name,
       excludeSemantics: true,
       onTap: active ? onTap : null,
       child: Material(
@@ -129,6 +186,12 @@ class _Button extends StatelessWidget {
                           ),
                         ),
                       )
+                    else if (look == null)
+                      const Icon(
+                        Icons.apps_rounded,
+                        size: 20,
+                        color: AppColors.textOnDark,
+                      )
                     else
                       SchoolBadge(
                         look: look,
@@ -163,7 +226,7 @@ class _Button extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          look.shortName,
+          look?.shortName ?? allLabel,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: AppTextStyles.action.copyWith(
@@ -173,9 +236,9 @@ class _Button extends StatelessWidget {
             color: AppColors.textOnDark,
           ),
         ),
-        if (look.site.isNotEmpty)
+        if (look?.site case final site? when site.isNotEmpty)
           Text(
-            look.site,
+            site,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: AppTextStyles.caption.copyWith(

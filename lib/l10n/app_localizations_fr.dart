@@ -7783,6 +7783,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get statusAuthRequired => 'Reconnexion requise';
 
   @override
+  String get statusAccessRevoked => 'Accès retiré';
+
+  @override
   String get syncLastSyncJustNow => 'À l\'instant';
 
   @override
