@@ -29006,11 +29006,431 @@ abstract class AppLocalizations {
   /// **'Who came in, at what time, and the month\'s totals.'**
   String get accueilModuleHrPresenceDescription;
 
+  /// No description provided for @hrPresenceJustifyNotHere.
+  ///
+  /// In en, this message translates to:
+  /// **'This attendance record is not on this tablet yet. Connect it, then try again.'**
+  String get hrPresenceJustifyNotHere;
+
   /// No description provided for @hrPresenceEyebrow.
   ///
   /// In en, this message translates to:
   /// **'HR · Attendance'**
   String get hrPresenceEyebrow;
+
+  /// No description provided for @hrPresRegIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The prefect or vice-principal marks attendance from the tablet, in class or at the gate — even offline.'**
+  String get hrPresRegIntro;
+
+  /// No description provided for @hrPresRegEveryoneMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone is marked'**
+  String get hrPresRegEveryoneMarked;
+
+  /// No description provided for @hrPresRegMarkRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark the rest present'**
+  String get hrPresRegMarkRest;
+
+  /// No description provided for @hrPresRegViewArrivals.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrivals'**
+  String get hrPresRegViewArrivals;
+
+  /// No description provided for @hrPresRegViewList.
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed list'**
+  String get hrPresRegViewList;
+
+  /// No description provided for @hrPresRegViewA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'Display'**
+  String get hrPresRegViewA11y;
+
+  /// No description provided for @hrPresRegStatusA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by status'**
+  String get hrPresRegStatusA11y;
+
+  /// No description provided for @hrPresRegToMark.
+  ///
+  /// In en, this message translates to:
+  /// **'To mark'**
+  String get hrPresRegToMark;
+
+  /// No description provided for @hrPresRegArrived.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrived'**
+  String get hrPresRegArrived;
+
+  /// No description provided for @hrPresRegAbsents.
+  ///
+  /// In en, this message translates to:
+  /// **'Absent'**
+  String get hrPresRegAbsents;
+
+  /// No description provided for @hrPresRegTabCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} · {count}'**
+  String hrPresRegTabCount(String label, int count);
+
+  /// No description provided for @hrPresRegAllPresent.
+  ///
+  /// In en, this message translates to:
+  /// **'All present'**
+  String get hrPresRegAllPresent;
+
+  /// No description provided for @hrPresRegAllShort.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get hrPresRegAllShort;
+
+  /// No description provided for @hrPresRegMarkArrived.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrived'**
+  String get hrPresRegMarkArrived;
+
+  /// No description provided for @hrPresRegMarkArrivedLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrived · late'**
+  String get hrPresRegMarkArrivedLate;
+
+  /// No description provided for @hrPresRegMarkLateShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Late'**
+  String get hrPresRegMarkLateShort;
+
+  /// No description provided for @hrPresRegMarkAbsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Absent'**
+  String get hrPresRegMarkAbsent;
+
+  /// No description provided for @hrPresRegMarkArrivedA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark {name} as arrived'**
+  String hrPresRegMarkArrivedA11y(String name);
+
+  /// No description provided for @hrPresRegMarkArrivedLateA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark {name} as arrived, late'**
+  String hrPresRegMarkArrivedLateA11y(String name);
+
+  /// No description provided for @hrPresRegMarkAbsentA11y.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark {name} as absent'**
+  String hrPresRegMarkAbsentA11y(String name);
+
+  /// No description provided for @hrPresRegHintOnTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Marking someone now counts as on time. The time can then be corrected in the timeline.'**
+  String get hrPresRegHintOnTime;
+
+  /// No description provided for @hrPresRegHintLate.
+  ///
+  /// In en, this message translates to:
+  /// **'The grace period is over: marking someone now counts as late.'**
+  String get hrPresRegHintLate;
+
+  /// No description provided for @hrPresRegHintPast.
+  ///
+  /// In en, this message translates to:
+  /// **'On a past day, an arrival is recorded at the start time. It can then be corrected.'**
+  String get hrPresRegHintPast;
+
+  /// No description provided for @hrPresRegSwipeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe right: arrived · left: absent'**
+  String get hrPresRegSwipeHint;
+
+  /// No description provided for @hrPresRegDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All that is left is to validate the day’s report.'**
+  String get hrPresRegDoneBody;
+
+  /// No description provided for @hrPresRegBeforeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Before {time}'**
+  String hrPresRegBeforeStart(String time);
+
+  /// No description provided for @hrPresRegTolerated.
+  ///
+  /// In en, this message translates to:
+  /// **'Within the grace period'**
+  String get hrPresRegTolerated;
+
+  /// No description provided for @hrPresRegLateGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Late'**
+  String get hrPresRegLateGroup;
+
+  /// No description provided for @hrPresRegOnTime.
+  ///
+  /// In en, this message translates to:
+  /// **'On time'**
+  String get hrPresRegOnTime;
+
+  /// No description provided for @hrPresRegLateBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Late · {minutes} min'**
+  String hrPresRegLateBy(int minutes);
+
+  /// No description provided for @hrPresRegToJustify.
+  ///
+  /// In en, this message translates to:
+  /// **'to justify'**
+  String get hrPresRegToJustify;
+
+  /// No description provided for @hrPresRegJustifiedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'justified ({reason})'**
+  String hrPresRegJustifiedBy(String reason);
+
+  /// No description provided for @hrPresRegLeftAt.
+  ///
+  /// In en, this message translates to:
+  /// **'left {time}'**
+  String hrPresRegLeftAt(String time);
+
+  /// No description provided for @hrPresRegOnTablet.
+  ///
+  /// In en, this message translates to:
+  /// **'Still on the tablet'**
+  String get hrPresRegOnTablet;
+
+  /// No description provided for @hrPresRegFixTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct the time'**
+  String get hrPresRegFixTime;
+
+  /// No description provided for @hrPresRegDeparture.
+  ///
+  /// In en, this message translates to:
+  /// **'Departure time'**
+  String get hrPresRegDeparture;
+
+  /// No description provided for @hrPresRegPutBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Put back to mark'**
+  String get hrPresRegPutBack;
+
+  /// No description provided for @hrPresRegJustify.
+  ///
+  /// In en, this message translates to:
+  /// **'Justify'**
+  String get hrPresRegJustify;
+
+  /// No description provided for @hrPresRegNobodyYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has arrived yet. Arrivals appear here, in order.'**
+  String get hrPresRegNobodyYet;
+
+  /// No description provided for @hrPresRegNoAbsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody is absent for now.'**
+  String get hrPresRegNoAbsent;
+
+  /// No description provided for @hrPresRegAbsentJustified.
+  ///
+  /// In en, this message translates to:
+  /// **'Justified · {reason}'**
+  String hrPresRegAbsentJustified(String reason);
+
+  /// No description provided for @hrPresRegAbsentUnjustified.
+  ///
+  /// In en, this message translates to:
+  /// **'Unjustified · deducted from pay'**
+  String get hrPresRegAbsentUnjustified;
+
+  /// No description provided for @hrPresRegAbsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is absent'**
+  String hrPresRegAbsentTitle(String name);
+
+  /// No description provided for @hrPresRegAbsentQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Is the absence justified?'**
+  String get hrPresRegAbsentQuestion;
+
+  /// No description provided for @hrPresRegAbsentWithReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Justified absence: nothing deducted from pay.'**
+  String get hrPresRegAbsentWithReason;
+
+  /// No description provided for @hrPresRegAbsentNoReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a reason, the absence is unjustified: it counts in the month’s deduction. A reason can still be added until the month is closed.'**
+  String get hrPresRegAbsentNoReason;
+
+  /// No description provided for @hrPresRegConfirmUnjustified.
+  ///
+  /// In en, this message translates to:
+  /// **'Absent · unjustified'**
+  String get hrPresRegConfirmUnjustified;
+
+  /// No description provided for @hrPresRegConfirmJustified.
+  ///
+  /// In en, this message translates to:
+  /// **'Absent · justified'**
+  String get hrPresRegConfirmJustified;
+
+  /// No description provided for @hrPresRegToastPresent.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · present'**
+  String hrPresRegToastPresent(String name);
+
+  /// No description provided for @hrPresRegToastLate.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · late'**
+  String hrPresRegToastLate(String name);
+
+  /// No description provided for @hrPresRegToastAbsent.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · absent'**
+  String hrPresRegToastAbsent(String name);
+
+  /// No description provided for @hrPresRegToastCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · to mark'**
+  String hrPresRegToastCleared(String name);
+
+  /// No description provided for @hrPresRegToastArrivedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrived at {time}'**
+  String hrPresRegToastArrivedAt(String time);
+
+  /// No description provided for @hrPresRegToastUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get hrPresRegToastUndo;
+
+  /// No description provided for @hrPresRegColAgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Agent · times'**
+  String get hrPresRegColAgent;
+
+  /// No description provided for @hrPresRegColStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get hrPresRegColStatus;
+
+  /// No description provided for @hrPresRegColLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Lateness · justification'**
+  String get hrPresRegColLate;
+
+  /// No description provided for @hrPresRegLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a status (tap again to clear it):'**
+  String get hrPresRegLegend;
+
+  /// No description provided for @hrPresRegHourlyBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'CONTRACT · H'**
+  String get hrPresRegHourlyBadge;
+
+  /// No description provided for @hrPresRegHourly.
+  ///
+  /// In en, this message translates to:
+  /// **'contract'**
+  String get hrPresRegHourly;
+
+  /// No description provided for @hrPresRegNotMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not marked'**
+  String get hrPresRegNotMarked;
+
+  /// No description provided for @hrPresRegRowJustified.
+  ///
+  /// In en, this message translates to:
+  /// **'Justified · {reason}'**
+  String hrPresRegRowJustified(String reason);
+
+  /// No description provided for @hrPresRegRowUnjustified.
+  ///
+  /// In en, this message translates to:
+  /// **'Unjustified'**
+  String get hrPresRegRowUnjustified;
+
+  /// No description provided for @hrPresRegLatePlus.
+  ///
+  /// In en, this message translates to:
+  /// **'+{minutes} min'**
+  String hrPresRegLatePlus(int minutes);
+
+  /// No description provided for @hrPresRegAddDeparture.
+  ///
+  /// In en, this message translates to:
+  /// **'departure'**
+  String get hrPresRegAddDeparture;
+
+  /// No description provided for @hrPresRegNoContract.
+  ///
+  /// In en, this message translates to:
+  /// **'No contract on this day'**
+  String get hrPresRegNoContract;
+
+  /// No description provided for @hrPresRegShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all'**
+  String get hrPresRegShowAll;
+
+  /// No description provided for @hrPresRegPageSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff per page'**
+  String get hrPresRegPageSize;
+
+  /// No description provided for @hrPresRegValidatedCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{present} present, {late} late, {absent} absent'**
+  String hrPresRegValidatedCounts(int present, int late, int absent);
 
   /// No description provided for @hrPresenceRegisterSubtitle.
   ///

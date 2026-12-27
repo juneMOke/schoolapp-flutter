@@ -24,6 +24,12 @@ void showStaffAttendanceNotice(
       AppSnackBar.showWarning(context, l10n.staffAttendanceForbidden);
     case StaffAttendanceNoticeKind.writeFailed:
       AppSnackBar.showError(context, l10n.presenceMarkToastWriteFailed);
+    case StaffAttendanceNoticeKind.markedPresent:
+      AppSnackBar.showSuccess(context, l10n.hrPresRegToastPresent(name));
+    case StaffAttendanceNoticeKind.markedLate:
+      AppSnackBar.showSuccess(context, l10n.hrPresRegToastLate(name));
+    case StaffAttendanceNoticeKind.markedAbsent:
+      AppSnackBar.showSuccess(context, l10n.hrPresRegToastAbsent(name));
     case StaffAttendanceNoticeKind.remainingMarked:
       AppSnackBar.showSuccess(
         context,

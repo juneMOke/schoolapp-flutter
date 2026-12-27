@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/core/offline/id_generator.dart';
@@ -13,6 +14,7 @@ import 'package:school_app_flutter/features/staff/data/local/staff_attendance_sy
 import 'package:school_app_flutter/features/staff/data/local/staff_attendance_write_dao.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_contract_dao.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_member_dao.dart';
+import 'package:school_app_flutter/features/staff/data/local/staff_register_view_store.dart';
 import 'package:school_app_flutter/features/staff/data/repositories/staff_attendance_repository_impl.dart';
 import 'package:school_app_flutter/features/staff/data/repositories/staff_local_writer.dart';
 import 'package:school_app_flutter/features/staff/data/sync/staff_attendance_gesture_outbox_handler.dart';
@@ -116,6 +118,7 @@ void registerStaffAttendance(GetIt getIt) {
       load: getIt<LoadStaffAttendanceUseCase>(),
       signals: getIt<StaffSyncSignals>(),
       commands: getIt<StaffAttendanceCommands>(),
+      viewStore: StaffRegisterViewStore(getIt<FlutterSecureStorage>()),
     ),
   );
 

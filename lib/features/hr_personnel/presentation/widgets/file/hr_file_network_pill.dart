@@ -18,7 +18,7 @@ class HrFileNetworkPill extends StatelessWidget {
   /// qui cette pastille est la seule annonce de la page.
   final int failed;
   final bool selected;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   const HrFileNetworkPill({
     super.key,

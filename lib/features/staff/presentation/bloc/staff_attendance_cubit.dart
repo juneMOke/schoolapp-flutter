@@ -13,6 +13,7 @@ import 'package:school_app_flutter/features/staff/presentation/bloc/staff_attend
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_sync_signals.dart';
 import 'package:school_app_flutter/core/components/controls/collection_view_mode.dart';
 import 'package:school_app_flutter/core/presence/domain/presence_status.dart';
+import 'package:school_app_flutter/features/staff/data/local/staff_register_view_store.dart';
 
 /// Le registre du Pointage (RH · Présences ▸ Registre) : lecture locale,
 /// filtres en mémoire, gestes en file d'envoi.
@@ -25,9 +26,14 @@ class StaffAttendanceCubit extends Cubit<StaffAttendanceState>
   final StaffSyncSignals _signals;
   final StaffAttendanceCommands commands;
   final DateTime Function() _now;
+  final StaffRegisterViewStore? _viewStore;
   void Function()? _unwatch;
   int _seq = 0;
   int _readSeq = 0;
+
+  /// L'affichage que l'adresse impose, et celui que la tablette retient.
+  CollectionViewMode? _addressView;
+  CollectionViewMode? _rememberedView;
 
   final _edited = PresenceEditedDays();
 
@@ -39,9 +45,11 @@ class StaffAttendanceCubit extends Cubit<StaffAttendanceState>
     required StaffSyncSignals signals,
     required this.commands,
     DateTime Function() now = DateTime.now,
+    StaffRegisterViewStore? viewStore,
   }) : _load = load,
        _signals = signals,
        _now = now,
+       _viewStore = viewStore,
        super(_initial(now()));
 
   static StaffAttendanceState _initial(DateTime now) {
@@ -56,6 +64,8 @@ class StaffAttendanceCubit extends Cubit<StaffAttendanceState>
   Future<void> load() async {
     emit(state.copyWith(load: StaffAttendanceLoad.loading, clearFailure: true));
     _unwatch ??= _signals.watch(() => unawaited(refresh()));
+    await _recallView();
+    if (isClosed) return;
     await _read(loading: true);
     if (isClosed) return;
     // Ce que la tablette sait s'affiche d'abord ; le réseau enrichit ensuite.
@@ -177,8 +187,27 @@ class StaffAttendanceCubit extends Cubit<StaffAttendanceState>
 
   void resetDayFilters() => emit(state.copyWith(dayQuery: StaffDayQuery.none));
 
+  /// Un affichage choisi à l'écran : la tablette le retient.
   void setViewMode(CollectionViewMode mode) {
+    _rememberedView = mode;
+    unawaited(_viewStore?.write(mode));
     if (mode != state.viewMode) emit(state.copyWith(viewMode: mode));
+  }
+
+  /// L'affichage demandé par l'adresse ; `null` : celui que la tablette
+  /// retient, « Arrivées » à défaut. Un lien ouvert ne change pas la
+  /// préférence.
+  void showViewMode(CollectionViewMode? mode) {
+    _addressView = mode;
+    final shown = mode ?? _rememberedView ?? CollectionViewMode.grid;
+    if (shown != state.viewMode) emit(state.copyWith(viewMode: shown));
+  }
+
+  Future<void> _recallView() async {
+    final stored = await _viewStore?.read();
+    if (isClosed || stored == null || _rememberedView != null) return;
+    _rememberedView = stored;
+    showViewMode(_addressView);
   }
 
   // ── Gestes ────────────────────────────────────────────────────────────

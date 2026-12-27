@@ -11,12 +11,13 @@ import 'package:school_app_flutter/features/staff/presentation/bloc/staff_attend
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_attendance_state.dart';
 
 /// Le jour et les filtres du registre tenus dans l'adresse :
-/// `?jour=2026-10-21&vue=grid&categorie=teacher&statut=absent`. F5 rouvre le
+/// `?jour=2026-10-21&vue=list&categorie=teacher&statut=absent`. F5 rouvre le
 /// même jour, un lien partagé aussi, Précédent revient au jour d'avant.
 ///
 /// La recherche n'y va pas : chaque frappe serait une entrée d'historique.
-/// Les valeurs par défaut (dernier jour ouvré, liste, tout le personnel)
-/// laissent l'adresse nue.
+/// Les valeurs par défaut (dernier jour ouvré, Arrivées, tout le personnel)
+/// laissent l'adresse nue ; sans `vue`, l'écran s'ouvre sur l'affichage que la
+/// tablette retient.
 class HrRegisterLocation extends StatelessWidget {
   static const dayParam = 'jour';
   static const viewParam = 'vue';
@@ -45,10 +46,7 @@ class HrRegisterLocation extends StatelessWidget {
       current: _current,
       onLocation: (values) {
         cubit
-          ..setViewMode(
-            _byName(CollectionViewMode.values, values[viewParam]) ??
-                CollectionViewMode.list,
-          )
+          ..showViewMode(_byName(CollectionViewMode.values, values[viewParam]))
           ..setDayCategory(_byName(StaffCategory.values, values[categoryParam]))
           ..setDayStatus(_byName(PresenceStatus.values, values[statusParam]));
         final day = values[dayParam];
@@ -60,7 +58,7 @@ class HrRegisterLocation extends StatelessWidget {
 
   Map<String, String?> get _current => {
     dayParam: state.isToday ? null : state.day,
-    viewParam: state.viewMode == CollectionViewMode.list
+    viewParam: state.viewMode == CollectionViewMode.grid
         ? null
         : state.viewMode.name,
     categoryParam: state.dayQuery.category?.name,

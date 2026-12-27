@@ -276,6 +276,19 @@ class AppBreakpoints {
   // Bandeau du récapitulatif des présences : ses cinq tuiles en ligne
   // au-delà, deux par ligne en deçà.
   static const double hrPresenceRecapTilesInRowMin = 840.0;
+
+  /// RH · Présences ▸ Registre, vue Arrivées : « À pointer » et la chronologie
+  /// côte à côte dès que chacune garde ~470 dp ; en deçà, des onglets.
+  static const double hrRegisterTwoColumnsMin = 960.0;
+
+  /// RH · Présences ▸ Registre : en deçà, lignes de téléphone (boutons
+  /// réduits, glisser pour pointer).
+  static const double hrRegisterPhoneMax = 760.0;
+
+  /// RH · Présences ▸ Registre, jour validé : au-delà, l'envoi et « Rouvrir »
+  /// se tiennent à droite du texte.
+  static const double hrRegisterValidatedRowMin = 640.0;
+
   // Composition des classes — vue répartie.
   // Bandeau de synthèse : au-delà, KPI et basculeur sur une même ligne ;
   // en deçà, le basculeur passe dessous.

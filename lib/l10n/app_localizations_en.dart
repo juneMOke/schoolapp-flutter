@@ -18536,7 +18536,262 @@ class AppLocalizationsEn extends AppLocalizations {
       'Who came in, at what time, and the month\'s totals.';
 
   @override
+  String get hrPresenceJustifyNotHere =>
+      'This attendance record is not on this tablet yet. Connect it, then try again.';
+
+  @override
   String get hrPresenceEyebrow => 'HR · Attendance';
+
+  @override
+  String get hrPresRegIntro =>
+      'The prefect or vice-principal marks attendance from the tablet, in class or at the gate — even offline.';
+
+  @override
+  String get hrPresRegEveryoneMarked => 'Everyone is marked';
+
+  @override
+  String get hrPresRegMarkRest => 'Mark the rest present';
+
+  @override
+  String get hrPresRegViewArrivals => 'Arrivals';
+
+  @override
+  String get hrPresRegViewList => 'Detailed list';
+
+  @override
+  String get hrPresRegViewA11y => 'Display';
+
+  @override
+  String get hrPresRegStatusA11y => 'Filter by status';
+
+  @override
+  String get hrPresRegToMark => 'To mark';
+
+  @override
+  String get hrPresRegArrived => 'Arrived';
+
+  @override
+  String get hrPresRegAbsents => 'Absent';
+
+  @override
+  String hrPresRegTabCount(String label, int count) {
+    return '$label · $count';
+  }
+
+  @override
+  String get hrPresRegAllPresent => 'All present';
+
+  @override
+  String get hrPresRegAllShort => 'All';
+
+  @override
+  String get hrPresRegMarkArrived => 'Arrived';
+
+  @override
+  String get hrPresRegMarkArrivedLate => 'Arrived · late';
+
+  @override
+  String get hrPresRegMarkLateShort => 'Late';
+
+  @override
+  String get hrPresRegMarkAbsent => 'Absent';
+
+  @override
+  String hrPresRegMarkArrivedA11y(String name) {
+    return 'Mark $name as arrived';
+  }
+
+  @override
+  String hrPresRegMarkArrivedLateA11y(String name) {
+    return 'Mark $name as arrived, late';
+  }
+
+  @override
+  String hrPresRegMarkAbsentA11y(String name) {
+    return 'Mark $name as absent';
+  }
+
+  @override
+  String get hrPresRegHintOnTime =>
+      'Marking someone now counts as on time. The time can then be corrected in the timeline.';
+
+  @override
+  String get hrPresRegHintLate =>
+      'The grace period is over: marking someone now counts as late.';
+
+  @override
+  String get hrPresRegHintPast =>
+      'On a past day, an arrival is recorded at the start time. It can then be corrected.';
+
+  @override
+  String get hrPresRegSwipeHint => 'Swipe right: arrived · left: absent';
+
+  @override
+  String get hrPresRegDoneBody =>
+      'All that is left is to validate the day’s report.';
+
+  @override
+  String hrPresRegBeforeStart(String time) {
+    return 'Before $time';
+  }
+
+  @override
+  String get hrPresRegTolerated => 'Within the grace period';
+
+  @override
+  String get hrPresRegLateGroup => 'Late';
+
+  @override
+  String get hrPresRegOnTime => 'On time';
+
+  @override
+  String hrPresRegLateBy(int minutes) {
+    return 'Late · $minutes min';
+  }
+
+  @override
+  String get hrPresRegToJustify => 'to justify';
+
+  @override
+  String hrPresRegJustifiedBy(String reason) {
+    return 'justified ($reason)';
+  }
+
+  @override
+  String hrPresRegLeftAt(String time) {
+    return 'left $time';
+  }
+
+  @override
+  String get hrPresRegOnTablet => 'Still on the tablet';
+
+  @override
+  String get hrPresRegFixTime => 'Correct the time';
+
+  @override
+  String get hrPresRegDeparture => 'Departure time';
+
+  @override
+  String get hrPresRegPutBack => 'Put back to mark';
+
+  @override
+  String get hrPresRegJustify => 'Justify';
+
+  @override
+  String get hrPresRegNobodyYet =>
+      'Nobody has arrived yet. Arrivals appear here, in order.';
+
+  @override
+  String get hrPresRegNoAbsent => 'Nobody is absent for now.';
+
+  @override
+  String hrPresRegAbsentJustified(String reason) {
+    return 'Justified · $reason';
+  }
+
+  @override
+  String get hrPresRegAbsentUnjustified => 'Unjustified · deducted from pay';
+
+  @override
+  String hrPresRegAbsentTitle(String name) {
+    return '$name is absent';
+  }
+
+  @override
+  String get hrPresRegAbsentQuestion => 'Is the absence justified?';
+
+  @override
+  String get hrPresRegAbsentWithReason =>
+      'Justified absence: nothing deducted from pay.';
+
+  @override
+  String get hrPresRegAbsentNoReason =>
+      'Without a reason, the absence is unjustified: it counts in the month’s deduction. A reason can still be added until the month is closed.';
+
+  @override
+  String get hrPresRegConfirmUnjustified => 'Absent · unjustified';
+
+  @override
+  String get hrPresRegConfirmJustified => 'Absent · justified';
+
+  @override
+  String hrPresRegToastPresent(String name) {
+    return '$name · present';
+  }
+
+  @override
+  String hrPresRegToastLate(String name) {
+    return '$name · late';
+  }
+
+  @override
+  String hrPresRegToastAbsent(String name) {
+    return '$name · absent';
+  }
+
+  @override
+  String hrPresRegToastCleared(String name) {
+    return '$name · to mark';
+  }
+
+  @override
+  String hrPresRegToastArrivedAt(String time) {
+    return 'Arrived at $time';
+  }
+
+  @override
+  String get hrPresRegToastUndo => 'Undo';
+
+  @override
+  String get hrPresRegColAgent => 'Agent · times';
+
+  @override
+  String get hrPresRegColStatus => 'Status';
+
+  @override
+  String get hrPresRegColLate => 'Lateness · justification';
+
+  @override
+  String get hrPresRegLegend => 'Tap a status (tap again to clear it):';
+
+  @override
+  String get hrPresRegHourlyBadge => 'CONTRACT · H';
+
+  @override
+  String get hrPresRegHourly => 'contract';
+
+  @override
+  String get hrPresRegNotMarked => 'Not marked';
+
+  @override
+  String hrPresRegRowJustified(String reason) {
+    return 'Justified · $reason';
+  }
+
+  @override
+  String get hrPresRegRowUnjustified => 'Unjustified';
+
+  @override
+  String hrPresRegLatePlus(int minutes) {
+    return '+$minutes min';
+  }
+
+  @override
+  String get hrPresRegAddDeparture => 'departure';
+
+  @override
+  String get hrPresRegNoContract => 'No contract on this day';
+
+  @override
+  String get hrPresRegShowAll => 'Show all';
+
+  @override
+  String get hrPresRegPageSize => 'Staff per page';
+
+  @override
+  String hrPresRegValidatedCounts(int present, int late, int absent) {
+    return '$present present, $late late, $absent absent';
+  }
 
   @override
   String get hrPresenceRegisterSubtitle =>

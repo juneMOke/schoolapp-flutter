@@ -18645,7 +18645,286 @@ class AppLocalizationsFr extends AppLocalizations {
       'Qui est venu, à quelle heure, et les totaux du mois.';
 
   @override
+  String get hrPresenceJustifyNotHere =>
+      'Ce pointage n’est pas encore sur cette tablette. Connectez-la, puis réessayez.';
+
+  @override
   String get hrPresenceEyebrow => 'RH · Présences';
+
+  @override
+  String get hrPresRegIntro =>
+      'Le préfet ou le censeur pointe depuis la tablette, en classe ou à l’accueil — même sans réseau.';
+
+  @override
+  String get hrPresRegEveryoneMarked => 'Tout le monde est pointé';
+
+  @override
+  String get hrPresRegMarkRest => 'Marquer les restants présents';
+
+  @override
+  String get hrPresRegViewArrivals => 'Arrivées';
+
+  @override
+  String get hrPresRegViewList => 'Liste détaillée';
+
+  @override
+  String get hrPresRegViewA11y => 'Affichage';
+
+  @override
+  String get hrPresRegStatusA11y => 'Filtrer par statut';
+
+  @override
+  String get hrPresRegToMark => 'À pointer';
+
+  @override
+  String get hrPresRegArrived => 'Arrivés';
+
+  @override
+  String get hrPresRegAbsents => 'Absents';
+
+  @override
+  String hrPresRegTabCount(String label, int count) {
+    return '$label · $count';
+  }
+
+  @override
+  String get hrPresRegAllPresent => 'Tous présents';
+
+  @override
+  String get hrPresRegAllShort => 'Tous';
+
+  @override
+  String get hrPresRegMarkArrived => 'Arrivé';
+
+  @override
+  String get hrPresRegMarkArrivedLate => 'Arrivé · en retard';
+
+  @override
+  String get hrPresRegMarkLateShort => 'Retard';
+
+  @override
+  String get hrPresRegMarkAbsent => 'Absent';
+
+  @override
+  String hrPresRegMarkArrivedA11y(String name) {
+    return 'Pointer l’arrivée de $name';
+  }
+
+  @override
+  String hrPresRegMarkArrivedLateA11y(String name) {
+    return 'Pointer l’arrivée de $name, en retard';
+  }
+
+  @override
+  String hrPresRegMarkAbsentA11y(String name) {
+    return 'Marquer $name absent';
+  }
+
+  @override
+  String get hrPresRegHintOnTime =>
+      'Une arrivée maintenant compte à l’heure. L’heure se corrige ensuite dans la chronologie.';
+
+  @override
+  String get hrPresRegHintLate =>
+      'La tolérance est passée : une arrivée maintenant compte en retard.';
+
+  @override
+  String get hrPresRegHintPast =>
+      'Un jour passé, l’arrivée est inscrite à l’heure de début. Elle se corrige ensuite.';
+
+  @override
+  String get hrPresRegSwipeHint =>
+      'Glissez à droite : arrivé · à gauche : absent';
+
+  @override
+  String get hrPresRegDoneBody =>
+      'Il ne reste qu’à valider le rapport du jour.';
+
+  @override
+  String hrPresRegBeforeStart(String time) {
+    return 'Avant $time';
+  }
+
+  @override
+  String get hrPresRegTolerated => 'Dans la tolérance';
+
+  @override
+  String get hrPresRegLateGroup => 'En retard';
+
+  @override
+  String get hrPresRegOnTime => 'À l’heure';
+
+  @override
+  String hrPresRegLateBy(int minutes) {
+    return 'En retard · $minutes min';
+  }
+
+  @override
+  String get hrPresRegToJustify => 'à justifier';
+
+  @override
+  String hrPresRegJustifiedBy(String reason) {
+    return 'justifié ($reason)';
+  }
+
+  @override
+  String hrPresRegLeftAt(String time) {
+    return 'départ $time';
+  }
+
+  @override
+  String get hrPresRegOnTablet => 'Encore sur la tablette';
+
+  @override
+  String get hrPresRegFixTime => 'Corriger l’heure';
+
+  @override
+  String get hrPresRegDeparture => 'Heure de départ';
+
+  @override
+  String get hrPresRegPutBack => 'Remettre à pointer';
+
+  @override
+  String get hrPresRegJustify => 'Justifier';
+
+  @override
+  String get hrPresRegNobodyYet =>
+      'Personne n’est encore arrivé. Les arrivées s’affichent ici, dans l’ordre.';
+
+  @override
+  String get hrPresRegNoAbsent => 'Aucun absent pour l’instant.';
+
+  @override
+  String hrPresRegAbsentJustified(String reason) {
+    return 'Justifiée · $reason';
+  }
+
+  @override
+  String get hrPresRegAbsentUnjustified =>
+      'Non justifiée · retenue sur la paie';
+
+  @override
+  String hrPresRegAbsentTitle(String name) {
+    return '$name est absent';
+  }
+
+  @override
+  String get hrPresRegAbsentQuestion => 'L’absence est-elle justifiée ?';
+
+  @override
+  String get hrPresRegAbsentWithReason =>
+      'Absence justifiée : pas de retenue sur la paie.';
+
+  @override
+  String get hrPresRegAbsentNoReason =>
+      'Sans motif, l’absence est non justifiée : elle compte dans la retenue du mois. Un motif peut encore être ajouté jusqu’à la clôture.';
+
+  @override
+  String get hrPresRegConfirmUnjustified => 'Absent · non justifié';
+
+  @override
+  String get hrPresRegConfirmJustified => 'Absent · justifié';
+
+  @override
+  String hrPresRegToastPresent(String name) {
+    return '$name · présent';
+  }
+
+  @override
+  String hrPresRegToastLate(String name) {
+    return '$name · en retard';
+  }
+
+  @override
+  String hrPresRegToastAbsent(String name) {
+    return '$name · absent';
+  }
+
+  @override
+  String hrPresRegToastCleared(String name) {
+    return '$name · à pointer';
+  }
+
+  @override
+  String hrPresRegToastArrivedAt(String time) {
+    return 'Arrivée à $time';
+  }
+
+  @override
+  String get hrPresRegToastUndo => 'Annuler';
+
+  @override
+  String get hrPresRegColAgent => 'Agent · heures';
+
+  @override
+  String get hrPresRegColStatus => 'Statut';
+
+  @override
+  String get hrPresRegColLate => 'Retard · justification';
+
+  @override
+  String get hrPresRegLegend =>
+      'Touchez un statut (retouchez-le pour l’effacer) :';
+
+  @override
+  String get hrPresRegHourlyBadge => 'VAC · H';
+
+  @override
+  String get hrPresRegHourly => 'vacataire';
+
+  @override
+  String get hrPresRegNotMarked => 'Non pointé';
+
+  @override
+  String hrPresRegRowJustified(String reason) {
+    return 'Justifié · $reason';
+  }
+
+  @override
+  String get hrPresRegRowUnjustified => 'Non justifié';
+
+  @override
+  String hrPresRegLatePlus(int minutes) {
+    return '+$minutes min';
+  }
+
+  @override
+  String get hrPresRegAddDeparture => 'départ';
+
+  @override
+  String get hrPresRegNoContract => 'Sans contrat ce jour-là';
+
+  @override
+  String get hrPresRegShowAll => 'Tout afficher';
+
+  @override
+  String get hrPresRegPageSize => 'Agents par page';
+
+  @override
+  String hrPresRegValidatedCounts(int present, int late, int absent) {
+    String _temp0 = intl.Intl.pluralLogic(
+      present,
+      locale: localeName,
+      other: '$present présents',
+      one: '1 présent',
+      zero: '0 présent',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      late,
+      locale: localeName,
+      other: '$late retards',
+      one: '1 retard',
+      zero: '0 retard',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      absent,
+      locale: localeName,
+      other: '$absent absents',
+      one: '1 absent',
+      zero: '0 absent',
+    );
+    return '$_temp0, $_temp1, $_temp2';
+  }
 
   @override
   String get hrPresenceRegisterSubtitle =>

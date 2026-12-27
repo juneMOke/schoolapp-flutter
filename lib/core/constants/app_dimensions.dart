@@ -1606,6 +1606,24 @@ class AppDimensions {
   /// sur tout un poste — l'action se range à sa droite.
   static const hrPresenceInsightTextMaxWidth = 560.0;
 
+  // RH · Présences v2 — Registre du jour.
+  static const double hrPresRegRing = 64;
+  static const double hrPresRegRingStroke = 7;
+  static const double hrPresRegAvatar = 40;
+  static const double hrPresRegAvatarSmall = 32;
+  static const double hrPresRegHourWidth = 48;
+  static const double hrPresRegDot = 12;
+  static const double hrPresRegSyncDot = 7;
+  static const double hrPresRegSearchWidth = 264;
+  static const double hrPresRegAbsentWidth = 440;
+  static const double hrPresRegToastWidth = 420;
+  static const Duration hrPresRegToastDuration = Duration(milliseconds: 4500);
+  static const double hrPresRegSwipeThreshold = 90;
+  static const double hrPresRegDoneMedallion = 56;
+  static const double hrPresRegStatusColumn = 272;
+  static const double hrPresRegDayFont = 18;
+  static const double hrPresRegHoursStepper = 168;
+
   // ── Saisie des notes — par cours ─────────────────────────────────────────
   static const coteCourseRail = 250.0;
   static const coteCourseStats = 300.0;

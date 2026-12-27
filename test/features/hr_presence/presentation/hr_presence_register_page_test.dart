@@ -4,16 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_attendance_record.dart';
-import 'package:school_app_flutter/core/components/cards/eteelo_panel_card.dart';
-import 'package:school_app_flutter/core/components/tables/eteelo_column_table.dart';
-import 'package:school_app_flutter/core/components/tables/eteelo_results_frame.dart';
-import 'package:school_app_flutter/core/theme/listing_tones.dart';
-import 'package:school_app_flutter/features/staff/presentation/widgets/filters/staff_search_toolbar.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
-import 'package:school_app_flutter/core/presence/presentation/widgets/presence_day_banner.dart';
-import 'package:school_app_flutter/core/presence/presentation/widgets/presence_day_banner_parts.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/register_day_parts.dart';
 import 'package:school_app_flutter/core/components/controls/collection_view_mode.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_event.dart';
@@ -28,8 +22,10 @@ import 'package:school_app_flutter/features/staff/domain/usecases/staff_attendan
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_attendance_commands.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_attendance_cubit.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_sync_signals.dart';
-import 'package:school_app_flutter/features/staff/presentation/widgets/attendance/register/staff_attendance_card.dart';
-import 'package:school_app_flutter/features/staff/presentation/widgets/attendance/register/staff_attendance_row.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/arrivals_timeline.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/register_banner.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/register_list_row.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/to_mark_row.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 import '../../../test_helpers/reference_formats.dart';
@@ -73,6 +69,7 @@ void main() {
   );
 
   late GoRouter router;
+  final saved = <List<StaffAttendanceRecord>>[];
 
   /// Monte l'écran. [permissions] : `null` monte sans session (la porte
   /// laisse tout passer). [location] : monté sous un routeur, à cette adresse.
@@ -81,10 +78,16 @@ void main() {
     List<String>? permissions,
     String? location,
     StaffAttendanceSnapshot? data,
+    DateTime Function()? clock,
   }) async {
+    final now = clock ?? () => DateTime(2026, 9, 29, 7, 35);
+    saved.clear();
     final load = _MockLoad();
     final save = _MockSave();
-    when(() => save(any())).thenAnswer((_) async => const Right(unit));
+    when(() => save(any())).thenAnswer((call) async {
+      saved.add(call.positionalArguments.first as List<StaffAttendanceRecord>);
+      return const Right(unit);
+    });
     final signals = _MockSignals();
     when(() => signals.watch(any())).thenReturn(() {});
     when(() => signals.pull()).thenAnswer((_) async {});
@@ -101,14 +104,14 @@ void main() {
         save: save,
         gesture: _MockGesture(),
         settings: _MockSettings(),
-        now: () => DateTime(2026, 9, 29, 7, 35),
+        now: now,
       ),
-      now: () => DateTime(2026, 9, 29, 7, 35),
+      now: now,
     );
     addTearDown(cubit.close);
     Widget screen = BlocProvider.value(
       value: cubit..load(),
-      child: const HrPresenceRegisterScreen(),
+      child: HrPresenceRegisterScreen(now: now),
     );
     if (permissions != null) {
       final auth = _MockAuthBloc();
@@ -154,48 +157,103 @@ void main() {
 
   String address() => router.routerDelegate.currentConfiguration.uri.toString();
 
-  testWidgets(
-    'le registre seul, en liste par défaut, sans les onglets du Pointage',
-    (tester) async {
-      await pump(tester);
+  Future<void> showList(WidgetTester tester) async {
+    await tester.ensureVisible(find.text('Liste détaillée'));
+    await tester.tap(find.text('Liste détaillée'));
+    await tester.pumpAndSettle();
+  }
 
-      expect(find.byType(StaffAttendanceRow), findsNWidgets(2));
-      expect(find.byType(StaffAttendanceCard), findsNothing);
-      expect(
-        find.textContaining('Le préfet ou le censeur pointe'),
-        findsOneWidget,
-      );
-      expect(find.text('Fiche mensuelle'), findsNothing);
-      expect(find.text('Récapitulatif du mois'), findsNothing);
-    },
-  );
-
-  testAtReferenceFormats('le registre en cartes tient', (tester, format) async {
+  testWidgets('la file d\'arrivée d\'abord, deux colonnes sur un poste', (
+    tester,
+  ) async {
+    setTestWindow(tester, const Size(1280, 900));
     await pump(tester);
-    await tester.ensureVisible(find.text('Cartes'));
-    await tester.tap(find.text('Cartes'));
-    await tester.pump();
-    expect(find.byType(StaffAttendanceCard), findsWidgets);
-    // Le cadre des tables, et la carte de filtres commune.
-    expect(find.byType(EteeloResultsFrame), findsOneWidget);
+
+    expect(find.byType(ToMarkRow), findsNWidgets(2));
+    expect(find.byType(ArrivalsTimeline), findsOneWidget);
+    expect(find.byType(RegisterListRow), findsNothing);
+    expect(find.textContaining('Le préfet ou le censeur pointe'), findsOne);
+  });
+
+  testAtReferenceFormats('la file d\'arrivée tient', (tester, format) async {
+    await pump(tester);
+    expect(find.byType(ToMarkRow), findsWidgets);
     expect(
-      find.ancestor(
-        of: find.byType(StaffSearchToolbar),
-        matching: find.byType(EteeloPanelCard),
-      ),
-      findsOneWidget,
+      find.byType(ArrivalsTimeline),
+      format.size.width >= 1280 ? findsOneWidget : anything,
     );
   });
 
-  testAtReferenceFormats('le registre en liste tient', (tester, format) async {
+  testAtReferenceFormats('la liste détaillée tient', (tester, format) async {
     await pump(tester);
-    expect(find.byType(StaffAttendanceRow), findsWidgets);
-    // La table teintée des autres écrans, colonne de l'agent figée.
-    final table = tester.widget<EteeloColumnTable>(
-      find.byType(EteeloColumnTable),
-    );
-    expect(table.tone, ListingTones.table);
-    expect(table.frozenFirstColumn, isTrue);
+    await showList(tester);
+    expect(find.byType(RegisterListRow), findsWidgets);
+  });
+
+  testWidgets('à l\'heure puis en retard : le bouton « Arrivé » suit '
+      'l\'horloge', (tester) async {
+    setTestWindow(tester, const Size(1280, 900));
+    await pump(tester, clock: () => DateTime(2026, 9, 29, 7, 35));
+    expect(find.text('Arrivé'), findsNWidgets(2));
+
+    await pump(tester, clock: () => DateTime(2026, 9, 29, 7, 52));
+    expect(find.text('Arrivé · en retard'), findsNWidgets(2));
+    expect(find.textContaining('La tolérance est passée'), findsOneWidget);
+  });
+
+  testWidgets('« Absent » demande si l\'absence est justifiée ; fermer ne '
+      'pointe personne', (tester) async {
+    setTestWindow(tester, const Size(1280, 900));
+    await pump(tester);
+    await tester.tap(find.text('Absent').first);
+    await tester.pumpAndSettle();
+    expect(find.text('L’absence est-elle justifiée ?'), findsOneWidget);
+    await tester.tap(find.text('Annuler'));
+    await tester.pumpAndSettle();
+    expect(saved, isEmpty);
+  });
+
+  testWidgets('« Arrivé » pointe l\'agent et propose « Annuler »', (
+    tester,
+  ) async {
+    setTestWindow(tester, const Size(1280, 900));
+    await pump(tester);
+    await tester.tap(find.text('Arrivé').first);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(saved.single.single.status, PresenceStatus.present);
+    expect(find.text('Annuler'), findsOneWidget);
+    expect(find.text('Arrivée à 07:35'), findsOneWidget);
+
+    await tester.tap(find.text('Annuler'));
+    await tester.pumpAndSettle();
+    expect(saved.last.single.status, PresenceStatus.none);
+  });
+
+  testWidgets('au téléphone, glisser à droite pointe ; un petit glissé '
+      'revient', (tester) async {
+    setTestWindow(tester, const Size(360, 740));
+    await pump(tester);
+    final row = find.byType(ToMarkRow).first;
+    await tester.ensureVisible(row);
+    await tester.drag(row, const Offset(60, 0));
+    await tester.pumpAndSettle();
+    expect(saved, isEmpty);
+
+    await tester.drag(row, const Offset(140, 0));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(saved.single.single.status, PresenceStatus.present);
+  });
+
+  testWidgets('sans le droit d\'écrire, la file se lit et le geste dit '
+      'pourquoi', (tester) async {
+    setTestWindow(tester, const Size(1280, 900));
+    await pump(tester, permissions: [Perm.hrAttendanceRead.wire]);
+    expect(find.text('Tous présents'), findsNothing);
+    expect(find.text('Valider le rapport'), findsNothing);
+    await tester.tap(find.text('Arrivé').first);
+    await tester.pump();
+    expect(saved, isEmpty);
+    expect(find.byType(SnackBar), findsOneWidget);
   });
 
   group('l\'adresse', () {
@@ -205,13 +263,13 @@ void main() {
       final cubit = await pump(
         tester,
         location:
-            '/rh-presences/registre?jour=2026-09-25&vue=grid'
+            '/rh-presences/registre?jour=2026-09-25&vue=list'
             '&categorie=teacher&statut=none',
       );
       await tester.pumpAndSettle();
 
       expect(cubit.state.day, '2026-09-25');
-      expect(cubit.state.viewMode, CollectionViewMode.grid);
+      expect(cubit.state.viewMode, CollectionViewMode.list);
       expect(cubit.state.dayQuery.category, StaffCategory.teacher);
       expect(cubit.state.dayQuery.status, PresenceStatus.none);
     });
@@ -241,7 +299,7 @@ void main() {
       // Ruth est déjà pointée en retard ; pointer Didier touche le jour.
       final cubit = await pump(
         tester,
-        location: '/rh-presences/registre?vue=grid',
+        location: '/rh-presences/registre',
         data: StaffAttendanceSnapshot(
           members: snapshot.members,
           records: const {
@@ -262,12 +320,12 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.byType(StaffAttendanceCard).first);
-      await tester.tap(find.byType(StaffAttendanceCard).first);
+      await tester.ensureVisible(find.text('Arrivé').first);
+      await tester.tap(find.text('Arrivé').first);
       await tester.pumpAndSettle();
 
       // Ce que fait Précédent : l'adresse change, la route reste.
-      router.go('/rh-presences/registre?jour=2026-09-25&vue=grid');
+      router.go('/rh-presences/registre?jour=2026-09-25');
       await tester.pumpAndSettle();
       expect(
         find.text('Le rapport du mardi 29 septembre 2026 n\'est pas validé'),
@@ -277,18 +335,16 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(cubit.state.day, '2026-09-29');
-      expect(address(), '/rh-presences/registre?vue=grid');
+      expect(address(), '/rh-presences/registre');
     });
 
-    testWidgets('passer en cartes s\'inscrit dans l\'adresse', (tester) async {
+    testWidgets('passer en liste s\'inscrit dans l\'adresse', (tester) async {
       await pump(tester, location: '/rh-presences/registre');
       await tester.pumpAndSettle();
 
-      await tester.ensureVisible(find.text('Cartes'));
-      await tester.tap(find.text('Cartes'));
-      await tester.pumpAndSettle();
+      await showList(tester);
 
-      expect(address(), '/rh-presences/registre?vue=grid');
+      expect(address(), '/rh-presences/registre?vue=list');
     });
 
     testWidgets('changer de jour s\'inscrit ; « Aujourd\'hui » rend '
@@ -344,11 +400,11 @@ void main() {
       );
 
       final inBanner = find.descendant(
-        of: find.byType(PresenceDayBanner),
-        matching: find.byIcon(Icons.schedule),
+        of: find.byType(RegisterBanner),
+        matching: find.byIcon(Icons.wb_twilight),
       );
       expect(inBanner, findsOneWidget);
-      expect(find.byIcon(Icons.tune), findsNothing);
+      expect(find.byIcon(Icons.settings_outlined), findsNothing);
       await tester.tap(find.textContaining('tolérance'));
       await tester.pumpAndSettle();
       expect(find.byType(Dialog), findsNothing);
@@ -364,7 +420,7 @@ void main() {
         ],
       );
 
-      expect(find.byIcon(Icons.tune), findsOneWidget);
+      expect(find.byIcon(Icons.settings_outlined), findsOneWidget);
       await tester.tap(find.textContaining('tolérance'));
       await tester.pumpAndSettle();
       expect(find.byType(Dialog), findsOneWidget);
@@ -374,11 +430,11 @@ void main() {
   testWidgets('les flèches du jour offrent 48 dp au doigt', (tester) async {
     await pump(tester);
 
-    for (final button in tester.widgetList(find.byType(PresenceBannerButton))) {
+    for (final button in tester.widgetList(find.byType(RegisterBannerButton))) {
       final size = tester.getSize(find.byWidget(button));
       expect(size.width, greaterThanOrEqualTo(48));
       expect(size.height, greaterThanOrEqualTo(48));
     }
-    expect(find.byType(PresenceBannerButton), findsWidgets);
+    expect(find.byType(RegisterBannerButton), findsWidgets);
   });
 }
