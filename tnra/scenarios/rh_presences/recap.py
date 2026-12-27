@@ -1,14 +1,16 @@
 """Le Récapitulatif pour la paie (RP1 à RP19). En B, le parcours de clôture se
 joue dans l'ordre : trancher, clore, refuser, rouvrir."""
+import json
 import re
 import uuid
 from datetime import date
 
 from scenarios.rh_presences.gestes import (AUJOURDHUI, FICHE, RECAP, REGISTRE, api, arrive, cache, jeu, lisse, lit,
-                                           montre, nom, ouvrir, pointer_ailleurs, scene, sur_la_ligne, verrou_ailleurs,
+                                           montre, nom, ouvrir, pointer_ailleurs, poste, scene, sur_la_ligne, verrou_ailleurs,
                                            verrouille)
 
 PAGE, QUI = "presences-recap", "direction"
+PDF = b"%PDF-1.4\n1 0 obj<</Type/Catalog>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n"
 MOIS, DEBUT = AUJOURDHUI.strftime("%Y-%m"), AUJOURDHUI.replace(day=1)
 
 
@@ -154,6 +156,27 @@ def rp10(a):
                   {"status": "ABSENT", "justificationReason": "MALADIE"}):
         code, corps = pointer_ailleurs("mwamba", ligne, date(2026, 9, 11), "15:30")
         a.verifie(code == 422 and "MONTH_CLOSED" in str(corps), f"{ligne} : {code} {corps}")
+
+
+def _joindre(cle, jour, role="DIRECTION"):
+    """Une pièce déposée par un autre poste : (code, corps)."""
+    agent = jeu().rh.fixe(cle)
+    pointage = uuid.uuid5(uuid.UUID(agent), f"attendance:{jour}")
+    qui, borne = poste(role), uuid.uuid4().hex
+    fiche = json.dumps({"id": str(uuid.uuid4()), "authorId": qui["id"]})
+    corps = (f"--{borne}\r\nContent-Disposition: form-data; name=\"metadata\"\r\nContent-Type: application/json\r\n\r\n"
+             f"{fiche}\r\n--{borne}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"c.pdf\"\r\n"
+             f"Content-Type: application/pdf\r\n\r\n").encode() + PDF + f"\r\n--{borne}--\r\n".encode()
+    return api("POST", f"/sync/staff-attendance/{pointage}/documents", role=role,
+               brut=(corps, f"multipart/form-data; boundary={borne}"))
+
+
+@scene("B", "pièce jointe : refusée sur un mois clos, interdite sans le droit", PAGE, QUI, ecrit=True, ordre=12.5)
+def rj20(a):
+    code, corps = _joindre("bokele", date(2026, 9, 17))
+    a.verifie(code == 422 and "MONTH_CLOSED" in str(corps), f"Mois clos : {code} {corps}")
+    code, corps = _joindre("bokele", date(2026, 9, 17), role="ACCOUNTANT")
+    a.verifie(code == 403, f"Comptabilité : {code} {corps}")
 
 
 @scene("B", "rouvrir avec un motif, dans l'application", PAGE, QUI, ecrit=True, ordre=13)
@@ -306,6 +329,31 @@ def dr1(a):
     montre(a, "Réservé à la direction")
     cache(a, "Justifier")
     a.format("poste")
+
+
+def _montants(corps, chemin=""):
+    """Les montants servis : « …InCents » ou « amounts » qui portent une valeur."""
+    if isinstance(corps, dict):
+        for k, v in corps.items():
+            if v not in (None, [], {}) and (k.endswith("InCents") or k == "amounts"):
+                yield f"{chemin}/{k}"
+            yield from _montants(v, f"{chemin}/{k}")
+    elif isinstance(corps, list):
+        for v in corps:
+            yield from _montants(v, chemin)
+
+
+@scene("C", "aucun montant pour un compte sans droit à la paie", PAGE, QUI, ordre=95.5)
+def dr2(a):
+    agent = jeu().rh.fixe("mbala")
+    for role in ("ACADEMIC_ADMIN", "DISCIPLINE_SUPERVISOR"):
+        for chemin in ("/overview", "?from=2026-10-01&to=2026-10-30", f"/profiles?month={MOIS}",
+                       f"/staff/{agent}?month={MOIS}", f"/recap?month={MOIS}"):
+            code, corps = api("GET", f"/hr/attendance-stats{chemin}", role=role)
+            fuites = sorted(set(_montants(corps))) if code == 200 else []
+            a.verifie(code in (200, 403) and not fuites, f"{role} {chemin} : {code} {fuites}")
+    code, corps = api("GET", f"/hr/attendance-stats/recap?month={MOIS}")
+    a.verifie(any(_montants(corps)), "La direction ne reçoit aucun montant : le contrôle ne prouve rien.")
 
 
 @scene("C", "même taux, mêmes retards et absences pour septembre partout", PAGE, QUI, ordre=96)

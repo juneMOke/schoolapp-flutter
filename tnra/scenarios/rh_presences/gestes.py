@@ -103,24 +103,25 @@ def poste(role="DIRECTION"):
     return j.rh.connexion(j.DIRECTION if role == "DIRECTION" else j.COMPTES[role])
 
 
-def api(methode, chemin, corps=None, role="DIRECTION"):
+def api(methode, chemin, corps=None, role="DIRECTION", brut=None):
     """(code, corps) : un refus se lit, il n'arrête rien."""
-    r = urllib.request.Request(jeu().rh.API + chemin, None if corps is None else json.dumps(corps).encode(),
-                               method=methode, headers={"Content-Type": "application/json",
+    donnees, genre = brut or (None if corps is None else json.dumps(corps).encode(), "application/json")
+    r = urllib.request.Request(jeu().rh.API + chemin, donnees,
+                               method=methode, headers={"Content-Type": genre,
                                                         "Authorization": f"Bearer {poste(role)['jeton']}"})
     try:
         with urllib.request.urlopen(r, timeout=90) as rep:
-            brut = rep.read()
-            return rep.status, (json.loads(brut) if brut[:1] in (b"{", b"[") else brut)
+            lu = rep.read()
+            return rep.status, (json.loads(lu) if lu[:1] in (b"{", b"[") else lu)
     except urllib.error.HTTPError as e:
         if e.code == 401:
             poste.cache_clear()
-            return api(methode, chemin, corps, role)
+            return api(methode, chemin, corps, role, brut)
         try:
-            brut = e.read()
+            lu = e.read()
         except http.client.IncompleteRead as coupe:
-            brut = coupe.partial
-        return e.code, (json.loads(brut) if brut[:1] == b"{" else {})
+            lu = coupe.partial
+        return e.code, (json.loads(lu) if lu[:1] == b"{" else {})
 
 
 def pointer_ailleurs(cle, ligne, jour=AUJOURDHUI, heure="07:20", role="DIRECTION"):
