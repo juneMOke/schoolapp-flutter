@@ -440,7 +440,7 @@ void main() {
       expect(find.text('Clôturé, en attente du réseau'), findsOneWidget);
       expect(find.text('En attente d’envoi'), findsOneWidget);
       expect(said('Ouvrir la paie'), findsNothing);
-      expect(said('chiffres calculés sur cette tablette'), findsOneWidget);
+      expect(said('Chiffres calculés sur cette tablette'), findsOneWidget);
     });
 
     testWidgets('clos ici, en ligne : l\'envoi est en cours', (tester) async {

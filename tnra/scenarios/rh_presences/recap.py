@@ -77,11 +77,11 @@ def rp1(a):
 
 @scene("C", "retenue de chaque agent : salaire ÷ jours ouvrés × absences", PAGE, QUI, ordre=81)
 def rp2(a):
-    lignes = [l for l in _recap()["staff"] if l["absenceDeductionInCents"]]
+    recap = _recap()
+    jours, lignes = recap["workingDays"], [l for l in recap["staff"] if l["absenceDeductionInCents"]]
     a.verifie(lignes, "Aucune retenue en octobre : le jeu a changé.")
     _page(a, retenue="1")
     for l in lignes:
-        jours = l["workingDays"]
         attendu = (2 * l["baseInCents"] * l["unjustifiedAbsences"] + jours) // (2 * jours)
         a.verifie(attendu == l["absenceDeductionInCents"], f"{l['lastName']} : {l}, calcul {attendu}")
         montre(a, _montant(l["absenceDeductionInCents"], l["currency"]))
@@ -250,7 +250,9 @@ def rp13(a):
     montre(a, "Aucun agent trouvé")
     _page(a)
     a.taper("mbuyi", champ=0)
-    a.toucher(next(t for t in a.textes() if lisse(t) == nom("mbuyi")))
+    a.attendre(lambda: not any(nom("mayala") in t for t in lit(a)), "la liste réduite à la recherche")
+    a.toucher(a.attendre(lambda: next((t for t in a.textes() if lisse(t).casefold() == nom("mbuyi").casefold()), None),
+                         "le nom de l'agent"))
     montre(a, "Le mois jour par jour")
     a.verifie("agent=" in a.adresse(), a.adresse())
     a.fermer()
@@ -276,7 +278,7 @@ def rp15(a):
     a.relais.couper()
     try:
         _page(a)
-        montre(a, "Hors ligne")
+        montre(a, "Chiffres calculés sur cette tablette")
         _equation(a, recap)
     finally:
         a.relais.retablir()
@@ -320,16 +322,17 @@ def rp19(a):
 
 
 # ── Droits et cohérence (DR1 à DR4) ──
-@scene("C", "droits : la comptabilité lit le récapitulatif, elle ne pointe ni ne clôt", PAGE, "comptabilite", ordre=95)
+@scene("C", "droits : la comptabilité n'a pas le récapitulatif et ne clôt pas (U6, U7)", PAGE, "comptabilite", ordre=95)
 def dr1(a):
     code, _ = api("POST", "/sync/staff-attendance-locks", {
         "gestureId": str(uuid.uuid4()), "gesture": "CLOSE_MONTH", "date": str(AUJOURDHUI),
         "clientRecordedAt": jeu().a(AUJOURDHUI, "15:20"), "authorId": None, "reason": None}, role="ACCOUNTANT")
     a.verifie(code in (400, 403), f"La comptabilité clôt : {code}")
-    _page(a)
-    montre(a, "Réservé à la direction")
-    cache(a, "Justifier")
-    a.format("poste")
+    code, _ = api("GET", f"/hr/attendance-stats/recap?month={MOIS}", role="ACCOUNTANT")
+    a.verifie(code == 403, f"La comptabilité lit le récapitulatif : {code}")
+    ouvrir(a, RECAP, "Où souhaitez-vous aller ?")
+    a.verifie(RECAP not in a.adresse(), a.adresse())
+    cache(a, "RH · Présences", "Clôture du mois")
 
 
 def _montants(corps, chemin=""):
@@ -371,7 +374,7 @@ def dr3(a):
     a.verifie(tableau["late"] == sum(l["late"] for l in profils["staff"]) == sum(l["late"] for l in recap["staff"]),
               "Trois nombres de retards différents.")
     taux = f"{tableau['presenceRatePct']} %"
-    ouvrir(a, FICHE, taux, mois="2026-09")
+    ouvrir(a, FICHE, re.compile(rf"^{tableau['presenceRatePct']}$"), mois="2026-09")
     ouvrir(a, RECAP, f"taux de présence {taux}", mois="2026-09")
 
 

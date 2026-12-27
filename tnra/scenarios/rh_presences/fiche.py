@@ -21,7 +21,7 @@ def _lire(chemin, role="DIRECTION"):
 
 
 def _qui(ligne):
-    return lisse(f"{ligne['lastName']} {ligne['middleName']}".upper() + f" {ligne['firstName']}")
+    return lisse(f"{ligne['lastName']} {ligne['middleName']}".upper() + f" {ligne['firstName'].title()}")
 
 
 def _affiches(a, connus):
@@ -102,7 +102,7 @@ def fi4(a):
 def fi5(a):
     ouvrir(a, FICHE, "Présence mois par mois", vue="an")
     ouvrir(a, FICHE, "L'année mois par mois", vue="an", agent=jeu().rh.fixe("mbala"))
-    a.toucher("sept", -1)
+    a.toucher("Sept.", -1)
     montre(a, "Le mois jour par jour")
     a.verifie("mois=2026-09" in a.adresse(), a.adresse())
 
@@ -202,7 +202,8 @@ def fi12(a):
     ouvrir(a, FICHE, "Tout le personnel")
     a.relais.couper()
     try:
-        ouvrir(a, FICHE, f"{p['presenceRatePct']} %", profil="late")
+        ouvrir(a, FICHE, re.compile(rf"^{p['presenceRatePct']}$"), profil="late")
+        a.format((1440, 2200))
         a.attendre(lambda: sorted(_affiches(a, connus)) == tardifs, f"les retardataires {tardifs}")
         _fenetre(a, "kanku")
         a.format((1440, 2000))

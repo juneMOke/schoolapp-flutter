@@ -123,7 +123,8 @@ def tb5(a):
         montre(a, "Pas encore assez de semaines pointées pour une tendance.")
     else:
         a.verifie(len(semaines) == 8 and semaines[0]["weekStart"] >= "2026-09-01", f"Semaines : {semaines}")
-        montre(a, "Tendance sur 8 semaines", re.compile(r"moyenne \d+ %"))
+        montre(a, "Tendance sur 8 semaines")  # « moyenne N % » est dessiné dans la courbe
+        cache(a, "Pas encore assez de semaines")
 
 
 @scene("C", "catégories et calendrier : les totaux des tuiles", PAGE, QUI, ordre=44)
@@ -180,9 +181,9 @@ def tb9(a):
     lignes = _mois()["staff"]
     ouvrir(a, TABLEAU, "Assiduité par agent", vue="agents")
     a.format((1440, 1500))
-    ordre = [t for t in lit(a) if any(t == lisse(f"{l['lastName']} {l['middleName']}".upper() + f" {l['firstName']}")
-                                      for l in lignes)]
-    attendu = [f"{l['lastName']} {l['middleName']}".upper() + f" {l['firstName']}" for l in lignes[:10]]
+    attendu = [f"{l['lastName']} {l['middleName']}".upper() + f" {l['firstName'].title()}" for l in lignes]
+    ordre = [t for t in lit(a) if t in {lisse(n) for n in attendu}]
+    attendu = attendu[:10]
     a.verifie(ordre[:10] == [lisse(t) for t in attendu], f"Ordre affiché {ordre[:10]}, serveur {attendu}")
     a.toucher("2", -1)
     montre(a, f"{lignes[-1]['lastName']}".upper())
