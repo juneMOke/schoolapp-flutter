@@ -11,8 +11,10 @@ import 'package:school_app_flutter/features/staff/presentation/helpers/staff_pre
 import 'package:school_app_flutter/core/presence/presentation/presence_day_leave_guard.dart';
 import 'package:school_app_flutter/core/presence/presentation/presence_register_day_actions.dart';
 import 'package:school_app_flutter/core/presence/presentation/presence_labels.dart';
-import 'package:school_app_flutter/core/components/dialogs/eteelo_form_dialog.dart';
-import 'package:school_app_flutter/core/components/dialogs/eteelo_card_dialog.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/core/presence/presentation/widgets/presence_popin.dart';
+import 'package:school_app_flutter/features/staff/presentation/helpers/staff_sends_now.dart';
 import 'package:school_app_flutter/core/presence/presentation/widgets/presence_schedule_dialog.dart';
 import 'package:school_app_flutter/core/presence/domain/presence_status.dart';
 import 'package:school_app_flutter/core/presence/presentation/widgets/presence_report_dialog.dart';
@@ -62,11 +64,16 @@ class StaffRegisterActions {
       context,
       kStaffAttendanceManageAccess,
     );
-    final schedule = await EteeloFormDialog.show<PresenceSchedule>(
+    final l10n = AppLocalizations.of(context)!;
+    final schedule = await showKubaPopin<PresenceSchedule>(
       context,
       PresenceScheduleDialog(
         schedule: _cubit.state.snapshot.settings,
         editable: editable,
+        popin: PresencePopinHead(
+          overtitle: l10n.presenceMarkSettingsTitle,
+          title: l10n.staffAttendanceSettingsTitle,
+        ),
       ),
     );
     if (schedule == null || !context.mounted) return;
@@ -102,13 +109,22 @@ class StaffRegisterActions {
   Future<bool> validate(StaffDayRegister register) async {
     final l10n = AppLocalizations.of(context)!;
     final unmarked = register.unmarked;
-    final choice = await EteeloCardDialog.show<PresenceReportChoice>(
+    final dayLabel = PresenceLabels.longDay(
+      MaterialLocalizations.of(context),
+      register.day,
+    );
+    final choice = await showKubaPopin<PresenceReportChoice>(
       context,
       PresenceReportDialog(
-        dayLabel: PresenceLabels.longDay(
-          MaterialLocalizations.of(context),
-          register.day,
+        dayLabel: dayLabel,
+        popin: PresencePopinHead(
+          overtitle: l10n.staffAttendanceReportOvertitle(dayLabel),
+          title: l10n.staffAttendanceReportHead,
+          width: AppDimensions.presencePopinWide,
         ),
+        sendMessage: sendsNow(context)
+            ? l10n.staffAttendanceReportSent
+            : l10n.staffAttendanceReportKept(register.pending),
         title: l10n.staffAttendanceReportTitle,
         present: register.count(PresenceStatus.present),
         late: register.count(PresenceStatus.late),
@@ -117,7 +133,7 @@ class StaffRegisterActions {
         unmarked: [for (final row in unmarked) row.presenceView(l10n)],
         unjustified: register.toJustify,
         lockMessage: l10n.staffAttendanceReportLock,
-        confirmLabel: l10n.staffAttendanceReportConfirm,
+        confirmLabel: l10n.staffAttendanceReportSubmit,
       ),
     );
     if (choice == null || !context.mounted) return false;

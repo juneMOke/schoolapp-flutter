@@ -3,7 +3,7 @@ recomptent dans la base ; l'écran et l'API doivent dire la même chose."""
 import re
 from datetime import date
 
-from scenarios.rh_presences.gestes import (AUJOURDHUI, ETAT, RECAP, REGISTRE, TABLEAU, api, arrive, cache, jeu,
+from scenarios.rh_presences.gestes import (AUJOURDHUI, ETAT, RECAP, REGISTRE, TABLEAU, a_l_heure, api, arrive, cache, jeu,
                                            lisse, lit, montre, nom, ouvrir, scene, sur_la_ligne, texte_pdf)
 
 PAGE, QUI = "presences-tableau", "direction"
@@ -68,15 +68,18 @@ def tb1(a):
 
 @scene("A", "ce matin : un pointage fait au registre change les nombres au retour", PAGE, QUI, ecrit=True, ordre=5)
 def tb2(a):
+    a_l_heure(AUJOURDHUI, "07:18")
     ouvrir(a, TABLEAU, "Ce matin")
     montre(a, "/ 14 arrivés", "Pas encore là", "et 6 autres dans le registre", "10 agents pas encore pointés ce matin")
     a.toucher("Registre", -1)
     a.attendre(lambda: REGISTRE in a.adresse(), "le registre du jour")
+    a.format((1440, 2200))
     sur_la_ligne(a, nom("tshibangu"), "Arrivé")
     arrive(a, "tshibangu", status="PRESENT")
     ouvrir(a, TABLEAU, "9 agents pas encore pointés ce matin")
     montre(a, "et 5 autres dans le registre")
-    ouvrir(a, REGISTRE, nom("tshibangu"), vue="list")
+    ouvrir(a, REGISTRE, "Agent · heures", vue="list")
+    a.taper("tshibangu", champ=0)
     sur_la_ligne(a, nom("tshibangu"), "Présent")
     arrive(a, "tshibangu", status="NONE")
 
@@ -224,7 +227,9 @@ def tb12_vide(a):
 @scene("A", "une période sans classe, puis un refus et une panne du serveur", PAGE, QUI, ordre=53)
 def tb12_erreurs(a):
     a.verifie(a.relais, "Ce scénario demande TNRA_PORT_RELAIS.")
-    ouvrir(a, TABLEAU, "Week-end ou vacances scolaires", periode="custom", du="2026-08-29", au="2026-08-30")
+    ouvrir(a, TABLEAU, re.compile("aucun jour de classe"), periode="custom", du="2026-08-29", au="2026-08-30")
+    a.format((1440, 2600))  # le message prend la place des graphiques, en bas
+    montre(a, "Week-end ou vacances scolaires")
     for code, texte in ((403, "Votre profil ne permet pas de consulter"), (500, "Le serveur n'a pas répondu")):
         a.relais.repondre(code, r"GET .*/hr/attendance-stats", fois=20)
         try:

@@ -12462,6 +12462,55 @@ class AppLocalizationsEn extends AppLocalizations {
       'Validating locks the day: the report must be reopened to correct a mark.';
 
   @override
+  String get presenceMarkSettingsToleranceLong => 'Tolerance before late';
+
+  @override
+  String presenceMarkSettingsRuleLong(String until, String start) {
+    return 'Arrival up to $until → present. After that → late, minutes counted from $start. Applies to future marks.';
+  }
+
+  @override
+  String get staffAttendanceArrivalTitle => 'Arrival time';
+
+  @override
+  String staffAttendanceArrivedAt(String time) {
+    return 'arrived $time';
+  }
+
+  @override
+  String get staffAttendanceSettingsTitle => 'Start of classes & tolerance';
+
+  @override
+  String staffAttendanceReportOvertitle(String date) {
+    return 'Daily report · $date';
+  }
+
+  @override
+  String get staffAttendanceReportHead => 'Validate the daily register';
+
+  @override
+  String get staffAttendanceReportSubmit => 'Validate the report';
+
+  @override
+  String get staffAttendanceReportSent =>
+      'The report will be sent to the server immediately.';
+
+  @override
+  String staffAttendanceReportKept(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Offline: the report and $count marks stay on the tablet until the next connection.',
+      one:
+          'Offline: the report and 1 mark stay on the tablet until the next connection.',
+      zero:
+          'Offline: the report stays on the tablet until the next connection.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get staffAttendanceReportConfirm => 'Validate';
 
   @override

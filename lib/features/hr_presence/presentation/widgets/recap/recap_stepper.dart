@@ -72,6 +72,8 @@ class _Step extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final done = closing.isDone(step);
+    // Le trait avance d'un cran par étape faite, dans l'ordre où elles le sont.
+    final reached = HrRecapStep.values.where(closing.isDone).length;
     final current = !done && step == closing.current;
     final failed =
         step == HrRecapStep.sent && closing.sending == HrRecapSending.failed;
@@ -110,9 +112,7 @@ class _Step extends StatelessWidget {
                   Expanded(
                     child: _Link(
                       visible: step.index > 0,
-                      filled:
-                          step.index > 0 &&
-                          closing.isDone(HrRecapStep.values[step.index - 1]),
+                      filled: step.index <= reached,
                     ),
                   ),
                   _Circle(
@@ -125,7 +125,7 @@ class _Step extends StatelessWidget {
                   Expanded(
                     child: _Link(
                       visible: step != HrRecapStep.values.last,
-                      filled: done,
+                      filled: step.index < reached,
                     ),
                   ),
                 ],
@@ -169,8 +169,8 @@ class _Step extends StatelessWidget {
   }
 }
 
-/// La moitié de trait d'un côté d'une étape ; il se remplit quand l'étape
-/// d'avant est faite.
+/// La moitié de trait d'un côté d'une étape ; il se remplit d'un cran
+/// par étape faite.
 class _Link extends StatelessWidget {
   final bool visible;
   final bool filled;

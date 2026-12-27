@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/staff/presentation/helpers/staff_display_name.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
 import 'package:school_app_flutter/core/presence/domain/school_day_calendar.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
@@ -47,7 +48,7 @@ Future<bool> justifyHrPresenceDay(
   }
   final answer = await StaffJustificationFlow.ask(
     context,
-    name: row.member.fullName,
+    name: row.member.displayName,
     record: record,
   );
   if (answer == null) return false;

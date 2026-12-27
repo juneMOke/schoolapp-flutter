@@ -42,6 +42,7 @@ abstract final class StaffJustificationFlow {
       reasons: StaffAbsenceReason.values,
       reasonLabel: (reason) => StaffAttendanceLabels.reason(l10n, reason),
       attachment: StaffAttachmentField(draft: draft, agentName: name),
+      kuba: true,
     );
     return choice == null
         ? null

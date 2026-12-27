@@ -2,8 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:school_app_flutter/core/components/status/sync_indicator.dart';
-import 'package:school_app_flutter/core/components/status/sync_status_cubit.dart';
+import 'package:school_app_flutter/features/staff/presentation/helpers/staff_sends_now.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/presence/domain/presence_status.dart';
 import 'package:school_app_flutter/core/presence/presentation/presence_tone.dart';
@@ -21,7 +20,7 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// 4,5 s ; les refus et les pannes gardent l'annonce commune du Pointage.
 void showRegisterNotice(BuildContext context, StaffAttendanceNotice notice) {
   final l10n = AppLocalizations.of(context)!;
-  final said = RegisterNoticeText.of(l10n, notice, online: _online(context));
+  final said = RegisterNoticeText.of(l10n, notice, online: sendsNow(context));
   if (said == null) return showStaffAttendanceNotice(context, notice);
   final cubit = context.read<StaffAttendanceCubit>();
   final screen = MediaQuery.sizeOf(context).width - 2 * AppSpacing.lg;
@@ -61,16 +60,6 @@ void _undo(StaffAttendanceCubit cubit, StaffAttendanceNotice notice) =>
               day: notice.before.first.workDate,
             ),
     );
-
-/// L'envoi part-il maintenant ? Hors de la coquille (tests), oui.
-bool _online(BuildContext context) {
-  try {
-    final status = context.read<SyncStatusCubit>().state.status;
-    return status != SyncStatus.offline && status != SyncStatus.authRequired;
-  } on ProviderNotFoundException {
-    return true;
-  }
-}
 
 class _ToastText extends StatelessWidget {
   final RegisterNoticeText said;

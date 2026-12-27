@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
@@ -367,7 +368,7 @@ void main() {
     // Le haut de la zone, remontée sur le nom, répond aussi.
     await tester.tapAt(tester.getRect(link).topCenter + const Offset(0, 4));
     await tester.pumpAndSettle();
-    expect(find.byType(Dialog), findsOneWidget);
+    expect(find.byType(KubaPopin), findsOneWidget);
   });
 
   testWidgets('à 1172, le jour, l\'horaire et les gestes tiennent sur une '

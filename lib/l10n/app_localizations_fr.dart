@@ -12539,6 +12539,55 @@ class AppLocalizationsFr extends AppLocalizations {
       'La validation verrouille la journée : il faudra rouvrir le rapport pour corriger un pointage.';
 
   @override
+  String get presenceMarkSettingsToleranceLong => 'Tolérance avant retard';
+
+  @override
+  String presenceMarkSettingsRuleLong(String until, String start) {
+    return 'Arrivée jusqu’à $until → présent. Au-delà → en retard, minutes comptées depuis $start. S’applique aux pointages à venir.';
+  }
+
+  @override
+  String get staffAttendanceArrivalTitle => 'Heure d’arrivée';
+
+  @override
+  String staffAttendanceArrivedAt(String time) {
+    return 'arrivée $time';
+  }
+
+  @override
+  String get staffAttendanceSettingsTitle => 'Début des cours & tolérance';
+
+  @override
+  String staffAttendanceReportOvertitle(String date) {
+    return 'Rapport journalier · $date';
+  }
+
+  @override
+  String get staffAttendanceReportHead => 'Valider le registre du jour';
+
+  @override
+  String get staffAttendanceReportSubmit => 'Valider le rapport';
+
+  @override
+  String get staffAttendanceReportSent =>
+      'Le rapport sera transmis au serveur immédiatement.';
+
+  @override
+  String staffAttendanceReportKept(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Hors ligne : le rapport et $count pointages restent sur la tablette jusqu’à la prochaine connexion.',
+      one:
+          'Hors ligne : le rapport et 1 pointage restent sur la tablette jusqu’à la prochaine connexion.',
+      zero:
+          'Hors ligne : le rapport reste sur la tablette jusqu’à la prochaine connexion.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get staffAttendanceReportConfirm => 'Valider';
 
   @override

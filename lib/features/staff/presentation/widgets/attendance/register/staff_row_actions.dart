@@ -10,7 +10,10 @@ import 'package:school_app_flutter/features/staff/domain/services/staff_day_regi
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_attendance_cubit.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_attendance_notice.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_command_outcome.dart';
-import 'package:school_app_flutter/core/components/dialogs/eteelo_form_dialog.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
+import 'package:school_app_flutter/core/presence/presentation/presence_labels.dart';
+import 'package:school_app_flutter/core/presence/presentation/widgets/presence_popin.dart';
+import 'package:school_app_flutter/features/staff/presentation/helpers/staff_display_name.dart';
 import 'package:school_app_flutter/core/presence/presentation/presence_row_view.dart';
 import 'package:school_app_flutter/core/presence/presentation/widgets/presence_time_dialog.dart';
 import 'package:school_app_flutter/features/staff/presentation/widgets/attendance/justification/staff_justification_flow.dart';
@@ -124,10 +127,15 @@ class StaffRowActions implements PresenceRowActions {
     final l10n = AppLocalizations.of(context)!;
     final settings = _cubit.state.snapshot.settings;
     final now = ClockTime.of(DateTime.now());
-    final choice = await EteeloFormDialog.show<PresenceTimeChoice>(
+    final choice = await showKubaPopin<PresenceTimeChoice>(
       context,
       PresenceTimeDialog(
         title: l10n.presenceMarkTimeArrivalTitle(_name),
+        popin: PresencePopinHead(
+          overtitle:
+              '$_name · ${PresenceLabels.longDay(MaterialLocalizations.of(context), row.day)}',
+          title: l10n.staffAttendanceArrivalTitle,
+        ),
         initial: row.record?.arrival,
         schedule: settings,
         shortcuts: PresenceTimeShortcut.arrivals(l10n, settings, now),
@@ -144,10 +152,18 @@ class StaffRowActions implements PresenceRowActions {
     if (intercept()) return;
     final l10n = AppLocalizations.of(context)!;
     final current = row.record?.departure;
-    final choice = await EteeloFormDialog.show<PresenceTimeChoice>(
+    final choice = await showKubaPopin<PresenceTimeChoice>(
       context,
       PresenceTimeDialog(
         title: l10n.presenceMarkTimeDepartureTitle(_name),
+        popin: PresencePopinHead(
+          overtitle: [
+            _name,
+            if (row.record?.arrival case final arrival?)
+              l10n.staffAttendanceArrivedAt(arrival.wire),
+          ].join(' · '),
+          title: l10n.hrPresRegDeparture,
+        ),
         initial: current,
         canClear: current != null,
         shortcuts: [
@@ -178,7 +194,7 @@ class StaffRowActions implements PresenceRowActions {
     if (record == null || !record.status.isIncident) return;
     final answer = await StaffJustificationFlow.ask(
       context,
-      name: _name,
+      name: row.member.displayName,
       record: record,
     );
     if (answer == null || !context.mounted) return;

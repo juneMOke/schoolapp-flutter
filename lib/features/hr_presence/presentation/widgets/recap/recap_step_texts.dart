@@ -12,7 +12,7 @@ class RecapStepTexts {
   const RecapStepTexts({required this.closing, required this.canClose});
 
   static IconData icon(HrRecapStep step) => switch (step) {
-    HrRecapStep.scored => Icons.event_available_outlined,
+    HrRecapStep.scored => Icons.back_hand_outlined,
     HrRecapStep.decided => Icons.checklist_rounded,
     HrRecapStep.closed => Icons.lock_outline,
     HrRecapStep.sent => Icons.send_outlined,

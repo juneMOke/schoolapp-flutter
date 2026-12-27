@@ -3,6 +3,7 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_attendance_record.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
@@ -431,7 +432,7 @@ void main() {
       expect(find.byIcon(Icons.settings_outlined), findsNothing);
       await tester.tap(find.textContaining('tolérance'));
       await tester.pumpAndSettle();
-      expect(find.byType(Dialog), findsNothing);
+      expect(find.byType(KubaPopin), findsNothing);
     });
 
     testWidgets('la direction ouvre les réglages', (tester) async {
@@ -447,7 +448,7 @@ void main() {
       expect(find.byIcon(Icons.settings_outlined), findsOneWidget);
       await tester.tap(find.textContaining('tolérance'));
       await tester.pumpAndSettle();
-      expect(find.byType(Dialog), findsOneWidget);
+      expect(find.byType(KubaPopin), findsOneWidget);
     });
   });
 

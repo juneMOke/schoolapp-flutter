@@ -1575,6 +1575,11 @@ class AppDimensions {
   static const double hrPresRegSyncDot = 7;
   static const double hrPresRegSearchWidth = 264;
   static const double hrPresRegAbsentWidth = 440;
+
+  /// Les fenêtres du pointage : heure et réglages, justification et rapport.
+  static const double presencePopinNarrow = 460;
+  static const double presencePopinWide = 560;
+  static const double presenceClockFont = 32;
   static const double hrPresRegToastWidth = 420;
   static const Duration hrPresRegToastDuration = Duration(milliseconds: 4500);
   static const double hrPresRegSwipeThreshold = 90;

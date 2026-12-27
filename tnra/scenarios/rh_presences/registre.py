@@ -16,17 +16,20 @@ MOTIFS = {"Maladie": "MALADIE", "Transport / embouteillage": "TRANSPORT", "Deuil
 PDF = b"%PDF-1.4\n1 0 obj<</Type/Catalog>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n"
 
 
-def _liste(a):
-    ouvrir(a, REGISTRE, "Agent · heures", vue="list")
-
-
 def _chercher(a, texte):
     a.taper(texte, champ=0)
     a.charge()
 
 
+def _liste(a, cle=None):
+    """La liste détaillée ; elle a dix lignes par page, `cle` y est cherché."""
+    ouvrir(a, REGISTRE, "Agent · heures", vue="list")
+    if cle:
+        _chercher(a, cle)
+
+
 def _justifier(a, cle):
-    _liste(a)
+    _liste(a, cle)
     sur_la_ligne(a, nom(cle), "Justifier")
     montre(a, f"Justifier — {nom(cle)}")
 
@@ -117,14 +120,15 @@ def rj5(a):
     sur_la_ligne(a, nom("mbuyi"), "07:14")
     a.taper("08:05", champ=len(a.champs()) - 1)
     montre(a, "Classé en retard de 35 min")
-    a.toucher("Enregistrer", -1)
+    a.toucher("Valider", -1)
     arrive(a, "mbuyi", status="RETARD", arrival_time="08:05", late_minutes=35)
     sur_la_ligne(a, nom("mbuyi"), "départ")
     a.taper("08:00", champ=len(a.champs()) - 1)
-    a.toucher("Enregistrer", -1)
+    a.toucher("Valider", -1)
     a.verifie(pointage(a, "mbuyi")["departure_time"] is None, "Un départ avant l'arrivée est passé.")
+    sur_la_ligne(a, nom("mbuyi"), "départ")  # le refus a fermé la fenêtre
     a.taper("12:40", champ=len(a.champs()) - 1)
-    a.toucher("Enregistrer", -1)
+    a.toucher("Valider", -1)
     arrive(a, "mbuyi", departure_time="12:40")
     sur_la_ligne(a, nom("mbuyi"), "12:40")
     a.toucher("Effacer le départ")
@@ -137,7 +141,7 @@ def rj6(a):
     sur_la_ligne(a, nom("kasongo"), "Retard")
     montre(a, "Heure d'arrivée")
     a.taper("07:55", champ=len(a.champs()) - 1)
-    a.toucher("Enregistrer", -1)
+    a.toucher("Valider", -1)
     arrive(a, "kasongo", status="RETARD", arrival_time="07:55", late_minutes=25)
     sur_la_ligne(a, nom("kasongo"), "Retard")
     arrive(a, "kasongo", status="NONE")
@@ -175,7 +179,7 @@ def rj13(a):
     code, _ = pointer_ailleurs("ngoyi", {"status": "RETARD", "arrivalTime": "07:58", "lateMinutes": 28}, heure="07:59")
     a.verifie(code in (200, 201), f"Second poste : {code}")
     a_l_heure(AUJOURDHUI, "08:00")
-    _liste(a)
+    _liste(a, "ngoyi")
     montre(a, "07:58")
 
 
@@ -214,9 +218,9 @@ def rj8_rj9(a):
     a.toucher("Valider le rapport")
     montre(a, "Que faire des non-pointés ?")
     a.toucher("Les laisser à pointer")
-    a.toucher("Valider", -1)
+    a.toucher("Valider le rapport", -1)
     a.attendre(lambda: verrouille(a), "le jour validé au serveur")
-    _liste(a)
+    _liste(a, "ngoyi")
     montre(a, "Rapport journalier validé")
     avant = pointage(a, "ngoyi")
     sur_la_ligne(a, nom("ngoyi"), "Absent")
@@ -257,12 +261,13 @@ def rj10(a):
     a.relais.couper()
     a.toucher("Rouvrir")
     montre(a, "Valider le rapport")
+    _chercher(a, "nsimba")
     sur_la_ligne(a, nom("nsimba"), "Absent")
     a.toucher("Absent · non justifié")
     montre(a, f"{nom('nsimba')} · absent")
     a.toucher("Valider le rapport")
     a.toucher("Les laisser à pointer")
-    a.toucher("Valider", -1)
+    a.toucher("Valider le rapport", -1)
     montre(a, "Rapport journalier validé")
     a.verifie(verrouille(a), "La réouverture est passée sans réseau.")
     a.relais.retablir()

@@ -19864,6 +19864,66 @@ abstract class AppLocalizations {
   /// **'Validating locks the day: the report must be reopened to correct a mark.'**
   String get staffAttendanceReportLock;
 
+  /// No description provided for @presenceMarkSettingsToleranceLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Tolerance before late'**
+  String get presenceMarkSettingsToleranceLong;
+
+  /// No description provided for @presenceMarkSettingsRuleLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrival up to {until} → present. After that → late, minutes counted from {start}. Applies to future marks.'**
+  String presenceMarkSettingsRuleLong(String until, String start);
+
+  /// No description provided for @staffAttendanceArrivalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrival time'**
+  String get staffAttendanceArrivalTitle;
+
+  /// No description provided for @staffAttendanceArrivedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'arrived {time}'**
+  String staffAttendanceArrivedAt(String time);
+
+  /// No description provided for @staffAttendanceSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start of classes & tolerance'**
+  String get staffAttendanceSettingsTitle;
+
+  /// No description provided for @staffAttendanceReportOvertitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily report · {date}'**
+  String staffAttendanceReportOvertitle(String date);
+
+  /// No description provided for @staffAttendanceReportHead.
+  ///
+  /// In en, this message translates to:
+  /// **'Validate the daily register'**
+  String get staffAttendanceReportHead;
+
+  /// No description provided for @staffAttendanceReportSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Validate the report'**
+  String get staffAttendanceReportSubmit;
+
+  /// No description provided for @staffAttendanceReportSent.
+  ///
+  /// In en, this message translates to:
+  /// **'The report will be sent to the server immediately.'**
+  String get staffAttendanceReportSent;
+
+  /// No description provided for @staffAttendanceReportKept.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Offline: the report stays on the tablet until the next connection.} =1{Offline: the report and 1 mark stay on the tablet until the next connection.} other{Offline: the report and {count} marks stay on the tablet until the next connection.}}'**
+  String staffAttendanceReportKept(int count);
+
   /// No description provided for @staffAttendanceReportConfirm.
   ///
   /// In en, this message translates to:

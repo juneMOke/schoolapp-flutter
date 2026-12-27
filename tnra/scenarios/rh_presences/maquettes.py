@@ -1,7 +1,8 @@
 """RH · Présences contre ses maquettes (MQ1 à MQ9), le vendredi 4 septembre avant
 tout pointage : chaque vue est prise au format de son image. Sans
 TNRA_MAQUETTES, rien n'est pris, mais chaque vue doit s'ouvrir sans erreur."""
-from scenarios.rh_presences.gestes import FICHE, RECAP, REGISTRE, TABLEAU, _quitter, jeu, nom, scene, sur_la_ligne
+from scenarios.rh_presences.gestes import (AUJOURDHUI, FICHE, RECAP, REGISTRE, TABLEAU, _quitter, a_l_heure, jeu,
+                                           nom, scene, sur_la_ligne)
 
 QUI = "direction"
 DOSSIER = {TABLEAU: "Tableau-Bord", REGISTRE: "Registre-Jour", FICHE: "Fiche-Individuelle", RECAP: "Recap-Paie"}
@@ -73,6 +74,7 @@ def mq1(a):
 
 @scene("A", "le Registre contre ses maquettes", "maquette-presences-registre", QUI, ordre=2)
 def mq2_mq3(a):
+    a_l_heure(AUJOURDHUI, "07:16")  # la compilation et les premières prises ont pris du temps
     for image in FORMATS:
         _prendre(a, REGISTRE, image)
     _prendre(a, REGISTRE, "18", "Administratif")

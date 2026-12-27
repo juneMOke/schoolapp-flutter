@@ -169,9 +169,9 @@ def arrive(a, cle, jour=AUJOURDHUI, delai=45, **attendu):
 
 def verrouille(a, debut=AUJOURDHUI, genre="DAY"):
     agent = jeu().rh.fixe("mbuyi")
-    return a.base("select locked from staff_attendance_locks where kind = "
+    return a.base("select state from staff_attendance_locks where kind = "
                   f"'{genre}' and period_start = '{debut}' and school_id = "
-                  f"(select school_id from staff_members where id = '{agent}')") == "t"
+                  f"(select school_id from staff_members where id = '{agent}')") == "LOCKED"
 
 
 def texte_pdf(octets):

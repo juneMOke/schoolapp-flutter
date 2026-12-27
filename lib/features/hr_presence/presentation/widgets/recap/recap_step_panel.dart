@@ -92,7 +92,7 @@ class RecapStepPanel extends StatelessWidget {
                   day.staffCount,
                   _short(l10n, day.date),
                 ),
-                icon: Icons.arrow_forward,
+                icon: Icons.calendar_today_outlined,
                 tone: KubaButtonTone.caution,
                 height: AppDimensions.minTouchTarget,
                 dense: true,

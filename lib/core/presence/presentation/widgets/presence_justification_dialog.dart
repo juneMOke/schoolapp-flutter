@@ -10,6 +10,9 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
+import 'package:school_app_flutter/core/presence/presentation/widgets/presence_popin.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Ce que rend la modale de justification : une justification, ou son
@@ -37,6 +40,9 @@ class PresenceJustificationDialog<R extends Object> extends StatefulWidget {
   /// Sous la précision ; absent quand le module ne garde pas de pièce.
   final Widget? attachment;
 
+  /// Le cadre kuba du pointage du personnel ; faux : celui de l'appel.
+  final bool kuba;
+
   const PresenceJustificationDialog({
     super.key,
     required this.name,
@@ -47,6 +53,7 @@ class PresenceJustificationDialog<R extends Object> extends StatefulWidget {
     required this.reasons,
     required this.reasonLabel,
     this.attachment,
+    this.kuba = false,
   });
 
   /// Ouvre la modale pour une ligne : le jour se lit en toutes lettres.
@@ -61,9 +68,9 @@ class PresenceJustificationDialog<R extends Object> extends StatefulWidget {
     required List<R> reasons,
     required String Function(R reason) reasonLabel,
     Widget? attachment,
-  }) => EteeloFormDialog.show<PresenceJustificationChoice<R>>(
-    context,
-    PresenceJustificationDialog<R>(
+    bool kuba = false,
+  }) {
+    final dialog = PresenceJustificationDialog<R>(
       name: name,
       status: status,
       lateMinutes: lateMinutes,
@@ -71,9 +78,16 @@ class PresenceJustificationDialog<R extends Object> extends StatefulWidget {
       reasons: reasons,
       reasonLabel: reasonLabel,
       attachment: attachment,
+      kuba: kuba,
       dayLabel: PresenceLabels.longDay(MaterialLocalizations.of(context), day),
-    ),
-  );
+    );
+    return kuba
+        ? showKubaPopin<PresenceJustificationChoice<R>>(context, dialog)
+        : EteeloFormDialog.show<PresenceJustificationChoice<R>>(
+            context,
+            dialog,
+          );
+  }
 
   @override
   State<PresenceJustificationDialog<R>> createState() =>
@@ -106,56 +120,71 @@ class _PresenceJustificationDialogState<R extends Object>
     final tone = PresenceTone.of(widget.status);
     final reason = _reason;
     final VoidCallback? submit = reason == null ? null : () => _save(reason);
+    final body = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(l10n.presenceMarkReasonRequired, style: AppTypography.labelLarge),
+        const SizedBox(height: AppSpacing.sm),
+        Wrap(
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.sm,
+          children: [
+            for (final value in widget.reasons)
+              EteeloFilterChip(
+                label: widget.reasonLabel(value),
+                selected: value == reason,
+                color: tone.color,
+                soft: tone.soft,
+                ink: tone.ink,
+                onTap: () => setState(() => _reason = value),
+              ),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        EteeloTextInput(
+          controller: _note,
+          label: l10n.presenceMarkNoteLabel,
+          placeholder: l10n.presenceMarkNotePlaceholder,
+          keyboardType: EteeloTextInputType.multiline,
+          minLines: 2,
+          maxLines: 4,
+          // Coupé à la frappe, en caractères entiers : jamais de
+          // troncature silencieuse au milieu d'un emoji.
+          inputFormatters: [
+            LengthLimitingTextInputFormatter(
+              PresenceJustification.maxNoteLength,
+            ),
+          ],
+        ),
+        if (widget.attachment case final attachment?) ...[
+          const SizedBox(height: AppSpacing.lg),
+          attachment,
+        ],
+      ],
+    );
+    if (widget.kuba) {
+      return PresencePopin(
+        head: PresencePopinHead(
+          overtitle: _eyebrow(l10n),
+          title: l10n.presenceMarkJustifyTitle(widget.name),
+          width: AppDimensions.presencePopinWide,
+        ),
+        body: body,
+        submitLabel: l10n.presenceMarkSave,
+        onSubmit: submit,
+        clearLabel: widget.initial == null
+            ? null
+            : l10n.presenceMarkRemoveJustification,
+        onClear: () =>
+            Navigator.of(context).pop(PresenceJustificationChoice<R>(null)),
+      );
+    }
     return EteeloFormDialog(
       onSubmit: submit,
       eyebrow: _eyebrow(l10n),
       title: l10n.presenceMarkJustifyTitle(widget.name),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            l10n.presenceMarkReasonRequired,
-            style: AppTypography.labelLarge,
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          Wrap(
-            spacing: AppSpacing.sm,
-            runSpacing: AppSpacing.sm,
-            children: [
-              for (final value in widget.reasons)
-                EteeloFilterChip(
-                  label: widget.reasonLabel(value),
-                  selected: value == reason,
-                  color: tone.color,
-                  soft: tone.soft,
-                  ink: tone.ink,
-                  onTap: () => setState(() => _reason = value),
-                ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.lg),
-          EteeloTextInput(
-            controller: _note,
-            label: l10n.presenceMarkNoteLabel,
-            placeholder: l10n.presenceMarkNotePlaceholder,
-            keyboardType: EteeloTextInputType.multiline,
-            minLines: 2,
-            maxLines: 4,
-            // Coupé à la frappe, en caractères entiers : jamais de
-            // troncature silencieuse au milieu d'un emoji.
-            inputFormatters: [
-              LengthLimitingTextInputFormatter(
-                PresenceJustification.maxNoteLength,
-              ),
-            ],
-          ),
-          if (widget.attachment case final attachment?) ...[
-            const SizedBox(height: AppSpacing.lg),
-            attachment,
-          ],
-        ],
-      ),
+      body: body,
       leading: widget.initial != null
           ? EteeloButton.ghost(
               label: l10n.presenceMarkRemoveJustification,
