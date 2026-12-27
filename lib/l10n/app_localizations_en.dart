@@ -12118,12 +12118,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get presenceMarkBulkAbsentConfirm => 'Mark absent';
 
   @override
-  String staffAttendanceLeaveTitle(String day) {
-    return 'The report for $day is not validated';
-  }
+  String get staffAttendanceLeaveTitle => 'Report not validated yet';
 
   @override
-  String staffAttendanceLeaveMessage(int count) {
+  String staffAttendanceLeaveMessage(String day, int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -12134,7 +12132,7 @@ class AppLocalizationsEn extends AppLocalizations {
       zero:
           'Your marks are saved. Until the report is validated, the day stays open to changes.',
     );
-    return '$_temp0';
+    return 'Register of $day. $_temp0';
   }
 
   @override

@@ -2,6 +2,7 @@
 le « second poste » (l'API) et la lecture de la base."""
 import functools
 import json
+import http.client
 import os
 import re
 import sys
@@ -59,12 +60,22 @@ def cache(a, *textes):
 def ouvrir(a, page, attendu=None, **question):
     """La page relue depuis l'accueil, au format poste."""
     a.fermer()
-    a.format("poste")
+    a.format((1440, 2200) if page == REGISTRE else "poste")
     a.aller("/home")
+    _quitter(a)
     a.aller(page, **question)
     a.charge()
     if attendu:
         montre(a, attendu)
+
+
+def _quitter(a):
+    """Un registre pointé mais pas validé demande avant de partir."""
+    def dehors():
+        if "Quitter sans valider" in lit(a):
+            a.toucher("Quitter sans valider", -1)
+        return a.adresse() == "/home"
+    a.attendre(dehors, "l'accueil", 20)
 
 
 def nom(cle):
@@ -76,9 +87,10 @@ def nom(cle):
 def sur_la_ligne(a, texte, bouton):
     """Touche le bouton `bouton` de la ligne qui porte `texte`."""
     montre(a, texte)
+    time.sleep(0.6)  # la ligne finit de bouger
     lignes = a.lignes()
     y, h = next((l[1], l[3]) for l in lignes if lisse(texte) in lisse(l[4]))
-    memes = [l for l in lignes if lisse(l[4]) == lisse(bouton) and abs(l[1] + l[3] / 2 - y - h / 2) < 34]
+    memes = [l for l in lignes if (lisse(l[4]) == lisse(bouton) or bouton == "Arrivé" and l[4].startswith("Arrivé ·")) and abs(l[1] + l[3] / 2 - y - h / 2) < 34]
     a.verifie(memes, f"Pas de « {bouton} » sur la ligne de {texte}.")
     x, yy, w, hh, _ = memes[0]
     a.toucher_point(x + w // 2, yy + hh // 2)
@@ -104,7 +116,10 @@ def api(methode, chemin, corps=None, role="DIRECTION"):
         if e.code == 401:
             poste.cache_clear()
             return api(methode, chemin, corps, role)
-        brut = e.read()
+        try:
+            brut = e.read()
+        except http.client.IncompleteRead as coupe:
+            brut = coupe.partial
         return e.code, (json.loads(brut) if brut[:1] == b"{" else {})
 
 

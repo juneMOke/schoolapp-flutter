@@ -233,9 +233,9 @@ def rp13(a):
     a.format("poste")
 
 
-@scene("A", "août : rien à transmettre", PAGE, QUI, ordre=86)
-def rp14_vacances(a):
-    ouvrir(a, RECAP, "Aucun jour de classe ce mois-ci : rien à transmettre à la Paie.", mois="2026-08")
+@scene("A", "août, d'avant la rentrée : le mois en cours", PAGE, QUI, ordre=86)
+def rp14_avant_rentree(a):
+    ouvrir(a, RECAP, "4 jours de classe à ce jour", mois="2026-08")
 
 
 @scene("A", "l'école ne retient pas les absences", PAGE, "temoin", ordre=87)

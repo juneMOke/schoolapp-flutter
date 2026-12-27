@@ -41,15 +41,14 @@ class StaffRegisterActions {
     context,
     isPending: () =>
         _cubit.shownDayEdited && _cubit.state.register.marked > 0 && canEditDay,
-    title: () => AppLocalizations.of(context)!.staffAttendanceLeaveTitle(
+    title: () => AppLocalizations.of(context)!.staffAttendanceLeaveTitle,
+    message: () => AppLocalizations.of(context)!.staffAttendanceLeaveMessage(
       PresenceLabels.longDay(
         MaterialLocalizations.of(context),
         _cubit.state.day,
       ),
+      _cubit.state.register.unmarked.length,
     ),
-    message: () => AppLocalizations.of(
-      context,
-    )!.staffAttendanceLeaveMessage(_cubit.state.register.unmarked.length),
     validate: () => validate(_cubit.state.register),
   );
 

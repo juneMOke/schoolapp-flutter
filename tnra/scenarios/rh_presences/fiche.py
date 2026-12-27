@@ -46,7 +46,7 @@ def fi1(a):
     a.verifie(sum(p["profileCounts"].values()) == len(p["staff"]), f"Profils : {p['profileCounts']}")
     ouvrir(a, FICHE, "Tout le personnel")
     a.format((1440, 2200))
-    montre(a, f"{len(p['staff'])} agents · présence moyenne", f"{p['presenceRatePct']} %")
+    montre(a, f"{len(p['staff'])} agents · présence moyenne", re.compile(rf"^{p['presenceRatePct']}$"))
     connus = {_qui(l) for l in p["staff"]}
     for profil, (libelle, nom_adresse) in TUILES.items():
         siens = [_qui(l) for l in p["staff"] if l["profile"] == profil]
@@ -187,9 +187,9 @@ def fi10(a):
     a.verifie("octobre" in message and "retards" in message, f"Message : {message}")
 
 
-@scene("A", "août : pas de pointage pendant les vacances", PAGE, QUI, ordre=71)
+@scene("A", "août, d'avant la rentrée : la page revient au mois en cours", PAGE, QUI, ordre=71)
 def fi11(a):
-    ouvrir(a, FICHE, "Aucun jour de classe ce mois-ci", mois="2026-08")
+    ouvrir(a, FICHE, "Profil de présence · septembre 2026", mois="2026-08")
 
 
 @scene("C", "réseau coupé : mêmes profils, même fiche", PAGE, QUI, ordre=72)

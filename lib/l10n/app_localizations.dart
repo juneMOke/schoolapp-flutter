@@ -19345,14 +19345,14 @@ abstract class AppLocalizations {
   /// No description provided for @staffAttendanceLeaveTitle.
   ///
   /// In en, this message translates to:
-  /// **'The report for {day} is not validated'**
-  String staffAttendanceLeaveTitle(String day);
+  /// **'Report not validated yet'**
+  String get staffAttendanceLeaveTitle;
 
   /// No description provided for @staffAttendanceLeaveMessage.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =0{Your marks are saved. Until the report is validated, the day stays open to changes.} =1{Your marks are saved. Until the report is validated, the day stays open to changes. 1 staff member is not marked yet.} other{Your marks are saved. Until the report is validated, the day stays open to changes. {count} staff members are not marked yet.}}'**
-  String staffAttendanceLeaveMessage(int count);
+  /// **'Register of {day}. {count, plural, =0{Your marks are saved. Until the report is validated, the day stays open to changes.} =1{Your marks are saved. Until the report is validated, the day stays open to changes. 1 staff member is not marked yet.} other{Your marks are saved. Until the report is validated, the day stays open to changes. {count} staff members are not marked yet.}}'**
+  String staffAttendanceLeaveMessage(String day, int count);
 
   /// No description provided for @classPresenceLeaveTitle.
   ///
