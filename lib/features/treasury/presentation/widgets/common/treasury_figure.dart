@@ -135,11 +135,14 @@ class TreasuryFigure extends StatelessWidget {
               const SizedBox(width: AppSpacing.xs),
             ],
             Flexible(
-              child: Text(
-                label.toUpperCase(),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTypography.labelCaps.copyWith(color: tone.ink),
+              // Texte agrandi : le mot se réduit plutôt que de se couper.
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label.toUpperCase(),
+                  maxLines: 1,
+                  style: AppTypography.labelCaps.copyWith(color: tone.ink),
+                ),
               ),
             ),
           ],

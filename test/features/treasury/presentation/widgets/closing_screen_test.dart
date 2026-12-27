@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/cash_closure.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/cash_movement.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/treasury_currency.dart';
@@ -91,6 +92,7 @@ Future<void> _pump(
             close: canClose ? onClose ?? (_) {} : null,
             reopen: canReopen ? (_) {} : null,
             answer: canAnswer ? (_, _) async {} : null,
+            openReport: (_) {},
           ),
         ),
       ),
@@ -143,6 +145,22 @@ void main() {
       middle(find.text('22/10/2026').last),
       closeTo(middle(find.text('Jeudi 22 octobre 2026')), 16),
     );
+  });
+
+  testWidgets('journée clôturée : la pastille du rapport est pleine', (
+    tester,
+  ) async {
+    setTestWindow(tester, const Size(1280, 1400));
+    await _pump(
+      tester,
+      treasuryDay([
+        usdDay(closure: _promoterClosure),
+        cdfDay(closure: closedWithGap),
+      ]),
+    );
+    final label = tester.widget<Text>(find.text('Rapport du jour'));
+    final ink = (label.textSpan! as TextSpan).style?.color;
+    expect(ink, AppColors.textPrimary);
   });
 
   testWidgets('F5 relit la journée affichée', (tester) async {

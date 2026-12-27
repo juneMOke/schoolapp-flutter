@@ -105,6 +105,7 @@ class EveningStrip extends StatelessWidget {
           : null,
       ink: open == null ? AppColors.kubaBannerOnMuted : AppColors.orDoux,
       muted: open == null,
+      solid: open != null,
       onTap: open,
     );
   }
@@ -133,6 +134,9 @@ class _Chip extends StatelessWidget {
 
   /// Une étape qui n'est pas encore atteinte : tout en retrait.
   final bool muted;
+
+  /// Le but atteint : pastille pleine, encre foncée.
+  final bool solid;
   final VoidCallback? onTap;
 
   const _Chip({
@@ -143,6 +147,7 @@ class _Chip extends StatelessWidget {
     this.tooltip,
     this.onTap,
     this.muted = false,
+    this.solid = false,
   });
 
   @override
@@ -158,13 +163,15 @@ class _Chip extends StatelessWidget {
         vertical: AppSpacing.xs,
       ),
       decoration: BoxDecoration(
-        color: ink.withValues(
-          alpha: muted
-              ? 0.04
-              : tap == null
-              ? 0.12
-              : 0.2,
-        ),
+        color: solid
+            ? ink
+            : ink.withValues(
+                alpha: muted
+                    ? 0.04
+                    : tap == null
+                    ? 0.12
+                    : 0.2,
+              ),
         border: Border.all(
           color: focused
               ? AppColors.kubaBannerOn
@@ -176,14 +183,22 @@ class _Chip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: AppSpacing.lg - 2, color: ink),
+          Icon(
+            icon,
+            size: AppSpacing.lg - 2,
+            color: solid ? AppColors.textPrimary : ink,
+          ),
           const SizedBox(width: AppSpacing.xs + 2),
           Flexible(
             child: Text.rich(
               TextSpan(
                 text: label,
                 style: AppTypography.labelMedium.copyWith(
-                  color: muted ? ink : AppColors.kubaBannerOn,
+                  color: solid
+                      ? AppColors.textPrimary
+                      : muted
+                      ? ink
+                      : AppColors.kubaBannerOn,
                   fontWeight: FontWeight.w700,
                 ),
                 children: [
