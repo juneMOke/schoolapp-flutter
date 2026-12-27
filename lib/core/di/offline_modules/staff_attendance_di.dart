@@ -24,6 +24,7 @@ import 'package:school_app_flutter/features/staff/data/sync/staff_attendance_set
 import 'package:school_app_flutter/features/staff/data/sync/staff_attendance_sync_api.dart';
 import 'package:school_app_flutter/features/staff/domain/repositories/staff_attendance_repository.dart';
 import 'package:school_app_flutter/features/staff/domain/repositories/staff_repository.dart';
+import 'package:school_app_flutter/features/staff/domain/usecases/staff_attendance_document_use_cases.dart';
 import 'package:school_app_flutter/features/staff/domain/usecases/staff_attendance_use_cases.dart';
 import 'package:school_app_flutter/features/staff/domain/usecases/sync_staff_pulls_use_case.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_attendance_commands.dart';
@@ -115,6 +116,8 @@ void registerStaffAttendance(GetIt getIt) {
       save: getIt<SaveStaffAttendanceUseCase>(),
       gesture: getIt<RecordStaffAttendanceGestureUseCase>(),
       settings: getIt<SaveStaffAttendanceSettingsUseCase>(),
+      holdAttachment: getIt<HoldStaffAttendanceDocumentUseCase>(),
+      restoreAttachment: getIt<RestoreStaffAttendanceDocumentUseCase>(),
     ),
   );
   getIt.registerFactory<StaffAttendanceCubit>(

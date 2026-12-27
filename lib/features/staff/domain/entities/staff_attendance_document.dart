@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
 
@@ -36,4 +38,15 @@ class StaffAttendanceDocument extends Equatable {
     syncState,
     isWithdrawn,
   ];
+}
+
+/// Une pièce gardée le temps d'« Annuler » : le motif retiré l'emporte, ici
+/// comme au serveur.
+class HeldStaffAttendanceDocument {
+  final StaffAttendanceDocument document;
+
+  /// `null` : octets hors d'atteinte (ailleurs, et sans réseau).
+  final Future<Uint8List?> bytes;
+
+  const HeldStaffAttendanceDocument(this.document, this.bytes);
 }

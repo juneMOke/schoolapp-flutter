@@ -22,6 +22,18 @@ void showStaffAttendanceNotice(
       AppSnackBar.showWarning(context, l10n.staffAttendanceToastMonthFrozen);
     case StaffAttendanceNoticeKind.forbidden:
       AppSnackBar.showWarning(context, l10n.staffAttendanceForbidden);
+    case StaffAttendanceNoticeKind.dayChanged:
+      AppSnackBar.showWarning(
+        context,
+        l10n.hrPresRegToastDayChanged(
+          PresenceLabels.longDay(
+            MaterialLocalizations.of(context),
+            notice.day!,
+          ),
+        ),
+      );
+    case StaffAttendanceNoticeKind.attachmentLost:
+      AppSnackBar.showWarning(context, l10n.hrPresRegToastAttachmentLost);
     case StaffAttendanceNoticeKind.writeFailed:
       AppSnackBar.showError(context, l10n.presenceMarkToastWriteFailed);
     case StaffAttendanceNoticeKind.markedPresent:

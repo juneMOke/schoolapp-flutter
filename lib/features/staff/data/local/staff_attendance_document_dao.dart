@@ -263,7 +263,20 @@ class StaffAttendanceDocumentDao {
     int nowMs,
   ) async {
     if (delta.replacedById != null) return false;
-    final kept = await txn.rawUpdate(
+    return _markWithdrawn(txn, delta.id, nowMs);
+  }
+
+  /// Garde la pièce de ce poste dont le motif est parti sans qu'il l'ait
+  /// retiré ; faux si elle n'est pas à garder.
+  Future<bool> keepWithdrawn(String id, {required int nowMs}) =>
+      _markWithdrawn(_db, id, nowMs);
+
+  static Future<bool> _markWithdrawn(
+    DatabaseExecutor db,
+    String id,
+    int nowMs,
+  ) async {
+    final kept = await db.rawUpdate(
       'UPDATE $table SET sync_status = ?, sync_error_code = ?, updated_at = ? '
       'WHERE id = ? AND deposited_here = 1 AND removal_pending = 0 '
       'AND EXISTS (SELECT 1 FROM ${StaffAttendanceLocalModel.table} r '
@@ -272,7 +285,7 @@ class StaffAttendanceDocumentDao {
         RecordSyncState.failed.dbValue,
         StaffAttendanceDocumentLocalModel.withdrawnCode,
         nowMs,
-        delta.id,
+        id,
       ],
     );
     return kept > 0;

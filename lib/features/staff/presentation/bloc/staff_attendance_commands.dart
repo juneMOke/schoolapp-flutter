@@ -8,6 +8,7 @@ import 'package:school_app_flutter/features/staff/domain/services/staff_attendan
 import 'package:school_app_flutter/core/presence/domain/presence_rules.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_day_register.dart';
 import 'package:school_app_flutter/core/presence/domain/school_day_calendar.dart';
+import 'package:school_app_flutter/features/staff/domain/usecases/staff_attendance_document_use_cases.dart';
 import 'package:school_app_flutter/features/staff/domain/usecases/staff_attendance_use_cases.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_attendance_notice.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_command_outcome.dart';
@@ -25,16 +26,22 @@ class StaffAttendanceCommands {
   final SaveStaffAttendanceUseCase _save;
   final RecordStaffAttendanceGestureUseCase _gesture;
   final SaveStaffAttendanceSettingsUseCase _settings;
+  final HoldStaffAttendanceDocumentUseCase? _hold;
+  final RestoreStaffAttendanceDocumentUseCase? _restore;
   final DateTime Function() _now;
 
   const StaffAttendanceCommands({
     required SaveStaffAttendanceUseCase save,
     required RecordStaffAttendanceGestureUseCase gesture,
     required SaveStaffAttendanceSettingsUseCase settings,
+    HoldStaffAttendanceDocumentUseCase? holdAttachment,
+    RestoreStaffAttendanceDocumentUseCase? restoreAttachment,
     DateTime Function() now = DateTime.now,
   }) : _save = save,
        _gesture = gesture,
        _settings = settings,
+       _hold = holdAttachment,
+       _restore = restoreAttachment,
        _now = now;
 
   /// Un toucher sur une carte : le statut suivant du cycle.
@@ -86,7 +93,8 @@ class StaffAttendanceCommands {
     tellsStatus: true,
   );
 
-  /// « Annuler » : remet les pointages tels qu'ils étaient avant le geste.
+  /// « Annuler » : remet les pointages tels qu'ils étaient avant le geste, et
+  /// la pièce que le motif retiré avait emportée.
   Future<StaffAttendanceNotice?> undo(
     StaffAttendanceSnapshot snapshot,
     StaffAttendanceNotice notice,
@@ -97,7 +105,17 @@ class StaffAttendanceCommands {
       notice.before.first.workDate,
     );
     if (frozen != null) return frozen;
-    return StaffCommandOutcome.of(await _save(notice.before), null);
+    final saved = await _save(notice.before);
+    final held = notice.held;
+    if (saved.isRight() && held != null) {
+      final back = await _restore?.call(notice.before.single, held);
+      if (back?.isLeft() ?? false) {
+        return const StaffAttendanceNotice(
+          StaffAttendanceNoticeKind.attachmentLost,
+        );
+      }
+    }
+    return StaffCommandOutcome.of(saved, null);
   }
 
   /// Renvoie tel quel un pointage refusé (après correction de la cause).
@@ -305,9 +323,19 @@ class StaffAttendanceCommands {
     final editor = StaffAttendanceEditor(PresenceRules(snapshot.settings));
     final changed = change(editor, record);
     if (changed == record) return null;
+    final notice = tellsStatus ? _marked(row, record, changed) : done;
+    // Avant d'écrire : l'envoi part aussitôt, et le motif retiré efface la
+    // pièce au serveur.
+    final undoable = notice != null && notice.before.isNotEmpty;
+    final held =
+        undoable &&
+            record.justification != null &&
+            changed.justification == null
+        ? await _hold?.call(record.id)
+        : null;
     return StaffCommandOutcome.of(
       await _save([changed]),
-      tellsStatus ? _marked(row, record, changed) : done,
+      held == null ? notice : notice?.holding(held),
     );
   }
 

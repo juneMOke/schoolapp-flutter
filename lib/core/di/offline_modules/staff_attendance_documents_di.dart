@@ -45,6 +45,12 @@ void registerStaffAttendanceDocuments(GetIt getIt) {
   getIt.registerFactory<LoadStaffAttendanceDocumentUseCase>(
     () => LoadStaffAttendanceDocumentUseCase(repository),
   );
+  getIt.registerFactory<HoldStaffAttendanceDocumentUseCase>(
+    () => HoldStaffAttendanceDocumentUseCase(repository),
+  );
+  getIt.registerFactory<RestoreStaffAttendanceDocumentUseCase>(
+    () => RestoreStaffAttendanceDocumentUseCase(repository),
+  );
   getIt.registerFactory<AttachStaffAttendanceDocumentUseCase>(
     () => AttachStaffAttendanceDocumentUseCase(repository),
   );

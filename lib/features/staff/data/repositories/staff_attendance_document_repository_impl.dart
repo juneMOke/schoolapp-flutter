@@ -200,6 +200,39 @@ class StaffAttendanceDocumentRepositoryImpl
   }
 
   @override
+  Future<HeldStaffAttendanceDocument?> hold(String attendanceId) async {
+    final document = (await of(attendanceId)).fold((_) => null, (doc) => doc);
+    if (document == null) return null;
+    final local = await _store.read(document.id);
+    return HeldStaffAttendanceDocument(
+      document,
+      local is BlobFound
+          ? Future.value(local.blob.bytes)
+          : open(
+              document,
+            ).then((opened) => opened.fold((_) => null, (c) => c.bytes)),
+    );
+  }
+
+  @override
+  Future<Either<Failure, Unit>> restore(
+    StaffAttendanceRecord record,
+    HeldStaffAttendanceDocument held,
+  ) async {
+    final bytes = await held.bytes;
+    if (bytes == null) {
+      return const Left(StorageFailure('Octets de la pièce perdus'));
+    }
+    return _deposit(
+      record,
+      bytes,
+      mimeType: held.document.mimeType,
+      sha256: await sha256Hex(bytes),
+      fileName: held.document.fileName,
+    );
+  }
+
+  @override
   Future<Either<Failure, KeysetPullResult>> sync() async {
     final schoolId = _currentUser.schoolId ?? '';
     if (schoolId.isEmpty) {

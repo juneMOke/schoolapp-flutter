@@ -276,6 +276,39 @@ void main() {
     verifyZeroInteractions(api);
   });
 
+  test('motif retiré par un autre poste avant le dépôt : la seule copie '
+      'reste, à remettre', () async {
+    await seedRecord();
+    await attach();
+    await db.update('staff_attendance_records', {'justification_reason': null});
+    expect(await send(), OutboxDispatchOutcome.acked);
+    final kept = await shown();
+    expect(kept?.isWithdrawn, isTrue);
+    expect(await store.read(kept!.id), isA<BlobFound>());
+  });
+
+  test('« Annuler » rend la pièce, même partie avec le motif', () async {
+    await seedRecord();
+    await attach();
+    final first = (await shown())!.id;
+    final held = await repo.hold('r-1');
+    await seedRecord(justified: false);
+    await send();
+    expect(await store.read(first), isA<BlobGone>());
+
+    await seedRecord();
+    expect((await repo.restore(record, held!)).isRight(), isTrue);
+    final back = (await shown())!;
+    expect(back.id, isNot(first));
+    expect(back.fileName, 'certificat.pdf');
+    expect(await store.read(back.id), isA<BlobFound>());
+  });
+
+  test('aucune pièce : rien à garder', () async {
+    await seedRecord();
+    expect(await repo.hold('r-1'), isNull);
+  });
+
   group('retirer', () {
     test('cachée aussitôt, effacée à l’accusé ; la descente ne la rend '
         'pas', () async {

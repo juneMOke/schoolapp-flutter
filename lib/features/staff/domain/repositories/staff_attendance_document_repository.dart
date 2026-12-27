@@ -33,6 +33,17 @@ abstract class StaffAttendanceDocumentRepository {
     StaffAttendanceDocument document,
   );
 
+  /// Prend la pièce du pointage **avant** un geste qui retire son motif ;
+  /// `null` s'il n'y en a pas. La copie du poste est lue avant de rendre la
+  /// main ; celle du serveur, demandée sans l'attendre.
+  Future<HeldStaffAttendanceDocument?> hold(String attendanceId);
+
+  /// Joint de nouveau une pièce gardée, sous un nouvel identifiant.
+  Future<Either<Failure, Unit>> restore(
+    StaffAttendanceRecord record,
+    HeldStaffAttendanceDocument held,
+  );
+
   /// La descente du flux `hr.staff-attendance-documents`.
   Future<Either<Failure, KeysetPullResult>> sync();
 }

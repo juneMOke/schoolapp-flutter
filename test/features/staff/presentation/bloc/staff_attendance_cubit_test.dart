@@ -78,6 +78,60 @@ void main() {
     expect(cubit.state.day, '2026-09-29');
   });
 
+  test(
+    'ouvert la nuit : le registre passe au jour neuf, sans rien écrire',
+    () async {
+      var now = DateTime(2026, 9, 3, 18);
+      final cubit = StaffAttendanceCubit(
+        load: load,
+        signals: signals,
+        commands: _MockCommands(),
+        now: () => now,
+      );
+      addTearDown(cubit.close);
+      await cubit.load();
+      now = DateTime(2026, 9, 4, 7, 20);
+
+      var written = false;
+      await cubit.perform((_) async {
+        written = true;
+        return null;
+      });
+
+      expect(written, isFalse);
+      expect(cubit.state.day, '2026-09-04');
+      expect(cubit.state.notice?.kind, StaffAttendanceNoticeKind.dayChanged);
+      expect(cubit.shownDayEdited, isFalse);
+    },
+  );
+
+  test(
+    'un jour passé, affiché la nuit : il reste, et le geste passe',
+    () async {
+      var now = DateTime(2026, 9, 3, 18);
+      final cubit = StaffAttendanceCubit(
+        load: load,
+        signals: signals,
+        commands: _MockCommands(),
+        now: () => now,
+      );
+      addTearDown(cubit.close);
+      await cubit.load();
+      await cubit.stepDay(-1);
+      now = DateTime(2026, 9, 4, 7, 20);
+
+      var written = false;
+      await cubit.perform((_) async {
+        written = true;
+        return null;
+      });
+
+      expect(written, isTrue);
+      expect(cubit.state.day, '2026-09-02');
+      expect(cubit.state.today, '2026-09-04');
+    },
+  );
+
   test('« Aujourd\'hui » ramène au vendredi le week-end', () async {
     final cubit = cubitAt(DateTime(2026, 10, 4, 9)); // dimanche
     addTearDown(cubit.close);

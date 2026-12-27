@@ -83,6 +83,7 @@ class StaffAttendanceCubit extends Cubit<StaffAttendanceState>
 
   Future<void> _read({required bool loading}) async {
     if (isClosed) return;
+    _followClock();
     // Deux lectures se croisent (un lien ?jour= juste après load, un signal
     // de synchro) : seule la dernière demandée écrit.
     final ticket = ++_readSeq;
@@ -101,7 +102,6 @@ class StaffAttendanceCubit extends Cubit<StaffAttendanceState>
         state.copyWith(
           load: StaffAttendanceLoad.ready,
           snapshot: snapshot,
-          today: SchoolDayCalendar.dayOf(_now()),
           clearFailure: true,
         ),
       ),
@@ -210,6 +210,18 @@ class StaffAttendanceCubit extends Cubit<StaffAttendanceState>
     showViewMode(_addressView);
   }
 
+  /// La date a changé, écran ouvert : le registre du jour suit ; celui d'un
+  /// jour passé reste où il est. Vrai si le jour affiché a bougé.
+  bool _followClock() {
+    final today = SchoolDayCalendar.dayOf(_now());
+    if (today == state.today) return false;
+    final onLatest = state.isToday;
+    final shown = state.day;
+    emit(state.copyWith(today: today));
+    if (onLatest) emit(state.copyWith(day: state.lastWorkDay));
+    return state.day != shown;
+  }
+
   // ── Gestes ────────────────────────────────────────────────────────────
 
   /// Annonce sans rien écrire (un geste intercepté sur un jour figé).
@@ -219,13 +231,29 @@ class StaffAttendanceCubit extends Cubit<StaffAttendanceState>
   /// Exécute un geste des [commands], relit la tablette et annonce l'issue.
   ///
   /// [touchesDay] : faux pour un geste qui n'écrit pas le jour affiché
-  /// (réglages, clôture du mois).
+  /// (réglages, clôture du mois). [day] : le jour écrit, s'il n'est plus celui
+  /// qu'on affiche (« Annuler »).
   Future<void> perform(
     Future<StaffAttendanceNotice?> Function(StaffAttendanceCommands commands)
     gesture, {
     bool touchesDay = true,
+    String? day,
   }) async {
-    if (touchesDay) _edited.mark(state.day);
+    // Le registre du jour, resté ouvert après minuit : le geste viserait la
+    // veille. Il passe au nouveau jour et le dit, sans rien écrire.
+    if (_followClock() && touchesDay && day == null) {
+      await refresh();
+      if (!isClosed) {
+        announce(
+          StaffAttendanceNotice(
+            StaffAttendanceNoticeKind.dayChanged,
+            day: state.day,
+          ),
+        );
+      }
+      return;
+    }
+    if (touchesDay) _edited.mark(day ?? state.day);
     final notice = await gesture(commands);
     if (isClosed) return;
     await refresh();

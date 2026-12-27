@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/staff/presentation/bloc/staff_attendance_notice.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
 import 'package:school_app_flutter/core/presence/presentation/widgets/presence_justification_dialog.dart';
@@ -15,6 +16,13 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// fenêtre partout où l'on justifie ; l'appelant écrit la justification, puis
 /// appelle [StaffJustificationAnswer.settleAttachment].
 abstract final class StaffJustificationFlow {
+  /// La justification est écrite, ou l'était déjà à l'identique (`null`) :
+  /// sa pièce peut partir. Refusée, la pièce le serait aussi.
+  static bool accepted(StaffAttendanceNotice? notice) =>
+      notice == null ||
+      notice.kind == StaffAttendanceNoticeKind.justified ||
+      notice.kind == StaffAttendanceNoticeKind.justificationRemoved;
+
   static Future<StaffJustificationAnswer?> ask(
     BuildContext context, {
     required String name,

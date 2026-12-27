@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/presence/domain/clock_time.dart';
+import 'package:school_app_flutter/features/staff/domain/entities/staff_attendance_document.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_attendance_record.dart';
 
 /// Ce qu'un geste du Pointage annonce à l'écran (un toast), sans texte : les
@@ -39,6 +40,13 @@ enum StaffAttendanceNoticeKind {
   /// [StaffAttendanceNotice.month] rouvert.
   monthReopened,
 
+  /// La date a changé, registre ouvert : il montre maintenant
+  /// [StaffAttendanceNotice.day], et le geste n'a rien écrit.
+  dayChanged,
+
+  /// « Annuler » a remis le pointage, pas sa pièce jointe.
+  attachmentLost,
+
   /// L'écriture locale a échoué (base, session).
   writeFailed,
 
@@ -55,6 +63,9 @@ class StaffAttendanceNotice extends Equatable {
 
   /// `YYYY-MM`.
   final String? month;
+
+  /// `YYYY-MM-DD`.
+  final String? day;
   final int seq;
 
   /// L'heure d'arrivée posée, quand il y en a une.
@@ -64,26 +75,39 @@ class StaffAttendanceNotice extends Equatable {
   /// remet. Vide : le geste ne s'annule pas.
   final List<StaffAttendanceRecord> before;
 
+  /// La pièce que le geste emporte avec le motif, gardée pour « Annuler ».
+  final HeldStaffAttendanceDocument? held;
+
   const StaffAttendanceNotice(
     this.kind, {
     this.name,
     this.count,
     this.month,
+    this.day,
     this.seq = 0,
     this.time,
     this.before = const [],
+    this.held,
   });
 
-  StaffAttendanceNotice withSeq(int value) => StaffAttendanceNotice(
-    kind,
-    name: name,
-    count: count,
-    month: month,
-    seq: value,
-    time: time,
-    before: before,
-  );
+  StaffAttendanceNotice withSeq(int value) => _copy(seq: value);
+
+  StaffAttendanceNotice holding(HeldStaffAttendanceDocument document) =>
+      _copy(held: document);
+
+  StaffAttendanceNotice _copy({int? seq, HeldStaffAttendanceDocument? held}) =>
+      StaffAttendanceNotice(
+        kind,
+        name: name,
+        count: count,
+        month: month,
+        day: day,
+        seq: seq ?? this.seq,
+        time: time,
+        before: before,
+        held: held ?? this.held,
+      );
 
   @override
-  List<Object?> get props => [kind, name, count, month, seq, time, before];
+  List<Object?> get props => [kind, name, count, month, day, seq, time, before];
 }

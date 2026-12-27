@@ -3,6 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/core/offline/id_generator.dart';
+import 'package:school_app_flutter/core/offline/outbox_dao.dart';
+import 'package:school_app_flutter/features/hr_presence/data/local/hr_absence_retention_dao.dart';
 import 'package:school_app_flutter/core/presence/domain/clock_time.dart';
 import 'package:school_app_flutter/core/presence/domain/presence_status.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_attendance_dao.dart';
@@ -99,6 +101,33 @@ void main() {
     await repo.saveRecords([justified]);
     expect(await queue(), ['STAFF_ATTENDANCE', 'STAFF_ATTENDANCE_GESTURE']);
   });
+
+  test('justifié pendant l\'envoi : l\'accusé de l\'ancien contenu n\'efface '
+      'pas le motif', () async {
+    await repo.saveRecords([absent]);
+    final outbox = OutboxDao(db);
+    final inFlight = (await outbox.pendingAll()).single;
+    await repo.saveRecords([justified]);
+    await outbox.markAcked(inFlight.id, expectedCreatedAt: inFlight.createdAt);
+    await outbox.deleteAcked();
+    expect(
+      (await outbox.pendingAll()).single.payload,
+      contains(StaffAbsenceReason.values.first.wire),
+    );
+  });
+
+  test(
+    'justifier défait « Retenir » ; retirer le motif ne le rend pas',
+    () async {
+      await repo.saveRecords([absent]);
+      final choices = HrAbsenceRetentionDao(db);
+      await choices.retain('s', [(staffMemberId: 'a-1', day: day)], nowMs: 1);
+      await repo.saveRecords([justified]);
+      expect(await choices.ofMonth('s', '2026-09'), isEmpty);
+      await repo.saveRecords([absent]);
+      expect(await choices.ofMonth('s', '2026-09'), isEmpty);
+    },
+  );
 
   test('mois clos : la justification est refusée', () async {
     await repo.saveRecords([absent]);

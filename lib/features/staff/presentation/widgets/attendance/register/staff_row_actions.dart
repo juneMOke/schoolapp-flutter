@@ -182,10 +182,17 @@ class StaffRowActions implements PresenceRowActions {
       record: record,
     );
     if (answer == null || !context.mounted) return;
-    await _cubit.perform(
-      (c) => c.justify(_cubit.state.snapshot, current, answer.justification),
-    );
-    if (context.mounted) await answer.settleAttachment(context);
+    var written = false;
+    await _cubit.perform((c) async {
+      final notice = await c.justify(
+        _cubit.state.snapshot,
+        current,
+        answer.justification,
+      );
+      written = StaffJustificationFlow.accepted(notice);
+      return notice;
+    });
+    if (written && context.mounted) await answer.settleAttachment(context);
   }
 
   String get _name => row.member.fullName;

@@ -60,3 +60,25 @@ class OpenStaffAttendanceDocumentUseCase {
     StaffAttendanceDocument document,
   ) => _repository.open(document);
 }
+
+/// Garde la pièce d'un pointage pendant que son geste peut s'annuler.
+class HoldStaffAttendanceDocumentUseCase {
+  final StaffAttendanceDocumentRepository _repository;
+
+  const HoldStaffAttendanceDocumentUseCase(this._repository);
+
+  Future<HeldStaffAttendanceDocument?> call(String attendanceId) =>
+      _repository.hold(attendanceId);
+}
+
+/// « Annuler » : la pièce gardée est jointe de nouveau, après le motif remis.
+class RestoreStaffAttendanceDocumentUseCase {
+  final StaffAttendanceDocumentRepository _repository;
+
+  const RestoreStaffAttendanceDocumentUseCase(this._repository);
+
+  Future<Either<Failure, Unit>> call(
+    StaffAttendanceRecord record,
+    HeldStaffAttendanceDocument held,
+  ) => _repository.restore(record, held);
+}

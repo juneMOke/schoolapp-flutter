@@ -88,7 +88,11 @@ class StaffAttendanceDocumentOutboxHandler
     final record = await _records.find(gesture.attendanceId);
     if (record != null) {
       if (record.row['justification_reason'] == null) {
-        await _forget(gesture.id);
+        // Un autre poste a retiré le motif avant le dépôt : c'est le seul
+        // exemplaire, il reste ici, à remettre.
+        if (!await _dao.keepWithdrawn(gesture.id, nowMs: _now())) {
+          await _forget(gesture.id);
+        }
         return const OutboxDispatchResult.acked();
       }
       if (record.syncState != RecordSyncState.synced) {

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:school_app_flutter/core/database/schema/staff_attendance_schema.dart';
 import 'package:school_app_flutter/core/offline/outbox_dao.dart';
 import 'package:school_app_flutter/core/offline/outbox_entry.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
@@ -31,6 +32,10 @@ class StaffAttendanceWriteDao {
   /// justification change. S'ils attendaient encore leur envoi, ils gardent
   /// leur rang : rajeunis, ils partiraient après la validation du jour, et le
   /// serveur refuserait le statut qu'ils portent (`DAY_LOCKED`).
+  ///
+  /// Leur instant **recule d'une milliseconde** : le moteur reconnaît à
+  /// l'instant changé une entrée remplacée pendant son envoi. Gardé tel quel,
+  /// l'accusé de l'ancien contenu effacerait le motif jamais parti.
   Future<void> save(
     List<StaffAttendanceSyncRequestDto> requests, {
     required String schoolId,
@@ -68,6 +73,14 @@ class StaffAttendanceWriteDao {
           where: 'attendance_id = ?',
           whereArgs: [record.id],
         );
+      } else {
+        // Justifiée, l'absence n'est plus « à retenir » : lui retirer son
+        // motif la remettra « à trancher » (Récapitulatif pour la paie).
+        await txn.delete(
+          hrAbsenceRetentionsTable.name,
+          where: 'school_id = ? AND staff_member_id = ? AND work_date = ?',
+          whereArgs: [schoolId, record.staffMemberId, record.workDate],
+        );
       }
       await outbox.enqueue(
         OutboxEntry(
@@ -78,22 +91,23 @@ class StaffAttendanceWriteDao {
           payload: jsonEncode(request.toJson()),
           schoolId: schoolId,
           createdAt: keepRank.contains(record.id)
-              ? await _queuedAt(txn, record.id) ?? nowMs
+              ? await _justAhead(txn, record.id) ?? nowMs
               : nowMs,
         ),
       );
     }
   });
 
-  /// L'instant de mise en file d'un pointage qui attend encore ; `null` s'il
-  /// n'attend rien.
-  static Future<int?> _queuedAt(DatabaseExecutor txn, String recordId) async {
+  /// Le rang d'un pointage qui attend encore, une milliseconde plus tôt ;
+  /// `null` s'il n'attend rien.
+  static Future<int?> _justAhead(DatabaseExecutor txn, String recordId) async {
     final rows = await txn.query(
       OutboxDao.table,
       columns: ['created_at'],
       where: 'id = ? AND status = ?',
       whereArgs: [entryId(recordId), OutboxStatus.pending.dbValue],
     );
-    return rows.isEmpty ? null : rows.single['created_at'] as int?;
+    final queuedAt = rows.firstOrNull?['created_at'] as int?;
+    return queuedAt == null ? null : queuedAt - 1;
   }
 }
