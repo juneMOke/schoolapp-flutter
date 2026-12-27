@@ -247,3 +247,73 @@ def rj18(a):
     montre(a, "Tout afficher")
     a.toucher("Tout afficher")
     montre(a, nom("mbuyi"))
+
+
+@scene("A", "rouvrir, corriger et revalider hors ligne : tout part dans l'ordre", PAGE, QUI, ecrit=True, ordre=22)
+def rj10(a):
+    a.verifie(a.relais, "Ce scénario demande TNRA_PORT_RELAIS.")
+    verrou_ailleurs("VALIDATE_DAY")
+    ouvrir(a, REGISTRE, "Rouvrir", vue="list")
+    a.relais.couper()
+    a.toucher("Rouvrir")
+    montre(a, "Valider le rapport")
+    sur_la_ligne(a, nom("nsimba"), "Absent")
+    a.toucher("Absent · non justifié")
+    montre(a, f"{nom('nsimba')} · absent")
+    a.toucher("Valider le rapport")
+    a.toucher("Les laisser à pointer")
+    a.toucher("Valider", -1)
+    montre(a, "Rapport journalier validé")
+    a.verifie(verrouille(a), "La réouverture est passée sans réseau.")
+    a.relais.retablir()
+    arrive(a, "nsimba", delai=120, status="ABSENT")
+    a.attendre(lambda: verrouille(a), "le jour revalidé au serveur", 60)
+    cache(a, "Refusé")
+    verrou_ailleurs("REOPEN_DAY", motif="Suite du TNRA")
+
+
+@scene("A", "réponse perdue, puis serveur en panne : aucune ligne en double", PAGE, QUI, ecrit=True, ordre=23)
+def rj12(a):
+    a.verifie(a.relais, "Ce scénario demande TNRA_PORT_RELAIS.")
+    route = r"POST .*/sync/staff-attendance$"
+    ouvrir(a, REGISTRE, nom("mputu"), vue="list")
+    for panne in (lambda: a.relais.perdre_reponse(route), lambda: a.relais.repondre(503, route)):
+        panne()
+        sur_la_ligne(a, nom("mputu"), "Absent")
+        a.toucher("Absent · non justifié")
+        arrive(a, "mputu", delai=120, status="ABSENT")
+        montre(a, "En ligne", delai=120)
+        a.relais.retablir()
+        sur_la_ligne(a, nom("mputu"), "Présent")
+        arrive(a, "mputu", delai=120, status="PRESENT")
+    a.verifie(a.base("select count(*) from staff_attendance_records where staff_member_id = "
+                     f"'{jeu().rh.fixe('mputu')}' and work_date = '{AUJOURDHUI}'") == "1", "Une ligne en double.")
+
+
+@scene("A", "quitter un jour touché non validé : trois choix", PAGE, QUI, ecrit=True, ordre=24)
+def rj16(a):
+    _liste(a)
+    sur_la_ligne(a, nom("kanku"), "Absent")
+    a.toucher("Absent · non justifié")
+    arrive(a, "kanku", status="ABSENT")
+    a.aller("/home")
+    montre(a, "Rapport pas encore validé")
+    a.toucher("Rester", -1)
+    a.attendre(lambda: REGISTRE in a.adresse(), "le registre, resté ouvert")
+    a.aller("/home")
+    a.toucher("Quitter sans valider", -1)
+    a.attendre(lambda: a.adresse() == "/home", "l'accueil")
+    a.verifie(not verrouille(a), "Le jour s'est validé tout seul.")
+
+
+@scene("A", "vacataire à l'heure : des heures, jamais « à compléter »", PAGE, QUI, ecrit=True, ordre=25)
+def rj17(a):
+    _liste(a)
+    sur_la_ligne(a, nom("kiala"), "Présent")
+    ligne = arrive(a, "kiala", status="PRESENT")
+    a.verifie(ligne["worked_minutes"] > 0, f"Aucune heure prestée : {ligne}")
+    sur_la_ligne(a, nom("kiala"), "Présent")
+    arrive(a, "kiala", status="NONE")
+    code, recap = api("GET", "/hr/attendance-stats/recap?month=2026-09")
+    sienne = next(l for l in recap["staff"] if l["staffMemberId"] == jeu().rh.fixe("kiala"))
+    a.verifie(code == 200 and sienne["unscored"] == 0, f"Un vacataire à compléter : {sienne}")
