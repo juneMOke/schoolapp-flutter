@@ -8,7 +8,7 @@ import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/layout/page_content_width.dart';
 import 'package:school_app_flutter/core/layout/shell_chrome.dart';
-import 'package:school_app_flutter/core/navigation/location_params_sync.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/common/hr_window_location_sync.dart';
 import 'package:school_app_flutter/core/widgets/app_page_background.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/bloc/recap/hr_presence_recap_cubit.dart';
@@ -16,6 +16,7 @@ import 'package:school_app_flutter/features/hr_presence/presentation/helpers/hr_
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/recap/recap_agent_opener.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/recap/recap_body.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/recap/recap_phone_bar.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/window/hr_presence_agent_window_host.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_file_query.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -44,7 +45,7 @@ class HrPresenceRecapPage extends StatelessWidget {
 }
 
 class HrPresenceRecapScreen extends StatelessWidget {
-  final RecapAgentWindow? openWindow;
+  final HrPresenceAgentOpener? openWindow;
 
   /// [openWindow] : la fenêtre d'un agent, remplaçable dans un test.
   const HrPresenceRecapScreen({super.key, this.openWindow});
@@ -68,7 +69,9 @@ class HrPresenceRecapScreen extends StatelessWidget {
                   title: l10n.hrPresRecapTitle,
                 ),
           bottomNavigationBar: phone ? _bar(state) : null,
-          child: LocationParamsSync(
+          child: HrWindowLocationSync(
+            agentKey: HrPresenceRecapPage.agentParam,
+            monthKey: HrPresenceRecapPage.monthParam,
             current: {
               HrPresenceRecapPage.monthParam: state.isCurrentMonth
                   ? null

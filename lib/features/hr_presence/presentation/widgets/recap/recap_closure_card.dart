@@ -73,6 +73,7 @@ class _RecapClosureCardState extends State<RecapClosureCard> {
       label: l10n.hrPresRecapCloseSend,
       icon: Icons.lock_outline,
       tone: KubaButtonTone.outline,
+      quietWhenDisabled: true,
       height: AppDimensions.minTouchTarget,
       busy: widget.state.closingBusy,
       onPressed: closing.canClose ? close : null,

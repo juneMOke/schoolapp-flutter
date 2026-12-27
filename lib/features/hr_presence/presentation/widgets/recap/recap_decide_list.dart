@@ -169,6 +169,7 @@ class _Absence extends StatelessWidget {
                 tone: KubaButtonTone.outline,
                 height: AppDimensions.minTouchTarget,
                 dense: true,
+                squared: true,
                 onPressed: () => unawaited(gestures.justify(absence)),
               ),
             ),
@@ -184,6 +185,7 @@ class _Absence extends StatelessWidget {
                 tone: kept ? KubaButtonTone.danger : KubaButtonTone.secondary,
                 height: AppDimensions.minTouchTarget,
                 dense: true,
+                squared: true,
                 onPressed: () =>
                     unawaited(gestures.retain([absence], kept: kept)),
               ),

@@ -293,6 +293,19 @@ void main() {
       expect(h.opened, hasLength(2));
     });
 
+    testWidgets('ouverte sur un autre mois, l\'adresse le porte', (
+      tester,
+    ) async {
+      final h = await pumpHrPresenceDashboard(
+        tester,
+        location: '/rh-presences/tableau?agent=a-3&mois=2026-09',
+        openAgent: window,
+      );
+      await tester.pumpAndSettle();
+      expect(h.opened.single.month, '2026-09');
+      expect(h.address, '/rh-presences/tableau?agent=a-3&mois=2026-09');
+    });
+
     testWidgets('l\'écran quitté emporte sa fenêtre', (tester) async {
       final h = await pumpHrPresenceDashboard(
         tester,

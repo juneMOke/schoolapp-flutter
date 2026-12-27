@@ -12011,9 +12011,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accueilStaffAttendanceShort => 'Attendance';
 
   @override
-  String get staffAttendanceTabAgent => 'Monthly sheet';
-
-  @override
   String presenceMarkBadgeToMark(int count) {
     return '$count to mark';
   }
@@ -12209,10 +12206,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staffAttendanceSearchLabel => 'Search a staff member';
 
   @override
-  String get staffAttendanceSearchPlaceholder =>
-      'Name, middle name, first name, job';
-
-  @override
   String get presenceMarkLegendGrid => 'Tap a card: Present › Late › Absent';
 
   @override
@@ -12283,16 +12276,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staffAttendanceHoursMore => 'One hour more';
 
   @override
-  String get staffAttendanceColAgent => 'Staff member';
-
-  @override
   String get presenceMarkColStatus => 'Status';
-
-  @override
-  String get staffAttendanceColTimes => 'Arrival · departure';
-
-  @override
-  String get staffAttendanceColHours => 'Hours';
 
   @override
   String get presenceMarkColLate => 'Lateness · justification';
@@ -12501,9 +12485,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staffAttendanceMonthClosedBanner => 'Month closed — marks locked';
 
   @override
-  String get staffAttendanceAgentPicker => 'Search · First name Last name';
-
-  @override
   String get presenceMarkPreviousMonth => 'Previous month';
 
   @override
@@ -12540,9 +12521,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get presenceMarkKpiNotMarked => 'Not marked';
 
   @override
-  String get staffAttendanceKpiHours => 'Hours worked';
-
-  @override
   String get presenceMarkIncidentsTitle =>
       'Late arrivals and absences this month';
 
@@ -12571,13 +12549,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get presenceMarkTotalRate => 'Attendance rate';
 
   @override
-  String get staffAttendanceTotalHours => 'Hourly work';
-
-  @override
   String get presenceMarkTotalUnjustified => 'Unjustified absences';
-
-  @override
-  String get presenceMarkTotalNotMarked => 'Days not marked';
 
   @override
   String get presenceMarkCloseIrreversible =>
@@ -12621,17 +12593,6 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: '$count staff members marked absent',
       one: '1 staff member marked absent',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String staffAttendanceResultsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count staff members',
-      one: '1 staff member',
     );
     return '$_temp0';
   }
@@ -19153,7 +19114,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrPresRegAbsentUnjustified => 'Unjustified · deducted from pay';
+  String get hrPresRegAbsentUnjustified => 'Unexcused · deducted from pay';
 
   @override
   String hrPresRegAbsentTitle(String name) {
@@ -19169,10 +19130,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hrPresRegAbsentNoReason =>
-      'Without a reason, the absence is unjustified: it counts in the month’s deduction. A reason can still be added until the month is closed.';
+      'Without a reason, the absence is unexcused: it counts in the month’s deduction. A reason can still be added until the month is closed.';
 
   @override
-  String get hrPresRegConfirmUnjustified => 'Absent · unjustified';
+  String get hrPresRegConfirmUnjustified => 'Absent · unexcused';
 
   @override
   String get hrPresRegConfirmJustified => 'Absent · justified';
@@ -19218,10 +19179,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrPresRegLegend => 'Tap a status (tap again to clear it):';
 
   @override
-  String get hrPresRegHourlyBadge => 'CONTRACT · H';
-
-  @override
-  String get hrPresRegHourly => 'contract';
+  String get hrPresRegHourly => 'temporary';
 
   @override
   String get hrPresRegNotMarked => 'Not marked';
@@ -19232,7 +19190,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrPresRegRowUnjustified => 'Unjustified';
+  String get hrPresRegRowUnjustified => 'Unexcused';
 
   @override
   String hrPresRegLatePlus(int minutes) {
@@ -20472,17 +20430,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrPresenceRegisterSubtitle =>
-      'The prefect or the deputy head marks attendance from the tablet, in class or at the front desk — even offline.';
-
-  @override
   String get hrPresenceActionMark => 'Mark attendance';
-
-  @override
-  String get hrPresenceRefresh => 'Refresh';
-
-  @override
-  String get hrPresenceDashboardSubtitleBare => 'Staff attendance';
 
   @override
   String hrPresenceDashboardSubtitle(String period) {
@@ -20536,29 +20484,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrPresenceNoValue => '—';
 
   @override
-  String get hrPresenceKpisA11y => 'Staff attendance over the period';
-
-  @override
   String get hrPresenceKpiRate => 'Attendance rate';
-
-  @override
-  String hrPresenceKpiRateSubline(int presences, int scored) {
-    String _temp0 = intl.Intl.pluralLogic(
-      presences,
-      locale: localeName,
-      other: '$presences present',
-      one: '1 present',
-      zero: '0 present',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      scored,
-      locale: localeName,
-      other: '$scored marks',
-      one: '1 mark',
-      zero: '0 marks',
-    );
-    return '$_temp0 out of $_temp1';
-  }
 
   @override
   String get hrPresenceKpiLate => 'Late arrivals';
@@ -20577,107 +20503,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrPresenceKpiUnjustified => 'Unexcused absences';
 
   @override
-  String get hrPresenceKpiUnjustifiedSubline => 'shown on the payslip';
-
-  @override
-  String get hrPresenceKpiJustified => 'Excused absences';
-
-  @override
-  String get hrPresenceKpiJustifiedSubline => 'with a reason';
-
-  @override
-  String hrPresenceUnscoredTitle(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count staff-days not marked',
-      one: '1 staff-day not marked',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get hrPresenceUnscoredBody =>
-      'They count neither as present nor as absent: the rate only uses the marked days.';
-
-  @override
-  String get hrPresenceUnscoredAction => 'Complete the register';
-
-  @override
-  String hrPresenceUnsyncedTitle(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count marks still on this tablet',
-      one: '1 mark still on this tablet',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get hrPresenceUnsyncedBody =>
-      'These figures come from the server and do not count them yet. They are sent automatically as soon as the network is back.';
-
-  @override
   String get hrPresenceChartTitleDay => 'Attendance day by day';
 
   @override
   String get hrPresenceChartTitleMonth => 'Attendance month by month';
 
   @override
-  String get hrPresenceChartSubtitle =>
-      'Share of marked staff present (green) and absent (red)';
-
-  @override
-  String get hrPresenceChartLegendPresent => 'Present (on time or late)';
-
-  @override
-  String get hrPresenceChartLegendAbsent => 'Absent';
-
-  @override
-  String get hrPresenceChartLegendEmpty => 'Not marked';
-
-  @override
-  String get hrPresenceChartLegendNarrow =>
-      'Attendance rate in % above each bar';
-
-  @override
-  String hrPresenceBarDescription(
-    String when,
-    int presentPct,
-    int presences,
-    int scored,
-    int absentPct,
-  ) {
-    return '$when · present $presentPct % ($presences/$scored) · absent $absentPct %';
-  }
-
-  @override
-  String hrPresenceBarEmpty(String when) {
-    return '$when · nothing marked';
-  }
-
-  @override
-  String get hrPresenceStaffTitle => 'Attendance by staff member';
-
-  @override
-  String hrPresenceStaffSubtitle(String period) {
-    return '$period · least to most regular';
-  }
-
-  @override
-  String hrPresenceStaffSubtitleTap(String period) {
-    return '$period · least to most regular · open a staff member for details';
-  }
-
-  @override
   String get hrPresenceStaffSearchLabel => 'Search';
 
   @override
   String get hrPresenceStaffSearchPlaceholder => 'Find a staff member…';
-
-  @override
-  String get hrPresenceStaffOpen => 'See details';
 
   @override
   String get hrPresenceColAgent => 'Staff member';
@@ -20715,17 +20550,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hrPresenceNoClassDaysTitle => 'No school days in this period';
-
-  @override
-  String get hrPresenceNoClassDaysMessage =>
-      'Weekend or holidays: nothing was to be marked. Pick another period.';
-
-  @override
-  String get hrPresenceNoStaffTitle => 'No staff expected';
-
-  @override
-  String get hrPresenceNoStaffMessage =>
-      'No contract covers this period: there was nobody to mark.';
 
   @override
   String get hrPresenceErrorServerTitle => 'The server did not respond';
@@ -20832,10 +20656,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get hrPresenceErrorForbidden =>
       'Your profile does not allow you to view staff attendance.';
-
-  @override
-  String get hrPresenceChartScrollHint =>
-      'Swipe the chart to see the start of the period';
 
   @override
   String get menuHrPayroll => 'HR · Payroll';
@@ -21450,15 +21270,6 @@ class AppLocalizationsEn extends AppLocalizations {
     });
     return '$_temp0';
   }
-
-  @override
-  String get hrPresenceYearColShare => 'Breakdown';
-
-  @override
-  String get hrPresenceYearColScored => 'Days marked';
-
-  @override
-  String get hrPresenceYearColProfile => 'Profile';
 
   @override
   String get presenceCalendarPending => 'to send';
@@ -43455,4 +43266,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hrLegendFailed => 'sending failed';
+
+  @override
+  String hrPresRegToastDayChanged(String day) {
+    return 'The date has changed: this is $day. Please do it again.';
+  }
+
+  @override
+  String get hrPresRegToastAttachmentLost =>
+      'Attendance restored, but not its attachment: please attach it again.';
+
+  @override
+  String get hrPresDashNoPhoneApp =>
+      'This device has nothing to call or text this number.';
+
+  @override
+  String get hrPresFileDayOpen => 'Open this day’s register';
 }

@@ -4,84 +4,39 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/bloc/profiles/hr_presence_profiles_cubit.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/window/hr_presence_agent_window.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/window/hr_presence_agent_window_host.dart';
 
-/// Tient la fenêtre d'un agent d'accord avec l'état de la page — donc avec
-/// l'adresse : un lien `?agent=` l'ouvre, Précédent la ferme.
-class FicheWindowOpener extends StatefulWidget {
+/// La fenêtre de l'agent que porte l'état de la Fiche, donc son adresse.
+class FicheWindowOpener extends StatelessWidget {
   final Widget child;
 
   const FicheWindowOpener({super.key, required this.child});
 
   @override
-  State<FicheWindowOpener> createState() => _FicheWindowOpenerState();
-}
-
-class _FicheWindowOpenerState extends State<FicheWindowOpener> {
-  /// L'agent que la fenêtre montre ; `null` : fermée.
-  String? _shown;
-  late NavigatorState _navigator;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _navigator = Navigator.of(context, rootNavigator: true);
-  }
-
-  @override
-  void dispose() {
-    // L'écran quitté par l'adresse : sa fenêtre part avec lui.
-    if (_shown != null) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => _dismiss());
-    }
-    super.dispose();
-  }
-
-  Future<void> _follow(HrPresenceProfilesState state) async {
-    final agent = state.openAgent;
-    if (_shown != null) {
-      // L'adresse a quitté cet agent : on ferme, puis on rouvre sur l'autre.
-      if (agent?.id != _shown) _dismiss();
-      return;
-    }
-    // La liste d'abord : « Suivant » la parcourt.
-    if (agent == null || state.status == HrPresenceProfilesStatus.loading) {
-      return;
-    }
-    _shown = agent.id;
+  Widget build(BuildContext context) {
     final cubit = context.read<HrPresenceProfilesCubit>();
-    final changed = await showHrPresenceAgentWindow(
-      context,
-      HrPresenceAgentWindowRequest(
-        staffMemberId: agent.id,
-        month: state.month,
-        annual: agent.annual,
-        order: [for (final row in state.visibleRows) row.agent.staffMemberId],
-        onMonthChanged: (month) => unawaited(cubit.followMonth(month)),
-        onAgentChanged: (id) {
-          _shown = id;
-          cubit.followAgent(id);
-        },
+    return BlocBuilder<HrPresenceProfilesCubit, HrPresenceProfilesState>(
+      buildWhen: (before, now) =>
+          before.openAgent != now.openAgent || before.status != now.status,
+      builder: (_, state) => HrPresenceAgentWindowHost(
+        agent: state.openAgent?.id,
+        // La liste d'abord : « Suivant » la parcourt.
+        ready: state.status != HrPresenceProfilesStatus.loading,
+        request: (agent) => HrPresenceAgentWindowRequest(
+          staffMemberId: agent,
+          month: cubit.state.month,
+          annual: cubit.state.openAgent?.annual ?? false,
+          order: [
+            for (final row in cubit.state.visibleRows) row.agent.staffMemberId,
+          ],
+          onScopeChanged: (month, {required annual}) =>
+              unawaited(cubit.followScope(month, annual: annual)),
+        ),
+        onAgentChanged: cubit.followAgent,
+        onClosed: cubit.closeAgent,
+        onJustified: () => unawaited(cubit.refresh()),
+        child: child,
       ),
     );
-    final left = _shown;
-    _shown = null;
-    if (!mounted || cubit.isClosed) return;
-    if (changed) unawaited(cubit.refresh());
-    final asked = cubit.state.openAgent;
-    if (asked != null && asked.id != left) return _follow(cubit.state);
-    cubit.closeAgent();
   }
-
-  /// La fenêtre, et ce qui serait posé dessus.
-  void _dismiss() => dismissHrPresenceAgentWindow(_navigator);
-
-  @override
-  Widget build(BuildContext context) =>
-      BlocListener<HrPresenceProfilesCubit, HrPresenceProfilesState>(
-        listenWhen: (previous, current) =>
-            previous.openAgent != current.openAgent ||
-            previous.status != current.status,
-        listener: (context, state) => unawaited(_follow(state)),
-        child: widget.child,
-      );
 }

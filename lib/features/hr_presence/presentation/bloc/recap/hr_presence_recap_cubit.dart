@@ -227,11 +227,11 @@ class HrPresenceRecapCubit extends Cubit<HrPresenceRecapState> {
       );
     }
     unawaited(_readLocal(ticket));
-    final retentions = _readRetentions(state.month);
     final result = await _getRecap(state.month);
-    // Lues avant d'afficher : une absence déjà tranchée ne repasse pas par
-    // « à trancher ».
-    final retained = await retentions;
+    // Lues après la réponse, avant d'afficher : un choix posé pendant
+    // l'attente compte, et une absence tranchée ne repasse pas par « à
+    // trancher ».
+    final retained = await _readRetentions(state.month);
     if (isClosed || ticket != _ticket) return;
     result.fold(
       (failure) {

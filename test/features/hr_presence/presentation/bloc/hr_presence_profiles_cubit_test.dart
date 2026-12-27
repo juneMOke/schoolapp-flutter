@@ -156,7 +156,7 @@ void main() {
       await cubit.load();
       cubit.openAgent('a-1');
       expect(cubit.state.openAgent, (id: 'a-1', annual: false));
-      await cubit.followMonth('2026-09');
+      await cubit.followScope('2026-09', annual: false);
       verify(() => get(const HrProfileScope.month('2026-09'))).called(1);
       cubit.closeAgent();
 
@@ -164,7 +164,12 @@ void main() {
       clearInteractions(get);
       cubit.openAgent('a-1');
       expect(cubit.state.openAgent, (id: 'a-1', annual: true));
-      await cubit.followMonth('2026-10');
+      // Le même mois : seule la bascule change.
+      await cubit.followScope(cubit.state.month, annual: false);
+      expect(cubit.state.openAgent, (id: 'a-1', annual: false));
+      await cubit.followScope('2026-10', annual: true);
+      expect(cubit.state.openAgent, (id: 'a-1', annual: true));
+      await cubit.followScope('2026-10', annual: false);
       expect(cubit.state.openAgent, (id: 'a-1', annual: false));
       expect(cubit.state.yearly, isTrue);
       verifyNever(() => get(any()));

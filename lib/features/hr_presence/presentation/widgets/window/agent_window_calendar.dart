@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/helpers/hr_presence_navigation.dart';
 import 'package:school_app_flutter/core/components/motion/et_rise_in.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/presence/domain/school_day_calendar.dart';
@@ -47,6 +48,9 @@ class AgentWindowCalendar extends StatelessWidget {
             date: date,
             day: served[date],
             isToday: date == today,
+            onOpen: served[date] == null || served[date]!.future
+                ? null
+                : () => HrPresenceNavigation.openRegister(context, day: date),
           ),
         ),
     ];

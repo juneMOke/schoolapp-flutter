@@ -4,18 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/bloc/recap/hr_presence_recap_cubit.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/window/hr_presence_agent_window.dart';
-
-typedef RecapAgentWindow =
-    Future<bool> Function(
-      BuildContext context,
-      HrPresenceAgentWindowRequest request,
-    );
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/window/hr_presence_agent_window_host.dart';
 
 /// Ouvre la fenêtre de l'agent que porte l'état — donc aussi celle d'une
-/// adresse partagée, une fois le mois lu —, et la referme quand l'adresse
-/// l'oublie (Précédent).
+/// adresse partagée, une fois le mois lu.
 class RecapAgentOpener extends StatefulWidget {
-  final RecapAgentWindow? open;
+  final HrPresenceAgentOpener? open;
   final Widget child;
 
   const RecapAgentOpener({super.key, required this.child, this.open});
@@ -25,52 +19,59 @@ class RecapAgentOpener extends StatefulWidget {
 }
 
 class _RecapAgentOpenerState extends State<RecapAgentOpener> {
+  /// Ouverte, la fenêtre reste, même sur un mois d'avant l'embauche.
   bool _open = false;
+
+  HrPresenceRecapCubit get _cubit => context.read<HrPresenceRecapCubit>();
+
+  /// Une adresse d'un autre mois ou d'une autre école n'ouvre rien.
+  void _dropUnknown(HrPresenceRecapState state) {
+    if (state.openAgentId == null) {
+      _open = false;
+    } else if (!_open && state.recap != null && !_known(state)) {
+      _cubit.setOpenAgent(null);
+    }
+  }
+
+  HrPresenceAgentWindowRequest _request(String agent) {
+    _open = true;
+    final cubit = _cubit;
+    return HrPresenceAgentWindowRequest(
+      staffMemberId: agent,
+      month: cubit.state.month,
+      order: [
+        for (final row in cubit.state.visibleRows) row.agent.staffMemberId,
+      ],
+      onScopeChanged: (month, {required annual}) {
+        if (!annual) unawaited(cubit.showMonth(month));
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) =>
-      BlocListener<HrPresenceRecapCubit, HrPresenceRecapState>(
-        listenWhen: (before, now) =>
-            before.openAgentId != now.openAgentId ||
-            before.status != now.status,
-        listener: (context, state) => _follow(state),
-        child: widget.child,
+      BlocConsumer<HrPresenceRecapCubit, HrPresenceRecapState>(
+        listenWhen: _changed,
+        listener: (_, state) => _dropUnknown(state),
+        buildWhen: _changed,
+        builder: (_, state) => HrPresenceAgentWindowHost(
+          agent: state.openAgentId,
+          ready: _known(state),
+          open: widget.open,
+          request: _request,
+          onAgentChanged: _cubit.setOpenAgent,
+          onClosed: () => _cubit.setOpenAgent(null),
+          onJustified: () => unawaited(_cubit.refresh()),
+          child: widget.child,
+        ),
       );
 
-  void _follow(HrPresenceRecapState state) {
-    final agent = state.openAgentId;
-    if (_open) {
-      if (agent == null) {
-        unawaited(Navigator.of(context, rootNavigator: true).maybePop());
-      }
-      return;
-    }
-    final recap = state.recap;
-    if (agent == null || recap == null) return;
-    if (!recap.staff.any((row) => row.agent.staffMemberId == agent)) {
-      // Une adresse d'un autre mois ou d'une autre école.
-      context.read<HrPresenceRecapCubit>().setOpenAgent(null);
-      return;
-    }
-    unawaited(_show(state, agent));
-  }
+  static bool _changed(HrPresenceRecapState before, HrPresenceRecapState now) =>
+      before.openAgentId != now.openAgentId || before.status != now.status;
 
-  Future<void> _show(HrPresenceRecapState state, String agent) async {
-    final cubit = context.read<HrPresenceRecapCubit>();
-    _open = true;
-    final justified = await (widget.open ?? showHrPresenceAgentWindow)(
-      context,
-      HrPresenceAgentWindowRequest(
-        staffMemberId: agent,
-        month: state.month,
-        order: [for (final row in state.visibleRows) row.agent.staffMemberId],
-        onMonthChanged: (month) => unawaited(cubit.showMonth(month)),
-        onAgentChanged: cubit.setOpenAgent,
-      ),
-    );
-    _open = false;
-    if (cubit.isClosed) return;
-    cubit.setOpenAgent(null);
-    if (justified) unawaited(cubit.refresh());
-  }
+  static bool _known(HrPresenceRecapState state) =>
+      state.recap?.staff.any(
+        (row) => row.agent.staffMemberId == state.openAgentId,
+      ) ??
+      false;
 }

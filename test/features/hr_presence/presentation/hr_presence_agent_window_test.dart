@@ -50,7 +50,7 @@ void main() {
               month: month,
               annual: annual,
               order: order,
-              onMonthChanged: months.add,
+              onScopeChanged: (month, {required annual}) => months.add(month),
               onAgentChanged: agents.add,
             ),
           ),

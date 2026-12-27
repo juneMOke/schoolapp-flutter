@@ -102,7 +102,9 @@ class HrPresenceProfilesCubit extends Cubit<HrPresenceProfilesState> {
           : (id: agentId, annual: yearly && asked == null),
     );
     if (next == state) return Future.value();
-    emit(next.copyWith(page: 1));
+    // Seule la fenêtre s'ouvre ou se ferme : la liste garde sa page.
+    final sameList = next.copyWith(openAgent: state.openAgent) == state;
+    emit(sameList ? next : next.copyWith(page: 1));
     return reread ? _read() : Future.value();
   }
 
@@ -162,11 +164,17 @@ class HrPresenceProfilesCubit extends Cubit<HrPresenceProfilesState> {
   }
 
   /// La fenêtre a changé de mois : la page la suit — en vue mensuelle elle se
-  /// relit, en vue annuelle elle retient seulement où l'on est.
-  Future<void> followMonth(String month) {
-    final asked = _validMonth(month);
-    if (asked == null || asked == state.month) return Future.value();
+  /// relit, en vue annuelle elle retient seulement où l'on est, ou que la
+  /// fenêtre montre l'année ([annual]).
+  Future<void> followScope(String month, {required bool annual}) {
     final open = state.openAgent;
+    if (state.yearly && annual && open != null) {
+      emit(state.copyWith(openAgent: (id: open.id, annual: true)));
+      return Future.value();
+    }
+    final asked = _validMonth(month);
+    if (annual || asked == null) return Future.value();
+    if (asked == state.month && open?.annual != true) return Future.value();
     emit(
       state.copyWith(
         month: asked,

@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/helpers/hr_presence_reminder.dart';
 import 'package:school_app_flutter/core/components/avatars/person_avatar.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -14,7 +16,6 @@ import 'package:school_app_flutter/features/staff/domain/entities/staff_member.d
 import 'package:school_app_flutter/features/staff/domain/services/staff_day_register.dart';
 import 'package:school_app_flutter/features/staff/presentation/helpers/staff_display_name.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 /// Les noms du matin : les quatre premiers « Pas encore là », le renvoi vers
 /// le registre pour les autres, et les retardataires en pastilles.
@@ -164,11 +165,13 @@ class _WaitingRow extends StatelessWidget {
           ),
           if (phone != null) ...[
             _action(
+              context,
               Icons.phone_outlined,
               l10n.hrPresDashCall(name, PhoneNumberFormat.display(phone)),
               Uri(scheme: 'tel', path: phone),
             ),
             _action(
+              context,
               Icons.chat_bubble_outline_rounded,
               l10n.hrPresDashText(name),
               Uri(scheme: 'sms', path: phone),
@@ -179,13 +182,21 @@ class _WaitingRow extends StatelessWidget {
     );
   }
 
-  static Widget _action(IconData icon, String label, Uri uri) =>
+  static Future<void> _launch(BuildContext context, Uri uri) async {
+    if (await HrPresenceReminder.open(uri) || !context.mounted) return;
+    AppSnackBar.showWarning(
+      context,
+      AppLocalizations.of(context)!.hrPresDashNoPhoneApp,
+    );
+  }
+
+  Widget _action(BuildContext context, IconData icon, String label, Uri uri) =>
       SizedBox.square(
         dimension: AppDimensions.minTouchTarget,
         child: IconButton(
           tooltip: label,
           padding: EdgeInsets.zero,
-          onPressed: () => unawaited(launchUrl(uri)),
+          onPressed: () => unawaited(_launch(context, uri)),
           icon: Container(
             width: AppDimensions.hrPresDashRoundAction,
             height: AppDimensions.hrPresDashRoundAction,

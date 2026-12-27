@@ -16,22 +16,14 @@ import 'package:school_app_flutter/features/hr_presence/presentation/widgets/das
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/dashboard/dash_view.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/hr_dashboard_location.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/window/hr_presence_agent_window.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/window/hr_presence_agent_window_host.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// Ouvre la fenêtre d'un agent ; `true` si une justification a été écrite.
-typedef HrPresenceAgentOpener =
-    Future<bool> Function(
-      BuildContext context,
-      HrPresenceAgentWindowRequest request,
-    );
-
 class HrPresenceDashboardScreen extends StatefulWidget {
-  final HrPresenceAgentOpener openAgent;
+  /// La fenêtre d'un agent, remplaçable dans un test.
+  final HrPresenceAgentOpener? openAgent;
 
-  const HrPresenceDashboardScreen({
-    super.key,
-    this.openAgent = showHrPresenceAgentWindow,
-  });
+  const HrPresenceDashboardScreen({super.key, this.openAgent});
 
   @override
   State<HrPresenceDashboardScreen> createState() =>
@@ -41,34 +33,15 @@ class HrPresenceDashboardScreen extends StatefulWidget {
 class _HrPresenceDashboardScreenState extends State<HrPresenceDashboardScreen> {
   bool _agentsShown = false;
 
-  /// L'agent dont la fenêtre est ouverte, que l'adresse suit.
+  /// L'agent dont la fenêtre est ouverte, ou demandée par l'adresse.
   String? _agent;
 
-  /// L'agent demandé par l'adresse, que rien ne montre encore : les chiffres
-  /// se lisent, ou la fenêtre d'avant se ferme.
-  String? _wanted;
+  /// La liste d'où l'agent a été ouvert ; vide : celle de la période.
+  List<String> _order = const [];
 
-  /// Une fenêtre est posée sur l'écran, même en train de se fermer.
-  bool _showing = false;
-  late NavigatorState _root;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _root = Navigator.of(context, rootNavigator: true);
-  }
-
-  @override
-  void dispose() {
-    // L'écran quitté par l'adresse : sa fenêtre part avec lui.
-    if (_showing) {
-      final root = _root;
-      WidgetsBinding.instance.addPostFrameCallback(
-        (_) => dismissHrPresenceAgentWindow(root),
-      );
-    }
-    super.dispose();
-  }
+  /// Le mois que montre la fenêtre (`AAAA-MM`) ; `null` : celui de la fin de
+  /// période.
+  String? _month;
 
   HrPresenceDashboardCubit get _period =>
       context.read<HrPresenceDashboardCubit>();
@@ -80,59 +53,44 @@ class _HrPresenceDashboardScreenState extends State<HrPresenceDashboardScreen> {
     if (agents != _agentsShown) setState(() => _agentsShown = agents);
   }
 
-  void _onLocation({required bool agentsShown, String? agent}) {
+  void _onLocation({required bool agentsShown, String? agent, String? month}) {
     _showTab(agentsShown);
-    if (agent == (_agent ?? _wanted)) return;
-    _wanted = agent;
-    // Précédent, ou un autre agent dans l'adresse : la fenêtre se ferme, et
-    // la suivante attend qu'elle soit partie.
-    if (_agent != null) {
-      setState(() => _agent = null);
-      dismissHrPresenceAgentWindow(_root);
+    if (agent != _agent) {
+      _ask(agent, month: _isReadable(month) ? month : null);
     }
-    _openWanted();
   }
 
-  void _openWanted() {
-    final agent = _wanted;
-    final state = _period.state;
-    if (agent == null || _showing || !state.opened) return;
-    _wanted = null;
-    unawaited(
-      _open(agent, [
-        for (final row in state.visibleStaff) row.agent.staffMemberId,
-      ]),
-    );
-  }
+  bool _isReadable(String? month) =>
+      month != null &&
+      SchoolDayCalendar.isDay('$month-01') &&
+      '$month-01'.compareTo(_today.state.today) <= 0;
 
-  Future<void> _open(
-    String agent,
-    List<String> order, {
-    bool currentMonth = false,
-  }) async {
+  void _ask(String? agent, {List<String> order = const [], String? month}) =>
+      setState(() {
+        _agent = agent;
+        _order = order;
+        _month = month;
+      });
+
+  String get _shownMonth {
     final end = _period.state.window?.to;
-    final day = currentMonth || end == null
-        ? _today.state.today
-        : SchoolDayCalendar.dayOf(end);
-    if (day.isEmpty) return;
-    _showing = true;
-    setState(() => _agent = agent);
-    final changed = await widget.openAgent(
-      context,
-      HrPresenceAgentWindowRequest(
-        staffMemberId: agent,
-        month: SchoolDayCalendar.monthOf(day),
-        order: order,
-        onAgentChanged: (next) {
-          if (mounted) setState(() => _agent = next);
-        },
-      ),
+    return _month ??
+        SchoolDayCalendar.monthOf(
+          end == null ? _today.state.today : SchoolDayCalendar.dayOf(end),
+        );
+  }
+
+  HrPresenceAgentWindowRequest _request(String agent) {
+    final state = _period.state;
+    return HrPresenceAgentWindowRequest(
+      staffMemberId: agent,
+      month: _shownMonth,
+      onScopeChanged: (month, {required annual}) =>
+          setState(() => _month = month),
+      order: _order.isNotEmpty
+          ? _order
+          : [for (final row in state.visibleStaff) row.agent.staffMemberId],
     );
-    _showing = false;
-    if (!mounted) return;
-    setState(() => _agent = null);
-    if (changed) unawaited(_reload());
-    _openWanted();
   }
 
   DashActions _actions(BuildContext context) => DashActions(
@@ -141,8 +99,13 @@ class _HrPresenceDashboardScreenState extends State<HrPresenceDashboardScreen> {
         HrPresenceNavigation.openRegister(context, day: day),
     onRecap: () => HrPresenceNavigation.openRecap(context),
     onStaffFile: () => HrPresenceNavigation.openStaffFile(context),
-    onAgent: (agent, order, {currentMonth = false}) =>
-        unawaited(_open(agent, order, currentMonth: currentMonth)),
+    onAgent: (agent, order, {currentMonth = false}) => _ask(
+      agent,
+      order: order,
+      month: currentMonth
+          ? SchoolDayCalendar.monthOf(_today.state.today)
+          : null,
+    ),
     onRetry: () => unawaited(_reload()),
   );
 
@@ -164,10 +127,7 @@ class _HrPresenceDashboardScreenState extends State<HrPresenceDashboardScreen> {
                   title: l10n.subMenuDashboard,
                 ),
           child:
-              BlocConsumer<HrPresenceDashboardCubit, HrPresenceDashboardState>(
-                listenWhen: (previous, current) =>
-                    !previous.opened && current.opened,
-                listener: (_, _) => _openWanted(),
+              BlocBuilder<HrPresenceDashboardCubit, HrPresenceDashboardState>(
                 // La recherche ne reconstruit que la liste.
                 buildWhen: (previous, current) =>
                     previous.copyWith(text: current.text) != current,
@@ -175,13 +135,23 @@ class _HrPresenceDashboardScreenState extends State<HrPresenceDashboardScreen> {
                   state: state,
                   cubit: _period,
                   agentsShown: _agentsShown,
-                  agent: _agent ?? _wanted,
+                  agent: _agent,
+                  month: _month,
                   onView: _onLocation,
-                  child: DashView(
-                    state: state,
-                    agentsShown: _agentsShown,
-                    onTab: _showTab,
-                    actions: _actions(context),
+                  child: HrPresenceAgentWindowHost(
+                    agent: _agent,
+                    ready: state.opened,
+                    open: widget.openAgent,
+                    request: _request,
+                    onAgentChanged: (next) => setState(() => _agent = next),
+                    onClosed: () => _ask(null),
+                    onJustified: () => unawaited(_reload()),
+                    child: DashView(
+                      state: state,
+                      agentsShown: _agentsShown,
+                      onTab: _showTab,
+                      actions: _actions(context),
+                    ),
                   ),
                 ),
               ),

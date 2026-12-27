@@ -189,22 +189,41 @@ class RecapRow extends StatelessWidget {
     spacing: AppSpacing.xs / 2,
     children: [
       RecapAgentName(row.agent),
-      Wrap(
-        spacing: AppSpacing.sm,
-        runSpacing: AppSpacing.xs / 2,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          StaffContractBadge(kind: row.agent.contractKind),
-          if (job && row.agent.jobTitle != null)
-            Text(
-              row.agent.jobTitle!,
-              style: AppTypography.bodySmall.copyWith(
-                color: AppColors.textMutedAa,
-              ),
-            ),
-          if (unsynced) const RecordSyncPill(state: RecordSyncState.pending),
-        ],
+      LayoutBuilder(
+        builder: (context, box) {
+          final title = job ? row.agent.jobTitle : null;
+          final needed = MediaQuery.textScalerOf(
+            context,
+          ).scale(AppDimensions.hrPresRecapIdentityRowMin);
+          final oneLine = title != null && !unsynced && box.maxWidth >= needed;
+          final children = [
+            StaffContractBadge(kind: row.agent.contractKind),
+            // Sur une ligne, la fonction cède la place ; l'infobulle la dit.
+            if (oneLine)
+              Flexible(
+                child: Tooltip(message: title, child: _job(title, cut: true)),
+              )
+            else if (title != null)
+              _job(title),
+            if (unsynced) const RecordSyncPill(state: RecordSyncState.pending),
+          ];
+          return oneLine
+              ? Row(spacing: AppSpacing.sm, children: children)
+              : Wrap(
+                  spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.xs / 2,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: children,
+                );
+        },
       ),
     ],
+  );
+
+  static Widget _job(String title, {bool cut = false}) => Text(
+    title,
+    maxLines: cut ? 1 : null,
+    overflow: cut ? TextOverflow.ellipsis : null,
+    style: AppTypography.bodySmall.copyWith(color: AppColors.textMutedAa),
   );
 }

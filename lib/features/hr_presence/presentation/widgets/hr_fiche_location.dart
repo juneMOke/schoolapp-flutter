@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
-import 'package:school_app_flutter/core/navigation/location_params_sync.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/common/hr_window_location_sync.dart';
 import 'package:school_app_flutter/core/presence/domain/presence_profile.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/services/hr_presence_profile_ranking.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/bloc/profiles/hr_presence_profiles_cubit.dart';
@@ -11,7 +11,7 @@ import 'package:school_app_flutter/features/staff/domain/entities/staff_enums.da
 /// `categorie`, `profil`, `tri` (et `sens` s'il est inversé), `agent` pour la
 /// fenêtre ouverte. Les valeurs par défaut laissent l'adresse nue ; la
 /// recherche n'y va pas.
-class HrFicheLocation extends StatefulWidget {
+class HrFicheLocation extends StatelessWidget {
   static const viewParam = 'vue';
   static const yearValue = 'an';
   static const monthParam = 'mois';
@@ -47,78 +47,45 @@ class HrFicheLocation extends StatefulWidget {
   };
 
   @override
-  State<HrFicheLocation> createState() => _HrFicheLocationState();
-}
-
-class _HrFicheLocationState extends State<HrFicheLocation> {
-  /// Fenêtre ouverte, passer d'un agent ou d'un mois à l'autre remplace
-  /// l'adresse : Précédent ferme la fenêtre, il ne la rembobine pas.
-  bool _inWindow = false;
-
-  @override
-  void didUpdateWidget(covariant HrFicheLocation oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    _inWindow =
-        oldWidget.state.openAgent != null && widget.state.openAgent != null;
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final state = widget.state;
-    final cubit = widget.cubit;
     final open = state.openAgent;
     final monthInYear = open != null && !open.annual;
-    return LocationParamsSync(
+    return HrWindowLocationSync(
+      agentKey: agentParam,
+      monthKey: monthParam,
       current: {
-        HrFicheLocation.viewParam: state.yearly
-            ? HrFicheLocation.yearValue
-            : null,
-        HrFicheLocation.monthParam: state.yearly
+        viewParam: state.yearly ? yearValue : null,
+        monthParam: state.yearly
             ? (monthInYear ? state.month : null)
             : (state.isCurrentMonth ? null : state.month),
-        HrFicheLocation.categoryParam: state.category?.name,
-        HrFicheLocation.profileParam: state.profile?.name,
-        HrFicheLocation.sortParam: state.sort == HrProfileSort.name
-            ? null
-            : state.sort.name,
-        HrFicheLocation.orderParam: state.ascending == state.sort.ascendingFirst
+        categoryParam: state.category?.name,
+        profileParam: state.profile?.name,
+        sortParam: state.sort == HrProfileSort.name ? null : state.sort.name,
+        orderParam: state.ascending == state.sort.ascendingFirst
             ? null
             : state.ascending
-            ? HrFicheLocation.ascendingValue
-            : HrFicheLocation.descendingValue,
-        HrFicheLocation.agentParam: open?.id,
+            ? ascendingValue
+            : descendingValue,
+        agentParam: open?.id,
       },
-      quietKeys: _inWindow
-          ? const {HrFicheLocation.agentParam, HrFicheLocation.monthParam}
-          : const {},
       onLocation: (values) => unawaited(
         cubit.applyLocation(
-          yearly:
-              values[HrFicheLocation.viewParam] == HrFicheLocation.yearValue,
-          month: values[HrFicheLocation.monthParam],
-          category: _byName(
-            StaffCategory.values,
-            values[HrFicheLocation.categoryParam],
-          ),
-          profile: _byName(
-            PresenceProfile.values,
-            values[HrFicheLocation.profileParam],
-          ),
+          yearly: values[viewParam] == yearValue,
+          month: values[monthParam],
+          category: _byName(StaffCategory.values, values[categoryParam]),
+          profile: _byName(PresenceProfile.values, values[profileParam]),
           sort:
-              _byName(
-                HrProfileSort.values,
-                values[HrFicheLocation.sortParam],
-              ) ??
+              _byName(HrProfileSort.values, values[sortParam]) ??
               HrProfileSort.name,
-          ascending: switch (values[HrFicheLocation.orderParam]) {
-            HrFicheLocation.ascendingValue => true,
-            HrFicheLocation.descendingValue => false,
+          ascending: switch (values[orderParam]) {
+            ascendingValue => true,
+            descendingValue => false,
             _ => null,
           },
-          agentId: values[HrFicheLocation.agentParam],
+          agentId: values[agentParam],
         ),
       ),
-      child: widget.child,
+      child: child,
     );
   }
 

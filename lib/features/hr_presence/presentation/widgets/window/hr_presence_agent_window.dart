@@ -28,8 +28,9 @@ class HrPresenceAgentWindowRequest {
   /// et « Suivant » la parcourent. Vide : pas de voisins.
   final List<String> order;
 
-  /// Le mois changé dans la fenêtre : la page derrière le suit (un seul mois).
-  final ValueChanged<String>? onMonthChanged;
+  /// Le mois, ou la bascule Mois / Année, changé dans la fenêtre : la page
+  /// derrière suit (un seul mois).
+  final void Function(String month, {required bool annual})? onScopeChanged;
 
   /// L'agent changé dans la fenêtre : l'adresse de la page le suit.
   final ValueChanged<String>? onAgentChanged;
@@ -39,7 +40,7 @@ class HrPresenceAgentWindowRequest {
     required this.month,
     this.annual = false,
     this.order = const [],
-    this.onMonthChanged,
+    this.onScopeChanged,
     this.onAgentChanged,
   });
 }
@@ -71,22 +72,18 @@ Future<bool> showHrPresenceAgentWindow(
         ),
         BlocProvider(create: (_) => getIt<HrAttendanceReportCubit>()),
       ],
-      child: HrPresenceAgentWindow(
-        request: request,
-        onChanged: () => changed = true,
+      // Au-dessus de la fenêtre : « Justifier » annonce depuis elle.
+      child: KubaPopinMessages(
+        child: HrPresenceAgentWindow(
+          request: request,
+          onChanged: () => changed = true,
+        ),
       ),
     ),
     blurred: true,
     overShell: true,
   );
   return changed;
-}
-
-/// Ferme la fenêtre d'un agent, et ce qui serait posé dessus. Elle vit au-dessus
-/// de la coquille : [root] est le navigateur racine, pas celui de la page.
-void dismissHrPresenceAgentWindow(NavigatorState root) {
-  if (!root.mounted) return;
-  root.popUntil((route) => route.isFirst || route.settings is Page<dynamic>);
 }
 
 /// La fenêtre : le clavier (← → d'un agent à l'autre, Échap ferme), le mois et
@@ -135,31 +132,33 @@ class _HrPresenceAgentWindowState extends State<HrPresenceAgentWindow> {
   }
 
   @override
-  Widget build(BuildContext context) => KubaPopinMessages(
-    child: CallbackShortcuts(
-      bindings: {
-        const SingleActivator(LogicalKeyboardKey.arrowLeft): () => _step(-1),
-        const SingleActivator(LogicalKeyboardKey.arrowRight): () => _step(1),
-        // Le Scaffold des messages de la popin garde Échap pour lui (son
-        // tiroir) : la route ne le reçoit pas.
-        const SingleActivator(LogicalKeyboardKey.escape): () =>
-            unawaited(Navigator.of(context).maybePop()),
-      },
-      child: Focus(
-        autofocus: true,
-        child: BlocConsumer<HrPresenceFicheCubit, HrPresenceFicheState>(
-          listenWhen: (previous, current) => previous.month != current.month,
-          listener: (context, state) =>
-              widget.request.onMonthChanged?.call(state.month),
-          builder: (context, state) => DashboardMotionScope(
-            motion: DashboardMotion.v21,
-            child: AgentWindowFrame(
-              state: state,
-              order: widget.request.order,
-              forward: _forward,
-              onStep: _step,
-              onJustify: (day) => unawaited(_justify(day)),
-            ),
+  Widget build(BuildContext context) => CallbackShortcuts(
+    bindings: {
+      const SingleActivator(LogicalKeyboardKey.arrowLeft): () => _step(-1),
+      const SingleActivator(LogicalKeyboardKey.arrowRight): () => _step(1),
+      // Le Scaffold des messages de la popin garde Échap pour lui (son
+      // tiroir) : la route ne le reçoit pas.
+      const SingleActivator(LogicalKeyboardKey.escape): () =>
+          unawaited(Navigator.of(context).maybePop()),
+    },
+    child: Focus(
+      autofocus: true,
+      child: BlocConsumer<HrPresenceFicheCubit, HrPresenceFicheState>(
+        listenWhen: (previous, current) =>
+            previous.month != current.month ||
+            previous.yearly != current.yearly,
+        listener: (context, state) => widget.request.onScopeChanged?.call(
+          state.month,
+          annual: state.yearly,
+        ),
+        builder: (context, state) => DashboardMotionScope(
+          motion: DashboardMotion.v21,
+          child: AgentWindowFrame(
+            state: state,
+            order: widget.request.order,
+            forward: _forward,
+            onStep: _step,
+            onJustify: (day) => unawaited(_justify(day)),
           ),
         ),
       ),

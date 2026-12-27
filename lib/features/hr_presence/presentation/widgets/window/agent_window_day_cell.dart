@@ -19,11 +19,15 @@ class AgentWindowDayCell extends StatelessWidget {
   final HrAttendanceDay? day;
   final bool isToday;
 
+  /// Ouvre le registre de ce jour ; `null` : rien à y voir.
+  final VoidCallback? onOpen;
+
   const AgentWindowDayCell({
     super.key,
     required this.date,
     required this.day,
     required this.isToday,
+    this.onOpen,
   });
 
   @override
@@ -61,54 +65,61 @@ class AgentWindowDayCell extends StatelessWidget {
       excludeFromSemantics: true,
       child: Semantics(
         label: label,
+        button: onOpen != null,
+        hint: onOpen == null ? null : l10n.hrPresFileDayOpen,
+        onTap: onOpen,
         excludeSemantics: true,
-        child: CustomPaint(
-          foregroundPainter: day != null && day.future
-              ? const DashedRRectPainter(
-                  color: AppColors.borderStrong,
-                  borderRadius: AppRadius.brMd,
-                )
-              : null,
-          child: Container(
-            constraints: const BoxConstraints(
-              minHeight: AppDimensions.hrPresFileDayHeight,
-            ),
-            clipBehavior: Clip.antiAlias,
-            decoration: BoxDecoration(
-              color: fill,
-              borderRadius: AppRadius.brMd,
-            ),
-            foregroundDecoration: isToday
-                ? BoxDecoration(
+        child: InkWell(
+          onTap: onOpen,
+          borderRadius: AppRadius.brMd,
+          child: CustomPaint(
+            foregroundPainter: day != null && day.future
+                ? const DashedRRectPainter(
+                    color: AppColors.borderStrong,
                     borderRadius: AppRadius.brMd,
-                    border: Border.all(color: AppColors.orDoux, width: 2),
                   )
                 : null,
-            child: CustomPaint(
-              painter: striped ? const AgentWindowStripes() : null,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    _line(
-                      '${int.parse(date.substring(8))}',
-                      AppTypography.labelMedium.copyWith(
-                        color: ink,
-                        fontWeight: FontWeight.w700,
-                        height: 1.2,
-                      ),
-                    ),
-                    if (note != null)
+            child: Container(
+              constraints: const BoxConstraints(
+                minHeight: AppDimensions.hrPresFileDayHeight,
+              ),
+              clipBehavior: Clip.antiAlias,
+              decoration: BoxDecoration(
+                color: fill,
+                borderRadius: AppRadius.brMd,
+              ),
+              foregroundDecoration: isToday
+                  ? BoxDecoration(
+                      borderRadius: AppRadius.brMd,
+                      border: Border.all(color: AppColors.orDoux, width: 2),
+                    )
+                  : null,
+              child: CustomPaint(
+                painter: striped ? const AgentWindowStripes() : null,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
                       _line(
-                        note,
-                        AppTypography.labelSmall.copyWith(
+                        '${int.parse(date.substring(8))}',
+                        AppTypography.labelMedium.copyWith(
                           color: ink,
-                          fontSize: AppDimensions.hrPresFileDayNote,
+                          fontWeight: FontWeight.w700,
                           height: 1.2,
                         ),
                       ),
-                  ],
+                      if (note != null)
+                        _line(
+                          note,
+                          AppTypography.labelSmall.copyWith(
+                            color: ink,
+                            fontSize: AppDimensions.hrPresFileDayNote,
+                            height: 1.2,
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
               ),
             ),

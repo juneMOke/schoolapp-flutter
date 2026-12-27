@@ -28,13 +28,8 @@ Future<bool> justifyHrPresenceDay(
     _tell(context, StaffAttendanceNoticeKind.forbidden);
     return false;
   }
-  final month = SchoolDayCalendar.monthOf(day);
-  final loaded = await getIt<LoadStaffAttendanceUseCase>()(
-    from: SchoolDayCalendar.firstOf(month),
-    to: SchoolDayCalendar.daysOf(month).last,
-  );
+  final snapshot = await _snapshotOf(day);
   if (!context.mounted) return false;
-  final snapshot = loaded.fold((_) => null, (value) => value);
   final row = snapshot == null ? null : _rowOf(snapshot, staffMemberId, day);
   final record = row?.record;
   if (snapshot == null || row == null || record == null) {
@@ -55,17 +50,31 @@ Future<bool> justifyHrPresenceDay(
     name: row.member.fullName,
     record: record,
   );
-  if (answer == null || !context.mounted) return false;
+  if (answer == null) return false;
+  // Relue : une descente a pu corriger la ligne pendant la saisie.
+  final fresh = await _snapshotOf(day);
+  if (!context.mounted) return false;
   final notice = await getIt<StaffAttendanceCommands>().justify(
-    snapshot,
-    row,
+    fresh ?? snapshot,
+    (fresh == null ? null : _rowOf(fresh, staffMemberId, day)) ?? row,
     answer.justification,
   );
-  if (context.mounted) await answer.settleAttachment(context);
+  if (StaffJustificationFlow.accepted(notice) && context.mounted) {
+    await answer.settleAttachment(context);
+  }
   if (notice == null) return false;
   if (context.mounted) showStaffAttendanceNotice(context, notice);
-  return notice.kind == StaffAttendanceNoticeKind.justified ||
-      notice.kind == StaffAttendanceNoticeKind.justificationRemoved;
+  return StaffJustificationFlow.accepted(notice);
+}
+
+/// Le mois de [day], sur la tablette.
+Future<StaffAttendanceSnapshot?> _snapshotOf(String day) async {
+  final month = SchoolDayCalendar.monthOf(day);
+  final loaded = await getIt<LoadStaffAttendanceUseCase>()(
+    from: SchoolDayCalendar.firstOf(month),
+    to: SchoolDayCalendar.daysOf(month).last,
+  );
+  return loaded.fold((_) => null, (value) => value);
 }
 
 void _tell(BuildContext context, StaffAttendanceNoticeKind kind) =>

@@ -19,7 +19,7 @@ import 'package:school_app_flutter/features/hr_presence/domain/usecases/hr_absen
 import 'package:school_app_flutter/features/hr_presence/domain/usecases/hr_attendance_stats_use_cases.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/bloc/recap/hr_presence_recap_cubit.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/pages/hr_presence_recap_page.dart';
-import 'package:school_app_flutter/features/hr_presence/presentation/widgets/recap/recap_agent_opener.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/window/hr_presence_agent_window_host.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_attendance_enums.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_attendance_lock.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_attendance_settings.dart';
@@ -104,7 +104,7 @@ Future<RecapHarness> pumpRecap(
   Set<String> retained = const {},
   bool offline = false,
   bool still = true,
-  RecapAgentWindow? openWindow,
+  HrPresenceAgentOpener? openWindow,
   DateTime? now,
   Size? size = const Size(1196, 1900),
   Widget Function(Widget screen)? app,

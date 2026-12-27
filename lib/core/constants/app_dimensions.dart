@@ -1690,6 +1690,9 @@ class AppDimensions {
   static const double hrPresRecapBar = 6;
   static const double hrPresRecapBarWidth = 110;
   static const double hrPresRecapBarWidthPhone = 44;
+
+  /// Le contrat et la fonction tiennent sur une ligne.
+  static const double hrPresRecapIdentityRowMin = 230;
   static const double hrPresRecapSearch = 240;
   static const double hrPresRecapSendTile = 40;
   static const double hrPresRecapFlightWidth = 114;

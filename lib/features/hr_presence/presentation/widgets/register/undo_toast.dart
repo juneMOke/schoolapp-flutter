@@ -68,9 +68,16 @@ void showRegisterNotice(BuildContext context, StaffAttendanceNotice notice) {
           label: l10n.hrPresRegToastUndo,
           textColor: AppColors.orDoux,
           onPressed: () {
-            if (cubit.isClosed) return;
+            final snapshot = cubit.state.snapshot;
             unawaited(
-              cubit.perform((c) => c.undo(cubit.state.snapshot, notice)),
+              // Le message survit au registre : quitté, « Annuler » écrit
+              // encore, sans écran à relire.
+              cubit.isClosed
+                  ? cubit.commands.undo(snapshot, notice)
+                  : cubit.perform(
+                      (c) => c.undo(cubit.state.snapshot, notice),
+                      day: notice.before.first.workDate,
+                    ),
             );
           },
         ),
