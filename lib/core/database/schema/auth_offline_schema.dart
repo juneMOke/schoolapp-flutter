@@ -69,7 +69,25 @@ const TableSchema authLocalSessionTable = TableSchema(
       -- L'école OUVERTE (v216). Un compte peut en avoir plusieurs : c'est cette
       -- colonne, jamais le profil ni le jeton, qui dit dans laquelle on
       -- travaille. NULL = ligne antérieure : l'école du profil fait foi.
-      school_id          TEXT
+      school_id          TEXT,
+      -- 1 = connecté, mais sur « Mes écoles » : aucune école n'est entrée. Un
+      -- redémarrage y ramène au lieu d'ouvrir une école non choisie.
+      choosing_school    INTEGER NOT NULL DEFAULT 0
+    )
+  ''',
+);
+
+/// Ce qu'un COMPTE a lu hors de toute école (v216) : ses écoles, leurs
+/// chiffres. Relu sans réseau, jamais montré à un autre compte.
+const TableSchema accountCacheTable = TableSchema(
+  name: 'account_cache',
+  createTableSql: '''
+    CREATE TABLE account_cache (
+      user_id  TEXT NOT NULL,
+      kind     TEXT NOT NULL,
+      payload  TEXT NOT NULL,
+      saved_at INTEGER NOT NULL,
+      PRIMARY KEY (user_id, kind)
     )
   ''',
 );
@@ -122,4 +140,5 @@ const List<TableSchema> authOfflineTables = [
   authLocalUserTable,
   authLocalSessionTable,
   authLocalMembershipTable,
+  accountCacheTable,
 ];

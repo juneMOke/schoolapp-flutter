@@ -80,6 +80,12 @@ class LoginBannerData {
             onTap: onRetry,
           ),
         );
+      case AuthErrorKind.noSchool:
+        return LoginBannerData(
+          tone: LoginBannerTone.warning,
+          icon: Icons.domain_disabled_rounded,
+          message: l10n.loginErrorNoSchool,
+        );
       case AuthErrorKind.accountDisabled:
         return LoginBannerData(
           tone: LoginBannerTone.warning,

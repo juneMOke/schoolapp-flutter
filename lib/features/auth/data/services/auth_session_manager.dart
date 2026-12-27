@@ -424,6 +424,15 @@ class AuthSessionManager
     return await _authLocalDao.getMembership(user.userId, schoolId) != null;
   }
 
+  /// Le compte est sur « Mes écoles ». Sa dernière base d'école reste attachée,
+  /// sans écran ni synchro : c'est [openSchool] qui l'en sort.
+  Future<void> leaveForSchoolList() =>
+      _transitions.run(() => _authLocalDao.setChoosingSchool(true));
+
+  /// Au redémarrage : faut-il rouvrir « Mes écoles » plutôt qu'une école ?
+  Future<bool> isOnSchoolList() async =>
+      (await _authLocalDao.getSession())?.choosingSchool ?? false;
+
   /// Ferme l'école ouverte et ouvre [schoolId]. [fresh] porte les jetons que le
   /// serveur vient d'émettre pour elle ; `null` = hors ligne, les jetons en
   /// place s'aligneront au retour du réseau.
@@ -664,6 +673,7 @@ class AuthSessionManager
           refreshExpiresAt: session.refreshExpiresAt!,
           lastEvaluatedAt: nowMs,
           schoolId: sessionRow.schoolId ?? user.schoolId,
+          choosingSchool: sessionRow.choosingSchool,
         ),
       );
       // La borne par utilisateur suit (amendement m4) : un refresh réussi est

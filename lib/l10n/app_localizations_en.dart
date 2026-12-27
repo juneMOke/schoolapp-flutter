@@ -42278,4 +42278,837 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get treasuryGoodToKnow =>
       'The school has one register per currency: one in dollars, one in Congolese francs. Amounts in dollars and francs are never added together or converted. Changing the amount of an existing register creates a dated, reasoned adjustment: the past is never rewritten. Bank and mobile money accounts are not handled in this version.';
+
+  @override
+  String get loginErrorNoSchool =>
+      'No school is open to your account. Ask the school\'s management, or the ETEELO team, to add you.';
+
+  @override
+  String get msTitle => 'My schools';
+
+  @override
+  String get msClientSchools => 'Client schools';
+
+  @override
+  String get msSchoolsShort => 'Schools';
+
+  @override
+  String get msDashboard => 'Dashboard';
+
+  @override
+  String get msTeam => 'ETEELO team';
+
+  @override
+  String get msTeamScope => 'ETEELO team · School follow-up';
+
+  @override
+  String msHello(String name) {
+    return 'Good morning, $name';
+  }
+
+  @override
+  String msGoodEvening(String name) {
+    return 'Good evening, $name';
+  }
+
+  @override
+  String get msAccessLead => 'You have access to ';
+
+  @override
+  String get msFollowLead => 'You follow ';
+
+  @override
+  String msSchoolCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n schools',
+      one: '1 school',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String msClientSchoolCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n client schools',
+      one: '1 client school',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String msStudentCount(String count) {
+    return '$count students';
+  }
+
+  @override
+  String msSchoolYear(String year) {
+    return 'school year $year';
+  }
+
+  @override
+  String msTodo(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n items to handle',
+      one: '1 item to handle',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String msTodoUrgent(int n, int urgent) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n items to handle',
+      one: '1 item to handle',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      urgent,
+      locale: localeName,
+      other: '$urgent urgent',
+      one: '1 urgent',
+    );
+    return '$_temp0, $_temp1';
+  }
+
+  @override
+  String get msStateActive => 'Active';
+
+  @override
+  String get msStateWatch => 'To watch';
+
+  @override
+  String get msStateStopped => 'Stopped';
+
+  @override
+  String msYou(String role) {
+    return 'You: $role';
+  }
+
+  @override
+  String get msLastOpened => 'Last opened';
+
+  @override
+  String msPrincipal(String name) {
+    return 'Principal: $name';
+  }
+
+  @override
+  String get msStudents => 'Students';
+
+  @override
+  String msSinceStart(String delta) {
+    return '$delta since the start of the year';
+  }
+
+  @override
+  String get msRecovered => 'Collected';
+
+  @override
+  String get msRegister => 'Cash register';
+
+  @override
+  String get msRegisterClosedYesterday => 'Closed yesterday';
+
+  @override
+  String msRegisterClosedOn(String date) {
+    return 'Closed on $date';
+  }
+
+  @override
+  String msRegisterOpenOn(String date) {
+    return '$date still open';
+  }
+
+  @override
+  String get msLastEntry => 'Last entry';
+
+  @override
+  String get msNothingTodo => 'Nothing to handle';
+
+  @override
+  String msMore(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'and $n more',
+      one: 'and 1 more',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get msSheet => 'Details';
+
+  @override
+  String get msEnter => 'Enter';
+
+  @override
+  String get msEntering => 'Opening…';
+
+  @override
+  String msFiguresOn(String date) {
+    return 'Figures from $date';
+  }
+
+  @override
+  String get msSignOut => 'Sign out';
+
+  @override
+  String get msSwitchSchool => 'Switch school';
+
+  @override
+  String get msSearchSchool => 'Search for a school';
+
+  @override
+  String get msAllMine => 'All my schools';
+
+  @override
+  String get msAllClients => 'All client schools';
+
+  @override
+  String get msCurrentSchool => 'current school';
+
+  @override
+  String get msEmptyTitle => 'No school is linked to you';
+
+  @override
+  String get msEmptyBody =>
+      'Your account does not have access to any school yet. Ask the school\'s management, or the ETEELO team, to add you.';
+
+  @override
+  String get msEmptyTeamTitle => 'No client school yet';
+
+  @override
+  String get msEmptyTeamBody =>
+      'Create the first school: the assistant guides you from its identity to its activation.';
+
+  @override
+  String get msNewSchool => 'New school';
+
+  @override
+  String get msMotto => 'eteyelo · school in Lingala';
+
+  @override
+  String get msErrorNetwork =>
+      'Your schools could not be loaded. Check the connection.';
+
+  @override
+  String get msErrorSession =>
+      'Your session has expired. Sign in again to see your schools.';
+
+  @override
+  String get msErrorForbidden =>
+      'Your account cannot access the list of your schools.';
+
+  @override
+  String get msErrorServer =>
+      'The server could not return your schools. Try again in a moment.';
+
+  @override
+  String get msOpenNotOnDevice =>
+      'No connection. This school has never been opened on this device: open it online once first.';
+
+  @override
+  String get msOpenRevoked =>
+      'You no longer have access to this school. Your entries stay on this device.';
+
+  @override
+  String get msOpenFailed => 'The school could not be opened. Try again.';
+
+  @override
+  String get msRequestDropped =>
+      'The school has changed. This operation was not sent.';
+
+  @override
+  String get msPendingTitle => 'Entries not sent yet';
+
+  @override
+  String msPendingBody(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          '$n entries of this school have not been sent yet. They will be sent when you come back to the school.',
+      one:
+          '1 entry of this school has not been sent yet. It will be sent when you come back to the school.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get msPendingLeave => 'Leave the school';
+
+  @override
+  String get msPendingStay => 'Stay';
+
+  @override
+  String msRole(String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'DIRECTOR': 'Principal',
+      'SECRETARY': 'Secretary',
+      'ACCOUNTANT': 'Accountant',
+      'ACADEMIC_ADMIN': 'Academic advisor',
+      'DISCIPLINE_SUPERVISOR': 'Discipline',
+      'TEACHER': 'Teacher',
+      'GRADE_CLERK': 'Grade entry',
+      'SUPER_ADMIN': 'ETEELO team',
+      'PARENT': 'Parent',
+      'STUDENT': 'Student',
+      'other': '$role',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String msIssueNoActivity(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days',
+      one: '1 day',
+    );
+    return 'No entry for $_temp0';
+  }
+
+  @override
+  String get msIssueNoActivityNever => 'No entry';
+
+  @override
+  String get msIssueNoActivityBody => 'Call the management.';
+
+  @override
+  String msIssueIncident(String date) {
+    return 'Serious incident reported on $date';
+  }
+
+  @override
+  String msIssueIncidents(int n) {
+    return '$n serious incidents undecided';
+  }
+
+  @override
+  String get msIssueIncidentBody => 'Disciplinary case open, no decision.';
+
+  @override
+  String msIssueRegister(String date) {
+    return '$date register not closed';
+  }
+
+  @override
+  String get msIssueRegisterBody => 'The day\'s collections are not settled.';
+
+  @override
+  String msIssuePayroll(String month) {
+    return '$month payroll not paid';
+  }
+
+  @override
+  String msIssuePayrollBody(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n staff members waiting.',
+      one: '1 staff member waiting.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String msIssueRecovery(int percent) {
+    return 'Fee collection at $percent%';
+  }
+
+  @override
+  String msIssueRecoveryBody(int threshold) {
+    return 'Below the $threshold% threshold.';
+  }
+
+  @override
+  String msIssueExpenses(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n expenses to approve',
+      one: '1 expense to approve',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get msIssueExpensesBody => 'Waiting for the management.';
+
+  @override
+  String msIssueReportCards(String stage) {
+    return 'Report cards ready, not sealed: $stage';
+  }
+
+  @override
+  String get msIssueReportCardsBody => 'All grades are entered.';
+
+  @override
+  String msIssueGrades(int percent) {
+    return 'Exam grades: $percent% entered';
+  }
+
+  @override
+  String msIssueGradesBody(String stage) {
+    return '$stage: exams being entered.';
+  }
+
+  @override
+  String get msPeriodLabel => 'Collection period';
+
+  @override
+  String get msPeriodSinceStart => 'Since the start of the year';
+
+  @override
+  String get msNoConversion =>
+      'Dollars and francs are always counted separately, without conversion.';
+
+  @override
+  String get msTodoTitle => 'To handle in your schools';
+
+  @override
+  String msTodoLead(String points, String schools) {
+    return '$points in $schools, from most to least urgent. “Open” takes you straight to the right page.';
+  }
+
+  @override
+  String get msTodoNone => 'Nothing to handle in your schools.';
+
+  @override
+  String get msTodoNoneHere => 'Nothing to handle in this category.';
+
+  @override
+  String msPoints(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get msThemeAll => 'All';
+
+  @override
+  String get msThemeMoney => 'Money';
+
+  @override
+  String get msThemePedagogy => 'Teaching';
+
+  @override
+  String get msThemeUsage => 'Usage';
+
+  @override
+  String get msThemeStudents => 'Students';
+
+  @override
+  String get msThemeStaff => 'Staff';
+
+  @override
+  String get msOpen => 'Open';
+
+  @override
+  String msOpenIn(String what, String school) {
+    return 'Open: $what, $school';
+  }
+
+  @override
+  String msSeeMore(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'See the $n others',
+      one: 'See the other',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get msSeeLess => 'Show less';
+
+  @override
+  String get msEnrolled => 'Enrolled students';
+
+  @override
+  String msVsStart(String delta) {
+    return '$delta students vs the start of the year';
+  }
+
+  @override
+  String msAgentsIn(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'staff in $n schools',
+      one: 'staff in 1 school',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String msCollectedIn(String period) {
+    return 'Collected in $period';
+  }
+
+  @override
+  String get msCollectedSinceStart => 'Collected since the start of the year';
+
+  @override
+  String msUpTo(String month, String day) {
+    return '$month (to the $day)';
+  }
+
+  @override
+  String get msCollectedNote => 'School fees and shop';
+
+  @override
+  String get msOutstanding => 'Outstanding';
+
+  @override
+  String get msOutstandingNote => 'Fees due, not paid';
+
+  @override
+  String get msTills => 'Cash register balance';
+
+  @override
+  String msTillsOpen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n registers not closed',
+      one: '1 register not closed',
+      zero: 'All registers are closed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get msCompareTitle => 'Compare the schools';
+
+  @override
+  String get msCompareLead =>
+      'One row per school, one column per indicator. The colour tells whether the value is good, to watch or in alert against the threshold. Tap a cell to open the page in the school; the name for its details.';
+
+  @override
+  String get msLevelGood => 'Good';
+
+  @override
+  String get msLevelWatch => 'To watch';
+
+  @override
+  String get msLevelAlert => 'Alert';
+
+  @override
+  String get msLevelNone => 'No threshold';
+
+  @override
+  String get msSeeThresholds => 'See the thresholds';
+
+  @override
+  String get msHideThresholds => 'Hide the thresholds';
+
+  @override
+  String msThresholdLine(String name, String good, String alert) {
+    return '$name: good from $good%, alert below $alert%.';
+  }
+
+  @override
+  String get msThresholdStudents => 'Student attendance';
+
+  @override
+  String get msThresholdStaff => 'Staff attendance';
+
+  @override
+  String get msColSchool => 'School';
+
+  @override
+  String get msColHeadcount => 'Headcount';
+
+  @override
+  String msColCollected(String currency) {
+    return 'Collected $currency';
+  }
+
+  @override
+  String get msColTills => 'Registers';
+
+  @override
+  String get msColExpenses => 'Expenses';
+
+  @override
+  String get msColPresence => 'Attendance';
+
+  @override
+  String get msColPayroll => 'Payroll';
+
+  @override
+  String msColPayrollOf(String month) {
+    return '$month payroll';
+  }
+
+  @override
+  String get msColGrades => 'Grades entered';
+
+  @override
+  String get msColSuccess => 'Success';
+
+  @override
+  String get msColIncidents => 'Incidents';
+
+  @override
+  String get msAll => 'All together';
+
+  @override
+  String msAllNote(String schools) {
+    return '$schools · weighted rates';
+  }
+
+  @override
+  String msDue(String amounts) {
+    return '$amounts due';
+  }
+
+  @override
+  String msPerStudent(String amount) {
+    return '$amount per student';
+  }
+
+  @override
+  String get msInFrancs => 'fees in francs';
+
+  @override
+  String get msTillOpen => 'Open';
+
+  @override
+  String get msTillsClosed => 'Closed';
+
+  @override
+  String msSince(String date) {
+    return 'since $date';
+  }
+
+  @override
+  String get msYesterdayEvening => 'yesterday evening';
+
+  @override
+  String msOn(String date) {
+    return 'on $date';
+  }
+
+  @override
+  String msOpenCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n open',
+      one: '1 open',
+      zero: 'all closed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get msThisMonth => 'this month';
+
+  @override
+  String msStaffCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n staff members',
+      one: '1 staff member',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get msPaid => 'Paid';
+
+  @override
+  String get msUnpaid => 'Not paid';
+
+  @override
+  String msUnpaidStaff(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n waiting',
+      one: '1 waiting',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String msOpenIncidents(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n open',
+      one: '1 open',
+      zero: 'none open',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String msDaysAgo(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days ago',
+      one: '1 day ago',
+      zero: 'today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get msSchoolDays => 'school days';
+
+  @override
+  String msSortBy(String column) {
+    return 'Sort by $column';
+  }
+
+  @override
+  String get msGridHint =>
+      'Slide the grid to the left to see the other columns.';
+
+  @override
+  String get msNextColumns => 'Next columns';
+
+  @override
+  String get msCurvesTitle => 'Collections month by month';
+
+  @override
+  String msCurvesLead(String split, String month) {
+    return '$split. $month is in progress (dotted); the legend gives the total since the start of the year. Hover or tap a month to read the values.';
+  }
+
+  @override
+  String get msBySchool => 'By school';
+
+  @override
+  String get msByProvince => 'By education province';
+
+  @override
+  String get msNoProvince => 'Province not specified';
+
+  @override
+  String get msDollars => 'Dollars';
+
+  @override
+  String get msFrancs => 'Francs';
+
+  @override
+  String get msNoCollection => 'No collection in this currency.';
+
+  @override
+  String get msRecoveryTitle => 'Fee collection by school';
+
+  @override
+  String msRecoveryLead(String good) {
+    return 'Share of due fees already paid. The line marks the $good% target.';
+  }
+
+  @override
+  String get msSuccessTitle => 'Success by school';
+
+  @override
+  String get msSuccessLead =>
+      'Students at 50% or more, up to the last sealed stage.';
+
+  @override
+  String msWithoutSealed(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n schools without a sealed stage.',
+      one: '1 school without a sealed stage.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get msNoValue => 'No value yet.';
+
+  @override
+  String get msSheetTitle => 'School details';
+
+  @override
+  String get msSheetPrincipal => 'School management';
+
+  @override
+  String get msCallShort => 'Call';
+
+  @override
+  String msCall(String phone) {
+    return 'Call $phone';
+  }
+
+  @override
+  String get msSheetNothing => 'No pending item in this school.';
+
+  @override
+  String get msSheetPeople => 'Students and staff';
+
+  @override
+  String msSheetPresence(String percent) {
+    return 'attendance $percent%';
+  }
+
+  @override
+  String msSheetBars(String currency) {
+    return 'Collections in $currency, by month';
+  }
+
+  @override
+  String msSheetDue(String amounts) {
+    return 'Outstanding: $amounts';
+  }
+
+  @override
+  String get msSheetExpenses => 'Expenses this month';
+
+  @override
+  String get msSheetAttendance => 'Student attendance this month';
+
+  @override
+  String msSheetGrades(String stage) {
+    return 'Exam grades: $stage';
+  }
+
+  @override
+  String get msSheetGradesPlain => 'Exam grades';
+
+  @override
+  String msSheetEntered(String percent) {
+    return '$percent% entered';
+  }
+
+  @override
+  String get msSheetSealed => 'Last sealed stage';
+
+  @override
+  String get msSheetIncidents => 'Incidents this month';
+
+  @override
+  String get msSheetUsage => 'App usage';
+
+  @override
+  String get msClose => 'Close';
+
+  @override
+  String get msEnterSchool => 'Enter the school';
 }

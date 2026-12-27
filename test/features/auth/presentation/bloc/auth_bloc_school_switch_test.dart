@@ -44,6 +44,9 @@ AuthenticatedUser _user(String school) => AuthenticatedUser(
 void main() {
   late _MockSwitcher switcher;
   late List<String> order;
+  late _MockLogin login;
+  late _MockSessionManager session;
+  bool? severalSchools;
 
   final inA = AuthState(
     status: AuthStatus.authenticated,
@@ -56,17 +59,24 @@ void main() {
   setUp(() {
     switcher = _MockSwitcher();
     order = [];
+    login = _MockLogin();
+    session = _MockSessionManager();
+    severalSchools = null;
+    when(() => session.leaveForSchoolList()).thenAnswer((_) async {});
   });
 
   AuthBloc build() => AuthBloc(
-    loginUseCase: _MockLogin(),
+    loginUseCase: login,
     checkAuthStatusUseCase: _MockCheck(),
     logoutUseCase: _MockLogout(),
     resetPasswordUseCase: _MockReset(),
     repository: _MockRepository(),
-    sessionManager: _MockSessionManager(),
+    sessionManager: session,
     schoolSwitcher: switcher,
     screensClosed: () async => order.add('écrans fermés'),
+    hasSchoolChoice: severalSchools == null
+        ? null
+        : () async => severalSchools!,
   );
 
   blocTest<AuthBloc, AuthState>(
@@ -119,6 +129,81 @@ void main() {
             'motif',
             AuthErrorKind.schoolSwitchFailed,
           ),
+    ],
+  );
+
+  final sessionA = AuthSession(
+    accessToken: 'x',
+    tokenType: 'Bearer',
+    expiresIn: 1,
+    permissions: const ['a'],
+    user: _user('A'),
+  );
+
+  for (final (several, status) in [
+    (true, AuthStatus.choosingSchool),
+    (false, AuthStatus.authenticated),
+  ]) {
+    blocTest<AuthBloc, AuthState>(
+      'connexion, plusieurs écoles = $several : ${status.name}',
+      build: () {
+        severalSchools = several;
+        when(
+          () => login(
+            email: any(named: 'email'),
+            password: any(named: 'password'),
+          ),
+        ).thenAnswer((_) async => Right(sessionA));
+        return build();
+      },
+      act: (bloc) => bloc.add(
+        const AuthLoginRequested(email: 'a@b.test', password: 'secret'),
+      ),
+      // Le délai minimal d'envoi du bloc.
+      wait: const Duration(seconds: 1),
+      skip: 1,
+      expect: () => [
+        isA<AuthState>().having((s) => s.status, 'statut', status),
+      ],
+      verify: (_) => several
+          ? verify(() => session.leaveForSchoolList()).called(1)
+          : verifyNever(() => session.leaveForSchoolList()),
+    );
+  }
+
+  blocTest<AuthBloc, AuthState>(
+    '« Toutes mes écoles » : la session reste, l école se quitte',
+    build: build,
+    seed: () => inA,
+    act: (bloc) => bloc.add(const AuthSchoolListRequested()),
+    expect: () => [
+      isA<AuthState>()
+          .having((s) => s.status, 'statut', AuthStatus.choosingSchool)
+          .having((s) => s.user?.id, 'compte', 'u1'),
+    ],
+    verify: (_) => verify(() => session.leaveForSchoolList()).called(1),
+  );
+
+  blocTest<AuthBloc, AuthState>(
+    'depuis la liste, on entre sur l adresse demandée',
+    build: () {
+      when(
+        () => switcher.enter(any()),
+      ).thenAnswer((_) async => Right(sessionA));
+      return build();
+    },
+    seed: () => inA.copyWith(status: AuthStatus.choosingSchool),
+    act: (bloc) =>
+        bloc.add(const AuthSchoolEntered(entry, landing: '/home/depenses')),
+    expect: () => [
+      isA<AuthState>()
+          .having((s) => s.status, 'statut', AuthStatus.switching)
+          .having((s) => s.landing, 'adresse', '/home/depenses'),
+      isA<AuthState>().having(
+        (s) => s.status,
+        'statut',
+        AuthStatus.authenticated,
+      ),
     ],
   );
 }

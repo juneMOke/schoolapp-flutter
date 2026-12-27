@@ -58,10 +58,18 @@ class AuthRefreshExpired extends AuthEvent {
 class AuthSchoolEntered extends AuthEvent {
   final SchoolEntry entry;
 
-  const AuthSchoolEntered(this.entry);
+  /// L'adresse à ouvrir dans l'école ; `null` = son accueil.
+  final String? landing;
+
+  const AuthSchoolEntered(this.entry, {this.landing});
 
   @override
-  List<Object?> get props => [entry];
+  List<Object?> get props => [entry, landing];
+}
+
+/// « Toutes mes écoles » : quitter l'école sans se déconnecter.
+class AuthSchoolListRequested extends AuthEvent {
+  const AuthSchoolListRequested();
 }
 
 class AuthResetPasswordRequested extends AuthEvent {

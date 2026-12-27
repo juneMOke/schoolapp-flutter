@@ -35,6 +35,7 @@ import 'package:school_app_flutter/features/academic_year/presentation/bloc/acad
 import 'package:school_app_flutter/features/school/presentation/cubit/school_identity_cubit.dart';
 import 'package:school_app_flutter/features/auth/presentation/tab_session/tab_session_sync.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:school_app_flutter/features/my_schools/presentation/cubit/my_schools_cubit.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_event.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_state.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/forgot_password_bloc.dart';
@@ -98,6 +99,7 @@ class _MyAppState extends State<MyApp> {
   late final SyncStatusCubit _syncStatusCubit;
   late final PaymentAnomaliesCubit _paymentAnomaliesCubit;
   late final SchoolIdentityCubit _schoolIdentityCubit;
+  late final MySchoolsCubit _mySchoolsCubit;
   late final GoRouter _router;
 
   /// Créée une fois : un analyseur neuf à chaque reconstruction ferait
@@ -124,6 +126,7 @@ class _MyAppState extends State<MyApp> {
     // schoolId vient de la session), la lecture est déclenchée par la
     // transition `authenticated` ci-dessous.
     _schoolIdentityCubit = getIt<SchoolIdentityCubit>();
+    _mySchoolsCubit = getIt<MySchoolsCubit>();
     _router = AppRouter.createRouter(_authBloc, _academicYearContextBloc);
   }
 
@@ -209,6 +212,7 @@ class _MyAppState extends State<MyApp> {
     _syncStatusCubit.close();
     _paymentAnomaliesCubit.close();
     _schoolIdentityCubit.close();
+    _mySchoolsCubit.close();
     super.dispose();
   }
 
@@ -230,9 +234,23 @@ class _MyAppState extends State<MyApp> {
           value: _paymentAnomaliesCubit,
         ),
         BlocProvider<SchoolIdentityCubit>.value(value: _schoolIdentityCubit),
+        BlocProvider<MySchoolsCubit>.value(value: _mySchoolsCubit),
       ],
       child: MultiBlocListener(
         listeners: [
+          // Les écoles du compte : relues à chaque arrivée dans une école ou
+          // devant leur liste, oubliées à la déconnexion.
+          BlocListener<AuthBloc, AuthState>(
+            listenWhen: (previous, current) =>
+                previous.status != current.status,
+            listener: (context, state) {
+              if (state.isSignedIn) {
+                unawaited(_mySchoolsCubit.load());
+              } else if (state.status == AuthStatus.unauthenticated) {
+                _mySchoolsCubit.clear();
+              }
+            },
+          ),
           BlocListener<AuthBloc, AuthState>(
             listenWhen: (previous, current) =>
                 previous.status != current.status,

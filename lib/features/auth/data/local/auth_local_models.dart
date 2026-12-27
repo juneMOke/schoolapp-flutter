@@ -167,12 +167,16 @@ class AuthLocalSessionRecord {
   /// L'école ouverte. `null` = ligne antérieure à la v216 : celle du profil.
   final String? schoolId;
 
+  /// Connecté, mais sur « Mes écoles » : aucune école n'est entrée.
+  final bool choosingSchool;
+
   const AuthLocalSessionRecord({
     required this.userId,
     required this.degradedMode,
     required this.refreshExpiresAt,
     required this.lastEvaluatedAt,
     this.schoolId,
+    this.choosingSchool = false,
   });
 
   factory AuthLocalSessionRecord.fromMap(Map<String, Object?> map) {
@@ -182,11 +186,13 @@ class AuthLocalSessionRecord {
       refreshExpiresAt: map['refresh_expires_at'] as int,
       lastEvaluatedAt: map['last_evaluated_at'] as int,
       schoolId: map['school_id'] as String?,
+      choosingSchool: map['choosing_school'] == 1,
     );
   }
 
   Map<String, Object?> toMap() => {
     'id': 1,
+    'choosing_school': choosingSchool ? 1 : 0,
     'user_id': userId,
     'degraded_mode': degradedMode.wire,
     'refresh_expires_at': refreshExpiresAt,

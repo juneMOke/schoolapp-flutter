@@ -89,6 +89,11 @@ class ConflictFailure extends Failure {
 /// L'école ouverte a changé avant que la requête ne parte (ou après que le
 /// serveur l'a refusée) : **rien n'a été enregistré**, et rien ne sera rejoué
 /// dans l'autre école.
+/// Le compte existe, mais aucune école ne lui est ouverte.
+class NoSchoolFailure extends Failure {
+  const NoSchoolFailure([super.message = 'Aucune école ouverte à ce compte']);
+}
+
 class SchoolChangedFailure extends Failure {
   const SchoolChangedFailure([super.message = 'The open school has changed']);
 }

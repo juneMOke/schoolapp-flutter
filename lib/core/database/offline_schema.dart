@@ -97,6 +97,7 @@ const Set<String> kDeviceLevelTables = {
   'auth_local_user',
   'auth_local_session',
   'auth_local_membership',
+  'account_cache',
   'editique_cache_entries',
 };
 

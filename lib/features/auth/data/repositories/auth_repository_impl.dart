@@ -9,6 +9,7 @@ import 'package:school_app_flutter/features/auth/data/datasources/auth_remote_da
 import 'package:school_app_flutter/features/auth/data/models/login_request_model.dart';
 import 'package:school_app_flutter/features/auth/data/models/reset_password_request_model.dart';
 import 'package:school_app_flutter/features/auth/data/services/auth_session_manager.dart';
+import 'package:school_app_flutter/features/auth/data/services/token_refresher.dart';
 import 'package:school_app_flutter/features/auth/domain/entities/auth_session.dart';
 import 'package:school_app_flutter/features/auth/domain/entities/auth_session_snapshot.dart';
 import 'package:school_app_flutter/features/auth/domain/repositories/auth_repository.dart';
@@ -60,6 +61,9 @@ class AuthRepositoryImpl implements AuthRepository {
       // panne que l'interceptor a pu poser dans `e.error`.
       if (_isNetworkError(e) || _isUnreachableGateway(e)) {
         return const Left(NetworkFailure('Network error occurred'));
+      }
+      if (TokenRefresher.isSchoolNotAllowed(e.response)) {
+        return const Left(NoSchoolFailure());
       }
       if (e.error is Failure) {
         return Left(e.error as Failure);

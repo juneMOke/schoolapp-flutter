@@ -65,12 +65,15 @@ class _TabSessionSyncState extends State<TabSessionSync> {
     if (!mounted || message == null) return;
     final auth = context.read<AuthBloc>();
     final current = auth.state;
-    if (current.status != AuthStatus.authenticated) return;
+    if (!current.isSignedIn) return;
     final endsHere = switch (message) {
       TabSignedOut() => true,
       TabSignedIn(:final userId, :final schoolId) =>
         userId != current.user?.id ||
-            (schoolId != null && schoolId != current.user?.schoolId),
+            // Devant la liste des écoles, aucune n'est à l'écran.
+            (current.status == AuthStatus.authenticated &&
+                schoolId != null &&
+                schoolId != current.user?.schoolId),
     };
     if (!endsHere) return;
     _endedElsewhere = true;
@@ -79,9 +82,15 @@ class _TabSessionSyncState extends State<TabSessionSync> {
 
   void _announce(BuildContext context, AuthState state) {
     final user = state.user;
-    if (state.status == AuthStatus.authenticated && user != null) {
+    if (state.isSignedIn && user != null) {
       _hadSession = true;
       _endedElsewhere = false;
+      // Sur la liste, aucune école n'est ouverte : rien à dire aux onglets du
+      // même agent, mais ceux d'un autre doivent sortir.
+      if (state.status == AuthStatus.choosingSchool) {
+        _channel.post(TabSignedIn(user.id).encode());
+        return;
+      }
       _channel.post(TabSignedIn(user.id, schoolId: user.schoolId).encode());
       return;
     }
@@ -100,8 +109,7 @@ class _TabSessionSyncState extends State<TabSessionSync> {
     // s'annonce pas.
     listenWhen: (previous, current) =>
         previous.status != current.status &&
-        (current.status == AuthStatus.authenticated ||
-            current.status == AuthStatus.unauthenticated),
+        (current.isSignedIn || current.status == AuthStatus.unauthenticated),
     listener: _announce,
     child: widget.child,
   );

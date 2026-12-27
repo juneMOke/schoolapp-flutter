@@ -234,6 +234,10 @@ class AuthLocalDao {
     return AuthLocalSessionRecord.fromMap(rows.first);
   }
 
+  Future<void> setChoosingSchool(bool choosing) => _db.update(sessionTable, {
+    'choosing_school': choosing ? 1 : 0,
+  }, where: 'id = 1');
+
   Future<void> updateDegradedMode(SessionMode mode, {required int at}) async {
     await _db.update(sessionTable, {
       'degraded_mode': mode.wire,

@@ -1,3 +1,11 @@
+import 'package:school_app_flutter/core/offline/outbox_dao.dart';
+import 'package:school_app_flutter/core/offline/sync_engine.dart';
+import 'package:school_app_flutter/features/my_schools/domain/my_schools_repository.dart';
+import 'package:school_app_flutter/features/my_schools/data/my_schools_repository_impl.dart';
+import 'package:school_app_flutter/features/my_schools/data/my_schools_api.dart';
+import 'package:school_app_flutter/features/my_schools/data/account_cache_dao.dart';
+import 'package:school_app_flutter/core/database/tenant/device_database.dart';
+import 'package:school_app_flutter/features/my_schools/presentation/cubit/my_schools_cubit.dart';
 import 'package:school_app_flutter/core/database/tenant/tenant_scope.dart';
 import 'package:school_app_flutter/core/offline/school_access.dart';
 import 'package:school_app_flutter/features/auth/data/interceptors/session_token_interceptor.dart';
@@ -288,6 +296,21 @@ Future<String?> _readPackageVersion() async {
   } catch (_) {
     return null;
   }
+}
+
+/// Tente l'envoi de ce qui attend dans l'école ouverte, puis compte ce qui
+/// reste. Borné : quitter une école n'attend pas un réseau lent.
+Future<int> _sendPending() async {
+  final outbox = getIt<OutboxDao>();
+  final before = await outbox.pendingCount();
+  if (before == 0 || !await getIt<ConnectivityService>().isOnline()) {
+    return before;
+  }
+  await getIt<SyncEngine>()
+      .flush()
+      .then<void>((_) {}, onError: (Object _) {})
+      .timeout(const Duration(seconds: 6), onTimeout: () {});
+  return outbox.pendingCount();
 }
 
 /// Deux images : le routeur quitte l'école, puis ses écrans se démontent.
@@ -661,6 +684,27 @@ Future<void> configureDependencies({
       revocationBus: getIt<SessionRevocationBus>(),
       schoolSwitcher: getIt<SchoolSwitcher>(),
       screensClosed: _screensClosed,
+      hasSchoolChoice: () async =>
+          (await getIt<MySchoolsRepository>().schools()).fold(
+            (_) => false,
+            (schools) => schools.value.needsChoice,
+          ),
+    ),
+  );
+
+  getIt.registerLazySingleton<MySchoolsRepository>(
+    () => MySchoolsRepositoryImpl(
+      api: MySchoolsApi(getIt<Dio>(), getIt<Map<String, dynamic>>()),
+      cache: AccountCacheDao(getIt<DeviceDatabase>().db),
+      currentUser: getIt<CurrentUserContext>(),
+      connectivity: getIt<ConnectivityService>(),
+    ),
+  );
+  getIt.registerFactory<MySchoolsCubit>(
+    () => MySchoolsCubit(
+      repository: getIt<MySchoolsRepository>(),
+      prepare: (schoolId) => getIt<SchoolSwitcher>().prepare(schoolId),
+      sendPending: _sendPending,
     ),
   );
 

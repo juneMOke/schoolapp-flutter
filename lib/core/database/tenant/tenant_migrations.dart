@@ -943,8 +943,14 @@ Future<void> migrateDeviceDatabase(
 /// la session ouverte. Personne n'est déconnecté : le profil connu donne la
 /// première ligne de chacun.
 Future<void> _accountMemberships(DatabaseExecutor db) async {
-  await _createTables(db, const [authLocalMembershipTable]);
+  await _createTables(db, const [authLocalMembershipTable, accountCacheTable]);
   await _addColumnIfTable(db, 'auth_local_session', 'school_id');
+  await _addColumnIfTable(
+    db,
+    'auth_local_session',
+    'choosing_school',
+    type: 'INTEGER NOT NULL DEFAULT 0',
+  );
   final known = await db.rawQuery('PRAGMA table_info(auth_local_user)');
   if (known.isEmpty) return;
   for (final statement in authMembershipBackfillSql) {

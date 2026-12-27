@@ -7,6 +7,10 @@ enum AuthStatus {
   loading,
   authenticated,
 
+  /// Connecté, sur « Mes écoles » : aucune école n'est ouverte à l'écran et
+  /// rien ne se synchronise.
+  choosingSchool,
+
   /// Une école se ferme, l'autre s'ouvre : aucun écran d'école n'est monté.
   switching,
   unauthenticated,
@@ -37,6 +41,9 @@ enum AuthErrorKind {
 
   /// La base de l'école demandée ne s'ouvre pas : on est resté dans l'autre.
   schoolSwitchFailed,
+
+  /// Identifiants justes, mais aucune école n'est ouverte à ce compte.
+  noSchool,
 }
 
 // Sentinel object used to distinguish "not provided" from explicit null in copyWith.
@@ -75,6 +82,9 @@ class AuthState extends Equatable {
   /// de fraîcheur.
   final List<String>? permissions;
 
+  /// L'adresse à montrer une fois l'école ouverte ; `null` = son accueil.
+  final String? landing;
+
   const AuthState({
     required this.status,
     this.user,
@@ -83,7 +93,12 @@ class AuthState extends Equatable {
     this.sessionMode = SessionMode.normal,
     this.isOffline = false,
     this.permissions,
+    this.landing,
   });
+
+  /// Connecté, dans une école ou devant leur liste.
+  bool get isSignedIn =>
+      status == AuthStatus.authenticated || status == AuthStatus.choosingSchool;
 
   /// Vrai si la session porte [permission]. Unique point de lecture : les
   /// appelants ne doivent pas refaire le `contains` eux-mêmes, sous peine de
@@ -105,6 +120,7 @@ class AuthState extends Equatable {
     SessionMode? sessionMode,
     bool? isOffline,
     Object? permissions = _undefined,
+    Object? landing = _undefined,
   }) {
     return AuthState(
       status: status ?? this.status,
@@ -122,6 +138,9 @@ class AuthState extends Equatable {
       permissions: identical(permissions, _undefined)
           ? this.permissions
           : permissions as List<String>?,
+      landing: identical(landing, _undefined)
+          ? this.landing
+          : landing as String?,
     );
   }
 
@@ -134,5 +153,6 @@ class AuthState extends Equatable {
     sessionMode,
     isOffline,
     permissions,
+    landing,
   ];
 }

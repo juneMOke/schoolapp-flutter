@@ -12,6 +12,9 @@ class AppConstants {
   static const String loginEndpoint = '/api/v1/auth/login';
   static const String refreshEndpoint = '/api/v1/auth/refresh';
   static const String switchSchoolEndpoint = '/api/v1/auth/switch-school';
+  static const String mySchoolsEndpoint = '/api/v1/my-schools';
+  static const String mySchoolsDashboardEndpoint =
+      '/api/v1/my-schools/dashboard';
   static const String generateOtpEndpoint = '/api/v1/auth/otp/generate';
   static const String validateOtpEndpoint = '/api/v1/auth/otp/validate';
   static const String resetPasswordEndpoint = '/api/v1/auth/reset-password';
