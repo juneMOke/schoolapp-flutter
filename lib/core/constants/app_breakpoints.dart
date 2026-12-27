@@ -267,9 +267,39 @@ class AppBreakpoints {
   static const double payrollAgentTwoColumnsMin = 820.0;
   // Bandeau de la fiche : quatre tuiles en ligne au-delà, 2 × 2 en deçà.
   static const double payrollAgentTilesInRowMin = 720.0;
-  // Bandeau du récapitulatif des présences : ses cinq tuiles en ligne
-  // au-delà, deux par ligne en deçà.
-  static const double hrPresenceRecapTilesInRowMin = 840.0;
+
+  /// RH · Présences ▸ Registre, vue Arrivées : « À pointer » et la chronologie
+  /// côte à côte dès que chacune garde ~470 dp ; en deçà, des onglets.
+  static const double hrRegisterTwoColumnsMin = 960.0;
+
+  /// RH · Présences ▸ Registre : en deçà, lignes de téléphone (boutons
+  /// réduits, glisser pour pointer).
+  static const double hrRegisterPhoneMax = 760.0;
+
+  /// RH · Présences ▸ Registre, jour validé : au-delà, l'envoi et « Rouvrir »
+  /// se tiennent à droite du texte.
+  static const double hrRegisterValidatedRowMin = 640.0;
+
+  /// En dessous, les gestes d'un agent arrivé passent sous son nom, qui sinon
+  /// se casse mot à mot.
+  static const double hrRegisterArrivalActionsMin = 480.0;
+
+  /// Au-dessus, le bandeau du registre écrit son avancement sur une ligne à
+  /// côté du jour, de l'horaire et des gestes ; en dessous, sur deux.
+  static const double hrRegisterBannerRoomyMin = 1240.0;
+
+  /// RH · Présences ▸ Tableau de bord : deux cartes côte à côte dès que
+  /// chacune garde 380 dp.
+  static const double hrPresDashTwoColumnsMin = 776.0;
+
+  /// RH · Présences ▸ Tableau de bord : en deçà, « Récapitulatif pour la
+  /// paie » passe sous le texte de sa carte.
+  static const double hrPresDashPayRowMin = 600.0;
+
+  /// RH · Présences ▸ Récapitulatif : largeur reçue sous laquelle le tableau
+  /// s'empile. La fenêtre, elle, passe au téléphone sous [detailCompactMax].
+  static const double hrRecapStackedMax = 760.0;
+
   // Composition des classes — vue répartie.
   // Bandeau de synthèse : au-delà, KPI et basculeur sur une même ligne ;
   // en deçà, le basculeur passe dessous.
@@ -512,4 +542,8 @@ class AppBreakpoints {
 
   /// Journal des sorties : mode, nature et recherche sur un même rang.
   static const double salaryFlowFiltersOneLineMin = 1000.0;
+
+  /// RH · Présences ▸ Fiche individuelle : sous 900 de fenêtre, le tableau
+  /// devient des cartes, les tuiles défilent et l'année montre cinq mois.
+  static const double hrPresFileNarrowMax = 900.0;
 }

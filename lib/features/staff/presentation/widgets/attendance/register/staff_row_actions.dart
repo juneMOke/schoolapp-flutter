@@ -9,12 +9,14 @@ import 'package:school_app_flutter/core/presence/domain/clock_time.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_day_register.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_attendance_cubit.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_attendance_notice.dart';
-import 'package:school_app_flutter/core/components/dialogs/eteelo_form_dialog.dart';
+import 'package:school_app_flutter/features/staff/presentation/bloc/staff_command_outcome.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
+import 'package:school_app_flutter/core/presence/presentation/presence_labels.dart';
+import 'package:school_app_flutter/core/presence/presentation/widgets/presence_popin.dart';
+import 'package:school_app_flutter/features/staff/presentation/helpers/staff_display_name.dart';
 import 'package:school_app_flutter/core/presence/presentation/presence_row_view.dart';
-import 'package:school_app_flutter/core/presence/presentation/widgets/presence_justification_dialog.dart';
-import 'package:school_app_flutter/features/staff/domain/entities/staff_attendance_enums.dart';
-import 'package:school_app_flutter/features/staff/presentation/helpers/staff_attendance_labels.dart';
 import 'package:school_app_flutter/core/presence/presentation/widgets/presence_time_dialog.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/attendance/justification/staff_justification_flow.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/core/presence/domain/presence_status.dart';
 
@@ -26,7 +28,7 @@ import 'package:school_app_flutter/core/presence/domain/presence_status.dart';
 /// avant même d'ouvrir une modale : l'écran dit pourquoi au lieu d'offrir une
 /// saisie vouée au refus (en file d'envoi, elle attendrait un droit absent).
 ///
-/// Chaque geste relit la ligne **au moment où il part** ([_row]) : la ligne
+/// Chaque geste relit la ligne **au moment où il part** ([current]) : la ligne
 /// affichée a pu changer entre-temps (double toucher, pull pendant une
 /// modale), et partir de l'ancienne écraserait la plus récente.
 class StaffRowActions implements PresenceRowActions {
@@ -45,10 +47,11 @@ class StaffRowActions implements PresenceRowActions {
   StaffAttendanceCubit get _cubit => context.read<StaffAttendanceCubit>();
 
   /// La ligne de cet agent dans l'état courant du cubit.
-  StaffDayRow get _row {
-    for (final current in _cubit.state.register.all) {
-      if (current.member.id == row.member.id && current.day == row.day) {
-        return current;
+  @protected
+  StaffDayRow get current {
+    for (final fresh in _cubit.state.register.all) {
+      if (fresh.member.id == row.member.id && fresh.day == row.day) {
+        return fresh;
       }
     }
     return row;
@@ -61,10 +64,14 @@ class StaffRowActions implements PresenceRowActions {
     ClockTime.fromMinutes(15 * 60 + 30),
   ];
 
-  bool _intercept() {
+  /// Dit pourquoi le geste est refusé ; `true` : ne rien ouvrir ni écrire.
+  ///
+  /// [justifying] : justifier un jour validé reste permis.
+  @protected
+  bool intercept({bool justifying = false}) {
     final kind = !canWrite
         ? StaffAttendanceNoticeKind.forbidden
-        : frozen
+        : frozen && !justifying
         ? StaffAttendanceNoticeKind.dayFrozen
         : null;
     if (kind == null) return false;
@@ -74,41 +81,41 @@ class StaffRowActions implements PresenceRowActions {
 
   @override
   void cycle() {
-    if (_intercept()) return;
-    unawaited(_cubit.perform((c) => c.cycle(_cubit.state.snapshot, _row)));
+    if (intercept()) return;
+    unawaited(_cubit.perform((c) => c.cycle(_cubit.state.snapshot, current)));
   }
 
   @override
   void choose(PresenceStatus status) {
-    if (_intercept()) return;
+    if (intercept()) return;
     unawaited(
-      _cubit.perform((c) => c.choose(_cubit.state.snapshot, _row, status)),
+      _cubit.perform((c) => c.choose(_cubit.state.snapshot, current, status)),
     );
   }
 
   @override
   void clear() {
-    if (_intercept()) return;
-    unawaited(_cubit.perform((c) => c.clear(_cubit.state.snapshot, _row)));
+    if (intercept()) return;
+    unawaited(_cubit.perform((c) => c.clear(_cubit.state.snapshot, current)));
   }
 
   @override
   void retry() {
-    if (_intercept()) return;
-    unawaited(_cubit.perform((c) => c.retry(_cubit.state.snapshot, _row)));
+    if (intercept()) return;
+    unawaited(_cubit.perform((c) => c.retry(_cubit.state.snapshot, current)));
   }
 
   /// Une heure de plus ou de moins pour un vacataire à l'heure.
   void adjustHours(int deltaHours) {
-    if (_intercept()) return;
+    if (intercept()) return;
     unawaited(
       _cubit.perform((c) {
-        final fresh = _row;
-        final current = fresh.record?.workedMinutes ?? 0;
+        final fresh = current;
+        final worked = fresh.record?.workedMinutes ?? 0;
         return c.setWorked(
           _cubit.state.snapshot,
           fresh,
-          current + deltaHours * 60,
+          worked + deltaHours * 60,
         );
       }),
     );
@@ -116,14 +123,19 @@ class StaffRowActions implements PresenceRowActions {
 
   @override
   Future<void> editArrival() async {
-    if (_intercept()) return;
+    if (intercept()) return;
     final l10n = AppLocalizations.of(context)!;
     final settings = _cubit.state.snapshot.settings;
     final now = ClockTime.of(DateTime.now());
-    final choice = await EteeloFormDialog.show<PresenceTimeChoice>(
+    final choice = await showKubaPopin<PresenceTimeChoice>(
       context,
       PresenceTimeDialog(
         title: l10n.presenceMarkTimeArrivalTitle(_name),
+        popin: PresencePopinHead(
+          overtitle:
+              '$_name · ${PresenceLabels.longDay(MaterialLocalizations.of(context), row.day)}',
+          title: l10n.staffAttendanceArrivalTitle,
+        ),
         initial: row.record?.arrival,
         schedule: settings,
         shortcuts: PresenceTimeShortcut.arrivals(l10n, settings, now),
@@ -132,18 +144,26 @@ class StaffRowActions implements PresenceRowActions {
     final time = choice?.time;
     if (time == null || !context.mounted) return;
     await _cubit.perform(
-      (c) => c.setArrival(_cubit.state.snapshot, _row, time),
+      (c) => c.setArrival(_cubit.state.snapshot, current, time),
     );
   }
 
   Future<void> editDeparture() async {
-    if (_intercept()) return;
+    if (intercept()) return;
     final l10n = AppLocalizations.of(context)!;
     final current = row.record?.departure;
-    final choice = await EteeloFormDialog.show<PresenceTimeChoice>(
+    final choice = await showKubaPopin<PresenceTimeChoice>(
       context,
       PresenceTimeDialog(
         title: l10n.presenceMarkTimeDepartureTitle(_name),
+        popin: PresencePopinHead(
+          overtitle: [
+            _name,
+            if (row.record?.arrival case final arrival?)
+              l10n.staffAttendanceArrivedAt(arrival.wire),
+          ].join(' · '),
+          title: l10n.hrPresRegDeparture,
+        ),
         initial: current,
         canClear: current != null,
         shortcuts: [
@@ -158,30 +178,37 @@ class StaffRowActions implements PresenceRowActions {
     );
     if (choice == null || !context.mounted) return;
     await _cubit.perform(
-      (c) => c.setDeparture(_cubit.state.snapshot, _row, choice.time),
+      (c) => c.setDeparture(_cubit.state.snapshot, this.current, choice.time),
     );
   }
 
   @override
   Future<void> justify() async {
-    if (_intercept()) return;
-    final StaffAttendanceRecord? record = _row.record;
+    if (intercept(justifying: true)) return;
+    final closed = StaffCommandOutcome.closedToJustification(
+      _cubit.state.snapshot,
+      row.day,
+    );
+    if (closed != null) return _cubit.announce(closed);
+    final StaffAttendanceRecord? record = current.record;
     if (record == null || !record.status.isIncident) return;
-    final l10n = AppLocalizations.of(context)!;
-    final choice = await PresenceJustificationDialog.show<StaffAbsenceReason>(
+    final answer = await StaffJustificationFlow.ask(
       context,
-      name: _name,
-      status: record.status,
-      lateMinutes: record.lateMinutes,
-      day: row.day,
-      initial: record.justification,
-      reasons: StaffAbsenceReason.values,
-      reasonLabel: (reason) => StaffAttendanceLabels.reason(l10n, reason),
+      name: row.member.displayName,
+      record: record,
     );
-    if (choice == null || !context.mounted) return;
-    await _cubit.perform(
-      (c) => c.justify(_cubit.state.snapshot, _row, choice.justification),
-    );
+    if (answer == null || !context.mounted) return;
+    var written = false;
+    await _cubit.perform((c) async {
+      final notice = await c.justify(
+        _cubit.state.snapshot,
+        current,
+        answer.justification,
+      );
+      written = StaffJustificationFlow.accepted(notice);
+      return notice;
+    });
+    if (written && context.mounted) await answer.settleAttachment(context);
   }
 
   String get _name => row.member.fullName;

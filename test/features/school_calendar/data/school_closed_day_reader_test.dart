@@ -16,6 +16,37 @@ void main() {
   setUp(() async => db = await openFullOfflineDb());
   tearDown(() => db.close());
 
+  /// L'année et ses cycles, comme le référentiel les pose ensemble.
+  Future<void> seedYear(
+    Map<String, String?> rhythms, {
+    String name = 'MONT_AMBA_2025-2026',
+    String start = '2025-09-01',
+    String end = '2026-07-03',
+    String schoolId = 's',
+  }) async {
+    final id = '$schoolId-$name';
+    await db.insert('ref_academic_years', {
+      'id': id,
+      'name': name,
+      'start_date': start,
+      'end_date': end,
+      'is_current': 1,
+      'school_id': schoolId,
+      'synced_at': 1,
+    });
+    for (final MapEntry(key: code, value: rhythm) in rhythms.entries) {
+      await db.insert('ref_school_level_groups', {
+        'id': '$id-$code',
+        'name': code,
+        'code': code,
+        'period_type': rhythm,
+        'academic_year_id': id,
+        'display_order': 1,
+        'synced_at': 1,
+      });
+    }
+  }
+
   Future<void> seed(CalendarStatus status) async {
     final dao = CalendarReferenceDao(db);
     await dao.applyFrameworks(
@@ -96,5 +127,69 @@ void main() {
     await seed(CalendarStatus.draft);
     final reader = SchoolClosedDayReader(db, schoolId: () => 's');
     expect(await reader.closingOf(DateTime(2026, 6, 30)), isNull);
+  });
+
+  test('année sans cycle : la portée « l’école » seule', () async {
+    await seed(CalendarStatus.published);
+    await seedYear(const {});
+    final reader = SchoolClosedDayReader(db, schoolId: () => 's');
+    expect(await reader.closedDays(), {'2026-06-30'});
+  });
+
+  test('un brouillon ne ferme aucun jour', () async {
+    await seed(CalendarStatus.draft);
+    await seedYear({'SEC': 'SEMESTER'});
+    final reader = SchoolClosedDayReader(db, schoolId: () => 's');
+    expect(await reader.closedDays(), isEmpty);
+  });
+
+  group('les cycles de l’année', () {
+    test('le congé du seul cycle de l’école ferme le registre, pas '
+        'Mon journal', () async {
+      await seed(CalendarStatus.published);
+      await seedYear({'SEC': 'SEMESTER'});
+      final reader = SchoolClosedDayReader(db, schoolId: () => 's');
+      expect(await reader.closedDays(), {
+        '2026-06-01',
+        '2026-06-02',
+        '2026-06-03',
+        '2026-06-04',
+        '2026-06-05',
+        '2026-06-30',
+      });
+      expect(await reader.closingOf(DateTime(2026, 6, 2)), isNull);
+    });
+
+    test('un autre cycle a cours : le jour reste ouvert', () async {
+      await seed(CalendarStatus.published);
+      await seedYear({'SEC': 'SEMESTER', 'PRI': 'TRIMESTER'});
+      final reader = SchoolClosedDayReader(db, schoolId: () => 's');
+      expect(await reader.closedDays(), {'2026-06-30'});
+    });
+
+    test('ni l’année ni l’école voisines ne prêtent leurs cycles', () async {
+      await seed(CalendarStatus.published);
+      await seedYear(const {});
+      await seedYear(
+        {'SEC': 'SEMESTER'},
+        name: '2024-2025',
+        start: '2024-09-02',
+        end: '2025-07-02',
+      );
+      await seedYear({'SEC': 'SEMESTER'}, schoolId: 'autre');
+      final reader = SchoolClosedDayReader(db, schoolId: () => 's');
+      expect(await reader.closedDays(), {'2026-06-30'});
+    });
+
+    test('un congé hors de l’année scolaire ne compte pas', () async {
+      await seed(CalendarStatus.published);
+      await seedYear({'SEC': 'SEMESTER'}, end: '2026-06-03');
+      final reader = SchoolClosedDayReader(db, schoolId: () => 's');
+      expect(await reader.closedDays(), {
+        '2026-06-01',
+        '2026-06-02',
+        '2026-06-03',
+      });
+    });
   });
 }

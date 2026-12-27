@@ -31,8 +31,20 @@ abstract final class HrAttendanceProfilesModel {
             lateRatePct: HrAttendanceJson.rate(row, 'lateRatePct'),
             absenceRatePct: HrAttendanceJson.rate(row, 'absenceRatePct'),
             profile: HrAttendanceJson.profile(row),
+            late: HrAttendanceJson.added(row, 'late'),
+            lateMinutes: HrAttendanceJson.added(row, 'lateMinutes'),
+            justifiedAbsences: HrAttendanceJson.added(row, 'justifiedAbsences'),
+            unjustifiedAbsences: HrAttendanceJson.added(
+              row,
+              'unjustifiedAbsences',
+            ),
+            unscored: HrAttendanceJson.added(row, 'unscored'),
+            months: HrAttendanceAgentModel.monthSummaries(
+              row['months'] ?? const [],
+            ),
           ),
       ],
+      presenceRatePct: HrAttendanceJson.rate(json, 'presenceRatePct'),
     );
   }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/helpers/pointer_target.dart';
@@ -23,6 +24,14 @@ class KubaButton extends StatelessWidget {
   /// Texte à 12, icône et marges serrées (gestes posés dans une carte) ;
   /// faux par défaut.
   final bool dense;
+
+  /// Coins arrondis plutôt que pilule : les gestes d'une ligne de liste. Faux
+  /// par défaut.
+  final bool squared;
+
+  /// Éteint, un contour garde son fond clair au lieu du gris plein. Faux par
+  /// défaut.
+  final bool quietWhenDisabled;
   final VoidCallback? onPressed;
 
   const KubaButton({
@@ -33,6 +42,8 @@ class KubaButton extends StatelessWidget {
     this.busy = false,
     this.height = AppDimensions.finCollectPopinButton,
     this.dense = false,
+    this.squared = false,
+    this.quietWhenDisabled = false,
     required this.onPressed,
   });
 
@@ -57,7 +68,9 @@ class KubaButton extends StatelessWidget {
       style: FilledButton.styleFrom(
         backgroundColor: fill,
         foregroundColor: ink,
-        disabledBackgroundColor: busy ? fill : AppColors.stateDisabled,
+        disabledBackgroundColor: busy || (outline && quietWhenDisabled)
+            ? fill
+            : AppColors.stateDisabled,
         disabledForegroundColor: busy ? ink : AppColors.textMuted,
         minimumSize: Size(
           0,
@@ -76,7 +89,9 @@ class KubaButton extends StatelessWidget {
                     : AppColors.finCollectFieldBorder,
               )
             : null,
-        shape: const StadiumBorder(),
+        shape: squared
+            ? const RoundedRectangleBorder(borderRadius: AppRadius.brMd)
+            : const StadiumBorder(),
         textStyle:
             (dense ? AppTypography.labelMedium : AppTypography.labelLarge)
                 .copyWith(fontWeight: FontWeight.w600),

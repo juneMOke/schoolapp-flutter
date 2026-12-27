@@ -10,6 +10,10 @@ abstract final class SchoolDayCalendar {
   /// `YYYY-MM-DD` d'un instant, dans le fuseau de la tablette.
   static String dayOf(DateTime moment) => _format(moment.toLocal());
 
+  /// `YYYY-MM-DD` des seuls champs année, mois, jour — pour un jour déjà ramené
+  /// au calendrier de l'école (`SchoolTime.today`), sans fuseau à rejouer.
+  static String dayOfFields(DateTime day) => _format(day);
+
   /// [value] est-il un jour civil `YYYY-MM-DD` réel ? (« 2026-02-30 », lu
   /// dans une adresse tronquée ou tapée à la main, ne l'est pas.)
   static bool isDay(String value) {

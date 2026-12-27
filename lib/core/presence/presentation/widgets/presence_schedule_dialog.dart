@@ -9,6 +9,9 @@ import 'package:school_app_flutter/core/presence/domain/clock_time.dart';
 import 'package:school_app_flutter/core/presence/presentation/clock_input_formatter.dart';
 import 'package:school_app_flutter/core/components/dialogs/eteelo_form_dialog.dart';
 import 'package:school_app_flutter/core/components/controls/eteelo_filter_chip.dart';
+import 'package:school_app_flutter/core/presence/presentation/widgets/presence_popin.dart';
+import 'package:school_app_flutter/core/presence/presentation/widgets/presence_clock_field.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// L'horaire du pointage et de l'appel : début des cours et tolérance, avec
@@ -20,10 +23,14 @@ class PresenceScheduleDialog extends StatefulWidget {
   /// se modifier.
   final bool editable;
 
+  /// Le cadre kuba du pointage du personnel ; `null` : celui de l'appel.
+  final PresencePopinHead? popin;
+
   const PresenceScheduleDialog({
     super.key,
     required this.schedule,
     required this.editable,
+    this.popin,
   });
 
   @override
@@ -55,6 +62,54 @@ class _PresenceScheduleDialogState extends State<PresenceScheduleDialog> {
     final VoidCallback? submit = draft == null || _unchanged(draft)
         ? null
         : () => Navigator.of(context).pop(draft);
+    final error = tooLate
+        ? l10n.presenceMarkStartTooLate(PresenceSchedule.latestStart.wire)
+        : _start.text.length == 5 && start == null
+        ? l10n.presenceMarkTimeInvalid
+        : null;
+    final tolerances = Wrap(
+      spacing: AppSpacing.sm,
+      runSpacing: AppSpacing.sm,
+      children: [
+        for (final minutes in PresenceSchedule.tolerances)
+          EteeloFilterChip(
+            label: l10n.presenceMarkMinutes(minutes),
+            selected: minutes == _tolerance,
+            color: AppColors.bleuArdoise,
+            soft: AppColors.bleuArdoiseSoft,
+            ink: AppColors.bleuArdoise,
+            onTap: widget.editable
+                ? () => setState(() => _tolerance = minutes)
+                : null,
+          ),
+      ],
+    );
+    if (widget.popin case final head?) {
+      return PresencePopin(
+        head: head,
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: AppSpacing.sm,
+          children: [
+            Text(l10n.presenceMarkSettingsStart, style: _labelStyle),
+            PresenceClockField(
+              controller: _start,
+              label: l10n.presenceMarkSettingsStart,
+              readOnly: !widget.editable,
+              errorText: error,
+              onChanged: (_) => setState(() {}),
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            Text(l10n.presenceMarkSettingsToleranceLong, style: _labelStyle),
+            tolerances,
+            if (draft != null) _rule(l10n, draft),
+          ],
+        ),
+        submitLabel: widget.editable ? l10n.presenceMarkSave : null,
+        onSubmit: submit,
+        dismissLabel: widget.editable ? null : l10n.presenceMarkDismiss,
+      );
+    }
     return EteeloFormDialog(
       onSubmit: widget.editable ? submit : null,
       title: l10n.presenceMarkSettingsTitle,
@@ -69,13 +124,7 @@ class _PresenceScheduleDialogState extends State<PresenceScheduleDialog> {
             keyboardType: EteeloTextInputType.number,
             capitalization: EteeloTextCapitalization.none,
             inputFormatters: const [ClockInputFormatter()],
-            errorText: tooLate
-                ? l10n.presenceMarkStartTooLate(
-                    PresenceSchedule.latestStart.wire,
-                  )
-                : _start.text.length == 5 && start == null
-                ? l10n.presenceMarkTimeInvalid
-                : null,
+            errorText: error,
             onChanged: (_) => setState(() {}),
           ),
           const SizedBox(height: AppSpacing.lg),
@@ -84,23 +133,7 @@ class _PresenceScheduleDialogState extends State<PresenceScheduleDialog> {
             style: AppTypography.labelLarge,
           ),
           const SizedBox(height: AppSpacing.sm),
-          Wrap(
-            spacing: AppSpacing.sm,
-            runSpacing: AppSpacing.sm,
-            children: [
-              for (final minutes in PresenceSchedule.tolerances)
-                EteeloFilterChip(
-                  label: l10n.presenceMarkMinutes(minutes),
-                  selected: minutes == _tolerance,
-                  color: AppColors.bleuArdoise,
-                  soft: AppColors.bleuArdoiseSoft,
-                  ink: AppColors.bleuArdoise,
-                  onTap: widget.editable
-                      ? () => setState(() => _tolerance = minutes)
-                      : null,
-                ),
-            ],
-          ),
+          tolerances,
           if (draft != null) ...[
             const SizedBox(height: AppSpacing.lg),
             Text(
@@ -138,6 +171,27 @@ class _PresenceScheduleDialogState extends State<PresenceScheduleDialog> {
       ],
     );
   }
+
+  static final TextStyle _labelStyle = AppTypography.serifTitle.copyWith(
+    color: AppColors.financeInk,
+    fontSize: AppTypography.labelLarge.fontSize,
+  );
+
+  /// La règle, recalculée à chaque réglage.
+  Widget _rule(AppLocalizations l10n, PresenceSchedule draft) => Container(
+    padding: const EdgeInsets.all(AppSpacing.md),
+    decoration: const BoxDecoration(
+      color: AppColors.presenceMarkNoneSoft,
+      borderRadius: AppRadius.brMd,
+    ),
+    child: Text(
+      l10n.presenceMarkSettingsRuleLong(
+        draft.lastOnTime.wire,
+        draft.start.wire,
+      ),
+      style: AppTypography.bodySmall.copyWith(color: AppColors.textSecondary),
+    ),
+  );
 
   bool _unchanged(PresenceSchedule draft) =>
       draft.start == widget.schedule.start &&

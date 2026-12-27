@@ -8,6 +8,7 @@ import 'package:school_app_flutter/core/offline/outbox_dao.dart';
 import 'package:school_app_flutter/core/offline/outbox_entry.dart';
 import 'package:school_app_flutter/core/offline/outbox_sync_handler.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_attendance_dao.dart';
+import 'package:school_app_flutter/features/staff/data/local/staff_attendance_document_dao.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_attendance_gesture_dao.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_attendance_lock_dao.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_attendance_settings_dao.dart';
@@ -81,6 +82,7 @@ void main() {
       now: () => 5,
     );
     gestures = StaffAttendanceGestureOutboxHandler(
+      documents: StaffAttendanceDocumentDao(db),
       api: api,
       locks: locks,
       gestures: gestureDao,

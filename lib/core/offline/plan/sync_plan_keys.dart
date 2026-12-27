@@ -196,6 +196,11 @@ abstract final class SyncPlanKeys {
   /// Les jours validés et les mois clos du Pointage (`hr.attendance.read`).
   static const String hrStaffAttendanceLocks = 'hr.staff-attendance-locks';
 
+  /// Les pièces jointes des justifications, sans octets
+  /// (`hr.attendance.read` ; la comptabilité ne les reçoit pas).
+  static const String hrStaffAttendanceDocuments =
+      'hr.staff-attendance-documents';
+
   /// La Paie (`hr.pay.read`), cinq flux **jamais entraînés** — un montant ne
   /// descend qu'à qui a le droit de le lire en propre : les paies (lignes
   /// figées comprises), les profils de paie, les résumés des mois clos du
@@ -301,6 +306,7 @@ const Map<String, List<String>> kSyncPlanAliases = {
   SyncPlanKeys.hrStaffDocuments: ['staff_documents'],
   SyncPlanKeys.hrStaffAttendance: ['staff_attendance'],
   SyncPlanKeys.hrStaffAttendanceLocks: ['staff_attendance_locks'],
+  SyncPlanKeys.hrStaffAttendanceDocuments: ['staff_attendance_documents'],
   SyncPlanKeys.hrPayrolls: ['payrolls'],
   SyncPlanKeys.hrStaffPayProfiles: ['staff_pay_profiles'],
   SyncPlanKeys.hrStaffAttendanceSummaries: ['staff_attendance_summaries'],
@@ -428,9 +434,10 @@ const Set<String> _kCursorKeyPrefixes = {
   'staff_members',
   'staff_contracts',
   'staff_documents',
-  // Les deux flux du Pointage, cadrés eux aussi par l'école du jeton.
+  // Les trois flux du Pointage, cadrés eux aussi par l'école du jeton.
   'staff_attendance',
   'staff_attendance_locks',
+  'staff_attendance_documents',
   // Les cinq flux de la Paie, cadrés par l'école du jeton.
   'payrolls',
   'staff_pay_profiles',

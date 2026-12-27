@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_overview.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_enums.dart';
 import 'package:school_app_flutter/core/presence/domain/presence_profile.dart';
 import 'package:dartz/dartz.dart';
@@ -18,6 +19,15 @@ class GetHrAttendanceDashboardUseCase {
 
   Future<Either<Failure, HrAttendanceDashboard>> call(DashboardWindow window) =>
       _repository.dashboard(window);
+}
+
+class GetHrAttendanceOverviewUseCase {
+  final HrAttendanceStatsRepository _repository;
+
+  const GetHrAttendanceOverviewUseCase(this._repository);
+
+  Future<Either<Failure, HrAttendanceOverview>> call() =>
+      _repository.overview();
 }
 
 class GetHrAttendanceAgentMonthUseCase {

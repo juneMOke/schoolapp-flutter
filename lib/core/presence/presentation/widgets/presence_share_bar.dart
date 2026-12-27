@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/dashboard_motion_scope.dart';
+import 'package:school_app_flutter/core/components/motion/et_motion.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/presence/domain/presence_status.dart';
 import 'package:school_app_flutter/core/presence/presentation/presence_tone.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 
 /// La barre tricolore d'une ligne : à l'heure, en retard, absent, en part
 /// des jours pointés. Sans pointage, la piste seule. La version compacte de
@@ -15,12 +18,17 @@ class PresenceShareBar extends StatelessWidget {
   /// quand les taux sont déjà écrits à côté — la barre se tait alors.
   final String? semanticsLabel;
 
+  /// La barre se remplit de gauche à droite à son montage (RH · Présences ▸
+  /// Fiche, M1). Éteint par défaut ; sans effet en mouvement réduit.
+  final bool fill;
+
   const PresenceShareBar({
     super.key,
     required this.onTimePct,
     required this.latePct,
     required this.absentPct,
     this.semanticsLabel,
+    this.fill = false,
   });
 
   @override
@@ -42,20 +50,42 @@ class PresenceShareBar extends StatelessWidget {
             ? ColoredBox(color: none.soft)
             // `stretch` : un ColoredBox sans enfant prend la plus petite
             // hauteur permise — sans elle, les segments faisaient 0 dp.
-            : Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (final (share, color) in segments)
-                    Expanded(
-                      flex: share,
-                      child: ColoredBox(color: color),
-                    ),
-                ],
+            : _filled(
+                context,
+                none.soft,
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final (share, color) in segments)
+                      Expanded(
+                        flex: share,
+                        child: ColoredBox(color: color),
+                      ),
+                  ],
+                ),
               ),
       ),
     );
     return label == null
         ? ExcludeSemantics(child: bar)
         : Semantics(label: label, excludeSemantics: true, child: bar);
+  }
+
+  Widget _filled(BuildContext context, Color track, Widget segments) {
+    if (!fill) return segments;
+    return ColoredBox(
+      color: track,
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: 1),
+        duration: etDuration(context, DashboardMotion.of(context).bars),
+        curve: AppMotion.outCurve,
+        child: segments,
+        builder: (context, share, child) => FractionallySizedBox(
+          alignment: AlignmentDirectional.centerStart,
+          widthFactor: share,
+          child: child,
+        ),
+      ),
+    );
   }
 }

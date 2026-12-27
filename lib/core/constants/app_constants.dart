@@ -1281,7 +1281,12 @@ class AppConstants {
   //
   // v214 : Trésorerie v2 — `treasury_snapshots`, les dernières réponses du
   // serveur montrées datées hors ligne. Locale, aucune reprise.
-  static const int offlineDbSchemaVersion = 214;
+  //
+  // v215 (2026-12-27) : RH · Présences v2 — `hr_absence_retentions`, les absences
+  // que l'on choisit de retenir avant la clôture (locale), et
+  // `staff_attendance_documents`, la pièce jointe d'une justification. Aucune
+  // reprise. Palier d'école.
+  static const int offlineDbSchemaVersion = 215;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.
@@ -1713,6 +1718,10 @@ class AppConstants {
   /// au plus, `to` ramené à aujourd'hui). `hr.attendance.read`.
   static const String hrAttendanceStatsEndpoint = '/api/v1/hr/attendance-stats';
 
+  /// Les cartes du tableau de bord des présences qui ne suivent pas la période.
+  static const String hrAttendanceOverviewEndpoint =
+      '/api/v1/hr/attendance-stats/overview';
+
   /// Le mois d'un agent : `month=AAAA-MM`, jusqu'au mois courant ; 404 pour un
   /// agent d'une autre école.
   static const String hrAttendanceAgentMonthEndpoint =
@@ -1780,6 +1789,23 @@ class AppConstants {
   /// Réglages du Pointage (PUT, `hr.attendance.manage`, dernier écrit gagne).
   static const String syncStaffAttendanceSettingsEndpoint =
       '/api/v1/sync/staff-attendance-settings';
+
+  /// Pièce jointe d'une justification (multipart `metadata` + `file`,
+  /// `hr.attendance.write`), après le pointage justifié.
+  static const String syncStaffAttendanceDocumentsOfRecordEndpoint =
+      '/api/v1/sync/staff-attendance/{attendanceId}/documents';
+
+  /// Retrait de cette pièce (`DELETE`, `?authorId=`), idempotent.
+  static const String syncStaffAttendanceDocumentEndpoint =
+      '/api/v1/sync/staff-attendance/{attendanceId}/documents/{documentId}';
+
+  /// Descente de ces pièces, sans octets (`hr.staff-attendance-documents`).
+  static const String syncStaffAttendanceDocumentsEndpoint =
+      '/api/v1/sync/staff-attendance-documents';
+
+  /// Les octets d'une pièce jointe (`hr.attendance.read`, 404 si retirée).
+  static const String staffAttendanceDocumentContentEndpoint =
+      '/api/v1/hr/staff-attendance-documents/{documentId}/content';
 
   /// Octets d'une pièce, à la demande (`ETag` = empreinte SHA-256).
   static const String staffDocumentContentEndpoint =

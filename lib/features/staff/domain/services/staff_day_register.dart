@@ -138,7 +138,19 @@ class StaffDayRegister extends Equatable {
 
   int count(PresenceStatus status) => byStatus[status] ?? 0;
 
+  /// Parmi [pending], ceux que le serveur a refusés.
+  int get failed =>
+      all.where((row) => row.sync == RecordSyncState.failed).length;
+
   int get marked => all.length - count(PresenceStatus.none);
+
+  /// Les agents attendus ce jour-là : sous contrat, ou pointés à la main. Une
+  /// embauche à venir reste affichée, mais ne retient ni l'avancement ni la
+  /// validation.
+  List<StaffDayRow> get expected => [
+    for (final row in all)
+      if (row.hasContract || row.status.isMarked) row,
+  ];
 
   /// Les agents encore « à pointer » qu'un contrat couvre ce jour-là : ceux
   /// que « Restants présents » et la validation marquent d'office.

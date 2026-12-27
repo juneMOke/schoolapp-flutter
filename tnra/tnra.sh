@@ -88,6 +88,8 @@ export TNRA_LANCER=$TEMP/lancer.sh TNRA_GROUPE=$TEMP/groupe
 cat > "$TNRA_LANCER" <<FIN
 #!/usr/bin/env bash
 export XDG_DATA_HOME=$TEMP TNRA_PRECHARGE=${TNRA_DATE:+$TNRA_HORLOGE/horloge.so}
+# La tablette est à Kinshasa ; le poste, lui, change d'heure en été.
+export TZ=Africa/Kinshasa
 exec setsid dbus-run-session -- bash -c '
   ps -o pgid= \$\$ | tr -d " " > "\$XDG_DATA_HOME/groupe"
   eval "\$(printf tnra | gnome-keyring-daemon --unlock --components=secrets 2>/dev/null)"

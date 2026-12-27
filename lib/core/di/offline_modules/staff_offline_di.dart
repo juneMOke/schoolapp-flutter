@@ -1,19 +1,28 @@
+import 'package:school_app_flutter/features/staff/domain/repositories/staff_attendance_repository.dart';
+import 'package:school_app_flutter/features/payroll/domain/repositories/payroll_repository.dart';
+import 'package:school_app_flutter/features/school_calendar/data/local/school_closed_day_reader.dart';
+import 'package:school_app_flutter/features/hr_presence/data/local/hr_absence_retention_dao.dart';
+import 'package:school_app_flutter/features/hr_presence/data/repositories/hr_absence_retention_repository_impl.dart';
+import 'package:school_app_flutter/features/hr_presence/domain/repositories/hr_absence_retention_repository.dart';
+import 'package:school_app_flutter/features/hr_presence/domain/usecases/hr_absence_retention_use_cases.dart';
+import 'package:school_app_flutter/features/hr_presence/data/local/hr_presence_local_dao.dart';
+import 'package:school_app_flutter/features/hr_presence/data/local/hr_local_presence_reader.dart';
 import 'package:school_app_flutter/features/auth/data/local/auth_local_dao.dart';
 import 'package:dio/dio.dart';
 import 'package:school_app_flutter/core/auth/current_permissions.dart';
 import 'package:school_app_flutter/core/di/offline_modules/staff_attendance_di.dart';
+import 'package:school_app_flutter/core/di/offline_modules/staff_attendance_documents_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/staff_documents_di.dart';
 import 'package:school_app_flutter/core/offline/connectivity_service.dart';
 import 'package:school_app_flutter/features/hr_personnel/data/hr_local_dashboard_reader.dart';
 import 'package:school_app_flutter/features/hr_personnel/data/hr_staff_dashboard_api.dart';
-import 'package:school_app_flutter/features/hr_presence/presentation/bloc/agent/hr_presence_agent_args.dart';
-import 'package:school_app_flutter/features/hr_presence/presentation/bloc/agent/hr_presence_agent_month_cubit.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/bloc/fiche/hr_presence_fiche_cubit.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/bloc/profiles/hr_presence_profiles_cubit.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/bloc/recap/hr_presence_recap_cubit.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_attendance_commands.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/bloc/dashboard/hr_attendance_report_cubit.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/bloc/dashboard/hr_presence_dashboard_cubit.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/bloc/dashboard/hr_presence_today_cubit.dart';
 import 'package:school_app_flutter/features/staff/domain/usecases/staff_attendance_use_cases.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_sync_signals.dart';
 import 'package:school_app_flutter/features/hr_presence/data/hr_attendance_stats_api.dart';
@@ -231,10 +240,37 @@ void registerStaffOffline(GetIt getIt) {
       api: getIt<HrAttendanceStatsApi>(),
       connectivity: getIt<ConnectivityService>(),
       requiredAuth: getIt<Map<String, dynamic>>(),
+      local: HrLocalPresenceReader(
+        attendance: getIt<StaffAttendanceRepository>(),
+        // La paie s'enregistre après le personnel : lue à l'appel.
+        payroll: () => getIt<PayrollRepository>(),
+        dao: HrPresenceLocalDao(getIt<Database>()),
+        closedDays: SchoolClosedDayReader(
+          getIt<Database>(),
+          schoolId: () => getIt<CurrentUserContext>().schoolId,
+        ),
+        currentUser: getIt<CurrentUserContext>(),
+        permissions: getIt<CurrentPermissions>(),
+      ),
+    ),
+  );
+  // Les absences « à retenir », un repère de ce poste.
+  getIt.registerLazySingleton<HrAbsenceRetentionRepository>(
+    () => HrAbsenceRetentionRepositoryImpl(
+      HrAbsenceRetentionDao(getIt<Database>()),
+    ),
+  );
+  getIt.registerFactory<ForgetHrAbsenceRetentionUseCase>(
+    () => ForgetHrAbsenceRetentionUseCase(
+      getIt<HrAbsenceRetentionRepository>(),
+      getIt<CurrentUserContext>(),
     ),
   );
   getIt.registerFactory<GetHrAttendanceDashboardUseCase>(
     () => GetHrAttendanceDashboardUseCase(getIt<HrAttendanceStatsRepository>()),
+  );
+  getIt.registerFactory<GetHrAttendanceOverviewUseCase>(
+    () => GetHrAttendanceOverviewUseCase(getIt<HrAttendanceStatsRepository>()),
   );
   getIt.registerFactory<GetHrAttendanceAgentMonthUseCase>(
     () =>
@@ -268,22 +304,18 @@ void registerStaffOffline(GetIt getIt) {
       signals: getIt<StaffSyncSignals>(),
     ),
   );
-  getIt.registerFactoryParam<
-    HrPresenceAgentMonthCubit,
-    HrPresenceAgentArgs,
-    void
-  >(
-    (args, _) => HrPresenceAgentMonthCubit(
-      getMonth: getIt<GetHrAttendanceAgentMonthUseCase>(),
-      source: getIt<StaffSnapshotSource>(),
-      agentId: args.agentId,
-      month: args.month,
-      yearStart: args.yearStart,
+  getIt.registerFactory<HrPresenceTodayCubit>(
+    () => HrPresenceTodayCubit(
+      loadRegister: getIt<LoadStaffAttendanceUseCase>(),
+      getOverview: getIt<GetHrAttendanceOverviewUseCase>(),
+      signals: getIt<StaffSyncSignals>(),
     ),
   );
   getIt.registerFactoryParam<HrPresenceProfilesCubit, DateTime?, void>(
     (yearStart, _) => HrPresenceProfilesCubit(
       getProfiles: getIt<GetHrAttendanceProfilesUseCase>(),
+      countUnsynced: getIt<CountUnsyncedStaffAttendanceUseCase>(),
+      signals: getIt<StaffSyncSignals>(),
       yearStart: yearStart,
     ),
   );
@@ -293,8 +325,12 @@ void registerStaffOffline(GetIt getIt) {
       getYear: getIt<GetHrAttendanceAgentYearUseCase>(),
       source: getIt<StaffSnapshotSource>(),
       loadAttendance: getIt<LoadStaffAttendanceUseCase>(),
+      forgetRetention: getIt<ForgetHrAbsenceRetentionUseCase>(),
       args: args,
     ),
+  );
+  getIt.registerFactory<HrAbsenceRetentionUseCases>(
+    () => HrAbsenceRetentionUseCases(getIt<HrAbsenceRetentionRepository>()),
   );
   getIt.registerFactoryParam<HrPresenceRecapCubit, DateTime?, void>(
     (yearStart, _) => HrPresenceRecapCubit(
@@ -303,6 +339,8 @@ void registerStaffOffline(GetIt getIt) {
       countUnsynced: getIt<CountUnsyncedStaffAttendanceUseCase>(),
       commands: getIt<StaffAttendanceCommands>(),
       signals: getIt<StaffSyncSignals>(),
+      retentions: getIt<HrAbsenceRetentionUseCases>(),
+      schoolId: () => getIt<CurrentUserContext>().schoolId,
       yearStart: yearStart,
     ),
   );
@@ -401,5 +439,6 @@ void registerStaffOffline(GetIt getIt) {
 
   registerStaffDocuments(getIt);
   registerStaffAttendance(getIt);
+  registerStaffAttendanceDocuments(getIt);
   registerPayroll(getIt);
 }

@@ -47,8 +47,8 @@ class StaffAttendanceState extends Equatable {
     today: today,
     day: day,
     dayQuery: StaffDayQuery.none,
-    // La liste d'abord, comme les autres tables de l'application.
-    viewMode: CollectionViewMode.list,
+    // La file d'arrivée d'abord : c'est elle qui sert le matin.
+    viewMode: CollectionViewMode.grid,
   );
 
   /// Le dernier jour ouvré jusqu'à aujourd'hui : aujourd'hui en semaine, le
@@ -58,6 +58,10 @@ class StaffAttendanceState extends Equatable {
       : SchoolDayCalendar.stepWorkDay(today, -1);
 
   bool get isToday => day == lastWorkDay;
+
+  /// Le jour affiché est-il celui de l'horloge ? Le week-end, « Aujourd'hui »
+  /// montre le vendredi : une arrivée ne s'y pointe pas à l'heure du samedi.
+  bool get isClockDay => day == today;
 
   /// Le premier jour que le registre peut montrer : le début de l'année
   /// scolaire, quand il est connu.

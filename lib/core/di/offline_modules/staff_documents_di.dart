@@ -9,6 +9,7 @@ import 'package:school_app_flutter/core/storage/encrypted_blob/blob_key_service.
 import 'package:school_app_flutter/core/storage/encrypted_blob/encrypted_blob_store.dart';
 import 'package:school_app_flutter/core/storage/encrypted_blob/platform_blob_files.dart';
 import 'package:school_app_flutter/features/auth/data/local/auth_local_dao.dart';
+import 'package:school_app_flutter/features/staff/data/local/staff_attendance_document_dao.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_document_dao.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_document_session_guard.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_document_sync_dao.dart';
@@ -54,6 +55,7 @@ void registerStaffDocuments(GetIt getIt) {
     () => StaffDocumentSessionGuard(
       store: _staffDocumentStore(getIt),
       documents: getIt<StaffDocumentSyncDao>(),
+      attendanceDocuments: getIt<StaffAttendanceDocumentDao>(),
       authLocalDao: getIt<AuthLocalDao>(),
     ),
   );

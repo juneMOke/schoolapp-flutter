@@ -172,6 +172,94 @@ void main() {
     expect(notice?.kind, StaffAttendanceNoticeKind.dayFrozen);
   });
 
+  group('« Annuler »', () {
+    final justified = StaffAttendanceRecord(
+      id: 'r-1',
+      staffMemberId: 'm-1',
+      workDate: _day,
+      status: PresenceStatus.late,
+      arrival: ClockTime.tryParse('07:55'),
+      departure: ClockTime.tryParse('12:30'),
+      lateMinutes: 25,
+      justification: StaffAttendanceJustification(
+        reason: StaffAbsenceReason.values.first,
+        note: 'Certificat remis',
+      ),
+    );
+
+    test('« Arrivé » prend l\'heure de la tablette, annoncée', () async {
+      final snapshot = _snapshot();
+      final notice = await commands.arrive(
+        snapshot,
+        registerOf(snapshot).all.first,
+        isToday: true,
+      );
+      expect(notice?.kind, StaffAttendanceNoticeKind.markedLate);
+      expect(notice?.time, ClockTime.tryParse('08:05'));
+      expect(saved().single.lateMinutes, 35);
+    });
+
+    test('un jour passé compte l\'arrivée au début des cours', () async {
+      final snapshot = _snapshot();
+      final notice = await commands.arrive(
+        snapshot,
+        registerOf(snapshot).all.first,
+        isToday: false,
+      );
+      expect(notice?.kind, StaffAttendanceNoticeKind.markedPresent);
+      expect(notice?.time, snapshot.settings.start);
+    });
+
+    test('remet l\'état exact : heures, retard et justification', () async {
+      final snapshot = _snapshot(
+        records: {
+          'm-1': {_day: justified},
+        },
+      );
+      final notice = await commands.markAbsent(
+        snapshot,
+        registerOf(snapshot).all.first,
+        null,
+      );
+      expect(notice?.kind, StaffAttendanceNoticeKind.markedAbsent);
+      clearInteractions(save);
+
+      await commands.undo(snapshot, notice!);
+      expect(saved().single, justified);
+    });
+
+    test('« Tous présents » se défait d\'un geste', () async {
+      final snapshot = _snapshot();
+      final register = registerOf(snapshot);
+      final notice = await commands.markUnmarked(
+        snapshot,
+        register,
+        register.shownUnmarked,
+        PresenceStatus.present,
+      );
+      clearInteractions(save);
+
+      await commands.undo(snapshot, notice!);
+      expect(
+        saved().map((record) => record.status),
+        everyElement(PresenceStatus.none),
+      );
+    });
+
+    test('refusé si le jour a été validé entre-temps', () async {
+      final open = _snapshot();
+      final notice = await commands.arrive(
+        open,
+        registerOf(open).all.first,
+        isToday: true,
+      );
+      clearInteractions(save);
+      final refused = await commands.undo(_snapshot(validated: true), notice!);
+      expect(refused?.kind, StaffAttendanceNoticeKind.dayFrozen);
+      verifyNever(() => save(any()));
+    });
+  });
+
   group('pointer les non pointés', () {
     test('présents à l\'heure de début, et annonce combien', () async {
       final snapshot = _snapshot();

@@ -24,6 +24,10 @@ abstract class HrAttendanceStatsApi {
     @Query('to') String to,
   );
 
+  /// Les cartes du tableau de bord qui ne suivent pas la période.
+  @GET(AppConstants.hrAttendanceOverviewEndpoint)
+  Future<dynamic> getOverview(@Extras() Map<String, dynamic> extras);
+
   @GET(AppConstants.hrAttendanceAgentMonthEndpoint)
   Future<dynamic> getAgentMonth(
     @Extras() Map<String, dynamic> extras,

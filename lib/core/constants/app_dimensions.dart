@@ -1125,21 +1125,6 @@ class AppDimensions {
   static const presenceProfileRingWidth = 2.0;
   static const presenceProfileHeaderRingWidth = 3.0;
 
-  /// La règle du profil, à droite de l'en-tête de fiche : lisible sans
-  /// s'étirer.
-  static const hrPresenceProfileRuleMaxWidth = 360.0;
-
-  /// La colonne du nom de mois dans la vue annuelle.
-  static const hrPresenceYearMonthWidth = 132.0;
-
-  /// Vue annuelle en table : la barre de répartition, un taux, les jours
-  /// pointés, le profil ; sous la largeur plancher, elle défile de côté.
-  static const hrPresenceYearColShare = 144.0;
-  static const hrPresenceYearColRate = 96.0;
-  static const hrPresenceYearColScored = 104.0;
-  static const hrPresenceYearColProfile = 152.0;
-  static const hrPresenceYearMinWidth = 880.0;
-
   /// Le médaillon d'icône d'une tête de fiche (dépense, rapport validé).
   static const medallionSize = 44.0;
   static const medallionIconSize = 22.0;
@@ -1191,30 +1176,8 @@ class AppDimensions {
 
   /// Le récapitulatif : ses colonnes.
   static const staffAttendanceRecapColContract = 112.0;
-  static const staffAttendanceRecapColCount = 96.0;
   static const staffAttendanceRecapColSync = 104.0;
   static const staffAttendanceRecapMinWidth = 820.0;
-
-  /// RH · Présences ▸ Récapitulatif : les heures et leur montant.
-  static const hrPresenceRecapColHours = 136.0;
-
-  /// … le ratio et sa barre, les absences et retards sur deux lignes, et la
-  /// largeur sous laquelle le tableau défile de côté.
-  static const hrPresenceRecapColPresence = 132.0;
-  static const hrPresenceRecapColAbsences = 168.0;
-  static const hrPresenceRecapMinWidth = 920.0;
-
-  /// … une colonne d'argent (brut prévu, retenue, brut après absences), et
-  /// la largeur plancher quand elles remplacent les heures.
-  static const hrPresenceRecapColMoney = 128.0;
-  static const hrPresenceRecapPayMinWidth = 1160.0;
-
-  /// … une tuile du bandeau, au plus étroit.
-  static const hrPresenceRecapTileMin = payrollAgentTileMin;
-
-  /// « Assiduité par agent » : sous cette largeur, la table défile plutôt
-  /// que d'écraser ses six colonnes (7″ et 10″ en portrait).
-  static const hrPresenceStaffTableMinWidth = 760.0;
 
   /// Opacité de la grille d'un jour validé : lisible, visiblement figée.
   static const presenceMarkFrozenOpacity = 0.78;
@@ -1602,9 +1565,150 @@ class AppDimensions {
 
   static const hrInsightIconSize = 20.0;
 
-  /// RH · Présences : le texte d'une alerte de tableau de bord ne s'étire pas
-  /// sur tout un poste — l'action se range à sa droite.
-  static const hrPresenceInsightTextMaxWidth = 560.0;
+  // RH · Présences v2 — Registre du jour.
+  static const double hrPresRegRing = 64;
+  static const double hrPresRegRingStroke = 7;
+  static const double hrPresRegAvatar = 40;
+  static const double hrPresRegAvatarSmall = 32;
+  static const double hrPresRegHourWidth = 48;
+  static const double hrPresRegDot = 12;
+  static const double hrPresRegSyncDot = 7;
+  static const double hrPresRegSearchWidth = 264;
+  static const double hrPresRegAbsentWidth = 440;
+
+  /// Les fenêtres du pointage : heure et réglages, justification et rapport.
+  static const double presencePopinNarrow = 460;
+  static const double presencePopinWide = 560;
+  static const double presenceClockFont = 32;
+  static const double hrPresRegToastWidth = 420;
+  static const Duration hrPresRegToastDuration = Duration(milliseconds: 4500);
+  static const double hrPresRegSwipeThreshold = 90;
+  static const double hrPresRegDoneMedallion = 56;
+  static const double hrPresRegStatusColumn = 272;
+  static const double hrPresRegDayFont = 18;
+  static const double hrPresRegHoursStepper = 168;
+
+  /// La hauteur d'une ligne de petit texte, pour un corps de 1.
+  static const double hrPresRegTextLine = 1.25;
+  static const double hrPresRegAvatarRing = 2;
+  static const double hrPresRegBloomFrom = 0.6;
+  static const double hrPresRegBloomGlow = 14;
+
+  /// La vague d'un statut : sa part de la ligne, et sa force.
+  static const double hrPresRegWavePart = 0.45;
+  static const double hrPresRegWaveOpacity = 0.3;
+  static const double hrPresRegGhostButton = 88;
+  static const int hrPresRegGhostRows = 6;
+  static const int hrPresRegGhostArrivals = 4;
+
+  // ── RH · Présences — tableau de bord ─────────────────────────────────────
+  static const double hrPresDashCardIcon = 34;
+  static const double hrPresDashFigure = 34;
+  static const double hrPresDashMorningBar = 12;
+  static const double hrPresDashLegendDot = 9;
+  static const double hrPresDashAvatar = 30;
+  static const double hrPresDashRoundAction = 32;
+  static const double hrPresDashTodoIcon = 32;
+  static const double hrPresDashPayIcon = 40;
+  static const double hrPresDashCategoryBar = 8;
+  static const double hrPresDashCategoryLabel = 74;
+  static const double hrPresDashCategoryValue = 48;
+  static const double hrPresDashTrendHeight = 176;
+  static const double hrPresDashTrendAxis = 44;
+  static const double hrPresDashTrendAxisHeight = 24;
+  static const double hrPresDashTrendStroke = 2.5;
+  static const double hrPresDashTrendDot = 4;
+  static const List<int> hrPresDashTrendDash = [4, 4];
+  static const double hrPresDashDaysHeight = 150;
+  static const double hrPresDashDaySlotMax = 106;
+  static const double hrPresDashDayGap = 10;
+  static const double hrPresDashDayHoverGrow = 4;
+  static const double hrPresDashHatchStep = 6;
+  static const double hrPresDashHatchStroke = 1.6;
+  static const double hrPresDashCalendarAgent = 244;
+  static const double hrPresDashCalendarAgentNarrow = 132;
+  static const double hrPresDashCalendarAvatar = 26;
+  static const double hrPresDashCellWidth = 34;
+  static const double hrPresDashCellHeight = 22;
+  static const double hrPresDashCellSlot = 38;
+  static const double hrPresDashSearchWidth = 280;
+  static const double hrPresDashJobWidth = 230;
+  static const double hrPresDashRateWidth = 124;
+  static const double hrPresDashRateBar = 44;
+  static const double hrPresDashRowInner = 40;
+  static const double hrPresDashLateWidth = 116;
+  static const double hrPresDashAbsenceWidth = 84;
+  static const double hrPresDashTableMinWidth = 880;
+
+  // RH · Présences v2 — Fiche individuelle et fenêtre d'un agent.
+  static const double hrPresFileWindowWidth = 820;
+  static const double hrPresFileWindowPinnedMin = 620;
+  static const double hrPresFileAvatar = 64;
+  static const double hrPresFileAvatarBorder = 3;
+  static const double hrPresFileRing = 68;
+  static const double hrPresFileRingStroke = 7;
+  static const double hrPresFileSquare = 34;
+  static const double hrPresFileName = 24;
+  static const double hrPresFileTileMin = 150;
+  static const double hrPresFileDayHeight = 42;
+  static const double hrPresFileDayNote = 10;
+  static const double hrPresFileDayFrom = 0.6;
+  static const double hrPresFileLegendDot = 11;
+  static const double hrPresFileCardsMin = 640;
+  static const double hrPresFileCurveHeight = 172;
+  static const double hrPresFileCurveLeft = 40;
+  static const double hrPresFileCurveBottom = 20;
+  static const double hrPresFileCurveStroke = 1.6;
+  static const double hrPresFileCurveDot = 3.6;
+  static const int hrPresFileCurveMargin = 12;
+  static const int hrPresFileCurveLabels = 8;
+  static const double hrPresFileBar = 130;
+  static const double hrPresFileBarEmpty = 30;
+  static const double hrPresFileBarMaxWidth = 68;
+  static const double hrPresFileIncidentIcon = 30;
+  static const double hrPresFileTile = 222;
+  static const double hrPresFileTileLift = 2;
+  static const double hrPresFileTileMedallion = 46;
+  static const double hrPresFileTileZero = 0.5;
+  static const double hrPresFileRowRing = 38;
+  static const double hrPresFileRowRingStroke = 4;
+  static const double hrPresFileCardRing = 46;
+  static const double hrPresFileRowEdge = 4;
+  static const double hrPresFileRowMin = 58;
+  static const double hrPresFileHeatHeight = 30;
+  static const double hrPresFileYearColumn = 84;
+  static const double hrPresFileSortMenu = 180;
+  static const double hrPresFileSquareNav = 40;
+
+  // RH · Présences v2 — Récapitulatif pour la paie.
+  static const double hrPresRecapFigure = 24;
+  static const double hrPresRecapFigureBig = 30;
+  static const double hrPresRecapFigurePhone = 20;
+  static const double hrPresRecapSign = 40;
+  static const double hrPresRecapMonth = 150;
+  static const double hrPresRecapCardIcon = 34;
+  static const double hrPresRecapStepCircle = 36;
+  static const double hrPresRecapStepLine = 3;
+  static const double hrPresRecapStepHalo = 8;
+  static const double hrPresRecapAvatar = 34;
+
+  /// … le montant d'une ligne au téléphone, au plus large.
+  static const hrPresRecapMoneyMax = 144.0;
+  static const double hrPresRecapEdge = 4;
+  static const double hrPresRecapBar = 6;
+  static const double hrPresRecapBarWidth = 110;
+  static const double hrPresRecapBarWidthPhone = 44;
+
+  /// Le contrat et la fonction tiennent sur une ligne.
+  static const double hrPresRecapIdentityRowMin = 230;
+  static const double hrPresRecapSearch = 240;
+  static const double hrPresRecapSendTile = 40;
+  static const double hrPresRecapFlightWidth = 114;
+  static const double hrPresRecapFlightDash = 5;
+  static const double hrPresRecapDialog = 540;
+  static const Duration hrPresRecapCount = Duration(milliseconds: 750);
+  static const Duration hrPresRecapFill = Duration(milliseconds: 700);
+  static const Duration hrPresRecapFlight = Duration(milliseconds: 1600);
 
   // ── Saisie des notes — par cours ─────────────────────────────────────────
   static const coteCourseRail = 250.0;
@@ -3125,6 +3229,9 @@ class AppDimensions {
   /// Survol d'une carte (`EtHoverLift`) et reflet d'un bouton (`EtShine`,
   /// largeur de la bande en part du bouton).
   static const motionHoverLift = 3.0;
+
+  /// L'échelle de départ d'une case qui éclôt (`EtBloom`).
+  static const motionBloomFrom = 0.6;
   static const motionLiftBlur = 22.0;
   static const motionLiftShadowY = 8.0;
   static const motionShineWidth = 0.45;

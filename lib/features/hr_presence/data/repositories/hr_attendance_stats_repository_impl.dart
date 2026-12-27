@@ -1,3 +1,8 @@
+import 'package:school_app_flutter/features/hr_presence/domain/local/hr_local_presence.dart';
+import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_presence_source.dart';
+import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_overview.dart';
+import 'package:school_app_flutter/features/hr_presence/data/models/hr_attendance_overview_model.dart';
+import 'package:school_app_flutter/features/hr_presence/data/local/hr_local_presence_reader.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_enums.dart';
 import 'package:school_app_flutter/core/presence/domain/presence_profile.dart';
 import 'package:retrofit/retrofit.dart' show HttpResponse;
@@ -25,21 +30,25 @@ import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_atten
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_report.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/repositories/hr_attendance_stats_repository.dart';
 
-/// Les statistiques de présence : le serveur, et lui seul. Hors ligne,
-/// l'erreur réseau s'affiche — aucune photo locale ne la masque, sinon le
-/// papier divergerait de l'écran.
+/// Les statistiques de présence : le serveur quand tout est envoyé ; hors
+/// ligne, ou s'il reste un pointage en file, le calcul de la tablette, annoncé
+/// comme tel ([HrPresenceSource.tablet]). Les deux ne se mêlent jamais. Le PDF,
+/// lui, reste en ligne.
 class HrAttendanceStatsRepositoryImpl implements HrAttendanceStatsRepository {
   final HrAttendanceStatsApi _api;
   final ConnectivityService _connectivity;
   final Map<String, dynamic> _requiredAuth;
+  final HrLocalPresenceReader _local;
 
   const HrAttendanceStatsRepositoryImpl({
     required HrAttendanceStatsApi api,
     required ConnectivityService connectivity,
     required Map<String, dynamic> requiredAuth,
+    required HrLocalPresenceReader local,
   }) : _api = api,
        _connectivity = connectivity,
-       _requiredAuth = requiredAuth;
+       _requiredAuth = requiredAuth,
+       _local = local;
 
   @override
   Future<Either<Failure, HrAttendanceDashboard>> dashboard(
@@ -54,6 +63,16 @@ class HrAttendanceStatsRepositoryImpl implements HrAttendanceStatsRepository {
         ),
       ),
     ),
+    onTablet: (local) =>
+        local.dashboard(from: _day(window.from), to: _day(window.to)),
+  );
+
+  @override
+  Future<Either<Failure, HrAttendanceOverview>> overview() => _read(
+    () async => HrAttendanceOverviewModel.fromJson(
+      HrAttendanceJson.map(await _api.getOverview(_requiredAuth)),
+    ),
+    onTablet: (local) => local.overview(),
   );
 
   @override
@@ -66,6 +85,7 @@ class HrAttendanceStatsRepositoryImpl implements HrAttendanceStatsRepository {
         await _api.getAgentMonth(_requiredAuth, staffMemberId, month),
       ),
     ),
+    onTablet: (local) => local.agentMonth(staffMemberId, month),
   );
 
   @override
@@ -77,6 +97,7 @@ class HrAttendanceStatsRepositoryImpl implements HrAttendanceStatsRepository {
         await _api.getAgentYear(_requiredAuth, staffMemberId),
       ),
     ),
+    onTablet: (local) => local.agentYear(staffMemberId),
   );
 
   @override
@@ -92,6 +113,7 @@ class HrAttendanceStatsRepositoryImpl implements HrAttendanceStatsRepository {
         ),
       ),
     ),
+    onTablet: (local) => local.profiles(scope),
   );
 
   @override
@@ -99,6 +121,7 @@ class HrAttendanceStatsRepositoryImpl implements HrAttendanceStatsRepository {
     () async => HrAttendanceRecapModel.fromJson(
       HrAttendanceJson.map(await _api.getRecap(_requiredAuth, month)),
     ),
+    onTablet: (local) => local.recap(month),
   );
 
   @override
@@ -186,16 +209,23 @@ class HrAttendanceStatsRepositoryImpl implements HrAttendanceStatsRepository {
   /// `AAAA-MM-JJ` d'une borne : un jour civil, sans heure ni fuseau.
   static String _day(DateTime day) => SchoolDayCalendar.dayOf(day);
 
-  Future<Either<Failure, T>> _read<T>(Future<T> Function() call) async {
-    if (!await _connectivity.isOnline()) {
-      return const Left(NetworkFailure('Aucune connexion.'));
-    }
+  Future<Either<Failure, T>> _read<T>(
+    Future<T> Function() call, {
+    required Either<Failure, T> Function(HrLocalPresence local) onTablet,
+  }) async {
+    Future<Either<Failure, T>> tablet() async =>
+        (await _local.read()).fold(Left.new, onTablet);
+    // Le serveur ne compte pas ce qui attend encore son envoi.
+    if (await _local.hasUnsent()) return tablet();
+    if (!await _connectivity.isOnline()) return tablet();
     try {
       return Right(await call());
     } on DioException catch (e) {
-      if (e.error is Failure) return Left(e.error as Failure);
+      final failure = e.error;
+      if (failure is NetworkFailure) return tablet();
+      if (failure is Failure) return Left(failure);
       return e.response == null
-          ? const Left(NetworkFailure('Network error occurred'))
+          ? tablet()
           : const Left(ServerFailure('Unexpected response'));
     } catch (_) {
       // Une réponse illisible est une erreur, pas un tableau de bord vide.

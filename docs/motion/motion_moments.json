@@ -2578,6 +2578,559 @@
     "etCascade / EtRiseIn"
    ],
    "video": null
+  },
+  {
+   "spec": "RH · Présences ▸ Registre du jour",
+   "id": "M1",
+   "fichier_spec": "ui_kits/app/Registre-Jour-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#rh-pres-registre",
+   "moment": "Arrivée",
+   "de_a": "fantômes à la forme de l'affichage, puis la file et les arrivées en cascade ; l'anneau se remplit",
+   "duree_courbe": "lignes 450 ms · 35 ms d'écart",
+   "durees_ms": [
+    450,
+    35
+   ],
+   "jetons": {
+    "450": "cascade",
+    "35": "cascadeStagger"
+   },
+   "enchainement": "une seule fois, à l'ouverture",
+   "reduit": "posé d'emblée",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EtRiseIn",
+    "etCascadeDelay"
+   ],
+   "video": null
+  },
+  {
+   "spec": "RH · Présences ▸ Registre du jour",
+   "id": "M2",
+   "fichier_spec": "ui_kits/app/Registre-Jour-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#rh-pres-registre",
+   "moment": "Arrivé",
+   "de_a": "voile vert (ocre en retard) et coche ; la ligne part à droite ; elle entre dans « Arrivés », fond qui luit",
+   "duree_courbe": "voile 220 ms puis départ 300 ms",
+   "durees_ms": [
+    220,
+    300
+   ],
+   "jetons": {
+    "220": "standard",
+    "300": "hrPresRegLeave"
+   },
+   "enchainement": "le geste est écrit avant ; « Annuler » l'interrompt ; les places vides se referment ensemble",
+   "reduit": "sans voile ni glissement",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "RowDeparture",
+    "ArrivingRow",
+    "EtFlash"
+   ],
+   "video": null
+  },
+  {
+   "spec": "RH · Présences ▸ Registre du jour",
+   "id": "M3",
+   "fichier_spec": "ui_kits/app/Registre-Jour-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#rh-pres-registre",
+   "moment": "Absent",
+   "de_a": "à l'enregistrement, voile rouge, la ligne part à gauche et entre dans « Absents »",
+   "duree_courbe": "idem M2",
+   "durees_ms": [
+    220,
+    300
+   ],
+   "jetons": {
+    "220": "standard",
+    "300": "hrPresRegLeave"
+   },
+   "enchainement": "idem M2",
+   "reduit": "idem M2",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "RowDeparture",
+    "ArrivingRow",
+    "EtFlash"
+   ],
+   "video": null
+  },
+  {
+   "spec": "RH · Présences ▸ Registre du jour",
+   "id": "M4",
+   "fichier_spec": "ui_kits/app/Registre-Jour-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#rh-pres-registre",
+   "moment": "Annuler · remettre à pointer",
+   "de_a": "l'agent revient dans « À pointer » sans animation",
+   "duree_courbe": "—",
+   "durees_ms": [],
+   "jetons": {},
+   "enchainement": "—",
+   "reduit": "—",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [],
+   "video": null
+  },
+  {
+   "spec": "RH · Présences ▸ Registre du jour",
+   "id": "M5",
+   "fichier_spec": "ui_kits/app/Registre-Jour-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#rh-pres-registre",
+   "moment": "Tous présents · rapport",
+   "de_a": "« Tout le monde est pointé » éclot avec une lueur ; validation : bandeau vert, liste voilée",
+   "duree_courbe": "éclosion 350 ms · voile 150 ms",
+   "durees_ms": [
+    350,
+    150
+   ],
+   "jetons": {
+    "350": "hrPresRegBloom",
+    "150": "fast"
+   },
+   "enchainement": "après la dernière ligne partie",
+   "reduit": "sans éclosion",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EveryoneMarked",
+    "EtRiseIn"
+   ],
+   "video": null
+  },
+  {
+   "spec": "RH · Présences ▸ Registre du jour",
+   "id": "M6",
+   "fichier_spec": "ui_kits/app/Registre-Jour-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#rh-pres-registre",
+   "moment": "Statut en liste",
+   "de_a": "la pastille éclot à la couleur du statut ; une vague de cette couleur traverse la ligne",
+   "duree_courbe": "pastille 380 ms · vague 600 ms",
+   "durees_ms": [
+    380,
+    600
+   ],
+   "jetons": {
+    "380": "hrPresRegPill",
+    "600": "hrPresRegWave"
+   },
+   "enchainement": "aussi pour « Tous présents » ; rien au changement de jour",
+   "reduit": "sans vague",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "BloomPill",
+    "StatusWave"
+   ],
+   "video": null
+  },
+  {
+   "spec": "RH · Présences ▸ Registre du jour",
+   "id": "M7",
+   "fichier_spec": "ui_kits/app/Registre-Jour-V2-Spec.html",
+   "maquette": "ui_kits/app/index.html#rh-pres-registre",
+   "moment": "Glisser (téléphone)",
+   "de_a": "la ligne suit le doigt ; fond « Présent » (« Retard » passé l'heure) à droite, « Absent » à gauche ; au-delà de 90 px elle part, sinon elle revient",
+   "duree_courbe": "départ 220 ms · retour 250 ms",
+   "durees_ms": [
+    220,
+    250
+   ],
+   "jetons": {
+    "220": "standard",
+    "250": "entrance"
+   },
+   "enchainement": "absence annulée : elle revient",
+   "reduit": "sans retour animé",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "SwipeToMark"
+   ],
+   "video": null
+  },
+  {
+   "spec": "RH · Présences ▸ Tableau de bord",
+   "id": "M1",
+   "fichier_spec": "spec « RH · Présences v2 » du 27 décembre 2026 — Tableau-Bord",
+   "maquette": "ui_kits/app/index.html#pre-dash",
+   "moment": "Arrivée",
+   "de_a": "fantômes ; les tuiles comptent jusqu’à leur valeur ; les cartes montent en cascade ; barres « Ce matin » et par catégorie de gauche à droite ; courbes tracées, puis leurs points éclosent ; colonnes et cases du calendrier en cascade",
+   "duree_courbe": "barres 800 ms (socle : 650) · courbes 1 200 ms · points 350 ms, 70 ms d’écart",
+   "durees_ms": [
+    650,
+    1200,
+    350,
+    70,
+    320,
+    22
+   ],
+   "jetons": {
+    "650": "DashboardMotion.bars",
+    "1200": "dashTrace",
+    "350": "hrPresDashDot",
+    "70": "hrPresDashDotStep",
+    "320": "hrPresFileDay",
+    "22": "hrPresFileDayStep"
+   },
+   "enchainement": "les points attendent la fin du tracé ; les cases suivent le rang de leur ligne",
+   "reduit": "tout posé d’emblée",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EteeloScrollReveal",
+    "ChartEntrance",
+    "DashFill",
+    "EtBloomScope / EtBloom",
+    "ResultsCascade"
+   ],
+   "video": null
+  },
+  {
+   "spec": "RH · Présences ▸ Tableau de bord",
+   "id": "M2",
+   "fichier_spec": "spec « RH · Présences v2 » du 27 décembre 2026 — Tableau-Bord",
+   "maquette": "ui_kits/app/index.html#pre-dash",
+   "moment": "Onglet",
+   "de_a": "la pastille glisse ; le panneau monte ; lignes en cascade et jauges qui se remplissent",
+   "duree_courbe": "pastille 380 ms · contenu 450 ms · lignes 26 ms (socle : 28)",
+   "durees_ms": [
+    380,
+    450,
+    28
+   ],
+   "jetons": {
+    "380": "tabCursor",
+    "450": "tabContent",
+    "28": "rowStagger"
+   },
+   "enchainement": "—",
+   "reduit": "sans glissement ni cascade",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "ResultsCascade",
+    "DashBar"
+   ],
+   "video": null
+  },
+  {
+   "spec": "RH · Présences ▸ Tableau de bord",
+   "id": "M3",
+   "fichier_spec": "spec « RH · Présences v2 » du 27 décembre 2026 — Tableau-Bord",
+   "maquette": "ui_kits/app/index.html#pre-dash",
+   "moment": "Période",
+   "de_a": "la pastille glisse ; tuiles recomptées ; la vue se rejoue",
+   "duree_courbe": "idem M2",
+   "durees_ms": [
+    380,
+    450
+   ],
+   "jetons": {
+    "380": "tabCursor",
+    "450": "tabContent"
+   },
+   "enchainement": "—",
+   "reduit": "idem M2",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "ResultsCount"
+   ],
+   "video": null
+  },
+  {
+   "spec": "RH · Présences ▸ Tableau de bord",
+   "id": "M4",
+   "fichier_spec": "spec « RH · Présences v2 » du 27 décembre 2026 — Tableau-Bord",
+   "maquette": "ui_kits/app/index.html#pre-dash",
+   "moment": "Survols",
+   "de_a": "colonne d’un jour : plus claire, s’élargit ; ligne du calendrier : fond bleuté, liseré gauche, l’œil se remplit ; ligne À traiter : fond et chevron qui avance",
+   "duree_courbe": "150–200 ms",
+   "durees_ms": [
+    180
+   ],
+   "jetons": {
+    "180": "medium"
+   },
+   "enchainement": "focus clavier : contour or doux",
+   "reduit": "sans élargissement",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EteeloColumnTableRow(hoverAccent)",
+    "EtFocusRing"
+   ],
+   "video": null
+  },
+  {
+   "spec": "RH · Présences ▸ Tableau de bord",
+   "id": "M5",
+   "fichier_spec": "spec « RH · Présences v2 » du 27 décembre 2026 — Tableau-Bord",
+   "maquette": "ui_kits/app/index.html#pre-dash",
+   "moment": "Fiche en fenêtre",
+   "de_a": "fond voilé ; la fenêtre monte ; les cases du mois éclosent ; la courbe des arrivées se trace",
+   "duree_courbe": "≈ 1,1 s au total",
+   "durees_ms": [
+    320,
+    22
+   ],
+   "jetons": {
+    "320": "hrPresFileDay",
+    "22": "hrPresFileDayStep"
+   },
+   "enchainement": "—",
+   "reduit": "sans éclosion",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EtRiseIn"
+   ],
+   "video": null
+  },
+  {
+   "spec": "RH · Présences ▸ Tableau de bord",
+   "id": "M7",
+   "fichier_spec": "spec « RH · Présences v2 » du 27 décembre 2026 — Tableau-Bord",
+   "maquette": "ui_kits/app/index.html#pre-dash",
+   "moment": "PDF",
+   "de_a": "« Préparation… » avec roue, puis « PDF prêt »",
+   "duree_courbe": "≈ 1 s (le temps du serveur)",
+   "durees_ms": [],
+   "jetons": {},
+   "enchainement": "annoncé au lecteur d’écran (liveRegion)",
+   "reduit": "sans roue",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EteeloExportStatusButton"
+   ],
+   "video": null
+  },
+  {
+   "spec": "RH · Présences ▸ Fiche individuelle",
+   "id": "M1",
+   "fichier_spec": "spec « RH · Présences v2 » du 27 décembre 2026 — Fiche-Individuelle",
+   "maquette": "ui_kits/app/index.html#pre-fiche",
+   "moment": "Arrivée",
+   "de_a": "fantômes ; tuiles ; lignes en cascade ; les anneaux se tracent ; les barres se remplissent",
+   "duree_courbe": "anneaux 900 ms (socle : 1 200) · barres 650 ms · lignes 35 ms (socle : 30)",
+   "durees_ms": [
+    1200,
+    650,
+    30
+   ],
+   "jetons": {
+    "1200": "DashboardMotion.ring",
+    "650": "DashboardMotion.bars",
+    "30": "cascadeStep"
+   },
+   "enchainement": "—",
+   "reduit": "posé d’emblée",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "DashboardArrival",
+    "EtRiseIn",
+    "PresenceShareBar(fill)"
+   ],
+   "video": null
+  },
+  {
+   "spec": "RH · Présences ▸ Fiche individuelle",
+   "id": "M2",
+   "fichier_spec": "spec « RH · Présences v2 » du 27 décembre 2026 — Fiche-Individuelle",
+   "maquette": "ui_kits/app/index.html#pre-fiche",
+   "moment": "Tri",
+   "de_a": "la liste se rejoue dans le nouvel ordre, en cascade, anneaux retracés ; au téléphone aussi",
+   "duree_courbe": "≈ 600 ms",
+   "durees_ms": [
+    30
+   ],
+   "jetons": {
+    "30": "cascadeStep"
+   },
+   "enchainement": "le sens du tri se lit dans l’en-tête",
+   "reduit": "réordonné sans glissement",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EtRiseIn (clé de liste)"
+   ],
+   "video": null
+  },
+  {
+   "spec": "RH · Présences ▸ Fiche individuelle",
+   "id": "M3",
+   "fichier_spec": "spec « RH · Présences v2 » du 27 décembre 2026 — Fiche-Individuelle",
+   "maquette": "ui_kits/app/index.html#pre-fiche",
+   "moment": "Tuile",
+   "de_a": "survol : la tuile monte de 2 px avec une ombre ; toucher : elle s’allume, la liste se rejoue",
+   "duree_courbe": "180 ms",
+   "durees_ms": [
+    180
+   ],
+   "jetons": {
+    "180": "medium"
+   },
+   "enchainement": "focus clavier : contour or doux",
+   "reduit": "sans montée",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EtHoverLift(lift: 2)"
+   ],
+   "video": null
+  },
+  {
+   "spec": "RH · Présences ▸ Fiche individuelle",
+   "id": "M4",
+   "fichier_spec": "spec « RH · Présences v2 » du 27 décembre 2026 — Fiche-Individuelle",
+   "maquette": "ui_kits/app/index.html#pre-fiche",
+   "moment": "Fiche en fenêtre",
+   "de_a": "fond voilé, la fenêtre monte ; l’anneau se trace ; les cases du mois éclosent ; la courbe des arrivées se trace ; agent suivant : la fiche se rejoue",
+   "duree_courbe": "cases 320 ms, 22 ms d’écart · courbe 1 100 ms (socle : 1 200)",
+   "durees_ms": [
+    320,
+    22,
+    1200
+   ],
+   "jetons": {
+    "320": "hrPresFileDay",
+    "22": "hrPresFileDayStep",
+    "1200": "dashTrace"
+   },
+   "enchainement": "le nom de l’agent suivant est annoncé (liveRegion)",
+   "reduit": "sans éclosion ni tracé",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EtRiseIn"
+   ],
+   "video": null
+  },
+  {
+   "spec": "RH · Présences ▸ Fiche individuelle",
+   "id": "M5",
+   "fichier_spec": "spec « RH · Présences v2 » du 27 décembre 2026 — Fiche-Individuelle",
+   "maquette": "ui_kits/app/index.html#pre-fiche",
+   "moment": "Vue annuelle",
+   "de_a": "la pastille glisse ; les cases de la carte de chaleur éclosent une à une",
+   "duree_courbe": "cases 400 ms, 22 ms d’écart",
+   "durees_ms": [
+    400,
+    22
+   ],
+   "jetons": {
+    "400": "hrPresFileHeat",
+    "22": "hrPresFileDayStep"
+   },
+   "enchainement": "les cases suivent le rang de leur ligne",
+   "reduit": "sans éclosion",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EtBloomScope / EtBloom"
+   ],
+   "video": null
+  },
+  {
+   "spec": "RH · Présences ▸ Fiche individuelle",
+   "id": "M6",
+   "fichier_spec": "spec « RH · Présences v2 » du 27 décembre 2026 — Fiche-Individuelle",
+   "maquette": "ui_kits/app/index.html#pre-fiche",
+   "moment": "Survol d’une ligne",
+   "de_a": "fond terre cuite pâle, l’œil se remplit en bleu et grossit",
+   "duree_courbe": "200 ms (socle : 180)",
+   "durees_ms": [
+    180
+   ],
+   "jetons": {
+    "180": "medium"
+   },
+   "enchainement": "focus clavier : contour or doux",
+   "reduit": "sans grossissement",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EteeloRowEyeButton"
+   ],
+   "video": null
+  },
+  {
+   "spec": "RH · Présences ▸ Récapitulatif pour la paie",
+   "id": "M1",
+   "fichier_spec": "spec « RH · Présences v2 » du 27 décembre 2026 — Recap-Paie",
+   "maquette": "ui_kits/app/index.html#pre-recap",
+   "moment": "Arrivée",
+   "de_a": "fantômes ; l’équation arrive et ses montants comptent ; les étapes se placent, l’étape en cours pulse (halo or) ; lignes en cascade ; barres de présence qui se remplissent",
+   "duree_courbe": "montants 750 ms · pulsation 1 800 ms en boucle · barres 700 ms",
+   "durees_ms": [
+    750,
+    1800,
+    700
+   ],
+   "jetons": {
+    "750": "hrPresRecapCount",
+    "1800": "pulse",
+    "700": "hrPresRecapFill"
+   },
+   "enchainement": "—",
+   "reduit": "montants posés, sans pulsation",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EtCountUp",
+    "DashboardArrival"
+   ],
+   "video": null
+  },
+  {
+   "spec": "RH · Présences ▸ Récapitulatif pour la paie",
+   "id": "M2",
+   "fichier_spec": "spec « RH · Présences v2 » du 27 décembre 2026 — Recap-Paie",
+   "maquette": "ui_kits/app/index.html#pre-recap",
+   "moment": "Retenir",
+   "de_a": "la ligne quitte la liste, message « Retenue confirmée »",
+   "duree_courbe": "—",
+   "durees_ms": [],
+   "jetons": {},
+   "enchainement": "message annoncé",
+   "reduit": "la ligne disparaît aussitôt",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "RecapLeavingRows"
+   ],
+   "video": null
+  },
+  {
+   "spec": "RH · Présences ▸ Récapitulatif pour la paie",
+   "id": "M3",
+   "fichier_spec": "spec « RH · Présences v2 » du 27 décembre 2026 — Recap-Paie",
+   "maquette": "ui_kits/app/index.html#pre-recap",
+   "moment": "Étape franchie",
+   "de_a": "la pastille devient une coche verte (éclosion), le trait se remplit, l’étape suivante s’ouvre et pulse",
+   "duree_courbe": "éclosion 350 ms",
+   "durees_ms": [
+    350
+   ],
+   "jetons": {
+    "350": "modeSwitch"
+   },
+   "enchainement": "l’étape ouverte est annoncée (liveRegion)",
+   "reduit": "sans éclosion ni pulsation",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "EtStepSwitcher",
+    "EtResize"
+   ],
+   "video": null
+  },
+  {
+   "spec": "RH · Présences ▸ Récapitulatif pour la paie",
+   "id": "M4",
+   "fichier_spec": "spec « RH · Présences v2 » du 27 décembre 2026 — Recap-Paie",
+   "maquette": "ui_kits/app/index.html#pre-recap",
+   "moment": "Clôture et envoi",
+   "de_a": "« Verrouillage du mois… » puis « Mois clôturé » ; la fenêtre se ferme ; carte d’envoi : hors ligne « en attente du réseau », en ligne une enveloppe vole vers la Paie en boucle, puis « transmis »",
+   "duree_courbe": "verrouillage : le temps de l’écriture · vol 1 600 ms en boucle",
+   "durees_ms": [
+    1600
+   ],
+   "jetons": {
+    "1600": "hrPresRecapFlight"
+   },
+   "enchainement": "l’état de l’envoi est annoncé (liveRegion)",
+   "reduit": "sans vol",
+   "ecart_a_trancher": false,
+   "motifs_flutter": [
+    "RecapFlight"
+   ],
+   "video": null
   }
  ]
 }
