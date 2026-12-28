@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
+import 'package:school_app_flutter/features/schedule/data/timetable/pending_draft_gesture.dart';
 import 'package:school_app_flutter/features/schedule/data/timetable/timetable_dao.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/timetable/class_timetable.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/weekday.dart';
@@ -70,11 +71,11 @@ class TimetableDraftDao {
       where: 'classroom_id = ?',
       whereArgs: [classroomId],
     );
-    final clock = _nextClock(rows, nowMs);
     // Un abandon encore en attente part AVANT ce nouveau brouillon : sinon le
     // serveur ferait du nouveau l'alias de l'ancien, resté ouvert (A9).
-    final restart =
-        rows.isNotEmpty && rows.first['pending_gesture'] == _abandonGesture;
+    final gesture = PendingDraftGesture.fromRow(
+      rows.firstOrNull,
+    ).starting(draftId);
     if (rows.isEmpty) {
       await txn.insert(_headers, {
         'id': 'local:$classroomId',
@@ -84,19 +85,11 @@ class TimetableDraftDao {
         'synced_at': nowMs,
       });
     }
-    await txn.update(
-      _headers,
-      {
-        'pending_gesture': restart ? _restartGesture : _startGesture,
-        'pending_draft_id': draftId,
-        'pending_abandon_draft_id': restart
-            ? rows.first['pending_draft_id']
-            : null,
-        'pending_clock': clock,
-        'sync_error_code': null,
-      },
-      where: 'classroom_id = ?',
-      whereArgs: [classroomId],
+    await _writeGesture(
+      txn,
+      classroomId,
+      gesture,
+      clock: _nextClock(rows, nowMs),
     );
     for (final cell in published) {
       final copy = _asDraft(cell, draftId);
@@ -164,42 +157,47 @@ class TimetableDraftDao {
       where: 'classroom_id = ?',
       whereArgs: [classroomId],
     );
-    final pending = rows.firstOrNull?['pending_gesture'];
-    final pendingDraft = rows.firstOrNull?['pending_draft_id'];
-    // Un brouillon jamais envoyé s'abandonne sur l'appareil seul : rien à
-    // dire au serveur (ni START ni ABANDON). Un RESTART redevient l'abandon
-    // de l'ancien brouillon, qui seul reste à envoyer.
-    final Map<String, Object?> values = switch (pending) {
-      _startGesture when pendingDraft == draftId => {
-        'pending_gesture': null,
-        'pending_draft_id': null,
-        'pending_clock': null,
-      },
-      _restartGesture when pendingDraft == draftId => {
-        'pending_gesture': _abandonGesture,
-        'pending_draft_id': rows.first['pending_abandon_draft_id'],
-        'pending_abandon_draft_id': null,
-      },
-      _ => {
-        'pending_gesture': _abandonGesture,
-        'pending_draft_id': draftId,
-        'pending_abandon_draft_id': null,
-        'pending_clock': _nextClock(rows, nowMs),
-      },
-    };
-    await txn.update(
-      _headers,
-      {...values, 'sync_error_code': null},
-      where: 'classroom_id = ?',
-      whereArgs: [classroomId],
+    // Un brouillon jamais envoyé s'abandonne sur l'appareil seul ; un
+    // « commencer » parti sans réponse sera d'abord éclairci.
+    await _writeGesture(
+      txn,
+      classroomId,
+      PendingDraftGesture.fromRow(rows.firstOrNull).abandoning(draftId),
+      clock: _nextClock(rows, nowMs),
     );
   }
 
-  static const _startGesture = 'START';
-  static const _abandonGesture = 'ABANDON';
+  /// Écrit ce que l'en-tête doit encore dire ; rien à dire : ni geste ni
+  /// horloge. [more] : ce que le serveur vient d'apprendre.
+  static Future<void> _writeGesture(
+    DatabaseExecutor txn,
+    String classroomId,
+    PendingDraftGesture gesture, {
+    int? clock,
+    String? errorCode,
+    Map<String, Object?> more = const {},
+  }) => txn.update(
+    _headers,
+    {
+      ...gesture.toRow(),
+      if (gesture.isEmpty) 'pending_clock': null else 'pending_clock': ?clock,
+      'sync_error_code': errorCode,
+      ...more,
+    },
+    where: 'classroom_id = ?',
+    whereArgs: [classroomId],
+  );
 
-  /// Un abandon (de `draft_id`) suivi d'un commencer (`pending_draft_id`).
-  static const _restartGesture = 'RESTART';
+  static Future<PendingDraftGesture> _gestureOf(
+    DatabaseExecutor txn,
+    String classroomId,
+  ) async => PendingDraftGesture.fromRow(
+    (await txn.query(
+      _headers,
+      where: 'classroom_id = ?',
+      whereArgs: [classroomId],
+    )).firstOrNull,
+  );
 
   /// L'horloge d'un geste d'en-tête, monotone : jamais en deçà du geste
   /// précédent, même horloge de tablette reculée.
@@ -211,55 +209,66 @@ class TimetableDraftDao {
   /// Le plafond d'un lot côté serveur, tous gestes confondus.
   static const int batchMax = 400;
 
-  /// Les gestes à envoyer, classe par classe : commencer, puis les cases dans
-  /// l'ordre des horloges, puis abandonner — [batchMax] au plus, commencer et
-  /// abandonner compris ; le reste part au lot suivant.
-  Future<List<DraftGesture>> pending({int limit = batchMax}) async {
-    final restarts = <String, DraftGesture>{};
-    final starts = <String, DraftGesture>{};
-    final abandons = <String, DraftGesture>{};
-    for (final h in await _db.query(
+  /// Le lot qui part : [pending], ses « commencer » marqués partis dans la même
+  /// transaction. Un abandon fait ensuite sait que le serveur les a peut-être.
+  Future<List<DraftGesture>> takeBatch() => _db.transaction((txn) async {
+    final batch = await _pendingOf(txn, batchMax);
+    for (final g in batch.whereType<StartGesture>()) {
+      final gesture = await _gestureOf(txn, g.classroomId);
+      if (gesture.start != g.draftId || gesture.sent) continue;
+      await txn.update(
+        _headers,
+        gesture.sending().toRow(),
+        where: 'classroom_id = ?',
+        whereArgs: [g.classroomId],
+      );
+    }
+    return batch;
+  });
+
+  /// Les gestes à envoyer, classe par classe : fermer, commencer, puis les
+  /// cases dans l'ordre des horloges — [batchMax] au plus, en-têtes compris ;
+  /// le reste part au lot suivant.
+  Future<List<DraftGesture>> pending({int limit = batchMax}) =>
+      _pendingOf(_db, limit);
+
+  static Future<List<DraftGesture>> _pendingOf(
+    DatabaseExecutor db,
+    int limit,
+  ) async {
+    final byClass = <String, List<DraftGesture>>{};
+    final waiting = <String>{};
+    for (final h in await db.query(
       _headers,
       where: 'pending_gesture IS NOT NULL',
     )) {
       final classroom = h['classroom_id']! as String;
-      final draft = h['pending_draft_id']! as String;
       final clock = (h['pending_clock'] as int?) ?? 0;
-      switch (h['pending_gesture']) {
-        case _startGesture:
-          starts[classroom] = StartGesture(draft, classroom, clock);
-        case _restartGesture:
-          final old = h['pending_abandon_draft_id']! as String;
-          restarts[classroom] = AbandonGesture(old, classroom, clock);
-          starts[classroom] = StartGesture(draft, classroom, clock);
-        default:
-          abandons[classroom] = AbandonGesture(draft, classroom, clock);
-      }
+      final gesture = PendingDraftGesture.fromRow(h);
+      if (gesture.waits) waiting.add(classroom);
+      byClass[classroom] = [
+        for (final c in gesture.closings)
+          c.unsure
+              ? StartGesture(c.id, classroom, clock)
+              : AbandonGesture(c.id, classroom, clock),
+        if (gesture.start case final start? when !gesture.waits)
+          StartGesture(start, classroom, clock),
+      ];
     }
-    final cells = await _db.query(
+    final headers = byClass.values.fold(0, (n, g) => n + g.length);
+    final cells = await db.query(
       _cells,
       where: 'sync_status = ? AND status = ?',
       whereArgs: [_pending, TimetableCellStatus.draft.wire],
       orderBy: 'classroom_id, client_updated_at, id',
-      limit: math.max(
-        0,
-        limit - restarts.length - starts.length - abandons.length,
-      ),
+      limit: math.max(0, limit - headers),
     );
-    final byClass = <String, List<DraftGesture>>{};
     for (final r in cells) {
       final cell = TimetableDao.cellOf(r);
+      if (waiting.contains(cell.classroomId)) continue;
       byClass.putIfAbsent(cell.classroomId, () => []).add(CellGesture(cell));
     }
-    final classrooms = {...starts.keys, ...byClass.keys, ...abandons.keys};
-    return [
-      for (final c in classrooms) ...[
-        ?restarts[c],
-        ?starts[c],
-        ...?byClass[c],
-        ?abandons[c],
-      ],
-    ];
+    return [for (final gestures in byClass.values) ...gestures];
   }
 
   Future<bool> hasPending(String classroomId) async {
@@ -283,20 +292,33 @@ class TimetableDraftDao {
 
   /// START accusé : le brouillon prend son id canonique (A9 : un id inconnu
   /// devient l'alias du brouillon ouvert) ; ses cases locales le suivent.
+  /// Abandonné depuis son départ, il est abandonné au serveur s'il y a ouvert le
+  /// sien ; devenu l'alias du brouillon d'un autre, il n'y a rien à fermer.
   Future<void> startApplied(StartGesture g, {String? canonicalDraftId}) async {
     final canonical = canonicalDraftId ?? g.draftId;
     await _db.transaction((txn) async {
-      await txn.update(
-        _headers,
-        {
-          'pending_gesture': null,
-          'pending_draft_id': null,
-          'pending_abandon_draft_id': null,
-          'pending_clock': null,
-          'draft_id': canonical,
-        },
-        where: 'classroom_id = ? AND pending_gesture = ? AND pending_clock = ?',
-        whereArgs: [g.classroomId, _startGesture, g.clock],
+      final gesture = await _gestureOf(txn, g.classroomId);
+      if (gesture.closes(g.draftId)) {
+        final own = canonical == g.draftId;
+        final next = own
+            ? gesture.confirmed(g.draftId)
+            : gesture.closed(g.draftId);
+        await _writeGesture(
+          txn,
+          g.classroomId,
+          next,
+          more: own ? const {} : {'draft_id': canonical},
+        );
+        return;
+      }
+      // Un abandon qui devait passer avant n'a pas eu de résultat : tout se
+      // rejoue.
+      if (gesture.start != g.draftId || gesture.closings.isNotEmpty) return;
+      await _writeGesture(
+        txn,
+        g.classroomId,
+        gesture.started(),
+        more: {'draft_id': canonical},
       );
       if (canonical == g.draftId) return;
       // Alias (A9) : seuls les gestes de l'appareil suivent le brouillon
@@ -333,78 +355,51 @@ class TimetableDraftDao {
   }
 
   Future<void> abandonApplied(AbandonGesture g) => _db.transaction((txn) async {
+    final gesture = await _gestureOf(txn, g.classroomId);
+    if (!gesture.closes(g.draftId)) return;
+    await _writeGesture(txn, g.classroomId, gesture.closed(g.draftId));
+    // Un autre brouillon a pu descendre depuis : lui reste ouvert.
     await txn.update(
       _headers,
-      {
-        'pending_gesture': null,
-        'pending_draft_id': null,
-        'pending_clock': null,
-        'draft_id': null,
-      },
-      where: 'classroom_id = ? AND pending_gesture = ? AND pending_clock = ?',
-      whereArgs: [g.classroomId, _abandonGesture, g.clock],
+      {'draft_id': null},
+      where: 'classroom_id = ? AND draft_id = ?',
+      whereArgs: [g.classroomId, g.draftId],
     );
-    await _restartToStart(txn, g);
   });
 
-  /// L'abandon d'un RESTART est réglé (accusé, ou refusé : l'ancien
-  /// brouillon est déjà fini) — reste le commencer.
-  static Future<void> _restartToStart(DatabaseExecutor txn, AbandonGesture g) =>
-      txn.update(
-        _headers,
-        {'pending_gesture': _startGesture, 'pending_abandon_draft_id': null},
-        where:
-            'classroom_id = ? AND pending_gesture = ? AND pending_clock = ? '
-            'AND pending_abandon_draft_id = ?',
-        whereArgs: [g.classroomId, _restartGesture, g.clock, g.draftId],
-      );
-
+  /// Un refus règle le geste. Son code ne se garde que s'il ne reste rien à
+  /// dire : un abandon refusé (l'ancien brouillon est déjà fini) laisse passer
+  /// le commencer qui le suit, et un « commencer » abandonné n'a plus à parler.
   Future<void> gestureRejected(DraftGesture g, String? code) async {
-    if (g is AbandonGesture) {
-      final moved = await _db.transaction((txn) async {
-        final rows = await txn.query(
-          _headers,
-          columns: ['pending_gesture'],
-          where: 'classroom_id = ? AND pending_clock = ?',
-          whereArgs: [g.classroomId, g.clock],
-        );
-        if (rows.firstOrNull?['pending_gesture'] != _restartGesture) {
-          return false;
-        }
-        await _restartToStart(txn, g);
-        return true;
-      });
-      if (moved) return;
+    if (g is CellGesture) {
+      await _db.update(
+        _cells,
+        {
+          'sync_status': RecordSyncState.failed.dbValue,
+          'sync_error_code': code,
+        },
+        where: 'id = ? AND client_updated_at = ? AND sync_status = ?',
+        whereArgs: [g.cell.id, g.clock, _pending],
+      );
+      return;
     }
-    await _rejected(g, code);
+    await _db.transaction((txn) async {
+      final gesture = await _gestureOf(txn, g.classroomId);
+      final closing = gesture.closes(g.draftId);
+      if (!closing && (g is! StartGesture || gesture.start != g.draftId)) {
+        return;
+      }
+      final next = closing ? gesture.closed(g.draftId) : gesture.started();
+      await _writeGesture(
+        txn,
+        g.classroomId,
+        next,
+        errorCode: next.isEmpty && !(closing && g is StartGesture)
+            ? code
+            : null,
+      );
+    });
   }
-
-  Future<void> _rejected(DraftGesture g, String? code) => g is CellGesture
-      ? _db.update(
-          _cells,
-          {
-            'sync_status': RecordSyncState.failed.dbValue,
-            'sync_error_code': code,
-          },
-          where: 'id = ? AND client_updated_at = ? AND sync_status = ?',
-          whereArgs: [g.cell.id, g.clock, _pending],
-        )
-      : _db.update(
-          _headers,
-          {
-            'pending_gesture': null,
-            'pending_draft_id': null,
-            'pending_clock': null,
-            'sync_error_code': code,
-          },
-          where:
-              'classroom_id = ? AND pending_clock = ? AND pending_gesture = ?',
-          whereArgs: [
-            g.classroomId,
-            g.clock,
-            g is StartGesture ? _startGesture : _abandonGesture,
-          ],
-        );
 
   /// CELL APPLIED ou SUPERSEDED : l'état du serveur, s'il est rendu.
   Future<void> cellApplied(

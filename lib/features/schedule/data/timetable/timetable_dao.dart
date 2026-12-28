@@ -1,5 +1,6 @@
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
 import 'package:school_app_flutter/features/schedule/data/timetable/timetable_wire.dart';
+import 'package:school_app_flutter/features/schedule/data/timetable/pending_draft_gesture.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/timetable/class_timetable.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/weekday.dart';
 import 'package:school_app_flutter/features/schedule/domain/services/slot_overlap.dart';
@@ -47,43 +48,65 @@ class TimetableDao {
   /// Un en-tête descendu remplace la ligne de sa classe (et la ligne locale
   /// `local:<classe>` d'une classe jamais publiée), **en gardant** un geste de
   /// brouillon encore en attente sur l'appareil.
+  ///
+  /// [seesDrafts] faux : le compte n'a pas droit aux brouillons, le serveur les
+  /// tait. Sur une tablette partagée, celui que la direction a déjà reçu reste
+  /// alors tel quel, révision comprise : son propre tirage le mettra à jour.
   Future<int> applyHeaders(
     List<PulledTimetableRow<ClassTimetableHeader>> rows,
-    int nowMs,
-  ) async {
+    int nowMs, {
+    bool seesDrafts = true,
+  }) async {
     final db = _db;
     for (final row in rows) {
       // Lire le geste gardé, effacer, réécrire : d'un seul tenant, sinon un
       // « commencer » posé entre deux étapes serait perdu.
       if (db is Database) {
-        await db.transaction((txn) => _applyHeader(txn, row, nowMs));
+        await db.transaction(
+          (txn) => _applyHeader(txn, row, nowMs, seesDrafts: seesDrafts),
+        );
       } else {
-        await _applyHeader(db, row, nowMs);
+        await _applyHeader(db, row, nowMs, seesDrafts: seesDrafts);
       }
     }
     return rows.length;
   }
 
+  static const _gestureColumns = [
+    'pending_gesture',
+    'pending_draft_id',
+    'pending_abandon_draft_id',
+    'pending_clock',
+    'sync_error_code',
+  ];
+
+  static const _draftColumns = [
+    'draft_id',
+    'draft_updated_at',
+    'draft_updated_by_name',
+    'draft_updated_by_role',
+    'revision',
+  ];
+
   static Future<void> _applyHeader(
     DatabaseExecutor db,
     PulledTimetableRow<ClassTimetableHeader> row,
-    int nowMs,
-  ) async {
+    int nowMs, {
+    required bool seesDrafts,
+  }) async {
     {
       final h = row.value;
-      final kept = await db.query(
+      final before = (await db.query(
         headers,
-        columns: [
-          'pending_gesture',
-          'pending_draft_id',
-          'pending_abandon_draft_id',
-          'pending_clock',
-          'sync_error_code',
-        ],
-        where: 'classroom_id = ? AND pending_gesture IS NOT NULL',
+        where: 'classroom_id = ?',
         whereArgs: [h.classroomId],
         limit: 1,
-      );
+      )).firstOrNull;
+      final kept = [
+        if (before?['pending_gesture'] != null) ..._gestureColumns,
+        if (!seesDrafts && h.draftId == null && before?['draft_id'] != null)
+          ..._draftColumns,
+      ];
       await db.delete(
         headers,
         where: 'classroom_id = ? OR id = ?',
@@ -103,7 +126,7 @@ class TimetableDao {
         'draft_updated_by_name': h.draftUpdatedBy?.name,
         'draft_updated_by_role': h.draftUpdatedBy?.role,
         'revision': h.revision,
-        if (kept.isNotEmpty) ...kept.first,
+        for (final column in kept) column: before![column],
         'server_updated_at': row.serverUpdatedAtMs,
         'synced_at': nowMs,
       });
@@ -218,11 +241,8 @@ class TimetableDao {
         AND c.sync_status <> ?
         AND k.academic_year_id =
             (SELECT academic_year_id FROM ref_classrooms WHERE id = ?)
-        AND (c.status = ? OR c.draft_id = CASE
-              WHEN h.pending_gesture IN ('START', 'RESTART')
-                THEN h.pending_draft_id
-              WHEN h.pending_gesture = 'ABANDON' THEN NULL
-              ELSE h.draft_id END)
+        AND (c.status = ?
+             OR c.draft_id = ${PendingDraftGesture.shownDraftSql})
       ''',
       [
         classroomId,
@@ -257,12 +277,6 @@ class TimetableDao {
   /// Le brouillon que l'écran montre tient compte d'un geste en attente :
   /// un « commencer » ouvre son brouillon, un « abandonner » le ferme.
   static ClassTimetableHeader _headerOf(Map<String, Object?> r) {
-    final pending = r['pending_gesture'] as String?;
-    final draftId = switch (pending) {
-      'START' || 'RESTART' => r['pending_draft_id'] as String?,
-      'ABANDON' => null,
-      _ => r['draft_id'] as String?,
-    };
     return ClassTimetableHeader(
       id: r['id']! as String,
       classroomId: r['classroom_id']! as String,
@@ -270,7 +284,7 @@ class TimetableDao {
       publishedVersion: r['published_version'] as int?,
       publishedAt: DateTime.tryParse((r['published_at'] as String?) ?? ''),
       publishedBy: _actor(r['published_by_name'], r['published_by_role']),
-      draftId: draftId,
+      draftId: PendingDraftGesture.shownDraftOf(r),
       draftUpdatedAt: DateTime.tryParse(
         (r['draft_updated_at'] as String?) ?? '',
       ),
@@ -279,7 +293,7 @@ class TimetableDao {
         r['draft_updated_by_role'],
       ),
       revision: (r['revision'] as int?) ?? 0,
-      pendingGesture: pending,
+      pendingGesture: r['pending_gesture'] as String?,
       errorCode: r['sync_error_code'] as String?,
     );
   }

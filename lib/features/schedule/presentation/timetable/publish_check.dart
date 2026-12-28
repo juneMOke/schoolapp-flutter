@@ -6,13 +6,18 @@ import 'package:school_app_flutter/features/schedule/presentation/timetable/time
 /// Un cours dont les heures placées ne sont pas celles prévues.
 typedef VolumeLine = ({String course, int placed, int planned});
 
-/// Ce qu'un brouillon dit au moment de publier. Conflits, séances hors
-/// programme et cases refusées retiennent la publication, comme le hors ligne
-/// et un envoi en attente ; un volume incomplet ne la retient pas.
+/// Ce qu'un brouillon dit au moment de publier. Un brouillon vide, un conflit,
+/// un contrôle des conflits indisponible, une séance hors programme ou une case
+/// refusée retiennent la publication, comme le hors ligne et un envoi en
+/// attente ; un volume incomplet ne la retient pas.
 class PublishCheck {
   final int sessions;
   final int teachers;
   final int conflicts;
+
+  /// Les autres classes sont-elles connues ? Sinon, « aucun conflit » ne se dit
+  /// pas.
+  final bool conflictsKnown;
   final int outOfProgramme;
   final int rejected;
   final bool pending;
@@ -25,6 +30,7 @@ class PublishCheck {
     required this.sessions,
     required this.teachers,
     required this.conflicts,
+    required this.conflictsKnown,
     required this.outOfProgramme,
     required this.rejected,
     required this.pending,
@@ -48,6 +54,7 @@ class PublishCheck {
       sessions: placed.length,
       teachers: {for (final c in placed) ?c.teacherId}.length,
       conflicts: DraftConflicts.of(view).length,
+      conflictsKnown: view.othersKnown,
       outOfProgramme: TimetableMarks.outOfProgramme(view).length,
       rejected: TimetableMarks.rejected(view).length,
       pending: view.hasPending,
@@ -64,5 +71,11 @@ class PublishCheck {
   }
 
   bool get blocked =>
-      conflicts > 0 || outOfProgramme > 0 || rejected > 0 || pending || !online;
+      sessions == 0 ||
+      !conflictsKnown ||
+      conflicts > 0 ||
+      outOfProgramme > 0 ||
+      rejected > 0 ||
+      pending ||
+      !online;
 }

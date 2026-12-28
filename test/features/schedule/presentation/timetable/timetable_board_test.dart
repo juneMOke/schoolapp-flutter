@@ -1,6 +1,10 @@
+import 'dart:async';
 import 'dart:ui' show PointerDeviceKind;
 
+import 'package:bloc_test/bloc_test.dart';
+import 'package:dartz/dartz.dart' show Right, unit;
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/features/schedule/data/timetable/timetable_editor.dart';
@@ -10,12 +14,14 @@ import 'package:school_app_flutter/features/schedule/presentation/timetable/bloc
 import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/class_session_chip.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/popins/session_popin.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/popins/slot_popin.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/published_notice.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/states/timetable_skeleton.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/suspended_slot.dart';
 import 'package:school_app_flutter/features/schedule/presentation/widgets/schedule_grid_marks.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/agenda/agenda_hero_parts.dart';
 
 import '../../../../helpers/capture_bench.dart';
+import 'support/live_timetable.dart' show redraft;
 import 'support/timetable_bench.dart';
 import 'support/timetable_samples.dart';
 
@@ -305,7 +311,33 @@ void main() {
 
     testWidgets('publier : l’avertissement ne retient pas, puis le communiqué '
         'est proposé, jamais envoyé', (tester) async {
-      final cubit = await open(tester, sampleState(draft8b()));
+      final cubit = timetableCubit(sampleState(draft8b()));
+      final states = StreamController<ClassTimetableState>.broadcast();
+      addTearDown(states.close);
+      whenListen(cubit, states.stream, initialState: cubit.state);
+      // Publié, le brouillon devient la version publiée.
+      when(cubit.publish).thenAnswer((_) async {
+        states.add(
+          sampleState(
+            redraft(
+              draft8b(),
+              draftId: null,
+              draft: const [],
+              publishedVersion: 1,
+            ),
+          ),
+        );
+        return const Right(unit);
+      });
+      await CaptureBench.pump(
+        tester,
+        BlocBuilder<ClassTimetableCubit, ClassTimetableState>(
+          bloc: cubit,
+          builder: (context, _) => timetableScreen(cubit),
+        ),
+        size: const Size(1280, 1800),
+      );
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Publier').last);
       await tester.pumpAndSettle();
       expect(find.text('10 cours aux volumes non conformes'), findsOneWidget);
@@ -313,6 +345,8 @@ void main() {
       await tester.tap(find.text('Publier').last);
       await tester.pumpAndSettle(const Duration(milliseconds: 200));
       verify(cubit.publish).called(1);
+      expect(find.byType(PublishedNotice), findsOneWidget);
+      expect(find.textContaining('notifié'), findsNothing);
     });
 
     testWidgets('hors ligne, la publication dit pourquoi elle attend', (

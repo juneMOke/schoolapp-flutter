@@ -24,6 +24,9 @@ class ClassDayRow extends StatelessWidget {
   final AcademicsClassVisual? tone;
   final String? domain;
   final bool compact;
+
+  /// Ce qui ne va pas dans la séance (« Conflit avec 7e B »).
+  final String? alert;
   final bool now;
   final bool dimmed;
   final VoidCallback? onOpen;
@@ -35,6 +38,7 @@ class ClassDayRow extends StatelessWidget {
     required this.tone,
     required this.domain,
     required this.compact,
+    this.alert,
     this.now = false,
     this.dimmed = false,
     this.onOpen,
@@ -98,6 +102,7 @@ class ClassDayRow extends StatelessWidget {
                           tone: tone,
                           domain: domain,
                           compact: compact,
+                          alert: alert,
                           now: now,
                           onOpen: onOpen,
                         ),

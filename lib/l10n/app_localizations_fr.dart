@@ -29274,6 +29274,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get agdTtConflictsNone => 'aucun enseignant en double';
 
   @override
+  String get agdTtConflictsUnavailable => 'contrôle indisponible';
+
+  @override
+  String get agdTtConflictsUnknown =>
+      'Le contrôle des conflits est indisponible : la publication attend que les autres classes soient chargées.';
+
+  @override
   String get agdTtSearch => 'Chercher une classe';
 
   @override

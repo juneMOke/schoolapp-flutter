@@ -13,7 +13,7 @@ class ShownWeek {
   final Map<Weekday, DateTime> dates;
   final Map<Weekday, ScheduleClosedDay> closedDays;
 
-  /// `null` hors de la semaine en cours, et un jour sans cours.
+  /// `null` hors de la semaine en cours ou de l'année, et un jour sans cours.
   final Weekday? today;
   final int? clockMinute;
   final TimetableNow? now;
@@ -39,7 +39,8 @@ class ShownWeek {
     required AppLocalizations l10n,
   }) {
     final closed = TimetableMarks.closedDays(state.calendar, l10n);
-    final weekday = monday == thisWeek
+    final weekday =
+        monday == thisWeek && !(state.calendar?.isOutOfYear(wallClock) ?? false)
         ? CurrentSession.weekdayOf(wallClock)
         : null;
     final today = closed.containsKey(weekday) ? null : weekday;

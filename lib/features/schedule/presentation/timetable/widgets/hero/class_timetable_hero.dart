@@ -17,7 +17,9 @@ class ClassTimetableHero extends StatelessWidget {
   /// `null` tant que la classe n'est pas lue.
   final ClassTimetableView? view;
   final bool draft;
-  final int conflicts;
+
+  /// `null` : les autres classes sont inconnues, le contrôle est impossible.
+  final int? conflicts;
 
   /// La tuile « Aujourd'hui », en consultation seulement.
   final TodayFacts? today;

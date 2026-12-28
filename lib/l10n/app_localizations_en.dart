@@ -28992,6 +28992,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agdTtConflictsNone => 'no teacher double-booked';
 
   @override
+  String get agdTtConflictsUnavailable => 'check unavailable';
+
+  @override
+  String get agdTtConflictsUnknown =>
+      'Conflict checks are unavailable: publishing waits until the other classes are loaded.';
+
+  @override
   String get agdTtSearch => 'Find a class';
 
   @override

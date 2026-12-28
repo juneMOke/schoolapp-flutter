@@ -106,6 +106,7 @@ void main() {
     var version = 3;
     when(() => reader.classOptions()).thenAnswer((_) async => [option]);
     when(() => reader.cycles()).thenAnswer((_) async => const []);
+    when(() => reader.everPulled()).thenAnswer((_) async => true);
     when(() => reader.load(option)).thenAnswer((_) async => viewAt(version));
     when(() => coordinator.pullSubset(any())).thenAnswer((_) async {
       version = 4;
@@ -153,6 +154,7 @@ void main() {
       editor = _Editor();
       when(() => reader.classOptions()).thenAnswer((_) async => sampleClasses);
       when(() => reader.cycles()).thenAnswer((_) async => sampleCycles);
+      when(() => reader.everPulled()).thenAnswer((_) async => true);
       when(() => reader.load(any())).thenAnswer((_) async => view);
       when(() => memory.read()).thenAnswer((_) async => null);
       when(() => memory.write(any())).thenAnswer((_) async {});
@@ -194,7 +196,7 @@ void main() {
       verify(() => memory.write('8b')).called(1);
     });
 
-    test('30 gestes se défont, pas 31 (ET14)', () async {
+    test('la pile garde 30 gestes, pas 31 (ET14)', () async {
       final cubit = cubitOf();
       await cubit.load();
       await cubit.selectClass('8b');

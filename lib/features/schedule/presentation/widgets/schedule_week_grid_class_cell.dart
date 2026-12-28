@@ -37,6 +37,9 @@ class _ClassCell extends StatelessWidget {
       '${ScheduleTimeFormat.hourMinute(timeSlot.startTime)} – '
       '${ScheduleTimeFormat.hourMinute(timeSlot.endTime)}';
 
+  String _spoken(TimetableCell cell) =>
+      '$_place · ${cell.subjectLabel} · ${cell.teacherLabel}';
+
   @override
   Widget build(BuildContext context) {
     final tapSlot = onTapSlot;
@@ -66,15 +69,17 @@ class _ClassCell extends StatelessWidget {
 
   Widget _readOnly() {
     final current = cell;
+    final open = onOpenCell;
     if (marks.closedDays[day] case final closed?) {
       return SuspendedSlot(
         closed: closed,
         first: firstRow,
         course: current?.subjectLabel,
+        place: current == null ? _place : _spoken(current),
+        onTap: current == null || open == null ? null : () => open(current),
       );
     }
     if (current == null) return const _EmptySlot();
-    final open = onOpenCell;
     return _chip(current, onTap: open == null ? null : () => open(current));
   }
 
@@ -83,8 +88,7 @@ class _ClassCell extends StatelessWidget {
     return ClassSessionChip(
       cell: current,
       tone: palette.visualForCell(current).accent,
-      semanticsLabel:
-          '$_place · ${current.subjectLabel} · ${current.teacherLabel}',
+      semanticsLabel: _spoken(current),
       onTap: onTap,
       emphasis: marks.emphasisOf(current),
       alert: marks.alerts[current.sessionId],
@@ -113,7 +117,7 @@ class _ClassCell extends StatelessWidget {
       onActivate: () => tapSlot(day, timeSlot),
       semanticLabel: current == null
           ? _place
-          : '$_place · ${current.subjectLabel} · ${current.teacherLabel}'
+          : '${_spoken(current)}'
                 '${marks.alerts[current.sessionId] == null ? '' : ' · ${marks.alerts[current.sessionId]}'}',
       builder: (context, highlight) => current == null || dropping
           ? _FreeSlot(

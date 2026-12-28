@@ -18,9 +18,6 @@ class DraftToolbar extends StatelessWidget {
   final VoidCallback? onCopy;
   final VoidCallback? onPublish;
 
-  /// Pourquoi « Publier » attend, s'il attend.
-  final String? publishHint;
-
   const DraftToolbar({
     super.key,
     required this.help,
@@ -28,7 +25,6 @@ class DraftToolbar extends StatelessWidget {
     required this.onAbandon,
     required this.onCopy,
     required this.onPublish,
-    this.publishHint,
   });
 
   @override
@@ -59,7 +55,6 @@ class DraftToolbar extends StatelessWidget {
           label: l10n.classTimetablePublish,
           icon: Icons.send_outlined,
           tone: BarButtonTone.filled,
-          tooltip: publishHint,
           onPressed: onPublish,
         ),
       ],

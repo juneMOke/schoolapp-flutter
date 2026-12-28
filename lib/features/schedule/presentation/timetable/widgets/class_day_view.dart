@@ -145,6 +145,7 @@ class _DayList extends StatelessWidget {
           compact: compact,
           tone: cell == null ? null : palette.visualForCell(cell),
           domain: cell == null ? null : domains[cell.coursId],
+          alert: cell == null ? null : marks.alerts[cell.sessionId],
           now: cell != null && cell.sessionId == marks.currentSessionId,
           dimmed:
               cell != null && marks.emphasisOf(cell) == SessionEmphasis.dimmed,

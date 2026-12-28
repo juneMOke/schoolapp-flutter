@@ -7,6 +7,7 @@ import 'package:school_app_flutter/core/components/keyboard/page_action_shortcut
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/layout/page_content_width.dart';
 import 'package:school_app_flutter/core/navigation/location_params_sync.dart';
+import 'package:school_app_flutter/core/navigation/location_query.dart';
 import 'package:school_app_flutter/core/offline/online_only.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/widgets/app_page_background.dart';
@@ -38,43 +39,50 @@ class ClassTimetablePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => BlocProvider(
     create: (_) => GetIt.instance<ClassTimetableCubit>()..load(pull: true),
-    // Une case écrasée par un autre appareil : prévenir une fois.
-    child: BlocConsumer<ClassTimetableCubit, ClassTimetableState>(
-      listenWhen: (a, b) => (b.view?.superseded ?? 0) > 0 && a.view != b.view,
-      listener: (context, state) => AppSnackBar.showInfo(
-        context,
-        AppLocalizations.of(
-          context,
-        )!.classTimetableSuperseded(state.view!.superseded),
-      ),
-      builder: (context, state) {
-        final cubit = context.read<ClassTimetableCubit>();
-        return LocationParamsSync(
-          current: {
-            classParam: state.classroomId,
-            modeParam: state.mode?.name,
-            dayParam: state.day?.wire,
-            weekParam: state.week == null
-                ? null
-                : CalendarDays.format(state.week!),
-          },
-          // La classe reprise de la mémoire n'est pas un geste.
-          quietKeys: {if (state.remembered) classParam},
-          onLocation: (values) => _follow(cubit, values),
-          child: AppPageBackground(
-            width: PageContentWidth.wide,
-            child: OnlineOnly(
-              builder: (context, online) => PageActionShortcut(
-                action: PageAction.refresh,
-                onInvoke: () => unawaited(cubit.load(pull: true)),
-                child: _body(state, cubit, online: online),
-              ),
-            ),
-          ),
-        );
-      },
+    child: BlocListener<ClassTimetableCubit, ClassTimetableState>(
+      listenWhen: _refused,
+      listener: (context, _) => _forgetClass(context),
+      child: _screen(),
     ),
   );
+
+  Widget _screen() =>
+      // Une case écrasée par un autre appareil : prévenir une fois.
+      BlocConsumer<ClassTimetableCubit, ClassTimetableState>(
+        listenWhen: (a, b) => (b.view?.superseded ?? 0) > 0 && a.view != b.view,
+        listener: (context, state) => AppSnackBar.showInfo(
+          context,
+          AppLocalizations.of(
+            context,
+          )!.classTimetableSuperseded(state.view!.superseded),
+        ),
+        builder: (context, state) {
+          final cubit = context.read<ClassTimetableCubit>();
+          return LocationParamsSync(
+            current: {
+              classParam: state.classroomId,
+              modeParam: state.mode?.name,
+              dayParam: state.day?.wire,
+              weekParam: state.week == null
+                  ? null
+                  : CalendarDays.format(state.week!),
+            },
+            // La classe reprise de la mémoire n'est pas un geste.
+            quietKeys: {if (state.remembered) classParam},
+            onLocation: (values) => _follow(cubit, values),
+            child: AppPageBackground(
+              width: PageContentWidth.wide,
+              child: OnlineOnly(
+                builder: (context, online) => PageActionShortcut(
+                  action: PageAction.refresh,
+                  onInvoke: () => unawaited(cubit.load(pull: true)),
+                  child: _body(state, cubit, online: online),
+                ),
+              ),
+            ),
+          );
+        },
+      );
 
   void _follow(ClassTimetableCubit cubit, Map<String, String?> values) {
     unawaited(cubit.selectClass(values[classParam]));
@@ -88,6 +96,20 @@ class ClassTimetablePage extends StatelessWidget {
       ..setDay(
         values[dayParam] == null ? null : WeekdayX.fromWire(values[dayParam]),
       );
+  }
+
+  /// Une classe inconnue se referme parfois avant le rendu suivant : l'écran
+  /// n'a pas changé, il faut corriger l'adresse ici.
+  static bool _refused(ClassTimetableState a, ClassTimetableState b) =>
+      a.classroomId != null && a.selected == null && b.classroomId == null;
+
+  void _forgetClass(BuildContext context) {
+    final router = LocationQuery.ownedBy(context);
+    if (router == null) return;
+    Router.neglect(
+      context,
+      () => LocationQuery.write(router, {classParam: null}),
+    );
   }
 
   Widget _body(
