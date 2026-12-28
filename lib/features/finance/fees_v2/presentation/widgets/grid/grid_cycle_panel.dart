@@ -5,7 +5,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/school_level_group_bundle.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_cycle_palette.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/helpers/cashier_cycle_tone.dart';
 import 'package:school_app_flutter/features/finance/fees_v2/domain/entities/fee_item.dart';
 import 'package:school_app_flutter/features/finance/fees_v2/domain/entities/fee_schedule_data.dart';
 import 'package:school_app_flutter/features/finance/fees_v2/presentation/bloc/fin_fees_state.dart';
@@ -41,7 +41,10 @@ class GridCyclePanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final tone = cycleColorForCode(cycle.group.code);
+    final tone = financeCycleTone(
+      name: cycle.group.name,
+      code: cycle.group.code,
+    );
     final items = [
       for (final i in data.items)
         if (cycle.levels.any((l) => i.appliesTo(l.id))) i,

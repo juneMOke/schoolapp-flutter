@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/components/cards/eteelo_section_head.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -38,6 +39,8 @@ class AccountFeesPanel extends StatelessWidget {
           children: [
             EteeloSectionHead(
               compact: true,
+              badgeSize: AppDimensions.finBillAccountHeadBadge,
+              subtitleSize: AppTypography.bodySmall.fontSize,
               icon: Icons.layers_outlined,
               tone: AppColors.insOcre,
               soft: AppColors.feeStatusPartialSoft,

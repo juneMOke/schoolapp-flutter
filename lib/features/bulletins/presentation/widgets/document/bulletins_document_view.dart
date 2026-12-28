@@ -151,7 +151,6 @@ class _Document extends StatelessWidget {
             child: EteeloPdfPreview(
               key: ValueKey(document.fileName),
               bytes: document.bytes,
-              fileName: document.fileName,
             ),
           ),
           // Les états partagés : un 403 ne propose jamais « Réessayer ».

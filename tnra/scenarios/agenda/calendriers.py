@@ -105,7 +105,7 @@ def ca5(a):
 @scene("A", "« À vérifier » ouvre les sept éléments du brouillon", PAGE, QUI, ordre=25)
 def ca6(a):
     ouvrir(a, CALENDRIERS, TITRE)
-    a.toucher("À vérifier")
+    a.toucher("À VÉRIFIER")
     a.attendre(lambda: f"annee={SUIVANT}" in a.adresse(), "le brouillon")
     titres = internes(a, SUIVANT, quoi="string_agg(e.title, '|')", si="e.to_verify").split("|")
     a.verifie(len(titres) == 7, f"{len(titres)} à vérifier en base")

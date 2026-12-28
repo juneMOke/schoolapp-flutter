@@ -124,6 +124,8 @@ class _ReceiptSheetReasonsState extends State<ReceiptSheetReasons> {
               controller: _detail,
               label: l10n.finDashReasonDetail,
               placeholder: l10n.finDashReasonDetailHint,
+              // Une phrase, pas un nom propre.
+              capitalization: EteeloTextCapitalization.sentence,
               required: true,
               onChanged: (_) => setState(() {}),
             ),

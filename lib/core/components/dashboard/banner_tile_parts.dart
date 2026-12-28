@@ -14,7 +14,11 @@ class BannerTileTagPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(color: tag.fill, borderRadius: AppRadius.brPill),
+    decoration: BoxDecoration(
+      color: tag.fill,
+      borderRadius: AppRadius.brPill,
+      border: tag.border == null ? null : Border.all(color: tag.border!),
+    ),
     child: Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.sm,

@@ -9,7 +9,7 @@ import 'package:school_app_flutter/core/theme/dashboard_tones.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_cycle_palette.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/helpers/cashier_cycle_tone.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/rules/cashier_search.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -54,9 +54,7 @@ class _CycleCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final tone = cycleColorForCode(
-      cycle.code.isEmpty ? cycle.name : cycle.code,
-    );
+    final tone = financeCycleTone(name: cycle.name, code: cycle.code);
     final meta =
         '${l10n.finBillClasses(cycle.levels.length)} · '
         '${l10n.finBillStudents(cycle.studentCount)}';
@@ -91,8 +89,12 @@ class _CycleCard extends StatelessWidget {
                 ),
               ),
               child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.md),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.lg + AppSpacing.xs / 2,
+                  vertical: AppSpacing.gridGap,
+                ),
                 child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Expanded(
                       child: Column(
@@ -103,6 +105,7 @@ class _CycleCard extends StatelessWidget {
                             style: AppTypography.titleMedium.copyWith(
                               fontFamily:
                                   AppTypography.displayMedium.fontFamily,
+                              fontSize: AppDimensions.finBillStartTitle,
                               color: AppColors.bleuProfond,
                             ),
                           ),
@@ -110,6 +113,7 @@ class _CycleCard extends StatelessWidget {
                           Text(
                             meta,
                             style: AppTypography.bodySmall.copyWith(
+                              fontSize: AppDimensions.finBillStartText,
                               color: AppColors.textSecondary,
                             ),
                           ),
@@ -124,7 +128,11 @@ class _CycleCard extends StatelessWidget {
                         hovered ? AppDimensions.finBillArrowNudge : 0,
                         0,
                       ),
-                      child: Icon(Icons.arrow_forward_rounded, color: tone),
+                      child: Icon(
+                        Icons.arrow_forward_rounded,
+                        size: AppDimensions.finBillCycleArrow,
+                        color: tone,
+                      ),
                     ),
                   ],
                 ),

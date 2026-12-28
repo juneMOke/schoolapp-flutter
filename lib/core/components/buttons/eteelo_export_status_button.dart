@@ -22,6 +22,7 @@ class EteeloExportStatusButton extends StatefulWidget {
   final String busyLabel;
   final String doneLabel;
   final bool plain;
+  final bool outlined;
 
   const EteeloExportStatusButton.pdf({
     super.key,
@@ -30,6 +31,7 @@ class EteeloExportStatusButton extends StatefulWidget {
     required this.busyLabel,
     required this.doneLabel,
     this.plain = false,
+    this.outlined = false,
   }) : pdf = true;
 
   const EteeloExportStatusButton.excel({
@@ -39,6 +41,7 @@ class EteeloExportStatusButton extends StatefulWidget {
     required this.busyLabel,
     required this.doneLabel,
     this.plain = false,
+    this.outlined = false,
   }) : pdf = false;
 
   @override
@@ -94,6 +97,7 @@ class _EteeloExportStatusButtonState extends State<EteeloExportStatusButton> {
             done: done,
             label: label,
             plain: widget.plain,
+            outlined: widget.outlined,
           )
         : EteeloExportButton.excel(
             key: ValueKey(_phase),
@@ -102,6 +106,7 @@ class _EteeloExportStatusButtonState extends State<EteeloExportStatusButton> {
             done: done,
             label: label,
             plain: widget.plain,
+            outlined: widget.outlined,
           );
     return Semantics(
       liveRegion: true,

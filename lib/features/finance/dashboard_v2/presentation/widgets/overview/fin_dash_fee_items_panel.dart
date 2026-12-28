@@ -34,6 +34,10 @@ class FinDashFeeItemsPanel extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final word = FinDashLabels.currencyWord(currency, l10n);
     final sorted = FinDashLook.sortedShares(items);
+    final largest = sorted.fold(
+      1,
+      (m, i) => i.amount.amountInCents > m ? i.amount.amountInCents : m,
+    );
     return ResultsPanel(
       icon: Icons.layers_outlined,
       tone: FinDashLook.ink(currency),
@@ -63,7 +67,9 @@ class FinDashFeeItemsPanel extends StatelessWidget {
                       formatCount(item.receiptCount),
                       formatCount(item.studentCount),
                     ),
-                    fraction: item.sharePercent / 100,
+                    // La plus grosse rubrique remplit sa barre, les autres se
+                    // lisent par rapport à elle.
+                    fraction: item.amount.amountInCents / largest,
                     color: colors[item.feeItemId] ?? FinDashLook.feeItem(i),
                     onTap: item.isUnallocated ? null : () => onItem(item),
                   ),

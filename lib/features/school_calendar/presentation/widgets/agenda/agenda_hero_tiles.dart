@@ -210,7 +210,8 @@ class AgendaHeroTile extends StatelessWidget {
     ],
   );
 
-  /// La valeur se réduit plutôt que de se couper.
+  /// La valeur se réduit plutôt que de se couper ; dans une petite tuile de
+  /// téléphone, un texte long passe à la ligne, il deviendrait illisible.
   Widget _value(bool narrow) {
     final style =
         (narrow && !lead
@@ -220,6 +221,14 @@ class AgendaHeroTile extends StatelessWidget {
               color: valueColor ?? AppColors.kubaBannerOn,
               fontFeatures: const [FontFeature.tabularFigures()],
             );
+    if (narrow && !lead && text != null) {
+      return Text(
+        text!,
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+        style: style,
+      );
+    }
     return FittedBox(
       fit: BoxFit.scaleDown,
       alignment: AlignmentDirectional.centerStart,

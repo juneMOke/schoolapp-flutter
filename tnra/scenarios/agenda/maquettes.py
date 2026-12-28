@@ -22,7 +22,7 @@ def mq1(a):
 @scene("A", "les rendez-vous et la création contre leurs maquettes", PAGE, QUI, ordre=3)
 def mq2(a):
     _vue(a, "15", lambda: a.toucher("Vacances de Noël et Nouvel An", -1))
-    _vue(a, "16 17", "En ce moment")
+    _vue(a, "16 17", "EN CE MOMENT")
     _vue(a, "18", "Nouveau calendrier")
     _vue(a, "19", "Nouveau calendrier", "Continuer")
     a.relais.debrancher()

@@ -122,8 +122,11 @@ class _EtConfirmOverlayState extends State<EtConfirmOverlay>
     }
   }
 
+  /// Une fenêtre déjà refermée reste montée le temps de sa sortie : sans cette
+  /// garde, [EtConfirmOverlay.onDone] refermerait la page derrière elle.
   void _done() {
-    if (mounted) widget.onDone?.call();
+    if (!mounted || ModalRoute.of(context)?.isActive == false) return;
+    widget.onDone?.call();
   }
 
   @override

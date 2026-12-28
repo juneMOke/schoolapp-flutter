@@ -40,33 +40,36 @@ class AccountBreadcrumb extends StatelessWidget {
       color: AppColors.textMuted,
     );
     final s = student;
-    return Wrap(
-      crossAxisAlignment: WrapCrossAlignment.center,
-      spacing: AppSpacing.xs,
-      children: [
-        TextButton.icon(
-          onPressed: onBack,
-          icon: const Icon(
-            Icons.arrow_back,
-            size: AppDimensions.detailMiniIconSize,
-          ),
-          label: Text(l10n.finBillSubMenu),
-          style: TextButton.styleFrom(
-            foregroundColor: AppColors.bleuArdoise,
-            minimumSize: const Size(0, AppDimensions.minTouchTarget),
-            padding: EdgeInsets.zero,
-            textStyle: AppTypography.bodySmall.copyWith(
-              fontWeight: FontWeight.w600,
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.sm),
+      child: Wrap(
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: AppSpacing.xs,
+        children: [
+          TextButton.icon(
+            onPressed: onBack,
+            icon: const Icon(
+              Icons.arrow_back,
+              size: AppDimensions.detailMiniIconSize,
+            ),
+            label: Text(l10n.finBillSubMenu),
+            style: TextButton.styleFrom(
+              foregroundColor: AppColors.bleuArdoise,
+              minimumSize: const Size(0, AppDimensions.minTouchTarget),
+              padding: EdgeInsets.zero,
+              textStyle: AppTypography.bodySmall.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
-        ),
-        if (levelName case final level?) ...[
-          chevron,
-          Text(level, style: style),
+          if (levelName case final level?) ...[
+            chevron,
+            Text(level, style: style),
+          ],
+          if (s != null) ...[chevron, _student(s, style)],
+          if (tail case final t?) ...[chevron, Text(t, style: _strong(style))],
         ],
-        if (s != null) ...[chevron, _student(s, style)],
-        if (tail case final t?) ...[chevron, Text(t, style: _strong(style))],
-      ],
+      ),
     );
   }
 

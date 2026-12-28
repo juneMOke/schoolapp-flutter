@@ -264,6 +264,7 @@ class _AccountViewState extends State<_AccountView> {
         builder: (context, state) => PageRefreshScope(
           onRefresh: _cubit.refresh,
           refreshOnSynced: true,
+          refreshOnPulled: true,
           child: AppPageBackground(
             width: PageContentWidth.wide,
             scrollable: true,

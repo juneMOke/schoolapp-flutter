@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/widgets/fin_dash_pill_button.dart';
 import 'package:school_app_flutter/core/components/buttons/eteelo_export_status_button.dart';
 import 'package:school_app_flutter/core/components/motion/dashboard_arrival.dart';
 import 'package:school_app_flutter/core/components/results/results_filter_chip.dart';
@@ -95,10 +96,26 @@ class _FinJournalTabState extends State<FinJournalTab> {
         final listed = page?.totalElements ?? 0;
         final exportable = state.fresh && listed > 0;
         final pieces = <Widget>[
-          FinJournalStatusBar(
-            selected: filter.status,
-            counts: page?.counts ?? const {},
-            onSelected: (s) => actions.onFilter(filter.copyWith(status: s)),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: FinJournalStatusBar(
+                  selected: filter.status,
+                  counts: page?.counts ?? const {},
+                  onSelected: (s) =>
+                      actions.onFilter(filter.copyWith(status: s)),
+                ),
+              ),
+              if (filter.hasCriteria) ...[
+                const SizedBox(width: AppSpacing.sm),
+                FinDashPillButton(
+                  label: l10n.finDashClearFilters,
+                  icon: Icons.close_rounded,
+                  onPressed: () => actions.onFilter(filter.cleared()),
+                ),
+              ],
+            ],
           ),
           FinJournalNote(
             text:
@@ -106,6 +123,9 @@ class _FinJournalTabState extends State<FinJournalTab> {
                     filter.status == FinJournalStatus.noReason
                 ? l10n.finDashJournalCancelledNote
                 : l10n.finDashJournalNote,
+            cancelled:
+                filter.status == FinJournalStatus.cancelled ||
+                filter.status == FinJournalStatus.noReason,
           ),
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -129,15 +149,6 @@ class _FinJournalTabState extends State<FinJournalTab> {
                 feeItems: widget.feeItems,
                 onChanged: actions.onFilter,
               ),
-              if (filter.hasCriteria)
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: TextButton.icon(
-                    onPressed: () => actions.onFilter(filter.cleared()),
-                    icon: const Icon(Icons.filter_alt_off_outlined),
-                    label: Text(l10n.finDashClearFilters),
-                  ),
-                ),
             ],
           ),
           Column(
@@ -188,6 +199,7 @@ class _FinJournalTabState extends State<FinJournalTab> {
                 label: l10n.finDashExportPdf,
                 busyLabel: l10n.finDashExportPdfBusy,
                 doneLabel: l10n.finDashExportPdfDone,
+                outlined: true,
                 onPressed: exportable
                     ? () => actions.onExport(CashReportFormat.pdf)
                     : null,
@@ -197,6 +209,7 @@ class _FinJournalTabState extends State<FinJournalTab> {
                 busyLabel: l10n.finDashExportExcelBusy,
                 doneLabel: l10n.finDashExportExcelDone,
                 plain: true,
+                outlined: true,
                 onPressed: exportable
                     ? () => actions.onExport(CashReportFormat.xlsx)
                     : null,

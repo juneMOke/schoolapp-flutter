@@ -93,6 +93,7 @@ class FinDashTiles extends StatelessWidget {
         l10n.finDashSeparateAccount,
         fill: AppColors.finDashTagMmFill,
         ink: AppColors.finDashTagMmInk,
+        border: AppColors.finDashTileMm,
       ),
       values: [
         if (mmAmounts.isEmpty) BannerTileValue(0, shown(_money('USD'))),
@@ -124,7 +125,7 @@ class FinDashTiles extends StatelessWidget {
         : l10n.finDashEquivalentDetail;
     final eqText = noRate || unknown
         ? l10n.finDashNoValue
-        : '≈ ${MoneyFormat.compact(eqAmount)}';
+        : '≈ ${FinDashLabels.rounded(eqAmount)}';
     final eqTile = BannerTile(
       icon: Icons.swap_horiz_rounded,
       label: l10n.finDashEquivalent,
@@ -133,13 +134,15 @@ class FinDashTiles extends StatelessWidget {
         l10n.finDashIndicative,
         fill: AppColors.finDashTagGoldFill,
         ink: AppColors.orDoux,
+        border: AppColors.orDoux,
       ),
       values: [
         BannerTileValue(
           eqAmount.amountInCents,
           noRate || unknown
               ? (_) => l10n.finDashNoValue
-              : _money(eqAmount.currency, prefix: '≈ '),
+              : (v) =>
+                    '≈ ${FinDashLabels.rounded(Money(v.round(), eqAmount.currency))}',
         ),
       ],
       detail: eqDetail,

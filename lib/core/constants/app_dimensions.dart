@@ -2850,7 +2850,7 @@ class AppDimensions {
   static const finBillLevelField = 220.0;
 
   /// Le panneau de la saisie assistée : hauteur au plus.
-  static const finBillSuggestMaxHeight = 400.0;
+  static const finBillSuggestMaxHeight = 420.0;
 
   /// Pastille icône d'un en-tête de panneau (« Quel élève… »).
   static const finBillPanelIcon = 40.0;
@@ -2884,6 +2884,15 @@ class AppDimensions {
   static const finBillLateBadge = 42.0;
   static const finBillPopinWidth = 560.0;
   static const finBillAccountName = 23.0;
+
+  /// Encaissement, tailles de la maquette : le nom au téléphone, la question
+  /// de départ (pastille, titre, phrase) et les pastilles du compte.
+  static const finBillAccountNameCompact = 19.0;
+  static const finBillStartBadge = 42.0;
+  static const finBillStartTitle = 17.0;
+  static const finBillStartText = 13.0;
+  static const finBillCycleArrow = 18.0;
+  static const finBillAccountHeadBadge = 38.0;
   static const finBillListHead = 66.0;
   static const finBillArrowNudge = .15;
   static const finBillRise = 10.0;
@@ -2951,9 +2960,6 @@ class AppDimensions {
 
   /// La pastille numérotée d'une étape.
   static const finCollectStepBadge = 28.0;
-
-  /// Largeur minimale du menu des payeurs.
-  static const finCollectPayerMenuMin = 280.0;
 
   /// Le récapitulatif collé à droite, dès [finCollectSideMin] (spec §4).
   static const finCollectSummaryWidth = 328.0;
@@ -3430,6 +3436,24 @@ class AppDimensions {
 
   /// Le liseré gauche d'un point « À traiter ».
   static const double finDashPointAccent = 3.0;
+
+  /// Finances ▸ Tableau de bord : sous cette largeur, un point « À traiter »
+  /// ne garde que la flèche de son action.
+  static const double finDashPointArrowMax = 330.0;
+
+  /// Le carré d'une rubrique, et l'épaisseur des barres « Part des dollars ».
+  static const double finDashShareDotRadius = 2.5;
+  static const double finDashSplitBarHeight = 10.0;
+
+  /// La place d'un libellé de jour sous le rythme, et leur nombre au plus.
+  static const double finDashRhythmLabelPitch = 56.0;
+  static const int finDashRhythmLabelsMin = 5;
+  static const int finDashRhythmLabelsMax = 12;
+
+  /// Le coin des barres du rythme, et la hauteur d'une petite annulation :
+  /// sous le poids d'un gros jour, elle tomberait sous le pixel.
+  static const double finDashRhythmBarRadius = 3.0;
+  static const double finDashRhythmBarMin = 4.0;
 
   /// La liste montre son ancienne page à 35 % pendant la relecture (M4).
   static const double finDashJournalFadedOpacity = 0.35;
