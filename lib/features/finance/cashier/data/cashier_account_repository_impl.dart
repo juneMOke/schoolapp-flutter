@@ -12,6 +12,7 @@ import 'package:school_app_flutter/features/finance/cashier/data/cashier_account
 import 'package:school_app_flutter/features/finance/cashier/domain/entities/cashier_account.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/repositories/cashier_account_repository.dart';
 import 'package:school_app_flutter/features/finance/offline/data/local/dao/finance_ledger_read_dao.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/payment_receipt_resolver.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/get_exchange_rates_use_case.dart';
 
 class CashierAccountRepositoryImpl implements CashierAccountRepository {
@@ -19,12 +20,14 @@ class CashierAccountRepositoryImpl implements CashierAccountRepository {
   final FinanceLedgerReadDao _ledger;
   final GetExchangeRatesUseCase _rates;
   final RefundDueDao _refunds;
+  final PaymentReceiptResolver _receipts;
 
   const CashierAccountRepositoryImpl(
     this._dao,
     this._ledger,
     this._rates,
     this._refunds,
+    this._receipts,
   );
 
   @override
@@ -54,7 +57,7 @@ class CashierAccountRepositoryImpl implements CashierAccountRepository {
       final lines = await _dao.chargesPaidBy(ids);
       final received = await _dao.receivedBy(ids);
       final shares = await _dao.liveSharesOf(studentId, academicYearId);
-      final numbers = await _dao.receiptNumbers(ids);
+      final numbers = await _receiptNumbers(payments);
       final guardian = await _dao.guardianOf(studentId);
       String? name(String? last, String? middle, String? first) {
         final full = PersonNameFormat.full(
@@ -113,6 +116,22 @@ class CashierAccountRepositoryImpl implements CashierAccountRepository {
     } catch (e) {
       return Left(StorageFailure('Lecture du compte impossible : $e'));
     }
+  }
+
+  /// Le numéro de chaque reçu : la ligne de cette tablette, sinon celui que le
+  /// flux des pièces a appris pour un versement encaissé sur un autre poste.
+  Future<Map<String, String>> _receiptNumbers(
+    List<LocalPayment> payments,
+  ) async {
+    final numbers = {
+      ...await _dao.receiptNumbers([for (final p in payments) p.id]),
+    };
+    for (final p in payments) {
+      if (p.receiptId == null || numbers.containsKey(p.id)) continue;
+      final number = (await _receipts.resolve(p.id)).number;
+      if (number != null) numbers[p.id] = number;
+    }
+    return numbers;
   }
 
   /// La correction de cette tablette qui a retiré le versement des soldes,
