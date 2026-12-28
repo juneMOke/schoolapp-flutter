@@ -441,7 +441,9 @@ Future<void> _classesV2(DatabaseExecutor db) async {
   await _addColumnIfTable(db, 'ref_classrooms', 'teacher_sex');
   Future<bool> exists(String table) async =>
       (await db.rawQuery('PRAGMA table_info($table)')).isNotEmpty;
-  if (await exists(members)) await db.execute(kRefMembersStudentIndexSql);
+  if (await exists(members)) {
+    await db.execute(_ifNotExists(kRefMembersStudentIndexSql));
+  }
   // Un transfert v1 refusé restait « en attente » pour toujours et masquait la
   // vraie classe : seuls ceux que la file porte encore attendent.
   if (await exists('classroom_transfers') && await exists('outbox')) {

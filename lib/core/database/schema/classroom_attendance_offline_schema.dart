@@ -59,9 +59,10 @@ const TableSchema refClassroomsTable = TableSchema(
 );
 
 /// v217 : la classe d'un élève se lit par élève ; sans cet index, chaque élève
-/// d'un lot parcourt toute l'année.
+/// d'un lot parcourt toute l'année. Écrit SANS `IF NOT EXISTS` : les paliers
+/// hérités l'ajoutent eux-mêmes, deux fois serait une erreur de syntaxe.
 const String kRefMembersStudentIndexSql =
-    'CREATE INDEX IF NOT EXISTS idx_ref_members_student '
+    'CREATE INDEX idx_ref_members_student '
     'ON ref_classroom_members(student_id, academic_year_id)';
 
 /// `ref_classroom_members` — roster nominatif dénormalisé (CF1). Produit par
