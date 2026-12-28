@@ -72,6 +72,9 @@ class FakeBoards implements ClassesBoardRepository {
   Future<Either<Failure, Set<String>>> ownClassroomIds() async => Right(own);
 
   @override
+  Future<Either<Failure, PastYearBoard>> rereadPast(String id) => readPast(id);
+
+  @override
   Future<Either<Failure, PastYearBoard>> readPast(String yearId) async =>
       const Left(ServerFailure());
 }

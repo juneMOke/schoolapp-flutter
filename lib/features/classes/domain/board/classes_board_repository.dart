@@ -18,6 +18,10 @@ abstract interface class ClassesBoardRepository {
   /// Une année passée : tirée du serveur puis gardée ; hors ligne, la dernière
   /// copie, avec sa date.
   Future<Either<Failure, PastYearBoard>> readPast(String academicYearId);
+
+  /// La copie gardée, sans rien demander au serveur : ses effectifs ne bougent
+  /// plus, mais les motifs des inactifs descendent à part, parfois après elle.
+  Future<Either<Failure, PastYearBoard>> rereadPast(String academicYearId);
 }
 
 class PastYearBoard {

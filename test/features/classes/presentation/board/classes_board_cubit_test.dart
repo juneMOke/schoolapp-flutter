@@ -31,6 +31,18 @@ class _Repository implements ClassesBoardRepository {
       const Right({});
 
   @override
+  Future<Either<Failure, PastYearBoard>> rereadPast(String id) async {
+    reads.add('kept:$id');
+    return Right(
+      PastYearBoard(
+        board: ClassesBoard(academicYearId: id, cycles: const []),
+        fetchedAt: DateTime(2026, 12),
+        isFresh: true,
+      ),
+    );
+  }
+
+  @override
   Future<Either<Failure, PastYearBoard>> readPast(String id) async {
     reads.add('past:$id');
     return Right(
@@ -97,6 +109,8 @@ void main() {
     expect(cubit.state.staleSince, DateTime(2026, 12));
     repository.announce.add(null);
     await pumpEventQueue();
-    expect(repository.reads, ['past:old']);
+    // Relue de la copie, pour les motifs arrivés après elle ; jamais retirée.
+    expect(repository.reads, ['past:old', 'kept:old']);
+    expect(cubit.state.staleSince, DateTime(2026, 12));
   });
 }

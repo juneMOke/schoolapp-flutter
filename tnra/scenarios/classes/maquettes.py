@@ -2,7 +2,7 @@
 son image, avant toute écriture. Sans TNRA_MAQUETTES, rien n'est pris, mais
 chaque vue doit s'ouvrir sans erreur. Les vues qui écrivent (19, 20, 25, 28 de
 la Répartition) passent avec les écritures."""
-from scenarios.classes.gestes import (LISTES, REPARTITION, TABLEAU, annee, base, classes, jeu, niveau, scenario)
+from scenarios.classes.gestes import (LISTES, REPARTITION, TABLEAU, annee, base, classes, cycle, entrer, jeu, niveau, premiere_synchro, scenario)
 
 DOSSIER = {TABLEAU: "TableauBord", REPARTITION: "Repartition", LISTES: "Listes"}
 _deplie = [True]
@@ -20,6 +20,8 @@ def _prendre(a, page, image, *gestes, texte=1, fige=True, large=None, defile=0, 
     maquettes n'ouvrent le menu qu'à partir de 1440."""
     base(a)
     a.fermer()
+    entrer(a)
+    premiere_synchro(a)
     a.format("poste")
     a.aller("/home")
     a.toucher_point(600, 34)
@@ -49,8 +51,8 @@ def mq2(a):
     _prendre(a, TABLEAU, "11")
     _prendre(a, TABLEAU, "12", large=True)
     bas = 760
-    for image, cycle in (("13", "primaire"), ("14", "humanites")):
-        _prendre(a, TABLEAU, image, cycle=cycle, defile=330)
+    for image, ouvert in (("13", "primaire"), ("14", "humanites")):
+        _prendre(a, TABLEAU, image, cycle=ouvert, defile=570)
     for image, niveaux in (("15", "primaire"), ("16", "cteb"), ("17", "humanites")):
         _prendre(a, TABLEAU, image, niveaux=niveaux, defile=bas)
     for image, question in (("19", {}), ("20", {"filtre": "maternelle"}), ("22", {"recherche": "ngalula"}), ("23", {"recherche": "zzz"}),
@@ -101,9 +103,9 @@ def mq7(a):
         _prendre(a, LISTES, image)
     _prendre(a, LISTES, "40", texte=1.3)
     _prendre(a, LISTES, "12", large=True)
-    _prendre(a, LISTES, "13", cycle="primaire")
-    _prendre(a, LISTES, "14", cycle="primaire", level=niveau("P3"))
-    _prendre(a, LISTES, "15", cycle="humanites")
+    _prendre(a, LISTES, "13", cycle=cycle("P3"))
+    _prendre(a, LISTES, "14", cycle=cycle("P3"), level=niveau("P3"))
+    _prendre(a, LISTES, "15", cycle=cycle("HG-SCI-1"))
     for image, mot in (("16", "kabe"), ("18", "ngoie")):
         _prendre(a, LISTES, image, _taper(a, mot))
 
@@ -120,7 +122,7 @@ def mq8(a):
     _prendre(a, LISTES, "28", "Télécharger", ("Excel", -1), **p1)
     _prendre(a, LISTES, "29", "Télécharger", ("Feuille d'appel", -1), **p1)
     _prendre(a, LISTES, "30", "Télécharger", ("Liste d'émargement", -1), **p1)
-    _prendre(a, LISTES, "31", "Télécharger tout le cycle", cycle="primaire")
+    _prendre(a, LISTES, "31", "Télécharger tout le cycle", cycle=cycle("P3"))
 
 
 @scenario("états vides (MQ10)", "maquette-classes-etats", "vide", ordre=5)

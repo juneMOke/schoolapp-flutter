@@ -61,8 +61,9 @@ class ClassesBoardCubit extends Cubit<ClassesBoardState> {
 
   ClassesBoardCubit(this._repository) : super(const ClassesBoardState()) {
     _changes = _repository.changes.listen((_) {
-      // Une année passée ne change plus.
-      if (state.scope?.isCurrent ?? false) unawaited(refresh());
+      final scope = state.scope;
+      if (scope == null) return;
+      unawaited(scope.isCurrent ? refresh() : _rereadPast(scope));
     });
   }
 
@@ -138,6 +139,25 @@ class ClassesBoardCubit extends Cubit<ClassesBoardState> {
   ) async => (await _repository.readPast(
     yearId,
   )).map((past) => (past.board, past.isFresh ? null : past.fetchedAt));
+
+  /// Une année passée ne se retire pas du serveur à chaque annonce : seuls les
+  /// motifs de ses inactifs ont pu arriver depuis.
+  Future<void> _rereadPast(ClassesBoardScope scope) async {
+    if (state.board == null) return;
+    final past = await _repository.rereadPast(scope.academicYearId);
+    if (isClosed || scope != state.scope || state.board == null) return;
+    past.fold(
+      (_) {},
+      (read) => emit(
+        ClassesBoardState(
+          status: ClassesBoardStatus.ready,
+          scope: scope,
+          board: read.board,
+          staleSince: state.staleSince,
+        ),
+      ),
+    );
+  }
 
   @override
   Future<void> close() async {

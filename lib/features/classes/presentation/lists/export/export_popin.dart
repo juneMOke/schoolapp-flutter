@@ -132,7 +132,12 @@ class _ExportPopinState extends State<ExportPopin> {
       _options,
       cancel: running,
     );
-    if (!mounted || running.isAsked) return;
+    // Déjà en train de se fermer : un second `pop` emporterait la page.
+    if (!mounted ||
+        running.isAsked ||
+        ModalRoute.of(context)?.isActive == false) {
+      return;
+    }
     result.fold(
       (failure) => setState(() {
         _running = null;

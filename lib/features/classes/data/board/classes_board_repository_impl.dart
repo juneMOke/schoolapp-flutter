@@ -111,6 +111,17 @@ class ClassesBoardRepositoryImpl implements ClassesBoardRepository {
     } catch (e) {
       failure = ServerFailure('Année passée illisible : $e');
     }
+    return _kept(academicYearId, failure);
+  }
+
+  @override
+  Future<Either<Failure, PastYearBoard>> rereadPast(String academicYearId) =>
+      _kept(academicYearId, null);
+
+  Future<Either<Failure, PastYearBoard>> _kept(
+    String academicYearId,
+    Failure? failure,
+  ) async {
     try {
       final kept = await _past.read(academicYearId);
       if (kept == null) {

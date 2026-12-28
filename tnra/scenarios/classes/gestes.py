@@ -47,9 +47,37 @@ def cache(a, *textes):
         a.verifie(not any(lisse(t).casefold() in v for v in vus), f"« {t} » ne devrait pas s'afficher.")
 
 
+def entrer(a):
+    """La direction de R entre aussi dans T : l'app demande d'abord quelle école ouvrir."""
+    a.attendre(lambda: not a.adresse().startswith("/splash"), "la fin du démarrage", 60)
+    if not a.adresse().startswith("/ecoles"):
+        return
+    a.format("poste")
+    montre(a, "Gombe", "Entrer")
+    lignes = a.lignes()
+    gombe = next(l for l in lignes if lisse(l[4]).startswith("Gombe"))
+    x, y, l, h, _ = min((l for l in lignes if lisse(l[4]) == "Entrer"), key=lambda l: abs(l[1] - gombe[1]) + abs(l[0] - gombe[0]))
+    a.toucher_point(x + l // 2, y + h // 2)
+    a.attendre(lambda: not a.adresse().startswith(("/ecoles", "/splash")), "l'ouverture de l'école", 60)
+
+
+_synchronise = set()
+
+
+def premiere_synchro(a):
+    """Après une installation, les écrans se remplissent flux par flux : on attend le voyant daté."""
+    ici = a.session()["ecole"]
+    if ici not in _synchronise:
+        a.format("poste")
+        a.attendre(lambda: any(re.match("À jour · ", t) for t in lit(a)), "la première synchronisation", 180)
+        _synchronise.add(ici)
+
+
 def ouvrir(a, page, attendu=None, taille=(1440, 2200), **question):
     """La page relue depuis l'accueil, assez haute pour tout montrer."""
     a.fermer()
+    entrer(a)
+    premiere_synchro(a)
     a.format(taille)
     a.aller("/home")
     a.attendre(lambda: a.adresse() == "/home", "l'accueil", 20)
@@ -142,6 +170,11 @@ def annee(email=None, nom_="2026-2027"):
 def niveau(code, email=None):
     return lire("select l.id from school_levels l join school_level_groups g on g.id = l.level_group_id "
                 f"where g.academic_year_id = '{annee(email)}' and l.catalog_level_code = '{code}'")[0][0]
+
+
+def cycle(code, email=None):
+    """Le cycle du niveau, comme l'adresse des Listes le retient."""
+    return lire(f"select level_group_id from school_levels where id = '{niveau(code, email)}'")[0][0]
 
 
 def classes(code, email=None):

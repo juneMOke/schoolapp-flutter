@@ -96,8 +96,7 @@ def li8(a):
         texte = texte_pdf(a.relais.pdf[-1][1])
         for mot in ("1ère primaire A", "26 élèves", marque, "Grâce"):
             a.verifie(mot.casefold() in texte.casefold(), f"{modele} : « {mot} » absent du PDF.")
-        a.fermer()
-        a.aller("/home")
+        montre(a, "Liste téléchargée")
         _classe(a)
 
 
@@ -124,7 +123,7 @@ def li9(a):
     onglets = [n for n in livre.namelist() if n.startswith("xl/worksheets/sheet")]
     a.verifie(len(onglets) == 2, f"{onglets}")
     tout = "".join(livre.read(n).decode() for n in livre.namelist() if n.endswith(".xml"))
-    a.verifie("KASENGA" in tout and "MUKENDI" in tout and "821" in tout, "Lignes manquantes.")
+    a.verifie("KASENGA" in tout and "MUKENDI" in tout and "GO-P1-" in tout and "660" in tout, "Lignes manquantes.")
 
 
 @scenario("hors ligne : listes et recherche tiennent, téléchargement expliqué (LI13)", PAGE, QUI, ordre=17)

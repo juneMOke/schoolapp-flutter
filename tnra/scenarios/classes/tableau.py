@@ -14,7 +14,7 @@ def _tableau(a, **question):
 
 def _tuiles(a, email, an="2026-2027"):
     n, actifs, f, g, inactifs = totaux(email, an)
-    montre(a, str(actifs), str(f), str(g), str(inactifs), f"Total · {n} classes", f"{actifs} élèves", f"{f} F", f"{g} G")
+    montre(a, str(actifs), str(f), str(g), str(inactifs), f"Total · {n} classes", "1 élève" if actifs == 1 else f"{actifs} élèves", f"{f} F", f"{g} G")
 
 
 @scenario("tuiles, cycles, graphique et total disent la même chose (TB1, TB3)", PAGE, QUI, ordre=10)
@@ -88,7 +88,7 @@ def tb10(a):
     a.verifie(not any("À jour ·" in l[4] and l[1] > 80 for l in a.lignes()), "Une année clôturée n'est pas « à jour ».")
     a.toucher("voir les élèves")
     montre(a, "21 élèves inactifs")
-    cache(a, "Motif non connu")
+    a.ne_voit_plus("Motif non connu")
 
 
 @scenario("hors ligne : mêmes nombres, année passée gardée (TB11)", PAGE, QUI, ordre=17)
