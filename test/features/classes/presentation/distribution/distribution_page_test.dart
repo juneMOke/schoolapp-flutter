@@ -193,6 +193,7 @@ void main() {
       (MovementRefusal.notReversible, 'annul'),
       (MovementRefusal.tooLate, '24'),
       (MovementRefusal.movedSince, 'depuis'),
+      (MovementRefusal.nothingToMove, 'déjà une classe'),
     ]) {
       testWidgets('RE28 : le refus ${refusal.name} s’explique', (tester) async {
         final bench = DistributionBench();

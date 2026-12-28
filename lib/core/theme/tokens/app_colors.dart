@@ -1772,4 +1772,36 @@ class AppColors {
   static const schoolBronzeSolid = Color(0xFF6E5432);
   static const schoolRoleInk = Color(0xFF6B4A2B);
   static const schoolRoleSoft = Color(0xFFF6F0E4);
+
+  // ── Classes v2 · tableau de bord ───────────────────────────────────────────
+
+  /// Un cycle = une couleur, de sa ligne au tableau : teinte et voile. Le
+  /// texte des humanités prend une encre plus sombre que leur teinte.
+  static const clsDashMaternelle = Color(0xFF9D164E);
+  static const clsDashMaternelleSoft = Color(0xFFFDEAF2);
+  static const clsDashPrimaire = vertSavane;
+  static const clsDashPrimaireSoft = Color(0xFFEDF5EE);
+  static const clsDashCteb = info;
+  static const clsDashCtebSoft = Color(0xFFE9F2F7);
+  static const clsDashHumanites = hrCategoryAdministrative;
+  static const clsDashHumanitesInk = Color(0xFF7D5518);
+  static const clsDashHumanitesSoft = Color(0xFFFBF4E4);
+
+  static const clsDashGirls = terreCuite;
+  static const clsDashBoys = bleuArdoise;
+  static const clsDashOthers = Color(0xFF8B97A0);
+  static const clsDashGirlsSoft = Color(0xFFFAEFE9);
+  static const clsDashBoysSoft = Color(0xFFEAF1F7);
+
+  /// Les chiffres des tuiles, sur le bandeau.
+  static const clsDashBannerGirls = Color(0xFFF3B9A2);
+  static const clsDashBannerBoys = Color(0xFFA9CFE9);
+  static const clsDashBannerFresh = Color(0xFF6FCF8D);
+  static const clsDashBannerLead = Color(0x24F3B9A2);
+  static const clsDashBannerLeadEdge = Color(0x99D9A24E);
+
+  /// Les encadrés de chiffres, le rail des choix, la piste d'une barre.
+  static const clsDashStat = Color(0xFFF8F9FB);
+  static const clsDashRail = Color(0xFFEEF2F5);
+  static const clsDashBadge = Color(0xFFDCE3E8);
 }

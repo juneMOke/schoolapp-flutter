@@ -104,10 +104,10 @@ abstract final class ClassBalancer {
     ];
   }
 
-  /// La cible : chaque sexe réparti à un élève près, l'effectif aussi. Les
-  /// classes qui reçoivent l'élève de plus se choisissent par programmation
-  /// dynamique : le nombre de classes d'un niveau reste petit, mais essayer
-  /// toutes les combinaisons des trois sexes ne tiendrait pas au-delà.
+  /// La cible : filles, garçons et effectif répartis à un élève près ; les
+  /// « autres » comblent l'effectif, l'écart ne les regarde pas. Les classes
+  /// qui reçoivent l'élève de plus se choisissent par programmation dynamique :
+  /// essayer toutes les combinaisons ne tiendrait pas.
   static List<ClassLoad> _bestTarget(
     List<String> ids,
     Map<String, List<BalancedStudent>> rosters,
@@ -115,32 +115,25 @@ abstract final class ClassBalancer {
   ) {
     final n = ids.length;
     final sum = loads.reduce((a, b) => a + b);
-    final base = {for (final g in _order) g: sum.of(g) ~/ n};
-    final extra = {for (final g in _order) g: sum.of(g) % n};
-    final floor = base.values.reduce((a, b) => a + b);
-    // Un effectif à un élève près : les suppléments d'une classe valent
-    // `low` ou `low + 1`.
-    final extras = extra.values.reduce((a, b) => a + b);
-    final low = extras ~/ n;
+    final girls = sum.girls ~/ n, boys = sum.boys ~/ n, total = sum.total ~/ n;
+    final goal = (sum.girls % n, sum.boys % n, sum.total % n);
 
     var states = <(int, int, int), _Plan>{(0, 0, 0): const _Plan(0, 0, [])};
     for (var i = 0; i < n; i++) {
       final next = <(int, int, int), _Plan>{};
       for (final MapEntry(key: used, value: plan) in states.entries) {
         for (var mask = 0; mask < 8; mask++) {
-          final f = mask & 1, m = (mask >> 1) & 1, o = (mask >> 2) & 1;
-          final given = f + m + o;
-          if (given != low && given != low + 1) continue;
-          final key = (used.$1 + f, used.$2 + m, used.$3 + o);
-          if (key.$1 > extra[ClassGender.female]! ||
-              key.$2 > extra[ClassGender.male]! ||
-              key.$3 > extra[ClassGender.other]!) {
+          final f = mask & 1, m = (mask >> 1) & 1, t = (mask >> 2) & 1;
+          final others = total + t - girls - f - boys - m;
+          if (others < 0) continue;
+          final key = (used.$1 + f, used.$2 + m, used.$3 + t);
+          if (key.$1 > goal.$1 || key.$2 > goal.$2 || key.$3 > goal.$3) {
             continue;
           }
           final load = ClassLoad(
-            girls: base[ClassGender.female]! + f,
-            boys: base[ClassGender.male]! + m,
-            others: base[ClassGender.other]! + o,
+            girls: girls + f,
+            boys: boys + m,
+            others: others,
           );
           final candidate = plan.add(
             load,
@@ -154,13 +147,7 @@ abstract final class ClassBalancer {
       }
       states = next;
     }
-    assert(floor * n + extras == sum.total, 'personne ne se perd');
-    return states[(
-          extra[ClassGender.female]!,
-          extra[ClassGender.male]!,
-          extra[ClassGender.other]!,
-        )]!
-        .loads;
+    return states[goal]!.loads;
   }
 
   /// Combien quittent la classe pour atteindre [target], et combien d'entre

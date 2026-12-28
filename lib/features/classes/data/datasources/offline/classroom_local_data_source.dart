@@ -326,6 +326,33 @@ class ClassroomLocalDataSource {
     });
   }
 
+  /// Retire un transfert que le serveur a refusé : resté non synchronisé, il
+  /// masquerait la vraie classe à chaque lecture.
+  Future<void> discardRefusedTransfer(String transferId) => _db.delete(
+    transfersTable,
+    where: 'id = ? AND sync_status <> ?',
+    whereArgs: [transferId, SyncState.synced.dbValue],
+  );
+
+  /// Parmi [studentIds], ceux que l'effectif de [classroomId] ne porte pas,
+  /// actifs ou non : le serveur refuserait l'appel entier pour un seul. Vide si
+  /// l'effectif n'est pas sur la tablette — rien ne permet alors de juger.
+  Future<Set<String>> studentsOutsideClassroom({
+    required String classroomId,
+    required String academicYearId,
+    required List<String> studentIds,
+  }) async {
+    final rows = await _db.query(
+      membersTable,
+      columns: ['student_id'],
+      where: 'classroom_id = ? AND academic_year_id = ?',
+      whereArgs: [classroomId, academicYearId],
+    );
+    if (rows.isEmpty) return const {};
+    final inside = {for (final r in rows) r['student_id']! as String};
+    return studentIds.toSet().difference(inside);
+  }
+
   /// Classe courante **composée** d'un élève (CF3/CF4, cf. [_composedClassroomExpr])
   /// pour une année : un transfert local non synchronisé gagne, sinon le
   /// miroir. `null` si l'élève n'a pas (encore) de ligne membre locale pour

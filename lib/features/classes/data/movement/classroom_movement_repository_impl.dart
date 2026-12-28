@@ -70,6 +70,7 @@ class ClassroomMovementRepositoryImpl implements ClassroomMovementRepository {
       if (original == null ||
           original.kind == MovementKind.undo ||
           original.isReverted ||
+          original.isImported ||
           original.syncState == RecordSyncState.failed) {
         return const Left(
           MovementRefusedFailure(MovementRefusal.notReversible),
@@ -135,7 +136,7 @@ class ClassroomMovementRepositoryImpl implements ClassroomMovementRepository {
     }
     final id = _ids.newId();
     try {
-      await _write.record(
+      final kept = await _write.record(
         MovementDraft(
           id: id,
           academicYearId: academicYearId,
@@ -150,6 +151,11 @@ class ClassroomMovementRepositoryImpl implements ClassroomMovementRepository {
           nowMs: _now(),
         ),
       );
+      if (kept == 0) {
+        return const Left(
+          MovementRefusedFailure(MovementRefusal.nothingToMove),
+        );
+      }
     } catch (e) {
       return Left(StorageFailure('Écriture du mouvement : $e'));
     }

@@ -41,7 +41,35 @@ void main() {
         await db.execute('ALTER TABLE $table DROP COLUMN $column');
       }
       for (final resource in ['classrooms', 'classroom_members', 'autre']) {
-        await db.insert('sync_meta', {'resource': resource, 'cursor': 'c'});
+        await db.insert('sync_meta', {
+          'resource': resource,
+          'cursor': 'c',
+          'synced_at': 7,
+        });
+      }
+
+      await db.execute('DROP INDEX idx_ref_members_student');
+      // Deux transferts v1 : l'un encore en file, l'autre refusé.
+      for (final id in ['en-file', 'refusé']) {
+        await db.insert('classroom_transfers', {
+          'id': id,
+          'student_id': 's',
+          'from_classroom_id': 'a',
+          'to_classroom_id': 'b',
+          'school_level_id': 'l',
+          'academic_year_id': 'y',
+          'transferred_at': 1,
+          'sync_status': 'PENDING_SYNC',
+        });
+        await db.insert('outbox', {
+          'id': 'o-$id',
+          'aggregate_type': 'CLASSROOM_TRANSFER',
+          'aggregate_id': id,
+          'operation': 'CREATE',
+          'payload': '{}',
+          'status': id == 'refusé' ? 'SYNC_ERROR' : 'PENDING',
+          'created_at': 1,
+        });
       }
 
       await migrateTenantDatabase(db, 215);
@@ -50,8 +78,21 @@ void main() {
       expect(await db.query('classroom_movements'), isEmpty);
       await db.query('ref_classroom_members', columns: ['placement']);
       await db.query('ref_classrooms', columns: ['teacher_sex']);
-      final kept = await db.query('sync_meta', columns: ['resource']);
-      expect(kept.map((r) => r['resource']), ['autre']);
+      expect(await db.query('sync_meta', orderBy: 'resource'), [
+        {'resource': 'autre', 'cursor': 'c', 'synced_at': 7},
+        {'resource': 'classroom_members', 'cursor': null, 'synced_at': 7},
+        {'resource': 'classrooms', 'cursor': null, 'synced_at': 7},
+      ]);
+      expect((await db.query('classroom_transfers')).map((r) => r['id']), [
+        'en-file',
+      ]);
+      final indexes = await db.rawQuery(
+        'PRAGMA index_list(ref_classroom_members)',
+      );
+      expect(
+        indexes.map((r) => r['name']),
+        contains('idx_ref_members_student'),
+      );
     },
   );
 }

@@ -3,15 +3,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/core/offline/id_generator.dart';
 import 'package:school_app_flutter/core/offline/outbox_dao.dart';
-import 'package:school_app_flutter/core/offline/outbox_dependency_gate.dart';
+import 'package:school_app_flutter/core/offline/outbox_entry.dart';
 import 'package:school_app_flutter/core/offline/outbox_sync_handler.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
+import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/classes/data/board/classes_board_dao.dart';
 import 'package:school_app_flutter/features/classes/data/datasources/offline/classroom_local_data_source.dart';
 import 'package:school_app_flutter/features/classes/data/models/offline/classroom_member_dto.dart';
 import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_api.dart';
 import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_change_bus.dart';
 import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_dto.dart';
+import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_enrollments.dart';
 import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_ids.dart';
 import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_outbox_handler.dart';
 import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_read_dao.dart';
@@ -20,6 +22,7 @@ import 'package:school_app_flutter/features/classes/data/movement/classroom_move
 import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_write_dao.dart';
 import 'package:school_app_flutter/features/classes/domain/movement/classroom_movement.dart';
 import 'package:school_app_flutter/features/classes/domain/movement/classroom_movement_repository.dart';
+import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_student_remap_dao.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:uuid/uuid.dart';
 
@@ -123,19 +126,18 @@ void main() {
   late ClassroomMovementChangeBus bus;
   late List<MovementVerdict> verdicts;
   late ClassroomLocalDataSource local;
-  final dependency = <String, OutboxDependencyState>{};
+  late CurrentUserContext user;
   var now = 1000000;
 
   setUp(() async {
     db = await openSchoolDb();
     now = DateTime.utc(2026, 12, 28, 9).millisecondsSinceEpoch;
-    dependency.clear();
     server = _Server();
     bus = ClassroomMovementChangeBus();
     verdicts = [];
     bus.verdicts.listen(verdicts.add);
     local = ClassroomLocalDataSource(db);
-    final user = CurrentUserContext()..set('u1', schoolId: kSchool);
+    user = CurrentUserContext()..set('u1', schoolId: kSchool);
     final read = ClassroomMovementReadDao(db);
     repo = ClassroomMovementRepositoryImpl(
       read: read,
@@ -149,9 +151,8 @@ void main() {
       api: server,
       read: read,
       sync: ClassroomMovementSyncDao(db),
-      outbox: OutboxDao(db),
-      dependency: (id, _) async =>
-          dependency[id] ?? OutboxDependencyState.ready,
+      enrollments: ClassroomMovementEnrollments(db).call,
+      ids: const IdGenerator(Uuid()),
       bus: bus,
       currentUser: user,
       extras: const {},
@@ -195,6 +196,22 @@ void main() {
     final result = await repo.undo(id, author: _author);
     return result.getOrElse(() => fail('$result'));
   }
+
+  Future<void> enrollment(
+    String studentId,
+    SyncState state, {
+    int? syncedAt,
+    String? reviewNote,
+  }) => db.update(
+    'enrollments',
+    {
+      'sync_status': state.dbValue,
+      'synced_at': syncedAt,
+      'review_note': reviewNote,
+    },
+    where: 'student_id = ?',
+    whereArgs: [studentId],
+  );
 
   /// Un tour de file, comme le moteur : du plus ancien au plus récent.
   Future<List<OutboxDispatchOutcome>> flush() async {
@@ -447,17 +464,17 @@ void main() {
 
   test('le lot attend une inscription qui n’est pas encore partie', () async {
     await distribute();
-    dependency['s1'] = OutboxDependencyState.waiting;
+    await enrollment('s1', SyncState.pendingSync);
     expect(await flush(), [OutboxDispatchOutcome.blocked]);
     expect(server.bodies, isEmpty);
     server.failure = _refusal(409, 'ENROLLMENT_NOT_YET_SYNCED');
-    dependency.clear();
+    await enrollment('s1', SyncState.synced);
     expect(await flush(), [OutboxDispatchOutcome.blocked]);
   });
 
   test('une inscription refusée ne retient pas les autres élèves', () async {
     await distribute();
-    dependency['s1'] = OutboxDependencyState.parentFailed;
+    await enrollment('s1', SyncState.syncError);
     expect(await flush(), [OutboxDispatchOutcome.acked]);
     expect(await places(), {'s1': '—', 's2': 'B', 's3': '—'});
     expect(verdicts.single.skipped, 1);
@@ -507,5 +524,191 @@ void main() {
     expect(history.first.kind, MovementKind.distribution);
     expect(history.first.syncState, RecordSyncState.pending);
     expect(history.last.authorName, 'Collègue');
+  });
+
+  // Revue adversariale du 28 décembre 2026.
+  group('revue', () {
+    test('un doublon à rattacher garde son placement (F2, RE35)', () async {
+      await distribute();
+      await enrollment('s1', SyncState.syncError, reviewNote: '[]');
+      await flush();
+      // s2 est parti sans attendre ; s1 garde sa place, dans un geste à lui.
+      expect(server.bodies, hasLength(1));
+      expect(await places(), {'s1': 'A', 's2': 'B', 's3': '—'});
+      expect(await flush(), [OutboxDispatchOutcome.blocked]);
+
+      await EnrollmentStudentRemapDao(
+        db,
+      ).remap(enrollmentId: 'e-s1', toStudentId: 's9', nowMs: now);
+      expect(await flush(), [OutboxDispatchOutcome.blocked]);
+      await enrollment('s9', SyncState.synced);
+      expect(await flush(), [OutboxDispatchOutcome.acked]);
+      final moves = (server.bodies.last['movement']! as Map)['moves'] as List;
+      expect((moves.single as Map)['studentId'], 's9');
+      expect(await places(), {'s9': 'A', 's2': 'B', 's3': '—'});
+      expect(await db.query('ref_classroom_members'), hasLength(2));
+      expect(await OutboxDao(db).pendingAll(), isEmpty);
+    });
+
+    test('un dossier déjà accepté puis refusé reste connu', () async {
+      await distribute();
+      await enrollment('s1', SyncState.syncError, syncedAt: 5);
+      expect(await flush(), [OutboxDispatchOutcome.acked]);
+      expect(await places(), {'s1': 'A', 's2': 'B', 's3': '—'});
+      expect(verdicts, isEmpty);
+    });
+
+    test('un lot déjà parti ne se rejuge pas', () async {
+      await distribute();
+      server.failure = _refusal(503, 'PANNE');
+      expect(await flush(), [OutboxDispatchOutcome.retry]);
+      await enrollment('s1', SyncState.syncError);
+      server.failure = null;
+      expect(await flush(), [OutboxDispatchOutcome.acked]);
+      expect(server.bodies.last, server.bodies.first);
+    });
+
+    test('horloge reculée : l’annulation attend toujours l’original', () async {
+      final id = await distribute();
+      server.failure = _refusal(503, 'PANNE');
+      await flush();
+      now -= const Duration(hours: 1).inMilliseconds;
+      await undo(id);
+      server
+        ..failure = null
+        ..bodies.clear();
+      while ((await OutboxDao(db).pendingAll()).isNotEmpty) {
+        final outcomes = await flush();
+        expect(outcomes, contains(OutboxDispatchOutcome.acked));
+      }
+      expect(
+        [for (final b in server.bodies) (b['movement']! as Map)['kind']],
+        ['DISTRIBUTION', 'UNDO'],
+      );
+      expect(await places(), {'s1': '—', 's2': '—', 's3': '—'});
+    });
+
+    test('le geste en attente d’un autre compte ne retient personne', () async {
+      await distribute();
+      await flush();
+      await move('s1', _a, _b);
+      user.set('u2', schoolId: kSchool);
+      now += 1000;
+      // Un autre élève, puis le même.
+      await record(MovementKind.placement, const [
+        MovementLine(studentId: 's3', to: _a),
+      ]);
+      await move('s1', _b, _a);
+      server.bodies.clear();
+      final outcomes = await flush();
+      expect(outcomes, [
+        OutboxDispatchOutcome.blocked,
+        OutboxDispatchOutcome.acked,
+        OutboxDispatchOutcome.acked,
+      ]);
+      // Le transfert de u1 attend encore, sans masquer la réponse.
+      expect(await places(), {'s1': 'A', 's2': 'B', 's3': 'A'});
+      expect(await roster(_a), {'s1', 's3'});
+    });
+
+    test('deux gestes sans élève commun ne s’attendent pas', () async {
+      await record(MovementKind.placement, const [
+        MovementLine(studentId: 's1', to: _a),
+      ]);
+      await enrollment('s1', SyncState.pendingSync);
+      await record(MovementKind.placement, const [
+        MovementLine(studentId: 's2', to: _b),
+      ]);
+      expect(await flush(), [
+        OutboxDispatchOutcome.blocked,
+        OutboxDispatchOutcome.acked,
+      ]);
+    });
+
+    test('annulé sur un autre poste : l’élève ne ressuscite pas', () async {
+      final id = await distribute();
+      await flush();
+      await undo(id);
+      server.failure = _refusal(422, 'MOVEMENT_ALREADY_REVERTED');
+      expect(await flush(), [OutboxDispatchOutcome.failed]);
+      expect(await places(), {'s1': '—', 's2': '—', 's3': '—'});
+      expect(await db.query('ref_classroom_members'), isEmpty);
+    });
+
+    test('la pierre tombale atteint la copie mise de côté', () async {
+      final id = await distribute();
+      await flush();
+      await undo(id);
+      await ClassroomMovementSyncDao(db).forgetRemovedMember('m-s1');
+      server.failure = _refusal(422, 'AUTRE_REFUS');
+      await flush();
+      expect(await places(), {'s1': '—', 's2': 'B', 's3': '—'});
+    });
+
+    test('un vieux transfert v1 ne masque pas la réponse', () async {
+      await distribute();
+      await flush();
+      await db.insert('classroom_transfers', {
+        'id': 't-v1',
+        'student_id': 's1',
+        'from_classroom_id': _a,
+        'to_classroom_id': _b,
+        'school_level_id': kLevel,
+        'academic_year_id': kYear,
+        'transferred_at': now,
+        'sync_status': 'PENDING_SYNC',
+      });
+      await OutboxDao(db).enqueue(
+        OutboxEntry(
+          id: 'o-v1',
+          aggregateType: 'CLASSROOM_TRANSFER',
+          aggregateId: 't-v1',
+          operation: OutboxOperation.create,
+          payload: '{}',
+          createdAt: now,
+        ),
+      );
+      final id = await move('s1', _b, _a);
+      final entry = (await OutboxDao(db).pendingAll()).singleWhere(
+        (e) => e.id == ClassroomMovementIds.outboxEntry(id),
+      );
+      // Encore en file, il passe devant.
+      expect(
+        (await handler.dispatch(entry)).outcome,
+        OutboxDispatchOutcome.blocked,
+      );
+      await OutboxDao(db).markSyncError('o-v1', 'refusé');
+      expect(await flush(), [OutboxDispatchOutcome.acked]);
+      expect(await places(), {'s1': 'A', 's2': 'B', 's3': '—'});
+    });
+
+    test('un élève qui a déjà une classe n’est pas placé deux fois', () async {
+      await distribute();
+      now += 1000;
+      final again = await repo.record(
+        academicYearId: kYear,
+        schoolLevelId: kLevel,
+        kind: MovementKind.placement,
+        lines: const [MovementLine(studentId: 's1', to: _b)],
+        author: _author,
+      );
+      again.fold(
+        (f) => expect(
+          (f as MovementRefusedFailure).refusal,
+          MovementRefusal.nothingToMove,
+        ),
+        (_) => fail('un placement vide ne s’enregistre pas'),
+      );
+      expect(await db.query('classroom_movements'), hasLength(1));
+      expect(await places(), {'s1': 'A', 's2': 'B', 's3': '—'});
+    });
+
+    test('la lecture par élève passe par son index', () async {
+      final plan = await db.rawQuery(
+        'EXPLAIN QUERY PLAN SELECT 1 FROM ref_classroom_members '
+        "WHERE student_id = 's1' AND academic_year_id = '$kYear'",
+      );
+      expect('$plan', contains('idx_ref_members_student'));
+    });
   });
 }

@@ -58,6 +58,12 @@ const TableSchema refClassroomsTable = TableSchema(
   ],
 );
 
+/// v217 : la classe d'un élève se lit par élève ; sans cet index, chaque élève
+/// d'un lot parcourt toute l'année.
+const String kRefMembersStudentIndexSql =
+    'CREATE INDEX IF NOT EXISTS idx_ref_members_student '
+    'ON ref_classroom_members(student_id, academic_year_id)';
+
 /// `ref_classroom_members` — roster nominatif dénormalisé (CF1). Produit par
 /// Classe, consommé par Présence (roster local partagé). `status` filtre l'ACTIVE.
 ///
@@ -91,6 +97,7 @@ const TableSchema refClassroomMembersTable = TableSchema(
         'ON ref_classroom_members(classroom_id, status)',
     'CREATE INDEX idx_ref_members_year '
         'ON ref_classroom_members(academic_year_id)',
+    kRefMembersStudentIndexSql,
   ],
 );
 

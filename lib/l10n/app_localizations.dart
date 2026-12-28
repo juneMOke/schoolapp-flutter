@@ -13445,6 +13445,666 @@ abstract class AppLocalizations {
   /// **'Student distribution'**
   String get syncAggregateClassroomMovement;
 
+  /// No description provided for @clsDashEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get clsDashEyebrow;
+
+  /// No description provided for @clsDashTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes dashboard'**
+  String get clsDashTitle;
+
+  /// No description provided for @clsDashIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'This year’s headcount: who is enrolled and active, the girls / boys balance, cycle by cycle and class by class.'**
+  String get clsDashIntro;
+
+  /// No description provided for @clsDashYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get clsDashYear;
+
+  /// No description provided for @clsDashYearCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (current)'**
+  String clsDashYearCurrent(String name);
+
+  /// No description provided for @clsDashSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{classes, plural, =1{1 class} other{{classes} classes}} · {cycles, plural, =1{1 cycle} other{{cycles} cycles}} · {average, plural, =1{1 student} other{{average} students}} per class on average'**
+  String clsDashSummary(int classes, int cycles, int average);
+
+  /// No description provided for @clsDashFreshNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to date · just now'**
+  String get clsDashFreshNow;
+
+  /// No description provided for @clsDashFreshMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to date · {n} min ago'**
+  String clsDashFreshMinutes(int n);
+
+  /// No description provided for @clsDashFreshHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to date · {n} h ago'**
+  String clsDashFreshHours(int n);
+
+  /// No description provided for @clsDashFreshOld.
+  ///
+  /// In en, this message translates to:
+  /// **'Last synchronization · {n, plural, =1{1 day ago} other{{n} days ago}}'**
+  String clsDashFreshOld(int n);
+
+  /// No description provided for @clsDashKeptCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy from {date}'**
+  String clsDashKeptCopy(DateTime date);
+
+  /// No description provided for @clsDashActives.
+  ///
+  /// In en, this message translates to:
+  /// **'Active students'**
+  String get clsDashActives;
+
+  /// No description provided for @clsDashVsLastYear.
+  ///
+  /// In en, this message translates to:
+  /// **'{delta} vs last year'**
+  String clsDashVsLastYear(String delta);
+
+  /// No description provided for @clsDashStable.
+  ///
+  /// In en, this message translates to:
+  /// **'stable vs last year'**
+  String get clsDashStable;
+
+  /// No description provided for @clsDashYearClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'closed year'**
+  String get clsDashYearClosed;
+
+  /// No description provided for @clsDashGirls.
+  ///
+  /// In en, this message translates to:
+  /// **'Girls'**
+  String get clsDashGirls;
+
+  /// No description provided for @clsDashBoys.
+  ///
+  /// In en, this message translates to:
+  /// **'Boys'**
+  String get clsDashBoys;
+
+  /// No description provided for @clsDashShareOfActives.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}% of active students'**
+  String clsDashShareOfActives(int n);
+
+  /// No description provided for @clsDashInactives.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get clsDashInactives;
+
+  /// No description provided for @clsDashSeeStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'see the students'**
+  String get clsDashSeeStudents;
+
+  /// No description provided for @clsDashNoInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'none inactive'**
+  String get clsDashNoInactive;
+
+  /// No description provided for @clsDashClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get clsDashClasses;
+
+  /// No description provided for @clsDashInCycles.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{in 1 cycle} other{in {n} cycles}}'**
+  String clsDashInCycles(int n);
+
+  /// No description provided for @clsDashCyclesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Breakdown by cycle'**
+  String get clsDashCyclesTitle;
+
+  /// No description provided for @clsDashCyclesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand a cycle to see its classes'**
+  String get clsDashCyclesHint;
+
+  /// No description provided for @clsDashCycleMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'{classes, plural, =1{1 class} other{{classes} classes}} · {percent}% of students'**
+  String clsDashCycleMeta(int classes, int percent);
+
+  /// No description provided for @clsDashGirlsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} G'**
+  String clsDashGirlsShort(int n);
+
+  /// No description provided for @clsDashBoysShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} B'**
+  String clsDashBoysShort(int n);
+
+  /// No description provided for @clsDashGirlLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'G'**
+  String get clsDashGirlLetter;
+
+  /// No description provided for @clsDashBoyLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'B'**
+  String get clsDashBoyLetter;
+
+  /// No description provided for @clsDashInactiveCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{none inactive} =1{1 inactive} other{{n} inactive}}'**
+  String clsDashInactiveCount(int n);
+
+  /// No description provided for @clsDashSeeChart.
+  ///
+  /// In en, this message translates to:
+  /// **'See the level chart'**
+  String get clsDashSeeChart;
+
+  /// No description provided for @clsDashFilterTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter the table on this cycle'**
+  String get clsDashFilterTable;
+
+  /// No description provided for @clsDashCycleMaternelle.
+  ///
+  /// In en, this message translates to:
+  /// **'Preschool'**
+  String get clsDashCycleMaternelle;
+
+  /// No description provided for @clsDashCyclePrimaire.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary'**
+  String get clsDashCyclePrimaire;
+
+  /// No description provided for @clsDashCycleCteb.
+  ///
+  /// In en, this message translates to:
+  /// **'CTEB'**
+  String get clsDashCycleCteb;
+
+  /// No description provided for @clsDashCycleHumanites.
+  ///
+  /// In en, this message translates to:
+  /// **'Humanities'**
+  String get clsDashCycleHumanites;
+
+  /// No description provided for @clsDashCodeMaternelle.
+  ///
+  /// In en, this message translates to:
+  /// **'PRE'**
+  String get clsDashCodeMaternelle;
+
+  /// No description provided for @clsDashCodePrimaire.
+  ///
+  /// In en, this message translates to:
+  /// **'PRIM'**
+  String get clsDashCodePrimaire;
+
+  /// No description provided for @clsDashCodeCteb.
+  ///
+  /// In en, this message translates to:
+  /// **'CTEB'**
+  String get clsDashCodeCteb;
+
+  /// No description provided for @clsDashCodeHumanites.
+  ///
+  /// In en, this message translates to:
+  /// **'HUM'**
+  String get clsDashCodeHumanites;
+
+  /// No description provided for @clsDashLevelsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Headcount by level'**
+  String get clsDashLevelsTitle;
+
+  /// No description provided for @clsDashLevelsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the cycle to show · tap a bar to open the class'**
+  String get clsDashLevelsHint;
+
+  /// No description provided for @clsDashChartCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Displayed cycle'**
+  String get clsDashChartCycle;
+
+  /// No description provided for @clsDashAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'average {value}'**
+  String clsDashAverage(String value);
+
+  /// No description provided for @clsDashBubble.
+  ///
+  /// In en, this message translates to:
+  /// **'{girls} G · {boys} B · {percent}% girls'**
+  String clsDashBubble(int girls, int boys, int percent);
+
+  /// No description provided for @clsDashGirlsPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}% G'**
+  String clsDashGirlsPercent(int n);
+
+  /// No description provided for @clsDashPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}%'**
+  String clsDashPercent(int n);
+
+  /// No description provided for @clsDashStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'Students'**
+  String get clsDashStudents;
+
+  /// No description provided for @clsDashDecimal.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}'**
+  String clsDashDecimal(double value);
+
+  /// No description provided for @clsDashAveragePerClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Average per class'**
+  String get clsDashAveragePerClass;
+
+  /// No description provided for @clsDashBarLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {total, plural, =0{no students} =1{1 student} other{{total} students}}, {girls} girls, {boys} boys'**
+  String clsDashBarLabel(String name, int total, int girls, int boys);
+
+  /// No description provided for @clsDashDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Class details'**
+  String get clsDashDetailTitle;
+
+  /// No description provided for @clsDashDetailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 class} other{{n} classes}} · tap a column to sort'**
+  String clsDashDetailHint(int n);
+
+  /// No description provided for @clsDashDetailHintCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 class} other{{n} classes}} · {cycle} · tap a column to sort'**
+  String clsDashDetailHintCycle(int n, String cycle);
+
+  /// No description provided for @clsDashDetailHintCards.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 class} other{{n} classes}}'**
+  String clsDashDetailHintCards(int n);
+
+  /// No description provided for @clsDashAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get clsDashAll;
+
+  /// No description provided for @clsDashSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a class'**
+  String get clsDashSearch;
+
+  /// No description provided for @clsDashSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Class, code or homeroom teacher'**
+  String get clsDashSearchHint;
+
+  /// No description provided for @clsDashSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the search'**
+  String get clsDashSearchClear;
+
+  /// No description provided for @clsDashColClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get clsDashColClass;
+
+  /// No description provided for @clsDashColCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle'**
+  String get clsDashColCycle;
+
+  /// No description provided for @clsDashColLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Headcount'**
+  String get clsDashColLoad;
+
+  /// No description provided for @clsDashColSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'Girls / boys'**
+  String get clsDashColSplit;
+
+  /// No description provided for @clsDashSortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by {column}'**
+  String clsDashSortBy(String column);
+
+  /// No description provided for @clsDashSort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get clsDashSort;
+
+  /// No description provided for @clsDashSortReverse.
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse the order'**
+  String get clsDashSortReverse;
+
+  /// No description provided for @clsDashNone.
+  ///
+  /// In en, this message translates to:
+  /// **'—'**
+  String get clsDashNone;
+
+  /// No description provided for @clsDashTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total · {n, plural, =1{1 class} other{{n} classes}}'**
+  String clsDashTotal(int n);
+
+  /// No description provided for @clsDashStudentCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 student} other{{n} students}}'**
+  String clsDashStudentCount(int n);
+
+  /// No description provided for @clsDashRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{first}–{last} of {total, plural, =1{1 class} other{{total} classes}}'**
+  String clsDashRange(int first, int last, int total);
+
+  /// No description provided for @clsDashNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No class matches the search.'**
+  String get clsDashNoMatch;
+
+  /// No description provided for @clsDashSeeClass.
+  ///
+  /// In en, this message translates to:
+  /// **'See class {name}'**
+  String clsDashSeeClass(String name);
+
+  /// No description provided for @clsDashTeacherMr.
+  ///
+  /// In en, this message translates to:
+  /// **'Mr {name}'**
+  String clsDashTeacherMr(String name);
+
+  /// No description provided for @clsDashTeacherMrs.
+  ///
+  /// In en, this message translates to:
+  /// **'Ms {name}'**
+  String clsDashTeacherMrs(String name);
+
+  /// No description provided for @clsDashTeacherLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Homeroom teacher: '**
+  String get clsDashTeacherLabel;
+
+  /// No description provided for @clsDashNoTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'not appointed yet'**
+  String get clsDashNoTeacher;
+
+  /// No description provided for @clsDashActivesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get clsDashActivesShort;
+
+  /// No description provided for @clsDashOfGirls.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}% girls'**
+  String clsDashOfGirls(int n);
+
+  /// No description provided for @clsDashOfBoys.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}% boys'**
+  String clsDashOfBoys(int n);
+
+  /// No description provided for @clsDashSearchStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a student'**
+  String get clsDashSearchStudent;
+
+  /// No description provided for @clsDashSince.
+  ///
+  /// In en, this message translates to:
+  /// **'{reason} · since {date}'**
+  String clsDashSince(String reason, DateTime date);
+
+  /// No description provided for @clsDashReasonUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason unknown'**
+  String get clsDashReasonUnknown;
+
+  /// No description provided for @clsDashClassNoInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'No inactive student in this class.'**
+  String get clsDashClassNoInactive;
+
+  /// No description provided for @clsDashClassNoActive.
+  ///
+  /// In en, this message translates to:
+  /// **'No student in this class.'**
+  String get clsDashClassNoActive;
+
+  /// No description provided for @clsDashNoStudentMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No student matches.'**
+  String get clsDashNoStudentMatch;
+
+  /// No description provided for @clsDashPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous class'**
+  String get clsDashPrevious;
+
+  /// No description provided for @clsDashNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next class'**
+  String get clsDashNext;
+
+  /// No description provided for @clsDashPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'{index} / {count}'**
+  String clsDashPosition(int index, int count);
+
+  /// No description provided for @clsDashToDistribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Student distribution'**
+  String get clsDashToDistribution;
+
+  /// No description provided for @clsDashToLists.
+  ///
+  /// In en, this message translates to:
+  /// **'Student lists'**
+  String get clsDashToLists;
+
+  /// No description provided for @clsDashClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get clsDashClose;
+
+  /// No description provided for @clsDashInactiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive students'**
+  String get clsDashInactiveTitle;
+
+  /// No description provided for @clsDashInactiveCountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{No inactive student} =1{1 inactive student} other{{n} inactive students}}'**
+  String clsDashInactiveCountTitle(int n);
+
+  /// No description provided for @clsDashReasonChip.
+  ///
+  /// In en, this message translates to:
+  /// **'{reason} · {n}'**
+  String clsDashReasonChip(String reason, int n);
+
+  /// No description provided for @clsDashEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No classes for this year'**
+  String get clsDashEmptyTitle;
+
+  /// No description provided for @clsDashEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes appear here once they are created in Configuration and students are assigned to them.'**
+  String get clsDashEmptyBody;
+
+  /// No description provided for @clsDashLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the classes dashboard'**
+  String get clsDashLoading;
+
+  /// No description provided for @clsDashErrorNetworkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection'**
+  String get clsDashErrorNetworkTitle;
+
+  /// No description provided for @clsDashErrorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'The headcount has not been downloaded on this device yet. Connect it a first time.'**
+  String get clsDashErrorNetwork;
+
+  /// No description provided for @clsDashErrorUnauthorizedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session expired'**
+  String get clsDashErrorUnauthorizedTitle;
+
+  /// No description provided for @clsDashErrorUnauthorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Sign in again to view the classes.'**
+  String get clsDashErrorUnauthorized;
+
+  /// No description provided for @clsDashErrorForbiddenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Access denied'**
+  String get clsDashErrorForbiddenTitle;
+
+  /// No description provided for @clsDashErrorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile does not allow you to view the classes dashboard.'**
+  String get clsDashErrorForbidden;
+
+  /// No description provided for @clsDashErrorServerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Server error'**
+  String get clsDashErrorServerTitle;
+
+  /// No description provided for @clsDashErrorServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server could not return the headcount. Try again in a moment.'**
+  String get clsDashErrorServer;
+
+  /// No description provided for @clsDashRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get clsDashRetry;
+
+  /// No description provided for @clsDashContactAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact the administrator'**
+  String get clsDashContactAdmin;
+
+  /// No description provided for @clsDashReconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again'**
+  String get clsDashReconnect;
+
+  /// No description provided for @clsDashIncident.
+  ///
+  /// In en, this message translates to:
+  /// **'Incident code: {code}'**
+  String clsDashIncident(String code);
+
   /// No description provided for @offlineQueuedGeneric.
   ///
   /// In en, this message translates to:

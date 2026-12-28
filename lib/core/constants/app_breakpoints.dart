@@ -559,4 +559,11 @@ class AppBreakpoints {
 
   /// Sous cette largeur, le sexe passe sur l'avatar pour laisser le nom entier.
   static const double clsRepStudentWideMin = 340.0;
+
+  /// Classes ▸ Tableau de bord : sous cette fenêtre, le tableau perd Cycle et
+  /// Inactifs (spec v2, §4.1).
+  static const double clsDashTableFullMin = 1000.0;
+
+  /// Les cinq tuiles tiennent sur une ligne dès cette largeur de bandeau.
+  static const double clsDashTilesOneRowMin = 860.0;
 }
