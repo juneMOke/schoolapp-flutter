@@ -160,6 +160,23 @@ class FakeCalendarRepository implements SchoolCalendarRepository {
   Future<List<SchoolEventRecord>> takeSuperseded(String calendarId) async =>
       const [];
 
+  final deletedDrafts = <SchoolCalendar>[];
+  Either<Failure, Unit> deleteDraftResult = const Right(unit);
+
+  @override
+  Future<Either<Failure, Unit>> deleteDraft(SchoolCalendar draft) async {
+    if (deleteDraftResult.isRight()) deletedDrafts.add(draft);
+    return deleteDraftResult;
+  }
+
+  var orphans = <SchoolEventRecord>[];
+
+  @override
+  Future<List<SchoolEventRecord>> orphanedRefusals() async => orphans;
+
+  @override
+  Future<void> dismissOrphanedRefusals() async => orphans = [];
+
   @override
   Future<void> refresh() async {}
 

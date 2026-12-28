@@ -46,6 +46,8 @@ class EventFormMessages extends StatelessWidget {
                 CalendarLabels.day(context, yearStart),
                 CalendarLabels.day(context, yearEnd),
               ),
+              CalendarEventError.examOnHoliday =>
+                l10n.schoolCalendarErrorExamOnHoliday,
               _ => l10n.schoolCalendarErrorTitleTooLong,
             }),
         for (final warning in check.warnings)

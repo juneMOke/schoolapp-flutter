@@ -26550,6 +26550,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get schoolCalendarErrorExamOnHoliday =>
+      'Un examen ne peut pas tomber uniquement sur un jour férié national.';
+
+  @override
   String get schoolCalendarErrorTitleTooLong =>
       'L\'intitulé dépasse 80 caractères.';
 
@@ -26821,6 +26825,13 @@ class AppLocalizationsFr extends AppLocalizations {
           'L\'école remplace déjà cet élément national.',
       'CALENDAR_PERIODS_INVALID':
           'Les périodes de l\'année ne seraient plus complètes : une sous-période doit rester dans sa période, sans chevauchement.',
+      'CALENDAR_EXAM_ON_HOLIDAY':
+          'Un examen ne peut pas être posé uniquement sur un jour férié.',
+      'CALENDAR_SOURCE_NOT_PUBLISHED':
+          'Seul un calendrier publié peut être dupliqué.',
+      'CALENDAR_EVENTS_OUT_OF_YEAR':
+          'Des événements sortent des dates du cadre national. Corrigez-les, puis publiez.',
+      'CALENDAR_PUBLISHED': 'Un calendrier publié ne peut pas être supprimé.',
       'other': 'Le serveur a refusé ce geste.',
     });
     return '$_temp0';

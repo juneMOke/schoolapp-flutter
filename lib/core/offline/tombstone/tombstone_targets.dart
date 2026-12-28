@@ -104,6 +104,11 @@ class TombstoneTarget {
 /// Le retrait ne touche que ce qui est `SYNCED`.
 const String kSyncedStatus = 'SYNCED';
 
+/// Les événements d'un calendrier, sauf ceux qui portent un geste non envoyé.
+const String kDeleteSyncedCalendarEventsSql =
+    'DELETE FROM school_calendar_events '
+    "WHERE calendar_id = ? AND sync_status = '$kSyncedStatus'";
+
 /// `resource` (clé serveur) → table locale.
 ///
 /// Les ressources absentes sont ignorées **sans erreur** : le contrat prévoit
@@ -203,6 +208,14 @@ const Map<String, TombstoneTarget> kTombstoneTargets = {
   'schedule_sessions': TombstoneTarget(
     table: 'ref_recurring_sessions',
     scopeColumn: 'teacher_id',
+  ),
+
+  // ── calendrier scolaire ───────────────────────────────────────────────────
+  // Un brouillon supprimé : une seule pierre tombale, celle du calendrier. Un
+  // événement encore à envoyer reste : il sera refusé, et ce refus se montre.
+  'school_calendars': TombstoneTarget(
+    table: 'school_calendars',
+    descendantsSql: [kDeleteSyncedCalendarEventsSql],
   ),
 
   // ── notation ──────────────────────────────────────────────────────────────

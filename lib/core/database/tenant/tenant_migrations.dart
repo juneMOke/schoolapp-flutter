@@ -415,6 +415,37 @@ Future<void> migrateTenantDatabase(
       staffAttendanceDocumentsTable,
     ]);
   }
+  if (upTo(218)) {
+    await _repullSchoolCalendars(db);
+  }
+}
+
+/// v218 — Agenda & Horaires v2. Une version antérieure ignorait la pierre
+/// tombale d'un brouillon supprimé, et son curseur l'a dépassée : calendriers et
+/// événements synchronisés repartent de zéro. Les gestes en attente ou refusés
+/// restent.
+Future<void> _repullSchoolCalendars(DatabaseExecutor db) async {
+  Future<bool> has(String table) async => (await db.rawQuery(
+    "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?",
+    [table],
+  )).isNotEmpty;
+
+  if (await has('school_calendar_events')) {
+    await db.execute(
+      "DELETE FROM school_calendar_events WHERE sync_status = 'SYNCED'",
+    );
+  }
+  if (await has('school_calendars')) {
+    await db.execute('DELETE FROM school_calendars');
+  }
+  if (await has('sync_meta')) {
+    await db.execute(
+      'DELETE FROM sync_meta WHERE resource IN '
+      "('calendar_calendars', 'calendar_events') "
+      "OR resource LIKE 'calendar\\_calendars@%' ESCAPE '\\' "
+      "OR resource LIKE 'calendar\\_events@%' ESCAPE '\\'",
+    );
+  }
 }
 
 /// v212 — Dépenses récurrentes (contrat §10.2). Une version antérieure a pu

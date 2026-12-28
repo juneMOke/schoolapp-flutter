@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/offline/tombstone/tombstone_targets.dart';
 import 'dart:async';
 
 import 'package:dartz/dartz.dart';
@@ -149,6 +150,14 @@ class SchoolCalendarRepositoryImpl implements SchoolCalendarRepository {
       _events.takeSuperseded(calendarId);
 
   @override
+  Future<List<SchoolEventRecord>> orphanedRefusals() =>
+      _events.orphanedRefusals(_schoolId);
+
+  @override
+  Future<void> dismissOrphanedRefusals() =>
+      _events.dismissOrphanedRefusals(_schoolId);
+
+  @override
   Future<void> refresh() async {
     final coordinator = _coordinator;
     if (coordinator != null) await coordinator.pullSubset(resources);
@@ -194,6 +203,27 @@ class SchoolCalendarRepositoryImpl implements SchoolCalendarRepository {
           ...resourcesOf(SyncPlanKeys.academicsGradesReferential),
         }),
       );
+    }
+    return result;
+  }
+
+  @override
+  Future<Either<Failure, Unit>> deleteDraft(SchoolCalendar draft) async {
+    final result = await _online.deleteDraft(
+      id: draft.id,
+      revision: draft.revision,
+    );
+    if (result.isRight()) {
+      await _db.transaction((txn) async {
+        // Un geste en attente reste : son refus sera montré.
+        await txn.rawDelete(kDeleteSyncedCalendarEventsSql, [draft.id]);
+        await txn.delete(
+          'school_calendars',
+          where: 'id = ?',
+          whereArgs: [draft.id],
+        );
+      });
+      unawaited(refresh());
     }
     return result;
   }

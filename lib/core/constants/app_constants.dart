@@ -1295,7 +1295,13 @@ class AppConstants {
   // v216 (2026-12-27) : un compte, plusieurs écoles — `auth_local_membership`
   // (rôle et droits par école) et `auth_local_session.school_id`. Palier de
   // l'APPAREIL ; chaque compte connu reçoit la ligne de son école.
-  static const int offlineDbSchemaVersion = 216;
+  //
+  // v217 : réservé à Classes v2.
+  //
+  // v218 (2026-12-28) : Agenda & Horaires v2 — les calendriers et événements
+  // déjà envoyés se re-tirent en entier : une version antérieure ignorait la
+  // suppression d'un brouillon. Palier d'école.
+  static const int offlineDbSchemaVersion = 218;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.
@@ -2417,6 +2423,9 @@ class AppConstants {
   /// **POST** `{targetId, natures}` = dupliquer vers l'année suivante.
   static String calendarDuplicateEndpoint(String id) =>
       '$calendarCalendarsEndpoint/$id/duplicate';
+
+  /// **DELETE** `?revision=` = supprimer un brouillon jamais publié.
+  static String calendarEndpoint(String id) => '$calendarCalendarsEndpoint/$id';
 
   /// **POST** `{revision}` = publier.
   static String calendarPublishEndpoint(String id) =>

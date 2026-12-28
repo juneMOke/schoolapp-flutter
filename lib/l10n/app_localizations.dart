@@ -40249,6 +40249,12 @@ abstract class AppLocalizations {
   /// **'Outside the school year ({start} → {end}).'**
   String schoolCalendarErrorOutOfYear(String start, String end);
 
+  /// No description provided for @schoolCalendarErrorExamOnHoliday.
+  ///
+  /// In en, this message translates to:
+  /// **'An exam cannot fall only on a national public holiday.'**
+  String get schoolCalendarErrorExamOnHoliday;
+
   /// No description provided for @schoolCalendarErrorTitleTooLong.
   ///
   /// In en, this message translates to:
@@ -40558,7 +40564,7 @@ abstract class AppLocalizations {
   /// No description provided for @schoolCalendarRefusal.
   ///
   /// In en, this message translates to:
-  /// **'{code, select, CALENDAR_NATURE_FORBIDDEN{Your account cannot add this kind of event.} CALENDAR_DATES_INVALID{The end date is before the start date.} CALENDAR_OUT_OF_YEAR{The date is outside the school year.} CALENDAR_ARCHIVED{This calendar is archived and can no longer change.} CALENDAR_ELEMENT_LOCKED{A national framework element cannot change.} CALENDAR_NOT_FOUND{This calendar no longer exists.} CALENDAR_SCOPE_INVALID{What the event concerns is not recognised.} CALENDAR_EVENT_INVALID{The title or note is not valid.} CALENDAR_FRAMEWORK_MISSING{This year\'s national framework is not published yet.} CALENDAR_CHANGED{The calendar changed since you read it: it was reloaded.} CALENDAR_YEAR_TAKEN{This year already has a calendar.} CALENDAR_YEAR_NOT_CREATABLE{This year cannot be prepared yet.} CALENDAR_REPLACEMENT_INVALID{This replacement does not match the national element: same kind and scope, on an element of this year\'s framework.} CALENDAR_ALREADY_REPLACED{The school already replaces this national element.} CALENDAR_PERIODS_INVALID{The year\'s periods would no longer be complete: a sub-period must stay within its period, with no overlap.} other{The server refused this action.}}'**
+  /// **'{code, select, CALENDAR_NATURE_FORBIDDEN{Your account cannot add this kind of event.} CALENDAR_DATES_INVALID{The end date is before the start date.} CALENDAR_OUT_OF_YEAR{The date is outside the school year.} CALENDAR_ARCHIVED{This calendar is archived and can no longer change.} CALENDAR_ELEMENT_LOCKED{A national framework element cannot change.} CALENDAR_NOT_FOUND{This calendar no longer exists.} CALENDAR_SCOPE_INVALID{What the event concerns is not recognised.} CALENDAR_EVENT_INVALID{The title or note is not valid.} CALENDAR_FRAMEWORK_MISSING{This year\'s national framework is not published yet.} CALENDAR_CHANGED{The calendar changed since you read it: it was reloaded.} CALENDAR_YEAR_TAKEN{This year already has a calendar.} CALENDAR_YEAR_NOT_CREATABLE{This year cannot be prepared yet.} CALENDAR_REPLACEMENT_INVALID{This replacement does not match the national element: same kind and scope, on an element of this year\'s framework.} CALENDAR_ALREADY_REPLACED{The school already replaces this national element.} CALENDAR_PERIODS_INVALID{The year\'s periods would no longer be complete: a sub-period must stay within its period, with no overlap.} CALENDAR_EXAM_ON_HOLIDAY{An exam cannot fall only on public holidays.} CALENDAR_SOURCE_NOT_PUBLISHED{Only a published calendar can be duplicated.} CALENDAR_EVENTS_OUT_OF_YEAR{Some events fall outside the national framework dates. Fix them, then publish.} CALENDAR_PUBLISHED{A published calendar cannot be deleted.} other{The server refused this action.}}'**
   String schoolCalendarRefusal(String code);
 
   /// No description provided for @schoolCalendarErrorNetworkTitle.

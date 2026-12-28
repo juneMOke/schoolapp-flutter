@@ -26288,6 +26288,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get schoolCalendarErrorExamOnHoliday =>
+      'An exam cannot fall only on a national public holiday.';
+
+  @override
   String get schoolCalendarErrorTitleTooLong =>
       'The title is longer than 80 characters.';
 
@@ -26556,6 +26560,13 @@ class AppLocalizationsEn extends AppLocalizations {
           'The school already replaces this national element.',
       'CALENDAR_PERIODS_INVALID':
           'The year\'s periods would no longer be complete: a sub-period must stay within its period, with no overlap.',
+      'CALENDAR_EXAM_ON_HOLIDAY':
+          'An exam cannot fall only on public holidays.',
+      'CALENDAR_SOURCE_NOT_PUBLISHED':
+          'Only a published calendar can be duplicated.',
+      'CALENDAR_EVENTS_OUT_OF_YEAR':
+          'Some events fall outside the national framework dates. Fix them, then publish.',
+      'CALENDAR_PUBLISHED': 'A published calendar cannot be deleted.',
       'other': 'The server refused this action.',
     });
     return '$_temp0';

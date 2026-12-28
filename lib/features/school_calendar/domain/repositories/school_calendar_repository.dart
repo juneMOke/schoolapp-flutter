@@ -67,6 +67,13 @@ abstract class SchoolCalendarRepository {
   /// Les événements qu'un autre appareil a écrasés, rendus une fois.
   Future<List<SchoolEventRecord>> takeSuperseded(String calendarId);
 
+  /// Les ajouts refusés parce que leur brouillon a été supprimé ailleurs : ils
+  /// n'ont plus de calendrier où se montrer, la liste les montre donc.
+  Future<List<SchoolEventRecord>> orphanedRefusals();
+
+  /// Écarte ces ajouts refusés, à la demande de l'utilisateur.
+  Future<void> dismissOrphanedRefusals();
+
   /// Tire les trois flux du calendrier.
   Future<void> refresh();
 
@@ -82,6 +89,10 @@ abstract class SchoolCalendarRepository {
   });
 
   Future<Either<Failure, SchoolCalendar>> publish(SchoolCalendar calendar);
+
+  /// Supprime un brouillon jamais publié, avec ses événements. Un brouillon
+  /// déjà supprimé est un succès (réponse perdue, autre appareil).
+  Future<Either<Failure, Unit>> deleteDraft(SchoolCalendar draft);
 
   /// Le document officiel du ministère joint au cadre de [yearLabel].
   Future<Either<Failure, PrintableDocument>> frameworkDocument(

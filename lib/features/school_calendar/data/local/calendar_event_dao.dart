@@ -208,6 +208,33 @@ class CalendarEventDao {
     return [for (final r in rows) _recordOf(r)];
   }
 
+  static const String _orphanedRefusal =
+      'school_id = ? AND sync_status = ? AND calendar_id NOT IN '
+      '(SELECT id FROM school_calendars WHERE school_id = ?)';
+
+  List<Object?> _orphanedArgs(String schoolId) => [
+    schoolId,
+    RecordSyncState.failed.dbValue,
+    schoolId,
+  ];
+
+  /// Les gestes refusés dont le calendrier n'est plus sur l'appareil.
+  Future<List<SchoolEventRecord>> orphanedRefusals(String schoolId) async {
+    final rows = await _db.query(
+      _table,
+      where: _orphanedRefusal,
+      whereArgs: _orphanedArgs(schoolId),
+      orderBy: 'start_date, id',
+    );
+    return [for (final r in rows) _recordOf(r)];
+  }
+
+  Future<void> dismissOrphanedRefusals(String schoolId) => _db.delete(
+    _table,
+    where: _orphanedRefusal,
+    whereArgs: _orphanedArgs(schoolId),
+  );
+
   static Map<String, Object?> _row(
     SchoolEventRecord record, {
     required String schoolId,

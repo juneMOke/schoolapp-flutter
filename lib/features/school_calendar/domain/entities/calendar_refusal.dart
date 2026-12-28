@@ -18,7 +18,11 @@ enum CalendarRefusal {
   yearNotCreatable('CALENDAR_YEAR_NOT_CREATABLE'),
   replacementInvalid('CALENDAR_REPLACEMENT_INVALID'),
   alreadyReplaced('CALENDAR_ALREADY_REPLACED'),
-  periodsInvalid('CALENDAR_PERIODS_INVALID');
+  periodsInvalid('CALENDAR_PERIODS_INVALID'),
+  examOnHoliday('CALENDAR_EXAM_ON_HOLIDAY'),
+  sourceNotPublished('CALENDAR_SOURCE_NOT_PUBLISHED'),
+  eventsOutOfYear('CALENDAR_EVENTS_OUT_OF_YEAR'),
+  published('CALENDAR_PUBLISHED');
 
   const CalendarRefusal(this.detailCode);
 
