@@ -61,9 +61,11 @@ void main() {
       tester,
     ) async {
       await open(tester, sampleState(published7a()).copyWith(busy: true));
-      expect(find.text('Copier…'), findsOneWidget);
-      expect(find.text('Modifier'), findsOneWidget);
-      await tester.tap(find.text('Copier…'));
+      // La barre collante a son double : seul celui qu'on touche compte.
+      final copy = find.text('Copier…').hitTestable();
+      expect(copy, findsOneWidget);
+      expect(find.text('Modifier').hitTestable(), findsOneWidget);
+      await tester.tap(copy);
       await tester.pumpAndSettle();
       expect(find.text('Copier un emploi du temps'), findsNothing);
     });
