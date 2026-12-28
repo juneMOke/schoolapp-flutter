@@ -146,8 +146,10 @@ def li13(a):
 def li14(a):
     from scenarios.classes.gestes import centre, ligne, ouvrir_niveau
     base(a)
-    qui = "TSHALA MWAMBA Rachel"
-    b_ = classes("P1")[1][0]
+    a_, b_ = [c for c, _ in classes("P1")]
+    famille, post, prenom = lire("select student_last_name, student_middle_name, student_first_name from classroom_members "
+                                 f"where classroom_id = '{a_}' and student_gender = 'FEMALE' order by student_id")[0]
+    qui = f"{famille.upper()} {post.upper()} {prenom.title()}"
     ouvrir_niveau(a, "P1", qui)
     a.relais.repondre(503, "POST .*classroom-movements", fois=1)
     a.glisser(centre(ligne(a, qui)), centre(ligne(a, "MUKENDI MUKEBA Marie")))
@@ -158,7 +160,7 @@ def li14(a):
     a.toucher("Télécharger")
     a.toucher("Télécharger le PDF")
     a.attendre(lambda: len(a.relais.pdf) > n, "le PDF, après l'envoi", 90)
-    a.verifie("Rachel" in texte_pdf(a.relais.pdf[-1][1]) and b_ in places("P1").values(), "Le PDF ignore le transfert.")
+    a.verifie(famille.upper() in texte_pdf(a.relais.pdf[-1][1]) and b_ in places("P1").values(), "Le PDF ignore le transfert.")
     a.verifie(a.session()["attente"] == 0, "Le mouvement n'est pas parti.")
 
 
@@ -169,10 +171,10 @@ def li17(a):
     _classe(a, "CTEB8")
     a.toucher("Changer le titulaire")
     montre(a, "Titulaire de la classe")
-    a.taper("ngalula", champ=-1)
-    a.toucher("NGALULA TSHALA" if any("NGALULA TSHALA" in t for t in lit(a)) else "Ngalula Tshala", -1)
+    a.taper("mujinga", champ=len(a.champs()) - 1)
+    a.toucher("MUJINGA KAPINGA", -1)
     a.toucher("Enregistrer", -1)
     montre(a, "Titulaire enregistré")
-    prof = lire(f"select t.last_name from classrooms c join teachers t on t.id = c.homeroom_teacher_id where c.id = '{c}'")
-    a.verifie(prof and prof[0][0].casefold() == "ngalula", f"{prof}")
-    montre(a, "Titulaire : Mme Ngalula Tshala")
+    prof = lire(f"select t.last_name from classrooms c join teachers t on t.id = c.teacher_id where c.id = '{c}'")
+    a.verifie(prof and prof[0][0].casefold() == "mujinga", f"{prof}")
+    montre(a, "MUJINGA KAPINGA")

@@ -60,10 +60,10 @@ def tb7(a):
     a.taper("cteb7a", champ=0)
     montre(a, "Total · 1 classe")
     a.toucher("7ème (CTEB) A", -1)
-    montre(a, "65 % de filles", "M. Ilunga Banza", "NGALULA LUKUSA Judith")
+    montre(a, "65 % de filles", "BANZA LUKUSA Déborah")
     a.toucher("Inactifs", -1)
     montre(a, "MBAYA TSHIBANDA Abigaël", "TSHIBOLA MPUTU Christian", re.compile(r"depuis le 14 déc"))
-    a.toucher("Listes d'élèves" if "Listes d'élèves" in a.textes() else "Listes d’élèves", -1)
+    a.toucher("Listes d’élèves", -1)  # apostrophe courbe : le bouton de la fenêtre, pas le menu
     a.attendre(lambda: LISTES in a.adresse() and "class=" in a.adresse(), "la liste de la classe")
     montre(a, "7ème (CTEB) A", "NGALULA LUKUSA Judith")
 

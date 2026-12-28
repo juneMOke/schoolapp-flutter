@@ -4,7 +4,7 @@ import re
 from collections import Counter
 
 from scenarios.classes.gestes import (LISTES, REPARTITION, TABLEAU, base, centre, classes, deplacer_ailleurs, effectifs,
-                                      hors_ligne, jeu, lire, ligne, maintenant, montre, mouvements, nom, ouvrir, ouvrir_niveau,
+                                      hors_ligne, jeu, lire, ligne, lisse, maintenant, montre, mouvements, nom, ouvrir, ouvrir_niveau,
                                       parti, places, scenario, totaux)
 
 PAGE, QUI = "classes-repartition", "direction"
@@ -86,7 +86,7 @@ def re3(a):
     ouvrir_niveau(a, "M3", "44 élèves à répartir dans 2 classes", taille=(1440, 3600))
     a.toucher("Voir l'aperçu de la répartition")
     montre(a, "Aperçu : rien n'est encore enregistré")
-    eleves = {(l[4].strip()): l[0] for l in a.lignes() if re.fullmatch(r"[A-ZÉ]+ [A-ZÉ]+ \S+", l[4].strip())}
+    eleves = {lisse(l[4]).strip(): l[0] for l in a.lignes() if re.fullmatch(r"[A-Z]+ [A-Z]+ \S+", lisse(l[4]).strip())}
     a.toucher("Appliquer la répartition")
     montre(a, "Répartition appliquée : 44 élèves placés dans 2 classes")
     parti(a)
@@ -172,7 +172,7 @@ def re9(a):
     f, g = zip(*effectifs("HG-SCI-1"))
     a.verifie(max(f) - min(f) <= 1 and max(g) - min(g) <= 1, f"{f} {g}")
     a.toucher("Historique")
-    montre(a, "Historique du niveau", "Rééquilibrage : 6 transferts", "Junior Moke (direction)")
+    montre(a, "Historique du niveau", "Rééquilibrage : 6 transferts", "MOKE Junior (direction)")
 
 
 @scenario("un transfert fait ailleurs arrive tout seul (RE11, LI15)", PAGE, QUI, ecrit=True, ordre=25)
@@ -190,11 +190,19 @@ def re11(a):
     a.attendre(lambda: ligne(a, qui)[0] > ligne(a, "KASENGA MBOMBO Grâce")[0] + 200, "l'élève dans la colonne B")
 
 
+def _fille_de_a():
+    """Une fille encore en 1ère primaire A, et le nom que l'écran lui donne."""
+    a_ = classes("P1")[0][0]
+    e, famille, post, prenom = lire(
+        "select student_id, student_last_name, student_middle_name, student_first_name from classroom_members "
+        f"where classroom_id = '{a_}' and status = 'ACTIVE' and student_gender = 'FEMALE' order by student_last_name desc, student_id")[0]
+    return e, f"{famille.upper()} {post.upper()} {prenom}"
+
+
 @scenario("hors ligne : le geste vaut aussitôt partout, puis part (RE16, TB13, DR3)", PAGE, QUI, ecrit=True, ordre=26)
 def re16(a):
     base(a)
-    qui = "MBAYA NGOY Gloria"
-    e = _eleve(qui)
+    e, qui = _fille_de_a()
     a_, b_ = [c for c, _ in classes("P1")]
     ouvrir_niveau(a, "P1", qui)
     hors_ligne(a)
@@ -203,7 +211,7 @@ def re16(a):
         montre(a, "transférée en 1ère primaire B")
         a.verifie(places("P1")[e] == a_, "Le serveur ne devait rien savoir.")
         ouvrir(a, LISTES, qui, **{"class": b_})
-        ouvrir(a, TABLEAU, "Tableau de bord des classes", recherche="1ère primaire B")
+        ouvrir(a, TABLEAU, "Tableau de bord des classes", recherche="p1b")
         montre(a, "Total · 1 classe")
         ouvrir_niveau(a, "P1", "en attente d'envoi")
     finally:
@@ -215,15 +223,20 @@ def re16(a):
 @scenario("réponse perdue, puis rejeu : un seul mouvement (RE17)", PAGE, QUI, ecrit=True, ordre=27)
 def re17(a):
     base(a)
-    qui = "LUMBU KABEYA Naomi"
+    e, qui = _fille_de_a()
     b_ = classes("P1")[1][0]
     ouvrir_niveau(a, "P1", qui)
+    parti(a)
     avant = len(mouvements("P1", "TRANSFER"))
+    depuis = a.relais.rang()
     a.relais.perdre_reponse("POST .*classroom-movements")
     a.glisser(centre(ligne(a, qui)), centre(ligne(a, "MUKENDI MUKEBA Marie")))
-    a.attendre(lambda: a.session()["attente"] == 0, "le rejeu", 180)
-    a.verifie(len(mouvements("P1", "TRANSFER")) == avant + 1, "Le rejeu a doublé le mouvement.")
-    a.verifie(places("P1")[_eleve(qui)] == b_, "Transfert absent.")
+    # D'abord écrit en base, puis rejoué : sans cela on lirait la file avant que le geste y entre.
+    a.attendre(lambda: places("P1")[e] == b_, "le transfert en base", 60)
+    a.attendre(lambda: len(a.relais.passages("POST .*classroom-movements", depuis)) >= 2, "le rejeu", 180)
+    parti(a, 60)
+    ecrits = len(mouvements("P1", "TRANSFER")) - avant
+    a.verifie(ecrits == 1, f"{ecrits} mouvements écrits au lieu d'un seul.")
 
 
 @scenario("placé ailleurs entre-temps : il y reste, et l'app le dit (RE19)", PAGE, QUI, ecrit=True, ordre=28)
@@ -266,8 +279,9 @@ def re32(a):
     base(a)
     a_, b_ = [c for c, _ in classes("P1")]
     lieux = places("P1")
-    un = next(e for e, c in lieux.items() if c == a_)
-    deux = next(e for e, c in lieux.items() if c == b_)
+    nommes = {_eleve(n) for n in ("MUKENDI MUKEBA Marie", "KASENGA MBOMBO Grâce")}
+    un = next(e for e, c in lieux.items() if c == a_ and e not in nommes)
+    deux = next(e for e, c in lieux.items() if c == b_ and e not in nommes)
     t = maintenant()
     with ThreadPoolExecutor(2) as pool:
         codes = [r[0] for r in pool.map(lambda c: deplacer_ailleurs("P1", [c], quand=t), [(un, a_, b_), (deux, b_, a_)])]

@@ -1,5 +1,5 @@
 """Qui voit et fait quoi (DR1 à DR10), et la cohérence entre onglets."""
-from scenarios.classes.gestes import (LISTES, REPARTITION, TABLEAU, annee, api, base, cache, classes, deplacer_ailleurs, jeu,
+from scenarios.classes.gestes import (LISTES, REPARTITION, TABLEAU, annee, api, base, cache, classes, deplacer_ailleurs, jeu, ligne, lire,
                                       montre, niveau, ouvrir, ouvrir_niveau, places, scenario)
 
 PAGE = "classes-droits"
@@ -54,8 +54,11 @@ def dr4(a):
 def dr6(a):
     base(a)
     ouvrir(a, "/home/disciplines-list", "RECHERCHER PAR")
-    for liste, choix in (("Cycle", "Primaire"), ("Niveau", "1ère primaire"), ("Classe", "1ère primaire A")):
-        a.toucher(liste, -1)
+    for liste, choix in (("Cycle", "Primaire"), ("Niveau", "1ère primaire"), ("Classe (optionnel)", "1ère primaire A")):
+        x, y, l, h = ligne(a, liste)  # le champ est juste sous son libellé
+        a.toucher_point(x + 200, y + h + 24)
         a.toucher(choix, -1)
     a.toucher("Rechercher", -1)
-    montre(a, "KASENGA MBOMBO")
+    famille = lire(f"select student_last_name from classroom_members where classroom_id = '{classes('P1')[0][0]}' "
+                   "and status = 'ACTIVE' order by student_last_name, student_id limit 1")[0][0]
+    montre(a, famille.upper())
