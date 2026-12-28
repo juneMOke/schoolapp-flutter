@@ -26,6 +26,7 @@ import 'package:school_app_flutter/features/auth/presentation/pages/reset_passwo
 import 'package:school_app_flutter/features/boutique/presentation/stock/pages/boutique_stock_page.dart';
 import 'package:school_app_flutter/features/boutique/presentation/dash/pages/shop_dash_scope.dart';
 import 'package:school_app_flutter/features/boutique/presentation/pos/pages/boutique_pos_page.dart';
+import 'package:school_app_flutter/features/classes/presentation/lists/pages/class_lists_page.dart';
 import 'package:school_app_flutter/features/classes/presentation/context/classes_list_intent.dart';
 import 'package:school_app_flutter/features/classes/presentation/pages/classes_feature_scope.dart';
 import 'package:school_app_flutter/features/classes/presentation/pages/classes_list_page.dart';
@@ -763,8 +764,7 @@ class AppRouter {
         ),
         GoRoute(
           path: AppRoutesNames.classesList,
-          builder: (context, state) =>
-              const ClassesListPage(intent: ClassesListIntent.classesList()),
+          builder: (context, state) => const ClassListsPage(),
         ),
         GoRoute(
           path: AppRoutesNames.disciplinesList,
