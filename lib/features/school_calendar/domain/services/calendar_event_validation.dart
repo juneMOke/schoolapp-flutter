@@ -46,7 +46,8 @@ class CalendarEventCheck extends Equatable {
 /// Contrôle d'une saisie d'événement de l'école (CAL-R7), avant tout envoi.
 ///
 /// Le serveur refuse les mêmes erreurs (`CALENDAR_DATES_INVALID`,
-/// `CALENDAR_OUT_OF_YEAR`, `CALENDAR_EXAM_ON_HOLIDAY`) ; les avertissements, eux, restent à l'écran.
+/// `CALENDAR_OUT_OF_YEAR`, `CALENDAR_EXAM_ON_HOLIDAY`) ; les avertissements,
+/// eux, restent à l'écran.
 class CalendarEventValidation {
   /// La note d'un événement (contrat : 500 caractères au plus).
   static const int noteMaxLength = 500;
@@ -61,6 +62,9 @@ class CalendarEventValidation {
     required DateTime yearStart,
     required DateTime yearEnd,
     required List<CalendarElement> nationalElements,
+
+    /// Un remplacement d'élément national n'est pas jugé sur les fériés.
+    bool isReplacement = false,
   }) {
     final errors = <CalendarEventError>[];
     final trimmed = title.trim();
@@ -77,6 +81,7 @@ class CalendarEventValidation {
     }
 
     if (nature == CalendarNature.exam &&
+        !isReplacement &&
         ExamOnHoliday.blocks(start, end, nationalElements)) {
       errors.add(CalendarEventError.examOnHoliday);
     }
