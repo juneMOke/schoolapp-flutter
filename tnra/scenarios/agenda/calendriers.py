@@ -79,7 +79,7 @@ def ca3(a):
     montre(a, "En cours")
     a.toucher("Vacances de Noël et Nouvel An", -1)
     montre(a, "Voir dans le calendrier", "Cadre national")
-    cache(a, "Supprimer", "Remplacer")
+    cache(a, "Supprimer", "Remplacer…")
 
 
 @scene("A", "« Voir dans le calendrier » arrive au bon mois", PAGE, QUI, ordre=23)
@@ -94,7 +94,8 @@ def ca4(a):
 @scene("A", "« À venir » et « Archives », égales à la base", PAGE, QUI, ordre=24)
 def ca5(a):
     ouvrir(a, CALENDRIERS, "Archives")
-    passes = a.base(f"select count(*) from school_calendars where school_id = '{ecole()}' and end_date < '{AUJOURDHUI}'")
+    passes = a.base("select count(*) from school_calendars c left join national_calendar_frameworks f on f.year_label = c.year_label "
+                    f"where c.school_id = '{ecole()}' and coalesce(c.end_date, f.end_date) < '{AUJOURDHUI}'")
     a.verifie(passes == "3", f"{passes} archives en base")
     montre(a, "Brouillon", "Cadre national attendu", f"{internes(a, SUIVANT, si='e.to_verify')} à vérifier")
     a.toucher("Afficher")

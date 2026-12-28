@@ -145,7 +145,10 @@ def ecole():
 
 
 def calendrier(a, annee, champ="id"):
-    """Un champ du calendrier de l'école de référence, « » s'il n'existe pas."""
+    """Un champ du calendrier de l'école de référence, « » s'il n'existe pas. Les bornes sont celles du cadre."""
+    if champ in ("start_date", "end_date"):
+        champ = (f"coalesce(school_calendars.{champ}, (select f.{champ} from national_calendar_frameworks f "
+                 "where f.year_label = school_calendars.year_label))")
     return a.base(f"select {champ} from school_calendars where school_id = '{ecole()}' and year_label = '{annee}'")
 
 

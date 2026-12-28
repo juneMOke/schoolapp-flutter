@@ -437,7 +437,7 @@ def an12(a):
     montre(a, "Événement supprimé")
     _detail(a, "Noël")
     montre(a, "Élément du cadre national : il s'impose à toutes les écoles")
-    cache(a, "Modifier", "Supprimer", "Remplacer")
+    cache(a, "Modifier", "Supprimer", "Remplacer…")
 
 
 @scene("A", "« Date vérifiée » : de sept à six partout", PAGE, QUI, ecrit=True, ordre=44)
