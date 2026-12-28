@@ -133,6 +133,15 @@ class AppConstants {
   static const String classroomsEndpoint = '/api/v1/classrooms';
   static const String classroomMembersEndpoint =
       '/api/v1/classrooms/{classroomId}/members';
+
+  /// **POST** = les listes d'élèves de plusieurs classes, composées par le
+  /// serveur (Classes v2).
+  static const String classListsPdfEndpoint = '/api/v1/classrooms/lists.pdf';
+  static const String classListsXlsxEndpoint = '/api/v1/classrooms/lists.xlsx';
+
+  /// **PUT** `{teacherId}` = le titulaire d'une classe ; `null` le retire.
+  static String homeroomTeacherEndpoint(String classroomId) =>
+      '/api/v1/classrooms/$classroomId/homeroom-teacher';
   static const String classroomDistributionOverviewEndpoint =
       '/api/v1/classrooms/distribution-overview';
   static const String classroomStatsEndpoint = '/api/v1/classroom-stats';
