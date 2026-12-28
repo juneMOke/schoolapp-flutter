@@ -13450,6 +13450,7 @@
   "agdYearFilteredHint": "Turn categories back on in the legend.",
   "agdYearDeleteBody": "“{title}” ({dates}) will be removed from the {year} calendar.",
   "@agdYearDeleteBody": {"placeholders": {"title": {"type": "String"}, "dates": {"type": "String"}, "year": {"type": "String"}}},
+  "agdYearDeletePublished": "Teachers will no longer see it.",
   "agdYearOutOfYear": "{count, plural, =1{1 event falls outside the national framework year ({range}). Change its date or delete it to publish.} other{{count} events fall outside the national framework year ({range}). Change their dates or delete them to publish.}}",
   "@agdYearOutOfYear": {"placeholders": {"count": {"type": "int"}, "range": {"type": "String"}}},
   "agdYearOutOfYearItem": "“{title}” · {dates}",

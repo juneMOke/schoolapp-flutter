@@ -1,11 +1,13 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
+import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_element.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_refusal.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/school_calendar.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/school_calendar_cubit.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/school_calendar_state.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/helpers/calendar_labels.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/pages/calendar_announcement.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/pages/calendar_family_notice.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/pages/school_calendar_page_actions.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/overlays/publish_calendar_dialog.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -49,8 +51,13 @@ extension SchoolCalendarPublishActions on SchoolCalendarPageActions {
       (failure) async {
         if (failure is CalendarRefusalFailure) {
           switch (failure.refusal) {
+            // Sans rien à nommer sur l'appareil, le motif seul se lit.
             case CalendarRefusal.eventsOutOfYear
-                when failure.eventIds.isNotEmpty:
+                when _outside(
+                  cubit.state,
+                  calendar,
+                  failure.eventIds,
+                ).isNotEmpty:
               return publish(
                 online: online,
                 source: source,
@@ -67,11 +74,23 @@ extension SchoolCalendarPublishActions on SchoolCalendarPageActions {
       (published) async {
         succeeded(
           l10n.schoolCalendarSnackPublished(published.yearLabel),
-          CalendarAnnouncement.published(context, published),
+          CalendarFamilyNotice.published(context, published),
         );
       },
     );
   }
+
+  /// Les événements hors de l'année : ceux que l'appareil voit, et ceux que
+  /// le serveur a nommés.
+  Set<CalendarElement> _outside(
+    SchoolCalendarState state,
+    SchoolCalendar calendar,
+    List<String> refusedIds,
+  ) => {
+    ...state.outOfYearOf(calendar),
+    for (final r in state.recordsOf(calendar))
+      if (refusedIds.contains(r.element.id)) r.element,
+  };
 
   PublishCalendarDialog _dialog(
     SchoolCalendarState state,
@@ -81,11 +100,7 @@ extension SchoolCalendarPublishActions on SchoolCalendarPageActions {
   }) {
     final l10n = AppLocalizations.of(context)!;
     final summary = state.summaryOf(calendar);
-    final outside = {
-      ...state.outOfYearOf(calendar),
-      for (final r in state.recordsOf(calendar))
-        if (refusedIds.contains(r.element.id)) r.element,
-    };
+    final outside = _outside(state, calendar, refusedIds);
     final current = state.inForce;
     return PublishCalendarDialog(
       relay: current == null || current.id == calendar.id

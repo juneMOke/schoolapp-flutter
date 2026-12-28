@@ -31,6 +31,10 @@ class CalendarMonthDayCell extends StatelessWidget {
 
   /// Jour libre, et le droit d'ajouter.
   final bool canAdd;
+
+  /// Ce que contient le jour, pour le lecteur d'écran : les bandes, posées
+  /// par-dessus, ne disent pas à quels jours elles s'étendent.
+  final List<String> titles;
   final VoidCallback? onTap;
 
   const CalendarMonthDayCell({
@@ -45,13 +49,21 @@ class CalendarMonthDayCell extends StatelessWidget {
     required this.top,
     required this.hidden,
     this.canAdd = false,
+    this.titles = const [],
     this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final label = MaterialLocalizations.of(context).formatFullDate(day);
+    final label = [
+      l10n.agdYearDayItems(
+        MaterialLocalizations.of(context).formatFullDate(day),
+        titles.length,
+      ),
+      if (isToday) l10n.schoolCalendarToday,
+      ...titles,
+    ].join(', ');
     final weekend = day.weekday >= DateTime.saturday;
     final background = isSelected
         ? AppColors.calendarSelectedSurface
@@ -65,87 +77,94 @@ class CalendarMonthDayCell extends StatelessWidget {
     final shortMonth = MaterialLocalizations.of(
       context,
     ).formatShortMonthDay(day).replaceAll(RegExp(r'\d'), '').trim();
-    return EteeloActivatable(
-      onActivate: onTap,
-      semanticLabel: label,
-      builder: (context, highlight) => DecoratedBox(
-        decoration: BoxDecoration(
-          color: highlight.any && !isSelected
-              ? AppColors.calendarHover
-              : background,
-          border: first
-              ? null
-              : const Border(
-                  left: BorderSide(color: AppColors.calendarMonthGridLine),
-                ),
-        ),
-        child: CustomPaint(
-          painter: inMonth || isSelected ? null : const CalendarHatchPainter(),
-          child: Padding(
-            padding: EdgeInsets.fromLTRB(
-              AppSpacing.sm,
-              top,
-              AppSpacing.sm,
-              AppSpacing.xs,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(
-                  height: headerHeight,
-                  child: Row(
-                    children: [
-                      _DayNumber(
-                        day: day.day,
-                        isToday: isToday,
-                        dim: !inMonth,
-                        weekend: weekend,
-                      ),
-                      if (isToday && !narrow) ...[
-                        const SizedBox(width: AppSpacing.xs),
-                        Flexible(
-                          child: Text(
-                            l10n.schoolCalendarToday,
-                            maxLines: 1,
-                            overflow: TextOverflow.fade,
-                            softWrap: false,
-                            style: AppTypography.calendarCount.copyWith(
-                              color: AppColors.terreCuite,
-                            ),
-                          ),
-                        ),
-                      ] else if (day.day == 1 && !narrow) ...[
-                        const SizedBox(width: AppSpacing.xs),
-                        Flexible(
-                          child: Text(
-                            shortMonth,
-                            maxLines: 1,
-                            softWrap: false,
-                            overflow: TextOverflow.fade,
-                            style: AppTypography.labelSmall.copyWith(
-                              color: AppColors.textMuted,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-                const Spacer(),
-                if (canAdd && highlight.any)
-                  _AddPill(label: l10n.schoolCalendarAdd)
-                else if (hidden > 0)
-                  Text(
-                    l10n.calendarMonthMore(hidden),
-                    maxLines: 1,
-                    softWrap: false,
-                    overflow: TextOverflow.fade,
-                    style: AppTypography.labelSmall.copyWith(
-                      color: AppColors.bleuArdoise,
-                      fontWeight: FontWeight.w600,
+    return Semantics(
+      selected: isSelected,
+      child: EteeloActivatable(
+        onActivate: onTap,
+        semanticLabel: label,
+        builder: (context, highlight) => ExcludeSemantics(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: highlight.any && !isSelected
+                  ? AppColors.calendarHover
+                  : background,
+              border: first
+                  ? null
+                  : const Border(
+                      left: BorderSide(color: AppColors.calendarMonthGridLine),
                     ),
-                  ),
-              ],
+            ),
+            child: CustomPaint(
+              painter: inMonth || isSelected
+                  ? null
+                  : const CalendarHatchPainter(),
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(
+                  AppSpacing.sm,
+                  top,
+                  AppSpacing.sm,
+                  AppSpacing.xs,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      height: headerHeight,
+                      child: Row(
+                        children: [
+                          _DayNumber(
+                            day: day.day,
+                            isToday: isToday,
+                            dim: !inMonth,
+                            weekend: weekend,
+                          ),
+                          if (isToday && !narrow) ...[
+                            const SizedBox(width: AppSpacing.xs),
+                            Flexible(
+                              child: Text(
+                                l10n.schoolCalendarToday,
+                                maxLines: 1,
+                                overflow: TextOverflow.fade,
+                                softWrap: false,
+                                style: AppTypography.calendarCount.copyWith(
+                                  color: AppColors.terreCuite,
+                                ),
+                              ),
+                            ),
+                          ] else if (day.day == 1 && !narrow) ...[
+                            const SizedBox(width: AppSpacing.xs),
+                            Flexible(
+                              child: Text(
+                                shortMonth,
+                                maxLines: 1,
+                                softWrap: false,
+                                overflow: TextOverflow.fade,
+                                style: AppTypography.labelSmall.copyWith(
+                                  color: AppColors.textMuted,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                    const Spacer(),
+                    if (canAdd && highlight.any)
+                      _AddPill(label: l10n.schoolCalendarAdd)
+                    else if (hidden > 0)
+                      Text(
+                        l10n.calendarMonthMore(hidden),
+                        maxLines: 1,
+                        softWrap: false,
+                        overflow: TextOverflow.fade,
+                        style: AppTypography.labelSmall.copyWith(
+                          color: AppColors.bleuArdoise,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                  ],
+                ),
+              ),
             ),
           ),
         ),

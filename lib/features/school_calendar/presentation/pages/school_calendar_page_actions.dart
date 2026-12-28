@@ -4,10 +4,12 @@ import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/widgets/app_confirmation_dialog.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_element.dart';
+import 'package:school_app_flutter/features/school_calendar/domain/services/calendar_days.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/school_calendar_cubit.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/helpers/calendar_labels.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/helpers/calendar_rights.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/pages/calendar_announcement.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/pages/calendar_single_gesture.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/pages/school_calendar_replace_actions.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/overlays/element_detail_sheet.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/overlays/event_form_dialog.dart';
@@ -73,7 +75,10 @@ class SchoolCalendarPageActions {
   }
 
   /// O2, vide (à la date du jour touché) ou pré-rempli.
-  Future<void> edit({CalendarElement? element, DateTime? day}) async {
+  Future<void> edit({CalendarElement? element, DateTime? day}) =>
+      CalendarSingleGesture.run(cubit, () => _edit(element, day));
+
+  Future<void> _edit(CalendarElement? element, DateTime? day) async {
     final state = cubit.state;
     final calendar = state.calendar;
     if (calendar == null) return;
@@ -92,7 +97,10 @@ class SchoolCalendarPageActions {
         newId: cubit.newEventId(),
         yearLabel: calendar.yearLabel,
         initial: initial,
-        initialDay: day,
+        // Le premier mois commence avant la rentrée, le dernier finit après.
+        initialDay: day == null
+            ? null
+            : CalendarDays.clamp(day, calendar.startDate, calendar.endDate),
         natures: rights.writableNatures,
         scopes: state.scopes,
         yearStart: calendar.startDate,
@@ -114,22 +122,29 @@ class SchoolCalendarPageActions {
                 CalendarLabels.dates(context, saved, year: true),
               )
             : _l10n.schoolCalendarSnackEdited,
-        saved,
+        calendar: calendar,
+        told: [saved],
+        saved: saved,
+        before: element,
       ),
     );
   }
 
   /// O6, puis la suppression (CAL-R12).
   Future<void> delete(CalendarElement element) async {
-    final year = cubit.state.calendar?.yearLabel ?? '';
+    final calendar = cubit.state.calendar;
+    if (calendar == null) return;
     final confirmed = await showAppConfirmationDialog(
       context: context,
       title: _l10n.schoolCalendarDeleteTitle,
-      message: _l10n.agdYearDeleteBody(
-        element.title,
-        CalendarLabels.dates(context, element, year: true),
-        year,
-      ),
+      message: [
+        _l10n.agdYearDeleteBody(
+          element.title,
+          CalendarLabels.dates(context, element, year: true),
+          calendar.yearLabel,
+        ),
+        if (calendar.isPublished) _l10n.agdYearDeletePublished,
+      ].join(' '),
       confirmLabel: _l10n.schoolCalendarDelete,
       cancelLabel: _l10n.schoolCalendarFormCancel,
       isDestructive: true,
@@ -137,9 +152,15 @@ class SchoolCalendarPageActions {
     if (!context.mounted || !confirmed) return;
     final result = await cubit.deleteEvent(element);
     if (!context.mounted) return;
+    final removed = [element];
     result.fold(
       (f) => AppSnackBar.showError(context, CalendarLabels.failure(_l10n, f)),
-      (_) => changed(_l10n.schoolCalendarSnackDeleted, element, deleted: true),
+      (_) => changed(
+        _l10n.schoolCalendarSnackDeleted,
+        calendar: calendar,
+        told: removed,
+        removed: removed,
+      ),
     );
   }
 

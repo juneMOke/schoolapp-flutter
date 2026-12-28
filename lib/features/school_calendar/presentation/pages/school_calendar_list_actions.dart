@@ -7,6 +7,7 @@ import 'package:school_app_flutter/features/school_calendar/domain/entities/cale
 import 'package:school_app_flutter/features/school_calendar/domain/entities/school_calendar.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/calendar_summary.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/school_calendar_cubit.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/pages/calendar_single_gesture.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/overlays/calendar_online_dialogs.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/overlays/calendar_popin.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/overlays/element_detail_sheet.dart';
@@ -20,7 +21,10 @@ class SchoolCalendarListActions {
 
   const SchoolCalendarListActions(this.context, this.cubit);
 
-  Future<void> create({String? year}) async {
+  Future<void> create({String? year}) =>
+      CalendarSingleGesture.run(cubit, () => _create(year));
+
+  Future<void> _create(String? year) async {
     final created = await CalendarPopin.show<SchoolCalendar>(
       context,
       NewCalendarDialog(
@@ -34,7 +38,10 @@ class SchoolCalendarListActions {
   }
 
   /// Vers l'année suivante, depuis un calendrier publié.
-  Future<void> duplicate(SchoolCalendar source) async {
+  Future<void> duplicate(SchoolCalendar source) =>
+      CalendarSingleGesture.run(cubit, () => _duplicate(source));
+
+  Future<void> _duplicate(SchoolCalendar source) async {
     final target = source.nextYearLabel;
     if (target == null || !source.isPublished) return;
     final state = cubit.state;

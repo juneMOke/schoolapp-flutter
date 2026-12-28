@@ -27024,6 +27024,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get agdYearDeletePublished => 'Teachers will no longer see it.';
+
+  @override
   String agdYearOutOfYear(int count, String range) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

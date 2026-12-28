@@ -118,7 +118,8 @@ class CalendarDayAgenda extends StatelessWidget {
               ),
             ),
           ),
-        if (canWrite)
+        if (canWrite &&
+            CalendarDays.within(day, calendar.startDate, calendar.endDate))
           EteeloButton.secondary(
             label: l10n.schoolCalendarAddOn(
               CalendarLabels.dayLong(context, day),

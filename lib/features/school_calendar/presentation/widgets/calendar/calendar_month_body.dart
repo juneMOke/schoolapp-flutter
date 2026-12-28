@@ -60,6 +60,8 @@ class CalendarMonthBody extends StatelessWidget {
           onElementTap: actions.openElement,
           onDayTap: _onDay,
           canAdd: canWrite,
+          firstDay: state.calendar?.startDate,
+          lastDay: state.calendar?.endDate,
         );
         final slide = CalendarMonthSlide(month: month, child: grid);
         final list = CalendarMonthSide(
@@ -69,7 +71,7 @@ class CalendarMonthBody extends StatelessWidget {
           records: {for (final r in state.events) r.element.id: r},
           scopes: state.scopes,
           today: state.today,
-          canWrite: canWrite,
+          canWrite: canWrite && (day == null || _inYear(day)),
           onOpen: actions.openElement,
           onAdd: actions.addOn,
           onClearDay: () => cubit.selectDay(null),
@@ -96,6 +98,12 @@ class CalendarMonthBody extends StatelessWidget {
     );
   }
 
+  bool _inYear(DateTime day) {
+    final calendar = state.calendar;
+    return calendar != null &&
+        CalendarDays.within(day, calendar.startDate, calendar.endDate);
+  }
+
   /// I6 : jour libre et droit d'ajouter → O2 à cette date ; un seul élément
   /// → O1 ; plusieurs → la liste montre ce jour.
   void _onDay(DateTime day) {
@@ -104,7 +112,7 @@ class CalendarMonthBody extends StatelessWidget {
         if (e.nature != CalendarNature.period && e.covers(day)) e,
     ];
     if (covering.isEmpty) {
-      if (canWrite) actions.addOn(CalendarDays.of(day));
+      if (canWrite && _inYear(day)) actions.addOn(CalendarDays.of(day));
     } else if (covering.length == 1) {
       actions.openElement(covering.single);
     } else {
