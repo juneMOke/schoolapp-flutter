@@ -1,7 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
@@ -10,8 +9,9 @@ import 'package:school_app_flutter/features/school_calendar/domain/repositories/
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/school_calendar_cubit.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/school_calendar_state.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/list/calendar_card.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/widgets/list/calendars_list_actions.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/list/calendars_list_view.dart';
-import 'package:school_app_flutter/features/school_calendar/presentation/widgets/list/current_year_hero.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/widgets/list/hero_year_line.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 import 'fake_calendar_repository.dart';
@@ -55,25 +55,24 @@ Widget _host(
 }) => MaterialApp(
   locale: const Locale('fr'),
   supportedLocales: AppLocalizations.supportedLocales,
-  localizationsDelegates: const [
-    AppLocalizations.delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-  ],
+  localizationsDelegates: AppLocalizations.localizationsDelegates,
   home: Scaffold(
-    body: BlocProvider.value(
-      value: cubit,
-      child: BlocBuilder<SchoolCalendarCubit, SchoolCalendarState>(
-        builder: (context, state) => SingleChildScrollView(
-          child: CalendarsListView(
-            state: state,
-            canCreate: canPublish,
-            canSeeDrafts: canSeeDrafts,
-            canPublish: canPublish,
-            onCreate: () {},
-            onOpen: (_) {},
-            onPublish: (c) => published?.add(c),
+    body: BlocBuilder<SchoolCalendarCubit, SchoolCalendarState>(
+      bloc: cubit,
+      builder: (context, state) => SingleChildScrollView(
+        child: CalendarsListView(
+          state: state,
+          canSeeDrafts: canSeeDrafts,
+          canPublish: canPublish,
+          actions: CalendarsListActions(
+            create: ({year}) {},
+            open: (_, {verifyOnly = false}) {},
+            openElement: (_, _) {},
+            duplicate: (_) {},
+            publish: (c) => published?.add(c),
+            deleteDraft: (_) {},
+            retry: () {},
+            dismissOrphans: () {},
           ),
         ),
       ),
@@ -132,11 +131,12 @@ void main() {
       final published = <SchoolCalendar>[];
       final c = await _load(_DraftOnly());
       await tester.pumpWidget(_host(c, published: published));
-      final hero = tester.widget<CurrentYearHero>(find.byType(CurrentYearHero));
+      await tester.pumpAndSettle();
+      final hero = tester.widget<HeroYearLine>(find.byType(HeroYearLine));
       expect(hero.phase, CalendarPhase.draft);
       expect(find.textContaining('Pas encore publié'), findsOneWidget);
       expect(find.byType(CalendarCard), findsNothing);
-      expect(find.text('À VENIR'), findsNothing);
+      expect(find.text('À venir'), findsNothing);
       await tester.tap(find.text('Publier'));
       expect(published.single.yearLabel, '2026-2027');
       await c.close();
@@ -148,7 +148,7 @@ void main() {
       _wide(tester);
       final c = await _load(_DraftOnly());
       await tester.pumpWidget(_host(c, canPublish: false));
-      expect(find.byType(CurrentYearHero), findsOneWidget);
+      expect(find.byType(HeroYearLine), findsOneWidget);
       expect(find.text('Publier'), findsNothing);
       await c.close();
     });
@@ -159,7 +159,7 @@ void main() {
       _wide(tester);
       final c = await _load(_DraftOnly());
       await tester.pumpWidget(_host(c, canSeeDrafts: false, canPublish: false));
-      expect(find.byType(CurrentYearHero), findsNothing);
+      expect(find.byType(HeroYearLine), findsNothing);
       expect(find.textContaining('Pas encore publié'), findsNothing);
       await c.close();
     });

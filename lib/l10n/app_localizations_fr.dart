@@ -26791,6 +26791,277 @@ class AppLocalizationsFr extends AppLocalizations {
   String get schoolCalendarLoading => 'Chargement du calendrier scolaire';
 
   @override
+  String get agdCalEyebrow => 'Agenda & Horaires';
+
+  @override
+  String get agdCalSubtitle =>
+      'Le cadre national et les événements de l\'école, un calendrier par année scolaire.';
+
+  @override
+  String agdCalPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String agdCalProgress(int percent) {
+    return 'Avancement de l\'année : $percent%';
+  }
+
+  @override
+  String agdCalWeekOf(int week, int count) {
+    return 'Semaine $week sur $count';
+  }
+
+  @override
+  String get agdCalDraftNotice =>
+      'Pas encore publié : les enseignants ne le voient pas.';
+
+  @override
+  String agdCalMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count autres',
+      one: '+1 autre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get agdCalNoClasses => 'Pas de cours';
+
+  @override
+  String get agdCalBetweenPeriods => 'entre deux périodes';
+
+  @override
+  String get agdCalNoPeriodToday => 'aucune période aujourd\'hui';
+
+  @override
+  String agdCalDaysLeft(int count) {
+    return 'J−$count';
+  }
+
+  @override
+  String get agdCalNoDeadline => 'ni examen ni congé à venir';
+
+  @override
+  String agdCalToVerifyDetail(String when, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'dates reprises, année prochaine',
+      one: 'date reprise, année prochaine',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'dates reprises',
+      one: 'date reprise',
+    );
+    String _temp2 = intl.Intl.selectLogic(when, {
+      'next': '$_temp0',
+      'other': '$_temp1',
+    });
+    return '$_temp2';
+  }
+
+  @override
+  String get agdCalNothingToVerify => 'rien à vérifier';
+
+  @override
+  String agdCalTimelineSubtitle(String year) {
+    return '$year · touchez un rendez-vous pour son détail';
+  }
+
+  @override
+  String get agdCalTimelineBack => 'Rendez-vous précédents';
+
+  @override
+  String get agdCalTimelineForward => 'Rendez-vous suivants';
+
+  @override
+  String get agdCalDeleteDraft => 'Supprimer le brouillon';
+
+  @override
+  String get agdCalOfflineTitle => 'Hors ligne.';
+
+  @override
+  String get agdCalOfflineBody =>
+      'Vous voyez la version enregistrée sur cet appareil ; vos ajouts et modifications y restent et partiront au retour du réseau. La publication attend le réseau.';
+
+  @override
+  String agdCalLastSync(String date, String time) {
+    return 'Dernière synchronisation : $date à $time.';
+  }
+
+  @override
+  String agdCalOrphansTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count modifications n\'ont pas été enregistrées : leur brouillon a été supprimé.',
+      one:
+          '1 modification n\'a pas été enregistrée : son brouillon a été supprimé.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get agdCalOrphansHint =>
+      'Notez ce que vous voulez garder et ajoutez-le à un autre calendrier.';
+
+  @override
+  String get agdCalOrphansDismiss => 'Écarter';
+
+  @override
+  String get agdCalSeeInCalendar => 'Voir dans le calendrier';
+
+  @override
+  String agdCalNewStep(int step) {
+    return 'Nouveau calendrier · étape $step sur 2';
+  }
+
+  @override
+  String get agdCalNewChoose => 'Choisir l\'année scolaire';
+
+  @override
+  String get agdCalNewCheck => 'Vérifier avant de créer';
+
+  @override
+  String get agdCalFrameworkPublished => 'Cadre national publié';
+
+  @override
+  String get agdCalFrameworkNotYet => 'Cadre national pas encore publié';
+
+  @override
+  String get agdCalContinue => 'Continuer';
+
+  @override
+  String get agdCalPreviousStep => 'Étape précédente';
+
+  @override
+  String get agdCalFactYear => 'Année';
+
+  @override
+  String get agdCalFactStatus => 'Statut';
+
+  @override
+  String get agdCalFactStart => 'Rentrée';
+
+  @override
+  String get agdCalFactNational => 'Éléments nationaux';
+
+  @override
+  String get agdCalFactStartUnknown => 'à venir';
+
+  @override
+  String get agdCalFactNationalNone => '0 pour l\'instant';
+
+  @override
+  String get agdCalFactNationalAwaited => 'intégrés à la création';
+
+  @override
+  String get agdCalNewEmptyNotice =>
+      'Le calendrier démarre vide et recevra le cadre national dès sa publication.';
+
+  @override
+  String get agdCalDuplicateShift =>
+      'Les dates sont <b>décalées de 52 semaines</b> : un événement du vendredi reste un vendredi. Chaque élément repris est marqué <v>à vérifier</v>.';
+
+  @override
+  String agdCalDuplicateAwaited(String year) {
+    return 'Le cadre national $year n\'est pas encore publié. Il sera ajouté automatiquement dès sa publication.';
+  }
+
+  @override
+  String agdCalDuplicateResult(String state, String year) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'inForce':
+          'Le résultat est un <b>brouillon</b> : $year reste en vigueur.',
+      'other':
+          'Le résultat est un <b>brouillon</b> : $year n\'est pas modifié.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String agdCalCreatedToVerify(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count éléments à vérifier',
+      one: '1 élément à vérifier',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get agdCalDeleteEyebrow => 'Brouillon jamais publié';
+
+  @override
+  String agdCalDeleteTitle(String year) {
+    return 'Supprimer le brouillon $year ?';
+  }
+
+  @override
+  String agdCalDeleteBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Le brouillon et ses $count éléments internes disparaissent de tous les appareils de l\'école. Ce geste ne s\'annule pas.',
+      one:
+          'Le brouillon et son élément interne disparaissent de tous les appareils de l\'école. Ce geste ne s\'annule pas.',
+      zero:
+          'Le brouillon disparaît de tous les appareils de l\'école. Ce geste ne s\'annule pas.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get agdCalDeletePending =>
+      'Des modifications de ce brouillon ne sont pas encore envoyées : elles seront refusées, et affichées ici.';
+
+  @override
+  String get agdCalDeleteKeep => 'Garder le brouillon';
+
+  @override
+  String agdCalDeleted(String year) {
+    return 'Brouillon $year supprimé';
+  }
+
+  @override
+  String get agdCalFailNetwork =>
+      'Pas de réponse du serveur. Vérifiez la connexion, puis réessayez.';
+
+  @override
+  String get agdCalFailSession =>
+      'Votre session a expiré. Reconnectez-vous, puis réessayez.';
+
+  @override
+  String get agdCalFailForbidden =>
+      'Votre compte n\'a pas le droit de faire ce geste.';
+
+  @override
+  String get agdCalFailServer =>
+      'Une erreur est survenue. Réessayez dans un instant.';
+
+  @override
+  String get agdCalErrorNetworkTitle => 'Pas de connexion';
+
+  @override
+  String get agdCalErrorNetwork =>
+      'Vous semblez hors-ligne. Vérifiez votre connexion internet, puis réessayez.';
+
+  @override
+  String get agdCalErrorServerTitle => 'Erreur du serveur';
+
+  @override
+  String get agdCalErrorServer =>
+      'Une erreur est survenue de notre côté. Réessayez dans un instant.';
+
+  @override
   String get schoolCalendarError401 =>
       'Votre session a expiré pour votre sécurité. Reconnectez-vous pour consulter le calendrier scolaire.';
 

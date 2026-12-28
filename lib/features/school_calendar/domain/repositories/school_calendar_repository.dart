@@ -74,8 +74,9 @@ abstract class SchoolCalendarRepository {
   /// Écarte ces ajouts refusés, à la demande de l'utilisateur.
   Future<void> dismissOrphanedRefusals();
 
-  /// Tire les trois flux du calendrier.
-  Future<void> refresh();
+  /// Tire les trois flux du calendrier ; rend pourquoi les calendriers ne sont
+  /// pas descendus, `null` s'ils sont à jour.
+  Future<Failure?> refresh();
 
   // ── En ligne ──
   Future<Either<Failure, List<({String yearLabel, FrameworkState framework})>>>

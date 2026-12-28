@@ -13,7 +13,7 @@ import 'package:school_app_flutter/features/school_calendar/presentation/widgets
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Ce que l'utilisateur choisit dans le détail d'un élément.
-enum ElementDetailChoice { edit, delete, verify, replace }
+enum ElementDetailChoice { edit, delete, verify, replace, showInCalendar }
 
 /// O1 — le détail d'un élément (feuille du bas sous 760, modale au-delà, par
 /// `showEteeloAdaptiveSheet`), d'après la maquette CalItemModal : en-tête
@@ -33,6 +33,10 @@ class ElementDetailSheet extends StatelessWidget {
   /// L'élément national que [element] remplace, s'il est connu.
   final CalendarElement? replaced;
 
+  /// Ouvert hors du calendrier (la liste) : offre « Voir dans le calendrier ».
+  /// Faux par défaut.
+  final bool showInCalendar;
+
   const ElementDetailSheet({
     super.key,
     required this.element,
@@ -40,6 +44,7 @@ class ElementDetailSheet extends StatelessWidget {
     required this.canEdit,
     required this.today,
     this.replaced,
+    this.showInCalendar = false,
   });
 
   @override
@@ -119,7 +124,11 @@ class ElementDetailSheet extends StatelessWidget {
                   ),
                 ],
                 const SizedBox(height: AppSpacing.lg),
-                ElementDetailActions(element: element, canEdit: canEdit),
+                ElementDetailActions(
+                  element: element,
+                  canEdit: canEdit,
+                  showInCalendar: showInCalendar,
+                ),
               ],
             ),
           ),

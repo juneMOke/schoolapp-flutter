@@ -37,6 +37,9 @@ class SchoolCalendarState extends Equatable {
   /// Les gestes encore sur l'appareil, par calendrier.
   final Map<String, int> libraryPending;
 
+  /// Les ajouts refusés parce que leur brouillon a été supprimé ailleurs.
+  final List<SchoolEventRecord> orphans;
+
   final CalendarView view;
 
   /// Le mois affiché, par son premier jour.
@@ -63,6 +66,7 @@ class SchoolCalendarState extends Equatable {
     this.pendingCount = 0,
     this.libraryEvents = const {},
     this.libraryPending = const {},
+    this.orphans = const [],
     this.view = CalendarView.month,
     this.month,
     this.selectedDay,
@@ -182,6 +186,7 @@ class SchoolCalendarState extends Equatable {
     int? pendingCount,
     Map<String, List<SchoolEventRecord>>? libraryEvents,
     Map<String, int>? libraryPending,
+    List<SchoolEventRecord>? orphans,
     CalendarView? view,
     DateTime? month,
     DateTime? selectedDay,
@@ -201,6 +206,7 @@ class SchoolCalendarState extends Equatable {
     pendingCount: pendingCount ?? this.pendingCount,
     libraryEvents: libraryEvents ?? this.libraryEvents,
     libraryPending: libraryPending ?? this.libraryPending,
+    orphans: orphans ?? this.orphans,
     view: view ?? this.view,
     month: month ?? this.month,
     selectedDay: clearSelectedDay ? null : (selectedDay ?? this.selectedDay),
@@ -223,6 +229,7 @@ class SchoolCalendarState extends Equatable {
     pendingCount,
     libraryEvents,
     libraryPending,
+    orphans,
     view,
     month,
     selectedDay,
