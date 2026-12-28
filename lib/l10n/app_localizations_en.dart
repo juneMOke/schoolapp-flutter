@@ -7678,7 +7678,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Tap a level to place its students or adjust its classes';
 
   @override
-  String get clsRepLevelsOwnHint => 'You see the classes you teach';
+  String get clsRepLevelsOwnHint =>
+      'You see your classes: the ones you teach and the ones you are homeroom teacher of';
 
   @override
   String get clsRepLevelsReadHint => 'Tap a level to see its classes';

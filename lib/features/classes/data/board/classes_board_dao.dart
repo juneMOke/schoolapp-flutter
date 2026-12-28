@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/core/offline/sync_meta_dao.dart';
+import 'package:school_app_flutter/features/classes/data/board/teacher_identity.dart';
 import 'package:school_app_flutter/features/classes/data/board/classes_board_builder.dart';
 import 'package:school_app_flutter/features/classes/data/board/classes_board_rows.dart';
 import 'package:school_app_flutter/features/classes/data/models/offline/classroom_dto.dart';
@@ -35,16 +37,19 @@ class ClassesBoardDao {
         );
       });
 
-  /// Les classes des cours que [uid] a tirés : pour un enseignant, les siennes.
-  Future<Set<String>> classroomsTaughtBy(String uid) async {
-    final rows = await _db.query(
-      'ref_cours',
-      distinct: true,
-      columns: ['classroom_id'],
-      where: 'owner_uid = ?',
-      whereArgs: [uid],
+  /// Les classes de l'enseignant [uid] : celles des cours qu'il a tirés, et
+  /// celles dont il est titulaire, même sans y donner cours.
+  Future<Set<String>> classroomsOf(String uid) async {
+    // Sans compte connu, les cours sans propriétaire parleraient à sa place.
+    if (uid.isEmpty) return const {};
+    final rows = await _db.rawQuery(
+      'SELECT classroom_id AS id FROM ref_cours WHERE owner_uid = ? '
+      'UNION SELECT c.id FROM ref_classrooms c '
+      'JOIN ${SyncMetaDao.table} m ON m.cursor = c.teacher_id '
+      'WHERE m.resource = ?',
+      [uid, TeacherIdentity.keyOf(uid)],
     );
-    return {for (final r in rows) r['classroom_id']! as String};
+    return {for (final r in rows) r['id']! as String};
   }
 
   static Future<List<LevelRow>> levelsOf(

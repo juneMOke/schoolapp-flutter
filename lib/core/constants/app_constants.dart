@@ -2199,6 +2199,10 @@ class AppConstants {
   /// **GET** = les enseignants de l'école, par nom (`teacher.read`).
   static const String teachersEndpoint = '/api/v1/teachers';
 
+  /// La fiche enseignant du compte connecté : `{teacherId}`, nul sans fiche
+  /// (`classroom.read`).
+  static const String currentTeacherEndpoint = '/api/v1/teachers/me';
+
   /// **GET** = un chapitre entier, en ligne (lecture de la direction).
   static const String academicsChapitreEndpoint =
       '/api/v1/academics/chapitres/{chapitreId}';

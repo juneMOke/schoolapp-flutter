@@ -4784,7 +4784,7 @@
   "@clsRepTileSemantics": {"placeholders": {"label": {"type": "String"}, "value": {"type": "String"}, "detail": {"type": "String"}}},
   "clsRepLevels": "Niveaux",
   "clsRepLevelsHint": "Touchez un niveau pour répartir ses élèves ou ajuster ses classes",
-  "clsRepLevelsOwnHint": "Vous voyez les classes où vous enseignez",
+  "clsRepLevelsOwnHint": "Vous voyez vos classes : celles où vous enseignez et celles dont vous êtes titulaire",
   "clsRepLevelsReadHint": "Touchez un niveau pour voir ses classes",
   "clsRepFilterToTreat": "À traiter",
   "clsRepFilterDistributed": "Répartis",

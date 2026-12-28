@@ -12117,7 +12117,7 @@ abstract class AppLocalizations {
   /// No description provided for @clsRepLevelsOwnHint.
   ///
   /// In en, this message translates to:
-  /// **'You see the classes you teach'**
+  /// **'You see your classes: the ones you teach and the ones you are homeroom teacher of'**
   String get clsRepLevelsOwnHint;
 
   /// No description provided for @clsRepLevelsReadHint.
