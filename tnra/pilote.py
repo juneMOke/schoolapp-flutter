@@ -178,6 +178,11 @@ class Appli:
     def survoler(self, x, y):
         self.ordre("survol", x=x, y=y)
 
+    def glisser(self, depart, arrivee, doigt=False):
+        """Glisse d'un point à un autre ; au doigt, après un appui long."""
+        (x, y), (x2, y2) = depart, arrivee
+        self.ordre("glisser", x=x, y=y, x2=x2, y2=y2, **({"touch": 1} if doigt else {}))
+
     # ── Attentes et contrôles ──
     def attendre(self, condition, quoi, delai=45):
         fin = time.time() + delai
