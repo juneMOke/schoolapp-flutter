@@ -11,6 +11,7 @@ import 'package:school_app_flutter/core/offline/sync_meta_dao.dart';
 import 'package:school_app_flutter/features/classes/data/board/classes_board_dao.dart';
 import 'package:school_app_flutter/features/classes/data/board/classes_board_repository_impl.dart';
 import 'package:school_app_flutter/features/classes/data/board/classes_past_year_source.dart';
+import 'package:school_app_flutter/features/classes/data/dashboard/class_dash_years_impl.dart';
 import 'package:school_app_flutter/features/classes/data/datasources/offline/classroom_member_pull_api.dart';
 import 'package:school_app_flutter/features/classes/data/datasources/offline/classroom_pull_api.dart';
 import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_api.dart';
@@ -22,11 +23,14 @@ import 'package:school_app_flutter/features/classes/data/movement/classroom_move
 import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_sync_dao.dart';
 import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_write_dao.dart';
 import 'package:school_app_flutter/features/classes/domain/board/classes_board_repository.dart';
+import 'package:school_app_flutter/features/classes/domain/dashboard/class_dash_years.dart';
 import 'package:school_app_flutter/features/classes/domain/movement/classroom_movement_repository.dart';
 import 'package:school_app_flutter/features/classes/presentation/board/classes_board_cubit.dart';
+import 'package:school_app_flutter/features/classes/presentation/dashboard/cubit/classes_dash_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_read_dao.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_referential_dao.dart';
 import 'package:school_app_flutter/features/enrollment_suspension/data/enrollment_suspension_change_bus.dart';
+import 'package:school_app_flutter/features/recouvrement/domain/repositories/recovery_past_years_reader.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 
 /// Classes v2 : les mouvements (écriture, envoi, historique) et la lecture
@@ -71,7 +75,15 @@ void registerClassesV2(GetIt getIt) {
         currentUser: getIt<CurrentUserContext>(),
       ),
     )
-    ..registerFactory(() => ClassesBoardCubit(getIt<ClassesBoardRepository>()));
+    ..registerFactory(() => ClassesBoardCubit(getIt<ClassesBoardRepository>()))
+    ..registerLazySingleton<ClassDashYears>(
+      () => ClassDashYearsImpl(
+        years: getIt<RecoveryPastYearsReader>(),
+        kept: getIt<ClassesPastYearSource>(),
+        boards: getIt<ClassesBoardRepository>(),
+      ),
+    )
+    ..registerFactory(() => ClassesDashCubit(getIt<ClassDashYears>()));
 
   getIt<PullCoordinator>().registerHandler(
     ClassroomMovementPullHandler(
