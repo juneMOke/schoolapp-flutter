@@ -27877,6 +27877,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get classTimetableSessionRoom => 'Salle';
 
   @override
+  String agdTtRoomNamed(String room) {
+    return 'Salle $room';
+  }
+
+  @override
   String get classTimetableSessionVolume => 'Volume hebdo';
 
   @override

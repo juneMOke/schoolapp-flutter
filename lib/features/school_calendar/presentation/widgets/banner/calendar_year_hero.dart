@@ -46,7 +46,7 @@ class CalendarYearHero extends StatelessWidget {
       endDate: calendar.endDate,
       today: state.today,
       elements: summary.elements,
-      rhythm: state.effectiveRhythm,
+      rhythm: state.rhythmFor(calendar.yearLabel),
     );
     final weeks = l10n.schoolCalendarWeeksCount(
       SchoolYearProgress.weekCountOf(calendar.startDate, calendar.endDate),

@@ -41893,6 +41893,12 @@ abstract class AppLocalizations {
   /// **'Room'**
   String get classTimetableSessionRoom;
 
+  /// No description provided for @agdTtRoomNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Room {room}'**
+  String agdTtRoomNamed(String room);
+
   /// No description provided for @classTimetableSessionVolume.
   ///
   /// In en, this message translates to:

@@ -7,7 +7,7 @@ message se vérifie en AN22."""
 from datetime import date
 
 from scenarios.agenda.annee import SUIVANT, _dater, _touche
-from scenarios.agenda.gestes import CALENDRIERS, etats, montre, prendre, scene
+from scenarios.agenda.gestes import couper_reseau, rendre_reseau, CALENDRIERS, etats, montre, prendre, scene
 
 PAGE, QUI, DOSSIER = "maquette-agenda-annee", "direction", "Annee"
 ANNEE, ARCHIVE = "2026-2027", "2025-2026"
@@ -70,11 +70,11 @@ def mq6(a):
     _vue(a, "34", "Les passer en revue", lambda: _touche(a, "Journée pédagogique — pas de cours"), annee=SUIVANT)
     _vue(a, "35", "Publier", annee=SUIVANT)
     _vue(a, "36", annee=ARCHIVE)
-    a.relais.debrancher()
+    couper_reseau(a)
     try:
         _vue(a, "42", lambda: montre(a, "Hors ligne.", delai=90), fige=False, annee=SUIVANT)
     finally:
-        a.relais.retablir()
+        rendre_reseau(a)
 
 
 @scene("A", "le conseiller pédagogique", PAGE, "cp", ordre=14)

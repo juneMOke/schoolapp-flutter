@@ -121,7 +121,7 @@ class SchoolCalendarListActions {
       elements: resolveCalendarElements(
         national: framework.items,
         events: const [],
-        rhythm: state.effectiveRhythm,
+        rhythm: state.rhythmFor(year),
       ),
     );
     return (start: framework.startDate, national: summary.nationalCount);

@@ -7,6 +7,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/timetable/class_timetable_view.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/timetable/copy_source.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/room_label.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/edged_panel.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/popins/popin_parts.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/popins/timetable_mini_grid.dart';
@@ -35,7 +36,7 @@ class CopySourceCard extends StatelessWidget {
     final domainByBranch = {
       for (final c in target.programme) c.branchId: c.domainId,
     };
-    final room = source.classroom.room?.trim() ?? '';
+    final room = roomLabel(l10n, source.classroom.room);
     return Semantics(
       button: true,
       inMutuallyExclusiveGroup: true,

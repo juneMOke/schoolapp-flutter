@@ -72,7 +72,7 @@ void main() {
       await cubit.open('2025-2026');
       final state = cubit.state;
       expect(state.month, d(2026, 6, 1));
-      expect(state.effectiveRhythm, PeriodRhythm.semester);
+      expect(state.rhythmFor(state.openYear), PeriodRhythm.semester);
       expect(state.allElements.map((e) => e.id), ['p-s', 'ferie', 'reunion']);
       cubit.setRhythm(PeriodRhythm.trimester);
       expect(cubit.state.allElements.map((e) => e.id), [
@@ -122,6 +122,17 @@ void main() {
     await cubit.open('2025-2026');
     await cubit.verify(cubit.state.events.single.element);
     expect(repository.saved.single.toVerify, isFalse);
+  });
+
+  test('un rythme absent du cadre ne vide pas l’année', () async {
+    // Le cadre 2025-2026 porte les deux rythmes, un cadre à semestres un seul.
+    expect(cubit.state.rhythmsOf('2025-2026'), hasLength(2));
+    repository.nationalRhythms = {PeriodRhythm.trimester};
+    await cubit.load();
+    expect(cubit.state.rhythmsOf('2025-2026'), [PeriodRhythm.trimester]);
+    expect(cubit.state.rhythmFor('2025-2026'), PeriodRhythm.trimester);
+    // Sans cadre : les rythmes de l'école.
+    expect(cubit.state.rhythmsOf('2026-2027'), hasLength(2));
   });
 
   group('l’écran suit ce qui se passe derrière lui', () {

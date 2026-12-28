@@ -1,6 +1,7 @@
 // Point d'entrée du TNRA : la vraie application, pilotée en HTTP depuis ce
 // poste seulement (127.0.0.1). Il n'est compilé que par `tnra/tnra.sh` ; rien
 // dans `lib/` ne l'importe, il ne part donc jamais dans une version livrée.
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -13,6 +14,7 @@ import 'package:school_app_flutter/core/capture/captured_document.dart';
 import 'package:school_app_flutter/core/capture/document_capture_gateway.dart';
 import 'package:school_app_flutter/core/capture/document_capture_policy.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
+import 'package:school_app_flutter/core/offline/connectivity_service.dart';
 import 'package:school_app_flutter/core/offline/outbox_dao.dart';
 import 'package:school_app_flutter/features/auth/data/services/auth_session_manager.dart';
 import 'package:school_app_flutter/features/auth/data/services/token_storage_service.dart';
@@ -50,6 +52,10 @@ void main() async {
   await getIt.unregister<DocumentCaptureGateway>();
   getIt.registerLazySingleton<DocumentCaptureGateway>(_GivenFile.new);
   UrlLauncherPlatform.instance = _NotedLinks();
+  // Couper le relais ne change pas l'interface du poste : l'application se
+  // croirait en ligne. `/reseau?on=0` la dit coupée, pour de vrai.
+  await getIt.unregister<ConnectivityService>();
+  getIt.registerSingleton<ConnectivityService>(_SwitchedNetwork());
   runApp(const _Harness());
   final server = await HttpServer.bind(
     InternetAddress.loopbackIPv4,
@@ -100,6 +106,23 @@ class _GivenFile implements DocumentCaptureGateway {
     final data = await image.toByteData(format: ui.ImageByteFormat.png);
     return RawCapture(bytes: data!.buffer.asUint8List(), fileName: 'bon.png');
   }
+}
+
+/// Le réseau du poste, qu'un scénario coupe et rend.
+class _SwitchedNetwork implements ConnectivityService {
+  static final _changes = StreamController<bool>.broadcast();
+  static bool _online = true;
+
+  static void turn({required bool on}) {
+    _online = on;
+    _changes.add(on);
+  }
+
+  @override
+  Future<bool> isOnline() async => _online;
+
+  @override
+  Stream<bool> get onStatusChange => _changes.stream;
 }
 
 /// Un lien externe (WhatsApp, téléphone) se note au lieu de s'ouvrir : aucun
@@ -370,6 +393,9 @@ Future<String> _handle(String path, Map<String, String> q) async {
         PointerUpEvent(pointer: id, position: to, device: device, kind: kind),
       );
       await Future<void>.delayed(const Duration(milliseconds: 600));
+      return 'ok';
+    case '/reseau':
+      _SwitchedNetwork.turn(on: q['on'] != '0');
       return 'ok';
     // Une souris qui passe sans appuyer : survols de carte et de grille.
     case '/survol':

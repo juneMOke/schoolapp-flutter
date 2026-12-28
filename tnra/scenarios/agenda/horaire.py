@@ -11,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 from pathlib import Path
 
-from scenarios.agenda.gestes import (AUJOURDHUI, DEPART, HORAIRE, a_l_heure, api, attend_base, cache, classe, ecole, jeu, lisse,
+from scenarios.agenda.gestes import (couper_reseau, rendre_reseau, AUJOURDHUI, DEPART, HORAIRE, a_l_heure, api, attend_base, cache, classe, ecole, jeu, lisse,
                                      lit, montre, ouvrir, place, poste, refuse, scene, texte_pdf, tout_parti, tuile)
 
 PAGE, QUI, TITRE = "agenda-emploi-du-temps", "direction", "Emploi du temps"
@@ -698,7 +698,7 @@ def et19(a):
     deux = next(k for k in possible(a, C7, "Histoire", tous) if k != un and possible(a, C7, "Français", [k]) and possible(a, C7, "Histoire", [un]))
     trois = next(k for k in possible(a, C7, "Religion", tous) if k not in (un, deux))
     en_classe(a, C7)
-    a.relais.debrancher()
+    couper_reseau(a)
     try:
         montre(a, "Hors ligne. Vos modifications restent sur cet appareil", delai=90)
         choisir(a, *un, "Français")
@@ -714,7 +714,7 @@ def et19(a):
         a.verifie(a.session()["attente"] > 0, "Rien n'attend de partir.")
         deja = len(a.relais.appels(ENVOI))
     finally:
-        a.relais.retablir()
+        rendre_reseau(a)
     attend_base(a, lambda: noms(cases(a, C7, "DRAFT")), {un: "Histoire", deux: "Français"}, "les gestes arrivés", 120)
     tout_parti(a, 90)
     partis = [(g.get("day"), g.get("slotId"), g["clientUpdatedAt"]) for *_, corps, issue in a.relais.appels(ENVOI, deja) if issue == 200
@@ -739,14 +739,14 @@ def et20(a):
     ici = brouillon(a, C7, *[(*k, c) for k, c in publiees.items()])
     en_classe(a, C7)
     pose = next(k for k in possible(a, C7, "Religion", [(j, h) for h in HEURES for j in JOURS]) if k not in publiees)
-    a.relais.debrancher()
+    couper_reseau(a)
     try:
         montre(a, "Hors ligne. Vos modifications restent sur cet appareil", delai=90)
         choisir(a, *pose, "Religion")
         code, corps = publier(a, C7, ici)
         a.verifie(code == 200, f"{code} {corps}")
     finally:
-        a.relais.retablir()
+        rendre_reseau(a)
     montre(a, "1 modification faite hors ligne n'a pas été reprise", delai=120)
     a.verifie(noms(cases(a, C7)) == publiees and not tete(a, C7, "draft_id"), "Le geste s'est rattaché tout seul.")
     a.toucher("Reprendre dans un nouveau brouillon")

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/timetable/class_timetable.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/timetable/class_timetable_view.dart';
 import 'package:school_app_flutter/features/schedule/domain/services/timetable_metrics.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/room_label.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/timetable_trace.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/hero/class_timetable_hero_tiles.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/hero/hours_status_line.dart';
@@ -57,7 +58,8 @@ class ClassTimetableHero extends StatelessWidget {
       eyebrow: l10n.classTimetableEyebrow,
       title: classroom.name,
       subtitle: [
-        ?classroom.room,
+        if (classroom.room?.trim().isNotEmpty ?? false)
+          roomLabel(l10n, classroom.room),
         if (view != null)
           TimetableTrace.of(context, view.header, draft: draft, now: clock()),
       ].join(' · '),

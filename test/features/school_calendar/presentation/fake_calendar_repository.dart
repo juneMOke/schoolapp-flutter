@@ -53,6 +53,9 @@ class FakeCalendarRepository implements SchoolCalendarRepository {
   Either<Failure, PrintableDocument> documentResult = const Left(
     ServerFailure(),
   );
+
+  /// Les rythmes dont le cadre 2025-2026 porte des périodes.
+  var nationalRhythms = {...PeriodRhythm.values};
   final saved = <CalendarElement>[];
   final savedIn = <String>[];
   final deleted = <CalendarElement>[];
@@ -88,8 +91,10 @@ class FakeCalendarRepository implements SchoolCalendarRepository {
         startDate: d(2025, 9, 1),
         endDate: d(2026, 7, 3),
         items: [
-          item('p-s', CalendarNature.period, rhythm: PeriodRhythm.semester),
-          item('p-t', CalendarNature.period, rhythm: PeriodRhythm.trimester),
+          if (nationalRhythms.contains(PeriodRhythm.semester))
+            item('p-s', CalendarNature.period, rhythm: PeriodRhythm.semester),
+          if (nationalRhythms.contains(PeriodRhythm.trimester))
+            item('p-t', CalendarNature.period, rhythm: PeriodRhythm.trimester),
           item('ferie', CalendarNature.publicHoliday),
           ...extraItems,
         ],

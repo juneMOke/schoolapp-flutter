@@ -1,7 +1,7 @@
 """Calendriers scolaires contre ses maquettes (MQ1, MQ2, MQ10, MQ11), le
 dimanche 27 décembre 2026. Sans TNRA_MAQUETTES, chaque vue doit seulement
 s'ouvrir sans erreur."""
-from scenarios.agenda.gestes import CALENDRIERS, etats, prendre, scene
+from scenarios.agenda.gestes import couper_reseau, rendre_reseau, CALENDRIERS, etats, prendre, scene
 
 PAGE, QUI, DOSSIER = "maquette-agenda-calendriers", "direction", "Calendriers"
 MOTIF = r"GET .*/sync/calendar/calendars"
@@ -25,11 +25,11 @@ def mq2(a):
     _vue(a, "16 17", "EN CE MOMENT")
     _vue(a, "18", "Nouveau calendrier")
     _vue(a, "19", "Nouveau calendrier", "Continuer")
-    a.relais.debrancher()
+    couper_reseau(a)
     try:
         _vue(a, "29", fige=False)
     finally:
-        a.relais.retablir()
+        rendre_reseau(a)
 
 
 @scene("A", "le conseiller pédagogique contre sa maquette", PAGE, "cp", ordre=4)
@@ -51,8 +51,8 @@ def mq10_vide(a):
 def mq10_etats(a):
     """Une école sans calendrier sur l'appareil : rien ne cache l'erreur."""
     etats(a, DOSSIER, CALENDRIERS, MOTIF, chargement=("25", "26"), erreurs=((403, "32"), (500, "33")))
-    a.relais.debrancher()
+    couper_reseau(a)
     try:
         _vue(a, "30", fige=False)
     finally:
-        a.relais.retablir()
+        rendre_reseau(a)

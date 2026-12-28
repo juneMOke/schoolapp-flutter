@@ -1,7 +1,7 @@
 """Emploi du temps contre ses maquettes (MQ7 à MQ10, MQ11), le dimanche 27
 décembre 2026. Sans TNRA_MAQUETTES, chaque vue doit seulement s'ouvrir sans
 erreur. Les brouillons ouverts ici se referment aussitôt."""
-from scenarios.agenda.gestes import HORAIRE, classe, montre, prendre, scene
+from scenarios.agenda.gestes import couper_reseau, rendre_reseau, HORAIRE, classe, montre, prendre, scene
 from scenarios.agenda.horaire import A7, B8, C7, MOTIF, abandonner, point, premiere_fois
 
 PAGE, QUI, DOSSIER = "maquette-agenda-emploi-du-temps", "direction", "EmploiDuTemps"
@@ -50,11 +50,11 @@ def mq9(a):
             a.toucher("Libérer le créneau")
             montre(a, "29 h placées sur 30 h")
         _vue(a, "24", liberer)
-        a.relais.debrancher()
+        couper_reseau(a)
         try:
             _vue(a, "39", lambda: montre(a, "Hors ligne. Vos modifications", delai=90), fige=False)
         finally:
-            a.relais.retablir()
+            rendre_reseau(a)
     finally:
         abandonner(a, A7)
 
@@ -67,11 +67,11 @@ def mq9_publie(a):
 
 @scene("A", "hors ligne en consultation, contre sa maquette", PAGE, QUI, ordre=12)
 def mq10_hors_ligne(a):
-    a.relais.debrancher()
+    couper_reseau(a)
     try:
         _vue(a, "38", lambda: montre(a, "Hors ligne. Vous voyez la version enregistrée", delai=90), fige=False)
     finally:
-        a.relais.retablir()
+        rendre_reseau(a)
 
 
 @scene("A", "sans programme, contre sa maquette", PAGE, "vide", ecrit=True, ordre=91)

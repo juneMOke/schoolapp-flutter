@@ -107,11 +107,11 @@ class CalendarToolbar extends StatelessWidget {
         ),
       ],
     );
-    final rhythms = state.scopes.rhythms;
+    final rhythms = state.rhythmsOf(state.openYear);
     final rhythm = rhythms.length < 2
         ? null
         : AgendaSegmented<PeriodRhythm>(
-            value: state.effectiveRhythm ?? rhythms.first,
+            value: state.rhythmFor(state.openYear) ?? rhythms.first,
             onChanged: cubit.setRhythm,
             semanticLabel: l10n.schoolCalendarPeriod,
             segments: [

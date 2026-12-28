@@ -107,7 +107,7 @@ void main() {
     );
     await tester.tap(find.text('Trimestres'));
     await tester.pumpAndSettle();
-    expect(cubit.state.effectiveRhythm, PeriodRhythm.trimester);
+    expect(cubit.state.rhythmFor(cubit.state.openYear), PeriodRhythm.trimester);
     expect(
       cubit.state
           .summaryOf(cubit.state.calendar!)

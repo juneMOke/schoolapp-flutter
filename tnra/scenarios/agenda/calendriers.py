@@ -4,7 +4,7 @@ import re
 import time
 from datetime import date, timedelta
 
-from scenarios.agenda.gestes import (AUJOURDHUI, CALENDRIERS, a_l_heure, api, attend_base, cache, calendrier, ecole, envoyer, exact,
+from scenarios.agenda.gestes import (couper_reseau, rendre_reseau, AUJOURDHUI, CALENDRIERS, a_l_heure, api, attend_base, cache, calendrier, ecole, envoyer, exact,
                                      internes, jeu, lisse, lit, montre, ouvrir, place, refuse, scene, tout_parti, tuile)
 
 PAGE, QUI = "agenda-calendriers", "direction"
@@ -118,13 +118,13 @@ def ca6(a):
 def ca13(a):
     ouvrir(a, CALENDRIERS, TITRE)
     montre(a, "Nouveau calendrier")
-    a.relais.debrancher()
+    couper_reseau(a)
     try:
         montre(a, "Hors ligne.", "Dernière synchronisation", delai=60)
         montre(a, "36%", "Semaine 16 sur 44", "7 à vérifier")
         cache(a, "Nouveau calendrier", "Dupliquer pour")
     finally:
-        a.relais.retablir()
+        rendre_reseau(a)
 
 
 @scene("A", "une école sans calendrier est invitée à créer le sien", PAGE, "vide", ordre=27)
@@ -182,7 +182,7 @@ def ca7_ca10(a):
 @scene("A", "un ajout hors ligne dans un brouillon supprimé ailleurs se dit", PAGE, QUI, ecrit=True, ordre=62)
 def ca15(a):
     ouvrir(a, CALENDRIERS, SUIVANT, annee=SUIVANT)
-    a.relais.debrancher()
+    couper_reseau(a)
     try:
         a.toucher("Ajouter un événement")
         montre(a, "Intitulé")
@@ -192,7 +192,7 @@ def ca15(a):
         a.attendre(lambda: a.session()["attente"] > 0, "l'ajout en attente")
         _supprimer_ailleurs(a)
     finally:
-        a.relais.retablir()
+        rendre_reseau(a)
     a.aller(CALENDRIERS)
     montre(a, "son brouillon a été supprimé", "Ajout orphelin", delai=90)
     a.verifie(a.session()["attente"] == 0, "La file n'est pas vide.")

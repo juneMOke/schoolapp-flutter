@@ -54,7 +54,7 @@ class CalendarsHero extends StatelessWidget {
       endDate: current.endDate,
       today: state.today,
       elements: elements,
-      rhythm: state.effectiveRhythm,
+      rhythm: state.rhythmFor(current.yearLabel),
     );
     final draft = phase == CalendarPhase.draft;
     return [

@@ -184,6 +184,9 @@ def prendre(a, dossier, page, image, *gestes, texte=1, fige=True, **question):
     a.aller("/home")
     a.toucher_point(600, 34)
     a.format((1280, 1600))
+    if any(x < 200 and "CONNECT" in t for x, _, _, _, t in a.lignes()):
+        a.toucher_point(231, 41)  # les maquettes d'ordinateur ont le menu replié
+        time.sleep(0.6)
     a.aller(page, **question)
     if fige:
         a.charge()
@@ -191,6 +194,17 @@ def prendre(a, dossier, page, image, *gestes, texte=1, fige=True, **question):
         geste() if callable(geste) else a.toucher(geste)
     a.survoler(700, 5)
     a.maquette(f"{dossier}-{image}", f"{dossier}/{image}", texte=texte, fige=fige)
+
+
+def couper_reseau(a):
+    """Hors ligne pour l'application aussi : le relais refuse, et le poste se dit sans réseau."""
+    a.relais.debrancher()
+    a.ordre("reseau", on=0)
+
+
+def rendre_reseau(a):
+    a.relais.retablir()
+    a.ordre("reseau", on=1)
 
 
 def etats(a, dossier, page, motif, chargement=(), erreurs=(), **question):

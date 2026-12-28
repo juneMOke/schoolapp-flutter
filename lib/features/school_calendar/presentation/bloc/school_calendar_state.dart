@@ -113,10 +113,23 @@ class SchoolCalendarState extends Equatable {
     return null;
   }
 
-  /// Le rythme effectif : le choix, sinon celui du plus grand nombre de
-  /// cycles ; `null` si l'école n'en déclare aucun.
-  PeriodRhythm? get effectiveRhythm {
-    final rhythms = scopes.rhythms;
+  /// Les rythmes de l'école dont le cadre de [yearLabel] porte des périodes :
+  /// un cycle au rythme absent du cadre n'ouvre pas un calendrier vide. Sans
+  /// cadre, ou s'il n'en porte aucun, ceux de l'école.
+  List<PeriodRhythm> rhythmsOf(String? yearLabel) {
+    final framework = yearLabel == null ? null : library.frameworkOf(yearLabel);
+    final carried = {
+      for (final e in framework?.items ?? const <CalendarElement>[])
+        if (e.nature == CalendarNature.period) ?e.rhythm,
+    };
+    final kept = scopes.rhythms.where(carried.contains).toList();
+    return kept.isEmpty ? scopes.rhythms : kept;
+  }
+
+  /// Le rythme lu dans l'année [yearLabel] : le choix, sinon celui du plus
+  /// grand nombre de cycles ; `null` si l'école n'en déclare aucun.
+  PeriodRhythm? rhythmFor(String? yearLabel) {
+    final rhythms = rhythmsOf(yearLabel);
     if (rhythm != null && rhythms.contains(rhythm)) return rhythm;
     return rhythms.isEmpty ? null : rhythms.first;
   }
@@ -135,7 +148,7 @@ class SchoolCalendarState extends Equatable {
       elements: resolveCalendarElements(
         national: library.frameworkOf(c.yearLabel)?.items ?? const [],
         events: recordsOf(c),
-        rhythm: effectiveRhythm,
+        rhythm: rhythmFor(c.yearLabel),
       ),
       pendingCount: isOpen ? pendingCount : (libraryPending[c.id] ?? 0),
     );

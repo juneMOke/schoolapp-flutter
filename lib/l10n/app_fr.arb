@@ -13403,6 +13403,8 @@
   "classTimetableNoDomain": "Sans domaine",
   "classTimetableSessionTeacher": "Enseignant",
   "classTimetableSessionRoom": "Salle",
+  "agdTtRoomNamed": "Salle {room}",
+  "@agdTtRoomNamed": {"placeholders": {"room": {"type": "String"}}},
   "classTimetableSessionVolume": "Volume hebdo",
   "classTimetableSessionClass": "Classe",
   "classTimetableSessionWeek": "Toutes les séances de la semaine",

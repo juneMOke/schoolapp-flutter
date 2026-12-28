@@ -5,7 +5,7 @@ import re
 import time
 from datetime import date, timedelta
 
-from scenarios.agenda.gestes import (AUJOURDHUI, CALENDRIERS, api, attend_base, cache, calendrier, envoyer, exact, internes, jeu,
+from scenarios.agenda.gestes import (couper_reseau, rendre_reseau, AUJOURDHUI, CALENDRIERS, api, attend_base, cache, calendrier, envoyer, exact, internes, jeu,
                                      lisse, lit, montre, ouvrir, place, refuse, scene, tout_parti, tuile)
 
 PAGE, QUI = "agenda-annee", "direction"
@@ -472,14 +472,14 @@ def an14_attend(a):
     a.toucher("Publier", -1)
     time.sleep(1)
     a.fermer()
-    a.relais.debrancher()
+    couper_reseau(a)
     try:
         montre(a, "Hors ligne.", "La publication attend le réseau.", delai=60)
         a.toucher("Publier")
         time.sleep(1)
         cache(a, f"Publier le calendrier {SUIVANT} ?")
     finally:
-        a.relais.retablir()
+        rendre_reseau(a)
     a.verifie(calendrier(a, SUIVANT, "status") == "DRAFT", "Le brouillon est parti.")
 
 
@@ -491,7 +491,7 @@ def an16(a):
     try:
         _ouvrir(a, mois="2027-02")
         montre(a, "TNRA à modifier", "TNRA à supprimer")
-        a.relais.debrancher()
+        couper_reseau(a)
         a.toucher("Ajouter un événement")
         _touche(a, "Vie de l'école", -1)
         a.taper("TNRA hors ligne", champ=0)
@@ -509,14 +509,14 @@ def an16(a):
         montre(a, "Événement supprimé")
         a.verifie(a.session()["attente"] > 0, "Rien n'attend de partir.")
         a.verifie(_evenement(a, ANNEE, "TNRA hors ligne") == "0", "L'ajout est parti sans réseau.")
-        a.relais.retablir()
+        rendre_reseau(a)
         tout_parti(a)
         vus = {t: _evenement(a, ANNEE, t) for t in ("TNRA hors ligne", "TNRA modifié", "TNRA à modifier", "TNRA à supprimer")}
         a.verifie(vus == {"TNRA hors ligne": "1", "TNRA modifié": "1", "TNRA à modifier": "0", "TNRA à supprimer": "0"}, f"En base : {vus}")
         envois = [corps for methode, chemin, corps, _ in a.relais.vus if methode == "POST" and "sync/calendar/events" in chemin and "TNRA hors ligne" in str(corps)]
         a.verifie(len(envois) <= 1, f"L'ajout est parti {len(envois)} fois.")
     finally:
-        a.relais.retablir()
+        rendre_reseau(a)
         _effacer_ailleurs(a, ANNEE, "TNRA hors ligne", "TNRA modifié", "TNRA à modifier", "TNRA à supprimer")
 
 
@@ -530,7 +530,7 @@ def an17(a):
     try:
         _ouvrir(a, mois="2027-02")
         montre(a, "TNRA dispute")
-        a.relais.debrancher()
+        couper_reseau(a)
         a.toucher("TNRA dispute", -1)
         a.toucher("Modifier", -1)
         a.taper("TNRA dispute, ici", champ=0)
@@ -539,13 +539,13 @@ def an17(a):
         time.sleep(1.5)
         rendu = envoyer(calendrier(a, ANNEE), "", "SCHOOL_LIFE", "TNRA dispute, ailleurs", "2027-02-24", id=ident)
         a.verifie(rendu["outcome"] == "APPLIED", str(rendu))
-        a.relais.retablir()
+        rendre_reseau(a)
         montre(a, "a été modifié sur un autre appareil", delai=90)
         montre(a, "TNRA dispute, ailleurs", delai=90)
         a.verifie(titre() == "TNRA dispute, ailleurs", f"En base : {titre()}")
         a.verifie(a.session()["attente"] == 0, "La file n'est pas vide.")
     finally:
-        a.relais.retablir()
+        rendre_reseau(a)
         _effacer_ailleurs(a, ANNEE, "TNRA dispute", "TNRA dispute, ici", "TNRA dispute, ailleurs")
 
 

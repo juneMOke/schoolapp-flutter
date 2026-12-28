@@ -123,7 +123,7 @@ void main() {
     expect(cubit.state.month, DateTime.utc(2027, 3));
     expect(cubit.state.hiddenNatures, {CalendarNature.exam});
     expect(cubit.state.source, CalendarSourceFilter.national);
-    expect(cubit.state.effectiveRhythm, PeriodRhythm.trimester);
+    expect(cubit.state.rhythmFor(cubit.state.openYear), PeriodRhythm.trimester);
   });
 
   testWidgets('le rythme choisi s’inscrit ; le retour ferme le calendrier', (
