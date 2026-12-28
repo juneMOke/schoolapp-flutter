@@ -13,7 +13,9 @@ import 'package:school_app_flutter/features/schedule/domain/entities/weekday.dar
 import 'package:school_app_flutter/features/schedule/presentation/helpers/schedule_time_format.dart';
 import 'package:school_app_flutter/features/schedule/presentation/helpers/schedule_weekday_labels.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/draft_conflicts.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/timetable_marks.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/popins/slot_option.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/popins/popin_parts.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Le choix fait sur un créneau : un cours à poser, ou libérer
@@ -48,6 +50,12 @@ class SlotPopin extends StatelessWidget {
     for (final c in view.draft) {
       if (c.coursId case final id?) placed[id] = (placed[id] ?? 0) + 1;
     }
+    // Pourquoi la case est rouge : au doigt, l'infobulle ne se voit pas.
+    final alerts = TimetableMarks.draftAlerts(view, l10n);
+    final alert = [
+      for (final c in view.draft)
+        if (c.day == day && c.slotId == slot.id) ?alerts[c.id],
+    ].firstOrNull;
     return KubaPopin(
       width: AppDimensions.agdTtPopinWidth,
       overtitle:
@@ -67,6 +75,7 @@ class SlotPopin extends StatelessWidget {
               color: AppColors.textSecondary,
             ),
           ),
+          if (alert != null) TimetableFinding.blocking(alert),
           // Un cours prévu à 0 h n'est pas à placer.
           for (final course in view.programme)
             if (course.weeklyHours != 0)

@@ -641,10 +641,11 @@ def et13(a):
 
 
 def _raison(a, jour, heure, texte):
-    """La raison d'une case rouge se lit en la survolant."""
-    a.survoler(*point(a, jour, heure))
-    montre(a, texte)
-    a.survoler(700, 5)
+    """La raison d'une case rouge du brouillon se lit en la touchant."""
+    a.toucher_point(*point(a, jour, heure))
+    montre(a, f"Créneau {heure}", texte)
+    a.fermer()
+    a.ne_voit_plus("Choisissez le cours à placer")
 
 
 def _nombre(a, sous):
@@ -905,7 +906,6 @@ def et27(a):
         en_classe(a, A7, semaine="2027-01-18")
         a.attendre(lambda: "1" in tuile(a, "Conflits"), "un conflit au bandeau")
         jour, heure = next(k for k, (c, _) in vues.items() if c == matiere and (prof, *k) in ailleurs)
-        _raison(a, jour, heure, f"Conflit avec {ou}")
         # En vue Jour, la raison est écrite : le défaut de la revue.
         a.aller(HORAIRE, classe=classe(A7), semaine="2027-01-18", vue="day", jour=jour)
         montre(a, f"Conflit avec {ou}")

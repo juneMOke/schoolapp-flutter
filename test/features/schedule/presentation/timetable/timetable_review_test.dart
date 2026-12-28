@@ -262,6 +262,59 @@ void main() {
     });
   });
 
+  testWidgets('à la souris, survoler une séance en conflit nomme la classe', (
+    tester,
+  ) async {
+    await open(
+      tester,
+      sampleState(
+        published7a(
+          bookings: const [
+            TeacherBooking(
+              teacherId: 'kashala',
+              day: Weekday.mon,
+              range: MinuteRange(450, 500),
+              classroomId: '8a',
+              classroomLabel: '8e CTEB A',
+            ),
+          ],
+        ),
+      ),
+    );
+    final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    addTearDown(mouse.removePointer);
+    await mouse.addPointer(location: Offset.zero);
+    await mouse.moveTo(tester.getCenter(inGrid('Mathématiques').first));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Conflit avec 8e CTEB A'), findsOneWidget);
+  });
+
+  testWidgets('au doigt, toucher une case en conflit dit avec quelle classe', (
+    tester,
+  ) async {
+    final cell = draft8b().draft.first;
+    await open(
+      tester,
+      sampleState(
+        draft8b(
+          bookings: [
+            TeacherBooking(
+              teacherId: cell.teacherId!,
+              day: cell.day,
+              range: cell.range,
+              classroomId: '7c',
+              classroomLabel: '7e CTEB C',
+            ),
+          ],
+        ),
+      ),
+    );
+    await tester.tap(find.byIcon(Icons.warning_amber_rounded).last);
+    await tester.pumpAndSettle();
+    expect(find.byType(SlotPopin), findsOneWidget);
+    expect(find.text('Conflit avec 7e CTEB C'), findsOneWidget);
+  });
+
   testWidgets('en vue Jour, un conflit publié se lit sur sa séance', (
     tester,
   ) async {
