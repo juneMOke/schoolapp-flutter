@@ -25,7 +25,15 @@ class BannerTileTag {
   final Color fill;
   final Color ink;
 
-  const BannerTileTag(this.text, {required this.fill, required this.ink});
+  /// Le contour de l'étiquette ; `null` — le défaut — : sans contour.
+  final Color? border;
+
+  const BannerTileTag(
+    this.text, {
+    required this.fill,
+    required this.ink,
+    this.border,
+  });
 }
 
 /// Une tuile du bandeau sombre (D1) : filet de couleur, libellé, montants
@@ -178,6 +186,8 @@ class _BannerTileState extends State<BannerTile> {
           Row(
             children: [
               Flexible(
+                // La flèche toujours visible se range au bout de la tuile.
+                fit: widget.restArrow ? FlexFit.tight : FlexFit.loose,
                 child: Wrap(
                   spacing: AppSpacing.sm,
                   runSpacing: AppSpacing.xs,

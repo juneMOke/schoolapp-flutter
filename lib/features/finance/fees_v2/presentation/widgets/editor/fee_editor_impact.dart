@@ -42,6 +42,10 @@ class FeeEditorImpact extends StatelessWidget {
     required this.onScope,
   });
 
+  /// « du primaire » ; un sigle (« CTEB ») garde ses capitales.
+  static String _inSentence(String name) =>
+      name == name.toUpperCase() ? name : name.toLowerCase();
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -78,7 +82,10 @@ class FeeEditorImpact extends StatelessWidget {
                     dense: true,
                     activeColor: AppColors.bleuArdoise,
                     title: Text(
-                      l10n.finFeesEditorScopeCycle(cycleName, cycleSize),
+                      l10n.finFeesEditorScopeCycle(
+                        _inSentence(cycleName),
+                        cycleSize,
+                      ),
                       style: FinFeesType.body,
                     ),
                   ),

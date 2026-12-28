@@ -58,6 +58,14 @@ class FinDashBanner extends StatelessWidget {
     this.yearStart,
   });
 
+  /// La marge de la maquette hors téléphone, en plus de celle du bandeau.
+  static const _wide = EdgeInsets.fromLTRB(
+    AppDimensions.finFeesBannerInset,
+    AppDimensions.finFeesBannerTop,
+    AppDimensions.finFeesBannerInset,
+    AppDimensions.finFeesBannerInsetV,
+  );
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -125,7 +133,7 @@ class FinDashBanner extends StatelessWidget {
           label: narrow
               ? l10n.finDashViewOverviewShort
               : l10n.finDashViewOverview,
-          icon: Icons.grid_view_rounded,
+          icon: narrow ? null : Icons.grid_view_rounded,
         ),
         if (showJournal)
           KubaBannerTab(
@@ -133,7 +141,7 @@ class FinDashBanner extends StatelessWidget {
             label: narrow
                 ? l10n.finDashViewJournalShort
                 : l10n.finDashViewJournal,
-            icon: Icons.receipt_long_outlined,
+            icon: narrow ? null : Icons.receipt_long_outlined,
             count: journalCount,
           ),
       ],
@@ -142,28 +150,31 @@ class FinDashBanner extends StatelessWidget {
     return KubaBanner(
       stripe: false,
       goldFilet: true,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          head,
-          const SizedBox(height: AppSpacing.md),
-          FinDashPeriodBar(
-            window: window,
-            onWindow: onWindow,
-            caption: caption,
-            yearStart: yearStart,
-          ),
-          const SizedBox(height: AppSpacing.lg),
-          FinDashTiles(
-            dashboard: d,
-            failed: failed,
-            width: width,
-            onTill: onTill,
-            onMobileMoney: onMobileMoney,
-          ),
-          const SizedBox(height: AppSpacing.lg),
-          Align(alignment: AlignmentDirectional.centerStart, child: tabs),
-        ],
+      child: Padding(
+        padding: narrow ? EdgeInsets.zero : _wide,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            head,
+            const SizedBox(height: AppSpacing.md),
+            FinDashPeriodBar(
+              window: window,
+              onWindow: onWindow,
+              caption: caption,
+              yearStart: yearStart,
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            FinDashTiles(
+              dashboard: d,
+              failed: failed,
+              width: width,
+              onTill: onTill,
+              onMobileMoney: onMobileMoney,
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            Align(alignment: AlignmentDirectional.centerStart, child: tabs),
+          ],
+        ),
       ),
     );
   }

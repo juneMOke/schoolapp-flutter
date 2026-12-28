@@ -3007,7 +3007,7 @@
   "finBillAccountSettled": "Plus rien à encaisser pour cet élève : tous les frais de l’année sont réglés. Merci au parent !",
   "finBillAccountNoFees": "Aucun frais n’est encore facturé à cet élève pour l’année.",
   "finBillAccountFees": "Frais de l’élève",
-  "finBillAccountFeesHint": "Ce que coûte chaque frais, ce qui est payé, ce qui reste · {count, plural, =1{1 frais} other{{count} frais}}",
+  "finBillAccountFeesHint": "Ce que coûte chaque frais, ce qui est payé, ce qui reste · {count, plural, =0{aucun frais} =1{1 frais} other{{count} frais}}",
   "@finBillAccountFeesHint": {"placeholders": {"count": {"type": "int"}}},
   "finBillAccountFeeCost": "Coût",
   "finBillAccountFeePaid": "Payé",
@@ -3034,6 +3034,7 @@
   "finBillAccountToday": "Aujourd’hui",
   "finBillAccountReceipt": "Reçu {number}",
   "@finBillAccountReceipt": {"placeholders": {"number": {"type": "String"}}},
+  "finBillAccountReceiptIssued": "Reçu établi",
   "finBillAccountReceiptPending": "Reçu en attente de numéro",
   "finBillAccountPaidBy": "payé par {name}",
   "@finBillAccountPaidBy": {"placeholders": {"name": {"type": "String"}}},
@@ -3166,6 +3167,8 @@
   "finCollectSubmit": "Encaisser",
   "finCollectSubmitAmount": "Encaisser {amount}",
   "@finCollectSubmitAmount": {"placeholders": {"amount": {"type": "String"}}},
+  "finCollectSummaryEmpty": "Cochez les frais que le parent règle.",
+  "finCollectNoAmount": "—",
   "finCollectNeedOne": "Cochez au moins un frais",
   "finCollectBadAmount": "Un montant est vide ou dépasse ce qui reste",
   "finCollectConfirmOvertitle": "Vérifiez avant d’encaisser",
@@ -5824,6 +5827,17 @@
   },
   "paymentAnomalyBannerTitle": "Trop-perçu à arbitrer",
   "paymentAnomalyBannerFallback": "Un encaissement dépasse le reste dû.",
+  "paymentAnomalyOverpaid": "« {fee} » : {amount} reçus en trop",
+  "@paymentAnomalyOverpaid": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "paymentAnomalyAcknowledgeLabel": "Traité",
   "paymentAnomalyOthersPending": "{count} autre(s) en attente",
   "@paymentAnomalyOthersPending": {
@@ -12038,17 +12052,8 @@
   "finDashCdfShare": "Part des francs",
   "finDashShareNote": "en équivalent dollars, au taux du jour",
   "finDashCash": "Espèces",
-  "finDashMobileMoneyCount": "{count, plural, =1{Mobile money · 1 paiement} other{Mobile money · {n} paiements}}",
-  "@finDashMobileMoneyCount": {
-    "placeholders": {
-      "count": {
-        "type": "num"
-      },
-      "n": {
-        "type": "String"
-      }
-    }
-  },
+  "finDashPayments": "{count, plural, =0{aucun paiement} =1{1 paiement} other{{n} paiements}}",
+  "@finDashPayments": {"placeholders": {"count": {"type": "int"}, "n": {"type": "String"}}},
   "finDashLatestTitle": "Derniers encaissements",
   "finDashLatestSubtitle": "Les 5 plus récents ; tout le détail est dans le journal de caisse.",
   "finDashOpenJournal": "Ouvrir le journal",
@@ -12426,7 +12431,7 @@
   "finDashReasonDuplicate": "Saisi deux fois",
   "finDashReasonOther": "Autre",
   "finDashReasonsA11y": "Motifs",
-  "finDashJournalSubtitle": "{count, plural, =1{1 reçu · {amounts}} other{{n} reçus · {amounts}}}",
+  "finDashJournalSubtitle": "{count, plural, =0{0 reçu · {amounts}} =1{1 reçu · {amounts}} other{{n} reçus · {amounts}}}",
   "@finDashJournalSubtitle": {
     "placeholders": {
       "count": {

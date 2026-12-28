@@ -70,7 +70,7 @@ class AccountDueRow extends StatelessWidget {
                     const SizedBox(height: AppSpacing.xs / 2),
                     Text(
                       detail,
-                      style: AppTypography.labelSmall.copyWith(
+                      style: AppTypography.bodySmall.copyWith(
                         fontWeight: FontWeight.w400,
                         color: late ? AppColors.error : AppColors.textSecondary,
                       ),

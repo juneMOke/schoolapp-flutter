@@ -197,12 +197,12 @@ class AccountStatusPanel extends StatelessWidget {
       children: [
         Text(
           l10n.finBillAccountWhere(firstName),
-          style: AppTypography.labelSmall.copyWith(
+          style: AppTypography.bodySmall.copyWith(
             color: tone,
             fontWeight: FontWeight.w600,
           ),
         ),
-        const SizedBox(height: AppSpacing.xs / 2),
+        const SizedBox(height: AppSpacing.tight),
         Text(
           title,
           // Le titre en Lora, à la taille d'un titre de bloc (maquette).

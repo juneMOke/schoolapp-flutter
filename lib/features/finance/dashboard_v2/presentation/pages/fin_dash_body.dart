@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
+import 'package:school_app_flutter/core/auth/module_access_registry.dart';
+import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
+import 'package:school_app_flutter/core/constants/menu_constants.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/domain/entities/fin_dash_blocks.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/domain/entities/fin_dash_window.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/domain/entities/fin_journal_line.dart';
@@ -72,6 +75,7 @@ class _FinDashBodyState extends State<FinDashBody> {
       context,
       model: model,
       onCorrect: _correct,
+      onStudentAccount: _accountOf(line.studentId),
     );
     if (!mounted) return;
     setState(
@@ -84,6 +88,22 @@ class _FinDashBodyState extends State<FinDashBody> {
     // La photo du serveur ne sait l'annulation qu'après la synchronisation :
     // on relit quand même, la ligne passera « Annulé » dès qu'il l'aura.
     await widget.onReload();
+  }
+
+  /// « Compte de l'élève » (I9) : la fiche se ferme, le compte s'ouvre à
+  /// l'Encaissement. Sans droit sur ce menu, le bouton n'existe pas.
+  VoidCallback? _accountOf(String? studentId) {
+    if (studentId == null ||
+        !canAccessSubMenu(
+          MenuConstants.facturationsId,
+          PermissionGate.maybeBlocOf(context)?.state.permissions,
+        )) {
+      return null;
+    }
+    return () {
+      Navigator.of(context, rootNavigator: true).pop();
+      context.push(AppRoutesNames.cashierAccountPath(studentId));
+    };
   }
 
   /// « Corriger » (R11, A7) : l'encaissement s'ouvre sur ce versement ; une

@@ -6,7 +6,7 @@ import 'package:school_app_flutter/core/formatters/count_format.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_cycle_palette.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/helpers/cashier_cycle_tone.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/rules/cashier_search.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -24,9 +24,7 @@ class CashierLevelChips extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final tone = cycleColorForCode(
-      cycle.code.isEmpty ? cycle.name : cycle.code,
-    );
+    final tone = financeCycleTone(name: cycle.name, code: cycle.code);
     return Wrap(
       spacing: AppSpacing.sm,
       runSpacing: AppSpacing.sm,

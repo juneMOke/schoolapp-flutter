@@ -25,6 +25,7 @@ import 'package:school_app_flutter/features/finance/cashier/domain/repositories/
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/bloc/cashier_account_cubit.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/bloc/cashier_search_cubit.dart';
 import 'package:school_app_flutter/features/finance/offline/data/local/dao/finance_ledger_read_dao.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/payment_receipt_resolver.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/get_exchange_rates_use_case.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 
@@ -53,6 +54,7 @@ void registerFinanceCashier(GetIt getIt) {
       FinanceLedgerReadDao(getIt<Database>()),
       getIt<GetExchangeRatesUseCase>(),
       RefundDueDao(getIt<Database>()),
+      getIt<PaymentReceiptResolver>(),
     ),
   );
   getIt.registerFactory<CashierAccountCubit>(

@@ -7,7 +7,7 @@ import 'package:school_app_flutter/core/theme/listing_tones.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_cycle_palette.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/helpers/cashier_cycle_tone.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/entities/cashier_student.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/helpers/cashier_text.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/widgets/common/cashier_identity.dart';
@@ -114,10 +114,16 @@ class _LevelCell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final code = student.cycleCode ?? student.cycleName ?? '';
     return Row(
       children: [
-        Icon(Icons.circle, size: AppSpacing.sm, color: cycleColorForCode(code)),
+        Icon(
+          Icons.circle,
+          size: AppSpacing.sm,
+          color: financeCycleTone(
+            name: student.cycleName,
+            code: student.cycleCode,
+          ),
+        ),
         const SizedBox(width: AppSpacing.sm),
         Expanded(
           child: Text(

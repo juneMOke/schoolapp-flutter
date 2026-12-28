@@ -75,7 +75,7 @@ class CashierBody extends StatelessWidget {
     }
     if (state.matches.isEmpty) {
       final scoped = query.cycleId != null;
-      return CashierEmptyState(
+      return CashierEmptyPanel(
         onSearchSchool: scoped && query.hasText
             ? () => onQuery(CashierQuery(text: query.text))
             : null,

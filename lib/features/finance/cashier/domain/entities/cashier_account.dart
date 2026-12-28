@@ -143,6 +143,10 @@ class AccountAllocation extends Equatable {
 class AccountPayment extends Equatable {
   final String id;
   final String? receiptNumber;
+
+  /// Le serveur a scellé le reçu, mais son numéro n'est pas sur cette tablette
+  /// (versement d'un autre poste : la descente ne porte que l'identifiant).
+  final bool receiptIssued;
   final DateTime paidAt;
 
   /// Ce que le tiroir a reçu, par devise (le perçu, pas l'imputé).
@@ -177,6 +181,7 @@ class AccountPayment extends Equatable {
   const AccountPayment({
     required this.id,
     required this.receiptNumber,
+    this.receiptIssued = false,
     required this.paidAt,
     required this.amounts,
     required this.payerName,
@@ -211,6 +216,7 @@ class AccountPayment extends Equatable {
     changeGiven,
     id,
     receiptNumber,
+    receiptIssued,
     paidAt,
     amounts,
     payerName,

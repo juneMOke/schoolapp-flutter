@@ -124,7 +124,7 @@ void main() {
         h.answerYear();
         await tester.pumpAndSettle();
         // Sur téléphone, les onglets sont sous le bandeau : on y descend.
-        final tab = find.byIcon(Icons.receipt_long_outlined).first;
+        final tab = find.textContaining(RegExp(r'^Journal')).first;
         await tester.ensureVisible(tab);
         await tester.pumpAndSettle();
         await tester.tap(tab);

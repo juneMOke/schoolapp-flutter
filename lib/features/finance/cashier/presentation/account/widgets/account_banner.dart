@@ -88,30 +88,38 @@ class AccountBanner extends StatelessWidget {
           child: KubaBanner(
             stripe: false,
             goldFilet: true,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _identity(context, l10n, narrow),
-                const SizedBox(height: AppSpacing.md),
-                // Sous 760 : deux tuiles par rangée (maquette 360).
-                for (final row in _rows(tiles, narrow ? 2 : 3)) ...[
-                  IntrinsicHeight(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        // Seule sur sa rangée, une tuile la prend toute.
-                        for (final (i, tile) in row.indexed) ...[
-                          if (i > 0) const SizedBox(width: AppSpacing.sm),
-                          Expanded(child: tile),
-                        ],
-                      ],
+            child: Padding(
+              padding: narrow
+                  ? EdgeInsets.zero
+                  : const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.tight,
+                      vertical: AppSpacing.xs,
                     ),
-                  ),
-                  if (narrow) const SizedBox(height: AppSpacing.sm),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _identity(context, l10n, narrow),
+                  const SizedBox(height: AppSpacing.md),
+                  // Sous 760 : deux tuiles par rangée (maquette 360).
+                  for (final row in _rows(tiles, narrow ? 2 : 3)) ...[
+                    IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          // Seule sur sa rangée, une tuile la prend toute.
+                          for (final (i, tile) in row.indexed) ...[
+                            if (i > 0) const SizedBox(width: AppSpacing.sm),
+                            Expanded(child: tile),
+                          ],
+                        ],
+                      ),
+                    ),
+                    if (narrow) const SizedBox(height: AppSpacing.sm),
+                  ],
+                  const SizedBox(height: AppSpacing.sm),
+                  _actions(l10n, narrow),
                 ],
-                const SizedBox(height: AppSpacing.sm),
-                _actions(l10n, narrow),
-              ],
+              ),
             ),
           ),
         );
@@ -197,7 +205,7 @@ class AccountBanner extends StatelessWidget {
           style: AppTypography.serifTitle.copyWith(
             color: AppColors.kubaBannerOn,
             fontSize: narrow
-                ? AppDimensions.feBannerTitleCompact
+                ? AppDimensions.finBillAccountNameCompact
                 : AppDimensions.finBillAccountName,
           ),
         ),
@@ -229,13 +237,15 @@ class AccountBanner extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(width: AppSpacing.xs),
+          const SizedBox(width: AppSpacing.md),
         ],
         PersonAvatar(
           firstName: s.firstName,
           lastName: s.lastName,
           personId: s.studentId,
-          size: AppDimensions.finBillAccountAvatar,
+          size: narrow
+              ? AppDimensions.finBillCardIndent
+              : AppDimensions.finBillAccountAvatar,
           studentPhotoOf: s.studentId,
         ),
         const SizedBox(width: AppSpacing.sm + AppSpacing.xs / 2),

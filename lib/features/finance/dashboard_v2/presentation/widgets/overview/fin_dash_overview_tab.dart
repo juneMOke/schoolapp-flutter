@@ -137,7 +137,11 @@ class _FinDashOverviewTabState extends State<FinDashOverviewTab> {
             width: width,
             children: [
               if (d.feesSettled.isNotEmpty)
-                FinDashSettledPanel(settled: d.feesSettled, sideBySide: wide),
+                FinDashSettledPanel(
+                  settled: d.feesSettled,
+                  // Seul sur sa ligne, le bloc a la largeur des deux cartes.
+                  sideBySide: wide || width >= AppBreakpoints.detailCompactMax,
+                ),
               FinDashHighlightsPanel(
                 highlights: d.highlights,
                 onBestDay: (c, day) => actions.onDay(c, day, FinRhythmStep.day),

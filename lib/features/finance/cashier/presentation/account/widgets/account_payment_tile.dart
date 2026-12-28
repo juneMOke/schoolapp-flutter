@@ -45,7 +45,7 @@ class AccountPaymentTile extends StatelessWidget {
       for (final m in payment.amounts.withoutZeros.entries)
         AccountText.money(m.amountInCents, m.currency),
     ].join(' · ');
-    final muted = AppTypography.labelSmall.copyWith(
+    final muted = AppTypography.bodySmall.copyWith(
       fontWeight: FontWeight.w400,
       color: AppColors.textMuted,
     );
@@ -163,9 +163,12 @@ class AccountPaymentTile extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              payment.receiptNumber == null
-                  ? l10n.finBillAccountReceiptPending
-                  : l10n.finBillAccountReceipt(payment.receiptNumber!),
+              switch (payment.receiptNumber) {
+                final number? => l10n.finBillAccountReceipt(number),
+                null when payment.receiptIssued =>
+                  l10n.finBillAccountReceiptIssued,
+                null => l10n.finBillAccountReceiptPending,
+              },
               style: AppTypography.finance.copyWith(
                 color: AppColors.financeInk,
                 fontWeight: FontWeight.w700,

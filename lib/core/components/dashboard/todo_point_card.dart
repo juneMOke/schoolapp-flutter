@@ -30,8 +30,9 @@ class TodoPoint {
 }
 
 /// Où se pose l'action : partagée avec le texte (défaut), à sa largeur en
-/// bout de carte, ou sous le texte quand la carte est étroite.
-enum TodoPointAction { shared, end, below }
+/// bout de carte, sous le texte quand la carte est étroite, ou réduite à sa
+/// flèche (Finances au téléphone : le libellé reste lu à l'écran).
+enum TodoPointAction { shared, end, below, arrow }
 
 class TodoPointCard extends StatelessWidget {
   final TodoPoint point;
@@ -136,6 +137,12 @@ class TodoPointCard extends StatelessWidget {
             // pousser le texte hors de la carte.
             if (actionPlace == TodoPointAction.shared)
               Flexible(child: link)
+            else if (actionPlace == TodoPointAction.arrow)
+              const Icon(
+                Icons.arrow_forward_rounded,
+                size: AppDimensions.detailMiniIconSize,
+                color: AppColors.bleuProfond,
+              )
             else
               link,
           ],

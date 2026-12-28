@@ -11,6 +11,7 @@ import 'package:school_app_flutter/features/finance/cashier/domain/entities/cash
 import 'package:school_app_flutter/features/finance/cashier/presentation/account/helpers/receipt_from_account.dart';
 import 'package:school_app_flutter/features/finance/offline/data/local/dao/finance_charge_seed_dao.dart';
 import 'package:school_app_flutter/features/finance/offline/data/local/dao/finance_ledger_read_dao.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/payment_receipt_resolver.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/get_exchange_rates_use_case.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 
@@ -25,17 +26,29 @@ class _Ids implements IdGenerator {
 
 class _Rates extends Mock implements GetExchangeRatesUseCase {}
 
+/// Le flux des pièces : ce qu'il a appris des reçus des autres postes.
+class _Receipts implements PaymentReceiptResolver {
+  final numbers = <String, String>{};
+
+  @override
+  Future<PaymentReceiptReference> resolve(String paymentId) async =>
+      PaymentReceiptReference(number: numbers[paymentId]);
+}
+
 void main() {
   late Database db;
   late CashierAccountRepositoryImpl repository;
+  late _Receipts receipts;
 
   setUp(() async {
     db = await openFullOfflineDb();
+    receipts = _Receipts();
     repository = CashierAccountRepositoryImpl(
       CashierAccountDao(db),
       FinanceLedgerReadDao(db),
       _Rates(),
       RefundDueDao(db),
+      receipts,
     );
     await db.insert('students', {
       'id': 's1',
@@ -127,6 +140,18 @@ void main() {
     expect(of(a, 'p2').allocations.single.settled, isTrue);
     expect(of(a, 'p3').allocations.single.settled, isFalse);
     expect(of(a, 'p2').allocations.single.total, const Money(8000, 'USD'));
+  });
+
+  test('reçu d’un autre poste : son numéro vient du flux des pièces', () async {
+    await pay('p1', '2026-09-01T10:00:00Z', {'t1': 5000});
+    await pay('p2', '2026-09-02T10:00:00Z', {'t1': 3000});
+    await db.update('payments', {'receipt_id': 'doc'});
+    receipts.numbers['p1'] = 'CF-RC-2627-000279';
+    final a = await load();
+    expect(of(a, 'p1').receiptNumber, 'CF-RC-2627-000279');
+    // Pièce pas encore descendue : le reçu existe, sans numéro inventé.
+    expect(of(a, 'p2').receiptNumber, isNull);
+    expect(of(a, 'p2').receiptIssued, isTrue);
   });
 
   test('un versement en francs montre les francs reçus et son taux', () async {

@@ -79,3 +79,13 @@ Demande une date simulée (vendredi 11 décembre 2026, 10 h), le relais (`TNRA_P
 - Le serveur garde une photo des chiffres : un scénario la fait recalculer avant de comparer.
 
 Les onglets du navigateur ne sont pas couverts : l'outil pilote l'application Linux.
+
+## Finances (`--module=finances`)
+
+Tableau de bord, Encaissement, Frais et échéances. Date simulée : samedi 5 septembre 2026, 16 h 50 (celle des maquettes).
+
+- Le jeu `tnra/jeux/finances.py` écrit tout par l'API : trois écoles (`GO` la vraie, `TE` témoin, `VI` sans versement),
+  478 élèves, le barème, 536 versements et leurs annulations, puis contrôle les totaux en base. Environ cinq minutes.
+- Comptes : `direction`, `caisse`, `comptable`, `vide`. Chaque scénario qui écrit a son propre élève.
+- `finances-…` : le métier, page par page ; `maquette-finances-…` : les vues prises au format de leur maquette.
+- Le Tableau de bord garde hors ligne une photo par école : ses états à froid se jouent sur une tablette neuve.
