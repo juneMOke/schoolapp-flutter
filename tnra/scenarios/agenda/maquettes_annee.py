@@ -54,7 +54,7 @@ def mq5(a):
             _dater(a, "Au (inclus)", fin)
         return saisir
     _vue(a, "23", titre("Vacances de Noël et Nouvel An"), mois="2027-01")
-    _vue(a, "30", titre("Examens du 1er semestre"))
+    _vue(a, "30", titre("Examens du 1er semestre"), telephone=True)
     _vue(a, "24", titre("Interrogations de la P2"))
     _vue(a, "25", titre("Interrogations de la P2"), "Modifier")
     _vue(a, "26", titre("Interrogations de la P2"), "Supprimer")

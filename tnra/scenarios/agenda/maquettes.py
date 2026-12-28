@@ -22,9 +22,8 @@ def mq1(a):
 @scene("A", "les rendez-vous et la création contre leurs maquettes", PAGE, QUI, ordre=3)
 def mq2(a):
     _vue(a, "15", lambda: a.toucher("Vacances de Noël et Nouvel An", -1))
-    _vue(a, "16 17", "EN CE MOMENT")
-    _vue(a, "18", "Nouveau calendrier")
-    _vue(a, "19", "Nouveau calendrier", "Continuer")
+    _vue(a, "16", "EN CE MOMENT")
+    _vue(a, "17", "EN CE MOMENT", telephone=True)
     couper_reseau(a)
     try:
         _vue(a, "29", fige=False)
@@ -45,6 +44,9 @@ def mq2_enseignant(a):
 @scene("A", "l'école vide contre ses maquettes", PAGE, "vide", ordre=6)
 def mq10_vide(a):
     _vue(a, "27 28")
+    # Seules l'année en cours et la suivante se créent : ici, les deux sont libres.
+    _vue(a, "18", "Nouveau calendrier")
+    _vue(a, "19", "Nouveau calendrier", "Continuer")
 
 
 @scene("A", "les états d'une première ouverture contre leurs maquettes", PAGE, "vide", ordre=1)

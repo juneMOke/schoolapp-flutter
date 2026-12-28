@@ -180,8 +180,9 @@ def tout_parti(a, delai=60):
 
 
 # ── Maquettes ──
-def prendre(a, dossier, page, image, *gestes, texte=1, fige=True, defile=0, **question):
-    """Ouvre la page, joue les gestes, prend l'image au format de sa maquette."""
+def prendre(a, dossier, page, image, *gestes, texte=1, fige=True, defile=0, telephone=False, **question):
+    """Ouvre la page, joue les gestes, prend l'image au format de sa maquette.
+    `telephone` : les gestes aussi se jouent au téléphone (une fenêtre y monte du bas)."""
     a.fermer()
     a.format("poste")
     a.aller("/home")
@@ -190,6 +191,8 @@ def prendre(a, dossier, page, image, *gestes, texte=1, fige=True, defile=0, **qu
     if any(x < 200 and "CONNECT" in t for x, _, _, _, t in a.lignes()):
         a.toucher_point(231, 41)  # les maquettes d'ordinateur ont le menu replié
         time.sleep(0.6)
+    if telephone:
+        a.format((360, 740))
     a.aller(page, **question)
     if fige:
         a.charge()
