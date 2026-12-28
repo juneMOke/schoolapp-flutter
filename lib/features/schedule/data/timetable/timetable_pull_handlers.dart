@@ -129,7 +129,7 @@ class TimetableFeedPullHandler<T> implements PullHandler {
 }
 
 /// Le bundle `schedule.programmes` (ETag, remplacé en entier) sous
-/// `schedule.write` : un changement de barème ne touche pas la ligne du cours,
+/// `schedule.read` : un changement de barème ne touche pas la ligne du cours,
 /// un keyset ne le ferait pas redescendre.
 class ProgrammesPullHandler implements PullHandler {
   final Dio _dio;
@@ -157,7 +157,7 @@ class ProgrammesPullHandler implements PullHandler {
   String get resource => kScheduleProgrammesResource;
 
   @override
-  List<Perm> get requiredPermissions => const [Perm.scheduleWrite];
+  List<Perm> get requiredPermissions => const [Perm.scheduleRead];
 
   @override
   bool get isBaseline => false;
