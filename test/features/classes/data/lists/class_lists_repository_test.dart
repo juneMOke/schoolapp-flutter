@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/core/network/api_error_parser.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/offline/sync_engine.dart';
 import 'package:school_app_flutter/features/classes/data/lists/class_lists_api.dart';
@@ -67,7 +68,20 @@ void main() {
     when(() => engine.flush()).thenAnswer((_) => onFlush());
     when(() => engine.isFlushing).thenReturn(false);
     when(() => engine.addFlushCompleteListener(any())).thenReturn(() {});
-    final dio = Dio()..httpClientAdapter = server;
+    // Le 429 se traduit dans l'intercepteur de l'application.
+    final dio = Dio()
+      ..httpClientAdapter = server
+      ..interceptors.add(
+        InterceptorsWrapper(
+          onError: (e, handler) => handler.reject(
+            e.response?.statusCode == 429
+                ? e.copyWith(
+                    error: ApiErrorParser.tooManyRequestsFailure(e.response),
+                  )
+                : e,
+          ),
+        ),
+      );
     repository = ClassListsRepositoryImpl(
       api: ClassListsApi(dio, const {'requiresAuth': true}),
       pending: ClassListsPendingDao(db),
@@ -175,6 +189,28 @@ void main() {
         _Server._file(utf8.encode('<html>'), type: 'text/html');
     final result = await repository.download(request);
     expect(result.fold((f) => f, (_) => null), isA<ServerFailure>());
+  });
+
+  test('429 : dit comme tel, sans relance ; 90 s pour composer', () async {
+    server.answer = () => ResponseBody.fromString(
+      '{}',
+      429,
+      headers: {
+        'content-type': ['application/json'],
+        'retry-after': ['5'],
+      },
+    );
+    final result = await repository.download(request);
+    expect(
+      result.fold((f) => f, (_) => null),
+      isA<TooManyRequestsFailure>().having(
+        (f) => f.retryAfter,
+        'retryAfter',
+        const Duration(seconds: 5),
+      ),
+    );
+    final call = server.calls.single;
+    expect(call.receiveTimeout, const Duration(seconds: 90));
   });
 
   test('Excel : sa propre route', () async {
