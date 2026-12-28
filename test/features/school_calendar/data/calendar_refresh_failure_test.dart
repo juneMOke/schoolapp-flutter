@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
@@ -25,56 +23,24 @@ class _Coordinator implements PullCoordinator {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
-class _Status implements HttpClientAdapter {
-  final int status;
-
-  _Status(this.status);
-
-  @override
-  Future<ResponseBody> fetch(
-    RequestOptions options,
-    Stream<Uint8List>? requestStream,
-    Future<void>? cancelFuture,
-  ) async => ResponseBody.fromString(
-    '{}',
-    status,
-    headers: {
-      Headers.contentTypeHeader: ['application/json'],
-    },
-  );
-
-  @override
-  void close({bool force = false}) {}
-}
-
-/// Ce que fait l'intercepteur de l'application : un 403 porte son [Failure].
-class _AppErrors extends Interceptor {
-  @override
-  void onError(DioException err, ErrorInterceptorHandler handler) =>
-      handler.next(
-        err.response?.statusCode == 403
-            ? err.copyWith(error: const UnauthorizedFailure())
-            : err,
-      );
-}
-
-PullRunReport _failed(String resource, PullDiagnosticKind kind) =>
-    PullRunReport(diagnostics: [PullDiagnostic(resource, kind)]);
+PullRunReport _failed(
+  String resource,
+  PullDiagnosticKind kind, [
+  Failure? cause,
+]) => PullRunReport(
+  failed: 1,
+  diagnostics: [PullDiagnostic(resource, kind, cause: cause)],
+);
 
 /// Pourquoi les calendriers ne sont pas descendus : ce que la liste vide dit
 /// au lieu d'« aucun calendrier ».
 void main() {
-  Future<Failure?> refresh(PullRunReport report, {int status = 200}) async {
+  Future<Failure?> refresh(PullRunReport report) async {
     final db = await openFullOfflineDb();
     addTearDown(db.close);
     return SchoolCalendarRepositoryImpl(
       db: db,
-      online: CalendarOnlineApi(
-        Dio()
-          ..httpClientAdapter = _Status(status)
-          ..interceptors.add(_AppErrors()),
-        const {},
-      ),
+      online: CalendarOnlineApi(Dio(), const {}),
       currentUser: CurrentUserContext()..set('u', schoolId: 's'),
       ids: const IdGenerator(Uuid()),
       coordinator: _Coordinator(report),
@@ -102,11 +68,20 @@ void main() {
     );
   });
 
-  test('flux en échec : la lecture en direct donne la cause', () async {
-    final report = _failed(calendars, PullDiagnosticKind.failed);
-    expect(await refresh(report, status: 403), isA<UnauthorizedFailure>());
-    expect(await refresh(report, status: 500), isA<ServerFailure>());
-    expect(await refresh(report), isA<ServerFailure>());
+  test('flux en échec : la cause du tirage, telle quelle', () async {
+    Future<Failure?> because(Failure? cause) =>
+        refresh(_failed(calendars, PullDiagnosticKind.failed, cause));
+    expect(await because(const NetworkFailure()), isA<NetworkFailure>());
+    expect(
+      await because(const UnauthorizedFailure()),
+      isA<UnauthorizedFailure>(),
+    );
+    // Un 401 sur une lecture : la session, pas un mot de passe faux.
+    expect(
+      await because(const InvalidCredentialsFailure()),
+      isA<AuthFailure>(),
+    );
+    expect(await because(null), isA<ServerFailure>());
   });
 
   test('un autre flux en échec ne cache pas les calendriers', () async {

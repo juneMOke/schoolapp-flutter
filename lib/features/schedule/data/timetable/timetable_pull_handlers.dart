@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/core/network/api_error_parser.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/core/offline/keyset_page.dart';
 import 'package:school_app_flutter/core/offline/keyset_pull_runner.dart';
@@ -149,7 +150,7 @@ class TimetableFeedPullHandler<T> implements PullHandler {
 
   @override
   Future<PullOutcome> pull() async => (await run()).fold(
-    (failure) => PullOutcome.error(failure.toString()),
+    PullOutcome.failure,
     (o) => o.notModified
         ? const PullOutcome.notModified()
         : PullOutcome.updated(
@@ -227,7 +228,10 @@ class ProgrammesPullHandler implements PullHandler {
         await _meta.setCursor(key, cursor: etag, syncedAt: nowMs);
         return const PullOutcome.notModified();
       }
-      return PullOutcome.error(e.message ?? e.toString());
+      return PullOutcome.error(
+        e.message ?? e.toString(),
+        cause: ApiErrorParser.failureOf(e),
+      );
     } catch (e) {
       return PullOutcome.error(e.toString());
     }

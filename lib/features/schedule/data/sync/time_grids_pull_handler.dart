@@ -160,7 +160,7 @@ class TimeGridsPullHandler implements PullHandler {
 
   @override
   Future<PullOutcome> pull() async => (await run()).fold(
-    (failure) => PullOutcome.error(failure.toString()),
+    PullOutcome.failure,
     (o) => o.notModified
         ? const PullOutcome.notModified()
         : PullOutcome.updated(

@@ -63,7 +63,7 @@ def dr2(a):
 def dr3(a):
     ici = ecole()
     a.verifie(poste("temoin")["ecole"] != ici, "Le témoin est dans la même école.")
-    ouvrir(a, CALENDRIERS, "Calendriers scolaires", annee=ANNEE, vue="list")
+    ouvrir(a, CALENDRIERS, f"Calendrier {ANNEE}", annee=ANNEE, vue="list")
     a.format((1440, 3200))
     montre(a, "Réunion des parents")
     a.ne_voit_pas(r"Événement invisible")

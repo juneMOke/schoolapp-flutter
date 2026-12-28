@@ -2,7 +2,9 @@ import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/helpers/epoch_iso_helper.dart';
+import 'package:school_app_flutter/core/network/api_error_parser.dart';
 import 'package:school_app_flutter/core/offline/keyset_page.dart';
+import 'package:school_app_flutter/core/offline/pull_transport_failure.dart';
 import 'package:school_app_flutter/core/offline/sync_engine.dart'
     show Clock, systemClock;
 import 'package:school_app_flutter/core/offline/sync_meta_dao.dart';
@@ -105,7 +107,12 @@ class KeysetPullRunner {
         return const _Attempt(Right(KeysetPullResult(upserted: 0)));
       }
       return _Attempt(
-        Left(ServerFailure(e.message ?? e.toString())),
+        Left(
+          PullTransportFailure(
+            e.message ?? e.toString(),
+            cause: ApiErrorParser.failureOf(e),
+          ),
+        ),
         rejectedCursor: status == 400,
       );
     } on _IncoherentKeysetPage {

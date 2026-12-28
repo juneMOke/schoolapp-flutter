@@ -16,7 +16,7 @@ import 'package:school_app_flutter/features/schedule/presentation/timetable/bloc
 import 'package:school_app_flutter/features/schedule/presentation/timetable/bloc/dated_week_cubit.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/bloc/draft_editing.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/bloc/flush_follower.dart';
-import 'package:school_app_flutter/features/schedule/presentation/timetable/bloc/pull_failure.dart';
+import 'package:school_app_flutter/core/offline/pull_failure.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/bloc/timetable_printing.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/weekday.dart';
 

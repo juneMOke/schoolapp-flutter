@@ -180,7 +180,7 @@ class CalendarPullHandler implements PullHandler {
   Future<PullOutcome> pull() async {
     final result = await run();
     return result.fold(
-      (failure) => PullOutcome.error(failure.toString()),
+      PullOutcome.failure,
       (outcome) => outcome.notModified
           ? const PullOutcome.notModified()
           : PullOutcome.updated(

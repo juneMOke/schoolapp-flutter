@@ -9,6 +9,7 @@ import 'package:school_app_flutter/core/offline/outbox_dao.dart';
 import 'package:school_app_flutter/core/offline/plan/sync_plan_keys.dart';
 import 'package:school_app_flutter/core/offline/pull_completion_bus.dart';
 import 'package:school_app_flutter/core/offline/pull_coordinator.dart';
+import 'package:school_app_flutter/core/offline/pull_failure.dart';
 import 'package:school_app_flutter/core/offline/sync_engine.dart';
 import 'package:school_app_flutter/core/offline/sync_meta_dao.dart';
 import 'package:school_app_flutter/core/offline/tombstone/tombstone_targets.dart';
@@ -206,27 +207,9 @@ class SchoolCalendarRepositoryImpl implements SchoolCalendarRepository {
     final coordinator = _coordinator;
     if (coordinator == null) return null;
     final report = await coordinator.pullSubset(resources);
-    if (report.offline) return const NetworkFailure();
     // Sauté : plus de session utilisable.
-    if (report.skipped) return const AuthFailure();
-    for (final d in report.diagnostics) {
-      if (d.resource != kCalendarCalendarsResource) continue;
-      if (d.kind == PullDiagnosticKind.forbidden) {
-        return const UnauthorizedFailure();
-      }
-      // Des calendriers sont déjà là : ils s'affichent, la cause ne servirait
-      // à personne.
-      if ((await _reference.calendars(_schoolId)).isNotEmpty) {
-        return const ServerFailure();
-      }
-      // Le bilan ne porte qu'un texte : la même lecture, en direct, dit s'il
-      // s'agit du réseau, de la session, du droit ou du serveur.
-      return (await _online.creatableYears()).fold(
-        (failure) => failure,
-        (_) => const ServerFailure(),
-      );
-    }
-    return null;
+    if (!report.offline && report.skipped) return const AuthFailure();
+    return pullFailure(report, resource: kCalendarCalendarsResource);
   }
 
   @override
