@@ -150,6 +150,10 @@ class Appli:
     def toucher_point(self, x, y):
         self.ordre("tap", x=x, y=y)
 
+    def glisser(self, de, vers, doigt=False):
+        """Prend ce qui est au point `de` et le lâche au point `vers`."""
+        self.ordre("glisser", x=de[0], y=de[1], x2=vers[0], y2=vers[1], doigt=int(doigt))
+
     def taper(self, texte, champ=None):
         self.ordre("type", text=texte, **({} if champ is None else {"n": champ}))
 
