@@ -149,7 +149,7 @@ class AgendaHeroTile extends StatelessWidget {
           _value(narrow),
           Text(
             detail,
-            maxLines: narrow && !lead ? 2 : 1,
+            maxLines: narrow && !lead ? 3 : 1,
             overflow: TextOverflow.ellipsis,
             style: AppTypography.bodySmall.copyWith(
               color: AppColors.kubaBannerOnMuted,
@@ -185,15 +185,19 @@ class AgendaHeroTile extends StatelessWidget {
         color: iconColor ?? AppColors.orDoux,
       ),
       const SizedBox(width: AppSpacing.tight),
+      // Un libellé trop long se réduit plutôt que de se couper.
       Expanded(
-        child: Text(
-          label.toUpperCase(),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: AppTypography.labelSmall.copyWith(
-            color: AppColors.kubaBannerOnMuted,
-            fontWeight: FontWeight.w600,
-            letterSpacing: AppTypography.capsLetterSpacing,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Text(
+            label.toUpperCase(),
+            maxLines: 1,
+            style: AppTypography.labelSmall.copyWith(
+              color: AppColors.kubaBannerOnMuted,
+              fontWeight: FontWeight.w600,
+              letterSpacing: AppTypography.capsLetterSpacing,
+            ),
           ),
         ),
       ),
