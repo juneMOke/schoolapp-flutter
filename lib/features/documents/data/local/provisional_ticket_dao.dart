@@ -136,10 +136,14 @@ class ProvisionalTicketDao {
   /// Répartition ligne à ligne, dans l'ordre d'écriture — c'est une **saisie**
   /// du guichet (A-2), pas un calcul : elle s'imprime telle quelle.
   ///
-  /// ## Le libellé imprimé : le TITRE de la nature, puis le libellé gelé
+  /// ## Le libellé imprimé : le NOM du frais, le titre de sa nature, le libellé
   ///
-  /// Le papier porte le nom du frais, pas sa tranche ni son code. Il se lit
-  /// donc dans `ref_fee_code_sections` — « le titre que l'école donne à chaque
+  /// Le papier porte d'abord le nom que l'école a donné au frais
+  /// (`ref_fee_items`, « Frais de scolarité »), le même qu'à l'écran — arbitrage
+  /// du 2026-12-28. Le frais se retrouve par la créance réglée, sinon par son
+  /// tarif. Une créance sans frais connu garde le titre de sa nature.
+  ///
+  /// Ce titre se lit dans `ref_fee_code_sections` — « le titre que l'école donne à chaque
   /// nature de frais » —, qui est indexée par `(school_id, code)` et ne porte
   /// donc **aucune fraction**.
   ///
@@ -163,7 +167,10 @@ class ProvisionalTicketDao {
   /// quitté l'appareil, et perdre une ligne de répartition sur un ticket, c'est
   /// remettre à une famille un papier dont le détail ne fait plus la somme.
   ///
-  /// ## Une ligne par (nature, devise), et pourquoi ce regroupement existe
+  /// ## Une ligne par (frais, devise), et pourquoi ce regroupement existe
+  ///
+  /// Deux frais d'une même nature portent deux noms : ils font deux lignes. Sans
+  /// frais connu, c'est la nature qui regroupe.
   ///
   /// Retirer le code de tranche sans regrouper faisait sortir **trois lignes
   /// identiques** quand un versement solde trois tranches d'un même frais —
@@ -200,12 +207,19 @@ class ProvisionalTicketDao {
       SELECT pa.fee_code,
              pa.currency,
              pa.amount_in_cents,
+             fi.id AS fee_item_id,
              COALESCE(
+               NULLIF(TRIM(fi.name), ''),
                NULLIF(TRIM(s.label), ''),
                NULLIF(TRIM(pa.student_charge_label), ''),
                pa.fee_code
              ) AS label
       FROM payment_allocations pa
+      LEFT JOIN student_charges sc ON sc.id = pa.student_charge_id
+      LEFT JOIN ref_fee_tariffs ft ON ft.id = pa.fee_tariff_id
+      LEFT JOIN ref_fee_items fi
+        ON fi.id = COALESCE(sc.fee_item_id, ft.fee_item_id)
+       AND TRIM(fi.name) <> ''
       LEFT JOIN ref_fee_code_sections s
         ON UPPER(s.code) = UPPER(pa.fee_code)
        AND s.school_id = (SELECT id FROM ref_school LIMIT 1)
@@ -226,11 +240,13 @@ class ProvisionalTicketDao {
     for (final r in rows) {
       final feeCode = (r['fee_code'] as String?) ?? '';
       final currency = (r['currency'] as String?) ?? '';
-      final key = '$feeCode|$currency';
+      final feeItemId = r['fee_item_id'] as String?;
+      final key = '${feeItemId ?? feeCode}|$currency';
       final amount = (r['amount_in_cents'] as int?) ?? 0;
       final existing = grouped[key];
       grouped[key] = TicketAllocationRow(
         feeCode: feeCode,
+        feeItemId: feeItemId,
         // Le PREMIER libellé du groupe, dans l'ordre où la requête les rend —
         // lequel est total (`rowid, id`), donc reproductible.
         label: existing?.label ?? ((r['label'] as String?) ?? ''),
@@ -415,6 +431,33 @@ class ProvisionalTicketDao {
       limit: 1,
     );
     return rows.isNotEmpty;
+  }
+
+  /// Le frais de chaque créance de l'élève, id de créance → frais : la même
+  /// règle que [findAllocations], pour que le solde nomme et regroupe comme la
+  /// répartition. Une créance sans frais connu n'y est pas.
+  Future<Map<String, ({String id, String name})>> feeItemsByCharge(
+    String studentId,
+  ) async {
+    final rows = await _db.rawQuery(
+      '''
+      SELECT sc.id AS charge_id, fi.id AS fee_item_id, TRIM(fi.name) AS name
+      FROM student_charges sc
+      LEFT JOIN ref_fee_tariffs ft ON ft.id = sc.fee_tariff_id
+      JOIN ref_fee_items fi
+        ON fi.id = COALESCE(sc.fee_item_id, ft.fee_item_id)
+       AND TRIM(fi.name) <> ''
+      WHERE sc.student_id = ?
+      ''',
+      [studentId],
+    );
+    return {
+      for (final r in rows)
+        r['charge_id'] as String: (
+          id: r['fee_item_id'] as String,
+          name: r['name'] as String,
+        ),
+    };
   }
 
   /// Les titres de nature de frais de l'école, `code` en MAJUSCULES → libellé.
@@ -721,6 +764,10 @@ class TicketAllocationRow {
   /// dans le solde imprimé, les frais que CE versement a réglés.
   final String feeCode;
 
+  /// Le frais de l'école, quand la tablette le connaît : il prime alors sur la
+  /// nature pour regrouper et pour retrouver le solde.
+  final String? feeItemId;
+
   final String label;
   final int amountInCents;
 
@@ -729,6 +776,7 @@ class TicketAllocationRow {
 
   const TicketAllocationRow({
     required this.feeCode,
+    this.feeItemId,
     required this.label,
     required this.amountInCents,
     required this.currency,
