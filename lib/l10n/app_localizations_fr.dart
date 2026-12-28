@@ -1080,7 +1080,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get subMenuBoutiqueTill => 'Point de vente';
 
   @override
-  String get subMenuOrganization => 'Composition\ndes classes';
+  String get subMenuOrganization => 'Répartition\ndes élèves';
 
   @override
   String get classesOrganisationHeroTitle => 'Composition des classes';
@@ -2767,7 +2767,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get accueilModuleClassesDescription =>
-      'Composition des classes et liste des élèves par cycle.';
+      'Répartition des élèves et listes par cycle.';
 
   @override
   String get accueilModuleCoursDescription =>
@@ -7130,10 +7130,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get attendanceEmptyStudentsDescription =>
-      'Cette classe ne contient encore aucun élève. Ajoutez des élèves depuis la Composition des classes pour pouvoir faire l\'appel.';
+      'Cette classe ne contient encore aucun élève. Ajoutez des élèves depuis la Répartition des élèves pour pouvoir faire l\'appel.';
 
   @override
-  String get attendanceEmptyOpenComposition => 'Ouvrir la Composition';
+  String get attendanceEmptyOpenComposition => 'Ouvrir la Répartition';
 
   @override
   String get attendanceDateTooltip => 'Choisir la date des présences';
@@ -7914,6 +7914,888 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get syncAggregateEvaluation => 'Évaluation';
+
+  @override
+  String get clsRepOvertitle => 'Classes';
+
+  @override
+  String get clsRepTitle => 'Répartition des élèves';
+
+  @override
+  String get clsRepIntro =>
+      'À l\'inscription, un élève rejoint un niveau. Ici, vous placez les élèves de chaque niveau dans ses classes, en équilibrant filles et garçons.';
+
+  @override
+  String clsRepCriterionYear(String year) {
+    return 'Critère : équilibre filles / garçons · Année $year';
+  }
+
+  @override
+  String get clsRepCriterion => 'Critère : équilibre filles / garçons';
+
+  @override
+  String get clsRepTileUnplaced => 'Élèves à placer';
+
+  @override
+  String get clsRepTileUnplacedSome => 'sans classe pour l\'instant';
+
+  @override
+  String get clsRepTileUnplacedNone => 'tout le monde a sa classe';
+
+  @override
+  String get clsRepTileToTreat => 'Niveaux à traiter';
+
+  @override
+  String get clsRepTileToTreatDetail => 'à répartir ou rééquilibrer';
+
+  @override
+  String get clsRepTileDistributed => 'Répartis';
+
+  @override
+  String get clsRepTileDistributedDetail => 'niveaux à plusieurs classes';
+
+  @override
+  String get clsRepTileSingle => 'Classe unique';
+
+  @override
+  String get clsRepTileSingleDetail => 'affectation automatique';
+
+  @override
+  String clsRepTileSemantics(String label, String value, String detail) {
+    return '$label : $value, $detail. Filtrer les niveaux';
+  }
+
+  @override
+  String get clsRepLevels => 'Niveaux';
+
+  @override
+  String get clsRepLevelsHint =>
+      'Touchez un niveau pour répartir ses élèves ou ajuster ses classes';
+
+  @override
+  String get clsRepLevelsOwnHint => 'Vous voyez les classes où vous enseignez';
+
+  @override
+  String get clsRepFilterToTreat => 'À traiter';
+
+  @override
+  String get clsRepFilterDistributed => 'Répartis';
+
+  @override
+  String get clsRepFilterSingle => 'Classe unique';
+
+  @override
+  String get clsRepFilterAll => 'Tous';
+
+  @override
+  String get clsRepFilterEmptyToTreat => 'Rien à traiter';
+
+  @override
+  String get clsRepFilterEmpty => 'Aucun niveau dans ce filtre';
+
+  @override
+  String get clsRepShowAll => 'Voir tous les niveaux';
+
+  @override
+  String clsRepLevelMeta(String cycle, int students, int classes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      students,
+      locale: localeName,
+      other: '$students élèves',
+      one: '1 élève',
+      zero: 'aucun élève',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      classes,
+      locale: localeName,
+      other: '$classes classes',
+      one: '1 classe',
+      zero: 'aucune classe',
+    );
+    return '$cycle · $_temp0 · $_temp1';
+  }
+
+  @override
+  String get clsRepStatusToDistribute => 'À répartir';
+
+  @override
+  String get clsRepStatusNewcomers => 'Nouveaux à placer';
+
+  @override
+  String get clsRepStatusBalanced => 'Réparti · équilibré';
+
+  @override
+  String clsRepStatusUneven(int n) {
+    return 'Réparti · écart de $n';
+  }
+
+  @override
+  String get clsRepStatusSingle => 'Classe unique';
+
+  @override
+  String get clsRepStatusNoClass => 'Aucune classe';
+
+  @override
+  String clsRepUnplaced(int n) {
+    return '$n sans classe';
+  }
+
+  @override
+  String clsRepNewToPlace(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '+ $n inscrits à placer',
+      one: '+ 1 inscrit à placer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsRepSingleHint => 'Inscrits automatiquement dans la classe';
+
+  @override
+  String get clsRepHumanities => 'Humanités';
+
+  @override
+  String clsRepSplitSemantics(int girls, int boys) {
+    String _temp0 = intl.Intl.pluralLogic(
+      girls,
+      locale: localeName,
+      other: '$girls filles',
+      one: '1 fille',
+      zero: 'aucune fille',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      boys,
+      locale: localeName,
+      other: '$boys garçons',
+      one: '1 garçon',
+      zero: 'aucun garçon',
+    );
+    return '$_temp0, $_temp1';
+  }
+
+  @override
+  String clsRepGirls(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n filles',
+      one: '1 fille',
+      zero: '0 fille',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String clsRepBoys(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n garçons',
+      one: '1 garçon',
+      zero: '0 garçon',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String clsRepGirlsShort(int n) {
+    return '$n F';
+  }
+
+  @override
+  String clsRepBoysShort(int n) {
+    return '$n G';
+  }
+
+  @override
+  String clsRepOthersShort(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n autres',
+      one: '1 autre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsRepGenderGirl => 'Fille';
+
+  @override
+  String get clsRepGenderBoy => 'Garçon';
+
+  @override
+  String get clsRepGenderOther => 'Sexe non précisé';
+
+  @override
+  String get clsRepBack => 'Retour aux niveaux';
+
+  @override
+  String get clsRepPhraseToDistribute =>
+      'Ces élèves sont inscrits au niveau mais pas encore dans une classe.';
+
+  @override
+  String get clsRepPhraseDrag =>
+      'Glissez un élève d\'une classe à l\'autre, ou utilisez le bouton de transfert.';
+
+  @override
+  String get clsRepPhraseButton =>
+      'Utilisez le bouton de transfert pour changer un élève de classe.';
+
+  @override
+  String get clsRepPhraseSingle =>
+      'Ce niveau n\'a qu\'une classe : chaque élève inscrit y est placé automatiquement.';
+
+  @override
+  String get clsRepPhraseSingleTray =>
+      'Ce niveau n\'a qu\'une classe. Des élèves inscrits n\'y sont pas encore placés.';
+
+  @override
+  String get clsRepPhraseNoClass =>
+      'Des élèves sont inscrits, mais aucune classe n\'est ouverte pour ce niveau.';
+
+  @override
+  String get clsRepTileStudents => 'Élèves';
+
+  @override
+  String get clsRepTileStudentsDetail => 'inscrits au niveau';
+
+  @override
+  String clsRepTileSuspended(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n désactivés hors effectif',
+      one: '1 désactivé hors effectif',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsRepTileGirls => 'Filles';
+
+  @override
+  String get clsRepTileBoys => 'Garçons';
+
+  @override
+  String clsRepPercent(int n) {
+    return '$n %';
+  }
+
+  @override
+  String get clsRepTileClasses => 'Classes';
+
+  @override
+  String clsRepTileClassesEach(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n élèves',
+      one: '1 élève',
+      zero: '0 élève',
+    );
+    return '≈ $_temp0 chacune';
+  }
+
+  @override
+  String get clsRepTileClassesAuto => 'affectation automatique';
+
+  @override
+  String get clsRepTileClassesNone => 'à créer dans Configuration';
+
+  @override
+  String get clsRepSearch => 'Chercher un élève du niveau';
+
+  @override
+  String get clsRepSearchClear => 'Effacer la recherche';
+
+  @override
+  String get clsRepSearchNone => 'Aucun élève ne correspond.';
+
+  @override
+  String clsRepSearchCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n élèves trouvés',
+      one: '1 élève trouvé',
+      zero: 'Aucun élève trouvé',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String clsRepHistoryButton(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Historique ($n)',
+      zero: 'Historique',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsRepRebalance => 'Rééquilibrer';
+
+  @override
+  String clsRepToPlaceTitle(int students, int classes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      students,
+      locale: localeName,
+      other: '$students élèves',
+      one: '1 élève',
+    );
+    return '$_temp0 à répartir dans $classes classes';
+  }
+
+  @override
+  String get clsRepToPlaceText =>
+      'Chaque classe recevra autant de filles et de garçons que possible. Vous verrez le résultat avant de l\'appliquer.';
+
+  @override
+  String clsRepApprox(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n élèves',
+      one: '1 élève',
+      zero: '0 élève',
+    );
+    return '≈ $_temp0';
+  }
+
+  @override
+  String get clsRepPreviewAction => 'Voir l\'aperçu de la répartition';
+
+  @override
+  String get clsRepComputing => 'Calcul de la répartition…';
+
+  @override
+  String clsRepComputingDetail(int n) {
+    return 'Équilibrage des filles et des garçons entre les $n classes';
+  }
+
+  @override
+  String clsRepPreviewNotice(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n élèves',
+      one: '1 élève',
+      zero: 'aucun',
+    );
+    return 'Aperçu : rien n\'est encore enregistré. Écart maximal entre classes : $_temp0.';
+  }
+
+  @override
+  String get clsRepPlanChanged =>
+      'Les élèves du niveau ont changé : le calcul a été refait. Vérifiez-le avant de l\'appliquer.';
+
+  @override
+  String get clsRepPlanClosed =>
+      'Les élèves du niveau ont changé : ce calcul n\'a plus lieu d\'être. Rien n\'a été enregistré.';
+
+  @override
+  String get clsRepCancel => 'Annuler';
+
+  @override
+  String get clsRepUndo => 'Annuler';
+
+  @override
+  String get clsRepClose => 'Fermer';
+
+  @override
+  String get clsRepApply => 'Appliquer la répartition';
+
+  @override
+  String clsRepApplied(int students, int classes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      students,
+      locale: localeName,
+      other: '$students élèves placés',
+      one: '1 élève placé',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      classes,
+      locale: localeName,
+      other: '$classes classes',
+      one: '1 classe',
+    );
+    return 'Répartition appliquée : $_temp0 dans $_temp1';
+  }
+
+  @override
+  String get clsRepNewStudent => 'Nouvel inscrit';
+
+  @override
+  String get clsRepByHand => 'Placé à la main';
+
+  @override
+  String get clsRepPending => 'en attente d\'envoi';
+
+  @override
+  String clsRepSuspendedSince(String date) {
+    return 'Désactivé depuis le $date';
+  }
+
+  @override
+  String get clsRepTransfer => 'Transférer dans une autre classe';
+
+  @override
+  String clsRepTransferOf(String name) {
+    return 'Transférer $name dans une autre classe';
+  }
+
+  @override
+  String get clsRepTransferSuspended =>
+      'Un élève désactivé ne change pas de classe. Réactivez-le d\'abord.';
+
+  @override
+  String get clsRepSuspend => 'Désactiver temporairement';
+
+  @override
+  String clsRepSuspendOf(String name) {
+    return 'Désactiver temporairement $name';
+  }
+
+  @override
+  String get clsRepReactivate => 'Réactiver';
+
+  @override
+  String clsRepReactivateOf(String name) {
+    return 'Réactiver $name';
+  }
+
+  @override
+  String clsRepDropHere(String load) {
+    return 'Déposer ici · $load après';
+  }
+
+  @override
+  String get clsRepClassEmpty => 'Aucun élève dans cette classe.';
+
+  @override
+  String clsRepClassSemantics(String name, int n, String split) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n élèves',
+      one: '1 élève',
+      zero: 'aucun élève',
+    );
+    return '$name, $_temp0, $split';
+  }
+
+  @override
+  String clsRepDeviation(String n) {
+    return '$n par rapport à une répartition égale';
+  }
+
+  @override
+  String get clsRepTransferTitle => 'Transférer un élève';
+
+  @override
+  String get clsRepPlaceTitle => 'Placer un élève';
+
+  @override
+  String clsRepTransferIn(String name) {
+    return 'Actuellement en $name. L\'effet sur l\'équilibre de chaque classe est indiqué.';
+  }
+
+  @override
+  String get clsRepPlaceIn =>
+      'Choisissez la classe. L\'effet sur l\'équilibre de chaque classe est indiqué.';
+
+  @override
+  String get clsRepRecommended => 'Recommandée';
+
+  @override
+  String clsRepAfterMove(String load) {
+    return '→ $load';
+  }
+
+  @override
+  String clsRepChoiceSemantics(
+    String name,
+    String before,
+    String after,
+    String recommended,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(recommended, {
+      'yes': '. Recommandée',
+      'other': '',
+    });
+    return '$name, $before ; après : $after$_temp0';
+  }
+
+  @override
+  String clsRepTransferred(String gender, String student, String name) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': '$student transférée en $name',
+      'other': '$student transféré en $name',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String clsRepPlaced(String gender, String student, String name) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': '$student placée en $name',
+      'other': '$student placé en $name',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String clsRepTrayTitle(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n élèves à placer',
+      one: '1 élève à placer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsRepTrayText =>
+      'Inscrits après la répartition. Glissez-les dans une classe ou laissez Eteelo choisir.';
+
+  @override
+  String get clsRepTrayTextNarrow =>
+      'Inscrits après la répartition. Placez-les un par un ou laissez Eteelo choisir.';
+
+  @override
+  String get clsRepTrayTextSingle =>
+      'Inscrits au niveau avant l\'ouverture de la classe.';
+
+  @override
+  String get clsRepPlaceAll => 'Placer automatiquement';
+
+  @override
+  String get clsRepPlace => 'Placer';
+
+  @override
+  String clsRepPlaceOf(String name) {
+    return 'Placer $name';
+  }
+
+  @override
+  String clsRepPlacedAll(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n nouveaux inscrits placés automatiquement',
+      one: '1 nouvel inscrit placé automatiquement',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsRepRebalanceTitle => 'Rééquilibrer le niveau';
+
+  @override
+  String clsRepRebalanceCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n transferts suffisent',
+      one: '1 transfert suffit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsRepRebalanceText =>
+      'Seuls ces élèves changent de classe ; tous les autres restent où ils sont. Les élèves placés à la main sont déplacés en dernier recours.';
+
+  @override
+  String get clsRepRebalanceNone => 'Déjà au mieux';
+
+  @override
+  String get clsRepRebalanceNoneText =>
+      'Aucun transfert ne peut améliorer l\'équilibre filles / garçons de ce niveau.';
+
+  @override
+  String clsRepRebalanceApply(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Appliquer les $n transferts',
+      one: 'Appliquer le transfert',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String clsRepRebalanced(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Rééquilibrage : $n transferts',
+      one: 'Rééquilibrage : 1 transfert',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String clsRepRebalanceMove(String name, String from, String to) {
+    return '$name : de $from à $to';
+  }
+
+  @override
+  String get clsRepHistoryTitle => 'Historique du niveau';
+
+  @override
+  String get clsRepHistoryHead => 'Mouvements';
+
+  @override
+  String get clsRepHistoryEmpty => 'Aucun mouvement pour l\'instant.';
+
+  @override
+  String get clsRepHistoryError =>
+      'L\'historique n\'a pas pu être lu sur cet appareil.';
+
+  @override
+  String clsRepHistoryDistribution(int students, int classes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      students,
+      locale: localeName,
+      other: '$students élèves',
+      one: '1 élève',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      classes,
+      locale: localeName,
+      other: '$classes classes',
+      one: '1 classe',
+    );
+    return 'Répartition par genre appliquée · $_temp0 dans $_temp1';
+  }
+
+  @override
+  String clsRepHistoryUndo(String text) {
+    return 'Annulé : $text';
+  }
+
+  @override
+  String get clsRepHistoryUndoUnknown => 'Un mouvement annulé';
+
+  @override
+  String get clsRepHistoryStudentGone => 'Un élève';
+
+  @override
+  String get clsRepHistoryClassGone => 'une autre classe';
+
+  @override
+  String clsRepHistoryMeta(String date, String author) {
+    String _temp0 = intl.Intl.selectLogic(author, {
+      'none': '',
+      'other': ' · $author',
+    });
+    return '$date$_temp0';
+  }
+
+  @override
+  String clsRepHistoryAuthor(String name, String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'none': '',
+      'DIRECTOR': ' (direction)',
+      'SECRETARY': ' (secrétariat)',
+      'ACADEMIC_ADMIN': ' (préfecture)',
+      'ACCOUNTANT': ' (comptabilité)',
+      'SUPER_ADMIN': ' (équipe ETEELO)',
+      'other': '',
+    });
+    return '$name$_temp0';
+  }
+
+  @override
+  String get clsRepHistoryPending => 'En attente d\'envoi';
+
+  @override
+  String clsRepHistoryRefused(String reason) {
+    return 'Refusé par le serveur : $reason';
+  }
+
+  @override
+  String get clsRepHistoryReverted => 'Annulé depuis';
+
+  @override
+  String clsRepHistorySkipped(int n, String reason) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n élèves laissés où ils étaient : $reason',
+      one: '1 élève laissé où il était : $reason',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String clsRepSkipReason(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'ALREADY_PLACED': 'déjà placé entre-temps',
+      'SUPERSEDED': 'un geste plus récent a décidé',
+      'MOVED_SINCE': 'a changé de classe entre-temps',
+      'STUDENT_SUSPENDED': 'désactivé',
+      'NOT_ENROLLED': 'inscription annulée ou pas encore confirmée',
+      'LEVEL_CHANGED': 'passé à un autre niveau',
+      'ALREADY_THERE': 'déjà dans cette classe',
+      'other': 'le serveur ne l\'a pas déplacé',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String clsRepServerRefusal(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'MOVEMENT_ID_CONFLICT':
+          'ce mouvement a déjà été enregistré avec un autre contenu',
+      'UNKNOWN_CLASSROOM': 'une des classes n\'existe plus',
+      'LEVEL_MISMATCH': 'une des classes n\'est pas de ce niveau',
+      'INVALID_MOVEMENT': 'le mouvement est incomplet',
+      'TOO_MANY_MOVES': 'plus de 500 élèves à la fois',
+      'MOVEMENT_ALREADY_REVERTED': 'il est déjà annulé',
+      'MOVEMENT_NOT_REVERSIBLE': 'il ne peut pas s\'annuler',
+      'UNDO_TOO_LATE': 'plus de 24 heures ont passé',
+      'HTTP_403': 'votre compte n\'a pas ce droit',
+      'ABANDONED': 'l\'envoi a été abandonné',
+      'other': 'le serveur ne l\'a pas accepté',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String clsRepVerdictRefused(String level, String reason) {
+    return '$level : le serveur a refusé un mouvement ($reason). Les élèves reviennent à leur vraie classe.';
+  }
+
+  @override
+  String clsRepVerdictSkipped(String level, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          '$level : $n élèves sont restés dans la classe où le serveur les avait. Voyez l\'historique du niveau.',
+      one:
+          '$level : 1 élève est resté dans la classe où le serveur l\'avait. Voyez l\'historique du niveau.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsRepLevelUnknown => 'Un niveau';
+
+  @override
+  String get clsRepRefusedTooMany =>
+      'Un mouvement compte 500 élèves au plus. Rien n\'a été enregistré.';
+
+  @override
+  String get clsRepRefusedNotReversible =>
+      'Ce mouvement est déjà annulé, ou ne peut pas l\'être.';
+
+  @override
+  String get clsRepRefusedTooLate =>
+      'Plus de 24 heures ont passé : un élève placé ne redevient plus « sans classe ». Transférez-le.';
+
+  @override
+  String get clsRepRefusedMovedSince =>
+      'Rien à annuler : ces élèves ont encore changé de classe depuis.';
+
+  @override
+  String get clsRepRefusedNothingToMove =>
+      'Ces élèves ont déjà une classe. La page vient d\'être mise à jour.';
+
+  @override
+  String get clsRepWriteFailed =>
+      'Rien n\'a été modifié : la tablette n\'a pas pu enregistrer le geste.';
+
+  @override
+  String get clsRepNoSession =>
+      'Rien n\'a été modifié : reconnectez-vous pour enregistrer ce geste.';
+
+  @override
+  String get clsRepStudentMoved =>
+      'Cet élève a changé de classe entre-temps : rien n\'a été modifié.';
+
+  @override
+  String clsRepUndone(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Annulé : $n élèves remis où ils étaient',
+      one: 'Annulé : 1 élève remis où il était',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String clsRepUndoneKept(int kept) {
+    String _temp0 = intl.Intl.pluralLogic(
+      kept,
+      locale: localeName,
+      other: '$kept élèves ont bougé depuis et restent où ils sont',
+      one: '1 élève a bougé depuis et reste où il est',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsRepDeniedAssign =>
+      'Votre compte ne permet pas de répartir les élèves dans les classes.';
+
+  @override
+  String get clsRepDeniedSuspend =>
+      'Votre compte ne permet pas de désactiver un élève.';
+
+  @override
+  String get clsRepDeniedReadOnly =>
+      'Lecture seule : reconnectez-vous en ligne pour modifier les classes.';
+
+  @override
+  String get clsRepNoClassTitle => 'Aucune classe pour ce niveau';
+
+  @override
+  String get clsRepNoClassText =>
+      'Créez ses classes dans Configuration : ses élèves se répartiront ici.';
+
+  @override
+  String get clsRepLevelGoneTitle => 'Niveau introuvable';
+
+  @override
+  String get clsRepLevelGoneText =>
+      'Ce niveau n\'est pas dans l\'année affichée, ou n\'a plus d\'élève.';
+
+  @override
+  String get clsRepEmptyTitle => 'Aucun niveau à répartir';
+
+  @override
+  String get clsRepEmptyText =>
+      'Les niveaux apparaissent ici dès que leurs classes sont créées dans Configuration et que des élèves y sont inscrits.';
+
+  @override
+  String get clsRepErrorNetwork =>
+      'Les inscriptions n\'ont pas encore été téléchargées sur cet appareil. Connectez-le une première fois.';
+
+  @override
+  String get clsRepErrorSession =>
+      'Votre session a expiré. Reconnectez-vous pour répartir les élèves.';
+
+  @override
+  String get clsRepErrorForbidden =>
+      'Votre profil ne permet pas de répartir les élèves dans les classes.';
+
+  @override
+  String get clsRepErrorServer =>
+      'Les niveaux n\'ont pas pu être lus. Réessayez dans un instant.';
+
+  @override
+  String get clsRepLoading => 'Chargement des niveaux…';
 
   @override
   String get syncAggregateClassroomTransfer => 'Transfert de classe';
@@ -23265,7 +24147,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get coteEmptyStudentsDescription =>
-      'Vérifiez la classe choisie ou la composition des classes.';
+      'Vérifiez la classe choisie ou la répartition des élèves.';
 
   @override
   String get coteEmptyCoursesTitle => 'Aucun cours configuré pour ce niveau';
@@ -31487,7 +32369,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get rclEmptyClassMessage =>
-      'Vérifiez la classe choisie ou la composition des classes.';
+      'Vérifiez la classe choisie ou la répartition des élèves.';
 
   @override
   String get rclNoCourseTitle => 'Aucun cours au barème';

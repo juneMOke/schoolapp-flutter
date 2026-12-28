@@ -1739,7 +1739,7 @@ abstract class AppLocalizations {
   /// Organization sub-menu title
   ///
   /// In en, this message translates to:
-  /// **'Class\ncomposition'**
+  /// **'Class\nplacement'**
   String get subMenuOrganization;
 
   /// No description provided for @classesOrganisationHeroTitle.
@@ -4253,7 +4253,7 @@ abstract class AppLocalizations {
   /// No description provided for @accueilModuleClassesDescription.
   ///
   /// In en, this message translates to:
-  /// **'Class composition and student lists by cycle.'**
+  /// **'Class placement and student lists by cycle.'**
   String get accueilModuleClassesDescription;
 
   /// No description provided for @accueilModuleCoursDescription.
@@ -11163,13 +11163,13 @@ abstract class AppLocalizations {
   /// No description provided for @attendanceEmptyStudentsDescription.
   ///
   /// In en, this message translates to:
-  /// **'This class has no students yet. Add students from the class Composition to take attendance.'**
+  /// **'This class has no students yet. Add students from Class placement to take attendance.'**
   String get attendanceEmptyStudentsDescription;
 
   /// No description provided for @attendanceEmptyOpenComposition.
   ///
   /// In en, this message translates to:
-  /// **'Open Composition'**
+  /// **'Open Class placement'**
   String get attendanceEmptyOpenComposition;
 
   /// No description provided for @attendanceDateTooltip.
@@ -12431,6 +12431,1007 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Assessment'**
   String get syncAggregateEvaluation;
+
+  /// No description provided for @clsRepOvertitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get clsRepOvertitle;
+
+  /// No description provided for @clsRepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Class placement'**
+  String get clsRepTitle;
+
+  /// No description provided for @clsRepIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'On enrolment, a student joins a level. Here you place each level\'s students in its classes, balancing girls and boys.'**
+  String get clsRepIntro;
+
+  /// No description provided for @clsRepCriterionYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Criterion: girls / boys balance · Year {year}'**
+  String clsRepCriterionYear(String year);
+
+  /// No description provided for @clsRepCriterion.
+  ///
+  /// In en, this message translates to:
+  /// **'Criterion: girls / boys balance'**
+  String get clsRepCriterion;
+
+  /// No description provided for @clsRepTileUnplaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Students to place'**
+  String get clsRepTileUnplaced;
+
+  /// No description provided for @clsRepTileUnplacedSome.
+  ///
+  /// In en, this message translates to:
+  /// **'without a class for now'**
+  String get clsRepTileUnplacedSome;
+
+  /// No description provided for @clsRepTileUnplacedNone.
+  ///
+  /// In en, this message translates to:
+  /// **'everyone has a class'**
+  String get clsRepTileUnplacedNone;
+
+  /// No description provided for @clsRepTileToTreat.
+  ///
+  /// In en, this message translates to:
+  /// **'Levels to handle'**
+  String get clsRepTileToTreat;
+
+  /// No description provided for @clsRepTileToTreatDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'to place or rebalance'**
+  String get clsRepTileToTreatDetail;
+
+  /// No description provided for @clsRepTileDistributed.
+  ///
+  /// In en, this message translates to:
+  /// **'Placed'**
+  String get clsRepTileDistributed;
+
+  /// No description provided for @clsRepTileDistributedDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'levels with several classes'**
+  String get clsRepTileDistributedDetail;
+
+  /// No description provided for @clsRepTileSingle.
+  ///
+  /// In en, this message translates to:
+  /// **'Single class'**
+  String get clsRepTileSingle;
+
+  /// No description provided for @clsRepTileSingleDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'automatic placement'**
+  String get clsRepTileSingleDetail;
+
+  /// No description provided for @clsRepTileSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: {value}, {detail}. Filter the levels'**
+  String clsRepTileSemantics(String label, String value, String detail);
+
+  /// No description provided for @clsRepLevels.
+  ///
+  /// In en, this message translates to:
+  /// **'Levels'**
+  String get clsRepLevels;
+
+  /// No description provided for @clsRepLevelsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a level to place its students or adjust its classes'**
+  String get clsRepLevelsHint;
+
+  /// No description provided for @clsRepLevelsOwnHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You see the classes you teach'**
+  String get clsRepLevelsOwnHint;
+
+  /// No description provided for @clsRepFilterToTreat.
+  ///
+  /// In en, this message translates to:
+  /// **'To handle'**
+  String get clsRepFilterToTreat;
+
+  /// No description provided for @clsRepFilterDistributed.
+  ///
+  /// In en, this message translates to:
+  /// **'Placed'**
+  String get clsRepFilterDistributed;
+
+  /// No description provided for @clsRepFilterSingle.
+  ///
+  /// In en, this message translates to:
+  /// **'Single class'**
+  String get clsRepFilterSingle;
+
+  /// No description provided for @clsRepFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get clsRepFilterAll;
+
+  /// No description provided for @clsRepFilterEmptyToTreat.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to handle'**
+  String get clsRepFilterEmptyToTreat;
+
+  /// No description provided for @clsRepFilterEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No level in this filter'**
+  String get clsRepFilterEmpty;
+
+  /// No description provided for @clsRepShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all levels'**
+  String get clsRepShowAll;
+
+  /// No description provided for @clsRepLevelMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'{cycle} · {students, plural, =0{no student} =1{1 student} other{{students} students}} · {classes, plural, =0{no class} =1{1 class} other{{classes} classes}}'**
+  String clsRepLevelMeta(String cycle, int students, int classes);
+
+  /// No description provided for @clsRepStatusToDistribute.
+  ///
+  /// In en, this message translates to:
+  /// **'To place'**
+  String get clsRepStatusToDistribute;
+
+  /// No description provided for @clsRepStatusNewcomers.
+  ///
+  /// In en, this message translates to:
+  /// **'Newcomers to place'**
+  String get clsRepStatusNewcomers;
+
+  /// No description provided for @clsRepStatusBalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Placed · balanced'**
+  String get clsRepStatusBalanced;
+
+  /// No description provided for @clsRepStatusUneven.
+  ///
+  /// In en, this message translates to:
+  /// **'Placed · gap of {n}'**
+  String clsRepStatusUneven(int n);
+
+  /// No description provided for @clsRepStatusSingle.
+  ///
+  /// In en, this message translates to:
+  /// **'Single class'**
+  String get clsRepStatusSingle;
+
+  /// No description provided for @clsRepStatusNoClass.
+  ///
+  /// In en, this message translates to:
+  /// **'No class'**
+  String get clsRepStatusNoClass;
+
+  /// No description provided for @clsRepUnplaced.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} without a class'**
+  String clsRepUnplaced(int n);
+
+  /// No description provided for @clsRepNewToPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{+ 1 student to place} other{+ {n} students to place}}'**
+  String clsRepNewToPlace(int n);
+
+  /// No description provided for @clsRepSingleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Placed automatically in the class'**
+  String get clsRepSingleHint;
+
+  /// No description provided for @clsRepHumanities.
+  ///
+  /// In en, this message translates to:
+  /// **'Humanities'**
+  String get clsRepHumanities;
+
+  /// No description provided for @clsRepSplitSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{girls, plural, =0{no girl} =1{1 girl} other{{girls} girls}}, {boys, plural, =0{no boy} =1{1 boy} other{{boys} boys}}'**
+  String clsRepSplitSemantics(int girls, int boys);
+
+  /// No description provided for @clsRepGirls.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 girl} other{{n} girls}}'**
+  String clsRepGirls(int n);
+
+  /// No description provided for @clsRepBoys.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 boy} other{{n} boys}}'**
+  String clsRepBoys(int n);
+
+  /// No description provided for @clsRepGirlsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} G'**
+  String clsRepGirlsShort(int n);
+
+  /// No description provided for @clsRepBoysShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} B'**
+  String clsRepBoysShort(int n);
+
+  /// No description provided for @clsRepOthersShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 other} other{{n} others}}'**
+  String clsRepOthersShort(int n);
+
+  /// No description provided for @clsRepGenderGirl.
+  ///
+  /// In en, this message translates to:
+  /// **'Girl'**
+  String get clsRepGenderGirl;
+
+  /// No description provided for @clsRepGenderBoy.
+  ///
+  /// In en, this message translates to:
+  /// **'Boy'**
+  String get clsRepGenderBoy;
+
+  /// No description provided for @clsRepGenderOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Sex not specified'**
+  String get clsRepGenderOther;
+
+  /// No description provided for @clsRepBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to levels'**
+  String get clsRepBack;
+
+  /// No description provided for @clsRepPhraseToDistribute.
+  ///
+  /// In en, this message translates to:
+  /// **'These students are enrolled in the level but not yet in a class.'**
+  String get clsRepPhraseToDistribute;
+
+  /// No description provided for @clsRepPhraseDrag.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag a student from one class to another, or use the transfer button.'**
+  String get clsRepPhraseDrag;
+
+  /// No description provided for @clsRepPhraseButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the transfer button to move a student to another class.'**
+  String get clsRepPhraseButton;
+
+  /// No description provided for @clsRepPhraseSingle.
+  ///
+  /// In en, this message translates to:
+  /// **'This level has only one class: every enrolled student is placed in it automatically.'**
+  String get clsRepPhraseSingle;
+
+  /// No description provided for @clsRepPhraseSingleTray.
+  ///
+  /// In en, this message translates to:
+  /// **'This level has only one class. Some enrolled students are not placed in it yet.'**
+  String get clsRepPhraseSingleTray;
+
+  /// No description provided for @clsRepPhraseNoClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Students are enrolled, but no class is open for this level.'**
+  String get clsRepPhraseNoClass;
+
+  /// No description provided for @clsRepTileStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'Students'**
+  String get clsRepTileStudents;
+
+  /// No description provided for @clsRepTileStudentsDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'enrolled in the level'**
+  String get clsRepTileStudentsDetail;
+
+  /// No description provided for @clsRepTileSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 suspended, not counted} other{{n} suspended, not counted}}'**
+  String clsRepTileSuspended(int n);
+
+  /// No description provided for @clsRepTileGirls.
+  ///
+  /// In en, this message translates to:
+  /// **'Girls'**
+  String get clsRepTileGirls;
+
+  /// No description provided for @clsRepTileBoys.
+  ///
+  /// In en, this message translates to:
+  /// **'Boys'**
+  String get clsRepTileBoys;
+
+  /// No description provided for @clsRepPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}%'**
+  String clsRepPercent(int n);
+
+  /// No description provided for @clsRepTileClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get clsRepTileClasses;
+
+  /// No description provided for @clsRepTileClassesEach.
+  ///
+  /// In en, this message translates to:
+  /// **'≈ {n, plural, =1{1 student} other{{n} students}} each'**
+  String clsRepTileClassesEach(int n);
+
+  /// No description provided for @clsRepTileClassesAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'automatic placement'**
+  String get clsRepTileClassesAuto;
+
+  /// No description provided for @clsRepTileClassesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'to create in Configuration'**
+  String get clsRepTileClassesNone;
+
+  /// No description provided for @clsRepSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search a student of the level'**
+  String get clsRepSearch;
+
+  /// No description provided for @clsRepSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the search'**
+  String get clsRepSearchClear;
+
+  /// No description provided for @clsRepSearchNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching student.'**
+  String get clsRepSearchNone;
+
+  /// No description provided for @clsRepSearchCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{No student found} =1{1 student found} other{{n} students found}}'**
+  String clsRepSearchCount(int n);
+
+  /// No description provided for @clsRepHistoryButton.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{History} other{History ({n})}}'**
+  String clsRepHistoryButton(int n);
+
+  /// No description provided for @clsRepRebalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Rebalance'**
+  String get clsRepRebalance;
+
+  /// No description provided for @clsRepToPlaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{students, plural, =1{1 student} other{{students} students}} to place in {classes} classes'**
+  String clsRepToPlaceTitle(int students, int classes);
+
+  /// No description provided for @clsRepToPlaceText.
+  ///
+  /// In en, this message translates to:
+  /// **'Each class will get as many girls and boys as possible. You will see the result before applying it.'**
+  String get clsRepToPlaceText;
+
+  /// No description provided for @clsRepApprox.
+  ///
+  /// In en, this message translates to:
+  /// **'≈ {n, plural, =1{1 student} other{{n} students}}'**
+  String clsRepApprox(int n);
+
+  /// No description provided for @clsRepPreviewAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview the placement'**
+  String get clsRepPreviewAction;
+
+  /// No description provided for @clsRepComputing.
+  ///
+  /// In en, this message translates to:
+  /// **'Computing the placement…'**
+  String get clsRepComputing;
+
+  /// No description provided for @clsRepComputingDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Balancing girls and boys across the {n} classes'**
+  String clsRepComputingDetail(int n);
+
+  /// No description provided for @clsRepPreviewNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview: nothing is saved yet. Largest gap between classes: {n, plural, =0{none} =1{1 student} other{{n} students}}.'**
+  String clsRepPreviewNotice(int n);
+
+  /// No description provided for @clsRepPlanChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The level\'s students have changed: this has been recomputed. Check it before applying.'**
+  String get clsRepPlanChanged;
+
+  /// No description provided for @clsRepPlanClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'The level\'s students have changed: this no longer applies. Nothing was saved.'**
+  String get clsRepPlanClosed;
+
+  /// No description provided for @clsRepCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get clsRepCancel;
+
+  /// No description provided for @clsRepUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get clsRepUndo;
+
+  /// No description provided for @clsRepClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get clsRepClose;
+
+  /// No description provided for @clsRepApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply the placement'**
+  String get clsRepApply;
+
+  /// No description provided for @clsRepApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Placement applied: {students, plural, =1{1 student placed} other{{students} students placed}} in {classes, plural, =1{1 class} other{{classes} classes}}'**
+  String clsRepApplied(int students, int classes);
+
+  /// No description provided for @clsRepNewStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'New student'**
+  String get clsRepNewStudent;
+
+  /// No description provided for @clsRepByHand.
+  ///
+  /// In en, this message translates to:
+  /// **'Placed by hand'**
+  String get clsRepByHand;
+
+  /// No description provided for @clsRepPending.
+  ///
+  /// In en, this message translates to:
+  /// **'waiting to be sent'**
+  String get clsRepPending;
+
+  /// No description provided for @clsRepSuspendedSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspended since {date}'**
+  String clsRepSuspendedSince(String date);
+
+  /// No description provided for @clsRepTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to another class'**
+  String get clsRepTransfer;
+
+  /// No description provided for @clsRepTransferOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {name} to another class'**
+  String clsRepTransferOf(String name);
+
+  /// No description provided for @clsRepTransferSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'A suspended student cannot change class. Reactivate them first.'**
+  String get clsRepTransferSuspended;
+
+  /// No description provided for @clsRepSuspend.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspend temporarily'**
+  String get clsRepSuspend;
+
+  /// No description provided for @clsRepSuspendOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspend {name} temporarily'**
+  String clsRepSuspendOf(String name);
+
+  /// No description provided for @clsRepReactivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Reactivate'**
+  String get clsRepReactivate;
+
+  /// No description provided for @clsRepReactivateOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Reactivate {name}'**
+  String clsRepReactivateOf(String name);
+
+  /// No description provided for @clsRepDropHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop here · {load} after'**
+  String clsRepDropHere(String load);
+
+  /// No description provided for @clsRepClassEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No student in this class.'**
+  String get clsRepClassEmpty;
+
+  /// No description provided for @clsRepClassSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {n, plural, =0{no student} =1{1 student} other{{n} students}}, {split}'**
+  String clsRepClassSemantics(String name, int n, String split);
+
+  /// No description provided for @clsRepDeviation.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} compared with an even split'**
+  String clsRepDeviation(String n);
+
+  /// No description provided for @clsRepTransferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Move a student'**
+  String get clsRepTransferTitle;
+
+  /// No description provided for @clsRepPlaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Place a student'**
+  String get clsRepPlaceTitle;
+
+  /// No description provided for @clsRepTransferIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Currently in {name}. The effect on each class\'s balance is shown.'**
+  String clsRepTransferIn(String name);
+
+  /// No description provided for @clsRepPlaceIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the class. The effect on each class\'s balance is shown.'**
+  String get clsRepPlaceIn;
+
+  /// No description provided for @clsRepRecommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended'**
+  String get clsRepRecommended;
+
+  /// No description provided for @clsRepAfterMove.
+  ///
+  /// In en, this message translates to:
+  /// **'→ {load}'**
+  String clsRepAfterMove(String load);
+
+  /// No description provided for @clsRepChoiceSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {before}; after: {after}{recommended, select, yes{. Recommended} other{}}'**
+  String clsRepChoiceSemantics(
+    String name,
+    String before,
+    String after,
+    String recommended,
+  );
+
+  /// No description provided for @clsRepTransferred.
+  ///
+  /// In en, this message translates to:
+  /// **'{gender, select, other{{student} moved to {name}}}'**
+  String clsRepTransferred(String gender, String student, String name);
+
+  /// No description provided for @clsRepPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'{gender, select, other{{student} placed in {name}}}'**
+  String clsRepPlaced(String gender, String student, String name);
+
+  /// No description provided for @clsRepTrayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 student to place} other{{n} students to place}}'**
+  String clsRepTrayTitle(int n);
+
+  /// No description provided for @clsRepTrayText.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled after the placement. Drag them into a class or let Eteelo choose.'**
+  String get clsRepTrayText;
+
+  /// No description provided for @clsRepTrayTextNarrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled after the placement. Place them one by one or let Eteelo choose.'**
+  String get clsRepTrayTextNarrow;
+
+  /// No description provided for @clsRepTrayTextSingle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled in the level before the class was opened.'**
+  String get clsRepTrayTextSingle;
+
+  /// No description provided for @clsRepPlaceAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Place automatically'**
+  String get clsRepPlaceAll;
+
+  /// No description provided for @clsRepPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get clsRepPlace;
+
+  /// No description provided for @clsRepPlaceOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Place {name}'**
+  String clsRepPlaceOf(String name);
+
+  /// No description provided for @clsRepPlacedAll.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 new student placed automatically} other{{n} new students placed automatically}}'**
+  String clsRepPlacedAll(int n);
+
+  /// No description provided for @clsRepRebalanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rebalance the level'**
+  String get clsRepRebalanceTitle;
+
+  /// No description provided for @clsRepRebalanceCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 move is enough} other{{n} moves are enough}}'**
+  String clsRepRebalanceCount(int n);
+
+  /// No description provided for @clsRepRebalanceText.
+  ///
+  /// In en, this message translates to:
+  /// **'Only these students change class; everyone else stays put. Students placed by hand are moved as a last resort.'**
+  String get clsRepRebalanceText;
+
+  /// No description provided for @clsRepRebalanceNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Already at its best'**
+  String get clsRepRebalanceNone;
+
+  /// No description provided for @clsRepRebalanceNoneText.
+  ///
+  /// In en, this message translates to:
+  /// **'No move can improve this level\'s girls / boys balance.'**
+  String get clsRepRebalanceNoneText;
+
+  /// No description provided for @clsRepRebalanceApply.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Apply the move} other{Apply the {n} moves}}'**
+  String clsRepRebalanceApply(int n);
+
+  /// No description provided for @clsRepRebalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Rebalancing: 1 move} other{Rebalancing: {n} moves}}'**
+  String clsRepRebalanced(int n);
+
+  /// No description provided for @clsRepRebalanceMove.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: from {from} to {to}'**
+  String clsRepRebalanceMove(String name, String from, String to);
+
+  /// No description provided for @clsRepHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Level history'**
+  String get clsRepHistoryTitle;
+
+  /// No description provided for @clsRepHistoryHead.
+  ///
+  /// In en, this message translates to:
+  /// **'Moves'**
+  String get clsRepHistoryHead;
+
+  /// No description provided for @clsRepHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No move yet.'**
+  String get clsRepHistoryEmpty;
+
+  /// No description provided for @clsRepHistoryError.
+  ///
+  /// In en, this message translates to:
+  /// **'The history could not be read on this device.'**
+  String get clsRepHistoryError;
+
+  /// No description provided for @clsRepHistoryDistribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Placement by gender applied · {students, plural, =1{1 student} other{{students} students}} in {classes, plural, =1{1 class} other{{classes} classes}}'**
+  String clsRepHistoryDistribution(int students, int classes);
+
+  /// No description provided for @clsRepHistoryUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undone: {text}'**
+  String clsRepHistoryUndo(String text);
+
+  /// No description provided for @clsRepHistoryUndoUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'A move undone'**
+  String get clsRepHistoryUndoUnknown;
+
+  /// No description provided for @clsRepHistoryStudentGone.
+  ///
+  /// In en, this message translates to:
+  /// **'A student'**
+  String get clsRepHistoryStudentGone;
+
+  /// No description provided for @clsRepHistoryClassGone.
+  ///
+  /// In en, this message translates to:
+  /// **'another class'**
+  String get clsRepHistoryClassGone;
+
+  /// No description provided for @clsRepHistoryMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}{author, select, none{} other{ · {author}}}'**
+  String clsRepHistoryMeta(String date, String author);
+
+  /// No description provided for @clsRepHistoryAuthor.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}{role, select, none{} DIRECTOR{ (management)} SECRETARY{ (secretary\'s office)} ACADEMIC_ADMIN{ (academic office)} ACCOUNTANT{ (accounting)} SUPER_ADMIN{ (ETEELO team)} other{}}'**
+  String clsRepHistoryAuthor(String name, String role);
+
+  /// No description provided for @clsRepHistoryPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to be sent'**
+  String get clsRepHistoryPending;
+
+  /// No description provided for @clsRepHistoryRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Refused by the server: {reason}'**
+  String clsRepHistoryRefused(String reason);
+
+  /// No description provided for @clsRepHistoryReverted.
+  ///
+  /// In en, this message translates to:
+  /// **'Undone since'**
+  String get clsRepHistoryReverted;
+
+  /// No description provided for @clsRepHistorySkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 student left where they were: {reason}} other{{n} students left where they were: {reason}}}'**
+  String clsRepHistorySkipped(int n, String reason);
+
+  /// No description provided for @clsRepSkipReason.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, ALREADY_PLACED{already placed meanwhile} SUPERSEDED{a more recent move decided} MOVED_SINCE{changed class meanwhile} STUDENT_SUSPENDED{suspended} NOT_ENROLLED{enrolment cancelled or not confirmed yet} LEVEL_CHANGED{moved to another level} ALREADY_THERE{already in that class} other{the server did not move them}}'**
+  String clsRepSkipReason(String code);
+
+  /// No description provided for @clsRepServerRefusal.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, MOVEMENT_ID_CONFLICT{this move was already saved with other content} UNKNOWN_CLASSROOM{one of the classes no longer exists} LEVEL_MISMATCH{one of the classes is not in this level} INVALID_MOVEMENT{the move is incomplete} TOO_MANY_MOVES{more than 500 students at once} MOVEMENT_ALREADY_REVERTED{it is already undone} MOVEMENT_NOT_REVERSIBLE{it cannot be undone} UNDO_TOO_LATE{more than 24 hours have passed} HTTP_403{your account does not have this right} ABANDONED{sending was abandoned} other{the server did not accept it}}'**
+  String clsRepServerRefusal(String code);
+
+  /// No description provided for @clsRepVerdictRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'{level}: the server refused a move ({reason}). The students go back to their actual class.'**
+  String clsRepVerdictRefused(String level, String reason);
+
+  /// No description provided for @clsRepVerdictSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{{level}: 1 student stayed in the class the server had. See the level history.} other{{level}: {n} students stayed in the class the server had. See the level history.}}'**
+  String clsRepVerdictSkipped(String level, int n);
+
+  /// No description provided for @clsRepLevelUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'A level'**
+  String get clsRepLevelUnknown;
+
+  /// No description provided for @clsRepRefusedTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'A move holds 500 students at most. Nothing was saved.'**
+  String get clsRepRefusedTooMany;
+
+  /// No description provided for @clsRepRefusedNotReversible.
+  ///
+  /// In en, this message translates to:
+  /// **'This move is already undone, or cannot be.'**
+  String get clsRepRefusedNotReversible;
+
+  /// No description provided for @clsRepRefusedTooLate.
+  ///
+  /// In en, this message translates to:
+  /// **'More than 24 hours have passed: a placed student no longer goes back to « without a class ». Move them instead.'**
+  String get clsRepRefusedTooLate;
+
+  /// No description provided for @clsRepRefusedMovedSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to undo: these students have changed class again since.'**
+  String get clsRepRefusedMovedSince;
+
+  /// No description provided for @clsRepRefusedNothingToMove.
+  ///
+  /// In en, this message translates to:
+  /// **'These students already have a class. The page has just been updated.'**
+  String get clsRepRefusedNothingToMove;
+
+  /// No description provided for @clsRepWriteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing changed: the tablet could not save the move.'**
+  String get clsRepWriteFailed;
+
+  /// No description provided for @clsRepNoSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing changed: sign in again to save this move.'**
+  String get clsRepNoSession;
+
+  /// No description provided for @clsRepStudentMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'This student changed class meanwhile: nothing was modified.'**
+  String get clsRepStudentMoved;
+
+  /// No description provided for @clsRepUndone.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Undone: 1 student back where they were} other{Undone: {n} students back where they were}}'**
+  String clsRepUndone(int n);
+
+  /// No description provided for @clsRepUndoneKept.
+  ///
+  /// In en, this message translates to:
+  /// **'{kept, plural, =1{1 student has moved since and stays put} other{{kept} students have moved since and stay put}}'**
+  String clsRepUndoneKept(int kept);
+
+  /// No description provided for @clsRepDeniedAssign.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account does not allow placing students in classes.'**
+  String get clsRepDeniedAssign;
+
+  /// No description provided for @clsRepDeniedSuspend.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account does not allow suspending a student.'**
+  String get clsRepDeniedSuspend;
+
+  /// No description provided for @clsRepDeniedReadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Read only: sign in online again to change classes.'**
+  String get clsRepDeniedReadOnly;
+
+  /// No description provided for @clsRepNoClassTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No class for this level'**
+  String get clsRepNoClassTitle;
+
+  /// No description provided for @clsRepNoClassText.
+  ///
+  /// In en, this message translates to:
+  /// **'Create its classes in Configuration: its students will then be placed here.'**
+  String get clsRepNoClassText;
+
+  /// No description provided for @clsRepLevelGoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Level not found'**
+  String get clsRepLevelGoneTitle;
+
+  /// No description provided for @clsRepLevelGoneText.
+  ///
+  /// In en, this message translates to:
+  /// **'This level is not in the displayed year, or has no students left.'**
+  String get clsRepLevelGoneText;
+
+  /// No description provided for @clsRepEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No level to place'**
+  String get clsRepEmptyTitle;
+
+  /// No description provided for @clsRepEmptyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Levels appear here once their classes are created in Configuration and students are enrolled in them.'**
+  String get clsRepEmptyText;
+
+  /// No description provided for @clsRepErrorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolments have not been downloaded on this device yet. Connect it once.'**
+  String get clsRepErrorNetwork;
+
+  /// No description provided for @clsRepErrorSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Sign in again to place students.'**
+  String get clsRepErrorSession;
+
+  /// No description provided for @clsRepErrorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile does not allow placing students in classes.'**
+  String get clsRepErrorForbidden;
+
+  /// No description provided for @clsRepErrorServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The levels could not be read. Try again in a moment.'**
+  String get clsRepErrorServer;
+
+  /// No description provided for @clsRepLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the levels…'**
+  String get clsRepLoading;
 
   /// No description provided for @syncAggregateClassroomTransfer.
   ///
