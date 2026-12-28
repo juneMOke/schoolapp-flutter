@@ -104,6 +104,10 @@ class CycleBarChart extends StatelessWidget {
   /// négatives restent ramenées à zéro et le rendu des appelants ne bouge pas.
   final bool showBelowAxis;
 
+  /// La bulle d'une barre, par son index : `null` — le défaut — : le libellé de
+  /// l'axe et la valeur abrégée. À donner quand l'axe tait des libellés.
+  final String Function(int index)? tooltipOf;
+
   /// Les barres poussent l'une après l'autre, de ce pas chacune (Finances ▸
   /// Tableau de bord M1 : 25 ms). `null` — le défaut — : toutes ensemble.
   final Duration? barStagger;
@@ -126,6 +130,7 @@ class CycleBarChart extends StatelessWidget {
     this.highlightBorderColor,
     this.showBelowAxis = false,
     this.barStagger,
+    this.tooltipOf,
   });
 
   /// La bulle d'une barre empilée : son libellé, puis chaque part non nulle.
@@ -423,7 +428,9 @@ class CycleBarChart extends StatelessWidget {
                             );
                           }
                           return BarTooltipItem(
-                            item.isStacked
+                            tooltipOf != null
+                                ? tooltipOf!(group.x.toInt())
+                                : item.isStacked
                                 ? _stackedTooltip(item)
                                 : '${item.label}\n${NumberFormatterHelper.formatYAxisLabel(value)}',
                             AppTextStyles.caption.copyWith(

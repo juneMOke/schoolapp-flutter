@@ -21,6 +21,12 @@ class EteeloSectionHead extends StatelessWidget {
   /// 11). Faux par défaut.
   final bool compact;
 
+  /// Mesures propres à une maquette : côté de la pastille, corps du titre et
+  /// de la phrase. Nulles : celles de [compact].
+  final double? badgeSize;
+  final double? titleSize;
+  final double? subtitleSize;
+
   const EteeloSectionHead({
     super.key,
     required this.icon,
@@ -31,14 +37,20 @@ class EteeloSectionHead extends StatelessWidget {
     this.trailing,
     this.serif = false,
     this.compact = false,
+    this.badgeSize,
+    this.titleSize,
+    this.subtitleSize,
   });
+
+  double get _badge =>
+      badgeSize ?? AppDimensions.filterNavIcon + (compact ? 0 : AppSpacing.xs);
 
   @override
   Widget build(BuildContext context) => Row(
     children: [
       Container(
-        width: AppDimensions.filterNavIcon + (compact ? 0 : AppSpacing.xs),
-        height: AppDimensions.filterNavIcon + (compact ? 0 : AppSpacing.xs),
+        width: _badge,
+        height: _badge,
         decoration: BoxDecoration(
           color: soft,
           borderRadius: BorderRadius.circular(AppDimensions.filterNavRowRadius),
@@ -53,13 +65,18 @@ class EteeloSectionHead extends StatelessWidget {
           children: [
             Text(
               title,
-              style: serif
-                  ? AppTypography.titleMedium.copyWith(
-                      fontFamily: AppTypography.displayMedium.fontFamily,
-                    )
-                  : compact
-                  ? AppTypography.finance.copyWith(fontWeight: FontWeight.w600)
-                  : AppTypography.titleSmall,
+              style:
+                  (serif
+                          ? AppTypography.titleMedium.copyWith(
+                              fontFamily:
+                                  AppTypography.displayMedium.fontFamily,
+                            )
+                          : compact
+                          ? AppTypography.finance.copyWith(
+                              fontWeight: FontWeight.w600,
+                            )
+                          : AppTypography.titleSmall)
+                      .copyWith(fontSize: titleSize),
             ),
             if (subtitle != null)
               Text(
@@ -69,6 +86,7 @@ class EteeloSectionHead extends StatelessWidget {
                             ? AppTypography.labelSmall
                             : AppTypography.bodySmall)
                         .copyWith(
+                          fontSize: subtitleSize,
                           fontWeight: FontWeight.w400,
                           color: AppColors.textSecondary,
                         ),
