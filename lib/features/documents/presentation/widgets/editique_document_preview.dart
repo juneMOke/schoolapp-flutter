@@ -23,7 +23,6 @@ class EditiqueDocumentPreview extends StatelessWidget {
   Widget build(BuildContext context) {
     return EteeloPdfPreview(
       bytes: document.bytes,
-      fileName: document.fileName,
       // La pièce est bien arrivée : c'est un incident d'affichage, pas
       // d'émission. Aucune reprise n'est donc proposée — la redemander ne
       // changerait rien, et sur une pièce horodatée en brûlerait le numéro.

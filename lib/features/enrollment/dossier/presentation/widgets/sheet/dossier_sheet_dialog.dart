@@ -202,7 +202,7 @@ class _DossierSheetViewState extends State<DossierSheetView> {
   Widget _body(EditiqueDocumentState state, EditiqueDocument? document) {
     if (document != null) {
       return widget.preview?.call(context, document) ??
-          EteeloPdfPreview(bytes: document.bytes, fileName: document.fileName);
+          EteeloPdfPreview(bytes: document.bytes);
     }
     if (state.status != EditiqueDocumentStatus.failure) {
       return const DossierSheetGhostPage();

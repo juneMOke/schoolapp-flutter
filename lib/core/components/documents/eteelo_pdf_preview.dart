@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
-import 'package:printing/printing.dart';
+import 'package:school_app_flutter/core/components/documents/eteelo_pdf_pages.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_skeleton.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -10,22 +10,19 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Rendu des pages d'un document, quelle qu'en soit l'origine.
 ///
-/// Isolé dans son propre widget parce que [PdfPreview] rasterise via des canaux
+/// Isolé dans son propre widget parce que [EteeloPdfPages] rasterise via des canaux
 /// de plateforme : **il ne peut pas s'afficher dans un test widget**. Tout ce
 /// qui l'entoure — en-tête, pied, gardes, actions — reste donc testable sans
 /// lui, à condition de passer par le point d'injection que la visionneuse
 /// expose.
 ///
-/// `useActions: false` : la barre d'actions native de `printing` est remplacée
-/// par le pied de la visionneuse, pour que les libellés passent par
+/// Sans la barre d'actions native de `printing` : elle est remplacée par le
+/// pied de la visionneuse, pour que les libellés passent par
 /// `AppLocalizations` (règle non-négociable #4) et que les boutons soient ceux
 /// du design system.
 class EteeloPdfPreview extends StatelessWidget {
   /// Les octets à rasteriser.
   final Uint8List bytes;
-
-  /// Nom proposé si l'utilisateur enregistre depuis la visionneuse système.
-  final String fileName;
 
   /// Repli d'affichage propre à l'appelant.
   ///
@@ -42,7 +39,6 @@ class EteeloPdfPreview extends StatelessWidget {
   const EteeloPdfPreview({
     super.key,
     required this.bytes,
-    required this.fileName,
     this.errorBuilder,
     this.deskPageWidth,
   });
@@ -50,14 +46,9 @@ class EteeloPdfPreview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final desk = deskPageWidth;
-    return PdfPreview(
+    return EteeloPdfPages(
       build: (_) => bytes,
-      useActions: false,
-      canChangePageFormat: false,
-      canChangeOrientation: false,
-      canDebug: false,
       maxPageWidth: desk ?? AppDimensions.documentViewerMaxWidth,
-      pdfFileName: fileName,
       scrollViewDecoration: desk == null
           ? const BoxDecoration(color: AppColors.surfaceAlt)
           : const BoxDecoration(),
