@@ -60,17 +60,14 @@ class TicketReceiptModel extends Equatable {
 
   // ── Z2 : l'élève ────────────────────────────────────────────────────────────
   final String studentFullName;
-  final String? matriculationNumber;
 
-  /// Le matricule de l'élève pour l'année du versement — imprimé sous le
-  /// matricule classique, qui reste.
+  /// Le matricule de l'élève pour l'année du versement (« GO-M1-000014 »), le
+  /// classique à défaut : le même que sur les écrans et le reçu scellé.
   ///
-  /// ⚠️ Il vient de l'INSCRIPTION, pas de l'élève : un élève réinscrit en a un
-  /// par année. `null` quand le niveau est hors catalogue, quand le matricule
-  /// classique n'a pas le format attendu, ou quand le versement ne porte aucune
-  /// année — trois silences que le gabarit traite de la même façon : pas de
-  /// ligne.
-  final String? annualMatriculationNumber;
+  /// ⚠️ L'annuel vient de l'INSCRIPTION, pas de l'élève : un élève réinscrit en
+  /// a un par année. `null` quand la tablette ne connaît ni l'un ni l'autre : le
+  /// gabarit tait alors la ligne.
+  final String? matriculationNumber;
 
   final String? classroomName;
 
@@ -256,7 +253,6 @@ class TicketReceiptModel extends Equatable {
     this.schoolTillPhone,
     required this.studentFullName,
     this.matriculationNumber,
-    this.annualMatriculationNumber,
     this.classroomName,
     required this.reference,
     required this.isProvisional,
@@ -298,7 +294,6 @@ class TicketReceiptModel extends Equatable {
     schoolTillPhone: schoolTillPhone,
     studentFullName: studentFullName,
     matriculationNumber: matriculationNumber,
-    annualMatriculationNumber: annualMatriculationNumber,
     classroomName: classroomName,
     reference: reference,
     isProvisional: isProvisional,
@@ -517,7 +512,6 @@ class TicketReceiptModel extends Equatable {
     changeGiven,
     studentFullName,
     matriculationNumber,
-    annualMatriculationNumber,
     classroomName,
     reference,
     isProvisional,

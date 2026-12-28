@@ -179,8 +179,8 @@ class ProvisionalTicketRepositoryImpl implements ProvisionalTicketRepository {
           schoolPhone: school?.phone,
           schoolTillPhone: school?.tillPhone,
           studentFullName: student?.fullName ?? '',
-          matriculationNumber: student?.matriculationNumber,
-          annualMatriculationNumber: annualMatriculation,
+          matriculationNumber:
+              annualMatriculation ?? student?.matriculationNumber,
           classroomName: classroomName,
           reference: receipt.number!,
           // Toujours scellé : la garde au-dessus refuse un reçu provisoire.

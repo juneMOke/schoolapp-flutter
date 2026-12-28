@@ -112,6 +112,14 @@ void main() {
     expect(row.matricule, 'CL-s1');
   });
 
+  test('l’annuel s’affiche, le classique reste cherchable', () async {
+    await enrolled('s1', annual: 'GO-P1-000014');
+
+    final [row] = await dao.studentsOf('ay-2026');
+    expect(row.matricule, 'GO-P1-000014');
+    expect(row.classicMatricule, 'CL-s1');
+  });
+
   test('un versement pas encore envoyé compte déjà', () async {
     await enrolled('s1');
     await charge('c1', 's1', expected: 8000);

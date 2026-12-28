@@ -103,14 +103,6 @@ abstract final class TicketTextLayout {
       model.labels.matriculationLabel,
       model.matriculationNumber,
     );
-    // Sous le matricule classique, qui reste — c'est ainsi que le serveur les
-    // pose sur le reçu scellé, et les deux papiers finissent dans les mains du
-    // même parent.
-    _addOptional(
-      sheet,
-      model.labels.annualMatriculationLabel,
-      model.annualMatriculationNumber,
-    );
     _addOptional(sheet, model.labels.classroomLabel, model.classroomName);
     lines.add(_rule(width));
 

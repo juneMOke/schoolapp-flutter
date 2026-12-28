@@ -15,7 +15,6 @@ void main() {
     schoolName: 'Complexe scolaire Eteelo',
     studentFullName: 'Banza Tshiala Patrick',
     matriculationNumber: 'MAT-0012',
-    annualMatriculationNumber: '26-0451',
     classroomName: '2ème maternelle',
     cashierFullName: 'Ilunga Céline',
     payerFullName: 'Banza Lwanga Jonathan',
@@ -41,7 +40,7 @@ void main() {
         lines.firstWhere((l) => l.text == 'BANZA TSHIALA PATRICK').bold,
         isTrue,
       );
-      for (final value in ['MAT-0012', '26-0451', 'FA-2026-0049']) {
+      for (final value in ['MAT-0012', 'FA-2026-0049']) {
         final line = lines.firstWhere((l) => l.text.contains(value));
         expect(strong(line), value);
         expect(line.runs.first.bold, isFalse);

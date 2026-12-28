@@ -4,6 +4,7 @@ import functools
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 import urllib.error
@@ -28,6 +29,18 @@ def jeu():
 def nomme(nom):
     """L'élève que la maquette nomme : « Banza Kasongo Josué »."""
     return next(e for e in jeu().liste() if f"{e['nom']} {e['post']} {e['prenom']}" == nom)
+
+
+def annuel():
+    """(nom, annuel, classique) de l'élève du jeu au matricule du vrai format : l'annuel suit le code de sa classe."""
+    e = next(e for e in jeu().liste() if e.get("matricule"))
+    return f"{e['nom']} {e['post']} {e['prenom']}", f"GO-{e['niveau']}-{e['numero']:06}", e["matricule"]
+
+
+def texte_pdf(octets):
+    """Le texte imprimé, sans espaces : la justification en ajoute."""
+    r = subprocess.run(["pdftotext", "-", "-"], input=octets, capture_output=True, check=True)
+    return re.sub(r"\s+", "", r.stdout.decode())
 
 
 def salle(classe):

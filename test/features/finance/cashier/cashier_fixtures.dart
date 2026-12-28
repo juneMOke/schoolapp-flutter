@@ -11,6 +11,7 @@ CashierStudent s(
   String cycle = 'primaire',
   int levelOrder = 1,
   String? matricule,
+  String? classicMatricule,
 }) => CashierStudent(
   studentId: id,
   enrollmentId: 'e-$id',
@@ -18,6 +19,7 @@ CashierStudent s(
   surname: surname,
   firstName: first,
   matricule: matricule,
+  classicMatricule: classicMatricule,
   levelId: level,
   levelName: level == 'l1' ? '1ère primaire' : '2ème primaire',
   levelOrder: levelOrder,

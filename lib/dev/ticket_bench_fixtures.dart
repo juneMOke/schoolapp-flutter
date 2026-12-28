@@ -33,7 +33,6 @@ abstract final class TicketBenchFixtures {
     tillPhoneLabel: 'Tél. caisse :',
     studentLabel: 'Élève :',
     matriculationLabel: 'Matricule :',
-    annualMatriculationLabel: 'Mat. annuel :',
     classroomLabel: 'Classe :',
     amountReceivedLabel: 'Montant reçu',
     rateLabel: 'Taux',
@@ -77,10 +76,8 @@ abstract final class TicketBenchFixtures {
     schoolPhone: '+243 000 000 000',
     schoolTillPhone: '+243 811 111 111',
     studentFullName: 'Mbala-Kasa Ndombasi Amina Ɛlodie',
-    matriculationNumber: 'MAT-2026-000481',
-    // Le cas limite : 32 caractères avec son libellé, la largeur exacte d'un
-    // papier 58 mm.
-    annualMatriculationNumber: 'CF-HG-SCI-1-000123',
+    // Le plus long des matricules annuels : il doit tenir sur un papier 58 mm.
+    matriculationNumber: 'CF-HG-SCI-1-000123',
     classroomName: '5e primaire A',
     reference: 'PROV-A1B2C3D4-9F8E7D6C5B4A3928',
     isProvisional: true,

@@ -93,7 +93,8 @@ abstract final class CashierSearch {
 
   /// Les élèves qui répondent à [query], dans l'ordre alphabétique (NOM,
   /// post-nom, prénom). Le nom se cherche dans la classe, sinon le cycle,
-  /// sinon toute l'école ; le matricule aussi, en « contient ».
+  /// sinon toute l'école ; le matricule aussi, annuel ou classique, en
+  /// « contient ».
   static List<CashierStudent> matching(
     Iterable<CashierStudent> students,
     CashierQuery query,
@@ -106,10 +107,10 @@ abstract final class CashierSearch {
       if (text.isEmpty) return true;
       final name = '${s.lastName} ${s.surname} ${s.firstName}';
       if (FirstEnrollmentText.startsWords(name, text)) return true;
-      final own = s.matricule;
-      return own != null &&
-          matricule.isNotEmpty &&
-          FirstEnrollmentText.fold(own).contains(matricule);
+      return matricule.isNotEmpty &&
+          [s.matricule, s.classicMatricule].nonNulls.any(
+            (own) => FirstEnrollmentText.fold(own).contains(matricule),
+          );
     }).toList()..sort(byName);
   }
 

@@ -17,6 +17,10 @@ class CashierStudent extends Equatable {
   /// l'autre.
   final String? matricule;
 
+  /// Le classique, écrit sur les papiers d'avant : il ne s'affiche plus quand
+  /// l'annuel existe, mais la recherche le reconnaît toujours.
+  final String? classicMatricule;
+
   final String? levelId;
   final String? levelName;
   final int levelOrder;
@@ -46,6 +50,7 @@ class CashierStudent extends Equatable {
     required this.surname,
     required this.firstName,
     required this.matricule,
+    this.classicMatricule,
     required this.levelId,
     required this.levelName,
     required this.levelOrder,
@@ -69,6 +74,7 @@ class CashierStudent extends Equatable {
     surname,
     firstName,
     matricule,
+    classicMatricule,
     levelId,
     levelName,
     levelOrder,
