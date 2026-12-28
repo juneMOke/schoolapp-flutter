@@ -14022,6 +14022,8 @@
   "agdTtPerWeek": "per week",
   "agdTtInClass": "in this class",
   "agdTtConflictsNone": "no teacher double-booked",
+  "agdTtConflictsUnavailable": "check unavailable",
+  "agdTtConflictsUnknown": "Conflict checks are unavailable: publishing waits until the other classes are loaded.",
   "agdTtSearch": "Find a class",
   "agdTtSearchClear": "Clear search",
   "agdTtSearchNone": "No class found",

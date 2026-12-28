@@ -7,12 +7,12 @@ import 'package:school_app_flutter/core/offline/pull_coordinator.dart';
 import 'package:school_app_flutter/features/schedule/data/timetable/timetable_printer.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/bloc/class_timetable_resources.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/bloc/class_timetable_state.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/bloc/flush_follower.dart';
 
 /// L'impression de la version publiée.
-mixin TimetablePrinting on Cubit<ClassTimetableState> {
+mixin TimetablePrinting on Cubit<ClassTimetableState>, FlushFollower {
   TimetablePrinter? get printer;
   PullCoordinator? get coordinator;
-  Future<void> reloadView();
 
   /// Imprimer la version publiée (R16) : la pièce du serveur. Une version
   /// dépassée (TIMETABLE_VERSION_CHANGED) : l'en-tête est re-tiré, puis la
@@ -35,11 +35,14 @@ mixin TimetablePrinting on Cubit<ClassTimetableState> {
       final coordinator = this.coordinator;
       if (!stale || coordinator == null || isClosed) return first;
       await coordinator.pullSubset(kClassTimetableResources);
-      await reloadView();
+      await refresh();
       final fresh = state.view;
-      return fresh == null ? first : printer.print(fresh);
+      return fresh == null ||
+              fresh.classroom.classroomId != view.classroom.classroomId
+          ? first
+          : printer.print(fresh);
     } finally {
-      if (!isClosed) emit(state.copyWith(busy: false));
+      settle();
     }
   }
 }

@@ -80,8 +80,11 @@ class TimetableMarks {
   ) {
     final today = CurrentSession.weekdayOf(wallClock);
     if (today == null) return null;
+    // Hors de l'année scolaire, la semaine type ne dit rien d'aujourd'hui.
+    if (week?.isOutOfYear(wallClock) ?? false) return const TimetableNow();
+    final date = DateTime.utc(wallClock.year, wallClock.month, wallClock.day);
     for (final day in week?.days ?? const []) {
-      if (CurrentSession.weekdayOf(day.date) == today && day.lessonsSuspended) {
+      if (day.date == date && day.lessonsSuspended) {
         return TimetableNow(closedBy: closingElement(day.elements));
       }
     }

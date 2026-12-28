@@ -43772,6 +43772,18 @@ abstract class AppLocalizations {
   /// **'no teacher double-booked'**
   String get agdTtConflictsNone;
 
+  /// No description provided for @agdTtConflictsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'check unavailable'**
+  String get agdTtConflictsUnavailable;
+
+  /// No description provided for @agdTtConflictsUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflict checks are unavailable: publishing waits until the other classes are loaded.'**
+  String get agdTtConflictsUnknown;
+
   /// No description provided for @agdTtSearch.
   ///
   /// In en, this message translates to:

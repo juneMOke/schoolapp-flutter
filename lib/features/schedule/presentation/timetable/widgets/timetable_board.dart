@@ -54,17 +54,17 @@ class _TimetableBoardState extends State<TimetableBoard> {
   /// La classe qu'on vient de publier : le communiqué lui est proposé.
   String? _published;
 
-  /// La ligne « maintenant » et « en cours » suivent l'heure sans qu'on touche
-  /// à l'écran.
+  /// La ligne « maintenant » et « en cours » suivent l'heure, la semaine et la
+  /// reprise suivent le jour, sans qu'on touche à l'écran.
   late final Timer _minute;
 
   @override
   void initState() {
     super.initState();
-    _minute = Timer.periodic(
-      const Duration(minutes: 1),
-      (_) => setState(() {}),
-    );
+    _minute = Timer.periodic(const Duration(minutes: 1), (_) {
+      setState(() {});
+      unawaited(widget.cubit.followDay());
+    });
   }
 
   @override
@@ -108,8 +108,8 @@ class _TimetableBoardState extends State<TimetableBoard> {
           view: view,
           draft: draft,
           clock: widget.clock,
-          conflicts: view == null
-              ? 0
+          conflicts: view == null || !view.othersKnown
+              ? null
               : (draft
                         ? DraftConflicts.of(view)
                         : DraftConflicts.published(view))

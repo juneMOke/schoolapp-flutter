@@ -1,8 +1,12 @@
+import 'dart:async';
+
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/core/offline/record_sync_state.dart';
 import 'package:school_app_flutter/core/widgets/app_confirmation_dialog.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/features/schedule/data/timetable/timetable_editor.dart';
@@ -46,8 +50,11 @@ class DraftGestures {
       ),
     );
     if (!context.mounted || choice == null) return;
-    // Reposer le même cours n'est pas un geste.
-    if (choice.course != null && choice.course?.coursId == current?.coursId) {
+    // Reposer le même cours n'est pas un geste — sauf sur une case refusée :
+    // c'est ainsi qu'on la renvoie.
+    if (choice.course != null &&
+        choice.course?.coursId == current?.coursId &&
+        current?.syncState != RecordSyncState.failed) {
       return;
     }
     await _save([CellChange(day, slot, choice.course)]);
@@ -73,9 +80,13 @@ class DraftGestures {
   }
 
   /// Enregistrer ; un échec défait le geste à l'écran (la vue est relue) et
-  /// propose de le rejouer, une fois.
+  /// propose de le rejouer, sur cette classe seulement.
   Future<void> _save(List<CellChange> changes) async {
-    final result = await cubit.setCells(changes);
+    // « Réessayer » reste à l'écran quand on change de classe.
+    final here = cubit.state.classroomId == view.classroom.classroomId;
+    final result = here
+        ? await cubit.setCells(changes)
+        : const Left<Failure, Unit>(StorageFailure());
     if (!context.mounted) return;
     result.fold((f) {
       final refused = f is TimetableRefusalFailure;
@@ -84,7 +95,8 @@ class DraftGestures {
         refused
             ? _l10n.classTimetableRefusal(f.code)
             : _l10n.classTimetableSaveFailed,
-        onRetry: refused ? null : () => cubit.setCells(changes),
+        onRetry: refused || !here ? null : () => unawaited(_save(changes)),
+        retryLabel: _l10n.scheduleErrorRetry,
       );
     }, (_) => _say(_told(changes)));
   }
@@ -139,7 +151,21 @@ class DraftGestures {
   Future<bool> publish({required bool online}) async {
     final result = await showKubaPopin<Either<Failure, Unit>>(
       context,
-      PublishPopin(view: view, online: online, publish: cubit.publish),
+      // La vue vivante : la fin d'un envoi libère « Publier » sous les yeux.
+      BlocBuilder<ClassTimetableCubit, ClassTimetableState>(
+        bloc: cubit,
+        buildWhen: (a, b) => a.view != b.view,
+        builder: (context, state) => PublishPopin(
+          view: switch (state.view) {
+            final live?
+                when live.classroom.classroomId == view.classroom.classroomId =>
+              live,
+            _ => view,
+          },
+          online: online,
+          publish: cubit.publish,
+        ),
+      ),
     );
     if (result == null) return false;
     _report(result);

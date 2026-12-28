@@ -23,7 +23,9 @@ class TodayFacts {
 class ClassTimetableHeroTiles extends StatelessWidget {
   final int sessions;
   final int teachers;
-  final int conflicts;
+
+  /// `null` : contrôle indisponible.
+  final int? conflicts;
   final TodayFacts? today;
 
   const ClassTimetableHeroTiles({
@@ -38,7 +40,10 @@ class ClassTimetableHeroTiles extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final today = this.today;
-    final conflictColor = conflicts > 0
+    final conflicts = this.conflicts;
+    final conflictColor = conflicts == null
+        ? null
+        : conflicts > 0
         ? AppColors.agendaHeroDanger
         : AppColors.agendaHeroOk;
     return AgendaHeroTiles(
@@ -62,7 +67,10 @@ class ClassTimetableHeroTiles extends StatelessWidget {
           icon: Icons.warning_amber_rounded,
           label: l10n.classTimetableConflictsKpi,
           count: conflicts,
-          detail: conflicts > 0
+          text: conflicts == null ? '—' : null,
+          detail: conflicts == null
+              ? l10n.agdTtConflictsUnavailable
+              : conflicts > 0
               ? l10n.classTimetableKpiConflictsOpen
               : l10n.agdTtConflictsNone,
           valueColor: conflictColor,
