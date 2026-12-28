@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/cards/eteelo_section_head.dart';
 import 'package:school_app_flutter/core/components/buttons/primary_button.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_list_skeleton.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
@@ -51,6 +52,33 @@ class CashierEmptyState extends StatelessWidget {
             ),
     );
   }
+}
+
+/// L'état vide dans son panneau, sous « 0 élève » (maquette 14).
+class CashierEmptyPanel extends StatelessWidget {
+  final VoidCallback? onSearchSchool;
+
+  const CashierEmptyPanel({super.key, this.onSearchSchool});
+
+  @override
+  Widget build(BuildContext context) => CashierPanel(
+    child: Padding(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          EteeloSectionHead(
+            compact: true,
+            icon: Icons.groups_outlined,
+            tone: AppColors.terreCuite,
+            soft: AppColors.rowHoverWarm,
+            title: AppLocalizations.of(context)!.finBillStudents(0),
+          ),
+          CashierEmptyState(onSearchSchool: onSearchSchool),
+        ],
+      ),
+    ),
+  );
 }
 
 /// La lecture locale a échoué (§5) : la base de la tablette, jamais le

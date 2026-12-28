@@ -39,7 +39,9 @@ class FinDashShareRow extends StatelessWidget {
                 height: AppDimensions.finDashDot,
                 decoration: BoxDecoration(
                   color: color,
-                  borderRadius: AppRadius.brSm,
+                  borderRadius: const BorderRadius.all(
+                    Radius.circular(AppDimensions.finDashShareDotRadius),
+                  ),
                 ),
               ),
               const SizedBox(width: AppSpacing.sm),
@@ -71,18 +73,16 @@ class FinDashShareRow extends StatelessWidget {
                     value: fraction.clamp(0, 1),
                     minHeight: AppDimensions.finDashShareBarHeight,
                     color: color,
-                    backgroundColor: AppColors.surfaceAlt,
+                    backgroundColor: AppColors.finDashUsdWash,
+                    borderRadius: AppRadius.brPill,
                   ),
                 ),
               ),
               const SizedBox(width: AppSpacing.md),
-              Flexible(
-                child: Text(
-                  caption,
-                  textAlign: TextAlign.end,
-                  style: AppTypography.bodySmall.copyWith(
-                    color: AppColors.textMuted,
-                  ),
+              Text(
+                caption,
+                style: AppTypography.bodySmall.copyWith(
+                  color: AppColors.textMuted,
                 ),
               ),
             ],

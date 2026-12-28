@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/core/money/money.dart';
+import 'package:school_app_flutter/core/money/money_format.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_state.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/student_charges/student_charge_fee_code_l10n_extension.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/entities/payment_anomaly.dart';
 import 'package:school_app_flutter/features/finance/offline/presentation/bloc/payment_anomalies_cubit.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -128,7 +131,7 @@ class _Bar extends StatelessWidget {
     );
   }
 
-  /// Ce que l'opérateur doit savoir pour arbitrer : le caissier et le motif.
+  /// Ce que l'opérateur doit savoir pour arbitrer : le caissier, le frais, le montant.
   /// Chaque élément est omis s'il est inconnu — un libellé vide serait pire que
   /// son absence.
   String _detail(AppLocalizations l10n) {
@@ -143,17 +146,20 @@ class _Bar extends StatelessWidget {
         if (remaining > 0) l10n.paymentAnomalyOthersPending(remaining),
       ].join(' · ');
     }
-    // Le motif n'est retenu que s'il porte quelque chose : `?anomaly.reason`
-    // laisserait passer une chaîne blanche, et le séparateur l'annoncerait.
-    final reason = anomaly.reason;
-    final parts = <String>[
+    // Jamais le motif du serveur : c'est une phrase technique, en anglais et en
+    // centimes. L'écran dit le frais et le montant, dans sa langue.
+    final (cents, currency) = (anomaly.excessInCents, anomaly.currency);
+    return [
       ?anomaly.cashierFullName,
-      if (reason != null && reason.trim().isNotEmpty) reason,
+      if (cents != null && cents > 0 && currency != null)
+        l10n.paymentAnomalyOverpaid(
+          (anomaly.feeCode ?? '').localizedFeeLabel(l10n),
+          MoneyFormat.compact(Money(cents, currency)),
+        )
+      else
+        l10n.paymentAnomalyBannerFallback,
       if (remaining > 0) l10n.paymentAnomalyOthersPending(remaining),
-    ];
-    return parts.isEmpty
-        ? l10n.paymentAnomalyBannerFallback
-        : parts.join(' · ');
+    ].join(' · ');
   }
 }
 

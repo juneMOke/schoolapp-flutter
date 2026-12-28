@@ -48,91 +48,92 @@ class _CollectPayerStepState extends State<CollectPayerStep> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final current = widget.payer;
-    return PopupMenuButton<Object>(
-      onOpened: () => _setOpen(true),
-      onCanceled: () => _setOpen(false),
-      tooltip: l10n.finCollectStep2Title,
-      position: PopupMenuPosition.under,
-      constraints: const BoxConstraints(
-        minWidth: AppDimensions.finCollectPayerMenuMin,
-      ),
-      onSelected: (choice) async {
-        _setOpen(false);
-        if (choice is CollectPayer) return widget.onChanged(choice);
-        if (choice == _none) return widget.onChanged(null);
-        final created = await showCollectNewPayerDialog(context);
-        if (created != null) widget.onChanged(created);
-      },
-      itemBuilder: (_) => [
-        PopupMenuItem(value: _none, child: Text(l10n.finCollectNoPayer)),
-        for (final p in widget.known)
+    // La liste prend la largeur du champ (maquette), jamais plus étroite.
+    return LayoutBuilder(
+      builder: (context, box) => PopupMenuButton<Object>(
+        onOpened: () => _setOpen(true),
+        onCanceled: () => _setOpen(false),
+        tooltip: l10n.finCollectStep2Title,
+        position: PopupMenuPosition.under,
+        constraints: BoxConstraints.tightFor(width: box.maxWidth),
+        onSelected: (choice) async {
+          _setOpen(false);
+          if (choice is CollectPayer) return widget.onChanged(choice);
+          if (choice == _none) return widget.onChanged(null);
+          final created = await showCollectNewPayerDialog(context);
+          if (created != null) widget.onChanged(created);
+        },
+        itemBuilder: (_) => [
+          PopupMenuItem(value: _none, child: Text(l10n.finCollectNoPayer)),
+          for (final p in widget.known)
+            PopupMenuItem(
+              value: p,
+              child: _PayerTile(payer: p),
+            ),
           PopupMenuItem(
-            value: p,
-            child: _PayerTile(payer: p),
+            value: _new,
+            child: Row(
+              children: [
+                const Icon(Icons.person_add_alt, color: AppColors.bleuArdoise),
+                const SizedBox(width: AppSpacing.sm),
+                Text(l10n.finCollectNewPayer),
+              ],
+            ),
           ),
-        PopupMenuItem(
-          value: _new,
+        ],
+        child: AnimatedContainer(
+          duration: etDuration(context, AppMotion.fast),
+          constraints: const BoxConstraints(
+            minHeight: AppDimensions.minTouchTarget + AppSpacing.sm,
+          ),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.md,
+            vertical: AppSpacing.sm,
+          ),
+          decoration: BoxDecoration(
+            color: AppColors.surfaceRaised,
+            borderRadius: AppRadius.brMd,
+            border: Border.all(
+              color: _open ? AppColors.orDoux : AppColors.finCollectFieldBorder,
+            ),
+          ),
           child: Row(
             children: [
-              const Icon(Icons.person_add_alt, color: AppColors.bleuArdoise),
-              const SizedBox(width: AppSpacing.sm),
-              Text(l10n.finCollectNewPayer),
-            ],
-          ),
-        ),
-      ],
-      child: AnimatedContainer(
-        duration: etDuration(context, AppMotion.fast),
-        constraints: const BoxConstraints(
-          minHeight: AppDimensions.minTouchTarget + AppSpacing.sm,
-        ),
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.md,
-          vertical: AppSpacing.sm,
-        ),
-        decoration: BoxDecoration(
-          color: AppColors.surfaceRaised,
-          borderRadius: AppRadius.brMd,
-          border: Border.all(
-            color: _open ? AppColors.orDoux : AppColors.finCollectFieldBorder,
-          ),
-        ),
-        child: Row(
-          children: [
-            Expanded(
-              child: current == null
-                  ? Row(
-                      children: [
-                        const CircleAvatar(
-                          radius: AppDimensions.finCollectPayerAvatar / 2,
-                          backgroundColor: AppColors.finCollectSwitch,
-                          child: Icon(
-                            Icons.person_outline,
-                            color: AppColors.finCollectIdleInk,
-                          ),
-                        ),
-                        const SizedBox(width: AppSpacing.md),
-                        Flexible(
-                          child: Text(
-                            l10n.finCollectNoPayer,
-                            style: AppTypography.titleSmall.copyWith(
+              Expanded(
+                child: current == null
+                    ? Row(
+                        children: [
+                          const CircleAvatar(
+                            radius: AppDimensions.finCollectPayerAvatar / 2,
+                            backgroundColor: AppColors.finCollectSwitch,
+                            child: Icon(
+                              Icons.person_outline,
                               color: AppColors.finCollectIdleInk,
                             ),
                           ),
-                        ),
-                      ],
-                    )
-                  : _PayerTile(payer: current),
-            ),
-            AnimatedRotation(
-              turns: _open ? 0.5 : 0,
-              duration: etDuration(context, AppMotion.medium),
-              child: const Icon(
-                Icons.expand_more,
-                color: AppColors.textSecondary,
+                          const SizedBox(width: AppSpacing.md),
+                          Flexible(
+                            child: Text(
+                              l10n.finCollectNoPayer,
+                              style: AppTypography.titleSmall.copyWith(
+                                color: AppColors.finCollectIdleInk,
+                              ),
+                            ),
+                          ),
+                        ],
+                      )
+                    : _PayerTile(payer: current),
               ),
-            ),
-          ],
+              AnimatedRotation(
+                turns: _open ? 0.5 : 0,
+                duration: etDuration(context, AppMotion.medium),
+                child: const Icon(
+                  Icons.expand_more,
+                  color: AppColors.textSecondary,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

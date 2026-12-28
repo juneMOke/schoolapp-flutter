@@ -51,6 +51,7 @@ class FinDashHighlightsPanel extends StatelessWidget {
             _Line(
               icon: Icons.calendar_today_outlined,
               tone: FinDashLook.ink(b.amount.currency),
+              soft: FinDashLook.wash(b.amount.currency),
               label: l10n.finDashBestDay(
                 FinDashLabels.currencyWord(b.amount.currency, l10n),
               ),
@@ -62,63 +63,39 @@ class FinDashHighlightsPanel extends StatelessWidget {
             _Line(
               icon: Icons.receipt_outlined,
               tone: AppColors.finDashPartialInk,
+              soft: AppColors.finDashPartialFill,
               label: l10n.finDashAverageReceipt,
               strong: [
                 for (final m in DashLabels.byCurrency(
                   h.averageReceipt,
                   (m) => m.currency,
                 ))
-                  MoneyFormat.compact(m),
+                  FinDashLabels.rounded(m),
               ].join(' · '),
             ),
           if (usd != null) ...[
             const SizedBox(height: AppSpacing.md),
-            EteeloSplitBar(
-              semanticsLabel:
-                  '${l10n.finDashUsdShare} ${l10n.finDashPercent('$usd')}, '
-                  '${l10n.finDashCdfShare} ${l10n.finDashPercent('${100 - usd}')}',
-              segments: [
-                EteeloSplitBarSegment(
-                  label: l10n.finDashUsdShare,
-                  valueLabel: l10n.finDashPercent('$usd'),
-                  value: usd,
-                  color: AppColors.finDashUsd,
-                ),
-                EteeloSplitBarSegment(
-                  label: l10n.finDashCdfShare,
-                  valueLabel: l10n.finDashPercent('${100 - usd}'),
-                  value: 100 - usd,
-                  color: AppColors.finDashCdf,
-                ),
-              ],
+            _Split(
+              from: l10n.finDashUsdShare,
+              to: l10n.finDashCdfShare,
+              percent: usd,
+              fromColor: AppColors.finDashUsd,
+              toColor: AppColors.finDashCdf,
+              toValue: l10n.finDashPercent('${100 - usd}'),
             ),
             Text(l10n.finDashShareNote, style: caption),
           ],
           if (cash != null) ...[
             const SizedBox(height: AppSpacing.md),
-            EteeloSplitBar(
-              semanticsLabel:
-                  '${l10n.finDashCash} ${l10n.finDashPercent('$cash')}, '
-                  '${l10n.finDashMobileMoney} ${l10n.finDashPercent('${100 - cash}')}',
-              segments: [
-                EteeloSplitBarSegment(
-                  label: l10n.finDashCash,
-                  valueLabel: l10n.finDashPercent('$cash'),
-                  value: cash,
-                  color: AppColors.finDashCdf,
-                ),
-                // Le compte va au libellé, qui s'abrège ; le pourcentage, lui,
-                // n'est jamais coupé (EteeloSplitBar).
-                EteeloSplitBarSegment(
-                  label: l10n.finDashMobileMoneyCount(
-                    h.mobileMoneyCount,
-                    formatCount(h.mobileMoneyCount),
-                  ),
-                  valueLabel: l10n.finDashPercent('${100 - cash}'),
-                  value: 100 - cash,
-                  color: AppColors.finDashMm,
-                ),
-              ],
+            _Split(
+              from: l10n.finDashCash,
+              to: l10n.finDashMobileMoney,
+              percent: cash,
+              fromColor: AppColors.finDashCdf,
+              toColor: AppColors.finDashMm,
+              toValue:
+                  '${l10n.finDashPercent('${100 - cash}')} · '
+                  '${l10n.finDashPayments(h.mobileMoneyCount, formatCount(h.mobileMoneyCount))}',
             ),
           ],
         ],
@@ -127,9 +104,83 @@ class FinDashHighlightsPanel extends StatelessWidget {
   }
 }
 
+/// Une part face à l'autre (maquette) : les deux noms au-dessus de la barre, les
+/// deux pourcentages dessous.
+class _Split extends StatelessWidget {
+  final String from;
+  final String to;
+  final int percent;
+  final Color fromColor;
+  final Color toColor;
+  final String toValue;
+
+  const _Split({
+    required this.from,
+    required this.to,
+    required this.percent,
+    required this.fromColor,
+    required this.toColor,
+    required this.toValue,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final name = AppTypography.bodySmall.copyWith(
+      color: AppColors.textSecondary,
+    );
+    final figure = AppTypography.bodySmall.copyWith(
+      color: AppColors.financeInk,
+      fontWeight: FontWeight.w700,
+    );
+    final fromValue = l10n.finDashPercent('$percent');
+    Widget pair(String a, String b, TextStyle style) => ExcludeSemantics(
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Flexible(child: Text(a, style: style)),
+          const SizedBox(width: AppSpacing.sm),
+          Flexible(
+            child: Text(b, style: style, textAlign: TextAlign.end),
+          ),
+        ],
+      ),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        pair(from, to, name),
+        const SizedBox(height: AppSpacing.xs),
+        EteeloSplitBar(
+          semanticsLabel: '$from $fromValue, $to $toValue',
+          height: AppDimensions.finDashSplitBarHeight,
+          showLegend: false,
+          segments: [
+            EteeloSplitBarSegment(
+              label: from,
+              valueLabel: fromValue,
+              value: percent,
+              color: fromColor,
+            ),
+            EteeloSplitBarSegment(
+              label: to,
+              valueLabel: toValue,
+              value: 100 - percent,
+              color: toColor,
+            ),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        pair(fromValue, toValue, figure),
+      ],
+    );
+  }
+}
+
 class _Line extends StatelessWidget {
   final IconData icon;
   final Color tone;
+  final Color soft;
   final String label;
   final String strong;
   final String? value;
@@ -138,6 +189,7 @@ class _Line extends StatelessWidget {
   const _Line({
     required this.icon,
     required this.tone,
+    required this.soft,
     required this.label,
     required this.strong,
     this.value,
@@ -153,8 +205,8 @@ class _Line extends StatelessWidget {
           Container(
             width: AppDimensions.minTouchTarget - AppSpacing.md,
             height: AppDimensions.minTouchTarget - AppSpacing.md,
-            decoration: const BoxDecoration(
-              color: AppColors.surfaceAlt,
+            decoration: BoxDecoration(
+              color: soft,
               borderRadius: AppRadius.brSm,
             ),
             child: Icon(

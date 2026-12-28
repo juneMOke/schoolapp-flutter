@@ -46,6 +46,8 @@ class FeeCurrencySwitch extends StatelessWidget {
 
   Widget _choice(String code, String text) {
     final on = code == value;
+    // Chaque devise garde sa couleur : bleu les dollars, vert les francs.
+    final tone = code == 'CDF' ? AppColors.finDashCdf : AppColors.bleuArdoise;
     return Semantics(
       selected: on,
       inMutuallyExclusiveGroup: true,
@@ -53,11 +55,9 @@ class FeeCurrencySwitch extends StatelessWidget {
         onPressed: on ? () {} : () => onChanged(code),
         style: OutlinedButton.styleFrom(
           minimumSize: const Size(0, AppDimensions.finFeesEditorSwitch),
-          backgroundColor: on ? AppColors.bleuArdoise : AppColors.surfaceRaised,
+          backgroundColor: on ? tone : AppColors.surfaceRaised,
           foregroundColor: on ? AppColors.kubaBannerOn : AppColors.financeInk,
-          side: BorderSide(
-            color: on ? AppColors.bleuArdoise : AppColors.border,
-          ),
+          side: BorderSide(color: on ? tone : AppColors.border),
           tapTargetSize: MaterialTapTargetSize.padded,
           visualDensity: VisualDensity.standard,
           shape: const RoundedRectangleBorder(borderRadius: AppRadius.brMd),

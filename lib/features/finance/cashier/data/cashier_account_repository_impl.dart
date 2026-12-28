@@ -79,6 +79,7 @@ class CashierAccountRepositoryImpl implements CashierAccountRepository {
               AccountPayment(
                 id: p.id,
                 receiptNumber: numbers[p.id],
+                receiptIssued: p.receiptId != null,
                 paidAt: DateTime.parse(p.paidAt),
                 amounts: _received(received[p.id]) ?? p.amounts,
                 payerName: name(

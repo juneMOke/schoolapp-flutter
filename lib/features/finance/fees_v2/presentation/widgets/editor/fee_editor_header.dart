@@ -12,6 +12,9 @@ class FeeEditorHeader extends StatelessWidget {
   final String eyebrow;
   final String title;
   final bool create;
+
+  /// La devise du frais modifié : elle teinte le crayon.
+  final String? currency;
   final VoidCallback onClose;
 
   const FeeEditorHeader({
@@ -19,6 +22,7 @@ class FeeEditorHeader extends StatelessWidget {
     required this.eyebrow,
     required this.title,
     required this.create,
+    this.currency,
     required this.onClose,
   });
 
@@ -58,7 +62,11 @@ class FeeEditorHeader extends StatelessWidget {
                 width: AppDimensions.finFeesEditorLeading,
                 height: AppDimensions.finFeesEditorLeading,
                 decoration: BoxDecoration(
-                  color: create ? AppColors.terreCuite : AppColors.bleuArdoise,
+                  color: create
+                      ? AppColors.terreCuite
+                      : currency == 'CDF'
+                      ? AppColors.finDashCdf
+                      : AppColors.bleuArdoise,
                   borderRadius: AppRadius.brMd,
                 ),
                 child: Icon(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/components/charts/bar_chart_item.dart';
 import 'package:school_app_flutter/core/components/charts/cycle_bar_chart.dart';
 import 'package:school_app_flutter/core/money/money.dart';
@@ -23,15 +24,16 @@ class FinDashRhythmCard extends StatelessWidget {
   final String currency;
   final ValueChanged<FinRhythmPoint> onBar;
 
+  /// La largeur offerte à la carte : elle dit combien de jours écrire.
+  final double width;
+
   const FinDashRhythmCard({
     super.key,
     required this.dashboard,
     required this.currency,
     required this.onBar,
+    required this.width,
   });
-
-  /// Combien de libellés sous l'axe, au plus, pour qu'ils ne se touchent pas.
-  static const int _maxLabels = 9;
 
   @override
   Widget build(BuildContext context) {
@@ -41,12 +43,17 @@ class FinDashRhythmCard extends StatelessWidget {
     final ink = FinDashLook.ink(currency);
     final points = d.seriesOf(currency)?.points ?? const <FinRhythmPoint>[];
     final today = d.period == FinDashPeriod.today;
-    final every = (points.length / _maxLabels).ceil().clamp(1, 1 << 20);
+    // Un jour sur [every], à pas égal : deux libellés ne se touchent jamais.
+    final labels = (width / AppDimensions.finDashRhythmLabelPitch)
+        .floor()
+        .clamp(
+          AppDimensions.finDashRhythmLabelsMin,
+          AppDimensions.finDashRhythmLabelsMax,
+        );
+    final every = (points.length / labels).ceil().clamp(1, 1 << 20);
     String label(FinRhythmPoint p, int i) {
       if (today) return FinDashLabels.weekdayShort(p.date, l10n);
-      // Le premier, puis un sur [every], et toujours le dernier.
-      final shown = i % every == 0 || i == points.length - 1;
-      return shown ? '${p.date.day}' : '';
+      return i % every == 0 ? '${p.date.day}' : '';
     }
 
     final items = [
@@ -66,7 +73,8 @@ class FinDashRhythmCard extends StatelessWidget {
     final trend = till.trend.percent;
     final previous = till.trend.previousInCents;
     final valueStyle = AppTypography.titleLarge.copyWith(
-      color: ink,
+      color: AppColors.financeInk,
+      fontWeight: FontWeight.w700,
       fontFeatures: const [FontFeature.tabularFigures()],
     );
 
@@ -83,34 +91,42 @@ class FinDashRhythmCard extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.md),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
               spacing: AppSpacing.sm,
               runSpacing: AppSpacing.xs,
-              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                Text(
-                  FinDashLabels.till(currency, l10n),
-                  style: AppTypography.bodyMedium.copyWith(color: ink),
+                Wrap(
+                  spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.xs,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      FinDashLabels.till(currency, l10n),
+                      style: AppTypography.finance.copyWith(
+                        color: ink,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    Text(MoneyFormat.compact(till.amount), style: valueStyle),
+                    if (trend != null) _Trend(percent: trend),
+                  ],
                 ),
-                Text(MoneyFormat.compact(till.amount), style: valueStyle),
-                if (trend != null) _Trend(percent: trend),
+                if (previous != null)
+                  Text(
+                    l10n.finDashVersus(
+                      FinDashLabels.against(d, l10n),
+                      MoneyFormat.compact(Money(previous, currency)),
+                    ),
+                    style: AppTypography.bodySmall.copyWith(
+                      color: AppColors.textMuted,
+                    ),
+                  ),
               ],
             ),
-            if (previous != null)
-              Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: Text(
-                  l10n.finDashVersus(
-                    FinDashLabels.against(d, l10n),
-                    MoneyFormat.compact(Money(previous, currency)),
-                  ),
-                  style: AppTypography.bodySmall.copyWith(
-                    color: AppColors.textMuted,
-                  ),
-                ),
-              ),
             const SizedBox(height: AppSpacing.sm),
             if (points.every(
               (p) => p.amountInCents == 0 && p.cancelledInCents == 0,
@@ -135,7 +151,14 @@ class FinDashRhythmCard extends StatelessWidget {
                   valueLabelFormatter: (v) =>
                       MoneyFormat.compact(Money((v * 100).round(), currency)),
                   onBarTap: (i) => onBar(points[i]),
+                  minimumBarHeight: AppDimensions.finDashRhythmBarMin,
+                  barRadius: AppDimensions.finDashRhythmBarRadius,
                   barStagger: AppMotion.dashBarStagger,
+                  tooltipOf: (i) => [
+                    '${FinDashLabels.shortDay(points[i].date)} : '
+                        '${MoneyFormat.compact(Money(points[i].amountInCents, currency))}',
+                    l10n.finDashRhythmHint,
+                  ].join('\n'),
                 ),
               ),
           ],
@@ -155,6 +178,7 @@ class _Trend extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final up = percent >= 0;
+    final ink = up ? AppColors.finDashPaidInk : AppColors.finDashCancel;
     return DecoratedBox(
       decoration: BoxDecoration(
         color: up ? AppColors.finDashPaidFill : AppColors.finDashCancelSoft,
@@ -165,12 +189,23 @@ class _Trend extends StatelessWidget {
           horizontal: AppSpacing.sm,
           vertical: AppSpacing.xs / 2,
         ),
-        child: Text(
-          '${up ? '↗' : '↘'} ${FinDashLabels.percent(percent, l10n)}',
-          style: AppTypography.labelSmall.copyWith(
-            color: up ? AppColors.finDashPaidInk : AppColors.finDashCancel,
-            fontWeight: FontWeight.w700,
-          ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              up ? Icons.trending_up_rounded : Icons.trending_down_rounded,
+              size: AppDimensions.finDashMethodIcon,
+              color: ink,
+            ),
+            const SizedBox(width: AppSpacing.xs),
+            Text(
+              FinDashLabels.percent(percent, l10n),
+              style: AppTypography.labelSmall.copyWith(
+                color: ink,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
         ),
       ),
     );

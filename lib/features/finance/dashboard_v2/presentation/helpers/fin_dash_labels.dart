@@ -1,5 +1,7 @@
 import 'package:school_app_flutter/core/formatters/dash_labels.dart';
 import 'package:school_app_flutter/core/formatters/long_date_format.dart';
+import 'package:school_app_flutter/core/money/money.dart';
+import 'package:school_app_flutter/core/money/money_format.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/domain/entities/fin_dash_blocks.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/domain/entities/fin_dash_window.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/domain/entities/fin_dashboard.dart';
@@ -8,6 +10,12 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// Les libellés composés du tableau de bord : période, comparaison (V4 :
 /// le serveur choisit la règle, l'écran l'écrit), montants par devise.
 abstract final class FinDashLabels {
+  /// Un montant indicatif (équivalent, moyenne) se lit à l'unité : ses centimes
+  /// viennent d'un calcul, pas d'une caisse.
+  static String rounded(Money amount) => MoneyFormat.compact(
+    Money((amount.amountInCents / 100).round() * 100, amount.currency),
+  );
+
   static const amounts = DashLabels.amounts;
   static const weekdayLong = DashLabels.weekdayLong;
   static const weekdayShort = DashLabels.weekdayShort;

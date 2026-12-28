@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/components/controls/status_chips.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/domain/entities/fin_journal_page.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -26,6 +27,10 @@ class FinJournalStatusBar extends StatelessWidget {
       selected: selected,
       counts: counts,
       onSelected: onSelected,
+      fills: const {
+        FinJournalStatus.cancelled: AppColors.finDashCancel,
+        FinJournalStatus.noReason: AppColors.finDashCancel,
+      },
       options: [
         (
           value: FinJournalStatus.all,
