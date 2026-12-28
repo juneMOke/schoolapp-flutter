@@ -47,6 +47,7 @@ extension DistributionLabels on AppLocalizations {
     MovementRefusal.notReversible => clsRepRefusedNotReversible,
     MovementRefusal.tooLate => clsRepRefusedTooLate,
     MovementRefusal.movedSince => clsRepRefusedMovedSince,
+    MovementRefusal.nothingToMove => clsRepRefusedNothingToMove,
   };
 
   String clsRepFailure(Failure failure) => switch (failure) {
