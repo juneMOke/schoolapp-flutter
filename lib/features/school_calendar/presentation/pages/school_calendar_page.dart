@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:school_app_flutter/core/components/keyboard/page_action_shortcut.dart';
+import 'package:school_app_flutter/core/components/status/sync_lifecycle_observer.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/layout/page_content_width.dart';
 import 'package:school_app_flutter/core/navigation/screen_back_scope.dart';
@@ -36,8 +37,17 @@ class SchoolCalendarPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => BlocProvider(
     create: (_) => GetIt.instance<SchoolCalendarCubit>()..load(pull: true),
-    child: CalendarNoticeScope(
-      child: OnlineOnly(builder: (context, online) => _Screen(online: online)),
+    child: Builder(
+      // Rouverte le lendemain, l'application compte depuis le nouveau jour.
+      builder: (context) => SyncLifecycleObserver(
+        onResume: () => unawaited(context.read<SchoolCalendarCubit>().load()),
+        onPause: () {},
+        child: CalendarNoticeScope(
+          child: OnlineOnly(
+            builder: (context, online) => _Screen(online: online),
+          ),
+        ),
+      ),
     ),
   );
 }

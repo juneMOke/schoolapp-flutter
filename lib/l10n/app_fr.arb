@@ -13835,6 +13835,8 @@
   "agdTtPerWeek": "par semaine",
   "agdTtInClass": "dans cette classe",
   "agdTtConflictsNone": "aucun enseignant en double",
+  "agdTtConflictsUnavailable": "contrôle indisponible",
+  "agdTtConflictsUnknown": "Le contrôle des conflits est indisponible : la publication attend que les autres classes soient chargées.",
   "agdTtSearch": "Chercher une classe",
   "agdTtSearchClear": "Effacer la recherche",
   "agdTtSearchNone": "Aucune classe trouvée",

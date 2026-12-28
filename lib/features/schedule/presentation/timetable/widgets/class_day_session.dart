@@ -17,6 +17,9 @@ class ClassDaySession extends StatelessWidget {
   final AcademicsClassVisual tone;
   final String? domain;
   final bool compact;
+
+  /// Un conflit, dit en rouge sous le cours.
+  final String? alert;
   final bool now;
   final VoidCallback? onOpen;
 
@@ -28,6 +31,7 @@ class ClassDaySession extends StatelessWidget {
     required this.domain,
     required this.compact,
     required this.now,
+    this.alert,
     required this.onOpen,
   });
 
@@ -39,6 +43,7 @@ class ClassDaySession extends StatelessWidget {
       if (teacher.isNotEmpty) teacher,
       if (!compact) ?domain,
     ].join(' · ');
+    final alert = this.alert;
     final nowPill = now ? _NowPill(label: l10n.classTimetableNow) : null;
     return Semantics(
       button: onOpen != null,
@@ -47,6 +52,7 @@ class ClassDaySession extends StatelessWidget {
         cell.subjectLabel,
         if (subtitle.isNotEmpty) subtitle,
         if (now) l10n.classTimetableNow,
+        ?alert,
       ].join(' · '),
       excludeSemantics: true,
       onTap: onOpen,
@@ -115,6 +121,26 @@ class ClassDaySession extends StatelessWidget {
                           style: AppTypography.labelSmall.copyWith(
                             color: AppColors.textSecondary,
                           ),
+                        ),
+                      if (alert != null)
+                        Row(
+                          spacing: AppSpacing.xs,
+                          children: [
+                            const Icon(
+                              Icons.warning_amber_rounded,
+                              size: AppSpacing.md,
+                              color: AppColors.error,
+                            ),
+                            Expanded(
+                              child: Text(
+                                alert,
+                                style: AppTypography.labelSmall.copyWith(
+                                  color: AppColors.error,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       if (compact && nowPill != null) ...[
                         const SizedBox(height: AppSpacing.xs),

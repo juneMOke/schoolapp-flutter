@@ -1,3 +1,6 @@
+import 'package:school_app_flutter/core/auth/current_permissions.dart';
+import 'package:school_app_flutter/core/auth/permission_policy.dart';
+import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/core/helpers/school_time.dart';
 import 'package:school_app_flutter/core/offline/outbox_dao.dart';
 import 'package:sqflite_common/sqlite_api.dart';
@@ -301,12 +304,17 @@ void registerAcademicsOffline(GetIt getIt) {
   );
   // L'emploi du temps par classe : programme, en-têtes, cases.
   final timetableDao = TimetableDao(getIt<Database>());
+  bool seesTimetableDrafts() => canAccess(
+    requires: const [Perm.scheduleWrite],
+    permissions: getIt<CurrentPermissions>().permissions,
+  );
   getIt.registerFactory(
     () => ClassTimetableCubit(
       ClassTimetableReader(
         getIt<Database>(),
         getIt<SyncMetaDao>(),
         schoolId: () => getIt<CurrentUserContext>().schoolId,
+        seesDrafts: seesTimetableDrafts,
       ),
       calendarReader: ClassCalendarReader(
         getIt<Database>(),
@@ -321,6 +329,7 @@ void registerAcademicsOffline(GetIt getIt) {
         schoolId: () => getIt<CurrentUserContext>().schoolId,
         engine: getIt<SyncEngine>(),
       ),
+      engine: getIt<SyncEngine>(),
       printer: TimetablePrinter(
         dio: getIt<Dio>(),
         requiredAuth: getIt<Map<String, dynamic>>(),
@@ -358,6 +367,7 @@ void registerAcademicsOffline(GetIt getIt) {
         KeysetPullRunner(getIt<SyncMetaDao>()),
         getIt<CurrentUserContext>(),
         getIt<Map<String, dynamic>>(),
+        seesDrafts: seesTimetableDrafts,
       ),
     )
     ..registerHandler(
@@ -367,6 +377,7 @@ void registerAcademicsOffline(GetIt getIt) {
         KeysetPullRunner(getIt<SyncMetaDao>()),
         getIt<CurrentUserContext>(),
         getIt<Map<String, dynamic>>(),
+        seesDrafts: seesTimetableDrafts,
       ),
     );
   getIt<PullCoordinator>().registerHandler(

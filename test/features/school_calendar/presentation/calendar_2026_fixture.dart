@@ -47,6 +47,8 @@ CalendarElement _p(
   rhythm: rhythm,
   periodOrder: period,
   subPeriodOrder: sub,
+  // Le serveur laisse remplacer tout élément, sauf les fériés.
+  replaceable: true,
 );
 
 const _finalists = CatalogLevelScope(['HUM4']);

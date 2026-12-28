@@ -38,9 +38,15 @@ class _PublishPopinState extends State<PublishPopin> {
   bool _busy = false;
   Either<Failure, Unit>? _done;
 
+  /// Ce qu'on publie : la vue vivante perd son brouillon dès que c'est fait.
+  ClassTimetableView? _sent;
+
   Future<void> _submit() async {
     if (_busy) return;
-    setState(() => _busy = true);
+    setState(() {
+      _busy = true;
+      _sent = widget.view;
+    });
     final result = await widget.publish();
     if (!mounted) return;
     result.fold(
@@ -52,12 +58,13 @@ class _PublishPopinState extends State<PublishPopin> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final check = PublishCheck.of(widget.view, online: widget.online);
+    final view = _sent ?? widget.view;
+    final check = PublishCheck.of(view, online: widget.online);
     final done = _done;
     final submit = check.blocked || done != null ? null : _submit;
     return KubaPopin(
       width: AppDimensions.agdTtPopinWidth,
-      overtitle: widget.view.classroom.name.toUpperCase(),
+      overtitle: view.classroom.name.toUpperCase(),
       title: l10n.classTimetablePublishTitle,
       locked: _busy,
       onSubmit: submit,
@@ -71,8 +78,14 @@ class _PublishPopinState extends State<PublishPopin> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppSpacing.md,
         children: [
-          PublishSummary(view: widget.view, check: check),
-          if (check.conflicts > 0)
+          PublishSummary(view: view, check: check),
+          if (check.sessions == 0)
+            TimetableFinding.blocking(
+              l10n.classTimetableRefusal('TIMETABLE_EMPTY'),
+            )
+          else if (!check.conflictsKnown)
+            TimetableFinding.blocking(l10n.agdTtConflictsUnknown)
+          else if (check.conflicts > 0)
             TimetableFinding.blocking(
               l10n.classTimetableConflictsBlocking(check.conflicts),
             )
