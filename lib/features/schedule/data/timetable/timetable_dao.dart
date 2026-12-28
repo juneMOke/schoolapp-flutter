@@ -237,6 +237,7 @@ class TimetableDao {
         range: MinuteRange(r['start_minute']! as int, r['end_minute']! as int),
         classroomId: r['classroom_id']! as String,
         classroomLabel: r['classroom_label']! as String,
+        isDraft: r['status'] == TimetableCellStatus.draft.wire,
       ),
   ];
 

@@ -41179,12 +41179,6 @@ abstract class AppLocalizations {
   /// **'Calendar & Timetables · Timetable'**
   String get classTimetableEyebrow;
 
-  /// No description provided for @classTimetableTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Timetables by class'**
-  String get classTimetableTitle;
-
   /// No description provided for @classTimetableCycle.
   ///
   /// In en, this message translates to:
@@ -41221,36 +41215,6 @@ abstract class AppLocalizations {
   /// **'Draft'**
   String get classTimetableDraft;
 
-  /// No description provided for @classTimetablePublishedOn.
-  ///
-  /// In en, this message translates to:
-  /// **'Published on {date} by {name}'**
-  String classTimetablePublishedOn(String date, String name);
-
-  /// No description provided for @classTimetableNeverPublished.
-  ///
-  /// In en, this message translates to:
-  /// **'Never published'**
-  String get classTimetableNeverPublished;
-
-  /// No description provided for @classTimetableDraftOpen.
-  ///
-  /// In en, this message translates to:
-  /// **'The published version stays in force until the draft is published.'**
-  String get classTimetableDraftOpen;
-
-  /// No description provided for @classTimetableKpiHours.
-  ///
-  /// In en, this message translates to:
-  /// **'Hours placed'**
-  String get classTimetableKpiHours;
-
-  /// No description provided for @classTimetableKpiSessions.
-  ///
-  /// In en, this message translates to:
-  /// **'Sessions / week'**
-  String get classTimetableKpiSessions;
-
   /// No description provided for @classTimetableKpiTeachers.
   ///
   /// In en, this message translates to:
@@ -41262,18 +41226,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} h left to place'**
   String classTimetableKpiRemaining(int count);
-
-  /// No description provided for @classTimetableKpiComplete.
-  ///
-  /// In en, this message translates to:
-  /// **'full volume'**
-  String get classTimetableKpiComplete;
-
-  /// No description provided for @classTimetableTextCounts.
-  ///
-  /// In en, this message translates to:
-  /// **'{sessions} sessions / week · {teachers} teachers'**
-  String classTimetableTextCounts(int sessions, int teachers);
 
   /// No description provided for @classTimetableWeek.
   ///
@@ -41413,12 +41365,6 @@ abstract class AppLocalizations {
   /// **'Slot {start} – {end}'**
   String classTimetableSlotTitle(String start, String end);
 
-  /// No description provided for @classTimetableSlotHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Pick the course to place; courses with a teacher conflict are blocked.'**
-  String get classTimetableSlotHelp;
-
   /// No description provided for @classTimetableSlotFree.
   ///
   /// In en, this message translates to:
@@ -41533,12 +41479,6 @@ abstract class AppLocalizations {
   /// **'Cancel'**
   String get classTimetableCancel;
 
-  /// No description provided for @classTimetableSnackPublished.
-  ///
-  /// In en, this message translates to:
-  /// **'Timetable published · visible to teachers'**
-  String get classTimetableSnackPublished;
-
   /// No description provided for @classTimetableSnackAbandoned.
   ///
   /// In en, this message translates to:
@@ -41586,30 +41526,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copy a timetable'**
   String get classTimetableCopyTitle;
-
-  /// No description provided for @classTimetableCopySource.
-  ///
-  /// In en, this message translates to:
-  /// **'{sessions} sessions · {status}'**
-  String classTimetableCopySource(int sessions, String status);
-
-  /// No description provided for @classTimetableCopyTaken.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} sessions taken'**
-  String classTimetableCopyTaken(int count);
-
-  /// No description provided for @classTimetableCopyConflicts.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} teacher conflicts'**
-  String classTimetableCopyConflicts(int count);
-
-  /// No description provided for @classTimetableCopyNoEquivalent.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} without an equivalent course'**
-  String classTimetableCopyNoEquivalent(int count);
 
   /// No description provided for @classTimetableCopyNotice.
   ///
@@ -41689,12 +41605,6 @@ abstract class AppLocalizations {
   /// **'This week'**
   String get classTimetableThisWeek;
 
-  /// No description provided for @classTimetableBackToThisWeek.
-  ///
-  /// In en, this message translates to:
-  /// **'Back to this week'**
-  String get classTimetableBackToThisWeek;
-
   /// No description provided for @classTimetablePreviousWeek.
   ///
   /// In en, this message translates to:
@@ -41761,12 +41671,6 @@ abstract class AppLocalizations {
   /// **'+{count}'**
   String calendarMonthMoreCompact(int count);
 
-  /// No description provided for @classTimetableErrorNetworkTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Cannot connect'**
-  String get classTimetableErrorNetworkTitle;
-
   /// No description provided for @classTimetableErrorNetwork.
   ///
   /// In en, this message translates to:
@@ -41796,12 +41700,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your account is not allowed to view the timetable. Ask your school administrator for access.'**
   String get classTimetableError403;
-
-  /// No description provided for @classTimetableErrorServerTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'The timetable could not open'**
-  String get classTimetableErrorServerTitle;
 
   /// No description provided for @classTimetableErrorServer.
   ///
@@ -41869,18 +41767,6 @@ abstract class AppLocalizations {
   /// **'to resolve before publishing'**
   String get classTimetableKpiConflictsOpen;
 
-  /// No description provided for @classTimetableKpiConflictsNone.
-  ///
-  /// In en, this message translates to:
-  /// **'no teacher booked twice'**
-  String get classTimetableKpiConflictsNone;
-
-  /// No description provided for @classTimetableHelpDrag.
-  ///
-  /// In en, this message translates to:
-  /// **'Drag a course from the reserve, or tap a slot to choose it.'**
-  String get classTimetableHelpDrag;
-
   /// No description provided for @classTimetableReserveDragHint.
   ///
   /// In en, this message translates to:
@@ -41904,24 +41790,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hide'**
   String get classTimetableReserveHide;
-
-  /// No description provided for @classTimetableDropConflict.
-  ///
-  /// In en, this message translates to:
-  /// **'{name} already teaches {classroom} at this slot'**
-  String classTimetableDropConflict(String name, String classroom);
-
-  /// No description provided for @classTimetableHoverHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Hover over a course to find it in the grid'**
-  String get classTimetableHoverHint;
-
-  /// No description provided for @classTimetableTapHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap a course to find it in the grid'**
-  String get classTimetableTapHint;
 
   /// No description provided for @classTimetableAllDomains.
   ///
@@ -43724,29 +43592,11 @@ abstract class AppLocalizations {
   /// **'Change'**
   String get classTimetableChange;
 
-  /// No description provided for @classTimetableAbandonDraft.
-  ///
-  /// In en, this message translates to:
-  /// **'Abandon the draft'**
-  String get classTimetableAbandonDraft;
-
   /// No description provided for @classTimetablePrintIcon.
   ///
   /// In en, this message translates to:
   /// **'Print the timetable'**
   String get classTimetablePrintIcon;
-
-  /// No description provided for @classTimetableDraftTraceKept.
-  ///
-  /// In en, this message translates to:
-  /// **'The published version stays in force until publication · edited {when}'**
-  String classTimetableDraftTraceKept(String when);
-
-  /// No description provided for @classTimetableDraftTraceNew.
-  ///
-  /// In en, this message translates to:
-  /// **'Never published · edited {when}'**
-  String classTimetableDraftTraceNew(String when);
 
   /// No description provided for @classTimetableWhenJustNow.
   ///
@@ -43801,6 +43651,432 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hours placed / planned'**
   String get classTimetableDistributionSubtitle;
+
+  /// No description provided for @agdTtTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Timetables'**
+  String get agdTtTitle;
+
+  /// No description provided for @agdTtDraftKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft in progress · the published version stays in force'**
+  String get agdTtDraftKept;
+
+  /// No description provided for @agdTtDraftNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft never published'**
+  String get agdTtDraftNew;
+
+  /// No description provided for @agdTtNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No timetable yet'**
+  String get agdTtNone;
+
+  /// No description provided for @agdTtModified.
+  ///
+  /// In en, this message translates to:
+  /// **'edited {when}'**
+  String agdTtModified(String when);
+
+  /// No description provided for @agdTtPublishedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Published today at {time}'**
+  String agdTtPublishedToday(String time);
+
+  /// No description provided for @agdTtPublishedDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Published on {date}'**
+  String agdTtPublishedDate(String date);
+
+  /// No description provided for @agdTtPublishedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'{published} by {name}'**
+  String agdTtPublishedBy(String published, String name);
+
+  /// No description provided for @agdTtRoleShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{role, select, DIRECTOR{Management} ACADEMIC_ADMIN{AC} SUPER_ADMIN{ETEELO} other{}}'**
+  String agdTtRoleShort(String role);
+
+  /// No description provided for @agdTtHoursPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'{placed} h placed out of {planned} h'**
+  String agdTtHoursPlaced(int placed, int planned);
+
+  /// No description provided for @agdTtVolumeComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'weekly hours complete'**
+  String get agdTtVolumeComplete;
+
+  /// No description provided for @agdTtVolumeOver.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} h too many'**
+  String agdTtVolumeOver(int count);
+
+  /// No description provided for @agdTtVolumeUneven.
+  ///
+  /// In en, this message translates to:
+  /// **'total reached, to be balanced between courses'**
+  String get agdTtVolumeUneven;
+
+  /// No description provided for @agdTtToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get agdTtToday;
+
+  /// No description provided for @agdTtResumption.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} · classes resume {date}'**
+  String agdTtResumption(String day, String date);
+
+  /// No description provided for @agdTtLastSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Last class of the day'**
+  String get agdTtLastSession;
+
+  /// No description provided for @agdTtSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions'**
+  String get agdTtSessions;
+
+  /// No description provided for @agdTtPerWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'per week'**
+  String get agdTtPerWeek;
+
+  /// No description provided for @agdTtInClass.
+  ///
+  /// In en, this message translates to:
+  /// **'in this class'**
+  String get agdTtInClass;
+
+  /// No description provided for @agdTtConflictsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'no teacher double-booked'**
+  String get agdTtConflictsNone;
+
+  /// No description provided for @agdTtSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a class'**
+  String get agdTtSearch;
+
+  /// No description provided for @agdTtSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get agdTtSearchClear;
+
+  /// No description provided for @agdTtSearchNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No class found'**
+  String get agdTtSearchNone;
+
+  /// No description provided for @agdTtStatusNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get agdTtStatusNone;
+
+  /// No description provided for @agdTtNoClass.
+  ///
+  /// In en, this message translates to:
+  /// **'No class'**
+  String get agdTtNoClass;
+
+  /// No description provided for @agdTtResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes resume'**
+  String get agdTtResume;
+
+  /// No description provided for @agdTtResumeShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get agdTtResumeShort;
+
+  /// No description provided for @agdTtWeeksAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{In 1 week} other{In {count} weeks}}'**
+  String agdTtWeeksAhead(int count);
+
+  /// No description provided for @agdTtWeeksAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 week ago} other{{count} weeks ago}}'**
+  String agdTtWeeksAgo(int count);
+
+  /// No description provided for @agdTtHelpDrag.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag a course from the tray, or tap a slot to choose it · a slot striped in red means a teacher is already busy'**
+  String get agdTtHelpDrag;
+
+  /// No description provided for @agdTtHelpTap.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a slot to place a course'**
+  String get agdTtHelpTap;
+
+  /// No description provided for @agdTtUndone.
+  ///
+  /// In en, this message translates to:
+  /// **'Last change undone'**
+  String get agdTtUndone;
+
+  /// No description provided for @agdTtClosedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{nature, select, PUBLIC_HOLIDAY{holiday} BREAK{break} other{exams}}'**
+  String agdTtClosedShort(String nature);
+
+  /// No description provided for @agdTtSlotHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the course to place · courses with a teacher conflict are blocked.'**
+  String get agdTtSlotHelp;
+
+  /// No description provided for @agdTtTeachesIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} also teaches in'**
+  String agdTtTeachesIn(String name);
+
+  /// No description provided for @agdTtClassHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{classroom} · {hours} h'**
+  String agdTtClassHours(String classroom, int hours);
+
+  /// No description provided for @agdTtHoursOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{placed} / {planned} h'**
+  String agdTtHoursOf(int placed, int planned);
+
+  /// No description provided for @agdTtHoverHint.
+  ///
+  /// In en, this message translates to:
+  /// **'hover a course or a teacher to find it in the grid'**
+  String get agdTtHoverHint;
+
+  /// No description provided for @agdTtTapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'tap a course to find it in the grid'**
+  String get agdTtTapHint;
+
+  /// No description provided for @agdTtCopyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Source class · the preview shows each class\'s grid'**
+  String get agdTtCopyHint;
+
+  /// No description provided for @agdTtCopyTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{session copied} other{sessions copied}}'**
+  String agdTtCopyTaken(int count);
+
+  /// No description provided for @agdTtCopyConflicts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{teacher conflict} other{teacher conflicts}}'**
+  String agdTtCopyConflicts(int count);
+
+  /// No description provided for @agdTtCopyNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'without matching course'**
+  String get agdTtCopyNoMatch;
+
+  /// No description provided for @agdTtCopyWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 session will not be copied: its teacher already has a class elsewhere at that time.} other{{count} sessions will not be copied: their teacher already has a class elsewhere at that time.}}'**
+  String agdTtCopyWarning(int count);
+
+  /// No description provided for @agdTtSessionsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 session} other{{count} sessions}}'**
+  String agdTtSessionsCount(int count);
+
+  /// No description provided for @agdTtNonConform.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 course with uneven hours} other{{count} courses with uneven hours}}'**
+  String agdTtNonConform(int count);
+
+  /// No description provided for @agdTtNonConformOk.
+  ///
+  /// In en, this message translates to:
+  /// **'publishing is possible'**
+  String get agdTtNonConformOk;
+
+  /// No description provided for @agdTtNonConformLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{course}: {placed} h placed / {planned} h planned'**
+  String agdTtNonConformLine(String course, int placed, int planned);
+
+  /// No description provided for @agdTtPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Timetable published'**
+  String get agdTtPublished;
+
+  /// No description provided for @agdTtNotify.
+  ///
+  /// In en, this message translates to:
+  /// **'Write an announcement'**
+  String get agdTtNotify;
+
+  /// No description provided for @agdTtNotifyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Let the parents of {name} know if you wish: the message is ready, you review it before sending.'**
+  String agdTtNotifyHint(String name);
+
+  /// No description provided for @agdTtNoticeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Timetable of {name}'**
+  String agdTtNoticeTitle(String name);
+
+  /// No description provided for @agdTtNoticeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The timetable of class {name} has been updated.'**
+  String agdTtNoticeBody(String name);
+
+  /// No description provided for @agdTtNoSlotTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No time slot defined'**
+  String get agdTtNoSlotTitle;
+
+  /// No description provided for @agdTtNoSlotBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The class hours of {name} are not set yet. The ETEELO team defines them with your school.'**
+  String agdTtNoSlotBody(String name);
+
+  /// No description provided for @agdTtProgrammeCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{courses, plural, =1{1 course} other{{courses} courses}} in the programme · {hours} h per week to place.'**
+  String agdTtProgrammeCounts(int courses, int hours);
+
+  /// No description provided for @agdTtProgrammeCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{courses, plural, =1{1 course} other{{courses} courses}} in the programme.'**
+  String agdTtProgrammeCount(int courses);
+
+  /// No description provided for @agdTtOpenProgramme.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the programme'**
+  String get agdTtOpenProgramme;
+
+  /// No description provided for @agdTtOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline. You are viewing the version saved on this device.'**
+  String get agdTtOffline;
+
+  /// No description provided for @agdTtOfflineEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline. You are viewing the version saved on this device. You can edit: everything will be sent when the network returns.'**
+  String get agdTtOfflineEdit;
+
+  /// No description provided for @agdTtErrorNetworkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection'**
+  String get agdTtErrorNetworkTitle;
+
+  /// No description provided for @agdTtErrorServerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Server error'**
+  String get agdTtErrorServerTitle;
+
+  /// No description provided for @agdTtBusyInDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} already teaches in the draft of {classroom}'**
+  String agdTtBusyInDraft(String name, String classroom);
+
+  /// No description provided for @agdTtBusyInAt.
+  ///
+  /// In en, this message translates to:
+  /// **'{message} at this time'**
+  String agdTtBusyInAt(String message);
+
+  /// No description provided for @agdTtConflictDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflict with the draft of {classroom}'**
+  String agdTtConflictDraft(String classroom);
+
+  /// No description provided for @agdTtSayPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'{course} placed, {slot}'**
+  String agdTtSayPlaced(String course, String slot);
+
+  /// No description provided for @agdTtSayFreed.
+  ///
+  /// In en, this message translates to:
+  /// **'Slot freed, {slot}'**
+  String agdTtSayFreed(String slot);
+
+  /// No description provided for @agdTtSaySwapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions swapped'**
+  String get agdTtSaySwapped;
+
+  /// No description provided for @agdTtGridLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Week grid'**
+  String get agdTtGridLabel;
+
+  /// No description provided for @agdTtFromTo.
+  ///
+  /// In en, this message translates to:
+  /// **'from {start} to {end}'**
+  String agdTtFromTo(String start, String end);
+
+  /// No description provided for @agdTtViewLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get agdTtViewLabel;
 
   /// No description provided for @desktopUpdateEyebrow.
   ///

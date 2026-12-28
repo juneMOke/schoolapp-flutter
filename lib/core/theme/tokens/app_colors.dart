@@ -1110,11 +1110,6 @@ class AppColors {
   static const treasuryChartFutureFill = Color(0xFFFAF8F2);
   static const treasuryChartFutureHatch = Color(0xFFECE7DA);
 
-  /// Un jour sans cours dans l'emploi du temps (EDT §4.6 « jour fermé ») :
-  /// le fond et ses hachures.
-  static const timetableClosedDay = Color(0xFFF6F3EC);
-  static const timetableClosedHatch = Color(0xFFE4DDCD);
-
   // ── Emploi du temps par classe : fidélité à la maquette (EDT §4.6) ──
   /// L'aide du brouillon et la récréation : pastille ambre.
   static const timetableHintSurface = Color(0xFFFBF6EA);
@@ -1798,4 +1793,10 @@ class AppColors {
   static const agdCalFact = Color(0xFFF8F9FB);
   static const agdCalStepOff = Color(0xFFE6EAF1);
   static const agdCalOfflineBorder = Color(0xFFE8D9B0);
+
+  // Emploi du temps v2 (agdTt).
+  static const agdTtDotSelected = Color(0xFFF1D6C6);
+  static const agdTtConflictSurface = Color(0xFFFBEAE7);
+  static const agdTtConflictStripe = Color(0xFFF8DFDA);
+  static const agdTtNoneDot = Color(0xFF8C98A2);
 }

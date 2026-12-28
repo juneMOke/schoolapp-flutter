@@ -27343,9 +27343,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get classTimetableEyebrow => 'Agenda & Horaires · Emploi du temps';
 
   @override
-  String get classTimetableTitle => 'Emplois du temps par classe';
-
-  @override
   String get classTimetableCycle => 'Cycle';
 
   @override
@@ -27365,37 +27362,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get classTimetableDraft => 'Brouillon';
 
   @override
-  String classTimetablePublishedOn(String date, String name) {
-    return 'Publié le $date par $name';
-  }
-
-  @override
-  String get classTimetableNeverPublished => 'Jamais publié';
-
-  @override
-  String get classTimetableDraftOpen =>
-      'La version publiée reste en vigueur jusqu\'à la publication du brouillon.';
-
-  @override
-  String get classTimetableKpiHours => 'Heures placées';
-
-  @override
-  String get classTimetableKpiSessions => 'Séances / semaine';
-
-  @override
   String get classTimetableKpiTeachers => 'Enseignants';
 
   @override
   String classTimetableKpiRemaining(int count) {
     return 'reste $count h à placer';
-  }
-
-  @override
-  String get classTimetableKpiComplete => 'volume complet';
-
-  @override
-  String classTimetableTextCounts(int sessions, int teachers) {
-    return '$sessions séances / semaine · $teachers enseignants';
   }
 
   @override
@@ -27493,10 +27464,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get classTimetableSlotHelp =>
-      'Choisissez le cours à placer ; les cours en conflit professeur sont bloqués.';
-
-  @override
   String get classTimetableSlotFree => 'Libérer le créneau';
 
   @override
@@ -27587,10 +27554,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get classTimetableCancel => 'Annuler';
 
   @override
-  String get classTimetableSnackPublished =>
-      'Emploi du temps publié · visible des professeurs';
-
-  @override
   String get classTimetableSnackAbandoned => 'Brouillon abandonné';
 
   @override
@@ -27638,26 +27601,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get classTimetableCopyTitle => 'Copier un emploi du temps';
-
-  @override
-  String classTimetableCopySource(int sessions, String status) {
-    return '$sessions séances · $status';
-  }
-
-  @override
-  String classTimetableCopyTaken(int count) {
-    return '$count séances reprises';
-  }
-
-  @override
-  String classTimetableCopyConflicts(int count) {
-    return '$count conflits professeur';
-  }
-
-  @override
-  String classTimetableCopyNoEquivalent(int count) {
-    return '$count sans cours équivalent';
-  }
 
   @override
   String get classTimetableCopyNotice =>
@@ -27727,9 +27670,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get classTimetableThisWeek => 'Cette semaine';
 
   @override
-  String get classTimetableBackToThisWeek => 'Revenir à cette semaine';
-
-  @override
   String get classTimetablePreviousWeek => 'Semaine précédente';
 
   @override
@@ -27791,9 +27731,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get classTimetableErrorNetworkTitle => 'Connexion impossible';
-
-  @override
   String get classTimetableErrorNetwork =>
       'L\'emploi du temps n\'a pas pu être relu. Vérifiez la connexion, puis réessayez.';
 
@@ -27810,10 +27747,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get classTimetableError403 =>
       'Votre compte n\'a pas le droit de consulter l\'emploi du temps. Demandez l\'accès à l\'administrateur de votre école.';
-
-  @override
-  String get classTimetableErrorServerTitle =>
-      'L\'emploi du temps n\'a pas pu s\'ouvrir';
 
   @override
   String get classTimetableErrorServer =>
@@ -27862,13 +27795,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get classTimetableKpiConflictsOpen => 'à résoudre avant de publier';
 
   @override
-  String get classTimetableKpiConflictsNone => 'aucun professeur en double';
-
-  @override
-  String get classTimetableHelpDrag =>
-      'Glissez un cours depuis la réserve, ou touchez un créneau pour le choisir.';
-
-  @override
   String get classTimetableReserveDragHint =>
       'Glissez vers la grille · déposez ici pour retirer';
 
@@ -27881,19 +27807,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get classTimetableReserveHide => 'Masquer';
-
-  @override
-  String classTimetableDropConflict(String name, String classroom) {
-    return '$name a déjà cours en $classroom à ce créneau';
-  }
-
-  @override
-  String get classTimetableHoverHint =>
-      'Survolez un cours pour le repérer dans la grille';
-
-  @override
-  String get classTimetableTapHint =>
-      'Touchez un cours pour le repérer dans la grille';
 
   @override
   String get classTimetableAllDomains => 'Tous les domaines';
@@ -29179,20 +29092,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get classTimetableChange => 'Changer';
 
   @override
-  String get classTimetableAbandonDraft => 'Abandonner le brouillon';
-
-  @override
   String get classTimetablePrintIcon => 'Imprimer l\'emploi du temps';
-
-  @override
-  String classTimetableDraftTraceKept(String when) {
-    return 'La version publiée reste en vigueur jusqu\'à la publication · modifié $when';
-  }
-
-  @override
-  String classTimetableDraftTraceNew(String when) {
-    return 'Jamais publié · modifié $when';
-  }
 
   @override
   String get classTimetableWhenJustNow => 'à l\'instant';
@@ -29226,6 +29126,357 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get classTimetableDistributionSubtitle => 'Heures placées / prévues';
+
+  @override
+  String get agdTtTitle => 'Emplois du temps';
+
+  @override
+  String get agdTtDraftKept =>
+      'Brouillon en cours · la version publiée reste en vigueur';
+
+  @override
+  String get agdTtDraftNew => 'Brouillon jamais publié';
+
+  @override
+  String get agdTtNone => 'Pas encore d\'emploi du temps';
+
+  @override
+  String agdTtModified(String when) {
+    return 'modifié $when';
+  }
+
+  @override
+  String agdTtPublishedToday(String time) {
+    return 'Publié aujourd\'hui à $time';
+  }
+
+  @override
+  String agdTtPublishedDate(String date) {
+    return 'Publié le $date';
+  }
+
+  @override
+  String agdTtPublishedBy(String published, String name) {
+    return '$published par $name';
+  }
+
+  @override
+  String agdTtRoleShort(String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'DIRECTOR': 'Direction',
+      'ACADEMIC_ADMIN': 'CP',
+      'SUPER_ADMIN': 'ETEELO',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String agdTtHoursPlaced(int placed, int planned) {
+    return '$placed h placées sur $planned h';
+  }
+
+  @override
+  String get agdTtVolumeComplete => 'volume hebdomadaire complet';
+
+  @override
+  String agdTtVolumeOver(int count) {
+    return '$count h de trop';
+  }
+
+  @override
+  String get agdTtVolumeUneven => 'total atteint, à répartir entre les cours';
+
+  @override
+  String get agdTtToday => 'Aujourd\'hui';
+
+  @override
+  String agdTtResumption(String day, String date) {
+    return '$day · reprise $date';
+  }
+
+  @override
+  String get agdTtLastSession => 'Dernier cours de la journée';
+
+  @override
+  String get agdTtSessions => 'Séances';
+
+  @override
+  String get agdTtPerWeek => 'par semaine';
+
+  @override
+  String get agdTtInClass => 'dans cette classe';
+
+  @override
+  String get agdTtConflictsNone => 'aucun enseignant en double';
+
+  @override
+  String get agdTtSearch => 'Chercher une classe';
+
+  @override
+  String get agdTtSearchClear => 'Effacer la recherche';
+
+  @override
+  String get agdTtSearchNone => 'Aucune classe trouvée';
+
+  @override
+  String get agdTtStatusNone => 'Aucun';
+
+  @override
+  String get agdTtNoClass => 'Aucune classe';
+
+  @override
+  String get agdTtResume => 'Reprise des cours';
+
+  @override
+  String get agdTtResumeShort => 'Reprise';
+
+  @override
+  String agdTtWeeksAhead(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Dans $count semaines',
+      one: 'Dans 1 semaine',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String agdTtWeeksAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Il y a $count semaines',
+      one: 'Il y a 1 semaine',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get agdTtHelpDrag =>
+      'Glissez un cours depuis la réserve, ou touchez un créneau pour le choisir · un créneau rayé de rouge signale un enseignant déjà pris';
+
+  @override
+  String get agdTtHelpTap => 'Touchez un créneau pour y placer un cours';
+
+  @override
+  String get agdTtUndone => 'Dernière modification annulée';
+
+  @override
+  String agdTtClosedShort(String nature) {
+    String _temp0 = intl.Intl.selectLogic(nature, {
+      'PUBLIC_HOLIDAY': 'férié',
+      'BREAK': 'vacances',
+      'other': 'examens',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get agdTtSlotHelp =>
+      'Choisissez le cours à placer · les cours en conflit professeur sont bloqués.';
+
+  @override
+  String agdTtTeachesIn(String name) {
+    return '$name enseigne aussi en';
+  }
+
+  @override
+  String agdTtClassHours(String classroom, int hours) {
+    return '$classroom · $hours h';
+  }
+
+  @override
+  String agdTtHoursOf(int placed, int planned) {
+    return '$placed / $planned h';
+  }
+
+  @override
+  String get agdTtHoverHint =>
+      'survolez un cours ou un enseignant pour le repérer dans la grille';
+
+  @override
+  String get agdTtTapHint => 'touchez un cours pour le repérer dans la grille';
+
+  @override
+  String get agdTtCopyHint =>
+      'Classe source · l\'aperçu montre la grille de chaque classe';
+
+  @override
+  String agdTtCopyTaken(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'séances reprises',
+      one: 'séance reprise',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String agdTtCopyConflicts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'conflits professeur',
+      one: 'conflit professeur',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get agdTtCopyNoMatch => 'sans cours équivalent';
+
+  @override
+  String agdTtCopyWarning(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count séances ne seront pas reprises : leur enseignant a déjà cours ailleurs à cette heure.',
+      one:
+          '1 séance ne sera pas reprise : son enseignant a déjà cours ailleurs à cette heure.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String agdTtSessionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count séances',
+      one: '1 séance',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String agdTtNonConform(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cours aux volumes non conformes',
+      one: '1 cours au volume non conforme',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get agdTtNonConformOk => 'publication possible';
+
+  @override
+  String agdTtNonConformLine(String course, int placed, int planned) {
+    return '$course : $placed h placées / $planned h prévues';
+  }
+
+  @override
+  String get agdTtPublished => 'Emploi du temps publié';
+
+  @override
+  String get agdTtNotify => 'Écrire un communiqué';
+
+  @override
+  String agdTtNotifyHint(String name) {
+    return 'Prévenez les parents de $name si vous le souhaitez : le message est prêt, vous le relisez avant l\'envoi.';
+  }
+
+  @override
+  String agdTtNoticeTitle(String name) {
+    return 'Emploi du temps de $name';
+  }
+
+  @override
+  String agdTtNoticeBody(String name) {
+    return 'L\'emploi du temps de la classe $name a été mis à jour.';
+  }
+
+  @override
+  String get agdTtNoSlotTitle => 'Aucun créneau défini';
+
+  @override
+  String agdTtNoSlotBody(String name) {
+    return 'Les heures de cours de $name ne sont pas encore réglées. L\'équipe ETEELO les définit avec votre école.';
+  }
+
+  @override
+  String agdTtProgrammeCounts(int courses, int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      courses,
+      locale: localeName,
+      other: '$courses cours',
+      one: '1 cours',
+    );
+    return '$_temp0 au programme · $hours h par semaine à placer.';
+  }
+
+  @override
+  String agdTtProgrammeCount(int courses) {
+    String _temp0 = intl.Intl.pluralLogic(
+      courses,
+      locale: localeName,
+      other: '$courses cours',
+      one: '1 cours',
+    );
+    return '$_temp0 au programme.';
+  }
+
+  @override
+  String get agdTtOpenProgramme => 'Ouvrir le programme';
+
+  @override
+  String get agdTtOffline =>
+      'Hors ligne. Vous voyez la version enregistrée sur cet appareil.';
+
+  @override
+  String get agdTtOfflineEdit =>
+      'Hors ligne. Vous voyez la version enregistrée sur cet appareil. Vous pouvez modifier : tout partira au retour du réseau.';
+
+  @override
+  String get agdTtErrorNetworkTitle => 'Pas de connexion';
+
+  @override
+  String get agdTtErrorServerTitle => 'Erreur du serveur';
+
+  @override
+  String agdTtBusyInDraft(String name, String classroom) {
+    return '$name a déjà cours dans le brouillon de $classroom';
+  }
+
+  @override
+  String agdTtBusyInAt(String message) {
+    return '$message à ce créneau';
+  }
+
+  @override
+  String agdTtConflictDraft(String classroom) {
+    return 'Conflit avec le brouillon de $classroom';
+  }
+
+  @override
+  String agdTtSayPlaced(String course, String slot) {
+    return '$course placé, $slot';
+  }
+
+  @override
+  String agdTtSayFreed(String slot) {
+    return 'Créneau libéré, $slot';
+  }
+
+  @override
+  String get agdTtSaySwapped => 'Séances échangées';
+
+  @override
+  String get agdTtGridLabel => 'Grille de la semaine';
+
+  @override
+  String agdTtFromTo(String start, String end) {
+    return 'du $start au $end';
+  }
+
+  @override
+  String get agdTtViewLabel => 'Affichage';
 
   @override
   String get desktopUpdateEyebrow => 'Mise à jour';

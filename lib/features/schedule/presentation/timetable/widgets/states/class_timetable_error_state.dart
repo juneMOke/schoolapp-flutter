@@ -25,11 +25,11 @@ class ClassTimetableErrorState extends StatelessWidget {
     return EteeloErrorResult(
       type: type,
       title: switch (type) {
-        EteeloErrorType.network => l10n.classTimetableErrorNetworkTitle,
+        EteeloErrorType.network => l10n.agdTtErrorNetworkTitle,
         EteeloErrorType.unauthorized =>
           l10n.classTimetableErrorUnauthorizedTitle,
         EteeloErrorType.forbidden => l10n.classTimetableErrorForbiddenTitle,
-        _ => l10n.classTimetableErrorServerTitle,
+        _ => l10n.agdTtErrorServerTitle,
       },
       message: switch (type) {
         EteeloErrorType.network => l10n.classTimetableErrorNetwork,

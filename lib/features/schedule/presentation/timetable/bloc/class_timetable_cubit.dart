@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dartz/dartz.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -6,14 +8,19 @@ import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/offline/pull_coordinator.dart';
 import 'package:school_app_flutter/features/schedule/data/timetable/class_calendar_reader.dart';
 import 'package:school_app_flutter/features/schedule/data/timetable/class_timetable_reader.dart';
+import 'package:school_app_flutter/features/schedule/data/timetable/timetable_class_memory.dart';
 import 'package:school_app_flutter/features/schedule/data/timetable/timetable_editor.dart';
+import 'package:school_app_flutter/features/schedule/domain/services/timetable_undo.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/draft_inverse.dart';
 import 'package:school_app_flutter/features/schedule/data/timetable/timetable_printer.dart';
-import 'package:school_app_flutter/core/components/documents/printable_document.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/timetable/class_timetable_view.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/timetable/copy_source.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/bloc/class_timetable_resources.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/bloc/class_timetable_state.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/bloc/dated_week_cubit.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/bloc/ended_gestures.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/bloc/pull_failure.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/bloc/timetable_printing.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/timetable_copy_plan.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/weekday.dart';
 
@@ -21,39 +28,65 @@ import 'package:school_app_flutter/features/schedule/domain/entities/weekday.dar
 /// local (A17 : les versions publiées de toutes les classes descendent sous
 /// `schedule.read`).
 class ClassTimetableCubit extends Cubit<ClassTimetableState>
-    with DatedWeekCubit {
-  final ClassTimetableReader _reader;
+    with DatedWeekCubit, TimetablePrinting, EndedGestures {
+  @override
+  final ClassTimetableReader reader;
   @override
   final ClassCalendarReader? calendarReader;
   final TimetableEditor? _editor;
-  final TimetablePrinter? _printer;
-  final PullCoordinator? _coordinator;
+  @override
+  final TimetablePrinter? printer;
+  @override
+  final PullCoordinator? coordinator;
+  final TimetableClassMemory? _memory;
+  final _undo = TimetableUndo<CellChange>();
   @override
   final DateTime Function() schoolToday;
 
   ClassTimetableCubit(
-    this._reader, {
+    this.reader, {
     this.calendarReader,
     TimetableEditor? editor,
-    TimetablePrinter? printer,
-    PullCoordinator? coordinator,
+    this.printer,
+    this.coordinator,
+    TimetableClassMemory? memory,
     DateTime Function()? schoolToday,
   }) : _editor = editor,
-       _printer = printer,
-       _coordinator = coordinator,
+       _memory = memory,
        schoolToday = schoolToday ?? DateTime.now,
        super(const ClassTimetableState());
 
   Future<void> load({bool pull = false}) async {
     try {
-      final coordinator = pull ? _coordinator : null;
-      await coordinator?.pullSubset(kClassTimetableResources);
-      final options = await _reader.classOptions();
+      final coordinator = pull ? this.coordinator : null;
+      final report = await coordinator?.pullSubset(kClassTimetableResources);
+      final options = await reader.classOptions();
+      final cycles = await reader.cycles();
+      final remembered = await _memory?.read();
       if (isClosed) return;
+      final failure = options.isEmpty ? pullFailure(report) : null;
+      if (failure != null) {
+        emit(
+          state.copyWith(
+            status: ClassTimetableStatus.failure,
+            failure: failure,
+          ),
+        );
+        return;
+      }
+      final restore =
+          state.classroomId == null &&
+          options.any((o) => o.classroomId == remembered);
       emit(
-        state.copyWith(status: ClassTimetableStatus.ready, options: options),
+        state.copyWith(
+          status: ClassTimetableStatus.ready,
+          options: options,
+          cycles: cycles,
+          classroomId: restore ? remembered : null,
+          remembered: restore ? true : null,
+        ),
       );
-      await _reloadView();
+      await reloadView();
     } catch (e) {
       if (isClosed) return;
       emit(
@@ -67,15 +100,20 @@ class ClassTimetableCubit extends Cubit<ClassTimetableState>
 
   Future<void> selectClass(String? classroomId) async {
     if (classroomId == state.classroomId) return;
+    _undo.clear();
     emit(
       state.copyWith(
         classroomId: classroomId,
+        remembered: false,
+        undoDepth: 0,
+        clearResumption: true,
         clearClassroom: classroomId == null,
         clearView: true,
         clearCalendar: true,
       ),
     );
-    await _reloadView();
+    if (classroomId != null) unawaited(_memory?.write(classroomId));
+    await reloadView();
   }
 
   void setMode(ClassTimetableMode? mode) => emit(
@@ -88,16 +126,43 @@ class ClassTimetableCubit extends Cubit<ClassTimetableState>
 
   // ── Brouillon (sous `schedule.write`) ──
 
-  Future<Either<Failure, Unit>> startDraft() =>
-      _edit((editor, view) => editor.start(view));
+  @override
+  Future<Either<Failure, Unit>> startDraft() {
+    _undo.clear();
+    return _edit((editor, view) => editor.start(view));
+  }
 
-  Future<Either<Failure, Unit>> setCells(List<CellChange> changes) =>
-      _edit((editor, view) => editor.setCells(view, changes));
+  /// Poser, changer, libérer, échanger : un geste, un pas d'« Annuler ».
+  @override
+  Future<Either<Failure, Unit>> setCells(List<CellChange> changes) => _edit((
+    editor,
+    view,
+  ) async {
+    final inverse = inverseOf(view, changes);
+    final result = await editor.setCells(view, changes);
+    // La classe a pu changer pendant l'écriture : le pas n'est plus le sien.
+    if (result.isRight() && state.classroomId == view.classroom.classroomId) {
+      _undo.push(inverse);
+    }
+    return result;
+  });
+
+  /// « Annuler » (F5) : le dernier geste est défait par un geste ordinaire,
+  /// envoyé comme les autres. Un échec le laisse à refaire.
+  Future<Either<Failure, Unit>> undo() => _edit((editor, view) async {
+    final step = _undo.pop();
+    if (step == null) return const Left(StorageFailure());
+    final result = await editor.setCells(view, step);
+    if (result.isLeft() && state.classroomId == view.classroom.classroomId) {
+      _undo.push(step);
+    }
+    return result;
+  });
 
   /// Les classes de même grille dont on peut copier l'emploi du temps.
   Future<List<CopySource>> copySources() async {
     final view = state.view;
-    return view == null ? const [] : _reader.copySources(view);
+    return view == null ? const [] : reader.copySources(view);
   }
 
   /// Copier (I15) : le brouillon est remplacé par la copie, case par case ;
@@ -112,48 +177,18 @@ class ClassTimetableCubit extends Cubit<ClassTimetableState>
     return setCells(TimetableCopyPlan.of(view, source).changes);
   }
 
-  /// « Reprendre ces modifications dans un nouveau brouillon » : un brouillon
-  /// commence (ou le brouillon ouvert les reçoit), les gestes refusés y sont
-  /// rejoués, puis effacés.
-  Future<Either<Failure, Unit>> resumeEnded() async {
-    final view = state.view;
-    if (view == null || view.ended.isEmpty) return const Right(unit);
-    if (!view.hasDraft) {
-      final started = await startDraft();
-      if (started.isLeft()) return started;
-    }
-    final current = state.view!;
-    final slots = {for (final s in current.slots) s.id: s};
-    final courses = {for (final c in current.programme) c.coursId: c};
-    final result = await setCells([
-      for (final c in view.ended)
-        // Un cours sorti du programme ne se rejoue pas en « libérer ».
-        if (slots[c.slotId] case final slot?)
-          if (c.coursId == null || courses.containsKey(c.coursId))
-            CellChange(c.day, slot, courses[c.coursId]),
-    ]);
-    if (result.isRight()) {
-      await _reader.discard(view.ended);
-      await _reloadView();
-    }
+  Future<Either<Failure, Unit>> abandonDraft() => _edit((editor, view) async {
+    final result = await editor.abandon(view);
+    if (result.isRight()) _undo.clear();
     return result;
-  }
-
-  Future<void> discardEnded() async {
-    final view = state.view;
-    if (view == null) return;
-    await _reader.discard(view.ended);
-    await _reloadView();
-  }
-
-  Future<Either<Failure, Unit>> abandonDraft() =>
-      _edit((editor, view) => editor.abandon(view));
+  });
 
   /// En ligne, avec la révision lue ; après, ou sur TIMETABLE_DRAFT_CHANGED,
   /// les flux sont re-tirés (la tentative suivante a la bonne révision).
   Future<Either<Failure, Unit>> publish() async {
     final result = await _edit((editor, view) => editor.publish(view));
-    final coordinator = _coordinator;
+    if (result.isRight()) _undo.clear();
+    final coordinator = this.coordinator;
     final changed = result.fold(
       (f) =>
           f is TimetableRefusalFailure && f.code == 'TIMETABLE_DRAFT_CHANGED',
@@ -165,38 +200,9 @@ class ClassTimetableCubit extends Cubit<ClassTimetableState>
       } catch (_) {
         // Le tirage suivant rattrapera ; la version locale reste lisible.
       }
-      await _reloadView();
+      await reloadView();
     }
     return result;
-  }
-
-  /// Imprimer la version publiée (R16) : la pièce du serveur. Une version
-  /// dépassée (TIMETABLE_VERSION_CHANGED) : l'en-tête est re-tiré, puis la
-  /// demande repart une fois, avec la version courante.
-  Future<Either<Failure, PrintableDocument>> printPublished() async {
-    final printer = _printer;
-    final view = state.view;
-    if (printer == null || view == null || state.busy) {
-      return const Left(StorageFailure());
-    }
-    emit(state.copyWith(busy: true));
-    try {
-      final first = await printer.print(view);
-      final stale = first.fold(
-        (f) =>
-            f is TimetableRefusalFailure &&
-            f.code == 'TIMETABLE_VERSION_CHANGED',
-        (_) => false,
-      );
-      final coordinator = _coordinator;
-      if (!stale || coordinator == null || isClosed) return first;
-      await coordinator.pullSubset(kClassTimetableResources);
-      await _reloadView();
-      final fresh = state.view;
-      return fresh == null ? first : printer.print(fresh);
-    } finally {
-      if (!isClosed) emit(state.copyWith(busy: false));
-    }
   }
 
   Future<Either<Failure, Unit>> _edit(
@@ -211,14 +217,21 @@ class ClassTimetableCubit extends Cubit<ClassTimetableState>
     emit(state.copyWith(busy: true));
     try {
       final result = await gesture(editor, view);
-      await _reloadView();
+      // Le point d'état des classes suit le brouillon ouvert ou clos.
+      final options = await reader.classOptions();
+      if (isClosed) return result;
+      emit(state.copyWith(options: options));
+      await reloadView();
       return result;
     } finally {
-      if (!isClosed) emit(state.copyWith(busy: false));
+      if (!isClosed) {
+        emit(state.copyWith(busy: false, undoDepth: _undo.length));
+      }
     }
   }
 
-  Future<void> _reloadView() async {
+  @override
+  Future<void> reloadView() async {
     final selected = state.selected;
     if (selected == null) {
       // Une classe inconnue dans l'adresse (fermée, d'une autre école, lien
@@ -231,9 +244,28 @@ class ClassTimetableCubit extends Cubit<ClassTimetableState>
       return;
     }
     try {
-      final view = await _reader.load(selected);
+      final view = await reader.load(selected);
+      final lessons = await resumptionOf(view);
+      final monday = state.week ?? lessons?.week ?? thisWeek;
+      final calendar = await calendarOf(selected, monday);
+      final current = monday == thisWeek
+          ? calendar
+          : await calendarOf(selected, thisWeek);
       if (isClosed || state.classroomId != selected.classroomId) return;
-      emit(state.copyWith(view: view));
+      // D'un seul tenant : la grille ne passe pas par une semaine de trop.
+      emit(
+        state
+            .copyWith(clearResumption: true)
+            .copyWith(
+              view: view,
+              resumption: lessons?.week,
+              nextLessonDay: lessons?.nextDay,
+              currentWeek: current,
+              calendar: calendar,
+              clearCalendar: calendar == null,
+            ),
+      );
+      if (shownWeek != monday) await reloadCalendar();
     } catch (e) {
       if (isClosed) return;
       emit(
@@ -242,8 +274,6 @@ class ClassTimetableCubit extends Cubit<ClassTimetableState>
           failure: StorageFailure(e.toString()),
         ),
       );
-      return;
     }
-    await reloadCalendar();
   }
 }
