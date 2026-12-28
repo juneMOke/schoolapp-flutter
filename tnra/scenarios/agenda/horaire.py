@@ -868,7 +868,8 @@ def et22(a):
     try:
         a.aller("/home")
         a.aller(HORAIRE, classe=ident)
-        montre(a, "Hors programme", delai=90)
+        montre(a, "Cours à placer", "29/29 h", delai=90)
+        _raison(a, jour, heure, "Hors programme")
         a.toucher("Publier", -1)
         montre(a, re.compile(r"séances? hors programme à libérer avant de publier"))
         a.verifie(a.base(f"select published_version {tete_de}") == "1", "Une publication est passée.")
