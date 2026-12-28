@@ -136,6 +136,7 @@ class _CashierViewState extends State<_CashierView> {
               child: PageRefreshScope(
                 onRefresh: _cubit.refresh,
                 refreshOnSynced: true,
+                refreshOnPulled: true,
                 child: AppPageBackground(
                   width: PageContentWidth.wide,
                   scrollable: true,
