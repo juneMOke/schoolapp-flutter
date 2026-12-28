@@ -1,0 +1,94 @@
+import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
+import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_refusal.dart';
+import 'package:school_app_flutter/features/school_calendar/domain/entities/school_calendar.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/helpers/calendar_labels.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/pages/school_calendar_page_actions.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/widgets/overlays/publish_calendar_dialog.dart';
+import 'package:school_app_flutter/l10n/app_localizations.dart';
+
+/// Publier un calendrier (O5, CAL-R10).
+extension SchoolCalendarPublishActions on SchoolCalendarPageActions {
+  /// Un seul envoi, même sur un double appui (la fenêtre se ferme). Les
+  /// événements hors du cadre se nomment avant l'envoi ; si le serveur en
+  /// refuse d'autres ([refusedIds]), la fenêtre revient avec leurs noms.
+  Future<void> publish({
+    required bool online,
+    SchoolCalendar? source,
+    List<String> refusedIds = const [],
+  }) async {
+    final l10n = AppLocalizations.of(context)!;
+    final state = cubit.state;
+    final opened = source ?? state.calendar;
+    if (opened == null) return;
+    // La version relue, si le calendrier a changé depuis la liste.
+    final calendar =
+        [
+          for (final c in state.library.calendars)
+            if (c.id == opened.id) c,
+        ].firstOrNull ??
+        opened;
+    final summary = state.summaryOf(calendar);
+    final outside = {
+      ...state.outOfYearOf(calendar),
+      for (final r in state.recordsOf(calendar))
+        if (refusedIds.contains(r.element.id)) r.element,
+    };
+    final current = state.inForce;
+    final ok = await PublishCalendarDialog.show(
+      context,
+      PublishCalendarDialog(
+        relay: current == null || current.id == calendar.id
+            ? null
+            : (
+                current: current.yearLabel,
+                end: CalendarLabels.dayWithYear(context, current.endDate),
+                start: CalendarLabels.dayWithYear(context, calendar.startDate),
+              ),
+        year: calendar.yearLabel,
+        total: summary.shown.length,
+        schoolCount: summary.schoolCount,
+        toVerify: summary.toVerifyCount,
+        hasFramework: calendar.hasFramework,
+        online: online,
+        pending: summary.pendingCount > 0,
+        yearRange: CalendarLabels.yearRange(
+          context,
+          calendar.startDate,
+          calendar.endDate,
+        ),
+        outOfYear: [
+          for (final e in outside)
+            l10n.agdYearOutOfYearItem(
+              e.title,
+              CalendarLabels.dates(context, e, year: true),
+            ),
+        ],
+      ),
+    );
+    if (!context.mounted || !ok) return;
+    final result = await cubit.publish(
+      source: source == null ? null : calendar,
+    );
+    if (!context.mounted) return;
+    await result.fold((failure) async {
+      if (failure is CalendarRefusalFailure) {
+        switch (failure.refusal) {
+          case CalendarRefusal.eventsOutOfYear when failure.eventIds.isNotEmpty:
+            return publish(
+              online: online,
+              source: source,
+              refusedIds: failure.eventIds,
+            );
+          case CalendarRefusal.changed:
+            return AppSnackBar.showError(context, l10n.agdYearPublishChanged);
+          default:
+            break;
+        }
+      }
+      AppSnackBar.showError(context, CalendarLabels.failure(l10n, failure));
+    }, (published) async => _published(l10n, published.yearLabel));
+  }
+
+  void _published(AppLocalizations l10n, String year) =>
+      AppSnackBar.showSuccess(context, l10n.schoolCalendarSnackPublished(year));
+}

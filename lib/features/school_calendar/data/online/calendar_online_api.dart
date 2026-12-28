@@ -148,7 +148,18 @@ class CalendarOnlineApi {
       final refusal = CalendarRefusal.fromDetailCode(
         ApiErrorParser.detailCodeOf(e.response),
       );
-      if (refusal != null) return Left(CalendarRefusalFailure(refusal));
+      if (refusal != null) {
+        final ids = ApiErrorParser.detailsOf(e.response)?['eventIds'];
+        return Left(
+          CalendarRefusalFailure(
+            refusal,
+            eventIds: [
+              if (ids is List)
+                for (final id in ids) '$id',
+            ],
+          ),
+        );
+      }
       return guardOnline<T>(() => Future.error(e));
     } catch (e) {
       return guardOnline<T>(() => Future.error(e));

@@ -219,8 +219,7 @@ void main() {
     var opened = 0;
     await tester.pumpWidget(
       _app(
-        CalendarActionsRow(
-          phase: CalendarPhase.inForce,
+        CalendarActionButtons(
           canWrite: false,
           actions: CalendarActions(
             openElement: (_) {},
@@ -231,7 +230,7 @@ void main() {
         ),
       ),
     );
-    await tester.tap(find.text('Document du ministère'));
+    await tester.tap(find.byTooltip('Document du ministère'));
     expect(opened, 1);
   });
 

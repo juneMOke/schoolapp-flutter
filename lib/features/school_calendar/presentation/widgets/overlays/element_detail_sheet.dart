@@ -48,14 +48,14 @@ class ElementDetailSheet extends StatelessWidget {
     final sheet =
         MediaQuery.sizeOf(context).width <
         AppBreakpoints.adaptiveSheetDialogMin;
-    final author = element.createdBy?.name;
+    final author = CalendarLabels.actor(l10n, element.createdBy);
     final note = element.note ?? '';
     Text text(String value) => Text(value);
     final tiles = [
       ElementFactTile(
         label: l10n.schoolCalendarDates,
         value: text(
-          '${CalendarLabels.dates(context, element)} · '
+          '${CalendarLabels.dates(context, element, year: true)} · '
           '${l10n.schoolCalendarDurationDays(element.durationDays)}',
         ),
       ),
@@ -84,7 +84,7 @@ class ElementDetailSheet extends StatelessWidget {
       children: [
         CalendarOverlayHeader(
           eyebrow: CalendarLabels.nature(l10n, element.nature),
-          title: element.title,
+          title: CalendarLabels.title(l10n, element),
           sheet: sheet,
           onClose: () => Navigator.of(context).pop(),
         ),

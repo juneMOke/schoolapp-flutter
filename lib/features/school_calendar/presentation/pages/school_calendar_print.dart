@@ -5,6 +5,7 @@ import 'package:school_app_flutter/core/components/documents/printable_document.
 import 'package:school_app_flutter/core/helpers/school_time.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/features/school/presentation/cubit/school_identity_cubit.dart';
+import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_scope.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/school_calendar_cubit.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/school_calendar_state.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/export/school_calendar_pdf.dart';
@@ -12,15 +13,16 @@ import 'package:school_app_flutter/features/school_calendar/presentation/helpers
 import 'package:school_app_flutter/features/school_calendar/presentation/helpers/calendar_weekday_labels.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// O7 — imprimer la version publiée ou archivée (CAL-R17), composée sur
-/// l'appareil (K14) : la même page en ligne et hors ligne. Un brouillon ne
-/// s'imprime pas — l'écran ne propose pas « Imprimer ».
+/// O7 — imprimer le calendrier (CAL-R17), composé sur l'appareil (K14) : la
+/// même page en ligne et hors ligne. Un brouillon s'imprime avec la mention
+/// « Brouillon ».
 Future<void> printSchoolCalendar(
   BuildContext context,
   SchoolCalendarState state,
 ) async {
   final calendar = state.calendar;
-  if (calendar == null || !calendar.isPublished) return;
+  if (calendar == null) return;
+  final draft = !calendar.isPublished;
   final l10n = AppLocalizations.of(context)!;
   final dates = MaterialLocalizations.of(context);
   final published = calendar.publishedAt;
@@ -28,8 +30,15 @@ Future<void> printSchoolCalendar(
   final labels = SchoolCalendarPdfLabels(
     schoolName: school,
     title: l10n.schoolCalendarPdfTitle(calendar.yearLabel),
-    range: CalendarLabels.range(context, calendar.startDate, calendar.endDate),
-    publishedOn: published == null
+    range: CalendarLabels.yearRange(
+      context,
+      calendar.startDate,
+      calendar.endDate,
+    ),
+    draftStamp: draft ? l10n.agdYearPdfDraftStamp : null,
+    publishedOn: draft
+        ? l10n.agdYearPdfDraft
+        : published == null
         ? ''
         : l10n.schoolCalendarPdfPublished(dates.formatMediumDate(published)),
     keyDatesTitle: l10n.schoolCalendarPdfKeyDates,
@@ -39,22 +48,27 @@ Future<void> printSchoolCalendar(
     ),
     brand: 'ETEELO CONNECT',
     weekdayInitials: CalendarWeekdayLabels.of(context, compact: true),
-    monthName: dates.formatMonthYear,
+    monthName: (month) => CalendarLabels.month(context, month),
     natureName: (n) => CalendarLabels.natureShort(l10n, n),
     dates: (e) => CalendarLabels.dates(context, e),
+    scopeName: (e) => e.scope is SchoolScope
+        ? null
+        : CalendarLabels.scope(l10n, e.scope, state.scopes),
   );
   try {
     final bytes = await SchoolCalendarPdf.build(
       startDate: calendar.startDate,
       endDate: calendar.endDate,
-      elements: state.allElements,
+      elements: state.summaryOf(calendar).shown,
       labels: labels,
     );
     if (!context.mounted) return;
     await showEteeloDocumentViewer(
       context,
       title: l10n.schoolCalendarPrintTitle,
-      eyebrow: l10n.schoolCalendarPrintEyebrow(calendar.yearLabel),
+      eyebrow: draft
+          ? l10n.agdYearPrintDraftEyebrow(calendar.yearLabel)
+          : l10n.schoolCalendarPrintEyebrow(calendar.yearLabel),
       description: l10n.schoolCalendarPrintIntro,
       document: PrintableDocument(
         bytes: bytes,

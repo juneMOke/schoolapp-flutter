@@ -140,9 +140,19 @@ class _MiniMonth extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.baseline,
               textBaseline: TextBaseline.alphabetic,
               children: [
-                Flexible(
-                  child: Text(
-                    '${name[0].toUpperCase()}${name.substring(1)}',
+                Expanded(
+                  child: Text.rich(
+                    TextSpan(
+                      text: '${name[0].toUpperCase()}${name.substring(1)}',
+                      children: [
+                        TextSpan(
+                          text: '  ${dates.formatYear(first)}',
+                          style: AppTypography.labelSmall.copyWith(
+                            color: AppColors.textMuted,
+                          ),
+                        ),
+                      ],
+                    ),
                     maxLines: 1,
                     softWrap: false,
                     overflow: TextOverflow.fade,
@@ -154,15 +164,6 @@ class _MiniMonth extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(width: AppSpacing.xs + AppSpacing.xs / 2),
-                Text(
-                  dates.formatYear(first),
-                  maxLines: 1,
-                  style: AppTypography.labelSmall.copyWith(
-                    color: AppColors.textMuted,
-                  ),
-                ),
-                const Spacer(),
                 if (!compact)
                   for (final p in periods) ...[
                     const SizedBox(width: AppSpacing.xs / 2),

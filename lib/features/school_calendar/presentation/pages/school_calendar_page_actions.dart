@@ -1,5 +1,4 @@
 import 'package:school_app_flutter/features/school_calendar/domain/entities/school_calendar.dart';
-import 'package:school_app_flutter/features/school_calendar/presentation/widgets/overlays/publish_calendar_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/dialogs/eteelo_adaptive_sheet.dart';
 import 'package:school_app_flutter/core/components/dialogs/eteelo_form_dialog.dart';
@@ -113,7 +112,7 @@ class SchoolCalendarPageActions {
         context,
         element == null
             ? _l10n.schoolCalendarSnackAdded(
-                CalendarLabels.dates(context, saved),
+                CalendarLabels.dates(context, saved, year: true),
               )
             : _l10n.schoolCalendarSnackEdited,
       ),
@@ -126,9 +125,9 @@ class SchoolCalendarPageActions {
     final confirmed = await showAppConfirmationDialog(
       context: context,
       title: _l10n.schoolCalendarDeleteTitle,
-      message: _l10n.schoolCalendarDeleteBody(
+      message: _l10n.agdYearDeleteBody(
         element.title,
-        CalendarLabels.dates(context, element),
+        CalendarLabels.dates(context, element, year: true),
         year,
       ),
       confirmLabel: _l10n.schoolCalendarDelete,
@@ -217,45 +216,6 @@ class SchoolCalendarPageActions {
       (c) => AppSnackBar.showSuccess(
         context,
         _l10n.schoolCalendarSnackCreated(c.yearLabel),
-      ),
-    );
-  }
-
-  /// O5 : un seul envoi, même sur un double appui (le dialogue se ferme).
-  Future<void> publish({required bool online, SchoolCalendar? source}) async {
-    final state = cubit.state;
-    final calendar = source ?? state.calendar;
-    if (calendar == null) return;
-    final summary = state.summaryOf(calendar);
-    final all = summary.elements;
-    final current = state.inForce;
-    final ok = await PublishCalendarDialog.show(
-      context,
-      PublishCalendarDialog(
-        relay: current == null || current.id == calendar.id
-            ? null
-            : (
-                current: current.yearLabel,
-                end: CalendarLabels.day(context, current.endDate),
-                start: CalendarLabels.day(context, calendar.startDate),
-              ),
-        year: calendar.yearLabel,
-        total: all.length,
-        schoolCount: all.where((e) => !e.isNational).length,
-        toVerify: summary.toVerifyCount,
-        hasFramework: calendar.hasFramework,
-        online: online,
-        pending: summary.pendingCount > 0,
-      ),
-    );
-    if (!context.mounted || !ok) return;
-    final result = await cubit.publish(source: source);
-    if (!context.mounted) return;
-    result.fold(
-      (f) => AppSnackBar.showError(context, CalendarLabels.failure(_l10n, f)),
-      (c) => AppSnackBar.showSuccess(
-        context,
-        _l10n.schoolCalendarSnackPublished(c.yearLabel),
       ),
     );
   }

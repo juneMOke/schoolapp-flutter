@@ -7,6 +7,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_element.dart';
+import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/helpers/calendar_weekday_labels.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/helpers/month_layout.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/month/calendar_month_band.dart';
@@ -17,9 +18,8 @@ import 'package:school_app_flutter/features/school_calendar/presentation/widgets
 /// rangée par semaine en cases jointives, les éléments en bandes continues.
 ///
 /// [narrow] (sous 900 dp reçus) : jours abrégés, cases plus basses, ni
-/// « Aujourd'hui » ni mois au 1er. [compact] (sous 600) : deux lettres par
-/// jour, bandes en traits de 6 dp sans texte, trois couloirs, et toucher un
-/// jour le **sélectionne** ([onDayTap]) au lieu d'ouvrir une bande.
+/// « Aujourd'hui » ni mois au 1er. Sous 600, l'écran montre l'agenda du jour
+/// à la place de la grille.
 ///
 /// Pourquoi neuf : rien dans le socle ne pose des événements de plusieurs
 /// jours en bandes ; `HrPresenceMonthBody` ne montre qu'un état par jour.
@@ -28,7 +28,6 @@ class SchoolCalendarMonthGrid extends StatelessWidget {
   final int month;
   final List<CalendarElement> elements;
   final DateTime today;
-  final bool compact;
   final bool narrow;
   final DateTime? selectedDay;
 
@@ -37,22 +36,25 @@ class SchoolCalendarMonthGrid extends StatelessWidget {
   final ValueChanged<CalendarElement>? onElementTap;
   final ValueChanged<DateTime>? onDayTap;
 
+  /// Un jour libre survolé propose « + Ajouter ».
+  final bool canAdd;
+
   const SchoolCalendarMonthGrid({
     super.key,
     required this.year,
     required this.month,
     required this.elements,
     required this.today,
-    this.compact = false,
     this.narrow = false,
     this.selectedDay,
     this.pendingIds = const {},
     this.onElementTap,
     this.onDayTap,
+    this.canAdd = false,
   });
 
   static const int _lanes = 4;
-  static const int _compactLanes = 3;
+  static const int _narrowLanes = 3;
 
   @override
   Widget build(BuildContext context) {
@@ -60,11 +62,11 @@ class SchoolCalendarMonthGrid extends StatelessWidget {
       year: year,
       month: month,
       elements: elements,
-      maxLanes: compact || narrow ? _compactLanes : _lanes,
+      maxLanes: narrow ? _narrowLanes : _lanes,
     );
     final labels = CalendarWeekdayLabels.header(
       context,
-      compact: compact,
+      compact: false,
       narrow: narrow,
     );
     return DecoratedBox(
@@ -86,10 +88,8 @@ class SchoolCalendarMonthGrid extends StatelessWidget {
                   for (final (i, label) in labels.indexed)
                     Expanded(
                       child: Container(
-                        padding: EdgeInsets.symmetric(
-                          vertical: compact
-                              ? AppSpacing.sm
-                              : AppDimensions.calendarMonthHeaderPadding,
+                        padding: const EdgeInsets.symmetric(
+                          vertical: AppDimensions.calendarMonthHeaderPadding,
                           horizontal: AppSpacing.xs / 2,
                         ),
                         decoration: BoxDecoration(
@@ -139,17 +139,12 @@ class _WeekRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final compact = grid.compact;
     final scaler = MediaQuery.textScalerOf(context);
     // Le texte grossi (×1,3) grandit l'en-tête, les bandes à libellé et
     // « +n autres » : aucune hauteur fixe (A17), la rangée se calcule.
-    final bandHeight = compact
-        ? AppDimensions.calendarBandCompactHeight
-        : scaler.scale(AppDimensions.calendarBandHeight);
-    final gap = compact
-        ? AppDimensions.calendarBandCompactRowGap
-        : AppDimensions.calendarBandRowGap;
-    final top = compact ? AppSpacing.xs : AppSpacing.xs + AppSpacing.xs / 2;
+    final bandHeight = scaler.scale(AppDimensions.calendarBandHeight);
+    const gap = AppDimensions.calendarBandRowGap;
+    const top = AppSpacing.tight;
     final header = scaler.scale(AppDimensions.calendarMonthDayHeader);
     final lanes = week.bands.isEmpty
         ? 0
@@ -157,9 +152,7 @@ class _WeekRow extends StatelessWidget {
     final more = week.hiddenByCol.any((n) => n > 0)
         ? scaler.scale(AppDimensions.calendarMonthDayHeader)
         : 0.0;
-    final minHeight = compact
-        ? AppDimensions.calendarMonthCompactCellMinHeight
-        : grid.narrow
+    final minHeight = grid.narrow
         ? AppDimensions.calendarMonthCellMinHeightNarrow
         : AppDimensions.calendarMonthCellMinHeightWide;
     final content =
@@ -179,9 +172,7 @@ class _WeekRow extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, constraints) {
           final colWidth = constraints.maxWidth / 7;
-          final inset = compact
-              ? AppDimensions.calendarBandCompactInset
-              : AppDimensions.calendarBandInset;
+          const inset = AppDimensions.calendarBandInset;
           return SizedBox(
             height: rowHeight,
             child: Stack(
@@ -197,8 +188,8 @@ class _WeekRow extends StatelessWidget {
                           inMonth: week.days[col].month == grid.month,
                           isToday: week.days[col] == grid.today,
                           isSelected: week.days[col] == grid.selectedDay,
-                          compact: compact,
-                          narrow: grid.narrow || compact,
+                          narrow: grid.narrow,
+                          canAdd: grid.canAdd && _isFree(week.days[col]),
                           first: col == 0,
                           headerHeight: header,
                           hidden: week.hiddenByCol[col],
@@ -222,10 +213,8 @@ class _WeekRow extends StatelessWidget {
                     height: bandHeight,
                     child: CalendarMonthBand(
                       band: band,
-                      compact: compact,
                       pending: grid.pendingIds.contains(band.element.id),
-                      // Compact : la bande n'est pas une cible, le jour l'est.
-                      onTap: compact || grid.onElementTap == null
+                      onTap: grid.onElementTap == null
                           ? null
                           : () => grid.onElementTap!(band.element),
                     ),
@@ -249,6 +238,10 @@ class _WeekRow extends StatelessWidget {
       ),
     );
   }
+
+  bool _isFree(DateTime day) => grid.elements.every(
+    (e) => e.nature == CalendarNature.period || !e.covers(day),
+  );
 
   static int? _col(MonthWeek week, DateTime? day) {
     if (day == null) return null;

@@ -6,6 +6,7 @@ import 'package:school_app_flutter/features/school_calendar/domain/entities/cale
 import 'package:school_app_flutter/features/school_calendar/domain/services/calendar_days.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/services/days_between.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/helpers/calendar_nature_style.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/widgets/year/year_underline_painter.dart';
 
 /// Un jour de la vue Année (maquette `CalYearView`) : plein de la teinte de
 /// l'élément le plus important (CAL-R15), estompé s'il vient de l'école ;
@@ -40,41 +41,28 @@ class YearDaySquare extends StatelessWidget {
               ? AppColors.textMuted
               : AppColors.textPrimary
         : nature == CalendarNature.assessment
-        ? tone.ink
+        ? AppColors.textPrimary
         : AppColors.textOnDark;
     final underline = tone == null && inPeriod;
-    // Un filet sous un seul bord ne se dessine pas avec un rayon.
-    final radius = underline
-        ? null
-        : BorderRadius.circular(
-            compact
-                ? AppDimensions.calendarYearDayRadiusCompact
-                : AppDimensions.calendarYearDayRadius,
-          );
+    final radius = BorderRadius.circular(
+      compact
+          ? AppDimensions.calendarYearDayRadiusCompact
+          : AppDimensions.calendarYearDayRadius,
+    );
     final square = Container(
       alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: tone?.tone,
-        borderRadius: radius,
-        border: underline
-            ? Border(
-                bottom: BorderSide(
-                  color: AppColors.bleuArdoise.withValues(
-                    alpha: AppDimensions.calendarYearPeriodUnderlineOpacity,
-                  ),
-                  width: AppDimensions.calendarYearPeriodUnderline,
-                ),
-              )
-            : null,
-        boxShadow: isToday
-            ? const [
-                BoxShadow(
-                  color: AppColors.terreCuite,
-                  spreadRadius: AppDimensions.calendarSelectedRing,
-                ),
-              ]
-            : null,
-      ),
+      decoration: BoxDecoration(color: tone?.tone, borderRadius: radius),
+      // Un contour, pas une ombre : sur une case sans couleur, elle
+      // remplissait le jour.
+      foregroundDecoration: isToday
+          ? BoxDecoration(
+              borderRadius: radius,
+              border: Border.all(
+                color: AppColors.terreCuite,
+                width: AppDimensions.calendarSelectedRing,
+              ),
+            )
+          : null,
       child: Text(
         '${day.date.day}',
         maxLines: 1,
@@ -88,6 +76,14 @@ class YearDaySquare extends StatelessWidget {
         ),
       ),
     );
+    if (underline) {
+      // Le filet suit l'arrondi du bas : un bord d'un seul côté ne se dessine
+      // pas avec un rayon.
+      return CustomPaint(
+        foregroundPainter: YearUnderlinePainter(radius: radius.bottomLeft),
+        child: square,
+      );
+    }
     if (top == null) return square;
     return Tooltip(
       message: top.title,

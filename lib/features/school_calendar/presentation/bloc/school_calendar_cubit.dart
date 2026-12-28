@@ -5,6 +5,7 @@ import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_element.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_records.dart';
+import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_refusal.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/school_calendar.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/repositories/school_calendar_repository.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/services/calendar_days.dart';
@@ -226,6 +227,16 @@ class SchoolCalendarCubit extends Cubit<SchoolCalendarState>
     if (calendar != null && !isClosed) {
       await load();
       if (openAfter) await open(calendar.yearLabel);
+    }
+    // Changé ailleurs, ou cadre déplacé : on relit avant un nouvel essai.
+    final failure = result.swap().toOption().toNullable();
+    if (failure is CalendarRefusalFailure &&
+        const {
+          CalendarRefusal.changed,
+          CalendarRefusal.eventsOutOfYear,
+        }.contains(failure.refusal) &&
+        !isClosed) {
+      await load(pull: true);
     }
     return result;
   }

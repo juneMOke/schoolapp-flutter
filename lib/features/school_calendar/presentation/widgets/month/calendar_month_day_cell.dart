@@ -15,13 +15,12 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// éléments ne tiennent pas.
 ///
 /// Les bandes se posent par-dessus (`CalendarMonthBand`) ; la case reste la
-/// cible d'un jour libre (CAL-I6) ou de sa sélection en compact (I7).
+/// cible du jour (CAL-I6), et un jour libre survolé propose « + Ajouter ».
 class CalendarMonthDayCell extends StatelessWidget {
   final DateTime day;
   final bool inMonth;
   final bool isToday;
   final bool isSelected;
-  final bool compact;
   final bool narrow;
   final bool first;
   final double headerHeight;
@@ -29,6 +28,9 @@ class CalendarMonthDayCell extends StatelessWidget {
   /// La marge au-dessus du numéro.
   final double top;
   final int hidden;
+
+  /// Jour libre, et le droit d'ajouter.
+  final bool canAdd;
   final VoidCallback? onTap;
 
   const CalendarMonthDayCell({
@@ -37,12 +39,12 @@ class CalendarMonthDayCell extends StatelessWidget {
     required this.inMonth,
     required this.isToday,
     required this.isSelected,
-    required this.compact,
     required this.narrow,
     required this.first,
     required this.headerHeight,
     required this.top,
     required this.hidden,
+    this.canAdd = false,
     this.onTap,
   });
 
@@ -81,22 +83,17 @@ class CalendarMonthDayCell extends StatelessWidget {
           painter: inMonth || isSelected ? null : const CalendarHatchPainter(),
           child: Padding(
             padding: EdgeInsets.fromLTRB(
-              compact ? AppSpacing.xs / 2 : AppSpacing.sm,
+              AppSpacing.sm,
               top,
-              compact ? AppSpacing.xs / 2 : AppSpacing.sm,
+              AppSpacing.sm,
               AppSpacing.xs,
             ),
             child: Column(
-              crossAxisAlignment: compact
-                  ? CrossAxisAlignment.center
-                  : CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SizedBox(
                   height: headerHeight,
                   child: Row(
-                    mainAxisAlignment: compact
-                        ? MainAxisAlignment.center
-                        : MainAxisAlignment.start,
                     children: [
                       _DayNumber(
                         day: day.day,
@@ -135,11 +132,11 @@ class CalendarMonthDayCell extends StatelessWidget {
                   ),
                 ),
                 const Spacer(),
-                if (hidden > 0)
+                if (canAdd && highlight.any)
+                  _AddPill(label: l10n.schoolCalendarAdd)
+                else if (hidden > 0)
                   Text(
-                    compact
-                        ? l10n.calendarMonthMoreCompact(hidden)
-                        : l10n.calendarMonthMore(hidden),
+                    l10n.calendarMonthMore(hidden),
                     maxLines: 1,
                     softWrap: false,
                     overflow: TextOverflow.fade,
@@ -155,6 +152,46 @@ class CalendarMonthDayCell extends StatelessWidget {
       ),
     );
   }
+}
+
+/// « + Ajouter » au survol d'un jour libre ; toute la case répond.
+class _AddPill extends StatelessWidget {
+  final String label;
+
+  const _AddPill({required this.label});
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(
+      horizontal: AppSpacing.sm,
+      vertical: AppSpacing.xs / 2,
+    ),
+    decoration: const BoxDecoration(
+      color: AppColors.bleuProfond,
+      borderRadius: AppRadius.brPill,
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const Icon(
+          Icons.add_rounded,
+          size: AppDimensions.agdYearAddPillIcon,
+          color: AppColors.textOnDark,
+        ),
+        Flexible(
+          child: Text(
+            label,
+            maxLines: 1,
+            softWrap: false,
+            overflow: TextOverflow.fade,
+            style: AppTypography.calendarCount.copyWith(
+              color: AppColors.textOnDark,
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 class _DayNumber extends StatelessWidget {
