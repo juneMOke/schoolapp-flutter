@@ -1,7 +1,7 @@
 """Qui voit et fait quoi (DR1 à DR10), et la cohérence entre onglets."""
 import re
 
-from scenarios.classes.gestes import (LISTES, REPARTITION, TABLEAU, annee, api, base, cache, classes, cycle, deplacer_ailleurs, jeu, ligne, lire,
+from scenarios.classes.gestes import (LISTES, REPARTITION, TABLEAU, annee, api, base, cache, classes, cycle, deplacer_ailleurs, jeu, ligne, lire, lit,
                                       montre, niveau, ouvrir, ouvrir_niveau, places, scenario)
 
 PAGE = "classes-droits"
@@ -10,7 +10,7 @@ PAGE = "classes-droits"
 @scenario("l'enseignant : ses classes seules, aucun téléphone (DR2, DR10)", PAGE, "enseignant", ordre=20)
 def dr2(a):
     base(a)
-    ouvrir(a, LISTES, "1ère primaire A")
+    ouvrir(a, LISTES, "1ère primaire A", cycle=cycle("P1"))
     montre(a, "2ème primaire")
     cache(a, "1ère primaire B", "3ème primaire", "En attente")
     # Titulaire de la 3ème maternelle B sans y donner cours : elle est à lui, pas la A.
@@ -67,3 +67,26 @@ def dr6(a):
     famille = lire(f"select student_last_name from classroom_members where classroom_id = '{classes('P1')[0][0]}' "
                    "and status = 'ACTIVE' order by student_last_name, student_id limit 1")[0][0]
     montre(a, famille.upper())
+
+
+@scenario("titulaire sans cours : la classe vient et part avec le titre (DR11)", PAGE, "enseignant", ecrit=True, ordre=40)
+def dr11(a):
+    base(a)
+    ouvrir(a, LISTES, "3ème maternelle B", cycle=cycle("M3"))
+    b_ = classes("M3")[1][0]
+    prof = lire(f"select teacher_id from classrooms where id = '{b_}'")[0][0]
+    a.verifie(lire(f"select count(*) from cours where classroom_id = '{b_}' and teacher_id = '{prof}'")[0][0] == "0",
+              "Ce contrôle veut un titulaire sans cours dans sa classe.")
+    a.relais.debrancher()
+    try:
+        ouvrir(a, LISTES, "3ème maternelle B", cycle=cycle("M3"))
+    finally:
+        a.relais.retablir()
+    code, _ = api("PUT", f"/classrooms/{b_}/homeroom-teacher", {"teacherId": None})
+    a.verifie(code == 200, f"Titulaire retiré : {code}")
+    a.redemarrer()
+    a.connexion("enseignant")
+    ouvrir(a, LISTES, "1ère primaire A")
+    a.attendre(lambda: "3ème maternelle B" not in lit(a) and "Maternelle" not in lit(a), "la classe retirée", 60)
+    code, _ = api("PUT", f"/classrooms/{b_}/homeroom-teacher", {"teacherId": prof})
+    a.verifie(code == 200, f"Titulaire remis : {code}")
