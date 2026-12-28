@@ -1,6 +1,7 @@
 """Droits et cohérence (DR1 à DR4) : ce que chaque compte voit, et ce que le
 serveur lui accorde vraiment."""
 import re
+import time
 
 from scenarios.agenda.gestes import (CALENDRIERS, HORAIRE, api, cache, calendrier, classe, ecole, jeu, montre, ouvrir, poste, scene)
 
@@ -32,6 +33,12 @@ def _droits(role):
         a.verifie(refuses == REFUS[role], f"{role} : {codes}")
         ouvrir(a, CALENDRIERS, "Calendriers scolaires")
         cache(a, "Nouveau calendrier", "Dupliquer pour", "Supprimer le brouillon")
+        if role == "secretariat":  # pas de droit de lecture : ni menu, ni page
+            a.aller("/home")
+            a.aller(HORAIRE)
+            time.sleep(3)
+            cache(a, "Chercher une classe", "Modifier")
+            return
         ouvrir(a, HORAIRE, "Emploi du temps")
         if "horaire" in REFUS[role]:
             cache(a, "Modifier", "Copier")

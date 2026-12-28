@@ -702,19 +702,21 @@ def et19(a):
     tous = [(j, h) for h in HEURES for j in JOURS]
     ici = brouillon(a, C7)
     version = int(tete(a, C7, "published_version") or 0)
-    un = possible(a, C7, "Français", tous)[0]
-    deux = next(k for k in possible(a, C7, "Histoire", tous) if k != un and possible(a, C7, "Français", [k]) and possible(a, C7, "Histoire", [un]))
-    trois = next(k for k in possible(a, C7, "Religion", tous) if k not in (un, deux))
+    # Deux cours qui s'échangent sans conflit, et un troisième : au choix de ce que les autres classes laissent libre.
+    libre = {m: possible(a, C7, m, tous) for m in cours(a, C7)}
+    x, y, un, deux = next((x, y, k, l) for x in libre for y in libre if x < y for k in libre[x] for l in libre[y]
+                          if k != l and l in libre[x] and k in libre[y])
+    z, trois = next((m, k) for m in libre for k in libre[m] if m not in (x, y) and k not in (un, deux))
     en_classe(a, C7)
     couper_reseau(a)
     try:
         montre(a, "Hors ligne. Vos modifications restent sur cet appareil", delai=90)
-        choisir(a, *un, "Français")
-        choisir(a, *deux, "Histoire")
-        choisir(a, *trois, "Religion")
+        choisir(a, *un, x)
+        choisir(a, *deux, y)
+        choisir(a, *trois, z)
         a.glisser(point(a, *un), point(a, *deux))
         choisir(a, *trois)
-        montre_grille(a, {un: "Histoire", deux: "Français"}, "la grille hors ligne")
+        montre_grille(a, {un: y, deux: x}, "la grille hors ligne")
         a.toucher("Publier", -1)
         montre(a, "Hors ligne : la publication attend le retour du réseau.")
         a.verifie(cases(a, C7, "DRAFT") == {}, "Quelque chose est parti hors ligne.")
@@ -723,7 +725,7 @@ def et19(a):
         deja = len(a.relais.appels(ENVOI))
     finally:
         rendre_reseau(a)
-    attend_base(a, lambda: noms(cases(a, C7, "DRAFT")), {un: "Histoire", deux: "Français"}, "les gestes arrivés", 120)
+    attend_base(a, lambda: noms(cases(a, C7, "DRAFT")), {un: y, deux: x}, "les gestes arrivés", 120)
     tout_parti(a, 90)
     partis = [(g.get("day"), g.get("slotId"), g["clientUpdatedAt"]) for *_, corps, issue in a.relais.appels(ENVOI, deja) if issue == 200
               for g in json.loads(corps)["gestures"]]
@@ -734,7 +736,7 @@ def et19(a):
     a.attendre(lambda: not any("attendent d'être envoyées" in t for t in lit(a)), "« Publier » libéré")
     a.toucher("Publier", -1)
     attend_base(a, lambda: tete(a, C7, "published_version"), str(version + 1), "la publication")
-    a.verifie(noms(cases(a, C7)) == {un: "Histoire", deux: "Français"} and tete(a, C7, "draft_id") == "", f"Publié : {cases(a, C7)}, {ici}")
+    a.verifie(noms(cases(a, C7)) == {un: y, deux: x} and tete(a, C7, "draft_id") == "", f"Publié : {cases(a, C7)}, {ici}")
     a.verifie(len(seances(a, C7)) == 2, "Mon journal n'a pas les deux séances.")
     montre(a, "Modifier")
     a.attendre(lambda: not any("Brouillon" in t for t in lit(a)), "le bandeau passé à « Publié »")
