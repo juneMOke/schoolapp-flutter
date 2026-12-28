@@ -87,7 +87,9 @@ def re3(a):
     a.toucher("Voir l'aperçu de la répartition")
     montre(a, "Aperçu : rien n'est encore enregistré")
     # L'aperçu ne montre que des initiales : la classe A à gauche, la B à droite.
-    vus = [(re.sub(r"[^A-Z]", "", lisse(l[4])), l[0]) for l in a.lignes() if re.fullmatch(r"[A-Z]{2}", lisse(l[4]).strip())]
+    vus = [(re.sub(r"[^A-Z]", "", lisse(l[4])), l[0]) for l in a.lignes()
+           if l[1] > 80 and re.fullmatch(r"[A-Z]{2}", lisse(l[4]).strip())]  # sous la barre du haut et son badge d'école
+    bord = ligne(a, "3ème maternelle B")[0] - 60  # la carte de la classe B commence avant son nom
     a.toucher("Appliquer la répartition")
     montre(a, "Répartition appliquée : 44 élèves placés dans 2 classes")
     parti(a)
@@ -95,7 +97,7 @@ def re3(a):
     a.verifie(len(mouvements("M3", "DISTRIBUTION")) == 1, "Un seul mouvement attendu.")
     a.verifie(len(vus) == 44, f"{len(vus)} initiales dans l'aperçu au lieu de 44.")
     a_, b_ = [c for c, _ in classes("M3")]
-    for classe, montrees in ((a_, [i for i, x in vus if x < 720]), (b_, [i for i, x in vus if x >= 720])):
+    for classe, montrees in ((a_, [i for i, x in vus if x < bord]), (b_, [i for i, x in vus if x >= bord])):
         en_base = [lisse(f"{n[0]}{p[0]}").upper() for n, p in lire(
             f"select student_last_name, student_first_name from classroom_members where classroom_id = '{classe}' and status = 'ACTIVE'")]
         a.verifie(Counter(montrees) == Counter(en_base), f"Aperçu et base diffèrent : {Counter(montrees) - Counter(en_base)}")
