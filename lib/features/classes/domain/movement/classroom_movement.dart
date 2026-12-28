@@ -71,6 +71,10 @@ enum StudentPlacement {
 class MovementLine extends Equatable {
   static const applied = 'APPLIED';
 
+  /// Écartée sur ce poste, avant l'envoi : l'inscription de l'élève a été
+  /// refusée. Le serveur ne connaît pas ce motif.
+  static const enrollmentRefused = 'ENROLLMENT_REFUSED';
+
   final String studentId;
   final String? from;
   final String? to;

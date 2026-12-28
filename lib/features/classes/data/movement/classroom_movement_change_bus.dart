@@ -11,6 +11,9 @@ class MovementVerdict {
   /// Élèves que le serveur a laissés dans une autre classe.
   final int skipped;
 
+  /// Élèves écartés avant l'envoi : leur inscription a été refusée.
+  final int enrollmentRefused;
+
   /// Code du refus du lot entier.
   final String? refusal;
 
@@ -21,6 +24,7 @@ class MovementVerdict {
     required this.movementId,
     required this.schoolLevelId,
     this.skipped = 0,
+    this.enrollmentRefused = 0,
     this.refusal,
     this.schoolId,
   });

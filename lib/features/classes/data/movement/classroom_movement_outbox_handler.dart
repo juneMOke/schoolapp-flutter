@@ -128,7 +128,7 @@ class ClassroomMovementOutboxHandler
       if (waiting != null) return waiting;
       movement = await _read.byId(id);
       if (movement == null) return const OutboxDispatchResult.acked();
-      if (movement.lines.isEmpty) return _abandon(movement);
+      if (movement.effective.isEmpty) return _abandon(movement);
     }
     if (!await _sync.markSent(id, _now())) {
       return const OutboxDispatchResult.acked();
@@ -154,7 +154,7 @@ class ClassroomMovementOutboxHandler
   ) async {
     if (await _sync.wasSent(m.id)) return null;
     final standings = await _enrollments(
-      m.lines.map((l) => l.studentId),
+      m.effective.map((l) => l.studentId),
       m.academicYearId,
     );
     List<String> those(EnrollmentStanding standing) => [
@@ -166,7 +166,7 @@ class ClassroomMovementOutboxHandler
       await _sync.dropLine(m.id, studentId);
     }
     final repairable = those(EnrollmentStanding.repairable);
-    final others = m.lines.length - refused.length - repairable.length;
+    final others = m.effective.length - refused.length - repairable.length;
     if (others > 0) {
       for (final studentId in repairable) {
         await _sync.splitLine(
@@ -185,7 +185,7 @@ class ClassroomMovementOutboxHandler
           MovementVerdict(
             movementId: m.id,
             schoolLevelId: m.schoolLevelId,
-            skipped: refused.length,
+            enrollmentRefused: refused.length,
             schoolId: _currentUser.schoolId,
           ),
         );
@@ -224,9 +224,8 @@ class ClassroomMovementOutboxHandler
     }
     await _sync.applyAck(movement, ack, nowMs: _now());
     _bus.emit({movement.schoolLevelId});
-    // Déjà dans la classe demandée : rien à signaler.
     final skipped = ack.lines
-        .where((l) => !l.isApplied && l.reason != 'ALREADY_THERE')
+        .where((l) => !l.isApplied && !_isWhereAsked(movement, l))
         .length;
     if (skipped > 0) {
       _bus.announce(
@@ -239,6 +238,17 @@ class ClassroomMovementOutboxHandler
       );
     }
     return const OutboxDispatchResult.acked();
+  }
+
+  /// L'élève est déjà dans la classe demandée : rien à signaler. À
+  /// l'inscription, le serveur place lui-même dans une classe unique.
+  static bool _isWhereAsked(ClassroomMovement movement, MovementLineAck ack) {
+    if (ack.reason == 'ALREADY_THERE') return true;
+    final asked = movement.lines
+        .where((l) => l.studentId == ack.studentId)
+        .firstOrNull
+        ?.to;
+    return asked != null && ack.membership?.classroomId == asked;
   }
 
   Future<OutboxDispatchResult> _onFailure(

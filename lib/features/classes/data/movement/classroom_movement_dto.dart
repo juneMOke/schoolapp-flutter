@@ -28,7 +28,7 @@ Map<String, Object?> movementBody(ClassroomMovement m) => {
     'movedAt': EpochIsoHelper.toIso(m.movedAt.millisecondsSinceEpoch),
     'moves': [
       if (m.kind != MovementKind.undo)
-        for (final line in m.lines)
+        for (final line in m.effective)
           {
             'studentId': line.studentId,
             'fromClassroomId': line.from,

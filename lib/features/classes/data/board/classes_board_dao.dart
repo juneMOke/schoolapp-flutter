@@ -199,7 +199,8 @@ class ClassesBoardDao {
     final lines = await txn.rawQuery(
       'SELECT DISTINCT l.student_id FROM ${ClassroomMovementSql.lines} l '
       'JOIN ${ClassroomMovementSql.movements} m ON m.id = l.movement_id '
-      'WHERE m.academic_year_id = ? AND m.sync_status = ?',
+      'WHERE m.academic_year_id = ? AND m.sync_status = ? '
+      'AND l.outcome IS NULL',
       [yearId, ClassroomMovementSql.pending],
     );
     return (

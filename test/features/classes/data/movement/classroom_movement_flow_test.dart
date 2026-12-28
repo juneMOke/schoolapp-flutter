@@ -213,6 +213,11 @@ void main() {
     whereArgs: [studentId],
   );
 
+  Future<List<ClassroomMovement>> history() async => (await repo.history(
+    academicYearId: kYear,
+    schoolLevelId: kLevel,
+  )).getOrElse(() => fail('historique illisible'));
+
   /// Un tour de file, comme le moteur : du plus ancien au plus récent.
   Future<List<OutboxDispatchOutcome>> flush() async {
     final outcomes = <OutboxDispatchOutcome>[];
@@ -477,7 +482,7 @@ void main() {
     await enrollment('s1', SyncState.syncError);
     expect(await flush(), [OutboxDispatchOutcome.acked]);
     expect(await places(), {'s1': '—', 's2': 'B', 's3': '—'});
-    expect(verdicts.single.skipped, 1);
+    expect(verdicts.single.enrollmentRefused, 1);
   });
 
   test('l’heure d’un geste ne recule jamais derrière ce qu’on sait', () async {
@@ -709,6 +714,45 @@ void main() {
         "WHERE student_id = 's1' AND academic_year_id = '$kYear'",
       );
       expect('$plan', contains('idx_ref_members_student'));
+    });
+
+    test('déjà placé là où on le demandait : rien à signaler', () async {
+      await record(MovementKind.autoPlacement, const [
+        MovementLine(studentId: 's1', to: _a),
+      ]);
+      server
+        ..skip['s1'] = 'ALREADY_PLACED'
+        ..membership['s1'] = _a;
+      expect(await flush(), [OutboxDispatchOutcome.acked]);
+      expect(verdicts, isEmpty);
+      expect((await history()).single.effective, hasLength(1));
+    });
+
+    test('inscription refusée : l’élève est nommé, sa ligne reste', () async {
+      await distribute();
+      await enrollment('s1', SyncState.syncError);
+      expect(await flush(), [OutboxDispatchOutcome.acked]);
+      expect(verdicts.single.enrollmentRefused, 1);
+      expect(verdicts.single.skipped, 0);
+      final moves = (server.bodies.single['movement']! as Map)['moves'] as List;
+      expect(moves, hasLength(1));
+      final line = (await history()).single.lines.singleWhere(
+        (l) => l.studentId == 's1',
+      );
+      expect(line.outcome, MovementLine.enrollmentRefused);
+      expect(await places(), {'s1': '—', 's2': 'B', 's3': '—'});
+    });
+
+    test('un refus renvoyé à la main reste une erreur, sans envoi', () async {
+      await distribute();
+      server.failure = _refusal(422, 'LEVEL_MISMATCH');
+      expect(await flush(), [OutboxDispatchOutcome.failed]);
+      server
+        ..failure = null
+        ..bodies.clear();
+      await db.update('outbox', {'status': 'PENDING', 'next_attempt_at': 0});
+      expect(await flush(), [OutboxDispatchOutcome.failed]);
+      expect(server.bodies, isEmpty);
     });
   });
 }

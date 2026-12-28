@@ -78,7 +78,9 @@ class ClassroomMovementRepositoryImpl implements ClassroomMovementRepository {
       }
       if (await _write.discardUnsent(movementId)) {
         _bus.emit({original.schoolLevelId});
-        return Right(MovementUndone(restored: original.lines.length, kept: 0));
+        return Right(
+          MovementUndone(restored: original.effective.length, kept: 0),
+        );
       }
       return await _revert(original, author);
     } catch (e) {

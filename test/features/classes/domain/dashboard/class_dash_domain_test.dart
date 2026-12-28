@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/classes/domain/board/class_load.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/features/classes/domain/board/class_gender.dart';
 import 'package:school_app_flutter/features/classes/domain/board/classes_board.dart';
@@ -209,6 +210,52 @@ void main() {
       expect(label('1ère scientifique', family: hum), '1ère Sci');
       expect(label('3ème Année Humanités Pédagogique', family: hum), '3e Péd');
       expect(label('Crèche'), 'Crèche');
+    });
+  });
+
+  // Revue adversariale du 28 décembre 2026.
+  group('revue', () {
+    ClassDashFigures of(List<BoardLevel> levels) => ClassDashFigures.of(
+      ClassesBoard(
+        academicYearId: 'y',
+        cycles: [
+          BoardCycle(
+            family: CycleFamily.maternelle,
+            name: 'Maternelle',
+            levels: levels,
+          ),
+        ],
+      ),
+    );
+
+    test('filles et garçons font toujours 100 %', () {
+      for (var total = 1; total <= 60; total++) {
+        for (var girls = 0; girls <= total; girls++) {
+          final load = ClassLoad(girls: girls, boys: total - girls);
+          expect(load.girlsPercent + load.boysPercent, 100);
+        }
+      }
+      expect(const ClassLoad().boysPercent, 0);
+      expect(const ClassLoad(girls: 1, boys: 1, others: 2).boysPercent, 25);
+    });
+
+    test('« Maternelle 1 » et « Maternelle 2 » restent distinctes', () {
+      final f = of([
+        levelOf('l1', 'Maternelle 1', [classOf('a', 'M1', girls: 1)]),
+        levelOf('l2', 'Maternelle 2', [classOf('b', 'M2', girls: 1)]),
+      ]);
+      expect(
+        [for (final r in f.rows) ClassDashLabel.of(r)],
+        ['Maternelle 1', 'Maternelle 2'],
+      );
+    });
+
+    test('une classe nommée comme son code ne le double pas', () {
+      final named = classOf('a', 'P1');
+      final lettered = classOf('b', '1ère primaire B');
+      final level = levelOf('l', '1ère', [named, lettered], code: 'P1');
+      expect(level.codeOf(named), isNull);
+      expect(level.codeOf(lettered), 'P1B');
     });
   });
 }

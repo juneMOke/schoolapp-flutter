@@ -108,4 +108,24 @@ void main() {
     expect(cubit.state.question.page, 1);
     expect(cubit.state.isCurrentYear, isFalse);
   });
+
+  test('« vs l’an dernier » se redemande tant qu’il manque (TB3)', () async {
+    final years = FakeYears(students: null);
+    final cubit = ClassesDashCubit(years);
+    addTearDown(cubit.close);
+    await cubit.loadYears('ay-1');
+    years.students = 297;
+    await cubit.retryLastYear();
+    await cubit.retryLastYear();
+    expect(cubit.state.lastYearStudents, 297);
+    expect(years.asked, ['ay-0', 'ay-0']);
+  });
+
+  test('sans année passée, une année inconnue est écartée', () async {
+    final cubit = ClassesDashCubit(FakeYears(years: const []));
+    addTearDown(cubit.close);
+    await cubit.loadYears('ay-1');
+    cubit.applyLocation({ClassesDashCubit.yearParam: 'autre'});
+    expect(cubit.state.yearId, isNull);
+  });
 }

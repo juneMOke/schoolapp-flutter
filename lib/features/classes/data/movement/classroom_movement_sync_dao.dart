@@ -45,8 +45,9 @@ class ClassroomMovementSyncDao {
           movementId,
           studentId: studentId,
         );
-        await txn.delete(
+        await txn.update(
           _lines,
+          {'outcome': MovementLine.enrollmentRefused},
           where: 'movement_id = ? AND student_id = ?',
           whereArgs: [movementId, studentId],
         );
@@ -190,13 +191,16 @@ class ClassroomMovementSyncDao {
     int nowMs,
   ) async {
     final keys = [movement.id, line.studentId];
+    final asked = _line(movement, line)?.to;
     // La réponse fait foi : la copie gardée par une annulation ne sert plus.
     await txn.insert(_lines, {
       'movement_id': movement.id,
       'student_id': line.studentId,
       'from_classroom_id': line.from ?? _line(movement, line)?.from,
       'to_classroom_id': line.to ?? _line(movement, line)?.to,
-      'outcome': line.reason ?? MovementLine.applied,
+      'outcome': asked != null && line.membership?.classroomId == asked
+          ? MovementLine.applied
+          : line.reason ?? MovementLine.applied,
     }, conflictAlgorithm: ConflictAlgorithm.replace);
     // Un geste plus ancien, resté en file ou refusé, ne masque plus la réponse.
     await txn.delete(
