@@ -25426,7 +25426,7 @@ abstract class AppLocalizations {
   /// No description provided for @clsListExportPages.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{A single one-page document.} other{One document, one page per class ({count} pages).}}'**
+  /// **'{count, plural, =1{A single document.} other{A single document for {count} classes; each class starts a page.}}'**
   String clsListExportPages(int count);
 
   /// No description provided for @clsListExportSheets.
@@ -25630,7 +25630,7 @@ abstract class AppLocalizations {
   /// No description provided for @clsListHeld.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{Download on hold: 1 student of these classes is still waiting for their class change to reach the server.} other{Download on hold: {count} students of these classes are still waiting for their class change to reach the server.}} The document will be available once it is done: it must match the screen.'**
+  /// **'{count, plural, =1{Download held: 1 student of these classes has a change that has not reached the server yet.} other{Download held: {count} students of these classes have a change that has not reached the server yet.}} The document will be possible as soon as it is done: it must say what the screen shows.'**
   String clsListHeld(int count);
 
   /// No description provided for @clsListFailForbidden.
@@ -25866,6 +25866,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The server refused a movement: the students are back in their class.'**
   String get clsListRefusedAll;
+
+  /// No description provided for @clsListHeldForeign.
+  ///
+  /// In en, this message translates to:
+  /// **'Download held: changes made with another account are still waiting on this device ({classes}). That account must sign in here again to send them.'**
+  String clsListHeldForeign(String classes);
+
+  /// No description provided for @clsListFailTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not answer in time. Try again in a moment.'**
+  String get clsListFailTimeout;
+
+  /// No description provided for @clsListCancelWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop waiting'**
+  String get clsListCancelWait;
+
+  /// No description provided for @clsListListChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: the list changed while sending. The document says what the server kept.'**
+  String clsListListChanged(String name);
+
+  /// No description provided for @clsListReady.
+  ///
+  /// In en, this message translates to:
+  /// **'List ready: {name}'**
+  String clsListReady(String name);
+
+  /// No description provided for @clsListOpenFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get clsListOpenFile;
+
+  /// No description provided for @clsListOneAtATime.
+  ///
+  /// In en, this message translates to:
+  /// **'A document is already being prepared. Wait until it is ready.'**
+  String get clsListOneAtATime;
+
+  /// No description provided for @clsListStudentMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'This student is no longer in a class: the list has just changed.'**
+  String get clsListStudentMoved;
+
+  /// No description provided for @clsListHomeroomTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not answer in time. The classes are being read again: check the homeroom teacher before trying again.'**
+  String get clsListHomeroomTimeout;
+
+  /// No description provided for @clsListHomeroomGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This class or this teacher no longer exists on the server. The classes are being read again.'**
+  String get clsListHomeroomGone;
+
+  /// No description provided for @clsListHomeroomReadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The teachers could not be read. Try again.'**
+  String get clsListHomeroomReadFailed;
+
+  /// No description provided for @clsListHomeroomReadGone.
+  ///
+  /// In en, this message translates to:
+  /// **'The teachers\' file cannot be found on the server.'**
+  String get clsListHomeroomReadGone;
 
   /// No description provided for @clsListOpened.
   ///

@@ -1,23 +1,22 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/documents/printable_document.dart';
 import 'package:school_app_flutter/core/components/motion/et_popin_route.dart';
 import 'package:school_app_flutter/core/components/popins/kuba_button.dart';
 import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/classes/domain/board/classes_board.dart';
 import 'package:school_app_flutter/features/classes/domain/lists/class_list_request.dart';
-import 'package:school_app_flutter/features/classes/domain/lists/class_lists_repository.dart';
+import 'package:school_app_flutter/features/classes/presentation/board/classes_board_cubit.dart';
+import 'package:school_app_flutter/features/classes/presentation/lists/common/board_lookup.dart';
 import 'package:school_app_flutter/features/classes/presentation/lists/common/lists_env.dart';
 import 'package:school_app_flutter/features/classes/presentation/lists/export/export_options.dart';
 import 'package:school_app_flutter/features/classes/presentation/lists/export/export_preview.dart';
+import 'package:school_app_flutter/features/classes/presentation/lists/export/export_problem.dart';
 import 'package:school_app_flutter/features/classes/presentation/lists/export/lists_download.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -26,16 +25,19 @@ class ExportScope {
   /// « Primaire », « 1ère primaire A », « Toute l'école ».
   final String name;
 
-  /// Dans l'ordre affiché : celui des pages et des onglets.
-  final List<BoardClass> classes;
+  /// Dans l'ordre affiché : celui des pages et des onglets. Des identifiants
+  /// seulement : la fenêtre lit les classes telles qu'elles sont, pas telles
+  /// qu'elles étaient à l'ouverture.
+  final List<String> classroomIds;
 
-  const ExportScope(this.name, this.classes);
+  const ExportScope(this.name, this.classroomIds);
 }
 
 typedef ExportResult = ({
   PrintableDocument document,
   String name,
   ClassListFormat format,
+  bool changed,
 });
 
 /// « Télécharger la liste » : les options et l'aperçu côte à côte ; en
@@ -61,7 +63,10 @@ class ExportPopin extends StatefulWidget {
     required ExportSchool school,
   }) => showKubaPopin<ExportResult>(
     context,
-    ExportPopin(env: env, scopes: scopes, school: school),
+    BlocProvider.value(
+      value: context.read<ClassesBoardCubit>(),
+      child: ExportPopin(env: env, scopes: scopes, school: school),
+    ),
   );
 
   @override
@@ -72,14 +77,21 @@ class _ExportPopinState extends State<ExportPopin> {
   late var _options = ClassListOptions.initial(personal: widget.env.personal);
   var _scope = 0;
   var _previewing = false;
-  var _busy = false;
   String? _problem;
+
+  /// Le téléchargement en cours, et de quoi l'abandonner.
+  ClassListCancel? _running;
 
   /// Un autre document occupe le serveur : le bouton propose de réessayer.
   var _serverBusy = false;
 
-  ExportScope get _chosen => widget.scopes[_scope];
-  List<BoardClass> get _classes => _options.printable(_chosen.classes);
+  bool get _busy => _running != null;
+
+  @override
+  void dispose() {
+    _running?.ask();
+    super.dispose();
+  }
 
   void _change(VoidCallback change) => setState(() {
     change();
@@ -87,41 +99,54 @@ class _ExportPopinState extends State<ExportPopin> {
     _serverBusy = false;
   });
 
+  /// Rend la main tout de suite ; ce qui est déjà parti du serveur se perd.
+  void _stopWaiting() {
+    _running?.ask();
+    setState(() => _running = null);
+  }
+
+  List<BoardClass> _printable(ClassesBoard? board) => _options.printable(
+    board?.classesOf(widget.scopes[_scope].classroomIds) ?? const [],
+  );
+
   Future<void> _download() async {
     if (_busy) return;
     final l10n = AppLocalizations.of(context)!;
-    final classes = _classes;
+    final boards = context.read<ClassesBoardCubit>();
+    final classes = _printable(boards.state.board);
     final blocked = ListsDownload.obstacle(context, l10n, classes.length);
     if (blocked != null) {
       setState(() => _problem = blocked);
       return;
     }
+    final running = ClassListCancel();
     setState(() {
-      _busy = true;
+      _running = running;
       _problem = null;
       _serverBusy = false;
     });
-    final result = await getIt<ClassListsRepository>().download(
-      ClassListRequest(
-        academicYearId: widget.env.academicYearId,
-        classroomIds: [for (final c in classes) c.id],
-        options: _options,
-      ),
+    final (:result, :changed) = await ListsDownload.fetch(
+      boards,
+      widget.env,
+      [for (final c in classes) c.id],
+      _options,
+      cancel: running,
     );
-    if (!mounted) return;
+    if (!mounted || running.isAsked) return;
     result.fold(
       (failure) => setState(() {
-        _busy = false;
-        _problem = ListsDownload.message(l10n, failure);
+        _running = null;
+        _problem = ListsDownload.message(l10n, failure, boards.state.board);
         _serverBusy = failure is TooManyRequestsFailure;
       }),
       (document) {
         // Libérée avant de se fermer : verrouillée, elle refuserait.
-        setState(() => _busy = false);
+        setState(() => _running = null);
         Navigator.of(context).pop((
           document: document,
-          name: _chosen.name,
+          name: widget.scopes[_scope].name,
           format: _options.format,
+          changed: changed,
         ));
       },
     );
@@ -130,14 +155,21 @@ class _ExportPopinState extends State<ExportPopin> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final classes = _classes;
+    final board = context.watch<ClassesBoardCubit>().state.board;
+    final classes = _printable(board);
     final students = classes.fold(
       0,
       (sum, c) => sum + _options.rowsOf(c).length,
     );
     final options = ExportOptionsForm(
       env: widget.env,
-      scopes: widget.scopes,
+      scopes: [
+        for (final s in widget.scopes)
+          (
+            name: s.name,
+            classes: board?.classesOf(s.classroomIds) ?? const <BoardClass>[],
+          ),
+      ],
       scope: _scope,
       options: _options,
       pages: classes.length,
@@ -152,7 +184,9 @@ class _ExportPopinState extends State<ExportPopin> {
     );
     final narrow = ListsEnv.isNarrow(context);
     return KubaPopin(
-      overtitle: l10n.clsListExportFor(_chosen.name, students).toUpperCase(),
+      overtitle: l10n
+          .clsListExportFor(widget.scopes[_scope].name, students)
+          .toUpperCase(),
       title: l10n.clsListExportTitle,
       width: AppDimensions.clsListPopinExport,
       locked: _busy,
@@ -181,22 +215,28 @@ class _ExportPopinState extends State<ExportPopin> {
                       ? l10n.clsListOfflineDownload
                       : null)
               case final problem?)
-            _Problem(problem),
+            ExportProblem(problem),
         ],
       ),
       actions: [
-        if (narrow && _previewing)
+        if (_busy)
+          KubaButton(
+            label: l10n.clsListCancelWait,
+            tone: KubaButtonTone.outline,
+            onPressed: _stopWaiting,
+          )
+        else if (narrow && _previewing)
           KubaButton(
             label: l10n.clsListPreviousStep,
             icon: Icons.arrow_back,
             tone: KubaButtonTone.outline,
-            onPressed: _busy ? null : () => setState(() => _previewing = false),
+            onPressed: () => setState(() => _previewing = false),
           )
         else
           KubaButton(
             label: l10n.clsListCancel,
             tone: KubaButtonTone.outline,
-            onPressed: _busy ? null : () => Navigator.of(context).pop(),
+            onPressed: () => Navigator.of(context).pop(),
           ),
         if (narrow && !_previewing)
           KubaButton(
@@ -220,43 +260,4 @@ class _ExportPopinState extends State<ExportPopin> {
       ],
     );
   }
-}
-
-/// Pourquoi le document n'est pas parti ; dit aussi au lecteur d'écran.
-class _Problem extends StatelessWidget {
-  final String text;
-
-  const _Problem(this.text);
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    liveRegion: true,
-    child: Container(
-      padding: const EdgeInsets.all(AppSpacing.md),
-      decoration: BoxDecoration(
-        color: AppColors.clsListWaitingFill,
-        borderRadius: AppRadius.brMd,
-        border: Border.all(color: AppColors.orDoux),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: AppSpacing.sm,
-        children: [
-          const Icon(
-            Icons.info_outline,
-            size: AppDimensions.hrInsightIconSize,
-            color: AppColors.clsListWaitingInk,
-          ),
-          Expanded(
-            child: Text(
-              text,
-              style: AppTypography.bodySmall.copyWith(
-                color: AppColors.financeInk,
-              ),
-            ),
-          ),
-        ],
-      ),
-    ),
-  );
 }

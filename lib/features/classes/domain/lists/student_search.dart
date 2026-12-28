@@ -37,7 +37,7 @@ abstract final class StudentSearch {
     required bool withPhone,
   }) {
     if (text.trim().isEmpty) return true;
-    if (SearchNormalizationHelper.containsAllWords([
+    if (hasAllWords([
       student.lastName,
       student.surname,
       student.firstName,
@@ -47,6 +47,38 @@ abstract final class StudentSearch {
     }
     return withPhone && _phoneMatches(student.guardian?.phone, text);
   }
+
+  /// Chaque mot de [text] est-il dans l'un des [fields] ? Sans égard à la
+  /// casse, aux accents ni aux apostrophes : « ngoyi » trouve « N'GOYI ».
+  static bool hasAllWords(Iterable<String?> fields, String text) {
+    final haystack = _fold(fields.whereType<String>().join(' '));
+    return _wordsOf(text).every(haystack.contains);
+  }
+
+  static List<String> _wordsOf(String text) => [
+    for (final word in _fold(text).split(RegExp(r'\s+')))
+      if (word.isNotEmpty) word,
+  ];
+
+  static final _mark = RegExp(r'\p{M}', unicode: true);
+
+  /// Droite, courbe, retournée, accent grave ou aigu, lettre modificative.
+  static final _apostrophe = RegExp("['’‘‛`´ʼʻ′]");
+
+  /// Les lettres composées que le repli partagé ne connaît pas : les tons des
+  /// langues du pays et quelques noms étrangers.
+  static const _composed = 'āăąǎēĕėęěīĭįǐōŏőǒūŭůűǔńňǹḿćčśšźžż';
+  static const _plain = 'aaaaeeeeeiiiioooouuuuunnnmccsszzz';
+
+  /// Le repli de la recherche, plus large que celui du tri, qui doit rester
+  /// l'ordre partagé avec le serveur.
+  static String _fold(String value) =>
+      SearchNormalizationHelper.normalize(
+        value,
+      ).replaceAll(_mark, '').replaceAll(_apostrophe, '').split('').map((char) {
+        final at = _composed.indexOf(char);
+        return at < 0 ? char : _plain[at];
+      }).join();
 
   static bool _phoneMatches(String? phone, String text) {
     if (phone == null || !_phoneLike.hasMatch(text.trim())) return false;
@@ -58,31 +90,46 @@ abstract final class StudentSearch {
         '0${PhoneNumberFormat.nationalPartOf(phone)}'.contains(typed);
   }
 
+  static Iterable<StudentHit> _everyone(ClassesBoard board) sync* {
+    for (final cycle in board.cycles) {
+      for (final level in cycle.levels) {
+        for (final classroom in level.classes) {
+          for (final student in classroom.students) {
+            yield StudentHit(
+              student: student,
+              cycle: cycle,
+              level: level,
+              classroom: classroom,
+            );
+          }
+        }
+        for (final student in level.unplaced) {
+          yield StudentHit(student: student, cycle: cycle, level: level);
+        }
+      }
+    }
+  }
+
+  /// Où est cet élève dans [board] ; nul s'il n'y est plus.
+  static StudentHit? locate(ClassesBoard board, String studentId) {
+    for (final hit in _everyone(board)) {
+      if (hit.student.id == studentId) return hit;
+    }
+    return null;
+  }
+
   /// Tous les élèves de l'école qui répondent à [text], par ordre de nom.
   static List<StudentHit> inSchool(
     ClassesBoard board,
     String text, {
     required bool withPhone,
   }) {
-    if (text.trim().isEmpty) return const [];
-    final hits = <StudentHit>[
-      for (final cycle in board.cycles)
-        for (final level in cycle.levels) ...[
-          for (final classroom in level.classes)
-            for (final student in classroom.students)
-              if (matches(student, text, withPhone: withPhone))
-                StudentHit(
-                  student: student,
-                  cycle: cycle,
-                  level: level,
-                  classroom: classroom,
-                ),
-          for (final student in level.unplaced)
-            if (matches(student, text, withPhone: withPhone))
-              StudentHit(student: student, cycle: cycle, level: level),
-        ],
-    ];
-    return hits..sort((a, b) => byName(a.student, b.student));
+    // Une apostrophe seule ne cherche rien.
+    if (_wordsOf(text).isEmpty) return const [];
+    return [
+      for (final hit in _everyone(board))
+        if (matches(hit.student, text, withPhone: withPhone)) hit,
+    ]..sort((a, b) => byName(a.student, b.student));
   }
 
   static final Comparator<BoardStudent> byName = PersonNameComparator.by(
@@ -99,18 +146,13 @@ abstract final class StudentSearch {
     final origin = <int>[];
     for (var i = 0; i < source.length; i++) {
       final char = source[i];
-      final plain = char.trim().isEmpty
-          ? ' '
-          : SearchNormalizationHelper.normalize(char);
+      final plain = char.trim().isEmpty ? ' ' : _fold(char);
       folded.write(plain);
       origin.addAll(List.filled(plain.length, i));
     }
     final haystack = folded.toString();
     final hit = List.filled(source.length, false);
-    final words = SearchNormalizationHelper.normalize(
-      text,
-    ).split(RegExp(r'\s+')).where((word) => word.isNotEmpty);
-    for (final word in words) {
+    for (final word in _wordsOf(text)) {
       for (
         var at = haystack.indexOf(word);
         at >= 0;
@@ -118,6 +160,10 @@ abstract final class StudentSearch {
       ) {
         hit.fillRange(origin[at], origin[at + word.length - 1] + 1, true);
       }
+    }
+    // Un accent décomposé suit sa lettre.
+    for (var i = 1; i < hit.length; i++) {
+      if (hit[i - 1] && _mark.hasMatch(source[i])) hit[i] = true;
     }
     final ranges = <(int, int)>[];
     for (var i = 0; i < hit.length; i++) {

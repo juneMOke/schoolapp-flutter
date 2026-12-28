@@ -12,6 +12,9 @@ class HomeroomState extends Equatable {
 
   /// L'échec de l'enregistrement ; les enseignants restent à l'écran.
   final Failure? saveFailure;
+
+  /// Le choix que [saveFailure] a laissé en suspens ; nul : le retrait.
+  final String? tried;
   final bool saving;
   final bool saved;
 
@@ -19,12 +22,27 @@ class HomeroomState extends Equatable {
     this.teachers,
     this.failure,
     this.saveFailure,
+    this.tried,
     this.saving = false,
     this.saved = false,
   });
 
+  /// Le serveur a peut-être enregistré : la classe relue le dira.
+  bool get unsure =>
+      saveFailure is UncertainOutcomeFailure || saveFailure is ServerFailure;
+
+  /// La classe ou l'enseignant n'existe plus : redemander n'y changera rien.
+  bool get gone => saveFailure is NotFoundFailure;
+
   @override
-  List<Object?> get props => [teachers, failure, saveFailure, saving, saved];
+  List<Object?> get props => [
+    teachers,
+    failure,
+    saveFailure,
+    tried,
+    saving,
+    saved,
+  ];
 }
 
 /// Le choix du titulaire, en ligne de bout en bout.
@@ -53,7 +71,11 @@ class HomeroomCubit extends Cubit<HomeroomState> {
     if (isClosed) return;
     emit(
       done.fold(
-        (failure) => HomeroomState(teachers: teachers, saveFailure: failure),
+        (failure) => HomeroomState(
+          teachers: teachers,
+          saveFailure: failure,
+          tried: teacherId,
+        ),
         (_) => HomeroomState(teachers: teachers, saved: true),
       ),
     );

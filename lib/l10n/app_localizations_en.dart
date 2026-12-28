@@ -16569,8 +16569,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'One document, one page per class ($count pages).',
-      one: 'A single one-page document.',
+      other: 'A single document for $count classes; each class starts a page.',
+      one: 'A single document.',
     );
     return '$_temp0';
   }
@@ -16715,11 +16715,11 @@ class AppLocalizationsEn extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          'Download on hold: $count students of these classes are still waiting for their class change to reach the server.',
+          'Download held: $count students of these classes have a change that has not reached the server yet.',
       one:
-          'Download on hold: 1 student of these classes is still waiting for their class change to reach the server.',
+          'Download held: 1 student of these classes has a change that has not reached the server yet.',
     );
-    return '$_temp0 The document will be available once it is done: it must match the screen.';
+    return '$_temp0 The document will be possible as soon as it is done: it must say what the screen shows.';
   }
 
   @override
@@ -16867,6 +16867,55 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get clsListRefusedAll =>
       'The server refused a movement: the students are back in their class.';
+
+  @override
+  String clsListHeldForeign(String classes) {
+    return 'Download held: changes made with another account are still waiting on this device ($classes). That account must sign in here again to send them.';
+  }
+
+  @override
+  String get clsListFailTimeout =>
+      'The server did not answer in time. Try again in a moment.';
+
+  @override
+  String get clsListCancelWait => 'Stop waiting';
+
+  @override
+  String clsListListChanged(String name) {
+    return '$name: the list changed while sending. The document says what the server kept.';
+  }
+
+  @override
+  String clsListReady(String name) {
+    return 'List ready: $name';
+  }
+
+  @override
+  String get clsListOpenFile => 'Open';
+
+  @override
+  String get clsListOneAtATime =>
+      'A document is already being prepared. Wait until it is ready.';
+
+  @override
+  String get clsListStudentMoved =>
+      'This student is no longer in a class: the list has just changed.';
+
+  @override
+  String get clsListHomeroomTimeout =>
+      'The server did not answer in time. The classes are being read again: check the homeroom teacher before trying again.';
+
+  @override
+  String get clsListHomeroomGone =>
+      'This class or this teacher no longer exists on the server. The classes are being read again.';
+
+  @override
+  String get clsListHomeroomReadFailed =>
+      'The teachers could not be read. Try again.';
+
+  @override
+  String get clsListHomeroomReadGone =>
+      'The teachers\' file cannot be found on the server.';
 
   @override
   String clsListOpened(String name) {

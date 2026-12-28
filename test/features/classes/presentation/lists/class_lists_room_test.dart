@@ -173,7 +173,7 @@ void main() {
       await h.pump(tester);
       await h.tap(tester, find.text('Primaire').first);
       await h.tap(tester, find.text('Télécharger tout le cycle'));
-      expect(find.textContaining('(2 pages)'), findsOneWidget);
+      expect(find.textContaining('pour 2 classes'), findsOneWidget);
       await h.tap(tester, find.text("Toute l'école"));
       await h.tap(tester, find.text('Télécharger le PDF'));
       expect(h.lists.requests.single.classroomIds, ['m1-A', 'p1-A', 'p1-C']);

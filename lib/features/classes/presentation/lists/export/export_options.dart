@@ -6,16 +6,19 @@ import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
+import 'package:school_app_flutter/features/classes/domain/board/classes_board.dart';
 import 'package:school_app_flutter/features/classes/domain/lists/class_list_request.dart';
 import 'package:school_app_flutter/features/classes/presentation/lists/common/lists_env.dart';
 import 'package:school_app_flutter/features/classes/presentation/lists/common/lists_rail.dart';
-import 'package:school_app_flutter/features/classes/presentation/lists/export/export_popin.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
+
+/// Un contenu possible et ses classes, telles que la tablette les connaît.
+typedef ExportChoice = ({String name, List<BoardClass> classes});
 
 /// Contenu, format, modèle, colonnes, ordre et désactivés.
 class ExportOptionsForm extends StatelessWidget {
   final ListsEnv env;
-  final List<ExportScope> scopes;
+  final List<ExportChoice> scopes;
   final int scope;
   final ClassListOptions options;
   final int pages;

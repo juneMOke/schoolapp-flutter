@@ -3965,7 +3965,6 @@ class AppDimensions {
   static const double clsListModelIcon = 32.0;
   static const double clsListPaperWidth = 340.0;
   static const double clsListPaperRatio = 1.4142;
-  static const int clsListPaperRows = 32;
   static const double clsListPaperRow = 11.6;
   static const double clsListPaperText = 6.0;
   static const double clsListPaperTitle = 11.0;

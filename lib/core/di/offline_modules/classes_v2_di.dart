@@ -16,6 +16,7 @@ import 'package:school_app_flutter/features/classes/data/board/classes_past_year
 import 'package:school_app_flutter/features/classes/data/dashboard/class_dash_years_impl.dart';
 import 'package:school_app_flutter/features/classes/data/datasources/offline/classroom_member_pull_api.dart';
 import 'package:school_app_flutter/features/classes/data/datasources/offline/classroom_pull_api.dart';
+import 'package:school_app_flutter/features/classes/data/lists/class_homeroom_dao.dart';
 import 'package:school_app_flutter/features/classes/data/lists/class_lists_api.dart';
 import 'package:school_app_flutter/features/classes/data/lists/class_lists_pending_dao.dart';
 import 'package:school_app_flutter/features/classes/data/lists/class_lists_repository_impl.dart';
@@ -106,7 +107,9 @@ void registerClassesV2(GetIt getIt) {
       () => ClassListsRepositoryImpl(
         api: ClassListsApi(getIt<Dio>(), requiredAuth),
         pending: ClassListsPendingDao(getIt<Database>()),
+        homeroom: ClassHomeroomDao(getIt<Database>()),
         engine: getIt<SyncEngine>(),
+        currentUser: getIt<CurrentUserContext>(),
       ),
     )
     ..registerFactory(ClassListsCubit.new)

@@ -93,7 +93,7 @@ class ExportPreview extends StatelessWidget {
                 )
               : AnimatedSwitcher(
                   duration: still ? Duration.zero : AppMotion.medium,
-                  child: _document(l10n, classes.first),
+                  child: _document(classes.first),
                 ),
         ),
       ],
@@ -102,14 +102,14 @@ class ExportPreview extends StatelessWidget {
 
   /// Une image du document : elle garde ses proportions quel que soit le
   /// réglage de texte de l'appareil, et le lecteur d'écran la résume.
-  Widget _document(AppLocalizations l10n, BoardClass classroom) {
-    final table = PreviewTable.of(l10n, options, classroom);
+  Widget _document(BoardClass classroom) {
+    final table = PreviewTable.of(options, classroom);
     return Semantics(
       key: ValueKey((options, classroom.id)),
       image: true,
       label:
           '${table.title}, ${classroom.name}, '
-          '${l10n.clsListDocTotal(table.rows.length)}',
+          '${PreviewTable.words.clsListDocTotal(table.rows.length)}',
       excludeSemantics: true,
       child: MediaQuery.withNoTextScaling(
         child: FittedBox(

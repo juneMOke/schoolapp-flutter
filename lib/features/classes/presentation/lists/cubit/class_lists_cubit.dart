@@ -12,8 +12,8 @@ class RosterFocus {
 
 /// Où en est la page : le choix de l'accueil, ou la classe ouverte.
 class ClassListsState extends Equatable {
-  /// `null` : le premier cycle de l'école.
-  final CycleFamily? cycle;
+  /// L'identifiant du cycle ; `null` : le premier de l'école.
+  final String? cycleId;
 
   /// `null` : tous les niveaux du cycle.
   final String? levelId;
@@ -27,7 +27,7 @@ class ClassListsState extends Equatable {
   final bool forward;
 
   const ClassListsState({
-    this.cycle,
+    this.cycleId,
     this.levelId,
     this.classId,
     this.query = const RosterQuery(),
@@ -36,7 +36,7 @@ class ClassListsState extends Equatable {
   });
 
   @override
-  List<Object?> get props => [cycle, levelId, classId, query, focus, forward];
+  List<Object?> get props => [cycleId, levelId, classId, query, focus, forward];
 }
 
 /// Tient ce que l'adresse retient : cycle, niveau, classe, filtres et page.
@@ -45,13 +45,13 @@ class ClassListsCubit extends Cubit<ClassListsState> {
 
   /// Pose tout l'état lu dans l'adresse.
   void restore({
-    CycleFamily? cycle,
+    String? cycleId,
     String? levelId,
     String? classId,
     RosterQuery query = const RosterQuery(),
   }) => emit(
     ClassListsState(
-      cycle: cycle,
+      cycleId: cycleId,
       levelId: levelId,
       classId: classId,
       query: query,
@@ -59,14 +59,14 @@ class ClassListsCubit extends Cubit<ClassListsState> {
     ),
   );
 
-  void pickCycle(CycleFamily cycle) => emit(ClassListsState(cycle: cycle));
+  void pickCycle(String cycleId) => emit(ClassListsState(cycleId: cycleId));
 
-  void pickLevel(CycleFamily cycle, String? levelId) =>
-      emit(ClassListsState(cycle: cycle, levelId: levelId));
+  void pickLevel(String cycleId, String? levelId) =>
+      emit(ClassListsState(cycleId: cycleId, levelId: levelId));
 
   void openClass(String classId, {bool forward = true}) => emit(
     ClassListsState(
-      cycle: state.cycle,
+      cycleId: state.cycleId,
       levelId: state.levelId,
       classId: classId,
       forward: forward,
@@ -79,7 +79,7 @@ class ClassListsCubit extends Cubit<ClassListsState> {
     final query = RosterQuery(includeSuspended: student.isSuspended);
     emit(
       ClassListsState(
-        cycle: state.cycle,
+        cycleId: state.cycleId,
         levelId: state.levelId,
         classId: classroom.id,
         query: query.copyWith(
@@ -91,12 +91,16 @@ class ClassListsCubit extends Cubit<ClassListsState> {
   }
 
   void back() => emit(
-    ClassListsState(cycle: state.cycle, levelId: state.levelId, forward: false),
+    ClassListsState(
+      cycleId: state.cycleId,
+      levelId: state.levelId,
+      forward: false,
+    ),
   );
 
   void show(RosterQuery query) => emit(
     ClassListsState(
-      cycle: state.cycle,
+      cycleId: state.cycleId,
       levelId: state.levelId,
       classId: state.classId,
       query: query,

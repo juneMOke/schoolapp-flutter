@@ -78,7 +78,11 @@ class FakeBoards implements ClassesBoardRepository {
 
 class FakeLists implements ClassListsRepository {
   final requests = <ClassListRequest>[];
+  final cancels = <ClassListCancel?>[];
   final homerooms = <(String, String?)>[];
+
+  /// Ce que l'envoi de la file change avant le document.
+  void Function()? onSent;
 
   /// Retient la réponse, pour voir l'attente.
   Completer<void>? gate;
@@ -103,10 +107,13 @@ class FakeLists implements ClassListsRepository {
 
   @override
   Future<Either<Failure, PrintableDocument>> download(
-    ClassListRequest request,
-  ) async {
+    ClassListRequest request, {
+    ClassListCancel? cancel,
+  }) async {
     requests.add(request);
+    cancels.add(cancel);
     await gate?.future;
+    onSent?.call();
     return document;
   }
 
@@ -162,6 +169,7 @@ class ListsHarness {
     SyncStatus network = SyncStatus.synced,
     ClassroomStatus sync = ClassroomStatus.success,
     String? at,
+    Locale locale = const Locale('fr'),
   }) async {
     if (size != null) {
       tester.view.devicePixelRatio = 1;
@@ -233,14 +241,14 @@ class ListsHarness {
         ? MaterialApp(
             debugShowCheckedModeBanner: false,
             theme: AppTheme.light,
-            locale: const Locale('fr'),
+            locale: locale,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: page,
           )
         : MaterialApp.router(
             theme: AppTheme.light,
-            locale: const Locale('fr'),
+            locale: locale,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             routerConfig: router = GoRouter(

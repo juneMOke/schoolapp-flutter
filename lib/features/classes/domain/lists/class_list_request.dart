@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/classes/domain/board/class_gender.dart';
@@ -161,14 +163,38 @@ class ClassListRequest extends Equatable {
   List<Object?> get props => [academicYearId, classroomIds, options];
 }
 
-/// Des mouvements de ces classes ne sont pas encore partis : le document du
+/// Des changements de ces classes ne sont pas encore partis : le document du
 /// serveur ne dirait pas ce que l'écran montre.
 class ClassListHeldFailure extends Failure {
+  /// Les élèves dont ce compte enverra le changement.
   final int students;
 
-  const ClassListHeldFailure(this.students)
-    : super('Mouvements en attente dans les classes choisies');
+  /// Les classes où un autre compte a laissé un changement : lui seul peut
+  /// l'envoyer, en se reconnectant ici.
+  final List<String> foreignClassroomIds;
+
+  const ClassListHeldFailure(
+    this.students, {
+    this.foreignClassroomIds = const [],
+  }) : super('Changements en attente dans les classes choisies');
 
   @override
-  List<Object?> get props => [...super.props, students];
+  List<Object?> get props => [...super.props, students, foreignClassroomIds];
+}
+
+/// La personne n'a plus voulu attendre : rien à annoncer.
+class ClassListCancelledFailure extends Failure {
+  const ClassListCancelledFailure() : super('Téléchargement abandonné');
+}
+
+/// De quoi abandonner un téléchargement en cours.
+class ClassListCancel {
+  final _asked = Completer<void>();
+
+  bool get isAsked => _asked.isCompleted;
+  Future<void> get asked => _asked.future;
+
+  void ask() {
+    if (!isAsked) _asked.complete();
+  }
 }

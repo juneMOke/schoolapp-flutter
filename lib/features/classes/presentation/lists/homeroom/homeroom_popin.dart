@@ -5,219 +5,211 @@ import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
-import 'package:school_app_flutter/core/helpers/person_name_format.dart';
-import 'package:school_app_flutter/core/helpers/search_normalization_helper.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_list_skeleton.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
 import 'package:school_app_flutter/features/classes/domain/board/classes_board.dart';
 import 'package:school_app_flutter/features/classes/domain/lists/class_lists_repository.dart';
+import 'package:school_app_flutter/features/classes/presentation/board/classes_board_cubit.dart';
+import 'package:school_app_flutter/features/classes/presentation/lists/common/board_lookup.dart';
 import 'package:school_app_flutter/features/classes/presentation/lists/cubit/homeroom_cubit.dart';
+import 'package:school_app_flutter/features/classes/presentation/lists/homeroom/homeroom_choices.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Le titulaire d'une classe : un enseignant de l'école, ou personne. Rend le
 /// message de l'enregistrement, ou rien.
 class HomeroomPopin extends StatefulWidget {
+  /// La classe à l'ouverture ; la fenêtre suit ensuite la lecture courante.
   final BoardClass classroom;
 
-  const HomeroomPopin({super.key, required this.classroom});
+  /// Redemande les classes au serveur, quand sa réponse s'est perdue.
+  final VoidCallback onReread;
 
-  static Future<String?> open(BuildContext context, BoardClass classroom) =>
-      showKubaPopin<String>(
-        context,
-        BlocProvider(
-          create: (_) => getIt<HomeroomCubit>()..load(),
-          child: HomeroomPopin(classroom: classroom),
-        ),
-      );
+  const HomeroomPopin({
+    super.key,
+    required this.classroom,
+    required this.onReread,
+  });
+
+  static Future<String?> open(
+    BuildContext context,
+    BoardClass classroom, {
+    required VoidCallback onReread,
+  }) => showKubaPopin<String>(
+    context,
+    MultiBlocProvider(
+      providers: [
+        BlocProvider.value(value: context.read<ClassesBoardCubit>()),
+        BlocProvider(create: (_) => getIt<HomeroomCubit>()..load()),
+      ],
+      child: HomeroomPopin(classroom: classroom, onReread: onReread),
+    ),
+  );
 
   @override
   State<HomeroomPopin> createState() => _HomeroomPopinState();
 }
 
 class _HomeroomPopinState extends State<HomeroomPopin> {
-  final _search = TextEditingController();
   late String? _chosen = widget.classroom.teacher?.id;
 
-  @override
-  void initState() {
-    super.initState();
-    _search.addListener(() => setState(() {}));
+  /// Une seule fermeture : la classe peut être relue pendant la sortie.
+  bool _closing = false;
+
+  BoardTeacher? _current(ClassesBoardState boards) =>
+      (boards.board?.classById(widget.classroom.id) ?? widget.classroom)
+          .teacher;
+
+  /// L'enseignant en place reste proposé même s'il a quitté le fichier.
+  static List<HomeroomCandidate> _candidates(
+    HomeroomState state,
+    BoardTeacher? current,
+  ) => [
+    if (current != null && !state.teachers!.any((t) => t.id == current.id))
+      HomeroomCandidate(
+        id: current.id,
+        lastName: current.lastName,
+        surname: current.surname,
+        firstName: current.firstName,
+      ),
+    ...state.teachers!,
+  ];
+
+  void _onState(BuildContext context, HomeroomState state) {
+    if (state.saved) return _close(context, _chosen);
+    if (state.unsure || state.gone) widget.onReread();
   }
 
-  @override
-  void dispose() {
-    _search.dispose();
-    super.dispose();
+  /// La réponse s'était perdue, mais la classe relue porte bien ce choix.
+  void _onBoard(BuildContext context, ClassesBoardState boards) {
+    final state = context.read<HomeroomCubit>().state;
+    if (state.unsure && _current(boards)?.id == state.tried) {
+      _close(context, state.tried);
+    }
   }
 
-  static String _name(HomeroomCandidate t) => PersonNameFormat.full(
-    lastName: t.lastName,
-    surname: t.surname,
-    firstName: t.firstName,
-  );
-
-  void _done(BuildContext context, HomeroomState state) {
+  void _close(BuildContext context, String? teacherId) {
+    if (_closing) return;
+    _closing = true;
     final l10n = AppLocalizations.of(context)!;
-    final chosen = [
-      for (final t in state.teachers ?? const <HomeroomCandidate>[])
-        if (t.id == _chosen) t,
-    ].firstOrNull;
+    final chosen = _candidates(
+      context.read<HomeroomCubit>().state,
+      _current(context.read<ClassesBoardCubit>().state),
+    ).where((t) => t.id == teacherId).firstOrNull;
     Navigator.of(context).pop(
       chosen == null
           ? l10n.clsListHomeroomRemoved
-          : l10n.clsListHomeroomSaved(_name(chosen)),
+          : l10n.clsListHomeroomSaved(HomeroomChoices.nameOf(chosen)),
     );
   }
 
-  static String _problem(AppLocalizations l10n, Failure failure) =>
-      switch (failure) {
+  static String? _problem(AppLocalizations l10n, HomeroomState state) =>
+      switch (state.saveFailure ?? state.failure) {
+        null => null,
         UnauthorizedFailure() => l10n.clsListHomeroomDenied,
         NetworkFailure() => l10n.clsListHomeroomOffline,
         InvalidCredentialsFailure() => l10n.clsListErrSessionBody,
+        NotFoundFailure() =>
+          state.gone ? l10n.clsListHomeroomGone : l10n.clsListHomeroomReadGone,
+        _ when state.saveFailure == null => l10n.clsListHomeroomReadFailed,
+        UncertainOutcomeFailure() => l10n.clsListHomeroomTimeout,
         _ => l10n.clsListHomeroomFailed,
       };
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return BlocConsumer<HomeroomCubit, HomeroomState>(
-      listenWhen: (p, c) => !p.saved && c.saved,
-      listener: _done,
-      builder: (context, state) {
-        final cubit = context.read<HomeroomCubit>();
-        final changed = _chosen != widget.classroom.teacher?.id;
-        final ready = state.teachers != null && !state.saving && !state.saved;
-        return KubaPopin(
-          overtitle: widget.classroom.name.toUpperCase(),
-          title: l10n.clsListHomeroomTitle,
-          width: AppDimensions.clsListPopinHomeroom,
-          locked: state.saving,
-          body: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: AppSpacing.md,
-            children: [
-              _content(l10n, state),
-              if (state.saveFailure ?? state.failure case final failure?)
-                Semantics(
-                  liveRegion: true,
-                  child: Text(
-                    _problem(l10n, failure),
-                    style: AppTypography.bodySmall.copyWith(
-                      color: AppColors.error,
+    final current = _current(context.watch<ClassesBoardCubit>().state);
+    return BlocListener<ClassesBoardCubit, ClassesBoardState>(
+      listener: _onBoard,
+      child: BlocConsumer<HomeroomCubit, HomeroomState>(
+        listenWhen: (p, c) => p.saving && !c.saving,
+        listener: _onState,
+        builder: (context, state) {
+          final cubit = context.read<HomeroomCubit>();
+          final failure = state.failure;
+          final ready =
+              state.teachers != null &&
+              !state.saving &&
+              !state.saved &&
+              _chosen != current?.id &&
+              // Refusé pour de bon : il faut choisir quelqu'un d'autre.
+              !(state.gone && state.tried == _chosen);
+          return KubaPopin(
+            overtitle: widget.classroom.name.toUpperCase(),
+            title: l10n.clsListHomeroomTitle,
+            width: AppDimensions.clsListPopinHomeroom,
+            locked: state.saving,
+            body: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: AppSpacing.md,
+              children: [
+                _content(l10n, state, current),
+                if (_problem(l10n, state) case final problem?)
+                  Semantics(
+                    liveRegion: true,
+                    child: Text(
+                      problem,
+                      style: AppTypography.bodySmall.copyWith(
+                        color: AppColors.error,
+                      ),
                     ),
                   ),
+              ],
+            ),
+            actions: [
+              KubaButton(
+                label: l10n.clsListCancel,
+                tone: KubaButtonTone.outline,
+                onPressed: state.saving
+                    ? null
+                    : () => Navigator.of(context).pop(),
+              ),
+              // Un refus est voulu, un fichier absent aussi : redemander n'y
+              // changerait rien.
+              if (failure != null &&
+                  failure is! UnauthorizedFailure &&
+                  failure is! NotFoundFailure)
+                KubaButton(
+                  label: l10n.clsListRetry,
+                  icon: Icons.refresh,
+                  onPressed: cubit.load,
+                )
+              else
+                KubaButton(
+                  label: l10n.clsListHomeroomSave,
+                  busy: state.saving,
+                  quietWhenDisabled: true,
+                  onPressed: ready
+                      ? () => cubit.save(widget.classroom.id, _chosen)
+                      : null,
                 ),
             ],
-          ),
-          actions: [
-            KubaButton(
-              label: l10n.clsListCancel,
-              tone: KubaButtonTone.outline,
-              onPressed: state.saving
-                  ? null
-                  : () => Navigator.of(context).pop(),
-            ),
-            // Un refus est voulu : le redemander ne le changerait pas.
-            if (state.failure != null && state.failure is! UnauthorizedFailure)
-              KubaButton(
-                label: l10n.clsListRetry,
-                icon: Icons.refresh,
-                onPressed: cubit.load,
-              )
-            else
-              KubaButton(
-                label: l10n.clsListHomeroomSave,
-                busy: state.saving,
-                quietWhenDisabled: true,
-                onPressed: ready && changed
-                    ? () => cubit.save(widget.classroom.id, _chosen)
-                    : null,
-              ),
-          ],
-        );
-      },
-    );
-  }
-
-  Widget _content(AppLocalizations l10n, HomeroomState state) {
-    final teachers = state.teachers;
-    if (teachers == null) {
-      return state.failure != null
-          ? const SizedBox.shrink()
-          : EteeloListSkeleton(
-              rowCount: 4,
-              semanticsLabel: l10n.clsListHomeroomLoading,
-            );
-    }
-    final note = AppTypography.bodyMedium.copyWith(
-      color: AppColors.textSecondary,
-    );
-    if (teachers.isEmpty) return Text(l10n.clsListHomeroomNobody, style: note);
-    final wanted = SearchNormalizationHelper.normalize(_search.text);
-    final shown = [
-      for (final t in teachers)
-        if (SearchNormalizationHelper.normalize(_name(t)).contains(wanted)) t,
-    ];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: AppSpacing.sm,
-      children: [
-        EteeloTextInput(
-          label: l10n.clsListHomeroomSearch,
-          controller: _search,
-          capitalization: EteeloTextCapitalization.none,
-        ),
-        if (shown.isEmpty)
-          Text(l10n.clsListHomeroomNone, style: note)
-        else
-          ConstrainedBox(
-            constraints: const BoxConstraints(
-              maxHeight: AppDimensions.clsListTeacherList,
-            ),
-            child: Material(
-              color: AppColors.surfaceRaised,
-              child: ListView(
-                shrinkWrap: true,
-                children: [for (final t in shown) _teacher(t, state.saving)],
-              ),
-            ),
-          ),
-        if (_chosen != null)
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: TextButton.icon(
-              onPressed: state.saving
-                  ? null
-                  : () => setState(() => _chosen = null),
-              style: TextButton.styleFrom(
-                foregroundColor: AppColors.error,
-                minimumSize: const Size.square(AppDimensions.minTouchTarget),
-              ),
-              icon: const Icon(Icons.person_remove_outlined),
-              label: Text(l10n.clsListHomeroomRemove),
-            ),
-          ),
-      ],
-    );
-  }
-
-  Widget _teacher(HomeroomCandidate t, bool saving) {
-    final chosen = t.id == _chosen;
-    return ListTile(
-      selected: chosen,
-      enabled: !saving,
-      selectedTileColor: AppColors.bleuArdoiseSoft,
-      title: Text(
-        _name(t),
-        style: AppTypography.labelLarge.copyWith(color: AppColors.financeInk),
+          );
+        },
       ),
-      trailing: chosen
-          ? const Icon(Icons.check_circle, color: AppColors.bleuArdoise)
-          : null,
-      onTap: () => setState(() => _chosen = t.id),
     );
+  }
+
+  Widget _content(
+    AppLocalizations l10n,
+    HomeroomState state,
+    BoardTeacher? current,
+  ) {
+    if (state.teachers != null) {
+      return HomeroomChoices(
+        teachers: _candidates(state, current),
+        chosen: _chosen,
+        enabled: !state.saving,
+        onChosen: (id) => setState(() => _chosen = id),
+      );
+    }
+    return state.failure != null
+        ? const SizedBox.shrink()
+        : EteeloListSkeleton(
+            rowCount: 4,
+            semanticsLabel: l10n.clsListHomeroomLoading,
+          );
   }
 }
