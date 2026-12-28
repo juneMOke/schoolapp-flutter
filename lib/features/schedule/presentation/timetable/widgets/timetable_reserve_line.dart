@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
-import 'package:school_app_flutter/core/theme/color_mix.dart';
 import 'package:school_app_flutter/core/theme/course_domain_tones.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/timetable/class_timetable.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/edged_panel.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Une ligne de la réserve : poignée (à côté de la grille), nom et
@@ -56,44 +55,15 @@ class ReserveCourseLine extends StatelessWidget {
     final pending = planned == null || planned > placed;
     return Opacity(
       opacity: pending ? 1 : AppDimensions.timetableReserveDoneOpacity,
-      child: Container(
-        constraints: const BoxConstraints(
-          minHeight: AppDimensions.timetableReserveLineMinHeight,
-        ),
-        decoration: BoxDecoration(
-          borderRadius: AppRadius.brMd,
-          border: Border.all(
-            color: pending
-                ? ColorMix.tint(
-                    AppColors.border,
-                    tone.ink,
-                    AppDimensions.timetableLegendBorderPercent,
-                  )
-                : AppColors.border,
+      child: EdgedPanel(
+        tone: tone.ink,
+        tinted: pending,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            minHeight: AppDimensions.timetableReserveLineMinHeight,
           ),
-          gradient: pending
-              ? LinearGradient(
-                  colors: [
-                    ColorMix.mix(
-                      AppColors.surfaceRaised,
-                      tone.ink,
-                      AppDimensions.timetableToneSurfaceShare,
-                    ),
-                    AppColors.surfaceRaised,
-                  ],
-                )
-              : null,
-          color: pending ? null : AppColors.surface,
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: IntrinsicHeight(
           child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Container(
-                width: AppDimensions.timetableCardEdge,
-                color: tone.ink,
-              ),
               if (handle)
                 const Padding(
                   padding: EdgeInsets.only(left: AppSpacing.xs),
@@ -151,6 +121,7 @@ class ReserveCourseLine extends StatelessWidget {
                       ),
                     Row(
                       mainAxisSize: MainAxisSize.min,
+                      spacing: AppSpacing.xs / 2,
                       children: [
                         Icon(icon, size: AppSpacing.md, color: color),
                         Text(

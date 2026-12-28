@@ -2072,9 +2072,6 @@ class AppDimensions {
   /// La liste du mois à côté du mois, dès `sideBySideMin` reçus (§4.1).
   static const calendarSideListWidth = 280.0;
 
-  /// Un cours bloqué (conflit professeur) dans le choix d'un créneau (EDT O2).
-  static const timetableBlockedOptionOpacity = 0.6;
-
   /// Une séance estompée : autre cours que celui repéré, ou hors du filtre de
   /// domaine (EDT §4.6 D, « les autres séances à 28 % »).
   static const timetableDimmedOpacity = 0.28;
@@ -2084,10 +2081,6 @@ class AppDimensions {
 
   /// L'anneau d'une séance reliée (survol ou focus de son cours).
   static const timetableLinkedRingWidth = 2.0;
-
-  /// Les hachures d'un jour sans cours (férié, vacances) : écart et trait.
-  static const timetableHatchGap = 8.0;
-  static const timetableHatchStroke = 1.0;
 
   /// La réserve « Cours à placer » à côté de la grille (≥ 976, EDT A11), et
   /// la hauteur d'une de ses lignes (cible ≥ 48 dp).
@@ -2120,7 +2113,7 @@ class AppDimensions {
   /// et l'encre atténuée de la seconde ligne.
   static const timetableHeaderTodayVeil = 0.28;
   static const timetableHeaderClosedVeil = 0.16;
-  static const timetableHeaderCaptionOpacity = 0.65;
+  static const timetableHeaderCaptionOpacity = 0.9;
 
   /// Une ligne sur deux, teintée de terre cuite ; la colonne du jour, d'or.
   static const timetableZebraShare = 0.025;
@@ -2130,22 +2123,11 @@ class AppDimensions {
   static const timetableEmptyHatchGap = 12.0;
   static const timetableEmptyHatchStroke = 6.0;
 
-  /// Le « + » discret d'un créneau libre en brouillon.
-  static const timetableFreeSlotOpacity = 0.6;
-
-  /// Le repère de couleur de la classe, devant son nom.
-  static const timetableIdentityMarkerWidth = 12.0;
-  static const timetableIdentityMarkerHeight = 40.0;
-
   /// La pastille « en cours » d'une séance.
   static const timetableNowDot = 8.0;
 
-  /// Boutons ‹ › de la semaine datée.
-  static const timetableWeekNavButton = 44.0;
-
   /// Vue Jour : le pavé d'icône d'une séance, la largeur mini d'un jour.
   static const timetableDayIconTile = 36.0;
-  static const timetableDayButtonMinWidth = 82.0;
   static const timetableDayTimeWidth = 52.0;
 
   /// Barres de la réserve et de la répartition (un segment par heure).
@@ -2157,12 +2139,6 @@ class AppDimensions {
   static const timetableTileIcon = 30.0;
   static const timetableTileIconLarge = 32.0;
 
-  /// Le pavé « En cours » : sa valeur est un nom de cours, sur deux lignes.
-  static const timetableNowPaveValueFontSize = 20.0;
-
-  /// Le bord d'un bouton icône rond et d'un créneau libre en tirets.
-  static const timetableIconButtonBorder = 1.5;
-
   /// Le bord et le fond d'une séance de la journée, teintés de son domaine.
   static const timetableToneBorderShare = 0.24;
   static const timetableToneSurfaceShare = 0.13;
@@ -2172,9 +2148,6 @@ class AppDimensions {
 
   /// La répartition : bord et halo bleus (en % de teinte), carte estompée,
   /// liseré d'une carte, part pâle d'une heure restant à placer.
-  static const timetableDistributionBorderPercent = 20;
-  static const timetableDistributionGlowPercent = 7;
-  static const timetableDistributionGlowStop = 0.35;
   static const timetableDistributionDimOpacity = 0.4;
   static const timetableCardEdge = 3.0;
   static const timetableBarRestPercent = 14;
@@ -3929,4 +3902,28 @@ class AppDimensions {
   static const double agendaSegmentRailRadius = 14.0;
   static const double agendaSegmentIcon = 14.0;
   static const double agendaSegmentCount = 18.0;
+
+  // Emploi du temps v2 (agdTt).
+  static const double agdTtSearchWidth = 272.0;
+  static const double agdTtLabelWidth = 64.0;
+  static const double agdTtDot = 8.0;
+  static const double agdTtChipHeight = 36.0;
+  static const double agdTtResultsMaxHeight = 320.0;
+  static const double agdTtStepButton = 34.0;
+  static const double agdTtStepIcon = 18.0;
+  static const double agdTtBarButton = 40.0;
+  static const double agdTtTile = 36.0;
+  static const double agdTtEdge = 4.0;
+  static const double agdTtSuspendedHatchGap = 14.0;
+  static const double agdTtSuspendedHatchStroke = 6.0;
+  static const double agdTtSuspendedVeil = 0.12;
+  static const double agdTtSuspendedText = 0.55;
+  static const double agdTtNowLine = 2.0;
+  static const double agdTtMiniCell = 8.0;
+  static const double agdTtMiniGap = 2.0;
+  static const double agdTtPopinWidth = 520.0;
+  static const double agdTtCopyWidth = 640.0;
+  static const double agdTtDayTabMinWidth = 86.0;
+  static const double agdTtHeaderSuspendedVeil = 0.18;
+  static const double agdTtTextScaleStacked = 1.15;
 }

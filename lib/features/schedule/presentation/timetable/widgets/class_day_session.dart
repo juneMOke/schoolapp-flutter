@@ -34,7 +34,7 @@ class ClassDaySession extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final teacher = cell.classroomLabel.trim();
+    final teacher = cell.teacherLabel.trim();
     final subtitle = [
       if (teacher.isNotEmpty) teacher,
       if (!compact) ?domain,
@@ -86,7 +86,7 @@ class ClassDaySession extends StatelessWidget {
                       borderRadius: AppRadius.brMd,
                     ),
                     child: const Icon(
-                      Icons.menu_book_outlined,
+                      Icons.import_contacts_rounded,
                       color: AppColors.textOnDark,
                       size: AppSpacing.lg,
                     ),

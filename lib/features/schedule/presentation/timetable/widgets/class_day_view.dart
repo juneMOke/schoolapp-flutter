@@ -175,32 +175,41 @@ class ClassClosedDayCard extends StatelessWidget {
   const ClassClosedDayCard({super.key, required this.closed});
 
   @override
-  Widget build(BuildContext context) => Container(
-    constraints: const BoxConstraints(
-      minHeight: AppDimensions.timetableGridRowMinHeight,
-    ),
-    decoration: BoxDecoration(
-      color: AppColors.timetableClosedDay,
+  Widget build(BuildContext context) {
+    final tone = closed.tone ?? AppColors.textSecondary;
+    return ClipRRect(
       borderRadius: AppRadius.brLg,
-      border: Border.all(color: AppColors.timetableClosedHatch),
-    ),
-    clipBehavior: Clip.antiAlias,
-    child: CustomPaint(
-      painter: const HatchPainter(
-        color: AppColors.timetableClosedHatch,
-        gap: AppDimensions.timetableHatchGap,
-        stroke: AppDimensions.timetableHatchStroke,
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.lg),
-        child: Text(
-          '${closed.header} · ${closed.period}',
-          style: AppTypography.bodyMedium.copyWith(
-            color: AppColors.textSecondary,
-            fontWeight: FontWeight.w600,
+      child: CustomPaint(
+        painter: HatchPainter(
+          color: tone.withValues(alpha: AppDimensions.agdTtSuspendedVeil),
+          gap: AppDimensions.agdTtSuspendedHatchGap,
+          stroke: AppDimensions.agdTtSuspendedHatchStroke,
+        ),
+        child: Container(
+          constraints: const BoxConstraints(
+            minHeight: AppDimensions.timetableGridRowMinHeight,
+          ),
+          padding: const EdgeInsets.all(AppSpacing.lg),
+          decoration: BoxDecoration(
+            borderRadius: AppRadius.brLg,
+            border: Border.all(
+              color: tone.withValues(alpha: AppDimensions.agdTtSuspendedText),
+            ),
+          ),
+          child: Row(
+            spacing: AppSpacing.sm,
+            children: [
+              if (closed.icon case final icon?) Icon(icon, color: tone),
+              Expanded(
+                child: Text(
+                  '${closed.header} · ${closed.period}',
+                  style: AppTypography.titleSmall.copyWith(color: tone),
+                ),
+              ),
+            ],
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }

@@ -546,4 +546,8 @@ class AppBreakpoints {
   /// RH · Présences ▸ Fiche individuelle : sous 900 de fenêtre, le tableau
   /// devient des cartes, les tuiles défilent et l'année montre cinq mois.
   static const double hrPresFileNarrowMax = 900.0;
+
+  /// Agenda ▸ Emploi du temps : la fiche d'une séance range ses faits deux par
+  /// ligne à partir d'ici (largeur reçue, ramenée à la taille du texte).
+  static const double timetableFactsTwoColMin = 280.0;
 }

@@ -52,6 +52,16 @@ class PlacedHours {
     ];
   }
 
+  /// Les cours dont les heures placées ne sont pas celles prévues ; aucun tant
+  /// que le volume total de la classe est inconnu.
+  static List<CourseVolume> nonConforming(List<CourseVolume> volumes) =>
+      totals(volumes).$2 == null
+      ? const []
+      : [
+          for (final volume in volumes)
+            if (!volume.isComplete) volume,
+        ];
+
   /// Total placé / prévu ; prévu `null` dès qu'un volume est inconnu.
   static (int placed, int? planned) totals(List<CourseVolume> volumes) {
     var placed = 0;
