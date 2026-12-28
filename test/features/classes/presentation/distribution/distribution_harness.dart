@@ -139,6 +139,10 @@ class DistributionBench {
           path: '/org',
           builder: (_, _) => const ClassesDistributionPage(),
         ),
+        GoRoute(
+          path: '/away',
+          builder: (_, _) => const Scaffold(body: Text('ailleurs')),
+        ),
       ],
     );
     addTearDown(router.dispose);
@@ -191,6 +195,17 @@ Future<void> settle(WidgetTester tester) async {
   for (var i = 0; i < 12; i++) {
     await tester.pump(const Duration(milliseconds: 100));
   }
+}
+
+/// Touche ce qui se voit ; sinon amène-le au milieu de la page, hors de la
+/// barre collée — dont une copie invisible garde la place.
+Future<void> tapShown(WidgetTester tester, Finder finder) async {
+  if (finder.hitTestable().evaluate().isEmpty) {
+    await Scrollable.ensureVisible(tester.element(finder.last), alignment: 0.5);
+    await settle(tester);
+  }
+  await tester.tap(finder.hitTestable().first);
+  await settle(tester);
 }
 
 Future<void> loadFonts() async {

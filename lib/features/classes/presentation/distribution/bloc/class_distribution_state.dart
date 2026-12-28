@@ -96,20 +96,44 @@ class StudentSuspended extends DistributionNotice {
   const StudentSuspended();
 }
 
-/// Le serveur n'a pas fait ce que l'écran montrait.
-class ServerVerdict extends DistributionNotice {
+/// Le serveur n'a pas fait ce que l'écran montrait, pour un niveau ou
+/// plusieurs.
+class ServerVerdicts extends DistributionNotice {
+  final List<ServerVerdict> verdicts;
+
+  const ServerVerdicts(this.verdicts);
+
+  @override
+  List<Object?> get props => [verdicts];
+}
+
+class ServerVerdict extends Equatable {
   final String levelId;
+
+  /// Laissés dans la classe où le serveur les avait.
   final int skipped;
+
+  /// Non placés : leur inscription a été refusée.
+  final int enrollmentRefused;
   final String? refusal;
 
   const ServerVerdict({
     required this.levelId,
-    required this.skipped,
+    this.skipped = 0,
+    this.enrollmentRefused = 0,
     this.refusal,
   });
 
+  /// Deux verdicts d'un même niveau s'additionnent.
+  ServerVerdict operator +(ServerVerdict other) => ServerVerdict(
+    levelId: levelId,
+    skipped: skipped + other.skipped,
+    enrollmentRefused: enrollmentRefused + other.enrollmentRefused,
+    refusal: refusal,
+  );
+
   @override
-  List<Object?> get props => [levelId, skipped, refusal];
+  List<Object?> get props => [levelId, skipped, enrollmentRefused, refusal];
 }
 
 class ClassDistributionState extends Equatable {
@@ -125,6 +149,9 @@ class ClassDistributionState extends Equatable {
   /// Le calcul montré a été refait depuis son ouverture.
   final bool planChanged;
 
+  /// Le rééquilibrage n'a pas pu s'enregistrer : sa fenêtre le dit.
+  final DistributionNotice? planFailure;
+
   final DistributionNotice? notice;
 
   /// Avance à chaque annonce : la même se redit.
@@ -133,23 +160,31 @@ class ClassDistributionState extends Equatable {
   /// Les élèves qui viennent de bouger, à éclairer.
   final Set<String> moved;
 
+  /// Avance à chaque geste, et à lui seul : l'éclat ne se rejoue pas à
+  /// l'annonce suivante.
+  final int movedId;
+
   const ClassDistributionState({
     this.isBusy = false,
     this.isComputing = false,
     this.plan,
     this.planChanged = false,
+    this.planFailure,
     this.notice,
     this.noticeId = 0,
     this.moved = const {},
+    this.movedId = 0,
   });
 
-  /// [plan] remplacé quand [keepPlan] est faux, `null` compris.
+  /// [plan] remplacé quand [keepPlan] est faux, `null` compris. Un nouveau
+  /// geste ou un autre calcul efface [planFailure].
   ClassDistributionState copyWith({
     bool? isBusy,
     bool? isComputing,
     DistributionPlan? plan,
     bool keepPlan = true,
     bool? planChanged,
+    DistributionNotice? planFailure,
     DistributionNotice? notice,
     Set<String>? moved,
   }) => ClassDistributionState(
@@ -157,9 +192,12 @@ class ClassDistributionState extends Equatable {
     isComputing: isComputing ?? this.isComputing,
     plan: keepPlan ? this.plan : plan,
     planChanged: planChanged ?? (keepPlan && this.planChanged),
+    planFailure:
+        planFailure ?? (keepPlan && isBusy != true ? this.planFailure : null),
     notice: notice ?? this.notice,
     noticeId: notice == null ? noticeId : noticeId + 1,
     moved: moved ?? this.moved,
+    movedId: moved == null || moved.isEmpty ? movedId : movedId + 1,
   );
 
   @override
@@ -168,8 +206,10 @@ class ClassDistributionState extends Equatable {
     isComputing,
     plan,
     planChanged,
+    planFailure,
     notice,
     noticeId,
     moved,
+    movedId,
   ];
 }

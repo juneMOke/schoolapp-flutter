@@ -12405,7 +12405,7 @@ abstract class AppLocalizations {
   /// No description provided for @clsRepToPlaceTitle.
   ///
   /// In en, this message translates to:
-  /// **'{students, plural, =1{1 student} other{{students} students}} to place in {classes} classes'**
+  /// **'{students, plural, =0{No student} =1{1 student} other{{students} students}} to place in {classes} classes'**
   String clsRepToPlaceTitle(int students, int classes);
 
   /// No description provided for @clsRepToPlaceText.
@@ -12656,7 +12656,7 @@ abstract class AppLocalizations {
   /// No description provided for @clsRepTrayTextSingle.
   ///
   /// In en, this message translates to:
-  /// **'Enrolled in the level before the class was opened.'**
+  /// **'Not placed in the class yet.'**
   String get clsRepTrayTextSingle;
 
   /// No description provided for @clsRepPlaceAll.
@@ -12758,7 +12758,7 @@ abstract class AppLocalizations {
   /// No description provided for @clsRepHistoryDistribution.
   ///
   /// In en, this message translates to:
-  /// **'Placement by gender applied · {students, plural, =1{1 student} other{{students} students}} in {classes, plural, =1{1 class} other{{classes} classes}}'**
+  /// **'Placement by gender applied · {students, plural, =0{no student} =1{1 student} other{{students} students}} in {classes, plural, =0{no class} =1{1 class} other{{classes} classes}}'**
   String clsRepHistoryDistribution(int students, int classes);
 
   /// No description provided for @clsRepHistoryUndo.
@@ -12824,7 +12824,7 @@ abstract class AppLocalizations {
   /// No description provided for @clsRepSkipReason.
   ///
   /// In en, this message translates to:
-  /// **'{code, select, ALREADY_PLACED{already placed meanwhile} SUPERSEDED{a more recent move decided} MOVED_SINCE{changed class meanwhile} STUDENT_SUSPENDED{suspended} NOT_ENROLLED{enrolment cancelled or not confirmed yet} LEVEL_CHANGED{moved to another level} ALREADY_THERE{already in that class} other{the server did not move them}}'**
+  /// **'{code, select, ALREADY_PLACED{already placed meanwhile} SUPERSEDED{a more recent move decided} MOVED_SINCE{changed class meanwhile} STUDENT_SUSPENDED{suspended} NOT_ENROLLED{enrolment cancelled or not confirmed yet} LEVEL_CHANGED{moved to another level} ALREADY_THERE{already in that class} ENROLLMENT_REFUSED{enrolment refused} other{the server did not move them}}'**
   String clsRepSkipReason(String code);
 
   /// No description provided for @clsRepServerRefusal.
@@ -12874,6 +12874,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing to undo: these students have changed class again since.'**
   String get clsRepRefusedMovedSince;
+
+  /// No description provided for @clsRepVerdictEnrollmentRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{{level}: 1 student could not be placed: their enrolment was refused. Correct their file.} other{{level}: {n} students could not be placed: their enrolment was refused. Correct their files.}}'**
+  String clsRepVerdictEnrollmentRefused(String level, int n);
+
+  /// No description provided for @clsRepVerdictsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not apply everything:'**
+  String get clsRepVerdictsTitle;
+
+  /// No description provided for @clsRepVerdictsMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{and 1 more. See the level histories.} other{and {n} more. See the level histories.}}'**
+  String clsRepVerdictsMore(int n);
+
+  /// No description provided for @clsRepRebalanceNames.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} → {to}'**
+  String clsRepRebalanceNames(String from, String to);
+
+  /// No description provided for @clsRepNoStudentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No student in this level'**
+  String get clsRepNoStudentTitle;
+
+  /// No description provided for @clsRepNoStudentText.
+  ///
+  /// In en, this message translates to:
+  /// **'Students enrolled in this level will appear here, ready to be placed in its classes.'**
+  String get clsRepNoStudentText;
 
   /// No description provided for @clsRepRefusedNothingToMove.
   ///

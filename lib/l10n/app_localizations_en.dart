@@ -7931,6 +7931,7 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: '$students students',
       one: '1 student',
+      zero: 'No student',
     );
     return '$_temp0 to place in $classes classes';
   }
@@ -8150,8 +8151,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Enrolled after the placement. Place them one by one or let Eteelo choose.';
 
   @override
-  String get clsRepTrayTextSingle =>
-      'Enrolled in the level before the class was opened.';
+  String get clsRepTrayTextSingle => 'Not placed in the class yet.';
 
   @override
   String get clsRepPlaceAll => 'Place automatically';
@@ -8247,12 +8247,14 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: '$students students',
       one: '1 student',
+      zero: 'no student',
     );
     String _temp1 = intl.Intl.pluralLogic(
       classes,
       locale: localeName,
       other: '$classes classes',
       one: '1 class',
+      zero: 'no class',
     );
     return 'Placement by gender applied · $_temp0 in $_temp1';
   }
@@ -8326,6 +8328,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'NOT_ENROLLED': 'enrolment cancelled or not confirmed yet',
       'LEVEL_CHANGED': 'moved to another level',
       'ALREADY_THERE': 'already in that class',
+      'ENROLLMENT_REFUSED': 'enrolment refused',
       'other': 'the server did not move them',
     });
     return '$_temp0';
@@ -8385,6 +8388,45 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get clsRepRefusedMovedSince =>
       'Nothing to undo: these students have changed class again since.';
+
+  @override
+  String clsRepVerdictEnrollmentRefused(String level, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          '$level: $n students could not be placed: their enrolment was refused. Correct their files.',
+      one:
+          '$level: 1 student could not be placed: their enrolment was refused. Correct their file.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsRepVerdictsTitle => 'The server did not apply everything:';
+
+  @override
+  String clsRepVerdictsMore(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'and $n more. See the level histories.',
+      one: 'and 1 more. See the level histories.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String clsRepRebalanceNames(String from, String to) {
+    return '$from → $to';
+  }
+
+  @override
+  String get clsRepNoStudentTitle => 'No student in this level';
+
+  @override
+  String get clsRepNoStudentText =>
+      'Students enrolled in this level will appear here, ready to be placed in its classes.';
 
   @override
   String get clsRepRefusedNothingToMove =>

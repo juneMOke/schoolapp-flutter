@@ -207,7 +207,12 @@ class StudentAction extends StatelessWidget {
 
   /// Nomme l'élève au lecteur d'écran.
   final String label;
-  final VoidCallback? onPressed;
+  final VoidCallback onPressed;
+
+  /// Faux le temps d'un enregistrement : l'appui ne fait rien, mais le bouton
+  /// garde le focus.
+  final bool enabled;
+  final FocusNode? focusNode;
 
   const StudentAction({
     super.key,
@@ -216,6 +221,8 @@ class StudentAction extends StatelessWidget {
     required this.tooltip,
     required this.label,
     required this.onPressed,
+    this.enabled = true,
+    this.focusNode,
   });
 
   @override
@@ -226,14 +233,15 @@ class StudentAction extends StatelessWidget {
       excludeFromSemantics: true,
       child: Semantics(
         button: true,
-        enabled: onPressed != null,
+        enabled: enabled,
         label: label,
-        onTap: onPressed,
+        onTap: enabled ? onPressed : null,
         excludeSemantics: true,
         child: SizedBox.square(
           dimension: target,
           child: InkResponse(
-            onTap: onPressed,
+            focusNode: focusNode,
+            onTap: enabled ? onPressed : () {},
             radius: target / 2,
             child: Center(
               child: Container(
@@ -246,7 +254,7 @@ class StudentAction extends StatelessWidget {
                 child: Icon(
                   icon,
                   size: AppSpacing.lg,
-                  color: onPressed == null ? AppColors.textMuted : ink,
+                  color: enabled ? ink : AppColors.textMuted,
                 ),
               ),
             ),

@@ -35,6 +35,13 @@ class RebalancePopin extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
+      BlocBuilder<ClassesBoardCubit, ClassesBoardState>(
+        buildWhen: (a, b) => a.board?.level(levelId) != b.board?.level(levelId),
+        builder: (context, board) =>
+            _follow(context, board.board?.level(levelId)),
+      );
+
+  Widget _follow(BuildContext context, BoardLevel? level) =>
       BlocConsumer<ClassDistributionCubit, ClassDistributionState>(
         listenWhen: (a, b) => a.plan != null && b.plan == null,
         // Fermée à la main, elle est déjà sortie : ne pas quitter la page.
@@ -49,7 +56,7 @@ class RebalancePopin extends StatelessWidget {
           final plan = state.plan;
           return plan == null
               ? const SizedBox.shrink()
-              : _popin(context, state, plan);
+              : _popin(context, state, plan, level);
         },
       );
 
@@ -57,9 +64,9 @@ class RebalancePopin extends StatelessWidget {
     BuildContext context,
     ClassDistributionState state,
     DistributionPlan plan,
+    BoardLevel? level,
   ) {
     final l10n = AppLocalizations.of(context)!;
-    final level = context.read<ClassesBoardCubit>().state.board?.level(levelId);
     final count = plan.lines.length;
     void close() => Navigator.of(context).pop();
     return KubaPopin(
@@ -76,6 +83,8 @@ class RebalancePopin extends StatelessWidget {
         children: [
           if (state.planChanged)
             PlanNotice(icon: Icons.sync_rounded, text: l10n.clsRepPlanChanged),
+          if (_failureText(l10n, state.planFailure) case final text?)
+            PlanNotice(icon: Icons.error_outline_rounded, text: text),
           Text(
             count == 0
                 ? l10n.clsRepRebalanceNoneText
@@ -107,6 +116,13 @@ class RebalancePopin extends StatelessWidget {
   }
 }
 
+String? _failureText(AppLocalizations l10n, DistributionNotice? notice) =>
+    switch (notice) {
+      GestureRefused(:final refusal) => l10n.clsRepRefusal(refusal),
+      GestureFailed(:final failure) => l10n.clsRepFailure(failure),
+      _ => null,
+    };
+
 class _Move extends StatelessWidget {
   final BoardLevel level;
   final MovementLine line;
@@ -121,6 +137,7 @@ class _Move extends StatelessWidget {
     if (student == null || from == null || to == null) {
       return const SizedBox.shrink();
     }
+    final byLetter = level.lettersTell;
     final letters = AppTypography.labelLarge.copyWith(
       color: AppColors.textSecondary,
       fontWeight: FontWeight.w700,
@@ -152,6 +169,14 @@ class _Move extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   StudentName(student),
+                  if (!byLetter)
+                    Text(
+                      l10n.clsRepRebalanceNames(from.name, to.name),
+                      style: AppTypography.labelMedium.copyWith(
+                        color: AppColors.financeInk,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
                   if (student.placement == StudentPlacement.manual)
                     Text(
                       l10n.clsRepByHand,
@@ -163,16 +188,18 @@ class _Move extends StatelessWidget {
               ),
             ),
             GenderMark(student.gender),
-            Text(from.letter, style: letters),
-            const Icon(
-              Icons.arrow_forward_rounded,
-              size: AppSpacing.md,
-              color: AppColors.textMuted,
-            ),
-            Text(
-              to.letter,
-              style: letters.copyWith(color: AppColors.financeInk),
-            ),
+            if (byLetter) ...[
+              Text(from.letter, style: letters),
+              const Icon(
+                Icons.arrow_forward_rounded,
+                size: AppSpacing.md,
+                color: AppColors.textMuted,
+              ),
+              Text(
+                to.letter,
+                style: letters.copyWith(color: AppColors.financeInk),
+              ),
+            ],
           ],
         ),
       ),

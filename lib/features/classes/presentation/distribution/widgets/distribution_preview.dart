@@ -62,7 +62,8 @@ class DistributionPreview extends StatelessWidget {
               _PreviewClass(
                 classroom: c,
                 tone: CycleTone.of(family).color,
-                load: plan.after[c.id]!,
+                // Ouverte pendant l'enregistrement, le calcul l'ignore.
+                load: plan.after[c.id] ?? c.load,
                 students: [
                   for (final line in plan.lines)
                     if (line.to == c.id) ?students[line.studentId],

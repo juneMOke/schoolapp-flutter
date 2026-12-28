@@ -125,26 +125,39 @@ class UnplacedTray extends StatelessWidget {
               ),
             )
           else
-            ClassColumns(children: [for (final s in shown) _student(l10n, s)]),
+            ClassColumns(
+              children: [for (final s in shown) _student(l10n, s, shown)],
+            ),
         ],
       ),
     );
   }
 
-  Widget _student(AppLocalizations l10n, BoardStudent s) {
-    final canDrag = draggable && !busy;
+  Widget _student(
+    AppLocalizations l10n,
+    BoardStudent s,
+    List<BoardStudent> shown,
+  ) {
+    void pick() {
+      if (busy) return;
+      unawaited(
+        gestures.pick(s, from: null, shown: [for (final o in shown) o.id]),
+      );
+    }
+
     final card = StudentCard(
       key: ValueKey(s.id),
       student: s,
       isNew: true,
-      draggable: canDrag,
+      draggable: draggable,
       found: query.trim().isNotEmpty,
       actions: [
         Semantics(
           label: l10n.clsRepPlaceOf(s.fullName),
           button: true,
           excludeSemantics: true,
-          onTap: busy ? null : () => _pick(s),
+          enabled: !busy,
+          onTap: busy ? null : pick,
           child: KubaButton(
             label: l10n.clsRepPlace,
             icon: Icons.person_add_alt_outlined,
@@ -152,15 +165,20 @@ class UnplacedTray extends StatelessWidget {
             dense: true,
             squared: true,
             height: AppDimensions.clsRepIconButton,
-            onPressed: busy ? null : () => _pick(s),
+            focusNode: gestures.focus.of(s.id),
+            // Éteint, il perdrait le focus.
+            onPressed: pick,
           ),
         ),
       ],
     );
-    return canDrag
-        ? StudentDraggable(data: StudentDrag(s, null), child: card)
+    return draggable
+        ? StudentDraggable(
+            key: ValueKey(s.id),
+            data: StudentDrag(s, null),
+            enabled: !busy,
+            child: card,
+          )
         : card;
   }
-
-  void _pick(BoardStudent s) => unawaited(gestures.pick(s, from: null));
 }

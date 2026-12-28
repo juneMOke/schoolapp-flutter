@@ -21,17 +21,6 @@ import 'distribution_harness.dart';
 
 const _desk = Size(1280, 1600);
 
-/// Touche ce qui se voit ; sinon amène-le au milieu de la page, hors de la
-/// barre collée — dont une copie invisible garde la place.
-Future<void> _tap(WidgetTester tester, Finder finder) async {
-  if (finder.hitTestable().evaluate().isEmpty) {
-    await Scrollable.ensureVisible(tester.element(finder.last), alignment: 0.5);
-    await settle(tester);
-  }
-  await tester.tap(finder.hitTestable().first);
-  await settle(tester);
-}
-
 void main() {
   group('accueil', () {
     testWidgets('RE1 : ouvre sur « À traiter », les tuiles filtrent', (
@@ -41,11 +30,11 @@ void main() {
       await bench.pump(tester, size: _desk);
       expect(find.byType(LevelCard), findsNWidgets(3));
       expect(find.text('1ère primaire'), findsNothing);
-      await _tap(tester, find.text('RÉPARTIS'));
+      await tapShown(tester, find.text('RÉPARTIS'));
       expect(find.byType(LevelCard), findsOneWidget);
       expect(find.text('1ère primaire'), findsOneWidget);
       expect(bench.address.queryParameters['filter'], 'repartis');
-      await _tap(tester, find.text('Tous'));
+      await tapShown(tester, find.text('Tous'));
       expect(find.byType(LevelCard), findsNWidgets(5));
     });
 
@@ -70,7 +59,7 @@ void main() {
       await bench.pump(tester, size: _desk);
       expect(find.byType(LevelCard), findsOneWidget);
       expect(find.text('À traiter'), findsNothing);
-      await _tap(tester, find.text('1ère primaire'));
+      await tapShown(tester, find.text('1ère primaire'));
       expect(find.byType(ClassColumn), findsOneWidget);
       expect(find.text('1ère primaire B'), findsNothing);
       expect(find.text('Rééquilibrer'), findsNothing);
@@ -121,19 +110,19 @@ void main() {
       final bench = DistributionBench();
       await bench.pump(tester, size: _desk, location: '/org?level=m3');
       expect(bench.movements.recorded, isEmpty);
-      await _tap(tester, find.text("Voir l'aperçu de la répartition"));
+      await tapShown(tester, find.text("Voir l'aperçu de la répartition"));
       expect(
         find.textContaining("rien n'est encore enregistré"),
         findsOneWidget,
       );
       expect(find.text('12 filles'), findsOneWidget);
       expect(find.text('10 garçons'), findsOneWidget);
-      await _tap(tester, find.text('Annuler'));
+      await tapShown(tester, find.text('Annuler'));
       expect(find.text("Voir l'aperçu de la répartition"), findsOneWidget);
       expect(bench.movements.recorded, isEmpty);
 
-      await _tap(tester, find.text("Voir l'aperçu de la répartition"));
-      await _tap(tester, find.text('Appliquer la répartition'));
+      await tapShown(tester, find.text("Voir l'aperçu de la répartition"));
+      await tapShown(tester, find.text('Appliquer la répartition'));
       final sent = bench.movements.recorded.single;
       expect(sent.lines, hasLength(44));
       expect(sent.author, (name: 'TÉMOIN Agent', role: 'SECRETARY'));
@@ -154,7 +143,7 @@ void main() {
     testWidgets('un aperçu ouvert suit la lecture et le dit', (tester) async {
       final bench = DistributionBench();
       await bench.pump(tester, size: _desk, location: '/org?level=m3');
-      await _tap(tester, find.text("Voir l'aperçu de la répartition"));
+      await tapShown(tester, find.text("Voir l'aperçu de la répartition"));
       bench.board.change(
         boardOf([
           level(
@@ -168,7 +157,7 @@ void main() {
       );
       await settle(tester);
       expect(find.textContaining('le calcul a été refait'), findsOneWidget);
-      await _tap(tester, find.text('Appliquer la répartition'));
+      await tapShown(tester, find.text('Appliquer la répartition'));
       expect(bench.movements.recorded.single.lines, hasLength(41));
     });
 
@@ -177,7 +166,7 @@ void main() {
     ) async {
       final bench = DistributionBench();
       await bench.pump(tester, size: _desk, location: '/org?level=m3');
-      await _tap(tester, find.text("Voir l'aperçu de la répartition"));
+      await tapShown(tester, find.text("Voir l'aperçu de la répartition"));
       final gate = bench.movements.gate = Completer<void>();
       final apply = find.text('Appliquer la répartition');
       await tester.tap(apply);
@@ -199,7 +188,7 @@ void main() {
         final bench = DistributionBench();
         bench.movements.failure = MovementRefusedFailure(refusal);
         await bench.pump(tester, size: _desk, location: '/org?level=p3');
-        await _tap(tester, find.text('Placer automatiquement'));
+        await tapShown(tester, find.text('Placer automatiquement'));
         expect(
           find.descendant(
             of: find.byType(SnackBar),
@@ -218,7 +207,7 @@ void main() {
         permissions: const [Perm.classroomRead, Perm.enrollmentRead],
       );
       await bench.pump(tester, size: _desk, location: '/org?level=m3');
-      await _tap(tester, find.text("Voir l'aperçu de la répartition"));
+      await tapShown(tester, find.text("Voir l'aperçu de la répartition"));
       expect(
         find.textContaining('ne permet pas de répartir les élèves'),
         findsOneWidget,
@@ -239,11 +228,11 @@ void main() {
           .widget<StudentCard>(find.byType(StudentCard).first)
           .student;
       expect(name.id, student.id);
-      await _tap(tester, find.byIcon(Icons.swap_horiz_rounded));
+      await tapShown(tester, find.byIcon(Icons.swap_horiz_rounded));
       expect(find.text('Recommandée'), findsOneWidget);
       expect(find.text('13 F · 13 G'), findsWidgets);
       expect(find.text('→ 14 F · 13 G'), findsOneWidget);
-      await _tap(tester, find.text('Recommandée'));
+      await tapShown(tester, find.text('Recommandée'));
       expect(bench.movements.recorded.single.lines, [
         MovementLine(studentId: student.id, from: 'p1a', to: 'p1b'),
       ]);
@@ -317,11 +306,11 @@ void main() {
       await bench.pump(tester, size: _desk, location: '/org?level=p3');
       expect(find.text('3 élèves à placer'), findsOneWidget);
       expect(bench.movements.recorded, isEmpty);
-      await _tap(tester, find.text('Placer'));
-      await _tap(tester, find.text('Recommandée'));
+      await tapShown(tester, find.text('Placer'));
+      await tapShown(tester, find.text('Recommandée'));
       expect(bench.movements.recorded.single.kind, MovementKind.placement);
       expect(find.text('2 élèves à placer'), findsOneWidget);
-      await _tap(tester, find.text('Placer automatiquement'));
+      await tapShown(tester, find.text('Placer automatiquement'));
       expect(bench.movements.recorded.last.lines, hasLength(2));
       expect(find.textContaining('à placer'), findsNothing);
     });
@@ -331,9 +320,9 @@ void main() {
     ) async {
       final bench = DistributionBench();
       await bench.pump(tester, size: _desk, location: '/org?level=h1');
-      await _tap(tester, find.text('Rééquilibrer'));
+      await tapShown(tester, find.text('Rééquilibrer'));
       expect(find.text('6 transferts suffisent'), findsOneWidget);
-      await _tap(tester, find.text('Appliquer les 6 transferts'));
+      await tapShown(tester, find.text('Appliquer les 6 transferts'));
       expect(bench.movements.recorded.single.lines, hasLength(6));
       expect(find.text('6 transferts suffisent'), findsNothing);
       expect(find.text('Rééquilibrage : 6 transferts'), findsOneWidget);
@@ -343,9 +332,9 @@ void main() {
     testWidgets('RE10 : déjà au mieux, rien ne part', (tester) async {
       final bench = DistributionBench();
       await bench.pump(tester, size: _desk, location: '/org?level=p1');
-      await _tap(tester, find.text('Rééquilibrer'));
+      await tapShown(tester, find.text('Rééquilibrer'));
       expect(find.text('Déjà au mieux'), findsOneWidget);
-      await _tap(tester, find.text('Fermer'));
+      await tapShown(tester, find.text('Fermer'));
       expect(find.text('Déjà au mieux'), findsNothing);
       expect(bench.movements.recorded, isEmpty);
     });
@@ -353,7 +342,7 @@ void main() {
     testWidgets('le rééquilibrage ouvert suit la lecture', (tester) async {
       final bench = DistributionBench();
       await bench.pump(tester, size: _desk, location: '/org?level=h1');
-      await _tap(tester, find.text('Rééquilibrer'));
+      await tapShown(tester, find.text('Rééquilibrer'));
       bench.board.change(
         moveLines(schoolBoard, const [
           MovementLine(studentId: 'h1a-f009', from: 'h1a', to: 'h1b'),
@@ -383,7 +372,7 @@ void main() {
       await bench.pump(tester, size: _desk, location: '/org?level=p1');
       expect(find.byType(StudentCard), findsNWidgets(2));
       expect(find.text('1 désactivé hors effectif'), findsOneWidget);
-      await _tap(tester, find.text('Afficher les désactivés'));
+      await tapShown(tester, find.text('Afficher les désactivés'));
       expect(find.byType(StudentCard), findsNWidgets(3));
       expect(find.textContaining('Désactivé depuis le'), findsOneWidget);
       expect(find.byIcon(Icons.swap_horiz_rounded), findsNWidgets(2));
@@ -400,7 +389,7 @@ void main() {
         ],
       );
       await bench.pump(tester, size: _desk, location: '/org?level=p1');
-      await _tap(tester, find.byIcon(Icons.person_remove_outlined));
+      await tapShown(tester, find.byIcon(Icons.person_remove_outlined));
       expect(
         find.text('Votre compte ne permet pas de désactiver un élève.'),
         findsOneWidget,
@@ -433,7 +422,7 @@ void main() {
       await bench.pump(tester, size: _desk, location: '/org?level=l');
       expect(bench.movements.recorded, isEmpty);
       expect(find.text('3 élèves à placer'), findsOneWidget);
-      await _tap(tester, find.text('Placer automatiquement'));
+      await tapShown(tester, find.text('Placer automatiquement'));
       expect(bench.movements.recorded.single.lines, hasLength(3));
     });
 
@@ -462,10 +451,10 @@ void main() {
             .every((c) => c.student.lastName == 'AMBA'),
         isTrue,
       );
-      await _tap(tester, find.text('Retour aux niveaux'));
+      await tapShown(tester, find.text('Retour aux niveaux'));
       expect(find.byType(LevelCard), findsNWidgets(3));
       expect(bench.address.queryParameters, isEmpty);
-      await _tap(tester, find.text('3ème primaire'));
+      await tapShown(tester, find.text('3ème primaire'));
       expect(bench.address.queryParameters['level'], 'p3');
     });
 
@@ -475,7 +464,7 @@ void main() {
       final bench = DistributionBench();
       await bench.pump(tester, size: _desk, location: '/org?level=zz');
       expect(find.text('Niveau introuvable'), findsOneWidget);
-      await _tap(tester, find.text('Retour aux niveaux'));
+      await tapShown(tester, find.text('Retour aux niveaux'));
       expect(find.byType(LevelCard), findsWidgets);
     });
 
@@ -510,7 +499,7 @@ void main() {
         ),
       ];
       await bench.pump(tester, size: _desk, location: '/org?level=p1');
-      await _tap(tester, find.text('Historique (2)'));
+      await tapShown(tester, find.text('Historique (2)'));
       expect(
         find.text(
           'Annulé : Répartition par genre appliquée · 1 élève dans 1 classe',
@@ -568,21 +557,21 @@ void main() {
     testAtReferenceFormats('aperçu', (tester, format) async {
       final bench = DistributionBench();
       await bench.pump(tester, location: '/org?level=m3');
-      await _tap(tester, find.text("Voir l'aperçu de la répartition"));
+      await tapShown(tester, find.text("Voir l'aperçu de la répartition"));
       expect(find.text('Appliquer la répartition'), findsOneWidget);
     });
 
     testAtReferenceFormats('fenêtre de rééquilibrage', (tester, format) async {
       final bench = DistributionBench();
       await bench.pump(tester, location: '/org?level=h1');
-      await _tap(tester, find.text('Rééquilibrer'));
+      await tapShown(tester, find.text('Rééquilibrer'));
       expect(find.text('6 transferts suffisent'), findsOneWidget);
     });
 
     testAtReferenceFormats('fenêtre de transfert', (tester, format) async {
       final bench = DistributionBench();
       await bench.pump(tester, location: '/org?level=p1');
-      await _tap(tester, find.byIcon(Icons.swap_horiz_rounded));
+      await tapShown(tester, find.byIcon(Icons.swap_horiz_rounded));
       expect(find.text('Recommandée'), findsOneWidget);
     });
   });

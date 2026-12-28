@@ -27,7 +27,16 @@ class StudentDraggable extends StatefulWidget {
   final StudentDrag data;
   final Widget child;
 
-  const StudentDraggable({super.key, required this.data, required this.child});
+  /// Faux le temps d'un enregistrement : la carte reste montée, elle ne se
+  /// prend plus.
+  final bool enabled;
+
+  const StudentDraggable({
+    super.key,
+    required this.data,
+    required this.child,
+    this.enabled = true,
+  });
 
   @override
   State<StudentDraggable> createState() => _StudentDraggableState();
@@ -35,24 +44,38 @@ class StudentDraggable extends StatefulWidget {
 
 class _StudentDraggableState extends State<StudentDraggable> {
   EdgeDraggingAutoScroller? _scroller;
+  Offset? _at;
 
-  /// Au bord de la fenêtre, la page défile vers la classe visée.
   void _onUpdate(DragUpdateDetails details) {
+    _at = details.globalPosition;
+    _scrollAtEdge();
+  }
+
+  /// Au bord de la fenêtre, la page défile vers la classe visée, et continue
+  /// tant que le pointeur y reste.
+  void _scrollAtEdge() {
+    final at = _at;
     final scrollable = Scrollable.maybeOf(context);
-    if (scrollable == null) return;
+    if (at == null || scrollable == null) return;
     (_scroller ??= EdgeDraggingAutoScroller(
       scrollable,
       velocityScalar: AppDimensions.clsRepAutoScroll,
+      onScrollViewScrolled: () {
+        if (mounted) _scrollAtEdge();
+      },
     )).startAutoScrollIfNecessary(
       Rect.fromCenter(
-        center: details.globalPosition,
+        center: at,
         width: 1,
         height: AppDimensions.clsRepEdgeZone,
       ),
     );
   }
 
-  void _stop() => _scroller?.stopAutoScroll();
+  void _stop() {
+    _at = null;
+    _scroller?.stopAutoScroll();
+  }
 
   @override
   void dispose() {
@@ -69,12 +92,14 @@ class _StudentDraggableState extends State<StudentDraggable> {
     final feedback = _DragFeedback(widget.data.student);
     return _TouchDraggable(
       data: widget.data,
+      maxSimultaneousDrags: widget.enabled ? null : 0,
       feedback: feedback,
       childWhenDragging: faded,
       onDragUpdate: _onUpdate,
       onDragEnd: (_) => _stop(),
       child: _MouseDraggable(
         data: widget.data,
+        maxSimultaneousDrags: widget.enabled ? null : 0,
         feedback: feedback,
         childWhenDragging: faded,
         onDragUpdate: _onUpdate,
@@ -88,6 +113,7 @@ class _StudentDraggableState extends State<StudentDraggable> {
 class _MouseDraggable extends Draggable<StudentDrag> {
   const _MouseDraggable({
     required super.data,
+    required super.maxSimultaneousDrags,
     required super.feedback,
     required super.childWhenDragging,
     required super.onDragUpdate,
@@ -106,6 +132,7 @@ class _MouseDraggable extends Draggable<StudentDrag> {
 class _TouchDraggable extends Draggable<StudentDrag> {
   const _TouchDraggable({
     required super.data,
+    required super.maxSimultaneousDrags,
     required super.feedback,
     required super.childWhenDragging,
     required super.onDragUpdate,
