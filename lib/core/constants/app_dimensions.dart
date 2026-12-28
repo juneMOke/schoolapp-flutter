@@ -2050,9 +2050,8 @@ class AppDimensions {
   /// La ligne du numéro du jour.
   static const calendarMonthDayHeader = 24.0;
 
-  /// Une bande d'élément : avec son intitulé, ou en trait sans texte (compact).
+  /// Une bande d'élément, avec son intitulé.
   static const calendarBandHeight = 22.0;
-  static const calendarBandCompactHeight = 6.0;
   static const calendarBandGap = 2.0;
 
   /// Le contour en tirets d'un élément de l'école (CAL-R4).
@@ -2068,9 +2067,6 @@ class AppDimensions {
   /// Une carte de mini-mois (vue Année) et ses cases.
   static const calendarYearMonthMinWidth = 230.0;
   static const calendarYearDayCell = 26.0;
-
-  /// La liste du mois à côté du mois, dès `sideBySideMin` reçus (§4.1).
-  static const calendarSideListWidth = 280.0;
 
   /// Un cours bloqué (conflit professeur) dans le choix d'un créneau (EDT O2).
   static const timetableBlockedOptionOpacity = 0.6;
@@ -2452,25 +2448,8 @@ class AppDimensions {
   static const calendarDetailMedallion = 50.0;
   static const calendarDetailMedallionIcon = 24.0;
 
-  /// L'aide d'un calendrier garde au moins cette largeur à côté des gestes.
-  static const calendarHelpMinWidth = 200.0;
-
-  /// Une tuile « 21 nationaux » du bandeau : largeur plancher.
-  static const calendarBannerCountMinWidth = 84.0;
-
   /// Les petites icônes du bandeau (cadenas, crayon).
   static const calendarBannerSmallIcon = 11.0;
-
-  /// Les onglets de vue : hauteur d'un onglet, rayons, marge interne.
-  static const calendarTabHeight = 40.0;
-  static const calendarTabsRadius = 14.0;
-  static const calendarTabRadius = 10.0;
-  static const calendarTabsPadding = 4.0;
-  static const calendarTabIcon = 14.0;
-
-  /// La navigation de mois : boutons de 44 dp, libellé d'au moins 150.
-  static const calendarMonthNavButton = 44.0;
-  static const calendarMonthNavLabelMinWidth = 150.0;
 
   /// La légende : carré de couleur, hauteur d'une puce (poste, doigt).
   static const calendarLegendSwatch = 10.0;
@@ -2491,10 +2470,8 @@ class AppDimensions {
   static const calendarBandRowGap = 3.0;
   static const calendarBandRadius = 6.0;
   static const calendarBandInset = 4.0;
-  static const calendarBandCompactInset = 3.0;
   static const calendarMonthHeaderPadding = 10.0;
   static const calendarBandPaddingH = 6.0;
-  static const calendarBandCompactRowGap = 2.0;
   static const calendarBandBorderOpacity = 0.33;
   static const calendarBandLockOpacity = 0.7;
   static const calendarBandNationalMix = 0.2;
@@ -2511,9 +2488,6 @@ class AppDimensions {
   /// Les cases du mois, hautes au poste, plus basses sous 900 dp.
   static const calendarMonthCellMinHeightWide = 112.0;
   static const calendarMonthCellMinHeightNarrow = 92.0;
-
-  /// Le trait d'une période dans le mois compact : estompé.
-  static const calendarCompactPeriodOpacity = 0.45;
 
   /// La pastille du jour du jour dans le mois.
   static const calendarTodayDot = 22.0;
@@ -3929,4 +3903,34 @@ class AppDimensions {
   static const double agendaSegmentRailRadius = 14.0;
   static const double agendaSegmentIcon = 14.0;
   static const double agendaSegmentCount = 18.0;
+
+  // Calendrier d'une année v2.
+  static const double agdYearTrackWidth = 360.0;
+  static const double agdYearTrackMinWidth = 200.0;
+
+  /// La ligne d'état du bandeau (pastilles et publication) garde cette place
+  /// avant que la barre des semaines ne prenne le reste.
+  static const double agdYearStateWidth = 563.0;
+  static const double agdYearTrackHeight = 7.0;
+  static const double agdYearTrackMark = 11.0;
+  static const double agdYearTrackMarkWidth = 2.0;
+  static const double agdYearToolsRadius = 20.0;
+  static const double agdYearToolsPad = 14.0;
+  static const double agdYearNavLabelMin = 118.0;
+  static const double agdYearSideWidth = 290.0;
+  static const double agdYearKeyDash = 3.0;
+  static const double agdYearKeyGap = 2.0;
+  static const double agdYearKeyStroke = 1.2;
+  static const double agdYearAddPillIcon = 11.0;
+  static const double agdYearDayCard = 48.0;
+  static const double agdYearDayCardHeight = 60.0;
+  static const double agdYearDayDot = 5.0;
+  static const double agdYearDayMedallion = 34.0;
+  static const double agdYearDayMedallionIcon = 17.0;
+  static const double agdYearUnderlineDepth = 5.0;
+  static const double agdYearSkeletonHero = 286.0;
+  static const double agdYearSkeletonPill = 100.0;
+  static const double agdYearSkeletonShort = 0.4;
+  static const double agdYearSkeletonLong = 0.7;
+  static const double agdYearSkeletonView = 480.0;
 }

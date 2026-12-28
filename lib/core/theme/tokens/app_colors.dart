@@ -964,11 +964,9 @@ class AppColors {
   /// Les voiles du bandeau : médaillon, tuiles, pastille du cadre.
   static const calendarBannerVeil = Color(0x1FFAFAF7);
   static const calendarBannerVeilBorder = Color(0x33FAFAF7);
-  static const calendarBannerTile = Color(0x17FAFAF7);
   static const calendarBannerTileBorder = Color(0x24FAFAF7);
   static const calendarBannerChip = Color(0x24FAFAF7);
   static const calendarBannerIcon = Color(0xFFF3E2C4);
-  static const calendarBannerTileLabel = Color(0xB3FAFAF7);
 
   /// Les pastilles de statut du bandeau : fond doux opaque.
   static const calendarLiveSoft = Color(0xFFEBF2ED);
@@ -982,35 +980,26 @@ class AppColors {
   /// La marque « à vérifier » d'une bande du mois.
   static const calendarVerifyDot = warning;
 
-  /// Les onglets de vue : crème, actif en terre cuite.
-  static const calendarTabsSurface = Color(0xFFF8F0E5);
-  static const calendarTabsBorder = calendarUpcomingBorder;
-  static const calendarTabsInk = calendarHeroEnd;
-  static const calendarTabsShadow = Color(0xCCB85C2C);
-
-  /// Les boutons de mois : fond crème, bord terre cuite pâle.
-  static const calendarNavSurface = calendarUpcomingMid;
-
   /// La grille du mois : bandeau des jours, week-end, hors mois, aujourd'hui,
   /// jour touché.
-  static const calendarMonthHeader = Color(0xFF965330);
+  static const calendarMonthHeader = terreCuite;
   static const calendarMonthHeaderWeekend = Color(0x9EFFFFFF);
   static const calendarMonthHeaderDivider = Color(0x1FFFFFFF);
-  static const calendarWeekendSurface = Color(0xFFF8F5F1);
+  static const calendarWeekendSurface = Color(0xFFFBFAF6);
   static const calendarOutOfMonthHatch = Color(0x0D8C8478);
-  static const calendarTodaySurface = Color(0x1FD9A24E);
+  static const calendarTodaySurface = Color(0xFFFBF5E9);
   static const calendarTodayRing = Color(0x80B85C2C);
 
-  /// Grille du mois renforcée (recette du 2026-11-21) : le trait entre deux
+  /// Grille du mois (maquette v2) : le trait entre deux
   /// jours, et le même trait redessiné par-dessus les bandes, voilé, pour
   /// que chaque jour reste une case distincte sous une période.
-  static const calendarMonthGridLine = borderStrong;
-  static const calendarMonthGridLineOverBand = Color(0x8CC9C3B0);
+  static const calendarMonthGridLine = Color(0xFFEFEDE7);
+  static const calendarMonthGridLineOverBand = Color(0x66D9D5C9);
 
   /// Le cadre d'aujourd'hui, dessiné au-dessus des bandes.
   static const calendarTodayRingStrong = terreCuite;
   static const calendarSelectedSurface = Color(0x141B4D6B);
-  static const calendarHover = Color(0x0FB85C2C);
+  static const calendarHover = Color(0xFFFCF3F0);
 
   /// La liste : en-tête de mois, compteur, ligne en cours, pastille.
   static const calendarListMonthInk = terreCuite;
@@ -1784,4 +1773,7 @@ class AppColors {
   static const agendaHeroDanger = Color(0xFFFFB4A2);
   static const agendaRail = Color(0xFFEDF1F4);
   static const agendaSegmentCount = Color(0xFFDDE4EA);
+
+  // Calendrier d'une année v2.
+  static const agdYearTrackMark = Color(0xD9FAFAF7);
 }

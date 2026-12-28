@@ -39770,12 +39770,6 @@ abstract class AppLocalizations {
   /// **'List'**
   String get schoolCalendarViewList;
 
-  /// No description provided for @schoolCalendarCurrentMonth.
-  ///
-  /// In en, this message translates to:
-  /// **'Current month'**
-  String get schoolCalendarCurrentMonth;
-
   /// No description provided for @schoolCalendarPreviousMonth.
   ///
   /// In en, this message translates to:
@@ -39830,53 +39824,17 @@ abstract class AppLocalizations {
   /// **'{nature, select, PERIOD{Periods} ASSESSMENT{Tests} EXAM{Exams} BREAK{Holidays} PUBLIC_HOLIDAY{Holidays} other{School life}}'**
   String schoolCalendarNatureShort(String nature);
 
-  /// No description provided for @schoolCalendarHelpDesktop.
-  ///
-  /// In en, this message translates to:
-  /// **'Click a free day to add an event there, or an element for its details.'**
-  String get schoolCalendarHelpDesktop;
-
-  /// No description provided for @schoolCalendarHelpTouch.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap a day to see what it holds and add an event.'**
-  String get schoolCalendarHelpTouch;
-
-  /// No description provided for @schoolCalendarHelpRead.
-  ///
-  /// In en, this message translates to:
-  /// **'Click an element to see its details.'**
-  String get schoolCalendarHelpRead;
-
   /// No description provided for @schoolCalendarHelpArchived.
   ///
   /// In en, this message translates to:
   /// **'Archived calendar: read only.'**
   String get schoolCalendarHelpArchived;
 
-  /// No description provided for @schoolCalendarHelpTouchWide.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap a free day to add an event there, or an element for its details.'**
-  String get schoolCalendarHelpTouchWide;
-
-  /// No description provided for @schoolCalendarHelpReadTouch.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap an element to see its details.'**
-  String get schoolCalendarHelpReadTouch;
-
   /// No description provided for @schoolCalendarMoreActions.
   ///
   /// In en, this message translates to:
   /// **'More actions'**
   String get schoolCalendarMoreActions;
-
-  /// No description provided for @schoolCalendarVerifyNotice.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 element carried over from last year to check: its date moved 52 weeks.} other{{count} elements carried over from last year to check: their dates moved 52 weeks.}}'**
-  String schoolCalendarVerifyNotice(int count);
 
   /// No description provided for @schoolCalendarReview.
   ///
@@ -39949,12 +39907,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No element matches'**
   String get schoolCalendarEmptyFiltered;
-
-  /// No description provided for @schoolCalendarEmptyFilteredHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Turn natures back on in the legend.'**
-  String get schoolCalendarEmptyFilteredHint;
 
   /// No description provided for @schoolCalendarDates.
   ///
@@ -40302,12 +40254,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete this event?'**
   String get schoolCalendarDeleteTitle;
-
-  /// No description provided for @schoolCalendarDeleteBody.
-  ///
-  /// In en, this message translates to:
-  /// **'“{title}” ({dates}) leaves the {year} calendar. Teachers, pupils and parents will no longer see it.'**
-  String schoolCalendarDeleteBody(String title, String dates, String year);
 
   /// No description provided for @schoolCalendarSnackAdded.
   ///
@@ -40759,18 +40705,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 week} other{{count} weeks}}'**
   String schoolCalendarWeeksCount(int count);
 
-  /// No description provided for @schoolCalendarNationalCountLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{national} other{national}}'**
-  String schoolCalendarNationalCountLabel(int count);
-
-  /// No description provided for @schoolCalendarInternalCountLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{internal} other{internal}}'**
-  String schoolCalendarInternalCountLabel(int count);
-
   /// No description provided for @schoolCalendarKeyNational.
   ///
   /// In en, this message translates to:
@@ -40800,6 +40734,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Today'**
   String get schoolCalendarToday;
+
+  /// No description provided for @agdYearViewAgenda.
+  ///
+  /// In en, this message translates to:
+  /// **'Agenda'**
+  String get agdYearViewAgenda;
+
+  /// No description provided for @agdYearBetweenPeriods.
+  ///
+  /// In en, this message translates to:
+  /// **'between two periods'**
+  String get agdYearBetweenPeriods;
+
+  /// No description provided for @agdYearCountdown.
+  ///
+  /// In en, this message translates to:
+  /// **'D−{count}'**
+  String agdYearCountdown(int count);
+
+  /// No description provided for @agdYearNoDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'no exam or break ahead'**
+  String get agdYearNoDeadline;
+
+  /// No description provided for @agdYearImposed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{required item} other{required items}}'**
+  String agdYearImposed(int count);
+
+  /// No description provided for @agdYearInternals.
+  ///
+  /// In en, this message translates to:
+  /// **'School items'**
+  String get agdYearInternals;
+
+  /// No description provided for @agdYearAddedBySchool.
+  ///
+  /// In en, this message translates to:
+  /// **'added by the school'**
+  String agdYearAddedBySchool(int count);
+
+  /// No description provided for @agdYearCarried.
+  ///
+  /// In en, this message translates to:
+  /// **'carried-over dates'**
+  String get agdYearCarried;
+
+  /// No description provided for @agdYearPublishedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Published on {date} by {name}'**
+  String agdYearPublishedOn(String date, String name);
+
+  /// No description provided for @agdYearActor.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} ({role})'**
+  String agdYearActor(String name, String role);
+
+  /// No description provided for @agdYearRoleShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{role, select, DIRECTOR{Principal} ACADEMIC_ADMIN{Academic advisor} SUPER_ADMIN{Administrator} SECRETARY{Secretary} other{}}'**
+  String agdYearRoleShort(String role);
+
+  /// No description provided for @agdYearVerifyLead.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item carried over from last year} other{{count} items carried over from last year}}'**
+  String agdYearVerifyLead(int count);
+
+  /// No description provided for @agdYearVerifyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{to check: its date was shifted by 52 weeks.} other{to check: their dates were shifted by 52 weeks.}}'**
+  String agdYearVerifyBody(int count);
+
+  /// No description provided for @agdYearOfflineLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline.'**
+  String get agdYearOfflineLead;
+
+  /// No description provided for @agdYearOfflineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You are viewing the version saved on this device; your additions and changes stay here and will be sent when the network returns. Publishing waits for the network.'**
+  String get agdYearOfflineBody;
+
+  /// No description provided for @agdYearPreviousDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous day'**
+  String get agdYearPreviousDay;
+
+  /// No description provided for @agdYearNextDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Next day'**
+  String get agdYearNextDay;
+
+  /// No description provided for @agdYearDayToday.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} · Today'**
+  String agdYearDayToday(String day);
+
+  /// No description provided for @agdYearDayItems.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}, {count, plural, =0{no items} =1{1 item} other{{count} items}}'**
+  String agdYearDayItems(String day, int count);
+
+  /// No description provided for @agdYearFilteredHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn categories back on in the legend.'**
+  String get agdYearFilteredHint;
+
+  /// No description provided for @agdYearDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'“{title}” ({dates}) will be removed from the {year} calendar.'**
+  String agdYearDeleteBody(String title, String dates, String year);
+
+  /// No description provided for @agdYearOutOfYear.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 event falls outside the national framework year ({range}). Change its date or delete it to publish.} other{{count} events fall outside the national framework year ({range}). Change their dates or delete them to publish.}}'**
+  String agdYearOutOfYear(int count, String range);
+
+  /// No description provided for @agdYearOutOfYearItem.
+  ///
+  /// In en, this message translates to:
+  /// **'“{title}” · {dates}'**
+  String agdYearOutOfYearItem(String title, String dates);
+
+  /// No description provided for @agdYearPublishChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The calendar was just changed on another device: it has been reloaded. Check it, then publish again.'**
+  String get agdYearPublishChanged;
+
+  /// No description provided for @agdYearPrintDraftEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar {year} · draft'**
+  String agdYearPrintDraftEyebrow(String year);
+
+  /// No description provided for @agdYearPdfDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft: not published'**
+  String get agdYearPdfDraft;
+
+  /// No description provided for @agdYearPdfDraftStamp.
+  ///
+  /// In en, this message translates to:
+  /// **'DRAFT'**
+  String get agdYearPdfDraftStamp;
+
+  /// No description provided for @agdYearTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {week} of {count}, {percent}% of the year'**
+  String agdYearTrack(int week, int count, int percent);
 
   /// No description provided for @schoolCalendarDuplicateNextYear.
   ///
@@ -41406,12 +41508,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 slot was refused by the server: set it again or clear it.} other{{count} slots were refused by the server: set them again or clear them.}}'**
   String classTimetablePublishRejected(int count);
-
-  /// No description provided for @calendarMonthMoreCompact.
-  ///
-  /// In en, this message translates to:
-  /// **'+{count}'**
-  String calendarMonthMoreCompact(int count);
 
   /// No description provided for @classTimetableErrorNetworkTitle.
   ///

@@ -637,4 +637,13 @@ class AppTypography {
     fontWeight: FontWeight.w600,
     letterSpacing: 0,
   );
+
+  // Calendrier d'une année v2 : le numéro d'un jour de l'agenda.
+  static const agdYearDayNumber = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 16,
+    height: 1.2,
+    fontWeight: FontWeight.w700,
+    fontFeatures: [FontFeature.tabularFigures()],
+  );
 }

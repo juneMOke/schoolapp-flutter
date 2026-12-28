@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_actor.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_element.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_refusal.dart';
@@ -22,13 +23,28 @@ class CalendarLabels {
       l10n.schoolCalendarPhase(phase.wire);
 
   /// « 9 → 10 juin » ; un seul jour : « mardi 30 juin ».
-  static String dates(BuildContext context, CalendarElement element) =>
-      range(context, element.startDate, element.endDate);
+  static String dates(
+    BuildContext context,
+    CalendarElement element, {
+    bool year = false,
+  }) => range(context, element.startDate, element.endDate, year: year);
 
-  static String range(BuildContext context, DateTime start, DateTime end) {
-    final dates = MaterialLocalizations.of(context);
-    if (start == end) return dates.formatFullDate(start).toLowerCaseFirst();
-    return '${dates.formatShortMonthDay(start)} → ${dates.formatShortMonthDay(end)}';
+  /// Un mois commun ne se dit qu'une fois (« 21 → 30 déc. ») ; [year] ajoute
+  /// l'année de la fin (« 31 déc. → 2 janv. 2027 »).
+  static String range(
+    BuildContext context,
+    DateTime start,
+    DateTime end, {
+    bool year = false,
+  }) {
+    String last(String text) => year ? '$text ${end.year}' : text;
+    if (start == end) return last(weekdayDay(context, start));
+    final sameMonth = start.year == end.year && start.month == end.month;
+    final dayFirst = shortDay(context, start).startsWith('${start.day}');
+    final from = sameMonth && dayFirst
+        ? '${start.day}'
+        : shortDay(context, start);
+    return last('$from → ${shortDay(context, end)}');
   }
 
   /// « 1 sept. 2025 → 3 juil. 2026 » : les bornes d'une année, avec l'année.
@@ -48,11 +64,38 @@ class CalendarLabels {
         '${dayWithYear(context, day)}';
   }
 
+  /// « Dimanche 27 décembre ».
+  static String weekdayLong(BuildContext context, DateTime day) {
+    final name = AppLocalizations.of(
+      context,
+    )!.calendarWeekdayName('${day.weekday}');
+    return '${name[0].toUpperCase()}${name.substring(1)} '
+        '${dayLong(context, day)}';
+  }
+
   /// « mardi 9 juin » : le jour touché, sans l'année.
   static String weekdayDay(BuildContext context, DateTime day) {
     final l10n = AppLocalizations.of(context)!;
     return '${l10n.calendarWeekdayName('${day.weekday}')} '
         '${shortDay(context, day)}';
+  }
+
+  /// « Décembre 2026 ».
+  static String month(BuildContext context, DateTime month) {
+    final raw = MaterialLocalizations.of(context).formatMonthYear(month);
+    return raw.isEmpty ? raw : '${raw[0].toUpperCase()}${raw.substring(1)}';
+  }
+
+  /// « 27 décembre » : le jour et le mois en toutes lettres.
+  static String dayLong(BuildContext context, DateTime day) {
+    final dates = MaterialLocalizations.of(context);
+    final month = dates
+        .formatMonthYear(day)
+        .replaceAll(dates.formatYear(day), '')
+        .trim();
+    return shortDay(context, day).startsWith('${day.day}')
+        ? '${day.day} $month'
+        : '$month ${day.day}';
   }
 
   /// « 15 juin ».
@@ -61,6 +104,14 @@ class CalendarLabels {
 
   static String day(BuildContext context, DateTime day) =>
       MaterialLocalizations.of(context).formatMediumDate(day);
+
+  /// « M. Moke (Directeur) » ; `null` sans nom.
+  static String? actor(AppLocalizations l10n, CalendarActor? actor) {
+    final name = actor?.name;
+    if (name == null) return null;
+    final role = l10n.agdYearRoleShort(actor?.role ?? '');
+    return role.isEmpty ? name : l10n.agdYearActor(name, role);
+  }
 
   static String scope(
     AppLocalizations l10n,
@@ -110,9 +161,4 @@ class CalendarLabels {
 
   static String refusalCode(AppLocalizations l10n, String? code) =>
       l10n.schoolCalendarRefusal(code ?? '');
-}
-
-extension on String {
-  String toLowerCaseFirst() =>
-      isEmpty ? this : '${this[0].toLowerCase()}${substring(1)}';
 }
