@@ -27,6 +27,9 @@ class SchoolCalendarPdfLabels {
   final String Function(CalendarNature nature) natureName;
   final String Function(CalendarElement element) dates;
 
+  /// L'intitulé : « P1 · 1er semestre » pour une période.
+  final String Function(CalendarElement element) elementTitle;
+
   /// Ce que l'élément concerne, s'il ne concerne pas toute l'école.
   final String? Function(CalendarElement element)? scopeName;
 
@@ -43,6 +46,7 @@ class SchoolCalendarPdfLabels {
     required this.monthName,
     required this.natureName,
     required this.dates,
+    required this.elementTitle,
     this.draftStamp,
     this.scopeName,
   });

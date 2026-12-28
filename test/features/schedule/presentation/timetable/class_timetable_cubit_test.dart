@@ -15,6 +15,7 @@ import 'package:school_app_flutter/features/schedule/data/timetable/class_timeta
 import 'package:school_app_flutter/features/schedule/presentation/timetable/bloc/class_timetable_cubit.dart';
 import 'package:school_app_flutter/features/schedule/data/timetable/timetable_class_memory.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/weekday.dart';
+import 'package:school_app_flutter/features/school_calendar/data/sync/calendar_pullers.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 
 import '../../../../core/offline/offline_full_test_db.dart';
@@ -227,6 +228,35 @@ void main() {
       ).thenAnswer((_) async => const Left(StorageFailure()));
       await cubit.undo();
       expect(cubit.state.undoDepth, 1);
+    });
+
+    test('à l’ouverture, le calendrier de l’école est tiré aussi, et son '
+        'échec ne masque pas les classes', () async {
+      final coordinator = _Coordinator();
+      final pulled = <String>{};
+      when(() => coordinator.pullSubset(any())).thenAnswer((i) async {
+        final asked = i.positionalArguments.single as Set<String>;
+        pulled.addAll(asked);
+        return PullRunReport(
+          failed: asked.contains(kCalendarCalendarsResource) ? 1 : 0,
+        );
+      });
+      final cubit = cubitOf(coordinator: coordinator);
+      await cubit.load(pull: true);
+      expect(
+        pulled,
+        containsAll([
+          kCalendarFrameworkResource,
+          kCalendarCalendarsResource,
+          kCalendarEventsResource,
+        ]),
+      );
+      expect(cubit.state.status, ClassTimetableStatus.ready);
+
+      // Pas de classe : c'est l'emploi du temps qui parle, pas le calendrier.
+      when(() => reader.classOptions()).thenAnswer((_) async => const []);
+      await cubit.load(pull: true);
+      expect(cubit.state.status, ClassTimetableStatus.ready);
     });
 
     test('rien en local et tirage refusé : l’échec se dit, sinon la liste '

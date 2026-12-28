@@ -70,6 +70,9 @@ class ClassTimetableCubit extends Cubit<ClassTimetableState>
     try {
       final coordinator = pull ? this.coordinator : null;
       final report = await coordinator?.pullSubset(kClassTimetableResources);
+      if (report != null && !report.offline) {
+        await coordinator?.pullSubset(kClassTimetableCalendarResources);
+      }
       final options = await reader.classOptions();
       final cycles = await reader.cycles();
       final remembered = _opened ? null : await _memory?.read();

@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/core/offline/record_sync_state.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_actor.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_element.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
@@ -46,6 +47,8 @@ CalendarElement _p(
   rhythm: rhythm,
   periodOrder: period,
   subPeriodOrder: sub,
+  // Le serveur laisse remplacer tout élément, sauf les fériés.
+  replaceable: true,
 );
 
 const _finalists = CatalogLevelScope(['HUM4']);
@@ -212,6 +215,48 @@ class Calendar2026Repository extends FakeCalendarRepository {
     stored = events ?? schoolEvents();
   }
 
+  /// Où en est un geste juste enregistré : reçu par le serveur, sauf avis
+  /// contraire.
+  RecordSyncState written = RecordSyncState.synced;
+
+  @override
+  Future<Either<Failure, Unit>> saveEvent({
+    required String calendarId,
+    required CalendarElement element,
+  }) {
+    stored = [
+      for (final r in stored)
+        if (r.element.id != element.id) r,
+      SchoolEventRecord(
+        element: element,
+        calendarId: calendarId,
+        clientUpdatedAtMs: 2,
+        syncState: written,
+      ),
+    ];
+    return super.saveEvent(calendarId: calendarId, element: element);
+  }
+
+  @override
+  Future<Either<Failure, Unit>> deleteEvents({
+    required String calendarId,
+    required List<CalendarElement> elements,
+  }) {
+    final ids = {for (final e in elements) e.id};
+    stored = [
+      for (final r in stored)
+        if (!ids.contains(r.element.id)) r,
+    ];
+    if (written == RecordSyncState.pending) pending += elements.length;
+    return super.deleteEvents(calendarId: calendarId, elements: elements);
+  }
+
+  @override
+  Future<Either<Failure, Unit>> deleteEvent({
+    required String calendarId,
+    required CalendarElement element,
+  }) => deleteEvents(calendarId: calendarId, elements: [element]);
+
   SchoolCalendar get current => SchoolCalendar(
     id: 'cal-2026-2027',
     yearLabel: '2026-2027',
@@ -247,11 +292,36 @@ class Calendar2026Repository extends FakeCalendarRepository {
             if (twoRhythms)
               for (final (i, (s, e)) in _trimesters.indexed)
                 _p(i ~/ 2 + 1, i % 2 + 1, s, e, rhythm: PeriodRhythm.trimester),
+            if (twoRhythms) ...rhythmItems,
           ],
           document: document,
         ),
     ],
   );
+
+  /// Comme le cadre réel : examens, congés et vie de l'école écrits une fois
+  /// par rythme (un par semestre, deux par trimestre).
+  static final rhythmItems = [
+    for (final (rhythm, count) in const [
+      (PeriodRhythm.semester, 1),
+      (PeriodRhythm.trimester, 2),
+    ])
+      for (var i = 0; i < count; i++)
+        for (final nature in const [
+          CalendarNature.exam,
+          CalendarNature.holidayBreak,
+          CalendarNature.schoolLife,
+        ])
+          CalendarElement(
+            id: '${rhythm.wire}-${nature.wire}-$i',
+            source: CalendarSource.national,
+            nature: nature,
+            title: '${rhythm.wire} ${nature.wire} $i',
+            startDate: d(2027, 5, 24 + i),
+            endDate: d(2027, 5, 24 + i),
+            scope: RhythmScope(rhythm),
+          ),
+  ];
 
   static final _trimesters = [
     (d(2026, 9, 7), d(2026, 10, 23)),

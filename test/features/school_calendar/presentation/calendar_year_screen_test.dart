@@ -1,6 +1,10 @@
 import 'package:dartz/dartz.dart' hide State;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/widgets/overlays/publish_calendar_dialog.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/widgets/month/calendar_month_day_cell.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/widgets/calendar/calendar_legend_parts.dart';
+import 'package:flutter/services.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
@@ -105,16 +109,20 @@ void main() {
       tester,
       repository: Calendar2026Repository(twoRhythms: true),
     );
+    // Le compteur de chaque puce, dans l'ordre de la légende.
+    List<int> counts() => [
+      for (final chip in tester.widgetList<CalendarLegendChip>(
+        find.byType(CalendarLegendChip),
+      ))
+        chip.count,
+    ];
+    // Les éléments sans rythme, plus un de chaque par semestre, deux par
+    // trimestre ; les interrogations et les fériés n'en ont pas.
+    expect(counts(), [4, 4, 6, 4, 9, 7]);
     await tester.tap(find.text('Trimestres'));
     await tester.pumpAndSettle();
     expect(cubit.state.rhythmFor(cubit.state.openYear), PeriodRhythm.trimester);
-    expect(
-      cubit.state
-          .summaryOf(cubit.state.calendar!)
-          .shown
-          .where((e) => e.nature == CalendarNature.period),
-      hasLength(6),
-    );
+    expect(counts(), [6, 4, 7, 5, 9, 8]);
   });
 
   testWidgets('toutes les natures éteintes : message, rien d’autre (AN2)', (
@@ -513,4 +521,135 @@ void main() {
       expect(cubit.state.view, view);
     });
   }
+
+  group('bornes de l’année (m3, m4)', () {
+    testWidgets('« Ajouter » depuis le premier mois part de la rentrée', (
+      tester,
+    ) async {
+      final cubit = await show(tester);
+      cubit.showMonth(DateTime.utc(2026, 9));
+      await tester.pumpAndSettle();
+      await tester.tap(button('Ajouter un événement'));
+      await tester.pumpAndSettle();
+      expect(find.text('07/09/2026'), findsNWidgets(2));
+    });
+
+    testWidgets('un jour libre avant la rentrée n’ouvre rien', (tester) async {
+      final cubit = await show(tester);
+      cubit.showMonth(DateTime.utc(2026, 9));
+      await tester.pumpAndSettle();
+      final cells = tester.widgetList<CalendarMonthDayCell>(
+        find.byType(CalendarMonthDayCell),
+      );
+      final before = cells.firstWhere((c) => c.day == DateTime.utc(2026, 9, 2));
+      final after = cells.firstWhere((c) => c.day == DateTime.utc(2026, 9, 9));
+      expect((before.canAdd, before.onTap), (false, null));
+      expect(after.canAdd, isTrue);
+    });
+
+    testWidgets('téléphone : pas d’ajout un jour hors de l’année', (
+      tester,
+    ) async {
+      final cubit = await show(tester, size: const Size(360, 1800));
+      cubit.showDay(DateTime.utc(2026, 9, 2));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Ajouter le'), findsNothing);
+      cubit.showDay(DateTime.utc(2026, 9, 9));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Ajouter le'), findsOneWidget);
+    });
+  });
+
+  testWidgets('légende : lecteur d’écran et clavier (m5)', (tester) async {
+    final semantics = tester.ensureSemantics();
+    final cubit = await show(tester);
+    final chip = find.bySemanticsLabel('Fériés, 9');
+    expect(
+      tester.getSemantics(chip),
+      isSemantics(isButton: true, isToggled: true, hasTapAction: true),
+    );
+    tester.semantics.tap(find.semantics.byLabel('Fériés, 9'));
+    await tester.pumpAndSettle();
+    expect(cubit.state.hiddenNatures, {CalendarNature.publicHoliday});
+    Focus.of(
+      tester.element(
+        find.descendant(
+          of: find.byType(CalendarLegendChip).at(4),
+          matching: find.text('Fériés'),
+        ),
+      ),
+    ).requestFocus();
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    expect(cubit.state.hiddenNatures, isEmpty);
+    semantics.dispose();
+  });
+
+  testWidgets('la case du jour dit son contenu et son état (m6)', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    final cubit = await show(tester);
+    expect(
+      find.bySemanticsLabel(RegExp('27 décembre 2026, 1 élément, Aujourd')),
+      findsOneWidget,
+    );
+    cubit.selectDay(DateTime.utc(2026, 12, 25));
+    await tester.pumpAndSettle();
+    final christmas = find.bySemanticsLabel(
+      RegExp('25 décembre 2026, 2 éléments, Examens du 1er semestre, Noël'),
+    );
+    expect(
+      tester.getSemantics(christmas),
+      isSemantics(isSelected: true, isButton: true),
+    );
+    semantics.dispose();
+  });
+
+  testWidgets('supprimer : les enseignants, si le calendrier est publié '
+      '(m10)', (tester) async {
+    for (final published in [true, false]) {
+      await show(
+        tester,
+        view: CalendarView.list,
+        size: const Size(1440, 1600),
+        repository: Calendar2026Repository(published: published),
+      );
+      await tester.tap(find.text('Assemblée générale'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Supprimer'));
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining('Les enseignants ne le verront plus.'),
+        published ? findsOneWidget : findsNothing,
+      );
+      await tester.tap(find.text('Annuler'));
+      await tester.pumpAndSettle();
+    }
+  });
+
+  testWidgets('refus hors de l’année, événement inconnu ici : le motif (m12)', (
+    tester,
+  ) async {
+    final repository = Calendar2026Repository(published: false)
+      ..publishResults.add(
+        const Left(
+          CalendarRefusalFailure(
+            CalendarRefusal.eventsOutOfYear,
+            eventIds: ['ailleurs'],
+          ),
+        ),
+      );
+    await show(tester, repository: repository);
+    await tester.tap(button('Publier'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Publier').last);
+    await tester.pumpAndSettle();
+    expect(find.byType(PublishCalendarDialog), findsNothing);
+    expect(
+      find.textContaining('Des événements sortent des dates du cadre'),
+      findsOneWidget,
+    );
+  });
 }

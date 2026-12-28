@@ -76,6 +76,16 @@ void main() {
     expect(find.textContaining('rentrée le'), findsOneWidget);
   });
 
+  test('sans aucun calendrier publié, on ne dit pas « hors année »', () {
+    expect(PeriodBanners.speaks(const ClassCalendarWeek(days: [])), isFalse);
+    expect(
+      PeriodBanners.speaks(
+        const ClassCalendarWeek(days: [], schoolHasCalendar: true),
+      ),
+      isTrue,
+    );
+  });
+
   testWidgets('un examen suspend les cours et porte son bandeau, avec les '
       'jours qu’il touche', (tester) async {
     final days = DaysBetween.compute(

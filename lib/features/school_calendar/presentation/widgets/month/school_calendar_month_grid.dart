@@ -8,10 +8,13 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_element.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
+import 'package:school_app_flutter/features/school_calendar/domain/services/calendar_days.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/helpers/calendar_labels.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/helpers/calendar_weekday_labels.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/helpers/month_layout.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/month/calendar_month_band.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/month/calendar_month_day_cell.dart';
+import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Le mois du calendrier scolaire (🆕, spec Calendrier §4.6 D, maquette
 /// `CalMonthView`) : une carte, un bandeau des jours (lundi en premier), une
@@ -39,6 +42,10 @@ class SchoolCalendarMonthGrid extends StatelessWidget {
   /// Un jour libre survolé propose « + Ajouter ».
   final bool canAdd;
 
+  /// Les bornes de l'année : un jour libre au-delà ne propose rien.
+  final DateTime? firstDay;
+  final DateTime? lastDay;
+
   const SchoolCalendarMonthGrid({
     super.key,
     required this.year,
@@ -51,6 +58,8 @@ class SchoolCalendarMonthGrid extends StatelessWidget {
     this.onElementTap,
     this.onDayTap,
     this.canAdd = false,
+    this.firstDay,
+    this.lastDay,
   });
 
   static const int _lanes = 4;
@@ -189,11 +198,16 @@ class _WeekRow extends StatelessWidget {
                           isToday: week.days[col] == grid.today,
                           isSelected: week.days[col] == grid.selectedDay,
                           narrow: grid.narrow,
-                          canAdd: grid.canAdd && _isFree(week.days[col]),
+                          canAdd: _canAdd(week.days[col]),
+                          titles: _titles(context, week.days[col]),
                           first: col == 0,
                           headerHeight: header,
                           hidden: week.hiddenByCol[col],
-                          onTap: grid.onDayTap == null
+                          // Un jour libre où l'on n'ajoute pas ne répond pas.
+                          onTap:
+                              grid.onDayTap == null ||
+                                  (_isFree(week.days[col]) &&
+                                      !_canAdd(week.days[col]))
                               ? null
                               : () => grid.onDayTap!(week.days[col]),
                         ),
@@ -237,6 +251,23 @@ class _WeekRow extends StatelessWidget {
         },
       ),
     );
+  }
+
+  bool _canAdd(DateTime day) {
+    final first = grid.firstDay;
+    final last = grid.lastDay;
+    return grid.canAdd &&
+        _isFree(day) &&
+        (first == null || !day.isBefore(CalendarDays.of(first))) &&
+        (last == null || !day.isAfter(CalendarDays.of(last)));
+  }
+
+  List<String> _titles(BuildContext context, DateTime day) {
+    final l10n = AppLocalizations.of(context)!;
+    return [
+      for (final e in grid.elements)
+        if (e.covers(day)) CalendarLabels.title(l10n, e),
+    ];
   }
 
   bool _isFree(DateTime day) => grid.elements.every(

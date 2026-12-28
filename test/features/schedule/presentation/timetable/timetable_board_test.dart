@@ -198,6 +198,32 @@ void main() {
     });
   });
 
+  testWidgets('à la souris, cliquer la carte survolée la garde repérée', (
+    tester,
+  ) async {
+    Set<String> linked() => {
+      for (final c in tester.widgetList<ClassSessionChip>(
+        find.byType(ClassSessionChip),
+      ))
+        if (c.emphasis == SessionEmphasis.linked) c.cell.subjectLabel,
+    };
+    await open(tester, sampleState(published7a()));
+    final card = tester.getCenter(find.text('4/4 h'));
+    final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    addTearDown(mouse.removePointer);
+    await mouse.addPointer(location: Offset.zero);
+    await mouse.moveTo(card);
+    await tester.pumpAndSettle();
+    expect(linked(), {'Sciences'});
+    await mouse.down(card);
+    await mouse.up();
+    await tester.pumpAndSettle();
+    expect(linked(), {'Sciences'});
+    await mouse.moveTo(Offset.zero);
+    await tester.pumpAndSettle();
+    expect(linked(), isEmpty);
+  });
+
   testWidgets('survoler un enseignant repère tous ses cours', (tester) async {
     await open(tester, sampleState(published7a()));
     final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);

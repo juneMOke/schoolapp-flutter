@@ -15,6 +15,7 @@ import 'package:school_app_flutter/features/school_calendar/presentation/bloc/sc
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/school_calendar_state.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/helpers/calendar_rights.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/pages/calendar_location.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/pages/calendar_notice_scope.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/pages/school_calendar_page_actions.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/pages/school_calendar_print.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/pages/school_calendar_publish_actions.dart';
@@ -41,8 +42,10 @@ class SchoolCalendarPage extends StatelessWidget {
       builder: (context) => SyncLifecycleObserver(
         onResume: () => unawaited(context.read<SchoolCalendarCubit>().load()),
         onPause: () {},
-        child: OnlineOnly(
-          builder: (context, online) => _Screen(online: online),
+        child: CalendarNoticeScope(
+          child: OnlineOnly(
+            builder: (context, online) => _Screen(online: online),
+          ),
         ),
       ),
     ),
@@ -122,7 +125,7 @@ class _Screen extends StatelessWidget {
         child: PageActionShortcut(
           action: PageAction.print,
           onInvoke: calendar != null
-              ? () => unawaited(printSchoolCalendar(context, state))
+              ? () => unawaited(printSchoolCalendar(context, cubit))
               : null,
           child: child,
         ),
@@ -184,7 +187,7 @@ class _Screen extends StatelessWidget {
                     ).duplicate(calendar),
                   )
                 : null,
-            print: () => unawaited(printSchoolCalendar(context, state)),
+            print: () => unawaited(printSchoolCalendar(context, cubit)),
             officialDocument:
                 online &&
                     state.library.frameworkOf(calendar.yearLabel)?.document !=

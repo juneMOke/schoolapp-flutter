@@ -64,7 +64,7 @@ class SchoolCalendarPdfKeyDates extends pw.StatelessWidget {
           pw.Expanded(
             child: pw.RichText(
               text: pw.TextSpan(
-                text: e.title,
+                text: labels.elementTitle(e),
                 style: calendarPdfBold(7, calendarPdfInk),
                 children: [
                   if (scope != null)

@@ -1,16 +1,16 @@
-import 'package:flutter/widgets.dart';
+import 'dart:async';
+
 import 'package:get_it/get_it.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
-import 'package:school_app_flutter/features/communication/domain/entities/announcement_audience.dart';
 import 'package:school_app_flutter/features/communication/domain/entities/announcement_content.dart';
 import 'package:school_app_flutter/features/communication/presentation/bloc/pending_announcement_seed.dart';
 import 'package:school_app_flutter/features/communication/presentation/helpers/communication_navigation.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_element.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
-import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_scope.dart';
-import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_scope_options.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/school_calendar.dart';
-import 'package:school_app_flutter/features/school_calendar/presentation/helpers/calendar_labels.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/bloc/school_calendar_state.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/pages/calendar_family_notice.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/pages/calendar_notice_scope.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/pages/school_calendar_page_actions.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -18,113 +18,107 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// message de réussite propose un communiqué prérempli. Rien ne part d'ici :
 /// l'école relit, puis envoie elle-même.
 extension CalendarAnnouncementActions on SchoolCalendarPageActions {
-  /// Un événement ajouté, modifié ou supprimé. Un brouillon n'est pas encore
-  /// connu des familles ; les interrogations restent internes.
-  void changed(
-    String message,
-    CalendarElement element, {
-    bool deleted = false,
-  }) {
-    final state = cubit.state;
-    final calendar = state.calendar;
-    final known =
-        calendar != null &&
-        const {
-          CalendarPhase.upcoming,
-          CalendarPhase.inForce,
-        }.contains(state.phaseOf(calendar));
-    succeeded(
+  /// Un geste sur [calendar] est enregistré : [saved] écrit, ou [removed]
+  /// supprimés. [told] est ce que le communiqué citerait, [before] la version
+  /// connue des familles.
+  ///
+  /// Le communiqué n'est proposé qu'une fois le geste reçu par le serveur :
+  /// hors ligne ou refusé, il annoncerait ce qui n'existe pas. Un brouillon
+  /// n'est pas connu des familles ; les interrogations restent internes.
+  Future<void> changed(
+    String message, {
+    required SchoolCalendar calendar,
+    required List<CalendarElement> told,
+    CalendarElement? saved,
+    List<CalendarElement> removed = const [],
+    CalendarElement? before,
+  }) async {
+    final scope = CalendarNoticeScope.maybeOf(context);
+    final turn = scope?.begin();
+    AppSnackBar.showSuccess(context, message);
+    final known = const {
+      CalendarPhase.upcoming,
+      CalendarPhase.inForce,
+    }.contains(cubit.state.phaseOf(calendar));
+    if (!known ||
+        !rights.canAnnounce ||
+        told.isEmpty ||
+        told.any((e) => e.nature == CalendarNature.assessment) ||
+        (before != null &&
+            CalendarFamilyNotice.sameForFamilies(before, told.single))) {
+      return;
+    }
+    final sent = await _sent(calendar, saved, removed);
+    if (!sent || !context.mounted) return;
+    if (turn != null && !scope!.isLatest(turn)) return;
+    _offer(
       message,
-      known && element.nature != CalendarNature.assessment
-          ? CalendarAnnouncement.event(
-              context,
-              element,
-              state.scopes,
-              deleted: deleted,
-            )
-          : null,
-    );
-  }
-
-  /// [message], avec « Prévenir les familles » si [content] est proposé et
-  /// que le compte peut envoyer un communiqué.
-  void succeeded(String message, AnnouncementContent? content) {
-    final l10n = AppLocalizations.of(context)!;
-    final offered = content != null && rights.canAnnounce;
-    AppSnackBar.showSuccess(
-      context,
-      message,
-      actionLabel: offered ? l10n.agdYearNotifyFamilies : null,
-      onAction: offered
-          ? () {
-              if (!context.mounted) return;
-              GetIt.instance<PendingAnnouncementSeed>().request(content);
-              openAnnouncements(context, title: l10n.subMenuAnnouncements);
-            }
-          : null,
-    );
-  }
-}
-
-/// Les communiqués proposés par le calendrier.
-abstract final class CalendarAnnouncement {
-  static AnnouncementContent published(
-    BuildContext context,
-    SchoolCalendar calendar,
-  ) {
-    final l10n = AppLocalizations.of(context)!;
-    return AnnouncementContent(
-      title: l10n.agdYearNoticeTitle(calendar.yearLabel),
-      body: l10n.agdYearNoticePublished(
-        calendar.yearLabel,
-        CalendarLabels.weekdayWithYear(context, calendar.startDate),
-        CalendarLabels.weekdayWithYear(context, calendar.endDate),
+      CalendarFamilyNotice.events(
+        context,
+        told,
+        cubit.state.scopes,
+        yearLabel: calendar.yearLabel,
+        before: before,
+        deleted: saved == null && identical(told, removed),
       ),
     );
   }
 
-  static AnnouncementContent event(
-    BuildContext context,
-    CalendarElement element,
-    CalendarScopeOptions scopes, {
-    bool deleted = false,
-  }) {
-    final l10n = AppLocalizations.of(context)!;
-    final start = CalendarLabels.weekdayWithYear(context, element.startDate);
-    final dates = element.startDate == element.endDate
-        ? start
-        : l10n.agdYearNoticeRange(
-            start,
-            CalendarLabels.weekdayWithYear(context, element.endDate),
-          );
-    final title = CalendarLabels.title(l10n, element);
-    return AnnouncementContent(
-      title: title,
-      body: deleted
-          ? l10n.agdYearNoticeDeleted(title, dates)
-          : l10n.agdYearNoticeEvent(title, dates),
-      audience: audience(element.scope, scopes),
-    );
+  /// [message] ; avec « Prévenir les familles » si le compte peut envoyer un
+  /// communiqué.
+  void succeeded(String message, AnnouncementContent content) {
+    CalendarNoticeScope.maybeOf(context)?.begin();
+    if (rights.canAnnounce) return _offer(message, content);
+    AppSnackBar.showSuccess(context, message);
   }
 
-  /// Les niveaux de l'école que [scope] concerne. Une portée que l'école ne
-  /// sait pas traduire laisse la sélection vide : elle choisit elle-même,
-  /// plutôt que d'écrire à toutes les familles.
-  static AnnouncementAudience audience(
-    CalendarScope scope,
-    CalendarScopeOptions scopes,
-  ) {
-    if (scope is SchoolScope) return const SchoolAudience();
-    final rhythms = {for (final c in scopes.cycles) c.code: c.rhythm};
-    return LevelsAudience([
-      for (final level in scopes.levels)
-        if (level.id case final id?)
-          if (ClassroomScopeKey(
-            cycleCode: level.cycleCode,
-            levelCode: level.code,
-            rhythm: rhythms[level.cycleCode],
-          ).isConcernedBy(scope))
-            id,
-    ]);
+  void _offer(String message, AnnouncementContent content) {
+    final l10n = AppLocalizations.of(context)!;
+    final shown = AppSnackBar.showSuccess(
+      context,
+      message,
+      duration: AppSnackBar.offerDuration,
+      persist: false,
+      actionLabel: l10n.agdYearNotifyFamilies,
+      onAction: () {
+        if (!context.mounted) return;
+        GetIt.instance<PendingAnnouncementSeed>().request(content);
+        openAnnouncements(context, title: l10n.subMenuAnnouncements);
+      },
+    );
+    CalendarNoticeScope.maybeOf(context)?.hold(shown);
+  }
+
+  /// Vrai quand le serveur a pris le geste ; faux s'il le refuse, si un autre
+  /// appareil a gagné, si le calendrier n'est plus à l'écran, ou si rien
+  /// n'arrive à temps.
+  Future<bool> _sent(
+    SchoolCalendar calendar,
+    CalendarElement? saved,
+    List<CalendarElement> removed,
+  ) async {
+    bool? verdict(SchoolCalendarState state) {
+      if (state.calendar?.id != calendar.id) return false;
+      if (saved != null) {
+        final record = state.recordOf(saved.id);
+        if (record == null || record.isPending) return null;
+        return !record.isRejected &&
+            CalendarFamilyNotice.sameForFamilies(record.element, saved);
+      }
+      for (final e in removed) {
+        final record = state.recordOf(e.id);
+        // Revenu : la suppression est refusée, ou un autre appareil a gagné.
+        if (record != null) return record.isPending ? null : false;
+      }
+      return state.pendingCount > 0 ? null : true;
+    }
+
+    final now = verdict(cubit.state);
+    if (now != null) return now;
+    return cubit.stream
+        .map(verdict)
+        .firstWhere((v) => v != null, orElse: () => false)
+        .then((v) => v ?? false)
+        .timeout(AppSnackBar.sendingDuration, onTimeout: () => false);
   }
 }

@@ -1,5 +1,6 @@
 import 'package:school_app_flutter/core/components/cards/eteelo_dashed_border.dart';
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/controls/eteelo_activatable.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/school_calendar_tones.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -38,7 +39,7 @@ class CalendarLegendChip extends StatelessWidget {
     final tone = nature.tone;
     final ink = shown ? tone.ink : AppColors.textMuted;
     final decoration = shown ? null : TextDecoration.lineThrough;
-    final chip = Opacity(
+    Widget chip(bool focused) => Opacity(
       opacity: shown ? 1 : AppDimensions.calendarLegendStrikeOpacity,
       child: Container(
         constraints: BoxConstraints(
@@ -71,6 +72,14 @@ class CalendarLegendChip extends StatelessWidget {
                   )
                 : AppColors.border,
           ),
+          boxShadow: focused
+              ? const [
+                  BoxShadow(
+                    color: AppColors.stateFocus,
+                    spreadRadius: AppSpacing.xs / 2,
+                  ),
+                ]
+              : null,
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -119,17 +128,14 @@ class CalendarLegendChip extends StatelessWidget {
       button: true,
       toggled: shown,
       label: '$label, $count',
-      excludeSemantics: true,
-      child: MouseRegion(
-        cursor: SystemMouseCursors.click,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: onTap,
+      child: EteeloActivatable(
+        onActivate: onTap,
+        builder: (context, highlight) => ExcludeSemantics(
           child: ConstrainedBox(
             constraints: const BoxConstraints(
               minHeight: AppDimensions.minTouchTarget,
             ),
-            child: Align(widthFactor: 1, child: chip),
+            child: Align(widthFactor: 1, child: chip(highlight.focused)),
           ),
         ),
       ),

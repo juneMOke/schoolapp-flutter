@@ -63,7 +63,7 @@ class DistributionHeader extends StatelessWidget {
 
 /// La carte d'un cours : nom et « placé/prévu h », la barre d'un segment par
 /// heure (rouge au-delà du prévu, pâle pour ce qui reste), l'enseignant.
-class DistributionCard extends StatelessWidget {
+class DistributionCard extends StatefulWidget {
   final TimetableCourse course;
   final CourseDomainTone tone;
   final int placed;
@@ -86,7 +86,28 @@ class DistributionCard extends StatelessWidget {
   });
 
   @override
+  State<DistributionCard> createState() => _DistributionCardState();
+}
+
+class _DistributionCardState extends State<DistributionCard> {
+  /// La souris est sur la carte : un clic ne libère pas ce qu'elle repère.
+  bool _hovered = false;
+
+  void _hover(bool on) {
+    _hovered = on;
+    widget.onLink?.call(on);
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final DistributionCard(
+      :course,
+      :tone,
+      :placed,
+      :linked,
+      :dimmed,
+      :onLinkTeacher,
+    ) = widget;
     final l10n = AppLocalizations.of(context)!;
     final planned = course.weeklyHours;
     final color = planned == null
@@ -94,7 +115,7 @@ class DistributionCard extends StatelessWidget {
         : planned == placed
         ? AppColors.vertSavane
         : AppColors.ambreInk;
-    final hover = onLink;
+    final hover = widget.onLink;
     final segments = planned == null
         ? placed
         : (planned > placed ? planned : placed);
@@ -109,15 +130,15 @@ class DistributionCard extends StatelessWidget {
           type: MaterialType.transparency,
           child: InkWell(
             borderRadius: AppRadius.brMd,
-            onHover: hover,
+            onHover: hover == null ? null : _hover,
             onFocusChange: hover,
             // Au doigt, toucher une carte la repère ou la libère.
-            onTap: hover == null ? null : () => hover(!linked),
+            onTap: hover == null ? null : () => hover(_hovered || !linked),
             // L'appui long repère tous les cours de son enseignant ; toucher
             // la carte libère.
             onLongPress: course.teacherLabel == null || onLinkTeacher == null
                 ? null
-                : () => onLinkTeacher?.call(true),
+                : () => onLinkTeacher(true),
             child: Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: AppSpacing.md,

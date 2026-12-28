@@ -41161,6 +41161,12 @@ abstract class AppLocalizations {
   /// **'“{title}” ({dates}) will be removed from the {year} calendar.'**
   String agdYearDeleteBody(String title, String dates, String year);
 
+  /// No description provided for @agdYearDeletePublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Teachers will no longer see it.'**
+  String get agdYearDeletePublished;
+
   /// No description provided for @agdYearOutOfYear.
   ///
   /// In en, this message translates to:

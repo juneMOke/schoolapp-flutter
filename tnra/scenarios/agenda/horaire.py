@@ -354,7 +354,7 @@ def et9(a):
     a.toucher("Tous les domaines")
     a.toucher("4/4 h", -1)  # à l'appui, la carte de Sciences repère ses séances
     a.capture("agenda-horaire-repere")
-    x, y = place(a, "M. Kalala Tshimanga", -1)
+    x, y = place(a, "Joël Tshimanga Kalala", -1)
     a.survoler(x, y)
     a.capture("agenda-horaire-enseignant")
 

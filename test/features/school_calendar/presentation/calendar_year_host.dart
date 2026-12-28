@@ -8,6 +8,7 @@ import 'package:school_app_flutter/features/school_calendar/domain/entities/cale
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/school_calendar_cubit.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/school_calendar_state.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/helpers/calendar_rights.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/pages/calendar_notice_scope.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/pages/school_calendar_page_actions.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/pages/school_calendar_publish_actions.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/calendar/calendar_actions_row.dart';
@@ -64,34 +65,36 @@ class YearHost extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: BlocBuilder<SchoolCalendarCubit, SchoolCalendarState>(
-      bloc: cubit,
-      builder: (context, state) {
-        final calendar = state.calendar!;
-        final actions = SchoolCalendarPageActions(context, cubit, rights);
-        final draft = state.phaseOf(calendar) == CalendarPhase.draft;
-        return AppPageBackground(
-          width: PageContentWidth.wide,
-          child: CalendarDetailView(
-            state: state,
-            cubit: cubit,
-            calendar: calendar,
-            rights: rights,
-            online: online,
-            actions: CalendarActions(
-              back: () {},
-              openElement: (e) => unawaited(actions.openElement(e)),
-              addOn: (day) => unawaited(actions.edit(day: day)),
-              print: () {},
-              duplicate: rights.canPublish && online && !draft ? () {} : null,
-              publishEnabled: online,
-              publish: rights.canPublish && draft
-                  ? () => unawaited(actions.publish(online: online))
-                  : null,
+    body: CalendarNoticeScope(
+      child: BlocBuilder<SchoolCalendarCubit, SchoolCalendarState>(
+        bloc: cubit,
+        builder: (context, state) {
+          final calendar = state.calendar!;
+          final actions = SchoolCalendarPageActions(context, cubit, rights);
+          final draft = state.phaseOf(calendar) == CalendarPhase.draft;
+          return AppPageBackground(
+            width: PageContentWidth.wide,
+            child: CalendarDetailView(
+              state: state,
+              cubit: cubit,
+              calendar: calendar,
+              rights: rights,
+              online: online,
+              actions: CalendarActions(
+                back: () {},
+                openElement: (e) => unawaited(actions.openElement(e)),
+                addOn: (day) => unawaited(actions.edit(day: day)),
+                print: () {},
+                duplicate: rights.canPublish && online && !draft ? () {} : null,
+                publishEnabled: online,
+                publish: rights.canPublish && draft
+                    ? () => unawaited(actions.publish(online: online))
+                    : null,
+              ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     ),
   );
 }

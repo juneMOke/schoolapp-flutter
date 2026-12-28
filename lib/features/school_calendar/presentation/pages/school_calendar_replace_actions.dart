@@ -42,7 +42,10 @@ extension SchoolCalendarReplaceActions on SchoolCalendarPageActions {
       (f) => AppSnackBar.showError(context, CalendarLabels.failure(_l10n, f)),
       (_) => changed(
         _l10n.schoolCalendarSnackReplaced(CalendarLabels.dates(context, saved)),
-        saved,
+        calendar: calendar,
+        told: [saved],
+        saved: saved,
+        before: national,
       ),
     );
   }
@@ -53,6 +56,8 @@ extension SchoolCalendarReplaceActions on SchoolCalendarPageActions {
   /// que le lot entier laisse, et refuserait une sous-période laissée hors de
   /// sa période.
   Future<void> restore(CalendarElement replacement) async {
+    final calendar = cubit.state.calendar;
+    if (calendar == null) return;
     final national = cubit.state.nationalOf(replacement.replaces ?? '');
     final linked = replacement.nature == CalendarNature.period
         ? [
@@ -65,6 +70,9 @@ extension SchoolCalendarReplaceActions on SchoolCalendarPageActions {
           ]
         : [replacement];
     final restored = linked.isEmpty ? [replacement] : linked;
+    final nationals = [
+      for (final e in restored) ?cubit.state.nationalOf(e.replaces ?? ''),
+    ];
     final confirmed = await showAppConfirmationDialog(
       context: context,
       title: _l10n.schoolCalendarRestoreTitle,
@@ -85,9 +93,12 @@ extension SchoolCalendarReplaceActions on SchoolCalendarPageActions {
     result.fold(
       (f) => AppSnackBar.showError(context, CalendarLabels.failure(_l10n, f)),
       // Les dates redevenues vraies sont celles du ministère.
-      (_) => national == null
-          ? AppSnackBar.showSuccess(context, _l10n.schoolCalendarSnackRestored)
-          : changed(_l10n.schoolCalendarSnackRestored, national),
+      (_) => changed(
+        _l10n.schoolCalendarSnackRestored,
+        calendar: calendar,
+        told: nationals,
+        removed: restored,
+      ),
     );
   }
 }

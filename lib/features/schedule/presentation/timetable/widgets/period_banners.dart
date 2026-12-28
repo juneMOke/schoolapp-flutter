@@ -42,9 +42,11 @@ class PeriodBanners extends StatelessWidget {
     return found.values.toList();
   }
 
-  /// Y a-t-il quelque chose à dire de cette semaine ?
-  static bool speaks(ClassCalendarWeek week) =>
-      week.calendar == null || eventsOf(week).isNotEmpty;
+  /// Y a-t-il quelque chose à dire de cette semaine ? Sans aucun calendrier
+  /// publié, on ne sait rien de l'année : on se tait.
+  static bool speaks(ClassCalendarWeek week) => week.calendar == null
+      ? week.schoolHasCalendar
+      : eventsOf(week).isNotEmpty;
 
   @override
   Widget build(BuildContext context) {
