@@ -156,7 +156,7 @@ class _TicketBenchPrinterPanelState extends State<TicketBenchPrinterPanel> {
         // réglage pensé pour les CTA pleine largeur type « Se connecter ». Sans
         // override, chaque bouton s'étire à toute la largeur du `Wrap` (mesuré :
         // 1400 px sur une surface de 1400) et les trois s'empilent au lieu de
-        // tenir sur une ligne. Convention du dépôt, cf. `classes_organisation_*`.
+        // tenir sur une ligne.
         Wrap(
           spacing: AppSpacing.sm,
           runSpacing: AppSpacing.sm,

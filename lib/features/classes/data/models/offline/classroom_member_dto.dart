@@ -36,6 +36,14 @@ class ClassroomMemberDto extends Equatable {
   final String studentGender;
   final String status;
   final int? version;
+
+  /// Comment l'élève est arrivé dans sa classe (`DISTRIBUTION`,
+  /// `AUTO_PLACEMENT`, `MANUAL`, `REBALANCE`), nul s'il y était avant la v217.
+  final String? placement;
+
+  /// Depuis quand, en epoch ms.
+  final int? placedAt;
+  final String? annualMatriculationNumber;
   final int? updatedAt;
 
   /// Flag COMPOSÉ à la lecture (colonne `has_pending_transfer`, hors miroir) :
@@ -53,6 +61,9 @@ class ClassroomMemberDto extends Equatable {
     required this.studentGender,
     this.status = 'ACTIVE',
     this.version,
+    this.placement,
+    this.placedAt,
+    this.annualMatriculationNumber,
     this.updatedAt,
     this.hasPendingTransfer = false,
   });
@@ -63,6 +74,11 @@ class ClassroomMemberDto extends Equatable {
     if (v is num) return v.toInt();
     return int.tryParse(v.toString());
   }
+
+  /// Un instant du contrat : ISO-8601, ou epoch ms.
+  static int? _instantOrNull(Object? v) =>
+      _asIntOrNull(v) ??
+      DateTime.tryParse(v?.toString() ?? '')?.millisecondsSinceEpoch;
 
   factory ClassroomMemberDto.fromJson(Map<String, dynamic> json) =>
       ClassroomMemberDto(
@@ -76,25 +92,31 @@ class ClassroomMemberDto extends Equatable {
         studentGender: (json['studentGender'] as String?) ?? 'OTHER',
         status: (json['status'] as String?) ?? 'ACTIVE',
         version: _asIntOrNull(json['version']),
+        placement: json['placement'] as String?,
+        placedAt: _instantOrNull(json['placedAt']),
+        annualMatriculationNumber: json['annualMatriculationNumber'] as String?,
         updatedAt: _asIntOrNull(json['updatedAt']),
       );
 
-  factory ClassroomMemberDto.fromMap(Map<String, Object?> map) =>
-      ClassroomMemberDto(
-        id: map['id'] as String,
-        studentId: map['student_id'] as String,
-        classroomId: map['classroom_id'] as String,
-        academicYearId: map['academic_year_id'] as String,
-        studentFirstName: map['student_first_name'] as String,
-        studentLastName: map['student_last_name'] as String,
-        studentMiddleName: map['student_middle_name'] as String?,
-        studentGender: (map['student_gender'] as String?) ?? 'OTHER',
-        status: (map['status'] as String?) ?? 'ACTIVE',
-        version: _asIntOrNull(map['version']),
-        updatedAt: _asIntOrNull(map['updated_at']),
-        hasPendingTransfer:
-            (_asIntOrNull(map['has_pending_transfer']) ?? 0) != 0,
-      );
+  factory ClassroomMemberDto.fromMap(
+    Map<String, Object?> map,
+  ) => ClassroomMemberDto(
+    id: map['id'] as String,
+    studentId: map['student_id'] as String,
+    classroomId: map['classroom_id'] as String,
+    academicYearId: map['academic_year_id'] as String,
+    studentFirstName: map['student_first_name'] as String,
+    studentLastName: map['student_last_name'] as String,
+    studentMiddleName: map['student_middle_name'] as String?,
+    studentGender: (map['student_gender'] as String?) ?? 'OTHER',
+    status: (map['status'] as String?) ?? 'ACTIVE',
+    version: _asIntOrNull(map['version']),
+    placement: map['placement'] as String?,
+    placedAt: _asIntOrNull(map['placed_at']),
+    annualMatriculationNumber: map['annual_matriculation_number'] as String?,
+    updatedAt: _asIntOrNull(map['updated_at']),
+    hasPendingTransfer: (_asIntOrNull(map['has_pending_transfer']) ?? 0) != 0,
+  );
 
   Map<String, Object?> toMap({int? syncedAt}) => <String, Object?>{
     'id': id,
@@ -107,6 +129,9 @@ class ClassroomMemberDto extends Equatable {
     'student_gender': studentGender,
     'status': status,
     'version': version,
+    'placement': placement,
+    'placed_at': placedAt,
+    'annual_matriculation_number': annualMatriculationNumber,
     'updated_at': updatedAt,
     'synced_at': ?syncedAt,
   };
@@ -135,6 +160,9 @@ class ClassroomMemberDto extends Equatable {
     studentGender,
     status,
     version,
+    placement,
+    placedAt,
+    annualMatriculationNumber,
     updatedAt,
     hasPendingTransfer,
   ];

@@ -133,6 +133,15 @@ class AppConstants {
   static const String classroomsEndpoint = '/api/v1/classrooms';
   static const String classroomMembersEndpoint =
       '/api/v1/classrooms/{classroomId}/members';
+
+  /// **POST** = les listes d'élèves de plusieurs classes, composées par le
+  /// serveur (Classes v2).
+  static const String classListsPdfEndpoint = '/api/v1/classrooms/lists.pdf';
+  static const String classListsXlsxEndpoint = '/api/v1/classrooms/lists.xlsx';
+
+  /// **PUT** `{teacherId}` = le titulaire d'une classe ; `null` le retire.
+  static String homeroomTeacherEndpoint(String classroomId) =>
+      '/api/v1/classrooms/$classroomId/homeroom-teacher';
   static const String classroomDistributionOverviewEndpoint =
       '/api/v1/classrooms/distribution-overview';
   static const String classroomStatsEndpoint = '/api/v1/classroom-stats';
@@ -1296,7 +1305,10 @@ class AppConstants {
   // (rôle et droits par école) et `auth_local_session.school_id`. Palier de
   // l'APPAREIL ; chaque compte connu reçoit la ligne de son école.
   //
-  // v217 : réservé à Classes v2.
+  // v217 (2026-12-28) : Classes v2 — `classroom_movements` et ses lignes,
+  // `classroom_year_snapshots` ; `placement`, `placed_at`, matricule annuel et
+  // `movement_id` du membre, `movement_id` du transfert, `teacher_sex` de la
+  // classe. Classes et membres se re-tirent en entier. Palier d'école.
   //
   // v218 (2026-12-28) : Agenda & Horaires v2 — les calendriers et événements
   // déjà envoyés se re-tirent en entier : une version antérieure ignorait la
@@ -2020,6 +2032,13 @@ class AppConstants {
   static const String syncClassroomTransfersEndpoint =
       '/api/v1/sync/classroom-transfers';
 
+  /// Mouvements de classe (Classes v2) :
+  ///  - **POST** = un geste, un lot d'au plus 500 élèves, idempotent sur
+  ///    `movement.id` ;
+  ///  - **GET** = l'historique de l'année, keyset (`classroom.read`).
+  static const String syncClassroomMovementsEndpoint =
+      '/api/v1/sync/classroom-movements';
+
   /// Désactivation d'élèves (flux `enrollment.suspensions`) :
   ///  - **POST** = désactiver, geste identifié par son uuid, rejouable ; le
   ///    corps rendu est l'état canonique de l'inscription
@@ -2183,6 +2202,10 @@ class AppConstants {
 
   /// **GET** = les enseignants de l'école, par nom (`teacher.read`).
   static const String teachersEndpoint = '/api/v1/teachers';
+
+  /// La fiche enseignant du compte connecté : `{teacherId}`, nul sans fiche
+  /// (`classroom.read`).
+  static const String currentTeacherEndpoint = '/api/v1/teachers/me';
 
   /// **GET** = un chapitre entier, en ligne (lecture de la direction).
   static const String academicsChapitreEndpoint =

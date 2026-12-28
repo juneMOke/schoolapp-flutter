@@ -239,6 +239,38 @@ Map<String, Object?>? _claims(String? token) {
 String _r(Rect r) =>
     '${r.left.round()},${r.top.round()} ${r.width.round()}x${r.height.round()}';
 
+/// Un glisser, par petits pas : à la souris, ou au [finger] après un appui long.
+Future<void> _dragFrom(Offset from, Offset to, {required bool finger}) async {
+  final id = _pointer++;
+  final kind = finger ? PointerDeviceKind.touch : PointerDeviceKind.mouse;
+  final device = finger ? 0 : _mouse;
+  final b = GestureBinding.instance;
+  var last = _root.localToGlobal(from);
+  b.handlePointerEvent(
+    PointerDownEvent(pointer: id, position: last, device: device, kind: kind),
+  );
+  await Future<void>.delayed(Duration(milliseconds: finger ? 800 : 80));
+  const steps = 12;
+  for (var i = 1; i <= steps; i++) {
+    final next = _root.localToGlobal(Offset.lerp(from, to, i / steps)!);
+    b.handlePointerEvent(
+      PointerMoveEvent(
+        pointer: id,
+        position: next,
+        delta: next - last,
+        device: device,
+        kind: kind,
+      ),
+    );
+    last = next;
+    await Future<void>.delayed(const Duration(milliseconds: 40));
+  }
+  b.handlePointerEvent(
+    PointerUpEvent(pointer: id, position: last, device: device, kind: kind),
+  );
+  await Future<void>.delayed(const Duration(milliseconds: 500));
+}
+
 Future<String> _handle(String path, Map<String, String> q) async {
   double d(String k, [double v = 0]) => double.tryParse(q[k] ?? '') ?? v;
   switch (path) {
@@ -315,6 +347,13 @@ Future<String> _handle(String path, Map<String, String> q) async {
         ).center,
       );
       return 'tap ${_r(h.rect)} (${hits.length} trouvés)';
+    case '/glisser':
+      await _dragFrom(
+        Offset(d('x'), d('y')),
+        Offset(d('x2'), d('y2')),
+        finger: q['doigt'] == '1',
+      );
+      return 'ok';
     case '/type':
       final fields = [
         for (final e in _all())
@@ -355,45 +394,6 @@ Future<String> _handle(String path, Map<String, String> q) async {
       final bytes = await img.toByteData(format: ui.ImageByteFormat.png);
       await File(q['path']!).writeAsBytes(bytes!.buffer.asUint8List());
       return '${img.width}x${img.height}';
-    // Glisser d'un point à un autre, à la souris ou au doigt (`touch=1`, après
-    // un appui long).
-    case '/glisser':
-      final touch = q['touch'] == '1';
-      final kind = touch ? PointerDeviceKind.touch : PointerDeviceKind.mouse;
-      final id = _pointer++;
-      final device = touch ? 0 : _mouse;
-      final from = _root.localToGlobal(Offset(d('x'), d('y')));
-      final to = _root.localToGlobal(Offset(d('x2'), d('y2')));
-      final b = GestureBinding.instance;
-      b.handlePointerEvent(
-        PointerDownEvent(
-          pointer: id,
-          position: from,
-          device: device,
-          kind: kind,
-        ),
-      );
-      await Future<void>.delayed(Duration(milliseconds: touch ? 800 : 80));
-      var last = from;
-      for (var i = 1; i <= 12; i++) {
-        final next = Offset.lerp(from, to, i / 12)!;
-        b.handlePointerEvent(
-          PointerMoveEvent(
-            pointer: id,
-            position: next,
-            delta: next - last,
-            device: device,
-            kind: kind,
-          ),
-        );
-        last = next;
-        await Future<void>.delayed(const Duration(milliseconds: 30));
-      }
-      b.handlePointerEvent(
-        PointerUpEvent(pointer: id, position: to, device: device, kind: kind),
-      );
-      await Future<void>.delayed(const Duration(milliseconds: 600));
-      return 'ok';
     case '/reseau':
       _SwitchedNetwork.turn(on: q['on'] != '0');
       return 'ok';

@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/classes/data/datasources/offline/composed_classroom_sql.dart';
 import 'package:school_app_flutter/core/database/projections/enrollment_suspension_sql.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_dao_support.dart';
@@ -35,7 +36,8 @@ class EnrollmentReadDao {
   /// La période de désactivation ouverte (au plus une par inscription, index
   /// unique partiel) vient aussi en `LEFT JOIN` : la ligne dit si l'élève est
   /// désactivé, et depuis quand.
-  static const String _listSelect = '''
+  static final String _listSelect =
+      '''
     SELECT e.id AS enrollment_id, e.student_id AS student_id,
            e.enrollment_type AS enrollment_type, e.status AS enrollment_status,
            e.enrollment_date AS enrollment_date,
@@ -71,13 +73,13 @@ class EnrollmentReadDao {
              WHERE sp.student_id = e.student_id) AS guardian_phones,
            (SELECT COUNT(*) FROM student_parent sp
              WHERE sp.student_id = e.student_id) AS guardian_count,
-           (SELECT cm.classroom_id FROM ref_classroom_members cm
+           (SELECT ${composedClassroomSql('cm')} FROM ref_classroom_members cm
              WHERE cm.student_id = e.student_id
                AND cm.academic_year_id = e.academic_year_id
                AND cm.status = 'ACTIVE'
              ORDER BY cm.updated_at DESC LIMIT 1) AS classroom_id,
            (SELECT rc.name FROM ref_classroom_members cm
-              JOIN ref_classrooms rc ON rc.id = cm.classroom_id
+              JOIN ref_classrooms rc ON rc.id = ${composedClassroomSql('cm')}
              WHERE cm.student_id = e.student_id
                AND cm.academic_year_id = e.academic_year_id
                AND cm.status = 'ACTIVE'

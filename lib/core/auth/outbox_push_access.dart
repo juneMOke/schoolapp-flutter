@@ -78,6 +78,9 @@ const ModuleAccess kClassroomWritePushAccess = ModuleAccess([
   Perm.classroomWrite,
 ]);
 
+/// `POST /sync/classroom-movements` — `classroom.assign`.
+const ModuleAccess kClassroomAssignPushAccess = kClassroomAssignAccess;
+
 /// `POST /sync/payment-corrections` avec un remplaçant : le contrôleur exige en
 /// plus `finance.payment.write` ET `editique.write`.
 const ModuleAccess kPaymentReplacementPushAccess = ModuleAccess([

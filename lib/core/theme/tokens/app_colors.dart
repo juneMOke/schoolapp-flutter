@@ -1514,6 +1514,10 @@ class AppColors {
   static const finDashTileMm = Color(0xFFB9A6E0);
   static const finDashTileEquivalent = orDoux;
 
+  /// Répartition : filles et garçons, éclaircis pour le bandeau sombre.
+  static const clsRepTileGirls = Color(0xFFF0C3AE);
+  static const clsRepTileBoys = Color(0xFFA9D0E8);
+
   /// Les étiquettes d'une tuile (« compte séparé », « indicatif »).
   static const finDashTagMmFill = Color(0x337B5EA7);
   static const finDashTagMmInk = Color(0xFFD9CCF5);
@@ -1753,6 +1757,9 @@ class AppColors {
   static const schoolRoleInk = Color(0xFF6B4A2B);
   static const schoolRoleSoft = Color(0xFFF6F0E4);
 
+  /// L'ombre de l'onglet actif d'une bascule.
+  static const calendarTabsShadow = Color(0xCCB85C2C);
+
   // Agenda & Horaires v2 : le bandeau commun aux trois écrans.
   static const agendaHeroGlow = Color(0x6BB85C2B);
   static const agendaHeroGlowEnd = Color(0x00B85C2B);
@@ -1791,4 +1798,59 @@ class AppColors {
   static const agdTtConflictSurface = Color(0xFFFBEAE7);
   static const agdTtConflictStripe = Color(0xFFF8DFDA);
   static const agdTtNoneDot = Color(0xFF8C98A2);
+
+  // Classes v2 ▸ Listes d'élèves : la couleur de chaque cycle, son fond et son
+  // encre (≥ 4,5:1 sur le fond), les chiffres du bandeau, les boutons fichier.
+  static const clsListMaternelle = Color(0xFF9D174D);
+  static const clsListMaternelleSoft = Color(0xFFFBEAF1);
+  static const clsListPrimaire = vertSavane;
+  static const clsListPrimaireSoft = Color(0xFFEDF5EF);
+  static const clsListCteb = Color(0xFF2E6E8E);
+  static const clsListCtebSoft = Color(0xFFEAF2F7);
+  static const clsListHumanites = Color(0xFFA9772E);
+  static const clsListHumanitesInk = Color(0xFF80571C);
+  static const clsListHumanitesSoft = Color(0xFFFBF4E4);
+  static const clsListGirlsOnBanner = Color(0xFFF4C4A8);
+  static const clsListBoysOnBanner = Color(0xFFA5CDE6);
+  static const clsListGirlsSoft = Color(0xFFFCEDE4);
+  static const clsListMatch = Color(0xFFFBE0AE);
+  static const clsListWaitingFill = Color(0xFFFFFBF2);
+  static const clsListWaitingSoft = Color(0xFFFBF1DF);
+  static const clsListWaitingInk = Color(0xFF8A5800);
+  static const clsListXlsxSoft = Color(0xFFE7F4EC);
+  static const clsListXlsxInk = Color(0xFF23653B);
+  static const clsListTrack = Color(0xFFE9EEF2);
+  static const clsListPaperTray = Color(0xFFDFE7EE);
+
+  // ── Classes v2 · tableau de bord ───────────────────────────────────────────
+
+  /// Un cycle = une couleur, de sa ligne au tableau : teinte et voile. Le
+  /// texte des humanités prend une encre plus sombre que leur teinte.
+  static const clsDashMaternelle = Color(0xFF9D164E);
+  static const clsDashMaternelleSoft = Color(0xFFFDEAF2);
+  static const clsDashPrimaire = vertSavane;
+  static const clsDashPrimaireSoft = Color(0xFFEDF5EE);
+  static const clsDashCteb = info;
+  static const clsDashCtebSoft = Color(0xFFE9F2F7);
+  static const clsDashHumanites = hrCategoryAdministrative;
+  static const clsDashHumanitesInk = Color(0xFF7D5518);
+  static const clsDashHumanitesSoft = Color(0xFFFBF4E4);
+
+  static const clsDashGirls = terreCuite;
+  static const clsDashBoys = bleuArdoise;
+  static const clsDashOthers = Color(0xFF8B97A0);
+  static const clsDashGirlsSoft = Color(0xFFFAEFE9);
+  static const clsDashBoysSoft = Color(0xFFEAF1F7);
+
+  /// Les chiffres des tuiles, sur le bandeau.
+  static const clsDashBannerGirls = Color(0xFFF3B9A2);
+  static const clsDashBannerBoys = Color(0xFFA9CFE9);
+  static const clsDashBannerFresh = Color(0xFF6FCF8D);
+  static const clsDashBannerLead = Color(0x24F3B9A2);
+  static const clsDashBannerLeadEdge = Color(0x99D9A24E);
+
+  /// Les encadrés de chiffres, le rail des choix, la piste d'une barre.
+  static const clsDashStat = Color(0xFFF8F9FB);
+  static const clsDashRail = Color(0xFFEEF2F5);
+  static const clsDashBadge = Color(0xFFDCE3E8);
 }

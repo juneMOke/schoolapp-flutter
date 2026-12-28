@@ -192,6 +192,16 @@ const ModuleAccess kRecoveryFollowUpWriteAccess = ModuleAccess([
   Perm.financeRecoveryWrite,
 ]);
 
+/// Répartir, placer, transférer, rééquilibrer, annuler (Classes v2).
+const ModuleAccess kClassroomAssignAccess = ModuleAccess([
+  Perm.classroomAssign,
+]);
+
+/// Désigner le titulaire d'une classe : le préfet et la direction.
+const ModuleAccess kHomeroomTeacherWriteAccess = ModuleAccess([
+  Perm.classroomWrite,
+]);
+
 /// Désactiver ou réactiver un élève inscrit (`POST /sync/enrollment-suspensions`).
 /// Masquée sans elle : le geste part par l'outbox, où un 403 est terminal.
 const ModuleAccess kEnrollmentSuspendAccess = ModuleAccess([
@@ -392,7 +402,8 @@ const Map<String, ModuleAccess> kGuardedWriteActions = {
     Perm.academicsGradeWrite,
   ]),
   'publier une évaluation aux parents': kEvaluationPublishAccess,
-  'répartir ou affecter des élèves': ModuleAccess([Perm.classroomWrite]),
+  'répartir ou affecter des élèves': kClassroomAssignAccess,
+  'désigner le titulaire d\'une classe': kHomeroomTeacherWriteAccess,
   'enregistrer une dépense': kExpenseWriteAccess,
   'retirer une dépense': kExpenseWithdrawAccess,
   'photographier un élève': kStudentPhotoWriteAccess,

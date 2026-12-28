@@ -12,7 +12,7 @@ import 'package:school_app_flutter/features/attendances/presentation/widgets/sta
 import 'package:school_app_flutter/features/home/presentation/bloc/navigation_bloc.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// Ouvre Classes ▸ Composition, dans la coquille : une classe sans élève se
+/// Ouvre Classes ▸ Répartition, dans la coquille : une classe sans élève se
 /// compose là.
 void openClassComposition(BuildContext context) =>
     context.read<NavigationBloc>().add(

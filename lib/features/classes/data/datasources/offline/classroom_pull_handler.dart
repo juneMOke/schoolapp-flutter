@@ -1,6 +1,7 @@
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/core/offline/pull_handler.dart';
+import 'package:school_app_flutter/features/classes/data/board/teacher_identity.dart';
 import 'package:school_app_flutter/features/classes/data/repositories/offline/classroom_pull_repository_impl.dart';
 import 'package:school_app_flutter/features/classes/domain/repositories/offline/classroom_pull_repository.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_referential_dao.dart';
@@ -18,14 +19,17 @@ class ClassroomPullHandler implements PullHandler {
   final ClassroomPullRepository _pullRepository;
   final EnrollmentReferentialDao _referentialDao;
   final CurrentUserContext _currentUser;
+  final TeacherIdentity _teacher;
 
   const ClassroomPullHandler({
     required ClassroomPullRepository pullRepository,
     required EnrollmentReferentialDao referentialDao,
     required CurrentUserContext currentUser,
+    required TeacherIdentity teacher,
   }) : _pullRepository = pullRepository,
        _referentialDao = referentialDao,
-       _currentUser = currentUser;
+       _currentUser = currentUser,
+       _teacher = teacher;
 
   @override
   String get resource => ClassroomPullRepositoryImpl.resource;
@@ -55,9 +59,12 @@ class ClassroomPullHandler implements PullHandler {
     final result = await _pullRepository.syncClassrooms(
       academicYearId: academicYearId,
     );
+    // Un titulaire sans cours reconnaît sa classe par sa fiche. Une fiche
+    // changée fait relire les écrans, même si aucune classe n'a bougé.
+    final teacherChanged = await _teacher.refresh();
     return result.fold(
       (failure) => PullOutcome.error(failure.toString()),
-      (outcome) => outcome.notModified
+      (outcome) => outcome.notModified && !teacherChanged
           ? const PullOutcome.notModified()
           : PullOutcome.updated(
               upserted: outcome.upserted,

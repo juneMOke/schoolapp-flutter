@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/classes/data/datasources/offline/composed_classroom_sql.dart';
 import 'package:school_app_flutter/features/class_results/domain/entities/student_finder_entry.dart';
 import 'package:school_app_flutter/features/class_results/domain/repositories/student_finder_repository.dart';
 import 'package:school_app_flutter/features/classes/domain/entities/classroom_member.dart';
@@ -18,18 +19,12 @@ class StudentFinderDao implements StudentFinderRepository {
 
   @override
   Future<List<StudentFinderEntry>> activeMembers(String academicYearId) async {
-    final rows = await _db.query(
-      _table,
-      columns: const [
-        'student_id',
-        'classroom_id',
-        'student_last_name',
-        'student_middle_name',
-        'student_first_name',
-        'student_gender',
-      ],
-      where: 'academic_year_id = ? AND status = ?',
-      whereArgs: [academicYearId, 'ACTIVE'],
+    final rows = await _db.rawQuery(
+      'SELECT m.student_id, ${composedClassroomSql('m')} AS classroom_id, '
+      'm.student_last_name, m.student_middle_name, m.student_first_name, '
+      'm.student_gender '
+      'FROM $_table m WHERE m.academic_year_id = ? AND m.status = ?',
+      [academicYearId, 'ACTIVE'],
     );
     return [
       for (final row in rows)

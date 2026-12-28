@@ -150,6 +150,10 @@ class Appli:
     def toucher_point(self, x, y):
         self.ordre("tap", x=x, y=y)
 
+    def glisser(self, de, vers, doigt=False):
+        """Prend ce qui est au point `de` et le lâche au point `vers`."""
+        self.ordre("glisser", x=de[0], y=de[1], x2=vers[0], y2=vers[1], doigt=int(doigt))
+
     def taper(self, texte, champ=None):
         self.ordre("type", text=texte, **({} if champ is None else {"n": champ}))
 
@@ -177,11 +181,6 @@ class Appli:
 
     def survoler(self, x, y):
         self.ordre("survol", x=x, y=y)
-
-    def glisser(self, depart, arrivee, doigt=False):
-        """Glisse d'un point à un autre ; au doigt, après un appui long."""
-        (x, y), (x2, y2) = depart, arrivee
-        self.ordre("glisser", x=x, y=y, x2=x2, y2=y2, **({"touch": 1} if doigt else {}))
 
     # ── Attentes et contrôles ──
     def attendre(self, condition, quoi, delai=45):
