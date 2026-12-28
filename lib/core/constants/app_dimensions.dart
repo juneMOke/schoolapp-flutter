@@ -3929,4 +3929,46 @@ class AppDimensions {
   static const double agendaSegmentRailRadius = 14.0;
   static const double agendaSegmentIcon = 14.0;
   static const double agendaSegmentCount = 18.0;
+
+  // Agenda ▸ Calendriers scolaires v2 : bandeau, frise, cartes, fenêtres.
+  static const double agdCalYearLineStackMax = 440.0;
+  static const double agdCalYearLineRowMin = 680.0;
+  static const double agdCalTileMin = 168.0;
+  static const double agdCalPad = 20.0;
+  static const double agdCalPadNarrow = 14.0;
+  static const double agdCalMedallion = 34.0;
+  static const double agdCalMedallionIcon = 18.0;
+  static const double agdCalArrow = 36.0;
+  static const double agdCalArrowIcon = 18.0;
+  static const double agdCalTodayWidth = 110.0;
+  static const double agdCalTodayWidthNarrow = 92.0;
+  static const double agdCalStep = 236.0;
+  static const double agdCalStepNarrow = 210.0;
+  static const double agdCalStepGap = 10.0;
+  static const double agdCalRail = 32.0;
+  static const double agdCalRailLine = 2.0;
+  static const double agdCalRailDash = 5.0;
+  static const double agdCalNode = 14.0;
+  static const double agdCalNodeStroke = 3.0;
+  static const double agdCalNodeInset = 18.0;
+  static const double agdCalTodayHalo = 24.0;
+  static const double agdCalTodayRing = 18.0;
+  static const double agdCalTodayDot = 10.0;
+  static const double agdCalCount = 20.0;
+  static const double agdCalSectionPart = 0.4;
+  static const double agdCalCardMin = 300.0;
+  static const double agdCalPillIcon = 13.0;
+  static const double agdCalPillV = 3.0;
+  static const double agdCalStepBar = 4.0;
+  static const double agdCalYearTile = 66.0;
+  static const double agdCalYearMedallion = 40.0;
+  static const double agdCalNewWidth = 520.0;
+  static const double agdCalDuplicateWidth = 500.0;
+  static const double agdCalPopinMaxPart = 0.92;
+
+  /// Sous cette hauteur, toute la fenêtre défile avec son en-tête.
+  static const double agdCalPopinPinnedMin = 420.0;
+  static const double agdCalFrameSkeleton = 210.0;
+  static const double agdCalEmptyTextMax = 400.0;
+  static const double agdCalErrorTextMax = 430.0;
 }

@@ -1784,4 +1784,18 @@ class AppColors {
   static const agendaHeroDanger = Color(0xFFFFB4A2);
   static const agendaRail = Color(0xFFEDF1F4);
   static const agendaSegmentCount = Color(0xFFDDE4EA);
+
+  // Agenda ▸ Calendriers scolaires v2.
+  static const agdCalMedallion = Color(0xFFF9E8E1);
+  static const agdCalMedallionBorder = Color(0x40B85C2C);
+  static const agdCalRule = Color(0x80B85C2C);
+  static const agdCalRuleEnd = Color(0x00B85C2C);
+  static const agdCalRail = Color(0xFFD5DCE2);
+  static const agdCalTodayHalo = Color(0x40D9A24E);
+  static const agdCalCount = Color(0xFFEAF0F5);
+  static const agdCalSectionRule = Color(0xFFE3E8EC);
+  static const agdCalSectionRuleEnd = Color(0x00E3E8EC);
+  static const agdCalFact = Color(0xFFF8F9FB);
+  static const agdCalStepOff = Color(0xFFE6EAF1);
+  static const agdCalOfflineBorder = Color(0xFFE8D9B0);
 }

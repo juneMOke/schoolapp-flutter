@@ -26528,6 +26528,270 @@ class AppLocalizationsEn extends AppLocalizations {
   String get schoolCalendarLoading => 'Loading the school calendar';
 
   @override
+  String get agdCalEyebrow => 'Agenda & Timetables';
+
+  @override
+  String get agdCalSubtitle =>
+      'The national framework and the school\'s events, one calendar per school year.';
+
+  @override
+  String agdCalPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String agdCalProgress(int percent) {
+    return 'Year progress: $percent%';
+  }
+
+  @override
+  String agdCalWeekOf(int week, int count) {
+    return 'Week $week of $count';
+  }
+
+  @override
+  String get agdCalDraftNotice => 'Not published yet: teachers cannot see it.';
+
+  @override
+  String agdCalMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count others',
+      one: '+1 other',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get agdCalNoClasses => 'No classes';
+
+  @override
+  String get agdCalBetweenPeriods => 'between two periods';
+
+  @override
+  String get agdCalNoPeriodToday => 'no period today';
+
+  @override
+  String agdCalDaysLeft(int count) {
+    return 'D−$count';
+  }
+
+  @override
+  String get agdCalNoDeadline => 'no exam or break ahead';
+
+  @override
+  String agdCalToVerifyDetail(String when, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'carried-over dates, next year',
+      one: 'carried-over date, next year',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'carried-over dates',
+      one: 'carried-over date',
+    );
+    String _temp2 = intl.Intl.selectLogic(when, {
+      'next': '$_temp0',
+      'other': '$_temp1',
+    });
+    return '$_temp2';
+  }
+
+  @override
+  String get agdCalNothingToVerify => 'nothing to check';
+
+  @override
+  String agdCalTimelineSubtitle(String year) {
+    return '$year · tap an event for its details';
+  }
+
+  @override
+  String get agdCalTimelineBack => 'Previous events';
+
+  @override
+  String get agdCalTimelineForward => 'Next events';
+
+  @override
+  String get agdCalDeleteDraft => 'Delete the draft';
+
+  @override
+  String get agdCalOfflineTitle => 'Offline.';
+
+  @override
+  String get agdCalOfflineBody =>
+      'You are viewing the version saved on this device; your additions and changes stay here and will be sent when the network returns. Publishing waits for the network.';
+
+  @override
+  String agdCalLastSync(String date, String time) {
+    return 'Last synchronised: $date at $time.';
+  }
+
+  @override
+  String agdCalOrphansTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes were not saved: their draft was deleted.',
+      one: '1 change was not saved: its draft was deleted.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get agdCalOrphansHint =>
+      'Note what you want to keep and add it to another calendar.';
+
+  @override
+  String get agdCalOrphansDismiss => 'Dismiss';
+
+  @override
+  String get agdCalSeeInCalendar => 'See in the calendar';
+
+  @override
+  String agdCalNewStep(int step) {
+    return 'New calendar · step $step of 2';
+  }
+
+  @override
+  String get agdCalNewChoose => 'Choose the school year';
+
+  @override
+  String get agdCalNewCheck => 'Check before creating';
+
+  @override
+  String get agdCalFrameworkPublished => 'National framework published';
+
+  @override
+  String get agdCalFrameworkNotYet => 'National framework not published yet';
+
+  @override
+  String get agdCalContinue => 'Continue';
+
+  @override
+  String get agdCalPreviousStep => 'Previous step';
+
+  @override
+  String get agdCalFactYear => 'Year';
+
+  @override
+  String get agdCalFactStatus => 'Status';
+
+  @override
+  String get agdCalFactStart => 'Start of year';
+
+  @override
+  String get agdCalFactNational => 'National items';
+
+  @override
+  String get agdCalFactStartUnknown => 'to come';
+
+  @override
+  String get agdCalFactNationalNone => '0 for now';
+
+  @override
+  String get agdCalFactNationalAwaited => 'added on creation';
+
+  @override
+  String get agdCalNewEmptyNotice =>
+      'The calendar starts empty and will receive the national framework once it is published.';
+
+  @override
+  String get agdCalDuplicateShift =>
+      'Dates are <b>shifted by 52 weeks</b>: a Friday event stays on a Friday. Each carried-over item is marked <v>to check</v>.';
+
+  @override
+  String agdCalDuplicateAwaited(String year) {
+    return 'The $year national framework is not published yet. It will be added automatically once it is.';
+  }
+
+  @override
+  String agdCalDuplicateResult(String state, String year) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'inForce': 'The result is a <b>draft</b>: $year stays in force.',
+      'other': 'The result is a <b>draft</b>: $year is not changed.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String agdCalCreatedToVerify(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items to check',
+      one: '1 item to check',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get agdCalDeleteEyebrow => 'Never published draft';
+
+  @override
+  String agdCalDeleteTitle(String year) {
+    return 'Delete the $year draft?';
+  }
+
+  @override
+  String agdCalDeleteBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'The draft and its $count internal items disappear from every device of the school. This cannot be undone.',
+      one:
+          'The draft and its internal item disappear from every device of the school. This cannot be undone.',
+      zero:
+          'The draft disappears from every device of the school. This cannot be undone.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get agdCalDeletePending =>
+      'Some changes to this draft have not been sent yet: they will be refused, and shown here.';
+
+  @override
+  String get agdCalDeleteKeep => 'Keep the draft';
+
+  @override
+  String agdCalDeleted(String year) {
+    return '$year draft deleted';
+  }
+
+  @override
+  String get agdCalFailNetwork =>
+      'No answer from the server. Check the connection, then try again.';
+
+  @override
+  String get agdCalFailSession =>
+      'Your session has expired. Sign in again, then retry.';
+
+  @override
+  String get agdCalFailForbidden => 'Your account is not allowed to do this.';
+
+  @override
+  String get agdCalFailServer => 'An error occurred. Try again in a moment.';
+
+  @override
+  String get agdCalErrorNetworkTitle => 'No connection';
+
+  @override
+  String get agdCalErrorNetwork =>
+      'You seem to be offline. Check your internet connection, then try again.';
+
+  @override
+  String get agdCalErrorServerTitle => 'Server error';
+
+  @override
+  String get agdCalErrorServer =>
+      'Something went wrong on our side. Try again in a moment.';
+
+  @override
   String get schoolCalendarError401 =>
       'Your session expired for your security. Sign in again to see the school calendar.';
 
