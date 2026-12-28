@@ -410,6 +410,7 @@ Set<String> pullCompletionSubjectsOf(String resource) {
 /// | `enrollment_reenrollment_cohort` | `…:<yearId>`, nue en repli |
 /// | `recovery_marks`, `payment_promises` | `…@<schoolId>@<yearId>` |
 /// | `refund_dues` | `refund_dues@<schoolId>` |
+/// | `classroom_movements` | `classroom_movements@<schoolId>:<yearId>` |
 ///
 /// D'où une liste explicite plutôt qu'une déduction depuis `mode`/`scope` : la
 /// déduction serait fausse sur les trois dernières lignes.
@@ -417,6 +418,7 @@ bool isCursorKeyPrefix(String resource) =>
     _kCursorKeyPrefixes.contains(resource);
 
 const Set<String> _kCursorKeyPrefixes = {
+  'classroom_movements',
   'refund_dues',
   'academics_cours',
   'academics_evaluations',

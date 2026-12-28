@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
+import 'package:school_app_flutter/core/database/offline_database_opener.dart';
+import 'package:school_app_flutter/core/database/offline_schema.dart';
 import 'package:school_app_flutter/core/database/tenant/tenant_migrations.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
@@ -19,7 +21,7 @@ void main() {
         options: OpenDatabaseOptions(singleInstance: false),
       );
       addTearDown(db.close);
-      await migrateTenantDatabase(db, 0);
+      await createOfflineSchema(db, buildTenantSchema());
       // La base d'avant le palier.
       for (final table in [
         'classroom_movements',

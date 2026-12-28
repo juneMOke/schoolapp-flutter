@@ -9,9 +9,11 @@ enum ClassGender {
 
   final String wire;
 
+  /// Les élèves arrivent en `FEMALE`/`MALE`, les titulaires en `F`/`M` (fichier
+  /// du personnel).
   static ClassGender fromWire(String? value) => switch (value?.toUpperCase()) {
-    'FEMALE' => ClassGender.female,
-    'MALE' => ClassGender.male,
+    'FEMALE' || 'F' => ClassGender.female,
+    'MALE' || 'M' => ClassGender.male,
     _ => ClassGender.other,
   };
 }

@@ -1,4 +1,5 @@
-import 'package:school_app_flutter/core/database/tenant/tenant_migrations.dart';
+import 'package:school_app_flutter/core/database/offline_database_opener.dart';
+import 'package:school_app_flutter/core/database/offline_schema.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 const kYear = 'year-1';
@@ -11,7 +12,7 @@ Future<Database> openSchoolDb() async {
     inMemoryDatabasePath,
     options: OpenDatabaseOptions(singleInstance: false),
   );
-  await migrateTenantDatabase(db, 0);
+  await createOfflineSchema(db, buildTenantSchema());
   return db;
 }
 

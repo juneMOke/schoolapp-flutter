@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/core/helpers/person_name_comparator.dart';
 
@@ -181,5 +184,34 @@ void main() {
         );
       },
     );
+  });
+
+  // L'ordre des listes PDF et Excel, composées par le serveur : même fichier
+  // des deux côtés.
+  group('vecteurs partagés avec le serveur', () {
+    final fixture =
+        jsonDecode(
+              File(
+                'test/fixtures/classes/roster-order-vectors.json',
+              ).readAsStringSync(),
+            )
+            as Map<String, dynamic>;
+    for (final raw in fixture['cases'] as List) {
+      final vector = raw as Map<String, dynamic>;
+      test(vector['name'] as String, () {
+        final students = (vector['students'] as List)
+            .cast<Map<String, dynamic>>()
+            .toList();
+        students.sort(
+          PersonNameComparator.by<Map<String, dynamic>>(
+            lastName: (s) => s['lastName'] as String?,
+            surname: (s) => s['middleName'] as String?,
+            firstName: (s) => s['firstName'] as String?,
+            id: (s) => s['studentId'] as String?,
+          ),
+        );
+        expect(students.map((s) => s['studentId']), vector['expected']);
+      });
+    }
   });
 }
