@@ -67,6 +67,17 @@ export TNRA_DONNEES=~/.local/share/eteelo-tnra-tresorerie TNRA_CACHE=~/.cache/et
   remplaçant ce fichier d'un coup (`os.replace`), jamais en le réécrivant sur place.
 - libfaketime ne convient pas : il fige les minuteries de Dart et fait tourner la machine Java à vide.
 
+## Inscriptions (`--module=inscriptions`)
+
+Demande une date simulée (samedi 5 septembre 2026, 15 h 45), le relais (`TNRA_PORT_RELAIS`) et le jeu
+`tnra/jeux/inscriptions.py` : 468 élèves, ceux des maquettes, plus une école vide. Sept comptes : `secretaire`,
+`direction`, `prefet`, `comptabilite`, `enseignant`, `reinscription`, `vide`.
+
+- Les scénarios `ins-*` jugent l'app contre la base et la réponse du serveur ; les `maquette-*` prennent chaque écran
+  au format de sa maquette (`TNRA_MAQUETTES`, hors du dépôt : `Tableau-Bord/`, `Liste/`, `Assistant/`, `Dossier/`).
+- Une scène déjà écrite n'a plus 468 élèves : les scénarios qui comptent se jouent sur une base neuve.
+- Une fenêtre ouverte se ferme si l'on touche au menu : `_reduire(a)` avant de l'ouvrir, `fenetre=True` pour la prise.
+
 ## Multi-école (`--module=multi_ecole`)
 
 Demande une date simulée (vendredi 11 décembre 2026, 10 h), le relais (`TNRA_PORT_RELAIS`) et le jeu
