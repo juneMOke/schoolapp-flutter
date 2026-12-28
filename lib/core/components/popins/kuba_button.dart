@@ -32,6 +32,10 @@ class KubaButton extends StatelessWidget {
   /// Éteint, un contour garde son fond clair au lieu du gris plein. Faux par
   /// défaut.
   final bool quietWhenDisabled;
+
+  /// Éteint, un bouton plein pâlit au lieu de virer au gris (le récapitulatif
+  /// de l'encaissement). Faux par défaut.
+  final bool fadedWhenDisabled;
   final VoidCallback? onPressed;
   final FocusNode? focusNode;
 
@@ -45,6 +49,7 @@ class KubaButton extends StatelessWidget {
     this.dense = false,
     this.squared = false,
     this.quietWhenDisabled = false,
+    this.fadedWhenDisabled = false,
     required this.onPressed,
     this.focusNode,
   });
@@ -73,8 +78,12 @@ class KubaButton extends StatelessWidget {
         foregroundColor: ink,
         disabledBackgroundColor: busy || (outline && quietWhenDisabled)
             ? fill
+            : fadedWhenDisabled
+            ? fill.withValues(alpha: AppDimensions.finBillFieldOff)
             : AppColors.stateDisabled,
-        disabledForegroundColor: busy ? ink : AppColors.textMuted,
+        disabledForegroundColor: busy || fadedWhenDisabled
+            ? ink
+            : AppColors.textMuted,
         minimumSize: Size(
           0,
           height < AppDimensions.minTouchTarget

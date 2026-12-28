@@ -58,9 +58,9 @@ class AccountFeeCard extends StatelessWidget {
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.md + AppSpacing.xs / 2,
+                  AppSpacing.lg + AppSpacing.xs / 2,
                   AppSpacing.sm + AppSpacing.xs,
-                  AppSpacing.md,
+                  AppSpacing.lg,
                   AppSpacing.sm,
                 ),
                 child: Column(
@@ -69,7 +69,7 @@ class AccountFeeCard extends StatelessWidget {
                     _head(l10n, hovered),
                     const SizedBox(height: AppSpacing.sm),
                     _figures(l10n),
-                    const SizedBox(height: AppSpacing.xs),
+                    const SizedBox(height: AppSpacing.sm),
                     _progress(context, l10n),
                     const SizedBox(height: AppSpacing.xs / 2),
                     for (var i = 0; i < fee.installments.length; i++)
@@ -127,7 +127,10 @@ class AccountFeeCard extends StatelessWidget {
       Expanded(
         child: Text(
           fee.name,
-          style: AppTypography.titleSmall.copyWith(color: AppColors.financeInk),
+          style: AppTypography.finance.copyWith(
+            color: AppColors.financeInk,
+            fontWeight: FontWeight.w600,
+          ),
         ),
       ),
       if (fee.settled) ...[
@@ -165,8 +168,8 @@ class AccountFeeCard extends StatelessWidget {
     Widget cell(String label, int cents, Color soft, Color ink) => Expanded(
       child: Container(
         padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.sm,
-          vertical: AppSpacing.xs,
+          horizontal: AppSpacing.sm + AppSpacing.xs / 2,
+          vertical: AppSpacing.tight,
         ),
         decoration: BoxDecoration(color: soft, borderRadius: AppRadius.brSm),
         child: Column(

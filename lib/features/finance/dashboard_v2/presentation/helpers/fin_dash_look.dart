@@ -35,9 +35,21 @@ abstract final class FinDashLook {
         return b.amount.amountInCents.compareTo(a.amount.amountInCents);
       });
 
+  /// Les natures courantes, à la couleur qu'elles ont au guichet et au barème.
+  /// Elle ne dépend ni du rang ni de la période : « Inscription » reste verte
+  /// un jour où elle rapporte le plus.
+  static const _byNature = {
+    'TUITION': AppColors.bleuArdoise,
+    'BOOKS': AppColors.orDoux,
+    'SUPPLIES': AppColors.orDoux,
+    'REGISTRATION': AppColors.vertSavane,
+    'ENROLLMENT': AppColors.vertSavane,
+    'ACTIVITY': AppColors.finBillActivities,
+  };
+
   /// Une couleur par rubrique, la même dans les deux caisses et sur les
-  /// pastilles du journal (maquette : « Fournitures » est ocre partout) :
-  /// dans l'ordre où les rubriques paraissent, dollars puis francs.
+  /// pastilles du journal (maquette : « Fournitures » est ocre partout) : celle
+  /// de sa nature, sinon la première encore libre.
   static Map<String, Color> feeItemColors(
     Map<String, List<FinFeeItemShare>> byFeeItem,
   ) {
@@ -48,9 +60,20 @@ abstract final class FinDashLook {
         if (id == null || item.isUnallocated || colors.containsKey(id)) {
           continue;
         }
-        colors[id] = feeItem(colors.length);
+        final own = _byNature[item.feeCode];
+        colors[id] = own != null && !colors.containsValue(own)
+            ? own
+            : _free(colors.values);
       }
     }
     return colors;
+  }
+
+  /// La première couleur qu'aucune rubrique ne porte ni ne réserve.
+  static Color _free(Iterable<Color> used) {
+    for (final c in AppColors.finDashFeeItemPalette) {
+      if (!used.contains(c) && !_byNature.containsValue(c)) return c;
+    }
+    return feeItem(used.length);
   }
 }

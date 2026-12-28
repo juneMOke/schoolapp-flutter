@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/helpers/person_name_format.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/finance/cashier/domain/entities/cashier_account.dart';
@@ -100,7 +101,7 @@ class CashierAccountBody extends StatelessWidget {
         onStatement: actions.statement,
       ),
       AccountStatusPanel(
-        firstName: account.student.firstName,
+        firstName: PersonNameFormat.given(account.student.firstName),
         overview: overview,
         today: today,
         feeColor: feeColor,

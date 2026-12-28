@@ -114,7 +114,10 @@ class FinJournalResults extends StatelessWidget {
 class FinJournalNote extends StatelessWidget {
   final String text;
 
-  const FinJournalNote({super.key, required this.text});
+  /// Les annulations : la note rougit avec leur statut (maquette 15).
+  final bool cancelled;
+
+  const FinJournalNote({super.key, required this.text, this.cancelled = false});
 
   @override
   Widget build(BuildContext context) => Container(
@@ -122,16 +125,16 @@ class FinJournalNote extends StatelessWidget {
       horizontal: AppSpacing.md,
       vertical: AppSpacing.sm,
     ),
-    decoration: const BoxDecoration(
-      color: AppColors.finDashUsdWash,
+    decoration: BoxDecoration(
+      color: cancelled ? AppColors.finDashCancelSoft : AppColors.finDashUsdWash,
       borderRadius: AppRadius.brSm,
     ),
     child: Row(
       children: [
-        const Icon(
+        Icon(
           Icons.info_outline_rounded,
           size: AppDimensions.detailMiniIconSize,
-          color: AppColors.bleuArdoise,
+          color: cancelled ? AppColors.finDashCancel : AppColors.bleuArdoise,
         ),
         const SizedBox(width: AppSpacing.sm),
         Expanded(

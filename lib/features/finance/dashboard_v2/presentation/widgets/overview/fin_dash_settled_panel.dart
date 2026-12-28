@@ -81,12 +81,13 @@ class _Card extends StatelessWidget {
     final muted = AppTypography.bodySmall.copyWith(
       color: AppColors.textSecondary,
     );
-    final figure = AppTypography.titleSmall.copyWith(
+    final figure = AppTypography.finance.copyWith(
       color: AppColors.financeInk,
+      fontWeight: FontWeight.w600,
       fontFeatures: const [FontFeature.tabularFigures()],
     );
     Widget line(String label, String value, {bool total = false}) => Padding(
-      padding: const EdgeInsets.symmetric(vertical: AppSpacing.tight),
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -94,8 +95,9 @@ class _Card extends StatelessWidget {
             child: Text(
               label,
               style: total
-                  ? AppTypography.titleSmall.copyWith(
+                  ? AppTypography.finance.copyWith(
                       color: AppColors.financeInk,
+                      fontWeight: FontWeight.w700,
                     )
                   : muted,
             ),
@@ -112,6 +114,7 @@ class _Card extends StatelessWidget {
                 style: total
                     ? AppTypography.titleMedium.copyWith(
                         color: ink,
+                        fontWeight: FontWeight.w700,
                         fontFeatures: const [FontFeature.tabularFigures()],
                       )
                     : figure,
@@ -133,7 +136,10 @@ class _Card extends StatelessWidget {
         children: [
           Text(
             l10n.finDashSettledFixedIn(word),
-            style: AppTypography.titleSmall.copyWith(color: ink),
+            style: AppTypography.finance.copyWith(
+              color: ink,
+              fontWeight: FontWeight.w700,
+            ),
           ),
           const SizedBox(height: AppSpacing.xs),
           line(
@@ -150,7 +156,7 @@ class _Card extends StatelessWidget {
               l10n.finDashSettledWith(other),
               money(s.settledWithOtherInCents.abs(), '+ '),
             ),
-          const Divider(color: AppColors.border),
+          const Divider(color: AppColors.border, height: AppSpacing.sm),
           line(
             l10n.finDashSettledTotal(word),
             money(s.settledInCents, '= '),

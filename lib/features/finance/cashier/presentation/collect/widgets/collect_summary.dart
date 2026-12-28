@@ -121,6 +121,17 @@ class CollectSummary extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (plan.isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+            child: Text(
+              l10n.finCollectSummaryEmpty,
+              textAlign: TextAlign.center,
+              style: AppTypography.finance.copyWith(
+                color: AppColors.textSecondary,
+              ),
+            ),
+          ),
         CollectResize(
           child: Column(
             children: [
@@ -139,9 +150,16 @@ class CollectSummary extends StatelessWidget {
           style: caption,
         ),
         if (receive.isEmpty)
-          const CollectBigAmount(
-            amount: Money(0, CurrencyCode.usd),
-            ink: AppColors.textMuted,
+          Text(
+            l10n.finCollectNoAmount,
+            style:
+                CollectLook.text(
+                  AppColors.textMuted,
+                  weight: FontWeight.w700,
+                ).copyWith(
+                  fontSize: AppDimensions.finCollectBig,
+                  height: AppDimensions.finCollectBigLine,
+                ),
           ),
         for (final m in CollectLook.ordered(receive.entries))
           CollectBigAmount(
@@ -167,6 +185,7 @@ class CollectSummary extends StatelessWidget {
                 : l10n.finCollectSubmit,
             icon: Icons.check_circle_outline,
             height: AppDimensions.finCollectButton,
+            fadedWhenDisabled: true,
             onPressed: blocked == null ? onSubmit : null,
           ),
         ),
@@ -176,7 +195,7 @@ class CollectSummary extends StatelessWidget {
             reason,
             textAlign: TextAlign.center,
             style: AppTypography.bodySmall.copyWith(
-              color: AppColors.textSecondary,
+              color: AppColors.boutiqueActesOchre,
             ),
           ),
         ],

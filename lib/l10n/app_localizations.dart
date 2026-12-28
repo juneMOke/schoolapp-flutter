@@ -6683,7 +6683,7 @@ abstract class AppLocalizations {
   /// No description provided for @finBillAccountFeesHint.
   ///
   /// In en, this message translates to:
-  /// **'What each fee costs, what is paid, what is left · {count, plural, =1{1 fee} other{{count} fees}}'**
+  /// **'What each fee costs, what is paid, what is left · {count, plural, =0{no fees} =1{1 fee} other{{count} fees}}'**
   String finBillAccountFeesHint(int count);
 
   /// No description provided for @finBillAccountFeeCost.
@@ -6799,6 +6799,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Receipt {number}'**
   String finBillAccountReceipt(String number);
+
+  /// No description provided for @finBillAccountReceiptIssued.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt issued'**
+  String get finBillAccountReceiptIssued;
 
   /// No description provided for @finBillAccountReceiptPending.
   ///
@@ -7332,6 +7338,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Collect {amount}'**
   String finCollectSubmitAmount(String amount);
+
+  /// No description provided for @finCollectSummaryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick the fees the parent is paying.'**
+  String get finCollectSummaryEmpty;
+
+  /// No description provided for @finCollectNoAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'—'**
+  String get finCollectNoAmount;
 
   /// No description provided for @finCollectNeedOne.
   ///
@@ -16449,6 +16467,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A payment exceeds the amount still due.'**
   String get paymentAnomalyBannerFallback;
+
+  /// No description provided for @paymentAnomalyOverpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'“{fee}”: {amount} overpaid'**
+  String paymentAnomalyOverpaid(String fee, String amount);
 
   /// No description provided for @paymentAnomalyAcknowledgeLabel.
   ///
@@ -38613,11 +38637,11 @@ abstract class AppLocalizations {
   /// **'Cash'**
   String get finDashCash;
 
-  /// No description provided for @finDashMobileMoneyCount.
+  /// No description provided for @finDashPayments.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{Mobile money · 1 payment} other{Mobile money · {n} payments}}'**
-  String finDashMobileMoneyCount(num count, String n);
+  /// **'{count, plural, =0{no payment} =1{1 payment} other{{n} payments}}'**
+  String finDashPayments(int count, String n);
 
   /// No description provided for @finDashLatestTitle.
   ///
@@ -39630,7 +39654,7 @@ abstract class AppLocalizations {
   /// No description provided for @finDashJournalSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 receipt · {amounts}} other{{n} receipts · {amounts}}}'**
+  /// **'{count, plural, =0{0 receipts · {amounts}} =1{1 receipt · {amounts}} other{{n} receipts · {amounts}}}'**
   String finDashJournalSubtitle(int count, String n, String amounts);
 
   /// Total des lignes retenues par le filtre (avenant C11) : en « tous », annulées comprises.

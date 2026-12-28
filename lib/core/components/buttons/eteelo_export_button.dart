@@ -34,6 +34,10 @@ class EteeloExportButton extends StatelessWidget {
   /// — le défaut — : le vert et le rouge communs.
   final bool plain;
 
+  /// Pastille blanche cernée, à l'encre de son format (maquettes Finances v2).
+  /// `false` — le défaut — : l'allure habituelle.
+  final bool outlined;
+
   /// Le rendu vient d'aboutir (« PDF prêt ») : fond vert, coche, bouton au
   /// repos le temps de le lire ([EteeloExportStatusButton]). `false` — le
   /// défaut — : l'allure habituelle.
@@ -47,6 +51,7 @@ class EteeloExportButton extends StatelessWidget {
     this.tooltip,
     this.icon,
     this.plain = false,
+    this.outlined = false,
     this.done = false,
   }) : _format = _ExportFormat.pdf;
 
@@ -58,6 +63,7 @@ class EteeloExportButton extends StatelessWidget {
     this.tooltip,
     this.icon,
     this.plain = false,
+    this.outlined = false,
     this.done = false,
   }) : _format = _ExportFormat.excel;
 
@@ -67,13 +73,15 @@ class EteeloExportButton extends StatelessWidget {
     final pdf = _format == _ExportFormat.pdf;
     final ink = done
         ? AppColors.exportExcelInk
-        : plain
+        : plain && !outlined
         ? AppColors.textPrimary
         : pdf
         ? AppColors.exportPdfInk
         : AppColors.exportExcelInk;
     final fill = done
         ? AppColors.exportExcelSoft
+        : outlined
+        ? AppColors.surfaceRaised
         : plain
         ? AppColors.surfaceAlt
         : pdf
@@ -96,13 +104,15 @@ class EteeloExportButton extends StatelessWidget {
           backgroundColor: fill,
           disabledForegroundColor: busy || done ? ink : AppColors.textMuted,
           disabledBackgroundColor: busy || done ? fill : AppColors.surfaceAlt,
-          side: plain && !done
+          side: outlined && !done
+              ? const BorderSide(color: AppColors.border)
+              : plain && !done
               ? BorderSide.none
               : BorderSide(color: ink.withValues(alpha: 0.25)),
           minimumSize: const Size(0, AppDimensions.exportButtonHeight),
           tapTargetSize: MaterialTapTargetSize.padded,
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-          shape: plain
+          shape: plain || outlined
               ? const StadiumBorder()
               : RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(

@@ -41,15 +41,16 @@ class CashierHero extends StatelessWidget {
         final head = Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            KubaBannerOvertitle(l10n.finBillOvertitle(yearName ?? '')),
-            const SizedBox(height: AppSpacing.xs),
+            KubaBannerOvertitle(
+              l10n.finBillOvertitle((yearName ?? '').replaceAll('-', '–')),
+            ),
             Text(
               l10n.finBillTitle,
               style: AppTypography.serifTitle.copyWith(
                 color: AppColors.kubaBannerOn,
-                fontSize: phone
-                    ? AppDimensions.feBannerTitleCompact
-                    : AppDimensions.finBillHeroTitle,
+                fontSize: wide
+                    ? AppDimensions.finBillHeroTitle
+                    : AppDimensions.feBannerTitleCompact,
               ),
             ),
             const SizedBox(height: AppSpacing.xs),
@@ -70,12 +71,12 @@ class CashierHero extends StatelessWidget {
             child: Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: wide ? AppDimensions.finBillHeroInset : 0,
-                vertical: wide ? AppSpacing.xs : 0,
+                vertical: wide ? AppSpacing.sm : 0,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  if (wide)
+                  if (!phone)
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -92,8 +93,10 @@ class CashierHero extends StatelessWidget {
                       child: today,
                     ),
                   ],
-                  const SizedBox(height: AppSpacing.md),
+                  const SizedBox(height: AppSpacing.lg),
                   fields,
+                  // La maquette laisse respirer le bandeau sous les champs.
+                  SizedBox(height: wide ? AppSpacing.md : AppSpacing.lg),
                 ],
               ),
             ),

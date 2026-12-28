@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/widgets/fin_dash_pill_button.dart';
 import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_column_table.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_row_eye_button.dart';
@@ -7,7 +8,6 @@ import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/domain/entities/fin_journal_line.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/helpers/fin_dash_labels.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/widgets/journal/fin_journal_bits.dart';
@@ -46,12 +46,11 @@ class FinDashLatestPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final narrow = width < AppBreakpoints.detailCompactMax;
-    final open = EteeloButton.secondary(
+    final open = FinDashPillButton(
       label: l10n.finDashOpenJournal,
       icon: Icons.arrow_forward_rounded,
       iconTrailing: true,
       onPressed: onJournal,
-      fullWidth: false,
     );
     return ResultsPanel(
       icon: Icons.receipt_long_outlined,

@@ -56,7 +56,9 @@ class FinFeesBanner extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  KubaBannerOvertitle(l10n.finFeesOvertitle(yearName)),
+                  KubaBannerOvertitle(
+                    l10n.finFeesOvertitle(yearName.replaceAll('-', '–')),
+                  ),
                   const SizedBox(height: AppDimensions.finFeesPillPadV),
                   Semantics(
                     header: true,

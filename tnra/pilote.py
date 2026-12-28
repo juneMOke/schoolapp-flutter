@@ -260,6 +260,9 @@ class Appli:
         else:
             self.ordre("go", to="/ecoles")  # ferme une fiche, tenue par l'adresse
             time.sleep(1)
+        if any("à arbitrer" in t for t in self.textes()):
+            self.toucher("Traité")  # l'alerte d'argent descend toute la barre
+            time.sleep(1)
         self.toucher_point(1331, 34)  # la même place dans les deux barres
         self.attendre(lambda: self.adresse() == "/login", "la déconnexion")
         self.ecole = None
@@ -326,11 +329,12 @@ class Appli:
             self.ecarts.append(f"« {nom} » a changé ({part:.2%} de l'image).")
 
     # ── Maquettes ──
-    def maquette(self, nom, image, defile=0, texte=1, fige=True):
+    def maquette(self, nom, image, defile=0, texte=1, fige=True, souris=None):
         """Prend l'écran au format de sa maquette (dans TNRA_MAQUETTES, hors du
         dépôt) et garde ses textes : `tnra/maquette.py` les compare ensuite.
         Une image « page entière » donne un écran aussi haut qu'elle ; `defile`
-        est un nombre de points, ou la fonction qui le calcule une fois au format."""
+        est un nombre de points, ou la fonction qui le calcule une fois au format.
+        `souris` : où la poser une fois au format (sinon une bulle peut s'ouvrir)."""
         dossier = os.environ.get("TNRA_MAQUETTES")
         if not dossier:
             return
@@ -338,6 +342,8 @@ class Appli:
         self.format(Image.open(modele).size, texte)
         if defile:
             self.ordre("scroll", dy=defile() if callable(defile) else defile)
+        if souris:
+            self.survoler(*souris)
         # Un écran qui charge bat sans fin : il se prend tel quel.
         photo = self._photo_stable() if fige else self._photo()
         photo.save(self.dossier / f"{nom}.png")

@@ -72,7 +72,6 @@ class _ReaderPdfDeskState extends State<ReaderPdfDesk> {
             ? preview(context, widget.document)
             : EteeloPdfPreview(
                 bytes: widget.document.bytes,
-                fileName: widget.document.fileName,
                 errorBuilder: widget.errorBuilder,
                 deskPageWidth: page,
               ),

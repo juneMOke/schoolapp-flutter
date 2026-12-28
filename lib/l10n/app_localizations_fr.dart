@@ -4194,6 +4194,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: '$count frais',
       one: '1 frais',
+      zero: 'aucun frais',
     );
     return 'Ce que coûte chaque frais, ce qui est payé, ce qui reste · $_temp0';
   }
@@ -4273,6 +4274,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String finBillAccountReceipt(String number) {
     return 'Reçu $number';
   }
+
+  @override
+  String get finBillAccountReceiptIssued => 'Reçu établi';
 
   @override
   String get finBillAccountReceiptPending => 'Reçu en attente de numéro';
@@ -4638,6 +4642,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String finCollectSubmitAmount(String amount) {
     return 'Encaisser $amount';
   }
+
+  @override
+  String get finCollectSummaryEmpty => 'Cochez les frais que le parent règle.';
+
+  @override
+  String get finCollectNoAmount => '—';
 
   @override
   String get finCollectNeedOne => 'Cochez au moins un frais';
@@ -10747,6 +10757,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get paymentAnomalyBannerFallback =>
       'Un encaissement dépasse le reste dû.';
+
+  @override
+  String paymentAnomalyOverpaid(String fee, String amount) {
+    return '« $fee » : $amount reçus en trop';
+  }
 
   @override
   String get paymentAnomalyAcknowledgeLabel => 'Traité';
@@ -25850,12 +25865,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get finDashCash => 'Espèces';
 
   @override
-  String finDashMobileMoneyCount(num count, String n) {
+  String finDashPayments(int count, String n) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Mobile money · $n paiements',
-      one: 'Mobile money · 1 paiement',
+      other: '$n paiements',
+      one: '1 paiement',
+      zero: 'aucun paiement',
     );
     return '$_temp0';
   }
@@ -26479,6 +26495,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: '$n reçus · $amounts',
       one: '1 reçu · $amounts',
+      zero: '0 reçu · $amounts',
     );
     return '$_temp0';
   }

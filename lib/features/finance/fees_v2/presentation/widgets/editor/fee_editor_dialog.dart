@@ -90,7 +90,9 @@ class _FeeEditorDialogState extends State<FeeEditorDialog> {
     final mode = cubit.state.mode;
     final (eyebrow, action) = switch (mode) {
       FeeEditorMode.create => (
-        l10n.finFeesEditorNewEyebrow(request.data.year.name),
+        l10n.finFeesEditorNewEyebrow(
+          request.data.year.name.replaceAll('-', '–'),
+        ),
         l10n.finFeesEditorCreate,
       ),
       FeeEditorMode.edit => (
@@ -135,6 +137,7 @@ class _FeeEditorDialogState extends State<FeeEditorDialog> {
                 eyebrow: eyebrow,
                 title: request.item?.name ?? l10n.finFeesNewFee,
                 create: mode != FeeEditorMode.edit,
+                currency: request.item?.currency,
                 onClose: () => Navigator.of(context).pop(),
               ),
               bodyPadding: const EdgeInsets.all(AppSpacing.lg),
@@ -176,14 +179,20 @@ class _Footer extends StatelessWidget {
               height: AppDimensions.finFeesEditorButton,
               onPressed: s.busy ? null : () => Navigator.of(context).pop(),
             );
-            final save = EteeloButton.primary(
-              label: action,
-              icon: Icons.check_rounded,
-              fullWidth: false,
-              isLoading: s.status == FeeEditorStatus.saving,
-              onPressed: s.busy
-                  ? null
-                  : () => context.read<FeeEditorCubit>().save(),
+            // Au poste, la densité tassait ce bouton sous la hauteur de son voisin.
+            final save = Theme(
+              data: Theme.of(
+                context,
+              ).copyWith(visualDensity: VisualDensity.standard),
+              child: EteeloButton.primary(
+                label: action,
+                icon: Icons.check_rounded,
+                fullWidth: false,
+                isLoading: s.status == FeeEditorStatus.saving,
+                onPressed: s.busy
+                    ? null
+                    : () => context.read<FeeEditorCubit>().save(),
+              ),
             );
             // Au téléphone, les deux boutons remplissent le pied (maquette) ;
             // un texte agrandi les laisse passer à la ligne.
