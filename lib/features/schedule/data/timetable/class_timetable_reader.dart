@@ -1,5 +1,6 @@
 import 'package:school_app_flutter/core/offline/sync_meta_dao.dart';
 import 'package:school_app_flutter/features/schedule/data/sync/time_grids_pull_handler.dart';
+import 'package:school_app_flutter/features/schedule/data/timetable/pending_draft_gesture.dart';
 import 'package:school_app_flutter/features/schedule/data/timetable/timetable_dao.dart';
 import 'package:school_app_flutter/features/schedule/data/timetable/timetable_draft_dao.dart';
 import 'package:school_app_flutter/features/schedule/data/timetable/timetable_pull_handlers.dart';
@@ -19,14 +20,39 @@ class ClassTimetableReader {
   final TimeGridDao _grids;
   final SyncMetaDao _meta;
   final String? Function() _schoolId;
+  final bool Function() _seesDrafts;
 
+  /// [seesDrafts] : le compte construit les emplois du temps, le contrôle des
+  /// conflits lui demande donc aussi les brouillons des autres classes.
   ClassTimetableReader(
     this._db,
     this._meta, {
     required String? Function() schoolId,
+    bool Function()? seesDrafts,
   }) : _dao = TimetableDao(_db),
        _grids = TimeGridDao(_db),
-       _schoolId = schoolId;
+       _schoolId = schoolId,
+       _seesDrafts = seesDrafts ?? (() => false);
+
+  /// Les cases sont-elles déjà descendues, avec ou sans les brouillons ? Une
+  /// école sans aucune case n'a pas de curseur : la date du tirage fait foi.
+  Future<bool> _pulled(String schoolId, {required bool seesDrafts}) async =>
+      await _meta.getSyncedAt(
+        timetableCursorKey(
+          kScheduleTimetableCellsResource,
+          schoolId,
+          seesDrafts: seesDrafts,
+        ),
+      ) !=
+      null;
+
+  /// L'emploi du temps est-il déjà descendu sur l'appareil, pour quiconque ?
+  /// Sinon, une classe sans séance ne veut rien dire.
+  Future<bool> everPulled() async {
+    final schoolId = _schoolId() ?? '';
+    return await _pulled(schoolId, seesDrafts: false) ||
+        await _pulled(schoolId, seesDrafts: true);
+  }
 
   /// Les classes de l'année en cours, avec leur cycle et leur niveau.
   Future<List<TimetableClassOption>> classOptions() async {
@@ -34,10 +60,7 @@ class ClassTimetableReader {
       SELECT c.id, c.name, c.room, g.code AS cycle_code, g.name AS cycle_name,
              g.period_type, l.code AS level_code, l.name AS level_name,
              l.catalog_level_code, h.published_version,
-             CASE WHEN h.pending_gesture IN ('START', 'RESTART')
-                    THEN h.pending_draft_id
-                  WHEN h.pending_gesture = 'ABANDON' THEN NULL
-                  ELSE h.draft_id END AS open_draft_id
+             ${PendingDraftGesture.shownDraftSql} AS open_draft_id
       FROM ref_classrooms c
       JOIN ref_academic_years y ON y.id = c.academic_year_id AND y.is_current = 1
       JOIN ref_school_level_groups g ON g.id = c.school_level_group_id
@@ -121,9 +144,7 @@ class ClassTimetableReader {
               draftId: draftId,
             ),
       programme: await _dao.programmeOf(classroom.classroomId),
-      othersKnown:
-          await _meta.getCursor('$kScheduleTimetableCellsResource@$schoolId') !=
-          null,
+      othersKnown: await _pulled(schoolId, seesDrafts: _seesDrafts()),
       bookings: await _dao.bookingsOutside(classroom.classroomId),
       hasPending: await TimetableDraftDao(
         _db,

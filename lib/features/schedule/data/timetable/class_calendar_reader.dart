@@ -23,7 +23,26 @@ class ClassCalendarWeek {
   /// le … ».
   final DateTime? nextStart;
 
-  const ClassCalendarWeek({required this.days, this.calendar, this.nextStart});
+  /// L'école a au moins un calendrier publié : sans aucun, on ne sait rien de
+  /// l'année, et aucun jour n'est dit « hors année ».
+  final bool schoolHasCalendar;
+
+  const ClassCalendarWeek({
+    required this.days,
+    this.calendar,
+    this.nextStart,
+    this.schoolHasCalendar = false,
+  });
+
+  /// [day] tombe-t-il hors de l'année scolaire (vacances d'été, jours d'avant
+  /// la rentrée) ?
+  bool isOutOfYear(DateTime day) {
+    final date = DateTime.utc(day.year, day.month, day.day);
+    final year = calendar;
+    return year == null
+        ? schoolHasCalendar
+        : date.isBefore(year.startDate) || date.isAfter(year.endDate);
+  }
 }
 
 /// Le retour des cours d'une classe : le lundi de la semaine de reprise, et le
@@ -51,7 +70,8 @@ class ClassCalendarReader {
   ) async {
     SchoolCalendar? covering;
     DateTime? nextStart;
-    for (final c in await _published()) {
+    final published = await _published();
+    for (final c in published) {
       if (!c.endDate.isBefore(monday) && !c.startDate.isAfter(sunday)) {
         covering = c;
       }
@@ -61,17 +81,23 @@ class ClassCalendarReader {
       }
     }
     if (covering == null) {
-      return ClassCalendarWeek(days: const [], nextStart: nextStart);
+      return ClassCalendarWeek(
+        days: const [],
+        nextStart: nextStart,
+        schoolHasCalendar: published.isNotEmpty,
+      );
     }
     return ClassCalendarWeek(
       days: await _days(covering, classroom, monday, sunday),
       calendar: covering,
       nextStart: nextStart,
+      schoolHasCalendar: true,
     );
   }
 
-  /// La semaine et le prochain jour (après aujourd'hui) où les cours de la classe
-  /// reprennent (contrat F6), cherchés dans l'année en vigueur, ou la prochaine si aucune ne l'est ; `null` sans
+  /// La semaine et le prochain jour (après aujourd'hui) où les cours de la
+  /// classe reprennent (contrat F6), cherchés dans l'année en vigueur puis dans
+  /// les suivantes : en fin d'année, la reprise est à la rentrée. `null` sans
   /// calendrier publié ou sans séance à venir.
   Future<LessonsReturn?> resumption(
     TimetableClassOption classroom, {
@@ -84,29 +110,32 @@ class ClassCalendarReader {
       for (final c in await _published())
         if (!c.endDate.isBefore(monday)) c,
     ]..sort((a, b) => a.startDate.compareTo(b.startDate));
-    if (upcoming.isEmpty) return null;
-    final year = upcoming.first;
-    final days = await _days(
-      year,
-      classroom,
-      year.startDate.isAfter(monday) ? year.startDate : monday,
-      year.endDate,
+    final tomorrow = CalendarDays.addDays(
+      DateTime.utc(today.year, today.month, today.day),
+      1,
     );
-    return LessonsReturn(
-      week: LessonsResumption.weekOf(
+    DateTime? week;
+    DateTime? nextDay;
+    for (final year in upcoming) {
+      final days = await _days(
+        year,
+        classroom,
+        year.startDate.isAfter(monday) ? year.startDate : monday,
+        year.endDate,
+      );
+      week ??= LessonsResumption.weekOf(
         today: today,
         days: days,
         lessonDays: lessonDays,
-      ),
-      nextDay: LessonsResumption.nextLessonDay(
-        from: CalendarDays.addDays(
-          DateTime.utc(today.year, today.month, today.day),
-          1,
-        ),
+      );
+      nextDay ??= LessonsResumption.nextLessonDay(
+        from: tomorrow,
         days: days,
         lessonDays: lessonDays,
-      ),
-    );
+      );
+      if (week != null && nextDay != null) break;
+    }
+    return week == null ? null : LessonsReturn(week: week, nextDay: nextDay);
   }
 
   Future<List<SchoolCalendar>> _published() async => [

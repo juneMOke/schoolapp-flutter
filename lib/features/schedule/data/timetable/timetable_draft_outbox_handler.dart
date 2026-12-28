@@ -100,7 +100,7 @@ class TimetableDraftOutboxHandler
       return const OutboxDispatchResult.failed('Invalid timetable payload');
     }
     try {
-      final gestures = await _dao.pending();
+      final gestures = await _dao.takeBatch();
       if (gestures.isEmpty) return const OutboxDispatchResult.acked();
       final Response<Map<String, dynamic>> response;
       try {
