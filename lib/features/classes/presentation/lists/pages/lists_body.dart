@@ -11,27 +11,26 @@ import 'package:school_app_flutter/features/classes/domain/lists/class_roster.da
 import 'package:school_app_flutter/features/classes/domain/lists/student_search.dart';
 import 'package:school_app_flutter/features/classes/presentation/bloc/offline/classroom_offline_bloc.dart';
 import 'package:school_app_flutter/features/classes/presentation/bloc/offline/classroom_offline_event.dart';
+import 'package:school_app_flutter/features/classes/presentation/board/classes_board_cubit.dart';
 import 'package:school_app_flutter/features/classes/presentation/lists/common/lists_env.dart';
 import 'package:school_app_flutter/features/classes/presentation/lists/common/lists_look.dart';
 import 'package:school_app_flutter/features/classes/presentation/lists/common/lists_navigation.dart';
 import 'package:school_app_flutter/features/classes/presentation/lists/cubit/class_lists_cubit.dart';
 import 'package:school_app_flutter/features/classes/presentation/lists/export/export_popin.dart';
-import 'package:school_app_flutter/features/classes/presentation/lists/export/export_preview.dart';
-import 'package:school_app_flutter/features/classes/presentation/lists/export/lists_download.dart';
 import 'package:school_app_flutter/features/classes/presentation/lists/home/classes_panel.dart';
 import 'package:school_app_flutter/features/classes/presentation/lists/home/lists_home.dart';
 import 'package:school_app_flutter/features/classes/presentation/lists/homeroom/homeroom_popin.dart';
+import 'package:school_app_flutter/features/classes/presentation/lists/pages/lists_files.dart';
 import 'package:school_app_flutter/features/classes/presentation/lists/room/room_banner.dart';
 import 'package:school_app_flutter/features/classes/presentation/lists/room/room_view.dart';
 import 'package:school_app_flutter/features/classes/presentation/lists/student/student_popin.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/enrollment_navigation_helper.dart';
-import 'package:school_app_flutter/features/school/presentation/cubit/school_identity_cubit.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 typedef _Place = ({BoardCycle cycle, BoardLevel level, BoardClass classroom});
 
 /// L'accueil ou la classe ouverte, et ce que leurs gestes déclenchent.
-class ListsBody extends StatelessWidget {
+class ListsBody extends StatefulWidget {
   final ClassesBoard board;
   final ClassListsState view;
   final ListsEnv env;
@@ -42,6 +41,20 @@ class ListsBody extends StatelessWidget {
     required this.view,
     required this.env,
   });
+
+  @override
+  State<ListsBody> createState() => _ListsBodyState();
+}
+
+class _ListsBodyState extends State<ListsBody> with ListsFiles<ListsBody> {
+  @override
+  ClassesBoard get board => widget.board;
+  ClassListsState get view => widget.view;
+  @override
+  ListsEnv get env => widget.env;
+
+  @override
+  bool get atHome => view.classId == null;
 
   /// Une classe inconnue (lien ancien, classe retirée) ramène à l'accueil.
   _Place? get _open {
@@ -65,7 +78,7 @@ class ListsBody extends StatelessWidget {
       }
     }
     final cycle = board.cycles.firstWhere(
-      (c) => c.family == view.cycle,
+      (c) => c.levels.any((l) => l.cycleId == view.cycleId),
       orElse: () => board.cycles.firstWhere(
         (c) => c.levels.any((l) => l.classes.isNotEmpty),
       ),
@@ -100,11 +113,11 @@ class ListsBody extends StatelessWidget {
         cycle: cycle,
         level: level,
         onCycle: cubit.pickCycle,
-        onLevel: (id) => cubit.pickLevel(cycle.family, id),
+        onLevel: (id) => cubit.pickLevel(ListsText.cycleId(cycle), id),
         onOpen: (c) => _go(context, c, forward: true),
         onDownload: (c, format, retry) =>
-            ListsDownload.quick(context, env, c, format, onRetry: retry),
-        onExport: () => unawaited(_exportScope(context, cycle, level)),
+            quick(context, c, format, onRetry: retry),
+        onExport: () => unawaited(exportScope(context, cycle, level)),
       ),
     );
   }
@@ -131,8 +144,8 @@ class ListsBody extends StatelessWidget {
         ),
       ),
       onDownload: () => unawaited(
-        _export(context, [
-          ExportScope(classroom.name, [classroom]),
+        export(context, [
+          ExportScope(classroom.name, [classroom.id]),
         ]),
       ),
       banner: RoomBanner(
@@ -191,9 +204,21 @@ class ListsBody extends StatelessWidget {
     if (way == null || !context.mounted) return;
     switch (way) {
       case StudentWay.classroom:
-        context.read<ClassListsCubit>().openAt(hit.classroom!, hit.student);
+        // La fiche est restée ouverte : l'élève a pu changer de classe.
+        final now = StudentSearch.locate(board, hit.student.id);
+        final classroom = now?.classroom;
+        if (now == null || classroom == null) {
+          AppSnackBar.showWarning(
+            context,
+            AppLocalizations.of(context)!.clsListStudentMoved,
+          );
+          return;
+        }
+        context.read<ClassListsCubit>().openAt(classroom, now.student);
+        _toTop(context);
       case StudentWay.distribution:
-        ListsNavigation.openDistribution(context, levelId: hit.level.id);
+        final now = StudentSearch.locate(board, hit.student.id) ?? hit;
+        ListsNavigation.openDistribution(context, levelId: now.level.id);
       case StudentWay.file:
         await EnrollmentNavigationHelper.openStudentFile(
           context,
@@ -201,39 +226,6 @@ class ListsBody extends StatelessWidget {
           studentId: hit.student.id,
         );
     }
-  }
-
-  Future<void> _exportScope(
-    BuildContext context,
-    BoardCycle cycle,
-    BoardLevel? level,
-  ) {
-    final l10n = AppLocalizations.of(context)!;
-    final levels = level == null ? cycle.levels : [level];
-    return _export(context, [
-      ExportScope(level?.name ?? ListsText.cycle(l10n, cycle), [
-        for (final l in levels) ...l.classes,
-      ]),
-      ExportScope(l10n.clsListWholeSchool, board.classes.toList()),
-    ]);
-  }
-
-  Future<void> _export(BuildContext context, List<ExportScope> scopes) async {
-    final identity = context.read<SchoolIdentityCubit?>()?.state;
-    final result = await ExportPopin.open(
-      context,
-      env: env,
-      scopes: scopes,
-      school: ExportSchool(school: identity?.school, logo: identity?.logo),
-    );
-    if (result == null || !context.mounted) return;
-    await ListsDownload.show(
-      context,
-      env,
-      result.document,
-      result.name,
-      result.format,
-    );
   }
 
   Future<void> _teacher(BuildContext context, BoardClass classroom) async {
@@ -246,10 +238,18 @@ class ListsBody extends StatelessWidget {
       AppSnackBar.showWarning(context, l10n.clsListHomeroomOffline);
       return;
     }
-    final saved = await HomeroomPopin.open(context, classroom);
+    final boards = context.read<ClassesBoardCubit>();
+    final offline = context.read<ClassroomOfflineBloc>();
+    void reread() => offline.add(const ClassroomsSyncRequested());
+    final saved = await HomeroomPopin.open(
+      context,
+      classroom,
+      onReread: reread,
+    );
     if (saved == null || !context.mounted) return;
     AppSnackBar.showSuccess(context, saved);
-    // Le serveur a la réponse : la tablette la redescend.
-    context.read<ClassroomOfflineBloc>().add(const ClassroomsSyncRequested());
+    // La tablette a déjà la réponse du serveur ; la descente la confirme.
+    unawaited(boards.refresh());
+    reread();
   }
 }

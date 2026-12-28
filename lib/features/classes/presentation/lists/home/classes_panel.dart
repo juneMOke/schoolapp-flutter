@@ -22,7 +22,7 @@ class ClassesPanel extends StatelessWidget {
 
   /// `null` : tous les niveaux du cycle.
   final BoardLevel? level;
-  final ValueChanged<CycleFamily> onCycle;
+  final ValueChanged<String> onCycle;
   final ValueChanged<String?> onLevel;
   final ValueChanged<BoardClass> onOpen;
   final Future<void> Function(
@@ -49,6 +49,10 @@ class ClassesPanel extends StatelessWidget {
 
   static int _classesOf(BoardCycle cycle) =>
       cycle.levels.fold(0, (sum, l) => sum + l.classes.length);
+
+  /// « PRIM » ne distinguerait pas deux cycles primaires.
+  bool _aloneInFamily(BoardCycle cycle) =>
+      board.cycles.where((c) => c.family == cycle.family).length == 1;
 
   @override
   Widget build(BuildContext context) {
@@ -80,16 +84,16 @@ class ClassesPanel extends StatelessWidget {
           _rail(
             l10n.clsListCycle,
             narrow,
-            ListsRail<CycleFamily>(
+            ListsRail<String>(
               semanticsLabel: l10n.clsListCycle,
               accent: look.color,
-              selected: cycle.family,
+              selected: ListsText.cycleId(cycle),
               onSelected: onCycle,
               options: [
                 for (final c in board.cycles)
                   RailOption(
-                    c.family,
-                    narrow
+                    ListsText.cycleId(c),
+                    narrow && _aloneInFamily(c)
                         ? ListsText.cycleShort(l10n, c)
                         : ListsText.cycle(l10n, c),
                     spoken: ListsText.cycle(l10n, c),

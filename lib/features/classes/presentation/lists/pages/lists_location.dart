@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/navigation/location_params_sync.dart';
-import 'package:school_app_flutter/features/classes/domain/board/classes_board.dart';
 import 'package:school_app_flutter/features/classes/domain/lists/class_roster.dart';
 import 'package:school_app_flutter/features/classes/presentation/lists/cubit/class_lists_cubit.dart';
 
@@ -30,7 +29,7 @@ class ListsLocation extends StatelessWidget {
     return LocationParamsSync(
       quietKeys: const {text, page},
       current: {
-        cycle: state.cycle?.name,
+        cycle: state.cycleId,
         level: state.levelId,
         classroom: state.classId,
         text: query.text.trim().isEmpty ? null : query.text.trim(),
@@ -54,7 +53,7 @@ class ListsLocation extends StatelessWidget {
     final size = int.tryParse(values[pageSize] ?? '');
     final shown = int.tryParse(values[page] ?? '') ?? 1;
     context.read<ClassListsCubit>().restore(
-      cycle: CycleFamily.values.asNameMap()[values[cycle]],
+      cycleId: values[cycle],
       levelId: values[level],
       classId: values[classroom],
       query: RosterQuery(

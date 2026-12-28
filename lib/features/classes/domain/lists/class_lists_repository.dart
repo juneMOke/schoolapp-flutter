@@ -27,14 +27,19 @@ class HomeroomCandidate extends Equatable {
 /// Ce que l'écran Listes d'élèves demande au serveur : les documents et le
 /// titulaire. Les listes, elles, se lisent sur la tablette.
 abstract class ClassListsRepository {
-  /// Envoie la file, vérifie qu'aucun mouvement de ces classes n'attend, puis
-  /// demande le document ([ClassListHeldFailure] sinon).
-  Future<Either<Failure, PrintableDocument>> download(ClassListRequest request);
+  /// Envoie la file, vérifie qu'aucun changement de ces classes n'attend, puis
+  /// demande le document ([ClassListHeldFailure] sinon). [cancel] abandonne
+  /// l'attente ([ClassListCancelledFailure]).
+  Future<Either<Failure, PrintableDocument>> download(
+    ClassListRequest request, {
+    ClassListCancel? cancel,
+  });
 
-  /// Les enseignants de l'école, par nom.
+  /// Les enseignants en poste, par nom.
   Future<Either<Failure, List<HomeroomCandidate>>> teachers();
 
-  /// Pose le titulaire, ou le retire ([teacherId] nul).
+  /// Pose le titulaire, ou le retire ([teacherId] nul), sur le serveur puis sur
+  /// la tablette. [UncertainOutcomeFailure] : le serveur l'a peut-être fait.
   Future<Either<Failure, Unit>> setHomeroomTeacher(
     String classroomId,
     String? teacherId,

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -36,9 +38,7 @@ class PreviewPaper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final shown = table.rows.take(AppDimensions.clsListPaperRows).toList();
-    final more = table.rows.length - shown.length;
+    final words = PreviewTable.words;
     return Container(
       width: AppDimensions.clsListPaperWidth,
       height: AppDimensions.clsListPaperWidth * AppDimensions.clsListPaperRatio,
@@ -51,36 +51,61 @@ class PreviewPaper extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _head(l10n),
+          _head(words),
           const SizedBox(height: AppSpacing.sm),
           Text(
             table.title,
             style: _bold.copyWith(fontSize: AppDimensions.clsListPaperTitle),
           ),
           Text(
-            '${classroom.name} · ${PreviewTable.teacher(l10n, classroom)}',
+            [
+              classroom.name,
+              PreviewTable.subtitle(classroom),
+            ].where((part) => part.isNotEmpty).join(' · '),
             style: _text,
           ),
           const SizedBox(height: AppSpacing.tight),
-          _table(shown),
-          if (more > 0) Text(l10n.clsListPreviewMore(more), style: _text),
-          const Spacer(),
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, box) => _rows(context, box.maxHeight),
+            ),
+          ),
           Row(
             children: [
               Expanded(
                 child: Text(
-                  l10n.clsListDocTotal(table.rows.length),
+                  words.clsListDocTotal(table.rows.length),
                   style: _bold,
                 ),
               ),
               Text(
-                l10n.clsListDocEdited(ListsText.day(env.today)),
+                words.clsListDocEdited(ListsText.longDay(words, env.today)),
                 style: _text,
               ),
             ],
           ),
         ],
       ),
+    );
+  }
+
+  /// Autant de lignes que la page en porte, l'en-tête compris ; la dernière
+  /// place dit ce qui manque.
+  Widget _rows(BuildContext context, double height) {
+    final room = (height / AppDimensions.clsListPaperRow).floor() - 1;
+    final all = table.rows.length;
+    final shown = all <= room ? all : math.max(0, room - 1);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _table(table.rows.take(shown).toList()),
+        if (shown < all)
+          Text(
+            AppLocalizations.of(context)!.clsListPreviewMore(all - shown),
+            style: _text,
+            maxLines: 1,
+          ),
+      ],
     );
   }
 

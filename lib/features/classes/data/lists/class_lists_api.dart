@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:school_app_flutter/core/components/documents/printable_document.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
+import 'package:school_app_flutter/features/classes/data/models/offline/classroom_dto.dart';
 import 'package:school_app_flutter/features/classes/domain/lists/class_list_request.dart';
 import 'package:school_app_flutter/features/classes/domain/lists/class_lists_repository.dart';
 import 'package:school_app_flutter/features/documents/data/utils/content_disposition_parser.dart';
@@ -16,13 +17,17 @@ class ClassListsApi {
 
   const ClassListsApi(this._dio, this._extras);
 
-  Future<PrintableDocument> download(ClassListRequest request) async {
+  Future<PrintableDocument> download(
+    ClassListRequest request, {
+    CancelToken? cancel,
+  }) async {
     final pdf = request.options.format == ClassListFormat.pdf;
     final response = await _dio.post<List<int>>(
       pdf
           ? AppConstants.classListsPdfEndpoint
           : AppConstants.classListsXlsxEndpoint,
       data: request.toJson(),
+      cancelToken: cancel,
       options: Options(
         extra: _extras,
         responseType: ResponseType.bytes,
@@ -60,7 +65,8 @@ class ClassListsApi {
     return [
       if (body is List)
         for (final item in body)
-          if (item is Map && item['id'] is String)
+          // Un enseignant parti ne se propose plus ; sans précision, il est là.
+          if (item is Map && item['id'] is String && item['active'] != false)
             HomeroomCandidate(
               id: item['id'] as String,
               lastName: _text(item['lastName']),
@@ -70,12 +76,26 @@ class ClassListsApi {
     ];
   }
 
-  Future<void> setHomeroomTeacher(String classroomId, String? teacherId) =>
-      _dio.put<Object?>(
-        AppConstants.homeroomTeacherEndpoint(classroomId),
-        data: {'teacherId': teacherId},
-        options: Options(extra: _extras),
-      );
+  /// La classe telle que le serveur l'a enregistrée ; nul si sa réponse ne la
+  /// décrit pas.
+  Future<ClassroomDto?> setHomeroomTeacher(
+    String classroomId,
+    String? teacherId,
+  ) async {
+    final response = await _dio.put<Object?>(
+      AppConstants.homeroomTeacherEndpoint(classroomId),
+      data: {'teacherId': teacherId},
+      options: Options(extra: _extras),
+    );
+    final body = response.data;
+    if (body is! Map<String, dynamic> || body['id'] != classroomId) return null;
+    try {
+      return ClassroomDto.fromJson(body);
+    } catch (_) {
+      // Enregistré, mais décrit à moitié : ce n'est pas un échec.
+      return null;
+    }
+  }
 
   static String _text(Object? raw) => raw is String ? raw.trim() : '';
 }

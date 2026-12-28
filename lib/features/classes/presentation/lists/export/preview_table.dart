@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:school_app_flutter/core/helpers/person_name_format.dart';
 import 'package:school_app_flutter/features/classes/domain/board/class_gender.dart';
 import 'package:school_app_flutter/features/classes/domain/board/classes_board.dart';
@@ -5,7 +6,8 @@ import 'package:school_app_flutter/features/classes/domain/lists/class_list_requ
 import 'package:school_app_flutter/features/classes/presentation/lists/common/lists_look.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// Le contenu du document : les intitulés et les cases que le serveur pose.
+/// Le contenu du document : les intitulés et les cases que le serveur pose. Il
+/// ne l'écrit qu'en français, quelle que soit la langue de l'écran.
 class PreviewTable {
   final String title;
   final List<String> headers;
@@ -15,6 +17,9 @@ class PreviewTable {
   /// Les dernières colonnes sont des cases à remplir.
   final int blanks;
 
+  /// La langue du document.
+  static final words = lookupAppLocalizations(const Locale('fr'));
+
   const PreviewTable._({
     required this.title,
     required this.headers,
@@ -23,11 +28,8 @@ class PreviewTable {
     required this.blanks,
   });
 
-  factory PreviewTable.of(
-    AppLocalizations l10n,
-    ClassListOptions options,
-    BoardClass classroom,
-  ) {
+  factory PreviewTable.of(ClassListOptions options, BoardClass classroom) {
+    final l10n = words;
     final columns = options.orderedColumns;
     final pdf = options.format == ClassListFormat.pdf;
     final extra = switch (options.model) {
@@ -106,22 +108,20 @@ class PreviewTable {
         ClassListColumn.phone => ListsText.phone(s.guardian) ?? _none,
       };
 
-  /// Le document nomme le titulaire sans civilité.
-  static String teacher(AppLocalizations l10n, BoardClass classroom) {
+  /// Le titulaire, sans civilité, et la salle ; ce qui manque ne se dit pas.
+  static String subtitle(BoardClass classroom) {
     final t = classroom.teacher;
     final room = classroom.room?.trim() ?? '';
     return [
-      if (t == null)
-        l10n.clsListNoTeacher
-      else
-        l10n.clsListTeacher(
+      if (t != null)
+        words.clsListTeacher(
           PersonNameFormat.full(
             lastName: t.lastName,
             surname: t.surname,
             firstName: t.firstName,
           ),
         ),
-      if (room.isNotEmpty) l10n.clsListRoom(room),
+      if (room.isNotEmpty) words.clsListRoom(room),
     ].join(' · ');
   }
 }

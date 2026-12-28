@@ -56,9 +56,9 @@ class PreviewSheet extends StatelessWidget {
             AppColors.surfaceRaised,
             Text(
               [
-                if (school.school case final known?) known.name,
-                PreviewTable.teacher(l10n, classroom),
-              ].join(' · '),
+                school.school?.name ?? '',
+                PreviewTable.subtitle(classroom),
+              ].where((part) => part.isNotEmpty).join(' · '),
               style: _text,
             ),
           ),

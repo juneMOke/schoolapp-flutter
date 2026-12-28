@@ -25,6 +25,34 @@ void main() {
     expect(finds('ngoie'), isFalse);
   });
 
+  test('apostrophes droite, courbe ou absente ; accents décomposés', () {
+    final ngoyi = student(
+      'n',
+      last: "N'GOYI",
+      surname: 'E\u0301LE\u0323',
+      first: 'Mǎlu',
+    );
+    final curly = student('c', last: 'N’GOYI', surname: '', first: 'A');
+    for (final text in ["n'goyi", 'n’goyi', 'ngoyi', 'NGOYI']) {
+      for (final s in [ngoyi, curly]) {
+        expect(
+          StudentSearch.matches(s, text, withPhone: false),
+          isTrue,
+          reason: '$text / ${s.lastName}',
+        );
+      }
+    }
+    for (final text in ['ele', 'élé', 'malu', 'e\u0301le']) {
+      expect(StudentSearch.matches(ngoyi, text, withPhone: false), isTrue);
+    }
+    expect(StudentSearch.highlights("N'GOYI", 'ngo'), [(0, 4)]);
+    expect(StudentSearch.highlights('E\u0301LE', 'el'), [(0, 3)]);
+    expect(
+      StudentSearch.inSchool(schoolBoard(), "'", withPhone: true),
+      isEmpty,
+    );
+  });
+
   test('téléphone : au pays, à l’international, avec espaces', () {
     expect(finds('0896558'), isTrue);
     expect(finds('+243 89 655'), isTrue);

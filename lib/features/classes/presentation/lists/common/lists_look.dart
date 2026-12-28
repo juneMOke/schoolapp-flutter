@@ -60,6 +60,11 @@ abstract final class ListsText {
       ? l10n.clsListCycleHumanities
       : cycle.name;
 
+  /// Deux cycles peuvent être de la même famille : c'est l'identifiant du
+  /// référentiel qui les distingue.
+  static String cycleId(BoardCycle cycle) =>
+      cycle.levels.firstOrNull?.cycleId ?? cycle.name;
+
   static String cycleShort(AppLocalizations l10n, BoardCycle cycle) =>
       switch (cycle.family) {
         CycleFamily.maternelle => l10n.clsListCycleShortMat,
