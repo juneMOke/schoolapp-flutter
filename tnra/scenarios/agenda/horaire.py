@@ -488,7 +488,7 @@ def et10(a):
     _, chez_lui = api("GET", "/schedule/my-timetable", role="enseignant")
     en_classe(a, A7)
     a.toucher("Modifier")
-    montre(a, "Brouillon en cours · la version publiée reste en vigueur", "Cours à placer", "Tous les cours sont placés")
+    montre(a, "Brouillon en cours · la version publiée reste en vigueur", "Cours à placer", "30/30 h")
     attend_base(a, lambda: cases(a, A7, "DRAFT"), publiees, "le brouillon, copie du publié")
     tout_parti(a)
     a.verifie((cases(a, A7), tete(a, A7, "published_version"), seances(a, A7)) == (publiees, version, vues), "La version publiée a bougé.")
@@ -514,7 +514,7 @@ def et11(a):
     a.glisser(point(a, *un), place(a, "Cours à placer"))
     matiere = vues.pop(un)
     attend_cases(a, A7, vues, "la séance retirée")
-    montre(a, "1 cours à placer", "reste 1 h")
+    montre(a, "29/30 h", "reste 1 h")
     a.glisser(dans_reserve(a, matiere), point(a, *un))
     vues[un] = matiere
     attend_cases(a, A7, vues, "le cours reposé")
@@ -631,9 +631,17 @@ def et13(a):
     refuse(a, publier(a, C7, ici), "TIMETABLE_CONFLICT")
     a.verifie(tete(a, C7, "published_version") == version, "La version publiée a changé.")
     en_classe(a, C7)
-    montre(a, f"Conflit avec {ou}", "à résoudre avant de publier")
+    _raison(a, jour, heure, f"Conflit avec {ou}")
+    montre(a, "à résoudre avant de publier")
     a.toucher("Publier", -1)
     montre(a, "1 conflit professeur à résoudre avant de publier")
+
+
+def _raison(a, jour, heure, texte):
+    """La raison d'une case rouge se lit en la survolant."""
+    a.survoler(*point(a, jour, heure))
+    montre(a, texte)
+    a.survoler(700, 5)
 
 
 def _nombre(a, sous):
@@ -682,7 +690,7 @@ def et28(a):
     jour, heure = next((j, h) for (p, j, h), (c, s) in pris(a, C7).items() if p == prof and c == B8 and s == "DRAFT")
     ici = brouillon(a, C7, (jour, heure, "Mathématiques"))
     en_classe(a, C7)
-    montre(a, f"Conflit avec le brouillon de {B8}")
+    _raison(a, jour, heure, f"Conflit avec le brouillon de {B8}")
     reponse = publier(a, C7, ici)
     refuse(a, reponse, "TIMETABLE_CONFLICT")
     conflits = reponse[1]["details"]["conflicts"]
@@ -890,9 +898,9 @@ def et27(a):
         a.verifie(all(l.endswith(prof) for l in seances(a, A7) if f"|{matiere}|" in l), "Les séances gardent l'ancien enseignant.")
         en_classe(a, A7, semaine="2027-01-18")
         a.attendre(lambda: "1" in tuile(a, "Conflits"), "un conflit au bandeau")
-        montre(a, f"Conflit avec {ou}", "Modifier")
-        # En vue Jour aussi : le défaut de la revue.
-        jour = next(j for (j, h), (c, _) in vues.items() if c == matiere and (prof, j, h) in ailleurs)
+        jour, heure = next(k for k, (c, _) in vues.items() if c == matiere and (prof, *k) in ailleurs)
+        _raison(a, jour, heure, f"Conflit avec {ou}")
+        # En vue Jour, la raison est écrite : le défaut de la revue.
         a.aller(HORAIRE, classe=classe(A7), semaine="2027-01-18", vue="day", jour=jour)
         montre(a, f"Conflit avec {ou}")
     finally:

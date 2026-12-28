@@ -257,6 +257,16 @@ def ca16(a):
     montre(a, "Accueil des nouveaux")
 
 
+def _entrer(a):
+    """Après un saut de date, la session a pu expirer : l'application est déjà à la connexion."""
+    a.aller("/home")
+    time.sleep(2)
+    if a.adresse().split("?")[0] != "/login":
+        a.deconnexion()
+    a.ecole = None
+    a.connexion(QUI)
+
+
 @scene("A", "la relève : une seule année en vigueur", PAGE, QUI, ecrit=True, ordre=95)
 def ca12(a):
     if not calendrier(a, SUIVANT):
@@ -267,8 +277,7 @@ def ca12(a):
         a.verifie(code == 200, f"{code} {corps}")
     try:
         a_l_heure(date(2027, 9, 6), "08:00")
-        a.deconnexion()
-        a.connexion(QUI)
+        _entrer(a)
         ouvrir(a, CALENDRIERS, TITRE)
         montre(a, "En vigueur", re.compile(r"Semaine 1 sur 4\d"))
         a.toucher("Afficher")
@@ -276,5 +285,4 @@ def ca12(a):
         a.verifie(sum(t == "En vigueur" for t in lit(a)) == 1, "Deux années en vigueur.")
     finally:
         a_l_heure(AUJOURDHUI, "09:30")
-        a.deconnexion()
-        a.connexion(QUI)
+        _entrer(a)

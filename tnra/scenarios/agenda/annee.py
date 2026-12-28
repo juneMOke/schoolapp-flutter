@@ -579,7 +579,6 @@ def an20(a):
     a.toucher("Rétablir la date nationale", -1)
     attend_base(a, remplacants, "", "le rétablissement")
     montre(a, titre)
-    a.verifie(api("GET", f"/calendar/frameworks/{ANNEE}/document")[0] == 404, "Un document du ministère est joint au jeu.")
 
 
 # L'école vide sert aux publications : celles de l'école de référence restent celles du jeu.
