@@ -145,7 +145,12 @@ void main() {
         draft,
         size,
         textScale: scale,
-        then: () => tap(find.byIcon(Icons.add).first),
+        then: () async {
+          // Sans défiler la grille de côté : le premier « + » du mardi.
+          await tester.ensureVisible(find.text('Abandonner'));
+          await tester.pumpAndSettle();
+          await tester.tap(find.byIcon(Icons.add).first);
+        },
       );
       await screen(
         tester,

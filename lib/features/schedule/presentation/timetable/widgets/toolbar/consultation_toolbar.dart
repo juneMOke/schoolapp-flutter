@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/bloc/class_timetable_state.dart';
@@ -81,6 +82,11 @@ class ConsultationToolbar extends StatelessWidget {
             tone: BarButtonTone.filled,
             onPressed: edit,
           );
+    // En grand texte, « Modifier » prend sa propre ligne : aucun libellé ne se
+    // coupe.
+    final stacked =
+        MediaQuery.textScalerOf(context).scale(1) >
+        AppDimensions.agdTtTextScaleStacked;
     if (narrow) {
       return TimetableCard(
         padding: const EdgeInsets.all(AppSpacing.sm + AppSpacing.xs / 2),
@@ -103,9 +109,11 @@ class ConsultationToolbar extends StatelessWidget {
                       onPressed: onPrint,
                     ),
                   if (copyButton != null) Expanded(child: copyButton),
-                  if (editButton != null) Expanded(child: editButton),
+                  if (editButton != null && !stacked)
+                    Expanded(child: editButton),
                 ],
               ),
+            if (stacked) ?editButton,
           ],
         ),
       );

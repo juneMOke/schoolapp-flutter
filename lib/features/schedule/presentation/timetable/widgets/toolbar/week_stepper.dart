@@ -82,6 +82,26 @@ class WeekStepper extends StatelessWidget {
         ],
       ),
     );
+    final jump = switch (shortcut) {
+      null => null,
+      (final text, final target) => TextButton(
+        onPressed: () => onWeek(target),
+        style: TextButton.styleFrom(
+          foregroundColor: AppColors.bleuArdoise,
+          minimumSize: const Size.square(AppDimensions.minTouchTarget),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+          textStyle: AppTypography.labelSmall.copyWith(
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        child: Text(text),
+      ),
+    };
+    // En grand texte, le raccourci passe dessous : la semaine se lit entière.
+    final stacked =
+        expand &&
+        MediaQuery.textScalerOf(context).scale(1) >
+            AppDimensions.agdTtTextScaleStacked;
     return DecoratedBox(
       decoration: const BoxDecoration(
         color: AppColors.agendaRail,
@@ -89,41 +109,38 @@ class WeekStepper extends StatelessWidget {
           Radius.circular(AppDimensions.agendaSegmentRailRadius),
         ),
       ),
-      child: Row(
-        mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          _Step(
-            icon: Icons.chevron_left_rounded,
-            tooltip: l10n.classTimetablePreviousWeek,
-            onPressed: () => onShift(-1),
-          ),
-          Flexible(
-            fit: expand ? FlexFit.tight : FlexFit.loose,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
-              child: label,
-            ),
-          ),
-          _Step(
-            icon: Icons.chevron_right_rounded,
-            tooltip: l10n.classTimetableNextWeek,
-            onPressed: () => onShift(1),
-          ),
-          if (shortcut case (final text, final target))
-            TextButton(
-              onPressed: () => onWeek(target),
-              style: TextButton.styleFrom(
-                foregroundColor: AppColors.bleuArdoise,
-                minimumSize: const Size.square(AppDimensions.minTouchTarget),
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
-                textStyle: AppTypography.labelSmall.copyWith(
-                  fontWeight: FontWeight.w700,
+          Row(
+            mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
+            children: [
+              _Step(
+                icon: Icons.chevron_left_rounded,
+                tooltip: l10n.classTimetablePreviousWeek,
+                onPressed: () => onShift(-1),
+              ),
+              Flexible(
+                fit: expand ? FlexFit.tight : FlexFit.loose,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.xs,
+                  ),
+                  child: label,
                 ),
               ),
-              child: Text(text),
-            )
-          else if (!expand)
-            const SizedBox(width: AppSpacing.xs),
+              _Step(
+                icon: Icons.chevron_right_rounded,
+                tooltip: l10n.classTimetableNextWeek,
+                onPressed: () => onShift(1),
+              ),
+              if (jump != null && !stacked)
+                jump
+              else if (!expand)
+                const SizedBox(width: AppSpacing.xs),
+            ],
+          ),
+          if (stacked) ?jump,
         ],
       ),
     );
