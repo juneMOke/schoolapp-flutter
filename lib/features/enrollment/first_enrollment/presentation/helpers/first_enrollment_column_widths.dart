@@ -12,7 +12,11 @@ abstract final class FirstEnrollmentColumnWidths {
     required bool withCheck,
     required bool compact,
     required bool split,
+    bool withDraft = false,
   }) {
+    final actions = compact && !withDraft
+        ? AppDimensions.feColActionsCompact
+        : AppDimensions.feColActions;
     final growing = [
       if (split) AppDimensions.feColClassroom,
       if (!compact) AppDimensions.feColGuardian,
@@ -22,7 +26,7 @@ abstract final class FirstEnrollmentColumnWidths {
       if (withCheck) AppDimensions.feColCheck,
       if (!compact) AppDimensions.feColMatricule,
       ...growing,
-      AppDimensions.feColActions,
+      actions,
     ].fold<double>(0, (sum, w) => sum + w);
     final room = maxWidth - 2 * AppSpacing.sm - fixed;
     final spare = compact ? 0.0 : room - AppDimensions.feColStudentIdeal;
@@ -37,7 +41,7 @@ abstract final class FirstEnrollmentColumnWidths {
       if (split) widen(AppDimensions.feColClassroom),
       if (!compact) widen(AppDimensions.feColGuardian),
       widen(AppDimensions.feColDossier),
-      AppDimensions.feColActions,
+      actions,
     ];
   }
 }

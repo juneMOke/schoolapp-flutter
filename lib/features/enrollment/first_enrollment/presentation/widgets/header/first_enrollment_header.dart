@@ -42,7 +42,7 @@ class FirstEnrollmentHeader extends StatelessWidget {
       children: [
         Text(
           l10n.feTitle,
-          style: AppTypography.displayMedium.copyWith(
+          style: AppTypography.serifTitle.copyWith(
             color: AppColors.kubaBannerOn,
             fontSize: _phone
                 ? AppDimensions.feBannerTitleCompact
@@ -147,11 +147,9 @@ class FirstEnrollmentHeader extends StatelessWidget {
       (b) => b.state.context?.academicYear.name,
     );
     final school = _school(context);
-    final site = school?.municipality ?? school?.locality;
     return [
       if (year != null) l10n.feSchoolYear(year),
-      ?school?.name,
-      ?site,
+      ?school?.nameWithSite,
     ].join(' · ');
   }
 }

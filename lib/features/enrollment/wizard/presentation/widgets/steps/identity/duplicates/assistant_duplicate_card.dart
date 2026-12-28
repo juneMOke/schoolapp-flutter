@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/et_resize.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
@@ -46,7 +47,6 @@ class _AssistantDuplicateCardState extends State<AssistantDuplicateCard> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final reduce = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
     return Container(
       margin: const EdgeInsets.only(top: AppSpacing.sm),
       decoration: BoxDecoration(
@@ -62,9 +62,8 @@ class _AssistantDuplicateCardState extends State<AssistantDuplicateCard> {
             open: _open,
             onToggle: () => setState(() => _open = !_open),
           ),
-          AnimatedSize(
-            duration: reduce ? Duration.zero : AppMotion.standard,
-            alignment: Alignment.topCenter,
+          EtResize(
+            duration: AppMotion.standard,
             child: !_open
                 ? const SizedBox(width: double.infinity)
                 : Padding(

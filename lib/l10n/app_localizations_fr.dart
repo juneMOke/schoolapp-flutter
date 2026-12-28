@@ -33695,6 +33695,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get feSearchAction => 'Rechercher';
 
   @override
+  String get feMatriculeExample => 'GO-26-0142';
+
+  @override
   String get feMoreCriteria => 'Matricule, période d’inscription';
 
   @override
@@ -35770,6 +35773,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get asstSchoolingClear => 'Effacer ce choix';
 
   @override
+  String get asstSchoolingUnknownNote =>
+      'Vous ne savez pas ? Laissez vide : le dossier sera simplement « à compléter ».';
+
+  @override
   String get pdSchoolingLocked =>
       'Réinscription : l’élève était déjà dans notre école. Seuls les renseignements de son année se corrigent ici.';
 
@@ -36078,6 +36085,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get guardianEmailExample => 'joseph.k@email.cd';
+
+  @override
+  String get guardianFirstNameExample => 'JOSEPH';
 
   @override
   String get guardianKinship => 'Lien de parenté';

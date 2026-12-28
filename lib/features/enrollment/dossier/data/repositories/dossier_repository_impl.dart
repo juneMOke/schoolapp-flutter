@@ -30,6 +30,11 @@ class DossierRepositoryImpl implements DossierRepository {
   /// Envoi opportuniste après un enregistrement (n'attend pas l'accusé).
   final Future<void> Function()? _flush;
 
+  /// Relit le journal du dossier juste après l'envoi : reçue par le serveur,
+  /// la modification n'est plus « en attente » ici ; sans cette lecture, elle
+  /// quitterait l'historique jusqu'à la synchronisation suivante.
+  final Future<void> Function()? _pullJournal;
+
   DossierRepositoryImpl({
     required DossierViewLoader loader,
     required DossierSaveDao saveDao,
@@ -40,6 +45,7 @@ class DossierRepositoryImpl implements DossierRepository {
     required IdGenerator idGenerator,
     required Clock now,
     Future<void> Function()? flush,
+    Future<void> Function()? pullJournal,
   }) : _loader = loader,
        _saveDao = saveDao,
        _readDao = readDao,
@@ -48,7 +54,8 @@ class DossierRepositoryImpl implements DossierRepository {
        _currentUser = currentUser,
        _idGenerator = idGenerator,
        _now = now,
-       _flush = flush;
+       _flush = flush,
+       _pullJournal = pullJournal;
 
   @override
   Future<Either<Failure, DossierView>> load(String enrollmentId) async {
@@ -158,8 +165,12 @@ class DossierRepositoryImpl implements DossierRepository {
       return Left(StorageFailure('Enregistrement du dossier impossible : $e'));
     }
     _bus.emit({edit.enrollmentId});
-    final flush = _flush;
-    if (flush != null) unawaited(flush());
+    unawaited(_sendThenReadJournal());
     return const Right(unit);
+  }
+
+  Future<void> _sendThenReadJournal() async {
+    await _flush?.call();
+    await _pullJournal?.call();
   }
 }

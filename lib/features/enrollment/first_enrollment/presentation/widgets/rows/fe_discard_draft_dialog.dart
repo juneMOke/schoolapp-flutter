@@ -108,6 +108,7 @@ class _FeDiscardDraftDialogState extends State<FeDiscardDraftDialog> {
       color: AppColors.textPrimary,
     );
     return EteeloCardDialog(
+      titleStyle: AppTypography.serifDialogTitle,
       eyebrow: l10n.asstModeDraft,
       uppercaseEyebrow: false,
       title: l10n.feDiscardDraftTitle,

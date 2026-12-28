@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
+import 'package:school_app_flutter/core/helpers/phone_number_format.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/guardian_info/parent_item_models.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/guardian_info/relationship_label.dart';
-import 'package:school_app_flutter/features/student/domain/entities/parent_summary.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// L'en-tête d'un tuteur dans l'assistant (maquette v2.2) : son rang — coche
@@ -14,7 +15,9 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// pour l'élève et son numéro. Toute la ligne ouvre et ferme la carte.
 class GuardianNumberedHeader extends StatelessWidget {
   final int number;
-  final ParentSummary parent;
+
+  /// La saisie en cours : le nom et le numéro suivent la frappe (maquette).
+  final ParentItemValue value;
   final bool isPrimary;
   final bool isEmergencyContact;
   final bool isExpanded;
@@ -25,7 +28,7 @@ class GuardianNumberedHeader extends StatelessWidget {
   const GuardianNumberedHeader({
     super.key,
     required this.number,
-    required this.parent,
+    required this.value,
     required this.isPrimary,
     required this.isEmergencyContact,
     required this.isExpanded,
@@ -39,11 +42,11 @@ class GuardianNumberedHeader extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     // Ordre de l'app : NOM POST-NOM PRÉNOM.
     final name = [
-      parent.lastName,
-      parent.surname ?? '',
-      parent.firstName,
+      value.lastName,
+      value.surname,
+      value.firstName,
     ].map((p) => p.trim()).where((p) => p.isNotEmpty).join(' ');
-    final phone = (parent.phoneNumber ?? '').trim();
+    final phone = value.phoneNumber.trim();
     final done = isComplete && name.isNotEmpty;
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -93,11 +96,11 @@ class GuardianNumberedHeader extends StatelessWidget {
                           ),
                           Text(
                             [
-                              relationshipLabel(l10n, parent.relationshipType),
+                              relationshipLabel(l10n, value.relationshipType),
                               if (phone.isEmpty)
                                 l10n.guardianPhoneNumberAbsent
                               else
-                                phone,
+                                PhoneNumberFormat.display(phone),
                             ].join(' · '),
                             style: AppTypography.bodySmall.copyWith(
                               color: AppColors.textSecondary,

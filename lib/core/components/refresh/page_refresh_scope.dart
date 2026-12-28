@@ -107,9 +107,13 @@ class _PageRefreshScopeState extends State<PageRefreshScope> {
     if (sync != null) {
       screen = BlocListener<SyncStatusCubit, SyncStatusState>(
         bloc: sync,
+        // La pastille peut déjà dire « À jour » quand une copie se termine (la
+        // première d'une tablette) : seule la date de synchro bouge alors.
         listenWhen: (previous, current) =>
-            previous.status != current.status &&
-            current.status == SyncStatus.synced,
+            current.status == SyncStatus.synced &&
+            (previous.status != current.status ||
+                (current.lastSyncAtMs != null &&
+                    previous.lastSyncAtMs != current.lastSyncAtMs)),
         listener: (_, _) {
           if (!_pulling) widget.onRefresh();
         },

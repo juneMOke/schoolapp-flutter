@@ -54,6 +54,7 @@ class AssistantDiscardDialog extends StatelessWidget {
     );
     return AssistantAlertEntrance(
       child: EteeloCardDialog(
+        titleStyle: AppTypography.serifDialogTitle,
         eyebrow: eyebrow,
         uppercaseEyebrow: false,
         titleMaxLines: 2,

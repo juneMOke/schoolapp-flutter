@@ -33388,6 +33388,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feSearchAction => 'Search';
 
   @override
+  String get feMatriculeExample => 'GO-26-0142';
+
+  @override
   String get feMoreCriteria => 'Student ID, enrollment period';
 
   @override
@@ -35434,6 +35437,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstSchoolingClear => 'Clear this choice';
 
   @override
+  String get asstSchoolingUnknownNote =>
+      'Not sure? Leave it empty: the file will simply be marked “to complete”.';
+
+  @override
   String get pdSchoolingLocked =>
       'Re-enrollment: the student was already at our school. Only the details of that year can be corrected here.';
 
@@ -35738,6 +35745,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guardianEmailExample => 'joseph.k@email.cd';
+
+  @override
+  String get guardianFirstNameExample => 'JOSEPH';
 
   @override
   String get guardianKinship => 'Relationship';

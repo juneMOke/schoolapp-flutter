@@ -27,6 +27,8 @@ void main() {
       query: const FirstEnrollmentQuery(lastName: 'ZZZ'),
     );
     expect(find.text('Aucun élève ne correspond'), findsOneWidget);
+    // Le total reste celui de l'année, pas celui de la recherche (spec §4.6).
+    expect(find.text('0 élève sur 478'), findsOneWidget);
     expect(find.text('Inscrire cet élève'), findsOneWidget);
     expect(find.text('Effacer les critères'), findsOneWidget);
   });

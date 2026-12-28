@@ -110,6 +110,25 @@ void main() {
       expect(screen, 1);
     });
 
+    // Première copie d'une tablette : la pastille est déjà « À jour » quand la
+    // copie se termine ; seule la date de synchro bouge (TNRA Inscriptions).
+    testWidgets('déjà à jour, une copie qui se termine relit l écran', (
+      tester,
+    ) async {
+      await pumpClosing(tester);
+      states.add(const SyncStatusState(status: SyncStatus.synced));
+      await tester.pumpAndSettle();
+      states.add(
+        const SyncStatusState(status: SyncStatus.synced, lastSyncAtMs: 1000),
+      );
+      await tester.pumpAndSettle();
+      expect(screen, 2);
+      // La date effacée (session fermée) n'est pas une copie terminée.
+      states.add(const SyncStatusState(status: SyncStatus.synced));
+      await tester.pumpAndSettle();
+      expect(screen, 2);
+    });
+
     testWidgets('tirer la page : la synchro, puis UNE lecture', (tester) async {
       await pumpClosing(tester);
       await tester.fling(find.text('page'), const Offset(0, 400), 1000);

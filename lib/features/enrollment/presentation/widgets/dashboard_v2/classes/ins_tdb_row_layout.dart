@@ -12,7 +12,31 @@ class InsTdbRowLayout {
   final bool compact;
   final List<InsTdbCountColumn> columns;
 
-  const InsTdbRowLayout({required this.compact, required this.columns});
+  /// La largeur du tableau, connue une fois posé ([fitted]).
+  final double? width;
+
+  const InsTdbRowLayout({
+    required this.compact,
+    required this.columns,
+    this.width,
+  });
+
+  InsTdbRowLayout fitted(double width) =>
+      InsTdbRowLayout(compact: compact, columns: columns, width: width);
+
+  /// Ce que prendrait la pyramide d'un tableau étroit posé sur une tablette
+  /// (spec à 800) ; `null` au téléphone, où elle garde sa petite taille.
+  double? get _spreadMirror {
+    final w = width;
+    if (!compact || w == null) return null;
+    final mirror =
+        (w - inset - AppSpacing.md - numberWidth) *
+        AppDimensions.insTdbMirrorSpreadShare;
+    return mirror < AppDimensions.insTdbMirrorSpreadMin ? null : mirror;
+  }
+
+  /// La pyramide aux barres courtes, au téléphone seulement.
+  bool get smallMirror => compact && _spreadMirror == null;
 
   /// Le liseré et la marge de chaque bloc.
   static const double inset = AppSpacing.md + AppDimensions.insTdbPointAccent;
@@ -22,7 +46,7 @@ class InsTdbRowLayout {
       AppDimensions.insTdbChevronBox + AppSpacing.md;
 
   double get mirrorWidth => compact
-      ? AppDimensions.insTdbColMirrorCompact
+      ? _spreadMirror ?? AppDimensions.insTdbColMirrorCompact
       : AppDimensions.insTdbColMirror;
 
   double get numberWidth => compact
@@ -56,7 +80,7 @@ class InsTdbRowLayout {
           width: mirrorWidth,
           // La petite pyramide du téléphone rétrécit avec le texte agrandi
           // plutôt que de déborder de sa colonne.
-          child: compact && barMirror
+          child: smallMirror && barMirror
               ? FittedBox(fit: BoxFit.scaleDown, child: mirror)
               : mirror,
         ),

@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/dossier/presentation/pages/dossier_page.dart';
 import 'dart:async';
 
 import 'package:dartz/dartz.dart';
@@ -246,5 +247,12 @@ void main() {
       expect(find.text('Inscrit · dossier complet'), findsOneWidget);
       await h.dispose(tester);
     });
+  });
+
+  test('un autre dossier est une autre page : la clé suit l\'inscription', () {
+    final benoit = DossierPage(enrollmentId: 'e1');
+    final daniel = DossierPage(enrollmentId: 'e2');
+    expect(Widget.canUpdate(benoit, daniel), isFalse);
+    expect(Widget.canUpdate(benoit, DossierPage(enrollmentId: 'e1')), isTrue);
   });
 }

@@ -52,6 +52,8 @@ class FirstEnrollmentMoreCriteria extends StatelessWidget {
             onPressed: onToggle,
             style: TextButton.styleFrom(
               minimumSize: const Size(0, AppDimensions.minTouchTarget),
+              // Le chevron s'aligne sur le bord des champs (maquette).
+              padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
             ),
             icon: AnimatedRotation(
               turns: open ? 0.25 : 0,
@@ -89,6 +91,7 @@ class FirstEnrollmentMoreCriteria extends StatelessWidget {
                 EteeloTextInput(
                   controller: matricule,
                   label: l10n.feMatricule,
+                  placeholder: l10n.feMatriculeExample,
                   capitalization: EteeloTextCapitalization.upper,
                   textInputAction: TextInputAction.search,
                   onSubmitted: (_) => onSubmit(),

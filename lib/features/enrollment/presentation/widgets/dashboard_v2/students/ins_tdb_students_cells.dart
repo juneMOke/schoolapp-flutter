@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/helpers/phone_number_format.dart';
 import 'package:school_app_flutter/core/components/status/eteelo_tone_pill.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
@@ -70,7 +71,7 @@ class InsTdbGuardianCell extends StatelessWidget {
         ),
         if (row.guardianPhone case final phone?)
           Text(
-            phone,
+            PhoneNumberFormat.display(phone),
             style: AppTypography.bodySmall.copyWith(
               color: AppColors.textMutedAa,
               fontFeatures: AppTextStyles.tabularFigures,

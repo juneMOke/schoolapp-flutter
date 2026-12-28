@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_skeleton.dart';
+import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/enrollment/data/dashboard_v2/enrollment_overview_wire.dart';
 import 'package:school_app_flutter/features/enrollment/domain/repositories/enrollment_dashboard_repository.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/bloc/dashboard_v2/enrollment_overview_cubit.dart';
@@ -17,6 +18,8 @@ class _Cubit extends EnrollmentOverviewCubit {
   _Cubit(EnrollmentOverviewState initial) : super(_Repo()) {
     emit(initial);
   }
+
+  void show(EnrollmentOverviewState next) => emit(next);
 }
 
 EnrollmentOverviewState _empty() {
@@ -80,6 +83,24 @@ void main() {
 
   testWidgets('erreur sans données : rien sous le bandeau', (tester) async {
     await _pump(tester, const EnrollmentOverviewState());
+    expect(find.byType(EteeloSkeletonBox), findsNothing);
+  });
+
+  // Un 403 à froid laissait les panneaux fantômes battre sous l'erreur (TNRA
+  // Inscriptions).
+  testWidgets('la première lecture refusée retire les fantômes', (
+    tester,
+  ) async {
+    await _pump(tester, const EnrollmentOverviewState(loading: true));
+    final cubit =
+        tester
+                .element(find.byType(InsTdbOverviewTab))
+                .read<EnrollmentOverviewCubit>()
+            as _Cubit;
+    cubit.show(const EnrollmentOverviewState(failure: ServerFailure('refus')));
+    // L'état, puis l'image qui le dessine.
+    await tester.pump();
+    await tester.pump();
     expect(find.byType(EteeloSkeletonBox), findsNothing);
   });
 

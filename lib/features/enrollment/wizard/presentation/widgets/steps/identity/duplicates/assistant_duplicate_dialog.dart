@@ -53,6 +53,7 @@ class AssistantDuplicateDialog extends StatelessWidget {
     final one = candidates.length == 1;
     return AssistantAlertEntrance(
       child: EteeloCardDialog(
+        titleStyle: AppTypography.serifDialogTitle,
         eyebrow: l10n.asstDupEyebrow(typedName),
         uppercaseEyebrow: false,
         maxWidth: AppDimensions.asstWideDialogMaxWidth,

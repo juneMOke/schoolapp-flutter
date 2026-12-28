@@ -95,7 +95,7 @@ class _Head extends StatelessWidget {
       surname: s.surname,
     );
     final given = PersonNameFormat.given(s.firstName);
-    final nameStyle = AppTypography.displayMedium.copyWith(
+    final nameStyle = AppTypography.serifTitle.copyWith(
       fontSize: compact ? PdDim.nameSizeCompact : PdDim.nameSize,
       color: AppColors.textOnDark,
       fontWeight: FontWeight.w700,

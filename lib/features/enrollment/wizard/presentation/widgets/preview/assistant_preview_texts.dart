@@ -50,7 +50,7 @@ class AssistantPreviewTexts {
 
   String get yearFees => preview.yearTotal.isEmpty
       ? l10n.asstReviewNone
-      : preview.yearTotal.map(MoneyFormat.format).join(' + ');
+      : preview.yearTotal.map(MoneyFormat.compact).join(' + ');
 
   String get guardian {
     if (state.guardians.isEmpty) return l10n.asstPreviewGuardianNone;

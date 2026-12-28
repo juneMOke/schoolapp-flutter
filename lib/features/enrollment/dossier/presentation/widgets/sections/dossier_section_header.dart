@@ -7,6 +7,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/domain/entities/dossier_view.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/helpers/dossier_dimensions.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/helpers/dossier_look.dart';
+import 'package:school_app_flutter/features/enrollment/dossier/presentation/helpers/dossier_text.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/widgets/sections/dossier_edit_button.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/widgets/sections/dossier_section_card.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -129,10 +130,7 @@ class DossierSectionHeader extends StatelessWidget {
             ),
         ],
       ),
-      style: AppTypography.titleMedium.copyWith(
-        fontFamily: AppTypography.displayMedium.fontFamily,
-        color: AppColors.bleuProfond,
-      ),
+      style: PdText.sectionTitle,
     );
     if (subtitle == null) return title;
     return Column(

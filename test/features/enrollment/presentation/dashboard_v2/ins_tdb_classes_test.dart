@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:school_app_flutter/core/components/charts/mirror_bar.dart';
 import 'package:school_app_flutter/features/enrollment/data/dashboard_v2/enrollment_overview_wire.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_dashboard_v2/enrollment_classes_table.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard_v2/classes/ins_tdb_classes_panel.dart';
@@ -35,12 +38,14 @@ Future<_Spy> _pump(
   EnrollmentClassesTable? table,
   bool arrears = true,
   bool offline = false,
+  String? font,
 }) async {
   final spy = _Spy();
   await tester.binding.setSurfaceSize(size);
   addTearDown(() => tester.binding.setSurfaceSize(null));
   await tester.pumpWidget(
     MaterialApp(
+      theme: ThemeData(fontFamily: font),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       locale: const Locale('fr'),
@@ -72,6 +77,15 @@ Future<_Spy> _pump(
   return spy;
 }
 
+/// La vraie police : celle des tests, carrée, coupe tout.
+Future<void> _loadInter(WidgetTester tester) => tester.runAsync(() async {
+  final inter = FontLoader('Inter');
+  for (final weight in ['Regular', 'Medium', 'SemiBold', 'Bold']) {
+    inter.addFont(rootBundle.load('assets/fonts/inter/Inter_18pt-$weight.ttf'));
+  }
+  await inter.load();
+});
+
 void main() {
   const formats = [
     Size(360, 740),
@@ -94,6 +108,39 @@ void main() {
       });
     }
   }
+
+  // La spec garde « Maternelle » sur une ligne à 360 et étale la pyramide
+  // à 800 (TNRA Inscriptions).
+  for (final scale in [1.0, 1.3]) {
+    testWidgets('à 360 ×$scale, le nom d’un cycle ne se coupe pas en plein '
+        'mot', (tester) async {
+      await _loadInter(tester);
+      await _pump(
+        tester,
+        size: const Size(360, 740),
+        textScale: scale,
+        font: 'Inter',
+      );
+      for (final name in ['Maternelle', 'Primaire']) {
+        final text = tester.renderObject<RenderParagraph>(find.text(name));
+        expect(
+          text.size.height,
+          lessThan(2 * scale * text.text.style!.fontSize!),
+          reason: '$name tient sur une ligne',
+        );
+      }
+    });
+  }
+
+  testWidgets('à 740, la pyramide prend la place libre', (tester) async {
+    await _pump(tester, size: const Size(740, 1100));
+    final bars = tester.widgetList<MirrorBar>(find.byType(MirrorBar));
+    expect(bars.every((b) => !b.compact), isTrue);
+    expect(
+      tester.getSize(find.byType(MirrorBar).first).width,
+      greaterThan(300),
+    );
+  });
 
   testWidgets('8 classes ou moins : dépliés à l’arrivée (R6)', (tester) async {
     await _pump(tester, size: const Size(1440, 900));

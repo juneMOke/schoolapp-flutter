@@ -21,9 +21,13 @@ class WizardGridField {
 class WizardFieldsGridScope extends InheritedWidget {
   final double threeColumnMin;
 
+  /// Seuil de deux colonnes propre à la zone ; celui du socle sinon.
+  final double? twoColumnMin;
+
   const WizardFieldsGridScope({
     super.key,
     required this.threeColumnMin,
+    this.twoColumnMin,
     required super.child,
   });
 
@@ -31,9 +35,13 @@ class WizardFieldsGridScope extends InheritedWidget {
       .dependOnInheritedWidgetOfExactType<WizardFieldsGridScope>()
       ?.threeColumnMin;
 
+  static double? twoColumnMinOf(BuildContext context) => context
+      .dependOnInheritedWidgetOfExactType<WizardFieldsGridScope>()
+      ?.twoColumnMin;
+
   @override
   bool updateShouldNotify(WizardFieldsGridScope old) =>
-      old.threeColumnMin != threeColumnMin;
+      old.threeColumnMin != threeColumnMin || old.twoColumnMin != twoColumnMin;
 }
 
 /// Grille de champs responsive des étapes d'inscription.
@@ -60,11 +68,15 @@ class WizardFieldsGrid extends StatelessWidget {
   });
 
   /// Seuils de colonnes (sur la largeur disponible à l'intérieur de la carte).
-  static int columnsForWidth(double width, {double? threeColumnMin}) {
+  static int columnsForWidth(
+    double width, {
+    double? threeColumnMin,
+    double? twoColumnMin,
+  }) {
     if (width >= (threeColumnMin ?? AppBreakpoints.formGridThreeColMin)) {
       return 3;
     }
-    if (width >= AppBreakpoints.formGridTwoColMin) return 2;
+    if (width >= (twoColumnMin ?? AppBreakpoints.formGridTwoColMin)) return 2;
     return 1;
   }
 
@@ -76,6 +88,7 @@ class WizardFieldsGrid extends StatelessWidget {
         final columns = columnsForWidth(
           width,
           threeColumnMin: WizardFieldsGridScope.threeColumnMinOf(context),
+          twoColumnMin: WizardFieldsGridScope.twoColumnMinOf(context),
         ).clamp(1, maxColumns);
         final itemWidth = (width - (columns - 1) * spacing) / columns;
 

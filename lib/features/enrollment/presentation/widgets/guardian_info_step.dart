@@ -51,6 +51,10 @@ class GuardianInfoStep extends StatefulWidget {
   /// compte pas — l'étape reste « sans tuteur », valide et passable.
   final bool startWithBlankGuardian;
 
+  /// Assistant v2 (opt-out) : l'enregistrement se dit déjà « Brouillon
+  /// enregistré à … » ; le bandeau du bas y couvrirait « Continuer ».
+  final bool announceSave;
+
   /// Dossier v2 (opt-in) : fourni, l'étape n'écrit plus le brouillon — elle
   /// remet ses tuteurs à l'hôte, qui les enregistre avec le reste de sa
   /// saisie. Vaut pour « Enregistrer » comme pour les écritures immédiates
@@ -79,6 +83,7 @@ class GuardianInfoStep extends StatefulWidget {
     this.onEmergencyContactCommitted,
     this.stepController,
     this.startWithBlankGuardian = false,
+    this.announceSave = true,
     this.onDraftsSubmitted,
     this.allowRemoval = true,
     this.numbered = false,
@@ -502,10 +507,12 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
       if (_showValidationHints) _showValidationHints = false;
     });
     _onSavingChanged(false);
-    AppSnackBar.showSuccess(
-      context,
-      AppLocalizations.of(context)!.academicInfoSaveSuccess,
-    );
+    if (widget.announceSave) {
+      AppSnackBar.showSuccess(
+        context,
+        AppLocalizations.of(context)!.academicInfoSaveSuccess,
+      );
+    }
     widget.onRefreshRequested?.call();
   }
 

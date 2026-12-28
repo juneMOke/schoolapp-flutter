@@ -33,6 +33,14 @@ class School extends Equatable {
     this.ticketCopies,
   });
 
+  /// « Nom · site » (commune, sinon ville) ; un nom qui porte déjà son site
+  /// (« Complexe scolaire Eteelo · Gombe ») ne le répète pas.
+  String get nameWithSite {
+    final site = (municipality ?? city)?.trim() ?? '';
+    if (site.isEmpty || name.endsWith('· $site')) return name;
+    return '$name · $site';
+  }
+
   /// Localité la plus parlante dont on dispose, ou `null` si le référentiel
   /// n'en porte aucune : la ville d'abord, puis la commune, puis le quartier.
   String? get locality {

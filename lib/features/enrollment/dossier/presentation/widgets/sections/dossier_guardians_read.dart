@@ -11,6 +11,7 @@ import 'package:school_app_flutter/features/enrollment/dossier/presentation/help
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/helpers/dossier_facts.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/helpers/dossier_layout.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/helpers/dossier_look.dart';
+import 'package:school_app_flutter/features/enrollment/dossier/presentation/helpers/dossier_text.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/helpers/dossier_texts.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/widgets/sections/dossier_cells.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/local_parent.dart';
@@ -116,10 +117,7 @@ class _GuardianCard extends StatelessWidget {
                   children: [
                     Text(
                       name,
-                      style: AppTypography.bodyLarge.copyWith(
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.textPrimary,
-                      ),
+                      style: PdText.value.copyWith(fontWeight: FontWeight.w700),
                     ),
                     _RolePill(
                       text: parent.primaryGuardian
@@ -138,9 +136,7 @@ class _GuardianCard extends StatelessWidget {
                       children: [
                         Text(
                           DossierFacts.displayPhone(phone),
-                          style: AppTypography.bodyLarge.copyWith(
-                            fontWeight: FontWeight.w600,
-                          ),
+                          style: PdText.value,
                         ),
                         // Un ancien numéro tronqué se lit, sans « Appeler ».
                         if (PhoneNumberFormat.isCompleteE164(phone))

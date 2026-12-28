@@ -16,7 +16,7 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Les montants, devise par devise, jamais additionnés ni convertis.
 String formatMoneys(List<Money> amounts) =>
-    amounts.map(MoneyFormat.format).join(' + ');
+    amounts.map(MoneyFormat.compact).join(' + ');
 
 /// Les deux cartes (à payer à l'inscription, total de l'année) et le détail
 /// ligne à ligne, chaque ligne avec sa part de l'année dans sa devise.
@@ -88,7 +88,7 @@ class AssistantFeeCards extends StatelessWidget {
                   index: i + 2,
                   child: _Line(
                     label: line.label,
-                    amount: MoneyFormat.format(
+                    amount: MoneyFormat.compact(
                       Money(line.amountInCents, line.currency),
                     ),
                     share: (maxByCurrency[line.currency] ?? 0) == 0
@@ -244,7 +244,13 @@ class _KpiValue extends StatelessWidget {
     final money = amounts.single;
     return ResultsCount(
       value: money.amountInCents.toDouble(),
-      format: (v) => MoneyFormat.format(Money(v.round(), money.currency)),
+      // Un montant rond compte par unités : pas de centimes qui défilent.
+      format: (v) => MoneyFormat.compact(
+        Money(
+          money.amountInCents % 100 == 0 ? (v / 100).round() * 100 : v.round(),
+          money.currency,
+        ),
+      ),
       style: style,
     );
   }

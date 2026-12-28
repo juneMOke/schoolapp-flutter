@@ -75,14 +75,19 @@ class FirstEnrollmentSearchFields extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final c = controllers;
-    Widget name(TextEditingController ctl, String label, {FocusNode? focus}) =>
-        EteeloTextInput(
-          controller: ctl,
-          label: label,
-          focusNode: focus,
-          textInputAction: TextInputAction.search,
-          onSubmitted: (_) => onSubmit(),
-        );
+    Widget name(
+      TextEditingController ctl,
+      String label,
+      String example, {
+      FocusNode? focus,
+    }) => EteeloTextInput(
+      controller: ctl,
+      label: label,
+      placeholder: example,
+      focusNode: focus,
+      textInputAction: TextInputAction.search,
+      onSubmitted: (_) => onSubmit(),
+    );
     PrimaryButton search({required bool full}) => PrimaryButton(
       label: l10n.feSearchAction,
       icon: Icons.search,
@@ -93,9 +98,14 @@ class FirstEnrollmentSearchFields extends StatelessWidget {
       builder: (context, box) {
         final inline = box.maxWidth >= AppBreakpoints.formGridThreeColMin;
         final names = [
-          name(c.lastName, l10n.feLastName, focus: c.lastNameFocus),
-          name(c.surname, l10n.feSurname),
-          name(c.firstName, l10n.feFirstName),
+          name(
+            c.lastName,
+            l10n.feLastName,
+            l10n.asstPlaceholderLastName,
+            focus: c.lastNameFocus,
+          ),
+          name(c.surname, l10n.feSurname, l10n.asstPlaceholderSurname),
+          name(c.firstName, l10n.feFirstName, l10n.asstPlaceholderFirstName),
         ];
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

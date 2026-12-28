@@ -32,6 +32,16 @@ class AppTypography {
     fontWeight: FontWeight.w600,
   );
 
+  /// Titre d'une fenêtre d'Inscriptions v2 sur le bandeau sombre (maquettes :
+  /// 21, sans chiffres tabulaires, qui doublent l'espace entre les mots).
+  static const serifDialogTitle = TextStyle(
+    fontFamily: 'Lora',
+    fontSize: 21,
+    fontWeight: FontWeight.w600,
+    letterSpacing: 0,
+    color: AppColors.textOnDark,
+  );
+
   static const headlineLarge = TextStyle(
     fontFamily: 'Inter',
     fontSize: 28,

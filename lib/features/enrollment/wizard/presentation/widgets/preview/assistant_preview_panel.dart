@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/et_resize.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/preview/assistant_dark_surface.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
@@ -214,9 +215,8 @@ class _AssistantPreviewBannerState extends State<AssistantPreviewBanner> {
               ),
             ),
           ),
-          AnimatedSize(
-            duration: reduce ? Duration.zero : AppMotion.fast,
-            alignment: Alignment.topCenter,
+          EtResize(
+            duration: AppMotion.fast,
             child: _open
                 ? Padding(
                     padding: const EdgeInsets.only(

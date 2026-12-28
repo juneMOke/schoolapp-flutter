@@ -514,6 +514,10 @@ class AppDimensions {
   /// Trois cibles de 48 (carrés de 36 accolés) et la marge de la cellule ;
   /// v2.2 (Q17) : la corbeille et « Reprendre » d'un brouillon y tiennent.
   static const feColActions = 192.0;
+
+  /// Resserré et sans brouillon : les trois boutons seuls, le nom et la date
+  /// de naissance gardent leur ligne (maquette 800).
+  static const feColActionsCompact = 160.0;
   static const feTableMinWidth = 720.0;
   static const feTableCompactMinWidth = 520.0;
 
@@ -556,6 +560,10 @@ class AppDimensions {
   static const insTdbColNumber = 84.0;
   static const insTdbColMirrorCompact = 96.0;
   static const insTdbColNumberCompact = 44.0;
+
+  /// Colonnes étroites : la part de la pyramide dès qu'elle a cette place.
+  static const insTdbMirrorSpreadShare = 0.68;
+  static const insTdbMirrorSpreadMin = 200.0;
   static const insTdbCycleRowMin = 58.0;
   static const insTdbChevronBox = 26.0;
   static const insTdbCycleLabel = 16.0;
@@ -1333,6 +1341,10 @@ class AppDimensions {
   static const photoSlotCircle = 128.0;
   static const photoSlotRing = 4.0;
   static const photoSlotReflowBelow = 552.0;
+
+  /// Même seuil dans l'assistant v2 : à 740, la maquette garde la photo à
+  /// gauche de deux colonnes de champs.
+  static const asstPhotoReflowBelow = 460.0;
   static const photoSlotActionHeight = 40.0;
   static const photoSlotLinkHeight = 32.0;
 

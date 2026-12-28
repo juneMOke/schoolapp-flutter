@@ -68,8 +68,10 @@ class InsTdbClassLine extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const SizedBox(width: AppSpacing.sm),
-                      EteeloRowArrow(hovered: hovered),
+                      if (!layout.compact) ...[
+                        const SizedBox(width: AppSpacing.sm),
+                        EteeloRowArrow(hovered: hovered),
+                      ],
                     ],
                   ),
                 ),
@@ -79,7 +81,7 @@ class InsTdbClassLine extends StatelessWidget {
                   scaleMax: scale,
                   leftColor: insTdbGirlsColor,
                   rightColor: insTdbBoysColor,
-                  compact: layout.compact,
+                  compact: layout.smallMirror,
                   semanticsLabel: l10n.insTdbMirrorA11y(
                     formatCount(c.girls),
                     formatCount(c.boys),

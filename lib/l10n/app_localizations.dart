@@ -50123,6 +50123,12 @@ abstract class AppLocalizations {
   /// **'Search'**
   String get feSearchAction;
 
+  /// No description provided for @feMatriculeExample.
+  ///
+  /// In en, this message translates to:
+  /// **'GO-26-0142'**
+  String get feMatriculeExample;
+
   /// No description provided for @feMoreCriteria.
   ///
   /// In en, this message translates to:
@@ -53415,6 +53421,12 @@ abstract class AppLocalizations {
   /// **'Clear this choice'**
   String get asstSchoolingClear;
 
+  /// No description provided for @asstSchoolingUnknownNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure? Leave it empty: the file will simply be marked “to complete”.'**
+  String get asstSchoolingUnknownNote;
+
   /// No description provided for @pdSchoolingLocked.
   ///
   /// In en, this message translates to:
@@ -53960,6 +53972,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'joseph.k@email.cd'**
   String get guardianEmailExample;
+
+  /// No description provided for @guardianFirstNameExample.
+  ///
+  /// In en, this message translates to:
+  /// **'JOSEPH'**
+  String get guardianFirstNameExample;
 
   /// No description provided for @guardianKinship.
   ///

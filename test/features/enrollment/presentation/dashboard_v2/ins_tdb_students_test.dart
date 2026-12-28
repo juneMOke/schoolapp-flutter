@@ -27,7 +27,7 @@ StudentDirectoryRow _row(int i, {bool girl = false, bool noGuardian = false}) =>
       type: DirectoryType.newStudent,
       enrollmentDate: '2026-09-05',
       guardianName: noGuardian ? null : 'Tuteur $i',
-      guardianPhone: noGuardian ? null : '+243 82 359 4368',
+      guardianPhone: noGuardian ? null : '+243823594368',
       missing: noGuardian ? const [DossierGap.guardian] : const [],
     );
 
@@ -137,6 +137,14 @@ void main() {
         });
       }
     }
+  });
+
+  testWidgets('le téléphone du tuteur, servi collé, se lit par groupes', (
+    tester,
+  ) async {
+    await _pump(tester, size: const Size(1440, 900));
+    expect(find.text('+243 82 359 4368'), findsWidgets);
+    expect(find.text('+243823594368'), findsNothing);
   });
 
   testWidgets('la requête : 12 par page, récents d’abord, arriérés AUTO', (

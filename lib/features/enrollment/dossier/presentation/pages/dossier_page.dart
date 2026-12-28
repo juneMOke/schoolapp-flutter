@@ -63,8 +63,10 @@ class DossierPage extends StatefulWidget {
   /// fenêtre (après la question si une section est modifiée).
   final bool inWindow;
 
-  const DossierPage({
-    super.key,
+  /// La clé suit l'inscription : passer d'un dossier à un autre par la seule
+  /// adresse rouvre la page, au lieu de garder l'élève précédent à l'écran.
+  DossierPage({
+    Key? key,
     required this.enrollmentId,
     this.cubit,
     this.editCubit,
@@ -75,7 +77,7 @@ class DossierPage extends StatefulWidget {
     this.today,
     this.rights,
     this.inWindow = false,
-  });
+  }) : super(key: key ?? ValueKey('dossier-$enrollmentId'));
 
   @override
   State<DossierPage> createState() => _DossierPageState();
@@ -161,16 +163,27 @@ class _DossierPageState extends State<DossierPage> {
 
   /// I4, M6, Q2 : défile jusqu'à la section, puis l'ouvre.
   Future<void> _scrollThenOpen(DossierSection section) async {
-    final target = _sectionKeys[section]?.currentContext;
-    if (target != null) {
-      await Scrollable.ensureVisible(
-        target,
-        duration: etReduceMotion(context) ? Duration.zero : AppMotion.layout,
-        curve: AppMotion.outCurve,
-      );
-    }
+    await _reveal(section);
     if (!mounted) return;
     _openSection(section);
+    // Une section du bas ne peut monter en haut qu'une fois son formulaire
+    // déplié : fermée, la page n'est pas assez longue.
+    await WidgetsBinding.instance.endOfFrame;
+    if (!mounted) return;
+    if (!etReduceMotion(context)) {
+      await Future<void>.delayed(AppMotion.layout);
+    }
+    if (mounted && _edit.state.isOpen(section)) await _reveal(section);
+  }
+
+  Future<void> _reveal(DossierSection section) async {
+    final target = _sectionKeys[section]?.currentContext;
+    if (target == null) return;
+    await Scrollable.ensureVisible(
+      target,
+      duration: etReduceMotion(context) ? Duration.zero : AppMotion.layout,
+      curve: AppMotion.outCurve,
+    );
   }
 
   /// Un brouillon se reprend dans l'assistant, pas ici.

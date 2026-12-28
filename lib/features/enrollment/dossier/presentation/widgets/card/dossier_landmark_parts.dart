@@ -72,6 +72,7 @@ class DossierLandmark extends StatelessWidget {
                   style: AppTypography.titleMedium.copyWith(
                     color: v.color,
                     fontWeight: FontWeight.w700,
+                    letterSpacing: 0,
                   ),
                 ),
               ),
