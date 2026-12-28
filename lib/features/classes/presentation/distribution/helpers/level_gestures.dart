@@ -15,6 +15,7 @@ import 'package:school_app_flutter/features/classes/presentation/board/classes_b
 import 'package:school_app_flutter/features/classes/presentation/distribution/bloc/class_distribution_cubit.dart';
 import 'package:school_app_flutter/features/classes/presentation/distribution/bloc/level_movements_cubit.dart';
 import 'package:school_app_flutter/features/classes/presentation/distribution/helpers/distribution_author.dart';
+import 'package:school_app_flutter/features/classes/presentation/distribution/helpers/student_focus.dart';
 import 'package:school_app_flutter/features/classes/presentation/distribution/widgets/history_popin.dart';
 import 'package:school_app_flutter/features/classes/presentation/distribution/widgets/rebalance_popin.dart';
 import 'package:school_app_flutter/features/classes/presentation/distribution/widgets/transfer_popin.dart';
@@ -30,11 +31,13 @@ class LevelGestures {
   final BuildContext context;
   final String yearId;
   final String levelId;
+  final StudentFocus focus;
 
   const LevelGestures(
     this.context, {
     required this.yearId,
     required this.levelId,
+    required this.focus,
   });
 
   AppLocalizations get _l10n => AppLocalizations.of(context)!;
@@ -98,29 +101,43 @@ class LevelGestures {
 
   void move(BoardStudent student, {required String? from, required String to}) {
     if (!_mayAssign()) return;
-    unawaited(
-      _cubit.move(
-        yearId: yearId,
-        levelId: levelId,
-        studentId: student.id,
-        from: from,
-        to: to,
-        author: distributionAuthor(context),
-      ),
-    );
+    unawaited(_move(student, from: from, to: to));
   }
 
+  Future<bool> _move(
+    BoardStudent student, {
+    required String? from,
+    required String to,
+  }) => _cubit.move(
+    yearId: yearId,
+    levelId: levelId,
+    studentId: student.id,
+    from: from,
+    to: to,
+    author: distributionAuthor(context),
+  );
+
   /// Choisir la classe d'un élève : transfert, ou placement si [from] est nul.
-  Future<void> pick(BoardStudent student, {required String? from}) async {
+  /// Au clavier, son voisin dans [shown] reprend ensuite le focus.
+  Future<void> pick(
+    BoardStudent student, {
+    required String? from,
+    required List<String> shown,
+  }) async {
     if (student.isSuspended) {
       AppSnackBar.showWarning(context, _l10n.clsRepTransferSuspended);
       return;
     }
     if (!_mayAssign()) return;
+    final byKeyboard = focus.has(student.id);
     final to = await _open<String>(
       TransferPopin(levelId: levelId, studentId: student.id, from: from),
     );
-    if (to != null && context.mounted) move(student, from: from, to: to);
+    if (to == null || !context.mounted || !_mayAssign()) return;
+    final moved = await _move(student, from: from, to: to);
+    if (!moved || !byKeyboard || !context.mounted) return;
+    final next = StudentFocus.neighbour(shown, student.id);
+    if (next != null) focus.of(next).requestFocus();
   }
 
   Future<void> rebalance() async {

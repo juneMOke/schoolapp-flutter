@@ -35,6 +35,11 @@ extension LevelDistributionReading on BoardLevel {
   bool get hasStudents =>
       unplaced.isNotEmpty || classes.any((c) => c.students.isNotEmpty);
 
+  /// La lettre suffit à dire la classe : pas « 6ème Bleue » et « 6ème
+  /// Blanche ».
+  bool get lettersTell =>
+      {for (final c in classes) c.letter}.length == classes.length;
+
   int get suspendedCount =>
       classes.fold(0, (sum, c) => sum + c.suspended.length);
 

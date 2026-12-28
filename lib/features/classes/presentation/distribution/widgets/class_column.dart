@@ -19,6 +19,7 @@ import 'package:school_app_flutter/features/classes/presentation/distribution/wi
 import 'package:school_app_flutter/features/classes/presentation/distribution/widgets/class_marks.dart';
 import 'package:school_app_flutter/features/classes/presentation/distribution/widgets/student_card.dart';
 import 'package:school_app_flutter/features/classes/presentation/distribution/widgets/student_drag.dart';
+import 'package:school_app_flutter/features/classes/presentation/distribution/widgets/student_drop.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Une classe du niveau : son équilibre, ses élèves, et la zone où en déposer
@@ -63,13 +64,11 @@ class ClassColumn extends StatelessWidget {
   bool get _single => level.classes.length == 1;
 
   @override
-  Widget build(BuildContext context) => DragTarget<StudentDrag>(
-    onWillAcceptWithDetails: (d) =>
-        draggable && !busy && d.data.from != classroom.id,
-    onAcceptWithDetails: (d) =>
-        gestures.move(d.data.student, from: d.data.from, to: classroom.id),
-    builder: (context, candidates, _) =>
-        _panel(context, candidates.firstOrNull?.student),
+  Widget build(BuildContext context) => StudentDropZone(
+    accepts: (drag) => draggable && !busy && drag.from != classroom.id,
+    onDrop: (drag) =>
+        gestures.move(drag.student, from: drag.from, to: classroom.id),
+    builder: (context, incoming) => _panel(context, incoming?.student),
   );
 
   Widget _panel(BuildContext context, BoardStudent? incoming) {
@@ -128,7 +127,7 @@ class ClassColumn extends StatelessWidget {
           else
             for (final (i, s) in students.indexed) ...[
               if (i > 0) const SizedBox(height: AppSpacing.tight),
-              _student(l10n, s),
+              _student(l10n, s, students),
             ],
         ],
       ),
@@ -150,8 +149,14 @@ class ClassColumn extends StatelessWidget {
     ];
   }
 
-  Widget _student(AppLocalizations l10n, BoardStudent s) {
-    final canDrag = draggable && !busy && !s.isSuspended && !_single;
+  Widget _student(
+    AppLocalizations l10n,
+    BoardStudent s,
+    List<BoardStudent> shown,
+  ) {
+    // Le type de la carte ne dépend pas de l'enregistrement en cours :
+    // remontée, elle perdrait le focus du clavier.
+    final drags = draggable && !_single;
     final isMoved = moved.contains(s.id);
     final card = EtFlash(
       key: ValueKey(s.id),
@@ -163,7 +168,7 @@ class ClassColumn extends StatelessWidget {
       borderRadius: AppRadius.brMd,
       child: StudentCard(
         student: s,
-        draggable: canDrag,
+        draggable: drags && !s.isSuspended,
         found: query.trim().isNotEmpty,
         actions: [
           if (complete && !_single && !s.isSuspended)
@@ -172,9 +177,18 @@ class ClassColumn extends StatelessWidget {
               ink: CycleTone.of(family).color,
               tooltip: l10n.clsRepTransfer,
               label: l10n.clsRepTransferOf(s.fullName),
-              onPressed: busy
-                  ? null
-                  : () => unawaited(gestures.pick(s, from: classroom.id)),
+              enabled: !busy,
+              focusNode: gestures.focus.of(s.id),
+              onPressed: () => unawaited(
+                gestures.pick(
+                  s,
+                  from: classroom.id,
+                  shown: [
+                    for (final other in shown)
+                      if (!other.isSuspended) other.id,
+                  ],
+                ),
+              ),
             ),
           if (complete && s.isSuspended)
             StudentAction(
@@ -195,8 +209,13 @@ class ClassColumn extends StatelessWidget {
         ],
       ),
     );
-    return canDrag
-        ? StudentDraggable(data: StudentDrag(s, classroom.id), child: card)
+    return drags
+        ? StudentDraggable(
+            key: ValueKey(s.id),
+            data: StudentDrag(s, classroom.id),
+            enabled: !busy && !s.isSuspended,
+            child: card,
+          )
         : card;
   }
 }

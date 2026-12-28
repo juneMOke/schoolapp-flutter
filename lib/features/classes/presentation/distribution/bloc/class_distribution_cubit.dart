@@ -12,6 +12,7 @@ import 'package:school_app_flutter/features/classes/domain/board/level_distribut
 import 'package:school_app_flutter/features/classes/domain/movement/classroom_movement.dart';
 import 'package:school_app_flutter/features/classes/domain/movement/classroom_movement_repository.dart';
 import 'package:school_app_flutter/features/classes/presentation/distribution/bloc/class_distribution_state.dart';
+import 'package:school_app_flutter/features/classes/presentation/distribution/bloc/verdict_digest.dart';
 
 export 'package:school_app_flutter/features/classes/presentation/distribution/bloc/class_distribution_state.dart';
 
@@ -24,7 +25,12 @@ class ClassDistributionCubit extends Cubit<ClassDistributionState> {
   final ClassroomMovementRepository _movements;
   late final StreamSubscription<MovementVerdict> _verdicts;
   Future<void>? _inFlight;
+  final _digest = VerdictDigest();
+  Timer? _glow;
   int _computation = 0;
+
+  /// Le geste en cours enregistre le calcul montré.
+  bool _applying = false;
 
   /// La lecture arrivée pendant un geste, à suivre dès qu'il finit.
   ({BoardLevel? level})? _missed;
@@ -38,10 +44,14 @@ class ClassDistributionCubit extends Cubit<ClassDistributionState> {
        super(const ClassDistributionState()) {
     _verdicts = verdicts.listen(
       (v) => _say(
-        ServerVerdict(
-          levelId: v.schoolLevelId,
-          skipped: v.skipped,
-          refusal: v.refusal,
+        ServerVerdicts(
+          _digest.add(
+            ServerVerdict(
+              levelId: v.schoolLevelId,
+              skipped: v.skipped,
+              refusal: v.refusal,
+            ),
+          ),
         ),
       ),
     );
@@ -96,7 +106,7 @@ class ClassDistributionCubit extends Cubit<ClassDistributionState> {
     _refreshPlan(plan, level);
   }
 
-  /// Le niveau ouvert a changé : plus rien n'est à éclairer.
+  /// L'éclat est passé, ou le niveau ouvert a changé.
   void forgetMoved() {
     if (!isClosed && state.moved.isNotEmpty) {
       emit(state.copyWith(moved: const {}));
@@ -127,6 +137,7 @@ class ClassDistributionCubit extends Cubit<ClassDistributionState> {
   }) => _guarded(() async {
     final plan = state.plan;
     if (plan == null || plan.lines.isEmpty) return false;
+    _applying = true;
     final fresh = await _level(yearId, plan.levelId);
     if (isClosed) return false;
     return fresh.fold(_fail, (level) async {
@@ -202,24 +213,33 @@ class ClassDistributionCubit extends Cubit<ClassDistributionState> {
   });
 
   /// Annule [movementId]. Attend le geste en cours au lieu de se perdre ; le
-  /// message survit à la page, son « Annuler » écrit encore après elle.
-  Future<void> undo(String movementId, {required MovementAuthor author}) async {
+  /// message survit à la page, son « Annuler » écrit encore après elle. Rend
+  /// alors ce que la page fermée ne peut plus dire.
+  Future<DistributionNotice?> undo(
+    String movementId, {
+    required MovementAuthor author,
+  }) async {
     while (_inFlight != null) {
       await _inFlight;
     }
     if (isClosed) {
-      await _movements.undo(movementId, author: author);
-      return;
+      return _undone(await _movements.undo(movementId, author: author));
     }
+    DistributionNotice? untold;
     await _guarded(() async {
       final result = await _movements.undo(movementId, author: author);
-      if (isClosed) return result.isRight();
-      return result.fold(_fail, (undone) {
-        _say(GestureUndone(restored: undone.restored, kept: undone.kept));
-        return true;
-      });
+      final notice = _undone(result);
+      isClosed ? untold = notice : _say(notice);
+      return result.isRight();
     });
+    return untold;
   }
+
+  DistributionNotice _undone(Either<Failure, MovementUndone> result) =>
+      result.fold(
+        _failure,
+        (undone) => GestureUndone(restored: undone.restored, kept: undone.kept),
+      );
 
   Future<bool> _record(
     String yearId,
@@ -264,6 +284,10 @@ class ClassDistributionCubit extends Cubit<ClassDistributionState> {
           notice: done(id),
         ),
       );
+      // Assez pour que la carte arrive et s'éclaire, pas plus : montée plus
+      // tard par une recherche, elle ne se rallume pas.
+      _glow?.cancel();
+      _glow = Timer(AppMotion.treasuryCardGlow * 2, forgetMoved);
       return true;
     });
   }
@@ -283,6 +307,7 @@ class ClassDistributionCubit extends Cubit<ClassDistributionState> {
       return await gesture();
     } finally {
       _inFlight = null;
+      _applying = false;
       done.complete();
       if (!isClosed) {
         emit(state.copyWith(isBusy: false));
@@ -294,13 +319,20 @@ class ClassDistributionCubit extends Cubit<ClassDistributionState> {
   }
 
   bool _fail(Failure failure) {
-    _say(
-      failure is MovementRefusedFailure
-          ? GestureRefused(failure.refusal)
-          : GestureFailed(failure),
-    );
+    final notice = _failure(failure);
+    // Derrière la fenêtre du rééquilibrage, un message ne se verrait pas.
+    if (_applying && state.plan?.kind == MovementKind.rebalance) {
+      emit(state.copyWith(planFailure: notice));
+    } else {
+      _say(notice);
+    }
     return false;
   }
+
+  static DistributionNotice _failure(Failure failure) =>
+      failure is MovementRefusedFailure
+      ? GestureRefused(failure.refusal)
+      : GestureFailed(failure);
 
   void _say(DistributionNotice notice) {
     if (!isClosed) emit(state.copyWith(notice: notice));
@@ -308,7 +340,11 @@ class ClassDistributionCubit extends Cubit<ClassDistributionState> {
 
   @override
   Future<void> close() async {
-    await _verdicts.cancel();
-    return super.close();
+    _digest.dispose();
+    _glow?.cancel();
+    // Fermé d'abord : un « Annuler » touché aussitôt doit le voir.
+    final heard = _verdicts.cancel();
+    await super.close();
+    await heard;
   }
 }

@@ -30,10 +30,18 @@ void showDistributionNotice(
     case GestureDone():
       final cubit = context.read<ClassDistributionCubit>();
       final author = distributionAuthor(context);
+      // Le message survit à la page : ce qu'il lui reste à dire passe par la
+      // racine.
+      final root = Navigator.of(context, rootNavigator: true).context;
       _toast(
         context,
         _doneText(l10n, notice, board?.level(notice.levelId)),
-        onUndo: () => unawaited(cubit.undo(notice.movementId, author: author)),
+        onUndo: () => unawaited(
+          cubit.undo(notice.movementId, author: author).then((untold) {
+            if (untold == null || !root.mounted) return;
+            showDistributionNotice(root, untold, board);
+          }),
+        ),
       );
     case GestureUndone(:final restored, :final kept):
       _toast(
@@ -54,18 +62,45 @@ void showDistributionNotice(
       AppSnackBar.showWarning(context, l10n.clsRepStudentMoved);
     case StudentSuspended():
       AppSnackBar.showWarning(context, l10n.clsRepTransferSuspended);
-    case ServerVerdict(:final levelId, :final skipped, :final refusal):
-      AppSnackBar.showWarning(
-        context,
-        refusal != null
-            ? l10n.clsRepVerdictRefused(
-                levelName(levelId),
-                l10n.clsRepServerRefusal(refusal),
-              )
-            : l10n.clsRepVerdictSkipped(levelName(levelId), skipped),
-      );
+    case ServerVerdicts(:final verdicts):
+      _sayVerdicts(context, [
+        for (final v in verdicts)
+          ..._verdictLines(l10n, v, levelName(v.levelId)),
+      ]);
   }
 }
+
+/// Au-delà, le reste se compte : le message tient sur un téléphone.
+const _verdictLinesMax = 4;
+
+void _sayVerdicts(BuildContext context, List<String> lines) {
+  final l10n = AppLocalizations.of(context)!;
+  if (lines.length == 1) {
+    AppSnackBar.showWarning(context, lines.single);
+    return;
+  }
+  final more = lines.length - _verdictLinesMax;
+  AppSnackBar.showValidationErrors(
+    context,
+    title: l10n.clsRepVerdictsTitle,
+    reasons: [
+      ...lines.take(_verdictLinesMax),
+      if (more > 0) l10n.clsRepVerdictsMore(more),
+    ],
+  );
+}
+
+List<String> _verdictLines(
+  AppLocalizations l10n,
+  ServerVerdict verdict,
+  String level,
+) => [
+  if (verdict.refusal case final code?)
+    l10n.clsRepVerdictRefused(level, l10n.clsRepServerRefusal(code)),
+  if (verdict.skipped > 0) l10n.clsRepVerdictSkipped(level, verdict.skipped),
+  if (verdict.enrollmentRefused > 0)
+    l10n.clsRepVerdictEnrollmentRefused(level, verdict.enrollmentRefused),
+];
 
 String _doneText(AppLocalizations l10n, GestureDone done, BoardLevel? level) {
   final student = done.studentId == null ? null : level?.find(done.studentId!);

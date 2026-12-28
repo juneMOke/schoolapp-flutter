@@ -197,11 +197,15 @@ void main() {
       final first = cubit.state.noticeId;
       expect(
         cubit.state.notice,
-        const ServerVerdict(levelId: 'm3', skipped: 2),
+        const ServerVerdicts([ServerVerdict(levelId: 'm3', skipped: 2)]),
       );
       movements.verdicts.add(verdict);
       await pumpEventQueue();
       expect(cubit.state.noticeId, first + 1);
+      expect(
+        cubit.state.notice,
+        const ServerVerdicts([ServerVerdict(levelId: 'm3', skipped: 4)]),
+      );
     },
   );
 }
