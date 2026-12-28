@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -92,5 +94,52 @@ void main() {
     await cubit.load('ay');
 
     expect(cubit.state.status, FirstEnrollmentLoadStatus.failure);
+  });
+
+  group('à l’arrivée d’un flux', () {
+    late StreamController<Set<String>> pulls;
+    late FirstEnrollmentListCubit live;
+    late List<FirstEnrollmentRow> rows;
+
+    setUp(() async {
+      pulls = StreamController<Set<String>>.broadcast();
+      rows = const [];
+      when(
+        () => load('ay'),
+      ).thenAnswer((_) async => Right(FirstEnrollmentSnapshot(rows: rows)));
+      live = FirstEnrollmentListCubit(
+        load,
+        schoolToday: () => DateTime(2026, 9, 5),
+        pulls: pulls.stream,
+      );
+      await live.load('ay');
+    });
+    tearDown(() async {
+      if (!live.isClosed) await live.close();
+      await pulls.close();
+    });
+
+    test('la liste se remplit sans attendre la fin de la copie', () async {
+      expect(live.state.view!.matchCount, 0);
+
+      rows = [row('1'), row('2')];
+      pulls.add({'enrollment_snapshots'});
+      await pumpEventQueue();
+
+      expect(live.state.view!.matchCount, 2);
+    });
+
+    test('un flux que la liste ne lit pas ne la relit pas', () async {
+      pulls.add({'boutique_sales'});
+      await pumpEventQueue();
+
+      verify(() => load('ay')).called(1);
+    });
+
+    test('fermée, la liste n’écoute plus', () async {
+      await live.close();
+
+      expect(pulls.hasListener, isFalse);
+    });
   });
 }

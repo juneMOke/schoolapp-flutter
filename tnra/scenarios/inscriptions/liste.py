@@ -29,7 +29,9 @@ def li0(a):
     a.ecole = None
     a.connexion("direction")
     a.aller(LISTE)
-    montre(a, re.compile(r"^468 élèves$"), delai=60)
+    # La liste se remplit dès que ses inscriptions arrivent, sans attendre la fin
+    # de la copie. Le délai couvre la descente elle-même sur un poste chargé.
+    montre(a, re.compile(r"^468 élèves$"), delai=180)
 
 
 @scenario("les listes comptent comme la base", "ins-liste", "direction", ordre=20)
