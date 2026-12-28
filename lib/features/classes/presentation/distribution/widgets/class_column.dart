@@ -10,7 +10,6 @@ import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/classes/domain/board/class_gender.dart';
-import 'package:school_app_flutter/features/classes/domain/board/class_load.dart';
 import 'package:school_app_flutter/features/classes/domain/board/classes_board.dart';
 import 'package:school_app_flutter/features/classes/presentation/distribution/helpers/distribution_labels.dart';
 import 'package:school_app_flutter/features/classes/presentation/distribution/helpers/distribution_tones.dart';
