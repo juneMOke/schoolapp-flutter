@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_puller.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/offline/pull_coordinator.dart';
@@ -43,17 +44,33 @@ void main() {
     () async {
       await useCase();
 
-      expect(demande(), {kClassroomsResource, kClassroomMembersResource});
+      expect(
+        demande(),
+        containsAll({kClassroomsResource, kClassroomMembersResource}),
+      );
     },
   );
 
-  test('l\'ensemble annoncé publiquement est celui réellement demandé', () async {
+  test('l\'historique descend aussi, sans compter dans le bilan', () async {
+    await useCase();
+
+    expect(demande(), {
+      ...SyncClassroomsUseCase.resources,
+      kClassroomMovementsResource,
+    });
+    expect(
+      SyncClassroomsUseCase.resources,
+      isNot(contains(kClassroomMovementsResource)),
+    );
+  });
+
+  test('l\'ensemble annoncé publiquement est réellement demandé', () async {
     // Le BLoC interroge `PullRunReport.succeeded` sur cette constante : si elle
     // divergeait de l'appel, il jugerait la synchro sur des ressources qui n'ont
     // jamais été demandées — et afficherait un échec permanent.
     await useCase();
 
-    expect(demande(), SyncClassroomsUseCase.resources);
+    expect(demande(), containsAll(SyncClassroomsUseCase.resources));
   });
 
   test('délègue sans condition : aucune garde n\'est rejouée ici', () async {

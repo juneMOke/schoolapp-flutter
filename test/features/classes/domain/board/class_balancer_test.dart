@@ -147,6 +147,16 @@ void main() {
       expect(ClassLoad.gapOf(loadsAfter(rosters, moves).values), lessThan(2));
     });
 
+    test('les « autres » ne comptent que dans l’effectif', () {
+      final rosters = {
+        'a': students(4, 5, others: 3, prefix: 'a'),
+        'b': students(7, 6, prefix: 'b'),
+      };
+      final moves = ClassBalancer.rebalance(rosters);
+      expect(moves, hasLength(1));
+      expect(ClassLoad.gapOf(loadsAfter(rosters, moves).values), lessThan(2));
+    });
+
     test('déjà au mieux : aucun transfert', () {
       expect(
         ClassBalancer.rebalance({

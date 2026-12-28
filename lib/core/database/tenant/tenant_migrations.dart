@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/database/schema/classroom_attendance_offline_schema.dart';
 import 'package:school_app_flutter/core/database/schema/treasury_snapshots_schema.dart';
 import 'package:school_app_flutter/core/database/schema/boutique_offline_schema.dart';
 import 'package:school_app_flutter/core/database/schema/receipt_book_schema.dart';
@@ -438,12 +439,23 @@ Future<void> _classesV2(DatabaseExecutor db) async {
   await _addColumnIfTable(db, members, 'placed_at', type: 'INTEGER');
   await _addColumnIfTable(db, 'classroom_transfers', 'movement_id');
   await _addColumnIfTable(db, 'ref_classrooms', 'teacher_sex');
-  final hasSyncMeta = (await db.rawQuery(
-    'PRAGMA table_info(sync_meta)',
-  )).isNotEmpty;
-  if (hasSyncMeta) {
+  Future<bool> exists(String table) async =>
+      (await db.rawQuery('PRAGMA table_info($table)')).isNotEmpty;
+  if (await exists(members)) await db.execute(kRefMembersStudentIndexSql);
+  // Un transfert v1 refusé restait « en attente » pour toujours et masquait la
+  // vraie classe : seuls ceux que la file porte encore attendent.
+  if (await exists('classroom_transfers') && await exists('outbox')) {
     await db.execute(
-      'DELETE FROM sync_meta WHERE '
+      "DELETE FROM classroom_transfers WHERE sync_status <> 'SYNCED' "
+      'AND movement_id IS NULL AND id NOT IN (SELECT aggregate_id FROM outbox '
+      "WHERE status = 'PENDING' AND aggregate_id IS NOT NULL)",
+    );
+  }
+  // Le curseur seul : `synced_at` dit que l'effectif est déjà descendu, et les
+  // statistiques de présence s'y fient hors ligne.
+  if (await exists('sync_meta')) {
+    await db.execute(
+      'UPDATE sync_meta SET cursor = NULL WHERE '
       "resource IN ('classrooms', 'classroom_members') "
       "OR resource LIKE 'classrooms@%' OR resource LIKE 'classrooms:%' "
       "OR resource LIKE 'classroom_members@%' "

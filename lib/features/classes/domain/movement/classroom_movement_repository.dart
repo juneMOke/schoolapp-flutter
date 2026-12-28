@@ -29,6 +29,9 @@ enum MovementRefusal {
 
   /// Tous ses élèves ont bougé depuis.
   movedSince,
+
+  /// Aucun élève à déplacer : tous ont déjà leur classe.
+  nothingToMove,
 }
 
 class MovementRefusedFailure extends Failure {

@@ -1,4 +1,6 @@
+import 'package:school_app_flutter/core/offline/outbox_dao.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
+import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_sql.dart';
 import 'package:school_app_flutter/features/classes/domain/movement/classroom_movement.dart';
 import 'package:sqflite_common/sqlite_api.dart';
@@ -47,6 +49,41 @@ class ClassroomMovementReadDao {
       ],
     );
     return {for (final r in rows) r['student_id']! as String};
+  }
+
+  /// [movementId] doit-il en laisser passer un autre d'abord ?
+  ///
+  /// L'ordre se lit sur `moved_at`, jamais sur l'horloge de la file : F1 le
+  /// rend strictement croissant pour un même élève, même si l'horloge de la
+  /// tablette recule. Le geste d'un autre compte ne retient rien : arrivé plus
+  /// tard, le serveur le jugera dépassé. Un transfert de la v1 encore en file,
+  /// lui, serait appliqué tel quel : il passe toujours devant.
+  Future<bool> waitsForOlder(String movementId) async {
+    final rows = await _db.rawQuery(
+      'SELECT 1 FROM $_movements me JOIN $_movements o '
+      'ON o.sync_status = ? AND o.id <> me.id '
+      'WHERE me.id = ? AND (o.id = me.reverts_id '
+      'OR (o.academic_year_id = me.academic_year_id '
+      'AND o.moved_at < me.moved_at AND o.author_id IS me.author_id '
+      'AND EXISTS (SELECT 1 FROM $_lines mine JOIN $_lines theirs '
+      'ON theirs.student_id = mine.student_id '
+      'WHERE mine.movement_id = me.id AND theirs.movement_id = o.id))) '
+      'UNION ALL '
+      'SELECT 1 FROM $_lines mine '
+      'JOIN ${ClassroomMovementSql.transfers} t '
+      'ON t.student_id = mine.student_id AND t.movement_id IS NULL '
+      'AND t.sync_status <> ? '
+      'JOIN ${OutboxDao.table} q ON q.aggregate_id = t.id AND q.status = ? '
+      'WHERE mine.movement_id = ? LIMIT 1',
+      [
+        ClassroomMovementSql.pending,
+        movementId,
+        ClassroomMovementSql.synced,
+        OutboxStatus.pending.dbValue,
+        movementId,
+      ],
+    );
+    return rows.isNotEmpty;
   }
 
   Future<List<ClassroomMovement>> _load(

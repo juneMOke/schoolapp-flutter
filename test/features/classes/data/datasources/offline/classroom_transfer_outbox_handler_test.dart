@@ -182,6 +182,8 @@ void main() {
       whereArgs: ['m1'],
     )).single;
     expect(member['classroom_id'], 'c1');
+    // Et le transfert refusé ne masque plus cette classe.
+    expect(await db.query('classroom_transfers'), isEmpty);
   });
 
   test('réseau / 5xx → retry (transitoire)', () async {

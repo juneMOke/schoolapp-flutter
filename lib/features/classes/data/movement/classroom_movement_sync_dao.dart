@@ -1,5 +1,7 @@
 import 'package:school_app_flutter/core/database/projections/enrollment_suspension_sql.dart';
 import 'package:school_app_flutter/core/offline/db_batching.dart';
+import 'package:school_app_flutter/core/offline/outbox_entry.dart';
+import 'package:school_app_flutter/core/offline/outbox_gesture.dart';
 import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_dto.dart';
 import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_ids.dart';
 import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_sql.dart';
@@ -50,10 +52,84 @@ class ClassroomMovementSyncDao {
         );
       });
 
+  /// Sort un élève du lot vers un mouvement à lui, avec ses effets locaux : son
+  /// inscription est un doublon que l'agent doit rattacher, les autres
+  /// n'attendent pas.
+  Future<void> splitLine({
+    required String movementId,
+    required String studentId,
+    required String toMovementId,
+    required OutboxEntry entry,
+    required int nowMs,
+  }) => _db.transaction((txn) async {
+    final source = await txn.query(
+      _movements,
+      where: 'id = ? AND sent_at IS NULL',
+      whereArgs: [movementId],
+      limit: 1,
+    );
+    if (source.isEmpty) return;
+    await txn.insert(_movements, {...source.single, 'id': toMovementId});
+    final keys = [movementId, studentId];
+    const where = 'movement_id = ? AND student_id = ?';
+    await txn.update(
+      _lines,
+      {'movement_id': toMovementId},
+      where: where,
+      whereArgs: keys,
+    );
+    await txn.update(
+      _transfers,
+      {
+        'id': ClassroomMovementIds.transferOf(toMovementId, studentId),
+        'movement_id': toMovementId,
+      },
+      where: where,
+      whereArgs: keys,
+    );
+    await txn.update(
+      _members,
+      {
+        'id': ClassroomMovementIds.provisionalMember(toMovementId, studentId),
+        'movement_id': toMovementId,
+      },
+      where: where,
+      whereArgs: keys,
+    );
+    await enqueueOutboxGesture(
+      txn,
+      entryId: ClassroomMovementIds.outboxEntry(toMovementId),
+      type: entry.aggregateType,
+      aggregateId: entry.aggregateId,
+      payload: {'movementId': toMovementId},
+      schoolId: entry.schoolId,
+      nowMs: nowMs,
+      authorId: outboxAuthorOf(entry),
+    );
+  });
+
+  /// Un autre poste a retiré l'élève de sa classe : la copie qu'une annulation
+  /// en attente gardait ne doit plus revenir.
+  Future<void> forgetRemovedMember(String memberId) => _db.rawUpdate(
+    'UPDATE $_lines SET snapshot = NULL WHERE snapshot LIKE ?',
+    ['%"id":"$memberId"%'],
+  );
+
   /// Le serveur refuse le lot, ou le geste n'a plus d'objet : chaque élève
   /// retrouve la classe que le serveur lui connaît.
-  Future<void> refuse(String movementId, String code) =>
+  ///
+  /// Sans [restore], l'élève retiré par une annulation reste sans classe : la
+  /// copie gardée n'est plus la vérité.
+  Future<void> refuse(String movementId, String code, {bool restore = true}) =>
       _db.transaction((txn) async {
+        if (!restore) {
+          await txn.update(
+            _lines,
+            {'snapshot': null},
+            where: 'movement_id = ?',
+            whereArgs: [movementId],
+          );
+        }
         await ClassroomMovementSql.undoLocalEffects(txn, movementId);
         await txn.update(
           _movements,
@@ -122,10 +198,20 @@ class ClassroomMovementSyncDao {
       'to_classroom_id': line.to ?? _line(movement, line)?.to,
       'outcome': line.reason ?? MovementLine.applied,
     }, conflictAlgorithm: ConflictAlgorithm.replace);
+    // Un geste plus ancien, resté en file ou refusé, ne masque plus la réponse.
     await txn.delete(
       _transfers,
-      where: 'movement_id = ? AND student_id = ?',
-      whereArgs: keys,
+      where:
+          '(movement_id = ? AND student_id = ?) OR (student_id = ? '
+          'AND academic_year_id = ? AND sync_status <> ? '
+          'AND transferred_at <= ?)',
+      whereArgs: [
+        ...keys,
+        line.studentId,
+        movement.academicYearId,
+        ClassroomMovementSql.synced,
+        movement.movedAt.millisecondsSinceEpoch,
+      ],
     );
     final from = line.from, to = line.to;
     if (line.isApplied && from != null && to != null) {

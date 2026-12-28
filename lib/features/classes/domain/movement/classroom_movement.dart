@@ -111,6 +111,13 @@ class ClassroomMovement extends Equatable {
   /// Un autre mouvement l'a déjà annulé.
   final bool isReverted;
 
+  /// Un transfert fait avant la v2, repris par le serveur dans l'historique : il
+  /// s'y lit, mais ne s'annule pas.
+  bool get isImported =>
+      kind == MovementKind.transfer &&
+      syncState == RecordSyncState.synced &&
+      authorRole == null;
+
   const ClassroomMovement({
     required this.id,
     required this.academicYearId,
