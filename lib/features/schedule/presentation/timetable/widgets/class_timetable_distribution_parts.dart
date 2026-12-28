@@ -113,6 +113,11 @@ class DistributionCard extends StatelessWidget {
             onFocusChange: hover,
             // Au doigt, toucher une carte la repère ou la libère.
             onTap: hover == null ? null : () => hover(!linked),
+            // L'appui long repère tous les cours de son enseignant ; toucher
+            // la carte libère.
+            onLongPress: course.teacherLabel == null || onLinkTeacher == null
+                ? null
+                : () => onLinkTeacher?.call(true),
             child: Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: AppSpacing.md,

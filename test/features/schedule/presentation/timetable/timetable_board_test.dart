@@ -216,6 +216,25 @@ void main() {
     );
   });
 
+  testWidgets('au doigt, l’appui long sur une carte repère son enseignant', (
+    tester,
+  ) async {
+    Set<String> linked() => {
+      for (final c in tester.widgetList<ClassSessionChip>(
+        find.byType(ClassSessionChip),
+      ))
+        if (c.emphasis == SessionEmphasis.linked) c.cell.subjectLabel,
+    };
+    await open(tester, sampleState(published7a()));
+    final card = find.text('M. Kalala Tshimanga').first;
+    await tester.longPress(card);
+    await tester.pumpAndSettle();
+    expect(linked(), {'Technologie', 'Informatique'});
+    await tester.tap(card);
+    await tester.pumpAndSettle();
+    expect(linked(), isEmpty);
+  });
+
   group('états', () {
     testWidgets('aucun créneau : ETEELO les règle, aucun bouton', (
       tester,
