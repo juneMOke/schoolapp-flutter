@@ -59,11 +59,71 @@ class RouteExitGuard extends StatefulWidget {
   /// la clé de SA correspondance, pas celle de la page : sans cela, les
   /// gardes des écrans de la coquille ne seraient jamais consultées quand
   /// Précédent change d'écran.
+  ///
+  /// La page de la coquille ne part pas avec l'adresse : ce qui est ouvert
+  /// au-dessus d'elle (popin, menu, feuille) resterait affiché sur l'écran
+  /// suivant. La sortie accordée le referme.
   static ExitCallback onExitOfPage(ValueKey<String> pageKey) =>
-      (context, state) => _consult([
-        for (final guard in _mounted.reversed)
-          if (!guard._released && guard._leftWith(pageKey)) guard,
-      ], refreshFirst: true);
+      (context, state) {
+        final navigator = Navigator.of(context);
+        final forced = _routerRefreshing;
+        if (!forced && _heldByPopin(navigator)) return false;
+        final leave = _consult([
+          for (final guard in _mounted.reversed)
+            if (!guard._released && guard._leftWith(pageKey)) guard,
+        ], refreshFirst: true);
+        return leave is Future<bool>
+            ? leave.then(
+                (leave) => leave && _closePopins(navigator, forced: forced),
+              )
+            : leave && _closePopins(navigator, forced: forced);
+      };
+
+  /// La popin du dessus refuse de se fermer (`PopScope` : paiement en vol,
+  /// saisie à abandonner). On reste, et elle l'apprend comme par le bouton
+  /// Retour : à elle de poser sa question. Une page gardée par ce widget
+  /// répond, elle, dans [_consult].
+  static bool _heldByPopin(NavigatorState navigator) {
+    final top = _topRoute(navigator);
+    if (top == null ||
+        top.settings is Page ||
+        top.popDisposition != RoutePopDisposition.doNotPop ||
+        _mounted.any((guard) => !guard._released && guard._route == top)) {
+      return false;
+    }
+    unawaited(navigator.maybePop());
+    return true;
+  }
+
+  /// Referme tout ce qui est ouvert sans route au-dessus de la page. Faux si
+  /// une popin verrouillée se trouvait dessous : on reste sur elle.
+  ///
+  /// [forced] (déconnexion, droit retiré) : retirées d'un coup, sans passer
+  /// par leur sortie animée — une minuterie de confirmation encore en vie
+  /// fermerait ensuite la page elle-même.
+  static bool _closePopins(NavigatorState navigator, {required bool forced}) {
+    while (navigator.mounted) {
+      final top = _topRoute(navigator);
+      if (top == null || top.settings is Page) return true;
+      if (forced) {
+        navigator.removeRoute(top);
+      } else if (_heldByPopin(navigator)) {
+        return false;
+      } else {
+        navigator.pop();
+      }
+    }
+    return true;
+  }
+
+  static Route<Object?>? _topRoute(NavigatorState navigator) {
+    Route<Object?>? top;
+    navigator.popUntil((route) {
+      top = route;
+      return true;
+    });
+    return top;
+  }
 
   /// Une sortie décidée **dans** la page, sans changer d'adresse d'abord :
   /// un écran du menu latéral, le retour d'un écran à niveaux. Consulte les
