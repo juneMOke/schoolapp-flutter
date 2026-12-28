@@ -342,6 +342,12 @@ void registerClassroomAttendanceOffline(GetIt getIt) {
             studentIds: studentIds,
             academicYearId: academicYearId,
           ),
+      outsideRoster: (studentIds, classroomId, academicYearId) =>
+          getIt<ClassroomLocalDataSource>().studentsOutsideClassroom(
+            studentIds: studentIds,
+            classroomId: classroomId,
+            academicYearId: academicYearId,
+          ),
       // Pré-garde d'attribution : distingue un 403 « pas mon jeton » (blocked,
       // repart à la reconnexion de l'auteur) d'un 403 réellement terminal.
       currentUser: getIt<CurrentUserContext>(),

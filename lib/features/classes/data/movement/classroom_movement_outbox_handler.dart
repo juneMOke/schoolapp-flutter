@@ -4,8 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
 import 'package:school_app_flutter/core/auth/outbox_push_access.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
-import 'package:school_app_flutter/core/offline/outbox_dao.dart';
-import 'package:school_app_flutter/core/offline/outbox_dependency_gate.dart';
+import 'package:school_app_flutter/core/offline/id_generator.dart';
 import 'package:school_app_flutter/core/offline/outbox_entry.dart';
 import 'package:school_app_flutter/core/offline/outbox_gesture.dart';
 import 'package:school_app_flutter/core/offline/outbox_permission_guard.dart';
@@ -18,6 +17,7 @@ import 'package:school_app_flutter/core/offline/sync_engine.dart'
 import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_api.dart';
 import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_change_bus.dart';
 import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_dto.dart';
+import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_enrollments.dart';
 import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_read_dao.dart';
 import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_sync_dao.dart';
 import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_write_dao.dart';
@@ -25,20 +25,22 @@ import 'package:school_app_flutter/features/classes/domain/movement/classroom_mo
 
 /// Envoie un mouvement de classe.
 ///
-/// **Ordre par niveau** : un geste attend les plus anciens du même niveau, et
-/// un retrait suit toujours le placement qu'il annule.
+/// **Ordre par élève** : un geste attend les plus anciens du même auteur sur
+/// l'un de ses élèves, et une annulation suit toujours le geste qu'elle annule.
+/// Deux gestes sans élève commun ne s'attendent jamais.
 ///
 /// **Dépend des inscriptions** : un lot attend que ses élèves soient connus du
 /// serveur. Une inscription refusée sort son élève du lot au lieu de retenir
 /// les autres (contrat F3) — seulement tant que le lot n'est jamais parti, car
-/// un même identifiant ne peut pas porter deux contenus.
+/// un même identifiant ne peut pas porter deux contenus. Un doublon à rattacher
+/// part dans un mouvement à lui, qui l'attend.
 class ClassroomMovementOutboxHandler
     implements OutboxWriteAccess, OutboxSyncHandler {
   final ClassroomMovementApi _api;
   final ClassroomMovementReadDao _read;
   final ClassroomMovementSyncDao _sync;
-  final OutboxDao _outbox;
-  final OutboxDependencyGate _dependency;
+  final EnrollmentStandings _enrollments;
+  final IdGenerator _ids;
   final ClassroomMovementChangeBus _bus;
   final CurrentUserContext _currentUser;
   final Map<String, dynamic> _extras;
@@ -48,8 +50,8 @@ class ClassroomMovementOutboxHandler
     required ClassroomMovementApi api,
     required ClassroomMovementReadDao read,
     required ClassroomMovementSyncDao sync,
-    required OutboxDao outbox,
-    required OutboxDependencyGate dependency,
+    required EnrollmentStandings enrollments,
+    required IdGenerator ids,
     required ClassroomMovementChangeBus bus,
     required CurrentUserContext currentUser,
     required Map<String, dynamic> extras,
@@ -57,8 +59,8 @@ class ClassroomMovementOutboxHandler
   }) : _api = api,
        _read = read,
        _sync = sync,
-       _outbox = outbox,
-       _dependency = dependency,
+       _enrollments = enrollments,
+       _ids = ids,
        _bus = bus,
        _currentUser = currentUser,
        _extras = extras,
@@ -69,6 +71,8 @@ class ClassroomMovementOutboxHandler
     'ENROLLMENT_NOT_YET_SYNCED',
     'MOVEMENT_NOT_YET_SYNCED',
   ];
+
+  static const _alreadyReverted = 'MOVEMENT_ALREADY_REVERTED';
 
   /// Rangé sur un geste qui n'a plus d'objet avant même d'être parti.
   static const abandoned = 'ABANDONED';
@@ -98,13 +102,9 @@ class ClassroomMovementOutboxHandler
     if (movement == null || movement.syncState != RecordSyncState.pending) {
       return const OutboxDispatchResult.acked();
     }
-    if (await _outbox.hasOlderPending(
-      entryId: entry.id,
-      aggregateId: entry.aggregateId,
-      types: {aggregateType},
-    )) {
+    if (await _read.waitsForOlder(id)) {
       return const OutboxDispatchResult.blocked(
-        'Un geste plus ancien de ce niveau attend',
+        'Un geste plus ancien sur le même élève attend',
       );
     }
     if (movement.kind == MovementKind.undo) {
@@ -114,7 +114,7 @@ class ClassroomMovementOutboxHandler
         return _abandon(movement);
       }
     } else {
-      final waiting = await _settleEnrollments(movement);
+      final waiting = await _settleEnrollments(movement, entry);
       if (waiting != null) return waiting;
       movement = await _read.byId(id);
       if (movement == null) return const OutboxDispatchResult.acked();
@@ -136,39 +136,53 @@ class ClassroomMovementOutboxHandler
   }
 
   /// Rend l'attente s'il en faut une ; retire du lot les inscriptions
-  /// refusées.
-  Future<OutboxDispatchResult?> _settleEnrollments(ClassroomMovement m) async {
-    var waiting = false;
-    final refused = <String>[];
-    for (final line in m.lines) {
-      switch (await _dependency(line.studentId, m.academicYearId)) {
-        case OutboxDependencyState.ready:
-          break;
-        case OutboxDependencyState.waiting:
-          waiting = true;
-        case OutboxDependencyState.parentFailed:
-          refused.add(line.studentId);
+  /// refusées. Un lot déjà parti ne se juge plus : son contenu est figé, et ses
+  /// élèves étaient connus au départ.
+  Future<OutboxDispatchResult?> _settleEnrollments(
+    ClassroomMovement m,
+    OutboxEntry entry,
+  ) async {
+    if (await _sync.wasSent(m.id)) return null;
+    final standings = await _enrollments(
+      m.lines.map((l) => l.studentId),
+      m.academicYearId,
+    );
+    List<String> those(EnrollmentStanding standing) => [
+      for (final MapEntry(:key, :value) in standings.entries)
+        if (value == standing) key,
+    ];
+    final refused = those(EnrollmentStanding.refused);
+    for (final studentId in refused) {
+      await _sync.dropLine(m.id, studentId);
+    }
+    final repairable = those(EnrollmentStanding.repairable);
+    final others = m.lines.length - refused.length - repairable.length;
+    if (others > 0) {
+      for (final studentId in repairable) {
+        await _sync.splitLine(
+          movementId: m.id,
+          studentId: studentId,
+          toMovementId: _ids.newId(),
+          entry: entry,
+          nowMs: _now(),
+        );
       }
     }
     if (refused.isNotEmpty) {
-      if (await _sync.wasSent(m.id)) {
-        waiting = true;
-      } else {
-        for (final studentId in refused) {
-          await _sync.dropLine(m.id, studentId);
-        }
-        _bus
-          ..emit({m.schoolLevelId})
-          ..announce(
-            MovementVerdict(
-              movementId: m.id,
-              schoolLevelId: m.schoolLevelId,
-              skipped: refused.length,
-            ),
-          );
-      }
+      _bus
+        ..emit({m.schoolLevelId})
+        ..announce(
+          MovementVerdict(
+            movementId: m.id,
+            schoolLevelId: m.schoolLevelId,
+            skipped: refused.length,
+          ),
+        );
     }
-    return waiting
+    final waits =
+        those(EnrollmentStanding.awaited).isNotEmpty ||
+        (others == 0 && repairable.isNotEmpty);
+    return waits
         ? const OutboxDispatchResult.blocked('Inscription pas encore accusée')
         : null;
   }
@@ -223,7 +237,12 @@ class ClassroomMovementOutboxHandler
       return OutboxDispatchResult.blocked(failure.reason);
     }
     if (failure.isTransient) return OutboxDispatchResult.retry(failure.reason);
-    await _sync.refuse(movement.id, failure.storedCode);
+    await _sync.refuse(
+      movement.id,
+      failure.storedCode,
+      // Un autre poste l'a déjà annulé : l'élève n'a plus de classe à reprendre.
+      restore: failure.storedCode != _alreadyReverted,
+    );
     _bus
       ..emit({movement.schoolLevelId})
       ..announce(

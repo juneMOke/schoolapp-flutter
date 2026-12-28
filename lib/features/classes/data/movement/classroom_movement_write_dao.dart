@@ -51,10 +51,37 @@ class ClassroomMovementWriteDao {
   static const _members = ClassroomMovementSql.members;
   static const _transfers = ClassroomMovementSql.transfers;
 
-  Future<void> record(MovementDraft draft) =>
-      _db.transaction((txn) => _record(txn, draft));
+  /// Rend le nombre d'élèves retenus : un élève à placer qui a déjà une classe
+  /// (une descente est passée pendant l'aperçu, un double appui) est laissé où
+  /// il est. À zéro, rien n'est écrit.
+  Future<int> record(MovementDraft draft) => _db.transaction((txn) async {
+    final kept = <MovementLine>[];
+    for (final line in draft.lines) {
+      final places = line.from == null && line.to != null;
+      if (places && await _hasClass(txn, draft, line.studentId)) continue;
+      kept.add(line);
+    }
+    if (kept.isNotEmpty) await _record(txn, draft, kept);
+    return kept.length;
+  });
 
-  Future<void> _record(Transaction txn, MovementDraft d) async {
+  Future<bool> _hasClass(
+    Transaction txn,
+    MovementDraft d,
+    String studentId,
+  ) async => (await txn.query(
+    _members,
+    columns: ['1'],
+    where: 'student_id = ? AND academic_year_id = ?',
+    whereArgs: [studentId, d.academicYearId],
+    limit: 1,
+  )).isNotEmpty;
+
+  Future<void> _record(
+    Transaction txn,
+    MovementDraft d,
+    List<MovementLine> lines,
+  ) async {
     final movedAt = await _movedAt(txn, d);
     await txn.insert(_movements, {
       'id': d.id,
@@ -68,14 +95,13 @@ class ClassroomMovementWriteDao {
       'author_role': d.authorRole,
       'sync_status': ClassroomMovementSql.pending,
     });
-    for (final line in d.lines) {
+    for (final line in lines) {
       await _recordLine(txn, d, line, movedAt);
     }
     await enqueueOutboxGesture(
       txn,
       entryId: ClassroomMovementIds.outboxEntry(d.id),
       type: aggregateType,
-      // Les gestes d'un niveau partent dans l'ordre où ils ont été faits.
       aggregateId: d.schoolLevelId,
       payload: {'movementId': d.id},
       schoolId: d.schoolId,
@@ -96,13 +122,17 @@ class ClassroomMovementWriteDao {
         'UNION ALL SELECT m.moved_at FROM $_lines l '
         'JOIN $_movements m ON m.id = l.movement_id '
         'WHERE l.student_id = ? AND m.academic_year_id = ? '
-        'AND m.sync_status <> ?)',
+        'AND m.sync_status <> ? '
+        'UNION ALL SELECT transferred_at FROM $_transfers '
+        'WHERE student_id = ? AND academic_year_id = ?)',
         [
           line.studentId,
           d.academicYearId,
           line.studentId,
           d.academicYearId,
           ClassroomMovementSql.failed,
+          line.studentId,
+          d.academicYearId,
         ],
       );
       final known = rows.single['at'] as int?;

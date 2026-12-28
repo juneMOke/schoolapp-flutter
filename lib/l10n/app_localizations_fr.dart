@@ -7922,6 +7922,529 @@ class AppLocalizationsFr extends AppLocalizations {
   String get syncAggregateClassroomMovement => 'Répartition des élèves';
 
   @override
+  String get clsDashEyebrow => 'Classes';
+
+  @override
+  String get clsDashTitle => 'Tableau de bord des classes';
+
+  @override
+  String get clsDashIntro =>
+      'Les effectifs de l’année : qui est inscrit et actif, l’équilibre filles / garçons, cycle par cycle et classe par classe.';
+
+  @override
+  String get clsDashYear => 'Année';
+
+  @override
+  String clsDashYearCurrent(String name) {
+    return '$name (en cours)';
+  }
+
+  @override
+  String clsDashSummary(int classes, int cycles, int average) {
+    String _temp0 = intl.Intl.pluralLogic(
+      classes,
+      locale: localeName,
+      other: '$classes classes',
+      one: '1 classe',
+      zero: '0 classe',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      cycles,
+      locale: localeName,
+      other: '$cycles cycles',
+      one: '1 cycle',
+      zero: '0 cycle',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      average,
+      locale: localeName,
+      other: '$average élèves',
+      one: '1 élève',
+      zero: '0 élève',
+    );
+    return '$_temp0 · $_temp1 · $_temp2 par classe en moyenne';
+  }
+
+  @override
+  String get clsDashFreshNow => 'À jour · à l’instant';
+
+  @override
+  String clsDashFreshMinutes(int n) {
+    return 'À jour · il y a $n min';
+  }
+
+  @override
+  String clsDashFreshHours(int n) {
+    return 'À jour · il y a $n h';
+  }
+
+  @override
+  String clsDashFreshOld(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'il y a $n jours',
+      one: 'il y a 1 jour',
+    );
+    return 'Dernière synchronisation · $_temp0';
+  }
+
+  @override
+  String clsDashKeptCopy(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Copie du $dateString';
+  }
+
+  @override
+  String get clsDashActives => 'Élèves actifs';
+
+  @override
+  String clsDashVsLastYear(String delta) {
+    return '$delta vs l’an dernier';
+  }
+
+  @override
+  String get clsDashStable => 'stable vs l’an dernier';
+
+  @override
+  String get clsDashYearClosed => 'année clôturée';
+
+  @override
+  String get clsDashGirls => 'Filles';
+
+  @override
+  String get clsDashBoys => 'Garçons';
+
+  @override
+  String clsDashShareOfActives(int n) {
+    return '$n % des actifs';
+  }
+
+  @override
+  String get clsDashInactives => 'Inactifs';
+
+  @override
+  String get clsDashSeeStudents => 'voir les élèves';
+
+  @override
+  String get clsDashNoInactive => 'aucun inactif';
+
+  @override
+  String get clsDashClasses => 'Classes';
+
+  @override
+  String clsDashInCycles(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'dans $n cycles',
+      one: 'dans 1 cycle',
+      zero: 'dans 0 cycle',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsDashCyclesTitle => 'Répartition par cycle';
+
+  @override
+  String get clsDashCyclesHint => 'Dépliez un cycle pour voir ses classes';
+
+  @override
+  String clsDashCycleMeta(int classes, int percent) {
+    String _temp0 = intl.Intl.pluralLogic(
+      classes,
+      locale: localeName,
+      other: '$classes classes',
+      one: '1 classe',
+    );
+    return '$_temp0 · $percent % des élèves';
+  }
+
+  @override
+  String clsDashGirlsShort(int n) {
+    return '$n F';
+  }
+
+  @override
+  String clsDashBoysShort(int n) {
+    return '$n G';
+  }
+
+  @override
+  String get clsDashGirlLetter => 'F';
+
+  @override
+  String get clsDashBoyLetter => 'G';
+
+  @override
+  String clsDashInactiveCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n inactifs',
+      one: '1 inactif',
+      zero: 'aucun inactif',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsDashSeeChart => 'Voir le graphique des niveaux';
+
+  @override
+  String get clsDashFilterTable => 'Filtrer le tableau sur ce cycle';
+
+  @override
+  String get clsDashCycleMaternelle => 'Maternelle';
+
+  @override
+  String get clsDashCyclePrimaire => 'Primaire';
+
+  @override
+  String get clsDashCycleCteb => 'CTEB';
+
+  @override
+  String get clsDashCycleHumanites => 'Humanités';
+
+  @override
+  String get clsDashCodeMaternelle => 'MAT';
+
+  @override
+  String get clsDashCodePrimaire => 'PRIM';
+
+  @override
+  String get clsDashCodeCteb => 'CTEB';
+
+  @override
+  String get clsDashCodeHumanites => 'HUM';
+
+  @override
+  String get clsDashLevelsTitle => 'Effectifs par niveau';
+
+  @override
+  String get clsDashLevelsHint =>
+      'Choisissez le cycle à afficher · touchez une barre pour ouvrir la classe';
+
+  @override
+  String get clsDashChartCycle => 'Cycle affiché';
+
+  @override
+  String clsDashAverage(String value) {
+    return 'moyenne $value';
+  }
+
+  @override
+  String clsDashBubble(int girls, int boys, int percent) {
+    return '$girls F · $boys G · $percent % filles';
+  }
+
+  @override
+  String clsDashGirlsPercent(int n) {
+    return '$n % F';
+  }
+
+  @override
+  String clsDashPercent(int n) {
+    return '$n %';
+  }
+
+  @override
+  String get clsDashStudents => 'Élèves';
+
+  @override
+  String clsDashDecimal(double value) {
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String valueString = valueNumberFormat.format(value);
+
+    return '$valueString';
+  }
+
+  @override
+  String get clsDashAveragePerClass => 'Moyenne par classe';
+
+  @override
+  String clsDashBarLabel(String name, int total, int girls, int boys) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total élèves',
+      one: '1 élève',
+      zero: 'aucun élève',
+    );
+    return '$name : $_temp0, $girls filles, $boys garçons';
+  }
+
+  @override
+  String get clsDashDetailTitle => 'Détail des classes';
+
+  @override
+  String clsDashDetailHint(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n classes',
+      one: '1 classe',
+      zero: '0 classe',
+    );
+    return '$_temp0 · triez en touchant une colonne';
+  }
+
+  @override
+  String clsDashDetailHintCycle(int n, String cycle) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n classes',
+      one: '1 classe',
+      zero: '0 classe',
+    );
+    return '$_temp0 · $cycle · triez en touchant une colonne';
+  }
+
+  @override
+  String clsDashDetailHintCards(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n classes',
+      one: '1 classe',
+      zero: '0 classe',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsDashAll => 'Tous';
+
+  @override
+  String get clsDashSearch => 'Rechercher une classe';
+
+  @override
+  String get clsDashSearchHint => 'Classe, code ou titulaire';
+
+  @override
+  String get clsDashSearchClear => 'Effacer la recherche';
+
+  @override
+  String get clsDashColClass => 'Classe';
+
+  @override
+  String get clsDashColCycle => 'Cycle';
+
+  @override
+  String get clsDashColLoad => 'Effectif';
+
+  @override
+  String get clsDashColSplit => 'Filles / garçons';
+
+  @override
+  String clsDashSortBy(String column) {
+    return 'Trier par $column';
+  }
+
+  @override
+  String get clsDashSort => 'Tri';
+
+  @override
+  String get clsDashSortReverse => 'Inverser l’ordre';
+
+  @override
+  String get clsDashNone => '—';
+
+  @override
+  String clsDashTotal(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n classes',
+      one: '1 classe',
+    );
+    return 'Total · $_temp0';
+  }
+
+  @override
+  String clsDashStudentCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n élèves',
+      one: '1 élève',
+      zero: '0 élève',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String clsDashRange(int first, int last, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total classes',
+      one: '1 classe',
+    );
+    return '$first–$last sur $_temp0';
+  }
+
+  @override
+  String get clsDashNoMatch => 'Aucune classe ne correspond à la recherche.';
+
+  @override
+  String clsDashSeeClass(String name) {
+    return 'Voir la classe $name';
+  }
+
+  @override
+  String clsDashTeacherMr(String name) {
+    return 'M. $name';
+  }
+
+  @override
+  String clsDashTeacherMrs(String name) {
+    return 'Mme $name';
+  }
+
+  @override
+  String get clsDashTeacherLabel => 'Titulaire : ';
+
+  @override
+  String get clsDashNoTeacher => 'pas encore nommé';
+
+  @override
+  String get clsDashActivesShort => 'Actifs';
+
+  @override
+  String clsDashOfGirls(int n) {
+    return '$n % de filles';
+  }
+
+  @override
+  String clsDashOfBoys(int n) {
+    return '$n % de garçons';
+  }
+
+  @override
+  String get clsDashSearchStudent => 'Rechercher un élève';
+
+  @override
+  String clsDashSince(String reason, DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$reason · depuis le $dateString';
+  }
+
+  @override
+  String get clsDashReasonUnknown => 'Motif non connu';
+
+  @override
+  String get clsDashClassNoInactive => 'Aucun élève inactif dans cette classe.';
+
+  @override
+  String get clsDashClassNoActive => 'Aucun élève dans cette classe.';
+
+  @override
+  String get clsDashNoStudentMatch => 'Aucun élève ne correspond.';
+
+  @override
+  String get clsDashPrevious => 'Classe précédente';
+
+  @override
+  String get clsDashNext => 'Classe suivante';
+
+  @override
+  String clsDashPosition(int index, int count) {
+    return '$index / $count';
+  }
+
+  @override
+  String get clsDashToDistribution => 'Répartition des élèves';
+
+  @override
+  String get clsDashToLists => 'Listes d’élèves';
+
+  @override
+  String get clsDashClose => 'Fermer';
+
+  @override
+  String get clsDashInactiveTitle => 'Élèves inactifs';
+
+  @override
+  String clsDashInactiveCountTitle(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n élèves inactifs',
+      one: '1 élève inactif',
+      zero: 'Aucun élève inactif',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String clsDashReasonChip(String reason, int n) {
+    return '$reason · $n';
+  }
+
+  @override
+  String get clsDashEmptyTitle => 'Aucune classe pour cette année';
+
+  @override
+  String get clsDashEmptyBody =>
+      'Les classes apparaissent ici dès qu’elles sont créées dans Configuration et que les élèves y sont répartis.';
+
+  @override
+  String get clsDashLoading => 'Chargement du tableau de bord des classes';
+
+  @override
+  String get clsDashErrorNetworkTitle => 'Pas de connexion';
+
+  @override
+  String get clsDashErrorNetwork =>
+      'Les effectifs n’ont pas encore été téléchargés sur cet appareil. Connectez-le une première fois.';
+
+  @override
+  String get clsDashErrorUnauthorizedTitle => 'Session expirée';
+
+  @override
+  String get clsDashErrorUnauthorized =>
+      'Votre session a expiré. Reconnectez-vous pour consulter les classes.';
+
+  @override
+  String get clsDashErrorForbiddenTitle => 'Accès refusé';
+
+  @override
+  String get clsDashErrorForbidden =>
+      'Votre profil ne permet pas de consulter le tableau de bord des classes.';
+
+  @override
+  String get clsDashErrorServerTitle => 'Erreur du serveur';
+
+  @override
+  String get clsDashErrorServer =>
+      'Le serveur n’a pas pu renvoyer les effectifs. Réessayez dans un instant.';
+
+  @override
+  String get clsDashRetry => 'Réessayer';
+
+  @override
+  String get clsDashContactAdmin => 'Contacter l’administrateur';
+
+  @override
+  String get clsDashReconnect => 'Se reconnecter';
+
+  @override
+  String clsDashIncident(String code) {
+    return 'Code incident : $code';
+  }
+
+  @override
   String get offlineQueuedGeneric =>
       'Enregistré — en attente de synchronisation';
 
@@ -15812,11 +16335,11 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$count élèves de ces classes ont un mouvement qui n\'est pas encore envoyé.',
+          'Téléchargement retenu : $count élèves de ces classes attendent encore que leur changement de classe parte au serveur.',
       one:
-          '1 élève de ces classes a un mouvement qui n\'est pas encore envoyé.',
+          'Téléchargement retenu : 1 élève de ces classes attend encore que son changement de classe parte au serveur.',
     );
-    return '$_temp0 Réessayez dans un instant : la liste imprimée doit dire ce que montre l\'écran.';
+    return '$_temp0 Le document sera possible dès que ce sera fait : il doit dire ce que montre l\'écran.';
   }
 
   @override

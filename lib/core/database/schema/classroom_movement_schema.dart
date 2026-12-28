@@ -34,6 +34,8 @@ const TableSchema classroomMovementsTable = TableSchema(
   createIndexSql: [
     'CREATE INDEX idx_classroom_movements_level '
         'ON classroom_movements(academic_year_id, school_level_id, moved_at)',
+    'CREATE INDEX idx_classroom_movements_reverts '
+        'ON classroom_movements(reverts_id)',
   ],
 );
 

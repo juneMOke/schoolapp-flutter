@@ -48,6 +48,8 @@ abstract final class EnrollmentSuspensionSql {
       'FROM $transfersTable t WHERE t.student_id = cm.student_id '
       'AND t.academic_year_id = cm.academic_year_id '
       "AND t.sync_status = 'SYNCED' "
+      // Replacé depuis (réinscription) : le vieux transfert ne parle plus.
+      'AND t.transferred_at >= COALESCE(cm.placed_at, 0) '
       'ORDER BY t.transferred_at DESC LIMIT 1), cm.classroom_id) '
       "ORDER BY (cm.status = 'ACTIVE') DESC, cm.updated_at DESC LIMIT 1)";
 

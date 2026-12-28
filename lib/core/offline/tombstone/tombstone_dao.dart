@@ -126,7 +126,11 @@ class TombstoneDao {
       whereArgs: args,
       limit: 1,
     );
-    if (matched.isEmpty) return TombstoneApplyResult.none;
+    if (matched.isEmpty) {
+      // Rien ici, mais un module a pu mettre la ligne de côté.
+      await _hooks?.runMissing(tombstone.resource, tombstone.entityId);
+      return TombstoneApplyResult.none;
+    }
 
     final statusColumn = target.syncStatusColumn;
     if (statusColumn != null && matched.first[statusColumn] != kSyncedStatus) {

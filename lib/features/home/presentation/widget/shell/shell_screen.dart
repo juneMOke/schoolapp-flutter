@@ -18,10 +18,10 @@ import 'package:school_app_flutter/features/class_journal/presentation/pages/jou
 import 'package:school_app_flutter/features/class_journal/presentation/pages/journal_feature_scope.dart';
 import 'package:school_app_flutter/features/classes/presentation/lists/pages/class_lists_page.dart';
 import 'package:school_app_flutter/features/classes/presentation/context/classes_list_intent.dart';
+import 'package:school_app_flutter/features/classes/presentation/dashboard/pages/classes_dash_page.dart';
 import 'package:school_app_flutter/features/classes/presentation/pages/classes_feature_scope.dart';
 import 'package:school_app_flutter/features/classes/presentation/pages/classes_list_page.dart';
 import 'package:school_app_flutter/features/classes/presentation/pages/classes_organisation_page.dart';
-import 'package:school_app_flutter/features/classes/presentation/pages/classes_stats_dashboard_page.dart';
 import 'package:school_app_flutter/features/communication/presentation/pages/announcement_templates_page.dart';
 import 'package:school_app_flutter/features/communication/presentation/pages/announcements_page.dart';
 import 'package:school_app_flutter/features/configuration/presentation/pages/configuration_settings_page.dart';
@@ -250,7 +250,7 @@ class ShellScreen extends StatelessWidget {
       case MenuConstants.classesDashboardId:
         return const ClassesFeatureScope(
           key: ValueKey(MenuConstants.classesDashboardId),
-          child: ClassesStatsDashboardPage(),
+          child: ClassesDashPage(),
         );
       case MenuConstants.organisationId:
         return const ClassesFeatureScope(
