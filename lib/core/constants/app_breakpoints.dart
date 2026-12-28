@@ -546,4 +546,24 @@ class AppBreakpoints {
   /// RH · Présences ▸ Fiche individuelle : sous 900 de fenêtre, le tableau
   /// devient des cartes, les tuiles défilent et l'année montre cinq mois.
   static const double hrPresFileNarrowMax = 900.0;
+
+  /// Répartition des élèves — largeurs reçues par les blocs : quatre tuiles
+  /// sur une ligne, trois puis quatre cartes de niveaux, trois colonnes de
+  /// classes, deux colonnes.
+  static const double clsRepTilesRowMin = 700.0;
+  static const double clsRepCardsTwoMin = 600.0;
+  static const double clsRepCardsThreeMin = 900.0;
+  static const double clsRepCardsFourMin = 1122.0;
+  static const double clsRepColumnsTwoMin = 560.0;
+  static const double clsRepColumnsThreeMin = 960.0;
+
+  /// Sous cette largeur, le sexe passe sur l'avatar pour laisser le nom entier.
+  static const double clsRepStudentWideMin = 340.0;
+
+  /// Classes ▸ Tableau de bord : sous cette fenêtre, le tableau perd Cycle et
+  /// Inactifs (spec v2, §4.1).
+  static const double clsDashTableFullMin = 1000.0;
+
+  /// Les cinq tuiles tiennent sur une ligne dès cette largeur de bandeau.
+  static const double clsDashTilesOneRowMin = 860.0;
 }

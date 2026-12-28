@@ -62,6 +62,7 @@ import 'package:school_app_flutter/core/di/offline_modules/boutique_offline_di.d
 import 'package:school_app_flutter/core/di/offline_modules/staff_offline_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/enrollment_level_correction_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/enrollment_dossier_di.dart';
+import 'package:school_app_flutter/core/di/offline_modules/classes_v2_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/enrollment_suspension_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/student_identity_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/student_photo_di.dart';
@@ -393,6 +394,7 @@ void registerOfflineModules(GetIt getIt) {
   registerDocumentsOffline(getIt); // Éditique — cache de restitution (ADR-012)
   registerStudentPhoto(getIt); // Photo de l'élève — après l'inscription
   registerEnrollmentSuspension(getIt); // Désactivation — après les classes
+  registerClassesV2(getIt); // Classes v2 — après la désactivation
   registerRecouvrementFollowUp(
     getIt,
   ); // Renvois et promesses — après l'inscription

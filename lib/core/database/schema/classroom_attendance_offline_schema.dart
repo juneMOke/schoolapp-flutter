@@ -1,4 +1,5 @@
 import 'package:school_app_flutter/core/database/table_schema.dart';
+import 'package:school_app_flutter/core/database/schema/classroom_movement_schema.dart';
 import 'package:school_app_flutter/core/database/schema/student_attendance_v2_schema.dart';
 
 /// Contribution de schéma de la branche offline **Classe + Présence/Discipline**.
@@ -42,6 +43,7 @@ const TableSchema refClassroomsTable = TableSchema(
       teacher_first_name TEXT,
       teacher_last_name TEXT,
       teacher_middle_name TEXT,
+      teacher_sex TEXT,
       total_count INTEGER NOT NULL DEFAULT 0,
       female_count INTEGER NOT NULL DEFAULT 0,
       male_count INTEGER NOT NULL DEFAULT 0,
@@ -56,8 +58,19 @@ const TableSchema refClassroomsTable = TableSchema(
   ],
 );
 
+/// v217 : la classe d'un élève se lit par élève ; sans cet index, chaque élève
+/// d'un lot parcourt toute l'année. Écrit SANS `IF NOT EXISTS` : les paliers
+/// hérités l'ajoutent eux-mêmes, deux fois serait une erreur de syntaxe.
+const String kRefMembersStudentIndexSql =
+    'CREATE INDEX idx_ref_members_student '
+    'ON ref_classroom_members(student_id, academic_year_id)';
+
 /// `ref_classroom_members` — roster nominatif dénormalisé (CF1). Produit par
 /// Classe, consommé par Présence (roster local partagé). `status` filtre l'ACTIVE.
+///
+/// v217 : `movement_id` marque une ligne **provisoire**, le premier placement
+/// d'un élève que le serveur n'a pas encore accepté. Le tirage n'en écrit
+/// jamais.
 const TableSchema refClassroomMembersTable = TableSchema(
   name: 'ref_classroom_members',
   createTableSql: '''
@@ -71,6 +84,10 @@ const TableSchema refClassroomMembersTable = TableSchema(
       student_middle_name TEXT,
       student_gender TEXT NOT NULL DEFAULT 'OTHER',
       status TEXT NOT NULL DEFAULT 'ACTIVE',
+      placement TEXT,
+      placed_at INTEGER,
+      annual_matriculation_number TEXT,
+      movement_id TEXT,
       version INTEGER,
       updated_at INTEGER,
       synced_at INTEGER
@@ -81,6 +98,7 @@ const TableSchema refClassroomMembersTable = TableSchema(
         'ON ref_classroom_members(classroom_id, status)',
     'CREATE INDEX idx_ref_members_year '
         'ON ref_classroom_members(academic_year_id)',
+    kRefMembersStudentIndexSql,
   ],
 );
 
@@ -108,6 +126,7 @@ const TableSchema classroomTransfersTable = TableSchema(
       transferred_at INTEGER NOT NULL,
       transferred_by TEXT,
       reason TEXT,
+      movement_id TEXT,
       sync_status TEXT NOT NULL DEFAULT 'PENDING_SYNC',
       server_updated_at INTEGER,
       synced_at INTEGER
@@ -270,6 +289,7 @@ const List<TableSchema> classroomAttendanceOfflineTables = [
   refClassroomsTable,
   refClassroomMembersTable,
   classroomTransfersTable,
+  ...classroomMovementTables,
   attendanceSessionsTable,
   attendanceRecordsTable,
   ...studentAttendanceV2Tables,

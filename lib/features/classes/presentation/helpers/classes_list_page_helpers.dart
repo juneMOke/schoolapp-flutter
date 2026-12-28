@@ -4,7 +4,6 @@ import 'package:school_app_flutter/features/academic_year/presentation/bloc/acad
 import 'package:school_app_flutter/features/classes/domain/entities/classroom_member.dart';
 import 'package:school_app_flutter/features/classes/domain/entities/offline/offline_classroom.dart';
 import 'package:school_app_flutter/features/classes/presentation/bloc/classroom_state.dart';
-import 'package:school_app_flutter/features/classes/presentation/helpers/classes_organisation_page_helpers.dart';
 import 'package:school_app_flutter/features/classes/presentation/widgets/classes_list_models.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/school_level_group_bundle.dart';
 import 'package:school_app_flutter/features/enrollment/offline/presentation/bloc/enrollment_local_list_bloc.dart';
@@ -84,10 +83,19 @@ class ClassesListPageHelpers {
   static String mapClassroomErrorToMessage(
     AppLocalizations l10n,
     ClassroomErrorType errorType,
-  ) => ClassesOrganisationPageHelpers.mapClassroomErrorToMessage(
-    l10n,
-    errorType,
-  );
+  ) => switch (errorType) {
+    ClassroomErrorType.network => l10n.classesOrganisationErrorNetwork,
+    ClassroomErrorType.notFound => l10n.classesOrganisationErrorNotFound,
+    ClassroomErrorType.validation => l10n.classesOrganisationErrorValidation,
+    ClassroomErrorType.unauthorized =>
+      l10n.classesOrganisationErrorUnauthorized,
+    ClassroomErrorType.invalidCredentials =>
+      l10n.classesOrganisationErrorInvalidCredentials,
+    ClassroomErrorType.server => l10n.classesOrganisationErrorServer,
+    ClassroomErrorType.storage => l10n.classesOrganisationErrorStorage,
+    ClassroomErrorType.auth => l10n.classesOrganisationErrorAuth,
+    _ => l10n.classesOrganisationErrorUnknown,
+  };
 
   static bool isSearching({
     required EnrollmentLocalListState enrollmentState,

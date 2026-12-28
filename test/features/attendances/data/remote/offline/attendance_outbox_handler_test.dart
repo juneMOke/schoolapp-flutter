@@ -46,10 +46,13 @@ void main() {
   List<String>? probedStudentIds;
   String? probedAcademicYearId;
 
+  late Set<String> strangers;
+
   setUp(() {
     api = MockAttendanceSyncApi();
     local = MockAttendanceLocalDataSource();
     pendingTransfers = <String>{};
+    strangers = <String>{};
     probedStudentIds = null;
     probedAcademicYearId = null;
     handler = AttendanceOutboxHandler(
@@ -61,6 +64,7 @@ void main() {
         probedAcademicYearId = academicYearId;
         return pendingTransfers;
       },
+      outsideRoster: (_, _, _) async => strangers,
       now: () => 7000,
     );
   });
@@ -121,6 +125,7 @@ void main() {
       localDataSource: local,
       requiredAuth: auth,
       pendingTransfers: (_, _) async => pendingTransfers,
+      outsideRoster: (_, _, _) async => strangers,
       currentUser: ctx,
       now: () => 7000,
     );
@@ -340,6 +345,7 @@ void main() {
         localDataSource: local,
         requiredAuth: auth,
         pendingTransfers: (_, _) async => pendingTransfers,
+        outsideRoster: (_, _, _) async => strangers,
         syncMeta: syncMeta,
         now: () => 7000,
       );
@@ -607,6 +613,53 @@ void main() {
 
         expect(await adoptedToken(), epochOf('2026-06-15T11:00:00.000Z'));
       });
+    },
+  );
+
+  test(
+    'la marque d’un élève sorti de la classe ne perd pas la journée',
+    () async {
+      strangers = {'s1'};
+      when(
+        () => local.dropMarks(
+          classroomId: any(named: 'classroomId'),
+          dateStr: any(named: 'dateStr'),
+          academicYearId: any(named: 'academicYearId'),
+          studentIds: any(named: 'studentIds'),
+        ),
+      ).thenAnswer((_) async {});
+      when(
+        () => api.submitAttendance(any(), any()),
+      ).thenAnswer((_) async => response());
+      when(
+        () => local.markDaySynced(
+          classroomId: any(named: 'classroomId'),
+          dateStr: any(named: 'dateStr'),
+          academicYearId: any(named: 'academicYearId'),
+          syncedAt: any(named: 'syncedAt'),
+          serverUpdatedAt: any(named: 'serverUpdatedAt'),
+          expectedCount: any(named: 'expectedCount'),
+        ),
+      ).thenAnswer((_) async {});
+
+      final result = await handler.dispatch(entry());
+
+      expect(result.outcome, OutboxDispatchOutcome.acked);
+      final sent =
+          verify(
+                () => api.submitAttendance(any(), captureAny()),
+              ).captured.single
+              as AttendanceAggregateRequestModel;
+      expect(sent.absences, isEmpty);
+      expect(sent.session, aggregate.session);
+      verify(
+        () => local.dropMarks(
+          classroomId: 'c1',
+          dateStr: '2026-06-15',
+          academicYearId: 'year-1',
+          studentIds: {'s1'},
+        ),
+      ).called(1);
     },
   );
 }

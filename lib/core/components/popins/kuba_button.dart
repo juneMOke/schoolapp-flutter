@@ -37,6 +37,7 @@ class KubaButton extends StatelessWidget {
   /// de l'encaissement). Faux par défaut.
   final bool fadedWhenDisabled;
   final VoidCallback? onPressed;
+  final FocusNode? focusNode;
 
   const KubaButton({
     super.key,
@@ -50,6 +51,7 @@ class KubaButton extends StatelessWidget {
     this.quietWhenDisabled = false,
     this.fadedWhenDisabled = false,
     required this.onPressed,
+    this.focusNode,
   });
 
   @override
@@ -70,6 +72,7 @@ class KubaButton extends StatelessWidget {
     };
     return FilledButton(
       onPressed: busy ? null : onPressed,
+      focusNode: focusNode,
       style: FilledButton.styleFrom(
         backgroundColor: fill,
         foregroundColor: ink,

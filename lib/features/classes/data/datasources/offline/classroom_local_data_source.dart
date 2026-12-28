@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/features/classes/data/datasources/offline/composed_classroom_sql.dart';
+import 'package:school_app_flutter/core/helpers/person_name_comparator.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 import 'package:school_app_flutter/core/database/projections/enrollment_suspension_sql.dart';
 import 'package:school_app_flutter/core/offline/db_batching.dart';
@@ -5,6 +7,7 @@ import 'package:school_app_flutter/core/offline/outbox_dao.dart';
 import 'package:school_app_flutter/core/offline/outbox_entry.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/classes/data/models/offline/classroom_dto.dart';
+import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_sql.dart';
 import 'package:school_app_flutter/features/classes/data/models/offline/classroom_member_dto.dart';
 import 'package:school_app_flutter/features/classes/data/models/offline/classroom_transfer_ack.dart';
 import 'package:school_app_flutter/features/classes/data/models/offline/classroom_transfer_pull_models.dart';
@@ -26,16 +29,7 @@ class ClassroomLocalDataSource {
   /// Classe courante COMPOSÉE d'un élève : le dernier transfert local **non
   /// synchronisé** gagne, sinon le miroir. Sous-requête corrélée (année portée
   /// par la ligne membre `m`), réutilisée par le roster et son flag pending.
-  static const String _composedClassroomExpr =
-      '''
-    COALESCE(
-      (SELECT t.to_classroom_id FROM $transfersTable t
-         WHERE t.student_id = m.student_id
-           AND t.academic_year_id = m.academic_year_id
-           AND t.sync_status <> 'SYNCED'
-         ORDER BY t.transferred_at DESC LIMIT 1),
-      m.classroom_id
-    )''';
+  static final String _composedClassroomExpr = composedClassroomSql('m');
 
   /// `1` si l'élève a un transfert local non synchronisé (⇒ il est dans la
   /// classe consultée VIA ce transfert : la pastille pending s'affiche).
@@ -47,11 +41,6 @@ class ClassroomLocalDataSource {
          AND t.academic_year_id = m.academic_year_id
          AND t.sync_status <> 'SYNCED'
     ) AS has_pending_transfer''';
-
-  static const String _rosterOrderBy =
-      'student_last_name COLLATE NOCASE ASC, '
-      'student_middle_name COLLATE NOCASE ASC, '
-      'student_first_name COLLATE NOCASE ASC';
 
   /// Upsert transactionnel (par lots) d'une page de classes pullées (CF2, flux
   /// `classrooms` — indépendant du roster). `synced_at` posé sur chaque ligne
@@ -89,15 +78,26 @@ class ClassroomLocalDataSource {
       _db,
       members,
       apply: (txn, chunk) async {
-        final batch = txn.batch();
-        for (final m in chunk) {
-          batch.insert(
-            membersTable,
-            m.toMap(syncedAt: syncedAt),
-            conflictAlgorithm: ConflictAlgorithm.replace,
-          );
+        // Un mouvement de ce poste qui attend encore a pu poser une ligne
+        // provisoire, ou retirer un élève : la page ne l'écrase pas.
+        if (await ClassroomMovementSql.hasPending(txn)) {
+          for (final m in chunk) {
+            await ClassroomMovementSql.putMember(
+              txn,
+              m.toMap(syncedAt: syncedAt),
+            );
+          }
+        } else {
+          final batch = txn.batch();
+          for (final m in chunk) {
+            batch.insert(
+              membersTable,
+              m.toMap(syncedAt: syncedAt),
+              conflictAlgorithm: ConflictAlgorithm.replace,
+            );
+          }
+          await batch.commit(noResult: true);
         }
-        await batch.commit(noResult: true);
         // Le `REPLACE` vient d'écraser le statut : une désactivation posée
         // hors ligne et pas encore envoyée le reprend.
         await EnrollmentSuspensionSql.reapplyAfterMemberPull(
@@ -149,12 +149,23 @@ class ClassroomLocalDataSource {
     final rows = await _db.rawQuery(
       'SELECT m.*, $_hasPendingExpr '
       'FROM $membersTable m '
-      "WHERE m.status = 'ACTIVE' AND $_composedClassroomExpr = ? "
-      'ORDER BY $_rosterOrderBy',
+      "WHERE m.status = 'ACTIVE' AND $_composedClassroomExpr = ?",
       [classroomId],
     );
-    return rows.map(ClassroomMemberDto.fromMap).toList(growable: false);
+    return _inOrder(rows);
   }
+
+  /// L'ordre des trois onglets et des documents : SQLite ne sait pas replier
+  /// les accents, « ÉMILE » passerait après « ZOLA ».
+  static List<ClassroomMemberDto> _inOrder(List<Map<String, Object?>> rows) =>
+      rows.map(ClassroomMemberDto.fromMap).toList()..sort(
+        PersonNameComparator.by(
+          lastName: (m) => m.studentLastName,
+          surname: (m) => m.studentMiddleName,
+          firstName: (m) => m.studentFirstName,
+          id: (m) => m.studentId,
+        ),
+      );
 
   /// Recherche locale dans le roster ACTIVE composé (CF3) : filtre nom /
   /// post-nom / prénom, insensible à la casse — reproduit `members/search` sans
@@ -172,11 +183,10 @@ class ClassroomLocalDataSource {
       "WHERE m.status = 'ACTIVE' AND $_composedClassroomExpr = ? AND ("
       'LOWER(m.student_first_name) LIKE ? OR '
       'LOWER(m.student_last_name) LIKE ? OR '
-      'LOWER(m.student_middle_name) LIKE ?) '
-      'ORDER BY $_rosterOrderBy',
+      'LOWER(m.student_middle_name) LIKE ?)',
       [classroomId, like, like, like],
     );
-    return rows.map(ClassroomMemberDto.fromMap).toList(growable: false);
+    return _inOrder(rows);
   }
 
   /// Écrit l'événement de transfert **et** enfile l'outbox dans **une**
@@ -314,6 +324,33 @@ class ClassroomLocalDataSource {
     });
   }
 
+  /// Retire un transfert que le serveur a refusé : resté non synchronisé, il
+  /// masquerait la vraie classe à chaque lecture.
+  Future<void> discardRefusedTransfer(String transferId) => _db.delete(
+    transfersTable,
+    where: 'id = ? AND sync_status <> ?',
+    whereArgs: [transferId, SyncState.synced.dbValue],
+  );
+
+  /// Parmi [studentIds], ceux que l'effectif de [classroomId] ne porte pas,
+  /// actifs ou non : le serveur refuserait l'appel entier pour un seul. Vide si
+  /// l'effectif n'est pas sur la tablette — rien ne permet alors de juger.
+  Future<Set<String>> studentsOutsideClassroom({
+    required String classroomId,
+    required String academicYearId,
+    required List<String> studentIds,
+  }) async {
+    final rows = await _db.query(
+      membersTable,
+      columns: ['student_id'],
+      where: 'classroom_id = ? AND academic_year_id = ?',
+      whereArgs: [classroomId, academicYearId],
+    );
+    if (rows.isEmpty) return const {};
+    final inside = {for (final r in rows) r['student_id']! as String};
+    return studentIds.toSet().difference(inside);
+  }
+
   /// Classe courante **composée** d'un élève (CF3/CF4, cf. [_composedClassroomExpr])
   /// pour une année : un transfert local non synchronisé gagne, sinon le
   /// miroir. `null` si l'élève n'a pas (encore) de ligne membre locale pour
@@ -362,8 +399,8 @@ class ClassroomLocalDataSource {
     return rows.first['classroom_id'] as String?;
   }
 
-  /// Parmi [studentIds], ceux dont un transfert de classe local n'est **pas
-  /// encore synchronisé** pour [academicYearId].
+  /// Parmi [studentIds], ceux dont un transfert ou un placement local n'est
+  /// **pas encore synchronisé** pour [academicYearId].
   ///
   /// Sert la garde de push CLASSE → PRÉSENCE. Le roster que lit l'appel est
   /// COMPOSÉ (cf. [_composedClassroomExpr]) : un élève déjà déplacé en local
@@ -392,7 +429,15 @@ class ClassroomLocalDataSource {
         'AND student_id IN (${List.filled(chunk.length, '?').join(',')})',
         [academicYearId, SyncState.synced.dbValue, ...chunk],
       );
-      pending.addAll(rows.map((r) => r['student_id'] as String));
+      pending
+        ..addAll(rows.map((r) => r['student_id'] as String))
+        ..addAll(
+          await ClassroomMovementSql.studentsAwaiting(
+            _db,
+            academicYearId,
+            chunk,
+          ),
+        );
     }
     return pending;
   }

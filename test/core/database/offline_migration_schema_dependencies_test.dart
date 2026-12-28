@@ -95,4 +95,15 @@ void main() {
     final names = buildOfflineSchema().map((t) => t.name).toList();
     expect(names.toSet(), hasLength(names.length));
   });
+
+  test('aucun index du schéma ne porte déjà `IF NOT EXISTS`', () {
+    // Les paliers hérités l'ajoutent : écrit deux fois, SQLite refuse et la
+    // base d'une vieille tablette ne monte plus.
+    final written = [
+      for (final table in buildOfflineSchema())
+        for (final sql in table.createIndexSql)
+          if (sql.contains('IF NOT EXISTS')) sql,
+    ];
+    expect(written, isEmpty);
+  });
 }
