@@ -25820,11 +25820,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String schoolCalendarCounts(int national, int school) {
-    return '$national national · $school school';
-  }
-
-  @override
   String get schoolCalendarCurrentYear => 'Current year';
 
   @override
@@ -26843,6 +26838,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get agdYearPdfDraft => 'Draft: not published';
+
+  @override
+  String get agdYearNotifyFamilies => 'Notify families';
+
+  @override
+  String agdYearNoticeTitle(String year) {
+    return 'School calendar $year';
+  }
+
+  @override
+  String agdYearNoticePublished(String year, String start, String end) {
+    return 'The $year school calendar is published. The year runs from $start to $end.';
+  }
+
+  @override
+  String agdYearNoticeRange(String start, String end) {
+    return 'from $start to $end';
+  }
+
+  @override
+  String agdYearNoticeEvent(String title, String dates) {
+    return 'School calendar: “$title”, $dates.';
+  }
+
+  @override
+  String agdYearNoticeDeleted(String title, String dates) {
+    return '“$title”, $dates, is no longer on the school calendar.';
+  }
 
   @override
   String get agdYearPdfDraftStamp => 'DRAFT';

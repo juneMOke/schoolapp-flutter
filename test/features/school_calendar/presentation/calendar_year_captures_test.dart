@@ -10,7 +10,7 @@ import 'calendar_year_host.dart';
 import 'fake_calendar_repository.dart';
 
 /// Les captures de l'écran « Calendrier d'une année » (`--dart-define=
-/// CAPTURES=<dossier>`) ; sans dossier, elles vérifient que rien ne déborde.
+/// CAPTURES=[dossier]`) ; sans dossier, elles vérifient que rien ne déborde.
 void main() {
   Future<SchoolCalendarCubit> show(
     WidgetTester tester,

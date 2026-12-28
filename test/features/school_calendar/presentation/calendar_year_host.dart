@@ -23,6 +23,7 @@ const kDirector = CalendarRights(
     CalendarNature.schoolLife,
   },
   canPublish: true,
+  canAnnounce: true,
 );
 
 /// Conseiller pédagogique : interrogations et examens, sans publication.
@@ -30,10 +31,19 @@ const kAdvisor = CalendarRights(
   writableNatures: {CalendarNature.assessment, CalendarNature.exam},
 );
 
+/// Secrétariat : la vie de l'école seulement.
+const kSecretary = CalendarRights(writableNatures: {CalendarNature.schoolLife});
+
 const kTeacher = CalendarRights();
 
-Future<SchoolCalendarCubit> openYear(Calendar2026Repository repository) async {
-  final cubit = SchoolCalendarCubit(repository, schoolToday: () => kToday);
+Future<SchoolCalendarCubit> openYear(
+  Calendar2026Repository repository, {
+  DateTime? today,
+}) async {
+  final cubit = SchoolCalendarCubit(
+    repository,
+    schoolToday: () => today ?? kToday,
+  );
   await cubit.load();
   await cubit.open('2026-2027');
   return cubit;

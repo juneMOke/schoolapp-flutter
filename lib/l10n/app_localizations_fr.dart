@@ -26077,11 +26077,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String schoolCalendarCounts(int national, int school) {
-    return '$national nationaux · $school internes';
-  }
-
-  @override
   String get schoolCalendarCurrentYear => 'Année en cours';
 
   @override
@@ -27119,6 +27114,34 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get agdYearPdfDraft => 'Brouillon : version non publiée';
+
+  @override
+  String get agdYearNotifyFamilies => 'Prévenir les familles';
+
+  @override
+  String agdYearNoticeTitle(String year) {
+    return 'Calendrier scolaire $year';
+  }
+
+  @override
+  String agdYearNoticePublished(String year, String start, String end) {
+    return 'Le calendrier scolaire $year est publié. L\'année va du $start au $end.';
+  }
+
+  @override
+  String agdYearNoticeRange(String start, String end) {
+    return 'du $start au $end';
+  }
+
+  @override
+  String agdYearNoticeEvent(String title, String dates) {
+    return 'Calendrier scolaire : « $title », $dates.';
+  }
+
+  @override
+  String agdYearNoticeDeleted(String title, String dates) {
+    return '« $title », $dates, n\'est plus au calendrier scolaire.';
+  }
 
   @override
   String get agdYearPdfDraftStamp => 'BROUILLON';

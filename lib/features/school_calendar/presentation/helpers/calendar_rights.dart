@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:school_app_flutter/core/auth/module_access_registry.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
@@ -13,9 +14,13 @@ class CalendarRights {
   final Set<CalendarNature> writableNatures;
   final bool canPublish;
 
+  /// Envoyer un communiqué : « Prévenir les familles » (arbitrage 8).
+  final bool canAnnounce;
+
   const CalendarRights({
     this.writableNatures = const {},
     this.canPublish = false,
+    this.canAnnounce = false,
   });
 
   factory CalendarRights.of(BuildContext context) {
@@ -30,10 +35,17 @@ class CalendarRights {
         if (has(Perm.calendarLifeWrite)) CalendarNature.schoolLife,
       },
       canPublish: has(Perm.calendarPublish),
+      canAnnounce: PermissionGate.allowsAccess(
+        context,
+        kAnnouncementSendAccess,
+      ),
     );
   }
 
   bool get canWrite => writableNatures.isNotEmpty;
+
+  /// Un brouillon n'est servi qu'avec un droit d'écriture (K10).
+  bool get canSeeDrafts => canWrite || canPublish;
 
   /// Changer la nature exige le droit de l'ancienne et de la nouvelle : on ne
   /// modifie donc qu'un élément dont on tient la nature. Une période n'est

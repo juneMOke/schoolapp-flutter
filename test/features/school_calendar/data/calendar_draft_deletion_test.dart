@@ -126,6 +126,25 @@ void main() {
     expect(await db.query('school_calendar_events'), hasLength(2));
   });
 
+  test('publier : le refus nomme les événements hors de l’année', () async {
+    adapter
+      ..status = 422
+      ..body = {
+        'detailCode': 'CALENDAR_EVENTS_OUT_OF_YEAR',
+        'details': {
+          'eventIds': ['envoye'],
+        },
+      };
+    final failure = (await repository.publish(draft)).swap().toOption();
+    expect(
+      failure.toNullable(),
+      const CalendarRefusalFailure(
+        CalendarRefusal.eventsOutOfYear,
+        eventIds: ['envoye'],
+      ),
+    );
+  });
+
   test('un refus sans calendrier se montre, puis s’écarte', () async {
     await event('refuse', 'SYNC_ERROR');
     expect(await repository.orphanedRefusals(), isEmpty);

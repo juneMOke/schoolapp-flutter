@@ -1,4 +1,3 @@
-import 'package:school_app_flutter/features/school_calendar/domain/entities/school_calendar.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/dialogs/eteelo_adaptive_sheet.dart';
 import 'package:school_app_flutter/core/components/dialogs/eteelo_form_dialog.dart';
@@ -7,9 +6,11 @@ import 'package:school_app_flutter/core/widgets/app_confirmation_dialog.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_element.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
+import 'package:school_app_flutter/features/school_calendar/domain/entities/school_calendar.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/school_calendar_cubit.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/helpers/calendar_labels.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/helpers/calendar_rights.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/pages/calendar_announcement.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/pages/school_calendar_replace_actions.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/overlays/calendar_online_dialogs.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/overlays/element_detail_sheet.dart';
@@ -108,13 +109,13 @@ class SchoolCalendarPageActions {
     if (!context.mounted) return;
     result.fold(
       (f) => AppSnackBar.showError(context, CalendarLabels.failure(_l10n, f)),
-      (_) => AppSnackBar.showSuccess(
-        context,
+      (_) => changed(
         element == null
             ? _l10n.schoolCalendarSnackAdded(
                 CalendarLabels.dates(context, saved, year: true),
               )
             : _l10n.schoolCalendarSnackEdited,
+        saved,
       ),
     );
   }
@@ -139,7 +140,7 @@ class SchoolCalendarPageActions {
     if (!context.mounted) return;
     result.fold(
       (f) => AppSnackBar.showError(context, CalendarLabels.failure(_l10n, f)),
-      (_) => AppSnackBar.showSuccess(context, _l10n.schoolCalendarSnackDeleted),
+      (_) => changed(_l10n.schoolCalendarSnackDeleted, element, deleted: true),
     );
   }
 

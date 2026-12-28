@@ -39644,12 +39644,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 to check} other{{count} to check}}'**
   String schoolCalendarToVerifyCount(int count);
 
-  /// No description provided for @schoolCalendarCounts.
-  ///
-  /// In en, this message translates to:
-  /// **'{national} national · {school} school'**
-  String schoolCalendarCounts(int national, int school);
-
   /// No description provided for @schoolCalendarCurrentYear.
   ///
   /// In en, this message translates to:
@@ -40890,6 +40884,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Draft: not published'**
   String get agdYearPdfDraft;
+
+  /// No description provided for @agdYearNotifyFamilies.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify families'**
+  String get agdYearNotifyFamilies;
+
+  /// No description provided for @agdYearNoticeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'School calendar {year}'**
+  String agdYearNoticeTitle(String year);
+
+  /// No description provided for @agdYearNoticePublished.
+  ///
+  /// In en, this message translates to:
+  /// **'The {year} school calendar is published. The year runs from {start} to {end}.'**
+  String agdYearNoticePublished(String year, String start, String end);
+
+  /// No description provided for @agdYearNoticeRange.
+  ///
+  /// In en, this message translates to:
+  /// **'from {start} to {end}'**
+  String agdYearNoticeRange(String start, String end);
+
+  /// No description provided for @agdYearNoticeEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'School calendar: “{title}”, {dates}.'**
+  String agdYearNoticeEvent(String title, String dates);
+
+  /// No description provided for @agdYearNoticeDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'“{title}”, {dates}, is no longer on the school calendar.'**
+  String agdYearNoticeDeleted(String title, String dates);
 
   /// No description provided for @agdYearPdfDraftStamp.
   ///

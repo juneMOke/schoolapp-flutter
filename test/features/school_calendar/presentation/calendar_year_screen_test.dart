@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_refusal.dart';
+import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_scope_options.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/school_calendar_cubit.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/school_calendar_state.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/helpers/calendar_rights.dart';
@@ -29,8 +30,12 @@ void main() {
     double textScale = 1,
     bool online = true,
     CalendarView view = CalendarView.month,
+    DateTime? today,
   }) async {
-    final cubit = await openYear(repository ?? Calendar2026Repository());
+    final cubit = await openYear(
+      repository ?? Calendar2026Repository(),
+      today: today,
+    );
     cubit.setView(view);
     addTearDown(cubit.close);
     await CaptureBench.pump(
@@ -89,7 +94,7 @@ void main() {
     });
   });
 
-  testWidgets('deux rythmes : le choix paraît, et tout suit (AN22)', (
+  testWidgets('deux rythmes : le choix paraît, et tout suit (AN23)', (
     tester,
   ) async {
     await show(tester);
@@ -207,6 +212,39 @@ void main() {
       expect(form.natures, {CalendarNature.assessment, CalendarNature.exam});
     });
 
+    testWidgets('secrétariat : la vie de l’école seule (DR1)', (tester) async {
+      await show(tester, rights: kSecretary, view: CalendarView.list);
+      await tester.tap(find.text('Interrogations P2'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ElementDetailSheet), findsOneWidget);
+      expect(find.text('Modifier'), findsNothing);
+      expect(find.text('Supprimer'), findsNothing);
+      await tester.tap(find.text('Fermer'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Assemblée générale'));
+      await tester.pumpAndSettle();
+      expect(find.text('Modifier'), findsOneWidget);
+      expect(find.text('Supprimer'), findsOneWidget);
+    });
+
+    testWidgets('archivé : consultation seule, l’impression reste (AN18)', (
+      tester,
+    ) async {
+      await show(tester, today: d(2027, 10, 1), view: CalendarView.list);
+      expect(
+        find.text('Calendrier archivé : consultation seule.'),
+        findsOneWidget,
+      );
+      expect(button('Ajouter'), findsNothing);
+      expect(button('Publier'), findsNothing);
+      expect(button('Imprimer'), findsOneWidget);
+      await tester.tap(find.text('Assemblée générale'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ElementDetailSheet), findsOneWidget);
+      expect(find.text('Modifier'), findsNothing);
+      expect(find.text('Supprimer'), findsNothing);
+    });
+
     testWidgets('brouillon : Dupliquer absent, Imprimer présent', (
       tester,
     ) async {
@@ -249,6 +287,48 @@ void main() {
     expect(repository.deleted.single.title, 'Assemblée générale');
   });
 
+  testWidgets('examen le seul jour de Noël : refusé, et dit pourquoi (AN11)', (
+    tester,
+  ) async {
+    Future<void> form(DateTime start, DateTime end) async {
+      await CaptureBench.pump(
+        tester,
+        Scaffold(
+          body: EventFormDialog(
+            newId: 'n',
+            yearLabel: '2026-2027',
+            natures: const {CalendarNature.exam},
+            scopes: const CalendarScopeOptions(),
+            yearStart: d(2026, 9, 7),
+            yearEnd: d(2027, 7, 9),
+            nationalElements: kNational,
+            initial: event('Examen', CalendarNature.exam, start, end).element,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).first, 'Examen oral');
+      await tester.pumpAndSettle();
+    }
+
+    const refusal =
+        'Un examen ne peut pas tomber uniquement sur un jour férié national.';
+    await form(d(2026, 12, 25), d(2026, 12, 25));
+    expect(find.text(refusal), findsOneWidget);
+    expect(
+      tester.widget<EteeloButton>(button('Enregistrer')).onPressed,
+      isNull,
+    );
+    await tester.pumpWidget(const SizedBox());
+    // À cheval sur le férié : un avertissement, sans blocage.
+    await form(d(2026, 12, 24), d(2026, 12, 25));
+    expect(find.text(refusal), findsNothing);
+    expect(
+      tester.widget<EteeloButton>(button('Enregistrer')).onPressed,
+      isNotNull,
+    );
+  });
+
   group('publier', () {
     Finder confirm() => find.text('Publier').last;
 
@@ -266,7 +346,7 @@ void main() {
       expect(repository.published_, 0);
     });
 
-    testWidgets('événement hors du cadre : nommé avant l’envoi (AN21)', (
+    testWidgets('événement hors du cadre : nommé avant l’envoi (AN22)', (
       tester,
     ) async {
       final repository = Calendar2026Repository(
@@ -285,7 +365,7 @@ void main() {
       expect(repository.published_, 0);
     });
 
-    testWidgets('refus du serveur : la fenêtre revient et nomme (AN21)', (
+    testWidgets('refus du serveur : la fenêtre revient et nomme (AN22)', (
       tester,
     ) async {
       final repository = Calendar2026Repository(published: false)

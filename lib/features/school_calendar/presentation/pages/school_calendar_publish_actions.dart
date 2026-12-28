@@ -2,6 +2,7 @@ import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_refusal.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/school_calendar.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/helpers/calendar_labels.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/pages/calendar_announcement.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/pages/school_calendar_page_actions.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/overlays/publish_calendar_dialog.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -70,25 +71,31 @@ extension SchoolCalendarPublishActions on SchoolCalendarPageActions {
       source: source == null ? null : calendar,
     );
     if (!context.mounted) return;
-    await result.fold((failure) async {
-      if (failure is CalendarRefusalFailure) {
-        switch (failure.refusal) {
-          case CalendarRefusal.eventsOutOfYear when failure.eventIds.isNotEmpty:
-            return publish(
-              online: online,
-              source: source,
-              refusedIds: failure.eventIds,
-            );
-          case CalendarRefusal.changed:
-            return AppSnackBar.showError(context, l10n.agdYearPublishChanged);
-          default:
-            break;
+    await result.fold(
+      (failure) async {
+        if (failure is CalendarRefusalFailure) {
+          switch (failure.refusal) {
+            case CalendarRefusal.eventsOutOfYear
+                when failure.eventIds.isNotEmpty:
+              return publish(
+                online: online,
+                source: source,
+                refusedIds: failure.eventIds,
+              );
+            case CalendarRefusal.changed:
+              return AppSnackBar.showError(context, l10n.agdYearPublishChanged);
+            default:
+              break;
+          }
         }
-      }
-      AppSnackBar.showError(context, CalendarLabels.failure(l10n, failure));
-    }, (published) async => _published(l10n, published.yearLabel));
+        AppSnackBar.showError(context, CalendarLabels.failure(l10n, failure));
+      },
+      (published) async {
+        succeeded(
+          l10n.schoolCalendarSnackPublished(published.yearLabel),
+          CalendarAnnouncement.published(context, published),
+        );
+      },
+    );
   }
-
-  void _published(AppLocalizations l10n, String year) =>
-      AppSnackBar.showSuccess(context, l10n.schoolCalendarSnackPublished(year));
 }

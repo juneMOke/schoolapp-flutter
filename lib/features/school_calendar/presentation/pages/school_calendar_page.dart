@@ -1,24 +1,24 @@
-import 'package:school_app_flutter/features/school_calendar/presentation/widgets/calendar/calendar_actions_row.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/keyboard/page_action_shortcut.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
+import 'package:school_app_flutter/core/components/keyboard/page_action_shortcut.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/layout/page_content_width.dart';
 import 'package:school_app_flutter/core/navigation/screen_back_scope.dart';
-import 'package:school_app_flutter/features/school_calendar/presentation/pages/calendar_location.dart';
 import 'package:school_app_flutter/core/offline/online_only.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/widgets/app_page_background.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/school_calendar_cubit.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/school_calendar_state.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/helpers/calendar_rights.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/pages/calendar_location.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/pages/school_calendar_page_actions.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/pages/school_calendar_print.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/pages/school_calendar_publish_actions.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/widgets/calendar/calendar_actions_row.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/calendar/calendar_detail_skeleton.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/calendar/calendar_detail_view.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/list/calendars_list_header.dart';
@@ -51,14 +51,15 @@ class _Screen extends StatelessWidget {
     final cubit = context.read<SchoolCalendarCubit>();
     // Un envoi accusé SUPERSEDED : prévenir une fois (CAL-R16).
     return BlocConsumer<SchoolCalendarCubit, SchoolCalendarState>(
-      listenWhen: (a, b) => a.events != b.events,
-      listener: (context, _) => unawaited(
-        SchoolCalendarPageActions(
-          context,
-          cubit,
-          CalendarRights.of(context),
-        ).warnSuperseded(),
-      ),
+      listenWhen: (a, b) =>
+          a.events != b.events || a.calendar?.id != b.calendar?.id,
+      listener: (context, state) {
+        final rights = CalendarRights.of(context);
+        if (_isHidden(state, rights)) return cubit.closeCalendar();
+        unawaited(
+          SchoolCalendarPageActions(context, cubit, rights).warnSuperseded(),
+        );
+      },
       builder: (context, state) => CalendarLocation(
         state: state,
         cubit: cubit,
@@ -80,6 +81,11 @@ class _Screen extends StatelessWidget {
     );
   }
 
+  /// Un brouillon ouvert par l'adresse sans droit d'écriture : la base locale
+  /// d'une tablette partagée peut le contenir. L'année est introuvable.
+  static bool _isHidden(SchoolCalendarState state, CalendarRights rights) =>
+      state.calendar?.isPublished == false && !rights.canSeeDrafts;
+
   /// CAL-I20 au poste : F5 relit, Ctrl+N ajoute (un calendrier dans la
   /// liste, un événement dans un calendrier ouvert), Ctrl+P imprime.
   Widget _shortcuts(
@@ -90,7 +96,7 @@ class _Screen extends StatelessWidget {
   ) {
     final rights = CalendarRights.of(context);
     final actions = SchoolCalendarPageActions(context, cubit, rights);
-    final calendar = state.calendar;
+    final calendar = _isHidden(state, rights) ? null : state.calendar;
     final VoidCallback? create = switch (calendar) {
       null when rights.canPublish && online => () => unawaited(
         actions.create(),
@@ -157,7 +163,7 @@ class _Screen extends StatelessWidget {
           ),
         );
       case SchoolCalendarStatus.ready:
-        final calendar = state.calendar;
+        final calendar = _isHidden(state, rights) ? null : state.calendar;
         if (calendar == null) {
           return CalendarsListView(
             state: state,
@@ -168,7 +174,7 @@ class _Screen extends StatelessWidget {
             onOpen: (year) => unawaited(cubit.open(year)),
             onDuplicate: (c) => unawaited(actions.duplicate(source: c)),
             // Un brouillon n'est servi qu'avec un droit d'écriture (K10).
-            canSeeDrafts: rights.canWrite || rights.canPublish,
+            canSeeDrafts: rights.canSeeDrafts,
             canPublish: canCreate,
             onPublish: (c) =>
                 unawaited(actions.publish(online: online, source: c)),
