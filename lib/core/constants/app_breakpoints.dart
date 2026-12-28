@@ -546,4 +546,11 @@ class AppBreakpoints {
   /// RH · Présences ▸ Fiche individuelle : sous 900 de fenêtre, le tableau
   /// devient des cartes, les tuiles défilent et l'année montre cinq mois.
   static const double hrPresFileNarrowMax = 900.0;
+
+  /// Classes ▸ Tableau de bord : sous cette fenêtre, le tableau perd Cycle et
+  /// Inactifs (spec v2, §4.1).
+  static const double clsDashTableFullMin = 1000.0;
+
+  /// Les cinq tuiles tiennent sur une ligne dès cette largeur de bandeau.
+  static const double clsDashTilesOneRowMin = 860.0;
 }
