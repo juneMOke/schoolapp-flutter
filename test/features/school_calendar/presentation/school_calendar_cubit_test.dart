@@ -48,12 +48,11 @@ void main() {
   late FakeCalendarRepository repository;
   late SchoolCalendarCubit cubit;
 
+  late DateTime now;
   setUp(() async {
+    now = DateTime(2026, 6, 10, 23, 30);
     repository = FakeCalendarRepository();
-    cubit = SchoolCalendarCubit(
-      repository,
-      schoolToday: () => DateTime(2026, 6, 10, 23, 30),
-    );
+    cubit = SchoolCalendarCubit(repository, schoolToday: () => now);
     await cubit.load();
   });
   tearDown(() => cubit.close());
@@ -137,6 +136,13 @@ void main() {
         ..signal.add(null);
       await settle();
       expect(cubit.state.pendingCount, 0);
+    });
+
+    test('le lendemain, une relecture compte depuis le nouveau jour', () async {
+      await cubit.open('2025-2026');
+      now = DateTime(2026, 6, 11, 0, 5);
+      await cubit.load();
+      expect(cubit.state.today, d(2026, 6, 11));
     });
 
     test('après fermeture, un signal n’émet rien', () async {
