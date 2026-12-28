@@ -153,9 +153,11 @@ def an2(a):
     a.verifie(not any(lisse(t) in lit(a) for t in _nationaux(a, quoi="string_agg(i.title, '|')", si="i.nature = 'PUBLIC_HOLIDAY'").split("|")),
               "Un férié reste dans la liste.")
     a.format("poste")
+    a.toucher("Mois")  # dans la liste, chaque ligne redit sa nature : la légende ne s'y vise pas
     for puce in PUCES.values():
         if puce != "Fériés":
             _touche(a, puce)
+    a.toucher("Liste")
     montre(a, "Aucun élément ne correspond", "Réactivez des catégories dans la légende.")
 
 
@@ -186,7 +188,8 @@ def an4(a):
         "join app_user u on u.school_id = s.id where u.email like 'limites.%' and e.deleted_at is null and e.start_date = '2027-01-21'").splitlines()]
     a.verifie(len(titres) == 4, f"{len(titres)} éléments le 21 janvier en base")
     montre(a, "Congé du primaire")
-    x21, y21 = place(a, "21")
+    # Le 21 de la grille, pas celui du bandeau ni de la colonne du mois.
+    x21, y21 = next((l[0], l[1]) for l in a.lignes() if l[4].strip() == "21" and l[1] > 450 and l[0] < 1130)
     colonne = [l for l in a.lignes() if abs(l[0] - x21) < 170 and y21 < l[1] < y21 + 160]
     vus = [l for l in colonne if any(lisse(l[4])[:12] == t[:12] for t in titres)]
     bas = sorted((l[1], l[1] + l[3]) for l in vus)

@@ -27,12 +27,13 @@ def _avancement(a):
 
 def _menu(a, annee):
     """Ouvre le menu de la carte d'une année : le bouton suit son titre."""
-    montre(a, f"Calendrier {annee}")
-    lignes = [l for l in a.lignes() if lisse(l[4]).strip() in (annee, f"Calendrier {annee}")]
-    x, y, w, h, _ = lignes[-1]
-    droite = max(l[0] + l[2] for l in a.lignes() if abs(l[1] - y) < 260 and l[0] >= x)
-    for dx in range(0, 60, 12):  # le bouton n'a pas de texte : il est au bord droit de la carte
-        a.toucher_point(min(droite + dx, 1424), y + h // 2)
+    montre(a, annee)
+    lignes = a.lignes()
+    x, y, w, h, _ = [l for l in lignes if lisse(l[4]).strip() == annee][-1]
+    # Le bouton est une icône, au bord droit de la carte, à hauteur du titre.
+    icones = [l for l in lignes if len(l[4].strip()) == 1 and "\ue000" <= l[4].strip() <= "\uf8ff" and x + w < l[0] < x + 420 and abs(l[1] - y) < 40]
+    for l in sorted(icones, key=lambda l: -l[0]):
+        a.toucher_point(l[0] + l[2] // 2, l[1] + l[3] // 2)
         time.sleep(0.4)
         if any("Supprimer le brouillon" in t or "Dupliquer" in t for t in lit(a)[-4:]):
             return
@@ -99,7 +100,7 @@ def ca5(a):
     a.verifie(passes == "3", f"{passes} archives en base")
     montre(a, "Brouillon", "Cadre national attendu", f"{internes(a, SUIVANT, si='e.to_verify')} à vérifier")
     a.toucher("Afficher")
-    montre(a, "Calendrier 2025-2026", "Calendrier 2024-2025", "Calendrier 2023-2024", "Archivé")
+    montre(a, "2025-2026", "2024-2025", "2023-2024", "Archivé")
     a.capture("agenda-calendriers-archives")
 
 
@@ -141,7 +142,7 @@ def ca11(a):
     refuse(a, api("DELETE", f"/calendar/calendars/{publie}?revision={calendrier(a, ANNEE, 'revision')}"), "CALENDAR_PUBLISHED")
     refuse(a, api("DELETE", f"/calendar/calendars/{ici}?revision=0"), "CALENDAR_CHANGED")
     # Le défaut de la revue : supprimer juste après avoir modifié.
-    ouvrir(a, CALENDRIERS, TITRE, annee=SUIVANT, vue="list")
+    ouvrir(a, CALENDRIERS, f"Calendrier {SUIVANT}", annee=SUIVANT, vue="list")
     a.format((1440, 2600))
     a.toucher("Interrogations de la P1", -1)
     a.toucher("Date vérifiée", -1)
@@ -152,8 +153,8 @@ def ca11(a):
     a.toucher("Supprimer le brouillon", -1)
     montre(a, f"Supprimer le brouillon {SUIVANT} ?", "Garder le brouillon")
     a.toucher("Supprimer le brouillon", -1)
-    attend_base(a, lambda: calendrier(a, SUIVANT, "deleted_at is not null") or "parti", "parti", "suppression")
-    a.attendre(lambda: f"Calendrier {SUIVANT}" not in lit(a), "la carte sortie")
+    attend_base(a, lambda: calendrier(a, SUIVANT, "count(*)"), "0", "suppression")
+    a.attendre(lambda: SUIVANT not in [t.strip() for t in lit(a)], "la carte sortie")
     code, corps = api("GET", "/calendar/calendars")
     a.verifie(SUIVANT not in [c["yearLabel"] for c in corps["calendars"]], "Le second poste voit encore le brouillon.")
 
@@ -251,7 +252,7 @@ def ca16(a):
     a.verifie(code in (200, 201), f"{code} {corps}")
     a.verifie(internes(a, SUIVANT, quoi="e.start_date || ' ' || c.start_date", si="e.title = 'Accueil des nouveaux'") == "2027-09-06 2027-09-06",
               "Le premier jour n'a pas suivi.")
-    ouvrir(a, CALENDRIERS, TITRE, annee=SUIVANT, vue="list")
+    ouvrir(a, CALENDRIERS, f"Calendrier {SUIVANT}", annee=SUIVANT, vue="list")
     a.format((1440, 2600))
     montre(a, "Accueil des nouveaux")
 
@@ -271,7 +272,7 @@ def ca12(a):
         ouvrir(a, CALENDRIERS, TITRE)
         montre(a, "En vigueur", re.compile(r"Semaine 1 sur 4\d"))
         a.toucher("Afficher")
-        montre(a, f"Calendrier {ANNEE}")
+        montre(a, ANNEE)
         a.verifie(sum(t == "En vigueur" for t in lit(a)) == 1, "Deux années en vigueur.")
     finally:
         a_l_heure(AUJOURDHUI, "09:30")
