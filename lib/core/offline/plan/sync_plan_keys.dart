@@ -97,6 +97,9 @@ abstract final class SyncPlanKeys {
   static const String classroomMembers = 'classroom.members';
   static const String classroomTransfers = 'classroom.transfers';
 
+  /// L'historique des répartitions (Classes v2), sous `classroom.read`.
+  static const String classroomMovements = 'classroom.movements';
+
   /// Le taux de guichet de l'école — **un BUNDLE, pas un keyset**.
   ///
   /// Rien à paginer, rien à reprendre : le client remplace en bloc, et la
@@ -277,6 +280,7 @@ const Map<String, List<String>> kSyncPlanAliases = {
   SyncPlanKeys.classroomClassrooms: ['classrooms'],
   SyncPlanKeys.classroomMembers: ['classroom_members'],
   SyncPlanKeys.classroomTransfers: ['classroom_transfers'],
+  SyncPlanKeys.classroomMovements: ['classroom_movements'],
   SyncPlanKeys.financeExchangeRates: ['finance_exchange_rates'],
   SyncPlanKeys.financeStudentCharges: ['finance_student_charges'],
   SyncPlanKeys.financePayments: ['finance_payments'],

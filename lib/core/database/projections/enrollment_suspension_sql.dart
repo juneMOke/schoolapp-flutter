@@ -37,8 +37,8 @@ abstract final class EnrollmentSuspensionSql {
       'AND es.reactivated_at IS NULL)';
 
   /// Sous-requête rendant l'id de l'appartenance courante de l'élève sur
-  /// l'année : la classe de son dernier transfert s'il en a un, sinon sa ligne
-  /// membre ; `ACTIVE` d'abord, puis la plus récente. Les deux expressions sont
+  /// l'année : la classe de son dernier transfert **accusé** s'il en a un
+  /// (la ligne membre ne bouge qu'à l'accusé), sinon sa ligne membre ; `ACTIVE` d'abord, puis la plus récente. Les deux expressions sont
   /// évaluées dans la portée de l'appelant.
   static String currentMemberId(String studentIdExpr, String yearIdExpr) =>
       '(SELECT cm.id FROM $membersTable cm '
@@ -47,6 +47,7 @@ abstract final class EnrollmentSuspensionSql {
       'AND cm.classroom_id = COALESCE((SELECT t.to_classroom_id '
       'FROM $transfersTable t WHERE t.student_id = cm.student_id '
       'AND t.academic_year_id = cm.academic_year_id '
+      "AND t.sync_status = 'SYNCED' "
       'ORDER BY t.transferred_at DESC LIMIT 1), cm.classroom_id) '
       "ORDER BY (cm.status = 'ACTIVE') DESC, cm.updated_at DESC LIMIT 1)";
 

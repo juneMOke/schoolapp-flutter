@@ -5,6 +5,7 @@ import 'package:school_app_flutter/core/offline/outbox_dao.dart';
 import 'package:school_app_flutter/core/offline/outbox_entry.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/classes/data/models/offline/classroom_dto.dart';
+import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_sql.dart';
 import 'package:school_app_flutter/features/classes/data/models/offline/classroom_member_dto.dart';
 import 'package:school_app_flutter/features/classes/data/models/offline/classroom_transfer_ack.dart';
 import 'package:school_app_flutter/features/classes/data/models/offline/classroom_transfer_pull_models.dart';
@@ -89,15 +90,26 @@ class ClassroomLocalDataSource {
       _db,
       members,
       apply: (txn, chunk) async {
-        final batch = txn.batch();
-        for (final m in chunk) {
-          batch.insert(
-            membersTable,
-            m.toMap(syncedAt: syncedAt),
-            conflictAlgorithm: ConflictAlgorithm.replace,
-          );
+        // Un mouvement de ce poste qui attend encore a pu poser une ligne
+        // provisoire, ou retirer un élève : la page ne l'écrase pas.
+        if (await ClassroomMovementSql.hasPending(txn)) {
+          for (final m in chunk) {
+            await ClassroomMovementSql.putMember(
+              txn,
+              m.toMap(syncedAt: syncedAt),
+            );
+          }
+        } else {
+          final batch = txn.batch();
+          for (final m in chunk) {
+            batch.insert(
+              membersTable,
+              m.toMap(syncedAt: syncedAt),
+              conflictAlgorithm: ConflictAlgorithm.replace,
+            );
+          }
+          await batch.commit(noResult: true);
         }
-        await batch.commit(noResult: true);
         // Le `REPLACE` vient d'écraser le statut : une désactivation posée
         // hors ligne et pas encore envoyée le reprend.
         await EnrollmentSuspensionSql.reapplyAfterMemberPull(
@@ -362,8 +374,8 @@ class ClassroomLocalDataSource {
     return rows.first['classroom_id'] as String?;
   }
 
-  /// Parmi [studentIds], ceux dont un transfert de classe local n'est **pas
-  /// encore synchronisé** pour [academicYearId].
+  /// Parmi [studentIds], ceux dont un transfert ou un placement local n'est
+  /// **pas encore synchronisé** pour [academicYearId].
   ///
   /// Sert la garde de push CLASSE → PRÉSENCE. Le roster que lit l'appel est
   /// COMPOSÉ (cf. [_composedClassroomExpr]) : un élève déjà déplacé en local
@@ -392,7 +404,15 @@ class ClassroomLocalDataSource {
         'AND student_id IN (${List.filled(chunk.length, '?').join(',')})',
         [academicYearId, SyncState.synced.dbValue, ...chunk],
       );
-      pending.addAll(rows.map((r) => r['student_id'] as String));
+      pending
+        ..addAll(rows.map((r) => r['student_id'] as String))
+        ..addAll(
+          await ClassroomMovementSql.studentsAwaiting(
+            _db,
+            academicYearId,
+            chunk,
+          ),
+        );
     }
     return pending;
   }

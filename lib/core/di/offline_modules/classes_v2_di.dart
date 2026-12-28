@@ -1,0 +1,101 @@
+import 'package:dio/dio.dart';
+import 'package:get_it/get_it.dart';
+import 'package:school_app_flutter/core/offline/current_user_context.dart';
+import 'package:school_app_flutter/core/offline/id_generator.dart';
+import 'package:school_app_flutter/core/offline/keyset_pull_runner.dart';
+import 'package:school_app_flutter/core/offline/outbox_dao.dart';
+import 'package:school_app_flutter/core/offline/pull_completion_bus.dart';
+import 'package:school_app_flutter/core/offline/pull_coordinator.dart';
+import 'package:school_app_flutter/core/offline/sync_engine.dart';
+import 'package:school_app_flutter/core/offline/sync_meta_dao.dart';
+import 'package:school_app_flutter/features/classes/data/board/classes_board_dao.dart';
+import 'package:school_app_flutter/features/classes/data/board/classes_board_repository_impl.dart';
+import 'package:school_app_flutter/features/classes/data/board/classes_past_year_source.dart';
+import 'package:school_app_flutter/features/classes/data/datasources/offline/classroom_member_pull_api.dart';
+import 'package:school_app_flutter/features/classes/data/datasources/offline/classroom_pull_api.dart';
+import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_api.dart';
+import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_change_bus.dart';
+import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_outbox_handler.dart';
+import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_puller.dart';
+import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_read_dao.dart';
+import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_repository_impl.dart';
+import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_sync_dao.dart';
+import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_write_dao.dart';
+import 'package:school_app_flutter/features/classes/domain/board/classes_board_repository.dart';
+import 'package:school_app_flutter/features/classes/domain/movement/classroom_movement_repository.dart';
+import 'package:school_app_flutter/features/classes/presentation/board/classes_board_cubit.dart';
+import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_read_dao.dart';
+import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_referential_dao.dart';
+import 'package:school_app_flutter/features/enrollment_suspension/data/enrollment_suspension_change_bus.dart';
+import 'package:sqflite_common/sqlite_api.dart';
+
+/// Classes v2 : les mouvements (écriture, envoi, historique) et la lecture
+/// commune des trois onglets.
+///
+/// Enregistré après l'inscription, les classes et la désactivation, dont il
+/// lit les tables et écoute les annonces.
+void registerClassesV2(GetIt getIt) {
+  final requiredAuth = getIt<Map<String, dynamic>>();
+  getIt
+    ..registerLazySingleton(ClassroomMovementChangeBus.new)
+    ..registerLazySingleton(() => ClassroomMovementApi(getIt<Dio>()))
+    ..registerLazySingleton(() => ClassroomMovementReadDao(getIt<Database>()))
+    ..registerLazySingleton(() => ClassroomMovementWriteDao(getIt<Database>()))
+    ..registerLazySingleton(() => ClassroomMovementSyncDao(getIt<Database>()))
+    ..registerLazySingleton(() => ClassesBoardDao(getIt<Database>()))
+    ..registerLazySingleton(
+      () => ClassesPastYearSource(
+        db: getIt<Database>(),
+        classrooms: getIt<ClassroomPullApi>(),
+        members: getIt<ClassroomMemberPullApi>(),
+        requiredAuth: requiredAuth,
+      ),
+    )
+    ..registerLazySingleton<ClassroomMovementRepository>(
+      () => ClassroomMovementRepositoryImpl(
+        read: getIt<ClassroomMovementReadDao>(),
+        write: getIt<ClassroomMovementWriteDao>(),
+        bus: getIt<ClassroomMovementChangeBus>(),
+        currentUser: getIt<CurrentUserContext>(),
+        ids: getIt<IdGenerator>(),
+        syncEngine: getIt<SyncEngine>(),
+      ),
+    )
+    ..registerLazySingleton<ClassesBoardRepository>(
+      () => ClassesBoardRepositoryImpl(
+        dao: getIt<ClassesBoardDao>(),
+        past: getIt<ClassesPastYearSource>(),
+        movements: getIt<ClassroomMovementChangeBus>(),
+        suspensions: getIt<EnrollmentSuspensionChangeBus>(),
+        pulls: getIt<PullCompletionBus>(),
+        currentUser: getIt<CurrentUserContext>(),
+      ),
+    )
+    ..registerFactory(() => ClassesBoardCubit(getIt<ClassesBoardRepository>()));
+
+  getIt<PullCoordinator>().registerHandler(
+    ClassroomMovementPullHandler(
+      api: getIt<ClassroomMovementApi>(),
+      runner: KeysetPullRunner(getIt<SyncMetaDao>()),
+      sync: getIt<ClassroomMovementSyncDao>(),
+      bus: getIt<ClassroomMovementChangeBus>(),
+      currentUser: getIt<CurrentUserContext>(),
+      currentYear: (schoolId) =>
+          getIt<EnrollmentReferentialDao>().findCurrentAcademicYearId(schoolId),
+      requiredAuth: requiredAuth,
+    ),
+  );
+  getIt<SyncEngine>().registerHandler(
+    ClassroomMovementOutboxHandler(
+      api: getIt<ClassroomMovementApi>(),
+      read: getIt<ClassroomMovementReadDao>(),
+      sync: getIt<ClassroomMovementSyncDao>(),
+      outbox: OutboxDao(getIt<Database>()),
+      dependency: (studentId, academicYearId) => getIt<EnrollmentReadDao>()
+          .studentEnrollmentDependency(studentId, academicYearId),
+      bus: getIt<ClassroomMovementChangeBus>(),
+      currentUser: getIt<CurrentUserContext>(),
+      extras: requiredAuth,
+    ),
+  );
+}

@@ -5,6 +5,7 @@ import 'package:school_app_flutter/features/academic_year/presentation/bloc/acad
 import 'package:school_app_flutter/features/classes/presentation/bloc/classroom_bloc.dart';
 import 'package:school_app_flutter/features/classes/presentation/bloc/classroom_stats_bloc.dart';
 import 'package:school_app_flutter/features/classes/presentation/bloc/offline/classroom_offline_bloc.dart';
+import 'package:school_app_flutter/features/classes/presentation/board/classes_board_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/offline/presentation/bloc/enrollment_local_list_bloc.dart';
 
 class ClassesFeatureScope extends StatefulWidget {
@@ -22,6 +23,7 @@ class _ClassesFeatureScopeState extends State<ClassesFeatureScope> {
   late final ClassroomBloc _classroomBloc;
   late final ClassroomStatsBloc _classroomStatsBloc;
   late final ClassroomOfflineBloc _classroomOfflineBloc;
+  late final ClassesBoardCubit _boardCubit;
 
   @override
   void initState() {
@@ -31,6 +33,7 @@ class _ClassesFeatureScopeState extends State<ClassesFeatureScope> {
     _classroomBloc = GetIt.instance<ClassroomBloc>();
     _classroomStatsBloc = GetIt.instance<ClassroomStatsBloc>();
     _classroomOfflineBloc = GetIt.instance<ClassroomOfflineBloc>();
+    _boardCubit = GetIt.instance<ClassesBoardCubit>();
   }
 
   @override
@@ -40,6 +43,7 @@ class _ClassesFeatureScopeState extends State<ClassesFeatureScope> {
     _classroomBloc.close();
     _classroomStatsBloc.close();
     _classroomOfflineBloc.close();
+    _boardCubit.close();
     super.dispose();
   }
 
@@ -54,6 +58,7 @@ class _ClassesFeatureScopeState extends State<ClassesFeatureScope> {
         BlocProvider<ClassroomBloc>.value(value: _classroomBloc),
         BlocProvider<ClassroomStatsBloc>.value(value: _classroomStatsBloc),
         BlocProvider<ClassroomOfflineBloc>.value(value: _classroomOfflineBloc),
+        BlocProvider<ClassesBoardCubit>.value(value: _boardCubit),
       ],
       child: widget.child,
     );

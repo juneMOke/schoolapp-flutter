@@ -67,6 +67,7 @@ const List<String> _kDeclaredPlanKeys = [
   SyncPlanKeys.classroomClassrooms,
   SyncPlanKeys.classroomMembers,
   SyncPlanKeys.classroomTransfers,
+  SyncPlanKeys.classroomMovements,
   SyncPlanKeys.financeExchangeRates,
   SyncPlanKeys.financeStudentCharges,
   SyncPlanKeys.financePayments,

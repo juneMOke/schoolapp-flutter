@@ -1295,7 +1295,12 @@ class AppConstants {
   // v216 (2026-12-27) : un compte, plusieurs écoles — `auth_local_membership`
   // (rôle et droits par école) et `auth_local_session.school_id`. Palier de
   // l'APPAREIL ; chaque compte connu reçoit la ligne de son école.
-  static const int offlineDbSchemaVersion = 216;
+  //
+  // v217 (2026-12-28) : Classes v2 — `classroom_movements` et ses lignes,
+  // `classroom_year_snapshots` ; `placement`, `placed_at`, matricule annuel et
+  // `movement_id` du membre, `movement_id` du transfert, `teacher_sex` de la
+  // classe. Classes et membres se re-tirent en entier. Palier d'école.
+  static const int offlineDbSchemaVersion = 217;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.
@@ -2013,6 +2018,13 @@ class AppConstants {
   ///    applicatif. Indispensable au dénominateur d'assiduité par intervalles.
   static const String syncClassroomTransfersEndpoint =
       '/api/v1/sync/classroom-transfers';
+
+  /// Mouvements de classe (Classes v2) :
+  ///  - **POST** = un geste, un lot d'au plus 500 élèves, idempotent sur
+  ///    `movement.id` ;
+  ///  - **GET** = l'historique de l'année, keyset (`classroom.read`).
+  static const String syncClassroomMovementsEndpoint =
+      '/api/v1/sync/classroom-movements';
 
   /// Désactivation d'élèves (flux `enrollment.suspensions`) :
   ///  - **POST** = désactiver, geste identifié par son uuid, rejouable ; le
