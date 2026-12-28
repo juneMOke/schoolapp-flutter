@@ -8,6 +8,10 @@ enum SuspensionReason {
   family('FAMILY'),
   disciplinary('DISCIPLINARY'),
   prolongedAbsence('PROLONGED_ABSENCE'),
+  // Classes v2 (décision 3).
+  transferredOut('TRANSFERRED_OUT'),
+  droppedOut('DROPPED_OUT'),
+  relocated('RELOCATED'),
   other('OTHER');
 
   const SuspensionReason(this.wire);

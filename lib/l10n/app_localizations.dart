@@ -12438,6 +12438,12 @@ abstract class AppLocalizations {
   /// **'Class transfer'**
   String get syncAggregateClassroomTransfer;
 
+  /// No description provided for @syncAggregateClassroomMovement.
+  ///
+  /// In en, this message translates to:
+  /// **'Student distribution'**
+  String get syncAggregateClassroomMovement;
+
   /// No description provided for @offlineQueuedGeneric.
   ///
   /// In en, this message translates to:
@@ -24619,6 +24625,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Prolonged absence'**
   String get suspensionReasonProlongedAbsence;
+
+  /// No description provided for @suspensionReasonTransferredOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Transferred to another school'**
+  String get suspensionReasonTransferredOut;
+
+  /// No description provided for @suspensionReasonDroppedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Dropped out'**
+  String get suspensionReasonDroppedOut;
+
+  /// No description provided for @suspensionReasonRelocated.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved away'**
+  String get suspensionReasonRelocated;
 
   /// No description provided for @suspensionReasonOther.
   ///

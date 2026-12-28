@@ -7879,6 +7879,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncAggregateClassroomTransfer => 'Class transfer';
 
   @override
+  String get syncAggregateClassroomMovement => 'Student distribution';
+
+  @override
   String get offlineQueuedGeneric => 'Saved — pending synchronization';
 
   @override
@@ -15586,6 +15589,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get suspensionReasonProlongedAbsence => 'Prolonged absence';
+
+  @override
+  String get suspensionReasonTransferredOut => 'Transferred to another school';
+
+  @override
+  String get suspensionReasonDroppedOut => 'Dropped out';
+
+  @override
+  String get suspensionReasonRelocated => 'Moved away';
 
   @override
   String get suspensionReasonOther => 'Other';
