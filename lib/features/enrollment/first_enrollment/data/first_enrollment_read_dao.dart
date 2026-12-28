@@ -20,7 +20,7 @@ class FirstEnrollmentReadDao {
 
   /// Ni annulées, ni simples pré-inscriptions : les confirmées et les
   /// brouillons de l'année.
-  static const String _rowsSql =
+  static final String _rowsSql =
       '''
     SELECT e.id AS enrollment_id, e.student_id AS student_id,
            e.enrollment_type AS enrollment_type,
