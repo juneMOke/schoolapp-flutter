@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/features/classes/domain/dashboard/class_dash_table.dart';
@@ -10,6 +12,9 @@ part 'classes_dash_state.dart';
 class ClassesDashCubit extends Cubit<ClassesDashState> {
   final ClassDashYears _years;
   String? _currentYearId;
+
+  /// La liste des années passées est lue ; vide, elle ne connaît personne.
+  bool _yearsKnown = false;
 
   ClassesDashCubit(this._years) : super(const ClassesDashState());
 
@@ -32,8 +37,10 @@ class ClassesDashCubit extends Cubit<ClassesDashState> {
   Future<void> loadYears(String currentYearId) async {
     if (_currentYearId == currentYearId) return;
     _currentYearId = currentYearId;
+    _yearsKnown = false;
     final years = await _years.pastYears(currentYearId);
     if (isClosed || _currentYearId != currentYearId) return;
+    _yearsKnown = true;
     // Une adresse peut nommer une année d'une autre école.
     final known = years.any((y) => y.id == state.yearId);
     emit(
@@ -43,9 +50,17 @@ class ClassesDashCubit extends Cubit<ClassesDashState> {
         lastYearStudents: () => null,
       ),
     );
-    if (years.isEmpty) return;
-    final students = await _years.studentsOf(years.first.id);
-    if (isClosed || _currentYearId != currentYearId) return;
+    await retryLastYear();
+  }
+
+  /// « vs l'an dernier » : redemandé tant que l'effectif manque (la page a pu
+  /// s'ouvrir hors ligne).
+  Future<void> retryLastYear() async {
+    final year = state.pastYears.firstOrNull;
+    if (year == null || state.lastYearStudents != null) return;
+    final asked = _currentYearId;
+    final students = await _years.studentsOf(year.id);
+    if (isClosed || _currentYearId != asked || students == null) return;
     emit(state.copyWith(lastYearStudents: () => students));
   }
 
@@ -59,6 +74,7 @@ class ClassesDashCubit extends Cubit<ClassesDashState> {
         question: state.question.copyWith(page: 1),
       ),
     );
+    if (id == null) unawaited(retryLastYear());
   }
 
   /// Un seul cycle déplié à la fois.
@@ -125,7 +141,5 @@ class ClassesDashCubit extends Cubit<ClassesDashState> {
 
   /// Avant la liste des années, l'adresse est crue ; après, elle est vérifiée.
   String? _knownYear(String? id) =>
-      state.pastYears.isEmpty || state.pastYears.any((y) => y.id == id)
-      ? id
-      : null;
+      !_yearsKnown || state.pastYears.any((y) => y.id == id) ? id : null;
 }

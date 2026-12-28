@@ -1,3 +1,5 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/features/classes/presentation/board/classes_board_cubit.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -62,7 +64,14 @@ class LevelsPanel extends StatelessWidget {
             title: l10n.clsRepLevels,
             subtitle: complete
                 ? l10n.clsRepLevelsHint
-                : l10n.clsRepLevelsOwnHint,
+                : context
+                          .read<ClassesBoardCubit>()
+                          .state
+                          .scope
+                          ?.ownClassesOnly ??
+                      false
+                ? l10n.clsRepLevelsOwnHint
+                : l10n.clsRepLevelsReadHint,
           ),
           const SizedBox(height: AppSpacing.md),
           const _FadingLine(),

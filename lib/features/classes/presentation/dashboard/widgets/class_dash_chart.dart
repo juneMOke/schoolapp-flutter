@@ -55,6 +55,20 @@ class _ClassDashChartState extends State<ClassDashChart> {
       rows.length,
     );
     final averageTop = plot - AppDimensions.clsDashChartMax * average / largest;
+    // L'étiquette de la moyenne se pose sur son trait, au bord droit ; si le
+    // nombre de la dernière barre est là, elle passe au-dessus de lui.
+    final tagHeight = scaler.scale(AppSpacing.sectionGap);
+    final lastTop =
+        plot -
+        AppDimensions.clsDashChartMax *
+            (rows.lastOrNull?.load.total ?? 0) /
+            largest -
+        scaler.scale(AppSpacing.xl);
+    final tagTop = math.max<double>(
+      0,
+      (lastTop < averageTop ? math.min(averageTop, lastTop) : averageTop) -
+          tagHeight,
+    );
     final slotMin = scaler.scale(AppDimensions.clsDashChartSlotMin);
     return LayoutBuilder(
       builder: (context, box) {
@@ -122,9 +136,7 @@ class _ClassDashChartState extends State<ClassDashChart> {
             // haut pour ne couvrir le nombre d'aucune barre.
             Positioned(
               right: 0,
-              top: width > box.maxWidth
-                  ? 0
-                  : averageTop - scaler.scale(AppSpacing.sectionGap),
+              top: width > box.maxWidth ? 0 : tagTop,
               child: IgnorePointer(
                 child: _AverageTag(
                   l10n.clsDashAverage(ClassDashTexts.average(average, l10n)),

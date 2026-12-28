@@ -12102,6 +12102,12 @@ abstract class AppLocalizations {
   /// **'You see the classes you teach'**
   String get clsRepLevelsOwnHint;
 
+  /// No description provided for @clsRepLevelsReadHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a level to see its classes'**
+  String get clsRepLevelsReadHint;
+
   /// No description provided for @clsRepFilterToTreat.
   ///
   /// In en, this message translates to:
@@ -13016,7 +13022,7 @@ abstract class AppLocalizations {
   /// No description provided for @clsDashIntro.
   ///
   /// In en, this message translates to:
-  /// **'This year’s headcount: who is enrolled and active, the girls / boys balance, cycle by cycle and class by class.'**
+  /// **'Headcount for the year: who is enrolled and active, the girls / boys balance, cycle by cycle and class by class.'**
   String get clsDashIntro;
 
   /// No description provided for @clsDashYear.
@@ -13156,6 +13162,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{classes, plural, =1{1 class} other{{classes} classes}} · {percent}% of students'**
   String clsDashCycleMeta(int classes, int percent);
+
+  /// No description provided for @clsDashOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender not set'**
+  String get clsDashOthers;
+
+  /// No description provided for @clsDashOthersShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} not set'**
+  String clsDashOthersShort(int n);
 
   /// No description provided for @clsDashGirlsShort.
   ///

@@ -28,10 +28,16 @@ abstract final class ClassDashLabel {
     return [
       ranked
           ? words.first.replaceFirstMapped(_eme, (m) => '${m[1]}e')
-          : words.first,
+          : _named(words),
       if (ranked && _hasOptions(row.family)) ?_option(words.skip(1)),
       if (row.level.classes.length > 1) row.classroom.letter,
     ].join(' ');
+  }
+
+  /// « Maternelle 2 » : le rang vient après le nom, il ne se coupe pas.
+  static String _named(List<String> words) {
+    final rank = words.indexWhere((w) => w.contains(RegExp(r'\d')));
+    return words.take(rank < 0 ? 1 : rank + 1).join(' ');
   }
 
   static bool _hasOptions(CycleFamily family) =>

@@ -1,12 +1,11 @@
+import 'package:school_app_flutter/features/classes/presentation/distribution/helpers/distribution_rights.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_error_result.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
-import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
 import 'package:school_app_flutter/features/classes/presentation/bloc/offline/classroom_offline_bloc.dart';
 import 'package:school_app_flutter/features/classes/presentation/bloc/offline/classroom_offline_event.dart';
 import 'package:school_app_flutter/features/classes/presentation/board/classes_board_cubit.dart';
@@ -91,10 +90,3 @@ class _YearGateState extends State<_YearGate> {
         ),
       );
 }
-
-/// Un enseignant lit les classes, pas les inscriptions : l'affichage se limite
-/// aux siennes (décision 6).
-bool seesOwnClassesOnly(BuildContext context) =>
-    PermissionGate.maybeBlocOf(context) != null &&
-    !PermissionGate.allows(context, const [Perm.enrollmentRead]) &&
-    PermissionGate.allows(context, const [Perm.academicsGradeWrite]);

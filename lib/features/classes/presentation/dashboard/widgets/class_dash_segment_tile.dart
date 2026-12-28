@@ -48,9 +48,13 @@ class _SegmentTile<T> extends StatelessWidget {
 
   void _tap(BuildContext context) {
     onTap();
-    // Un choix à demi caché au bord du rail revient en vue.
-    Scrollable.ensureVisible(
-      context,
+    // Un choix à demi caché au bord du rail revient en vue ; la page, elle, ne
+    // bouge pas.
+    final rail = Scrollable.maybeOf(context, axis: Axis.horizontal);
+    final tile = context.findRenderObject();
+    if (rail == null || tile == null) return;
+    rail.position.ensureVisible(
+      tile,
       alignment: 0.5,
       duration: etDuration(context, AppMotion.modeSwitch),
       curve: AppMotion.glide,

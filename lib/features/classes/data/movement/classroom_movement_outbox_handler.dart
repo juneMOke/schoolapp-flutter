@@ -83,6 +83,10 @@ class ClassroomMovementOutboxHandler
   @override
   ModuleAccess? writeAccessFor(OutboxEntry entry) => kClassroomAssignPushAccess;
 
+  static const refusedForGood =
+      'Mouvement refusé par le serveur : refaites le geste dans Répartition '
+      'des élèves';
+
   @override
   Future<OutboxDispatchResult> dispatch(OutboxEntry entry) async {
     final hold =
@@ -98,8 +102,14 @@ class ClassroomMovementOutboxHandler
       return const OutboxDispatchResult.failed('Mouvement illisible');
     }
     var movement = await _read.byId(id);
-    // Effacé, ou déjà jugé : rien à dire.
-    if (movement == null || movement.syncState != RecordSyncState.pending) {
+    // Effacé, ou déjà accepté : rien à dire.
+    if (movement == null) return const OutboxDispatchResult.acked();
+    // Refusé, puis renvoyé à la main : les élèves ont retrouvé leur place, le
+    // geste ne se rejoue pas. L'erreur reste, avec ce qu'il y a à faire.
+    if (movement.syncState == RecordSyncState.failed) {
+      return const OutboxDispatchResult.failed(refusedForGood);
+    }
+    if (movement.syncState != RecordSyncState.pending) {
       return const OutboxDispatchResult.acked();
     }
     if (await _read.waitsForOlder(id)) {
@@ -176,6 +186,7 @@ class ClassroomMovementOutboxHandler
             movementId: m.id,
             schoolLevelId: m.schoolLevelId,
             skipped: refused.length,
+            schoolId: _currentUser.schoolId,
           ),
         );
     }
@@ -223,6 +234,7 @@ class ClassroomMovementOutboxHandler
           movementId: movement.id,
           schoolLevelId: movement.schoolLevelId,
           skipped: skipped,
+          schoolId: _currentUser.schoolId,
         ),
       );
     }
@@ -250,6 +262,7 @@ class ClassroomMovementOutboxHandler
           movementId: movement.id,
           schoolLevelId: movement.schoolLevelId,
           refusal: failure.storedCode,
+          schoolId: _currentUser.schoolId,
         ),
       );
     return OutboxDispatchResult.failed(failure.reason);

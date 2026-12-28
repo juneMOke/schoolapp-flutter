@@ -20,7 +20,7 @@ import 'package:school_app_flutter/features/classes/presentation/bloc/offline/cl
 import 'package:school_app_flutter/features/classes/presentation/board/classes_board_cubit.dart';
 import 'package:school_app_flutter/features/classes/presentation/lists/common/lists_env.dart';
 import 'package:school_app_flutter/features/classes/presentation/lists/common/lists_states.dart';
-import 'package:school_app_flutter/features/classes/presentation/lists/common/lists_verdicts.dart';
+import 'package:school_app_flutter/features/classes/presentation/common/class_verdicts.dart';
 import 'package:school_app_flutter/features/classes/presentation/lists/cubit/class_lists_cubit.dart';
 import 'package:school_app_flutter/features/classes/presentation/lists/pages/lists_body.dart';
 import 'package:school_app_flutter/features/classes/presentation/lists/pages/lists_location.dart';
@@ -131,7 +131,7 @@ class _ClassListsScreenState extends State<_ClassListsScreen> {
             c.context != null &&
             p.context?.academicYear.id != c.context?.academicYear.id,
         listener: (_, _) => _open(),
-        child: ListsVerdicts(
+        child: ClassVerdicts(
           child: PageRefreshScope(
             refreshOnSynced: true,
             onRefresh: _refresh,

@@ -71,9 +71,6 @@ class BannerTile extends StatefulWidget {
   /// agrandi). Faux par défaut.
   final bool fitLabel;
 
-  /// Encre des montants ; nulle, le blanc du bandeau.
-  final Color? valueInk;
-
   const BannerTile({
     super.key,
     required this.icon,
@@ -93,7 +90,6 @@ class BannerTile extends StatefulWidget {
     this.selected = false,
     this.labelLines = 1,
     this.fitLabel = false,
-    this.valueInk,
   });
 
   @override
@@ -311,7 +307,7 @@ class _BannerTileState extends State<BannerTile> {
                         ? AppTypography.headlineLarge
                         : AppTypography.titleLarge)
                     .copyWith(
-                      color: widget.valueInk ?? AppColors.kubaBannerOn,
+                      color: AppColors.kubaBannerOn,
                       fontFeatures: const [FontFeature.tabularFigures()],
                     ),
           ),

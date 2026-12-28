@@ -12,6 +12,8 @@ import 'package:school_app_flutter/features/classes/data/board/classes_past_year
 import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_change_bus.dart';
 import 'package:school_app_flutter/features/classes/domain/board/classes_board.dart';
 import 'package:school_app_flutter/features/classes/domain/board/classes_board_repository.dart';
+import 'package:school_app_flutter/features/enrollment/dossier/data/dossier_change_bus.dart';
+import 'package:school_app_flutter/features/enrollment_level_correction/data/level_correction_change_bus.dart';
 import 'package:school_app_flutter/features/enrollment_suspension/data/enrollment_suspension_change_bus.dart';
 
 class ClassesBoardRepositoryImpl implements ClassesBoardRepository {
@@ -19,6 +21,8 @@ class ClassesBoardRepositoryImpl implements ClassesBoardRepository {
   final ClassesPastYearSource _past;
   final ClassroomMovementChangeBus _movements;
   final EnrollmentSuspensionChangeBus _suspensions;
+  final DossierChangeBus _dossiers;
+  final LevelCorrectionChangeBus _levels;
   final PullCompletionBus _pulls;
   final CurrentUserContext _currentUser;
   final Clock _now;
@@ -28,6 +32,8 @@ class ClassesBoardRepositoryImpl implements ClassesBoardRepository {
     required ClassesPastYearSource past,
     required ClassroomMovementChangeBus movements,
     required EnrollmentSuspensionChangeBus suspensions,
+    required DossierChangeBus dossiers,
+    required LevelCorrectionChangeBus levels,
     required PullCompletionBus pulls,
     required CurrentUserContext currentUser,
     Clock now = systemClock,
@@ -35,6 +41,8 @@ class ClassesBoardRepositoryImpl implements ClassesBoardRepository {
        _past = past,
        _movements = movements,
        _suspensions = suspensions,
+       _dossiers = dossiers,
+       _levels = levels,
        _pulls = pulls,
        _currentUser = currentUser,
        _now = now;
@@ -60,6 +68,9 @@ class ClassesBoardRepositoryImpl implements ClassesBoardRepository {
       onListen: () => sources.addAll([
         _movements.stream.listen(announce),
         _suspensions.stream.listen(announce),
+        // Un nom, un sexe ou un niveau corrigé au dossier.
+        _dossiers.stream.listen(announce),
+        _levels.stream.listen(announce),
         _pulls.stream
             .where((updated) => updated.any(_resources.contains))
             .listen(announce),

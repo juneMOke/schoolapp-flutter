@@ -6,18 +6,18 @@ import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_change_bus.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// Dit ce que le serveur a changé à un mouvement envoyé d'ici : les listes
+/// Dit ce que le serveur a changé à un mouvement envoyé d'ici : les classes
 /// viennent d'être corrigées, sans quoi personne ne saurait pourquoi.
-class ListsVerdicts extends StatefulWidget {
+class ClassVerdicts extends StatefulWidget {
   final Widget child;
 
-  const ListsVerdicts({super.key, required this.child});
+  const ClassVerdicts({super.key, required this.child});
 
   @override
-  State<ListsVerdicts> createState() => _ListsVerdictsState();
+  State<ClassVerdicts> createState() => _ClassVerdictsState();
 }
 
-class _ListsVerdictsState extends State<ListsVerdicts> {
+class _ClassVerdictsState extends State<ClassVerdicts> {
   late final StreamSubscription<MovementVerdict> _verdicts;
 
   @override

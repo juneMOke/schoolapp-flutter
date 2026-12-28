@@ -97,17 +97,13 @@ class ClassDashClassSummary extends StatelessWidget {
             children: [
               Flexible(
                 child: Text(
-                  l10n.clsDashOfGirls(
-                    ClassDashFigures.percent(load.girls, load.total),
-                  ),
+                  l10n.clsDashOfGirls(load.girlsPercent),
                   style: share.copyWith(color: AppColors.clsDashGirls),
                 ),
               ),
               Flexible(
                 child: Text(
-                  l10n.clsDashOfBoys(
-                    ClassDashFigures.percent(load.boys, load.total),
-                  ),
+                  l10n.clsDashOfBoys(load.boysPercent),
                   style: share.copyWith(color: AppColors.clsDashBoys),
                   textAlign: TextAlign.end,
                 ),

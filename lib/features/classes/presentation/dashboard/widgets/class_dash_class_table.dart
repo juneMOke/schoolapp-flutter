@@ -1,5 +1,5 @@
+import 'package:school_app_flutter/features/classes/presentation/common/class_table_tone.dart';
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/tables/data_table_tone.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_column_table.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_row_eye_button.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
@@ -37,14 +37,6 @@ class ClassDashClassTable extends StatelessWidget {
     required this.onClass,
   });
 
-  static const _tone = DataTableTone(
-    header: AppColors.terreCuite,
-    headerInk: AppColors.textOnDark,
-    headerInkSorted: AppColors.textOnDark,
-    zebra: Colors.transparent,
-    border: AppColors.border,
-  );
-
   static const _rowPadding = EdgeInsets.symmetric(
     horizontal: AppSpacing.lg,
     vertical: AppDimensions.clsDashRowPadV,
@@ -74,7 +66,7 @@ class ClassDashClassTable extends StatelessWidget {
           onTap: () => onSort(column),
         );
     return EteeloColumnTable(
-      tone: _tone,
+      tone: kClassTableTone,
       minWidth: full
           ? AppDimensions.clsDashTableMin
           : AppDimensions.clsDashTableCompactMin,

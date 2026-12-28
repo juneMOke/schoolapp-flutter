@@ -7671,6 +7671,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clsRepLevelsOwnHint => 'You see the classes you teach';
 
   @override
+  String get clsRepLevelsReadHint => 'Tap a level to see its classes';
+
+  @override
   String get clsRepFilterToTreat => 'To handle';
 
   @override
@@ -8487,7 +8490,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clsDashIntro =>
-      'This year’s headcount: who is enrolled and active, the girls / boys balance, cycle by cycle and class by class.';
+      'Headcount for the year: who is enrolled and active, the girls / boys balance, cycle by cycle and class by class.';
 
   @override
   String get clsDashYear => 'Year';
@@ -8615,6 +8618,14 @@ class AppLocalizationsEn extends AppLocalizations {
       one: '1 class',
     );
     return '$_temp0 · $percent% of students';
+  }
+
+  @override
+  String get clsDashOthers => 'Gender not set';
+
+  @override
+  String clsDashOthersShort(int n) {
+    return '$n not set';
   }
 
   @override

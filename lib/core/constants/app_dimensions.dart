@@ -3940,10 +3940,7 @@ class AppDimensions {
 
   // Classes v2 ▸ Listes d'élèves.
   static const double clsListTileLead = 1.18;
-  static const double clsListTileMin = 86.0;
   static const double clsListTileGap = 6.0;
-  static const double clsListFigure = 22.0;
-  static const double clsListFigureLead = 28.0;
   static const double clsListIntroMax = 660.0;
   static const double clsListFinderHeight = 56.0;
   static const double clsListFinderAvatar = 34.0;

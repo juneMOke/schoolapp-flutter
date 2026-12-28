@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
@@ -84,6 +86,7 @@ class _ClassesDashScreenState extends State<ClassesDashScreen> {
       const AcademicYearContextRequested(),
     );
     context.read<ClassroomOfflineBloc>().add(const ClassroomsSyncRequested());
+    unawaited(context.read<ClassesDashCubit>().retryLastYear());
     final board = context.read<ClassesBoardCubit>();
     if (board.state.status == ClassesBoardStatus.failure) return _open();
     await board.refresh();
@@ -215,6 +218,11 @@ class _ClassesDashScreenState extends State<ClassesDashScreen> {
 
   Future<void> _openInactives(ClassDashFigures figures) async {
     final row = await ClassesDashWindows.openInactives(context, figures);
-    if (row != null && mounted) _openClass(figures, row, onInactives: true);
+    if (row == null || !mounted) return;
+    // La lecture a pu changer pendant que la fenêtre était ouverte.
+    final board = context.read<ClassesBoardCubit>().state.board;
+    final now = board == null ? figures : ClassDashFigures.of(board);
+    final fresh = now.rows.where((r) => r.id == row.id).firstOrNull;
+    if (fresh != null) _openClass(now, fresh, onInactives: true);
   }
 }

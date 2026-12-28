@@ -1,12 +1,10 @@
+import 'package:school_app_flutter/features/classes/presentation/common/class_banner_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/banners/kuba_banner.dart';
 import 'package:school_app_flutter/core/components/banners/kuba_banner_overtitle.dart';
-import 'package:school_app_flutter/core/components/motion/et_count_up.dart';
-import 'package:school_app_flutter/core/components/motion/et_pressable.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/classes/presentation/lists/common/lists_env.dart';
@@ -213,90 +211,15 @@ class _Tile extends StatelessWidget {
   const _Tile(this.tile);
 
   @override
-  Widget build(BuildContext context) {
-    final selected = tile.selected ?? false;
-    final accent = tile.figure ?? AppColors.orDoux;
-    final muted = AppTypography.bodySmall.copyWith(
-      color: AppColors.kubaBannerOnMuted,
-    );
-    final card = Container(
-      constraints: const BoxConstraints(
-        minHeight: AppDimensions.clsListTileMin,
-      ),
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.md,
-        vertical: AppSpacing.md,
-      ),
-      decoration: BoxDecoration(
-        color: tile.lead || selected
-            ? AppColors.kubaBannerTileHover
-            : AppColors.kubaBannerTile,
-        borderRadius: AppRadius.brLg,
-        border: Border.all(
-          color: tile.lead || selected
-              ? AppColors.orDoux
-              : AppColors.calendarBannerTileBorder,
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(
-                tile.icon,
-                size: AppDimensions.detailMiniIconSize,
-                color: accent,
-              ),
-              const SizedBox(width: AppSpacing.tight),
-              Expanded(
-                child: Text(
-                  tile.label.toUpperCase(),
-                  style: AppTypography.labelCaps.copyWith(
-                    color: AppColors.kubaBannerOnMuted,
-                  ),
-                ),
-              ),
-              if (tile.onTap != null)
-                Icon(
-                  selected ? Icons.check_rounded : Icons.arrow_forward_rounded,
-                  size: AppDimensions.detailMiniIconSize,
-                  color: selected
-                      ? AppColors.orDoux
-                      : AppColors.kubaBannerOnMuted,
-                ),
-            ],
-          ),
-          EtCountUp(
-            value: tile.value,
-            format: tile.format,
-            style: AppTypography.titleLarge.copyWith(
-              color: tile.figure ?? AppColors.kubaBannerOn,
-              fontWeight: FontWeight.w700,
-              fontSize: tile.lead
-                  ? AppDimensions.clsListFigureLead
-                  : AppDimensions.clsListFigure,
-            ),
-          ),
-          Text(tile.hint, style: muted),
-        ],
-      ),
-    );
-    final label = '${tile.label}, ${tile.format(tile.value)}, ${tile.hint}';
-    if (tile.onTap == null) {
-      return Semantics(label: label, excludeSemantics: true, child: card);
-    }
-    return Semantics(
-      button: true,
-      selected: tile.selected,
-      label: label,
-      onTap: tile.onTap,
-      excludeSemantics: true,
-      child: EtPressable(
-        onTap: tile.onTap,
-        borderRadius: AppRadius.brLg,
-        child: card,
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ClassBannerTile(
+    icon: tile.icon,
+    label: tile.label,
+    value: tile.value,
+    format: tile.format,
+    note: tile.hint,
+    ink: tile.figure,
+    lead: tile.lead,
+    onTap: tile.onTap,
+    selected: tile.selected,
+  );
 }

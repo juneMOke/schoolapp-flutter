@@ -128,7 +128,4 @@ abstract final class ListsText {
     final text = value.toStringAsFixed(1);
     return l10n.localeName.startsWith('fr') ? text.replaceAll('.', ',') : text;
   }
-
-  static int percent(int part, int total) =>
-      total == 0 ? 0 : (part * 100 / total).round();
 }

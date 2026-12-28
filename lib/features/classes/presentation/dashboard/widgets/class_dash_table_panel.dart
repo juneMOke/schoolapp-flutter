@@ -46,6 +46,13 @@ class ClassDashTablePanel extends StatelessWidget {
     final narrow = classDashNarrow(context);
     final table = ClassDashTable.of(figures, question);
     final cycle = figures.cycle(question.cycleKey);
+    // Une page au-delà de la fin (adresse, filtre, tirage) revient à la
+    // dernière, dans l'adresse aussi.
+    if (table.page != question.page) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (context.mounted) onPage(table.page);
+      });
+    }
     return ResultsPanel(
       icon: Icons.format_list_bulleted,
       tone: AppColors.terreCuite,

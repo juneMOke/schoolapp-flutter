@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/classes/presentation/distribution/helpers/distribution_rights.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -217,7 +218,7 @@ class _ClassesDistributionScreenState extends State<ClassesDistributionScreen> {
             : const DistributionSkeleton(),
       );
     }
-    final complete = !(state.scope?.ownClassesOnly ?? false);
+    final complete = seesEnrollments(context);
     if (_level case final id?) return _workspace(board, id, complete);
     final counts = LevelCounts.of(board);
     final l10n = AppLocalizations.of(context)!;

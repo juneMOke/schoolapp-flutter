@@ -1,6 +1,6 @@
+import 'package:school_app_flutter/features/classes/presentation/common/class_banner_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/banners/kuba_banner_pill.dart';
-import 'package:school_app_flutter/core/components/dashboard/banner_tile.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/features/classes/domain/board/classes_board.dart';
@@ -49,23 +49,18 @@ class LevelBanner extends StatelessWidget {
     final load = level.load;
     final suspended = level.suspendedCount;
     final classes = level.classes.length;
-    int share(int part) =>
-        load.total == 0 ? 0 : (part * 100 / load.total).round();
-    BannerTile tile(
+    ClassBannerTile tile(
       IconData icon,
       String label,
       int value,
       String detail, [
       Color? ink,
-    ]) => BannerTile(
+    ]) => ClassBannerTile(
       icon: icon,
-      label: label.toUpperCase(),
-      accent: AppColors.orDoux,
-      valueInk: ink,
-      headArrow: true,
-      values: [BannerTileValue(value, (v) => '${v.round()}')],
-      detail: detail,
-      semanticsLabel: '$label : $value, $detail',
+      label: label,
+      value: value,
+      note: detail,
+      ink: ink,
     );
     return DistributionBanner(
       overtitle: l10n.clsRepCycle(family, level.cycleName),
@@ -92,14 +87,14 @@ class LevelBanner extends StatelessWidget {
           Icons.female_rounded,
           l10n.clsRepTileGirls,
           load.girls,
-          l10n.clsRepPercent(share(load.girls)),
+          l10n.clsRepPercent(load.girlsPercent),
           AppColors.clsRepTileGirls,
         ),
         tile(
           Icons.male_rounded,
           l10n.clsRepTileBoys,
           load.boys,
-          l10n.clsRepPercent(share(load.boys)),
+          l10n.clsRepPercent(load.boysPercent),
           AppColors.clsRepTileBoys,
         ),
         tile(

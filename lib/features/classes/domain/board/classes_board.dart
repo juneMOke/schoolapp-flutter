@@ -208,12 +208,14 @@ class BoardLevel extends Equatable {
   ClassLoad get load =>
       placedLoad + ClassLoad.of(unplaced.map((s) => s.gender));
 
+  static final _letter = RegExp(r'^\p{L}{1,2}$', unicode: true);
+
   /// « CTEB7A » : le code du niveau et la lettre. Nul hors catalogue, ou si
   /// l'école a nommé sa classe sans lettre.
   String? codeOf(BoardClass classroom) {
     final code = catalogCode;
     final last = classroom.name.trim().split(RegExp(r'\s+')).last;
-    return code == null || last.length > 2
+    return code == null || !_letter.hasMatch(last)
         ? null
         : '${code.toUpperCase()}${last.toUpperCase()}';
   }

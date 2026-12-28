@@ -45,7 +45,7 @@ class ClassDashCyclesPanel extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppSpacing.sm,
         children: [
-          const ClassDashLegend(),
+          ClassDashLegend(others: figures.load.others > 0),
           for (final (i, cycle) in figures.cycles.indexed)
             DashboardArrival(
               index: i,

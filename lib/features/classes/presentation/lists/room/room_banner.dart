@@ -51,8 +51,7 @@ class RoomBanner extends StatelessWidget {
     final age = env.personal
         ? StudentAge.mean(classroom.active.map((s) => s.birthDate), env.today)
         : null;
-    String share(int part) =>
-        l10n.clsListPercent(ListsText.percent(part, load.total));
+    String share(int percent) => l10n.clsListPercent(percent);
     void toggle(RosterGender gender) =>
         onFilter(filter == gender ? RosterGender.all : gender);
     return ListsBanner(
@@ -98,7 +97,7 @@ class RoomBanner extends StatelessWidget {
           icon: Icons.female,
           label: l10n.clsListTileGirls,
           value: load.girls,
-          hint: share(load.girls),
+          hint: share(load.girlsPercent),
           figure: AppColors.clsListGirlsOnBanner,
           selected: filter == RosterGender.girls,
           onTap: () => toggle(RosterGender.girls),
@@ -107,7 +106,7 @@ class RoomBanner extends StatelessWidget {
           icon: Icons.male,
           label: l10n.clsListTileBoys,
           value: load.boys,
-          hint: share(load.boys),
+          hint: share(load.boysPercent),
           figure: AppColors.clsListBoysOnBanner,
           selected: filter == RosterGender.boys,
           onTap: () => toggle(RosterGender.boys),

@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/features/classes/data/datasources/offline/composed_classroom_sql.dart';
+import 'package:school_app_flutter/core/helpers/person_name_comparator.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 import 'package:school_app_flutter/core/database/projections/enrollment_suspension_sql.dart';
 import 'package:school_app_flutter/core/offline/db_batching.dart';
@@ -27,16 +29,7 @@ class ClassroomLocalDataSource {
   /// Classe courante COMPOSÉE d'un élève : le dernier transfert local **non
   /// synchronisé** gagne, sinon le miroir. Sous-requête corrélée (année portée
   /// par la ligne membre `m`), réutilisée par le roster et son flag pending.
-  static const String _composedClassroomExpr =
-      '''
-    COALESCE(
-      (SELECT t.to_classroom_id FROM $transfersTable t
-         WHERE t.student_id = m.student_id
-           AND t.academic_year_id = m.academic_year_id
-           AND t.sync_status <> 'SYNCED'
-         ORDER BY t.transferred_at DESC LIMIT 1),
-      m.classroom_id
-    )''';
+  static final String _composedClassroomExpr = composedClassroomSql('m');
 
   /// `1` si l'élève a un transfert local non synchronisé (⇒ il est dans la
   /// classe consultée VIA ce transfert : la pastille pending s'affiche).
@@ -48,11 +41,6 @@ class ClassroomLocalDataSource {
          AND t.academic_year_id = m.academic_year_id
          AND t.sync_status <> 'SYNCED'
     ) AS has_pending_transfer''';
-
-  static const String _rosterOrderBy =
-      'student_last_name COLLATE NOCASE ASC, '
-      'student_middle_name COLLATE NOCASE ASC, '
-      'student_first_name COLLATE NOCASE ASC';
 
   /// Upsert transactionnel (par lots) d'une page de classes pullées (CF2, flux
   /// `classrooms` — indépendant du roster). `synced_at` posé sur chaque ligne
@@ -161,12 +149,23 @@ class ClassroomLocalDataSource {
     final rows = await _db.rawQuery(
       'SELECT m.*, $_hasPendingExpr '
       'FROM $membersTable m '
-      "WHERE m.status = 'ACTIVE' AND $_composedClassroomExpr = ? "
-      'ORDER BY $_rosterOrderBy',
+      "WHERE m.status = 'ACTIVE' AND $_composedClassroomExpr = ?",
       [classroomId],
     );
-    return rows.map(ClassroomMemberDto.fromMap).toList(growable: false);
+    return _inOrder(rows);
   }
+
+  /// L'ordre des trois onglets et des documents : SQLite ne sait pas replier
+  /// les accents, « ÉMILE » passerait après « ZOLA ».
+  static List<ClassroomMemberDto> _inOrder(List<Map<String, Object?>> rows) =>
+      rows.map(ClassroomMemberDto.fromMap).toList()..sort(
+        PersonNameComparator.by(
+          lastName: (m) => m.studentLastName,
+          surname: (m) => m.studentMiddleName,
+          firstName: (m) => m.studentFirstName,
+          id: (m) => m.studentId,
+        ),
+      );
 
   /// Recherche locale dans le roster ACTIVE composé (CF3) : filtre nom /
   /// post-nom / prénom, insensible à la casse — reproduit `members/search` sans
@@ -184,11 +183,10 @@ class ClassroomLocalDataSource {
       "WHERE m.status = 'ACTIVE' AND $_composedClassroomExpr = ? AND ("
       'LOWER(m.student_first_name) LIKE ? OR '
       'LOWER(m.student_last_name) LIKE ? OR '
-      'LOWER(m.student_middle_name) LIKE ?) '
-      'ORDER BY $_rosterOrderBy',
+      'LOWER(m.student_middle_name) LIKE ?)',
       [classroomId, like, like, like],
     );
-    return rows.map(ClassroomMemberDto.fromMap).toList(growable: false);
+    return _inOrder(rows);
   }
 
   /// Écrit l'événement de transfert **et** enfile l'outbox dans **une**

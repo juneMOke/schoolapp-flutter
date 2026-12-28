@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/features/enrollment/dossier/data/dossier_change_bus.dart';
+import 'package:school_app_flutter/features/enrollment_level_correction/data/level_correction_change_bus.dart';
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
@@ -49,7 +51,11 @@ import 'package:sqflite_common/sqlite_api.dart';
 void registerClassesV2(GetIt getIt) {
   final requiredAuth = getIt<Map<String, dynamic>>();
   getIt
-    ..registerLazySingleton(ClassroomMovementChangeBus.new)
+    ..registerLazySingleton(
+      () => ClassroomMovementChangeBus(
+        schoolId: () => getIt<CurrentUserContext>().schoolId,
+      ),
+    )
     ..registerLazySingleton(() => ClassroomMovementApi(getIt<Dio>()))
     ..registerLazySingleton(() => ClassroomMovementReadDao(getIt<Database>()))
     ..registerLazySingleton(() => ClassroomMovementWriteDao(getIt<Database>()))
@@ -79,6 +85,8 @@ void registerClassesV2(GetIt getIt) {
         past: getIt<ClassesPastYearSource>(),
         movements: getIt<ClassroomMovementChangeBus>(),
         suspensions: getIt<EnrollmentSuspensionChangeBus>(),
+        dossiers: getIt<DossierChangeBus>(),
+        levels: getIt<LevelCorrectionChangeBus>(),
         pulls: getIt<PullCompletionBus>(),
         currentUser: getIt<CurrentUserContext>(),
       ),

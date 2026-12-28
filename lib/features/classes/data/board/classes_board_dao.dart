@@ -27,7 +27,7 @@ class ClassesBoardDao {
             classrooms: await _classrooms(txn, academicYearId),
             members: await _members(txn, academicYearId),
             enrolled: await _enrolled(txn, academicYearId),
-            suspensions: await _suspensions(txn, academicYearId),
+            suspensions: await suspensionsOf(txn, academicYearId),
             pending: pending,
             awaiting: awaiting,
             cancelled: await _cancelled(txn, academicYearId),
@@ -151,8 +151,8 @@ class ClassesBoardDao {
     return text.isEmpty ? null : text;
   }
 
-  Future<Map<String, BoardSuspension>> _suspensions(
-    Transaction txn,
+  static Future<Map<String, BoardSuspension>> suspensionsOf(
+    DatabaseExecutor txn,
     String yearId,
   ) async {
     final rows = await txn.query(

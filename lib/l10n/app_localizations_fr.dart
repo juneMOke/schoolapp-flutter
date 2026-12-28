@@ -7710,6 +7710,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get clsRepLevelsOwnHint => 'Vous voyez les classes où vous enseignez';
 
   @override
+  String get clsRepLevelsReadHint => 'Touchez un niveau pour voir ses classes';
+
+  @override
   String get clsRepFilterToTreat => 'À traiter';
 
   @override
@@ -8665,6 +8668,14 @@ class AppLocalizationsFr extends AppLocalizations {
       one: '1 classe',
     );
     return '$_temp0 · $percent % des élèves';
+  }
+
+  @override
+  String get clsDashOthers => 'Sexe non précisé';
+
+  @override
+  String clsDashOthersShort(int n) {
+    return '$n non précisé';
   }
 
   @override

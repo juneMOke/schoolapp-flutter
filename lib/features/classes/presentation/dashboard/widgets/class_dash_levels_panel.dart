@@ -88,9 +88,9 @@ class _ClassDashLevelsPanelState extends State<ClassDashLevelsPanel> {
         children: [
           if (narrow) ...[
             segments,
-            const Align(
+            Align(
               alignment: AlignmentDirectional.centerEnd,
-              child: ClassDashLegend(),
+              child: ClassDashLegend(others: cycle.load.others > 0),
             ),
           ] else
             Row(
@@ -102,7 +102,7 @@ class _ClassDashLevelsPanelState extends State<ClassDashLevelsPanel> {
                     child: segments,
                   ),
                 ),
-                const ClassDashLegend(),
+                ClassDashLegend(others: cycle.load.others > 0),
               ],
             ),
           EtRiseIn(

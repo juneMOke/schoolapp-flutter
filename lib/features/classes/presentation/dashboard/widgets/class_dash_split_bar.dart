@@ -99,7 +99,11 @@ class ClassDashLoadBar extends StatelessWidget {
 
 /// « ■ Filles  ■ Garçons ».
 class ClassDashLegend extends StatelessWidget {
-  const ClassDashLegend({super.key});
+  /// Des élèves n'ont ni fille ni garçon au dossier : la barre a un troisième
+  /// morceau, que la légende nomme.
+  final bool others;
+
+  const ClassDashLegend({super.key, this.others = false});
 
   @override
   Widget build(BuildContext context) {
@@ -129,6 +133,7 @@ class ClassDashLegend extends StatelessWidget {
       children: [
         entry(AppColors.clsDashGirls, l10n.clsDashGirls),
         entry(AppColors.clsDashBoys, l10n.clsDashBoys),
+        if (others) entry(AppColors.clsDashOthers, l10n.clsDashOthers),
       ],
     );
   }
@@ -159,6 +164,8 @@ class ClassDashCounts extends StatelessWidget {
             text: l10n.clsDashBoysShort(load.boys),
             style: const TextStyle(color: AppColors.clsDashBoys),
           ),
+          if (load.others > 0)
+            TextSpan(text: ' · ${l10n.clsDashOthersShort(load.others)}'),
         ],
       ),
     );

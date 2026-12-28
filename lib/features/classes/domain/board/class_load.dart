@@ -16,6 +16,15 @@ class ClassLoad extends Equatable {
 
   int get total => girls + boys + others;
 
+  int get girlsPercent => _percent(girls);
+
+  /// Le reste à cent quand il n'y a que des filles et des garçons : deux
+  /// arrondis séparés feraient 101 %.
+  int get boysPercent =>
+      total == 0 || others > 0 ? _percent(boys) : 100 - girlsPercent;
+
+  int _percent(int part) => total == 0 ? 0 : (part * 100 / total).round();
+
   int of(ClassGender gender) => switch (gender) {
     ClassGender.female => girls,
     ClassGender.male => boys,

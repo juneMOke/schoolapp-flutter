@@ -8,42 +8,55 @@ import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 
-/// Un chiffre du bandeau : icône et libellé en capitales, valeur qui compte
-/// jusqu'à elle, note. [lead] : la première, plus grande et cerclée d'or.
-class ClassDashTile extends StatelessWidget {
+/// Un chiffre du bandeau, le même sur les trois onglets : icône et libellé en
+/// capitales, valeur qui compte jusqu'à elle, note.
+class ClassBannerTile extends StatelessWidget {
   final IconData icon;
   final String label;
-  final int value;
+  final num value;
+  final String Function(num value) format;
   final String? note;
-  final Color ink;
+
+  /// L'encre du chiffre ; `null` : celle du bandeau, icône dorée.
+  final Color? ink;
+
+  /// La première : plus grande et cerclée d'or.
   final bool lead;
 
   /// Une tuile qui mène quelque part porte une flèche.
   final VoidCallback? onTap;
 
-  const ClassDashTile({
+  /// Elle filtre en ce moment ; `null` : elle ne filtre pas.
+  final bool? selected;
+
+  const ClassBannerTile({
     super.key,
     required this.icon,
     required this.label,
     required this.value,
-    required this.note,
-    this.ink = AppColors.kubaBannerOn,
+    this.format = formatCount,
+    this.note,
+    this.ink,
     this.lead = false,
     this.onTap,
+    this.selected,
   });
 
   @override
   Widget build(BuildContext context) {
+    final chosen = selected ?? false;
     final tile = Container(
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.lg,
         vertical: AppSpacing.md,
       ),
       decoration: BoxDecoration(
-        color: lead ? AppColors.clsDashBannerLead : AppColors.kubaBannerTile,
+        color: lead || chosen
+            ? AppColors.clsDashBannerLead
+            : AppColors.kubaBannerTile,
         borderRadius: AppRadius.brLg,
         border: Border.all(
-          color: lead
+          color: lead || chosen
               ? AppColors.clsDashBannerLeadEdge
               : AppColors.calendarBannerTileBorder,
         ),
@@ -58,7 +71,7 @@ class ClassDashTile extends StatelessWidget {
               Icon(
                 icon,
                 size: AppDimensions.clsDashIcon,
-                color: ink == AppColors.kubaBannerOn ? AppColors.orDoux : ink,
+                color: ink ?? AppColors.orDoux,
               ),
               Expanded(
                 child: Text(
@@ -72,18 +85,20 @@ class ClassDashTile extends StatelessWidget {
                 ),
               ),
               if (onTap != null)
-                const Icon(
-                  Icons.arrow_forward,
+                Icon(
+                  chosen ? Icons.check_rounded : Icons.arrow_forward,
                   size: AppDimensions.clsDashIcon,
-                  color: AppColors.kubaBannerOnMuted,
+                  color: chosen
+                      ? AppColors.orDoux
+                      : AppColors.kubaBannerOnMuted,
                 ),
             ],
           ),
           EtCountUp(
             value: value,
-            format: formatCount,
+            format: format,
             style: AppTypography.headlineLarge.copyWith(
-              color: ink,
+              color: ink ?? AppColors.kubaBannerOn,
               fontSize: lead
                   ? AppDimensions.clsDashTileFigureLead
                   : AppDimensions.clsDashTileFigure,
@@ -100,12 +115,21 @@ class ClassDashTile extends StatelessWidget {
         ],
       ),
     );
-    if (onTap == null) return MergeSemantics(child: tile);
-    return EtPressable(
+    final spoken = [label, format(value), ?note].join(', ');
+    if (onTap == null) {
+      return Semantics(label: spoken, excludeSemantics: true, child: tile);
+    }
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: spoken,
       onTap: onTap,
-      borderRadius: AppRadius.brLg,
-      semanticLabel: [label, formatCount(value), ?note].join(', '),
-      child: tile,
+      excludeSemantics: true,
+      child: EtPressable(
+        onTap: onTap,
+        borderRadius: AppRadius.brLg,
+        child: tile,
+      ),
     );
   }
 }

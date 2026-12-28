@@ -6,7 +6,6 @@ import 'package:school_app_flutter/features/classes/domain/board/classes_board.d
 import 'package:school_app_flutter/features/classes/domain/lists/student_search.dart';
 import 'package:school_app_flutter/features/classes/presentation/lists/common/lists_banner.dart';
 import 'package:school_app_flutter/features/classes/presentation/lists/common/lists_env.dart';
-import 'package:school_app_flutter/features/classes/presentation/lists/common/lists_look.dart';
 import 'package:school_app_flutter/features/classes/presentation/lists/home/student_finder.dart';
 import 'package:school_app_flutter/features/classes/presentation/lists/home/waiting_strip.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -39,7 +38,8 @@ class ListsHome extends StatelessWidget {
       children: [
         _banner(context, l10n, waiting),
         StudentFinder(board: board, env: env, onOpen: onStudent),
-        if (waiting > 0) WaitingStrip(count: waiting, onOpen: onDistribution),
+        if (env.personal && waiting > 0)
+          WaitingStrip(count: waiting, onOpen: onDistribution),
         panel,
       ],
     );
@@ -54,8 +54,7 @@ class ListsHome extends StatelessWidget {
     final cycles = board.cycles.where(
       (c) => c.levels.any((l) => l.classes.isNotEmpty),
     );
-    String share(int part) =>
-        l10n.clsListPercent(ListsText.percent(part, load.total));
+    String share(int percent) => l10n.clsListPercent(percent);
     return ListsBanner(
       overtitle: l10n.clsListEyebrow,
       title: l10n.clsListTitle,
@@ -81,17 +80,17 @@ class ListsHome extends StatelessWidget {
           icon: Icons.female,
           label: l10n.clsListTileGirls,
           value: load.girls,
-          hint: share(load.girls),
+          hint: share(load.girlsPercent),
           figure: AppColors.clsListGirlsOnBanner,
         ),
         ListsTile(
           icon: Icons.male,
           label: l10n.clsListTileBoys,
           value: load.boys,
-          hint: share(load.boys),
+          hint: share(load.boysPercent),
           figure: AppColors.clsListBoysOnBanner,
         ),
-        if (!env.ownClassesOnly)
+        if (env.personal)
           ListsTile(
             icon: Icons.person_add_alt,
             label: l10n.clsListTileWaiting,

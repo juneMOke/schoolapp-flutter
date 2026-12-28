@@ -97,6 +97,19 @@ class ClassesPastYearSource {
       for (final item in payload[key] as List)
         (item as Map).cast<String, Object?>(),
     ];
+    final members = [
+      for (final m in list('members')) ClassroomMemberDto.fromMap(m),
+    ];
+    // Le motif et la date viennent des périodes, tirées toutes années
+    // confondues ; l'effectif, lui, reste celui du serveur.
+    final suspensions = await ClassesBoardDao.suspensionsOf(
+      _db,
+      academicYearId,
+    );
+    final inactive = {
+      for (final m in members)
+        if (m.status == 'INACTIVE') m.studentId,
+    };
     return (
       ClassesBoardBuilder.build(
         ClassesBoardRows(
@@ -105,9 +118,11 @@ class ClassesPastYearSource {
           classrooms: [
             for (final c in list('classrooms')) ClassroomDto.fromMap(c),
           ],
-          members: [
-            for (final m in list('members')) ClassroomMemberDto.fromMap(m),
-          ],
+          members: members,
+          suspensions: {
+            for (final MapEntry(:key, :value) in suspensions.entries)
+              if (inactive.contains(key)) key: value,
+          },
         ),
       ),
       rows.single['fetched_at']! as int,

@@ -4,8 +4,8 @@ import 'package:school_app_flutter/core/formatters/count_format.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/classes/domain/dashboard/class_dash_figures.dart';
+import 'package:school_app_flutter/features/classes/presentation/common/class_banner_tile.dart';
 import 'package:school_app_flutter/features/classes/presentation/dashboard/helpers/class_dash_texts.dart';
-import 'package:school_app_flutter/features/classes/presentation/dashboard/widgets/class_dash_tile.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Les cinq tuiles du bandeau ; étroit, « Classes » s'efface (R2).
@@ -41,9 +41,8 @@ class ClassDashTiles extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final load = figures.load;
-    String share(int part) =>
-        l10n.clsDashShareOfActives(ClassDashFigures.percent(part, load.total));
-    final lead = ClassDashTile(
+    String share(int percent) => l10n.clsDashShareOfActives(percent);
+    final lead = ClassBannerTile(
       icon: Icons.groups_outlined,
       label: l10n.clsDashActives,
       value: load.total,
@@ -51,22 +50,22 @@ class ClassDashTiles extends StatelessWidget {
       lead: true,
       onTap: onTable,
     );
-    final girls = ClassDashTile(
+    final girls = ClassBannerTile(
       icon: Icons.person_outline,
       label: l10n.clsDashGirls,
       value: load.girls,
-      note: share(load.girls),
+      note: share(load.girlsPercent),
       ink: AppColors.clsDashBannerGirls,
     );
-    final boys = ClassDashTile(
+    final boys = ClassBannerTile(
       icon: Icons.person_outline,
       label: l10n.clsDashBoys,
       value: load.boys,
-      note: share(load.boys),
+      note: share(load.boysPercent),
       ink: AppColors.clsDashBannerBoys,
     );
     final none = figures.inactive == 0;
-    final inactive = ClassDashTile(
+    final inactive = ClassBannerTile(
       icon: Icons.person_off_outlined,
       label: l10n.clsDashInactives,
       value: figures.inactive,
@@ -74,7 +73,7 @@ class ClassDashTiles extends StatelessWidget {
       ink: AppColors.syncWarningOnDark,
       onTap: none ? null : onInactives,
     );
-    final classes = ClassDashTile(
+    final classes = ClassBannerTile(
       icon: Icons.grid_view_outlined,
       label: l10n.clsDashClasses,
       value: figures.classCount,

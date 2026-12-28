@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/classes/presentation/common/class_table_tone.dart';
 import 'package:school_app_flutter/core/components/results/results_effects.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_column_row_scope.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_column_table.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_row_eye_button.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
-import 'package:school_app_flutter/core/theme/listing_tones.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -105,7 +105,7 @@ class RosterTable extends StatelessWidget {
     return EteeloColumnTable(
       minWidth: AppDimensions.clsListTableMin,
       widths: widths,
-      tone: ListingTones.table,
+      tone: kClassTableTone,
       raised: true,
       headerPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
       headers: [
@@ -151,7 +151,7 @@ class RosterTable extends StatelessWidget {
 
   Widget _sort(AppLocalizations l10n, String label, RosterSort sort) {
     final active = query.sort == sort;
-    final ink = ListingTones.table.headerInk;
+    final ink = kClassTableTone.headerInk;
     final text = Text(
       label.toUpperCase(),
       style: AppTypography.labelSmall.copyWith(

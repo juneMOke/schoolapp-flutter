@@ -1,6 +1,6 @@
+import 'package:school_app_flutter/features/classes/presentation/common/class_banner_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/banners/kuba_banner_pill.dart';
-import 'package:school_app_flutter/core/components/dashboard/banner_tile.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/features/classes/domain/board/level_distribution_filter.dart';
@@ -30,7 +30,7 @@ class DistributionHomeBanner extends StatelessWidget {
     final counts = this.counts;
     final narrow =
         MediaQuery.sizeOf(context).width < AppBreakpoints.detailCompactMax;
-    BannerTile tile(
+    ClassBannerTile tile(
       LevelFilter target, {
       required IconData icon,
       required String label,
@@ -40,18 +40,14 @@ class DistributionHomeBanner extends StatelessWidget {
       Color? ink,
     }) {
       final shown = value ?? counts!.of(target);
-      return BannerTile(
+      return ClassBannerTile(
         icon: icon,
-        label: label.toUpperCase(),
-        accent: AppColors.orDoux,
-        valueInk: ink,
-        values: [BannerTileValue(shown, (v) => '${v.round()}')],
-        detail: detail,
-        semanticsLabel: l10n.clsRepTileSemantics(label, '$shown', detail),
-        headArrow: true,
-        pressable: true,
-        labelLines: 2,
-        selected: selectable && filter == target,
+        label: label,
+        value: shown,
+        note: detail,
+        ink: ink,
+        lead: !selectable,
+        selected: selectable ? filter == target : null,
         onTap: () => onFilter(target),
       );
     }

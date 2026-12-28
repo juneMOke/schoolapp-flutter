@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/classes/data/datasources/offline/composed_classroom_sql.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_row.dart';
@@ -19,7 +20,8 @@ class FirstEnrollmentReadDao {
 
   /// Ni annulées, ni simples pré-inscriptions : les confirmées et les
   /// brouillons de l'année.
-  static const String _rowsSql = '''
+  static const String _rowsSql =
+      '''
     SELECT e.id AS enrollment_id, e.student_id AS student_id,
            e.enrollment_type AS enrollment_type,
            e.enrollment_date AS enrollment_date, e.recorded_at AS recorded_at,
@@ -76,7 +78,7 @@ class FirstEnrollmentReadDao {
            -- La classe : le membre actif ; pour un élève désactivé, qui
            -- n'en a plus, sa dernière classe (avenant 5).
            (SELECT rc.name FROM ref_classroom_members cm
-              JOIN ref_classrooms rc ON rc.id = cm.classroom_id
+              JOIN ref_classrooms rc ON rc.id = ${composedClassroomSql('cm')}
              WHERE cm.student_id = e.student_id
                AND cm.academic_year_id = e.academic_year_id
                AND (cm.status = 'ACTIVE'
