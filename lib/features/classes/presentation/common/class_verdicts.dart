@@ -37,6 +37,11 @@ class _ClassVerdictsState extends State<ClassVerdicts> {
     final l10n = AppLocalizations.of(context)!;
     if (verdict.refusal != null) {
       AppSnackBar.showWarning(context, l10n.clsListRefusedAll);
+    } else if (verdict.enrollmentRefused > 0) {
+      AppSnackBar.showWarning(
+        context,
+        l10n.clsListEnrollmentRefused(verdict.enrollmentRefused),
+      );
     } else if (verdict.skipped > 0) {
       AppSnackBar.showWarning(context, l10n.clsListRefused(verdict.skipped));
     }

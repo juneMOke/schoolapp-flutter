@@ -9511,6 +9511,8 @@
   "clsListContactAdmin": "Contacter l'administrateur",
   "clsListRefused": "{count, plural, =1{Le serveur a laissé 1 élève dans une autre classe : la liste a été corrigée.} other{Le serveur a laissé {count} élèves dans une autre classe : les listes ont été corrigées.}}",
   "@clsListRefused": {"placeholders": {"count": {"type": "int"}}},
+  "clsListEnrollmentRefused": "{count, plural, =1{1 élève n'a pas pu être placé : son inscription a été refusée. Corrigez son dossier.} other{{count} élèves n'ont pas pu être placés : leur inscription a été refusée. Corrigez leur dossier.}}",
+  "@clsListEnrollmentRefused": {"placeholders": {"count": {"type": "int"}}},
   "clsListRefusedAll": "Le serveur a refusé un mouvement : les élèves ont retrouvé leur classe.",
   "clsListHeldForeign": "Téléchargement retenu : des changements faits avec un autre compte attendent encore sur cet appareil ({classes}). Ce compte doit s'y reconnecter pour les envoyer.",
   "@clsListHeldForeign": {"placeholders": {"classes": {"type": "String"}}},

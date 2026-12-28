@@ -9152,6 +9152,8 @@
   "clsListContactAdmin": "Contact the administrator",
   "clsListRefused": "{count, plural, =1{The server left 1 student in another class: the list was corrected.} other{The server left {count} students in another class: the lists were corrected.}}",
   "@clsListRefused": {"placeholders": {"count": {"type": "int"}}},
+  "clsListEnrollmentRefused": "{count, plural, =1{1 student could not be placed: their enrolment was refused. Correct their file.} other{{count} students could not be placed: their enrolment was refused. Correct their files.}}",
+  "@clsListEnrollmentRefused": {"placeholders": {"count": {"type": "int"}}},
   "clsListRefusedAll": "The server refused a movement: the students are back in their class.",
   "clsListHeldForeign": "Download held: changes made with another account are still waiting on this device ({classes}). That account must sign in here again to send them.",
   "@clsListHeldForeign": {"placeholders": {"classes": {"type": "String"}}},

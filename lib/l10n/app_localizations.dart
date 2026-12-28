@@ -25897,6 +25897,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{The server left 1 student in another class: the list was corrected.} other{The server left {count} students in another class: the lists were corrected.}}'**
   String clsListRefused(int count);
 
+  /// No description provided for @clsListEnrollmentRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student could not be placed: their enrolment was refused. Correct their file.} other{{count} students could not be placed: their enrolment was refused. Correct their files.}}'**
+  String clsListEnrollmentRefused(int count);
+
   /// No description provided for @clsListRefusedAll.
   ///
   /// In en, this message translates to:

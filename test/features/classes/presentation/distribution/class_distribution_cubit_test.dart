@@ -208,4 +208,21 @@ void main() {
       );
     },
   );
+
+  test('RE31 : une inscription refusée se dit à part', () async {
+    movements.verdicts.add(
+      const MovementVerdict(
+        movementId: 'm',
+        schoolLevelId: 'm3',
+        enrollmentRefused: 1,
+      ),
+    );
+    await pumpEventQueue();
+    expect(
+      cubit.state.notice,
+      const ServerVerdicts([
+        ServerVerdict(levelId: 'm3', enrollmentRefused: 1),
+      ]),
+    );
+  });
 }

@@ -49,6 +49,7 @@ class ClassDistributionCubit extends Cubit<ClassDistributionState> {
             ServerVerdict(
               levelId: v.schoolLevelId,
               skipped: v.skipped,
+              enrollmentRefused: v.enrollmentRefused,
               refusal: v.refusal,
             ),
           ),

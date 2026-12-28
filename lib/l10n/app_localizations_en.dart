@@ -16907,6 +16907,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String clsListEnrollmentRefused(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count students could not be placed: their enrolment was refused. Correct their files.',
+      one:
+          '1 student could not be placed: their enrolment was refused. Correct their file.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get clsListRefusedAll =>
       'The server refused a movement: the students are back in their class.';
 
