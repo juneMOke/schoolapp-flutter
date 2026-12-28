@@ -124,6 +124,7 @@ class _EventFormDialogState extends State<EventFormDialog> {
       endDate: end,
       yearStart: widget.yearStart,
       yearEnd: widget.yearEnd,
+      isReplacement: _replaces != null,
       // L'élément remplacé ne s'avertit pas lui-même.
       nationalElements: [
         for (final e in widget.nationalElements)

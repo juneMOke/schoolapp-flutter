@@ -25,7 +25,7 @@ abstract final class CaptureBench {
     await _family('Lora', 'assets/fonts/lora');
     final sdk = File(Platform.resolvedExecutable).parent.parent.parent.parent;
     final roots = [
-      if (Platform.environment['FLUTTER_ROOT'] case final root?) root,
+      ?Platform.environment['FLUTTER_ROOT'],
       sdk.path,
       '${sdk.path}/..',
     ];

@@ -1,5 +1,6 @@
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_element.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
+import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_scope.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/services/calendar_days.dart';
 
 /// Un examen interne posé **uniquement** sur des jours fériés nationaux est
@@ -7,7 +8,8 @@ import 'package:school_app_flutter/features/school_calendar/domain/services/cale
 ///
 /// Seuls comptent les jours du lundi au samedi, et il en faut au moins un : un
 /// examen du seul dimanche passe. Une fenêtre qui déborde du férié (21 → 30
-/// décembre, Noël compris) passe aussi : l'écran avertit.
+/// décembre, Noël compris) passe aussi : l'écran avertit. Seul un férié de
+/// toute l'école compte, comme au serveur (`exam-on-holiday-vectors.json`).
 class ExamOnHoliday {
   const ExamOnHoliday._();
 
@@ -18,7 +20,10 @@ class ExamOnHoliday {
   ) {
     final holidays = [
       for (final e in elements)
-        if (e.isNational && e.nature == CalendarNature.publicHoliday) e,
+        if (e.isNational &&
+            e.nature == CalendarNature.publicHoliday &&
+            e.scope is SchoolScope)
+          e,
     ];
     if (holidays.isEmpty) return false;
     var schoolDays = 0;
