@@ -21,7 +21,7 @@ class CalendarsListSkeleton extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const EteeloSkeletonBox(
-            height: AppDimensions.calendarHeroSkeletonHeight,
+            height: AppDimensions.agdCalFrameSkeleton,
             borderRadius: AppRadius.brCard,
           ),
           const SizedBox(height: AppSpacing.lg),

@@ -14,7 +14,14 @@ import 'package:school_app_flutter/features/school_calendar/presentation/widgets
 class AgendaHeroTiles extends StatelessWidget {
   final List<Widget> tiles;
 
-  const AgendaHeroTiles({super.key, required this.tiles});
+  /// Sous cette largeur par tuile, à partir de 760, les trois premières
+  /// tiennent la rangée et le reste passe dessous. `null` — le défaut — : une
+  /// seule rangée.
+  final double? minTileWidth;
+
+  const AgendaHeroTiles({super.key, required this.tiles, this.minTileWidth});
+
+  static const _firstRow = 3;
 
   @override
   Widget build(BuildContext context) {
@@ -28,16 +35,29 @@ class AgendaHeroTiles extends StatelessWidget {
         children: children,
       ),
     );
+    Widget span(int from, int to) => row([
+      for (var i = from; i < to; i++)
+        Expanded(
+          flex: i == 0
+              ? AppDimensions.agendaTileLeadFlex
+              : AppDimensions.agendaTileFlex,
+          child: rise(i),
+        ),
+    ]);
     if (!AgendaHero.isNarrow(context)) {
-      return row([
-        for (var i = 0; i < tiles.length; i++)
-          Expanded(
-            flex: i == 0
-                ? AppDimensions.agendaTileLeadFlex
-                : AppDimensions.agendaTileFlex,
-            child: rise(i),
-          ),
-      ]);
+      final min = minTileWidth;
+      if (min == null || tiles.length <= _firstRow) {
+        return span(0, tiles.length);
+      }
+      return LayoutBuilder(
+        builder: (context, box) => box.maxWidth >= min * tiles.length
+            ? span(0, tiles.length)
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: AppDimensions.agendaTileGap,
+                children: [span(0, _firstRow), span(_firstRow, tiles.length)],
+              ),
+      );
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
