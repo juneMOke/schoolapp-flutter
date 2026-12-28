@@ -1078,167 +1078,6 @@
   "subMenuBoutiqueTill": "Point de vente",
   "subMenuOrganization": "Répartition\ndes élèves",
   "classesOrganisationHeroTitle": "Composition des classes",
-  "classesOrganisationHeroSubtitle": "Repartissez les élèves d'un niveau en sous-classes (ex. 1ere année A, 1ere année B, 1ere année C) et visualisez la liste des élèves par sous-classe.",
-  "classesOrganisationSearchTitle": "Sélection du niveau à organiser",
-  "classesOrganisationHeaderEyebrow": "Composition des classes · Année {schoolYear}",
-  "@classesOrganisationHeaderEyebrow": {
-    "placeholders": {
-      "schoolYear": {
-        "type": "String"
-      }
-    }
-  },
-  "classesOrganisationLevelPlaceholder": "Choisissez d'abord un cycle",
-  "classesOrganisationSearchHint": "Sélectionnez le cycle et le niveau à organiser, puis lancez la recherche pour afficher la répartition actuelle ou préparer la distribution en sous-classes.",
-  "classesOrganisationClassroomFieldLabel": "Sous-classe",
-  "classesOrganisationDistributionLabel": "Critère de répartition",
-  "classesOrganisationDistributionByGender": "Répartition par genre",
-  "classesOrganisationDistributionByPercentage": "Répartition par moyenne",
-  "classesOrganisationDistributeByGenderAction": "Lancer la répartition par genre",
-  "classesOrganisationDistributeOfflineHint": "Vous semblez hors-ligne. Une connexion est nécessaire pour lancer la répartition.",
-  "classesOrganisationDistributeLoadErrorHint": "Impossible de calculer l'effectif à répartir pour le moment. Réessayez plus tard.",
-  "classesDistributionResultEyebrow": "Répartition par genre",
-  "classesDistributionProcessingTitle": "Répartition en cours…",
-  "classesDistributionSuccessTitle": "Répartition réussie",
-  "classesDistributionSuccessSubtitle": "Les élèves ont été répartis de façon équilibrée par genre.",
-  "classesDistributionRecapTitle": "Effectif par classe",
-  "classesDistributionClassHeadcount": "{count} élèves",
-  "@classesDistributionClassHeadcount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "classesDistributionErrorTitle": "Échec de la répartition",
-  "classesDistributionErrorMessage": "Les classes sont restées intactes. Vous pouvez réessayer.",
-  "classesDistributionRetry": "Réessayer",
-  "classesDistributionClose": "Fermer",
-  "classesDistributionKpiHeadcount": "Effectif",
-  "classesDistributionKpiClasses": "Classes",
-  "classesDistributionKpiBoys": "Garçons",
-  "classesDistributionKpiGirls": "Filles",
-  "classesDistributionViewGrid": "Grille",
-  "classesDistributionViewList": "Liste",
-  "classesDistributionClassLabel": "Classe {code}",
-  "@classesDistributionClassLabel": {
-    "placeholders": {
-      "code": {
-        "type": "String"
-      }
-    }
-  },
-  "classesDistributionClassCapacity": "{count} élèves · capacité {capacity}",
-  "@classesDistributionClassCapacity": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "capacity": {
-        "type": "int"
-      }
-    }
-  },
-  "classesDistributionCapacityFull": "complet",
-  "classesOrganisationDistributionSuccess": "Répartition terminée avec succès.",
-  "classesOrganisationSplitInfo": "Mode sous-classes actif : affichage par sous-classe avec effectifs et statistiques.",
-  "classesOrganisationNonSplitInfo": "Mode classe unique actif : liste des élèves du niveau sélectionné.",
-  "classesOrganisationLoadingTitle": "Chargement des classes…",
-  "classesOrganisationEmptyTitle": "Aucun élève à répartir",
-  "classesOrganisationEmptyInvite": "Inscrivez des élèves dans ce niveau pour lancer la répartition.",
-  "classesOrganisationOverviewErrorTitle": "Chargement impossible",
-  "classesOrganisationTransferDialogTitle": "Transférer l'élève",
-  "classesReassignCurrentClassState": "Classe actuelle",
-  "classesReassignUnassignedState": "Non réparti",
-  "classesReassignCurrentBadge": "Actuelle",
-  "classesReassignFullBadge": "Complet",
-  "classesReassignOptionStats": "{eff}/{cap} · G {boys} · F {girls}",
-  "@classesReassignOptionStats": {
-    "placeholders": {
-      "eff": {
-        "type": "int"
-      },
-      "cap": {
-        "type": "int"
-      },
-      "boys": {
-        "type": "int"
-      },
-      "girls": {
-        "type": "int"
-      }
-    }
-  },
-  "classesOrganisationTransferAction": "Transférer",
-  "classesOrganisationTransferInProgress": "Transfert en cours...",
-  "classesOrganisationTransferQueued": "Transfert enregistré — en attente de synchronisation.",
-  "classesOrganisationTransferPendingBadge": "En attente",
-  "classesOrganisationTransferNoTarget": "Aucune sous-classe de destination disponible.",
-  "classesOrganisationSelectCycleAndLevelTitle": "Sélectionnez un cycle et un niveau",
-  "classesOrganisationSelectCycleAndLevelSubtitle": "Commencez par choisir un cycle, puis un niveau pour afficher la composition des classes.",
-  "classesOrganisationSelectLevelTitle": "Sélectionnez un niveau",
-  "classesOrganisationSelectLevelSubtitle": "Choisissez maintenant un niveau dans le cycle {cycleName}.",
-  "@classesOrganisationSelectLevelSubtitle": {
-    "placeholders": {
-      "cycleName": {
-        "type": "String"
-      }
-    }
-  },
-  "classesOrganisationPendingTitle": "Niveau pas encore réparti",
-  "classesOrganisationPendingMessage": "Les {count} élèves de {levelName} ne sont rattachés à aucune classe. La répartition automatique équilibre les classes par genre.",
-  "@classesOrganisationPendingMessage": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "levelName": {
-        "type": "String"
-      }
-    }
-  },
-  "classesOrganisationPendingStudentsToDistribute": "{count} élèves à répartir",
-  "@classesOrganisationPendingStudentsToDistribute": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "classesOrganisationGenderBoysPill": "G · {count}",
-  "@classesOrganisationGenderBoysPill": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "classesOrganisationGenderGirlsPill": "F · {count}",
-  "@classesOrganisationGenderGirlsPill": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "classesOrganisationUnassignedTitle": "Élèves non répartis",
-  "classesOrganisationUnassignedSubtitle": "Nouveaux arrivants, transferts annulés…",
-  "classesOrganisationUnassignedBadge": "À affecter",
-  "classesOrganisationNoMembers": "Aucun élève dans cette classe.",
-  "classesOrganisationAssignAction": "Affecter",
-  "classesOrganisationAssignDialogTitle": "Affecter l'élève",
-  "classesOrganisationAssignSuccess": "Élève affecté à la classe.",
-  "classesOrganisationAssignRejected": "Affectation refusée : cet élève est déjà dans une classe, ou son inscription n'est pas sur ce niveau. Actualisez la liste.",
-  "classesOrganisationAssignNotFound": "Classe ou inscription introuvable. Actualisez la liste.",
-  "classesOrganisationLoadingClassroomsCount": "Chargement des membres de {count} sous-classes...",
-  "@classesOrganisationLoadingClassroomsCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "classesOrganisationStudentDetailSoon": "Le détail élève sera disponible au prochain lot.",
   "classesOrganisationErrorNetwork": "Vérifiez votre connexion internet.",
   "classesOrganisationErrorNotFound": "Aucune donnée trouvée pour ces critères.",
   "classesOrganisationErrorValidation": "Certaines informations saisies sont invalides.",
@@ -1258,7 +1097,6 @@
   "classesListLevelUnknown": "—",
   "classesListInitialEmptyTitle": "Aucune recherche en cours",
   "classesListInitialEmptyMessage": "Choisissez un niveau, ou renseignez l'identité complète d'un élève, pour afficher des résultats.",
-  "classesListNoMatchTitle": "Aucun élève ne correspond aux critères",
   "classesListNoMatchMessage": "Essayez d'élargir vos filtres ou de modifier votre recherche.",
   "classesListResultsSummary": "{count} élèves trouvés — {criteria}",
   "@classesListResultsSummary": {
@@ -1279,10 +1117,7 @@
       }
     }
   },
-  "classesListClassroomChipLabel": "Classe",
   "classesListLoadingClassroomMembers": "Chargement des membres de la classe...",
-  "classesListClassroomEmptyMessage": "Aucun élève n'est actuellement affecté à cette classe.",
-  "classesListClassroomFilteredEmptyMessage": "Aucun élève de cette classe ne correspond aux filtres saisis.",
   "classesListStudentDetailSoon": "Le détail élève sera disponible dans une prochaine version.",
   "classesListExportSuccess": "Export copié dans le presse-papiers.",
   "classesListExportFailed": "Impossible de préparer l'export pour le moment.",
@@ -5007,8 +4842,6 @@
   "clsRepSearch": "Chercher un élève du niveau",
   "clsRepSearchClear": "Effacer la recherche",
   "clsRepSearchNone": "Aucun élève ne correspond.",
-  "clsRepSearchCount": "{n, plural, =0{Aucun élève trouvé} =1{1 élève trouvé} other{{n} élèves trouvés}}",
-  "@clsRepSearchCount": {"placeholders": {"n": {"type": "int"}}},
   "clsRepHistoryButton": "{n, plural, =0{Historique} other{Historique ({n})}}",
   "@clsRepHistoryButton": {"placeholders": {"n": {"type": "int"}}},
   "clsRepRebalance": "Rééquilibrer",
@@ -5359,69 +5192,6 @@
       }
     }
   },
-  "classesStatsDashboardTitle": "Vue d'ensemble Classes — Année scolaire",
-  "classesStatsSchoolYearUnavailable": "Année scolaire indisponible",
-  "classesStatsHeaderA11yLabel": "Tableau de bord des classes, année scolaire {schoolYear}",
-  "@classesStatsHeaderA11yLabel": {
-    "placeholders": {
-      "schoolYear": {
-        "type": "String"
-      }
-    }
-  },
-  "classesStatsKpiTotalStudents": "TOTAL ELEVES",
-  "classesStatsKpiActiveGirls": "TOTAL FILLES",
-  "classesStatsKpiActiveBoys": "GARCONS",
-  "classesStatsKpiInactiveStudents": "TOTAL ELEVES INACTIFS",
-  "classesStatsSectionCycleDistribution": "Répartition des actifs par cycle",
-  "classesStatsSectionLevelDistribution": "Répartition des niveaux — {cycleCode}",
-  "@classesStatsSectionLevelDistribution": {
-    "placeholders": {
-      "cycleCode": {
-        "type": "String"
-      }
-    }
-  },
-  "classesStatsSectionClassroomDetail": "Détail des classes",
-  "classesStatsDetailColumnClassroom": "Classe",
-  "classesStatsDetailColumnCycle": "Cycle",
-  "classesStatsDetailColumnLevel": "Niveau",
-  "classesStatsDetailColumnTotal": "Total",
-  "classesStatsDetailColumnGirls": "Filles",
-  "classesStatsDetailColumnBoys": "Garçons",
-  "classesStatsNoData": "Aucune donnée disponible pour cette période",
-  "classesStatsKpiBandA11yLabel": "Bandeau des indicateurs clés classes",
-  "classesStatsCycleChartA11yLabel": "Graphique de répartition des élèves actifs par cycle",
-  "classesStatsLevelChartA11yLabel": "Graphique de répartition des élèves actifs par niveau pour le cycle {cycleCode}",
-  "@classesStatsLevelChartA11yLabel": {
-    "placeholders": {
-      "cycleCode": {
-        "type": "String"
-      }
-    }
-  },
-  "classesStatsDetailA11yLabel": "Tableau détaillé des classes avec effectifs par genre",
-  "classesStatsLoadingA11yLabel": "Chargement des statistiques classes en cours",
-  "classesStatsErrorTitle": "Erreur de chargement",
-  "classesStatsRetry": "Réessayer",
-  "classesStatsRetryHint": "Relancer le chargement des statistiques classes",
-  "classesStatsErrorA11yLabel": "Erreur de chargement des statistiques classes : {message}",
-  "@classesStatsErrorA11yLabel": {
-    "placeholders": {
-      "message": {
-        "type": "String"
-      }
-    }
-  },
-  "classesStatsNetworkError": "Impossible de charger les statistiques classes. Vérifiez votre connexion internet.",
-  "classesStatsNotFoundError": "Aucune statistique classes disponible.",
-  "classesStatsValidationError": "Les paramètres demandés sont invalides.",
-  "classesStatsUnauthorizedError": "Vous n'êtes pas autorisé à consulter ces statistiques.",
-  "classesStatsInvalidCredentialsError": "Session invalide, reconnectez-vous.",
-  "classesStatsServerError": "Le serveur est indisponible pour le moment.",
-  "classesStatsStorageError": "Une erreur locale empêche l'affichage des statistiques.",
-  "classesStatsAuthError": "Une erreur d'authentification empêche le chargement des statistiques.",
-  "classesStatsUnknownError": "Une erreur inattendue est survenue lors du chargement des statistiques.",
   "financeStatsRetry": "Réessayer",
   "financeStatsNetworkError": "Impossible de charger les statistiques finance. Vérifiez votre connexion internet.",
   "financeStatsNotFoundError": "Aucune statistique finance disponible.",

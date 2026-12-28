@@ -4,7 +4,6 @@ import 'package:get_it/get_it.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
 import 'package:school_app_flutter/features/classes/presentation/bloc/classroom_bloc.dart';
-import 'package:school_app_flutter/features/classes/presentation/bloc/classroom_stats_bloc.dart';
 import 'package:school_app_flutter/features/classes/presentation/bloc/offline/classroom_offline_bloc.dart';
 import 'package:school_app_flutter/features/classes/presentation/board/classes_board_cubit.dart';
 import 'package:school_app_flutter/features/classes/presentation/pages/classes_feature_scope.dart';
@@ -16,8 +15,6 @@ class _MockAcademicYearContextBloc extends Mock
     implements AcademicYearContextBloc {}
 
 class _MockClassroomBloc extends Mock implements ClassroomBloc {}
-
-class _MockClassroomStatsBloc extends Mock implements ClassroomStatsBloc {}
 
 class _MockClassesBoardCubit extends Mock implements ClassesBoardCubit {}
 
@@ -46,11 +43,6 @@ void main() {
     });
     GetIt.instance.registerFactory<AcademicYearContextBloc>(() {
       final mock = _MockAcademicYearContextBloc();
-      when(() => mock.close()).thenAnswer((_) async {});
-      return mock;
-    });
-    GetIt.instance.registerFactory<ClassroomStatsBloc>(() {
-      final mock = _MockClassroomStatsBloc();
       when(() => mock.close()).thenAnswer((_) async {});
       return mock;
     });

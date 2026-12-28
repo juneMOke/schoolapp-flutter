@@ -1122,167 +1122,6 @@
     "description": "Organization sub-menu title"
   },
   "classesOrganisationHeroTitle": "Class composition",
-  "classesOrganisationHeroSubtitle": "Distribute students from one level into sub-classes (e.g. Grade 1 A, Grade 1 B, Grade 1 C) and view the student list for each sub-class.",
-  "classesOrganisationSearchTitle": "Level selection for class distribution",
-  "classesOrganisationHeaderEyebrow": "Class composition · Year {schoolYear}",
-  "@classesOrganisationHeaderEyebrow": {
-    "placeholders": {
-      "schoolYear": {
-        "type": "String"
-      }
-    }
-  },
-  "classesOrganisationLevelPlaceholder": "Choose a cycle first",
-  "classesOrganisationSearchHint": "Select the cycle and level to organize, then run the search to view the current distribution or prepare sub-class distribution.",
-  "classesOrganisationClassroomFieldLabel": "Classroom",
-  "classesOrganisationDistributionLabel": "Distribution criterion",
-  "classesOrganisationDistributionByGender": "Distribute by gender",
-  "classesOrganisationDistributionByPercentage": "Distribute by average",
-  "classesOrganisationDistributeByGenderAction": "Start gender-based distribution",
-  "classesOrganisationDistributeOfflineHint": "You seem to be offline. A connection is required to start the distribution.",
-  "classesOrganisationDistributeLoadErrorHint": "Unable to compute the headcount to distribute right now. Please try again later.",
-  "classesDistributionResultEyebrow": "Gender distribution",
-  "classesDistributionProcessingTitle": "Distribution in progress…",
-  "classesDistributionSuccessTitle": "Distribution complete",
-  "classesDistributionSuccessSubtitle": "Students were evenly distributed by gender.",
-  "classesDistributionRecapTitle": "Headcount per class",
-  "classesDistributionClassHeadcount": "{count} students",
-  "@classesDistributionClassHeadcount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "classesDistributionErrorTitle": "Distribution failed",
-  "classesDistributionErrorMessage": "The classes were left intact. You can try again.",
-  "classesDistributionRetry": "Retry",
-  "classesDistributionClose": "Close",
-  "classesDistributionKpiHeadcount": "Headcount",
-  "classesDistributionKpiClasses": "Classes",
-  "classesDistributionKpiBoys": "Boys",
-  "classesDistributionKpiGirls": "Girls",
-  "classesDistributionViewGrid": "Grid",
-  "classesDistributionViewList": "List",
-  "classesDistributionClassLabel": "Class {code}",
-  "@classesDistributionClassLabel": {
-    "placeholders": {
-      "code": {
-        "type": "String"
-      }
-    }
-  },
-  "classesDistributionClassCapacity": "{count} students · capacity {capacity}",
-  "@classesDistributionClassCapacity": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "capacity": {
-        "type": "int"
-      }
-    }
-  },
-  "classesDistributionCapacityFull": "full",
-  "classesOrganisationDistributionSuccess": "Distribution completed successfully.",
-  "classesOrganisationSplitInfo": "Split mode enabled: classroom grid with members and stats.",
-  "classesOrganisationNonSplitInfo": "Non-split mode enabled: student list for the selected level.",
-  "classesOrganisationLoadingTitle": "Loading classes…",
-  "classesOrganisationEmptyTitle": "No student to distribute",
-  "classesOrganisationEmptyInvite": "Enroll students in this level to start the distribution.",
-  "classesOrganisationOverviewErrorTitle": "Unable to load",
-  "classesOrganisationTransferDialogTitle": "Transfer student",
-  "classesReassignCurrentClassState": "Current class",
-  "classesReassignUnassignedState": "Unassigned",
-  "classesReassignCurrentBadge": "Current",
-  "classesReassignFullBadge": "Full",
-  "classesReassignOptionStats": "{eff}/{cap} · B {boys} · G {girls}",
-  "@classesReassignOptionStats": {
-    "placeholders": {
-      "eff": {
-        "type": "int"
-      },
-      "cap": {
-        "type": "int"
-      },
-      "boys": {
-        "type": "int"
-      },
-      "girls": {
-        "type": "int"
-      }
-    }
-  },
-  "classesOrganisationTransferAction": "Transfer",
-  "classesOrganisationTransferInProgress": "Transfer in progress...",
-  "classesOrganisationTransferQueued": "Transfer saved — pending synchronization.",
-  "classesOrganisationTransferPendingBadge": "Pending",
-  "classesOrganisationTransferNoTarget": "No destination classroom is available.",
-  "classesOrganisationSelectCycleAndLevelTitle": "Select a cycle and a level",
-  "classesOrganisationSelectCycleAndLevelSubtitle": "Start by selecting a cycle, then a level to display class composition.",
-  "classesOrganisationSelectLevelTitle": "Select a level",
-  "classesOrganisationSelectLevelSubtitle": "Now select a level in the {cycleName} cycle.",
-  "@classesOrganisationSelectLevelSubtitle": {
-    "placeholders": {
-      "cycleName": {
-        "type": "String"
-      }
-    }
-  },
-  "classesOrganisationPendingTitle": "Level not distributed yet",
-  "classesOrganisationPendingMessage": "{count} students in {levelName} aren''t assigned to any class. Automatic distribution balances the classes by gender.",
-  "@classesOrganisationPendingMessage": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "levelName": {
-        "type": "String"
-      }
-    }
-  },
-  "classesOrganisationPendingStudentsToDistribute": "{count} students to distribute",
-  "@classesOrganisationPendingStudentsToDistribute": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "classesOrganisationGenderBoysPill": "B · {count}",
-  "@classesOrganisationGenderBoysPill": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "classesOrganisationGenderGirlsPill": "G · {count}",
-  "@classesOrganisationGenderGirlsPill": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "classesOrganisationUnassignedTitle": "Unassigned students",
-  "classesOrganisationUnassignedSubtitle": "New arrivals, cancelled transfers…",
-  "classesOrganisationUnassignedBadge": "To assign",
-  "classesOrganisationNoMembers": "No student in this classroom.",
-  "classesOrganisationAssignAction": "Assign",
-  "classesOrganisationAssignDialogTitle": "Assign the student",
-  "classesOrganisationAssignSuccess": "Student assigned to the class.",
-  "classesOrganisationAssignRejected": "Assignment refused: this student already has a class, or their enrolment is not on this level. Refresh the list.",
-  "classesOrganisationAssignNotFound": "Class or enrolment not found. Refresh the list.",
-  "classesOrganisationLoadingClassroomsCount": "Loading members for {count} classrooms...",
-  "@classesOrganisationLoadingClassroomsCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "classesOrganisationStudentDetailSoon": "Student details will be available in the next batch.",
   "classesOrganisationErrorNetwork": "Check your internet connection.",
   "classesOrganisationErrorNotFound": "No data found for these criteria.",
   "classesOrganisationErrorValidation": "Some entered information is invalid.",
@@ -1302,7 +1141,6 @@
   "classesListLevelUnknown": "—",
   "classesListInitialEmptyTitle": "No search in progress",
   "classesListInitialEmptyMessage": "Pick a level, or fill in a student's full identity, to display results.",
-  "classesListNoMatchTitle": "No student matches the criteria",
   "classesListNoMatchMessage": "Try broadening your filters or adjusting your search.",
   "classesListResultsSummary": "{count} students found — {criteria}",
   "@classesListResultsSummary": {
@@ -1323,10 +1161,7 @@
       }
     }
   },
-  "classesListClassroomChipLabel": "Classroom",
   "classesListLoadingClassroomMembers": "Loading classroom members...",
-  "classesListClassroomEmptyMessage": "No student is currently assigned to this classroom.",
-  "classesListClassroomFilteredEmptyMessage": "No student in this classroom matches the entered filters.",
   "classesListStudentDetailSoon": "Student details will be available in a future release.",
   "classesListExportSuccess": "Export copied to clipboard.",
   "classesListExportFailed": "Unable to prepare the export right now.",
@@ -5042,8 +4877,6 @@
   "clsRepSearch": "Search a student of the level",
   "clsRepSearchClear": "Clear the search",
   "clsRepSearchNone": "No matching student.",
-  "clsRepSearchCount": "{n, plural, =0{No student found} =1{1 student found} other{{n} students found}}",
-  "@clsRepSearchCount": {"placeholders": {"n": {"type": "int"}}},
   "clsRepHistoryButton": "{n, plural, =0{History} other{History ({n})}}",
   "@clsRepHistoryButton": {"placeholders": {"n": {"type": "int"}}},
   "clsRepRebalance": "Rebalance",
@@ -5396,69 +5229,6 @@
       }
     }
   },
-  "classesStatsDashboardTitle": "Classes Overview - School year",
-  "classesStatsSchoolYearUnavailable": "School year unavailable",
-  "classesStatsHeaderA11yLabel": "Classes dashboard, school year {schoolYear}",
-  "@classesStatsHeaderA11yLabel": {
-    "placeholders": {
-      "schoolYear": {
-        "type": "String"
-      }
-    }
-  },
-  "classesStatsKpiTotalStudents": "TOTAL STUDENTS",
-  "classesStatsKpiActiveGirls": "TOTAL GIRLS",
-  "classesStatsKpiActiveBoys": "BOYS",
-  "classesStatsKpiInactiveStudents": "TOTAL INACTIVE STUDENTS",
-  "classesStatsSectionCycleDistribution": "Active students distribution by cycle",
-  "classesStatsSectionLevelDistribution": "Levels distribution - {cycleCode}",
-  "@classesStatsSectionLevelDistribution": {
-    "placeholders": {
-      "cycleCode": {
-        "type": "String"
-      }
-    }
-  },
-  "classesStatsSectionClassroomDetail": "Classrooms detail",
-  "classesStatsDetailColumnClassroom": "Classroom",
-  "classesStatsDetailColumnCycle": "Cycle",
-  "classesStatsDetailColumnLevel": "Level",
-  "classesStatsDetailColumnTotal": "Total",
-  "classesStatsDetailColumnGirls": "Girls",
-  "classesStatsDetailColumnBoys": "Boys",
-  "classesStatsNoData": "No data available for this period",
-  "classesStatsKpiBandA11yLabel": "Classes key performance indicators band",
-  "classesStatsCycleChartA11yLabel": "Chart of active students distribution by cycle",
-  "classesStatsLevelChartA11yLabel": "Chart of active students distribution by level for cycle {cycleCode}",
-  "@classesStatsLevelChartA11yLabel": {
-    "placeholders": {
-      "cycleCode": {
-        "type": "String"
-      }
-    }
-  },
-  "classesStatsDetailA11yLabel": "Detailed classrooms table with gender breakdown",
-  "classesStatsLoadingA11yLabel": "Loading classes statistics",
-  "classesStatsErrorTitle": "Loading error",
-  "classesStatsRetry": "Retry",
-  "classesStatsRetryHint": "Retry loading classes statistics",
-  "classesStatsErrorA11yLabel": "Classes statistics loading error: {message}",
-  "@classesStatsErrorA11yLabel": {
-    "placeholders": {
-      "message": {
-        "type": "String"
-      }
-    }
-  },
-  "classesStatsNetworkError": "Unable to load classes statistics. Check your internet connection.",
-  "classesStatsNotFoundError": "No classes statistics available.",
-  "classesStatsValidationError": "The requested parameters are invalid.",
-  "classesStatsUnauthorizedError": "You are not authorized to view these statistics.",
-  "classesStatsInvalidCredentialsError": "Invalid session, please sign in again.",
-  "classesStatsServerError": "The server is currently unavailable.",
-  "classesStatsStorageError": "A local error prevents displaying statistics.",
-  "classesStatsAuthError": "An authentication error prevents loading statistics.",
-  "classesStatsUnknownError": "An unexpected error occurred while loading statistics.",
   "financeStatsRetry": "Retry",
   "financeStatsNetworkError": "Unable to load finance statistics. Check your internet connection.",
   "financeStatsNotFoundError": "No finance statistics available.",
