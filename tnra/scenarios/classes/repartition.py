@@ -86,21 +86,19 @@ def re3(a):
     ouvrir_niveau(a, "M3", "44 élèves à répartir dans 2 classes", taille=(1440, 3600))
     a.toucher("Voir l'aperçu de la répartition")
     montre(a, "Aperçu : rien n'est encore enregistré")
-    eleves = {lisse(l[4]).strip(): l[0] for l in a.lignes() if re.fullmatch(r"[A-Z]+ [A-Z]+ \S+", lisse(l[4]).strip())}
+    # L'aperçu ne montre que des initiales : la classe A à gauche, la B à droite.
+    vus = [(re.sub(r"[^A-Z]", "", lisse(l[4])), l[0]) for l in a.lignes() if re.fullmatch(r"[A-Z]{2}", lisse(l[4]).strip())]
     a.toucher("Appliquer la répartition")
     montre(a, "Répartition appliquée : 44 élèves placés dans 2 classes")
     parti(a)
     a.verifie(effectifs("M3") == [(12, 10), (11, 11)], f"En base : {effectifs('M3')}")
     a.verifie(len(mouvements("M3", "DISTRIBUTION")) == 1, "Un seul mouvement attendu.")
-    # À gauche de l'aperçu, la classe A ; à droite, la B : comparés élève par élève.
-    milieu = (min(eleves.values()) + max(eleves.values())) / 2
+    a.verifie(len(vus) == 44, f"{len(vus)} initiales dans l'aperçu au lieu de 44.")
     a_, b_ = [c for c, _ in classes("M3")]
-    noms = {i: f"{n.upper()} {p.upper()} {pr}" for i, n, p, pr in lire(
-        "select m.student_id, m.student_last_name, m.student_middle_name, m.student_first_name from classroom_members m "
-        f"where m.classroom_id in ('{a_}', '{b_}')")}
-    en_base = Counter((noms[e].casefold(), c) for e, c in places("M3").items())
-    vus = Counter((n.casefold(), a_ if x < milieu else b_) for n, x in eleves.items())
-    a.verifie(not (vus - en_base), f"Écran et base diffèrent : {list((vus - en_base).items())[:4]}")
+    for classe, montrees in ((a_, [i for i, x in vus if x < 720]), (b_, [i for i, x in vus if x >= 720])):
+        en_base = [lisse(f"{n[0]}{p[0]}").upper() for n, p in lire(
+            f"select student_last_name, student_first_name from classroom_members where classroom_id = '{classe}' and status = 'ACTIVE'")]
+        a.verifie(Counter(montrees) == Counter(en_base), f"Aperçu et base diffèrent : {Counter(montrees) - Counter(en_base)}")
 
 
 @scenario("trois classes : écarts d'un élève au plus (RE4)", PAGE, QUI, ecrit=True, ordre=21)
@@ -196,7 +194,7 @@ def _fille_de_a():
     e, famille, post, prenom = lire(
         "select student_id, student_last_name, student_middle_name, student_first_name from classroom_members "
         f"where classroom_id = '{a_}' and status = 'ACTIVE' and student_gender = 'FEMALE' order by student_last_name desc, student_id")[0]
-    return e, f"{famille.upper()} {post.upper()} {prenom}"
+    return e, f"{famille.upper()} {post.upper()} {prenom.title()}"
 
 
 @scenario("hors ligne : le geste vaut aussitôt partout, puis part (RE16, TB13, DR3)", PAGE, QUI, ecrit=True, ordre=26)
