@@ -1444,7 +1444,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get classesListCopyCsv => 'Copy as CSV';
 
   @override
-  String get subMenuClassesList => 'Class lists';
+  String get subMenuClassesList => 'Student lists';
 
   @override
   String get subMenuAttendance => 'Attendance';
@@ -15107,6 +15107,769 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get syncAggregateChapitre => 'Programme chapter';
+
+  @override
+  String get clsListEyebrow => 'Classes';
+
+  @override
+  String get clsListTitle => 'Student lists';
+
+  @override
+  String get clsListIntro =>
+      'Browse the students of each class, find a student in a few letters and download the lists as PDF or Excel.';
+
+  @override
+  String clsListSummary(String year, int classes, int cycles) {
+    String _temp0 = intl.Intl.pluralLogic(
+      classes,
+      locale: localeName,
+      other: '$classes classes',
+      one: '1 class',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      cycles,
+      locale: localeName,
+      other: '$cycles cycles',
+      one: '1 cycle',
+    );
+    return 'Year $year · $_temp0 · $_temp1';
+  }
+
+  @override
+  String get clsListTileStudents => 'Students';
+
+  @override
+  String get clsListTileStudentsHint => 'placed in a class';
+
+  @override
+  String get clsListTileClasses => 'Classes';
+
+  @override
+  String clsListTileClassesHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'in $count cycles',
+      one: 'in 1 cycle',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsListTileGirls => 'Girls';
+
+  @override
+  String get clsListTileBoys => 'Boys';
+
+  @override
+  String get clsListTileWaiting => 'Waiting';
+
+  @override
+  String get clsListTileWaitingHint => 'without a class · Distribution';
+
+  @override
+  String clsListPercent(int value) {
+    return '$value%';
+  }
+
+  @override
+  String get clsListSearchLong =>
+      'Find a student: name, first name, registration number or parent\'s phone';
+
+  @override
+  String get clsListSearchNoPhone =>
+      'Find a student: name, first name or registration number';
+
+  @override
+  String get clsListSearchShort => 'Find a student';
+
+  @override
+  String get clsListSearchClear => 'Clear';
+
+  @override
+  String clsListSearchFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students found',
+      one: '1 student found',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String clsListSearchFirst(int count) {
+    return 'first $count';
+  }
+
+  @override
+  String clsListSearchNone(String text) {
+    return 'No student found for “$text”.';
+  }
+
+  @override
+  String get clsListNoClass => 'No class';
+
+  @override
+  String clsListWaitingTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students waiting for a class',
+      one: '1 student waiting for a class',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsListWaitingBody =>
+      'Enrolled in a level but not placed yet: they appear in no list.';
+
+  @override
+  String get clsListOpenDistribution => 'Open Distribution';
+
+  @override
+  String get clsListClassesTitle => 'Classes';
+
+  @override
+  String get clsListClassesSubtitle =>
+      'Open a class to see its students, or download its list directly';
+
+  @override
+  String get clsListDownloadCycle => 'Download the whole cycle';
+
+  @override
+  String get clsListDownloadLevel => 'Download the whole level';
+
+  @override
+  String get clsListCycle => 'Cycle';
+
+  @override
+  String get clsListLevel => 'Level';
+
+  @override
+  String get clsListAllLevels => 'All levels';
+
+  @override
+  String get clsListCycleHumanities => 'Humanities';
+
+  @override
+  String get clsListCycleShortMat => 'NUR';
+
+  @override
+  String get clsListCycleShortPrim => 'PRIM';
+
+  @override
+  String get clsListCycleShortCteb => 'CTEB';
+
+  @override
+  String get clsListCycleShortHum => 'HUM';
+
+  @override
+  String clsListTrailCount(int classes, int students) {
+    String _temp0 = intl.Intl.pluralLogic(
+      classes,
+      locale: localeName,
+      other: '$classes classes',
+      one: '1 class',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      students,
+      locale: localeName,
+      other: '$students students',
+      one: '1 student',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String clsListGirls(int count) {
+    return '$count G';
+  }
+
+  @override
+  String clsListBoys(int count) {
+    return '$count B';
+  }
+
+  @override
+  String clsListSuspended(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count deactivated',
+      one: '1 deactivated',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsListPdf => 'PDF';
+
+  @override
+  String get clsListExcel => 'Excel';
+
+  @override
+  String clsListDownloadOne(String name, String format) {
+    return 'Download the list of $name as $format';
+  }
+
+  @override
+  String get clsListEmptyClassFile =>
+      'This class has no student yet: nothing to download.';
+
+  @override
+  String clsListMr(String name) {
+    return 'Mr $name';
+  }
+
+  @override
+  String clsListMrs(String name) {
+    return 'Mrs $name';
+  }
+
+  @override
+  String get clsListDocDaysShort => 'Mon,Tue,Wed,Thu,Fri';
+
+  @override
+  String get clsListDocDays => 'Monday,Tuesday,Wednesday,Thursday,Friday';
+
+  @override
+  String get clsListSortUp => 'Sorted ascending';
+
+  @override
+  String get clsListSortDown => 'Sorted descending';
+
+  @override
+  String get clsListNoTeacher => 'No homeroom teacher';
+
+  @override
+  String clsListOpenClass(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students',
+      one: '1 student',
+    );
+    return 'Open $name, $_temp0';
+  }
+
+  @override
+  String get clsListBack => 'Back to classes';
+
+  @override
+  String get clsListPrevious => 'Previous class';
+
+  @override
+  String get clsListNext => 'Next class';
+
+  @override
+  String clsListTeacher(String name) {
+    return 'Homeroom teacher: $name';
+  }
+
+  @override
+  String clsListRoom(String room) {
+    return 'Room $room';
+  }
+
+  @override
+  String clsListRank(int rank, int total) {
+    return 'Class $rank of $total';
+  }
+
+  @override
+  String get clsListRankEmpty => 'Class without students';
+
+  @override
+  String get clsListActiveInClass => 'active in the class';
+
+  @override
+  String clsListSuspendedAside(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count deactivated, not counted',
+      one: '1 deactivated, not counted',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsListMeanAge => 'Average age';
+
+  @override
+  String clsListMeanAgeValue(String value) {
+    return '$value years';
+  }
+
+  @override
+  String clsListAsOf(String date) {
+    return 'on $date';
+  }
+
+  @override
+  String get clsListSearchClass => 'Search in the class';
+
+  @override
+  String get clsListFilterAll => 'All';
+
+  @override
+  String get clsListFilterLabel => 'Gender';
+
+  @override
+  String get clsListShowSuspended => 'Show deactivated';
+
+  @override
+  String clsListCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students',
+      one: '1 student',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String clsListCountOf(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students',
+      one: '1 student',
+    );
+    return '$_temp0 of $total';
+  }
+
+  @override
+  String get clsListDownload => 'Download';
+
+  @override
+  String get clsListColStudent => 'Student';
+
+  @override
+  String get clsListColGender => 'Gender';
+
+  @override
+  String get clsListColBirth => 'Birth';
+
+  @override
+  String get clsListColGuardian => 'Parent';
+
+  @override
+  String get clsListColStatus => 'Status';
+
+  @override
+  String get clsListActive => 'Active';
+
+  @override
+  String get clsListSuspendedStatus => 'Deactivated';
+
+  @override
+  String get clsListGirl => 'Girl';
+
+  @override
+  String get clsListBoy => 'Boy';
+
+  @override
+  String clsListAge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count years',
+      one: '1 year',
+      zero: 'under one year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String clsListSeeStudent(String name) {
+    return 'Open the sheet of $name';
+  }
+
+  @override
+  String clsListNoneInClass(String text) {
+    return 'No student matches “$text”.';
+  }
+
+  @override
+  String get clsListNoneFilter => 'No student matches this filter.';
+
+  @override
+  String get clsListClassEmpty => 'No student in this class yet.';
+
+  @override
+  String get clsListClearFilters => 'Clear filters';
+
+  @override
+  String clsListRange(int from, int to, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total students',
+      one: '1 student',
+    );
+    return '$from–$to of $_temp0';
+  }
+
+  @override
+  String get clsListPageSize => 'Students per page';
+
+  @override
+  String get clsListWaiting => 'Waiting for a class';
+
+  @override
+  String get clsListFieldMatricule => 'Registration number';
+
+  @override
+  String get clsListFieldBirth => 'Date of birth';
+
+  @override
+  String get clsListFieldPhone => 'Phone';
+
+  @override
+  String get clsListUnknown => 'Not provided';
+
+  @override
+  String get clsListClose => 'Close';
+
+  @override
+  String get clsListSeeClass => 'See the class';
+
+  @override
+  String get clsListPlaceStudent => 'Place in Distribution';
+
+  @override
+  String get clsListSeeFile => 'Open the file';
+
+  @override
+  String get clsListExportTitle => 'Download the list';
+
+  @override
+  String clsListExportFor(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students',
+      one: '1 student',
+    );
+    return '$name · $_temp0';
+  }
+
+  @override
+  String get clsListExportScope => 'Content';
+
+  @override
+  String get clsListWholeSchool => 'Whole school';
+
+  @override
+  String clsListExportPages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'One document, one page per class ($count pages).',
+      one: 'A single one-page document.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String clsListExportSheets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'One workbook, one sheet per class ($count sheets).',
+      one: 'A single one-sheet workbook.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsListExportFormat => 'Format';
+
+  @override
+  String get clsListExportModel => 'Template';
+
+  @override
+  String get clsListModelSimple => 'Plain list';
+
+  @override
+  String get clsListModelSimpleHint => 'Name, chosen details';
+
+  @override
+  String get clsListModelRollCall => 'Roll call sheet';
+
+  @override
+  String get clsListModelRollCallHint => 'One box per day, Monday to Friday';
+
+  @override
+  String get clsListModelSignature => 'Signature list';
+
+  @override
+  String get clsListModelSignatureHint => 'A column for the signature';
+
+  @override
+  String get clsListExportColumns => 'Columns';
+
+  @override
+  String get clsListExportOrder => 'Order';
+
+  @override
+  String get clsListOrderAlpha => 'Alphabetical';
+
+  @override
+  String get clsListOrderGirls => 'Girls then boys';
+
+  @override
+  String get clsListIncludeSuspended => 'Include deactivated';
+
+  @override
+  String get clsListPreview => 'Preview';
+
+  @override
+  String clsListPreviewOf(int count) {
+    return 'Preview · 1st class of $count';
+  }
+
+  @override
+  String clsListPreviewMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'and $count more students',
+      one: 'and 1 more student',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsListCancel => 'Cancel';
+
+  @override
+  String get clsListSeePreview => 'See the preview';
+
+  @override
+  String get clsListPreviousStep => 'Previous step';
+
+  @override
+  String get clsListDownloadPdf => 'Download the PDF';
+
+  @override
+  String get clsListDownloadXlsx => 'Download the Excel file';
+
+  @override
+  String get clsListPreparing => 'Preparing the document…';
+
+  @override
+  String get clsListDocSimple => 'Student list';
+
+  @override
+  String clsListDocYear(String year) {
+    return 'Year $year';
+  }
+
+  @override
+  String clsListDocTotal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students',
+      one: '1 student',
+    );
+    return 'Total · $_temp0';
+  }
+
+  @override
+  String clsListDocEdited(String date) {
+    return 'Issued on $date';
+  }
+
+  @override
+  String get clsListDocSuspended => '(deactivated)';
+
+  @override
+  String get clsListDocSignature => 'Signature';
+
+  @override
+  String get clsListDocNumber => 'No.';
+
+  @override
+  String clsListDonePdf(String name) {
+    return 'List downloaded: $name';
+  }
+
+  @override
+  String clsListDoneXlsx(String name) {
+    return 'Excel file downloaded: $name';
+  }
+
+  @override
+  String get clsListOfflineDownload =>
+      'Documents are made by the server: connect the device to download them. Lists can still be browsed.';
+
+  @override
+  String clsListHeld(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students of these classes have a movement not sent yet.',
+      one: '1 student of these classes has a movement not sent yet.',
+    );
+    return '$_temp0 Try again shortly: the printed list must match the screen.';
+  }
+
+  @override
+  String get clsListFailForbidden =>
+      'Your account cannot download this list with these columns.';
+
+  @override
+  String get clsListFailEmpty => 'No student in the chosen classes.';
+
+  @override
+  String get clsListFailUnknown =>
+      'One of these classes no longer exists on the server. Refresh the page.';
+
+  @override
+  String get clsListFailTooMany =>
+      'A document holds 100 classes at most. Download cycle by cycle.';
+
+  @override
+  String get clsListFailBusy =>
+      'The server is already preparing another document. Try again shortly.';
+
+  @override
+  String get clsListFailSession =>
+      'Your session has expired. Sign in again to download the list.';
+
+  @override
+  String get clsListFailServer =>
+      'The document could not be prepared. Try again.';
+
+  @override
+  String get clsListHomeroomSet => 'Choose a homeroom teacher';
+
+  @override
+  String get clsListHomeroomEdit => 'Change the homeroom teacher';
+
+  @override
+  String get clsListHomeroomDenied =>
+      'The homeroom teacher is chosen by the school management: your account does not have this right.';
+
+  @override
+  String get clsListHomeroomOffline =>
+      'The homeroom teacher is changed online: connect the device.';
+
+  @override
+  String get clsListHomeroomTitle => 'Homeroom teacher';
+
+  @override
+  String get clsListHomeroomSearch => 'Find a teacher';
+
+  @override
+  String get clsListHomeroomNone => 'No matching teacher.';
+
+  @override
+  String get clsListHomeroomNobody =>
+      'The school has no teacher in its staff file yet.';
+
+  @override
+  String get clsListHomeroomRemove => 'Remove the homeroom teacher';
+
+  @override
+  String get clsListHomeroomSave => 'Save';
+
+  @override
+  String clsListHomeroomSaved(String name) {
+    return 'Homeroom teacher saved: $name';
+  }
+
+  @override
+  String get clsListHomeroomRemoved => 'Homeroom teacher removed';
+
+  @override
+  String get clsListHomeroomFailed =>
+      'The homeroom teacher was not saved. Try again.';
+
+  @override
+  String get clsListHomeroomLoading => 'Loading teachers…';
+
+  @override
+  String get clsListLoading => 'Loading the lists…';
+
+  @override
+  String get clsListEmptyTitle => 'No class yet';
+
+  @override
+  String get clsListEmptyBody =>
+      'Lists appear as soon as classes are created in Settings and students are placed in them.';
+
+  @override
+  String get clsListEmptyOwn => 'No class is assigned to you yet.';
+
+  @override
+  String get clsListErrNetworkTitle => 'No connection';
+
+  @override
+  String get clsListErrNetworkBody =>
+      'The lists have not been downloaded on this device yet. Connect it once.';
+
+  @override
+  String get clsListErrSessionTitle => 'Session expired';
+
+  @override
+  String get clsListErrSessionBody =>
+      'Your session has expired. Sign in again to browse the lists.';
+
+  @override
+  String get clsListErrDeniedTitle => 'Access denied';
+
+  @override
+  String get clsListErrDeniedBody =>
+      'Your account cannot browse the student lists. Contact the school administrator.';
+
+  @override
+  String get clsListErrServerTitle => 'Something went wrong';
+
+  @override
+  String get clsListErrServerBody => 'The lists could not be read. Try again.';
+
+  @override
+  String clsListErrIncident(String code) {
+    return 'Code: $code';
+  }
+
+  @override
+  String get clsListRetry => 'Try again';
+
+  @override
+  String get clsListReconnect => 'Sign in again';
+
+  @override
+  String get clsListContactAdmin => 'Contact the administrator';
+
+  @override
+  String clsListRefused(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'The server left $count students in another class: the lists were corrected.',
+      one:
+          'The server left 1 student in another class: the list was corrected.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsListRefusedAll =>
+      'The server refused a movement: the students are back in their class.';
+
+  @override
+  String clsListOpened(String name) {
+    return 'Class $name opened';
+  }
 
   @override
   String get syncAggregateChapitreOrdre => 'Chapter order';

@@ -1768,4 +1768,27 @@ class AppColors {
   static const schoolBronzeSolid = Color(0xFF6E5432);
   static const schoolRoleInk = Color(0xFF6B4A2B);
   static const schoolRoleSoft = Color(0xFFF6F0E4);
+
+  // Classes v2 ▸ Listes d'élèves : la couleur de chaque cycle, son fond et son
+  // encre (≥ 4,5:1 sur le fond), les chiffres du bandeau, les boutons fichier.
+  static const clsListMaternelle = Color(0xFF9D174D);
+  static const clsListMaternelleSoft = Color(0xFFFBEAF1);
+  static const clsListPrimaire = vertSavane;
+  static const clsListPrimaireSoft = Color(0xFFEDF5EF);
+  static const clsListCteb = Color(0xFF2E6E8E);
+  static const clsListCtebSoft = Color(0xFFEAF2F7);
+  static const clsListHumanites = Color(0xFFA9772E);
+  static const clsListHumanitesInk = Color(0xFF80571C);
+  static const clsListHumanitesSoft = Color(0xFFFBF4E4);
+  static const clsListGirlsOnBanner = Color(0xFFF4C4A8);
+  static const clsListBoysOnBanner = Color(0xFFA5CDE6);
+  static const clsListGirlsSoft = Color(0xFFFCEDE4);
+  static const clsListMatch = Color(0xFFFBE0AE);
+  static const clsListWaitingFill = Color(0xFFFFFBF2);
+  static const clsListWaitingSoft = Color(0xFFFBF1DF);
+  static const clsListWaitingInk = Color(0xFF8A5800);
+  static const clsListXlsxSoft = Color(0xFFE7F4EC);
+  static const clsListXlsxInk = Color(0xFF23653B);
+  static const clsListTrack = Color(0xFFE9EEF2);
+  static const clsListPaperTray = Color(0xFFDFE7EE);
 }
