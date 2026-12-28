@@ -169,6 +169,9 @@ class FakeCalendarRepository implements SchoolCalendarRepository {
     return deleteDraftResult;
   }
 
+  /// Pourquoi le tirage échoue ; `null` : il réussit.
+  Failure? refreshFailure;
+
   var orphans = <SchoolEventRecord>[];
 
   @override
@@ -178,7 +181,7 @@ class FakeCalendarRepository implements SchoolCalendarRepository {
   Future<void> dismissOrphanedRefusals() async => orphans = [];
 
   @override
-  Future<void> refresh() async {}
+  Future<Failure?> refresh() async => refreshFailure;
 
   @override
   Future<Either<Failure, List<({String yearLabel, FrameworkState framework})>>>
