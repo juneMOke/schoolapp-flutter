@@ -289,7 +289,7 @@ class EnrollmentAckDao {
   ) async {
     final rows = await txn.query(
       'enrollments',
-      columns: ['student_id'],
+      columns: ['student_id', 'school_level_id'],
       where: 'id = ?',
       whereArgs: [enrollmentId],
       limit: 1,
@@ -311,6 +311,19 @@ class EnrollmentAckDao {
       },
       where: 'id = ?',
       whereArgs: [studentId],
+    );
+    if (rows.isEmpty) return;
+    final annual = await annualMatriculationIn(
+      txn,
+      classic: response.student.matriculationNumber,
+      schoolLevelId: rows.first['school_level_id'] as String?,
+    );
+    if (annual == null) return;
+    await txn.update(
+      'enrollments',
+      {'annual_matriculation_number': annual},
+      where: 'id = ?',
+      whereArgs: [enrollmentId],
     );
   }
 

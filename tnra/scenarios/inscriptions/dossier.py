@@ -2,7 +2,7 @@
 import re
 
 from scenarios import scenario
-from scenarios.inscriptions.gestes import (api, cache, choisir, dossier, eleves, lisse, montre, nomme, parti, table, toucher)
+from scenarios.inscriptions.gestes import (api, cache, choisir, dossier, eleves, lisse, matricule_annuel, montre, nomme, parti, table, toucher)
 from scenarios.inscriptions.tableau import texte_pdf
 
 
@@ -31,7 +31,7 @@ def do1(a):
         join academic_years y on y.id = c.academic_year_id and y.is_current where student_id = '{e['id']}'""").split("|"))
     montre(a, "ILUNGA NSIMBA", "1ère maternelle", "+243 82 359 4368", "Inscrit · dossier complet", "2 juin 2023")
     reste = f"{(total - paye) // 100} $ dus"
-    montre(a, reste)
+    montre(a, reste, matricule_annuel(a, e["id"]))
     a.verifie((paye, total) == (46300, 81000), f"Payé et total en base : {paye}, {total}")
 
 
@@ -94,6 +94,7 @@ def do6(a):
     a.attendre(lambda: len(a.relais.pdf) > deja, "la fiche")
     texte = texte_pdf(a.relais.pdf[-1][1]).upper()
     a.verifie(e["nom"].upper() in texte and e["post"].upper() in texte, f"La fiche n'est pas celle de Daniel : {texte[:300]}")
+    a.verifie(matricule_annuel(a, e["id"]) in texte, f"La fiche n'a pas le matricule de l'année : {texte[:300]}")
     a.fermer()
 
 

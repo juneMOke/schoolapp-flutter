@@ -63,7 +63,7 @@ class DossierIdentityRead extends StatelessWidget {
         DossierCell(l10n.pdFieldNationality, texts.orDash(student.nationality)),
         DossierCell(
           l10n.pdFieldMatricule,
-          texts.orDash(student.matriculationNumber),
+          texts.orDash(facts.view.detail.displayMatricule),
         ),
       ],
     );

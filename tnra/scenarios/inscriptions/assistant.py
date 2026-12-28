@@ -3,7 +3,7 @@ import re
 import time
 
 from scenarios import scenario
-from scenarios.inscriptions.gestes import (assistant, choisir, continuer, corbeille, identite, liste, montre, nomme, parti, table, toucher)
+from scenarios.inscriptions.gestes import (assistant, choisir, continuer, corbeille, identite, liste, matricule_annuel, montre, nomme, parti, table, toucher)
 from scenarios.inscriptions.tableau import inscrits
 
 ENVOI = r"POST .*/sync/enrollments$"
@@ -58,7 +58,7 @@ def as2(a):
     a.verifie(vu["statut"] == "COMPLETED", f"Statut au serveur : {vu}")
     a.verifie(vu["heure"].startswith("2026-09-05"), f"L'heure du guichet surprend : {vu['heure']}")
     a.attendre(lambda: recu(a, "ZOLA", "MATONDO")["matricule"], "le matricule attribué")
-    montre(a, recu(a, "ZOLA", "MATONDO")["matricule"])
+    montre(a, matricule_annuel(a, vu["eleve"]))
     a.verifie(inscrits(a) == avant + 1, "L'effectif n'a pas grandi d'un élève.")
     frais = a.base(f"select count(*), sum(expected_amount_in_cents) from student_charges where student_id = '{vu['eleve']}'")
     a.verifie(frais == "6|104000", f"Les six frais du primaire (1 040 $) ne sont pas créés : {frais}")

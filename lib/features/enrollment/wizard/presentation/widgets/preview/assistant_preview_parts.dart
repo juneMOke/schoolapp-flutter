@@ -5,6 +5,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/domain/returning/returning_candidate.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/assistant_preview.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/preview/assistant_preview_texts.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -163,8 +164,13 @@ class AssistantPreviewTiles extends StatelessWidget {
               tile(
                 Icons.grid_view_outlined,
                 l10n.asstPreviewMatricule,
-                // R5 : un élève rattaché garde son matricule.
-                texts.state.returning.attached?.matricule ??
+                // R5 : un élève réactivé garde son matricule ; une
+                // réinscription en reçoit un pour sa nouvelle classe.
+                (switch (texts.state.returning.attached) {
+                      final a? when a.path == ReturnPath.reactivate =>
+                        a.shownMatricule,
+                      _ => null,
+                    }) ??
                     l10n.asstPreviewMatriculeLater,
               ),
               const _TileRule(vertical: true),

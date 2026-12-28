@@ -109,7 +109,7 @@ class _Head extends StatelessWidget {
           runSpacing: AppSpacing.sm,
           children: [
             DossierMatriculeChip(
-              text: DossierTexts(l10n).orDash(s.matriculationNumber),
+              text: DossierTexts(l10n).orDash(view.detail.displayMatricule),
             ),
             DossierStatusPill(status: DossierStatusLook.of(view)),
           ],

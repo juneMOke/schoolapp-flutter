@@ -19,6 +19,9 @@ class EnrollmentLocalModel {
   final String enrollmentDate;
   final String? enrollmentCode;
 
+  /// Lu, jamais écrit par [toMap] : une réécriture du dossier ne l'efface pas.
+  final String? annualMatriculationNumber;
+
   /// Référence d'origine du dossier (contrat agrégat) : matricule (RE),
   /// id de préinscription (PRE), null (NEW).
   final String? sourceRef;
@@ -80,6 +83,7 @@ class EnrollmentLocalModel {
     this.schoolLevelGroupId,
     required this.enrollmentDate,
     this.enrollmentCode,
+    this.annualMatriculationNumber,
     this.sourceRef,
     this.previousSchoolName,
     this.previousAcademicYear,
@@ -149,6 +153,7 @@ class EnrollmentLocalModel {
         schoolLevelGroupId: m['school_level_group_id'] as String?,
         enrollmentDate: m['enrollment_date'] as String,
         enrollmentCode: m['enrollment_code'] as String?,
+        annualMatriculationNumber: m['annual_matriculation_number'] as String?,
         sourceRef: m['source_ref'] as String?,
         previousSchoolName: m['previous_school_name'] as String?,
         previousAcademicYear: m['previous_academic_year'] as String?,
@@ -186,6 +191,7 @@ class EnrollmentLocalModel {
     schoolLevelGroupId: schoolLevelGroupId,
     enrollmentDate: enrollmentDate,
     enrollmentCode: enrollmentCode,
+    annualMatriculationNumber: annualMatriculationNumber,
     previousSchoolName: previousSchoolName,
     previousAcademicYear: previousAcademicYear,
     previousSchoolLevelGroup: previousSchoolLevelGroup,

@@ -41,6 +41,13 @@ mixin _AssistantConfirmFlow on Cubit<AssistantState>, _AssistantReturningFlow {
       enrollmentId: state.enrollmentId,
     );
     if (isClosed) return false;
+    // Un élève rattaché a déjà son matricule : rien à attendre. Celui de
+    // l'année suit la classe demandée, il se relit une fois confirmé.
+    final attached = state.returning.attached;
+    final kept = result.isRight() && attached?.matricule != null
+        ? await _keptMatricule(attached!)
+        : null;
+    if (isClosed) return false;
     return result.fold(
       (_) {
         emit(
@@ -49,8 +56,6 @@ mixin _AssistantConfirmFlow on Cubit<AssistantState>, _AssistantReturningFlow {
         return false;
       },
       (_) {
-        // Un élève rattaché garde son matricule : rien à attendre.
-        final kept = state.returning.attached?.matricule;
         emit(
           state.copyWith(
             phase: AssistantPhase.confirmed,
@@ -68,6 +73,12 @@ mixin _AssistantConfirmFlow on Cubit<AssistantState>, _AssistantReturningFlow {
         return true;
       },
     );
+  }
+
+  Future<String?> _keptMatricule(AssistantAttachment attached) async {
+    final read = await _repository.getDetail(state.enrollmentId);
+    return read.fold((_) => null, (d) => d.displayMatricule) ??
+        attached.shownMatricule;
   }
 
   Timer? _ackWatch;
@@ -109,7 +120,7 @@ mixin _AssistantConfirmFlow on Cubit<AssistantState>, _AssistantReturningFlow {
     final matricule = read.fold(
       (_) => null,
       (d) => d.student.syncState == SyncState.synced && d.student.hasMatricule
-          ? d.student.matriculationNumber
+          ? d.displayMatricule
           : null,
     );
     if (matricule == null) return false;

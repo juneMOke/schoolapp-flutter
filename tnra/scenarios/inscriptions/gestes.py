@@ -35,6 +35,15 @@ def nomme(nom, prenom):
     return next(e for e in eleves() if e["nom"] == nom and e["prenom"] == prenom)
 
 
+def matricule_annuel(a, eleve):
+    """« GO-M1-000014 » : le matricule de l'année, tel que le serveur le compose (niveau au lieu de l'année)."""
+    classique, code = a.base(f"""select s.matriculation_number, l.catalog_level_code from students s
+        join enrollments e on e.student_id = s.id join academic_years y on y.id = e.academic_year_id and y.is_current
+        join school_levels l on l.id = e.school_level_id where s.id = '{eleve}'""").split("|")
+    debut, _, numero = classique.rsplit("-", 2)
+    return f"{debut}-{code}-{numero}"
+
+
 def api(methode, chemin, corps=None, role="DIRECTION"):
     """(code, corps) d'un second poste : un refus se lit, il n'arrête rien."""
     qui = jeu().connexion(os.environ[f"TNRA_{role}_EMAIL"])

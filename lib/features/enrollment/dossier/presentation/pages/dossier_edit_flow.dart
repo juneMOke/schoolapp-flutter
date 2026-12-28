@@ -116,7 +116,7 @@ class DossierEditFlow {
         initials: DossierTexts.studentInitials(student),
         name: DossierTexts.studentName(student),
         detail: [
-          texts.orDash(student.matriculationNumber),
+          texts.orDash(view.detail.displayMatricule),
           ?_levelName(),
         ].join(' · '),
       ),

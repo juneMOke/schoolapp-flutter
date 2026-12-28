@@ -3,7 +3,7 @@ import re
 import time
 
 from scenarios import scenario
-from scenarios.inscriptions.gestes import (LISTE, action_de_ligne, cache, eleves, lisse, liste, montre, nomme, parti,
+from scenarios.inscriptions.gestes import (LISTE, action_de_ligne, cache, eleves, lisse, liste, matricule_annuel, montre, nomme, parti,
                                            toucher)
 from scenarios.inscriptions.tableau import inscrits, telecharge, texte_pdf, texte_xlsx
 
@@ -57,8 +57,11 @@ def li2(a):
     a.verifie("nom=" in a.adresse(), f"La recherche n'est pas dans l'adresse : {a.adresse()}")
     toucher(a, "Tout effacer")
     compte(a, 468)
-    liste(a, matricule=matricule)
-    compte(a, 1)
+    annuel = matricule_annuel(a, e["id"])
+    for cherche in (matricule, annuel):
+        liste(a, matricule=cherche)
+        compte(a, 1)
+        montre(a, annuel)
     liste(a, inscrits="semaine")
     compte(a, 57)
     liste(a, inscrits="aujourdhui")
