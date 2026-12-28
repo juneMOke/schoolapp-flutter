@@ -33,11 +33,16 @@ class ClassTimetableReader {
     final rows = await _db.rawQuery('''
       SELECT c.id, c.name, c.room, g.code AS cycle_code, g.name AS cycle_name,
              g.period_type, l.code AS level_code, l.name AS level_name,
-             l.catalog_level_code
+             l.catalog_level_code, h.published_version,
+             CASE WHEN h.pending_gesture IN ('START', 'RESTART')
+                    THEN h.pending_draft_id
+                  WHEN h.pending_gesture = 'ABANDON' THEN NULL
+                  ELSE h.draft_id END AS open_draft_id
       FROM ref_classrooms c
       JOIN ref_academic_years y ON y.id = c.academic_year_id AND y.is_current = 1
       JOIN ref_school_level_groups g ON g.id = c.school_level_group_id
       JOIN ref_school_levels l ON l.id = c.school_level_id
+      LEFT JOIN tt_class_timetables h ON h.classroom_id = c.id
       ORDER BY g.display_order, l.display_order, c.name
     ''');
     return [
@@ -52,7 +57,22 @@ class ClassTimetableReader {
           levelName: r['level_name']! as String,
           periodType: r['period_type'] as String?,
           catalogLevelCode: r['catalog_level_code'] as String?,
+          isPublished: r['published_version'] != null,
+          hasDraft: r['open_draft_id'] != null,
         ),
+    ];
+  }
+
+  /// Les cycles de l'année en cours, dans leur ordre, classes ou non.
+  Future<List<TimetableCycle>> cycles() async {
+    final rows = await _db.rawQuery('''
+      SELECT g.code, g.name FROM ref_school_level_groups g
+      JOIN ref_academic_years y ON y.id = g.academic_year_id AND y.is_current = 1
+      ORDER BY g.display_order, g.name
+    ''');
+    return [
+      for (final r in rows)
+        TimetableCycle(code: r['code']! as String, name: r['name']! as String),
     ];
   }
 

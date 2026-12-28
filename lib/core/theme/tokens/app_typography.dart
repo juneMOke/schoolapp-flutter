@@ -646,4 +646,12 @@ class AppTypography {
     fontWeight: FontWeight.w700,
     fontFeatures: [FontFeature.tabularFigures()],
   );
+
+  // Agenda ▸ Calendriers scolaires v2.
+  static const agdCalStrong = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 13,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 0,
+  );
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/timetable_draggable.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/course_domain_tones.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -20,7 +21,10 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 class TimetableCourseReserve extends StatefulWidget {
   final ClassTimetableView view;
 
-  /// Le glisser-déposer (≥ 976) ; `null` : la réserve ne fait que lister.
+  /// À côté de la grille (≥ 976) ; sinon, un bandeau repliable.
+  final bool side;
+
+  /// Le glisser-déposer ; `null` : la réserve ne fait que lister.
   final ScheduleGridDrag? drag;
 
   /// Une séance déposée ici (I11).
@@ -29,6 +33,7 @@ class TimetableCourseReserve extends StatefulWidget {
   const TimetableCourseReserve({
     super.key,
     required this.view,
+    required this.side,
     this.drag,
     this.onDropped,
   });
@@ -54,7 +59,7 @@ class _TimetableCourseReserveState extends State<TimetableCourseReserve> {
     final placedBy = {for (final v in volumes) v.coursId: v.placed};
     final toPlace = volumes.where((v) => (v.remaining ?? 0) > 0).length;
     final (placed, planned) = PlacedHours.totals(volumes);
-    final side = drag != null;
+    final side = widget.side;
     final open = side || _open;
     final courses = [
       // R5 : un cours prévu à 0 h n'est pas à placer.
@@ -73,7 +78,7 @@ class _TimetableCourseReserveState extends State<TimetableCourseReserve> {
               view.domainOrder,
             ),
             placed: placedBy[course.coursId] ?? 0,
-            handle: side,
+            handle: drag != null,
           ),
         ),
     ];
@@ -179,33 +184,17 @@ class _TimetableCourseReserveState extends State<TimetableCourseReserve> {
     Widget line,
   ) {
     if (drag == null) return line;
-    final data = CourseDragData(course.coursId);
-    final feedback = Material(
-      color: Colors.transparent,
-      child: ConstrainedBox(
+    return TimetableDraggable(
+      drag: drag,
+      data: CourseDragData(course.coursId),
+      feedback: ConstrainedBox(
         constraints: const BoxConstraints(
           maxWidth: AppDimensions.timetableReserveWidth,
         ),
         child: line,
       ),
-    );
-    final ghost = Opacity(
-      opacity: AppDimensions.timetableDragGhostOpacity,
       child: line,
     );
-    return drag.longPress
-        ? LongPressDraggable<TimetableDragData>(
-            data: data,
-            feedback: feedback,
-            childWhenDragging: ghost,
-            child: line,
-          )
-        : Draggable<TimetableDragData>(
-            data: data,
-            feedback: feedback,
-            childWhenDragging: ghost,
-            child: line,
-          );
   }
 }
 

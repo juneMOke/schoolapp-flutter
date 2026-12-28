@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/dialogs/eteelo_adaptive_sheet.dart';
-import 'package:school_app_flutter/core/components/dialogs/eteelo_form_dialog.dart';
+import 'package:flutter/semantics.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/widgets/app_confirmation_dialog.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
@@ -9,16 +9,20 @@ import 'package:school_app_flutter/features/schedule/data/timetable/timetable_ed
 import 'package:school_app_flutter/features/schedule/domain/entities/time_slot.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/timetable/class_timetable_view.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/weekday.dart';
+import 'package:school_app_flutter/features/schedule/presentation/helpers/schedule_time_format.dart';
+import 'package:school_app_flutter/features/schedule/presentation/helpers/schedule_weekday_labels.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/bloc/class_timetable_cubit.dart';
-import 'package:school_app_flutter/features/schedule/presentation/timetable/draft_conflicts.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/conflict_messages.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/draft_drop.dart';
-import 'package:school_app_flutter/features/schedule/presentation/timetable/timetable_marks.dart';
-import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/publish_timetable_dialog.dart';
-import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/slot_options_sheet.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/teacher_short_name.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/popins/publish_popin.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/popins/slot_popin.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// Les gestes du brouillon vus de l'écran : toucher un créneau (O2), déposer
-/// (I9 à I11), abandonner (O5), publier (O4) — et leur compte rendu (A7).
+/// Les gestes du brouillon vus de l'écran : toucher un créneau, déposer,
+/// annuler, abandonner, publier — et leur compte rendu, à l'écran et au
+/// lecteur d'écran. [context] est celui de la page : il survit au passage du
+/// brouillon à la version publiée.
 class DraftGestures {
   final BuildContext context;
   final ClassTimetableView view;
@@ -28,15 +32,13 @@ class DraftGestures {
 
   AppLocalizations get _l10n => AppLocalizations.of(context)!;
 
-  /// O2 : le créneau touché (I8).
   Future<void> openSlot(Weekday day, TimeSlot slot) async {
-    final current = [
-      for (final c in view.draft)
-        if (c.day == day && c.slotId == slot.id && !c.isEmpty) c,
-    ].firstOrNull;
-    final choice = await showEteeloAdaptiveSheet<SlotChoice>(
-      context: context,
-      builder: (_) => SlotOptionsSheet(
+    final current = view.draft
+        .where((c) => c.day == day && c.slotId == slot.id && !c.isEmpty)
+        .firstOrNull;
+    final choice = await showKubaPopin<SlotChoice>(
+      context,
+      SlotPopin(
         view: view,
         day: day,
         slot: slot,
@@ -44,48 +46,77 @@ class DraftGestures {
       ),
     );
     if (!context.mounted || choice == null) return;
+    // Reposer le même cours n'est pas un geste.
+    if (choice.course != null && choice.course?.coursId == current?.coursId) {
+      return;
+    }
     await _save([CellChange(day, slot, choice.course)]);
   }
 
-  /// Un dépôt (I9 à I11) : refusé avant tout enregistrement s'il crée un
-  /// conflit (« {nom} a déjà cours en {classe} à ce créneau »).
+  /// Un dépôt : refusé avant tout enregistrement s'il crée un conflit.
   Future<void> apply(DraftDropOutcome outcome) async {
     switch (outcome) {
       case DropIgnored():
         return;
       case DropRefused(:final course, :final booking):
-        AppSnackBar.showError(
-          context,
-          _l10n.classTimetableDropConflict(
-            course.teacherLabel ?? '',
-            booking.classroomLabel,
+        final reason = _l10n.agdTtBusyInAt(
+          _l10n.teacherBusy(
+            teacherShortName(course.teacherLabel ?? ''),
+            booking,
           ),
         );
+        AppSnackBar.showError(context, reason);
+        _say(reason);
       case DropAccepted(:final changes):
         await _save(changes);
     }
   }
 
   /// Enregistrer ; un échec défait le geste à l'écran (la vue est relue) et
-  /// propose de le rejouer, une fois (A7).
+  /// propose de le rejouer, une fois.
   Future<void> _save(List<CellChange> changes) async {
     final result = await cubit.setCells(changes);
     if (!context.mounted) return;
-    result.fold(
-      (f) => AppSnackBar.showError(
+    result.fold((f) {
+      final refused = f is TimetableRefusalFailure;
+      AppSnackBar.showError(
         context,
-        f is TimetableRefusalFailure
+        refused
             ? _l10n.classTimetableRefusal(f.code)
             : _l10n.classTimetableSaveFailed,
-        onRetry: f is TimetableRefusalFailure
-            ? null
-            : () => cubit.setCells(changes),
-      ),
-      (_) {},
-    );
+        onRetry: refused ? null : () => cubit.setCells(changes),
+      );
+    }, (_) => _say(_told(changes)));
   }
 
-  /// O5 — abandonner, après confirmation (R7).
+  String _told(List<CellChange> changes) {
+    final placed = [
+      for (final c in changes)
+        if (c.course != null) c,
+    ];
+    if (placed.length > 1) return _l10n.agdTtSaySwapped;
+    final change = placed.firstOrNull ?? changes.first;
+    final slot =
+        '${ScheduleWeekdayLabels.long(_l10n, change.day)} '
+        '${ScheduleTimeFormat.hourMinute(change.slot.startTime)}';
+    return change.course == null
+        ? _l10n.agdTtSayFreed(slot)
+        : _l10n.agdTtSayPlaced(change.course!.branchLabel, slot);
+  }
+
+  void _say(String message) => SemanticsService.sendAnnouncement(
+    View.of(context),
+    message,
+    Directionality.of(context),
+  );
+
+  /// « Annuler » : défaire le dernier geste.
+  Future<void> undo() async {
+    final result = await cubit.undo();
+    if (!context.mounted) return;
+    _report(result, info: _l10n.agdTtUndone);
+  }
+
   Future<void> abandon() async {
     final l10n = _l10n;
     final name = view.classroom.name;
@@ -100,37 +131,22 @@ class DraftGestures {
       isDestructive: true,
     );
     if (!context.mounted || !confirmed) return;
-    _report(
-      await cubit.abandonDraft(),
-      success: l10n.classTimetableSnackAbandoned,
-    );
+    final result = await cubit.abandonDraft();
+    _report(result, success: l10n.classTimetableSnackAbandoned);
   }
 
-  /// O4 — publier (R9) : conflits, séances hors programme et cases refusées
-  /// retiennent la publication.
-  Future<void> publish({required bool online}) async {
-    final l10n = _l10n;
-    final placed = [
-      for (final c in view.draft)
-        if (!c.isEmpty) c,
-    ];
-    final ok = await EteeloFormDialog.show<bool>(
+  /// Publier ; `true` si c'est fait. La confirmation se lit dans la popin.
+  Future<bool> publish({required bool online}) async {
+    final result = await showKubaPopin<Either<Failure, Unit>>(
       context,
-      PublishTimetableDialog(
-        sessions: placed.length,
-        teachers: {for (final c in placed) ?c.teacherId}.length,
-        conflicts: DraftConflicts.of(view).length,
-        outOfProgramme: TimetableMarks.outOfProgramme(view).length,
-        rejected: TimetableMarks.rejected(view).length,
-        online: online,
-        pending: view.hasPending,
-      ),
+      PublishPopin(view: view, online: online, publish: cubit.publish),
     );
-    if (!context.mounted || ok != true) return;
-    _report(await cubit.publish(), success: l10n.classTimetableSnackPublished);
+    if (result == null) return false;
+    _report(result);
+    return result.isRight();
   }
 
-  void _report(Either<Failure, Unit> result, {String? success}) {
+  void _report(Either<Failure, Unit> result, {String? success, String? info}) {
     if (!context.mounted) return;
     result.fold(
       (f) => AppSnackBar.showError(
@@ -141,6 +157,7 @@ class DraftGestures {
       ),
       (_) {
         if (success != null) AppSnackBar.showSuccess(context, success);
+        if (info != null) AppSnackBar.showInfo(context, info);
       },
     );
   }

@@ -158,9 +158,26 @@ class SchoolCalendarRepositoryImpl implements SchoolCalendarRepository {
       _events.dismissOrphanedRefusals(_schoolId);
 
   @override
-  Future<void> refresh() async {
+  Future<Failure?> refresh() async {
     final coordinator = _coordinator;
-    if (coordinator != null) await coordinator.pullSubset(resources);
+    if (coordinator == null) return null;
+    final report = await coordinator.pullSubset(resources);
+    if (report.offline) return const NetworkFailure();
+    // Sauté : plus de session utilisable.
+    if (report.skipped) return const AuthFailure();
+    for (final d in report.diagnostics) {
+      if (d.resource != kCalendarCalendarsResource) continue;
+      if (d.kind == PullDiagnosticKind.forbidden) {
+        return const UnauthorizedFailure();
+      }
+      // Le bilan ne porte qu'un texte : la même lecture, en direct, dit s'il
+      // s'agit du réseau, de la session, du droit ou du serveur.
+      return (await _online.creatableYears()).fold(
+        (failure) => failure,
+        (_) => const ServerFailure(),
+      );
+    }
+    return null;
   }
 
   @override

@@ -27,12 +27,25 @@ class SchoolCalendarCubit extends Cubit<SchoolCalendarState>
   }) : _schoolToday = schoolToday,
        super(SchoolCalendarState(today: CalendarDays.of(schoolToday())));
 
-  /// Lit la base locale ; [pull] tire d'abord les trois flux.
+  /// Lit la base locale ; [pull] tire d'abord les trois flux. Un tirage manqué
+  /// ne se dit que si l'appareil n'a encore aucun calendrier : sinon ce qu'il
+  /// connaît s'affiche.
   Future<void> load({bool pull = false}) async {
     try {
-      if (pull) await _repository.refresh();
+      final failure = pull ? await _repository.refresh() : null;
       final library = await _repository.library();
+      if (failure != null && library.calendars.isEmpty) return _fail(failure);
       final scopes = await _repository.scopeOptions();
+      final orphans = await _repository.orphanedRefusals();
+      // Les événements de chaque calendrier, pour les cartes de la liste (au
+      // plus une dizaine, tous lus en local) : posés avec elles, les nombres
+      // ne passent pas par zéro.
+      final events = <String, List<SchoolEventRecord>>{};
+      final pending = <String, int>{};
+      for (final c in library.calendars) {
+        events[c.id] = await _repository.events(c.id);
+        pending[c.id] = await _repository.pendingCount(c.id);
+      }
       if (isClosed) return;
       emit(
         state.copyWith(
@@ -40,6 +53,9 @@ class SchoolCalendarCubit extends Cubit<SchoolCalendarState>
           library: library,
           scopes: scopes,
           today: CalendarDays.of(_schoolToday()),
+          libraryEvents: events,
+          libraryPending: pending,
+          orphans: orphans,
         ),
       );
       // Une adresse rouverte avant le chargement n'avait pas encore son mois.
@@ -48,41 +64,54 @@ class SchoolCalendarCubit extends Cubit<SchoolCalendarState>
         final month = _defaultMonthOf(year);
         if (month != null) emit(state.copyWith(month: month));
       }
-      await _reloadLibraryEvents();
       await _reloadEvents();
     } catch (e) {
-      if (isClosed) return;
-      emit(
-        state.copyWith(
-          status: SchoolCalendarStatus.failure,
-          failure: StorageFailure(e.toString()),
-        ),
-      );
+      _fail(StorageFailure(e.toString()));
     }
   }
 
-  /// Les événements de chaque calendrier, pour les cartes de la liste (au
-  /// plus une dizaine de calendriers, tous lus en local).
-  Future<void> _reloadLibraryEvents() async {
-    final events = <String, List<SchoolEventRecord>>{};
-    final pending = <String, int>{};
-    for (final c in state.library.calendars) {
-      events[c.id] = await _repository.events(c.id);
-      pending[c.id] = await _repository.pendingCount(c.id);
-    }
+  void _fail(Failure failure) {
     if (isClosed) return;
-    emit(state.copyWith(libraryEvents: events, libraryPending: pending));
+    emit(
+      state.copyWith(status: SchoolCalendarStatus.failure, failure: failure),
+    );
+  }
+
+  /// Réessayer depuis l'erreur : le squelette, puis la relecture.
+  Future<void> retry() {
+    emit(state.copyWith(status: SchoolCalendarStatus.loading));
+    return load(pull: true);
   }
 
   /// Ouvre un calendrier (CAL-I1) : au mois en cours s'il est dans l'année,
-  /// sinon au premier mois.
-  Future<void> open(String yearLabel) async {
+  /// sinon au premier mois. [day] l'ouvre à cette date (« Voir dans le
+  /// calendrier »), [verifyOnly] sur ses éléments à vérifier. Un autre
+  /// calendrier s'ouvre sans les filtres du précédent.
+  Future<void> open(
+    String yearLabel, {
+    DateTime? day,
+    bool verifyOnly = false,
+  }) async {
     final calendar = _calendarOf(yearLabel);
+    final fresh = yearLabel != state.openYear;
     emit(
       state.copyWith(
         openYear: yearLabel,
-        month: calendar == null ? null : _defaultMonth(calendar),
-        clearSelectedDay: true,
+        month: day != null
+            ? DateTime.utc(day.year, day.month)
+            : calendar == null
+            ? null
+            : _defaultMonth(calendar),
+        selectedDay: day == null ? null : CalendarDays.of(day),
+        clearSelectedDay: day == null,
+        view: verifyOnly
+            ? CalendarView.list
+            : fresh
+            ? CalendarView.month
+            : null,
+        hiddenNatures: fresh ? const {} : null,
+        source: fresh ? CalendarSourceFilter.all : null,
+        verifyOnly: fresh ? verifyOnly : null,
       ),
     );
     await _reloadEvents();
@@ -119,6 +148,7 @@ class SchoolCalendarCubit extends Cubit<SchoolCalendarState>
         pendingCount: state.pendingCount,
         libraryEvents: state.libraryEvents,
         libraryPending: state.libraryPending,
+        orphans: state.orphans,
         view: view,
         month: month ?? (year == null ? null : _defaultMonthOf(year)),
         selectedDay: day,
@@ -181,19 +211,52 @@ class SchoolCalendarCubit extends Cubit<SchoolCalendarState>
   Future<Either<Failure, List<({String yearLabel, FrameworkState framework})>>>
   creatableYears() => _repository.creatableYears();
 
-  Future<Either<Failure, SchoolCalendar>> create(String yearLabel) =>
-      _online(() => _repository.create(yearLabel));
+  /// Crée le brouillon de [yearLabel] ; [openAfter] l'ouvre aussitôt.
+  Future<Either<Failure, SchoolCalendar>> create(
+    String yearLabel, {
+    bool openAfter = true,
+  }) => _online(
+    () => _repository.create(yearLabel),
+    openAfter: openAfter,
+    targetYear: yearLabel,
+  );
 
-  /// Duplique le calendrier ouvert, ou [source] (une carte de la liste).
+  /// Duplique le calendrier ouvert, ou [source] (la liste), vers l'année
+  /// suivante. Les événements repris descendent avant qu'il s'affiche.
   Future<Either<Failure, SchoolCalendar>> duplicate(
     List<CalendarNature> natures, {
     SchoolCalendar? source,
+    bool openAfter = true,
   }) {
     final calendar = source ?? state.calendar;
     if (calendar == null) return Future.value(const Left(StorageFailure()));
     return _online(
       () => _repository.duplicate(source: calendar, natures: natures),
+      openAfter: openAfter,
+      targetYear: calendar.nextYearLabel,
+      pullAfter: true,
     );
+  }
+
+  /// Supprime un brouillon jamais publié. La liste se relit par [load], une
+  /// fois la carte sortie.
+  Future<Either<Failure, Unit>> deleteDraft(SchoolCalendar draft) async {
+    if (_inFlight) return const Left(StorageFailure());
+    _inFlight = true;
+    final Either<Failure, Unit> result;
+    try {
+      result = await _repository.deleteDraft(draft);
+    } finally {
+      _inFlight = false;
+    }
+    if (_isRefusal(result) && !isClosed) await load(pull: true);
+    return result;
+  }
+
+  /// Écarte les ajouts refusés d'un brouillon supprimé ailleurs.
+  Future<void> dismissOrphans() async {
+    await _repository.dismissOrphanedRefusals();
+    if (!isClosed) await load();
   }
 
   /// Publie le calendrier ouvert, ou [source] (le bandeau de la liste) :
@@ -211,22 +274,29 @@ class SchoolCalendarCubit extends Cubit<SchoolCalendarState>
   /// Un second appui pendant l'envoi ne relance pas le geste (I19).
   bool _inFlight = false;
 
+  /// Un refus dit que l'appareil est en retard : il relit. Une réponse perdue
+  /// aussi : si le calendrier de [targetYear] est là, le geste avait réussi.
   Future<Either<Failure, SchoolCalendar>> _online(
     Future<Either<Failure, SchoolCalendar>> Function() call, {
     bool openAfter = true,
+    String? targetYear,
+    bool pullAfter = false,
   }) async {
     if (_inFlight) return const Left(StorageFailure());
     _inFlight = true;
-    final Either<Failure, SchoolCalendar> result;
-    try {
-      result = await call();
-    } finally {
-      _inFlight = false;
+    final known = targetYear == null || _calendarOf(targetYear) != null;
+    var result = await call().whenComplete(() => _inFlight = false);
+    if (isClosed) return result;
+    if (result.isRight()) {
+      await load(pull: pullAfter);
+    } else if (_isRefusal(result) || !known) {
+      await load(pull: true);
+      final found = known ? null : _calendarOf(targetYear);
+      if (found != null && !_isRefusal(result)) result = Right(found);
     }
     final calendar = result.toOption().toNullable();
-    if (calendar != null && !isClosed) {
-      await load();
-      if (openAfter) await open(calendar.yearLabel);
+    if (calendar != null && openAfter && !isClosed) {
+      await open(calendar.yearLabel);
     }
     // Changé ailleurs, ou cadre déplacé : on relit avant un nouvel essai.
     final failure = result.swap().toOption().toNullable();
@@ -240,6 +310,9 @@ class SchoolCalendarCubit extends Cubit<SchoolCalendarState>
     }
     return result;
   }
+
+  static bool _isRefusal(Either<Failure, Object?> result) =>
+      result.fold((f) => f is CalendarRefusalFailure, (_) => false);
 
   Future<void> _reloadEvents() async {
     final calendar = state.calendar;
@@ -258,13 +331,7 @@ class SchoolCalendarCubit extends Cubit<SchoolCalendarState>
         ),
       );
     } catch (e) {
-      if (isClosed) return;
-      emit(
-        state.copyWith(
-          status: SchoolCalendarStatus.failure,
-          failure: StorageFailure(e.toString()),
-        ),
-      );
+      _fail(StorageFailure(e.toString()));
     }
   }
 

@@ -8,7 +8,6 @@ import 'package:school_app_flutter/features/school_calendar/presentation/bloc/sc
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/school_calendar_state.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/helpers/calendar_rights.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/calendar/calendar_detail_view.dart';
-import 'package:school_app_flutter/features/school_calendar/presentation/widgets/list/calendars_list_view.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 import '../../../test_helpers/reference_formats.dart';
@@ -58,23 +57,6 @@ void main() {
     await c.load();
     return c;
   }
-
-  testAtReferenceFormats('liste des calendriers', (tester, format) async {
-    final c = await cubit();
-    await tester.pumpWidget(
-      _host(
-        c,
-        (state) => CalendarsListView(
-          state: state,
-          canCreate: true,
-          onCreate: () {},
-          onOpen: (_) {},
-        ),
-      ),
-    );
-    expect(find.text('2025-2026'), findsWidgets);
-    await c.close();
-  });
 
   for (final view in CalendarView.values) {
     testAtReferenceFormats('un calendrier, vue ${view.name}', (

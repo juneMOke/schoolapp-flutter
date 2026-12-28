@@ -161,7 +161,7 @@ void main() {
       tester,
       '/calendrier?annee=2026-2027',
       repository: Calendar2026Repository(published: false),
-      permissions: [Perm.calendarLifeWrite.code],
+      permissions: [Perm.calendarLifeWrite.wire],
     );
     expect(find.byType(CalendarDetailView), findsOneWidget);
   });

@@ -1,16 +1,23 @@
+import 'package:dartz/dartz.dart' hide State;
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/et_confirm_overlay.dart';
+import 'package:school_app_flutter/core/components/status/eteelo_notice.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_select_input.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
-import 'package:school_app_flutter/features/school_calendar/presentation/widgets/overlays/calendar_overlay_frame.dart';
+import 'package:school_app_flutter/features/school_calendar/domain/entities/school_calendar.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/overlays/calendar_dialog_parts.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/widgets/overlays/calendar_popin.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// O3 — dupliquer vers l'année suivante (CAL-R8). Rend les natures à
-/// reprendre ; le décalage de 52 semaines est calculé par le serveur.
+export 'package:school_app_flutter/features/school_calendar/presentation/widgets/overlays/new_calendar_dialog.dart';
+
+/// Dupliquer un calendrier publié vers l'année suivante. Le décalage de 52
+/// semaines est calculé par le serveur ; rend le brouillon créé.
 class DuplicateCalendarDialog extends StatefulWidget {
   final String sourceYear;
   final String targetYear;
@@ -22,6 +29,13 @@ class DuplicateCalendarDialog extends StatefulWidget {
 
   /// La source est l'année en vigueur : elle « reste en vigueur ».
   final bool sourceInForce;
+  final Future<Either<Failure, SchoolCalendar>> Function(
+    List<CalendarNature> natures,
+  )
+  duplicate;
+
+  /// Combien d'éléments du brouillon rendu restent à vérifier.
+  final int Function(SchoolCalendar created) toVerifyOf;
 
   const DuplicateCalendarDialog({
     super.key,
@@ -29,6 +43,8 @@ class DuplicateCalendarDialog extends StatefulWidget {
     required this.targetYear,
     required this.eventCount,
     required this.windowCount,
+    required this.duplicate,
+    required this.toVerifyOf,
     this.targetFramework,
     this.sourceInForce = false,
   });
@@ -47,25 +63,56 @@ class DuplicateCalendarDialog extends StatefulWidget {
 class _DuplicateState extends State<DuplicateCalendarDialog> {
   bool _events = true;
   bool _windows = true;
+  bool _busy = false;
+  Failure? _failure;
+  SchoolCalendar? _created;
 
   List<CalendarNature> get _natures => [
     if (_events) ...DuplicateCalendarDialog.eventNatures,
     if (_windows) CalendarNature.assessment,
   ];
 
-  /// Rien de coché : rien à dupliquer, le bouton s'éteint.
-  VoidCallback? get _submit =>
-      _natures.isEmpty ? null : () => Navigator.of(context).pop(_natures);
+  Future<void> _submit() async {
+    if (_busy) return;
+    setState(() {
+      _busy = true;
+      _failure = null;
+    });
+    final result = await widget.duplicate(_natures);
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      result.fold((f) => _failure = f, (c) => _created = c);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return CalendarOverlayDialog(
+    // Rien de coché : rien à dupliquer, le bouton s'éteint.
+    final submit = _busy || _natures.isEmpty ? null : _submit;
+    final created = _created;
+    final toVerify = created == null ? 0 : widget.toVerifyOf(created);
+    return CalendarPopin(
       eyebrow: l10n.schoolCalendarDuplicateEyebrow(widget.sourceYear),
       title: l10n.schoolCalendarDuplicateFor(widget.targetYear),
-      onSubmit: _submit,
+      maxWidth: AppDimensions.agdCalDuplicateWidth,
+      busy: _busy,
+      error: switch (_failure) {
+        final f? => calendarGestureFailure(l10n, f),
+        null => null,
+      },
+      onSubmit: submit,
+      done: created == null
+          ? null
+          : EtConfirmOverlay(
+              label: l10n.schoolCalendarSnackCreated(created.yearLabel),
+              sub: toVerify == 0 ? null : l10n.agdCalCreatedToVerify(toVerify),
+              onDone: () => Navigator.of(context).pop(created),
+            ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppSpacing.md,
         children: [
           CalendarCheckTile(
             value: _events,
@@ -73,7 +120,6 @@ class _DuplicateState extends State<DuplicateCalendarDialog> {
             title: l10n.schoolCalendarDuplicateEvents,
             detail: l10n.schoolCalendarDuplicateEventsCount(widget.eventCount),
           ),
-          const SizedBox(height: AppSpacing.md),
           CalendarCheckTile(
             value: _windows,
             onChanged: (v) => setState(() => _windows = v),
@@ -82,7 +128,6 @@ class _DuplicateState extends State<DuplicateCalendarDialog> {
               widget.windowCount,
             ),
           ),
-          const SizedBox(height: AppSpacing.md),
           DuplicateCalendarNotice(
             sourceYear: widget.sourceYear,
             targetYear: widget.targetYear,
@@ -92,103 +137,99 @@ class _DuplicateState extends State<DuplicateCalendarDialog> {
         ],
       ),
       actions: [
-        EteeloButton.ghost(
-          label: l10n.schoolCalendarFormCancel,
-          fullWidth: false,
-          size: EteeloButtonSize.regular,
-          onPressed: () => Navigator.of(context).pop(),
-        ),
+        CalendarPopinCancel(enabled: !_busy),
         EteeloButton.primary(
           label: l10n.schoolCalendarDuplicate,
           icon: Icons.copy_rounded,
           fullWidth: false,
           size: EteeloButtonSize.regular,
-          onPressed: _submit,
+          isLoading: _busy,
+          onPressed: submit,
         ),
       ],
     );
   }
 }
 
-/// O4 — un nouveau calendrier, pour une année libre seulement (A5).
-class NewCalendarDialog extends StatefulWidget {
-  final List<({String yearLabel, FrameworkState framework})> years;
+/// Supprimer un brouillon jamais publié : ce qui part avec lui, puis le
+/// geste. Rend `true` quand le serveur l'a supprimé.
+class DeleteDraftDialog extends StatefulWidget {
+  final String yearLabel;
+  final int eventCount;
 
-  const NewCalendarDialog({super.key, required this.years});
+  /// Des gestes de ce brouillon attendent encore d'être envoyés.
+  final bool pending;
+  final Future<Either<Failure, Unit>> Function() delete;
+
+  const DeleteDraftDialog({
+    super.key,
+    required this.yearLabel,
+    required this.eventCount,
+    required this.pending,
+    required this.delete,
+  });
 
   @override
-  State<NewCalendarDialog> createState() => _NewState();
+  State<DeleteDraftDialog> createState() => _DeleteDraftState();
 }
 
-class _NewState extends State<NewCalendarDialog> {
-  String? _year;
+class _DeleteDraftState extends State<DeleteDraftDialog> {
+  bool _busy = false;
+  Failure? _failure;
 
-  @override
-  void initState() {
-    super.initState();
-    _year = widget.years.isEmpty ? null : widget.years.first.yearLabel;
-  }
-
-  void _submit() {
-    if (_year != null) Navigator.of(context).pop(_year);
+  Future<void> _submit() async {
+    if (_busy) return;
+    setState(() {
+      _busy = true;
+      _failure = null;
+    });
+    final result = await widget.delete();
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      _failure = result.fold((f) => f, (_) => null);
+    });
+    if (_failure == null) Navigator.of(context).pop(true);
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final selected = [
-      for (final y in widget.years)
-        if (y.yearLabel == _year) y,
-    ];
-    return CalendarOverlayDialog(
-      eyebrow: l10n.schoolCalendarNewEyebrow,
-      title: l10n.schoolCalendarNew,
-      onSubmit: _year == null ? null : _submit,
+    return CalendarPopin(
+      eyebrow: l10n.agdCalDeleteEyebrow,
+      title: l10n.agdCalDeleteTitle(widget.yearLabel),
+      maxWidth: AppDimensions.agdCalDuplicateWidth,
+      busy: _busy,
+      error: switch (_failure) {
+        final f? => calendarGestureFailure(l10n, f),
+        null => null,
+      },
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppSpacing.md,
         children: [
-          if (widget.years.isEmpty)
-            Text(l10n.schoolCalendarNewNoYear, style: AppTypography.bodyMedium)
-          else
-            EteeloSelectInput<String>(
-              label: l10n.schoolCalendarNewYear,
-              value: _year,
-              onChanged: (v) => setState(() => _year = v),
-              items: [
-                for (final y in widget.years)
-                  EteeloSelectItem(value: y.yearLabel, label: y.yearLabel),
-              ],
-            ),
-          const SizedBox(height: AppSpacing.md),
-          if (selected.isNotEmpty) ...[
-            CalendarFrameworkNotice(
-              year: selected.single.yearLabel,
-              integrated:
-                  selected.single.framework == FrameworkState.integrated,
-            ),
-            const SizedBox(height: AppSpacing.md),
-          ],
           Text(
-            l10n.schoolCalendarNewTip,
-            style: AppTypography.bodySmall.copyWith(
-              color: AppColors.textSecondary,
-            ),
+            l10n.agdCalDeleteBody(widget.eventCount),
+            style: AppTypography.bodyMedium,
           ),
+          if (widget.pending)
+            EteeloNotice.tinted(
+              message: l10n.agdCalDeletePending,
+              icon: Icons.sync_problem_outlined,
+              ink: AppColors.staffPartialInk,
+              background: AppColors.feeStatusPartialSoft,
+            ),
         ],
       ),
       actions: [
-        EteeloButton.ghost(
-          label: l10n.schoolCalendarFormCancel,
+        CalendarPopinCancel(enabled: !_busy, label: l10n.agdCalDeleteKeep),
+        EteeloButton.danger(
+          label: l10n.agdCalDeleteDraft,
+          icon: Icons.delete_outline_rounded,
           fullWidth: false,
           size: EteeloButtonSize.regular,
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-        EteeloButton.primary(
-          label: l10n.schoolCalendarNewCreate,
-          icon: Icons.add_rounded,
-          fullWidth: false,
-          size: EteeloButtonSize.regular,
-          onPressed: _year == null ? null : _submit,
+          isLoading: _busy,
+          onPressed: _busy ? null : _submit,
         ),
       ],
     );

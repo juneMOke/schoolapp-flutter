@@ -286,7 +286,10 @@ class Calendar2026Repository extends FakeCalendarRepository {
   );
 
   @override
-  Future<void> refresh() async => refreshes++;
+  Future<Failure?> refresh() async {
+    refreshes++;
+    return null;
+  }
 
   @override
   Future<Either<Failure, SchoolCalendar>> publish(

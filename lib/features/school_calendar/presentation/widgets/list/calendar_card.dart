@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/controls/eteelo_activatable.dart';
+import 'package:school_app_flutter/core/components/motion/et_hover_lift.dart';
+import 'package:school_app_flutter/core/components/motion/et_pressable.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_elevation.dart';
@@ -8,16 +9,16 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/school_calendar.dart';
-import 'package:school_app_flutter/features/school_calendar/domain/services/calendar_days.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/calendar_summary.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/helpers/calendar_labels.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/list/calendar_card_parts.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/widgets/list/calendar_menu.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/widgets/list/crescent_accent.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// Une carte de calendrier (spec §4.6 K, maquette `CalCard`) : médaillon,
-/// l'année et ses dates, les pastilles, la répartition par nature, puis
-/// « Modifié il y a … » ou « Publié le … » et le nombre d'éléments internes.
-/// Le menu « ⋮ » propose « Dupliquer pour … » quand c'est possible (R8).
+/// Une carte de calendrier : médaillon, année et dates, pastilles, barre des
+/// natures, puis « Modifié il y a … » ou « Publié le … ». Toute la carte
+/// ouvre le calendrier ; « ⋮ » porte ce que le compte peut en faire.
 class CalendarCard extends StatelessWidget {
   final SchoolCalendar calendar;
   final CalendarPhase phase;
@@ -25,8 +26,13 @@ class CalendarCard extends StatelessWidget {
   final DateTime today;
   final VoidCallback onOpen;
 
-  /// `null` : pas de menu (pas le droit, hors ligne, année suivante prise).
+  /// Faux pour qui ne prépare pas les calendriers : pas de « à vérifier ».
+  final bool showToVerify;
+
+  /// L'année vers laquelle dupliquer ; `null` : pas offert.
+  final String? duplicateYear;
   final VoidCallback? onDuplicate;
+  final VoidCallback? onDelete;
 
   const CalendarCard({
     super.key,
@@ -35,58 +41,57 @@ class CalendarCard extends StatelessWidget {
     required this.summary,
     required this.today,
     required this.onOpen,
+    this.showToVerify = true,
+    this.duplicateYear,
     this.onDuplicate,
+    this.onDelete,
   });
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final tint = CalendarCardTint.of(phase);
-    final faded =
+    final past =
         phase == CalendarPhase.archived || phase == CalendarPhase.ended;
-    final card = EteeloActivatable(
-      onActivate: onOpen,
-      semanticLabel: l10n.schoolCalendarTitleYear(calendar.yearLabel),
-      builder: (context, highlight) => ClipRRect(
-        borderRadius: AppRadius.brLg,
-        child: Container(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [tint.surface, AppColors.surfaceRaised],
-              stops: const [0, 0.7],
-            ),
+    return Stack(
+      children: [
+        EtHoverLift(
+          borderRadius: AppRadius.brLg,
+          builder: (context, _) => EtPressable(
+            onTap: onOpen,
             borderRadius: AppRadius.brLg,
-            border: Border.all(
-              color: highlight.any ? AppColors.terreCuite : tint.border,
-            ),
-            boxShadow: AppElevation.shadowKpi,
-          ),
-          child: Stack(
-            children: [
-              Positioned(
-                left: 0,
-                right: 0,
-                top: 0,
-                height: AppDimensions.calendarCardAccent,
-                child: ColoredBox(color: tint.accent),
+            semanticLabel: l10n.schoolCalendarTitleYear(calendar.yearLabel),
+            child: CustomPaint(
+              foregroundPainter: CrescentAccent(
+                color: tint.accent,
+                radius: AppRadius.brLg,
+                top: true,
               ),
-              Padding(
+              child: Container(
                 padding: const EdgeInsets.all(AppSpacing.lg),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [tint.surface, AppColors.surfaceRaised],
+                    stops: const [0, 0.7],
+                  ),
+                  borderRadius: AppRadius.brLg,
+                  border: Border.all(color: tint.border),
+                  boxShadow: AppElevation.shadowKpi,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: AppSpacing.md - AppSpacing.xs / 2,
                   children: [
                     _title(context, tint),
-                    const SizedBox(height: AppSpacing.md - AppSpacing.xs / 2),
                     CalendarCardBadges(
                       calendar: calendar,
                       phase: phase,
                       summary: summary,
+                      showToVerify: showToVerify,
                     ),
-                    const SizedBox(height: AppSpacing.md - AppSpacing.xs / 2),
-                    CalendarNatureBar(summary: summary, faded: faded),
-                    const SizedBox(height: AppSpacing.md - AppSpacing.xs / 2),
+                    CalendarNatureBar(summary: summary, faded: past),
                     Text(
                       _foot(context),
                       style: AppTypography.bodySmall.copyWith(
@@ -96,41 +101,16 @@ class CalendarCard extends StatelessWidget {
                   ],
                 ),
               ),
-            ],
+            ),
           ),
         ),
-      ),
-    );
-    final duplicate = onDuplicate;
-    final next = calendar.nextYearLabel;
-    if (duplicate == null || next == null) return card;
-    return Stack(
-      children: [
-        card,
-        Positioned(
+        PositionedDirectional(
           top: AppSpacing.xs,
-          right: AppSpacing.xs,
-          child: PopupMenuButton<void>(
-            tooltip: l10n.schoolCalendarMoreActions,
-            icon: const Icon(Icons.more_vert, color: AppColors.textMuted),
-            itemBuilder: (_) => [
-              PopupMenuItem<void>(
-                onTap: duplicate,
-                child: Row(
-                  children: [
-                    const Icon(
-                      Icons.copy_outlined,
-                      size: AppDimensions.detailMiniIconSize,
-                      color: AppColors.bleuArdoise,
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    Flexible(
-                      child: Text(l10n.schoolCalendarDuplicateFor(next)),
-                    ),
-                  ],
-                ),
-              ),
-            ],
+          end: AppSpacing.xs,
+          child: CalendarMenu(
+            duplicateYear: duplicateYear,
+            onDuplicate: onDuplicate,
+            onDelete: onDelete,
           ),
         ),
       ],
@@ -139,8 +119,9 @@ class CalendarCard extends StatelessWidget {
 
   Widget _title(BuildContext context, CalendarCardTint tint) => Padding(
     // La place du menu « ⋮ ».
-    padding: const EdgeInsets.only(right: AppSpacing.xxl),
+    padding: const EdgeInsetsDirectional.only(end: AppSpacing.xxl),
     child: Row(
+      spacing: AppSpacing.md - AppSpacing.xs / 2,
       children: [
         Container(
           width: AppDimensions.calendarCardMedallion,
@@ -155,7 +136,6 @@ class CalendarCard extends StatelessWidget {
             color: AppColors.textOnDark,
           ),
         ),
-        const SizedBox(width: AppSpacing.md - AppSpacing.xs / 2),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -173,7 +153,8 @@ class CalendarCard extends StatelessWidget {
                   calendar.endDate,
                 ),
                 style: AppTypography.labelSmall.copyWith(
-                  color: AppColors.textMuted,
+                  color: AppColors.textSecondary,
+                  fontWeight: FontWeight.w400,
                 ),
               ),
             ],
@@ -187,20 +168,13 @@ class CalendarCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final published = calendar.publishedAt;
     final updated = calendar.updatedAt;
-    final when = phase == CalendarPhase.draft || published == null
-        ? (updated == null
-              ? null
-              : l10n.schoolCalendarModifiedAgo(
-                  CalendarDays.between(
-                    CalendarDays.of(updated.toLocal()),
-                    today,
-                  ).clamp(0, 1 << 20),
-                ))
-        : l10n.schoolCalendarPublishedOn(
-            CalendarLabels.dayWithYear(context, published),
-          );
     return [
-      ?when,
+      if (phase != CalendarPhase.draft && published != null)
+        l10n.schoolCalendarPublishedOn(
+          CalendarLabels.dayWithYear(context, published),
+        )
+      else if (updated != null)
+        l10n.schoolCalendarModifiedAgo(daysSince(updated, today)),
       l10n.schoolCalendarSchoolItems(summary.schoolCount),
     ].join(' · ');
   }

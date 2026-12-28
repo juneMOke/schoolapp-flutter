@@ -130,10 +130,16 @@ class _ClassGridFrameState extends State<_ClassGridFrame> {
                     icon: const Icon(Icons.chevron_right, size: AppSpacing.lg),
                     label: Text(l10n.classTimetableGridMore),
                     style: OutlinedButton.styleFrom(
+                      // Une pastille basse, sa zone de toucher de 48.
                       minimumSize: const Size(
                         AppDimensions.minTouchTarget,
-                        AppDimensions.minTouchTarget,
+                        AppSpacing.xxl,
                       ),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.md,
+                      ),
+                      visualDensity: VisualDensity.standard,
+                      tapTargetSize: MaterialTapTargetSize.padded,
                       foregroundColor: AppColors.timetableWarmInk,
                       backgroundColor: AppColors.surfaceRaised,
                       side: const BorderSide(
@@ -171,53 +177,4 @@ class _Frozen extends StatelessWidget {
     ),
     child: child,
   );
-}
-
-/// Le créneau libre d'un brouillon de classe : tirets neutres à 60 %, qui
-/// s'allument en terre cuite au survol ou au dépôt (« Déposer »).
-class _QuietFreeSlot extends StatelessWidget {
-  final bool lit;
-  final bool dropping;
-  final String label;
-
-  const _QuietFreeSlot({
-    required this.lit,
-    required this.dropping,
-    required this.label,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final ink = lit ? AppColors.terreCuite : AppColors.textMuted;
-    return Opacity(
-      opacity: lit ? 1 : AppDimensions.timetableFreeSlotOpacity,
-      child: EteeloDashedContainer(
-        backgroundColor: lit
-            ? AppColors.timetableWarmSurfaceDeep
-            : AppColors.surfaceRaised,
-        borderColor: lit ? AppColors.terreCuite : AppColors.borderStrong,
-        borderRadius: AppRadius.brMd,
-        padding: const EdgeInsets.all(AppSpacing.xs),
-        child: Center(
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.add, size: AppSpacing.lg, color: ink),
-              if (dropping) ...[
-                const SizedBox(width: AppSpacing.xs),
-                Flexible(
-                  child: Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTypography.labelSmall.copyWith(color: ink),
-                  ),
-                ),
-              ],
-            ],
-          ),
-        ),
-      ),
-    );
-  }
 }

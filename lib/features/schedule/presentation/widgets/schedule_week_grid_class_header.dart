@@ -31,8 +31,7 @@ class _ClassHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final background = DashboardTones.entete(AppColors.terreCuite);
-    final ml = MaterialLocalizations.of(context);
+    final background = AppColors.terreCuite;
     String caption(Weekday day) {
       final closed = closedDays[day];
       if (closed != null) return closed.header;
@@ -41,7 +40,7 @@ class _ClassHeader extends StatelessWidget {
         if (day == today)
           l10n.scheduleTodaySemantics
         else if (date != null)
-          ml.formatShortMonthDay(date),
+          TimetableDates.day(context, date),
         l10n.classTimetableDayHours(hours[day] ?? 0),
       ].join(' · ');
     }
@@ -116,7 +115,7 @@ class _ClassDayHead extends StatelessWidget {
   Widget build(BuildContext context) {
     final veil = closed
         ? AppColors.textOnDark.withValues(
-            alpha: AppDimensions.timetableHeaderClosedVeil,
+            alpha: AppDimensions.agdTtHeaderSuspendedVeil,
           )
         : today
         ? AppColors.orDoux.withValues(
@@ -181,7 +180,14 @@ class _ClassGutter extends StatelessWidget {
   final String start;
   final String end;
 
-  const _ClassGutter({required this.start, required this.end});
+  /// Le créneau en cours : son heure passe en terre cuite.
+  final bool now;
+
+  const _ClassGutter({
+    required this.start,
+    required this.end,
+    this.now = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -200,7 +206,7 @@ class _ClassGutter extends StatelessWidget {
               start,
               maxLines: 1,
               style: mono.copyWith(
-                color: AppColors.textPrimary,
+                color: now ? AppColors.terreCuiteInk : AppColors.textPrimary,
                 fontWeight: FontWeight.w700,
               ),
             ),

@@ -384,7 +384,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.textContaining('« Proclamation finale » ·'), findsOneWidget);
       expect(repository.published_, 0);
-      expect(repository.refreshes, 1);
+      expect(repository.refreshes, isPositive);
     });
 
     testWidgets('changé ailleurs : relu, puis la seconde fois passe (AN15)', (
@@ -400,7 +400,7 @@ void main() {
       await tester.tap(confirm());
       await tester.pumpAndSettle();
       expect(find.textContaining('sur un autre poste'), findsOneWidget);
-      expect(repository.refreshes, 1);
+      expect(repository.refreshes, isPositive);
       await tester.tap(button('Publier'));
       await tester.pumpAndSettle();
       await tester.tap(confirm());

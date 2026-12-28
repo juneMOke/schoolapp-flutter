@@ -207,7 +207,7 @@ void main() {
   });
 
   group('marques', () {
-    test('un férié ferme son jour, nommé ; les examens ne ferment rien', () {
+    test('un férié et un examen suspendent les cours, chacun nommé', () {
       final days = DaysBetween.compute(
         from: DateTime.utc(2026, 6, 29),
         to: DateTime.utc(2026, 7, 5),
@@ -245,7 +245,9 @@ void main() {
         ),
         l10n,
       );
-      expect(closed.keys, [Weekday.tue]);
+      expect(closed.keys, [Weekday.tue, Weekday.wed, Weekday.thu]);
+      expect(closed[Weekday.wed]!.header, 'Examens');
+      expect(closed[Weekday.wed]!.short, 'examens');
       expect(closed[Weekday.tue]!.header, 'Jour férié');
       expect(closed[Weekday.tue]!.period, 'Indépendance');
     });
@@ -295,7 +297,7 @@ void main() {
     });
 
     test('repérer un cours relie ses séances, estompe les autres (A4)', () {
-      const marks = ScheduleGridMarks(linkedCoursId: 'math');
+      const marks = ScheduleGridMarks(linkedCoursIds: {'math'});
       expect(marks.emphasisOf(_gridCell('a', 'math')), SessionEmphasis.linked);
       expect(marks.emphasisOf(_gridCell('b', 'fr')), SessionEmphasis.dimmed);
       const filtered = ScheduleGridMarks(visibleCoursIds: {'fr'});

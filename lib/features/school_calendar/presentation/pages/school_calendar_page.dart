@@ -8,7 +8,6 @@ import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/layout/page_content_width.dart';
 import 'package:school_app_flutter/core/navigation/screen_back_scope.dart';
 import 'package:school_app_flutter/core/offline/online_only.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/widgets/app_page_background.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/school_calendar_cubit.dart';
@@ -21,9 +20,8 @@ import 'package:school_app_flutter/features/school_calendar/presentation/pages/s
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/calendar/calendar_actions_row.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/calendar/calendar_detail_skeleton.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/calendar/calendar_detail_view.dart';
-import 'package:school_app_flutter/features/school_calendar/presentation/widgets/list/calendars_list_header.dart';
-import 'package:school_app_flutter/features/school_calendar/presentation/widgets/list/calendars_list_skeleton.dart';
-import 'package:school_app_flutter/features/school_calendar/presentation/widgets/list/calendars_list_view.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/pages/school_calendar_list_actions.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/pages/school_calendars_list.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/states/school_calendar_error_state.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -99,7 +97,7 @@ class _Screen extends StatelessWidget {
     final calendar = _isHidden(state, rights) ? null : state.calendar;
     final VoidCallback? create = switch (calendar) {
       null when rights.canPublish && online => () => unawaited(
-        actions.create(),
+        SchoolCalendarListActions(context, cubit).create(),
       ),
       final c? when rights.canWrite && !state.phaseOf(c).isReadOnly =>
         () => unawaited(actions.edit(day: state.selectedDay)),
@@ -130,57 +128,29 @@ class _Screen extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final rights = CalendarRights.of(context);
     final actions = SchoolCalendarPageActions(context, cubit, rights);
-    final canCreate = rights.canPublish && online;
-    // La liste garde son en-tête pendant le chargement et l'erreur (§5).
-    Widget withHeader(Widget body) => state.openYear != null
-        ? body
-        : Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              CalendarsListHeader(
-                onCreate: canCreate ? () => unawaited(actions.create()) : null,
-              ),
-              const SizedBox(height: AppSpacing.lg),
-              body,
-            ],
-          );
+    final openYear = state.openYear;
+    final calendar = _isHidden(state, rights) ? null : state.calendar;
+    if (openYear == null ||
+        (state.status == SchoolCalendarStatus.ready && calendar == null)) {
+      return SchoolCalendarsList(
+        state: state,
+        cubit: cubit,
+        rights: rights,
+        online: online,
+      );
+    }
     switch (state.status) {
       case SchoolCalendarStatus.loading:
-        return withHeader(
-          state.openYear != null
-              ? CalendarDetailSkeleton(
-                  semanticsLabel: l10n.schoolCalendarLoading,
-                )
-              : CalendarsListSkeleton(
-                  semanticsLabel: l10n.schoolCalendarLoading,
-                ),
+        return CalendarDetailSkeleton(
+          semanticsLabel: l10n.schoolCalendarLoading,
         );
       case SchoolCalendarStatus.failure:
-        return withHeader(
-          SchoolCalendarErrorState(
-            failure: state.failure ?? const StorageFailure(),
-            onRetry: () => unawaited(cubit.load(pull: true)),
-          ),
+        return SchoolCalendarErrorState(
+          failure: state.failure ?? const StorageFailure(),
+          onRetry: () => unawaited(cubit.retry()),
         );
       case SchoolCalendarStatus.ready:
-        final calendar = _isHidden(state, rights) ? null : state.calendar;
-        if (calendar == null) {
-          return CalendarsListView(
-            state: state,
-            canCreate: canCreate,
-            canDuplicate: canCreate,
-            online: online,
-            onCreate: () => unawaited(actions.create()),
-            onOpen: (year) => unawaited(cubit.open(year)),
-            onDuplicate: (c) => unawaited(actions.duplicate(source: c)),
-            // Un brouillon n'est servi qu'avec un droit d'écriture (K10).
-            canSeeDrafts: rights.canSeeDrafts,
-            canPublish: canCreate,
-            onPublish: (c) =>
-                unawaited(actions.publish(online: online, source: c)),
-          );
-        }
-        final phase = state.phaseOf(calendar);
+        final phase = state.phaseOf(calendar!);
         final next = calendar.nextYearLabel;
         final nextFree =
             next != null &&
@@ -195,10 +165,14 @@ class _Screen extends StatelessWidget {
             back: cubit.closeCalendar,
             openElement: (e) => unawaited(actions.openElement(e)),
             addOn: (day) => unawaited(actions.edit(day: day)),
-            // Seul un calendrier publié se duplique (contrat).
             duplicate:
-                calendar.isPublished && rights.canPublish && online && nextFree
-                ? () => unawaited(actions.duplicate())
+                rights.canPublish && online && nextFree && calendar.isPublished
+                ? () => unawaited(
+                    SchoolCalendarListActions(
+                      context,
+                      cubit,
+                    ).duplicate(calendar),
+                  )
                 : null,
             print: () => unawaited(printSchoolCalendar(context, state)),
             officialDocument:

@@ -1,8 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/school_calendar_cubit.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/school_calendar_state.dart';
 
+import 'calendars_demo.dart';
 import 'fake_calendar_repository.dart';
 
 void main() {
@@ -111,5 +113,43 @@ void main() {
     await cubit.open('2025-2026');
     cubit.closeCalendar();
     expect(cubit.state.summaryOf(cubit.state.inForce!).schoolCount, 1);
+  });
+
+  group('la liste (v2)', () {
+    test(
+      'un tirage manqué se tait tant que l’appareil a un calendrier',
+      () async {
+        final c =
+            await (DemoCalendars()..refreshFailure = const NetworkFailure())
+                .cubit(pull: true);
+        expect(c.state.status, SchoolCalendarStatus.ready);
+        await c.close();
+      },
+    );
+
+    test('sans calendrier, la raison du tirage manqué se dit', () async {
+      final repo = DemoCalendars()
+        ..calendars = []
+        ..refreshFailure = const UnauthorizedFailure();
+      final c = await repo.cubit(pull: true);
+      expect(c.state.status, SchoolCalendarStatus.failure);
+      expect(c.state.failure, isA<UnauthorizedFailure>());
+      repo.refreshFailure = null;
+      await c.retry();
+      expect(c.state.status, SchoolCalendarStatus.ready);
+      await c.close();
+    });
+
+    test('un autre calendrier s’ouvre sans les filtres du précédent', () async {
+      final c = await DemoCalendars().cubit();
+      await c.open('2027-2028', verifyOnly: true);
+      expect(c.state.verifyOnly, isTrue);
+      expect(c.state.view, CalendarView.list);
+      expect(c.state.visibleElements, hasLength(7));
+      await c.open('2026-2027');
+      expect(c.state.verifyOnly, isFalse);
+      expect(c.state.view, CalendarView.month);
+      await c.close();
+    });
   });
 }

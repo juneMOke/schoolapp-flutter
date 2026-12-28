@@ -332,6 +332,45 @@ Future<String> _handle(String path, Map<String, String> q) async {
       final bytes = await img.toByteData(format: ui.ImageByteFormat.png);
       await File(q['path']!).writeAsBytes(bytes!.buffer.asUint8List());
       return '${img.width}x${img.height}';
+    // Glisser d'un point à un autre, à la souris ou au doigt (`touch=1`, après
+    // un appui long).
+    case '/glisser':
+      final touch = q['touch'] == '1';
+      final kind = touch ? PointerDeviceKind.touch : PointerDeviceKind.mouse;
+      final id = _pointer++;
+      final device = touch ? 0 : _mouse;
+      final from = _root.localToGlobal(Offset(d('x'), d('y')));
+      final to = _root.localToGlobal(Offset(d('x2'), d('y2')));
+      final b = GestureBinding.instance;
+      b.handlePointerEvent(
+        PointerDownEvent(
+          pointer: id,
+          position: from,
+          device: device,
+          kind: kind,
+        ),
+      );
+      await Future<void>.delayed(Duration(milliseconds: touch ? 800 : 80));
+      var last = from;
+      for (var i = 1; i <= 12; i++) {
+        final next = Offset.lerp(from, to, i / 12)!;
+        b.handlePointerEvent(
+          PointerMoveEvent(
+            pointer: id,
+            position: next,
+            delta: next - last,
+            device: device,
+            kind: kind,
+          ),
+        );
+        last = next;
+        await Future<void>.delayed(const Duration(milliseconds: 30));
+      }
+      b.handlePointerEvent(
+        PointerUpEvent(pointer: id, position: to, device: device, kind: kind),
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 600));
+      return 'ok';
     // Une souris qui passe sans appuyer : survols de carte et de grille.
     case '/survol':
       GestureBinding.instance.handlePointerEvent(

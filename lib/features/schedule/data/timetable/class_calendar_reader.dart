@@ -1,9 +1,12 @@
 import 'package:school_app_flutter/features/schedule/domain/entities/timetable/class_timetable_view.dart';
+import 'package:school_app_flutter/features/schedule/domain/entities/weekday.dart';
+import 'package:school_app_flutter/features/schedule/domain/services/lessons_resumption.dart';
 import 'package:school_app_flutter/features/school_calendar/data/local/calendar_event_dao.dart';
 import 'package:school_app_flutter/features/school_calendar/data/local/calendar_reference_dao.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_scope.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/school_calendar.dart';
+import 'package:school_app_flutter/features/school_calendar/domain/services/calendar_days.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/services/calendar_replacements.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/services/days_between.dart';
 import 'package:sqflite_common/sqlite_api.dart';
@@ -23,6 +26,15 @@ class ClassCalendarWeek {
   const ClassCalendarWeek({required this.days, this.calendar, this.nextStart});
 }
 
+/// Le retour des cours d'une classe : le lundi de la semaine de reprise, et le
+/// prochain jour de cours après aujourd'hui.
+class LessonsReturn {
+  final DateTime? week;
+  final DateTime? nextDay;
+
+  const LessonsReturn({this.week, this.nextDay});
+}
+
 /// Lit le calendrier **publié** de l'école pour une classe (R18 du calendrier :
 /// un brouillon n'est jamais vu ailleurs).
 class ClassCalendarReader {
@@ -37,15 +49,9 @@ class ClassCalendarReader {
     DateTime monday,
     DateTime sunday,
   ) async {
-    final schoolId = _schoolId() ?? '';
-    final reference = CalendarReferenceDao(_db);
-    final calendars = [
-      for (final c in await reference.calendars(schoolId))
-        if (c.isPublished) c,
-    ];
     SchoolCalendar? covering;
     DateTime? nextStart;
-    for (final c in calendars) {
+    for (final c in await _published()) {
       if (!c.endDate.isBefore(monday) && !c.startDate.isAfter(sunday)) {
         covering = c;
       }
@@ -57,13 +63,72 @@ class ClassCalendarReader {
     if (covering == null) {
       return ClassCalendarWeek(days: const [], nextStart: nextStart);
     }
-    final framework = (await reference.frameworks(
-      schoolId,
-    )).where((f) => f.yearLabel == covering!.yearLabel).firstOrNull;
-    final events = await CalendarEventDao(_db).eventsOf(covering.id);
-    final days = DaysBetween.compute(
-      from: monday,
-      to: sunday,
+    return ClassCalendarWeek(
+      days: await _days(covering, classroom, monday, sunday),
+      calendar: covering,
+      nextStart: nextStart,
+    );
+  }
+
+  /// La semaine et le prochain jour (après aujourd'hui) où les cours de la classe
+  /// reprennent (contrat F6), cherchés dans l'année en vigueur, ou la prochaine si aucune ne l'est ; `null` sans
+  /// calendrier publié ou sans séance à venir.
+  Future<LessonsReturn?> resumption(
+    TimetableClassOption classroom, {
+    required DateTime today,
+    required Set<Weekday> lessonDays,
+  }) async {
+    if (lessonDays.isEmpty) return null;
+    final monday = CalendarDays.mondayOf(today);
+    final upcoming = [
+      for (final c in await _published())
+        if (!c.endDate.isBefore(monday)) c,
+    ]..sort((a, b) => a.startDate.compareTo(b.startDate));
+    if (upcoming.isEmpty) return null;
+    final year = upcoming.first;
+    final days = await _days(
+      year,
+      classroom,
+      year.startDate.isAfter(monday) ? year.startDate : monday,
+      year.endDate,
+    );
+    return LessonsReturn(
+      week: LessonsResumption.weekOf(
+        today: today,
+        days: days,
+        lessonDays: lessonDays,
+      ),
+      nextDay: LessonsResumption.nextLessonDay(
+        from: CalendarDays.addDays(
+          DateTime.utc(today.year, today.month, today.day),
+          1,
+        ),
+        days: days,
+        lessonDays: lessonDays,
+      ),
+    );
+  }
+
+  Future<List<SchoolCalendar>> _published() async => [
+    for (final c in await CalendarReferenceDao(
+      _db,
+    ).calendars(_schoolId() ?? ''))
+      if (c.isPublished) c,
+  ];
+
+  Future<List<CalendarDay>> _days(
+    SchoolCalendar calendar,
+    TimetableClassOption classroom,
+    DateTime from,
+    DateTime to,
+  ) async {
+    final framework = (await CalendarReferenceDao(_db).frameworks(
+      _schoolId() ?? '',
+    )).where((f) => f.yearLabel == calendar.yearLabel).firstOrNull;
+    final events = await CalendarEventDao(_db).eventsOf(calendar.id);
+    return DaysBetween.compute(
+      from: from,
+      to: to,
       classroom: ClassroomScopeKey(
         cycleCode: classroom.cycleCode,
         levelCode: classroom.levelCode,
@@ -78,11 +143,6 @@ class ClassCalendarReader {
         for (final e in events)
           if (!e.isRejectedCreation) e.element,
       ]),
-    );
-    return ClassCalendarWeek(
-      days: days,
-      calendar: covering,
-      nextStart: nextStart,
     );
   }
 }
