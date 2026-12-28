@@ -1,5 +1,7 @@
 """Qui voit et fait quoi (DR1 à DR10), et la cohérence entre onglets."""
-from scenarios.classes.gestes import (LISTES, REPARTITION, TABLEAU, annee, api, base, cache, classes, deplacer_ailleurs, jeu, ligne, lire,
+import re
+
+from scenarios.classes.gestes import (LISTES, REPARTITION, TABLEAU, annee, api, base, cache, classes, cycle, deplacer_ailleurs, jeu, ligne, lire,
                                       montre, niveau, ouvrir, ouvrir_niveau, places, scenario)
 
 PAGE = "classes-droits"
@@ -11,6 +13,9 @@ def dr2(a):
     ouvrir(a, LISTES, "1ère primaire A")
     montre(a, "2ème primaire")
     cache(a, "1ère primaire B", "3ème primaire", "En attente")
+    # Titulaire de la 3ème maternelle B sans y donner cours : elle est à lui, pas la A.
+    ouvrir(a, LISTES, "3ème maternelle B", cycle=cycle("M3"))
+    cache(a, "3ème maternelle A")
     ouvrir(a, LISTES, "KASENGA MBOMBO Grâce", **{"class": classes("P1")[0][0]})
     cache(a, "821 437 660", "82 143 7660", "821437660")
     prof = jeu().ENSEIGNANT
@@ -20,7 +25,7 @@ def dr2(a):
     a.verifie(code == 403, f"PDF avec téléphone : {code}")
     code, _ = api("POST", "/classrooms/lists.pdf", {**corps, "columns": ["GENDER"]}, prof)
     a.verifie(code == 200, f"PDF sans donnée personnelle : {code}")
-    ouvrir(a, REPARTITION, "Vous voyez les classes où vous enseignez")
+    ouvrir(a, REPARTITION, re.compile("^Vous voyez vos classes"))
     cache(a, "À placer", "inscrits à placer")
 
 

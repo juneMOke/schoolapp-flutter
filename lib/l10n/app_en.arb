@@ -4819,7 +4819,7 @@
   "@clsRepTileSemantics": {"placeholders": {"label": {"type": "String"}, "value": {"type": "String"}, "detail": {"type": "String"}}},
   "clsRepLevels": "Levels",
   "clsRepLevelsHint": "Tap a level to place its students or adjust its classes",
-  "clsRepLevelsOwnHint": "You see the classes you teach",
+  "clsRepLevelsOwnHint": "You see your classes: the ones you teach and the ones you are homeroom teacher of",
   "clsRepLevelsReadHint": "Tap a level to see its classes",
   "clsRepFilterToTreat": "To handle",
   "clsRepFilterDistributed": "Placed",

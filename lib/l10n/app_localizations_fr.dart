@@ -7717,7 +7717,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'Touchez un niveau pour répartir ses élèves ou ajuster ses classes';
 
   @override
-  String get clsRepLevelsOwnHint => 'Vous voyez les classes où vous enseignez';
+  String get clsRepLevelsOwnHint =>
+      'Vous voyez vos classes : celles où vous enseignez et celles dont vous êtes titulaire';
 
   @override
   String get clsRepLevelsReadHint => 'Touchez un niveau pour voir ses classes';

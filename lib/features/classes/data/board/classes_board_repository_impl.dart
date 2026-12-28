@@ -92,9 +92,9 @@ class ClassesBoardRepositoryImpl implements ClassesBoardRepository {
   @override
   Future<Either<Failure, Set<String>>> ownClassroomIds() async {
     try {
-      return Right(await _dao.classroomsTaughtBy(_currentUser.uid ?? ''));
+      return Right(await _dao.classroomsOf(_currentUser.uid ?? ''));
     } catch (e) {
-      return Left(StorageFailure('Lecture des cours : $e'));
+      return Left(StorageFailure('Lecture de ses classes : $e'));
     }
   }
 

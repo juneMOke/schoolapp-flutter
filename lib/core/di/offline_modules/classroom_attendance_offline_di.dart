@@ -9,6 +9,7 @@ import 'package:school_app_flutter/core/offline/sync_meta_dao.dart';
 // ── Référentiel Inscription (dépendance des pull handlers : année courante) ──
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_referential_dao.dart';
 // ── Classe (offline) ──
+import 'package:school_app_flutter/features/classes/data/board/teacher_identity.dart';
 import 'package:school_app_flutter/features/classes/data/datasources/offline/classroom_local_data_source.dart';
 import 'package:school_app_flutter/features/classes/data/datasources/offline/classroom_member_pull_api.dart';
 import 'package:school_app_flutter/features/classes/data/datasources/offline/classroom_member_pull_handler.dart';
@@ -373,6 +374,13 @@ void registerClassroomAttendanceOffline(GetIt getIt) {
       pullRepository: getIt<ClassroomPullRepository>(),
       referentialDao: getIt<EnrollmentReferentialDao>(),
       currentUser: getIt<CurrentUserContext>(),
+      teacher: TeacherIdentity(
+        dio: getIt<Dio>(),
+        meta: getIt<SyncMetaDao>(),
+        currentUser: getIt<CurrentUserContext>(),
+        requiredAuth: getIt<Map<String, dynamic>>(),
+        now: () => DateTime.now().millisecondsSinceEpoch,
+      ),
     ),
   );
   getIt<PullCoordinator>().registerHandler(
