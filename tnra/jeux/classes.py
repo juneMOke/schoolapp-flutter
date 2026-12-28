@@ -407,6 +407,11 @@ def remplir_temoin():
     return x
 
 
+def remplir_vide():
+    """Une année ouverte et un niveau, mais ni classe ni élève : sans année, l'app renvoie à la Configuration."""
+    Ecole("VIDE", rh.connexion(VIDE), "44").ouvrir_annee(2026, ["P1"], True)
+
+
 # ── Contrôle ──
 def egal(quoi, vu, attendu):
     assert vu == attendu, f"{quoi} : {vu} au lieu de {attendu}"
@@ -477,6 +482,7 @@ def remplir():
     print("R remplie", flush=True)
     tableau = remplir_t()
     print("T remplie", flush=True)
+    remplir_vide()
     verifier(ecoles, tableau, remplir_temoin())
 
 

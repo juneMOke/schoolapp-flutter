@@ -50,7 +50,7 @@ abstract final class ClassesBoardBuilder {
             BoardLevel(
               id: row.id,
               name: row.name,
-              catalogCode: row.catalogCode,
+              catalogCode: catalogCodeOf(row),
               cycleId: row.cycleId,
               cycleName: row.cycleName,
               classes: _sortedClasses(classes[row.id] ?? const []),
@@ -169,6 +169,14 @@ abstract final class ClassesBoardBuilder {
         ),
     ];
   }
+
+  static final _catalogShape = RegExp(r'^[A-Z]+\d?(-[A-Z]+)*(-\d)?$');
+
+  /// Le code du catalogue. Le référentiel ne l'envoie pas toujours à part : le
+  /// code du niveau est alors le même (« CTEB7 »), sauf pour un niveau créé
+  /// hors catalogue (« G1-dfdb »).
+  static String? catalogCodeOf(LevelRow row) =>
+      row.catalogCode ?? (_catalogShape.hasMatch(row.code) ? row.code : null);
 
   static final _nationalLevel = RegExp(r'^([MP])\d');
 
