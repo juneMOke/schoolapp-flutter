@@ -1,11 +1,32 @@
+import 'package:dartz/dartz.dart' hide State;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
+import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_refusal.dart';
+import 'package:school_app_flutter/features/school_calendar/domain/entities/school_calendar.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/school_calendar_cubit.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/school_calendar_state.dart';
 
 import 'calendars_demo.dart';
 import 'fake_calendar_repository.dart';
+
+class _Unreachable extends FakeCalendarRepository {
+  final ids = <String?>[];
+  Failure failure = const NetworkFailure();
+  int _next = 0;
+
+  @override
+  String newEventId() => 'id-${_next++}';
+
+  @override
+  Future<Either<Failure, SchoolCalendar>> create(
+    String yearLabel, {
+    String? id,
+  }) async {
+    ids.add(id);
+    return Left(failure);
+  }
+}
 
 void main() {
   late FakeCalendarRepository repository;
@@ -86,6 +107,21 @@ void main() {
     await cubit.open('2025-2026');
     await cubit.verify(cubit.state.events.single.element);
     expect(repository.saved.single.toVerify, isFalse);
+  });
+
+  test('un nouvel essai garde l’identifiant du premier', () async {
+    final repo = _Unreachable();
+    final c = SchoolCalendarCubit(repo, schoolToday: () => d(2026, 6, 10));
+    addTearDown(c.close);
+    await c.load();
+    await c.create('2027-2028');
+    await c.create('2027-2028');
+    await c.create('2028-2029');
+    repo.failure = const CalendarRefusalFailure(CalendarRefusal.yearTaken);
+    await c.create('2027-2028');
+    await c.create('2027-2028');
+    // La réponse perdue se retente à l'identique ; un refus clôt l'essai.
+    expect(repo.ids, ['id-0', 'id-0', 'id-1', 'id-0', 'id-2']);
   });
 
   test('créer ouvre le brouillon rendu', () async {

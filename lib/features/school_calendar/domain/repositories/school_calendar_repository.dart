@@ -12,7 +12,14 @@ class CalendarLibrary {
   final List<SchoolCalendar> calendars;
   final List<NationalFramework> frameworks;
 
-  const CalendarLibrary({required this.calendars, required this.frameworks});
+  /// Le cadre ou les événements n'ont encore jamais fini de descendre.
+  final bool partial;
+
+  const CalendarLibrary({
+    required this.calendars,
+    required this.frameworks,
+    this.partial = false,
+  });
 
   NationalFramework? frameworkOf(String yearLabel) {
     for (final f in frameworks) {
@@ -82,11 +89,17 @@ abstract class SchoolCalendarRepository {
   Future<Either<Failure, List<({String yearLabel, FrameworkState framework})>>>
   creatableYears();
 
-  Future<Either<Failure, SchoolCalendar>> create(String yearLabel);
+  /// [id] : le même à chaque nouvel essai, pour qu'une réponse perdue ne crée
+  /// pas deux calendriers.
+  Future<Either<Failure, SchoolCalendar>> create(
+    String yearLabel, {
+    String? id,
+  });
 
   Future<Either<Failure, SchoolCalendar>> duplicate({
     required SchoolCalendar source,
     required List<CalendarNature> natures,
+    String? targetId,
   });
 
   Future<Either<Failure, SchoolCalendar>> publish(SchoolCalendar calendar);

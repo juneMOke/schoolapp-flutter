@@ -9,6 +9,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
+import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_records.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/school_calendar.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/overlays/calendar_dialog_parts.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/overlays/calendar_popin.dart';
@@ -29,6 +30,9 @@ class DuplicateCalendarDialog extends StatefulWidget {
 
   /// La source est l'année en vigueur : elle « reste en vigueur ».
   final bool sourceInForce;
+
+  /// Des gestes de la source attendent encore : le serveur ne les reprendra pas.
+  final bool pending;
   final Future<Either<Failure, SchoolCalendar>> Function(
     List<CalendarNature> natures,
   )
@@ -47,6 +51,7 @@ class DuplicateCalendarDialog extends StatefulWidget {
     required this.toVerifyOf,
     this.targetFramework,
     this.sourceInForce = false,
+    this.pending = false,
   });
 
   /// Les événements de l'école ; les interrogations ont leur propre case.
@@ -55,6 +60,21 @@ class DuplicateCalendarDialog extends StatefulWidget {
     CalendarNature.holidayBreak,
     CalendarNature.schoolLife,
   ];
+
+  /// Ce que le serveur reprendra vraiment : ni les remplacements d'une date
+  /// nationale, ni un ajout qu'il a refusé.
+  static int countOf(
+    Iterable<SchoolEventRecord> events,
+    Iterable<CalendarNature> natures,
+  ) => events
+      .where(
+        (r) =>
+            !r.deleted &&
+            !r.isRejectedCreation &&
+            !r.element.isReplacement &&
+            natures.contains(r.element.nature),
+      )
+      .length;
 
   @override
   State<DuplicateCalendarDialog> createState() => _DuplicateState();
@@ -128,6 +148,13 @@ class _DuplicateState extends State<DuplicateCalendarDialog> {
               widget.windowCount,
             ),
           ),
+          if (widget.pending)
+            EteeloNotice.tinted(
+              message: l10n.agdCalDuplicatePending,
+              icon: Icons.sync_problem_outlined,
+              ink: AppColors.staffPartialInk,
+              background: AppColors.feeStatusPartialSoft,
+            ),
           DuplicateCalendarNotice(
             sourceYear: widget.sourceYear,
             targetYear: widget.targetYear,
@@ -155,7 +182,9 @@ class _DuplicateState extends State<DuplicateCalendarDialog> {
 /// geste. Rend `true` quand le serveur l'a supprimé.
 class DeleteDraftDialog extends StatefulWidget {
   final String yearLabel;
-  final int eventCount;
+
+  /// Relu à chaque affichage : après un refus, le brouillon a été relu.
+  final int Function() eventCount;
 
   /// Des gestes de ce brouillon attendent encore d'être envoyés.
   final bool pending;
@@ -209,7 +238,7 @@ class _DeleteDraftState extends State<DeleteDraftDialog> {
         spacing: AppSpacing.md,
         children: [
           Text(
-            l10n.agdCalDeleteBody(widget.eventCount),
+            l10n.agdCalDeleteBody(widget.eventCount()),
             style: AppTypography.bodyMedium,
           ),
           if (widget.pending)

@@ -179,8 +179,11 @@ class DemoCalendars extends FakeCalendarRepository {
         ),
   ];
 
+  bool partial = false;
+
   @override
   Future<CalendarLibrary> library() async => CalendarLibrary(
+    partial: partial,
     calendars: calendars,
     frameworks: [
       if (calendars.isNotEmpty)
@@ -200,7 +203,10 @@ class DemoCalendars extends FakeCalendarRepository {
   creatableYears() async => Right(years);
 
   @override
-  Future<Either<Failure, SchoolCalendar>> create(String yearLabel) async {
+  Future<Either<Failure, SchoolCalendar>> create(
+    String yearLabel, {
+    String? id,
+  }) async {
     calls.add('create $yearLabel');
     if (createFailure case final f?) return Left(f);
     return Right(_added(yearLabel));
@@ -210,6 +216,7 @@ class DemoCalendars extends FakeCalendarRepository {
   Future<Either<Failure, SchoolCalendar>> duplicate({
     required SchoolCalendar source,
     required List<CalendarNature> natures,
+    String? targetId,
   }) async {
     calls.add('duplicate ${source.yearLabel} ${natures.length}');
     return Right(_added(source.nextYearLabel!));

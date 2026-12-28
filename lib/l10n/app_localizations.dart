@@ -40831,6 +40831,24 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{The draft disappears from every device of the school. This cannot be undone.} =1{The draft and its internal item disappear from every device of the school. This cannot be undone.} other{The draft and its {count} internal items disappear from every device of the school. This cannot be undone.}}'**
   String agdCalDeleteBody(int count);
 
+  /// No description provided for @agdCalPartialTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Some dates may be missing'**
+  String get agdCalPartialTitle;
+
+  /// No description provided for @agdCalPartialBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The calendar has not finished arriving on this device: the numbers shown are incomplete.'**
+  String get agdCalPartialBody;
+
+  /// No description provided for @agdCalDuplicatePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Some changes to this calendar have not been sent yet: they will not be carried over.'**
+  String get agdCalDuplicatePending;
+
   /// No description provided for @agdCalDeletePending.
   ///
   /// In en, this message translates to:

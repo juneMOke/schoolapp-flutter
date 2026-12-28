@@ -26752,6 +26752,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get agdCalPartialTitle => 'Some dates may be missing';
+
+  @override
+  String get agdCalPartialBody =>
+      'The calendar has not finished arriving on this device: the numbers shown are incomplete.';
+
+  @override
+  String get agdCalDuplicatePending =>
+      'Some changes to this calendar have not been sent yet: they will not be carried over.';
+
+  @override
   String get agdCalDeletePending =>
       'Some changes to this draft have not been sent yet: they will be refused, and shown here.';
 

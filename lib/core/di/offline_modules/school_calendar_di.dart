@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
+import 'package:school_app_flutter/core/auth/current_permissions.dart';
 import 'package:school_app_flutter/core/offline/plan/sync_plan_keys.dart';
 import 'package:get_it/get_it.dart';
 import 'package:school_app_flutter/core/helpers/school_time.dart';
@@ -16,6 +17,7 @@ import 'package:school_app_flutter/features/school_calendar/data/local/calendar_
 import 'package:school_app_flutter/features/school_calendar/data/local/calendar_reference_dao.dart';
 import 'package:school_app_flutter/features/school_calendar/data/online/calendar_online_api.dart';
 import 'package:school_app_flutter/features/school_calendar/data/repositories/school_calendar_repository_impl.dart';
+import 'package:school_app_flutter/features/school_calendar/data/sync/calendar_draft_visibility.dart';
 import 'package:school_app_flutter/features/school_calendar/data/sync/calendar_events_outbox_handler.dart';
 import 'package:school_app_flutter/features/school_calendar/data/sync/calendar_pullers.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/repositories/school_calendar_repository.dart';
@@ -47,6 +49,8 @@ void registerSchoolCalendar(GetIt getIt) {
         runner: KeysetPullRunner(getIt<SyncMetaDao>()),
         currentUser: getIt<CurrentUserContext>(),
         requiredAuth: getIt<Map<String, dynamic>>(),
+        seesDrafts: () =>
+            canSeeCalendarDrafts(getIt<CurrentPermissions>().permissions),
       ),
     );
   }

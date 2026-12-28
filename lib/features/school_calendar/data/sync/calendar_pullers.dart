@@ -45,7 +45,11 @@ class CalendarFeed<T> {
   final T Function(Object? raw) read;
   final Future<int> Function(List<T> items, String schoolId, int nowMs) apply;
 
+  /// Le serveur ne rend les brouillons de ce flux qu'à un droit d'écriture.
+  final bool hidesDrafts;
+
   const CalendarFeed({
+    this.hidesDrafts = false,
     required this.resource,
     required this.endpoint,
     required this.read,
@@ -64,6 +68,7 @@ class CalendarFeed<T> {
   static CalendarFeed<Object> calendars(CalendarReferenceDao dao) =>
       CalendarFeed(
         resource: kCalendarCalendarsResource,
+        hidesDrafts: true,
         endpoint: AppConstants.syncCalendarCalendarsEndpoint,
         read: CalendarWire.calendarFromJson,
         apply: (items, schoolId, nowMs) =>
@@ -78,6 +83,7 @@ class CalendarFeed<T> {
     void Function()? onPeriodsMoved,
   }) => CalendarFeed(
     resource: kCalendarEventsResource,
+    hidesDrafts: true,
     endpoint: AppConstants.syncCalendarEventsEndpoint,
     read: CalendarWire.eventFromJson,
     apply: (items, schoolId, nowMs) async {
@@ -101,13 +107,16 @@ class CalendarFeed<T> {
 
 /// Le [PullHandler] d'un flux du calendrier, accordé par `calendar.read`.
 /// Curseur scopé par école : une tablette réaffectée ne reprend pas la
-/// seconde école là où la première s'était arrêtée.
+/// seconde école là où la première s'était arrêtée. Scopé aussi par ce que le
+/// compte voit ([seesDrafts]) : sur une tablette partagée, un enseignant
+/// dépasserait sinon les brouillons que la direction n'a pas encore reçus.
 class CalendarPullHandler implements PullHandler {
   final CalendarFeed<Object> _feed;
   final Dio _dio;
   final KeysetPullRunner _runner;
   final CurrentUserContext _currentUser;
   final Map<String, dynamic> _requiredAuth;
+  final bool Function() _seesDrafts;
 
   const CalendarPullHandler({
     required CalendarFeed<Object> feed,
@@ -115,16 +124,21 @@ class CalendarPullHandler implements PullHandler {
     required KeysetPullRunner runner,
     required CurrentUserContext currentUser,
     required Map<String, dynamic> requiredAuth,
+    required bool Function() seesDrafts,
   }) : _feed = feed,
        _dio = dio,
        _runner = runner,
        _currentUser = currentUser,
-       _requiredAuth = requiredAuth;
+       _requiredAuth = requiredAuth,
+       _seesDrafts = seesDrafts;
 
   static const int pageLimit = 500;
 
-  static String cursorKey(String resource, String schoolId) =>
-      '$resource@$schoolId';
+  static String cursorKey(
+    String resource,
+    String schoolId, {
+    bool drafts = false,
+  }) => '$resource@$schoolId${drafts ? '#drafts' : ''}';
 
   @override
   String get resource => _feed.resource;
@@ -141,7 +155,11 @@ class CalendarPullHandler implements PullHandler {
       return const Left(ServerFailure('Aucune école courante'));
     }
     return _runner.run<Object>(
-      cursorKey: cursorKey(_feed.resource, schoolId),
+      cursorKey: cursorKey(
+        _feed.resource,
+        schoolId,
+        drafts: _feed.hidesDrafts && _seesDrafts(),
+      ),
       label: _feed.resource,
       fetch: _fetch,
       apply: (items, nowMs) => _feed.apply(items, schoolId, nowMs),

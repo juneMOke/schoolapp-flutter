@@ -27020,6 +27020,17 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get agdCalPartialTitle => 'Des dates peuvent manquer';
+
+  @override
+  String get agdCalPartialBody =>
+      'Le calendrier n\'a pas fini d\'arriver sur cet appareil : les nombres affichés sont incomplets.';
+
+  @override
+  String get agdCalDuplicatePending =>
+      'Des modifications de ce calendrier ne sont pas encore envoyées : elles ne seront pas reprises.';
+
+  @override
   String get agdCalDeletePending =>
       'Des modifications de ce brouillon ne sont pas encore envoyées : elles seront refusées, et affichées ici.';
 

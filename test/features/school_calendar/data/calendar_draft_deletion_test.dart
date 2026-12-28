@@ -56,11 +56,11 @@ void main() {
     revision: 7,
   );
 
-  Future<void> event(String id, String status) =>
+  Future<void> event(String id, String status, {String calendarId = 'cal'}) =>
       db.insert('school_calendar_events', {
         'id': id,
         'school_id': 's',
-        'calendar_id': 'cal',
+        'calendar_id': calendarId,
         'nature': 'SCHOOL_LIFE',
         'title': id,
         'start_date': '2027-10-01',
@@ -128,6 +128,8 @@ void main() {
 
   test('un refus sans calendrier se montre, puis s’écarte', () async {
     await event('refuse', 'SYNC_ERROR');
+    // Refusé pour une autre raison, son calendrier n'est pas encore descendu.
+    await event('ailleurs', 'SYNC_ERROR', calendarId: 'autre');
     expect(await repository.orphanedRefusals(), isEmpty);
 
     await repository.deleteDraft(draft);
@@ -139,6 +141,12 @@ void main() {
     await repository.dismissOrphanedRefusals();
     expect(await repository.orphanedRefusals(), isEmpty);
     // Le geste encore en attente n'est pas écarté avec eux.
-    expect(await db.query('school_calendar_events'), hasLength(1));
+    final left = await db.query('school_calendar_events', orderBy: 'id');
+    expect([for (final e in left) e['id']], ['ailleurs', 'attente']);
+  });
+
+  test('la copie locale échoue : la suppression reste faite', () async {
+    await db.execute('DROP TABLE school_calendar_events');
+    expect((await repository.deleteDraft(draft)).isRight(), isTrue);
   });
 }

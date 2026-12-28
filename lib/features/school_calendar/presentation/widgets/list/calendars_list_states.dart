@@ -118,6 +118,29 @@ class CalendarsOfflineNotice extends StatelessWidget {
   }
 }
 
+/// Les dates de l'année n'ont pas fini de descendre : les nombres affichés sont
+/// incomplets.
+class CalendarsPartialNotice extends StatelessWidget {
+  final VoidCallback onRetry;
+
+  const CalendarsPartialNotice({super.key, required this.onRetry});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return CalendarsNoticeBox(
+      icon: Icons.sync_problem_outlined,
+      title: l10n.agdCalPartialTitle,
+      body: l10n.agdCalPartialBody,
+      action: EteeloButton.ghost(
+        label: l10n.syncIncompleteReadRetry,
+        fullWidth: false,
+        onPressed: onRetry,
+      ),
+    );
+  }
+}
+
 /// Les ajouts refusés d'un brouillon supprimé ailleurs : ce qu'ils disaient,
 /// jusqu'à ce que quelqu'un les écarte. Rien ne disparaît en silence.
 class CalendarsOrphansNotice extends StatelessWidget {

@@ -9,8 +9,9 @@ import 'package:school_app_flutter/core/offline/pull_coordinator.dart';
 import 'package:school_app_flutter/features/school_calendar/data/online/calendar_online_api.dart';
 import 'package:school_app_flutter/features/school_calendar/data/repositories/school_calendar_repository_impl.dart';
 import 'package:school_app_flutter/features/school_calendar/data/sync/calendar_pullers.dart';
-import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:uuid/uuid.dart';
+
+import '../../../core/offline/offline_full_test_db.dart';
 
 class _Coordinator implements PullCoordinator {
   final PullRunReport report;
@@ -63,10 +64,8 @@ PullRunReport _failed(String resource, PullDiagnosticKind kind) =>
 /// Pourquoi les calendriers ne sont pas descendus : ce que la liste vide dit
 /// au lieu d'« aucun calendrier ».
 void main() {
-  sqfliteFfiInit();
-
   Future<Failure?> refresh(PullRunReport report, {int status = 200}) async {
-    final db = await databaseFactoryFfi.openDatabase(inMemoryDatabasePath);
+    final db = await openFullOfflineDb();
     addTearDown(db.close);
     return SchoolCalendarRepositoryImpl(
       db: db,

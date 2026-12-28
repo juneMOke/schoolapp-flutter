@@ -216,9 +216,10 @@ class SchoolCalendarCubit extends Cubit<SchoolCalendarState>
     String yearLabel, {
     bool openAfter = true,
   }) => _online(
-    () => _repository.create(yearLabel),
+    () => _repository.create(yearLabel, id: _attemptId(yearLabel)),
     openAfter: openAfter,
     targetYear: yearLabel,
+    attempt: yearLabel,
   );
 
   /// Duplique le calendrier ouvert, ou [source] (la liste), vers l'année
@@ -230,8 +231,14 @@ class SchoolCalendarCubit extends Cubit<SchoolCalendarState>
   }) {
     final calendar = source ?? state.calendar;
     if (calendar == null) return Future.value(const Left(StorageFailure()));
+    final attempt = '${calendar.id}:${natures.map((n) => n.name).join(',')}';
     return _online(
-      () => _repository.duplicate(source: calendar, natures: natures),
+      () => _repository.duplicate(
+        source: calendar,
+        natures: natures,
+        targetId: _attemptId(attempt),
+      ),
+      attempt: attempt,
       openAfter: openAfter,
       targetYear: calendar.nextYearLabel,
       pullAfter: true,
@@ -245,7 +252,7 @@ class SchoolCalendarCubit extends Cubit<SchoolCalendarState>
     _inFlight = true;
     final Either<Failure, Unit> result;
     try {
-      result = await _repository.deleteDraft(draft);
+      result = await _repository.deleteDraft(await _asKnown(draft));
     } finally {
       _inFlight = false;
     }
@@ -265,10 +272,28 @@ class SchoolCalendarCubit extends Cubit<SchoolCalendarState>
     final calendar = source ?? state.calendar;
     if (calendar == null) return Future.value(const Left(StorageFailure()));
     return _online(
-      () => _repository.publish(calendar),
+      () async => _repository.publish(await _asKnown(calendar)),
       openAfter: source == null,
     );
   }
+
+  /// Le calendrier tel que l'appareil le connaît maintenant : l'envoi de nos
+  /// gestes a pu faire avancer sa révision depuis la dernière lecture.
+  Future<SchoolCalendar> _asKnown(SchoolCalendar calendar) async {
+    try {
+      final known = (await _repository.library()).calendars;
+      return known.where((c) => c.id == calendar.id).firstOrNull ?? calendar;
+    } catch (_) {
+      return calendar;
+    }
+  }
+
+  /// L'identifiant d'un geste qui crée : le même tant que le serveur n'a pas
+  /// répondu, un nouvel essai retrouve alors ce que le premier a créé.
+  final Map<String, String> _attempts = {};
+
+  String _attemptId(String attempt) =>
+      _attempts.putIfAbsent(attempt, _repository.newEventId);
 
   /// Un geste en ligne réussi rouvre la bibliothèque, puis le calendrier rendu.
   /// Un second appui pendant l'envoi ne relance pas le geste (I19).
@@ -281,11 +306,13 @@ class SchoolCalendarCubit extends Cubit<SchoolCalendarState>
     bool openAfter = true,
     String? targetYear,
     bool pullAfter = false,
+    String? attempt,
   }) async {
     if (_inFlight) return const Left(StorageFailure());
     _inFlight = true;
     final known = targetYear == null || _calendarOf(targetYear) != null;
     var result = await call().whenComplete(() => _inFlight = false);
+    if (result.isRight() || _isRefusal(result)) _attempts.remove(attempt);
     if (isClosed) return result;
     if (result.isRight()) {
       await load(pull: pullAfter);

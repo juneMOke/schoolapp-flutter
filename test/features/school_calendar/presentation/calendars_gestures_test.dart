@@ -30,7 +30,10 @@ class _Slow extends DemoCalendars {
   final gate = Completer<void>();
 
   @override
-  Future<Either<Failure, SchoolCalendar>> create(String yearLabel) async {
+  Future<Either<Failure, SchoolCalendar>> create(
+    String yearLabel, {
+    String? id,
+  }) async {
     final result = await super.create(yearLabel);
     await gate.future;
     return result;
@@ -40,7 +43,10 @@ class _Slow extends DemoCalendars {
 /// Le serveur a créé le calendrier, la réponse s'est perdue.
 class _Lost extends DemoCalendars {
   @override
-  Future<Either<Failure, SchoolCalendar>> create(String yearLabel) async {
+  Future<Either<Failure, SchoolCalendar>> create(
+    String yearLabel, {
+    String? id,
+  }) async {
     await super.create(yearLabel);
     return const Left(NetworkFailure());
   }

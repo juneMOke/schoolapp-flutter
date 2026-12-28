@@ -4,6 +4,7 @@ import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
 import 'package:school_app_flutter/core/theme/app_theme.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_error_result.dart';
+import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_element.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_records.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/school_calendar_state.dart';
@@ -12,6 +13,7 @@ import 'package:school_app_flutter/features/school_calendar/presentation/widgets
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/list/calendars_list_actions.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/list/calendars_list_view.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/list/timeline_step.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/widgets/overlays/calendar_online_dialogs.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 import '../../../test_helpers/reference_formats.dart';
@@ -102,18 +104,20 @@ void main() {
   });
 
   group('CA2 : les tuiles', () {
-    testWidgets('examens en cours, hors période, J−4, 7 à vérifier', (
-      tester,
-    ) async {
-      await _pump(tester, await _stateOf(DemoCalendars()));
-      expect(find.text('Examens du 1er semestre'), findsNWidgets(2));
-      expect(find.text('21 → 30 déc.'), findsOneWidget);
-      expect(find.text('Hors période'), findsOneWidget);
-      expect(find.text('entre deux périodes'), findsOneWidget);
-      expect(find.text('J−4'), findsOneWidget);
-      expect(find.text('7'), findsOneWidget);
-      expect(find.text('dates reprises, année prochaine'), findsOneWidget);
-    });
+    testWidgets(
+      'examens en cours, examen nommé en période, J−4, 7 à vérifier',
+      (tester) async {
+        await _pump(tester, await _stateOf(DemoCalendars()));
+        // En ce moment, la tuile Période (l'examen y dit où l'on en est), la
+        // frise.
+        expect(find.text('Examens du 1er semestre'), findsNWidgets(3));
+        expect(find.text('21 → 30 déc.'), findsOneWidget);
+        expect(find.text('Hors période'), findsNothing);
+        expect(find.text('J−4'), findsOneWidget);
+        expect(find.text('7'), findsOneWidget);
+        expect(find.text('dates reprises, année prochaine'), findsOneWidget);
+      },
+    );
 
     testWidgets('un jour ordinaire : cours normaux et P3', (tester) async {
       await _pump(
@@ -340,6 +344,47 @@ void main() {
     expect(find.textContaining('Fête des parents'), findsOneWidget);
     await tester.tap(find.text('Écarter'));
     expect(_asked, ['dismiss']);
+
+    // Un enseignant ne le voit pas, et ne peut donc pas l'écarter.
+    await _pump(tester, await _stateOf(repo), direction: false);
+    expect(find.text('Écarter'), findsNothing);
+  });
+
+  testWidgets('des dates pas encore descendues se disent', (tester) async {
+    await _pump(tester, await _stateOf(DemoCalendars()..partial = true));
+    expect(find.textContaining('Des dates peuvent manquer'), findsOneWidget);
+    await tester.tap(find.text('Réessayer'));
+    expect(_asked, ['retry']);
+  });
+
+  test('« Dupliquer » ne compte que ce que le serveur reprend', () {
+    SchoolEventRecord record(
+      CalendarElement element, {
+      RecordSyncState state = RecordSyncState.synced,
+      bool known = true,
+    }) => SchoolEventRecord(
+      element: element,
+      calendarId: 'c',
+      clientUpdatedAtMs: 1,
+      syncState: state,
+      knownToServer: known,
+    );
+    final party = DemoCalendars.element(
+      'Fête',
+      CalendarNature.schoolLife,
+      d(2026, 10, 1),
+      d(2026, 10, 1),
+      national: false,
+    );
+    expect(
+      DuplicateCalendarDialog.countOf([
+        record(party),
+        record(party, state: RecordSyncState.failed),
+        record(party, state: RecordSyncState.failed, known: false),
+        record(party.withReplaces('national')),
+      ], DuplicateCalendarDialog.eventNatures),
+      2,
+    );
   });
 
   testAtReferenceFormats('la liste, archives dépliées', (tester, format) async {

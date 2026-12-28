@@ -109,6 +109,16 @@ const String kDeleteSyncedCalendarEventsSql =
     'DELETE FROM school_calendar_events '
     "WHERE calendar_id = ? AND sync_status = '$kSyncedStatus'";
 
+/// Le refus que le serveur donne à un événement sans calendrier.
+const String kOrphanedCalendarEventCode = 'CALENDAR_NOT_FOUND';
+
+/// Les événements déjà refusés d'un calendrier supprimé rejoignent ceux que la
+/// liste montre : ils n'ont plus d'autre écran où se dire.
+const String kOrphanRefusedCalendarEventsSql =
+    'UPDATE school_calendar_events '
+    "SET sync_error_code = '$kOrphanedCalendarEventCode' "
+    "WHERE calendar_id = ? AND sync_status = 'SYNC_ERROR'";
+
 /// `resource` (clé serveur) → table locale.
 ///
 /// Les ressources absentes sont ignorées **sans erreur** : le contrat prévoit
@@ -215,7 +225,10 @@ const Map<String, TombstoneTarget> kTombstoneTargets = {
   // événement encore à envoyer reste : il sera refusé, et ce refus se montre.
   'school_calendars': TombstoneTarget(
     table: 'school_calendars',
-    descendantsSql: [kDeleteSyncedCalendarEventsSql],
+    descendantsSql: [
+      kDeleteSyncedCalendarEventsSql,
+      kOrphanRefusedCalendarEventsSql,
+    ],
   ),
 
   // ── notation ──────────────────────────────────────────────────────────────

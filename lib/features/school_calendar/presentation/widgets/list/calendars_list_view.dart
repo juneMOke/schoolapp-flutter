@@ -114,7 +114,9 @@ class _CalendarsListViewState extends State<CalendarsListView> {
     final tip = current == null ? null : shelf.duplicateTarget(current);
     return [
       if (!widget.online) CalendarsOfflineNotice(lastSync: widget.lastSync),
-      if (_state.orphans.isNotEmpty)
+      if (widget.online && _state.library.partial)
+        CalendarsPartialNotice(onRetry: widget.actions.retry),
+      if (widget.canSeeDrafts && _state.orphans.isNotEmpty)
         CalendarsOrphansNotice(
           records: _state.orphans,
           onDismiss: widget.actions.dismissOrphans,

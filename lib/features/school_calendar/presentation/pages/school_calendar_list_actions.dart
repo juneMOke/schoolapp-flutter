@@ -41,9 +41,6 @@ class SchoolCalendarListActions {
     final events = source.yearLabel == state.openYear
         ? state.events
         : state.libraryEvents[source.id] ?? const <SchoolEventRecord>[];
-    int count(Iterable<CalendarNature> natures) => events
-        .where((r) => !r.deleted && natures.contains(r.element.nature))
-        .length;
     final created = await CalendarPopin.show<SchoolCalendar>(
       context,
       DuplicateCalendarDialog(
@@ -53,8 +50,14 @@ class SchoolCalendarListActions {
             ? FrameworkState.awaited
             : FrameworkState.integrated,
         sourceInForce: state.phaseOf(source) == CalendarPhase.inForce,
-        eventCount: count(DuplicateCalendarDialog.eventNatures),
-        windowCount: count(const [CalendarNature.assessment]),
+        eventCount: DuplicateCalendarDialog.countOf(
+          events,
+          DuplicateCalendarDialog.eventNatures,
+        ),
+        windowCount: DuplicateCalendarDialog.countOf(events, const [
+          CalendarNature.assessment,
+        ]),
+        pending: state.summaryOf(source).pendingCount > 0,
         duplicate: (natures) =>
             cubit.duplicate(natures, source: source, openAfter: false),
         toVerifyOf: (c) => cubit.state.summaryOf(c).toVerifyCount,
@@ -65,13 +68,15 @@ class SchoolCalendarListActions {
 
   /// Vrai quand le serveur a supprimé [draft].
   Future<bool> confirmDelete(SchoolCalendar draft) async {
-    final summary = cubit.state.summaryOf(draft);
+    // Les nombres montrés et la révision envoyée viennent de la même lecture.
+    await cubit.load();
+    if (!context.mounted) return false;
     final deleted = await CalendarPopin.show<bool>(
       context,
       DeleteDraftDialog(
         yearLabel: draft.yearLabel,
-        eventCount: summary.schoolCount,
-        pending: summary.pendingCount > 0,
+        eventCount: () => cubit.state.summaryOf(draft).schoolCount,
+        pending: cubit.state.summaryOf(draft).pendingCount > 0,
         delete: () => cubit.deleteDraft(draft),
       ),
     );

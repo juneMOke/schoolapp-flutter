@@ -85,6 +85,21 @@ class HeroYearTiles extends StatelessWidget {
       for (final e in elements)
         if (e.subPeriodRank != null) e,
     ];
+    // Entre deux périodes, l'examen en cours dit mieux où l'on en est.
+    final exam = period != null
+        ? null
+        : _today.where((e) => e.nature == CalendarNature.exam).firstOrNull;
+    if (exam != null) {
+      return AgendaHeroTile(
+        icon: Icons.import_contacts_rounded,
+        label: l10n.schoolCalendarPeriod,
+        text: exam.title,
+        detail: l10n.schoolCalendarUntil(
+          CalendarLabels.shortDay(context, exam.endDate),
+        ),
+        onTap: () => onElement(exam),
+      );
+    }
     final between =
         subs.any((e) => e.endDate.isBefore(today)) &&
         subs.any((e) => e.startDate.isAfter(today));

@@ -15,7 +15,7 @@ void main() {
   });
 
   test(
-    'efface le synchronisé, garde les gestes, vide les deux curseurs',
+    'efface les brouillons, garde publiés et gestes, vide les deux curseurs',
     () async {
       final db = await openFullOfflineDb();
       addTearDown(db.close);
@@ -27,6 +27,29 @@ void main() {
         'start_date': '2027-09-06',
         'end_date': '2028-07-07',
         'framework': 'AWAITED',
+        'synced_at': 1,
+      });
+      await db.insert('school_calendars', {
+        'id': 'publie',
+        'school_id': 's',
+        'year_label': '2026-2027',
+        'status': 'PUBLISHED',
+        'start_date': '2026-09-07',
+        'end_date': '2027-07-09',
+        'framework': 'INTEGRATED',
+        'synced_at': 1,
+      });
+      await db.insert('school_calendar_events', {
+        'id': 'A-publie',
+        'school_id': 's',
+        'calendar_id': 'publie',
+        'nature': 'SCHOOL_LIFE',
+        'title': 'Rentrée',
+        'start_date': '2026-10-01',
+        'end_date': '2026-10-01',
+        'scope': 'SCHOOL',
+        'client_updated_at': 1,
+        'sync_status': 'SYNCED',
         'synced_at': 1,
       });
       for (final status in ['SYNCED', 'PENDING_SYNC', 'SYNC_ERROR']) {
@@ -54,9 +77,14 @@ void main() {
 
       await migrateTenantDatabase(db, 217);
 
-      expect(await db.query('school_calendars'), isEmpty);
+      // Le publié reste lisible hors ligne ; seuls les brouillons s'effacent.
+      final kept = await db.query('school_calendars');
+      expect([for (final c in kept) c['id']], ['publie']);
       final events = await db.query('school_calendar_events', orderBy: 'id');
-      expect([for (final e in events) e['id']], ['PENDING_SYNC', 'SYNC_ERROR']);
+      expect(
+        [for (final e in events) e['id']],
+        ['A-publie', 'PENDING_SYNC', 'SYNC_ERROR'],
+      );
       final cursors = await db.query('sync_meta');
       expect(
         [for (final c in cursors) c['resource']],

@@ -188,20 +188,18 @@ class FakeCalendarRepository implements SchoolCalendarRepository {
   creatableYears() async => const Right([]);
 
   @override
-  Future<Either<Failure, SchoolCalendar>> create(String yearLabel) async =>
-      Right(
-        calendar(
-          yearLabel,
-          CalendarStatus.draft,
-          d(2027, 9, 6),
-          d(2028, 7, 31),
-        ),
-      );
+  Future<Either<Failure, SchoolCalendar>> create(
+    String yearLabel, {
+    String? id,
+  }) async => Right(
+    calendar(yearLabel, CalendarStatus.draft, d(2027, 9, 6), d(2028, 7, 31)),
+  );
 
   @override
   Future<Either<Failure, SchoolCalendar>> duplicate({
     required SchoolCalendar source,
     required List<CalendarNature> natures,
+    String? targetId,
   }) async => const Left(ServerFailure());
 
   @override

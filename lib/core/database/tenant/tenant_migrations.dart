@@ -421,22 +421,27 @@ Future<void> migrateTenantDatabase(
 }
 
 /// v218 — Agenda & Horaires v2. Une version antérieure ignorait la pierre
-/// tombale d'un brouillon supprimé, et son curseur l'a dépassée : calendriers et
-/// événements synchronisés repartent de zéro. Les gestes en attente ou refusés
-/// restent.
+/// tombale d'un brouillon supprimé, et son curseur l'a dépassée : les
+/// brouillons s'effacent et tout se tire de nouveau. Les calendriers publiés,
+/// que rien ne supprime, restent lisibles hors ligne ; les gestes en attente ou
+/// refusés restent aussi.
 Future<void> _repullSchoolCalendars(DatabaseExecutor db) async {
   Future<bool> has(String table) async => (await db.rawQuery(
     "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?",
     [table],
   )).isNotEmpty;
 
-  if (await has('school_calendar_events')) {
-    await db.execute(
-      "DELETE FROM school_calendar_events WHERE sync_status = 'SYNCED'",
-    );
-  }
   if (await has('school_calendars')) {
-    await db.execute('DELETE FROM school_calendars');
+    if (await has('school_calendar_events')) {
+      await db.execute(
+        "DELETE FROM school_calendar_events WHERE sync_status = 'SYNCED' "
+        'AND calendar_id NOT IN '
+        "(SELECT id FROM school_calendars WHERE status = 'PUBLISHED')",
+      );
+    }
+    await db.execute(
+      "DELETE FROM school_calendars WHERE status <> 'PUBLISHED'",
+    );
   }
   if (await has('sync_meta')) {
     await db.execute(
