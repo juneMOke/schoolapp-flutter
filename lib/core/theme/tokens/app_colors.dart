@@ -1768,4 +1768,20 @@ class AppColors {
   static const schoolBronzeSolid = Color(0xFF6E5432);
   static const schoolRoleInk = Color(0xFF6B4A2B);
   static const schoolRoleSoft = Color(0xFFF6F0E4);
+
+  // Agenda & Horaires v2 : le bandeau commun aux trois écrans.
+  static const agendaHeroGlow = Color(0x6BB85C2B);
+  static const agendaHeroGlowEnd = Color(0x00B85C2B);
+  static const agendaHeroRule = Color(0x24FAFAF7);
+  static const agendaHeroTile = Color(0x14FFFFFF);
+  static const agendaHeroLead = Color(0x24FFFFFF);
+  static const agendaHeroLeadBorder = Color(0x8CD9A14A);
+  static const agendaHeroTrack = Color(0x29FFFFFF);
+  static const agendaHeroGold = Color(0xFFF0C067);
+  static const agendaHeroRing = Color(0xFFE9C685);
+  static const agendaHeroOk = Color(0xFF8FE0A6);
+  static const agendaHeroRingDone = Color(0xFF6FD08C);
+  static const agendaHeroDanger = Color(0xFFFFB4A2);
+  static const agendaRail = Color(0xFFEDF1F4);
+  static const agendaSegmentCount = Color(0xFFDDE4EA);
 }

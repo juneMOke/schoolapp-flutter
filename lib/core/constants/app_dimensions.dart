@@ -3904,4 +3904,29 @@ class AppDimensions {
   static const double depTdbShareBar = 8.0;
   static const double depTdbSplitBar = 12.0;
   static const double depTdbSkeletonPanel = 220.0;
+
+  // Agenda & Horaires v2 : le bandeau et les bascules des trois écrans.
+  static const double agendaHeroSide = 28.0;
+  static const double agendaHeroTop = 8.0;
+  static const double agendaHeroGlow = 220.0;
+  static const double agendaActionHeight = 40.0;
+  static const double agendaActionIcon = 16.0;
+  static const double agendaRing = 44.0;
+  static const double agendaRingStroke = 5.0;
+  static const double agendaTileGap = 6.0;
+  static const double agendaTilePad = 16.0;
+  static const double agendaTilePadNarrow = 12.0;
+  static const double agendaTilePadV = 10.0;
+  static const double agendaTileRadius = 16.0;
+  static const double agendaTileIcon = 14.0;
+
+  /// La première tuile est plus large que les autres (maquette 292 / 248).
+  static const int agendaTileLeadFlex = 47;
+  static const int agendaTileFlex = 40;
+  static const double agendaSegmentPad = 4.0;
+  static const double agendaSegmentHeight = 34.0;
+  static const double agendaSegmentRadius = 10.0;
+  static const double agendaSegmentRailRadius = 14.0;
+  static const double agendaSegmentIcon = 14.0;
+  static const double agendaSegmentCount = 18.0;
 }
