@@ -1530,6 +1530,10 @@ class AppColors {
   static const finDashTileMm = Color(0xFFB9A6E0);
   static const finDashTileEquivalent = orDoux;
 
+  /// Répartition : filles et garçons, éclaircis pour le bandeau sombre.
+  static const clsRepTileGirls = Color(0xFFF0C3AE);
+  static const clsRepTileBoys = Color(0xFFA9D0E8);
+
   /// Les étiquettes d'une tuile (« compte séparé », « indicatif »).
   static const finDashTagMmFill = Color(0x337B5EA7);
   static const finDashTagMmInk = Color(0xFFD9CCF5);

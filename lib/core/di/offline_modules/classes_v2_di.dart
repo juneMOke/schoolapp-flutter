@@ -27,6 +27,8 @@ import 'package:school_app_flutter/features/classes/domain/board/classes_board_r
 import 'package:school_app_flutter/features/classes/domain/dashboard/class_dash_years.dart';
 import 'package:school_app_flutter/features/classes/domain/movement/classroom_movement_repository.dart';
 import 'package:school_app_flutter/features/classes/presentation/board/classes_board_cubit.dart';
+import 'package:school_app_flutter/features/classes/presentation/distribution/bloc/class_distribution_cubit.dart';
+import 'package:school_app_flutter/features/classes/presentation/distribution/bloc/level_movements_cubit.dart';
 import 'package:school_app_flutter/features/classes/presentation/dashboard/cubit/classes_dash_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_referential_dao.dart';
 import 'package:school_app_flutter/features/enrollment_suspension/data/enrollment_suspension_change_bus.dart';
@@ -76,6 +78,16 @@ void registerClassesV2(GetIt getIt) {
       ),
     )
     ..registerFactory(() => ClassesBoardCubit(getIt<ClassesBoardRepository>()))
+    ..registerFactory(
+      () => ClassDistributionCubit(
+        board: getIt<ClassesBoardRepository>(),
+        movements: getIt<ClassroomMovementRepository>(),
+        verdicts: getIt<ClassroomMovementChangeBus>().verdicts,
+      ),
+    )
+    ..registerFactory(
+      () => LevelMovementsCubit(getIt<ClassroomMovementRepository>()),
+    )
     ..registerLazySingleton<ClassDashYears>(
       () => ClassDashYearsImpl(
         years: getIt<RecoveryPastYearsReader>(),

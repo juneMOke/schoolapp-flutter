@@ -3905,6 +3905,39 @@ class AppDimensions {
   static const double depTdbSplitBar = 12.0;
   static const double depTdbSkeletonPanel = 220.0;
 
+  // Classes ▸ Répartition des élèves.
+  static const double clsRepLetter = 38.0;
+  static const double clsRepLetterSmall = 24.0;
+  static const double clsRepBar = 8.0;
+  static const double clsRepBarThin = 6.0;
+  static const double clsRepAvatar = 30.0;
+  static const double clsRepAvatarSmall = 26.0;
+  static const double clsRepAvatarStep = 16.0;
+  static const double clsRepGender = 22.0;
+  static const double clsRepGenderBadge = 15.0;
+  static const double clsRepGenderDot = 28.0;
+  static const double clsRepIconButton = 30.0;
+  static const double clsRepStudentMinHeight = 48.0;
+  static const double clsRepMedallion = 34.0;
+  static const double clsRepCardEdge = 4.0;
+  static const double clsRepCardMinHeight = 150.0;
+  static const double clsRepBarLetterWidth = 18.0;
+  static const double clsRepBarTotalWidth = 32.0;
+  static const double clsRepSearchWidth = 300.0;
+  static const double clsRepIntroMax = 620.0;
+  static const double clsRepTextMax = 520.0;
+  static const double clsRepDotsMax = 620.0;
+  static const double clsRepRebalanceWidth = 540.0;
+  static const double clsRepToastWidth = 520.0;
+  static const double clsRepSkeletonCard = 150.0;
+  static const double clsRepDraggedOpacity = 0.45;
+  static const double clsRepFeedbackWidth = 320.0;
+  static const double clsRepAutoScroll = 24.0;
+  static const double clsRepEdgeZone = 120.0;
+  static const double clsRepTimelineDot = 11.0;
+  static const double clsRepSoftAlpha = 0.1;
+  static const double clsRepSlide = 28.0;
+
   // Classes v2 ▸ Tableau de bord.
   static const double clsDashIntroMax = 660.0;
   static const double clsDashYearMin = 176.0;

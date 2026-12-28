@@ -30,7 +30,7 @@ import 'package:school_app_flutter/features/classes/presentation/context/classes
 import 'package:school_app_flutter/features/classes/presentation/dashboard/pages/classes_dash_page.dart';
 import 'package:school_app_flutter/features/classes/presentation/pages/classes_feature_scope.dart';
 import 'package:school_app_flutter/features/classes/presentation/pages/classes_list_page.dart';
-import 'package:school_app_flutter/features/classes/presentation/pages/classes_organisation_page.dart';
+import 'package:school_app_flutter/features/classes/presentation/distribution/pages/classes_distribution_page.dart';
 import 'package:school_app_flutter/features/communication/presentation/pages/announcement_templates_page.dart';
 import 'package:school_app_flutter/features/communication/presentation/pages/announcements_page.dart';
 import 'package:school_app_flutter/features/configuration/presentation/pages/configuration_page.dart';
@@ -759,7 +759,7 @@ class AppRouter {
         ),
         GoRoute(
           path: AppRoutesNames.organisation,
-          builder: (context, state) => const ClassesOrganisationPage(),
+          builder: (context, state) => const ClassesDistributionPage(),
         ),
         GoRoute(
           path: AppRoutesNames.classesList,
