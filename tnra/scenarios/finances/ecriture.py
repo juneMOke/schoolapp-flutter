@@ -38,6 +38,7 @@ def _quitter(a):
 @scenario("régler les retards en dollars : caisse, compte et reçu au serveur", "finances-encaisser", "caisse", ecrit=True, ordre=10)
 def en1(a):
     avant = bilan()
+    compte(a, JOSUE)     # le chemin du guichet : sur une tablette neuve, le compte attend la première descente
     encaisser(a, JOSUE)
     valider(a, "120 $")
     v, = attendre_versement(a, JOSUE)
