@@ -49,6 +49,8 @@ def en1(a):
     montre(a, re.compile(r"GO-RC-2627-\d{6}"))
     time.sleep(1.5)     # l'aperçu du ticket s'ouvre seul
     a.maquette("encaissement-21", "Encaissement/21", souris=(3, 3))
+    ticket = " ".join(lit(a))
+    a.verifie("Frais de scolarité" in ticket and "Minerval" not in ticket, "Le ticket ne nomme pas le frais comme l'école.")
     a.format("poste")
     a.fermer()
     compte(a, JOSUE)

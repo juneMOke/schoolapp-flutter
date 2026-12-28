@@ -135,6 +135,10 @@ def gu1(a):
 def gu2(a):
     compte(a, "Banza Kasongo Josué")
     montre(a, "300 $", "85 000 FC", "280 $", "120 $", "Encaisser ces retards", "Derniers paiements", "BANZA WEMBO")
+    # Des reçus encaissés ailleurs : leur numéro vient du flux des pièces, et la page se complète seule à la fin de la
+    # première descente d'une tablette neuve.
+    montre(a, re.compile(r"GO-RC-2627-\d{6}"), delai=150)
+    a.verifie(not vu(a, "Reçu établi"), "Un reçu du compte n'a pas son numéro.")
     compte(a, "Ngoy Wembo Merveille")
     montre(a, "Aujourd'hui", "85 000 FC")
 

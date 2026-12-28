@@ -80,7 +80,7 @@ def toucher(a, texte, n=0, exact=False):
     a.toucher(voulu, sum(v == voulu for v in vus[:n if n >= 0 else len(vus) + n]))
 
 
-def ouvrir(a, page, attendu=None, **question):
+def ouvrir(a, page, attendu=None, delai=45, **question):
     """La page relue depuis l'accueil, au format poste."""
     a.fermer()
     a.format("poste")
@@ -93,11 +93,12 @@ def ouvrir(a, page, attendu=None, **question):
     a.aller(page, **question)
     a.charge()
     if attendu:
-        montre(a, attendu)
+        montre(a, attendu, delai=delai)
 
 
 def compte(a, nom):
-    ouvrir(a, f"{GUICHET}/compte/{nomme(nom)['id']}", "Où en est")
+    """Sur une tablette neuve, la page attend que l'élève descende."""
+    ouvrir(a, f"{GUICHET}/compte/{nomme(nom)['id']}", "Où en est", delai=240)
 
 
 def encaisser(a, nom, cocher="retards"):
