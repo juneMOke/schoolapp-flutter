@@ -24,6 +24,8 @@ import 'package:school_app_flutter/features/classes/data/movement/classroom_move
 import 'package:school_app_flutter/features/classes/domain/board/classes_board_repository.dart';
 import 'package:school_app_flutter/features/classes/domain/movement/classroom_movement_repository.dart';
 import 'package:school_app_flutter/features/classes/presentation/board/classes_board_cubit.dart';
+import 'package:school_app_flutter/features/classes/presentation/distribution/bloc/class_distribution_cubit.dart';
+import 'package:school_app_flutter/features/classes/presentation/distribution/bloc/level_movements_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_read_dao.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_referential_dao.dart';
 import 'package:school_app_flutter/features/enrollment_suspension/data/enrollment_suspension_change_bus.dart';
@@ -71,7 +73,17 @@ void registerClassesV2(GetIt getIt) {
         currentUser: getIt<CurrentUserContext>(),
       ),
     )
-    ..registerFactory(() => ClassesBoardCubit(getIt<ClassesBoardRepository>()));
+    ..registerFactory(() => ClassesBoardCubit(getIt<ClassesBoardRepository>()))
+    ..registerFactory(
+      () => ClassDistributionCubit(
+        board: getIt<ClassesBoardRepository>(),
+        movements: getIt<ClassroomMovementRepository>(),
+        verdicts: getIt<ClassroomMovementChangeBus>().verdicts,
+      ),
+    )
+    ..registerFactory(
+      () => LevelMovementsCubit(getIt<ClassroomMovementRepository>()),
+    );
 
   getIt<PullCoordinator>().registerHandler(
     ClassroomMovementPullHandler(

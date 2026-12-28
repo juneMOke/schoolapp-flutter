@@ -159,6 +159,9 @@ class FakeBoardRepository implements ClassesBoardRepository {
   ClassesBoard board;
   Failure? failure;
   Completer<void>? gate;
+
+  /// Les classes de l'enseignant connecté.
+  Set<String> own = const {};
   final announce = StreamController<void>.broadcast();
 
   void change(ClassesBoard next) {
@@ -176,8 +179,7 @@ class FakeBoardRepository implements ClassesBoardRepository {
   }
 
   @override
-  Future<Either<Failure, Set<String>>> ownClassroomIds() async =>
-      const Right({});
+  Future<Either<Failure, Set<String>>> ownClassroomIds() async => Right(own);
 
   @override
   Future<Either<Failure, PastYearBoard>> readPast(String id) async =>
@@ -243,3 +245,81 @@ class FakeMovementRepository implements ClassroomMovementRepository {
     required String schoolLevelId,
   }) async => Right(movements);
 }
+
+/// [board] après [lines] : chaque élève quitte sa place pour la nouvelle.
+ClassesBoard moveLines(ClassesBoard board, List<MovementLine> lines) {
+  final to = {for (final l in lines) l.studentId: l.to};
+  BoardLevel moved(BoardLevel level) {
+    final everyone = [
+      ...level.unplaced,
+      ...level.classes.expand((c) => c.students),
+    ];
+    return BoardLevel(
+      id: level.id,
+      name: level.name,
+      catalogCode: level.catalogCode,
+      cycleId: level.cycleId,
+      cycleName: level.cycleName,
+      unplaced: [
+        for (final s in level.unplaced)
+          if (!to.containsKey(s.id)) s,
+      ],
+      classes: [
+        for (final c in level.classes)
+          BoardClass(
+            id: c.id,
+            name: c.name,
+            students: [
+              for (final s in everyone)
+                if (to.containsKey(s.id)
+                    ? to[s.id] == c.id
+                    : c.students.contains(s))
+                  s,
+            ],
+          ),
+      ],
+    );
+  }
+
+  return ClassesBoard(
+    academicYearId: board.academicYearId,
+    cycles: [
+      for (final cycle in board.cycles)
+        BoardCycle(
+          family: cycle.family,
+          name: cycle.name,
+          levels: cycle.levels.map(moved).toList(),
+        ),
+    ],
+  );
+}
+
+/// L'école de la maquette : 4 niveaux à traiter, 1 réparti, 16 à classe
+/// unique.
+final mockupBoard = boardOf([
+  toDistribute,
+  for (var i = 1; i < 3; i++) _single('m$i', '$iᵉ maternelle', 'Maternelle'),
+  balanced,
+  single,
+  newcomers,
+  for (var i = 4; i < 7; i++) _single('p$i', '$ième primaire', 'Primaire'),
+  level(
+    'c7',
+    '7ème (CTEB)',
+    cycle: 'CTEB',
+    classes: [
+      for (final l in 'ABC'.split('')) classroom('c7$l', '7ème CTEB $l'),
+    ],
+    unplaced: roster('c7', girls: 38, boys: 30),
+  ),
+  _single('c8', '8ème (CTEB)', 'CTEB'),
+  uneven,
+  for (var i = 2; i < 11; i++) _single('h$i', '$iᵉ humanités', 'Humanités'),
+]);
+
+BoardLevel _single(String id, String name, String cycle) => level(
+  id,
+  name,
+  cycle: cycle,
+  classes: [classroom('${id}a', name, roster(id, girls: 12, boys: 11))],
+);
