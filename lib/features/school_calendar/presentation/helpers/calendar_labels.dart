@@ -113,24 +113,36 @@ class CalendarLabels {
     return role.isEmpty ? name : l10n.agdYearActor(name, role);
   }
 
+  /// Un cycle ou un niveau que l'école n'a pas ne montre jamais son code.
   static String scope(
     AppLocalizations l10n,
     CalendarScope scope,
     CalendarScopeOptions options,
   ) => switch (scope) {
     SchoolScope() => l10n.schoolCalendarScopeSchool,
-    CycleScope(:final cycleCode) => l10n.schoolCalendarScopeCycle(
-      options.cycleName(cycleCode) ?? cycleCode,
-    ),
-    LevelScope(:final cycleCode, :final levelCode) =>
-      l10n.schoolCalendarScopeLevel(
-        options.levelName(cycleCode, levelCode) ?? '$cycleCode/$levelCode',
-      ),
+    CycleScope(:final cycleCode) => switch (options.cycleName(cycleCode)) {
+      final name? => l10n.schoolCalendarScopeCycle(name),
+      null => l10n.agdScopeElsewhere,
+    },
+    LevelScope(:final cycleCode, :final levelCode) => switch (options.levelName(
+      cycleCode,
+      levelCode,
+    )) {
+      final name? => l10n.schoolCalendarScopeLevel(name),
+      null => l10n.agdScopeElsewhere,
+    },
     RhythmScope(:final rhythm) => l10n.schoolCalendarScopeRhythm(rhythm.wire),
-    CatalogLevelScope(:final catalogLevelCodes) =>
-      l10n.schoolCalendarScopeCatalog(catalogLevelCodes.join(', ')),
-    UnknownScope(:final raw) => l10n.schoolCalendarScopeCycle(raw),
+    CatalogLevelScope(:final catalogLevelCodes) => _catalog(l10n, {
+      for (final l in options.levels)
+        if (catalogLevelCodes.contains(l.code)) l.name,
+    }),
+    UnknownScope() => l10n.agdScopeElsewhere,
   };
+
+  static String _catalog(AppLocalizations l10n, Set<String> names) =>
+      names.isEmpty
+      ? l10n.agdScopeElsewhere
+      : l10n.schoolCalendarScopeCatalog(names.join(', '));
 
   /// « P4 · 2e semestre » (A2 de la spec).
   static String? period(AppLocalizations l10n, CalendarElement? element) {

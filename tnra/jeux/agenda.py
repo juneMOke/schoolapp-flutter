@@ -149,7 +149,7 @@ INTERNES = (("reunion", "SCHOOL_LIFE", "Réunion des parents", "2026-10-17", Non
             ("blancs", "EXAM", "Examens blancs — Examen d’État", "2027-05-17", "2027-05-20"),
             ("i4", "ASSESSMENT", "Interrogations de la P4", "2027-06-07", "2027-06-18"),
             ("proclamation", "SCHOOL_LIFE", "Proclamation des résultats", "2027-07-08", None))
-VERIFIES = ("Remise des bulletins P1", "Journée pédagogique — pas de cours", "Fête de l’école")
+VERIFIES = ("Réunion des parents", "Interrogations de la P1", "Remise des bulletins P1")
 
 
 def evenement(calendrier, cle, nature, titre, debut, fin=None, portee="SCHOOL", **plus):

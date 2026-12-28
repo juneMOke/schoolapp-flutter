@@ -13201,6 +13201,7 @@
   "schoolCalendarDurationDays": "{count, plural, =1{1 day} other{{count} days}}",
   "@schoolCalendarDurationDays": {"placeholders": {"count": {"type": "int"}}},
   "schoolCalendarScopeSchool": "Whole school",
+  "agdScopeElsewhere": "Classes your school does not have",
   "schoolCalendarScopeCycle": "Cycle · {name}",
   "@schoolCalendarScopeCycle": {"placeholders": {"name": {"type": "String"}}},
   "schoolCalendarScopeLevel": "Level · {name}",

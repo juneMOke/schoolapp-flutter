@@ -26393,6 +26393,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get schoolCalendarScopeSchool => 'Toute l\'école';
 
   @override
+  String get agdScopeElsewhere => 'Des classes que votre école n\'a pas';
+
+  @override
   String schoolCalendarScopeCycle(String name) {
     return 'Cycle · $name';
   }

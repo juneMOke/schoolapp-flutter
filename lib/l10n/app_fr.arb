@@ -12990,6 +12990,7 @@
   "schoolCalendarDurationDays": "{count, plural, =1{1 jour} other{{count} jours}}",
   "@schoolCalendarDurationDays": {"placeholders": {"count": {"type": "int"}}},
   "schoolCalendarScopeSchool": "Toute l'école",
+  "agdScopeElsewhere": "Des classes que votre école n'a pas",
   "schoolCalendarScopeCycle": "Cycle · {name}",
   "@schoolCalendarScopeCycle": {"placeholders": {"name": {"type": "String"}}},
   "schoolCalendarScopeLevel": "Niveau · {name}",

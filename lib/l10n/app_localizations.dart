@@ -40057,6 +40057,12 @@ abstract class AppLocalizations {
   /// **'Whole school'**
   String get schoolCalendarScopeSchool;
 
+  /// No description provided for @agdScopeElsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes your school does not have'**
+  String get agdScopeElsewhere;
+
   /// No description provided for @schoolCalendarScopeCycle.
   ///
   /// In en, this message translates to:
