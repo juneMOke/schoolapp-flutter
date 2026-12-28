@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dartz/dartz.dart';
 import 'package:school_app_flutter/core/components/documents/printable_document.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
@@ -52,6 +54,7 @@ class FakeCalendarRepository implements SchoolCalendarRepository {
     ServerFailure(),
   );
   final saved = <CalendarElement>[];
+  final savedIn = <String>[];
   final deleted = <CalendarElement>[];
   var stored = <SchoolEventRecord>[
     SchoolEventRecord(
@@ -129,6 +132,7 @@ class FakeCalendarRepository implements SchoolCalendarRepository {
     required CalendarElement element,
   }) async {
     saved.add(element);
+    savedIn.add(calendarId);
     return const Right(unit);
   }
 
@@ -153,8 +157,16 @@ class FakeCalendarRepository implements SchoolCalendarRepository {
   @override
   String newEventId() => 'new';
 
+  /// L'envoi ou la descente qui finit en arrière-plan.
+  final signal = StreamController<void>.broadcast();
+
   @override
-  Future<int> pendingCount(String calendarId) async => 0;
+  Stream<void> get changes => signal.stream;
+
+  int pending = 0;
+
+  @override
+  Future<int> pendingCount(String calendarId) async => pending;
 
   @override
   Future<List<SchoolEventRecord>> takeSuperseded(String calendarId) async =>

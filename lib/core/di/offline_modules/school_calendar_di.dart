@@ -10,6 +10,7 @@ import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/core/offline/id_generator.dart';
 import 'package:school_app_flutter/core/offline/keyset_pull_runner.dart';
 import 'package:school_app_flutter/core/offline/outbox_dao.dart';
+import 'package:school_app_flutter/core/offline/pull_completion_bus.dart';
 import 'package:school_app_flutter/core/offline/pull_coordinator.dart';
 import 'package:school_app_flutter/core/offline/sync_engine.dart';
 import 'package:school_app_flutter/core/offline/sync_meta_dao.dart';
@@ -71,6 +72,7 @@ void registerSchoolCalendar(GetIt getIt) {
       ids: getIt<IdGenerator>(),
       coordinator: getIt<PullCoordinator>(),
       engine: getIt<SyncEngine>(),
+      pulls: getIt<PullCompletionBus>(),
     ),
   );
   // ── Écran : cubit en fabrique, jamais singleton ──

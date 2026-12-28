@@ -7,6 +7,7 @@ import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/core/offline/id_generator.dart';
 import 'package:school_app_flutter/core/offline/outbox_dao.dart';
 import 'package:school_app_flutter/core/offline/plan/sync_plan_keys.dart';
+import 'package:school_app_flutter/core/offline/pull_completion_bus.dart';
 import 'package:school_app_flutter/core/offline/pull_coordinator.dart';
 import 'package:school_app_flutter/core/offline/sync_engine.dart';
 import 'package:school_app_flutter/core/offline/sync_meta_dao.dart';
@@ -34,6 +35,7 @@ class SchoolCalendarRepositoryImpl implements SchoolCalendarRepository {
   final IdGenerator _ids;
   final PullCoordinator? _coordinator;
   final SyncEngine? _engine;
+  final PullCompletionBus? _pulls;
   final DateTime Function() _now;
 
   SchoolCalendarRepositoryImpl({
@@ -43,6 +45,7 @@ class SchoolCalendarRepositoryImpl implements SchoolCalendarRepository {
     required IdGenerator ids,
     PullCoordinator? coordinator,
     SyncEngine? engine,
+    PullCompletionBus? pulls,
     DateTime Function()? now,
   }) : _db = db,
        _reference = CalendarReferenceDao(db),
@@ -52,6 +55,7 @@ class SchoolCalendarRepositoryImpl implements SchoolCalendarRepository {
        _ids = ids,
        _coordinator = coordinator,
        _engine = engine,
+       _pulls = pulls,
        _now = now ?? DateTime.now;
 
   static const Set<String> resources = {
@@ -61,6 +65,30 @@ class SchoolCalendarRepositoryImpl implements SchoolCalendarRepository {
   };
 
   String get _schoolId => _currentUser.schoolId ?? '';
+
+  @override
+  Stream<void> get changes {
+    late final StreamController<void> controller;
+    StreamSubscription<Set<String>>? pulls;
+    void Function()? stopFlush;
+    void ping() {
+      if (!controller.isClosed) controller.add(null);
+    }
+
+    controller = StreamController<void>(
+      onListen: () {
+        pulls = _pulls?.stream
+            .where((r) => r.any(resources.contains))
+            .listen((_) => ping());
+        stopFlush = _engine?.addFlushCompleteListener(ping);
+      },
+      onCancel: () async {
+        stopFlush?.call();
+        await pulls?.cancel();
+      },
+    );
+    return controller.stream;
+  }
 
   @override
   Future<CalendarLibrary> library() async => CalendarLibrary(

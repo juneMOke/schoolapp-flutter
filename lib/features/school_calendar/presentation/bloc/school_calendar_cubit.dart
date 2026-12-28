@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dartz/dartz.dart';
 import 'package:school_app_flutter/core/components/documents/printable_document.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -25,7 +27,39 @@ class SchoolCalendarCubit extends Cubit<SchoolCalendarState>
     this._repository, {
     required DateTime Function() schoolToday,
   }) : _schoolToday = schoolToday,
-       super(SchoolCalendarState(today: CalendarDays.of(schoolToday())));
+       super(SchoolCalendarState(today: CalendarDays.of(schoolToday()))) {
+    _changes = _repository.changes.listen((_) => unawaited(_reread()));
+  }
+
+  late final StreamSubscription<void> _changes;
+  bool _rereading = false;
+  bool _rereadAgain = false;
+
+  @override
+  Future<void> close() {
+    unawaited(_changes.cancel());
+    return super.close();
+  }
+
+  /// Un envoi ou une descente vient de finir : ce que l'écran attendait (les
+  /// envois en attente, un refus, la copie d'un calendrier) est peut-être là.
+  /// Sans écran prêt, ou pendant un geste en ligne qui relira lui-même, rien.
+  Future<void> _reread() async {
+    if (_rereading) {
+      _rereadAgain = true;
+      return;
+    }
+    _rereading = true;
+    try {
+      do {
+        _rereadAgain = false;
+        if (isClosed || _inFlight) return;
+        if (state.status == SchoolCalendarStatus.ready) await load();
+      } while (_rereadAgain);
+    } finally {
+      _rereading = false;
+    }
+  }
 
   /// Lit la base locale ; [pull] tire d'abord les trois flux. Un tirage manqué
   /// ne se dit que si l'appareil n'a encore aucun calendrier : sinon ce qu'il
@@ -60,9 +94,12 @@ class SchoolCalendarCubit extends Cubit<SchoolCalendarState>
       );
       // Une adresse rouverte avant le chargement n'avait pas encore son mois.
       final year = state.openYear;
-      if (year != null && state.month == null) {
-        final month = _defaultMonthOf(year);
-        if (month != null) emit(state.copyWith(month: month));
+      if (year != null) {
+        final opened = _calendarOf(year);
+        // Un lien vers une année que l'appareil ne connaît pas : la liste.
+        if (opened == null) return closeCalendar();
+        final month = _monthWithin(opened, state.month);
+        if (month != state.month) emit(state.copyWith(month: month));
       }
       await _reloadEvents();
     } catch (e) {
@@ -111,14 +148,15 @@ class SchoolCalendarCubit extends Cubit<SchoolCalendarState>
             : null,
         hiddenNatures: fresh ? const {} : null,
         source: fresh ? CalendarSourceFilter.all : null,
-        verifyOnly: fresh ? verifyOnly : null,
+        verifyOnly: verifyOnly,
       ),
     );
     await _reloadEvents();
   }
 
-  void closeCalendar() =>
-      emit(state.copyWith(closeCalendar: true, events: const []));
+  void closeCalendar() => emit(
+    state.copyWith(closeCalendar: true, events: const [], verifyOnly: false),
+  );
 
   void showCurrentMonth() {
     final calendar = state.calendar;
@@ -137,6 +175,7 @@ class SchoolCalendarCubit extends Cubit<SchoolCalendarState>
     required PeriodRhythm? rhythm,
   }) async {
     final changedYear = year != state.openYear;
+    final opened = year == null ? null : _calendarOf(year);
     emit(
       SchoolCalendarState(
         today: state.today,
@@ -150,7 +189,7 @@ class SchoolCalendarCubit extends Cubit<SchoolCalendarState>
         libraryPending: state.libraryPending,
         orphans: state.orphans,
         view: view,
-        month: month ?? (year == null ? null : _defaultMonthOf(year)),
+        month: opened == null ? month : _monthWithin(opened, month),
         selectedDay: day,
         hiddenNatures: hidden,
         source: source,
@@ -172,8 +211,16 @@ class SchoolCalendarCubit extends Cubit<SchoolCalendarState>
 
   String newEventId() => _repository.newEventId();
 
-  Future<Either<Failure, Unit>> saveEvent(CalendarElement element) =>
-      _write((id) => _repository.saveEvent(calendarId: id, element: element));
+  /// [calendarId] : le calendrier où la saisie a commencé. L'adresse peut
+  /// changer sous une fenêtre ouverte (« Précédent » du navigateur) : le geste
+  /// va là où il a été pensé.
+  Future<Either<Failure, Unit>> saveEvent(
+    CalendarElement element, {
+    String? calendarId,
+  }) => _write(
+    (id) => _repository.saveEvent(calendarId: id, element: element),
+    calendarId: calendarId,
+  );
 
   /// « Date vérifiée » (CAL-I13) : une modification qui retire la marque.
   Future<Either<Failure, Unit>> verify(CalendarElement element) =>
@@ -189,11 +236,12 @@ class SchoolCalendarCubit extends Cubit<SchoolCalendarState>
       );
 
   Future<Either<Failure, Unit>> _write(
-    Future<Either<Failure, Unit>> Function(String calendarId) write,
-  ) async {
-    final calendar = state.calendar;
-    if (calendar == null) return const Left(StorageFailure());
-    final result = await write(calendar.id);
+    Future<Either<Failure, Unit>> Function(String calendarId) write, {
+    String? calendarId,
+  }) async {
+    final id = calendarId ?? state.calendar?.id;
+    if (id == null) return const Left(StorageFailure());
+    final result = await write(id);
     await _reloadEvents();
     return result;
   }
@@ -310,6 +358,7 @@ class SchoolCalendarCubit extends Cubit<SchoolCalendarState>
   }) async {
     if (_inFlight) return const Left(StorageFailure());
     _inFlight = true;
+    final from = state.openYear;
     final known = targetYear == null || _calendarOf(targetYear) != null;
     var result = await call().whenComplete(() => _inFlight = false);
     if (result.isRight() || _isRefusal(result)) _attempts.remove(attempt);
@@ -322,7 +371,8 @@ class SchoolCalendarCubit extends Cubit<SchoolCalendarState>
       if (found != null && !_isRefusal(result)) result = Right(found);
     }
     final calendar = result.toOption().toNullable();
-    if (calendar != null && openAfter && !isClosed) {
+    // Pendant l'attente, on a pu ouvrir un autre calendrier : on l'y laisse.
+    if (calendar != null && openAfter && !isClosed && state.openYear == from) {
       await open(calendar.yearLabel);
     }
     return result;
@@ -347,6 +397,11 @@ class SchoolCalendarCubit extends Cubit<SchoolCalendarState>
           libraryPending: {...state.libraryPending, calendar.id: pending},
         ),
       );
+      // Le dernier élément est vérifié : le filtre n'a plus rien à montrer, et
+      // ce qui l'éteint disparaît avec lui.
+      if (state.verifyOnly && state.toVerifyCount == 0) {
+        emit(state.copyWith(verifyOnly: false));
+      }
     } catch (e) {
       _fail(StorageFailure(e.toString()));
     }
@@ -359,9 +414,15 @@ class SchoolCalendarCubit extends Cubit<SchoolCalendarState>
     return null;
   }
 
-  DateTime? _defaultMonthOf(String yearLabel) {
-    final calendar = _calendarOf(yearLabel);
-    return calendar == null ? null : _defaultMonth(calendar);
+  /// [month] s'il est dans l'année, sinon le mois par défaut.
+  DateTime _monthWithin(SchoolCalendar calendar, DateTime? month) {
+    if (month == null) return _defaultMonth(calendar);
+    final first = calendar.startDate;
+    final last = calendar.endDate;
+    final outside =
+        month.isBefore(DateTime.utc(first.year, first.month)) ||
+        month.isAfter(DateTime.utc(last.year, last.month));
+    return outside ? _defaultMonth(calendar) : month;
   }
 
   DateTime _defaultMonth(SchoolCalendar calendar) {

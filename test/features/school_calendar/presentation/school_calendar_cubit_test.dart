@@ -2,6 +2,7 @@ import 'package:dartz/dartz.dart' hide State;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
+import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_records.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_refusal.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/school_calendar.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/school_calendar_cubit.dart';
@@ -27,6 +28,21 @@ class _Unreachable extends FakeCalendarRepository {
     return Left(failure);
   }
 }
+
+Future<void> _restore(
+  SchoolCalendarCubit cubit, {
+  required String year,
+  DateTime? month,
+}) => cubit.restore(
+  year: year,
+  view: CalendarView.month,
+  month: month,
+  day: null,
+  hidden: const {},
+  source: CalendarSourceFilter.all,
+  verifyOnly: false,
+  rhythm: null,
+);
 
 void main() {
   late FakeCalendarRepository repository;
@@ -107,6 +123,80 @@ void main() {
     await cubit.open('2025-2026');
     await cubit.verify(cubit.state.events.single.element);
     expect(repository.saved.single.toVerify, isFalse);
+  });
+
+  group('l’écran suit ce qui se passe derrière lui', () {
+    Future<void> settle() => Future<void>.delayed(Duration.zero);
+
+    test('la fin d’un envoi débloque « Publier »', () async {
+      repository.pending = 1;
+      await cubit.open('2025-2026');
+      expect(cubit.state.pendingCount, 1);
+      repository
+        ..pending = 0
+        ..signal.add(null);
+      await settle();
+      expect(cubit.state.pendingCount, 0);
+    });
+
+    test('après fermeture, un signal n’émet rien', () async {
+      await cubit.close();
+      repository.signal.add(null);
+      await settle();
+      expect(repository.signal.hasListener, isFalse);
+    });
+
+    test('vérifier le dernier élément éteint le filtre', () async {
+      await cubit.open('2025-2026', verifyOnly: true);
+      expect(cubit.state.verifyOnly, isTrue);
+      repository
+        ..stored = [
+          for (final r in repository.stored)
+            SchoolEventRecord(
+              element: r.element.copyWith(toVerify: false),
+              calendarId: r.calendarId,
+              clientUpdatedAtMs: 2,
+            ),
+        ]
+        ..signal.add(null);
+      await settle();
+      expect(cubit.state.verifyOnly, isFalse);
+      expect(cubit.state.visibleElements, isNotEmpty);
+    });
+
+    test('« à vérifier » rallume tout, et s’oublie en fermant', () async {
+      await cubit.open('2025-2026');
+      cubit
+        ..toggleNature(CalendarNature.schoolLife)
+        ..setSource(CalendarSourceFilter.national)
+        ..setVerifyOnly(true);
+      expect(cubit.state.visibleElements.map((e) => e.id), ['reunion']);
+      cubit.closeCalendar();
+      expect(cubit.state.verifyOnly, isFalse);
+    });
+
+    test('une adresse hors de l’année revient au mois par défaut', () async {
+      await cubit.open('2025-2026');
+      final usual = cubit.state.month;
+      await _restore(cubit, year: '2025-2026', month: d(2031, 1, 1));
+      expect(cubit.state.month, usual);
+    });
+
+    test('une année inconnue ramène à la liste', () async {
+      await _restore(cubit, year: '2099-2100');
+      await cubit.load();
+      expect(cubit.state.openYear, isNull);
+    });
+
+    test('une saisie va dans le calendrier où elle a commencé', () async {
+      await cubit.open('2025-2026');
+      final started = cubit.state.calendar!.id;
+      final element = cubit.state.events.single.element;
+      cubit.closeCalendar();
+      final result = await cubit.saveEvent(element, calendarId: started);
+      expect(result.isRight(), isTrue);
+      expect(repository.savedIn, [started]);
+    });
   });
 
   test('un nouvel essai garde l’identifiant du premier', () async {

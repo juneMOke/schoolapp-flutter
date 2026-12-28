@@ -50,6 +50,9 @@ mixin CalendarViewControls on Cubit<SchoolCalendarState> {
     state.copyWith(
       verifyOnly: value,
       view: value ? CalendarView.list : state.view,
+      // Tout ce qui est à vérifier, même une nature éteinte jusque-là.
+      source: value ? CalendarSourceFilter.all : null,
+      hiddenNatures: value ? const {} : null,
     ),
   );
 

@@ -39,6 +39,10 @@ class CalendarLibrary {
 /// 100 % lot de synchro, web compris (A18). Seuls créer, dupliquer et publier
 /// sont des appels en ligne.
 abstract class SchoolCalendarRepository {
+  /// Un signal à chaque fois que la base locale a pu changer sans geste de
+  /// l'écran : un envoi terminé (accepté, refusé, écrasé), une descente.
+  Stream<void> get changes;
+
   Future<CalendarLibrary> library();
 
   Future<List<SchoolEventRecord>> events(String calendarId);
