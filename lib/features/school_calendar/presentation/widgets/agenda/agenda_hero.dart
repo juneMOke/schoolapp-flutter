@@ -62,7 +62,7 @@ class AgendaHero extends StatelessWidget {
                 children: [
                   if (!narrow)
                     const SizedBox(height: AppDimensions.agendaHeroTop),
-                  _top(narrow),
+                  _top(context, narrow),
                   if (blocks.isNotEmpty) ...[
                     const SizedBox(height: AppSpacing.lg),
                     const Divider(height: 1, color: AppColors.agendaHeroRule),
@@ -80,7 +80,9 @@ class AgendaHero extends StatelessWidget {
     );
   }
 
-  Widget _top(bool narrow) {
+  /// L'action ne passe sous le titre qu'au téléphone : à 600, elle tient à
+  /// côté.
+  Widget _top(BuildContext context, bool narrow) {
     final head = _Head(
       eyebrow: eyebrow,
       title: title,
@@ -89,7 +91,8 @@ class AgendaHero extends StatelessWidget {
     );
     final action = this.action;
     if (action == null) return head;
-    if (narrow) {
+    if (MediaQuery.sizeOf(context).width <
+        AppBreakpoints.agendaHeroActionRowMin) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

@@ -14,12 +14,11 @@ import 'package:school_app_flutter/features/school_calendar/presentation/widgets
 class AgendaHeroTiles extends StatelessWidget {
   final List<Widget> tiles;
 
-  /// Sous cette largeur par tuile, à partir de 760, les trois premières
-  /// tiennent la rangée et le reste passe dessous. `null` — le défaut — : une
-  /// seule rangée.
-  final double? minTileWidth;
+  const AgendaHeroTiles({super.key, required this.tiles});
 
-  const AgendaHeroTiles({super.key, required this.tiles, this.minTileWidth});
+  /// Sous cette largeur par tuile, à partir de 760, les trois premières
+  /// tiennent la rangée et le reste passe dessous.
+  static const _minTileWidth = AppDimensions.agdCalTileMin;
 
   static const _firstRow = 3;
 
@@ -45,12 +44,11 @@ class AgendaHeroTiles extends StatelessWidget {
         ),
     ]);
     if (!AgendaHero.isNarrow(context)) {
-      final min = minTileWidth;
-      if (min == null || tiles.length <= _firstRow) {
+      if (tiles.length <= _firstRow) {
         return span(0, tiles.length);
       }
       return LayoutBuilder(
-        builder: (context, box) => box.maxWidth >= min * tiles.length
+        builder: (context, box) => box.maxWidth >= _minTileWidth * tiles.length
             ? span(0, tiles.length)
             : Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,

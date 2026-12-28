@@ -11,6 +11,7 @@ import 'package:school_app_flutter/features/schedule/domain/entities/timetable/c
 import 'package:school_app_flutter/features/schedule/domain/entities/timetable/class_timetable_view.dart';
 import 'package:school_app_flutter/features/schedule/domain/services/teacher_elsewhere.dart';
 import 'package:school_app_flutter/features/schedule/presentation/helpers/schedule_weekday_labels.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/room_label.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/teacher_short_name.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/timetable_dates.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/edged_panel.dart';
@@ -131,7 +132,10 @@ class _SessionPopinState extends State<SessionPopin> {
               (
                 Icons.place_outlined,
                 l10n.classTimetableSessionRoom,
-                view.classroom.room ?? '—',
+                switch (roomLabel(l10n, view.classroom.room)) {
+                  '' => '—',
+                  final room => room,
+                },
               ),
               (
                 Icons.schedule_outlined,

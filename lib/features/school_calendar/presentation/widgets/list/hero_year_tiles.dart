@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_element.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
@@ -35,7 +34,6 @@ class HeroYearTiles extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AgendaHeroTiles(
-    minTileWidth: AppDimensions.agdCalTileMin,
     tiles: [
       _now(context),
       _period(context),

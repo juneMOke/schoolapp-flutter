@@ -523,6 +523,9 @@ class AppBreakpoints {
   /// Résultats ▸ Tableau de bord v2 : les filtres sur une ligne, et la
   /// synthèse à côté de ses compteurs.
   static const double resultsFiltersRowMin = 600.0;
+
+  /// Bandeaux d'Agenda & Horaires : l'action se place à droite du titre.
+  static const double agendaHeroActionRowMin = 600.0;
   static const double resultsFillSummaryRowMin = 860.0;
   static const double resultsFillRowMin = 760.0;
   static const double resultsRateThreeColumnsMin = 900.0;
