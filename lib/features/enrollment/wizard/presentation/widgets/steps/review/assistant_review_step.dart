@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/motion/assistant_hover_card.dart';
+import 'package:school_app_flutter/core/helpers/phone_number_format.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/motion/assistant_motion.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/relationship_type.dart';
@@ -19,10 +20,10 @@ import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_state.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/preview/assistant_preview_texts.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/shell/assistant_step_meta.dart';
-import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/assistant_date_field.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/review/assistant_review_card.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/review/assistant_review_fees_strip.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/review/assistant_review_grid.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/review/assistant_review_lines.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Étape 8 · Vérifier (R14) : le bandeau « à compléter », une carte par
@@ -69,14 +70,7 @@ class AssistantReviewStep extends StatelessWidget {
             AssistantStep.identity,
             [
               texts.displayName,
-              l10n.asstReviewBornGender(
-                id.gender ?? '',
-                id.dateOfBirth == null
-                    ? l10n.asstReviewNone
-                    : AssistantDateField.display(id.dateOfBirth!),
-                id.birthPlace,
-                id.nationality ?? '',
-              ),
+              AssistantReviewLines.born(l10n, id),
               // R5 : le dossier rattaché, et ce que la confirmation en fera.
               if (state.returning.attached case final a?)
                 a.path == ReturnPath.reactivate
@@ -86,27 +80,22 @@ class AssistantReviewStep extends StatelessWidget {
             toComplete: gaps.contains(DossierGap.firstName),
             strong: true,
           ),
-          card(
-            AssistantStep.address,
-            [
+          card(AssistantStep.address, [
+            // La ville est proposée d'office : seule, elle ne dit rien.
+            if (f.address.municipality.isFilled ||
+                f.address.neighborhood.isFilled)
               [
                 f.address.municipality,
                 f.address.neighborhood,
                 f.address.city,
-              ].whereType<String>().where((p) => p.isNotEmpty).join(' · '),
-            ].where((l) => l.isNotEmpty).toList(),
-            toComplete: gaps.contains(DossierGap.address),
-          ),
+              ].where((p) => p.isFilled).join(' · '),
+          ], toComplete: gaps.contains(DossierGap.address)),
           card(
             AssistantStep.previousYear,
             switch (f.previousYear.schooling) {
               PreviousSchooling.firstSchool => [l10n.asstPreviewFirstSchool],
               PreviousSchooling.elsewhere || PreviousSchooling.ourSchool => [
-                [
-                  f.previousYear.schoolName,
-                  f.previousYear.levelName,
-                  f.previousYear.academicYear,
-                ].whereType<String>().where((p) => p.isNotEmpty).join(' · '),
+                AssistantReviewLines.previous(l10n, f.previousYear),
               ].where((l) => l.isNotEmpty).toList(),
               PreviousSchooling.unknown => const [],
             },
@@ -150,7 +139,8 @@ class AssistantReviewStep extends StatelessWidget {
                           ),
                           l10n,
                         ),
-                        if (g.phoneNumber?.isNotEmpty ?? false) g.phoneNumber!,
+                        if (g.phoneNumber?.isNotEmpty ?? false)
+                          PhoneNumberFormat.display(g.phoneNumber!),
                       ].join(' · '),
                   ],
             leads: [

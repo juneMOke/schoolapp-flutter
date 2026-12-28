@@ -1427,6 +1427,9 @@ class AppColors {
   /// éclairci pour rester lisible sur le bleu).
   static const asstVerdictRemaining = Color(0xFFF2A29A);
 
+  /// « n à compléter » sur le même aperçu : or clair, encre [warningInk].
+  static const asstVerdictConfirmable = Color(0xFFF4D58D);
+
   /// Le trait entre deux étapes non franchies.
   static const asstStepTrack = Color(0xFFE3E7EB);
 

@@ -34568,13 +34568,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstDocsPickFile => 'Choose a file';
 
   @override
-  String asstReviewBornGender(
-    String gender,
-    String date,
-    String place,
-    String nationality,
-  ) {
-    return 'Born on $date in $place · $nationality';
+  String asstReviewBornAt(String gender, String date, String place) {
+    return 'Born on $date in $place';
+  }
+
+  @override
+  String asstReviewBornOn(String gender, String date) {
+    return 'Born on $date';
+  }
+
+  @override
+  String get asstReviewYearPassed => 'passed';
+
+  @override
+  String get asstReviewYearFailed => 'not passed';
+
+  @override
+  String asstPreviewGapsShort(int n) {
+    return '$n to complete';
   }
 
   @override

@@ -34882,18 +34882,34 @@ class AppLocalizationsFr extends AppLocalizations {
   String get asstDocsPickFile => 'Choisir un fichier';
 
   @override
-  String asstReviewBornGender(
-    String gender,
-    String date,
-    String place,
-    String nationality,
-  ) {
+  String asstReviewBornAt(String gender, String date, String place) {
     String _temp0 = intl.Intl.selectLogic(gender, {
       'MALE': 'Né',
       'FEMALE': 'Née',
       'other': 'Né(e)',
     });
-    return '$_temp0 le $date à $place · $nationality';
+    return '$_temp0 le $date à $place';
+  }
+
+  @override
+  String asstReviewBornOn(String gender, String date) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'MALE': 'Né',
+      'FEMALE': 'Née',
+      'other': 'Né(e)',
+    });
+    return '$_temp0 le $date';
+  }
+
+  @override
+  String get asstReviewYearPassed => 'réussie';
+
+  @override
+  String get asstReviewYearFailed => 'non réussie';
+
+  @override
+  String asstPreviewGapsShort(int n) {
+    return '$n à compléter';
   }
 
   @override
