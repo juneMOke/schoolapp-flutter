@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
@@ -7,6 +9,7 @@ import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/features/communication/domain/entities/announcement_audience.dart';
 import 'package:school_app_flutter/features/communication/presentation/bloc/pending_announcement_seed.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
+import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_records.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_scope.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_scope_options.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_element.dart';
@@ -14,6 +17,8 @@ import 'package:school_app_flutter/features/school_calendar/presentation/bloc/sc
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/school_calendar_state.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/helpers/calendar_rights.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/pages/calendar_family_notice.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/pages/school_calendar_page_actions.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/widgets/calendar/calendar_detail_view.dart';
 
 import '../../../helpers/capture_bench.dart';
 import 'calendar_2026_fixture.dart';
@@ -225,20 +230,56 @@ void main() {
     expect(find.text(action), findsNothing);
   });
 
-  testWidgets('plusieurs éléments rétablis : tous cités (M3)', (tester) async {
-    await show(tester);
+  testWidgets('une période rétablie avec ses sous-périodes : toutes citées '
+      '(M3)', (tester) async {
     final periods = [
       for (final e in kNational)
-        if (e.nature == CalendarNature.period) e,
-    ].take(2).toList();
-    final content = CalendarFamilyNotice.events(
-      tester.element(find.byType(YearHost)),
-      periods,
-      const CalendarScopeOptions(),
-      yearLabel: '2026-2027',
+        if (e.nature == CalendarNature.period && e.periodOrder == 1) e,
+    ];
+    expect(periods.length, greaterThan(1));
+    final replacements = [
+      for (final e in periods)
+        CalendarElement(
+          id: 'r-${e.id}',
+          source: CalendarSource.school,
+          nature: e.nature,
+          title: e.title,
+          startDate: e.startDate,
+          endDate: e.endDate.subtract(const Duration(days: 1)),
+          rhythm: e.rhythm,
+          periodOrder: e.periodOrder,
+          subPeriodOrder: e.subPeriodOrder,
+          replaces: e.id,
+        ),
+    ];
+    await show(
+      tester,
+      repository: Calendar2026Repository(
+        events: [
+          for (final e in replacements)
+            SchoolEventRecord(
+              element: e,
+              calendarId: 'cal-2026-2027',
+              clientUpdatedAtMs: 1,
+              knownToServer: true,
+            ),
+        ],
+      ),
     );
+    final actions = SchoolCalendarPageActions(
+      tester.element(find.byType(CalendarDetailView)),
+      cubit,
+      kDirector,
+    );
+    unawaited(actions.restore(replacements.first));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Rétablir la date nationale'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(action));
+    await tester.pumpAndSettle();
+    final content = seed.take()!;
     expect(content.title, 'Calendrier scolaire 2026-2027');
-    expect(content.body.split('\n'), hasLength(2));
+    expect(content.body.split('\n'), hasLength(periods.length));
   });
 
   testWidgets('la portée change : l’ancienne et la nouvelle (M3)', (

@@ -607,16 +607,6 @@ void main() {
     semantics.dispose();
   });
 
-  testWidgets('double appui sur « Ajouter » : une seule fenêtre (m8)', (
-    tester,
-  ) async {
-    await show(tester);
-    await tester.tap(button('Ajouter'));
-    await tester.tap(button('Ajouter'));
-    await tester.pumpAndSettle();
-    expect(find.byType(EventFormDialog), findsOneWidget);
-  });
-
   testWidgets('supprimer : les enseignants, si le calendrier est publié '
       '(m10)', (tester) async {
     for (final published in [true, false]) {

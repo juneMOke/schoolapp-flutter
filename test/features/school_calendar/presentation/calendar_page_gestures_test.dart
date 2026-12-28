@@ -6,7 +6,9 @@ import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/school_calendar_cubit.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/pages/calendar_single_gesture.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/pages/school_calendar_list_actions.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/pages/school_calendar_page_actions.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/pages/school_calendar_print.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/widgets/overlays/event_form_dialog.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/overlays/calendar_online_dialogs.dart';
 
 import '../../../helpers/capture_bench.dart';
@@ -61,6 +63,17 @@ void main() {
     unawaited(actions.duplicate(calendar));
     await tester.pumpAndSettle();
     expect(find.byType(DuplicateCalendarDialog), findsOneWidget);
+  });
+
+  testWidgets('double appui sur « Ajouter » : une fenêtre (m8)', (
+    tester,
+  ) async {
+    final context = await show(tester);
+    final actions = SchoolCalendarPageActions(context, cubit, kDirector);
+    unawaited(actions.edit());
+    unawaited(actions.edit());
+    await tester.pumpAndSettle();
+    expect(find.byType(EventFormDialog), findsOneWidget);
   });
 
   test('un geste en cours retient le suivant, puis se libère (m8)', () async {
