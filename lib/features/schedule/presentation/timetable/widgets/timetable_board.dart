@@ -151,9 +151,14 @@ class _TimetableBoardState extends State<TimetableBoard> {
     // Sans créneau ou sans cours, il n'y a rien à poser.
     final build =
         canWrite && view.slots.isNotEmpty && view.programme.isNotEmpty;
-    final start = build && !state.busy ? () => unawaited(_start()) : null;
-    final copy = build && view.othersKnown && !state.busy
-        ? () => unawaited(copyTimetable(context, cubit))
+    // Un travail en cours ne retire pas les boutons : la barre sauterait. Le
+    // geste attend, sans effet.
+    VoidCallback idle(Future<void> Function() gesture) => () {
+      if (!cubit.state.busy) unawaited(gesture());
+    };
+    final start = build ? idle(_start) : null;
+    final copy = build && view.othersKnown
+        ? idle(() => copyTimetable(context, cubit))
         : null;
     final notice = online
         ? null

@@ -1,7 +1,7 @@
 """Emploi du temps contre ses maquettes (MQ7 à MQ10, MQ11), le dimanche 27
 décembre 2026. Sans TNRA_MAQUETTES, chaque vue doit seulement s'ouvrir sans
 erreur. Les brouillons ouverts ici se referment aussitôt."""
-from scenarios.agenda.gestes import couper_reseau, rendre_reseau, HORAIRE, classe, montre, prendre, scene
+from scenarios.agenda.gestes import couper_reseau, rendre_reseau, HORAIRE, classe, lit, montre, prendre, scene
 from scenarios.agenda.horaire import A7, B8, C7, MOTIF, abandonner, point, premiere_fois
 
 PAGE, QUI, DOSSIER = "maquette-agenda-emploi-du-temps", "direction", "EmploiDuTemps"
@@ -25,9 +25,13 @@ def mq8(a):
     _vue(a, "13", semaine="2026-12-21")
     _vue(a, "14", semaine="2027-01-18")
     _vue(a, "15", lambda: a.toucher_point(*point(a, "FRI", "07:30")))
-    _vue(a, "16", lambda: a.toucher("Langues", -1))
+    _vue(a, "16", lambda: a.toucher("Langues", -1), defile=3000)
     _vue(a, "17", lambda: a.taper("8", champ=0))
-    _vue(a, "18", lambda: a.toucher("Imprimer", 0))
+
+    def imprimer():
+        a.toucher("Imprimer", 0)
+        a.attendre(lambda: [t.strip() for t in lit(a)].count("Imprimer") > 1, "l'aperçu avant impression", 90)
+    _vue(a, "18", imprimer)
     _vue(a, "19", "Copier…")
     _vue(a, "22", lambda: a.toucher_point(*point(a, "MON", "07:30")))
 

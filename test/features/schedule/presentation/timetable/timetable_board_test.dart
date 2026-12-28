@@ -57,6 +57,17 @@ void main() {
       expect(find.byType(AgendaRing), findsOneWidget);
     });
 
+    testWidgets('un travail en cours ne retire aucun bouton de la barre', (
+      tester,
+    ) async {
+      await open(tester, sampleState(published7a()).copyWith(busy: true));
+      expect(find.text('Copier…'), findsOneWidget);
+      expect(find.text('Modifier'), findsOneWidget);
+      await tester.tap(find.text('Copier…'));
+      await tester.pumpAndSettle();
+      expect(find.text('Copier un emploi du temps'), findsNothing);
+    });
+
     testWidgets('volumes inconnus : ni anneau, ni total, ni conformité '
         '(ET29)', (tester) async {
       await open(tester, sampleState(published7a(hours: false)));

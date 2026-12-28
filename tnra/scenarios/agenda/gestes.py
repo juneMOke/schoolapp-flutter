@@ -180,7 +180,7 @@ def tout_parti(a, delai=60):
 
 
 # ── Maquettes ──
-def prendre(a, dossier, page, image, *gestes, texte=1, fige=True, **question):
+def prendre(a, dossier, page, image, *gestes, texte=1, fige=True, defile=0, **question):
     """Ouvre la page, joue les gestes, prend l'image au format de sa maquette."""
     a.fermer()
     a.format("poste")
@@ -196,7 +196,7 @@ def prendre(a, dossier, page, image, *gestes, texte=1, fige=True, **question):
     for geste in gestes:
         geste() if callable(geste) else a.toucher(geste)
     a.survoler(700, 5)
-    a.maquette(f"{dossier}-{image}", f"{dossier}/{image}", texte=texte, fige=fige)
+    a.maquette(f"{dossier}-{image}", f"{dossier}/{image}", texte=texte, fige=fige, defile=defile)
 
 
 def couper_reseau(a):
