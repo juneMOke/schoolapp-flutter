@@ -49,6 +49,7 @@ MockTimetableCubit timetableCubit(
   when(cubit.abandonDraft).thenAnswer((_) async => const Right(unit));
   when(() => cubit.setCells(any())).thenAnswer((_) async => const Right(unit));
   when(() => cubit.selectClass(any())).thenAnswer((_) async {});
+  when(cubit.followDay).thenAnswer((_) async {});
   when(() => cubit.setWeek(any())).thenAnswer((_) async {});
   when(() => cubit.shiftWeek(any())).thenAnswer((_) async {});
   return cubit;
