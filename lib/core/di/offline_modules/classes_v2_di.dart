@@ -14,6 +14,9 @@ import 'package:school_app_flutter/features/classes/data/board/classes_past_year
 import 'package:school_app_flutter/features/classes/data/dashboard/class_dash_years_impl.dart';
 import 'package:school_app_flutter/features/classes/data/datasources/offline/classroom_member_pull_api.dart';
 import 'package:school_app_flutter/features/classes/data/datasources/offline/classroom_pull_api.dart';
+import 'package:school_app_flutter/features/classes/data/lists/class_lists_api.dart';
+import 'package:school_app_flutter/features/classes/data/lists/class_lists_pending_dao.dart';
+import 'package:school_app_flutter/features/classes/data/lists/class_lists_repository_impl.dart';
 import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_api.dart';
 import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_change_bus.dart';
 import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_enrollments.dart';
@@ -25,11 +28,14 @@ import 'package:school_app_flutter/features/classes/data/movement/classroom_move
 import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_write_dao.dart';
 import 'package:school_app_flutter/features/classes/domain/board/classes_board_repository.dart';
 import 'package:school_app_flutter/features/classes/domain/dashboard/class_dash_years.dart';
+import 'package:school_app_flutter/features/classes/domain/lists/class_lists_repository.dart';
 import 'package:school_app_flutter/features/classes/domain/movement/classroom_movement_repository.dart';
 import 'package:school_app_flutter/features/classes/presentation/board/classes_board_cubit.dart';
 import 'package:school_app_flutter/features/classes/presentation/distribution/bloc/class_distribution_cubit.dart';
 import 'package:school_app_flutter/features/classes/presentation/distribution/bloc/level_movements_cubit.dart';
 import 'package:school_app_flutter/features/classes/presentation/dashboard/cubit/classes_dash_cubit.dart';
+import 'package:school_app_flutter/features/classes/presentation/lists/cubit/class_lists_cubit.dart';
+import 'package:school_app_flutter/features/classes/presentation/lists/cubit/homeroom_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_referential_dao.dart';
 import 'package:school_app_flutter/features/enrollment_suspension/data/enrollment_suspension_change_bus.dart';
 import 'package:school_app_flutter/features/recouvrement/domain/repositories/recovery_past_years_reader.dart';
@@ -88,6 +94,15 @@ void registerClassesV2(GetIt getIt) {
     ..registerFactory(
       () => LevelMovementsCubit(getIt<ClassroomMovementRepository>()),
     )
+    ..registerLazySingleton<ClassListsRepository>(
+      () => ClassListsRepositoryImpl(
+        api: ClassListsApi(getIt<Dio>(), requiredAuth),
+        pending: ClassListsPendingDao(getIt<Database>()),
+        engine: getIt<SyncEngine>(),
+      ),
+    )
+    ..registerFactory(ClassListsCubit.new)
+    ..registerFactory(() => HomeroomCubit(getIt<ClassListsRepository>()))
     ..registerLazySingleton<ClassDashYears>(
       () => ClassDashYearsImpl(
         years: getIt<RecoveryPastYearsReader>(),

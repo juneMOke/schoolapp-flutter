@@ -3938,6 +3938,46 @@ class AppDimensions {
   static const double clsRepSoftAlpha = 0.1;
   static const double clsRepSlide = 28.0;
 
+  // Classes v2 ▸ Listes d'élèves.
+  static const double clsListTileLead = 1.18;
+  static const double clsListTileMin = 86.0;
+  static const double clsListTileGap = 6.0;
+  static const double clsListFigure = 22.0;
+  static const double clsListFigureLead = 28.0;
+  static const double clsListIntroMax = 660.0;
+  static const double clsListFinderHeight = 56.0;
+  static const double clsListFinderAvatar = 34.0;
+  static const double clsListMedallion = 36.0;
+  static const double clsListCardMin = 300.0;
+  static const double clsListCardEdge = 4.0;
+  static const double clsListCardFigure = 21.0;
+  static const double clsListSplit = 7.0;
+  static const double clsListRailLabel = 52.0;
+  static const double clsListRailUnderline = 2.0;
+  static const double clsListSearchWidth = 260.0;
+  static const double clsListTableMin = 780.0;
+  static const double clsListGenderCol = 88.0;
+  static const double clsListBirthCol = 132.0;
+  static const double clsListStatusCol = 120.0;
+  static const double clsListNumber = 26.0;
+  static const double clsListGenderMark = 24.0;
+  static const double clsListPopinStudent = 500.0;
+  static const double clsListPopinExport = 900.0;
+  static const double clsListPopinHomeroom = 480.0;
+  static const double clsListPopinAvatar = 64.0;
+  static const double clsListModelIcon = 32.0;
+  static const double clsListPaperWidth = 340.0;
+  static const double clsListPaperRatio = 1.4142;
+  static const int clsListPaperRows = 32;
+  static const double clsListPaperRow = 11.6;
+  static const double clsListPaperText = 6.0;
+  static const double clsListPaperTitle = 11.0;
+  static const double clsListPaperMark = 18.0;
+  static const double clsListSheetWidth = 520.0;
+  static const double clsListTeacherList = 320.0;
+  static const double clsListStickyMinHeight = 600.0;
+  static const double clsListGlow = 0.34;
+
   // Classes v2 ▸ Tableau de bord.
   static const double clsDashIntroMax = 660.0;
   static const double clsDashYearMin = 176.0;
