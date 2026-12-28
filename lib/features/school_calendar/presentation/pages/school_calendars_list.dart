@@ -12,6 +12,7 @@ import 'package:school_app_flutter/features/school_calendar/presentation/bloc/sc
 import 'package:school_app_flutter/features/school_calendar/presentation/helpers/calendar_rights.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/pages/school_calendar_list_actions.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/pages/school_calendar_page_actions.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/pages/school_calendar_publish_actions.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/list/calendars_list_actions.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/list/calendars_list_view.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -68,7 +69,7 @@ class _SchoolCalendarsListState extends State<SchoolCalendarsList> {
       state: widget.state,
       online: widget.online,
       // Un brouillon n'est servi qu'avec un droit d'écriture (K10).
-      canSeeDrafts: rights.canWrite || rights.canPublish,
+      canSeeDrafts: rights.canSeeDrafts,
       canPublish: rights.canPublish,
       lastSync: lastSync == null
           ? null

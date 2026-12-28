@@ -40,8 +40,12 @@ enum CalendarRefusal {
 class CalendarRefusalFailure extends Failure {
   final CalendarRefusal refusal;
 
-  const CalendarRefusalFailure(this.refusal) : super('Refus du calendrier');
+  /// Les événements que le refus nomme ([CalendarRefusal.eventsOutOfYear]).
+  final List<String> eventIds;
+
+  const CalendarRefusalFailure(this.refusal, {this.eventIds = const []})
+    : super('Refus du calendrier');
 
   @override
-  List<Object?> get props => [refusal];
+  List<Object?> get props => [refusal, eventIds];
 }

@@ -140,7 +140,7 @@ def ca11(a):
     refuse(a, api("DELETE", f"/calendar/calendars/{publie}?revision={calendrier(a, ANNEE, 'revision')}"), "CALENDAR_PUBLISHED")
     refuse(a, api("DELETE", f"/calendar/calendars/{ici}?revision=0"), "CALENDAR_CHANGED")
     # Le défaut de la revue : supprimer juste après avoir modifié.
-    ouvrir(a, CALENDRIERS, TITRE, annee=SUIVANT, vue="liste")
+    ouvrir(a, CALENDRIERS, TITRE, annee=SUIVANT, vue="list")
     a.format((1440, 2600))
     a.toucher("Interrogations de la P1", -1)
     a.toucher("Date vérifiée", -1)
@@ -250,7 +250,7 @@ def ca16(a):
     a.verifie(code in (200, 201), f"{code} {corps}")
     a.verifie(internes(a, SUIVANT, quoi="e.start_date || ' ' || c.start_date", si="e.title = 'Accueil des nouveaux'") == "2027-09-06 2027-09-06",
               "Le premier jour n'a pas suivi.")
-    ouvrir(a, CALENDRIERS, TITRE, annee=SUIVANT, vue="liste")
+    ouvrir(a, CALENDRIERS, TITRE, annee=SUIVANT, vue="list")
     a.format((1440, 2600))
     montre(a, "Accueil des nouveaux")
 

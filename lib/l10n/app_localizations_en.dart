@@ -25769,19 +25769,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subMenuSchoolCalendar => 'School calendar';
 
   @override
-  String get schoolCalendarEyebrow => 'Calendar & Timetables · School calendar';
-
-  @override
   String get schoolCalendarTitle => 'School calendars';
 
   @override
   String schoolCalendarTitleYear(String year) {
     return 'Calendar $year';
   }
-
-  @override
-  String get schoolCalendarSubtitle =>
-      'National framework + school events, one school year per calendar.';
 
   @override
   String get schoolCalendarNew => 'New calendar';
@@ -25818,14 +25811,6 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String schoolCalendarCounts(int national, int school) {
-    return '$national national · $school school';
-  }
-
-  @override
-  String get schoolCalendarCurrentYear => 'Current year';
 
   @override
   String schoolCalendarWeek(int week, int count) {
@@ -25875,10 +25860,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get schoolCalendarUpcomingSection => 'Coming up';
 
   @override
-  String get schoolCalendarDraftNotPublished =>
-      'Not published yet: teachers, students and parents cannot see it.';
-
-  @override
   String schoolCalendarModifiedLine(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -25914,9 +25895,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get schoolCalendarViewList => 'List';
-
-  @override
-  String get schoolCalendarCurrentMonth => 'Current month';
 
   @override
   String get schoolCalendarPreviousMonth => 'Previous month';
@@ -25966,42 +25944,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get schoolCalendarHelpDesktop =>
-      'Click a free day to add an event there, or an element for its details.';
-
-  @override
-  String get schoolCalendarHelpTouch =>
-      'Tap a day to see what it holds and add an event.';
-
-  @override
-  String get schoolCalendarHelpRead => 'Click an element to see its details.';
-
-  @override
   String get schoolCalendarHelpArchived => 'Archived calendar: read only.';
 
   @override
-  String get schoolCalendarHelpTouchWide =>
-      'Tap a free day to add an event there, or an element for its details.';
-
-  @override
-  String get schoolCalendarHelpReadTouch =>
-      'Tap an element to see its details.';
-
-  @override
   String get schoolCalendarMoreActions => 'More actions';
-
-  @override
-  String schoolCalendarVerifyNotice(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          '$count elements carried over from last year to check: their dates moved 52 weeks.',
-      one:
-          '1 element carried over from last year to check: its date moved 52 weeks.',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get schoolCalendarReview => 'Review them';
@@ -26041,10 +25987,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get schoolCalendarEmptyFiltered => 'No element matches';
-
-  @override
-  String get schoolCalendarEmptyFilteredHint =>
-      'Turn natures back on in the legend.';
 
   @override
   String get schoolCalendarDates => 'Dates';
@@ -26147,10 +26089,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Its periods, tests and exams become the reference for assessments, report cards and the timetable.';
 
   @override
-  String get schoolCalendarDuplicateShift =>
-      'Dates move 52 weeks: a Friday event stays on a Friday. Each carried-over element is marked to check.';
-
-  @override
   String schoolCalendarDuplicateFramework(String state, String year) {
     String _temp0 = intl.Intl.selectLogic(state, {
       'integrated':
@@ -26159,15 +26097,6 @@ class AppLocalizationsEn extends AppLocalizations {
           'The $year national framework is not published yet. It will be added automatically once published.',
       'other':
           'The $year national framework is not copied: the official version is included once published.',
-    });
-    return '$_temp0';
-  }
-
-  @override
-  String schoolCalendarDuplicateDraft(String state, String year) {
-    String _temp0 = intl.Intl.selectLogic(state, {
-      'inForce': 'The result is a draft: $year stays in force.',
-      'other': 'The result is a draft: $year is not changed.',
     });
     return '$_temp0';
   }
@@ -26321,11 +26250,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get schoolCalendarDeleteTitle => 'Delete this event?';
 
   @override
-  String schoolCalendarDeleteBody(String title, String dates, String year) {
-    return '“$title” ($dates) leaves the $year calendar. Teachers, pupils and parents will no longer see it.';
-  }
-
-  @override
   String schoolCalendarSnackAdded(String dates) {
     return 'Event added · $dates';
   }
@@ -26412,10 +26336,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get schoolCalendarOffline =>
-      'Offline. You see the version saved on this device; your additions and changes stay here and will be sent when the network returns. Publishing waits for the network.';
-
-  @override
   String get schoolCalendarEmptyTitle => 'No school calendar';
 
   @override
@@ -26433,38 +26353,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String schoolCalendarPublishedBy(String date, String name) {
-    return 'published on $date by $name';
-  }
-
-  @override
-  String schoolCalendarActorRole(String role) {
-    String _temp0 = intl.Intl.selectLogic(role, {
-      'DIRECTOR': 'Principal',
-      'ACADEMIC_ADMIN': 'Academic advisor',
-      'SUPER_ADMIN': 'Administrator',
-      'other': '',
-    });
-    return '$_temp0';
-  }
-
-  @override
   String get schoolCalendarProgressMarkers => 'marks: start of each period';
 
   @override
   String schoolCalendarUntil(String date) {
     return 'until $date';
-  }
-
-  @override
-  String schoolCalendarMoreOthers(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '+ $count others',
-      one: '+ 1 other',
-    );
-    return '$_temp0';
   }
 
   @override
@@ -26901,9 +26794,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get schoolCalendarNewYear => 'School year';
-
-  @override
   String schoolCalendarNewFrameworkReady(String year) {
     return 'The $year national framework is published: periods, national exams, holidays and public holidays will be included.';
   }
@@ -27001,28 +26891,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String schoolCalendarNationalCountLabel(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'national',
-      one: 'national',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String schoolCalendarInternalCountLabel(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'internal',
-      one: 'internal',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get schoolCalendarKeyNational => 'national';
 
   @override
@@ -27036,6 +26904,190 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get schoolCalendarToday => 'Today';
+
+  @override
+  String get agdYearViewAgenda => 'Agenda';
+
+  @override
+  String get agdYearBetweenPeriods => 'between two periods';
+
+  @override
+  String agdYearCountdown(int count) {
+    return 'D−$count';
+  }
+
+  @override
+  String get agdYearNoDeadline => 'no exam or break ahead';
+
+  @override
+  String agdYearImposed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'required items',
+      one: 'required item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get agdYearInternals => 'School items';
+
+  @override
+  String agdYearAddedBySchool(int count) {
+    return 'added by the school';
+  }
+
+  @override
+  String get agdYearCarried => 'carried-over dates';
+
+  @override
+  String agdYearPublishedOn(String date, String name) {
+    return 'Published on $date by $name';
+  }
+
+  @override
+  String agdYearActor(String name, String role) {
+    return '$name ($role)';
+  }
+
+  @override
+  String agdYearRoleShort(String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'DIRECTOR': 'Principal',
+      'ACADEMIC_ADMIN': 'Academic advisor',
+      'SUPER_ADMIN': 'Administrator',
+      'SECRETARY': 'Secretary',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String agdYearVerifyLead(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items carried over from last year',
+      one: '1 item carried over from last year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String agdYearVerifyBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'to check: their dates were shifted by 52 weeks.',
+      one: 'to check: its date was shifted by 52 weeks.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get agdYearOfflineLead => 'Offline.';
+
+  @override
+  String get agdYearOfflineBody =>
+      'You are viewing the version saved on this device; your additions and changes stay here and will be sent when the network returns. Publishing waits for the network.';
+
+  @override
+  String get agdYearPreviousDay => 'Previous day';
+
+  @override
+  String get agdYearNextDay => 'Next day';
+
+  @override
+  String agdYearDayToday(String day) {
+    return '$day · Today';
+  }
+
+  @override
+  String agdYearDayItems(String day, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+      zero: 'no items',
+    );
+    return '$day, $_temp0';
+  }
+
+  @override
+  String get agdYearFilteredHint => 'Turn categories back on in the legend.';
+
+  @override
+  String agdYearDeleteBody(String title, String dates, String year) {
+    return '“$title” ($dates) will be removed from the $year calendar.';
+  }
+
+  @override
+  String agdYearOutOfYear(int count, String range) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count events fall outside the national framework year ($range). Change their dates or delete them to publish.',
+      one:
+          '1 event falls outside the national framework year ($range). Change its date or delete it to publish.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String agdYearOutOfYearItem(String title, String dates) {
+    return '“$title” · $dates';
+  }
+
+  @override
+  String get agdYearPublishChanged =>
+      'The calendar was just changed on another device: it has been reloaded. Check it, then publish again.';
+
+  @override
+  String agdYearPrintDraftEyebrow(String year) {
+    return 'Calendar $year · draft';
+  }
+
+  @override
+  String get agdYearPdfDraft => 'Draft: not published';
+
+  @override
+  String get agdYearNotifyFamilies => 'Notify families';
+
+  @override
+  String agdYearNoticeTitle(String year) {
+    return 'School calendar $year';
+  }
+
+  @override
+  String agdYearNoticePublished(String year, String start, String end) {
+    return 'The $year school calendar is published. The year runs from $start to $end.';
+  }
+
+  @override
+  String agdYearNoticeRange(String start, String end) {
+    return 'from $start to $end';
+  }
+
+  @override
+  String agdYearNoticeEvent(String title, String dates) {
+    return 'School calendar: “$title”, $dates.';
+  }
+
+  @override
+  String agdYearNoticeDeleted(String title, String dates) {
+    return '“$title”, $dates, is no longer on the school calendar.';
+  }
+
+  @override
+  String get agdYearPdfDraftStamp => 'DRAFT';
+
+  @override
+  String agdYearTrack(int week, int count, int percent) {
+    return 'Week $week of $count, $percent% of the year';
+  }
 
   @override
   String get schoolCalendarDuplicateNextYear => 'Duplicate for next year';
@@ -27452,11 +27504,6 @@ class AppLocalizationsEn extends AppLocalizations {
       one: '1 slot was refused by the server: set it again or clear it.',
     );
     return '$_temp0';
-  }
-
-  @override
-  String calendarMonthMoreCompact(int count) {
-    return '+$count';
   }
 
   @override

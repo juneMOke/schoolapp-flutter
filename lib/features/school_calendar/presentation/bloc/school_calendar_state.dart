@@ -134,7 +134,7 @@ class SchoolCalendarState extends Equatable {
     return CalendarSummary(
       elements: resolveCalendarElements(
         national: library.frameworkOf(c.yearLabel)?.items ?? const [],
-        events: isOpen ? events : (libraryEvents[c.id] ?? const []),
+        events: recordsOf(c),
         rhythm: effectiveRhythm,
       ),
       pendingCount: isOpen ? pendingCount : (libraryPending[c.id] ?? 0),
@@ -151,7 +151,6 @@ class SchoolCalendarState extends Equatable {
     return null;
   }
 
-  /// Ce que montrent les vues, après légende, source et « à vérifier ».
   /// Les éléments de la source retenue (Tout | National | Interne) : les
   /// compteurs de la légende les suivent (CAL-I9).
   List<CalendarElement> get sourcedElements => [
@@ -161,10 +160,54 @@ class SchoolCalendarState extends Equatable {
         e,
   ];
 
+  /// Ce que montrent les vues, après légende, source et « à vérifier ».
   List<CalendarElement> get visibleElements => [
     for (final e in sourcedElements)
       if (!hiddenNatures.contains(e.nature) && (!verifyOnly || e.toVerify)) e,
   ];
+
+  /// Le jour de l'agenda : le jour choisi, sinon aujourd'hui dans le mois
+  /// affiché, sinon le premier jour de l'année dans ce mois.
+  DateTime? get agendaDay {
+    final shown = month;
+    final c = calendar;
+    if (shown == null || c == null) return null;
+    bool inMonth(DateTime d) => d.year == shown.year && d.month == shown.month;
+    if (selectedDay case final day? when inMonth(day)) return day;
+    final now = CalendarDays.of(today);
+    if (inMonth(now) && CalendarDays.within(now, c.startDate, c.endDate)) {
+      return now;
+    }
+    return inMonth(c.startDate) ? CalendarDays.of(c.startDate) : shown;
+  }
+
+  /// Les événements de l'école hors des bornes de l'année : le serveur
+  /// refuserait la publication (`CALENDAR_EVENTS_OUT_OF_YEAR`).
+  ///
+  /// Comme lui, on passe les remplacements devenus orphelins (aucune vue ne
+  /// les montre : on ne pourrait pas les corriger) et les ajouts refusés,
+  /// qu'il ne connaît pas.
+  List<CalendarElement> outOfYearOf(SchoolCalendar c) {
+    final records = [
+      for (final r in recordsOf(c))
+        if (!r.isRejectedCreation) r,
+    ];
+    final national = library.frameworkOf(c.yearLabel)?.items ?? const [];
+    return [
+      for (final e in resolveCalendarElements(
+        national: national,
+        events: records,
+        rhythm: null,
+      ))
+        if (!e.isNational &&
+            (!CalendarDays.within(e.startDate, c.startDate, c.endDate) ||
+                !CalendarDays.within(e.endDate, c.startDate, c.endDate)))
+          e,
+    ];
+  }
+
+  List<SchoolEventRecord> recordsOf(SchoolCalendar c) =>
+      c.yearLabel == openYear ? events : (libraryEvents[c.id] ?? const []);
 
   SchoolEventRecord? recordOf(String elementId) {
     for (final r in events) {

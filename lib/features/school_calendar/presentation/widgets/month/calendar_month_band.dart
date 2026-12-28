@@ -5,28 +5,23 @@ import 'package:school_app_flutter/core/theme/school_calendar_tones.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
-import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/helpers/calendar_labels.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/helpers/calendar_nature_style.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/helpers/month_layout.dart';
-import 'package:school_app_flutter/features/school_calendar/presentation/widgets/month/calendar_dashed_bar.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Une bande d'élément sur une semaine du mois (CAL-R4, maquette `CalBand`) :
 /// un élément national prend un fond doux de sa teinte, un liseré à gauche
 /// et un cadenas ; un élément de l'école, un fond blanc au contour en tirets.
-/// Un élément « à vérifier » porte un point ambre. En compact, un trait de
-/// 6 dp sans texte, plein ou en tirets — estompé pour une période.
+/// Un élément « à vérifier » porte un point ambre.
 class CalendarMonthBand extends StatelessWidget {
   final MonthBand band;
-  final bool compact;
   final bool pending;
   final VoidCallback? onTap;
 
   const CalendarMonthBand({
     super.key,
     required this.band,
-    required this.compact,
     required this.pending,
     this.onTap,
   });
@@ -36,25 +31,6 @@ class CalendarMonthBand extends StatelessWidget {
     final element = band.element;
     final tone = element.nature.tone;
     final national = element.isNational;
-    if (compact) {
-      final radius = _radius(AppDimensions.calendarBandCompactHeight / 2);
-      final trait = national
-          ? DecoratedBox(
-              decoration: BoxDecoration(color: tone.tone, borderRadius: radius),
-            )
-          : ClipRRect(
-              borderRadius: radius,
-              child: CalendarDashedBar(color: tone.tone),
-            );
-      return ExcludeSemantics(
-        child: Opacity(
-          opacity: element.nature == CalendarNature.period
-              ? AppDimensions.calendarCompactPeriodOpacity
-              : 1,
-          child: SizedBox.expand(child: trait),
-        ),
-      );
-    }
     final radius = _radius(AppDimensions.calendarBandRadius);
     final head = !band.continuesBefore;
     final label = Row(

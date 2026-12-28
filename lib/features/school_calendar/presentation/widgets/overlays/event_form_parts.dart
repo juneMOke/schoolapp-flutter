@@ -43,8 +43,8 @@ class EventFormMessages extends StatelessWidget {
               CalendarEventError.endBeforeStart =>
                 l10n.schoolCalendarErrorEndBeforeStart,
               CalendarEventError.outOfYear => l10n.schoolCalendarErrorOutOfYear(
-                CalendarLabels.day(context, yearStart),
-                CalendarLabels.day(context, yearEnd),
+                CalendarLabels.dayWithYear(context, yearStart),
+                CalendarLabels.dayWithYear(context, yearEnd),
               ),
               CalendarEventError.examOnHoliday =>
                 l10n.schoolCalendarErrorExamOnHoliday,

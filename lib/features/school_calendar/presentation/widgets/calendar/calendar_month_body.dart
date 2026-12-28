@@ -10,6 +10,7 @@ import 'package:school_app_flutter/features/school_calendar/presentation/bloc/sc
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/school_calendar_state.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/month/school_calendar_month_grid.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/calendar/calendar_month_side.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/widgets/calendar/calendar_month_slide.dart';
 
 /// La vue Mois : la grille et la liste du mois ou du jour touché (périodes
 /// comprises), à côté dès `sideBySideMin` reçus, dessous en deçà (A15).
@@ -42,8 +43,6 @@ class CalendarMonthBody extends StatelessWidget {
     ];
     return LayoutBuilder(
       builder: (context, constraints) {
-        final compact =
-            constraints.maxWidth < AppBreakpoints.calendarMonthCompactMax;
         final narrow =
             constraints.maxWidth < AppBreakpoints.calendarMonthNarrowMax;
         final side = constraints.maxWidth >= AppBreakpoints.sideBySideMin;
@@ -52,7 +51,6 @@ class CalendarMonthBody extends StatelessWidget {
           month: month.month,
           elements: visible,
           today: state.today,
-          compact: compact,
           narrow: narrow,
           selectedDay: day,
           pendingIds: {
@@ -60,8 +58,10 @@ class CalendarMonthBody extends StatelessWidget {
               if (r.isPending) r.element.id,
           },
           onElementTap: actions.openElement,
-          onDayTap: (tapped) => _onDay(tapped, compact),
+          onDayTap: _onDay,
+          canAdd: canWrite,
         );
+        final slide = CalendarMonthSlide(month: month, child: grid);
         final list = CalendarMonthSide(
           month: month,
           day: day,
@@ -78,7 +78,7 @@ class CalendarMonthBody extends StatelessWidget {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              grid,
+              slide,
               const SizedBox(height: AppSpacing.md),
               list,
             ],
@@ -87,23 +87,18 @@ class CalendarMonthBody extends StatelessWidget {
         return Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(child: grid),
+            Expanded(child: slide),
             const SizedBox(width: AppSpacing.md),
-            SizedBox(width: AppDimensions.calendarSideListWidth, child: list),
+            SizedBox(width: AppDimensions.agdYearSideWidth, child: list),
           ],
         );
       },
     );
   }
 
-  /// Compact : le jour se sélectionne (I7). Sinon (I6) : jour libre et droit
-  /// d'ajouter → O2 à cette date ; un seul élément → O1 ; plusieurs → la
-  /// liste montre ce jour.
-  void _onDay(DateTime day, bool compact) {
-    if (compact) {
-      cubit.selectDay(day);
-      return;
-    }
+  /// I6 : jour libre et droit d'ajouter → O2 à cette date ; un seul élément
+  /// → O1 ; plusieurs → la liste montre ce jour.
+  void _onDay(DateTime day) {
     final covering = [
       for (final e in visible)
         if (e.nature != CalendarNature.period && e.covers(day)) e,
