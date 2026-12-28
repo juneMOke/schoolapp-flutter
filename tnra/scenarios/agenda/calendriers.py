@@ -144,7 +144,7 @@ def ca11(a):
     # Le défaut de la revue : supprimer juste après avoir modifié.
     ouvrir(a, CALENDRIERS, f"Calendrier {SUIVANT}", annee=SUIVANT, vue="list")
     a.format((1440, 2600))
-    a.toucher("Interrogations de la P1", -1)
+    a.toucher("Interrogations de la P2", -1)
     a.toucher("Date vérifiée", -1)
     attend_base(a, lambda: internes(a, SUIVANT, si="e.to_verify"), "6", "éléments à vérifier")
     tout_parti(a)

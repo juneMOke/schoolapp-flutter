@@ -485,14 +485,17 @@ def et25(a):
 def et10(a):
     abandonner(a, A7)
     publiees, version, vues = cases(a, A7), tete(a, A7, "published_version"), seances(a, A7)
-    _, chez_lui = api("GET", "/schedule/my-timetable", role="enseignant")
+    en_cours = a.base(f"select id from academic_years where school_id = '{ecole()}' and is_current")
+    sien = f"/schedule/my-timetable?academicYearId={en_cours}"
+    code, chez_lui = api("GET", sien, role="enseignant")
+    a.verifie(code == 200, f"L'horaire de l'enseignant ne se lit pas : {code}")
     en_classe(a, A7)
     a.toucher("Modifier")
     montre(a, "Brouillon en cours · la version publiée reste en vigueur", "Cours à placer", "30/30 h")
     attend_base(a, lambda: cases(a, A7, "DRAFT"), publiees, "le brouillon, copie du publié")
     tout_parti(a)
     a.verifie((cases(a, A7), tete(a, A7, "published_version"), seances(a, A7)) == (publiees, version, vues), "La version publiée a bougé.")
-    a.verifie(api("GET", "/schedule/my-timetable", role="enseignant")[1] == chez_lui, "L'enseignant voit déjà le brouillon.")
+    a.verifie(api("GET", sien, role="enseignant") == (200, chez_lui), "L'enseignant voit déjà le brouillon.")
 
 
 @scene("A", "glisser : déplacer, échanger, retirer, reposer", PAGE, QUI, ecrit=True, ordre=71)

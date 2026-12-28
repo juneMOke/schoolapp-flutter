@@ -73,14 +73,21 @@ class ClassTimetableCubit extends Cubit<ClassTimetableState>
       if (report != null && !report.offline) {
         await coordinator?.pullSubset(kClassTimetableCalendarResources);
       }
-      final options = await reader.classOptions();
+      var options = await reader.classOptions();
+      PullRunReport? classes;
+      if (options.isEmpty && report != null && !report.offline) {
+        classes = await coordinator?.pullSubset(kClassTimetableClassResources);
+        options = await reader.classOptions();
+      }
       final cycles = await reader.cycles();
       final remembered = _opened ? null : await _memory?.read();
       // Rien n'est jamais descendu : une classe sans séance ne veut rien dire,
       // l'échec du tirage se montre.
       final unknown = options.isEmpty || !await reader.everPulled();
       if (isClosed) return;
-      final failure = unknown ? pullFailure(report) : null;
+      final failure = unknown
+          ? pullFailure(report) ?? pullFailure(classes)
+          : null;
       if (failure != null) {
         emit(
           state.copyWith(

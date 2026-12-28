@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/features/classes/data/repositories/offline/classroom_pull_repository_impl.dart';
+import 'package:school_app_flutter/features/enrollment/offline/data/repositories/enrollment_pull_repository_impl.dart';
 import 'package:school_app_flutter/features/schedule/data/sync/time_grids_pull_handler.dart';
 import 'package:school_app_flutter/features/schedule/data/timetable/timetable_pull_handlers.dart';
 import 'package:school_app_flutter/features/school_calendar/data/sync/calendar_pullers.dart';
@@ -18,4 +20,11 @@ const Set<String> kClassTimetableCalendarResources = {
   kCalendarFrameworkResource,
   kCalendarCalendarsResource,
   kCalendarEventsResource,
+};
+
+/// Les classes et leurs niveaux, tirés seulement s'ils manquent : à la première
+/// ouverture, les horaires arrivent parfois avant eux.
+const Set<String> kClassTimetableClassResources = {
+  EnrollmentPullRepositoryImpl.referentialResource,
+  kClassroomsResource,
 };

@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/classes/data/repositories/offline/classroom_pull_repository_impl.dart';
 import 'dart:typed_data';
 
 import 'package:dartz/dartz.dart';
@@ -257,6 +258,31 @@ void main() {
       when(() => reader.classOptions()).thenAnswer((_) async => const []);
       await cubit.load(pull: true);
       expect(cubit.state.status, ClassTimetableStatus.ready);
+    });
+
+    test('première ouverture : les horaires arrivés avant les classes, '
+        'l’écran va chercher les classes', () async {
+      final coordinator = _Coordinator();
+      var arrived = false;
+      var refused = true;
+      when(() => coordinator.pullSubset(any())).thenAnswer((i) async {
+        final asked = i.positionalArguments.single as Set<String>;
+        if (!asked.contains(kClassroomsResource)) return const PullRunReport();
+        if (refused) return const PullRunReport(failed: 1);
+        arrived = true;
+        return const PullRunReport();
+      });
+      when(
+        () => reader.classOptions(),
+      ).thenAnswer((_) async => arrived ? sampleClasses : const []);
+      final cubit = cubitOf(coordinator: coordinator);
+      await cubit.load(pull: true);
+      expect(cubit.state.status, ClassTimetableStatus.failure);
+
+      refused = false;
+      await cubit.load(pull: true);
+      expect(cubit.state.status, ClassTimetableStatus.ready);
+      expect(cubit.state.options, sampleClasses);
     });
 
     test('rien en local et tirage refusé : l’échec se dit, sinon la liste '

@@ -402,6 +402,7 @@ Future<String> _handle(String path, Map<String, String> q) async {
       GestureBinding.instance.handlePointerEvent(
         PointerHoverEvent(
           device: _mouse,
+          kind: PointerDeviceKind.mouse,
           position: _root.localToGlobal(Offset(d('x'), d('y'))),
         ),
       );
