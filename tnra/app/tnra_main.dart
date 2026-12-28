@@ -216,6 +216,37 @@ Map<String, Object?>? _claims(String? token) {
 String _r(Rect r) =>
     '${r.left.round()},${r.top.round()} ${r.width.round()}x${r.height.round()}';
 
+/// Un glisser, par petits pas : à la souris, ou au [finger] après un appui long.
+Future<void> _dragFrom(Offset from, Offset to, {required bool finger}) async {
+  final id = _pointer++;
+  final kind = finger ? PointerDeviceKind.touch : PointerDeviceKind.mouse;
+  final b = GestureBinding.instance;
+  var last = _root.localToGlobal(from);
+  b.handlePointerEvent(
+    PointerDownEvent(pointer: id, position: last, device: _mouse, kind: kind),
+  );
+  await Future<void>.delayed(Duration(milliseconds: finger ? 800 : 80));
+  const steps = 12;
+  for (var i = 1; i <= steps; i++) {
+    final next = _root.localToGlobal(Offset.lerp(from, to, i / steps)!);
+    b.handlePointerEvent(
+      PointerMoveEvent(
+        pointer: id,
+        position: next,
+        delta: next - last,
+        device: _mouse,
+        kind: kind,
+      ),
+    );
+    last = next;
+    await Future<void>.delayed(const Duration(milliseconds: 40));
+  }
+  b.handlePointerEvent(
+    PointerUpEvent(pointer: id, position: last, device: _mouse, kind: kind),
+  );
+  await Future<void>.delayed(const Duration(milliseconds: 500));
+}
+
 Future<String> _handle(String path, Map<String, String> q) async {
   double d(String k, [double v = 0]) => double.tryParse(q[k] ?? '') ?? v;
   switch (path) {
@@ -292,6 +323,13 @@ Future<String> _handle(String path, Map<String, String> q) async {
         ).center,
       );
       return 'tap ${_r(h.rect)} (${hits.length} trouvés)';
+    case '/glisser':
+      await _dragFrom(
+        Offset(d('x'), d('y')),
+        Offset(d('x2'), d('y2')),
+        finger: q['doigt'] == '1',
+      );
+      return 'ok';
     case '/type':
       final fields = [
         for (final e in _all())

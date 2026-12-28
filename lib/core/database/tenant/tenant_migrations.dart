@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/database/schema/classroom_attendance_offline_schema.dart';
 import 'package:school_app_flutter/core/database/schema/treasury_snapshots_schema.dart';
 import 'package:school_app_flutter/core/database/schema/boutique_offline_schema.dart';
 import 'package:school_app_flutter/core/database/schema/receipt_book_schema.dart';
@@ -35,6 +36,7 @@ import 'package:school_app_flutter/core/database/schema/student_attendance_v2_sc
 import 'package:school_app_flutter/core/database/schema/student_photo_schema.dart';
 import 'package:school_app_flutter/core/database/schema/ticket_print_jobs_schema.dart';
 import 'package:school_app_flutter/core/database/schema/class_timetable_schema.dart';
+import 'package:school_app_flutter/core/database/schema/classroom_movement_schema.dart';
 import 'package:school_app_flutter/core/database/schema/school_calendar_schema.dart';
 import 'package:school_app_flutter/core/database/schema/treasury_schema.dart';
 import 'package:school_app_flutter/core/database/table_schema.dart';
@@ -414,6 +416,53 @@ Future<void> migrateTenantDatabase(
       hrAbsenceRetentionsTable,
       staffAttendanceDocumentsTable,
     ]);
+  }
+  // v216 : palier de l'appareil.
+  if (upTo(217)) {
+    await _classesV2(db);
+  }
+}
+
+/// v217 — Classes v2 : les mouvements d'un niveau, et ce que le membre et la
+/// classe portent de plus. Les deux flux oublient leur curseur : ils se
+/// re-tirent en entier et les champs neufs arrivent sur les lignes déjà là.
+Future<void> _classesV2(DatabaseExecutor db) async {
+  await _createTables(db, classroomMovementTables);
+  const members = 'ref_classroom_members';
+  for (final column in const [
+    'placement',
+    'annual_matriculation_number',
+    'movement_id',
+  ]) {
+    await _addColumnIfTable(db, members, column);
+  }
+  await _addColumnIfTable(db, members, 'placed_at', type: 'INTEGER');
+  await _addColumnIfTable(db, 'classroom_transfers', 'movement_id');
+  await _addColumnIfTable(db, 'ref_classrooms', 'teacher_sex');
+  Future<bool> exists(String table) async =>
+      (await db.rawQuery('PRAGMA table_info($table)')).isNotEmpty;
+  if (await exists(members)) {
+    await db.execute(_ifNotExists(kRefMembersStudentIndexSql));
+  }
+  // Un transfert v1 refusé restait « en attente » pour toujours et masquait la
+  // vraie classe : seuls ceux que la file porte encore attendent.
+  if (await exists('classroom_transfers') && await exists('outbox')) {
+    await db.execute(
+      "DELETE FROM classroom_transfers WHERE sync_status <> 'SYNCED' "
+      'AND movement_id IS NULL AND id NOT IN (SELECT aggregate_id FROM outbox '
+      "WHERE status = 'PENDING' AND aggregate_id IS NOT NULL)",
+    );
+  }
+  // Le curseur seul : `synced_at` dit que l'effectif est déjà descendu, et les
+  // statistiques de présence s'y fient hors ligne.
+  if (await exists('sync_meta')) {
+    await db.execute(
+      'UPDATE sync_meta SET cursor = NULL WHERE '
+      "resource IN ('classrooms', 'classroom_members') "
+      "OR resource LIKE 'classrooms@%' OR resource LIKE 'classrooms:%' "
+      "OR resource LIKE 'classroom_members@%' "
+      "OR resource LIKE 'classroom_members:%'",
+    );
   }
 }
 

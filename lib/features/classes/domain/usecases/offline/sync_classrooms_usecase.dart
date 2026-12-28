@@ -1,4 +1,5 @@
 import 'package:school_app_flutter/core/offline/pull_coordinator.dart';
+import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_puller.dart';
 import 'package:school_app_flutter/features/classes/data/repositories/offline/classroom_member_pull_repository_impl.dart';
 import 'package:school_app_flutter/features/classes/data/repositories/offline/classroom_pull_repository_impl.dart';
 
@@ -45,9 +46,16 @@ class SyncClassroomsUseCase {
     kClassroomMembersResource,
   };
 
+  /// L'historique des répartitions descend avec, sans compter dans le bilan :
+  /// son absence ne rend pas l'effectif faux.
+  static const Set<String> requested = {
+    ...resources,
+    kClassroomMovementsResource,
+  };
+
   final PullCoordinator _coordinator;
 
   const SyncClassroomsUseCase(this._coordinator);
 
-  Future<PullRunReport> call() => _coordinator.pullSubset(resources);
+  Future<PullRunReport> call() => _coordinator.pullSubset(requested);
 }

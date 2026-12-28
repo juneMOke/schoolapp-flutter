@@ -37,12 +37,11 @@ class BiToneSectionCard extends StatelessWidget {
   /// ⚠️ Le filet bas reste **neutre**, même sur une carte teintée.
   ///
   /// Le faire suivre [borderColor] serait plus cohérent — un séparateur gris
-  /// entre un en-tête pâle et un corps coloré se remarque. Mais **sept
+  /// entre un en-tête pâle et un corps coloré se remarque. Mais **cinq
   /// appelants déclarent déjà un `borderColor`** sans rien demander de tel :
-  /// `classes_organisation_split_states`, `..._pending_distribution_card`,
   /// `facturation_detail_page`, `facturation_create_payment_page`,
   /// `first_registration_search_form` et `status_badge`. Le changement aurait
-  /// donc retouché l'en-tête de sept écrans au passage.
+  /// donc retouché l'en-tête de cinq écrans au passage.
   ///
   /// La règle de ce chantier prime : un composant partagé ne change pas de
   /// rendu par défaut. Si la cohérence du filet devient gênante, elle se

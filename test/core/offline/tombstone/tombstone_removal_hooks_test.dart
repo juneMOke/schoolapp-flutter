@@ -58,6 +58,13 @@ void main() {
     expect(called, isEmpty);
   });
 
+  test('une ligne absente prévient qui l’a mise de côté', () async {
+    hooks.addMissing('finance_payments', (id) async => called.add('côté $id'));
+    await givenPayment('pay-1');
+    await dao.apply([removal('pay-1'), removal('pay-x')]);
+    expect(called, ['pay-1', 'côté pay-x']);
+  });
+
   test('un crochet qui échoue n\'arrête pas le retrait', () async {
     hooks.add('finance_payments', (_) async => throw StateError('disque'));
     await givenPayment('pay-1');

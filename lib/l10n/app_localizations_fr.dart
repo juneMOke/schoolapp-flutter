@@ -1080,261 +1080,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get subMenuBoutiqueTill => 'Point de vente';
 
   @override
-  String get subMenuOrganization => 'Composition\ndes classes';
+  String get subMenuOrganization => 'Répartition\ndes élèves';
 
   @override
   String get classesOrganisationHeroTitle => 'Composition des classes';
-
-  @override
-  String get classesOrganisationHeroSubtitle =>
-      'Repartissez les élèves d\'un niveau en sous-classes (ex. 1ere année A, 1ere année B, 1ere année C) et visualisez la liste des élèves par sous-classe.';
-
-  @override
-  String get classesOrganisationSearchTitle =>
-      'Sélection du niveau à organiser';
-
-  @override
-  String classesOrganisationHeaderEyebrow(String schoolYear) {
-    return 'Composition des classes · Année $schoolYear';
-  }
-
-  @override
-  String get classesOrganisationLevelPlaceholder =>
-      'Choisissez d\'abord un cycle';
-
-  @override
-  String get classesOrganisationSearchHint =>
-      'Sélectionnez le cycle et le niveau à organiser, puis lancez la recherche pour afficher la répartition actuelle ou préparer la distribution en sous-classes.';
-
-  @override
-  String get classesOrganisationClassroomFieldLabel => 'Sous-classe';
-
-  @override
-  String get classesOrganisationDistributionLabel => 'Critère de répartition';
-
-  @override
-  String get classesOrganisationDistributionByGender => 'Répartition par genre';
-
-  @override
-  String get classesOrganisationDistributionByPercentage =>
-      'Répartition par moyenne';
-
-  @override
-  String get classesOrganisationDistributeByGenderAction =>
-      'Lancer la répartition par genre';
-
-  @override
-  String get classesOrganisationDistributeOfflineHint =>
-      'Vous semblez hors-ligne. Une connexion est nécessaire pour lancer la répartition.';
-
-  @override
-  String get classesOrganisationDistributeLoadErrorHint =>
-      'Impossible de calculer l\'effectif à répartir pour le moment. Réessayez plus tard.';
-
-  @override
-  String get classesDistributionResultEyebrow => 'Répartition par genre';
-
-  @override
-  String get classesDistributionProcessingTitle => 'Répartition en cours…';
-
-  @override
-  String get classesDistributionSuccessTitle => 'Répartition réussie';
-
-  @override
-  String get classesDistributionSuccessSubtitle =>
-      'Les élèves ont été répartis de façon équilibrée par genre.';
-
-  @override
-  String get classesDistributionRecapTitle => 'Effectif par classe';
-
-  @override
-  String classesDistributionClassHeadcount(int count) {
-    return '$count élèves';
-  }
-
-  @override
-  String get classesDistributionErrorTitle => 'Échec de la répartition';
-
-  @override
-  String get classesDistributionErrorMessage =>
-      'Les classes sont restées intactes. Vous pouvez réessayer.';
-
-  @override
-  String get classesDistributionRetry => 'Réessayer';
-
-  @override
-  String get classesDistributionClose => 'Fermer';
-
-  @override
-  String get classesDistributionKpiHeadcount => 'Effectif';
-
-  @override
-  String get classesDistributionKpiClasses => 'Classes';
-
-  @override
-  String get classesDistributionKpiBoys => 'Garçons';
-
-  @override
-  String get classesDistributionKpiGirls => 'Filles';
-
-  @override
-  String get classesDistributionViewGrid => 'Grille';
-
-  @override
-  String get classesDistributionViewList => 'Liste';
-
-  @override
-  String classesDistributionClassLabel(String code) {
-    return 'Classe $code';
-  }
-
-  @override
-  String classesDistributionClassCapacity(int count, int capacity) {
-    return '$count élèves · capacité $capacity';
-  }
-
-  @override
-  String get classesDistributionCapacityFull => 'complet';
-
-  @override
-  String get classesOrganisationDistributionSuccess =>
-      'Répartition terminée avec succès.';
-
-  @override
-  String get classesOrganisationSplitInfo =>
-      'Mode sous-classes actif : affichage par sous-classe avec effectifs et statistiques.';
-
-  @override
-  String get classesOrganisationNonSplitInfo =>
-      'Mode classe unique actif : liste des élèves du niveau sélectionné.';
-
-  @override
-  String get classesOrganisationLoadingTitle => 'Chargement des classes…';
-
-  @override
-  String get classesOrganisationEmptyTitle => 'Aucun élève à répartir';
-
-  @override
-  String get classesOrganisationEmptyInvite =>
-      'Inscrivez des élèves dans ce niveau pour lancer la répartition.';
-
-  @override
-  String get classesOrganisationOverviewErrorTitle => 'Chargement impossible';
-
-  @override
-  String get classesOrganisationTransferDialogTitle => 'Transférer l\'élève';
-
-  @override
-  String get classesReassignCurrentClassState => 'Classe actuelle';
-
-  @override
-  String get classesReassignUnassignedState => 'Non réparti';
-
-  @override
-  String get classesReassignCurrentBadge => 'Actuelle';
-
-  @override
-  String get classesReassignFullBadge => 'Complet';
-
-  @override
-  String classesReassignOptionStats(int eff, int cap, int boys, int girls) {
-    return '$eff/$cap · G $boys · F $girls';
-  }
-
-  @override
-  String get classesOrganisationTransferAction => 'Transférer';
-
-  @override
-  String get classesOrganisationTransferInProgress => 'Transfert en cours...';
-
-  @override
-  String get classesOrganisationTransferQueued =>
-      'Transfert enregistré — en attente de synchronisation.';
-
-  @override
-  String get classesOrganisationTransferPendingBadge => 'En attente';
-
-  @override
-  String get classesOrganisationTransferNoTarget =>
-      'Aucune sous-classe de destination disponible.';
-
-  @override
-  String get classesOrganisationSelectCycleAndLevelTitle =>
-      'Sélectionnez un cycle et un niveau';
-
-  @override
-  String get classesOrganisationSelectCycleAndLevelSubtitle =>
-      'Commencez par choisir un cycle, puis un niveau pour afficher la composition des classes.';
-
-  @override
-  String get classesOrganisationSelectLevelTitle => 'Sélectionnez un niveau';
-
-  @override
-  String classesOrganisationSelectLevelSubtitle(String cycleName) {
-    return 'Choisissez maintenant un niveau dans le cycle $cycleName.';
-  }
-
-  @override
-  String get classesOrganisationPendingTitle => 'Niveau pas encore réparti';
-
-  @override
-  String classesOrganisationPendingMessage(int count, String levelName) {
-    return 'Les $count élèves de $levelName ne sont rattachés à aucune classe. La répartition automatique équilibre les classes par genre.';
-  }
-
-  @override
-  String classesOrganisationPendingStudentsToDistribute(int count) {
-    return '$count élèves à répartir';
-  }
-
-  @override
-  String classesOrganisationGenderBoysPill(int count) {
-    return 'G · $count';
-  }
-
-  @override
-  String classesOrganisationGenderGirlsPill(int count) {
-    return 'F · $count';
-  }
-
-  @override
-  String get classesOrganisationUnassignedTitle => 'Élèves non répartis';
-
-  @override
-  String get classesOrganisationUnassignedSubtitle =>
-      'Nouveaux arrivants, transferts annulés…';
-
-  @override
-  String get classesOrganisationUnassignedBadge => 'À affecter';
-
-  @override
-  String get classesOrganisationNoMembers => 'Aucun élève dans cette classe.';
-
-  @override
-  String get classesOrganisationAssignAction => 'Affecter';
-
-  @override
-  String get classesOrganisationAssignDialogTitle => 'Affecter l\'élève';
-
-  @override
-  String get classesOrganisationAssignSuccess => 'Élève affecté à la classe.';
-
-  @override
-  String get classesOrganisationAssignRejected =>
-      'Affectation refusée : cet élève est déjà dans une classe, ou son inscription n\'est pas sur ce niveau. Actualisez la liste.';
-
-  @override
-  String get classesOrganisationAssignNotFound =>
-      'Classe ou inscription introuvable. Actualisez la liste.';
-
-  @override
-  String classesOrganisationLoadingClassroomsCount(int count) {
-    return 'Chargement des membres de $count sous-classes...';
-  }
-
-  @override
-  String get classesOrganisationStudentDetailSoon =>
-      'Le détail élève sera disponible au prochain lot.';
 
   @override
   String get classesOrganisationErrorNetwork =>
@@ -1402,10 +1151,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Choisissez un niveau, ou renseignez l\'identité complète d\'un élève, pour afficher des résultats.';
 
   @override
-  String get classesListNoMatchTitle =>
-      'Aucun élève ne correspond aux critères';
-
-  @override
   String get classesListNoMatchMessage =>
       'Essayez d\'élargir vos filtres ou de modifier votre recherche.';
 
@@ -1420,19 +1165,8 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get classesListClassroomChipLabel => 'Classe';
-
-  @override
   String get classesListLoadingClassroomMembers =>
       'Chargement des membres de la classe...';
-
-  @override
-  String get classesListClassroomEmptyMessage =>
-      'Aucun élève n\'est actuellement affecté à cette classe.';
-
-  @override
-  String get classesListClassroomFilteredEmptyMessage =>
-      'Aucun élève de cette classe ne correspond aux filtres saisis.';
 
   @override
   String get classesListStudentDetailSoon =>
@@ -1453,7 +1187,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get classesListCopyCsv => 'Copier en CSV';
 
   @override
-  String get subMenuClassesList => 'Listes de classe';
+  String get subMenuClassesList => 'Listes d\'élèves';
 
   @override
   String get subMenuAttendance => 'Présences';
@@ -2767,7 +2501,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get accueilModuleClassesDescription =>
-      'Composition des classes et liste des élèves par cycle.';
+      'Répartition des élèves et listes par cycle.';
 
   @override
   String get accueilModuleCoursDescription =>
@@ -7140,10 +6874,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get attendanceEmptyStudentsDescription =>
-      'Cette classe ne contient encore aucun élève. Ajoutez des élèves depuis la Composition des classes pour pouvoir faire l\'appel.';
+      'Cette classe ne contient encore aucun élève. Ajoutez des élèves depuis la Répartition des élèves pour pouvoir faire l\'appel.';
 
   @override
-  String get attendanceEmptyOpenComposition => 'Ouvrir la Composition';
+  String get attendanceEmptyOpenComposition => 'Ouvrir la Répartition';
 
   @override
   String get attendanceDateTooltip => 'Choisir la date des présences';
@@ -7926,7 +7660,1456 @@ class AppLocalizationsFr extends AppLocalizations {
   String get syncAggregateEvaluation => 'Évaluation';
 
   @override
+  String get clsRepOvertitle => 'Classes';
+
+  @override
+  String get clsRepTitle => 'Répartition des élèves';
+
+  @override
+  String get clsRepIntro =>
+      'À l\'inscription, un élève rejoint un niveau. Ici, vous placez les élèves de chaque niveau dans ses classes, en équilibrant filles et garçons.';
+
+  @override
+  String clsRepCriterionYear(String year) {
+    return 'Critère : équilibre filles / garçons · Année $year';
+  }
+
+  @override
+  String get clsRepCriterion => 'Critère : équilibre filles / garçons';
+
+  @override
+  String get clsRepTileUnplaced => 'Élèves à placer';
+
+  @override
+  String get clsRepTileUnplacedSome => 'sans classe pour l\'instant';
+
+  @override
+  String get clsRepTileUnplacedNone => 'tout le monde a sa classe';
+
+  @override
+  String get clsRepTileToTreat => 'Niveaux à traiter';
+
+  @override
+  String get clsRepTileToTreatDetail => 'à répartir ou rééquilibrer';
+
+  @override
+  String get clsRepTileDistributed => 'Répartis';
+
+  @override
+  String get clsRepTileDistributedDetail => 'niveaux à plusieurs classes';
+
+  @override
+  String get clsRepTileSingle => 'Classe unique';
+
+  @override
+  String get clsRepTileSingleDetail => 'affectation automatique';
+
+  @override
+  String clsRepTileSemantics(String label, String value, String detail) {
+    return '$label : $value, $detail. Filtrer les niveaux';
+  }
+
+  @override
+  String get clsRepLevels => 'Niveaux';
+
+  @override
+  String get clsRepLevelsHint =>
+      'Touchez un niveau pour répartir ses élèves ou ajuster ses classes';
+
+  @override
+  String get clsRepLevelsOwnHint => 'Vous voyez les classes où vous enseignez';
+
+  @override
+  String get clsRepLevelsReadHint => 'Touchez un niveau pour voir ses classes';
+
+  @override
+  String get clsRepFilterToTreat => 'À traiter';
+
+  @override
+  String get clsRepFilterDistributed => 'Répartis';
+
+  @override
+  String get clsRepFilterSingle => 'Classe unique';
+
+  @override
+  String get clsRepFilterAll => 'Tous';
+
+  @override
+  String get clsRepFilterEmptyToTreat => 'Rien à traiter';
+
+  @override
+  String get clsRepFilterEmpty => 'Aucun niveau dans ce filtre';
+
+  @override
+  String get clsRepShowAll => 'Voir tous les niveaux';
+
+  @override
+  String clsRepLevelMeta(String cycle, int students, int classes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      students,
+      locale: localeName,
+      other: '$students élèves',
+      one: '1 élève',
+      zero: 'aucun élève',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      classes,
+      locale: localeName,
+      other: '$classes classes',
+      one: '1 classe',
+      zero: 'aucune classe',
+    );
+    return '$cycle · $_temp0 · $_temp1';
+  }
+
+  @override
+  String get clsRepStatusToDistribute => 'À répartir';
+
+  @override
+  String get clsRepStatusNewcomers => 'Nouveaux à placer';
+
+  @override
+  String get clsRepStatusBalanced => 'Réparti · équilibré';
+
+  @override
+  String clsRepStatusUneven(int n) {
+    return 'Réparti · écart de $n';
+  }
+
+  @override
+  String get clsRepStatusSingle => 'Classe unique';
+
+  @override
+  String get clsRepStatusNoClass => 'Aucune classe';
+
+  @override
+  String clsRepUnplaced(int n) {
+    return '$n sans classe';
+  }
+
+  @override
+  String clsRepNewToPlace(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '+ $n inscrits à placer',
+      one: '+ 1 inscrit à placer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsRepSingleHint => 'Inscrits automatiquement dans la classe';
+
+  @override
+  String get clsRepHumanities => 'Humanités';
+
+  @override
+  String clsRepSplitSemantics(int girls, int boys) {
+    String _temp0 = intl.Intl.pluralLogic(
+      girls,
+      locale: localeName,
+      other: '$girls filles',
+      one: '1 fille',
+      zero: 'aucune fille',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      boys,
+      locale: localeName,
+      other: '$boys garçons',
+      one: '1 garçon',
+      zero: 'aucun garçon',
+    );
+    return '$_temp0, $_temp1';
+  }
+
+  @override
+  String clsRepGirls(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n filles',
+      one: '1 fille',
+      zero: '0 fille',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String clsRepBoys(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n garçons',
+      one: '1 garçon',
+      zero: '0 garçon',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String clsRepGirlsShort(int n) {
+    return '$n F';
+  }
+
+  @override
+  String clsRepBoysShort(int n) {
+    return '$n G';
+  }
+
+  @override
+  String clsRepOthersShort(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n autres',
+      one: '1 autre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsRepGenderGirl => 'Fille';
+
+  @override
+  String get clsRepGenderBoy => 'Garçon';
+
+  @override
+  String get clsRepGenderOther => 'Sexe non précisé';
+
+  @override
+  String get clsRepBack => 'Retour aux niveaux';
+
+  @override
+  String get clsRepPhraseToDistribute =>
+      'Ces élèves sont inscrits au niveau mais pas encore dans une classe.';
+
+  @override
+  String get clsRepPhraseDrag =>
+      'Glissez un élève d\'une classe à l\'autre, ou utilisez le bouton de transfert.';
+
+  @override
+  String get clsRepPhraseButton =>
+      'Utilisez le bouton de transfert pour changer un élève de classe.';
+
+  @override
+  String get clsRepPhraseSingle =>
+      'Ce niveau n\'a qu\'une classe : chaque élève inscrit y est placé automatiquement.';
+
+  @override
+  String get clsRepPhraseSingleTray =>
+      'Ce niveau n\'a qu\'une classe. Des élèves inscrits n\'y sont pas encore placés.';
+
+  @override
+  String get clsRepPhraseNoClass =>
+      'Des élèves sont inscrits, mais aucune classe n\'est ouverte pour ce niveau.';
+
+  @override
+  String get clsRepTileStudents => 'Élèves';
+
+  @override
+  String get clsRepTileStudentsDetail => 'inscrits au niveau';
+
+  @override
+  String clsRepTileSuspended(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n désactivés hors effectif',
+      one: '1 désactivé hors effectif',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsRepTileGirls => 'Filles';
+
+  @override
+  String get clsRepTileBoys => 'Garçons';
+
+  @override
+  String clsRepPercent(int n) {
+    return '$n %';
+  }
+
+  @override
+  String get clsRepTileClasses => 'Classes';
+
+  @override
+  String clsRepTileClassesEach(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n élèves',
+      one: '1 élève',
+      zero: '0 élève',
+    );
+    return '≈ $_temp0 chacune';
+  }
+
+  @override
+  String get clsRepTileClassesAuto => 'affectation automatique';
+
+  @override
+  String get clsRepTileClassesNone => 'à créer dans Configuration';
+
+  @override
+  String get clsRepSearch => 'Chercher un élève du niveau';
+
+  @override
+  String get clsRepSearchClear => 'Effacer la recherche';
+
+  @override
+  String get clsRepSearchNone => 'Aucun élève ne correspond.';
+
+  @override
+  String clsRepHistoryButton(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Historique ($n)',
+      zero: 'Historique',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsRepRebalance => 'Rééquilibrer';
+
+  @override
+  String clsRepToPlaceTitle(int students, int classes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      students,
+      locale: localeName,
+      other: '$students élèves',
+      one: '1 élève',
+      zero: 'Aucun élève',
+    );
+    return '$_temp0 à répartir dans $classes classes';
+  }
+
+  @override
+  String get clsRepToPlaceText =>
+      'Chaque classe recevra autant de filles et de garçons que possible. Vous verrez le résultat avant de l\'appliquer.';
+
+  @override
+  String clsRepApprox(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n élèves',
+      one: '1 élève',
+      zero: '0 élève',
+    );
+    return '≈ $_temp0';
+  }
+
+  @override
+  String get clsRepPreviewAction => 'Voir l\'aperçu de la répartition';
+
+  @override
+  String get clsRepComputing => 'Calcul de la répartition…';
+
+  @override
+  String clsRepComputingDetail(int n) {
+    return 'Équilibrage des filles et des garçons entre les $n classes';
+  }
+
+  @override
+  String clsRepPreviewNotice(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n élèves',
+      one: '1 élève',
+      zero: 'aucun',
+    );
+    return 'Aperçu : rien n\'est encore enregistré. Écart maximal entre classes : $_temp0.';
+  }
+
+  @override
+  String get clsRepPlanChanged =>
+      'Les élèves du niveau ont changé : le calcul a été refait. Vérifiez-le avant de l\'appliquer.';
+
+  @override
+  String get clsRepPlanClosed =>
+      'Les élèves du niveau ont changé : ce calcul n\'a plus lieu d\'être. Rien n\'a été enregistré.';
+
+  @override
+  String get clsRepCancel => 'Annuler';
+
+  @override
+  String get clsRepUndo => 'Annuler';
+
+  @override
+  String get clsRepClose => 'Fermer';
+
+  @override
+  String get clsRepApply => 'Appliquer la répartition';
+
+  @override
+  String clsRepApplied(int students, int classes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      students,
+      locale: localeName,
+      other: '$students élèves placés',
+      one: '1 élève placé',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      classes,
+      locale: localeName,
+      other: '$classes classes',
+      one: '1 classe',
+    );
+    return 'Répartition appliquée : $_temp0 dans $_temp1';
+  }
+
+  @override
+  String get clsRepNewStudent => 'Nouvel inscrit';
+
+  @override
+  String get clsRepByHand => 'Placé à la main';
+
+  @override
+  String get clsRepPending => 'en attente d\'envoi';
+
+  @override
+  String clsRepSuspendedSince(String date) {
+    return 'Désactivé depuis le $date';
+  }
+
+  @override
+  String get clsRepTransfer => 'Transférer dans une autre classe';
+
+  @override
+  String clsRepTransferOf(String name) {
+    return 'Transférer $name dans une autre classe';
+  }
+
+  @override
+  String get clsRepTransferSuspended =>
+      'Un élève désactivé ne change pas de classe. Réactivez-le d\'abord.';
+
+  @override
+  String get clsRepSuspend => 'Désactiver temporairement';
+
+  @override
+  String clsRepSuspendOf(String name) {
+    return 'Désactiver temporairement $name';
+  }
+
+  @override
+  String get clsRepReactivate => 'Réactiver';
+
+  @override
+  String clsRepReactivateOf(String name) {
+    return 'Réactiver $name';
+  }
+
+  @override
+  String clsRepDropHere(String load) {
+    return 'Déposer ici · $load après';
+  }
+
+  @override
+  String get clsRepClassEmpty => 'Aucun élève dans cette classe.';
+
+  @override
+  String clsRepClassSemantics(String name, int n, String split) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n élèves',
+      one: '1 élève',
+      zero: 'aucun élève',
+    );
+    return '$name, $_temp0, $split';
+  }
+
+  @override
+  String clsRepDeviation(String n) {
+    return '$n par rapport à une répartition égale';
+  }
+
+  @override
+  String get clsRepTransferTitle => 'Transférer un élève';
+
+  @override
+  String get clsRepPlaceTitle => 'Placer un élève';
+
+  @override
+  String clsRepTransferIn(String name) {
+    return 'Actuellement en $name. L\'effet sur l\'équilibre de chaque classe est indiqué.';
+  }
+
+  @override
+  String get clsRepPlaceIn =>
+      'Choisissez la classe. L\'effet sur l\'équilibre de chaque classe est indiqué.';
+
+  @override
+  String get clsRepRecommended => 'Recommandée';
+
+  @override
+  String clsRepAfterMove(String load) {
+    return '→ $load';
+  }
+
+  @override
+  String clsRepChoiceSemantics(
+    String name,
+    String before,
+    String after,
+    String recommended,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(recommended, {
+      'yes': '. Recommandée',
+      'other': '',
+    });
+    return '$name, $before ; après : $after$_temp0';
+  }
+
+  @override
+  String clsRepTransferred(String gender, String student, String name) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': '$student transférée en $name',
+      'other': '$student transféré en $name',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String clsRepPlaced(String gender, String student, String name) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': '$student placée en $name',
+      'other': '$student placé en $name',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String clsRepTrayTitle(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n élèves à placer',
+      one: '1 élève à placer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsRepTrayText =>
+      'Inscrits après la répartition. Glissez-les dans une classe ou laissez Eteelo choisir.';
+
+  @override
+  String get clsRepTrayTextNarrow =>
+      'Inscrits après la répartition. Placez-les un par un ou laissez Eteelo choisir.';
+
+  @override
+  String get clsRepTrayTextSingle => 'Pas encore placés dans la classe.';
+
+  @override
+  String get clsRepPlaceAll => 'Placer automatiquement';
+
+  @override
+  String get clsRepPlace => 'Placer';
+
+  @override
+  String clsRepPlaceOf(String name) {
+    return 'Placer $name';
+  }
+
+  @override
+  String clsRepPlacedAll(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n nouveaux inscrits placés automatiquement',
+      one: '1 nouvel inscrit placé automatiquement',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsRepRebalanceTitle => 'Rééquilibrer le niveau';
+
+  @override
+  String clsRepRebalanceCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n transferts suffisent',
+      one: '1 transfert suffit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsRepRebalanceText =>
+      'Seuls ces élèves changent de classe ; tous les autres restent où ils sont. Les élèves placés à la main sont déplacés en dernier recours.';
+
+  @override
+  String get clsRepRebalanceNone => 'Déjà au mieux';
+
+  @override
+  String get clsRepRebalanceNoneText =>
+      'Aucun transfert ne peut améliorer l\'équilibre filles / garçons de ce niveau.';
+
+  @override
+  String clsRepRebalanceApply(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Appliquer les $n transferts',
+      one: 'Appliquer le transfert',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String clsRepRebalanced(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Rééquilibrage : $n transferts',
+      one: 'Rééquilibrage : 1 transfert',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String clsRepRebalanceMove(String name, String from, String to) {
+    return '$name : de $from à $to';
+  }
+
+  @override
+  String get clsRepHistoryTitle => 'Historique du niveau';
+
+  @override
+  String get clsRepHistoryHead => 'Mouvements';
+
+  @override
+  String get clsRepHistoryEmpty => 'Aucun mouvement pour l\'instant.';
+
+  @override
+  String get clsRepHistoryError =>
+      'L\'historique n\'a pas pu être lu sur cet appareil.';
+
+  @override
+  String clsRepHistoryDistribution(int students, int classes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      students,
+      locale: localeName,
+      other: '$students élèves',
+      one: '1 élève',
+      zero: 'aucun élève',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      classes,
+      locale: localeName,
+      other: '$classes classes',
+      one: '1 classe',
+      zero: 'aucune classe',
+    );
+    return 'Répartition par genre appliquée · $_temp0 dans $_temp1';
+  }
+
+  @override
+  String clsRepHistoryUndo(String text) {
+    return 'Annulé : $text';
+  }
+
+  @override
+  String get clsRepHistoryUndoUnknown => 'Un mouvement annulé';
+
+  @override
+  String get clsRepHistoryStudentGone => 'Un élève';
+
+  @override
+  String get clsRepHistoryClassGone => 'une autre classe';
+
+  @override
+  String clsRepHistoryMeta(String date, String author) {
+    String _temp0 = intl.Intl.selectLogic(author, {
+      'none': '',
+      'other': ' · $author',
+    });
+    return '$date$_temp0';
+  }
+
+  @override
+  String clsRepHistoryAuthor(String name, String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'none': '',
+      'DIRECTOR': ' (direction)',
+      'SECRETARY': ' (secrétariat)',
+      'ACADEMIC_ADMIN': ' (préfecture)',
+      'ACCOUNTANT': ' (comptabilité)',
+      'SUPER_ADMIN': ' (équipe ETEELO)',
+      'other': '',
+    });
+    return '$name$_temp0';
+  }
+
+  @override
+  String get clsRepHistoryPending => 'En attente d\'envoi';
+
+  @override
+  String clsRepHistoryRefused(String reason) {
+    return 'Refusé par le serveur : $reason';
+  }
+
+  @override
+  String get clsRepHistoryReverted => 'Annulé depuis';
+
+  @override
+  String clsRepHistorySkipped(int n, String reason) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n élèves laissés où ils étaient : $reason',
+      one: '1 élève laissé où il était : $reason',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String clsRepSkipReason(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'ALREADY_PLACED': 'déjà placé entre-temps',
+      'SUPERSEDED': 'un geste plus récent a décidé',
+      'MOVED_SINCE': 'a changé de classe entre-temps',
+      'STUDENT_SUSPENDED': 'désactivé',
+      'NOT_ENROLLED': 'inscription annulée ou pas encore confirmée',
+      'LEVEL_CHANGED': 'passé à un autre niveau',
+      'ALREADY_THERE': 'déjà dans cette classe',
+      'ENROLLMENT_REFUSED': 'inscription refusée',
+      'other': 'le serveur ne l\'a pas déplacé',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String clsRepServerRefusal(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'MOVEMENT_ID_CONFLICT':
+          'ce mouvement a déjà été enregistré avec un autre contenu',
+      'UNKNOWN_CLASSROOM': 'une des classes n\'existe plus',
+      'LEVEL_MISMATCH': 'une des classes n\'est pas de ce niveau',
+      'INVALID_MOVEMENT': 'le mouvement est incomplet',
+      'TOO_MANY_MOVES': 'plus de 500 élèves à la fois',
+      'MOVEMENT_ALREADY_REVERTED': 'il est déjà annulé',
+      'MOVEMENT_NOT_REVERSIBLE': 'il ne peut pas s\'annuler',
+      'UNDO_TOO_LATE': 'plus de 24 heures ont passé',
+      'HTTP_403': 'votre compte n\'a pas ce droit',
+      'ABANDONED': 'l\'envoi a été abandonné',
+      'other': 'le serveur ne l\'a pas accepté',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String clsRepVerdictRefused(String level, String reason) {
+    return '$level : le serveur a refusé un mouvement ($reason). Les élèves reviennent à leur vraie classe.';
+  }
+
+  @override
+  String clsRepVerdictSkipped(String level, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          '$level : $n élèves sont restés dans la classe où le serveur les avait. Voyez l\'historique du niveau.',
+      one:
+          '$level : 1 élève est resté dans la classe où le serveur l\'avait. Voyez l\'historique du niveau.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsRepLevelUnknown => 'Un niveau';
+
+  @override
+  String get clsRepRefusedTooMany =>
+      'Un mouvement compte 500 élèves au plus. Rien n\'a été enregistré.';
+
+  @override
+  String get clsRepRefusedNotReversible =>
+      'Ce mouvement est déjà annulé, ou ne peut pas l\'être.';
+
+  @override
+  String get clsRepRefusedTooLate =>
+      'Plus de 24 heures ont passé : un élève placé ne redevient plus « sans classe ». Transférez-le.';
+
+  @override
+  String get clsRepRefusedMovedSince =>
+      'Rien à annuler : ces élèves ont encore changé de classe depuis.';
+
+  @override
+  String clsRepVerdictEnrollmentRefused(String level, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          '$level : $n élèves n\'ont pas pu être placés : leur inscription a été refusée. Corrigez leur dossier.',
+      one:
+          '$level : 1 élève n\'a pas pu être placé : son inscription a été refusée. Corrigez son dossier.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsRepVerdictsTitle => 'Le serveur n\'a pas tout appliqué :';
+
+  @override
+  String clsRepVerdictsMore(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'et $n autres. Voyez l\'historique des niveaux.',
+      one: 'et 1 autre. Voyez l\'historique des niveaux.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String clsRepRebalanceNames(String from, String to) {
+    return '$from → $to';
+  }
+
+  @override
+  String get clsRepNoStudentTitle => 'Aucun élève dans ce niveau';
+
+  @override
+  String get clsRepNoStudentText =>
+      'Les élèves inscrits à ce niveau apparaîtront ici, prêts à être répartis dans ses classes.';
+
+  @override
+  String get clsRepRefusedNothingToMove =>
+      'Ces élèves ont déjà une classe. La page vient d\'être mise à jour.';
+
+  @override
+  String get clsRepWriteFailed =>
+      'Rien n\'a été modifié : la tablette n\'a pas pu enregistrer le geste.';
+
+  @override
+  String get clsRepNoSession =>
+      'Rien n\'a été modifié : reconnectez-vous pour enregistrer ce geste.';
+
+  @override
+  String get clsRepStudentMoved =>
+      'Cet élève a changé de classe entre-temps : rien n\'a été modifié.';
+
+  @override
+  String clsRepUndone(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Annulé : $n élèves remis où ils étaient',
+      one: 'Annulé : 1 élève remis où il était',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String clsRepUndoneKept(int kept) {
+    String _temp0 = intl.Intl.pluralLogic(
+      kept,
+      locale: localeName,
+      other: '$kept élèves ont bougé depuis et restent où ils sont',
+      one: '1 élève a bougé depuis et reste où il est',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsRepDeniedAssign =>
+      'Votre compte ne permet pas de répartir les élèves dans les classes.';
+
+  @override
+  String get clsRepDeniedSuspend =>
+      'Votre compte ne permet pas de désactiver un élève.';
+
+  @override
+  String get clsRepDeniedReadOnly =>
+      'Lecture seule : reconnectez-vous en ligne pour modifier les classes.';
+
+  @override
+  String get clsRepNoClassTitle => 'Aucune classe pour ce niveau';
+
+  @override
+  String get clsRepNoClassText =>
+      'Créez ses classes dans Configuration : ses élèves se répartiront ici.';
+
+  @override
+  String get clsRepLevelGoneTitle => 'Niveau introuvable';
+
+  @override
+  String get clsRepLevelGoneText =>
+      'Ce niveau n\'est pas dans l\'année affichée, ou n\'a plus d\'élève.';
+
+  @override
+  String get clsRepEmptyTitle => 'Aucun niveau à répartir';
+
+  @override
+  String get clsRepEmptyText =>
+      'Les niveaux apparaissent ici dès que leurs classes sont créées dans Configuration et que des élèves y sont inscrits.';
+
+  @override
+  String get clsRepErrorNetwork =>
+      'Les inscriptions n\'ont pas encore été téléchargées sur cet appareil. Connectez-le une première fois.';
+
+  @override
+  String get clsRepErrorSession =>
+      'Votre session a expiré. Reconnectez-vous pour répartir les élèves.';
+
+  @override
+  String get clsRepErrorForbidden =>
+      'Votre profil ne permet pas de répartir les élèves dans les classes.';
+
+  @override
+  String get clsRepErrorServer =>
+      'Les niveaux n\'ont pas pu être lus. Réessayez dans un instant.';
+
+  @override
+  String get clsRepLoading => 'Chargement des niveaux…';
+
+  @override
   String get syncAggregateClassroomTransfer => 'Transfert de classe';
+
+  @override
+  String get syncAggregateClassroomMovement => 'Répartition des élèves';
+
+  @override
+  String get clsDashEyebrow => 'Classes';
+
+  @override
+  String get clsDashTitle => 'Tableau de bord des classes';
+
+  @override
+  String get clsDashIntro =>
+      'Les effectifs de l’année : qui est inscrit et actif, l’équilibre filles / garçons, cycle par cycle et classe par classe.';
+
+  @override
+  String get clsDashYear => 'Année';
+
+  @override
+  String clsDashYearCurrent(String name) {
+    return '$name (en cours)';
+  }
+
+  @override
+  String clsDashSummary(int classes, int cycles, int average) {
+    String _temp0 = intl.Intl.pluralLogic(
+      classes,
+      locale: localeName,
+      other: '$classes classes',
+      one: '1 classe',
+      zero: '0 classe',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      cycles,
+      locale: localeName,
+      other: '$cycles cycles',
+      one: '1 cycle',
+      zero: '0 cycle',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      average,
+      locale: localeName,
+      other: '$average élèves',
+      one: '1 élève',
+      zero: '0 élève',
+    );
+    return '$_temp0 · $_temp1 · $_temp2 par classe en moyenne';
+  }
+
+  @override
+  String get clsDashFreshNow => 'À jour · à l’instant';
+
+  @override
+  String clsDashFreshMinutes(int n) {
+    return 'À jour · il y a $n min';
+  }
+
+  @override
+  String clsDashFreshHours(int n) {
+    return 'À jour · il y a $n h';
+  }
+
+  @override
+  String clsDashFreshOld(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'il y a $n jours',
+      one: 'il y a 1 jour',
+    );
+    return 'Dernière synchronisation · $_temp0';
+  }
+
+  @override
+  String clsDashKeptCopy(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Copie du $dateString';
+  }
+
+  @override
+  String get clsDashActives => 'Élèves actifs';
+
+  @override
+  String clsDashVsLastYear(String delta) {
+    return '$delta vs l’an dernier';
+  }
+
+  @override
+  String get clsDashStable => 'stable vs l’an dernier';
+
+  @override
+  String get clsDashYearClosed => 'année clôturée';
+
+  @override
+  String get clsDashGirls => 'Filles';
+
+  @override
+  String get clsDashBoys => 'Garçons';
+
+  @override
+  String clsDashShareOfActives(int n) {
+    return '$n % des actifs';
+  }
+
+  @override
+  String get clsDashInactives => 'Inactifs';
+
+  @override
+  String get clsDashSeeStudents => 'voir les élèves';
+
+  @override
+  String get clsDashNoInactive => 'aucun inactif';
+
+  @override
+  String get clsDashClasses => 'Classes';
+
+  @override
+  String clsDashInCycles(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'dans $n cycles',
+      one: 'dans 1 cycle',
+      zero: 'dans 0 cycle',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsDashCyclesTitle => 'Répartition par cycle';
+
+  @override
+  String get clsDashCyclesHint => 'Dépliez un cycle pour voir ses classes';
+
+  @override
+  String clsDashCycleMeta(int classes, int percent) {
+    String _temp0 = intl.Intl.pluralLogic(
+      classes,
+      locale: localeName,
+      other: '$classes classes',
+      one: '1 classe',
+    );
+    return '$_temp0 · $percent % des élèves';
+  }
+
+  @override
+  String get clsDashOthers => 'Sexe non précisé';
+
+  @override
+  String clsDashOthersShort(int n) {
+    return '$n non précisé';
+  }
+
+  @override
+  String clsDashGirlsShort(int n) {
+    return '$n F';
+  }
+
+  @override
+  String clsDashBoysShort(int n) {
+    return '$n G';
+  }
+
+  @override
+  String get clsDashGirlLetter => 'F';
+
+  @override
+  String get clsDashBoyLetter => 'G';
+
+  @override
+  String clsDashInactiveCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n inactifs',
+      one: '1 inactif',
+      zero: 'aucun inactif',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsDashSeeChart => 'Voir le graphique des niveaux';
+
+  @override
+  String get clsDashFilterTable => 'Filtrer le tableau sur ce cycle';
+
+  @override
+  String get clsDashCycleMaternelle => 'Maternelle';
+
+  @override
+  String get clsDashCyclePrimaire => 'Primaire';
+
+  @override
+  String get clsDashCycleCteb => 'CTEB';
+
+  @override
+  String get clsDashCycleHumanites => 'Humanités';
+
+  @override
+  String get clsDashCodeMaternelle => 'MAT';
+
+  @override
+  String get clsDashCodePrimaire => 'PRIM';
+
+  @override
+  String get clsDashCodeCteb => 'CTEB';
+
+  @override
+  String get clsDashCodeHumanites => 'HUM';
+
+  @override
+  String get clsDashLevelsTitle => 'Effectifs par niveau';
+
+  @override
+  String get clsDashLevelsHint =>
+      'Choisissez le cycle à afficher · touchez une barre pour ouvrir la classe';
+
+  @override
+  String get clsDashChartCycle => 'Cycle affiché';
+
+  @override
+  String clsDashAverage(String value) {
+    return 'moyenne $value';
+  }
+
+  @override
+  String clsDashBubble(int girls, int boys, int percent) {
+    return '$girls F · $boys G · $percent % filles';
+  }
+
+  @override
+  String clsDashGirlsPercent(int n) {
+    return '$n % F';
+  }
+
+  @override
+  String clsDashPercent(int n) {
+    return '$n %';
+  }
+
+  @override
+  String get clsDashStudents => 'Élèves';
+
+  @override
+  String clsDashDecimal(double value) {
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String valueString = valueNumberFormat.format(value);
+
+    return '$valueString';
+  }
+
+  @override
+  String get clsDashAveragePerClass => 'Moyenne par classe';
+
+  @override
+  String clsDashBarLabel(String name, int total, int girls, int boys) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total élèves',
+      one: '1 élève',
+      zero: 'aucun élève',
+    );
+    return '$name : $_temp0, $girls filles, $boys garçons';
+  }
+
+  @override
+  String get clsDashDetailTitle => 'Détail des classes';
+
+  @override
+  String clsDashDetailHint(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n classes',
+      one: '1 classe',
+      zero: '0 classe',
+    );
+    return '$_temp0 · triez en touchant une colonne';
+  }
+
+  @override
+  String clsDashDetailHintCycle(int n, String cycle) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n classes',
+      one: '1 classe',
+      zero: '0 classe',
+    );
+    return '$_temp0 · $cycle · triez en touchant une colonne';
+  }
+
+  @override
+  String clsDashDetailHintCards(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n classes',
+      one: '1 classe',
+      zero: '0 classe',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsDashAll => 'Tous';
+
+  @override
+  String get clsDashSearch => 'Rechercher une classe';
+
+  @override
+  String get clsDashSearchHint => 'Classe, code ou titulaire';
+
+  @override
+  String get clsDashSearchClear => 'Effacer la recherche';
+
+  @override
+  String get clsDashColClass => 'Classe';
+
+  @override
+  String get clsDashColCycle => 'Cycle';
+
+  @override
+  String get clsDashColLoad => 'Effectif';
+
+  @override
+  String get clsDashColSplit => 'Filles / garçons';
+
+  @override
+  String clsDashSortBy(String column) {
+    return 'Trier par $column';
+  }
+
+  @override
+  String get clsDashSort => 'Tri';
+
+  @override
+  String get clsDashSortReverse => 'Inverser l’ordre';
+
+  @override
+  String get clsDashNone => '—';
+
+  @override
+  String clsDashTotal(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n classes',
+      one: '1 classe',
+    );
+    return 'Total · $_temp0';
+  }
+
+  @override
+  String clsDashStudentCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n élèves',
+      one: '1 élève',
+      zero: '0 élève',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String clsDashRange(int first, int last, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total classes',
+      one: '1 classe',
+    );
+    return '$first–$last sur $_temp0';
+  }
+
+  @override
+  String get clsDashNoMatch => 'Aucune classe ne correspond à la recherche.';
+
+  @override
+  String clsDashSeeClass(String name) {
+    return 'Voir la classe $name';
+  }
+
+  @override
+  String clsDashTeacherMr(String name) {
+    return 'M. $name';
+  }
+
+  @override
+  String clsDashTeacherMrs(String name) {
+    return 'Mme $name';
+  }
+
+  @override
+  String get clsDashTeacherLabel => 'Titulaire : ';
+
+  @override
+  String get clsDashNoTeacher => 'pas encore nommé';
+
+  @override
+  String get clsDashActivesShort => 'Actifs';
+
+  @override
+  String clsDashOfGirls(int n) {
+    return '$n % de filles';
+  }
+
+  @override
+  String clsDashOfBoys(int n) {
+    return '$n % de garçons';
+  }
+
+  @override
+  String get clsDashSearchStudent => 'Rechercher un élève';
+
+  @override
+  String clsDashSince(String reason, DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$reason · depuis le $dateString';
+  }
+
+  @override
+  String get clsDashReasonUnknown => 'Motif non connu';
+
+  @override
+  String get clsDashClassNoInactive => 'Aucun élève inactif dans cette classe.';
+
+  @override
+  String get clsDashClassNoActive => 'Aucun élève dans cette classe.';
+
+  @override
+  String get clsDashNoStudentMatch => 'Aucun élève ne correspond.';
+
+  @override
+  String get clsDashPrevious => 'Classe précédente';
+
+  @override
+  String get clsDashNext => 'Classe suivante';
+
+  @override
+  String clsDashPosition(int index, int count) {
+    return '$index / $count';
+  }
+
+  @override
+  String get clsDashToDistribution => 'Répartition des élèves';
+
+  @override
+  String get clsDashToLists => 'Listes d’élèves';
+
+  @override
+  String get clsDashClose => 'Fermer';
+
+  @override
+  String get clsDashInactiveTitle => 'Élèves inactifs';
+
+  @override
+  String clsDashInactiveCountTitle(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n élèves inactifs',
+      one: '1 élève inactif',
+      zero: 'Aucun élève inactif',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String clsDashReasonChip(String reason, int n) {
+    return '$reason · $n';
+  }
+
+  @override
+  String get clsDashEmptyTitle => 'Aucune classe pour cette année';
+
+  @override
+  String get clsDashEmptyBody =>
+      'Les classes apparaissent ici dès qu’elles sont créées dans Configuration et que les élèves y sont répartis.';
+
+  @override
+  String get clsDashLoading => 'Chargement du tableau de bord des classes';
+
+  @override
+  String get clsDashErrorNetworkTitle => 'Pas de connexion';
+
+  @override
+  String get clsDashErrorNetwork =>
+      'Les effectifs n’ont pas encore été téléchargés sur cet appareil. Connectez-le une première fois.';
+
+  @override
+  String get clsDashErrorUnauthorizedTitle => 'Session expirée';
+
+  @override
+  String get clsDashErrorUnauthorized =>
+      'Votre session a expiré. Reconnectez-vous pour consulter les classes.';
+
+  @override
+  String get clsDashErrorForbiddenTitle => 'Accès refusé';
+
+  @override
+  String get clsDashErrorForbidden =>
+      'Votre profil ne permet pas de consulter le tableau de bord des classes.';
+
+  @override
+  String get clsDashErrorServerTitle => 'Erreur du serveur';
+
+  @override
+  String get clsDashErrorServer =>
+      'Le serveur n’a pas pu renvoyer les effectifs. Réessayez dans un instant.';
+
+  @override
+  String get clsDashRetry => 'Réessayer';
+
+  @override
+  String get clsDashContactAdmin => 'Contacter l’administrateur';
+
+  @override
+  String get clsDashReconnect => 'Se reconnecter';
+
+  @override
+  String clsDashIncident(String code) {
+    return 'Code incident : $code';
+  }
 
   @override
   String get offlineQueuedGeneric =>
@@ -8062,136 +9245,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String enrollmentStatsContextSchoolYear(String schoolYear) {
     return 'Vue d\'ensemble — Année scolaire $schoolYear';
   }
-
-  @override
-  String get classesStatsDashboardTitle =>
-      'Vue d\'ensemble Classes — Année scolaire';
-
-  @override
-  String get classesStatsSchoolYearUnavailable => 'Année scolaire indisponible';
-
-  @override
-  String classesStatsHeaderA11yLabel(String schoolYear) {
-    return 'Tableau de bord des classes, année scolaire $schoolYear';
-  }
-
-  @override
-  String get classesStatsKpiTotalStudents => 'TOTAL ELEVES';
-
-  @override
-  String get classesStatsKpiActiveGirls => 'TOTAL FILLES';
-
-  @override
-  String get classesStatsKpiActiveBoys => 'GARCONS';
-
-  @override
-  String get classesStatsKpiInactiveStudents => 'TOTAL ELEVES INACTIFS';
-
-  @override
-  String get classesStatsSectionCycleDistribution =>
-      'Répartition des actifs par cycle';
-
-  @override
-  String classesStatsSectionLevelDistribution(String cycleCode) {
-    return 'Répartition des niveaux — $cycleCode';
-  }
-
-  @override
-  String get classesStatsSectionClassroomDetail => 'Détail des classes';
-
-  @override
-  String get classesStatsDetailColumnClassroom => 'Classe';
-
-  @override
-  String get classesStatsDetailColumnCycle => 'Cycle';
-
-  @override
-  String get classesStatsDetailColumnLevel => 'Niveau';
-
-  @override
-  String get classesStatsDetailColumnTotal => 'Total';
-
-  @override
-  String get classesStatsDetailColumnGirls => 'Filles';
-
-  @override
-  String get classesStatsDetailColumnBoys => 'Garçons';
-
-  @override
-  String get classesStatsNoData =>
-      'Aucune donnée disponible pour cette période';
-
-  @override
-  String get classesStatsKpiBandA11yLabel =>
-      'Bandeau des indicateurs clés classes';
-
-  @override
-  String get classesStatsCycleChartA11yLabel =>
-      'Graphique de répartition des élèves actifs par cycle';
-
-  @override
-  String classesStatsLevelChartA11yLabel(String cycleCode) {
-    return 'Graphique de répartition des élèves actifs par niveau pour le cycle $cycleCode';
-  }
-
-  @override
-  String get classesStatsDetailA11yLabel =>
-      'Tableau détaillé des classes avec effectifs par genre';
-
-  @override
-  String get classesStatsLoadingA11yLabel =>
-      'Chargement des statistiques classes en cours';
-
-  @override
-  String get classesStatsErrorTitle => 'Erreur de chargement';
-
-  @override
-  String get classesStatsRetry => 'Réessayer';
-
-  @override
-  String get classesStatsRetryHint =>
-      'Relancer le chargement des statistiques classes';
-
-  @override
-  String classesStatsErrorA11yLabel(String message) {
-    return 'Erreur de chargement des statistiques classes : $message';
-  }
-
-  @override
-  String get classesStatsNetworkError =>
-      'Impossible de charger les statistiques classes. Vérifiez votre connexion internet.';
-
-  @override
-  String get classesStatsNotFoundError =>
-      'Aucune statistique classes disponible.';
-
-  @override
-  String get classesStatsValidationError =>
-      'Les paramètres demandés sont invalides.';
-
-  @override
-  String get classesStatsUnauthorizedError =>
-      'Vous n\'êtes pas autorisé à consulter ces statistiques.';
-
-  @override
-  String get classesStatsInvalidCredentialsError =>
-      'Session invalide, reconnectez-vous.';
-
-  @override
-  String get classesStatsServerError =>
-      'Le serveur est indisponible pour le moment.';
-
-  @override
-  String get classesStatsStorageError =>
-      'Une erreur locale empêche l\'affichage des statistiques.';
-
-  @override
-  String get classesStatsAuthError =>
-      'Une erreur d\'authentification empêche le chargement des statistiques.';
-
-  @override
-  String get classesStatsUnknownError =>
-      'Une erreur inattendue est survenue lors du chargement des statistiques.';
 
   @override
   String get financeStatsRetry => 'Réessayer';
@@ -15210,6 +16263,843 @@ class AppLocalizationsFr extends AppLocalizations {
   String get syncAggregateChapitre => 'Chapitre du programme';
 
   @override
+  String get clsListEyebrow => 'Classes';
+
+  @override
+  String get clsListTitle => 'Listes d\'élèves';
+
+  @override
+  String get clsListIntro =>
+      'Consultez les élèves de chaque classe, retrouvez un élève en quelques lettres et téléchargez les listes en PDF ou Excel.';
+
+  @override
+  String clsListSummary(String year, int classes, int cycles) {
+    String _temp0 = intl.Intl.pluralLogic(
+      classes,
+      locale: localeName,
+      other: '$classes classes',
+      one: '1 classe',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      cycles,
+      locale: localeName,
+      other: '$cycles cycles',
+      one: '1 cycle',
+    );
+    return 'Année $year · $_temp0 · $_temp1';
+  }
+
+  @override
+  String get clsListTileStudents => 'Élèves';
+
+  @override
+  String get clsListTileStudentsHint => 'placés dans une classe';
+
+  @override
+  String get clsListTileClasses => 'Classes';
+
+  @override
+  String clsListTileClassesHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'dans $count cycles',
+      one: 'dans 1 cycle',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsListTileGirls => 'Filles';
+
+  @override
+  String get clsListTileBoys => 'Garçons';
+
+  @override
+  String get clsListTileWaiting => 'En attente';
+
+  @override
+  String get clsListTileWaitingHint => 'sans classe · Répartition';
+
+  @override
+  String clsListPercent(int value) {
+    return '$value %';
+  }
+
+  @override
+  String get clsListSearchLong =>
+      'Rechercher un élève : nom, prénom, matricule ou téléphone du parent';
+
+  @override
+  String get clsListSearchNoPhone =>
+      'Rechercher un élève : nom, prénom ou matricule';
+
+  @override
+  String get clsListSearchShort => 'Rechercher un élève';
+
+  @override
+  String get clsListSearchClear => 'Effacer';
+
+  @override
+  String clsListSearchFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves trouvés',
+      one: '1 élève trouvé',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String clsListSearchFirst(int count) {
+    return '$count premiers';
+  }
+
+  @override
+  String clsListSearchNone(String text) {
+    return 'Aucun élève trouvé pour « $text ».';
+  }
+
+  @override
+  String get clsListNoClass => 'Sans classe';
+
+  @override
+  String clsListWaitingTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves en attente de classe',
+      one: '1 élève en attente de classe',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsListWaitingBody =>
+      'Inscrits à un niveau mais pas encore placés : ils n\'apparaissent dans aucune liste.';
+
+  @override
+  String get clsListOpenDistribution => 'Ouvrir la Répartition';
+
+  @override
+  String get clsListClassesTitle => 'Classes';
+
+  @override
+  String get clsListClassesSubtitle =>
+      'Ouvrez une classe pour voir ses élèves, ou téléchargez sa liste directement';
+
+  @override
+  String get clsListDownloadCycle => 'Télécharger tout le cycle';
+
+  @override
+  String get clsListDownloadLevel => 'Télécharger tout le niveau';
+
+  @override
+  String get clsListCycle => 'Cycle';
+
+  @override
+  String get clsListLevel => 'Niveau';
+
+  @override
+  String get clsListAllLevels => 'Tous les niveaux';
+
+  @override
+  String get clsListCycleHumanities => 'Humanités';
+
+  @override
+  String get clsListCycleShortMat => 'MAT';
+
+  @override
+  String get clsListCycleShortPrim => 'PRIM';
+
+  @override
+  String get clsListCycleShortCteb => 'CTEB';
+
+  @override
+  String get clsListCycleShortHum => 'HUM';
+
+  @override
+  String clsListTrailCount(int classes, int students) {
+    String _temp0 = intl.Intl.pluralLogic(
+      classes,
+      locale: localeName,
+      other: '$classes classes',
+      one: '1 classe',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      students,
+      locale: localeName,
+      other: '$students élèves',
+      one: '1 élève',
+      zero: '0 élève',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String clsListGirls(int count) {
+    return '$count F';
+  }
+
+  @override
+  String clsListBoys(int count) {
+    return '$count G';
+  }
+
+  @override
+  String clsListSuspended(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count désactivés',
+      one: '1 désactivé',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsListPdf => 'PDF';
+
+  @override
+  String get clsListExcel => 'Excel';
+
+  @override
+  String clsListDownloadOne(String name, String format) {
+    return 'Télécharger la liste de $name en $format';
+  }
+
+  @override
+  String get clsListEmptyClassFile =>
+      'Cette classe n\'a pas encore d\'élève : rien à télécharger.';
+
+  @override
+  String clsListMr(String name) {
+    return 'M. $name';
+  }
+
+  @override
+  String clsListMrs(String name) {
+    return 'Mme $name';
+  }
+
+  @override
+  String get clsListDocDaysShort => 'Lun,Mar,Mer,Jeu,Ven';
+
+  @override
+  String get clsListDocDays => 'Lundi,Mardi,Mercredi,Jeudi,Vendredi';
+
+  @override
+  String get clsListSortUp => 'Tri croissant';
+
+  @override
+  String get clsListSortDown => 'Tri décroissant';
+
+  @override
+  String get clsListNoTeacher => 'Sans titulaire';
+
+  @override
+  String clsListOpenClass(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves',
+      one: '1 élève',
+      zero: '0 élève',
+    );
+    return 'Ouvrir $name, $_temp0';
+  }
+
+  @override
+  String get clsListBack => 'Retour aux classes';
+
+  @override
+  String get clsListPrevious => 'Classe précédente';
+
+  @override
+  String get clsListNext => 'Classe suivante';
+
+  @override
+  String clsListTeacher(String name) {
+    return 'Titulaire : $name';
+  }
+
+  @override
+  String clsListRoom(String room) {
+    return 'Salle $room';
+  }
+
+  @override
+  String clsListRank(int rank, int total) {
+    return 'Classe $rank sur $total';
+  }
+
+  @override
+  String get clsListRankEmpty => 'Classe sans élève';
+
+  @override
+  String get clsListActiveInClass => 'actifs dans la classe';
+
+  @override
+  String clsListSuspendedAside(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count désactivés hors effectif',
+      one: '1 désactivé hors effectif',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsListMeanAge => 'Âge moyen';
+
+  @override
+  String clsListMeanAgeValue(String value) {
+    return '$value ans';
+  }
+
+  @override
+  String clsListAsOf(String date) {
+    return 'au $date';
+  }
+
+  @override
+  String get clsListSearchClass => 'Chercher dans la classe';
+
+  @override
+  String get clsListFilterAll => 'Tous';
+
+  @override
+  String get clsListFilterLabel => 'Sexe';
+
+  @override
+  String get clsListShowSuspended => 'Afficher les désactivés';
+
+  @override
+  String clsListCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves',
+      one: '1 élève',
+      zero: '0 élève',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String clsListCountOf(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves',
+      one: '1 élève',
+      zero: '0 élève',
+    );
+    return '$_temp0 sur $total';
+  }
+
+  @override
+  String get clsListDownload => 'Télécharger';
+
+  @override
+  String get clsListColStudent => 'Élève';
+
+  @override
+  String get clsListColGender => 'Sexe';
+
+  @override
+  String get clsListColBirth => 'Naissance';
+
+  @override
+  String get clsListColGuardian => 'Parent';
+
+  @override
+  String get clsListColStatus => 'Statut';
+
+  @override
+  String get clsListActive => 'Actif';
+
+  @override
+  String get clsListSuspendedStatus => 'Désactivé';
+
+  @override
+  String get clsListGirl => 'Fille';
+
+  @override
+  String get clsListBoy => 'Garçon';
+
+  @override
+  String clsListAge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ans',
+      one: '1 an',
+      zero: 'moins d\'un an',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String clsListSeeStudent(String name) {
+    return 'Voir la fiche de $name';
+  }
+
+  @override
+  String clsListNoneInClass(String text) {
+    return 'Aucun élève ne correspond à « $text ».';
+  }
+
+  @override
+  String get clsListNoneFilter => 'Aucun élève ne correspond à ce filtre.';
+
+  @override
+  String get clsListClassEmpty =>
+      'Aucun élève dans cette classe pour l\'instant.';
+
+  @override
+  String get clsListClearFilters => 'Effacer les filtres';
+
+  @override
+  String clsListRange(int from, int to, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total élèves',
+      one: '1 élève',
+    );
+    return '$from–$to sur $_temp0';
+  }
+
+  @override
+  String get clsListPageSize => 'Élèves par page';
+
+  @override
+  String get clsListWaiting => 'En attente de classe';
+
+  @override
+  String get clsListFieldMatricule => 'Matricule';
+
+  @override
+  String get clsListFieldBirth => 'Date de naissance';
+
+  @override
+  String get clsListFieldPhone => 'Téléphone';
+
+  @override
+  String get clsListUnknown => 'Non renseigné';
+
+  @override
+  String get clsListClose => 'Fermer';
+
+  @override
+  String get clsListSeeClass => 'Voir sa classe';
+
+  @override
+  String get clsListPlaceStudent => 'Le placer dans Répartition';
+
+  @override
+  String get clsListSeeFile => 'Voir le dossier';
+
+  @override
+  String get clsListExportTitle => 'Télécharger la liste';
+
+  @override
+  String clsListExportFor(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves',
+      one: '1 élève',
+      zero: '0 élève',
+    );
+    return '$name · $_temp0';
+  }
+
+  @override
+  String get clsListExportScope => 'Contenu';
+
+  @override
+  String get clsListWholeSchool => 'Toute l\'école';
+
+  @override
+  String clsListExportPages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Un seul document pour $count classes ; chaque classe commence une page.',
+      one: 'Un seul document.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String clsListExportSheets(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Un seul classeur, un onglet par classe ($count onglets).',
+      one: 'Un seul classeur d\'un onglet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsListExportFormat => 'Format';
+
+  @override
+  String get clsListExportModel => 'Modèle';
+
+  @override
+  String get clsListModelSimple => 'Liste simple';
+
+  @override
+  String get clsListModelSimpleHint => 'Nom, informations choisies';
+
+  @override
+  String get clsListModelRollCall => 'Feuille d\'appel';
+
+  @override
+  String get clsListModelRollCallHint =>
+      'Une case par jour, du lundi au vendredi';
+
+  @override
+  String get clsListModelSignature => 'Liste d\'émargement';
+
+  @override
+  String get clsListModelSignatureHint => 'Une colonne pour la signature';
+
+  @override
+  String get clsListExportColumns => 'Colonnes';
+
+  @override
+  String get clsListExportOrder => 'Ordre';
+
+  @override
+  String get clsListOrderAlpha => 'Alphabétique';
+
+  @override
+  String get clsListOrderGirls => 'Filles puis garçons';
+
+  @override
+  String get clsListIncludeSuspended => 'Inclure les désactivés';
+
+  @override
+  String get clsListPreview => 'Aperçu';
+
+  @override
+  String clsListPreviewOf(int count) {
+    return 'Aperçu · 1re classe sur $count';
+  }
+
+  @override
+  String clsListPreviewMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'et $count autres élèves',
+      one: 'et 1 autre élève',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsListCancel => 'Annuler';
+
+  @override
+  String get clsListSeePreview => 'Voir l\'aperçu';
+
+  @override
+  String get clsListPreviousStep => 'Étape précédente';
+
+  @override
+  String get clsListDownloadPdf => 'Télécharger le PDF';
+
+  @override
+  String get clsListDownloadXlsx => 'Télécharger le fichier Excel';
+
+  @override
+  String get clsListPreparing => 'Préparation du document…';
+
+  @override
+  String get clsListDocSimple => 'Liste des élèves';
+
+  @override
+  String clsListDocYear(String year) {
+    return 'Année $year';
+  }
+
+  @override
+  String clsListDocTotal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves',
+      one: '1 élève',
+      zero: '0 élève',
+    );
+    return 'Total · $_temp0';
+  }
+
+  @override
+  String clsListDocEdited(String date) {
+    return 'Éditée le $date';
+  }
+
+  @override
+  String get clsListDocSuspended => '(désactivé)';
+
+  @override
+  String get clsListDocSignature => 'Signature';
+
+  @override
+  String get clsListDocNumber => 'N°';
+
+  @override
+  String clsListDonePdf(String name) {
+    return 'Liste téléchargée : $name';
+  }
+
+  @override
+  String clsListDoneXlsx(String name) {
+    return 'Fichier Excel téléchargé : $name';
+  }
+
+  @override
+  String get clsListOfflineDownload =>
+      'Les documents sont composés par le serveur : connectez l\'appareil pour les télécharger. Les listes restent consultables.';
+
+  @override
+  String clsListHeld(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Téléchargement retenu : $count élèves de ces classes ont un changement qui n\'est pas encore parti au serveur.',
+      one:
+          'Téléchargement retenu : 1 élève de ces classes a un changement qui n\'est pas encore parti au serveur.',
+    );
+    return '$_temp0 Le document sera possible dès que ce sera fait : il doit dire ce que montre l\'écran.';
+  }
+
+  @override
+  String get clsListFailForbidden =>
+      'Votre compte ne peut pas télécharger cette liste avec ces colonnes.';
+
+  @override
+  String get clsListFailEmpty => 'Aucun élève dans les classes choisies.';
+
+  @override
+  String get clsListFailUnknown =>
+      'Une de ces classes n\'existe plus sur le serveur. Actualisez la page.';
+
+  @override
+  String get clsListFailTooMany =>
+      'Un document porte 100 classes au plus. Téléchargez cycle par cycle.';
+
+  @override
+  String get clsListFailBusy =>
+      'Le serveur prépare déjà un autre document. Réessayez dans un instant.';
+
+  @override
+  String get clsListFailSession =>
+      'Votre session a expiré. Reconnectez-vous pour télécharger la liste.';
+
+  @override
+  String get clsListFailServer =>
+      'Le document n\'a pas pu être préparé. Réessayez.';
+
+  @override
+  String get clsListHomeroomSet => 'Choisir un titulaire';
+
+  @override
+  String get clsListHomeroomEdit => 'Changer le titulaire';
+
+  @override
+  String get clsListHomeroomDenied =>
+      'Le titulaire se choisit à la direction : votre compte n\'a pas ce droit.';
+
+  @override
+  String get clsListHomeroomOffline =>
+      'Le titulaire se change en ligne : connectez l\'appareil.';
+
+  @override
+  String get clsListHomeroomTitle => 'Titulaire de la classe';
+
+  @override
+  String get clsListHomeroomSearch => 'Chercher un enseignant';
+
+  @override
+  String get clsListHomeroomNone => 'Aucun enseignant ne correspond.';
+
+  @override
+  String get clsListHomeroomNobody =>
+      'L\'école n\'a pas encore d\'enseignant dans son fichier du personnel.';
+
+  @override
+  String get clsListHomeroomRemove => 'Retirer le titulaire';
+
+  @override
+  String get clsListHomeroomSave => 'Enregistrer';
+
+  @override
+  String clsListHomeroomSaved(String name) {
+    return 'Titulaire enregistré : $name';
+  }
+
+  @override
+  String get clsListHomeroomRemoved => 'Titulaire retiré';
+
+  @override
+  String get clsListHomeroomFailed =>
+      'Le titulaire n\'a pas été enregistré. Réessayez.';
+
+  @override
+  String get clsListHomeroomLoading => 'Lecture des enseignants…';
+
+  @override
+  String get clsListLoading => 'Chargement des listes…';
+
+  @override
+  String get clsListEmptyTitle => 'Aucune classe pour l\'instant';
+
+  @override
+  String get clsListEmptyBody =>
+      'Les listes apparaissent dès que des classes sont créées dans Configuration et que des élèves y sont placés.';
+
+  @override
+  String get clsListEmptyOwn => 'Aucune classe ne vous est encore confiée.';
+
+  @override
+  String get clsListErrNetworkTitle => 'Pas de connexion';
+
+  @override
+  String get clsListErrNetworkBody =>
+      'Les listes n\'ont pas encore été téléchargées sur cet appareil. Connectez-le une première fois.';
+
+  @override
+  String get clsListErrSessionTitle => 'Session expirée';
+
+  @override
+  String get clsListErrSessionBody =>
+      'Votre session a expiré. Reconnectez-vous pour consulter les listes.';
+
+  @override
+  String get clsListErrDeniedTitle => 'Accès refusé';
+
+  @override
+  String get clsListErrDeniedBody =>
+      'Votre compte ne peut pas consulter les listes d\'élèves. Contactez l\'administrateur de l\'école.';
+
+  @override
+  String get clsListErrServerTitle => 'Une erreur est survenue';
+
+  @override
+  String get clsListErrServerBody =>
+      'Les listes n\'ont pas pu être lues. Réessayez.';
+
+  @override
+  String clsListErrIncident(String code) {
+    return 'Code : $code';
+  }
+
+  @override
+  String get clsListRetry => 'Réessayer';
+
+  @override
+  String get clsListReconnect => 'Se reconnecter';
+
+  @override
+  String get clsListContactAdmin => 'Contacter l\'administrateur';
+
+  @override
+  String clsListRefused(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Le serveur a laissé $count élèves dans une autre classe : les listes ont été corrigées.',
+      one:
+          'Le serveur a laissé 1 élève dans une autre classe : la liste a été corrigée.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String clsListEnrollmentRefused(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count élèves n\'ont pas pu être placés : leur inscription a été refusée. Corrigez leur dossier.',
+      one:
+          '1 élève n\'a pas pu être placé : son inscription a été refusée. Corrigez son dossier.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get clsListRefusedAll =>
+      'Le serveur a refusé un mouvement : les élèves ont retrouvé leur classe.';
+
+  @override
+  String clsListHeldForeign(String classes) {
+    return 'Téléchargement retenu : des changements faits avec un autre compte attendent encore sur cet appareil ($classes). Ce compte doit s\'y reconnecter pour les envoyer.';
+  }
+
+  @override
+  String get clsListFailTimeout =>
+      'Le serveur n\'a pas répondu à temps. Réessayez dans un instant.';
+
+  @override
+  String get clsListCancelWait => 'Annuler l\'attente';
+
+  @override
+  String clsListListChanged(String name) {
+    return '$name : la liste a changé pendant l\'envoi. Le document dit ce que le serveur a retenu.';
+  }
+
+  @override
+  String clsListReady(String name) {
+    return 'Liste prête : $name';
+  }
+
+  @override
+  String get clsListOpenFile => 'Ouvrir';
+
+  @override
+  String get clsListOneAtATime =>
+      'Un document est déjà en préparation. Attendez qu\'il soit prêt.';
+
+  @override
+  String get clsListStudentMoved =>
+      'Cet élève n\'est plus dans une classe : la liste vient de changer.';
+
+  @override
+  String get clsListHomeroomTimeout =>
+      'Le serveur n\'a pas répondu à temps. Les classes sont relues : vérifiez le titulaire avant de recommencer.';
+
+  @override
+  String get clsListHomeroomGone =>
+      'Cette classe ou cet enseignant n\'existe plus sur le serveur. Les classes sont relues.';
+
+  @override
+  String get clsListHomeroomReadFailed =>
+      'Les enseignants n\'ont pas pu être lus. Réessayez.';
+
+  @override
+  String get clsListHomeroomReadGone =>
+      'Le fichier des enseignants est introuvable sur le serveur.';
+
+  @override
+  String clsListOpened(String name) {
+    return 'Classe $name ouverte';
+  }
+
+  @override
   String get syncAggregateChapitreOrdre => 'Ordre des chapitres';
 
   @override
@@ -15694,6 +17584,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get suspensionReasonProlongedAbsence => 'Absence prolongée';
+
+  @override
+  String get suspensionReasonTransferredOut => 'Transfert vers une autre école';
+
+  @override
+  String get suspensionReasonDroppedOut => 'Abandon';
+
+  @override
+  String get suspensionReasonRelocated => 'Déménagement';
 
   @override
   String get suspensionReasonOther => 'Autre';
@@ -23268,7 +25167,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get coteEmptyStudentsDescription =>
-      'Vérifiez la classe choisie ou la composition des classes.';
+      'Vérifiez la classe choisie ou la répartition des élèves.';
 
   @override
   String get coteEmptyCoursesTitle => 'Aucun cours configuré pour ce niveau';
@@ -31492,7 +33391,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get rclEmptyClassMessage =>
-      'Vérifiez la classe choisie ou la composition des classes.';
+      'Vérifiez la classe choisie ou la répartition des élèves.';
 
   @override
   String get rclNoCourseTitle => 'Aucun cours au barème';

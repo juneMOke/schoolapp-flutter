@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/classes/data/datasources/offline/composed_classroom_sql.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/enrollment_duplicate_source.dart';
@@ -68,7 +69,7 @@ class EnrollmentDuplicateDao {
                WHERE sp.student_id = s.id
                ORDER BY sp.emergency_contact DESC LIMIT 1) AS guardian_line,
              (SELECT rc.name FROM ref_classroom_members cm
-                JOIN ref_classrooms rc ON rc.id = cm.classroom_id
+                JOIN ref_classrooms rc ON rc.id = ${composedClassroomSql('cm')}
                WHERE cm.student_id = e.student_id
                  AND cm.academic_year_id = e.academic_year_id
                  AND cm.status = 'ACTIVE'

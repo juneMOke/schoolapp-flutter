@@ -209,6 +209,9 @@ enum Perm {
   // ── Classes ───────────────────────────────────────────────────────────────
   classroomRead('classroom.read'),
   classroomWrite('classroom.write'),
+  // Répartir les élèves sans pouvoir créer de classe (Classes v2, décision 1) :
+  // SECRETARY, ACADEMIC_ADMIN, DIRECTOR, SUPER_ADMIN.
+  classroomAssign('classroom.assign'),
   classroomDelete('classroom.delete'),
   classroomStatsRead('classroom.stats.read'),
 
