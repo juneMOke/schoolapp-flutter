@@ -29,6 +29,12 @@ class PageRefreshScope extends StatefulWidget {
   /// compteur « pas encore envoyés » tombe, l'écran relit. La page tirée
   /// synchronise alors d'abord, puis relit une seule fois.
   final bool refreshOnSynced;
+
+  /// Avec [refreshOnSynced] : relire aussi quand une lecture a ramené des
+  /// données. La pastille dit déjà « À jour » pendant la première descente
+  /// d'une tablette neuve ; sans ce signal, une page ouverte trop tôt reste sur
+  /// « rien trouvé » alors que ses données sont arrivées.
+  final bool refreshOnPulled;
   final Widget child;
 
   const PageRefreshScope({
@@ -37,6 +43,7 @@ class PageRefreshScope extends StatefulWidget {
     this.keyboard = true,
     this.pull = true,
     this.refreshOnSynced = false,
+    this.refreshOnPulled = false,
     required this.child,
   });
 
@@ -107,13 +114,11 @@ class _PageRefreshScopeState extends State<PageRefreshScope> {
     if (sync != null) {
       screen = BlocListener<SyncStatusCubit, SyncStatusState>(
         bloc: sync,
-        // La pastille peut déjà dire « À jour » quand une copie se termine (la
-        // première d'une tablette) : seule la date de synchro bouge alors.
         listenWhen: (previous, current) =>
-            current.status == SyncStatus.synced &&
-            (previous.status != current.status ||
-                (current.lastSyncAtMs != null &&
-                    previous.lastSyncAtMs != current.lastSyncAtMs)),
+            (previous.status != current.status &&
+                current.status == SyncStatus.synced) ||
+            (widget.refreshOnPulled &&
+                previous.lastSyncAtMs != current.lastSyncAtMs),
         listener: (_, _) {
           if (!_pulling) widget.onRefresh();
         },

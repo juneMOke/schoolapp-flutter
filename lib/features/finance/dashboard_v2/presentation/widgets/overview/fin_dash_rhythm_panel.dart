@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/results/results_panel.dart';
+import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/domain/entities/fin_dash_blocks.dart';
 import 'package:school_app_flutter/features/finance/dashboard_v2/domain/entities/fin_dashboard.dart';
@@ -40,6 +41,7 @@ class FinDashRhythmPanel extends StatelessWidget {
             FinDashRhythmCard(
               dashboard: dashboard,
               currency: c,
+              width: width >= AppBreakpoints.sideBySideMin ? width / 2 : width,
               onBar: (p) => onBar(c, p),
             ),
         ],

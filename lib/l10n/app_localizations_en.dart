@@ -4434,6 +4434,7 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: '$count fees',
       one: '1 fee',
+      zero: 'no fees',
     );
     return 'What each fee costs, what is paid, what is left · $_temp0';
   }
@@ -4513,6 +4514,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String finBillAccountReceipt(String number) {
     return 'Receipt $number';
   }
+
+  @override
+  String get finBillAccountReceiptIssued => 'Receipt issued';
 
   @override
   String get finBillAccountReceiptPending => 'Receipt awaiting its number';
@@ -4880,6 +4884,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String finCollectSubmitAmount(String amount) {
     return 'Collect $amount';
   }
+
+  @override
+  String get finCollectSummaryEmpty => 'Tick the fees the parent is paying.';
+
+  @override
+  String get finCollectNoAmount => '—';
 
   @override
   String get finCollectNeedOne => 'Tick at least one fee';
@@ -9630,6 +9640,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get paymentAnomalyBannerFallback =>
       'A payment exceeds the amount still due.';
+
+  @override
+  String paymentAnomalyOverpaid(String fee, String amount) {
+    return '“$fee”: $amount overpaid';
+  }
 
   @override
   String get paymentAnomalyAcknowledgeLabel => 'Handled';
@@ -23703,12 +23718,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finDashCash => 'Cash';
 
   @override
-  String finDashMobileMoneyCount(num count, String n) {
+  String finDashPayments(int count, String n) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Mobile money · $n payments',
-      one: 'Mobile money · 1 payment',
+      other: '$n payments',
+      one: '1 payment',
+      zero: 'no payment',
     );
     return '$_temp0';
   }
@@ -24329,6 +24345,7 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: '$n receipts · $amounts',
       one: '1 receipt · $amounts',
+      zero: '0 receipts · $amounts',
     );
     return '$_temp0';
   }

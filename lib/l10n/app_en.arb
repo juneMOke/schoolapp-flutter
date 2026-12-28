@@ -3058,7 +3058,7 @@
   "finBillAccountSettled": "Nothing left to collect for this pupil: every fee of the year is settled. Thank the parent!",
   "finBillAccountNoFees": "No fee is billed to this pupil for the year yet.",
   "finBillAccountFees": "Pupil's fees",
-  "finBillAccountFeesHint": "What each fee costs, what is paid, what is left · {count, plural, =1{1 fee} other{{count} fees}}",
+  "finBillAccountFeesHint": "What each fee costs, what is paid, what is left · {count, plural, =0{no fees} =1{1 fee} other{{count} fees}}",
   "@finBillAccountFeesHint": {"placeholders": {"count": {"type": "int"}}},
   "finBillAccountFeeCost": "Cost",
   "finBillAccountFeePaid": "Paid",
@@ -3085,6 +3085,7 @@
   "finBillAccountToday": "Today",
   "finBillAccountReceipt": "Receipt {number}",
   "@finBillAccountReceipt": {"placeholders": {"number": {"type": "String"}}},
+  "finBillAccountReceiptIssued": "Receipt issued",
   "finBillAccountReceiptPending": "Receipt awaiting its number",
   "finBillAccountPaidBy": "paid by {name}",
   "@finBillAccountPaidBy": {"placeholders": {"name": {"type": "String"}}},
@@ -3217,6 +3218,8 @@
   "finCollectSubmit": "Collect",
   "finCollectSubmitAmount": "Collect {amount}",
   "@finCollectSubmitAmount": {"placeholders": {"amount": {"type": "String"}}},
+  "finCollectSummaryEmpty": "Tick the fees the parent is paying.",
+  "finCollectNoAmount": "—",
   "finCollectNeedOne": "Tick at least one fee",
   "finCollectBadAmount": "An amount is empty or above what is left",
   "finCollectConfirmOvertitle": "Check before collecting",
@@ -5843,6 +5846,17 @@
   },
   "paymentAnomalyBannerTitle": "Overpayment to arbitrate",
   "paymentAnomalyBannerFallback": "A payment exceeds the amount still due.",
+  "paymentAnomalyOverpaid": "“{fee}”: {amount} overpaid",
+  "@paymentAnomalyOverpaid": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "paymentAnomalyAcknowledgeLabel": "Handled",
   "paymentAnomalyOthersPending": "{count} more pending",
   "@paymentAnomalyOthersPending": {
@@ -12230,17 +12244,8 @@
   "finDashCdfShare": "Franc share",
   "finDashShareNote": "in dollar equivalent, at today's rate",
   "finDashCash": "Cash",
-  "finDashMobileMoneyCount": "{count, plural, =1{Mobile money · 1 payment} other{Mobile money · {n} payments}}",
-  "@finDashMobileMoneyCount": {
-    "placeholders": {
-      "count": {
-        "type": "num"
-      },
-      "n": {
-        "type": "String"
-      }
-    }
-  },
+  "finDashPayments": "{count, plural, =0{no payment} =1{1 payment} other{{n} payments}}",
+  "@finDashPayments": {"placeholders": {"count": {"type": "int"}, "n": {"type": "String"}}},
   "finDashLatestTitle": "Latest collections",
   "finDashLatestSubtitle": "The 5 most recent; every detail is in the cash journal.",
   "finDashOpenJournal": "Open the journal",
@@ -12618,7 +12623,7 @@
   "finDashReasonDuplicate": "Entered twice",
   "finDashReasonOther": "Other",
   "finDashReasonsA11y": "Reasons",
-  "finDashJournalSubtitle": "{count, plural, =1{1 receipt · {amounts}} other{{n} receipts · {amounts}}}",
+  "finDashJournalSubtitle": "{count, plural, =0{0 receipts · {amounts}} =1{1 receipt · {amounts}} other{{n} receipts · {amounts}}}",
   "@finDashJournalSubtitle": {
     "placeholders": {
       "count": {

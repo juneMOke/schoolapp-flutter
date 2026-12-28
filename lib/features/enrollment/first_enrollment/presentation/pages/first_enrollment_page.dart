@@ -245,6 +245,7 @@ class _FirstEnrollmentViewState extends State<_FirstEnrollmentView> {
                       child: PageRefreshScope(
                         onRefresh: _cubit.refresh,
                         refreshOnSynced: true,
+                        refreshOnPulled: true,
                         child: OnlineOnly(
                           builder: (context, online) => _page(
                             context,

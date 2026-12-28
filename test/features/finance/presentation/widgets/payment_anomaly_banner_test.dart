@@ -41,14 +41,16 @@ class _FakeAnomaliesCubit extends Cubit<PaymentAnomaliesState>
 PaymentAnomaly _anomaly({
   String id = 'a-1',
   String? cashier = 'Jean',
-  String? reason = 'Montant supérieur au reste dû',
+  String? reason = 'Charge TUITION is overpaid by 25000 cents',
+  int? excess = 25000,
 }) => PaymentAnomaly(
   id: id,
   paymentId: 'p-1',
   studentId: 's-1',
   kind: PaymentAnomalyKind.overpayment,
-  excessInCents: 25000,
+  excessInCents: excess,
   currency: 'CDF',
+  feeCode: 'TUITION',
   reason: reason,
   cashierFirstName: cashier,
   cashierLastName: cashier == null ? null : 'Kabeya',
@@ -118,7 +120,13 @@ void main() {
 
     expect(find.text('Trop-perçu à arbitrer'), findsOneWidget);
     expect(find.textContaining('Jean Kabeya'), findsOneWidget);
-    expect(find.textContaining('Montant supérieur'), findsOneWidget);
+    // Le frais et le montant, dans la langue de l'écran ; jamais la phrase
+    // technique du serveur.
+    expect(
+      find.textContaining(RegExp(r'250\sFC reçus en trop')),
+      findsOneWidget,
+    );
+    expect(find.textContaining('overpaid'), findsNothing);
   });
 
   // C'est tout l'intérêt de ce bandeau : aucune croix, aucun glissement, aucune
@@ -150,8 +158,8 @@ void main() {
     expect(find.textContaining('1 autre'), findsOneWidget);
   });
 
-  testWidgets('reste lisible sans caissier ni motif connus', (tester) async {
-    await _pump(tester, [_anomaly(cashier: null, reason: null)]);
+  testWidgets('reste lisible sans caissier ni montant connus', (tester) async {
+    await _pump(tester, [_anomaly(cashier: null, excess: null)]);
 
     expect(find.text('Trop-perçu à arbitrer'), findsOneWidget);
     expect(find.textContaining('dépasse le reste dû'), findsOneWidget);

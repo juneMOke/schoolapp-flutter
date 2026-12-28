@@ -284,7 +284,7 @@ class _CashReportViewerState extends State<CashReportViewer> {
       final builder = widget.pdfPreviewBuilder;
       return builder != null
           ? builder(file)
-          : EteeloPdfPreview(bytes: file.bytes, fileName: file.fileName);
+          : EteeloPdfPreview(bytes: file.bytes);
     }
     final workbook = loaded.workbook;
     if (workbook == null) {

@@ -71,6 +71,7 @@ class CashierSuggestField extends StatelessWidget {
             hint: l10n.finBillStudentHint,
             clearLabel: l10n.finBillClearSearch,
             radius: AppRadius.brSm,
+            height: AppDimensions.minTouchTarget,
             onChanged: onChanged,
             onSubmitted: (_) => submit(),
           ),

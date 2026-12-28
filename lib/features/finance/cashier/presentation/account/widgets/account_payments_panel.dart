@@ -47,6 +47,8 @@ class AccountPaymentsPanel extends StatelessWidget {
           children: [
             EteeloSectionHead(
               compact: true,
+              badgeSize: AppDimensions.finBillAccountHeadBadge,
+              subtitleSize: AppTypography.bodySmall.fontSize,
               icon: Icons.receipt_long_outlined,
               tone: AppColors.bleuArdoise,
               soft: AppColors.finFeesIconBlueSoft,

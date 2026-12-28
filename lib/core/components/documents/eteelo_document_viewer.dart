@@ -275,10 +275,7 @@ class EteeloDocumentViewerView extends StatelessWidget {
             const Divider(height: 1, color: AppColors.border),
             Flexible(
               child: preview == null
-                  ? EteeloPdfPreview(
-                      bytes: document.bytes,
-                      fileName: document.fileName,
-                    )
+                  ? EteeloPdfPreview(bytes: document.bytes)
                   : preview(context, document),
             ),
             const Divider(height: 1, color: AppColors.border),

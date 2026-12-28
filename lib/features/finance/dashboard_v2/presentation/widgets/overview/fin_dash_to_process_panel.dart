@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/formatters/count_format.dart';
@@ -123,7 +124,12 @@ class FinDashToProcessPanel extends StatelessWidget {
                     for (final p in points)
                       SizedBox(
                         width: w,
-                        child: TodoPointCard(point: p),
+                        child: TodoPointCard(
+                          point: p,
+                          actionPlace: w < AppDimensions.finDashPointArrowMax
+                              ? TodoPointAction.arrow
+                              : TodoPointAction.end,
+                        ),
                       ),
                   ],
                 );

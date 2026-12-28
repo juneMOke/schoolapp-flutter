@@ -110,10 +110,14 @@ class _Chip extends StatelessWidget {
                     Icon(i, size: AppDimensions.detailMiniIconSize, color: ink),
                     const SizedBox(width: AppSpacing.tight),
                   ],
-                  Text(
-                    label,
-                    style: AppTypography.calendarRowTitleSmall.copyWith(
-                      color: ink,
+                  // Plus large que l'écran (téléphone, grand texte) : il se
+                  // replie au lieu de déborder.
+                  Flexible(
+                    child: Text(
+                      label,
+                      style: AppTypography.calendarRowTitleSmall.copyWith(
+                        color: ink,
+                      ),
                     ),
                   ),
                   if (n != null) ...[

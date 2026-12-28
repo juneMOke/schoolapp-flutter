@@ -84,7 +84,7 @@ void main() {
 
     tearDown(() => states.close());
 
-    Future<void> pumpClosing(WidgetTester tester) async {
+    Future<void> pumpClosing(WidgetTester tester, {bool pulled = false}) async {
       screen = 0;
       await tester.pumpWidget(
         BlocProvider<SyncStatusCubit>.value(
@@ -92,6 +92,7 @@ void main() {
           child: MaterialApp(
             home: PageRefreshScope(
               refreshOnSynced: true,
+              refreshOnPulled: pulled,
               onRefresh: () async => screen++,
               child: const SingleChildScrollView(
                 physics: AlwaysScrollableScrollPhysics(),
@@ -110,24 +111,19 @@ void main() {
       expect(screen, 1);
     });
 
-    // Première copie d'une tablette : la pastille est déjà « À jour » quand la
-    // copie se termine ; seule la date de synchro bouge (TNRA Inscriptions).
-    testWidgets('déjà à jour, une copie qui se termine relit l écran', (
-      tester,
-    ) async {
-      await pumpClosing(tester);
-      states.add(const SyncStatusState(status: SyncStatus.synced));
-      await tester.pumpAndSettle();
-      states.add(
-        const SyncStatusState(status: SyncStatus.synced, lastSyncAtMs: 1000),
-      );
-      await tester.pumpAndSettle();
-      expect(screen, 2);
-      // La date effacée (session fermée) n'est pas une copie terminée.
-      states.add(const SyncStatusState(status: SyncStatus.synced));
-      await tester.pumpAndSettle();
-      expect(screen, 2);
-    });
+    for (final pulled in [true, false]) {
+      testWidgets('données descendues, pastille déjà à jour : '
+          '${pulled ? 'relit' : 'ne relit pas sans l option'}', (tester) async {
+        await pumpClosing(tester, pulled: pulled);
+        states.add(const SyncStatusState(status: SyncStatus.synced));
+        await tester.pumpAndSettle();
+        states.add(
+          const SyncStatusState(status: SyncStatus.synced, lastSyncAtMs: 1),
+        );
+        await tester.pumpAndSettle();
+        expect(screen, pulled ? 2 : 1);
+      });
+    }
 
     testWidgets('tirer la page : la synchro, puis UNE lecture', (tester) async {
       await pumpClosing(tester);
