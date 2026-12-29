@@ -13630,6 +13630,8 @@
   "agdYearDeletePublished": "Les enseignants ne le verront plus.",
   "agdYearOutOfYear": "{count, plural, =1{1 événement sort de l'année du cadre national ({range}). Changez sa date ou supprimez-le pour publier.} other{{count} événements sortent de l'année du cadre national ({range}). Changez leurs dates ou supprimez-les pour publier.}}",
   "@agdYearOutOfYear": {"placeholders": {"count": {"type": "int"}, "range": {"type": "String"}}},
+  "agdYearExamOnHoliday": "{count, plural, =1{1 examen tombe seulement sur des jours fériés. Changez sa date ou supprimez-le pour publier.} other{{count} examens tombent seulement sur des jours fériés. Changez leurs dates ou supprimez-les pour publier.}}",
+  "@agdYearExamOnHoliday": {"placeholders": {"count": {"type": "int"}}},
   "agdYearOutOfYearItem": "« {title} » · {dates}",
   "@agdYearOutOfYearItem": {"placeholders": {"title": {"type": "String"}, "dates": {"type": "String"}}},
   "agdYearPublishChanged": "Le calendrier vient de changer sur un autre poste : il a été relu. Vérifiez-le, puis publiez de nouveau.",

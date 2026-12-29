@@ -43392,6 +43392,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 event falls outside the national framework year ({range}). Change its date or delete it to publish.} other{{count} events fall outside the national framework year ({range}). Change their dates or delete them to publish.}}'**
   String agdYearOutOfYear(int count, String range);
 
+  /// No description provided for @agdYearExamOnHoliday.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 exam falls only on public holidays. Change its date or delete it to publish.} other{{count} exams fall only on public holidays. Change their dates or delete them to publish.}}'**
+  String agdYearExamOnHoliday(int count);
+
   /// No description provided for @agdYearOutOfYearItem.
   ///
   /// In en, this message translates to:

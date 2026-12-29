@@ -15,12 +15,13 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// Publier un calendrier (O5, CAL-R10).
 extension SchoolCalendarPublishActions on SchoolCalendarPageActions {
   /// Un seul envoi, même sur un double appui (la fenêtre se ferme). Les
-  /// événements hors du cadre se nomment avant l'envoi ; si le serveur en
-  /// refuse d'autres ([refusedIds]), la fenêtre revient avec leurs noms.
+  /// événements hors du cadre et les examens sur un férié se nomment avant
+  /// l'envoi ; si le serveur en nomme d'autres ([refused]), la fenêtre revient
+  /// avec eux.
   Future<void> publish({
     required bool online,
     SchoolCalendar? source,
-    List<String> refusedIds = const [],
+    CalendarRefusalFailure? refused,
   }) async {
     final l10n = AppLocalizations.of(context)!;
     final state = cubit.state;
@@ -39,7 +40,7 @@ extension SchoolCalendarPublishActions on SchoolCalendarPageActions {
       (_) => BlocBuilder<SchoolCalendarCubit, SchoolCalendarState>(
         bloc: cubit,
         builder: (_, now) =>
-            _dialog(now, calendar, online: online, refusedIds: refusedIds),
+            _dialog(now, calendar, online: online, refused: refused),
       ),
     );
     if (!context.mounted || !ok) return;
@@ -52,17 +53,10 @@ extension SchoolCalendarPublishActions on SchoolCalendarPageActions {
         if (failure is CalendarRefusalFailure) {
           switch (failure.refusal) {
             // Sans rien à nommer sur l'appareil, le motif seul se lit.
-            case CalendarRefusal.eventsOutOfYear
-                when _outside(
-                  cubit.state,
-                  calendar,
-                  failure.eventIds,
-                ).isNotEmpty:
-              return publish(
-                online: online,
-                source: source,
-                refusedIds: failure.eventIds,
-              );
+            case CalendarRefusal.eventsOutOfYear ||
+                    CalendarRefusal.examOnHoliday
+                when _named(cubit.state, calendar, failure).isNotEmpty:
+              return publish(online: online, source: source, refused: failure);
             case CalendarRefusal.changed:
               return AppSnackBar.showError(context, l10n.agdYearPublishChanged);
             default:
@@ -80,27 +74,43 @@ extension SchoolCalendarPublishActions on SchoolCalendarPageActions {
     );
   }
 
-  /// Les événements hors de l'année : ceux que l'appareil voit, et ceux que
-  /// le serveur a nommés.
-  Set<CalendarElement> _outside(
+  /// Les événements que le refus nomme et que l'appareil connaît.
+  List<CalendarElement> _named(
     SchoolCalendarState state,
     SchoolCalendar calendar,
-    List<String> refusedIds,
-  ) => {
-    ...state.outOfYearOf(calendar),
+    CalendarRefusalFailure refused,
+  ) => [
     for (final r in state.recordsOf(calendar))
-      if (refusedIds.contains(r.element.id)) r.element,
-  };
+      if (refused.eventIds.contains(r.element.id)) r.element,
+  ];
+
+  /// Ceux que l'appareil voit fautifs, et ceux que le serveur a nommés pour ce
+  /// motif, déjà écrits.
+  List<String> _faulty(
+    List<CalendarElement> seen,
+    CalendarRefusal refusal, {
+    required SchoolCalendarState state,
+    required SchoolCalendar calendar,
+    required CalendarRefusalFailure? refused,
+  }) => [
+    for (final e in {
+      ...seen,
+      if (refused != null && refused.refusal == refusal)
+        ..._named(state, calendar, refused),
+    })
+      AppLocalizations.of(context)!.agdYearOutOfYearItem(
+        e.title,
+        CalendarLabels.dates(context, e, year: true),
+      ),
+  ];
 
   PublishCalendarDialog _dialog(
     SchoolCalendarState state,
     SchoolCalendar calendar, {
     required bool online,
-    required List<String> refusedIds,
+    required CalendarRefusalFailure? refused,
   }) {
-    final l10n = AppLocalizations.of(context)!;
     final summary = state.summaryOf(calendar);
-    final outside = _outside(state, calendar, refusedIds);
     final current = state.inForce;
     return PublishCalendarDialog(
       relay: current == null || current.id == calendar.id
@@ -122,13 +132,20 @@ extension SchoolCalendarPublishActions on SchoolCalendarPageActions {
         calendar.startDate,
         calendar.endDate,
       ),
-      outOfYear: [
-        for (final e in outside)
-          l10n.agdYearOutOfYearItem(
-            e.title,
-            CalendarLabels.dates(context, e, year: true),
-          ),
-      ],
+      outOfYear: _faulty(
+        state.outOfYearOf(calendar),
+        CalendarRefusal.eventsOutOfYear,
+        state: state,
+        calendar: calendar,
+        refused: refused,
+      ),
+      examsOnHoliday: _faulty(
+        state.examsOnHolidayOf(calendar),
+        CalendarRefusal.examOnHoliday,
+        state: state,
+        calendar: calendar,
+        refused: refused,
+      ),
     );
   }
 }

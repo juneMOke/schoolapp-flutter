@@ -74,20 +74,24 @@ class CalendarDetailView extends StatelessWidget {
           ),
         ),
         if (!online)
-          CalendarNoticeLine(
-            icon: Icons.cloud_off_outlined,
-            lead: l10n.agdYearOfflineLead,
-            text: l10n.agdYearOfflineBody,
+          EtRiseIn(
+            child: CalendarNoticeLine(
+              icon: Icons.cloud_off_outlined,
+              lead: l10n.agdYearOfflineLead,
+              text: l10n.agdYearOfflineBody,
+            ),
           ),
         if (verify > 0 && !readOnly)
-          CalendarNoticeLine(
-            icon: Icons.warning_amber_rounded,
-            lead: l10n.agdYearVerifyLead(verify),
-            text: l10n.agdYearVerifyBody(verify),
-            link: state.verifyOnly
-                ? l10n.schoolCalendarShowAll
-                : l10n.schoolCalendarReview,
-            onLink: () => cubit.setVerifyOnly(!state.verifyOnly),
+          EtRiseIn(
+            child: CalendarNoticeLine(
+              icon: Icons.warning_amber_rounded,
+              lead: l10n.agdYearVerifyLead(verify),
+              text: l10n.agdYearVerifyBody(verify),
+              link: state.verifyOnly
+                  ? l10n.schoolCalendarShowAll
+                  : l10n.schoolCalendarReview,
+              onLink: () => cubit.setVerifyOnly(!state.verifyOnly),
+            ),
           ),
         if (compact && hasActions)
           CalendarPhoneActions(actions: actions, canWrite: canWrite),

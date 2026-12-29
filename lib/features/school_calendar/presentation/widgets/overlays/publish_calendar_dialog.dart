@@ -33,6 +33,9 @@ class PublishCalendarDialog extends StatelessWidget {
   final List<String> outOfYear;
   final String yearRange;
 
+  /// Les examens posés seulement sur des fériés : ils bloquent aussi.
+  final List<String> examsOnHoliday;
+
   const PublishCalendarDialog({
     super.key,
     required this.year,
@@ -45,6 +48,7 @@ class PublishCalendarDialog extends StatelessWidget {
     this.relay,
     this.outOfYear = const [],
     this.yearRange = '',
+    this.examsOnHoliday = const [],
   });
 
   static Future<bool> show(BuildContext context, WidgetBuilder builder) =>
@@ -57,7 +61,12 @@ class PublishCalendarDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final blocked = !hasFramework || !online || pending || outOfYear.isNotEmpty;
+    final blocked =
+        !hasFramework ||
+        !online ||
+        pending ||
+        outOfYear.isNotEmpty ||
+        examsOnHoliday.isNotEmpty;
     final relay = this.relay;
     Widget gap(Widget child) => Padding(
       padding: const EdgeInsets.only(top: AppSpacing.sm),
@@ -89,6 +98,13 @@ class PublishCalendarDialog extends StatelessWidget {
               [
                 l10n.agdYearOutOfYear(outOfYear.length, yearRange),
                 ...outOfYear,
+              ].join('\n'),
+            ),
+          if (examsOnHoliday.isNotEmpty)
+            EteeloNotice.error(
+              [
+                l10n.agdYearExamOnHoliday(examsOnHoliday.length),
+                ...examsOnHoliday,
               ].join('\n'),
             ),
           if (toVerify > 0)

@@ -28919,6 +28919,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String agdYearExamOnHoliday(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count exams fall only on public holidays. Change their dates or delete them to publish.',
+      one:
+          '1 exam falls only on public holidays. Change its date or delete it to publish.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String agdYearOutOfYearItem(String title, String dates) {
     return '“$title” · $dates';
   }
