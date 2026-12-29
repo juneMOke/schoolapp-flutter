@@ -7,12 +7,13 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/weekday.dart';
 import 'package:school_app_flutter/features/schedule/presentation/helpers/schedule_weekday_labels.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/timetable_dates.dart';
 import 'package:school_app_flutter/features/schedule/presentation/widgets/schedule_grid_marks.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Le sélecteur de jour d'une classe (EDT §4.6 E) : « Lun. / 8 juin / 5 h »
 /// (« auj. » pour aujourd'hui, la période pour un jour fermé), le jour choisi
-/// en terre cuite. Les six jours se partagent la ligne ; trop étroite, elle
+/// en bleu nuit. Les six jours se partagent la ligne ; trop étroite, elle
 /// défile de côté, chaque jour gardant sa cible de 48 dp.
 class ClassDaySelector extends StatelessWidget {
   final List<Weekday> days;
@@ -47,14 +48,18 @@ class ClassDaySelector extends StatelessWidget {
             ? l10n.scheduleToday
             : date == null
             ? null
-            : ml.formatShortMonthDay(date),
-        pill: closed?.header ?? l10n.classTimetableDayHours(hours[day] ?? 0),
+            : TimetableDates.day(context, date),
+        pill:
+            closed?.short ??
+            closed?.header ??
+            l10n.classTimetableDayHours(hours[day] ?? 0),
         spoken: [
           ScheduleWeekdayLabels.long(l10n, day),
           if (date != null) ml.formatMediumDate(date),
           if (day == today) l10n.scheduleTodaySemantics,
           closed?.header ?? l10n.classTimetableDayHours(hours[day] ?? 0),
         ].join(' · '),
+        pillTone: closed?.tone,
         selected: day == selectedDay,
         today: day == today,
         onTap: () => onDaySelected(day),
@@ -66,7 +71,8 @@ class ClassDaySelector extends StatelessWidget {
         const gap = AppSpacing.sm;
         final fits =
             (constraints.maxWidth - gap * (days.length - 1)) / days.length >=
-            AppDimensions.minTouchTarget;
+            AppDimensions.agdTtDayTabMinWidth *
+                MediaQuery.textScalerOf(context).scale(1);
         if (fits) {
           return IntrinsicHeight(
             child: Row(
@@ -87,7 +93,9 @@ class ClassDaySelector extends StatelessWidget {
               for (final (i, day) in days.indexed) ...[
                 if (i > 0) const SizedBox(width: gap),
                 SizedBox(
-                  width: AppDimensions.timetableDayButtonMinWidth,
+                  width:
+                      AppDimensions.agdTtDayTabMinWidth *
+                      MediaQuery.textScalerOf(context).scale(1),
                   child: button(day),
                 ),
               ],
@@ -103,6 +111,9 @@ class _DayButton extends StatelessWidget {
   final String label;
   final String? date;
   final String pill;
+
+  /// Un jour sans cours : sa pastille prend la teinte de l'événement.
+  final Color? pillTone;
   final String spoken;
   final bool selected;
   final bool today;
@@ -112,6 +123,7 @@ class _DayButton extends StatelessWidget {
     required this.label,
     required this.date,
     required this.pill,
+    this.pillTone,
     required this.spoken,
     required this.selected,
     required this.today,
@@ -141,17 +153,10 @@ class _DayButton extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: AppRadius.brLg,
               color: selected
-                  ? null
+                  ? AppColors.bleuProfond
                   : today
                   ? AppColors.timetableWarmSurface
                   : AppColors.surfaceRaised,
-              gradient: selected
-                  ? const LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [AppColors.terreCuite, AppColors.terreCuiteDark],
-                    )
-                  : null,
               border: selected
                   ? null
                   : Border.all(
@@ -197,7 +202,10 @@ class _DayButton extends StatelessWidget {
                         ? AppColors.textOnDark.withValues(
                             alpha: AppDimensions.timetableHeaderClosedVeil,
                           )
-                        : AppColors.surfaceAlt,
+                        : pillTone?.withValues(
+                                alpha: AppDimensions.agdTtSuspendedVeil,
+                              ) ??
+                              AppColors.surfaceAlt,
                     borderRadius: AppRadius.brPill,
                   ),
                   child: FittedBox(
@@ -206,7 +214,7 @@ class _DayButton extends StatelessWidget {
                       pill,
                       maxLines: 1,
                       style: AppTextStyles.codeMuted.copyWith(
-                        color: ink,
+                        color: selected ? ink : pillTone ?? ink,
                         fontWeight: FontWeight.w700,
                       ),
                     ),

@@ -1,0 +1,180 @@
+{
+  "description": "Ordre des élèves d'une classe (Classes v2) : nom, post-nom, prénom ; casse et accents repliés, bords ignorés, ligatures dépliées ; une partie absente ou vide en dernier ; puis studentId en texte. 'students' est l'entrée, 'expected' les studentId dans l'ordre attendu.",
+  "cases": [
+    {
+      "name": "accents et casse repliés",
+      "students": [
+        {
+          "studentId": "00000001-0000-4000-8000-000000000000",
+          "lastName": "Zola",
+          "middleName": "A",
+          "firstName": "A"
+        },
+        {
+          "studentId": "00000002-0000-4000-8000-000000000000",
+          "lastName": "Émile",
+          "middleName": "A",
+          "firstName": "A"
+        },
+        {
+          "studentId": "00000003-0000-4000-8000-000000000000",
+          "lastName": "elonga",
+          "middleName": "A",
+          "firstName": "A"
+        },
+        {
+          "studentId": "00000004-0000-4000-8000-000000000000",
+          "lastName": "EMONGO",
+          "middleName": "A",
+          "firstName": "A"
+        }
+      ],
+      "expected": [
+        "00000003-0000-4000-8000-000000000000",
+        "00000002-0000-4000-8000-000000000000",
+        "00000004-0000-4000-8000-000000000000",
+        "00000001-0000-4000-8000-000000000000"
+      ]
+    },
+    {
+      "name": "post-nom puis prénom",
+      "students": [
+        {
+          "studentId": "00000001-0000-4000-8000-000000000000",
+          "lastName": "Kabeya",
+          "middleName": "Mbuyi",
+          "firstName": "Zoé"
+        },
+        {
+          "studentId": "00000002-0000-4000-8000-000000000000",
+          "lastName": "Kabeya",
+          "middleName": "Ilunga",
+          "firstName": "Zoé"
+        },
+        {
+          "studentId": "00000003-0000-4000-8000-000000000000",
+          "lastName": "KABEYA",
+          "middleName": "mbuyi",
+          "firstName": "Aline"
+        }
+      ],
+      "expected": [
+        "00000002-0000-4000-8000-000000000000",
+        "00000003-0000-4000-8000-000000000000",
+        "00000001-0000-4000-8000-000000000000"
+      ]
+    },
+    {
+      "name": "partie absente ou vide en dernier",
+      "students": [
+        {
+          "studentId": "00000001-0000-4000-8000-000000000000",
+          "lastName": "Kasongo",
+          "middleName": null,
+          "firstName": "Aline"
+        },
+        {
+          "studentId": "00000002-0000-4000-8000-000000000000",
+          "lastName": "Kasongo",
+          "middleName": "Zawadi",
+          "firstName": "Aline"
+        },
+        {
+          "studentId": "00000003-0000-4000-8000-000000000000",
+          "lastName": "Kasongo",
+          "middleName": "  ",
+          "firstName": "Alain"
+        },
+        {
+          "studentId": "00000004-0000-4000-8000-000000000000",
+          "lastName": null,
+          "middleName": "Abeli",
+          "firstName": "Aline"
+        },
+        {
+          "studentId": "00000005-0000-4000-8000-000000000000",
+          "lastName": "Kasongo",
+          "middleName": "Zawadi",
+          "firstName": null
+        }
+      ],
+      "expected": [
+        "00000002-0000-4000-8000-000000000000",
+        "00000005-0000-4000-8000-000000000000",
+        "00000003-0000-4000-8000-000000000000",
+        "00000001-0000-4000-8000-000000000000",
+        "00000004-0000-4000-8000-000000000000"
+      ]
+    },
+    {
+      "name": "homonymes départagés par l'identifiant",
+      "students": [
+        {
+          "studentId": "00000009-0000-4000-8000-000000000000",
+          "lastName": "Ilunga",
+          "middleName": "Kalala",
+          "firstName": "Jean"
+        },
+        {
+          "studentId": "00000002-0000-4000-8000-000000000000",
+          "lastName": "ILUNGA",
+          "middleName": "Kalala ",
+          "firstName": "jean"
+        }
+      ],
+      "expected": [
+        "00000002-0000-4000-8000-000000000000",
+        "00000009-0000-4000-8000-000000000000"
+      ]
+    },
+    {
+      "name": "ligatures, traits d'union et espaces",
+      "students": [
+        {
+          "studentId": "00000001-0000-4000-8000-000000000000",
+          "lastName": "N'Sele",
+          "middleName": "A",
+          "firstName": "A"
+        },
+        {
+          "studentId": "00000002-0000-4000-8000-000000000000",
+          "lastName": "Nsele",
+          "middleName": "A",
+          "firstName": "A"
+        },
+        {
+          "studentId": "00000003-0000-4000-8000-000000000000",
+          "lastName": "Cœur",
+          "middleName": "A",
+          "firstName": "A"
+        },
+        {
+          "studentId": "00000004-0000-4000-8000-000000000000",
+          "lastName": "Coeura",
+          "middleName": "A",
+          "firstName": "A"
+        },
+        {
+          "studentId": "00000005-0000-4000-8000-000000000000",
+          "lastName": "Mbo-Lolo",
+          "middleName": "A",
+          "firstName": "A"
+        },
+        {
+          "studentId": "00000006-0000-4000-8000-000000000000",
+          "lastName": "Mbo Lolo",
+          "middleName": "A",
+          "firstName": "A"
+        }
+      ],
+      "expected": [
+        "00000003-0000-4000-8000-000000000000",
+        "00000004-0000-4000-8000-000000000000",
+        "00000006-0000-4000-8000-000000000000",
+        "00000005-0000-4000-8000-000000000000",
+        "00000001-0000-4000-8000-000000000000",
+        "00000002-0000-4000-8000-000000000000"
+      ]
+    }
+  ]
+}

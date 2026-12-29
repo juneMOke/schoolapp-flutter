@@ -8,6 +8,9 @@ extension SuspensionReasonLabel on SuspensionReason {
     SuspensionReason.family => l10n.suspensionReasonFamily,
     SuspensionReason.disciplinary => l10n.suspensionReasonDisciplinary,
     SuspensionReason.prolongedAbsence => l10n.suspensionReasonProlongedAbsence,
+    SuspensionReason.transferredOut => l10n.suspensionReasonTransferredOut,
+    SuspensionReason.droppedOut => l10n.suspensionReasonDroppedOut,
+    SuspensionReason.relocated => l10n.suspensionReasonRelocated,
     SuspensionReason.other => l10n.suspensionReasonOther,
   };
 }

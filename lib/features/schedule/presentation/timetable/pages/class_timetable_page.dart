@@ -1,32 +1,35 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/keyboard/page_action_shortcut.dart';
-import 'package:school_app_flutter/features/school_calendar/domain/services/calendar_days.dart';
-import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
-import 'package:school_app_flutter/core/offline/online_only.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
-import 'package:school_app_flutter/core/components/skeletons/eteelo_list_skeleton.dart';
+import 'package:school_app_flutter/core/components/keyboard/page_action_shortcut.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/layout/page_content_width.dart';
 import 'package:school_app_flutter/core/navigation/location_params_sync.dart';
+import 'package:school_app_flutter/core/navigation/location_query.dart';
+import 'package:school_app_flutter/core/offline/online_only.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/widgets/app_page_background.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_empty_result.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_page_header.dart';
+import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/weekday.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/bloc/class_timetable_cubit.dart';
-import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/class_picker.dart';
-import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/class_timetable_content.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/hero/class_timetable_hero.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/states/class_timetable_empty_states.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/states/class_timetable_error_state.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/states/timetable_skeleton.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/timetable_board.dart';
+import 'package:school_app_flutter/features/school_calendar/domain/services/calendar_days.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// Agenda & Horaires ▸ Emploi du temps : l'emploi du temps publié d'une classe,
-/// en semaine ou à la journée. L'adresse retient la classe, la vue et le jour
-/// (EDT fiche, A1).
+/// Agenda & Horaires ▸ Emploi du temps : l'emploi du temps d'une classe,
+/// consulté en semaine ou à la journée, et construit en brouillon. L'adresse
+/// retient la classe, la vue, le jour et la semaine.
 class ClassTimetablePage extends StatelessWidget {
-  const ClassTimetablePage({super.key});
+  /// L'instant présent ; l'horloge par défaut.
+  final DateTime Function() clock;
+
+  const ClassTimetablePage({super.key, this.clock = DateTime.now});
 
   static const classParam = 'classe';
   static const modeParam = 'vue';
@@ -36,114 +39,107 @@ class ClassTimetablePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => BlocProvider(
     create: (_) => GetIt.instance<ClassTimetableCubit>()..load(pull: true),
-    // Une case écrasée par un autre appareil : prévenir une fois (R18).
-    child: BlocConsumer<ClassTimetableCubit, ClassTimetableState>(
-      listenWhen: (a, b) => (b.view?.superseded ?? 0) > 0 && a.view != b.view,
-      listener: (context, state) => AppSnackBar.showInfo(
-        context,
-        AppLocalizations.of(
-          context,
-        )!.classTimetableSuperseded(state.view!.superseded),
-      ),
-      builder: (context, state) {
-        final cubit = context.read<ClassTimetableCubit>();
-        return LocationParamsSync(
-          current: {
-            classParam: state.classroomId,
-            modeParam: state.mode?.name,
-            dayParam: state.day?.wire,
-            weekParam: state.week == null
-                ? null
-                : CalendarDays.format(state.week!),
-          },
-          onLocation: (values) {
-            unawaited(cubit.selectClass(values[classParam]));
-            unawaited(cubit.setWeek(CalendarDays.tryParse(values[weekParam])));
-            cubit
-              ..setMode(
-                ClassTimetableMode.values
-                    .where((m) => m.name == values[modeParam])
-                    .firstOrNull,
-              )
-              ..setDay(
-                values[dayParam] == null
-                    ? null
-                    : WeekdayX.fromWire(values[dayParam]),
-              );
-          },
-          child: AppPageBackground(
-            width: PageContentWidth.wide,
-            child: OnlineOnly(
-              builder: (context, online) =>
-                  _Body(state: state, cubit: cubit, online: online),
-            ),
-          ),
-        );
-      },
+    child: BlocListener<ClassTimetableCubit, ClassTimetableState>(
+      listenWhen: _refused,
+      listener: (context, _) => _forgetClass(context),
+      child: _screen(),
     ),
   );
-}
 
-class _Body extends StatelessWidget {
-  final ClassTimetableState state;
-  final ClassTimetableCubit cubit;
-  final bool online;
-
-  const _Body({required this.state, required this.cubit, required this.online});
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final header = EteeloPageHeader(
-      eyebrow: l10n.classTimetableEyebrow,
-      title: l10n.classTimetableTitle,
-    );
-    final picker =
-        state.status == ClassTimetableStatus.ready && state.options.isNotEmpty;
-    final content = switch (state.status) {
-      ClassTimetableStatus.loading => EteeloListSkeleton(
-        rowCount: 3,
-        pillCount: 2,
-        showAvatar: false,
-        semanticsLabel: l10n.classTimetableLoading,
-      ),
-      ClassTimetableStatus.failure => ClassTimetableErrorState(
-        failure: state.failure ?? const StorageFailure(),
-        onRetry: () => unawaited(cubit.load(pull: true)),
-      ),
-      ClassTimetableStatus.ready when state.options.isEmpty =>
-        EteeloEmptyResult(
-          label: l10n.classTimetableNoClassTitle,
-          description: l10n.classTimetableNoClassBody,
-          medallionIcon: Icons.class_outlined,
-          fullWidthCard: true,
+  Widget _screen() =>
+      // Une case écrasée par un autre appareil : prévenir une fois.
+      BlocConsumer<ClassTimetableCubit, ClassTimetableState>(
+        listenWhen: (a, b) => (b.view?.superseded ?? 0) > 0 && a.view != b.view,
+        listener: (context, state) => AppSnackBar.showInfo(
+          context,
+          AppLocalizations.of(
+            context,
+          )!.classTimetableSuperseded(state.view!.superseded),
         ),
-      ClassTimetableStatus.ready => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          ClassPicker(
-            options: state.options,
-            selectedId: state.classroomId,
-            onSelected: (id) => unawaited(cubit.selectClass(id)),
+        builder: (context, state) {
+          final cubit = context.read<ClassTimetableCubit>();
+          return LocationParamsSync(
+            current: {
+              classParam: state.classroomId,
+              modeParam: state.mode?.name,
+              dayParam: state.day?.wire,
+              weekParam: state.week == null
+                  ? null
+                  : CalendarDays.format(state.week!),
+            },
+            // La classe reprise de la mémoire n'est pas un geste.
+            quietKeys: {if (state.remembered) classParam},
+            onLocation: (values) => _follow(cubit, values),
+            child: AppPageBackground(
+              width: PageContentWidth.wide,
+              child: OnlineOnly(
+                builder: (context, online) => PageActionShortcut(
+                  action: PageAction.refresh,
+                  onInvoke: () => unawaited(cubit.load(pull: true)),
+                  child: _body(state, cubit, online: online),
+                ),
+              ),
+            ),
+          );
+        },
+      );
+
+  void _follow(ClassTimetableCubit cubit, Map<String, String?> values) {
+    unawaited(cubit.selectClass(values[classParam]));
+    unawaited(cubit.setWeek(CalendarDays.tryParse(values[weekParam])));
+    cubit
+      ..setMode(
+        ClassTimetableMode.values
+            .where((m) => m.name == values[modeParam])
+            .firstOrNull,
+      )
+      ..setDay(
+        values[dayParam] == null ? null : WeekdayX.fromWire(values[dayParam]),
+      );
+  }
+
+  /// Une classe inconnue se referme parfois avant le rendu suivant : l'écran
+  /// n'a pas changé, il faut corriger l'adresse ici.
+  static bool _refused(ClassTimetableState a, ClassTimetableState b) =>
+      a.classroomId != null && a.selected == null && b.classroomId == null;
+
+  void _forgetClass(BuildContext context) {
+    final router = LocationQuery.ownedBy(context);
+    if (router == null) return;
+    Router.neglect(
+      context,
+      () => LocationQuery.write(router, {classParam: null}),
+    );
+  }
+
+  Widget _body(
+    ClassTimetableState state,
+    ClassTimetableCubit cubit, {
+    required bool online,
+  }) {
+    if (state.status == ClassTimetableStatus.ready &&
+        state.options.isNotEmpty) {
+      return TimetableBoard(
+        state: state,
+        cubit: cubit,
+        online: online,
+        clock: clock,
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppSpacing.lg,
+      children: [
+        const ClassTimetableHero(),
+        switch (state.status) {
+          ClassTimetableStatus.loading => const TimetableSkeleton(picker: true),
+          ClassTimetableStatus.failure => ClassTimetableErrorState(
+            failure: state.failure ?? const StorageFailure(),
+            onRetry: () => unawaited(cubit.load(pull: true)),
           ),
-          const SizedBox(height: AppSpacing.lg),
-          ClassTimetableContent(state: state, cubit: cubit, online: online),
-        ],
-      ),
-    };
-    // EDT au poste : F5 relit les flux de l'emploi du temps.
-    return PageActionShortcut(
-      action: PageAction.refresh,
-      onInvoke: () => unawaited(cubit.load(pull: true)),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          // Le choix de la classe porte le titre dans sa carte (EDT §4.6 A) ;
-          // en chargement, en erreur ou sans classe, la page le porte.
-          if (!picker) ...[header, const SizedBox(height: AppSpacing.lg)],
-          content,
-        ],
-      ),
+          ClassTimetableStatus.ready => const NoClassState(),
+        },
+      ],
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/et_popin_route.dart';
 import 'package:school_app_flutter/core/components/status/eteelo_notice.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -27,6 +28,11 @@ class PublishCalendarDialog extends StatelessWidget {
   /// pas d'autre.
   final PublishRelay? relay;
 
+  /// Les événements hors de l'année du cadre, déjà écrits (« Kermesse · 12
+  /// juil. ») : ils bloquent la publication. [yearRange] : les bornes.
+  final List<String> outOfYear;
+  final String yearRange;
+
   const PublishCalendarDialog({
     super.key,
     required this.year,
@@ -37,20 +43,21 @@ class PublishCalendarDialog extends StatelessWidget {
     required this.online,
     required this.pending,
     this.relay,
+    this.outOfYear = const [],
+    this.yearRange = '',
   });
 
-  static Future<bool> show(
-    BuildContext context,
-    PublishCalendarDialog dialog,
-  ) => showDialog<bool>(
-    context: context,
-    builder: (_) => dialog,
-  ).then((ok) => ok ?? false);
+  static Future<bool> show(BuildContext context, WidgetBuilder builder) =>
+      etShowPopin<bool>(
+        context,
+        builder,
+        overShell: true,
+      ).then((ok) => ok ?? false);
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final blocked = !hasFramework || !online || pending;
+    final blocked = !hasFramework || !online || pending || outOfYear.isNotEmpty;
     final relay = this.relay;
     Widget gap(Widget child) => Padding(
       padding: const EdgeInsets.only(top: AppSpacing.sm),
@@ -77,6 +84,13 @@ class PublishCalendarDialog extends StatelessWidget {
             EteeloNotice.error(l10n.schoolCalendarPublishNoFramework(year)),
           if (!online) EteeloNotice.error(l10n.schoolCalendarPublishOffline),
           if (pending) EteeloNotice.error(l10n.schoolCalendarPublishPending),
+          if (outOfYear.isNotEmpty)
+            EteeloNotice.error(
+              [
+                l10n.agdYearOutOfYear(outOfYear.length, yearRange),
+                ...outOfYear,
+              ].join('\n'),
+            ),
           if (toVerify > 0)
             EteeloNotice.warning(l10n.schoolCalendarPublishToVerify(toVerify)),
           gap(

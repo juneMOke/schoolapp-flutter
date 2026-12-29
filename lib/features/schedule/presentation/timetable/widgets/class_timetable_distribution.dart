@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/core/theme/color_mix.dart';
 import 'package:school_app_flutter/core/theme/course_domain_tones.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/timetable/class_timetable.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/timetable/class_timetable_view.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/class_timetable_distribution_parts.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/timetable_card.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// La répartition hebdomadaire (EDT §4.6 F), toujours sous la grille : une
@@ -19,9 +17,10 @@ class ClassTimetableDistribution extends StatelessWidget {
   final ClassTimetableView view;
   final List<ClassTimetableCell> cells;
 
-  /// Le cours repéré, et le survol d'une carte (`null` en sortant).
-  final String? linkedCoursId;
-  final ValueChanged<String?>? onHoverCours;
+  /// Les cours repérés, et le survol d'une carte ou d'un enseignant (`null` en
+  /// sortant).
+  final Set<String>? linked;
+  final ValueChanged<Set<String>?>? onLink;
 
   /// L'aide (« survolez » à la souris, « touchez » au doigt) ; `null` :
   /// aucune, en vue Jour où il n'y a pas de grille.
@@ -35,8 +34,8 @@ class ClassTimetableDistribution extends StatelessWidget {
     super.key,
     required this.view,
     required this.cells,
-    this.linkedCoursId,
-    this.onHoverCours,
+    this.linked,
+    this.onLink,
     this.hint,
     this.domainFilter,
     this.onDomainFilter,
@@ -63,35 +62,15 @@ class ClassTimetableDistribution extends StatelessWidget {
       ])
         id: labels[id]!,
     };
-    final hover = onHoverCours;
+    final link = onLink;
     final filter = onDomainFilter;
     final hint = this.hint;
-    final linked = linkedCoursId;
-    return Container(
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      decoration: BoxDecoration(
-        borderRadius: AppRadius.brLg,
-        border: Border.all(
-          color: ColorMix.tint(
-            AppColors.border,
-            AppColors.bleuArdoise,
-            AppDimensions.timetableDistributionBorderPercent,
-          ),
-        ),
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          stops: const [0, AppDimensions.timetableDistributionGlowStop],
-          colors: [
-            ColorMix.tint(
-              AppColors.surfaceRaised,
-              AppColors.bleuArdoise,
-              AppDimensions.timetableDistributionGlowPercent,
-            ),
-            AppColors.surfaceRaised,
-          ],
-        ),
-      ),
+    final linked = this.linked;
+    Set<String> taughtBy(TimetableCourse course) => {
+      for (final c in view.programme)
+        if (c.teacherId == course.teacherId) c.coursId,
+    };
+    return TimetableCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -129,14 +108,17 @@ class ClassTimetableDistribution extends StatelessWidget {
                           order,
                         ),
                         placed: counts[course.coursId] ?? 0,
-                        linked: linked == course.coursId,
+                        linked: linked?.contains(course.coursId) ?? false,
                         dimmed:
                             (domainFilter != null &&
                                 course.domainId != domainFilter) ||
-                            (linked != null && linked != course.coursId),
-                        onHover: hover == null
+                            !(linked?.contains(course.coursId) ?? true),
+                        onLink: link == null
                             ? null
-                            : (inside) => hover(inside ? course.coursId : null),
+                            : (on) => link(on ? {course.coursId} : null),
+                        onLinkTeacher: link == null || course.teacherId == null
+                            ? null
+                            : (on) => link(on ? taughtBy(course) : null),
                       ),
                     ),
                 ],

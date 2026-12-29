@@ -99,7 +99,8 @@ class ReserveHeader extends StatelessWidget {
                   ],
                 ),
               ),
-              if (counter != null)
+              if (counter != null) ...[
+                const SizedBox(width: AppSpacing.sm),
                 Text(
                   counter,
                   maxLines: 1,
@@ -111,6 +112,7 @@ class ReserveHeader extends StatelessWidget {
                         : AppColors.timetableWarmInk,
                   ),
                 ),
+              ],
               if (toggle != null)
                 Container(
                   padding: const EdgeInsets.symmetric(

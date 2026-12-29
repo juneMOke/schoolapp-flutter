@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_element.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/helpers/month_layout.dart';
@@ -114,18 +113,19 @@ void main() {
     home: Scaffold(
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
-        child: LayoutBuilder(
-          builder: (context, c) => Column(
+        child: Builder(
+          builder: (context) => Column(
             children: [
-              SchoolCalendarMonthGrid(
-                year: 2026,
-                month: 6,
-                elements: _june,
-                today: d(6, 10),
-                compact: c.maxWidth < AppBreakpoints.calendarMonthCompactMax,
-                onDayTap: (_) {},
-                onElementTap: (_) {},
-              ),
+              // Sous 600 dp, l'écran montre l'agenda du jour.
+              if (MediaQuery.sizeOf(context).width >= 600)
+                SchoolCalendarMonthGrid(
+                  year: 2026,
+                  month: 6,
+                  elements: _june,
+                  today: d(6, 10),
+                  onDayTap: (_) {},
+                  onElementTap: (_) {},
+                ),
               SchoolCalendarYearGrid(
                 months: [
                   for (var m = 9; m <= 12; m++) DateTime.utc(2025, m),
@@ -148,17 +148,7 @@ void main() {
   ) async {
     await tester.pumpWidget(host(const SizedBox()));
     await tester.pumpWidget(host(const SizedBox()));
-    expect(find.byType(SchoolCalendarMonthGrid), findsOneWidget);
     expect(find.text('10'), findsWidgets);
-  });
-
-  testWidgets('cibles du mois ≥ 48 dp au téléphone', (tester) async {
-    setTestWindow(tester, const Size(360, 740));
-    await tester.pumpWidget(host(const SizedBox()));
-    final cell = tester.getSize(
-      find.bySemanticsLabel(RegExp('10 juin 2026')).first,
-    );
-    expect(cell.height, greaterThanOrEqualTo(48));
   });
 
   testWidgets('le cadre du jour et les traits passent au-dessus des bandes', (
@@ -171,7 +161,6 @@ void main() {
           month: 6,
           elements: _june,
           today: d(6, 10),
-          compact: false,
         ),
       ),
     );

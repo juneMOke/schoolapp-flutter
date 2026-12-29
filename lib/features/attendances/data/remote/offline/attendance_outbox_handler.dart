@@ -36,6 +36,14 @@ typedef ClassroomTransferGate =
       String academicYearId,
     );
 
+/// Parmi [studentIds], ceux qui ne sont pas dans l'effectif de la classe.
+typedef ClassroomRosterGate =
+    Future<Set<String>> Function(
+      List<String> studentIds,
+      String classroomId,
+      String academicYearId,
+    );
+
 /// Pousse un agrégat d'appel `{session, absences[]}` (AF-2) vers
 /// `POST /sync/attendance`. Idempotence serveur = **clé naturelle** + LWW.
 ///
@@ -57,6 +65,7 @@ class AttendanceOutboxHandler implements OutboxWriteAccess, OutboxSyncHandler {
   final AttendanceLocalDataSource localDataSource;
   final Map<String, dynamic> requiredAuth;
   final ClassroomTransferGate pendingTransfers;
+  final ClassroomRosterGate outsideRoster;
   final CurrentUserContext? currentUser;
 
   /// Pour reprendre la descente des appels depuis le début après un refus
@@ -69,6 +78,7 @@ class AttendanceOutboxHandler implements OutboxWriteAccess, OutboxSyncHandler {
     required this.localDataSource,
     required this.requiredAuth,
     required this.pendingTransfers,
+    required this.outsideRoster,
     this.currentUser,
     this.syncMeta,
     this.now = systemClock,
@@ -80,9 +90,38 @@ class AttendanceOutboxHandler implements OutboxWriteAccess, OutboxSyncHandler {
   @override
   ModuleAccess? writeAccessFor(OutboxEntry entry) => kAttendanceRecordAccess;
 
+  /// Un placement annulé ou refusé après l'appel laisse la marque d'un élève
+  /// qui n'est pas dans la classe. Elle ne veut plus rien dire, et le serveur
+  /// refuserait pour elle la journée de toute la classe : elle est retirée.
+  Future<AttendanceAggregateRequestModel> _withoutStrangers(
+    AttendanceAggregateRequestModel aggregate,
+  ) async {
+    final session = aggregate.session;
+    final strangers = await outsideRoster(
+      aggregate.absences.map((a) => a.studentId).toList(growable: false),
+      session.classroomId,
+      session.academicYearId,
+    );
+    if (strangers.isEmpty) return aggregate;
+    await localDataSource.dropMarks(
+      classroomId: session.classroomId,
+      dateStr: session.attendanceDate,
+      academicYearId: session.academicYearId,
+      studentIds: strangers,
+    );
+    return AttendanceAggregateRequestModel(
+      session: session,
+      authorId: aggregate.authorId,
+      absences: [
+        for (final absence in aggregate.absences)
+          if (!strangers.contains(absence.studentId)) absence,
+      ],
+    );
+  }
+
   @override
   Future<OutboxDispatchResult> dispatch(OutboxEntry entry) async {
-    late final AttendanceAggregateRequestModel aggregate;
+    late AttendanceAggregateRequestModel aggregate;
     try {
       aggregate = AttendanceAggregateRequestModel.fromJsonString(entry.payload);
     } catch (_) {
@@ -134,6 +173,7 @@ class AttendanceOutboxHandler implements OutboxWriteAccess, OutboxSyncHandler {
           'dès que le transfert sera passé.',
         );
       }
+      aggregate = await _withoutStrangers(aggregate);
     }
 
     try {

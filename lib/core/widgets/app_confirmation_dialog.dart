@@ -150,6 +150,11 @@ class AppConfirmationDialog extends StatelessWidget {
                     autofocus: isDestructive,
                     style: OutlinedButton.styleFrom(
                       minimumSize: const Size(0, AppDimensions.minTouchTarget),
+                      // Le bouton remplit sa moitié, contenu centré : au
+                      // téléphone, « Supprimer » s'y coupait en deux.
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppDimensions.spacingS,
+                      ),
                       side: const BorderSide(color: AppColors.borderStrong),
                     ),
                     onPressed: () => Navigator.of(context).pop(false),
@@ -171,6 +176,9 @@ class AppConfirmationDialog extends StatelessWidget {
                     autofocus: !isDestructive && confirmEnabled,
                     style: FilledButton.styleFrom(
                       minimumSize: const Size(0, AppDimensions.minTouchTarget),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppDimensions.spacingS,
+                      ),
                       backgroundColor: resolvedConfirmButtonColor,
                       foregroundColor: resolvedConfirmForegroundColor,
                     ),

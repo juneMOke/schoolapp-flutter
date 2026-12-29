@@ -1739,7 +1739,7 @@ abstract class AppLocalizations {
   /// Organization sub-menu title
   ///
   /// In en, this message translates to:
-  /// **'Class\ncomposition'**
+  /// **'Class\nplacement'**
   String get subMenuOrganization;
 
   /// No description provided for @classesOrganisationHeroTitle.
@@ -1747,420 +1747,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Class composition'**
   String get classesOrganisationHeroTitle;
-
-  /// No description provided for @classesOrganisationHeroSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Distribute students from one level into sub-classes (e.g. Grade 1 A, Grade 1 B, Grade 1 C) and view the student list for each sub-class.'**
-  String get classesOrganisationHeroSubtitle;
-
-  /// No description provided for @classesOrganisationSearchTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Level selection for class distribution'**
-  String get classesOrganisationSearchTitle;
-
-  /// No description provided for @classesOrganisationHeaderEyebrow.
-  ///
-  /// In en, this message translates to:
-  /// **'Class composition · Year {schoolYear}'**
-  String classesOrganisationHeaderEyebrow(String schoolYear);
-
-  /// No description provided for @classesOrganisationLevelPlaceholder.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a cycle first'**
-  String get classesOrganisationLevelPlaceholder;
-
-  /// No description provided for @classesOrganisationSearchHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Select the cycle and level to organize, then run the search to view the current distribution or prepare sub-class distribution.'**
-  String get classesOrganisationSearchHint;
-
-  /// No description provided for @classesOrganisationClassroomFieldLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Classroom'**
-  String get classesOrganisationClassroomFieldLabel;
-
-  /// No description provided for @classesOrganisationDistributionLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Distribution criterion'**
-  String get classesOrganisationDistributionLabel;
-
-  /// No description provided for @classesOrganisationDistributionByGender.
-  ///
-  /// In en, this message translates to:
-  /// **'Distribute by gender'**
-  String get classesOrganisationDistributionByGender;
-
-  /// No description provided for @classesOrganisationDistributionByPercentage.
-  ///
-  /// In en, this message translates to:
-  /// **'Distribute by average'**
-  String get classesOrganisationDistributionByPercentage;
-
-  /// No description provided for @classesOrganisationDistributeByGenderAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Start gender-based distribution'**
-  String get classesOrganisationDistributeByGenderAction;
-
-  /// No description provided for @classesOrganisationDistributeOfflineHint.
-  ///
-  /// In en, this message translates to:
-  /// **'You seem to be offline. A connection is required to start the distribution.'**
-  String get classesOrganisationDistributeOfflineHint;
-
-  /// No description provided for @classesOrganisationDistributeLoadErrorHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Unable to compute the headcount to distribute right now. Please try again later.'**
-  String get classesOrganisationDistributeLoadErrorHint;
-
-  /// No description provided for @classesDistributionResultEyebrow.
-  ///
-  /// In en, this message translates to:
-  /// **'Gender distribution'**
-  String get classesDistributionResultEyebrow;
-
-  /// No description provided for @classesDistributionProcessingTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Distribution in progress…'**
-  String get classesDistributionProcessingTitle;
-
-  /// No description provided for @classesDistributionSuccessTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Distribution complete'**
-  String get classesDistributionSuccessTitle;
-
-  /// No description provided for @classesDistributionSuccessSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Students were evenly distributed by gender.'**
-  String get classesDistributionSuccessSubtitle;
-
-  /// No description provided for @classesDistributionRecapTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Headcount per class'**
-  String get classesDistributionRecapTitle;
-
-  /// No description provided for @classesDistributionClassHeadcount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} students'**
-  String classesDistributionClassHeadcount(int count);
-
-  /// No description provided for @classesDistributionErrorTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Distribution failed'**
-  String get classesDistributionErrorTitle;
-
-  /// No description provided for @classesDistributionErrorMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'The classes were left intact. You can try again.'**
-  String get classesDistributionErrorMessage;
-
-  /// No description provided for @classesDistributionRetry.
-  ///
-  /// In en, this message translates to:
-  /// **'Retry'**
-  String get classesDistributionRetry;
-
-  /// No description provided for @classesDistributionClose.
-  ///
-  /// In en, this message translates to:
-  /// **'Close'**
-  String get classesDistributionClose;
-
-  /// No description provided for @classesDistributionKpiHeadcount.
-  ///
-  /// In en, this message translates to:
-  /// **'Headcount'**
-  String get classesDistributionKpiHeadcount;
-
-  /// No description provided for @classesDistributionKpiClasses.
-  ///
-  /// In en, this message translates to:
-  /// **'Classes'**
-  String get classesDistributionKpiClasses;
-
-  /// No description provided for @classesDistributionKpiBoys.
-  ///
-  /// In en, this message translates to:
-  /// **'Boys'**
-  String get classesDistributionKpiBoys;
-
-  /// No description provided for @classesDistributionKpiGirls.
-  ///
-  /// In en, this message translates to:
-  /// **'Girls'**
-  String get classesDistributionKpiGirls;
-
-  /// No description provided for @classesDistributionViewGrid.
-  ///
-  /// In en, this message translates to:
-  /// **'Grid'**
-  String get classesDistributionViewGrid;
-
-  /// No description provided for @classesDistributionViewList.
-  ///
-  /// In en, this message translates to:
-  /// **'List'**
-  String get classesDistributionViewList;
-
-  /// No description provided for @classesDistributionClassLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Class {code}'**
-  String classesDistributionClassLabel(String code);
-
-  /// No description provided for @classesDistributionClassCapacity.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} students · capacity {capacity}'**
-  String classesDistributionClassCapacity(int count, int capacity);
-
-  /// No description provided for @classesDistributionCapacityFull.
-  ///
-  /// In en, this message translates to:
-  /// **'full'**
-  String get classesDistributionCapacityFull;
-
-  /// No description provided for @classesOrganisationDistributionSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Distribution completed successfully.'**
-  String get classesOrganisationDistributionSuccess;
-
-  /// No description provided for @classesOrganisationSplitInfo.
-  ///
-  /// In en, this message translates to:
-  /// **'Split mode enabled: classroom grid with members and stats.'**
-  String get classesOrganisationSplitInfo;
-
-  /// No description provided for @classesOrganisationNonSplitInfo.
-  ///
-  /// In en, this message translates to:
-  /// **'Non-split mode enabled: student list for the selected level.'**
-  String get classesOrganisationNonSplitInfo;
-
-  /// No description provided for @classesOrganisationLoadingTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading classes…'**
-  String get classesOrganisationLoadingTitle;
-
-  /// No description provided for @classesOrganisationEmptyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'No student to distribute'**
-  String get classesOrganisationEmptyTitle;
-
-  /// No description provided for @classesOrganisationEmptyInvite.
-  ///
-  /// In en, this message translates to:
-  /// **'Enroll students in this level to start the distribution.'**
-  String get classesOrganisationEmptyInvite;
-
-  /// No description provided for @classesOrganisationOverviewErrorTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Unable to load'**
-  String get classesOrganisationOverviewErrorTitle;
-
-  /// No description provided for @classesOrganisationTransferDialogTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Transfer student'**
-  String get classesOrganisationTransferDialogTitle;
-
-  /// No description provided for @classesReassignCurrentClassState.
-  ///
-  /// In en, this message translates to:
-  /// **'Current class'**
-  String get classesReassignCurrentClassState;
-
-  /// No description provided for @classesReassignUnassignedState.
-  ///
-  /// In en, this message translates to:
-  /// **'Unassigned'**
-  String get classesReassignUnassignedState;
-
-  /// No description provided for @classesReassignCurrentBadge.
-  ///
-  /// In en, this message translates to:
-  /// **'Current'**
-  String get classesReassignCurrentBadge;
-
-  /// No description provided for @classesReassignFullBadge.
-  ///
-  /// In en, this message translates to:
-  /// **'Full'**
-  String get classesReassignFullBadge;
-
-  /// No description provided for @classesReassignOptionStats.
-  ///
-  /// In en, this message translates to:
-  /// **'{eff}/{cap} · B {boys} · G {girls}'**
-  String classesReassignOptionStats(int eff, int cap, int boys, int girls);
-
-  /// No description provided for @classesOrganisationTransferAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Transfer'**
-  String get classesOrganisationTransferAction;
-
-  /// No description provided for @classesOrganisationTransferInProgress.
-  ///
-  /// In en, this message translates to:
-  /// **'Transfer in progress...'**
-  String get classesOrganisationTransferInProgress;
-
-  /// No description provided for @classesOrganisationTransferQueued.
-  ///
-  /// In en, this message translates to:
-  /// **'Transfer saved — pending synchronization.'**
-  String get classesOrganisationTransferQueued;
-
-  /// No description provided for @classesOrganisationTransferPendingBadge.
-  ///
-  /// In en, this message translates to:
-  /// **'Pending'**
-  String get classesOrganisationTransferPendingBadge;
-
-  /// No description provided for @classesOrganisationTransferNoTarget.
-  ///
-  /// In en, this message translates to:
-  /// **'No destination classroom is available.'**
-  String get classesOrganisationTransferNoTarget;
-
-  /// No description provided for @classesOrganisationSelectCycleAndLevelTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Select a cycle and a level'**
-  String get classesOrganisationSelectCycleAndLevelTitle;
-
-  /// No description provided for @classesOrganisationSelectCycleAndLevelSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Start by selecting a cycle, then a level to display class composition.'**
-  String get classesOrganisationSelectCycleAndLevelSubtitle;
-
-  /// No description provided for @classesOrganisationSelectLevelTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Select a level'**
-  String get classesOrganisationSelectLevelTitle;
-
-  /// No description provided for @classesOrganisationSelectLevelSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Now select a level in the {cycleName} cycle.'**
-  String classesOrganisationSelectLevelSubtitle(String cycleName);
-
-  /// No description provided for @classesOrganisationPendingTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Level not distributed yet'**
-  String get classesOrganisationPendingTitle;
-
-  /// No description provided for @classesOrganisationPendingMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} students in {levelName} aren\'\'t assigned to any class. Automatic distribution balances the classes by gender.'**
-  String classesOrganisationPendingMessage(int count, String levelName);
-
-  /// No description provided for @classesOrganisationPendingStudentsToDistribute.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} students to distribute'**
-  String classesOrganisationPendingStudentsToDistribute(int count);
-
-  /// No description provided for @classesOrganisationGenderBoysPill.
-  ///
-  /// In en, this message translates to:
-  /// **'B · {count}'**
-  String classesOrganisationGenderBoysPill(int count);
-
-  /// No description provided for @classesOrganisationGenderGirlsPill.
-  ///
-  /// In en, this message translates to:
-  /// **'G · {count}'**
-  String classesOrganisationGenderGirlsPill(int count);
-
-  /// No description provided for @classesOrganisationUnassignedTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Unassigned students'**
-  String get classesOrganisationUnassignedTitle;
-
-  /// No description provided for @classesOrganisationUnassignedSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'New arrivals, cancelled transfers…'**
-  String get classesOrganisationUnassignedSubtitle;
-
-  /// No description provided for @classesOrganisationUnassignedBadge.
-  ///
-  /// In en, this message translates to:
-  /// **'To assign'**
-  String get classesOrganisationUnassignedBadge;
-
-  /// No description provided for @classesOrganisationNoMembers.
-  ///
-  /// In en, this message translates to:
-  /// **'No student in this classroom.'**
-  String get classesOrganisationNoMembers;
-
-  /// No description provided for @classesOrganisationAssignAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Assign'**
-  String get classesOrganisationAssignAction;
-
-  /// No description provided for @classesOrganisationAssignDialogTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Assign the student'**
-  String get classesOrganisationAssignDialogTitle;
-
-  /// No description provided for @classesOrganisationAssignSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Student assigned to the class.'**
-  String get classesOrganisationAssignSuccess;
-
-  /// No description provided for @classesOrganisationAssignRejected.
-  ///
-  /// In en, this message translates to:
-  /// **'Assignment refused: this student already has a class, or their enrolment is not on this level. Refresh the list.'**
-  String get classesOrganisationAssignRejected;
-
-  /// No description provided for @classesOrganisationAssignNotFound.
-  ///
-  /// In en, this message translates to:
-  /// **'Class or enrolment not found. Refresh the list.'**
-  String get classesOrganisationAssignNotFound;
-
-  /// No description provided for @classesOrganisationLoadingClassroomsCount.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading members for {count} classrooms...'**
-  String classesOrganisationLoadingClassroomsCount(int count);
-
-  /// No description provided for @classesOrganisationStudentDetailSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Student details will be available in the next batch.'**
-  String get classesOrganisationStudentDetailSoon;
 
   /// No description provided for @classesOrganisationErrorNetwork.
   ///
@@ -2276,12 +1862,6 @@ abstract class AppLocalizations {
   /// **'Pick a level, or fill in a student\'s full identity, to display results.'**
   String get classesListInitialEmptyMessage;
 
-  /// No description provided for @classesListNoMatchTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'No student matches the criteria'**
-  String get classesListNoMatchTitle;
-
   /// No description provided for @classesListNoMatchMessage.
   ///
   /// In en, this message translates to:
@@ -2300,29 +1880,11 @@ abstract class AppLocalizations {
   /// **'{count} students found'**
   String classesListResultsSummaryWithoutCriteria(int count);
 
-  /// No description provided for @classesListClassroomChipLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Classroom'**
-  String get classesListClassroomChipLabel;
-
   /// No description provided for @classesListLoadingClassroomMembers.
   ///
   /// In en, this message translates to:
   /// **'Loading classroom members...'**
   String get classesListLoadingClassroomMembers;
-
-  /// No description provided for @classesListClassroomEmptyMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'No student is currently assigned to this classroom.'**
-  String get classesListClassroomEmptyMessage;
-
-  /// No description provided for @classesListClassroomFilteredEmptyMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'No student in this classroom matches the entered filters.'**
-  String get classesListClassroomFilteredEmptyMessage;
 
   /// No description provided for @classesListStudentDetailSoon.
   ///
@@ -2357,7 +1919,7 @@ abstract class AppLocalizations {
   /// Classes list sub-menu title
   ///
   /// In en, this message translates to:
-  /// **'Class lists'**
+  /// **'Student lists'**
   String get subMenuClassesList;
 
   /// Attendance sub-menu title
@@ -4253,7 +3815,7 @@ abstract class AppLocalizations {
   /// No description provided for @accueilModuleClassesDescription.
   ///
   /// In en, this message translates to:
-  /// **'Class composition and student lists by cycle.'**
+  /// **'Class placement and student lists by cycle.'**
   String get accueilModuleClassesDescription;
 
   /// No description provided for @accueilModuleCoursDescription.
@@ -11181,13 +10743,13 @@ abstract class AppLocalizations {
   /// No description provided for @attendanceEmptyStudentsDescription.
   ///
   /// In en, this message translates to:
-  /// **'This class has no students yet. Add students from the class Composition to take attendance.'**
+  /// **'This class has no students yet. Add students from Class placement to take attendance.'**
   String get attendanceEmptyStudentsDescription;
 
   /// No description provided for @attendanceEmptyOpenComposition.
   ///
   /// In en, this message translates to:
-  /// **'Open Composition'**
+  /// **'Open Class placement'**
   String get attendanceEmptyOpenComposition;
 
   /// No description provided for @attendanceDateTooltip.
@@ -12450,11 +12012,1726 @@ abstract class AppLocalizations {
   /// **'Assessment'**
   String get syncAggregateEvaluation;
 
+  /// No description provided for @clsRepOvertitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get clsRepOvertitle;
+
+  /// No description provided for @clsRepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Class placement'**
+  String get clsRepTitle;
+
+  /// No description provided for @clsRepIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'On enrolment, a student joins a level. Here you place each level\'s students in its classes, balancing girls and boys.'**
+  String get clsRepIntro;
+
+  /// No description provided for @clsRepCriterionYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Criterion: girls / boys balance · Year {year}'**
+  String clsRepCriterionYear(String year);
+
+  /// No description provided for @clsRepCriterion.
+  ///
+  /// In en, this message translates to:
+  /// **'Criterion: girls / boys balance'**
+  String get clsRepCriterion;
+
+  /// No description provided for @clsRepTileUnplaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Students to place'**
+  String get clsRepTileUnplaced;
+
+  /// No description provided for @clsRepTileUnplacedSome.
+  ///
+  /// In en, this message translates to:
+  /// **'without a class for now'**
+  String get clsRepTileUnplacedSome;
+
+  /// No description provided for @clsRepTileUnplacedNone.
+  ///
+  /// In en, this message translates to:
+  /// **'everyone has a class'**
+  String get clsRepTileUnplacedNone;
+
+  /// No description provided for @clsRepTileToTreat.
+  ///
+  /// In en, this message translates to:
+  /// **'Levels to handle'**
+  String get clsRepTileToTreat;
+
+  /// No description provided for @clsRepTileToTreatDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'to place or rebalance'**
+  String get clsRepTileToTreatDetail;
+
+  /// No description provided for @clsRepTileDistributed.
+  ///
+  /// In en, this message translates to:
+  /// **'Placed'**
+  String get clsRepTileDistributed;
+
+  /// No description provided for @clsRepTileDistributedDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'levels with several classes'**
+  String get clsRepTileDistributedDetail;
+
+  /// No description provided for @clsRepTileSingle.
+  ///
+  /// In en, this message translates to:
+  /// **'Single class'**
+  String get clsRepTileSingle;
+
+  /// No description provided for @clsRepTileSingleDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'automatic placement'**
+  String get clsRepTileSingleDetail;
+
+  /// No description provided for @clsRepTileSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: {value}, {detail}. Filter the levels'**
+  String clsRepTileSemantics(String label, String value, String detail);
+
+  /// No description provided for @clsRepLevels.
+  ///
+  /// In en, this message translates to:
+  /// **'Levels'**
+  String get clsRepLevels;
+
+  /// No description provided for @clsRepLevelsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a level to place its students or adjust its classes'**
+  String get clsRepLevelsHint;
+
+  /// No description provided for @clsRepLevelsOwnHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You see your classes: the ones you teach and the ones you are homeroom teacher of'**
+  String get clsRepLevelsOwnHint;
+
+  /// No description provided for @clsRepLevelsReadHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a level to see its classes'**
+  String get clsRepLevelsReadHint;
+
+  /// No description provided for @clsRepFilterToTreat.
+  ///
+  /// In en, this message translates to:
+  /// **'To handle'**
+  String get clsRepFilterToTreat;
+
+  /// No description provided for @clsRepFilterDistributed.
+  ///
+  /// In en, this message translates to:
+  /// **'Placed'**
+  String get clsRepFilterDistributed;
+
+  /// No description provided for @clsRepFilterSingle.
+  ///
+  /// In en, this message translates to:
+  /// **'Single class'**
+  String get clsRepFilterSingle;
+
+  /// No description provided for @clsRepFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get clsRepFilterAll;
+
+  /// No description provided for @clsRepFilterEmptyToTreat.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to handle'**
+  String get clsRepFilterEmptyToTreat;
+
+  /// No description provided for @clsRepFilterEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No level in this filter'**
+  String get clsRepFilterEmpty;
+
+  /// No description provided for @clsRepShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all levels'**
+  String get clsRepShowAll;
+
+  /// No description provided for @clsRepLevelMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'{cycle} · {students, plural, =0{no student} =1{1 student} other{{students} students}} · {classes, plural, =0{no class} =1{1 class} other{{classes} classes}}'**
+  String clsRepLevelMeta(String cycle, int students, int classes);
+
+  /// No description provided for @clsRepStatusToDistribute.
+  ///
+  /// In en, this message translates to:
+  /// **'To place'**
+  String get clsRepStatusToDistribute;
+
+  /// No description provided for @clsRepStatusNewcomers.
+  ///
+  /// In en, this message translates to:
+  /// **'Newcomers to place'**
+  String get clsRepStatusNewcomers;
+
+  /// No description provided for @clsRepStatusBalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Placed · balanced'**
+  String get clsRepStatusBalanced;
+
+  /// No description provided for @clsRepStatusUneven.
+  ///
+  /// In en, this message translates to:
+  /// **'Placed · gap of {n}'**
+  String clsRepStatusUneven(int n);
+
+  /// No description provided for @clsRepStatusSingle.
+  ///
+  /// In en, this message translates to:
+  /// **'Single class'**
+  String get clsRepStatusSingle;
+
+  /// No description provided for @clsRepStatusNoClass.
+  ///
+  /// In en, this message translates to:
+  /// **'No class'**
+  String get clsRepStatusNoClass;
+
+  /// No description provided for @clsRepUnplaced.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} without a class'**
+  String clsRepUnplaced(int n);
+
+  /// No description provided for @clsRepNewToPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{+ 1 student to place} other{+ {n} students to place}}'**
+  String clsRepNewToPlace(int n);
+
+  /// No description provided for @clsRepSingleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Placed automatically in the class'**
+  String get clsRepSingleHint;
+
+  /// No description provided for @clsRepHumanities.
+  ///
+  /// In en, this message translates to:
+  /// **'Humanities'**
+  String get clsRepHumanities;
+
+  /// No description provided for @clsRepSplitSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{girls, plural, =0{no girl} =1{1 girl} other{{girls} girls}}, {boys, plural, =0{no boy} =1{1 boy} other{{boys} boys}}'**
+  String clsRepSplitSemantics(int girls, int boys);
+
+  /// No description provided for @clsRepGirls.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 girl} other{{n} girls}}'**
+  String clsRepGirls(int n);
+
+  /// No description provided for @clsRepBoys.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 boy} other{{n} boys}}'**
+  String clsRepBoys(int n);
+
+  /// No description provided for @clsRepGirlsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} G'**
+  String clsRepGirlsShort(int n);
+
+  /// No description provided for @clsRepBoysShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} B'**
+  String clsRepBoysShort(int n);
+
+  /// No description provided for @clsRepOthersShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 other} other{{n} others}}'**
+  String clsRepOthersShort(int n);
+
+  /// No description provided for @clsRepGenderGirl.
+  ///
+  /// In en, this message translates to:
+  /// **'Girl'**
+  String get clsRepGenderGirl;
+
+  /// No description provided for @clsRepGenderBoy.
+  ///
+  /// In en, this message translates to:
+  /// **'Boy'**
+  String get clsRepGenderBoy;
+
+  /// No description provided for @clsRepGenderOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Sex not specified'**
+  String get clsRepGenderOther;
+
+  /// No description provided for @clsRepBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to levels'**
+  String get clsRepBack;
+
+  /// No description provided for @clsRepPhraseToDistribute.
+  ///
+  /// In en, this message translates to:
+  /// **'These students are enrolled in the level but not yet in a class.'**
+  String get clsRepPhraseToDistribute;
+
+  /// No description provided for @clsRepPhraseDrag.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag a student from one class to another, or use the transfer button.'**
+  String get clsRepPhraseDrag;
+
+  /// No description provided for @clsRepPhraseButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the transfer button to move a student to another class.'**
+  String get clsRepPhraseButton;
+
+  /// No description provided for @clsRepPhraseSingle.
+  ///
+  /// In en, this message translates to:
+  /// **'This level has only one class: every enrolled student is placed in it automatically.'**
+  String get clsRepPhraseSingle;
+
+  /// No description provided for @clsRepPhraseSingleTray.
+  ///
+  /// In en, this message translates to:
+  /// **'This level has only one class. Some enrolled students are not placed in it yet.'**
+  String get clsRepPhraseSingleTray;
+
+  /// No description provided for @clsRepPhraseNoClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Students are enrolled, but no class is open for this level.'**
+  String get clsRepPhraseNoClass;
+
+  /// No description provided for @clsRepTileStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'Students'**
+  String get clsRepTileStudents;
+
+  /// No description provided for @clsRepTileStudentsDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'enrolled in the level'**
+  String get clsRepTileStudentsDetail;
+
+  /// No description provided for @clsRepTileSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 suspended, not counted} other{{n} suspended, not counted}}'**
+  String clsRepTileSuspended(int n);
+
+  /// No description provided for @clsRepTileGirls.
+  ///
+  /// In en, this message translates to:
+  /// **'Girls'**
+  String get clsRepTileGirls;
+
+  /// No description provided for @clsRepTileBoys.
+  ///
+  /// In en, this message translates to:
+  /// **'Boys'**
+  String get clsRepTileBoys;
+
+  /// No description provided for @clsRepPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}%'**
+  String clsRepPercent(int n);
+
+  /// No description provided for @clsRepTileClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get clsRepTileClasses;
+
+  /// No description provided for @clsRepTileClassesEach.
+  ///
+  /// In en, this message translates to:
+  /// **'≈ {n, plural, =1{1 student} other{{n} students}} each'**
+  String clsRepTileClassesEach(int n);
+
+  /// No description provided for @clsRepTileClassesAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'automatic placement'**
+  String get clsRepTileClassesAuto;
+
+  /// No description provided for @clsRepTileClassesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'to create in Configuration'**
+  String get clsRepTileClassesNone;
+
+  /// No description provided for @clsRepSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search a student of the level'**
+  String get clsRepSearch;
+
+  /// No description provided for @clsRepSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the search'**
+  String get clsRepSearchClear;
+
+  /// No description provided for @clsRepSearchNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching student.'**
+  String get clsRepSearchNone;
+
+  /// No description provided for @clsRepHistoryButton.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{History} other{History ({n})}}'**
+  String clsRepHistoryButton(int n);
+
+  /// No description provided for @clsRepRebalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Rebalance'**
+  String get clsRepRebalance;
+
+  /// No description provided for @clsRepToPlaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{students, plural, =0{No student} =1{1 student} other{{students} students}} to place in {classes} classes'**
+  String clsRepToPlaceTitle(int students, int classes);
+
+  /// No description provided for @clsRepToPlaceText.
+  ///
+  /// In en, this message translates to:
+  /// **'Each class will get as many girls and boys as possible. You will see the result before applying it.'**
+  String get clsRepToPlaceText;
+
+  /// No description provided for @clsRepApprox.
+  ///
+  /// In en, this message translates to:
+  /// **'≈ {n, plural, =1{1 student} other{{n} students}}'**
+  String clsRepApprox(int n);
+
+  /// No description provided for @clsRepPreviewAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview the placement'**
+  String get clsRepPreviewAction;
+
+  /// No description provided for @clsRepComputing.
+  ///
+  /// In en, this message translates to:
+  /// **'Computing the placement…'**
+  String get clsRepComputing;
+
+  /// No description provided for @clsRepComputingDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Balancing girls and boys across the {n} classes'**
+  String clsRepComputingDetail(int n);
+
+  /// No description provided for @clsRepPreviewNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview: nothing is saved yet. Largest gap between classes: {n, plural, =0{none} =1{1 student} other{{n} students}}.'**
+  String clsRepPreviewNotice(int n);
+
+  /// No description provided for @clsRepPlanChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The level\'s students have changed: this has been recomputed. Check it before applying.'**
+  String get clsRepPlanChanged;
+
+  /// No description provided for @clsRepPlanClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'The level\'s students have changed: this no longer applies. Nothing was saved.'**
+  String get clsRepPlanClosed;
+
+  /// No description provided for @clsRepCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get clsRepCancel;
+
+  /// No description provided for @clsRepUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get clsRepUndo;
+
+  /// No description provided for @clsRepClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get clsRepClose;
+
+  /// No description provided for @clsRepApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply the placement'**
+  String get clsRepApply;
+
+  /// No description provided for @clsRepApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Placement applied: {students, plural, =1{1 student placed} other{{students} students placed}} in {classes, plural, =1{1 class} other{{classes} classes}}'**
+  String clsRepApplied(int students, int classes);
+
+  /// No description provided for @clsRepNewStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'New student'**
+  String get clsRepNewStudent;
+
+  /// No description provided for @clsRepByHand.
+  ///
+  /// In en, this message translates to:
+  /// **'Placed by hand'**
+  String get clsRepByHand;
+
+  /// No description provided for @clsRepPending.
+  ///
+  /// In en, this message translates to:
+  /// **'waiting to be sent'**
+  String get clsRepPending;
+
+  /// No description provided for @clsRepSuspendedSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspended since {date}'**
+  String clsRepSuspendedSince(String date);
+
+  /// No description provided for @clsRepTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to another class'**
+  String get clsRepTransfer;
+
+  /// No description provided for @clsRepTransferOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {name} to another class'**
+  String clsRepTransferOf(String name);
+
+  /// No description provided for @clsRepTransferSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'A suspended student cannot change class. Reactivate them first.'**
+  String get clsRepTransferSuspended;
+
+  /// No description provided for @clsRepSuspend.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspend temporarily'**
+  String get clsRepSuspend;
+
+  /// No description provided for @clsRepSuspendOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspend {name} temporarily'**
+  String clsRepSuspendOf(String name);
+
+  /// No description provided for @clsRepReactivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Reactivate'**
+  String get clsRepReactivate;
+
+  /// No description provided for @clsRepReactivateOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Reactivate {name}'**
+  String clsRepReactivateOf(String name);
+
+  /// No description provided for @clsRepDropHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop here · {load} after'**
+  String clsRepDropHere(String load);
+
+  /// No description provided for @clsRepClassEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No student in this class.'**
+  String get clsRepClassEmpty;
+
+  /// No description provided for @clsRepClassSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {n, plural, =0{no student} =1{1 student} other{{n} students}}, {split}'**
+  String clsRepClassSemantics(String name, int n, String split);
+
+  /// No description provided for @clsRepDeviation.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} compared with an even split'**
+  String clsRepDeviation(String n);
+
+  /// No description provided for @clsRepTransferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Move a student'**
+  String get clsRepTransferTitle;
+
+  /// No description provided for @clsRepPlaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Place a student'**
+  String get clsRepPlaceTitle;
+
+  /// No description provided for @clsRepTransferIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Currently in {name}. The effect on each class\'s balance is shown.'**
+  String clsRepTransferIn(String name);
+
+  /// No description provided for @clsRepPlaceIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the class. The effect on each class\'s balance is shown.'**
+  String get clsRepPlaceIn;
+
+  /// No description provided for @clsRepRecommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended'**
+  String get clsRepRecommended;
+
+  /// No description provided for @clsRepAfterMove.
+  ///
+  /// In en, this message translates to:
+  /// **'→ {load}'**
+  String clsRepAfterMove(String load);
+
+  /// No description provided for @clsRepChoiceSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {before}; after: {after}{recommended, select, yes{. Recommended} other{}}'**
+  String clsRepChoiceSemantics(
+    String name,
+    String before,
+    String after,
+    String recommended,
+  );
+
+  /// No description provided for @clsRepTransferred.
+  ///
+  /// In en, this message translates to:
+  /// **'{gender, select, other{{student} moved to {name}}}'**
+  String clsRepTransferred(String gender, String student, String name);
+
+  /// No description provided for @clsRepPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'{gender, select, other{{student} placed in {name}}}'**
+  String clsRepPlaced(String gender, String student, String name);
+
+  /// No description provided for @clsRepTrayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 student to place} other{{n} students to place}}'**
+  String clsRepTrayTitle(int n);
+
+  /// No description provided for @clsRepTrayText.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled after the placement. Drag them into a class or let Eteelo choose.'**
+  String get clsRepTrayText;
+
+  /// No description provided for @clsRepTrayTextNarrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled after the placement. Place them one by one or let Eteelo choose.'**
+  String get clsRepTrayTextNarrow;
+
+  /// No description provided for @clsRepTrayTextSingle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not placed in the class yet.'**
+  String get clsRepTrayTextSingle;
+
+  /// No description provided for @clsRepPlaceAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Place automatically'**
+  String get clsRepPlaceAll;
+
+  /// No description provided for @clsRepPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get clsRepPlace;
+
+  /// No description provided for @clsRepPlaceOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Place {name}'**
+  String clsRepPlaceOf(String name);
+
+  /// No description provided for @clsRepPlacedAll.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 new student placed automatically} other{{n} new students placed automatically}}'**
+  String clsRepPlacedAll(int n);
+
+  /// No description provided for @clsRepRebalanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rebalance the level'**
+  String get clsRepRebalanceTitle;
+
+  /// No description provided for @clsRepRebalanceCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 move is enough} other{{n} moves are enough}}'**
+  String clsRepRebalanceCount(int n);
+
+  /// No description provided for @clsRepRebalanceText.
+  ///
+  /// In en, this message translates to:
+  /// **'Only these students change class; everyone else stays put. Students placed by hand are moved as a last resort.'**
+  String get clsRepRebalanceText;
+
+  /// No description provided for @clsRepRebalanceNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Already at its best'**
+  String get clsRepRebalanceNone;
+
+  /// No description provided for @clsRepRebalanceNoneText.
+  ///
+  /// In en, this message translates to:
+  /// **'No move can improve this level\'s girls / boys balance.'**
+  String get clsRepRebalanceNoneText;
+
+  /// No description provided for @clsRepRebalanceApply.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Apply the move} other{Apply the {n} moves}}'**
+  String clsRepRebalanceApply(int n);
+
+  /// No description provided for @clsRepRebalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Rebalancing: 1 move} other{Rebalancing: {n} moves}}'**
+  String clsRepRebalanced(int n);
+
+  /// No description provided for @clsRepRebalanceMove.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: from {from} to {to}'**
+  String clsRepRebalanceMove(String name, String from, String to);
+
+  /// No description provided for @clsRepHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Level history'**
+  String get clsRepHistoryTitle;
+
+  /// No description provided for @clsRepHistoryHead.
+  ///
+  /// In en, this message translates to:
+  /// **'Moves'**
+  String get clsRepHistoryHead;
+
+  /// No description provided for @clsRepHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No move yet.'**
+  String get clsRepHistoryEmpty;
+
+  /// No description provided for @clsRepHistoryError.
+  ///
+  /// In en, this message translates to:
+  /// **'The history could not be read on this device.'**
+  String get clsRepHistoryError;
+
+  /// No description provided for @clsRepHistoryDistribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Placement by gender applied · {students, plural, =0{no student} =1{1 student} other{{students} students}} in {classes, plural, =0{no class} =1{1 class} other{{classes} classes}}'**
+  String clsRepHistoryDistribution(int students, int classes);
+
+  /// No description provided for @clsRepHistoryUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undone: {text}'**
+  String clsRepHistoryUndo(String text);
+
+  /// No description provided for @clsRepHistoryUndoUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'A move undone'**
+  String get clsRepHistoryUndoUnknown;
+
+  /// No description provided for @clsRepHistoryStudentGone.
+  ///
+  /// In en, this message translates to:
+  /// **'A student'**
+  String get clsRepHistoryStudentGone;
+
+  /// No description provided for @clsRepHistoryClassGone.
+  ///
+  /// In en, this message translates to:
+  /// **'another class'**
+  String get clsRepHistoryClassGone;
+
+  /// No description provided for @clsRepHistoryMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}{author, select, none{} other{ · {author}}}'**
+  String clsRepHistoryMeta(String date, String author);
+
+  /// No description provided for @clsRepHistoryAuthor.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}{role, select, none{} DIRECTOR{ (management)} SECRETARY{ (secretary\'s office)} ACADEMIC_ADMIN{ (academic office)} ACCOUNTANT{ (accounting)} SUPER_ADMIN{ (ETEELO team)} other{}}'**
+  String clsRepHistoryAuthor(String name, String role);
+
+  /// No description provided for @clsRepHistoryPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to be sent'**
+  String get clsRepHistoryPending;
+
+  /// No description provided for @clsRepHistoryRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Refused by the server: {reason}'**
+  String clsRepHistoryRefused(String reason);
+
+  /// No description provided for @clsRepHistoryReverted.
+  ///
+  /// In en, this message translates to:
+  /// **'Undone since'**
+  String get clsRepHistoryReverted;
+
+  /// No description provided for @clsRepHistorySkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 student left where they were: {reason}} other{{n} students left where they were: {reason}}}'**
+  String clsRepHistorySkipped(int n, String reason);
+
+  /// No description provided for @clsRepSkipReason.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, ALREADY_PLACED{already placed meanwhile} SUPERSEDED{a more recent move decided} MOVED_SINCE{changed class meanwhile} STUDENT_SUSPENDED{suspended} NOT_ENROLLED{enrolment cancelled or not confirmed yet} LEVEL_CHANGED{moved to another level} ALREADY_THERE{already in that class} ENROLLMENT_REFUSED{enrolment refused} other{the server did not move them}}'**
+  String clsRepSkipReason(String code);
+
+  /// No description provided for @clsRepServerRefusal.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, MOVEMENT_ID_CONFLICT{this move was already saved with other content} UNKNOWN_CLASSROOM{one of the classes no longer exists} LEVEL_MISMATCH{one of the classes is not in this level} INVALID_MOVEMENT{the move is incomplete} TOO_MANY_MOVES{more than 500 students at once} MOVEMENT_ALREADY_REVERTED{it is already undone} MOVEMENT_NOT_REVERSIBLE{it cannot be undone} UNDO_TOO_LATE{more than 24 hours have passed} HTTP_403{your account does not have this right} ABANDONED{sending was abandoned} other{the server did not accept it}}'**
+  String clsRepServerRefusal(String code);
+
+  /// No description provided for @clsRepVerdictRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'{level}: the server refused a move ({reason}). The students go back to their actual class.'**
+  String clsRepVerdictRefused(String level, String reason);
+
+  /// No description provided for @clsRepVerdictSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{{level}: 1 student stayed in the class the server had. See the level history.} other{{level}: {n} students stayed in the class the server had. See the level history.}}'**
+  String clsRepVerdictSkipped(String level, int n);
+
+  /// No description provided for @clsRepLevelUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'A level'**
+  String get clsRepLevelUnknown;
+
+  /// No description provided for @clsRepRefusedTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'A move holds 500 students at most. Nothing was saved.'**
+  String get clsRepRefusedTooMany;
+
+  /// No description provided for @clsRepRefusedNotReversible.
+  ///
+  /// In en, this message translates to:
+  /// **'This move is already undone, or cannot be.'**
+  String get clsRepRefusedNotReversible;
+
+  /// No description provided for @clsRepRefusedTooLate.
+  ///
+  /// In en, this message translates to:
+  /// **'More than 24 hours have passed: a placed student no longer goes back to « without a class ». Move them instead.'**
+  String get clsRepRefusedTooLate;
+
+  /// No description provided for @clsRepRefusedMovedSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to undo: these students have changed class again since.'**
+  String get clsRepRefusedMovedSince;
+
+  /// No description provided for @clsRepVerdictEnrollmentRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{{level}: 1 student could not be placed: their enrolment was refused. Correct their file.} other{{level}: {n} students could not be placed: their enrolment was refused. Correct their files.}}'**
+  String clsRepVerdictEnrollmentRefused(String level, int n);
+
+  /// No description provided for @clsRepVerdictsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not apply everything:'**
+  String get clsRepVerdictsTitle;
+
+  /// No description provided for @clsRepVerdictsMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{and 1 more. See the level histories.} other{and {n} more. See the level histories.}}'**
+  String clsRepVerdictsMore(int n);
+
+  /// No description provided for @clsRepRebalanceNames.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} → {to}'**
+  String clsRepRebalanceNames(String from, String to);
+
+  /// No description provided for @clsRepNoStudentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No student in this level'**
+  String get clsRepNoStudentTitle;
+
+  /// No description provided for @clsRepNoStudentText.
+  ///
+  /// In en, this message translates to:
+  /// **'Students enrolled in this level will appear here, ready to be placed in its classes.'**
+  String get clsRepNoStudentText;
+
+  /// No description provided for @clsRepRefusedNothingToMove.
+  ///
+  /// In en, this message translates to:
+  /// **'These students already have a class. The page has just been updated.'**
+  String get clsRepRefusedNothingToMove;
+
+  /// No description provided for @clsRepWriteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing changed: the tablet could not save the move.'**
+  String get clsRepWriteFailed;
+
+  /// No description provided for @clsRepNoSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing changed: sign in again to save this move.'**
+  String get clsRepNoSession;
+
+  /// No description provided for @clsRepStudentMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'This student changed class meanwhile: nothing was modified.'**
+  String get clsRepStudentMoved;
+
+  /// No description provided for @clsRepUndone.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Undone: 1 student back where they were} other{Undone: {n} students back where they were}}'**
+  String clsRepUndone(int n);
+
+  /// No description provided for @clsRepUndoneKept.
+  ///
+  /// In en, this message translates to:
+  /// **'{kept, plural, =1{1 student has moved since and stays put} other{{kept} students have moved since and stay put}}'**
+  String clsRepUndoneKept(int kept);
+
+  /// No description provided for @clsRepDeniedAssign.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account does not allow placing students in classes.'**
+  String get clsRepDeniedAssign;
+
+  /// No description provided for @clsRepDeniedSuspend.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account does not allow suspending a student.'**
+  String get clsRepDeniedSuspend;
+
+  /// No description provided for @clsRepDeniedReadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Read only: sign in online again to change classes.'**
+  String get clsRepDeniedReadOnly;
+
+  /// No description provided for @clsRepNoClassTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No class for this level'**
+  String get clsRepNoClassTitle;
+
+  /// No description provided for @clsRepNoClassText.
+  ///
+  /// In en, this message translates to:
+  /// **'Create its classes in Configuration: its students will then be placed here.'**
+  String get clsRepNoClassText;
+
+  /// No description provided for @clsRepLevelGoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Level not found'**
+  String get clsRepLevelGoneTitle;
+
+  /// No description provided for @clsRepLevelGoneText.
+  ///
+  /// In en, this message translates to:
+  /// **'This level is not in the displayed year, or has no students left.'**
+  String get clsRepLevelGoneText;
+
+  /// No description provided for @clsRepEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No level to place'**
+  String get clsRepEmptyTitle;
+
+  /// No description provided for @clsRepEmptyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Levels appear here once their classes are created in Configuration and students are enrolled in them.'**
+  String get clsRepEmptyText;
+
+  /// No description provided for @clsRepErrorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolments have not been downloaded on this device yet. Connect it once.'**
+  String get clsRepErrorNetwork;
+
+  /// No description provided for @clsRepErrorSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Sign in again to place students.'**
+  String get clsRepErrorSession;
+
+  /// No description provided for @clsRepErrorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile does not allow placing students in classes.'**
+  String get clsRepErrorForbidden;
+
+  /// No description provided for @clsRepErrorServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The levels could not be read. Try again in a moment.'**
+  String get clsRepErrorServer;
+
+  /// No description provided for @clsRepLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the levels…'**
+  String get clsRepLoading;
+
   /// No description provided for @syncAggregateClassroomTransfer.
   ///
   /// In en, this message translates to:
   /// **'Class transfer'**
   String get syncAggregateClassroomTransfer;
+
+  /// No description provided for @syncAggregateClassroomMovement.
+  ///
+  /// In en, this message translates to:
+  /// **'Student distribution'**
+  String get syncAggregateClassroomMovement;
+
+  /// No description provided for @clsDashEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get clsDashEyebrow;
+
+  /// No description provided for @clsDashTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes dashboard'**
+  String get clsDashTitle;
+
+  /// No description provided for @clsDashIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Headcount for the year: who is enrolled and active, the girls / boys balance, cycle by cycle and class by class.'**
+  String get clsDashIntro;
+
+  /// No description provided for @clsDashYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get clsDashYear;
+
+  /// No description provided for @clsDashYearCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (current)'**
+  String clsDashYearCurrent(String name);
+
+  /// No description provided for @clsDashSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{classes, plural, =1{1 class} other{{classes} classes}} · {cycles, plural, =1{1 cycle} other{{cycles} cycles}} · {average, plural, =1{1 student} other{{average} students}} per class on average'**
+  String clsDashSummary(int classes, int cycles, int average);
+
+  /// No description provided for @clsDashFreshNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to date · just now'**
+  String get clsDashFreshNow;
+
+  /// No description provided for @clsDashFreshMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to date · {n} min ago'**
+  String clsDashFreshMinutes(int n);
+
+  /// No description provided for @clsDashFreshHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to date · {n} h ago'**
+  String clsDashFreshHours(int n);
+
+  /// No description provided for @clsDashFreshOld.
+  ///
+  /// In en, this message translates to:
+  /// **'Last synchronization · {n, plural, =1{1 day ago} other{{n} days ago}}'**
+  String clsDashFreshOld(int n);
+
+  /// No description provided for @clsDashKeptCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy from {date}'**
+  String clsDashKeptCopy(DateTime date);
+
+  /// No description provided for @clsDashActives.
+  ///
+  /// In en, this message translates to:
+  /// **'Active students'**
+  String get clsDashActives;
+
+  /// No description provided for @clsDashVsLastYear.
+  ///
+  /// In en, this message translates to:
+  /// **'{delta} vs last year'**
+  String clsDashVsLastYear(String delta);
+
+  /// No description provided for @clsDashStable.
+  ///
+  /// In en, this message translates to:
+  /// **'stable vs last year'**
+  String get clsDashStable;
+
+  /// No description provided for @clsDashYearClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'closed year'**
+  String get clsDashYearClosed;
+
+  /// No description provided for @clsDashGirls.
+  ///
+  /// In en, this message translates to:
+  /// **'Girls'**
+  String get clsDashGirls;
+
+  /// No description provided for @clsDashBoys.
+  ///
+  /// In en, this message translates to:
+  /// **'Boys'**
+  String get clsDashBoys;
+
+  /// No description provided for @clsDashShareOfActives.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}% of active students'**
+  String clsDashShareOfActives(int n);
+
+  /// No description provided for @clsDashInactives.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get clsDashInactives;
+
+  /// No description provided for @clsDashSeeStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'see the students'**
+  String get clsDashSeeStudents;
+
+  /// No description provided for @clsDashNoInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'none inactive'**
+  String get clsDashNoInactive;
+
+  /// No description provided for @clsDashClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get clsDashClasses;
+
+  /// No description provided for @clsDashInCycles.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{in 1 cycle} other{in {n} cycles}}'**
+  String clsDashInCycles(int n);
+
+  /// No description provided for @clsDashCyclesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Breakdown by cycle'**
+  String get clsDashCyclesTitle;
+
+  /// No description provided for @clsDashCyclesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand a cycle to see its classes'**
+  String get clsDashCyclesHint;
+
+  /// No description provided for @clsDashCycleMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'{classes, plural, =1{1 class} other{{classes} classes}} · {percent}% of students'**
+  String clsDashCycleMeta(int classes, int percent);
+
+  /// No description provided for @clsDashOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender not set'**
+  String get clsDashOthers;
+
+  /// No description provided for @clsDashOthersShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} not set'**
+  String clsDashOthersShort(int n);
+
+  /// No description provided for @clsDashGirlsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} G'**
+  String clsDashGirlsShort(int n);
+
+  /// No description provided for @clsDashBoysShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} B'**
+  String clsDashBoysShort(int n);
+
+  /// No description provided for @clsDashGirlLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'G'**
+  String get clsDashGirlLetter;
+
+  /// No description provided for @clsDashBoyLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'B'**
+  String get clsDashBoyLetter;
+
+  /// No description provided for @clsDashInactiveCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{none inactive} =1{1 inactive} other{{n} inactive}}'**
+  String clsDashInactiveCount(int n);
+
+  /// No description provided for @clsDashSeeChart.
+  ///
+  /// In en, this message translates to:
+  /// **'See the level chart'**
+  String get clsDashSeeChart;
+
+  /// No description provided for @clsDashFilterTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter the table on this cycle'**
+  String get clsDashFilterTable;
+
+  /// No description provided for @clsDashCycleMaternelle.
+  ///
+  /// In en, this message translates to:
+  /// **'Preschool'**
+  String get clsDashCycleMaternelle;
+
+  /// No description provided for @clsDashCyclePrimaire.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary'**
+  String get clsDashCyclePrimaire;
+
+  /// No description provided for @clsDashCycleCteb.
+  ///
+  /// In en, this message translates to:
+  /// **'CTEB'**
+  String get clsDashCycleCteb;
+
+  /// No description provided for @clsDashCycleHumanites.
+  ///
+  /// In en, this message translates to:
+  /// **'Humanities'**
+  String get clsDashCycleHumanites;
+
+  /// No description provided for @clsDashCodeMaternelle.
+  ///
+  /// In en, this message translates to:
+  /// **'PRE'**
+  String get clsDashCodeMaternelle;
+
+  /// No description provided for @clsDashCodePrimaire.
+  ///
+  /// In en, this message translates to:
+  /// **'PRIM'**
+  String get clsDashCodePrimaire;
+
+  /// No description provided for @clsDashCodeCteb.
+  ///
+  /// In en, this message translates to:
+  /// **'CTEB'**
+  String get clsDashCodeCteb;
+
+  /// No description provided for @clsDashCodeHumanites.
+  ///
+  /// In en, this message translates to:
+  /// **'HUM'**
+  String get clsDashCodeHumanites;
+
+  /// No description provided for @clsDashLevelsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Headcount by level'**
+  String get clsDashLevelsTitle;
+
+  /// No description provided for @clsDashLevelsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the cycle to show · tap a bar to open the class'**
+  String get clsDashLevelsHint;
+
+  /// No description provided for @clsDashChartCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Displayed cycle'**
+  String get clsDashChartCycle;
+
+  /// No description provided for @clsDashAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'average {value}'**
+  String clsDashAverage(String value);
+
+  /// No description provided for @clsDashBubble.
+  ///
+  /// In en, this message translates to:
+  /// **'{girls} G · {boys} B · {percent}% girls'**
+  String clsDashBubble(int girls, int boys, int percent);
+
+  /// No description provided for @clsDashGirlsPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}% G'**
+  String clsDashGirlsPercent(int n);
+
+  /// No description provided for @clsDashPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}%'**
+  String clsDashPercent(int n);
+
+  /// No description provided for @clsDashStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'Students'**
+  String get clsDashStudents;
+
+  /// No description provided for @clsDashDecimal.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}'**
+  String clsDashDecimal(double value);
+
+  /// No description provided for @clsDashAveragePerClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Average per class'**
+  String get clsDashAveragePerClass;
+
+  /// No description provided for @clsDashBarLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {total, plural, =0{no students} =1{1 student} other{{total} students}}, {girls} girls, {boys} boys'**
+  String clsDashBarLabel(String name, int total, int girls, int boys);
+
+  /// No description provided for @clsDashDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Class details'**
+  String get clsDashDetailTitle;
+
+  /// No description provided for @clsDashDetailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 class} other{{n} classes}} · tap a column to sort'**
+  String clsDashDetailHint(int n);
+
+  /// No description provided for @clsDashDetailHintCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 class} other{{n} classes}} · {cycle} · tap a column to sort'**
+  String clsDashDetailHintCycle(int n, String cycle);
+
+  /// No description provided for @clsDashDetailHintCards.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 class} other{{n} classes}}'**
+  String clsDashDetailHintCards(int n);
+
+  /// No description provided for @clsDashAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get clsDashAll;
+
+  /// No description provided for @clsDashSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a class'**
+  String get clsDashSearch;
+
+  /// No description provided for @clsDashSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Class, code or homeroom teacher'**
+  String get clsDashSearchHint;
+
+  /// No description provided for @clsDashSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the search'**
+  String get clsDashSearchClear;
+
+  /// No description provided for @clsDashColClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get clsDashColClass;
+
+  /// No description provided for @clsDashColCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle'**
+  String get clsDashColCycle;
+
+  /// No description provided for @clsDashColLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Headcount'**
+  String get clsDashColLoad;
+
+  /// No description provided for @clsDashColSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'Girls / boys'**
+  String get clsDashColSplit;
+
+  /// No description provided for @clsDashSortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by {column}'**
+  String clsDashSortBy(String column);
+
+  /// No description provided for @clsDashSort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get clsDashSort;
+
+  /// No description provided for @clsDashSortReverse.
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse the order'**
+  String get clsDashSortReverse;
+
+  /// No description provided for @clsDashNone.
+  ///
+  /// In en, this message translates to:
+  /// **'—'**
+  String get clsDashNone;
+
+  /// No description provided for @clsDashTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total · {n, plural, =1{1 class} other{{n} classes}}'**
+  String clsDashTotal(int n);
+
+  /// No description provided for @clsDashStudentCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 student} other{{n} students}}'**
+  String clsDashStudentCount(int n);
+
+  /// No description provided for @clsDashRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{first}–{last} of {total, plural, =1{1 class} other{{total} classes}}'**
+  String clsDashRange(int first, int last, int total);
+
+  /// No description provided for @clsDashNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No class matches the search.'**
+  String get clsDashNoMatch;
+
+  /// No description provided for @clsDashSeeClass.
+  ///
+  /// In en, this message translates to:
+  /// **'See class {name}'**
+  String clsDashSeeClass(String name);
+
+  /// No description provided for @clsDashTeacherMr.
+  ///
+  /// In en, this message translates to:
+  /// **'Mr {name}'**
+  String clsDashTeacherMr(String name);
+
+  /// No description provided for @clsDashTeacherMrs.
+  ///
+  /// In en, this message translates to:
+  /// **'Ms {name}'**
+  String clsDashTeacherMrs(String name);
+
+  /// No description provided for @clsDashTeacherLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Homeroom teacher: '**
+  String get clsDashTeacherLabel;
+
+  /// No description provided for @clsDashNoTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'not appointed yet'**
+  String get clsDashNoTeacher;
+
+  /// No description provided for @clsDashActivesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get clsDashActivesShort;
+
+  /// No description provided for @clsDashOfGirls.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}% girls'**
+  String clsDashOfGirls(int n);
+
+  /// No description provided for @clsDashOfBoys.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}% boys'**
+  String clsDashOfBoys(int n);
+
+  /// No description provided for @clsDashSearchStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a student'**
+  String get clsDashSearchStudent;
+
+  /// No description provided for @clsDashSince.
+  ///
+  /// In en, this message translates to:
+  /// **'{reason} · since {date}'**
+  String clsDashSince(String reason, DateTime date);
+
+  /// No description provided for @clsDashReasonUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason unknown'**
+  String get clsDashReasonUnknown;
+
+  /// No description provided for @clsDashClassNoInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'No inactive student in this class.'**
+  String get clsDashClassNoInactive;
+
+  /// No description provided for @clsDashClassNoActive.
+  ///
+  /// In en, this message translates to:
+  /// **'No student in this class.'**
+  String get clsDashClassNoActive;
+
+  /// No description provided for @clsDashNoStudentMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No student matches.'**
+  String get clsDashNoStudentMatch;
+
+  /// No description provided for @clsDashPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous class'**
+  String get clsDashPrevious;
+
+  /// No description provided for @clsDashNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next class'**
+  String get clsDashNext;
+
+  /// No description provided for @clsDashPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'{index} / {count}'**
+  String clsDashPosition(int index, int count);
+
+  /// No description provided for @clsDashToDistribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Student distribution'**
+  String get clsDashToDistribution;
+
+  /// No description provided for @clsDashToLists.
+  ///
+  /// In en, this message translates to:
+  /// **'Student lists'**
+  String get clsDashToLists;
+
+  /// No description provided for @clsDashClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get clsDashClose;
+
+  /// No description provided for @clsDashInactiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive students'**
+  String get clsDashInactiveTitle;
+
+  /// No description provided for @clsDashInactiveCountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{No inactive student} =1{1 inactive student} other{{n} inactive students}}'**
+  String clsDashInactiveCountTitle(int n);
+
+  /// No description provided for @clsDashReasonChip.
+  ///
+  /// In en, this message translates to:
+  /// **'{reason} · {n}'**
+  String clsDashReasonChip(String reason, int n);
+
+  /// No description provided for @clsDashEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No classes for this year'**
+  String get clsDashEmptyTitle;
+
+  /// No description provided for @clsDashEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes appear here once they are created in Configuration and students are assigned to them.'**
+  String get clsDashEmptyBody;
+
+  /// No description provided for @clsDashLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the classes dashboard'**
+  String get clsDashLoading;
+
+  /// No description provided for @clsDashErrorNetworkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection'**
+  String get clsDashErrorNetworkTitle;
+
+  /// No description provided for @clsDashErrorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'The headcount has not been downloaded on this device yet. Connect it a first time.'**
+  String get clsDashErrorNetwork;
+
+  /// No description provided for @clsDashErrorUnauthorizedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session expired'**
+  String get clsDashErrorUnauthorizedTitle;
+
+  /// No description provided for @clsDashErrorUnauthorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Sign in again to view the classes.'**
+  String get clsDashErrorUnauthorized;
+
+  /// No description provided for @clsDashErrorForbiddenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Access denied'**
+  String get clsDashErrorForbiddenTitle;
+
+  /// No description provided for @clsDashErrorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile does not allow you to view the classes dashboard.'**
+  String get clsDashErrorForbidden;
+
+  /// No description provided for @clsDashErrorServerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Server error'**
+  String get clsDashErrorServerTitle;
+
+  /// No description provided for @clsDashErrorServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server could not return the headcount. Try again in a moment.'**
+  String get clsDashErrorServer;
+
+  /// No description provided for @clsDashRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get clsDashRetry;
+
+  /// No description provided for @clsDashContactAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact the administrator'**
+  String get clsDashContactAdmin;
+
+  /// No description provided for @clsDashReconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again'**
+  String get clsDashReconnect;
+
+  /// No description provided for @clsDashIncident.
+  ///
+  /// In en, this message translates to:
+  /// **'Incident code: {code}'**
+  String clsDashIncident(String code);
 
   /// No description provided for @offlineQueuedGeneric.
   ///
@@ -12689,216 +13966,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Overview - School year {schoolYear}'**
   String enrollmentStatsContextSchoolYear(String schoolYear);
-
-  /// No description provided for @classesStatsDashboardTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Classes Overview - School year'**
-  String get classesStatsDashboardTitle;
-
-  /// No description provided for @classesStatsSchoolYearUnavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'School year unavailable'**
-  String get classesStatsSchoolYearUnavailable;
-
-  /// No description provided for @classesStatsHeaderA11yLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Classes dashboard, school year {schoolYear}'**
-  String classesStatsHeaderA11yLabel(String schoolYear);
-
-  /// No description provided for @classesStatsKpiTotalStudents.
-  ///
-  /// In en, this message translates to:
-  /// **'TOTAL STUDENTS'**
-  String get classesStatsKpiTotalStudents;
-
-  /// No description provided for @classesStatsKpiActiveGirls.
-  ///
-  /// In en, this message translates to:
-  /// **'TOTAL GIRLS'**
-  String get classesStatsKpiActiveGirls;
-
-  /// No description provided for @classesStatsKpiActiveBoys.
-  ///
-  /// In en, this message translates to:
-  /// **'BOYS'**
-  String get classesStatsKpiActiveBoys;
-
-  /// No description provided for @classesStatsKpiInactiveStudents.
-  ///
-  /// In en, this message translates to:
-  /// **'TOTAL INACTIVE STUDENTS'**
-  String get classesStatsKpiInactiveStudents;
-
-  /// No description provided for @classesStatsSectionCycleDistribution.
-  ///
-  /// In en, this message translates to:
-  /// **'Active students distribution by cycle'**
-  String get classesStatsSectionCycleDistribution;
-
-  /// No description provided for @classesStatsSectionLevelDistribution.
-  ///
-  /// In en, this message translates to:
-  /// **'Levels distribution - {cycleCode}'**
-  String classesStatsSectionLevelDistribution(String cycleCode);
-
-  /// No description provided for @classesStatsSectionClassroomDetail.
-  ///
-  /// In en, this message translates to:
-  /// **'Classrooms detail'**
-  String get classesStatsSectionClassroomDetail;
-
-  /// No description provided for @classesStatsDetailColumnClassroom.
-  ///
-  /// In en, this message translates to:
-  /// **'Classroom'**
-  String get classesStatsDetailColumnClassroom;
-
-  /// No description provided for @classesStatsDetailColumnCycle.
-  ///
-  /// In en, this message translates to:
-  /// **'Cycle'**
-  String get classesStatsDetailColumnCycle;
-
-  /// No description provided for @classesStatsDetailColumnLevel.
-  ///
-  /// In en, this message translates to:
-  /// **'Level'**
-  String get classesStatsDetailColumnLevel;
-
-  /// No description provided for @classesStatsDetailColumnTotal.
-  ///
-  /// In en, this message translates to:
-  /// **'Total'**
-  String get classesStatsDetailColumnTotal;
-
-  /// No description provided for @classesStatsDetailColumnGirls.
-  ///
-  /// In en, this message translates to:
-  /// **'Girls'**
-  String get classesStatsDetailColumnGirls;
-
-  /// No description provided for @classesStatsDetailColumnBoys.
-  ///
-  /// In en, this message translates to:
-  /// **'Boys'**
-  String get classesStatsDetailColumnBoys;
-
-  /// No description provided for @classesStatsNoData.
-  ///
-  /// In en, this message translates to:
-  /// **'No data available for this period'**
-  String get classesStatsNoData;
-
-  /// No description provided for @classesStatsKpiBandA11yLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Classes key performance indicators band'**
-  String get classesStatsKpiBandA11yLabel;
-
-  /// No description provided for @classesStatsCycleChartA11yLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Chart of active students distribution by cycle'**
-  String get classesStatsCycleChartA11yLabel;
-
-  /// No description provided for @classesStatsLevelChartA11yLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Chart of active students distribution by level for cycle {cycleCode}'**
-  String classesStatsLevelChartA11yLabel(String cycleCode);
-
-  /// No description provided for @classesStatsDetailA11yLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Detailed classrooms table with gender breakdown'**
-  String get classesStatsDetailA11yLabel;
-
-  /// No description provided for @classesStatsLoadingA11yLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading classes statistics'**
-  String get classesStatsLoadingA11yLabel;
-
-  /// No description provided for @classesStatsErrorTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading error'**
-  String get classesStatsErrorTitle;
-
-  /// No description provided for @classesStatsRetry.
-  ///
-  /// In en, this message translates to:
-  /// **'Retry'**
-  String get classesStatsRetry;
-
-  /// No description provided for @classesStatsRetryHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Retry loading classes statistics'**
-  String get classesStatsRetryHint;
-
-  /// No description provided for @classesStatsErrorA11yLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Classes statistics loading error: {message}'**
-  String classesStatsErrorA11yLabel(String message);
-
-  /// No description provided for @classesStatsNetworkError.
-  ///
-  /// In en, this message translates to:
-  /// **'Unable to load classes statistics. Check your internet connection.'**
-  String get classesStatsNetworkError;
-
-  /// No description provided for @classesStatsNotFoundError.
-  ///
-  /// In en, this message translates to:
-  /// **'No classes statistics available.'**
-  String get classesStatsNotFoundError;
-
-  /// No description provided for @classesStatsValidationError.
-  ///
-  /// In en, this message translates to:
-  /// **'The requested parameters are invalid.'**
-  String get classesStatsValidationError;
-
-  /// No description provided for @classesStatsUnauthorizedError.
-  ///
-  /// In en, this message translates to:
-  /// **'You are not authorized to view these statistics.'**
-  String get classesStatsUnauthorizedError;
-
-  /// No description provided for @classesStatsInvalidCredentialsError.
-  ///
-  /// In en, this message translates to:
-  /// **'Invalid session, please sign in again.'**
-  String get classesStatsInvalidCredentialsError;
-
-  /// No description provided for @classesStatsServerError.
-  ///
-  /// In en, this message translates to:
-  /// **'The server is currently unavailable.'**
-  String get classesStatsServerError;
-
-  /// No description provided for @classesStatsStorageError.
-  ///
-  /// In en, this message translates to:
-  /// **'A local error prevents displaying statistics.'**
-  String get classesStatsStorageError;
-
-  /// No description provided for @classesStatsAuthError.
-  ///
-  /// In en, this message translates to:
-  /// **'An authentication error prevents loading statistics.'**
-  String get classesStatsAuthError;
-
-  /// No description provided for @classesStatsUnknownError.
-  ///
-  /// In en, this message translates to:
-  /// **'An unexpected error occurred while loading statistics.'**
-  String get classesStatsUnknownError;
 
   /// No description provided for @financeStatsRetry.
   ///
@@ -13467,24 +14534,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Other'**
   String get genderOther;
-
-  /// No description provided for @scheduleErrorNoTeacher.
-  ///
-  /// In en, this message translates to:
-  /// **'No teacher is linked to your account.'**
-  String get scheduleErrorNoTeacher;
-
-  /// No description provided for @scheduleErrorConflict.
-  ///
-  /// In en, this message translates to:
-  /// **'This time slot is already taken (teacher or class).'**
-  String get scheduleErrorConflict;
-
-  /// No description provided for @scheduleErrorGeneric.
-  ///
-  /// In en, this message translates to:
-  /// **'An error occurred while loading the timetable.'**
-  String get scheduleErrorGeneric;
 
   /// No description provided for @scheduleEmpty.
   ///
@@ -23810,6 +24859,1140 @@ abstract class AppLocalizations {
   /// **'Programme chapter'**
   String get syncAggregateChapitre;
 
+  /// No description provided for @clsListEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get clsListEyebrow;
+
+  /// No description provided for @clsListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Student lists'**
+  String get clsListTitle;
+
+  /// No description provided for @clsListIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse the students of each class, find a student in a few letters and download the lists as PDF or Excel.'**
+  String get clsListIntro;
+
+  /// No description provided for @clsListSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Year {year} · {classes, plural, =1{1 class} other{{classes} classes}} · {cycles, plural, =1{1 cycle} other{{cycles} cycles}}'**
+  String clsListSummary(String year, int classes, int cycles);
+
+  /// No description provided for @clsListTileStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'Students'**
+  String get clsListTileStudents;
+
+  /// No description provided for @clsListTileStudentsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'placed in a class'**
+  String get clsListTileStudentsHint;
+
+  /// No description provided for @clsListTileClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get clsListTileClasses;
+
+  /// No description provided for @clsListTileClassesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{in 1 cycle} other{in {count} cycles}}'**
+  String clsListTileClassesHint(int count);
+
+  /// No description provided for @clsListTileGirls.
+  ///
+  /// In en, this message translates to:
+  /// **'Girls'**
+  String get clsListTileGirls;
+
+  /// No description provided for @clsListTileBoys.
+  ///
+  /// In en, this message translates to:
+  /// **'Boys'**
+  String get clsListTileBoys;
+
+  /// No description provided for @clsListTileWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get clsListTileWaiting;
+
+  /// No description provided for @clsListTileWaitingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'without a class · Distribution'**
+  String get clsListTileWaitingHint;
+
+  /// No description provided for @clsListPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}%'**
+  String clsListPercent(int value);
+
+  /// No description provided for @clsListSearchLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a student: name, first name, registration number or parent\'s phone'**
+  String get clsListSearchLong;
+
+  /// No description provided for @clsListSearchNoPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a student: name, first name or registration number'**
+  String get clsListSearchNoPhone;
+
+  /// No description provided for @clsListSearchShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a student'**
+  String get clsListSearchShort;
+
+  /// No description provided for @clsListSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clsListSearchClear;
+
+  /// No description provided for @clsListSearchFound.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student found} other{{count} students found}}'**
+  String clsListSearchFound(int count);
+
+  /// No description provided for @clsListSearchFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'first {count}'**
+  String clsListSearchFirst(int count);
+
+  /// No description provided for @clsListSearchNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No student found for “{text}”.'**
+  String clsListSearchNone(String text);
+
+  /// No description provided for @clsListNoClass.
+  ///
+  /// In en, this message translates to:
+  /// **'No class'**
+  String get clsListNoClass;
+
+  /// No description provided for @clsListWaitingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student waiting for a class} other{{count} students waiting for a class}}'**
+  String clsListWaitingTitle(int count);
+
+  /// No description provided for @clsListWaitingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrolled in a level but not placed yet: they appear in no list.'**
+  String get clsListWaitingBody;
+
+  /// No description provided for @clsListOpenDistribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Distribution'**
+  String get clsListOpenDistribution;
+
+  /// No description provided for @clsListClassesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get clsListClassesTitle;
+
+  /// No description provided for @clsListClassesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a class to see its students, or download its list directly'**
+  String get clsListClassesSubtitle;
+
+  /// No description provided for @clsListDownloadCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the whole cycle'**
+  String get clsListDownloadCycle;
+
+  /// No description provided for @clsListDownloadLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the whole level'**
+  String get clsListDownloadLevel;
+
+  /// No description provided for @clsListCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle'**
+  String get clsListCycle;
+
+  /// No description provided for @clsListLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get clsListLevel;
+
+  /// No description provided for @clsListAllLevels.
+  ///
+  /// In en, this message translates to:
+  /// **'All levels'**
+  String get clsListAllLevels;
+
+  /// No description provided for @clsListCycleHumanities.
+  ///
+  /// In en, this message translates to:
+  /// **'Humanities'**
+  String get clsListCycleHumanities;
+
+  /// No description provided for @clsListCycleShortMat.
+  ///
+  /// In en, this message translates to:
+  /// **'NUR'**
+  String get clsListCycleShortMat;
+
+  /// No description provided for @clsListCycleShortPrim.
+  ///
+  /// In en, this message translates to:
+  /// **'PRIM'**
+  String get clsListCycleShortPrim;
+
+  /// No description provided for @clsListCycleShortCteb.
+  ///
+  /// In en, this message translates to:
+  /// **'CTEB'**
+  String get clsListCycleShortCteb;
+
+  /// No description provided for @clsListCycleShortHum.
+  ///
+  /// In en, this message translates to:
+  /// **'HUM'**
+  String get clsListCycleShortHum;
+
+  /// No description provided for @clsListTrailCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{classes, plural, =1{1 class} other{{classes} classes}} · {students, plural, =1{1 student} other{{students} students}}'**
+  String clsListTrailCount(int classes, int students);
+
+  /// No description provided for @clsListGirls.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} G'**
+  String clsListGirls(int count);
+
+  /// No description provided for @clsListBoys.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} B'**
+  String clsListBoys(int count);
+
+  /// No description provided for @clsListSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 deactivated} other{{count} deactivated}}'**
+  String clsListSuspended(int count);
+
+  /// No description provided for @clsListPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF'**
+  String get clsListPdf;
+
+  /// No description provided for @clsListExcel.
+  ///
+  /// In en, this message translates to:
+  /// **'Excel'**
+  String get clsListExcel;
+
+  /// No description provided for @clsListDownloadOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the list of {name} as {format}'**
+  String clsListDownloadOne(String name, String format);
+
+  /// No description provided for @clsListEmptyClassFile.
+  ///
+  /// In en, this message translates to:
+  /// **'This class has no student yet: nothing to download.'**
+  String get clsListEmptyClassFile;
+
+  /// No description provided for @clsListMr.
+  ///
+  /// In en, this message translates to:
+  /// **'Mr {name}'**
+  String clsListMr(String name);
+
+  /// No description provided for @clsListMrs.
+  ///
+  /// In en, this message translates to:
+  /// **'Mrs {name}'**
+  String clsListMrs(String name);
+
+  /// No description provided for @clsListDocDaysShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Mon,Tue,Wed,Thu,Fri'**
+  String get clsListDocDaysShort;
+
+  /// No description provided for @clsListDocDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Monday,Tuesday,Wednesday,Thursday,Friday'**
+  String get clsListDocDays;
+
+  /// No description provided for @clsListSortUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sorted ascending'**
+  String get clsListSortUp;
+
+  /// No description provided for @clsListSortDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Sorted descending'**
+  String get clsListSortDown;
+
+  /// No description provided for @clsListNoTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'No homeroom teacher'**
+  String get clsListNoTeacher;
+
+  /// No description provided for @clsListOpenClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {name}, {count, plural, =1{1 student} other{{count} students}}'**
+  String clsListOpenClass(String name, int count);
+
+  /// No description provided for @clsListBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to classes'**
+  String get clsListBack;
+
+  /// No description provided for @clsListPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous class'**
+  String get clsListPrevious;
+
+  /// No description provided for @clsListNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next class'**
+  String get clsListNext;
+
+  /// No description provided for @clsListTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'Homeroom teacher: {name}'**
+  String clsListTeacher(String name);
+
+  /// No description provided for @clsListRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Room {room}'**
+  String clsListRoom(String room);
+
+  /// No description provided for @clsListRank.
+  ///
+  /// In en, this message translates to:
+  /// **'Class {rank} of {total}'**
+  String clsListRank(int rank, int total);
+
+  /// No description provided for @clsListRankEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Class without students'**
+  String get clsListRankEmpty;
+
+  /// No description provided for @clsListActiveInClass.
+  ///
+  /// In en, this message translates to:
+  /// **'active in the class'**
+  String get clsListActiveInClass;
+
+  /// No description provided for @clsListSuspendedAside.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 deactivated, not counted} other{{count} deactivated, not counted}}'**
+  String clsListSuspendedAside(int count);
+
+  /// No description provided for @clsListMeanAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Average age'**
+  String get clsListMeanAge;
+
+  /// No description provided for @clsListMeanAgeValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} years'**
+  String clsListMeanAgeValue(String value);
+
+  /// No description provided for @clsListAsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'on {date}'**
+  String clsListAsOf(String date);
+
+  /// No description provided for @clsListSearchClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Search in the class'**
+  String get clsListSearchClass;
+
+  /// No description provided for @clsListFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get clsListFilterAll;
+
+  /// No description provided for @clsListFilterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get clsListFilterLabel;
+
+  /// No description provided for @clsListShowSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Show deactivated'**
+  String get clsListShowSuspended;
+
+  /// No description provided for @clsListCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student} other{{count} students}}'**
+  String clsListCount(int count);
+
+  /// No description provided for @clsListCountOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student} other{{count} students}} of {total}'**
+  String clsListCountOf(int count, int total);
+
+  /// No description provided for @clsListDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get clsListDownload;
+
+  /// No description provided for @clsListColStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Student'**
+  String get clsListColStudent;
+
+  /// No description provided for @clsListColGender.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get clsListColGender;
+
+  /// No description provided for @clsListColBirth.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth'**
+  String get clsListColBirth;
+
+  /// No description provided for @clsListColGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent'**
+  String get clsListColGuardian;
+
+  /// No description provided for @clsListColStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get clsListColStatus;
+
+  /// No description provided for @clsListActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get clsListActive;
+
+  /// No description provided for @clsListSuspendedStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivated'**
+  String get clsListSuspendedStatus;
+
+  /// No description provided for @clsListGirl.
+  ///
+  /// In en, this message translates to:
+  /// **'Girl'**
+  String get clsListGirl;
+
+  /// No description provided for @clsListBoy.
+  ///
+  /// In en, this message translates to:
+  /// **'Boy'**
+  String get clsListBoy;
+
+  /// No description provided for @clsListAge.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{under one year} =1{1 year} other{{count} years}}'**
+  String clsListAge(int count);
+
+  /// No description provided for @clsListSeeStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the sheet of {name}'**
+  String clsListSeeStudent(String name);
+
+  /// No description provided for @clsListNoneInClass.
+  ///
+  /// In en, this message translates to:
+  /// **'No student matches “{text}”.'**
+  String clsListNoneInClass(String text);
+
+  /// No description provided for @clsListNoneFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'No student matches this filter.'**
+  String get clsListNoneFilter;
+
+  /// No description provided for @clsListClassEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No student in this class yet.'**
+  String get clsListClassEmpty;
+
+  /// No description provided for @clsListClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get clsListClearFilters;
+
+  /// No description provided for @clsListRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from}–{to} of {total, plural, =1{1 student} other{{total} students}}'**
+  String clsListRange(int from, int to, int total);
+
+  /// No description provided for @clsListPageSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Students per page'**
+  String get clsListPageSize;
+
+  /// No description provided for @clsListWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for a class'**
+  String get clsListWaiting;
+
+  /// No description provided for @clsListFieldMatricule.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration number'**
+  String get clsListFieldMatricule;
+
+  /// No description provided for @clsListFieldBirth.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth'**
+  String get clsListFieldBirth;
+
+  /// No description provided for @clsListFieldPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get clsListFieldPhone;
+
+  /// No description provided for @clsListUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Not provided'**
+  String get clsListUnknown;
+
+  /// No description provided for @clsListClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get clsListClose;
+
+  /// No description provided for @clsListSeeClass.
+  ///
+  /// In en, this message translates to:
+  /// **'See the class'**
+  String get clsListSeeClass;
+
+  /// No description provided for @clsListPlaceStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Place in Distribution'**
+  String get clsListPlaceStudent;
+
+  /// No description provided for @clsListSeeFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the file'**
+  String get clsListSeeFile;
+
+  /// No description provided for @clsListExportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the list'**
+  String get clsListExportTitle;
+
+  /// No description provided for @clsListExportFor.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {count, plural, =1{1 student} other{{count} students}}'**
+  String clsListExportFor(String name, int count);
+
+  /// No description provided for @clsListExportScope.
+  ///
+  /// In en, this message translates to:
+  /// **'Content'**
+  String get clsListExportScope;
+
+  /// No description provided for @clsListWholeSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole school'**
+  String get clsListWholeSchool;
+
+  /// No description provided for @clsListExportPages.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{A single document.} other{A single document for {count} classes; each class starts a page.}}'**
+  String clsListExportPages(int count);
+
+  /// No description provided for @clsListExportSheets.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{A single one-sheet workbook.} other{One workbook, one sheet per class ({count} sheets).}}'**
+  String clsListExportSheets(int count);
+
+  /// No description provided for @clsListExportFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Format'**
+  String get clsListExportFormat;
+
+  /// No description provided for @clsListExportModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Template'**
+  String get clsListExportModel;
+
+  /// No description provided for @clsListModelSimple.
+  ///
+  /// In en, this message translates to:
+  /// **'Plain list'**
+  String get clsListModelSimple;
+
+  /// No description provided for @clsListModelSimpleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, chosen details'**
+  String get clsListModelSimpleHint;
+
+  /// No description provided for @clsListModelRollCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll call sheet'**
+  String get clsListModelRollCall;
+
+  /// No description provided for @clsListModelRollCallHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One box per day, Monday to Friday'**
+  String get clsListModelRollCallHint;
+
+  /// No description provided for @clsListModelSignature.
+  ///
+  /// In en, this message translates to:
+  /// **'Signature list'**
+  String get clsListModelSignature;
+
+  /// No description provided for @clsListModelSignatureHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A column for the signature'**
+  String get clsListModelSignatureHint;
+
+  /// No description provided for @clsListExportColumns.
+  ///
+  /// In en, this message translates to:
+  /// **'Columns'**
+  String get clsListExportColumns;
+
+  /// No description provided for @clsListExportOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Order'**
+  String get clsListExportOrder;
+
+  /// No description provided for @clsListOrderAlpha.
+  ///
+  /// In en, this message translates to:
+  /// **'Alphabetical'**
+  String get clsListOrderAlpha;
+
+  /// No description provided for @clsListOrderGirls.
+  ///
+  /// In en, this message translates to:
+  /// **'Girls then boys'**
+  String get clsListOrderGirls;
+
+  /// No description provided for @clsListIncludeSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Include deactivated'**
+  String get clsListIncludeSuspended;
+
+  /// No description provided for @clsListPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get clsListPreview;
+
+  /// No description provided for @clsListPreviewOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview · 1st class of {count}'**
+  String clsListPreviewOf(int count);
+
+  /// No description provided for @clsListPreviewMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{and 1 more student} other{and {count} more students}}'**
+  String clsListPreviewMore(int count);
+
+  /// No description provided for @clsListCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get clsListCancel;
+
+  /// No description provided for @clsListSeePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'See the preview'**
+  String get clsListSeePreview;
+
+  /// No description provided for @clsListPreviousStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous step'**
+  String get clsListPreviousStep;
+
+  /// No description provided for @clsListDownloadPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the PDF'**
+  String get clsListDownloadPdf;
+
+  /// No description provided for @clsListDownloadXlsx.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the Excel file'**
+  String get clsListDownloadXlsx;
+
+  /// No description provided for @clsListPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing the document…'**
+  String get clsListPreparing;
+
+  /// No description provided for @clsListDocSimple.
+  ///
+  /// In en, this message translates to:
+  /// **'Student list'**
+  String get clsListDocSimple;
+
+  /// No description provided for @clsListDocYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year {year}'**
+  String clsListDocYear(String year);
+
+  /// No description provided for @clsListDocTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total · {count, plural, =1{1 student} other{{count} students}}'**
+  String clsListDocTotal(int count);
+
+  /// No description provided for @clsListDocEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Issued on {date}'**
+  String clsListDocEdited(String date);
+
+  /// No description provided for @clsListDocSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'(deactivated)'**
+  String get clsListDocSuspended;
+
+  /// No description provided for @clsListDocSignature.
+  ///
+  /// In en, this message translates to:
+  /// **'Signature'**
+  String get clsListDocSignature;
+
+  /// No description provided for @clsListDocNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'No.'**
+  String get clsListDocNumber;
+
+  /// No description provided for @clsListDonePdf.
+  ///
+  /// In en, this message translates to:
+  /// **'List downloaded: {name}'**
+  String clsListDonePdf(String name);
+
+  /// No description provided for @clsListDoneXlsx.
+  ///
+  /// In en, this message translates to:
+  /// **'Excel file downloaded: {name}'**
+  String clsListDoneXlsx(String name);
+
+  /// No description provided for @clsListOfflineDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents are made by the server: connect the device to download them. Lists can still be browsed.'**
+  String get clsListOfflineDownload;
+
+  /// No description provided for @clsListHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Download held: 1 student of these classes has a change that has not reached the server yet.} other{Download held: {count} students of these classes have a change that has not reached the server yet.}} The document will be possible as soon as it is done: it must say what the screen shows.'**
+  String clsListHeld(int count);
+
+  /// No description provided for @clsListFailForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account cannot download this list with these columns.'**
+  String get clsListFailForbidden;
+
+  /// No description provided for @clsListFailEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No student in the chosen classes.'**
+  String get clsListFailEmpty;
+
+  /// No description provided for @clsListFailUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'One of these classes no longer exists on the server. Refresh the page.'**
+  String get clsListFailUnknown;
+
+  /// No description provided for @clsListFailTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'A document holds 100 classes at most. Download cycle by cycle.'**
+  String get clsListFailTooMany;
+
+  /// No description provided for @clsListFailBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'The server is already preparing another document. Try again shortly.'**
+  String get clsListFailBusy;
+
+  /// No description provided for @clsListFailSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Sign in again to download the list.'**
+  String get clsListFailSession;
+
+  /// No description provided for @clsListFailServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The document could not be prepared. Try again.'**
+  String get clsListFailServer;
+
+  /// No description provided for @clsListHomeroomSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a homeroom teacher'**
+  String get clsListHomeroomSet;
+
+  /// No description provided for @clsListHomeroomEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the homeroom teacher'**
+  String get clsListHomeroomEdit;
+
+  /// No description provided for @clsListHomeroomDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'The homeroom teacher is chosen by the school management: your account does not have this right.'**
+  String get clsListHomeroomDenied;
+
+  /// No description provided for @clsListHomeroomOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'The homeroom teacher is changed online: connect the device.'**
+  String get clsListHomeroomOffline;
+
+  /// No description provided for @clsListHomeroomTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Homeroom teacher'**
+  String get clsListHomeroomTitle;
+
+  /// No description provided for @clsListHomeroomSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a teacher'**
+  String get clsListHomeroomSearch;
+
+  /// No description provided for @clsListHomeroomNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching teacher.'**
+  String get clsListHomeroomNone;
+
+  /// No description provided for @clsListHomeroomNobody.
+  ///
+  /// In en, this message translates to:
+  /// **'The school has no teacher in its staff file yet.'**
+  String get clsListHomeroomNobody;
+
+  /// No description provided for @clsListHomeroomRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the homeroom teacher'**
+  String get clsListHomeroomRemove;
+
+  /// No description provided for @clsListHomeroomSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get clsListHomeroomSave;
+
+  /// No description provided for @clsListHomeroomSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Homeroom teacher saved: {name}'**
+  String clsListHomeroomSaved(String name);
+
+  /// No description provided for @clsListHomeroomRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Homeroom teacher removed'**
+  String get clsListHomeroomRemoved;
+
+  /// No description provided for @clsListHomeroomFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The homeroom teacher was not saved. Try again.'**
+  String get clsListHomeroomFailed;
+
+  /// No description provided for @clsListHomeroomLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading teachers…'**
+  String get clsListHomeroomLoading;
+
+  /// No description provided for @clsListLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the lists…'**
+  String get clsListLoading;
+
+  /// No description provided for @clsListEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No class yet'**
+  String get clsListEmptyTitle;
+
+  /// No description provided for @clsListEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Lists appear as soon as classes are created in Settings and students are placed in them.'**
+  String get clsListEmptyBody;
+
+  /// No description provided for @clsListEmptyOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'No class is assigned to you yet.'**
+  String get clsListEmptyOwn;
+
+  /// No description provided for @clsListErrNetworkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection'**
+  String get clsListErrNetworkTitle;
+
+  /// No description provided for @clsListErrNetworkBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The lists have not been downloaded on this device yet. Connect it once.'**
+  String get clsListErrNetworkBody;
+
+  /// No description provided for @clsListErrSessionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session expired'**
+  String get clsListErrSessionTitle;
+
+  /// No description provided for @clsListErrSessionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Sign in again to browse the lists.'**
+  String get clsListErrSessionBody;
+
+  /// No description provided for @clsListErrDeniedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Access denied'**
+  String get clsListErrDeniedTitle;
+
+  /// No description provided for @clsListErrDeniedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account cannot browse the student lists. Contact the school administrator.'**
+  String get clsListErrDeniedBody;
+
+  /// No description provided for @clsListErrServerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get clsListErrServerTitle;
+
+  /// No description provided for @clsListErrServerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The lists could not be read. Try again.'**
+  String get clsListErrServerBody;
+
+  /// No description provided for @clsListErrIncident.
+  ///
+  /// In en, this message translates to:
+  /// **'Code: {code}'**
+  String clsListErrIncident(String code);
+
+  /// No description provided for @clsListRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get clsListRetry;
+
+  /// No description provided for @clsListReconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again'**
+  String get clsListReconnect;
+
+  /// No description provided for @clsListContactAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact the administrator'**
+  String get clsListContactAdmin;
+
+  /// No description provided for @clsListRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{The server left 1 student in another class: the list was corrected.} other{The server left {count} students in another class: the lists were corrected.}}'**
+  String clsListRefused(int count);
+
+  /// No description provided for @clsListEnrollmentRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student could not be placed: their enrolment was refused. Correct their file.} other{{count} students could not be placed: their enrolment was refused. Correct their files.}}'**
+  String clsListEnrollmentRefused(int count);
+
+  /// No description provided for @clsListRefusedAll.
+  ///
+  /// In en, this message translates to:
+  /// **'The server refused a movement: the students are back in their class.'**
+  String get clsListRefusedAll;
+
+  /// No description provided for @clsListHeldForeign.
+  ///
+  /// In en, this message translates to:
+  /// **'Download held: changes made with another account are still waiting on this device ({classes}). That account must sign in here again to send them.'**
+  String clsListHeldForeign(String classes);
+
+  /// No description provided for @clsListFailTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not answer in time. Try again in a moment.'**
+  String get clsListFailTimeout;
+
+  /// No description provided for @clsListCancelWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop waiting'**
+  String get clsListCancelWait;
+
+  /// No description provided for @clsListListChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: the list changed while sending. The document says what the server kept.'**
+  String clsListListChanged(String name);
+
+  /// No description provided for @clsListReady.
+  ///
+  /// In en, this message translates to:
+  /// **'List ready: {name}'**
+  String clsListReady(String name);
+
+  /// No description provided for @clsListOpenFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get clsListOpenFile;
+
+  /// No description provided for @clsListOneAtATime.
+  ///
+  /// In en, this message translates to:
+  /// **'A document is already being prepared. Wait until it is ready.'**
+  String get clsListOneAtATime;
+
+  /// No description provided for @clsListStudentMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'This student is no longer in a class: the list has just changed.'**
+  String get clsListStudentMoved;
+
+  /// No description provided for @clsListHomeroomTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not answer in time. The classes are being read again: check the homeroom teacher before trying again.'**
+  String get clsListHomeroomTimeout;
+
+  /// No description provided for @clsListHomeroomGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This class or this teacher no longer exists on the server. The classes are being read again.'**
+  String get clsListHomeroomGone;
+
+  /// No description provided for @clsListHomeroomReadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The teachers could not be read. Try again.'**
+  String get clsListHomeroomReadFailed;
+
+  /// No description provided for @clsListHomeroomReadGone.
+  ///
+  /// In en, this message translates to:
+  /// **'The teachers\' file cannot be found on the server.'**
+  String get clsListHomeroomReadGone;
+
+  /// No description provided for @clsListOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'Class {name} opened'**
+  String clsListOpened(String name);
+
   /// No description provided for @syncAggregateChapitreOrdre.
   ///
   /// In en, this message translates to:
@@ -24643,6 +26826,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Prolonged absence'**
   String get suspensionReasonProlongedAbsence;
+
+  /// No description provided for @suspensionReasonTransferredOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Transferred to another school'**
+  String get suspensionReasonTransferredOut;
+
+  /// No description provided for @suspensionReasonDroppedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Dropped out'**
+  String get suspensionReasonDroppedOut;
+
+  /// No description provided for @suspensionReasonRelocated.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved away'**
+  String get suspensionReasonRelocated;
 
   /// No description provided for @suspensionReasonOther.
   ///
@@ -39608,12 +41809,6 @@ abstract class AppLocalizations {
   /// **'School calendar'**
   String get subMenuSchoolCalendar;
 
-  /// No description provided for @schoolCalendarEyebrow.
-  ///
-  /// In en, this message translates to:
-  /// **'Calendar & Timetables · School calendar'**
-  String get schoolCalendarEyebrow;
-
   /// No description provided for @schoolCalendarTitle.
   ///
   /// In en, this message translates to:
@@ -39625,12 +41820,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Calendar {year}'**
   String schoolCalendarTitleYear(String year);
-
-  /// No description provided for @schoolCalendarSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'National framework + school events, one school year per calendar.'**
-  String get schoolCalendarSubtitle;
 
   /// No description provided for @schoolCalendarNew.
   ///
@@ -39668,18 +41857,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 to check} other{{count} to check}}'**
   String schoolCalendarToVerifyCount(int count);
 
-  /// No description provided for @schoolCalendarCounts.
-  ///
-  /// In en, this message translates to:
-  /// **'{national} national · {school} school'**
-  String schoolCalendarCounts(int national, int school);
-
-  /// No description provided for @schoolCalendarCurrentYear.
-  ///
-  /// In en, this message translates to:
-  /// **'Current year'**
-  String get schoolCalendarCurrentYear;
-
   /// No description provided for @schoolCalendarWeek.
   ///
   /// In en, this message translates to:
@@ -39716,12 +41893,6 @@ abstract class AppLocalizations {
   /// **'Regular classes'**
   String get schoolCalendarNormalClasses;
 
-  /// No description provided for @schoolCalendarInDays.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{today} =1{tomorrow} other{in {count} days}}'**
-  String schoolCalendarInDays(int count);
-
   /// No description provided for @schoolCalendarPeriodLabel.
   ///
   /// In en, this message translates to:
@@ -39739,12 +41910,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Coming up'**
   String get schoolCalendarUpcomingSection;
-
-  /// No description provided for @schoolCalendarDraftNotPublished.
-  ///
-  /// In en, this message translates to:
-  /// **'Not published yet: teachers, students and parents cannot see it.'**
-  String get schoolCalendarDraftNotPublished;
 
   /// No description provided for @schoolCalendarModifiedLine.
   ///
@@ -39793,12 +41958,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'List'**
   String get schoolCalendarViewList;
-
-  /// No description provided for @schoolCalendarCurrentMonth.
-  ///
-  /// In en, this message translates to:
-  /// **'Current month'**
-  String get schoolCalendarCurrentMonth;
 
   /// No description provided for @schoolCalendarPreviousMonth.
   ///
@@ -39854,53 +42013,17 @@ abstract class AppLocalizations {
   /// **'{nature, select, PERIOD{Periods} ASSESSMENT{Tests} EXAM{Exams} BREAK{Holidays} PUBLIC_HOLIDAY{Holidays} other{School life}}'**
   String schoolCalendarNatureShort(String nature);
 
-  /// No description provided for @schoolCalendarHelpDesktop.
-  ///
-  /// In en, this message translates to:
-  /// **'Click a free day to add an event there, or an element for its details.'**
-  String get schoolCalendarHelpDesktop;
-
-  /// No description provided for @schoolCalendarHelpTouch.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap a day to see what it holds and add an event.'**
-  String get schoolCalendarHelpTouch;
-
-  /// No description provided for @schoolCalendarHelpRead.
-  ///
-  /// In en, this message translates to:
-  /// **'Click an element to see its details.'**
-  String get schoolCalendarHelpRead;
-
   /// No description provided for @schoolCalendarHelpArchived.
   ///
   /// In en, this message translates to:
   /// **'Archived calendar: read only.'**
   String get schoolCalendarHelpArchived;
 
-  /// No description provided for @schoolCalendarHelpTouchWide.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap a free day to add an event there, or an element for its details.'**
-  String get schoolCalendarHelpTouchWide;
-
-  /// No description provided for @schoolCalendarHelpReadTouch.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap an element to see its details.'**
-  String get schoolCalendarHelpReadTouch;
-
   /// No description provided for @schoolCalendarMoreActions.
   ///
   /// In en, this message translates to:
   /// **'More actions'**
   String get schoolCalendarMoreActions;
-
-  /// No description provided for @schoolCalendarVerifyNotice.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 element carried over from last year to check: its date moved 52 weeks.} other{{count} elements carried over from last year to check: their dates moved 52 weeks.}}'**
-  String schoolCalendarVerifyNotice(int count);
 
   /// No description provided for @schoolCalendarReview.
   ///
@@ -39973,12 +42096,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No element matches'**
   String get schoolCalendarEmptyFiltered;
-
-  /// No description provided for @schoolCalendarEmptyFilteredHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Turn natures back on in the legend.'**
-  String get schoolCalendarEmptyFilteredHint;
 
   /// No description provided for @schoolCalendarDates.
   ///
@@ -40099,23 +42216,11 @@ abstract class AppLocalizations {
   /// **'Its periods, tests and exams become the reference for assessments, report cards and the timetable.'**
   String get schoolCalendarPublishReference;
 
-  /// No description provided for @schoolCalendarDuplicateShift.
-  ///
-  /// In en, this message translates to:
-  /// **'Dates move 52 weeks: a Friday event stays on a Friday. Each carried-over element is marked to check.'**
-  String get schoolCalendarDuplicateShift;
-
   /// No description provided for @schoolCalendarDuplicateFramework.
   ///
   /// In en, this message translates to:
   /// **'{state, select, integrated{The {year} national framework is not copied: the official version published by ETEELO is included.} awaited{The {year} national framework is not published yet. It will be added automatically once published.} other{The {year} national framework is not copied: the official version is included once published.}}'**
   String schoolCalendarDuplicateFramework(String state, String year);
-
-  /// No description provided for @schoolCalendarDuplicateDraft.
-  ///
-  /// In en, this message translates to:
-  /// **'{state, select, inForce{The result is a draft: {year} stays in force.} other{The result is a draft: {year} is not changed.}}'**
-  String schoolCalendarDuplicateDraft(String state, String year);
 
   /// No description provided for @schoolCalendarToVerify.
   ///
@@ -40170,6 +42275,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Whole school'**
   String get schoolCalendarScopeSchool;
+
+  /// No description provided for @agdScopeElsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes your school does not have'**
+  String get agdScopeElsewhere;
 
   /// No description provided for @schoolCalendarScopeCycle.
   ///
@@ -40273,6 +42384,12 @@ abstract class AppLocalizations {
   /// **'Outside the school year ({start} → {end}).'**
   String schoolCalendarErrorOutOfYear(String start, String end);
 
+  /// No description provided for @schoolCalendarErrorExamOnHoliday.
+  ///
+  /// In en, this message translates to:
+  /// **'An exam cannot fall only on a national public holiday.'**
+  String get schoolCalendarErrorExamOnHoliday;
+
   /// No description provided for @schoolCalendarErrorTitleTooLong.
   ///
   /// In en, this message translates to:
@@ -40320,12 +42437,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete this event?'**
   String get schoolCalendarDeleteTitle;
-
-  /// No description provided for @schoolCalendarDeleteBody.
-  ///
-  /// In en, this message translates to:
-  /// **'“{title}” ({dates}) leaves the {year} calendar. Teachers, pupils and parents will no longer see it.'**
-  String schoolCalendarDeleteBody(String title, String dates, String year);
 
   /// No description provided for @schoolCalendarSnackAdded.
   ///
@@ -40453,12 +42564,6 @@ abstract class AppLocalizations {
   /// **'Calendar {year} published'**
   String schoolCalendarSnackPublished(String year);
 
-  /// No description provided for @schoolCalendarOffline.
-  ///
-  /// In en, this message translates to:
-  /// **'Offline. You see the version saved on this device; your additions and changes stay here and will be sent when the network returns. Publishing waits for the network.'**
-  String get schoolCalendarOffline;
-
   /// No description provided for @schoolCalendarEmptyTitle.
   ///
   /// In en, this message translates to:
@@ -40483,18 +42588,6 @@ abstract class AppLocalizations {
   /// **'published on {date}'**
   String schoolCalendarPublishedLine(String date);
 
-  /// No description provided for @schoolCalendarPublishedBy.
-  ///
-  /// In en, this message translates to:
-  /// **'published on {date} by {name}'**
-  String schoolCalendarPublishedBy(String date, String name);
-
-  /// No description provided for @schoolCalendarActorRole.
-  ///
-  /// In en, this message translates to:
-  /// **'{role, select, DIRECTOR{Principal} ACADEMIC_ADMIN{Academic advisor} SUPER_ADMIN{Administrator} other{}}'**
-  String schoolCalendarActorRole(String role);
-
   /// No description provided for @schoolCalendarProgressMarkers.
   ///
   /// In en, this message translates to:
@@ -40506,12 +42599,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'until {date}'**
   String schoolCalendarUntil(String date);
-
-  /// No description provided for @schoolCalendarMoreOthers.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{+ 1 other} other{+ {count} others}}'**
-  String schoolCalendarMoreOthers(int count);
 
   /// No description provided for @schoolCalendarItemDays.
   ///
@@ -40567,6 +42654,372 @@ abstract class AppLocalizations {
   /// **'Loading the school calendar'**
   String get schoolCalendarLoading;
 
+  /// No description provided for @agdCalEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Agenda & Timetables'**
+  String get agdCalEyebrow;
+
+  /// No description provided for @agdCalSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The national framework and the school\'s events, one calendar per school year.'**
+  String get agdCalSubtitle;
+
+  /// No description provided for @agdCalPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String agdCalPercent(int percent);
+
+  /// No description provided for @agdCalProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Year progress: {percent}%'**
+  String agdCalProgress(int percent);
+
+  /// No description provided for @agdCalWeekOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {week} of {count}'**
+  String agdCalWeekOf(int week, int count);
+
+  /// No description provided for @agdCalDraftNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Not published yet: teachers cannot see it.'**
+  String get agdCalDraftNotice;
+
+  /// No description provided for @agdCalMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{+1 other} other{+{count} others}}'**
+  String agdCalMore(int count);
+
+  /// No description provided for @agdCalNoClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'No classes'**
+  String get agdCalNoClasses;
+
+  /// No description provided for @agdCalBetweenPeriods.
+  ///
+  /// In en, this message translates to:
+  /// **'between two periods'**
+  String get agdCalBetweenPeriods;
+
+  /// No description provided for @agdCalNoPeriodToday.
+  ///
+  /// In en, this message translates to:
+  /// **'no period today'**
+  String get agdCalNoPeriodToday;
+
+  /// No description provided for @agdCalDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'D−{count}'**
+  String agdCalDaysLeft(int count);
+
+  /// No description provided for @agdCalNoDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'no exam or break ahead'**
+  String get agdCalNoDeadline;
+
+  /// No description provided for @agdCalToVerifyDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{when, select, next{{count, plural, =1{carried-over date, next year} other{carried-over dates, next year}}} other{{count, plural, =1{carried-over date} other{carried-over dates}}}}'**
+  String agdCalToVerifyDetail(String when, int count);
+
+  /// No description provided for @agdCalNothingToVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'nothing to check'**
+  String get agdCalNothingToVerify;
+
+  /// No description provided for @agdCalTimelineSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{year} · tap an event for its details'**
+  String agdCalTimelineSubtitle(String year);
+
+  /// No description provided for @agdCalTimelineBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous events'**
+  String get agdCalTimelineBack;
+
+  /// No description provided for @agdCalTimelineForward.
+  ///
+  /// In en, this message translates to:
+  /// **'Next events'**
+  String get agdCalTimelineForward;
+
+  /// No description provided for @agdCalDeleteDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the draft'**
+  String get agdCalDeleteDraft;
+
+  /// No description provided for @agdCalOfflineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline.'**
+  String get agdCalOfflineTitle;
+
+  /// No description provided for @agdCalOfflineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You are viewing the version saved on this device; your additions and changes stay here and will be sent when the network returns. Publishing waits for the network.'**
+  String get agdCalOfflineBody;
+
+  /// No description provided for @agdCalLastSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Last synchronised: {date} at {time}.'**
+  String agdCalLastSync(String date, String time);
+
+  /// No description provided for @agdCalOrphansTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 change was not saved: its draft was deleted.} other{{count} changes were not saved: their draft was deleted.}}'**
+  String agdCalOrphansTitle(int count);
+
+  /// No description provided for @agdCalOrphansHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Note what you want to keep and add it to another calendar.'**
+  String get agdCalOrphansHint;
+
+  /// No description provided for @agdCalOrphansDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get agdCalOrphansDismiss;
+
+  /// No description provided for @agdCalSeeInCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'See in the calendar'**
+  String get agdCalSeeInCalendar;
+
+  /// No description provided for @agdCalNewStep.
+  ///
+  /// In en, this message translates to:
+  /// **'New calendar · step {step} of 2'**
+  String agdCalNewStep(int step);
+
+  /// No description provided for @agdCalNewChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the school year'**
+  String get agdCalNewChoose;
+
+  /// No description provided for @agdCalNewCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check before creating'**
+  String get agdCalNewCheck;
+
+  /// No description provided for @agdCalFrameworkPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'National framework published'**
+  String get agdCalFrameworkPublished;
+
+  /// No description provided for @agdCalFrameworkNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'National framework not published yet'**
+  String get agdCalFrameworkNotYet;
+
+  /// No description provided for @agdCalContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get agdCalContinue;
+
+  /// No description provided for @agdCalPreviousStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous step'**
+  String get agdCalPreviousStep;
+
+  /// No description provided for @agdCalFactYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get agdCalFactYear;
+
+  /// No description provided for @agdCalFactStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get agdCalFactStatus;
+
+  /// No description provided for @agdCalFactStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start of year'**
+  String get agdCalFactStart;
+
+  /// No description provided for @agdCalFactNational.
+  ///
+  /// In en, this message translates to:
+  /// **'National items'**
+  String get agdCalFactNational;
+
+  /// No description provided for @agdCalFactStartUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'to come'**
+  String get agdCalFactStartUnknown;
+
+  /// No description provided for @agdCalFactNationalNone.
+  ///
+  /// In en, this message translates to:
+  /// **'0 for now'**
+  String get agdCalFactNationalNone;
+
+  /// No description provided for @agdCalFactNationalAwaited.
+  ///
+  /// In en, this message translates to:
+  /// **'added on creation'**
+  String get agdCalFactNationalAwaited;
+
+  /// No description provided for @agdCalNewEmptyNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'The calendar starts empty and will receive the national framework once it is published.'**
+  String get agdCalNewEmptyNotice;
+
+  /// No description provided for @agdCalDuplicateShift.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates are <b>shifted by 52 weeks</b>: a Friday event stays on a Friday. Each carried-over item is marked <v>to check</v>.'**
+  String get agdCalDuplicateShift;
+
+  /// No description provided for @agdCalDuplicateAwaited.
+  ///
+  /// In en, this message translates to:
+  /// **'The {year} national framework is not published yet. It will be added automatically once it is.'**
+  String agdCalDuplicateAwaited(String year);
+
+  /// No description provided for @agdCalDuplicateResult.
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, inForce{The result is a <b>draft</b>: {year} stays in force.} other{The result is a <b>draft</b>: {year} is not changed.}}'**
+  String agdCalDuplicateResult(String state, String year);
+
+  /// No description provided for @agdCalCreatedToVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item to check} other{{count} items to check}}'**
+  String agdCalCreatedToVerify(int count);
+
+  /// No description provided for @agdCalDeleteEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Never published draft'**
+  String get agdCalDeleteEyebrow;
+
+  /// No description provided for @agdCalDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the {year} draft?'**
+  String agdCalDeleteTitle(String year);
+
+  /// No description provided for @agdCalDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{The draft disappears from every device of the school. This cannot be undone.} =1{The draft and its internal item disappear from every device of the school. This cannot be undone.} other{The draft and its {count} internal items disappear from every device of the school. This cannot be undone.}}'**
+  String agdCalDeleteBody(int count);
+
+  /// No description provided for @agdCalPartialTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Some dates may be missing'**
+  String get agdCalPartialTitle;
+
+  /// No description provided for @agdCalPartialBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The calendar has not finished arriving on this device: the numbers shown are incomplete.'**
+  String get agdCalPartialBody;
+
+  /// No description provided for @agdCalDuplicatePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Some changes to this calendar have not been sent yet: they will not be carried over.'**
+  String get agdCalDuplicatePending;
+
+  /// No description provided for @agdCalDeletePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Some changes to this draft have not been sent yet: they will be refused, and shown here.'**
+  String get agdCalDeletePending;
+
+  /// No description provided for @agdCalDeleteKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the draft'**
+  String get agdCalDeleteKeep;
+
+  /// No description provided for @agdCalDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{year} draft deleted'**
+  String agdCalDeleted(String year);
+
+  /// No description provided for @agdCalFailNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer from the server. Check the connection, then try again.'**
+  String get agdCalFailNetwork;
+
+  /// No description provided for @agdCalFailSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Sign in again, then retry.'**
+  String get agdCalFailSession;
+
+  /// No description provided for @agdCalFailForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is not allowed to do this.'**
+  String get agdCalFailForbidden;
+
+  /// No description provided for @agdCalFailServer.
+  ///
+  /// In en, this message translates to:
+  /// **'An error occurred. Try again in a moment.'**
+  String get agdCalFailServer;
+
+  /// No description provided for @agdCalErrorNetworkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection'**
+  String get agdCalErrorNetworkTitle;
+
+  /// No description provided for @agdCalErrorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'You seem to be offline. Check your internet connection, then try again.'**
+  String get agdCalErrorNetwork;
+
+  /// No description provided for @agdCalErrorServerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Server error'**
+  String get agdCalErrorServerTitle;
+
+  /// No description provided for @agdCalErrorServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong on our side. Try again in a moment.'**
+  String get agdCalErrorServer;
+
   /// No description provided for @schoolCalendarError401.
   ///
   /// In en, this message translates to:
@@ -40582,7 +43035,7 @@ abstract class AppLocalizations {
   /// No description provided for @schoolCalendarRefusal.
   ///
   /// In en, this message translates to:
-  /// **'{code, select, CALENDAR_NATURE_FORBIDDEN{Your account cannot add this kind of event.} CALENDAR_DATES_INVALID{The end date is before the start date.} CALENDAR_OUT_OF_YEAR{The date is outside the school year.} CALENDAR_ARCHIVED{This calendar is archived and can no longer change.} CALENDAR_ELEMENT_LOCKED{A national framework element cannot change.} CALENDAR_NOT_FOUND{This calendar no longer exists.} CALENDAR_SCOPE_INVALID{What the event concerns is not recognised.} CALENDAR_EVENT_INVALID{The title or note is not valid.} CALENDAR_FRAMEWORK_MISSING{This year\'s national framework is not published yet.} CALENDAR_CHANGED{The calendar changed since you read it: it was reloaded.} CALENDAR_YEAR_TAKEN{This year already has a calendar.} CALENDAR_YEAR_NOT_CREATABLE{This year cannot be prepared yet.} CALENDAR_REPLACEMENT_INVALID{This replacement does not match the national element: same kind and scope, on an element of this year\'s framework.} CALENDAR_ALREADY_REPLACED{The school already replaces this national element.} CALENDAR_PERIODS_INVALID{The year\'s periods would no longer be complete: a sub-period must stay within its period, with no overlap.} other{The server refused this action.}}'**
+  /// **'{code, select, CALENDAR_NATURE_FORBIDDEN{Your account cannot add this kind of event.} CALENDAR_DATES_INVALID{The end date is before the start date.} CALENDAR_OUT_OF_YEAR{The date is outside the school year.} CALENDAR_ARCHIVED{This calendar is archived and can no longer change.} CALENDAR_ELEMENT_LOCKED{A national framework element cannot change.} CALENDAR_NOT_FOUND{This calendar no longer exists.} CALENDAR_SCOPE_INVALID{What the event concerns is not recognised.} CALENDAR_EVENT_INVALID{The title or note is not valid.} CALENDAR_FRAMEWORK_MISSING{This year\'s national framework is not published yet.} CALENDAR_CHANGED{The calendar changed since you read it: it was reloaded.} CALENDAR_YEAR_TAKEN{This year already has a calendar.} CALENDAR_YEAR_NOT_CREATABLE{This year cannot be prepared yet.} CALENDAR_REPLACEMENT_INVALID{This replacement does not match the national element: same kind and scope, on an element of this year\'s framework.} CALENDAR_ALREADY_REPLACED{The school already replaces this national element.} CALENDAR_PERIODS_INVALID{The year\'s periods would no longer be complete: a sub-period must stay within its period, with no overlap.} CALENDAR_EXAM_ON_HOLIDAY{An exam cannot fall only on public holidays.} CALENDAR_SOURCE_NOT_PUBLISHED{Only a published calendar can be duplicated.} CALENDAR_EVENTS_OUT_OF_YEAR{Some events fall outside the national framework dates. Fix them, then publish.} CALENDAR_PUBLISHED{A published calendar cannot be deleted.} other{The server refused this action.}}'**
   String schoolCalendarRefusal(String code);
 
   /// No description provided for @schoolCalendarErrorNetworkTitle.
@@ -40650,12 +43103,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 window set by the academic adviser} other{{count} windows set by the academic adviser}}'**
   String schoolCalendarDuplicateWindowsCount(int count);
-
-  /// No description provided for @schoolCalendarNewYear.
-  ///
-  /// In en, this message translates to:
-  /// **'School year'**
-  String get schoolCalendarNewYear;
 
   /// No description provided for @schoolCalendarNewFrameworkReady.
   ///
@@ -40777,18 +43224,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 week} other{{count} weeks}}'**
   String schoolCalendarWeeksCount(int count);
 
-  /// No description provided for @schoolCalendarNationalCountLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{national} other{national}}'**
-  String schoolCalendarNationalCountLabel(int count);
-
-  /// No description provided for @schoolCalendarInternalCountLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{internal} other{internal}}'**
-  String schoolCalendarInternalCountLabel(int count);
-
   /// No description provided for @schoolCalendarKeyNational.
   ///
   /// In en, this message translates to:
@@ -40819,6 +43254,216 @@ abstract class AppLocalizations {
   /// **'Today'**
   String get schoolCalendarToday;
 
+  /// No description provided for @agdYearViewAgenda.
+  ///
+  /// In en, this message translates to:
+  /// **'Agenda'**
+  String get agdYearViewAgenda;
+
+  /// No description provided for @agdYearBetweenPeriods.
+  ///
+  /// In en, this message translates to:
+  /// **'between two periods'**
+  String get agdYearBetweenPeriods;
+
+  /// No description provided for @agdYearCountdown.
+  ///
+  /// In en, this message translates to:
+  /// **'D−{count}'**
+  String agdYearCountdown(int count);
+
+  /// No description provided for @agdYearNoDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'no exam or break ahead'**
+  String get agdYearNoDeadline;
+
+  /// No description provided for @agdYearImposed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{required item} other{required items}}'**
+  String agdYearImposed(int count);
+
+  /// No description provided for @agdYearInternals.
+  ///
+  /// In en, this message translates to:
+  /// **'School items'**
+  String get agdYearInternals;
+
+  /// No description provided for @agdYearAddedBySchool.
+  ///
+  /// In en, this message translates to:
+  /// **'added by the school'**
+  String agdYearAddedBySchool(int count);
+
+  /// No description provided for @agdYearCarried.
+  ///
+  /// In en, this message translates to:
+  /// **'carried-over dates'**
+  String get agdYearCarried;
+
+  /// No description provided for @agdYearPublishedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Published on {date} by {name}'**
+  String agdYearPublishedOn(String date, String name);
+
+  /// No description provided for @agdYearActor.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} ({role})'**
+  String agdYearActor(String name, String role);
+
+  /// No description provided for @agdYearRoleShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{role, select, DIRECTOR{Principal} ACADEMIC_ADMIN{Academic advisor} SUPER_ADMIN{Administrator} SECRETARY{Secretary} other{}}'**
+  String agdYearRoleShort(String role);
+
+  /// No description provided for @agdYearVerifyLead.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item carried over from last year} other{{count} items carried over from last year}}'**
+  String agdYearVerifyLead(int count);
+
+  /// No description provided for @agdYearVerifyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{to check: its date was shifted by 52 weeks.} other{to check: their dates were shifted by 52 weeks.}}'**
+  String agdYearVerifyBody(int count);
+
+  /// No description provided for @agdYearOfflineLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline.'**
+  String get agdYearOfflineLead;
+
+  /// No description provided for @agdYearOfflineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You are viewing the version saved on this device; your additions and changes stay here and will be sent when the network returns. Publishing waits for the network.'**
+  String get agdYearOfflineBody;
+
+  /// No description provided for @agdYearPreviousDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous day'**
+  String get agdYearPreviousDay;
+
+  /// No description provided for @agdYearNextDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Next day'**
+  String get agdYearNextDay;
+
+  /// No description provided for @agdYearDayToday.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} · Today'**
+  String agdYearDayToday(String day);
+
+  /// No description provided for @agdYearDayItems.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}, {count, plural, =0{no items} =1{1 item} other{{count} items}}'**
+  String agdYearDayItems(String day, int count);
+
+  /// No description provided for @agdYearFilteredHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn categories back on in the legend.'**
+  String get agdYearFilteredHint;
+
+  /// No description provided for @agdYearDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'“{title}” ({dates}) will be removed from the {year} calendar.'**
+  String agdYearDeleteBody(String title, String dates, String year);
+
+  /// No description provided for @agdYearDeletePublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Teachers will no longer see it.'**
+  String get agdYearDeletePublished;
+
+  /// No description provided for @agdYearOutOfYear.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 event falls outside the national framework year ({range}). Change its date or delete it to publish.} other{{count} events fall outside the national framework year ({range}). Change their dates or delete them to publish.}}'**
+  String agdYearOutOfYear(int count, String range);
+
+  /// No description provided for @agdYearOutOfYearItem.
+  ///
+  /// In en, this message translates to:
+  /// **'“{title}” · {dates}'**
+  String agdYearOutOfYearItem(String title, String dates);
+
+  /// No description provided for @agdYearPublishChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The calendar was just changed on another device: it has been reloaded. Check it, then publish again.'**
+  String get agdYearPublishChanged;
+
+  /// No description provided for @agdYearPrintDraftEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar {year} · draft'**
+  String agdYearPrintDraftEyebrow(String year);
+
+  /// No description provided for @agdYearPdfDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft: not published'**
+  String get agdYearPdfDraft;
+
+  /// No description provided for @agdYearNotifyFamilies.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify families'**
+  String get agdYearNotifyFamilies;
+
+  /// No description provided for @agdYearNoticeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'School calendar {year}'**
+  String agdYearNoticeTitle(String year);
+
+  /// No description provided for @agdYearNoticePublished.
+  ///
+  /// In en, this message translates to:
+  /// **'The {year} school calendar is published. The year runs from {start} to {end}.'**
+  String agdYearNoticePublished(String year, String start, String end);
+
+  /// No description provided for @agdYearNoticeRange.
+  ///
+  /// In en, this message translates to:
+  /// **'from {start} to {end}'**
+  String agdYearNoticeRange(String start, String end);
+
+  /// No description provided for @agdYearNoticeEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'School calendar: “{title}”, {dates}.'**
+  String agdYearNoticeEvent(String title, String dates);
+
+  /// No description provided for @agdYearNoticeDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'“{title}”, {dates}, is no longer on the school calendar.'**
+  String agdYearNoticeDeleted(String title, String dates);
+
+  /// No description provided for @agdYearPdfDraftStamp.
+  ///
+  /// In en, this message translates to:
+  /// **'DRAFT'**
+  String get agdYearPdfDraftStamp;
+
+  /// No description provided for @agdYearTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {week} of {count}, {percent}% of the year'**
+  String agdYearTrack(int week, int count, int percent);
+
   /// No description provided for @schoolCalendarDuplicateNextYear.
   ///
   /// In en, this message translates to:
@@ -40848,12 +43493,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Calendar & Timetables · Timetable'**
   String get classTimetableEyebrow;
-
-  /// No description provided for @classTimetableTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Timetables by class'**
-  String get classTimetableTitle;
 
   /// No description provided for @classTimetableCycle.
   ///
@@ -40891,36 +43530,6 @@ abstract class AppLocalizations {
   /// **'Draft'**
   String get classTimetableDraft;
 
-  /// No description provided for @classTimetablePublishedOn.
-  ///
-  /// In en, this message translates to:
-  /// **'Published on {date} by {name}'**
-  String classTimetablePublishedOn(String date, String name);
-
-  /// No description provided for @classTimetableNeverPublished.
-  ///
-  /// In en, this message translates to:
-  /// **'Never published'**
-  String get classTimetableNeverPublished;
-
-  /// No description provided for @classTimetableDraftOpen.
-  ///
-  /// In en, this message translates to:
-  /// **'The published version stays in force until the draft is published.'**
-  String get classTimetableDraftOpen;
-
-  /// No description provided for @classTimetableKpiHours.
-  ///
-  /// In en, this message translates to:
-  /// **'Hours placed'**
-  String get classTimetableKpiHours;
-
-  /// No description provided for @classTimetableKpiSessions.
-  ///
-  /// In en, this message translates to:
-  /// **'Sessions / week'**
-  String get classTimetableKpiSessions;
-
   /// No description provided for @classTimetableKpiTeachers.
   ///
   /// In en, this message translates to:
@@ -40932,18 +43541,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} h left to place'**
   String classTimetableKpiRemaining(int count);
-
-  /// No description provided for @classTimetableKpiComplete.
-  ///
-  /// In en, this message translates to:
-  /// **'full volume'**
-  String get classTimetableKpiComplete;
-
-  /// No description provided for @classTimetableTextCounts.
-  ///
-  /// In en, this message translates to:
-  /// **'{sessions} sessions / week · {teachers} teachers'**
-  String classTimetableTextCounts(int sessions, int teachers);
 
   /// No description provided for @classTimetableWeek.
   ///
@@ -41083,12 +43680,6 @@ abstract class AppLocalizations {
   /// **'Slot {start} – {end}'**
   String classTimetableSlotTitle(String start, String end);
 
-  /// No description provided for @classTimetableSlotHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Pick the course to place; courses with a teacher conflict are blocked.'**
-  String get classTimetableSlotHelp;
-
   /// No description provided for @classTimetableSlotFree.
   ///
   /// In en, this message translates to:
@@ -41203,12 +43794,6 @@ abstract class AppLocalizations {
   /// **'Cancel'**
   String get classTimetableCancel;
 
-  /// No description provided for @classTimetableSnackPublished.
-  ///
-  /// In en, this message translates to:
-  /// **'Timetable published · visible to teachers'**
-  String get classTimetableSnackPublished;
-
   /// No description provided for @classTimetableSnackAbandoned.
   ///
   /// In en, this message translates to:
@@ -41256,30 +43841,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copy a timetable'**
   String get classTimetableCopyTitle;
-
-  /// No description provided for @classTimetableCopySource.
-  ///
-  /// In en, this message translates to:
-  /// **'{sessions} sessions · {status}'**
-  String classTimetableCopySource(int sessions, String status);
-
-  /// No description provided for @classTimetableCopyTaken.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} sessions taken'**
-  String classTimetableCopyTaken(int count);
-
-  /// No description provided for @classTimetableCopyConflicts.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} teacher conflicts'**
-  String classTimetableCopyConflicts(int count);
-
-  /// No description provided for @classTimetableCopyNoEquivalent.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} without an equivalent course'**
-  String classTimetableCopyNoEquivalent(int count);
 
   /// No description provided for @classTimetableCopyNotice.
   ///
@@ -41359,12 +43920,6 @@ abstract class AppLocalizations {
   /// **'This week'**
   String get classTimetableThisWeek;
 
-  /// No description provided for @classTimetableBackToThisWeek.
-  ///
-  /// In en, this message translates to:
-  /// **'Back to this week'**
-  String get classTimetableBackToThisWeek;
-
   /// No description provided for @classTimetablePreviousWeek.
   ///
   /// In en, this message translates to:
@@ -41425,18 +43980,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 slot was refused by the server: set it again or clear it.} other{{count} slots were refused by the server: set them again or clear them.}}'**
   String classTimetablePublishRejected(int count);
 
-  /// No description provided for @calendarMonthMoreCompact.
-  ///
-  /// In en, this message translates to:
-  /// **'+{count}'**
-  String calendarMonthMoreCompact(int count);
-
-  /// No description provided for @classTimetableErrorNetworkTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Cannot connect'**
-  String get classTimetableErrorNetworkTitle;
-
   /// No description provided for @classTimetableErrorNetwork.
   ///
   /// In en, this message translates to:
@@ -41466,12 +44009,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your account is not allowed to view the timetable. Ask your school administrator for access.'**
   String get classTimetableError403;
-
-  /// No description provided for @classTimetableErrorServerTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'The timetable could not open'**
-  String get classTimetableErrorServerTitle;
 
   /// No description provided for @classTimetableErrorServer.
   ///
@@ -41539,18 +44076,6 @@ abstract class AppLocalizations {
   /// **'to resolve before publishing'**
   String get classTimetableKpiConflictsOpen;
 
-  /// No description provided for @classTimetableKpiConflictsNone.
-  ///
-  /// In en, this message translates to:
-  /// **'no teacher booked twice'**
-  String get classTimetableKpiConflictsNone;
-
-  /// No description provided for @classTimetableHelpDrag.
-  ///
-  /// In en, this message translates to:
-  /// **'Drag a course from the reserve, or tap a slot to choose it.'**
-  String get classTimetableHelpDrag;
-
   /// No description provided for @classTimetableReserveDragHint.
   ///
   /// In en, this message translates to:
@@ -41575,24 +44100,6 @@ abstract class AppLocalizations {
   /// **'Hide'**
   String get classTimetableReserveHide;
 
-  /// No description provided for @classTimetableDropConflict.
-  ///
-  /// In en, this message translates to:
-  /// **'{name} already teaches {classroom} at this slot'**
-  String classTimetableDropConflict(String name, String classroom);
-
-  /// No description provided for @classTimetableHoverHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Hover over a course to find it in the grid'**
-  String get classTimetableHoverHint;
-
-  /// No description provided for @classTimetableTapHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap a course to find it in the grid'**
-  String get classTimetableTapHint;
-
   /// No description provided for @classTimetableAllDomains.
   ///
   /// In en, this message translates to:
@@ -41616,6 +44123,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Room'**
   String get classTimetableSessionRoom;
+
+  /// No description provided for @agdTtRoomNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Room {room}'**
+  String agdTtRoomNamed(String room);
 
   /// No description provided for @classTimetableSessionVolume.
   ///
@@ -43394,29 +45907,11 @@ abstract class AppLocalizations {
   /// **'Change'**
   String get classTimetableChange;
 
-  /// No description provided for @classTimetableAbandonDraft.
-  ///
-  /// In en, this message translates to:
-  /// **'Abandon the draft'**
-  String get classTimetableAbandonDraft;
-
   /// No description provided for @classTimetablePrintIcon.
   ///
   /// In en, this message translates to:
   /// **'Print the timetable'**
   String get classTimetablePrintIcon;
-
-  /// No description provided for @classTimetableDraftTraceKept.
-  ///
-  /// In en, this message translates to:
-  /// **'The published version stays in force until publication · edited {when}'**
-  String classTimetableDraftTraceKept(String when);
-
-  /// No description provided for @classTimetableDraftTraceNew.
-  ///
-  /// In en, this message translates to:
-  /// **'Never published · edited {when}'**
-  String classTimetableDraftTraceNew(String when);
 
   /// No description provided for @classTimetableWhenJustNow.
   ///
@@ -43471,6 +45966,444 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hours placed / planned'**
   String get classTimetableDistributionSubtitle;
+
+  /// No description provided for @agdTtTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Timetables'**
+  String get agdTtTitle;
+
+  /// No description provided for @agdTtDraftKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft in progress · the published version stays in force'**
+  String get agdTtDraftKept;
+
+  /// No description provided for @agdTtDraftNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft never published'**
+  String get agdTtDraftNew;
+
+  /// No description provided for @agdTtNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No timetable yet'**
+  String get agdTtNone;
+
+  /// No description provided for @agdTtModified.
+  ///
+  /// In en, this message translates to:
+  /// **'edited {when}'**
+  String agdTtModified(String when);
+
+  /// No description provided for @agdTtPublishedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Published today at {time}'**
+  String agdTtPublishedToday(String time);
+
+  /// No description provided for @agdTtPublishedDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Published on {date}'**
+  String agdTtPublishedDate(String date);
+
+  /// No description provided for @agdTtPublishedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'{published} by {name}'**
+  String agdTtPublishedBy(String published, String name);
+
+  /// No description provided for @agdTtRoleShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{role, select, DIRECTOR{Management} ACADEMIC_ADMIN{AC} SUPER_ADMIN{ETEELO} other{}}'**
+  String agdTtRoleShort(String role);
+
+  /// No description provided for @agdTtHoursPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'{placed} h placed out of {planned} h'**
+  String agdTtHoursPlaced(int placed, int planned);
+
+  /// No description provided for @agdTtVolumeComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'weekly hours complete'**
+  String get agdTtVolumeComplete;
+
+  /// No description provided for @agdTtVolumeOver.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} h too many'**
+  String agdTtVolumeOver(int count);
+
+  /// No description provided for @agdTtVolumeUneven.
+  ///
+  /// In en, this message translates to:
+  /// **'total reached, to be balanced between courses'**
+  String get agdTtVolumeUneven;
+
+  /// No description provided for @agdTtToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get agdTtToday;
+
+  /// No description provided for @agdTtResumption.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} · classes resume {date}'**
+  String agdTtResumption(String day, String date);
+
+  /// No description provided for @agdTtLastSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Last class of the day'**
+  String get agdTtLastSession;
+
+  /// No description provided for @agdTtSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions'**
+  String get agdTtSessions;
+
+  /// No description provided for @agdTtPerWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'per week'**
+  String get agdTtPerWeek;
+
+  /// No description provided for @agdTtInClass.
+  ///
+  /// In en, this message translates to:
+  /// **'in this class'**
+  String get agdTtInClass;
+
+  /// No description provided for @agdTtConflictsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'no teacher double-booked'**
+  String get agdTtConflictsNone;
+
+  /// No description provided for @agdTtConflictsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'check unavailable'**
+  String get agdTtConflictsUnavailable;
+
+  /// No description provided for @agdTtConflictsUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflict checks are unavailable: publishing waits until the other classes are loaded.'**
+  String get agdTtConflictsUnknown;
+
+  /// No description provided for @agdTtSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a class'**
+  String get agdTtSearch;
+
+  /// No description provided for @agdTtSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get agdTtSearchClear;
+
+  /// No description provided for @agdTtSearchNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No class found'**
+  String get agdTtSearchNone;
+
+  /// No description provided for @agdTtStatusNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get agdTtStatusNone;
+
+  /// No description provided for @agdTtNoClass.
+  ///
+  /// In en, this message translates to:
+  /// **'No class'**
+  String get agdTtNoClass;
+
+  /// No description provided for @agdTtResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes resume'**
+  String get agdTtResume;
+
+  /// No description provided for @agdTtResumeShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get agdTtResumeShort;
+
+  /// No description provided for @agdTtWeeksAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{In 1 week} other{In {count} weeks}}'**
+  String agdTtWeeksAhead(int count);
+
+  /// No description provided for @agdTtWeeksAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 week ago} other{{count} weeks ago}}'**
+  String agdTtWeeksAgo(int count);
+
+  /// No description provided for @agdTtHelpDrag.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag a course from the tray, or tap a slot to choose it · a slot striped in red means a teacher is already busy'**
+  String get agdTtHelpDrag;
+
+  /// No description provided for @agdTtHelpTap.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a slot to place a course'**
+  String get agdTtHelpTap;
+
+  /// No description provided for @agdTtUndone.
+  ///
+  /// In en, this message translates to:
+  /// **'Last change undone'**
+  String get agdTtUndone;
+
+  /// No description provided for @agdTtClosedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{nature, select, PUBLIC_HOLIDAY{holiday} BREAK{break} other{exams}}'**
+  String agdTtClosedShort(String nature);
+
+  /// No description provided for @agdTtSlotHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the course to place · courses with a teacher conflict are blocked.'**
+  String get agdTtSlotHelp;
+
+  /// No description provided for @agdTtTeachesIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} also teaches in'**
+  String agdTtTeachesIn(String name);
+
+  /// No description provided for @agdTtClassHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{classroom} · {hours} h'**
+  String agdTtClassHours(String classroom, int hours);
+
+  /// No description provided for @agdTtHoursOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{placed} / {planned} h'**
+  String agdTtHoursOf(int placed, int planned);
+
+  /// No description provided for @agdTtHoverHint.
+  ///
+  /// In en, this message translates to:
+  /// **'hover a course or a teacher to find it in the grid'**
+  String get agdTtHoverHint;
+
+  /// No description provided for @agdTtTapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'tap a course to find it in the grid'**
+  String get agdTtTapHint;
+
+  /// No description provided for @agdTtCopyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Source class · the preview shows each class\'s grid'**
+  String get agdTtCopyHint;
+
+  /// No description provided for @agdTtCopyTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{session copied} other{sessions copied}}'**
+  String agdTtCopyTaken(int count);
+
+  /// No description provided for @agdTtCopyConflicts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{teacher conflict} other{teacher conflicts}}'**
+  String agdTtCopyConflicts(int count);
+
+  /// No description provided for @agdTtCopyNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'without matching course'**
+  String get agdTtCopyNoMatch;
+
+  /// No description provided for @agdTtCopyWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 session will not be copied: its teacher already has a class elsewhere at that time.} other{{count} sessions will not be copied: their teacher already has a class elsewhere at that time.}}'**
+  String agdTtCopyWarning(int count);
+
+  /// No description provided for @agdTtSessionsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 session} other{{count} sessions}}'**
+  String agdTtSessionsCount(int count);
+
+  /// No description provided for @agdTtNonConform.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 course with uneven hours} other{{count} courses with uneven hours}}'**
+  String agdTtNonConform(int count);
+
+  /// No description provided for @agdTtNonConformOk.
+  ///
+  /// In en, this message translates to:
+  /// **'publishing is possible'**
+  String get agdTtNonConformOk;
+
+  /// No description provided for @agdTtNonConformLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{course}: {placed} h placed / {planned} h planned'**
+  String agdTtNonConformLine(String course, int placed, int planned);
+
+  /// No description provided for @agdTtPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Timetable published'**
+  String get agdTtPublished;
+
+  /// No description provided for @agdTtNotify.
+  ///
+  /// In en, this message translates to:
+  /// **'Write an announcement'**
+  String get agdTtNotify;
+
+  /// No description provided for @agdTtNotifyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Let the parents of {name} know if you wish: the message is ready, you review it before sending.'**
+  String agdTtNotifyHint(String name);
+
+  /// No description provided for @agdTtNoticeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Timetable of {name}'**
+  String agdTtNoticeTitle(String name);
+
+  /// No description provided for @agdTtNoticeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The timetable of class {name} has been updated.'**
+  String agdTtNoticeBody(String name);
+
+  /// No description provided for @agdTtNoSlotTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No time slot defined'**
+  String get agdTtNoSlotTitle;
+
+  /// No description provided for @agdTtNoSlotBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The class hours of {name} are not set yet. The ETEELO team defines them with your school.'**
+  String agdTtNoSlotBody(String name);
+
+  /// No description provided for @agdTtProgrammeCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{courses, plural, =1{1 course} other{{courses} courses}} in the programme · {hours} h per week to place.'**
+  String agdTtProgrammeCounts(int courses, int hours);
+
+  /// No description provided for @agdTtProgrammeCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{courses, plural, =1{1 course} other{{courses} courses}} in the programme.'**
+  String agdTtProgrammeCount(int courses);
+
+  /// No description provided for @agdTtOpenProgramme.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the programme'**
+  String get agdTtOpenProgramme;
+
+  /// No description provided for @agdTtOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline. You are viewing the version saved on this device.'**
+  String get agdTtOffline;
+
+  /// No description provided for @agdTtOfflineEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline. You are viewing the version saved on this device. You can edit: everything will be sent when the network returns.'**
+  String get agdTtOfflineEdit;
+
+  /// No description provided for @agdTtErrorNetworkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection'**
+  String get agdTtErrorNetworkTitle;
+
+  /// No description provided for @agdTtErrorServerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Server error'**
+  String get agdTtErrorServerTitle;
+
+  /// No description provided for @agdTtBusyInDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} already teaches in the draft of {classroom}'**
+  String agdTtBusyInDraft(String name, String classroom);
+
+  /// No description provided for @agdTtBusyInAt.
+  ///
+  /// In en, this message translates to:
+  /// **'{message} at this time'**
+  String agdTtBusyInAt(String message);
+
+  /// No description provided for @agdTtConflictDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflict with the draft of {classroom}'**
+  String agdTtConflictDraft(String classroom);
+
+  /// No description provided for @agdTtSayPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'{course} placed, {slot}'**
+  String agdTtSayPlaced(String course, String slot);
+
+  /// No description provided for @agdTtSayFreed.
+  ///
+  /// In en, this message translates to:
+  /// **'Slot freed, {slot}'**
+  String agdTtSayFreed(String slot);
+
+  /// No description provided for @agdTtSaySwapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions swapped'**
+  String get agdTtSaySwapped;
+
+  /// No description provided for @agdTtGridLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Week grid'**
+  String get agdTtGridLabel;
+
+  /// No description provided for @agdTtFromTo.
+  ///
+  /// In en, this message translates to:
+  /// **'from {start} to {end}'**
+  String agdTtFromTo(String start, String end);
+
+  /// No description provided for @agdTtViewLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get agdTtViewLabel;
 
   /// No description provided for @desktopUpdateEyebrow.
   ///

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/cards/eteelo_dashed_border.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/school_calendar_tones.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -200,17 +201,16 @@ class CalendarSourceMark extends StatelessWidget {
         color: AppColors.textMuted,
       );
     }
-    return Container(
-      width: AppDimensions.calendarSourceSquare,
-      height: AppDimensions.calendarSourceSquare,
-      decoration: BoxDecoration(
+    return CustomPaint(
+      size: const Size.square(AppDimensions.calendarSourceSquare),
+      painter: DashedRRectPainter(
+        color: element.nature.tone.tone,
         borderRadius: const BorderRadius.all(
           Radius.circular(AppDimensions.calendarSourceSquareRadius),
         ),
-        border: Border.all(
-          color: element.nature.tone.tone,
-          width: AppDimensions.calendarBandInternalStroke,
-        ),
+        strokeWidth: AppDimensions.agdYearKeyStroke,
+        dash: AppDimensions.agdYearKeyDash,
+        gap: AppDimensions.agdYearKeyGap,
       ),
     );
   }

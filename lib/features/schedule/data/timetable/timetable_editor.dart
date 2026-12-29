@@ -49,6 +49,7 @@ class TimetableEditor {
   final String? Function() _schoolId;
   final SyncEngine? _engine;
   final DateTime Function() _now;
+  bool _waiting = false;
 
   TimetableEditor({
     required Database db,
@@ -168,6 +169,26 @@ class TimetableEditor {
     );
   }
 
+  /// Un geste fait pendant un envoi n'en fait pas partie : il part dès que
+  /// l'envoi se termine, sans attendre le prochain battement de synchro.
+  Future<void> _send() async {
+    final engine = _engine;
+    if (engine == null) return;
+    final report = await engine.flush();
+    if (!report.skipped || _waiting) return;
+    if (!engine.isFlushing) {
+      await engine.flush();
+      return;
+    }
+    _waiting = true;
+    late final void Function() remove;
+    remove = engine.addFlushCompleteListener(() {
+      remove();
+      _waiting = false;
+      unawaited(engine.flush());
+    });
+  }
+
   /// Le geste et son envoi dans **une** transaction.
   Future<Either<Failure, Unit>> _write(
     Future<void> Function(Transaction txn, int nowMs) gesture,
@@ -184,8 +205,7 @@ class TimetableEditor {
           timetableDraftOutboxEntry(schoolId: schoolId, createdAt: nowMs),
         );
       });
-      final engine = _engine;
-      if (engine != null) unawaited(engine.flush());
+      unawaited(_send());
       return const Right(unit);
     } catch (e) {
       return Left(StorageFailure(e.toString()));

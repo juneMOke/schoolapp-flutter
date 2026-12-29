@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:school_app_flutter/core/error/failures.dart';
 
 /// Pourquoi un flux n'a pas été ramené par le dernier cycle de lecture.
 ///
@@ -30,8 +31,11 @@ class PullDiagnostic extends Equatable {
   /// Le message d'échec, seulement pour [PullDiagnosticKind.failed].
   final String? detail;
 
-  const PullDiagnostic(this.resource, this.kind, {this.detail});
+  /// La cause typée de l'échec, quand le handler la connaît.
+  final Failure? cause;
+
+  const PullDiagnostic(this.resource, this.kind, {this.detail, this.cause});
 
   @override
-  List<Object?> get props => [resource, kind, detail];
+  List<Object?> get props => [resource, kind, detail, cause];
 }

@@ -65,7 +65,12 @@ class ClassroomTransferOutboxHandler
       if (isOutboxPermissionDenial(e)) {
         return const OutboxDispatchResult.permissionDenied();
       }
-      return _classifyDioError(e);
+      final result = _classifyDioError(e);
+      // Refusé : l'élève revient à la classe que le serveur lui connaît.
+      if (result.outcome == OutboxDispatchOutcome.failed) {
+        await _localDataSource.discardRefusedTransfer(entry.aggregateId);
+      }
+      return result;
     } catch (e) {
       // Échec LOCAL (ex. `applyTransferAck`) après un POST possiblement acquitté :
       // retry-biaisé, le POST est idempotent (rejeu = 200 canonique). La

@@ -1,7 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/offline/keyset_page.dart';
 import 'package:school_app_flutter/core/offline/keyset_pull_runner.dart';
+import 'package:school_app_flutter/core/offline/pull_handler.dart';
 import 'package:school_app_flutter/core/offline/sync_meta_dao.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 
@@ -114,6 +116,20 @@ void main() {
     expect(outcome, isNot(isA<KeysetPullResult>()));
     // La première page, appliquée, reste acquise pour la reprise.
     expect(await meta.getCursor(key), 'c1');
+  });
+
+  test('un échec de transport garde sa cause pour l’écran', () async {
+    Future<Failure?> cause(DioException e) async =>
+        PullOutcome.failure(await runWith([e]) as Failure).cause;
+    expect(
+      await cause(DioException(requestOptions: RequestOptions(path: '/'))),
+      isA<NetworkFailure>(),
+    );
+    expect(
+      await cause(_http(403).copyWith(error: const UnauthorizedFailure())),
+      isA<UnauthorizedFailure>(),
+    );
+    expect(await cause(_http(500)), isA<ServerFailure>());
   });
 
   test('une panne serveur est un échec, sans repli', () async {

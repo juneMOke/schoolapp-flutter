@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/status/pending_sync_badge.dart';
-import 'package:school_app_flutter/core/components/status/status_badge.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/school_calendar.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/calendar_summary.dart';
@@ -48,62 +50,116 @@ class CalendarCardBadges extends StatelessWidget {
   final SchoolCalendar calendar;
   final CalendarPhase phase;
   final CalendarSummary summary;
+  final bool showToVerify;
 
   const CalendarCardBadges({
     super.key,
     required this.calendar,
     required this.phase,
     required this.summary,
+    required this.showToVerify,
   });
+
+  static const _draft = AppColors.calendarCardDraftSurface;
+  static const _past = AppColors.surfaceAlt;
+  static const _info = AppColors.bleuArdoiseSoft;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final (IconData icon, Color color) = switch (phase) {
-      CalendarPhase.draft => (Icons.edit_outlined, AppColors.calendarDraftInk),
+    final (icon, ink, fill) = switch (phase) {
+      CalendarPhase.draft => (
+        Icons.edit_outlined,
+        AppColors.calendarDraftInk,
+        _draft,
+      ),
       CalendarPhase.upcoming => (
-        Icons.schedule_outlined,
+        Icons.schedule_rounded,
         AppColors.bleuArdoise,
+        _info,
       ),
       CalendarPhase.inForce => (
-        Icons.check_circle_outline,
+        Icons.check_circle_outline_rounded,
         AppColors.calendarLiveInk,
+        _info,
       ),
-      CalendarPhase.ended => (Icons.check_rounded, AppColors.textMuted),
-      CalendarPhase.archived => (Icons.lock_outline, AppColors.textSecondary),
+      CalendarPhase.ended => (
+        Icons.check_rounded,
+        AppColors.textSecondary,
+        _past,
+      ),
+      CalendarPhase.archived => (
+        Icons.lock_outline_rounded,
+        AppColors.textSecondary,
+        _past,
+      ),
     };
-    final toVerify = summary.toVerifyCount;
+    final toVerify = showToVerify ? summary.toVerifyCount : 0;
     return Wrap(
       spacing: AppDimensions.calendarPillGap,
       runSpacing: AppDimensions.calendarPillGap,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        StatusBadge(
-          icon: icon,
-          label: CalendarLabels.phase(l10n, phase),
-          color: color,
-        ),
+        CalendarPill(CalendarLabels.phase(l10n, phase), icon, ink, fill),
         calendar.hasFramework
-            ? StatusBadge(
-                icon: Icons.lock_outline,
-                label: l10n.schoolCalendarFrameworkIntegrated,
-                color: AppColors.bleuArdoise,
+            ? CalendarPill(
+                l10n.schoolCalendarFrameworkIntegrated,
+                Icons.lock_outline_rounded,
+                AppColors.bleuArdoise,
+                _info,
               )
-            : StatusBadge(
-                icon: Icons.schedule_outlined,
-                label: l10n.schoolCalendarFrameworkAwaited,
-                color: AppColors.calendarDraftInk,
+            : CalendarPill(
+                l10n.schoolCalendarFrameworkAwaited,
+                Icons.schedule_rounded,
+                AppColors.calendarDraftInk,
+                _draft,
               ),
         if (toVerify > 0)
-          StatusBadge(
-            icon: Icons.warning_amber_rounded,
-            label: l10n.schoolCalendarToVerifyCount(toVerify),
-            color: AppColors.calendarDraftInk,
+          CalendarPill(
+            l10n.schoolCalendarToVerifyCount(toVerify),
+            Icons.warning_amber_rounded,
+            AppColors.calendarDraftInk,
+            _draft,
           ),
         if (summary.pendingCount > 0) const PendingSyncBadge(),
       ],
     );
   }
+}
+
+/// Une pastille sans bord : icône et libellé dans leur teinte.
+class CalendarPill extends StatelessWidget {
+  final String label;
+  final IconData icon;
+  final Color ink;
+  final Color fill;
+
+  const CalendarPill(this.label, this.icon, this.ink, this.fill, {super.key});
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(
+      horizontal: AppSpacing.md - AppSpacing.xs / 2,
+      vertical: AppDimensions.agdCalPillV,
+    ),
+    decoration: BoxDecoration(color: fill, borderRadius: AppRadius.brPill),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: AppSpacing.xs,
+      children: [
+        Icon(icon, size: AppDimensions.agdCalPillIcon, color: ink),
+        Flexible(
+          child: Text(
+            label,
+            style: AppTypography.labelSmall.copyWith(
+              color: ink,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 /// La répartition par nature en une fine barre (hors périodes), estompée sur

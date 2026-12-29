@@ -30,6 +30,12 @@ class CalendarDay extends Equatable {
         e.nature == CalendarNature.holidayBreak,
   );
 
+  /// Les cours sont suspendus : la journée est fermée, ou un examen concerne la
+  /// classe (`lessonsSuspended` des vecteurs). L'école, elle, reste ouverte
+  /// pendant un examen : le registre du personnel lit [isClosed].
+  bool get lessonsSuspended =>
+      isClosed || elements.any((e) => e.nature == CalendarNature.exam);
+
   @override
   List<Object?> get props => [date, elements, topNature];
 }

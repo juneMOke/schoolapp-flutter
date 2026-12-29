@@ -281,13 +281,10 @@ class _ClassesListSearchFormState extends State<ClassesListSearchForm> {
 
     final level = _selectedLevel;
     final classrooms = level?.classrooms ?? const [];
-    // Un niveau non réparti n'a pas de classes à proposer : le sélecteur reste
-    // grisé plutôt qu'absent, pour que la cascade garde la même forme d'un
-    // niveau à l'autre.
-    final classroomEnabled =
-        !widget.isSearching &&
-        (level?.splitIntoClassrooms ?? false) &&
-        classrooms.isNotEmpty;
+    // Un niveau sans classe garde son sélecteur, grisé : la cascade a la même
+    // forme d'un niveau à l'autre. Les classes font foi, pas le drapeau du
+    // référentiel : une répartition faite sur ce poste ne le pose pas.
+    final classroomEnabled = !widget.isSearching && classrooms.isNotEmpty;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

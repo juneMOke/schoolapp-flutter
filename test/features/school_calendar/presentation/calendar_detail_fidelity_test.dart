@@ -84,11 +84,11 @@ void main() {
     await c.close();
   });
 
-  testWidgets('un brouillon hors de l’année : semaines, pas de « Mois en '
-      'cours », flèche gauche inactive au premier mois', (tester) async {
+  testWidgets('un brouillon hors de l’année : semaines, pas de retour '
+      'au jour, flèche gauche inactive au premier mois', (tester) async {
     final c = await open(tester, '2026-2027');
     expect(find.textContaining('semaines'), findsOneWidget);
-    expect(find.text('Mois en cours'), findsNothing);
+    expect(find.widgetWithText(TextButton, "Aujourd'hui"), findsNothing);
     final previous = tester.widget<IconButton>(
       find.ancestor(
         of: find.byIcon(Icons.chevron_left_rounded),
@@ -99,14 +99,14 @@ void main() {
     await c.close();
   });
 
-  testWidgets('« Mois en cours » revient quand on s’éloigne du mois du jour', (
+  testWidgets('« Aujourd’hui » revient quand on s’éloigne du mois du jour', (
     tester,
   ) async {
     final c = await open(tester, '2025-2026');
-    expect(find.text('Mois en cours'), findsNothing);
+    expect(find.widgetWithText(TextButton, "Aujourd'hui"), findsNothing);
     c.shiftMonth(-1);
     await _settle(tester);
-    expect(find.text('Mois en cours'), findsOneWidget);
+    expect(find.widgetWithText(TextButton, "Aujourd'hui"), findsOneWidget);
     await c.close();
   });
 

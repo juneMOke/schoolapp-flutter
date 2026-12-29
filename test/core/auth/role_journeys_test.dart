@@ -35,6 +35,9 @@ const _secretariat = <String>[
   'finance.charge.read',
   'finance.grid.read',
   'classroom.read',
+  // Classes v2 : il répartit et voit le tableau, sans créer de classe.
+  'classroom.assign',
+  'classroom.stats.read',
   'student.read',
   'student.write',
   'student.photo.write',
@@ -97,6 +100,7 @@ const _directionEtudes = <String>[
   'finance.charge.read',
   'classroom.read',
   'classroom.write',
+  'classroom.assign',
   'classroom.stats.read',
   'student.read',
   'teacher.read',
@@ -113,6 +117,12 @@ const _directionEtudes = <String>[
   'editique.write',
   // Bulletins v1, contrat §1.2 (semé par la branche back bulletins-v1).
   'academics.bulletin.deliver',
+  // Agenda & Horaires v2 : elle construit et publie les emplois du temps ;
+  // le calendrier, lui, se publie depuis la direction.
+  'calendar.read',
+  'calendar.assessment.write',
+  'schedule.read',
+  'schedule.write',
 ];
 
 /// ⚠️ `DISCIPLINE_SUPERVISOR` a perdu les **quatre routes `/schedule/*` en
@@ -241,6 +251,10 @@ void main() {
       expect(can(kPaymentCollectAccess, _secretariat), isFalse);
       // Bulletins v1 : il remet les bulletins aux familles, sans sceller.
       expect(can(kBulletinsRemiseAccess, _secretariat), isTrue);
+      // Classes v2 : il répartit les élèves, sans nommer de titulaire.
+      expect(ids, contains(MenuConstants.classesDashboardId));
+      expect(can(kClassroomAssignAccess, _secretariat), isTrue);
+      expect(can(kHomeroomTeacherWriteAccess, _secretariat), isFalse);
     });
 
     test('comptabilité : encaisse et édite, sans toucher au pédagogique', () {
@@ -271,6 +285,10 @@ void main() {
       // deux lignes surveillent.
       expect(ids, isNot(contains(MenuConstants.timetableId)));
       expect(ids, isNot(contains(MenuConstants.myCoursesId)));
+      // L'emploi du temps des classes, lui, est son métier (Agenda v2) : le
+      // même droit ne doit pas ouvrir « Mon emploi du temps », vide pour elle.
+      expect(ids, contains(MenuConstants.classTimetableId));
+      expect(ids, contains(MenuConstants.schoolCalendarId));
 
       expect(
         can(const ModuleAccess([Perm.classroomWrite]), _directionEtudes),

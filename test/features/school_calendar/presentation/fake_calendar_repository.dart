@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dartz/dartz.dart';
 import 'package:school_app_flutter/core/components/documents/printable_document.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
@@ -51,7 +53,11 @@ class FakeCalendarRepository implements SchoolCalendarRepository {
   Either<Failure, PrintableDocument> documentResult = const Left(
     ServerFailure(),
   );
+
+  /// Les rythmes dont le cadre 2025-2026 porte des périodes.
+  var nationalRhythms = {...PeriodRhythm.values};
   final saved = <CalendarElement>[];
+  final savedIn = <String>[];
   final deleted = <CalendarElement>[];
   var stored = <SchoolEventRecord>[
     SchoolEventRecord(
@@ -85,8 +91,10 @@ class FakeCalendarRepository implements SchoolCalendarRepository {
         startDate: d(2025, 9, 1),
         endDate: d(2026, 7, 3),
         items: [
-          item('p-s', CalendarNature.period, rhythm: PeriodRhythm.semester),
-          item('p-t', CalendarNature.period, rhythm: PeriodRhythm.trimester),
+          if (nationalRhythms.contains(PeriodRhythm.semester))
+            item('p-s', CalendarNature.period, rhythm: PeriodRhythm.semester),
+          if (nationalRhythms.contains(PeriodRhythm.trimester))
+            item('p-t', CalendarNature.period, rhythm: PeriodRhythm.trimester),
           item('ferie', CalendarNature.publicHoliday),
           ...extraItems,
         ],
@@ -129,6 +137,7 @@ class FakeCalendarRepository implements SchoolCalendarRepository {
     required CalendarElement element,
   }) async {
     saved.add(element);
+    savedIn.add(calendarId);
     return const Right(unit);
   }
 
@@ -153,35 +162,61 @@ class FakeCalendarRepository implements SchoolCalendarRepository {
   @override
   String newEventId() => 'new';
 
+  /// L'envoi ou la descente qui finit en arrière-plan.
+  final signal = StreamController<void>.broadcast();
+
   @override
-  Future<int> pendingCount(String calendarId) async => 0;
+  Stream<void> get changes => signal.stream;
+
+  int pending = 0;
+
+  @override
+  Future<int> pendingCount(String calendarId) async => pending;
 
   @override
   Future<List<SchoolEventRecord>> takeSuperseded(String calendarId) async =>
       const [];
 
+  final deletedDrafts = <SchoolCalendar>[];
+  Either<Failure, Unit> deleteDraftResult = const Right(unit);
+
   @override
-  Future<void> refresh() async {}
+  Future<Either<Failure, Unit>> deleteDraft(SchoolCalendar draft) async {
+    if (deleteDraftResult.isRight()) deletedDrafts.add(draft);
+    return deleteDraftResult;
+  }
+
+  /// Pourquoi le tirage échoue ; `null` : il réussit.
+  Failure? refreshFailure;
+
+  var orphans = <SchoolEventRecord>[];
+
+  @override
+  Future<List<SchoolEventRecord>> orphanedRefusals() async => orphans;
+
+  @override
+  Future<void> dismissOrphanedRefusals() async => orphans = [];
+
+  @override
+  Future<Failure?> refresh() async => refreshFailure;
 
   @override
   Future<Either<Failure, List<({String yearLabel, FrameworkState framework})>>>
   creatableYears() async => const Right([]);
 
   @override
-  Future<Either<Failure, SchoolCalendar>> create(String yearLabel) async =>
-      Right(
-        calendar(
-          yearLabel,
-          CalendarStatus.draft,
-          d(2027, 9, 6),
-          d(2028, 7, 31),
-        ),
-      );
+  Future<Either<Failure, SchoolCalendar>> create(
+    String yearLabel, {
+    String? id,
+  }) async => Right(
+    calendar(yearLabel, CalendarStatus.draft, d(2027, 9, 6), d(2028, 7, 31)),
+  );
 
   @override
   Future<Either<Failure, SchoolCalendar>> duplicate({
     required SchoolCalendar source,
     required List<CalendarNature> natures,
+    String? targetId,
   }) async => const Left(ServerFailure());
 
   @override

@@ -35,8 +35,8 @@ class ClassTimetableHeader extends Equatable {
   final TimetableActor? draftUpdatedBy;
   final int revision;
 
-  /// Un geste de brouillon (START | ABANDON) fait sur l'appareil, pas encore
-  /// accusé ; [draftId] en tient déjà compte.
+  /// Un geste de brouillon (commencer, abandonner) fait sur l'appareil, pas
+  /// encore accusé ; [draftId] en tient déjà compte.
   final String? pendingGesture;
 
   /// Le refus du dernier geste de brouillon (`TIMETABLE_DRAFT_ENDED`…).
@@ -60,6 +60,9 @@ class ClassTimetableHeader extends Equatable {
   bool get isPublished => publishedVersion != null;
 
   bool get hasDraft => draftId != null;
+
+  /// Le brouillon montré est commencé ici, le serveur ne l'a pas confirmé.
+  bool get isStarting => pendingGesture != null && draftId != null;
 
   @override
   List<Object?> get props => [

@@ -197,11 +197,9 @@ import 'package:school_app_flutter/features/classes/domain/usecases/distribute_s
 import 'package:school_app_flutter/features/classes/domain/usecases/get_classroom_members_usecase.dart';
 import 'package:school_app_flutter/features/classes/domain/usecases/get_classrooms_usecase.dart';
 import 'package:school_app_flutter/features/classes/domain/usecases/get_level_distribution_overview_usecase.dart';
-import 'package:school_app_flutter/features/classes/domain/usecases/get_classroom_stats_usecase.dart';
 import 'package:school_app_flutter/features/classes/domain/usecases/offline/get_offline_classrooms_usecase.dart';
 import 'package:school_app_flutter/features/classes/domain/usecases/offline/get_offline_roster_usecase.dart';
 import 'package:school_app_flutter/features/classes/presentation/bloc/classroom_bloc.dart';
-import 'package:school_app_flutter/features/classes/presentation/bloc/classroom_stats_bloc.dart';
 import 'package:school_app_flutter/features/documents/data/datasources/editique_remote_data_source.dart';
 import 'package:school_app_flutter/features/documents/data/repositories/editique_repository_impl.dart';
 import 'package:school_app_flutter/features/documents/data/local/editique_document_cache.dart';
@@ -837,10 +835,6 @@ Future<void> configureDependencies({
     () => GetLevelDistributionOverviewUseCase(getIt<ClassroomRepository>()),
   );
 
-  getIt.registerFactory<GetClassroomStatsUseCase>(
-    () => GetClassroomStatsUseCase(getIt<ClassroomRepository>()),
-  );
-
   getIt.registerFactory<ClassroomBloc>(
     () => ClassroomBloc(
       getClassroomsUseCase: getIt<GetClassroomsUseCase>(),
@@ -853,12 +847,6 @@ Future<void> configureDependencies({
           getIt<DistributeStudentsToClassroomsUseCase>(),
       getLevelDistributionOverviewUseCase:
           getIt<GetLevelDistributionOverviewUseCase>(),
-    ),
-  );
-
-  getIt.registerFactory<ClassroomStatsBloc>(
-    () => ClassroomStatsBloc(
-      getClassroomStatsUseCase: getIt<GetClassroomStatsUseCase>(),
     ),
   );
 

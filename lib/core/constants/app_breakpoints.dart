@@ -523,6 +523,9 @@ class AppBreakpoints {
   /// Résultats ▸ Tableau de bord v2 : les filtres sur une ligne, et la
   /// synthèse à côté de ses compteurs.
   static const double resultsFiltersRowMin = 600.0;
+
+  /// Bandeaux d'Agenda & Horaires : l'action se place à droite du titre.
+  static const double agendaHeroActionRowMin = 600.0;
   static const double resultsFillSummaryRowMin = 860.0;
   static const double resultsFillRowMin = 760.0;
   static const double resultsRateThreeColumnsMin = 900.0;
@@ -546,4 +549,28 @@ class AppBreakpoints {
   /// RH · Présences ▸ Fiche individuelle : sous 900 de fenêtre, le tableau
   /// devient des cartes, les tuiles défilent et l'année montre cinq mois.
   static const double hrPresFileNarrowMax = 900.0;
+
+  /// Agenda ▸ Emploi du temps : la fiche d'une séance range ses faits deux par
+  /// ligne à partir d'ici (largeur reçue, ramenée à la taille du texte).
+  static const double timetableFactsTwoColMin = 280.0;
+
+  /// Répartition des élèves — largeurs reçues par les blocs : quatre tuiles
+  /// sur une ligne, trois puis quatre cartes de niveaux, trois colonnes de
+  /// classes, deux colonnes.
+  static const double clsRepTilesRowMin = 700.0;
+  static const double clsRepCardsTwoMin = 600.0;
+  static const double clsRepCardsThreeMin = 900.0;
+  static const double clsRepCardsFourMin = 1122.0;
+  static const double clsRepColumnsTwoMin = 560.0;
+  static const double clsRepColumnsThreeMin = 960.0;
+
+  /// Sous cette largeur, le sexe passe sur l'avatar pour laisser le nom entier.
+  static const double clsRepStudentWideMin = 340.0;
+
+  /// Classes ▸ Tableau de bord : sous cette fenêtre, le tableau perd Cycle et
+  /// Inactifs (spec v2, §4.1).
+  static const double clsDashTableFullMin = 1000.0;
+
+  /// Les cinq tuiles tiennent sur une ligne dès cette largeur de bandeau.
+  static const double clsDashTilesOneRowMin = 860.0;
 }
