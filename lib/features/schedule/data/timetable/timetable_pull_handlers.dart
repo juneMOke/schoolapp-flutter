@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/core/network/api_error_parser.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/core/offline/keyset_page.dart';
 import 'package:school_app_flutter/core/offline/keyset_pull_runner.dart';
@@ -17,16 +18,34 @@ const String kScheduleProgrammesResource = 'schedule_programmes';
 const String kScheduleTimetablesResource = 'schedule_timetables';
 const String kScheduleTimetableCellsResource = 'schedule_timetable_cells';
 
+/// Où reprend un flux : par école, et **par visibilité**. Le serveur tait les
+/// brouillons à qui n'a pas `schedule.write` ; sur une tablette partagée, le
+/// curseur d'un enseignant avancerait donc par-dessus des brouillons que la
+/// direction ne recevrait plus jamais.
+///
+/// Le curseur d'avant cette séparation, tiré on ne sait par qui, reste celui
+/// des versions publiées : qui construit retire tout une fois.
+String timetableCursorKey(
+  String resource,
+  String schoolId, {
+  required bool seesDrafts,
+}) => '$resource@$schoolId${seesDrafts ? ':drafts' : ''}';
+
 /// Un flux keyset de l'emploi du temps : en-têtes ou cases, sous
 /// `schedule.read` — le serveur ne sert les brouillons qu'à `schedule.write`
-/// (A17). Curseur scopé par école.
+/// (A17). Curseur scopé par école et par visibilité ([timetableCursorKey]).
 class TimetableFeedPullHandler<T> implements PullHandler {
   @override
   final String resource;
   final String _endpoint;
   final PulledTimetableRow<T> Function(Object? raw) _read;
-  final Future<int> Function(List<PulledTimetableRow<T>> rows, int nowMs)
+  final Future<int> Function(
+    List<PulledTimetableRow<T>> rows,
+    int nowMs,
+    bool seesDrafts,
+  )
   _apply;
+  final bool Function() _seesDrafts;
   final Dio _dio;
   final KeysetPullRunner _runner;
   final CurrentUserContext _currentUser;
@@ -36,8 +55,13 @@ class TimetableFeedPullHandler<T> implements PullHandler {
     required this.resource,
     required String endpoint,
     required PulledTimetableRow<T> Function(Object? raw) read,
-    required Future<int> Function(List<PulledTimetableRow<T>> rows, int nowMs)
+    required Future<int> Function(
+      List<PulledTimetableRow<T>> rows,
+      int nowMs,
+      bool seesDrafts,
+    )
     apply,
+    required bool Function() seesDrafts,
     required Dio dio,
     required KeysetPullRunner runner,
     required CurrentUserContext currentUser,
@@ -45,6 +69,7 @@ class TimetableFeedPullHandler<T> implements PullHandler {
   }) : _endpoint = endpoint,
        _read = read,
        _apply = apply,
+       _seesDrafts = seesDrafts,
        _dio = dio,
        _runner = runner,
        _currentUser = currentUser,
@@ -55,12 +80,15 @@ class TimetableFeedPullHandler<T> implements PullHandler {
     Dio dio,
     KeysetPullRunner runner,
     CurrentUserContext user,
-    Map<String, dynamic> auth,
-  ) => TimetableFeedPullHandler<ClassTimetableHeader>(
+    Map<String, dynamic> auth, {
+    required bool Function() seesDrafts,
+  }) => TimetableFeedPullHandler<ClassTimetableHeader>(
     resource: kScheduleTimetablesResource,
     endpoint: AppConstants.syncScheduleTimetablesEndpoint,
     read: TimetableWire.header,
-    apply: dao.applyHeaders,
+    apply: (rows, nowMs, seesDrafts) =>
+        dao.applyHeaders(rows, nowMs, seesDrafts: seesDrafts),
+    seesDrafts: seesDrafts,
     dio: dio,
     runner: runner,
     currentUser: user,
@@ -72,12 +100,14 @@ class TimetableFeedPullHandler<T> implements PullHandler {
     Dio dio,
     KeysetPullRunner runner,
     CurrentUserContext user,
-    Map<String, dynamic> auth,
-  ) => TimetableFeedPullHandler<ClassTimetableCell>(
+    Map<String, dynamic> auth, {
+    required bool Function() seesDrafts,
+  }) => TimetableFeedPullHandler<ClassTimetableCell>(
     resource: kScheduleTimetableCellsResource,
     endpoint: AppConstants.syncScheduleTimetableCellsEndpoint,
     read: TimetableWire.cell,
-    apply: dao.applyCells,
+    apply: (rows, nowMs, _) => dao.applyCells(rows, nowMs),
+    seesDrafts: seesDrafts,
     dio: dio,
     runner: runner,
     currentUser: user,
@@ -95,8 +125,10 @@ class TimetableFeedPullHandler<T> implements PullHandler {
     if (schoolId == null || schoolId.isEmpty) {
       return Future.value(const Left(ServerFailure('Aucune école courante')));
     }
+    // Figée pour tout le cycle : le curseur et les lignes vont ensemble.
+    final seesDrafts = _seesDrafts();
     return _runner.run<PulledTimetableRow<T>>(
-      cursorKey: '$resource@$schoolId',
+      cursorKey: timetableCursorKey(resource, schoolId, seesDrafts: seesDrafts),
       label: resource,
       fetch: (cursor) async {
         final response = await _dio.get<Map<String, dynamic>>(
@@ -112,13 +144,13 @@ class TimetableFeedPullHandler<T> implements PullHandler {
           }
         });
       },
-      apply: _apply,
+      apply: (rows, nowMs) => _apply(rows, nowMs, seesDrafts),
     );
   }
 
   @override
   Future<PullOutcome> pull() async => (await run()).fold(
-    (failure) => PullOutcome.error(failure.toString()),
+    PullOutcome.failure,
     (o) => o.notModified
         ? const PullOutcome.notModified()
         : PullOutcome.updated(
@@ -129,7 +161,7 @@ class TimetableFeedPullHandler<T> implements PullHandler {
 }
 
 /// Le bundle `schedule.programmes` (ETag, remplacé en entier) sous
-/// `schedule.write` : un changement de barème ne touche pas la ligne du cours,
+/// `schedule.read` : un changement de barème ne touche pas la ligne du cours,
 /// un keyset ne le ferait pas redescendre.
 class ProgrammesPullHandler implements PullHandler {
   final Dio _dio;
@@ -157,7 +189,7 @@ class ProgrammesPullHandler implements PullHandler {
   String get resource => kScheduleProgrammesResource;
 
   @override
-  List<Perm> get requiredPermissions => const [Perm.scheduleWrite];
+  List<Perm> get requiredPermissions => const [Perm.scheduleRead];
 
   @override
   bool get isBaseline => false;
@@ -196,7 +228,10 @@ class ProgrammesPullHandler implements PullHandler {
         await _meta.setCursor(key, cursor: etag, syncedAt: nowMs);
         return const PullOutcome.notModified();
       }
-      return PullOutcome.error(e.message ?? e.toString());
+      return PullOutcome.error(
+        e.message ?? e.toString(),
+        cause: ApiErrorParser.failureOf(e),
+      );
     } catch (e) {
       return PullOutcome.error(e.toString());
     }

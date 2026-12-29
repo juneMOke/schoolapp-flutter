@@ -135,6 +135,9 @@ class CalendarEventsOutboxHandler
             line.element.isReplacement) {
           periodsMoved = true;
         }
+        if (outcome == CalendarEventOutcome.applied) {
+          await _dao.followRevision(line.calendarId, result['revision']);
+        }
         await _reconcile(
           line.element.id,
           line.clientUpdatedAtMs,

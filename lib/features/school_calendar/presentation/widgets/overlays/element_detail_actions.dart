@@ -14,11 +14,13 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 class ElementDetailActions extends StatelessWidget {
   final CalendarElement element;
   final bool canEdit;
+  final bool showInCalendar;
 
   const ElementDetailActions({
     super.key,
     required this.element,
     required this.canEdit,
+    this.showInCalendar = false,
   });
 
   @override
@@ -74,7 +76,17 @@ class ElementDetailActions extends StatelessWidget {
           ),
       ];
     } else {
-      children = [close];
+      children = [
+        close,
+        if (showInCalendar)
+          EteeloButton.primary(
+            label: l10n.agdCalSeeInCalendar,
+            icon: Icons.calendar_today_outlined,
+            fullWidth: false,
+            size: EteeloButtonSize.regular,
+            onPressed: () => choose(ElementDetailChoice.showInCalendar),
+          ),
+      ];
     }
     return Wrap(
       alignment: WrapAlignment.end,

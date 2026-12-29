@@ -37,6 +37,14 @@ mixin CalendarViewControls on Cubit<SchoolCalendarState> {
       ? emit(state.copyWith(clearSelectedDay: true))
       : emit(state.copyWith(selectedDay: CalendarDays.of(day)));
 
+  /// L'agenda du téléphone : un jour, et le mois qui le porte.
+  void showDay(DateTime day) => emit(
+    state.copyWith(
+      month: DateTime.utc(day.year, day.month),
+      selectedDay: CalendarDays.of(day),
+    ),
+  );
+
   void toggleNature(CalendarNature nature) {
     final hidden = {...state.hiddenNatures};
     if (!hidden.remove(nature)) hidden.add(nature);
@@ -50,6 +58,9 @@ mixin CalendarViewControls on Cubit<SchoolCalendarState> {
     state.copyWith(
       verifyOnly: value,
       view: value ? CalendarView.list : state.view,
+      // Tout ce qui est à vérifier, même une nature éteinte jusque-là.
+      source: value ? CalendarSourceFilter.all : null,
+      hiddenNatures: value ? const {} : null,
     ),
   );
 

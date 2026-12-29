@@ -523,6 +523,9 @@ class AppBreakpoints {
   /// Résultats ▸ Tableau de bord v2 : les filtres sur une ligne, et la
   /// synthèse à côté de ses compteurs.
   static const double resultsFiltersRowMin = 600.0;
+
+  /// Bandeaux d'Agenda & Horaires : l'action se place à droite du titre.
+  static const double agendaHeroActionRowMin = 600.0;
   static const double resultsFillSummaryRowMin = 860.0;
   static const double resultsFillRowMin = 760.0;
   static const double resultsRateThreeColumnsMin = 900.0;
@@ -546,6 +549,10 @@ class AppBreakpoints {
   /// RH · Présences ▸ Fiche individuelle : sous 900 de fenêtre, le tableau
   /// devient des cartes, les tuiles défilent et l'année montre cinq mois.
   static const double hrPresFileNarrowMax = 900.0;
+
+  /// Agenda ▸ Emploi du temps : la fiche d'une séance range ses faits deux par
+  /// ligne à partir d'ici (largeur reçue, ramenée à la taille du texte).
+  static const double timetableFactsTwoColMin = 280.0;
 
   /// Répartition des élèves — largeurs reçues par les blocs : quatre tuiles
   /// sur une ligne, trois puis quatre cartes de niveaux, trois colonnes de

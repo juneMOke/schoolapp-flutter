@@ -15,7 +15,7 @@ import 'package:school_app_flutter/features/school_calendar/presentation/widgets
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// La liste du mois ou du jour touché (spec §4.6 E, maquette `CalMonthSide`) :
-/// en-tête terre cuite pâle avec son médaillon, « Juin 2026 » (ou le jour) et
+/// en-tête avec son médaillon, « Juin 2026 » (ou le jour) et
 /// le compteur, « Tout le mois » quand un jour est touché ; une ligne par
 /// élément, les périodes comprises ; en pied, « Ajouter un événement » ou
 /// « Ajouter le 9 juin », pleine largeur.
@@ -52,15 +52,14 @@ class CalendarMonthSide extends StatelessWidget {
     final sorted = [...elements]
       ..sort((a, b) => a.startDate.compareTo(b.startDate));
     final now = CalendarDays.of(today);
-    final raw = MaterialLocalizations.of(context).formatMonthYear(month);
     final title = day == null
-        ? '${raw[0].toUpperCase()}${raw.substring(1)}'
+        ? CalendarLabels.month(context, month)
         : CalendarLabels.weekdayDay(context, day!);
     return DecoratedBox(
       decoration: BoxDecoration(
         color: AppColors.surfaceRaised,
         borderRadius: AppRadius.brLg,
-        border: Border.all(color: AppColors.calendarUpcomingBorder),
+        border: Border.all(color: AppColors.border),
         boxShadow: AppElevation.shadowKpi,
       ),
       child: ClipRRect(
@@ -140,67 +139,71 @@ class _Header extends StatelessWidget {
       vertical: AppSpacing.md,
     ),
     decoration: const BoxDecoration(
-      gradient: LinearGradient(
-        colors: [AppColors.calendarNowSoft, AppColors.calendarUpcomingMid],
-      ),
-      border: Border(
-        bottom: BorderSide(color: AppColors.calendarUpcomingBorder),
-      ),
+      border: Border(bottom: BorderSide(color: AppColors.border)),
     ),
-    child: Row(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Container(
-          width: AppDimensions.calendarSideMedallion,
-          height: AppDimensions.calendarSideMedallion,
-          decoration: const BoxDecoration(
-            color: AppColors.terreCuite,
-            borderRadius: AppRadius.brSm,
-          ),
-          child: const Icon(
-            Icons.format_list_bulleted_rounded,
-            size: AppDimensions.calendarSideMedallionIcon,
-            color: AppColors.textOnDark,
-          ),
+        Row(
+          children: [
+            Container(
+              width: AppDimensions.calendarSideMedallion,
+              height: AppDimensions.calendarSideMedallion,
+              decoration: const BoxDecoration(
+                color: AppColors.terreCuite,
+                borderRadius: AppRadius.brSm,
+              ),
+              child: const Icon(
+                Icons.format_list_bulleted_rounded,
+                size: AppDimensions.calendarSideMedallionIcon,
+                color: AppColors.textOnDark,
+              ),
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: Text(
+                title,
+                style: AppTypography.titleSmall.copyWith(
+                  color: AppColors.bleuProfond,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+              decoration: const BoxDecoration(
+                color: AppColors.terreCuite,
+                borderRadius: AppRadius.brPill,
+              ),
+              child: Text(
+                '$count',
+                style: AppTypography.calendarCount.copyWith(
+                  color: AppColors.textOnDark,
+                  fontSize: AppTypography.labelSmall.fontSize,
+                ),
+              ),
+            ),
+          ],
         ),
-        const SizedBox(width: AppSpacing.sm),
-        Expanded(
-          child: Text(
-            title,
-            style: AppTypography.titleSmall.copyWith(
-              color: AppColors.bleuProfond,
-              fontWeight: FontWeight.w700,
+        // Sous le titre : à côté, il ne tient pas dans la colonne.
+        if (onClearDay case final clear?)
+          Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.sm),
+            child: OutlinedButton(
+              onPressed: clear,
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size(0, AppDimensions.minTouchTarget),
+                shape: const StadiumBorder(),
+                backgroundColor: AppColors.surfaceRaised,
+                foregroundColor: AppColors.bleuArdoise,
+                side: const BorderSide(color: AppColors.calendarUpcomingBorder),
+              ),
+              child: Text(
+                AppLocalizations.of(context)!.schoolCalendarWholeMonth,
+              ),
             ),
           ),
-        ),
-        const SizedBox(width: AppSpacing.sm),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
-          decoration: const BoxDecoration(
-            color: AppColors.terreCuite,
-            borderRadius: AppRadius.brPill,
-          ),
-          child: Text(
-            '$count',
-            style: AppTypography.calendarCount.copyWith(
-              color: AppColors.textOnDark,
-              fontSize: AppTypography.labelSmall.fontSize,
-            ),
-          ),
-        ),
-        if (onClearDay case final clear?) ...[
-          const SizedBox(width: AppSpacing.sm),
-          OutlinedButton(
-            onPressed: clear,
-            style: OutlinedButton.styleFrom(
-              minimumSize: const Size(0, AppDimensions.minTouchTarget),
-              shape: const StadiumBorder(),
-              backgroundColor: AppColors.surfaceRaised,
-              foregroundColor: AppColors.bleuArdoise,
-              side: const BorderSide(color: AppColors.calendarUpcomingBorder),
-            ),
-            child: Text(AppLocalizations.of(context)!.schoolCalendarWholeMonth),
-          ),
-        ],
       ],
     ),
   );

@@ -3,6 +3,7 @@ import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_element.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/helpers/calendar_labels.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/pages/calendar_announcement.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/pages/school_calendar_page_actions.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/overlays/event_form_dialog.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -35,13 +36,16 @@ extension SchoolCalendarReplaceActions on SchoolCalendarPageActions {
       ),
     );
     if (!context.mounted || saved == null) return;
-    final result = await cubit.saveEvent(saved);
+    final result = await cubit.saveEvent(saved, calendarId: calendar.id);
     if (!context.mounted) return;
     result.fold(
       (f) => AppSnackBar.showError(context, CalendarLabels.failure(_l10n, f)),
-      (_) => AppSnackBar.showSuccess(
-        context,
+      (_) => changed(
         _l10n.schoolCalendarSnackReplaced(CalendarLabels.dates(context, saved)),
+        calendar: calendar,
+        told: [saved],
+        saved: saved,
+        before: national,
       ),
     );
   }
@@ -52,6 +56,8 @@ extension SchoolCalendarReplaceActions on SchoolCalendarPageActions {
   /// que le lot entier laisse, et refuserait une sous-période laissée hors de
   /// sa période.
   Future<void> restore(CalendarElement replacement) async {
+    final calendar = cubit.state.calendar;
+    if (calendar == null) return;
     final national = cubit.state.nationalOf(replacement.replaces ?? '');
     final linked = replacement.nature == CalendarNature.period
         ? [
@@ -64,6 +70,9 @@ extension SchoolCalendarReplaceActions on SchoolCalendarPageActions {
           ]
         : [replacement];
     final restored = linked.isEmpty ? [replacement] : linked;
+    final nationals = [
+      for (final e in restored) ?cubit.state.nationalOf(e.replaces ?? ''),
+    ];
     final confirmed = await showAppConfirmationDialog(
       context: context,
       title: _l10n.schoolCalendarRestoreTitle,
@@ -83,8 +92,13 @@ extension SchoolCalendarReplaceActions on SchoolCalendarPageActions {
     if (!context.mounted) return;
     result.fold(
       (f) => AppSnackBar.showError(context, CalendarLabels.failure(_l10n, f)),
-      (_) =>
-          AppSnackBar.showSuccess(context, _l10n.schoolCalendarSnackRestored),
+      // Les dates redevenues vraies sont celles du ministère.
+      (_) => changed(
+        _l10n.schoolCalendarSnackRestored,
+        calendar: calendar,
+        told: nationals,
+        removed: restored,
+      ),
     );
   }
 }

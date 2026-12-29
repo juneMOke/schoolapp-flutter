@@ -108,6 +108,16 @@ void main() {
       expect(PlacedHours.totals(volumes), (5, null));
       expect(PlacedHours.totals(volumes.sublist(0, 2)), (5, 8));
     });
+
+    test('un cours passé à 0 h mais encore placé compte, et n’est pas '
+        'conforme', () {
+      final volumes = PlacedHours.volumes(
+        plannedByCours: const {'math': 1, 'eps': 0},
+        placedCoursIds: const ['math', 'eps', 'eps'],
+      );
+      expect(PlacedHours.totals(volumes), (3, 1));
+      expect(PlacedHours.nonConforming(volumes).single.coursId, 'eps');
+    });
   });
 
   group('CurrentSession (R11)', () {

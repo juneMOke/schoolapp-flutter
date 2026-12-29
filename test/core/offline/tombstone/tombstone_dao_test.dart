@@ -90,6 +90,53 @@ void main() {
     });
   });
 
+  group('Brouillon de calendrier supprimé', () {
+    test('retire ses événements envoyés, garde un geste en attente', () async {
+      await db.insert('school_calendars', {
+        'id': 'cal',
+        'school_id': 's',
+        'year_label': '2027-2028',
+        'status': 'DRAFT',
+        'start_date': '2027-09-06',
+        'end_date': '2028-07-07',
+        'framework': 'AWAITED',
+        'synced_at': 1,
+      });
+      for (final (id, calendar, status) in [
+        ('envoye', 'cal', 'SYNCED'),
+        ('attente', 'cal', 'PENDING_SYNC'),
+        ('ailleurs', 'autre', 'SYNCED'),
+      ]) {
+        await db.insert('school_calendar_events', {
+          'id': id,
+          'school_id': 's',
+          'calendar_id': calendar,
+          'nature': 'SCHOOL_LIFE',
+          'title': id,
+          'start_date': '2027-10-01',
+          'end_date': '2027-10-01',
+          'scope': 'SCHOOL',
+          'client_updated_at': 1,
+          'sync_status': status,
+          'synced_at': 1,
+        });
+      }
+
+      final result = await dao.apply(const [
+        TombstoneDto(
+          resource: 'school_calendars',
+          entityId: 'cal',
+          reason: TombstoneReason.deleted,
+        ),
+      ]);
+
+      expect(result.removed, 1);
+      expect(await countIn('school_calendars'), 0);
+      final left = await db.query('school_calendar_events', orderBy: 'id');
+      expect([for (final e in left) e['id']], ['ailleurs', 'attente']);
+    });
+  });
+
   group('Suppression', () {
     test('efface la ligne et ses filles', () async {
       await givenPayment('pay-1');

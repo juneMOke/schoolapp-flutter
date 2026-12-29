@@ -32,28 +32,32 @@ Widget _app(Widget child) => MaterialApp(
   home: Scaffold(body: child),
 );
 
-final _proclamation = CalendarElement(
+CalendarElement _national(PeriodRhythm rhythm) => CalendarElement(
   id: 'proclamation-p1',
   source: CalendarSource.national,
   nature: CalendarNature.schoolLife,
   title: 'Proclamation du 1er trimestre',
   startDate: d(2026, 6, 6),
   endDate: d(2026, 6, 6),
-  scope: const RhythmScope(PeriodRhythm.trimester),
+  scope: RhythmScope(rhythm),
   replaceable: true,
 );
 
-CalendarElement _schoolCopy({String? replaces = 'proclamation-p1'}) =>
-    CalendarElement(
-      id: 'r1',
-      source: CalendarSource.school,
-      nature: CalendarNature.schoolLife,
-      title: 'Proclamation du 1er trimestre',
-      startDate: d(2026, 6, 9),
-      endDate: d(2026, 6, 9),
-      scope: const RhythmScope(PeriodRhythm.trimester),
-      replaces: replaces,
-    );
+final _proclamation = _national(PeriodRhythm.trimester);
+
+CalendarElement _schoolCopy({
+  String? replaces = 'proclamation-p1',
+  PeriodRhythm rhythm = PeriodRhythm.trimester,
+}) => CalendarElement(
+  id: 'r1',
+  source: CalendarSource.school,
+  nature: CalendarNature.schoolLife,
+  title: 'Proclamation du 1er trimestre',
+  startDate: d(2026, 6, 9),
+  endDate: d(2026, 6, 9),
+  scope: RhythmScope(rhythm),
+  replaces: replaces,
+);
 
 Future<ElementDetailChoice?> _openSheet(
   WidgetTester tester,
@@ -172,10 +176,13 @@ void main() {
   test(
     'le calendrier masque l’élément remplacé, pas s’il est refusé',
     () async {
-      final repo = FakeCalendarRepository()..extraItems = [_proclamation];
+      // L'école du jeu d'essai est en semestres : l'élément aussi (un élément
+      // de l'autre rythme ne se montre pas).
+      final national = _national(PeriodRhythm.semester);
+      final repo = FakeCalendarRepository()..extraItems = [national];
       repo.stored = [
         SchoolEventRecord(
-          element: _schoolCopy(),
+          element: _schoolCopy(rhythm: PeriodRhythm.semester),
           calendarId: 'cal-2025-2026',
           clientUpdatedAtMs: 1,
         ),
@@ -186,11 +193,11 @@ void main() {
       var ids = [for (final e in c.state.allElements) e.id];
       expect(ids, contains('r1'));
       expect(ids, isNot(contains('proclamation-p1')));
-      expect(c.state.nationalOf('proclamation-p1'), _proclamation);
+      expect(c.state.nationalOf('proclamation-p1'), national);
 
       repo.stored = [
         SchoolEventRecord(
-          element: _schoolCopy(),
+          element: _schoolCopy(rhythm: PeriodRhythm.semester),
           calendarId: 'cal-2025-2026',
           clientUpdatedAtMs: 1,
           syncState: RecordSyncState.failed,
@@ -212,8 +219,7 @@ void main() {
     var opened = 0;
     await tester.pumpWidget(
       _app(
-        CalendarActionsRow(
-          phase: CalendarPhase.inForce,
+        CalendarActionButtons(
           canWrite: false,
           actions: CalendarActions(
             openElement: (_) {},
@@ -224,7 +230,7 @@ void main() {
         ),
       ),
     );
-    await tester.tap(find.text('Document du ministère'));
+    await tester.tap(find.byTooltip('Document du ministère'));
     expect(opened, 1);
   });
 
