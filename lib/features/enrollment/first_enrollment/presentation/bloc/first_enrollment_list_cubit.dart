@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_query.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_row.dart';
@@ -11,13 +13,37 @@ import 'package:school_app_flutter/features/enrollment/first_enrollment/presenta
 class FirstEnrollmentListCubit extends Cubit<FirstEnrollmentListState> {
   final LoadFirstEnrollmentUseCase _load;
   final DateTime Function() _schoolToday;
+  StreamSubscription<Set<String>>? _pulls;
   String? _yearId;
 
+  /// Les flux que la liste lit (noms logiques des handlers de pull).
+  static const Set<String> watched = {
+    'enrollment_snapshots',
+    'enrollments',
+    'enrollment_suspensions',
+    'student_documents',
+    'student_photos',
+  };
+
+  /// [pulls] : les flux qui viennent d'écrire sur la tablette. Une première
+  /// copie enchaîne des dizaines de flux ; attendre sa fin laisserait « Aucun
+  /// élève » à l'écran alors que les inscriptions sont déjà là.
   FirstEnrollmentListCubit(
     this._load, {
     required DateTime Function() schoolToday,
+    Stream<Set<String>>? pulls,
   }) : _schoolToday = schoolToday,
-       super(const FirstEnrollmentListState());
+       super(const FirstEnrollmentListState()) {
+    _pulls = pulls
+        ?.where((resources) => resources.any(watched.contains))
+        .listen((_) => unawaited(refresh()));
+  }
+
+  @override
+  Future<void> close() async {
+    await _pulls?.cancel();
+    return super.close();
+  }
 
   /// Lit (ou relit, I15) l'année [academicYearId] en gardant la requête.
   /// [beforeSwap] reçoit la page à venir avant qu'elle ne remplace celle

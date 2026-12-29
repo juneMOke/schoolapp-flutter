@@ -68,6 +68,9 @@ void registerEnrollmentDossier(GetIt getIt) {
       idGenerator: getIt<IdGenerator>(),
       now: () => DateTime.now().millisecondsSinceEpoch,
       flush: () => getIt<SyncEngine>().flush(),
+      pullJournal: () => getIt<PullCoordinator>().pullSubset(const {
+        kEnrollmentDossierEventsResource,
+      }),
     ),
   );
 

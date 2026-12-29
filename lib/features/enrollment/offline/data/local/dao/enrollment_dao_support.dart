@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:sqflite_common/sqlite_api.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/rules/annual_matriculation_number.dart';
 import 'package:school_app_flutter/core/database/phone_number_sql.dart';
 import 'package:school_app_flutter/core/helpers/phone_number_format.dart';
 import 'package:school_app_flutter/core/offline/outbox_dao.dart';
@@ -574,4 +575,27 @@ Future<void> enqueueEnrollmentAggregate(
     createdAt: nowMs,
   );
   await OutboxDao(txn).enqueue(entry);
+}
+
+/// Le matricule de l'année d'une inscription, composé ici : le serveur ne le
+/// rend pas dans son accusé, il ne descendrait qu'à la synchronisation
+/// suivante. `null` = pas composable, la valeur connue reste.
+Future<String?> annualMatriculationIn(
+  DatabaseExecutor txn, {
+  required String? classic,
+  required String? schoolLevelId,
+}) async {
+  if (classic == null || schoolLevelId == null) return null;
+  final rows = await txn.query(
+    'ref_school_levels',
+    columns: ['catalog_level_code'],
+    where: 'id = ?',
+    whereArgs: [schoolLevelId],
+    limit: 1,
+  );
+  if (rows.isEmpty) return null;
+  return AnnualMatriculationNumber.compose(
+    classic,
+    rows.first['catalog_level_code'] as String?,
+  );
 }

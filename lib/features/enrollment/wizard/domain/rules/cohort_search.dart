@@ -27,7 +27,8 @@ abstract final class CohortSearch {
     ];
   }
 
-  /// Chaque mot saisi commence un mot du nom, ou le matricule le contient.
+  /// Chaque mot saisi commence un mot du nom, ou un des deux matricules le
+  /// contient.
   static List<ReenrollmentCandidate> filter(
     List<ReenrollmentCandidate> pool,
     String query,
@@ -38,6 +39,7 @@ abstract final class CohortSearch {
     return [
       for (final c in pool)
         if (FirstEnrollmentText.startsWords(nameOf(c), q) ||
+            FirstEnrollmentText.fold(c.displayMatricule).contains(folded) ||
             FirstEnrollmentText.fold(c.matriculationNumber).contains(folded))
           c,
     ];

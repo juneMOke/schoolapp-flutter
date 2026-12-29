@@ -10,6 +10,10 @@ import 'package:school_app_flutter/core/money/money_bag.dart';
 class ReenrollmentCandidate extends Equatable {
   final String studentId;
   final String matriculationNumber;
+
+  /// Le matricule de l'an dernier (« GO-P5-000676 ») : à montrer, jamais à
+  /// envoyer.
+  final String? annualMatriculationNumber;
   final String firstName;
   final String lastName;
   final String? surname;
@@ -66,6 +70,7 @@ class ReenrollmentCandidate extends Equatable {
   const ReenrollmentCandidate({
     required this.studentId,
     required this.matriculationNumber,
+    this.annualMatriculationNumber,
     required this.firstName,
     required this.lastName,
     this.surname,
@@ -90,10 +95,14 @@ class ReenrollmentCandidate extends Equatable {
     this.previousEnrollmentId,
   });
 
+  String get displayMatricule =>
+      annualMatriculationNumber ?? matriculationNumber;
+
   @override
   List<Object?> get props => [
     studentId,
     matriculationNumber,
+    annualMatriculationNumber,
     firstName,
     lastName,
     surname,

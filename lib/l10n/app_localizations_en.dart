@@ -35869,6 +35869,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feSearchAction => 'Search';
 
   @override
+  String get feMatriculeExample => 'GO-26-0142';
+
+  @override
   String get feMoreCriteria => 'Student ID, enrollment period';
 
   @override
@@ -37046,13 +37049,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstDocsPickFile => 'Choose a file';
 
   @override
-  String asstReviewBornGender(
-    String gender,
-    String date,
-    String place,
-    String nationality,
-  ) {
-    return 'Born on $date in $place · $nationality';
+  String asstReviewBornAt(String gender, String date, String place) {
+    return 'Born on $date in $place';
+  }
+
+  @override
+  String asstReviewBornOn(String gender, String date) {
+    return 'Born on $date';
+  }
+
+  @override
+  String get asstReviewYearPassed => 'passed';
+
+  @override
+  String get asstReviewYearFailed => 'not passed';
+
+  @override
+  String asstPreviewGapsShort(int n) {
+    return '$n to complete';
   }
 
   @override
@@ -37915,6 +37929,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstSchoolingClear => 'Clear this choice';
 
   @override
+  String get asstSchoolingUnknownNote =>
+      'Not sure? Leave it empty: the file will simply be marked “to complete”.';
+
+  @override
   String get pdSchoolingLocked =>
       'Re-enrollment: the student was already at our school. Only the details of that year can be corrected here.';
 
@@ -38219,6 +38237,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guardianEmailExample => 'joseph.k@email.cd';
+
+  @override
+  String get guardianFirstNameExample => 'JOSEPH';
 
   @override
   String get guardianKinship => 'Relationship';

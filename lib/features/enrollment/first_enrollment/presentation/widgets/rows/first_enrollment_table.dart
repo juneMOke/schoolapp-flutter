@@ -81,6 +81,7 @@ class FirstEnrollmentTable extends StatelessWidget {
           withCheck: check != null,
           compact: compact,
           split: split,
+          withDraft: rows.any((r) => r.isDraft),
         );
         final headers = [
           if (check != null) '',
@@ -126,6 +127,11 @@ class FirstEnrollmentTable extends StatelessWidget {
       },
     );
   }
+
+  static Widget _spaced(Widget cell) => Padding(
+    padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
+    child: cell,
+  );
 
   EteeloColumnTableRow _row(
     BuildContext context,
@@ -173,31 +179,35 @@ class FirstEnrollmentTable extends StatelessWidget {
             child: FeMatricule(row: row),
           ),
         if (compact)
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              identity,
-              const SizedBox(height: AppSpacing.xs),
-              Padding(
-                padding: const EdgeInsetsDirectional.only(
-                  start: AppDimensions.feAvatar + AppSpacing.sm,
+          _spaced(
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                identity,
+                const SizedBox(height: AppSpacing.xs),
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(
+                    start: AppDimensions.feAvatar + AppSpacing.sm,
+                  ),
+                  child: Wrap(
+                    spacing: AppSpacing.sm,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      if (row.displayMatricule != null) FeMatricule(row: row),
+                      Text(classroom, style: AppTypography.bodySmall),
+                    ],
+                  ),
                 ),
-                child: Wrap(
-                  spacing: AppSpacing.sm,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    if (row.displayMatricule != null) FeMatricule(row: row),
-                    Text(classroom, style: AppTypography.bodySmall),
-                  ],
-                ),
-              ),
-            ],
+              ],
+            ),
           )
         else
           identity,
-        if (split) Text(classroom, maxLines: 2),
-        if (!compact) FeGuardian(row: row),
+        // Un peu d'air à droite : un nom long ne touche pas la pastille
+        // voisine.
+        if (split) _spaced(Text(classroom, maxLines: 2)),
+        if (!compact) _spaced(FeGuardian(row: row)),
         FeDossierCell(row: row, today: today, withGuardian: compact),
         Align(
           alignment: AlignmentDirectional.centerEnd,

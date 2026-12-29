@@ -39,6 +39,18 @@ void main() {
 
   test('R8 : le matricule, même en partie', () {
     expect(CohortSearch.filter(pool, '0676').single.studentId, 'a');
+    const annual = ReenrollmentCandidate(
+      studentId: 'd',
+      matriculationNumber: 'GO-2025-000700',
+      annualMatriculationNumber: 'GO-P5-000700',
+      firstName: 'Ruth',
+      lastName: 'MOKE',
+      gender: 'FEMALE',
+      dateOfBirth: '2015-01-01',
+    );
+    for (final q in ['go-p5-0007', '2025-000700']) {
+      expect(CohortSearch.filter([annual], q), [annual]);
+    }
   });
 
   test('moins de deux lettres : rien', () {

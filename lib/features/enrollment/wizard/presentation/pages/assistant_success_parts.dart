@@ -90,12 +90,14 @@ class AssistantDoneHero extends StatelessWidget {
                     Text(
                       name,
                       textAlign: TextAlign.center,
-                      style:
-                          (MediaQuery.sizeOf(context).width <
-                                      AppBreakpoints.detailCompactMax
-                                  ? AppTypography.headlineLarge
-                                  : AppTypography.displayMedium)
-                              .copyWith(color: onDark),
+                      style: AppTypography.serifTitle.copyWith(
+                        color: onDark,
+                        fontSize:
+                            MediaQuery.sizeOf(context).width <
+                                AppBreakpoints.detailCompactMax
+                            ? AppTypography.headlineLarge.fontSize
+                            : null,
+                      ),
                     ),
                     const SizedBox(height: AppSpacing.md),
                     Wrap(

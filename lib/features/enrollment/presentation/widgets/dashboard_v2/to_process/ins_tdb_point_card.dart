@@ -130,6 +130,24 @@ class InsTdbPointCard extends StatelessWidget {
         ],
       ),
     );
+    final tappable = Semantics(
+      button: true,
+      label: '$title. $detail',
+      excludeSemantics: true,
+      child: InkWell(
+        onTap: onTap,
+        child: Align(
+          alignment: Alignment.topCenter,
+          heightFactor: 1,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minHeight: AppDimensions.minTouchTarget,
+            ),
+            child: body,
+          ),
+        ),
+      ),
+    );
     return ResultsLift(
       radius: AppRadius.md.x,
       child: Material(
@@ -144,27 +162,16 @@ class InsTdbPointCard extends StatelessWidget {
         ),
         clipBehavior: Clip.antiAlias,
         child: Stack(
+          // La carte prend la hauteur de sa voisine : le survol la couvre toute.
+          fit: StackFit.passthrough,
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Semantics(
-                  button: true,
-                  label: '$title. $detail',
-                  excludeSemantics: true,
-                  child: InkWell(
-                    onTap: onTap,
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(
-                        minHeight: AppDimensions.minTouchTarget,
-                      ),
-                      child: body,
-                    ),
-                  ),
-                ),
-                ?footer,
-              ],
-            ),
+            if (footer case final footer?)
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [tappable, footer],
+              )
+            else
+              tappable,
             PositionedDirectional(
               start: 0,
               top: 0,

@@ -52,7 +52,7 @@ class InsTdbClassesTable extends StatelessWidget {
       for (final c in table.cycles)
         for (final k in c.classes) k.counts,
     ]);
-    final body = Column(
+    Widget body(InsTdbRowLayout layout) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _Header(layout: layout),
@@ -110,10 +110,12 @@ class InsTdbClassesTable extends StatelessWidget {
     );
     return LayoutBuilder(
       builder: (context, constraints) {
-        if (constraints.maxWidth >= layout.minWidth) return body;
+        if (constraints.maxWidth >= layout.minWidth) {
+          return body(layout.fitted(constraints.maxWidth));
+        }
         return SingleChildScrollView(
           scrollDirection: Axis.horizontal,
-          child: SizedBox(width: layout.minWidth, child: body),
+          child: SizedBox(width: layout.minWidth, child: body(layout)),
         );
       },
     );

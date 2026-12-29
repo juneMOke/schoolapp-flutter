@@ -269,7 +269,7 @@ class _ParentItemState extends State<ParentItem> {
           if (number != null)
             GuardianNumberedHeader(
               number: number,
-              parent: widget.parent,
+              value: value,
               isPrimary: widget.isPrimary,
               isEmergencyContact: widget.isEmergencyContact,
               isExpanded: widget.isExpanded,

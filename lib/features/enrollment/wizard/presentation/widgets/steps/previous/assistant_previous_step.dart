@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/domain/rules/assistant_validation.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_cubit.dart';
@@ -142,7 +144,12 @@ class _AssistantPreviousStepState extends State<AssistantPreviousStep> {
                           ],
                         ),
                       ),
-              PreviousSchooling.unknown => const SizedBox.shrink(),
+              PreviousSchooling.unknown => Text(
+                l10n.asstSchoolingUnknownNote,
+                style: AppTypography.bodySmall.copyWith(
+                  color: AppColors.textMuted,
+                ),
+              ),
             },
           ],
         );

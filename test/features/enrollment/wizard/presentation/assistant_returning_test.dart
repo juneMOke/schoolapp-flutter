@@ -464,6 +464,7 @@ void main() {
         const ReenrollmentCandidate(
           studentId: 'old',
           matriculationNumber: 'GO-25-0042',
+          annualMatriculationNumber: 'GO-P2-000042',
           firstName: 'Espérance',
           lastName: 'TSHIMANGA',
           surname: 'MBOMBO',
@@ -490,6 +491,8 @@ void main() {
       final t = lastTarget();
       expect(t.studentId, 'old');
       expect(t.enrollmentType, 'RE_ENROLLMENT');
+      // La clé reste le classique ; l'écran montre l'annuel.
+      expect(cubit.state.returning.attached?.shownMatricule, 'GO-P2-000042');
       expect(t.matriculationNumber, 'GO-25-0042');
       verify(
         () => port.discard(studentId: 's1', attachedStudentId: 'old'),

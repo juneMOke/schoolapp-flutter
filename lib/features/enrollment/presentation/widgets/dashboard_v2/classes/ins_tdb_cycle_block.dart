@@ -58,6 +58,23 @@ class InsTdbCycleBlock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    Widget name() {
+      final text = Text(
+        label,
+        style: AppTextStyles.bodyStrong.copyWith(
+          fontSize: layout.compact
+              ? AppDimensions.insTdbCellNumber
+              : AppDimensions.insTdbCycleLabel,
+          color: AppColors.bleuProfond,
+        ),
+      );
+      // Au téléphone en grand texte, un mot seul (« Maternelle ») rétrécit
+      // au lieu de se couper ; « Non affectés » passe à la ligne.
+      return layout.compact && !label.contains(' ')
+          ? FittedBox(fit: BoxFit.scaleDown, child: text)
+          : text;
+    }
+
     // Survol (M4) : la flèche glisse à côté du nom du cycle.
     Widget head(bool hovered) => Container(
       constraints: const BoxConstraints(
@@ -77,20 +94,12 @@ class InsTdbCycleBlock extends StatelessWidget {
         label: Row(
           children: [
             InsTdbChevron(open: open, visible: onToggle != null),
-            const SizedBox(width: AppSpacing.md),
+            SizedBox(width: layout.compact ? AppSpacing.sm : AppSpacing.md),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    label,
-                    style: AppTextStyles.bodyStrong.copyWith(
-                      fontSize: layout.compact
-                          ? AppDimensions.insTdbCellNumber
-                          : AppDimensions.insTdbCycleLabel,
-                      color: AppColors.bleuProfond,
-                    ),
-                  ),
+                  name(),
                   Text(
                     meta,
                     style: AppTextStyles.caption.copyWith(
@@ -100,7 +109,9 @@ class InsTdbCycleBlock extends StatelessWidget {
                 ],
               ),
             ),
-            if (onToggle != null) ...[
+            // La flèche du survol garde sa place : au téléphone, elle la
+            // prendrait au nom du cycle, coupé en plein mot.
+            if (onToggle != null && !layout.compact) ...[
               const SizedBox(width: AppSpacing.sm),
               EteeloRowArrow(hovered: hovered),
             ],
@@ -189,7 +200,7 @@ class InsTdbCycleBlock extends StatelessWidget {
     scaleMax: scale,
     leftColor: insTdbGirlsColor,
     rightColor: insTdbBoysColor,
-    compact: layout.compact,
+    compact: layout.smallMirror,
     semanticsLabel: l10n.insTdbMirrorA11y(
       formatCount(c.girls),
       formatCount(c.boys),

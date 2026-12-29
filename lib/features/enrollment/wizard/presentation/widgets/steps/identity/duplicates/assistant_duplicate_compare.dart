@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/helpers/phone_number_format.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
@@ -6,6 +7,14 @@ import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/
 import 'package:school_app_flutter/features/enrollment/wizard/domain/assistant_form.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/steps/assistant_date_field.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
+
+/// « NOM Prénom · numéro » de la copie locale, le numéro lu par groupes.
+String assistantGuardianLine(String? stored) =>
+    stored?.replaceAllMapped(
+      RegExp(r'\+\d{8,15}'),
+      (m) => PhoneNumberFormat.display(m[0]!),
+    ) ??
+    '—';
 
 /// R6 : « Dossier existant / Votre saisie », ligne à ligne.
 class AssistantDuplicateCompare extends StatelessWidget {
@@ -59,7 +68,7 @@ class AssistantDuplicateCompare extends StatelessWidget {
       (l10n.asstDupBorn, date(id.dateOfBirth), date(t.dateOfBirth)),
       (l10n.asstSex, sex(d?.gender), sex(t.gender)),
       (l10n.asstDupClass, [?d?.levelName, ?d?.levelGroupName].join(' · '), '—'),
-      (l10n.asstDupGuardian, d?.guardianLine ?? '—', '—'),
+      (l10n.asstDupGuardian, assistantGuardianLine(d?.guardianLine), '—'),
       (l10n.asstDupEnrolledOn, date(d?.enrollmentDate), '—'),
     ];
     // D6 : une valeur saisie identique au dossier existant est cochée.

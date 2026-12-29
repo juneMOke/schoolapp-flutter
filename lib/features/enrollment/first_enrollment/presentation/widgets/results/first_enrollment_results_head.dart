@@ -115,15 +115,15 @@ class FirstEnrollmentResultsHead extends StatelessWidget {
   String _count(AppLocalizations l10n) {
     final view = this.view;
     if (view == null) return l10n.feSearching;
-    final all = view.counts.of(FirstEnrollmentList.all);
-    // R16 : « 465 élèves sur 478 » — le total compte les désactivés masqués.
     final hidden = view.hiddenDeactivated;
     if (query.list == FirstEnrollmentList.all &&
         !query.hasCriteria &&
         hidden == 0) {
-      return l10n.feStudents(all);
+      return l10n.feStudents(view.counts.of(FirstEnrollmentList.all));
     }
-    return l10n.feMatchCount(view.matchCount, formatCount(all + hidden));
+    // « 34 élèves sur 478 » : le total est toute l'année, quels que soient les
+    // critères, désactivés masqués compris (R16).
+    return l10n.feMatchCount(view.matchCount, formatCount(view.perimeterCount));
   }
 
   String? _hint(AppLocalizations l10n) => switch (query.list) {

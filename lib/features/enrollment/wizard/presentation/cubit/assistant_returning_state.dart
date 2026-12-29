@@ -27,7 +27,12 @@ class AssistantAttachment extends Equatable {
   final ReturnPath path;
   final String studentId;
   final String displayName;
+
+  /// Le matricule classique : la clé, renvoyée au serveur.
   final String? matricule;
+
+  /// Celui qu'on montre : l'annuel, le classique à défaut.
+  final String? shownMatricule;
 
   /// `NEW_ENROLLMENT` / `RE_ENROLLMENT` du dossier écrit.
   final String enrollmentType;
@@ -45,9 +50,10 @@ class AssistantAttachment extends Equatable {
     required this.displayName,
     required this.enrollmentType,
     this.matricule,
+    String? shownMatricule,
     this.enrollmentDate,
     this.filesDropped = false,
-  });
+  }) : shownMatricule = shownMatricule ?? matricule;
 
   AssistantAttachment withFilesDropped() => AssistantAttachment(
     path: path,
@@ -55,6 +61,7 @@ class AssistantAttachment extends Equatable {
     displayName: displayName,
     enrollmentType: enrollmentType,
     matricule: matricule,
+    shownMatricule: shownMatricule,
     enrollmentDate: enrollmentDate,
     filesDropped: true,
   );
@@ -69,6 +76,7 @@ class AssistantAttachment extends Equatable {
     studentId,
     displayName,
     matricule,
+    shownMatricule,
     enrollmentType,
     enrollmentDate,
     filesDropped,

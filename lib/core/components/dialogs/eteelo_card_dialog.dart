@@ -37,6 +37,9 @@ class EteeloCardDialog extends StatelessWidget {
   /// Le titre sur plusieurs lignes au téléphone plutôt que coupé (opt-in).
   final int titleMaxLines;
 
+  /// Voir [EteeloDialogDarkHeader.titleStyle] ; le titre du socle sinon.
+  final TextStyle? titleStyle;
+
   /// Voir [EteeloDialogActions.spread] ; désactivé par défaut.
   final bool spreadActions;
 
@@ -55,6 +58,7 @@ class EteeloCardDialog extends StatelessWidget {
     this.leading,
     this.uppercaseEyebrow = true,
     this.titleMaxLines = 1,
+    this.titleStyle,
     this.spreadActions = false,
     this.headerBottom,
   });
@@ -78,6 +82,7 @@ class EteeloCardDialog extends StatelessWidget {
           leading: leading,
           uppercaseEyebrow: uppercaseEyebrow,
           titleMaxLines: titleMaxLines,
+          titleStyle: titleStyle,
           bottom: headerBottom,
           onClose: onClose ?? () => Navigator.of(context).pop(),
         ),

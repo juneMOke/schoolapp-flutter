@@ -5,6 +5,7 @@ import 'package:school_app_flutter/features/enrollment/data/dashboard_v2/enrollm
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_dashboard_v2/enrollment_overview.dart';
 import 'package:school_app_flutter/features/enrollment/domain/rules/dossier_completeness.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/helpers/dashboard_v2/ins_tdb_points.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard_v2/to_process/ins_tdb_point_card.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/dashboard_v2/to_process/ins_tdb_to_process_panel.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -87,6 +88,17 @@ void main() {
       });
     }
   }
+
+  testWidgets('le survol couvre toute la carte, plus haute que son texte', (
+    tester,
+  ) async {
+    await _pump(tester, size: const Size(1440, 900));
+    final card = find.byWidgetPredicate(
+      (w) => w is InsTdbPointCard && w.title == '15 élèves sans tuteur',
+    );
+    final ink = find.descendant(of: card, matching: find.byType(InkWell));
+    expect(tester.getSize(ink).height, tester.getSize(card).height);
+  });
 
   testWidgets('six points, dans l’ordre, avec les textes de la spec', (
     tester,

@@ -90,7 +90,7 @@ class AssistantCohortAttached extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.xs),
         Text(
-          [a.displayName, ?a.matricule].join(' · '),
+          [a.displayName, ?a.shownMatricule].join(' · '),
           style: AppTypography.bodyMedium.copyWith(
             color: AppColors.textPrimary,
           ),

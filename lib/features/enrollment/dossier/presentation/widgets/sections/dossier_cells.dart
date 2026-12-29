@@ -8,6 +8,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/helpers/dossier_dimensions.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/helpers/dossier_layout.dart';
 import 'package:school_app_flutter/features/enrollment/dossier/presentation/helpers/dossier_look.dart';
+import 'package:school_app_flutter/features/enrollment/dossier/presentation/helpers/dossier_text.dart';
 
 /// Une case en lecture (`PdCell`) : libellé, valeur. [missing] dit
 /// « À compléter » en ocre au lieu de « — » (R4).
@@ -58,10 +59,9 @@ class _Cell extends StatelessWidget {
       const SizedBox(height: AppSpacing.xs),
       Text(
         cell.value,
-        style: AppTypography.bodyLarge.copyWith(
-          fontWeight: FontWeight.w600,
-          color: cell.missing ? AppColors.warningInk : AppColors.textPrimary,
-        ),
+        style: cell.missing
+            ? PdText.value.copyWith(color: AppColors.warningInk)
+            : PdText.value,
       ),
     ],
   );

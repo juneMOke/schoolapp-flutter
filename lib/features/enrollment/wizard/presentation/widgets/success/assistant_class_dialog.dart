@@ -142,6 +142,7 @@ class _AssistantClassDialogState extends State<AssistantClassDialog> {
     final boys = countOf(OfflineGender.male, 'MALE');
     final count = newIn ? all.length + 1 : all.length;
     return EteeloCardDialog(
+      titleStyle: AppTypography.serifDialogTitle,
       eyebrow: widget.eyebrow,
       uppercaseEyebrow: false,
       title: widget.title,

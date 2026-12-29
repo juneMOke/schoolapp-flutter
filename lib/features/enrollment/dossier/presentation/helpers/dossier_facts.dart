@@ -57,7 +57,6 @@ class DossierFacts {
       }
     }
     final ctxYear = year?.academicYear;
-    final site = school?.municipality ?? school?.city;
     return DossierFacts._(
       view: view,
       today: today,
@@ -69,9 +68,7 @@ class DossierFacts {
       yearName: ctxYear != null && ctxYear.id == enrollment.academicYearId
           ? ctxYear.name
           : null,
-      schoolLabel: school == null
-          ? null
-          : [school.name, ?site].where((p) => p.trim().isNotEmpty).join(' · '),
+      schoolLabel: school?.nameWithSite,
     );
   }
 

@@ -55,6 +55,27 @@ void main() {
     await h.dispose(tester);
   });
 
+  testWidgets('« Ajouter un tuteur » amène la section dépliée en haut', (
+    tester,
+  ) async {
+    final h = DossierEditHarness(benedicte());
+    await h.pump(tester, window: const Size(1440, 1100));
+    final shortcut = find.descendant(
+      of: find.byType(DossierTodoBox),
+      matching: find.text('Ajouter un tuteur'),
+    );
+    await tester.ensureVisible(shortcut);
+    await tester.tap(shortcut);
+    await DossierEditHarness.settle(tester);
+    expect(find.byType(DossierGuardiansForm), findsOneWidget);
+    // Fermée, la page était trop courte pour l'y amener.
+    expect(
+      tester.getTopLeft(find.byType(DossierGuardiansForm)).dy,
+      lessThan(200),
+    );
+    await h.dispose(tester);
+  });
+
   testWidgets('« Enregistrer » écrit la section seule, la referme et le dit', (
     tester,
   ) async {

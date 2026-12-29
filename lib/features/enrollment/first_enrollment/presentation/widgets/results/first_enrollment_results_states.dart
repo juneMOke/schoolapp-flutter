@@ -39,6 +39,7 @@ class FirstEnrollmentEmpty extends StatelessWidget {
               label: l10n.feNewEnrollment,
               icon: Icons.person_add_alt_1_outlined,
               onPressed: create,
+              fullWidth: false,
             ),
     );
   }
@@ -72,6 +73,7 @@ class FirstEnrollmentNoMatch extends StatelessWidget {
       label: l10n.feClearCriteria,
       icon: Icons.filter_alt_off_outlined,
       onPressed: () => onQuery(clearedQuery(query)),
+      fullWidth: false,
     );
     return EteeloEmptyResult(
       label: l10n.feNoMatchTitle,
@@ -84,6 +86,7 @@ class FirstEnrollmentNoMatch extends StatelessWidget {
               label: l10n.feEnrollThis,
               icon: Icons.person_add_alt_1_outlined,
               onPressed: enroll,
+              fullWidth: false,
             )
           : clear,
       secondaryAction: _identity && enroll != null ? clear : null,

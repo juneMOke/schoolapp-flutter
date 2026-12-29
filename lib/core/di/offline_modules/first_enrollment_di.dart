@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:school_app_flutter/core/helpers/school_time.dart';
+import 'package:school_app_flutter/core/offline/pull_completion_bus.dart';
 import 'package:school_app_flutter/features/enrollment/domain/repositories/former_student_source_reader.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/data/first_enrollment_documents_api.dart';
 import 'package:school_app_flutter/features/enrollment/first_enrollment/data/first_enrollment_documents_repository_impl.dart';
@@ -33,6 +34,7 @@ void registerFirstEnrollment(GetIt getIt) {
     () => FirstEnrollmentListCubit(
       getIt<LoadFirstEnrollmentUseCase>(),
       schoolToday: () => SchoolTime.today(DateTime.now()),
+      pulls: getIt<PullCompletionBus>().stream,
     ),
   );
 }

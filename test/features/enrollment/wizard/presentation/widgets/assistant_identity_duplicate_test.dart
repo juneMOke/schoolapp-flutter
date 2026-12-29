@@ -35,6 +35,8 @@ void main() {
     await tester.pump();
     await tester.pump();
     expect(h.cubit.state.current, AssistantScreen.schooling);
+    // Sans choix, la maquette rassure : rien n'oblige à savoir.
+    expect(find.textContaining('Vous ne savez pas ?'), findsOneWidget);
     // Laisse partir l'enregistrement différé du brouillon.
     await tester.pump(const Duration(seconds: 1));
     verify(

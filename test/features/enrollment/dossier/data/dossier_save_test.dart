@@ -96,6 +96,8 @@ void main() {
     registerFallbackValue(<String, dynamic>{});
   });
 
+  final calls = <String>[];
+
   setUp(() async {
     db = await openFullOfflineDb();
     await seedSyncedDossier(db);
@@ -115,7 +117,10 @@ void main() {
       signals: const DossierChangeSignals(),
       idGenerator: const IdGenerator(Uuid()),
       now: () => now,
+      flush: () async => calls.add('envoi'),
+      pullJournal: () async => calls.add('journal'),
     );
+    calls.clear();
   });
 
   tearDown(() => db.close());
@@ -126,6 +131,13 @@ void main() {
   Future<List<OutboxEntry>> outbox() async => [
     for (final r in await db.query(OutboxDao.table)) OutboxEntry.fromMap(r),
   ];
+
+  test('l\'envoi est suivi de la lecture du journal : la modification reste '
+      'dans l\'historique une fois reçue', () async {
+    await repository.save(_edit());
+    await pumpEventQueue();
+    expect(calls, ['envoi', 'journal']);
+  });
 
   test('enregistré sur place : statut gardé, PENDING_SYNC, une entrée '
       'outbox-enr avec firstSchooling et clientUpdatedAt', () async {

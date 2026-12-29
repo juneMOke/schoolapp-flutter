@@ -129,7 +129,8 @@ class _AssistantDuplicateCorrectionState
                     value: _gender,
                     onChanged: (g) => setState(() => _gender = g),
                   ),
-                  fullWidth: true,
+                  // À côté de la date (maquette 17).
+                  span: 2,
                 ),
               ],
             ),

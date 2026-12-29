@@ -63,6 +63,7 @@ class DossierLeaveDialog extends StatelessWidget {
     );
     return AssistantAlertEntrance(
       child: EteeloCardDialog(
+        titleStyle: AppTypography.serifDialogTitle,
         eyebrow: l10n.pdLeaveEyebrow,
         uppercaseEyebrow: false,
         maxWidth: PdDim.leaveDialogMaxWidth,

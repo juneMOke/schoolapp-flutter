@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/components/labels/field_requirement_tag.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -124,6 +125,7 @@ class _AssistantIdentityStepState extends State<AssistantIdentityStep> {
           children: [
             const AssistantReturningBox(),
             IdentityPhotoLayout(
+              reflowBelow: AppDimensions.asstPhotoReflowBelow,
               photo: PhotoSlot(
                 key: ValueKey(state.studentId),
                 studentId: state.studentId,
@@ -136,85 +138,89 @@ class _AssistantIdentityStepState extends State<AssistantIdentityStep> {
               ),
               // v2.2 : chaque champ dit « obligatoire » ou « facultatif ».
               fields: FieldRequirementTags(
-                child: WizardFieldsGrid(
-                  fields: [
-                    WizardGridField(
-                      EteeloTextInput(
-                        label: l10n.lastName,
-                        capitalization: EteeloTextCapitalization.upper,
-                        controller: _lastName,
-                        placeholder: l10n.asstPlaceholderLastName,
-                        required: true,
-                        autofocus: id.isBlank,
-                        errorText: err(
-                          AssistantIssue.lastName,
-                          l10n.asstMissingLastName,
-                        ),
-                        onChanged: (_) => _texts(),
-                      ),
-                    ),
-                    WizardGridField(
-                      EteeloTextInput(
-                        label: l10n.surname,
-                        capitalization: EteeloTextCapitalization.upper,
-                        controller: _surname,
-                        placeholder: l10n.asstPlaceholderSurname,
-                        required: true,
-                        errorText: err(
-                          AssistantIssue.surname,
-                          l10n.asstMissingSurname,
-                        ),
-                        onChanged: (_) => _texts(),
-                      ),
-                    ),
-                    WizardGridField(
-                      EteeloTextInput(
-                        label: l10n.firstName,
-                        capitalization: EteeloTextCapitalization.upper,
-                        controller: _firstName,
-                        placeholder: l10n.asstPlaceholderFirstName,
-                        onChanged: (_) => _texts(),
-                      ),
-                    ),
-                    WizardGridField(
-                      AssistantDateField(
-                        isoValue: id.dateOfBirth,
-                        requiredField: false,
-                        onChanged: (iso) => _cubit.updateIdentity(
-                          _id.copyWith(dateOfBirth: () => iso),
+                child: WizardFieldsGridScope(
+                  threeColumnMin: AppBreakpoints.asstFormGridThreeColMin,
+                  twoColumnMin: AppDimensions.asstPhotoReflowBelow,
+                  child: WizardFieldsGrid(
+                    fields: [
+                      WizardGridField(
+                        EteeloTextInput(
+                          label: l10n.lastName,
+                          capitalization: EteeloTextCapitalization.upper,
+                          controller: _lastName,
+                          placeholder: l10n.asstPlaceholderLastName,
+                          required: true,
+                          autofocus: id.isBlank,
+                          errorText: err(
+                            AssistantIssue.lastName,
+                            l10n.asstMissingLastName,
+                          ),
+                          onChanged: (_) => _texts(),
                         ),
                       ),
-                    ),
-                    WizardGridField(
-                      EteeloTextInput(
-                        label: l10n.birthPlace,
-                        controller: _birthPlace,
-                        placeholder: l10n.asstPlaceholderBirthPlace,
-                        onChanged: (_) => _texts(),
-                      ),
-                    ),
-                    WizardGridField(
-                      NationalityDropdownField(
-                        label: l10n.nationality,
-                        value: id.nationality,
-                        options: NationalityCatalog.withOptionalSelection(
-                          id.nationality,
-                        ),
-                        onChanged: (v) => _cubit.updateIdentity(
-                          _id.copyWith(nationality: () => v),
+                      WizardGridField(
+                        EteeloTextInput(
+                          label: l10n.surname,
+                          capitalization: EteeloTextCapitalization.upper,
+                          controller: _surname,
+                          placeholder: l10n.asstPlaceholderSurname,
+                          required: true,
+                          errorText: err(
+                            AssistantIssue.surname,
+                            l10n.asstMissingSurname,
+                          ),
+                          onChanged: (_) => _texts(),
                         ),
                       ),
-                    ),
-                    WizardGridField(
-                      AssistantGenderField(
-                        value: id.gender,
-                        onChanged: (g) => _cubit.updateIdentity(
-                          _id.copyWith(gender: () => g),
+                      WizardGridField(
+                        EteeloTextInput(
+                          label: l10n.firstName,
+                          capitalization: EteeloTextCapitalization.upper,
+                          controller: _firstName,
+                          placeholder: l10n.asstPlaceholderFirstName,
+                          onChanged: (_) => _texts(),
                         ),
                       ),
-                      fullWidth: true,
-                    ),
-                  ],
+                      WizardGridField(
+                        AssistantDateField(
+                          isoValue: id.dateOfBirth,
+                          requiredField: false,
+                          onChanged: (iso) => _cubit.updateIdentity(
+                            _id.copyWith(dateOfBirth: () => iso),
+                          ),
+                        ),
+                      ),
+                      WizardGridField(
+                        EteeloTextInput(
+                          label: l10n.birthPlace,
+                          controller: _birthPlace,
+                          placeholder: l10n.asstPlaceholderBirthPlace,
+                          onChanged: (_) => _texts(),
+                        ),
+                      ),
+                      WizardGridField(
+                        NationalityDropdownField(
+                          label: l10n.nationality,
+                          value: id.nationality,
+                          options: NationalityCatalog.withOptionalSelection(
+                            id.nationality,
+                          ),
+                          onChanged: (v) => _cubit.updateIdentity(
+                            _id.copyWith(nationality: () => v),
+                          ),
+                        ),
+                      ),
+                      WizardGridField(
+                        AssistantGenderField(
+                          value: id.gender,
+                          onChanged: (g) => _cubit.updateIdentity(
+                            _id.copyWith(gender: () => g),
+                          ),
+                        ),
+                        fullWidth: true,
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),

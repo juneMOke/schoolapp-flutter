@@ -36202,6 +36202,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get feSearchAction => 'Rechercher';
 
   @override
+  String get feMatriculeExample => 'GO-26-0142';
+
+  @override
   String get feMoreCriteria => 'Matricule, période d’inscription';
 
   @override
@@ -37386,18 +37389,34 @@ class AppLocalizationsFr extends AppLocalizations {
   String get asstDocsPickFile => 'Choisir un fichier';
 
   @override
-  String asstReviewBornGender(
-    String gender,
-    String date,
-    String place,
-    String nationality,
-  ) {
+  String asstReviewBornAt(String gender, String date, String place) {
     String _temp0 = intl.Intl.selectLogic(gender, {
       'MALE': 'Né',
       'FEMALE': 'Née',
       'other': 'Né(e)',
     });
-    return '$_temp0 le $date à $place · $nationality';
+    return '$_temp0 le $date à $place';
+  }
+
+  @override
+  String asstReviewBornOn(String gender, String date) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'MALE': 'Né',
+      'FEMALE': 'Née',
+      'other': 'Né(e)',
+    });
+    return '$_temp0 le $date';
+  }
+
+  @override
+  String get asstReviewYearPassed => 'réussie';
+
+  @override
+  String get asstReviewYearFailed => 'non réussie';
+
+  @override
+  String asstPreviewGapsShort(int n) {
+    return '$n à compléter';
   }
 
   @override
@@ -38277,6 +38296,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get asstSchoolingClear => 'Effacer ce choix';
 
   @override
+  String get asstSchoolingUnknownNote =>
+      'Vous ne savez pas ? Laissez vide : le dossier sera simplement « à compléter ».';
+
+  @override
   String get pdSchoolingLocked =>
       'Réinscription : l’élève était déjà dans notre école. Seuls les renseignements de son année se corrigent ici.';
 
@@ -38585,6 +38608,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get guardianEmailExample => 'joseph.k@email.cd';
+
+  @override
+  String get guardianFirstNameExample => 'JOSEPH';
 
   @override
   String get guardianKinship => 'Lien de parenté';

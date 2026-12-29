@@ -54,7 +54,8 @@ class EnrollmentDuplicateDao {
              s.surname AS surname, s.date_of_birth AS date_of_birth,
              es.suspended_at AS suspended_at,
              e.sync_status AS sync_status,
-             s.matriculation_number AS matriculation_number,
+             COALESCE(NULLIF(e.annual_matriculation_number, ''),
+                      s.matriculation_number) AS matriculation_number,
              s.gender AS gender, s.birth_place AS birth_place,
              (SELECT l.name FROM ref_school_levels l
                WHERE l.id = e.school_level_id) AS level_name,

@@ -204,13 +204,14 @@ class AssistantHarness {
     double textScale = 1,
     AssistantLaunch launch = const AssistantLaunch(),
     AuthBloc? sideMenu,
+    Stream<EnrollmentOfflineState> offlineStates = const Stream.empty(),
   }) async {
     // Les paliers se lisent sur l'écran (MediaQuery), pas sur la surface.
     tester.view.physicalSize = window * tester.view.devicePixelRatio;
     addTearDown(tester.view.resetPhysicalSize);
     whenListen(
       offline,
-      const Stream<EnrollmentOfflineState>.empty(),
+      offlineStates,
       initialState: const EnrollmentOfflineInitial(),
     );
     final unregister = registerInertStudentPhotoModule();

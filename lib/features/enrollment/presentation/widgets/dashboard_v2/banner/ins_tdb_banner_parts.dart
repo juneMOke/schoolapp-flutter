@@ -6,6 +6,7 @@ import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/core/formatters/count_format.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 
 /// « 468 élèves inscrits » : le nombre en sans-serif tabulaire (une donnée,
 /// pas un titre), l'unité en Lora, alignés sur la ligne de base.
@@ -46,7 +47,7 @@ class InsTdbHeadcount extends StatelessWidget {
         padding: const EdgeInsets.only(bottom: AppSpacing.xs),
         child: Text(
           unit,
-          style: AppTextStyles.totalAmountLora.copyWith(
+          style: AppTypography.serifTitle.copyWith(
             fontSize: compact
                 ? AppDimensions.enrollmentBannerUnitCompact
                 : AppDimensions.enrollmentBannerUnit,

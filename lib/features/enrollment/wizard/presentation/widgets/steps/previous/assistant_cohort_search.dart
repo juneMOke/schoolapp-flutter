@@ -128,7 +128,7 @@ class _CohortRow extends StatelessWidget {
         .map((p) => p[0].toUpperCase())
         .join();
     final line = [
-      c.matriculationNumber,
+      c.displayMatricule,
       ?c.previousSchoolLevelName,
       l10n.asstCohortBorn(AssistantDateField.display(c.dateOfBirth)),
     ].join(' · ');

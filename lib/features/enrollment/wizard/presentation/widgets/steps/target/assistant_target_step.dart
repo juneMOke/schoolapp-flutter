@@ -187,7 +187,7 @@ class AssistantTargetStep extends StatelessWidget {
         : l10n.asstTargetRecap(
             year,
             cycle.toLowerCase(),
-            total.map(MoneyFormat.format).join(' + '),
+            total.map(MoneyFormat.compact).join(' + '),
           );
   }
 }

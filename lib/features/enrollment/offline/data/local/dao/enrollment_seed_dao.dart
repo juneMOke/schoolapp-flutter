@@ -1,4 +1,5 @@
 import 'package:sqflite_common/sqlite_api.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/rules/annual_matriculation_number.dart';
 import 'package:school_app_flutter/core/offline/db_batching.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_ref_dao_support.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/sync/enrollment_pull_models.dart';
@@ -180,6 +181,7 @@ class EnrollmentSeedDao {
     SELECT
       rpys.*,
       rsl.name AS previous_level_name,
+      rsl.catalog_level_code AS previous_catalog_code,
       rslg.name AS previous_level_group_name,
       (SELECT name FROM ref_school LIMIT 1) AS current_school_name,
       (SELECT g.outcome FROM enrollment_outcome_gestures g
@@ -275,6 +277,10 @@ class EnrollmentSeedDao {
   ) => ReenrollmentCandidate(
     studentId: r['student_id'] as String,
     matriculationNumber: r['matriculation_number'] as String,
+    annualMatriculationNumber: AnnualMatriculationNumber.compose(
+      r['matriculation_number'] as String,
+      r['previous_catalog_code'] as String?,
+    ),
     firstName: r['first_name'] as String,
     lastName: r['last_name'] as String,
     surname: r['surname'] as String?,

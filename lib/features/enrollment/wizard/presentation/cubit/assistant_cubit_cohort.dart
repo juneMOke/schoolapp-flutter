@@ -57,6 +57,7 @@ mixin _AssistantCohortFlow on Cubit<AssistantState>, _AssistantReturningFlow {
             studentId: c.studentId,
             displayName: CohortSearch.nameOf(c),
             matricule: c.matriculationNumber,
+            shownMatricule: c.displayMatricule,
             enrollmentType: EnrollmentType.reEnrollment.apiValue,
           ),
         ),

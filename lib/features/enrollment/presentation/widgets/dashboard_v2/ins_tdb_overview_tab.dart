@@ -53,7 +53,9 @@ class _InsTdbOverviewTabState extends State<InsTdbOverviewTab> {
   Widget build(BuildContext context) {
     return BlocBuilder<EnrollmentOverviewCubit, EnrollmentOverviewState>(
       buildWhen: (p, c) =>
-          p.overview != c.overview || p.deviceDrafts != c.deviceDrafts,
+          p.overview != c.overview ||
+          p.firstLoad != c.firstLoad ||
+          p.deviceDrafts != c.deviceDrafts,
       builder: (context, state) {
         final overview = state.overview;
         if (overview == null) {

@@ -191,6 +191,7 @@ mixin _AssistantReturningFlow on Cubit<AssistantState> {
             displayName: c.displayName,
             matricule:
                 detail.student.matriculationNumber ?? c.matriculationNumber,
+            shownMatricule: detail.displayMatricule,
             enrollmentType: detail.enrollment.enrollmentType.apiValue,
             enrollmentDate: detail.enrollment.enrollmentDate,
           ),
@@ -296,6 +297,7 @@ mixin _AssistantReturningFlow on Cubit<AssistantState> {
         studentId: detail.student.id,
         displayName: name,
         matricule: detail.student.matriculationNumber,
+        shownMatricule: detail.displayMatricule,
         enrollmentType: EnrollmentType.reEnrollment.apiValue,
       );
     }
@@ -310,6 +312,7 @@ mixin _AssistantReturningFlow on Cubit<AssistantState> {
       studentId: detail.student.id,
       displayName: name,
       matricule: detail.student.matriculationNumber,
+      shownMatricule: detail.displayMatricule,
       enrollmentType: detail.enrollment.enrollmentType.apiValue,
       enrollmentDate: detail.enrollment.enrollmentDate,
     );

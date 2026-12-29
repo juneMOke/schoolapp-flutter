@@ -37,7 +37,18 @@ void main() {
       AppDimensions.feColCheck,
       null,
       AppDimensions.feColDossier,
-      AppDimensions.feColActions,
+      AppDimensions.feColActionsCompact,
     ]);
+  });
+
+  test('compact : un brouillon garde la place de « Reprendre »', () {
+    final w = FirstEnrollmentColumnWidths.of(
+      maxWidth: 640,
+      withCheck: true,
+      compact: true,
+      split: false,
+      withDraft: true,
+    );
+    expect(w.last, AppDimensions.feColActions);
   });
 }

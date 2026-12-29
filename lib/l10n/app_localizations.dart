@@ -53080,6 +53080,12 @@ abstract class AppLocalizations {
   /// **'Search'**
   String get feSearchAction;
 
+  /// No description provided for @feMatriculeExample.
+  ///
+  /// In en, this message translates to:
+  /// **'GO-26-0142'**
+  String get feMatriculeExample;
+
   /// No description provided for @feMoreCriteria.
   ///
   /// In en, this message translates to:
@@ -54981,16 +54987,35 @@ abstract class AppLocalizations {
   /// **'Choose a file'**
   String get asstDocsPickFile;
 
-  /// No description provided for @asstReviewBornGender.
+  /// No description provided for @asstReviewBornAt.
   ///
   /// In en, this message translates to:
-  /// **'Born on {date} in {place} · {nationality}'**
-  String asstReviewBornGender(
-    String gender,
-    String date,
-    String place,
-    String nationality,
-  );
+  /// **'Born on {date} in {place}'**
+  String asstReviewBornAt(String gender, String date, String place);
+
+  /// No description provided for @asstReviewBornOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Born on {date}'**
+  String asstReviewBornOn(String gender, String date);
+
+  /// No description provided for @asstReviewYearPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'passed'**
+  String get asstReviewYearPassed;
+
+  /// No description provided for @asstReviewYearFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'not passed'**
+  String get asstReviewYearFailed;
+
+  /// No description provided for @asstPreviewGapsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} to complete'**
+  String asstPreviewGapsShort(int n);
 
   /// No description provided for @asstReviewBirthLine.
   ///
@@ -56372,6 +56397,12 @@ abstract class AppLocalizations {
   /// **'Clear this choice'**
   String get asstSchoolingClear;
 
+  /// No description provided for @asstSchoolingUnknownNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure? Leave it empty: the file will simply be marked “to complete”.'**
+  String get asstSchoolingUnknownNote;
+
   /// No description provided for @pdSchoolingLocked.
   ///
   /// In en, this message translates to:
@@ -56917,6 +56948,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'joseph.k@email.cd'**
   String get guardianEmailExample;
+
+  /// No description provided for @guardianFirstNameExample.
+  ///
+  /// In en, this message translates to:
+  /// **'JOSEPH'**
+  String get guardianFirstNameExample;
 
   /// No description provided for @guardianKinship.
   ///

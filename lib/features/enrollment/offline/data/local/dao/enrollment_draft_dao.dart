@@ -541,6 +541,14 @@ class EnrollmentDraftDao {
             isUtc: true,
           ).toIso8601String();
 
+      // Un élève déjà connu de l'école (rattaché) lit tout de suite son
+      // matricule de l'année, même hors ligne.
+      final annual = await annualMatriculationIn(
+        txn,
+        classic: student.matriculationNumber,
+        schoolLevelId: enrollment.schoolLevelId,
+      );
+
       // Bascule élève + inscription.
       await txn.update(
         'students',
@@ -555,6 +563,7 @@ class EnrollmentDraftDao {
           'updated_at': nowMs,
           'status': ?finalStatus,
           'recorded_at': recordedAt,
+          'annual_matriculation_number': ?annual,
         },
         where: 'id = ?',
         whereArgs: [enrollmentId],

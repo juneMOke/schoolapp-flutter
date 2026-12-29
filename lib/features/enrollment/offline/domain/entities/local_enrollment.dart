@@ -14,6 +14,10 @@ class LocalEnrollment extends Equatable {
   final String? schoolLevelGroupId;
   final String enrollmentDate;
   final String? enrollmentCode;
+
+  /// Le matricule de l'élève pour CETTE année (« GO-M1-000014 »), `null` tant
+  /// que le serveur n'a rien accusé ou quand le niveau est hors catalogue.
+  final String? annualMatriculationNumber;
   final String? previousSchoolName;
   final String? previousAcademicYear;
   final String? previousSchoolLevelGroup;
@@ -60,6 +64,7 @@ class LocalEnrollment extends Equatable {
     this.schoolLevelGroupId,
     required this.enrollmentDate,
     this.enrollmentCode,
+    this.annualMatriculationNumber,
     this.previousSchoolName,
     this.previousAcademicYear,
     this.previousSchoolLevelGroup,
@@ -90,6 +95,7 @@ class LocalEnrollment extends Equatable {
     schoolLevelGroupId,
     enrollmentDate,
     enrollmentCode,
+    annualMatriculationNumber,
     previousSchoolName,
     previousAcademicYear,
     previousSchoolLevelGroup,

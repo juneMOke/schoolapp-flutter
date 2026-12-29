@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/et_resize.dart';
 import 'package:school_app_flutter/features/enrollment/wizard/presentation/widgets/preview/assistant_dark_surface.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
@@ -136,6 +137,7 @@ class _AssistantPreviewBannerState extends State<AssistantPreviewBanner> {
     final l10n = texts.l10n;
     final reduce = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
     final remaining = texts.preview.remaining;
+    final gaps = texts.preview.gaps.length;
     return AssistantDarkSurface(
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.md,
@@ -177,29 +179,32 @@ class _AssistantPreviewBannerState extends State<AssistantPreviewBanner> {
                             ),
                           ),
                           const SizedBox(height: AppSpacing.xs / 2),
-                          AssistantPreviewLevelChip(levelName: texts.levelName),
+                          Wrap(
+                            spacing: AppSpacing.sm,
+                            runSpacing: AppSpacing.xs / 2,
+                            children: [
+                              AssistantPreviewLevelChip(
+                                levelName: texts.levelName,
+                              ),
+                              if (remaining > 0)
+                                _VerdictPill(
+                                  text: l10n.asstPreviewRemainingShort(
+                                    remaining,
+                                  ),
+                                  fill: AppColors.asstVerdictRemaining,
+                                  ink: AppColors.error,
+                                )
+                              else if (gaps > 0)
+                                _VerdictPill(
+                                  text: l10n.asstPreviewGapsShort(gaps),
+                                  fill: AppColors.asstVerdictConfirmable,
+                                  ink: AppColors.warningInk,
+                                ),
+                            ],
+                          ),
                         ],
                       ),
                     ),
-                    const SizedBox(width: AppSpacing.sm),
-                    if (remaining > 0)
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: AppSpacing.sm,
-                          vertical: AppSpacing.xs / 2,
-                        ),
-                        decoration: const BoxDecoration(
-                          color: AppColors.asstVerdictRemaining,
-                          borderRadius: AppRadius.brPill,
-                        ),
-                        child: Text(
-                          l10n.asstPreviewRemainingShort(remaining),
-                          style: AppTypography.labelSmall.copyWith(
-                            color: AppColors.error,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
                     const SizedBox(width: AppSpacing.xs),
                     AnimatedRotation(
                       turns: _open ? 0.5 : 0,
@@ -214,9 +219,8 @@ class _AssistantPreviewBannerState extends State<AssistantPreviewBanner> {
               ),
             ),
           ),
-          AnimatedSize(
-            duration: reduce ? Duration.zero : AppMotion.fast,
-            alignment: Alignment.topCenter,
+          EtResize(
+            duration: AppMotion.fast,
             child: _open
                 ? Padding(
                     padding: const EdgeInsets.only(
@@ -238,4 +242,33 @@ class _AssistantPreviewBannerState extends State<AssistantPreviewBanner> {
       ),
     );
   }
+}
+
+/// « 2 requis » / « 1 à compléter », à côté de la classe (maquette 360).
+class _VerdictPill extends StatelessWidget {
+  final String text;
+  final Color fill;
+  final Color ink;
+
+  const _VerdictPill({
+    required this.text,
+    required this.fill,
+    required this.ink,
+  });
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(
+      horizontal: AppSpacing.sm,
+      vertical: AppSpacing.xs / 2,
+    ),
+    decoration: BoxDecoration(color: fill, borderRadius: AppRadius.brPill),
+    child: Text(
+      text,
+      style: AppTypography.labelSmall.copyWith(
+        color: ink,
+        fontWeight: FontWeight.w700,
+      ),
+    ),
+  );
 }
