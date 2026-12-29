@@ -17,7 +17,8 @@ compare l'écran, la base et les captures à ce qui est attendu.
 Scène ouverte, écrire le nom d'un scénario dans `jouer` (à côté des rapports) le
 rejoue aussitôt, relu sur le disque. `TNRA_AVANT` (facultatif) désigne
 l'exécutable d'une version précédente, compilée à part avec la même adresse de
-serveur : le scénario de mise à jour (SE17) en a besoin.
+serveur : le scénario de mise à jour (SE17) en a besoin, ceux d'Agenda (DR5, DR6)
+aussi, avec `TNRA_V1` pour la version en service.
 
 - **Isolé** : base `schoolapp_tnra` recréée à chaque passage, ports 8090 et
   8798, installation neuve, aucun WhatsApp ni SMS. La recette n'est pas touchée.

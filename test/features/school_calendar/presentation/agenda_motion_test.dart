@@ -8,7 +8,6 @@ import 'package:school_app_flutter/features/school_calendar/presentation/widgets
 import '../../../helpers/capture_bench.dart';
 import 'calendar_2026_fixture.dart';
 import 'calendar_year_host.dart';
-import 'fake_calendar_repository.dart';
 
 /// Le mouvement d'Agenda (specs §6.2) : ce qui bouge, combien de temps, et
 /// rien quand l'appareil réduit les animations.
