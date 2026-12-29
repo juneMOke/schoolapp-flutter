@@ -5,7 +5,7 @@ import os
 import time
 from datetime import date
 
-from scenarios.agenda.annee import ANNEE, SUIVANT, _effacer_ailleurs, _evenement, _saisir
+from scenarios.agenda.annee import ANNEE, SUIVANT, _effacer_ailleurs, _evenement, _refaire_brouillon, _saisir
 from scenarios.agenda.gestes import (CALENDRIERS, HORAIRE, api, attend_base, calendrier, classe, couper_reseau, lit, montre, ouvrir,
                                      rendre_reseau, scene, tout_parti)
 from scenarios.agenda.horaire import C7, JOURS, HEURES, abandonner, cases, noms, point, possible
@@ -44,18 +44,20 @@ def _agenda(a, jour, nature, titre):
 
 
 def _pose(a, matiere):
-    """« Créer l'emploi du temps » de la 7e CTEB C, puis un cours sur un créneau libre."""
+    """Un cours de plus sur un créneau libre de la 7e CTEB C ; rend le brouillon attendu.
+    La classe est vierge, ou déjà publiée par un scénario précédent."""
+    publiees = noms(cases(a, C7))
     ouvrir(a, HORAIRE, C7, classe=classe(C7))
     a.format((1440, 2300))
     a.charge()
-    a.toucher("Créer l'emploi du temps")
+    a.toucher("Modifier" if publiees else "Créer l'emploi du temps")
     montre(a, "Cours à placer")
-    ou = possible(a, C7, matiere, [(j, h) for h in HEURES for j in JOURS])[0]
+    ou = possible(a, C7, matiere, [(j, h) for h in HEURES for j in JOURS if (j, h) not in publiees])[0]
     a.toucher_point(*point(a, *ou))
     montre(a, "Choisissez le cours à placer")
     a.toucher(matiere, -1)
     a.ne_voit_plus("Choisissez le cours à placer")
-    return ou
+    return {**publiees, ou: matiere}
 
 
 def _dr5(nom):
@@ -69,7 +71,7 @@ def _dr5(nom):
         couper_reseau(a)
         try:
             _agenda(a, date(2027, 2, 12), "Vie de l'école", titre)
-            ou = _pose(a, "Français")
+            attendu = _pose(a, "Français")
             partis = _evenement(a, ANNEE, titre), cases(a, C7, "DRAFT")
             a.verifie(partis[0] == "0" and not partis[1], f"Hors ligne, rien ne devait partir : {partis}")
             attente = a.session()["attente"]
@@ -88,7 +90,7 @@ def _dr5(nom):
         finally:
             rendre_reseau(a)
         attend_base(a, lambda: _evenement(a, ANNEE, titre), "1", "l'événement en attente", 120)
-        attend_base(a, lambda: noms(cases(a, C7, "DRAFT")), {ou: "Français"}, "le brouillon en attente", 120)
+        attend_base(a, lambda: noms(cases(a, C7, "DRAFT")), attendu, "le brouillon en attente", 120)
         tout_parti(a)
     dr5.__name__ = f"dr5_{nom}"
     return dr5
@@ -103,7 +105,9 @@ if "v1" in VERSIONS:
     def dr6(a):
         appareil = f"dr6-{int(time.time())}"
         abandonner(a, C7)
-        _effacer_ailleurs(a, ANNEE, "TNRA DR6 Noël", "TNRA DR6 sortie")
+        _effacer_ailleurs(a, ANNEE, "TNRA DR6 Noël", "TNRA DR6 sortie", *(f"TNRA DR5 {nom}" for nom in VERSIONS))
+        if not calendrier(a, SUIVANT):  # supprimé par un essai précédent
+            _refaire_brouillon(a)
         _installe(a, appareil, VERSIONS["v1"])
         _tout_descendu(a)
         ouvrir(a, CALENDRIERS, annee=SUIVANT)
@@ -113,8 +117,8 @@ if "v1" in VERSIONS:
         _agenda(a, date(2027, 2, 12), "Vie de l'école", "TNRA DR6 sortie")
         attend_base(a, lambda: _evenement(a, ANNEE, "TNRA DR6 sortie"), "1", "l'événement de la version en service", 90)
         a.verifie(_evenement(a, ANNEE, "TNRA DR6 Noël") == "0", "L'examen de Noël devait être refusé.")
-        ou = _pose(a, "Français")
-        attend_base(a, lambda: noms(cases(a, C7, "DRAFT")), {ou: "Français"}, "le cours posé par la version en service", 90)
+        attendu = _pose(a, "Français")
+        attend_base(a, lambda: noms(cases(a, C7, "DRAFT")), attendu, "le cours posé par la version en service", 90)
         a.attendre(lambda: a.session()["attente"] == 0, "la file vide", 60)
 
         code, corps = api("DELETE", f"/calendar/calendars/{calendrier(a, SUIVANT)}?revision={calendrier(a, SUIVANT, 'revision')}")
