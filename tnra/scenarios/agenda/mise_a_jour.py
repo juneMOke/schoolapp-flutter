@@ -5,7 +5,7 @@ import os
 import time
 from datetime import date
 
-from scenarios.agenda.annee import ANNEE, SUIVANT, _evenement, _saisir
+from scenarios.agenda.annee import ANNEE, SUIVANT, _effacer_ailleurs, _evenement, _saisir
 from scenarios.agenda.gestes import (CALENDRIERS, HORAIRE, api, attend_base, calendrier, classe, couper_reseau, lit, montre, ouvrir,
                                      rendre_reseau, scene, tout_parti)
 from scenarios.agenda.horaire import C7, JOURS, HEURES, abandonner, cases, noms, point, possible
@@ -19,6 +19,21 @@ def _installe(a, nom, version):
     a.ecole = None
     a.connexion(QUI)
     a.charge()
+
+
+def _tout_descendu(a):
+    """Le calendrier et les classes sont sur l'appareil. Les versions d'avant, ouvertes
+    pendant la première synchronisation, disent « aucune classe » jusqu'à la visite suivante."""
+    a.aller(CALENDRIERS)
+    a.charge()
+
+    def la():
+        a.aller("/home")
+        a.aller(HORAIRE)
+        time.sleep(3)
+        vus = " ".join(a.textes())
+        return "Choisissez une classe" in vus or "CTEB" in vus
+    a.attendre(la, "les classes sur l'appareil", 120)
 
 
 def _agenda(a, jour, nature, titre):
@@ -48,17 +63,15 @@ def _dr5(nom):
     def dr5(a):
         titre, appareil = f"TNRA DR5 {nom}", f"dr5-{nom}-{int(time.time())}"
         abandonner(a, C7)
+        _effacer_ailleurs(a, ANNEE, titre)  # d'un essai précédent
         _installe(a, appareil, VERSIONS[nom])
-        for page in (CALENDRIERS, HORAIRE):  # tout descend avant la coupure
-            a.aller(page)
-            a.charge()
+        _tout_descendu(a)
         couper_reseau(a)
         try:
-            # `ouvrir` rétablit le relais : l'application, elle, se sait coupée.
             _agenda(a, date(2027, 2, 12), "Vie de l'école", titre)
             ou = _pose(a, "Français")
-            a.relais.debrancher()
-            a.verifie(_evenement(a, ANNEE, titre) == "0" and not cases(a, C7, "DRAFT"), "Hors ligne, rien ne devait partir.")
+            partis = _evenement(a, ANNEE, titre), cases(a, C7, "DRAFT")
+            a.verifie(partis[0] == "0" and not partis[1], f"Hors ligne, rien ne devait partir : {partis}")
             attente = a.session()["attente"]
             a.verifie(attente >= 2, f"{attente} envoi en attente avant la mise à jour")
 
@@ -90,7 +103,9 @@ if "v1" in VERSIONS:
     def dr6(a):
         appareil = f"dr6-{int(time.time())}"
         abandonner(a, C7)
+        _effacer_ailleurs(a, ANNEE, "TNRA DR6 Noël", "TNRA DR6 sortie")
         _installe(a, appareil, VERSIONS["v1"])
+        _tout_descendu(a)
         ouvrir(a, CALENDRIERS, annee=SUIVANT)
         montre(a, SUIVANT)
         # Un refus qu'elle ne connaît pas ne retient pas ce qui suit.

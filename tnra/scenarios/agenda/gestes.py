@@ -68,9 +68,9 @@ def exact(a, texte, delai=45):
 
 
 def ouvrir(a, page, attendu=None, format="poste", **question):
-    """La page relue depuis l'accueil, réseau rétabli."""
+    """La page relue depuis l'accueil, réseau rétabli sauf coupure demandée (`couper_reseau`)."""
     a.fermer()
-    if a.relais:
+    if a.relais and not getattr(a, "coupe", False):
         a.relais.retablir()
     a.format(format)
     a.aller("/home")
@@ -206,11 +206,13 @@ def prendre(a, dossier, page, image, *gestes, texte=1, fige=True, defile=0, tele
 
 def couper_reseau(a):
     """Hors ligne pour l'application aussi : le relais refuse, et le poste se dit sans réseau."""
+    a.coupe = True
     a.relais.debrancher()
     a.ordre("reseau", on=0)
 
 
 def rendre_reseau(a):
+    a.coupe = False
     a.relais.retablir()
     a.ordre("reseau", on=1)
 
