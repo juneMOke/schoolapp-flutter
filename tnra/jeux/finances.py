@@ -197,6 +197,10 @@ def liste():
         e["tuteur"] = (e["nom"], POSTS[e["numero"] % len(POSTS)], "Sarah" if mere else "Daniel", f"+24389{e['numero']:07}", mere)
         if e["numero"] == 114:
             e["tuteur"] = ("Banza", "Wembo", "Sarah", "+243845983765", True)
+    # Les maquettes montrent des matricules abrégés, sans matricule de l'année. Un élève qu'elles ne nomment pas porte
+    # le vrai format du serveur, d'où se compose l'annuel (GO-P5-000123).
+    e = next(e for e in eleves if e["niveau"] == "P5" and not e["nomme"])
+    e["matricule"] = f"GO-2026-{e['numero']:06}"
     assert len(eleves) == 478
     return eleves
 
@@ -206,7 +210,7 @@ def inscrire(qui, eleves, annee, code, parents=True):
     quand = a(OUVERTURE if annee == qui["annee"] else date(2025, 8, 3), "07:30")
     rangees = [(e["id"], ident(f"{code}/{annee}/{e['numero']}"), e["nom"].upper(), e["post"].upper(), e["prenom"].upper(),
                 "FEMALE" if e["genre"] == "F" else "MALE", str(date(2022 - CODES.index(e["niveau"]), 1 + e["numero"] % 12, 3 + e["numero"] % 25)),
-                *ici[e["niveau"]], f"{code}-26-{e['numero']:04}", f"INS-{code}-{annee[:4]}-{e['numero']:04}") for e in eleves]
+                *ici[e["niveau"]], e.get("matricule") or f"{code}-26-{e['numero']:04}", f"INS-{code}-{annee[:4]}-{e['numero']:04}") for e in eleves]
     tuteurs = [(ident(f"{code}/parent/{e['numero']}"), e["id"], e["tuteur"][2].upper(), e["tuteur"][0].upper(), e["tuteur"][1].upper(),
                 e["tuteur"][3], "MOTHER" if e["tuteur"][4] else "FATHER", f"PF-{code}-{e['numero']:04}") for e in eleves]
     suite = "" if not parents else f"""

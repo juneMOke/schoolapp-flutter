@@ -6,8 +6,8 @@ import time
 import uuid
 
 from scenarios import scenario
-from scenarios.finances.gestes import (AUJOURDHUI, CORRECTION, FRAIS, GUICHET, TDB, VERSEMENT, api, attendre_versement, bilan, compte, crayon, demander,
-                                       ecole, encaisser, jeu, lisse, lit, montre, nomme, ouvrir, reste, salle, table, toucher, valider,
+from scenarios.finances.gestes import (AUJOURDHUI, CORRECTION, FRAIS, GUICHET, TDB, VERSEMENT, annuel, api, attendre_versement, bilan, compte, crayon, demander,
+                                       ecole, encaisser, jeu, lisse, lit, montre, nomme, ouvrir, reste, salle, table, texte_pdf, toucher, valider,
                                        versements, vu)
 
 JOSUE, KANKU, KALALA = "Banza Kasongo Josué", "Kabongo Kanku Michel", "Kabongo Kalala Serge"
@@ -56,6 +56,27 @@ def en1(a):
     a.fermer()
     compte(a, JOSUE)
     montre(a, "160 $", "Toutes les échéances passées sont réglées.")
+
+
+@scenario("le ticket et le reçu portent le matricule de l'année, seul", "finances-encaisser", "caisse", ecrit=True, ordre=10.5)
+def en1b(a):
+    nom, numero, classique = annuel()
+    compte(a, nom)
+    montre(a, numero)
+    encaisser(a, nom, cocher=None)
+    toucher(a, "Frais de scolarité")
+    a.taper("5", champ=0)
+    valider(a, "5 $")
+    v, = attendre_versement(a, nom)
+    montre(a, re.compile(r"GO-RC-2627-\d{6}"))
+    montre(a, numero)     # l'aperçu du ticket s'ouvre seul
+    ticket = " ".join(lit(a))
+    a.verifie("Matricule" in ticket and classique not in ticket, f"Le ticket porte encore {classique}.")
+    _fermer(a)
+    recu = a.attendre(lambda: a.base(f"select coalesce(receipt_id::text, '') from payments where id = '{v['id']}'"), "le reçu scellé", 60)
+    code, pdf = api("GET", f"/editique/documents/{recu}")
+    a.verifie(code == 200, f"Le reçu scellé ne se relit pas : {code}")
+    a.verifie(numero in texte_pdf(pdf) and classique not in texte_pdf(pdf), f"Le reçu scellé ne porte pas {numero} seul.")
 
 
 @scenario("un frais en dollars payé en francs : arrondi à 500, au taux du jour", "finances-encaisser", "caisse", ecrit=True, ordre=11)

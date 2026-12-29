@@ -68,7 +68,6 @@ const _labels = TicketLabels(
   tillPhoneLabel: 'Tél. caisse :',
   studentLabel: 'Élève :',
   matriculationLabel: 'Matricule :',
-  annualMatriculationLabel: 'Mat. annuel :',
   classroomLabel: 'Classe :',
   amountReceivedLabel: 'Montant reçu',
   rateLabel: 'Taux',
@@ -1751,7 +1750,7 @@ void main() {
       );
       return built.fold(
         (f) => throw StateError('$f'),
-        (m) => m.annualMatriculationNumber,
+        (m) => m.matriculationNumber,
       );
     }
 
@@ -1792,7 +1791,7 @@ void main() {
       expect(await lu(), await lu());
     });
 
-    test('année inconnue sur le versement : aucun matricule annuel', () async {
+    test('année inconnue sur le versement : le classique', () async {
       await seedPayment();
       await seedInscription();
       await db.update(
@@ -1802,25 +1801,17 @@ void main() {
         whereArgs: ['p-1'],
       );
 
-      expect(await lu(), isNull);
+      expect(await lu(), 'MAT-0042');
     });
 
-    test('aucune inscription : le gabarit tait la ligne', () async {
+    test('niveau hors catalogue : le classique', () async {
       await seedPayment();
+      await seedInscription(annual: null);
 
-      final built = await repository.buildForPayment(
-        paymentId: 'p-1',
-        labels: _labels,
-      );
-      final lines = built.fold(
-        (f) => throw StateError('$f'),
-        (m) => TicketTextLayout.render(m),
-      );
-
-      expect(lines.any((l) => l.contains('Mat. annuel')), isFalse);
+      expect(await lu(), 'MAT-0042');
     });
 
-    test('le papier le porte sous le matricule classique', () async {
+    test('le papier ne porte que celui de l’année', () async {
       await seedPayment();
       await seedInscription();
 
@@ -1833,12 +1824,11 @@ void main() {
         (m) => TicketTextLayout.render(m),
       );
 
-      final classique = lines.indexWhere((l) => l.startsWith('Matricule :'));
-      final annuel = lines.indexWhere((l) => l.startsWith('Mat. annuel :'));
-
-      expect(classique, isNonNegative);
-      expect(annuel, classique + 1);
-      expect(lines[annuel], contains('CF-P4-000018'));
+      expect(
+        lines.where((l) => l.startsWith('Matricule :')).single,
+        contains('CF-P4-000018'),
+      );
+      expect(lines.any((l) => l.contains('MAT-0042')), isFalse);
     });
   });
 

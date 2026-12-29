@@ -68,6 +68,19 @@ void main() {
     );
   });
 
+  test('le classique se cherche encore, l’annuel affiché', () {
+    final rows = CashierSearch.matching([
+      s(
+        '5',
+        'MBALA',
+        'Eric',
+        matricule: 'GO-P1-000014',
+        classicMatricule: 'GO-2026-000014',
+      ),
+    ], const CashierQuery(text: 'go-2026-000014'));
+    expect(rows.single.matricule, 'GO-P1-000014');
+  });
+
   test('la liste n’apparaît qu’avec une classe ou un nom', () {
     expect(const CashierQuery(cycleId: 'primaire').showsList, isFalse);
     expect(const CashierQuery(levelId: 'l1').showsList, isTrue);

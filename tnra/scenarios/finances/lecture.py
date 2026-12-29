@@ -4,7 +4,8 @@ import re
 import time
 
 from scenarios import scenario
-from scenarios.finances.gestes import (FRAIS, GUICHET, JOURNAL, STATS, TDB, api, cache, compte, crayon, lit, montre, nomme, ouvrir, salle, toucher, vu)
+from scenarios.finances.gestes import (FRAIS, GUICHET, JOURNAL, STATS, TDB, annuel, api, cache, compte, crayon, lit, montre, nomme,
+                                       ouvrir, salle, texte_pdf, toucher, vu)
 
 PARTOUT = [(360, 740), (740, 360), (600, 960), (800, 1280), (960, 600), (1280, 800), (1440, 900), (1920, 1080)]
 
@@ -127,6 +128,10 @@ def gu1(a):
     ouvrir(a, GUICHET, "Encaisser un parent")
     a.taper("nsimba nathalie", champ=0)
     montre(a, "KAYEMBE NSIMBA")
+    # Le matricule de l'année s'affiche ; l'ancien, écrit sur les papiers d'avant, se cherche encore.
+    _, numero, classique = annuel()
+    a.taper(classique, champ=0)
+    montre(a, "1 élève trouvé", numero)
     a.taper("zzz", champ=0)
     montre(a, "Aucun élève ne correspond")
 
@@ -190,6 +195,21 @@ def fr2(a):
         a.attendre(lambda: len(a.relais.pdf) > combien, f"le PDF « {titre} »", 90)
         montre(a, titre)
         a.fermer()
+
+
+# ── Recouvrement ──
+@scenario("le Recouvrement donne le matricule de l'année, dans sa liste et son PDF, et trouve aussi l'ancien", "finances-recouvrement", "direction", ordre=28)
+def re1(a):
+    _, numero, classique = annuel()
+    question = "/finance-stats/recovery/students?feeCodes=TUITION&scope=SCHOOL&rule=FULLY_SETTLED&tab=ALL&size=10&q="
+    for cherche in (numero, classique):
+        code, vue = api("GET", question + cherche)
+        a.verifie(code == 200, f"La liste du recouvrement répond {code} : {vue}")
+        a.verifie([e["matriculationNumber"] for e in vue["content"]] == [numero], f"« {cherche} » : {vue['content']}")
+    code, pdf = api("GET", "/finance-stats/recovery/students.pdf?feeCodes=TUITION&scope=SCHOOL&rule=FULLY_SETTLED&tab=ALL")
+    a.verifie(code == 200, f"L'état du recouvrement répond {code}.")
+    imprime = texte_pdf(pdf)
+    a.verifie(numero in imprime and classique not in imprime, f"L'état du recouvrement ne porte pas {numero} seul.")
 
 
 # ── Droits ──
