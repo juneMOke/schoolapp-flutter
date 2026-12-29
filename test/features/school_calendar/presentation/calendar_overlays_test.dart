@@ -5,7 +5,6 @@ import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_element.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_scope_options.dart';
-import 'package:school_app_flutter/features/school_calendar/presentation/widgets/overlays/calendar_online_dialogs.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/overlays/element_detail_parts.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/overlays/element_detail_sheet.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/overlays/event_form_dialog.dart';
@@ -116,30 +115,6 @@ void main() {
     expect(find.text('Nature'), findsOneWidget);
     expect(find.text('Interrogations de la P2'), findsOneWidget);
     expect(find.textContaining('1 jour · '), findsOneWidget);
-  });
-
-  testWidgets('O3 : sans case cochée, « Dupliquer » est inactif', (
-    tester,
-  ) async {
-    await _pump(
-      tester,
-      const DuplicateCalendarDialog(
-        sourceYear: '2025-2026',
-        targetYear: '2026-2027',
-        eventCount: 3,
-        windowCount: 2,
-        targetFramework: FrameworkState.integrated,
-      ),
-    );
-    EteeloButton dup() => tester.widget<EteeloButton>(
-      find.widgetWithText(EteeloButton, 'Dupliquer'),
-    );
-    expect(dup().onPressed, isNotNull);
-    expect(find.textContaining('publiée par ETEELO'), findsOneWidget);
-    await tester.tap(find.text("Événements de l'école"));
-    await tester.tap(find.text("Fenêtres d'interrogations"));
-    await tester.pumpAndSettle();
-    expect(dup().onPressed, isNull);
   });
 
   testWidgets('O5 : bloquée sans cadre, avec le relais de l’année', (

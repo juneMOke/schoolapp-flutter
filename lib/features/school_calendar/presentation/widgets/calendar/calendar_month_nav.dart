@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_elevation.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/services/calendar_days.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/school_calendar_cubit.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/school_calendar_state.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/helpers/calendar_labels.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// ‹ « Juin 2026 » › dans son cadre (maquette `CalDetail`, `monthNav`) :
-/// boutons de 44 dp, inactifs aux bornes de l'année scolaire, et « Mois en
-/// cours » seulement dans l'année, quand on s'est éloigné du mois du jour.
-/// [expand] (téléphone) : toute la largeur, le mois au milieu.
+/// ‹ « Décembre 2026 » › dans son rail gris : flèches inactives aux bornes de
+/// l'année, « Aujourd'hui » seulement loin du mois du jour. [expand]
+/// (téléphone) : toute la largeur, le mois au milieu.
 class CalendarMonthNav extends StatelessWidget {
   final SchoolCalendarState state;
   final SchoolCalendarCubit cubit;
@@ -25,82 +25,102 @@ class CalendarMonthNav extends StatelessWidget {
     this.expand = false,
   });
 
+  static const _railInset =
+      (AppDimensions.minTouchTarget -
+          AppDimensions.agendaSegmentHeight -
+          2 * AppDimensions.agendaSegmentPad) /
+      2;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final calendar = state.calendar!;
     final month = state.month!;
-    final first = DateTime.utc(
-      calendar.startDate.year,
-      calendar.startDate.month,
-    );
-    final last = DateTime.utc(calendar.endDate.year, calendar.endDate.month);
+    final start = calendar.startDate;
+    final end = calendar.endDate;
     final today = CalendarDays.of(state.today);
-    final inYear = CalendarDays.within(
-      today,
-      calendar.startDate,
-      calendar.endDate,
-    );
-    final thisMonth = DateTime.utc(today.year, today.month);
-    final raw = MaterialLocalizations.of(context).formatMonthYear(month);
-    final label = Text(
-      raw.isEmpty ? raw : '${raw[0].toUpperCase()}${raw.substring(1)}',
-      textAlign: TextAlign.center,
-      style: AppTypography.titleSmall.copyWith(
-        color: AppColors.bleuProfond,
-        fontWeight: FontWeight.w700,
-      ),
-    );
-    return Container(
-      padding: const EdgeInsets.all(AppDimensions.calendarTabsPadding),
-      decoration: BoxDecoration(
-        color: AppColors.surfaceRaised,
-        borderRadius: const BorderRadius.all(
-          Radius.circular(AppDimensions.calendarTabsRadius),
+    final away =
+        CalendarDays.within(today, start, end) &&
+        month != DateTime.utc(today.year, today.month);
+    final label = Semantics(
+      liveRegion: true,
+      child: Text(
+        CalendarLabels.month(context, month),
+        textAlign: TextAlign.center,
+        style: AppTypography.titleSmall.copyWith(
+          color: AppColors.bleuProfond,
+          fontWeight: FontWeight.w700,
         ),
-        border: Border.all(color: AppColors.calendarTabsBorder),
       ),
-      child: Row(
-        mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
-        children: [
-          _NavButton(
-            icon: Icons.chevron_left_rounded,
-            tooltip: l10n.schoolCalendarPreviousMonth,
-            onPressed: month.isAfter(first) ? () => cubit.shiftMonth(-1) : null,
-          ),
-          if (expand)
-            Expanded(child: label)
-          else
-            ConstrainedBox(
-              constraints: const BoxConstraints(
-                minWidth: AppDimensions.calendarMonthNavLabelMinWidth,
+    );
+    return Stack(
+      children: [
+        const Positioned.fill(
+          top: _railInset,
+          bottom: _railInset,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: AppColors.agendaRail,
+              borderRadius: BorderRadius.all(
+                Radius.circular(AppDimensions.agendaSegmentRailRadius),
               ),
-              child: label,
             ),
-          _NavButton(
-            icon: Icons.chevron_right_rounded,
-            tooltip: l10n.schoolCalendarNextMonth,
-            onPressed: month.isBefore(last) ? () => cubit.shiftMonth(1) : null,
           ),
-          if (inYear && month != thisMonth) ...[
-            const SizedBox(width: AppSpacing.xs),
-            TextButton(
-              onPressed: cubit.showCurrentMonth,
-              child: Text(l10n.schoolCalendarCurrentMonth),
+        ),
+        Row(
+          mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
+          children: [
+            CalendarArrowButton(
+              icon: Icons.chevron_left_rounded,
+              tooltip: l10n.schoolCalendarPreviousMonth,
+              onPressed: month.isAfter(DateTime.utc(start.year, start.month))
+                  ? () => cubit.shiftMonth(-1)
+                  : null,
             ),
+            if (expand)
+              Expanded(child: label)
+            else
+              ConstrainedBox(
+                constraints: const BoxConstraints(
+                  minWidth: AppDimensions.agdYearNavLabelMin,
+                ),
+                child: label,
+              ),
+            CalendarArrowButton(
+              icon: Icons.chevron_right_rounded,
+              tooltip: l10n.schoolCalendarNextMonth,
+              onPressed: month.isBefore(DateTime.utc(end.year, end.month))
+                  ? () => cubit.shiftMonth(1)
+                  : null,
+            ),
+            if (away)
+              TextButton(
+                onPressed: cubit.showCurrentMonth,
+                style: TextButton.styleFrom(
+                  foregroundColor: AppColors.bleuArdoise,
+                  minimumSize: const Size(0, AppDimensions.minTouchTarget),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.md,
+                  ),
+                  textStyle: AppTypography.resultsBannerControl,
+                ),
+                child: Text(l10n.schoolCalendarToday),
+              ),
           ],
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
 
-class _NavButton extends StatelessWidget {
+/// Une flèche sur carré blanc de 34 dp, dans une cible de 48.
+class CalendarArrowButton extends StatelessWidget {
   final IconData icon;
   final String tooltip;
   final VoidCallback? onPressed;
 
-  const _NavButton({
+  const CalendarArrowButton({
+    super.key,
     required this.icon,
     required this.tooltip,
     required this.onPressed,
@@ -110,17 +130,23 @@ class _NavButton extends StatelessWidget {
   Widget build(BuildContext context) => IconButton(
     tooltip: tooltip,
     onPressed: onPressed,
-    icon: Icon(icon),
     style: IconButton.styleFrom(
-      fixedSize: const Size.square(AppDimensions.calendarMonthNavButton),
-      minimumSize: const Size.square(AppDimensions.calendarMonthNavButton),
-      backgroundColor: AppColors.calendarNavSurface,
-      disabledBackgroundColor: AppColors.calendarNavSurface,
-      foregroundColor: AppColors.textSecondary,
-      shape: const RoundedRectangleBorder(
-        borderRadius: AppRadius.brSm,
-        side: BorderSide(color: AppColors.calendarTabsBorder),
+      minimumSize: const Size.square(AppDimensions.minTouchTarget),
+      padding: EdgeInsets.zero,
+      foregroundColor: AppColors.bleuProfond,
+      disabledForegroundColor: AppColors.textMuted,
+    ),
+    icon: Container(
+      width: AppDimensions.agendaSegmentHeight,
+      height: AppDimensions.agendaSegmentHeight,
+      decoration: BoxDecoration(
+        color: onPressed == null
+            ? AppColors.agendaRail
+            : AppColors.surfaceRaised,
+        borderRadius: BorderRadius.circular(AppDimensions.agendaSegmentRadius),
+        boxShadow: onPressed == null ? null : AppElevation.shadowKpi,
       ),
+      child: Icon(icon, size: AppDimensions.agdYearDayMedallionIcon),
     ),
   );
 }

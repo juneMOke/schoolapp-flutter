@@ -37,12 +37,16 @@ class TeacherBooking extends Equatable {
   final String classroomId;
   final String classroomLabel;
 
+  /// La séance vient du brouillon de cette classe, pas de sa version publiée.
+  final bool isDraft;
+
   const TeacherBooking({
     required this.teacherId,
     required this.day,
     required this.range,
     required this.classroomId,
     required this.classroomLabel,
+    this.isDraft = false,
   });
 
   @override
@@ -52,6 +56,7 @@ class TeacherBooking extends Equatable {
     range,
     classroomId,
     classroomLabel,
+    isDraft,
   ];
 }
 

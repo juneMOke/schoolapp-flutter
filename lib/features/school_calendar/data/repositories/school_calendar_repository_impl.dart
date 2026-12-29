@@ -7,8 +7,12 @@ import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/core/offline/id_generator.dart';
 import 'package:school_app_flutter/core/offline/outbox_dao.dart';
 import 'package:school_app_flutter/core/offline/plan/sync_plan_keys.dart';
+import 'package:school_app_flutter/core/offline/pull_completion_bus.dart';
 import 'package:school_app_flutter/core/offline/pull_coordinator.dart';
+import 'package:school_app_flutter/core/offline/pull_failure.dart';
 import 'package:school_app_flutter/core/offline/sync_engine.dart';
+import 'package:school_app_flutter/core/offline/sync_meta_dao.dart';
+import 'package:school_app_flutter/core/offline/tombstone/tombstone_targets.dart';
 import 'package:school_app_flutter/features/school_calendar/data/local/calendar_event_dao.dart';
 import 'package:school_app_flutter/features/school_calendar/data/local/calendar_reference_dao.dart';
 import 'package:school_app_flutter/features/school_calendar/data/local/calendar_scope_options_dao.dart';
@@ -32,6 +36,7 @@ class SchoolCalendarRepositoryImpl implements SchoolCalendarRepository {
   final IdGenerator _ids;
   final PullCoordinator? _coordinator;
   final SyncEngine? _engine;
+  final PullCompletionBus? _pulls;
   final DateTime Function() _now;
 
   SchoolCalendarRepositoryImpl({
@@ -41,6 +46,7 @@ class SchoolCalendarRepositoryImpl implements SchoolCalendarRepository {
     required IdGenerator ids,
     PullCoordinator? coordinator,
     SyncEngine? engine,
+    PullCompletionBus? pulls,
     DateTime Function()? now,
   }) : _db = db,
        _reference = CalendarReferenceDao(db),
@@ -50,6 +56,7 @@ class SchoolCalendarRepositoryImpl implements SchoolCalendarRepository {
        _ids = ids,
        _coordinator = coordinator,
        _engine = engine,
+       _pulls = pulls,
        _now = now ?? DateTime.now;
 
   static const Set<String> resources = {
@@ -61,10 +68,49 @@ class SchoolCalendarRepositoryImpl implements SchoolCalendarRepository {
   String get _schoolId => _currentUser.schoolId ?? '';
 
   @override
+  Stream<void> get changes {
+    late final StreamController<void> controller;
+    StreamSubscription<Set<String>>? pulls;
+    void Function()? stopFlush;
+    void ping() {
+      if (!controller.isClosed) controller.add(null);
+    }
+
+    controller = StreamController<void>(
+      onListen: () {
+        pulls = _pulls?.stream
+            .where((r) => r.any(resources.contains))
+            .listen((_) => ping());
+        stopFlush = _engine?.addFlushCompleteListener(ping);
+      },
+      onCancel: () async {
+        stopFlush?.call();
+        await pulls?.cancel();
+      },
+    );
+    return controller.stream;
+  }
+
+  @override
   Future<CalendarLibrary> library() async => CalendarLibrary(
     calendars: await _reference.calendars(_schoolId),
     frameworks: await _reference.frameworks(_schoolId),
+    partial: await _isPartial(),
   );
+
+  /// Les calendriers sont là, mais leurs dates n'ont encore jamais fini de
+  /// descendre : ce que l'écran compte est incomplet, et il le dit.
+  Future<bool> _isPartial() async {
+    final meta = SyncMetaDao(_db);
+    Future<bool> pulled(String resource, {bool drafts = false}) async =>
+        await meta.getSyncedAt(
+          CalendarPullHandler.cursorKey(resource, _schoolId, drafts: drafts),
+        ) !=
+        null;
+    return !await pulled(kCalendarFrameworkResource) ||
+        !(await pulled(kCalendarEventsResource) ||
+            await pulled(kCalendarEventsResource, drafts: true));
+  }
 
   @override
   Future<List<SchoolEventRecord>> events(String calendarId) =>
@@ -149,9 +195,21 @@ class SchoolCalendarRepositoryImpl implements SchoolCalendarRepository {
       _events.takeSuperseded(calendarId);
 
   @override
-  Future<void> refresh() async {
+  Future<List<SchoolEventRecord>> orphanedRefusals() =>
+      _events.orphanedRefusals(_schoolId);
+
+  @override
+  Future<void> dismissOrphanedRefusals() =>
+      _events.dismissOrphanedRefusals(_schoolId);
+
+  @override
+  Future<Failure?> refresh() async {
     final coordinator = _coordinator;
-    if (coordinator != null) await coordinator.pullSubset(resources);
+    if (coordinator == null) return null;
+    final report = await coordinator.pullSubset(resources);
+    // Sauté : plus de session utilisable.
+    if (!report.offline && report.skipped) return const AuthFailure();
+    return pullFailure(report, resource: kCalendarCalendarsResource);
   }
 
   @override
@@ -163,17 +221,20 @@ class SchoolCalendarRepositoryImpl implements SchoolCalendarRepository {
   );
 
   @override
-  Future<Either<Failure, SchoolCalendar>> create(String yearLabel) =>
-      _keep(_online.create(id: _ids.newId(), yearLabel: yearLabel));
+  Future<Either<Failure, SchoolCalendar>> create(
+    String yearLabel, {
+    String? id,
+  }) => _keep(_online.create(id: id ?? _ids.newId(), yearLabel: yearLabel));
 
   @override
   Future<Either<Failure, SchoolCalendar>> duplicate({
     required SchoolCalendar source,
     required List<CalendarNature> natures,
+    String? targetId,
   }) => _keep(
     _online.duplicate(
       sourceId: source.id,
-      targetId: _ids.newId(),
+      targetId: targetId ?? _ids.newId(),
       natures: natures,
     ),
   );
@@ -199,6 +260,30 @@ class SchoolCalendarRepositoryImpl implements SchoolCalendarRepository {
   }
 
   @override
+  Future<Either<Failure, Unit>> deleteDraft(SchoolCalendar draft) async {
+    final result = await _online.deleteDraft(
+      id: draft.id,
+      revision: draft.revision,
+    );
+    if (result.isRight()) {
+      await _tryLocal(
+        () => _db.transaction((txn) async {
+          // Un geste en attente reste : son refus sera montré.
+          await txn.rawDelete(kDeleteSyncedCalendarEventsSql, [draft.id]);
+          await txn.rawUpdate(kOrphanRefusedCalendarEventsSql, [draft.id]);
+          await txn.delete(
+            'school_calendars',
+            where: 'id = ?',
+            whereArgs: [draft.id],
+          );
+        }),
+      );
+      unawaited(refresh());
+    }
+    return result;
+  }
+
+  @override
   Future<Either<Failure, PrintableDocument>> frameworkDocument(
     String yearLabel,
   ) => _online.frameworkDocument(yearLabel);
@@ -211,17 +296,27 @@ class SchoolCalendarRepositoryImpl implements SchoolCalendarRepository {
     final result = await call;
     final calendar = result.toOption().toNullable();
     if (calendar != null && _schoolId.isNotEmpty) {
-      await _db.insert(
-        'school_calendars',
-        CalendarReferenceDao.calendarRow(
-          calendar,
-          schoolId: _schoolId,
-          nowMs: _now().millisecondsSinceEpoch,
+      await _tryLocal(
+        () => _db.insert(
+          'school_calendars',
+          CalendarReferenceDao.calendarRow(
+            calendar,
+            schoolId: _schoolId,
+            nowMs: _now().millisecondsSinceEpoch,
+          ),
+          conflictAlgorithm: ConflictAlgorithm.replace,
         ),
-        conflictAlgorithm: ConflictAlgorithm.replace,
       );
       unawaited(refresh());
     }
     return result;
+  }
+
+  /// La copie locale d'un geste que le serveur a déjà fait : si elle échoue, le
+  /// geste reste un succès et le tirage qui suit la refera.
+  static Future<void> _tryLocal(Future<void> Function() write) async {
+    try {
+      await write();
+    } catch (_) {}
   }
 }

@@ -19,10 +19,13 @@ RAPPORTS = DONNEES / "rapports"
 GARDES = 10
 
 
-def charger():
-    # Un dossier par module de l'application.
+def charger(args=()):
+    # Un dossier par module de l'application. Avec --module, lui seul : un autre
+    # module peut lire dans l'environnement un état qui n'est pas le sien.
+    modules = [a.removeprefix("--module=") for a in args if a.startswith("--module=")]
     for f in sorted((Path(__file__).parent / "scenarios").glob("[a-z]*/[a-z]*.py")):
-        importlib.import_module(f"scenarios.{f.parent.name}.{f.stem}")
+        if not modules or f.parent.name in modules:
+            importlib.import_module(f"scenarios.{f.parent.name}.{f.stem}")
     # Les scénarios qui écrivent passent en dernier : les autres lisent la base
     # telle qu'elle est livrée. Ceux-là se suivent module
     # par module. Puis par école, pour se connecter moins souvent.
@@ -140,7 +143,7 @@ def explorer(appli, args):
         try:
             global SCENARIOS
             from scenarios import SCENARIOS
-            for s in choisir(charger(), [a for a in args if a.startswith("--module=")] + mots):
+            for s in choisir(charger(args), [a for a in args if a.startswith("--module=")] + mots):
                 r = jouer(appli, s)
                 print(f"{'✗' if r['probleme'] else '✓'} {s.nom} ({r['secondes']} s)\n{r['probleme'] or ''}", flush=True)
         except Exception:
@@ -149,7 +152,7 @@ def explorer(appli, args):
 
 
 def main(args):
-    scenarios = choisir(charger(), args)
+    scenarios = choisir(charger(args), args)
     if "--accepter" in args:
         return accepter([a for a in args if not a.startswith("--")])
     if "--liste" in args:

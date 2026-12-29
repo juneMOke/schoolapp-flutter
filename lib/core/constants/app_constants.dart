@@ -1309,7 +1309,11 @@ class AppConstants {
   // `classroom_year_snapshots` ; `placement`, `placed_at`, matricule annuel et
   // `movement_id` du membre, `movement_id` du transfert, `teacher_sex` de la
   // classe. Classes et membres se re-tirent en entier. Palier d'école.
-  static const int offlineDbSchemaVersion = 217;
+  //
+  // v218 (2026-12-28) : Agenda & Horaires v2 — les calendriers et événements
+  // déjà envoyés se re-tirent en entier : une version antérieure ignorait la
+  // suppression d'un brouillon. Palier d'école.
+  static const int offlineDbSchemaVersion = 218;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.
@@ -2442,6 +2446,9 @@ class AppConstants {
   /// **POST** `{targetId, natures}` = dupliquer vers l'année suivante.
   static String calendarDuplicateEndpoint(String id) =>
       '$calendarCalendarsEndpoint/$id/duplicate';
+
+  /// **DELETE** `?revision=` = supprimer un brouillon jamais publié.
+  static String calendarEndpoint(String id) => '$calendarCalendarsEndpoint/$id';
 
   /// **POST** `{revision}` = publier.
   static String calendarPublishEndpoint(String id) =>

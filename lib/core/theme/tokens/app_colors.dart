@@ -964,11 +964,9 @@ class AppColors {
   /// Les voiles du bandeau : médaillon, tuiles, pastille du cadre.
   static const calendarBannerVeil = Color(0x1FFAFAF7);
   static const calendarBannerVeilBorder = Color(0x33FAFAF7);
-  static const calendarBannerTile = Color(0x17FAFAF7);
   static const calendarBannerTileBorder = Color(0x24FAFAF7);
   static const calendarBannerChip = Color(0x24FAFAF7);
   static const calendarBannerIcon = Color(0xFFF3E2C4);
-  static const calendarBannerTileLabel = Color(0xB3FAFAF7);
 
   /// Les pastilles de statut du bandeau : fond doux opaque.
   static const calendarLiveSoft = Color(0xFFEBF2ED);
@@ -982,35 +980,26 @@ class AppColors {
   /// La marque « à vérifier » d'une bande du mois.
   static const calendarVerifyDot = warning;
 
-  /// Les onglets de vue : crème, actif en terre cuite.
-  static const calendarTabsSurface = Color(0xFFF8F0E5);
-  static const calendarTabsBorder = calendarUpcomingBorder;
-  static const calendarTabsInk = calendarHeroEnd;
-  static const calendarTabsShadow = Color(0xCCB85C2C);
-
-  /// Les boutons de mois : fond crème, bord terre cuite pâle.
-  static const calendarNavSurface = calendarUpcomingMid;
-
   /// La grille du mois : bandeau des jours, week-end, hors mois, aujourd'hui,
   /// jour touché.
-  static const calendarMonthHeader = Color(0xFF965330);
+  static const calendarMonthHeader = terreCuite;
   static const calendarMonthHeaderWeekend = Color(0x9EFFFFFF);
   static const calendarMonthHeaderDivider = Color(0x1FFFFFFF);
-  static const calendarWeekendSurface = Color(0xFFF8F5F1);
+  static const calendarWeekendSurface = Color(0xFFFBFAF6);
   static const calendarOutOfMonthHatch = Color(0x0D8C8478);
-  static const calendarTodaySurface = Color(0x1FD9A24E);
+  static const calendarTodaySurface = Color(0xFFFBF5E9);
   static const calendarTodayRing = Color(0x80B85C2C);
 
-  /// Grille du mois renforcée (recette du 2026-11-21) : le trait entre deux
+  /// Grille du mois (maquette v2) : le trait entre deux
   /// jours, et le même trait redessiné par-dessus les bandes, voilé, pour
   /// que chaque jour reste une case distincte sous une période.
-  static const calendarMonthGridLine = borderStrong;
-  static const calendarMonthGridLineOverBand = Color(0x8CC9C3B0);
+  static const calendarMonthGridLine = Color(0xFFEFEDE7);
+  static const calendarMonthGridLineOverBand = Color(0x66D9D5C9);
 
   /// Le cadre d'aujourd'hui, dessiné au-dessus des bandes.
   static const calendarTodayRingStrong = terreCuite;
   static const calendarSelectedSurface = Color(0x141B4D6B);
-  static const calendarHover = Color(0x0FB85C2C);
+  static const calendarHover = Color(0xFFFCF3F0);
 
   /// La liste : en-tête de mois, compteur, ligne en cours, pastille.
   static const calendarListMonthInk = terreCuite;
@@ -1109,11 +1098,6 @@ class AppColors {
   /// Tranches à venir, hachurées.
   static const treasuryChartFutureFill = Color(0xFFFAF8F2);
   static const treasuryChartFutureHatch = Color(0xFFECE7DA);
-
-  /// Un jour sans cours dans l'emploi du temps (EDT §4.6 « jour fermé ») :
-  /// le fond et ses hachures.
-  static const timetableClosedDay = Color(0xFFF6F3EC);
-  static const timetableClosedHatch = Color(0xFFE4DDCD);
 
   // ── Emploi du temps par classe : fidélité à la maquette (EDT §4.6) ──
   /// L'aide du brouillon et la récréation : pastille ambre.
@@ -1772,6 +1756,48 @@ class AppColors {
   static const schoolBronzeSolid = Color(0xFF6E5432);
   static const schoolRoleInk = Color(0xFF6B4A2B);
   static const schoolRoleSoft = Color(0xFFF6F0E4);
+
+  /// L'ombre de l'onglet actif d'une bascule.
+  static const calendarTabsShadow = Color(0xCCB85C2C);
+
+  // Agenda & Horaires v2 : le bandeau commun aux trois écrans.
+  static const agendaHeroGlow = Color(0x6BB85C2B);
+  static const agendaHeroGlowEnd = Color(0x00B85C2B);
+  static const agendaHeroRule = Color(0x24FAFAF7);
+  static const agendaHeroTile = Color(0x14FFFFFF);
+  static const agendaHeroLead = Color(0x24FFFFFF);
+  static const agendaHeroLeadBorder = Color(0x8CD9A14A);
+  static const agendaHeroTrack = Color(0x29FFFFFF);
+  static const agendaHeroGold = Color(0xFFF0C067);
+  static const agendaHeroRing = Color(0xFFE9C685);
+  static const agendaHeroOk = Color(0xFF8FE0A6);
+  static const agendaHeroRingDone = Color(0xFF6FD08C);
+  static const agendaHeroDanger = Color(0xFFFFB4A2);
+  static const agendaRail = Color(0xFFEDF1F4);
+  static const agendaSegmentCount = Color(0xFFDDE4EA);
+
+  // Calendrier d'une année v2.
+  static const agdYearTrackMark = Color(0xD9FAFAF7);
+
+  // Agenda ▸ Calendriers scolaires v2.
+  static const agdCalMedallion = Color(0xFFF9E8E1);
+  static const agdCalMedallionBorder = Color(0x40B85C2C);
+  static const agdCalRule = Color(0x80B85C2C);
+  static const agdCalRuleEnd = Color(0x00B85C2C);
+  static const agdCalRail = Color(0xFFD5DCE2);
+  static const agdCalTodayHalo = Color(0x40D9A24E);
+  static const agdCalCount = Color(0xFFEAF0F5);
+  static const agdCalSectionRule = Color(0xFFE3E8EC);
+  static const agdCalSectionRuleEnd = Color(0x00E3E8EC);
+  static const agdCalFact = Color(0xFFF8F9FB);
+  static const agdCalStepOff = Color(0xFFE6EAF1);
+  static const agdCalOfflineBorder = Color(0xFFE8D9B0);
+
+  // Emploi du temps v2 (agdTt).
+  static const agdTtDotSelected = Color(0xFFF1D6C6);
+  static const agdTtConflictSurface = Color(0xFFFBEAE7);
+  static const agdTtConflictStripe = Color(0xFFF8DFDA);
+  static const agdTtNoneDot = Color(0xFF8C98A2);
 
   // Classes v2 ▸ Listes d'élèves : la couleur de chaque cycle, son fond et son
   // encre (≥ 4,5:1 sur le fond), les chiffres du bandeau, les boutons fichier.

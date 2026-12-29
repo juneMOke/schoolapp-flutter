@@ -9514,17 +9514,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get genderOther => 'Other';
 
   @override
-  String get scheduleErrorNoTeacher => 'No teacher is linked to your account.';
-
-  @override
-  String get scheduleErrorConflict =>
-      'This time slot is already taken (teacher or class).';
-
-  @override
-  String get scheduleErrorGeneric =>
-      'An error occurred while loading the timetable.';
-
-  @override
   String get scheduleEmpty => 'No session scheduled.';
 
   @override
@@ -27665,19 +27654,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subMenuSchoolCalendar => 'School calendar';
 
   @override
-  String get schoolCalendarEyebrow => 'Calendar & Timetables · School calendar';
-
-  @override
   String get schoolCalendarTitle => 'School calendars';
 
   @override
   String schoolCalendarTitleYear(String year) {
     return 'Calendar $year';
   }
-
-  @override
-  String get schoolCalendarSubtitle =>
-      'National framework + school events, one school year per calendar.';
 
   @override
   String get schoolCalendarNew => 'New calendar';
@@ -27716,14 +27698,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String schoolCalendarCounts(int national, int school) {
-    return '$national national · $school school';
-  }
-
-  @override
-  String get schoolCalendarCurrentYear => 'Current year';
-
-  @override
   String schoolCalendarWeek(int week, int count) {
     return 'Week $week / $count';
   }
@@ -27744,18 +27718,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get schoolCalendarNormalClasses => 'Regular classes';
 
   @override
-  String schoolCalendarInDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'in $count days',
-      one: 'tomorrow',
-      zero: 'today',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String schoolCalendarPeriodLabel(int rank, String order, String rhythm) {
     String _temp0 = intl.Intl.selectLogic(rhythm, {
       'SEMESTER': 'semester',
@@ -27769,10 +27731,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get schoolCalendarUpcomingSection => 'Coming up';
-
-  @override
-  String get schoolCalendarDraftNotPublished =>
-      'Not published yet: teachers, students and parents cannot see it.';
 
   @override
   String schoolCalendarModifiedLine(int count) {
@@ -27810,9 +27768,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get schoolCalendarViewList => 'List';
-
-  @override
-  String get schoolCalendarCurrentMonth => 'Current month';
 
   @override
   String get schoolCalendarPreviousMonth => 'Previous month';
@@ -27862,42 +27817,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get schoolCalendarHelpDesktop =>
-      'Click a free day to add an event there, or an element for its details.';
-
-  @override
-  String get schoolCalendarHelpTouch =>
-      'Tap a day to see what it holds and add an event.';
-
-  @override
-  String get schoolCalendarHelpRead => 'Click an element to see its details.';
-
-  @override
   String get schoolCalendarHelpArchived => 'Archived calendar: read only.';
 
   @override
-  String get schoolCalendarHelpTouchWide =>
-      'Tap a free day to add an event there, or an element for its details.';
-
-  @override
-  String get schoolCalendarHelpReadTouch =>
-      'Tap an element to see its details.';
-
-  @override
   String get schoolCalendarMoreActions => 'More actions';
-
-  @override
-  String schoolCalendarVerifyNotice(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          '$count elements carried over from last year to check: their dates moved 52 weeks.',
-      one:
-          '1 element carried over from last year to check: its date moved 52 weeks.',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get schoolCalendarReview => 'Review them';
@@ -27937,10 +27860,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get schoolCalendarEmptyFiltered => 'No element matches';
-
-  @override
-  String get schoolCalendarEmptyFilteredHint =>
-      'Turn natures back on in the legend.';
 
   @override
   String get schoolCalendarDates => 'Dates';
@@ -28043,10 +27962,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Its periods, tests and exams become the reference for assessments, report cards and the timetable.';
 
   @override
-  String get schoolCalendarDuplicateShift =>
-      'Dates move 52 weeks: a Friday event stays on a Friday. Each carried-over element is marked to check.';
-
-  @override
   String schoolCalendarDuplicateFramework(String state, String year) {
     String _temp0 = intl.Intl.selectLogic(state, {
       'integrated':
@@ -28055,15 +27970,6 @@ class AppLocalizationsEn extends AppLocalizations {
           'The $year national framework is not published yet. It will be added automatically once published.',
       'other':
           'The $year national framework is not copied: the official version is included once published.',
-    });
-    return '$_temp0';
-  }
-
-  @override
-  String schoolCalendarDuplicateDraft(String state, String year) {
-    String _temp0 = intl.Intl.selectLogic(state, {
-      'inForce': 'The result is a draft: $year stays in force.',
-      'other': 'The result is a draft: $year is not changed.',
     });
     return '$_temp0';
   }
@@ -28104,6 +28010,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get schoolCalendarScopeSchool => 'Whole school';
+
+  @override
+  String get agdScopeElsewhere => 'Classes your school does not have';
 
   @override
   String schoolCalendarScopeCycle(String name) {
@@ -28184,6 +28093,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get schoolCalendarErrorExamOnHoliday =>
+      'An exam cannot fall only on a national public holiday.';
+
+  @override
   String get schoolCalendarErrorTitleTooLong =>
       'The title is longer than 80 characters.';
 
@@ -28211,11 +28124,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get schoolCalendarDeleteTitle => 'Delete this event?';
-
-  @override
-  String schoolCalendarDeleteBody(String title, String dates, String year) {
-    return '“$title” ($dates) leaves the $year calendar. Teachers, pupils and parents will no longer see it.';
-  }
 
   @override
   String schoolCalendarSnackAdded(String dates) {
@@ -28304,10 +28212,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get schoolCalendarOffline =>
-      'Offline. You see the version saved on this device; your additions and changes stay here and will be sent when the network returns. Publishing waits for the network.';
-
-  @override
   String get schoolCalendarEmptyTitle => 'No school calendar';
 
   @override
@@ -28325,38 +28229,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String schoolCalendarPublishedBy(String date, String name) {
-    return 'published on $date by $name';
-  }
-
-  @override
-  String schoolCalendarActorRole(String role) {
-    String _temp0 = intl.Intl.selectLogic(role, {
-      'DIRECTOR': 'Principal',
-      'ACADEMIC_ADMIN': 'Academic advisor',
-      'SUPER_ADMIN': 'Administrator',
-      'other': '',
-    });
-    return '$_temp0';
-  }
-
-  @override
   String get schoolCalendarProgressMarkers => 'marks: start of each period';
 
   @override
   String schoolCalendarUntil(String date) {
     return 'until $date';
-  }
-
-  @override
-  String schoolCalendarMoreOthers(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '+ $count others',
-      one: '+ 1 other',
-    );
-    return '$_temp0';
   }
 
   @override
@@ -28420,6 +28297,281 @@ class AppLocalizationsEn extends AppLocalizations {
   String get schoolCalendarLoading => 'Loading the school calendar';
 
   @override
+  String get agdCalEyebrow => 'Agenda & Timetables';
+
+  @override
+  String get agdCalSubtitle =>
+      'The national framework and the school\'s events, one calendar per school year.';
+
+  @override
+  String agdCalPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String agdCalProgress(int percent) {
+    return 'Year progress: $percent%';
+  }
+
+  @override
+  String agdCalWeekOf(int week, int count) {
+    return 'Week $week of $count';
+  }
+
+  @override
+  String get agdCalDraftNotice => 'Not published yet: teachers cannot see it.';
+
+  @override
+  String agdCalMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count others',
+      one: '+1 other',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get agdCalNoClasses => 'No classes';
+
+  @override
+  String get agdCalBetweenPeriods => 'between two periods';
+
+  @override
+  String get agdCalNoPeriodToday => 'no period today';
+
+  @override
+  String agdCalDaysLeft(int count) {
+    return 'D−$count';
+  }
+
+  @override
+  String get agdCalNoDeadline => 'no exam or break ahead';
+
+  @override
+  String agdCalToVerifyDetail(String when, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'carried-over dates, next year',
+      one: 'carried-over date, next year',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'carried-over dates',
+      one: 'carried-over date',
+    );
+    String _temp2 = intl.Intl.selectLogic(when, {
+      'next': '$_temp0',
+      'other': '$_temp1',
+    });
+    return '$_temp2';
+  }
+
+  @override
+  String get agdCalNothingToVerify => 'nothing to check';
+
+  @override
+  String agdCalTimelineSubtitle(String year) {
+    return '$year · tap an event for its details';
+  }
+
+  @override
+  String get agdCalTimelineBack => 'Previous events';
+
+  @override
+  String get agdCalTimelineForward => 'Next events';
+
+  @override
+  String get agdCalDeleteDraft => 'Delete the draft';
+
+  @override
+  String get agdCalOfflineTitle => 'Offline.';
+
+  @override
+  String get agdCalOfflineBody =>
+      'You are viewing the version saved on this device; your additions and changes stay here and will be sent when the network returns. Publishing waits for the network.';
+
+  @override
+  String agdCalLastSync(String date, String time) {
+    return 'Last synchronised: $date at $time.';
+  }
+
+  @override
+  String agdCalOrphansTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes were not saved: their draft was deleted.',
+      one: '1 change was not saved: its draft was deleted.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get agdCalOrphansHint =>
+      'Note what you want to keep and add it to another calendar.';
+
+  @override
+  String get agdCalOrphansDismiss => 'Dismiss';
+
+  @override
+  String get agdCalSeeInCalendar => 'See in the calendar';
+
+  @override
+  String agdCalNewStep(int step) {
+    return 'New calendar · step $step of 2';
+  }
+
+  @override
+  String get agdCalNewChoose => 'Choose the school year';
+
+  @override
+  String get agdCalNewCheck => 'Check before creating';
+
+  @override
+  String get agdCalFrameworkPublished => 'National framework published';
+
+  @override
+  String get agdCalFrameworkNotYet => 'National framework not published yet';
+
+  @override
+  String get agdCalContinue => 'Continue';
+
+  @override
+  String get agdCalPreviousStep => 'Previous step';
+
+  @override
+  String get agdCalFactYear => 'Year';
+
+  @override
+  String get agdCalFactStatus => 'Status';
+
+  @override
+  String get agdCalFactStart => 'Start of year';
+
+  @override
+  String get agdCalFactNational => 'National items';
+
+  @override
+  String get agdCalFactStartUnknown => 'to come';
+
+  @override
+  String get agdCalFactNationalNone => '0 for now';
+
+  @override
+  String get agdCalFactNationalAwaited => 'added on creation';
+
+  @override
+  String get agdCalNewEmptyNotice =>
+      'The calendar starts empty and will receive the national framework once it is published.';
+
+  @override
+  String get agdCalDuplicateShift =>
+      'Dates are <b>shifted by 52 weeks</b>: a Friday event stays on a Friday. Each carried-over item is marked <v>to check</v>.';
+
+  @override
+  String agdCalDuplicateAwaited(String year) {
+    return 'The $year national framework is not published yet. It will be added automatically once it is.';
+  }
+
+  @override
+  String agdCalDuplicateResult(String state, String year) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'inForce': 'The result is a <b>draft</b>: $year stays in force.',
+      'other': 'The result is a <b>draft</b>: $year is not changed.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String agdCalCreatedToVerify(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items to check',
+      one: '1 item to check',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get agdCalDeleteEyebrow => 'Never published draft';
+
+  @override
+  String agdCalDeleteTitle(String year) {
+    return 'Delete the $year draft?';
+  }
+
+  @override
+  String agdCalDeleteBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'The draft and its $count internal items disappear from every device of the school. This cannot be undone.',
+      one:
+          'The draft and its internal item disappear from every device of the school. This cannot be undone.',
+      zero:
+          'The draft disappears from every device of the school. This cannot be undone.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get agdCalPartialTitle => 'Some dates may be missing';
+
+  @override
+  String get agdCalPartialBody =>
+      'The calendar has not finished arriving on this device: the numbers shown are incomplete.';
+
+  @override
+  String get agdCalDuplicatePending =>
+      'Some changes to this calendar have not been sent yet: they will not be carried over.';
+
+  @override
+  String get agdCalDeletePending =>
+      'Some changes to this draft have not been sent yet: they will be refused, and shown here.';
+
+  @override
+  String get agdCalDeleteKeep => 'Keep the draft';
+
+  @override
+  String agdCalDeleted(String year) {
+    return '$year draft deleted';
+  }
+
+  @override
+  String get agdCalFailNetwork =>
+      'No answer from the server. Check the connection, then try again.';
+
+  @override
+  String get agdCalFailSession =>
+      'Your session has expired. Sign in again, then retry.';
+
+  @override
+  String get agdCalFailForbidden => 'Your account is not allowed to do this.';
+
+  @override
+  String get agdCalFailServer => 'An error occurred. Try again in a moment.';
+
+  @override
+  String get agdCalErrorNetworkTitle => 'No connection';
+
+  @override
+  String get agdCalErrorNetwork =>
+      'You seem to be offline. Check your internet connection, then try again.';
+
+  @override
+  String get agdCalErrorServerTitle => 'Server error';
+
+  @override
+  String get agdCalErrorServer =>
+      'Something went wrong on our side. Try again in a moment.';
+
+  @override
   String get schoolCalendarError401 =>
       'Your session expired for your security. Sign in again to see the school calendar.';
 
@@ -28452,6 +28604,13 @@ class AppLocalizationsEn extends AppLocalizations {
           'The school already replaces this national element.',
       'CALENDAR_PERIODS_INVALID':
           'The year\'s periods would no longer be complete: a sub-period must stay within its period, with no overlap.',
+      'CALENDAR_EXAM_ON_HOLIDAY':
+          'An exam cannot fall only on public holidays.',
+      'CALENDAR_SOURCE_NOT_PUBLISHED':
+          'Only a published calendar can be duplicated.',
+      'CALENDAR_EVENTS_OUT_OF_YEAR':
+          'Some events fall outside the national framework dates. Fix them, then publish.',
+      'CALENDAR_PUBLISHED': 'A published calendar cannot be deleted.',
       'other': 'The server refused this action.',
     });
     return '$_temp0';
@@ -28509,9 +28668,6 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get schoolCalendarNewYear => 'School year';
 
   @override
   String schoolCalendarNewFrameworkReady(String year) {
@@ -28611,28 +28767,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String schoolCalendarNationalCountLabel(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'national',
-      one: 'national',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String schoolCalendarInternalCountLabel(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'internal',
-      one: 'internal',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get schoolCalendarKeyNational => 'national';
 
   @override
@@ -28646,6 +28780,193 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get schoolCalendarToday => 'Today';
+
+  @override
+  String get agdYearViewAgenda => 'Agenda';
+
+  @override
+  String get agdYearBetweenPeriods => 'between two periods';
+
+  @override
+  String agdYearCountdown(int count) {
+    return 'D−$count';
+  }
+
+  @override
+  String get agdYearNoDeadline => 'no exam or break ahead';
+
+  @override
+  String agdYearImposed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'required items',
+      one: 'required item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get agdYearInternals => 'School items';
+
+  @override
+  String agdYearAddedBySchool(int count) {
+    return 'added by the school';
+  }
+
+  @override
+  String get agdYearCarried => 'carried-over dates';
+
+  @override
+  String agdYearPublishedOn(String date, String name) {
+    return 'Published on $date by $name';
+  }
+
+  @override
+  String agdYearActor(String name, String role) {
+    return '$name ($role)';
+  }
+
+  @override
+  String agdYearRoleShort(String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'DIRECTOR': 'Principal',
+      'ACADEMIC_ADMIN': 'Academic advisor',
+      'SUPER_ADMIN': 'Administrator',
+      'SECRETARY': 'Secretary',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String agdYearVerifyLead(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items carried over from last year',
+      one: '1 item carried over from last year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String agdYearVerifyBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'to check: their dates were shifted by 52 weeks.',
+      one: 'to check: its date was shifted by 52 weeks.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get agdYearOfflineLead => 'Offline.';
+
+  @override
+  String get agdYearOfflineBody =>
+      'You are viewing the version saved on this device; your additions and changes stay here and will be sent when the network returns. Publishing waits for the network.';
+
+  @override
+  String get agdYearPreviousDay => 'Previous day';
+
+  @override
+  String get agdYearNextDay => 'Next day';
+
+  @override
+  String agdYearDayToday(String day) {
+    return '$day · Today';
+  }
+
+  @override
+  String agdYearDayItems(String day, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+      zero: 'no items',
+    );
+    return '$day, $_temp0';
+  }
+
+  @override
+  String get agdYearFilteredHint => 'Turn categories back on in the legend.';
+
+  @override
+  String agdYearDeleteBody(String title, String dates, String year) {
+    return '“$title” ($dates) will be removed from the $year calendar.';
+  }
+
+  @override
+  String get agdYearDeletePublished => 'Teachers will no longer see it.';
+
+  @override
+  String agdYearOutOfYear(int count, String range) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count events fall outside the national framework year ($range). Change their dates or delete them to publish.',
+      one:
+          '1 event falls outside the national framework year ($range). Change its date or delete it to publish.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String agdYearOutOfYearItem(String title, String dates) {
+    return '“$title” · $dates';
+  }
+
+  @override
+  String get agdYearPublishChanged =>
+      'The calendar was just changed on another device: it has been reloaded. Check it, then publish again.';
+
+  @override
+  String agdYearPrintDraftEyebrow(String year) {
+    return 'Calendar $year · draft';
+  }
+
+  @override
+  String get agdYearPdfDraft => 'Draft: not published';
+
+  @override
+  String get agdYearNotifyFamilies => 'Notify families';
+
+  @override
+  String agdYearNoticeTitle(String year) {
+    return 'School calendar $year';
+  }
+
+  @override
+  String agdYearNoticePublished(String year, String start, String end) {
+    return 'The $year school calendar is published. The year runs from $start to $end.';
+  }
+
+  @override
+  String agdYearNoticeRange(String start, String end) {
+    return 'from $start to $end';
+  }
+
+  @override
+  String agdYearNoticeEvent(String title, String dates) {
+    return 'School calendar: “$title”, $dates.';
+  }
+
+  @override
+  String agdYearNoticeDeleted(String title, String dates) {
+    return '“$title”, $dates, is no longer on the school calendar.';
+  }
+
+  @override
+  String get agdYearPdfDraftStamp => 'DRAFT';
+
+  @override
+  String agdYearTrack(int week, int count, int percent) {
+    return 'Week $week of $count, $percent% of the year';
+  }
 
   @override
   String get schoolCalendarDuplicateNextYear => 'Duplicate for next year';
@@ -28685,9 +29006,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get classTimetableEyebrow => 'Calendar & Timetables · Timetable';
 
   @override
-  String get classTimetableTitle => 'Timetables by class';
-
-  @override
   String get classTimetableCycle => 'Cycle';
 
   @override
@@ -28706,37 +29024,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get classTimetableDraft => 'Draft';
 
   @override
-  String classTimetablePublishedOn(String date, String name) {
-    return 'Published on $date by $name';
-  }
-
-  @override
-  String get classTimetableNeverPublished => 'Never published';
-
-  @override
-  String get classTimetableDraftOpen =>
-      'The published version stays in force until the draft is published.';
-
-  @override
-  String get classTimetableKpiHours => 'Hours placed';
-
-  @override
-  String get classTimetableKpiSessions => 'Sessions / week';
-
-  @override
   String get classTimetableKpiTeachers => 'Teachers';
 
   @override
   String classTimetableKpiRemaining(int count) {
     return '$count h left to place';
-  }
-
-  @override
-  String get classTimetableKpiComplete => 'full volume';
-
-  @override
-  String classTimetableTextCounts(int sessions, int teachers) {
-    return '$sessions sessions / week · $teachers teachers';
   }
 
   @override
@@ -28834,10 +29126,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get classTimetableSlotHelp =>
-      'Pick the course to place; courses with a teacher conflict are blocked.';
-
-  @override
   String get classTimetableSlotFree => 'Free the slot';
 
   @override
@@ -28928,10 +29216,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get classTimetableCancel => 'Cancel';
 
   @override
-  String get classTimetableSnackPublished =>
-      'Timetable published · visible to teachers';
-
-  @override
   String get classTimetableSnackAbandoned => 'Draft discarded';
 
   @override
@@ -28977,26 +29261,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get classTimetableCopyTitle => 'Copy a timetable';
-
-  @override
-  String classTimetableCopySource(int sessions, String status) {
-    return '$sessions sessions · $status';
-  }
-
-  @override
-  String classTimetableCopyTaken(int count) {
-    return '$count sessions taken';
-  }
-
-  @override
-  String classTimetableCopyConflicts(int count) {
-    return '$count teacher conflicts';
-  }
-
-  @override
-  String classTimetableCopyNoEquivalent(int count) {
-    return '$count without an equivalent course';
-  }
 
   @override
   String get classTimetableCopyNotice =>
@@ -29066,9 +29330,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get classTimetableThisWeek => 'This week';
 
   @override
-  String get classTimetableBackToThisWeek => 'Back to this week';
-
-  @override
   String get classTimetablePreviousWeek => 'Previous week';
 
   @override
@@ -29125,14 +29386,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String calendarMonthMoreCompact(int count) {
-    return '+$count';
-  }
-
-  @override
-  String get classTimetableErrorNetworkTitle => 'Cannot connect';
-
-  @override
   String get classTimetableErrorNetwork =>
       'The timetable could not be reloaded. Check the connection, then try again.';
 
@@ -29149,9 +29402,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get classTimetableError403 =>
       'Your account is not allowed to view the timetable. Ask your school administrator for access.';
-
-  @override
-  String get classTimetableErrorServerTitle => 'The timetable could not open';
 
   @override
   String get classTimetableErrorServer =>
@@ -29200,13 +29450,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get classTimetableKpiConflictsOpen => 'to resolve before publishing';
 
   @override
-  String get classTimetableKpiConflictsNone => 'no teacher booked twice';
-
-  @override
-  String get classTimetableHelpDrag =>
-      'Drag a course from the reserve, or tap a slot to choose it.';
-
-  @override
   String get classTimetableReserveDragHint =>
       'Drag to the grid · drop here to remove';
 
@@ -29221,18 +29464,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get classTimetableReserveHide => 'Hide';
 
   @override
-  String classTimetableDropConflict(String name, String classroom) {
-    return '$name already teaches $classroom at this slot';
-  }
-
-  @override
-  String get classTimetableHoverHint =>
-      'Hover over a course to find it in the grid';
-
-  @override
-  String get classTimetableTapHint => 'Tap a course to find it in the grid';
-
-  @override
   String get classTimetableAllDomains => 'All domains';
 
   @override
@@ -29243,6 +29474,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get classTimetableSessionRoom => 'Room';
+
+  @override
+  String agdTtRoomNamed(String room) {
+    return 'Room $room';
+  }
 
   @override
   String get classTimetableSessionVolume => 'Weekly hours';
@@ -30520,20 +30756,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get classTimetableChange => 'Change';
 
   @override
-  String get classTimetableAbandonDraft => 'Abandon the draft';
-
-  @override
   String get classTimetablePrintIcon => 'Print the timetable';
-
-  @override
-  String classTimetableDraftTraceKept(String when) {
-    return 'The published version stays in force until publication · edited $when';
-  }
-
-  @override
-  String classTimetableDraftTraceNew(String when) {
-    return 'Never published · edited $when';
-  }
 
   @override
   String get classTimetableWhenJustNow => 'just now';
@@ -30567,6 +30790,365 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get classTimetableDistributionSubtitle => 'Hours placed / planned';
+
+  @override
+  String get agdTtTitle => 'Timetables';
+
+  @override
+  String get agdTtDraftKept =>
+      'Draft in progress · the published version stays in force';
+
+  @override
+  String get agdTtDraftNew => 'Draft never published';
+
+  @override
+  String get agdTtNone => 'No timetable yet';
+
+  @override
+  String agdTtModified(String when) {
+    return 'edited $when';
+  }
+
+  @override
+  String agdTtPublishedToday(String time) {
+    return 'Published today at $time';
+  }
+
+  @override
+  String agdTtPublishedDate(String date) {
+    return 'Published on $date';
+  }
+
+  @override
+  String agdTtPublishedBy(String published, String name) {
+    return '$published by $name';
+  }
+
+  @override
+  String agdTtRoleShort(String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'DIRECTOR': 'Management',
+      'ACADEMIC_ADMIN': 'AC',
+      'SUPER_ADMIN': 'ETEELO',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String agdTtHoursPlaced(int placed, int planned) {
+    return '$placed h placed out of $planned h';
+  }
+
+  @override
+  String get agdTtVolumeComplete => 'weekly hours complete';
+
+  @override
+  String agdTtVolumeOver(int count) {
+    return '$count h too many';
+  }
+
+  @override
+  String get agdTtVolumeUneven =>
+      'total reached, to be balanced between courses';
+
+  @override
+  String get agdTtToday => 'Today';
+
+  @override
+  String agdTtResumption(String day, String date) {
+    return '$day · classes resume $date';
+  }
+
+  @override
+  String get agdTtLastSession => 'Last class of the day';
+
+  @override
+  String get agdTtSessions => 'Sessions';
+
+  @override
+  String get agdTtPerWeek => 'per week';
+
+  @override
+  String get agdTtInClass => 'in this class';
+
+  @override
+  String get agdTtConflictsNone => 'no teacher double-booked';
+
+  @override
+  String get agdTtConflictsUnavailable => 'check unavailable';
+
+  @override
+  String get agdTtConflictsUnknown =>
+      'Conflict checks are unavailable: publishing waits until the other classes are loaded.';
+
+  @override
+  String get agdTtSearch => 'Find a class';
+
+  @override
+  String get agdTtSearchClear => 'Clear search';
+
+  @override
+  String get agdTtSearchNone => 'No class found';
+
+  @override
+  String get agdTtStatusNone => 'None';
+
+  @override
+  String get agdTtNoClass => 'No class';
+
+  @override
+  String get agdTtResume => 'Classes resume';
+
+  @override
+  String get agdTtResumeShort => 'Resume';
+
+  @override
+  String agdTtWeeksAhead(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'In $count weeks',
+      one: 'In 1 week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String agdTtWeeksAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weeks ago',
+      one: '1 week ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get agdTtHelpDrag =>
+      'Drag a course from the tray, or tap a slot to choose it · a slot striped in red means a teacher is already busy';
+
+  @override
+  String get agdTtHelpTap => 'Tap a slot to place a course';
+
+  @override
+  String get agdTtUndone => 'Last change undone';
+
+  @override
+  String agdTtClosedShort(String nature) {
+    String _temp0 = intl.Intl.selectLogic(nature, {
+      'PUBLIC_HOLIDAY': 'holiday',
+      'BREAK': 'break',
+      'other': 'exams',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get agdTtSlotHelp =>
+      'Choose the course to place · courses with a teacher conflict are blocked.';
+
+  @override
+  String agdTtTeachesIn(String name) {
+    return '$name also teaches in';
+  }
+
+  @override
+  String agdTtClassHours(String classroom, int hours) {
+    return '$classroom · $hours h';
+  }
+
+  @override
+  String agdTtHoursOf(int placed, int planned) {
+    return '$placed / $planned h';
+  }
+
+  @override
+  String get agdTtHoverHint =>
+      'hover a course or a teacher to find it in the grid';
+
+  @override
+  String get agdTtTapHint => 'tap a course to find it in the grid';
+
+  @override
+  String get agdTtCopyHint =>
+      'Source class · the preview shows each class\'s grid';
+
+  @override
+  String agdTtCopyTaken(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'sessions copied',
+      one: 'session copied',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String agdTtCopyConflicts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'teacher conflicts',
+      one: 'teacher conflict',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get agdTtCopyNoMatch => 'without matching course';
+
+  @override
+  String agdTtCopyWarning(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count sessions will not be copied: their teacher already has a class elsewhere at that time.',
+      one:
+          '1 session will not be copied: its teacher already has a class elsewhere at that time.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String agdTtSessionsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sessions',
+      one: '1 session',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String agdTtNonConform(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count courses with uneven hours',
+      one: '1 course with uneven hours',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get agdTtNonConformOk => 'publishing is possible';
+
+  @override
+  String agdTtNonConformLine(String course, int placed, int planned) {
+    return '$course: $placed h placed / $planned h planned';
+  }
+
+  @override
+  String get agdTtPublished => 'Timetable published';
+
+  @override
+  String get agdTtNotify => 'Write an announcement';
+
+  @override
+  String agdTtNotifyHint(String name) {
+    return 'Let the parents of $name know if you wish: the message is ready, you review it before sending.';
+  }
+
+  @override
+  String agdTtNoticeTitle(String name) {
+    return 'Timetable of $name';
+  }
+
+  @override
+  String agdTtNoticeBody(String name) {
+    return 'The timetable of class $name has been updated.';
+  }
+
+  @override
+  String get agdTtNoSlotTitle => 'No time slot defined';
+
+  @override
+  String agdTtNoSlotBody(String name) {
+    return 'The class hours of $name are not set yet. The ETEELO team defines them with your school.';
+  }
+
+  @override
+  String agdTtProgrammeCounts(int courses, int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      courses,
+      locale: localeName,
+      other: '$courses courses',
+      one: '1 course',
+    );
+    return '$_temp0 in the programme · $hours h per week to place.';
+  }
+
+  @override
+  String agdTtProgrammeCount(int courses) {
+    String _temp0 = intl.Intl.pluralLogic(
+      courses,
+      locale: localeName,
+      other: '$courses courses',
+      one: '1 course',
+    );
+    return '$_temp0 in the programme.';
+  }
+
+  @override
+  String get agdTtOpenProgramme => 'Open the programme';
+
+  @override
+  String get agdTtOffline =>
+      'Offline. You are viewing the version saved on this device.';
+
+  @override
+  String get agdTtOfflineEdit =>
+      'Offline. You are viewing the version saved on this device. You can edit: everything will be sent when the network returns.';
+
+  @override
+  String get agdTtErrorNetworkTitle => 'No connection';
+
+  @override
+  String get agdTtErrorServerTitle => 'Server error';
+
+  @override
+  String agdTtBusyInDraft(String name, String classroom) {
+    return '$name already teaches in the draft of $classroom';
+  }
+
+  @override
+  String agdTtBusyInAt(String message) {
+    return '$message at this time';
+  }
+
+  @override
+  String agdTtConflictDraft(String classroom) {
+    return 'Conflict with the draft of $classroom';
+  }
+
+  @override
+  String agdTtSayPlaced(String course, String slot) {
+    return '$course placed, $slot';
+  }
+
+  @override
+  String agdTtSayFreed(String slot) {
+    return 'Slot freed, $slot';
+  }
+
+  @override
+  String get agdTtSaySwapped => 'Sessions swapped';
+
+  @override
+  String get agdTtGridLabel => 'Week grid';
+
+  @override
+  String agdTtFromTo(String start, String end) {
+    return 'from $start to $end';
+  }
+
+  @override
+  String get agdTtViewLabel => 'View';
 
   @override
   String get desktopUpdateEyebrow => 'Update';

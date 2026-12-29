@@ -90,6 +90,23 @@ class CalendarOnlineApi {
     key: 'calendar',
   );
 
+  /// 404 : déjà supprimé (réponse perdue, autre appareil) — c'est fait.
+  Future<Either<Failure, Unit>> deleteDraft({
+    required String id,
+    required int revision,
+  }) => _guard(() async {
+    try {
+      await _dio.delete<void>(
+        AppConstants.calendarEndpoint(id),
+        queryParameters: {'revision': revision},
+        options: _options,
+      );
+    } on DioException catch (e) {
+      if (e.response?.statusCode != 404) rethrow;
+    }
+    return unit;
+  });
+
   /// Le document officiel du ministère pour [yearLabel], tel que servi.
   Future<Either<Failure, PrintableDocument>> frameworkDocument(
     String yearLabel,
@@ -131,7 +148,18 @@ class CalendarOnlineApi {
       final refusal = CalendarRefusal.fromDetailCode(
         ApiErrorParser.detailCodeOf(e.response),
       );
-      if (refusal != null) return Left(CalendarRefusalFailure(refusal));
+      if (refusal != null) {
+        final ids = ApiErrorParser.detailsOf(e.response)?['eventIds'];
+        return Left(
+          CalendarRefusalFailure(
+            refusal,
+            eventIds: [
+              if (ids is List)
+                for (final id in ids) '$id',
+            ],
+          ),
+        );
+      }
       return guardOnline<T>(() => Future.error(e));
     } catch (e) {
       return guardOnline<T>(() => Future.error(e));

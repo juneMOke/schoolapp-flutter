@@ -52,6 +52,7 @@ class CalendarScopeOptionsDao {
             cycleCode: codeById[l['level_group_id']]!,
             code: l['code']! as String,
             name: l['name']! as String,
+            id: l['id']! as String,
           ),
       ],
     );

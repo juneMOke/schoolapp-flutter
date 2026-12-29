@@ -2050,9 +2050,8 @@ class AppDimensions {
   /// La ligne du numéro du jour.
   static const calendarMonthDayHeader = 24.0;
 
-  /// Une bande d'élément : avec son intitulé, ou en trait sans texte (compact).
+  /// Une bande d'élément, avec son intitulé.
   static const calendarBandHeight = 22.0;
-  static const calendarBandCompactHeight = 6.0;
   static const calendarBandGap = 2.0;
 
   /// Le contour en tirets d'un élément de l'école (CAL-R4).
@@ -2069,12 +2068,6 @@ class AppDimensions {
   static const calendarYearMonthMinWidth = 230.0;
   static const calendarYearDayCell = 26.0;
 
-  /// La liste du mois à côté du mois, dès `sideBySideMin` reçus (§4.1).
-  static const calendarSideListWidth = 280.0;
-
-  /// Un cours bloqué (conflit professeur) dans le choix d'un créneau (EDT O2).
-  static const timetableBlockedOptionOpacity = 0.6;
-
   /// Une séance estompée : autre cours que celui repéré, ou hors du filtre de
   /// domaine (EDT §4.6 D, « les autres séances à 28 % »).
   static const timetableDimmedOpacity = 0.28;
@@ -2084,10 +2077,6 @@ class AppDimensions {
 
   /// L'anneau d'une séance reliée (survol ou focus de son cours).
   static const timetableLinkedRingWidth = 2.0;
-
-  /// Les hachures d'un jour sans cours (férié, vacances) : écart et trait.
-  static const timetableHatchGap = 8.0;
-  static const timetableHatchStroke = 1.0;
 
   /// La réserve « Cours à placer » à côté de la grille (≥ 976, EDT A11), et
   /// la hauteur d'une de ses lignes (cible ≥ 48 dp).
@@ -2120,7 +2109,7 @@ class AppDimensions {
   /// et l'encre atténuée de la seconde ligne.
   static const timetableHeaderTodayVeil = 0.28;
   static const timetableHeaderClosedVeil = 0.16;
-  static const timetableHeaderCaptionOpacity = 0.65;
+  static const timetableHeaderCaptionOpacity = 0.9;
 
   /// Une ligne sur deux, teintée de terre cuite ; la colonne du jour, d'or.
   static const timetableZebraShare = 0.025;
@@ -2130,22 +2119,11 @@ class AppDimensions {
   static const timetableEmptyHatchGap = 12.0;
   static const timetableEmptyHatchStroke = 6.0;
 
-  /// Le « + » discret d'un créneau libre en brouillon.
-  static const timetableFreeSlotOpacity = 0.6;
-
-  /// Le repère de couleur de la classe, devant son nom.
-  static const timetableIdentityMarkerWidth = 12.0;
-  static const timetableIdentityMarkerHeight = 40.0;
-
   /// La pastille « en cours » d'une séance.
   static const timetableNowDot = 8.0;
 
-  /// Boutons ‹ › de la semaine datée.
-  static const timetableWeekNavButton = 44.0;
-
   /// Vue Jour : le pavé d'icône d'une séance, la largeur mini d'un jour.
   static const timetableDayIconTile = 36.0;
-  static const timetableDayButtonMinWidth = 82.0;
   static const timetableDayTimeWidth = 52.0;
 
   /// Barres de la réserve et de la répartition (un segment par heure).
@@ -2157,12 +2135,6 @@ class AppDimensions {
   static const timetableTileIcon = 30.0;
   static const timetableTileIconLarge = 32.0;
 
-  /// Le pavé « En cours » : sa valeur est un nom de cours, sur deux lignes.
-  static const timetableNowPaveValueFontSize = 20.0;
-
-  /// Le bord d'un bouton icône rond et d'un créneau libre en tirets.
-  static const timetableIconButtonBorder = 1.5;
-
   /// Le bord et le fond d'une séance de la journée, teintés de son domaine.
   static const timetableToneBorderShare = 0.24;
   static const timetableToneSurfaceShare = 0.13;
@@ -2172,9 +2144,6 @@ class AppDimensions {
 
   /// La répartition : bord et halo bleus (en % de teinte), carte estompée,
   /// liseré d'une carte, part pâle d'une heure restant à placer.
-  static const timetableDistributionBorderPercent = 20;
-  static const timetableDistributionGlowPercent = 7;
-  static const timetableDistributionGlowStop = 0.35;
   static const timetableDistributionDimOpacity = 0.4;
   static const timetableCardEdge = 3.0;
   static const timetableBarRestPercent = 14;
@@ -2452,25 +2421,8 @@ class AppDimensions {
   static const calendarDetailMedallion = 50.0;
   static const calendarDetailMedallionIcon = 24.0;
 
-  /// L'aide d'un calendrier garde au moins cette largeur à côté des gestes.
-  static const calendarHelpMinWidth = 200.0;
-
-  /// Une tuile « 21 nationaux » du bandeau : largeur plancher.
-  static const calendarBannerCountMinWidth = 84.0;
-
   /// Les petites icônes du bandeau (cadenas, crayon).
   static const calendarBannerSmallIcon = 11.0;
-
-  /// Les onglets de vue : hauteur d'un onglet, rayons, marge interne.
-  static const calendarTabHeight = 40.0;
-  static const calendarTabsRadius = 14.0;
-  static const calendarTabRadius = 10.0;
-  static const calendarTabsPadding = 4.0;
-  static const calendarTabIcon = 14.0;
-
-  /// La navigation de mois : boutons de 44 dp, libellé d'au moins 150.
-  static const calendarMonthNavButton = 44.0;
-  static const calendarMonthNavLabelMinWidth = 150.0;
 
   /// La légende : carré de couleur, hauteur d'une puce (poste, doigt).
   static const calendarLegendSwatch = 10.0;
@@ -2491,10 +2443,8 @@ class AppDimensions {
   static const calendarBandRowGap = 3.0;
   static const calendarBandRadius = 6.0;
   static const calendarBandInset = 4.0;
-  static const calendarBandCompactInset = 3.0;
   static const calendarMonthHeaderPadding = 10.0;
   static const calendarBandPaddingH = 6.0;
-  static const calendarBandCompactRowGap = 2.0;
   static const calendarBandBorderOpacity = 0.33;
   static const calendarBandLockOpacity = 0.7;
   static const calendarBandNationalMix = 0.2;
@@ -2511,9 +2461,6 @@ class AppDimensions {
   /// Les cases du mois, hautes au poste, plus basses sous 900 dp.
   static const calendarMonthCellMinHeightWide = 112.0;
   static const calendarMonthCellMinHeightNarrow = 92.0;
-
-  /// Le trait d'une période dans le mois compact : estompé.
-  static const calendarCompactPeriodOpacity = 0.45;
 
   /// La pastille du jour du jour dans le mois.
   static const calendarTodayDot = 22.0;
@@ -3928,6 +3875,127 @@ class AppDimensions {
   static const double depTdbShareBar = 8.0;
   static const double depTdbSplitBar = 12.0;
   static const double depTdbSkeletonPanel = 220.0;
+
+  // Agenda & Horaires v2 : le bandeau et les bascules des trois écrans.
+  static const double agendaHeroSide = 28.0;
+  static const double agendaHeroTop = 8.0;
+  static const double agendaHeroGlow = 220.0;
+  static const double agendaActionHeight = 40.0;
+  static const double agendaActionIcon = 16.0;
+  static const double agendaRing = 44.0;
+  static const double agendaRingStroke = 5.0;
+  static const double agendaTileGap = 6.0;
+  static const double agendaTilePad = 16.0;
+  static const double agendaTilePadNarrow = 12.0;
+  static const double agendaTilePadV = 10.0;
+  static const double agendaTileRadius = 16.0;
+  static const double agendaTileIcon = 14.0;
+
+  /// La première tuile est plus large que les autres (maquette 292 / 248).
+  static const int agendaTileLeadFlex = 47;
+  static const int agendaTileFlex = 40;
+  static const double agendaSegmentPad = 4.0;
+  static const double agendaSegmentHeight = 34.0;
+  static const double agendaSegmentRadius = 10.0;
+  static const double agendaSegmentRailRadius = 14.0;
+  static const double agendaSegmentIcon = 14.0;
+  static const double agendaSegmentCount = 18.0;
+
+  // Calendrier d'une année v2.
+  static const double agdYearTrackWidth = 360.0;
+  static const double agdYearTrackMinWidth = 200.0;
+
+  /// La ligne d'état du bandeau (pastilles et publication) garde cette place
+  /// avant que la barre des semaines ne prenne le reste.
+  static const double agdYearStateWidth = 563.0;
+  static const double agdYearTrackHeight = 7.0;
+  static const double agdYearTrackMark = 11.0;
+  static const double agdYearTrackMarkWidth = 2.0;
+  static const double agdYearToolsRadius = 20.0;
+  static const double agdYearToolsPad = 14.0;
+  static const double agdYearNavLabelMin = 118.0;
+  static const double agdYearSideWidth = 290.0;
+  static const double agdYearKeyDash = 3.0;
+  static const double agdYearKeyGap = 2.0;
+  static const double agdYearKeyStroke = 1.2;
+  static const double agdYearAddPillIcon = 11.0;
+  static const double agdYearDayCard = 48.0;
+  static const double agdYearDayCardHeight = 60.0;
+  static const double agdYearDayDot = 5.0;
+  static const double agdYearDayMedallion = 34.0;
+  static const double agdYearDayMedallionIcon = 17.0;
+  static const double agdYearUnderlineDepth = 5.0;
+  static const double agdYearSkeletonHero = 286.0;
+  static const double agdYearSkeletonPill = 100.0;
+  static const double agdYearSkeletonShort = 0.4;
+  static const double agdYearSkeletonLong = 0.7;
+  static const double agdYearSkeletonView = 480.0;
+
+  // Agenda ▸ Calendriers scolaires v2 : bandeau, frise, cartes, fenêtres.
+  static const double agdCalYearLineStackMax = 440.0;
+  static const double agdCalYearLineRowMin = 680.0;
+  static const double agdCalTileMin = 168.0;
+  static const double agdCalPad = 20.0;
+  static const double agdCalPadNarrow = 14.0;
+  static const double agdCalMedallion = 34.0;
+  static const double agdCalMedallionIcon = 18.0;
+  static const double agdCalArrow = 36.0;
+  static const double agdCalArrowIcon = 18.0;
+  static const double agdCalTodayWidth = 110.0;
+  static const double agdCalTodayWidthNarrow = 92.0;
+  static const double agdCalStep = 236.0;
+  static const double agdCalStepNarrow = 210.0;
+  static const double agdCalStepGap = 10.0;
+  static const double agdCalRail = 32.0;
+  static const double agdCalRailLine = 2.0;
+  static const double agdCalRailDash = 5.0;
+  static const double agdCalNode = 14.0;
+  static const double agdCalNodeStroke = 3.0;
+  static const double agdCalNodeInset = 18.0;
+  static const double agdCalTodayHalo = 24.0;
+  static const double agdCalTodayRing = 18.0;
+  static const double agdCalTodayDot = 10.0;
+  static const double agdCalCount = 20.0;
+  static const double agdCalSectionPart = 0.4;
+  static const double agdCalCardMin = 300.0;
+  static const double agdCalPillIcon = 13.0;
+  static const double agdCalPillV = 3.0;
+  static const double agdCalStepBar = 4.0;
+  static const double agdCalYearTile = 66.0;
+  static const double agdCalYearMedallion = 40.0;
+  static const double agdCalNewWidth = 520.0;
+  static const double agdCalDuplicateWidth = 500.0;
+  static const double agdCalPopinMaxPart = 0.92;
+
+  /// Sous cette hauteur, toute la fenêtre défile avec son en-tête.
+  static const double agdCalPopinPinnedMin = 420.0;
+  static const double agdCalFrameSkeleton = 210.0;
+  static const double agdCalEmptyTextMax = 400.0;
+  static const double agdCalErrorTextMax = 430.0;
+
+  // Emploi du temps v2 (agdTt).
+  static const double agdTtSearchWidth = 272.0;
+  static const double agdTtLabelWidth = 64.0;
+  static const double agdTtDot = 8.0;
+  static const double agdTtChipHeight = 36.0;
+  static const double agdTtResultsMaxHeight = 320.0;
+  static const double agdTtStepButton = 34.0;
+  static const double agdTtStepIcon = 18.0;
+  static const double agdTtBarButton = 40.0;
+  static const double agdTtTile = 36.0;
+  static const double agdTtEdge = 4.0;
+  static const double agdTtSuspendedHatchGap = 14.0;
+  static const double agdTtSuspendedHatchStroke = 6.0;
+  static const double agdTtSuspendedVeil = 0.12;
+  static const double agdTtSuspendedText = 0.55;
+  static const double agdTtNowLine = 2.0;
+  static const double agdTtMiniCell = 8.0;
+  static const double agdTtMiniGap = 2.0;
+  static const double agdTtPopinWidth = 520.0;
+  static const double agdTtCopyWidth = 640.0;
+  static const double agdTtDayTabMinWidth = 86.0;
+  static const double agdTtHeaderSuspendedVeil = 0.18;
+  static const double agdTtTextScaleStacked = 1.15;
 
   // Classes ▸ Répartition des élèves.
   static const double clsRepLetter = 38.0;

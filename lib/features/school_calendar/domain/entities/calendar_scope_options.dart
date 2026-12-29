@@ -23,14 +23,18 @@ class CalendarLevelOption extends Equatable {
   final String code;
   final String name;
 
+  /// L'identifiant du niveau, pour viser ses familles dans un communiqué.
+  final String? id;
+
   const CalendarLevelOption({
     required this.cycleCode,
     required this.code,
     required this.name,
+    this.id,
   });
 
   @override
-  List<Object?> get props => [cycleCode, code, name];
+  List<Object?> get props => [cycleCode, code, name, id];
 }
 
 /// Les cycles et niveaux de l'année en cours : « Concerne », les libellés des

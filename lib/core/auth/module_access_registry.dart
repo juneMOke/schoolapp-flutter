@@ -573,7 +573,13 @@ const Map<String, Map<String, ModuleAccess>> kModuleAccessRegistry = {
     MenuConstants.disciplinesListId: ModuleAccess([Perm.disciplineRead]),
   },
   MenuConstants.coursesMenuId: {
-    MenuConstants.timetableId: ModuleAccess([Perm.scheduleRead]),
+    // L'emploi du temps **personnel** : il suit les cours de l'enseignant. La
+    // direction des études lit `schedule.read` pour les classes (Agenda) sans
+    // avoir de cours à elle : cet écran lui serait vide.
+    MenuConstants.timetableId: ModuleAccess([
+      Perm.scheduleRead,
+      Perm.academicsCourseRead,
+    ], requiresAll: true),
     MenuConstants.courseProgrammeId: ModuleAccess([Perm.academicsCourseRead]),
     MenuConstants.classJournalId: ModuleAccess([Perm.academicsCourseRead]),
     MenuConstants.myCoursesId: ModuleAccess([Perm.academicsCourseRead]),

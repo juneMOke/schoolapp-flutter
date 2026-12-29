@@ -140,16 +140,32 @@ class _EteeloDateInputState extends State<EteeloDateInput> {
 
   // ── Interaction ────────────────────────────────────────────────────────────
 
+  /// Une valeur hors des bornes (une date à corriger parce que l'année a
+  /// changé) ouvre le sélecteur à la borne la plus proche : `showDatePicker`
+  /// refuse une date initiale hors bornes.
+  static DateTime _within(DateTime date, DateTime first, DateTime last) {
+    final day = DateUtils.dateOnly(date);
+    if (day.isBefore(DateUtils.dateOnly(first))) return first;
+    if (day.isAfter(DateUtils.dateOnly(last))) return last;
+    return date;
+  }
+
   Future<void> _pickDate(FormFieldState<DateTime> state) async {
     if (!_interactive) return;
 
     setState(() => _isPickerOpen = true);
 
+    final first = widget.firstDate ?? DateTime(1900);
+    final last = widget.lastDate ?? DateTime.now();
     final picked = await showEteeloDatePicker(
       context: context,
-      initialDate: widget.value ?? widget.initialPickerDate ?? DateTime.now(),
-      firstDate: widget.firstDate ?? DateTime(1900),
-      lastDate: widget.lastDate ?? DateTime.now(),
+      initialDate: _within(
+        widget.value ?? widget.initialPickerDate ?? DateTime.now(),
+        first,
+        last,
+      ),
+      firstDate: first,
+      lastDate: last,
       locale: widget.locale,
       helpText: widget.helpText,
       cancelText: widget.cancelText,

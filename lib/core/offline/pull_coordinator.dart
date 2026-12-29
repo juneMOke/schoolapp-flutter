@@ -373,6 +373,7 @@ class PullCoordinator {
                 handler.resource,
                 PullDiagnosticKind.failed,
                 detail: outcome.error,
+                cause: outcome.cause,
               ),
             );
         }

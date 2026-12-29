@@ -1,4 +1,6 @@
+import 'package:school_app_flutter/core/components/cards/eteelo_dashed_border.dart';
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/controls/eteelo_activatable.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/school_calendar_tones.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -7,7 +9,6 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/helpers/calendar_nature_style.dart';
-import 'package:school_app_flutter/features/school_calendar/presentation/widgets/month/calendar_dashed_bar.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Une puce de la légende (maquette `CalDetail`, `legend`) : un carré de la
@@ -38,7 +39,7 @@ class CalendarLegendChip extends StatelessWidget {
     final tone = nature.tone;
     final ink = shown ? tone.ink : AppColors.textMuted;
     final decoration = shown ? null : TextDecoration.lineThrough;
-    final chip = Opacity(
+    Widget chip(bool focused) => Opacity(
       opacity: shown ? 1 : AppDimensions.calendarLegendStrikeOpacity,
       child: Container(
         constraints: BoxConstraints(
@@ -50,7 +51,19 @@ class CalendarLegendChip extends StatelessWidget {
           horizontal: AppDimensions.calendarLegendChipPaddingH,
         ),
         decoration: BoxDecoration(
-          color: shown ? tone.soft : AppColors.surface,
+          color: shown ? null : AppColors.surface,
+          gradient: shown
+              ? LinearGradient(
+                  colors: [
+                    Color.lerp(
+                      AppColors.surfaceRaised,
+                      tone.tone,
+                      AppDimensions.calendarBandNationalMix,
+                    )!,
+                    tone.soft,
+                  ],
+                )
+              : null,
           borderRadius: AppRadius.brPill,
           border: Border.all(
             color: shown
@@ -59,6 +72,14 @@ class CalendarLegendChip extends StatelessWidget {
                   )
                 : AppColors.border,
           ),
+          boxShadow: focused
+              ? const [
+                  BoxShadow(
+                    color: AppColors.stateFocus,
+                    spreadRadius: AppSpacing.xs / 2,
+                  ),
+                ]
+              : null,
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -107,20 +128,15 @@ class CalendarLegendChip extends StatelessWidget {
       button: true,
       toggled: shown,
       label: '$label, $count',
-      excludeSemantics: true,
-      child: MouseRegion(
-        cursor: SystemMouseCursors.click,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: onTap,
-          child: touch
-              ? ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    minHeight: AppDimensions.minTouchTarget,
-                  ),
-                  child: Align(widthFactor: 1, child: chip),
-                )
-              : chip,
+      child: EteeloActivatable(
+        onActivate: onTap,
+        builder: (context, highlight) => ExcludeSemantics(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minHeight: AppDimensions.minTouchTarget,
+            ),
+            child: Align(widthFactor: 1, child: chip(highlight.focused)),
+          ),
         ),
       ),
     );
@@ -167,24 +183,21 @@ class CalendarSourceKey extends StatelessWidget {
               ),
             ),
           );
-    final internal = compact
-        ? const SizedBox(
-            width: width,
-            child: CalendarDashedBar(color: AppColors.bleuArdoise),
-          )
-        : Container(
-            width: width,
-            height: AppDimensions.calendarKeySwatchHeight,
-            decoration: BoxDecoration(
-              borderRadius: const BorderRadius.all(
-                Radius.circular(AppDimensions.calendarLegendSwatchRadius),
-              ),
-              border: Border.all(
-                color: AppColors.bleuArdoise,
-                width: AppDimensions.calendarBandInternalStroke,
-              ),
-            ),
-          );
+    const internal = SizedBox(
+      width: width,
+      height: AppDimensions.calendarKeySwatchHeight,
+      child: CustomPaint(
+        painter: DashedRRectPainter(
+          color: AppColors.bleuArdoise,
+          borderRadius: BorderRadius.all(
+            Radius.circular(AppDimensions.calendarLegendSwatchRadius),
+          ),
+          strokeWidth: AppDimensions.agdYearKeyStroke,
+          dash: AppDimensions.agdYearKeyDash,
+          gap: AppDimensions.agdYearKeyGap,
+        ),
+      ),
+    );
     Widget item(Widget swatch, List<Widget> rest) => Row(
       mainAxisSize: MainAxisSize.min,
       children: [

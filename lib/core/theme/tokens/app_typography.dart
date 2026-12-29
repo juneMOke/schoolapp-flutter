@@ -614,4 +614,44 @@ class AppTypography {
     fontWeight: FontWeight.w700,
     letterSpacing: 0,
   );
+
+  // Agenda & Horaires v2.
+  static const agendaTileFigure = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 22,
+    height: 1.2,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 0,
+  );
+  static const agendaTileFigureNarrow = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 18,
+    height: 1.2,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 0,
+  );
+  static const agendaHeroYear = TextStyle(
+    fontFamily: 'Lora',
+    fontSize: 20,
+    height: 1.2,
+    fontWeight: FontWeight.w600,
+    letterSpacing: 0,
+  );
+
+  // Calendrier d'une année v2 : le numéro d'un jour de l'agenda.
+  static const agdYearDayNumber = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 16,
+    height: 1.2,
+    fontWeight: FontWeight.w700,
+    fontFeatures: [FontFeature.tabularFigures()],
+  );
+
+  // Agenda ▸ Calendriers scolaires v2.
+  static const agdCalStrong = TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 13,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 0,
+  );
 }

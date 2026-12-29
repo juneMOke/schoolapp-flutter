@@ -4,6 +4,20 @@ import 'package:school_app_flutter/features/schedule/domain/entities/time_slot.d
 import 'package:school_app_flutter/features/schedule/domain/entities/timetable/class_timetable.dart';
 import 'package:school_app_flutter/features/schedule/domain/services/slot_overlap.dart';
 
+/// L'état d'un emploi du temps, en point devant le nom de la classe.
+enum TimetableClassStatus { published, draft, none }
+
+/// Un cycle de l'école, même sans classe ouverte (« Primaire 0 »).
+class TimetableCycle extends Equatable {
+  final String code;
+  final String name;
+
+  const TimetableCycle({required this.code, required this.name});
+
+  @override
+  List<Object?> get props => [code, name];
+}
+
 /// Une classe proposée par le choix Cycle → Niveau → Classe (EDT §4.6 A).
 class TimetableClassOption extends Equatable {
   final String classroomId;
@@ -19,6 +33,9 @@ class TimetableClassOption extends Equatable {
   final String? periodType;
   final String? catalogLevelCode;
 
+  final bool isPublished;
+  final bool hasDraft;
+
   const TimetableClassOption({
     required this.classroomId,
     required this.name,
@@ -29,7 +46,17 @@ class TimetableClassOption extends Equatable {
     this.room,
     this.periodType,
     this.catalogLevelCode,
+    this.isPublished = false,
+    this.hasDraft = false,
   });
+
+  /// L'état montré : un brouillon ne se voit que de qui peut construire.
+  TimetableClassStatus statusFor({required bool canWrite}) =>
+      hasDraft && canWrite
+      ? TimetableClassStatus.draft
+      : isPublished
+      ? TimetableClassStatus.published
+      : TimetableClassStatus.none;
 
   @override
   List<Object?> get props => [
@@ -40,6 +67,8 @@ class TimetableClassOption extends Equatable {
     room,
     periodType,
     catalogLevelCode,
+    isPublished,
+    hasDraft,
   ];
 }
 

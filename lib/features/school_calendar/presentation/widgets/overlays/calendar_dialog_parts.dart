@@ -42,7 +42,7 @@ class DuplicateCalendarNotice extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(l10n.schoolCalendarDuplicateShift, style: style),
+          CalendarMarkedText(l10n.agdCalDuplicateShift, style: style),
           const SizedBox(height: AppSpacing.xs),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -58,18 +58,20 @@ class DuplicateCalendarNotice extends StatelessWidget {
               const SizedBox(width: AppSpacing.tight),
               Expanded(
                 child: Text(
-                  l10n.schoolCalendarDuplicateFramework(
-                    targetFramework?.name ?? '',
-                    targetYear,
-                  ),
+                  awaited
+                      ? l10n.agdCalDuplicateAwaited(targetYear)
+                      : l10n.schoolCalendarDuplicateFramework(
+                          targetFramework?.name ?? '',
+                          targetYear,
+                        ),
                   style: style.copyWith(color: frameworkInk),
                 ),
               ),
             ],
           ),
           const SizedBox(height: AppSpacing.xs),
-          Text(
-            l10n.schoolCalendarDuplicateDraft(
+          CalendarMarkedText(
+            l10n.agdCalDuplicateResult(
               sourceInForce ? 'inForce' : 'other',
               sourceYear,
             ),
@@ -78,6 +80,41 @@ class DuplicateCalendarNotice extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+/// Un texte dont les passages `<b>…</b>` sont gras et `<v>…</v>` gras et
+/// ambrés (« à vérifier »).
+class CalendarMarkedText extends StatelessWidget {
+  final String text;
+  final TextStyle style;
+
+  const CalendarMarkedText(this.text, {super.key, required this.style});
+
+  static final _mark = RegExp(r'<([bv])>(.*?)</\1>');
+
+  @override
+  Widget build(BuildContext context) {
+    final spans = <TextSpan>[];
+    var at = 0;
+    for (final m in _mark.allMatches(text)) {
+      spans
+        ..add(TextSpan(text: text.substring(at, m.start)))
+        ..add(
+          TextSpan(
+            text: m.group(2),
+            style: TextStyle(
+              fontWeight: FontWeight.w700,
+              color: m.group(1) == 'v'
+                  ? AppColors.calendarDraftInk
+                  : AppColors.textPrimary,
+            ),
+          ),
+        );
+      at = m.end;
+    }
+    spans.add(TextSpan(text: text.substring(at)));
+    return Text.rich(TextSpan(children: spans), style: style);
   }
 }
 
