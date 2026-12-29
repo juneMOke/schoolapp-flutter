@@ -449,6 +449,54 @@ void main() {
       expect(repository.refreshes, 1);
     });
 
+    testWidgets('examen sur un férié seul : nommé avant l’envoi', (
+      tester,
+    ) async {
+      final repository = Calendar2026Repository(
+        published: false,
+        events: [
+          ...schoolEvents(),
+          event('Oral de Noël', CalendarNature.exam, d(2026, 12, 25)),
+        ],
+      );
+      await show(tester, repository: repository);
+      await tester.tap(button('Publier'));
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining('1 examen tombe seulement sur des jours fériés'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('« Oral de Noël » ·'), findsOneWidget);
+      await tester.tap(confirm(), warnIfMissed: false);
+      await tester.pumpAndSettle();
+      expect(repository.published_, 0);
+    });
+
+    testWidgets('examen refusé par le serveur : la fenêtre revient et nomme', (
+      tester,
+    ) async {
+      final repository = Calendar2026Repository(published: false)
+        ..publishResults.add(
+          const Left(
+            CalendarRefusalFailure(
+              CalendarRefusal.examOnHoliday,
+              eventIds: ['Proclamation finale'],
+            ),
+          ),
+        );
+      await show(tester, repository: repository);
+      await tester.tap(button('Publier'));
+      await tester.pumpAndSettle();
+      await tester.tap(confirm());
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining('tombe seulement sur des jours fériés'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('« Proclamation finale » ·'), findsOneWidget);
+      expect(repository.published_, 0);
+    });
+
     testWidgets('changé ailleurs : relu, puis la seconde fois passe (AN15)', (
       tester,
     ) async {

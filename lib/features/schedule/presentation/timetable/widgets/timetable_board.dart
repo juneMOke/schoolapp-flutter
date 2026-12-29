@@ -2,8 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
+import 'package:school_app_flutter/core/components/motion/et_rise_in.dart';
 import 'package:school_app_flutter/core/components/status/eteelo_notice.dart';
 import 'package:school_app_flutter/core/helpers/school_time.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
@@ -167,21 +169,34 @@ class _TimetableBoardState extends State<TimetableBoard> {
         : start != null
         ? l10n.agdTtOfflineEdit
         : l10n.agdTtOffline;
-    Widget tinted(String message, IconData icon) => EteeloNotice.tinted(
-      message: message,
-      icon: icon,
-      ink: AppColors.timetableHintInk,
-      background: AppColors.timetableHintSurface,
-      border: AppColors.timetableHintBorder,
+    Widget tinted(String message, IconData icon) => EtRiseIn(
+      child: EteeloNotice.tinted(
+        message: message,
+        icon: icon,
+        ink: AppColors.timetableHintInk,
+        background: AppColors.timetableHintSurface,
+        border: AppColors.timetableHintBorder,
+      ),
+    );
+    // M2, M3 : une autre classe, « Modifier » ou une publication font entrer
+    // la suite en fondu, sans déplacer la barre collée.
+    Widget entering(Object part, Widget child) => EtRiseIn(
+      key: ValueKey((view.classroom.classroomId, part)),
+      duration: AppMotion.layout,
+      offset: Offset.zero,
+      child: child,
     );
     return [
       if (_published == view.classroom.classroomId && !draft)
-        PublishedNotice(
-          name: view.classroom.name,
-          onWrite: PermissionGate.allowsAccess(context, kAnnouncementSendAccess)
-              ? () => announceTimetable(context, view.classroom)
-              : null,
-          onDismiss: () => setState(() => _published = null),
+        EtRiseIn(
+          child: PublishedNotice(
+            name: view.classroom.name,
+            onWrite:
+                PermissionGate.allowsAccess(context, kAnnouncementSendAccess)
+                ? () => announceTimetable(context, view.classroom)
+                : null,
+            onDismiss: () => setState(() => _published = null),
+          ),
         ),
       if (canWrite && view.ended.isNotEmpty)
         EndedGesturesNotice(count: view.ended.length, cubit: cubit),
@@ -189,36 +204,49 @@ class _TimetableBoardState extends State<TimetableBoard> {
       if (draft && !view.othersKnown)
         tinted(l10n.classTimetablePartial, Icons.info_outline_rounded),
       if (view.slots.isEmpty && empty)
-        NoSlotState(name: view.classroom.name)
+        entering('slots', NoSlotState(name: view.classroom.name))
       else if (view.programme.isEmpty && empty && !draft)
-        NoProgrammeState(
-          name: view.classroom.name,
-          onOpenProgramme: programmeOpener(context),
+        entering(
+          'programme',
+          NoProgrammeState(
+            name: view.classroom.name,
+            onOpenProgramme: programmeOpener(context),
+          ),
         )
       else if (draft)
-        TimetableDraftSection(
-          view: view,
-          gestures: _gestures(view),
-          online: online,
-          busy: state.busy,
-          canUndo: state.undoDepth > 0,
-          onCopy: copy,
-          onPublish: () => unawaited(_publish(_gestures(view))),
+        entering(
+          'draft',
+          TimetableDraftSection(
+            view: view,
+            gestures: _gestures(view),
+            online: online,
+            busy: state.busy,
+            canUndo: state.undoDepth > 0,
+            onCopy: copy,
+            onPublish: () => unawaited(_publish(_gestures(view))),
+          ),
         )
       else if (empty)
-        NoTimetableState(view: view, onCreate: start, onCopy: copy)
+        entering(
+          'none',
+          NoTimetableState(view: view, onCreate: start, onCopy: copy),
+        )
       else
-        ClassTimetableConsultation(
-          state: state,
-          cubit: cubit,
-          view: view,
-          online: online,
-          clock: widget.clock,
-          onEdit: start,
-          onCopy: copy,
-          onPrint: online && !state.busy && (view.header?.isPublished ?? false)
-              ? () => unawaited(printTimetable(context, cubit))
-              : null,
+        entering(
+          'published',
+          ClassTimetableConsultation(
+            state: state,
+            cubit: cubit,
+            view: view,
+            online: online,
+            clock: widget.clock,
+            onEdit: start,
+            onCopy: copy,
+            onPrint:
+                online && !state.busy && (view.header?.isPublished ?? false)
+                ? () => unawaited(printTimetable(context, cubit))
+                : null,
+          ),
         ),
     ];
   }

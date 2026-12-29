@@ -13840,6 +13840,8 @@
   "agdYearDeletePublished": "Teachers will no longer see it.",
   "agdYearOutOfYear": "{count, plural, =1{1 event falls outside the national framework year ({range}). Change its date or delete it to publish.} other{{count} events fall outside the national framework year ({range}). Change their dates or delete them to publish.}}",
   "@agdYearOutOfYear": {"placeholders": {"count": {"type": "int"}, "range": {"type": "String"}}},
+  "agdYearExamOnHoliday": "{count, plural, =1{1 exam falls only on public holidays. Change its date or delete it to publish.} other{{count} exams fall only on public holidays. Change their dates or delete them to publish.}}",
+  "@agdYearExamOnHoliday": {"placeholders": {"count": {"type": "int"}}},
   "agdYearOutOfYearItem": "“{title}” · {dates}",
   "@agdYearOutOfYearItem": {"placeholders": {"title": {"type": "String"}, "dates": {"type": "String"}}},
   "agdYearPublishChanged": "The calendar was just changed on another device: it has been reloaded. Check it, then publish again.",

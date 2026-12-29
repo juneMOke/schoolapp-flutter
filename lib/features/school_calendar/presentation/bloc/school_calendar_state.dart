@@ -6,6 +6,7 @@ import 'package:school_app_flutter/features/school_calendar/domain/entities/cale
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_scope_options.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/school_calendar.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/repositories/school_calendar_repository.dart';
+import 'package:school_app_flutter/features/school_calendar/domain/services/exam_on_holiday.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/services/calendar_days.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/services/calendar_phase_rule.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/calendar_summary.dart';
@@ -216,6 +217,25 @@ class SchoolCalendarState extends Equatable {
             (!CalendarDays.within(e.startDate, c.startDate, c.endDate) ||
                 !CalendarDays.within(e.endDate, c.startDate, c.endDate)))
           e,
+    ];
+  }
+
+  /// Les examens de l'école posés seulement sur des fériés : le serveur
+  /// refuserait la publication (`CALENDAR_EXAM_ON_HOLIDAY`). Comme lui, on ne
+  /// juge pas un remplacement.
+  List<CalendarElement> examsOnHolidayOf(SchoolCalendar c) {
+    final national = library.frameworkOf(c.yearLabel)?.items ?? const [];
+    return [
+      for (final r in recordsOf(c))
+        if (!r.isRejectedCreation &&
+            r.element.nature == CalendarNature.exam &&
+            !r.element.isReplacement &&
+            ExamOnHoliday.blocks(
+              r.element.startDate,
+              r.element.endDate,
+              national,
+            ))
+          r.element,
     ];
   }
 

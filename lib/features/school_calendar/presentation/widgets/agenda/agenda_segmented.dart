@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/motion/et_motion.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -7,6 +9,8 @@ import 'package:school_app_flutter/core/theme/tokens/app_elevation.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
+
+part 'agenda_segmented_parts.dart';
 
 /// Un choix d'une [AgendaSegmented].
 class AgendaSegment<T> {
@@ -47,8 +51,86 @@ class AgendaSegmented<T> extends StatelessWidget {
           2 * AppDimensions.agendaSegmentPad) /
       2;
 
+  /// La largeur d'un choix, mesurée : la pastille glisse d'une place à l'autre.
+  double _width(BuildContext context, AgendaSegment<T> s) {
+    double text(String value, TextStyle style) {
+      final painter = TextPainter(
+        text: TextSpan(
+          text: value,
+          style: DefaultTextStyle.of(context).style.merge(style),
+        ),
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
+      )..layout();
+      final width = painter.width.ceilToDouble();
+      painter.dispose();
+      return width;
+    }
+
+    var width =
+        2 * AppSpacing.md + text(s.label, AppTypography.resultsBannerControl);
+    if (s.icon != null) {
+      width += AppDimensions.agendaSegmentIcon + AppSpacing.tight;
+    }
+    if (s.count case final count?) {
+      width +=
+          AppSpacing.tight +
+          math.max(
+            AppDimensions.agendaSegmentCount,
+            text('$count', _Count.style) + 2 * AppSpacing.xs,
+          );
+    }
+    return math.max(width, AppDimensions.minTouchTarget);
+  }
+
   @override
-  Widget build(BuildContext context) => Semantics(
+  Widget build(BuildContext context) {
+    final widths = [for (final s in segments) _width(context, s)];
+    final at = segments.indexWhere((s) => s.value == value);
+    const height = AppDimensions.agendaSegmentHeight;
+    var start = AppDimensions.agendaSegmentPad;
+    for (var i = 0; i < at; i++) {
+      start += widths[i];
+    }
+    return _rail([
+      if (at >= 0)
+        AnimatedPositionedDirectional(
+          duration: etDuration(context, AppMotion.modeSwitch),
+          curve: AppMotion.glide,
+          start: start,
+          width: widths[at],
+          top: 0,
+          bottom: 0,
+          child: Center(
+            child: _Pill(accent: accent, height: height),
+          ),
+        ),
+      Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppDimensions.agendaSegmentPad,
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final (i, segment) in segments.indexed)
+              SizedBox(
+                width: widths[i],
+                child: _Segment<T>(
+                  segment: segment,
+                  selected: i == at,
+                  accent: accent,
+                  onTap: () {
+                    if (segment.value != value) onChanged(segment.value);
+                  },
+                ),
+              ),
+          ],
+        ),
+      ),
+    ]);
+  }
+
+  Widget _rail(List<Widget> children) => Semantics(
     container: true,
     explicitChildNodes: true,
     label: semanticLabel,
@@ -68,134 +150,8 @@ class AgendaSegmented<T> extends StatelessWidget {
               ),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppDimensions.agendaSegmentPad,
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                for (final segment in segments)
-                  _Segment<T>(
-                    segment: segment,
-                    selected: segment.value == value,
-                    accent: accent,
-                    onTap: () {
-                      if (segment.value != value) onChanged(segment.value);
-                    },
-                  ),
-              ],
-            ),
-          ),
+          ...children,
         ],
-      ),
-    ),
-  );
-}
-
-class _Segment<T> extends StatelessWidget {
-  final AgendaSegment<T> segment;
-  final bool selected;
-  final Color accent;
-  final VoidCallback onTap;
-
-  const _Segment({
-    required this.segment,
-    required this.selected,
-    required this.accent,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final ink = selected ? AppColors.textPrimary : AppColors.textSecondary;
-    final radius = BorderRadius.circular(AppDimensions.agendaSegmentRadius);
-    return Semantics(
-      button: true,
-      selected: selected,
-      inMutuallyExclusiveGroup: true,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: radius,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            minHeight: AppDimensions.minTouchTarget,
-            minWidth: AppDimensions.minTouchTarget,
-          ),
-          child: Center(
-            widthFactor: 1,
-            heightFactor: 1,
-            child: AnimatedContainer(
-              duration: etDuration(context, AppMotion.standard),
-              constraints: const BoxConstraints(
-                minHeight: AppDimensions.agendaSegmentHeight,
-              ),
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-              decoration: BoxDecoration(
-                color: selected ? AppColors.surfaceRaised : null,
-                borderRadius: radius,
-                boxShadow: selected
-                    ? [
-                        BoxShadow(color: accent, offset: const Offset(0, 1.5)),
-                        ...AppElevation.shadowRaised,
-                      ]
-                    : null,
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                spacing: AppSpacing.tight,
-                children: [
-                  if (segment.icon case final icon?)
-                    Icon(
-                      icon,
-                      size: AppDimensions.agendaSegmentIcon,
-                      color: selected ? accent : ink,
-                    ),
-                  Text(
-                    segment.label,
-                    style: AppTypography.resultsBannerControl.copyWith(
-                      color: ink,
-                    ),
-                  ),
-                  if (segment.count case final count?)
-                    _Count(count, selected: selected, accent: accent),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _Count extends StatelessWidget {
-  final int count;
-  final bool selected;
-  final Color accent;
-
-  const _Count(this.count, {required this.selected, required this.accent});
-
-  @override
-  Widget build(BuildContext context) => Container(
-    constraints: const BoxConstraints(
-      minWidth: AppDimensions.agendaSegmentCount,
-      minHeight: AppDimensions.agendaSegmentCount,
-    ),
-    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
-    decoration: BoxDecoration(
-      color: selected ? accent : AppColors.agendaSegmentCount,
-      borderRadius: AppRadius.brPill,
-    ),
-    child: Center(
-      widthFactor: 1,
-      heightFactor: 1,
-      child: Text(
-        '$count',
-        style: AppTypography.labelSmall.copyWith(
-          color: selected ? AppColors.textOnDark : AppColors.textSecondary,
-          fontWeight: FontWeight.w700,
-        ),
       ),
     ),
   );

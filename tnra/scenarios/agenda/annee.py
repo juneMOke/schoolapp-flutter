@@ -627,6 +627,9 @@ def an22(a):
     try:
         rendu = envoyer(lire(), "vide/tardif", "SCHOOL_LIFE", "TNRA tardif", "2028-07-05", role="vide")
         a.verifie(rendu["outcome"] == "APPLIED" and evenements(si="to_verify") == "1", str(rendu))
+        # Sans cadre, aucun férié n'est connu : l'examen de Noël passe la saisie.
+        rendu = envoyer(lire(), "vide/noel", "EXAM", "TNRA Noël", "2027-12-25", role="vide")
+        a.verifie(rendu["outcome"] == "APPLIED", str(rendu))
         jeu().FIN = date(2027, 7, 2)  # le cadre s'arrête une semaine plus tôt : le 30 juin 2028
         jeu().en_plateforme(lambda p: jeu().poser_cadre(p, SUIVANT, -364))
         reponse = publier()
@@ -651,6 +654,18 @@ def an22(a):
         a.toucher("Enregistrer", -1)
         attend_base(a, lambda: evenements("start_date", "title = 'TNRA tardif'"), "2028-06-28", "la correction")
         tout_parti(a)
+        reponse = publier()
+        refuse(a, reponse, "CALENDAR_EXAM_ON_HOLIDAY")
+        a.verifie(reponse[1]["details"]["eventIds"] == [evenements("id", "title = 'TNRA Noël'")], f"Le refus nomme {reponse[1].get('details')}")
+        a.toucher("Publier")
+        montre(a, "1 examen tombe seulement sur des jours fériés", "« TNRA Noël »")
+        a.toucher("Publier", -1)
+        time.sleep(1)
+        a.verifie(lire("status") == "DRAFT", "Publié avec un examen sur un férié.")
+        a.fermer()
+        envoyer(lire(), "vide/noel", "EXAM", "TNRA Noël", "2027-12-25", "2027-12-27", role="vide")
+        attend_base(a, lambda: evenements("end_date", "title = 'TNRA Noël'"), "2027-12-27", "l'examen déplacé")
+        _ouvrir(a, SUIVANT)
         a.toucher("Publier")
         montre(a, f"Publier le calendrier {SUIVANT} ?")
         a.toucher("Publier", -1)

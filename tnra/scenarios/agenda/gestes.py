@@ -68,9 +68,9 @@ def exact(a, texte, delai=45):
 
 
 def ouvrir(a, page, attendu=None, format="poste", **question):
-    """La page relue depuis l'accueil, réseau rétabli."""
+    """La page relue depuis l'accueil, réseau rétabli sauf coupure demandée (`couper_reseau`)."""
     a.fermer()
-    if a.relais:
+    if a.relais and not getattr(a, "coupe", False):
         a.relais.retablir()
     a.format(format)
     a.aller("/home")
@@ -99,11 +99,13 @@ def tuile(a, titre):
 
 # ── Second poste ──
 @functools.cache
-def poste(role="direction"):
+def poste(role=None):
+    # Chaque base a son école : R sur la base M, l'école aux deux rythmes sur la base N.
+    role = role or {"M": "direction", "N": "rythmes"}[ETAT]
     return jeu().connexion(os.environ[f"TNRA_{role.upper()}_EMAIL"])
 
 
-def api(methode, chemin, corps=None, role="direction"):
+def api(methode, chemin, corps=None, role=None):
     """(code, corps) : un refus se lit, il n'arrête rien."""
     r = urllib.request.Request(jeu().API + chemin, None if corps is None else json.dumps(corps).encode(), method=methode,
                                headers={"Content-Type": "application/json", "Authorization": f"Bearer {poste(role)['jeton']}"})
@@ -124,7 +126,7 @@ def refuse(a, reponse, code):
     a.verifie(reponse[1].get("detailCode") == code, f"Refus attendu {code}, reçu {reponse[0]} {str(reponse[1])[:300]}")
 
 
-def envoyer(calendrier, cle, nature, titre, debut, fin=None, role="direction", **plus):
+def envoyer(calendrier, cle, nature, titre, debut, fin=None, role=None, **plus):
     """Un événement posé depuis un autre poste ; rend le résultat de sa ligne."""
     ligne = {**jeu().evenement(calendrier, cle, nature, titre, debut, fin), **plus}
     code, corps = api("POST", "/sync/calendar/events", {"events": [ligne]}, role)
@@ -204,11 +206,13 @@ def prendre(a, dossier, page, image, *gestes, texte=1, fige=True, defile=0, tele
 
 def couper_reseau(a):
     """Hors ligne pour l'application aussi : le relais refuse, et le poste se dit sans réseau."""
+    a.coupe = True
     a.relais.debrancher()
     a.ordre("reseau", on=0)
 
 
 def rendre_reseau(a):
+    a.coupe = False
     a.relais.retablir()
     a.ordre("reseau", on=1)
 
