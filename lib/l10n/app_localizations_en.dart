@@ -17829,12 +17829,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String journalEmptyMessage(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMEEEEd(
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMEEEEd(
       localeName,
     );
     final String dateString = dateDateFormat.format(date);
 
-    return 'No session is scheduled on $dateString. The journal fills in from the day\'s sessions.';
+    return 'The timetable has no lessons on $dateString.';
   }
 
   @override
@@ -17844,15 +17844,11 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     final String dateString = dateDateFormat.format(date);
 
-    return 'Go to $dateString';
+    return 'See $dateString';
   }
 
   @override
   String get journalLoading => 'Loading the journal';
-
-  @override
-  String get journalHelp =>
-      'Tap a session to fill it in. Link it to a chapter of the syllabus to reuse its content.';
 
   @override
   String get journalErrorTitle => 'Journal unreadable';
@@ -17880,70 +17876,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get journalChapterLabel => 'Syllabus chapter';
 
   @override
-  String get journalChapterNone => '— Off syllabus / free session';
-
-  @override
   String journalChapterOption(int number, String title, String statut) {
     return '$number. $title ($statut)';
   }
 
   @override
-  String get journalChapterHelpLinked =>
-      'Objective, content, strategies and resources come from the chapter; adjust them freely.';
-
-  @override
-  String get journalChapterHelpFree =>
-      'Off-syllabus session: it does not count towards the syllabus progress.';
-
-  @override
-  String get journalChapterHelpEmpty =>
-      'This course has no chapter yet: create one in Courses ▸ My courses.';
-
-  @override
   String get journalChapterApply => 'Reuse the chapter';
-
-  @override
-  String get journalFieldCbLabel => 'C.B — Core competency';
-
-  @override
-  String get journalFieldContenuLabel => 'Content — topic';
-
-  @override
-  String get journalPlaceholderObjectif => 'Be able to…';
-
-  @override
-  String get journalPlaceholderRessources => 'Textbook p. 42, board…';
-
-  @override
-  String get journalPlaceholderObservation => 'To complete after the session…';
-
-  @override
-  String get journalRequiredObjectif => 'Enter the session\'s objective.';
-
-  @override
-  String get journalRequiredContenu => 'Enter the session\'s content.';
-
-  @override
-  String get journalClear => 'Clear the session';
-
-  @override
-  String get journalSave => 'Save';
 
   @override
   String journalSaved(String rank) {
     return '$rank session saved';
-  }
-
-  @override
-  String get journalCleared => 'Session cleared';
-
-  @override
-  String get journalSaveFailed =>
-      'The session could not be saved on this tablet. Try again.';
-
-  @override
-  String journalRejectedNotice(String code) {
-    return 'The server refused this entry ($code). Correct it, then save again.';
   }
 
   @override
@@ -18007,10 +17949,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String journalFieldSemantics(String label, String value) {
     return '$label: $value';
   }
-
-  @override
-  String get journalRejectedNoticeNoCode =>
-      'The server refused this entry. Correct it, then save again.';
 
   @override
   String get journalChapterUnavailable =>
@@ -48733,11 +48671,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get crsJnNext => 'Next lesson';
 
   @override
-  String crsJnPosition(int index, int count) {
-    return '$index of $count';
-  }
-
-  @override
   String get crsJnSuggestExercises => 'Exercises in notebook';
 
   @override
@@ -48783,19 +48716,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get crsJnOffline =>
       'Offline. Keep writing: everything is saved on this device and will be sent once you are back online.';
-
-  @override
-  String get crsJnEmptyTitle => 'No classes this day';
-
-  @override
-  String crsJnEmptyHint(String day) {
-    return 'Your timetable has no lessons on $day.';
-  }
-
-  @override
-  String crsJnEmptySee(String day) {
-    return 'See $day';
-  }
 
   @override
   String get crsJnNoCourseTitle => 'No courses yet';

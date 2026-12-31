@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/academics/data/repositories/offline/grades_referential_pull_repository_impl.dart';
 import 'package:school_app_flutter/core/offline/resource_sync_signals.dart';
 import 'package:school_app_flutter/core/offline/tombstone/tombstone_pull_repository.dart';
 import 'package:school_app_flutter/features/academics/data/repositories/offline/academics_cours_pull_repository_impl.dart';
@@ -18,6 +19,8 @@ class JournalChangeSource extends ResourceSyncSignals {
 
   static const Set<String> watchedResources = {
     kAcademicsJournalResourcePrefix,
+    // La date depuis laquelle l'évaluation est exigée.
+    kGradesReferentialResource,
     kScheduleTimeSlotsResource,
     kScheduleSessionsResource,
     kAcademicsCoursResourcePrefix,

@@ -74,7 +74,11 @@ void main() {
     });
     final api = JournalReadApi(Dio()..httpClientAdapter = adapter);
 
-    final lines = await api.dayOf(const {}, 't', DateTime(2026, 10, 14));
+    final (:lines, :evaluationRequiredFrom) = await api.dayOf(
+      const {},
+      't',
+      DateTime(2026, 10, 14),
+    );
 
     expect(adapter.captured?.queryParameters, {
       'teacherId': 't',
@@ -86,7 +90,8 @@ void main() {
     expect(lines.last.slot, isNull);
     expect(lines.last.timeSlotId, 's-gone');
     expect(lines.last.inTimetable, isFalse);
-    expect(lines.last.entry?.isFilled, isTrue);
+    expect(lines.last.entry?.fields.filledCount, 2);
+    expect(evaluationRequiredFrom, isNull);
     expect(lines.last.subjectLabel, isEmpty);
   });
 

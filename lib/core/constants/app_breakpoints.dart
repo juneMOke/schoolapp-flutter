@@ -232,6 +232,9 @@ class AppBreakpoints {
   // Journal, direction : au-delà, les professeurs en colonne à gauche (300)
   // et la feuille du jour à droite, assez large pour rester une feuille.
   static const double journalDirectionSplitMin = 1260.0;
+
+  /// Mon journal : six jours avec leur compte et deux flèches sur une ligne.
+  static const double journalDaysFullMin = 960.0;
   // Présences, fiche mensuelle (largeur de l'onglet) : au-delà, les élèves en
   // colonne à gauche, la fiche du mois à droite.
   static const double studentMonthSplitMin = 1100.0;

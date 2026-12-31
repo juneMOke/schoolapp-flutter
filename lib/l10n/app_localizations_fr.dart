@@ -17941,16 +17941,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get journalEmptyCell => '—';
 
   @override
-  String get journalEmptyTitle => 'Aucun cours ce jour';
+  String get journalEmptyTitle => 'Pas de cours ce jour';
 
   @override
   String journalEmptyMessage(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMEEEEd(
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMEEEEd(
       localeName,
     );
     final String dateString = dateDateFormat.format(date);
 
-    return 'Aucune séance n\'est prévue à l\'emploi du temps le $dateString. Le journal se remplit à partir de vos séances du jour.';
+    return 'L\'emploi du temps ne prévoit aucune séance ce $dateString.';
   }
 
   @override
@@ -17960,15 +17960,11 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     final String dateString = dateDateFormat.format(date);
 
-    return 'Aller au $dateString';
+    return 'Voir $dateString';
   }
 
   @override
   String get journalLoading => 'Chargement du journal';
-
-  @override
-  String get journalHelp =>
-      'Touchez une séance pour la remplir. Rattachez-la à un chapitre du programme pour en reprendre le contenu.';
 
   @override
   String get journalErrorTitle => 'Journal illisible';
@@ -17996,70 +17992,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get journalChapterLabel => 'Chapitre du programme';
 
   @override
-  String get journalChapterNone => '— Hors programme / séance libre';
-
-  @override
   String journalChapterOption(int number, String title, String statut) {
     return '$number. $title ($statut)';
   }
 
   @override
-  String get journalChapterHelpLinked =>
-      'Objectif, contenu, stratégies et ressources sont repris du chapitre ; ajustez-les librement.';
-
-  @override
-  String get journalChapterHelpFree =>
-      'Séance hors programme : elle ne compte pas dans l\'avancement du programme.';
-
-  @override
-  String get journalChapterHelpEmpty =>
-      'Ce cours n\'a pas encore de chapitre : créez-le dans Cours ▸ Mes cours.';
-
-  @override
   String get journalChapterApply => 'Reprendre du chapitre';
-
-  @override
-  String get journalFieldCbLabel => 'C.B — Compétence de base';
-
-  @override
-  String get journalFieldContenuLabel => 'Contenu — matière / sujet';
-
-  @override
-  String get journalPlaceholderObjectif => 'Être capable de…';
-
-  @override
-  String get journalPlaceholderRessources => 'Manuel p. 42, tableau…';
-
-  @override
-  String get journalPlaceholderObservation => 'À compléter après la séance…';
-
-  @override
-  String get journalRequiredObjectif => 'Indiquez l\'objectif de la séance.';
-
-  @override
-  String get journalRequiredContenu => 'Indiquez le contenu de la séance.';
-
-  @override
-  String get journalClear => 'Vider la séance';
-
-  @override
-  String get journalSave => 'Enregistrer';
 
   @override
   String journalSaved(String rank) {
     return 'Séance de $rank heure enregistrée';
-  }
-
-  @override
-  String get journalCleared => 'Séance vidée';
-
-  @override
-  String get journalSaveFailed =>
-      'La séance n\'a pas pu être enregistrée sur la tablette. Réessayez.';
-
-  @override
-  String journalRejectedNotice(String code) {
-    return 'Le serveur a refusé cette saisie ($code). Corrigez-la, puis enregistrez à nouveau.';
   }
 
   @override
@@ -18123,10 +18065,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String journalFieldSemantics(String label, String value) {
     return '$label : $value';
   }
-
-  @override
-  String get journalRejectedNoticeNoCode =>
-      'Le serveur a refusé cette saisie. Corrigez-la, puis enregistrez à nouveau.';
 
   @override
   String get journalChapterUnavailable =>
@@ -49236,11 +49174,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get crsJnNext => 'Séance suivante';
 
   @override
-  String crsJnPosition(int index, int count) {
-    return '$index sur $count';
-  }
-
-  @override
   String get crsJnSuggestExercises => 'Exercices au cahier';
 
   @override
@@ -49286,19 +49219,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get crsJnOffline =>
       'Hors connexion. Continuez à écrire : tout est gardé sur l\'appareil et partira au retour du réseau.';
-
-  @override
-  String get crsJnEmptyTitle => 'Pas de cours ce jour';
-
-  @override
-  String crsJnEmptyHint(String day) {
-    return 'Votre emploi du temps ne prévoit aucune séance ce $day.';
-  }
-
-  @override
-  String crsJnEmptySee(String day) {
-    return 'Voir $day';
-  }
 
   @override
   String get crsJnNoCourseTitle => 'Aucun cours pour le moment';

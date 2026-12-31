@@ -27265,13 +27265,13 @@ abstract class AppLocalizations {
   /// No description provided for @journalEmptyMessage.
   ///
   /// In en, this message translates to:
-  /// **'No session is scheduled on {date}. The journal fills in from the day\'s sessions.'**
+  /// **'The timetable has no lessons on {date}.'**
   String journalEmptyMessage(DateTime date);
 
   /// No description provided for @journalEmptyNext.
   ///
   /// In en, this message translates to:
-  /// **'Go to {date}'**
+  /// **'See {date}'**
   String journalEmptyNext(DateTime date);
 
   /// No description provided for @journalLoading.
@@ -27279,12 +27279,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Loading the journal'**
   String get journalLoading;
-
-  /// No description provided for @journalHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap a session to fill it in. Link it to a chapter of the syllabus to reuse its content.'**
-  String get journalHelp;
 
   /// No description provided for @journalErrorTitle.
   ///
@@ -27316,35 +27310,11 @@ abstract class AppLocalizations {
   /// **'Syllabus chapter'**
   String get journalChapterLabel;
 
-  /// No description provided for @journalChapterNone.
-  ///
-  /// In en, this message translates to:
-  /// **'— Off syllabus / free session'**
-  String get journalChapterNone;
-
   /// No description provided for @journalChapterOption.
   ///
   /// In en, this message translates to:
   /// **'{number}. {title} ({statut})'**
   String journalChapterOption(int number, String title, String statut);
-
-  /// No description provided for @journalChapterHelpLinked.
-  ///
-  /// In en, this message translates to:
-  /// **'Objective, content, strategies and resources come from the chapter; adjust them freely.'**
-  String get journalChapterHelpLinked;
-
-  /// No description provided for @journalChapterHelpFree.
-  ///
-  /// In en, this message translates to:
-  /// **'Off-syllabus session: it does not count towards the syllabus progress.'**
-  String get journalChapterHelpFree;
-
-  /// No description provided for @journalChapterHelpEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'This course has no chapter yet: create one in Courses ▸ My courses.'**
-  String get journalChapterHelpEmpty;
 
   /// No description provided for @journalChapterApply.
   ///
@@ -27352,83 +27322,11 @@ abstract class AppLocalizations {
   /// **'Reuse the chapter'**
   String get journalChapterApply;
 
-  /// No description provided for @journalFieldCbLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'C.B — Core competency'**
-  String get journalFieldCbLabel;
-
-  /// No description provided for @journalFieldContenuLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Content — topic'**
-  String get journalFieldContenuLabel;
-
-  /// No description provided for @journalPlaceholderObjectif.
-  ///
-  /// In en, this message translates to:
-  /// **'Be able to…'**
-  String get journalPlaceholderObjectif;
-
-  /// No description provided for @journalPlaceholderRessources.
-  ///
-  /// In en, this message translates to:
-  /// **'Textbook p. 42, board…'**
-  String get journalPlaceholderRessources;
-
-  /// No description provided for @journalPlaceholderObservation.
-  ///
-  /// In en, this message translates to:
-  /// **'To complete after the session…'**
-  String get journalPlaceholderObservation;
-
-  /// No description provided for @journalRequiredObjectif.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter the session\'s objective.'**
-  String get journalRequiredObjectif;
-
-  /// No description provided for @journalRequiredContenu.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter the session\'s content.'**
-  String get journalRequiredContenu;
-
-  /// No description provided for @journalClear.
-  ///
-  /// In en, this message translates to:
-  /// **'Clear the session'**
-  String get journalClear;
-
-  /// No description provided for @journalSave.
-  ///
-  /// In en, this message translates to:
-  /// **'Save'**
-  String get journalSave;
-
   /// No description provided for @journalSaved.
   ///
   /// In en, this message translates to:
   /// **'{rank} session saved'**
   String journalSaved(String rank);
-
-  /// No description provided for @journalCleared.
-  ///
-  /// In en, this message translates to:
-  /// **'Session cleared'**
-  String get journalCleared;
-
-  /// No description provided for @journalSaveFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'The session could not be saved on this tablet. Try again.'**
-  String get journalSaveFailed;
-
-  /// No description provided for @journalRejectedNotice.
-  ///
-  /// In en, this message translates to:
-  /// **'The server refused this entry ({code}). Correct it, then save again.'**
-  String journalRejectedNotice(String code);
 
   /// No description provided for @subMenuClassJournal.
   ///
@@ -27523,12 +27421,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{label}: {value}'**
   String journalFieldSemantics(String label, String value);
-
-  /// No description provided for @journalRejectedNoticeNoCode.
-  ///
-  /// In en, this message translates to:
-  /// **'The server refused this entry. Correct it, then save again.'**
-  String get journalRejectedNoticeNoCode;
 
   /// No description provided for @journalChapterUnavailable.
   ///
@@ -71204,12 +71096,6 @@ abstract class AppLocalizations {
   /// **'Next lesson'**
   String get crsJnNext;
 
-  /// No description provided for @crsJnPosition.
-  ///
-  /// In en, this message translates to:
-  /// **'{index} of {count}'**
-  String crsJnPosition(int index, int count);
-
   /// No description provided for @crsJnSuggestExercises.
   ///
   /// In en, this message translates to:
@@ -71299,24 +71185,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Offline. Keep writing: everything is saved on this device and will be sent once you are back online.'**
   String get crsJnOffline;
-
-  /// No description provided for @crsJnEmptyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'No classes this day'**
-  String get crsJnEmptyTitle;
-
-  /// No description provided for @crsJnEmptyHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Your timetable has no lessons on {day}.'**
-  String crsJnEmptyHint(String day);
-
-  /// No description provided for @crsJnEmptySee.
-  ///
-  /// In en, this message translates to:
-  /// **'See {day}'**
-  String crsJnEmptySee(String day);
 
   /// No description provided for @crsJnNoCourseTitle.
   ///

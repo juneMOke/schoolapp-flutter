@@ -1,3 +1,5 @@
+import 'package:equatable/equatable.dart';
+import 'package:school_app_flutter/features/class_journal/domain/services/journal_fill_rule.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_entry.dart';
 import 'package:school_app_flutter/features/class_journal/domain/services/journal_calendar.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/weekly_timetable.dart';
@@ -6,20 +8,30 @@ import 'package:school_app_flutter/features/schedule/domain/entities/weekly_time
 class JournalCourse {
   final String subjectLabel;
   final String classroomLabel;
+  final String? classroomId;
 
   const JournalCourse({
     required this.subjectLabel,
     required this.classroomLabel,
+    this.classroomId,
   });
 }
 
 /// Un chapitre tel que l'étiquette le montre : son numéro (rang dans le
 /// programme, à partir de 1) et son titre.
-class JournalChapterRef {
+class JournalChapterRef extends Equatable {
+  final String id;
   final int number;
   final String title;
 
-  const JournalChapterRef({required this.number, required this.title});
+  const JournalChapterRef({
+    required this.id,
+    required this.number,
+    required this.title,
+  });
+
+  @override
+  List<Object?> get props => [id, number, title];
 }
 
 /// Tout ce qu'il faut, déjà lu sur la tablette, pour composer une page.
@@ -39,11 +51,38 @@ class JournalDaySources {
   final Map<String, JournalChapterRef> chapters;
   final JournalCalendar calendar;
 
+  /// Par cours, le chapitre à enseigner : celui en cours, sinon le premier
+  /// qui reste à voir.
+  final Map<String, JournalChapterRef> planned;
+
+  /// Les classes du professeur, dans l'ordre qui fixe leur couleur.
+  final List<String> classOrder;
+  final JournalFillRule rule;
+
   const JournalDaySources({
     required this.timetable,
     required this.courses,
     required this.entries,
     required this.chapters,
     required this.calendar,
+    this.planned = const {},
+    this.classOrder = const [],
+    this.rule = const JournalFillRule(),
   });
+
+  /// Les mêmes sources, avec la séance qu'on vient d'écrire.
+  JournalDaySources withEntry(JournalEntry entry) => JournalDaySources(
+    timetable: timetable,
+    courses: courses,
+    entries: [
+      for (final e in entries)
+        if (e.id != entry.id) e,
+      entry,
+    ],
+    chapters: chapters,
+    calendar: calendar,
+    planned: planned,
+    classOrder: classOrder,
+    rule: rule,
+  );
 }

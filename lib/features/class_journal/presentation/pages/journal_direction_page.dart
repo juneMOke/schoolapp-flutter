@@ -113,7 +113,6 @@ class _TeacherJournal extends StatelessWidget {
       child: JournalView(
         onOpen: (line) =>
             showJournalEntryReadDialog(context, line, cubit.state.date),
-        editable: false,
       ),
     );
   }

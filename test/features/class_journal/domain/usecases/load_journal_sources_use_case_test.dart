@@ -8,7 +8,7 @@ import 'package:school_app_flutter/features/academics/domain/entities/course_ref
 import 'package:school_app_flutter/features/academics/domain/entities/course_summary.dart';
 import 'package:school_app_flutter/features/academics/domain/repositories/course_repository.dart';
 import 'package:school_app_flutter/features/class_journal/domain/repositories/journal_repository.dart';
-import 'package:school_app_flutter/features/class_journal/domain/usecases/load_journal_day_use_case.dart';
+import 'package:school_app_flutter/features/class_journal/domain/usecases/load_journal_sources_use_case.dart';
 import 'package:school_app_flutter/features/course_programme/domain/entities/chapitre.dart';
 import 'package:school_app_flutter/features/course_programme/domain/entities/programme.dart';
 import 'package:school_app_flutter/features/course_programme/domain/repositories/programme_repository.dart';
@@ -30,10 +30,8 @@ void main() {
   late _MockCourses courses;
   late _MockJournal journal;
   late _MockProgramme programme;
-  late LoadJournalDayUseCase load;
+  late LoadJournalSourcesUseCase load;
 
-  // Mercredi 14 octobre 2026, 9 h à Kinshasa.
-  final now = DateTime.utc(2026, 10, 14, 8).millisecondsSinceEpoch;
   final wednesday = DateTime(2026, 10, 14);
   final year = AcademicYear(
     id: 'ay',
@@ -49,12 +47,13 @@ void main() {
     courses = _MockCourses();
     journal = _MockJournal();
     programme = _MockProgramme();
-    load = LoadJournalDayUseCase(
+    load = LoadJournalSourcesUseCase(
       schedule: schedule,
       courses: courses,
       journal: journal,
       programme: programme,
-      now: () => now,
+      classOrder: () async => const ['room-6b'],
+      evaluationRequiredFrom: () async => DateTime(2027, 2),
     );
     when(() => schedule.getMyTimetable('ay')).thenAnswer(
       (_) async => Right(timetableOf({(Weekday.wed, 's1'): 'maths-7a'})),
@@ -77,12 +76,8 @@ void main() {
     );
   });
 
-  test('aujourd\'hui est le jour de l\'école', () {
-    expect(load.today(), wednesday);
-  });
-
   test(
-    'compose la page : séances, entrées des cours du prof, chapitres',
+    'les séances, les entrées des cours du prof, leurs programmes',
     () async {
       when(() => journal.entriesOfCours(any())).thenAnswer(
         (_) async => Right([
@@ -95,6 +90,9 @@ void main() {
           entryOf(coursId: 'physique-6b', date: wednesday, slot: 's3'),
         ]),
       );
+      when(
+        () => programme.loadProgramme('physique-6b'),
+      ).thenAnswer((_) async => const Left(StorageFailure('ko')));
       when(() => programme.loadProgramme('maths-7a')).thenAnswer(
         (_) async => const Right(
           Programme(
@@ -121,20 +119,20 @@ void main() {
         ),
       );
 
-      final day = (await load(
-        wednesday,
-        year: year,
+      final sources = (await load(
+        year,
       )).getOrElse(() => throw StateError('échec'));
 
       final queried =
           verify(() => journal.entriesOfCours(captureAny())).captured.single
               as Set<String>;
       expect(queried, {'maths-7a', 'physique-6b'});
-      expect(day.lines.first.chapter?.number, 2);
-      expect(day.lines.last.subjectLabel, 'Physique');
-      expect(day.lines.last.scheduled, isFalse);
-      expect(day.pageNumber, 2);
-      verifyNever(() => programme.loadProgramme('physique-6b'));
+      expect(sources.chapters['ch-b']?.number, 2);
+      // Rien n'est encore en cours : le premier qui reste à voir.
+      expect(sources.planned['maths-7a']?.title, 'A');
+      expect(sources.courses['physique-6b']?.subjectLabel, 'Physique');
+      expect(sources.classOrder, ['room-6b']);
+      expect(sources.rule.requiresEvaluation(DateTime(2027, 2)), isTrue);
     },
   );
 
@@ -143,7 +141,7 @@ void main() {
       () => schedule.getMyTimetable('ay'),
     ).thenAnswer((_) async => const Left(StorageFailure('ko')));
 
-    expect((await load(wednesday, year: year)).isLeft(), isTrue);
+    expect((await load(year)).isLeft(), isTrue);
     verifyNever(() => journal.entriesOfCours(any()));
   });
 
@@ -154,8 +152,11 @@ void main() {
     when(
       () => journal.entriesOfCours(any()),
     ).thenAnswer((_) async => const Right([]));
+    when(
+      () => programme.loadProgramme(any()),
+    ).thenAnswer((_) async => const Left(StorageFailure('ko')));
 
-    final result = await load(wednesday, year: year);
+    final result = await load(year);
 
     expect(result.isRight(), isTrue);
   });

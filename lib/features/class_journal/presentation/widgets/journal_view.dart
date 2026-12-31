@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/status/eteelo_notice.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_day.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_line.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_day_cubit.dart';
@@ -18,14 +16,10 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// Une page du journal : l'en-tête du jour, toujours visible, puis la zone
 /// d'état — squelette, feuille (large) ou cartes (étroit), vide, erreur.
 class JournalView extends StatelessWidget {
-  /// Ouvre une séance (saisie, ou lecture seule) ; `null` : rien ne s'ouvre.
+  /// Ouvre une séance en lecture ; `null` : rien ne s'ouvre.
   final ValueChanged<JournalLine>? onOpen;
 
-  /// Les séances s'ouvrent en saisie : l'aide « Touchez une séance pour la
-  /// remplir » n'a de sens qu'alors.
-  final bool editable;
-
-  const JournalView({super.key, this.onOpen, this.editable = false});
+  const JournalView({super.key, this.onOpen});
 
   @override
   Widget build(BuildContext context) {
@@ -76,7 +70,7 @@ class JournalView extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpacing.md),
                 ],
-                _ReadyBody(day: day, onOpen: onOpen, editable: editable),
+                _ReadyBody(day: day, onOpen: onOpen),
               ],
             ),
           },
@@ -89,9 +83,7 @@ class JournalView extends StatelessWidget {
 class _ReadyBody extends StatelessWidget {
   final JournalDay day;
   final ValueChanged<JournalLine>? onOpen;
-  final bool editable;
-
-  const _ReadyBody({required this.day, required this.editable, this.onOpen});
+  const _ReadyBody({required this.day, this.onOpen});
 
   @override
   Widget build(BuildContext context) {
@@ -102,26 +94,11 @@ class _ReadyBody extends StatelessWidget {
         onOpenDay: context.read<JournalDayCubit>().show,
       );
     }
-    final l10n = AppLocalizations.of(context)!;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        LayoutBuilder(
-          builder: (context, constraints) =>
-              constraints.maxWidth >= AppDimensions.journalBreakpoint
-              ? JournalSheet(lines: day.lines, onOpen: onOpen)
-              : JournalCardList(lines: day.lines, onOpen: onOpen),
-        ),
-        if (editable) ...[
-          const SizedBox(height: AppSpacing.md),
-          Text(
-            l10n.journalHelp,
-            style: AppTypography.bodySmall.copyWith(
-              color: AppColors.textSecondary,
-            ),
-          ),
-        ],
-      ],
+    return LayoutBuilder(
+      builder: (context, constraints) =>
+          constraints.maxWidth >= AppDimensions.journalBreakpoint
+          ? JournalSheet(lines: day.lines, onOpen: onOpen)
+          : JournalCardList(lines: day.lines, onOpen: onOpen),
     );
   }
 }

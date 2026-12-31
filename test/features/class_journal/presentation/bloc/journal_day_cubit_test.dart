@@ -8,12 +8,12 @@ import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/academic_year/domain/entities/academic_year.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_day.dart';
-import 'package:school_app_flutter/features/class_journal/domain/usecases/load_journal_day_use_case.dart';
+import 'package:school_app_flutter/features/class_journal/domain/usecases/journal_day_loader.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_change_source.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_day_cubit.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_day_state.dart';
 
-class _MockLoad extends Mock implements LoadJournalDayUseCase {}
+class _MockLoad extends Mock implements JournalDayLoader {}
 
 class _MockSource extends Mock implements JournalChangeSource {}
 

@@ -8,6 +8,7 @@ import 'package:school_app_flutter/features/class_journal/domain/entities/journa
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_line.dart';
 import 'package:school_app_flutter/features/class_journal/domain/repositories/journal_direction_repository.dart';
 import 'package:school_app_flutter/features/class_journal/domain/services/journal_chapter_refs.dart';
+import 'package:school_app_flutter/features/class_journal/domain/services/journal_fill_rule.dart';
 import 'package:school_app_flutter/features/class_journal/domain/services/journal_status_rule.dart';
 import 'package:school_app_flutter/features/class_journal/domain/usecases/journal_day_loader.dart';
 import 'package:school_app_flutter/features/course_programme/domain/repositories/programme_repository.dart';
@@ -44,12 +45,18 @@ class LoadTeacherJournalDayUseCase implements JournalDayLoader {
     required AcademicYear year,
   }) async => (await _direction.dayOf(teacherId, date)).fold(
     (failure) async => Left(failure),
-    (lines) async {
+    (read) async {
+      final (:lines, :evaluationRequiredFrom) = read;
+      final rule = JournalFillRule(
+        evaluationRequiredFrom: evaluationRequiredFrom,
+      );
       final chapters = await _chapters.of({
         for (final line in lines)
           if (line.entry?.chapitreId != null) line.coursId,
       });
-      final today = this.today();
+      final now = SchoolTime.wallClock(
+        DateTime.fromMillisecondsSinceEpoch(_now()),
+      );
       return Right(
         JournalDay(
           date: date,
@@ -66,9 +73,13 @@ class LoadTeacherJournalDayUseCase implements JournalDayLoader {
                 status: JournalStatusRule.of(
                   line.entry,
                   date: date,
-                  today: today,
+                  now: now,
+                  slot: line.slot,
+                  rule: rule,
                 ),
-                chapter: switch (chapters[line.entry?.chapitreId]) {
+                chapter: switch (chapters[line.coursId]?.chapters[line
+                    .entry
+                    ?.chapitreId]) {
                   final ref? => JournalChapterTag(
                     number: ref.number,
                     title: ref.title,
