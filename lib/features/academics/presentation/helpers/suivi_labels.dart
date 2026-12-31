@@ -13,6 +13,11 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// Les mots de Mes évaluations, à un seul endroit : listes, cours, aperçus et
 /// évaluation ouverte disent la même chose de la même façon.
 abstract final class SuiviLabels {
+  /// « d'algèbre », « de français » : `true` devant une voyelle ou un h muet.
+  static String elides(String branche) => '${_vowel.hasMatch(branche)}';
+
+  static final _vowel = RegExp('^[aàâeéèêiîoôuùyh]', caseSensitive: false);
+
   /// « 10 juin 2026 ».
   static String date(BuildContext context, DateTime day) =>
       '${TimetableDates.day(context, day)} ${day.year}';
@@ -54,7 +59,7 @@ abstract final class SuiviLabels {
   static String course(AppLocalizations l10n, CourseTracking course) =>
       l10n.crsEvCourseClass(
         course.branche,
-        ClassroomIdentity.fromName(course.className).tag,
+        ClassroomIdentity.inText(course.className),
       );
 
   /// « 7e CTEB A, Salle 12 ».

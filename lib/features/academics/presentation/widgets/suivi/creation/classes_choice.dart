@@ -234,9 +234,7 @@ class _ClassCardState extends State<_ClassCard> {
       children: [
         if (_days.isNotEmpty) ...[
           Text(
-            l10n.crsNwNextDays(
-              ClassroomIdentity.fromName(_course.className).tag,
-            ),
+            l10n.crsNwNextDays(ClassroomIdentity.inText(_course.className)),
             style: AppTypography.bodySmall.copyWith(
               color: AppColors.textSecondary,
             ),

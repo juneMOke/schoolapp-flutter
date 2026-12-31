@@ -47896,8 +47896,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get crsEvStagePublished => 'Notes publiées';
 
   @override
-  String crsEvCourseTitle(String branche) {
-    return 'Évaluations de $branche';
+  String crsEvCourseTitle(String elide, String branche) {
+    String _temp0 = intl.Intl.selectLogic(elide, {
+      'true': 'Évaluations d\'$branche',
+      'other': 'Évaluations de $branche',
+    });
+    return '$_temp0';
   }
 
   @override
@@ -48405,8 +48409,12 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String crsEdBack(String branche, String classe) {
-    return 'Évaluations de $branche, $classe';
+  String crsEdBack(String elide, String branche, String classe) {
+    String _temp0 = intl.Intl.selectLogic(elide, {
+      'true': 'Évaluations d\'$branche, $classe',
+      'other': 'Évaluations de $branche, $classe',
+    });
+    return '$_temp0';
   }
 
   @override

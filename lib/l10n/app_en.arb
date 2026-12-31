@@ -20083,8 +20083,8 @@
   "crsEvStageToGrade": "To grade",
   "crsEvStageToPublish": "To publish",
   "crsEvStagePublished": "Grades published",
-  "crsEvCourseTitle": "{branche} evaluations",
-  "@crsEvCourseTitle": {"placeholders": {"branche": {"type": "String"}}},
+  "crsEvCourseTitle": "{elide, select, other{{branche} evaluations}}",
+  "@crsEvCourseTitle": {"placeholders": {"elide": {"type": "String"}, "branche": {"type": "String"}}},
   "crsEvClassRoom": "{classe}, {room}",
   "@crsEvClassRoom": {"placeholders": {"classe": {"type": "String"}, "room": {"type": "String"}}},
   "crsEvNew": "New evaluation",
@@ -20236,9 +20236,10 @@
   "@crsNwDrafted": {"placeholders": {"count": {"type": "int"}, "classes": {"type": "String"}}},
   "crsNwAnd": "{first} and {last}",
   "@crsNwAnd": {"placeholders": {"first": {"type": "String"}, "last": {"type": "String"}}},
-  "crsEdBack": "{branche} evaluations, {classe}",
+  "crsEdBack": "{elide, select, other{{branche} evaluations, {classe}}}",
   "@crsEdBack": {
     "placeholders": {
+      "elide": {"type": "String"},
       "branche": {
         "type": "String"
       },

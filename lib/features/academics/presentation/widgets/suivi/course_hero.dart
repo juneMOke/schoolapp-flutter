@@ -66,7 +66,10 @@ class CourseHero extends StatelessWidget {
         size: AppDimensions.crsTileHero,
       ),
       eyebrow: SuiviLabels.classRoom(l10n, course),
-      title: l10n.crsEvCourseTitle(course.branche.toLowerCase()),
+      title: l10n.crsEvCourseTitle(
+        SuiviLabels.elides(course.branche),
+        course.branche.toLowerCase(),
+      ),
       meta: [
         if (todo > 0) TodoPill(count: todo),
         CoursHeroMeta(

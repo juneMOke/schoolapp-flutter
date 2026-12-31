@@ -61,6 +61,12 @@ void main() {
     expect(cubit.state.weeksAway, -5);
   });
 
+  test('une adresse trop lointaine s\'arrête à la semaine d\'avance', () async {
+    await start();
+    cubit.select(DateTime(2026, 10, 28));
+    expect(cubit.state.selected, DateTime(2026, 10, 19));
+  });
+
   test('changer de jour ne relit rien', () async {
     await start();
     final reads = bench.reads;

@@ -69209,8 +69209,8 @@ abstract class AppLocalizations {
   /// No description provided for @crsEvCourseTitle.
   ///
   /// In en, this message translates to:
-  /// **'{branche} evaluations'**
-  String crsEvCourseTitle(String branche);
+  /// **'{elide, select, other{{branche} evaluations}}'**
+  String crsEvCourseTitle(String elide, String branche);
 
   /// No description provided for @crsEvClassRoom.
   ///
@@ -69941,8 +69941,8 @@ abstract class AppLocalizations {
   /// No description provided for @crsEdBack.
   ///
   /// In en, this message translates to:
-  /// **'{branche} evaluations, {classe}'**
-  String crsEdBack(String branche, String classe);
+  /// **'{elide, select, other{{branche} evaluations, {classe}}}'**
+  String crsEdBack(String elide, String branche, String classe);
 
   /// No description provided for @crsEdEyebrow.
   ///

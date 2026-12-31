@@ -58,8 +58,9 @@ class EvaluationHero extends StatelessWidget {
     return CoursHero(
       back: (
         l10n.crsEdBack(
+          SuiviLabels.elides(course.branche),
           course.branche,
-          ClassroomIdentity.fromName(course.className).tag,
+          ClassroomIdentity.inText(course.className),
         ),
         onBack,
       ),

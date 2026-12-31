@@ -142,8 +142,7 @@ class _EvaluationsPageState extends State<EvaluationsPage> {
     if (!mounted) return;
     final l10n = AppLocalizations.of(context)!;
     final classes = [
-      for (final c in created.courses)
-        ClassroomIdentity.fromName(c.className).tag,
+      for (final c in created.courses) ClassroomIdentity.inText(c.className),
     ];
     final names = classes.length == 1
         ? classes.single

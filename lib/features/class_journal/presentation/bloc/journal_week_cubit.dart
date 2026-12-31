@@ -197,10 +197,19 @@ class JournalWeekCubit extends Cubit<JournalWeekState> {
 
   void goToday() => select(state.home);
 
+  /// Un jour demandé, y compris par l'adresse : jamais plus loin que la
+  /// semaine d'avance.
   void select(DateTime day) {
-    final date = JournalWeekState.homeOf(
+    final asked = JournalWeekState.homeOf(
       DateTime(day.year, day.month, day.day),
     );
+    final furthest = _shift(
+      JournalWeekState.mondayOf(state.home),
+      7 * nextWeeks,
+    );
+    final date = JournalWeekState.mondayOf(asked).isAfter(furthest)
+        ? furthest
+        : asked;
     if (date == state.selected) return;
     final sameWeek = JournalWeekState.mondayOf(date) == state.monday;
     emit(

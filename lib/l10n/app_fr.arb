@@ -19802,8 +19802,8 @@
   "crsEvStageToGrade": "À noter",
   "crsEvStageToPublish": "À publier",
   "crsEvStagePublished": "Notes publiées",
-  "crsEvCourseTitle": "Évaluations de {branche}",
-  "@crsEvCourseTitle": {"placeholders": {"branche": {"type": "String"}}},
+  "crsEvCourseTitle": "{elide, select, true{Évaluations d'{branche}} other{Évaluations de {branche}}}",
+  "@crsEvCourseTitle": {"placeholders": {"elide": {"type": "String"}, "branche": {"type": "String"}}},
   "crsEvClassRoom": "{classe}, {room}",
   "@crsEvClassRoom": {"placeholders": {"classe": {"type": "String"}, "room": {"type": "String"}}},
   "crsEvNew": "Nouvelle évaluation",
@@ -19955,9 +19955,10 @@
   "@crsNwDrafted": {"placeholders": {"count": {"type": "int"}, "classes": {"type": "String"}}},
   "crsNwAnd": "{first} et {last}",
   "@crsNwAnd": {"placeholders": {"first": {"type": "String"}, "last": {"type": "String"}}},
-  "crsEdBack": "Évaluations de {branche}, {classe}",
+  "crsEdBack": "{elide, select, true{Évaluations d'{branche}, {classe}} other{Évaluations de {branche}, {classe}}}",
   "@crsEdBack": {
     "placeholders": {
+      "elide": {"type": "String"},
       "branche": {
         "type": "String"
       },

@@ -76,7 +76,7 @@ class EvaluationGestures {
       context,
       AppLocalizations.of(
         context,
-      )!.crsEdGiven(ClassroomIdentity.fromName(given.course.className).tag),
+      )!.crsEdGiven(ClassroomIdentity.inText(given.course.className)),
     );
   }
 
