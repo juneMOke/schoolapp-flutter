@@ -4212,4 +4212,5 @@ class AppDimensions {
   static const double opgViewTileMin = 84.0;
   static const double opgOrderRowMin = 420.0;
   static const double opgUntreatedRowMin = 760.0;
+  static const double opgUntreatedEnd = 248.0;
 }

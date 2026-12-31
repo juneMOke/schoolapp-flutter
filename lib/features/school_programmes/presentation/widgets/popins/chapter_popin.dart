@@ -57,7 +57,7 @@ class _ChapterPopinState extends State<ChapterPopin> {
       context: context,
       title: l10n.opgAdopt,
       message: l10n.opgAdoptHint(chapter.author?.name ?? ''),
-      confirmLabel: l10n.opgAdopt,
+      confirmLabel: l10n.confirm,
       cancelLabel: l10n.cancel,
     );
     if (!sure || !mounted) return;

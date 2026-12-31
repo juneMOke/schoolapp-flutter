@@ -159,7 +159,20 @@ class UntreatedPanel extends StatelessWidget {
                 children: [
                   Expanded(flex: 5, child: lead),
                   Expanded(flex: 4, child: who),
-                  end,
+                  // La même largeur partout : les motifs restent alignés.
+                  ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minWidth: MediaQuery.textScalerOf(
+                        context,
+                      ).scale(AppDimensions.opgUntreatedEnd),
+                    ),
+                    child: Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      widthFactor: 1,
+                      heightFactor: 1,
+                      child: end,
+                    ),
+                  ),
                 ],
               )
             : Column(

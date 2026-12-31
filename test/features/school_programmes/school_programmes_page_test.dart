@@ -1,5 +1,5 @@
 import 'package:bloc_test/bloc_test.dart';
-import 'package:dartz/dartz.dart' show Right;
+import 'package:dartz/dartz.dart' show Left, Right;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -266,6 +266,26 @@ void main() {
     await close(tester);
   });
 
+  testWidgets('un chapitre neuf garde les longueurs du serveur', (
+    tester,
+  ) async {
+    await show(tester, open);
+    await tap(tester, find.text('Ajouter un chapitre'));
+    await tester.enterText(find.byType(TextField).first, 'a' * 300);
+    await tester.enterText(find.byType(TextField).last, 'b' * 256);
+    await tap(tester, find.text('Ajouter'));
+    final title = tester.widget<TextField>(find.byType(TextField).first);
+    expect(title.controller!.text, hasLength(255));
+    expect(
+      find.text('Une leçon ne dépasse pas 255 caractères.'),
+      findsOneWidget,
+    );
+    await tester.enterText(find.byType(TextField).last, 'Leçon\n' * 101);
+    await tester.pumpAndSettle();
+    expect(find.text('Un chapitre a au plus 100 leçons.'), findsOneWidget);
+    await close(tester);
+  });
+
   testWidgets('modifier : une leçon déjà vue ne se retire pas', (tester) async {
     final saved = ProgrammeDetail(summary: opDetail.summary, revision: 5);
     await show(tester, open);
@@ -297,6 +317,27 @@ void main() {
     expect(draft.lessons.map((l) => l.id), ['c3-1', 'c3-2', 'c3-3']);
     expect(draft.lessons.first.goal, 'Comprendre la notion');
     expect(draft.periodId, 'p2');
+    await close(tester);
+  });
+
+  testWidgets('supprimer un chapitre qui sert : le refus parle du chapitre', (
+    tester,
+  ) async {
+    await show(tester, open);
+    when(() => cubit.deleteChapter(any(), any())).thenAnswer(
+      (_) async => const Left(
+        ApiValidationFailure(
+          code: ApiErrorCode.unprocessable,
+          detailCode: 'LECON_IN_USE',
+        ),
+      ),
+    );
+    await tap(tester, find.byTooltip('Voir Proportionnalité'));
+    await tap(tester, find.text('Modifier'));
+    await tap(tester, find.text('Supprimer ce chapitre'));
+    await tap(tester, find.text('Supprimer'));
+    expect(find.textContaining('Ce chapitre sert déjà'), findsOneWidget);
+    expect(find.textContaining('Une des leçons retirées'), findsNothing);
     await close(tester);
   });
 

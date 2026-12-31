@@ -126,6 +126,10 @@ class ProgrammeChapter extends Equatable {
 
   bool get started => startedIn.isNotEmpty;
 
+  /// Commencé dans une période : il la garde. Un chapitre de la v1 commencé
+  /// sans période peut encore en recevoir une.
+  bool get settled => started && periodId != null;
+
   /// Nul : le chapitre n'est pas au programme de cette classe.
   ChapterProgress? of(String classroomId) => states[classroomId];
 

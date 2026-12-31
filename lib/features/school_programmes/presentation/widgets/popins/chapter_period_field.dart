@@ -36,7 +36,10 @@ class ChapterPeriodField extends StatelessWidget {
     ProgrammePeriod period,
   ) {
     if (chapter?.periodId == period.id) return true;
-    if ((chapter?.started ?? false) || period.closed) return false;
+    if (chapter?.settled ?? false) return false;
+    // Un chapitre commencé sans période rejoint celle où il a été vu.
+    if (chapter?.started ?? false) return true;
+    if (period.closed) return false;
     return !_behind(programme, period);
   }
 
@@ -50,7 +53,7 @@ class ChapterPeriodField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final locked = chapter?.started ?? false;
+    final locked = chapter?.settled ?? false;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.sm,
@@ -99,7 +102,7 @@ class ChapterPeriodField extends StatelessWidget {
     final label = ProgrammeLabels.period(l10n, period);
     final state = period.closed
         ? l10n.opgPeriodClosed
-        : _behind(programme, period) && !selected
+        : !open && _behind(programme, period) && !selected
         ? l10n.opgPeriodBehind
         : period.isCurrentOn(today)
         ? l10n.opgOngoing

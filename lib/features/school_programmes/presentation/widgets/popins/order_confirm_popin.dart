@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:school_app_flutter/core/components/motion/et_confirm_overlay.dart';
 import 'package:school_app_flutter/core/components/popins/kuba_button.dart';
 import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
@@ -11,6 +12,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
 import 'package:school_app_flutter/features/school_programmes/domain/entities/programme_overview.dart';
 import 'package:school_app_flutter/features/school_programmes/domain/services/chapter_order.dart';
+import 'package:school_app_flutter/features/school_programmes/domain/repositories/school_programmes_repository.dart';
 import 'package:school_app_flutter/features/school_programmes/presentation/helpers/programme_labels.dart';
 import 'package:school_app_flutter/features/school_programmes/presentation/widgets/popins/programme_gesture.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -118,6 +120,9 @@ class _OrderConfirmPopinState extends State<OrderConfirmPopin> {
           ),
           EteeloTextInput(
             controller: _message,
+            inputFormatters: [
+              LengthLimitingTextInputFormatter(ProgrammeLimits.message),
+            ],
             label: l10n.opgWord,
             placeholder: l10n.opgWordHint,
             minLines: 2,

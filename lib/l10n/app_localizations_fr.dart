@@ -49609,6 +49609,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get opgErrLessons => 'Écrivez au moins une leçon.';
 
   @override
+  String opgErrLessonsMany(int max) {
+    return 'Un chapitre a au plus $max leçons.';
+  }
+
+  @override
+  String opgErrLessonLong(int max) {
+    return 'Une leçon ne dépasse pas $max caractères.';
+  }
+
+  @override
   String get opgErrPeriod => 'Choisissez une période.';
 
   @override
@@ -49616,11 +49626,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get opgErrLessonUsed =>
-      'Une des leçons retirées est déjà vue, en cours ou laissée de côté par une classe.';
+      'Une des leçons retirées sert déjà : une classe l’a vue, en cours ou laissée de côté, ou un enseignant y a rédigé son cours.';
 
   @override
   String get opgErrChapterUsed =>
-      'Une évaluation porte sur ce chapitre : il ne peut pas être supprimé.';
+      'Ce chapitre sert déjà : une classe ou un enseignant y a travaillé, ou une évaluation porte dessus. Il ne peut plus être supprimé.';
 
   @override
   String get opgErrOfTeacher =>

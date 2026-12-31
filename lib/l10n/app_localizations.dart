@@ -71738,6 +71738,18 @@ abstract class AppLocalizations {
   /// **'Write at least one lesson.'**
   String get opgErrLessons;
 
+  /// No description provided for @opgErrLessonsMany.
+  ///
+  /// In en, this message translates to:
+  /// **'A chapter has at most {max} lessons.'**
+  String opgErrLessonsMany(int max);
+
+  /// No description provided for @opgErrLessonLong.
+  ///
+  /// In en, this message translates to:
+  /// **'A lesson title has at most {max} characters.'**
+  String opgErrLessonLong(int max);
+
   /// No description provided for @opgErrPeriod.
   ///
   /// In en, this message translates to:
@@ -71753,13 +71765,13 @@ abstract class AppLocalizations {
   /// No description provided for @opgErrLessonUsed.
   ///
   /// In en, this message translates to:
-  /// **'One of the removed lessons has already been covered, started or set aside by a class.'**
+  /// **'One of the removed lessons is already in use: a class has covered, started or set it aside, or a teacher has written their lesson for it.'**
   String get opgErrLessonUsed;
 
   /// No description provided for @opgErrChapterUsed.
   ///
   /// In en, this message translates to:
-  /// **'An assessment covers this chapter: it cannot be deleted.'**
+  /// **'This chapter is already in use: a class or a teacher has worked on it, or an assessment covers it. It can no longer be deleted.'**
   String get opgErrChapterUsed;
 
   /// No description provided for @opgErrOfTeacher.

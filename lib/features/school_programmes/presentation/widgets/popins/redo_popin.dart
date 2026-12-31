@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:school_app_flutter/core/components/motion/et_confirm_overlay.dart';
 import 'package:school_app_flutter/core/components/popins/kuba_button.dart';
 import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
@@ -11,6 +12,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
 import 'package:school_app_flutter/features/school_programmes/domain/entities/programme_refusal.dart';
 import 'package:school_app_flutter/features/school_programmes/domain/entities/untreated_lesson.dart';
+import 'package:school_app_flutter/features/school_programmes/domain/repositories/school_programmes_repository.dart';
 import 'package:school_app_flutter/features/school_programmes/presentation/helpers/programme_labels.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -101,6 +103,9 @@ class _RedoPopinState extends State<RedoPopin> {
           ),
           EteeloTextInput(
             controller: _message,
+            inputFormatters: [
+              LengthLimitingTextInputFormatter(ProgrammeLimits.message),
+            ],
             label: l10n.opgMessage,
             placeholder: l10n.opgMessageHint,
             minLines: 3,

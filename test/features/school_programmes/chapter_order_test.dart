@@ -74,4 +74,28 @@ void main() {
     expect(loose.step('c1', down: true)!.slots.first.periodId, 'p3');
     expect(loose.place('c1', null, 0), isNull);
   });
+
+  test(
+    'commencé sans période, il ne retient pas ceux qui en reçoivent une',
+    () {
+      final v1 = ChapterOrder.of(
+        SchoolProgrammesWire.detail(
+          detailJson(
+            chapters: [
+              chapterJson('c1', 1, 'Un', null, started: ['a']),
+              chapterJson('c2', 2, 'Deux', null),
+              chapterJson('c3', 3, 'Trois', null),
+            ],
+          ),
+        ),
+      );
+      final up = v1.step('c2', down: false)!;
+      expect(up.slots.first, (chapterId: 'c2', periodId: 'p3'));
+      expect(v1.place('c3', 'p2', 0), isNotNull);
+      // Mais il garde sa place parmi ceux qui n'en ont pas.
+      expect(v1.place('c3', null, 0), isNull);
+      expect(v1.step('c1', down: false), isNull);
+      expect(v1.programme.chapter('c1')!.settled, isFalse);
+    },
+  );
 }

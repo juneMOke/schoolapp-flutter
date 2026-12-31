@@ -97,6 +97,7 @@ Les onglets du navigateur ne sont pas couverts : l'outil pilote l'application Li
 Demande une date simulée (mardi 12 janvier 2027, 10 h 30), le relais et le jeu `tnra/jeux/cours.py`. Trois comptes :
 `enseignant`, `direction`, `sanscours`, et `export JOURNAL_EVALUATION_REQUIRED_FROM=2026-12-28` pour le serveur. Emploi du temps, Mes évaluations, Évaluation et Mon journal, avec la preuve en
 base ; l'annonce est vérifiée jusqu'au portail du parent. S15 (mise à jour depuis la v1) demande `TNRA_AVANT`.
+`tnra.sh op-prog` ne joue que Programmes (P1 à P11, compte `direction`) : il part des chapitres v1 du jeu, repris par le serveur au démarrage.
 
 ## Finances (`--module=finances`)
 

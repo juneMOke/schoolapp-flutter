@@ -66,12 +66,14 @@ class ChapterOrder extends Equatable {
     final next = down ? at + 1 : at - 1;
     final neighbour = next < 0 || next >= slots.length ? null : slots[next];
     if (neighbour != null && neighbour.periodId == slot.periodId) {
-      return _valid(
+      final swapped = _valid(
         [...slots]
           ..removeAt(at)
           ..insert(next, slot),
         chapterId,
       );
+      // Sans période, un voisin commencé n'empêche pas d'en rejoindre une.
+      if (swapped != null || slot.periodId != null) return swapped;
     }
     // Au bord de sa période : la voisine ouverte la plus proche.
     final periods = _periods;
@@ -115,7 +117,8 @@ class ChapterOrder extends Equatable {
   bool _closed(String? periodId) => programme.period(periodId)?.closed ?? false;
 
   /// Personne ne passe devant un chapitre commencé : ceux qui le précèdent
-  /// maintenant le précédaient déjà.
+  /// maintenant le précédaient déjà. Sans période, il n'a pas de place dans
+  /// l'année : il ne retient pas ceux qui en ont une.
   ChapterOrder? _valid(List<OrderSlot> next, String moved) {
     if (programme.chapter(moved)?.started ?? true) return null;
     final origin = _origin;
@@ -126,7 +129,11 @@ class ChapterOrder extends Equatable {
       };
       if (next
           .takeWhile((s) => s.chapterId != chapter.id)
-          .any((s) => !before.contains(s.chapterId))) {
+          .any(
+            (s) =>
+                !before.contains(s.chapterId) &&
+                (chapter.periodId != null || s.periodId == null),
+          )) {
         return null;
       }
     }

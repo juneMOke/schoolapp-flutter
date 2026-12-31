@@ -66,7 +66,9 @@ abstract final class ProgrammeLabels {
       switch (ProgrammeRefusal.of(failure)) {
         ProgrammeRefusal.changed ||
         ProgrammeRefusal.chapterStarted ||
-        ProgrammeRefusal.lessonNotMarked => l10n.opgErrOutdated,
+        ProgrammeRefusal.lessonNotMarked ||
+        ProgrammeRefusal.periodUnknown ||
+        ProgrammeRefusal.branchUnknown => l10n.opgErrOutdated,
         ProgrammeRefusal.chapterInUse => l10n.opgErrChapterUsed,
         ProgrammeRefusal.chapterDuplicate => l10n.opgErrDuplicate,
         ProgrammeRefusal.chapterOfTeacher => l10n.opgErrOfTeacher,

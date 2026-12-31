@@ -9,7 +9,9 @@ enum ProgrammeRefusal {
   chapterOfTeacher('CHAPITRE_OF_TEACHER'),
   lessonInUse('LECON_IN_USE'),
   lessonRequired('LECON_REQUIRED'),
-  lessonNotMarked('LECON_NOT_MARKED');
+  lessonNotMarked('LECON_NOT_MARKED'),
+  periodUnknown('SOUS_PERIODE_MISMATCH'),
+  branchUnknown('COURS_PROGRAMME_MISMATCH');
 
   const ProgrammeRefusal(this.code);
   final String code;
@@ -20,6 +22,12 @@ enum ProgrammeRefusal {
   }
 
   /// L'écran montrait une version dépassée : il faut la relire.
-  bool get outdated =>
-      this == changed || this == chapterStarted || this == lessonNotMarked;
+  bool get outdated => switch (this) {
+    changed ||
+    chapterStarted ||
+    lessonNotMarked ||
+    periodUnknown ||
+    branchUnknown => true,
+    _ => false,
+  };
 }

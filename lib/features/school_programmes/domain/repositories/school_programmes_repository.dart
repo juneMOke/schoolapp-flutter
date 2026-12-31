@@ -4,6 +4,13 @@ import 'package:school_app_flutter/features/school_programmes/domain/entities/pr
 import 'package:school_app_flutter/features/school_programmes/domain/entities/programme_overview.dart';
 import 'package:school_app_flutter/features/school_programmes/domain/entities/untreated_lesson.dart';
 
+/// Ce que le serveur accepte au plus.
+abstract final class ProgrammeLimits {
+  static const int title = 255;
+  static const int lessons = 100;
+  static const int message = 500;
+}
+
 /// Un chapitre à enregistrer. [lessons] est la liste entière, dans l'ordre :
 /// une leçon sans `id` est neuve, une leçon absente est retirée.
 typedef ChapterDraft = ({

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:school_app_flutter/core/components/motion/et_confirm_overlay.dart';
 import 'package:school_app_flutter/core/components/motion/et_motion.dart';
 import 'package:school_app_flutter/core/components/popins/kuba_button.dart';
@@ -16,6 +17,7 @@ import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
 import 'package:school_app_flutter/features/academics/presentation/widgets/suivi/creation/creation_steps.dart';
 import 'package:school_app_flutter/features/school_programmes/domain/entities/programme_detail.dart';
 import 'package:school_app_flutter/features/school_programmes/domain/entities/programme_refusal.dart';
+import 'package:school_app_flutter/features/school_programmes/domain/repositories/school_programmes_repository.dart';
 import 'package:school_app_flutter/features/school_programmes/presentation/helpers/programme_labels.dart';
 import 'package:school_app_flutter/features/school_programmes/presentation/widgets/popins/chapter_lessons_field.dart';
 import 'package:school_app_flutter/features/school_programmes/presentation/widgets/popins/chapter_period_field.dart';
@@ -58,7 +60,9 @@ class _ChapterFormPopinState extends State<ChapterFormPopin> {
   late String? _branchId =
       _chapter?.branchId ??
       (_programme.branches.length == 1 ? _programme.branches.single.id : null);
-  late String? _periodId = _chapter?.periodId ?? _firstPeriod?.id;
+  late String? _periodId = widget.chapter == null
+      ? _firstPeriod?.id
+      : widget.chapter!.periodId;
 
   /// Les erreurs se montrent à partir du premier envoi.
   bool _tried = false;
@@ -136,16 +140,25 @@ class _ChapterFormPopinState extends State<ChapterFormPopin> {
     );
   }
 
+  /// Un chapitre de la v1 a pu naître sans période : il se corrige sans.
+  bool get _periodMissing => _chapter == null && _periodId == null;
+
   String? _titleError(AppLocalizations l10n) {
     if (_title.text.trim().isEmpty) return l10n.opgErrTitle;
     return _duplicate ? l10n.opgErrDuplicate : null;
   }
 
-  String? _lessonsError(AppLocalizations l10n) => _draft.isEmpty
-      ? l10n.opgErrLessons
-      : _erasedUsed
-      ? l10n.opgLessonKept
-      : null;
+  String? _lessonsError(AppLocalizations l10n) {
+    final draft = _draft;
+    if (draft.isEmpty) return l10n.opgErrLessons;
+    if (_erasedUsed) return l10n.opgLessonKept;
+    if (draft.length > ProgrammeLimits.lessons) {
+      return l10n.opgErrLessonsMany(ProgrammeLimits.lessons);
+    }
+    return draft.any((l) => l.title.length > ProgrammeLimits.title)
+        ? l10n.opgErrLessonLong(ProgrammeLimits.title)
+        : null;
+  }
 
   Future<void> _run(
     Future<GestureResult> Function() gesture, {
@@ -176,7 +189,7 @@ class _ChapterFormPopinState extends State<ChapterFormPopin> {
     if (_titleError(l10n) != null ||
         _lessonsError(l10n) != null ||
         branch == null ||
-        _periodId == null) {
+        _periodMissing) {
       return;
     }
     unawaited(
@@ -251,7 +264,14 @@ class _ChapterFormPopinState extends State<ChapterFormPopin> {
         spacing: AppSpacing.md,
         children: [
           if (result is GestureFailed)
-            EteeloNotice.error(ProgrammeLabels.failure(l10n, result.failure)),
+            EteeloNotice.error(
+              // En supprimant, une leçon qui sert retient tout le chapitre.
+              _deleted &&
+                      ProgrammeRefusal.of(result.failure) ==
+                          ProgrammeRefusal.lessonInUse
+                  ? l10n.opgErrChapterUsed
+                  : ProgrammeLabels.failure(l10n, result.failure),
+            ),
           KubaPopinCard(child: _identity(l10n)),
           KubaPopinCard(
             child: ChapterLessonsField(
@@ -316,6 +336,9 @@ class _ChapterFormPopinState extends State<ChapterFormPopin> {
         CreationCardTitle(l10n.opgTheChapter),
         EteeloTextInput(
           controller: _title,
+          inputFormatters: [
+            LengthLimitingTextInputFormatter(ProgrammeLimits.title),
+          ],
           label: l10n.opgFieldTitle,
           placeholder: l10n.opgFieldTitleHint,
           required: true,
@@ -349,7 +372,7 @@ class _ChapterFormPopinState extends State<ChapterFormPopin> {
           chapter: chapter,
           today: widget.today,
           value: _periodId,
-          error: _tried && _periodId == null ? l10n.opgErrPeriod : null,
+          error: _tried && _periodMissing ? l10n.opgErrPeriod : null,
           onChanged: _busy ? null : (id) => setState(() => _periodId = id),
         ),
       ],

@@ -49100,6 +49100,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get opgErrLessons => 'Write at least one lesson.';
 
   @override
+  String opgErrLessonsMany(int max) {
+    return 'A chapter has at most $max lessons.';
+  }
+
+  @override
+  String opgErrLessonLong(int max) {
+    return 'A lesson title has at most $max characters.';
+  }
+
+  @override
   String get opgErrPeriod => 'Choose a period.';
 
   @override
@@ -49107,11 +49117,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get opgErrLessonUsed =>
-      'One of the removed lessons has already been covered, started or set aside by a class.';
+      'One of the removed lessons is already in use: a class has covered, started or set it aside, or a teacher has written their lesson for it.';
 
   @override
   String get opgErrChapterUsed =>
-      'An assessment covers this chapter: it cannot be deleted.';
+      'This chapter is already in use: a class or a teacher has worked on it, or an assessment covers it. It can no longer be deleted.';
 
   @override
   String get opgErrOfTeacher =>
