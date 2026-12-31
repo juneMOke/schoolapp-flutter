@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
+import 'package:school_app_flutter/core/offline/network_status_cubit.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/features/payroll/presentation/payments/assistants/arrears/arrears_wizard.dart';
 import 'package:school_app_flutter/features/payroll/presentation/payments/assistants/common/wizard_send.dart';
@@ -45,6 +46,8 @@ class _PaymentAssistantsState extends State<PaymentAssistants> {
   Future<void> _open(PayrollAssistantRequest request) async {
     final rights = PaymentAccess.of(context);
     final cubit = _cubit;
+    // La fenêtre s'ouvre hors de la page : elle n'hérite pas de ses cubits.
+    final network = context.read<NetworkStatusCubit>();
     if (!rights.canWrite && !rights.canDeclare) {
       cubit.closeAssistant();
       return;
@@ -54,7 +57,7 @@ class _PaymentAssistantsState extends State<PaymentAssistants> {
       Builder(
         builder: (context) {
           _route = ModalRoute.of(context);
-          return switch (request.kind) {
+          final assistant = switch (request.kind) {
             PayrollAssistant.salaries => SalariesWizard(
               cubit: cubit,
               month: request.month,
@@ -70,6 +73,7 @@ class _PaymentAssistantsState extends State<PaymentAssistants> {
               staffMemberId: request.staffMemberId,
             ),
           };
+          return BlocProvider.value(value: network, child: assistant);
         },
       ),
     );

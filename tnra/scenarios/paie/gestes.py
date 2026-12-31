@@ -130,3 +130,9 @@ def arrive(a, ident, etat, delai=60):
     """Le paiement atteint cet état au serveur."""
     a.attendre(lambda: (paiement(a, f"id = '{ident}'") or {}).get("status") == etat, f"le paiement {etat} au serveur", delai)
     return paiement(a, f"id = '{ident}'")
+
+
+def toucher_lisse(a, texte):
+    """Touche un texte exact dont les espaces peuvent être insécables."""
+    montre(a, texte)
+    a.toucher(next(t for t in a.textes() if lisse(t).strip() == texte))

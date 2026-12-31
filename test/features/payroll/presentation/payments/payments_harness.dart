@@ -237,17 +237,18 @@ class PaymentsBench {
     addTearDown(cubit.close);
     await CaptureBench.pump(
       tester,
-      Scaffold(body: TightTextTheme(child: child)),
-      size: size,
-      textScale: textScale,
-      above: (app) => MultiBlocProvider(
+      // Comme en vrai : les cubits de l'écran sont SOUS le navigateur, une
+      // fenêtre qui les lit sans les recevoir casse aussi ici.
+      MultiBlocProvider(
         providers: [
-          BlocProvider<AuthBloc>.value(value: auth),
           BlocProvider<PayrollPaymentsCubit>.value(value: cubit),
           BlocProvider<NetworkStatusCubit>.value(value: network),
         ],
-        child: app,
+        child: Scaffold(body: TightTextTheme(child: child)),
       ),
+      size: size,
+      textScale: textScale,
+      above: (app) => BlocProvider<AuthBloc>.value(value: auth, child: app),
     );
     await settle(tester);
   }
