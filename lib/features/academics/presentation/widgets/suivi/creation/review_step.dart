@@ -128,10 +128,11 @@ class ReviewStep extends StatelessWidget {
             ],
           ),
         ),
-        Text(
-          '${l10n.crsNwReviewAnnounce} ${l10n.crsNwReviewDraft}',
-          style: muted,
-        ),
+        if (!plan.isEditing)
+          Text(
+            '${l10n.crsNwReviewAnnounce} ${l10n.crsNwReviewDraft}',
+            style: muted,
+          ),
       ],
     );
   }

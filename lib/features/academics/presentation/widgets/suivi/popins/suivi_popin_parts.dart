@@ -14,6 +14,11 @@ class PopinPager extends StatelessWidget {
   final ValueChanged<int> onIndex;
   final String label;
   final VoidCallback onOpen;
+  final IconData icon;
+
+  /// `null` : « Précédent », « Suivant ».
+  final String? previousTooltip;
+  final String? nextTooltip;
 
   const PopinPager({
     super.key,
@@ -22,6 +27,9 @@ class PopinPager extends StatelessWidget {
     required this.onIndex,
     required this.label,
     required this.onOpen,
+    this.icon = Icons.assignment_outlined,
+    this.previousTooltip,
+    this.nextTooltip,
   });
 
   @override
@@ -51,8 +59,16 @@ class PopinPager extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             spacing: AppSpacing.sm,
             children: [
-              arrow(Icons.chevron_left_rounded, l10n.crsEvPrevious, index - 1),
-              arrow(Icons.chevron_right_rounded, l10n.crsEvNextOne, index + 1),
+              arrow(
+                Icons.chevron_left_rounded,
+                previousTooltip ?? l10n.crsEvPrevious,
+                index - 1,
+              ),
+              arrow(
+                Icons.chevron_right_rounded,
+                nextTooltip ?? l10n.crsEvNextOne,
+                index + 1,
+              ),
               Flexible(
                 child: Semantics(
                   liveRegion: true,
@@ -68,11 +84,7 @@ class PopinPager extends StatelessWidget {
           )
         else
           const SizedBox.shrink(),
-        KubaButton(
-          label: label,
-          icon: Icons.assignment_outlined,
-          onPressed: onOpen,
-        ),
+        KubaButton(label: label, icon: icon, onPressed: onOpen),
       ],
     );
   }

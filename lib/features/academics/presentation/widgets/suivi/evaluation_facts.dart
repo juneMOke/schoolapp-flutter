@@ -7,6 +7,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/type_evaluation.dart';
+import 'package:school_app_flutter/features/academics/domain/entities/suivi/evaluation_marks.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/suivi/mark_band.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/suivi/tracked_evaluation.dart';
 import 'package:school_app_flutter/features/academics/presentation/bloc/suivi/evaluations_state.dart';
@@ -16,14 +17,18 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Moyenne, étendue et répartition des élèves en trois couleurs.
 class EvaluationResults extends StatelessWidget {
-  final TrackedEvaluation eval;
+  final EvaluationMarks marks;
+  final double maxPoints;
 
-  const EvaluationResults({super.key, required this.eval});
+  const EvaluationResults({
+    super.key,
+    required this.marks,
+    required this.maxPoints,
+  });
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final marks = eval.marks;
     final average = marks.average;
     if (average == null) return const SizedBox.shrink();
     final small = AppTypography.bodyMedium.copyWith(
@@ -55,7 +60,7 @@ class EvaluationResults extends StatelessWidget {
                   ),
                   TextSpan(
                     text: l10n.crsEvAverageOutOf(
-                      SuiviLabels.points(context, eval.maxPoints),
+                      SuiviLabels.points(context, maxPoints),
                     ),
                   ),
                 ],

@@ -72,10 +72,14 @@ class SujetQuestionsEditor extends StatelessWidget {
   final SujetDraftController draft;
   final bool maxLocked;
 
+  /// Faux : le barème est montré ailleurs.
+  final bool withBareme;
+
   const SujetQuestionsEditor({
     super.key,
     required this.draft,
     required this.maxLocked,
+    this.withBareme = true,
   });
 
   @override
@@ -115,13 +119,14 @@ class SujetQuestionsEditor extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: AppSpacing.md),
-        SujetBaremeBar(
-          bareme: draft.bareme,
-          incompleteCount: draft.incompleteCount,
-          maxLocked: maxLocked,
-          onAdjustMax: draft.adjustMaxToTotal,
-        ),
+        if (withBareme) const SizedBox(height: AppSpacing.md),
+        if (withBareme)
+          SujetBaremeBar(
+            bareme: draft.bareme,
+            incompleteCount: draft.incompleteCount,
+            maxLocked: maxLocked,
+            onAdjustMax: draft.adjustMaxToTotal,
+          ),
       ],
     );
   }

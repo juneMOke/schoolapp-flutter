@@ -40,7 +40,9 @@ class CoursHero extends StatelessWidget {
     final narrow = AgendaHero.isNarrow(context);
     final stacked =
         MediaQuery.sizeOf(context).width <
-        AppBreakpoints.agendaHeroActionRowMin;
+        MediaQuery.textScalerOf(
+          context,
+        ).scale(AppBreakpoints.agendaHeroActionRowMin);
     return EtRiseIn(
       child: DecoratedBox(
         decoration: const BoxDecoration(

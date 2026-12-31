@@ -69833,7 +69833,7 @@ abstract class AppLocalizations {
   /// No description provided for @crsNwWhenAsk.
   ///
   /// In en, this message translates to:
-  /// **'Which day?'**
+  /// **'When is the test?'**
   String get crsNwWhenAsk;
 
   /// No description provided for @crsNwNextDays.
@@ -70045,6 +70045,1302 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{first} and {last}'**
   String crsNwAnd(String first, String last);
+
+  /// No description provided for @crsEdBack.
+  ///
+  /// In en, this message translates to:
+  /// **'{branche} evaluations, {classe}'**
+  String crsEdBack(String branche, String classe);
+
+  /// No description provided for @crsEdEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'{type}, {branche} {classe}'**
+  String crsEdEyebrow(String type, String branche, String classe);
+
+  /// No description provided for @crsEdDateSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, {soon}'**
+  String crsEdDateSoon(String date, String soon);
+
+  /// No description provided for @crsEdInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{today} =1{tomorrow} other{in {days} days}}'**
+  String crsEdInDays(int days);
+
+  /// No description provided for @crsEdScaleWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of {max}, weight {poids}'**
+  String crsEdScaleWeight(String max, int poids);
+
+  /// No description provided for @crsEdSameSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Same subject as {classe}'**
+  String crsEdSameSubject(String classe);
+
+  /// No description provided for @crsEdVariant.
+  ///
+  /// In en, this message translates to:
+  /// **'Variant of the {classe} subject'**
+  String crsEdVariant(String classe);
+
+  /// No description provided for @crsEdSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Evaluation steps'**
+  String get crsEdSteps;
+
+  /// No description provided for @crsEdStepCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper'**
+  String get crsEdStepCopy;
+
+  /// No description provided for @crsEdStepMarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Grades'**
+  String get crsEdStepMarks;
+
+  /// No description provided for @crsEdStepPublish.
+  ///
+  /// In en, this message translates to:
+  /// **'Publishing'**
+  String get crsEdStepPublish;
+
+  /// No description provided for @crsEdToWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'To write'**
+  String get crsEdToWrite;
+
+  /// No description provided for @crsEdPrinted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Printed once} other{Printed {count} times}}'**
+  String crsEdPrinted(int count);
+
+  /// No description provided for @crsEdShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared'**
+  String get crsEdShared;
+
+  /// No description provided for @crsEdNotPrinted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not printed'**
+  String get crsEdNotPrinted;
+
+  /// No description provided for @crsEdCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String crsEdCount(int done, int total);
+
+  /// No description provided for @crsEdAfterTest.
+  ///
+  /// In en, this message translates to:
+  /// **'After the test'**
+  String get crsEdAfterTest;
+
+  /// No description provided for @crsEdToPublish.
+  ///
+  /// In en, this message translates to:
+  /// **'Grades to publish'**
+  String get crsEdToPublish;
+
+  /// No description provided for @crsEdToAnnounce.
+  ///
+  /// In en, this message translates to:
+  /// **'To announce'**
+  String get crsEdToAnnounce;
+
+  /// No description provided for @crsEdStepDone.
+  ///
+  /// In en, this message translates to:
+  /// **'done'**
+  String get crsEdStepDone;
+
+  /// No description provided for @crsEdEnterMarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter grades'**
+  String get crsEdEnterMarks;
+
+  /// No description provided for @crsEdWriteSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the subject'**
+  String get crsEdWriteSubject;
+
+  /// No description provided for @crsEdDateScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Date and scale'**
+  String get crsEdDateScale;
+
+  /// No description provided for @crsEdSubjectSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{questions}, {total} points out of {max}'**
+  String crsEdSubjectSummary(String questions, String total, String max);
+
+  /// No description provided for @crsEdShowAnswers.
+  ///
+  /// In en, this message translates to:
+  /// **'Show answers'**
+  String get crsEdShowAnswers;
+
+  /// No description provided for @crsEdHideAnswers.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide answers'**
+  String get crsEdHideAnswers;
+
+  /// No description provided for @crsEdGive.
+  ///
+  /// In en, this message translates to:
+  /// **'Give to another class'**
+  String get crsEdGive;
+
+  /// No description provided for @crsEdNoAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'No expected answer.'**
+  String get crsEdNoAnswer;
+
+  /// No description provided for @crsEdPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'{points} points'**
+  String crsEdPoints(String points);
+
+  /// No description provided for @crsEdFrame.
+  ///
+  /// In en, this message translates to:
+  /// **'Test details'**
+  String get crsEdFrame;
+
+  /// No description provided for @crsEdCopyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper to print'**
+  String get crsEdCopyTitle;
+
+  /// No description provided for @crsEdCopyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The preview follows your choices'**
+  String get crsEdCopyHint;
+
+  /// No description provided for @crsEdCopyIsAnswers.
+  ///
+  /// In en, this message translates to:
+  /// **'This is an answer sheet. Do not hand it out before the test.'**
+  String get crsEdCopyIsAnswers;
+
+  /// No description provided for @crsEdOpenCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the paper'**
+  String get crsEdOpenCopy;
+
+  /// No description provided for @crsEdEnlarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Enlarge'**
+  String get crsEdEnlarge;
+
+  /// No description provided for @crsEdPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper preview'**
+  String get crsEdPreview;
+
+  /// No description provided for @crsEdHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get crsEdHistory;
+
+  /// No description provided for @crsEdHistoryNone.
+  ///
+  /// In en, this message translates to:
+  /// **'The paper has not been printed or shared yet.'**
+  String get crsEdHistoryNone;
+
+  /// No description provided for @crsEdLogPrinted.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper printed'**
+  String get crsEdLogPrinted;
+
+  /// No description provided for @crsEdLogPrintedAnswers.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer sheet printed'**
+  String get crsEdLogPrintedAnswers;
+
+  /// No description provided for @crsEdLogShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper shared, {canal}'**
+  String crsEdLogShared(String canal);
+
+  /// No description provided for @crsEdLogSharedAnswers.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer sheet shared, {canal}'**
+  String crsEdLogSharedAnswers(String canal);
+
+  /// No description provided for @crsEdMarksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade entry'**
+  String get crsEdMarksTitle;
+
+  /// No description provided for @crsEdMarksPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Grades published on {date}'**
+  String crsEdMarksPublished(String date);
+
+  /// No description provided for @crsEdModeList.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get crsEdModeList;
+
+  /// No description provided for @crsEdModeOne.
+  ///
+  /// In en, this message translates to:
+  /// **'One by one'**
+  String get crsEdModeOne;
+
+  /// No description provided for @crsEdModeSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry mode'**
+  String get crsEdModeSemantics;
+
+  /// No description provided for @crsEdColNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'No.'**
+  String get crsEdColNumber;
+
+  /// No description provided for @crsEdColStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Student'**
+  String get crsEdColStudent;
+
+  /// No description provided for @crsEdColMark.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade out of {max}'**
+  String crsEdColMark(String max);
+
+  /// No description provided for @crsEdColAbsence.
+  ///
+  /// In en, this message translates to:
+  /// **'Absence'**
+  String get crsEdColAbsence;
+
+  /// No description provided for @crsEdMarkOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade of {name}'**
+  String crsEdMarkOf(String name);
+
+  /// No description provided for @crsEdExcused.
+  ///
+  /// In en, this message translates to:
+  /// **'Excused'**
+  String get crsEdExcused;
+
+  /// No description provided for @crsEdUnexcused.
+  ///
+  /// In en, this message translates to:
+  /// **'Unexcused'**
+  String get crsEdUnexcused;
+
+  /// No description provided for @crsEdAbsentExcused.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, excused absence'**
+  String crsEdAbsentExcused(String name);
+
+  /// No description provided for @crsEdAbsentUnexcused.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, unexcused absence'**
+  String crsEdAbsentUnexcused(String name);
+
+  /// No description provided for @crsEdSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}, saved'**
+  String crsEdSaved(int done, int total);
+
+  /// No description provided for @crsEdUnsaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}, to save'**
+  String crsEdUnsaved(int done, int total);
+
+  /// No description provided for @crsEdTouchToCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a grade to correct it'**
+  String get crsEdTouchToCorrect;
+
+  /// No description provided for @crsEdMarkErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 grade to check} other{{count} grades to check}}: between 0 and {max}, by half points.'**
+  String crsEdMarkErrors(int count, String max);
+
+  /// No description provided for @crsEdSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get crsEdSave;
+
+  /// No description provided for @crsEdCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct'**
+  String get crsEdCorrect;
+
+  /// No description provided for @crsEdNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'The test takes place on {date}. You can enter grades from that day.'**
+  String crsEdNotYet(String date);
+
+  /// No description provided for @crsEdNoStudentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No student enrolled'**
+  String get crsEdNoStudentTitle;
+
+  /// No description provided for @crsEdNoStudentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade entry opens as soon as the class has students.'**
+  String get crsEdNoStudentHint;
+
+  /// No description provided for @crsEdReasonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Correct a published grade} other{Correct {count} published grades}}'**
+  String crsEdReasonTitle(int count);
+
+  /// No description provided for @crsEdReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Parents have already seen these grades. Say why they change.'**
+  String get crsEdReasonHint;
+
+  /// No description provided for @crsEdReasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason for the correction'**
+  String get crsEdReasonLabel;
+
+  /// No description provided for @crsEdReasonError.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a reason.'**
+  String get crsEdReasonError;
+
+  /// No description provided for @crsEdReasonHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept by the school. Parents do not see it.'**
+  String get crsEdReasonHelper;
+
+  /// No description provided for @crsEdPublishHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What parents see in the app'**
+  String get crsEdPublishHint;
+
+  /// No description provided for @crsEdAnnounceRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcement'**
+  String get crsEdAnnounceRow;
+
+  /// No description provided for @crsEdDoneOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Done on {date}'**
+  String crsEdDoneOn(String date);
+
+  /// No description provided for @crsEdAnnounceDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get crsEdAnnounceDone;
+
+  /// No description provided for @crsEdAnnounceText.
+  ///
+  /// In en, this message translates to:
+  /// **'Parents see the date and the topics, never the questions.'**
+  String get crsEdAnnounceText;
+
+  /// No description provided for @crsEdAnnounceDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a draft: parents do not see it.'**
+  String get crsEdAnnounceDraft;
+
+  /// No description provided for @crsEdNotVisible.
+  ///
+  /// In en, this message translates to:
+  /// **'Not visible yet'**
+  String get crsEdNotVisible;
+
+  /// No description provided for @crsEdPublishedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Published on {date}'**
+  String crsEdPublishedOn(String date);
+
+  /// No description provided for @crsEdPublishedOnOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Published on {date}'**
+  String crsEdPublishedOnOne(String date);
+
+  /// No description provided for @crsEdMarksMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 grade left to enter before publishing.} other{{count} grades left to enter before publishing.}}'**
+  String crsEdMarksMissing(int count);
+
+  /// No description provided for @crsEdMarksReady.
+  ///
+  /// In en, this message translates to:
+  /// **'All grades are entered.'**
+  String get crsEdMarksReady;
+
+  /// No description provided for @crsEdMarksSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Each parent sees their child\'s grade.'**
+  String get crsEdMarksSeen;
+
+  /// No description provided for @crsEdMarksNoStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'The class has no student yet.'**
+  String get crsEdMarksNoStudent;
+
+  /// No description provided for @crsEdAnswersRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer sheet'**
+  String get crsEdAnswersRow;
+
+  /// No description provided for @crsEdAnswersWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Available once all grades are entered.'**
+  String get crsEdAnswersWait;
+
+  /// No description provided for @crsEdAnswersText.
+  ///
+  /// In en, this message translates to:
+  /// **'The questions with the expected answers.'**
+  String get crsEdAnswersText;
+
+  /// No description provided for @crsEdSubjectInClass.
+  ///
+  /// In en, this message translates to:
+  /// **'{type, select, examen{An exam takes place} other{A quiz takes place}} in class: only homework subjects are published in advance.'**
+  String crsEdSubjectInClass(String type);
+
+  /// No description provided for @crsEdSubjectText.
+  ///
+  /// In en, this message translates to:
+  /// **'Parents see the questions, never the answers.'**
+  String get crsEdSubjectText;
+
+  /// No description provided for @crsEdSubjectNeedsAnnounce.
+  ///
+  /// In en, this message translates to:
+  /// **'Announce the evaluation first.'**
+  String get crsEdSubjectNeedsAnnounce;
+
+  /// No description provided for @crsEdNeedsQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'The subject has no question yet.'**
+  String get crsEdNeedsQuestion;
+
+  /// No description provided for @crsEdAnnounced.
+  ///
+  /// In en, this message translates to:
+  /// **'Evaluation announced to parents'**
+  String get crsEdAnnounced;
+
+  /// No description provided for @crsEdEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the evaluation'**
+  String get crsEdEditTitle;
+
+  /// No description provided for @crsEdUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Evaluation updated'**
+  String get crsEdUpdated;
+
+  /// No description provided for @crsEdUpdatedSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Evaluation updated, parents will see the changes'**
+  String get crsEdUpdatedSeen;
+
+  /// No description provided for @crsEdGiveClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get crsEdGiveClass;
+
+  /// No description provided for @crsEdGiveVariant.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare a variant'**
+  String get crsEdGiveVariant;
+
+  /// No description provided for @crsEdGiveVariantHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The question order changes. Remember to change the numbers too.'**
+  String get crsEdGiveVariantHint;
+
+  /// No description provided for @crsEdGiveTwice.
+  ///
+  /// In en, this message translates to:
+  /// **'{classe} already has an evaluation “{title}”.'**
+  String crsEdGiveTwice(String classe, String title);
+
+  /// No description provided for @crsEdGiveCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create the evaluation'**
+  String get crsEdGiveCreate;
+
+  /// No description provided for @crsEdGiveDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'It is created as a draft: check it, then announce it.'**
+  String get crsEdGiveDraft;
+
+  /// No description provided for @crsEdGiven.
+  ///
+  /// In en, this message translates to:
+  /// **'Evaluation created for {classe}'**
+  String crsEdGiven(String classe);
+
+  /// No description provided for @crsEdRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'The server refused this evaluation. It only exists on this device.'**
+  String get crsEdRefused;
+
+  /// No description provided for @crsEdRefusedFiche.
+  ///
+  /// In en, this message translates to:
+  /// **'Your date or scale changes were refused: {reason}'**
+  String crsEdRefusedFiche(String reason);
+
+  /// No description provided for @crsEdRefusedAnnounce.
+  ///
+  /// In en, this message translates to:
+  /// **'The announcement was refused: {reason}'**
+  String crsEdRefusedAnnounce(String reason);
+
+  /// No description provided for @crsEdReasonUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'the evaluation is already in use.'**
+  String get crsEdReasonUsed;
+
+  /// No description provided for @crsEdReasonLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'a grade is already entered.'**
+  String get crsEdReasonLocked;
+
+  /// No description provided for @crsEdReasonClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'the period is closed.'**
+  String get crsEdReasonClosed;
+
+  /// No description provided for @crsEdReasonExam.
+  ///
+  /// In en, this message translates to:
+  /// **'this course has no exam in this period.'**
+  String get crsEdReasonExam;
+
+  /// No description provided for @crsEdReasonMax.
+  ///
+  /// In en, this message translates to:
+  /// **'the maximum number of tests is reached for this day or period.'**
+  String get crsEdReasonMax;
+
+  /// No description provided for @crsEdReasonChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'a chapter does not belong to this course.'**
+  String get crsEdReasonChapter;
+
+  /// No description provided for @crsEdReasonOther.
+  ///
+  /// In en, this message translates to:
+  /// **'request not accepted.'**
+  String get crsEdReasonOther;
+
+  /// No description provided for @crsEdUnderstood.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get crsEdUnderstood;
+
+  /// No description provided for @crsEdGestureError.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving failed. Please try again.'**
+  String get crsEdGestureError;
+
+  /// No description provided for @crsJnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Class journal'**
+  String get crsJnTitle;
+
+  /// No description provided for @crsJnPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Class journal · page {page}'**
+  String crsJnPage(int page);
+
+  /// No description provided for @crsJnDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total, plural, =1{{total} lesson} other{{total} lessons}}'**
+  String crsJnDone(int done, int total);
+
+  /// No description provided for @crsJnDayComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Day complete'**
+  String get crsJnDayComplete;
+
+  /// No description provided for @crsJnAutosave.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved automatically'**
+  String get crsJnAutosave;
+
+  /// No description provided for @crsJnSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get crsJnSaving;
+
+  /// No description provided for @crsJnKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on this device'**
+  String get crsJnKept;
+
+  /// No description provided for @crsJnNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved'**
+  String get crsJnNotSaved;
+
+  /// No description provided for @crsJnViews.
+  ///
+  /// In en, this message translates to:
+  /// **'Journal view'**
+  String get crsJnViews;
+
+  /// No description provided for @crsJnViewLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons'**
+  String get crsJnViewLessons;
+
+  /// No description provided for @crsJnViewBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Book'**
+  String get crsJnViewBook;
+
+  /// No description provided for @crsJnNoClass.
+  ///
+  /// In en, this message translates to:
+  /// **'No classes'**
+  String get crsJnNoClass;
+
+  /// No description provided for @crsJnDaySpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}, {done} of {total, plural, =1{{total} lesson completed} other{{total} lessons completed}}'**
+  String crsJnDaySpoken(String day, int done, int total);
+
+  /// No description provided for @crsJnDayEmptySpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}, no classes'**
+  String crsJnDayEmptySpoken(String day);
+
+  /// No description provided for @crsJnDayLate.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}. A past lesson has not been filled in.'**
+  String crsJnDayLate(String day);
+
+  /// No description provided for @crsJnLessonsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s lessons'**
+  String get crsJnLessonsTitle;
+
+  /// No description provided for @crsJnLessonsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} lesson} other{{count} lessons}}, {rest}'**
+  String crsJnLessonsCount(int count, String rest);
+
+  /// No description provided for @crsJnRestFill.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} to fill in'**
+  String crsJnRestFill(int count);
+
+  /// No description provided for @crsJnRestPrepare.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} to prepare'**
+  String crsJnRestPrepare(int count);
+
+  /// No description provided for @crsJnRestNone.
+  ///
+  /// In en, this message translates to:
+  /// **'all filled in'**
+  String get crsJnRestNone;
+
+  /// No description provided for @crsJnColHour.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get crsJnColHour;
+
+  /// No description provided for @crsJnColClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject and class'**
+  String get crsJnColClass;
+
+  /// No description provided for @crsJnColLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson'**
+  String get crsJnColLesson;
+
+  /// No description provided for @crsJnColFill.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get crsJnColFill;
+
+  /// No description provided for @crsJnColActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get crsJnColActions;
+
+  /// No description provided for @crsJnUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'to {time}'**
+  String crsJnUntil(String time);
+
+  /// No description provided for @crsJnBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Break, {start} to {end}'**
+  String crsJnBreak(String start, String end);
+
+  /// No description provided for @crsJnPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned'**
+  String get crsJnPlanned;
+
+  /// No description provided for @crsJnNoPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'No chapter planned'**
+  String get crsJnNoPlanned;
+
+  /// No description provided for @crsJnChapterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{number}. {title}'**
+  String crsJnChapterTitle(int number, String title);
+
+  /// No description provided for @crsJnChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter {number}'**
+  String crsJnChapter(int number);
+
+  /// No description provided for @crsJnChapterLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter {number}, lesson {seance}'**
+  String crsJnChapterLesson(int number, int seance);
+
+  /// No description provided for @crsJnFill.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in'**
+  String get crsJnFill;
+
+  /// No description provided for @crsJnPrepare.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare'**
+  String get crsJnPrepare;
+
+  /// No description provided for @crsJnComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get crsJnComplete;
+
+  /// No description provided for @crsJnWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Write'**
+  String get crsJnWrite;
+
+  /// No description provided for @crsJnEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get crsJnEdit;
+
+  /// No description provided for @crsJnSee.
+  ///
+  /// In en, this message translates to:
+  /// **'View details'**
+  String get crsJnSee;
+
+  /// No description provided for @crsJnFieldsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}/7'**
+  String crsJnFieldsCount(int count);
+
+  /// No description provided for @crsJnFieldsSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} section filled in} other{{count} sections filled in}} out of 7'**
+  String crsJnFieldsSpoken(int count);
+
+  /// No description provided for @crsJnFilled.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} lesson filled in with “{chapter}”'**
+  String crsJnFilled(String time, String chapter);
+
+  /// No description provided for @crsJnUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get crsJnUndo;
+
+  /// No description provided for @crsJnFillFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The lesson could not be filled in. Try again.'**
+  String get crsJnFillFailed;
+
+  /// No description provided for @crsJnFillTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in the lesson'**
+  String get crsJnFillTitle;
+
+  /// No description provided for @crsJnPrepareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare the lesson'**
+  String get crsJnPrepareTitle;
+
+  /// No description provided for @crsJnEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the lesson'**
+  String get crsJnEditTitle;
+
+  /// No description provided for @crsJnCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'{subject}, {classroom}'**
+  String crsJnCourse(String subject, String classroom);
+
+  /// No description provided for @crsJnRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} to {end}'**
+  String crsJnRange(String start, String end);
+
+  /// No description provided for @crsJnTake.
+  ///
+  /// In en, this message translates to:
+  /// **'Use chapter {number}: {title}'**
+  String crsJnTake(int number, String title);
+
+  /// No description provided for @crsJnTakeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Objective, content, strategies and resources come from My courses. Adjust them afterwards.'**
+  String get crsJnTakeHint;
+
+  /// No description provided for @crsJnCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the {classroom} lesson'**
+  String crsJnCopy(String classroom);
+
+  /// No description provided for @crsJnCopyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{content}. The observation stays empty.'**
+  String crsJnCopyHint(String content);
+
+  /// No description provided for @crsJnCopyBlank.
+  ///
+  /// In en, this message translates to:
+  /// **'The observation stays empty.'**
+  String get crsJnCopyBlank;
+
+  /// No description provided for @crsJnCopyOther.
+  ///
+  /// In en, this message translates to:
+  /// **'It covers “{chapter}”, not the chapter planned for this class.'**
+  String crsJnCopyOther(String chapter);
+
+  /// No description provided for @crsJnFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Write freely'**
+  String get crsJnFree;
+
+  /// No description provided for @crsJnFreeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson outside the syllabus: revision, quiz, activity.'**
+  String get crsJnFreeHint;
+
+  /// No description provided for @crsJnGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'By the end of the lesson, students should'**
+  String get crsJnGoal;
+
+  /// No description provided for @crsJnCb.
+  ///
+  /// In en, this message translates to:
+  /// **'Core skill'**
+  String get crsJnCb;
+
+  /// No description provided for @crsJnStrategy.
+  ///
+  /// In en, this message translates to:
+  /// **'Teaching strategy'**
+  String get crsJnStrategy;
+
+  /// No description provided for @crsJnResources.
+  ///
+  /// In en, this message translates to:
+  /// **'Teaching resources'**
+  String get crsJnResources;
+
+  /// No description provided for @crsJnEvaluation.
+  ///
+  /// In en, this message translates to:
+  /// **'Assessment and tasks'**
+  String get crsJnEvaluation;
+
+  /// No description provided for @crsJnObservation.
+  ///
+  /// In en, this message translates to:
+  /// **'Observation'**
+  String get crsJnObservation;
+
+  /// No description provided for @crsJnContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Content, topic or subject'**
+  String get crsJnContent;
+
+  /// No description provided for @crsJnObjective.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning objective'**
+  String get crsJnObjective;
+
+  /// No description provided for @crsJnNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note how the lesson went'**
+  String get crsJnNote;
+
+  /// No description provided for @crsJnNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has been written for this lesson yet.'**
+  String get crsJnNothing;
+
+  /// No description provided for @crsJnLessonCard.
+  ///
+  /// In en, this message translates to:
+  /// **'The lesson'**
+  String get crsJnLessonCard;
+
+  /// No description provided for @crsJnEvalCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Assessment and observation'**
+  String get crsJnEvalCard;
+
+  /// No description provided for @crsJnAsYouType.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved as you type.'**
+  String get crsJnAsYouType;
+
+  /// No description provided for @crsJnMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Still missing: {what}.'**
+  String crsJnMissing(String what);
+
+  /// No description provided for @crsJnTheObjective.
+  ///
+  /// In en, this message translates to:
+  /// **'the objective'**
+  String get crsJnTheObjective;
+
+  /// No description provided for @crsJnTheContent.
+  ///
+  /// In en, this message translates to:
+  /// **'the content'**
+  String get crsJnTheContent;
+
+  /// No description provided for @crsJnTheEvaluation.
+  ///
+  /// In en, this message translates to:
+  /// **'the assessment'**
+  String get crsJnTheEvaluation;
+
+  /// No description provided for @crsJnClearAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear everything written for this lesson?'**
+  String get crsJnClearAsk;
+
+  /// No description provided for @crsJnClearDo.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the lesson'**
+  String get crsJnClearDo;
+
+  /// No description provided for @crsJnKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get crsJnKeep;
+
+  /// No description provided for @crsJnFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get crsJnFinished;
+
+  /// No description provided for @crsJnNextLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} lesson'**
+  String crsJnNextLesson(String time);
+
+  /// No description provided for @crsJnPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous lesson'**
+  String get crsJnPrevious;
+
+  /// No description provided for @crsJnNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next lesson'**
+  String get crsJnNext;
+
+  /// No description provided for @crsJnPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'{index} of {count}'**
+  String crsJnPosition(int index, int count);
+
+  /// No description provided for @crsJnSuggestExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercises in notebook'**
+  String get crsJnSuggestExercises;
+
+  /// No description provided for @crsJnSuggestOral.
+  ///
+  /// In en, this message translates to:
+  /// **'Oral quiz'**
+  String get crsJnSuggestOral;
+
+  /// No description provided for @crsJnSuggestHomework.
+  ///
+  /// In en, this message translates to:
+  /// **'Homework'**
+  String get crsJnSuggestHomework;
+
+  /// No description provided for @crsJnSuggestGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Group work'**
+  String get crsJnSuggestGroup;
+
+  /// No description provided for @crsJnSuggestReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Objective reached'**
+  String get crsJnSuggestReached;
+
+  /// No description provided for @crsJnSuggestRemedial.
+  ///
+  /// In en, this message translates to:
+  /// **'To revisit in remedial work'**
+  String get crsJnSuggestRemedial;
+
+  /// No description provided for @crsJnSuggestShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson cut short'**
+  String get crsJnSuggestShort;
+
+  /// No description provided for @crsJnSuggestActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Good participation'**
+  String get crsJnSuggestActive;
+
+  /// No description provided for @crsJnAskStrategy.
+  ///
+  /// In en, this message translates to:
+  /// **'Group work, graded exercises…'**
+  String get crsJnAskStrategy;
+
+  /// No description provided for @crsJnAskResources.
+  ///
+  /// In en, this message translates to:
+  /// **'Textbook p. 42, board, maps…'**
+  String get crsJnAskResources;
+
+  /// No description provided for @crsJnAskEvaluation.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercises, quiz, homework…'**
+  String get crsJnAskEvaluation;
+
+  /// No description provided for @crsJnAskObservation.
+  ///
+  /// In en, this message translates to:
+  /// **'How it went, students to follow up…'**
+  String get crsJnAskObservation;
+
+  /// No description provided for @crsJnFreeChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Outside the syllabus'**
+  String get crsJnFreeChapter;
+
+  /// No description provided for @crsJnRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'The server refused this lesson. Edit it to send it again.'**
+  String get crsJnRejected;
+
+  /// No description provided for @crsJnOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline. Keep writing: everything is saved on this device and will be sent once you are back online.'**
+  String get crsJnOffline;
+
+  /// No description provided for @crsJnEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No classes this day'**
+  String get crsJnEmptyTitle;
+
+  /// No description provided for @crsJnEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your timetable has no lessons on {day}.'**
+  String crsJnEmptyHint(String day);
+
+  /// No description provided for @crsJnEmptySee.
+  ///
+  /// In en, this message translates to:
+  /// **'See {day}'**
+  String crsJnEmptySee(String day);
+
+  /// No description provided for @crsJnNoCourseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No courses yet'**
+  String get crsJnNoCourseTitle;
+
+  /// No description provided for @crsJnNoCourseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your journal will fill up from your timetable once the school office assigns you courses.'**
+  String get crsJnNoCourseHint;
+
+  /// No description provided for @journalStatusPrepared.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepared'**
+  String get journalStatusPrepared;
+
+  /// No description provided for @journalStatusInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get journalStatusInProgress;
 }
 
 class _AppLocalizationsDelegate

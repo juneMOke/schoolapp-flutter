@@ -8,17 +8,21 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Les étapes de l'assistant, sous sa tête : faite (coche), en cours, à venir.
-/// On revient à une étape faite en la touchant.
+/// Une étape faite s'ouvre en la touchant.
 class CreationSteps extends StatelessWidget {
   final List<String> labels;
   final int step;
   final ValueChanged<int>? onStep;
+
+  /// Les étapes déjà remplies, hors leur ordre : une épreuve qu'on modifie.
+  final Set<int> filled;
 
   const CreationSteps({
     super.key,
     required this.labels,
     required this.step,
     required this.onStep,
+    this.filled = const {},
   });
 
   @override
@@ -42,7 +46,7 @@ class CreationSteps extends StatelessWidget {
 
   Widget _step(BuildContext context, int i, String label, bool stacked) {
     final current = i == step;
-    final done = i < step;
+    final done = !current && (i < step || filled.contains(i));
     final onTap = done && onStep != null ? () => onStep!(i) : null;
     final dot = Container(
       width: AppDimensions.crsStepDot,

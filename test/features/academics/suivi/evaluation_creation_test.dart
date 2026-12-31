@@ -18,6 +18,8 @@ import '../../../helpers/capture_bench.dart';
 import 'suivi_fixture.dart';
 
 void main() {
+  setUpAll(() => CaptureBench.realFonts = true);
+
   final created = <(String, CreateEvaluationRequest)>[];
   final subjects = <(String, List<SujetQuestion>)>[];
   var failSubject = false;

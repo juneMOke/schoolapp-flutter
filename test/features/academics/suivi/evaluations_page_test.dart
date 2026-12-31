@@ -7,7 +7,10 @@ import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/sujet/evaluation_sujet.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/sujet/sujet_question.dart';
+import 'package:school_app_flutter/features/academics/domain/repositories/evaluation_gesture_repository.dart';
 import 'package:school_app_flutter/features/academics/domain/usecases/suivi/create_evaluations_usecase.dart';
+import 'package:school_app_flutter/features/academics/domain/usecases/suivi/update_evaluation_usecase.dart';
+import 'package:school_app_flutter/features/academics/presentation/helpers/evaluation_tools.dart';
 import 'package:school_app_flutter/features/academics/presentation/bloc/suivi/evaluations_cubit.dart';
 import 'package:school_app_flutter/features/academics/presentation/pages/evaluations_page.dart';
 import 'package:school_app_flutter/features/academics/presentation/widgets/suivi/popins/student_marks_popin.dart';
@@ -30,7 +33,17 @@ final _noCreation = CreateEvaluationsUseCase(
   newId: () => 'x',
 );
 
+final _noUpdate = UpdateEvaluationUseCase(
+  gestures: _Gestures(),
+  saveSujet: (_, {required cadre, required questions, maxPoints}) =>
+      throw UnimplementedError(),
+);
+
+class _Gestures extends Mock implements EvaluationGestureRepository {}
+
 void main() {
+  setUpAll(() => CaptureBench.realFonts = true);
+
   late _Evaluations cubit;
 
   Widget page(
@@ -50,23 +63,27 @@ void main() {
         BlocProvider<EvaluationsCubit>.value(value: cubit),
       ],
       child: EvaluationsPage(
-        create: _noCreation,
-        days: (_, _) async => const [],
-        newId: () => 'x',
-        readSujet: (_) async => const Right(
-          EvaluationSujet(
-            questions: [
-              SujetQuestion(
-                id: 'q1',
-                enonce: 'Simplifie la fraction 12/18.',
-                points: 4,
-              ),
-              SujetQuestion(
-                id: 'q2',
-                enonce: 'Range ces nombres du plus petit au plus grand.',
-                points: 6,
-              ),
-            ],
+        tools: EvaluationTools(
+          create: _noCreation,
+          update: _noUpdate,
+          watchSends: (_) => () {},
+          days: (_, _) async => const [],
+          newId: () => 'x',
+          readSujet: (_) async => const Right(
+            EvaluationSujet(
+              questions: [
+                SujetQuestion(
+                  id: 'q1',
+                  enonce: 'Simplifie la fraction 12/18.',
+                  points: 4,
+                ),
+                SujetQuestion(
+                  id: 'q2',
+                  enonce: 'Range ces nombres du plus petit au plus grand.',
+                  points: 6,
+                ),
+              ],
+            ),
           ),
         ),
       ),

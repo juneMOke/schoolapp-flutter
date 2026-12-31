@@ -53,11 +53,53 @@ class ClassesChoice extends StatelessWidget {
   );
 }
 
+/// Une seule classe reçoit l'épreuve, et son jour : la carte choisie s'ouvre.
+class ClassPick extends StatelessWidget {
+  final List<CourseTracking> courses;
+  final CourseTracking selected;
+  final EvaluationPlan plan;
+  final CourseDays days;
+  final bool showIssues;
+  final ValueChanged<CourseTracking> onSelected;
+
+  const ClassPick({
+    super.key,
+    required this.courses,
+    required this.selected,
+    required this.plan,
+    required this.days,
+    required this.showIssues,
+    required this.onSelected,
+  });
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    spacing: AppSpacing.md,
+    children: [
+      for (final course in courses)
+        _ClassCard(
+          key: ValueKey(course.coursId),
+          plan: plan,
+          course: course,
+          days: days,
+          showIssues: showIssues,
+          onPick: courses.length == 1 ? null : () => onSelected(course),
+          picks: true,
+        ),
+    ],
+  );
+}
+
 class _ClassCard extends StatefulWidget {
   final EvaluationPlan plan;
   final CourseTracking course;
   final CourseDays days;
   final bool showIssues;
+
+  /// Le choix d'UNE classe ([picks]) ; [onPick] nul : il n'y en a qu'une.
+  final VoidCallback? onPick;
+  final bool picks;
 
   const _ClassCard({
     super.key,
@@ -65,6 +107,8 @@ class _ClassCard extends StatefulWidget {
     required this.course,
     required this.days,
     required this.showIssues,
+    this.onPick,
+    this.picks = false,
   });
 
   @override
@@ -118,11 +162,14 @@ class _ClassCardState extends State<_ClassCard> {
   }
 
   Widget _head(AppLocalizations l10n, bool chosen) {
-    final alone = _plan.courses.length == 1;
-    final onTap = alone ? null : () => _plan.toggle(_course);
+    final alone = widget.picks
+        ? widget.onPick == null
+        : _plan.courses.length == 1;
+    final onTap = alone ? null : widget.onPick ?? () => _plan.toggle(_course);
     return MergeSemantics(
       child: Semantics(
         checked: alone ? null : chosen,
+        inMutuallyExclusiveGroup: widget.picks && !alone,
         child: InkWell(
           onTap: onTap,
           borderRadius: AppRadius.brLg,

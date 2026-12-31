@@ -1,7 +1,10 @@
+import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter/widgets.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/create_evaluation_request.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/type_evaluation.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/suivi/course_tracking.dart';
+import 'package:school_app_flutter/features/academics/domain/entities/suivi/evaluation_fiche.dart';
+import 'package:school_app_flutter/features/academics/domain/entities/suivi/tracked_evaluation.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/sujet/evaluation_cadre.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/sujet/evaluation_sujet.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/sujet/remise_devoir.dart';
@@ -52,7 +55,9 @@ class EvaluationPlan extends ChangeNotifier {
          newId: newId,
        ),
        max = TextEditingController(),
-       poids = TextEditingController() {
+       poids = TextEditingController(),
+       original = null,
+       variante = false {
     _dates[course.coursId] = null;
     final asked = period != null && !period.closed ? period : null;
     if (asked?.isExam ?? false) _type = TypeEvaluation.examen;
@@ -62,6 +67,51 @@ class EvaluationPlan extends ChangeNotifier {
     poids.addListener(_change);
     sujet.addListener(_onSujet);
   }
+
+  /// L'épreuve existe déjà : on la modifie, ou, avec [target], on la donne à
+  /// une autre classe.
+  EvaluationPlan.from({
+    required CourseTracking course,
+    required TrackedEvaluation eval,
+    required EvaluationSujet sujet,
+    required this.today,
+    required String Function() newId,
+    CourseTracking? target,
+    this.variante = false,
+  }) : courses = [course, ?target],
+       original = eval,
+       sujet = SujetDraftController(
+         initial: sujet,
+         maxPoints: eval.maxPoints,
+         newId: newId,
+       ),
+       max = TextEditingController(text: _text(eval.maxPoints)),
+       poids = TextEditingController(text: '${eval.poids}') {
+    _type = eval.type;
+    _dates[course.coursId] = eval.date;
+    if (target != null) _dates[target.coursId] = null;
+    _period = course.periods
+        .where((p) => p.evaluations.any((e) => e.id == eval.id))
+        .firstOrNull;
+    // Une période clôturée ne reçoit plus rien : la classe suivante passe
+    // l'épreuve dans la période en cours.
+    if (target != null && (_period?.closed ?? true)) {
+      _period = _currentOf(isExam);
+    }
+    _chapters.addAll(eval.chapitreIds);
+    max.addListener(_onMax);
+    poids.addListener(_change);
+    this.sujet.addListener(_onSujet);
+  }
+
+  /// L'évaluation de départ ; nulle à la création.
+  final TrackedEvaluation? original;
+
+  /// Le sujet donné ailleurs a changé d'ordre.
+  bool variante;
+
+  /// On modifie l'épreuve de ce cours, sans la donner ailleurs.
+  bool get isEditing => original != null && courses.length == 1;
 
   CourseTracking get course => courses.first;
   TypeEvaluation get type => _type;
@@ -133,6 +183,7 @@ class EvaluationPlan extends ChangeNotifier {
   ];
 
   ClassIssue? issueOf(CourseTracking c) {
+    if (_isUnmoved(c)) return null;
     final rules = _rules(c);
     if (rules.isExamenAbsent || rules.disabledTypes.contains(_type)) {
       return ClassIssue.examNone;
@@ -142,10 +193,27 @@ class EvaluationPlan extends ChangeNotifier {
     return isExam ? ClassIssue.examTaken : ClassIssue.dayFull;
   }
 
+  /// L'épreuve garde sa place : elle ne se compte pas contre elle-même.
+  bool _isUnmoved(CourseTracking c) {
+    final from = original;
+    if (from == null ||
+        c.coursId != course.coursId ||
+        isExam != (from.type == TypeEvaluation.examen)) {
+      return false;
+    }
+    final samePeriod =
+        _period?.evaluations.any((e) => e.id == from.id) ?? false;
+    return samePeriod &&
+        dateOf(c) != null &&
+        (isExam || dateOf(c) == from.date);
+  }
+
+  bool get periodReady => _period != null && !_period!.closed;
+
   bool get testReady =>
       maxPoints > 0 &&
       weight > 0 &&
-      _period != null &&
+      periodReady &&
       chosen.every((c) => issueOf(c) == null);
 
   EvaluationCadre get cadre {
@@ -159,6 +227,8 @@ class EvaluationPlan extends ChangeNotifier {
   }
 
   String titleOf(AppLocalizations l10n, CourseTracking c) {
+    final kept = _keptTitle(l10n, c);
+    if (kept != null) return kept;
     final rules = _rules(c);
     return buildEvalTitle(
       l10n,
@@ -169,6 +239,44 @@ class EvaluationPlan extends ChangeNotifier {
       chapitreTitres: chapterTitles,
     );
   }
+
+  /// Modifiée sans changer de type ni de période, l'épreuve garde son rang ;
+  /// seul le chapitre du titre suit.
+  String? _keptTitle(AppLocalizations l10n, CourseTracking c) {
+    final from = original;
+    final titre = from?.titre?.trim() ?? '';
+    if (from == null || titre.isEmpty || c.coursId != course.coursId) {
+      return null;
+    }
+    if (_type != from.type ||
+        !(_period?.evaluations.any((e) => e.id == from.id) ?? false)) {
+      return null;
+    }
+    if (isExam || setEquals(_chapters, from.chapitreIds.toSet())) return titre;
+    final base = titre.split(l10n.evalTitleWithSuffix('', '')).first;
+    final titles = chapterTitles;
+    return titles.length == 1
+        ? fitEvalTitle(l10n.evalTitleWithSuffix(base, titles.single))
+        : base;
+  }
+
+  /// La fiche à enregistrer, entière.
+  EvaluationFiche ficheOf(AppLocalizations l10n) => isExam
+      ? EvaluationFiche.examen(
+          date: dateOf(course)!,
+          poids: weight,
+          periodeScolaireId: _period!.id,
+          titre: titleOf(l10n, course),
+          chapitreIds: _chapters.toList(),
+        )
+      : EvaluationFiche.journaliere(
+          type: _type,
+          date: dateOf(course)!,
+          poids: weight,
+          sousPeriodeId: _period!.id,
+          titre: titleOf(l10n, course),
+          chapitreIds: _chapters.toList(),
+        );
 
   List<PlannedEvaluation> plan(AppLocalizations l10n, {required bool draft}) =>
       [
@@ -196,6 +304,7 @@ class EvaluationPlan extends ChangeNotifier {
           cadre: cadre,
           brouillon: draft,
           sourceEvaluationId: source,
+          variante: variante,
         )
       : CreateEvaluationRequest.journaliere(
           type: _type,
@@ -208,6 +317,7 @@ class EvaluationPlan extends ChangeNotifier {
           cadre: cadre,
           brouillon: draft,
           sourceEvaluationId: source,
+          variante: variante,
         );
 
   /// Un chapitre appartient à son cours : dans une autre classe, celui du même

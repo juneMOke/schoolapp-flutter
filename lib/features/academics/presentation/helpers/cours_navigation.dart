@@ -14,15 +14,32 @@ import 'package:school_app_flutter/router/app_routes_names.dart';
 /// menu. L'adresse dit ce que l'arrivée montre.
 abstract final class CoursNavigation {
   static const dayParam = 'jour';
+  static const courseParam = 'cours';
+  static const evaluationParam = 'evaluation';
+
+  static bool _canOpen(BuildContext context, String subMenuId) =>
+      canAccessSubMenu(
+        subMenuId,
+        PermissionGate.maybeBlocOf(context)?.state.permissions,
+      );
+
+  /// Une évaluation d'un cours dans « Mes évaluations » ; `null` si le compte
+  /// n'y a pas accès.
+  static ValueChanged<String>? evaluationOpener(
+    BuildContext context,
+    String coursId,
+  ) => !_canOpen(context, MenuConstants.myCoursesId)
+      ? null
+      : (evaluationId) => _open(
+          context,
+          MenuConstants.myCoursesId,
+          AppLocalizations.of(context)!.subMenuMyCourses,
+          {courseParam: coursId, evaluationParam: evaluationId},
+        );
 
   /// Le journal ouvert sur un jour ; `null` si le compte n'y a pas accès.
   static ValueChanged<DateTime>? journalOpener(BuildContext context) {
-    if (!canAccessSubMenu(
-      MenuConstants.classJournalId,
-      PermissionGate.maybeBlocOf(context)?.state.permissions,
-    )) {
-      return null;
-    }
+    if (!_canOpen(context, MenuConstants.classJournalId)) return null;
     return (day) => _open(
       context,
       MenuConstants.classJournalId,

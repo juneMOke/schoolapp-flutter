@@ -68,20 +68,25 @@ class CoursBannerStepper extends StatelessWidget {
       mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
       spacing: AppSpacing.md,
       children: [
-        _Arrow(Icons.chevron_left_rounded, previousTooltip, onPrevious),
+        CoursBannerArrow(
+          Icons.chevron_left_rounded,
+          previousTooltip,
+          onPrevious,
+        ),
         Flexible(fit: expand ? FlexFit.tight : FlexFit.loose, child: middle),
-        _Arrow(Icons.chevron_right_rounded, nextTooltip, onNext),
+        CoursBannerArrow(Icons.chevron_right_rounded, nextTooltip, onNext),
       ],
     );
   }
 }
 
-class _Arrow extends StatelessWidget {
+/// Une flèche du bandeau sombre ; éteinte sans geste.
+class CoursBannerArrow extends StatelessWidget {
   final IconData icon;
   final String tooltip;
   final VoidCallback? onPressed;
 
-  const _Arrow(this.icon, this.tooltip, this.onPressed);
+  const CoursBannerArrow(this.icon, this.tooltip, this.onPressed, {super.key});
 
   @override
   Widget build(BuildContext context) => IconButton(

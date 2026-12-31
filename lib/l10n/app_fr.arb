@@ -9763,15 +9763,15 @@
   "journalPageNumber": "N° {number}",
   "@journalPageNumber": {"placeholders": {"number": {"type": "int"}}},
   "journalColumnHour": "Heure",
-  "journalColumnBranch": "Branche",
+  "journalColumnBranch": "Branche / Sous-branche",
   "journalColumnCb": "C.B",
   "journalColumnCbTooltip": "Compétence de base",
   "journalColumnObjectif": "Objectif d'apprentissage",
   "journalColumnContenu": "Contenu",
   "journalColumnContenuSub": "Matière / Sujet",
   "journalColumnStrategie": "Stratégie d'intervention",
-  "journalColumnRessources": "Ressources",
-  "journalColumnEvaluation": "Évaluation",
+  "journalColumnRessources": "Ressources éducatives",
+  "journalColumnEvaluation": "Évaluation et tâches",
   "journalColumnObservation": "Observation",
   "journalRank": "{rank, plural, =1{1re} other{{rank}e}}",
   "@journalRank": {"placeholders": {"rank": {"type": "int"}}},
@@ -19745,7 +19745,7 @@
   "msTodoCount": "{n} à traiter",
   "@msTodoCount": {"placeholders": {"n": {"type": "int"}}},
   "crsTtTeacherView": "Vue professeur",
-  "crsTtStudents": "{count, plural, =0{aucun élève} =1{1 élève} other{{count} élèves}}",
+  "crsTtStudents": "{count, plural, =0{aucun élève} =1{{count} élève} other{{count} élèves}}",
   "@crsTtStudents": {"placeholders": {"count": {"type": "int"}}},
   "crsTtEmptyTeacher": "Aucun créneau n'est planifié pour ce professeur cette semaine. L'emploi du temps est géré par la direction des études.",
   "crsTtEmptyDayTeacher": "Aucune séance prévue le {day} pour ce professeur.",
@@ -19757,7 +19757,7 @@
   "crsEvEyebrow": "Interrogations, devoirs et examens",
   "crsEvCourses": "{count, plural, =0{Aucun cours} other{{count} cours}}",
   "@crsEvCourses": {"placeholders": {"count": {"type": "int"}}},
-  "crsEvEvaluations": "{count, plural, =0{Aucune évaluation} =1{1 évaluation} other{{count} évaluations}}",
+  "crsEvEvaluations": "{count, plural, =0{Aucune évaluation} =1{{count} évaluation} other{{count} évaluations}}",
   "@crsEvEvaluations": {"placeholders": {"count": {"type": "int"}}},
   "crsEvPeriodShort": "Pér. {n}",
   "@crsEvPeriodShort": {"placeholders": {"n": {"type": "int"}}},
@@ -19799,11 +19799,11 @@
   "@crsEvInDays": {"placeholders": {"days": {"type": "int"}}},
   "crsEvWhen": "{relative}, {date}",
   "@crsEvWhen": {"placeholders": {"relative": {"type": "String"}, "date": {"type": "String"}}},
-  "crsEvMarks": "sur {expected, plural, =1{1 note} other{{expected} notes}}",
+  "crsEvMarks": "sur {expected, plural, =1{{expected} note} other{{expected} notes}}",
   "@crsEvMarks": {"placeholders": {"expected": {"type": "int"}}},
   "crsEvMarksSpoken": "{entered} sur {expected} notes",
   "@crsEvMarksSpoken": {"placeholders": {"entered": {"type": "int"}, "expected": {"type": "int"}}},
-  "crsEvExpected": "{count, plural, =0{Aucun élève} =1{1 élève attendu} other{{count} élèves attendus}}",
+  "crsEvExpected": "{count, plural, =0{Aucun élève} =1{{count} élève attendu} other{{count} élèves attendus}}",
   "@crsEvExpected": {"placeholders": {"count": {"type": "int"}}},
   "crsEvNotYet": "Pas encore",
   "crsEvOutOf": "Sur {max}",
@@ -19871,7 +19871,7 @@
   "@crsEvPosition": {"placeholders": {"i": {"type": "int"}, "n": {"type": "int"}}},
   "crsEvPrevious": "Précédent",
   "crsEvNextOne": "Suivant",
-  "crsEvMissing": "{count, plural, =1{1 note reste à saisir} other{{count} notes restent à saisir}}",
+  "crsEvMissing": "{count, plural, =1{{count} note reste à saisir} other{{count} notes restent à saisir}}",
   "@crsEvMissing": {"placeholders": {"count": {"type": "int"}}},
   "crsEvAlready": "{entered} sur {expected} déjà saisies",
   "@crsEvAlready": {"placeholders": {"entered": {"type": "int"}, "expected": {"type": "int"}}},
@@ -19884,7 +19884,7 @@
   "crsEvBandLow": "Moins de 50 %",
   "crsEvBandMiddle": "50 à 69 %",
   "crsEvBandHigh": "70 % et plus",
-  "crsEvBandCount": "{band} : {count, plural, =1{1 élève} other{{count} élèves}}",
+  "crsEvBandCount": "{band} : {count, plural, =1{{count} élève} other{{count} élèves}}",
   "@crsEvBandCount": {"placeholders": {"band": {"type": "String"}, "count": {"type": "int"}}},
   "crsEvTest": "Épreuve",
   "crsEvFactScale": "Barème",
@@ -19893,7 +19893,7 @@
   "crsEvFactProgramme": "Au programme",
   "crsEvNoProgramme": "Non précisé",
   "crsEvSubject": "Sujet",
-  "crsEvQuestions": "{count, plural, =0{Aucune question} =1{1 question} other{{count} questions}}",
+  "crsEvQuestions": "{count, plural, =0{Aucune question} =1{{count} question} other{{count} questions}}",
   "@crsEvQuestions": {"placeholders": {"count": {"type": "int"}}},
   "crsEvSubjectEmpty": "Le sujet n'est pas encore écrit.",
   "crsEvPoints": "{points} pts",
@@ -19910,11 +19910,11 @@
   "crsEvSortSemantics": "Trier les élèves",
   "crsEvAverageMeta": "Moyenne {percent}",
   "@crsEvAverageMeta": {"placeholders": {"percent": {"type": "String"}}},
-  "crsEvTally": "{counted} sur {expected, plural, =1{1 note} other{{expected} notes}}",
+  "crsEvTally": "{counted} sur {expected, plural, =1{{expected} note} other{{expected} notes}}",
   "@crsEvTally": {"placeholders": {"counted": {"type": "int"}, "expected": {"type": "int"}}},
   "crsEvTallyProvisional": "{tally}, provisoire",
   "@crsEvTallyProvisional": {"placeholders": {"tally": {"type": "String"}}},
-  "crsEvTallyExcused": "{count, plural, =1{1 absence justifiée non comptée} other{{count} absences justifiées non comptées}}",
+  "crsEvTallyExcused": "{count, plural, =1{{count} absence justifiée non comptée} other{{count} absences justifiées non comptées}}",
   "@crsEvTallyExcused": {"placeholders": {"count": {"type": "int"}}},
   "crsEvTallyCote": "Cote saisie pour le bulletin",
   "crsEvTallyAbsent": "Absent ou dispensé sur le bulletin",
@@ -19932,7 +19932,7 @@
   "crsNwTypeNone": "Pas d'examen dans ce cours",
   "crsNwClassesAsk": "Pour quelles classes, et quand ?",
   "crsNwClassesHint": "Le même sujet sert aux classes choisies. Chacune garde sa date et ses notes.",
-  "crsNwWhenAsk": "Quel jour ?",
+  "crsNwWhenAsk": "Quand a lieu l'épreuve ?",
   "crsNwNextDays": "Vos prochains jours avec la {classe}",
   "@crsNwNextDays": {"placeholders": {"classe": {"type": "String"}}},
   "crsNwOtherDate": "Ou une autre date",
@@ -19957,7 +19957,7 @@
   "crsNwSubjectHint": "Vous pourrez les compléter plus tard. Les parents ne voient le sujet que si vous le publiez.",
   "crsNwReviewAsk": "Tout est juste ?",
   "crsNwReviewClasses": "Classes et dates",
-  "crsNwReviewStudents": "{count, plural, =0{Aucun élève} =1{1 élève} other{{count} élèves}}",
+  "crsNwReviewStudents": "{count, plural, =0{Aucun élève} =1{{count} élève} other{{count} élèves}}",
   "@crsNwReviewStudents": {"placeholders": {"count": {"type": "int"}}},
   "crsNwReviewNoQuestion": "Pas encore de question. Vous pourrez rédiger le sujet après.",
   "crsNwReviewGap": "Les questions totalisent {total} points, l'épreuve est notée sur {max}.",
@@ -19973,5 +19973,508 @@
   "crsNwDrafted": "{count, plural, =1{Brouillon créé, {classes}} other{{count} brouillons créés, {classes}}}",
   "@crsNwDrafted": {"placeholders": {"count": {"type": "int"}, "classes": {"type": "String"}}},
   "crsNwAnd": "{first} et {last}",
-  "@crsNwAnd": {"placeholders": {"first": {"type": "String"}, "last": {"type": "String"}}}
+  "@crsNwAnd": {"placeholders": {"first": {"type": "String"}, "last": {"type": "String"}}},
+  "crsEdBack": "Évaluations de {branche}, {classe}",
+  "@crsEdBack": {
+    "placeholders": {
+      "branche": {
+        "type": "String"
+      },
+      "classe": {
+        "type": "String"
+      }
+    }
+  },
+  "crsEdEyebrow": "{type}, {branche} {classe}",
+  "@crsEdEyebrow": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "branche": {
+        "type": "String"
+      },
+      "classe": {
+        "type": "String"
+      }
+    }
+  },
+  "crsEdDateSoon": "{date}, {soon}",
+  "@crsEdDateSoon": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "soon": {
+        "type": "String"
+      }
+    }
+  },
+  "crsEdInDays": "{days, plural, =0{aujourd'hui} =1{demain} other{dans {days} jours}}",
+  "@crsEdInDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "crsEdScaleWeight": "Sur {max}, poids {poids}",
+  "@crsEdScaleWeight": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      },
+      "poids": {
+        "type": "int"
+      }
+    }
+  },
+  "crsEdSameSubject": "Même sujet que la {classe}",
+  "@crsEdSameSubject": {
+    "placeholders": {
+      "classe": {
+        "type": "String"
+      }
+    }
+  },
+  "crsEdVariant": "Variante du sujet de la {classe}",
+  "@crsEdVariant": {
+    "placeholders": {
+      "classe": {
+        "type": "String"
+      }
+    }
+  },
+  "crsEdSteps": "Étapes de l'évaluation",
+  "crsEdStepCopy": "Copie",
+  "crsEdStepMarks": "Notes",
+  "crsEdStepPublish": "Publication",
+  "crsEdToWrite": "À rédiger",
+  "crsEdPrinted": "{count, plural, =1{Imprimée {count} fois} other{Imprimée {count} fois}}",
+  "@crsEdPrinted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "crsEdShared": "Partagée",
+  "crsEdNotPrinted": "Pas imprimée",
+  "crsEdCount": "{done} sur {total}",
+  "@crsEdCount": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "crsEdAfterTest": "Après l'épreuve",
+  "crsEdToPublish": "Notes à publier",
+  "crsEdToAnnounce": "À annoncer",
+  "crsEdStepDone": "fait",
+  "crsEdEnterMarks": "Saisir les notes",
+  "crsEdWriteSubject": "Rédiger le sujet",
+  "crsEdDateScale": "Date et barème",
+  "crsEdSubjectSummary": "{questions}, {total} points sur {max}",
+  "@crsEdSubjectSummary": {
+    "placeholders": {
+      "questions": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "crsEdShowAnswers": "Voir les réponses",
+  "crsEdHideAnswers": "Masquer les réponses",
+  "crsEdGive": "Donner à une autre classe",
+  "crsEdNoAnswer": "Pas de réponse attendue.",
+  "crsEdPoints": "{points} points",
+  "@crsEdPoints": {
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "crsEdFrame": "Cadre de l'épreuve",
+  "crsEdCopyTitle": "Copie à imprimer",
+  "crsEdCopyHint": "L'aperçu suit vos choix",
+  "crsEdCopyIsAnswers": "C'est un corrigé. Ne le distribuez pas avant l'épreuve.",
+  "crsEdOpenCopy": "Ouvrir la copie",
+  "crsEdEnlarge": "Agrandir",
+  "crsEdPreview": "Aperçu de la copie",
+  "crsEdHistory": "Historique",
+  "crsEdHistoryNone": "La copie n'a pas encore été imprimée ni partagée.",
+  "crsEdLogPrinted": "Copie imprimée",
+  "crsEdLogPrintedAnswers": "Corrigé imprimé",
+  "crsEdLogShared": "Copie partagée, {canal}",
+  "@crsEdLogShared": {
+    "placeholders": {
+      "canal": {
+        "type": "String"
+      }
+    }
+  },
+  "crsEdLogSharedAnswers": "Corrigé partagé, {canal}",
+  "@crsEdLogSharedAnswers": {
+    "placeholders": {
+      "canal": {
+        "type": "String"
+      }
+    }
+  },
+  "crsEdMarksTitle": "Saisie des notes",
+  "crsEdMarksPublished": "Notes publiées le {date}",
+  "@crsEdMarksPublished": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "crsEdModeList": "Liste",
+  "crsEdModeOne": "Un par un",
+  "crsEdModeSemantics": "Façon de saisir",
+  "crsEdColNumber": "N°",
+  "crsEdColStudent": "Élève",
+  "crsEdColMark": "Note sur {max}",
+  "@crsEdColMark": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "crsEdColAbsence": "Absence",
+  "crsEdMarkOf": "Note de {name}",
+  "@crsEdMarkOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "crsEdExcused": "Justifiée",
+  "crsEdUnexcused": "Non justifiée",
+  "crsEdAbsentExcused": "{name}, absence justifiée",
+  "@crsEdAbsentExcused": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "crsEdAbsentUnexcused": "{name}, absence non justifiée",
+  "@crsEdAbsentUnexcused": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "crsEdSaved": "{done} sur {total}, enregistré",
+  "@crsEdSaved": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "crsEdUnsaved": "{done} sur {total}, à enregistrer",
+  "@crsEdUnsaved": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "crsEdTouchToCorrect": "Touchez une note pour la corriger",
+  "crsEdMarkErrors": "{count, plural, =1{{count} note à revoir} other{{count} notes à revoir}} : entre 0 et {max}, au demi-point.",
+  "@crsEdMarkErrors": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "crsEdSave": "Enregistrer",
+  "crsEdCorrect": "Corriger",
+  "crsEdNotYet": "L'épreuve a lieu le {date}. Vous saisirez les notes à partir de ce jour.",
+  "@crsEdNotYet": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "crsEdNoStudentTitle": "Aucun élève inscrit",
+  "crsEdNoStudentHint": "La saisie des notes s'ouvrira dès que la classe aura des élèves.",
+  "crsEdReasonTitle": "{count, plural, =1{Corriger une note publiée} other{Corriger {count} notes publiées}}",
+  "@crsEdReasonTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "crsEdReasonHint": "Les parents ont déjà vu ces notes. Dites pourquoi elles changent.",
+  "crsEdReasonLabel": "Motif de la correction",
+  "crsEdReasonError": "Écrivez un motif.",
+  "crsEdReasonHelper": "Gardé par l'école. Les parents ne le voient pas.",
+  "crsEdPublishHint": "Ce que les parents voient dans l'application",
+  "crsEdAnnounceRow": "Annonce",
+  "crsEdDoneOn": "Faite le {date}",
+  "@crsEdDoneOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "crsEdAnnounceDone": "Faite",
+  "crsEdAnnounceText": "Les parents voient la date et le programme, jamais les questions.",
+  "crsEdAnnounceDraft": "C'est un brouillon : les parents ne le voient pas.",
+  "crsEdNotVisible": "Pas encore visible",
+  "crsEdPublishedOn": "Publiées le {date}",
+  "@crsEdPublishedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "crsEdPublishedOnOne": "Publié le {date}",
+  "@crsEdPublishedOnOne": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "crsEdMarksMissing": "{count, plural, =1{{count} note reste à saisir avant de publier.} other{{count} notes restent à saisir avant de publier.}}",
+  "@crsEdMarksMissing": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "crsEdMarksReady": "Toutes les notes sont saisies.",
+  "crsEdMarksSeen": "Chaque parent voit la note de son enfant.",
+  "crsEdMarksNoStudent": "La classe n'a pas encore d'élève.",
+  "crsEdAnswersRow": "Corrigé",
+  "crsEdAnswersWait": "Disponible quand toutes les notes sont saisies.",
+  "crsEdAnswersText": "Les questions avec les réponses attendues.",
+  "crsEdSubjectInClass": "{type, select, examen{Un examen se passe} other{Une interrogation se passe}} en classe : seul le sujet d'un devoir se publie à l'avance.",
+  "@crsEdSubjectInClass": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "crsEdSubjectText": "Les parents voient les questions, jamais les réponses.",
+  "crsEdSubjectNeedsAnnounce": "Annoncez d'abord l'évaluation.",
+  "crsEdNeedsQuestion": "Le sujet n'a pas encore de question.",
+  "crsEdAnnounced": "Évaluation annoncée aux parents",
+  "crsEdEditTitle": "Modifier l'évaluation",
+  "crsEdUpdated": "Évaluation à jour",
+  "crsEdUpdatedSeen": "Évaluation à jour, les parents verront les changements",
+  "crsEdGiveClass": "Classe",
+  "crsEdGiveVariant": "Préparer une variante",
+  "crsEdGiveVariantHint": "L'ordre des questions change. Pensez à changer aussi les nombres.",
+  "crsEdGiveTwice": "{classe} a déjà une évaluation « {title} ».",
+  "@crsEdGiveTwice": {
+    "placeholders": {
+      "classe": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "crsEdGiveCreate": "Créer l'évaluation",
+  "crsEdGiveDraft": "Elle est créée en brouillon : relisez-la, puis annoncez-la.",
+  "crsEdGiven": "Évaluation créée pour {classe}",
+  "@crsEdGiven": {
+    "placeholders": {
+      "classe": {
+        "type": "String"
+      }
+    }
+  },
+  "crsEdRefused": "Le serveur a refusé cette évaluation. Elle n'existe que sur cet appareil.",
+  "crsEdRefusedFiche": "Vos changements de date ou de barème ont été refusés : {reason}",
+  "@crsEdRefusedFiche": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "crsEdRefusedAnnounce": "L'annonce a été refusée : {reason}",
+  "@crsEdRefusedAnnounce": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "crsEdReasonUsed": "l'évaluation sert déjà.",
+  "crsEdReasonLocked": "une note est déjà saisie.",
+  "crsEdReasonClosed": "la période est clôturée.",
+  "crsEdReasonExam": "ce cours n'a pas d'examen sur cette période.",
+  "crsEdReasonMax": "le maximum d'épreuves est atteint pour ce jour ou cette période.",
+  "crsEdReasonChapter": "un chapitre n'appartient pas à ce cours.",
+  "crsEdReasonOther": "demande non acceptée.",
+  "crsEdUnderstood": "J'ai compris",
+  "crsEdGestureError": "L'enregistrement a échoué. Réessayez.",
+  "crsJnTitle": "Journal de classe",
+  "crsJnPage": "Journal de classe · page {page}",
+  "@crsJnPage": {"placeholders": {"page": {"type": "int"}}},
+  "crsJnDone": "{done} sur {total, plural, =1{{total} séance} other{{total} séances}}",
+  "@crsJnDone": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "crsJnDayComplete": "Journée complète",
+  "crsJnAutosave": "Enregistrement automatique",
+  "crsJnSaving": "Enregistrement…",
+  "crsJnKept": "Enregistré sur l'appareil",
+  "crsJnNotSaved": "Pas enregistré",
+  "crsJnViews": "Affichage du journal",
+  "crsJnViewLessons": "Séances",
+  "crsJnViewBook": "Cahier",
+  "crsJnNoClass": "Pas de cours",
+  "crsJnDaySpoken": "{day}, {done} sur {total, plural, =1{{total} séance renseignée} other{{total} séances renseignées}}",
+  "@crsJnDaySpoken": {"placeholders": {"day": {"type": "String"}, "done": {"type": "int"}, "total": {"type": "int"}}},
+  "crsJnDayEmptySpoken": "{day}, pas de cours",
+  "@crsJnDayEmptySpoken": {"placeholders": {"day": {"type": "String"}}},
+  "crsJnDayLate": "{day}. Une séance passée n'est pas renseignée.",
+  "@crsJnDayLate": {"placeholders": {"day": {"type": "String"}}},
+  "crsJnLessonsTitle": "Séances du jour",
+  "crsJnLessonsCount": "{count, plural, =1{{count} séance} other{{count} séances}}, {rest}",
+  "@crsJnLessonsCount": {"placeholders": {"count": {"type": "int"}, "rest": {"type": "String"}}},
+  "crsJnRestFill": "{count} à remplir",
+  "@crsJnRestFill": {"placeholders": {"count": {"type": "int"}}},
+  "crsJnRestPrepare": "{count} à préparer",
+  "@crsJnRestPrepare": {"placeholders": {"count": {"type": "int"}}},
+  "crsJnRestNone": "tout est rempli",
+  "crsJnColHour": "Heure",
+  "crsJnColClass": "Branche et classe",
+  "crsJnColLesson": "Leçon",
+  "crsJnColFill": "Remplissage",
+  "crsJnColActions": "Actions",
+  "crsJnUntil": "à {time}",
+  "@crsJnUntil": {"placeholders": {"time": {"type": "String"}}},
+  "crsJnBreak": "Récréation, {start} à {end}",
+  "@crsJnBreak": {"placeholders": {"start": {"type": "String"}, "end": {"type": "String"}}},
+  "crsJnPlanned": "Au programme",
+  "crsJnNoPlanned": "Aucun chapitre prévu",
+  "crsJnChapterTitle": "{number}. {title}",
+  "@crsJnChapterTitle": {"placeholders": {"number": {"type": "int"}, "title": {"type": "String"}}},
+  "crsJnChapter": "Chapitre {number}",
+  "@crsJnChapter": {"placeholders": {"number": {"type": "int"}}},
+  "crsJnChapterLesson": "Chapitre {number}, séance {seance}",
+  "@crsJnChapterLesson": {"placeholders": {"number": {"type": "int"}, "seance": {"type": "int"}}},
+  "crsJnFill": "Remplir",
+  "crsJnPrepare": "Préparer",
+  "crsJnComplete": "Compléter",
+  "crsJnWrite": "Écrire",
+  "crsJnEdit": "Modifier",
+  "crsJnSee": "Voir le détail",
+  "crsJnFieldsCount": "{count}/7",
+  "@crsJnFieldsCount": {"placeholders": {"count": {"type": "int"}}},
+  "crsJnFieldsSpoken": "{count, plural, =1{{count} rubrique remplie} other{{count} rubriques remplies}} sur 7",
+  "@crsJnFieldsSpoken": {"placeholders": {"count": {"type": "int"}}},
+  "crsJnFilled": "Séance de {time} remplie avec « {chapter} »",
+  "@crsJnFilled": {"placeholders": {"time": {"type": "String"}, "chapter": {"type": "String"}}},
+  "crsJnUndo": "Annuler",
+  "crsJnFillFailed": "La séance n'a pas pu être remplie. Réessayez.",
+  "crsJnFillTitle": "Remplir la séance",
+  "crsJnPrepareTitle": "Préparer la séance",
+  "crsJnEditTitle": "Modifier la séance",
+  "crsJnCourse": "{subject}, {classroom}",
+  "@crsJnCourse": {"placeholders": {"subject": {"type": "String"}, "classroom": {"type": "String"}}},
+  "crsJnRange": "{start} à {end}",
+  "@crsJnRange": {"placeholders": {"start": {"type": "String"}, "end": {"type": "String"}}},
+  "crsJnTake": "Reprendre le chapitre {number} : {title}",
+  "@crsJnTake": {"placeholders": {"number": {"type": "int"}, "title": {"type": "String"}}},
+  "crsJnTakeHint": "Objectif, contenu, stratégies et ressources viennent de Mes cours. Vous ajustez ensuite.",
+  "crsJnCopy": "Copier la séance de {classroom}",
+  "@crsJnCopy": {"placeholders": {"classroom": {"type": "String"}}},
+  "crsJnCopyHint": "{content}. L'observation reste vide.",
+  "@crsJnCopyHint": {"placeholders": {"content": {"type": "String"}}},
+  "crsJnCopyBlank": "L'observation reste vide.",
+  "crsJnCopyOther": "Elle porte sur « {chapter} », pas sur le chapitre au programme de cette classe.",
+  "@crsJnCopyOther": {"placeholders": {"chapter": {"type": "String"}}},
+  "crsJnFree": "Écrire librement",
+  "crsJnFreeHint": "Séance hors programme : révision, interrogation, activité.",
+  "crsJnGoal": "À la fin de la séance, l'élève doit",
+  "crsJnCb": "Compétence de base",
+  "crsJnStrategy": "Stratégie d'intervention",
+  "crsJnResources": "Ressources éducatives",
+  "crsJnEvaluation": "Évaluation et tâches",
+  "crsJnObservation": "Observation",
+  "crsJnContent": "Contenu, matière ou sujet",
+  "crsJnObjective": "Objectif d'apprentissage",
+  "crsJnNote": "Noter comment la séance s'est passée",
+  "crsJnNothing": "Rien n'est encore écrit pour cette séance.",
+  "crsJnLessonCard": "La leçon",
+  "crsJnEvalCard": "Évaluation et observation",
+  "crsJnAsYouType": "Enregistré au fil de la saisie.",
+  "crsJnMissing": "Il manque {what}.",
+  "@crsJnMissing": {"placeholders": {"what": {"type": "String"}}},
+  "crsJnTheObjective": "l'objectif",
+  "crsJnTheContent": "le contenu",
+  "crsJnTheEvaluation": "l'évaluation",
+  "crsJnClearAsk": "Effacer tout le contenu de cette séance ?",
+  "crsJnClearDo": "Vider la séance",
+  "crsJnKeep": "Garder",
+  "crsJnFinished": "Terminé",
+  "crsJnNextLesson": "Séance de {time}",
+  "@crsJnNextLesson": {"placeholders": {"time": {"type": "String"}}},
+  "crsJnPrevious": "Séance précédente",
+  "crsJnNext": "Séance suivante",
+  "crsJnPosition": "{index} sur {count}",
+  "@crsJnPosition": {"placeholders": {"index": {"type": "int"}, "count": {"type": "int"}}},
+  "crsJnSuggestExercises": "Exercices au cahier",
+  "crsJnSuggestOral": "Interrogation orale",
+  "crsJnSuggestHomework": "Devoir à domicile",
+  "crsJnSuggestGroup": "Travail en groupe",
+  "crsJnSuggestReached": "Objectif atteint",
+  "crsJnSuggestRemedial": "À reprendre en remédiation",
+  "crsJnSuggestShort": "Séance écourtée",
+  "crsJnSuggestActive": "Bonne participation",
+  "crsJnAskStrategy": "Travail en groupe, exercices gradués…",
+  "crsJnAskResources": "Manuel p. 42, tableau, cartes…",
+  "crsJnAskEvaluation": "Exercices, interrogation, devoir…",
+  "crsJnAskObservation": "Déroulement, élèves à suivre…",
+  "crsJnFreeChapter": "Hors programme",
+  "crsJnRejected": "Le serveur a refusé cette séance. Modifiez-la pour l'envoyer à nouveau.",
+  "crsJnOffline": "Hors connexion. Continuez à écrire : tout est gardé sur l'appareil et partira au retour du réseau.",
+  "crsJnEmptyTitle": "Pas de cours ce jour",
+  "crsJnEmptyHint": "Votre emploi du temps ne prévoit aucune séance ce {day}.",
+  "@crsJnEmptyHint": {"placeholders": {"day": {"type": "String"}}},
+  "crsJnEmptySee": "Voir {day}",
+  "@crsJnEmptySee": {"placeholders": {"day": {"type": "String"}}},
+  "crsJnNoCourseTitle": "Aucun cours pour le moment",
+  "crsJnNoCourseHint": "Votre journal se remplira à partir de votre emploi du temps, dès que la direction vous aura attribué des cours.",
+  "journalStatusPrepared": "Préparée",
+  "journalStatusInProgress": "En cours"
 }

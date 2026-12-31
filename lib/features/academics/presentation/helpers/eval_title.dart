@@ -23,7 +23,7 @@ String buildEvalTitle(
   required String? sousPeriodeId,
   required int periodeCount,
   List<String> chapitreTitres = const [],
-}) => _fit(
+}) => fitEvalTitle(
   _title(
     l10n,
     type: type,
@@ -36,7 +36,7 @@ String buildEvalTitle(
 
 /// Le serveur borne le titre à [SujetLimits.titreMaxLength] caractères : un
 /// long titre de chapitre est coupé, avec une ellipse.
-String _fit(String title) => title.length <= SujetLimits.titreMaxLength
+String fitEvalTitle(String title) => title.length <= SujetLimits.titreMaxLength
     ? title
     : '${title.substring(0, SujetLimits.titreMaxLength - 1)}…';
 

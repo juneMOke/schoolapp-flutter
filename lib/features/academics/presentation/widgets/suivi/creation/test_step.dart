@@ -48,7 +48,7 @@ class TestStep extends StatelessWidget {
         _card(CreationCardTitle(l10n.crsNwScaleTitle), [
           _numbers(l10n),
           _Field(label: l10n.crsNwPeriod, child: _periods(l10n)),
-          if (showIssues && plan.period == null)
+          if (showIssues && !plan.periodReady)
             CreationIssue(l10n.crsNwPeriodMissing),
           _Field(
             label: l10n.sujetDureeLabel,

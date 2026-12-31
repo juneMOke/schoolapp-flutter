@@ -20,7 +20,9 @@ import 'package:school_app_flutter/core/widgets/app_page_background.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/suivi/course_tracking.dart';
 import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
-import 'package:school_app_flutter/features/academics/domain/usecases/suivi/create_evaluations_usecase.dart';
+import 'package:school_app_flutter/features/academics/domain/entities/suivi/evaluation_step.dart';
+import 'package:school_app_flutter/features/academics/presentation/helpers/cours_navigation.dart';
+import 'package:school_app_flutter/features/academics/presentation/helpers/evaluation_tools.dart';
 import 'package:school_app_flutter/features/academics/presentation/helpers/academics_class_visual.dart';
 import 'package:school_app_flutter/features/academics/presentation/widgets/suivi/creation/evaluation_creation_popin.dart';
 import 'package:school_app_flutter/features/academics/presentation/bloc/course_state.dart';
@@ -29,7 +31,6 @@ import 'package:school_app_flutter/features/academics/presentation/pages/evaluat
 import 'package:school_app_flutter/features/academics/presentation/widgets/states/my_courses_results_error_state.dart';
 import 'package:school_app_flutter/features/academics/presentation/widgets/suivi/evaluations_board.dart';
 import 'package:school_app_flutter/features/academics/presentation/widgets/suivi/evaluations_hero.dart';
-import 'package:school_app_flutter/features/academics/presentation/widgets/suivi/popins/evaluation_preview_popin.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_event.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
@@ -39,27 +40,16 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// évaluation. L'adresse retient la liste, le cours, la période et
 /// l'évaluation.
 class EvaluationsPage extends StatefulWidget {
-  final SujetReader readSujet;
-  final CreateEvaluationsUseCase create;
+  final EvaluationTools tools;
 
-  /// Les prochains jours d'un cours, à partir du jour de l'école.
-  final Future<List<DateTime>> Function(CourseTracking course, DateTime today)
-  days;
-  final String Function() newId;
-
-  const EvaluationsPage({
-    super.key,
-    required this.readSujet,
-    required this.create,
-    required this.days,
-    required this.newId,
-  });
+  const EvaluationsPage({super.key, required this.tools});
 
   static const listParam = 'liste';
-  static const courseParam = 'cours';
+  static const courseParam = CoursNavigation.courseParam;
   static const periodParam = 'periode';
   static const examParam = 'examen';
-  static const evaluationParam = 'evaluation';
+  static const evaluationParam = CoursNavigation.evaluationParam;
+  static const stepParam = 'etape';
 
   @override
   State<EvaluationsPage> createState() => _EvaluationsPageState();
@@ -84,6 +74,9 @@ class _EvaluationsPageState extends State<EvaluationsPage> {
       periodId: exam ?? values[EvaluationsPage.periodParam],
       exam: exam != null,
       evaluationId: values[EvaluationsPage.evaluationParam],
+      step: EvaluationStep.values
+          .where((s) => s.name == values[EvaluationsPage.stepParam])
+          .firstOrNull,
     );
   }
 
@@ -106,9 +99,9 @@ class _EvaluationsPageState extends State<EvaluationsPage> {
         all: state.courses,
         period: state.course == course ? state.period : null,
         today: state.today,
-        create: widget.create,
-        days: (c) => widget.days(c, state.today),
-        newId: widget.newId,
+        create: widget.tools.create,
+        days: (c) => widget.tools.days(c, state.today),
+        newId: widget.tools.newId,
       ),
     );
     if (created == null) return;
@@ -151,6 +144,7 @@ class _EvaluationsPageState extends State<EvaluationsPage> {
         EvaluationsPage.periodParam: state.periodIsExam ? null : state.periodId,
         EvaluationsPage.examParam: state.periodIsExam ? state.periodId : null,
         EvaluationsPage.evaluationParam: state.evaluationId,
+        EvaluationsPage.stepParam: state.step?.name,
       },
       onLocation: (values) => _follow(cubit, values),
       child: ScreenBackScope(
@@ -160,7 +154,11 @@ class _EvaluationsPageState extends State<EvaluationsPage> {
             ? EvaluationPage(
                 key: ValueKey(open.eval.id),
                 item: open,
-                onBack: cubit.closeEvaluation,
+                today: state.today,
+                step: state.step,
+                all: state.courses,
+                tools: widget.tools,
+                onBack: () => unawaited(_back(cubit)),
               )
             : AppPageBackground(
                 width: PageContentWidth.wide,
@@ -198,7 +196,7 @@ class _EvaluationsPageState extends State<EvaluationsPage> {
           EvaluationsStatus.ready => EvaluationsBoard(
             state: state,
             cubit: cubit,
-            readSujet: widget.readSujet,
+            readSujet: widget.tools.readSujet,
             onCreate: canCreate ? (c) => unawaited(_create(c)) : null,
           ),
         },

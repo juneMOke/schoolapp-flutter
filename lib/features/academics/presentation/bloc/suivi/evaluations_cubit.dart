@@ -6,6 +6,7 @@ import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/offline/pull_failure.dart';
 import 'package:school_app_flutter/core/offline/pull_run_report.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/suivi/course_tracking.dart';
+import 'package:school_app_flutter/features/academics/domain/entities/suivi/evaluation_step.dart';
 import 'package:school_app_flutter/features/academics/presentation/bloc/suivi/evaluations_state.dart';
 
 export 'evaluations_state.dart';
@@ -106,11 +107,14 @@ class EvaluationsCubit extends Cubit<EvaluationsState> {
   void showPeriod(CoursePeriod period) =>
       emit(state.copyWith(periodId: period.id, periodIsExam: period.isExam));
 
-  void openEvaluation(String id) => emit(state.copyWith(evaluationId: id));
+  void openEvaluation(String id) =>
+      emit(state.copyWith(evaluationId: id, step: null));
+
+  void showStep(EvaluationStep step) => emit(state.copyWith(step: step));
 
   /// Revient au cours ou à la liste d'où l'on vient, relus.
   void closeEvaluation() {
-    emit(state.copyWith(evaluationId: null));
+    emit(state.copyWith(evaluationId: null, step: null));
     unawaited(refresh());
   }
 
@@ -121,6 +125,7 @@ class EvaluationsCubit extends Cubit<EvaluationsState> {
     String? periodId,
     bool exam = false,
     String? evaluationId,
+    EvaluationStep? step,
   }) => emit(
     state.copyWith(
       list: list,
@@ -128,6 +133,7 @@ class EvaluationsCubit extends Cubit<EvaluationsState> {
       periodId: periodId,
       periodIsExam: exam,
       evaluationId: evaluationId,
+      step: step,
     ),
   );
 

@@ -70,7 +70,7 @@ void main() {
         titre: 'Fractions et décimaux',
         sousPeriodes: const [SousPeriodeOption(id: 'sp-1', ordre: 1)],
         onBack: () {},
-        onOpenEvaluations: () {},
+        onOpenEvaluation: (_) {},
         newId: () => 'new',
       ),
     ),

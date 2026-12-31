@@ -121,7 +121,12 @@ class _EvaluationPreviewPopinState extends State<EvaluationPreviewPopin> {
         children: [
           if (eval.isTodoOn(widget.today)) _todo(l10n, eval),
           if (eval.marks.average != null)
-            KubaPopinCard(child: EvaluationResults(eval: eval)),
+            KubaPopinCard(
+              child: EvaluationResults(
+                marks: eval.marks,
+                maxPoints: eval.maxPoints,
+              ),
+            ),
           KubaPopinCard(child: EvaluationFacts(item: _item)),
           KubaPopinCard(child: _subject(l10n)),
           KubaPopinCard(child: EvaluationVisibility(eval: eval)),

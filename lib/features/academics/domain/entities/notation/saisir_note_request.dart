@@ -24,11 +24,15 @@ class SaisirNoteRequest extends Equatable {
   /// `""` = retiré, texte = remplacé.
   final String? commentaire;
 
+  /// Pourquoi une note déjà publiée change ; `null` hors correction.
+  final String? motifCorrection;
+
   const SaisirNoteRequest._({
     required this.studentId,
     required this.statut,
     this.pointsObtenus,
     this.commentaire,
+    this.motifCorrection,
   });
 
   /// Construit la requête pour [statut], en appliquant les invariants ci-dessus.
@@ -37,6 +41,7 @@ class SaisirNoteRequest extends Equatable {
     required StatutNote statut,
     double? pointsObtenus,
     String? commentaire,
+    String? motifCorrection,
   }) {
     if (studentId.isEmpty) {
       throw ArgumentError.value(
@@ -59,6 +64,7 @@ class SaisirNoteRequest extends Equatable {
           statut: statut,
           pointsObtenus: pointsObtenus,
           commentaire: commentaire,
+          motifCorrection: motifCorrection,
         );
       case StatutNote.absentJustifie:
       case StatutNote.absentNonJustifie:
@@ -68,6 +74,7 @@ class SaisirNoteRequest extends Equatable {
           studentId: studentId,
           statut: statut,
           commentaire: commentaire,
+          motifCorrection: motifCorrection,
         );
       case StatutNote.unknown:
         throw ArgumentError.value(
@@ -79,5 +86,11 @@ class SaisirNoteRequest extends Equatable {
   }
 
   @override
-  List<Object?> get props => [studentId, pointsObtenus, statut, commentaire];
+  List<Object?> get props => [
+    studentId,
+    pointsObtenus,
+    statut,
+    commentaire,
+    motifCorrection,
+  ];
 }

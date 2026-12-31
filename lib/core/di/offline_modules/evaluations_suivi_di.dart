@@ -4,6 +4,11 @@ import 'package:school_app_flutter/features/academics/data/suivi/course_days_rea
 import 'package:school_app_flutter/features/academics/domain/usecases/create_evaluation_usecase.dart';
 import 'package:school_app_flutter/features/academics/domain/usecases/suivi/create_evaluations_usecase.dart';
 import 'package:school_app_flutter/features/academics/domain/usecases/sujet/save_evaluation_sujet_usecase.dart';
+import 'package:school_app_flutter/features/academics/domain/usecases/sujet/get_evaluation_sujet_usecase.dart';
+import 'package:school_app_flutter/features/academics/domain/usecases/suivi/update_evaluation_usecase.dart';
+import 'package:school_app_flutter/features/academics/domain/repositories/evaluation_gesture_repository.dart';
+import 'package:school_app_flutter/features/academics/presentation/helpers/evaluation_tools.dart';
+import 'package:school_app_flutter/core/offline/sync_engine.dart';
 import 'package:school_app_flutter/features/schedule/domain/usecases/get_my_timetable_usecase.dart';
 import 'package:school_app_flutter/core/helpers/school_time.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
@@ -57,6 +62,22 @@ void registerEvaluationsSuivi(GetIt getIt) {
       create: getIt<CreateEvaluationUseCase>().call,
       saveSujet: getIt<SaveEvaluationSujetUseCase>().call,
       newId: getIt<IdGenerator>().newId,
+    ),
+  );
+  getIt.registerFactory<UpdateEvaluationUseCase>(
+    () => UpdateEvaluationUseCase(
+      gestures: getIt<EvaluationGestureRepository>(),
+      saveSujet: getIt<SaveEvaluationSujetUseCase>().call,
+    ),
+  );
+  getIt.registerFactory<EvaluationTools>(
+    () => EvaluationTools(
+      readSujet: getIt<GetEvaluationSujetUseCase>().call,
+      create: getIt<CreateEvaluationsUseCase>(),
+      update: getIt<UpdateEvaluationUseCase>(),
+      days: getIt<CourseDaysReader>().next,
+      newId: getIt<IdGenerator>().newId,
+      watchSends: getIt<SyncEngine>().addFlushCompleteListener,
     ),
   );
   getIt.registerLazySingleton<CourseTrackingReader>(

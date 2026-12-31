@@ -1865,9 +1865,17 @@ class AppColors {
   static const crsDoneSoft = Color(0xFFE5F0E7);
   static const crsLowSoft = Color(0xFFFBEAE7);
   static const crsStat = Color(0xFFF2F6F9);
+  static const crsDesk = Color(0xFFE6E1DA);
   static const crsNoticeFrom = Color(0xFFFDF1D9);
   static const crsNoticeTo = Color(0xFFFFFBF3);
   static const crsNoticeBorder = Color(0xFFEBCF97);
+
+  /// Mon journal : fait et en retard sur le bandeau sombre, voile bleu.
+  static const crsJnDoneOnDark = Color(0xFF9FD8B0);
+  static const crsJnLateOnDark = Color(0xFFF2AFA3);
+  static const crsJnGoldTrack = Color(0x330F3347);
+  static const crsJnSoft = Color(0xFFE6F1F7);
+  static const crsJnMeterRest = Color(0xFFE6E1D3);
 
   /// L'encre secondaire posée sur l'or plein du bandeau.
   static const crsOnGoldMuted = Color(0xCC0F3347);

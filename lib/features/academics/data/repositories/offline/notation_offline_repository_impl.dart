@@ -94,6 +94,7 @@ class NotationOfflineRepositoryImpl implements NotationRepository {
           statut: request.statut.toApiValue(),
           pointsObtenus: request.pointsObtenus,
           commentaire: request.commentaire,
+          motifCorrection: request.motifCorrection,
         ),
       ],
     );

@@ -10,7 +10,9 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// « Mes évaluations ».
 class ChapitreEvaluationsSection extends StatelessWidget {
   final List<ChapitreEvaluationLink> evaluations;
-  final VoidCallback onOpen;
+
+  /// Ouvre une évaluation dans « Mes évaluations » ; nul sans y avoir accès.
+  final ValueChanged<String>? onOpen;
 
   const ChapitreEvaluationsSection({
     super.key,
@@ -36,7 +38,9 @@ class ChapitreEvaluationsSection extends StatelessWidget {
                   if (i > 0) const Divider(height: 1, color: AppColors.border),
                   ListTile(
                     key: ValueKey<String>(evaluations[i].id),
-                    onTap: onOpen,
+                    onTap: onOpen == null
+                        ? null
+                        : () => onOpen!(evaluations[i].id),
                     leading: const Icon(
                       Icons.assignment_turned_in_outlined,
                       color: AppColors.bleuArdoise,

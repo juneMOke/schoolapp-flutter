@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/suivi/course_tracking.dart';
+import 'package:school_app_flutter/features/academics/domain/entities/suivi/evaluation_step.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/suivi/tracked_evaluation.dart';
 
 enum EvaluationsStatus { loading, ready, failure }
@@ -32,6 +33,9 @@ class EvaluationsState extends Equatable {
   /// L'évaluation ouverte ; nulle : la liste ou le cours.
   final String? evaluationId;
 
+  /// L'étape demandée ; nulle : celle que l'évaluation appelle.
+  final EvaluationStep? step;
+
   const EvaluationsState({
     required this.today,
     this.status = EvaluationsStatus.loading,
@@ -42,6 +46,7 @@ class EvaluationsState extends Equatable {
     this.periodId,
     this.periodIsExam = false,
     this.evaluationId,
+    this.step,
   });
 
   int get evaluationCount =>
@@ -92,6 +97,7 @@ class EvaluationsState extends Equatable {
     Object? periodId = _keep,
     bool? periodIsExam,
     Object? evaluationId = _keep,
+    Object? step = _keep,
   }) => EvaluationsState(
     status: status ?? this.status,
     failure: failure == _keep ? this.failure : failure as Failure?,
@@ -104,6 +110,7 @@ class EvaluationsState extends Equatable {
     evaluationId: evaluationId == _keep
         ? this.evaluationId
         : evaluationId as String?,
+    step: step == _keep ? this.step : step as EvaluationStep?,
   );
 
   @override
@@ -117,5 +124,6 @@ class EvaluationsState extends Equatable {
     periodId,
     periodIsExam,
     evaluationId,
+    step,
   ];
 }
