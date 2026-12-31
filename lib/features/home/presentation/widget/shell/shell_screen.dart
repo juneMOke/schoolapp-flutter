@@ -1,10 +1,14 @@
 import 'package:school_app_flutter/features/result_documents/presentation/pages/documents_page.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get_it/get_it.dart';
 import 'package:school_app_flutter/core/theme/tight_text_theme.dart';
 import 'package:school_app_flutter/core/constants/menu_constants.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/pages/class_timetable_page.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/pages/school_calendar_page.dart';
-import 'package:school_app_flutter/features/academics/presentation/pages/courses_coordinator_page.dart';
+import 'package:school_app_flutter/features/academics/domain/usecases/sujet/get_evaluation_sujet_usecase.dart';
+import 'package:school_app_flutter/features/academics/presentation/bloc/suivi/evaluations_cubit.dart';
+import 'package:school_app_flutter/features/academics/presentation/pages/evaluations_page.dart';
 import 'package:school_app_flutter/features/academics/presentation/pages/courses_feature_scope.dart';
 import 'package:school_app_flutter/features/attendances/presentation/pages/attendance_feature_scope.dart';
 import 'package:school_app_flutter/features/attendances/presentation/pages/attendance_overview_dashboard_page.dart';
@@ -279,9 +283,12 @@ class ShellScreen extends StatelessWidget {
           child: AttendanceOverviewDashboardPage(),
         );
       case MenuConstants.myCoursesId:
-        return const CoursesFeatureScope(
-          key: ValueKey(MenuConstants.myCoursesId),
-          child: CoursesCoordinatorPage(),
+        return BlocProvider<EvaluationsCubit>(
+          key: const ValueKey(MenuConstants.myCoursesId),
+          create: (_) => GetIt.instance<EvaluationsCubit>(),
+          child: EvaluationsPage(
+            readSujet: GetIt.instance<GetEvaluationSujetUseCase>().call,
+          ),
         );
       case MenuConstants.courseProgrammeId:
         return const CoursesFeatureScope(

@@ -1856,4 +1856,19 @@ class AppColors {
   static const clsDashStat = Color(0xFFF8F9FB);
   static const clsDashRail = Color(0xFFEEF2F5);
   static const clsDashBadge = Color(0xFFDCE3E8);
+
+  // Cours v2
+  static const crsExam = Color(0xFF97283F);
+  static const crsExamSoft = Color(0xFFF8E8EC);
+  static const crsTodoSoft = Color(0xFFFBE8C4);
+  static const crsNeutralSoft = Color(0xFFF0EEE9);
+  static const crsDoneSoft = Color(0xFFE5F0E7);
+  static const crsLowSoft = Color(0xFFFBEAE7);
+  static const crsStat = Color(0xFFF2F6F9);
+  static const crsNoticeFrom = Color(0xFFFDF1D9);
+  static const crsNoticeTo = Color(0xFFFFFBF3);
+  static const crsNoticeBorder = Color(0xFFEBCF97);
+
+  /// L'encre secondaire posée sur l'or plein du bandeau.
+  static const crsOnGoldMuted = Color(0xCC0F3347);
 }

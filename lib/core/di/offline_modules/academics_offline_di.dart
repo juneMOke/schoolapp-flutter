@@ -66,6 +66,7 @@ import 'package:school_app_flutter/features/schedule/data/repositories/schedule_
 import 'package:school_app_flutter/features/schedule/data/repositories/offline/schedule_offline_repository_impl.dart';
 import 'package:school_app_flutter/features/schedule/data/repositories/offline/schedule_pull_repository_impl.dart';
 import 'package:school_app_flutter/core/di/offline_modules/evaluation_sujet_di.dart';
+import 'package:school_app_flutter/core/di/offline_modules/evaluations_suivi_di.dart';
 import 'package:school_app_flutter/features/academics/data/datasources/offline/sujet/evaluation_view_applier.dart';
 
 /// Registrar de la branche offline **Notes / Cours** (academics + schedule,
@@ -251,6 +252,7 @@ void registerAcademicsOffline(GetIt getIt) {
   // ── Sujet d'une évaluation : sujet, copie, publications ──
   // Avant les handlers : le pull des évaluations résout son applicateur.
   registerEvaluationSujet(getIt);
+  registerEvaluationsSuivi(getIt);
   registerEvaluationDepots(getIt); // Portail parent — copies déposées
 
   // ── Handlers d'outbox (push, routés par aggregateType) ──

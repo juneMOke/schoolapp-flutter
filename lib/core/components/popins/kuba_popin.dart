@@ -26,6 +26,10 @@ class KubaPopin extends StatelessWidget {
   final String overtitle;
   final String title;
 
+  /// Une tuile avant les titres (la classe, le type d'épreuve) ; `null` par
+  /// défaut.
+  final Widget? leading;
+
   /// Sous le titre, dans la tête (l'élève, le montant).
   final List<Widget> head;
 
@@ -54,6 +58,7 @@ class KubaPopin extends StatelessWidget {
     super.key,
     required this.overtitle,
     required this.title,
+    this.leading,
     this.head = const [],
     this.headFoot,
     required this.body,
@@ -177,6 +182,14 @@ class KubaPopin extends StatelessWidget {
   Widget _titles(BuildContext context) => Row(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
+      // Texte agrandi au téléphone : la largeur va au titre.
+      if (leading case final tile?
+          when !(MediaQuery.sizeOf(context).width <
+                  AppBreakpoints.dialogCompactMax &&
+              MediaQuery.textScalerOf(context).scale(1) > 1.2)) ...[
+        tile,
+        const SizedBox(width: AppSpacing.md),
+      ],
       Expanded(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

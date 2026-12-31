@@ -1,0 +1,193 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/auth/permissions.dart';
+import 'package:school_app_flutter/core/components/keyboard/page_action_shortcut.dart';
+import 'package:school_app_flutter/core/components/skeletons/eteelo_skeleton.dart';
+import 'package:school_app_flutter/core/components/status/eteelo_notice.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/core/helpers/support_contact.dart';
+import 'package:school_app_flutter/core/layout/page_content_width.dart';
+import 'package:school_app_flutter/core/navigation/location_params_sync.dart';
+import 'package:school_app_flutter/core/navigation/route_exit_guard.dart';
+import 'package:school_app_flutter/core/navigation/screen_back_scope.dart';
+import 'package:school_app_flutter/core/offline/online_only.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/core/widgets/app_page_background.dart';
+import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
+import 'package:school_app_flutter/features/academics/domain/entities/suivi/course_tracking.dart';
+import 'package:school_app_flutter/features/academics/presentation/bloc/course_state.dart';
+import 'package:school_app_flutter/features/academics/presentation/bloc/suivi/evaluations_cubit.dart';
+import 'package:school_app_flutter/features/academics/presentation/pages/evaluation_page.dart';
+import 'package:school_app_flutter/features/academics/presentation/widgets/eval/eval_creation_modal.dart';
+import 'package:school_app_flutter/features/academics/presentation/widgets/states/my_courses_results_error_state.dart';
+import 'package:school_app_flutter/features/academics/presentation/widgets/suivi/evaluations_board.dart';
+import 'package:school_app_flutter/features/academics/presentation/widgets/suivi/evaluations_hero.dart';
+import 'package:school_app_flutter/features/academics/presentation/widgets/suivi/popins/evaluation_preview_popin.dart';
+import 'package:school_app_flutter/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:school_app_flutter/features/auth/presentation/bloc/auth_event.dart';
+import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
+import 'package:school_app_flutter/l10n/app_localizations.dart';
+
+/// Cours ▸ Mes évaluations : trois listes, un cours par période, une
+/// évaluation. L'adresse retient la liste, le cours, la période et
+/// l'évaluation.
+class EvaluationsPage extends StatefulWidget {
+  final SujetReader readSujet;
+
+  const EvaluationsPage({super.key, required this.readSujet});
+
+  static const listParam = 'liste';
+  static const courseParam = 'cours';
+  static const periodParam = 'periode';
+  static const examParam = 'examen';
+  static const evaluationParam = 'evaluation';
+
+  @override
+  State<EvaluationsPage> createState() => _EvaluationsPageState();
+}
+
+class _EvaluationsPageState extends State<EvaluationsPage> {
+  @override
+  void initState() {
+    super.initState();
+    unawaited(context.read<EvaluationsCubit>().load());
+  }
+
+  static void _follow(EvaluationsCubit cubit, Map<String, String?> values) {
+    final exam = values[EvaluationsPage.examParam];
+    cubit.follow(
+      list:
+          EvaluationsList.values
+              .where((l) => l.name == values[EvaluationsPage.listParam])
+              .firstOrNull ??
+          EvaluationsList.courses,
+      courseId: values[EvaluationsPage.courseParam],
+      periodId: exam ?? values[EvaluationsPage.periodParam],
+      exam: exam != null,
+      evaluationId: values[EvaluationsPage.evaluationParam],
+    );
+  }
+
+  /// Un cran en arrière : l'évaluation, puis le cours. Une saisie en cours
+  /// pose d'abord sa question.
+  Future<void> _back(EvaluationsCubit cubit) async {
+    if (!await RouteExitGuard.mayLeave(context) || !mounted) return;
+    cubit.state.evaluationId != null
+        ? cubit.closeEvaluation()
+        : cubit.closeCourse();
+  }
+
+  Future<void> _create(CourseTracking course) async {
+    final cubit = context.read<EvaluationsCubit>();
+    final created = await showEvalCreationModal(
+      context,
+      detail: course.detail,
+      brancheNom: course.branche,
+      classroomName: course.className,
+    );
+    if (created == null) return;
+    await cubit.refresh();
+    if (!mounted) return;
+    AppSnackBar.showSuccess(
+      context,
+      AppLocalizations.of(context)!.evalCreateSuccessToast,
+    );
+    cubit.openEvaluation(created.id);
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      BlocBuilder<EvaluationsCubit, EvaluationsState>(builder: _screen);
+
+  Widget _screen(BuildContext context, EvaluationsState state) {
+    final cubit = context.read<EvaluationsCubit>();
+    final open = state.evaluation;
+    return LocationParamsSync(
+      current: {
+        EvaluationsPage.listParam: state.list == EvaluationsList.courses
+            ? null
+            : state.list.name,
+        EvaluationsPage.courseParam: state.courseId,
+        EvaluationsPage.periodParam: state.periodIsExam ? null : state.periodId,
+        EvaluationsPage.examParam: state.periodIsExam ? state.periodId : null,
+        EvaluationsPage.evaluationParam: state.evaluationId,
+      },
+      onLocation: (values) => _follow(cubit, values),
+      child: ScreenBackScope(
+        canPop: state.courseId == null && state.evaluationId == null,
+        onBack: () => _back(cubit),
+        child: open != null
+            ? EvaluationPage(
+                key: ValueKey(open.eval.id),
+                item: open,
+                onBack: cubit.closeEvaluation,
+              )
+            : AppPageBackground(
+                width: PageContentWidth.wide,
+                child: PageActionShortcut(
+                  action: PageAction.refresh,
+                  onInvoke: () => unawaited(cubit.load()),
+                  child: OnlineOnly(
+                    builder: (context, online) => _body(state, cubit, online),
+                  ),
+                ),
+              ),
+      ),
+    );
+  }
+
+  Widget _body(EvaluationsState state, EvaluationsCubit cubit, bool online) {
+    final canCreate = PermissionGate.allows(context, const [
+      Perm.academicsGradeWrite,
+    ]);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppSpacing.lg,
+      children: [
+        if (!online && state.status == EvaluationsStatus.ready)
+          EteeloNotice.warning(AppLocalizations.of(context)!.crsEvOffline),
+        switch (state.status) {
+          EvaluationsStatus.loading => _Loading(state: state),
+          EvaluationsStatus.failure => MyCoursesResultsErrorState(
+            type: CourseErrorType.of(state.failure ?? const StorageFailure()),
+            onRetry: () => unawaited(cubit.load()),
+            onReconnect: () =>
+                context.read<AuthBloc>().add(const AuthLogoutRequested()),
+            onContactAdmin: contactSupport,
+          ),
+          EvaluationsStatus.ready => EvaluationsBoard(
+            state: state,
+            cubit: cubit,
+            readSujet: widget.readSujet,
+            onCreate: canCreate ? (c) => unawaited(_create(c)) : null,
+          ),
+        },
+      ],
+    );
+  }
+}
+
+/// Le bandeau déjà là, le tableau en fantôme.
+class _Loading extends StatelessWidget {
+  final EvaluationsState state;
+
+  const _Loading({required this.state});
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    spacing: AppSpacing.lg,
+    children: [
+      EvaluationsHero(state: state, onList: (_) {}),
+      for (var i = 0; i < 4; i++)
+        const EteeloSkeletonBox(
+          height: AppDimensions.crsTileHero + AppSpacing.xl,
+          borderRadius: AppRadius.brLg,
+        ),
+    ],
+  );
+}

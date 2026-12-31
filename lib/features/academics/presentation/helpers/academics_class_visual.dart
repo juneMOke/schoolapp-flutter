@@ -43,6 +43,12 @@ class ClassroomIdentity {
 
   const ClassroomIdentity({required this.level, this.section});
 
+  /// « 7A » pour « 7e CTEB A » : la tuile d'une classe. L'ordinal tombe.
+  String get tag {
+    final short = RegExp(r'^\d+').stringMatch(level) ?? level;
+    return '$short${section ?? ''}';
+  }
+
   factory ClassroomIdentity.fromName(String name) {
     final tokens = name
         .trim()

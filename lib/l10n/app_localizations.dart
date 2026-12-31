@@ -69013,6 +69013,768 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Offline. You are seeing the week saved on this device.'**
   String get crsTtOffline;
+
+  /// No description provided for @crsEvEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Quizzes, homework and exams'**
+  String get crsEvEyebrow;
+
+  /// No description provided for @crsEvCourses.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No course} =1{1 course} other{{count} courses}}'**
+  String crsEvCourses(int count);
+
+  /// No description provided for @crsEvEvaluations.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No evaluation} =1{1 evaluation} other{{count} evaluations}}'**
+  String crsEvEvaluations(int count);
+
+  /// No description provided for @crsEvPeriodShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Per. {n}'**
+  String crsEvPeriodShort(int n);
+
+  /// No description provided for @crsEvEvaluationsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} eval.'**
+  String crsEvEvaluationsShort(int count);
+
+  /// No description provided for @crsEvByCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'By course'**
+  String get crsEvByCourse;
+
+  /// No description provided for @crsEvByCourseShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Courses'**
+  String get crsEvByCourseShort;
+
+  /// No description provided for @crsEvTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'To do'**
+  String get crsEvTodo;
+
+  /// No description provided for @crsEvTodoDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'grades to enter or publish'**
+  String get crsEvTodoDetail;
+
+  /// No description provided for @crsEvComing.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get crsEvComing;
+
+  /// No description provided for @crsEvComingDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{next one today} =1{next one tomorrow} other{next one in {days} days}}'**
+  String crsEvComingDetail(int days);
+
+  /// No description provided for @crsEvListsSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the list'**
+  String get crsEvListsSemantics;
+
+  /// No description provided for @crsEvMyCourses.
+  ///
+  /// In en, this message translates to:
+  /// **'My courses'**
+  String get crsEvMyCourses;
+
+  /// No description provided for @crsEvMyCoursesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a course to see its evaluations by period.'**
+  String get crsEvMyCoursesHint;
+
+  /// No description provided for @crsEvTodoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'All your courses, oldest first.'**
+  String get crsEvTodoHint;
+
+  /// No description provided for @crsEvComingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'All your courses, nearest first.'**
+  String get crsEvComingHint;
+
+  /// No description provided for @crsEvTodoEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to do: all your grades are entered and published.'**
+  String get crsEvTodoEmpty;
+
+  /// No description provided for @crsEvComingEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No evaluation planned for now.'**
+  String get crsEvComingEmpty;
+
+  /// No description provided for @crsEvColCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'Course'**
+  String get crsEvColCourse;
+
+  /// No description provided for @crsEvColNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next evaluation'**
+  String get crsEvColNext;
+
+  /// No description provided for @crsEvColPeriodMarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Grades this period'**
+  String get crsEvColPeriodMarks;
+
+  /// No description provided for @crsEvColAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
+  String get crsEvColAverage;
+
+  /// No description provided for @crsEvColActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get crsEvColActions;
+
+  /// No description provided for @crsEvColEvaluation.
+  ///
+  /// In en, this message translates to:
+  /// **'Evaluation'**
+  String get crsEvColEvaluation;
+
+  /// No description provided for @crsEvColScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Scale'**
+  String get crsEvColScale;
+
+  /// No description provided for @crsEvColMarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Grades'**
+  String get crsEvColMarks;
+
+  /// No description provided for @crsEvNoNext.
+  ///
+  /// In en, this message translates to:
+  /// **'None planned'**
+  String get crsEvNoNext;
+
+  /// No description provided for @crsEvOpenEvaluations.
+  ///
+  /// In en, this message translates to:
+  /// **'Evaluations'**
+  String get crsEvOpenEvaluations;
+
+  /// No description provided for @crsEvGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade'**
+  String get crsEvGrade;
+
+  /// No description provided for @crsEvPublish.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish'**
+  String get crsEvPublish;
+
+  /// No description provided for @crsEvSee.
+  ///
+  /// In en, this message translates to:
+  /// **'View {title}'**
+  String crsEvSee(String title);
+
+  /// No description provided for @crsEvClassAndCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{classe}, {evaluations}'**
+  String crsEvClassAndCount(String classe, String evaluations);
+
+  /// No description provided for @crsEvTodoCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} to do'**
+  String crsEvTodoCount(int count);
+
+  /// No description provided for @crsEvInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Today} =1{Tomorrow} other{In {days} days}}'**
+  String crsEvInDays(int days);
+
+  /// No description provided for @crsEvWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'{relative}, {date}'**
+  String crsEvWhen(String relative, String date);
+
+  /// No description provided for @crsEvMarks.
+  ///
+  /// In en, this message translates to:
+  /// **'of {expected, plural, =1{1 grade} other{{expected} grades}}'**
+  String crsEvMarks(int expected);
+
+  /// No description provided for @crsEvMarksSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{entered} of {expected} grades'**
+  String crsEvMarksSpoken(int entered, int expected);
+
+  /// No description provided for @crsEvExpected.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No student} =1{1 student expected} other{{count} students expected}}'**
+  String crsEvExpected(int count);
+
+  /// No description provided for @crsEvNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get crsEvNotYet;
+
+  /// No description provided for @crsEvOutOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of {max}'**
+  String crsEvOutOf(String max);
+
+  /// No description provided for @crsEvWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight {weight}'**
+  String crsEvWeight(int weight);
+
+  /// No description provided for @crsEvCourseDate.
+  ///
+  /// In en, this message translates to:
+  /// **'{course}, {date}'**
+  String crsEvCourseDate(String course, String date);
+
+  /// No description provided for @crsEvCourseClass.
+  ///
+  /// In en, this message translates to:
+  /// **'{branche} {classe}'**
+  String crsEvCourseClass(String branche, String classe);
+
+  /// No description provided for @crsEvStageRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get crsEvStageRefused;
+
+  /// No description provided for @crsEvStageDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get crsEvStageDraft;
+
+  /// No description provided for @crsEvStageUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get crsEvStageUpcoming;
+
+  /// No description provided for @crsEvStageToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get crsEvStageToday;
+
+  /// No description provided for @crsEvStageToGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'To grade'**
+  String get crsEvStageToGrade;
+
+  /// No description provided for @crsEvStageToPublish.
+  ///
+  /// In en, this message translates to:
+  /// **'To publish'**
+  String get crsEvStageToPublish;
+
+  /// No description provided for @crsEvStagePublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Grades published'**
+  String get crsEvStagePublished;
+
+  /// No description provided for @crsEvCourseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{branche} evaluations'**
+  String crsEvCourseTitle(String branche);
+
+  /// No description provided for @crsEvClassRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'{classe}, {room}'**
+  String crsEvClassRoom(String classe, String room);
+
+  /// No description provided for @crsEvNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New evaluation'**
+  String get crsEvNew;
+
+  /// No description provided for @crsEvSemester.
+  ///
+  /// In en, this message translates to:
+  /// **'Semester {n}'**
+  String crsEvSemester(int n);
+
+  /// No description provided for @crsEvTrimester.
+  ///
+  /// In en, this message translates to:
+  /// **'Term {n}'**
+  String crsEvTrimester(int n);
+
+  /// No description provided for @crsEvSemestersSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the semester'**
+  String get crsEvSemestersSemantics;
+
+  /// No description provided for @crsEvPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period {n}'**
+  String crsEvPeriod(int n);
+
+  /// No description provided for @crsEvExam.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam'**
+  String get crsEvExam;
+
+  /// No description provided for @crsEvExamOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{semester} exam'**
+  String crsEvExamOf(String semester);
+
+  /// No description provided for @crsEvExamHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The whole semester is covered'**
+  String get crsEvExamHint;
+
+  /// No description provided for @crsEvCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'{evaluations}, current'**
+  String crsEvCurrent(String evaluations);
+
+  /// No description provided for @crsEvClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'closed'**
+  String get crsEvClosed;
+
+  /// No description provided for @crsEvMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}'**
+  String crsEvMonths(String from, String to);
+
+  /// No description provided for @crsEvToPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'To be planned'**
+  String get crsEvToPlan;
+
+  /// No description provided for @crsEvClassAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Class average'**
+  String get crsEvClassAverage;
+
+  /// No description provided for @crsEvProvisional.
+  ///
+  /// In en, this message translates to:
+  /// **'Provisional'**
+  String get crsEvProvisional;
+
+  /// No description provided for @crsEvFinal.
+  ///
+  /// In en, this message translates to:
+  /// **'Final'**
+  String get crsEvFinal;
+
+  /// No description provided for @crsEvAboveHalf.
+  ///
+  /// In en, this message translates to:
+  /// **'Above 50%'**
+  String get crsEvAboveHalf;
+
+  /// No description provided for @crsEvAboveHalfValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {total}'**
+  String crsEvAboveHalfValue(int count, int total);
+
+  /// No description provided for @crsEvGradedStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'graded students'**
+  String get crsEvGradedStudents;
+
+  /// No description provided for @crsEvPeriodEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade entry this period'**
+  String get crsEvPeriodEntry;
+
+  /// No description provided for @crsEvStudentMarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Grades by student'**
+  String get crsEvStudentMarks;
+
+  /// No description provided for @crsEvPeriodEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No evaluation in this period.'**
+  String get crsEvPeriodEmpty;
+
+  /// No description provided for @crsEvExamEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'The exam is not planned yet.'**
+  String get crsEvExamEmpty;
+
+  /// No description provided for @crsEvCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an evaluation'**
+  String get crsEvCreate;
+
+  /// No description provided for @crsEvNoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No evaluation'**
+  String get crsEvNoneTitle;
+
+  /// No description provided for @crsEvNoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a quiz, homework or an exam. The students of the class are added automatically.'**
+  String get crsEvNoneHint;
+
+  /// No description provided for @crsEvNoCourseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No course for now'**
+  String get crsEvNoCourseTitle;
+
+  /// No description provided for @crsEvNoCourseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can create your evaluations as soon as the school assigns you a course.'**
+  String get crsEvNoCourseHint;
+
+  /// No description provided for @crsEvOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline. Your grades are kept on this device and will be sent when the network is back.'**
+  String get crsEvOffline;
+
+  /// No description provided for @crsEvPeriodMarksOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Grades: {period}'**
+  String crsEvPeriodMarksOf(String period);
+
+  /// No description provided for @crsEvClassAverageLower.
+  ///
+  /// In en, this message translates to:
+  /// **'class average'**
+  String get crsEvClassAverageLower;
+
+  /// No description provided for @crsEvTodoAndComing.
+  ///
+  /// In en, this message translates to:
+  /// **'To do and upcoming'**
+  String get crsEvTodoAndComing;
+
+  /// No description provided for @crsEvNothingTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to do and nothing planned.'**
+  String get crsEvNothingTodo;
+
+  /// No description provided for @crsEvOpenAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Open evaluations'**
+  String get crsEvOpenAll;
+
+  /// No description provided for @crsEvOpenOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Open evaluation'**
+  String get crsEvOpenOne;
+
+  /// No description provided for @crsEvPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'{i} of {n}'**
+  String crsEvPosition(int i, int n);
+
+  /// No description provided for @crsEvPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get crsEvPrevious;
+
+  /// No description provided for @crsEvNextOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get crsEvNextOne;
+
+  /// No description provided for @crsEvMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 grade left to enter} other{{count} grades left to enter}}'**
+  String crsEvMissing(int count);
+
+  /// No description provided for @crsEvAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'{entered} of {expected} already entered'**
+  String crsEvAlready(int entered, int expected);
+
+  /// No description provided for @crsEvAllEntered.
+  ///
+  /// In en, this message translates to:
+  /// **'All grades are entered'**
+  String get crsEvAllEntered;
+
+  /// No description provided for @crsEvAllEnteredHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Parents cannot see them yet.'**
+  String get crsEvAllEnteredHint;
+
+  /// No description provided for @crsEvAverageOutOf.
+  ///
+  /// In en, this message translates to:
+  /// **'out of {max} on average'**
+  String crsEvAverageOutOf(String max);
+
+  /// No description provided for @crsEvRange.
+  ///
+  /// In en, this message translates to:
+  /// **'From {low} to {high}'**
+  String crsEvRange(String low, String high);
+
+  /// No description provided for @crsEvBandLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Below 50%'**
+  String get crsEvBandLow;
+
+  /// No description provided for @crsEvBandMiddle.
+  ///
+  /// In en, this message translates to:
+  /// **'50 to 69%'**
+  String get crsEvBandMiddle;
+
+  /// No description provided for @crsEvBandHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'70% and above'**
+  String get crsEvBandHigh;
+
+  /// No description provided for @crsEvBandCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{band}: {count, plural, =1{1 student} other{{count} students}}'**
+  String crsEvBandCount(String band, int count);
+
+  /// No description provided for @crsEvTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Test'**
+  String get crsEvTest;
+
+  /// No description provided for @crsEvFactScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Scale'**
+  String get crsEvFactScale;
+
+  /// No description provided for @crsEvFactWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get crsEvFactWeight;
+
+  /// No description provided for @crsEvFactPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get crsEvFactPeriod;
+
+  /// No description provided for @crsEvFactProgramme.
+  ///
+  /// In en, this message translates to:
+  /// **'Covered'**
+  String get crsEvFactProgramme;
+
+  /// No description provided for @crsEvNoProgramme.
+  ///
+  /// In en, this message translates to:
+  /// **'Not specified'**
+  String get crsEvNoProgramme;
+
+  /// No description provided for @crsEvSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions'**
+  String get crsEvSubject;
+
+  /// No description provided for @crsEvQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No question} =1{1 question} other{{count} questions}}'**
+  String crsEvQuestions(int count);
+
+  /// No description provided for @crsEvSubjectEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'The questions are not written yet.'**
+  String get crsEvSubjectEmpty;
+
+  /// No description provided for @crsEvPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'{points} pts'**
+  String crsEvPoints(String points);
+
+  /// No description provided for @crsEvParentsSee.
+  ///
+  /// In en, this message translates to:
+  /// **'What parents see'**
+  String get crsEvParentsSee;
+
+  /// No description provided for @crsEvParentsDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing: this is a draft.'**
+  String get crsEvParentsDraft;
+
+  /// No description provided for @crsEvParentsAnnounced.
+  ///
+  /// In en, this message translates to:
+  /// **'The test date and what it covers.'**
+  String get crsEvParentsAnnounced;
+
+  /// No description provided for @crsEvParentsNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Their child\'s grade.'**
+  String get crsEvParentsNotes;
+
+  /// No description provided for @crsEvParentsSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'The homework questions.'**
+  String get crsEvParentsSubject;
+
+  /// No description provided for @crsEvParentsAnswers.
+  ///
+  /// In en, this message translates to:
+  /// **'The answer key.'**
+  String get crsEvParentsAnswers;
+
+  /// No description provided for @crsEvProvisionalWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Some grades are missing: averages marked “provisional” may still change.'**
+  String get crsEvProvisionalWarning;
+
+  /// No description provided for @crsEvRanking.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranking'**
+  String get crsEvRanking;
+
+  /// No description provided for @crsEvAlphabetical.
+  ///
+  /// In en, this message translates to:
+  /// **'Alphabetical'**
+  String get crsEvAlphabetical;
+
+  /// No description provided for @crsEvSortSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort students'**
+  String get crsEvSortSemantics;
+
+  /// No description provided for @crsEvAverageMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'Average {percent}'**
+  String crsEvAverageMeta(String percent);
+
+  /// No description provided for @crsEvTally.
+  ///
+  /// In en, this message translates to:
+  /// **'{counted} of {expected, plural, =1{1 grade} other{{expected} grades}}'**
+  String crsEvTally(int counted, int expected);
+
+  /// No description provided for @crsEvTallyProvisional.
+  ///
+  /// In en, this message translates to:
+  /// **'{tally}, provisional'**
+  String crsEvTallyProvisional(String tally);
+
+  /// No description provided for @crsEvTallyExcused.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 excused absence not counted} other{{count} excused absences not counted}}'**
+  String crsEvTallyExcused(int count);
+
+  /// No description provided for @crsEvTallyCote.
+  ///
+  /// In en, this message translates to:
+  /// **'Report card grade entered'**
+  String get crsEvTallyCote;
+
+  /// No description provided for @crsEvTallyAbsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Absent or exempt on the report card'**
+  String get crsEvTallyAbsent;
+
+  /// No description provided for @crsEvTallyRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Each evaluation counts according to its weight. An unexcused absence counts as 0. An excused absence and a pending grade do not count.'**
+  String get crsEvTallyRule;
+
+  /// No description provided for @crsEvBack.
+  ///
+  /// In en, this message translates to:
+  /// **'My evaluations'**
+  String get crsEvBack;
 }
 
 class _AppLocalizationsDelegate

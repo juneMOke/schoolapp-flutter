@@ -4140,4 +4140,27 @@ class AppDimensions {
   // Cours v2
   static const double crsTeacherPickerWidth = 420.0;
   static const double crsSuspendedOpacity = 0.6;
+  static const double crsTile = 40.0;
+  static const double crsTileHero = 56.0;
+  static const double crsTileRadiusPart = 0.28;
+  static const double crsTileIconPart = 0.48;
+  static const double crsTileTextPart = 0.34;
+  static const double crsChoiceRadius = 16.0;
+  static const double crsMetaIcon = 14.0;
+  static const double crsGauge = 7.0;
+  static const double crsGaugeWidth = 170.0;
+  static const double crsColScale = 96.0;
+  static const double crsColMarks = 200.0;
+  static const double crsColNext = 200.0;
+  static const double crsColAverage = 110.0;
+  static const double crsColActions = 176.0;
+  static const double crsColCourseActions = 200.0;
+  static const double crsTableMin = 860.0;
+  static const double crsCoursesTableMin = 900.0;
+  static const double crsPopin = 720.0;
+  static const double crsPopinHead = 21.0;
+  static const double crsBandBar = 12.0;
+  static const double crsRankWidth = 26.0;
+  static const double crsStatWidth = 220.0;
+  static const double crsCountBadge = 20.0;
 }

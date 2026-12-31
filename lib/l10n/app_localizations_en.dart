@@ -47251,4 +47251,542 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get crsTtOffline =>
       'Offline. You are seeing the week saved on this device.';
+
+  @override
+  String get crsEvEyebrow => 'Quizzes, homework and exams';
+
+  @override
+  String crsEvCourses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count courses',
+      one: '1 course',
+      zero: 'No course',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crsEvEvaluations(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count evaluations',
+      one: '1 evaluation',
+      zero: 'No evaluation',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crsEvPeriodShort(int n) {
+    return 'Per. $n';
+  }
+
+  @override
+  String crsEvEvaluationsShort(int count) {
+    return '$count eval.';
+  }
+
+  @override
+  String get crsEvByCourse => 'By course';
+
+  @override
+  String get crsEvByCourseShort => 'Courses';
+
+  @override
+  String get crsEvTodo => 'To do';
+
+  @override
+  String get crsEvTodoDetail => 'grades to enter or publish';
+
+  @override
+  String get crsEvComing => 'Upcoming';
+
+  @override
+  String crsEvComingDetail(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'next one in $days days',
+      one: 'next one tomorrow',
+      zero: 'next one today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crsEvListsSemantics => 'Choose the list';
+
+  @override
+  String get crsEvMyCourses => 'My courses';
+
+  @override
+  String get crsEvMyCoursesHint =>
+      'Open a course to see its evaluations by period.';
+
+  @override
+  String get crsEvTodoHint => 'All your courses, oldest first.';
+
+  @override
+  String get crsEvComingHint => 'All your courses, nearest first.';
+
+  @override
+  String get crsEvTodoEmpty =>
+      'Nothing to do: all your grades are entered and published.';
+
+  @override
+  String get crsEvComingEmpty => 'No evaluation planned for now.';
+
+  @override
+  String get crsEvColCourse => 'Course';
+
+  @override
+  String get crsEvColNext => 'Next evaluation';
+
+  @override
+  String get crsEvColPeriodMarks => 'Grades this period';
+
+  @override
+  String get crsEvColAverage => 'Average';
+
+  @override
+  String get crsEvColActions => 'Actions';
+
+  @override
+  String get crsEvColEvaluation => 'Evaluation';
+
+  @override
+  String get crsEvColScale => 'Scale';
+
+  @override
+  String get crsEvColMarks => 'Grades';
+
+  @override
+  String get crsEvNoNext => 'None planned';
+
+  @override
+  String get crsEvOpenEvaluations => 'Evaluations';
+
+  @override
+  String get crsEvGrade => 'Grade';
+
+  @override
+  String get crsEvPublish => 'Publish';
+
+  @override
+  String crsEvSee(String title) {
+    return 'View $title';
+  }
+
+  @override
+  String crsEvClassAndCount(String classe, String evaluations) {
+    return '$classe, $evaluations';
+  }
+
+  @override
+  String crsEvTodoCount(int count) {
+    return '$count to do';
+  }
+
+  @override
+  String crsEvInDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'In $days days',
+      one: 'Tomorrow',
+      zero: 'Today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crsEvWhen(String relative, String date) {
+    return '$relative, $date';
+  }
+
+  @override
+  String crsEvMarks(int expected) {
+    String _temp0 = intl.Intl.pluralLogic(
+      expected,
+      locale: localeName,
+      other: '$expected grades',
+      one: '1 grade',
+    );
+    return 'of $_temp0';
+  }
+
+  @override
+  String crsEvMarksSpoken(int entered, int expected) {
+    return '$entered of $expected grades';
+  }
+
+  @override
+  String crsEvExpected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students expected',
+      one: '1 student expected',
+      zero: 'No student',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crsEvNotYet => 'Not yet';
+
+  @override
+  String crsEvOutOf(String max) {
+    return 'Out of $max';
+  }
+
+  @override
+  String crsEvWeight(int weight) {
+    return 'Weight $weight';
+  }
+
+  @override
+  String crsEvCourseDate(String course, String date) {
+    return '$course, $date';
+  }
+
+  @override
+  String crsEvCourseClass(String branche, String classe) {
+    return '$branche $classe';
+  }
+
+  @override
+  String get crsEvStageRefused => 'Rejected';
+
+  @override
+  String get crsEvStageDraft => 'Draft';
+
+  @override
+  String get crsEvStageUpcoming => 'Upcoming';
+
+  @override
+  String get crsEvStageToday => 'Today';
+
+  @override
+  String get crsEvStageToGrade => 'To grade';
+
+  @override
+  String get crsEvStageToPublish => 'To publish';
+
+  @override
+  String get crsEvStagePublished => 'Grades published';
+
+  @override
+  String crsEvCourseTitle(String branche) {
+    return '$branche evaluations';
+  }
+
+  @override
+  String crsEvClassRoom(String classe, String room) {
+    return '$classe, $room';
+  }
+
+  @override
+  String get crsEvNew => 'New evaluation';
+
+  @override
+  String crsEvSemester(int n) {
+    return 'Semester $n';
+  }
+
+  @override
+  String crsEvTrimester(int n) {
+    return 'Term $n';
+  }
+
+  @override
+  String get crsEvSemestersSemantics => 'Choose the semester';
+
+  @override
+  String crsEvPeriod(int n) {
+    return 'Period $n';
+  }
+
+  @override
+  String get crsEvExam => 'Exam';
+
+  @override
+  String crsEvExamOf(String semester) {
+    return '$semester exam';
+  }
+
+  @override
+  String get crsEvExamHint => 'The whole semester is covered';
+
+  @override
+  String crsEvCurrent(String evaluations) {
+    return '$evaluations, current';
+  }
+
+  @override
+  String get crsEvClosed => 'closed';
+
+  @override
+  String crsEvMonths(String from, String to) {
+    return '$from to $to';
+  }
+
+  @override
+  String get crsEvToPlan => 'To be planned';
+
+  @override
+  String get crsEvClassAverage => 'Class average';
+
+  @override
+  String get crsEvProvisional => 'Provisional';
+
+  @override
+  String get crsEvFinal => 'Final';
+
+  @override
+  String get crsEvAboveHalf => 'Above 50%';
+
+  @override
+  String crsEvAboveHalfValue(int count, int total) {
+    return '$count of $total';
+  }
+
+  @override
+  String get crsEvGradedStudents => 'graded students';
+
+  @override
+  String get crsEvPeriodEntry => 'Grade entry this period';
+
+  @override
+  String get crsEvStudentMarks => 'Grades by student';
+
+  @override
+  String get crsEvPeriodEmpty => 'No evaluation in this period.';
+
+  @override
+  String get crsEvExamEmpty => 'The exam is not planned yet.';
+
+  @override
+  String get crsEvCreate => 'Create an evaluation';
+
+  @override
+  String get crsEvNoneTitle => 'No evaluation';
+
+  @override
+  String get crsEvNoneHint =>
+      'Create a quiz, homework or an exam. The students of the class are added automatically.';
+
+  @override
+  String get crsEvNoCourseTitle => 'No course for now';
+
+  @override
+  String get crsEvNoCourseHint =>
+      'You can create your evaluations as soon as the school assigns you a course.';
+
+  @override
+  String get crsEvOffline =>
+      'Offline. Your grades are kept on this device and will be sent when the network is back.';
+
+  @override
+  String crsEvPeriodMarksOf(String period) {
+    return 'Grades: $period';
+  }
+
+  @override
+  String get crsEvClassAverageLower => 'class average';
+
+  @override
+  String get crsEvTodoAndComing => 'To do and upcoming';
+
+  @override
+  String get crsEvNothingTodo => 'Nothing to do and nothing planned.';
+
+  @override
+  String get crsEvOpenAll => 'Open evaluations';
+
+  @override
+  String get crsEvOpenOne => 'Open evaluation';
+
+  @override
+  String crsEvPosition(int i, int n) {
+    return '$i of $n';
+  }
+
+  @override
+  String get crsEvPrevious => 'Previous';
+
+  @override
+  String get crsEvNextOne => 'Next';
+
+  @override
+  String crsEvMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count grades left to enter',
+      one: '1 grade left to enter',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crsEvAlready(int entered, int expected) {
+    return '$entered of $expected already entered';
+  }
+
+  @override
+  String get crsEvAllEntered => 'All grades are entered';
+
+  @override
+  String get crsEvAllEnteredHint => 'Parents cannot see them yet.';
+
+  @override
+  String crsEvAverageOutOf(String max) {
+    return 'out of $max on average';
+  }
+
+  @override
+  String crsEvRange(String low, String high) {
+    return 'From $low to $high';
+  }
+
+  @override
+  String get crsEvBandLow => 'Below 50%';
+
+  @override
+  String get crsEvBandMiddle => '50 to 69%';
+
+  @override
+  String get crsEvBandHigh => '70% and above';
+
+  @override
+  String crsEvBandCount(String band, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students',
+      one: '1 student',
+    );
+    return '$band: $_temp0';
+  }
+
+  @override
+  String get crsEvTest => 'Test';
+
+  @override
+  String get crsEvFactScale => 'Scale';
+
+  @override
+  String get crsEvFactWeight => 'Weight';
+
+  @override
+  String get crsEvFactPeriod => 'Period';
+
+  @override
+  String get crsEvFactProgramme => 'Covered';
+
+  @override
+  String get crsEvNoProgramme => 'Not specified';
+
+  @override
+  String get crsEvSubject => 'Questions';
+
+  @override
+  String crsEvQuestions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count questions',
+      one: '1 question',
+      zero: 'No question',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crsEvSubjectEmpty => 'The questions are not written yet.';
+
+  @override
+  String crsEvPoints(String points) {
+    return '$points pts';
+  }
+
+  @override
+  String get crsEvParentsSee => 'What parents see';
+
+  @override
+  String get crsEvParentsDraft => 'Nothing: this is a draft.';
+
+  @override
+  String get crsEvParentsAnnounced => 'The test date and what it covers.';
+
+  @override
+  String get crsEvParentsNotes => 'Their child\'s grade.';
+
+  @override
+  String get crsEvParentsSubject => 'The homework questions.';
+
+  @override
+  String get crsEvParentsAnswers => 'The answer key.';
+
+  @override
+  String get crsEvProvisionalWarning =>
+      'Some grades are missing: averages marked “provisional” may still change.';
+
+  @override
+  String get crsEvRanking => 'Ranking';
+
+  @override
+  String get crsEvAlphabetical => 'Alphabetical';
+
+  @override
+  String get crsEvSortSemantics => 'Sort students';
+
+  @override
+  String crsEvAverageMeta(String percent) {
+    return 'Average $percent';
+  }
+
+  @override
+  String crsEvTally(int counted, int expected) {
+    String _temp0 = intl.Intl.pluralLogic(
+      expected,
+      locale: localeName,
+      other: '$expected grades',
+      one: '1 grade',
+    );
+    return '$counted of $_temp0';
+  }
+
+  @override
+  String crsEvTallyProvisional(String tally) {
+    return '$tally, provisional';
+  }
+
+  @override
+  String crsEvTallyExcused(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count excused absences not counted',
+      one: '1 excused absence not counted',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crsEvTallyCote => 'Report card grade entered';
+
+  @override
+  String get crsEvTallyAbsent => 'Absent or exempt on the report card';
+
+  @override
+  String get crsEvTallyRule =>
+      'Each evaluation counts according to its weight. An unexcused absence counts as 0. An excused absence and a pending grade do not count.';
+
+  @override
+  String get crsEvBack => 'My evaluations';
 }
