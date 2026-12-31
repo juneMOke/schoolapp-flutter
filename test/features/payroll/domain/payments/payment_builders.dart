@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/features/payroll/domain/entities/payroll_gesture.dart';
+import 'package:school_app_flutter/features/payroll/domain/entities/payroll_deduction.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payments/payroll_payment.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payments/payroll_payment_settings.dart';
@@ -108,6 +110,10 @@ PayrollSnapshot snapshotOf({
   List<PayrollDisbursement> disbursements = const [],
   PayrollPaymentSettings settings = PayrollPaymentSettings.defaults,
   List<PayrollSchoolYear> schoolYears = const [],
+  Map<String, Map<PayrollShareChannel, String>> shareTraces = const {},
+  Map<String, Map<String, List<PayrollDeductionEntry>>> deductions = const {},
+  List<PayrollDeductionType> deductionTypes = const [],
+  List<PayrollGesture> gestures = const [],
 }) => PayrollSnapshot(
   members: members,
   contractsByMember: contracts,
@@ -134,10 +140,12 @@ PayrollSnapshot snapshotOf({
         ],
   },
   summaries: const {},
-  gestures: const [],
+  gestures: gestures,
+  deductions: deductions,
+  deductionTypes: deductionTypes,
   advances: const [],
   disbursements: disbursements,
   schoolYears: schoolYears,
-  shareTraces: const {},
+  shareTraces: shareTraces,
   hasEverSynced: true,
 );

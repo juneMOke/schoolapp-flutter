@@ -8081,8 +8081,6 @@
   "presenceMarkReasonRequired": "Motif *",
   "presenceMarkDismiss": "Fermer",
   "presenceMarkStartTooLate": "Les cours commencent au plus tard à {latest}.",
-  "subMenuPayroll": "Paie",
-  "payrollTabLedger": "Livre de paie",
   "payrollArrearsTitle": "Arriérés de salaire",
   "@payrollArrearsTitle": {
     "description": "Titre du registre des arriérés."
@@ -8214,10 +8212,6 @@
       }
     }
   },
-  "payrollArrearsBannerAction": "Traiter les arriérés",
-  "@payrollArrearsBannerAction": {
-    "description": "Bouton de la bannière."
-  },
   "payrollStatementPrint": "Imprimer l'état de paie",
   "@payrollStatementPrint": {
     "description": "Bouton : état de paie A4 composé par le serveur."
@@ -8239,120 +8233,16 @@
   "payrollPhaseValidated": "Validée",
   "payrollPhaseReopening": "Réouverture envoyée",
   "payrollPhasePaid": "Versée",
-  "payrollCircuitPrepared": "Préparée",
-  "payrollCircuitSubmitted": "Soumise",
-  "payrollCircuitValidated": "Validée",
-  "payrollCircuitPaid": "Versée",
-  "payrollBarDraftWrite": "Préparez la paie puis soumettez-la à la direction.",
-  "payrollBarDraftRead": "Paie en préparation par l'économe.",
-  "payrollBarSubmittedManage": "La paie attend votre validation.",
-  "payrollBarSubmittedWrite": "En attente de validation par la direction.",
-  "payrollBarValidated": "{count, plural, =0{Paie verrouillée} =1{Paie verrouillée · 1 versement restant} other{Paie verrouillée · {count} versements restants}}",
-  "payrollBarPaid": "Tous les salaires sont versés.",
-  "payrollBarInFlight": "Le geste partira à la prochaine synchronisation ; la paie change d'état à sa confirmation par le serveur.",
-  "payrollActionSubmit": "Soumettre à la direction",
-  "payrollActionReturn": "Renvoyer",
-  "payrollActionValidate": "Valider et verrouiller",
-  "payrollActionReopen": "Rouvrir",
-  "payrollActionDiffuse": "Diffuser les bulletins",
-  "payrollReturnedBanner": "Renvoyée par la direction : « {reason} »",
   "payrollBlockerPrevious": "La paie du mois précédent doit d'abord être validée.",
   "payrollBlockerAttendance": "Clôturez d'abord le pointage de {month}.",
   "payrollBlockerDisbursed": "Un salaire a déjà été versé : la paie ne se rouvre plus.",
-  "payrollAttendanceUnverifiable": "Clôture du pointage de {month} non vérifiable hors ligne : le serveur tranchera.",
-  "payrollKpiGross": "Masse brute",
-  "payrollKpiAgents": "{count, plural, =1{1 agent} other{{count} agents}}",
-  "payrollKpiAdvances": "Avances déduites",
-  "payrollKpiAdvancesDetail": "{count, plural, =0{Aucune échéance} =1{1 échéance} other{{count} échéances}}",
-  "payrollKpiNetToPay": "À verser {toPay} · {deferred} en arriéré",
-  "@payrollKpiNetToPay": {
-    "description": "Sous-titre du net quand le versement est réduit.",
-    "placeholders": {
-      "toPay": {
-        "type": "String"
-      },
-      "deferred": {
-        "type": "String"
-      }
-    }
-  },
-  "payrollKpiNet": "Net à payer",
-  "payrollKpiPaid": "Versé {paid} / {total}",
-  "payrollAttendanceSignalDeducted": "Pointage de {month} : {absences} absences non justifiées et {lates} retards — les absences non justifiées sont retenues au prorata des jours ouvrés.",
-  "@payrollAttendanceSignalDeducted": {
-    "description": "Signal Pointage quand l'école retient les absences.",
-    "placeholders": {
-      "month": {
-        "type": "String"
-      },
-      "absences": {
-        "type": "int"
-      },
-      "lates": {
-        "type": "int"
-      }
-    }
-  },
-  "payrollAttendanceSignal": "Pointage de {month} : {absences} absences non justifiées et {lates} retards — affichés à titre indicatif, aucune retenue.",
-  "payrollAttendanceSignalOpen": "Le pointage de {month} n'est pas encore clos : absences et heures compteront à sa clôture.",
   "payrollColAgent": "Agent",
-  "payrollColBase": "Base",
-  "payrollColOvertime": "H. sup",
-  "payrollColAllowance": "Alloc.",
-  "payrollLineToPay": "verser {amount}",
-  "@payrollLineToPay": {
-    "description": "Sous le net : ce qui sera versé ce mois.",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "payrollLineToPayFixed": "verser {amount} · fixe",
-  "@payrollLineToPayFixed": {
-    "description": "Sous le net : montant fixe.",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "payrollColDeductions": "Retenues",
-  "payrollColAdvance": "Avance",
   "payrollColNet": "Net",
-  "payrollColAttendance": "Pointage",
   "payrollColPayout": "Versement",
   "payrollHoursOf": "{hours} h en {month}",
-  "payrollNotApplicable": "n/a",
-  "payrollCarried": "report {amount}",
-  "payrollSignalAbsences": "{count} abs",
-  "payrollSignalLates": "{count} ret",
-  "payrollSignalNone": "RAS",
-  "payrollSignalHint": "Pointage du mois",
-  "payrollPayAfterValidation": "Après validation",
-  "payrollPay": "Verser",
   "payrollToPay": "À verser",
-  "payrollNothingToPay": "Rien à verser",
   "payrollFilterAll": "Tous",
-  "payrollFilterUnpaid": "Non payés",
-  "@payrollFilterUnpaid": {
-    "description": "Puce : rien versé."
-  },
-  "payrollFilterPartial": "Partiels",
-  "@payrollFilterPartial": {
-    "description": "Puce : un reste dû (acompte ou arriéré décidé)."
-  },
-  "payrollFilterSettled": "Soldés",
-  "@payrollFilterSettled": {
-    "description": "Puce : tout le net versé."
-  },
   "payrollSearchHint": "Rechercher un agent",
-  "payrollZeroHours": "Vacataires à 0 h en {month} : {names}. Vérifiez le pointage avant de soumettre.",
-  "payrollWithoutContract": "{count, plural, =1{1 agent sans contrat — posez son contrat dans le fichier du personnel.} other{{count} agents sans contrat — posez leur contrat dans le fichier du personnel.}}",
-  "payrollOpenStaffFile": "Ouvrir le fichier du personnel",
-  "payrollRegularizeTitle": "Versements à régulariser",
-  "payrollRegularizeHint": "L'argent est sorti, mais le serveur a refusé de l'enregistrer. Rien n'est effacé : traitez chaque ligne avec la direction.",
-  "payrollRegularizeRow": "{name} · {amount} · {month} — {reason}",
   "payrollRefusedReopened": "paie rouverte depuis",
   "payrollRefusedExceeds": "au-delà du reste dû",
   "@payrollRefusedExceeds": {
@@ -8364,138 +8254,6 @@
   "payrollCancel": "Annuler",
   "payrollClose": "Fermer",
   "payrollReasonLabel": "Motif *",
-  "payrollPayoutEyebrow": "Politique de versement · {month}",
-  "@payrollPayoutEyebrow": {
-    "description": "Sur-titre de la modale du taux du mois.",
-    "placeholders": {
-      "month": {
-        "type": "String"
-      }
-    }
-  },
-  "payrollPayoutTitle": "Quelle part du net verser ce mois ?",
-  "@payrollPayoutTitle": {
-    "description": "Titre de la modale du taux du mois."
-  },
-  "payrollPayoutRate": "{rate} %",
-  "@payrollPayoutRate": {
-    "description": "Puce de taux.",
-    "placeholders": {
-      "rate": {
-        "type": "int"
-      }
-    }
-  },
-  "payrollPayoutOther": "Autre taux (0 à 100)",
-  "@payrollPayoutOther": {
-    "description": "Champ de taux libre."
-  },
-  "payrollPayoutReason": "Motif",
-  "@payrollPayoutReason": {
-    "description": "Motif du taux réduit, visible par la direction."
-  },
-  "payrollPayoutDue": "Net dû",
-  "@payrollPayoutDue": {
-    "description": "Aperçu : net dû."
-  },
-  "payrollPayoutToPay": "À verser",
-  "@payrollPayoutToPay": {
-    "description": "Aperçu : à verser."
-  },
-  "payrollPayoutDeferred": "En arriéré",
-  "@payrollPayoutDeferred": {
-    "description": "Aperçu : part différée."
-  },
-  "payrollPayoutFixedKept": "Les agents à montant fixe gardent leur montant.",
-  "@payrollPayoutFixedKept": {
-    "description": "Note de la modale du taux."
-  },
-  "payrollPayoutApply": "Appliquer {rate} %",
-  "@payrollPayoutApply": {
-    "description": "Bouton de la modale du taux.",
-    "placeholders": {
-      "rate": {
-        "type": "int"
-      }
-    }
-  },
-  "payrollPayoutBarActive": "{reduced, plural, =0{Ce mois, l'école verse {rate} % du net} =1{Ce mois, l'école verse {rate} % du net · 1 agent en versement réduit} other{Ce mois, l'école verse {rate} % du net · {reduced} agents en versement réduit}}",
-  "@payrollPayoutBarActive": {
-    "description": "Bandeau du taux du mois, actif.",
-    "placeholders": {
-      "rate": {
-        "type": "int"
-      },
-      "reduced": {
-        "type": "int"
-      }
-    }
-  },
-  "payrollPayoutBarDetail": "À verser {toPay} sur {due} dus · {deferred} deviendront des arriérés à la validation",
-  "@payrollPayoutBarDetail": {
-    "description": "Détail du bandeau du taux.",
-    "placeholders": {
-      "toPay": {
-        "type": "String"
-      },
-      "due": {
-        "type": "String"
-      },
-      "deferred": {
-        "type": "String"
-      }
-    }
-  },
-  "payrollPayoutBarReason": "« {reason} »",
-  "@payrollPayoutBarReason": {
-    "description": "Motif du taux entre guillemets.",
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
-  "payrollPayoutBarFull": "Versement intégral du net",
-  "@payrollPayoutBarFull": {
-    "description": "Bandeau du taux du mois, neutre."
-  },
-  "payrollPayoutBarEdit": "Modifier le taux",
-  "@payrollPayoutBarEdit": {
-    "description": "Bouton du bandeau actif."
-  },
-  "payrollPayoutBarSet": "Fixer un taux de versement",
-  "@payrollPayoutBarSet": {
-    "description": "Bouton du bandeau neutre."
-  },
-  "payrollConfirmFixedDeductions": "Retenues (absences, IPR/CNSS, PC/E)",
-  "@payrollConfirmFixedDeductions": {
-    "description": "Ligne de la confirmation."
-  },
-  "payrollConfirmToPay": "À verser ce mois ({rate} %)",
-  "@payrollConfirmToPay": {
-    "description": "Ligne de la confirmation.",
-    "placeholders": {
-      "rate": {
-        "type": "int"
-      }
-    }
-  },
-  "payrollConfirmDeferred": "Inscrit en arriéré",
-  "@payrollConfirmDeferred": {
-    "description": "Ligne de la confirmation."
-  },
-  "payrollConfirmDeferredWarning": "{amount} seront inscrits comme arriérés dus à {count, plural, =1{1 agent} other{{count} agents}}.",
-  "@payrollConfirmDeferredWarning": {
-    "description": "Avertissement de la confirmation.",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "payrollAdvanceRequestEyebrow": "Nouvelle demande de dépense",
   "@payrollAdvanceRequestEyebrow": {
     "description": "Sur-titre du dépôt d'une avance."
@@ -8520,22 +8278,6 @@
   "payrollAdvanceCircuitOpen": "Ouvrir les validations",
   "@payrollAdvanceCircuitOpen": {
     "description": "Bouton vers Dépenses ▸ Validations."
-  },
-  "payrollAdvanceCircuitVia": "via Dépenses",
-  "@payrollAdvanceCircuitVia": {
-    "description": "Mention d'une avance demandée."
-  },
-  "payrollAdvanceCircuitToApprove": "À valider",
-  "@payrollAdvanceCircuitToApprove": {
-    "description": "Statut d'une demande en attente."
-  },
-  "payrollAdvanceCircuitToPay": "À décaisser",
-  "@payrollAdvanceCircuitToPay": {
-    "description": "Statut d'une demande accordée."
-  },
-  "payrollPayoutOtherInvalid": "Un taux de 0 à 100.",
-  "@payrollPayoutOtherInvalid": {
-    "description": "Erreur du taux libre."
   },
   "payrollVarsTitle": "Éléments variables",
   "payrollVarsBase": "Base",
@@ -8602,21 +8344,7 @@
       }
     }
   },
-  "payrollSubmitTitle": "Soumettre la paie de {month} ?",
-  "payrollValidateTitle": "Valider et verrouiller la paie de {month} ?",
-  "payrollValidateWarning": "Plus aucun montant ne pourra changer. Le serveur recalcule : s'il trouve d'autres chiffres, rien n'est validé.",
-  "payrollSubmitOffline": "Hors ligne, la direction la verra après la synchronisation.",
-  "payrollReturnTitle": "Renvoyer la paie à l'économe",
-  "payrollReopenTitle": "Rouvrir la paie de {month}",
-  "payrollReopenHint": "Les montants redeviennent modifiables ; les bulletins déjà scellés seront remplacés à la revalidation.",
-  "payrollStaleTitle": "Le serveur a trouvé d'autres chiffres",
-  "payrollStaleBody": "Rien n'a été enregistré. Les montants ont changé depuis cet écran : un autre poste, un contrat corrigé, un pointage clos.",
-  "payrollStaleSeen": "Vu sur cette tablette",
-  "payrollStaleServer": "Calculé par le serveur",
-  "payrollStaleMembers": "Agents qui diffèrent : {names}",
-  "payrollStaleRefresh": "Synchroniser puis revoir",
   "payrollStaleBanner": "La dernière soumission ou validation a été refusée : les chiffres ont changé.",
-  "payrollStaleOpen": "Comparer",
   "payrollGestureRefused": "Le serveur a refusé le geste : {reason}",
   "payrollSettleNet": "Net à payer du mois",
   "@payrollSettleNet": {
@@ -8682,34 +8410,6 @@
   "@payrollPayAbovePlan": {
     "description": "Avertissement T8, non bloquant."
   },
-  "payrollSettledCount": "Soldé · {count} versements",
-  "@payrollSettledCount": {
-    "description": "Pastille : soldé en plusieurs fois.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "payrollPartialLeft": "Partiel · reste {amount}",
-  "@payrollPartialLeft": {
-    "description": "Pastille : acompte.",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "payrollDeferredLeft": "Différé · arriéré {amount}",
-  "@payrollDeferredLeft": {
-    "description": "Pastille : part décidée versée, arriéré.",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "payrollPayTitle": "Verser le salaire",
   "payrollPayNet": "Net à verser",
   "payrollModeCash": "Espèces",
   "payrollModeMobile": "Mobile money",
@@ -8750,8 +8450,6 @@
   "payrollAdvanceColSchedule": "Échéancier",
   "payrollAdvanceColRepayment": "Remboursement",
   "payrollAdvanceColStatus": "Statut",
-  "payrollAdvanceDeducted": "Déduit {amount}",
-  "payrollAdvanceRemaining": "Reste {amount}",
   "payrollAdvanceStatusInstallment": "Échéance {rank}/{count}",
   "payrollAdvanceStatusUpcoming": "À venir",
   "payrollAdvanceStatusSettled": "Soldée",
@@ -8855,7 +8553,6 @@
   "payrollPayslipSignHead": "Vu et approuvé par le DG",
   "payrollPayslipDownload": "Télécharger le PDF",
   "payrollPayslipWhatsapp": "Envoyer par WhatsApp",
-  "payrollPayslipAll": "Tous les bulletins (PDF)",
   "payrollPayslipOpenedWhatsapp": "Ouvert dans WhatsApp le {date}",
   "payrollPayslipPosition": "{index} / {count}",
   "payrollPayslipNoPhone": "Aucun numéro pour cet agent.",
@@ -8895,13 +8592,7 @@
       }
     }
   },
-  "payrollEmptyStaff": "Aucun agent à payer",
-  "payrollEmptyStaffHint": "Le livre se remplit avec les contrats du fichier du personnel.",
-  "payrollEmptyMonth": "Aucune paie pour ce mois",
-  "payrollEmptyFilter": "Aucun agent dans ce filtre",
-  "payrollEmptyAllPaid": "Tous les salaires de ce filtre sont versés",
   "payrollShowAll": "Tout afficher",
-  "payrollCurrentMonth": "Mois en cours",
   "payrollNotYetSynced": "La paie n'a pas encore été téléchargée sur cette tablette ; ce qui s'affiche peut être incomplet.",
   "payrollToastPayoutPolicy": "Taux de versement du mois : {rate} %",
   "@payrollToastPayoutPolicy": {
@@ -8987,10 +8678,8 @@
   "payrollPayslipFileName": "bulletin-{month}",
   "payrollPayslipsFileName": "bulletins-{month}",
   "payrollPayslipSealed": "Bulletin scellé",
-  "payrollAwaitingFrozen": "Paie validée : ses montants figés arrivent à la prochaine synchronisation. Aucun versement avant.",
   "payrollAdvanceNeedAgent": "Choisissez l'agent.",
   "payrollAdvanceNeedReason": "Choisissez le motif.",
-  "payrollTotalIn": "Total · {currency}",
   "payrollRuleLaterLocked": "Un mois plus récent est déjà soumis ou validé.",
   "payrollRuleMonthOutOfRange": "Ce mois est hors de la période de paie de l'école.",
   "payrollRuleInvalidData": "Saisie refusée par le serveur : vérifiez-la.",
@@ -11038,9 +10727,9 @@
   "hrPresRecapDialogHoursBody": "Ajoutées au salaire des vacataires",
   "hrPresRecapDialogAbsences": "{count, plural, =0{0 absence non justifiée} =1{1 absence non justifiée} other{{count} absences non justifiées}}",
   "@hrPresRecapDialogAbsences": {"placeholders": {"count": {"type": "int"}}},
-  "hrPresRecapDialogAbsencesKept": "{count, plural, =0{Aucune retenue dans le Livre de paie} =1{Retenues sur le salaire de 1 agent dans le Livre de paie} other{Retenues sur le salaire de {count} agents dans le Livre de paie}}",
+  "hrPresRecapDialogAbsencesKept": "{count, plural, =0{Aucune retenue dans la paie} =1{Retenues sur le salaire de 1 agent dans la paie} other{Retenues sur le salaire de {count} agents dans la paie}}",
   "@hrPresRecapDialogAbsencesKept": {"placeholders": {"count": {"type": "int"}}},
-  "hrPresRecapDialogAbsencesOff": "Signalées dans le Livre de paie, sans retenue",
+  "hrPresRecapDialogAbsencesOff": "Signalées dans la paie, sans retenue",
   "hrPresRecapDialogAbsencesPlain": "Lues par la Paie avec le mois clôturé",
   "hrPresRecapDialogLates": "{minutes} min de retard cumulées",
   "@hrPresRecapDialogLates": {"placeholders": {"minutes": {"type": "int"}}},
@@ -11132,7 +10821,7 @@
   "hrPresenceAgentNotFoundMessage": "Le serveur ne connaît pas cet agent dans cette école : il a pu être retiré du fichier, ou le lien vient d'une autre école.",
   "hrPresenceErrorForbidden": "Votre profil ne permet pas de consulter les présences du personnel.",
   "menuHrPayroll": "RH · Paie",
-  "accueilModuleHrPayrollDescription": "Le livre du mois, les avances et prêts, les arriérés et le barème.",
+  "accueilModuleHrPayrollDescription": "Les paiements, les dossiers des salariés, les avances et prêts, les arriérés et le barème.",
   "subMenuPayrollAdvances": "Avances & prêts",
   "subMenuPayrollSettings": "Configuration",
   "payrollSettingsDiscardMessage": "Les modifications du barème non enregistrées seront perdues.",
@@ -11193,9 +10882,6 @@
   "payrollToastPreviewUnsynced": "Des saisies du mois attendent encore l'envoi : le provisoire ne les montre pas.",
   "payrollMonthShort": "{month, select, 1{janv.} 2{févr.} 3{mars} 4{avr.} 5{mai} 6{juin} 7{juil.} 8{août} 9{sept.} 10{oct.} 11{nov.} other{déc.}}",
   "@payrollMonthShort": {"placeholders": {"month": {"type": "String"}}},
-  "payrollNoticesMore": "{count, plural, =1{1 autre point} other{{count} autres points}}",
-  "@payrollNoticesMore": {"placeholders": {"count": {"type": "int"}}},
-  "payrollNoticesLess": "Masquer",
   "payrollDashErrorServerTitle": "Le serveur n'a pas répondu",
   "payrollDashErrorServer": "Le tableau de bord de la paie n'a pas pu être lu au serveur. Réessayez dans un instant ; si le problème persiste, contactez le support.",
   "payrollDashErrorForbidden": "Votre compte ne lit pas la paie. Demandez ce droit à l'administrateur de l'école.",
@@ -11651,19 +11337,15 @@
   "hrPresenceSheetUnsentTitle": "Des pointages attendent l'envoi",
   "hrPresenceSheetUnsentMessage": "{count, plural, =1{1 pointage de cet agent n'est pas encore envoyé} other{{count} pointages de cet agent ne sont pas encore envoyés}} au serveur : la fiche ne les comptera pas.",
   "hrPresenceSheetUnsentConfirm": "Télécharger quand même",
-  "payrollAgentTitle": "Fiche de l'agent",
   "payrollAgentEyebrow": "Situation de paie",
   "payrollAgentPrevious": "Agent précédent",
   "payrollAgentNext": "Agent suivant",
-  "payrollAgentUsualPayout": "Versement habituel · {detail}",
-  "@payrollAgentUsualPayout": {"placeholders": {"detail": {"type": "String"}}},
   "payrollAgentPayoutCash": "Espèces · caisse",
   "payrollAgentEditProfile": "Modifier le profil de paie",
   "payrollAgentOwed": "Reste dû par l'école",
   "payrollAgentOwedMonths": "{count, plural, =1{1 mois non soldé} other{{count} mois non soldés}}",
   "@payrollAgentOwedMonths": {"placeholders": {"count": {"type": "int"}}},
   "payrollAgentOwedNone": "Aucun arriéré",
-  "payrollAgentLoans": "Prêts & avances en cours",
   "payrollAgentLoansHint": "À retenir sur les paies à venir",
   "payrollAgentLoansNone": "Aucun encours",
   "payrollAgentPaidYear": "Perçu en {year}",
@@ -11673,10 +11355,6 @@
   "payrollAgentPaidYearNone": "Aucun mois validé",
   "payrollAgentUpcoming": "Net prévu · {month}",
   "@payrollAgentUpcoming": {"placeholders": {"month": {"type": "String"}}},
-  "payrollAgentMonths": "{count, plural, =1{Fiches de paie · 1 mois} other{Fiches de paie · {count} mois}}",
-  "@payrollAgentMonths": {"placeholders": {"count": {"type": "int"}}},
-  "payrollAgentMonthPaid": "perçu {amount}",
-  "@payrollAgentMonthPaid": {"placeholders": {"amount": {"type": "String"}}},
   "payrollSettlementUnpaid": "Non payé",
   "payrollSettlementPartial": "Partiel",
   "payrollSettlementDeferred": "Différé",
@@ -11684,9 +11362,7 @@
   "payrollSettlementNothing": "Rien à verser",
   "payrollAgentEmpty": "Aucune fiche de paie",
   "payrollAgentEmptyHint": "L'agent figurera dans la paie du mois dès que son contrat sera enregistré au Fichier du personnel.",
-  "payrollLedgerOpenAgent": "Ouvrir la fiche de l'agent",
   "payrollAgentPanelEyebrow": "Fiche de paie",
-  "payrollAgentSegmentCalc": "Détail du calcul",
   "payrollAgentSegmentPayslip": "Bulletin",
   "payrollAgentPayRemaining": "Verser · reste {amount}",
   "@payrollAgentPayRemaining": {"placeholders": {"amount": {"type": "String"}}},
@@ -11716,22 +11392,15 @@
   "payrollCalcFixed": "Montant fixe",
   "payrollCalcDeferred": "Part non versée → arriéré",
   "payrollCalcAfterValidation": "Les versements seront possibles après validation.",
-  "payrollKpiSchoolDeductions": "Retenues école",
-  "payrollKpiSchoolDeductionsDetail": "Absences · IPR/CNSS · PC/E",
-  "payrollKpiLoans": "Avances & prêts",
   "payrollAgentLoansTitle": "Prêts & avances",
   "payrollAgentAdvanceSingle": "Avance sur salaire",
   "payrollAgentAdvanceLoan": "Prêt · {count} mois",
   "@payrollAgentAdvanceLoan": {"placeholders": {"count": {"type": "int"}}},
-  "payrollAgentNextInstallment": "Prochaine retenue : {amount} sur la paie de {month}",
-  "@payrollAgentNextInstallment": {"placeholders": {"amount": {"type": "String"}, "month": {"type": "String"}}},
   "payrollAgentLoansEmpty": "Aucune avance ni prêt. Les demandes se font dans RH · Paie ▸ Avances & prêts.",
   "payrollAgentArrearsTitle": "Arriérés de salaire",
   "payrollAgentArrearPaid": "perçu {paid} / {net}",
   "@payrollAgentArrearPaid": {"placeholders": {"paid": {"type": "String"}, "net": {"type": "String"}}},
   "payrollAgentArrearPriority": "à solder en priorité",
-  "payrollAgentArrearsEmpty": "Aucun arriéré : aucun mois passé n'est en retard.",
-  "payrollAgentArrearsSettle": "Régler les arriérés",
   "payrollAgentTotalsTitle": "Cumuls · {year}",
   "@payrollAgentTotalsTitle": {"placeholders": {"year": {"type": "String"}}},
   "payrollAgentTotalsGross": "Salaire brut",
@@ -11743,13 +11412,7 @@
   "payrollAgentTotalsMonths": "{count, plural, =1{Sur 1 mois validé.} other{Sur {count} mois validés.}}",
   "@payrollAgentTotalsMonths": {"placeholders": {"count": {"type": "int"}}},
   "payrollAgentTotalsNet": "Net dû",
-  "payrollAgentNextInstallmentCarried": "Prochaine retenue : {amount} sur la paie de {month} · {carried} reportés",
-  "@payrollAgentNextInstallmentCarried": {"placeholders": {"amount": {"type": "String"}, "month": {"type": "String"}, "carried": {"type": "String"}}},
   "payrollAgentArrearsDetail": "Voir le détail",
-  "payrollBarDraftWriteDetail": "Touchez un agent pour ouvrir sa fiche ; le crayon de sa ligne ouvre directement ses éléments variables du mois.",
-  "payrollBarSubmittedManageDetail": "Vérifiez le livre, puis validez-la, ou renvoyez-la à l'économe avec un motif.",
-  "payrollBarValidatedDetail": "Les montants sont figés : versez chaque agent depuis sa ligne, puis diffusez les bulletins.",
-  "payrollPayoutBarFullDetail": "Si la trésorerie ne permet pas de tout payer, fixez un taux pour le mois, ou un montant fixe dans le profil de paie d'un agent.",
   "payrollDebtIntro": "Ce que l'école doit encore à ses agents sur des paies validées. Chaque montant reste rattaché à son mois d'origine.",
   "payrollDebtAgents": "{n, plural, =0{0 agent concerné} =1{1 agent concerné} other{{n} agents concernés}}",
   "@payrollDebtAgents": {"placeholders": {"n": {"type": "int"}}},
@@ -12086,8 +11749,6 @@
   "payrollLoansAmount": "Montant demandé",
   "payrollLoansAmountIn": "Montant demandé ({symbol})",
   "@payrollLoansAmountIn": {"placeholders": {"symbol": {"type": "String"}}},
-  "payrollArrearsBannerDetail": "Reste à payer sur {months}. Un arriéré se règle sur son mois d'origine, depuis le registre des arriérés.",
-  "@payrollArrearsBannerDetail": {"placeholders": {"months": {"type": "String"}}},
   "payrollPayslipProvisionalBanner": "Provisoire — paie non encore validée par la direction",
   "payrollPayslipName": "Nom et postnom",
   "payrollPayslipGrossA": "Salaire brut (A)",
@@ -12185,18 +11846,13 @@
   "payrollVarsCustomClear": "Mettre à 0",
   "payrollRuleDeductionTypeUnknown": "Une retenue vise une rubrique que cette tablette ne connaît pas encore : synchronisez.",
   "payrollDeductionRefusedDismiss": "J'ai lu",
-  "payrollDeductionTrimmedShort": "Retenue rognée",
   "payrollAgentTotalsCustom": "Retenues de l'école",
-  "payrollKpiSchoolDeductionsDetailCustom": "Absences · IPR/CNSS · PC/E · rubriques",
-  "payrollConfirmFixedDeductionsCustom": "Retenues (absences, IPR/CNSS, PC/E, rubriques)",
   "payrollDeductionForeignNotice": "Retenues saisies dans une autre devise que la paie : {list}. Ressaisissez le montant ou mettez-le à 0.",
   "@payrollDeductionForeignNotice": {"placeholders": {"list": {"type": "String"}}},
-  "payrollDeductionForeignNoticeSubmitted": "Retenues saisies dans une autre devise que la paie : {list}. La direction renvoie d'abord la paie, puis l'économe corrige.",
+  "payrollDeductionForeignNoticeSubmitted": "Retenues saisies dans une autre devise que la paie : {list}. La direction refuse d'abord le paiement, puis l'économe corrige.",
   "@payrollDeductionForeignNoticeSubmitted": {"placeholders": {"list": {"type": "String"}}},
   "payrollDeductionRefusedNotice": "Retenues retirées du calcul : {list}.",
   "@payrollDeductionRefusedNotice": {"placeholders": {"list": {"type": "String"}}},
-  "payrollConfirmTrimmed": "{count, plural, =1{Une retenue sera rognée} other{{count} retenues seront rognées}} : le brut n'a pas suffi.",
-  "@payrollConfirmTrimmed": {"placeholders": {"count": {"type": "int"}}},
   "payrollVarsCustomRefused": "Montant refusé : {amount}. {reason}",
   "@payrollVarsCustomRefused": {"placeholders": {"amount": {"type": "String"}, "reason": {"type": "String"}}},
   "payrollVarsCustomForeign": "{amount} saisis dans une autre devise que la paie du mois.",
@@ -19358,10 +19014,10 @@
   "@depValBatchSending": {"placeholders": {"count": {"type": "int"}}},
   "depSalOvertitle": "Dépenses · salaires",
   "depSalTitle": "Salaires à verser",
-  "depSalSubOrders": "Un ordre par Livre de paie validé : chaque agent reçoit son net, en une ou plusieurs fois, jusqu'au solde.",
+  "depSalSubOrders": "Un ordre par paie validée : chaque agent reçoit son net, en une ou plusieurs fois, jusqu'au solde.",
   "depSalSubFlows": "Tout ce qui est sorti pour les salaires et les avances, par mode : espèces à la caisse, mobile money, virement.",
   "depSalSubAdvances": "Ce que la paie retire de la caisse, et le rapprochement de chaque mois.",
-  "depSalLedger": "Livre de paie",
+  "depSalLedger": "Paiements",
   "depSalTabOrders": "Ordres de paiement",
   "depSalTabFlows": "Décaissements",
   "depSalTabAdvances": "Avances et caisse",
@@ -19413,19 +19069,19 @@
   "@depSalShare": {"placeholders": {"mode": {"type": "String"}, "percent": {"type": "int"}}},
   "depSalPayOut": "Décaisser",
   "depSalOpenOrder": "Ouvrir l'ordre",
-  "depSalFooter": "Les montants viennent du Livre de paie et ne se modifient pas ici : une correction passe par un renvoi de la paie, avant validation.",
+  "depSalFooter": "Les montants viennent de la paie et ne se modifient pas ici : une correction passe par la paie, avant validation.",
   "depSalEmptyOrders": "Aucun ordre de paiement",
-  "depSalEmptyOrdersHint": "Un ordre naît quand la direction valide le Livre de paie dans R.H. · Paie.",
-  "depSalOpenPayroll": "Ouvrir la paie",
-  "depSalRegularize": "{n, plural, one{{n} versement refusé par le serveur : l'argent est sorti, il reste à régulariser dans le Livre de paie.} other{{n} versements refusés par le serveur : l'argent est sorti, ils restent à régulariser dans le Livre de paie.}}",
+  "depSalEmptyOrdersHint": "Un ordre naît quand la direction valide un premier paiement du mois dans RH · Paie.",
+  "depSalOpenPayroll": "Ouvrir les paiements",
+  "depSalRegularize": "{n, plural, one{{n} versement refusé par le serveur : l'argent est sorti, il reste à régulariser dans Paiements.} other{{n} versements refusés par le serveur : l'argent est sorti, ils restent à régulariser dans Paiements.}}",
   "@depSalRegularize": {"placeholders": {"n": {"type": "int"}}},
   "depSalLoading": "Chargement des salaires",
   "depSalOrderEyebrow": "{reference} · {month}",
   "@depSalOrderEyebrow": {"placeholders": {"reference": {"type": "String"}, "month": {"type": "String"}}},
   "depSalOrderTitle": "Ordre de paiement des salaires",
-  "depSalOrderFrom": "Issu du Livre de paie validé le {date} par {name}",
+  "depSalOrderFrom": "Issu de la paie validée le {date} par {name}",
   "@depSalOrderFrom": {"placeholders": {"date": {"type": "String"}, "name": {"type": "String"}}},
-  "depSalOrderIndicative": "Le Livre de paie n'est pas encore validé : montants indicatifs, rien à décaisser.",
+  "depSalOrderIndicative": "La paie n'est pas encore validée : montants indicatifs, rien à décaisser.",
   "depSalOrderPaid": "Décaissé {amount}",
   "@depSalOrderPaid": {"placeholders": {"amount": {"type": "String"}}},
   "depSalPercent": "{n} %",
@@ -19548,7 +19204,7 @@
   "depSalRecPaid": "Décaissé",
   "depSalRecLeft": "Reste à décaisser {amount}",
   "@depSalRecLeft": {"placeholders": {"amount": {"type": "String"}}},
-  "depSalRecGap": "Écart à vérifier dans le Livre de paie",
+  "depSalRecGap": "Écart à vérifier dans la paie",
   "depSalAdvTitle": "Flux des avances",
   "depSalAdvHint": "Chaque avance : sa sortie le jour de l'octroi, puis ses retenues sur les paies validées. Le solde est ce qui reste à retenir.",
   "depSalAdvOut": "{reason} · sortie le {date} · {mode}",
@@ -20407,6 +20063,16 @@
   "payrollPaymentsMonthOpen": "Calcul non verrouillé : le premier paiement approuvé le verrouille.",
   "payrollPaymentsReopen": "Rouvrir le mois",
   "payrollPaymentsReopened": "Réouverture envoyée au serveur",
+  "payrollPaymentsSendPayslips": "Envoyer les bulletins",
+  "payrollPaymentsSendHint": "WhatsApp s'ouvre sur l'agent, le message déjà écrit : il reste à l'envoyer.",
+  "payrollPaymentsSendProgress": "{opened} sur {total} déjà ouverts dans WhatsApp",
+  "@payrollPaymentsSendProgress": {
+    "placeholders": {
+      "opened": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "payrollPaymentsSendFailed": "WhatsApp n'a pas pu s'ouvrir sur ce poste.",
   "payrollPaymentsPayslips": "Recueil des bulletins",
   "payrollPaymentsOrphanTitle": "Versements à régulariser",
   "payrollPaymentsOrphanHint": "L'argent est sorti, mais le serveur n'a pas enregistré ces versements. Rattachez-les à un paiement en vigueur, ou retirez-les si l'argent n'est pas sorti.",

@@ -9,7 +9,6 @@ import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_read
 import 'package:school_app_flutter/features/payroll/presentation/bloc/payroll_commands.dart';
 import 'package:school_app_flutter/features/payroll/presentation/bloc/payroll_notice.dart';
 import 'package:school_app_flutter/features/payroll/presentation/bloc/payroll_state.dart';
-import 'package:school_app_flutter/features/staff/domain/entities/staff_enums.dart';
 import 'package:school_app_flutter/core/presence/domain/school_day_calendar.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_sync_signals.dart';
 
@@ -116,17 +115,6 @@ class PayrollCubit extends Cubit<PayrollState> {
 
   // ── Navigation ────────────────────────────────────────────────────────
 
-  /// Le mois précédent ou suivant ; jamais au-delà du mois en cours, ni
-  /// avant le premier contrat de l'école.
-  void stepMonth(int direction) {
-    if (direction < 0 && !state.canStepBack) return;
-    final month = PayrollMonth.add(state.month, direction);
-    if (month.compareTo(state.currentMonth) > 0) return;
-    _openMonth(month);
-  }
-
-  void goCurrentMonth() => _openMonth(state.currentMonth);
-
   /// Le mois d'une pastille ou de l'adresse (`?mois=`). Absent ou illisible :
   /// le mois en cours ; ramené entre le premier contrat et le mois en cours.
   void showMonth(String? month) {
@@ -136,17 +124,6 @@ class PayrollCubit extends Cubit<PayrollState> {
     if (wanted.compareTo(current) > 0) wanted = current;
     if (first != null && wanted.compareTo(first) < 0) wanted = first;
     _openMonth(wanted);
-  }
-
-  /// Le mois et les filtres du livre lus dans l'adresse (F5, Précédent) :
-  /// le mois d'abord — il remet le filtre de versement à « tous ».
-  void applyLocation({
-    String? month,
-    StaffContractKind? contract,
-    PayrollPayFilter payFilter = PayrollPayFilter.all,
-  }) {
-    showMonth(month);
-    emit(state.copyWith(contractFilter: () => contract, payFilter: payFilter));
   }
 
   void _openMonth(String month) {
@@ -162,33 +139,11 @@ class PayrollCubit extends Cubit<PayrollState> {
             ? null
             : ([...state.history, view]
                 ..sort((a, b) => b.month.compareTo(a.month))),
-        payFilter: PayrollPayFilter.all,
       ),
     );
   }
 
   // ── Filtres ───────────────────────────────────────────────────────────
-
-  void toggleContract(StaffContractKind? kind) => emit(
-    state.copyWith(
-      contractFilter: () => state.contractFilter == kind ? null : kind,
-    ),
-  );
-
-  void setPayFilter(PayrollPayFilter filter) =>
-      emit(state.copyWith(payFilter: filter));
-
-  void setSearch(String text) {
-    if (text != state.search) emit(state.copyWith(search: text));
-  }
-
-  void resetFilters() => emit(
-    state.copyWith(
-      contractFilter: () => null,
-      payFilter: PayrollPayFilter.all,
-      search: '',
-    ),
-  );
 
   void setAdvanceFilter(PayrollAdvanceFilter filter) =>
       emit(state.copyWith(advanceFilter: filter));

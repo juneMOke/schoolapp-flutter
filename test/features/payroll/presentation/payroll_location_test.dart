@@ -9,11 +9,9 @@ import 'package:school_app_flutter/features/payroll/domain/entities/payroll_sett
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_snapshot.dart';
 import 'package:school_app_flutter/features/payroll/presentation/bloc/payroll_state.dart';
 import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_advances_page.dart';
-import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_page.dart';
 import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_settings_page.dart';
 import 'package:school_app_flutter/features/payroll/presentation/widgets/dialogs/payroll_advance_dialog.dart';
 import 'package:school_app_flutter/features/payroll/presentation/widgets/advances/payroll_advances_location.dart';
-import 'package:school_app_flutter/features/payroll/presentation/widgets/payroll_month_location.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_enums.dart';
 
 import '../../staff/staff_builders.dart';
@@ -63,79 +61,6 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
   }
-
-  group('le livre', () {
-    testWidgets('contrat et versement s\'inscrivent ; F5 les restitue', (
-      tester,
-    ) async {
-      await wide(tester);
-      late GoRouter router;
-      Uri address() => router.routeInformationProvider.value.uri;
-      await pumpPayrollScreen(
-        tester,
-        snapshot: snapshot(),
-        location: '/home/paie?mois=2026-09',
-        child: const PayrollMonthLocation(child: PayrollScreen()),
-        onRouter: (r) => router = r,
-      );
-      await tester.pumpAndSettle();
-
-      await tester.tap(find.text('Permanent').first);
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Non payés').first);
-      await tester.pumpAndSettle();
-
-      final written = address();
-      expect(written.queryParameters, {
-        'mois': '2026-09',
-        'contrat': 'permanent',
-        'versement': 'unpaid',
-      });
-
-      final reopened = await pumpPayrollScreen(
-        tester,
-        snapshot: snapshot(),
-        location: written.toString(),
-        child: const PayrollMonthLocation(child: PayrollScreen()),
-        onRouter: (r) => router = r,
-      );
-      await tester.pumpAndSettle();
-
-      expect(reopened.cubit.state.month, '2026-09');
-      expect(reopened.cubit.state.contractFilter, StaffContractKind.permanent);
-      expect(reopened.cubit.state.payFilter, PayrollPayFilter.unpaid);
-      expect(address().queryParameters, written.queryParameters);
-    });
-  });
-
-  group('la fiche ouverte depuis le livre', () {
-    testWidgets('son adresse garde les filtres du livre : le retour après F5 '
-        'retrouve le même livre', (tester) async {
-      await wide(tester);
-      late GoRouter router;
-      Uri address() => router.routeInformationProvider.value.uri;
-      await pumpPayrollScreen(
-        tester,
-        snapshot: snapshot(),
-        location: '/home/paie?mois=2026-09&versement=unpaid',
-        child: const PayrollMonthLocation(child: PayrollScreen()),
-        onRouter: (r) => router = r,
-      );
-      await tester.pumpAndSettle();
-
-      final eye = find.byTooltip("Ouvrir la fiche de l'agent").first;
-      await tester.ensureVisible(eye);
-      await tester.tap(eye);
-      await tester.pumpAndSettle();
-
-      expect(address().path, startsWith('/home/paie/m-'));
-      expect(address().queryParameters, {
-        'mois': '2026-09',
-        'versement': 'unpaid',
-        'mois-agent': '2026-09',
-      });
-    });
-  });
 
   group('les avances', () {
     testWidgets('le filtre s\'inscrit ; F5 le restitue ; « En cours » est '

@@ -1,12 +1,9 @@
-import 'package:dartz/dartz.dart';
-import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/core/components/documents/eteelo_document_viewer.dart';
 import 'package:school_app_flutter/core/components/documents/printable_document.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
-import 'package:school_app_flutter/core/helpers/phone_number_format.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_enums.dart';
@@ -34,22 +31,19 @@ class PayrollPayslipActions {
 
   AppLocalizations get _l10n => AppLocalizations.of(context)!;
 
-  /// Un agent, ou tout le livre quand [line] est `null` — ce recueil-là
-  /// n'existe qu'en scellé.
-  Future<void> openPdf(PayrollLine? line) async {
+  /// Le bulletin d'un agent : scellé une fois la paie validée, provisoire
+  /// avant.
+  Future<void> openPdf(PayrollLine line) async {
     // Le cubit est pris avant le premier `await` : la page peut se fermer
     // pendant le téléchargement ou l'aperçu.
     final cubit = _cubit;
     final view = cubit.state.view;
     if (view == null || view.lines.isEmpty) return;
     final sealed = view.phase.isLocked;
-    final name = line == null
-        ? _l10n.payrollPayslipsFileName(view.month)
-        : '${_l10n.payrollPayslipFileName(view.month)}-${line.staffMemberId}';
+    final name =
+        '${_l10n.payrollPayslipFileName(view.month)}-${line.staffMemberId}';
     if (!sealed) {
-      // Le recueil du mois n'existe qu'en scellé ; un brouillon se lit agent
-      // par agent (P8).
-      if (line != null) await openPreview(line);
+      await openPreview(line);
       return;
     }
     // Un bulletin scellé s'émet : le serveur exige `editique.write`.
@@ -59,14 +53,6 @@ class PayrollPayslipActions {
           PayrollNoticeKind.refused,
           rule: PayrollRule.forbidden,
         ),
-      );
-      return;
-    }
-    if (line == null) {
-      await _serverPdf(
-        cubit.commands.monthPayslips(view.month),
-        title: _l10n.payrollPayslipSealed,
-        fileName: '$name.pdf',
       );
       return;
     }
@@ -174,51 +160,10 @@ class PayrollPayslipActions {
   static const String _alreadyValidated = 'PAYROLL_ALREADY_VALIDATED';
   static const String _notOnPayroll = 'STAFF_NOT_ON_PAYROLL';
 
-  /// L'état de paie du mois validé (A4 paysage), composé par le serveur —
-  /// en ligne seulement (T16).
-  Future<void> openStatement() async {
-    final view = _state.view;
-    if (view == null || !view.phase.isLocked) return;
-    await _serverPdf(
-      _cubit.commands.statement(view.month),
-      title: _l10n.payrollStatementPrint,
-      fileName: '${_l10n.payrollStatementFileName(view.month)}.pdf',
-    );
-  }
-
-  /// Un PDF composé par le serveur : la visionneuse, ou l'annonce de ce qui
-  /// l'empêche (hors ligne, refus).
-  Future<void> _serverPdf(
-    Future<Either<Failure, Uint8List>> request, {
-    required String title,
-    required String fileName,
-  }) async {
-    final cubit = _cubit;
-    final result = await request;
-    if (!context.mounted || cubit.isClosed) return;
-    await result.fold(
-      (failure) async => cubit.announce(
-        PayrollNotice(switch (failure) {
-          NetworkFailure() => PayrollNoticeKind.offline,
-          TooManyRequestsFailure() => PayrollNoticeKind.renderBusy,
-          _ => PayrollNoticeKind.downloadFailed,
-        }),
-      ),
-      (bytes) => showEteeloDocumentViewer(
-        context,
-        title: title,
-        document: PrintableDocument(bytes: bytes, fileName: fileName),
-      ),
-    );
-  }
-
   /// Le numéro WhatsApp d'un agent : celui du profil de paie, sinon celui de
   /// sa fiche.
-  String? phoneOf(String staffMemberId) {
-    final payout = _state.snapshot.profiles[staffMemberId]?.payoutPhone;
-    final phone = payout ?? _state.snapshot.member(staffMemberId)?.phoneNumber;
-    return phone == null || !PhoneNumberFormat.isValid(phone) ? null : phone;
-  }
+  String? phoneOf(String staffMemberId) =>
+      PayrollWhatsappMessage.phoneOf(_state.snapshot, staffMemberId);
 
   /// Ouvre WhatsApp sur le message prérempli ; la trace reste sur la tablette
   /// (A6) — ouvrir n'est pas envoyer.

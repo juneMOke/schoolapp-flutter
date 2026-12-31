@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:school_app_flutter/core/helpers/phone_number_format.dart';
+import 'package:school_app_flutter/features/payroll/presentation/helpers/payroll_whatsapp_message.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_enums.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_agent_situation.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_month_view.dart';
@@ -42,12 +42,8 @@ class PayrollDashboardAgentsState extends Equatable {
 
   /// Le numéro du profil de paie, sinon celui de la fiche ; `null` s'il n'est
   /// pas complet.
-  String? phoneOf(String staffMemberId) {
-    final phone =
-        snapshot?.profiles[staffMemberId]?.payoutPhone ??
-        member(staffMemberId)?.phoneNumber;
-    return phone == null || !PhoneNumberFormat.isValid(phone) ? null : phone;
-  }
+  String? phoneOf(String staffMemberId) =>
+      PayrollWhatsappMessage.phoneOf(snapshot, staffMemberId);
 
   /// Comment une avance a été versée.
   PayoutMode? payoutOf(String advanceId) {

@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:school_app_flutter/core/components/motion/et_motion.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
-import 'package:school_app_flutter/features/payroll/presentation/helpers/payroll_agent_navigation.dart';
-import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_agent_page.dart';
 import 'package:school_app_flutter/core/constants/menu_constants.dart';
 import 'package:school_app_flutter/core/navigation/route_exit_guard.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/context/hr_agent_intent.dart';
@@ -13,8 +11,7 @@ import 'package:school_app_flutter/features/hr_presence/presentation/widgets/hr_
 import 'package:school_app_flutter/router/app_routes_names.dart';
 
 /// La fiche d'un agent, enfant de l'écran de la coquille qui l'a ouverte :
-/// `/home/{sousMenu}/{agentId}` — sa fiche du personnel sous RH · Personnel,
-/// sa situation de paie sous RH · Paie ▸ Paie. Une adresse rechargée rebâtit la coquille
+/// `/home/{sousMenu}/{agentId}` — sa fiche du personnel sous RH · Personnel. Une adresse rechargée rebâtit la coquille
 /// (même clé de page) et pose la fiche par-dessus ; Retour rend l'écran.
 abstract final class HrAgentRoutes {
   /// Les écrans qui ouvrent une fiche d'agent — les autres sous-menus n'ont
@@ -22,7 +19,6 @@ abstract final class HrAgentRoutes {
   static const subMenuIds = {
     MenuConstants.hrPersonnelDashboardId,
     MenuConstants.hrPersonnelFileId,
-    ...PayrollAgentNavigation.origins,
   };
 
   /// Les écrans de RH · Présences qui avaient une page d'agent : c'est
@@ -78,25 +74,6 @@ abstract final class HrAgentRoutes {
     pageBuilder: (context, state) {
       final extra = state.extra;
       final onClosed = extra is HrAgentIntent ? extra.onClosed : null;
-      final subMenuId = state.pathParameters['subMenuId'];
-      if (PayrollAgentNavigation.origins.contains(subMenuId)) {
-        final query = state.uri.queryParameters;
-        return MaterialPage<void>(
-          key: state.pageKey,
-          child: PayrollAgentPage(
-            args: (
-              agentId: state.pathParameters['agentId'] ?? '',
-              month: query[HrAgentAddress.monthParam],
-              shownMonth: query[HrAgentAddress.shownMonthParam],
-              payslip:
-                  query[HrAgentAddress.viewParam] ==
-                  HrAgentAddress.payslipValue,
-            ),
-            onClosed: onClosed,
-            shellSubMenuId: subMenuId!,
-          ),
-        );
-      }
       return _staffPage(
         state,
         HrAgentRoutePage(

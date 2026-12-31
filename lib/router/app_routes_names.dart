@@ -25,11 +25,41 @@ class AppRoutesNames {
   static String? legacyHrShellRedirect(Uri uri) {
     final segments = uri.pathSegments;
     if (segments.length < 2 || '/${segments.first}' != homePath) return null;
+    final payroll = _legacyPayrollRedirect(uri);
+    if (payroll != null) return payroll;
     final target = MenuConstants.legacyHrSubMenuRedirects[segments[1]];
     if (target == null) return null;
     final path = [segments.first, target, ...segments.skip(2)].join('/');
     return uri.replace(path: '/$path').toString();
   }
+
+  /// L'ancien livre du mois : `/home/paie?mois=…` mène à Paiements sur ce
+  /// mois ; la fiche d'un agent posée sur lui ou sur le tableau de bord,
+  /// `/home/paie/{agentId}?mois-agent=…`, à son dossier.
+  static String? _legacyPayrollRedirect(Uri uri) {
+    final segments = uri.pathSegments;
+    final agent = segments.length > 2 ? segments[2] : null;
+    final legacy = segments[1] == MenuConstants.hrPayrollLegacyId;
+    if (!legacy &&
+        (agent == null || segments[1] != MenuConstants.hrPayrollDashboardId)) {
+      return null;
+    }
+    final query = uri.queryParameters;
+    final month =
+        (agent == null ? null : query[_legacyAgentMonthParam]) ??
+        query[hrPayrollMonthParam];
+    final kept = {hrPayrollAgentParam: ?agent, hrPayrollMonthParam: ?month};
+    return Uri(
+      path: homeSubMenuPath(
+        agent == null
+            ? MenuConstants.hrPayrollPaymentsId
+            : MenuConstants.hrPayrollRecordsId,
+      ),
+      queryParameters: kept.isEmpty ? null : kept,
+    ).toString();
+  }
+
+  static const String _legacyAgentMonthParam = 'mois-agent';
 
   static String homeSubMenuPath(String? subMenuId) =>
       subMenuId == null ||
@@ -235,8 +265,6 @@ class AppRoutesNames {
   }) => '${homeSubMenuPath(subMenuId)}/${Uri.encodeComponent(agentId)}';
   static const String hrPayrollDashboard =
       '/${MenuConstants.hrPayrollMenuId}/${MenuConstants.hrPayrollDashboardId}';
-  static const String hrPayroll =
-      '/${MenuConstants.hrPayrollMenuId}/${MenuConstants.hrPayrollId}';
   static const String hrPayrollAdvances =
       '/${MenuConstants.hrPayrollMenuId}/${MenuConstants.hrPayrollAdvancesId}';
   static const String hrPayrollPayments =

@@ -2,12 +2,22 @@ import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/core/helpers/phone_number_format.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_line.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_settlement.dart';
+import 'package:school_app_flutter/features/payroll/domain/entities/payroll_snapshot.dart';
 import 'package:school_app_flutter/features/payroll/presentation/helpers/payroll_labels.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Le bulletin d'un agent, préparé pour WhatsApp : la personne relit et
 /// envoie elle-même.
 abstract final class PayrollWhatsappMessage {
+  /// Le numéro d'un agent : celui du profil de paie, sinon celui de sa fiche ;
+  /// `null` s'il n'est pas complet.
+  static String? phoneOf(PayrollSnapshot? snapshot, String staffMemberId) {
+    final phone =
+        snapshot?.profiles[staffMemberId]?.payoutPhone ??
+        snapshot?.member(staffMemberId)?.phoneNumber;
+    return phone == null || !PhoneNumberFormat.isValid(phone) ? null : phone;
+  }
+
   static Uri uri({required String phone, required String text}) => Uri.https(
     AppConstants.whatsappHost,
     '/${PhoneNumberFormat.canonicalE164(phone).replaceAll('+', '')}',

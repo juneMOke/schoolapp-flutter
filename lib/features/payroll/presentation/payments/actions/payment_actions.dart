@@ -8,6 +8,7 @@ import 'package:school_app_flutter/core/offline/network_status_cubit.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payments/payroll_payment.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_enums.dart';
+import 'package:school_app_flutter/features/payroll/domain/entities/payroll_month_view.dart';
 import 'package:school_app_flutter/features/payroll/domain/services/payments/payroll_cash_forecast.dart';
 import 'package:school_app_flutter/features/payroll/domain/services/payments/payroll_payment_entry.dart';
 import 'package:school_app_flutter/features/payroll/domain/services/payments/payroll_payment_policy.dart';
@@ -15,6 +16,7 @@ import 'package:school_app_flutter/features/payroll/domain/services/payments/pay
 import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_payment_use_cases.dart';
 import 'package:school_app_flutter/features/payroll/presentation/helpers/payroll_local_write.dart';
 import 'package:school_app_flutter/features/payroll/presentation/payments/actions/payment_documents.dart';
+import 'package:school_app_flutter/features/payroll/presentation/payments/actions/payment_payslips.dart';
 import 'package:school_app_flutter/features/payroll/presentation/payments/bloc/payroll_payment_outcome.dart';
 import 'package:school_app_flutter/features/payroll/presentation/payments/bloc/payroll_payments_cubit.dart';
 import 'package:school_app_flutter/features/payroll/presentation/payments/helpers/payroll_payment_labels.dart';
@@ -39,6 +41,23 @@ class PaymentActions {
   AppLocalizations get _l10n => AppLocalizations.of(context)!;
 
   PaymentDocuments get documents => PaymentDocuments(context, cubit);
+
+  PaymentPayslips get payslips => PaymentPayslips(context, cubit);
+
+  /// L'économe a lu les retenues refusées du mois : elles disparaissent.
+  Future<void> dismissRefusedDeductions(PayrollMonthView view) async {
+    final deductions = cubit.month.deductions;
+    if (deductions == null) return;
+    for (final entry in view.deductionIssues.refused) {
+      final notice = await deductions.dismiss(view.month, entry);
+      if (notice == null) continue;
+      if (context.mounted) {
+        AppSnackBar.showError(context, _l10n.payrollPaymentsFailed);
+      }
+      break;
+    }
+    if (!cubit.isClosed) await cubit.refresh();
+  }
 
   PayrollPaymentContext get paymentContext => cubit.state.contextFor(
     PaymentAccess.of(context),

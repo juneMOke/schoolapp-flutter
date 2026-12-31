@@ -376,7 +376,7 @@ class MenuFactory {
   }
 
   /// RH · Paie — posé après RH · Présences, dont il lit le Pointage clos :
-  /// le tableau de bord, la paie, les dossiers, les avances et prêts, les arriérés, puis le
+  /// le tableau de bord, les paiements, les dossiers, les avances et prêts, les arriérés, puis le
   /// barème.
   static MenuItem _createHrPayrollMenu(AppLocalizations l10n) {
     return MenuItem(
@@ -393,11 +393,6 @@ class MenuFactory {
           id: MenuConstants.hrPayrollPaymentsId,
           title: l10n.subMenuPayrollPayments,
           route: AppRoutesNames.hrPayrollPayments,
-        ),
-        SubMenuItem(
-          id: MenuConstants.hrPayrollId,
-          title: l10n.subMenuPayroll,
-          route: AppRoutesNames.hrPayroll,
         ),
         SubMenuItem(
           id: MenuConstants.hrPayrollRecordsId,

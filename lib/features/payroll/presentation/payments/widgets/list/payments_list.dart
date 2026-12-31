@@ -11,6 +11,7 @@ import 'package:school_app_flutter/features/payroll/presentation/payments/bloc/p
 import 'package:school_app_flutter/features/payroll/presentation/payments/helpers/payroll_payment_labels.dart';
 import 'package:school_app_flutter/features/payroll/presentation/payments/widgets/dialogs/payment_received_popin.dart';
 import 'package:school_app_flutter/features/payroll/presentation/payments/widgets/list/payments_filters.dart';
+import 'package:school_app_flutter/features/payroll/presentation/payments/widgets/list/payments_month_notices.dart';
 import 'package:school_app_flutter/features/payroll/presentation/payments/widgets/list/payments_month_tools.dart';
 import 'package:school_app_flutter/features/payroll/presentation/payments/widgets/list/payments_received_table.dart';
 import 'package:school_app_flutter/features/payroll/presentation/payments/widgets/list/payments_regularize_band.dart';
@@ -64,6 +65,15 @@ class PaymentsList extends StatelessWidget {
               onReattach: rights.canWrite ? actions.reattach : null,
               onRemove: rights.canWrite ? actions.remove : null,
             ),
+          if (view != null && PaymentsMonthNotices.shows(view))
+            PaymentsMonthNotices(
+              view: view,
+              snapshot: state.snapshot,
+              nameOf: state.nameOf,
+              onDismissRefused: rights.canWrite
+                  ? () => actions.dismissRefusedDeductions(view)
+                  : null,
+            ),
           if (view != null)
             PaymentsMonthTools(
               view: view,
@@ -71,6 +81,7 @@ class PaymentsList extends StatelessWidget {
               onReopen: onReopen,
               onStatement: () => actions.documents.statement(view.month),
               onPayslips: () => actions.documents.payslips(view.month),
+              onSendPayslips: actions.payslips.open,
             ),
           PaymentsFilters(
             state: state,

@@ -13856,12 +13856,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get subMenuPayroll => 'Paie';
-
-  @override
-  String get payrollTabLedger => 'Livre de paie';
-
-  @override
   String get payrollArrearsTitle => 'Arriérés de salaire';
 
   @override
@@ -13956,9 +13950,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get payrollArrearsBannerAction => 'Traiter les arriérés';
-
-  @override
   String get payrollStatementPrint => 'Imprimer l\'état de paie';
 
   @override
@@ -13991,71 +13982,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get payrollPhasePaid => 'Versée';
 
   @override
-  String get payrollCircuitPrepared => 'Préparée';
-
-  @override
-  String get payrollCircuitSubmitted => 'Soumise';
-
-  @override
-  String get payrollCircuitValidated => 'Validée';
-
-  @override
-  String get payrollCircuitPaid => 'Versée';
-
-  @override
-  String get payrollBarDraftWrite =>
-      'Préparez la paie puis soumettez-la à la direction.';
-
-  @override
-  String get payrollBarDraftRead => 'Paie en préparation par l\'économe.';
-
-  @override
-  String get payrollBarSubmittedManage => 'La paie attend votre validation.';
-
-  @override
-  String get payrollBarSubmittedWrite =>
-      'En attente de validation par la direction.';
-
-  @override
-  String payrollBarValidated(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Paie verrouillée · $count versements restants',
-      one: 'Paie verrouillée · 1 versement restant',
-      zero: 'Paie verrouillée',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get payrollBarPaid => 'Tous les salaires sont versés.';
-
-  @override
-  String get payrollBarInFlight =>
-      'Le geste partira à la prochaine synchronisation ; la paie change d\'état à sa confirmation par le serveur.';
-
-  @override
-  String get payrollActionSubmit => 'Soumettre à la direction';
-
-  @override
-  String get payrollActionReturn => 'Renvoyer';
-
-  @override
-  String get payrollActionValidate => 'Valider et verrouiller';
-
-  @override
-  String get payrollActionReopen => 'Rouvrir';
-
-  @override
-  String get payrollActionDiffuse => 'Diffuser les bulletins';
-
-  @override
-  String payrollReturnedBanner(String reason) {
-    return 'Renvoyée par la direction : « $reason »';
-  }
-
-  @override
   String get payrollBlockerPrevious =>
       'La paie du mois précédent doit d\'abord être validée.';
 
@@ -14069,104 +13995,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un salaire a déjà été versé : la paie ne se rouvre plus.';
 
   @override
-  String payrollAttendanceUnverifiable(String month) {
-    return 'Clôture du pointage de $month non vérifiable hors ligne : le serveur tranchera.';
-  }
-
-  @override
-  String get payrollKpiGross => 'Masse brute';
-
-  @override
-  String payrollKpiAgents(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count agents',
-      one: '1 agent',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get payrollKpiAdvances => 'Avances déduites';
-
-  @override
-  String payrollKpiAdvancesDetail(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count échéances',
-      one: '1 échéance',
-      zero: 'Aucune échéance',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String payrollKpiNetToPay(String toPay, String deferred) {
-    return 'À verser $toPay · $deferred en arriéré';
-  }
-
-  @override
-  String get payrollKpiNet => 'Net à payer';
-
-  @override
-  String payrollKpiPaid(int paid, int total) {
-    return 'Versé $paid / $total';
-  }
-
-  @override
-  String payrollAttendanceSignalDeducted(
-    String month,
-    int absences,
-    int lates,
-  ) {
-    return 'Pointage de $month : $absences absences non justifiées et $lates retards — les absences non justifiées sont retenues au prorata des jours ouvrés.';
-  }
-
-  @override
-  String payrollAttendanceSignal(String month, int absences, int lates) {
-    return 'Pointage de $month : $absences absences non justifiées et $lates retards — affichés à titre indicatif, aucune retenue.';
-  }
-
-  @override
-  String payrollAttendanceSignalOpen(String month) {
-    return 'Le pointage de $month n\'est pas encore clos : absences et heures compteront à sa clôture.';
-  }
-
-  @override
   String get payrollColAgent => 'Agent';
 
   @override
-  String get payrollColBase => 'Base';
-
-  @override
-  String get payrollColOvertime => 'H. sup';
-
-  @override
-  String get payrollColAllowance => 'Alloc.';
-
-  @override
-  String payrollLineToPay(String amount) {
-    return 'verser $amount';
-  }
-
-  @override
-  String payrollLineToPayFixed(String amount) {
-    return 'verser $amount · fixe';
-  }
-
-  @override
-  String get payrollColDeductions => 'Retenues';
-
-  @override
-  String get payrollColAdvance => 'Avance';
-
-  @override
   String get payrollColNet => 'Net';
-
-  @override
-  String get payrollColAttendance => 'Pointage';
 
   @override
   String get payrollColPayout => 'Versement';
@@ -14177,93 +14009,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get payrollNotApplicable => 'n/a';
-
-  @override
-  String payrollCarried(String amount) {
-    return 'report $amount';
-  }
-
-  @override
-  String payrollSignalAbsences(int count) {
-    return '$count abs';
-  }
-
-  @override
-  String payrollSignalLates(int count) {
-    return '$count ret';
-  }
-
-  @override
-  String get payrollSignalNone => 'RAS';
-
-  @override
-  String get payrollSignalHint => 'Pointage du mois';
-
-  @override
-  String get payrollPayAfterValidation => 'Après validation';
-
-  @override
-  String get payrollPay => 'Verser';
-
-  @override
   String get payrollToPay => 'À verser';
-
-  @override
-  String get payrollNothingToPay => 'Rien à verser';
 
   @override
   String get payrollFilterAll => 'Tous';
 
   @override
-  String get payrollFilterUnpaid => 'Non payés';
-
-  @override
-  String get payrollFilterPartial => 'Partiels';
-
-  @override
-  String get payrollFilterSettled => 'Soldés';
-
-  @override
   String get payrollSearchHint => 'Rechercher un agent';
-
-  @override
-  String payrollZeroHours(String month, String names) {
-    return 'Vacataires à 0 h en $month : $names. Vérifiez le pointage avant de soumettre.';
-  }
-
-  @override
-  String payrollWithoutContract(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          '$count agents sans contrat — posez leur contrat dans le fichier du personnel.',
-      one:
-          '1 agent sans contrat — posez son contrat dans le fichier du personnel.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get payrollOpenStaffFile => 'Ouvrir le fichier du personnel';
-
-  @override
-  String get payrollRegularizeTitle => 'Versements à régulariser';
-
-  @override
-  String get payrollRegularizeHint =>
-      'L\'argent est sorti, mais le serveur a refusé de l\'enregistrer. Rien n\'est effacé : traitez chaque ligne avec la direction.';
-
-  @override
-  String payrollRegularizeRow(
-    String name,
-    String amount,
-    String month,
-    String reason,
-  ) {
-    return '$name · $amount · $month — $reason';
-  }
 
   @override
   String get payrollRefusedReopened => 'paie rouverte depuis';
@@ -14292,99 +14044,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get payrollReasonLabel => 'Motif *';
 
   @override
-  String payrollPayoutEyebrow(String month) {
-    return 'Politique de versement · $month';
-  }
-
-  @override
-  String get payrollPayoutTitle => 'Quelle part du net verser ce mois ?';
-
-  @override
-  String payrollPayoutRate(int rate) {
-    return '$rate %';
-  }
-
-  @override
-  String get payrollPayoutOther => 'Autre taux (0 à 100)';
-
-  @override
-  String get payrollPayoutReason => 'Motif';
-
-  @override
-  String get payrollPayoutDue => 'Net dû';
-
-  @override
-  String get payrollPayoutToPay => 'À verser';
-
-  @override
-  String get payrollPayoutDeferred => 'En arriéré';
-
-  @override
-  String get payrollPayoutFixedKept =>
-      'Les agents à montant fixe gardent leur montant.';
-
-  @override
-  String payrollPayoutApply(int rate) {
-    return 'Appliquer $rate %';
-  }
-
-  @override
-  String payrollPayoutBarActive(int rate, int reduced) {
-    String _temp0 = intl.Intl.pluralLogic(
-      reduced,
-      locale: localeName,
-      other:
-          'Ce mois, l\'école verse $rate % du net · $reduced agents en versement réduit',
-      one:
-          'Ce mois, l\'école verse $rate % du net · 1 agent en versement réduit',
-      zero: 'Ce mois, l\'école verse $rate % du net',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String payrollPayoutBarDetail(String toPay, String due, String deferred) {
-    return 'À verser $toPay sur $due dus · $deferred deviendront des arriérés à la validation';
-  }
-
-  @override
-  String payrollPayoutBarReason(String reason) {
-    return '« $reason »';
-  }
-
-  @override
-  String get payrollPayoutBarFull => 'Versement intégral du net';
-
-  @override
-  String get payrollPayoutBarEdit => 'Modifier le taux';
-
-  @override
-  String get payrollPayoutBarSet => 'Fixer un taux de versement';
-
-  @override
-  String get payrollConfirmFixedDeductions =>
-      'Retenues (absences, IPR/CNSS, PC/E)';
-
-  @override
-  String payrollConfirmToPay(int rate) {
-    return 'À verser ce mois ($rate %)';
-  }
-
-  @override
-  String get payrollConfirmDeferred => 'Inscrit en arriéré';
-
-  @override
-  String payrollConfirmDeferredWarning(String amount, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count agents',
-      one: '1 agent',
-    );
-    return '$amount seront inscrits comme arriérés dus à $_temp0.';
-  }
-
-  @override
   String get payrollAdvanceRequestEyebrow => 'Nouvelle demande de dépense';
 
   @override
@@ -14401,18 +14060,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get payrollAdvanceCircuitOpen => 'Ouvrir les validations';
-
-  @override
-  String get payrollAdvanceCircuitVia => 'via Dépenses';
-
-  @override
-  String get payrollAdvanceCircuitToApprove => 'À valider';
-
-  @override
-  String get payrollAdvanceCircuitToPay => 'À décaisser';
-
-  @override
-  String get payrollPayoutOtherInvalid => 'Un taux de 0 à 100.';
 
   @override
   String get payrollVarsTitle => 'Éléments variables';
@@ -14477,62 +14124,8 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String payrollSubmitTitle(String month) {
-    return 'Soumettre la paie de $month ?';
-  }
-
-  @override
-  String payrollValidateTitle(String month) {
-    return 'Valider et verrouiller la paie de $month ?';
-  }
-
-  @override
-  String get payrollValidateWarning =>
-      'Plus aucun montant ne pourra changer. Le serveur recalcule : s\'il trouve d\'autres chiffres, rien n\'est validé.';
-
-  @override
-  String get payrollSubmitOffline =>
-      'Hors ligne, la direction la verra après la synchronisation.';
-
-  @override
-  String get payrollReturnTitle => 'Renvoyer la paie à l\'économe';
-
-  @override
-  String payrollReopenTitle(String month) {
-    return 'Rouvrir la paie de $month';
-  }
-
-  @override
-  String get payrollReopenHint =>
-      'Les montants redeviennent modifiables ; les bulletins déjà scellés seront remplacés à la revalidation.';
-
-  @override
-  String get payrollStaleTitle => 'Le serveur a trouvé d\'autres chiffres';
-
-  @override
-  String get payrollStaleBody =>
-      'Rien n\'a été enregistré. Les montants ont changé depuis cet écran : un autre poste, un contrat corrigé, un pointage clos.';
-
-  @override
-  String get payrollStaleSeen => 'Vu sur cette tablette';
-
-  @override
-  String get payrollStaleServer => 'Calculé par le serveur';
-
-  @override
-  String payrollStaleMembers(String names) {
-    return 'Agents qui diffèrent : $names';
-  }
-
-  @override
-  String get payrollStaleRefresh => 'Synchroniser puis revoir';
-
-  @override
   String get payrollStaleBanner =>
       'La dernière soumission ou validation a été refusée : les chiffres ont changé.';
-
-  @override
-  String get payrollStaleOpen => 'Comparer';
 
   @override
   String payrollGestureRefused(String reason) {
@@ -14580,24 +14173,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get payrollPayAbovePlan =>
       'Au-delà de la part décidée ce mois : la direction avait prévu moins.';
-
-  @override
-  String payrollSettledCount(int count) {
-    return 'Soldé · $count versements';
-  }
-
-  @override
-  String payrollPartialLeft(String amount) {
-    return 'Partiel · reste $amount';
-  }
-
-  @override
-  String payrollDeferredLeft(String amount) {
-    return 'Différé · arriéré $amount';
-  }
-
-  @override
-  String get payrollPayTitle => 'Verser le salaire';
 
   @override
   String get payrollPayNet => 'Net à verser';
@@ -14735,16 +14310,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get payrollAdvanceColStatus => 'Statut';
-
-  @override
-  String payrollAdvanceDeducted(String amount) {
-    return 'Déduit $amount';
-  }
-
-  @override
-  String payrollAdvanceRemaining(String amount) {
-    return 'Reste $amount';
-  }
 
   @override
   String payrollAdvanceStatusInstallment(int rank, int count) {
@@ -14901,9 +14466,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get payrollPayslipWhatsapp => 'Envoyer par WhatsApp';
 
   @override
-  String get payrollPayslipAll => 'Tous les bulletins (PDF)';
-
-  @override
   String payrollPayslipOpenedWhatsapp(String date) {
     return 'Ouvert dans WhatsApp le $date';
   }
@@ -14933,27 +14495,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get payrollEmptyStaff => 'Aucun agent à payer';
-
-  @override
-  String get payrollEmptyStaffHint =>
-      'Le livre se remplit avec les contrats du fichier du personnel.';
-
-  @override
-  String get payrollEmptyMonth => 'Aucune paie pour ce mois';
-
-  @override
-  String get payrollEmptyFilter => 'Aucun agent dans ce filtre';
-
-  @override
-  String get payrollEmptyAllPaid =>
-      'Tous les salaires de ce filtre sont versés';
-
-  @override
   String get payrollShowAll => 'Tout afficher';
-
-  @override
-  String get payrollCurrentMonth => 'Mois en cours';
 
   @override
   String get payrollNotYetSynced =>
@@ -15136,19 +14678,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get payrollPayslipSealed => 'Bulletin scellé';
 
   @override
-  String get payrollAwaitingFrozen =>
-      'Paie validée : ses montants figés arrivent à la prochaine synchronisation. Aucun versement avant.';
-
-  @override
   String get payrollAdvanceNeedAgent => 'Choisissez l\'agent.';
 
   @override
   String get payrollAdvanceNeedReason => 'Choisissez le motif.';
-
-  @override
-  String payrollTotalIn(String currency) {
-    return 'Total · $currency';
-  }
 
   @override
   String get payrollRuleLaterLocked =>
@@ -22309,16 +21842,16 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Retenues sur le salaire de $count agents dans le Livre de paie',
-      one: 'Retenues sur le salaire de 1 agent dans le Livre de paie',
-      zero: 'Aucune retenue dans le Livre de paie',
+      other: 'Retenues sur le salaire de $count agents dans la paie',
+      one: 'Retenues sur le salaire de 1 agent dans la paie',
+      zero: 'Aucune retenue dans la paie',
     );
     return '$_temp0';
   }
 
   @override
   String get hrPresRecapDialogAbsencesOff =>
-      'Signalées dans le Livre de paie, sans retenue';
+      'Signalées dans la paie, sans retenue';
 
   @override
   String get hrPresRecapDialogAbsencesPlain =>
@@ -22698,7 +22231,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get accueilModuleHrPayrollDescription =>
-      'Le livre du mois, les avances et prêts, les arriérés et le barème.';
+      'Les paiements, les dossiers des salariés, les avances et prêts, les arriérés et le barème.';
 
   @override
   String get subMenuPayrollAdvances => 'Avances & prêts';
@@ -22892,20 +22425,6 @@ class AppLocalizationsFr extends AppLocalizations {
     });
     return '$_temp0';
   }
-
-  @override
-  String payrollNoticesMore(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count autres points',
-      one: '1 autre point',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get payrollNoticesLess => 'Masquer';
 
   @override
   String get payrollDashErrorServerTitle => 'Le serveur n\'a pas répondu';
@@ -24392,9 +23911,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get hrPresenceSheetUnsentConfirm => 'Télécharger quand même';
 
   @override
-  String get payrollAgentTitle => 'Fiche de l\'agent';
-
-  @override
   String get payrollAgentEyebrow => 'Situation de paie';
 
   @override
@@ -24402,11 +23918,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get payrollAgentNext => 'Agent suivant';
-
-  @override
-  String payrollAgentUsualPayout(String detail) {
-    return 'Versement habituel · $detail';
-  }
 
   @override
   String get payrollAgentPayoutCash => 'Espèces · caisse';
@@ -24430,9 +23941,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get payrollAgentOwedNone => 'Aucun arriéré';
-
-  @override
-  String get payrollAgentLoans => 'Prêts & avances en cours';
 
   @override
   String get payrollAgentLoansHint => 'À retenir sur les paies à venir';
@@ -24465,22 +23973,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String payrollAgentMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Fiches de paie · $count mois',
-      one: 'Fiches de paie · 1 mois',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String payrollAgentMonthPaid(String amount) {
-    return 'perçu $amount';
-  }
-
-  @override
   String get payrollSettlementUnpaid => 'Non payé';
 
   @override
@@ -24503,13 +23995,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'L\'agent figurera dans la paie du mois dès que son contrat sera enregistré au Fichier du personnel.';
 
   @override
-  String get payrollLedgerOpenAgent => 'Ouvrir la fiche de l\'agent';
-
-  @override
   String get payrollAgentPanelEyebrow => 'Fiche de paie';
-
-  @override
-  String get payrollAgentSegmentCalc => 'Détail du calcul';
 
   @override
   String get payrollAgentSegmentPayslip => 'Bulletin';
@@ -24607,15 +24093,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les versements seront possibles après validation.';
 
   @override
-  String get payrollKpiSchoolDeductions => 'Retenues école';
-
-  @override
-  String get payrollKpiSchoolDeductionsDetail => 'Absences · IPR/CNSS · PC/E';
-
-  @override
-  String get payrollKpiLoans => 'Avances & prêts';
-
-  @override
   String get payrollAgentLoansTitle => 'Prêts & avances';
 
   @override
@@ -24624,11 +24101,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String payrollAgentAdvanceLoan(int count) {
     return 'Prêt · $count mois';
-  }
-
-  @override
-  String payrollAgentNextInstallment(String amount, String month) {
-    return 'Prochaine retenue : $amount sur la paie de $month';
   }
 
   @override
@@ -24645,13 +24117,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get payrollAgentArrearPriority => 'à solder en priorité';
-
-  @override
-  String get payrollAgentArrearsEmpty =>
-      'Aucun arriéré : aucun mois passé n\'est en retard.';
-
-  @override
-  String get payrollAgentArrearsSettle => 'Régler les arriérés';
 
   @override
   String payrollAgentTotalsTitle(String year) {
@@ -24691,32 +24156,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get payrollAgentTotalsNet => 'Net dû';
 
   @override
-  String payrollAgentNextInstallmentCarried(
-    String amount,
-    String month,
-    String carried,
-  ) {
-    return 'Prochaine retenue : $amount sur la paie de $month · $carried reportés';
-  }
-
-  @override
   String get payrollAgentArrearsDetail => 'Voir le détail';
-
-  @override
-  String get payrollBarDraftWriteDetail =>
-      'Touchez un agent pour ouvrir sa fiche ; le crayon de sa ligne ouvre directement ses éléments variables du mois.';
-
-  @override
-  String get payrollBarSubmittedManageDetail =>
-      'Vérifiez le livre, puis validez-la, ou renvoyez-la à l\'économe avec un motif.';
-
-  @override
-  String get payrollBarValidatedDetail =>
-      'Les montants sont figés : versez chaque agent depuis sa ligne, puis diffusez les bulletins.';
-
-  @override
-  String get payrollPayoutBarFullDetail =>
-      'Si la trésorerie ne permet pas de tout payer, fixez un taux pour le mois, ou un montant fixe dans le profil de paie d\'un agent.';
 
   @override
   String get payrollDebtIntro =>
@@ -25790,11 +25230,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String payrollArrearsBannerDetail(String months) {
-    return 'Reste à payer sur $months. Un arriéré se règle sur son mois d\'origine, depuis le registre des arriérés.';
-  }
-
-  @override
   String get payrollPayslipProvisionalBanner =>
       'Provisoire — paie non encore validée par la direction';
 
@@ -26105,18 +25540,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get payrollDeductionRefusedDismiss => 'J\'ai lu';
 
   @override
-  String get payrollDeductionTrimmedShort => 'Retenue rognée';
-
-  @override
   String get payrollAgentTotalsCustom => 'Retenues de l\'école';
-
-  @override
-  String get payrollKpiSchoolDeductionsDetailCustom =>
-      'Absences · IPR/CNSS · PC/E · rubriques';
-
-  @override
-  String get payrollConfirmFixedDeductionsCustom =>
-      'Retenues (absences, IPR/CNSS, PC/E, rubriques)';
 
   @override
   String payrollDeductionForeignNotice(String list) {
@@ -26125,23 +25549,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String payrollDeductionForeignNoticeSubmitted(String list) {
-    return 'Retenues saisies dans une autre devise que la paie : $list. La direction renvoie d\'abord la paie, puis l\'économe corrige.';
+    return 'Retenues saisies dans une autre devise que la paie : $list. La direction refuse d\'abord le paiement, puis l\'économe corrige.';
   }
 
   @override
   String payrollDeductionRefusedNotice(String list) {
     return 'Retenues retirées du calcul : $list.';
-  }
-
-  @override
-  String payrollConfirmTrimmed(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count retenues seront rognées',
-      one: 'Une retenue sera rognée',
-    );
-    return '$_temp0 : le brut n\'a pas suffi.';
   }
 
   @override
@@ -46468,7 +45881,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get depSalSubOrders =>
-      'Un ordre par Livre de paie validé : chaque agent reçoit son net, en une ou plusieurs fois, jusqu\'au solde.';
+      'Un ordre par paie validée : chaque agent reçoit son net, en une ou plusieurs fois, jusqu\'au solde.';
 
   @override
   String get depSalSubFlows =>
@@ -46479,7 +45892,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce que la paie retire de la caisse, et le rapprochement de chaque mois.';
 
   @override
-  String get depSalLedger => 'Livre de paie';
+  String get depSalLedger => 'Paiements';
 
   @override
   String get depSalTabOrders => 'Ordres de paiement';
@@ -46665,17 +46078,17 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get depSalFooter =>
-      'Les montants viennent du Livre de paie et ne se modifient pas ici : une correction passe par un renvoi de la paie, avant validation.';
+      'Les montants viennent de la paie et ne se modifient pas ici : une correction passe par la paie, avant validation.';
 
   @override
   String get depSalEmptyOrders => 'Aucun ordre de paiement';
 
   @override
   String get depSalEmptyOrdersHint =>
-      'Un ordre naît quand la direction valide le Livre de paie dans R.H. · Paie.';
+      'Un ordre naît quand la direction valide un premier paiement du mois dans RH · Paie.';
 
   @override
-  String get depSalOpenPayroll => 'Ouvrir la paie';
+  String get depSalOpenPayroll => 'Ouvrir les paiements';
 
   @override
   String depSalRegularize(int n) {
@@ -46683,9 +46096,9 @@ class AppLocalizationsFr extends AppLocalizations {
       n,
       locale: localeName,
       other:
-          '$n versements refusés par le serveur : l\'argent est sorti, ils restent à régulariser dans le Livre de paie.',
+          '$n versements refusés par le serveur : l\'argent est sorti, ils restent à régulariser dans Paiements.',
       one:
-          '$n versement refusé par le serveur : l\'argent est sorti, il reste à régulariser dans le Livre de paie.',
+          '$n versement refusé par le serveur : l\'argent est sorti, il reste à régulariser dans Paiements.',
     );
     return '$_temp0';
   }
@@ -46703,12 +46116,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String depSalOrderFrom(String date, String name) {
-    return 'Issu du Livre de paie validé le $date par $name';
+    return 'Issu de la paie validée le $date par $name';
   }
 
   @override
   String get depSalOrderIndicative =>
-      'Le Livre de paie n\'est pas encore validé : montants indicatifs, rien à décaisser.';
+      'La paie n\'est pas encore validée : montants indicatifs, rien à décaisser.';
 
   @override
   String depSalOrderPaid(String amount) {
@@ -47096,7 +46509,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get depSalRecGap => 'Écart à vérifier dans le Livre de paie';
+  String get depSalRecGap => 'Écart à vérifier dans la paie';
 
   @override
   String get depSalAdvTitle => 'Flux des avances';
@@ -49928,6 +49341,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get payrollPaymentsReopened => 'Réouverture envoyée au serveur';
+
+  @override
+  String get payrollPaymentsSendPayslips => 'Envoyer les bulletins';
+
+  @override
+  String get payrollPaymentsSendHint =>
+      'WhatsApp s\'ouvre sur l\'agent, le message déjà écrit : il reste à l\'envoyer.';
+
+  @override
+  String payrollPaymentsSendProgress(int opened, int total) {
+    return '$opened sur $total déjà ouverts dans WhatsApp';
+  }
+
+  @override
+  String get payrollPaymentsSendFailed =>
+      'WhatsApp n\'a pas pu s\'ouvrir sur ce poste.';
 
   @override
   String get payrollPaymentsPayslips => 'Recueil des bulletins';

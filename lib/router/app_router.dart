@@ -67,7 +67,6 @@ import 'package:school_app_flutter/features/hr_presence/presentation/pages/hr_pr
 import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_advances_page.dart';
 import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_arrears_page.dart';
 import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_dashboard_page.dart';
-import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_page.dart';
 import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_records_page.dart';
 import 'package:school_app_flutter/features/payroll/presentation/payments/pages/payroll_payments_page.dart';
 import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_settings_page.dart';
@@ -696,7 +695,7 @@ class AppRouter {
       MenuConstants.hrStaffFileLegacyId: AppRoutesNames.hrPersonnelFile,
       MenuConstants.hrStaffAttendanceLegacyId:
           AppRoutesNames.hrPresenceRegister,
-      MenuConstants.hrPayrollId: AppRoutesNames.hrPayroll,
+      MenuConstants.hrPayrollLegacyId: AppRoutesNames.hrPayrollPayments,
       MenuConstants.hrPayrollArrearsId: AppRoutesNames.hrPayrollArrears,
     }.entries)
       GoRoute(
@@ -707,9 +706,11 @@ class AppRouter {
       path: AppRoutesNames.hrPayrollDashboard,
       builder: (context, state) => const PayrollDashboardPage(),
     ),
+    // L'ancien livre du mois : un favori mène à Paiements.
     GoRoute(
-      path: AppRoutesNames.hrPayroll,
-      builder: (context, state) => const PayrollPage(),
+      path:
+          '/${MenuConstants.hrPayrollMenuId}/${MenuConstants.hrPayrollLegacyId}',
+      redirect: (context, state) => AppRoutesNames.hrPayrollPayments,
     ),
     GoRoute(
       path: AppRoutesNames.hrPayrollPayments,

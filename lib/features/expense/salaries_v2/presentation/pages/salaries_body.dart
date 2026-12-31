@@ -56,7 +56,7 @@ class SalariesBody extends StatelessWidget {
           onOpenLatest: open.isEmpty
               ? null
               : () => actions.openOrder(open.first),
-          onLedger: actions.openLedger,
+          onLedger: actions.openPayments,
         ),
         const SizedBox(height: AppSpacing.lg),
         ..._content(context),
@@ -94,7 +94,7 @@ class SalariesBody extends StatelessWidget {
         Material(
           type: MaterialType.transparency,
           child: InkWell(
-            onTap: actions.openLedger,
+            onTap: actions.openPayments,
             borderRadius: AppRadius.brMd,
             child: PayrollTone.alert.notice(
               l10n.depSalRegularize(refused),
@@ -122,7 +122,7 @@ class SalariesBody extends StatelessWidget {
         description: l10n.depSalEmptyOrdersHint,
         primaryAction: EteeloButton.secondary(
           label: l10n.depSalOpenPayroll,
-          onPressed: actions.openLedger,
+          onPressed: actions.openPayments,
           fullWidth: false,
         ),
       ),

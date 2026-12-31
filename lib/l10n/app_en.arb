@@ -7905,8 +7905,6 @@
   "presenceMarkDismiss": "Close",
   "presenceMarkStartTooLate": "Classes start at {latest} at the latest.",
   "@presenceMarkStartTooLate": {"placeholders": {"latest": {"type": "String"}}},
-  "subMenuPayroll": "Payroll",
-  "payrollTabLedger": "Payroll ledger",
   "payrollArrearsTitle": "Salary arrears",
   "payrollArrearsDebt": "Salary debt",
   "payrollArrearsDeferred": "Decided deferral",
@@ -7981,7 +7979,6 @@
       }
     }
   },
-  "payrollArrearsBannerAction": "Handle the arrears",
   "payrollStatementPrint": "Print the payroll statement",
   "payrollStatementFileName": "payroll-statement-{month}",
   "@payrollStatementFileName": {
@@ -7999,123 +7996,18 @@
   "payrollPhaseValidated": "Validated",
   "payrollPhaseReopening": "Reopening sent",
   "payrollPhasePaid": "Paid",
-  "payrollCircuitPrepared": "Prepared",
-  "payrollCircuitSubmitted": "Submitted",
-  "payrollCircuitValidated": "Validated",
-  "payrollCircuitPaid": "Paid",
-  "payrollBarDraftWrite": "Prepare the payroll, then submit it to the head.",
-  "payrollBarDraftRead": "The bursar is preparing the payroll.",
-  "payrollBarSubmittedManage": "The payroll awaits your validation.",
-  "payrollBarSubmittedWrite": "Awaiting validation by the head.",
-  "payrollBarValidated": "{count, plural, =0{Payroll locked} =1{Payroll locked · 1 payment left} other{Payroll locked · {count} payments left}}",
-  "@payrollBarValidated": {"placeholders": {"count": {"type": "int"}}},
-  "payrollBarPaid": "Every salary is paid.",
-  "payrollBarInFlight": "The action leaves at the next sync; the payroll changes state once the server confirms it.",
-  "payrollActionSubmit": "Submit to the head",
-  "payrollActionReturn": "Send back",
-  "payrollActionValidate": "Validate and lock",
-  "payrollActionReopen": "Reopen",
-  "payrollActionDiffuse": "Send the payslips",
-  "payrollReturnedBanner": "Sent back by the head: “{reason}”",
-  "@payrollReturnedBanner": {"placeholders": {"reason": {"type": "String"}}},
   "payrollBlockerPrevious": "The previous month's payroll must be validated first.",
   "payrollBlockerAttendance": "Close the {month} attendance first.",
   "@payrollBlockerAttendance": {"placeholders": {"month": {"type": "String"}}},
   "payrollBlockerDisbursed": "A salary has been paid: the payroll can no longer be reopened.",
-  "payrollAttendanceUnverifiable": "The {month} attendance closing cannot be checked offline: the server will decide.",
-  "@payrollAttendanceUnverifiable": {"placeholders": {"month": {"type": "String"}}},
-  "payrollKpiGross": "Gross payroll",
-  "payrollKpiAgents": "{count, plural, =1{1 staff member} other{{count} staff members}}",
-  "@payrollKpiAgents": {"placeholders": {"count": {"type": "int"}}},
-  "payrollKpiAdvances": "Advances deducted",
-  "payrollKpiAdvancesDetail": "{count, plural, =0{No instalment} =1{1 instalment} other{{count} instalments}}",
-  "@payrollKpiAdvancesDetail": {"placeholders": {"count": {"type": "int"}}},
-  "payrollKpiNetToPay": "To pay {toPay} · {deferred} in arrears",
-  "@payrollKpiNetToPay": {
-    "placeholders": {
-      "toPay": {
-        "type": "String"
-      },
-      "deferred": {
-        "type": "String"
-      }
-    }
-  },
-  "payrollKpiNet": "Net to pay",
-  "payrollKpiPaid": "Paid {paid} / {total}",
-  "@payrollKpiPaid": {"placeholders": {"paid": {"type": "int"}, "total": {"type": "int"}}},
-  "payrollAttendanceSignalDeducted": "Attendance for {month}: {absences} unexcused absences and {lates} late arrivals — unexcused absences are deducted pro rata to the month's working days.",
-  "@payrollAttendanceSignalDeducted": {
-    "placeholders": {
-      "month": {
-        "type": "String"
-      },
-      "absences": {
-        "type": "int"
-      },
-      "lates": {
-        "type": "int"
-      }
-    }
-  },
-  "payrollAttendanceSignal": "{month} attendance: {absences} unexcused absences and {lates} late arrivals — shown for information, never deducted.",
-  "@payrollAttendanceSignal": {"placeholders": {"month": {"type": "String"}, "absences": {"type": "int"}, "lates": {"type": "int"}}},
-  "payrollAttendanceSignalOpen": "{month} attendance is not closed yet: absences and hours will count once it is.",
-  "@payrollAttendanceSignalOpen": {"placeholders": {"month": {"type": "String"}}},
   "payrollColAgent": "Staff member",
-  "payrollColBase": "Base",
-  "payrollColOvertime": "Overtime",
-  "payrollColAllowance": "Allow.",
-  "payrollLineToPay": "pay {amount}",
-  "@payrollLineToPay": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "payrollLineToPayFixed": "pay {amount} · fixed",
-  "@payrollLineToPayFixed": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "payrollColDeductions": "Deductions",
-  "payrollColAdvance": "Advance",
   "payrollColNet": "Net",
-  "payrollColAttendance": "Attendance",
   "payrollColPayout": "Payment",
   "payrollHoursOf": "{hours} h in {month}",
   "@payrollHoursOf": {"placeholders": {"hours": {"type": "String"}, "month": {"type": "String"}}},
-  "payrollNotApplicable": "n/a",
-  "payrollCarried": "carried {amount}",
-  "@payrollCarried": {"placeholders": {"amount": {"type": "String"}}},
-  "payrollSignalAbsences": "{count} abs",
-  "@payrollSignalAbsences": {"placeholders": {"count": {"type": "int"}}},
-  "payrollSignalLates": "{count} late",
-  "@payrollSignalLates": {"placeholders": {"count": {"type": "int"}}},
-  "payrollSignalNone": "OK",
-  "payrollSignalHint": "Attendance of the month",
-  "payrollPayAfterValidation": "After validation",
-  "payrollPay": "Pay",
   "payrollToPay": "To pay",
-  "payrollNothingToPay": "Nothing to pay",
   "payrollFilterAll": "All",
-  "payrollFilterUnpaid": "Unpaid",
-  "payrollFilterPartial": "Partly paid",
-  "payrollFilterSettled": "Settled",
   "payrollSearchHint": "Search a staff member",
-  "payrollZeroHours": "Hourly staff at 0 h in {month}: {names}. Check the attendance before submitting.",
-  "@payrollZeroHours": {"placeholders": {"month": {"type": "String"}, "names": {"type": "String"}}},
-  "payrollWithoutContract": "{count, plural, =1{1 staff member without a contract — add it in the staff file.} other{{count} staff members without a contract — add them in the staff file.}}",
-  "@payrollWithoutContract": {"placeholders": {"count": {"type": "int"}}},
-  "payrollOpenStaffFile": "Open the staff file",
-  "payrollRegularizeTitle": "Payments to settle",
-  "payrollRegularizeHint": "The money left, but the server refused to record it. Nothing is erased: settle each line with the head.",
-  "payrollRegularizeRow": "{name} · {amount} · {month} — {reason}",
-  "@payrollRegularizeRow": {"placeholders": {"name": {"type": "String"}, "amount": {"type": "String"}, "month": {"type": "String"}, "reason": {"type": "String"}}},
   "payrollRefusedReopened": "payroll reopened since",
   "payrollRefusedExceeds": "beyond the balance due",
   "payrollRefusedDouble": "double payment",
@@ -8125,94 +8017,6 @@
   "payrollCancel": "Cancel",
   "payrollClose": "Close",
   "payrollReasonLabel": "Reason *",
-  "payrollPayoutEyebrow": "Payout policy · {month}",
-  "@payrollPayoutEyebrow": {
-    "placeholders": {
-      "month": {
-        "type": "String"
-      }
-    }
-  },
-  "payrollPayoutTitle": "How much of the net to pay this month?",
-  "payrollPayoutRate": "{rate} %",
-  "@payrollPayoutRate": {
-    "placeholders": {
-      "rate": {
-        "type": "int"
-      }
-    }
-  },
-  "payrollPayoutOther": "Other rate (0 to 100)",
-  "payrollPayoutReason": "Reason",
-  "payrollPayoutDue": "Net due",
-  "payrollPayoutToPay": "To pay",
-  "payrollPayoutDeferred": "In arrears",
-  "payrollPayoutFixedKept": "Agents on a fixed amount keep it.",
-  "payrollPayoutApply": "Apply {rate} %",
-  "@payrollPayoutApply": {
-    "placeholders": {
-      "rate": {
-        "type": "int"
-      }
-    }
-  },
-  "payrollPayoutBarActive": "{reduced, plural, =0{This month the school pays {rate} % of the net} =1{This month the school pays {rate} % of the net · 1 agent on reduced pay} other{This month the school pays {rate} % of the net · {reduced} agents on reduced pay}}",
-  "@payrollPayoutBarActive": {
-    "placeholders": {
-      "rate": {
-        "type": "int"
-      },
-      "reduced": {
-        "type": "int"
-      }
-    }
-  },
-  "payrollPayoutBarDetail": "To pay {toPay} of {due} due · {deferred} will become arrears at validation",
-  "@payrollPayoutBarDetail": {
-    "placeholders": {
-      "toPay": {
-        "type": "String"
-      },
-      "due": {
-        "type": "String"
-      },
-      "deferred": {
-        "type": "String"
-      }
-    }
-  },
-  "payrollPayoutBarReason": "“{reason}”",
-  "@payrollPayoutBarReason": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
-  "payrollPayoutBarFull": "Full net payout",
-  "payrollPayoutBarEdit": "Change the rate",
-  "payrollPayoutBarSet": "Set a payout rate",
-  "payrollConfirmFixedDeductions": "Deductions (absences, IPR/CNSS, PC/E)",
-  "payrollConfirmToPay": "To pay this month ({rate} %)",
-  "@payrollConfirmToPay": {
-    "placeholders": {
-      "rate": {
-        "type": "int"
-      }
-    }
-  },
-  "payrollConfirmDeferred": "Recorded as arrears",
-  "payrollConfirmDeferredWarning": "{amount} will be recorded as arrears owed to {count, plural, =1{1 agent} other{{count} agents}}.",
-  "@payrollConfirmDeferredWarning": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "payrollAdvanceRequestEyebrow": "New expense request",
   "payrollAdvanceRequestNote": "The request goes for approval in Expenses ▸ Approvals; nothing is paid or deducted before approval and payout.",
   "payrollAdvanceRequestSubmit": "File the request",
@@ -8225,10 +8029,6 @@
     }
   },
   "payrollAdvanceCircuitOpen": "Open approvals",
-  "payrollAdvanceCircuitVia": "via Expenses",
-  "payrollAdvanceCircuitToApprove": "To approve",
-  "payrollAdvanceCircuitToPay": "To pay out",
-  "payrollPayoutOtherInvalid": "A rate from 0 to 100.",
   "payrollVarsTitle": "Variable items",
   "payrollVarsBase": "Base",
   "payrollVarsOvertime": "Overtime",
@@ -8272,25 +8072,7 @@
       }
     }
   },
-  "payrollSubmitTitle": "Submit the {month} payroll?",
-  "@payrollSubmitTitle": {"placeholders": {"month": {"type": "String"}}},
-  "payrollValidateTitle": "Validate and lock the {month} payroll?",
-  "@payrollValidateTitle": {"placeholders": {"month": {"type": "String"}}},
-  "payrollValidateWarning": "No amount can change afterwards. The server recalculates: if it finds other figures, nothing is validated.",
-  "payrollSubmitOffline": "Offline, the head will see it after the sync.",
-  "payrollReturnTitle": "Send the payroll back to the bursar",
-  "payrollReopenTitle": "Reopen the {month} payroll",
-  "@payrollReopenTitle": {"placeholders": {"month": {"type": "String"}}},
-  "payrollReopenHint": "Amounts become editable again; payslips already sealed are replaced on revalidation.",
-  "payrollStaleTitle": "The server found other figures",
-  "payrollStaleBody": "Nothing was recorded. Amounts changed since this screen: another device, a corrected contract, a closed attendance.",
-  "payrollStaleSeen": "Seen on this tablet",
-  "payrollStaleServer": "Computed by the server",
-  "payrollStaleMembers": "Staff members that differ: {names}",
-  "@payrollStaleMembers": {"placeholders": {"names": {"type": "String"}}},
-  "payrollStaleRefresh": "Sync, then review",
   "payrollStaleBanner": "The last submission or validation was refused: the figures changed.",
-  "payrollStaleOpen": "Compare",
   "payrollGestureRefused": "The server refused the action: {reason}",
   "@payrollGestureRefused": {"placeholders": {"reason": {"type": "String"}}},
   "payrollSettleNet": "Net pay for the month",
@@ -8332,31 +8114,6 @@
     }
   },
   "payrollPayAbovePlan": "Beyond the share decided this month: the head office planned less.",
-  "payrollSettledCount": "Settled · {count} payments",
-  "@payrollSettledCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "payrollPartialLeft": "Partly paid · {amount} left",
-  "@payrollPartialLeft": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "payrollDeferredLeft": "Deferred · {amount} in arrears",
-  "@payrollDeferredLeft": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "payrollPayTitle": "Pay the salary",
   "payrollPayNet": "Net to pay",
   "payrollModeCash": "Cash",
   "payrollModeMobile": "Mobile money",
@@ -8402,10 +8159,6 @@
   "payrollAdvanceColSchedule": "Schedule",
   "payrollAdvanceColRepayment": "Repayment",
   "payrollAdvanceColStatus": "Status",
-  "payrollAdvanceDeducted": "Deducted {amount}",
-  "@payrollAdvanceDeducted": {"placeholders": {"amount": {"type": "String"}}},
-  "payrollAdvanceRemaining": "Left {amount}",
-  "@payrollAdvanceRemaining": {"placeholders": {"amount": {"type": "String"}}},
   "payrollAdvanceStatusInstallment": "Instalment {rank}/{count}",
   "@payrollAdvanceStatusInstallment": {"placeholders": {"rank": {"type": "int"}, "count": {"type": "int"}}},
   "payrollAdvanceStatusUpcoming": "Upcoming",
@@ -8490,7 +8243,6 @@
   "payrollPayslipSignHead": "Seen and approved by the head",
   "payrollPayslipDownload": "Download the PDF",
   "payrollPayslipWhatsapp": "Send via WhatsApp",
-  "payrollPayslipAll": "All payslips (PDF)",
   "payrollPayslipOpenedWhatsapp": "Opened in WhatsApp on {date}",
   "@payrollPayslipOpenedWhatsapp": {"placeholders": {"date": {"type": "String"}}},
   "payrollPayslipPosition": "{index} / {count}",
@@ -8531,13 +8283,7 @@
       }
     }
   },
-  "payrollEmptyStaff": "No staff member to pay",
-  "payrollEmptyStaffHint": "The ledger fills with the contracts of the staff file.",
-  "payrollEmptyMonth": "No payroll for this month",
-  "payrollEmptyFilter": "No staff member in this filter",
-  "payrollEmptyAllPaid": "Every salary in this filter is paid",
   "payrollShowAll": "Show all",
-  "payrollCurrentMonth": "Current month",
   "payrollNotYetSynced": "The payroll has not been downloaded on this tablet yet; what shows may be incomplete.",
   "payrollToastPayoutPolicy": "Month payout rate: {rate} %",
   "@payrollToastPayoutPolicy": {
@@ -8605,11 +8351,8 @@
   "payrollPayslipsFileName": "payslips-{month}",
   "@payrollPayslipsFileName": {"placeholders": {"month": {"type": "String"}}},
   "payrollPayslipSealed": "Sealed payslip",
-  "payrollAwaitingFrozen": "Payroll validated: its frozen amounts arrive at the next sync. No payment before that.",
   "payrollAdvanceNeedAgent": "Choose the staff member.",
   "payrollAdvanceNeedReason": "Choose the reason.",
-  "payrollTotalIn": "Total · {currency}",
-  "@payrollTotalIn": {"placeholders": {"currency": {"type": "String"}}},
   "payrollRuleLaterLocked": "A later month is already submitted or validated.",
   "payrollRuleMonthOutOfRange": "This month is outside the school's payroll period.",
   "payrollRuleInvalidData": "Entry refused by the server: check it.",
@@ -11239,9 +10982,9 @@
   "hrPresRecapDialogHoursBody": "Added to hourly staff pay",
   "hrPresRecapDialogAbsences": "{count, plural, =1{1 unexcused absence} other{{count} unexcused absences}}",
   "@hrPresRecapDialogAbsences": {"placeholders": {"count": {"type": "int"}}},
-  "hrPresRecapDialogAbsencesKept": "{count, plural, =0{No deduction in the payroll ledger} =1{Deducted from 1 person’s salary in the payroll ledger} other{Deducted from {count} people’s salaries in the payroll ledger}}",
+  "hrPresRecapDialogAbsencesKept": "{count, plural, =0{No deduction in the payroll} =1{Deducted from 1 person’s salary in the payroll} other{Deducted from {count} people’s salaries in the payroll}}",
   "@hrPresRecapDialogAbsencesKept": {"placeholders": {"count": {"type": "int"}}},
-  "hrPresRecapDialogAbsencesOff": "Shown in the payroll ledger, without deduction",
+  "hrPresRecapDialogAbsencesOff": "Shown in the payroll, without deduction",
   "hrPresRecapDialogAbsencesPlain": "Read by Payroll with the closed month",
   "hrPresRecapDialogLates": "{minutes} min of lateness in total",
   "@hrPresRecapDialogLates": {"placeholders": {"minutes": {"type": "int"}}},
@@ -11345,7 +11088,7 @@
   "hrPresenceAgentNotFoundMessage": "The server does not know this staff member in this school: they may have been removed, or the link comes from another school.",
   "hrPresenceErrorForbidden": "Your profile does not allow you to view staff attendance.",
   "menuHrPayroll": "HR · Payroll",
-  "accueilModuleHrPayrollDescription": "The month's ledger, advances and loans, arrears and the pay scale.",
+  "accueilModuleHrPayrollDescription": "Payments, staff files, advances and loans, arrears and the pay scale.",
   "subMenuPayrollAdvances": "Advances & loans",
   "subMenuPayrollSettings": "Settings",
   "payrollSettingsDiscardMessage": "Unsaved changes to the pay scale will be lost.",
@@ -11406,9 +11149,6 @@
   "payrollToastPreviewUnsynced": "Some of this month's entries are still waiting to be sent: the provisional payslip does not show them.",
   "payrollMonthShort": "{month, select, 1{Jan} 2{Feb} 3{Mar} 4{Apr} 5{May} 6{Jun} 7{Jul} 8{Aug} 9{Sep} 10{Oct} 11{Nov} other{Dec}}",
   "@payrollMonthShort": {"placeholders": {"month": {"type": "String"}}},
-  "payrollNoticesMore": "{count, plural, =1{1 more point} other{{count} more points}}",
-  "@payrollNoticesMore": {"placeholders": {"count": {"type": "int"}}},
-  "payrollNoticesLess": "Hide",
   "payrollDashErrorServerTitle": "The server did not answer",
   "payrollDashErrorServer": "The payroll dashboard could not be read from the server. Try again in a moment; if the problem persists, contact support.",
   "payrollDashErrorForbidden": "Your account cannot read the payroll. Ask the school administrator for this right.",
@@ -11866,19 +11606,15 @@
   "hrPresenceSheetUnsentMessage": "{count, plural, =1{1 record of this staff member has not been sent} other{{count} records of this staff member have not been sent}} to the server yet: the sheet will not count them.",
   "@hrPresenceSheetUnsentMessage": {"placeholders": {"count": {"type": "int"}}},
   "hrPresenceSheetUnsentConfirm": "Download anyway",
-  "payrollAgentTitle": "Agent sheet",
   "payrollAgentEyebrow": "Pay situation",
   "payrollAgentPrevious": "Previous agent",
   "payrollAgentNext": "Next agent",
-  "payrollAgentUsualPayout": "Usual payout · {detail}",
-  "@payrollAgentUsualPayout": {"placeholders": {"detail": {"type": "String"}}},
   "payrollAgentPayoutCash": "Cash · till",
   "payrollAgentEditProfile": "Edit the pay profile",
   "payrollAgentOwed": "Still owed by the school",
   "payrollAgentOwedMonths": "{count, plural, =1{1 month not settled} other{{count} months not settled}}",
   "@payrollAgentOwedMonths": {"placeholders": {"count": {"type": "int"}}},
   "payrollAgentOwedNone": "No arrears",
-  "payrollAgentLoans": "Loans & advances outstanding",
   "payrollAgentLoansHint": "To be withheld from coming pay",
   "payrollAgentLoansNone": "Nothing outstanding",
   "payrollAgentPaidYear": "Received in {year}",
@@ -11888,10 +11624,6 @@
   "payrollAgentPaidYearNone": "No validated month",
   "payrollAgentUpcoming": "Expected net · {month}",
   "@payrollAgentUpcoming": {"placeholders": {"month": {"type": "String"}}},
-  "payrollAgentMonths": "{count, plural, =1{Payslips · 1 month} other{Payslips · {count} months}}",
-  "@payrollAgentMonths": {"placeholders": {"count": {"type": "int"}}},
-  "payrollAgentMonthPaid": "received {amount}",
-  "@payrollAgentMonthPaid": {"placeholders": {"amount": {"type": "String"}}},
   "payrollSettlementUnpaid": "Unpaid",
   "payrollSettlementPartial": "Partial",
   "payrollSettlementDeferred": "Deferred",
@@ -11899,9 +11631,7 @@
   "payrollSettlementNothing": "Nothing to pay",
   "payrollAgentEmpty": "No payslip",
   "payrollAgentEmptyHint": "The agent will appear in the month's payroll once their contract is recorded in the staff file.",
-  "payrollLedgerOpenAgent": "Open the agent sheet",
   "payrollAgentPanelEyebrow": "Payslip",
-  "payrollAgentSegmentCalc": "Calculation",
   "payrollAgentSegmentPayslip": "Payslip",
   "payrollAgentPayRemaining": "Pay · {amount} left",
   "@payrollAgentPayRemaining": {"placeholders": {"amount": {"type": "String"}}},
@@ -11931,22 +11661,15 @@
   "payrollCalcFixed": "Fixed amount",
   "payrollCalcDeferred": "Unpaid share → arrears",
   "payrollCalcAfterValidation": "Payments will be possible after validation.",
-  "payrollKpiSchoolDeductions": "School deductions",
-  "payrollKpiSchoolDeductionsDetail": "Absences · IPR/CNSS · childcare",
-  "payrollKpiLoans": "Advances & loans",
   "payrollAgentLoansTitle": "Loans & advances",
   "payrollAgentAdvanceSingle": "Salary advance",
   "payrollAgentAdvanceLoan": "Loan · {count} months",
   "@payrollAgentAdvanceLoan": {"placeholders": {"count": {"type": "int"}}},
-  "payrollAgentNextInstallment": "Next instalment: {amount} on the {month} payroll",
-  "@payrollAgentNextInstallment": {"placeholders": {"amount": {"type": "String"}, "month": {"type": "String"}}},
   "payrollAgentLoansEmpty": "No advance or loan. Requests are made in HR · Payroll ▸ Advances & loans.",
   "payrollAgentArrearsTitle": "Salary arrears",
   "payrollAgentArrearPaid": "received {paid} / {net}",
   "@payrollAgentArrearPaid": {"placeholders": {"paid": {"type": "String"}, "net": {"type": "String"}}},
   "payrollAgentArrearPriority": "to settle first",
-  "payrollAgentArrearsEmpty": "No arrears: no past month is overdue.",
-  "payrollAgentArrearsSettle": "Settle the arrears",
   "payrollAgentTotalsTitle": "Totals · {year}",
   "@payrollAgentTotalsTitle": {"placeholders": {"year": {"type": "String"}}},
   "payrollAgentTotalsGross": "Gross salary",
@@ -11958,13 +11681,7 @@
   "payrollAgentTotalsMonths": "{count, plural, =1{Over 1 validated month.} other{Over {count} validated months.}}",
   "@payrollAgentTotalsMonths": {"placeholders": {"count": {"type": "int"}}},
   "payrollAgentTotalsNet": "Net due",
-  "payrollAgentNextInstallmentCarried": "Next instalment: {amount} on the {month} payroll · {carried} carried over",
-  "@payrollAgentNextInstallmentCarried": {"placeholders": {"amount": {"type": "String"}, "month": {"type": "String"}, "carried": {"type": "String"}}},
   "payrollAgentArrearsDetail": "See the detail",
-  "payrollBarDraftWriteDetail": "Tap a staff member to open their sheet; the pencil on their row opens this month's variable items directly.",
-  "payrollBarSubmittedManageDetail": "Check the ledger, then validate it, or send it back to the bursar with a reason.",
-  "payrollBarValidatedDetail": "Amounts are frozen: pay each staff member from their row, then send out the payslips.",
-  "payrollPayoutBarFullDetail": "If cash does not cover everything, set a rate for the month, or a fixed amount in a staff member's pay profile.",
   "payrollDebtIntro": "What the school still owes its staff on approved payrolls. Each amount stays tied to its original month.",
   "payrollDebtAgents": "{n, plural, =0{0 staff concerned} =1{1 staff member concerned} other{{n} staff concerned}}",
   "@payrollDebtAgents": {"placeholders": {"n": {"type": "int"}}},
@@ -12301,8 +12018,6 @@
   "payrollLoansAmount": "Requested amount",
   "payrollLoansAmountIn": "Requested amount ({symbol})",
   "@payrollLoansAmountIn": {"placeholders": {"symbol": {"type": "String"}}},
-  "payrollArrearsBannerDetail": "Still to pay for {months}. An arrear is settled on its original month, from the arrears register.",
-  "@payrollArrearsBannerDetail": {"placeholders": {"months": {"type": "String"}}},
   "payrollPayslipProvisionalBanner": "Provisional — payroll not yet approved by the head",
   "payrollPayslipName": "Full name",
   "payrollPayslipGrossA": "Gross salary (A)",
@@ -12400,18 +12115,13 @@
   "payrollVarsCustomClear": "Set to 0",
   "payrollRuleDeductionTypeUnknown": "A deduction refers to a type this tablet does not know yet: synchronise.",
   "payrollDeductionRefusedDismiss": "Got it",
-  "payrollDeductionTrimmedShort": "Deduction cut short",
   "payrollAgentTotalsCustom": "School deductions",
-  "payrollKpiSchoolDeductionsDetailCustom": "Absences · IPR/CNSS · childcare · school",
-  "payrollConfirmFixedDeductionsCustom": "Deductions (absences, IPR/CNSS, PC/E, school)",
   "payrollDeductionForeignNotice": "Deductions entered in another currency than the payroll: {list}. Enter the amount again or set it to 0.",
   "@payrollDeductionForeignNotice": {"placeholders": {"list": {"type": "String"}}},
-  "payrollDeductionForeignNoticeSubmitted": "Deductions entered in another currency than the payroll: {list}. Management returns the payroll first, then the bursar corrects them.",
+  "payrollDeductionForeignNoticeSubmitted": "Deductions entered in another currency than the payroll: {list}. Management rejects the payment first, then the bursar corrects them.",
   "@payrollDeductionForeignNoticeSubmitted": {"placeholders": {"list": {"type": "String"}}},
   "payrollDeductionRefusedNotice": "Deductions taken out of the calculation: {list}.",
   "@payrollDeductionRefusedNotice": {"placeholders": {"list": {"type": "String"}}},
-  "payrollConfirmTrimmed": "{count, plural, =1{One deduction will be cut short} other{{count} deductions will be cut short}}: the gross was not enough.",
-  "@payrollConfirmTrimmed": {"placeholders": {"count": {"type": "int"}}},
   "payrollVarsCustomRefused": "Refused amount: {amount}. {reason}",
   "@payrollVarsCustomRefused": {"placeholders": {"amount": {"type": "String"}, "reason": {"type": "String"}}},
   "payrollVarsCustomForeign": "{amount} entered in another currency than the month's payroll.",
@@ -19607,7 +19317,7 @@
   "depSalSubOrders": "One order per validated payroll: each staff member receives their net pay, in one or more payments, until settled.",
   "depSalSubFlows": "Everything paid out for salaries and advances, by channel: cash from the till, mobile money, bank transfer.",
   "depSalSubAdvances": "What payroll takes out of the till, and the reconciliation of each month.",
-  "depSalLedger": "Payroll book",
+  "depSalLedger": "Payments",
   "depSalTabOrders": "Payment orders",
   "depSalTabFlows": "Payouts",
   "depSalTabAdvances": "Advances and till",
@@ -19659,19 +19369,19 @@
   "@depSalShare": {"placeholders": {"mode": {"type": "String"}, "percent": {"type": "int"}}},
   "depSalPayOut": "Pay out",
   "depSalOpenOrder": "Open the order",
-  "depSalFooter": "Amounts come from the payroll book and cannot be changed here: corrections go through returning the payroll, before validation.",
+  "depSalFooter": "Amounts come from the payroll and cannot be changed here: corrections go through the payroll, before validation.",
   "depSalEmptyOrders": "No payment order",
-  "depSalEmptyOrdersHint": "An order is created when management validates the payroll book in HR · Payroll.",
-  "depSalOpenPayroll": "Open payroll",
-  "depSalRegularize": "{n, plural, one{1 payment refused by the server: the money is out, it must be settled in the payroll book.} other{{n} payments refused by the server: the money is out, they must be settled in the payroll book.}}",
+  "depSalEmptyOrdersHint": "An order is created when management validates a first payment of the month in HR · Payroll.",
+  "depSalOpenPayroll": "Open payments",
+  "depSalRegularize": "{n, plural, one{1 payment refused by the server: the money is out, it must be settled in Payments.} other{{n} payments refused by the server: the money is out, they must be settled in Payments.}}",
   "@depSalRegularize": {"placeholders": {"n": {"type": "int"}}},
   "depSalLoading": "Loading salaries",
   "depSalOrderEyebrow": "{reference} · {month}",
   "@depSalOrderEyebrow": {"placeholders": {"reference": {"type": "String"}, "month": {"type": "String"}}},
   "depSalOrderTitle": "Salary payment order",
-  "depSalOrderFrom": "From the payroll book validated on {date} by {name}",
+  "depSalOrderFrom": "From the payroll validated on {date} by {name}",
   "@depSalOrderFrom": {"placeholders": {"date": {"type": "String"}, "name": {"type": "String"}}},
-  "depSalOrderIndicative": "The payroll book is not validated yet: indicative amounts, nothing to pay out.",
+  "depSalOrderIndicative": "The payroll is not validated yet: indicative amounts, nothing to pay out.",
   "depSalOrderPaid": "Paid out {amount}",
   "@depSalOrderPaid": {"placeholders": {"amount": {"type": "String"}}},
   "depSalPercent": "{n}%",
@@ -19794,7 +19504,7 @@
   "depSalRecPaid": "Paid out",
   "depSalRecLeft": "{amount} left to pay out",
   "@depSalRecLeft": {"placeholders": {"amount": {"type": "String"}}},
-  "depSalRecGap": "Gap to check in the payroll book",
+  "depSalRecGap": "Gap to check in the payroll",
   "depSalAdvTitle": "Advances flow",
   "depSalAdvHint": "Each advance: paid out on the day it is granted, then withheld from validated payrolls. The balance is what remains to withhold.",
   "depSalAdvOut": "{reason} · paid out on {date} · {mode}",
@@ -20711,6 +20421,16 @@
   "payrollPaymentsMonthOpen": "Calculation not locked: the first approved payment locks it.",
   "payrollPaymentsReopen": "Reopen the month",
   "payrollPaymentsReopened": "Reopening sent to the server",
+  "payrollPaymentsSendPayslips": "Send payslips",
+  "payrollPaymentsSendHint": "WhatsApp opens on the staff member with the message written: you only have to send it.",
+  "payrollPaymentsSendProgress": "{opened} of {total} already opened in WhatsApp",
+  "@payrollPaymentsSendProgress": {
+    "placeholders": {
+      "opened": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "payrollPaymentsSendFailed": "WhatsApp could not be opened on this device.",
   "payrollPaymentsPayslips": "All payslips",
   "payrollPaymentsOrphanTitle": "Payouts to regularise",
   "payrollPaymentsOrphanHint": "The money went out, but the server did not record these payouts. Attach them to a payment in force, or remove them if no money went out.",

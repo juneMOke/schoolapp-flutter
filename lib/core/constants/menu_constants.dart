@@ -177,9 +177,10 @@ class MenuConstants {
   /// arriérés, et ce que chaque salarié perçoit (spec TB).
   static const String hrPayrollDashboardId = 'paie-tableau-de-bord';
 
-  /// RH · Paie ▸ Paie : le livre du mois, l'état de paie, les bulletins et
-  /// l'historique.
-  static const String hrPayrollId = 'paie';
+  /// L'ancien livre du mois, retiré : ses fonctions sont dans Paiements et
+  /// Dossiers salariés. Son adresse ne sert qu'à y mener (cf.
+  /// `AppRoutesNames.legacyHrShellRedirect`).
+  static const String hrPayrollLegacyId = 'paie';
 
   /// RH · Paie ▸ Avances & prêts : les demandes, le registre, l'échéancier.
   static const String hrPayrollAdvancesId = 'paie-avances';

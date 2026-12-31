@@ -12,13 +12,15 @@ import 'package:school_app_flutter/features/payroll/presentation/payments/helper
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Sur un mois choisi, ce que le livre du mois faisait (décision Q1) : rouvrir
-/// le mois, son état de paie, le recueil de ses bulletins.
+/// le mois, son état de paie, le recueil de ses bulletins et leur envoi par
+/// WhatsApp.
 class PaymentsMonthTools extends StatelessWidget {
   final PayrollMonthView view;
   final bool canManage;
   final VoidCallback onReopen;
   final VoidCallback onStatement;
   final VoidCallback onPayslips;
+  final VoidCallback onSendPayslips;
 
   const PaymentsMonthTools({
     super.key,
@@ -27,6 +29,7 @@ class PaymentsMonthTools extends StatelessWidget {
     required this.onReopen,
     required this.onStatement,
     required this.onPayslips,
+    required this.onSendPayslips,
   });
 
   @override
@@ -94,6 +97,11 @@ class PaymentsMonthTools extends StatelessWidget {
                     l10n.payrollPaymentsPayslips,
                     Icons.receipt_long_outlined,
                     onPayslips,
+                  ),
+                  _button(
+                    l10n.payrollPaymentsSendPayslips,
+                    Icons.chat_outlined,
+                    onSendPayslips,
                   ),
                 ],
               ),

@@ -361,11 +361,6 @@ class AccueilModulesFactory {
         ),
         _page(
           menuId: menuId,
-          subMenuId: MenuConstants.hrPayrollId,
-          title: l10n.subMenuPayroll,
-        ),
-        _page(
-          menuId: menuId,
           subMenuId: MenuConstants.hrPayrollRecordsId,
           title: l10n.subMenuPayrollRecords,
         ),

@@ -1,28 +1,14 @@
-import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mocktail/mocktail.dart';
-import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_deduction.dart';
-import 'package:school_app_flutter/features/payroll/domain/entities/payroll_deduction_codes.dart';
-import 'package:school_app_flutter/features/payroll/domain/entities/payroll_enums.dart';
-import 'package:school_app_flutter/features/payroll/domain/entities/payroll_header.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_line.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_line_parts.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_settings.dart';
-import 'package:school_app_flutter/features/payroll/domain/entities/payroll_snapshot.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_variables.dart';
-import 'package:school_app_flutter/features/payroll/domain/repositories/payroll_deduction_repository.dart';
 import 'package:school_app_flutter/features/payroll/presentation/widgets/dialogs/payroll_variables_dialog.dart';
 import 'package:school_app_flutter/features/payroll/presentation/widgets/payslips/payroll_payslip_rows.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
-
-import '../../staff/staff_builders.dart';
-import '../payroll_builders.dart';
-import 'payroll_screen_harness.dart';
-
-class _MockDeductions extends Mock implements PayrollDeductionRepository {}
 
 const _month = '2026-10';
 const _cards = PayrollDeductionType(id: 'a', label: 'Cartes', sortOrder: 10);
@@ -48,127 +34,11 @@ PayrollDeductionEntry _entry({
   syncErrorCode: code,
 );
 
-PayrollSnapshot _snapshot(
-  List<PayrollDeductionEntry> entries, {
-  PayrollStatus status = PayrollStatus.draft,
-}) => PayrollSnapshot(
-  members: [member('m-1', lastName: 'Mayala', firstName: 'Ruth')],
-  contractsByMember: {
-    'm-1': [contract('m-1')],
-  },
-  settings: PayrollSettings.defaults,
-  profiles: const {},
-  headers: {_month: PayrollHeader(id: 'p', month: _month, status: status)},
-  variables: const {},
-  deductionTypes: const [_cards, _old],
-  deductions: {
-    _month: {'m-1': entries},
-  },
-  frozenLines: const {},
-  summaries: const {},
-  gestures: const [],
-  advances: const [],
-  disbursements: const [],
-  schoolYears: const [(start: '2025-09-01', end: '2027-07-02')],
-  shareTraces: const {},
-  hasEverSynced: true,
-);
-
 void main() {
-  const manager = [Perm.hrPayRead, Perm.hrPayManage];
-  late _MockDeductions deductions;
-
-  setUpAll(() {
-    registerFallbackValue(_entry());
-  });
-
-  setUp(() {
-    deductions = _MockDeductions();
-    when(
-      () => deductions.dismissEntry(any(), any()),
-    ).thenAnswer((_) async => const Right(unit));
-  });
-
   Future<void> wide(WidgetTester tester) async {
     await tester.binding.setSurfaceSize(const Size(1600, 2400));
     addTearDown(() => tester.binding.setSurfaceSize(null));
   }
-
-  group('les annonces du livre', () {
-    testWidgets('autre devise en brouillon : nomme l\'agent et la rubrique', (
-      tester,
-    ) async {
-      await wide(tester);
-      await pumpPayrollScreen(
-        tester,
-        snapshot: _snapshot([_entry(currency: 'CDF')]),
-      );
-
-      expect(find.textContaining('Ressaisissez le montant'), findsOneWidget);
-      expect(find.textContaining('(Cartes)'), findsOneWidget);
-    });
-
-    testWidgets('autre devise sur paie soumise : renvoyer d\'abord', (
-      tester,
-    ) async {
-      await wide(tester);
-      await pumpPayrollScreen(
-        tester,
-        permissions: manager,
-        snapshot: _snapshot([
-          _entry(currency: 'CDF'),
-        ], status: PayrollStatus.submitted),
-      );
-
-      expect(
-        find.textContaining('La direction renvoie d\'abord la paie'),
-        findsOneWidget,
-      );
-    });
-
-    testWidgets('un refus se lit, et « J\'ai lu » l\'efface', (tester) async {
-      await wide(tester);
-      await pumpPayrollScreen(
-        tester,
-        deductions: deductions,
-        snapshot: _snapshot([
-          _entry(
-            state: RecordSyncState.failed,
-            code: PayrollDeductionCodes.tombstoned,
-          ),
-        ]),
-      );
-
-      expect(
-        find.textContaining('Retenues retirées du calcul'),
-        findsOneWidget,
-      );
-
-      await tester.tap(find.text("J'ai lu"));
-      await tester.pump();
-
-      verify(() => deductions.dismissEntry(_month, any())).called(1);
-    });
-
-    testWidgets('la direction sans écriture lit le refus, sans l\'effacer', (
-      tester,
-    ) async {
-      await wide(tester);
-      await pumpPayrollScreen(
-        tester,
-        permissions: manager,
-        snapshot: _snapshot([
-          _entry(state: RecordSyncState.failed),
-        ], status: PayrollStatus.submitted),
-      );
-
-      expect(
-        find.textContaining('Retenues retirées du calcul'),
-        findsOneWidget,
-      );
-      expect(find.text("J'ai lu"), findsNothing);
-    });
-  });
 
   group('la modale jusqu\'à l\'enregistrement', () {
     Future<ValueNotifier<PayrollVariablesResult?>> open(

@@ -6,10 +6,7 @@ import 'package:school_app_flutter/features/expense/salaries_v2/presentation/wid
 import 'package:school_app_flutter/features/expense/salaries_v2/domain/salary_signature_sheet.dart';
 import 'package:school_app_flutter/features/payroll/presentation/helpers/payroll_local_write.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
-import 'package:go_router/go_router.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_rule_failure.dart';
-import 'package:school_app_flutter/features/home/presentation/bloc/navigation_bloc.dart';
-import 'package:school_app_flutter/core/constants/menu_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/theme/tight_text_theme.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -22,6 +19,8 @@ import 'package:school_app_flutter/features/expense/salaries_v2/presentation/wid
 import 'package:school_app_flutter/features/expense/salaries_v2/presentation/widgets/salary_order_dialog.dart';
 import 'package:school_app_flutter/features/expense/salaries_v2/presentation/widgets/salary_pay_dialog.dart';
 import 'package:school_app_flutter/features/payroll/presentation/helpers/payroll_labels.dart';
+import 'package:school_app_flutter/features/payroll/presentation/helpers/payroll_links.dart';
+import 'package:school_app_flutter/router/app_routes_names.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Les gestes de Dépenses salariales : ouvrir un ordre, un agent, une sortie,
@@ -74,7 +73,7 @@ class SalariesActions {
         onSheet: _sheetLoader(order.month),
         onLedger: () {
           Navigator.of(dialog).pop();
-          openLedger();
+          openPayments(order.month);
         },
       ),
     );
@@ -155,28 +154,14 @@ class SalariesActions {
     );
   }
 
-  /// R.H. · Paie : le menu quand la coquille est là, sinon son adresse.
-  void openLedger() {
-    NavigationBloc? navigation;
-    try {
-      navigation = context.read<NavigationBloc>();
-    } on ProviderNotFoundException {
-      navigation = null;
-    }
-    if (navigation != null) {
-      navigation.add(
-        SubMenuItemSelected(
-          menuId: MenuConstants.hrPayrollMenuId,
-          subMenuId: MenuConstants.hrPayrollId,
-          title: AppLocalizations.of(context)!.depSalLedger,
-        ),
-      );
-      return;
-    }
-    GoRouter.maybeOf(
-      context,
-    )?.go('/${MenuConstants.hrPayrollMenuId}/${MenuConstants.hrPayrollId}');
-  }
+  /// RH · Paie ▸ Paiements, sur [month] quand on vient d'un ordre.
+  void openPayments([String? month]) => PayrollLinks.go(
+    context,
+    month == null
+        ? AppRoutesNames.hrPayrollPayments
+        : '${AppRoutesNames.hrPayrollPayments}'
+              '?${AppRoutesNames.hrPayrollMonthParam}=$month',
+  );
 
   void _notify() {
     if (context.mounted) notifyPayrollLocalWrite(context);

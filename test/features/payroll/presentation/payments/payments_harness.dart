@@ -22,17 +22,20 @@ import 'package:school_app_flutter/features/payroll/domain/entities/payments/pay
 import 'package:school_app_flutter/features/payroll/domain/entities/payments/payroll_payment_settings.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_enums.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_snapshot.dart';
+import 'package:school_app_flutter/features/payroll/domain/repositories/payroll_deduction_repository.dart';
 import 'package:school_app_flutter/features/payroll/domain/repositories/payroll_payment_documents.dart';
 import 'package:school_app_flutter/features/payroll/domain/repositories/payroll_payment_repository.dart';
 import 'package:school_app_flutter/features/payroll/domain/repositories/payroll_repository.dart';
 import 'package:school_app_flutter/features/payroll/domain/repositories/payslip_repository.dart';
 import 'package:school_app_flutter/features/payroll/domain/usecases/manual_arrear_use_cases.dart';
 import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_circuit_use_cases.dart';
+import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_deduction_use_cases.dart';
 import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_money_use_cases.dart';
 import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_payment_use_cases.dart';
 import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_read_use_cases.dart';
 import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_settings_use_cases.dart';
 import 'package:school_app_flutter/features/payroll/presentation/bloc/payroll_commands.dart';
+import 'package:school_app_flutter/features/payroll/presentation/bloc/payroll_deduction_commands.dart';
 import 'package:school_app_flutter/features/payroll/presentation/payments/bloc/payroll_payment_commands.dart';
 import 'package:school_app_flutter/features/payroll/presentation/payments/bloc/payroll_payments_cubit.dart';
 import 'package:school_app_flutter/features/payroll/presentation/payments/pages/payroll_payments_page.dart';
@@ -151,6 +154,9 @@ class PaymentsBench {
   final Map<String, int> cash;
   final DateTime now;
 
+  /// Les retenues de l'école ; `null` : l'écran n'y touche pas.
+  final PayrollDeductionRepository? deductions;
+
   PaymentsBench({
     PayrollSnapshot? snapshot,
     List<PayrollPayment> payments = const [],
@@ -159,6 +165,7 @@ class PaymentsBench {
     bool online = true,
     DateTime? now,
     Failure? failure,
+    this.deductions,
   }) : snapshot = snapshot ?? demoSnapshot(),
        book = book ?? PayrollPaymentBook(payments: payments),
        now = now ?? DateTime(2026, 9, 5, 10) {
@@ -217,6 +224,17 @@ class PaymentsBench {
       settings: SavePayrollSettingsUseCase(payrolls),
       share: RecordPayslipShareUseCase(payrolls),
       payslip: FetchPayslipUseCase(payslips),
+      deductions: switch (deductions) {
+        null => null,
+        final repository => PayrollDeductionCommands(
+          create: CreatePayrollDeductionTypeUseCase(repository),
+          update: UpdatePayrollDeductionTypeUseCase(repository),
+          move: MovePayrollDeductionTypeUseCase(repository),
+          remove: RemovePayrollDeductionTypeUseCase(repository),
+          entries: SavePayrollDeductionsUseCase(repository),
+          dismiss: DismissPayrollDeductionUseCase(repository),
+        ),
+      },
     ),
   );
 

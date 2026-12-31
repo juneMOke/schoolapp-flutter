@@ -16,7 +16,6 @@ import 'package:school_app_flutter/features/hr_presence/presentation/widgets/hr_
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/recap/recap_close_popin.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/recap/recap_online.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/recap/recap_text.dart';
-import 'package:school_app_flutter/features/payroll/presentation/widgets/payroll_month_location.dart';
 import 'package:school_app_flutter/features/staff/presentation/widgets/attendance/staff_attendance_notices.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/router/app_routes_names.dart';
@@ -52,8 +51,9 @@ class RecapGestures {
     HrRegisterLocation.dayParam: day,
   });
 
-  void openPayroll(String month) =>
-      _go(MenuConstants.hrPayrollId, {PayrollMonthLocation.monthParam: month});
+  void openPayroll(String month) => _go(MenuConstants.hrPayrollPaymentsId, {
+    AppRoutesNames.hrPayrollMonthParam: month,
+  });
 
   void _go(String subMenuId, Map<String, String> query) => context.go(
     Uri(

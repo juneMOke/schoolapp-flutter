@@ -547,7 +547,6 @@ const Map<String, Map<String, ModuleAccess>> kModuleAccessRegistry = {
     // Le tableau de bord lit les mêmes lignes que le livre : même droit. Son
     // PDF nominatif (Q7) est servi sous `hr.pay.read` seul.
     MenuConstants.hrPayrollDashboardId: ModuleAccess([Perm.hrPayRead]),
-    MenuConstants.hrPayrollId: ModuleAccess([Perm.hrPayRead]),
     MenuConstants.hrPayrollPaymentsId: ModuleAccess([Perm.hrPayRead]),
     MenuConstants.hrPayrollRecordsId: ModuleAccess([Perm.hrPayRead]),
     MenuConstants.hrPayrollAdvancesId: ModuleAccess([Perm.hrPayRead]),

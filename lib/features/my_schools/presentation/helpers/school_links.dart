@@ -21,7 +21,7 @@ abstract final class SchoolLinks {
 
   static String? issue(SchoolIssue issue) => switch (issue.target?.page) {
     IssuePage.discipline => incidents,
-    IssuePage.payroll => _page(MenuConstants.hrPayrollId),
+    IssuePage.payroll => _page(MenuConstants.hrPayrollPaymentsId),
     IssuePage.recovery => recovery,
     IssuePage.expenses => _page(MenuConstants.expenseQueueId),
     IssuePage.reportCards => _page(MenuConstants.resultatsBulletinsId),

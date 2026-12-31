@@ -8,7 +8,6 @@ import 'package:school_app_flutter/features/payroll/domain/entities/payroll_head
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_settings.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_snapshot.dart';
 import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_advances_page.dart';
-import 'package:school_app_flutter/features/payroll/presentation/widgets/ledger/payroll_payout_cell.dart';
 
 import '../../../test_helpers/reference_formats.dart';
 import '../../staff/staff_builders.dart';
@@ -57,31 +56,8 @@ PayrollSnapshot _snapshot() => PayrollSnapshot(
   hasEverSynced: true,
 );
 
-/// Les commandes de la paie qu'on actionne ligne après ligne : la pastille
-/// « Partiel · reste … » (qui rouvre le versement) et l'annulation d'une
-/// avance. Au doigt, 48 dp chacune ; la pastille faisait 20 dp de haut.
+/// L'annulation d'une avance, au doigt : 48 dp.
 void main() {
-  testAtReferenceFormats('la pastille du versement est une cible de 48 dp', (
-    tester,
-    format,
-  ) async {
-    await pumpPayrollScreen(tester, snapshot: _snapshot());
-    await tester.pumpAndSettle();
-
-    final cell = find.byType(PayrollPayoutCell);
-    await tester.ensureVisible(cell);
-    final target = find.descendant(of: cell, matching: find.byType(InkWell));
-    expect(
-      tester.getSize(target).height,
-      greaterThanOrEqualTo(AppDimensions.minTouchTarget),
-    );
-    // Lue comme un bouton, sous son libellé entier (l'espace du montant
-    // est insécable : on ne compare que son début).
-    final node = tester.getSemantics(target);
-    expect(node, isSemantics(isButton: true, hasTapAction: true));
-    expect(node.label, startsWith('Partiel · reste 250,00'));
-  });
-
   testAtReferenceFormats("l'annulation d'une avance fait 48 dp au doigt", (
     tester,
     format,
