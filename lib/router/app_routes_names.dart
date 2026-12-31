@@ -239,6 +239,30 @@ class AppRoutesNames {
       '/${MenuConstants.hrPayrollMenuId}/${MenuConstants.hrPayrollId}';
   static const String hrPayrollAdvances =
       '/${MenuConstants.hrPayrollMenuId}/${MenuConstants.hrPayrollAdvancesId}';
+  static const String hrPayrollPayments =
+      '/${MenuConstants.hrPayrollMenuId}/${MenuConstants.hrPayrollPaymentsId}';
+  static const String hrPayrollRecords =
+      '/${MenuConstants.hrPayrollMenuId}/${MenuConstants.hrPayrollRecordsId}';
+
+  /// Un paiement ouvert depuis n'importe quel écran.
+  static String hrPayrollPaymentPath(String paymentId) =>
+      '$hrPayrollPayments?paiement=$paymentId';
+
+  /// L'assistant « Paiement de salaires » ; [month] au format `yyyy-MM`.
+  static String hrPayrollPaySalariesPath({String? month}) =>
+      '$hrPayrollPayments?assistant=salaires${month == null ? '' : '&mois=$month'}';
+
+  /// L'assistant « Payer des arriérés », ouvert sur un agent si [staffMemberId].
+  static String hrPayrollPayArrearsPath({String? staffMemberId}) =>
+      '$hrPayrollPayments?assistant=arrieres${staffMemberId == null ? '' : '&agent=$staffMemberId'}';
+
+  /// L'assistant « Créer un arriéré ».
+  static const String hrPayrollCreateArrearPath =
+      '$hrPayrollPayments?assistant=arriere-manuel';
+
+  /// Le dossier d'un agent, ouvert depuis n'importe quel écran.
+  static String hrPayrollRecordPath(String staffMemberId) =>
+      '$hrPayrollRecords?agent=$staffMemberId';
   static const String hrPayrollArrears =
       '/${MenuConstants.hrPayrollMenuId}/${MenuConstants.hrPayrollArrearsId}';
   static const String hrPayrollSettings =

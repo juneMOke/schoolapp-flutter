@@ -184,6 +184,12 @@ class MenuConstants {
   /// RH · Paie ▸ Avances & prêts : les demandes, le registre, l'échéancier.
   static const String hrPayrollAdvancesId = 'paie-avances';
 
+  /// RH ▸ Paie ▸ Paiements (Paie v2) : la liste des paiements et leur circuit.
+  static const String hrPayrollPaymentsId = 'paie-paiements';
+
+  /// RH ▸ Paie ▸ Dossiers salariés (Paie v2) : le compte de chaque agent.
+  static const String hrPayrollRecordsId = 'paie-dossiers';
+
   /// RH · Paie ▸ Arriérés : ce que l'école doit encore à ses agents sur des
   /// paies validées (Paie v2, B4).
   static const String hrPayrollArrearsId = 'paie-arrieres';
