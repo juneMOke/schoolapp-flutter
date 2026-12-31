@@ -4136,4 +4136,33 @@ class AppDimensions {
   static const double clsDashStep = 40.0;
   static const double clsDashSkeletonBlock = 180.0;
   static const double clsDashSkeletonBlockTall = 260.0;
+
+  // ── RH · Paie ▸ Paiements et ses assistants (v2) ────────────────────────
+  static const double payTableMinWidth = 640.0;
+  static const double payColDate = 130.0;
+  static const double payColAgents = 80.0;
+  static const double payColAmount = 150.0;
+  static const double payColStatus = 170.0;
+  static const double payColFigure = 130.0;
+  static const double payColShare = 80.0;
+  static const double payColMode = 150.0;
+  static const double payRowInner = 40.0;
+  static const double payKindSquare = 34.0;
+  static const double payKindIcon = 16.0;
+  static const double paySearchWidth = 240.0;
+  static const double payPeriodWidth = 230.0;
+  static const double payStepDot = 36.0;
+  static const double payStepLine = 3.0;
+  static const double payCardMark = 38.0;
+  static const double payProofTile = 88.0;
+  static const double payGauge = 8.0;
+  static const double payRing = 80.0;
+  static const double payRingStroke = 8.0;
+  static const double payReasonWidth = 480.0;
+  static const double payDisburseWidth = 760.0;
+  static const double payAgentWidth = 880.0;
+  static const double payTabIcon = 34.0;
+  static const double payReferenceWidth = 220.0;
+  static const double payAgentAvatar = 32.0;
+  static const double payAgentAvatarLarge = 52.0;
 }

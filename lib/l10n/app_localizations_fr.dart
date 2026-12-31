@@ -47692,4 +47692,1281 @@ class AppLocalizationsFr extends AppLocalizations {
   String msTodoCount(int n) {
     return '$n à traiter';
   }
+
+  @override
+  String get payrollPaymentsBlockerActive =>
+      'Un paiement soumis ou approuvé touche ce mois : refusez-le, retirez-le ou clôturez-le d\'abord.';
+
+  @override
+  String get payrollPaymentsTitle => 'Paiements';
+
+  @override
+  String get payrollPaymentsIntro =>
+      'Préparez un paiement de salaires ou d\'arriérés et faites-le valider, ou déclarez un paiement déjà fait avec l\'accord du promoteur. Retrouvez ici tout ce qui a été payé, période par période.';
+
+  @override
+  String get payrollPaymentsEyebrow => 'RH · Paie';
+
+  @override
+  String get payrollPaymentsAllPeriods => 'Toutes les périodes';
+
+  @override
+  String get payrollPaymentsPeriod => 'Période';
+
+  @override
+  String get payrollPaymentsNewArrear => 'Créer un arriéré';
+
+  @override
+  String get payrollPaymentsPayArrears => 'Payer des arriérés';
+
+  @override
+  String get payrollPaymentsPaySalaries => 'Paiement de salaires';
+
+  @override
+  String get payrollPaymentsTilePaidAll => 'Versé (toutes périodes)';
+
+  @override
+  String payrollPaymentsTilePaidMonth(String month) {
+    return 'Versé · $month';
+  }
+
+  @override
+  String payrollPaymentsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n paiements',
+      one: '1 paiement',
+      zero: 'aucun paiement',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get payrollPaymentsTileToApprove => 'À valider';
+
+  @override
+  String get payrollPaymentsTileToReview => 'À vérifier';
+
+  @override
+  String get payrollPaymentsTileToPay => 'Validés à verser';
+
+  @override
+  String get payrollPaymentsTileCash => 'Espèces en caisse';
+
+  @override
+  String get payrollPaymentsTileCashHint => 'moins les paiements déjà validés';
+
+  @override
+  String get payrollPaymentsNoneToApprove => 'rien en attente';
+
+  @override
+  String get payrollPaymentsNoneToReview => 'aucune déclaration';
+
+  @override
+  String get payrollPaymentsNoneToPay => 'rien à verser';
+
+  @override
+  String payrollPaymentsToReviewDetail(String amount) {
+    return 'déclarations · $amount';
+  }
+
+  @override
+  String payrollPaymentsFlaggedCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n signalées',
+      one: '1 signalée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get payrollPaymentsViewPayments => 'Paiements';
+
+  @override
+  String get payrollPaymentsViewAgents => 'Reçu par agent';
+
+  @override
+  String get payrollPaymentsViewLabel => 'Lecture';
+
+  @override
+  String get payrollPaymentsKindLabel => 'Type';
+
+  @override
+  String get payrollPaymentsStatusLabel => 'Statut';
+
+  @override
+  String get payrollPaymentsCircuitLabel => 'Circuit';
+
+  @override
+  String get payrollPaymentsReviewLabel => 'Vérification';
+
+  @override
+  String get payrollPaymentsAll => 'Tous';
+
+  @override
+  String get payrollPaymentsKindSalaries => 'Salaires';
+
+  @override
+  String get payrollPaymentsKindArrears => 'Arriérés';
+
+  @override
+  String get payrollPaymentsStatusOngoing => 'En cours';
+
+  @override
+  String get payrollPaymentsStatusToPay => 'À verser';
+
+  @override
+  String get payrollPaymentsStatusPaid => 'Versés';
+
+  @override
+  String get payrollPaymentsAllCircuits => 'Tous circuits';
+
+  @override
+  String get payrollPaymentsCircuitValidation => 'Validation';
+
+  @override
+  String get payrollPaymentsCircuitDeclaration => 'Déclaration';
+
+  @override
+  String get payrollPaymentsAllReviews => 'Toutes';
+
+  @override
+  String get payrollPaymentsReviewConform => 'Vérifiées';
+
+  @override
+  String get payrollPaymentsReviewFlagged => 'Signalées';
+
+  @override
+  String get payrollPaymentsSearch => 'Réf., agent, mois…';
+
+  @override
+  String get payrollPaymentsSearchAgent => 'Rechercher un agent';
+
+  @override
+  String get payrollPaymentsColPayment => 'Paiement';
+
+  @override
+  String get payrollPaymentsColDate => 'Date';
+
+  @override
+  String get payrollPaymentsColAgents => 'Agents';
+
+  @override
+  String get payrollPaymentsColAmount => 'Montant';
+
+  @override
+  String get payrollPaymentsColStatus => 'Statut';
+
+  @override
+  String get payrollPaymentsColAgent => 'Agent';
+
+  @override
+  String get payrollPaymentsColTotal => 'Total reçu';
+
+  @override
+  String get payrollPaymentsColDisbursements => 'Versements';
+
+  @override
+  String payrollPaymentsRowSalaries(String month) {
+    return 'Salaires · $month';
+  }
+
+  @override
+  String payrollPaymentsTranche(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '${n}e tranche',
+      one: '1re tranche',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get payrollPaymentsNumberPending => 'n° à venir';
+
+  @override
+  String get payrollPaymentsNoNumber => 'sans numéro';
+
+  @override
+  String payrollPaymentsSharePart(int n) {
+    return '$n %';
+  }
+
+  @override
+  String payrollPaymentsAgentsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n agents',
+      one: '1 agent',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payrollPaymentsAgentsPaid(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n agents payés',
+      one: '1 agent payé',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payrollPaymentsReceivedTotals(String salaries, String arrears) {
+    return 'salaires $salaries · arriérés $arrears';
+  }
+
+  @override
+  String payrollPaymentsTotal(String amount) {
+    return 'total $amount';
+  }
+
+  @override
+  String payrollPaymentsOpen(String label) {
+    return 'Ouvrir $label';
+  }
+
+  @override
+  String get payrollPaymentsStateDraft => 'Brouillon';
+
+  @override
+  String get payrollPaymentsStateSubmitted => 'À valider';
+
+  @override
+  String get payrollPaymentsStateApproved => 'À verser';
+
+  @override
+  String get payrollPaymentsStateApprovedLong => 'Validé · à verser';
+
+  @override
+  String get payrollPaymentsStatePaid => 'Versé';
+
+  @override
+  String get payrollPaymentsStateClosed => 'Clôturé';
+
+  @override
+  String get payrollPaymentsStateRejected => 'Refusé';
+
+  @override
+  String get payrollPaymentsStateCancelled => 'Déclaration annulée';
+
+  @override
+  String get payrollPaymentsStateUnknown => 'État inconnu';
+
+  @override
+  String get payrollPaymentsStateToReview => 'À vérifier';
+
+  @override
+  String get payrollPaymentsStateConform => 'Vérifié';
+
+  @override
+  String get payrollPaymentsStateFlagged => 'Signalé';
+
+  @override
+  String get payrollPaymentsStateSending => 'Envoi en cours';
+
+  @override
+  String get payrollPaymentsStateSendFailed => 'Refusé par le serveur';
+
+  @override
+  String get payrollPaymentsEmptyTitle => 'Aucun paiement';
+
+  @override
+  String get payrollPaymentsEmptyFiltered =>
+      'Modifiez les filtres ou créez un paiement.';
+
+  @override
+  String payrollPaymentsEmptyMonth(String month) {
+    return 'Rien sur $month avec ces filtres.';
+  }
+
+  @override
+  String get payrollPaymentsEmptyFirst =>
+      'Le premier paiement de salaires apparaîtra ici.';
+
+  @override
+  String get payrollPaymentsEmptyAgents => 'Personne n\'a été payé';
+
+  @override
+  String get payrollPaymentsEmptyAgentsHint =>
+      'Aucun agent ne correspond sur cette période.';
+
+  @override
+  String get payrollPaymentsNoStaffTitle => 'Aucun agent';
+
+  @override
+  String get payrollPaymentsNoStaffHint =>
+      'Le fichier du personnel est vide : ajoutez d\'abord les agents.';
+
+  @override
+  String get payrollPaymentsOpenStaffFile => 'Ouvrir le fichier du personnel';
+
+  @override
+  String get payrollPaymentsClearFilters => 'Effacer les filtres';
+
+  @override
+  String get payrollPaymentsLoading => 'Chargement des paiements';
+
+  @override
+  String get payrollPaymentsOffline =>
+      'Hors ligne : vous pouvez préparer, soumettre et verser. Décider, vérifier et clôturer demandent le réseau.';
+
+  @override
+  String get payrollPaymentsNeedsNetwork => 'Demande le réseau';
+
+  @override
+  String get payrollPaymentsBusy => 'Un geste attend la réponse du serveur';
+
+  @override
+  String payrollPaymentsMonthTools(String month) {
+    return '$month : documents et réouverture';
+  }
+
+  @override
+  String get payrollPaymentsMonthLocked => 'Calcul verrouillé';
+
+  @override
+  String get payrollPaymentsMonthOpen =>
+      'Calcul non verrouillé : le premier paiement approuvé le verrouille.';
+
+  @override
+  String get payrollPaymentsReopen => 'Rouvrir le mois';
+
+  @override
+  String get payrollPaymentsReopened => 'Réouverture envoyée au serveur';
+
+  @override
+  String get payrollPaymentsPayslips => 'Recueil des bulletins';
+
+  @override
+  String get payrollPaymentsOrphanTitle => 'Versements à régulariser';
+
+  @override
+  String get payrollPaymentsOrphanHint =>
+      'L\'argent est sorti, mais le serveur n\'a pas enregistré ces versements. Rattachez-les à un paiement en vigueur, ou retirez-les si l\'argent n\'est pas sorti.';
+
+  @override
+  String payrollPaymentsOrphanRow(String name, String amount, String origin) {
+    return '$name · $amount · $origin';
+  }
+
+  @override
+  String get payrollPaymentsReattach => 'Rattacher';
+
+  @override
+  String get payrollPaymentsReattachTitle => 'Rattacher à un paiement';
+
+  @override
+  String get payrollPaymentsReattachNone =>
+      'Aucun paiement en vigueur ne paie cet agent dans cette devise.';
+
+  @override
+  String get payrollPaymentsReattached => 'Versement rattaché';
+
+  @override
+  String get payrollPaymentsRemove => 'Retirer';
+
+  @override
+  String get payrollPaymentsRemoveTitle => 'Retirer ce versement';
+
+  @override
+  String get payrollPaymentsRemoveHint =>
+      'À n\'utiliser que si l\'argent n\'est pas sorti.';
+
+  @override
+  String get payrollPaymentsRemoved => 'Versement retiré';
+
+  @override
+  String get payrollPaymentsBack => 'Retour aux paiements';
+
+  @override
+  String payrollPaymentsPreparedOn(String date) {
+    return 'préparé le $date';
+  }
+
+  @override
+  String payrollPaymentsDeclaredOn(String date) {
+    return 'déclaré le $date';
+  }
+
+  @override
+  String payrollPaymentsPaidOn(String date) {
+    return 'versé le $date';
+  }
+
+  @override
+  String payrollPaymentsByName(String text, String name) {
+    return '$text par $name';
+  }
+
+  @override
+  String get payrollPaymentsTileAgents => 'Agents';
+
+  @override
+  String get payrollPaymentsTileDue => 'Dû';
+
+  @override
+  String get payrollPaymentsTileDueHint => 'avant ce paiement';
+
+  @override
+  String get payrollPaymentsTileToPayOne => 'À verser';
+
+  @override
+  String get payrollPaymentsTilePaidOne => 'Versé';
+
+  @override
+  String get payrollPaymentsTilePart => 'part versée';
+
+  @override
+  String payrollPaymentsTilePartRounded(int n, String step) {
+    return '$n % · arrondi $step';
+  }
+
+  @override
+  String payrollPaymentsTileProgress(String paid, int n) {
+    return '$paid sur $n';
+  }
+
+  @override
+  String get payrollPaymentsTileLeft => 'Devient arriéré';
+
+  @override
+  String get payrollPaymentsTileLeftHint => 'part non versée';
+
+  @override
+  String get payrollPaymentsNoneLeft => 'aucun';
+
+  @override
+  String get payrollPaymentsNotFoundTitle => 'Paiement introuvable';
+
+  @override
+  String get payrollPaymentsNotFoundHint =>
+      'Il a été supprimé, ou n\'est pas encore arrivé sur cette tablette.';
+
+  @override
+  String get payrollPaymentsCardDraft =>
+      'Brouillon — à soumettre à la direction';
+
+  @override
+  String get payrollPaymentsCardDraftHint =>
+      'Rien n\'est réservé tant que le paiement n\'est pas soumis.';
+
+  @override
+  String get payrollPaymentsCardSubmitted => 'En attente de validation';
+
+  @override
+  String payrollPaymentsPreparedBy(String name) {
+    return 'Préparé par $name';
+  }
+
+  @override
+  String get payrollPaymentsCardApproved =>
+      'Validé — les versements peuvent être enregistrés';
+
+  @override
+  String payrollPaymentsCardApprovedHint(String paid, int n) {
+    return '$paid sur $n agents payés.';
+  }
+
+  @override
+  String get payrollPaymentsCardRejected => 'Refusé par la direction';
+
+  @override
+  String payrollPaymentsReason(String reason) {
+    return 'Motif : « $reason »';
+  }
+
+  @override
+  String get payrollPaymentsCardPaid => 'Tous les versements sont enregistrés';
+
+  @override
+  String get payrollPaymentsCardClosed => 'Clôturé avant la fin';
+
+  @override
+  String get payrollPaymentsSelfApproved =>
+      'Préparé et validé par la même personne';
+
+  @override
+  String get payrollPaymentsStepPrepared => 'Préparé';
+
+  @override
+  String get payrollPaymentsStepSubmitted => 'Soumis';
+
+  @override
+  String get payrollPaymentsStepApproved => 'Validé';
+
+  @override
+  String get payrollPaymentsStepRejected => 'Refusé';
+
+  @override
+  String get payrollPaymentsStepPaid => 'Versé';
+
+  @override
+  String get payrollPaymentsWaitsManagement => 'Attend la direction';
+
+  @override
+  String get payrollPaymentsWaitsReview => 'Attend la vérification';
+
+  @override
+  String get payrollPaymentsActionDelete => 'Supprimer';
+
+  @override
+  String get payrollPaymentsActionEdit => 'Modifier';
+
+  @override
+  String get payrollPaymentsActionSubmit => 'Soumettre';
+
+  @override
+  String get payrollPaymentsActionWithdraw => 'Retirer';
+
+  @override
+  String get payrollPaymentsActionReject => 'Refuser';
+
+  @override
+  String get payrollPaymentsActionApprove => 'Valider';
+
+  @override
+  String get payrollPaymentsActionCorrect => 'Corriger';
+
+  @override
+  String get payrollPaymentsActionPay => 'Enregistrer les versements';
+
+  @override
+  String get payrollPaymentsActionClose => 'Clôturer';
+
+  @override
+  String get payrollPaymentsActionConform => 'Conforme';
+
+  @override
+  String get payrollPaymentsActionFlag => 'Signaler';
+
+  @override
+  String get payrollPaymentsActionFlagEdit => 'Modifier le signalement';
+
+  @override
+  String get payrollPaymentsActionCancelDeclaration => 'Annuler la déclaration';
+
+  @override
+  String get payrollPaymentsActionSheet => 'Feuille d\'émargement';
+
+  @override
+  String get payrollPaymentsDeclReady =>
+      'Déclaré avec l\'accord du promoteur — prêt à verser';
+
+  @override
+  String get payrollPaymentsDeclReadyHint =>
+      'L\'accord vaut validation : les versements peuvent être enregistrés.';
+
+  @override
+  String get payrollPaymentsDeclToReview =>
+      'Déclaré et versé — à vérifier par la direction';
+
+  @override
+  String payrollPaymentsDeclPaidBy(String name) {
+    return 'Payé par $name avec l\'accord du promoteur.';
+  }
+
+  @override
+  String get payrollPaymentsDeclConform => 'Déclaration vérifiée : conforme';
+
+  @override
+  String get payrollPaymentsDeclFlagged =>
+      'Déclaration signalée par la direction';
+
+  @override
+  String get payrollPaymentsDeclCancelled => 'Déclaration annulée';
+
+  @override
+  String get payrollPaymentsDeclCancelledPaid =>
+      'Déclaration annulée — les versements ont été retirés';
+
+  @override
+  String get payrollPaymentsDeclBadge => 'Circuit déclaration';
+
+  @override
+  String get payrollPaymentsDeclStepAgreement => 'Accord du promoteur';
+
+  @override
+  String get payrollPaymentsDeclByEconome =>
+      'par l\'économe, au moment de payer';
+
+  @override
+  String get payrollPaymentsDeclByManagement => 'par la direction';
+
+  @override
+  String payrollPaymentsDeclMethod(String method) {
+    return 'Accord du promoteur : $method';
+  }
+
+  @override
+  String get payrollPaymentsNoProof => 'Aucune preuve jointe';
+
+  @override
+  String get payrollPaymentsProofs => 'Preuves';
+
+  @override
+  String get payrollPaymentsProofAdd => 'Ajouter';
+
+  @override
+  String get payrollPaymentsProofAddTitle => 'Ajouter une preuve';
+
+  @override
+  String get payrollPaymentsProofAdded => 'Preuve ajoutée';
+
+  @override
+  String payrollPaymentsProofOpen(int n) {
+    return 'Ouvrir la preuve $n';
+  }
+
+  @override
+  String get payrollPaymentsProofFailed =>
+      'Preuve indisponible : réessayez avec le réseau.';
+
+  @override
+  String get payrollPaymentsProofRefused => 'Refusée';
+
+  @override
+  String payrollPaymentsNote(String note) {
+    return 'Note de l\'économe : $note';
+  }
+
+  @override
+  String get payrollPaymentsCashTitle => 'Espèces en caisse';
+
+  @override
+  String get payrollPaymentsCashHint =>
+      'Ce que ce paiement demande à la caisse d\'espèces';
+
+  @override
+  String get payrollPaymentsCashCovers => 'Les fonds couvrent ce paiement';
+
+  @override
+  String payrollPaymentsCashShort(String amount) {
+    return 'Il manque $amount en espèces';
+  }
+
+  @override
+  String get payrollPaymentsCashShortHint =>
+      'Vérifiez la caisse avant de verser. Le paiement n\'est pas bloqué.';
+
+  @override
+  String get payrollPaymentsCashUnknown =>
+      'Solde de la caisse non lu : il demande le réseau et l\'accès à la Trésorerie.';
+
+  @override
+  String payrollPaymentsCashNeeds(String need, String available) {
+    return '$need en espèces · $available disponibles après les paiements déjà validés';
+  }
+
+  @override
+  String payrollPaymentsCashBalance(String balance, String after) {
+    return 'Solde $balance · après : $after';
+  }
+
+  @override
+  String get payrollPaymentsColDue => 'Dû';
+
+  @override
+  String get payrollPaymentsColToPay => 'À verser';
+
+  @override
+  String get payrollPaymentsColReceived => 'Reçu';
+
+  @override
+  String get payrollPaymentsColShare => 'Part';
+
+  @override
+  String get payrollPaymentsColLeft => 'Reste';
+
+  @override
+  String get payrollPaymentsColMode => 'Mode';
+
+  @override
+  String get payrollPaymentsSettled => 'Soldé';
+
+  @override
+  String get payrollPaymentsAdjusted => 'ajusté à la main';
+
+  @override
+  String payrollPaymentsLineTotal(String agents) {
+    return 'Total · $agents';
+  }
+
+  @override
+  String payrollPaymentsLineTotals(String due, String amount, String left) {
+    return 'dû $due · à verser $amount · reste $left';
+  }
+
+  @override
+  String payrollPaymentsLineTotalsPaid(String due, String amount, String left) {
+    return 'dû $due · reçu $amount · reste $left';
+  }
+
+  @override
+  String payrollPaymentsCardDue(String mode, String due) {
+    return '$mode · dû $due';
+  }
+
+  @override
+  String payrollPaymentsCardLeft(String left) {
+    return 'reste $left';
+  }
+
+  @override
+  String get payrollPaymentsLinePaid => 'payé';
+
+  @override
+  String payrollPaymentsMonthsCovered(String months) {
+    return '$months';
+  }
+
+  @override
+  String payrollPaymentsManualItem(String month) {
+    return 'arriéré $month';
+  }
+
+  @override
+  String get payrollPaymentsRuleNotApplicable =>
+      'L\'état du paiement a changé : ce geste n\'est plus possible.';
+
+  @override
+  String get payrollPaymentsRuleForbidden =>
+      'Votre compte n\'a pas le droit de faire ce geste.';
+
+  @override
+  String get payrollPaymentsRuleBusy =>
+      'Un geste attend encore la réponse du serveur.';
+
+  @override
+  String get payrollPaymentsRuleOffline => 'Ce geste demande le réseau.';
+
+  @override
+  String get payrollPaymentsRuleEmpty =>
+      'Aucun agent à payer, ou un total à 0.';
+
+  @override
+  String get payrollPaymentsRuleInvalid => 'Saisie à vérifier.';
+
+  @override
+  String get payrollPaymentsRuleStale =>
+      'Les montants dus ont changé : revoyez le paiement.';
+
+  @override
+  String get payrollPaymentsRuleExceeds =>
+      'Somme déjà versée ou réservée par un autre paiement.';
+
+  @override
+  String payrollPaymentsRuleExceedsNames(String names) {
+    return 'Somme déjà versée ou réservée ailleurs : $names.';
+  }
+
+  @override
+  String get payrollPaymentsRuleAttendance =>
+      'Le pointage de ce mois n\'est pas clos.';
+
+  @override
+  String get payrollPaymentsRulePrevious =>
+      'Un mois plus ancien attend encore la direction.';
+
+  @override
+  String get payrollPaymentsRuleLater =>
+      'Un mois plus récent est déjà engagé : passez par un arriéré créé à la main.';
+
+  @override
+  String get payrollPaymentsRuleReason => 'Le motif compte 4 à 500 caractères.';
+
+  @override
+  String get payrollPaymentsRuleFlagReason =>
+      'Choisissez un motif de la liste.';
+
+  @override
+  String get payrollPaymentsRuleDeclarationOff =>
+      'L\'école n\'a pas ouvert la déclaration.';
+
+  @override
+  String get payrollPaymentsRuleDeclarationLimit =>
+      'Le plafond des déclarations pas encore vérifiées est dépassé.';
+
+  @override
+  String get payrollPaymentsRuleProofRequired => 'L\'école demande une preuve.';
+
+  @override
+  String get payrollPaymentsRuleTooManyProofs =>
+      'Cinq preuves au plus par paiement.';
+
+  @override
+  String get payrollPaymentsRuleProofUnsupported =>
+      'Une preuve est une photo JPEG ou PNG, ou un PDF.';
+
+  @override
+  String get payrollPaymentsRuleProofTooLarge =>
+      'Une preuve pèse 10 Mo au plus.';
+
+  @override
+  String get payrollPaymentsRuleApprovalMethod =>
+      'Dites comment l\'accord a été donné.';
+
+  @override
+  String get payrollPaymentsRuleNotValidated =>
+      'Le calcul de ce mois n\'est pas encore verrouillé sur cette tablette.';
+
+  @override
+  String get payrollPaymentsRuleSignature =>
+      'Faites signer l\'agent avant d\'enregistrer.';
+
+  @override
+  String get payrollPaymentsRuleMobile =>
+      'Opérateur et numéro complet à saisir.';
+
+  @override
+  String get payrollPaymentsRuleBank => 'Banque à saisir.';
+
+  @override
+  String get payrollPaymentsRuleReference =>
+      'La référence compte au moins 6 caractères.';
+
+  @override
+  String get payrollPaymentsRuleBalance =>
+      'Ce versement dépasse ce qui reste à verser.';
+
+  @override
+  String get payrollPaymentsRuleRefusedMoney =>
+      'De l\'argent déjà remis attend d\'être régularisé sur ce paiement.';
+
+  @override
+  String get payrollPaymentsRuleArrearInUse =>
+      'Un paiement verse ou réserve cet arriéré.';
+
+  @override
+  String get payrollPaymentsRuleSettings =>
+      'Les réglages ont changé ailleurs : relisez-les.';
+
+  @override
+  String get payrollPaymentsCodeNotPayable =>
+      'Le paiement n\'était plus en vigueur.';
+
+  @override
+  String get payrollPaymentsCodeNotOnPayment =>
+      'Cet agent n\'est pas sur le paiement.';
+
+  @override
+  String get payrollPaymentsCodeReopened => 'Le mois a été rouvert depuis.';
+
+  @override
+  String get payrollPaymentsCodeIncomplete =>
+      'La preuve du versement est incomplète.';
+
+  @override
+  String get payrollPaymentsCodeCircuit =>
+      'L\'école exige un paiement approuvé : ce versement n\'en a pas.';
+
+  @override
+  String get payrollPaymentsCodeParent =>
+      'Le paiement dont il dépend a été refusé.';
+
+  @override
+  String get payrollPaymentsCodeProofLocked =>
+      'Déclaration déjà vérifiée : plus de nouvelle preuve.';
+
+  @override
+  String get payrollPaymentsCodeCurrency =>
+      'Une retenue est dans une autre devise que la ligne.';
+
+  @override
+  String get payrollPaymentsCodeConflict =>
+      'Le serveur connaît déjà ce paiement avec un autre contenu : signalez-le à ETEELO.';
+
+  @override
+  String get payrollPaymentsCodeArrear =>
+      'Nature, période ou montant hors des réglages de l\'école.';
+
+  @override
+  String get payrollPaymentsCodeWaiting =>
+      'Un envoi précédent n\'est pas encore arrivé.';
+
+  @override
+  String payrollPaymentsCodeUnknown(String code) {
+    return 'Refusé par le serveur ($code).';
+  }
+
+  @override
+  String get payrollPaymentsFailed =>
+      'L\'écriture sur la tablette a échoué. Réessayez.';
+
+  @override
+  String get payrollPaymentsSendingNotice =>
+      'Envoyé, réponse attendue : l\'état changera dès l\'accord du serveur.';
+
+  @override
+  String get payrollPaymentsDoneSubmitted => 'Soumis à la direction';
+
+  @override
+  String get payrollPaymentsDoneDeleted => 'Paiement supprimé';
+
+  @override
+  String get payrollPaymentsDoneWithdrawn => 'Paiement repris en brouillon';
+
+  @override
+  String get payrollPaymentsDoneApproved =>
+      'Paiement validé · à verser par la caisse';
+
+  @override
+  String get payrollPaymentsDoneRejected => 'Paiement refusé';
+
+  @override
+  String get payrollPaymentsDoneClosed =>
+      'Paiement clôturé · le reste redevient disponible';
+
+  @override
+  String get payrollPaymentsDoneConform => 'Paiement vérifié : conforme';
+
+  @override
+  String get payrollPaymentsDoneFlagged => 'Paiement signalé';
+
+  @override
+  String get payrollPaymentsDoneCancelled =>
+      'Déclaration annulée · montants à nouveau dus';
+
+  @override
+  String get payrollPaymentsDoneCorrected =>
+      'Paiement repris en brouillon : corrigez-le, puis soumettez-le';
+
+  @override
+  String get payrollPaymentsRejectTitle => 'Refuser le paiement';
+
+  @override
+  String get payrollPaymentsRejectReason => 'Motif du refus';
+
+  @override
+  String get payrollPaymentsRejectHint =>
+      'Ex. : trésorerie insuffisante, montants à revoir…';
+
+  @override
+  String get payrollPaymentsCloseTitle => 'Clôturer le paiement';
+
+  @override
+  String payrollPaymentsCloseBody(String left) {
+    return '$left ne seront pas versés par ce paiement : ils redeviennent disponibles pour un autre.';
+  }
+
+  @override
+  String get payrollPaymentsCloseReason => 'Motif de la clôture';
+
+  @override
+  String get payrollPaymentsCloseHint => 'Ex. : agent absent, caisse vide…';
+
+  @override
+  String get payrollPaymentsDeleteTitle => 'Supprimer ce paiement ?';
+
+  @override
+  String get payrollPaymentsDeleteBody =>
+      'Rien n\'a été versé. Son numéro ne sera pas réutilisé.';
+
+  @override
+  String get payrollPaymentsKeep => 'Garder';
+
+  @override
+  String get payrollPaymentsCancel => 'Annuler';
+
+  @override
+  String get payrollPaymentsClose => 'Fermer';
+
+  @override
+  String get payrollPaymentsFlagTitle => 'Signaler le paiement';
+
+  @override
+  String get payrollPaymentsFlagBody =>
+      'La déclaration reste enregistrée. L\'économe voit le motif et peut l\'annuler si elle est erronée.';
+
+  @override
+  String get payrollPaymentsFlagNote => 'Précision (facultatif)';
+
+  @override
+  String get payrollPaymentsFlagNoteHint => 'Ex. : 3 agents n\'ont pas signé';
+
+  @override
+  String get payrollPaymentsFlagNoReason =>
+      'Aucun motif n\'est réglé par l\'école : ajoutez-en un dans RH · Paie ▸ Configuration.';
+
+  @override
+  String payrollPaymentsCancelEffectPaid(String amount) {
+    return '$amount de versements retirés des fiches de paie';
+  }
+
+  @override
+  String get payrollPaymentsCancelEffectNone => 'Rien n\'avait été versé';
+
+  @override
+  String get payrollPaymentsCancelEffectCash =>
+      'La caisse n\'est recréditée que si aucune clôture n\'a déjà compté la sortie';
+
+  @override
+  String get payrollPaymentsCancelEffectDue =>
+      'Les montants redeviennent dus aux agents';
+
+  @override
+  String get payrollPaymentsCancelEffectLocked =>
+      'Le calcul du mois reste verrouillé';
+
+  @override
+  String get payrollPaymentsPayEyebrow => 'Enregistrer les versements';
+
+  @override
+  String payrollPaymentsPayTitle(String amount, String agents) {
+    return '$amount à verser · $agents';
+  }
+
+  @override
+  String payrollPaymentsPayProgress(String paid, int n) {
+    return '$paid sur $n agents payés';
+  }
+
+  @override
+  String get payrollPaymentsPayCashShort =>
+      'Les fonds disponibles ne couvrent pas tout : vérifiez la caisse avant de verser.';
+
+  @override
+  String get payrollPaymentsPayCashHelp =>
+      'Cochez chaque agent une fois qu\'il a signé la feuille d\'émargement.';
+
+  @override
+  String get payrollPaymentsPayRefHelp =>
+      'Cochez les agents payés, puis donnez la référence de l\'opération : une seule pour tous, ou une par agent.';
+
+  @override
+  String get payrollPaymentsPayAllSigned => 'Tous ont signé';
+
+  @override
+  String get payrollPaymentsPayAllPaid => 'Tous sont payés';
+
+  @override
+  String get payrollPaymentsPaySigned => 'A signé';
+
+  @override
+  String get payrollPaymentsPayDone => 'Payé';
+
+  @override
+  String get payrollPaymentsPayCommonRef => 'Référence commune';
+
+  @override
+  String get payrollPaymentsPayPerAgent => 'Une référence par agent';
+
+  @override
+  String get payrollPaymentsPayReference => 'Référence';
+
+  @override
+  String get payrollPaymentsPayMissing => 'Coordonnées à compléter';
+
+  @override
+  String payrollPaymentsPayEditMode(String name) {
+    return 'Changer le mode de $name';
+  }
+
+  @override
+  String get payrollPaymentsPayEditDone => 'Terminé';
+
+  @override
+  String payrollPaymentsPayModeCount(String mode, int n) {
+    return '$mode · $n';
+  }
+
+  @override
+  String payrollPaymentsPayConfirm(String agents, String amount) {
+    return 'Verser à $agents · $amount';
+  }
+
+  @override
+  String get payrollPaymentsPayConfirmNone => 'Cochez les agents payés';
+
+  @override
+  String payrollPaymentsPayStamp(String amount) {
+    return 'Versé · $amount';
+  }
+
+  @override
+  String payrollPaymentsPayPartial(String done, int n, String names) {
+    return '$done sur $n versements enregistrés. Non enregistrés : $names.';
+  }
+
+  @override
+  String payrollPaymentsPaySaved(String agents, String amount) {
+    return 'Versements enregistrés · $agents · $amount';
+  }
+
+  @override
+  String payrollPaymentsPayLeftRow(String left) {
+    return '$left à verser';
+  }
+
+  @override
+  String get payrollPaymentsReceivedAll => 'Reçu · toutes périodes';
+
+  @override
+  String payrollPaymentsReceivedMonth(String month) {
+    return 'Reçu en $month';
+  }
+
+  @override
+  String get payrollPaymentsAgentShare => 'du dû';
+
+  @override
+  String get payrollPaymentsAgentDue => 'Restait dû';
+
+  @override
+  String get payrollPaymentsAgentReceived => 'Reçu';
+
+  @override
+  String get payrollPaymentsAgentLeft => 'Devient arriéré';
+
+  @override
+  String get payrollPaymentsTabPayment => 'Ce paiement';
+
+  @override
+  String get payrollPaymentsTabPaymentShort => 'Paiement';
+
+  @override
+  String get payrollPaymentsTabCalc => 'Calcul';
+
+  @override
+  String payrollPaymentsTabCalcNet(String amount) {
+    return 'net $amount';
+  }
+
+  @override
+  String get payrollPaymentsTabPayslip => 'Bulletin de paie';
+
+  @override
+  String get payrollPaymentsTabPayslipShort => 'Bulletin';
+
+  @override
+  String get payrollPaymentsTabTracking => 'Suivi';
+
+  @override
+  String get payrollPaymentsAgentAmountTitle => 'Montant de ce paiement';
+
+  @override
+  String get payrollPaymentsAgentLeftRow => 'Reste → devient arriéré';
+
+  @override
+  String get payrollPaymentsAgentToPayRow => 'Encore à verser';
+
+  @override
+  String get payrollPaymentsAgentPayouts => 'Versement';
+
+  @override
+  String get payrollPaymentsAgentNoPayout =>
+      'Rien n\'est encore versé à cet agent.';
+
+  @override
+  String get payrollPaymentsAgentSigned => 'émargé';
+
+  @override
+  String get payrollPaymentsAgentAfterClosing => 'après la clôture du paiement';
+
+  @override
+  String get payrollPaymentsAgentPending => 'en attente d\'envoi';
+
+  @override
+  String get payrollPaymentsAgentCancelPayout => 'Annuler ce versement';
+
+  @override
+  String get payrollPaymentsAgentCancelHint =>
+      'Si l\'argent est revenu. Le montant redevient dû à l\'agent.';
+
+  @override
+  String get payrollPaymentsPayoutCancelled => 'Versement annulé';
+
+  @override
+  String payrollPaymentsAgentSituation(String month) {
+    return 'Situation de $month après ce paiement';
+  }
+
+  @override
+  String get payrollPaymentsAgentPaidBefore => 'Versé hors de ce paiement';
+
+  @override
+  String get payrollPaymentsAgentThisPayment => 'Ce paiement';
+
+  @override
+  String get payrollPaymentsAgentStillDue => 'Reste dû';
+
+  @override
+  String payrollPaymentsAgentMonthNet(String amount) {
+    return 'Net du mois $amount';
+  }
+
+  @override
+  String get payrollPaymentsAgentItems => 'Mois couverts';
+
+  @override
+  String get payrollPaymentsAgentNoCalc =>
+      'Le calcul de ce mois n\'est pas sur la tablette.';
+
+  @override
+  String get payrollPaymentsAgentOpenRecord => 'Ouvrir le dossier';
+
+  @override
+  String payrollPaymentsAgentPosition(String index, int n) {
+    return '$index / $n';
+  }
+
+  @override
+  String get payrollPaymentsAgentPrevious => 'Agent précédent';
+
+  @override
+  String get payrollPaymentsAgentNext => 'Agent suivant';
+
+  @override
+  String get payrollPaymentsCompareTitle => 'Les montants ont changé';
+
+  @override
+  String get payrollPaymentsCompareBody =>
+      'Le serveur ne trouve pas les mêmes montants que cette tablette. Rien n\'est envoyé : le paiement est revenu en brouillon.';
+
+  @override
+  String get payrollPaymentsCompareTablet => 'Cette tablette';
+
+  @override
+  String get payrollPaymentsCompareServer => 'Le serveur';
+
+  @override
+  String get payrollPaymentsCompareNoLines =>
+      'Le calcul du mois a changé ailleurs. Synchronisez, puis revoyez le paiement.';
+
+  @override
+  String get payrollPaymentsCompareAction => 'Synchroniser et revoir';
+
+  @override
+  String get payrollPaymentsCompareOpen => 'Comparer';
+
+  @override
+  String payrollPaymentsRefusedTitle(String reason) {
+    return 'Refusé par le serveur : $reason';
+  }
+
+  @override
+  String get payrollPaymentsPdfOffline => 'Le document demande le réseau.';
+
+  @override
+  String get payrollPaymentsPdfBusy =>
+      'Le serveur prépare déjà un long document : réessayez dans un instant.';
+
+  @override
+  String get payrollPaymentsPdfFailed =>
+      'Le document n\'a pas pu être préparé.';
+
+  @override
+  String get payrollPaymentsPdfNotPayable =>
+      'Ce paiement n\'a rien à verser : pas de feuille d\'émargement.';
+
+  @override
+  String get payrollPaymentsPdfNoCash =>
+      'Aucun agent en espèces ne reste à payer.';
 }

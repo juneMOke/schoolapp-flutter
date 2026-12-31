@@ -31,6 +31,9 @@ class HrPresenceBanner extends StatelessWidget {
   /// la tête, au lieu du filet or en tête.
   final bool ledger;
 
+  /// Le surtitre ; `null` — le défaut — : « RH · Présences ».
+  final String? eyebrow;
+
   const HrPresenceBanner({
     super.key,
     required this.title,
@@ -39,6 +42,7 @@ class HrPresenceBanner extends StatelessWidget {
     this.actions = const [],
     this.children = const [],
     this.ledger = false,
+    this.eyebrow,
   });
 
   static const _wide = EdgeInsets.fromLTRB(
@@ -81,7 +85,9 @@ class HrPresenceBanner extends StatelessWidget {
     final texts = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        KubaBannerOvertitle(AppLocalizations.of(context)!.hrPresenceEyebrow),
+        KubaBannerOvertitle(
+          eyebrow ?? AppLocalizations.of(context)!.hrPresenceEyebrow,
+        ),
         const SizedBox(height: AppSpacing.xs),
         Semantics(
           header: true,
