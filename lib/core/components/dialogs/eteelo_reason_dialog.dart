@@ -120,6 +120,12 @@ class _EteeloReasonDialogState extends State<EteeloReasonDialog> {
             minLines: 4,
             maxLines: 4,
             required: widget.isRequired,
+            // Le reproche s'efface dès qu'on y répond.
+            onChanged: (_) {
+              if (_showError || _tooShort) {
+                setState(() => _showError = _tooShort = false);
+              }
+            },
             inputFormatters: [
               if (maxLength != null)
                 LengthLimitingTextInputFormatter(maxLength),

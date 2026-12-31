@@ -366,7 +366,11 @@ void main() {
       await tap(tester, find.text('Corriger'));
       expect(saved, isEmpty);
       expect(find.text('Corriger une note publiée'), findsOneWidget);
+      await tap(tester, find.text('Corriger').last);
+      expect(find.text('Écrivez un motif.'), findsOneWidget);
       await tester.enterText(find.byType(TextField).last, 'Erreur de report');
+      await settle(tester);
+      expect(find.text('Écrivez un motif.'), findsNothing);
       await tap(tester, find.text('Corriger').last);
       final reasons = {for (final r in saved) r.studentId: r.motifCorrection};
       // L'élève noté pour la première fois n'est pas une correction.
