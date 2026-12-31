@@ -60,3 +60,37 @@ Future<void> _payrollV2(DatabaseExecutor db) async {
     payrollArrearsPrioritiesTable,
   ]);
 }
+
+/// v219 — les paiements de la Paie v2 (contrat `PAIE_V2_CONTRAT_BACK`) :
+/// paiements, lignes, éléments, gestes, preuves, arriérés créés à la main et
+/// leurs versements ; le paiement d'un versement de salaire ; le bloc
+/// `payments` des réglages.
+///
+/// Rien n'est repris : un versement d'avant n'a pas de paiement, et la file
+/// d'envoi reste telle quelle. Les versements oublient leur curseur — une
+/// version antérieure a pu recevoir des `paymentId` sans les lire — et le
+/// socle le sien, pour que les réglages arrivent.
+Future<void> _payrollPayments(DatabaseExecutor db) async {
+  await _createTables(db, payrollPaymentTables);
+  await _addColumns(db, 'payroll_disbursements', const {
+    'payment_id': 'TEXT',
+    'after_closing': 'INTEGER NOT NULL DEFAULT 0',
+    'push_entry_id': 'TEXT',
+  });
+  await _addColumns(db, 'ref_payroll_settings', const {
+    'payments': 'TEXT',
+    'settings_version': 'INTEGER',
+  });
+  Future<bool> exists(String table) async =>
+      (await db.rawQuery('PRAGMA table_info($table)')).isNotEmpty;
+  if (await exists('payroll_disbursements')) {
+    await db.execute(_ifNotExists(kPayrollDisbursementsPaymentIndexSql));
+  }
+  if (await exists('sync_meta')) {
+    await db.execute(
+      "DELETE FROM sync_meta WHERE resource = 'payroll_disbursements' "
+      "OR resource LIKE 'payroll\\_disbursements@%' ESCAPE '\\' "
+      "OR resource LIKE 'enrollment\\_referential%' ESCAPE '\\'",
+    );
+  }
+}

@@ -47,7 +47,10 @@ const TableSchema refPayrollSettingsTable = TableSchema(
       staff_loans_enabled INTEGER,
       signature_beneficiary_label TEXT,
       signature_director_label TEXT,
-      signature_cashier_label TEXT
+      signature_cashier_label TEXT,
+      -- Le bloc `payments` (v219), JSON tel que servi, et la version en place.
+      payments TEXT,
+      settings_version INTEGER
     )
   ''',
 );
@@ -258,6 +261,10 @@ const TableSchema salaryAdvancesTable = TableSchema(
   ],
 );
 
+const String kPayrollDisbursementsPaymentIndexSql =
+    'CREATE INDEX idx_payroll_disbursements_payment '
+    'ON payroll_disbursements(payment_id)';
+
 /// `payroll_disbursements` — un salaire versé, un fait. Le montant est le net
 /// figé, jamais une saisie. `validation_gesture_id` nomme la validation sous
 /// laquelle l'argent est sorti.
@@ -295,7 +302,12 @@ const TableSchema payrollDisbursementsTable = TableSchema(
       sync_error_code TEXT,
       created_at INTEGER NOT NULL DEFAULT 0,
       -- Le lot (v211), en fin de table : mobile money et virement seulement.
-      batch_id TEXT
+      batch_id TEXT,
+      -- Le paiement (v219), en fin de table. `push_entry_id` : l'entrée de la
+      -- file qui porte ce versement avec d'autres ; NULL hors paiement.
+      payment_id TEXT,
+      after_closing INTEGER NOT NULL DEFAULT 0,
+      push_entry_id TEXT
     )
   ''',
   createIndexSql: [
@@ -303,6 +315,7 @@ const TableSchema payrollDisbursementsTable = TableSchema(
         'ON payroll_disbursements(school_id, month)',
     'CREATE INDEX idx_payroll_disbursements_cancellation '
         'ON payroll_disbursements(cancellation_id)',
+    kPayrollDisbursementsPaymentIndexSql,
   ],
 );
 

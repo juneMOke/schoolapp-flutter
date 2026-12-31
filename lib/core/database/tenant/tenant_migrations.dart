@@ -29,6 +29,7 @@ import 'package:school_app_flutter/core/database/schema/editique_offline_schema.
 import 'package:school_app_flutter/core/database/schema/enrollment_level_correction_schema.dart';
 import 'package:school_app_flutter/core/database/schema/enrollment_suspension_schema.dart';
 import 'package:school_app_flutter/core/database/schema/payment_corrections_schema.dart';
+import 'package:school_app_flutter/core/database/schema/payroll_payments_schema.dart';
 import 'package:school_app_flutter/core/database/schema/payroll_schema.dart';
 import 'package:school_app_flutter/core/database/schema/staff_attendance_schema.dart';
 import 'package:school_app_flutter/core/database/schema/staff_offline_schema.dart';
@@ -423,6 +424,9 @@ Future<void> migrateTenantDatabase(
   }
   if (upTo(218)) {
     await _repullSchoolCalendars(db);
+  }
+  if (upTo(219)) {
+    await _payrollPayments(db);
   }
 }
 
