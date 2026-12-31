@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:school_app_flutter/features/payroll/domain/entities/payments/payroll_payment_settings.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_currency_settings.dart';
 
 export 'package:school_app_flutter/features/payroll/domain/entities/payroll_currency_settings.dart';
@@ -65,6 +66,10 @@ class PayrollSettings extends Equatable {
   /// montre pas et ne les remonte pas : leurs valeurs ci-dessus sont les
   /// défauts du serveur, qu'elle n'a pas à imposer.
   final bool wideSettingsServed;
+
+  /// Paie v2 — les réglages des paiements, et la version en place.
+  final PayrollPaymentSettings payments;
+  final int? version;
   final RecordSyncState syncState;
 
   const PayrollSettings({
@@ -87,6 +92,8 @@ class PayrollSettings extends Equatable {
     this.signatureDirectorLabel,
     this.signatureCashierLabel,
     this.wideSettingsServed = false,
+    this.payments = PayrollPaymentSettings.defaults,
+    this.version,
     this.syncState = RecordSyncState.synced,
   });
 
@@ -165,6 +172,7 @@ class PayrollSettings extends Equatable {
     bool? salaryAdvancesEnabled,
     bool? staffLoansEnabled,
     ({String? beneficiary, String? director, String? cashier})? signatures,
+    PayrollPaymentSettings? payments,
     RecordSyncState? syncState,
   }) => PayrollSettings(
     monthlyHoursDivisor: monthlyHoursDivisor ?? this.monthlyHoursDivisor,
@@ -198,6 +206,8 @@ class PayrollSettings extends Equatable {
         ? signatureCashierLabel
         : signatures.cashier,
     wideSettingsServed: wideSettingsServed,
+    payments: payments ?? this.payments,
+    version: version,
     syncState: syncState ?? this.syncState,
   );
 
@@ -227,6 +237,8 @@ class PayrollSettings extends Equatable {
     signatureDirectorLabel,
     signatureCashierLabel,
     wideSettingsServed,
+    payments,
+    version,
     syncState,
   ];
 }
