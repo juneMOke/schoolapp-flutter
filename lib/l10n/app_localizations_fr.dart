@@ -51508,4 +51508,38 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get subMenuPayrollPayments => 'Paiements';
+
+  @override
+  String get payrollGateApproveTitle => 'Paiements de salaires à valider';
+
+  @override
+  String get payrollGateApproveHint =>
+      'Hors des totaux des dépenses et de la décision en lot.';
+
+  @override
+  String get payrollGateReviewTitle => 'Paiements de salaires à vérifier';
+
+  @override
+  String get payrollGateReviewHint =>
+      'Déclarés avec l\'accord du promoteur ; vérifiez-les un par un.';
+
+  @override
+  String get payrollGateToPayTitle => 'Paiements validés à verser';
+
+  @override
+  String get payrollGateToPayHint =>
+      'Un salaire ne sort de la caisse que par un paiement validé ou déclaré.';
+
+  @override
+  String payrollGateRow(String agents, String amount) {
+    return '$agents · $amount';
+  }
+
+  @override
+  String payrollGateProgress(String paid, int n, String left) {
+    return '$paid sur $n agents payés · reste $left';
+  }
+
+  @override
+  String get payrollGateOpen => 'Ouvrir le paiement';
 }

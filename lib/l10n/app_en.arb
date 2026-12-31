@@ -21214,5 +21214,16 @@
   "payrollWizardPreviousMonth": "Previous month",
   "payrollWizardNextMonth": "Next month",
   "payrollWizardBackShort": "Back",
-  "subMenuPayrollPayments": "Payments"
+  "subMenuPayrollPayments": "Payments",
+  "payrollGateApproveTitle": "Salary payments to approve",
+  "payrollGateApproveHint": "Outside the expense totals and batch decisions.",
+  "payrollGateReviewTitle": "Salary payments to review",
+  "payrollGateReviewHint": "Declared with the owner's agreement; review them one by one.",
+  "payrollGateToPayTitle": "Approved payments to pay",
+  "payrollGateToPayHint": "A salary only leaves the cash register through an approved or declared payment.",
+  "payrollGateRow": "{agents} · {amount}",
+  "@payrollGateRow": {"placeholders": {"agents": {"type": "String"}, "amount": {"type": "String"}}},
+  "payrollGateProgress": "{paid} of {n} staff paid · {left} left",
+  "@payrollGateProgress": {"placeholders": {"paid": {"type": "String"}, "n": {"type": "int"}, "left": {"type": "String"}}},
+  "payrollGateOpen": "Open the payment"
 }

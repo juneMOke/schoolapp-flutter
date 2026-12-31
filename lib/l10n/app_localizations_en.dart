@@ -51013,4 +51013,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get subMenuPayrollPayments => 'Payments';
+
+  @override
+  String get payrollGateApproveTitle => 'Salary payments to approve';
+
+  @override
+  String get payrollGateApproveHint =>
+      'Outside the expense totals and batch decisions.';
+
+  @override
+  String get payrollGateReviewTitle => 'Salary payments to review';
+
+  @override
+  String get payrollGateReviewHint =>
+      'Declared with the owner\'s agreement; review them one by one.';
+
+  @override
+  String get payrollGateToPayTitle => 'Approved payments to pay';
+
+  @override
+  String get payrollGateToPayHint =>
+      'A salary only leaves the cash register through an approved or declared payment.';
+
+  @override
+  String payrollGateRow(String agents, String amount) {
+    return '$agents · $amount';
+  }
+
+  @override
+  String payrollGateProgress(String paid, int n, String left) {
+    return '$paid of $n staff paid · $left left';
+  }
+
+  @override
+  String get payrollGateOpen => 'Open the payment';
 }

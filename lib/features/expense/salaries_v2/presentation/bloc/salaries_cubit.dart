@@ -13,6 +13,8 @@ import 'package:school_app_flutter/features/expense/salaries_v2/domain/salary_ba
 import 'package:school_app_flutter/features/expense/salaries_v2/domain/salary_flow.dart';
 import 'package:school_app_flutter/features/expense/salaries_v2/domain/salary_order.dart';
 import 'package:school_app_flutter/features/expense/salaries_v2/presentation/bloc/salaries_state.dart';
+import 'package:school_app_flutter/features/payroll/domain/entities/payments/payroll_payment_book.dart';
+import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_payment_use_cases.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_drafts.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_enums.dart';
 import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_money_use_cases.dart';
@@ -30,24 +32,28 @@ typedef SalaryBatchOutcome = ({
 /// Lecture locale, versements en file d'envoi.
 class SalariesCubit extends Cubit<SalariesState> {
   final LoadPayrollUseCase _load;
+  final LoadPayrollPaymentsUseCase? _payments;
   final DisbursePayrollUseCase _disburse;
   final ResourceSyncSignals _signals;
   final ExpenseRegisterMemory _memory;
   final IdGenerator _ids;
   final DateTime Function() _now;
   void Function()? _unwatch;
+  PayrollPaymentBook _book = PayrollPaymentBook.empty;
 
   /// Un lot part en une fois : deux appuis ne paient pas deux fois.
   bool _paying = false;
 
   SalariesCubit({
     required LoadPayrollUseCase load,
+    LoadPayrollPaymentsUseCase? payments,
     required DisbursePayrollUseCase disburse,
     required ResourceSyncSignals signals,
     required ExpenseRegisterMemory memory,
     required IdGenerator ids,
     DateTime Function() now = DateTime.now,
   }) : _load = load,
+       _payments = payments,
        _disburse = disburse,
        _signals = signals,
        _memory = memory,
@@ -74,7 +80,10 @@ class SalariesCubit extends Cubit<SalariesState> {
 
   Future<void> _read({required bool loading, Set<String>? lit}) async {
     final result = await _load();
+    // Une lecture manquée laisse les paiements d'avant.
+    final payments = await _payments?.call();
     if (isClosed) return;
+    _book = payments?.getOrElse(() => _book) ?? _book;
     result.fold(
       (failure) {
         if (!loading) return;
@@ -90,7 +99,7 @@ class SalariesCubit extends Cubit<SalariesState> {
           status: SalariesStatus.ready,
           failure: () => null,
           snapshot: snapshot,
-          view: SalariesView.of(snapshot, _dayOf(_now())),
+          view: SalariesView.of(snapshot, _dayOf(_now()), book: _book),
           lit: lit,
         ),
       ),

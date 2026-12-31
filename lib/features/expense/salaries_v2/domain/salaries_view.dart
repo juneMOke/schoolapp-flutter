@@ -4,6 +4,10 @@ import 'package:school_app_flutter/features/expense/salaries_v2/domain/salary_ad
 import 'package:school_app_flutter/features/expense/salaries_v2/domain/salary_flow.dart';
 import 'package:school_app_flutter/features/expense/salaries_v2/domain/salary_order.dart';
 import 'package:school_app_flutter/features/expense/salaries_v2/domain/salary_reconciliation.dart';
+import 'package:school_app_flutter/features/payroll/domain/entities/payments/payroll_payment_book.dart';
+import 'package:school_app_flutter/features/payroll/domain/entities/payments/payroll_payment_enums.dart';
+import 'package:school_app_flutter/features/payroll/domain/services/payments/payroll_payment_entry.dart';
+import 'package:school_app_flutter/features/payroll/domain/services/payments/payroll_payment_ledger.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_enums.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_snapshot.dart';
 import 'package:school_app_flutter/features/payroll/domain/services/payroll_ledger.dart';
@@ -29,24 +33,63 @@ class SalariesView {
   final List<SalaryAdvanceFlow> advances;
   final DateTime today;
 
+  /// Les paiements validés, pas encore tout versés : la seule voie par où un
+  /// salaire du circuit sort de la caisse.
+  final List<PayrollPaymentEntry> payments;
+
+  /// Les mois dont l'argent passe par un paiement : leur carte ne verse plus.
+  final Set<String> _circuitMonths;
+
   const SalariesView({
     required this.orders,
     required this.flows,
     required this.advances,
     required this.today,
-  });
+    this.payments = const [],
+    Set<String> circuitMonths = const {},
+  }) : _circuitMonths = circuitMonths;
 
-  factory SalariesView.of(PayrollSnapshot snapshot, DateTime today) {
+  factory SalariesView.of(
+    PayrollSnapshot snapshot,
+    DateTime today, {
+    PayrollPaymentBook book = PayrollPaymentBook.empty,
+  }) {
     final month =
         '${today.year.toString().padLeft(4, '0')}-'
         '${today.month.toString().padLeft(2, '0')}';
+    final orders = [
+      for (final view in PayrollLedger.history(snapshot, month))
+        if (view.payable.isNotEmpty) SalaryOrder.of(snapshot, view),
+    ];
+    final ledger = PayrollPaymentLedger(snapshot, book);
     return SalariesView(
       today: today,
-      orders: [
-        for (final view in PayrollLedger.history(snapshot, month))
-          if (view.payable.isNotEmpty) SalaryOrder.of(snapshot, view),
+      orders: orders,
+      payments: [
+        for (final payment in book.payments)
+          if (PayrollPaymentEntry.of(payment, ledger) case final entry
+              when !payment.isDeleted &&
+                  entry.status == PayrollPaymentStatus.approved)
+            entry,
       ],
-      flows: SalaryFlow.of(snapshot),
+      circuitMonths: {
+        for (final order in orders)
+          if (snapshot.settings.payments.circuitRequired ||
+              ledger.book.payments.any(
+                (p) =>
+                    !p.isDeleted &&
+                    (p.status.isInForce || p.status.reserves) &&
+                    p.lines.any(
+                      (line) => line.items.any(
+                        (item) =>
+                            item.source == PayrollItemSource.payroll &&
+                            item.key == order.month,
+                      ),
+                    ),
+              ))
+            order.month,
+      },
+      flows: SalaryFlow.of(snapshot, book),
       advances: SalaryAdvanceFlow.of(snapshot),
     );
   }
@@ -60,12 +103,26 @@ class SalariesView {
 
   // ── Tuiles (R2, R7, R8) ───────────────────────────────────────────────
 
-  List<SalaryOrder> get open => [
+  /// Ce mois se verse encore d'ici ? Non dès qu'un paiement s'en charge.
+  bool paysDirectly(SalaryOrder order) =>
+      order.isOpen && !_circuitMonths.contains(order.month);
+
+  /// Les ordres encore montrés : ceux que nul paiement ne remplace.
+  List<SalaryOrder> get cards => [
     for (final order in orders)
+      if (!_circuitMonths.contains(order.month)) order,
+  ];
+
+  List<SalaryOrder> get open => [
+    for (final order in cards)
       if (order.isOpen) order,
   ];
 
-  Map<String, int> get remaining => _add(open.map((o) => o.remaining));
+  Map<String, int> get remaining => _add([
+    for (final order in open) order.remaining,
+    for (final payment in payments)
+      {payment.currency: payment.remainingInCents},
+  ]);
 
   int get priorityCount => open.fold(0, (sum, o) => sum + o.priorityCount);
 
@@ -73,10 +130,16 @@ class SalariesView {
   int get unsettledAgents => {
     for (final order in open)
       for (final agent in order.agents)
-        if (agent.remainingInCents > 0) agent.id,
+        if (agent.remainingInCents > 0) agent.id.toLowerCase(),
+    for (final payment in payments)
+      for (final line in payment.lines)
+        if (line.remainingInCents > 0) line.staffMemberId.toLowerCase(),
   }.length;
 
-  String? get oldestOpenMonth => open.isEmpty ? null : open.last.month;
+  String? get oldestOpenMonth => [
+    for (final order in open) order.month,
+    for (final payment in payments) ?payment.month,
+  ].fold(null, (a, b) => a == null || b.compareTo(a) < 0 ? b : a);
 
   /// Le livre en préparation : pas encore un ordre, rien n'est dû.
   Map<String, int> get inPreparation => _add(

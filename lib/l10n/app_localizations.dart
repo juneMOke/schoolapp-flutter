@@ -75019,6 +75019,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Payments'**
   String get subMenuPayrollPayments;
+
+  /// No description provided for @payrollGateApproveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary payments to approve'**
+  String get payrollGateApproveTitle;
+
+  /// No description provided for @payrollGateApproveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Outside the expense totals and batch decisions.'**
+  String get payrollGateApproveHint;
+
+  /// No description provided for @payrollGateReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary payments to review'**
+  String get payrollGateReviewTitle;
+
+  /// No description provided for @payrollGateReviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Declared with the owner\'s agreement; review them one by one.'**
+  String get payrollGateReviewHint;
+
+  /// No description provided for @payrollGateToPayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved payments to pay'**
+  String get payrollGateToPayTitle;
+
+  /// No description provided for @payrollGateToPayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A salary only leaves the cash register through an approved or declared payment.'**
+  String get payrollGateToPayHint;
+
+  /// No description provided for @payrollGateRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{agents} · {amount}'**
+  String payrollGateRow(String agents, String amount);
+
+  /// No description provided for @payrollGateProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{paid} of {n} staff paid · {left} left'**
+  String payrollGateProgress(String paid, int n, String left);
+
+  /// No description provided for @payrollGateOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the payment'**
+  String get payrollGateOpen;
 }
 
 class _AppLocalizationsDelegate
