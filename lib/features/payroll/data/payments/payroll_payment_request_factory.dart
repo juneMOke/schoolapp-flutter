@@ -84,6 +84,7 @@ class PayrollPaymentRequestFactory {
       flagReasonCode: input.flagReasonCode,
       linesDigest: input.linesDigest,
       payrollExpected: input.payrollExpected,
+      expectedClientUpdatedAt: input.expectedClientUpdatedAt,
     ),
   );
 

@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/features/payroll/domain/services/payroll_ledger.dart';
 import 'package:school_app_flutter/features/payroll/domain/services/payroll_month.dart';
+import 'package:school_app_flutter/features/payroll/domain/entities/payments/payroll_payment_book.dart';
+import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_payment_use_cases.dart';
 import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_read_use_cases.dart';
 import 'package:school_app_flutter/features/payroll/presentation/bloc/payroll_commands.dart';
 import 'package:school_app_flutter/features/payroll/presentation/bloc/payroll_notice.dart';
@@ -16,6 +18,11 @@ import 'package:school_app_flutter/features/staff/presentation/bloc/staff_sync_s
 /// ou un flush la périme.
 class PayrollCubit extends Cubit<PayrollState> {
   final LoadPayrollUseCase _load;
+
+  /// Les paiements du circuit, qui retiennent la réouverture d'un mois ;
+  /// `null` : aucun n'est connu.
+  final LoadPayrollPaymentsUseCase? _payments;
+  PayrollPaymentBook _book = PayrollPaymentBook.empty;
   final StaffSyncSignals _signals;
   final PayrollCommands commands;
   final DateTime Function() _now;
@@ -34,8 +41,10 @@ class PayrollCubit extends Cubit<PayrollState> {
     required LoadPayrollUseCase load,
     required StaffSyncSignals signals,
     required this.commands,
+    LoadPayrollPaymentsUseCase? payments,
     DateTime Function() now = DateTime.now,
   }) : _load = load,
+       _payments = payments,
        _signals = signals,
        _now = now,
        super(PayrollState.initial(SchoolDayCalendar.dayOf(now())));
@@ -64,7 +73,9 @@ class PayrollCubit extends Cubit<PayrollState> {
   Future<void> _read({required bool loading}) async {
     if (isClosed) return;
     final result = await _load();
+    final payments = await _payments?.call();
     if (isClosed) return;
+    payments?.fold((_) {}, (book) => _book = book);
     result.fold(
       (failure) {
         if (loading) {
@@ -78,7 +89,7 @@ class PayrollCubit extends Cubit<PayrollState> {
         final month = first != null && state.month.compareTo(first) < 0
             ? first
             : state.month;
-        final view = PayrollLedger.monthView(snapshot, month);
+        final view = PayrollLedger.monthView(snapshot, month, book: _book);
         final today = SchoolDayCalendar.dayOf(_now());
         emit(
           state.copyWith(
@@ -91,6 +102,7 @@ class PayrollCubit extends Cubit<PayrollState> {
               snapshot,
               today.substring(0, 7),
               opened: {..._opened, month},
+              book: _book,
             ),
             clearFailure: true,
           ),
@@ -139,7 +151,7 @@ class PayrollCubit extends Cubit<PayrollState> {
 
   void _openMonth(String month) {
     if (month == state.month) return;
-    final view = PayrollLedger.monthView(state.snapshot, month);
+    final view = PayrollLedger.monthView(state.snapshot, month, book: _book);
     final known = state.history.any((v) => v.month == month);
     if (!known) _opened.add(month);
     emit(

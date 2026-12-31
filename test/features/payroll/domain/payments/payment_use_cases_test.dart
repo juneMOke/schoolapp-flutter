@@ -549,4 +549,106 @@ void main() {
       isNull,
     );
   });
+
+  group('un arriéré déjà connu', () {
+    ManualArrear known(
+      ManualArrearStatus status, {
+      PayrollReviewStatus? review,
+    }) => ManualArrear(
+      id: 'a',
+      nature: ManualArrearNature.openingBalance,
+      originMonth: '2025-12',
+      currency: 'USD',
+      amountPerStaffInCents: 1000,
+      staffMemberIds: const ['m-1'],
+      serverStatus: status,
+      circuit: review == null
+          ? PayrollCircuitKind.validation
+          : PayrollCircuitKind.declaration,
+      reviewStatus: review,
+      clientUpdatedAt: '2026-09-01T00:00:00.123456Z',
+    );
+
+    test('soumis, il ne se réécrit plus ; retiré ou refusé, si', () async {
+      final repository = _Arrears();
+      when(
+        () => repository.submit(any()),
+      ).thenAnswer((_) async => const Right('a'));
+      final useCase = SendManualArrearUseCase(
+        repository,
+        now: () => DateTime.utc(2026, 9, 5),
+      );
+      Future<PayrollPaymentRule?> resend(ManualArrearStatus status) async =>
+          _rule(
+            await useCase(
+              _context(arrears: [known(status)]),
+              const ManualArrearDraft(
+                id: 'a',
+                nature: ManualArrearNature.openingBalance,
+                originMonth: '2025-12',
+                currency: 'USD',
+                amountPerStaffInCents: 1000,
+                staffMemberIds: ['m-1'],
+              ),
+            ),
+          );
+      expect(
+        await resend(ManualArrearStatus.submitted),
+        PayrollPaymentRule.notApplicable,
+      );
+      expect(await resend(ManualArrearStatus.withdrawn), isNull);
+      expect(await resend(ManualArrearStatus.rejected), isNull);
+    });
+
+    test('approuver dit toujours quelle version a été vue', () async {
+      final repository = _Arrears();
+      when(
+        () => repository.recordGesture(any(), any()),
+      ).thenAnswer((_) async => const Right('g'));
+      final arrear = known(ManualArrearStatus.submitted);
+      await RecordManualArrearGestureUseCase(repository)(
+        _context(arrears: [arrear]),
+        arrear,
+        PayrollPaymentGestureKind.approve,
+      );
+      final sent =
+          verify(
+                () => repository.recordGesture('a', captureAny()),
+              ).captured.single
+              as PayrollGestureInput;
+      expect(sent.expectedClientUpdatedAt, arrear.clientUpdatedAt);
+    });
+
+    test('une preuve : soumis, refusé, ou déclaré pas encore conforme', () {
+      PayrollActionGate gate(
+        ManualArrearStatus status, {
+        PayrollReviewStatus? review,
+        PayrollRights rights = _all,
+      }) => AddManualArrearProofUseCase.gate(
+        known(status, review: review),
+        rights,
+      );
+      expect(gate(ManualArrearStatus.submitted), PayrollActionGate.allowed);
+      expect(gate(ManualArrearStatus.rejected), PayrollActionGate.allowed);
+      expect(
+        gate(ManualArrearStatus.approved, review: PayrollReviewStatus.toReview),
+        PayrollActionGate.allowed,
+      );
+      expect(
+        gate(ManualArrearStatus.approved, review: PayrollReviewStatus.conform),
+        PayrollActionGate.notApplicable,
+      );
+      expect(
+        gate(ManualArrearStatus.approved),
+        PayrollActionGate.notApplicable,
+      );
+      expect(
+        gate(
+          ManualArrearStatus.submitted,
+          rights: const PayrollRights(canRead: true),
+        ),
+        PayrollActionGate.forbidden,
+      );
+    });
+  });
 }

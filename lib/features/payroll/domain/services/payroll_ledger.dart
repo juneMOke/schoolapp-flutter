@@ -6,7 +6,9 @@ import 'package:school_app_flutter/features/payroll/domain/entities/payroll_gest
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_line.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_month_view.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_payout_policy.dart';
+import 'package:school_app_flutter/features/payroll/domain/entities/payments/payroll_payment_book.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_snapshot.dart';
+import 'package:school_app_flutter/features/payroll/domain/services/payments/payroll_payment_ledger.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_variables.dart';
 import 'package:school_app_flutter/features/payroll/domain/services/payroll_advance_schedule.dart';
 import 'package:school_app_flutter/features/payroll/domain/services/payroll_attendance_rule.dart';
@@ -19,7 +21,13 @@ import 'package:school_app_flutter/features/payroll/domain/services/payroll_phas
 /// Compose le livre d'un mois à partir de ce que la tablette sait : les lignes
 /// figées d'une paie validée, sinon le calcul du moteur.
 abstract final class PayrollLedger {
-  static PayrollMonthView monthView(PayrollSnapshot snapshot, String month) {
+  /// [book] : les paiements du circuit ; un paiement soumis ou approuvé
+  /// retient la réouverture du mois (contrat Paie v2, §1.4).
+  static PayrollMonthView monthView(
+    PayrollSnapshot snapshot,
+    String month, {
+    PayrollPaymentBook book = PayrollPaymentBook.empty,
+  }) {
     final header = snapshot.headers[month];
     final server = header?.status ?? PayrollStatus.draft;
     final gestures = gesturesOf(snapshot, month);
@@ -87,6 +95,8 @@ abstract final class PayrollLedger {
       deductionIssues: issues,
       reopenBlocker: _hasAnyDisbursement(snapshot, month)
           ? PayrollBlocker.hasDisbursements
+          : PayrollPaymentLedger(snapshot, book).activeOn(month).isNotEmpty
+          ? PayrollBlocker.hasActivePayment
           : null,
     );
   }
@@ -99,10 +109,11 @@ abstract final class PayrollLedger {
     PayrollSnapshot snapshot,
     String currentMonth, {
     Iterable<String> opened = const [],
+    PayrollPaymentBook book = PayrollPaymentBook.empty,
   }) {
     final months = {...snapshot.headers.keys, currentMonth, ...opened}.toList()
       ..sort((a, b) => b.compareTo(a));
-    return [for (final month in months) monthView(snapshot, month)];
+    return [for (final month in months) monthView(snapshot, month, book: book)];
   }
 
   /// Ce que le moteur lit pour [month].

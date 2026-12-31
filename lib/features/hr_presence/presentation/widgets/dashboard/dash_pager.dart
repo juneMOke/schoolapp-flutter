@@ -10,6 +10,10 @@ class DashPager extends StatefulWidget {
   final int total;
   final Object? question;
 
+  /// « 1–10 sur 24 paiements » ; `null` : la liste compte des agents.
+  final String Function(AppLocalizations l10n, int from, int to, int total)?
+  range;
+
   /// Les lignes `[from, to[`.
   final Widget Function(int from, int to) builder;
 
@@ -18,6 +22,7 @@ class DashPager extends StatefulWidget {
     required this.total,
     required this.question,
     required this.builder,
+    this.range,
   });
 
   @override
@@ -48,7 +53,9 @@ class _DashPagerState extends State<DashPager> {
         widget.builder(from, to),
         const SizedBox(height: AppSpacing.md),
         RegisterListFooter(
-          range: l10n.hrDashRange(total == 0 ? 0 : from + 1, to, total),
+          range:
+              widget.range?.call(l10n, total == 0 ? 0 : from + 1, to, total) ??
+              l10n.hrDashRange(total == 0 ? 0 : from + 1, to, total),
           size: _size,
           page: page,
           pages: pages,

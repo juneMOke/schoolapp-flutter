@@ -18,6 +18,7 @@ import 'package:school_app_flutter/features/payroll/data/local/payroll_settings_
 import 'package:school_app_flutter/features/payroll/data/payments/manual_arrear_outbox_handlers.dart';
 import 'package:school_app_flutter/features/payroll/data/payments/payroll_payment_api.dart';
 import 'package:school_app_flutter/features/payroll/data/payments/payroll_payment_declaration_handler.dart';
+import 'package:school_app_flutter/features/payroll/data/payments/payroll_payment_documents_impl.dart';
 import 'package:school_app_flutter/features/payroll/data/payments/payroll_payment_refusal_dao.dart';
 import 'package:school_app_flutter/features/payroll/data/payments/payroll_payment_step_handlers.dart';
 import 'package:school_app_flutter/features/payroll/data/payments/payroll_proof_blobs.dart';
@@ -28,6 +29,7 @@ import 'package:school_app_flutter/features/payroll/data/repositories/payroll_on
 import 'package:school_app_flutter/features/payroll/data/repositories/payroll_payment_repository_impl.dart';
 import 'package:school_app_flutter/features/payroll/data/sync/payroll_cancellation_outbox_handler.dart';
 import 'package:school_app_flutter/features/payroll/data/sync/payroll_sync_api.dart';
+import 'package:school_app_flutter/features/payroll/domain/repositories/payroll_payment_documents.dart';
 import 'package:school_app_flutter/features/payroll/domain/repositories/payroll_payment_repository.dart';
 import 'package:school_app_flutter/features/payroll/domain/usecases/manual_arrear_use_cases.dart';
 import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_payment_use_cases.dart';
@@ -67,7 +69,7 @@ void registerPayrollPaymentStorage(GetIt getIt) {
     );
 }
 
-/// Neuf remontées. Leur ordre est tenu par les handlers eux-mêmes (contrat §8).
+/// Dix remontées. Leur ordre est tenu par les handlers eux-mêmes (contrat §8).
 void registerPayrollPaymentPushes(GetIt getIt) {
   final engine = getIt<SyncEngine>();
   final db = getIt<Database>();
@@ -148,6 +150,17 @@ void registerPayrollPaymentPushes(GetIt getIt) {
       ),
     )
     ..registerHandler(
+      ManualArrearProofHandler(
+        proofs: proofs,
+        api: api,
+        arrears: local.arrears,
+        db: db,
+        outbox: outbox,
+        currentUser: user,
+        extras: extras,
+      ),
+    )
+    ..registerHandler(
       ManualArrearGestureHandler(
         api: api,
         arrears: local.arrears,
@@ -194,6 +207,8 @@ void registerPayrollPaymentDomain(GetIt getIt) {
         arrears: getIt<PayrollPaymentLocal>().arrears,
         writer: writer(),
         blobs: getIt<PayrollProofBlobs>(),
+        api: getIt<PayrollPaymentApi>(),
+        extras: getIt<Map<String, dynamic>>(),
         ids: getIt<IdGenerator>(),
       ),
     )
@@ -208,6 +223,12 @@ void registerPayrollPaymentDomain(GetIt getIt) {
     ..registerLazySingleton<PayrollReceipts>(
       () => PayrollReceiptsImpl(getIt<Database>(), getIt<SyncEngine>()),
     );
+  getIt.registerLazySingleton<PayrollPaymentDocuments>(
+    () => PayrollPaymentDocumentsImpl(
+      getIt<Dio>(),
+      getIt<Map<String, dynamic>>(),
+    ),
+  );
   PayrollPaymentRepository payments() => getIt<PayrollPaymentRepository>();
   ManualArrearRepository arrears() => getIt<ManualArrearRepository>();
   getIt
@@ -222,6 +243,8 @@ void registerPayrollPaymentDomain(GetIt getIt) {
     ..registerFactory(() => CancelManualArrearDisbursementUseCase(payments()))
     ..registerFactory(() => SendManualArrearUseCase(arrears()))
     ..registerFactory(() => RecordManualArrearGestureUseCase(arrears()))
+    ..registerFactory(() => AddManualArrearProofUseCase(arrears()))
+    ..registerFactory(() => OpenManualArrearProofUseCase(arrears()))
     ..registerFactory(
       () => SavePayrollSettingsOnlineUseCase(
         getIt<PayrollOnlineSettingsRepository>(),

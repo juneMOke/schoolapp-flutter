@@ -26,6 +26,12 @@ class ManualArrearDelta {
   bool get hasContent => raw.text('nature') != null;
   String? get deletedAt => raw.instant('deletedAt');
 
+  /// Gardé **tel que reçu** : il repart avec l'approbation, et le navigateur
+  /// perdrait ses microsecondes à le relire.
+  String get clientUpdatedAt => raw.instant('clientUpdatedAt') == null
+      ? ''
+      : raw.text('clientUpdatedAt')!;
+
   static ManualArrearDelta? tryParse(Object? raw) {
     if (raw is! Map) return null;
     final id = raw.text('id');
@@ -164,6 +170,37 @@ class ManualArrearDao {
     );
   });
 
+  /// Joint une preuve à un arriéré déjà envoyé.
+  Future<void> addProof(
+    String arrearId,
+    PayrollPaymentProof proof,
+    PayrollEnvelope request, {
+    required String schoolId,
+    required int nowMs,
+  }) => _store.transaction((txn) async {
+    await thread.insertProof(
+      txn,
+      proof,
+      ownerId: arrearId,
+      schoolId: schoolId,
+      nowMs: nowMs,
+    );
+    await PayrollStore.enqueue(
+      txn,
+      PayrollQueued(
+        entryId: PayrollOutbox.entryId(
+          PayrollOutbox.manualArrearProof,
+          proof.id,
+        ),
+        aggregateType: PayrollOutbox.manualArrearProof,
+        aggregateId: PayrollOutbox.manualArrearKey(arrearId),
+        payload: request.toJson(),
+      ),
+      schoolId: schoolId,
+      nowMs: nowMs,
+    );
+  });
+
   Future<int> applyPulled(
     List<ManualArrearDelta> items, {
     required String schoolId,
@@ -231,7 +268,7 @@ class ManualArrearDao {
           'staff_member_ids': jsonEncode(delta.staffMemberIds),
           'reason': raw.text('reason'),
           'circuit': raw.text('circuit') ?? PayrollCircuitKind.validation.wire,
-          'client_updated_at': raw.instant('clientUpdatedAt') ?? '',
+          'client_updated_at': delta.clientUpdatedAt,
           'sync_status': RecordSyncState.synced.dbValue,
           'sync_error': null,
           'sync_error_code': null,
@@ -298,6 +335,10 @@ class ManualArrearDao {
       where: 'id = ?',
       whereArgs: [arrearId],
     );
+    // Soumis ailleurs entre-temps : son état est celui du serveur.
+    if (code == PayrollPaymentRefusal.gestureNotApplicable) {
+      await PayrollPaymentDao.applyFoundStatus(txn, table, arrearId, details);
+    }
     return true;
   });
 

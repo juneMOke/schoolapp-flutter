@@ -116,6 +116,7 @@ abstract final class PayrollLabels {
     PayrollRule.previousNotValidated => l10n.payrollBlockerPrevious,
     PayrollRule.attendanceOpen => l10n.payrollBlockerAttendance(month ?? ''),
     PayrollRule.hasDisbursements => l10n.payrollBlockerDisbursed,
+    PayrollRule.hasActivePayment => l10n.payrollPaymentsBlockerActive,
     PayrollRule.reasonRequired => l10n.payrollRuleReasonRequired,
     PayrollRule.overtimeNotAllowed => l10n.payrollRuleOvertimeNotAllowed,
     PayrollRule.workedDaysOutOfRange => l10n.payrollRuleWorkedDaysOutOfRange,

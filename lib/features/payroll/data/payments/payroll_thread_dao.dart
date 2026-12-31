@@ -9,18 +9,12 @@ import 'package:sqflite_common/sqlite_api.dart';
 
 /// À quoi appartient un fil de gestes et de preuves.
 enum PayrollThreadOwner {
-  payment('PAYMENT', PayrollOutbox.paymentGesture, PayrollOutbox.paymentProof),
-  manualArrear(
-    'MANUAL_ARREAR',
-    PayrollOutbox.manualArrearGesture,
-    // Un arriéré n'a pas de route d'ajout : ses preuves partent avec lui.
-    PayrollOutbox.manualArrearDeclaration,
-  );
+  payment('PAYMENT', PayrollOutbox.paymentGesture),
+  manualArrear('MANUAL_ARREAR', PayrollOutbox.manualArrearGesture);
 
-  const PayrollThreadOwner(this.dbValue, this.gestureType, this.proofType);
+  const PayrollThreadOwner(this.dbValue, this.gestureType);
   final String dbValue;
   final String gestureType;
-  final String proofType;
 }
 
 /// Le fil d'un paiement ou d'un arriéré créé à la main : ses gestes et ses

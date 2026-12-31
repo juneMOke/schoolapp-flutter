@@ -1,3 +1,9 @@
+import 'package:school_app_flutter/features/expense/register_v2/domain/expense_cash_balance.dart';
+import 'package:school_app_flutter/features/payroll/domain/repositories/payroll_payment_documents.dart';
+import 'package:school_app_flutter/features/payroll/domain/repositories/payroll_payment_repository.dart';
+import 'package:school_app_flutter/features/payroll/domain/usecases/manual_arrear_use_cases.dart';
+import 'package:school_app_flutter/features/payroll/presentation/payments/bloc/payroll_payment_commands.dart';
+import 'package:school_app_flutter/features/payroll/presentation/payments/bloc/payroll_payments_cubit.dart';
 import 'package:school_app_flutter/core/offline/connectivity_service.dart';
 import 'package:school_app_flutter/features/payroll/presentation/bloc/dashboard/payroll_dashboard_cubit.dart';
 import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_dashboard_use_cases.dart';
@@ -47,6 +53,7 @@ import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_arre
 import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_circuit_use_cases.dart';
 import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_deduction_use_cases.dart';
 import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_money_use_cases.dart';
+import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_payment_use_cases.dart';
 import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_read_use_cases.dart';
 import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_settings_use_cases.dart';
 import 'package:school_app_flutter/features/payroll/presentation/bloc/payroll_commands.dart';
@@ -131,9 +138,45 @@ void _registerPresentation(GetIt getIt) {
       ),
     ),
   );
+  getIt.registerFactory<PayrollPaymentCommands>(
+    () => PayrollPaymentCommands(
+      save: getIt<SavePayrollPaymentDraftUseCase>(),
+      gesture: getIt<RecordPayrollPaymentGestureUseCase>(),
+      declare: getIt<DeclarePayrollPaymentUseCase>(),
+      disburse: getIt<DisbursePayrollPaymentUseCase>(),
+      reattach: getIt<ReattachPayrollDisbursementsUseCase>(),
+      addProof: getIt<AddPayrollPaymentProofUseCase>(),
+      openProof: getIt<OpenPayrollPaymentProofUseCase>(),
+      cancelManual: getIt<CancelManualArrearDisbursementUseCase>(),
+      cancel: getIt<CancelPayrollDisbursementUseCase>(),
+      sendArrear: getIt<SendManualArrearUseCase>(),
+      receipts: getIt<PayrollReceipts>(),
+      documents: getIt<PayrollPaymentDocuments>(),
+    ),
+  );
+  getIt.registerFactory<PayrollPaymentsCubit>(
+    () => PayrollPaymentsCubit(
+      load: getIt<LoadPayrollUseCase>(),
+      payments: getIt<LoadPayrollPaymentsUseCase>(),
+      signals: StaffSyncSignals(
+        pulls: SyncStaffPullsUseCase(
+          getIt<PullCoordinator>(),
+          resources: kPayrollScreenResources,
+        ),
+        bus: getIt<PullCompletionBus>(),
+        engine: getIt<SyncEngine>(),
+      ),
+      commands: getIt<PayrollPaymentCommands>(),
+      month: getIt<PayrollCommands>(),
+      balance: getIt.isRegistered<ExpenseCashBalance>()
+          ? getIt<ExpenseCashBalance>()
+          : null,
+    ),
+  );
   getIt.registerFactory<PayrollCubit>(
     () => PayrollCubit(
       load: getIt<LoadPayrollUseCase>(),
+      payments: getIt<LoadPayrollPaymentsUseCase>(),
       signals: StaffSyncSignals(
         pulls: SyncStaffPullsUseCase(
           getIt<PullCoordinator>(),
