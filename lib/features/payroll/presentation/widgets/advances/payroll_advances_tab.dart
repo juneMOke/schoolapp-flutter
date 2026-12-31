@@ -1,62 +1,57 @@
-import 'package:school_app_flutter/core/components/keyboard/page_action_shortcut.dart';
-import 'package:school_app_flutter/features/payroll/presentation/helpers/payroll_kpi_card.dart';
-import 'package:school_app_flutter/core/theme/dashboard_tones.dart';
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
-import 'package:school_app_flutter/core/components/charts/eteelo_kpi_band.dart';
 import 'package:school_app_flutter/core/money/money_format.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_empty_result.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
-import 'package:school_app_flutter/features/expense/domain/entities/expense_enums.dart';
-import 'package:school_app_flutter/features/payroll/domain/entities/payroll_advance_request.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/salary_advance.dart';
 import 'package:school_app_flutter/features/payroll/presentation/bloc/payroll_cubit.dart';
 import 'package:school_app_flutter/features/payroll/presentation/bloc/payroll_state.dart';
-import 'package:school_app_flutter/features/payroll/presentation/helpers/payroll_labels.dart';
 import 'package:school_app_flutter/features/payroll/presentation/widgets/advances/payroll_advance_circuit_block.dart';
 import 'package:school_app_flutter/features/payroll/presentation/widgets/advances/payroll_advance_decisions.dart';
-import 'package:school_app_flutter/features/payroll/presentation/widgets/advances/payroll_advance_refused_table.dart';
-import 'package:school_app_flutter/features/payroll/presentation/widgets/advances/payroll_advance_table.dart';
-import 'package:school_app_flutter/features/payroll/presentation/widgets/common/payroll_choice_chips.dart';
+import 'package:school_app_flutter/features/payroll/presentation/widgets/advances/payroll_advances_hero.dart';
+import 'package:school_app_flutter/features/payroll/presentation/widgets/advances/payroll_advances_list.dart';
+import 'package:school_app_flutter/features/payroll/presentation/widgets/advances/payroll_advances_register.dart';
+import 'package:school_app_flutter/features/payroll/presentation/widgets/advances/payroll_debt_document_button.dart';
 import 'package:school_app_flutter/features/payroll/presentation/widgets/dialogs/payroll_advance_dialog.dart';
 import 'package:school_app_flutter/features/payroll/presentation/widgets/dialogs/payroll_reason_dialog.dart';
 import 'package:school_app_flutter/features/payroll/presentation/widgets/ledger/payroll_ledger_actions.dart';
+import 'package:school_app_flutter/features/payroll/presentation/widgets/records/payroll_loan_dialog.dart';
+import 'package:school_app_flutter/features/payroll/presentation/widgets/v2/payroll_filter_bar.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// Le registre des avances : encours, déduit ce mois, soldées ; le filtre ;
-/// le tableau ; l'octroi pour l'économe.
-class PayrollAdvancesTab extends StatelessWidget {
+/// Avances & prêts, une fois la tablette lue : le bandeau, le circuit de
+/// dépense, puis le registre filtré. Le filtre vit dans le cubit (et
+/// l'adresse) ; la recherche, ici.
+class PayrollAdvancesTab extends StatefulWidget {
   final PayrollState state;
+  final double width;
 
-  const PayrollAdvancesTab({super.key, required this.state});
+  const PayrollAdvancesTab({
+    super.key,
+    required this.state,
+    required this.width,
+  });
 
-  List<SalaryAdvance> get _visible => [
-    for (final advance in state.snapshot.advances)
-      if (switch (state.advanceFilter) {
-        PayrollAdvanceFilter.ongoing => advance.isOngoing,
-        PayrollAdvanceFilter.settled => advance.isSettled,
-        PayrollAdvanceFilter.refused => false,
-        PayrollAdvanceFilter.all => true,
-      })
-        advance,
-  ];
+  @override
+  State<PayrollAdvancesTab> createState() => _PayrollAdvancesTabState();
+}
 
-  /// Refusées ou retirées : closes, sans avance née.
-  List<PayrollAdvanceRequest> get _refused => [
-    for (final request in state.snapshot.advanceRequests)
-      if (request.status == ExpenseStatus.refused ||
-          request.status == ExpenseStatus.retracted)
-        request,
-  ];
+class _PayrollAdvancesTabState extends State<PayrollAdvancesTab> {
+  final _circuit = GlobalKey();
+  String _text = '';
+
+  PayrollState get _state => widget.state;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final cubit = context.read<PayrollCubit>();
+    final register = PayrollAdvancesRegister.of(_state.snapshot);
     final canWrite = PermissionGate.allows(
       context,
       kPayrollWriteAccess.requires,
@@ -65,154 +60,163 @@ class PayrollAdvancesTab extends StatelessWidget {
     // droit d'écrire une dépense — la même règle que Dépenses ▸ Nouvelle
     // demande. L'octroi direct d'avant le type (T11) reste sous `hr.pay.write`.
     final canRequest =
-        state.snapshot.settings.grantsAdvances &&
-            state.snapshot.staffAdvanceTypeId != null
-        ? PermissionGate.allows(context, [Perm.hrPayRead, Perm.expenseWrite])
+        _state.snapshot.settings.grantsAdvances &&
+            _state.snapshot.staffAdvanceTypeId != null
+        ? PermissionGate.allows(
+            context,
+            const [Perm.hrPayRead, Perm.expenseWrite],
+            // Les deux : `hr.pay.read` seul montrait un dépôt refusé en 403.
+            requiresAll: true,
+          )
         : canWrite;
-    final advances = state.snapshot.advances;
-    final ongoing = advances.where((a) => a.isOngoing);
-    final toApprove = state.snapshot.advanceRequests
-        .where((r) => r.status == ExpenseStatus.pending)
-        .length;
-    final outstanding = PayrollLabels.perCurrency(
-      ongoing.map((a) => (a.remainingInCents, a.amount.currency)),
-    );
-    final thisMonth = PayrollLabels.perCurrency([
-      for (final line in state.view?.lines ?? const [])
-        (line.advanceInCents, line.currency),
-    ]);
-    final visible = _visible;
-    final refused = _refused;
-    final counts = {
-      PayrollAdvanceFilter.ongoing: ongoing.length,
-      PayrollAdvanceFilter.settled: advances.where((a) => a.isSettled).length,
-      PayrollAdvanceFilter.refused: refused.length,
-      PayrollAdvanceFilter.all: advances.length,
-    };
-    final showsRefused = state.advanceFilter == PayrollAdvanceFilter.refused;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppSpacing.lg,
       children: [
-        EteeloKpiBand(
-          cards: [
-            PayrollKpiCard.of(
-              label: l10n.payrollAdvancesToApprove,
-              value: toApprove,
-              accent: DashboardSense.attente,
-              icon: Icons.pending_actions_outlined,
-            ),
-            // Ce que les agents doivent encore : un dû, pas un manque.
-            PayrollKpiCard.of(
-              label: l10n.payrollAdvancesOutstanding,
-              valueLines: outstanding,
-              accent: DashboardSense.attendu,
-              icon: Icons.hourglass_bottom,
-            ),
-            PayrollKpiCard.of(
-              label: l10n.payrollAdvancesThisMonth,
-              valueLines: thisMonth,
-              // Une retenue du mois, comme au livre.
-              accent: DashboardSense.manquant,
-              icon: Icons.remove_circle_outline,
-            ),
-          ],
+        PayrollAdvancesHero(
+          width: widget.width,
+          state: _state,
+          onCreate: canRequest ? _grant : null,
+          onCircuit: _toCircuit,
         ),
-        const SizedBox(height: AppSpacing.lg),
-        PayrollAdvanceCircuitBlock(snapshot: state.snapshot),
-        const SizedBox(height: AppSpacing.md),
-        Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: AppSpacing.md,
-          runSpacing: AppSpacing.sm,
-          children: [
-            PayrollChoiceChips<PayrollAdvanceFilter>(
-              values: PayrollAdvanceFilter.values,
-              selected: state.advanceFilter,
-              label: (filter) => switch (filter) {
-                PayrollAdvanceFilter.ongoing =>
-                  l10n.payrollAdvancesFilterOngoing,
-                PayrollAdvanceFilter.settled =>
-                  l10n.payrollAdvancesFilterSettled,
-                PayrollAdvanceFilter.refused =>
-                  l10n.payrollAdvancesFilterRefused,
-                PayrollAdvanceFilter.all => l10n.payrollAdvancesFilterAll,
-              },
-              count: (filter) => counts[filter],
-              onSelected: cubit.setAdvanceFilter,
-            ),
-            // Ctrl+N vit sous la même garde que le bouton.
-            if (canRequest)
-              PageActionShortcut(
-                action: PageAction.create,
-                onInvoke: () => _grant(context),
-                child: EteeloButton.primary(
-                  label: l10n.payrollAdvanceNew,
-                  icon: Icons.add,
-                  onPressed: () => _grant(context),
-                  fullWidth: false,
-                ),
-              ),
-          ],
-        ),
-        const SizedBox(height: AppSpacing.md),
-        if (showsRefused)
-          refused.isEmpty
-              ? EteeloEmptyResult(
-                  label: l10n.payrollAdvancesRefusedEmpty,
-                  medallionIcon: Icons.block_outlined,
-                )
-              : PayrollAdvanceRefusedTable(
-                  requests: refused,
-                  snapshot: state.snapshot,
-                )
-        else if (visible.isEmpty)
-          EteeloEmptyResult(
-            label: advances.isEmpty
-                ? l10n.payrollAdvancesEmpty
-                : l10n.payrollAdvancesEmptyFilter,
-            medallionIcon: Icons.volunteer_activism_outlined,
-            primaryAction: advances.isEmpty && canRequest
-                ? EteeloButton.secondary(
-                    label: l10n.payrollAdvanceNew,
-                    onPressed: () => _grant(context),
-                    fullWidth: false,
-                  )
-                : null,
-          )
-        else if (state.view case final view?)
-          PayrollAdvanceTable(
-            advances: visible,
-            snapshot: state.snapshot,
-            view: view,
-            onCancel: canWrite ? (a) => _cancel(context, a) : null,
+        if (register.circuit.isNotEmpty)
+          PayrollAdvanceCircuitBlock(key: _circuit, register: register),
+        if (register.isEmpty)
+          _nothing(canRequest)
+        else ...[
+          _filters(register),
+          _list(register, canWrite: canWrite),
+        ],
+      ],
+    );
+  }
+
+  Widget _nothing(bool canRequest) {
+    final l10n = AppLocalizations.of(context)!;
+    return EteeloEmptyResult(
+      label: l10n.payrollLoansEmpty,
+      description: l10n.payrollLoansEmptyHint,
+      medallionIcon: Icons.volunteer_activism_outlined,
+      fullWidthCard: true,
+      primaryAction: canRequest
+          ? EteeloButton.primary(
+              label: l10n.payrollLoansFile,
+              icon: Icons.add,
+              size: EteeloButtonSize.regular,
+              onPressed: _grant,
+              fullWidth: false,
+            )
+          : null,
+    );
+  }
+
+  Widget _filters(PayrollAdvancesRegister register) {
+    final l10n = AppLocalizations.of(context)!;
+    return PayrollFilterBar<PayrollAdvanceFilter>(
+      filterLabel: l10n.payrollLoansFilter,
+      selected: _state.advanceFilter,
+      onSelected: context.read<PayrollCubit>().setAdvanceFilter,
+      text: _text,
+      onText: (text) => setState(() => _text = text),
+      options: [
+        for (final (filter, label, dot) in [
+          (
+            PayrollAdvanceFilter.ongoing,
+            l10n.payrollAdvancesFilterOngoing,
+            AppColors.gestureWarn,
+          ),
+          (
+            PayrollAdvanceFilter.settled,
+            l10n.payrollAdvancesFilterSettled,
+            AppColors.gestureOk,
+          ),
+          (
+            PayrollAdvanceFilter.refused,
+            l10n.payrollAdvancesFilterRefused,
+            AppColors.error,
+          ),
+          (PayrollAdvanceFilter.all, l10n.payrollAdvancesFilterAll, null),
+        ])
+          (
+            value: filter,
+            label: label,
+            dot: dot,
+            count: register.count(filter),
           ),
       ],
     );
   }
 
+  Widget _list(PayrollAdvancesRegister register, {required bool canWrite}) {
+    final filter = _state.advanceFilter;
+    final view = _state.view;
+    final shown = register.visible(filter, _text);
+    if (shown.isEmpty || view == null) return _noMatch(filter);
+    return PayrollAdvancesList(
+      entries: shown,
+      snapshot: _state.snapshot,
+      view: view,
+      question: (filter, _text),
+      onOpen: (advance) => _open(register, advance),
+      onCancel: canWrite ? _cancel : null,
+    );
+  }
+
+  Widget _noMatch(PayrollAdvanceFilter filter) {
+    final l10n = AppLocalizations.of(context)!;
+    final searching = _text.trim().isNotEmpty;
+    return EteeloEmptyResult(
+      label: l10n.payrollLoansFilterEmpty,
+      description: searching
+          ? l10n.payrollLoansFilterEmptySearch(_text.trim())
+          : switch (filter) {
+              PayrollAdvanceFilter.ongoing =>
+                l10n.payrollLoansFilterEmptyOngoing,
+              PayrollAdvanceFilter.settled =>
+                l10n.payrollLoansFilterEmptySettled,
+              PayrollAdvanceFilter.refused =>
+                l10n.payrollLoansFilterEmptyRefused,
+              PayrollAdvanceFilter.all => null,
+            },
+      medallionIcon: Icons.search_rounded,
+      fullWidthCard: true,
+      primaryAction: searching || filter != PayrollAdvanceFilter.all
+          ? EteeloButton.secondary(
+              label: l10n.payrollShowAll,
+              onPressed: () {
+                setState(() => _text = '');
+                context.read<PayrollCubit>().setAdvanceFilter(
+                  PayrollAdvanceFilter.all,
+                );
+              },
+              fullWidth: false,
+            )
+          : null,
+    );
+  }
+
   /// Une demande de dépense dès que le type `STAFF_ADVANCE` est semé (B5) ;
   /// avant, l'avance s'accorde en direct (T11).
-  Future<void> _grant(BuildContext context) async {
+  Future<void> _grant() async {
     final cubit = context.read<PayrollCubit>();
     final l10n = AppLocalizations.of(context)!;
-    final asRequest = state.snapshot.staffAdvanceTypeId != null;
+    final asRequest = _state.snapshot.staffAdvanceTypeId != null;
     final draft = await PayrollAdvanceDialog.show(
       context,
       PayrollAdvanceDialog(
-        snapshot: state.snapshot,
-        today: state.today,
+        snapshot: _state.snapshot,
+        today: _state.today,
         asRequest: asRequest,
       ),
     );
-    if (draft == null || !context.mounted) return;
+    if (draft == null || !mounted) return;
     if (asRequest) {
       await cubit.perform(
         (commands) => commands.requestAdvance(
           cubit.state.snapshot,
           draft,
           title: l10n.payrollAdvanceExpenseTitle,
-          today: DateTime.parse(state.today),
+          today: DateTime.parse(_state.today),
           amount: MoneyFormat.format(draft.amount),
           recordedByName: PayrollAdvanceDecisions.sessionAgentName(context),
         ),
@@ -229,7 +233,7 @@ class PayrollAdvancesTab extends StatelessWidget {
     );
   }
 
-  Future<void> _cancel(BuildContext context, SalaryAdvance advance) async {
+  Future<void> _cancel(SalaryAdvance advance) async {
     final l10n = AppLocalizations.of(context)!;
     final cubit = context.read<PayrollCubit>();
     final reason = await PayrollReasonDialog.show(
@@ -238,10 +242,41 @@ class PayrollAdvancesTab extends StatelessWidget {
       confirmLabel: l10n.payrollAdvanceCancel,
       destructive: true,
     );
-    if (reason == null || !context.mounted) return;
+    if (reason == null || !mounted) return;
     await cubit.perform(
       (commands) =>
           commands.cancelAdvance(cubit.state.snapshot, advance, reason),
+    );
+  }
+
+  void _toCircuit() {
+    final target = _circuit.currentContext;
+    if (target != null) unawaited(Scrollable.ensureVisible(target));
+  }
+
+  void _open(PayrollAdvancesRegister register, SalaryAdvance advance) {
+    final name =
+        _state.snapshot.member(advance.staffMemberId)?.fullName ??
+        advance.staffMemberId;
+    final expenseId = advance.expenseId;
+    unawaited(
+      PayrollLoanDialog.show(
+        context,
+        PayrollLoanDialog(
+          name: name,
+          advance: advance,
+          history: _state.history,
+          showManage: false,
+          document: expenseId == null || !advance.isLive
+              ? null
+              : PayrollDebtDocumentButton(
+                  cubit: context.read<PayrollCubit>(),
+                  expenseId: expenseId,
+                  name: name,
+                  number: register.numberOf(expenseId),
+                ),
+        ),
+      ),
     );
   }
 }

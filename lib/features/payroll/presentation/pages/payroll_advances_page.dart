@@ -9,6 +9,9 @@ import 'package:school_app_flutter/features/payroll/presentation/bloc/payroll_cu
 import 'package:school_app_flutter/features/payroll/presentation/bloc/payroll_state.dart';
 import 'package:school_app_flutter/features/payroll/presentation/helpers/payroll_labels.dart';
 import 'package:school_app_flutter/features/payroll/presentation/widgets/payroll_refresh_shortcut.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
+import 'package:school_app_flutter/features/payroll/presentation/widgets/advances/payroll_advances_hero.dart';
 import 'package:school_app_flutter/features/payroll/presentation/widgets/advances/payroll_advances_location.dart';
 import 'package:school_app_flutter/features/payroll/presentation/widgets/advances/payroll_advances_tab.dart';
 import 'package:school_app_flutter/features/payroll/presentation/widgets/payroll_notices.dart';
@@ -46,23 +49,45 @@ class PayrollAdvancesScreen extends StatelessWidget {
       ),
       buildWhen: (previous, current) =>
           previous.copyWith(notice: current.notice) != current,
-      builder: (context, state) => switch (state.load) {
-        PayrollLoad.failure => StaffResultsErrorState(
-          failure: state.failure,
-          onRetry: context.read<PayrollCubit>().load,
-        ),
-        PayrollLoad.loading => const EteeloListSkeleton(rowCount: 8),
-        PayrollLoad.ready => Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (!state.snapshot.hasEverSynced)
-              EteeloNotice.warning(
-                AppLocalizations.of(context)!.payrollNotYetSynced,
+      builder: (context, state) => LayoutBuilder(
+        builder: (context, box) => switch (state.load) {
+          PayrollLoad.failure => _framed(
+            box.maxWidth,
+            StaffResultsErrorState(
+              failure: state.failure,
+              onRetry: context.read<PayrollCubit>().load,
+            ),
+          ),
+          PayrollLoad.loading => _framed(
+            box.maxWidth,
+            const EteeloListSkeleton(rowCount: 8),
+          ),
+          PayrollLoad.ready => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: AppSpacing.md,
+            children: [
+              if (!state.snapshot.hasEverSynced)
+                EteeloNotice.warning(
+                  AppLocalizations.of(context)!.payrollNotYetSynced,
+                ),
+              // Approuver et décaisser suivent les droits de la session.
+              PermissionAware(
+                builder: (context) =>
+                    PayrollAdvancesTab(state: state, width: box.maxWidth),
               ),
-            PayrollAdvancesTab(state: state),
-          ],
-        ),
-      },
+            ],
+          ),
+        },
+      ),
     ),
+  );
+
+  Widget _framed(double width, Widget child) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    spacing: AppSpacing.lg,
+    children: [
+      PayrollAdvancesHero(width: width),
+      child,
+    ],
   );
 }

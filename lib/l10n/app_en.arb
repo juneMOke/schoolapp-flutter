@@ -7910,8 +7910,6 @@
   "payrollArrearsTitle": "Salary arrears",
   "payrollArrearsDebt": "Salary debt",
   "payrollArrearsDeferred": "Decided deferral",
-  "payrollArrearsUnpaid": "Unpaid and part-paid",
-  "payrollArrearsOldest": "Oldest",
   "payrollArrearsAge": "{months, plural, =0{this month} =1{1 month ago} other{{months} months ago}}",
   "@payrollArrearsAge": {
     "placeholders": {
@@ -7923,23 +7921,11 @@
   "payrollArrearsColMonths": "Months owed",
   "payrollArrearsColDue": "Due",
   "payrollArrearsColAge": "Age",
-  "payrollArrearsSince": "{month} · {months, plural, =0{this month} =1{1 month ago} other{{months} months ago}}",
-  "@payrollArrearsSince": {
-    "placeholders": {
-      "month": {
-        "type": "String"
-      },
-      "months": {
-        "type": "int"
-      }
-    }
-  },
   "payrollArrearsPriority": "Priority",
   "payrollArrearsLate": "Overdue",
   "payrollArrearsOriginDeferred": "Decided deferral",
   "payrollArrearsOriginUnpaid": "Unpaid",
   "payrollArrearsOriginPartial": "Part-paid",
-  "payrollArrearsFilterDeferred": "Decided deferrals",
   "payrollArrearsFilterUnpaid": "Unpaid",
   "payrollArrearsFilterPriority": "Priority",
   "payrollArrearsEmpty": "No salary arrears",
@@ -7975,16 +7961,6 @@
   },
   "payrollArrearsFixed": "Fixed amount {amount}",
   "@payrollArrearsFixed": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "payrollArrearsPayAll": "All",
-  "payrollArrearsPayOldest": "The oldest",
-  "payrollArrearsPay": "Pay {amount}",
-  "@payrollArrearsPay": {
     "placeholders": {
       "amount": {
         "type": "String"
@@ -8403,9 +8379,6 @@
   "@payrollPaidOn": {"placeholders": {"date": {"type": "String"}}},
   "payrollPayCancel": "Cancel this payment",
   "payrollAdvanceTitle": "Grant an advance",
-  "payrollAdvanceNew": "New advance",
-  "payrollAdvanceAgent": "Staff member *",
-  "payrollAdvanceAmount": "Amount *",
   "payrollAdvanceMode": "Paid in",
   "payrollAdvanceReason": "Reason *",
   "payrollAdvanceReasonDetail": "Detail",
@@ -8416,7 +8389,6 @@
   "payrollReasonTransport": "Transport",
   "payrollReasonOther": "Other",
   "payrollAdvanceInstallments": "Repayment",
-  "payrollAdvanceOnce": "At once",
   "payrollAdvanceOver": "Over {count} months",
   "@payrollAdvanceOver": {"placeholders": {"count": {"type": "int"}}},
   "payrollAdvanceFirstMonth": "First instalment: {month}",
@@ -8427,18 +8399,14 @@
   "@payrollAdvancePreview": {"placeholders": {"count": {"type": "int"}, "amount": {"type": "String"}, "month": {"type": "String"}}},
   "payrollAdvanceCancel": "Cancel this advance",
   "payrollAdvancesOutstanding": "Outstanding",
-  "payrollAdvancesThisMonth": "Deducted this month",
   "payrollAdvancesSettled": "Settled",
   "payrollAdvancesFilterOngoing": "Being repaid",
   "payrollAdvancesFilterSettled": "Settled",
   "payrollAdvancesFilterAll": "All",
-  "payrollAdvanceColGranted": "Granted on",
   "payrollAdvanceColAmount": "Amount",
   "payrollAdvanceColSchedule": "Schedule",
   "payrollAdvanceColRepayment": "Repayment",
   "payrollAdvanceColStatus": "Status",
-  "payrollAdvanceSchedule": "{count} × {amount} from {month}",
-  "@payrollAdvanceSchedule": {"placeholders": {"count": {"type": "int"}, "amount": {"type": "String"}, "month": {"type": "String"}}},
   "payrollAdvanceDeducted": "Deducted {amount}",
   "@payrollAdvanceDeducted": {"placeholders": {"amount": {"type": "String"}}},
   "payrollAdvanceRemaining": "Left {amount}",
@@ -8449,8 +8417,6 @@
   "payrollAdvanceStatusSettled": "Settled",
   "payrollAdvanceStatusCancelled": "Cancelled",
   "payrollAdvanceStatusRefused": "Refused",
-  "payrollAdvancesEmpty": "No advance granted",
-  "payrollAdvancesEmptyFilter": "No advance in this filter",
   "payrollProfileTitle": "Pay profile",
   "payrollProfileChildren": "Dependent children",
   "payrollProfileMode": "Preferred payment mode",
@@ -8662,8 +8628,6 @@
   "payrollAwaitingFrozen": "Payroll validated: its frozen amounts arrive at the next sync. No payment before that.",
   "payrollAdvanceNeedAgent": "Choose the staff member.",
   "payrollAdvanceNeedReason": "Choose the reason.",
-  "payrollAdvanceAmountIn": "Amount * ({symbol})",
-  "@payrollAdvanceAmountIn": {"placeholders": {"symbol": {"type": "String"}}},
   "payrollTotalIn": "Total · {currency}",
   "@payrollTotalIn": {"placeholders": {"currency": {"type": "String"}}},
   "payrollRuleLaterLocked": "A later month is already submitted or validated.",
@@ -11451,9 +11415,6 @@
   "payrollAdvanceDisburse": "Disburse",
   "payrollAdvanceWaitsDirection": "Awaiting management",
   "payrollAdvanceWaitsCash": "Awaiting the cashier",
-  "payrollAdvanceApprovedOn": "approved on {date} by {name}",
-  "@payrollAdvanceApprovedOn": {"placeholders": {"date": {"type": "String"}, "name": {"type": "String"}}},
-  "payrollAdvanceRefuseTitle": "Refuse the advance request",
   "payrollAdvanceRefuseConfirm": "Refuse the request",
   "payrollAdvanceRefuseHint": "The reason is passed on to the bursar; a new request remains possible.",
   "payrollToastAdvanceApproved": "Request for {amount} approved · {name}",
@@ -11462,11 +11423,7 @@
   "@payrollToastAdvanceRefused": {"placeholders": {"name": {"type": "String"}}},
   "payrollToastAdvanceDisbursed": "Advance of {amount} disbursed to {name}",
   "@payrollToastAdvanceDisbursed": {"placeholders": {"amount": {"type": "String"}, "name": {"type": "String"}}},
-  "payrollAdvancesToApprove": "Requests to approve",
   "payrollAdvancesFilterRefused": "Refused",
-  "payrollAdvancesRefusedEmpty": "No refused request",
-  "payrollAdvanceColDecided": "Decided on",
-  "payrollAdvanceColReason": "Reason",
   "payrollDashNet": "Net to pay",
   "payrollDashAbsence": "Unexcused absences",
   "payrollDashAdvances": "Loans & advances",
@@ -12047,9 +12004,12 @@
   "payrollLoansRefuseAsk": "Reject {name}'s request?",
   "@payrollLoansRefuseAsk": {"placeholders": {"name": {"type": "String"}}},
   "payrollLoansDocument": "Debt acknowledgment",
-  "payrollLoansDocumentPrint": "Print the debt acknowledgment",
   "payrollLoansDocumentOffline": "The debt acknowledgment is printed online.",
   "payrollLoansDocumentUnavailable": "The debt acknowledgment can be printed once the request is approved.",
+  "payrollLoansAgent": "Beneficiary",
+  "payrollLoansAmount": "Requested amount",
+  "payrollLoansAmountIn": "Requested amount ({symbol})",
+  "@payrollLoansAmountIn": {"placeholders": {"symbol": {"type": "String"}}},
   "payrollArrearsBannerDetail": "Still to pay for {months}. An arrear is settled on its original month, from the arrears register.",
   "@payrollArrearsBannerDetail": {"placeholders": {"months": {"type": "String"}}},
   "payrollPayslipProvisionalBanner": "Provisional — payroll not yet approved by the head",

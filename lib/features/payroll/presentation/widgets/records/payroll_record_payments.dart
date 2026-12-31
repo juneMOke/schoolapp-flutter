@@ -136,10 +136,7 @@ class PayrollRecordPayments extends StatelessWidget {
         else if (received.isEmpty)
           Text(l10n.payrollRecordNoPayment, style: AppTypography.bodySmall)
         else
-          PayrollTrancheList(
-            disbursements: received,
-            onOpen: onOpen,
-          ),
+          PayrollTrancheList(disbursements: received, onOpen: onOpen),
       ],
     );
   }

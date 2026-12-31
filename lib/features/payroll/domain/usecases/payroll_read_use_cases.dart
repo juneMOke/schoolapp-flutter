@@ -45,6 +45,10 @@ class FetchPayslipUseCase {
     required String filter,
     String? query,
   }) => _repository.dashboard(month, filter: filter, query: query);
+
+  /// La reconnaissance de dette d'une avance (dépense [expenseId]).
+  Future<Either<Failure, Uint8List>> debtAcknowledgment(String expenseId) =>
+      _repository.debtAcknowledgment(expenseId);
 }
 
 /// Note sur la tablette qu'un bulletin l'a quittée (WhatsApp ouvert, PDF).

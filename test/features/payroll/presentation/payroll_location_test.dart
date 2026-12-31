@@ -81,7 +81,7 @@ void main() {
     },
     summaries: const {},
     gestures: const [],
-    advances: const [],
+    advances: [advance('m-1')],
     disbursements: const [],
     schoolYears: const [(start: '2026-09-07', end: '2027-07-02')],
     shareTraces: const {},

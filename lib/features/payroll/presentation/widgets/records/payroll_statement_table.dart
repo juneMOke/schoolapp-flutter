@@ -183,7 +183,7 @@ class PayrollStatementTable extends StatelessWidget {
                 Icons.payments_outlined,
                 AppColors.gestureOk,
                 AppColors.gestureOkSoft,
-              ).pill(),
+              ).pill(maxLines: 2),
           ],
         );
 

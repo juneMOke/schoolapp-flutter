@@ -21351,18 +21351,6 @@ abstract class AppLocalizations {
   /// **'Decided deferral'**
   String get payrollArrearsDeferred;
 
-  /// No description provided for @payrollArrearsUnpaid.
-  ///
-  /// In en, this message translates to:
-  /// **'Unpaid and part-paid'**
-  String get payrollArrearsUnpaid;
-
-  /// No description provided for @payrollArrearsOldest.
-  ///
-  /// In en, this message translates to:
-  /// **'Oldest'**
-  String get payrollArrearsOldest;
-
   /// No description provided for @payrollArrearsAge.
   ///
   /// In en, this message translates to:
@@ -21386,12 +21374,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Age'**
   String get payrollArrearsColAge;
-
-  /// No description provided for @payrollArrearsSince.
-  ///
-  /// In en, this message translates to:
-  /// **'{month} · {months, plural, =0{this month} =1{1 month ago} other{{months} months ago}}'**
-  String payrollArrearsSince(String month, int months);
 
   /// No description provided for @payrollArrearsPriority.
   ///
@@ -21422,12 +21404,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Part-paid'**
   String get payrollArrearsOriginPartial;
-
-  /// No description provided for @payrollArrearsFilterDeferred.
-  ///
-  /// In en, this message translates to:
-  /// **'Decided deferrals'**
-  String get payrollArrearsFilterDeferred;
 
   /// No description provided for @payrollArrearsFilterUnpaid.
   ///
@@ -21470,24 +21446,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fixed amount {amount}'**
   String payrollArrearsFixed(String amount);
-
-  /// No description provided for @payrollArrearsPayAll.
-  ///
-  /// In en, this message translates to:
-  /// **'All'**
-  String get payrollArrearsPayAll;
-
-  /// No description provided for @payrollArrearsPayOldest.
-  ///
-  /// In en, this message translates to:
-  /// **'The oldest'**
-  String get payrollArrearsPayOldest;
-
-  /// No description provided for @payrollArrearsPay.
-  ///
-  /// In en, this message translates to:
-  /// **'Pay {amount}'**
-  String payrollArrearsPay(String amount);
 
   /// No description provided for @payrollArrearsPrioritize.
   ///
@@ -22604,24 +22562,6 @@ abstract class AppLocalizations {
   /// **'Grant an advance'**
   String get payrollAdvanceTitle;
 
-  /// No description provided for @payrollAdvanceNew.
-  ///
-  /// In en, this message translates to:
-  /// **'New advance'**
-  String get payrollAdvanceNew;
-
-  /// No description provided for @payrollAdvanceAgent.
-  ///
-  /// In en, this message translates to:
-  /// **'Staff member *'**
-  String get payrollAdvanceAgent;
-
-  /// No description provided for @payrollAdvanceAmount.
-  ///
-  /// In en, this message translates to:
-  /// **'Amount *'**
-  String get payrollAdvanceAmount;
-
   /// No description provided for @payrollAdvanceMode.
   ///
   /// In en, this message translates to:
@@ -22682,12 +22622,6 @@ abstract class AppLocalizations {
   /// **'Repayment'**
   String get payrollAdvanceInstallments;
 
-  /// No description provided for @payrollAdvanceOnce.
-  ///
-  /// In en, this message translates to:
-  /// **'At once'**
-  String get payrollAdvanceOnce;
-
   /// No description provided for @payrollAdvanceOver.
   ///
   /// In en, this message translates to:
@@ -22724,12 +22658,6 @@ abstract class AppLocalizations {
   /// **'Outstanding'**
   String get payrollAdvancesOutstanding;
 
-  /// No description provided for @payrollAdvancesThisMonth.
-  ///
-  /// In en, this message translates to:
-  /// **'Deducted this month'**
-  String get payrollAdvancesThisMonth;
-
   /// No description provided for @payrollAdvancesSettled.
   ///
   /// In en, this message translates to:
@@ -22754,12 +22682,6 @@ abstract class AppLocalizations {
   /// **'All'**
   String get payrollAdvancesFilterAll;
 
-  /// No description provided for @payrollAdvanceColGranted.
-  ///
-  /// In en, this message translates to:
-  /// **'Granted on'**
-  String get payrollAdvanceColGranted;
-
   /// No description provided for @payrollAdvanceColAmount.
   ///
   /// In en, this message translates to:
@@ -22783,12 +22705,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Status'**
   String get payrollAdvanceColStatus;
-
-  /// No description provided for @payrollAdvanceSchedule.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} × {amount} from {month}'**
-  String payrollAdvanceSchedule(int count, String amount, String month);
 
   /// No description provided for @payrollAdvanceDeducted.
   ///
@@ -22831,18 +22747,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Refused'**
   String get payrollAdvanceStatusRefused;
-
-  /// No description provided for @payrollAdvancesEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No advance granted'**
-  String get payrollAdvancesEmpty;
-
-  /// No description provided for @payrollAdvancesEmptyFilter.
-  ///
-  /// In en, this message translates to:
-  /// **'No advance in this filter'**
-  String get payrollAdvancesEmptyFilter;
 
   /// No description provided for @payrollProfileTitle.
   ///
@@ -23538,12 +23442,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose the reason.'**
   String get payrollAdvanceNeedReason;
-
-  /// No description provided for @payrollAdvanceAmountIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Amount * ({symbol})'**
-  String payrollAdvanceAmountIn(String symbol);
 
   /// No description provided for @payrollTotalIn.
   ///
@@ -34478,18 +34376,6 @@ abstract class AppLocalizations {
   /// **'Awaiting the cashier'**
   String get payrollAdvanceWaitsCash;
 
-  /// No description provided for @payrollAdvanceApprovedOn.
-  ///
-  /// In en, this message translates to:
-  /// **'approved on {date} by {name}'**
-  String payrollAdvanceApprovedOn(String date, String name);
-
-  /// No description provided for @payrollAdvanceRefuseTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Refuse the advance request'**
-  String get payrollAdvanceRefuseTitle;
-
   /// No description provided for @payrollAdvanceRefuseConfirm.
   ///
   /// In en, this message translates to:
@@ -34520,35 +34406,11 @@ abstract class AppLocalizations {
   /// **'Advance of {amount} disbursed to {name}'**
   String payrollToastAdvanceDisbursed(String amount, String name);
 
-  /// No description provided for @payrollAdvancesToApprove.
-  ///
-  /// In en, this message translates to:
-  /// **'Requests to approve'**
-  String get payrollAdvancesToApprove;
-
   /// No description provided for @payrollAdvancesFilterRefused.
   ///
   /// In en, this message translates to:
   /// **'Refused'**
   String get payrollAdvancesFilterRefused;
-
-  /// No description provided for @payrollAdvancesRefusedEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No refused request'**
-  String get payrollAdvancesRefusedEmpty;
-
-  /// No description provided for @payrollAdvanceColDecided.
-  ///
-  /// In en, this message translates to:
-  /// **'Decided on'**
-  String get payrollAdvanceColDecided;
-
-  /// No description provided for @payrollAdvanceColReason.
-  ///
-  /// In en, this message translates to:
-  /// **'Reason'**
-  String get payrollAdvanceColReason;
 
   /// No description provided for @payrollDashNet.
   ///
@@ -37362,12 +37224,6 @@ abstract class AppLocalizations {
   /// **'Debt acknowledgment'**
   String get payrollLoansDocument;
 
-  /// No description provided for @payrollLoansDocumentPrint.
-  ///
-  /// In en, this message translates to:
-  /// **'Print the debt acknowledgment'**
-  String get payrollLoansDocumentPrint;
-
   /// No description provided for @payrollLoansDocumentOffline.
   ///
   /// In en, this message translates to:
@@ -37379,6 +37235,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The debt acknowledgment can be printed once the request is approved.'**
   String get payrollLoansDocumentUnavailable;
+
+  /// No description provided for @payrollLoansAgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Beneficiary'**
+  String get payrollLoansAgent;
+
+  /// No description provided for @payrollLoansAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested amount'**
+  String get payrollLoansAmount;
+
+  /// No description provided for @payrollLoansAmountIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested amount ({symbol})'**
+  String payrollLoansAmountIn(String symbol);
 
   /// No description provided for @payrollArrearsBannerDetail.
   ///

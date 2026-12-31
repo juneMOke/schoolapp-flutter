@@ -1992,6 +1992,11 @@ class AppConstants {
   static const String payrollSignatureSheetEndpoint =
       '/api/v1/hr/payrolls/{month}/signature-sheet.pdf';
 
+  /// La reconnaissance de dette d'une avance ou d'un prêt approuvé ou payé.
+  /// `hr.pay.read` ; 422 DEBT_ACKNOWLEDGMENT_UNAVAILABLE avant l'accord.
+  static const String debtAcknowledgmentEndpoint =
+      '/api/v1/expenses/{id}/debt-acknowledgment.pdf';
+
   /// Le bulletin provisoire d'un agent (P8) : le gabarit BP sur la ligne
   /// calculée à l'instant, sans numéro ni QR, filigrané « ne vaut pas
   /// bulletin ». `hr.pay.read` seul ; paie non validée seulement (sinon 422

@@ -13790,12 +13790,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollArrearsDeferred => 'Decided deferral';
 
   @override
-  String get payrollArrearsUnpaid => 'Unpaid and part-paid';
-
-  @override
-  String get payrollArrearsOldest => 'Oldest';
-
-  @override
   String payrollArrearsAge(int months) {
     String _temp0 = intl.Intl.pluralLogic(
       months,
@@ -13817,18 +13811,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollArrearsColAge => 'Age';
 
   @override
-  String payrollArrearsSince(String month, int months) {
-    String _temp0 = intl.Intl.pluralLogic(
-      months,
-      locale: localeName,
-      other: '$months months ago',
-      one: '1 month ago',
-      zero: 'this month',
-    );
-    return '$month · $_temp0';
-  }
-
-  @override
   String get payrollArrearsPriority => 'Priority';
 
   @override
@@ -13842,9 +13824,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get payrollArrearsOriginPartial => 'Part-paid';
-
-  @override
-  String get payrollArrearsFilterDeferred => 'Decided deferrals';
 
   @override
   String get payrollArrearsFilterUnpaid => 'Unpaid';
@@ -13873,17 +13852,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String payrollArrearsFixed(String amount) {
     return 'Fixed amount $amount';
-  }
-
-  @override
-  String get payrollArrearsPayAll => 'All';
-
-  @override
-  String get payrollArrearsPayOldest => 'The oldest';
-
-  @override
-  String payrollArrearsPay(String amount) {
-    return 'Pay $amount';
   }
 
   @override
@@ -14613,15 +14581,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollAdvanceTitle => 'Grant an advance';
 
   @override
-  String get payrollAdvanceNew => 'New advance';
-
-  @override
-  String get payrollAdvanceAgent => 'Staff member *';
-
-  @override
-  String get payrollAdvanceAmount => 'Amount *';
-
-  @override
   String get payrollAdvanceMode => 'Paid in';
 
   @override
@@ -14650,9 +14609,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get payrollAdvanceInstallments => 'Repayment';
-
-  @override
-  String get payrollAdvanceOnce => 'At once';
 
   @override
   String payrollAdvanceOver(int count) {
@@ -14687,9 +14643,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollAdvancesOutstanding => 'Outstanding';
 
   @override
-  String get payrollAdvancesThisMonth => 'Deducted this month';
-
-  @override
   String get payrollAdvancesSettled => 'Settled';
 
   @override
@@ -14702,9 +14655,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollAdvancesFilterAll => 'All';
 
   @override
-  String get payrollAdvanceColGranted => 'Granted on';
-
-  @override
   String get payrollAdvanceColAmount => 'Amount';
 
   @override
@@ -14715,11 +14665,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get payrollAdvanceColStatus => 'Status';
-
-  @override
-  String payrollAdvanceSchedule(int count, String amount, String month) {
-    return '$count × $amount from $month';
-  }
 
   @override
   String payrollAdvanceDeducted(String amount) {
@@ -14747,12 +14692,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get payrollAdvanceStatusRefused => 'Refused';
-
-  @override
-  String get payrollAdvancesEmpty => 'No advance granted';
-
-  @override
-  String get payrollAdvancesEmptyFilter => 'No advance in this filter';
 
   @override
   String get payrollProfileTitle => 'Pay profile';
@@ -15176,11 +15115,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get payrollAdvanceNeedReason => 'Choose the reason.';
-
-  @override
-  String payrollAdvanceAmountIn(String symbol) {
-    return 'Amount * ($symbol)';
-  }
 
   @override
   String payrollTotalIn(String currency) {
@@ -22745,14 +22679,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollAdvanceWaitsCash => 'Awaiting the cashier';
 
   @override
-  String payrollAdvanceApprovedOn(String date, String name) {
-    return 'approved on $date by $name';
-  }
-
-  @override
-  String get payrollAdvanceRefuseTitle => 'Refuse the advance request';
-
-  @override
   String get payrollAdvanceRefuseConfirm => 'Refuse the request';
 
   @override
@@ -22775,19 +22701,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollAdvancesToApprove => 'Requests to approve';
-
-  @override
   String get payrollAdvancesFilterRefused => 'Refused';
-
-  @override
-  String get payrollAdvancesRefusedEmpty => 'No refused request';
-
-  @override
-  String get payrollAdvanceColDecided => 'Decided on';
-
-  @override
-  String get payrollAdvanceColReason => 'Reason';
 
   @override
   String get payrollDashNet => 'Net to pay';
@@ -24686,15 +24600,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollLoansDocument => 'Debt acknowledgment';
 
   @override
-  String get payrollLoansDocumentPrint => 'Print the debt acknowledgment';
-
-  @override
   String get payrollLoansDocumentOffline =>
       'The debt acknowledgment is printed online.';
 
   @override
   String get payrollLoansDocumentUnavailable =>
       'The debt acknowledgment can be printed once the request is approved.';
+
+  @override
+  String get payrollLoansAgent => 'Beneficiary';
+
+  @override
+  String get payrollLoansAmount => 'Requested amount';
+
+  @override
+  String payrollLoansAmountIn(String symbol) {
+    return 'Requested amount ($symbol)';
+  }
 
   @override
   String payrollArrearsBannerDetail(String months) {
