@@ -1955,6 +1955,8 @@ class AppConstants {
 
   // Arriérés créés à la main (contrat §5) : envoi (POST) et descente (GET),
   // déclaration en multipart, gestes, versements (descente seule).
+  static const String payrollManualArrearProofEndpoint =
+      '/api/v1/hr/payroll-manual-arrears/{id}/proofs/{proofId}';
   static const String syncPayrollManualArrearsEndpoint =
       '/api/v1/sync/payroll-manual-arrears';
   static const String syncPayrollManualArrearDeclarationsEndpoint =
@@ -1963,8 +1965,6 @@ class AppConstants {
       '/api/v1/sync/payroll-manual-arrear-gestures';
   static const String syncPayrollManualArrearProofsEndpoint =
       '/api/v1/sync/payroll-manual-arrears/{id}/proofs';
-  static const String payrollManualArrearProofEndpoint =
-      '/api/v1/hr/payroll-manual-arrears/{id}/proofs/{proofId}';
   static const String syncPayrollManualArrearDisbursementsEndpoint =
       '/api/v1/sync/payroll-manual-arrear-disbursements';
 
@@ -1993,6 +1993,11 @@ class AppConstants {
   /// `?amount=DECIDED|REMAINING`, sous `hr.pay.read`, en ligne.
   static const String payrollSignatureSheetEndpoint =
       '/api/v1/hr/payrolls/{month}/signature-sheet.pdf';
+
+  /// La reconnaissance de dette d'une avance ou d'un prêt approuvé ou payé.
+  /// `hr.pay.read` ; 422 DEBT_ACKNOWLEDGMENT_UNAVAILABLE avant l'accord.
+  static const String debtAcknowledgmentEndpoint =
+      '/api/v1/expenses/{id}/debt-acknowledgment.pdf';
 
   /// Le bulletin provisoire d'un agent (P8) : le gabarit BP sur la ligne
   /// calculée à l'instant, sans numéro ni QR, filigrané « ne vaut pas

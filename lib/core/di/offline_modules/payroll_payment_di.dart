@@ -33,6 +33,7 @@ import 'package:school_app_flutter/features/payroll/domain/repositories/payroll_
 import 'package:school_app_flutter/features/payroll/domain/repositories/payroll_payment_repository.dart';
 import 'package:school_app_flutter/features/payroll/domain/usecases/manual_arrear_use_cases.dart';
 import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_payment_use_cases.dart';
+import 'package:school_app_flutter/features/payroll/presentation/bloc/book/payroll_book_cubit.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_member_dao.dart';
 import 'package:school_app_flutter/features/staff/data/repositories/staff_local_writer.dart';
 import 'package:school_app_flutter/features/staff/data/sync/staff_member_gate.dart';
@@ -245,6 +246,14 @@ void registerPayrollPaymentDomain(GetIt getIt) {
     ..registerFactory(() => RecordManualArrearGestureUseCase(arrears()))
     ..registerFactory(() => AddManualArrearProofUseCase(arrears()))
     ..registerFactory(() => OpenManualArrearProofUseCase(arrears()))
+    ..registerFactory(
+      () => PayrollBookCubit(
+        load: getIt<LoadPayrollPaymentsUseCase>(),
+        gesture: getIt<RecordManualArrearGestureUseCase>(),
+        proof: getIt<OpenManualArrearProofUseCase>(),
+        receipts: getIt<PayrollReceipts>(),
+      ),
+    )
     ..registerFactory(
       () => SavePayrollSettingsOnlineUseCase(
         getIt<PayrollOnlineSettingsRepository>(),

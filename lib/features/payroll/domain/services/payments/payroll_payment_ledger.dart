@@ -204,25 +204,89 @@ class PayrollPaymentLedger {
       )
       .fold(0, (sum, a) => sum + a.totalInCents);
 
+  /// Ce qui reste d'un salaire figé, jamais négatif ; rien pour une ligne v1,
+  /// payée sans que son versement ait été enregistré.
+  int leftOf(PayrollLine line) {
+    if (line.formulaVersion < 2) return 0;
+    final left = line.netInCents - _livePaid(line);
+    return left < 0 ? 0 : left;
+  }
+
+  int paidOf(PayrollLine line) => _livePaid(line);
+
+  /// Le dernier paiement en vigueur qui porte ce salaire : lui seul a décidé
+  /// de ce qui se diffère (§3.4).
+  PayrollPayment? decisionOf(PayrollLine line) => _submitted(line)
+      .where(
+        (p) =>
+            p.status.isInForce &&
+            (p
+                    .line(line.staffMemberId)
+                    ?.items
+                    .any(
+                      (i) =>
+                          i.source == PayrollItemSource.payroll &&
+                          i.key == line.month,
+                    ) ??
+                false),
+      )
+      .lastOrNull;
+
+  /// Les paiements en vigueur qui portent ce salaire et ce que chacun a décidé
+  /// de lui verser, dans l'ordre de leur soumission.
+  List<(PayrollPayment, int)> salaryPaymentsOf(PayrollLine line) => [
+    for (final payment in _submitted(line))
+      if (payment.status.isInForce)
+        for (final item
+            in payment.line(line.staffMemberId)?.items ??
+                const <PayrollPaymentItem>[])
+          if (item.source == PayrollItemSource.payroll &&
+              item.key == line.month)
+            (payment, item.amountInCents),
+  ];
+
   /// Le total dû dans une devise : restes des mois verrouillés, plus restes
   /// des arriérés approuvés (§5).
-  int totalDueInCents(String currency) {
-    var total = 0;
+  int totalDueInCents(String currency) =>
+      dueByStaff(currency).values.fold(0, (sum, due) => sum + due);
+
+  /// Le même, agent par agent (identifiant en minuscules), sans ceux à qui
+  /// l'école ne doit rien : la liste et le total ne peuvent pas diverger.
+  Map<String, int> dueByStaff(String currency) {
+    final due = <String, int>{};
+    void add(String staff, int cents) {
+      if (cents <= 0) return;
+      final id = staff.toLowerCase();
+      due[id] = (due[id] ?? 0) + cents;
+    }
+
     for (final entry in snapshot.frozenLines.entries) {
       if (!isLocked(entry.key)) continue;
       for (final line in entry.value) {
-        if (line.currency != currency || line.formulaVersion < 2) continue;
-        final left = line.netInCents - _livePaid(line);
-        if (left > 0) total += left;
+        if (line.currency == currency) add(line.staffMemberId, leftOf(line));
       }
     }
-    return total +
-        book.manualArrears
-            .where(
-              (a) =>
-                  a.currency == currency &&
-                  a.status == ManualArrearStatus.approved,
-            )
-            .fold(0, (sum, a) => sum + a.remainingInCents);
+    for (final arrear in book.manualArrears) {
+      if (arrear.currency != currency ||
+          arrear.status != ManualArrearStatus.approved) {
+        continue;
+      }
+      for (final id in arrear.staffMemberIds) {
+        add(id, arrear.remainingOf(id));
+      }
+    }
+    return due;
   }
+
+  /// Les devises où l'école doit quelque chose, triées.
+  List<String> get dueCurrencies => {
+    for (final entry in snapshot.frozenLines.entries)
+      if (isLocked(entry.key))
+        for (final line in entry.value)
+          if (leftOf(line) > 0) line.currency,
+    for (final arrear in book.manualArrears)
+      if (arrear.status == ManualArrearStatus.approved &&
+          arrear.remainingInCents > 0)
+        arrear.currency,
+  }.toList()..sort();
 }

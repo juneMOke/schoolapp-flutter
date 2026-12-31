@@ -17,11 +17,15 @@ abstract final class ExpenseAdvancePayFlow {
   ///
   /// [type] nomme l'avance quand son bloc R.H. est caviardé (caisse sans
   /// `hr.pay.read`) : le geste PAY doit porter le mois et la preuve quand même.
+  /// [beneficiary] et [document] (la reconnaissance de dette à imprimer) :
+  /// connus de la Paie seule.
   static Future<({bool proceed, ExpenseAdvancePayment? payment})> run(
     BuildContext context,
     Expense expense,
     ExpenseGesture gesture, {
     ExpenseType? type,
+    String? beneficiary,
+    Widget? document,
     DateTime Function() now = DateTime.now,
   }) async {
     final isAdvance =
@@ -49,6 +53,8 @@ abstract final class ExpenseAdvancePayFlow {
         expense: expense,
         months: [if (currentOpen) current, next],
         monthLabel: (month) => PresenceLabels.month(material, month),
+        beneficiary: beneficiary,
+        document: document,
       ),
     );
     return (proceed: payment != null, payment: payment);

@@ -57,4 +57,13 @@ abstract class PayslipApi {
     @Query('filter') String filter,
     @Query('q') String? query,
   );
+
+  /// La reconnaissance de dette d'une avance approuvée ou payée.
+  @GET(AppConstants.debtAcknowledgmentEndpoint)
+  @DioResponseType(ResponseType.bytes)
+  @Headers(<String, String>{'Accept': AppConstants.pdfAcceptHeader})
+  Future<HttpResponse<Uint8List>> debtAcknowledgment(
+    @Extras() Map<String, dynamic> extras,
+    @Path('id') String expenseId,
+  );
 }
