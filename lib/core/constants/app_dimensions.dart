@@ -4136,4 +4136,8 @@ class AppDimensions {
   static const double clsDashStep = 40.0;
   static const double clsDashSkeletonBlock = 180.0;
   static const double clsDashSkeletonBlockTall = 260.0;
+
+  // Cours v2
+  static const double crsTeacherPickerWidth = 420.0;
+  static const double crsSuspendedOpacity = 0.6;
 }

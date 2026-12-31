@@ -67,7 +67,7 @@ import 'package:school_app_flutter/features/results_dashboard/presentation/pages
 import 'package:school_app_flutter/features/class_results/presentation/pages/class_results_page.dart';
 import 'package:school_app_flutter/features/palmares/presentation/pages/palmares_home_page.dart';
 import 'package:school_app_flutter/features/cotes/presentation/pages/cotes_feature_scope.dart';
-import 'package:school_app_flutter/features/schedule/presentation/pages/schedule_coordinator_page.dart';
+import 'package:school_app_flutter/features/schedule/presentation/pages/teacher_timetable_page.dart';
 import 'package:school_app_flutter/features/schedule/presentation/pages/schedule_feature_scope.dart';
 import 'package:school_app_flutter/features/home/presentation/widget/shell/shell_under_construction.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/pages/cashier_page.dart';
@@ -289,7 +289,7 @@ class ShellScreen extends StatelessWidget {
           child: ProgrammeCoordinatorPage(),
         );
       case MenuConstants.timetableId:
-        return const ScheduleFeatureScope(child: ScheduleCoordinatorPage());
+        return const ScheduleFeatureScope(child: TeacherTimetablePage());
       case MenuConstants.classJournalId:
         return const JournalFeatureScope(child: JournalCoordinatorPage());
       case MenuConstants.resultatsTableauId:

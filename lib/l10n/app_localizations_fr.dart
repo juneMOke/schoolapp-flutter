@@ -47692,4 +47692,41 @@ class AppLocalizationsFr extends AppLocalizations {
   String msTodoCount(int n) {
     return '$n à traiter';
   }
+
+  @override
+  String get crsTtTeacherView => 'Vue professeur';
+
+  @override
+  String crsTtStudents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves',
+      one: '1 élève',
+      zero: 'aucun élève',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crsTtEmptyTeacher =>
+      'Aucun créneau n\'est planifié pour ce professeur cette semaine. L\'emploi du temps est géré par la direction des études.';
+
+  @override
+  String crsTtEmptyDayTeacher(String day) {
+    return 'Aucune séance prévue le $day pour ce professeur.';
+  }
+
+  @override
+  String crsTtNextDay(String day) {
+    return 'Voir le $day';
+  }
+
+  @override
+  String get crsTtPickTeacher =>
+      'Son emploi du temps de la semaine s\'affiche ici.';
+
+  @override
+  String get crsTtOffline =>
+      'Hors ligne. Vous voyez la semaine enregistrée sur cet appareil.';
 }

@@ -6,6 +6,12 @@ import 'package:school_app_flutter/core/offline/outbox_dao.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 import 'package:school_app_flutter/core/offline/keyset_pull_runner.dart';
 import 'package:school_app_flutter/core/di/offline_modules/evaluation_depot_di.dart';
+import 'package:school_app_flutter/core/offline/pull_completion_bus.dart';
+import 'package:school_app_flutter/features/schedule/data/teacher/teacher_timetable_reader.dart';
+import 'package:school_app_flutter/features/schedule/data/teacher/teacher_view_memory.dart';
+import 'package:school_app_flutter/features/schedule/domain/usecases/get_my_timetable_usecase.dart';
+import 'package:school_app_flutter/features/schedule/presentation/teacher/bloc/teacher_week_cubit.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/bloc/class_timetable_resources.dart';
 import 'package:school_app_flutter/features/schedule/data/timetable/class_calendar_reader.dart';
 import 'package:school_app_flutter/features/schedule/data/timetable/class_timetable_reader.dart';
 import 'package:school_app_flutter/features/schedule/data/timetable/timetable_dao.dart';
@@ -339,6 +345,39 @@ void registerAcademicsOffline(GetIt getIt) {
         getIt<FlutterSecureStorage>(),
         schoolId: () => getIt<CurrentUserContext>().schoolId,
       ),
+    ),
+  );
+  // Cours ▸ Emploi du temps : la semaine datée d'un professeur.
+  getIt.registerFactory(
+    () => TeacherWeekCubit(
+      mine: getIt<GetMyTimetableUseCase>().call,
+      reader: TeacherTimetableReader(
+        getIt<Database>(),
+        calendar: ClassCalendarReader(
+          getIt<Database>(),
+          schoolId: () => getIt<CurrentUserContext>().schoolId,
+        ),
+        uid: () => getIt<CurrentUserContext>().uid,
+      ),
+      pull: ({required direction}) => getIt<PullCoordinator>().pullSubset({
+        ...SyncAcademicsPullsUseCase.resources,
+        ...kClassTimetableCalendarResources,
+        ...kClassTimetableClassResources,
+        if (direction) ...kClassTimetableResources,
+      }),
+      schoolToday: () => SchoolTime.today(DateTime.now()),
+      memory: TeacherViewMemory(
+        getIt<FlutterSecureStorage>(),
+        schoolId: () => getIt<CurrentUserContext>().schoolId,
+      ),
+      pulls: getIt<PullCompletionBus>().stream,
+      watched: {
+        kScheduleSessionsResource,
+        kScheduleTimeSlotsResource,
+        kScheduleTimetableCellsResource,
+        ...kClassTimetableCalendarResources,
+        ...kClassTimetableClassResources,
+      },
     ),
   );
   // Les gestes de brouillon partent par le lot (A18), web compris.

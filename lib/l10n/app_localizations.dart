@@ -68971,6 +68971,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n} to handle'**
   String msTodoCount(int n);
+
+  /// No description provided for @crsTtTeacherView.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher view'**
+  String get crsTtTeacherView;
+
+  /// No description provided for @crsTtStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no students} =1{1 student} other{{count} students}}'**
+  String crsTtStudents(int count);
+
+  /// No description provided for @crsTtEmptyTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'No session is planned for this teacher this week. The timetable is managed by the academic office.'**
+  String get crsTtEmptyTeacher;
+
+  /// No description provided for @crsTtEmptyDayTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'No session planned on {day} for this teacher.'**
+  String crsTtEmptyDayTeacher(String day);
+
+  /// No description provided for @crsTtNextDay.
+  ///
+  /// In en, this message translates to:
+  /// **'See {day}'**
+  String crsTtNextDay(String day);
+
+  /// No description provided for @crsTtPickTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'Their timetable for the week shows here.'**
+  String get crsTtPickTeacher;
+
+  /// No description provided for @crsTtOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline. You are seeing the week saved on this device.'**
+  String get crsTtOffline;
 }
 
 class _AppLocalizationsDelegate

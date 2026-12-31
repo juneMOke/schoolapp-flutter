@@ -9,7 +9,7 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// page** (en-tête + lignes, cases éparses). Région live (`role=status`) et
 /// respect du mouvement réduit hérité d'[EteeloSkeletonBox].
 class ScheduleTimetableSkeleton extends StatelessWidget {
-  static const int _dayCount = 5;
+  static const int _dayCount = 6;
   static const int _rowCount = 5;
   static const double _gutter = 52;
 
@@ -27,7 +27,7 @@ class ScheduleTimetableSkeleton extends StatelessWidget {
         child: Container(
           decoration: BoxDecoration(
             color: AppColors.surfaceRaised,
-            borderRadius: AppRadius.brLg,
+            borderRadius: AppRadius.brCard,
             border: Border.all(color: AppColors.border),
           ),
           clipBehavior: Clip.antiAlias,

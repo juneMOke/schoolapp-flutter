@@ -19743,5 +19743,15 @@
   "msEntryWhen": "saisie {when}",
   "@msEntryWhen": {"placeholders": {"when": {"type": "String"}}},
   "msTodoCount": "{n} à traiter",
-  "@msTodoCount": {"placeholders": {"n": {"type": "int"}}}
+  "@msTodoCount": {"placeholders": {"n": {"type": "int"}}},
+  "crsTtTeacherView": "Vue professeur",
+  "crsTtStudents": "{count, plural, =0{aucun élève} =1{1 élève} other{{count} élèves}}",
+  "@crsTtStudents": {"placeholders": {"count": {"type": "int"}}},
+  "crsTtEmptyTeacher": "Aucun créneau n'est planifié pour ce professeur cette semaine. L'emploi du temps est géré par la direction des études.",
+  "crsTtEmptyDayTeacher": "Aucune séance prévue le {day} pour ce professeur.",
+  "@crsTtEmptyDayTeacher": {"placeholders": {"day": {"type": "String"}}},
+  "crsTtNextDay": "Voir le {day}",
+  "@crsTtNextDay": {"placeholders": {"day": {"type": "String"}}},
+  "crsTtPickTeacher": "Son emploi du temps de la semaine s'affiche ici.",
+  "crsTtOffline": "Hors ligne. Vous voyez la semaine enregistrée sur cet appareil."
 }

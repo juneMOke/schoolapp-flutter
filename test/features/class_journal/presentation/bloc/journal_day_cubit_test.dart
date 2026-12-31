@@ -64,6 +64,15 @@ void main() {
     await cubit.close();
   });
 
+  test('ouvre le jour demandé par l\'adresse', () async {
+    final cubit = build();
+    await cubit.start(year, on: DateTime.utc(2026, 10, 14));
+    expect(cubit.state.isToday, isTrue);
+    await cubit.start(year, on: DateTime.utc(2026, 10, 15));
+    expect(cubit.state.date, DateTime(2026, 10, 15));
+    await cubit.close();
+  });
+
   test('navigation jour par jour, bornée par l\'année', () async {
     final cubit = build();
     await cubit.start(year);

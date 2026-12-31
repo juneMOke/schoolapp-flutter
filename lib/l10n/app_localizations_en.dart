@@ -47215,4 +47215,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String msTodoCount(int n) {
     return '$n to handle';
   }
+
+  @override
+  String get crsTtTeacherView => 'Teacher view';
+
+  @override
+  String crsTtStudents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students',
+      one: '1 student',
+      zero: 'no students',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crsTtEmptyTeacher =>
+      'No session is planned for this teacher this week. The timetable is managed by the academic office.';
+
+  @override
+  String crsTtEmptyDayTeacher(String day) {
+    return 'No session planned on $day for this teacher.';
+  }
+
+  @override
+  String crsTtNextDay(String day) {
+    return 'See $day';
+  }
+
+  @override
+  String get crsTtPickTeacher => 'Their timetable for the week shows here.';
+
+  @override
+  String get crsTtOffline =>
+      'Offline. You are seeing the week saved on this device.';
 }

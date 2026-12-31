@@ -17,6 +17,15 @@ class TimetableRow extends Equatable {
   /// Séance de ce créneau pour [day], ou `null` si le créneau est libre.
   TimetableCell? cellFor(Weekday day) => cells[day];
 
+  /// La même ligne, les séances [sessionIds] retirées.
+  TimetableRow without(Set<String> sessionIds) => TimetableRow(
+    timeSlot: timeSlot,
+    cells: {
+      for (final MapEntry(:key, :value) in cells.entries)
+        key: sessionIds.contains(value?.sessionId) ? null : value,
+    },
+  );
+
   @override
   List<Object?> get props => [timeSlot, cells];
 }

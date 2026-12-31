@@ -93,7 +93,7 @@ void main() {
     expect(find.text('Mathématiques'), findsOneWidget);
     expect(find.text('Français'), findsOneWidget);
     expect(find.text('Histoire'), findsOneWidget);
-    expect(find.textContaining('Récréation'), findsOneWidget);
+    expect(find.textContaining('RÉCRÉATION'), findsOneWidget);
     // Grille compacte : la salle est masquée.
     expect(find.textContaining('Salle 12'), findsNothing);
   });

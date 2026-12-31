@@ -20024,5 +20024,15 @@
   "msEntryWhen": "entry {when}",
   "@msEntryWhen": {"placeholders": {"when": {"type": "String"}}},
   "msTodoCount": "{n} to handle",
-  "@msTodoCount": {"placeholders": {"n": {"type": "int"}}}
+  "@msTodoCount": {"placeholders": {"n": {"type": "int"}}},
+  "crsTtTeacherView": "Teacher view",
+  "crsTtStudents": "{count, plural, =0{no students} =1{1 student} other{{count} students}}",
+  "@crsTtStudents": {"placeholders": {"count": {"type": "int"}}},
+  "crsTtEmptyTeacher": "No session is planned for this teacher this week. The timetable is managed by the academic office.",
+  "crsTtEmptyDayTeacher": "No session planned on {day} for this teacher.",
+  "@crsTtEmptyDayTeacher": {"placeholders": {"day": {"type": "String"}}},
+  "crsTtNextDay": "See {day}",
+  "@crsTtNextDay": {"placeholders": {"day": {"type": "String"}}},
+  "crsTtPickTeacher": "Their timetable for the week shows here.",
+  "crsTtOffline": "Offline. You are seeing the week saved on this device."
 }
