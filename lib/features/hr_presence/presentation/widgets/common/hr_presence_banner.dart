@@ -34,7 +34,6 @@ class HrPresenceBanner extends StatelessWidget {
   /// la tête, au lieu du filet or en tête.
   final bool ledger;
 
-
   const HrPresenceBanner({
     super.key,
     required this.title,

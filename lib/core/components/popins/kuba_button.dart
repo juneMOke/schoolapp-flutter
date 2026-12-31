@@ -67,8 +67,7 @@ class KubaButton extends StatelessWidget {
       KubaButtonTone.caution => AppColors.surfaceRaised,
     };
     final ink = switch (tone) {
-      KubaButtonTone.outline ||
-      KubaButtonTone.gold => AppColors.financeInk,
+      KubaButtonTone.outline || KubaButtonTone.gold => AppColors.financeInk,
       KubaButtonTone.caution => AppColors.boutiqueActesOchre,
       _ => AppColors.textOnDark,
     };

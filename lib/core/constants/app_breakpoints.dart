@@ -104,6 +104,7 @@ class AppBreakpoints {
   /// l'utilisateur n'a rien choisi : à 1 280, ses 280 dp laissaient au
   /// contenu moins de 1 000 dp.
   static const double sidebarExpandedDefaultMin = 1366.0;
+
   /// Tuiles « À traiter » de la paie : le libellé de l'action se lit à côté de
   /// sa flèche à partir de cette fenêtre (spec Paie ▸ Tableau de bord §4.1).
   static const double payrollTbTileAction = 1180.0;
