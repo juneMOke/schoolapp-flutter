@@ -20614,5 +20614,16 @@
   "payrollWizardPreviousMonth": "Mois précédent",
   "payrollWizardNextMonth": "Mois suivant",
   "payrollWizardBackShort": "Retour",
-  "subMenuPayrollPayments": "Paiements"
+  "subMenuPayrollPayments": "Paiements",
+  "payrollGateApproveTitle": "Paiements de salaires à valider",
+  "payrollGateApproveHint": "Hors des totaux des dépenses et de la décision en lot.",
+  "payrollGateReviewTitle": "Paiements de salaires à vérifier",
+  "payrollGateReviewHint": "Déclarés avec l'accord du promoteur ; vérifiez-les un par un.",
+  "payrollGateToPayTitle": "Paiements validés à verser",
+  "payrollGateToPayHint": "Un salaire ne sort de la caisse que par un paiement validé ou déclaré.",
+  "payrollGateRow": "{agents} · {amount}",
+  "@payrollGateRow": {"placeholders": {"agents": {"type": "String"}, "amount": {"type": "String"}}},
+  "payrollGateProgress": "{paid} sur {n} agents payés · reste {left}",
+  "@payrollGateProgress": {"placeholders": {"paid": {"type": "String"}, "n": {"type": "int"}, "left": {"type": "String"}}},
+  "payrollGateOpen": "Ouvrir le paiement"
 }

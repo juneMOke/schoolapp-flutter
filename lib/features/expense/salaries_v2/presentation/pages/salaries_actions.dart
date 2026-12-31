@@ -48,7 +48,7 @@ class SalariesActions {
     await _show<void>(
       (dialog) => SalaryOrderDialog(
         month: order.month,
-        canPay: canPay,
+        canPay: canPay && cubit.state.view.paysDirectly(order),
         onPay: (order, agent) => pay(order, agent),
         onOpenAgent: (order, agent) => openAgent(agent.id, month: order.month),
         onPayBatch: (batch, reference) async {
@@ -121,7 +121,11 @@ class SalariesActions {
         snapshot: state.snapshot,
         staffMemberId: staffMemberId,
         month: month,
-        onPay: canPay && order != null && order.isOpen && agent != null
+        onPay:
+            canPay &&
+                order != null &&
+                state.view.paysDirectly(order) &&
+                agent != null
             ? () {
                 Navigator.of(dialog).pop();
                 pay(order, agent);
