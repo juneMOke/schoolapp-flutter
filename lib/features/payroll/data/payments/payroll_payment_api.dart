@@ -99,11 +99,36 @@ class PayrollPaymentApi {
     required String paymentId,
     required String authorId,
     required PayrollProofFile proof,
+  }) => _addProof(
+    AppConstants.syncPayrollPaymentProofsEndpoint,
+    extras,
+    ownerId: paymentId,
+    authorId: authorId,
+    proof: proof,
+  );
+
+  /// La même chose pour un arriéré créé à la main.
+  Future<PayrollPaymentAck> addManualArrearProof(
+    Map<String, dynamic> extras, {
+    required String arrearId,
+    required String authorId,
+    required PayrollProofFile proof,
+  }) => _addProof(
+    AppConstants.syncPayrollManualArrearProofsEndpoint,
+    extras,
+    ownerId: arrearId,
+    authorId: authorId,
+    proof: proof,
+  );
+
+  Future<PayrollPaymentAck> _addProof(
+    String path,
+    Map<String, dynamic> extras, {
+    required String ownerId,
+    required String authorId,
+    required PayrollProofFile proof,
   }) => _post(
-    AppConstants.syncPayrollPaymentProofsEndpoint.replaceFirst(
-      '{id}',
-      Uri.encodeComponent(paymentId),
-    ),
+    path.replaceFirst('{id}', Uri.encodeComponent(ownerId)),
     extras,
     FormData()
       ..files.addAll([
@@ -119,10 +144,33 @@ class PayrollPaymentApi {
     Map<String, dynamic> extras, {
     required String paymentId,
     required String proofId,
+  }) => _downloadProof(
+    AppConstants.payrollPaymentProofEndpoint,
+    extras,
+    ownerId: paymentId,
+    proofId: proofId,
+  );
+
+  Future<Uint8List> downloadManualArrearProof(
+    Map<String, dynamic> extras, {
+    required String arrearId,
+    required String proofId,
+  }) => _downloadProof(
+    AppConstants.payrollManualArrearProofEndpoint,
+    extras,
+    ownerId: arrearId,
+    proofId: proofId,
+  );
+
+  Future<Uint8List> _downloadProof(
+    String path,
+    Map<String, dynamic> extras, {
+    required String ownerId,
+    required String proofId,
   }) async {
     final response = await _dio.get<List<int>>(
-      AppConstants.payrollPaymentProofEndpoint
-          .replaceFirst('{id}', Uri.encodeComponent(paymentId))
+      path
+          .replaceFirst('{id}', Uri.encodeComponent(ownerId))
           .replaceFirst('{proofId}', Uri.encodeComponent(proofId)),
       options: Options(extra: extras, responseType: ResponseType.bytes),
     );

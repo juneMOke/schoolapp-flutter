@@ -179,6 +179,8 @@ class PaymentHarness {
     arrears: local.arrears,
     writer: StaffLocalWriter(currentUser: user),
     blobs: blobs,
+    api: api,
+    extras: const {},
     ids: const IdGenerator(Uuid()),
     now: _tick,
   );
@@ -245,6 +247,15 @@ class PaymentHarness {
       PayrollCancellationOutboxHandler.manualDisbursement(
         store: local.money.manualCancellations,
         sender: PayrollSyncApi(dio).cancelDisbursement,
+        outbox: outbox,
+        currentUser: user,
+        extras: extras,
+      ),
+      ManualArrearProofHandler(
+        proofs: proofs,
+        api: api,
+        arrears: local.arrears,
+        db: db,
         outbox: outbox,
         currentUser: user,
         extras: extras,

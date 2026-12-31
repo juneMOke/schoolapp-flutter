@@ -1,4 +1,7 @@
+import 'dart:typed_data';
+
 import 'package:dartz/dartz.dart';
+import 'package:school_app_flutter/core/capture/captured_document.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payments/manual_arrear.dart';
@@ -94,9 +97,11 @@ class SendManualArrearUseCase {
     }
     final id = draft.id;
     final existing = id == null ? null : context.ledger.book.manualArrear(id);
+    // Soumis, il ne se réécrit plus : on le retire d'abord.
     if (existing != null &&
         existing.status != null &&
-        existing.status != ManualArrearStatus.rejected) {
+        existing.status != ManualArrearStatus.rejected &&
+        existing.status != ManualArrearStatus.withdrawn) {
       return PayrollPaymentRule.notApplicable;
     }
     final settings = context.ledger.snapshot.settings.payments;
@@ -192,9 +197,63 @@ class RecordManualArrearGestureUseCase {
         kind,
         reason: trimmed.isEmpty ? null : trimmed,
         flagReasonCode: kind.needsFlagReason ? flagReasonCode : null,
+        expectedClientUpdatedAt: kind == PayrollPaymentGestureKind.approve
+            ? arrear.clientUpdatedAt
+            : null,
       ),
     );
   }
+}
+
+/// Joint une preuve à un arriéré : soumis ou refusé, ou déclaré tant que la
+/// direction ne l'a pas jugé conforme (contrat §5).
+class AddManualArrearProofUseCase {
+  final ManualArrearRepository _repository;
+
+  const AddManualArrearProofUseCase(this._repository);
+
+  static PayrollActionGate gate(ManualArrear arrear, PayrollRights rights) {
+    final open = switch (arrear.status) {
+      ManualArrearStatus.submitted || ManualArrearStatus.rejected => true,
+      ManualArrearStatus.approved =>
+        arrear.isDeclaration &&
+            arrear.reviewStatus != PayrollReviewStatus.conform,
+      _ => false,
+    };
+    if (arrear.isDeleted || !open) return PayrollActionGate.notApplicable;
+    return rights.canWrite
+        ? PayrollActionGate.allowed
+        : PayrollActionGate.forbidden;
+  }
+
+  Future<Either<Failure, Unit>> call(
+    PayrollPaymentContext context,
+    ManualArrear arrear,
+    CapturedDocument document,
+  ) async {
+    final rule = switch (gate(arrear, context.rights)) {
+      PayrollActionGate.allowed => PayrollPaymentChecks.proofsRule(
+        [document],
+        required: true,
+        existing: arrear.proofs.where((proof) => !proof.isRefused).length,
+      ),
+      PayrollActionGate.forbidden => PayrollPaymentRule.forbidden,
+      _ => PayrollPaymentRule.notApplicable,
+    };
+    if (rule != null) return PayrollPaymentChecks.left(rule);
+    return _repository.addProof(arrear.id, document);
+  }
+}
+
+class OpenManualArrearProofUseCase {
+  final ManualArrearRepository _repository;
+
+  const OpenManualArrearProofUseCase(this._repository);
+
+  Future<Either<Failure, Uint8List>> call(
+    ManualArrear arrear,
+    PayrollPaymentProof proof,
+  ) => _repository.proofBytes(arrear.id, proof);
 }
 
 /// Enregistre les réglages en ligne, sur la version vue (§6).

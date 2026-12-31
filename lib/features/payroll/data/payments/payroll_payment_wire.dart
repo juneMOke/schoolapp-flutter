@@ -6,9 +6,8 @@ import 'package:school_app_flutter/features/payroll/domain/entities/payroll_disb
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_fingerprint.dart';
 
 /// Les noms sous lesquels les corps voyagent : `{ <objet>, authorId }`, comme
-/// toutes les routes `/sync` de la paie. Ceux des paiements sont arrêtés avec le
-/// serveur ; ceux des arriérés créés à la main suivent le même usage, en
-/// attendant leur lot (B6).
+/// toutes les routes `/sync` de la paie. Arrêtés avec le
+/// serveur (B1 à B6).
 abstract final class PayrollPaymentWire {
   static const String payment = 'payment';
   static const String gesture = 'gesture';
@@ -97,6 +96,7 @@ abstract final class PayrollPaymentBodies {
     String? flagReasonCode,
     String? linesDigest,
     PayrollFingerprint? payrollExpected,
+    String? expectedClientUpdatedAt,
   }) => {
     'gestureId': gestureId,
     ownerField: ownerId,
@@ -106,6 +106,8 @@ abstract final class PayrollPaymentBodies {
     'linesDigest': linesDigest,
     'payrollExpected': fingerprint(payrollExpected),
     'clientRecordedAt': clientRecordedAt,
+    // Un arriéré créé à la main seulement.
+    'expectedClientUpdatedAt': ?expectedClientUpdatedAt,
   };
 
   static Map<String, dynamic>? fingerprint(PayrollFingerprint? expected) =>

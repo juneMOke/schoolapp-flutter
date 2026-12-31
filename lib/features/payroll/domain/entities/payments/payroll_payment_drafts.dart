@@ -98,12 +98,17 @@ class PayrollGestureInput {
   final String? linesDigest;
   final PayrollFingerprint? payrollExpected;
 
+  /// Le `clientUpdatedAt` de l'arriéré affiché, tel que reçu : on n'approuve
+  /// que ce qu'on a vu (contrat §5).
+  final String? expectedClientUpdatedAt;
+
   const PayrollGestureInput(
     this.kind, {
     this.reason,
     this.flagReasonCode,
     this.linesDigest,
     this.payrollExpected,
+    this.expectedClientUpdatedAt,
   });
 }
 

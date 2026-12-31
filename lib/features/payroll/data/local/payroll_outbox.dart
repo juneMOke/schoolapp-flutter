@@ -36,6 +36,7 @@ abstract final class PayrollOutbox {
   static const String manualArrearGesture = 'PAYROLL_MANUAL_ARREAR_GESTURE';
   static const String manualArrearDeclaration =
       'PAYROLL_MANUAL_ARREAR_DECLARATION';
+  static const String manualArrearProof = 'PAYROLL_MANUAL_ARREAR_PROOF';
   static const String manualDisbursementCancellation =
       'PAYROLL_MANUAL_DISBURSEMENT_CANCELLATION';
 
@@ -57,6 +58,7 @@ abstract final class PayrollOutbox {
     paymentDisbursement,
   };
 
+  /// Ce qui fait vivre un arriéré, preuves ajoutées à part, comme ci-dessus.
   static const Set<String> manualArrearSteps = {
     manualArrear,
     manualArrearGesture,

@@ -241,3 +241,72 @@ class ManualArrearGestureHandler extends _ManualArrearHandler {
     return true;
   }
 }
+
+/// `PAYROLL_MANUAL_ARREAR_PROOF` — une preuve ajoutée après l'envoi, sous
+/// `hr.pay.write` : une reprise soumise à la direction a sa preuve elle aussi.
+class ManualArrearProofHandler extends _ManualArrearHandler {
+  final PayrollProofSender _proofs;
+
+  ManualArrearProofHandler({
+    required PayrollProofSender proofs,
+    required super.api,
+    required super.arrears,
+    required super.db,
+    required super.outbox,
+    required super.currentUser,
+    required super.extras,
+    super.now,
+  }) : _proofs = proofs;
+
+  static const String envelopeName = 'proof';
+
+  @override
+  String get aggregateType => PayrollOutbox.manualArrearProof;
+
+  @override
+  ModuleAccess? writeAccessFor(OutboxEntry entry) => kPayrollWriteAccess;
+
+  /// L'arriéré d'abord ; un geste en attente ne retient pas une preuve.
+  @override
+  Set<String> get waitsFor => const {
+    PayrollOutbox.manualArrear,
+    PayrollOutbox.manualArrearDeclaration,
+  };
+
+  @override
+  PayrollEnvelope? parse(Object? raw) {
+    final request = PayrollEnvelope.tryParse(raw, envelopeName);
+    return request?.body.text('id') == null ||
+            request?.body.text(ManualArrearGestureHandler.ownerField) == null
+        ? null
+        : request;
+  }
+
+  @override
+  Future<void> send(PayrollEnvelope request, String schoolId) async {
+    final files = await _proofs.load([request.body.text('id')!]);
+    // Perdue ou déjà retirée : il n'y a plus rien à joindre.
+    if (files.isEmpty) return;
+    final ack = await _api.addManualArrearProof(
+      extras,
+      arrearId: request.body.text(ManualArrearGestureHandler.ownerField)!,
+      authorId: request.authorId,
+      proof: files.single,
+    );
+    await _applyAck(
+      ack,
+      schoolId,
+      own: (txn) => PayrollProofSender.acknowledge(txn, files),
+    );
+  }
+
+  @override
+  Future<bool> reject(
+    PayrollEnvelope request,
+    StaffPushFailure failure,
+    String schoolId,
+  ) async {
+    await _proofs.refuse(request.body.text('id')!, failure);
+    return true;
+  }
+}

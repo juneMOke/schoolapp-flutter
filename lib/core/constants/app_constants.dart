@@ -1961,6 +1961,10 @@ class AppConstants {
       '/api/v1/sync/payroll-manual-arrear-declarations';
   static const String syncPayrollManualArrearGesturesEndpoint =
       '/api/v1/sync/payroll-manual-arrear-gestures';
+  static const String syncPayrollManualArrearProofsEndpoint =
+      '/api/v1/sync/payroll-manual-arrears/{id}/proofs';
+  static const String payrollManualArrearProofEndpoint =
+      '/api/v1/hr/payroll-manual-arrears/{id}/proofs/{proofId}';
   static const String syncPayrollManualArrearDisbursementsEndpoint =
       '/api/v1/sync/payroll-manual-arrear-disbursements';
 
