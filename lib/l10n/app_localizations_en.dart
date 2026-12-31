@@ -60,8 +60,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginBrandTitleHighlight => 'digital';
 
   @override
-  String get loginBrandSubtitle =>
-      'Registrations, finances, classes and attendance — one app, on every screen.';
+  String get loginBrandSubtitle => 'Registrations, finances, classes and attendance — one app, on every screen.';
 
   @override
   String get loginEmailRequired => 'Email address is required.';
@@ -73,15 +72,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginPasswordRequired => 'Password is required.';
 
   @override
-  String get loginErrorInvalidCredentials =>
-      'Incorrect email or password. Check your credentials and try again.';
+  String get loginErrorInvalidCredentials => 'Incorrect email or password. Check your credentials and try again.';
 
   @override
   String get loginErrorNetwork => 'No connection. Check your network.';
 
   @override
-  String get loginErrorAccountDisabled =>
-      'Account disabled. Contact your school administrator.';
+  String get loginErrorAccountDisabled => 'Account disabled. Contact your school administrator.';
 
   @override
   String get loginErrorServer => 'Server error. Please try again shortly.';
@@ -95,12 +92,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginContactAdmin => 'Contact the administrator';
 
   @override
-  String get loginErrorOfflineFirstLogin =>
-      'No connection, and this account has never signed in on this tablet. A first online sign-in is required.';
+  String get loginErrorOfflineFirstLogin => 'No connection, and this account has never signed in on this tablet. A first online sign-in is required.';
 
   @override
-  String get loginErrorOfflineWindowExpired =>
-      'Offline work period expired. Sign in online as soon as the network is back.';
+  String get loginErrorOfflineWindowExpired => 'Offline work period expired. Sign in online as soon as the network is back.';
 
   @override
   String get showPassword => 'Show';
@@ -138,22 +133,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionWarningBanner => 'Session needs refresh — reconnect soon';
 
   @override
-  String get sessionReadOnlyBanner =>
-      'Read-only — online reconnection required';
+  String get sessionReadOnlyBanner => 'Read-only — online reconnection required';
 
   @override
   String get splashErrorTitle => 'Connection failed';
 
   @override
-  String get splashErrorMessage =>
-      'Unable to load the application data. Check your connection, then try again.';
+  String get splashErrorMessage => 'Unable to load the application data. Check your connection, then try again.';
 
   @override
   String get webOfflineTitle => 'Connection required';
 
   @override
-  String get webOfflineMessage =>
-      'The web version only works online. Check your connection: the application will resume on its own as soon as it is back.';
+  String get webOfflineMessage => 'The web version only works online. Check your connection: the application will resume on its own as soon as it is back.';
 
   @override
   String get splashErrorRetry => 'Retry';
@@ -162,40 +154,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accueilUnknownRightsTitle => 'Rights not known';
 
   @override
-  String get accueilUnknownRightsMessage =>
-      'Your rights are not known on this device yet. Sign in online to retrieve them.';
+  String get accueilUnknownRightsMessage => 'Your rights are not known on this device yet. Sign in online to retrieve them.';
 
   @override
   String get accueilNoAccessTitle => 'No module available';
 
   @override
-  String get accueilNoAccessMessage =>
-      'Your account has access to no module. Contact your school administrator to have your rights adjusted.';
+  String get accueilNoAccessMessage => 'Your account has access to no module. Contact your school administrator to have your rights adjusted.';
 
   @override
-  String get accueilNoAccessOfflineMessage =>
-      'Your session was opened offline and no rights are known for this account. Sign in online as soon as the network is available.';
+  String get accueilNoAccessOfflineMessage => 'Your session was opened offline and no rights are known for this account. Sign in online as soon as the network is available.';
 
   @override
   String get splashForbiddenTitle => 'Access not allowed';
 
   @override
-  String get splashForbiddenMessage =>
-      'Your account does not have the rights needed to open the application. Contact your school administrator.';
+  String get splashForbiddenMessage => 'Your account does not have the rights needed to open the application. Contact your school administrator.';
 
   @override
   String get splashNotProvisionedTitle => 'School not set up yet';
 
   @override
-  String get splashNotProvisionedMessage =>
-      'This school has no open academic year yet. Setup declares the year, the classes and the fees, then brings the school into service.';
+  String get splashNotProvisionedMessage => 'This school has no open academic year yet. Setup declares the year, the classes and the fees, then brings the school into service.';
 
   @override
   String get splashNotProvisionedAction => 'Set up the school';
 
   @override
-  String get splashNotProvisionedWaitMessage =>
-      'This school has no open academic year yet. Only school management can set it up — check with them before retrying.';
+  String get splashNotProvisionedWaitMessage => 'This school has no open academic year yet. Only school management can set it up — check with them before retrying.';
 
   @override
   String get configurationTitle => 'Setup';
@@ -250,15 +236,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get configurationDraftSaved => 'Draft saved';
 
   @override
-  String get configurationSaveBarDefaultHint =>
-      'Fill in the required fields to continue';
+  String get configurationSaveBarDefaultHint => 'Fill in the required fields to continue';
 
   @override
   String get configurationSchoolSectionTitle => 'School identity';
 
   @override
-  String get configurationSchoolSectionSubtitle =>
-      'This information appears on certificates, receipts and report cards.';
+  String get configurationSchoolSectionSubtitle => 'This information appears on certificates, receipts and report cards.';
 
   @override
   String get configurationSchoolName => 'School name';
@@ -276,8 +260,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get configurationSchoolMunicipality => 'Municipality';
 
   @override
-  String get configurationSchoolMunicipalityPlaceholder =>
-      'Pick a district first';
+  String get configurationSchoolMunicipalityPlaceholder => 'Pick a district first';
 
   @override
   String get configurationSchoolAddress => 'Address';
@@ -292,8 +275,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get configurationSchoolTicketCopies => 'Copies per ticket';
 
   @override
-  String get configurationSchoolTicketCopiesHelper =>
-      'Number offered by default when printing a collection or sale ticket. The cashier can adjust it for each ticket.';
+  String get configurationSchoolTicketCopiesHelper => 'Number offered by default when printing a collection or sale ticket. The cashier can adjust it for each ticket.';
 
   @override
   String configurationSchoolTicketCopiesDefault(int count) {
@@ -309,15 +291,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get configurationSchoolReadOnlyNote =>
-      'Country and city are fixed: the application is deployed in Kinshasa.';
+  String get configurationSchoolReadOnlyNote => 'Country and city are fixed: the application is deployed in Kinshasa.';
 
   @override
   String get configurationYearSectionTitle => 'Academic year';
 
   @override
-  String get configurationYearSectionSubtitle =>
-      'A first year is proposed from today\'s date — adjust the dates if needed.';
+  String get configurationYearSectionSubtitle => 'A first year is proposed from today\'s date — adjust the dates if needed.';
 
   @override
   String get configurationYearProposed => 'Proposed automatically';
@@ -346,8 +326,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get configurationYearRangeError => 'The end must follow the start';
 
   @override
-  String get configurationYearPeriodsNote =>
-      'Terms and semesters are set later, in Results.';
+  String get configurationYearPeriodsNote => 'Terms and semesters are set later, in Results.';
 
   @override
   String get configurationStructureTitle => 'Cycles, levels and classes';
@@ -417,8 +396,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get configurationLevelNotOffered => 'Level not offered this year';
 
   @override
-  String get configurationLevelNoGrid =>
-      'No official grid — these classes will have no courses.';
+  String get configurationLevelNoGrid => 'No official grid — these classes will have no courses.';
 
   @override
   String configurationSectionsServed(String level) {
@@ -454,8 +432,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get configurationStructureEmptyTitle => 'No level selected';
 
   @override
-  String get configurationStructureEmptyMessage =>
-      'A school needs at least one class to open enrolments. Restore the default proposal, or tick the levels you are opening.';
+  String get configurationStructureEmptyMessage => 'A school needs at least one class to open enrolments. Restore the default proposal, or tick the levels you are opening.';
 
   @override
   String get configurationStructureRestore => 'Restore the proposal';
@@ -585,8 +562,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get configurationFeesEmptyTitle => 'No fees yet';
 
   @override
-  String get configurationFeesEmptyMessage =>
-      'Add at least one fee — registration, tuition, canteen — so billing can generate collection notes.';
+  String get configurationFeesEmptyMessage => 'Add at least one fee — registration, tuition, canteen — so billing can generate collection notes.';
 
   @override
   String get configurationFeesEmptyAction => 'Create the first fee';
@@ -694,8 +670,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get configurationActivating => 'Activating…';
 
   @override
-  String get configurationActivateBlocked =>
-      'Complete the amber items to activate.';
+  String get configurationActivateBlocked => 'Complete the amber items to activate.';
 
   @override
   String get configurationActivateFailed => 'Activation failed — try again.';
@@ -766,8 +741,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get configurationSettingsNextYear => 'Prepare next year';
 
   @override
-  String get configurationSettingsNextYearTooltip =>
-      'Not available yet: the wizard cannot be replayed, as the server would refuse an already open year. A dedicated action is still to be delivered.';
+  String get configurationSettingsNextYearTooltip => 'Not available yet: the wizard cannot be replayed, as the server would refuse an already open year. A dedicated action is still to be delivered.';
 
   @override
   String get configurationSettingsTabIdentity => 'School identity';
@@ -782,8 +756,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get configurationSettingsReadOnly => 'read-only';
 
   @override
-  String get configurationSettingsStructureReadOnlyNote =>
-      'The structure can no longer be changed once the school is in service. The server cannot yet cleanly refuse deleting a populated level: wiring it here would risk breaking ongoing enrolments.';
+  String get configurationSettingsStructureReadOnlyNote => 'The structure can no longer be changed once the school is in service. The server cannot yet cleanly refuse deleting a populated level: wiring it here would risk breaking ongoing enrolments.';
 
   @override
   String get configurationSettingsSaved => 'Changes saved';
@@ -800,15 +773,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get configurationSettingsTariffOne =>
-      'Here a tariff carries a single level: each row is edited on its own.';
+  String get configurationSettingsTariffOne => 'Here a tariff carries a single level: each row is edited on its own.';
 
   @override
   String get configurationSectionsTitle => 'Fee sections';
 
   @override
-  String get configurationSectionsSubtitle =>
-      'The name your school gives each fee nature. Every tariff of the same nature is shown under that title.';
+  String get configurationSectionsSubtitle => 'The name your school gives each fee nature. Every tariff of the same nature is shown under that title.';
 
   @override
   String get configurationSectionsSave => 'Save sections';
@@ -817,16 +788,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get configurationSectionsSaved => 'Sections saved';
 
   @override
-  String get configurationSectionsHiddenHint =>
-      'Hidden: no longer offered for input, but still counted in the statistics.';
+  String get configurationSectionsHiddenHint => 'Hidden: no longer offered for input, but still counted in the statistics.';
 
   @override
-  String get configurationSectionsLabelRequired =>
-      'Every section must have a name.';
+  String get configurationSectionsLabelRequired => 'Every section must have a name.';
 
   @override
-  String get configurationSectionsReorderHint =>
-      'Drag a section to move it up; this order is the tariff picker\'s.';
+  String get configurationSectionsReorderHint => 'Drag a section to move it up; this order is the tariff picker\'s.';
 
   @override
   String get configurationTariffAdd => 'Add a tariff';
@@ -858,8 +826,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get configurationFeeTypesUnavailableTitle => 'Fee types unavailable';
 
   @override
-  String get configurationFeeTypesUnavailableMessage =>
-      'The fee type reference was not loaded. Reload it to enter the school fees.';
+  String get configurationFeeTypesUnavailableMessage => 'The fee type reference was not loaded. Reload it to enter the school fees.';
 
   @override
   String get configurationLoadingA11yLabel => 'Loading the step data';
@@ -868,44 +835,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get configurationErrorNetworkTitle => 'Connection lost';
 
   @override
-  String get configurationErrorNetworkMessage =>
-      'The setup was not sent. Check your connection, then try again.';
+  String get configurationErrorNetworkMessage => 'The setup was not sent. Check your connection, then try again.';
 
   @override
   String get configurationErrorSessionTitle => 'Your session has expired';
 
   @override
-  String get configurationErrorSessionMessage =>
-      'Sign in again to pick up where you left off. Your entries are kept.';
+  String get configurationErrorSessionMessage => 'Sign in again to pick up where you left off. Your entries are kept.';
 
   @override
   String get configurationErrorForbiddenTitle => 'Access denied';
 
   @override
-  String get configurationErrorForbiddenMessage =>
-      'Only the school owner can set up the school. Contact your school administrator.';
+  String get configurationErrorForbiddenMessage => 'Only the school owner can set up the school. Contact your school administrator.';
 
   @override
   String get configurationErrorServerTitle => 'The server could not save';
 
   @override
-  String get configurationErrorServerMessage =>
-      'Something broke. Try again, and quote the code below to support if it persists.';
+  String get configurationErrorServerMessage => 'Something broke. Try again, and quote the code below to support if it persists.';
 
   @override
   String get configurationErrorRateTitle => 'Too many requests';
 
   @override
-  String get configurationErrorRateMessage =>
-      'The server is asking for a pause. Wait a few moments before carrying on.';
+  String get configurationErrorRateMessage => 'The server is asking for a pause. Wait a few moments before carrying on.';
 
   @override
-  String get configurationErrorYearExistsTitle =>
-      'This academic year already exists';
+  String get configurationErrorYearExistsTitle => 'This academic year already exists';
 
   @override
-  String get configurationErrorYearExistsMessage =>
-      'Setup is a bootstrapping gesture: it does not add a year to a school that already has one. Go back to the year step to declare a different one.';
+  String get configurationErrorYearExistsMessage => 'Setup is a bootstrapping gesture: it does not add a year to a school that already has one. Go back to the year step to declare a different one.';
 
   @override
   String get configurationErrorYearExistsAction => 'Back to the year';
@@ -951,8 +911,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get receiveOtp => 'Receive an OTP code';
 
   @override
-  String get enterEmailToReceiveOtp =>
-      'Enter your email to receive a verification code.';
+  String get enterEmailToReceiveOtp => 'Enter your email to receive a verification code.';
 
   @override
   String get sendCode => 'Send code';
@@ -1078,24 +1037,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get classesOrganisationHeroTitle => 'Class composition';
 
   @override
-  String get classesOrganisationErrorNetwork =>
-      'Check your internet connection.';
+  String get classesOrganisationErrorNetwork => 'Check your internet connection.';
 
   @override
-  String get classesOrganisationErrorNotFound =>
-      'No data found for these criteria.';
+  String get classesOrganisationErrorNotFound => 'No data found for these criteria.';
 
   @override
-  String get classesOrganisationErrorValidation =>
-      'Some entered information is invalid.';
+  String get classesOrganisationErrorValidation => 'Some entered information is invalid.';
 
   @override
-  String get classesOrganisationErrorUnauthorized =>
-      'Access is not authorized.';
+  String get classesOrganisationErrorUnauthorized => 'Access is not authorized.';
 
   @override
-  String get classesOrganisationErrorInvalidCredentials =>
-      'Invalid credentials.';
+  String get classesOrganisationErrorInvalidCredentials => 'Invalid credentials.';
 
   @override
   String get classesOrganisationErrorServer => 'Server error, try again later.';
@@ -1104,8 +1058,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get classesOrganisationErrorStorage => 'Local storage error.';
 
   @override
-  String get classesOrganisationErrorAuth =>
-      'Session is not valid, please sign in again.';
+  String get classesOrganisationErrorAuth => 'Session is not valid, please sign in again.';
 
   @override
   String get classesOrganisationErrorUnknown => 'An error occurred.';
@@ -1123,8 +1076,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get classesListClassroomPlaceholder => 'Pick a level first';
 
   @override
-  String get classesListClassroomNonePlaceholder =>
-      'No classroom for this level';
+  String get classesListClassroomNonePlaceholder => 'No classroom for this level';
 
   @override
   String get classesListSearchLevelPlaceholder => 'Pick a cycle';
@@ -1139,12 +1091,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get classesListInitialEmptyTitle => 'No search in progress';
 
   @override
-  String get classesListInitialEmptyMessage =>
-      'Pick a level, or fill in a student\'s full identity, to display results.';
+  String get classesListInitialEmptyMessage => 'Pick a level, or fill in a student\'s full identity, to display results.';
 
   @override
-  String get classesListNoMatchMessage =>
-      'Try broadening your filters or adjusting your search.';
+  String get classesListNoMatchMessage => 'Try broadening your filters or adjusting your search.';
 
   @override
   String classesListResultsSummary(int count, String criteria) {
@@ -1157,23 +1107,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get classesListLoadingClassroomMembers =>
-      'Loading classroom members...';
+  String get classesListLoadingClassroomMembers => 'Loading classroom members...';
 
   @override
-  String get classesListStudentDetailSoon =>
-      'Student details will be available in a future release.';
+  String get classesListStudentDetailSoon => 'Student details will be available in a future release.';
 
   @override
   String get classesListExportSuccess => 'Export copied to clipboard.';
 
   @override
-  String get classesListExportFailed =>
-      'Unable to prepare the export right now.';
+  String get classesListExportFailed => 'Unable to prepare the export right now.';
 
   @override
-  String get classesListExportNothingToExport =>
-      'There is no data to export for this search.';
+  String get classesListExportNothingToExport => 'There is no data to export for this search.';
 
   @override
   String get classesListCopyCsv => 'Copy as CSV';
@@ -1234,10 +1180,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          '$count courses shown without their class — the class sync has not completed yet',
-      one:
-          '1 course shown without its class — the class sync has not completed yet',
+      other: '$count courses shown without their class — the class sync has not completed yet',
+      one: '1 course shown without its class — the class sync has not completed yet',
     );
     return '$_temp0';
   }
@@ -1279,43 +1223,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myCoursesEmptyTitle => 'No course assigned';
 
   @override
-  String get myCoursesEmptyDescription =>
-      'No course is linked to you yet. The courses you teach will appear here, grouped by class.';
+  String get myCoursesEmptyDescription => 'No course is linked to you yet. The courses you teach will appear here, grouped by class.';
 
   @override
   String get myCoursesErrorNetworkTitle => 'No connection';
 
   @override
-  String get myCoursesErrorNetworkMessage =>
-      'You appear to be offline. Check your internet connection, then try again.';
+  String get myCoursesErrorNetworkMessage => 'You appear to be offline. Check your internet connection, then try again.';
 
   @override
   String get myCoursesErrorUnauthorizedTitle => 'Session expired';
 
   @override
-  String get myCoursesErrorUnauthorizedMessage =>
-      'Your session has expired. Sign in again to view your courses.';
+  String get myCoursesErrorUnauthorizedMessage => 'Your session has expired. Sign in again to view your courses.';
 
   @override
   String get myCoursesErrorForbiddenTitle => 'Access denied';
 
   @override
-  String get myCoursesErrorForbiddenMessage =>
-      'You do not have the required permissions to view these courses.';
+  String get myCoursesErrorForbiddenMessage => 'You do not have the required permissions to view these courses.';
 
   @override
   String get myCoursesErrorServerTitle => 'Server error';
 
   @override
-  String get myCoursesErrorServerMessage =>
-      'Something went wrong on our side. Please try again in a moment.';
+  String get myCoursesErrorServerMessage => 'Something went wrong on our side. Please try again in a moment.';
 
   @override
   String get myCoursesErrorUnknownTitle => 'Unable to load';
 
   @override
-  String get myCoursesErrorUnknownMessage =>
-      'An unexpected error occurred while loading your courses.';
+  String get myCoursesErrorUnknownMessage => 'An unexpected error occurred while loading your courses.';
 
   @override
   String get myCoursesErrorRetry => 'Try again';
@@ -1485,8 +1423,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get courseDetailSortAlpha => 'Alphabetical';
 
   @override
-  String get courseDetailReleveMethod =>
-      'Overall mark = points earned ÷ maximum, weighted by coefficient.';
+  String get courseDetailReleveMethod => 'Overall mark = points earned ÷ maximum, weighted by coefficient.';
 
   @override
   String get courseDetailReleveEmpty => 'No marks entered';
@@ -1498,43 +1435,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get courseDetailEmptyTitle => 'No evaluation';
 
   @override
-  String get courseDetailEmptyDescription =>
-      'This course has no evaluation yet.';
+  String get courseDetailEmptyDescription => 'This course has no evaluation yet.';
 
   @override
-  String get courseDetailBucketEmptyUpcoming =>
-      'Upcoming selection — no evaluation scheduled yet.';
+  String get courseDetailBucketEmptyUpcoming => 'Upcoming selection — no evaluation scheduled yet.';
 
   @override
-  String get courseDetailBucketEmptyNone =>
-      'No evaluation attached to this selection.';
+  String get courseDetailBucketEmptyNone => 'No evaluation attached to this selection.';
 
   @override
-  String get courseDetailErrorNetworkMessage =>
-      'You appear to be offline. Check your connection, then try again.';
+  String get courseDetailErrorNetworkMessage => 'You appear to be offline. Check your connection, then try again.';
 
   @override
-  String get courseDetailErrorUnauthorizedMessage =>
-      'Your session has expired. Sign in again to view this course.';
+  String get courseDetailErrorUnauthorizedMessage => 'Your session has expired. Sign in again to view this course.';
 
   @override
-  String get courseDetailErrorForbiddenMessage =>
-      'You do not have the required permissions to view this course.';
+  String get courseDetailErrorForbiddenMessage => 'You do not have the required permissions to view this course.';
 
   @override
-  String get courseDetailErrorServerMessage =>
-      'Something went wrong on our side. Try again in a moment.';
+  String get courseDetailErrorServerMessage => 'Something went wrong on our side. Try again in a moment.';
 
   @override
-  String get courseDetailErrorUnknownMessage =>
-      'An unexpected error occurred while loading the course.';
+  String get courseDetailErrorUnknownMessage => 'An unexpected error occurred while loading the course.';
 
   @override
   String get courseDetailErrorNotFoundTitle => 'Course not found';
 
   @override
-  String get courseDetailErrorNotFoundMessage =>
-      'This course no longer exists or is not accessible.';
+  String get courseDetailErrorNotFoundMessage => 'This course no longer exists or is not accessible.';
 
   @override
   String get evalTypeInterro => 'Quiz';
@@ -1576,8 +1504,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get evalCreateFieldChapitres => 'Related chapters';
 
   @override
-  String get evalCreateChapitresEmpty =>
-      'No chapters available for this course';
+  String get evalCreateChapitresEmpty => 'No chapters available for this course';
 
   @override
   String get evalCreateCancel => 'Cancel';
@@ -1601,22 +1528,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get evalCreateSuccessToast => 'Evaluation created';
 
   @override
-  String get evalCreateErrorToast =>
-      'Creating the evaluation failed. Please try again.';
+  String get evalCreateErrorToast => 'Creating the evaluation failed. Please try again.';
 
   @override
   String get evalCreateNoExamError => 'No exam for this course in this period.';
 
   @override
-  String get evalCreateClosedPeriodError =>
-      'Closed period: you can\'t add an evaluation to it.';
+  String get evalCreateClosedPeriodError => 'Closed period: you can\'t add an evaluation to it.';
 
   @override
   String get evalCreateMaxReachedError => 'Entry cap reached for this date.';
 
   @override
-  String get evalCreateSujetHint =>
-      'Questions, their points and the expected answers are written afterwards in the Subject section.';
+  String get evalCreateSujetHint => 'Questions, their points and the expected answers are written afterwards in the Subject section.';
 
   @override
   String evalTitleRanked(String type, int rank) {
@@ -1733,8 +1657,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sujetEmptyTitle => 'Subject to write';
 
   @override
-  String get sujetEmptyDescription =>
-      'Add the questions, their points and the expected answers.';
+  String get sujetEmptyDescription => 'Add the questions, their points and the expected answers.';
 
   @override
   String get sujetEmptyAction => 'Write the subject';
@@ -1766,8 +1689,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sujetQuestionEnonceHint => 'Question text';
 
   @override
-  String get sujetAnswerHeader =>
-      'Expected answer · visible to the teacher only';
+  String get sujetAnswerHeader => 'Expected answer · visible to the teacher only';
 
   @override
   String get sujetAnswerHint => 'Expected answer (optional)';
@@ -1856,24 +1778,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get sujetSaveError =>
-      'Saving the subject failed. Your changes are kept.';
+  String get sujetSaveError => 'Saving the subject failed. Your changes are kept.';
 
   @override
-  String get sujetRejectedMaxLocked =>
-      'The server refused the subject: the maximum can no longer change, grades have been entered.';
+  String get sujetRejectedMaxLocked => 'The server refused the subject: the maximum can no longer change, grades have been entered.';
 
   @override
-  String get sujetRejectedQuestionMismatch =>
-      'The server refused the subject: a question already belongs to another assessment. Edit the subject, then save it.';
+  String get sujetRejectedQuestionMismatch => 'The server refused the subject: a question already belongs to another assessment. Edit the subject, then save it.';
 
   @override
-  String get sujetRejectedGeneric =>
-      'The server refused the subject. Edit it, then save it.';
+  String get sujetRejectedGeneric => 'The server refused the subject. Edit it, then save it.';
 
   @override
-  String get sujetRejectedEmptyPublished =>
-      'A published subject keeps at least one question: add one, or withdraw the publication first.';
+  String get sujetRejectedEmptyPublished => 'A published subject keeps at least one question: add one, or withdraw the publication first.';
 
   @override
   String get sujetResendWithoutMax => 'Resend without changing the maximum';
@@ -1888,8 +1805,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sujetDiscardTitle => 'Discard the changes to the subject?';
 
   @override
-  String get sujetDiscardMessage =>
-      'The subject is not saved. Leaving will lose your changes.';
+  String get sujetDiscardMessage => 'The subject is not saved. Leaving will lose your changes.';
 
   @override
   String get sujetDiscardConfirm => 'Discard';
@@ -1953,8 +1869,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get copieOptionReponses => 'Answers';
 
   @override
-  String get copieCorrigeWarning =>
-      'This is an answer key — do not hand it out before the test.';
+  String get copieCorrigeWarning => 'This is an answer key — do not hand it out before the test.';
 
   @override
   String get copieShow => 'Show the copy';
@@ -2031,8 +1946,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get copieViewerCorrigeWarning =>
-      'Answer key: do not hand out before the test';
+  String get copieViewerCorrigeWarning => 'Answer key: do not hand out before the test';
 
   @override
   String get copieBuildError => 'The copy could not be prepared. Try again.';
@@ -2103,8 +2017,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get publicationSujetInClass =>
-      'The subject of a quiz or an exam is done in class: it is not published.';
+  String get publicationSujetInClass => 'The subject of a quiz or an exam is done in class: it is not published.';
 
   @override
   String publicationSujetDue(String date) {
@@ -2117,8 +2030,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get publicationPendingWrites =>
-      'Changes are waiting to be sent: publishing will be possible once online.';
+  String get publicationPendingWrites => 'Changes are waiting to be sent: publishing will be possible once online.';
 
   @override
   String get publicationPublish => 'Publish';
@@ -2141,8 +2053,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get publicationNotesReady => 'Ready to publish';
 
   @override
-  String get publicationNotesWaiting =>
-      'Publishing is possible once every grade is entered';
+  String get publicationNotesWaiting => 'Publishing is possible once every grade is entered';
 
   @override
   String get publicationConfirmTitle => 'Publish to parents?';
@@ -2152,27 +2063,23 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          'Sent by WhatsApp to the parents of the $count students of $classroom.',
+      other: 'Sent by WhatsApp to the parents of the $count students of $classroom.',
       one: 'Sent by WhatsApp to the parents of the student of $classroom.',
     );
     return '$_temp0';
   }
 
   @override
-  String get publicationConfirmSujetItems =>
-      'The questions, points, syllabus, instructions and duration';
+  String get publicationConfirmSujetItems => 'The questions, points, syllabus, instructions and duration';
 
   @override
   String get publicationConfirmSujetNote => 'Never the expected answers';
 
   @override
-  String get publicationConfirmCorrigeItems =>
-      'The questions and their expected answers';
+  String get publicationConfirmCorrigeItems => 'The questions and their expected answers';
 
   @override
-  String get publicationConfirmNotesItems =>
-      'Each parent only receives their own child\'s grade';
+  String get publicationConfirmNotesItems => 'Each parent only receives their own child\'s grade';
 
   @override
   String publicationSentToast(String kind) {
@@ -2185,8 +2092,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get publicationRefusedIncomplete =>
-      'The assessment is not fully graded.';
+  String get publicationRefusedIncomplete => 'The assessment is not fully graded.';
 
   @override
   String publicationRefusedIncompleteCount(int saisies, int effectif) {
@@ -2197,8 +2103,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get publicationRefusedEmpty => 'The subject has no questions.';
 
   @override
-  String get publicationRefusedNotOwned =>
-      'You cannot publish for this course.';
+  String get publicationRefusedNotOwned => 'You cannot publish for this course.';
 
   @override
   String get publicationOffline => 'Offline: publishing needs a connection.';
@@ -2219,8 +2124,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get evalRejectionGeneric => 'Rejected by the server';
 
   @override
-  String get noteRejectionUnknownEvaluation =>
-      'Evaluation unknown to the server';
+  String get noteRejectionUnknownEvaluation => 'Evaluation unknown to the server';
 
   @override
   String get noteRejectionNoExam => 'Course declared without an exam';
@@ -2407,31 +2311,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get evalSaisieEmptyTitle => 'No students';
 
   @override
-  String get evalSaisieEmptyDescription =>
-      'No students are enrolled in this class.';
+  String get evalSaisieEmptyDescription => 'No students are enrolled in this class.';
 
   @override
   String get evalSaisieLoadingA11y => 'Loading grade entry';
 
   @override
-  String get evalSaisieErrorNetworkMessage =>
-      'You appear to be offline. Check your connection, then try again.';
+  String get evalSaisieErrorNetworkMessage => 'You appear to be offline. Check your connection, then try again.';
 
   @override
-  String get evalSaisieErrorUnauthorizedMessage =>
-      'Your session has expired. Sign in again to enter grades.';
+  String get evalSaisieErrorUnauthorizedMessage => 'Your session has expired. Sign in again to enter grades.';
 
   @override
-  String get evalSaisieErrorForbiddenMessage =>
-      'You don\'t have the required permissions to enter these grades.';
+  String get evalSaisieErrorForbiddenMessage => 'You don\'t have the required permissions to enter these grades.';
 
   @override
-  String get evalSaisieErrorServerMessage =>
-      'Something went wrong on our side. Try again in a moment.';
+  String get evalSaisieErrorServerMessage => 'Something went wrong on our side. Try again in a moment.';
 
   @override
-  String get evalSaisieErrorUnknownMessage =>
-      'An unexpected error occurred while loading grade entry.';
+  String get evalSaisieErrorUnknownMessage => 'An unexpected error occurred while loading grade entry.';
 
   @override
   String get profile => 'Profile';
@@ -2467,44 +2365,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accueilModulesTitle => 'Where would you like to go?';
 
   @override
-  String get accueilModulesIntro =>
-      'These modules cover the life of the school — each block opens its dashboard or its pages.';
+  String get accueilModulesIntro => 'These modules cover the life of the school — each block opens its dashboard or its pages.';
 
   @override
-  String get accueilModuleInscriptionsDescription =>
-      'New enrolments, re-enrolments and pre-enrolments for your students.';
+  String get accueilModuleInscriptionsDescription => 'New enrolments, re-enrolments and pre-enrolments for your students.';
 
   @override
-  String get accueilModuleFinancesDescription =>
-      'School payments received, student billing and ticket printing.';
+  String get accueilModuleFinancesDescription => 'School payments received, student billing and ticket printing.';
 
   @override
-  String get accueilModuleFeeControlDescription =>
-      'For a given fee: who has settled it, who has paid only part of it, who has paid nothing.';
+  String get accueilModuleFeeControlDescription => 'For a given fee: who has settled it, who has paid only part of it, who has paid nothing.';
 
   @override
-  String get accueilModuleBoutiqueDescription =>
-      'Cash till for school items, and sales follow-up.';
+  String get accueilModuleBoutiqueDescription => 'Cash till for school items, and sales follow-up.';
 
   @override
-  String get accueilModuleClassesDescription =>
-      'Class placement and student lists by cycle.';
+  String get accueilModuleClassesDescription => 'Class placement and student lists by cycle.';
 
   @override
-  String get accueilModuleCoursDescription =>
-      'Weekly timetable and follow-up of your courses.';
+  String get accueilModuleCoursDescription => 'Weekly timetable and follow-up of your courses.';
 
   @override
-  String get accueilModuleResultatsDescription =>
-      'Percentages by period, for a whole class or a single student.';
+  String get accueilModuleResultatsDescription => 'Percentages by period, for a whole class or a single student.';
 
   @override
-  String get accueilModuleDisciplinesDescription =>
-      'Daily attendance, disciplinary records and student follow-up.';
+  String get accueilModuleDisciplinesDescription => 'Daily attendance, disciplinary records and student follow-up.';
 
   @override
-  String get accueilModuleConfigurationDescription =>
-      'School identity, cycles and levels, and the school fee schedule.';
+  String get accueilModuleConfigurationDescription => 'School identity, cycles and levels, and the school fee schedule.';
 
   @override
   String accueilModulePageCount(int count) {
@@ -2575,8 +2463,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchStudents => 'Search Students';
 
   @override
-  String get reRegistrationSearchHint =>
-      'Find a student or a class from the previous year to re-enroll';
+  String get reRegistrationSearchHint => 'Find a student or a class from the previous year to re-enroll';
 
   @override
   String get reRegistrationSearchTitle => 'Search a student';
@@ -2585,32 +2472,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reRegistrationSearchLevelPlaceholder => 'Choose a cycle first';
 
   @override
-  String get reRegistrationAcademicInfoHelp =>
-      'Select the target cycle and level to filter results.';
+  String get reRegistrationAcademicInfoHelp => 'Select the target cycle and level to filter results.';
 
   @override
-  String get reRegistrationSearchNoOptions =>
-      'No cycle/level is available for this search.';
+  String get reRegistrationSearchNoOptions => 'No cycle/level is available for this search.';
 
   @override
-  String get reRegistrationSearchNeedCriteria =>
-      'Provide either First name, Last name and Surname, or Cycle/Level.';
+  String get reRegistrationSearchNeedCriteria => 'Provide either First name, Last name and Surname, or Cycle/Level.';
 
   @override
-  String get reRegistrationSearchReady =>
-      'Valid criteria, you can run the search.';
+  String get reRegistrationSearchReady => 'Valid criteria, you can run the search.';
 
   @override
-  String get reRegistrationSearchInvitationTitle =>
-      'Start a re-registration search';
+  String get reRegistrationSearchInvitationTitle => 'Start a re-registration search';
 
   @override
-  String get reRegistrationSearchInvitationMessage =>
-      'Fill the form above then click Search to display enrollment files.';
+  String get reRegistrationSearchInvitationMessage => 'Fill the form above then click Search to display enrollment files.';
 
   @override
-  String get preRegistrationSearchHint =>
-      'Find a pre-registration by student or by desired cycle/level';
+  String get preRegistrationSearchHint => 'Find a pre-registration by student or by desired cycle/level';
 
   @override
   String get preRegistrationSearchTitle => 'Search a pre-registration';
@@ -2619,12 +2499,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get preRegistrationSearchLevelPlaceholder => 'Choose a cycle first';
 
   @override
-  String get preRegistrationSearchInvitationTitle =>
-      'Start a pre-registration search';
+  String get preRegistrationSearchInvitationTitle => 'Start a pre-registration search';
 
   @override
-  String get preRegistrationSearchInvitationMessage =>
-      'Fill the form above then click Search to display requests.';
+  String get preRegistrationSearchInvitationMessage => 'Fill the form above then click Search to display requests.';
 
   @override
   String get firstName => 'First Name';
@@ -2657,19 +2535,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchModeByIdentity => 'By identity';
 
   @override
-  String get searchModeClassHint =>
-      'Pick a cycle then a level to list the whole class; a name, even partial, narrows that list. To find a student without knowing their class, switch to “By identity”.';
+  String get searchModeClassHint => 'Pick a cycle then a level to list the whole class; a name, even partial, narrows that list. To find a student without knowing their class, switch to “By identity”.';
 
   @override
-  String get searchModeIdentityHint =>
-      'One name is enough: last name, middle name or first name. To list a whole class, switch to “By class”.';
+  String get searchModeIdentityHint => 'One name is enough: last name, middle name or first name. To list a whole class, switch to “By class”.';
 
   @override
   String get searchRefineByNameLabel => 'Refine by last name (optional)';
 
   @override
-  String get searchRefineByNamePlaceholder =>
-      'Student\'s last name, even partial';
+  String get searchRefineByNamePlaceholder => 'Student\'s last name, even partial';
 
   @override
   String get viewDetails => 'View details';
@@ -2684,15 +2559,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noResultsFound => 'No results found';
 
   @override
-  String get enrollmentNoResultsDescription =>
-      'No student matches your search criteria.';
+  String get enrollmentNoResultsDescription => 'No student matches your search criteria.';
 
   @override
   String get enrollmentEmptyTitle => 'No results';
 
   @override
-  String get enrollmentEmptyDescription =>
-      'No enrollment matches these criteria. Adjust your search, or create the record if the student is not yet registered.';
+  String get enrollmentEmptyDescription => 'No enrollment matches these criteria. Adjust your search, or create the record if the student is not yet registered.';
 
   @override
   String get enrollmentEmptyWithoutFilterDescription => 'No enrollment yet.';
@@ -2713,29 +2586,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enrollmentErrorNetworkTitle => 'No connection';
 
   @override
-  String get enrollmentErrorNetworkMessage =>
-      'You appear to be offline. Check your internet connection, then retry.';
+  String get enrollmentErrorNetworkMessage => 'You appear to be offline. Check your internet connection, then retry.';
 
   @override
   String get enrollmentErrorUnauthorizedTitle => 'Session expired';
 
   @override
-  String get enrollmentErrorUnauthorizedMessage =>
-      'Your session expired. Sign in again to continue.';
+  String get enrollmentErrorUnauthorizedMessage => 'Your session expired. Sign in again to continue.';
 
   @override
   String get enrollmentErrorForbiddenTitle => 'Access denied';
 
   @override
-  String get enrollmentErrorForbiddenMessage =>
-      'You do not have the required permissions to view this list.';
+  String get enrollmentErrorForbiddenMessage => 'You do not have the required permissions to view this list.';
 
   @override
   String get enrollmentErrorServerTitle => 'Server error';
 
   @override
-  String get enrollmentErrorServerMessage =>
-      'An error occurred on our side. Please try again in a moment.';
+  String get enrollmentErrorServerMessage => 'An error occurred on our side. Please try again in a moment.';
 
   @override
   String enrollmentErrorIncidentCode(String code) {
@@ -2746,8 +2615,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enrollmentErrorUnknownTitle => 'Unable to load';
 
   @override
-  String get enrollmentErrorUnknownMessage =>
-      'An unexpected error occurred while loading results.';
+  String get enrollmentErrorUnknownMessage => 'An unexpected error occurred while loading results.';
 
   @override
   String get loadingStudents => 'Loading students...';
@@ -2822,8 +2690,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enrollmentDetailLoadingTitle => 'Loading enrollment file';
 
   @override
-  String get enrollmentDetailLoadingMessage =>
-      'Please wait while enrollment details are being loaded.';
+  String get enrollmentDetailLoadingMessage => 'Please wait while enrollment details are being loaded.';
 
   @override
   String get enrollmentDetailLoadErrorTitle => 'Unable to load enrollment file';
@@ -2865,8 +2732,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guardianMarkAsPrimary => 'Set as primary guardian';
 
   @override
-  String get guardianPrimaryRequiredHint =>
-      'At least one primary guardian is required';
+  String get guardianPrimaryRequiredHint => 'At least one primary guardian is required';
 
   @override
   String get guardianPrincipalBadge => 'Primary';
@@ -2887,8 +2753,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guardianDeleteConfirmTitle => 'Confirm removal';
 
   @override
-  String get guardianDeleteConfirmMessage =>
-      'Do you really want to remove this guardian? This action cannot be undone.';
+  String get guardianDeleteConfirmMessage => 'Do you really want to remove this guardian? This action cannot be undone.';
 
   @override
   String get guardianDeleteConfirmAction => 'Remove';
@@ -2917,42 +2782,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guardianSearchModeByIdentity => 'By identity';
 
   @override
-  String get guardianSearchPhoneHint =>
-      'The number is enough, even partial: \"8169\" brings up every matching guardian.';
+  String get guardianSearchPhoneHint => 'The number is enough, even partial: \"8169\" brings up every matching guardian.';
 
   @override
-  String get guardianSearchIdentityHint =>
-      'Last name and first name are required. The middle name narrows the search when known.';
+  String get guardianSearchIdentityHint => 'Last name and first name are required. The middle name narrows the search when known.';
 
   @override
-  String get guardianSearchResultsPlaceholder =>
-      'Matching guardians will appear here.';
+  String get guardianSearchResultsPlaceholder => 'Matching guardians will appear here.';
 
   @override
   String get guardianSearchEmptyTitle => 'No guardian found';
 
   @override
-  String get guardianSearchEmptyDescription =>
-      'No guardian matches these criteria. Check your input or add them as a new guardian.';
+  String get guardianSearchEmptyDescription => 'No guardian matches these criteria. Check your input or add them as a new guardian.';
 
   @override
-  String get guardianSearchAlreadyAddedError =>
-      'This guardian has already been added to this enrollment.';
+  String get guardianSearchAlreadyAddedError => 'This guardian has already been added to this enrollment.';
 
   @override
-  String get guardianSearchIdentityLockedHint =>
-      'Details from an existing record — not editable here.';
+  String get guardianSearchIdentityLockedHint => 'Details from an existing record — not editable here.';
 
   @override
   String get guardianSearchErrorRetry => 'Retry';
 
   @override
-  String get guardianLinkExistingBannerTitle =>
-      'Is this guardian already on file?';
+  String get guardianLinkExistingBannerTitle => 'Is this guardian already on file?';
 
   @override
-  String get guardianLinkExistingBannerDescription =>
-      'Find their record instead of typing it again: it will replace what this card holds.';
+  String get guardianLinkExistingBannerDescription => 'Find their record instead of typing it again: it will replace what this card holds.';
 
   @override
   String get guardianLinkExistingAction => 'Search for a record';
@@ -2961,8 +2818,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guardianPhoneConflictDialogEyebrow => 'Guardians';
 
   @override
-  String get guardianPhoneConflictDialogTitle =>
-      'This number is already in use';
+  String get guardianPhoneConflictDialogTitle => 'This number is already in use';
 
   @override
   String guardianPhoneConflictDialogMessage(String phoneNumber) {
@@ -2979,16 +2835,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guardianPhoneConflictNotFoundTitle => 'Record not found';
 
   @override
-  String get guardianPhoneConflictNotFoundDescription =>
-      'No record carrying this number could be found. Correct the number you entered.';
+  String get guardianPhoneConflictNotFoundDescription => 'No record carrying this number could be found. Correct the number you entered.';
 
   @override
-  String get guardianPhoneDuplicateInFormError =>
-      'This number is already entered for another guardian in this file.';
+  String get guardianPhoneDuplicateInFormError => 'This number is already entered for another guardian in this file.';
 
   @override
-  String get guardianLinkTargetGoneError =>
-      'This guardian is no longer in the file: the record was not linked.';
+  String get guardianLinkTargetGoneError => 'This guardian is no longer in the file: the record was not linked.';
 
   @override
   String get schoolFees => 'School Fees';
@@ -3012,8 +2865,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get summaryValidationNoticeTitle => 'Before validation';
 
   @override
-  String get summaryValidationNoticeBody =>
-      'You certify that the information is accurate. The file will move to validated status and a receipt can be generated.';
+  String get summaryValidationNoticeBody => 'You certify that the information is accurate. The file will move to validated status and a receipt can be generated.';
 
   @override
   String get nextPage => 'Next page';
@@ -3135,8 +2987,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addressComplementary => 'Additional address';
 
   @override
-  String get addressComplementaryHelp =>
-      'Add street, avenue and number when needed.';
+  String get addressComplementaryHelp => 'Add street, avenue and number when needed.';
 
   @override
   String get addressComplementaryPlaceholder => 'Ex: 10, Avenue La source';
@@ -3187,8 +3038,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get yearValidated => 'Year validated';
 
   @override
-  String get yearValidatedHelp =>
-      'Indicates whether the student validated the previous school year.';
+  String get yearValidatedHelp => 'Indicates whether the student validated the previous school year.';
 
   @override
   String get yearNotValidated => 'Not validated';
@@ -3203,12 +3053,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guardianEmergencyContactBadge => 'Emergency';
 
   @override
-  String get guardianEmergencyContactHint =>
-      'One guardian per pupil: designating one clears the previous designation.';
+  String get guardianEmergencyContactHint => 'One guardian per pupil: designating one clears the previous designation.';
 
   @override
-  String get guardianEmergencyContactAmbiguous =>
-      'Only one guardian can be the emergency contact for this pupil.';
+  String get guardianEmergencyContactAmbiguous => 'Only one guardian can be the emergency contact for this pupil.';
 
   @override
   String get guardianEmergencyContactSaved => 'Emergency contact updated.';
@@ -3220,15 +3068,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guardianEmergencyContactRetry => 'Retry';
 
   @override
-  String get guardianEmergencyContactFailed =>
-      'Setting the emergency contact failed.';
+  String get guardianEmergencyContactFailed => 'Setting the emergency contact failed.';
 
   @override
   String get medicalNotesLabel => 'Health information';
 
   @override
-  String get medicalNotesHelp =>
-      'Allergies, ongoing treatment, what to do. Optional.';
+  String get medicalNotesHelp => 'Allergies, ongoing treatment, what to do. Optional.';
 
   @override
   String get medicalNotesSectionTitle => 'Health';
@@ -3237,16 +3083,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get formerStudentLabel => 'Former pupil of this school';
 
   @override
-  String get formerStudentHelp =>
-      'Tick if the child has already been enrolled in this school, even before the app.';
+  String get formerStudentHelp => 'Tick if the child has already been enrolled in this school, even before the app.';
 
   @override
-  String get formerStudentLockedHelp =>
-      'Re-enrolment: the child comes from last year\'s file in this school.';
+  String get formerStudentLockedHelp => 'Re-enrolment: the child comes from last year\'s file in this school.';
 
   @override
-  String get previousSchoolOptionalHint =>
-      'Optional — leave blank if the child has not been to school yet.';
+  String get previousSchoolOptionalHint => 'Optional — leave blank if the child has not been to school yet.';
 
   @override
   String get averageOutOfRangeError => 'The average must be between 0 and 100.';
@@ -3273,8 +3116,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get targetLevelAutoBadge => 'Auto';
 
   @override
-  String get targetLevelAutoBadgeHelp =>
-      'Class automatically computed from last year\'s class. Change the cycle or level to override it.';
+  String get targetLevelAutoBadgeHelp => 'Class automatically computed from last year\'s class. Change the cycle or level to override it.';
 
   @override
   String get optionLabel => 'Option';
@@ -3309,8 +3151,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guardianPhoneNumberAbsent => 'No phone number';
 
   @override
-  String get guardianPhoneNumberOptionalNotice =>
-      'Used to sign in to the parent portal: the link arrives by WhatsApp on this number, and a wrong number gives no access, with no error message. Optional: without a number, this guardian gets no notification and cannot be reused for a sibling.';
+  String get guardianPhoneNumberOptionalNotice => 'Used to sign in to the parent portal: the link arrives by WhatsApp on this number, and a wrong number gives no access, with no error message. Optional: without a number, this guardian gets no notification and cannot be reused for a sibling.';
 
   @override
   String get phoneNumberHelp => 'Guardian\'s phone number.';
@@ -3424,8 +3265,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wizardExitConfirmTitle => 'Leave the enrollment?';
 
   @override
-  String get wizardExitConfirmMessage =>
-      'An enrollment is in progress. Unsaved changes on the current step will be lost; steps already saved remain available as a draft.';
+  String get wizardExitConfirmMessage => 'An enrollment is in progress. Unsaved changes on the current step will be lost; steps already saved remain available as a draft.';
 
   @override
   String get wizardExitConfirmAction => 'Leave';
@@ -3440,8 +3280,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enrollmentFinalizeConfirmTitle => 'Validate the enrollment?';
 
   @override
-  String get enrollmentFinalizeConfirmMessage =>
-      'This action confirms the file and queues it for synchronization. Review the summary before validating.';
+  String get enrollmentFinalizeConfirmMessage => 'This action confirms the file and queues it for synchronization. Review the summary before validating.';
 
   @override
   String get enrollmentFinalizeProcessingTitle => 'Validating enrollment…';
@@ -3477,26 +3316,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stepSaveStateSaved => 'Step saved';
 
   @override
-  String get validatePersonalInfoHint =>
-      'Please complete the personal information.';
+  String get validatePersonalInfoHint => 'Please complete the personal information.';
 
   @override
   String get validateAddressHint => 'Please complete the student\'s address.';
 
   @override
-  String get validateAcademicInfoHint =>
-      'Please complete the academic information.';
+  String get validateAcademicInfoHint => 'Please complete the academic information.';
 
   @override
-  String get validateGuardianInfoHint =>
-      'Please check the guardian information.';
+  String get validateGuardianInfoHint => 'Please check the guardian information.';
 
   @override
   String get enrollmentReadyForValidation => 'File ready for final validation.';
 
   @override
-  String get completedEnrollmentRedirecting =>
-      'This enrollment is already completed. Redirecting to First Registration.';
+  String get completedEnrollmentRedirecting => 'This enrollment is already completed. Redirecting to First Registration.';
 
   @override
   String get validateEnrollment => 'Validate enrollment';
@@ -3508,12 +3343,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goToFirstRegistration => 'Go to First Registration';
 
   @override
-  String get personalInfoSaveHintBeforeContinue =>
-      'Please save your changes before continuing.';
+  String get personalInfoSaveHintBeforeContinue => 'Please save your changes before continuing.';
 
   @override
-  String get personalInfoValidationReasonsTitle =>
-      'Please correct the following fields:';
+  String get personalInfoValidationReasonsTitle => 'Please correct the following fields:';
 
   @override
   String requiredFieldError(String field) {
@@ -3532,8 +3365,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get savingPersonalInfo => 'Saving...';
 
   @override
-  String get personalInfoSaveSuccess =>
-      'Personal information updated successfully.';
+  String get personalInfoSaveSuccess => 'Personal information updated successfully.';
 
   @override
   String personalInfoSaveError(String message) {
@@ -3559,16 +3391,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get savingGuardianInfo => 'Saving guardian...';
 
   @override
-  String get academicInfoValidationReasonsTitle =>
-      'Please correct the following academic fields:';
+  String get academicInfoValidationReasonsTitle => 'Please correct the following academic fields:';
 
   @override
-  String get academicInfoSaveHintBeforeContinue =>
-      'Please save academic changes before continuing.';
+  String get academicInfoSaveHintBeforeContinue => 'Please save academic changes before continuing.';
 
   @override
-  String get academicInfoSaveSuccess =>
-      'Academic information updated successfully.';
+  String get academicInfoSaveSuccess => 'Academic information updated successfully.';
 
   @override
   String academicInfoSaveError(String message) {
@@ -3576,8 +3405,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get addressValidationReasonsTitle =>
-      'Please correct the following address fields:';
+  String get addressValidationReasonsTitle => 'Please correct the following address fields:';
 
   @override
   String get addressNoCityAvailable => 'No city is available in the catalog.';
@@ -3586,26 +3414,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addressSelectCityFirst => 'Select a city first.';
 
   @override
-  String get addressNoDistrictAvailable =>
-      'No district is available for this city.';
+  String get addressNoDistrictAvailable => 'No district is available for this city.';
 
   @override
   String get addressSelectDistrictFirst => 'Select a district first.';
 
   @override
-  String get addressNoMunicipalityAvailable =>
-      'No municipality is available for this district.';
+  String get addressNoMunicipalityAvailable => 'No municipality is available for this district.';
 
   @override
   String get addressSelectMunicipalityFirst => 'Select a municipality first.';
 
   @override
-  String get addressNoNeighborhoodAvailable =>
-      'No neighborhood is available for this municipality.';
+  String get addressNoNeighborhoodAvailable => 'No neighborhood is available for this municipality.';
 
   @override
-  String get addressSaveHintBeforeContinue =>
-      'Please save address changes before continuing.';
+  String get addressSaveHintBeforeContinue => 'Please save address changes before continuing.';
 
   @override
   String get addressSaveSuccess => 'Address updated successfully.';
@@ -3661,22 +3485,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enrollmentReadOnlyTitle => 'View-only mode';
 
   @override
-  String get enrollmentReadOnlyMessage =>
-      'Student already enrolled — record can be viewed but not edited. Browse the steps to review the information.';
+  String get enrollmentReadOnlyMessage => 'Student already enrolled — record can be viewed but not edited. Browse the steps to review the information.';
 
   @override
   String get enrollmentReeditAction => 'Edit';
 
   @override
-  String get enrollmentReeditReadOnlyMessage =>
-      'Completed record. You may correct it: saving will move it back to in progress and queue it for sending.';
+  String get enrollmentReeditReadOnlyMessage => 'Completed record. You may correct it: saving will move it back to in progress and queue it for sending.';
 
   @override
   String get enrollmentReeditExitTitle => 'Correction not validated';
 
   @override
-  String get enrollmentReeditExitMessage =>
-      'This record is being corrected and has not been validated. Until it is, the pupil no longer appears in billing.';
+  String get enrollmentReeditExitMessage => 'This record is being corrected and has not been validated. Until it is, the pupil no longer appears in billing.';
 
   @override
   String get enrollmentReeditExitConfirm => 'Leave anyway';
@@ -3688,15 +3509,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enrollmentEditableTitle => 'Edit mode';
 
   @override
-  String get enrollmentEditableMessage =>
-      'This enrollment is in progress (IN_PROGRESS). Information can be updated.';
+  String get enrollmentEditableMessage => 'This enrollment is in progress (IN_PROGRESS). Information can be updated.';
 
   @override
   String get studentChargesStepTitle => 'Student charges';
 
   @override
-  String get studentChargesStepSubtitle =>
-      'Financial charges applied to the student';
+  String get studentChargesStepSubtitle => 'Financial charges applied to the student';
 
   @override
   String get studentChargesLoading => 'Loading student charges...';
@@ -3705,20 +3524,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get studentChargesRetry => 'Retry';
 
   @override
-  String get studentChargesEmpty =>
-      'No charges are available for this student.';
+  String get studentChargesEmpty => 'No charges are available for this student.';
 
   @override
-  String get studentChargesFeeGridUnavailable =>
-      'The fee grid is not available on this device for this year. Synchronise before continuing.';
+  String get studentChargesFeeGridUnavailable => 'The fee grid is not available on this device for this year. Synchronise before continuing.';
 
   @override
-  String get studentChargesTariffsWithheld =>
-      'Fees cannot be computed: your account has no access to the fee grid. Ask an authorised account to synchronise this device.';
+  String get studentChargesTariffsWithheld => 'Fees cannot be computed: your account has no access to the fee grid. Ask an authorised account to synchronise this device.';
 
   @override
-  String get studentChargesUnavailable =>
-      'Student charges cannot be loaded without a student or target level.';
+  String get studentChargesUnavailable => 'Student charges cannot be loaded without a student or target level.';
 
   @override
   String get studentChargesAmountColumn => 'Amount';
@@ -3742,8 +3557,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get studentChargesSaveSuccess => 'Charges saved successfully.';
 
   @override
-  String get studentChargesSaveHintBeforeContinue =>
-      'Please save charge changes before continuing.';
+  String get studentChargesSaveHintBeforeContinue => 'Please save charge changes before continuing.';
 
   @override
   String get enrollmentReductionsSectionTitle => 'Reductions';
@@ -3752,44 +3566,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get studentChargesTotalLabel => 'Total';
 
   @override
-  String get studentChargesHelperText =>
-      'Amounts can be updated later from the student\'s profile.';
+  String get studentChargesHelperText => 'Amounts can be updated later from the student\'s profile.';
 
   @override
-  String get studentChargesNetworkError =>
-      'Unable to load charges. Please check your internet connection.';
+  String get studentChargesNetworkError => 'Unable to load charges. Please check your internet connection.';
 
   @override
-  String get studentChargesNotFound =>
-      'No charges were found for this student.';
+  String get studentChargesNotFound => 'No charges were found for this student.';
 
   @override
-  String get studentChargesValidationError =>
-      'The requested charge data is invalid.';
+  String get studentChargesValidationError => 'The requested charge data is invalid.';
 
   @override
-  String get studentChargesUnauthorizedError =>
-      'You are not allowed to access these charges.';
+  String get studentChargesUnauthorizedError => 'You are not allowed to access these charges.';
 
   @override
-  String get studentChargesInvalidCredentialsError =>
-      'Your credentials do not allow access to these charges.';
+  String get studentChargesInvalidCredentialsError => 'Your credentials do not allow access to these charges.';
 
   @override
-  String get studentChargesServerError =>
-      'The server is currently unavailable.';
+  String get studentChargesServerError => 'The server is currently unavailable.';
 
   @override
-  String get studentChargesStorageError =>
-      'A local error prevents charges from being displayed.';
+  String get studentChargesStorageError => 'A local error prevents charges from being displayed.';
 
   @override
-  String get studentChargesAuthError =>
-      'An authentication error prevents charges from loading.';
+  String get studentChargesAuthError => 'An authentication error prevents charges from loading.';
 
   @override
-  String get studentChargesUnknownError =>
-      'An unexpected error occurred while loading charges.';
+  String get studentChargesUnknownError => 'An unexpected error occurred while loading charges.';
 
   @override
   String get studentChargeStatusDue => 'To settle';
@@ -3849,8 +3653,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get studentChargeFeeCodeTechnology => 'Technology / IT Fee';
 
   @override
-  String get studentChargeFeeCodeDevelopment =>
-      'Development / Infrastructure Fee';
+  String get studentChargeFeeCodeDevelopment => 'Development / Infrastructure Fee';
 
   @override
   String get studentChargeFeeCodeInsurance => 'Insurance';
@@ -3898,8 +3701,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finBillTitle => 'Collect from a parent';
 
   @override
-  String get finBillSubtitle =>
-      'Pick the cycle then the class, or type the student’s name directly.';
+  String get finBillSubtitle => 'Pick the cycle then the class, or type the student’s name directly.';
 
   @override
   String finBillToday(int count) {
@@ -3941,8 +3743,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finBillAssistedLevel => 'assisted search in the class';
 
   @override
-  String get finBillStudentHint =>
-      'Student’s last name, middle name or first name';
+  String get finBillStudentHint => 'Student’s last name, middle name or first name';
 
   @override
   String finBillSuggestHead(int count) {
@@ -3965,8 +3766,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finBillStartTitle => 'Which student are you collecting for?';
 
   @override
-  String get finBillStartHint =>
-      'Start with the cycle, or type the student’s name directly.';
+  String get finBillStartHint => 'Start with the cycle, or type the student’s name directly.';
 
   @override
   String finBillClasses(int count) {
@@ -3997,8 +3797,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get finBillLevelsHint =>
-      'Open the student’s class, or type their name.';
+  String get finBillLevelsHint => 'Open the student’s class, or type their name.';
 
   @override
   String get finBillBackToCycles => 'Cycles';
@@ -4042,12 +3841,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finBillEmptyTitle => 'No student matches';
 
   @override
-  String get finBillEmptyHint =>
-      'Check the spelling: last name, middle name or first name.';
+  String get finBillEmptyHint => 'Check the spelling: last name, middle name or first name.';
 
   @override
-  String get finBillEmptyInScope =>
-      'Nobody by that name here. Search the whole school?';
+  String get finBillEmptyInScope => 'Nobody by that name here. Search the whole school?';
 
   @override
   String get finBillSearchWholeSchool => 'Search the whole school';
@@ -4059,8 +3856,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finBillErrorTitle => 'The students could not be read';
 
   @override
-  String get finBillErrorBody =>
-      'Reading the students stored on this tablet failed. Try again; if it happens again, report the code below.';
+  String get finBillErrorBody => 'Reading the students stored on this tablet failed. Try again; if it happens again, report the code below.';
 
   @override
   String get finBillRetry => 'Try again';
@@ -4122,8 +3918,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finBillAccountDueNowLabel => 'To settle now: ';
 
   @override
-  String get finBillAccountDueNowTail =>
-      '. Here is what was expected and is not paid yet.';
+  String get finBillAccountDueNowTail => '. Here is what was expected and is not paid yet.';
 
   @override
   String finBillAccountLateSince(String date, int days) {
@@ -4152,12 +3947,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finBillAccountNoLate => 'Every past due date is settled.';
 
   @override
-  String get finBillAccountSettled =>
-      'Nothing left to collect for this pupil: every fee of the year is settled. Thank the parent!';
+  String get finBillAccountSettled => 'Nothing left to collect for this pupil: every fee of the year is settled. Thank the parent!';
 
   @override
-  String get finBillAccountNoFees =>
-      'No fee is billed to this pupil for the year yet.';
+  String get finBillAccountNoFees => 'No fee is billed to this pupil for the year yet.';
 
   @override
   String get finBillAccountFees => 'Pupil\'s fees';
@@ -4239,8 +4032,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get finBillAccountNoPayments =>
-      'No payment recorded for this pupil. The first receipt will show here.';
+  String get finBillAccountNoPayments => 'No payment recorded for this pupil. The first receipt will show here.';
 
   @override
   String get finBillAccountToday => 'Today';
@@ -4286,8 +4078,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finBillAccountErrorTitle => 'The account does not open';
 
   @override
-  String get finBillAccountNotEnrolled =>
-      'This pupil is not enrolled in the year shown.';
+  String get finBillAccountNotEnrolled => 'This pupil is not enrolled in the year shown.';
 
   @override
   String finBillAccountInDays(int days) {
@@ -4330,9 +4121,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String finBillAccountWeekdayLong(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMEEEEd(
-      localeName,
-    );
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMEEEEd(localeName);
     final String dateString = dateDateFormat.format(date);
 
     return '$dateString';
@@ -4393,19 +4182,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get finCorrectChooseStudent =>
-      'Choose the student this payment belongs to';
+  String get finCorrectChooseStudent => 'Choose the student this payment belongs to';
 
   @override
   String get finCorrectAmount => 'Cash of the corrected payment';
 
   @override
-  String get finCorrectFailed =>
-      'The correction was not saved. The original payment has not changed.';
+  String get finCorrectFailed => 'The correction was not saved. The original payment has not changed.';
 
   @override
-  String get finCorrectOriginMissing =>
-      'This payment cannot be re-entered from this tablet. It has not been cancelled.';
+  String get finCorrectOriginMissing => 'This payment cannot be re-entered from this tablet. It has not been cancelled.';
 
   @override
   String get finCorrectInProgress => 'Correction in progress';
@@ -4414,8 +4200,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finCorrectAbandonTitle => 'Abandon this correction?';
 
   @override
-  String get finCorrectAbandonBody =>
-      'Your changes will be lost. The original payment still stands: nothing was cancelled.';
+  String get finCorrectAbandonBody => 'Your changes will be lost. The original payment still stands: nothing was cancelled.';
 
   @override
   String get finCorrectAbandonStay => 'Keep correcting';
@@ -4424,8 +4209,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finCorrectClose => 'Close the correction';
 
   @override
-  String get finCorrectBalanceChanged =>
-      'The amount left to pay has just changed: a payment probably arrived from another device. Nothing was cancelled, check the amounts.';
+  String get finCorrectBalanceChanged => 'The amount left to pay has just changed: a payment probably arrived from another device. Nothing was cancelled, check the amounts.';
 
   @override
   String get finCollectOvertitle => 'Collect a payment · cash';
@@ -4450,8 +4234,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finCollectStep1Title => 'What is the parent paying?';
 
   @override
-  String get finCollectStep1Hint =>
-      'Tick the fees, then say for each one whether it is paid in dollars or francs.';
+  String get finCollectStep1Hint => 'Tick the fees, then say for each one whether it is paid in dollars or francs.';
 
   @override
   String get finCollectDueGroup => 'Due now';
@@ -4487,8 +4270,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get finCollectSplitTitle =>
-      'Spread over the installments, oldest first';
+  String get finCollectSplitTitle => 'Spread over the installments, oldest first';
 
   @override
   String finCollectSplitLeft(String amount) {
@@ -4539,12 +4321,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String finCollectFormulaChange(
-    String due,
-    String rate,
-    String given,
-    String change,
-  ) {
+  String finCollectFormulaChange(String due, String rate, String given, String change) {
     return '$due ÷ $rate → $given · change $change';
   }
 
@@ -4555,8 +4332,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finCollectStep2Title => 'Who is paying?';
 
   @override
-  String get finCollectStep2Hint =>
-      'Optional: the name printed on the receipt.';
+  String get finCollectStep2Hint => 'Optional: the name printed on the receipt.';
 
   @override
   String get finCollectNoPayer => 'No payer · optional';
@@ -4600,8 +4376,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finCollectPayerSave => 'Use this payer';
 
   @override
-  String get finCollectPayerRequired =>
-      'Last name, first name and phone are required.';
+  String get finCollectPayerRequired => 'Last name, first name and phone are required.';
 
   @override
   String get finCollectSummary => 'Summary';
@@ -4671,8 +4446,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finCollectAbandonTitle => 'Abandon this collection?';
 
   @override
-  String get finCollectAbandonBody =>
-      'The ticked fees and typed amounts will be lost. Nothing has been collected.';
+  String get finCollectAbandonBody => 'The ticked fees and typed amounts will be lost. Nothing has been collected.';
 
   @override
   String get finCollectAbandonStay => 'Keep collecting';
@@ -4684,12 +4458,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finCollectNothing => 'Nothing to collect: every fee is settled.';
 
   @override
-  String get finCollectBalanceChanged =>
-      'The balance has just changed: a payment probably came in from another device. Nothing was collected, check the amounts.';
+  String get finCollectBalanceChanged => 'The balance has just changed: a payment probably came in from another device. Nothing was collected, check the amounts.';
 
   @override
-  String get finDashCorrectNotCash =>
-      'This payment is not in cash: it cannot be re-entered here. Cancel it, then collect again.';
+  String get finDashCorrectNotCash => 'This payment is not in cash: it cannot be re-entered here. Cancel it, then collect again.';
 
   @override
   String finDashKeptFigures(String date) {
@@ -4702,16 +4474,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get finBillAccountRefundBody =>
-      'A fee went down after it had been paid. This amount is still to be given back to the parent.';
+  String get finBillAccountRefundBody => 'A fee went down after it had been paid. This amount is still to be given back to the parent.';
 
   @override
-  String get finFeesNotReread =>
-      'The displayed schedule could not be refreshed: it will update at the next sync.';
+  String get finFeesNotReread => 'The displayed schedule could not be refreshed: it will update at the next sync.';
 
   @override
-  String get finCollectFailed =>
-      'The collection was not saved. Nothing was collected.';
+  String get finCollectFailed => 'The collection was not saved. Nothing was collected.';
 
   @override
   String get finCollectGiven => 'Money handed over';
@@ -4737,43 +4506,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finBillStatementConfirmTitle => 'Issue the account statement?';
 
   @override
-  String get finBillStatementConfirmBody =>
-      'Each statement gets a number: issue only one per request from the parent.';
+  String get finBillStatementConfirmBody => 'Each statement gets a number: issue only one per request from the parent.';
 
   @override
   String get finBillStatementConfirmAction => 'Issue the statement';
 
   @override
-  String get finBillStatementOffline =>
-      'The statement is issued online: reconnect the tablet.';
+  String get finBillStatementOffline => 'The statement is issued online: reconnect the tablet.';
 
   @override
   String get facturationSearchTitle => 'Search Students';
 
   @override
-  String get facturationSearchHint =>
-      'Enter First name, Last name, Surname and/or Cycle/Level to filter results.';
+  String get facturationSearchHint => 'Enter First name, Last name, Surname and/or Cycle/Level to filter results.';
 
   @override
   String get facturationSearchInvitationTitle => 'No search in progress';
 
   @override
-  String get facturationSearchInvitationMessage =>
-      'Enter a name or level above to display matching students.';
+  String get facturationSearchInvitationMessage => 'Enter a name or level above to display matching students.';
 
   @override
   String get communicationPickAnnouncementTitle => 'Pick an announcement';
 
   @override
-  String get communicationPickAnnouncementMessage =>
-      'Its message, audience and delivery show here, next to the list.';
+  String get communicationPickAnnouncementMessage => 'Its message, audience and delivery show here, next to the list.';
 
   @override
   String get facturationPickStudentTitle => 'Pick a student';
 
   @override
-  String get facturationPickStudentMessage =>
-      'Their account shows here, next to the list: fees, payments and balance.';
+  String get facturationPickStudentMessage => 'Their account shows here, next to the list: fees, payments and balance.';
 
   @override
   String get facturationViewChargesLabel => 'View charges';
@@ -4782,19 +4545,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationActionsColumnLabel => 'Actions';
 
   @override
-  String get facturationNoResultsDescription =>
-      'No student matches these criteria. Update the form and try again.';
+  String get facturationNoResultsDescription => 'No student matches these criteria. Update the form and try again.';
 
   @override
-  String get facturationEmptyEnrollmentWithheld =>
-      'The student list belongs to the Enrolment module, which this profile cannot access: no student can be shown here, whatever the criteria. Your administrator can grant that access.';
+  String get facturationEmptyEnrollmentWithheld => 'The student list belongs to the Enrolment module, which this profile cannot access: no student can be shown here, whatever the criteria. Your administrator can grant that access.';
 
   @override
   String get facturationEmptyTitle => 'No student found';
 
   @override
-  String get facturationSearchHelpBanner =>
-      'Search a whole class (cycle + level), or one specific student (one name is enough).';
+  String get facturationSearchHelpBanner => 'Search a whole class (cycle + level), or one specific student (one name is enough).';
 
   @override
   String get facturationSearchCycleLabel => 'Cycle';
@@ -4809,8 +4569,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feeControlSearchTitle => 'Control a fee';
 
   @override
-  String get feeControlSearchHelpBanner =>
-      'Pick the class, then the fee to control. The payment status applies to that fee only.';
+  String get feeControlSearchHelpBanner => 'Pick the class, then the fee to control. The payment status applies to that fee only.';
 
   @override
   String get feeControlSearchClassGroupTitle => 'Class and fee';
@@ -4840,12 +4599,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feeControlClassroomAll => 'All classes of the level';
 
   @override
-  String get feeControlClassroomEmptyForLevel =>
-      'No class has been composed for this level: the control covers the whole level.';
+  String get feeControlClassroomEmptyForLevel => 'No class has been composed for this level: the control covers the whole level.';
 
   @override
-  String get feeControlClassroomWithheld =>
-      'Classes belong to a module this profile cannot access: the control covers the whole level.';
+  String get feeControlClassroomWithheld => 'Classes belong to a module this profile cannot access: the control covers the whole level.';
 
   @override
   String get feeControlFeeLabel => 'Fee';
@@ -4857,16 +4614,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feeControlFeeEmptyForLevel => 'No fee is defined for this level.';
 
   @override
-  String get feeControlFeeGridMissing =>
-      'The fee schedule has not reached this device yet. Sync to control a fee.';
+  String get feeControlFeeGridMissing => 'The fee schedule has not reached this device yet. Sync to control a fee.';
 
   @override
-  String get feeControlFeeGridWithheld =>
-      'The fee schedule belongs to a module this profile cannot access: it will not reach this device, however often you sync. Your administrator can grant that access.';
+  String get feeControlFeeGridWithheld => 'The fee schedule belongs to a module this profile cannot access: it will not reach this device, however often you sync. Your administrator can grant that access.';
 
   @override
-  String get feeControlFeeLoadFailed =>
-      'The fees for this level could not be read on this device. Try again; if it keeps failing, close and reopen the app.';
+  String get feeControlFeeLoadFailed => 'The fees for this level could not be read on this device. Try again; if it keeps failing, close and reopen the app.';
 
   @override
   String get feeControlFeeLoadRetry => 'Try again';
@@ -4901,43 +4655,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feeControlInvitationTitle => 'No control under way';
 
   @override
-  String get feeControlInvitationMessage =>
-      'Pick a class then a fee above to see who has settled it.';
+  String get feeControlInvitationMessage => 'Pick a class then a fee above to see who has settled it.';
 
   @override
   String get feeControlEmptyTitle => 'No student found';
 
   @override
-  String get feeControlNoResultsDescription =>
-      'No student matches these criteria. Adjust the form and search again.';
+  String get feeControlNoResultsDescription => 'No student matches these criteria. Adjust the form and search again.';
 
   @override
-  String get feeControlEmptyEnrollmentWithheld =>
-      'Students belong to the Enrolment module, which this profile cannot access: the control cannot cover anyone, whatever the criteria. Your administrator can grant that access.';
+  String get feeControlEmptyEnrollmentWithheld => 'Students belong to the Enrolment module, which this profile cannot access: the control cannot cover anyone, whatever the criteria. Your administrator can grant that access.';
 
   @override
-  String get feeControlEmptyClassroomWithheld =>
-      'Class composition belongs to a module this profile cannot access: checking by class is not possible. Search again without a class filter to cover the whole level.';
+  String get feeControlEmptyClassroomWithheld => 'Class composition belongs to a module this profile cannot access: checking by class is not possible. Search again without a class filter to cover the whole level.';
 
   @override
-  String get feeControlEmptyRosterMissing =>
-      'This class\'s student list has not reached this device yet. Sync, then run the control again.';
+  String get feeControlEmptyRosterMissing => 'This class\'s student list has not reached this device yet. Sync, then run the control again.';
 
   @override
-  String get feeControlEmptyNoLocalEnrollment =>
-      'No student in this class has a local enrollment record for this year. Sync enrollments, then run the control again.';
+  String get feeControlEmptyNoLocalEnrollment => 'No student in this class has a local enrollment record for this year. Sync enrollments, then run the control again.';
 
   @override
-  String get feeControlNoChargeDescription =>
-      'No student in this class carries this fee: it has not been generated for them yet, or it does not apply to this level.';
+  String get feeControlNoChargeDescription => 'No student in this class carries this fee: it has not been generated for them yet, or it does not apply to this level.';
 
   @override
-  String get feeControlEmptyNoEnrollmentForLevel =>
-      'No student enrolled at this level on this device. If enrolments were entered elsewhere, sync and run the control again.';
+  String get feeControlEmptyNoEnrollmentForLevel => 'No student enrolled at this level on this device. If enrolments were entered elsewhere, sync and run the control again.';
 
   @override
-  String get feeControlNoChargeForLevelDescription =>
-      'No student at this level carries this fee: it has not been generated for them yet, or it does not apply to them.';
+  String get feeControlNoChargeForLevelDescription => 'No student at this level carries this fee: it has not been generated for them yet, or it does not apply to them.';
 
   @override
   String get feeControlDashboardCycleAll => 'All cycles';
@@ -4946,8 +4691,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recouvrementCyclesTitle => 'Where each level stands';
 
   @override
-  String get recouvrementCyclesHint =>
-      'By cycle, in the school\'s order. Open a cycle to see its levels.';
+  String get recouvrementCyclesHint => 'By cycle, in the school\'s order. Open a cycle to see its levels.';
 
   @override
   String get recouvrementCycleUnplaced => 'Not linked to a cycle';
@@ -4990,14 +4734,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String recouvrementBreakdownA11y(
-    String name,
-    int settled,
-    int total,
-    int percent,
-    int partial,
-    int none,
-  ) {
+  String recouvrementBreakdownA11y(String name, int settled, int total, int percent, int partial, int none) {
     return '$name: $settled of $total students paid in full ($percent%), $partial partly, $none nothing';
   }
 
@@ -5016,22 +4753,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feeControlDashboardLevelUnknown => 'Level not recorded';
 
   @override
-  String get feeControlDashboardLevelMissing =>
-      'Level missing from the reference data';
+  String get feeControlDashboardLevelMissing => 'Level missing from the reference data';
 
   @override
   String get feeControlDashboardNoFeesTitle => 'No fee billed';
 
   @override
-  String get feeControlDashboardNoFeesDescription =>
-      'No charge exists on this device for this year. Sync, then reopen the dashboard.';
+  String get feeControlDashboardNoFeesDescription => 'No charge exists on this device for this year. Sync, then reopen the dashboard.';
 
   @override
   String get feeControlDashboardEmptyTitle => 'No student concerned';
 
   @override
-  String get feeControlDashboardEmptyDescription =>
-      'Nobody carries this fee in this scope: it has not been generated yet, or it does not apply here.';
+  String get feeControlDashboardEmptyDescription => 'Nobody carries this fee in this scope: it has not been generated yet, or it does not apply here.';
 
   @override
   String feeControlDashboardUnbilled(int count) {
@@ -5097,12 +4831,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get facturationChargeStatementCopied =>
-      'Statement copied to clipboard';
+  String get facturationChargeStatementCopied => 'Statement copied to clipboard';
 
   @override
-  String get facturationChargeStatementEmpty =>
-      'No payment to export for this fee.';
+  String get facturationChargeStatementEmpty => 'No payment to export for this fee.';
 
   @override
   String get facturationCsvHeaderFee => 'Fee';
@@ -5117,8 +4849,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationDetailContextErrorTitle => 'Detail context unavailable';
 
   @override
-  String get facturationDetailContextErrorMessage =>
-      'Required context for this detail view is missing. Go back to the student accounts and open the detail again.';
+  String get facturationDetailContextErrorMessage => 'Required context for this detail view is missing. Go back to the student accounts and open the detail again.';
 
   @override
   String get facturationDetailUnknownValue => '-';
@@ -5148,8 +4879,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationDetailEyebrow => 'Student account';
 
   @override
-  String get facturationDetailInfoSubtitle =>
-      'Review recent payments and student charge status for this student.';
+  String get facturationDetailInfoSubtitle => 'Review recent payments and student charge status for this student.';
 
   @override
   String get facturationDetailHeaderKpiTotalDue => 'Total due';
@@ -5170,8 +4900,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationDetailPaymentsSectionTitle => 'Payments';
 
   @override
-  String get facturationDetailPaymentsSectionSubtitle =>
-      'Recorded payment history for this student.';
+  String get facturationDetailPaymentsSectionSubtitle => 'Recorded payment history for this student.';
 
   @override
   String facturationDetailPaymentsRecordedCount(num count) {
@@ -5207,16 +4936,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationDetailPaymentsRetry => 'Retry';
 
   @override
-  String get facturationDetailPaymentsEmpty =>
-      'No payment has been recorded for this student.';
+  String get facturationDetailPaymentsEmpty => 'No payment has been recorded for this student.';
 
   @override
-  String get facturationDetailPaymentsWithheldSubtitle =>
-      'Tracked by the cash desk.';
+  String get facturationDetailPaymentsWithheldSubtitle => 'Tracked by the cash desk.';
 
   @override
-  String get facturationDetailPaymentsWithheld =>
-      'Payment detail belongs to the cash desk: it is not shown for this profile. The already-paid total at the top of the record is still accurate.';
+  String get facturationDetailPaymentsWithheld => 'Payment detail belongs to the cash desk: it is not shown for this profile. The already-paid total at the top of the record is still accurate.';
 
   @override
   String get facturationDetailPaymentPayerColumn => 'Payer';
@@ -5240,8 +4966,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationPaymentDetailHeroTitle => 'Payment detail';
 
   @override
-  String get facturationPaymentDetailHeroSubtitle =>
-      'Review this payment information and the breakdown of allocated amounts.';
+  String get facturationPaymentDetailHeroSubtitle => 'Review this payment information and the breakdown of allocated amounts.';
 
   @override
   String get facturationPaymentInfoSectionTitle => 'Payment information';
@@ -5253,8 +4978,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationPaymentPayerUnnamed => 'No payer named';
 
   @override
-  String get facturationPaymentLineReceiptPending =>
-      'Receipt awaiting its number';
+  String get facturationPaymentLineReceiptPending => 'Receipt awaiting its number';
 
   @override
   String get facturationPaymentAmountLabel => 'Total paid amount';
@@ -5272,8 +4996,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationPaymentCollectedByLabel => 'Collected by';
 
   @override
-  String get facturationPaymentTicketNotPrinted =>
-      'Never printed from this tablet.';
+  String get facturationPaymentTicketNotPrinted => 'Never printed from this tablet.';
 
   @override
   String facturationPaymentTicketPrintedAt(String date) {
@@ -5296,16 +5019,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationPaymentDownloadReceiptLabel => 'Download receipt';
 
   @override
-  String get facturationPaymentReceiptForbiddenHint =>
-      'You are not allowed to issue this document.';
+  String get facturationPaymentReceiptForbiddenHint => 'You are not allowed to issue this document.';
 
   @override
-  String get facturationPaymentReceiptPendingSyncHint =>
-      'The receipt will be available once the payment has been synchronised.';
+  String get facturationPaymentReceiptPendingSyncHint => 'The receipt will be available once the payment has been synchronised.';
 
   @override
-  String get facturationPaymentReceiptNumberPending =>
-      'Awaiting synchronisation';
+  String get facturationPaymentReceiptNumberPending => 'Awaiting synchronisation';
 
   @override
   String get facturationPaymentCloseLabel => 'Close';
@@ -5314,73 +5034,55 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationPaymentAllocationsSectionTitle => 'Breakdown by fee';
 
   @override
-  String get facturationPaymentAllocationsSectionSubtitle =>
-      'List of charges covered by this payment.';
+  String get facturationPaymentAllocationsSectionSubtitle => 'List of charges covered by this payment.';
 
   @override
   String get facturationPaymentAllocationsTotalLabel => 'Allocated total';
 
   @override
-  String get facturationPaymentAllocationsEmpty =>
-      'No allocation was found for this payment.';
+  String get facturationPaymentAllocationsEmpty => 'No allocation was found for this payment.';
 
   @override
-  String get facturationPaymentAllocationsConsistencyOk =>
-      'Allocation sum is consistent with the total paid amount.';
+  String get facturationPaymentAllocationsConsistencyOk => 'Allocation sum is consistent with the total paid amount.';
 
   @override
-  String get facturationPaymentAllocationsConsistencyWarning =>
-      'Inconsistency detected: allocation sum does not match the total paid amount.';
+  String get facturationPaymentAllocationsConsistencyWarning => 'Inconsistency detected: allocation sum does not match the total paid amount.';
 
   @override
-  String get facturationPaymentAllocationsNetworkError =>
-      'Unable to load payment allocations. Please check your internet connection.';
+  String get facturationPaymentAllocationsNetworkError => 'Unable to load payment allocations. Please check your internet connection.';
 
   @override
-  String get facturationPaymentAllocationsNotFound =>
-      'No allocation found for this payment.';
+  String get facturationPaymentAllocationsNotFound => 'No allocation found for this payment.';
 
   @override
-  String get facturationPaymentAllocationsValidationError =>
-      'Requested allocation data is invalid.';
+  String get facturationPaymentAllocationsValidationError => 'Requested allocation data is invalid.';
 
   @override
-  String get facturationPaymentAllocationsUnauthorizedError =>
-      'You are not allowed to access allocations for this payment.';
+  String get facturationPaymentAllocationsUnauthorizedError => 'You are not allowed to access allocations for this payment.';
 
   @override
-  String get facturationPaymentAllocationsInvalidCredentialsError =>
-      'Your credentials do not allow access to allocations for this payment.';
+  String get facturationPaymentAllocationsInvalidCredentialsError => 'Your credentials do not allow access to allocations for this payment.';
 
   @override
-  String get facturationPaymentAllocationsServerError =>
-      'The server is currently unavailable.';
+  String get facturationPaymentAllocationsServerError => 'The server is currently unavailable.';
 
   @override
-  String get facturationPaymentAllocationsStorageError =>
-      'A local error prevents allocations from being displayed.';
+  String get facturationPaymentAllocationsStorageError => 'A local error prevents allocations from being displayed.';
 
   @override
-  String get facturationPaymentAllocationsAuthError =>
-      'An authentication error prevents allocations from loading.';
+  String get facturationPaymentAllocationsAuthError => 'An authentication error prevents allocations from loading.';
 
   @override
-  String get facturationPaymentAllocationsUnknownError =>
-      'An unexpected error occurred while loading allocations.';
+  String get facturationPaymentAllocationsUnknownError => 'An unexpected error occurred while loading allocations.';
 
   @override
   String get facturationDetailChargesSectionTitle => 'Charges';
 
   @override
-  String get facturationDetailChargesSectionSubtitle =>
-      'Breakdown of expected, paid and remaining amounts.';
+  String get facturationDetailChargesSectionSubtitle => 'Breakdown of expected, paid and remaining amounts.';
 
   @override
-  String facturationDetailChargesSummary(
-    int feeCount,
-    int trancheCount,
-    int unsettledCount,
-  ) {
+  String facturationDetailChargesSummary(int feeCount, int trancheCount, int unsettledCount) {
     String _temp0 = intl.Intl.pluralLogic(
       feeCount,
       locale: localeName,
@@ -5408,8 +5110,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationDetailChargesRetry => 'Retry';
 
   @override
-  String get facturationDetailChargesEmpty =>
-      'No charge was found for this student.';
+  String get facturationDetailChargesEmpty => 'No charge was found for this student.';
 
   @override
   String get facturationDetailChargeLabelColumn => 'Label';
@@ -5430,54 +5131,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationDetailChargeTotalsLabel => 'Totals';
 
   @override
-  String get facturationPaymentsNetworkError =>
-      'Unable to load payments. Please check your internet connection.';
+  String get facturationPaymentsNetworkError => 'Unable to load payments. Please check your internet connection.';
 
   @override
-  String get facturationPaymentsNotFound =>
-      'No payment was found for this student.';
+  String get facturationPaymentsNotFound => 'No payment was found for this student.';
 
   @override
-  String get facturationPaymentsValidationError =>
-      'Requested payment data is invalid.';
+  String get facturationPaymentsValidationError => 'Requested payment data is invalid.';
 
   @override
-  String get facturationPaymentsUnauthorizedError =>
-      'You are not allowed to access these payments.';
+  String get facturationPaymentsUnauthorizedError => 'You are not allowed to access these payments.';
 
   @override
-  String get facturationPaymentsInvalidCredentialsError =>
-      'Your credentials do not allow access to these payments.';
+  String get facturationPaymentsInvalidCredentialsError => 'Your credentials do not allow access to these payments.';
 
   @override
-  String get facturationPaymentsServerError =>
-      'The server is currently unavailable.';
+  String get facturationPaymentsServerError => 'The server is currently unavailable.';
 
   @override
-  String get facturationPaymentsStorageError =>
-      'A local error prevents payments from being displayed.';
+  String get facturationPaymentsStorageError => 'A local error prevents payments from being displayed.';
 
   @override
-  String get facturationPaymentsAuthError =>
-      'An authentication error prevents payments from loading.';
+  String get facturationPaymentsAuthError => 'An authentication error prevents payments from loading.';
 
   @override
-  String get facturationPaymentsUnknownError =>
-      'An unexpected error occurred while loading payments.';
+  String get facturationPaymentsUnknownError => 'An unexpected error occurred while loading payments.';
 
   @override
   String get facturationCopyStatementLabel => 'Copy statement';
 
   @override
-  String get facturationChargeDetailBackLabel =>
-      'Back to the student\'s account';
+  String get facturationChargeDetailBackLabel => 'Back to the student\'s account';
 
   @override
   String get facturationChargeDetailHeroTitle => 'Fee details';
 
   @override
-  String get facturationChargeDetailHeroSubtitle =>
-      'Review this charge status and the payments allocated to it.';
+  String get facturationChargeDetailHeroSubtitle => 'Review this charge status and the payments allocated to it.';
 
   @override
   String get facturationChargeDetailInfoSectionTitle => 'Charge information';
@@ -5495,12 +5185,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationChargeDetailStatusLabel => 'Status';
 
   @override
-  String get facturationChargeDetailAllocationsSectionTitle =>
-      'Applied payments';
+  String get facturationChargeDetailAllocationsSectionTitle => 'Applied payments';
 
   @override
-  String get facturationChargeDetailAllocationsSectionSubtitle =>
-      'Breakdown of payments allocated to this charge.';
+  String get facturationChargeDetailAllocationsSectionSubtitle => 'Breakdown of payments allocated to this charge.';
 
   @override
   String get facturationChargeDetailAllocationLabelColumn => 'Allocation';
@@ -5509,70 +5197,55 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationChargeDetailAllocationsTotalLabel => 'Allocated total';
 
   @override
-  String get facturationChargeDetailAllocationsEmpty =>
-      'No allocation was found for this charge.';
+  String get facturationChargeDetailAllocationsEmpty => 'No allocation was found for this charge.';
 
   @override
-  String get facturationChargeDetailAllocationsWithheld =>
-      'Payment allocation belongs to the cash desk: it is not detailed for this profile. The already-paid amount above is still accurate.';
+  String get facturationChargeDetailAllocationsWithheld => 'Payment allocation belongs to the cash desk: it is not detailed for this profile. The already-paid amount above is still accurate.';
 
   @override
   String get facturationChargeDetailAllocationsRetry => 'Retry';
 
   @override
-  String get facturationChargeDetailAllocationsNetworkError =>
-      'Unable to load allocations. Please check your internet connection.';
+  String get facturationChargeDetailAllocationsNetworkError => 'Unable to load allocations. Please check your internet connection.';
 
   @override
-  String get facturationChargeDetailAllocationsNotFound =>
-      'No allocation found for this charge.';
+  String get facturationChargeDetailAllocationsNotFound => 'No allocation found for this charge.';
 
   @override
-  String get facturationChargeDetailAllocationsValidationError =>
-      'Requested allocation data is invalid.';
+  String get facturationChargeDetailAllocationsValidationError => 'Requested allocation data is invalid.';
 
   @override
-  String get facturationChargeDetailAllocationsUnauthorizedError =>
-      'You are not allowed to access allocations for this charge.';
+  String get facturationChargeDetailAllocationsUnauthorizedError => 'You are not allowed to access allocations for this charge.';
 
   @override
-  String get facturationChargeDetailAllocationsInvalidCredentialsError =>
-      'Your credentials do not allow access to allocations for this charge.';
+  String get facturationChargeDetailAllocationsInvalidCredentialsError => 'Your credentials do not allow access to allocations for this charge.';
 
   @override
-  String get facturationChargeDetailAllocationsServerError =>
-      'The server is currently unavailable.';
+  String get facturationChargeDetailAllocationsServerError => 'The server is currently unavailable.';
 
   @override
-  String get facturationChargeDetailAllocationsStorageError =>
-      'A local error prevents allocations from being displayed.';
+  String get facturationChargeDetailAllocationsStorageError => 'A local error prevents allocations from being displayed.';
 
   @override
-  String get facturationChargeDetailAllocationsAuthError =>
-      'An authentication error prevents allocations from loading.';
+  String get facturationChargeDetailAllocationsAuthError => 'An authentication error prevents allocations from loading.';
 
   @override
-  String get facturationChargeDetailAllocationsUnknownError =>
-      'An unexpected error occurred while loading allocations.';
+  String get facturationChargeDetailAllocationsUnknownError => 'An unexpected error occurred while loading allocations.';
 
   @override
-  String get facturationChargeDetailContextErrorTitle =>
-      'Charge detail context unavailable';
+  String get facturationChargeDetailContextErrorTitle => 'Charge detail context unavailable';
 
   @override
-  String get facturationChargeDetailContextErrorMessage =>
-      'Required context for this charge detail view is missing. Go back and open the detail again.';
+  String get facturationChargeDetailContextErrorMessage => 'Required context for this charge detail view is missing. Go back and open the detail again.';
 
   @override
-  String get facturationCreatePaymentBackLabel =>
-      'Back to the student\'s account';
+  String get facturationCreatePaymentBackLabel => 'Back to the student\'s account';
 
   @override
   String get facturationCreatePaymentHeroTitle => 'New payment';
 
   @override
-  String get facturationCreatePaymentHeroSubtitle =>
-      'Fill in the payer information and allocations to record a payment.';
+  String get facturationCreatePaymentHeroSubtitle => 'Fill in the payer information and allocations to record a payment.';
 
   @override
   String get facturationCreatePaymentPayerSectionTitle => 'Payer information';
@@ -5581,12 +5254,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationCreatePaymentEyebrow => 'Payment collection';
 
   @override
-  String get facturationCreatePaymentContextErrorTitle =>
-      'Collection unavailable';
+  String get facturationCreatePaymentContextErrorTitle => 'Collection unavailable';
 
   @override
-  String get facturationCreatePaymentContextErrorMessage =>
-      'The information required for this collection is missing. Go back to the student file and start the collection again.';
+  String get facturationCreatePaymentContextErrorMessage => 'The information required for this collection is missing. Go back to the student file and start the collection again.';
 
   @override
   String get facturationCreatePaymentPayerLastNameLabel => 'Last name';
@@ -5601,22 +5272,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationCreatePaymentPayerFirstNameHint => 'Enter first name';
 
   @override
-  String get facturationCreatePaymentPayerMiddleNameLabel =>
-      'Surname (optional)';
+  String get facturationCreatePaymentPayerMiddleNameLabel => 'Surname (optional)';
 
   @override
   String get facturationCreatePaymentPayerMiddleNameHint => 'Enter surname';
 
   @override
-  String get facturationCreatePaymentPayerFieldRequired =>
-      'This field is required';
+  String get facturationCreatePaymentPayerFieldRequired => 'This field is required';
 
   @override
   String get facturationCreatePaymentPayerPhoneLabel => 'Payer\'s phone number';
 
   @override
-  String get facturationCreatePaymentPayerOptionalNotice =>
-      'These details are optional: a payment can be collected without naming the payer. The receipt still carries the student and the fees settled.';
+  String get facturationCreatePaymentPayerOptionalNotice => 'These details are optional: a payment can be collected without naming the payer. The receipt still carries the student and the fees settled.';
 
   @override
   String get facturationCreatePaymentPayerPickAction => 'Choose a payer';
@@ -5625,15 +5293,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationCreatePaymentKnownPayerLabel => 'Known payer';
 
   @override
-  String get facturationCreatePaymentKnownPayerPlaceholder =>
-      'Choose from the list';
+  String get facturationCreatePaymentKnownPayerPlaceholder => 'Choose from the list';
 
   @override
   String get facturationCreatePaymentOtherPayerAction => 'Find another payer';
 
   @override
-  String get facturationCreatePaymentPayerPickHelp =>
-      'Reuse a payer who has already been to the desk, or enter one below.';
+  String get facturationCreatePaymentPayerPickHelp => 'Reuse a payer who has already been to the desk, or enter one below.';
 
   @override
   String get facturationPayerSearchDialogEyebrow => 'Collection';
@@ -5651,40 +5317,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationPayerSearchModeByIdentity => 'By name';
 
   @override
-  String get facturationPayerSearchPhoneHint =>
-      'A partial number is enough: “8169” brings up every matching payer.';
+  String get facturationPayerSearchPhoneHint => 'A partial number is enough: “8169” brings up every matching payer.';
 
   @override
-  String get facturationPayerSearchIdentityHint =>
-      'A single word is enough — last, middle or first name. Accents are ignored.';
+  String get facturationPayerSearchIdentityHint => 'A single word is enough — last, middle or first name. Accents are ignored.';
 
   @override
   String get facturationPayerSearchAction => 'Search';
 
   @override
-  String get facturationPayerSearchSuggestionsTitle =>
-      'Already known for this student';
+  String get facturationPayerSearchSuggestionsTitle => 'Already known for this student';
 
   @override
   String get facturationPayerSearchResultsTitle => 'Results';
 
   @override
-  String get facturationPayerSearchResultsPlaceholder =>
-      'Matching payers will appear here.';
+  String get facturationPayerSearchResultsPlaceholder => 'Matching payers will appear here.';
 
   @override
   String get facturationPayerSearchEmptyTitle => 'No payer found';
 
   @override
-  String get facturationPayerSearchEmptyDescription =>
-      'No payer matches these criteria. Check what you typed, or close this window to enter the payer by hand.';
+  String get facturationPayerSearchEmptyDescription => 'No payer matches these criteria. Check what you typed, or close this window to enter the payer by hand.';
 
   @override
   String get facturationPayerSearchErrorRetry => 'Retry';
 
   @override
-  String get facturationPayerSearchOriginGuardian =>
-      'Student\'s guardian — has never paid yet';
+  String get facturationPayerSearchOriginGuardian => 'Student\'s guardian — has never paid yet';
 
   @override
   String facturationPayerSearchPaymentCount(int count) {
@@ -5714,8 +5374,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationCreatePaymentDetailsSectionTitle => 'Payment details';
 
   @override
-  String get facturationCreatePaymentDetailsSectionSubtitle =>
-      'Enter the received amount, currency and payment date.';
+  String get facturationCreatePaymentDetailsSectionSubtitle => 'Enter the received amount, currency and payment date.';
 
   @override
   String get facturationCreatePaymentReceivedAmountLabel => 'Amount received';
@@ -5727,34 +5386,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationCreatePaymentCurrencyLabel => 'Currency';
 
   @override
-  String get facturationCreatePaymentCurrencyReadOnlyHint =>
-      'Multiple currencies detected: read-only value.';
+  String get facturationCreatePaymentCurrencyReadOnlyHint => 'Multiple currencies detected: read-only value.';
 
   @override
-  String get facturationCreatePaymentCurrencyUnavailable =>
-      'Currency unavailable';
+  String get facturationCreatePaymentCurrencyUnavailable => 'Currency unavailable';
 
   @override
   String get facturationCreatePaymentDateLabel => 'Payment date';
 
   @override
-  String get facturationCreatePaymentAllocationSectionTitle =>
-      'Payment allocations';
+  String get facturationCreatePaymentAllocationSectionTitle => 'Payment allocations';
 
   @override
-  String get facturationCreatePaymentAllocationSectionSubtitle =>
-      'Associate an amount to one or more student charges.';
+  String get facturationCreatePaymentAllocationSectionSubtitle => 'Associate an amount to one or more student charges.';
 
   @override
   String get facturationCreatePaymentAddAllocationLabel => 'Add allocation';
 
   @override
-  String get facturationCreatePaymentAllChargesPaid =>
-      'All student charges are already paid.';
+  String get facturationCreatePaymentAllChargesPaid => 'All student charges are already paid.';
 
   @override
-  String get facturationCreatePaymentChargesUnavailable =>
-      'No charges available. Go back to the list and try again.';
+  String get facturationCreatePaymentChargesUnavailable => 'No charges available. Go back to the list and try again.';
 
   @override
   String get facturationCollectPreflightMessage => 'Checking recent payments…';
@@ -5772,16 +5425,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationCreatePaymentAmountRequired => 'Amount is required';
 
   @override
-  String get facturationCreatePaymentAmountInvalid =>
-      'Please enter a valid number';
+  String get facturationCreatePaymentAmountInvalid => 'Please enter a valid number';
 
   @override
-  String get facturationCreatePaymentAmountExceedsRemaining =>
-      'Amount cannot exceed remaining balance';
+  String get facturationCreatePaymentAmountExceedsRemaining => 'Amount cannot exceed remaining balance';
 
   @override
-  String get facturationCreatePaymentAmountMustBePositive =>
-      'Amount must be greater than zero';
+  String get facturationCreatePaymentAmountMustBePositive => 'Amount must be greater than zero';
 
   @override
   String get facturationCreatePaymentBeforeLabel => 'Before payment';
@@ -5790,13 +5440,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationCreatePaymentAfterLabel => 'After payment';
 
   @override
-  String get facturationCreatePaymentRemoveAllocationConfirmTitle =>
-      'Confirm removal';
+  String get facturationCreatePaymentRemoveAllocationConfirmTitle => 'Confirm removal';
 
   @override
-  String facturationCreatePaymentRemoveAllocationConfirmMessage(
-    int allocationIndex,
-  ) {
+  String facturationCreatePaymentRemoveAllocationConfirmMessage(int allocationIndex) {
     return 'Do you really want to remove allocation #$allocationIndex? This action cannot be undone.';
   }
 
@@ -5807,15 +5454,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationCreatePaymentSubmitLabel => 'Validate payment';
 
   @override
-  String get facturationCreatePaymentNoAllocations =>
-      'Add at least one allocation to validate the payment.';
+  String get facturationCreatePaymentNoAllocations => 'Add at least one allocation to validate the payment.';
 
   @override
   String get facturationCreatePaymentConfirmTitle => 'Confirm payment';
 
   @override
-  String get facturationCreatePaymentConfirmMessage =>
-      'This operation is irreversible. Do you confirm recording this payment?';
+  String get facturationCreatePaymentConfirmMessage => 'This operation is irreversible. Do you confirm recording this payment?';
 
   @override
   String get facturationCreatePaymentConfirmCancel => 'Cancel';
@@ -5824,12 +5469,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationCreatePaymentConfirmValidate => 'Confirm';
 
   @override
-  String get facturationCreatePaymentCloseConfirmTitle =>
-      'Close this collection?';
+  String get facturationCreatePaymentCloseConfirmTitle => 'Close this collection?';
 
   @override
-  String get facturationCreatePaymentCloseConfirmMessage =>
-      'The information you entered will be lost if you close now.';
+  String get facturationCreatePaymentCloseConfirmMessage => 'The information you entered will be lost if you close now.';
 
   @override
   String get facturationCreatePaymentCloseConfirmAction => 'Close';
@@ -5838,8 +5481,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationCreatePaymentCloseConfirmCancel => 'Keep editing';
 
   @override
-  String get facturationCreatePaymentSuccessMessage =>
-      'Payment successfully recorded.';
+  String get facturationCreatePaymentSuccessMessage => 'Payment successfully recorded.';
 
   @override
   String get facturationCreatePaymentExpectedLabel => 'Expected';
@@ -5865,8 +5507,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationCreatePaymentPayAllAction => 'Pay all';
 
   @override
-  String get facturationCreatePaymentDistributionTrackerIdle =>
-      'Enter at least one allocation to compute total payments.';
+  String get facturationCreatePaymentDistributionTrackerIdle => 'Enter at least one allocation to compute total payments.';
 
   @override
   String facturationCreatePaymentFooterTotalPayments(String allocatedAmount) {
@@ -5874,55 +5515,43 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get facturationCreatePaymentNetworkError =>
-      'Check your connection and try again.';
+  String get facturationCreatePaymentNetworkError => 'Check your connection and try again.';
 
   @override
-  String get facturationCreatePaymentNotFoundError =>
-      'The requested resource was not found.';
+  String get facturationCreatePaymentNotFoundError => 'The requested resource was not found.';
 
   @override
-  String get facturationCreatePaymentValidationError =>
-      'Submitted data is invalid. Please review the form.';
+  String get facturationCreatePaymentValidationError => 'Submitted data is invalid. Please review the form.';
 
   @override
-  String get facturationCreatePaymentUnauthorizedError =>
-      'You are not authorized to perform this operation.';
+  String get facturationCreatePaymentUnauthorizedError => 'You are not authorized to perform this operation.';
 
   @override
-  String get facturationCreatePaymentInvalidCredentialsError =>
-      'Your credentials do not allow recording this payment.';
+  String get facturationCreatePaymentInvalidCredentialsError => 'Your credentials do not allow recording this payment.';
 
   @override
-  String get facturationCreatePaymentServerError =>
-      'Server is unavailable. Please try again later.';
+  String get facturationCreatePaymentServerError => 'Server is unavailable. Please try again later.';
 
   @override
-  String get facturationCreatePaymentStorageError =>
-      'A storage error occurred.';
+  String get facturationCreatePaymentStorageError => 'A storage error occurred.';
 
   @override
-  String get facturationCreatePaymentAuthError =>
-      'An authentication error occurred.';
+  String get facturationCreatePaymentAuthError => 'An authentication error occurred.';
 
   @override
-  String get facturationCreatePaymentUnknownError =>
-      'An unexpected error occurred.';
+  String get facturationCreatePaymentUnknownError => 'An unexpected error occurred.';
 
   @override
-  String get facturationCreatePaymentNoChargesAvailable =>
-      'No unpaid charges available for this student.';
+  String get facturationCreatePaymentNoChargesAvailable => 'No unpaid charges available for this student.';
 
   @override
   String get facturationCreatePaymentChargesToSettleTitle => 'Fees to settle';
 
   @override
-  String get facturationCreatePaymentChargesToSettleSubtitle =>
-      'Check the fees to settle and adjust the amounts.';
+  String get facturationCreatePaymentChargesToSettleSubtitle => 'Check the fees to settle and adjust the amounts.';
 
   @override
-  String get facturationCreatePaymentAllFeesSettled =>
-      'All fees are already settled.';
+  String get facturationCreatePaymentAllFeesSettled => 'All fees are already settled.';
 
   @override
   String facturationCreatePaymentChargeDue(String amount) {
@@ -5951,8 +5580,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finFeesTitle => 'Fees and schedules';
 
   @override
-  String get finFeesSubtitle =>
-      'What a class costs over the year, and when each instalment is due.';
+  String get finFeesSubtitle => 'What a class costs over the year, and when each instalment is due.';
 
   @override
   String get finFeesViewByClass => 'By class';
@@ -5964,8 +5592,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finFeesViewsA11y => 'Fee schedule view';
 
   @override
-  String get finFeesGridIntro =>
-      'Every class of the school and its fees. Tap an amount to edit it, an empty cell to add the fee to the class.';
+  String get finFeesGridIntro => 'Every class of the school and its fees. Tap an amount to edit it, an empty cell to add the fee to the class.';
 
   @override
   String get finFeesPrintClass => 'Print for parents';
@@ -5983,16 +5610,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finFeesClass => 'Class';
 
   @override
-  String get finFeesNeedsNetwork =>
-      'Network required: the fee schedule is saved online.';
+  String get finFeesNeedsNetwork => 'Network required: the fee schedule is saved online.';
 
   @override
-  String get finFeesPrintNeedsNetwork =>
-      'Network required: the document is composed by the server.';
+  String get finFeesPrintNeedsNetwork => 'Network required: the document is composed by the server.';
 
   @override
-  String get finFeesOfflineNote =>
-      'Offline: last known fee schedule. Editing and printing need the network.';
+  String get finFeesOfflineNote => 'Offline: last known fee schedule. Editing and printing need the network.';
 
   @override
   String get finFeesMarkerTotal => 'Year total';
@@ -6051,8 +5675,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get finFeesPanelSubtitle =>
-      'Each fee and how it splits into instalments';
+  String get finFeesPanelSubtitle => 'Each fee and how it splits into instalments';
 
   @override
   String get finFeesCurrencyUsd => 'dollars';
@@ -6149,8 +5772,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get finFeesCompareSubtitle =>
-      'Total of each fee per class; tap a class to show it';
+  String get finFeesCompareSubtitle => 'Total of each fee per class; tap a class to show it';
 
   @override
   String get finFeesCompareFee => 'Fee';
@@ -6313,8 +5935,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finFeesEditorClassesHint => 'Choose one or more classes';
 
   @override
-  String get finFeesEditorCycleHint =>
-      'Switch cycle to add classes from another cycle: the selection is kept.';
+  String get finFeesEditorCycleHint => 'Switch cycle to add classes from another cycle: the selection is kept.';
 
   @override
   String finFeesEditorRemoveLevel(String level) {
@@ -6325,8 +5946,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finFeesEditorScope => 'Apply the change to';
 
   @override
-  String get finFeesEditorScopeIdentity =>
-      'The name, category and currency apply to every class with this fee; this choice only sets the schedule.';
+  String get finFeesEditorScopeIdentity => 'The name, category and currency apply to every class with this fee; this choice only sets the schedule.';
 
   @override
   String finFeesEditorScopeLevel(String level) {
@@ -6339,16 +5959,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get finFeesEditorRetro =>
-      'The change also applies to pupils already enrolled: their amounts change.';
+  String get finFeesEditorRetro => 'The change also applies to pupils already enrolled: their amounts change.';
 
   @override
-  String get finFeesEditorRetroNew =>
-      'Pupils already enrolled in the chosen levels will be billed this fee as soon as it is saved.';
+  String get finFeesEditorRetroNew => 'Pupils already enrolled in the chosen levels will be billed this fee as soon as it is saved.';
 
   @override
-  String get finFeesEditorRetroLower =>
-      'An amount goes down: any overpayment moves to the next open instalment in the same currency, otherwise it becomes a refund to make.';
+  String get finFeesEditorRetroLower => 'An amount goes down: any overpayment moves to the next open instalment in the same currency, otherwise it becomes a refund to make.';
 
   @override
   String get finFeesEditorDelete => 'Delete this fee';
@@ -6359,12 +5976,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get finFeesEditorDeleteMessage =>
-      'Payments already received for this fee stay in the till.';
+  String get finFeesEditorDeleteMessage => 'Payments already received for this fee stay in the till.';
 
   @override
-  String get finFeesEditorDeleteRetro =>
-      'Unpaid instalments are removed from pupils; a part payment moves to the next open instalment in the same currency, otherwise it becomes a refund to make.';
+  String get finFeesEditorDeleteRetro => 'Unpaid instalments are removed from pupils; a part payment moves to the next open instalment in the same currency, otherwise it becomes a refund to make.';
 
   @override
   String get finFeesEditorKeep => 'Keep the fee';
@@ -6416,48 +6031,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finFeesErrLevels => 'Choose at least one level.';
 
   @override
-  String get finFeesErrCurrencyLocked =>
-      'This fee has already been billed: its currency can no longer change.';
+  String get finFeesErrCurrencyLocked => 'This fee has already been billed: its currency can no longer change.';
 
   @override
-  String get finFeesErrCodeLocked =>
-      'This fee has already been billed: its category can no longer change.';
+  String get finFeesErrCodeLocked => 'This fee has already been billed: its category can no longer change.';
 
   @override
-  String get finFeesErrRanks =>
-      'Installments must be numbered from 1 to the last one, with no gap or duplicate.';
+  String get finFeesErrRanks => 'Installments must be numbered from 1 to the last one, with no gap or duplicate.';
 
   @override
-  String get finFeesErrYearRequired =>
-      'The fee\'s school year is missing. Close the window, then try again.';
+  String get finFeesErrYearRequired => 'The fee\'s school year is missing. Close the window, then try again.';
 
   @override
-  String get finFeesErrUnknownLevel =>
-      'One of the chosen classes no longer exists on the server. Sync, then try again.';
+  String get finFeesErrUnknownLevel => 'One of the chosen classes no longer exists on the server. Sync, then try again.';
 
   @override
-  String get finFeesErrDuplicateLevel =>
-      'A class is chosen twice. Remove the duplicate.';
+  String get finFeesErrDuplicateLevel => 'A class is chosen twice. Remove the duplicate.';
 
   @override
-  String get finFeesErrNetwork =>
-      'No network: your entry is kept. Try again once connected.';
+  String get finFeesErrNetwork => 'No network: your entry is kept. Try again once connected.';
 
   @override
-  String get finFeesErrForbidden =>
-      'Your account cannot change the fee schedule.';
+  String get finFeesErrForbidden => 'Your account cannot change the fee schedule.';
 
   @override
-  String get finFeesErrSession =>
-      'Your session has expired: sign in again. Your entry is kept.';
+  String get finFeesErrSession => 'Your session has expired: sign in again. Your entry is kept.';
 
   @override
-  String get finFeesErrNotFound =>
-      'This fee no longer exists on the server. Close the window to reload the schedule.';
+  String get finFeesErrNotFound => 'This fee no longer exists on the server. Close the window to reload the schedule.';
 
   @override
-  String get finFeesErrServer =>
-      'The server could not save. Your entry is kept.';
+  String get finFeesErrServer => 'The server could not save. Your entry is kept.';
 
   @override
   String finFeesErrIncident(String code) {
@@ -6480,8 +6084,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get finFeesArchived =>
-      'Already billed: it is archived and its unpaid instalments are removed from pupils.';
+  String get finFeesArchived => 'Already billed: it is archived and its unpaid instalments are removed from pupils.';
 
   @override
   String finFeesTouched(int count) {
@@ -6522,22 +6125,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finFeesLoadErrorTitle => 'Fee schedule unreadable';
 
   @override
-  String get finFeesLoadErrorMessage =>
-      'The fee schedule stored on the tablet could not be read.';
+  String get finFeesLoadErrorMessage => 'The fee schedule stored on the tablet could not be read.';
 
   @override
   String get finFeesNetworkTitle => 'Fee schedule unavailable offline';
 
   @override
-  String get finFeesNetworkMessage =>
-      'Connect the tablet once to download the fee schedule.';
+  String get finFeesNetworkMessage => 'Connect the tablet once to download the fee schedule.';
 
   @override
   String get finFeesForbiddenTitle => 'Access denied';
 
   @override
-  String get finFeesForbiddenMessage =>
-      'Your account cannot view the fee schedule. Contact the administrator.';
+  String get finFeesForbiddenMessage => 'Your account cannot view the fee schedule. Contact the administrator.';
 
   @override
   String get finFeesSessionTitle => 'Session expired';
@@ -6568,18 +6168,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finFeesPrintFailed => 'The server could not compose the document.';
 
   @override
-  String get finFeesPrintForbidden =>
-      'Your account cannot print this document.';
+  String get finFeesPrintForbidden => 'Your account cannot print this document.';
 
   @override
-  String get finFeesPrintBusy =>
-      'The server is already rendering a long document: try again in a moment.';
+  String get finFeesPrintBusy => 'The server is already rendering a long document: try again in a moment.';
 
   @override
   String finFeesLongDay(DateTime day) {
-    final intl.DateFormat dayDateFormat = intl.DateFormat.yMMMMEEEEd(
-      localeName,
-    );
+    final intl.DateFormat dayDateFormat = intl.DateFormat.yMMMMEEEEd(localeName);
     final String dayString = dayDateFormat.format(day);
 
     return '$dayString';
@@ -6605,8 +6201,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationCreatePaymentTenderCurrency => 'Parent pays in';
 
   @override
-  String get facturationCreatePaymentTenderAmountLabel =>
-      'Received at the counter';
+  String get facturationCreatePaymentTenderAmountLabel => 'Received at the counter';
 
   @override
   String facturationCreatePaymentChangeDue(String amount) {
@@ -6631,8 +6226,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationCreatePaymentGroupAmountLabel => 'Amount settled';
 
   @override
-  String get facturationCreatePaymentGroupAmountHint =>
-      'What the parent is paying on this fee';
+  String get facturationCreatePaymentGroupAmountHint => 'What the parent is paying on this fee';
 
   @override
   String facturationCreatePaymentGroupVentilation(String detail) {
@@ -6640,10 +6234,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String facturationCreatePaymentGroupVentilationItem(
-    String label,
-    String amount,
-  ) {
+  String facturationCreatePaymentGroupVentilationItem(String label, String amount) {
     return '$label $amount';
   }
 
@@ -6679,8 +6270,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exchangeRateSettingsTitle => 'Counter exchange rate';
 
   @override
-  String get exchangeRateSettingsSubtitle =>
-      'The rate offered to the cashier when a parent pays in another currency. Each save adds a step: payments already taken keep theirs.';
+  String get exchangeRateSettingsSubtitle => 'The rate offered to the cashier when a parent pays in another currency. Each save adds a step: payments already taken keep theirs.';
 
   @override
   String get exchangeRateSettingsFromLabel => '1 unit of';
@@ -6698,8 +6288,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exchangeRateSettingsSaved => 'Rate saved.';
 
   @override
-  String get exchangeRateSettingsNone =>
-      'No rate set: at the counter, each fee is paid in its own currency.';
+  String get exchangeRateSettingsNone => 'No rate set: at the counter, each fee is paid in its own currency.';
 
   @override
   String exchangeRateSettingsCurrent(String base, String value, String quote) {
@@ -6742,8 +6331,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get facturationSettlementNoRate =>
-      'No rate set: each fee is paid in its own currency.';
+  String get facturationSettlementNoRate => 'No rate set: each fee is paid in its own currency.';
 
   @override
   String facturationSettlementDerived(String amount) {
@@ -6769,19 +6357,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String facturationCreatePaymentConfirmSentence(
-    String amount,
-    String student,
-    String payer,
-  ) {
+  String facturationCreatePaymentConfirmSentence(String amount, String student, String payer) {
     return 'You are about to collect $amount for $student, paid by $payer.';
   }
 
   @override
-  String facturationCreatePaymentConfirmSentenceNoPayer(
-    String amount,
-    String student,
-  ) {
+  String facturationCreatePaymentConfirmSentenceNoPayer(String amount, String student) {
     return 'You are about to collect $amount for $student.';
   }
 
@@ -6829,8 +6410,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get attendanceHeroTitle => 'Attendance';
 
   @override
-  String get attendanceHeroSubtitle =>
-      'View class attendance by date for reliable daily tracking.';
+  String get attendanceHeroSubtitle => 'View class attendance by date for reliable daily tracking.';
 
   @override
   String get attendanceHeroChipClass => 'Class-based search';
@@ -6842,8 +6422,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get attendanceEmptyStudentsTitle => 'No students in this class';
 
   @override
-  String get attendanceEmptyStudentsDescription =>
-      'This class has no students yet. Add students from Class placement to take attendance.';
+  String get attendanceEmptyStudentsDescription => 'This class has no students yet. Add students from Class placement to take attendance.';
 
   @override
   String get attendanceEmptyOpenComposition => 'Open Class placement';
@@ -6864,29 +6443,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get attendanceErrorNetworkTitle => 'No connection';
 
   @override
-  String get attendanceErrorNetworkMessage =>
-      'You appear to be offline. Check your internet connection, then try again.';
+  String get attendanceErrorNetworkMessage => 'You appear to be offline. Check your internet connection, then try again.';
 
   @override
   String get attendanceErrorUnauthorizedTitle => 'Session expired';
 
   @override
-  String get attendanceErrorUnauthorizedMessage =>
-      'Your session has expired. Sign in again to resume attendance.';
+  String get attendanceErrorUnauthorizedMessage => 'Your session has expired. Sign in again to resume attendance.';
 
   @override
   String get attendanceErrorForbiddenTitle => 'Access denied';
 
   @override
-  String get attendanceErrorForbiddenMessage =>
-      'You do not have the required permissions to view this class\'s attendance.';
+  String get attendanceErrorForbiddenMessage => 'You do not have the required permissions to view this class\'s attendance.';
 
   @override
   String get attendanceErrorServerTitle => 'Server error';
 
   @override
-  String get attendanceErrorServerMessage =>
-      'Something went wrong on our end. Try again in a moment.';
+  String get attendanceErrorServerMessage => 'Something went wrong on our end. Try again in a moment.';
 
   @override
   String attendanceErrorIncidentCode(String code) {
@@ -6897,8 +6472,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get attendanceErrorUnknownTitle => 'Unable to load';
 
   @override
-  String get attendanceErrorUnknownMessage =>
-      'An unexpected error occurred while loading attendance.';
+  String get attendanceErrorUnknownMessage => 'An unexpected error occurred while loading attendance.';
 
   @override
   String get absenceReasonSickness => 'Sickness';
@@ -6937,12 +6511,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get absenceReasonUnsupported => 'Unrecognised reason';
 
   @override
-  String get bootstrapContextUnavailableTitle =>
-      'Enrollment context unavailable';
+  String get bootstrapContextUnavailableTitle => 'Enrollment context unavailable';
 
   @override
-  String get bootstrapContextUnavailableMessage =>
-      'Bootstrap data (academic year / school) is missing. Please sign out and sign in again to reload the configuration.';
+  String get bootstrapContextUnavailableMessage => 'Bootstrap data (academic year / school) is missing. Please sign out and sign in again to reload the configuration.';
 
   @override
   String get signOutAction => 'Sign out';
@@ -6960,12 +6532,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get disciplinaryHeroChipCases => 'Disciplinary cases';
 
   @override
-  String get disciplinaryDetailContextErrorTitle =>
-      'Detail context unavailable';
+  String get disciplinaryDetailContextErrorTitle => 'Detail context unavailable';
 
   @override
-  String get disciplinaryDetailContextErrorMessage =>
-      'Required context for this detail view is missing. Go back to the list and open the detail again.';
+  String get disciplinaryDetailContextErrorMessage => 'Required context for this detail view is missing. Go back to the list and open the detail again.';
 
   @override
   String get disciplinaryTabCasesLabel => 'Disciplinary cases';
@@ -7023,9 +6593,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String presenceAbsenceDate(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMEEEEd(
-      localeName,
-    );
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMEEEEd(localeName);
     final String dateString = dateDateFormat.format(date);
 
     return '$dateString';
@@ -7056,8 +6624,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get presenceEmptyTitle => 'No school days';
 
   @override
-  String get presenceEmptyMessage =>
-      'No school days on this period. Pick another period to view attendance.';
+  String get presenceEmptyMessage => 'No school days on this period. Pick another period to view attendance.';
 
   @override
   String presenceRangeYear(String name) {
@@ -7084,8 +6651,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get presenceOfflineSyncPendingTitle => 'Sync in progress';
 
   @override
-  String get presenceOfflineSyncPendingMessage =>
-      'Local attendance data isn\'t complete enough yet to compute a reliable statistic. Try again in a moment.';
+  String get presenceOfflineSyncPendingMessage => 'Local attendance data isn\'t complete enough yet to compute a reliable statistic. Try again in a moment.';
 
   @override
   String get disciplinaryUnknownValue => '-';
@@ -7094,8 +6660,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get disciplinaryCaseCreateAction => 'New case';
 
   @override
-  String get disciplinaryCaseCreateCtaSubtitle =>
-      'Document a new disciplinary incident for this student.';
+  String get disciplinaryCaseCreateCtaSubtitle => 'Document a new disciplinary incident for this student.';
 
   @override
   String disciplinaryCasesSummary(int total, int open) {
@@ -7121,8 +6686,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get disciplinaryCasesLoadingMessage => 'Loading disciplinary cases...';
 
   @override
-  String get disciplinaryCasesEmptyMessage =>
-      'No disciplinary cases for this student.';
+  String get disciplinaryCasesEmptyMessage => 'No disciplinary cases for this student.';
 
   @override
   String get disciplinaryCaseViewDialogTitle => 'Disciplinary case detail';
@@ -7140,12 +6704,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get disciplinaryCaseViewDialogContentField => 'Content';
 
   @override
-  String get disciplinaryCaseViewDialogLoadingMessage =>
-      'Loading case detail...';
+  String get disciplinaryCaseViewDialogLoadingMessage => 'Loading case detail...';
 
   @override
-  String get disciplinaryCaseViewDialogErrorMessage =>
-      'Unable to load case detail';
+  String get disciplinaryCaseViewDialogErrorMessage => 'Unable to load case detail';
 
   @override
   String get disciplinaryCaseCreateDialogTitle => 'Create disciplinary case';
@@ -7154,15 +6716,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get disciplinaryCaseCreateDialogTitleField => 'Case title';
 
   @override
-  String get disciplinaryCaseCreateDialogTitleHint =>
-      'Give a brief case description';
+  String get disciplinaryCaseCreateDialogTitleHint => 'Give a brief case description';
 
   @override
   String get disciplinaryCaseCreateDialogContentField => 'Content';
 
   @override
-  String get disciplinaryCaseCreateDialogContentHint =>
-      'Disciplinary case details';
+  String get disciplinaryCaseCreateDialogContentHint => 'Disciplinary case details';
 
   @override
   String get disciplinaryCaseCreateDialogCaseDateField => 'Case date';
@@ -7177,16 +6737,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get disciplinaryCaseCreateDialogCreatingMessage => 'Creating...';
 
   @override
-  String get disciplinaryCaseCreateDialogSuccessMessage =>
-      'Disciplinary case created successfully.';
+  String get disciplinaryCaseCreateDialogSuccessMessage => 'Disciplinary case created successfully.';
 
   @override
-  String get disciplinaryCaseCreateDialogRequiredFieldError =>
-      'This field is required.';
+  String get disciplinaryCaseCreateDialogRequiredFieldError => 'This field is required.';
 
   @override
-  String get disciplinaryCasesNetworkError =>
-      'Check your internet connection and try again.';
+  String get disciplinaryCasesNetworkError => 'Check your internet connection and try again.';
 
   @override
   String get disciplinaryCasesNotFound => 'No disciplinary cases found.';
@@ -7195,23 +6752,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get disciplinaryCasesValidationError => 'Requested data is invalid.';
 
   @override
-  String get disciplinaryCasesUnauthorizedError =>
-      'You are not authorized to access these cases.';
+  String get disciplinaryCasesUnauthorizedError => 'You are not authorized to access these cases.';
 
   @override
-  String get disciplinaryCasesInvalidCredentialsError =>
-      'Your credentials do not allow access to cases.';
+  String get disciplinaryCasesInvalidCredentialsError => 'Your credentials do not allow access to cases.';
 
   @override
-  String get disciplinaryCasesServerError =>
-      'Server is unavailable. Please try again later.';
+  String get disciplinaryCasesServerError => 'Server is unavailable. Please try again later.';
 
   @override
   String get disciplinaryCasesStorageError => 'A local storage error occurred.';
 
   @override
-  String get disciplinaryCasesAuthError =>
-      'An authentication error prevents loading cases.';
+  String get disciplinaryCasesAuthError => 'An authentication error prevents loading cases.';
 
   @override
   String get disciplinaryCasesUnknownError => 'An unexpected error occurred.';
@@ -7402,8 +6955,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get disciplinaryCasesEmptyTitle => 'No discipline case';
 
   @override
-  String get disciplinaryCasesEmptyDescription =>
-      'No incident recorded for this student. All good.';
+  String get disciplinaryCasesEmptyDescription => 'No incident recorded for this student. All good.';
 
   @override
   String get disciplinaryFieldCategory => 'Category';
@@ -7418,8 +6970,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get disciplinaryStatusAtCreationLabel => 'Status at creation';
 
   @override
-  String get disciplinaryStatusAtCreationHint =>
-      'The case will be created as Open. You will then advance it from the record.';
+  String get disciplinaryStatusAtCreationHint => 'The case will be created as Open. You will then advance it from the record.';
 
   @override
   String get disciplinaryErrorNetworkTitle => 'No connection';
@@ -7536,15 +7087,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncRowPending => 'Waiting to be synced';
 
   @override
-  String get syncRowError =>
-      'Rejected by the server — will not retry on its own';
+  String get syncRowError => 'Rejected by the server — will not retry on its own';
 
   @override
   String get syncErrorsTitle => 'Failed writes';
 
   @override
-  String get syncErrorsSubtitle =>
-      'These records were rejected by the server. They will not be sent again on their own.';
+  String get syncErrorsSubtitle => 'These records were rejected by the server. They will not be sent again on their own.';
 
   @override
   String get syncErrorsRetry => 'Retry';
@@ -7556,19 +7105,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncErrorsEmptyLabel => 'No failed writes';
 
   @override
-  String get syncErrorsEmptyDescription =>
-      'Everything entered has been sent or is waiting its turn.';
+  String get syncErrorsEmptyDescription => 'Everything entered has been sent or is waiting its turn.';
 
   @override
   String get syncErrorsLoadFailedTitle => 'List unavailable';
 
   @override
-  String get syncErrorsLoadFailedMessage =>
-      'Could not read the local send queue.';
+  String get syncErrorsLoadFailedMessage => 'Could not read the local send queue.';
 
   @override
-  String get syncErrorsNotReplayable =>
-      'This attendance record cannot be resent as is: the absence list may have changed since. Reopen the day and validate it again.';
+  String get syncErrorsNotReplayable => 'This attendance record cannot be resent as is: the absence list may have changed since. Reopen the day and validate it again.';
 
   @override
   String get syncErrorsClose => 'Close';
@@ -7584,8 +7130,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get syncHeldAwaitingPermission =>
-      'A permission was withdrawn from this account: the write is kept and will be sent once it is restored.';
+  String get syncHeldAwaitingPermission => 'A permission was withdrawn from this account: the write is kept and will be sent once it is restored.';
 
   @override
   String get syncAggregateEnrollment => 'Enrollment';
@@ -7627,8 +7172,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clsRepTitle => 'Class placement';
 
   @override
-  String get clsRepIntro =>
-      'On enrolment, a student joins a level. Here you place each level\'s students in its classes, balancing girls and boys.';
+  String get clsRepIntro => 'On enrolment, a student joins a level. Here you place each level\'s students in its classes, balancing girls and boys.';
 
   @override
   String clsRepCriterionYear(String year) {
@@ -7674,12 +7218,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clsRepLevels => 'Levels';
 
   @override
-  String get clsRepLevelsHint =>
-      'Tap a level to place its students or adjust its classes';
+  String get clsRepLevelsHint => 'Tap a level to place its students or adjust its classes';
 
   @override
-  String get clsRepLevelsOwnHint =>
-      'You see your classes: the ones you teach and the ones you are homeroom teacher of';
+  String get clsRepLevelsOwnHint => 'You see your classes: the ones you teach and the ones you are homeroom teacher of';
 
   @override
   String get clsRepLevelsReadHint => 'Tap a level to see its classes';
@@ -7841,28 +7383,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clsRepBack => 'Back to levels';
 
   @override
-  String get clsRepPhraseToDistribute =>
-      'These students are enrolled in the level but not yet in a class.';
+  String get clsRepPhraseToDistribute => 'These students are enrolled in the level but not yet in a class.';
 
   @override
-  String get clsRepPhraseDrag =>
-      'Drag a student from one class to another, or use the transfer button.';
+  String get clsRepPhraseDrag => 'Drag a student from one class to another, or use the transfer button.';
 
   @override
-  String get clsRepPhraseButton =>
-      'Use the transfer button to move a student to another class.';
+  String get clsRepPhraseButton => 'Use the transfer button to move a student to another class.';
 
   @override
-  String get clsRepPhraseSingle =>
-      'This level has only one class: every enrolled student is placed in it automatically.';
+  String get clsRepPhraseSingle => 'This level has only one class: every enrolled student is placed in it automatically.';
 
   @override
-  String get clsRepPhraseSingleTray =>
-      'This level has only one class. Some enrolled students are not placed in it yet.';
+  String get clsRepPhraseSingleTray => 'This level has only one class. Some enrolled students are not placed in it yet.';
 
   @override
-  String get clsRepPhraseNoClass =>
-      'Students are enrolled, but no class is open for this level.';
+  String get clsRepPhraseNoClass => 'Students are enrolled, but no class is open for this level.';
 
   @override
   String get clsRepTileStudents => 'Students';
@@ -7948,8 +7484,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get clsRepToPlaceText =>
-      'Each class will get as many girls and boys as possible. You will see the result before applying it.';
+  String get clsRepToPlaceText => 'Each class will get as many girls and boys as possible. You will see the result before applying it.';
 
   @override
   String clsRepApprox(int n) {
@@ -7986,12 +7521,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get clsRepPlanChanged =>
-      'The level\'s students have changed: this has been recomputed. Check it before applying.';
+  String get clsRepPlanChanged => 'The level\'s students have changed: this has been recomputed. Check it before applying.';
 
   @override
-  String get clsRepPlanClosed =>
-      'The level\'s students have changed: this no longer applies. Nothing was saved.';
+  String get clsRepPlanClosed => 'The level\'s students have changed: this no longer applies. Nothing was saved.';
 
   @override
   String get clsRepCancel => 'Cancel';
@@ -8045,8 +7578,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get clsRepTransferSuspended =>
-      'A suspended student cannot change class. Reactivate them first.';
+  String get clsRepTransferSuspended => 'A suspended student cannot change class. Reactivate them first.';
 
   @override
   String get clsRepSuspend => 'Suspend temporarily';
@@ -8101,8 +7633,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get clsRepPlaceIn =>
-      'Choose the class. The effect on each class\'s balance is shown.';
+  String get clsRepPlaceIn => 'Choose the class. The effect on each class\'s balance is shown.';
 
   @override
   String get clsRepRecommended => 'Recommended';
@@ -8113,32 +7644,36 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String clsRepChoiceSemantics(
-    String name,
-    String before,
-    String after,
-    String recommended,
-  ) {
-    String _temp0 = intl.Intl.selectLogic(recommended, {
-      'yes': '. Recommended',
-      'other': '',
-    });
+  String clsRepChoiceSemantics(String name, String before, String after, String recommended) {
+    String _temp0 = intl.Intl.selectLogic(
+      recommended,
+      {
+        'yes': '. Recommended',
+        'other': '',
+      },
+    );
     return '$name, $before; after: $after$_temp0';
   }
 
   @override
   String clsRepTransferred(String gender, String student, String name) {
-    String _temp0 = intl.Intl.selectLogic(gender, {
-      'other': '$student moved to $name',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      gender,
+      {
+        'other': '$student moved to $name',
+      },
+    );
     return '$_temp0';
   }
 
   @override
   String clsRepPlaced(String gender, String student, String name) {
-    String _temp0 = intl.Intl.selectLogic(gender, {
-      'other': '$student placed in $name',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      gender,
+      {
+        'other': '$student placed in $name',
+      },
+    );
     return '$_temp0';
   }
 
@@ -8154,12 +7689,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get clsRepTrayText =>
-      'Enrolled after the placement. Drag them into a class or let Eteelo choose.';
+  String get clsRepTrayText => 'Enrolled after the placement. Drag them into a class or let Eteelo choose.';
 
   @override
-  String get clsRepTrayTextNarrow =>
-      'Enrolled after the placement. Place them one by one or let Eteelo choose.';
+  String get clsRepTrayTextNarrow => 'Enrolled after the placement. Place them one by one or let Eteelo choose.';
 
   @override
   String get clsRepTrayTextSingle => 'Not placed in the class yet.';
@@ -8201,15 +7734,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get clsRepRebalanceText =>
-      'Only these students change class; everyone else stays put. Students placed by hand are moved as a last resort.';
+  String get clsRepRebalanceText => 'Only these students change class; everyone else stays put. Students placed by hand are moved as a last resort.';
 
   @override
   String get clsRepRebalanceNone => 'Already at its best';
 
   @override
-  String get clsRepRebalanceNoneText =>
-      'No move can improve this level\'s girls / boys balance.';
+  String get clsRepRebalanceNoneText => 'No move can improve this level\'s girls / boys balance.';
 
   @override
   String clsRepRebalanceApply(int n) {
@@ -8248,8 +7779,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clsRepHistoryEmpty => 'No move yet.';
 
   @override
-  String get clsRepHistoryError =>
-      'The history could not be read on this device.';
+  String get clsRepHistoryError => 'The history could not be read on this device.';
 
   @override
   String clsRepHistoryDistribution(int students, int classes) {
@@ -8286,24 +7816,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String clsRepHistoryMeta(String date, String author) {
-    String _temp0 = intl.Intl.selectLogic(author, {
-      'none': '',
-      'other': ' · $author',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      author,
+      {
+        'none': '',
+        'other': ' · $author',
+      },
+    );
     return '$date$_temp0';
   }
 
   @override
   String clsRepHistoryAuthor(String name, String role) {
-    String _temp0 = intl.Intl.selectLogic(role, {
-      'none': '',
-      'DIRECTOR': ' (management)',
-      'SECRETARY': ' (secretary\'s office)',
-      'ACADEMIC_ADMIN': ' (academic office)',
-      'ACCOUNTANT': ' (accounting)',
-      'SUPER_ADMIN': ' (ETEELO team)',
-      'other': '',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      role,
+      {
+        'none': '',
+        'DIRECTOR': ' (management)',
+        'SECRETARY': ' (secretary\'s office)',
+        'ACADEMIC_ADMIN': ' (academic office)',
+        'ACCOUNTANT': ' (accounting)',
+        'SUPER_ADMIN': ' (ETEELO team)',
+        'other': '',
+      },
+    );
     return '$name$_temp0';
   }
 
@@ -8331,35 +7867,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String clsRepSkipReason(String code) {
-    String _temp0 = intl.Intl.selectLogic(code, {
-      'ALREADY_PLACED': 'already placed meanwhile',
-      'SUPERSEDED': 'a more recent move decided',
-      'MOVED_SINCE': 'changed class meanwhile',
-      'STUDENT_SUSPENDED': 'suspended',
-      'NOT_ENROLLED': 'enrolment cancelled or not confirmed yet',
-      'LEVEL_CHANGED': 'moved to another level',
-      'ALREADY_THERE': 'already in that class',
-      'ENROLLMENT_REFUSED': 'enrolment refused',
-      'other': 'the server did not move them',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'ALREADY_PLACED': 'already placed meanwhile',
+        'SUPERSEDED': 'a more recent move decided',
+        'MOVED_SINCE': 'changed class meanwhile',
+        'STUDENT_SUSPENDED': 'suspended',
+        'NOT_ENROLLED': 'enrolment cancelled or not confirmed yet',
+        'LEVEL_CHANGED': 'moved to another level',
+        'ALREADY_THERE': 'already in that class',
+        'ENROLLMENT_REFUSED': 'enrolment refused',
+        'other': 'the server did not move them',
+      },
+    );
     return '$_temp0';
   }
 
   @override
   String clsRepServerRefusal(String code) {
-    String _temp0 = intl.Intl.selectLogic(code, {
-      'MOVEMENT_ID_CONFLICT': 'this move was already saved with other content',
-      'UNKNOWN_CLASSROOM': 'one of the classes no longer exists',
-      'LEVEL_MISMATCH': 'one of the classes is not in this level',
-      'INVALID_MOVEMENT': 'the move is incomplete',
-      'TOO_MANY_MOVES': 'more than 500 students at once',
-      'MOVEMENT_ALREADY_REVERTED': 'it is already undone',
-      'MOVEMENT_NOT_REVERSIBLE': 'it cannot be undone',
-      'UNDO_TOO_LATE': 'more than 24 hours have passed',
-      'HTTP_403': 'your account does not have this right',
-      'ABANDONED': 'sending was abandoned',
-      'other': 'the server did not accept it',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'MOVEMENT_ID_CONFLICT': 'this move was already saved with other content',
+        'UNKNOWN_CLASSROOM': 'one of the classes no longer exists',
+        'LEVEL_MISMATCH': 'one of the classes is not in this level',
+        'INVALID_MOVEMENT': 'the move is incomplete',
+        'TOO_MANY_MOVES': 'more than 500 students at once',
+        'MOVEMENT_ALREADY_REVERTED': 'it is already undone',
+        'MOVEMENT_NOT_REVERSIBLE': 'it cannot be undone',
+        'UNDO_TOO_LATE': 'more than 24 hours have passed',
+        'HTTP_403': 'your account does not have this right',
+        'ABANDONED': 'sending was abandoned',
+        'other': 'the server did not accept it',
+      },
+    );
     return '$_temp0';
   }
 
@@ -8373,10 +7915,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other:
-          '$level: $n students stayed in the class the server had. See the level history.',
-      one:
-          '$level: 1 student stayed in the class the server had. See the level history.',
+      other: '$level: $n students stayed in the class the server had. See the level history.',
+      one: '$level: 1 student stayed in the class the server had. See the level history.',
     );
     return '$_temp0';
   }
@@ -8385,30 +7925,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clsRepLevelUnknown => 'A level';
 
   @override
-  String get clsRepRefusedTooMany =>
-      'A move holds 500 students at most. Nothing was saved.';
+  String get clsRepRefusedTooMany => 'A move holds 500 students at most. Nothing was saved.';
 
   @override
-  String get clsRepRefusedNotReversible =>
-      'This move is already undone, or cannot be.';
+  String get clsRepRefusedNotReversible => 'This move is already undone, or cannot be.';
 
   @override
-  String get clsRepRefusedTooLate =>
-      'More than 24 hours have passed: a placed student no longer goes back to « without a class ». Move them instead.';
+  String get clsRepRefusedTooLate => 'More than 24 hours have passed: a placed student no longer goes back to « without a class ». Move them instead.';
 
   @override
-  String get clsRepRefusedMovedSince =>
-      'Nothing to undo: these students have changed class again since.';
+  String get clsRepRefusedMovedSince => 'Nothing to undo: these students have changed class again since.';
 
   @override
   String clsRepVerdictEnrollmentRefused(String level, int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other:
-          '$level: $n students could not be placed: their enrolment was refused. Correct their files.',
-      one:
-          '$level: 1 student could not be placed: their enrolment was refused. Correct their file.',
+      other: '$level: $n students could not be placed: their enrolment was refused. Correct their files.',
+      one: '$level: 1 student could not be placed: their enrolment was refused. Correct their file.',
     );
     return '$_temp0';
   }
@@ -8436,24 +7970,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clsRepNoStudentTitle => 'No student in this level';
 
   @override
-  String get clsRepNoStudentText =>
-      'Students enrolled in this level will appear here, ready to be placed in its classes.';
+  String get clsRepNoStudentText => 'Students enrolled in this level will appear here, ready to be placed in its classes.';
 
   @override
-  String get clsRepRefusedNothingToMove =>
-      'These students already have a class. The page has just been updated.';
+  String get clsRepRefusedNothingToMove => 'These students already have a class. The page has just been updated.';
 
   @override
-  String get clsRepWriteFailed =>
-      'Nothing changed: the tablet could not save the move.';
+  String get clsRepWriteFailed => 'Nothing changed: the tablet could not save the move.';
 
   @override
-  String get clsRepNoSession =>
-      'Nothing changed: sign in again to save this move.';
+  String get clsRepNoSession => 'Nothing changed: sign in again to save this move.';
 
   @override
-  String get clsRepStudentMoved =>
-      'This student changed class meanwhile: nothing was modified.';
+  String get clsRepStudentMoved => 'This student changed class meanwhile: nothing was modified.';
 
   @override
   String clsRepUndone(int n) {
@@ -8478,53 +8007,43 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get clsRepDeniedAssign =>
-      'Your account does not allow placing students in classes.';
+  String get clsRepDeniedAssign => 'Your account does not allow placing students in classes.';
 
   @override
-  String get clsRepDeniedSuspend =>
-      'Your account does not allow suspending a student.';
+  String get clsRepDeniedSuspend => 'Your account does not allow suspending a student.';
 
   @override
-  String get clsRepDeniedReadOnly =>
-      'Read only: sign in online again to change classes.';
+  String get clsRepDeniedReadOnly => 'Read only: sign in online again to change classes.';
 
   @override
   String get clsRepNoClassTitle => 'No class for this level';
 
   @override
-  String get clsRepNoClassText =>
-      'Create its classes in Configuration: its students will then be placed here.';
+  String get clsRepNoClassText => 'Create its classes in Configuration: its students will then be placed here.';
 
   @override
   String get clsRepLevelGoneTitle => 'Level not found';
 
   @override
-  String get clsRepLevelGoneText =>
-      'This level is not in the displayed year, or has no students left.';
+  String get clsRepLevelGoneText => 'This level is not in the displayed year, or has no students left.';
 
   @override
   String get clsRepEmptyTitle => 'No level to place';
 
   @override
-  String get clsRepEmptyText =>
-      'Levels appear here once their classes are created in Configuration and students are enrolled in them.';
+  String get clsRepEmptyText => 'Levels appear here once their classes are created in Configuration and students are enrolled in them.';
 
   @override
-  String get clsRepErrorNetwork =>
-      'Enrolments have not been downloaded on this device yet. Connect it once.';
+  String get clsRepErrorNetwork => 'Enrolments have not been downloaded on this device yet. Connect it once.';
 
   @override
-  String get clsRepErrorSession =>
-      'Your session has expired. Sign in again to place students.';
+  String get clsRepErrorSession => 'Your session has expired. Sign in again to place students.';
 
   @override
-  String get clsRepErrorForbidden =>
-      'Your profile does not allow placing students in classes.';
+  String get clsRepErrorForbidden => 'Your profile does not allow placing students in classes.';
 
   @override
-  String get clsRepErrorServer =>
-      'The levels could not be read. Try again in a moment.';
+  String get clsRepErrorServer => 'The levels could not be read. Try again in a moment.';
 
   @override
   String get clsRepLoading => 'Loading the levels…';
@@ -8542,8 +8061,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clsDashTitle => 'Classes dashboard';
 
   @override
-  String get clsDashIntro =>
-      'Headcount for the year: who is enrolled and active, the girls / boys balance, cycle by cycle and class by class.';
+  String get clsDashIntro => 'Headcount for the year: who is enrolled and active, the girls / boys balance, cycle by cycle and class by class.';
 
   @override
   String get clsDashYear => 'Year';
@@ -8743,8 +8261,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clsDashLevelsTitle => 'Headcount by level';
 
   @override
-  String get clsDashLevelsHint =>
-      'Choose the cycle to show · tap a bar to open the class';
+  String get clsDashLevelsHint => 'Choose the cycle to show · tap a bar to open the class';
 
   @override
   String get clsDashChartCycle => 'Displayed cycle';
@@ -8774,11 +8291,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String clsDashDecimal(double value) {
-    final intl.NumberFormat valueNumberFormat =
-        intl.NumberFormat.decimalPatternDigits(
-          locale: localeName,
-          decimalDigits: 1,
-        );
+    final intl.NumberFormat valueNumberFormat = intl.NumberFormat.decimalPatternDigits(
+      locale: localeName,
+      decimalDigits: 1
+    );
     final String valueString = valueNumberFormat.format(value);
 
     return '$valueString';
@@ -9010,8 +8526,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clsDashEmptyTitle => 'No classes for this year';
 
   @override
-  String get clsDashEmptyBody =>
-      'Classes appear here once they are created in Configuration and students are assigned to them.';
+  String get clsDashEmptyBody => 'Classes appear here once they are created in Configuration and students are assigned to them.';
 
   @override
   String get clsDashLoading => 'Loading the classes dashboard';
@@ -9020,29 +8535,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clsDashErrorNetworkTitle => 'No connection';
 
   @override
-  String get clsDashErrorNetwork =>
-      'The headcount has not been downloaded on this device yet. Connect it a first time.';
+  String get clsDashErrorNetwork => 'The headcount has not been downloaded on this device yet. Connect it a first time.';
 
   @override
   String get clsDashErrorUnauthorizedTitle => 'Session expired';
 
   @override
-  String get clsDashErrorUnauthorized =>
-      'Your session has expired. Sign in again to view the classes.';
+  String get clsDashErrorUnauthorized => 'Your session has expired. Sign in again to view the classes.';
 
   @override
   String get clsDashErrorForbiddenTitle => 'Access denied';
 
   @override
-  String get clsDashErrorForbidden =>
-      'Your profile does not allow you to view the classes dashboard.';
+  String get clsDashErrorForbidden => 'Your profile does not allow you to view the classes dashboard.';
 
   @override
   String get clsDashErrorServerTitle => 'Server error';
 
   @override
-  String get clsDashErrorServer =>
-      'The server could not return the headcount. Try again in a moment.';
+  String get clsDashErrorServer => 'The server could not return the headcount. Try again in a moment.';
 
   @override
   String get clsDashRetry => 'Try again';
@@ -9065,16 +8576,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get offlinePaymentQueued => 'Payment saved — pending synchronization';
 
   @override
-  String get offlineEnrollmentQueued =>
-      'Enrollment saved — pending synchronization';
+  String get offlineEnrollmentQueued => 'Enrollment saved — pending synchronization';
 
   @override
-  String get offlineDisciplinaryCaseQueued =>
-      'Disciplinary case saved — pending synchronization';
+  String get offlineDisciplinaryCaseQueued => 'Disciplinary case saved — pending synchronization';
 
   @override
-  String get offlineDisciplinaryCaseUpdatedQueued =>
-      'Case updated — pending synchronization';
+  String get offlineDisciplinaryCaseUpdatedQueued => 'Case updated — pending synchronization';
 
   @override
   String get offlineWriteError => 'Local save failed';
@@ -9125,12 +8633,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enrollmentStatsSectionGender => 'By gender';
 
   @override
-  String get enrollmentStatsSectionEvolutionEnrollments =>
-      'Enrollment evolution';
+  String get enrollmentStatsSectionEvolutionEnrollments => 'Enrollment evolution';
 
   @override
-  String get enrollmentStatsSectionLevelDistribution =>
-      'Enrollment distribution by class';
+  String get enrollmentStatsSectionLevelDistribution => 'Enrollment distribution by class';
 
   @override
   String get enrollmentStatsSectionGenderEvolution => 'Evolution by gender';
@@ -9192,38 +8698,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get financeStatsRetry => 'Retry';
 
   @override
-  String get financeStatsNetworkError =>
-      'Unable to load finance statistics. Check your internet connection.';
+  String get financeStatsNetworkError => 'Unable to load finance statistics. Check your internet connection.';
 
   @override
   String get financeStatsNotFoundError => 'No finance statistics available.';
 
   @override
-  String get financeStatsValidationError =>
-      'The requested parameters are invalid.';
+  String get financeStatsValidationError => 'The requested parameters are invalid.';
 
   @override
-  String get financeStatsUnauthorizedError =>
-      'You are not authorized to view these statistics.';
+  String get financeStatsUnauthorizedError => 'You are not authorized to view these statistics.';
 
   @override
-  String get financeStatsInvalidCredentialsError =>
-      'Invalid session, please sign in again.';
+  String get financeStatsInvalidCredentialsError => 'Invalid session, please sign in again.';
 
   @override
   String get financeStatsServerError => 'The server is currently unavailable.';
 
   @override
-  String get financeStatsStorageError =>
-      'A local error prevents displaying statistics.';
+  String get financeStatsStorageError => 'A local error prevents displaying statistics.';
 
   @override
-  String get financeStatsAuthError =>
-      'An authentication error prevents loading statistics.';
+  String get financeStatsAuthError => 'An authentication error prevents loading statistics.';
 
   @override
-  String get financeStatsUnknownError =>
-      'An unexpected error occurred while loading statistics.';
+  String get financeStatsUnknownError => 'An unexpected error occurred while loading statistics.';
 
   @override
   String get financeStatsErrorNetworkTitle => 'No connection';
@@ -9252,8 +8751,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get financeDashboardTabRecoveryLabel => 'Recovery';
 
   @override
-  String get financeDashboardTabRecoveryDescription =>
-      'What is still to be collected this year';
+  String get financeDashboardTabRecoveryDescription => 'What is still to be collected this year';
 
   @override
   String get financeDashboardTabTillLabel => 'Till';
@@ -9275,8 +8773,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get financeTillRateNoneA11yLabel =>
-      'Today\'s rate: no rate configured';
+  String get financeTillRateNoneA11yLabel => 'Today\'s rate: no rate configured';
 
   @override
   String get enrollmentResults => 'Results';
@@ -9334,8 +8831,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get attendanceOverviewContextGeneratedAt => 'Generated on';
 
   @override
-  String get attendanceOverviewContextA11yLabel =>
-      'Attendance statistics context';
+  String get attendanceOverviewContextA11yLabel => 'Attendance statistics context';
 
   @override
   String get attendanceOverviewKpiPresence => 'Attendance rate';
@@ -9378,11 +8874,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get attendanceOverviewSplitUnjustified => 'Unjustified absences';
 
   @override
-  String attendanceOverviewSplitA11yLabel(
-    String presence,
-    String justified,
-    String unjustified,
-  ) {
+  String attendanceOverviewSplitA11yLabel(String presence, String justified, String unjustified) {
     return 'Present $presence%, justified $justified%, unjustified $unjustified%';
   }
 
@@ -9470,15 +8962,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get attendanceOverviewEmptyTitle => 'No attendance data';
 
   @override
-  String get attendanceOverviewEmptyDescription =>
-      'No attendance has been recorded for this window. Statistics will appear as soon as the first attendance is taken.';
+  String get attendanceOverviewEmptyDescription => 'No attendance has been recorded for this window. Statistics will appear as soon as the first attendance is taken.';
 
   @override
   String get attendanceOverviewEmptyAction => 'Take attendance';
 
   @override
-  String get attendanceOverviewLoadingA11yLabel =>
-      'Loading the attendance dashboard';
+  String get attendanceOverviewLoadingA11yLabel => 'Loading the attendance dashboard';
 
   @override
   String get dossierTabsA11yLabel => 'Student folder tabs';
@@ -9536,8 +9026,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String scheduleLoadSummary(int count, double hours) {
-    final intl.NumberFormat hoursNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat hoursNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String hoursString = hoursNumberFormat.format(hours);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -9563,8 +9052,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scheduleLoadingSemantics => 'Loading the timetable';
 
   @override
-  String get scheduleEmptyDescription =>
-      'No slot is scheduled for you this week. The timetable is managed by the academic office.';
+  String get scheduleEmptyDescription => 'No slot is scheduled for you this week. The timetable is managed by the academic office.';
 
   @override
   String get scheduleEmptyDayTitle => 'No class this day';
@@ -9614,36 +9102,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scheduleErrorNetworkTitle => 'Connection lost';
 
   @override
-  String get scheduleErrorNetworkMessage =>
-      'We couldn\'t reach the server. Check your connection and try again.';
+  String get scheduleErrorNetworkMessage => 'We couldn\'t reach the server. Check your connection and try again.';
 
   @override
   String get scheduleErrorUnauthorizedTitle => 'Session expired';
 
   @override
-  String get scheduleErrorUnauthorizedMessage =>
-      'Your session has expired. Reconnect to view the timetable.';
+  String get scheduleErrorUnauthorizedMessage => 'Your session has expired. Reconnect to view the timetable.';
 
   @override
   String get scheduleErrorForbiddenTitle => 'Access denied';
 
   @override
-  String get scheduleErrorForbiddenMessage =>
-      'You don\'t have permission to view this timetable. Contact your administrator.';
+  String get scheduleErrorForbiddenMessage => 'You don\'t have permission to view this timetable. Contact your administrator.';
 
   @override
   String get scheduleErrorServerTitle => 'Server error';
 
   @override
-  String get scheduleErrorServerMessage =>
-      'Something went wrong on the server. Try again in a moment.';
+  String get scheduleErrorServerMessage => 'Something went wrong on the server. Try again in a moment.';
 
   @override
   String get scheduleErrorUnknownTitle => 'Something went wrong';
 
   @override
-  String get scheduleErrorUnknownMessage =>
-      'The timetable can\'t be loaded right now. Try again.';
+  String get scheduleErrorUnknownMessage => 'The timetable can\'t be loaded right now. Try again.';
 
   @override
   String get scheduleErrorRetry => 'Retry';
@@ -9686,36 +9169,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resultatsErrorNetworkTitle => 'Connection lost';
 
   @override
-  String get resultatsErrorNetworkMessage =>
-      'Check your internet connection and try again.';
+  String get resultatsErrorNetworkMessage => 'Check your internet connection and try again.';
 
   @override
   String get resultatsErrorUnauthorizedTitle => 'Session expired';
 
   @override
-  String get resultatsErrorUnauthorizedMessage =>
-      'Your session has expired. Sign in again to continue.';
+  String get resultatsErrorUnauthorizedMessage => 'Your session has expired. Sign in again to continue.';
 
   @override
   String get resultatsErrorForbiddenTitle => 'Access denied';
 
   @override
-  String get resultatsErrorForbiddenMessage =>
-      'You don\'t have the required permissions to view these results.';
+  String get resultatsErrorForbiddenMessage => 'You don\'t have the required permissions to view these results.';
 
   @override
   String get resultatsErrorServerTitle => 'Server error';
 
   @override
-  String get resultatsErrorServerMessage =>
-      'Something went wrong on our side. Please try again shortly.';
+  String get resultatsErrorServerMessage => 'Something went wrong on our side. Please try again shortly.';
 
   @override
   String get resultatsErrorUnknownTitle => 'Something went wrong';
 
   @override
-  String get resultatsErrorUnknownMessage =>
-      'An unexpected problem occurred. Please try again.';
+  String get resultatsErrorUnknownMessage => 'An unexpected problem occurred. Please try again.';
 
   @override
   String get syncErrorsOtherAccountTitle => 'Waiting for another account';
@@ -9751,8 +9229,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get syncErrorsOtherAccountHint =>
-      'They will be sent when that account signs back in on this tablet.';
+  String get syncErrorsOtherAccountHint => 'They will be sent when that account signs back in on this tablet.';
 
   @override
   String syncErrorsForeignEntry(String name) {
@@ -9760,26 +9237,22 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get syncErrorsForeignEntryAnonymous =>
-      'Written by another account — it has to be retried from that session.';
+  String get syncErrorsForeignEntryAnonymous => 'Written by another account — it has to be retried from that session.';
 
   @override
   String get syncSheetStatusTitle => 'Sync status';
 
   @override
-  String get syncSheetStatusSubtitle =>
-      'What this tablet has not received, and the writes the server refused — those will not go back on their own.';
+  String get syncSheetStatusSubtitle => 'What this tablet has not received, and the writes the server refused — those will not go back on their own.';
 
   @override
   String get syncIncompleteReadTitle => 'Some data is not coming down';
 
   @override
-  String get syncIncompleteReadDescription =>
-      'The last update did not bring everything back. Some screens may therefore look empty without really being so. Nothing you have entered is lost. If this persists, your administrator can check your account\'s access rights.';
+  String get syncIncompleteReadDescription => 'The last update did not bring everything back. Some screens may therefore look empty without really being so. Nothing you have entered is lost. If this persists, your administrator can check your account\'s access rights.';
 
   @override
-  String get syncIncompleteReadRetriableDescription =>
-      'The last update stopped before bringing everything back. Some screens may therefore look empty without really being so. Nothing you have entered is lost.';
+  String get syncIncompleteReadRetriableDescription => 'The last update stopped before bringing everything back. Some screens may therefore look empty without really being so. Nothing you have entered is lost.';
 
   @override
   String get syncIncompleteReadRetry => 'Try again';
@@ -9788,8 +9261,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncReadDiagnosticsTitle => 'Failing flows';
 
   @override
-  String get syncReadDiagnosticsHint =>
-      'Visible to super administrators only. Pass these lines on to support.';
+  String get syncReadDiagnosticsHint => 'Visible to super administrators only. Pass these lines on to support.';
 
   @override
   String get syncReadDiagnosticFailed => 'Failed';
@@ -9801,8 +9273,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncReadDiagnosticForbidden => 'Missing right';
 
   @override
-  String get syncReadDiagnosticNotPulled =>
-      'Announced by the server, not pulled by this version';
+  String get syncReadDiagnosticNotPulled => 'Announced by the server, not pulled by this version';
 
   @override
   String syncReadDiagnosticLine(String resource, String cause) {
@@ -9810,11 +9281,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String syncReadDiagnosticLineWithDetail(
-    String resource,
-    String cause,
-    String detail,
-  ) {
+  String syncReadDiagnosticLineWithDetail(String resource, String cause, String detail) {
     return '$resource — $cause: $detail';
   }
 
@@ -9822,8 +9289,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncErrorsHeldTitle => 'Waiting';
 
   @override
-  String get syncErrorsHeldSubtitle =>
-      'These writes are kept and will be sent as soon as their condition clears.';
+  String get syncErrorsHeldSubtitle => 'These writes are kept and will be sent as soon as their condition clears.';
 
   @override
   String get documentViewerPrintLabel => 'Print';
@@ -9838,15 +9304,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get documentViewerCloseLabel => 'Close';
 
   @override
-  String get documentViewerActionFailed =>
-      'This action could not be completed on this device.';
+  String get documentViewerActionFailed => 'This action could not be completed on this device.';
 
   @override
   String get documentViewerRenderFailedTitle => 'Preview unavailable';
 
   @override
-  String get documentViewerRenderFailedMessage =>
-      'The document is here, but this device could not display its pages. You can still print or share it.';
+  String get documentViewerRenderFailedMessage => 'The document is here, but this device could not display its pages. You can still print or share it.';
 
   @override
   String get recouvrementRelanceListTitle => 'Reminder list';
@@ -9858,12 +9322,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editiqueViewerLoadingTitle => 'Preparing the document…';
 
   @override
-  String get editiqueViewerLoadingMessage =>
-      'The server is producing the document. This may take a few seconds.';
+  String get editiqueViewerLoadingMessage => 'The server is producing the document. This may take a few seconds.';
 
   @override
-  String get editiqueViewerActionFailed =>
-      'This action could not be completed on this device.';
+  String get editiqueViewerActionFailed => 'This action could not be completed on this device.';
 
   @override
   String editiqueViewerDocumentNumberLabel(String number) {
@@ -9874,50 +9336,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editiqueErrorNetworkTitle => 'No connection';
 
   @override
-  String get editiqueErrorNetworkMessage =>
-      'The document is produced by the server. Reconnect and try again — nothing was issued.';
+  String get editiqueErrorNetworkMessage => 'The document is produced by the server. Reconnect and try again — nothing was issued.';
 
   @override
   String get editiqueErrorUncertainTitle => 'Undetermined outcome';
 
   @override
-  String get editiqueErrorUncertainMessage =>
-      'The server did not answer in time. The document may have been issued: check before generating a new one.';
+  String get editiqueErrorUncertainMessage => 'The server did not answer in time. The document may have been issued: check before generating a new one.';
 
   @override
   String get editiqueErrorSessionExpiredTitle => 'Session expired';
 
   @override
-  String get editiqueErrorSessionExpiredMessage =>
-      'Sign in again to resume issuing the document.';
+  String get editiqueErrorSessionExpiredMessage => 'Sign in again to resume issuing the document.';
 
   @override
   String get editiqueErrorForbiddenTitle => 'Access denied';
 
   @override
-  String get editiqueErrorForbiddenMessage =>
-      'You do not have the rights required to issue this document.';
+  String get editiqueErrorForbiddenMessage => 'You do not have the rights required to issue this document.';
 
   @override
   String get editiqueErrorNotFoundTitle => 'Document unavailable';
 
   @override
-  String get editiqueErrorNotFoundMessage =>
-      'The server cannot find the elements required for this document.';
+  String get editiqueErrorNotFoundMessage => 'The server cannot find the elements required for this document.';
 
   @override
   String get editiqueErrorInvalidTitle => 'Cannot be issued';
 
   @override
-  String get editiqueErrorInvalidMessage =>
-      'The server rejected the request. Check the file before trying again.';
+  String get editiqueErrorInvalidMessage => 'The server rejected the request. Check the file before trying again.';
 
   @override
   String get editiqueErrorServerTitle => 'Server error';
 
   @override
-  String get editiqueErrorServerMessage =>
-      'The document could not be produced. Try again shortly.';
+  String get editiqueErrorServerMessage => 'The document could not be produced. Try again shortly.';
 
   @override
   String get editiqueErrorRetryLabel => 'Try again';
@@ -9946,24 +9401,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationDetailStatementLabel => 'Account statement';
 
   @override
-  String get facturationDetailStatementNoChargesHint =>
-      'No fee for the year: the statement cannot be produced.';
+  String get facturationDetailStatementNoChargesHint => 'No fee for the year: the statement cannot be produced.';
 
   @override
-  String get facturationDetailStatementPendingSyncHint =>
-      'Student not synced yet: the statement will be available after the next sync.';
+  String get facturationDetailStatementPendingSyncHint => 'Student not synced yet: the statement will be available after the next sync.';
 
   @override
-  String get facturationDetailStatementOfflineHint =>
-      'Offline: the statement is produced by the server.';
+  String get facturationDetailStatementOfflineHint => 'Offline: the statement is produced by the server.';
 
   @override
-  String get facturationDetailStatementConfirmTitle =>
-      'Generate an account statement?';
+  String get facturationDetailStatementConfirmTitle => 'Generate an account statement?';
 
   @override
-  String get facturationDetailStatementConfirmMessage =>
-      'The server will produce a new numbered document, dated now. Statements already handed out remain valid — they are not replaced.';
+  String get facturationDetailStatementConfirmMessage => 'The server will produce a new numbered document, dated now. Statements already handed out remain valid — they are not replaced.';
 
   @override
   String get facturationDetailStatementConfirmAction => 'Generate';
@@ -9981,8 +9431,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get documentsSearchTitle => 'Student documents';
 
   @override
-  String get documentsSearchHelpBanner =>
-      'Search for one student, or a whole class, then open their document catalogue.';
+  String get documentsSearchHelpBanner => 'Search for one student, or a whole class, then open their document catalogue.';
 
   @override
   String get documentsSearchCycleLabel => 'Cycle';
@@ -9994,19 +9443,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get documentsSearchLevelPlaceholder => 'Pick a cycle first';
 
   @override
-  String get documentsSearchInvitationTitle =>
-      'Find the student, open their documents';
+  String get documentsSearchInvitationTitle => 'Find the student, open their documents';
 
   @override
-  String get documentsSearchInvitationMessage =>
-      'Enrolment certificate, fee notice, payment receipt, account statement and financial clearance: the documents issuable for a student.';
+  String get documentsSearchInvitationMessage => 'Enrolment certificate, fee notice, payment receipt, account statement and financial clearance: the documents issuable for a student.';
 
   @override
   String get documentsEmptyTitle => 'No student found';
 
   @override
-  String get documentsNoResultsDescription =>
-      'No student enrolled this year matches these criteria.';
+  String get documentsNoResultsDescription => 'No student enrolled this year matches these criteria.';
 
   @override
   String get documentsOpenCatalogLabel => 'Open documents';
@@ -10027,8 +9473,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get documentsGroupFinancesTitle => 'Finance';
 
   @override
-  String get documentsGroupFinancesSubtitle =>
-      'Fee notices, receipts and settlement certificates';
+  String get documentsGroupFinancesSubtitle => 'Fee notices, receipts and settlement certificates';
 
   @override
   String get documentsNatureArchivedLabel => 'Archived';
@@ -10037,24 +9482,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get documentsNatureTimestampedLabel => 'Timestamped';
 
   @override
-  String get documentsHintAttestation =>
-      'Archived document: asking again serves exactly the same file, under the same number.';
+  String get documentsHintAttestation => 'Archived document: asking again serves exactly the same file, under the same number.';
 
   @override
-  String get documentsHintNotePerception =>
-      'Immutable accounting document, issued once per student and per year.';
+  String get documentsHintNotePerception => 'Immutable accounting document, issued once per student and per year.';
 
   @override
-  String get documentsHintReceipt =>
-      'One receipt per payment. It is issued from Student accounts, when the payment is collected.';
+  String get documentsHintReceipt => 'One receipt per payment. It is issued from Student accounts, when the payment is collected.';
 
   @override
-  String get documentsHintStatement =>
-      'Snapshot of the account at the time of the request: every issue produces a new numbered document.';
+  String get documentsHintStatement => 'Snapshot of the account at the time of the request: every issue produces a new numbered document.';
 
   @override
-  String get documentsHintClearance =>
-      'Certifies the student is settled as of the request date. Not archived, renumbered on every issue.';
+  String get documentsHintClearance => 'Certifies the student is settled as of the request date. Not archived, renumbered on every issue.';
 
   @override
   String get documentsActionEmitLabel => 'Issue';
@@ -10069,24 +9509,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get documentsActionBusyLabel => 'Generating…';
 
   @override
-  String get documentsActionFailedNotice =>
-      'Generation failed. The document was not produced.';
+  String get documentsActionFailedNotice => 'Generation failed. The document was not produced.';
 
   @override
-  String get documentsBlockedPendingSyncNotice =>
-      'Student not synced yet: the document will be available after the next sync.';
+  String get documentsBlockedPendingSyncNotice => 'Student not synced yet: the document will be available after the next sync.';
 
   @override
-  String get documentsBlockedEnrollmentPendingSyncNotice =>
-      'Enrolment not synced yet: the certificate will be available after the next sync.';
+  String get documentsBlockedEnrollmentPendingSyncNotice => 'Enrolment not synced yet: the certificate will be available after the next sync.';
 
   @override
-  String get documentsBlockedMissingEnrollmentNotice =>
-      'Enrolment not reachable from this link: reopen the student from the list.';
+  String get documentsBlockedMissingEnrollmentNotice => 'Enrolment not reachable from this link: reopen the student from the list.';
 
   @override
-  String get documentsBlockedOfflineNotice =>
-      'Offline: this document is produced by the server.';
+  String get documentsBlockedOfflineNotice => 'Offline: this document is produced by the server.';
 
   @override
   String documentsConfirmGenerateTitle(String document) {
@@ -10094,12 +9529,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get documentsConfirmGenerateMessage =>
-      'The server will produce a new numbered document, dated now. Documents already handed out remain valid — they are not replaced.';
+  String get documentsConfirmGenerateMessage => 'The server will produce a new numbered document, dated now. Documents already handed out remain valid — they are not replaced.';
 
   @override
-  String get documentsConfirmClearanceWarning =>
-      'The clearance is issued whatever the balance: a student who is not settled will receive a document marked “NOT SETTLED”.';
+  String get documentsConfirmClearanceWarning => 'The clearance is issued whatever the balance: a student who is not settled will receive a document marked “NOT SETTLED”.';
 
   @override
   String get documentsConfirmGenerateAction => 'Generate';
@@ -10131,10 +9564,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String facturationReceiptCancelledWithReasonNotice(
-    String date,
-    String reason,
-  ) {
+  String facturationReceiptCancelledWithReasonNotice(String date, String reason) {
     return 'Receipt cancelled by the school on $date — $reason';
   }
 
@@ -10220,8 +9650,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ticketEditorSite => 'eteeloconnect.com';
 
   @override
-  String get ticketKeepNotice =>
-      'Keep this ticket until you receive your final receipt.';
+  String get ticketKeepNotice => 'Keep this ticket until you receive your final receipt.';
 
   @override
   String get ticketSignatureLabel => 'Cashier\'s signature';
@@ -10230,12 +9659,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ticketPrintLabel => 'Print collection ticket';
 
   @override
-  String get ticketPrintFailed =>
-      'Printing unavailable: the ticket could not be produced.';
+  String get ticketPrintFailed => 'Printing unavailable: the ticket could not be produced.';
 
   @override
-  String get ticketAwaitingNumber =>
-      'The receipt has no number yet: the ticket will print after sync, from “Tickets to print”.';
+  String get ticketAwaitingNumber => 'The receipt has no number yet: the ticket will print after sync, from “Tickets to print”.';
 
   @override
   String get ticketCancellationTitle => 'Cancellation ticket';
@@ -10286,19 +9713,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ticketsToPrintIntroTitle => 'This station\'s tickets';
 
   @override
-  String get ticketsToPrintIntroMessage =>
-      'Payments entered on this station whose ticket has not been printed yet.';
+  String get ticketsToPrintIntroMessage => 'Payments entered on this station whose ticket has not been printed yet.';
 
   @override
-  String get ticketsToPrintReadyHint =>
-      'Tick the tickets, check the preview, then print.';
+  String get ticketsToPrintReadyHint => 'Tick the tickets, check the preview, then print.';
 
   @override
   String get ticketsToPrintPaperOutTitle => 'Did the tickets come out?';
 
   @override
-  String get ticketsToPrintPaperOutMessage =>
-      'The app cannot tell whether the printer really produced the paper. Confirm to remove them from the list.';
+  String get ticketsToPrintPaperOutMessage => 'The app cannot tell whether the printer really produced the paper. Confirm to remove them from the list.';
 
   @override
   String get ticketsToPrintPaperOutYes => 'Yes, remove from the list';
@@ -10317,8 +9741,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get ticketsToPrintAwaitingHint =>
-      'They become printable after sync, with their receipt\'s final number.';
+  String get ticketsToPrintAwaitingHint => 'They become printable after sync, with their receipt\'s final number.';
 
   @override
   String get ticketsToPrintSelectAll => 'Select all';
@@ -10335,15 +9758,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ticketsToPrintEmptyTitle => 'No ticket waiting';
 
   @override
-  String get ticketsToPrintEmptyDescription =>
-      'Every ticket from this device has been printed.';
+  String get ticketsToPrintEmptyDescription => 'Every ticket from this device has been printed.';
 
   @override
   String get ticketsToPrintLoadErrorTitle => 'Ticket queue unreadable';
 
   @override
-  String get ticketsToPrintLoadErrorMessage =>
-      'The list of tickets to print could not be read on this device.';
+  String get ticketsToPrintLoadErrorMessage => 'The list of tickets to print could not be read on this device.';
 
   @override
   String get ticketsToPrintRetry => 'Try again';
@@ -10361,15 +9782,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ticketsToPrintUnknownStudent => 'Student not synced yet';
 
   @override
-  String get ticketsToPrintReceiptMissing =>
-      'The server did not seal the receipt: the tablet is asking for it again.';
+  String get ticketsToPrintReceiptMissing => 'The server did not seal the receipt: the tablet is asking for it again.';
 
   @override
   String get ticketsToPrintRetryReceipt => 'Retry';
 
   @override
-  String get ticketsToPrintRetryPending =>
-      'Receipt not recovered yet: the tablet will try again at the next sync.';
+  String get ticketsToPrintRetryPending => 'Receipt not recovered yet: the tablet will try again at the next sync.';
 
   @override
   String ticketsToPrintLastProblem(String problem) {
@@ -10397,8 +9816,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          '$count tickets skipped: not printable for now, they stay in the queue.',
+      other: '$count tickets skipped: not printable for now, they stay in the queue.',
       one: '1 ticket skipped: not printable for now, it stays in the queue.',
     );
     return '$_temp0';
@@ -10425,24 +9843,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paymentCancelTicketReprint => 'Reprint the cancellation ticket';
 
   @override
-  String get paymentCancelTicketWaiting =>
-      'The cancellation ticket will be ready once the server has recorded the cancellation…';
+  String get paymentCancelTicketWaiting => 'The cancellation ticket will be ready once the server has recorded the cancellation…';
 
   @override
-  String get paymentCancelTicketDeferred =>
-      'Cancellation ticket to print after sync, from “Tickets to print”.';
+  String get paymentCancelTicketDeferred => 'Cancellation ticket to print after sync, from “Tickets to print”.';
 
   @override
-  String get facturationCollectReceiptWaiting =>
-      'Assigning the receipt number…';
+  String get facturationCollectReceiptWaiting => 'Assigning the receipt number…';
 
   @override
-  String get facturationCollectTicketDeferred =>
-      'Ticket to print after sync, from “Tickets to print”. The parent will get the receipt on WhatsApp if a number is on file.';
+  String get facturationCollectTicketDeferred => 'Ticket to print after sync, from “Tickets to print”. The parent will get the receipt on WhatsApp if a number is on file.';
 
   @override
-  String get ticketRefusedUnknownStudent =>
-      'Printing refused: this tablet does not know the student\'s name. The payment is recorded — print again after the next sync.';
+  String get ticketRefusedUnknownStudent => 'Printing refused: this tablet does not know the student\'s name. The payment is recorded — print again after the next sync.';
 
   @override
   String get ticketCutNotice => 'Cut along the frame.';
@@ -10463,35 +9876,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ticketCopiesIncrease => 'One copy more';
 
   @override
-  String get ticketPrinterProblemPermission =>
-      'Nearby devices permission denied — printing as PDF instead.';
+  String get ticketPrinterProblemPermission => 'Nearby devices permission denied — printing as PDF instead.';
 
   @override
-  String get ticketPrinterProblemBluetoothOff =>
-      'Bluetooth is off — printing as PDF instead.';
+  String get ticketPrinterProblemBluetoothOff => 'Bluetooth is off — printing as PDF instead.';
 
   @override
-  String get ticketPrinterProblemNoPrinter =>
-      'No paired printer — printing as PDF instead.';
+  String get ticketPrinterProblemNoPrinter => 'No paired printer — printing as PDF instead.';
 
   @override
-  String get ticketPrinterProblemUnreachable =>
-      'Printer unreachable, off or out of range — printing as PDF instead.';
+  String get ticketPrinterProblemUnreachable => 'Printer unreachable, off or out of range — printing as PDF instead.';
 
   @override
-  String get ticketPrinterCausePermission =>
-      'the Nearby devices permission is not granted to the app.';
+  String get ticketPrinterCausePermission => 'the Nearby devices permission is not granted to the app.';
 
   @override
   String get ticketPrinterCauseBluetoothOff => 'Bluetooth is off.';
 
   @override
-  String get ticketPrinterCauseNoPrinter =>
-      'no printer is paired with this tablet.';
+  String get ticketPrinterCauseNoPrinter => 'no printer is paired with this tablet.';
 
   @override
-  String get ticketPrinterCauseUnreachable =>
-      'the printer is unreachable, off or out of range.';
+  String get ticketPrinterCauseUnreachable => 'the printer is unreachable, off or out of range.';
 
   @override
   String ticketSentToPrinter(String printer) {
@@ -10518,15 +9924,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ticketPrinterPermissionOpenSettings => 'Open Android settings';
 
   @override
-  String get ticketPrinterPermissionManagedHint =>
-      'Tablet managed by a device management console: grant these permissions in the app\'s policy (\"Automatically granted\"); Android will not ask for them.';
+  String get ticketPrinterPermissionManagedHint => 'Tablet managed by a device management console: grant these permissions in the app\'s policy (\"Automatically granted\"); Android will not ask for them.';
 
   @override
   String get finPrinterOvertitle => 'Finance · printing';
 
   @override
-  String get finPrinterSubtitle =>
-      'Where this device prints its tickets, how many copies, and under which number.';
+  String get finPrinterSubtitle => 'Where this device prints its tickets, how many copies, and under which number.';
 
   @override
   String get finPrinterSystem => 'The computer\'s';
@@ -10576,8 +9980,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finPrinterProvisional => 'provisional numbers';
 
   @override
-  String get finPrinterPanelHint =>
-      'This counter\'s printer, among the paired ones.';
+  String get finPrinterPanelHint => 'This counter\'s printer, among the paired ones.';
 
   @override
   String get finPrinterSystemPanelHint => 'The one this computer offers.';
@@ -10586,27 +9989,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finPrinterReload => 'Refresh the list';
 
   @override
-  String get finPrinterTestNothing =>
-      'Nothing came out? Check that the printer is on and has paper.';
+  String get finPrinterTestNothing => 'Nothing came out? Check that the printer is on and has paper.';
 
   @override
-  String get finPrinterCopiesPanelHint =>
-      'Saved as soon as you change the number.';
+  String get finPrinterCopiesPanelHint => 'Saved as soon as you change the number.';
 
   @override
-  String get finPrinterBookPanelHint =>
-      'The till code and the official number of each receipt.';
+  String get finPrinterBookPanelHint => 'The till code and the official number of each receipt.';
 
   @override
-  String get finPrinterRegistryPanelHint =>
-      'Registered tills, each with its code.';
+  String get finPrinterRegistryPanelHint => 'Registered tills, each with its code.';
 
   @override
   String get ticketPrinterTitle => 'Printer';
 
   @override
-  String get ticketPrinterChoose =>
-      'Choose this desk\'s printer: tickets will go to it without a question.';
+  String get ticketPrinterChoose => 'Choose this desk\'s printer: tickets will go to it without a question.';
 
   @override
   String ticketPrinterGone(String printer) {
@@ -10614,16 +10012,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get ticketPrinterPairHint =>
-      'No printer is paired: pair it in Android\'s Bluetooth settings, then come back here.';
+  String get ticketPrinterPairHint => 'No printer is paired: pair it in Android\'s Bluetooth settings, then come back here.';
 
   @override
-  String get ticketPrinterBluetoothOffHint =>
-      'Bluetooth is off: turn it on to see the printers.';
+  String get ticketPrinterBluetoothOffHint => 'Bluetooth is off: turn it on to see the printers.';
 
   @override
-  String get ticketPrinterUnreachableHint =>
-      'The printer list could not be read.';
+  String get ticketPrinterUnreachableHint => 'The printer list could not be read.';
 
   @override
   String get ticketPrinterTestPrint => 'Print a test ticket';
@@ -10648,12 +10043,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ticketCopiesDefaultTitle => 'Default copies';
 
   @override
-  String get ticketCopiesDefaultHint =>
-      'Each ticket prints this many copies. For a given ticket, the number can be changed when printing.';
+  String get ticketCopiesDefaultHint => 'Each ticket prints this many copies. For a given ticket, the number can be changed when printing.';
 
   @override
-  String get ticketPrinterSpoolerNote =>
-      'On this computer, tickets go through the system printer: only the number of copies is set here.';
+  String get ticketPrinterSpoolerNote => 'On this computer, tickets go through the system printer: only the number of copies is set here.';
 
   @override
   String get ticketPrinterLoading => 'Reading print settings';
@@ -10670,8 +10063,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paymentAnomalyBannerTitle => 'Overpayment to arbitrate';
 
   @override
-  String get paymentAnomalyBannerFallback =>
-      'A payment exceeds the amount still due.';
+  String get paymentAnomalyBannerFallback => 'A payment exceeds the amount still due.';
 
   @override
   String paymentAnomalyOverpaid(String fee, String amount) {
@@ -10687,8 +10079,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get documentsBlockedEnrollmentUnreadableNotice =>
-      'Enrolment not readable on this tablet: the certificate is unavailable here.';
+  String get documentsBlockedEnrollmentUnreadableNotice => 'Enrolment not readable on this tablet: the certificate is unavailable here.';
 
   @override
   String get boutiqueFamilyUniforme => 'Uniform';
@@ -10743,43 +10134,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boutiqueEmptyCatalogTitle => 'No item in the catalogue';
 
   @override
-  String get boutiqueEmptyCatalogMessage =>
-      'The shop has no item yet. Create one in the catalogue to be able to make a sale.';
+  String get boutiqueEmptyCatalogMessage => 'The shop has no item yet. Create one in the catalogue to be able to make a sale.';
 
   @override
   String get boutiqueWithheldCatalogTitle => 'Catalogue not shared';
 
   @override
-  String get boutiqueWithheldCatalogMessage =>
-      'Your account is not allowed to read the shop catalogue. Ask the head office for it: without it, nothing can be sold from this till.';
+  String get boutiqueWithheldCatalogMessage => 'Your account is not allowed to read the shop catalogue. Ask the head office for it: without it, nothing can be sold from this till.';
 
   @override
   String get boutiqueErrorNetworkTitle => 'No connection';
 
   @override
-  String get boutiqueErrorNetwork =>
-      'The catalogue could not be read. The cart in progress is kept: a network drop never loses a sale being composed.';
+  String get boutiqueErrorNetwork => 'The catalogue could not be read. The cart in progress is kept: a network drop never loses a sale being composed.';
 
   @override
   String get boutiqueErrorUnauthorizedTitle => 'Session expired';
 
   @override
-  String get boutiqueErrorUnauthorized =>
-      'Sign in again to resume the till. The cart is kept.';
+  String get boutiqueErrorUnauthorized => 'Sign in again to resume the till. The cart is kept.';
 
   @override
   String get boutiqueErrorForbiddenTitle => 'Access denied';
 
   @override
-  String get boutiqueErrorForbidden =>
-      'Your account lacks the rights to run the shop till. Contact the head office.';
+  String get boutiqueErrorForbidden => 'Your account lacks the rights to run the shop till. Contact the head office.';
 
   @override
   String get boutiqueErrorServerTitle => 'Catalogue unreadable';
 
   @override
-  String get boutiqueErrorServer =>
-      'The local catalogue could not be read. Try again; if it does not come back, a sync will rebuild it.';
+  String get boutiqueErrorServer => 'The local catalogue could not be read. Try again; if it does not come back, a sync will rebuild it.';
 
   @override
   String get boutiqueErrorRetry => 'Try again';
@@ -10793,16 +10178,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get boutiqueBeneficiaryNotSynced =>
-      'Enrolment not synced yet — sell by level, without a recipient: the price is the same.';
+  String get boutiqueBeneficiaryNotSynced => 'Enrolment not synced yet — sell by level, without a recipient: the price is the same.';
 
   @override
-  String get boutiqueBeneficiaryNoLevel =>
-      'This enrolment carries no level — sell by level, without a recipient.';
+  String get boutiqueBeneficiaryNoLevel => 'This enrolment carries no level — sell by level, without a recipient.';
 
   @override
-  String get boutiqueBeneficiaryLoadFailed =>
-      'The student list could not be read.';
+  String get boutiqueBeneficiaryLoadFailed => 'The student list could not be read.';
 
   @override
   String boutiquePayerDirectoryCount(int count) {
@@ -10819,22 +10201,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boutiquePayerUse => 'Use';
 
   @override
-  String get boutiqueSaleFailed =>
-      'The sale could not be recorded. Nothing was collected — try again.';
+  String get boutiqueSaleFailed => 'The sale could not be recorded. Nothing was collected — try again.';
 
   @override
   String get editiqueViewerSaleReceiptTitle => 'Sale receipt';
 
   @override
-  String get documentsHintSaleReceipt =>
-      'Receipt for a shop sale. It concerns neither tuition nor school fees, and is found from the till — not from a student\'s file.';
+  String get documentsHintSaleReceipt => 'Receipt for a shop sale. It concerns neither tuition nor school fees, and is found from the till — not from a student\'s file.';
 
   @override
   String get boutiqueTicketTitle => 'Sale receipt — Shop';
 
   @override
-  String get boutiqueTicketAwaitingNumber =>
-      'This sale\'s receipt has no number yet: the ticket will print after sync.';
+  String get boutiqueTicketAwaitingNumber => 'This sale\'s receipt has no number yet: the ticket will print after sync.';
 
   @override
   String get boutiqueTicketArticlesLabel => 'Items';
@@ -10855,12 +10234,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boutiqueTicketUnitSuffix => '/ea';
 
   @override
-  String get boutiqueTicketNoRefundNotice =>
-      'No refund once the item is handed over.';
+  String get boutiqueTicketNoRefundNotice => 'No refund once the item is handed over.';
 
   @override
-  String get boutiqueReceiptPrintFailed =>
-      'The ticket could not be printed. The sale is recorded — you can try again.';
+  String get boutiqueReceiptPrintFailed => 'The ticket could not be printed. The sale is recorded — you can try again.';
 
   @override
   String get boutiqueReceiptPrinted => 'Ticket printed.';
@@ -10880,12 +10257,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boutiqueHistoryErrorServerTitle => 'Unreadable sale';
 
   @override
-  String get boutiqueHistoryErrorServer =>
-      'The sale could not be read back on this device. Try again; it is not lost — it is written to the database, reading it back failed.';
+  String get boutiqueHistoryErrorServer => 'The sale could not be read back on this device. Try again; it is not lost — it is written to the database, reading it back failed.';
 
   @override
-  String get boutiqueHistoryErrorNetwork =>
-      'A sale is read locally and does not need the network. Try again; if it does not come back, the local database is at fault.';
+  String get boutiqueHistoryErrorNetwork => 'A sale is read locally and does not need the network. Try again; if it does not come back, the local database is at fault.';
 
   @override
   String get dashboardPeriodToday => 'Today';
@@ -10915,12 +10290,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boutiqueDashboardErrorServerTitle => 'Figures unavailable';
 
   @override
-  String get boutiqueDashboardErrorServer =>
-      'The server could not compute the shop figures. Try again; no sale is lost.';
+  String get boutiqueDashboardErrorServer => 'The server could not compute the shop figures. Try again; no sale is lost.';
 
   @override
-  String get boutiqueDashboardErrorNetwork =>
-      'Shop figures are computed on the server, and no snapshot is kept on this device yet. Try again once the connection is back.';
+  String get boutiqueDashboardErrorNetwork => 'Shop figures are computed on the server, and no snapshot is kept on this device yet. Try again once the connection is back.';
 
   @override
   String get boutiqueSaleDetailReceiptTitle => 'Sale receipt';
@@ -10932,8 +10305,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enrollmentDuplicateDialogTitle => 'This pupil may already exist';
 
   @override
-  String get enrollmentDuplicateDialogMessage =>
-      'A pupil with the same details is already in our records. Make sure this is not the same child before you continue.';
+  String get enrollmentDuplicateDialogMessage => 'A pupil with the same details is already in our records. Make sure this is not the same child before you continue.';
 
   @override
   String enrollmentDuplicateIdentityLine(String name, String dateOfBirth) {
@@ -10941,12 +10313,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get enrollmentDuplicateSourceCurrentYear =>
-      'Enrolment for the current year';
+  String get enrollmentDuplicateSourceCurrentYear => 'Enrolment for the current year';
 
   @override
-  String get enrollmentDuplicateSourcePreviousYear =>
-      'Last year\'s pupil — belongs to Re-enrolment';
+  String get enrollmentDuplicateSourcePreviousYear => 'Last year\'s pupil — belongs to Re-enrolment';
 
   @override
   String enrollmentDuplicateOthers(int count) {
@@ -10986,28 +10356,22 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get enrollmentDashboardNetworkError =>
-      'Check your internet connection, then try again.';
+  String get enrollmentDashboardNetworkError => 'Check your internet connection, then try again.';
 
   @override
-  String get enrollmentDashboardNotFoundError =>
-      'No statistics are available for this school year.';
+  String get enrollmentDashboardNotFoundError => 'No statistics are available for this school year.';
 
   @override
-  String get enrollmentDashboardValidationError =>
-      'The requested window is invalid.';
+  String get enrollmentDashboardValidationError => 'The requested window is invalid.';
 
   @override
-  String get enrollmentDashboardUnauthorizedError =>
-      'You are not allowed to view enrolment analytics. Contact your administrator.';
+  String get enrollmentDashboardUnauthorizedError => 'You are not allowed to view enrolment analytics. Contact your administrator.';
 
   @override
-  String get enrollmentDashboardInvalidCredentialsError =>
-      'Your session has expired. Sign in again to continue.';
+  String get enrollmentDashboardInvalidCredentialsError => 'Your session has expired. Sign in again to continue.';
 
   @override
-  String get enrollmentDashboardServerError =>
-      'The server could not respond. Try again in a moment.';
+  String get enrollmentDashboardServerError => 'The server could not respond. Try again in a moment.';
 
   @override
   String get enrollmentDashboardStorageError => 'Local data could not be read.';
@@ -11047,8 +10411,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recouvrementFeePickerLabel => 'Selected fees';
 
   @override
-  String get recouvrementFeePickerA11yLabel =>
-      'Selected fees — multiple choice, at least one';
+  String get recouvrementFeePickerA11yLabel => 'Selected fees — multiple choice, at least one';
 
   @override
   String recouvrementFeeChipLockedA11y(String fee) {
@@ -11065,8 +10428,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recouvrementExpectedLabel => 'Expected on these fees';
 
   @override
-  String get recouvrementExpectedMixedSubline =>
-      'Two currencies — never added together';
+  String get recouvrementExpectedMixedSubline => 'Two currencies — never added together';
 
   @override
   String get recouvrementCollectedLabel => 'Collected to date';
@@ -11114,8 +10476,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recouvrementRatesTitle => 'Recovery rate by fee';
 
   @override
-  String get recouvrementRatesSubtitleOne =>
-      'One fee selected · the rate reads in its own currency';
+  String get recouvrementRatesSubtitleOne => 'One fee selected · the rate reads in its own currency';
 
   @override
   String recouvrementRatesSubtitleMany(int count) {
@@ -11167,8 +10528,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recouvrementSimulationTitle => 'Dismissal simulation';
 
   @override
-  String get recouvrementSimulationSubtitle =>
-      'Nothing is applied — a dismissal goes through Enrolments, file by file';
+  String get recouvrementSimulationSubtitle => 'Nothing is applied — a dismissal goes through Enrolments, file by file';
 
   @override
   String get recouvrementSimulationWho => 'We dismiss students who…';
@@ -11191,8 +10551,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get recouvrementThresholdNoRate =>
-      'No rate has been set for today: the comparison is impossible on a mixed selection.';
+  String get recouvrementThresholdNoRate => 'No rate has been set for today: the comparison is impossible on a mixed selection.';
 
   @override
   String recouvrementCriticalLabel(int percent) {
@@ -11288,12 +10647,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get recouvrementRelanceListInconsistent =>
-      'The list could not be produced: some rows contradict themselves. Refresh the screen.';
+  String get recouvrementRelanceListInconsistent => 'The list could not be produced: some rows contradict themselves. Refresh the screen.';
 
   @override
-  String get recouvrementRelanceListForbidden =>
-      'You are not allowed to produce a named list.';
+  String get recouvrementRelanceListForbidden => 'You are not allowed to produce a named list.';
 
   @override
   String get recouvrementRelanceListFailed => 'The list could not be produced.';
@@ -11318,12 +10675,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recouvrementInsightSpreadTitle => 'Spread between groups';
 
   @override
-  String recouvrementInsightSpreadBody(
-    int bestRate,
-    String bestGroup,
-    int worstRate,
-    String worstGroup,
-  ) {
+  String recouvrementInsightSpreadBody(int bestRate, String bestGroup, int worstRate, String worstGroup) {
     return 'The spread runs from $bestRate% ($bestGroup) to $worstRate% ($worstGroup). A gap this wide says more about follow-up practice than about what families can pay.';
   }
 
@@ -11341,12 +10693,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get recouvrementEmptyResultDescription =>
-      'Nobody carries these fees in this scope: they have not been generated yet, or they do not apply here. Change the selection or the cycle.';
+  String get recouvrementEmptyResultDescription => 'Nobody carries these fees in this scope: they have not been generated yet, or they do not apply here. Change the selection or the cycle.';
 
   @override
-  String get recouvrementRelanceListNotDeployed =>
-      'This version of the server cannot produce a call list yet. The rest of the dashboard works: it reads from the device.';
+  String get recouvrementRelanceListNotDeployed => 'This version of the server cannot produce a call list yet. The rest of the dashboard works: it reads from the device.';
 
   @override
   String recouvrementCallListTitle(String group) {
@@ -11376,8 +10726,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get recouvrementCallListUnnamedNote =>
-      'Some students are no longer on the enrolment list: they keep their debt, and the document will name them from the referential.';
+  String get recouvrementCallListUnnamedNote => 'Some students are no longer on the enrolment list: they keep their debt, and the document will name them from the referential.';
 
   @override
   String get recouvrementCallListEmit => 'Produce the list to sign';
@@ -11395,8 +10744,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feeControlFeesLabel => 'Fees checked';
 
   @override
-  String get feeControlFeesA11yLabel =>
-      'Fees checked — multiple selection, at least one';
+  String get feeControlFeesA11yLabel => 'Fees checked — multiple selection, at least one';
 
   @override
   String get feeControlSituationLabel => 'Situation looked for';
@@ -11408,8 +10756,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feeControlSituationUpToDate => 'Up to date';
 
   @override
-  String get feeControlThresholdMixedWarning =>
-      'The selected fees do not share one currency: a single floor amount would mean nothing. Keep only one currency.';
+  String get feeControlThresholdMixedWarning => 'The selected fees do not share one currency: a single floor amount would mean nothing. Keep only one currency.';
 
   @override
   String get feeControlColumnStudent => 'Student';
@@ -11483,8 +10830,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get feeControlMarkedNote =>
-      'These marks are saved and shared between devices. A mark lifts by itself as soon as the student is in order under its question; a payment promise suspends it until its date. Nothing is sent to the families.';
+  String get feeControlMarkedNote => 'These marks are saved and shared between devices. A mark lifts by itself as soon as the student is in order under its question; a payment promise suspends it until its date. Nothing is sent to the families.';
 
   @override
   String get feeControlMarkedClear => 'Lift all marks';
@@ -11522,8 +10868,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feeControlSheetNoExpectation => 'No amount expected on this fee';
 
   @override
-  String get feeControlSheetMixedNote =>
-      'Each fee is settled in its own currency: the lines do not add up.';
+  String get feeControlSheetMixedNote => 'Each fee is settled in its own currency: the lines do not add up.';
 
   @override
   String get feeControlSheetOpenRecord => 'Open the full record';
@@ -11567,8 +10912,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feeControlCallSheetVisaDirection => 'Management\'s signature';
 
   @override
-  String get feeControlCallSheetFailed =>
-      'The call sheet could not be prepared.';
+  String get feeControlCallSheetFailed => 'The call sheet could not be prepared.';
 
   @override
   String get feeControlEmptyWiden => 'See all students';
@@ -11586,8 +10930,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subMenuExpenseQueue => 'Approvals';
 
   @override
-  String get accueilModuleExpenseDescription =>
-      'What the school pays out: the operating costs register and its dashboard.';
+  String get accueilModuleExpenseDescription => 'What the school pays out: the operating costs register and its dashboard.';
 
   @override
   String get expenseNewAction => 'New expense';
@@ -11643,29 +10986,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseErrorStorageTitle => 'Register unreadable';
 
   @override
-  String get expenseErrorStorage =>
-      'The expense register could not be read on this device. Try again; if the problem persists, contact support.';
+  String get expenseErrorStorage => 'The expense register could not be read on this device. Try again; if the problem persists, contact support.';
 
   @override
   String get expenseErrorNetworkTitle => 'Cannot connect';
 
   @override
-  String get expenseErrorNetwork =>
-      'The server could not be reached. Check the connection, then try again.';
+  String get expenseErrorNetwork => 'The server could not be reached. Check the connection, then try again.';
 
   @override
   String get expenseErrorUnauthorizedTitle => 'Session expired';
 
   @override
-  String get expenseErrorUnauthorized =>
-      'Your session has expired. Sign in again to view the register.';
+  String get expenseErrorUnauthorized => 'Your session has expired. Sign in again to view the register.';
 
   @override
   String get expenseErrorForbiddenTitle => 'Access denied';
 
   @override
-  String get expenseErrorForbidden =>
-      'The expense register is not open to your account. Contact the school administrator.';
+  String get expenseErrorForbidden => 'The expense register is not open to your account. Contact the school administrator.';
 
   @override
   String get expenseErrorRetry => 'Try again';
@@ -11711,8 +11050,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseToastUndo => 'Undo';
 
   @override
-  String get expenseWriteFailed =>
-      'The expense could not be saved on this device. Try again.';
+  String get expenseWriteFailed => 'The expense could not be saved on this device. Try again.';
 
   @override
   String get expenseFundingCash => 'Main cash box';
@@ -11724,19 +11062,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseFundingMobileMoney => 'Mobile money';
 
   @override
-  String get expenseRejectedUnknownType =>
-      'the expense type does not exist for this school';
+  String get expenseRejectedUnknownType => 'the expense type does not exist for this school';
 
   @override
   String get expenseRejectedDateInFuture => 'the expense date is in the future';
 
   @override
-  String get expenseRejectedPaidOnInFuture =>
-      'the payment date is in the future';
+  String get expenseRejectedPaidOnInFuture => 'the payment date is in the future';
 
   @override
-  String get expenseRejectedForbidden =>
-      'your account is not allowed to record this expense';
+  String get expenseRejectedForbidden => 'your account is not allowed to record this expense';
 
   @override
   String get expenseRejectedGeneric => 'the expense was not accepted';
@@ -11780,12 +11115,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseChainNeverPaid => 'will not be paid';
 
   @override
-  String get expenseSituationDecide =>
-      'Yours to decide: approve, or refuse with a reason.';
+  String get expenseSituationDecide => 'Yours to decide: approve, or refuse with a reason.';
 
   @override
-  String get expenseSituationAwaitingDecision =>
-      'Awaiting a decision from management.';
+  String get expenseSituationAwaitingDecision => 'Awaiting a decision from management.';
 
   @override
   String expenseRefusalReasonBy(String decider) {
@@ -11823,27 +11156,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseRefusalReasonLabel => 'Reason for refusal (required)';
 
   @override
-  String get expenseRefusalReasonHint =>
-      'Tell the requester what is missing or blocking — they can correct it and resend.';
+  String get expenseRefusalReasonHint => 'Tell the requester what is missing or blocking — they can correct it and resend.';
 
   @override
-  String get expenseRefusalReasonMissing =>
-      'A refusal without a reason leaves the requester with no way out.';
+  String get expenseRefusalReasonMissing => 'A refusal without a reason leaves the requester with no way out.';
 
   @override
   String get expenseRefusalConfirm => 'Confirm the refusal';
 
   @override
-  String get expenseRefusalSuggestionQuote =>
-      'Quote missing: attach at least two offers before committing the spend again.';
+  String get expenseRefusalSuggestionQuote => 'Quote missing: attach at least two offers before committing the spend again.';
 
   @override
-  String get expenseRefusalSuggestionAmount =>
-      'Too high for this budget line this month — reschedule to next term.';
+  String get expenseRefusalSuggestionAmount => 'Too high for this budget line this month — reschedule to next term.';
 
   @override
-  String get expenseRefusalSuggestionDuplicate =>
-      'Already covered by an entry recorded last week.';
+  String get expenseRefusalSuggestionDuplicate => 'Already covered by an entry recorded last week.';
 
   @override
   String expenseToastApproved(String name) {
@@ -11919,8 +11247,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseModeAuthorization => 'For approval';
 
   @override
-  String get expenseDisbursedNowNotice =>
-      'Paid now: the disbursement time is the moment you save it. It cannot be changed.';
+  String get expenseDisbursedNowNotice => 'Paid now: the disbursement time is the moment you save it. It cannot be changed.';
 
   @override
   String expenseDisbursedRedeclaredNotice(String date, String time) {
@@ -11931,8 +11258,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseVoucherLabel => 'Voucher photo';
 
   @override
-  String get expenseVoucherRequired =>
-      'The voucher photo is required to declare.';
+  String get expenseVoucherRequired => 'The voucher photo is required to declare.';
 
   @override
   String get expenseVoucherCaptureTitle => 'Payment voucher';
@@ -11941,8 +11267,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseDeclarationNoteLabel => 'Approval received';
 
   @override
-  String get expenseDeclarationNotePlaceholder =>
-      'Management\'s approval by WhatsApp, in person…';
+  String get expenseDeclarationNotePlaceholder => 'Management\'s approval by WhatsApp, in person…';
 
   @override
   String expenseToastDeclared(String amount) {
@@ -11950,8 +11275,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get expenseDeclareFailed =>
-      'The declaration could not be saved on this device.';
+  String get expenseDeclareFailed => 'The declaration could not be saved on this device.';
 
   @override
   String expenseDeclaredAfterDays(int days) {
@@ -11983,8 +11307,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseFlagSuggestionVoucher => 'Voucher unreadable or incomplete';
 
   @override
-  String get expenseFlagSuggestionApproval =>
-      'No approval given for this expense';
+  String get expenseFlagSuggestionApproval => 'No approval given for this expense';
 
   @override
   String get expenseVisaPending => 'To sign off';
@@ -12005,15 +11328,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseVoucherMissingTitle => 'No voucher photo';
 
   @override
-  String get expenseVoucherMissing =>
-      'The server has no photo for this declaration.';
+  String get expenseVoucherMissing => 'The server has no photo for this declaration.';
 
   @override
   String get expenseVoucherPdf => 'Voucher as PDF';
 
   @override
-  String get expenseVisaNeedsVoucher =>
-      'The voucher photo must have been loaded on this tablet before signing off.';
+  String get expenseVisaNeedsVoucher => 'The voucher photo must have been loaded on this tablet before signing off.';
 
   @override
   String expenseFlaggedNote(String reason) {
@@ -12021,33 +11342,28 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get expenseToRegularizeNote =>
-      'The server refused this declaration: the money is out, but it is not recorded. Declare it again.';
+  String get expenseToRegularizeNote => 'The server refused this declaration: the money is out, but it is not recorded. Declare it again.';
 
   @override
-  String get expenseCancelBlockedNote =>
-      'The cash day is closed: this outflow can no longer be cancelled here, it is corrected by a cash adjustment.';
+  String get expenseCancelBlockedNote => 'The cash day is closed: this outflow can no longer be cancelled here, it is corrected by a cash adjustment.';
 
   @override
   String get expenseActionRedeclare => 'Declare again';
 
   @override
-  String get expenseGestureRefused =>
-      'That gesture is no longer possible on this request: its state has changed.';
+  String get expenseGestureRefused => 'That gesture is no longer possible on this request: its state has changed.';
 
   @override
   String get expenseThreadComposerLabel => 'Add a comment';
 
   @override
-  String get expenseThreadComposerHint =>
-      'A detail, a question for the requester, a payment instruction…';
+  String get expenseThreadComposerHint => 'A detail, a question for the requester, a payment instruction…';
 
   @override
   String get expenseThreadPending => 'not sent yet';
 
   @override
-  String get expenseThreadSendFailed =>
-      'The message could not be written on this device. Try again.';
+  String get expenseThreadSendFailed => 'The message could not be written on this device. Try again.';
 
   @override
   String get expenseQueueWaitingToday => 'today';
@@ -12090,8 +11406,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseQueueEmptyTitle => 'The queue is empty';
 
   @override
-  String get expenseQueueEmptyMessage =>
-      'No request is awaiting a decision: everything submitted has been settled.';
+  String get expenseQueueEmptyMessage => 'No request is awaiting a decision: everything submitted has been settled.';
 
   @override
   String expenseQueueSelected(int count) {
@@ -12108,8 +11423,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseQueueDeselect => 'Deselect';
 
   @override
-  String get expenseQueueBatchReasonHint =>
-      'The same reason will be written into every thread, with your name and the date.';
+  String get expenseQueueBatchReasonHint => 'The same reason will be written into every thread, with your name and the date.';
 
   @override
   String expenseQueueBatchPartial(int done, int failed) {
@@ -12129,16 +11443,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get expenseQueueBatchNone =>
-      'No request could be handled: their state has changed.';
+  String get expenseQueueBatchNone => 'No request could be handled: their state has changed.';
 
   @override
-  String get expenseRejectedAlreadyDecided =>
-      'a colleague had already settled it';
+  String get expenseRejectedAlreadyDecided => 'a colleague had already settled it';
 
   @override
-  String get expenseRejectedSelfApproval =>
-      'one does not approve one\'s own request';
+  String get expenseRejectedSelfApproval => 'one does not approve one\'s own request';
 
   @override
   String get expenseRejectedNotOwner => 'that gesture belongs to the requester';
@@ -12147,52 +11458,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseRejectedReasonRequired => 'a refusal needs its reason';
 
   @override
-  String get expenseRejectedOutOfOrder =>
-      'an earlier gesture has not gone out yet';
+  String get expenseRejectedOutOfOrder => 'an earlier gesture has not gone out yet';
 
   @override
-  String get expenseRejectedStaffAdvanceForbidden =>
-      'a staff advance needs payroll access';
+  String get expenseRejectedStaffAdvanceForbidden => 'a staff advance needs payroll access';
 
   @override
-  String get expenseRejectedStaffAdvanceDetails =>
-      'the advance is missing its staff member or first deduction month';
+  String get expenseRejectedStaffAdvanceDetails => 'the advance is missing its staff member or first deduction month';
 
   @override
-  String get expenseRejectedStaffAdvanceInvalid =>
-      'invalid advance: instalments or first deduction month';
+  String get expenseRejectedStaffAdvanceInvalid => 'invalid advance: instalments or first deduction month';
 
   @override
-  String get expenseRejectedStaffAdvanceLocked =>
-      'an approved or paid advance can no longer be edited';
+  String get expenseRejectedStaffAdvanceLocked => 'an approved or paid advance can no longer be edited';
 
   @override
-  String get expenseRejectedStaffAdvancePaid =>
-      'a paid advance can be neither withdrawn nor deleted';
+  String get expenseRejectedStaffAdvancePaid => 'a paid advance can be neither withdrawn nor deleted';
 
   @override
-  String get expenseRejectedAdvanceMonthLocked =>
-      'the first deduction month\'s payroll is already closed: pay again on a later month';
+  String get expenseRejectedAdvanceMonthLocked => 'the first deduction month\'s payroll is already closed: pay again on a later month';
 
   @override
-  String get expenseRejectedAdvanceDeducted =>
-      'a deduction of this advance is already frozen';
+  String get expenseRejectedAdvanceDeducted => 'a deduction of this advance is already frozen';
 
   @override
-  String get expenseRejectedAdvanceSignature =>
-      'a cash advance needs the signed debt acknowledgement';
+  String get expenseRejectedAdvanceSignature => 'a cash advance needs the signed debt acknowledgement';
 
   @override
-  String get expenseRejectedAdvanceProof =>
-      'first deduction month in the past, or payment reference too short';
+  String get expenseRejectedAdvanceProof => 'first deduction month in the past, or payment reference too short';
 
   @override
-  String get expenseRejectedAdvanceCurrency =>
-      'the advance currency is not the one of the staff member\'s contract';
+  String get expenseRejectedAdvanceCurrency => 'the advance currency is not the one of the staff member\'s contract';
 
   @override
-  String get expenseRejectedAdvanceNoContract =>
-      'the staff member has no contract that pays them';
+  String get expenseRejectedAdvanceNoContract => 'the staff member has no contract that pays them';
 
   @override
   String expenseDetailGestureRejected(String reason) {
@@ -12218,12 +11517,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get expenseThreadEmpty =>
-      'No message yet — every decision will be written here.';
+  String get expenseThreadEmpty => 'No message yet — every decision will be written here.';
 
   @override
-  String get expenseThreadUnreadable =>
-      'The thread could not be read on this device.';
+  String get expenseThreadUnreadable => 'The thread could not be read on this device.';
 
   @override
   String get expenseActDeposit => 'Request submitted';
@@ -12302,8 +11599,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseFormFunding => 'Source of funds';
 
   @override
-  String get expenseFormFundingNote =>
-      'The source of funds is recorded for traceability, but it does not yet debit the cash balance of the Finance module.';
+  String get expenseFormFundingNote => 'The source of funds is recorded for traceability, but it does not yet debit the cash balance of the Finance module.';
 
   @override
   String get expenseFormSupplier => 'Supplier / payee (optional)';
@@ -12312,8 +11608,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get expenseFormSupplierPlaceholder => 'e.g. SNEL, Papyrus bookshop…';
 
   @override
-  String get expenseFormNoTypes =>
-      'Expense types have not reached this device yet. Synchronise, then try again.';
+  String get expenseFormNoTypes => 'Expense types have not reached this device yet. Synchronise, then try again.';
 
   @override
   String expenseAdvancePayTitle(String amount) {
@@ -12331,12 +11626,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get expenseAdvancePayAcknowledged =>
-      'The staff member signed the acknowledgement of debt';
+  String get expenseAdvancePayAcknowledged => 'The staff member signed the acknowledgement of debt';
 
   @override
-  String get expenseAdvancePayReference =>
-      'Transaction reference (at least 6 characters)';
+  String get expenseAdvancePayReference => 'Transaction reference (at least 6 characters)';
 
   @override
   String get expenseAdvancePayFirstMonth => 'First deduction on the payroll of';
@@ -12363,12 +11656,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get paymentCorrectionEntryTitle =>
-      'Something wrong with this payment?';
+  String get paymentCorrectionEntryTitle => 'Something wrong with this payment?';
 
   @override
-  String get paymentCorrectionEntryHint =>
-      'A payment is never edited or deleted: it is cancelled, and a new one takes its place. Works offline.';
+  String get paymentCorrectionEntryHint => 'A payment is never edited or deleted: it is cancelled, and a new one takes its place. Works offline.';
 
   @override
   String get paymentCorrectionCancelAction => 'Cancel payment';
@@ -12410,26 +11701,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paymentCorrectionCashMovedLabel => 'Money actually changed hands';
 
   @override
-  String get paymentCorrectionCashMovedHint =>
-      'Tick only if money was returned or received. A typing mistake does not move any money.';
+  String get paymentCorrectionCashMovedHint => 'Tick only if money was returned or received. A typing mistake does not move any money.';
 
   @override
   String get paymentCorrectionCancelTitle => 'Cancel a payment';
 
   @override
-  String get paymentCorrectionCancelIntro =>
-      'Use this when the payment should never have existed. If it exists but is wrong, use Correct instead.';
+  String get paymentCorrectionCancelIntro => 'Use this when the payment should never have existed. If it exists but is wrong, use Correct instead.';
 
   @override
-  String get paymentCorrectionCancelConsequence =>
-      'The payment leaves the balances and its instalments reopen. It stays in the list, struck through.';
+  String get paymentCorrectionCancelConsequence => 'The payment leaves the balances and its instalments reopen. It stays in the list, struck through.';
 
   @override
   String get paymentCorrectionBack => 'Back';
 
   @override
-  String get paymentCorrectionSavedOnTablet =>
-      'Saved on this tablet. It will be sent automatically at the next sync.';
+  String get paymentCorrectionSavedOnTablet => 'Saved on this tablet. It will be sent automatically at the next sync.';
 
   @override
   String get paymentCorrectionCancelledDone => 'Payment cancelled';
@@ -12446,8 +11733,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paymentCorrectionCorrectEyebrow => 'Correct a payment';
 
   @override
-  String get paymentCorrectionOriginLabel =>
-      'Original payment · will be cancelled';
+  String get paymentCorrectionOriginLabel => 'Original payment · will be cancelled';
 
   @override
   String get paymentCorrectionSubmit => 'Cancel and replace';
@@ -12458,8 +11744,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get paymentCorrectionConfirmNotice =>
-      'The original payment will be cancelled, and this one will replace it.';
+  String get paymentCorrectionConfirmNotice => 'The original payment will be cancelled, and this one will replace it.';
 
   @override
   String paymentCorrectionGap(String amount) {
@@ -12467,12 +11752,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get paymentCorrectionNoChange =>
-      'Change at least one thing. Otherwise, Cancel is the right gesture.';
+  String get paymentCorrectionNoChange => 'Change at least one thing. Otherwise, Cancel is the right gesture.';
 
   @override
-  String get paymentCorrectionLoadFailed =>
-      'This payment cannot be corrected from this tablet.';
+  String get paymentCorrectionLoadFailed => 'This payment cannot be corrected from this tablet.';
 
   @override
   String get paymentCorrectionPendingBadge => 'Cancelled · to sync';
@@ -12502,12 +11785,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get paymentCorrectionAlreadyCorrectedNotice =>
-      'This payment was already corrected from another device. The replacement entered here was removed: if its ticket was handed over, it is no longer valid.';
+  String get paymentCorrectionAlreadyCorrectedNotice => 'This payment was already corrected from another device. The replacement entered here was removed: if its ticket was handed over, it is no longer valid.';
 
   @override
-  String get paymentCorrectionReplacementNotice =>
-      'This payment cancels and replaces a corrected payment.';
+  String get paymentCorrectionReplacementNotice => 'This payment cancels and replaces a corrected payment.';
 
   @override
   String paymentServerCancelledNotice(String date) {
@@ -12534,12 +11815,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paymentCorrectionRestoreStudent => 'Restore';
 
   @override
-  String get paymentCorrectionStudentSearchLabel =>
-      'Search a student: last, middle or first name';
+  String get paymentCorrectionStudentSearchLabel => 'Search a student: last, middle or first name';
 
   @override
-  String get paymentCorrectionStudentNoResult =>
-      'No student matches. Check the spelling.';
+  String get paymentCorrectionStudentNoResult => 'No student matches. Check the spelling.';
 
   @override
   String paymentCorrectionMovedFrom(String name) {
@@ -12552,8 +11831,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get paymentCorrectionTargetLoadFailed =>
-      'This student\'s fees could not be read.';
+  String get paymentCorrectionTargetLoadFailed => 'This student\'s fees could not be read.';
 
   @override
   String get facturationPaymentPrintTicketPrimary => 'Print the ticket';
@@ -12562,22 +11840,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get documentCaptureScan => 'Scan';
 
   @override
-  String get documentCaptureScanHint =>
-      'Photograph the document with the camera';
+  String get documentCaptureScanHint => 'Photograph the document with the camera';
 
   @override
   String get documentCaptureImportImage => 'Import a photo';
 
   @override
-  String get documentCaptureImportImageHint =>
-      'Choose an image already on the tablet';
+  String get documentCaptureImportImageHint => 'Choose an image already on the tablet';
 
   @override
   String get documentCaptureImportPdf => 'Import a PDF';
 
   @override
-  String get documentCaptureImportPdfHint =>
-      'Choose a PDF already on the tablet';
+  String get documentCaptureImportPdfHint => 'Choose a PDF already on the tablet';
 
   @override
   String documentCaptureLimits(int maxMegabytes) {
@@ -12585,8 +11860,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get documentCaptureCameraUnavailable =>
-      'The camera is not available on this tablet. Import a file instead.';
+  String get documentCaptureCameraUnavailable => 'The camera is not available on this tablet. Import a file instead.';
 
   @override
   String documentCaptureTooLarge(int maxMegabytes) {
@@ -12594,19 +11868,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get documentCaptureUnsupported =>
-      'Only JPEG, PNG and PDF files are accepted.';
+  String get documentCaptureUnsupported => 'Only JPEG, PNG and PDF files are accepted.';
 
   @override
-  String get documentCaptureReadError =>
-      'The file could not be read. Try again.';
+  String get documentCaptureReadError => 'The file could not be read. Try again.';
 
   @override
   String get staffSearchLabel => 'Search';
 
   @override
-  String get staffSearchPlaceholder =>
-      'Name, middle name, first name, staff number or job';
+  String get staffSearchPlaceholder => 'Name, middle name, first name, staff number or job';
 
   @override
   String get staffCategoryLabel => 'Category';
@@ -12689,29 +11960,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staffErrorNetworkTitle => 'No connection';
 
   @override
-  String get staffErrorNetwork =>
-      'The network is unavailable. Try again once connected.';
+  String get staffErrorNetwork => 'The network is unavailable. Try again once connected.';
 
   @override
   String get staffErrorStorageTitle => 'Cannot read the file';
 
   @override
-  String get staffErrorStorage =>
-      'The staff file could not be read on this tablet. Try again; if it keeps failing, contact support.';
+  String get staffErrorStorage => 'The staff file could not be read on this tablet. Try again; if it keeps failing, contact support.';
 
   @override
   String get staffErrorForbiddenTitle => 'Access denied';
 
   @override
-  String get staffErrorForbidden =>
-      'Your profile does not allow you to view staff records.';
+  String get staffErrorForbidden => 'Your profile does not allow you to view staff records.';
 
   @override
   String get staffErrorUnauthorizedTitle => 'Session expired';
 
   @override
-  String get staffErrorUnauthorized =>
-      'Offline entries stay on this tablet; sign in again to send them.';
+  String get staffErrorUnauthorized => 'Offline entries stay on this tablet; sign in again to send them.';
 
   @override
   String get staffErrorRetry => 'Try again';
@@ -12751,8 +12018,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staffBlockIdentification => 'Identification';
 
   @override
-  String get staffBlockIdentificationHint =>
-      'As written on the identity document';
+  String get staffBlockIdentificationHint => 'As written on the identity document';
 
   @override
   String get staffBlockContacts => 'Contacts';
@@ -12791,8 +12057,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staffBlockAddress => 'Home address';
 
   @override
-  String get staffBlockAddressHint =>
-      'District, municipality then neighbourhood — the postcode follows';
+  String get staffBlockAddressHint => 'District, municipality then neighbourhood — the postcode follows';
 
   @override
   String get staffFieldCity => 'City';
@@ -12849,8 +12114,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staffBlockDiplomasHint => 'From the highest to the oldest';
 
   @override
-  String get hrAgentDocumentsCreateHint =>
-      'Optional now — the file can be completed later';
+  String get hrAgentDocumentsCreateHint => 'Optional now — the file can be completed later';
 
   @override
   String get staffFieldDiplomaLevel => 'Level';
@@ -12874,8 +12138,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staffFieldRequired => 'Required field';
 
   @override
-  String get staffFieldPhoneIncomplete =>
-      'Incomplete number (+243 and 9 digits)';
+  String get staffFieldPhoneIncomplete => 'Incomplete number (+243 and 9 digits)';
 
   @override
   String get staffFieldEmailInvalid => 'Invalid email address';
@@ -12884,8 +12147,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staffFieldDateInFuture => 'The date cannot be in the future';
 
   @override
-  String get staffFieldDiplomaIncomplete =>
-      'A diploma needs a level and a title';
+  String get staffFieldDiplomaIncomplete => 'A diploma needs a level and a title';
 
   @override
   String staffErrorsToFix(int count) {
@@ -12929,8 +12191,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staffActionCreateFromSearch => 'Create this staff member';
 
   @override
-  String get staffSaveError =>
-      'The record could not be saved on this tablet. Try again.';
+  String get staffSaveError => 'The record could not be saved on this tablet. Try again.';
 
   @override
   String get discardChangesTitle => 'Discard your changes?';
@@ -12948,16 +12209,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get discardChangesMessage => 'What you entered will be lost.';
 
   @override
-  String get evalSaisieDiscardMessage =>
-      'The marks entered and not saved will be lost.';
+  String get evalSaisieDiscardMessage => 'The marks entered and not saved will be lost.';
 
   @override
-  String get communicationEditorDiscardMessage =>
-      'The announcement being written is not saved. Your changes will be lost.';
+  String get communicationEditorDiscardMessage => 'The announcement being written is not saved. Your changes will be lost.';
 
   @override
-  String get staffInitialContractNoRight =>
-      'The contract will be set by whoever manages payroll, once the record is saved.';
+  String get staffInitialContractNoRight => 'The contract will be set by whoever manages payroll, once the record is saved.';
 
   @override
   String get staffContractCurrent => 'Current';
@@ -12981,8 +12239,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staffContractAmountInvalid => 'Invalid amount.';
 
   @override
-  String get staffContractEndBeforeStart =>
-      'The end date is before the start date.';
+  String get staffContractEndBeforeStart => 'The end date is before the start date.';
 
   @override
   String get staffContractSaved => 'Contract saved on the tablet.';
@@ -13000,8 +12257,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staffFieldSecope => 'SECOPE number';
 
   @override
-  String get staffDossierUnknown =>
-      'The document list has not reached this tablet yet.';
+  String get staffDossierUnknown => 'The document list has not reached this tablet yet.';
 
   @override
   String staffDocumentRejected(String reason) {
@@ -13009,8 +12265,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get staffDocumentWaitingMember =>
-      'Waiting for the staff record to be sent';
+  String get staffDocumentWaitingMember => 'Waiting for the staff record to be sent';
 
   @override
   String get staffDocumentView => 'View';
@@ -13022,20 +12277,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staffDocumentSaveFailed => 'The document could not be saved.';
 
   @override
-  String get staffDocumentOpenFailed =>
-      'Document unavailable: it is not on this tablet and the server did not return it.';
+  String get staffDocumentOpenFailed => 'Document unavailable: it is not on this tablet and the server did not return it.';
 
   @override
-  String get staffDocumentOpenOffline =>
-      'Offline: this document is not on the tablet yet.';
+  String get staffDocumentOpenOffline => 'Offline: this document is not on the tablet yet.';
 
   @override
-  String get staffDocumentOpenForbidden =>
-      'This account is not allowed to read this document.';
+  String get staffDocumentOpenForbidden => 'This account is not allowed to read this document.';
 
   @override
-  String get staffDocumentOpenCorrupt =>
-      'The document received does not match its fingerprint: it is neither shown nor kept.';
+  String get staffDocumentOpenCorrupt => 'The document received does not match its fingerprint: it is neither shown nor kept.';
 
   @override
   String get staffSaveNoSession => 'No open session: sign in again to save.';
@@ -13047,15 +12298,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staffContractCancelConfirmTitle => 'Cancel this period?';
 
   @override
-  String get staffContractCancelConfirmMessage =>
-      'It will leave the calculation, with no replacement. The change is sent to the server and cannot be undone from the tablet.';
+  String get staffContractCancelConfirmMessage => 'It will leave the calculation, with no replacement. The change is sent to the server and cannot be undone from the tablet.';
 
   @override
   String get staffContractCancelConfirmKeep => 'Go back';
 
   @override
-  String get staffFileNotYetSynced =>
-      'The staff file has not reached this tablet yet. You can already create staff members: the others will appear at the next connection.';
+  String get staffFileNotYetSynced => 'The staff file has not reached this tablet yet. You can already create staff members: the others will appear at the next connection.';
 
   @override
   String get accueilStaffAttendanceShort => 'Attendance';
@@ -13110,12 +12359,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get presenceMarkUnmarkedMarkPresent => 'Mark them present';
 
   @override
-  String get presenceMarkUnmarkedChoiceLabel =>
-      'What about the unmarked people?';
+  String get presenceMarkUnmarkedChoiceLabel => 'What about the unmarked people?';
 
   @override
-  String get presenceMarkUnmarkedChoiceHint =>
-      'First choose what happens to the unmarked people.';
+  String get presenceMarkUnmarkedChoiceHint => 'First choose what happens to the unmarked people.';
 
   @override
   String get presenceMarkLeaveConfirm => 'Leave without validating';
@@ -13161,8 +12408,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get presenceMarkBulkAbsentBody =>
-      'Only the unmarked people shown are affected; each absence will still need its own justification.';
+  String get presenceMarkBulkAbsentBody => 'Only the unmarked people shown are affected; each absence will still need its own justification.';
 
   @override
   String get presenceMarkBulkAbsentConfirm => 'Mark absent';
@@ -13175,12 +12421,9 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          'Your marks are saved. Until the report is validated, the day stays open to changes. $count staff members are not marked yet.',
-      one:
-          'Your marks are saved. Until the report is validated, the day stays open to changes. 1 staff member is not marked yet.',
-      zero:
-          'Your marks are saved. Until the report is validated, the day stays open to changes.',
+      other: 'Your marks are saved. Until the report is validated, the day stays open to changes. $count staff members are not marked yet.',
+      one: 'Your marks are saved. Until the report is validated, the day stays open to changes. 1 staff member is not marked yet.',
+      zero: 'Your marks are saved. Until the report is validated, the day stays open to changes.',
     );
     return 'Register of $day. $_temp0';
   }
@@ -13195,12 +12438,9 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          'Your marks are kept on the tablet; the roll call is only sent once validated. $count students are not marked yet.',
-      one:
-          'Your marks are kept on the tablet; the roll call is only sent once validated. 1 student is not marked yet.',
-      zero:
-          'Your marks are kept on the tablet; the roll call is only sent once validated.',
+      other: 'Your marks are kept on the tablet; the roll call is only sent once validated. $count students are not marked yet.',
+      one: 'Your marks are kept on the tablet; the roll call is only sent once validated. 1 student is not marked yet.',
+      zero: 'Your marks are kept on the tablet; the roll call is only sent once validated.',
     );
     return '$_temp0';
   }
@@ -13257,8 +12497,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get presenceMarkLegendGrid => 'Tap a card: Present › Late › Absent';
 
   @override
-  String get presenceMarkLegendList =>
-      'Tap a status (tap it again to clear it)';
+  String get presenceMarkLegendList => 'Tap a status (tap it again to clear it)';
 
   @override
   String presenceMarkToJustify(int count) {
@@ -13408,8 +12647,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get presenceMarkNoteLabel => 'Details';
 
   @override
-  String get presenceMarkNotePlaceholder =>
-      'e.g. medical certificate handed in tomorrow';
+  String get presenceMarkNotePlaceholder => 'e.g. medical certificate handed in tomorrow';
 
   @override
   String staffAttachmentSizeKb(String size) {
@@ -13422,8 +12660,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get staffAttachmentWithdrawn =>
-      'Removed on another device, sent again when you save';
+  String get staffAttachmentWithdrawn => 'Removed on another device, sent again when you save';
 
   @override
   String get staffAttachmentLabel => 'Supporting document (optional)';
@@ -13457,12 +12694,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staffAttachmentHeld => 'Attached when you save';
 
   @override
-  String get staffAttachmentFailed =>
-      'The document could not be saved on the tablet. The justification itself is kept.';
+  String get staffAttachmentFailed => 'The document could not be saved on the tablet. The justification itself is kept.';
 
   @override
-  String get staffAttachmentOpenFailed =>
-      'This document cannot be opened. Check the network, then try again.';
+  String get staffAttachmentOpenFailed => 'This document cannot be opened. Check the network, then try again.';
 
   @override
   String get presenceMarkRemoveJustification => 'Remove the justification';
@@ -13493,8 +12728,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staffAttendanceReportTitle => 'Validate the daily report';
 
   @override
-  String get presenceMarkReportUnmarkedReminder =>
-      'Left unmarked, they will be counted present by default when the month is closed.';
+  String get presenceMarkReportUnmarkedReminder => 'Left unmarked, they will be counted present by default when the month is closed.';
 
   @override
   String presenceMarkReportUnjustified(int count) {
@@ -13508,8 +12742,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get staffAttendanceReportLock =>
-      'Validating locks the day: the report must be reopened to correct a mark.';
+  String get staffAttendanceReportLock => 'Validating locks the day: the report must be reopened to correct a mark.';
 
   @override
   String get presenceMarkSettingsToleranceLong => 'Tolerance before late';
@@ -13542,34 +12775,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staffAttendanceReportSubmit => 'Validate the report';
 
   @override
-  String get staffAttendanceReportSent =>
-      'The report will be sent to the server immediately.';
+  String get staffAttendanceReportSent => 'The report will be sent to the server immediately.';
 
   @override
   String staffAttendanceReportKept(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          'Offline: the report and $count marks stay on the tablet until the next connection.',
-      one:
-          'Offline: the report and 1 mark stay on the tablet until the next connection.',
-      zero:
-          'Offline: the report stays on the tablet until the next connection.',
+      other: 'Offline: the report and $count marks stay on the tablet until the next connection.',
+      one: 'Offline: the report and 1 mark stay on the tablet until the next connection.',
+      zero: 'Offline: the report stays on the tablet until the next connection.',
     );
     return '$_temp0';
   }
 
   @override
-  String get hrPresTabletNote =>
-      'Figures worked out on this tablet, including entries waiting to be sent';
+  String get hrPresTabletNote => 'Figures worked out on this tablet, including entries waiting to be sent';
 
   @override
   String get staffAttendanceReportConfirm => 'Validate';
 
   @override
-  String get staffAttendanceValidatedTitle =>
-      'Daily report validated — marks locked';
+  String get staffAttendanceValidatedTitle => 'Daily report validated — marks locked';
 
   @override
   String get presenceMarkValidatedBadge => 'Validated';
@@ -13622,12 +12849,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get presenceMarkKpiNotMarked => 'Not marked';
 
   @override
-  String get presenceMarkIncidentsTitle =>
-      'Late arrivals and absences this month';
+  String get presenceMarkIncidentsTitle => 'Late arrivals and absences this month';
 
   @override
-  String get presenceMarkNoIncidents =>
-      'No late arrival or absence this month.';
+  String get presenceMarkNoIncidents => 'No late arrival or absence this month.';
 
   @override
   String get presenceMarkUnjustified => 'Unjustified';
@@ -13653,22 +12878,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get presenceMarkTotalUnjustified => 'Unjustified absences';
 
   @override
-  String get presenceMarkCloseIrreversible =>
-      'Closing locks the month: it cannot be reopened from the tablet.';
+  String get presenceMarkCloseIrreversible => 'Closing locks the month: it cannot be reopened from the tablet.';
 
   @override
   String get staffAttendanceEmptyTitle => 'No staff member to mark';
 
   @override
-  String get staffAttendanceEmptyMessage =>
-      'The staff file is empty on this tablet.';
+  String get staffAttendanceEmptyMessage => 'The staff file is empty on this tablet.';
 
   @override
   String get staffAttendanceOpenStaffFile => 'Open the staff file';
 
   @override
-  String get staffAttendanceEmptyFilterTitle =>
-      'No staff member in this filter';
+  String get staffAttendanceEmptyFilterTitle => 'No staff member in this filter';
 
   @override
   String get presenceMarkAllMarked => 'Everyone is marked';
@@ -13720,16 +12942,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staffAttendanceToastValidated => 'Daily report validated';
 
   @override
-  String get staffAttendanceToastReopened =>
-      'Report reopened: the day can be edited again';
+  String get staffAttendanceToastReopened => 'Report reopened: the day can be edited again';
 
   @override
-  String get staffAttendanceToastDayFrozen =>
-      'Daily report validated — reopen it to change a mark';
+  String get staffAttendanceToastDayFrozen => 'Daily report validated — reopen it to change a mark';
 
   @override
-  String get staffAttendanceToastMonthFrozen =>
-      'Month closed: its marks can no longer change';
+  String get staffAttendanceToastMonthFrozen => 'Month closed: its marks can no longer change';
 
   @override
   String staffAttendanceToastClosed(String month) {
@@ -13737,12 +12956,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get presenceMarkToastWriteFailed =>
-      'The mark could not be saved on the tablet.';
+  String get presenceMarkToastWriteFailed => 'The mark could not be saved on the tablet.';
 
   @override
-  String get staffAttendanceRefusedDayLocked =>
-      'Refused: day already validated';
+  String get staffAttendanceRefusedDayLocked => 'Refused: day already validated';
 
   @override
   String get staffAttendanceRefusedMonthClosed => 'Refused: month closed';
@@ -13751,12 +12968,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staffAttendanceRefused => 'Sending refused';
 
   @override
-  String get staffAttendanceForbidden =>
-      'Only the school management and the prefect or deputy head (academic administration account) mark staff attendance.';
+  String get staffAttendanceForbidden => 'Only the school management and the prefect or deputy head (academic administration account) mark staff attendance.';
 
   @override
-  String get staffAttendanceValidationRefused =>
-      'The server refused to validate the report: the day can still be edited. Validate it again once the cause is fixed.';
+  String get staffAttendanceValidationRefused => 'The server refused to validate the report: the day can still be edited. Validate it again once the cause is fixed.';
 
   @override
   String presenceMarkHoursMinutes(int hours, String minutes) {
@@ -13922,8 +13137,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollCircuitPaid => 'Paid';
 
   @override
-  String get payrollBarDraftWrite =>
-      'Prepare the payroll, then submit it to the head.';
+  String get payrollBarDraftWrite => 'Prepare the payroll, then submit it to the head.';
 
   @override
   String get payrollBarDraftRead => 'The bursar is preparing the payroll.';
@@ -13950,8 +13164,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollBarPaid => 'Every salary is paid.';
 
   @override
-  String get payrollBarInFlight =>
-      'The action leaves at the next sync; the payroll changes state once the server confirms it.';
+  String get payrollBarInFlight => 'The action leaves at the next sync; the payroll changes state once the server confirms it.';
 
   @override
   String get payrollActionSubmit => 'Submit to the head';
@@ -13974,8 +13187,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollBlockerPrevious =>
-      'The previous month\'s payroll must be validated first.';
+  String get payrollBlockerPrevious => 'The previous month\'s payroll must be validated first.';
 
   @override
   String payrollBlockerAttendance(String month) {
@@ -13983,8 +13195,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollBlockerDisbursed =>
-      'A salary has been paid: the payroll can no longer be reopened.';
+  String get payrollBlockerDisbursed => 'A salary has been paid: the payroll can no longer be reopened.';
 
   @override
   String payrollAttendanceUnverifiable(String month) {
@@ -14034,11 +13245,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String payrollAttendanceSignalDeducted(
-    String month,
-    int absences,
-    int lates,
-  ) {
+  String payrollAttendanceSignalDeducted(String month, int absences, int lates) {
     return 'Attendance for $month: $absences unexcused absences and $lates late arrivals — unexcused absences are deducted pro rata to the month\'s working days.';
   }
 
@@ -14155,8 +13362,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          '$count staff members without a contract — add them in the staff file.',
+      other: '$count staff members without a contract — add them in the staff file.',
       one: '1 staff member without a contract — add it in the staff file.',
     );
     return '$_temp0';
@@ -14169,16 +13375,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollRegularizeTitle => 'Payments to settle';
 
   @override
-  String get payrollRegularizeHint =>
-      'The money left, but the server refused to record it. Nothing is erased: settle each line with the head.';
+  String get payrollRegularizeHint => 'The money left, but the server refused to record it. Nothing is erased: settle each line with the head.';
 
   @override
-  String payrollRegularizeRow(
-    String name,
-    String amount,
-    String month,
-    String reason,
-  ) {
+  String payrollRegularizeRow(String name, String amount, String month, String reason) {
     return '$name · $amount · $month — $reason';
   }
 
@@ -14249,10 +13449,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       reduced,
       locale: localeName,
-      other:
-          'This month the school pays $rate % of the net · $reduced agents on reduced pay',
-      one:
-          'This month the school pays $rate % of the net · 1 agent on reduced pay',
+      other: 'This month the school pays $rate % of the net · $reduced agents on reduced pay',
+      one: 'This month the school pays $rate % of the net · 1 agent on reduced pay',
       zero: 'This month the school pays $rate % of the net',
     );
     return '$_temp0';
@@ -14278,8 +13476,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollPayoutBarSet => 'Set a payout rate';
 
   @override
-  String get payrollConfirmFixedDeductions =>
-      'Deductions (absences, IPR/CNSS, PC/E)';
+  String get payrollConfirmFixedDeductions => 'Deductions (absences, IPR/CNSS, PC/E)';
 
   @override
   String payrollConfirmToPay(int rate) {
@@ -14304,8 +13501,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollAdvanceRequestEyebrow => 'New expense request';
 
   @override
-  String get payrollAdvanceRequestNote =>
-      'The request goes for approval in Expenses ▸ Approvals; nothing is paid or deducted before approval and payout.';
+  String get payrollAdvanceRequestNote => 'The request goes for approval in Expenses ▸ Approvals; nothing is paid or deducted before approval and payout.';
 
   @override
   String get payrollAdvanceRequestSubmit => 'File the request';
@@ -14402,12 +13598,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollValidateWarning =>
-      'No amount can change afterwards. The server recalculates: if it finds other figures, nothing is validated.';
+  String get payrollValidateWarning => 'No amount can change afterwards. The server recalculates: if it finds other figures, nothing is validated.';
 
   @override
-  String get payrollSubmitOffline =>
-      'Offline, the head will see it after the sync.';
+  String get payrollSubmitOffline => 'Offline, the head will see it after the sync.';
 
   @override
   String get payrollReturnTitle => 'Send the payroll back to the bursar';
@@ -14418,15 +13612,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollReopenHint =>
-      'Amounts become editable again; payslips already sealed are replaced on revalidation.';
+  String get payrollReopenHint => 'Amounts become editable again; payslips already sealed are replaced on revalidation.';
 
   @override
   String get payrollStaleTitle => 'The server found other figures';
 
   @override
-  String get payrollStaleBody =>
-      'Nothing was recorded. Amounts changed since this screen: another device, a corrected contract, a closed attendance.';
+  String get payrollStaleBody => 'Nothing was recorded. Amounts changed since this screen: another device, a corrected contract, a closed attendance.';
 
   @override
   String get payrollStaleSeen => 'Seen on this tablet';
@@ -14443,8 +13635,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollStaleRefresh => 'Sync, then review';
 
   @override
-  String get payrollStaleBanner =>
-      'The last submission or validation was refused: the figures changed.';
+  String get payrollStaleBanner => 'The last submission or validation was refused: the figures changed.';
 
   @override
   String get payrollStaleOpen => 'Compare';
@@ -14493,8 +13684,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollPayAbovePlan =>
-      'Beyond the share decided this month: the head office planned less.';
+  String get payrollPayAbovePlan => 'Beyond the share decided this month: the head office planned less.';
 
   @override
   String payrollSettledCount(int count) {
@@ -14530,8 +13720,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollPaySigned => 'The staff member signed the pay sheet';
 
   @override
-  String get payrollPayCashHelp =>
-      'Hand over the exact amount, in notes, against signature.';
+  String get payrollPayCashHelp => 'Hand over the exact amount, in notes, against signature.';
 
   @override
   String get payrollOperatorMpesa => 'M-Pesa';
@@ -14745,13 +13934,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollPayslipDeductionsTotal => 'Total deductions (B)';
 
   @override
-  String payrollPayslipAttendanceDeducted(
-    String month,
-    int absences,
-    int justified,
-    int lates,
-    int minutes,
-  ) {
+  String payrollPayslipAttendanceDeducted(String month, int absences, int justified, int lates, int minutes) {
     return 'Attendance for $month: $absences unexcused absences, $justified excused, $lates late arrivals ($minutes min) — unexcused absences are deducted pro rata to the month\'s working days.';
   }
 
@@ -14785,13 +13968,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollPayslipNoLegal => 'Net pay, no statutory deduction';
 
   @override
-  String payrollPayslipAttendance(
-    String month,
-    int absences,
-    int justified,
-    int lates,
-    int minutes,
-  ) {
+  String payrollPayslipAttendance(String month, int absences, int justified, int lates, int minutes) {
     return '$month attendance: $absences unexcused absences, $justified excused, $lates late arrivals ($minutes min) — no effect on the amount.';
   }
 
@@ -14832,18 +14009,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollPayslipNoPhone => 'No number for this staff member.';
 
   @override
-  String payrollPayslipWhatsappMessageV2(
-    String name,
-    String month,
-    String school,
-    String gross,
-    String deductions,
-    String total,
-    String days,
-    String net,
-    String paid,
-    String rest,
-  ) {
+  String payrollPayslipWhatsappMessageV2(String name, String month, String school, String gross, String deductions, String total, String days, String net, String paid, String rest) {
     return 'Hello $name, your payslip for $month ($school): gross $gross; deductions $deductions; total deductions $total; $days; net $net; received $paid; remaining $rest.';
   }
 
@@ -14851,8 +14017,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollEmptyStaff => 'No staff member to pay';
 
   @override
-  String get payrollEmptyStaffHint =>
-      'The ledger fills with the contracts of the staff file.';
+  String get payrollEmptyStaffHint => 'The ledger fills with the contracts of the staff file.';
 
   @override
   String get payrollEmptyMonth => 'No payroll for this month';
@@ -14870,8 +14035,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollCurrentMonth => 'Current month';
 
   @override
-  String get payrollNotYetSynced =>
-      'The payroll has not been downloaded on this tablet yet; what shows may be incomplete.';
+  String get payrollNotYetSynced => 'The payroll has not been downloaded on this tablet yet; what shows may be incomplete.';
 
   @override
   String payrollToastPayoutPolicy(String rate) {
@@ -14898,12 +14062,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollToastSubmitted =>
-      'Submission saved — it leaves at the next sync';
+  String get payrollToastSubmitted => 'Submission saved — it leaves at the next sync';
 
   @override
-  String get payrollToastValidated =>
-      'Validation saved — the payroll locks once the server confirms it';
+  String get payrollToastValidated => 'Validation saved — the payroll locks once the server confirms it';
 
   @override
   String get payrollToastReturned => 'Payroll sent back to the bursar';
@@ -14949,58 +14111,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollRuleNotEditable => 'The payroll is no longer a draft.';
 
   @override
-  String get payrollRuleWrongPhase =>
-      'This action does not apply to the payroll\'s current state.';
+  String get payrollRuleWrongPhase => 'This action does not apply to the payroll\'s current state.';
 
   @override
   String get payrollRuleReasonRequired => 'A reason is required.';
 
   @override
-  String get payrollRuleWorkedDaysOutOfRange =>
-      'Days worked go from 0 to the number of days in the month.';
+  String get payrollRuleWorkedDaysOutOfRange => 'Days worked go from 0 to the number of days in the month.';
 
   @override
-  String get payrollRuleOvertimeNotAllowed =>
-      'Temporary staff have no overtime.';
+  String get payrollRuleOvertimeNotAllowed => 'Temporary staff have no overtime.';
 
   @override
   String get payrollRuleInvalidAmount => 'Invalid amount.';
 
   @override
-  String get payrollRuleInvalidInstallments =>
-      'An advance is repaid over 1 to 4 months.';
+  String get payrollRuleInvalidInstallments => 'An advance is repaid over 1 to 4 months.';
 
   @override
-  String get payrollRuleMonthLocked =>
-      'This month\'s payroll is already submitted or validated.';
+  String get payrollRuleMonthLocked => 'This month\'s payroll is already submitted or validated.';
 
   @override
-  String get payrollRuleNoContract =>
-      'This staff member has no contract paying that month.';
+  String get payrollRuleNoContract => 'This staff member has no contract paying that month.';
 
   @override
-  String get payrollRuleAlreadyDeducted =>
-      'An instalment of this advance is already deducted: it can no longer be cancelled.';
+  String get payrollRuleAlreadyDeducted => 'An instalment of this advance is already deducted: it can no longer be cancelled.';
 
   @override
-  String get payrollRuleNotValidated =>
-      'The payroll must be validated by the server before any payment.';
+  String get payrollRuleNotValidated => 'The payroll must be validated by the server before any payment.';
 
   @override
-  String get payrollRuleNothingToDisburse =>
-      'Nothing to pay for this staff member.';
+  String get payrollRuleNothingToDisburse => 'Nothing to pay for this staff member.';
 
   @override
-  String get payrollRuleExceedsBalance =>
-      'This payment exceeds what is still owed on this salary.';
+  String get payrollRuleExceedsBalance => 'This payment exceeds what is still owed on this salary.';
 
   @override
-  String get payrollRuleFollowsExpense =>
-      'This advance comes from an expense: manage it in Expenses.';
+  String get payrollRuleFollowsExpense => 'This advance comes from an expense: manage it in Expenses.';
 
   @override
-  String get payrollRuleAdvanceTypeMissing =>
-      'The \"Staff advance\" expense type is not available yet.';
+  String get payrollRuleAdvanceTypeMissing => 'The \"Staff advance\" expense type is not available yet.';
 
   @override
   String get payrollRuleAlreadyDisbursed => 'This salary is already paid.';
@@ -15009,16 +14159,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollRuleSignatureRequired => 'Have the pay sheet signed.';
 
   @override
-  String get payrollRuleMobileDetails =>
-      'Choose the operator and enter a full number.';
+  String get payrollRuleMobileDetails => 'Choose the operator and enter a full number.';
 
   @override
-  String get payrollRuleInvalidReference =>
-      'The reference has at least 6 characters.';
+  String get payrollRuleInvalidReference => 'The reference has at least 6 characters.';
 
   @override
-  String get payrollRuleBankDetails =>
-      'Enter the bank and the transfer reference.';
+  String get payrollRuleBankDetails => 'Enter the bank and the transfer reference.';
 
   @override
   String get payrollDecrease => 'Less';
@@ -15027,12 +14174,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollIncrease => 'More';
 
   @override
-  String get payrollToastDownloadFailed =>
-      'The payslip could not be downloaded.';
+  String get payrollToastDownloadFailed => 'The payslip could not be downloaded.';
 
   @override
-  String get payrollToastRenderBusy =>
-      'The server is already rendering a long document: try again in a moment.';
+  String get payrollToastRenderBusy => 'The server is already rendering a long document: try again in a moment.';
 
   @override
   String payrollPayslipFileName(String month) {
@@ -15048,8 +14193,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollPayslipSealed => 'Sealed payslip';
 
   @override
-  String get payrollAwaitingFrozen =>
-      'Payroll validated: its frozen amounts arrive at the next sync. No payment before that.';
+  String get payrollAwaitingFrozen => 'Payroll validated: its frozen amounts arrive at the next sync. No payment before that.';
 
   @override
   String get payrollAdvanceNeedAgent => 'Choose the staff member.';
@@ -15063,12 +14207,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollRuleLaterLocked =>
-      'A later month is already submitted or validated.';
+  String get payrollRuleLaterLocked => 'A later month is already submitted or validated.';
 
   @override
-  String get payrollRuleMonthOutOfRange =>
-      'This month is outside the school\'s payroll period.';
+  String get payrollRuleMonthOutOfRange => 'This month is outside the school\'s payroll period.';
 
   @override
   String get payrollRuleInvalidData => 'Entry refused by the server: check it.';
@@ -15080,8 +14222,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollRuleForbidden => 'Your account is not allowed to do this.';
 
   @override
-  String get payrollRuleParentRefused =>
-      'The staff record was refused: it will never reach the server.';
+  String get payrollRuleParentRefused => 'The staff record was refused: it will never reach the server.';
 
   @override
   String get payrollAdvanceStatusCarried => 'Carried over';
@@ -15121,19 +14262,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get classPresenceNoClassTitle =>
-      'Choose the class you are taking attendance for';
+  String get classPresenceNoClassTitle => 'Choose the class you are taking attendance for';
 
   @override
-  String get classPresenceNoClassMessage =>
-      'Attendance is taken class by class from the tablet — even offline.';
+  String get classPresenceNoClassMessage => 'Attendance is taken class by class from the tablet — even offline.';
 
   @override
   String get classPresenceNoClassesTitle => 'No class on this tablet';
 
   @override
-  String get classPresenceNoClassesMessage =>
-      'This year\'s classes arrive with the synchronisation.';
+  String get classPresenceNoClassesMessage => 'This year\'s classes arrive with the synchronisation.';
 
   @override
   String classPresenceEyebrowToday(String classroom) {
@@ -15155,8 +14293,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get classPresenceSearchLabel => 'Search for a student';
 
   @override
-  String get classPresenceSearchPlaceholder =>
-      'Last name, middle name, first name';
+  String get classPresenceSearchPlaceholder => 'Last name, middle name, first name';
 
   @override
   String get classPresenceColStudent => 'Student';
@@ -15179,20 +14316,17 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          '$count unmarked students will be marked present at the start time',
+      other: '$count unmarked students will be marked present at the start time',
       one: '1 unmarked student will be marked present at the start time',
     );
     return '$_temp0';
   }
 
   @override
-  String get classPresenceReportLock =>
-      'Validating locks the day: the call must be reopened to change an attendance. A justification can be added without reopening.';
+  String get classPresenceReportLock => 'Validating locks the day: the call must be reopened to change an attendance. A justification can be added without reopening.';
 
   @override
-  String get classPresenceValidatedTitle =>
-      'Call validated — attendance locked';
+  String get classPresenceValidatedTitle => 'Call validated — attendance locked';
 
   @override
   String classPresenceUpdatedBy(String name, String when) {
@@ -15205,12 +14339,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get classPresenceMonthClosedBanner =>
-      'Month closed — attendance locked';
+  String get classPresenceMonthClosedBanner => 'Month closed — attendance locked';
 
   @override
-  String get classPresenceReopenPastHint =>
-      'Only the prefect and the head of discipline can reopen a past day\'s call.';
+  String get classPresenceReopenPastHint => 'Only the prefect and the head of discipline can reopen a past day\'s call.';
 
   @override
   String classPresenceRefused(String reason) {
@@ -15256,31 +14388,25 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get classPresenceToastReopened =>
-      'Call reopened: the day can be edited again';
+  String get classPresenceToastReopened => 'Call reopened: the day can be edited again';
 
   @override
   String get classPresenceToastRetried => 'Sending again';
 
   @override
-  String get classPresenceToastDayFrozen =>
-      'Call validated — reopen it to change an attendance';
+  String get classPresenceToastDayFrozen => 'Call validated — reopen it to change an attendance';
 
   @override
-  String get classPresenceToastDayFrozenNoAmend =>
-      'Call validated — only the prefect and the head of discipline can reopen it';
+  String get classPresenceToastDayFrozenNoAmend => 'Call validated — only the prefect and the head of discipline can reopen it';
 
   @override
-  String get classPresenceToastMonthFrozen =>
-      'Month closed: its attendance can no longer change';
+  String get classPresenceToastMonthFrozen => 'Month closed: its attendance can no longer change';
 
   @override
-  String get classPresenceToastForbidden =>
-      'Only the homeroom teacher, the prefect and the head of discipline take attendance.';
+  String get classPresenceToastForbidden => 'Only the homeroom teacher, the prefect and the head of discipline take attendance.';
 
   @override
-  String get classPresenceToastUnsupported =>
-      'A reason on this day is unknown to this tablet: update the app before changing the call.';
+  String get classPresenceToastUnsupported => 'A reason on this day is unknown to this tablet: update the app before changing the call.';
 
   @override
   String get classPresenceTabRegister => 'Today\'s register';
@@ -15314,8 +14440,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get classPresenceTabRecapSubtitleClosed => 'Sent to the records';
 
   @override
-  String get classPresenceStudentPickerPlaceholder =>
-      'Search · First name Last name';
+  String get classPresenceStudentPickerPlaceholder => 'Search · First name Last name';
 
   @override
   String get classPresenceStudentSheetTitle => 'Monthly attendance sheet';
@@ -15389,8 +14514,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get classPresenceColSync => 'Sync';
 
   @override
-  String get classPresenceRecapLegend =>
-      'NJ = unjustified · J = justified · ● to watch: 2 unjustified absences or rate < 85 % · tap a row to open the sheet';
+  String get classPresenceRecapLegend => 'NJ = unjustified · J = justified · ● to watch: 2 unjustified absences or rate < 85 % · tap a row to open the sheet';
 
   @override
   String get classPresenceRecapEmptyFilter => 'No student found';
@@ -15440,8 +14564,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get classPresenceCloseConfirm => 'Close';
 
   @override
-  String get classPresenceCloseNotEnded =>
-      'The current month can be closed once it is over.';
+  String get classPresenceCloseNotEnded => 'The current month can be closed once it is over.';
 
   @override
   String classPresenceClosedOn(String when) {
@@ -15463,17 +14586,14 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          '$count days are being taken or were reopened: validate them before closing the month.',
-      one:
-          '1 day is being taken or was reopened: validate it before closing the month.',
+      other: '$count days are being taken or were reopened: validate them before closing the month.',
+      one: '1 day is being taken or was reopened: validate it before closing the month.',
     );
     return '$_temp0';
   }
 
   @override
-  String get classPresenceToastRaced =>
-      'This call was just changed elsewhere: the day was reloaded, please redo your change.';
+  String get classPresenceToastRaced => 'This call was just changed elsewhere: the day was reloaded, please redo your change.';
 
   @override
   String presenceMarkRetryTooltip(String reason) {
@@ -15504,8 +14624,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get photoCaptureTip =>
-      'Face in the oval · plain background · good light';
+  String get photoCaptureTip => 'Face in the oval · plain background · good light';
 
   @override
   String get photoSessionTip => 'Face in the oval · Space to shoot';
@@ -15514,8 +14633,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get photoCameraStarting => 'Starting the camera…';
 
   @override
-  String get photoCameraAllowHint =>
-      'If the browser or tablet asks, allow the camera.';
+  String get photoCameraAllowHint => 'If the browser or tablet asks, allow the camera.';
 
   @override
   String get photoImport => 'Import';
@@ -15548,33 +14666,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get photoSaved => 'Photo saved';
 
   @override
-  String get photoSavedMessage =>
-      'It now replaces the initials, and will reach the server as soon as the network allows.';
+  String get photoSavedMessage => 'It now replaces the initials, and will reach the server as soon as the network allows.';
 
   @override
   String get photoCameraBlockedTitle => 'Camera blocked';
 
   @override
-  String get photoCameraBlockedMessage =>
-      'Allow it in the settings, or import a photo.';
+  String get photoCameraBlockedMessage => 'Allow it in the settings, or import a photo.';
 
   @override
-  String get photoCameraBlockedWebMessage =>
-      'Allow the camera for this site (icon left of the address), then try again; or import a photo.';
+  String get photoCameraBlockedWebMessage => 'Allow the camera for this site (icon left of the address), then try again; or import a photo.';
 
   @override
   String get photoCameraInsecureTitle => 'Insecure connection';
 
   @override
-  String get photoCameraInsecureMessage =>
-      'The browser only opens the camera on an https address. Open the app over https, or import a photo.';
+  String get photoCameraInsecureMessage => 'The browser only opens the camera on an https address. Open the app over https, or import a photo.';
 
   @override
   String get photoNoCameraTitle => 'No camera found';
 
   @override
-  String get photoNoCameraMessage =>
-      'Import a photo from a file or the gallery.';
+  String get photoNoCameraMessage => 'Import a photo from a file or the gallery.';
 
   @override
   String get photoBadFileTitle => 'Unsupported file';
@@ -15589,8 +14702,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get photoSaveFailedTitle => 'Photo not saved';
 
   @override
-  String get photoSaveFailedMessage =>
-      'The device could not store it. The photo is kept: try again.';
+  String get photoSaveFailedMessage => 'The device could not store it. The photo is kept: try again.';
 
   @override
   String get photoRetry => 'Try again';
@@ -15729,15 +14841,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get photoSessionImportForStudent => 'Import a file for this student';
 
   @override
-  String get photoSessionImportInstead =>
-      'The session goes on: import a photo for each student.';
+  String get photoSessionImportInstead => 'The session goes on: import a photo for each student.';
 
   @override
   String get photoSessionFlash => 'Photo taken · next student…';
 
   @override
-  String get photoSessionFlashQueued =>
-      'Photo queued — sent when the network is back';
+  String get photoSessionFlashQueued => 'Photo queued — sent when the network is back';
 
   @override
   String get photoSessionFinish => 'Finish';
@@ -15827,12 +14937,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get photoSessionLoadErrorTitle => 'Classes unavailable';
 
   @override
-  String get photoSessionLoadErrorMessage =>
-      'This year\'s classes could not be read on this device.';
+  String get photoSessionLoadErrorMessage => 'This year\'s classes could not be read on this device.';
 
   @override
-  String get photoCropUnavailable =>
-      'The original photo is not on this device: reconnect to crop it.';
+  String get photoCropUnavailable => 'The original photo is not on this device: reconnect to crop it.';
 
   @override
   String get subMenuCourseProgramme => 'My courses';
@@ -15988,8 +15096,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get programmeEmptyTitle => 'Empty programme';
 
   @override
-  String get programmeEmptyMessage =>
-      'This course has no chapter yet. Split the yearly programme into chapters to track progress and link assessments.';
+  String get programmeEmptyMessage => 'This course has no chapter yet. Split the yearly programme into chapters to track progress and link assessments.';
 
   @override
   String get programmeEmptyAction => 'Create a chapter';
@@ -16004,8 +15111,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get programmeErrorTitle => 'Programme unavailable';
 
   @override
-  String get programmeErrorMessage =>
-      'The programme could not be read on this device.';
+  String get programmeErrorMessage => 'The programme could not be read on this device.';
 
   @override
   String get programmeDeleteTitle => 'Delete the chapter?';
@@ -16034,8 +15140,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clsListTitle => 'Student lists';
 
   @override
-  String get clsListIntro =>
-      'Browse the students of each class, find a student in a few letters and download the lists as PDF or Excel.';
+  String get clsListIntro => 'Browse the students of each class, find a student in a few letters and download the lists as PDF or Excel.';
 
   @override
   String clsListSummary(String year, int classes, int cycles) {
@@ -16092,12 +15197,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get clsListSearchLong =>
-      'Find a student: name, first name, registration number or parent\'s phone';
+  String get clsListSearchLong => 'Find a student: name, first name, registration number or parent\'s phone';
 
   @override
-  String get clsListSearchNoPhone =>
-      'Find a student: name, first name or registration number';
+  String get clsListSearchNoPhone => 'Find a student: name, first name or registration number';
 
   @override
   String get clsListSearchShort => 'Find a student';
@@ -16141,8 +15244,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get clsListWaitingBody =>
-      'Enrolled in a level but not placed yet: they appear in no list.';
+  String get clsListWaitingBody => 'Enrolled in a level but not placed yet: they appear in no list.';
 
   @override
   String get clsListOpenDistribution => 'Open Distribution';
@@ -16151,8 +15253,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clsListClassesTitle => 'Classes';
 
   @override
-  String get clsListClassesSubtitle =>
-      'Open a class to see its students, or download its list directly';
+  String get clsListClassesSubtitle => 'Open a class to see its students, or download its list directly';
 
   @override
   String get clsListDownloadCycle => 'Download the whole cycle';
@@ -16234,8 +15335,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get clsListEmptyClassFile =>
-      'This class has no student yet: nothing to download.';
+  String get clsListEmptyClassFile => 'This class has no student yet: nothing to download.';
 
   @override
   String clsListMr(String name) {
@@ -16625,48 +15725,39 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get clsListOfflineDownload =>
-      'Documents are made by the server: connect the device to download them. Lists can still be browsed.';
+  String get clsListOfflineDownload => 'Documents are made by the server: connect the device to download them. Lists can still be browsed.';
 
   @override
   String clsListHeld(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          'Download held: $count students of these classes have a change that has not reached the server yet.',
-      one:
-          'Download held: 1 student of these classes has a change that has not reached the server yet.',
+      other: 'Download held: $count students of these classes have a change that has not reached the server yet.',
+      one: 'Download held: 1 student of these classes has a change that has not reached the server yet.',
     );
     return '$_temp0 The document will be possible as soon as it is done: it must say what the screen shows.';
   }
 
   @override
-  String get clsListFailForbidden =>
-      'Your account cannot download this list with these columns.';
+  String get clsListFailForbidden => 'Your account cannot download this list with these columns.';
 
   @override
   String get clsListFailEmpty => 'No student in the chosen classes.';
 
   @override
-  String get clsListFailUnknown =>
-      'One of these classes no longer exists on the server. Refresh the page.';
+  String get clsListFailUnknown => 'One of these classes no longer exists on the server. Refresh the page.';
 
   @override
-  String get clsListFailTooMany =>
-      'A document holds 100 classes at most. Download cycle by cycle.';
+  String get clsListFailTooMany => 'A document holds 100 classes at most. Download cycle by cycle.';
 
   @override
-  String get clsListFailBusy =>
-      'The server is already preparing another document. Try again shortly.';
+  String get clsListFailBusy => 'The server is already preparing another document. Try again shortly.';
 
   @override
-  String get clsListFailSession =>
-      'Your session has expired. Sign in again to download the list.';
+  String get clsListFailSession => 'Your session has expired. Sign in again to download the list.';
 
   @override
-  String get clsListFailServer =>
-      'The document could not be prepared. Try again.';
+  String get clsListFailServer => 'The document could not be prepared. Try again.';
 
   @override
   String get clsListHomeroomSet => 'Choose a homeroom teacher';
@@ -16675,12 +15766,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clsListHomeroomEdit => 'Change the homeroom teacher';
 
   @override
-  String get clsListHomeroomDenied =>
-      'The homeroom teacher is chosen by the school management: your account does not have this right.';
+  String get clsListHomeroomDenied => 'The homeroom teacher is chosen by the school management: your account does not have this right.';
 
   @override
-  String get clsListHomeroomOffline =>
-      'The homeroom teacher is changed online: connect the device.';
+  String get clsListHomeroomOffline => 'The homeroom teacher is changed online: connect the device.';
 
   @override
   String get clsListHomeroomTitle => 'Homeroom teacher';
@@ -16692,8 +15781,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clsListHomeroomNone => 'No matching teacher.';
 
   @override
-  String get clsListHomeroomNobody =>
-      'The school has no teacher in its staff file yet.';
+  String get clsListHomeroomNobody => 'The school has no teacher in its staff file yet.';
 
   @override
   String get clsListHomeroomRemove => 'Remove the homeroom teacher';
@@ -16710,8 +15798,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clsListHomeroomRemoved => 'Homeroom teacher removed';
 
   @override
-  String get clsListHomeroomFailed =>
-      'The homeroom teacher was not saved. Try again.';
+  String get clsListHomeroomFailed => 'The homeroom teacher was not saved. Try again.';
 
   @override
   String get clsListHomeroomLoading => 'Loading teachers…';
@@ -16723,8 +15810,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clsListEmptyTitle => 'No class yet';
 
   @override
-  String get clsListEmptyBody =>
-      'Lists appear as soon as classes are created in Settings and students are placed in them.';
+  String get clsListEmptyBody => 'Lists appear as soon as classes are created in Settings and students are placed in them.';
 
   @override
   String get clsListEmptyOwn => 'No class is assigned to you yet.';
@@ -16733,22 +15819,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clsListErrNetworkTitle => 'No connection';
 
   @override
-  String get clsListErrNetworkBody =>
-      'The lists have not been downloaded on this device yet. Connect it once.';
+  String get clsListErrNetworkBody => 'The lists have not been downloaded on this device yet. Connect it once.';
 
   @override
   String get clsListErrSessionTitle => 'Session expired';
 
   @override
-  String get clsListErrSessionBody =>
-      'Your session has expired. Sign in again to browse the lists.';
+  String get clsListErrSessionBody => 'Your session has expired. Sign in again to browse the lists.';
 
   @override
   String get clsListErrDeniedTitle => 'Access denied';
 
   @override
-  String get clsListErrDeniedBody =>
-      'Your account cannot browse the student lists. Contact the school administrator.';
+  String get clsListErrDeniedBody => 'Your account cannot browse the student lists. Contact the school administrator.';
 
   @override
   String get clsListErrServerTitle => 'Something went wrong';
@@ -16775,10 +15858,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          'The server left $count students in another class: the lists were corrected.',
-      one:
-          'The server left 1 student in another class: the list was corrected.',
+      other: 'The server left $count students in another class: the lists were corrected.',
+      one: 'The server left 1 student in another class: the list was corrected.',
     );
     return '$_temp0';
   }
@@ -16788,17 +15869,14 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          '$count students could not be placed: their enrolment was refused. Correct their files.',
-      one:
-          '1 student could not be placed: their enrolment was refused. Correct their file.',
+      other: '$count students could not be placed: their enrolment was refused. Correct their files.',
+      one: '1 student could not be placed: their enrolment was refused. Correct their file.',
     );
     return '$_temp0';
   }
 
   @override
-  String get clsListRefusedAll =>
-      'The server refused a movement: the students are back in their class.';
+  String get clsListRefusedAll => 'The server refused a movement: the students are back in their class.';
 
   @override
   String clsListHeldForeign(String classes) {
@@ -16806,8 +15884,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get clsListFailTimeout =>
-      'The server did not answer in time. Try again in a moment.';
+  String get clsListFailTimeout => 'The server did not answer in time. Try again in a moment.';
 
   @override
   String get clsListCancelWait => 'Stop waiting';
@@ -16826,28 +15903,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clsListOpenFile => 'Open';
 
   @override
-  String get clsListOneAtATime =>
-      'A document is already being prepared. Wait until it is ready.';
+  String get clsListOneAtATime => 'A document is already being prepared. Wait until it is ready.';
 
   @override
-  String get clsListStudentMoved =>
-      'This student is no longer in a class: the list has just changed.';
+  String get clsListStudentMoved => 'This student is no longer in a class: the list has just changed.';
 
   @override
-  String get clsListHomeroomTimeout =>
-      'The server did not answer in time. The classes are being read again: check the homeroom teacher before trying again.';
+  String get clsListHomeroomTimeout => 'The server did not answer in time. The classes are being read again: check the homeroom teacher before trying again.';
 
   @override
-  String get clsListHomeroomGone =>
-      'This class or this teacher no longer exists on the server. The classes are being read again.';
+  String get clsListHomeroomGone => 'This class or this teacher no longer exists on the server. The classes are being read again.';
 
   @override
-  String get clsListHomeroomReadFailed =>
-      'The teachers could not be read. Try again.';
+  String get clsListHomeroomReadFailed => 'The teachers could not be read. Try again.';
 
   @override
-  String get clsListHomeroomReadGone =>
-      'The teachers\' file cannot be found on the server.';
+  String get clsListHomeroomReadGone => 'The teachers\' file cannot be found on the server.';
 
   @override
   String clsListOpened(String name) {
@@ -16872,8 +15943,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get documentCaptureImportFile => 'Import a file';
 
   @override
-  String get documentCaptureImportFileHint =>
-      'A PDF or Word document already on the tablet';
+  String get documentCaptureImportFileHint => 'A PDF or Word document already on the tablet';
 
   @override
   String get chapitreFormNewTitle => 'New chapter';
@@ -16914,8 +15984,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chapitreFormResumeLabel => 'Summary';
 
   @override
-  String get chapitreFormResumeHint =>
-      'What the chapter covers, in a sentence or two';
+  String get chapitreFormResumeHint => 'What the chapter covers, in a sentence or two';
 
   @override
   String get chapitreFormObjectifsLabel => 'Learning objectives';
@@ -16966,8 +16035,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chapitreFormRessourcesLabel => 'Teaching resources';
 
   @override
-  String get ressourceEditorEmpty =>
-      'Attach a document, a link or a textbook reference';
+  String get ressourceEditorEmpty => 'Attach a document, a link or a textbook reference';
 
   @override
   String get ressourceTypeRadioLabel => 'Resource type';
@@ -16997,8 +16065,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ressourceUrlLabel => 'Address (URL)';
 
   @override
-  String get ressourceUrlInvalid =>
-      'Invalid address — it must start with http:// or https://';
+  String get ressourceUrlInvalid => 'Invalid address — it must start with http:// or https://';
 
   @override
   String get ressourceReferenceLabel => 'Reference (pages, chapter)';
@@ -17047,8 +16114,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chapitreFormSeancesInvalid => 'Invalid number.';
 
   @override
-  String get chapitreFormRequiredLegend =>
-      'Required field — the rest can be completed later.';
+  String get chapitreFormRequiredLegend => 'Required field — the rest can be completed later.';
 
   @override
   String get chapitreFormCreate => 'Create the chapter';
@@ -17067,8 +16133,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get ressourceKeepFailed =>
-      'A resource could not be kept on this device.';
+  String get ressourceKeepFailed => 'A resource could not be kept on this device.';
 
   @override
   String get chapitreDetailEyebrow => 'Chapter';
@@ -17099,16 +16164,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chapitreSectionEvaluations => 'Linked assessments';
 
   @override
-  String get chapitreObjectifsEmpty =>
-      'No objective yet — add some through “Edit”.';
+  String get chapitreObjectifsEmpty => 'No objective yet — add some through “Edit”.';
 
   @override
-  String get chapitreStrategiesEmpty =>
-      'No strategy yet — say how this chapter will be taught.';
+  String get chapitreStrategiesEmpty => 'No strategy yet — say how this chapter will be taught.';
 
   @override
-  String get chapitreNotesEmpty =>
-      'No note for this chapter. Record here what happened in class.';
+  String get chapitreNotesEmpty => 'No note for this chapter. Record here what happened in class.';
 
   @override
   String get chapitreRessourcesEmpty => 'No resource attached.';
@@ -17120,8 +16182,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chapitreNoteAdd => 'Add a note';
 
   @override
-  String get chapitreNoteHint =>
-      'Class observation, reminder, point to revisit…';
+  String get chapitreNoteHint => 'Class observation, reminder, point to revisit…';
 
   @override
   String chapitreNoteDate(DateTime date) {
@@ -17149,12 +16210,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get chapitreRessourceNotPreviewable =>
-      'This file type cannot be opened on this device.';
+  String get chapitreRessourceNotPreviewable => 'This file type cannot be opened on this device.';
 
   @override
-  String get chapitreRessourceUnavailable =>
-      'The file could not be opened. Check the connection, then try again.';
+  String get chapitreRessourceUnavailable => 'The file could not be opened. Check the connection, then try again.';
 
   @override
   String chapitreEvaluationLine(DateTime date, String max) {
@@ -17168,8 +16227,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chapitreBlankTitle => 'Chapter not filled in';
 
   @override
-  String get chapitreBlankMessage =>
-      'This chapter has no objective, note or resource. Complete it to keep a record from one year to the next.';
+  String get chapitreBlankMessage => 'This chapter has no objective, note or resource. Complete it to keep a record from one year to the next.';
 
   @override
   String get chapitreBlankAction => 'Complete the chapter';
@@ -17178,15 +16236,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chapitreErrorTitle => 'Chapter unavailable';
 
   @override
-  String get chapitreErrorMessage =>
-      'This chapter could not be read on this device. It may have been deleted.';
+  String get chapitreErrorMessage => 'This chapter could not be read on this device. It may have been deleted.';
 
   @override
   String get chapitreLoadingA11yLabel => 'Loading the chapter';
 
   @override
-  String get chapitreAwaitingDownloadHint =>
-      'This chapter is downloading; it can be edited once synced.';
+  String get chapitreAwaitingDownloadHint => 'This chapter is downloading; it can be edited once synced.';
 
   @override
   String get chapitreContenuSaved => 'Content saved';
@@ -17201,8 +16257,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contenuDone => 'Done';
 
   @override
-  String get contenuEmpty =>
-      'Write the chapter content: sections, key notions, takeaways, examples.';
+  String get contenuEmpty => 'Write the chapter content: sections, key notions, takeaways, examples.';
 
   @override
   String get contenuStart => 'Write the content';
@@ -17264,8 +16319,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get contenuTooHeavy =>
-      'The content is too long to be saved: shorten it.';
+  String get contenuTooHeavy => 'The content is too long to be saved: shorten it.';
 
   @override
   String get ressourceUrlHint => 'https://…';
@@ -17315,8 +16369,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get suspensionDialogInfoBody =>
-      'The student leaves the roll calls, grade entry and future billing. The file, grades and payments already recorded are kept — reactivation is possible at any time.';
+  String get suspensionDialogInfoBody => 'The student leaves the roll calls, grade entry and future billing. The file, grades and payments already recorded are kept — reactivation is possible at any time.';
 
   @override
   String get suspensionReasonLabel => 'Reason (optional)';
@@ -17380,8 +16433,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get suspensionWriteFailed =>
-      'Nothing was changed: the tablet could not save the action. Your input is kept.';
+  String get suspensionWriteFailed => 'Nothing was changed: the tablet could not save the action. Your input is kept.';
 
   @override
   String suspensionStudentsSummary(int count, String names) {
@@ -17419,8 +16471,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reactivationReasonLabel => 'Reason';
 
   @override
-  String get reactivationInfo =>
-      'The student reappears right away in their class, the roll calls, grade entry and billing.';
+  String get reactivationInfo => 'The student reappears right away in their class, the roll calls, grade entry and billing.';
 
   @override
   String get reactivationConfirm => 'Reactivate';
@@ -17448,32 +16499,32 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String suspensionBannerHeadline(
-    DateTime date,
-    String reason,
-    String precision,
-  ) {
+  String suspensionBannerHeadline(DateTime date, String reason, String precision) {
     final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
     final String dateString = dateDateFormat.format(date);
 
-    String _temp0 = intl.Intl.selectLogic(reason, {
-      'none': '',
-      'other': ' · $reason',
-    });
-    String _temp1 = intl.Intl.selectLogic(precision, {
-      'none': '',
-      'other': ' — $precision',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      reason,
+      {
+        'none': '',
+        'other': ' · $reason',
+      },
+    );
+    String _temp1 = intl.Intl.selectLogic(
+      precision,
+      {
+        'none': '',
+        'other': ' — $precision',
+      },
+    );
     return 'Student deactivated since $dateString$_temp0$_temp1.';
   }
 
   @override
-  String get suspensionBannerEffects =>
-      'Hidden from roll calls, grade entry and future billing.';
+  String get suspensionBannerEffects => 'Hidden from roll calls, grade entry and future billing.';
 
   @override
-  String get suspensionBannerRefused =>
-      'The server refused the reactivation: the student stays deactivated. Try again, or contact the administrator.';
+  String get suspensionBannerRefused => 'The server refused the reactivation: the student stays deactivated. Try again, or contact the administrator.';
 
   @override
   String suspensionMemberAction(String name) {
@@ -17492,8 +16543,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get suspensionNoEnrollment =>
-      'This student\'s enrollment file is not on the tablet: sync before deactivating them.';
+  String get suspensionNoEnrollment => 'This student\'s enrollment file is not on the tablet: sync before deactivating them.';
 
   @override
   String suspendedSectionTitle(int count) {
@@ -17501,15 +16551,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get suspendedSectionSubtitle =>
-      'Out of the class headcount until they are reactivated.';
+  String get suspendedSectionSubtitle => 'Out of the class headcount until they are reactivated.';
 
   @override
-  String suspendedMemberLine(
-    String firstName,
-    String classroom,
-    DateTime date,
-  ) {
+  String suspendedMemberLine(String firstName, String classroom, DateTime date) {
     final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
     final String dateString = dateDateFormat.format(date);
 
@@ -17520,26 +16565,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editiqueViewerSheetTitle => 'Enrollment form';
 
   @override
-  String get documentsHintSheet =>
-      'The signed enrollment file: identity, schooling, guardians and fees. One form in force; correcting the file seals a new one.';
+  String get documentsHintSheet => 'The signed enrollment file: identity, schooling, guardians and fees. One form in force; correcting the file seals a new one.';
 
   @override
   String get enrollmentSheetAction => 'Enrollment form';
 
   @override
-  String get enrollmentSheetOfflineNone =>
-      'Offline: no enrollment form is kept on the tablet for this student.';
+  String get enrollmentSheetOfflineNone => 'Offline: no enrollment form is kept on the tablet for this student.';
 
   @override
   String suspensionReasonLine(String reason, String precision) {
-    String _temp0 = intl.Intl.selectLogic(reason, {
-      'none': '—',
-      'other': '$reason',
-    });
-    String _temp1 = intl.Intl.selectLogic(precision, {
-      'none': '',
-      'other': ' · $precision',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      reason,
+      {
+        'none': '—',
+        'other': '$reason',
+      },
+    );
+    String _temp1 = intl.Intl.selectLogic(
+      precision,
+      {
+        'none': '',
+        'other': ' · $precision',
+      },
+    );
     return '$_temp0$_temp1';
   }
 
@@ -17548,10 +16597,13 @@ class AppLocalizationsEn extends AppLocalizations {
     final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
     final String dateString = dateDateFormat.format(date);
 
-    String _temp0 = intl.Intl.selectLogic(reason, {
-      'none': '',
-      'other': '$reason · ',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      reason,
+      {
+        'none': '',
+        'other': '$reason · ',
+      },
+    );
     return '${_temp0}since $dateString';
   }
 
@@ -17559,17 +16611,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resultatsErrorSuspendedTitle => 'Deactivated student';
 
   @override
-  String get resultatsErrorSuspendedMessage =>
-      'Their results are not computed while they are deactivated. Reactivate them from their enrollment file to see them again.';
+  String get resultatsErrorSuspendedMessage => 'Their results are not computed while they are deactivated. Reactivate them from their enrollment file to see them again.';
 
   @override
   String get journalDateEyebrow => 'Date';
 
   @override
   String journalHeaderDate(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMEEEEd(
-      localeName,
-    );
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMEEEEd(localeName);
     final String dateString = dateDateFormat.format(date);
 
     return '$dateString';
@@ -17682,12 +16731,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get journalOffTimetable => 'No longer on the timetable';
 
   @override
-  String journalLineSemantics(
-    String rank,
-    String subject,
-    String classroom,
-    String status,
-  ) {
+  String journalLineSemantics(String rank, String subject, String classroom, String status) {
     return '$rank, $subject $classroom, $status';
   }
 
@@ -17704,9 +16748,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String journalEmptyMessage(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMEEEEd(
-      localeName,
-    );
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMEEEEd(localeName);
     final String dateString = dateDateFormat.format(date);
 
     return 'No session is scheduled on $dateString. The journal fills in from the day\'s sessions.';
@@ -17714,9 +16756,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String journalEmptyNext(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMEEEEd(
-      localeName,
-    );
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMEEEEd(localeName);
     final String dateString = dateDateFormat.format(date);
 
     return 'Go to $dateString';
@@ -17726,21 +16766,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get journalLoading => 'Loading the journal';
 
   @override
-  String get journalHelp =>
-      'Tap a session to fill it in. Link it to a chapter of the syllabus to reuse its content.';
+  String get journalHelp => 'Tap a session to fill it in. Link it to a chapter of the syllabus to reuse its content.';
 
   @override
   String get journalErrorTitle => 'Journal unreadable';
 
   @override
-  String get journalErrorMessage =>
-      'The journal could not be read on this tablet. Try again.';
+  String get journalErrorMessage => 'The journal could not be read on this tablet. Try again.';
 
   @override
   String journalEntryEyebrow(String rank, String slot, DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMEEEEd(
-      localeName,
-    );
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMEEEEd(localeName);
     final String dateString = dateDateFormat.format(date);
 
     return '$rank · $slot · $dateString';
@@ -17763,16 +16799,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get journalChapterHelpLinked =>
-      'Objective, content, strategies and resources come from the chapter; adjust them freely.';
+  String get journalChapterHelpLinked => 'Objective, content, strategies and resources come from the chapter; adjust them freely.';
 
   @override
-  String get journalChapterHelpFree =>
-      'Off-syllabus session: it does not count towards the syllabus progress.';
+  String get journalChapterHelpFree => 'Off-syllabus session: it does not count towards the syllabus progress.';
 
   @override
-  String get journalChapterHelpEmpty =>
-      'This course has no chapter yet: create one in Courses ▸ My courses.';
+  String get journalChapterHelpEmpty => 'This course has no chapter yet: create one in Courses ▸ My courses.';
 
   @override
   String get journalChapterApply => 'Reuse the chapter';
@@ -17813,8 +16846,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get journalCleared => 'Session cleared';
 
   @override
-  String get journalSaveFailed =>
-      'The session could not be saved on this tablet. Try again.';
+  String get journalSaveFailed => 'The session could not be saved on this tablet. Try again.';
 
   @override
   String journalRejectedNotice(String code) {
@@ -17840,8 +16872,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get journalPickTeacherTitle => 'Choose a teacher';
 
   @override
-  String get journalPickTeacherMessage =>
-      'Their class journal shows here, day by day, read only.';
+  String get journalPickTeacherMessage => 'Their class journal shows here, day by day, read only.';
 
   @override
   String get journalEntryNotFilled => 'Session not filled in yet.';
@@ -17853,14 +16884,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get journalNoTeacherTitle => 'No teacher';
 
   @override
-  String get journalNoTeacherMessage =>
-      'The school has no teacher recorded yet: there is no journal to read.';
+  String get journalNoTeacherMessage => 'The school has no teacher recorded yet: there is no journal to read.';
 
   @override
   String journalEntryEyebrowNoSlot(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMEEEEd(
-      localeName,
-    );
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMEEEEd(localeName);
     final String dateString = dateDateFormat.format(date);
 
     return 'Removed period · $dateString';
@@ -17870,11 +16898,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get journalSavedNoSlot => 'Session saved';
 
   @override
-  String journalLineSemanticsNoSlot(
-    String subject,
-    String classroom,
-    String status,
-  ) {
+  String journalLineSemanticsNoSlot(String subject, String classroom, String status) {
     return 'Removed period, $subject $classroom, $status';
   }
 
@@ -17884,12 +16908,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get journalRejectedNoticeNoCode =>
-      'The server refused this entry. Correct it, then save again.';
+  String get journalRejectedNoticeNoCode => 'The server refused this entry. Correct it, then save again.';
 
   @override
-  String get journalChapterUnavailable =>
-      'Chapter not available on this tablet';
+  String get journalChapterUnavailable => 'Chapter not available on this tablet';
 
   @override
   String get menuCommunication => 'Communication';
@@ -17898,12 +16920,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subMenuAnnouncements => 'Announcements';
 
   @override
-  String get accueilModuleCommunicationDescription =>
-      'Inform parents on WhatsApp: meetings, closures, payment reminders.';
+  String get accueilModuleCommunicationDescription => 'Inform parents on WhatsApp: meetings, closures, payment reminders.';
 
   @override
-  String get communicationListSubtitle =>
-      'Write announcements to parents and send them now or at a chosen time.';
+  String get communicationListSubtitle => 'Write announcements to parents and send them now or at a chosen time.';
 
   @override
   String get communicationCategoryInfo => 'Information';
@@ -18016,15 +17036,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get communicationRecoveryHint =>
-      'The list comes from the recovery dashboard. It is worked out again when sent: a family that has paid in the meantime receives nothing.';
+  String get communicationRecoveryHint => 'The list comes from the recovery dashboard. It is worked out again when sent: a family that has paid in the meantime receives nothing.';
 
   @override
   String get communicationDeliveriesTitle => 'Announcements received';
 
   @override
-  String get communicationDeliveriesEmpty =>
-      'No announcement sent for this student.';
+  String get communicationDeliveriesEmpty => 'No announcement sent for this student.';
 
   @override
   String get communicationDeliveriesMore => 'Show more';
@@ -18120,8 +17138,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communicationErrorNetworkTitle => 'No connection';
 
   @override
-  String get communicationErrorNetwork =>
-      'Announcements are read online. Check the tablet connection, then try again.';
+  String get communicationErrorNetwork => 'Announcements are read online. Check the tablet connection, then try again.';
 
   @override
   String get communicationErrorUnauthorizedTitle => 'Session expired';
@@ -18133,15 +17150,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communicationErrorForbiddenTitle => 'Access denied';
 
   @override
-  String get communicationErrorForbidden =>
-      'Your account cannot access announcements. If this is a mistake, contact the administrator.';
+  String get communicationErrorForbidden => 'Your account cannot access announcements. If this is a mistake, contact the administrator.';
 
   @override
   String get communicationErrorServerTitle => 'The server did not respond';
 
   @override
-  String get communicationErrorServer =>
-      'A server error occurred. Try again in a moment.';
+  String get communicationErrorServer => 'A server error occurred. Try again in a moment.';
 
   @override
   String get communicationErrorContactAdmin => 'Contact the administrator';
@@ -18161,15 +17176,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communicationEmptyTitle => 'No announcements yet';
 
   @override
-  String get communicationEmptyMessage =>
-      'Write a first announcement to inform parents: meeting, closure, payment reminder…';
+  String get communicationEmptyMessage => 'Write a first announcement to inform parents: meeting, closure, payment reminder…';
 
   @override
   String get communicationEmptyFilteredTitle => 'No matching announcement';
 
   @override
-  String get communicationEmptyFilteredMessage =>
-      'Change the search or remove filters.';
+  String get communicationEmptyFilteredMessage => 'Change the search or remove filters.';
 
   @override
   String get communicationNew => 'New announcement';
@@ -18226,8 +17239,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communicationTitleLabel => 'Title';
 
   @override
-  String get communicationTitlePlaceholder =>
-      'E.g. Second-term parents meeting';
+  String get communicationTitlePlaceholder => 'E.g. Second-term parents meeting';
 
   @override
   String get communicationTitleRequired => 'Give the announcement a title.';
@@ -18239,15 +17251,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communicationBodyPlaceholder => 'Dear parents, …';
 
   @override
-  String get communicationBodyHint =>
-      'Inserted fields are replaced for each student when sending.';
+  String get communicationBodyHint => 'Inserted fields are replaced for each student when sending.';
 
   @override
   String get communicationBodyRequired => 'Write the message.';
 
   @override
-  String get communicationBodyRefused =>
-      'The server refused this message. Check it, then try again.';
+  String get communicationBodyRefused => 'The server refused this message. Check it, then try again.';
 
   @override
   String communicationUnknownVariable(String tokens, String allowed) {
@@ -18258,16 +17268,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communicationInsert => 'Insert';
 
   @override
-  String get communicationAmountOnlyOverdue =>
-      'The amount due only exists in a reminder: overdue payments, or the recovery list.';
+  String get communicationAmountOnlyOverdue => 'The amount due only exists in a reminder: overdue payments, or the recovery list.';
 
   @override
-  String get communicationAmountMisplaced =>
-      'The amount due is only known in a reminder (overdue payments, recovery list): remove it, or choose overdue payments.';
+  String get communicationAmountMisplaced => 'The amount due is only known in a reminder (overdue payments, recovery list): remove it, or choose overdue payments.';
 
   @override
-  String get communicationAmountInTitle =>
-      'Put the amount due in the message, not the title: the title is shown as is in the WhatsApp message.';
+  String get communicationAmountInTitle => 'Put the amount due in the message, not the title: the title is shown as is in the WhatsApp message.';
 
   @override
   String get communicationChannelsLabel => 'Channels';
@@ -18312,12 +17319,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communicationFailedNoReason => 'no reason given';
 
   @override
-  String get communicationNoticeReloaded =>
-      'This announcement changed in the meantime: its latest version was reloaded and your input kept. Check, then try again.';
+  String get communicationNoticeReloaded => 'This announcement changed in the meantime: its latest version was reloaded and your input kept. Check, then try again.';
 
   @override
-  String get communicationNoticeLocked =>
-      'This announcement has already been sent or cancelled: it can no longer be edited.';
+  String get communicationNoticeLocked => 'This announcement has already been sent or cancelled: it can no longer be edited.';
 
   @override
   String get communicationSaveAsTemplate => 'Save as template';
@@ -18347,15 +17352,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communicationDeleteTitle => 'Delete this draft?';
 
   @override
-  String get communicationDeleteMessage =>
-      'It will disappear from the list. No parent was notified.';
+  String get communicationDeleteMessage => 'It will disappear from the list. No parent was notified.';
 
   @override
   String get communicationCancelSendingTitle => 'Cancel sending?';
 
   @override
-  String get communicationCancelSendingMessage =>
-      'The announcement will not be sent and will disappear from the list.';
+  String get communicationCancelSendingMessage => 'The announcement will not be sent and will disappear from the list.';
 
   @override
   String get communicationFailureSaveTitle => 'Saving failed';
@@ -18370,28 +17373,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communicationFailureCancelTitle => 'Cancelling failed';
 
   @override
-  String get communicationFailureNetwork =>
-      'The tablet could not reach the server. Your input is kept, and retrying will never notify families twice.';
+  String get communicationFailureNetwork => 'The tablet could not reach the server. Your input is kept, and retrying will never notify families twice.';
 
   @override
-  String get communicationFailureForbidden =>
-      'Your account is not allowed to send announcements.';
+  String get communicationFailureForbidden => 'Your account is not allowed to send announcements.';
 
   @override
-  String get communicationFailureServer =>
-      'The server could not process the request. No parent was notified.';
+  String get communicationFailureServer => 'The server could not process the request. No parent was notified.';
 
   @override
-  String get communicationRefusalChannelDisabled =>
-      'WhatsApp is not yet enabled for your school. The draft stays saved; sending will be possible once enabled.';
+  String get communicationRefusalChannelDisabled => 'WhatsApp is not yet enabled for your school. The draft stays saved; sending will be possible once enabled.';
 
   @override
-  String get communicationRefusalNoRecipient =>
-      'No message can be sent: none of these students\' guardians has a valid number.';
+  String get communicationRefusalNoRecipient => 'No message can be sent: none of these students\' guardians has a valid number.';
 
   @override
-  String get communicationRefusalIncomplete =>
-      'The announcement is incomplete. Check each section.';
+  String get communicationRefusalIncomplete => 'The announcement is incomplete. Check each section.';
 
   @override
   String get communicationToastDraft => 'Draft saved';
@@ -18419,15 +17416,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communicationToastSentNoCount => 'Announcement sent';
 
   @override
-  String get communicationToastCancelled =>
-      'Announcement removed from the list';
+  String get communicationToastCancelled => 'Announcement removed from the list';
 
   @override
   String get communicationSectionAudience => 'Recipients';
 
   @override
-  String get communicationSectionAudienceHint =>
-      'Each targeted student\'s guardians receive one message per student';
+  String get communicationSectionAudienceHint => 'Each targeted student\'s guardians receive one message per student';
 
   @override
   String get communicationAudienceModeLabel => 'Targeting mode';
@@ -18442,8 +17437,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communicationAudienceModeStudents => 'Students';
 
   @override
-  String get communicationAudienceSchoolHint =>
-      'All students enrolled this year, deactivated students excluded.';
+  String get communicationAudienceSchoolHint => 'All students enrolled this year, deactivated students excluded.';
 
   @override
   String get communicationAudienceNeedLevel => 'Choose at least one level.';
@@ -18455,15 +17449,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communicationAudienceNeedStudent => 'Choose at least one student.';
 
   @override
-  String get communicationNoClassroom =>
-      'No class on this tablet for the current year.';
+  String get communicationNoClassroom => 'No class on this tablet for the current year.';
 
   @override
   String get communicationStudentSearchLabel => 'Search for a student';
 
   @override
-  String get communicationStudentSearchPlaceholder =>
-      'Last name, middle name, first name or class (at least 2 letters)';
+  String get communicationStudentSearchPlaceholder => 'Last name, middle name, first name or class (at least 2 letters)';
 
   @override
   String get communicationStudentSearching => 'Searching…';
@@ -18508,8 +17500,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get communicationOverdueRecomputed =>
-      'The list is recomputed when sending: a family that has paid in the meantime receives nothing.';
+  String get communicationOverdueRecomputed => 'The list is recomputed when sending: a family that has paid in the meantime receives nothing.';
 
   @override
   String get communicationReachInvalid => 'Choose at least one recipient.';
@@ -18566,8 +17557,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get communicationReachNoOverdue =>
-      'No student is overdue on these fees. If your tariffs have no due date, no charge is ever overdue.';
+  String get communicationReachNoOverdue => 'No student is overdue on these fees. If your tariffs have no due date, no charge is ever overdue.';
 
   @override
   String get communicationPreviewTitle => 'Parent preview';
@@ -18579,8 +17569,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communicationPreviewReadingPage => 'Reading page';
 
   @override
-  String get communicationPreviewSampleNote =>
-      'Example for one family: inserted fields are replaced for each student.';
+  String get communicationPreviewSampleNote => 'Example for one family: inserted fields are replaced for each student.';
 
   @override
   String get communicationPreviewChannelOff => 'Channel off';
@@ -18609,12 +17598,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communicationSampleAmount => '85 USD + 20,000 CDF';
 
   @override
-  String communicationWhatsappTemplate(
-    String guardian,
-    String school,
-    String student,
-    String title,
-  ) {
+  String communicationWhatsappTemplate(String guardian, String school, String student, String title) {
     return 'Hello $guardian, $school has sent you an announcement about $student: “$title”. Tap the button below to read it in full.';
   }
 
@@ -18656,8 +17640,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communicationConfirmSendTitleUnknown => 'Send this announcement?';
 
   @override
-  String get communicationConfirmScheduleTitleUnknown =>
-      'Schedule this announcement?';
+  String get communicationConfirmScheduleTitleUnknown => 'Schedule this announcement?';
 
   @override
   String get communicationConfirmRecipients => 'Recipients';
@@ -18677,8 +17660,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communicationConfirmImmediate => 'Immediately';
 
   @override
-  String get communicationConfirmIrreversible =>
-      'A sent announcement can no longer be edited or withdrawn.';
+  String get communicationConfirmIrreversible => 'A sent announcement can no longer be edited or withdrawn.';
 
   @override
   String get communicationConfirmEdit => 'Edit';
@@ -18693,22 +17675,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communicationDetailMessages => 'Messages sent';
 
   @override
-  String get communicationDetailPersonalised =>
-      'Fields in braces were personalised for each student.';
+  String get communicationDetailPersonalised => 'Fields in braces were personalised for each student.';
 
   @override
   String get subMenuAnnouncementTemplates => 'Templates';
 
   @override
-  String get communicationTemplatesSubtitle =>
-      'Ready-to-reuse texts: category, title and message, with their inserted fields.';
+  String get communicationTemplatesSubtitle => 'Ready-to-reuse texts: category, title and message, with their inserted fields.';
 
   @override
   String get communicationTemplatePickTitle => 'Start from a template';
 
   @override
-  String get communicationTemplatePickSubtitle =>
-      'The draft takes the category, title and message; audience and channels remain to be chosen.';
+  String get communicationTemplatePickSubtitle => 'The draft takes the category, title and message; audience and channels remain to be chosen.';
 
   @override
   String get communicationTemplatesLoading => 'Loading templates';
@@ -18717,8 +17696,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communicationTemplatesEmptyTitle => 'No templates yet';
 
   @override
-  String get communicationTemplatesEmptyMessage =>
-      'Save the announcements you send often: payment reminder, meeting, closure…';
+  String get communicationTemplatesEmptyMessage => 'Save the announcements you send often: payment reminder, meeting, closure…';
 
   @override
   String get communicationTemplateCreate => 'Create a template';
@@ -18736,8 +17714,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communicationTemplateSave => 'Save';
 
   @override
-  String get communicationTemplateHint =>
-      'Tip: leave markers to fill in, such as [date] or [place].';
+  String get communicationTemplateHint => 'Tip: leave markers to fill in, such as [date] or [place].';
 
   @override
   String get communicationTemplateSaved => 'Template saved';
@@ -18748,15 +17725,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get communicationTemplateNeedsText =>
-      'A template needs a title and a message.';
+  String get communicationTemplateNeedsText => 'A template needs a title and a message.';
 
   @override
   String get communicationTemplateDeleteTitle => 'Delete this template?';
 
   @override
-  String get communicationTemplateDeleteMessage =>
-      'Announcements already sent are not affected.';
+  String get communicationTemplateDeleteMessage => 'Announcements already sent are not affected.';
 
   @override
   String get communicationTemplateDeleted => 'Template deleted';
@@ -18770,16 +17745,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communicationCancel => 'Cancel';
 
   @override
-  String get communicationReasonNetwork =>
-      'Check the connection, then try again.';
+  String get communicationReasonNetwork => 'Check the connection, then try again.';
 
   @override
-  String get communicationReasonForbidden =>
-      'Your account does not have this permission.';
+  String get communicationReasonForbidden => 'Your account does not have this permission.';
 
   @override
-  String get communicationReasonServer =>
-      'The server could not process the request. Try again in a moment.';
+  String get communicationReasonServer => 'The server could not process the request. Try again in a moment.';
 
   @override
   String communicationReachFailedBecause(String reason) {
@@ -18845,8 +17817,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shortcutsKeyClick => 'click';
 
   @override
-  String get appUpdateAvailable =>
-      'A new version of the application is available.';
+  String get appUpdateAvailable => 'A new version of the application is available.';
 
   @override
   String get appUpdateReload => 'Reload';
@@ -18873,8 +17844,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get localDataRecoveryTitle => 'Local data unreadable';
 
   @override
-  String get localDataRecoveryMessage =>
-      'The data stored on this device can no longer be decrypted: its key is gone from the system keyring. If the keyring is only locked, unlock it and try again. Otherwise, erase the local data: the app will start from scratch and resync everything from the server.';
+  String get localDataRecoveryMessage => 'The data stored on this device can no longer be decrypted: its key is gone from the system keyring. If the keyring is only locked, unlock it and try again. Otherwise, erase the local data: the app will start from scratch and resync everything from the server.';
 
   @override
   String get localDataRecoveryRetry => 'Try again';
@@ -18886,8 +17856,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get localDataRecoveryConfirmTitle => 'Erase local data?';
 
   @override
-  String get localDataRecoveryConfirmMessage =>
-      'Operations entered on this device and not yet sent to the server will be lost. You will need to sign in again.';
+  String get localDataRecoveryConfirmMessage => 'Operations entered on this device and not yet sent to the server will be lost. You will need to sign in again.';
 
   @override
   String get localDataRecoveryConfirmCancel => 'Cancel';
@@ -18896,8 +17865,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get localDataRecoveryConfirmErase => 'Erase';
 
   @override
-  String get localDataRecoveryResetFailed =>
-      'Erasing failed. Close the app and try again.';
+  String get localDataRecoveryResetFailed => 'Erasing failed. Close the app and try again.';
 
   @override
   String get environmentBadgeDev => 'DEV';
@@ -18935,8 +17903,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get justificationEmptyDecidedTitle => 'No justification reviewed yet';
 
   @override
-  String get justificationEmptyDescription =>
-      'Absence justifications submitted by parents from the portal appear here.';
+  String get justificationEmptyDescription => 'Absence justifications submitted by parents from the portal appear here.';
 
   @override
   String get justificationStatusPending => 'Pending';
@@ -18970,12 +17937,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get justificationBlockedNotAnAbsence =>
-      'The register was corrected: the student is no longer absent that day. The request can only be rejected.';
+  String get justificationBlockedNotAnAbsence => 'The register was corrected: the student is no longer absent that day. The request can only be rejected.';
 
   @override
-  String get justificationBlockedMonthClosed =>
-      'The month of the absence is closed. The request can only be rejected.';
+  String get justificationBlockedMonthClosed => 'The month of the absence is closed. The request can only be rejected.';
 
   @override
   String get justificationAccept => 'Accept';
@@ -19001,19 +17966,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get justificationNoteLabel => 'School\'s note to the parent';
 
   @override
-  String get justificationNoteRequired =>
-      'Tell the parent why the request is rejected.';
+  String get justificationNoteRequired => 'Tell the parent why the request is rejected.';
 
   @override
   String get justificationNoteHelper => 'Visible to the parent on the portal.';
 
   @override
-  String get justificationDecisionSaved =>
-      'Decision saved: it is being sent to the server.';
+  String get justificationDecisionSaved => 'Decision saved: it is being sent to the server.';
 
   @override
-  String get justificationDecisionConflict =>
-      'This request has already been decided.';
+  String get justificationDecisionConflict => 'This request has already been decided.';
 
   @override
   String get justificationDecisionFailed => 'The decision could not be saved.';
@@ -19023,10 +17985,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          '$count justifications were already decided on another device: those decisions were kept.',
-      one:
-          'A justification was already decided on another device: that decision was kept.',
+      other: '$count justifications were already decided on another device: those decisions were kept.',
+      one: 'A justification was already decided on another device: that decision was kept.',
     );
     return '$_temp0';
   }
@@ -19038,12 +17998,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get justificationAttachmentOffline => 'Attachment available online';
 
   @override
-  String get justificationAttachmentUnavailable =>
-      'The attachment could not be opened.';
+  String get justificationAttachmentUnavailable => 'The attachment could not be opened.';
 
   @override
-  String get justificationAttachmentNotViewable =>
-      'This type of attachment cannot be displayed.';
+  String get justificationAttachmentNotViewable => 'This type of attachment cannot be displayed.';
 
   @override
   String justificationAttachmentTitle(String student) {
@@ -19072,12 +18030,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get remiseDepotTardifLabel => 'Accept late submissions';
 
   @override
-  String get remiseEnLigneHelp =>
-      'The parent uploads the copy from the portal, on the homework date at the latest.';
+  String get remiseEnLigneHelp => 'The parent uploads the copy from the portal, on the homework date at the latest.';
 
   @override
-  String get remiseEnClasseHelp =>
-      'The copy is handed in class; nothing is uploaded on the portal.';
+  String get remiseEnClasseHelp => 'The copy is handed in class; nothing is uploaded on the portal.';
 
   @override
   String remiseAvant(String heure) {
@@ -19091,27 +18047,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get remiseRetardAccepte => 'late accepted';
 
   @override
-  String get remiseRejectedNotHomework =>
-      'Submission settings only apply to homework: the server rejected them on this evaluation.';
+  String get remiseRejectedNotHomework => 'Submission settings only apply to homework: the server rejected them on this evaluation.';
 
   @override
   String get justificationStatusUnknown => 'Unknown status';
 
   @override
-  String get justificationRefusalNoAuthor =>
-      'Decision not sent: it was taken without a known user. Sign in again, then decide again.';
+  String get justificationRefusalNoAuthor => 'Decision not sent: it was taken without a known user. Sign in again, then decide again.';
 
   @override
-  String get justificationRefusalForbidden =>
-      'Decision not sent: you are missing the right to amend the register.';
+  String get justificationRefusalForbidden => 'Decision not sent: you are missing the right to amend the register.';
 
   @override
-  String get justificationRefusalRejected =>
-      'Decision rejected by the server. Decide again.';
+  String get justificationRefusalRejected => 'Decision rejected by the server. Decide again.';
 
   @override
-  String get justificationRefusalNotSent =>
-      'Decision not sent after several attempts. Decide again.';
+  String get justificationRefusalNotSent => 'Decision not sent after several attempts. Decide again.';
 
   @override
   String get depotsSectionTitle => 'Uploaded copies';
@@ -19159,8 +18110,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noteCommentaireEdit => 'Edit the comment';
 
   @override
-  String get noteCommentaireNeedsNote =>
-      'Enter the grade first: the comment goes with it.';
+  String get noteCommentaireNeedsNote => 'Enter the grade first: the comment goes with it.';
 
   @override
   String noteCommentaireTitle(String student) {
@@ -19171,8 +18121,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noteCommentaireLabel => 'Comment';
 
   @override
-  String get noteCommentaireHelper =>
-      'Visible to parents once published. Clear the field to remove the comment.';
+  String get noteCommentaireHelper => 'Visible to parents once published. Clear the field to remove the comment.';
 
   @override
   String get noteCommentaireSave => 'Save';
@@ -19187,24 +18136,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depotsEmptyTitle => 'No student in the class';
 
   @override
-  String get depotsEmptyDescription =>
-      'Copies uploaded by parents will show here, student by student.';
+  String get depotsEmptyDescription => 'Copies uploaded by parents will show here, student by student.';
 
   @override
-  String get publicationConfirmNotesPortal =>
-      'Also visible on the parent portal, with each grade\'s comment and the class average (from 3 grades)';
+  String get publicationConfirmNotesPortal => 'Also visible on the parent portal, with each grade\'s comment and the class average (from 3 grades)';
 
   @override
-  String get disciplinaryCaseVisibleToParents =>
-      'Visible to parents on the portal: the incident, its severity and its sanction. A summons shows as a meeting request.';
+  String get disciplinaryCaseVisibleToParents => 'Visible to parents on the portal: the incident, its severity and its sanction. A summons shows as a meeting request.';
 
   @override
-  String get disciplinaryCommentsInternal =>
-      'Internal to the school: comments are never shown to parents.';
+  String get disciplinaryCommentsInternal => 'Internal to the school: comments are never shown to parents.';
 
   @override
-  String get configurationSchoolPhoneOnPortal =>
-      'The school phone is shown to parents on the portal as the contact, with the logo.';
+  String get configurationSchoolPhoneOnPortal => 'The school phone is shown to parents on the portal as the contact, with the logo.';
 
   @override
   String get menuHrPersonnel => 'HR · Staff';
@@ -19213,8 +18157,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subMenuHrPersonnelFile => 'Staff file';
 
   @override
-  String get accueilModuleHrPersonnelDescription =>
-      'How many staff, who they are, and each one\'s record.';
+  String get accueilModuleHrPersonnelDescription => 'How many staff, who they are, and each one\'s record.';
 
   @override
   String get hrPersonnelEyebrow => 'HR · Staff';
@@ -19225,8 +18168,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrFileIntroUnknown =>
-      'Teachers, administrative and support staff, entered on the tablet and synced as soon as the network returns.';
+  String get hrFileIntroUnknown => 'Teachers, administrative and support staff, entered on the tablet and synced as soon as the network returns.';
 
   @override
   String get hrFileOnline => 'Online';
@@ -19342,12 +18284,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrFileResendNothing =>
-      'Nothing to resend: open the record to fix what the server refused.';
+  String get hrFileResendNothing => 'Nothing to resend: open the record to fix what the server refused.';
 
   @override
-  String get hrFileResendFailed =>
-      'The tablet could not restart the sending. Try again.';
+  String get hrFileResendFailed => 'The tablet could not restart the sending. Try again.';
 
   @override
   String get hrFileLoading => 'Loading the staff file';
@@ -19361,27 +18301,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrFileNoMatch => 'No staff member matches these filters.';
 
   @override
-  String get hrFileEmptyMessage =>
-      'Record the first staff member: identity, contract, then administrative documents. Everything works offline.';
+  String get hrFileEmptyMessage => 'Record the first staff member: identity, contract, then administrative documents. Everything works offline.';
 
   @override
-  String get hrFileErrorNever =>
-      'The staff file has never been downloaded to this tablet. Connect it once to fetch the records.';
+  String get hrFileErrorNever => 'The staff file has never been downloaded to this tablet. Connect it once to fetch the records.';
 
   @override
-  String get hrFileErrorSession =>
-      'Your session has expired. Offline entries stay on the tablet; sign in again to send them.';
+  String get hrFileErrorSession => 'Your session has expired. Offline entries stay on the tablet; sign in again to send them.';
 
   @override
-  String get hrFileErrorForbidden =>
-      'Your profile does not allow viewing staff records. Ask your school administrator for access.';
+  String get hrFileErrorForbidden => 'Your profile does not allow viewing staff records. Ask your school administrator for access.';
 
   @override
   String get hrFileErrorServerTitle => 'Server error';
 
   @override
-  String get hrFileErrorServer =>
-      'The server could not return the staff file. Try again in a moment; if it persists, give the code to support.';
+  String get hrFileErrorServer => 'The server could not return the staff file. Try again in a moment; if it persists, give the code to support.';
 
   @override
   String hrFileAdded(String name) {
@@ -19397,12 +18332,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrFileSavedOnline =>
-      'Saved on the tablet · being sent to the server';
+  String get hrFileSavedOnline => 'Saved on the tablet · being sent to the server';
 
   @override
-  String get hrFileSavedOffline =>
-      'Saved on the tablet — will be sent when the network returns';
+  String get hrFileSavedOffline => 'Saved on the tablet — will be sent when the network returns';
 
   @override
   String hrFileSavedProvisional(String number) {
@@ -19525,14 +18458,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String hrSyncPendingBody(String source) {
-    String _temp0 = intl.Intl.selectLogic(source, {
-      'server':
-          'Records or documents entered offline: they will reach the server when the network is back. They are not counted here yet — figures, list and PDF are the server\'s.',
-      'tablet':
-          'Records or documents entered offline: they will reach the server when the network is back. They are already counted here — figures and list are this tablet\'s.',
-      'other':
-          'Records or documents entered offline: they will reach the server when the network is back.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      source,
+      {
+        'server': 'Records or documents entered offline: they will reach the server when the network is back. They are not counted here yet — figures, list and PDF are the server\'s.',
+        'tablet': 'Records or documents entered offline: they will reach the server when the network is back. They are already counted here — figures and list are this tablet\'s.',
+        'other': 'Records or documents entered offline: they will reach the server when the network is back.',
+      },
+    );
     return '$_temp0';
   }
 
@@ -19615,8 +18548,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrDashboardEmptyTitle => 'No staff on file';
 
   @override
-  String get hrDashboardEmptyMessage =>
-      'The staff file is empty. Record the first staff member: their record, their contract and their documents.';
+  String get hrDashboardEmptyMessage => 'The staff file is empty. Record the first staff member: their record, their contract and their documents.';
 
   @override
   String get hrDashboardEmptyAction => 'Add a staff member';
@@ -19656,8 +18588,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrAgentNotFoundTitle => 'Staff member not found';
 
   @override
-  String get hrAgentNotFoundMessage =>
-      'This record is not in the tablet\'s staff file: the staff member may have been removed, or the link comes from another school.';
+  String get hrAgentNotFoundMessage => 'This record is not in the tablet\'s staff file: the staff member may have been removed, or the link comes from another school.';
 
   @override
   String get hrAgentNotFoundAction => 'Back to staff';
@@ -19684,15 +18615,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrAgentSectionsLabel => 'File sections';
 
   @override
-  String get hrAgentIdentityPhrase =>
-      'Who the staff member is and how to reach them';
+  String get hrAgentIdentityPhrase => 'Who the staff member is and how to reach them';
 
   @override
   String get hrAgentAddressPhrase => 'Where they live in Kinshasa';
 
   @override
-  String get hrAgentJobPhrase =>
-      'Their role at the school and how they are paid';
+  String get hrAgentJobPhrase => 'Their role at the school and how they are paid';
 
   @override
   String get hrAgentDocumentsPhrase => 'Their training and administrative file';
@@ -19807,23 +18736,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrAgentContractBlock => 'Contract status & pay';
 
   @override
-  String get hrAgentContractBlockHint =>
-      'The status sets how they are paid and which documents are required';
+  String get hrAgentContractBlockHint => 'The status sets how they are paid and which documents are required';
 
   @override
   String get hrAgentVacataire => 'Temporary / Service provider';
 
   @override
-  String get hrAgentPermanentPhrase =>
-      'Employed by the school, paid monthly on a base salary.';
+  String get hrAgentPermanentPhrase => 'Employed by the school, paid monthly on a base salary.';
 
   @override
-  String get hrAgentVacatairePhrase =>
-      'Paid for the hours actually worked (Attendance) or a flat fee.';
+  String get hrAgentVacatairePhrase => 'Paid for the hours actually worked (Attendance) or a flat fee.';
 
   @override
-  String get hrAgentConventionnePhrase =>
-      'Paid by the State (SECOPE number); the school adds a local bonus.';
+  String get hrAgentConventionnePhrase => 'Paid by the State (SECOPE number); the school adds a local bonus.';
 
   @override
   String get hrAgentSalary => 'Monthly base salary';
@@ -19849,15 +18774,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrAgentHoursInfo =>
-      'Hours will be taken automatically from Attendance for payroll.';
+  String get hrAgentHoursInfo => 'Hours will be taken automatically from Attendance for payroll.';
 
   @override
   String get hrAgentBonus => 'School’s local bonus';
 
   @override
-  String get hrAgentPayrollInfo =>
-      'Bonuses, advances and deductions (IPR, CNSS) are handled in Payroll.';
+  String get hrAgentPayrollInfo => 'Bonuses, advances and deductions (IPR, CNSS) are handled in Payroll.';
 
   @override
   String get hrAgentSalaryRequired => 'Base salary required';
@@ -19883,8 +18806,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrAgentCorrectionInfo =>
-      'A contract already starts on this date: it will be corrected, not added.';
+  String get hrAgentCorrectionInfo => 'A contract already starts on this date: it will be corrected, not added.';
 
   @override
   String hrAgentEndMoved(String date) {
@@ -19892,8 +18814,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrAgentEndRemoved =>
-      'The current contract will no longer have an end date.';
+  String get hrAgentEndRemoved => 'The current contract will no longer have an end date.';
 
   @override
   String hrAgentPreviousResumes(String date, String start) {
@@ -19916,12 +18837,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrAgentAmountsMissing => 'Pay not received on this tablet yet.';
 
   @override
-  String get hrAgentNoContract =>
-      'No contract set. Use “Edit profile” to set one.';
+  String get hrAgentNoContract => 'No contract set. Use “Edit profile” to set one.';
 
   @override
-  String get hrAgentNoContractRead =>
-      'No contract set: whoever manages payroll will do it.';
+  String get hrAgentNoContractRead => 'No contract set: whoever manages payroll will do it.';
 
   @override
   String get hrAgentHistory => 'Contract history';
@@ -19959,8 +18878,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrAgentDiplomaTitle => 'Title / option';
 
   @override
-  String get hrAgentDiplomasNone =>
-      'No diploma recorded. Use “Edit profile” to add one.';
+  String get hrAgentDiplomasNone => 'No diploma recorded. Use “Edit profile” to add one.';
 
   @override
   String get hrAgentDocuments => 'Administrative documents';
@@ -20016,8 +18934,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrAgentDocumentHeld =>
-      'Attached: it will be filed with the record';
+  String get hrAgentDocumentHeld => 'Attached: it will be filed with the record';
 
   @override
   String get hrAgentDocumentImport => 'Import a file';
@@ -20036,12 +18953,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrAgentHelpIdentity =>
-      'Valid voter card, passport or driving licence.';
+  String get hrAgentHelpIdentity => 'Valid voter card, passport or driving licence.';
 
   @override
-  String get hrAgentHelpDiploma =>
-      'The diploma for the highest level declared.';
+  String get hrAgentHelpDiploma => 'The diploma for the highest level declared.';
 
   @override
   String get hrAgentHelpAppointment => 'Signed by the owner or the management.';
@@ -20050,22 +18965,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrAgentHelpDecree => 'The State act carrying the SECOPE number.';
 
   @override
-  String get hrAgentHelpEmployment =>
-      'Signed by the staff member and the school.';
+  String get hrAgentHelpEmployment => 'Signed by the staff member and the school.';
 
   @override
   String get hrAgentHelpService => 'States the hours or the flat fee.';
 
   @override
-  String get hrAgentPickContractFirst =>
-      'Choose the contract status first (step 3).';
+  String get hrAgentPickContractFirst => 'Choose the contract status first (step 3).';
 
   @override
   String get hrAgentCamera => 'Scanning';
 
   @override
-  String get hrAgentCameraTip =>
-      'Lay the document flat, well lit, with all four corners in the frame';
+  String get hrAgentCameraTip => 'Lay the document flat, well lit, with all four corners in the frame';
 
   @override
   String get hrAgentCameraShoot => 'Capture';
@@ -20080,8 +18992,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrAgentCameraOff => 'Camera unavailable';
 
   @override
-  String get hrAgentCameraOffMessage =>
-      'Import the document from a file on the device.';
+  String get hrAgentCameraOffMessage => 'Import the document from a file on the device.';
 
   @override
   String get hrAgentCameraFailed => 'The photo could not be taken. Try again.';
@@ -20122,15 +19033,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrAgentUnchanged => 'No changes to save';
 
   @override
-  String get hrAgentContractFailed =>
-      'The record is saved, but not the contract. Try again: your entry is kept.';
+  String get hrAgentContractFailed => 'The record is saved, but not the contract. Try again: your entry is kept.';
 
   @override
   String get hrAgentLeaveTitle => 'Leave the new record?';
 
   @override
-  String get hrAgentLeaveMessage =>
-      'The staff member is not saved yet. The draft stays on this tablet, for your account only; document photos will have to be taken again.';
+  String get hrAgentLeaveMessage => 'The staff member is not saved yet. The draft stays on this tablet, for your account only; document photos will have to be taken again.';
 
   @override
   String get hrAgentLeaveKeep => 'Keep the draft';
@@ -20142,12 +19051,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrAgentLeaveStay => 'Keep editing';
 
   @override
-  String get hrAgentDraftRestored =>
-      'Draft restored: your previous entry is back.';
+  String get hrAgentDraftRestored => 'Draft restored: your previous entry is back.';
 
   @override
-  String get hrAgentDraftOffered =>
-      'An unfinished new record is waiting on this tablet.';
+  String get hrAgentDraftOffered => 'An unfinished new record is waiting on this tablet.';
 
   @override
   String get hrAgentDraftRestart => 'Start over';
@@ -20159,8 +19066,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrAgentDraftDelete => 'Delete';
 
   @override
-  String get hrAgentDocumentUnfiled =>
-      'Not saved on this tablet. The document is kept while this record stays open.';
+  String get hrAgentDocumentUnfiled => 'Not saved on this tablet. The document is kept while this record stays open.';
 
   @override
   String hrAgentUnfiled(int count, String documents) {
@@ -20185,19 +19091,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrAgentLeaveReplaces =>
-      'Keeping this entry will replace the draft already waiting on this tablet.';
+  String get hrAgentLeaveReplaces => 'Keeping this entry will replace the draft already waiting on this tablet.';
 
   @override
   String get hrAgentRestartTitle => 'Start over?';
 
   @override
-  String get hrAgentRestartMessage =>
-      'The draft and everything you have entered since will be erased.';
+  String get hrAgentRestartMessage => 'The draft and everything you have entered since will be erased.';
 
   @override
-  String get hrAgentContractRestored =>
-      'The staff member is saved, but not their contract. Your entry has been restored: it still has to be saved.';
+  String get hrAgentContractRestored => 'The staff member is saved, but not their contract. Your entry has been restored: it still has to be saved.';
 
   @override
   String get hrAgentLoading => 'Loading the record…';
@@ -20246,8 +19149,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrStaffReportForbidden =>
-      'You do not have access to the staff list.';
+  String get hrStaffReportForbidden => 'You do not have access to the staff list.';
 
   @override
   String hrStaffReportTooLarge(int lines, int cap) {
@@ -20261,23 +19163,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrDashboardErrorServerTitle => 'The server did not answer';
 
   @override
-  String get hrDashboardErrorServer =>
-      'The staff figures could not be read from the server. Try again in a moment; if the problem persists, contact support.';
+  String get hrDashboardErrorServer => 'The staff figures could not be read from the server. Try again in a moment; if the problem persists, contact support.';
 
   @override
   String get hrDashboardPendingOnlyTitle => 'Nothing on the server yet';
 
   @override
-  String get hrDashboardPendingOnlyMessage =>
-      'The staff entered on this tablet have not reached the server yet: they will appear here once sent.';
+  String get hrDashboardPendingOnlyMessage => 'The staff entered on this tablet have not reached the server yet: they will appear here once sent.';
 
   @override
-  String get hrStaffReportNoYear =>
-      'No current school year: the list cannot be numbered.';
+  String get hrStaffReportNoYear => 'No current school year: the list cannot be numbered.';
 
   @override
-  String get hrStaffReportSessionExpired =>
-      'Session expired: sign in again to print the list.';
+  String get hrStaffReportSessionExpired => 'Session expired: sign in again to print the list.';
 
   @override
   String get presenceProfileNotEvaluated => 'Not evaluated';
@@ -20295,24 +19193,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get presenceProfileRegular => 'Regular';
 
   @override
-  String get presenceProfileRuleNotEvaluated =>
-      'No day marked over the period.';
+  String get presenceProfileRuleNotEvaluated => 'No day marked over the period.';
 
   @override
-  String get presenceProfileRuleAbsentee =>
-      'Absent on at least 10% of the marked days, or at least 3 unjustified absences.';
+  String get presenceProfileRuleAbsentee => 'Absent on at least 10% of the marked days, or at least 3 unjustified absences.';
 
   @override
-  String get presenceProfileRuleLate =>
-      'Late on more than 15% of the marked days.';
+  String get presenceProfileRuleLate => 'Late on more than 15% of the marked days.';
 
   @override
-  String get presenceProfileRuleExemplary =>
-      'Present on at least 97% of the marked days, late on 5% at most.';
+  String get presenceProfileRuleExemplary => 'Present on at least 97% of the marked days, late on 5% at most.';
 
   @override
-  String get presenceProfileRuleRegular =>
-      'Neither often absent, often late nor exemplary.';
+  String get presenceProfileRuleRegular => 'Neither often absent, often late nor exemplary.';
 
   @override
   String get menuHrPresence => 'HR · Attendance';
@@ -20321,12 +19214,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subMenuHrPresenceRegister => 'Daily register';
 
   @override
-  String get accueilModuleHrPresenceDescription =>
-      'Who came in, at what time, and the month\'s totals.';
+  String get accueilModuleHrPresenceDescription => 'Who came in, at what time, and the month\'s totals.';
 
   @override
-  String get hrPresenceJustifyNotHere =>
-      'This attendance record is not on this tablet yet. Connect it, then try again.';
+  String get hrPresenceJustifyNotHere => 'This attendance record is not on this tablet yet. Connect it, then try again.';
 
   @override
   String get hrPresenceEyebrow => 'HR · Attendance';
@@ -20388,8 +19279,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrPresDashTileUnjustifiedDeducted => 'deducted from pay';
 
   @override
-  String get hrPresDashTileUnjustifiedKept =>
-      'no deduction: the school does not apply it';
+  String get hrPresDashTileUnjustifiedKept => 'no deduction: the school does not apply it';
 
   @override
   String get hrPresDashTileUnjustifiedNeutral => 'reported to payroll';
@@ -20401,8 +19291,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrPresDashTileUnscoredShort => 'Not marked';
 
   @override
-  String get hrPresDashTileUnscoredSome =>
-      'neither present nor absent · to complete';
+  String get hrPresDashTileUnscoredSome => 'neither present nor absent · to complete';
 
   @override
   String get hrPresDashTileUnscoredNone => 'everything is marked';
@@ -20416,8 +19305,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrPresDashTablet =>
-      'Figures computed by the tablet, unsent marks included. The PDF is back once online with everything sent.';
+  String get hrPresDashTablet => 'Figures computed by the tablet, unsent marks included. The PDF is back once online with everything sent.';
 
   @override
   String get hrPresDashMorning => 'This morning';
@@ -20484,8 +19372,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrPresDashNobodyToday => 'No staff member under contract today.';
 
   @override
-  String get hrPresDashMorningFailed =>
-      'The tablet’s register could not be read.';
+  String get hrPresDashMorningFailed => 'The tablet’s register could not be read.';
 
   @override
   String hrPresDashLateChip(String name, String time) {
@@ -20593,12 +19480,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrPresDashPayNoneHint =>
-      'The month’s unexcused absences are deducted from pay, pro rata to working days.';
+  String get hrPresDashPayNoneHint => 'The month’s unexcused absences are deducted from pay, pro rata to working days.';
 
   @override
-  String get hrPresDashPayOffHint =>
-      'The school does not apply the absence deduction.';
+  String get hrPresDashPayOffHint => 'The school does not apply the absence deduction.';
 
   @override
   String hrPresDashPayDue(String elided, String month, String amount) {
@@ -20637,8 +19522,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrPresDashTrendHint => 'Attendance and punctuality, week by week';
 
   @override
-  String get hrPresDashTrendTooFew =>
-      'Not enough marked weeks for a trend yet.';
+  String get hrPresDashTrendTooFew => 'Not enough marked weeks for a trend yet.';
 
   @override
   String hrPresDashTrendAverage(int rate) {
@@ -20646,11 +19530,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String hrPresDashTrendPoint(
-    String date,
-    String presence,
-    String punctuality,
-  ) {
+  String hrPresDashTrendPoint(String date, String presence, String punctuality) {
     return 'Week of $date · attendance $presence · punctuality $punctuality';
   }
 
@@ -20666,27 +19546,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrPresDashCategoryHint =>
-      'Attendance and punctuality for the month';
+  String get hrPresDashCategoryHint => 'Attendance and punctuality for the month';
 
   @override
   String get hrPresDashCategoryNone => 'Nobody was expected this month.';
 
   @override
-  String get hrPresDashDaysHint =>
-      'Staff by status · tap a day to open its register';
+  String get hrPresDashDaysHint => 'Staff by status · tap a day to open its register';
 
   @override
   String get hrPresDashMonthsHint => 'Staff-days by status';
 
   @override
-  String hrPresDashDayBar(
-    String when,
-    int onTime,
-    int late,
-    int absent,
-    int unscored,
-  ) {
+  String hrPresDashDayBar(String when, int onTime, int late, int absent, int unscored) {
     return '$when · $onTime on time · $late late · $absent absent · $unscored not marked';
   }
 
@@ -20694,23 +19566,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrPresDashCalendar => 'Attendance calendar';
 
   @override
-  String get hrPresDashCalendarHint =>
-      'One row per staff member, one cell per day · the eye opens the details, a cell opens that day’s register';
+  String get hrPresDashCalendarHint => 'One row per staff member, one cell per day · the eye opens the details, a cell opens that day’s register';
 
   @override
   String get hrPresDashCalendarDetail => 'Details';
 
   @override
   String hrPresDashCalendarDay(String weekday, int day) {
-    String _temp0 = intl.Intl.selectLogic(weekday, {
-      '1': 'M',
-      '2': 'T',
-      '3': 'W',
-      '4': 'T',
-      '5': 'F',
-      '6': 'S',
-      'other': 'S',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      weekday,
+      {
+        '1': 'M',
+        '2': 'T',
+        '3': 'W',
+        '4': 'T',
+        '5': 'F',
+        '6': 'S',
+        'other': 'S',
+      },
+    );
     return '$_temp0$day';
   }
 
@@ -20757,30 +19631,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrPresDashPdfDone => 'PDF ready';
 
   @override
-  String get hrPresDashPdfOffline =>
-      'The PDF is prepared by the server: available once online with everything sent.';
+  String get hrPresDashPdfOffline => 'The PDF is prepared by the server: available once online with everything sent.';
 
   @override
   String get hrPresDashEmptyTitle => 'No staff to mark';
 
   @override
-  String get hrPresDashEmptyMessage =>
-      'The staff file is empty. Attendance will appear once staff members are recorded in HR · Staff.';
+  String get hrPresDashEmptyMessage => 'The staff file is empty. Attendance will appear once staff members are recorded in HR · Staff.';
 
   @override
   String get hrPresDashEmptyAction => 'Open the staff file';
 
   @override
-  String get hrPresDashNoContract =>
-      'No staff member is under contract over this period. Choose another period.';
+  String get hrPresDashNoContract => 'No staff member is under contract over this period. Choose another period.';
 
   @override
-  String get hrPresDashNoClass =>
-      'Weekend or school holidays: no attendance to show. Choose another period.';
+  String get hrPresDashNoClass => 'Weekend or school holidays: no attendance to show. Choose another period.';
 
   @override
-  String get hrPresRegIntro =>
-      'The prefect or vice-principal marks attendance from the tablet, in class or at the gate — even offline.';
+  String get hrPresRegIntro => 'The prefect or vice-principal marks attendance from the tablet, in class or at the gate — even offline.';
 
   @override
   String get hrPresRegEveryoneMarked => 'Everyone is marked';
@@ -20848,23 +19717,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrPresRegHintOnTime =>
-      'Marking someone now counts as on time. The time can then be corrected in the timeline.';
+  String get hrPresRegHintOnTime => 'Marking someone now counts as on time. The time can then be corrected in the timeline.';
 
   @override
-  String get hrPresRegHintLate =>
-      'The grace period is over: marking someone now counts as late.';
+  String get hrPresRegHintLate => 'The grace period is over: marking someone now counts as late.';
 
   @override
-  String get hrPresRegHintPast =>
-      'On a past day, an arrival is recorded at the start time. It can then be corrected.';
+  String get hrPresRegHintPast => 'On a past day, an arrival is recorded at the start time. It can then be corrected.';
 
   @override
   String get hrPresRegSwipeHint => 'Swipe right: arrived · left: absent';
 
   @override
-  String get hrPresRegDoneBody =>
-      'All that is left is to validate the day’s report.';
+  String get hrPresRegDoneBody => 'All that is left is to validate the day’s report.';
 
   @override
   String hrPresRegBeforeStart(String time) {
@@ -20914,8 +19779,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrPresRegJustify => 'Excuse';
 
   @override
-  String get hrPresRegNobodyYet =>
-      'Nobody has arrived yet. Arrivals appear here, in order.';
+  String get hrPresRegNobodyYet => 'Nobody has arrived yet. Arrivals appear here, in order.';
 
   @override
   String get hrPresRegNoAbsent => 'Nobody is absent for now.';
@@ -20937,12 +19801,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrPresRegAbsentQuestion => 'Is the absence excused?';
 
   @override
-  String get hrPresRegAbsentWithReason =>
-      'Excused absence: nothing deducted from pay.';
+  String get hrPresRegAbsentWithReason => 'Excused absence: nothing deducted from pay.';
 
   @override
-  String get hrPresRegAbsentNoReason =>
-      'Without a reason, the absence is unexcused: it counts in the month’s deduction. A reason can still be added until the month is closed.';
+  String get hrPresRegAbsentNoReason => 'Without a reason, the absence is unexcused: it counts in the month’s deduction. A reason can still be added until the month is closed.';
 
   @override
   String get hrPresRegConfirmUnjustified => 'Absent · unexcused';
@@ -20982,8 +19844,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrPresRegToastUnjustified =>
-      'Unexcused: counts in this month’s deduction';
+  String get hrPresRegToastUnjustified => 'Unexcused: counts in this month’s deduction';
 
   @override
   String get hrPresRegToastSending => 'Sending to the server';
@@ -20995,8 +19856,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrPresRegToastReportSending => 'Being sent to the server';
 
   @override
-  String get hrPresRegToastReportStored =>
-      'Saved on the tablet · will be sent once back online';
+  String get hrPresRegToastReportStored => 'Saved on the tablet · will be sent once back online';
 
   @override
   String get hrPresRegToastReopened => 'Report reopened';
@@ -21008,8 +19868,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrPresRegToastFrozen => 'Daily report validated';
 
   @override
-  String get hrPresRegToastFrozenDetail =>
-      'Reopen the report to change attendance';
+  String get hrPresRegToastFrozenDetail => 'Reopen the report to change attendance';
 
   @override
   String get hrPresRegToastJustified => 'Excuse saved';
@@ -21176,13 +20035,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String hrPresFileWeekday(String day) {
-    String _temp0 = intl.Intl.selectLogic(day, {
-      '1': 'Mon',
-      '2': 'Tue',
-      '3': 'Wed',
-      '4': 'Thu',
-      'other': 'Fri',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      day,
+      {
+        '1': 'Mon',
+        '2': 'Tue',
+        '3': 'Wed',
+        '4': 'Thu',
+        'other': 'Fri',
+      },
+    );
     return '$_temp0';
   }
 
@@ -21251,8 +20113,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrPresFileIncidentsNone => 'No lateness or absence this month.';
 
   @override
-  String get hrPresFileMonthClosed =>
-      'Month closed: justifications can no longer change.';
+  String get hrPresFileMonthClosed => 'Month closed: justifications can no longer change.';
 
   @override
   String hrPresFilePay(String month) {
@@ -21295,8 +20156,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrPresFilePayGross => 'gross';
 
   @override
-  String get hrPresFilePayOff =>
-      'The absence deduction is turned off in the payroll settings.';
+  String get hrPresFilePayOff => 'The absence deduction is turned off in the payroll settings.';
 
   @override
   String hrPresFileProfile(String rule) {
@@ -21304,8 +20164,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrPresFileRuleNotEvaluated =>
-      'fewer than 10 marked days in the period';
+  String get hrPresFileRuleNotEvaluated => 'fewer than 10 marked days in the period';
 
   @override
   String get hrPresFileRuleAbsentee => 'absences ≥ 10% or 3 unexcused';
@@ -21323,18 +20182,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrPresFileRemind => 'Send a reminder';
 
   @override
-  String get hrPresFileRemindTooltip =>
-      'Opens WhatsApp with a message to review before sending';
+  String get hrPresFileRemindTooltip => 'Opens WhatsApp with a message to review before sending';
 
   @override
-  String hrPresFileRemindMessage(
-    String name,
-    String month,
-    int late,
-    int absences,
-    int toJustify,
-    String school,
-  ) {
+  String hrPresFileRemindMessage(String name, String month, int late, int absences, int toJustify, String school) {
     String _temp0 = intl.Intl.pluralLogic(
       late,
       locale: localeName,
@@ -21358,8 +20209,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrPresFileRemindFailed =>
-      'WhatsApp could not be opened on this device.';
+  String get hrPresFileRemindFailed => 'WhatsApp could not be opened on this device.';
 
   @override
   String hrPresFileHoliday(String month) {
@@ -21437,8 +20287,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrPresFileWatch => 'To watch';
 
   @override
-  String get hrPresFileWatchHint =>
-      'At least one unexcused absence, or three late arrivals.';
+  String get hrPresFileWatchHint => 'At least one unexcused absence, or three late arrivals.';
 
   @override
   String hrPresFileWatchUnjustified(int count) {
@@ -21476,15 +20325,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrPresFileListHint =>
-      'Sort by attendance, lateness or absences; the eye opens the full record.';
+  String get hrPresFileListHint => 'Sort by attendance, lateness or absences; the eye opens the full record.';
 
   @override
   String get hrPresFileYearListTitle => 'Attendance month by month';
 
   @override
-  String get hrPresFileYearListHint =>
-      'Each cell = attendance rate of the month. Tap a cell to open the record on that month.';
+  String get hrPresFileYearListHint => 'Each cell = attendance rate of the month. Tap a cell to open the record on that month.';
 
   @override
   String get hrPresFileSearch => 'Name, position, staff number…';
@@ -21589,8 +20436,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrPresFileHolidayMessage =>
-      'No school day this month. Go back to the current month or switch to the yearly view.';
+  String get hrPresFileHolidayMessage => 'No school day this month. Go back to the current month or switch to the yearly view.';
 
   @override
   String get hrPresFileCurrentMonth => 'Current month';
@@ -21602,8 +20448,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrPresFileEmptyMessage => 'The staff file is empty.';
 
   @override
-  String get hrPresFileNoMatch =>
-      'Change the search, the category or the selected profile.';
+  String get hrPresFileNoMatch => 'Change the search, the category or the selected profile.';
 
   @override
   String hrPresFileClearProfile(String profile) {
@@ -21616,8 +20461,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrPresRecapIntro =>
-      'Attendance totals per staff member, to close then hand over to Payroll.';
+  String get hrPresRecapIntro => 'Attendance totals per staff member, to close then hand over to Payroll.';
 
   @override
   String hrPresRecapClosedOn(String when) {
@@ -21680,11 +20524,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrPresRecapRateNone => 'attendance rate —';
 
   @override
-  String hrPresRecapEquationA11y(
-    String planned,
-    String deducted,
-    String toPay,
-  ) {
+  String hrPresRecapEquationA11y(String planned, String deducted, String toPay) {
     return '$planned planned salaries, minus $deducted deductions, equals $toPay to pay';
   }
 
@@ -21842,8 +20682,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrPresRecapStepStateTodo => 'to come';
 
   @override
-  String get hrPresRecapScoredBody =>
-      'Some staff were not marked. Tap a day to open its register; left as is, they will be counted present at closing.';
+  String get hrPresRecapScoredBody => 'Some staff were not marked. Tap a day to open its register; left as is, they will be counted present at closing.';
 
   @override
   String hrPresRecapDayChip(int count, String day) {
@@ -21870,12 +20709,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrPresRecapAbsentHourly => 'paid by the hour: nothing to deduct';
 
   @override
-  String get hrPresRecapAbsentOff =>
-      'no deduction: the school has not enabled it';
+  String get hrPresRecapAbsentOff => 'no deduction: the school has not enabled it';
 
   @override
-  String get hrPresRecapAbsentClosedDay =>
-      'Saturday or closed day: outside the rate, but counted by Payroll';
+  String get hrPresRecapAbsentClosedDay => 'Saturday or closed day: outside the rate, but counted by Payroll';
 
   @override
   String get hrPresRecapJustify => 'Excuse';
@@ -21934,15 +20771,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrPresRecapToastKeepFailed =>
-      'The choice could not be saved on the tablet. Try again.';
+  String get hrPresRecapToastKeepFailed => 'The choice could not be saved on the tablet. Try again.';
 
   @override
   String get hrPresRecapDecidedNoneBody => 'No unexcused absence this month.';
 
   @override
-  String get hrPresRecapClosedBody =>
-      'Closing freezes the month’s attendance: Payroll is computed from these figures.';
+  String get hrPresRecapClosedBody => 'Closing freezes the month’s attendance: Payroll is computed from these figures.';
 
   @override
   String hrPresRecapClosedUnsynced(int count) {
@@ -21956,8 +20791,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrPresRecapSentBody =>
-      'The hand-over to Payroll starts by itself after closing.';
+  String get hrPresRecapSentBody => 'The hand-over to Payroll starts by itself after closing.';
 
   @override
   String get hrPresRecapSendOffline => 'Closed, waiting for the network';
@@ -21972,12 +20806,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrPresRecapSendFailed => 'The hand-over to Payroll failed';
 
   @override
-  String get hrPresRecapSendFailedBody =>
-      'The server refused the closing: the month stays open. Check it, then try again.';
+  String get hrPresRecapSendFailedBody => 'The server refused the closing: the month stays open. Check it, then try again.';
 
   @override
-  String get hrPresRecapSendForbidden =>
-      'The server refused the closing: this account may not close a month.';
+  String get hrPresRecapSendForbidden => 'The server refused the closing: this account may not close a month.';
 
   @override
   String hrPresRecapSendClosedOn(String when) {
@@ -22091,8 +20923,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrPresRecapLegend =>
-      'NJ = unexcused · J = excused · tap a row to open the sheet';
+  String get hrPresRecapLegend => 'NJ = unexcused · J = excused · tap a row to open the sheet';
 
   @override
   String get hrPresRecapDialogOvertitle => 'Attendance closing';
@@ -22137,12 +20968,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrPresRecapDialogAbsencesOff =>
-      'Shown in the payroll ledger, without deduction';
+  String get hrPresRecapDialogAbsencesOff => 'Shown in the payroll ledger, without deduction';
 
   @override
-  String get hrPresRecapDialogAbsencesPlain =>
-      'Read by Payroll with the closed month';
+  String get hrPresRecapDialogAbsencesPlain => 'Read by Payroll with the closed month';
 
   @override
   String hrPresRecapDialogLates(int minutes) {
@@ -22182,15 +21011,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String hrPresRecapWeekday(String weekday, int day) {
-    String _temp0 = intl.Intl.selectLogic(weekday, {
-      '1': 'Monday',
-      '2': 'Tuesday',
-      '3': 'Wednesday',
-      '4': 'Thursday',
-      '5': 'Friday',
-      '6': 'Saturday',
-      'other': 'Sunday',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      weekday,
+      {
+        '1': 'Monday',
+        '2': 'Tuesday',
+        '3': 'Wednesday',
+        '4': 'Thursday',
+        '5': 'Friday',
+        '6': 'Saturday',
+        'other': 'Sunday',
+      },
+    );
     return '$_temp0 $day';
   }
 
@@ -22261,8 +21093,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrPresRecapHolidayBody =>
-      'No school day this month: nothing to hand over to Payroll.';
+  String get hrPresRecapHolidayBody => 'No school day this month: nothing to hand over to Payroll.';
 
   @override
   String get hrPresRecapHolidayBack => 'Back to the current month';
@@ -22303,34 +21134,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String hrPresenceWeekdayDay(String weekday, int day) {
-    String _temp0 = intl.Intl.selectLogic(weekday, {
-      '1': 'Mon',
-      '2': 'Tue',
-      '3': 'Wed',
-      '4': 'Thu',
-      '5': 'Fri',
-      '6': 'Sat',
-      'other': 'Sun',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      weekday,
+      {
+        '1': 'Mon',
+        '2': 'Tue',
+        '3': 'Wed',
+        '4': 'Thu',
+        '5': 'Fri',
+        '6': 'Sat',
+        'other': 'Sun',
+      },
+    );
     return '$_temp0 $day';
   }
 
   @override
   String hrPresenceMonthShort(String month) {
-    String _temp0 = intl.Intl.selectLogic(month, {
-      '1': 'Jan',
-      '2': 'Feb',
-      '3': 'Mar',
-      '4': 'Apr',
-      '5': 'May',
-      '6': 'Jun',
-      '7': 'Jul',
-      '8': 'Aug',
-      '9': 'Sep',
-      '10': 'Oct',
-      '11': 'Nov',
-      'other': 'Dec',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      month,
+      {
+        '1': 'Jan',
+        '2': 'Feb',
+        '3': 'Mar',
+        '4': 'Apr',
+        '5': 'May',
+        '6': 'Jun',
+        '7': 'Jul',
+        '8': 'Aug',
+        '9': 'Sep',
+        '10': 'Oct',
+        '11': 'Nov',
+        'other': 'Dec',
+      },
+    );
     return '$_temp0';
   }
 
@@ -22409,23 +21246,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrPresenceErrorServerTitle => 'The server did not respond';
 
   @override
-  String get hrPresenceErrorServer =>
-      'Staff attendance could not be read from the server. Try again in a moment; if the problem persists, contact support.';
+  String get hrPresenceErrorServer => 'Staff attendance could not be read from the server. Try again in a moment; if the problem persists, contact support.';
 
   @override
   String get hrPresenceReportTitle => 'Staff attendance';
 
   @override
-  String get hrPresenceReportTooltip =>
-      'Download this table as a PDF, as shown';
+  String get hrPresenceReportTooltip => 'Download this table as a PDF, as shown';
 
   @override
-  String get hrPresenceReportForbidden =>
-      'You do not have access to staff attendance.';
+  String get hrPresenceReportForbidden => 'You do not have access to staff attendance.';
 
   @override
-  String get hrPresenceReportNoYear =>
-      'No current school year: the document cannot be numbered.';
+  String get hrPresenceReportNoYear => 'No current school year: the document cannot be numbered.';
 
   @override
   String hrPresenceReportTooLarge(int lines, int cap) {
@@ -22433,15 +21266,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrPresenceReportFailed =>
-      'The staff attendance document could not be prepared.';
+  String get hrPresenceReportFailed => 'The staff attendance document could not be prepared.';
 
   @override
   String get subMenuHrPresenceFiche => 'Individual record';
 
   @override
-  String get hrPresenceFicheSubtitle =>
-      'Pick a staff member: their attendance profile, by month or for the year.';
+  String get hrPresenceFicheSubtitle => 'Pick a staff member: their attendance profile, by month or for the year.';
 
   @override
   String get hrPresenceProfilesLoading => 'Loading attendance profiles';
@@ -22484,39 +21315,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrPresenceNoYearTitle => 'No current school year';
 
   @override
-  String get hrPresenceNoYearMessage =>
-      'The school is between two years: the yearly view returns when the next one opens.';
+  String get hrPresenceNoYearMessage => 'The school is between two years: the yearly view returns when the next one opens.';
 
   @override
-  String get hrPresenceRecapCloseRefused =>
-      'The server refused the last action on this month (closing or reopening): check the month, then try again.';
+  String get hrPresenceRecapCloseRefused => 'The server refused the last action on this month (closing or reopening): check the month, then try again.';
 
   @override
-  String get hrPresenceRecapRefusedForbidden =>
-      'Reopening refused by the server: this account may not reopen a month.';
+  String get hrPresenceRecapRefusedForbidden => 'Reopening refused by the server: this account may not reopen a month.';
 
   @override
-  String get hrPresenceRecapRefusedPayroll =>
-      'Reopening refused by the server: this month\'s payroll is validated, it can no longer be reopened.';
+  String get hrPresenceRecapRefusedPayroll => 'Reopening refused by the server: this month\'s payroll is validated, it can no longer be reopened.';
 
   @override
-  String get hrPresenceRecapRefusedOutOfYear =>
-      'Reopening refused by the server: this month is outside the current school year.';
+  String get hrPresenceRecapRefusedOutOfYear => 'Reopening refused by the server: this month is outside the current school year.';
 
   @override
-  String get hrPresenceAgentNotFoundMessage =>
-      'The server does not know this staff member in this school: they may have been removed, or the link comes from another school.';
+  String get hrPresenceAgentNotFoundMessage => 'The server does not know this staff member in this school: they may have been removed, or the link comes from another school.';
 
   @override
-  String get hrPresenceErrorForbidden =>
-      'Your profile does not allow you to view staff attendance.';
+  String get hrPresenceErrorForbidden => 'Your profile does not allow you to view staff attendance.';
 
   @override
   String get menuHrPayroll => 'HR · Payroll';
 
   @override
-  String get accueilModuleHrPayrollDescription =>
-      'The month\'s ledger, advances and loans, arrears and the pay scale.';
+  String get accueilModuleHrPayrollDescription => 'The month\'s ledger, advances and loans, arrears and the pay scale.';
 
   @override
   String get subMenuPayrollAdvances => 'Advances & loans';
@@ -22525,12 +21348,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subMenuPayrollSettings => 'Settings';
 
   @override
-  String get payrollSettingsDiscardMessage =>
-      'Unsaved changes to the pay scale will be lost.';
+  String get payrollSettingsDiscardMessage => 'Unsaved changes to the pay scale will be lost.';
 
   @override
-  String get payrollSettingsNotYetSynced =>
-      'The pay scale has not been downloaded to this tablet yet: default values are shown.';
+  String get payrollSettingsNotYetSynced => 'The pay scale has not been downloaded to this tablet yet: default values are shown.';
 
   @override
   String get payrollAdvanceApprove => 'Approve';
@@ -22551,8 +21372,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollAdvanceRefuseConfirm => 'Refuse the request';
 
   @override
-  String get payrollAdvanceRefuseHint =>
-      'The reason is passed on to the bursar; a new request remains possible.';
+  String get payrollAdvanceRefuseHint => 'The reason is passed on to the bursar; a new request remains possible.';
 
   @override
   String payrollToastAdvanceApproved(String amount, String name) {
@@ -22661,8 +21481,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollDashCurrentMonth => 'Current month';
 
   @override
-  String get payrollDashNotTracked =>
-      'Payroll validated before v2: its payments were not recorded, nothing can be tracked.';
+  String get payrollDashNotTracked => 'Payroll validated before v2: its payments were not recorded, nothing can be tracked.';
 
   @override
   String get payrollAdvanceRetractedNote => 'Withdrawn by the requester';
@@ -22676,8 +21495,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollPayslipDownloadProvisional => 'Provisional payslip (PDF)';
 
   @override
-  String get payrollPayslipOnlineOnly =>
-      'Available online only: the server renders the provisional payslip.';
+  String get payrollPayslipOnlineOnly => 'Available online only: the server renders the provisional payslip.';
 
   @override
   String payrollPayslipPreviewFileName(String month) {
@@ -22685,29 +21503,30 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollToastValidatedMeanwhile =>
-      'The payroll has just been validated: request the sealed payslip instead.';
+  String get payrollToastValidatedMeanwhile => 'The payroll has just been validated: request the sealed payslip instead.';
 
   @override
-  String get payrollToastPreviewUnsynced =>
-      'Some of this month\'s entries are still waiting to be sent: the provisional payslip does not show them.';
+  String get payrollToastPreviewUnsynced => 'Some of this month\'s entries are still waiting to be sent: the provisional payslip does not show them.';
 
   @override
   String payrollMonthShort(String month) {
-    String _temp0 = intl.Intl.selectLogic(month, {
-      '1': 'Jan',
-      '2': 'Feb',
-      '3': 'Mar',
-      '4': 'Apr',
-      '5': 'May',
-      '6': 'Jun',
-      '7': 'Jul',
-      '8': 'Aug',
-      '9': 'Sep',
-      '10': 'Oct',
-      '11': 'Nov',
-      'other': 'Dec',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      month,
+      {
+        '1': 'Jan',
+        '2': 'Feb',
+        '3': 'Mar',
+        '4': 'Apr',
+        '5': 'May',
+        '6': 'Jun',
+        '7': 'Jul',
+        '8': 'Aug',
+        '9': 'Sep',
+        '10': 'Oct',
+        '11': 'Nov',
+        'other': 'Dec',
+      },
+    );
     return '$_temp0';
   }
 
@@ -22729,23 +21548,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollDashErrorServerTitle => 'The server did not answer';
 
   @override
-  String get payrollDashErrorServer =>
-      'The payroll dashboard could not be read from the server. Try again in a moment; if the problem persists, contact support.';
+  String get payrollDashErrorServer => 'The payroll dashboard could not be read from the server. Try again in a moment; if the problem persists, contact support.';
 
   @override
-  String get payrollDashErrorForbidden =>
-      'Your account cannot read the payroll. Ask the school administrator for this right.';
+  String get payrollDashErrorForbidden => 'Your account cannot read the payroll. Ask the school administrator for this right.';
 
   @override
   String get payrollNoValue => '—';
 
   @override
-  String get payrollDashRefreshOffline =>
-      'Offline: the dashboard was not reread; the figures shown are the previous ones.';
+  String get payrollDashRefreshOffline => 'Offline: the dashboard was not reread; the figures shown are the previous ones.';
 
   @override
-  String get payrollDashRefreshFailed =>
-      'The dashboard could not be reread; the figures shown are the previous ones.';
+  String get payrollDashRefreshFailed => 'The dashboard could not be reread; the figures shown are the previous ones.';
 
   @override
   String get payrollDashNotTrackedKpi => 'Not tracked before v2';
@@ -22754,8 +21569,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollTbEyebrow => 'HR · Payroll';
 
   @override
-  String get payrollTbIntro =>
-      'What payroll was meant to cost, what it really costs, and what is left to pay.';
+  String get payrollTbIntro => 'What payroll was meant to cost, what it really costs, and what is left to pay.';
 
   @override
   String get payrollTbLoading => 'Loading the payroll dashboard';
@@ -22893,8 +21707,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollTbStepTodo => 'to come';
 
   @override
-  String get payrollTbAttendanceTodo =>
-      'Absences and hours for the month to close';
+  String get payrollTbAttendanceTodo => 'Absences and hours for the month to close';
 
   @override
   String get payrollTbAttendanceTaken => 'Carried into payroll';
@@ -22905,8 +21718,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollTbPreparedTodo =>
-      'Variables, bonuses and advances to check';
+  String get payrollTbPreparedTodo => 'Variables, bonuses and advances to check';
 
   @override
   String get payrollTbPreparedDone => 'Submitted';
@@ -23037,23 +21849,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollTbPayoutsDraft =>
-      'Payroll in preparation: nothing is paid before management approval';
+  String get payrollTbPayoutsDraft => 'Payroll in preparation: nothing is paid before management approval';
 
   @override
-  String get payrollTbPayoutsSubmitted =>
-      'Payroll submitted: nothing is paid before management approval';
+  String get payrollTbPayoutsSubmitted => 'Payroll submitted: nothing is paid before management approval';
 
   @override
-  String get payrollTbPayoutsHint =>
-      'Hover a month for details, tap it to show it';
+  String get payrollTbPayoutsHint => 'Hover a month for details, tap it to show it';
 
   @override
   String get payrollTbDeferred => 'Deferred';
 
   @override
-  String get payrollTbMonthNoAmount =>
-      'Not approved yet: open this month for its amounts';
+  String get payrollTbMonthNoAmount => 'Not approved yet: open this month for its amounts';
 
   @override
   String get payrollTbLoansTitle => 'Loans and advances';
@@ -23126,8 +21934,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollTbDebtsNoneShort => 'No unpaid salary';
 
   @override
-  String get payrollTbDebtsNone =>
-      'All salaries on approved payrolls are paid.';
+  String get payrollTbDebtsNone => 'All salaries on approved payrolls are paid.';
 
   @override
   String get payrollTbSettleLink => 'Settle arrears';
@@ -23200,8 +22007,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollTbPdfDone => 'PDF ready';
 
   @override
-  String get payrollTbPdfOffline =>
-      'The PDF is built by the server: it needs the network.';
+  String get payrollTbPdfOffline => 'The PDF is built by the server: it needs the network.';
 
   @override
   String payrollTbPayslip(String month) {
@@ -23232,12 +22038,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollTbDeductionsNone => 'No deduction this month.';
 
   @override
-  String get payrollTbDetailMissing =>
-      'This month’s details are not on this tablet yet.';
+  String get payrollTbDetailMissing => 'This month’s details are not on this tablet yet.';
 
   @override
-  String get payrollTbDetailStale =>
-      'The total comes from the server; the details on this tablet do not match it yet. Sync to align them.';
+  String get payrollTbDetailStale => 'The total comes from the server; the details on this tablet do not match it yet. Sync to align them.';
 
   @override
   String payrollTbAgentArrears(String amount) {
@@ -23269,8 +22073,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollTbNotFinal =>
-      'Amounts are provisional until payroll is approved';
+  String get payrollTbNotFinal => 'Amounts are provisional until payroll is approved';
 
   @override
   String get payrollTbFinal => 'Payroll approved · final amounts';
@@ -23349,8 +22152,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollTbPriority => 'Priority';
 
   @override
-  String get payrollTbDebtNote =>
-      'Arrears stay on their original month. They are settled by an arrears payment.';
+  String get payrollTbDebtNote => 'Arrears stay on their original month. They are settled by an arrears payment.';
 
   @override
   String get payrollTbNatureOpening => 'Opening balance';
@@ -23365,15 +22167,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollTbNoAgent => 'No one to pay';
 
   @override
-  String get payrollTbNoAgentHint =>
-      'The staff file is empty: payroll cannot be prepared. Add staff in HR · Staff.';
+  String get payrollTbNoAgentHint => 'The staff file is empty: payroll cannot be prepared. Add staff in HR · Staff.';
 
   @override
   String get payrollTbOpenStaffFile => 'Open the staff file';
 
   @override
-  String get payrollTbNoPayrollHint =>
-      'This month is not kept in ETEELO. Go back to the current month.';
+  String get payrollTbNoPayrollHint => 'This month is not kept in ETEELO. Go back to the current month.';
 
   @override
   String payrollTbOffline(String date) {
@@ -23389,8 +22189,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollCfgTitle => 'Payroll settings';
 
   @override
-  String get payrollCfgIntro =>
-      'The school’s scale and payment rules: what is withheld, at what rate, how staff are paid and who approves. Payrolls already validated never change.';
+  String get payrollCfgIntro => 'The school’s scale and payment rules: what is withheld, at what rate, how staff are paid and who approves. Payrolls already validated never change.';
 
   @override
   String get payrollCfgLoading => 'Loading the scale';
@@ -23433,12 +22232,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollCfgFixErrors => 'Fix the fields in red to save';
 
   @override
-  String get payrollCfgOffline =>
-      'No network: the scale is saved online. Your entry stays on screen.';
+  String get payrollCfgOffline => 'No network: the scale is saved online. Your entry stays on screen.';
 
   @override
-  String get payrollCfgReadOnlyNotice =>
-      'Read only: only management edits the scale.';
+  String get payrollCfgReadOnlyNotice => 'Read only: only management edits the scale.';
 
   @override
   String payrollCfgDaysValue(int n) {
@@ -23547,8 +22344,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollCfgAttendanceSub => 'Basis for unjustified absences';
 
   @override
-  String get payrollCfgAttendanceNote =>
-      'The reference changes every month: a day not worked is gross ÷ working days of the month, Monday to Friday.';
+  String get payrollCfgAttendanceNote => 'The reference changes every month: a day not worked is gross ÷ working days of the month, Monday to Friday.';
 
   @override
   String payrollCfgDayTitle(String month) {
@@ -23569,8 +22365,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollCfgAbsence => 'Withhold unjustified absences';
 
   @override
-  String get payrollCfgAbsenceHint =>
-      'Days worked come from attendance. A justified absence is never withheld.';
+  String get payrollCfgAbsenceHint => 'Days worked come from attendance. A justified absence is never withheld.';
 
   @override
   String get payrollCfgIprTitle => 'IPR — Professional tax on earnings (DGI)';
@@ -23582,15 +22377,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollCfgLegal => 'Withhold IPR and CNSS';
 
   @override
-  String get payrollCfgLegalHint =>
-      'When off, neither is withheld; the rates are kept.';
+  String get payrollCfgLegalHint => 'When off, neither is withheld; the rates are kept.';
 
   @override
   String get payrollCfgIprFlat => 'Flat amount';
 
   @override
-  String get payrollCfgIprFlatHint =>
-      'Withheld as soon as the month’s gross is positive.';
+  String get payrollCfgIprFlatHint => 'Withheld as soon as the month’s gross is positive.';
 
   @override
   String payrollCfgUnitPerAgent(String symbol) {
@@ -23601,15 +22394,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollCfgCnssTitle => 'Social security & employer charges';
 
   @override
-  String get payrollCfgCnssSub =>
-      'Employee share withheld · employer shares paid by the school';
+  String get payrollCfgCnssSub => 'Employee share withheld · employer shares paid by the school';
 
   @override
   String get payrollCfgCnssEmployee => 'CNSS — employee share';
 
   @override
-  String get payrollCfgCnssEmployeeHint =>
-      'Withheld on the payslip. 0% if staff are not registered.';
+  String get payrollCfgCnssEmployeeHint => 'Withheld on the payslip. 0% if staff are not registered.';
 
   @override
   String get payrollCfgCnssEmployer => 'CNSS — employer share';
@@ -23627,8 +22418,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollCfgOnem => 'ONEM';
 
   @override
-  String get payrollCfgOnemHint =>
-      'National employment office · employer cost.';
+  String get payrollCfgOnemHint => 'National employment office · employer cost.';
 
   @override
   String get payrollCfgUnitOfBase => '% of base';
@@ -23646,8 +22436,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollCfgChildcare => 'Staff children’s fees (PC/E)';
 
   @override
-  String get payrollCfgChildcareHint =>
-      'School fees of staff children, withheld from pay. The bursar enters the amount each month.';
+  String get payrollCfgChildcareHint => 'School fees of staff children, withheld from pay. The bursar enters the amount each month.';
 
   @override
   String get payrollCfgOvertime => 'Overtime multiplier';
@@ -23701,15 +22490,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollCfgKinds => 'Statuses entitled to allowances';
 
   @override
-  String get payrollCfgPaymentsSub =>
-      'Values suggested by the assistants, approval circuit and checks';
+  String get payrollCfgPaymentsSub => 'Values suggested by the assistants, approval circuit and checks';
 
   @override
   String get payrollCfgShare => 'Default suggested share';
 
   @override
-  String get payrollCfgShareHint =>
-      'Pre-filled at the “Amounts to pay” step. The rest becomes an arrear.';
+  String get payrollCfgShareHint => 'Pre-filled at the “Amounts to pay” step. The rest becomes an arrear.';
 
   @override
   String get payrollCfgUnitOfNet => '% of net';
@@ -23718,8 +22505,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollCfgRounding => 'Default rounding (down)';
 
   @override
-  String get payrollCfgRoundingHint =>
-      'The rounding difference becomes an arrear.';
+  String get payrollCfgRoundingHint => 'The rounding difference becomes an arrear.';
 
   @override
   String get payrollCfgToCent => 'To the cent';
@@ -23731,23 +22517,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollCfgCircuit => 'Every payment goes through the circuit';
 
   @override
-  String get payrollCfgCircuitHint =>
-      'When on, a salary can no longer be paid directly: an approved or declared payment is needed.';
+  String get payrollCfgCircuitHint => 'When on, a salary can no longer be paid directly: an approved or declared payment is needed.';
 
   @override
-  String get payrollCfgDeclaration =>
-      'Allow declaration with the promoter’s agreement';
+  String get payrollCfgDeclaration => 'Allow declaration with the promoter’s agreement';
 
   @override
-  String get payrollCfgDeclarationHint =>
-      'The bursar can create a payment without waiting for management, who check it afterwards. Off: every payment needs approval.';
+  String get payrollCfgDeclarationHint => 'The bursar can create a payment without waiting for management, who check it afterwards. Off: every payment needs approval.';
 
   @override
   String get payrollCfgLimit => 'Declaration limit';
 
   @override
-  String get payrollCfgLimitHint =>
-      'Above it, management approval is required again.';
+  String get payrollCfgLimitHint => 'Above it, management approval is required again.';
 
   @override
   String payrollCfgUnitNoLimit(String symbol) {
@@ -23758,12 +22540,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollCfgProof => 'Proof required';
 
   @override
-  String get payrollCfgProofHint =>
-      'At least one image (agreement, sign-off sheet) to declare.';
+  String get payrollCfgProofHint => 'At least one image (agreement, sign-off sheet) to declare.';
 
   @override
-  String get payrollCfgFundsNote =>
-      'When the cash desk does not cover a payment, the screen warns and the payment is still possible.';
+  String get payrollCfgFundsNote => 'When the cash desk does not cover a payment, the screen warns and the payment is still possible.';
 
   @override
   String get payrollCfgMethods => 'Ways to give agreement';
@@ -23813,8 +22593,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollCfgConfirm => 'Confirm';
 
   @override
-  String get payrollCfgArrearsSub =>
-      'Settlement order and manually created arrears';
+  String get payrollCfgArrearsSub => 'Settlement order and manually created arrears';
 
   @override
   String get payrollCfgOrder => 'Settlement order (“Pay arrears” assistant)';
@@ -23823,15 +22602,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollCfgOrderOldest => 'Oldest first';
 
   @override
-  String get payrollCfgOrderOldestHint =>
-      'Each amount settles the oldest month first';
+  String get payrollCfgOrderOldestHint => 'Each amount settles the oldest month first';
 
   @override
   String get payrollCfgOrderPriority => 'Priorities first';
 
   @override
-  String get payrollCfgOrderPriorityHint =>
-      'Arrears “to settle first” go ahead';
+  String get payrollCfgOrderPriorityHint => 'Arrears “to settle first” go ahead';
 
   @override
   String get payrollCfgNatures => 'Kinds allowed for a manual arrear';
@@ -23852,15 +22629,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollCfgArrearLimit => 'Declared arrear: limit';
 
   @override
-  String get payrollCfgArrearLimitHint =>
-      'Above it, management must approve the arrear.';
+  String get payrollCfgArrearLimitHint => 'Above it, management must approve the arrear.';
 
   @override
   String get payrollCfgOpeningProof => 'Proof required for an opening balance';
 
   @override
-  String get payrollCfgOpeningProofHint =>
-      'Photo of the old ledger or paper payroll.';
+  String get payrollCfgOpeningProofHint => 'Photo of the old ledger or paper payroll.';
 
   @override
   String get payrollCfgAdvancesSub => 'Rules applied when granting';
@@ -23869,29 +22644,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollCfgAdvancesToggle => 'Grant salary advances';
 
   @override
-  String get payrollCfgAdvancesToggleHint =>
-      'An advance is repaid in 1 month. When off, what is running is still withheld to the end.';
+  String get payrollCfgAdvancesToggleHint => 'An advance is repaid in 1 month. When off, what is running is still withheld to the end.';
 
   @override
   String get payrollCfgLoansToggle => 'Grant staff loans';
 
   @override
-  String get payrollCfgLoansToggleHint =>
-      'A loan is repaid over several months.';
+  String get payrollCfgLoansToggleHint => 'A loan is repaid over several months.';
 
   @override
   String get payrollCfgAdvanceMax => 'Installment limit';
 
   @override
-  String get payrollCfgAdvanceMaxHint =>
-      'Above it, a warning is shown when granting.';
+  String get payrollCfgAdvanceMaxHint => 'Above it, a warning is shown when granting.';
 
   @override
   String get payrollCfgLoanMonths => 'Maximum loan term';
 
   @override
-  String get payrollCfgLoanMonthsHint =>
-      'A salary advance is always repaid in 1 month.';
+  String get payrollCfgLoanMonthsHint => 'A salary advance is always repaid in 1 month.';
 
   @override
   String get payrollCfgPayslipTitle => 'Payslip';
@@ -23914,8 +22685,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollCfgSignatureHint => 'Empty: the paper form’s title.';
 
   @override
-  String get payrollCfgHistorySub =>
-      'Each save creates a version. A validated payroll keeps its month’s scale, even if it changes later.';
+  String get payrollCfgHistorySub => 'Each save creates a version. A validated payroll keeps its month’s scale, even if it changes later.';
 
   @override
   String get payrollCfgHistoryCurrent => 'In force';
@@ -23936,8 +22706,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollCfgHistoryInitial => 'Set-up';
 
   @override
-  String get payrollCfgHistoryEmpty =>
-      'No saved version: the default scale applies.';
+  String get payrollCfgHistoryEmpty => 'No saved version: the default scale applies.';
 
   @override
   String get payrollCfgHistoryOffline => 'The history needs the network.';
@@ -23946,8 +22715,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollCfgHistoryError => 'The history could not be read.';
 
   @override
-  String get payrollCfgHistoryForbidden =>
-      'Your account cannot read the history.';
+  String get payrollCfgHistoryForbidden => 'Your account cannot read the history.';
 
   @override
   String get payrollCfgRetry => 'Retry';
@@ -24020,12 +22788,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollCfgRecapNone => 'No payroll in preparation is affected.';
 
   @override
-  String get payrollCfgRecapKeep =>
-      'Payrolls already validated keep their scale. A new version will be added to the history.';
+  String get payrollCfgRecapKeep => 'Payrolls already validated keep their scale. A new version will be added to the history.';
 
   @override
-  String get payrollCfgRecapNoLimit =>
-      'Declarations will have no limit: the bursar can declare any amount. I confirm.';
+  String get payrollCfgRecapNoLimit => 'Declarations will have no limit: the bursar can declare any amount. I confirm.';
 
   @override
   String get payrollCfgRecapReview => 'Review';
@@ -24042,23 +22808,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollCfgFailBusy =>
-      'An earlier save is still waiting to be sent. Try again once syncing is done.';
+  String get payrollCfgFailBusy => 'An earlier save is still waiting to be sent. Try again once syncing is done.';
 
   @override
-  String get payrollCfgFailChanged =>
-      'The scale changed on another device. It has been read again; your entry is kept: check it, then save.';
+  String get payrollCfgFailChanged => 'The scale changed on another device. It has been read again; your entry is kept: check it, then save.';
 
   @override
-  String get payrollCfgFailInvalid =>
-      'The server refuses these settings. Check the values.';
+  String get payrollCfgFailInvalid => 'The server refuses these settings. Check the values.';
 
   @override
   String get payrollCfgFailForbidden => 'Your account cannot change the scale.';
 
   @override
-  String get payrollCfgFailOther =>
-      'The scale could not be saved. Your entry is kept.';
+  String get payrollCfgFailOther => 'The scale could not be saved. Your entry is kept.';
 
   @override
   String get payrollCfgSimTitle => 'Simulation';
@@ -24123,20 +22885,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String presenceMonthShort(String month) {
-    String _temp0 = intl.Intl.selectLogic(month, {
-      '1': 'Jan',
-      '2': 'Feb',
-      '3': 'Mar',
-      '4': 'Apr',
-      '5': 'May',
-      '6': 'Jun',
-      '7': 'Jul',
-      '8': 'Aug',
-      '9': 'Sep',
-      '10': 'Oct',
-      '11': 'Nov',
-      'other': 'Dec',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      month,
+      {
+        '1': 'Jan',
+        '2': 'Feb',
+        '3': 'Mar',
+        '4': 'Apr',
+        '5': 'May',
+        '6': 'Jun',
+        '7': 'Jul',
+        '8': 'Aug',
+        '9': 'Sep',
+        '10': 'Oct',
+        '11': 'Nov',
+        'other': 'Dec',
+      },
+    );
     return '$_temp0';
   }
 
@@ -24147,12 +22912,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrPresenceProfilesReportTitle => 'Staff individual sheet';
 
   @override
-  String get hrPresenceProfilesReportTooltip =>
-      'Download the list shown as a PDF, with its filters';
+  String get hrPresenceProfilesReportTooltip => 'Download the list shown as a PDF, with its filters';
 
   @override
-  String get hrPresenceProfilesReportFailed =>
-      'The individual sheet list could not be prepared.';
+  String get hrPresenceProfilesReportFailed => 'The individual sheet list could not be prepared.';
 
   @override
   String get hrPresenceSheetTitle => 'Attendance sheet';
@@ -24161,24 +22924,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrPresenceSheetTooltip => 'Download the attendance sheet as a PDF';
 
   @override
-  String get hrPresenceSheetTooltipSealed =>
-      'Download the closed month\'s attendance sheet: sealed document';
+  String get hrPresenceSheetTooltipSealed => 'Download the closed month\'s attendance sheet: sealed document';
 
   @override
-  String get hrPresenceSheetTooltipDraft =>
-      'Download the attendance sheet: provisional, the period is not closed';
+  String get hrPresenceSheetTooltipDraft => 'Download the attendance sheet: provisional, the period is not closed';
 
   @override
-  String get hrPresenceSheetForbidden =>
-      'A closed month\'s sheet is a sealed document: issuing documents is also required.';
+  String get hrPresenceSheetForbidden => 'A closed month\'s sheet is a sealed document: issuing documents is also required.';
 
   @override
-  String get hrPresenceSheetNotFound =>
-      'This staff member, or the month\'s school year, cannot be found on the server.';
+  String get hrPresenceSheetNotFound => 'This staff member, or the month\'s school year, cannot be found on the server.';
 
   @override
-  String get hrPresenceSheetFailed =>
-      'The attendance sheet could not be prepared.';
+  String get hrPresenceSheetFailed => 'The attendance sheet could not be prepared.';
 
   @override
   String get hrPresenceSheetUnsentTitle => 'Records waiting to be sent';
@@ -24305,8 +23063,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollAgentEmpty => 'No payslip';
 
   @override
-  String get payrollAgentEmptyHint =>
-      'The agent will appear in the month\'s payroll once their contract is recorded in the staff file.';
+  String get payrollAgentEmptyHint => 'The agent will appear in the month\'s payroll once their contract is recorded in the staff file.';
 
   @override
   String get payrollLedgerOpenAgent => 'Open the agent sheet';
@@ -24399,8 +23156,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollCalcRateFull =>
-      'Payout rate for the month · 100 % — full net paid';
+  String get payrollCalcRateFull => 'Payout rate for the month · 100 % — full net paid';
 
   @override
   String get payrollCalcFixed => 'Fixed amount';
@@ -24409,15 +23165,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollCalcDeferred => 'Unpaid share → arrears';
 
   @override
-  String get payrollCalcAfterValidation =>
-      'Payments will be possible after validation.';
+  String get payrollCalcAfterValidation => 'Payments will be possible after validation.';
 
   @override
   String get payrollKpiSchoolDeductions => 'School deductions';
 
   @override
-  String get payrollKpiSchoolDeductionsDetail =>
-      'Absences · IPR/CNSS · childcare';
+  String get payrollKpiSchoolDeductionsDetail => 'Absences · IPR/CNSS · childcare';
 
   @override
   String get payrollKpiLoans => 'Advances & loans';
@@ -24439,8 +23193,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollAgentLoansEmpty =>
-      'No advance or loan. Requests are made in HR · Payroll ▸ Advances & loans.';
+  String get payrollAgentLoansEmpty => 'No advance or loan. Requests are made in HR · Payroll ▸ Advances & loans.';
 
   @override
   String get payrollAgentArrearsTitle => 'Salary arrears';
@@ -24454,8 +23207,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollAgentArrearPriority => 'to settle first';
 
   @override
-  String get payrollAgentArrearsEmpty =>
-      'No arrears: no past month is overdue.';
+  String get payrollAgentArrearsEmpty => 'No arrears: no past month is overdue.';
 
   @override
   String get payrollAgentArrearsSettle => 'Settle the arrears';
@@ -24498,11 +23250,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollAgentTotalsNet => 'Net due';
 
   @override
-  String payrollAgentNextInstallmentCarried(
-    String amount,
-    String month,
-    String carried,
-  ) {
+  String payrollAgentNextInstallmentCarried(String amount, String month, String carried) {
     return 'Next instalment: $amount on the $month payroll · $carried carried over';
   }
 
@@ -24510,24 +23258,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollAgentArrearsDetail => 'See the detail';
 
   @override
-  String get payrollBarDraftWriteDetail =>
-      'Tap a staff member to open their sheet; the pencil on their row opens this month\'s variable items directly.';
+  String get payrollBarDraftWriteDetail => 'Tap a staff member to open their sheet; the pencil on their row opens this month\'s variable items directly.';
 
   @override
-  String get payrollBarSubmittedManageDetail =>
-      'Check the ledger, then validate it, or send it back to the bursar with a reason.';
+  String get payrollBarSubmittedManageDetail => 'Check the ledger, then validate it, or send it back to the bursar with a reason.';
 
   @override
-  String get payrollBarValidatedDetail =>
-      'Amounts are frozen: pay each staff member from their row, then send out the payslips.';
+  String get payrollBarValidatedDetail => 'Amounts are frozen: pay each staff member from their row, then send out the payslips.';
 
   @override
-  String get payrollPayoutBarFullDetail =>
-      'If cash does not cover everything, set a rate for the month, or a fixed amount in a staff member\'s pay profile.';
+  String get payrollPayoutBarFullDetail => 'If cash does not cover everything, set a rate for the month, or a fixed amount in a staff member\'s pay profile.';
 
   @override
-  String get payrollDebtIntro =>
-      'What the school still owes its staff on approved payrolls. Each amount stays tied to its original month.';
+  String get payrollDebtIntro => 'What the school still owes its staff on approved payrolls. Each amount stays tied to its original month.';
 
   @override
   String payrollDebtAgents(int n) {
@@ -24634,16 +23377,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollDebtReserved => 'Payment in progress';
 
   @override
-  String get payrollDebtReservedHint =>
-      'A payment in progress already covers these amounts. Follow it in Payments.';
+  String get payrollDebtReservedHint => 'A payment in progress already covers these amounts. Follow it in Payments.';
 
   @override
-  String get payrollDebtPayHint =>
-      '“Pay” opens a payment, spread from the oldest month to the newest. Nothing is paid until it is approved or declared.';
+  String get payrollDebtPayHint => '“Pay” opens a payment, spread from the oldest month to the newest. Nothing is paid until it is approved or declared.';
 
   @override
-  String get payrollDebtManualNoPriority =>
-      'An arrear created by hand cannot be prioritised: it is paid in month order.';
+  String get payrollDebtManualNoPriority => 'An arrear created by hand cannot be prioritised: it is paid in month order.';
 
   @override
   String get payrollDebtRecord => 'Staff pay record';
@@ -24693,12 +23433,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollDebtNoMatch => 'No arrears in this filter';
 
   @override
-  String get payrollDebtEmptyHint =>
-      'The school owes its staff nothing on approved payrolls. An arrear appears as soon as an approved payroll is not fully paid.';
+  String get payrollDebtEmptyHint => 'The school owes its staff nothing on approved payrolls. An arrear appears as soon as an approved payroll is not fully paid.';
 
   @override
-  String get payrollDebtFootnote =>
-      'Tap a staff member for the month-by-month detail · an arrear stays tied to its original month on the payslip';
+  String get payrollDebtFootnote => 'Tap a staff member for the month-by-month detail · an arrear stays tied to its original month on the payslip';
 
   @override
   String payrollListRange(int from, int to, int total) {
@@ -24709,19 +23447,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollManualTitle => 'Arrears created by hand';
 
   @override
-  String get payrollManualSubtitle =>
-      'Opening balances, back pay and adjustments — outside calculated payrolls';
+  String get payrollManualSubtitle => 'Opening balances, back pay and adjustments — outside calculated payrolls';
 
   @override
-  String get payrollManualSubtitleAgent =>
-      'Opening balances and adjustments for this staff member';
+  String get payrollManualSubtitleAgent => 'Opening balances and adjustments for this staff member';
 
   @override
   String get payrollManualEmpty => 'No arrears created by hand.';
 
   @override
-  String get payrollManualEmptyAgent =>
-      'No arrears created by hand for this staff member.';
+  String get payrollManualEmptyAgent => 'No arrears created by hand for this staff member.';
 
   @override
   String get payrollManualFilter => 'Progress of arrears created by hand';
@@ -24848,8 +23583,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollManualReasonHint => 'At least 4 characters';
 
   @override
-  String get payrollManualReasonShort =>
-      'Write a reason of at least 4 characters.';
+  String get payrollManualReasonShort => 'Write a reason of at least 4 characters.';
 
   @override
   String get payrollManualAgreement => 'Management\'s agreement';
@@ -24874,8 +23608,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollManualProofOffline =>
-      'This proof is not on the tablet: you need the network to read it.';
+  String get payrollManualProofOffline => 'This proof is not on the tablet: you need the network to read it.';
 
   @override
   String get payrollManualProofFailed => 'The proof could not be opened.';
@@ -24958,20 +23691,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollManualRejectHint =>
-      'The arrear is not due. The reason goes to the bursar, who can correct and submit again.';
+  String get payrollManualRejectHint => 'The arrear is not due. The reason goes to the bursar, who can correct and submit again.';
 
   @override
-  String get payrollManualWithdrawHint =>
-      'The arrear no longer waits for management. Nothing is due to staff.';
+  String get payrollManualWithdrawHint => 'The arrear no longer waits for management. Nothing is due to staff.';
 
   @override
-  String get payrollManualConformHint =>
-      'You confirm the agreement declared by the bursar. A correct declaration can no longer be flagged.';
+  String get payrollManualConformHint => 'You confirm the agreement declared by the bursar. A correct declaration can no longer be flagged.';
 
   @override
-  String get payrollManualFlagHint =>
-      'The bursar sees the flag and can cancel the declaration. The arrear stays due meanwhile.';
+  String get payrollManualFlagHint => 'The bursar sees the flag and can cancel the declaration. The arrear stays due meanwhile.';
 
   @override
   String get payrollManualFlagPick => 'Choose the reason for the flag';
@@ -24988,35 +23717,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollManualBack => 'Back';
 
   @override
-  String get payrollManualRuleOffline =>
-      'This action needs the network. Try again once the connection is back.';
+  String get payrollManualRuleOffline => 'This action needs the network. Try again once the connection is back.';
 
   @override
   String get payrollManualRuleBusy => 'This arrear is already being sent.';
 
   @override
-  String get payrollManualRuleInUse =>
-      'A payment already pays or reserves this arrear.';
+  String get payrollManualRuleInUse => 'A payment already pays or reserves this arrear.';
 
   @override
-  String get payrollManualRuleState =>
-      'This arrear\'s state no longer allows this action.';
+  String get payrollManualRuleState => 'This arrear\'s state no longer allows this action.';
 
   @override
-  String get payrollManualRefusedByServer =>
-      'The server rejected this action. The details above say why.';
+  String get payrollManualRefusedByServer => 'The server rejected this action. The details above say why.';
 
   @override
-  String get payrollManualInvalid =>
-      'Type, period or amount outside the school\'s settings.';
+  String get payrollManualInvalid => 'Type, period or amount outside the school\'s settings.';
 
   @override
-  String get payrollManualDeclarationOff =>
-      'Declaration is turned off in the school\'s settings.';
+  String get payrollManualDeclarationOff => 'Declaration is turned off in the school\'s settings.';
 
   @override
-  String get payrollManualDeclarationLimit =>
-      'The declaration limit is exceeded.';
+  String get payrollManualDeclarationLimit => 'The declaration limit is exceeded.';
 
   @override
   String get payrollManualProofRequired => 'A proof is required.';
@@ -25048,8 +23770,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollRecordsTitle => 'Staff records';
 
   @override
-  String get payrollRecordsIntro =>
-      'Each staff member\'s account: what they should have received, what they received, what the school still owes them and what they are repaying.';
+  String get payrollRecordsIntro => 'Each staff member\'s account: what they should have received, what they received, what the school still owes them and what they are repaying.';
 
   @override
   String get payrollRecordsNoStaff => 'No staff';
@@ -25234,8 +23955,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollRecordAccount => 'Account statement';
 
   @override
-  String get payrollRecordAccountHint =>
-      'What the staff member should have received, what they received, and what the school still owes them — month by month';
+  String get payrollRecordAccountHint => 'What the staff member should have received, what they received, and what the school still owes them — month by month';
 
   @override
   String get payrollRecordDue => 'Due (approved months)';
@@ -25255,8 +23975,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollRecordAccountNote =>
-      'Tap a month to show its pay sheet below · the running balance only counts approved months.';
+  String get payrollRecordAccountNote => 'Tap a month to show its pay sheet below · the running balance only counts approved months.';
 
   @override
   String get payrollRecordColMonth => 'Month';
@@ -25321,8 +24040,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollRecordTabCalc => 'Calculation';
 
   @override
-  String get payrollRecordLegacy =>
-      'This month predates payment tracking: it is considered paid.';
+  String get payrollRecordLegacy => 'This month predates payment tracking: it is considered paid.';
 
   @override
   String get payrollRecordNoPayment => 'No payment for this month.';
@@ -25369,8 +24087,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollLoansIntroAdvance =>
-      'Each request follows the expense circuit: management approves, the cash desk pays out, then the advance is withheld from net pay in one go.';
+  String get payrollLoansIntroAdvance => 'Each request follows the expense circuit: management approves, the cash desk pays out, then the advance is withheld from net pay in one go.';
 
   @override
   String payrollLoansCount(int n) {
@@ -25473,8 +24190,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollLoansFiledNote =>
-      'Filed by the bursar · also in Expenses ▸ Approvals';
+  String get payrollLoansFiledNote => 'Filed by the bursar · also in Expenses ▸ Approvals';
 
   @override
   String payrollLoansApprovedNote(String date, String name) {
@@ -25516,8 +24232,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollLoansEmpty => 'No advance or loan';
 
   @override
-  String get payrollLoansEmptyHint =>
-      'An advance or a loan is requested like an expense: management approves, the cash desk pays out, payroll withholds.';
+  String get payrollLoansEmptyHint => 'An advance or a loan is requested like an expense: management approves, the cash desk pays out, payroll withholds.';
 
   @override
   String get payrollLoansFile => 'File a request';
@@ -25576,12 +24291,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollLoansDocument => 'Debt acknowledgment';
 
   @override
-  String get payrollLoansDocumentOffline =>
-      'The debt acknowledgment is printed online.';
+  String get payrollLoansDocumentOffline => 'The debt acknowledgment is printed online.';
 
   @override
-  String get payrollLoansDocumentUnavailable =>
-      'The debt acknowledgment can be printed once the request is approved.';
+  String get payrollLoansDocumentUnavailable => 'The debt acknowledgment can be printed once the request is approved.';
 
   @override
   String get payrollLoansAgent => 'Beneficiary';
@@ -25600,8 +24313,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollPayslipProvisionalBanner =>
-      'Provisional — payroll not yet approved by the head';
+  String get payrollPayslipProvisionalBanner => 'Provisional — payroll not yet approved by the head';
 
   @override
   String get payrollPayslipName => 'Full name';
@@ -25691,12 +24403,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrPresenceRecapReopenReasonRequired => 'A reason is required.';
 
   @override
-  String get hrPresenceRecapReopenHelper =>
-      'Recorded with the action. Validated days stay validated: reopen the day to fix, then close again. The month\'s attendance sheet is cancelled.';
+  String get hrPresenceRecapReopenHelper => 'Recorded with the action. Validated days stay validated: reopen the day to fix, then close again. The month\'s attendance sheet is cancelled.';
 
   @override
-  String get hrPresenceRecapReopenedOnTablet =>
-      'Reopening saved on this tablet, waiting to be sent';
+  String get hrPresenceRecapReopenedOnTablet => 'Reopening saved on this tablet, waiting to be sent';
 
   @override
   String get payrollPayslipUnjustifiedLabel => 'Unexcused absences';
@@ -25720,47 +24430,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrPresenceRecapWithDeduction => 'With deduction';
 
   @override
-  String get payrollRuleDeductionTypeInUse =>
-      'This deduction has already been used: archive it instead.';
+  String get payrollRuleDeductionTypeInUse => 'This deduction has already been used: archive it instead.';
 
   @override
-  String get payrollRuleDeductionTypeLabelTaken =>
-      'An active deduction in this currency already has this label.';
+  String get payrollRuleDeductionTypeLabelTaken => 'An active deduction in this currency already has this label.';
 
   @override
-  String get payrollRuleDeductionTypeLimit =>
-      'Six active deductions at most per currency: archive one to continue.';
+  String get payrollRuleDeductionTypeLimit => 'Six active deductions at most per currency: archive one to continue.';
 
   @override
-  String get payrollRuleDeductionTypeCodeTaken =>
-      'This code is already used by another deduction, even an archived one.';
+  String get payrollRuleDeductionTypeCodeTaken => 'This code is already used by another deduction, even an archived one.';
 
   @override
-  String get payrollRuleDeductionTypeFieldLocked =>
-      'This deduction has been used: its code and currency can no longer change.';
+  String get payrollRuleDeductionTypeFieldLocked => 'This deduction has been used: its code and currency can no longer change.';
 
   @override
-  String get payrollRuleDeductionTypeCurrencyUnknown =>
-      'This currency is not set up for the school.';
+  String get payrollRuleDeductionTypeCurrencyUnknown => 'This currency is not set up for the school.';
 
   @override
-  String get payrollRuleDeductionTypeArchived =>
-      'This deduction is archived: it can only be set to 0.';
+  String get payrollRuleDeductionTypeArchived => 'This deduction is archived: it can only be set to 0.';
 
   @override
-  String get payrollRuleDeductionCurrency =>
-      'This deduction was entered in another currency than the month\'s payroll.';
+  String get payrollRuleDeductionCurrency => 'This deduction was entered in another currency than the month\'s payroll.';
 
   @override
-  String get payrollRuleDeductionTypeGone =>
-      'This deduction was deleted or refused.';
+  String get payrollRuleDeductionTypeGone => 'This deduction was deleted or refused.';
 
   @override
   String get payrollDeductionsTitle => 'School deductions';
 
   @override
-  String get payrollDeductionsSubtitle =>
-      'Your own deductions, next to the five standard ones. The default amount applies to every agent paid in its currency; the ledger\'s pencil replaces it for one agent.';
+  String get payrollDeductionsSubtitle => 'Your own deductions, next to the five standard ones. The default amount applies to every agent paid in its currency; the ledger\'s pencil replaces it for one agent.';
 
   @override
   String get payrollDeductionsEmpty => 'No deduction yet.';
@@ -25787,8 +24487,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollDeductionsCode => 'Code';
 
   @override
-  String get payrollDeductionsCodeInvalid =>
-      '2 to 12 characters: letters, digits, - or _.';
+  String get payrollDeductionsCodeInvalid => '2 to 12 characters: letters, digits, - or _.';
 
   @override
   String get payrollDeductionsDescription => 'Description';
@@ -25803,19 +24502,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollDeductionsDefaultAmount => 'Default amount';
 
   @override
-  String get payrollDeductionsDefaultHint =>
-      'Withheld every month from every agent paid in this currency, unless an amount is entered for that agent. At 0, nothing is withheld.';
+  String get payrollDeductionsDefaultHint => 'Withheld every month from every agent paid in this currency, unless an amount is entered for that agent. At 0, nothing is withheld.';
 
   @override
-  String get payrollDeductionsLockedHint =>
-      'This deduction has been used: its code and currency can no longer change.';
+  String get payrollDeductionsLockedHint => 'This deduction has been used: its code and currency can no longer change.';
 
   @override
   String get payrollDeductionsColDefault => 'Default';
 
   @override
-  String get payrollRuleAdvanceKindDisabled =>
-      'The school no longer grants this type of advance: see the payroll configuration.';
+  String get payrollRuleAdvanceKindDisabled => 'The school no longer grants this type of advance: see the payroll configuration.';
 
   @override
   String get payrollVarsSectionEarnings => 'Earnings';
@@ -25837,8 +24533,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollRuleDeductionTypeRefused =>
-      'An edited deduction was refused: fix it in the configuration, then sync.';
+  String get payrollRuleDeductionTypeRefused => 'An edited deduction was refused: fix it in the configuration, then sync.';
 
   @override
   String get payrollDeductionsArchive => 'Archive';
@@ -25871,8 +24566,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollDeductionsPending => 'Waiting to be sent';
 
   @override
-  String get payrollDeductionsDeleteBody =>
-      'This deduction will be permanently removed.';
+  String get payrollDeductionsDeleteBody => 'This deduction will be permanently removed.';
 
   @override
   String get payrollToastDeductionTypeSaved => 'Deduction saved.';
@@ -25902,8 +24596,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollVarsCustomClear => 'Set to 0';
 
   @override
-  String get payrollRuleDeductionTypeUnknown =>
-      'A deduction refers to a type this tablet does not know yet: synchronise.';
+  String get payrollRuleDeductionTypeUnknown => 'A deduction refers to a type this tablet does not know yet: synchronise.';
 
   @override
   String get payrollDeductionRefusedDismiss => 'Got it';
@@ -25915,12 +24608,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollAgentTotalsCustom => 'School deductions';
 
   @override
-  String get payrollKpiSchoolDeductionsDetailCustom =>
-      'Absences · IPR/CNSS · childcare · school';
+  String get payrollKpiSchoolDeductionsDetailCustom => 'Absences · IPR/CNSS · childcare · school';
 
   @override
-  String get payrollConfirmFixedDeductionsCustom =>
-      'Deductions (absences, IPR/CNSS, PC/E, school)';
+  String get payrollConfirmFixedDeductionsCustom => 'Deductions (absences, IPR/CNSS, PC/E, school)';
 
   @override
   String payrollDeductionForeignNotice(String list) {
@@ -26067,8 +24758,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get coteCellEtapePartielle =>
-      'Partial step: the missing mark counts as 0';
+  String get coteCellEtapePartielle => 'Partial step: the missing mark counts as 0';
 
   @override
   String get coteLegendEtape => 'Step average (:2)';
@@ -26178,8 +24868,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resultsScopeChange => 'Change';
 
   @override
-  String get coteRejectedStatutWithValue =>
-      'Refused: an absent or exempt student has no grade.';
+  String get coteRejectedStatutWithValue => 'Refused: an absent or exempt student has no grade.';
 
   @override
   String coteStepGroupTrimester(int numero) {
@@ -26346,20 +25035,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get coteFichesClassFilled => 'All filled sheets of the class';
 
   @override
-  String get resultatsDocumentBusy =>
-      'Another print is being prepared on the server. Try again in a moment.';
+  String get resultatsDocumentBusy => 'Another print is being prepared on the server. Try again in a moment.';
 
   @override
-  String get resultatsDocumentForbidden =>
-      'Your account is not allowed to get this document.';
+  String get resultatsDocumentForbidden => 'Your account is not allowed to get this document.';
 
   @override
-  String get coteFichesUnsent =>
-      'Some marks are not sent yet: a filled sheet will not include them.';
+  String get coteFichesUnsent => 'Some marks are not sent yet: a filled sheet will not include them.';
 
   @override
-  String get coteFicheNoCourse =>
-      'No sheet to print: no course is graded on this grid.';
+  String get coteFicheNoCourse => 'No sheet to print: no course is graded on this grid.';
 
   @override
   String coteFicheStage(String etape) {
@@ -26368,26 +25053,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String coteFicheNoExam(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape':
-          'No sheet to print: no course of the class has an exam in this stage.',
-      'other':
-          'No sheet to print: no course of the class has an exam in this period.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'No sheet to print: no course of the class has an exam in this stage.',
+        'other': 'No sheet to print: no course of the class has an exam in this period.',
+      },
+    );
     return '$_temp0';
   }
 
   @override
-  String get coteFicheNoStudent =>
-      'No sheet to print: this class has no active student.';
+  String get coteFicheNoStudent => 'No sheet to print: this class has no active student.';
 
   @override
-  String get coteFicheNoGrid =>
-      'No sheet to print: this class has no grading scale yet.';
+  String get coteFicheNoGrid => 'No sheet to print: this class has no grading scale yet.';
 
   @override
-  String get coteFicheFailed =>
-      'The summary sheet could not be retrieved. Try again.';
+  String get coteFicheFailed => 'The summary sheet could not be retrieved. Try again.';
 
   @override
   String get coteColumnExam => 'Exam';
@@ -26469,16 +25152,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get coteSaveRetry => 'Retry';
 
   @override
-  String get coteSaveSessionExpired =>
-      'Session expired · sign in to send the grades';
+  String get coteSaveSessionExpired => 'Session expired · sign in to send the grades';
 
   @override
-  String get coteFromCacheBanner =>
-      'Device copy: the server did not answer. Your entries stay saved here.';
+  String get coteFromCacheBanner => 'Device copy: the server did not answer. Your entries stay saved here.';
 
   @override
-  String get coteStorageFailed =>
-      'This grade could not be saved on the device.';
+  String get coteStorageFailed => 'This grade could not be saved on the device.';
 
   @override
   String coteChangedNotice(int count) {
@@ -26594,10 +25274,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String coteLegendPeriod(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'Stage grade',
-      'other': 'Period grade',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'Stage grade',
+        'other': 'Period grade',
+      },
+    );
     return '$_temp0';
   }
 
@@ -26632,8 +25315,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get coteLegendEnterRight => 'next column';
 
   @override
-  String get coteLegendRubriqueKeys =>
-      'Alt+↑ folds the section · Alt+↓ unfolds all';
+  String get coteLegendRubriqueKeys => 'Alt+↑ folds the section · Alt+↓ unfolds all';
 
   @override
   String get coteLegendEnterToggle => 'Change what the Enter key does';
@@ -26685,21 +25367,25 @@ class AppLocalizationsEn extends AppLocalizations {
       other: '$count periods',
       one: '1 period',
     );
-    String _temp2 = intl.Intl.selectLogic(unit, {
-      'etape': '= $_temp0 + exam.',
-      'other': '= $_temp1 + exam.',
-    });
+    String _temp2 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': '= $_temp0 + exam.',
+        'other': '= $_temp1 + exam.',
+      },
+    );
     return '$_temp2';
   }
 
   @override
   String coteFooterRule(String group, String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape':
-          'Total $group = stages + exam. Percentage = total obtained ÷ maximum × 100.',
-      'other':
-          'Total $group = periods + exam. Percentage = total obtained ÷ maximum × 100.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'Total $group = stages + exam. Percentage = total obtained ÷ maximum × 100.',
+        'other': 'Total $group = periods + exam. Percentage = total obtained ÷ maximum × 100.',
+      },
+    );
     return '$_temp0';
   }
 
@@ -26745,8 +25431,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get coteCellAbsent => 'Absent (excused): not counted';
 
   @override
-  String get coteCellAbsentCalculated =>
-      'Absent (excused) from every assessment: not counted';
+  String get coteCellAbsentCalculated => 'Absent (excused) from every assessment: not counted';
 
   @override
   String get coteCellDispense => 'Exempt: not counted';
@@ -26755,8 +25440,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get coteCellNoExam => 'This course has no exam';
 
   @override
-  String get coteRejectedClosed =>
-      'Refused: the column was closed in the meantime. The server did not keep it.';
+  String get coteRejectedClosed => 'Refused: the column was closed in the meantime. The server did not keep it.';
 
   @override
   String get coteRejectedRange => 'Refused: value out of range.';
@@ -26765,12 +25449,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get coteRejectedNoExam => 'Refused: this course has no exam.';
 
   @override
-  String get coteRejectedStudent =>
-      'Refused: this student is no longer in the class.';
+  String get coteRejectedStudent => 'Refused: this student is no longer in the class.';
 
   @override
-  String get coteRejectedColumn =>
-      'Refused: this column no longer exists for the class.';
+  String get coteRejectedColumn => 'Refused: this column no longer exists for the class.';
 
   @override
   String get coteRejectedOther => 'Refused by the server.';
@@ -26804,12 +25486,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String coteStudentAnnounceProvisional(
-    String name,
-    int index,
-    int total,
-    int percent,
-  ) {
+  String coteStudentAnnounceProvisional(String name, int index, int total, int percent) {
     return '$name, student $index of $total, $percent percent provisional';
   }
 
@@ -26822,22 +25499,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get coteIdleTitle => 'Choose a class';
 
   @override
-  String get coteIdleDescription =>
-      'Its grades and exams open by course or one student at a time.';
+  String get coteIdleDescription => 'Its grades and exams open by course or one student at a time.';
 
   @override
   String get coteEmptyStudentsTitle => 'No student enrolled in this class';
 
   @override
-  String get coteEmptyStudentsDescription =>
-      'Check the chosen class or the class lists.';
+  String get coteEmptyStudentsDescription => 'Check the chosen class or the class lists.';
 
   @override
   String get coteEmptyCoursesTitle => 'No course set up for this level';
 
   @override
-  String get coteEmptyCoursesDescription =>
-      'This class has no grading scale yet.';
+  String get coteEmptyCoursesDescription => 'This class has no grading scale yet.';
 
   @override
   String get coteEmptyChangeClass => 'Change class';
@@ -26854,87 +25528,67 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncAggregateCotesBatch => 'Grade entry';
 
   @override
-  String get levelCorrectionRefusedEnrollmentNotConfirmed =>
-      'Correction refused: the enrollment is not confirmed (pre-registration or cancelled enrollment).';
+  String get levelCorrectionRefusedEnrollmentNotConfirmed => 'Correction refused: the enrollment is not confirmed (pre-registration or cancelled enrollment).';
 
   @override
-  String get levelCorrectionRefusedStaleLevel =>
-      'Correction refused: the student\'s level was already changed from another tablet. Reopen the record and try again.';
+  String get levelCorrectionRefusedStaleLevel => 'Correction refused: the student\'s level was already changed from another tablet. Reopen the record and try again.';
 
   @override
-  String get levelCorrectionRefusedInvalidTargetLevel =>
-      'Correction refused: the chosen level is not valid for this school or this year.';
+  String get levelCorrectionRefusedInvalidTargetLevel => 'Correction refused: the chosen level is not valid for this school or this year.';
 
   @override
-  String get levelCorrectionRefusedNoTariff =>
-      'Correction refused: the chosen level has no fees in the fee schedule.';
+  String get levelCorrectionRefusedNoTariff => 'Correction refused: the chosen level has no fees in the fee schedule.';
 
   @override
-  String get levelCorrectionRefusedHasPayments =>
-      'Correction refused: the student already has a payment this year. Contact the administration.';
+  String get levelCorrectionRefusedHasPayments => 'Correction refused: the student already has a payment this year. Contact the administration.';
 
   @override
-  String get levelCorrectionRefusedOverpaid =>
-      'Correction refused: for one of the fees, the student has already paid more than the new level requires. Contact the administration.';
+  String get levelCorrectionRefusedOverpaid => 'Correction refused: for one of the fees, the student has already paid more than the new level requires. Contact the administration.';
 
   @override
-  String get levelCorrectionRefusedFeeCodeAbsent =>
-      'Correction refused: a fee already paid does not exist at the new level. Contact the administration.';
+  String get levelCorrectionRefusedFeeCodeAbsent => 'Correction refused: a fee already paid does not exist at the new level. Contact the administration.';
 
   @override
-  String get levelCorrectionRefusedCurrencyChanged =>
-      'Correction refused: a fee already paid changes currency at the new level. Contact the administration.';
+  String get levelCorrectionRefusedCurrencyChanged => 'Correction refused: a fee already paid changes currency at the new level. Contact the administration.';
 
   @override
-  String get levelCorrectionRefusedHasGrades =>
-      'Correction refused: the student already has grades this year.';
+  String get levelCorrectionRefusedHasGrades => 'Correction refused: the student already has grades this year.';
 
   @override
-  String get levelCorrectionRefusedTargetClassroomRequired =>
-      'Correction refused: choose a class of the new level.';
+  String get levelCorrectionRefusedTargetClassroomRequired => 'Correction refused: choose a class of the new level.';
 
   @override
-  String get levelCorrectionRefusedLevelMismatch =>
-      'Correction refused: the chosen class is not of the new level.';
+  String get levelCorrectionRefusedLevelMismatch => 'Correction refused: the chosen class is not of the new level.';
 
   @override
-  String get levelCorrectionRefusedGeneric =>
-      'Level correction refused by the server.';
+  String get levelCorrectionRefusedGeneric => 'Level correction refused by the server.';
 
   @override
   String get syncAggregateEnrollmentLevelCorrection => 'Level correction';
 
   @override
-  String get levelCorrectionCollectionHeld =>
-      'Collection on hold: this student\'s level correction is waiting to sync. It will resume as soon as the new amount due is received.';
+  String get levelCorrectionCollectionHeld => 'Collection on hold: this student\'s level correction is waiting to sync. It will resume as soon as the new amount due is received.';
 
   @override
-  String get counterRefusalTenderSumMismatch =>
-      'This payment does not add up: the amount received, converted at today\'s rate, minus the change given, does not exactly settle the selected fees. Nothing was collected.';
+  String get counterRefusalTenderSumMismatch => 'This payment does not add up: the amount received, converted at today\'s rate, minus the change given, does not exactly settle the selected fees. Nothing was collected.';
 
   @override
-  String get counterRefusalRoundingOutOfRange =>
-      'The rounding of this payment exceeds 250 FC, or applies to a payment without a conversion into francs. Nothing was collected.';
+  String get counterRefusalRoundingOutOfRange => 'The rounding of this payment exceeds 250 FC, or applies to a payment without a conversion into francs. Nothing was collected.';
 
   @override
-  String get counterRefusalChangeGivenNotAllowed =>
-      'Change is only given in francs, for franc fees paid in dollars. Nothing was collected.';
+  String get counterRefusalChangeGivenNotAllowed => 'Change is only given in francs, for franc fees paid in dollars. Nothing was collected.';
 
   @override
-  String get counterRefusalMobileMoneyConversion =>
-      'A mobile money payment is made in the currency of the fees, with no conversion, rounding or change. Nothing was collected.';
+  String get counterRefusalMobileMoneyConversion => 'A mobile money payment is made in the currency of the fees, with no conversion, rounding or change. Nothing was collected.';
 
   @override
-  String get counterRefusalMobileMoneyReference =>
-      'Enter the mobile money transaction reference before collecting.';
+  String get counterRefusalMobileMoneyReference => 'Enter the mobile money transaction reference before collecting.';
 
   @override
-  String get counterRefusalUnknownTenderPivot =>
-      'An amount received matches none of the selected fees. Nothing was collected.';
+  String get counterRefusalUnknownTenderPivot => 'An amount received matches none of the selected fees. Nothing was collected.';
 
   @override
-  String get counterRefusalInvalidRate =>
-      'Today\'s rate on this payment is not valid. Nothing was collected.';
+  String get counterRefusalInvalidRate => 'Today\'s rate on this payment is not valid. Nothing was collected.';
 
   @override
   String cashRegisterClosedHeld(String currency) {
@@ -26956,8 +25610,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get levelCorrectionNoticeBody =>
-      'The student\'s fees are replaced by those of the new level\'s fee schedule, and the student changes class. Documents already issued remain valid as they are. Collection is on hold until sync.';
+  String get levelCorrectionNoticeBody => 'The student\'s fees are replaced by those of the new level\'s fee schedule, and the student changes class. Documents already issued remain valid as they are. Collection is on hold until sync.';
 
   @override
   String get levelCorrectionTargetLevelLabel => 'New level';
@@ -26977,8 +25630,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get levelCorrectionTargetClassroomPlaceholder => 'Choose a class';
 
   @override
-  String get levelCorrectionNoClassroomNotice =>
-      'The new level has no class: the student will have no class.';
+  String get levelCorrectionNoClassroomNotice => 'The new level has no class: the student will have no class.';
 
   @override
   String get levelCorrectionReasonLabel => 'Reason';
@@ -26996,16 +25648,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get levelCorrectionBusy => 'Saving…';
 
   @override
-  String get levelCorrectionAlreadyPending =>
-      'A level correction for this student is already waiting to sync.';
+  String get levelCorrectionAlreadyPending => 'A level correction for this student is already waiting to sync.';
 
   @override
-  String get levelCorrectionWriteFailed =>
-      'The correction could not be saved on the tablet. Try again.';
+  String get levelCorrectionWriteFailed => 'The correction could not be saved on the tablet. Try again.';
 
   @override
-  String get levelCorrectionDone =>
-      'Level correction saved · it will go out at the next sync';
+  String get levelCorrectionDone => 'Level correction saved · it will go out at the next sync';
 
   @override
   String levelCorrectionBannerPendingLead(String from, String to) {
@@ -27013,8 +25662,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get levelCorrectionBannerPendingBody =>
-      'Collection for this student is on hold until the new amount due is received.';
+  String get levelCorrectionBannerPendingBody => 'Collection for this student is on hold until the new amount due is received.';
 
   @override
   String levelCorrectionBannerRefused(String from, String to, String message) {
@@ -27027,8 +25675,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get levelCorrectionBannerAppliedBody =>
-      'The record is updating. Collection will resume once the new amount due has reached this tablet.';
+  String get levelCorrectionBannerAppliedBody => 'The record is updating. Collection will resume once the new amount due has reached this tablet.';
 
   @override
   String levelCorrectionBannerStalled(String from, String to) {
@@ -27047,8 +25694,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get documentsReissueHelper =>
-      'The document in force will be cancelled and replaced under the same number, in the next edition, with today\'s state (level, class, fees). The reason is kept with the cancellation.';
+  String get documentsReissueHelper => 'The document in force will be cancelled and replaced under the same number, in the next edition, with today\'s state (level, class, fees). The reason is kept with the cancellation.';
 
   @override
   String get documentsReissueReasonLabel => 'Reason for reissuing';
@@ -27057,8 +25703,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get documentsReissueReasonHint => 'E.g. level corrected (M2 → P2)';
 
   @override
-  String get documentsReissueReasonRequired =>
-      'Give the reason: it is kept with the cancellation.';
+  String get documentsReissueReasonRequired => 'Give the reason: it is kept with the cancellation.';
 
   @override
   String get documentsReissueConfirm => 'Reissue';
@@ -27083,8 +25728,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get documentsReissuePriorShow => 'View the returned document';
 
   @override
-  String get documentsReissuePriorTodayMessage =>
-      'This document had already been reissued today, from this device or another: the server returned it as it was, without recomposing it. Reissue it again with today\'s state?';
+  String get documentsReissuePriorTodayMessage => 'This document had already been reissued today, from this device or another: the server returned it as it was, without recomposing it. Reissue it again with today\'s state?';
 
   @override
   String get menuTreasury => 'Treasury';
@@ -27093,8 +25737,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subMenuTreasuryConfig => 'Configuration';
 
   @override
-  String get accueilModuleTreasuryDescription =>
-      'The school\'s cash registers, one per currency: what they hold and their evening closing.';
+  String get accueilModuleTreasuryDescription => 'The school\'s cash registers, one per currency: what they hold and their evening closing.';
 
   @override
   String finDashOvertitle(String year) {
@@ -27181,48 +25824,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String finDashWeekday(String weekday) {
-    String _temp0 = intl.Intl.selectLogic(weekday, {
-      '1': 'Monday',
-      '2': 'Tuesday',
-      '3': 'Wednesday',
-      '4': 'Thursday',
-      '5': 'Friday',
-      '6': 'Saturday',
-      'other': 'Sunday',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      weekday,
+      {
+        '1': 'Monday',
+        '2': 'Tuesday',
+        '3': 'Wednesday',
+        '4': 'Thursday',
+        '5': 'Friday',
+        '6': 'Saturday',
+        'other': 'Sunday',
+      },
+    );
     return '$_temp0';
   }
 
   @override
   String finDashWeekdayShort(String weekday) {
-    String _temp0 = intl.Intl.selectLogic(weekday, {
-      '1': 'Mon',
-      '2': 'Tue',
-      '3': 'Wed',
-      '4': 'Thu',
-      '5': 'Fri',
-      '6': 'Sat',
-      'other': 'Sun',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      weekday,
+      {
+        '1': 'Mon',
+        '2': 'Tue',
+        '3': 'Wed',
+        '4': 'Thu',
+        '5': 'Fri',
+        '6': 'Sat',
+        'other': 'Sun',
+      },
+    );
     return '$_temp0';
   }
 
   @override
   String finDashMonthName(String month) {
-    String _temp0 = intl.Intl.selectLogic(month, {
-      '1': 'January',
-      '2': 'February',
-      '3': 'March',
-      '4': 'April',
-      '5': 'May',
-      '6': 'June',
-      '7': 'July',
-      '8': 'August',
-      '9': 'September',
-      '10': 'October',
-      '11': 'November',
-      'other': 'December',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      month,
+      {
+        '1': 'January',
+        '2': 'February',
+        '3': 'March',
+        '4': 'April',
+        '5': 'May',
+        '6': 'June',
+        '7': 'July',
+        '8': 'August',
+        '9': 'September',
+        '10': 'October',
+        '11': 'November',
+        'other': 'December',
+      },
+    );
     return '$_temp0';
   }
 
@@ -27295,8 +25947,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finDashIndicative => 'indicative';
 
   @override
-  String get finDashEquivalentDetail =>
-      'tills + mobile money, at today\'s rate';
+  String get finDashEquivalentDetail => 'tills + mobile money, at today\'s rate';
 
   @override
   String get finDashEquivalentNoRate => 'no rate for today, nothing to convert';
@@ -27325,8 +25976,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finDashToProcessTitle => 'To review';
 
   @override
-  String get finDashToProcessSubtitle =>
-      'Cancellations to check and refunds to make.';
+  String get finDashToProcessSubtitle => 'Cancellations to check and refunds to make.';
 
   @override
   String finDashNoReasonTitle(int count, String n) {
@@ -27345,8 +25995,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get finDashNoReasonBodyAnon =>
-      'A cancellation must be justified: ask the till for the reason.';
+  String get finDashNoReasonBodyAnon => 'A cancellation must be justified: ask the till for the reason.';
 
   @override
   String finDashCancelledTitle(int count, String n) {
@@ -27376,8 +26025,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get finDashLateBody =>
-      'Made more than a day after the money was collected: to be checked.';
+  String get finDashLateBody => 'Made more than a day after the money was collected: to be checked.';
 
   @override
   String finDashRefundsTitle(int count, String n) {
@@ -27402,8 +26050,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finDashSeeDetail => 'See details';
 
   @override
-  String get finDashNothingToProcess =>
-      'No cancelled receipt and no refund to make in the period.';
+  String get finDashNothingToProcess => 'No cancelled receipt and no refund to make in the period.';
 
   @override
   String get finDashRhythmTitle => 'Collection pace';
@@ -27432,8 +26079,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get finDashRhythmEmpty =>
-      'No money collected in this till in the period.';
+  String get finDashRhythmEmpty => 'No money collected in this till in the period.';
 
   @override
   String finDashByFeeItemTitle(String currency) {
@@ -27446,11 +26092,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String finDashFeeItemCaption(
-    String percent,
-    String receipts,
-    String students,
-  ) {
+  String finDashFeeItemCaption(String percent, String receipts, String students) {
     return '$percent% · $receipts receipts · $students students';
   }
 
@@ -27464,15 +26106,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finDashNoValue => '—';
 
   @override
-  String get finDashFeeItemEmpty =>
-      'Nothing came into this till in the period.';
+  String get finDashFeeItemEmpty => 'Nothing came into this till in the period.';
 
   @override
   String get finDashSettledTitle => 'Fees paid';
 
   @override
-  String get finDashSettledSubtitle =>
-      'A parent can pay in francs a fee set in dollars, and the other way round. Here is what each till actually settled.';
+  String get finDashSettledSubtitle => 'A parent can pay in francs a fee set in dollars, and the other way round. Here is what each till actually settled.';
 
   @override
   String finDashSettledFixedIn(String currency) {
@@ -27541,8 +26181,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finDashLatestTitle => 'Latest collections';
 
   @override
-  String get finDashLatestSubtitle =>
-      'The 5 most recent; every detail is in the cash journal.';
+  String get finDashLatestSubtitle => 'The 5 most recent; every detail is in the cash journal.';
 
   @override
   String get finDashOpenJournal => 'Open the journal';
@@ -27576,8 +26215,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get finDashEmptyBody =>
-      'No receipt was issued in this period, neither in dollars nor in francs.';
+  String get finDashEmptyBody => 'No receipt was issued in this period, neither in dollars nor in francs.';
 
   @override
   String get finDashSeeSchoolYear => 'See the school year';
@@ -27586,29 +26224,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finDashErrorNetworkTitle => 'No connection';
 
   @override
-  String get finDashErrorNetworkMessage =>
-      'Finances are read from the server. Check the connection and try again.';
+  String get finDashErrorNetworkMessage => 'Finances are read from the server. Check the connection and try again.';
 
   @override
   String get finDashErrorSessionTitle => 'Session expired';
 
   @override
-  String get finDashErrorSessionMessage =>
-      'Your session has expired. Sign in again to see the finances.';
+  String get finDashErrorSessionMessage => 'Your session has expired. Sign in again to see the finances.';
 
   @override
   String get finDashErrorForbiddenTitle => 'Access denied';
 
   @override
-  String get finDashErrorForbiddenMessage =>
-      'Your account is not allowed to view the finances. Ask your school administrator for access.';
+  String get finDashErrorForbiddenMessage => 'Your account is not allowed to view the finances. Ask your school administrator for access.';
 
   @override
   String get finDashErrorServerTitle => 'Server error';
 
   @override
-  String get finDashErrorServerMessage =>
-      'The server could not answer. Try again in a moment.';
+  String get finDashErrorServerMessage => 'The server could not answer. Try again in a moment.';
 
   @override
   String get finDashErrorRetry => 'Try again';
@@ -27630,8 +26264,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get finDashRefreshFailed =>
-      'Could not refresh: the figures shown are the previous ones.';
+  String get finDashRefreshFailed => 'Could not refresh: the figures shown are the previous ones.';
 
   @override
   String get finDashStatusAll => 'All';
@@ -27649,12 +26282,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finDashStatusA11y => 'Receipt status';
 
   @override
-  String get finDashJournalNote =>
-      'Each receipt counts on the day the money is collected, even if the receipt is issued later.';
+  String get finDashJournalNote => 'Each receipt counts on the day the money is collected, even if the receipt is issued later.';
 
   @override
-  String get finDashJournalCancelledNote =>
-      'Cancellations made during the period, whatever the day the money had been collected.';
+  String get finDashJournalCancelledNote => 'Cancellations made during the period, whatever the day the money had been collected.';
 
   @override
   String get finDashMethodFilterMm => 'Mobile money only';
@@ -27734,12 +26365,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finDashExportExcelDone => 'Excel ready';
 
   @override
-  String get finDashJournalEmpty =>
-      'No receipt matches these filters in the period.';
+  String get finDashJournalEmpty => 'No receipt matches these filters in the period.';
 
   @override
-  String get finDashJournalEmptyCancelled =>
-      'No cancellation in the period: all receipts are valid.';
+  String get finDashJournalEmptyCancelled => 'No cancellation in the period: all receipts are valid.';
 
   @override
   String get finDashJournalEmptyAll => 'No receipt in the period.';
@@ -27785,8 +26414,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       seconds,
       locale: localeName,
-      other:
-          'A report is already being prepared. Try again in $seconds seconds.',
+      other: 'A report is already being prepared. Try again in $seconds seconds.',
       one: 'A report is already being prepared. Try again in 1 second.',
       zero: 'A report is already being prepared. Try again in a moment.',
     );
@@ -27849,12 +26477,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String finDashOperatorName(String operator) {
-    String _temp0 = intl.Intl.selectLogic(operator, {
-      'MPESA': 'M-Pesa',
-      'ORANGE_MONEY': 'Orange Money',
-      'AIRTEL_MONEY': 'Airtel Money',
-      'other': 'Mobile money',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      operator,
+      {
+        'MPESA': 'M-Pesa',
+        'ORANGE_MONEY': 'Orange Money',
+        'AIRTEL_MONEY': 'Airtel Money',
+        'other': 'Mobile money',
+      },
+    );
     return '$_temp0';
   }
 
@@ -27898,8 +26529,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finDashErrorQuestion => 'A mistake in this payment?';
 
   @override
-  String get finDashErrorExplain =>
-      'A payment is never edited or deleted: it is cancelled, and a new one takes its place. Works offline.';
+  String get finDashErrorExplain => 'A payment is never edited or deleted: it is cancelled, and a new one takes its place. Works offline.';
 
   @override
   String get finDashCancelPayment => 'Cancel the payment';
@@ -27929,15 +26559,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finDashReasonDetail => 'Give the reason';
 
   @override
-  String get finDashReasonDetailHint =>
-      'E.g. the parent paid for another child';
+  String get finDashReasonDetailHint => 'E.g. the parent paid for another child';
 
   @override
   String get finDashReasonDetailRequired => 'Give the reason to continue.';
 
   @override
-  String get finDashCancelEffect =>
-      'The student\'s account is credited back. The cancellation shows on the dashboard (Cancelled receipts).';
+  String get finDashCancelEffect => 'The student\'s account is credited back. The cancellation shows on the dashboard (Cancelled receipts).';
 
   @override
   String get finDashRefundQuestion => 'Is the money given back to the parent?';
@@ -27952,16 +26580,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finDashRefundYesEffect => 'The amount leaves the till today.';
 
   @override
-  String get finDashRefundNoEffect =>
-      'No money leaves the drawer. The payment is taken out of the till, unless its day is already closed.';
+  String get finDashRefundNoEffect => 'No money leaves the drawer. The payment is taken out of the till, unless its day is already closed.';
 
   @override
-  String get finDashCancelEffectMm =>
-      'The student\'s account is credited back; the till is not touched, the money is on the mobile money account.';
+  String get finDashCancelEffectMm => 'The student\'s account is credited back; the till is not touched, the money is on the mobile money account.';
 
   @override
-  String get finDashCorrectEffect =>
-      'The collection screen opens on this payment. It is cancelled and replaced once you confirm the right one.';
+  String get finDashCorrectEffect => 'The collection screen opens on this payment. It is cancelled and replaced once you confirm the right one.';
 
   @override
   String get finDashBack => 'Back';
@@ -27994,8 +26619,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finDashCancelledWithoutReason => 'no reason';
 
   @override
-  String get finDashNoLongerCounted =>
-      'It is no longer counted in the till or in the student\'s account.';
+  String get finDashNoLongerCounted => 'It is no longer counted in the till or in the student\'s account.';
 
   @override
   String get finDashDelaySameDay => 'the same day';
@@ -28067,12 +26691,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finReceiptHistoryHint => 'the student\'s, this year';
 
   @override
-  String get finReceiptNoteOriginal =>
-      'Never printed: this print will be the **original**. Later ones will be marked DUPLICATE.';
+  String get finReceiptNoteOriginal => 'Never printed: this print will be the **original**. Later ones will be marked DUPLICATE.';
 
   @override
-  String get finReceiptNoteDuplicate =>
-      'Already printed: this print will be marked **DUPLICATE**.';
+  String get finReceiptNoteDuplicate => 'Already printed: this print will be marked **DUPLICATE**.';
 
   @override
   String get finReceiptZoomIn => 'Zoom in';
@@ -28114,8 +26736,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get finDashCancelQueued =>
-      'Cancellation saved on the tablet: it will go at the next sync.';
+  String get finDashCancelQueued => 'Cancellation saved on the tablet: it will go at the next sync.';
 
   @override
   String finDashCancelFailed(String message) {
@@ -28160,11 +26781,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String finDashJournalTotals(String status, String amounts) {
-    String _temp0 = intl.Intl.selectLogic(status, {
-      'valid': 'valid: $amounts',
-      'cancelled': 'cancelled: $amounts',
-      'other': 'total, cancelled included: $amounts',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      status,
+      {
+        'valid': 'valid: $amounts',
+        'cancelled': 'cancelled: $amounts',
+        'other': 'total, cancelled included: $amounts',
+      },
+    );
     return '$_temp0';
   }
 
@@ -28182,8 +26806,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treasuryConfigTitle => 'Cash register settings';
 
   @override
-  String get treasuryConfigSubtitle =>
-      'The school\'s registers and the amount each one holds. One register = one currency.';
+  String get treasuryConfigSubtitle => 'The school\'s registers and the amount each one holds. One register = one currency.';
 
   @override
   String get treasuryNewRegister => 'New register';
@@ -28250,15 +26873,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treasuryAdjustButton => 'Adjust the amount held';
 
   @override
-  String get treasuryClosedShort =>
-      'Closed today: adjustment possible tomorrow';
+  String get treasuryClosedShort => 'Closed today: adjustment possible tomorrow';
 
   @override
   String get treasuryEmptyTitle => 'No register';
 
   @override
-  String get treasuryEmptyConfig =>
-      'Create the dollar register and the Congolese franc register, with the amount they hold today.';
+  String get treasuryEmptyConfig => 'Create the dollar register and the Congolese franc register, with the amount they hold today.';
 
   @override
   String get treasuryCreateRegister => 'Create a register';
@@ -28267,8 +26888,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treasuryRegistersLoading => 'Loading registers';
 
   @override
-  String get treasuryReadOnlyPromoter =>
-      'Read only: only the promoter creates a register or adjusts its amount.';
+  String get treasuryReadOnlyPromoter => 'Read only: only the promoter creates a register or adjusts its amount.';
 
   @override
   String get treasuryFormEyebrow => 'Treasury · Settings';
@@ -28302,8 +26922,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treasuryCancel => 'Cancel';
 
   @override
-  String get treasuryAmountInvalid =>
-      'Enter an amount (0 if the register is empty).';
+  String get treasuryAmountInvalid => 'Enter an amount (0 if the register is empty).';
 
   @override
   String get treasuryAmountWholeFrancs => 'Congolese francs have no cents.';
@@ -28334,27 +26953,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treasuryAdjustReason => 'Reason (required)';
 
   @override
-  String get treasuryAdjustReasonHint =>
-      'e.g. Recount after the start-of-year inventory';
+  String get treasuryAdjustReasonHint => 'e.g. Recount after the start-of-year inventory';
 
   @override
-  String get treasuryAdjustReasonShort =>
-      'The reason must be at least 5 characters long.';
+  String get treasuryAdjustReasonShort => 'The reason must be at least 5 characters long.';
 
   @override
-  String get treasuryAdjustHint =>
-      'The adjustment is recorded as a movement dated today, with your name and the reason. It appears in the day\'s detail and report; past days are not changed.';
+  String get treasuryAdjustHint => 'The adjustment is recorded as a movement dated today, with your name and the reason. It appears in the day\'s detail and report; past days are not changed.';
 
   @override
-  String get treasuryAdjustClosedWarning =>
-      'This register is already closed today: the adjustment will be possible tomorrow morning, at opening.';
+  String get treasuryAdjustClosedWarning => 'This register is already closed today: the adjustment will be possible tomorrow morning, at opening.';
 
   @override
   String get treasuryAdjustSave => 'Save the adjustment';
 
   @override
-  String get treasuryAdjustNoChange =>
-      'The new amount equals the current amount.';
+  String get treasuryAdjustNoChange => 'The new amount equals the current amount.';
 
   @override
   String get treasuryMotif1 => 'Register recount';
@@ -28377,29 +26991,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treasuryErrorNetworkTitle => 'No connection';
 
   @override
-  String get treasuryErrorNetwork =>
-      'These figures have not been read on this tablet yet. Connect it, then try again.';
+  String get treasuryErrorNetwork => 'These figures have not been read on this tablet yet. Connect it, then try again.';
 
   @override
   String get treasuryErrorUnauthorizedTitle => 'Session expired';
 
   @override
-  String get treasuryErrorUnauthorized =>
-      'Your session has expired. Payments already entered stay on the tablet; sign in again to send them.';
+  String get treasuryErrorUnauthorized => 'Your session has expired. Payments already entered stay on the tablet; sign in again to send them.';
 
   @override
   String get treasuryErrorForbiddenTitle => 'Access denied';
 
   @override
-  String get treasuryErrorForbidden =>
-      'Your profile cannot view the treasury. Only the promoter, the principal and the cashier have access.';
+  String get treasuryErrorForbidden => 'Your profile cannot view the treasury. Only the promoter, the principal and the cashier have access.';
 
   @override
   String get treasuryErrorServerTitle => 'The server did not respond';
 
   @override
-  String get treasuryErrorServer =>
-      'A server error occurred. Try again in a moment.';
+  String get treasuryErrorServer => 'A server error occurred. Try again in a moment.';
 
   @override
   String get treasuryErrorContactAdmin => 'Contact the administrator';
@@ -28422,19 +27032,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treasuryReasonNetwork => 'Check the connection, then try again.';
 
   @override
-  String get treasuryReasonForbidden =>
-      'Your account does not have this permission.';
+  String get treasuryReasonForbidden => 'Your account does not have this permission.';
 
   @override
-  String get treasuryReasonServer =>
-      'The server could not process the request. Try again in a moment.';
+  String get treasuryReasonServer => 'The server could not process the request. Try again in a moment.';
 
   @override
   String get treasuryReasonClosed => 'The register is already closed today.';
 
   @override
-  String get treasuryReasonCurrencyTaken =>
-      'The school already has a register in this currency.';
+  String get treasuryReasonCurrencyTaken => 'The school already has a register in this currency.';
 
   @override
   String treasuryDateShort(DateTime date) {
@@ -28451,8 +27058,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treasuryClosingTitle => 'Cash closing';
 
   @override
-  String get treasuryClosingSubtitle =>
-      'What came in and went out of each register, what remains, and the evening closing.';
+  String get treasuryClosingSubtitle => 'What came in and went out of each register, what remains, and the evening closing.';
 
   @override
   String get treasuryDayLoading => 'Loading the day';
@@ -28471,9 +27077,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String treasuryDayLong(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMEEEEd(
-      localeName,
-    );
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMEEEEd(localeName);
     final String dateString = dateDateFormat.format(date);
 
     return '$dateString';
@@ -28498,8 +27102,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get treasuryDayReportPending =>
-      'the day\'s report will be available after the last closing.';
+  String get treasuryDayReportPending => 'the day\'s report will be available after the last closing.';
 
   @override
   String get treasuryDayReportAvailable => 'the day\'s reports are available.';
@@ -28541,8 +27144,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treasuryHideDetail => 'Hide detail';
 
   @override
-  String get treasuryRemainingExpected =>
-      'Remaining in the register (expected)';
+  String get treasuryRemainingExpected => 'Remaining in the register (expected)';
 
   @override
   String get treasuryRemaining => 'Remaining in the register';
@@ -28559,25 +27161,21 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get treasuryCloseHint =>
-      'At the end of the day, check that the remaining amount matches the money in the register.';
+  String get treasuryCloseHint => 'At the end of the day, check that the remaining amount matches the money in the register.';
 
   @override
   String get treasuryCloseButton => 'Close the register';
 
   @override
-  String get treasuryCloseOffline =>
-      'Closing is not possible offline. Reconnect the tablet.';
+  String get treasuryCloseOffline => 'Closing is not possible offline. Reconnect the tablet.';
 
   @override
   String treasuryClosePending(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          '$count movements not yet sent to the server. Closing will be possible once everything is sent.',
-      one:
-          '1 movement not yet sent to the server. Closing will be possible once everything is sent.',
+      other: '$count movements not yet sent to the server. Closing will be possible once everything is sent.',
+      one: '1 movement not yet sent to the server. Closing will be possible once everything is sent.',
     );
     return '$_temp0';
   }
@@ -28594,8 +27192,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get treasuryReadOnlyCashier =>
-      'Read only: closing is done by the cashier or the promoter.';
+  String get treasuryReadOnlyCashier => 'Read only: closing is done by the cashier or the promoter.';
 
   @override
   String treasuryClosedBy(String time, String name) {
@@ -28608,8 +27205,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get treasuryClosedMatched =>
-      'the remaining amount matched the register';
+  String get treasuryClosedMatched => 'the remaining amount matched the register';
 
   @override
   String get treasuryClosedWithGap => 'with a justified gap';
@@ -28730,22 +27326,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treasuryAfterClosureToday => 'Arrived today';
 
   @override
-  String get treasuryAfterClosureAnsweredAlready =>
-      'already counted the day before';
+  String get treasuryAfterClosureAnsweredAlready => 'already counted the day before';
 
   @override
   String get treasuryAfterClosureAnsweredToday => 'counted today';
 
   @override
-  String get treasuryCloseAfterClosureWhere =>
-      'Answer them in the inflow or outflow detail of the day they are recorded on.';
+  String get treasuryCloseAfterClosureWhere => 'Answer them in the inflow or outflow detail of the day they are recorded on.';
 
   @override
   String treasuryCloseEyebrow(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat(
-      'EEEE d MMM',
-      localeName,
-    );
+    final intl.DateFormat dateDateFormat = intl.DateFormat('EEEE d MMM', localeName);
     final String dateString = dateDateFormat.format(date);
 
     return 'Closing · $dateString';
@@ -28771,8 +27362,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get treasuryCloseQuestionHint =>
-      'Count the money in the register and compare it with the remaining amount above.';
+  String get treasuryCloseQuestionHint => 'Count the money in the register and compare it with the remaining amount above.';
 
   @override
   String get treasuryAnswerYes => 'Yes, it\'s right';
@@ -28800,8 +27390,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get treasuryNoGap =>
-      'This is exactly the expected amount: there is no gap.';
+  String get treasuryNoGap => 'This is exactly the expected amount: there is no gap.';
 
   @override
   String get treasuryPickYes => 'Choose “Yes”';
@@ -28810,16 +27399,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treasuryGapReason => 'Gap justification (required)';
 
   @override
-  String get treasuryGapReasonHint =>
-      'Explain where the difference comes from…';
+  String get treasuryGapReasonHint => 'Explain where the difference comes from…';
 
   @override
-  String get treasuryGapReasonVisible =>
-      'The justification will appear in the day\'s report and when this day is viewed.';
+  String get treasuryGapReasonVisible => 'The justification will appear in the day\'s report and when this day is viewed.';
 
   @override
-  String get treasuryGapReasonShort =>
-      'The justification must be at least 5 characters long.';
+  String get treasuryGapReasonShort => 'The justification must be at least 5 characters long.';
 
   @override
   String get treasuryGapSuggest1 => 'Change-giving error';
@@ -28831,8 +27417,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treasuryCloseWithGap => 'Close with this gap';
 
   @override
-  String get treasuryLockWarning =>
-      'After closing, this register takes no more cash collection today. Outflows (expenses, payroll) remain possible and count for the next day. A correction will go through an adjustment dated the next day.';
+  String get treasuryLockWarning => 'After closing, this register takes no more cash collection today. Outflows (expenses, payroll) remain possible and count for the next day. A correction will go through an adjustment dated the next day.';
 
   @override
   String treasuryExpectedChangedMessage(String before, String after) {
@@ -28840,46 +27425,37 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get treasuryReasonExpectedChanged =>
-      'The expected amount changed: check and answer again.';
+  String get treasuryReasonExpectedChanged => 'The expected amount changed: check and answer again.';
 
   @override
-  String get treasuryReasonAfterClosurePending =>
-      'Payments received after yesterday\'s closing are waiting for your answer.';
+  String get treasuryReasonAfterClosurePending => 'Payments received after yesterday\'s closing are waiting for your answer.';
 
   @override
-  String get treasuryReasonAlreadyAnswered =>
-      'This line has already been answered.';
+  String get treasuryReasonAlreadyAnswered => 'This line has already been answered.';
 
   @override
-  String get treasuryReasonNotAfterClosure =>
-      'This line did not arrive after a closing.';
+  String get treasuryReasonNotAfterClosure => 'This line did not arrive after a closing.';
 
   @override
-  String get treasuryReasonAfterClosureNotCovered =>
-      'No closure covers this line any more (its day was reopened): answer “Arrived today”.';
+  String get treasuryReasonAfterClosureNotCovered => 'No closure covers this line any more (its day was reopened): answer “Arrived today”.';
 
   @override
-  String get treasuryReasonGestureIdReused =>
-      'This action carries the identifier of another one. Reload the page and try again.';
+  String get treasuryReasonGestureIdReused => 'This action carries the identifier of another one. Reload the page and try again.';
 
   @override
-  String get treasuryCloseSunday =>
-      'Sunday is not closed: its operations count for Monday, which is closed on Monday.';
+  String get treasuryCloseSunday => 'Sunday is not closed: its operations count for Monday, which is closed on Monday.';
 
   @override
   String get treasurySignatoriesTitle => 'Report signatories';
 
   @override
-  String get treasurySignatoriesSubtitle =>
-      'Printed at the foot of cash reports, left to right.';
+  String get treasurySignatoriesSubtitle => 'Printed at the foot of cash reports, left to right.';
 
   @override
   String get treasurySignatoriesLoading => 'Loading signatories';
 
   @override
-  String get treasurySignatoriesDefaults =>
-      'Default blocks: no signatory is designated. Names come from the holders of the school\'s roles.';
+  String get treasurySignatoriesDefaults => 'Default blocks: no signatory is designated. Names come from the holders of the school\'s roles.';
 
   @override
   String treasurySignatoriesUpdatedBy(String when, String name) {
@@ -28900,19 +27476,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treasurySignatoryBlank => 'Name to write by hand';
 
   @override
-  String get treasurySignatoryCloserHint =>
-      'Daily report: the person who closed';
+  String get treasurySignatoryCloserHint => 'Daily report: the person who closed';
 
   @override
   String get treasurySignatoriesEdit => 'Edit signatories';
 
   @override
-  String get treasurySignatoriesReadOnly =>
-      'Read only: only the promoter edits the signatories.';
+  String get treasurySignatoriesReadOnly => 'Read only: only the promoter edits the signatories.';
 
   @override
-  String get treasurySignatoriesEditHint =>
-      'Four blocks at most, printed in this order. An archived report keeps its signatories.';
+  String get treasurySignatoriesEditHint => 'Four blocks at most, printed in this order. An archived report keeps its signatories.';
 
   @override
   String treasurySignatoryBlock(int number) {
@@ -28953,16 +27526,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treasurySignatoryFunctionHint => 'Cashier';
 
   @override
-  String get treasurySignatoryCloser =>
-      'On the daily report, use the name of the person who closed';
+  String get treasurySignatoryCloser => 'On the daily report, use the name of the person who closed';
 
   @override
-  String get treasurySignatoryCaptionRequired =>
-      'Caption required, 40 characters at most.';
+  String get treasurySignatoryCaptionRequired => 'Caption required, 40 characters at most.';
 
   @override
-  String get treasurySignatoryFunctionRequired =>
-      'Function required, 60 characters at most.';
+  String get treasurySignatoryFunctionRequired => 'Function required, 60 characters at most.';
 
   @override
   String get treasurySignatoryNameTooLong => '100 characters at most.';
@@ -28988,8 +27558,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treasurySignatoriesRestored => 'Default blocks restored.';
 
   @override
-  String get treasurySignatoriesChanged =>
-      'The list was just changed: here it is. Review it before saving.';
+  String get treasurySignatoriesChanged => 'The list was just changed: here it is. Review it before saving.';
 
   @override
   String treasurySignatoriesChangedBy(String name) {
@@ -28997,27 +27566,22 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get treasuryReasonSignatoriesChanged =>
-      'The list of signatories changed in the meantime.';
+  String get treasuryReasonSignatoriesChanged => 'The list of signatories changed in the meantime.';
 
   @override
-  String get treasuryReasonSignatoriesInvalid =>
-      'A signatory is incomplete or too long.';
+  String get treasuryReasonSignatoriesInvalid => 'A signatory is incomplete or too long.';
 
   @override
   String get treasuryReportArchived => 'Archived';
 
   @override
-  String get treasuryReportArchivedHint =>
-      'Frozen content; the PDF carries a verification QR code.';
+  String get treasuryReportArchivedHint => 'Frozen content; the PDF carries a verification QR code.';
 
   @override
-  String get treasurySignatoriesFreezeWarning =>
-      'These are the default blocks. Saving designates this list: its names will no longer follow the role holders.';
+  String get treasurySignatoriesFreezeWarning => 'These are the default blocks. Saving designates this list: its names will no longer follow the role holders.';
 
   @override
-  String get treasurySignatoriesDefaultsConfirm =>
-      'The designated list will be erased; reports not yet archived will use the default blocks again.';
+  String get treasurySignatoriesDefaultsConfirm => 'The designated list will be erased; reports not yet archived will use the default blocks again.';
 
   @override
   String get treasuryReportColReport => 'Report';
@@ -29035,8 +27599,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treasuryReportUntilToday => 'until today';
 
   @override
-  String get treasuryChartOpenHint =>
-      'Tap a point to see its balance and open its report';
+  String get treasuryChartOpenHint => 'Tap a point to see its balance and open its report';
 
   @override
   String get treasuryChartOpenHintMouse => 'Click a point to open its report';
@@ -29075,8 +27638,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treasuryReportFormat => 'Report format';
 
   @override
-  String get treasuryViewerProvisional =>
-      'Provisional report: the register is not closed yet, figures may still change. The document is marked “PROVISIONAL”.';
+  String get treasuryViewerProvisional => 'Provisional report: the register is not closed yet, figures may still change. The document is marked “PROVISIONAL”.';
 
   @override
   String get treasuryViewerLoading => 'Loading the report';
@@ -29091,8 +27653,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treasuryXlsxEmptySheet => 'This sheet is empty.';
 
   @override
-  String get treasuryXlsxUnreadable =>
-      'This sheet cannot be previewed. You can save it and open it in Excel.';
+  String get treasuryXlsxUnreadable => 'This sheet cannot be previewed. You can save it and open it in Excel.';
 
   @override
   String get treasuryMovesReceipt => 'Receipt no.';
@@ -29119,12 +27680,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treasuryReasonNotToday => 'This can only be done for today.';
 
   @override
-  String get treasuryReasonInvalidDeclaration =>
-      'Enter an amount different from the expected amount.';
+  String get treasuryReasonInvalidDeclaration => 'Enter an amount different from the expected amount.';
 
   @override
-  String get treasuryReasonAlreadyReopened =>
-      'This closing has already been reopened.';
+  String get treasuryReasonAlreadyReopened => 'This closing has already been reopened.';
 
   @override
   String get treasuryReasonInvalidDate => 'This day is not a cash day.';
@@ -29200,10 +27759,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String treasuryDayWeekday(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat(
-      'EEEE, MMM d',
-      localeName,
-    );
+    final intl.DateFormat dateDateFormat = intl.DateFormat('EEEE, MMM d', localeName);
     final String dateString = dateDateFormat.format(date);
 
     return '$dateString';
@@ -29219,10 +27775,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String treasuryDayBand(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat(
-      'EEEE d MMM',
-      localeName,
-    );
+    final intl.DateFormat dateDateFormat = intl.DateFormat('EEEE d MMM', localeName);
     final String dateString = dateDateFormat.format(date);
 
     return '$dateString';
@@ -29257,8 +27810,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treasuryReportsTitle => 'Cash reports';
 
   @override
-  String get treasuryReportsSubtitle =>
-      'Open a report as PDF or Excel to read, print, download or share it.';
+  String get treasuryReportsSubtitle => 'Open a report as PDF or Excel to read, print, download or share it.';
 
   @override
   String get treasuryReportKindDaily => 'Daily';
@@ -29288,19 +27840,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treasuryServerFailedTitle => 'Server error';
 
   @override
-  String get treasuryServerFailed =>
-      'The server could not answer. Try again in a moment.';
+  String get treasuryServerFailed => 'The server could not answer. Try again in a moment.';
 
   @override
-  String get treasuryServerFailedWithCode =>
-      'The server could not answer. Try again in a moment; if the problem persists, send the code to support.';
+  String get treasuryServerFailedWithCode => 'The server could not answer. Try again in a moment; if the problem persists, send the code to support.';
 
   @override
   String get treasuryReportProvisionalPeriod => 'Provisional · in progress';
 
   @override
-  String get treasuryReportProvisionalHint =>
-      'The register is not closed yet: the figures may still change.';
+  String get treasuryReportProvisionalHint => 'The register is not closed yet: the figures may still change.';
 
   @override
   String get treasuryReportGenerate => 'Generate the report';
@@ -29309,8 +27858,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treasuryReportEmptyTitle => 'No range report';
 
   @override
-  String get treasuryReportEmptyBody =>
-      'Choose the dates, then « Generate the report ».';
+  String get treasuryReportEmptyBody => 'Choose the dates, then « Generate the report ».';
 
   @override
   String get treasuryReportsEmpty => 'No report yet.';
@@ -29339,8 +27887,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get treasuryReportBusy =>
-      'Another report is being prepared: try again in a moment.';
+  String get treasuryReportBusy => 'Another report is being prepared: try again in a moment.';
 
   @override
   String treasuryReportProvisionalRef(String id) {
@@ -29357,12 +27904,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treasuryReportOneMonthly => 'Monthly report';
 
   @override
-  String get treasuryReportLockedLast =>
-      'Available once the last register is closed.';
+  String get treasuryReportLockedLast => 'Available once the last register is closed.';
 
   @override
-  String get treasuryReportLockedAll =>
-      'Available once every register is closed.';
+  String get treasuryReportLockedAll => 'Available once every register is closed.';
 
   @override
   String get treasuryReportAfterClose => 'PDF · Excel after closing';
@@ -29396,15 +27941,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treasuryDashboardLoading => 'Loading the dashboard';
 
   @override
-  String get treasuryEmptyDashboard =>
-      'Create at least one register, with its opening balance, to follow the treasury.';
+  String get treasuryEmptyDashboard => 'Create at least one register, with its opening balance, to follow the treasury.';
 
   @override
   String get treasuryEvolutionTitle => 'Registers over time';
 
   @override
-  String get treasuryEvolutionSubtitle =>
-      'One curve per register, each currency on its own axis';
+  String get treasuryEvolutionSubtitle => 'One curve per register, each currency on its own axis';
 
   @override
   String get treasuryPeriodToday => 'Today';
@@ -29500,8 +28043,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treasuryErrorRefusedTitle => 'Nothing to show';
 
   @override
-  String get treasuryErrorNoYear =>
-      'The school has no current school year: the treasury has nothing to show yet.';
+  String get treasuryErrorNoYear => 'The school has no current school year: the treasury has nothing to show yet.';
 
   @override
   String get treasuryChartNoPoint => 'No point in this range.';
@@ -29544,32 +28086,30 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String treasuryChartSemantics(
-    String register,
-    String opening,
-    String balance,
-  ) {
+  String treasuryChartSemantics(String register, String opening, String balance) {
     return '$register over time: opening $opening, balance $balance';
   }
 
   @override
-  String get treasuryEmptyClosing =>
-      'Create a register in Treasury ▸ Settings to get started.';
+  String get treasuryEmptyClosing => 'Create a register in Treasury ▸ Settings to get started.';
 
   @override
   String get treasuryConfigureRegisters => 'Configure the registers';
 
   @override
   String calendarWeekdayShort(String weekday) {
-    String _temp0 = intl.Intl.selectLogic(weekday, {
-      '1': 'Mon',
-      '2': 'Tue',
-      '3': 'Wed',
-      '4': 'Thu',
-      '5': 'Fri',
-      '6': 'Sat',
-      'other': 'Sun',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      weekday,
+      {
+        '1': 'Mon',
+        '2': 'Tue',
+        '3': 'Wed',
+        '4': 'Thu',
+        '5': 'Fri',
+        '6': 'Sat',
+        'other': 'Sun',
+      },
+    );
     return '$_temp0';
   }
 
@@ -29609,14 +28149,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String schoolCalendarPhase(String phase) {
-    String _temp0 = intl.Intl.selectLogic(phase, {
-      'DRAFT': 'Draft',
-      'UPCOMING': 'Upcoming',
-      'IN_FORCE': 'In force',
-      'ENDED': 'Ended',
-      'ARCHIVED': 'Archived',
-      'other': 'Draft',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      phase,
+      {
+        'DRAFT': 'Draft',
+        'UPCOMING': 'Upcoming',
+        'IN_FORCE': 'In force',
+        'ENDED': 'Ended',
+        'ARCHIVED': 'Archived',
+        'other': 'Draft',
+      },
+    );
     return '$_temp0';
   }
 
@@ -29659,10 +28202,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String schoolCalendarPeriodLabel(int rank, String order, String rhythm) {
-    String _temp0 = intl.Intl.selectLogic(rhythm, {
-      'SEMESTER': 'semester',
-      'other': 'term',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      rhythm,
+      {
+        'SEMESTER': 'semester',
+        'other': 'term',
+      },
+    );
     return 'P$rank · $_temp0 $order';
   }
 
@@ -29732,27 +28278,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String schoolCalendarNature(String nature) {
-    String _temp0 = intl.Intl.selectLogic(nature, {
-      'PERIOD': 'School period',
-      'ASSESSMENT': 'Tests',
-      'EXAM': 'Exams',
-      'BREAK': 'Holidays',
-      'PUBLIC_HOLIDAY': 'Public holiday',
-      'other': 'School life',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      nature,
+      {
+        'PERIOD': 'School period',
+        'ASSESSMENT': 'Tests',
+        'EXAM': 'Exams',
+        'BREAK': 'Holidays',
+        'PUBLIC_HOLIDAY': 'Public holiday',
+        'other': 'School life',
+      },
+    );
     return '$_temp0';
   }
 
   @override
   String schoolCalendarNatureShort(String nature) {
-    String _temp0 = intl.Intl.selectLogic(nature, {
-      'PERIOD': 'Periods',
-      'ASSESSMENT': 'Tests',
-      'EXAM': 'Exams',
-      'BREAK': 'Holidays',
-      'PUBLIC_HOLIDAY': 'Holidays',
-      'other': 'School life',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      nature,
+      {
+        'PERIOD': 'Periods',
+        'ASSESSMENT': 'Tests',
+        'EXAM': 'Exams',
+        'BREAK': 'Holidays',
+        'PUBLIC_HOLIDAY': 'Holidays',
+        'other': 'School life',
+      },
+    );
     return '$_temp0';
   }
 
@@ -29775,8 +28327,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get schoolCalendarNothingThisMonth => 'Nothing this month.';
 
   @override
-  String get schoolCalendarNothingThisDay =>
-      'Nothing that day: regular classes.';
+  String get schoolCalendarNothingThisDay => 'Nothing that day: regular classes.';
 
   @override
   String get schoolCalendarAddEvent => 'Add an event';
@@ -29821,11 +28372,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String schoolCalendarWhen(String state) {
-    String _temp0 = intl.Intl.selectLogic(state, {
-      'now': 'In progress',
-      'past': 'Ended',
-      'other': '',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      state,
+      {
+        'now': 'In progress',
+        'past': 'Ended',
+        'other': '',
+      },
+    );
     return '$_temp0';
   }
 
@@ -29854,11 +28408,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String schoolCalendarFormTitleHint(String nature) {
-    String _temp0 = intl.Intl.selectLogic(nature, {
-      'ASSESSMENT': 'P2 tests',
-      'EXAM': 'Mock exams',
-      'other': 'Parents\' meeting',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      nature,
+      {
+        'ASSESSMENT': 'P2 tests',
+        'EXAM': 'Mock exams',
+        'other': 'Parents\' meeting',
+      },
+    );
     return '$_temp0';
   }
 
@@ -29871,46 +28428,41 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get schoolCalendarPrintIntro =>
-      'One landscape A4 page: the eleven months of the year, the legend of the kinds and the key dates.';
+  String get schoolCalendarPrintIntro => 'One landscape A4 page: the eleven months of the year, the legend of the kinds and the key dates.';
 
   @override
   String schoolCalendarPublishFramework(String state) {
-    String _temp0 = intl.Intl.selectLogic(state, {
-      'yes': 'national framework included',
-      'other': 'no national framework',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      state,
+      {
+        'yes': 'national framework included',
+        'other': 'no national framework',
+      },
+    );
     return '$_temp0';
   }
 
   @override
-  String get schoolCalendarPublishAudience =>
-      'Teachers, students and parents will see this calendar.';
+  String get schoolCalendarPublishAudience => 'Teachers, students and parents will see this calendar.';
 
   @override
-  String schoolCalendarPublishRelay(
-    String current,
-    String end,
-    String year,
-    String start,
-  ) {
+  String schoolCalendarPublishRelay(String current, String end, String year, String start) {
     return '$current stays in force until $end; $year takes over on $start.';
   }
 
   @override
-  String get schoolCalendarPublishReference =>
-      'Its periods, tests and exams become the reference for assessments, report cards and the timetable.';
+  String get schoolCalendarPublishReference => 'Its periods, tests and exams become the reference for assessments, report cards and the timetable.';
 
   @override
   String schoolCalendarDuplicateFramework(String state, String year) {
-    String _temp0 = intl.Intl.selectLogic(state, {
-      'integrated':
-          'The $year national framework is not copied: the official version published by ETEELO is included.',
-      'awaited':
-          'The $year national framework is not published yet. It will be added automatically once published.',
-      'other':
-          'The $year national framework is not copied: the official version is included once published.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      state,
+      {
+        'integrated': 'The $year national framework is not copied: the official version published by ETEELO is included.',
+        'awaited': 'The $year national framework is not published yet. It will be added automatically once published.',
+        'other': 'The $year national framework is not copied: the official version is included once published.',
+      },
+    );
     return '$_temp0';
   }
 
@@ -29918,12 +28470,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get schoolCalendarToVerify => 'To check';
 
   @override
-  String get schoolCalendarNationalLocked =>
-      'National framework element: it applies to every school and cannot be changed here.';
+  String get schoolCalendarNationalLocked => 'National framework element: it applies to every school and cannot be changed here.';
 
   @override
-  String get schoolCalendarCarriedOver =>
-      'Carried over from last year and moved 52 weeks. Check the date before publishing.';
+  String get schoolCalendarCarriedOver => 'Carried over from last year and moved 52 weeks. Check the date before publishing.';
 
   @override
   String get schoolCalendarDelete => 'Delete';
@@ -29966,10 +28516,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String schoolCalendarScopeRhythm(String rhythm) {
-    String _temp0 = intl.Intl.selectLogic(rhythm, {
-      'SEMESTER': 'Semester schools',
-      'other': 'Term schools',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      rhythm,
+      {
+        'SEMESTER': 'Semester schools',
+        'other': 'Term schools',
+      },
+    );
     return '$_temp0';
   }
 
@@ -29988,10 +28541,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          '$count events were changed on another device: their latest version is kept.',
-      one:
-          'An event was changed on another device: its latest version is kept.',
+      other: '$count events were changed on another device: their latest version is kept.',
+      one: 'An event was changed on another device: its latest version is kept.',
     );
     return '$_temp0';
   }
@@ -30024,8 +28575,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get schoolCalendarFormSave => 'Save';
 
   @override
-  String get schoolCalendarErrorEndBeforeStart =>
-      'The end date is before the start date.';
+  String get schoolCalendarErrorEndBeforeStart => 'The end date is before the start date.';
 
   @override
   String schoolCalendarErrorOutOfYear(String start, String end) {
@@ -30033,12 +28583,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get schoolCalendarErrorExamOnHoliday =>
-      'An exam cannot fall only on a national public holiday.';
+  String get schoolCalendarErrorExamOnHoliday => 'An exam cannot fall only on a national public holiday.';
 
   @override
-  String get schoolCalendarErrorTitleTooLong =>
-      'The title is longer than 80 characters.';
+  String get schoolCalendarErrorTitleTooLong => 'The title is longer than 80 characters.';
 
   @override
   String schoolCalendarWarnOverlap(String title, String dates) {
@@ -30080,15 +28628,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get schoolCalendarReplace => 'Replace';
 
   @override
-  String get schoolCalendarReplaceNotice =>
-      'This replacement applies to your school only. It keeps the national element\'s kind and scope; change the title, the dates or the note.';
+  String get schoolCalendarReplaceNotice => 'This replacement applies to your school only. It keeps the national element\'s kind and scope; change the title, the dates or the note.';
 
   @override
   String get schoolCalendarReplacesLabel => 'Replaces the national element';
 
   @override
-  String get schoolCalendarNationalReplaceable =>
-      'National framework element: it cannot be changed, but your school can replace it in its calendar (for instance to move it).';
+  String get schoolCalendarNationalReplaceable => 'National framework element: it cannot be changed, but your school can replace it in its calendar (for instance to move it).';
 
   @override
   String get schoolCalendarReplaceAction => 'Replace…';
@@ -30127,8 +28673,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get schoolCalendarOfficialDocument => 'Ministry document';
 
   @override
-  String get schoolCalendarOfficialDocumentFailed =>
-      'The ministry document could not be opened.';
+  String get schoolCalendarOfficialDocumentFailed => 'The ministry document could not be opened.';
 
   @override
   String schoolCalendarOfficialDocumentTitle(String year) {
@@ -30155,8 +28700,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get schoolCalendarEmptyTitle => 'No school calendar';
 
   @override
-  String get schoolCalendarEmptyBody =>
-      'Create this year\'s calendar: the national framework published by ETEELO is included automatically, then you add the school\'s events.';
+  String get schoolCalendarEmptyBody => 'Create this year\'s calendar: the national framework published by ETEELO is included automatically, then you add the school\'s events.';
 
   @override
   String schoolCalendarEmptyCreate(String year) {
@@ -30240,8 +28784,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agdCalEyebrow => 'Agenda & Timetables';
 
   @override
-  String get agdCalSubtitle =>
-      'The national framework and the school\'s events, one calendar per school year.';
+  String get agdCalSubtitle => 'The national framework and the school\'s events, one calendar per school year.';
 
   @override
   String agdCalPercent(int percent) {
@@ -30303,10 +28846,13 @@ class AppLocalizationsEn extends AppLocalizations {
       other: 'carried-over dates',
       one: 'carried-over date',
     );
-    String _temp2 = intl.Intl.selectLogic(when, {
-      'next': '$_temp0',
-      'other': '$_temp1',
-    });
+    String _temp2 = intl.Intl.selectLogic(
+      when,
+      {
+        'next': '$_temp0',
+        'other': '$_temp1',
+      },
+    );
     return '$_temp2';
   }
 
@@ -30331,8 +28877,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agdCalOfflineTitle => 'Offline.';
 
   @override
-  String get agdCalOfflineBody =>
-      'You are viewing the version saved on this device; your additions and changes stay here and will be sent when the network returns. Publishing waits for the network.';
+  String get agdCalOfflineBody => 'You are viewing the version saved on this device; your additions and changes stay here and will be sent when the network returns. Publishing waits for the network.';
 
   @override
   String agdCalLastSync(String date, String time) {
@@ -30351,8 +28896,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get agdCalOrphansHint =>
-      'Note what you want to keep and add it to another calendar.';
+  String get agdCalOrphansHint => 'Note what you want to keep and add it to another calendar.';
 
   @override
   String get agdCalOrphansDismiss => 'Dismiss';
@@ -30405,12 +28949,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agdCalFactNationalAwaited => 'added on creation';
 
   @override
-  String get agdCalNewEmptyNotice =>
-      'The calendar starts empty and will receive the national framework once it is published.';
+  String get agdCalNewEmptyNotice => 'The calendar starts empty and will receive the national framework once it is published.';
 
   @override
-  String get agdCalDuplicateShift =>
-      'Dates are <b>shifted by 52 weeks</b>: a Friday event stays on a Friday. Each carried-over item is marked <v>to check</v>.';
+  String get agdCalDuplicateShift => 'Dates are <b>shifted by 52 weeks</b>: a Friday event stays on a Friday. Each carried-over item is marked <v>to check</v>.';
 
   @override
   String agdCalDuplicateAwaited(String year) {
@@ -30419,10 +28961,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String agdCalDuplicateResult(String state, String year) {
-    String _temp0 = intl.Intl.selectLogic(state, {
-      'inForce': 'The result is a <b>draft</b>: $year stays in force.',
-      'other': 'The result is a <b>draft</b>: $year is not changed.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      state,
+      {
+        'inForce': 'The result is a <b>draft</b>: $year stays in force.',
+        'other': 'The result is a <b>draft</b>: $year is not changed.',
+      },
+    );
     return '$_temp0';
   }
 
@@ -30450,12 +28995,9 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          'The draft and its $count internal items disappear from every device of the school. This cannot be undone.',
-      one:
-          'The draft and its internal item disappear from every device of the school. This cannot be undone.',
-      zero:
-          'The draft disappears from every device of the school. This cannot be undone.',
+      other: 'The draft and its $count internal items disappear from every device of the school. This cannot be undone.',
+      one: 'The draft and its internal item disappear from every device of the school. This cannot be undone.',
+      zero: 'The draft disappears from every device of the school. This cannot be undone.',
     );
     return '$_temp0';
   }
@@ -30464,16 +29006,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agdCalPartialTitle => 'Some dates may be missing';
 
   @override
-  String get agdCalPartialBody =>
-      'The calendar has not finished arriving on this device: the numbers shown are incomplete.';
+  String get agdCalPartialBody => 'The calendar has not finished arriving on this device: the numbers shown are incomplete.';
 
   @override
-  String get agdCalDuplicatePending =>
-      'Some changes to this calendar have not been sent yet: they will not be carried over.';
+  String get agdCalDuplicatePending => 'Some changes to this calendar have not been sent yet: they will not be carried over.';
 
   @override
-  String get agdCalDeletePending =>
-      'Some changes to this draft have not been sent yet: they will be refused, and shown here.';
+  String get agdCalDeletePending => 'Some changes to this draft have not been sent yet: they will be refused, and shown here.';
 
   @override
   String get agdCalDeleteKeep => 'Keep the draft';
@@ -30484,12 +29023,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get agdCalFailNetwork =>
-      'No answer from the server. Check the connection, then try again.';
+  String get agdCalFailNetwork => 'No answer from the server. Check the connection, then try again.';
 
   @override
-  String get agdCalFailSession =>
-      'Your session has expired. Sign in again, then retry.';
+  String get agdCalFailSession => 'Your session has expired. Sign in again, then retry.';
 
   @override
   String get agdCalFailForbidden => 'Your account is not allowed to do this.';
@@ -30501,58 +29038,47 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agdCalErrorNetworkTitle => 'No connection';
 
   @override
-  String get agdCalErrorNetwork =>
-      'You seem to be offline. Check your internet connection, then try again.';
+  String get agdCalErrorNetwork => 'You seem to be offline. Check your internet connection, then try again.';
 
   @override
   String get agdCalErrorServerTitle => 'Server error';
 
   @override
-  String get agdCalErrorServer =>
-      'Something went wrong on our side. Try again in a moment.';
+  String get agdCalErrorServer => 'Something went wrong on our side. Try again in a moment.';
 
   @override
-  String get schoolCalendarError401 =>
-      'Your session expired for your security. Sign in again to see the school calendar.';
+  String get schoolCalendarError401 => 'Your session expired for your security. Sign in again to see the school calendar.';
 
   @override
-  String get schoolCalendarError403 =>
-      'Your account may not view the school calendar. Ask your school administrator for access.';
+  String get schoolCalendarError403 => 'Your account may not view the school calendar. Ask your school administrator for access.';
 
   @override
   String schoolCalendarRefusal(String code) {
-    String _temp0 = intl.Intl.selectLogic(code, {
-      'CALENDAR_NATURE_FORBIDDEN':
-          'Your account cannot add this kind of event.',
-      'CALENDAR_DATES_INVALID': 'The end date is before the start date.',
-      'CALENDAR_OUT_OF_YEAR': 'The date is outside the school year.',
-      'CALENDAR_ARCHIVED':
-          'This calendar is archived and can no longer change.',
-      'CALENDAR_ELEMENT_LOCKED': 'A national framework element cannot change.',
-      'CALENDAR_NOT_FOUND': 'This calendar no longer exists.',
-      'CALENDAR_SCOPE_INVALID': 'What the event concerns is not recognised.',
-      'CALENDAR_EVENT_INVALID': 'The title or note is not valid.',
-      'CALENDAR_FRAMEWORK_MISSING':
-          'This year\'s national framework is not published yet.',
-      'CALENDAR_CHANGED':
-          'The calendar changed since you read it: it was reloaded.',
-      'CALENDAR_YEAR_TAKEN': 'This year already has a calendar.',
-      'CALENDAR_YEAR_NOT_CREATABLE': 'This year cannot be prepared yet.',
-      'CALENDAR_REPLACEMENT_INVALID':
-          'This replacement does not match the national element: same kind and scope, on an element of this year\'s framework.',
-      'CALENDAR_ALREADY_REPLACED':
-          'The school already replaces this national element.',
-      'CALENDAR_PERIODS_INVALID':
-          'The year\'s periods would no longer be complete: a sub-period must stay within its period, with no overlap.',
-      'CALENDAR_EXAM_ON_HOLIDAY':
-          'An exam cannot fall only on public holidays.',
-      'CALENDAR_SOURCE_NOT_PUBLISHED':
-          'Only a published calendar can be duplicated.',
-      'CALENDAR_EVENTS_OUT_OF_YEAR':
-          'Some events fall outside the national framework dates. Fix them, then publish.',
-      'CALENDAR_PUBLISHED': 'A published calendar cannot be deleted.',
-      'other': 'The server refused this action.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'CALENDAR_NATURE_FORBIDDEN': 'Your account cannot add this kind of event.',
+        'CALENDAR_DATES_INVALID': 'The end date is before the start date.',
+        'CALENDAR_OUT_OF_YEAR': 'The date is outside the school year.',
+        'CALENDAR_ARCHIVED': 'This calendar is archived and can no longer change.',
+        'CALENDAR_ELEMENT_LOCKED': 'A national framework element cannot change.',
+        'CALENDAR_NOT_FOUND': 'This calendar no longer exists.',
+        'CALENDAR_SCOPE_INVALID': 'What the event concerns is not recognised.',
+        'CALENDAR_EVENT_INVALID': 'The title or note is not valid.',
+        'CALENDAR_FRAMEWORK_MISSING': 'This year\'s national framework is not published yet.',
+        'CALENDAR_CHANGED': 'The calendar changed since you read it: it was reloaded.',
+        'CALENDAR_YEAR_TAKEN': 'This year already has a calendar.',
+        'CALENDAR_YEAR_NOT_CREATABLE': 'This year cannot be prepared yet.',
+        'CALENDAR_REPLACEMENT_INVALID': 'This replacement does not match the national element: same kind and scope, on an element of this year\'s framework.',
+        'CALENDAR_ALREADY_REPLACED': 'The school already replaces this national element.',
+        'CALENDAR_PERIODS_INVALID': 'The year\'s periods would no longer be complete: a sub-period must stay within its period, with no overlap.',
+        'CALENDAR_EXAM_ON_HOLIDAY': 'An exam cannot fall only on public holidays.',
+        'CALENDAR_SOURCE_NOT_PUBLISHED': 'Only a published calendar can be duplicated.',
+        'CALENDAR_EVENTS_OUT_OF_YEAR': 'Some events fall outside the national framework dates. Fix them, then publish.',
+        'CALENDAR_PUBLISHED': 'A published calendar cannot be deleted.',
+        'other': 'The server refused this action.',
+      },
+    );
     return '$_temp0';
   }
 
@@ -30560,8 +29086,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get schoolCalendarErrorNetworkTitle => 'Cannot connect';
 
   @override
-  String get schoolCalendarErrorNetwork =>
-      'The calendar could not be read again. Check the connection, then try again.';
+  String get schoolCalendarErrorNetwork => 'The calendar could not be read again. Check the connection, then try again.';
 
   @override
   String get schoolCalendarErrorUnauthorizedTitle => 'Session expired';
@@ -30573,8 +29098,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get schoolCalendarErrorServerTitle => 'The calendar could not open';
 
   @override
-  String get schoolCalendarErrorServer =>
-      'Something went wrong. Try again in a moment.';
+  String get schoolCalendarErrorServer => 'Something went wrong. Try again in a moment.';
 
   @override
   String schoolCalendarDuplicateEyebrow(String year) {
@@ -30620,8 +29144,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get schoolCalendarNewTip =>
-      'To carry over the school\'s events, use “Duplicate” on last year\'s calendar instead.';
+  String get schoolCalendarNewTip => 'To carry over the school\'s events, use “Duplicate” on last year\'s calendar instead.';
 
   @override
   String get schoolCalendarNewCreate => 'Create the draft';
@@ -30645,12 +29168,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get schoolCalendarPublishOffline =>
-      'Offline: publishing waits for the network.';
+  String get schoolCalendarPublishOffline => 'Offline: publishing waits for the network.';
 
   @override
-  String get schoolCalendarPublishPending =>
-      'Changes are waiting to be sent: publishing waits until they are gone.';
+  String get schoolCalendarPublishPending => 'Changes are waiting to be sent: publishing waits until they are gone.';
 
   @override
   String schoolCalendarPublishToVerify(int count) {
@@ -30664,8 +29185,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get accueilModuleAgendaDescription =>
-      'The year\'s calendar: periods, exams, holidays and school events.';
+  String get accueilModuleAgendaDescription => 'The year\'s calendar: periods, exams, holidays and school events.';
 
   @override
   String get schoolCalendarPrintTitle => 'Print the calendar';
@@ -30684,8 +29204,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get schoolCalendarPdfKeyDates => 'Key dates';
 
   @override
-  String get schoolCalendarPdfNationalNote =>
-      'National framework public holidays and breaks apply to every school.';
+  String get schoolCalendarPdfNationalNote => 'National framework public holidays and breaks apply to every school.';
 
   @override
   String schoolCalendarPdfPrinted(String date) {
@@ -30769,13 +29288,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String agdYearRoleShort(String role) {
-    String _temp0 = intl.Intl.selectLogic(role, {
-      'DIRECTOR': 'Principal',
-      'ACADEMIC_ADMIN': 'Academic advisor',
-      'SUPER_ADMIN': 'Administrator',
-      'SECRETARY': 'Secretary',
-      'other': '',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      role,
+      {
+        'DIRECTOR': 'Principal',
+        'ACADEMIC_ADMIN': 'Academic advisor',
+        'SUPER_ADMIN': 'Administrator',
+        'SECRETARY': 'Secretary',
+        'other': '',
+      },
+    );
     return '$_temp0';
   }
 
@@ -30805,8 +29327,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agdYearOfflineLead => 'Offline.';
 
   @override
-  String get agdYearOfflineBody =>
-      'You are viewing the version saved on this device; your additions and changes stay here and will be sent when the network returns. Publishing waits for the network.';
+  String get agdYearOfflineBody => 'You are viewing the version saved on this device; your additions and changes stay here and will be sent when the network returns. Publishing waits for the network.';
 
   @override
   String get agdYearPreviousDay => 'Previous day';
@@ -30847,10 +29368,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          '$count events fall outside the national framework year ($range). Change their dates or delete them to publish.',
-      one:
-          '1 event falls outside the national framework year ($range). Change its date or delete it to publish.',
+      other: '$count events fall outside the national framework year ($range). Change their dates or delete them to publish.',
+      one: '1 event falls outside the national framework year ($range). Change its date or delete it to publish.',
     );
     return '$_temp0';
   }
@@ -30860,10 +29379,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          '$count exams fall only on public holidays. Change their dates or delete them to publish.',
-      one:
-          '1 exam falls only on public holidays. Change its date or delete it to publish.',
+      other: '$count exams fall only on public holidays. Change their dates or delete them to publish.',
+      one: '1 exam falls only on public holidays. Change its date or delete it to publish.',
     );
     return '$_temp0';
   }
@@ -30874,8 +29391,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get agdYearPublishChanged =>
-      'The calendar was just changed on another device: it has been reloaded. Check it, then publish again.';
+  String get agdYearPublishChanged => 'The calendar was just changed on another device: it has been reloaded. Check it, then publish again.';
 
   @override
   String agdYearPrintDraftEyebrow(String year) {
@@ -30926,29 +29442,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String calendarWeekdayName(String weekday) {
-    String _temp0 = intl.Intl.selectLogic(weekday, {
-      '1': 'Monday',
-      '2': 'Tuesday',
-      '3': 'Wednesday',
-      '4': 'Thursday',
-      '5': 'Friday',
-      '6': 'Saturday',
-      'other': 'Sunday',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      weekday,
+      {
+        '1': 'Monday',
+        '2': 'Tuesday',
+        '3': 'Wednesday',
+        '4': 'Thursday',
+        '5': 'Friday',
+        '6': 'Saturday',
+        'other': 'Sunday',
+      },
+    );
     return '$_temp0';
   }
 
   @override
   String calendarWeekdayTwo(String weekday) {
-    String _temp0 = intl.Intl.selectLogic(weekday, {
-      '1': 'Mo',
-      '2': 'Tu',
-      '3': 'We',
-      '4': 'Th',
-      '5': 'Fr',
-      '6': 'Sa',
-      'other': 'Su',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      weekday,
+      {
+        '1': 'Mo',
+        '2': 'Tu',
+        '3': 'We',
+        '4': 'Th',
+        '5': 'Fr',
+        '6': 'Sa',
+        'other': 'Su',
+      },
+    );
     return '$_temp0';
   }
 
@@ -31023,8 +29545,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get classTimetableNoClassTitle => 'No open class';
 
   @override
-  String get classTimetableNoClassBody =>
-      'No class is open for the current year.';
+  String get classTimetableNoClassBody => 'No class is open for the current year.';
 
   @override
   String get classTimetableLoading => 'Loading timetables';
@@ -31042,8 +29563,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get classTimetablePublish => 'Publish';
 
   @override
-  String get classTimetableHelpDraft =>
-      'Tap a slot in the grid to place a course.';
+  String get classTimetableHelpDraft => 'Tap a slot in the grid to place a course.';
 
   @override
   String get classTimetableReserveTitle => 'Courses to place';
@@ -31098,12 +29618,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get classTimetableConflictsKpi => 'Conflicts';
 
   @override
-  String get classTimetablePartial =>
-      'Conflict checks unavailable: editing resumes once the other classes are loaded.';
+  String get classTimetablePartial => 'Conflict checks unavailable: editing resumes once the other classes are loaded.';
 
   @override
-  String get classTimetableOfflineDraft =>
-      'Offline. Your changes stay on this device and will be sent when the network returns. Conflicts are checked against the timetables known to this device; publishing waits for the network.';
+  String get classTimetableOfflineDraft => 'Offline. Your changes stay on this device and will be sent when the network returns. Conflicts are checked against the timetables known to this device; publishing waits for the network.';
 
   @override
   String get classTimetablePublishTitle => 'Publish the timetable';
@@ -31118,10 +29636,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          '$count teachers will see this new timetable in Courses ▸ Timetable and My journal',
-      one:
-          '1 teacher will see this new timetable in Courses ▸ Timetable and My journal',
+      other: '$count teachers will see this new timetable in Courses ▸ Timetable and My journal',
+      one: '1 teacher will see this new timetable in Courses ▸ Timetable and My journal',
     );
     return '$_temp0';
   }
@@ -31141,16 +29657,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get classTimetablePublishPending =>
-      'Changes are waiting to be sent: publishing waits until they are gone.';
+  String get classTimetablePublishPending => 'Changes are waiting to be sent: publishing waits until they are gone.';
 
   @override
-  String get classTimetablePublishOffline =>
-      'Offline: publishing waits for the network.';
+  String get classTimetablePublishOffline => 'Offline: publishing waits for the network.';
 
   @override
-  String get classTimetablePublishConsequence =>
-      'The teachers concerned see their timetable and journal updated at once. The previous version is replaced.';
+  String get classTimetablePublishConsequence => 'The teachers concerned see their timetable and journal updated at once. The previous version is replaced.';
 
   @override
   String get classTimetableAbandonTitle => 'Discard the draft?';
@@ -31176,25 +29689,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String classTimetableRefusal(String code) {
-    String _temp0 = intl.Intl.selectLogic(code, {
-      'TIMETABLE_DRAFT_UNKNOWN':
-          'The server does not know this draft yet: its changes will follow it.',
-      'TIMETABLE_GESTURE_INVALID': 'A change was incomplete and was not saved.',
-      'TIMETABLE_CONFLICT':
-          'Another timetable now takes one of your teachers: resolve the flagged conflicts before publishing.',
-      'TIMETABLE_EMPTY': 'Place at least one session before publishing.',
-      'TIMETABLE_OUT_OF_PROGRAMME':
-          'A session holds a course removed from the programme: free it before publishing.',
-      'TIMETABLE_DRAFT_CHANGED':
-          'The draft was changed from another device: it was reloaded.',
-      'TIMETABLE_DRAFT_ENDED':
-          'This draft was published or discarded meanwhile.',
-      'TIMETABLE_VERSION_CHANGED':
-          'The timetable was republished meanwhile: try again to print the new version.',
-      'TIMETABLE_NOT_PUBLISHED':
-          'This class has no published timetable to print yet.',
-      'other': 'The server refused this action.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'TIMETABLE_DRAFT_UNKNOWN': 'The server does not know this draft yet: its changes will follow it.',
+        'TIMETABLE_GESTURE_INVALID': 'A change was incomplete and was not saved.',
+        'TIMETABLE_CONFLICT': 'Another timetable now takes one of your teachers: resolve the flagged conflicts before publishing.',
+        'TIMETABLE_EMPTY': 'Place at least one session before publishing.',
+        'TIMETABLE_OUT_OF_PROGRAMME': 'A session holds a course removed from the programme: free it before publishing.',
+        'TIMETABLE_DRAFT_CHANGED': 'The draft was changed from another device: it was reloaded.',
+        'TIMETABLE_DRAFT_ENDED': 'This draft was published or discarded meanwhile.',
+        'TIMETABLE_VERSION_CHANGED': 'The timetable was republished meanwhile: try again to print the new version.',
+        'TIMETABLE_NOT_PUBLISHED': 'This class has no published timetable to print yet.',
+        'other': 'The server refused this action.',
+      },
+    );
     return '$_temp0';
   }
 
@@ -31216,15 +29725,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get classTimetableCopyTitle => 'Copy a timetable';
 
   @override
-  String get classTimetableCopyNotice =>
-      'The result is a draft: nothing is published until you publish.';
+  String get classTimetableCopyNotice => 'The result is a draft: nothing is published until you publish.';
 
   @override
   String get classTimetableCopySubmit => 'Copy as draft';
 
   @override
-  String get classTimetableCopyNone =>
-      'No other class has a timetable to copy.';
+  String get classTimetableCopyNone => 'No other class has a timetable to copy.';
 
   @override
   String get classTimetableCopyReplaceTitle => 'Replace the draft?';
@@ -31247,10 +29754,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          '$count changes made offline were not kept: the draft was published or discarded meanwhile.',
-      one:
-          '1 change made offline was not kept: the draft was published or discarded meanwhile.',
+      other: '$count changes made offline were not kept: the draft was published or discarded meanwhile.',
+      one: '1 change made offline was not kept: the draft was published or discarded meanwhile.',
     );
     return '$_temp0';
   }
@@ -31266,10 +29771,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          '$count slots were changed from another device: the latest version is kept.',
-      one:
-          'A slot was changed from another device: the latest version is kept.',
+      other: '$count slots were changed from another device: the latest version is kept.',
+      one: 'A slot was changed from another device: the latest version is kept.',
     );
     return '$_temp0';
   }
@@ -31290,11 +29793,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String classTimetablePeriodKind(String nature) {
-    String _temp0 = intl.Intl.selectLogic(nature, {
-      'PUBLIC_HOLIDAY': 'Public holiday',
-      'BREAK': 'Holidays',
-      'other': 'Exams',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      nature,
+      {
+        'PUBLIC_HOLIDAY': 'Public holiday',
+        'BREAK': 'Holidays',
+        'other': 'Exams',
+      },
+    );
     return '$_temp0';
   }
 
@@ -31331,34 +29837,29 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          '$count slots were refused by the server: set them again or clear them.',
+      other: '$count slots were refused by the server: set them again or clear them.',
       one: '1 slot was refused by the server: set it again or clear it.',
     );
     return '$_temp0';
   }
 
   @override
-  String get classTimetableErrorNetwork =>
-      'The timetable could not be reloaded. Check the connection, then try again.';
+  String get classTimetableErrorNetwork => 'The timetable could not be reloaded. Check the connection, then try again.';
 
   @override
   String get classTimetableErrorUnauthorizedTitle => 'Session expired';
 
   @override
-  String get classTimetableError401 =>
-      'Your session expired for your security. Sign in again to view the timetable.';
+  String get classTimetableError401 => 'Your session expired for your security. Sign in again to view the timetable.';
 
   @override
   String get classTimetableErrorForbiddenTitle => 'Access denied';
 
   @override
-  String get classTimetableError403 =>
-      'Your account is not allowed to view the timetable. Ask your school administrator for access.';
+  String get classTimetableError403 => 'Your account is not allowed to view the timetable. Ask your school administrator for access.';
 
   @override
-  String get classTimetableErrorServer =>
-      'Something went wrong. Try again in a moment.';
+  String get classTimetableErrorServer => 'Something went wrong. Try again in a moment.';
 
   @override
   String get classTimetableNow => 'Now';
@@ -31403,12 +29904,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get classTimetableKpiConflictsOpen => 'to resolve before publishing';
 
   @override
-  String get classTimetableReserveDragHint =>
-      'Drag to the grid · drop here to remove';
+  String get classTimetableReserveDragHint => 'Drag to the grid · drop here to remove';
 
   @override
-  String get classTimetableReserveDropToRemove =>
-      'Drop to remove from the grid';
+  String get classTimetableReserveDropToRemove => 'Drop to remove from the grid';
 
   @override
   String get classTimetableReserveShow => 'Show';
@@ -31464,8 +29963,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get classTimetablePrint => 'Print';
 
   @override
-  String get classTimetablePrintOffline =>
-      'Printing needs a connection: the document is composed by the server.';
+  String get classTimetablePrintOffline => 'Printing needs a connection: the document is composed by the server.';
 
   @override
   String classTimetablePrintTitle(String name) {
@@ -31473,8 +29971,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get classTimetablePrintFailed =>
-      'The document could not be fetched. Try again in a moment.';
+  String get classTimetablePrintFailed => 'The document could not be fetched. Try again in a moment.';
 
   @override
   String recouvrementControlEyebrow(String year) {
@@ -31485,8 +29982,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recouvrementControlTitle => 'Who has paid, who hasn’t?';
 
   @override
-  String get recouvrementControlSubtitle =>
-      'Fee by fee, class by class: settled, partial or nothing paid — with call list, reminder and student record.';
+  String get recouvrementControlSubtitle => 'Fee by fee, class by class: settled, partial or nothing paid — with call list, reminder and student record.';
 
   @override
   String get recouvrementClassLabel => 'Class';
@@ -31522,8 +30018,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get recouvrementFeesMixedNotice =>
-      'Francs and dollars ticked together: each currency reads on its own, never added up or converted. Comparing with an amount is then not offered.';
+  String get recouvrementFeesMixedNotice => 'Francs and dollars ticked together: each currency reads on its own, never added up or converted. Comparing with an amount is then not offered.';
 
   @override
   String recouvrementFeesCheckedFooter(int count) {
@@ -31552,8 +30047,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get recouvrementAtLeastMixed =>
-      'Unavailable: francs and dollars ticked together';
+  String get recouvrementAtLeastMixed => 'Unavailable: francs and dollars ticked together';
 
   @override
   String get recouvrementClose => 'Close';
@@ -31567,8 +30061,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get recoveryDashboardSubtitleNoDate =>
-      'Each fee in its own currency, francs and dollars never added together.';
+  String get recoveryDashboardSubtitleNoDate => 'Each fee in its own currency, francs and dollars never added together.';
 
   @override
   String recoveryOfflineBanner(String date, String time) {
@@ -31582,8 +30075,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recoveryEmptyTitle => 'No fee configured for this year';
 
   @override
-  String get recoveryEmptyDescription =>
-      'The collection dashboard is computed from the year\'s fees and enrolled students. Configure the fees, then enrol at least one student.';
+  String get recoveryEmptyDescription => 'The collection dashboard is computed from the year\'s fees and enrolled students. Configure the fees, then enrol at least one student.';
 
   @override
   String get recoveryEmptyAction => 'Open the configuration';
@@ -31622,33 +30114,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recoveryErrorNetworkTitle => 'Cannot connect';
 
   @override
-  String get recoveryErrorNetwork =>
-      'The collection dashboard is computed on the server. Check the connection, then try again.';
+  String get recoveryErrorNetwork => 'The collection dashboard is computed on the server. Check the connection, then try again.';
 
   @override
   String get recoveryErrorUnauthorizedTitle => 'Session expired';
 
   @override
-  String get recoveryErrorUnauthorized =>
-      'Your session has expired. Sign in again to view collection.';
+  String get recoveryErrorUnauthorized => 'Your session has expired. Sign in again to view collection.';
 
   @override
   String get recoveryErrorForbiddenTitle => 'Access denied';
 
   @override
-  String get recoveryErrorForbidden =>
-      'Your account is not allowed to view collection. Ask your school\'s administrator for access.';
+  String get recoveryErrorForbidden => 'Your account is not allowed to view collection. Ask your school\'s administrator for access.';
 
   @override
-  String get recoveryErrorForbiddenList =>
-      'Your account can read the figures, but not the named list of students. Ask your school\'s administrator for access.';
+  String get recoveryErrorForbiddenList => 'Your account can read the figures, but not the named list of students. Ask your school\'s administrator for access.';
 
   @override
   String get recoveryErrorServerTitle => 'Server error';
 
   @override
-  String get recoveryErrorServer =>
-      'The collection figures could not be computed. Try again in a moment; if the problem persists, contact support.';
+  String get recoveryErrorServer => 'The collection figures could not be computed. Try again in a moment; if the problem persists, contact support.';
 
   @override
   String recoveryErrorIncident(String code) {
@@ -31659,8 +30146,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recoveryClassesTitle => 'Leading classes and classes to chase';
 
   @override
-  String get recoveryClassesSubtitle =>
-      'One fee at a time · tap a class to see its students';
+  String get recoveryClassesSubtitle => 'One fee at a time · tap a class to see its students';
 
   @override
   String get recoveryClassesFeeField => 'Ranked fee';
@@ -31779,8 +30265,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recoveryStudentsTitle => 'Where does each student stand?';
 
   @override
-  String get recoveryStudentsSubtitle =>
-      'Choose the rule, then the tab: the list and the exports follow.';
+  String get recoveryStudentsSubtitle => 'Choose the rule, then the tab: the list and the exports follow.';
 
   @override
   String recoveryStudentsFeesPill(String fees) {
@@ -31788,12 +30273,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get recoveryStudentsRuleHeading =>
-      'A student is in good standing who…';
+  String get recoveryStudentsRuleHeading => 'A student is in good standing who…';
 
   @override
-  String get recoveryStudentsRuleHint =>
-      'one choice · also applies to the exports and the simulation';
+  String get recoveryStudentsRuleHint => 'one choice · also applies to the exports and the simulation';
 
   @override
   String get recoveryStudentsRuleSomePayment => 'has paid something';
@@ -31819,16 +30302,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recoveryStudentsRuleEnterAmount => 'enter an amount';
 
   @override
-  String get recoveryStudentsRuleContrarySomePayment =>
-      'So not in good standing: has paid nothing at all.';
+  String get recoveryStudentsRuleContrarySomePayment => 'So not in good standing: has paid nothing at all.';
 
   @override
-  String get recoveryStudentsRuleContraryFullySettled =>
-      'So not in good standing: has paid nothing or only part.';
+  String get recoveryStudentsRuleContraryFullySettled => 'So not in good standing: has paid nothing or only part.';
 
   @override
-  String get recoveryStudentsRuleContraryExigibleSettled =>
-      'So not in order: an instalment already due is still unpaid.';
+  String get recoveryStudentsRuleContraryExigibleSettled => 'So not in order: an instalment already due is still unpaid.';
 
   @override
   String recoveryStudentsRuleContraryAtLeast(String amount) {
@@ -31836,8 +30316,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get recoveryStudentsRuleContraryAtLeastEmpty =>
-      'So not in good standing: has paid less than the amount entered.';
+  String get recoveryStudentsRuleContraryAtLeastEmpty => 'So not in good standing: has paid less than the amount entered.';
 
   @override
   String get recoveryStudentsTabToChase => 'To chase';
@@ -31871,16 +30350,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recoveryStudentsVerbOkFullySettled => 'have settled everything';
 
   @override
-  String get recoveryStudentsVerbKoFullySettled =>
-      'have not settled everything';
+  String get recoveryStudentsVerbKoFullySettled => 'have not settled everything';
 
   @override
-  String get recoveryStudentsVerbOkExigibleSettled =>
-      'have paid everything due';
+  String get recoveryStudentsVerbOkExigibleSettled => 'have paid everything due';
 
   @override
-  String get recoveryStudentsVerbKoExigibleSettled =>
-      'still owe an instalment due';
+  String get recoveryStudentsVerbKoExigibleSettled => 'still owe an instalment due';
 
   @override
   String recoveryStudentsVerbOkAtLeast(String amount) {
@@ -31948,34 +30424,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recoveryEvolutionTitle => 'Recovery rate over time';
 
   @override
-  String get recoveryEvolutionByWeek =>
-      'week by week, since the start of the year';
+  String get recoveryEvolutionByWeek => 'week by week, since the start of the year';
 
   @override
-  String get recoveryEvolutionByMonth =>
-      'month by month, since the start of the year';
+  String get recoveryEvolutionByMonth => 'month by month, since the start of the year';
 
   @override
-  String get recoveryEvolutionEmpty =>
-      'Nothing issued on these fees since the start of the year.';
+  String get recoveryEvolutionEmpty => 'Nothing issued on these fees since the start of the year.';
 
   @override
-  String recoveryEvolutionCurrent(
-    String currency,
-    int rate,
-    String paid,
-    String due,
-  ) {
+  String recoveryEvolutionCurrent(String currency, int rate, String paid, String due) {
     return '$currency · $rate% recovered · $paid of $due';
   }
 
   @override
-  String recoveryEvolutionTooltip(
-    String date,
-    int rate,
-    String paid,
-    String due,
-  ) {
+  String recoveryEvolutionTooltip(String date, int rate, String paid, String due) {
     return 'On $date: $rate%\n$paid of $due';
   }
 
@@ -31993,8 +30456,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recoveryPriorArrearsTitle => 'Arrears from earlier years';
 
   @override
-  String get recoveryPriorArrearsSubtitle =>
-      'kept apart: outside this year\'s rate, rule and counts';
+  String get recoveryPriorArrearsSubtitle => 'kept apart: outside this year\'s rate, rule and counts';
 
   @override
   String recoveryPriorArrearsStudents(int count) {
@@ -32119,12 +30581,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get recoveryStudentsEmptyToChase =>
-      'Every student is in good standing under this rule.';
+  String get recoveryStudentsEmptyToChase => 'Every student is in good standing under this rule.';
 
   @override
-  String get recoveryStudentsEmptyInOrder =>
-      'No student is in good standing under this rule.';
+  String get recoveryStudentsEmptyInOrder => 'No student is in good standing under this rule.';
 
   @override
   String get recoveryStudentsEmptyAll => 'No students.';
@@ -32150,15 +30610,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get recoveryStudentsExportRest =>
-      ' — one section per class, green in good standing, red to chase';
+  String get recoveryStudentsExportRest => ' — one section per class, green in good standing, red to chase';
 
   @override
   String get recoveryStudentsExportEmpty => 'No student to export in this tab.';
 
   @override
-  String get recoveryStudentsExportAwaitList =>
-      'Exports wait for the list to load.';
+  String get recoveryStudentsExportAwaitList => 'Exports wait for the list to load.';
 
   @override
   String get recoveryFiguresA11yLabel => 'Recovery key figures';
@@ -32168,17 +30626,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String recoveryFiguresExpectedSubline(String currency) {
-    String _temp0 = intl.Intl.selectLogic(currency, {
-      'USD': 'dollars',
-      'CDF': 'francs',
-      'other': '$currency',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      currency,
+      {
+        'USD': 'dollars',
+        'CDF': 'francs',
+        'other': '$currency',
+      },
+    );
     return 'Fees due in $_temp0';
   }
 
   @override
-  String get recoveryFiguresExpectedMixedSubline =>
-      'Francs and dollars, never added together';
+  String get recoveryFiguresExpectedMixedSubline => 'Francs and dollars, never added together';
 
   @override
   String get recoveryFiguresCollected => 'Collected to date';
@@ -32247,8 +30707,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recoveryFiguresSituationSettled => 'Fully paid';
 
   @override
-  String get recoveryFiguresSituationRowHint =>
-      'See these students in fee control';
+  String get recoveryFiguresSituationRowHint => 'See these students in fee control';
 
   @override
   String recoveryFiguresSituationRowA11y(String label, int count) {
@@ -32271,8 +30730,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recoveryRatesTitle => 'Recovery rate by fee';
 
   @override
-  String get recoveryRatesSubtitleOne =>
-      'A single fee selected · each currency reads on its own';
+  String get recoveryRatesSubtitleOne => 'A single fee selected · each currency reads on its own';
 
   @override
   String recoveryRatesSubtitleMany(int count) {
@@ -32286,20 +30744,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String recoveryRatesCurrencyChip(String currency) {
-    String _temp0 = intl.Intl.selectLogic(currency, {
-      'USD': 'dollars',
-      'CDF': 'francs',
-      'other': '$currency',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      currency,
+      {
+        'USD': 'dollars',
+        'CDF': 'francs',
+        'other': '$currency',
+      },
+    );
     return 'Fees in $_temp0';
   }
 
   @override
-  String recoveryRatesGroupSummary(
-    String collected,
-    String expected,
-    int rate,
-  ) {
+  String recoveryRatesGroupSummary(String collected, String expected, int rate) {
     return '$collected of $expected · $rate% recovered';
   }
 
@@ -32319,13 +30776,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String recoveryRatesRowA11y(
-    String label,
-    String collected,
-    String expected,
-    int rate,
-    String remaining,
-  ) {
+  String recoveryRatesRowA11y(String label, String collected, String expected, int rate, String remaining) {
     return '$label: $collected collected of $expected, $rate%, $remaining left';
   }
 
@@ -32335,34 +30786,28 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get recoverySimulationTitle =>
-      'Simulation: if students not in good standing were sent home';
+  String get recoverySimulationTitle => 'Simulation: if students not in good standing were sent home';
 
   @override
-  String get recoverySimulationSubtitle =>
-      'Current headcount → remaining headcount, class by class. Nothing is applied: this is a trade-off calculation.';
+  String get recoverySimulationSubtitle => 'Current headcount → remaining headcount, class by class. Nothing is applied: this is a trade-off calculation.';
 
   @override
-  String get recoverySimulationCriterionHeading =>
-      'Criterion (the same as above)';
+  String get recoverySimulationCriterionHeading => 'Criterion (the same as above)';
 
   @override
   String get recoverySimulationChange => 'Change';
 
   @override
-  String get recoverySimulationChangeA11y =>
-      'Change the “in good standing” rule, higher up the page';
+  String get recoverySimulationChangeA11y => 'Change the “in good standing” rule, higher up the page';
 
   @override
   String get recoverySimulationCriterionNoPayment => 'Have paid nothing';
 
   @override
-  String get recoverySimulationCriterionNotSettled =>
-      'Have not settled everything';
+  String get recoverySimulationCriterionNotSettled => 'Have not settled everything';
 
   @override
-  String get recoverySimulationCriterionExigibleUnpaid =>
-      'Still owe an instalment due';
+  String get recoverySimulationCriterionExigibleUnpaid => 'Still owe an instalment due';
 
   @override
   String recoverySimulationCriterionBelow(String amount) {
@@ -32370,16 +30815,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get recoverySimulationTargetedNoPayment =>
-      'No payment on the selected fees';
+  String get recoverySimulationTargetedNoPayment => 'No payment on the selected fees';
 
   @override
-  String get recoverySimulationTargetedNotSettled =>
-      'Nothing paid or partly paid';
+  String get recoverySimulationTargetedNotSettled => 'Nothing paid or partly paid';
 
   @override
-  String get recoverySimulationTargetedExigibleUnpaid =>
-      'An instalment already due is still unpaid';
+  String get recoverySimulationTargetedExigibleUnpaid => 'An instalment already due is still unpaid';
 
   @override
   String get recoverySimulationTargetedBelow => 'Below a minimum amount';
@@ -32491,18 +30933,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String recoverySimulationRowA11y(
-    String classroom,
-    int headcount,
-    int remaining,
-    int percent,
-  ) {
+  String recoverySimulationRowA11y(String classroom, int headcount, int remaining, int percent) {
     return '$classroom: $headcount → $remaining students, $percent% of the headcount kept';
   }
 
   @override
-  String get recoverySimulationNoteLead =>
-      'Tap a class to open the named list to be signed.';
+  String get recoverySimulationNoteLead => 'Tap a class to open the named list to be signed.';
 
   @override
   String recoverySimulationNoteNothingLost(String amount) {
@@ -32529,8 +30965,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recoverySimulationCallListCollectorVisa => 'Bursar\'s approval';
 
   @override
-  String get recoverySimulationCallListDirectionVisa =>
-      'Management\'s approval';
+  String get recoverySimulationCallListDirectionVisa => 'Management\'s approval';
 
   @override
   String get recoveryInsightWorstFeeTitle => 'The most overdue fee';
@@ -32547,13 +30982,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recoveryInsightSpreadTitle => 'Gap between classes';
 
   @override
-  String recoveryInsightSpreadBody(
-    String fee,
-    int bestPercent,
-    String bestClass,
-    int worstPercent,
-    String worstClass,
-  ) {
+  String recoveryInsightSpreadBody(String fee, int bestPercent, String bestClass, int worstPercent, String worstClass) {
     return 'On $fee, from $bestPercent% ($bestClass) to $worstPercent% ($worstClass): the gap owes more to follow-up than to families.';
   }
 
@@ -32573,11 +31002,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String recoveryInsightSimulationTenable(
-    int percent,
-    int remaining,
-    int headcount,
-  ) {
+  String recoveryInsightSimulationTenable(int percent, int remaining, int headcount) {
     return 'No class would fall below $percent%: the measure would remain tenable, with $remaining of $headcount students kept.';
   }
 
@@ -32593,8 +31018,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feeControlNotifyAction => 'Notify parents';
 
   @override
-  String get feeControlNotifyOfflineTooltip =>
-      'The reminder needs the network.';
+  String get feeControlNotifyOfflineTooltip => 'The reminder needs the network.';
 
   @override
   String get feeControlNotifyEyebrow => 'Reminder';
@@ -32653,12 +31077,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get feeControlNotifyWithoutPhoneNote =>
-      'No number is known on this device for these parents: the reminder names them, but they will have to be reached another way.';
+  String get feeControlNotifyWithoutPhoneNote => 'No number is known on this device for these parents: the reminder names them, but they will have to be reached another way.';
 
   @override
-  String get feeControlNotifyShareNote =>
-      '“Send” hands the reminder to the device\'s share sheet: pick the app that sends it there.';
+  String get feeControlNotifyShareNote => '“Send” hands the reminder to the device\'s share sheet: pick the app that sends it there.';
 
   @override
   String get feeControlNotifySend => 'Send';
@@ -32667,8 +31089,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feeControlNotifySending => 'Sending…';
 
   @override
-  String get feeControlNotifyFailed =>
-      'Sharing did not go through. Your message is kept: try again.';
+  String get feeControlNotifyFailed => 'Sharing did not go through. Your message is kept: try again.';
 
   @override
   String feeControlNotifySent(int count) {
@@ -32748,8 +31169,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agdTtTitle => 'Timetables';
 
   @override
-  String get agdTtDraftKept =>
-      'Draft in progress · the published version stays in force';
+  String get agdTtDraftKept => 'Draft in progress · the published version stays in force';
 
   @override
   String get agdTtDraftNew => 'Draft never published';
@@ -32779,12 +31199,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String agdTtRoleShort(String role) {
-    String _temp0 = intl.Intl.selectLogic(role, {
-      'DIRECTOR': 'Management',
-      'ACADEMIC_ADMIN': 'AC',
-      'SUPER_ADMIN': 'ETEELO',
-      'other': '',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      role,
+      {
+        'DIRECTOR': 'Management',
+        'ACADEMIC_ADMIN': 'AC',
+        'SUPER_ADMIN': 'ETEELO',
+        'other': '',
+      },
+    );
     return '$_temp0';
   }
 
@@ -32802,8 +31225,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get agdTtVolumeUneven =>
-      'total reached, to be balanced between courses';
+  String get agdTtVolumeUneven => 'total reached, to be balanced between courses';
 
   @override
   String get agdTtToday => 'Today';
@@ -32832,8 +31254,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agdTtConflictsUnavailable => 'check unavailable';
 
   @override
-  String get agdTtConflictsUnknown =>
-      'Conflict checks are unavailable: publishing waits until the other classes are loaded.';
+  String get agdTtConflictsUnknown => 'Conflict checks are unavailable: publishing waits until the other classes are loaded.';
 
   @override
   String get agdTtSearch => 'Find a class';
@@ -32879,8 +31300,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get agdTtHelpDrag =>
-      'Drag a course from the tray, or tap a slot to choose it · a slot striped in red means a teacher is already busy';
+  String get agdTtHelpDrag => 'Drag a course from the tray, or tap a slot to choose it · a slot striped in red means a teacher is already busy';
 
   @override
   String get agdTtHelpTap => 'Tap a slot to place a course';
@@ -32890,17 +31310,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String agdTtClosedShort(String nature) {
-    String _temp0 = intl.Intl.selectLogic(nature, {
-      'PUBLIC_HOLIDAY': 'holiday',
-      'BREAK': 'break',
-      'other': 'exams',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      nature,
+      {
+        'PUBLIC_HOLIDAY': 'holiday',
+        'BREAK': 'break',
+        'other': 'exams',
+      },
+    );
     return '$_temp0';
   }
 
   @override
-  String get agdTtSlotHelp =>
-      'Choose the course to place · courses with a teacher conflict are blocked.';
+  String get agdTtSlotHelp => 'Choose the course to place · courses with a teacher conflict are blocked.';
 
   @override
   String agdTtTeachesIn(String name) {
@@ -32918,15 +31340,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get agdTtHoverHint =>
-      'hover a course or a teacher to find it in the grid';
+  String get agdTtHoverHint => 'hover a course or a teacher to find it in the grid';
 
   @override
   String get agdTtTapHint => 'tap a course to find it in the grid';
 
   @override
-  String get agdTtCopyHint =>
-      'Source class · the preview shows each class\'s grid';
+  String get agdTtCopyHint => 'Source class · the preview shows each class\'s grid';
 
   @override
   String agdTtCopyTaken(int count) {
@@ -32958,10 +31378,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          '$count sessions will not be copied: their teacher already has a class elsewhere at that time.',
-      one:
-          '1 session will not be copied: its teacher already has a class elsewhere at that time.',
+      other: '$count sessions will not be copied: their teacher already has a class elsewhere at that time.',
+      one: '1 session will not be copied: its teacher already has a class elsewhere at that time.',
     );
     return '$_temp0';
   }
@@ -33051,12 +31469,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agdTtOpenProgramme => 'Open the programme';
 
   @override
-  String get agdTtOffline =>
-      'Offline. You are viewing the version saved on this device.';
+  String get agdTtOffline => 'Offline. You are viewing the version saved on this device.';
 
   @override
-  String get agdTtOfflineEdit =>
-      'Offline. You are viewing the version saved on this device. You can edit: everything will be sent when the network returns.';
+  String get agdTtOfflineEdit => 'Offline. You are viewing the version saved on this device. You can edit: everything will be sent when the network returns.';
 
   @override
   String get agdTtErrorNetworkTitle => 'No connection';
@@ -33152,10 +31568,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          '$count operations have not been sent yet. They will be kept and sent after the update.',
-      one:
-          '1 operation has not been sent yet. It will be kept and sent after the update.',
+      other: '$count operations have not been sent yet. They will be kept and sent after the update.',
+      one: '1 operation has not been sent yet. It will be kept and sent after the update.',
     );
     return '$_temp0';
   }
@@ -33172,28 +31586,22 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get desktopUpdateInstalling =>
-      'Installing. The app will close and restart.';
+  String get desktopUpdateInstalling => 'Installing. The app will close and restart.';
 
   @override
-  String get desktopUpdateErrorNetwork =>
-      'The download did not complete. Check the connection and try again.';
+  String get desktopUpdateErrorNetwork => 'The download did not complete. Check the connection and try again.';
 
   @override
-  String get desktopUpdateErrorIntegrity =>
-      'The downloaded file failed verification. It was deleted; the current version stays installed.';
+  String get desktopUpdateErrorIntegrity => 'The downloaded file failed verification. It was deleted; the current version stays installed.';
 
   @override
-  String get desktopUpdateErrorInstall =>
-      'The installer could not start. The current version stays installed.';
+  String get desktopUpdateErrorInstall => 'The installer could not start. The current version stays installed.';
 
   @override
-  String get desktopUpdateErrorStorage =>
-      'The file could not be saved on this computer.';
+  String get desktopUpdateErrorStorage => 'The file could not be saved on this computer.';
 
   @override
-  String get desktopUpdateErrorUnknown =>
-      'The update failed. The current version stays installed.';
+  String get desktopUpdateErrorUnknown => 'The update failed. The current version stays installed.';
 
   @override
   String get desktopUpdateRetry => 'Try again';
@@ -33212,12 +31620,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get desktopUpdatePendingUnknown =>
-      'Pending operations could not be checked. If there are any, they will be kept and sent after the update.';
+  String get desktopUpdatePendingUnknown => 'Pending operations could not be checked. If there are any, they will be kept and sent after the update.';
 
   @override
-  String get desktopUpdateWaitingInstaller =>
-      'The installer is running. It will close the app and restart it; Windows may first ask for an administrator\'s approval.';
+  String get desktopUpdateWaitingInstaller => 'The installer is running. It will close the app and restart it; Windows may first ask for an administrator\'s approval.';
 
   @override
   String get phoneCountryCD => 'DR Congo';
@@ -33255,8 +31661,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get phoneNumberForeignInvalid =>
-      'Incomplete number: 8 to 15 digits, country code included';
+  String get phoneNumberForeignInvalid => 'Incomplete number: 8 to 15 digits, country code included';
 
   @override
   String get longDateMonth1 => 'January';
@@ -33309,23 +31714,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get optionalStepLead => 'Optional step.';
 
   @override
-  String get optionalStepTail =>
-      'You can continue without filling it in: the record will be saved as “Enrolled — to complete” and the student billed as usual.';
+  String get optionalStepTail => 'You can continue without filling it in: the record will be saved as “Enrolled — to complete” and the student billed as usual.';
 
   @override
   String get optionalStepAddress => 'The address can be completed later.';
 
   @override
-  String get optionalStepPreviousYear =>
-      'The previous year\'s information can be completed later.';
+  String get optionalStepPreviousYear => 'The previous year\'s information can be completed later.';
 
   @override
-  String get optionalStepGuardians =>
-      'Without a guardian, no number is recorded: no reminders and no parent portal access until the record is completed.';
+  String get optionalStepGuardians => 'Without a guardian, no number is recorded: no reminders and no parent portal access until the record is completed.';
 
   @override
-  String get optionalStepAttachments =>
-      'Add the birth certificate and report cards if the family brought them.';
+  String get optionalStepAttachments => 'Add the birth certificate and report cards if the family brought them.';
 
   @override
   String get enrollmentFinalConfirm => 'Confirm enrollment';
@@ -33353,12 +31754,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get dossierNoGuardianWarning =>
-      'Without a guardian, no number: no payment reminders and no parent portal.';
+  String get dossierNoGuardianWarning => 'Without a guardian, no number: no payment reminders and no parent portal.';
 
   @override
-  String get dossierPrintedSheetInvites =>
-      'The printed sheet will invite the parent to complete the record.';
+  String get dossierPrintedSheetInvites => 'The printed sheet will invite the parent to complete the record.';
 
   @override
   String get dossierGapFirstName => 'Student\'s first name';
@@ -33385,8 +31784,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get summaryToCompleteNotProvided => 'To complete — not provided';
 
   @override
-  String get summaryToCompleteNoGuardian =>
-      'To complete — no guardian provided';
+  String get summaryToCompleteNoGuardian => 'To complete — no guardian provided';
 
   @override
   String get listColumnClassroom => 'Class';
@@ -33423,8 +31821,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get arrearsFilterUpToDate => 'Up to date';
 
   @override
-  String get arrearsFilterHint =>
-      '“With arrears” alone shows every student to remind.';
+  String get arrearsFilterHint => '“With arrears” alone shows every student to remind.';
 
   @override
   String get adjournedPending => 'Adjourned · pending';
@@ -33439,8 +31836,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get previousArrearsGrandTotal => 'Total due (arrears + new year)';
 
   @override
-  String get previousArrearsNotBlocking =>
-      'Arrears do not block re-enrollment: they remain due and appear in reminders.';
+  String get previousArrearsNotBlocking => 'Arrears do not block re-enrollment: they remain due and appear in reminders.';
 
   @override
   String classReenrollAdmitted(String level, int count, String target) {
@@ -33519,8 +31915,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get classReenrollDialogRules =>
-      'Records carried over as is (identity, address, guardians, registration number). Fees billed from the target level\'s scale; reductions to select again. Arrears remain due, without blocking.';
+  String get classReenrollDialogRules => 'Records carried over as is (identity, address, guardians, registration number). Fees billed from the target level\'s scale; reductions to select again. Arrears remain due, without blocking.';
 
   @override
   String classReenrollConfirm(int count) {
@@ -33545,8 +31940,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get classReenrollFailed =>
-      'The class re-enrollment could not be saved. Try again.';
+  String get classReenrollFailed => 'The class re-enrollment could not be saved. Try again.';
 
   @override
   String get cancel_reenroll => 'Cancel';
@@ -33569,15 +31963,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adjournedManageTitle => 'Adjourned students';
 
   @override
-  String get adjournedManageMessage =>
-      'An adjourned student is waiting for the second session: they are left out of the class re-enrollment and re-enroll alone, after the result.';
+  String get adjournedManageMessage => 'An adjourned student is waiting for the second session: they are left out of the class re-enrollment and re-enroll alone, after the result.';
 
   @override
   String get adjournedManageSave => 'Save';
 
   @override
-  String get adjournedManageNoLink =>
-      'Link to last year\'s enrollment unavailable: sync the device.';
+  String get adjournedManageNoLink => 'Link to last year\'s enrollment unavailable: sync the device.';
 
   @override
   String get adjournedManageSaved => 'Adjourned students saved.';
@@ -33624,8 +32016,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guardianPhoneRemove => 'Remove';
 
   @override
-  String get guardianPhoneOneParentRule =>
-      'A number belongs to one parent only: an existing parent\'s number cannot be added to another.';
+  String get guardianPhoneOneParentRule => 'A number belongs to one parent only: an existing parent\'s number cannot be added to another.';
 
   @override
   String guardianPhoneOwnedInline(String parent) {
@@ -33633,8 +32024,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get guardianPhoneOwnedTitle =>
-      'Number already assigned to another parent';
+  String get guardianPhoneOwnedTitle => 'Number already assigned to another parent';
 
   @override
   String guardianPhoneOwnedBody(String phone, String parent) {
@@ -33648,12 +32038,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guardianLinkSameParent => 'Same parent: link their record';
 
   @override
-  String get guardianPhoneSharedInDossier =>
-      'Already entered for another guardian of this student.';
+  String get guardianPhoneSharedInDossier => 'Already entered for another guardian of this student.';
 
   @override
-  String get guardianHomonymTitle =>
-      'A parent with the same name already exists';
+  String get guardianHomonymTitle => 'A parent with the same name already exists';
 
   @override
   String guardianHomonymBody(String parent, String phones) {
@@ -33667,8 +32055,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guardianHomonymDismiss => 'Not the same person';
 
   @override
-  String get guardianAlreadyInDossier =>
-      'This parent is already a guardian of this student.';
+  String get guardianAlreadyInDossier => 'This parent is already a guardian of this student.';
 
   @override
   String get guardianFooterLinkExisting => 'Link an existing parent';
@@ -33677,8 +32064,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guardianNewAction => 'Enter a new guardian';
 
   @override
-  String get guardianLinkFooterHint =>
-      'A parent already known to the school is linked: their details stay unique and shared between their children.';
+  String get guardianLinkFooterHint => 'A parent already known to the school is linked: their details stay unique and shared between their children.';
 
   @override
   String get dossierReviewBadge => 'To check';
@@ -33705,8 +32091,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get returnOpenRecord => 'Open their record';
 
   @override
-  String get returnFormerStudentLine =>
-      'Last year\'s student, not yet re-enrolled: they come back through re-enrollment, which keeps their registration number and history.';
+  String get returnFormerStudentLine => 'Last year\'s student, not yet re-enrolled: they come back through re-enrollment, which keeps their registration number and history.';
 
   @override
   String get returnOpenReenrollment => 'Re-enroll them';
@@ -33731,8 +32116,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get remapDone => 'Record linked: it is being sent again.';
 
   @override
-  String get remapAlreadyEnrolled =>
-      'This student already has this year\'s record on the tablet: open it and reactivate it if deactivated.';
+  String get remapAlreadyEnrolled => 'This student already has this year\'s record on the tablet: open it and reactivate it if deactivated.';
 
   @override
   String get remapFailed => 'The link could not be saved. Try again.';
@@ -33744,8 +32128,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get attachmentsStepCardTitle => 'Attachments';
 
   @override
-  String get attachmentsStepSubtitle =>
-      'Birth certificate, report cards and other record documents';
+  String get attachmentsStepSubtitle => 'Birth certificate, report cards and other record documents';
 
   @override
   String get attachmentsKindBirth => 'Birth certificate';
@@ -33791,16 +32174,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get attachmentsRefused => 'Refused';
 
   @override
-  String get attachmentsRefusedFormat =>
-      'Format refused: only PDF, JPEG and PNG are accepted.';
+  String get attachmentsRefusedFormat => 'Format refused: only PDF, JPEG and PNG are accepted.';
 
   @override
-  String get attachmentsRefusedQuota =>
-      'Limit reached: 10 MB of documents per student and per year. Remove a document.';
+  String get attachmentsRefusedQuota => 'Limit reached: 10 MB of documents per student and per year. Remove a document.';
 
   @override
-  String get attachmentsRefusedOther =>
-      'The server refused this document. Remove it and add it again.';
+  String get attachmentsRefusedOther => 'The server refused this document. Remove it and add it again.';
 
   @override
   String get attachmentsAddFailed => 'This file could not be added.';
@@ -33811,8 +32191,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get attachmentsTabletHint =>
-      'On a tablet, “Take a photo” opens the camera; “Choose a file” opens the files already saved.';
+  String get attachmentsTabletHint => 'On a tablet, “Take a photo” opens the camera; “Choose a file” opens the files already saved.';
 
   @override
   String get attachmentsNotProvided => 'Not provided';
@@ -33835,8 +32214,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wizardExitEyebrow => 'Record in progress';
 
   @override
-  String get wizardExitKeptMessage =>
-      'Steps already saved stay as a draft; only unsaved changes on the current step will be lost.';
+  String get wizardExitKeptMessage => 'Steps already saved stay as a draft; only unsaved changes on the current step will be lost.';
 
   @override
   String wizardExitFindHint(String status) {
@@ -33857,8 +32235,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get attachmentsReportCardsNone =>
-      'No previous class in this cycle: no report card to ask for.';
+  String get attachmentsReportCardsNone => 'No previous class in this cycle: no report card to ask for.';
 
   @override
   String get attachmentsReportCardsOther => 'Other report cards';
@@ -33872,16 +32249,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get attachmentsRefusedLevelQuota =>
-      'Limit reached: 10 MB of report cards for this class. Remove one.';
+  String get attachmentsRefusedLevelQuota => 'Limit reached: 10 MB of report cards for this class. Remove one.';
 
   @override
-  String get attachmentsRefusedPerLevel =>
-      'This class already has 5 report cards. Remove one.';
+  String get attachmentsRefusedPerLevel => 'This class already has 5 report cards. Remove one.';
 
   @override
-  String get attachmentsRefusedLevel =>
-      'This report card\'s class is not recognised. Remove it and add it again.';
+  String get attachmentsRefusedLevel => 'This report card\'s class is not recognised. Remove it and add it again.';
 
   @override
   String paginationGoToPage(int page) {
@@ -33982,8 +32356,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get studentFileGapsNoGuardian =>
-      'Without a guardian, no reminders and no parent portal.';
+  String get studentFileGapsNoGuardian => 'Without a guardian, no reminders and no parent portal.';
 
   @override
   String studentFileCompleteGap(String gap) {
@@ -34065,8 +32438,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get studentFileRank => 'Rank';
 
   @override
-  String get studentFileNoGuardian =>
-      'No guardian on file — no number, so no payment reminders and no parent portal.';
+  String get studentFileNoGuardian => 'No guardian on file — no number, so no payment reminders and no parent portal.';
 
   @override
   String get studentFileAddGuardian => 'Add a guardian';
@@ -34117,8 +32489,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get studentFileFeesNote =>
-      'Fees follow the level\'s schedule; payments and receipts are in the student\'s account.';
+  String get studentFileFeesNote => 'Fees follow the level\'s schedule; payments and receipts are in the student\'s account.';
 
   @override
   String studentFileLongDate(DateTime date) {
@@ -34134,12 +32505,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get studentFileAttachmentUnavailable =>
-      'This file is not on this device yet; it will open once downloaded.';
+  String get studentFileAttachmentUnavailable => 'This file is not on this device yet; it will open once downloaded.';
 
   @override
-  String get studentFileAttachmentNotViewable =>
-      'This kind of file cannot be displayed.';
+  String get studentFileAttachmentNotViewable => 'This kind of file cannot be displayed.';
 
   @override
   String get chargeTimelinessLate => 'Overdue';
@@ -34162,8 +32531,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facturationDetailExigibleNone => 'Nothing due';
 
   @override
-  String get facturationDetailExigibleSettledMeanwhile =>
-      'Nothing is due any more: the instalments were settled in the meantime.';
+  String get facturationDetailExigibleSettledMeanwhile => 'Nothing is due any more: the instalments were settled in the meantime.';
 
   @override
   String get facturationDetailSettleExigibleAction => 'Settle what is due';
@@ -34174,8 +32542,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get paymentCorrectionCashEffectNotCash =>
-      'Not a cash payment: nothing moves in the till.';
+  String get paymentCorrectionCashEffectNotCash => 'Not a cash payment: nothing moves in the till.';
 
   @override
   String paymentCorrectionCashEffectEntryUndone(String amount, String day) {
@@ -34193,12 +32560,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get facturationPaymentPossibleDuplicate =>
-      'Possible duplicate: the same amount was collected less than 30 min apart on another tablet. Cancel one of the two with the reason “Entered twice”.';
+  String get facturationPaymentPossibleDuplicate => 'Possible duplicate: the same amount was collected less than 30 min apart on another tablet. Cancel one of the two with the reason “Entered twice”.';
 
   @override
-  String get paymentCorrectionCashEffectReplace =>
-      'Today\'s till records the old payment going out and the new one coming in.';
+  String get paymentCorrectionCashEffectReplace => 'Today\'s till records the old payment going out and the new one coming in.';
 
   @override
   String get ticketOriginalMention => 'Original';
@@ -34236,8 +32601,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabletEnrollmentTitle => 'Receipt book';
 
   @override
-  String get tabletEnrollmentNotYet =>
-      'This tablet is not registered for the receipt book yet: its tickets keep a provisional number.';
+  String get tabletEnrollmentNotYet => 'This tablet is not registered for the receipt book yet: its tickets keep a provisional number.';
 
   @override
   String tabletEnrollmentRevoked(String code, DateTime date) {
@@ -34265,31 +32629,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabletEnrollmentReenrollAction => 'Register this tablet again';
 
   @override
-  String get tabletEnrollmentRefusedIdConflict =>
-      'This tablet is already registered with another key. Register it again: it will get a new till code.';
+  String get tabletEnrollmentRefusedIdConflict => 'This tablet is already registered with another key. Register it again: it will get a new till code.';
 
   @override
-  String get tabletEnrollmentRefusedKeyTaken =>
-      'This key already belongs to another tablet.';
+  String get tabletEnrollmentRefusedKeyTaken => 'This key already belongs to another tablet.';
 
   @override
-  String get tabletEnrollmentRefusedInvalidKey =>
-      'The server refused the tablet\'s key.';
+  String get tabletEnrollmentRefusedInvalidKey => 'The server refused the tablet\'s key.';
 
   @override
-  String get tabletEnrollmentOffline =>
-      'A connection is needed to register the tablet.';
+  String get tabletEnrollmentOffline => 'A connection is needed to register the tablet.';
 
   @override
-  String get tabletEnrollmentFailed =>
-      'Registration failed for now. Try again.';
+  String get tabletEnrollmentFailed => 'Registration failed for now. Try again.';
 
   @override
   String get schoolTabletsTitle => 'School tablets';
 
   @override
-  String get schoolTabletsHint =>
-      'Each tablet has its till code, printed in its receipt numbers. Revoke a lost, stolen or replaced tablet: it gets no more numbers, and the QR codes it signs afterwards are no longer recognised.';
+  String get schoolTabletsHint => 'Each tablet has its till code, printed in its receipt numbers. Revoke a lost, stolen or replaced tablet: it gets no more numbers, and the QR codes it signs afterwards are no longer recognised.';
 
   @override
   String get schoolTabletsLoading => 'Loading the school\'s tablets';
@@ -34298,16 +32656,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get schoolTabletsEmpty => 'No tablet registered';
 
   @override
-  String get schoolTabletsEmptyHint =>
-      'Register this tablet above: it will show here with its till code.';
+  String get schoolTabletsEmptyHint => 'Register this tablet above: it will show here with its till code.';
 
   @override
-  String get schoolTabletsErrorNetwork =>
-      'The tablet list is read online. Check the connection, then try again.';
+  String get schoolTabletsErrorNetwork => 'The tablet list is read online. Check the connection, then try again.';
 
   @override
-  String get schoolTabletsErrorForbidden =>
-      'Only the management manages the school\'s tablets. If this is a mistake, contact the administrator.';
+  String get schoolTabletsErrorForbidden => 'Only the management manages the school\'s tablets. If this is a mistake, contact the administrator.';
 
   @override
   String schoolTabletName(String code, String label) {
@@ -34348,12 +32703,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get schoolTabletRevokeEffect =>
-      'The tablet will get no more receipt book numbers; its remaining numbers are declared unused. A QR code it signs after the revocation will be judged not authentic. Its till code is never reassigned. This is final: to put it back in service, it must be registered again, under a new code.';
+  String get schoolTabletRevokeEffect => 'The tablet will get no more receipt book numbers; its remaining numbers are declared unused. A QR code it signs after the revocation will be judged not authentic. Its till code is never reassigned. This is final: to put it back in service, it must be registered again, under a new code.';
 
   @override
-  String get schoolTabletRevokeOwnWarning =>
-      'This is the tablet you are holding: its next tickets will carry neither a receipt book number nor a signed QR code.';
+  String get schoolTabletRevokeOwnWarning => 'This is the tablet you are holding: its next tickets will carry neither a receipt book number nor a signed QR code.';
 
   @override
   String get schoolTabletRevokeReason => 'Reason';
@@ -34365,8 +32718,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get schoolTabletRevokeCancel => 'Cancel';
 
   @override
-  String get schoolTabletRevokeFailed =>
-      'Revocation not possible right now. Check the connection, then try again.';
+  String get schoolTabletRevokeFailed => 'Revocation not possible right now. Check the connection, then try again.';
 
   @override
   String schoolTabletRevoked(String code, String label) {
@@ -34387,15 +32739,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get paymentAnomalyBookReasonOutOfRange =>
-      'number outside the tablet\'s ranges';
+  String get paymentAnomalyBookReasonOutOfRange => 'number outside the tablet\'s ranges';
 
   @override
   String get paymentAnomalyBookReasonAlreadyUsed => 'number already used';
 
   @override
-  String get paymentAnomalyBookReasonVoided =>
-      'number declared unused (tablet revoked?)';
+  String get paymentAnomalyBookReasonVoided => 'number declared unused (tablet revoked?)';
 
   @override
   String get paymentAnomalyBookReasonOtherDevice => 'another tablet\'s number';
@@ -34415,8 +32765,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get feesSubtitleNoYear =>
-      'School fees collected, in dollars and in francs';
+  String get feesSubtitleNoYear => 'School fees collected, in dollars and in francs';
 
   @override
   String get feesLoading => 'Loading collected fees…';
@@ -34467,8 +32816,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get feesKpiBandA11y =>
-      'Fees collected by currency, and receipts issued';
+  String get feesKpiBandA11y => 'Fees collected by currency, and receipts issued';
 
   @override
   String feesKpiCollected(String currency) {
@@ -34499,15 +32847,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feesKpiReceiptsSubline => 'all currencies';
 
   @override
-  String get feesKpiReceiptsMixed =>
-      'all currencies · a payment in \$ and FC counts once';
+  String get feesKpiReceiptsMixed => 'all currencies · a payment in \$ and FC counts once';
 
   @override
   String get feesTrendNotStarted => 'The period has not started yet';
 
   @override
-  String get feesTrendBeforeSchoolYear =>
-      'no comparison before the school year started';
+  String get feesTrendBeforeSchoolYear => 'no comparison before the school year started';
 
   @override
   String feesDailyTitle(String currency) {
@@ -34567,8 +32913,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feesEmptyTitle => 'No fees collected over the period';
 
   @override
-  String get feesEmptyMessage =>
-      'No school fee payment was recorded. The tiles stay at zero so both currencies remain in view.';
+  String get feesEmptyMessage => 'No school fee payment was recorded. The tiles stay at zero so both currencies remain in view.';
 
   @override
   String get feesEmptyWidenWeek => 'Show the week';
@@ -34583,12 +32928,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feesInsightBestTitle => 'Strongest day';
 
   @override
-  String feesInsightBestLine(
-    String when,
-    String amount,
-    int percent,
-    String currency,
-  ) {
+  String feesInsightBestLine(String when, String amount, int percent, String currency) {
     return 'In $currency: $when, $amount, i.e. $percent% of what is shown.';
   }
 
@@ -34596,22 +32936,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feesInsightTrendTitle => 'Trend';
 
   @override
-  String feesInsightTrendUp(
-    String currency,
-    String percent,
-    String period,
-    String amount,
-  ) {
+  String feesInsightTrendUp(String currency, String percent, String period, String amount) {
     return 'In $currency: up $percent% compared with $period ($amount), over the same number of days.';
   }
 
   @override
-  String feesInsightTrendDown(
-    String currency,
-    String percent,
-    String period,
-    String amount,
-  ) {
+  String feesInsightTrendDown(String currency, String percent, String period, String amount) {
     return 'In $currency: down $percent% compared with $period ($amount), over the same number of days.';
   }
 
@@ -34661,12 +32991,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feesPaymentsForbiddenTitle => 'Named list not allowed';
 
   @override
-  String get feesPaymentsForbidden =>
-      'You can see the figures but not the names: the payment list requires an extra permission. Contact the administrator.';
+  String get feesPaymentsForbidden => 'You can see the figures but not the names: the payment list requires an extra permission. Contact the administrator.';
 
   @override
-  String get feesPaymentsMixedNote =>
-      'A payment made in dollars and in francs appears on two lines under the same receipt number: it is not a duplicate.';
+  String get feesPaymentsMixedNote => 'A payment made in dollars and in francs appears on two lines under the same receipt number: it is not a duplicate.';
 
   @override
   String get feesColumnDate => 'Date';
@@ -34708,8 +33036,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get feesPillReconstructedHint =>
-      'State of the fee right after this payment, read against today\'s expected amount. The printed receipt keeps the state of that day.';
+  String get feesPillReconstructedHint => 'State of the fee right after this payment, read against today\'s expected amount. The printed receipt keeps the state of that day.';
 
   @override
   String get feesFilterSearch => 'Search';
@@ -34768,8 +33095,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       seconds,
       locale: localeName,
-      other:
-          'A report is already being prepared. Try again in $seconds seconds.',
+      other: 'A report is already being prepared. Try again in $seconds seconds.',
       one: 'A report is already being prepared. Try again in $seconds second.',
       zero: 'A report is already being prepared. Try again in a moment.',
     );
@@ -34843,16 +33169,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String bulletinsClosePreviousOpen(String kind) {
-    String _temp0 = intl.Intl.selectLogic(kind, {
-      'period': 'The previous term',
-      'other': 'The previous stage',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'period': 'The previous term',
+        'other': 'The previous stage',
+      },
+    );
     return '$_temp0 is not sealed yet: close it first.';
   }
 
   @override
-  String get bulletinsCloseUncertain =>
-      'The server\'s answer did not arrive. The status has been reloaded: a started generation shows up; if the step is incomplete, resume it.';
+  String get bulletinsCloseUncertain => 'The server\'s answer did not arrive. The status has been reloaded: a started generation shows up; if the step is incomplete, resume it.';
 
   @override
   String get bulletinsCloseForbidden => 'Your account is not allowed to close.';
@@ -34887,12 +33215,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bulletinsNoUnitsTitle => 'No stage or term';
 
   @override
-  String get bulletinsNoUnitsDescription =>
-      'This class has no breakdown of the year yet: no report card can be sealed.';
+  String get bulletinsNoUnitsDescription => 'This class has no breakdown of the year yet: no report card can be sealed.';
 
   @override
-  String get bulletinsPrintFailed =>
-      'The PDF could not be obtained. Try again.';
+  String get bulletinsPrintFailed => 'The PDF could not be obtained. Try again.';
 
   @override
   String get bulletinsNothingSealed => 'No sealed report card to print.';
@@ -34909,20 +33235,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bulletinsRunningLost =>
-      'Tracking lost the network; generation continues on the server. Retrying.';
+  String get bulletinsRunningLost => 'Tracking lost the network; generation continues on the server. Retrying.';
 
   @override
-  String get bulletinsCloseInterrupted =>
-      'Generation was interrupted by a server restart. Report cards already sealed are kept: resume the closing for the missing students.';
+  String get bulletinsCloseInterrupted => 'Generation was interrupted by a server restart. Report cards already sealed are kept: resume the closing for the missing students.';
 
   @override
-  String get bulletinsCloseStalled =>
-      'Generation stopped making progress. Report cards already sealed are kept: launch the closing again for the missing students.';
+  String get bulletinsCloseStalled => 'Generation stopped making progress. Report cards already sealed are kept: launch the closing again for the missing students.';
 
   @override
-  String get bulletinsCloseBusy =>
-      'The server is already generating many report cards. Nothing has started: try again in a few minutes.';
+  String get bulletinsCloseBusy => 'The server is already generating many report cards. Nothing has started: try again in a few minutes.';
 
   @override
   String bulletinsOfflineCopy(String date) {
@@ -34988,10 +33310,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rtbProvisionalSomeOpen(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'Some stages are not closed yet',
-      'other': 'Some periods are not closed yet',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'Some stages are not closed yet',
+        'other': 'Some periods are not closed yet',
+      },
+    );
     return '$_temp0';
   }
 
@@ -35015,12 +33340,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rtbPodiumPlace(String place) {
-    String _temp0 = intl.Intl.selectLogic(place, {
-      '1': '1st',
-      '2': '2nd',
-      '3': '3rd',
-      'other': '${place}th',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      place,
+      {
+        '1': '1st',
+        '2': '2nd',
+        '3': '3rd',
+        'other': '${place}th',
+      },
+    );
     return '$_temp0';
   }
 
@@ -35029,10 +33357,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rtbCloseDialogReady(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'Every class has its marks: the stage is ready.',
-      'other': 'Every class has its marks: the period is ready.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'Every class has its marks: the stage is ready.',
+        'other': 'Every class has its marks: the period is ready.',
+      },
+    );
     return '$_temp0';
   }
 
@@ -35054,8 +33385,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rtbErrorNetworkTitle => 'No connection';
 
   @override
-  String get rtbErrorNetworkMessage =>
-      'Results are computed on the server. Check the connection, then try again.';
+  String get rtbErrorNetworkMessage => 'Results are computed on the server. Check the connection, then try again.';
 
   @override
   String get rtbErrorUnauthorizedTitle => 'Session expired';
@@ -35067,15 +33397,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rtbErrorForbiddenTitle => 'Restricted access';
 
   @override
-  String get rtbErrorForbiddenMessage =>
-      'The results dashboard is reserved for the management. Ask them if you need it.';
+  String get rtbErrorForbiddenMessage => 'The results dashboard is reserved for the management. Ask them if you need it.';
 
   @override
   String get rtbErrorServerTitle => 'The server could not answer';
 
   @override
-  String get rtbErrorServerMessage =>
-      'Computing the results failed. Try again in a moment.';
+  String get rtbErrorServerMessage => 'Computing the results failed. Try again in a moment.';
 
   @override
   String rtbErrorIncident(String code) {
@@ -35096,10 +33424,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rtbReopenImpossible(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'This stage cannot be reopened.',
-      'other': 'This period cannot be reopened.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'This stage cannot be reopened.',
+        'other': 'This period cannot be reopened.',
+      },
+    );
     return '$_temp0';
   }
 
@@ -35135,8 +33466,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get rtbClosingLost =>
-      'No news from the server: trying again soon. Closing goes on on the server.';
+  String get rtbClosingLost => 'No news from the server: trying again soon. Closing goes on on the server.';
 
   @override
   String rtbClosingRefusedClass(String classe, String reason) {
@@ -35148,59 +33478,66 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          'The number of pupils without marks changed: $count pupils. Check, then start again.',
-      one:
-          'The number of pupils without marks changed: 1 pupil. Check, then start again.',
-      zero:
-          'The number of pupils without marks changed: there are none left. Start closing again.',
+      other: 'The number of pupils without marks changed: $count pupils. Check, then start again.',
+      one: 'The number of pupils without marks changed: 1 pupil. Check, then start again.',
+      zero: 'The number of pupils without marks changed: there are none left. Start closing again.',
     );
     return '$_temp0';
   }
 
   @override
   String rtbClosingPreviousOpen(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'The previous stage is not closed: close it first.',
-      'other': 'The previous period is not closed: close it first.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'The previous stage is not closed: close it first.',
+        'other': 'The previous period is not closed: close it first.',
+      },
+    );
     return '$_temp0';
   }
 
   @override
   String rtbClosingNotStarted(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'This stage has not started yet.',
-      'other': 'This period has not started yet.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'This stage has not started yet.',
+        'other': 'This period has not started yet.',
+      },
+    );
     return '$_temp0';
   }
 
   @override
   String rtbClosingAlreadyClosed(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'This stage is already closed.',
-      'other': 'This period is already closed.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'This stage is already closed.',
+        'other': 'This period is already closed.',
+      },
+    );
     return '$_temp0';
   }
 
   @override
   String rtbClosingForbidden(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'You are not allowed to close a stage.',
-      'other': 'You are not allowed to close a period.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'You are not allowed to close a stage.',
+        'other': 'You are not allowed to close a period.',
+      },
+    );
     return '$_temp0';
   }
 
   @override
-  String get rtbClosingUncertain =>
-      'No answer from the server: closing may have started. Start again: nothing will be done twice.';
+  String get rtbClosingUncertain => 'No answer from the server: closing may have started. Start again: nothing will be done twice.';
 
   @override
-  String get rtbClosingTaskFailed =>
-      'Closing stopped on the server. Start it again: classes already closed stay closed.';
+  String get rtbClosingTaskFailed => 'Closing stopped on the server. Start it again: classes already closed stay closed.';
 
   @override
   String get rtbClosingRefused => 'Closing was refused.';
@@ -35235,10 +33572,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          '$count report cards were already handed over to families: those that change must be replaced by their corrected version.',
-      one:
-          '1 report card was already handed over to its family: if it changes, the corrected one must be handed over.',
+      other: '$count report cards were already handed over to families: those that change must be replaced by their corrected version.',
+      one: '1 report card was already handed over to its family: if it changes, the corrected one must be handed over.',
     );
     return '$_temp0';
   }
@@ -35258,43 +33593,52 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rtbReopenNotLast(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'Only the last closed stage can be reopened.',
-      'other': 'Only the last closed period can be reopened.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'Only the last closed stage can be reopened.',
+        'other': 'Only the last closed period can be reopened.',
+      },
+    );
     return '$_temp0';
   }
 
   @override
   String rtbReopenPublished(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape':
-          'A report card of this stage was published to parents: it can no longer be reopened.',
-      'other':
-          'A report card of this period was published to parents: it can no longer be reopened.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'A report card of this stage was published to parents: it can no longer be reopened.',
+        'other': 'A report card of this period was published to parents: it can no longer be reopened.',
+      },
+    );
     return '$_temp0';
   }
 
   @override
   String rtbReopenForbidden(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'You are not allowed to reopen a stage.',
-      'other': 'You are not allowed to reopen a period.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'You are not allowed to reopen a stage.',
+        'other': 'You are not allowed to reopen a period.',
+      },
+    );
     return '$_temp0';
   }
 
   @override
-  String get rtbReopenNetwork =>
-      'No answer from the server. Try again: nothing will be done twice.';
+  String get rtbReopenNetwork => 'No answer from the server. Try again: nothing will be done twice.';
 
   @override
   String rtbClosureAllClosedTitle(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'Every stage is closed',
-      'other': 'Every period is closed',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'Every stage is closed',
+        'other': 'Every period is closed',
+      },
+    );
     return '$_temp0';
   }
 
@@ -35308,10 +33652,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rtbClosureTitleMany(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'Closing stages',
-      'other': 'Closing periods',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'Closing stages',
+        'other': 'Closing periods',
+      },
+    );
     return '$_temp0';
   }
 
@@ -35320,10 +33667,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rtbStudentsEmptyMessage(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'Nobody in this list for the chosen stage.',
-      'other': 'Nobody in this list for the chosen period.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'Nobody in this list for the chosen stage.',
+        'other': 'Nobody in this list for the chosen period.',
+      },
+    );
     return '$_temp0';
   }
 
@@ -35335,10 +33685,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rtbPalmaresNotClosedTitle(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'Stage not closed yet',
-      'other': 'Period not closed yet',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'Stage not closed yet',
+        'other': 'Period not closed yet',
+      },
+    );
     return '$_temp0';
   }
 
@@ -35346,8 +33699,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rtbEmptyTitle => 'No results yet';
 
   @override
-  String get rtbEmptyMessage =>
-      'No marks have been entered this year yet. Results will appear here as soon as the first marks are entered.';
+  String get rtbEmptyMessage => 'No marks have been entered this year yet. Results will appear here as soon as the first marks are entered.';
 
   @override
   String get rtbEmptyAction => 'Open mark entry';
@@ -35443,8 +33795,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get coteClosedBannerText =>
-      'Grades are locked. To correct them, the management reopens the stage from the dashboard.';
+  String get coteClosedBannerText => 'Grades are locked. To correct them, the management reopens the stage from the dashboard.';
 
   @override
   String get coteClosedBannerAction => 'Dashboard';
@@ -35537,8 +33888,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rclChooseClassTitle => 'Choose a class';
 
   @override
-  String get rclChooseClassMessage =>
-      'Results are shown one class at a time: pick the cycle, the level, then the class.';
+  String get rclChooseClassMessage => 'Results are shown one class at a time: pick the cycle, the level, then the class.';
 
   @override
   String rclHeaderTitle(String classe, String cible) {
@@ -35625,19 +33975,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rclEmptyClassTitle => 'No student in this class';
 
   @override
-  String get rclEmptyClassMessage =>
-      'Check the chosen class or how classes are made up.';
+  String get rclEmptyClassMessage => 'Check the chosen class or how classes are made up.';
 
   @override
   String get rclNoCourseTitle => 'No subject in the grading scheme';
 
   @override
-  String get rclNoCourseMessage =>
-      'This class\'s grading scheme has no subject.';
+  String get rclNoCourseMessage => 'This class\'s grading scheme has no subject.';
 
   @override
-  String get rclClassNotFound =>
-      'This class no longer exists or is not from this year.';
+  String get rclClassNotFound => 'This class no longer exists or is not from this year.';
 
   @override
   String get rclFinderLabel => 'Find a student in the school';
@@ -35651,8 +33998,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get rclFinderUnavailable =>
-      'School-wide search requires permission to view classes.';
+  String get rclFinderUnavailable => 'School-wide search requires permission to view classes.';
 
   @override
   String rclFinderClassLevel(String classe, String niveau) {
@@ -35710,19 +34056,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rclBulletinProvisional => 'Provisional report card';
 
   @override
-  String get rclBulletinProvisionalNote =>
-      'Provisional: no number or QR, grades may still change.';
+  String get rclBulletinProvisionalNote => 'Provisional: no number or QR, grades may still change.';
 
   @override
   String get rclDocumentPreparing => 'Preparing the document…';
 
   @override
-  String get rclDocumentForbidden =>
-      'You are not allowed to issue this document.';
+  String get rclDocumentForbidden => 'You are not allowed to issue this document.';
 
   @override
-  String get rclDocumentBusy =>
-      'The server is busy preparing documents. Try again in a moment.';
+  String get rclDocumentBusy => 'The server is busy preparing documents. Try again in a moment.';
 
   @override
   String get rclDocumentFailed => 'The document could not be prepared.';
@@ -35842,12 +34185,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rplGridNoneBelow => 'none';
 
   @override
-  String get rplGridPanelNote =>
-      'grades out of the selection’s maximum, students in ranking order';
+  String get rplGridPanelNote => 'grades out of the selection’s maximum, students in ranking order';
 
   @override
-  String get rplGridHint =>
-      'Tap a subject to rank the students in that subject.';
+  String get rplGridHint => 'Tap a subject to rank the students in that subject.';
 
   @override
   String get rplGridBelowLegend => 'in red: below half';
@@ -35887,15 +34228,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rplCeremonyPerMention => 'Honour by honour';
 
   @override
-  String get rplCeremonyIncludeBelow =>
-      'Also name students below the pass mark';
+  String get rplCeremonyIncludeBelow => 'Also name students below the pass mark';
 
   @override
   String get rplCeremonyStart => 'Start';
 
   @override
-  String get rplCeremonyKeys =>
-      'Space or → to advance · ← to go back · Esc to quit';
+  String get rplCeremonyKeys => 'Space or → to advance · ← to go back · Esc to quit';
 
   @override
   String get rplCeremonyBack => 'Back';
@@ -35924,8 +34263,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recoverySettingsTitle => 'Debt recovery';
 
   @override
-  String get recoverySettingsSubtitle =>
-      'The \"in order\" rule the recovery dashboard proposes when it opens.';
+  String get recoverySettingsSubtitle => 'The \"in order\" rule the recovery dashboard proposes when it opens.';
 
   @override
   String recoverySettingsCurrent(String rule) {
@@ -35933,8 +34271,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get recoverySettingsCurrentNone =>
-      'No rule received from the server: the dashboard opens on \"has paid something\".';
+  String get recoverySettingsCurrentNone => 'No rule received from the server: the dashboard opens on \"has paid something\".';
 
   @override
   String get recoverySettingsRuleLabel => 'A student is in order who…';
@@ -35946,12 +34283,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recoverySettingsRuleExigibleSettled => 'has paid everything due';
 
   @override
-  String get recoverySettingsHintFullySettled =>
-      'Any remaining amount, due or not, means a reminder.';
+  String get recoverySettingsHintFullySettled => 'Any remaining amount, due or not, means a reminder.';
 
   @override
-  String get recoverySettingsHintExigibleSettled =>
-      'Only instalments already due count; a student with nothing due yet is in order.';
+  String get recoverySettingsHintExigibleSettled => 'Only instalments already due count; a student with nothing due yet is in order.';
 
   @override
   String get recoverySettingsSave => 'Save';
@@ -35960,16 +34295,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recoverySettingsSaved => 'Recovery rule saved.';
 
   @override
-  String get recoverySettingsErrorNetwork =>
-      'No connection: the rule was not saved.';
+  String get recoverySettingsErrorNetwork => 'No connection: the rule was not saved.';
 
   @override
-  String get recoverySettingsErrorForbidden =>
-      'You are not allowed to change this setting.';
+  String get recoverySettingsErrorForbidden => 'You are not allowed to change this setting.';
 
   @override
-  String get recoverySettingsErrorServer =>
-      'The server did not save the rule. Try again later.';
+  String get recoverySettingsErrorServer => 'The server did not save the rule. Try again later.';
 
   @override
   String configurationTariffRescheduled(int count) {
@@ -36046,8 +34378,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recoveryPromiseDialogTitle => 'Payment promise';
 
   @override
-  String get recoveryPromiseDialogHint =>
-      'Until the date has passed, the student leaves the students to chase and their send-home mark is suspended.';
+  String get recoveryPromiseDialogHint => 'Until the date has passed, the student leaves the students to chase and their send-home mark is suspended.';
 
   @override
   String get recoveryPromiseDateLabel => 'Promised date';
@@ -36079,16 +34410,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recoveryPromiseCancelField => 'Reason for cancelling (optional)';
 
   @override
-  String get recoveryFollowUpErrorPast =>
-      'The promised date has already passed.';
+  String get recoveryFollowUpErrorPast => 'The promised date has already passed.';
 
   @override
-  String get recoveryFollowUpErrorReason =>
-      'Give a reason of at most 200 characters.';
+  String get recoveryFollowUpErrorReason => 'Give a reason of at most 200 characters.';
 
   @override
-  String get recoveryFollowUpErrorStorage =>
-      'The action could not be saved on this device.';
+  String get recoveryFollowUpErrorStorage => 'The action could not be saved on this device.';
 
   @override
   String bulletinsBandTitle(String classe, String etape) {
@@ -36171,8 +34499,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bulletinsStepsTitle => 'The steps of the year';
 
   @override
-  String get bulletinsStepsRule =>
-      'sealed in order; each sealing numbers the report cards and freezes their grades';
+  String get bulletinsStepsRule => 'sealed in order; each sealing numbers the report cards and freezes their grades';
 
   @override
   String get bulletinsStepWithExam => 'with the exam';
@@ -36238,8 +34565,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bulletinsPrepSubtitle =>
-      'What is still missing for complete report cards.';
+  String get bulletinsPrepSubtitle => 'What is still missing for complete report cards.';
 
   @override
   String get bulletinsPrepSubtitleReady => 'All grades are entered.';
@@ -36320,8 +34646,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bulletinsPrepExamNote =>
-      'The exam is not entered yet in these courses, for the whole class.';
+  String get bulletinsPrepExamNote => 'The exam is not entered yet in these courses, for the whole class.';
 
   @override
   String bulletinsPrepMoreStudents(int count) {
@@ -36339,8 +34664,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          'No missing grade: the $count report cards are ready to be sealed.',
+      other: 'No missing grade: the $count report cards are ready to be sealed.',
       one: 'No missing grade: the report card is ready to be sealed.',
     );
     return '$_temp0';
@@ -36509,8 +34833,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bulletinsSealReopen =>
-      'to correct afterwards, management reopens the step on the dashboard: a **corrected report card** replaces the old one.';
+  String get bulletinsSealReopen => 'to correct afterwards, management reopens the step on the dashboard: a **corrected report card** replaces the old one.';
 
   @override
   String bulletinsSealIncomplete(int count) {
@@ -36524,8 +34847,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bulletinsSealAck =>
-      'Seal anyway: a missing grade counts as 0 in the average and the ranking.';
+  String get bulletinsSealAck => 'Seal anyway: a missing grade counts as 0 in the average and the ranking.';
 
   @override
   String bulletinsSealConfirm(int count) {
@@ -36639,8 +34961,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          '$count handovers were made on another day: they can no longer be undone.',
+      other: '$count handovers were made on another day: they can no longer be undone.',
       one: '1 handover was made on another day: it can no longer be undone.',
     );
     return '$_temp0';
@@ -36658,44 +34979,45 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bulletinsRemiseFailed =>
-      'The handover could not be saved. Try again.';
+  String get bulletinsRemiseFailed => 'The handover could not be saved. Try again.';
 
   @override
-  String get bulletinsRemiseForbidden =>
-      'Your account is not allowed to mark a report card as handed over.';
+  String get bulletinsRemiseForbidden => 'Your account is not allowed to mark a report card as handed over.';
 
   @override
-  String get bulletinsSelectionNotSealed =>
-      'A selected report card is no longer sealed (step reopened): the list has been reloaded.';
+  String get bulletinsSelectionNotSealed => 'A selected report card is no longer sealed (step reopened): the list has been reloaded.';
 
   @override
   String get bulletinsNoStudentToPrint => 'No student to print in this class.';
 
   @override
-  String get bulletinsSealedHelpLead =>
-      'A sealed report card cannot be changed. To correct a grade, the management reopens the step on the ';
+  String get bulletinsSealedHelpLead => 'A sealed report card cannot be changed. To correct a grade, the management reopens the step on the ';
 
   @override
   String get bulletinsSealedHelpLink => 'dashboard';
 
   @override
-  String get bulletinsSealedHelpTail =>
-      ' ; the new sealing produces a **corrected report card** (number followed by \"-R1\").';
+  String get bulletinsSealedHelpTail => ' ; the new sealing produces a **corrected report card** (number followed by \"-R1\").';
 
   @override
   String bulletinsFilledTo(String kind, String etape) {
-    String _temp0 = intl.Intl.selectLogic(kind, {
-      'other': 'filled in through $etape',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'other': 'filled in through $etape',
+      },
+    );
     return '$_temp0';
   }
 
   @override
   String bulletinsFilledToExam(String kind, String etape) {
-    String _temp0 = intl.Intl.selectLogic(kind, {
-      'other': 'filled in through the $etape exam',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'other': 'filled in through the $etape exam',
+      },
+    );
     return '$_temp0';
   }
 
@@ -36708,8 +35030,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bulletinsNoCourseTitle => 'No subject in the grading scheme';
 
   @override
-  String get bulletinsNoCourseMessage =>
-      'This class\'s grading scheme has no subject: its report cards cannot be composed.';
+  String get bulletinsNoCourseMessage => 'This class\'s grading scheme has no subject: its report cards cannot be composed.';
 
   @override
   String insTdbOvertitle(String year) {
@@ -36746,12 +35067,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get insTdbGaugeGirls => 'Girls';
 
   @override
-  String insTdbGaugeGirlsDetail(
-    int girlsCount,
-    int boysCount,
-    String girls,
-    String boys,
-  ) {
+  String insTdbGaugeGirlsDetail(int girlsCount, int boysCount, String girls, String boys) {
     String _temp0 = intl.Intl.pluralLogic(
       girlsCount,
       locale: localeName,
@@ -36796,14 +35112,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String insTdbBannerA11y(
-    String count,
-    String year,
-    String date,
-    int girls,
-    int newPercent,
-    int complete,
-  ) {
+  String insTdbBannerA11y(String count, String year, String date, int girls, int newPercent, int complete) {
     return '$count students enrolled for $year, as of $date. $girls% girls, $newPercent% new students, $complete% complete files.';
   }
 
@@ -36828,8 +35137,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get insTdbTabsLabel => 'Dashboard sections';
 
   @override
-  String get insTdbRefreshFailed =>
-      'The dashboard could not be refreshed; the figures shown are the previous ones.';
+  String get insTdbRefreshFailed => 'The dashboard could not be refreshed; the figures shown are the previous ones.';
 
   @override
   String get insTdbToProcessTitle => 'To process';
@@ -36839,16 +35147,14 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          '$count items, most urgent first. Tap an item to see the students concerned.',
+      other: '$count items, most urgent first. Tap an item to see the students concerned.',
       one: '1 item. Tap it to see the students concerned.',
     );
     return '$_temp0';
   }
 
   @override
-  String get insTdbNothingToProcess =>
-      'Nothing to process: every file is complete.';
+  String get insTdbNothingToProcess => 'Nothing to process: every file is complete.';
 
   @override
   String insTdbPointNoGuardian(int count, String shown) {
@@ -36862,8 +35168,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get insTdbPointNoGuardianDetail =>
-      'No number: no payment reminders, no parent portal.';
+  String get insTdbPointNoGuardianDetail => 'No number: no payment reminders, no parent portal.';
 
   @override
   String insTdbPointReenrollment(int count, String shown, String year) {
@@ -36889,8 +35194,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get insTdbPointReenrollmentNoDate =>
-      'Last year’s students who have not come back yet.';
+  String get insTdbPointReenrollmentNoDate => 'Last year’s students who have not come back yet.';
 
   @override
   String insTdbPointIncomplete(int count, String shown) {
@@ -36988,8 +35292,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get insTdbPointDraftsDetail =>
-      'Drafts to finish in First enrolment. These students are not counted yet.';
+  String get insTdbPointDraftsDetail => 'Drafts to finish in First enrolment. These students are not counted yet.';
 
   @override
   String insTdbPointArrears(int count, String shown, String year) {
@@ -37022,8 +35325,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get insTdbPointDeactivatedDetail =>
-      'Still enrolled, but out of roll calls, grades and future billing.';
+  String get insTdbPointDeactivatedDetail => 'Still enrolled, but out of roll calls, grades and future billing.';
 
   @override
   String get insTdbSeeStudents => 'See the students';
@@ -37044,8 +35346,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get insTdbMissingHide => 'Hide the detail';
 
   @override
-  String get insTdbMissingNote =>
-      'One file can miss several pieces of information: the numbers do not add up.';
+  String get insTdbMissingNote => 'One file can miss several pieces of information: the numbers do not add up.';
 
   @override
   String get insTdbClassesTitle => 'Headcount by class';
@@ -37130,8 +35431,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get insTdbClassesNarrowNote =>
-      'New, returning and files by class: on a wider screen, or in the export.';
+  String get insTdbClassesNarrowNote => 'New, returning and files by class: on a wider screen, or in the export.';
 
   @override
   String insTdbMirrorA11y(String girls, String boys) {
@@ -37365,18 +35665,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get insTdbStudentsTitle => 'Student list';
 
   @override
-  String get insTdbStudentsHint =>
-      'Most recently enrolled first · tap a student to open their file';
+  String get insTdbStudentsHint => 'Most recently enrolled first · tap a student to open their file';
 
   @override
   String insTdbStudentsSubtitle(int count, String shown) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          '$shown students · most recently enrolled first · tap a student to open their file',
-      one:
-          '1 student · most recently enrolled first · tap a student to open their file',
+      other: '$shown students · most recently enrolled first · tap a student to open their file',
+      one: '1 student · most recently enrolled first · tap a student to open their file',
     );
     return '$_temp0';
   }
@@ -37386,10 +35683,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          '$shown students of $total · most recently enrolled first · tap a student to open their file',
-      one:
-          '1 student of $total · most recently enrolled first · tap a student to open their file',
+      other: '$shown students of $total · most recently enrolled first · tap a student to open their file',
+      one: '1 student of $total · most recently enrolled first · tap a student to open their file',
     );
     return '$_temp0';
   }
@@ -37514,8 +35809,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get insTdbClearAll => 'Clear all';
 
   @override
-  String get insTdbStudentsEmpty =>
-      'No student matches these criteria. Remove a filter.';
+  String get insTdbStudentsEmpty => 'No student matches these criteria. Remove a filter.';
 
   @override
   String insTdbStudentsRange(int from, int to, int total) {
@@ -37600,8 +35894,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get insTdbReNoDeadline =>
-      'No date is set for the switch to “Not re-enrolled”.';
+  String get insTdbReNoDeadline => 'No date is set for the switch to “Not re-enrolled”.';
 
   @override
   String insTdbReRateA11y(int percent) {
@@ -37612,8 +35905,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get insTdbReSituationsTitle => 'Where last year’s students stand';
 
   @override
-  String get insTdbReSituationsSubtitle =>
-      'Each expected student is in exactly one of these three situations.';
+  String get insTdbReSituationsSubtitle => 'Each expected student is in exactly one of these three situations.';
 
   @override
   String get insTdbReExpected => 'Expected';
@@ -37650,8 +35942,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get insTdbReClassesTitle => 'Re-enrolment by class';
 
   @override
-  String get insTdbReClassesSubtitle =>
-      'Last year’s class, this year’s target class. Green from 80%, red below 60%. Tap a class to see its students to follow up.';
+  String get insTdbReClassesSubtitle => 'Last year’s class, this year’s target class. Green from 80%, red below 60%. Tap a class to see its students to follow up.';
 
   @override
   String insTdbReClassRatio(int reenrolled, int expected) {
@@ -37742,15 +36033,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get insTdbReNothingTitle => 'No re-enrolment to follow';
 
   @override
-  String get insTdbReNothingBody =>
-      'Last year is not in Eteelo yet: re-enrolment will be followed here from next year.';
+  String get insTdbReNothingBody => 'Last year is not in Eteelo yet: re-enrolment will be followed here from next year.';
 
   @override
   String get insTdbRePendingEmpty => 'No student to follow up.';
 
   @override
-  String get insTdbRePendingEmptyClass =>
-      'No student to follow up in this class.';
+  String get insTdbRePendingEmptyClass => 'No student to follow up in this class.';
 
   @override
   String get insTdbRePendingExportRef => 'Students to follow up';
@@ -37770,8 +36059,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feSearchTitle => 'Find a student';
 
   @override
-  String get feSearchSubtitle =>
-      'By cycle and level, then last name, middle name and first name. Press Enter to search.';
+  String get feSearchSubtitle => 'By cycle and level, then last name, middle name and first name. Press Enter to search.';
 
   @override
   String get feCycle => 'Cycle';
@@ -37904,8 +36192,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feGapNationality => 'Nationality';
 
   @override
-  String get feListsFooter =>
-      'Files to complete are enrolled and billed as usual.';
+  String get feListsFooter => 'Files to complete are enrolled and billed as usual.';
 
   @override
   String feListWithCount(String label, String count) {
@@ -38073,15 +36360,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feEmptyTitle => 'No student enrolled yet';
 
   @override
-  String get feEmptyBody =>
-      'Start with a first enrollment: the wizard guides you step by step.';
+  String get feEmptyBody => 'Start with a first enrollment: the wizard guides you step by step.';
 
   @override
   String get feNoMatchTitle => 'No student matches';
 
   @override
-  String get feNoMatchBodyIdentity =>
-      'Check the student ID or the spelling. If the student is not registered yet, enroll them.';
+  String get feNoMatchBodyIdentity => 'Check the student ID or the spelling. If the student is not registered yet, enroll them.';
 
   @override
   String get feNoMatchBodyOther => 'Remove a criterion or choose another list.';
@@ -38230,8 +36515,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feDocNetworkTitle => 'No connection';
 
   @override
-  String get feDocNetwork =>
-      'The document is prepared on the server: reconnect the tablet, then try again.';
+  String get feDocNetwork => 'The document is prepared on the server: reconnect the tablet, then try again.';
 
   @override
   String get feDocUnauthorizedTitle => 'Session expired';
@@ -38243,15 +36527,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feDocForbiddenTitle => 'Access denied';
 
   @override
-  String get feDocForbidden =>
-      'Your account is not allowed to produce this document.';
+  String get feDocForbidden => 'Your account is not allowed to produce this document.';
 
   @override
   String get feDocServerTitle => 'The document could not be prepared';
 
   @override
-  String get feDocServer =>
-      'The server did not respond as expected. Try again in a moment.';
+  String get feDocServer => 'The server did not respond as expected. Try again in a moment.';
 
   @override
   String feDocIncident(String code) {
@@ -38259,15 +36541,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get feDeactivateInProgress =>
-      'File still in progress: it can be deactivated once completed';
+  String get feDeactivateInProgress => 'File still in progress: it can be deactivated once completed';
 
   @override
   String get feReadFailedTitle => 'The list could not be read';
 
   @override
-  String get feReadFailed =>
-      'The tablet could not read its enrollments. Try again; if it persists, restart the app.';
+  String get feReadFailed => 'The tablet could not read its enrollments. Try again; if it persists, restart the app.';
 
   @override
   String feSelectionUnsentNote(int count) {
@@ -38319,22 +36599,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feDiscardDraftTitle => 'Delete this draft?';
 
   @override
-  String get feDiscardDraftLead =>
-      'What was entered is erased: identity, address, guardians and attachments. This cannot be undone.';
+  String get feDiscardDraftLead => 'What was entered is erased: identity, address, guardians and attachments. This cannot be undone.';
 
   @override
-  String feDiscardDraftStopped(
-    String level,
-    int step,
-    int total,
-    String stepName,
-  ) {
+  String feDiscardDraftStopped(String level, int step, int total, String stepName) {
     return '$level · stopped at step $step of $total · $stepName';
   }
 
   @override
-  String get feDiscardDraftNoCharge =>
-      'The student was not yet on the roll: nothing is billed, nothing is to be refunded.';
+  String get feDiscardDraftNoCharge => 'The student was not yet on the roll: nothing is billed, nothing is to be refunded.';
 
   @override
   String get feDiscardDraftKeep => 'Keep the draft';
@@ -38348,12 +36621,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get feDiscardDraftFailed =>
-      'The draft could not be deleted. Try again.';
+  String get feDiscardDraftFailed => 'The draft could not be deleted. Try again.';
 
   @override
-  String get feDiscardDraftGone =>
-      'This draft can no longer be deleted: it was confirmed or deleted in the meantime. The list is up to date.';
+  String get feDiscardDraftGone => 'This draft can no longer be deleted: it was confirmed or deleted in the meantime. The list is up to date.';
 
   @override
   String feLevelShown(String level) {
@@ -38446,36 +36717,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstTitleReview => 'Is everything right?';
 
   @override
-  String get asstHelpIdentity =>
-      'As on the birth certificate. The first name and the photo can wait.';
+  String get asstHelpIdentity => 'As on the birth certificate. The first name and the photo can wait.';
 
   @override
-  String get asstHelpAddress =>
-      'Optional: useful to reach the family and for statistics by municipality.';
+  String get asstHelpAddress => 'Optional: useful to reach the family and for statistics by municipality.';
 
   @override
-  String get asstHelpPreviousYear =>
-      'Optional: used to suggest the right class and to follow new students.';
+  String get asstHelpPreviousYear => 'Optional: used to suggest the right class and to follow new students.';
 
   @override
-  String get asstHelpTarget =>
-      'Required: the class sets the headcount and the fee schedule.';
+  String get asstHelpTarget => 'Required: the class sets the headcount and the fee schedule.';
 
   @override
-  String get asstHelpGuardians =>
-      'Optional, but without a guardian number: no payment reminders and no parent portal. First look for a parent the school already knows.';
+  String get asstHelpGuardians => 'Optional, but without a guardian number: no payment reminders and no parent portal. First look for a parent the school already knows.';
 
   @override
-  String get asstHelpAttachments =>
-      'Optional: birth certificate, report cards… as a photo or a PDF. They can be added later.';
+  String get asstHelpAttachments => 'Optional: birth certificate, report cards… as a photo or a PDF. They can be added later.';
 
   @override
-  String get asstHelpFees =>
-      'Based on the requested class. Tell the parent before confirming.';
+  String get asstHelpFees => 'Based on the requested class. Tell the parent before confirming.';
 
   @override
-  String get asstHelpReview =>
-      'Read it through with the parent, then confirm. The form is signed after confirmation.';
+  String get asstHelpReview => 'Read it through with the parent, then confirm. The form is signed after confirmation.';
 
   @override
   String get asstCancel => 'Cancel';
@@ -38546,20 +36809,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstErrorRate => 'The average goes from 0 to 100.';
 
   @override
-  String get asstErrorGuardians =>
-      'A phone number is incomplete or already used by another parent.';
+  String get asstErrorGuardians => 'A phone number is incomplete or already used by another parent.';
 
   @override
-  String get asstErrorBlockedByConfirm =>
-      'Complete this step before confirming.';
+  String get asstErrorBlockedByConfirm => 'Complete this step before confirming.';
 
   @override
-  String get asstErrorConfirm =>
-      'Confirmation failed: check the connection, then try again. The draft is kept.';
+  String get asstErrorConfirm => 'Confirmation failed: check the connection, then try again. The draft is kept.';
 
   @override
-  String get asstSaveIdle =>
-      'The draft is saved as soon as the last name and middle name are entered.';
+  String get asstSaveIdle => 'The draft is saved as soon as the last name and middle name are entered.';
 
   @override
   String get asstSaveIdleShort => 'No draft yet';
@@ -38656,8 +36915,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get asstPreviewConfirmable =>
-      'Can be confirmed now: the file will be “Enrolled — to complete”, and the student billed normally.';
+  String get asstPreviewConfirmable => 'Can be confirmed now: the file will be “Enrolled — to complete”, and the student billed normally.';
 
   @override
   String get asstPreviewReady => 'Complete file: ready to confirm.';
@@ -38672,16 +36930,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstLeaveTitle => 'Leave the enrollment?';
 
   @override
-  String get asstLeaveKept =>
-      'Nothing is lost: what you entered is kept as a draft.';
+  String get asstLeaveKept => 'Nothing is lost: what you entered is kept as a draft.';
 
   @override
-  String get asstLeaveWhere =>
-      'Resume it later from First enrollment › Drafts to finish.';
+  String get asstLeaveWhere => 'Resume it later from First enrollment › Drafts to finish.';
 
   @override
-  String get asstLeaveHeadcount =>
-      'The student does not count in the headcount until the enrollment is confirmed.';
+  String get asstLeaveHeadcount => 'The student does not count in the headcount until the enrollment is confirmed.';
 
   @override
   String get asstLeaveKeepAction => 'Leave, resume later';
@@ -38696,12 +36951,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstLeaveSavingAction => 'Leave anyway';
 
   @override
-  String get asstLeaveLostNoDraftHint =>
-      'Enter at least the last name and middle name to keep a draft.';
+  String get asstLeaveLostNoDraftHint => 'Enter at least the last name and middle name to keep a draft.';
 
   @override
-  String get asstLeaveLostFailedHint =>
-      'Stay on the page: the draft saves again as soon as the connection is back.';
+  String get asstLeaveLostFailedHint => 'Stay on the page: the draft saves again as soon as the connection is back.';
 
   @override
   String get asstLeaveLostTitle => 'Leave without saving?';
@@ -38713,12 +36966,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstLeaveLostAction => 'Leave and lose everything';
 
   @override
-  String get asstLeaveLostNoDraft =>
-      'No draft exists yet: it is created as soon as the last name and middle name are entered.';
+  String get asstLeaveLostNoDraft => 'No draft exists yet: it is created as soon as the last name and middle name are entered.';
 
   @override
-  String get asstLeaveLostFailed =>
-      'The draft could not be saved: the connection is down.';
+  String get asstLeaveLostFailed => 'The draft could not be saved: the connection is down.';
 
   @override
   String get asstPreviousSchoolName => 'School name';
@@ -38768,8 +37019,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstTargetChooseCycleFirst => 'Choose the cycle first';
 
   @override
-  String get asstTargetFrozen =>
-      'Reactivation: the student gets this year’s class back.';
+  String get asstTargetFrozen => 'Reactivation: the student gets this year’s class back.';
 
   @override
   String get asstFeesDueAtEnrollment => 'Due at enrollment';
@@ -38785,8 +37035,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get asstFeesNote =>
-      'Amounts set by the school for this cycle: they cannot be changed here. Payment is made at the cash desk after confirmation.';
+  String get asstFeesNote => 'Amounts set by the school for this cycle: they cannot be changed here. Payment is made at the cash desk after confirmation.';
 
   @override
   String get asstFeesEmpty => 'No fee is set for this class.';
@@ -38833,8 +37082,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstDoneTitle => 'Enrollment confirmed';
 
   @override
-  String get asstDoneComplete =>
-      'Complete file. The student is in the class headcount and billed according to the schedule.';
+  String get asstDoneComplete => 'Complete file. The student is in the class headcount and billed according to the schedule.';
 
   @override
   String asstDoneToComplete(String list) {
@@ -38927,8 +37175,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get asstReviewNoGuardian =>
-      'No guardian: no payment reminders, no parent portal.';
+  String get asstReviewNoGuardian => 'No guardian: no payment reminders, no parent portal.';
 
   @override
   String get asstReviewAttachmentsTitle => 'Attachments';
@@ -38978,12 +37225,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get asstDocsReportsNone =>
-      'No past class in this cycle: no report card to ask for.';
+  String get asstDocsReportsNone => 'No past class in this cycle: no report card to ask for.';
 
   @override
-  String get asstDocsOtherHint =>
-      'attendance certificate, leaving certificate…';
+  String get asstDocsOtherHint => 'attendance certificate, leaving certificate…';
 
   @override
   String get asstDocsToBring => 'To bring';
@@ -38992,8 +37237,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstDocsFile => 'File';
 
   @override
-  String get asstDocsNote =>
-      'On a tablet, “Take a photo” opens the camera. Missing documents can be added later from the student file.';
+  String get asstDocsNote => 'On a tablet, “Take a photo” opens the camera. Missing documents can be added later from the student file.';
 
   @override
   String get asstDocsPickFile => 'Choose a file';
@@ -39049,12 +37293,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get asstReturningReactivateHint =>
-      'To avoid creating a second student, attach this enrollment to their file: student number, history, grades and payments are kept, and the student is reactivated on confirmation.';
+  String get asstReturningReactivateHint => 'To avoid creating a second student, attach this enrollment to their file: student number, history, grades and payments are kept, and the student is reactivated on confirmation.';
 
   @override
-  String get asstReturningReenrollHint =>
-      'To avoid creating a second student, attach this enrollment to their file: student number and history are kept, and the student is re-enrolled this year on confirmation.';
+  String get asstReturningReenrollHint => 'To avoid creating a second student, attach this enrollment to their file: student number and history are kept, and the student is re-enrolled this year on confirmation.';
 
   @override
   String get asstReturningAttach => 'Attach to their file';
@@ -39063,8 +37305,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstReturningNotSame => 'This is not the same student';
 
   @override
-  String get asstReturningNeedsDirection =>
-      'Only the management can reactivate a student: call them to attach this file.';
+  String get asstReturningNeedsDirection => 'Only the management can reactivate a student: call them to attach this file.';
 
   @override
   String asstReturningAttachedReactivate(String name) {
@@ -39077,23 +37318,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get asstReturningNotOnTablet =>
-      'This year’s file is not on the tablet yet: synchronise, then try again.';
+  String get asstReturningNotOnTablet => 'This year’s file is not on the tablet yet: synchronise, then try again.';
 
   @override
   String get asstReturningAttachFailed => 'Attaching failed. Try again.';
 
   @override
-  String get asstReturningReactivationFailed =>
-      'The reactivation could not be saved: reactivate the student from their file.';
+  String get asstReturningReactivationFailed => 'The reactivation could not be saved: reactivate the student from their file.';
 
   @override
-  String get asstReviewAttachedReactivate =>
-      'Attached file · reactivated on confirmation';
+  String get asstReviewAttachedReactivate => 'Attached file · reactivated on confirmation';
 
   @override
-  String get asstReviewAttachedReenroll =>
-      'Attached file · re-enrolled on confirmation';
+  String get asstReviewAttachedReenroll => 'Attached file · re-enrolled on confirmation';
 
   @override
   String asstDoneAnnounce(String name, String matricule) {
@@ -39219,8 +37456,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pdTodoBody => 'The student is enrolled and billed as usual.';
 
   @override
-  String get pdTodoNoGuardian =>
-      'No guardian: no payment reminders, no parent portal.';
+  String get pdTodoNoGuardian => 'No guardian: no payment reminders, no parent portal.';
 
   @override
   String get pdTodoAddGuardian => 'Add a guardian';
@@ -39302,8 +37538,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get pdSectionFeesHintNoCycle =>
-      'Payments and receipts are in the student account (Finance)';
+  String get pdSectionFeesHintNoCycle => 'Payments and receipts are in the student account (Finance)';
 
   @override
   String get pdSectionIncomplete => 'Incomplete section';
@@ -39398,8 +37633,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pdEmptyPreviousYear => 'Add the previous year';
 
   @override
-  String get pdEmptyGuardianHint =>
-      'no number: no payment reminders, no parent portal';
+  String get pdEmptyGuardianHint => 'no number: no payment reminders, no parent portal';
 
   @override
   String get pdNotProvided => 'not provided';
@@ -39651,20 +37885,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pdLoadFailed => 'The file cannot be opened';
 
   @override
-  String get pdLoadFailedHint =>
-      'Try again; if it still does not open, contact the administrator.';
+  String get pdLoadFailedHint => 'Try again; if it still does not open, contact the administrator.';
 
   @override
-  String get dossierRefusalFirstSchooling =>
-      '“First schooling” is ticked while the previous year is filled in: choose one or the other, then save.';
+  String get dossierRefusalFirstSchooling => '“First schooling” is ticked while the previous year is filled in: choose one or the other, then save.';
 
   @override
-  String get dossierRefusalDuplicateGuardian =>
-      'Two guardians have exactly the same name: complete the name or first name of one of them, then save.';
+  String get dossierRefusalDuplicateGuardian => 'Two guardians have exactly the same name: complete the name or first name of one of them, then save.';
 
   @override
-  String get dossierRefusalSharedPhone =>
-      'The same number is on two guardians: remove it from one of them, then save.';
+  String get dossierRefusalSharedPhone => 'The same number is on two guardians: remove it from one of them, then save.';
 
   @override
   String get pdFixGuardians => 'Fix the guardians';
@@ -39679,8 +37909,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pdEditOthersReadable => 'The other sections stay readable.';
 
   @override
-  String get pdEditAllTogether =>
-      'All sections are saved together, at the bottom of the screen.';
+  String get pdEditAllTogether => 'All sections are saved together, at the bottom of the screen.';
 
   @override
   String get pdSave => 'Save';
@@ -39734,8 +37963,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get pdLeaveLost =>
-      'If you leave, these changes are lost and the file stays as it was.';
+  String get pdLeaveLost => 'If you leave, these changes are lost and the file stays as it was.';
 
   @override
   String get pdLeaveKeep => 'To keep them, go back and click “Save”.';
@@ -39750,8 +37978,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pdSaveFailed => 'Saving did not go through; your input is kept.';
 
   @override
-  String get pdGuardiansError =>
-      'A number is incomplete or already used by another parent.';
+  String get pdGuardiansError => 'A number is incomplete or already used by another parent.';
 
   @override
   String get pdTargetLocked => 'The class is changed from “Change class”.';
@@ -39765,19 +37992,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pdSheetNoPhotoLead => 'No photo for this student.';
 
   @override
-  String get pdSheetNoPhotoBody =>
-      'The form will be printed with an empty “ID photo” frame — add it now to include it.';
+  String get pdSheetNoPhotoBody => 'The form will be printed with an empty “ID photo” frame — add it now to include it.';
 
   @override
   String get pdSheetAddPhoto => 'Add a photo';
 
   @override
-  String get pdSheetNetworkMessage =>
-      'You seem to be offline. Check your internet connection, then try again.';
+  String get pdSheetNetworkMessage => 'You seem to be offline. Check your internet connection, then try again.';
 
   @override
-  String get pdSheetForbiddenMessage =>
-      'Your account cannot view enrollments. Ask your school administrator for access.';
+  String get pdSheetForbiddenMessage => 'Your account cannot view enrollments. Ask your school administrator for access.';
 
   @override
   String get pdContactAdmin => 'Contact the administrator';
@@ -39792,8 +38016,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fieldTagOptional => 'optional';
 
   @override
-  String get pdIdentityOptionalNote =>
-      'Optional fields can wait: without them, the file is marked “to complete”.';
+  String get pdIdentityOptionalNote => 'Optional fields can wait: without them, the file is marked “to complete”.';
 
   @override
   String get pdBirthDateToComplete => 'date of birth to complete';
@@ -39826,28 +38049,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstScreenFees => 'Fees & discounts';
 
   @override
-  String get asstScreenTitleIdentity =>
-      'Who are you enrolling, and where do they live?';
+  String get asstScreenTitleIdentity => 'Who are you enrolling, and where do they live?';
 
   @override
-  String get asstScreenTitleSchooling =>
-      'Where does the student come from, and into which class?';
+  String get asstScreenTitleSchooling => 'Where does the student come from, and into which class?';
 
   @override
-  String get asstScreenHelpIdentity =>
-      'As on the birth certificate. The first name, photo and address can wait.';
+  String get asstScreenHelpIdentity => 'As on the birth certificate. The first name, photo and address can wait.';
 
   @override
-  String get asstScreenHelpSchooling =>
-      'The previous year is optional. The requested class is required: it sets the headcount and the fee scale.';
+  String get asstScreenHelpSchooling => 'The previous year is optional. The requested class is required: it sets the headcount and the fee scale.';
 
   @override
-  String get asstScreenHelpFees =>
-      'Based on the requested class, minus the discounts granted. Tell the parent before confirming.';
+  String get asstScreenHelpFees => 'Based on the requested class, minus the discounts granted. Tell the parent before confirming.';
 
   @override
-  String get asstOptionalFieldsNote =>
-      'Optional fields can wait: without them, the record is marked “to complete”.';
+  String get asstOptionalFieldsNote => 'Optional fields can wait: without them, the record is marked “to complete”.';
 
   @override
   String get asstSchoolingOurs => 'Already with us';
@@ -39859,8 +38076,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstSchoolingElsewhere => 'At another school';
 
   @override
-  String get asstSchoolingElsewhereHint =>
-      'transfer, with or without a report card';
+  String get asstSchoolingElsewhereHint => 'transfer, with or without a report card';
 
   @override
   String get asstSchoolingFirst => 'First schooling';
@@ -39872,33 +38088,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstSchoolingFirstDone => 'First schooling: nothing to fill in.';
 
   @override
-  String get asstSchoolingToggleNote =>
-      'Clicking the chosen option again cancels it.';
+  String get asstSchoolingToggleNote => 'Clicking the chosen option again cancels it.';
 
   @override
   String get asstSchoolingClear => 'Clear this choice';
 
   @override
-  String get asstSchoolingUnknownNote =>
-      'Not sure? Leave it empty: the file will simply be marked “to complete”.';
+  String get asstSchoolingUnknownNote => 'Not sure? Leave it empty: the file will simply be marked “to complete”.';
 
   @override
-  String get pdSchoolingLocked =>
-      'Re-enrollment: the student was already at our school. Only the details of that year can be corrected here.';
+  String get pdSchoolingLocked => 'Re-enrollment: the student was already at our school. Only the details of that year can be corrected here.';
 
   @override
   String get asstOursManualTitle => 'Not found? Fill in the year spent with us';
 
   @override
-  String get asstOursManualHint =>
-      'All optional: left blank, the student is simply recorded as a former student.';
+  String get asstOursManualHint => 'All optional: left blank, the student is simply recorded as a former student.';
 
   @override
   String get asstCohortTitle => 'Find last year’s record';
 
   @override
-  String get asstCohortHelp =>
-      'Once attached, the pupil keeps their student number and history; their details fill in by themselves.';
+  String get asstCohortHelp => 'Once attached, the pupil keeps their student number and history; their details fill in by themselves.';
 
   @override
   String get asstCohortAttach => 'Attach';
@@ -39907,8 +38118,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstCohortSearchHint => 'Name, post-name or student number';
 
   @override
-  String get asstCohortTypeMore =>
-      'Type at least two letters of the name or student number.';
+  String get asstCohortTypeMore => 'Type at least two letters of the name or student number.';
 
   @override
   String get asstCohortNone => 'No pupil from last year matches.';
@@ -39922,12 +38132,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstCohortAttached => 'Attached to last year’s record';
 
   @override
-  String get asstCohortAttachedHint =>
-      'Their student number and history are kept. To undo this, delete the entry and start again.';
+  String get asstCohortAttachedHint => 'Their student number and history are kept. To undo this, delete the entry and start again.';
 
   @override
-  String get asstAttachFilesDropped =>
-      'The photo and documents added before linking are removed: the record keeps its own.';
+  String get asstAttachFilesDropped => 'The photo and documents added before linking are removed: the record keeps its own.';
 
   @override
   String asstDupEyebrow(String name) {
@@ -39943,8 +38151,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get asstDupBody =>
-      'Check before going on: enrolling the same pupil twice creates two student numbers and two invoices. Open the details to compare, and correct the existing record if needed.';
+  String get asstDupBody => 'Check before going on: enrolling the same pupil twice creates two student numbers and two invoices. Open the details to compare, and correct the existing record if needed.';
 
   @override
   String get asstDupExisting => 'Existing record';
@@ -39992,8 +38199,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstDupStatusLastYear => 'Last year’s pupil';
 
   @override
-  String get asstDupMatchCertain =>
-      'same name, post-name, first name and date of birth';
+  String get asstDupMatchCertain => 'same name, post-name, first name and date of birth';
 
   @override
   String get asstDupMatchProbable => 'same name, post-name and date of birth';
@@ -40031,12 +38237,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstDupBack => 'Back to the entry';
 
   @override
-  String get asstDupTypedDroppedEnrolled =>
-      'Your entry is dropped: the existing record opens.';
+  String get asstDupTypedDroppedEnrolled => 'Your entry is dropped: the existing record opens.';
 
   @override
-  String get asstDupTypedDroppedDraft =>
-      'Your entry is dropped: the existing draft resumes.';
+  String get asstDupTypedDroppedDraft => 'Your entry is dropped: the existing draft resumes.';
 
   @override
   String get asstDupNotSameOne => 'Not the same pupil: continue';
@@ -40045,8 +38249,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstDupNotSameMany => 'None of these pupils: continue';
 
   @override
-  String get asstDupAttachFailed =>
-      'Attaching failed: their record is not on this tablet.';
+  String get asstDupAttachFailed => 'Attaching failed: their record is not on this tablet.';
 
   @override
   String get asstDiscard => 'Delete this entry';
@@ -40058,12 +38261,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get asstDiscardTitle => 'Delete this entry?';
 
   @override
-  String get asstDiscardBody =>
-      'The draft is removed from the list: identity, address, guardians and attachments. This cannot be undone.';
+  String get asstDiscardBody => 'The draft is removed from the list: identity, address, guardians and attachments. This cannot be undone.';
 
   @override
-  String get asstDiscardNoBill =>
-      'The pupil is not in the headcount yet: nothing is billed.';
+  String get asstDiscardNoBill => 'The pupil is not in the headcount yet: nothing is billed.';
 
   @override
   String get asstDiscardConfirm => 'Delete for good';
@@ -40226,10 +38427,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rdFriseLabel(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'Stages of the year',
-      'other': 'Periods of the year',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'Stages of the year',
+        'other': 'Periods of the year',
+      },
+    );
     return '$_temp0';
   }
 
@@ -40267,10 +38471,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rdClosingReservedText(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'Only management closes and reopens stages.',
-      'other': 'Only management closes and reopens periods.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'Only management closes and reopens stages.',
+        'other': 'Only management closes and reopens periods.',
+      },
+    );
     return '$_temp0';
   }
 
@@ -40323,19 +38530,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rdRateByPeriod(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'Pass rate by stage',
-      'other': 'Pass rate by period',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'Pass rate by stage',
+        'other': 'Pass rate by period',
+      },
+    );
     return '$_temp0';
   }
 
   @override
   String rdCurveSoon(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'The curve will appear with the second stage.',
-      'other': 'The curve will appear with the second period.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'The curve will appear with the second stage.',
+        'other': 'The curve will appear with the second period.',
+      },
+    );
     return '$_temp0';
   }
 
@@ -40343,8 +38556,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rdClassesTitle => 'The best performing classes';
 
   @override
-  String get rdClassesSubtitle =>
-      'Ranked by pass rate. Tap a class to see its students.';
+  String get rdClassesSubtitle => 'Ranked by pass rate. Tap a class to see its students.';
 
   @override
   String get rdBest => 'Highest';
@@ -40426,10 +38638,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rdAlertNoCompare(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'No earlier stage to compare yet.',
-      'other': 'No earlier period to compare yet.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'No earlier stage to compare yet.',
+        'other': 'No earlier period to compare yet.',
+      },
+    );
     return '$_temp0';
   }
 
@@ -40543,12 +38758,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rdCloseSubtitle(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape':
-          'For the head office only. Once closed, the stage no longer changes: marks locked, ranks final, reports and honours list available.',
-      'other':
-          'For the head office only. Once closed, the period no longer changes: marks locked, ranks final, reports and honours list available.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'For the head office only. Once closed, the stage no longer changes: marks locked, ranks final, reports and honours list available.',
+        'other': 'For the head office only. Once closed, the period no longer changes: marks locked, ranks final, reports and honours list available.',
+      },
+    );
     return '$_temp0';
   }
 
@@ -40595,10 +38811,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          'You can close now: $count students with no mark will be unranked for $code.',
-      one:
-          'You can close now: 1 student with no mark will be unranked for $code.',
+      other: 'You can close now: $count students with no mark will be unranked for $code.',
+      one: 'You can close now: 1 student with no mark will be unranked for $code.',
     );
     return '$_temp0';
   }
@@ -40629,8 +38843,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          'Elsewhere, $count students with no mark will be unranked for $code.',
+      other: 'Elsewhere, $count students with no mark will be unranked for $code.',
       one: 'Elsewhere, 1 student with no mark will be unranked for $code.',
     );
     return '$_temp0';
@@ -40646,12 +38859,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rdClosedText(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape':
-          'The reports and honours list for this stage are ready to be generated.',
-      'other':
-          'The reports and honours list for this period are ready to be generated.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'The reports and honours list for this stage are ready to be generated.',
+        'other': 'The reports and honours list for this period are ready to be generated.',
+      },
+    );
     return '$_temp0';
   }
 
@@ -40693,10 +38907,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rdCloseUnlock(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'only the head office can reopen the stage, with a reason.',
-      'other': 'only the head office can reopen the period, with a reason.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'only the head office can reopen the stage, with a reason.',
+        'other': 'only the head office can reopen the period, with a reason.',
+      },
+    );
     return '$_temp0';
   }
 
@@ -40728,10 +38945,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          'Close anyway: $count incomplete students will get 0 for missing $code marks.',
-      one:
-          'Close anyway: 1 incomplete student will get 0 for missing $code marks.',
+      other: 'Close anyway: $count incomplete students will get 0 for missing $code marks.',
+      one: 'Close anyway: 1 incomplete student will get 0 for missing $code marks.',
       zero: 'Close anyway.',
     );
     return '$_temp0';
@@ -40763,19 +38978,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rdPalmaresSubtitle(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'The school’s top 10 for the last closed stage. Final ranks.',
-      'other': 'The school’s top 10 for the last closed period. Final ranks.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'The school’s top 10 for the last closed stage. Final ranks.',
+        'other': 'The school’s top 10 for the last closed period. Final ranks.',
+      },
+    );
     return '$_temp0';
   }
 
   @override
   String rdNoClosedYet(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'No closed stage yet.',
-      'other': 'No closed period yet.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'No closed stage yet.',
+        'other': 'No closed period yet.',
+      },
+    );
     return '$_temp0';
   }
 
@@ -40813,10 +39034,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rdNoExamHint(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'E.g. no exam for this course this stage',
-      'other': 'E.g. no exam for this course this term',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'E.g. no exam for this course this stage',
+        'other': 'E.g. no exam for this course this term',
+      },
+    );
     return '$_temp0';
   }
 
@@ -40833,10 +39057,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rdNoExamClosed(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'The stage is already closed for this class.',
-      'other': 'The period is already closed for this class.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'The stage is already closed for this class.',
+        'other': 'The period is already closed for this class.',
+      },
+    );
     return '$_temp0';
   }
 
@@ -40844,16 +39071,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rdNoExamNone => 'This course has no exam in the grading scale.';
 
   @override
-  String get rdNoExamRunning =>
-      'A closing is running for this class. Try again shortly.';
+  String get rdNoExamRunning => 'A closing is running for this class. Try again shortly.';
 
   @override
-  String get rdNoExamNetwork =>
-      'No answer from the server. You can safely try again.';
+  String get rdNoExamNetwork => 'No answer from the server. You can safely try again.';
 
   @override
-  String get rdNoExamForbidden =>
-      'You are not allowed to make this declaration.';
+  String get rdNoExamForbidden => 'You are not allowed to make this declaration.';
 
   @override
   String get coteLegendBelowHalf => 'In red: below half';
@@ -40890,10 +39114,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rdTileClosed(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'Closed stages',
-      'other': 'Closed periods',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'Closed stages',
+        'other': 'Closed periods',
+      },
+    );
     return '$_temp0';
   }
 
@@ -40942,8 +39169,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rdMissing(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
     String _temp0 = intl.Intl.pluralLogic(
@@ -41150,10 +39376,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rdNothingExpected(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'Nothing to enter for this stage',
-      'other': 'Nothing to enter for this period',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'Nothing to enter for this stage',
+        'other': 'Nothing to enter for this period',
+      },
+    );
     return '$_temp0';
   }
 
@@ -41270,12 +39499,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rdRemindText(String code, String classe, String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape':
-          'Hello, some $code marks are missing in $classe for: your courses. Please enter them before the stage closes. — The management',
-      'other':
-          'Hello, some $code marks are missing in $classe for: your courses. Please enter them before the period closes. — The management',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'Hello, some $code marks are missing in $classe for: your courses. Please enter them before the stage closes. — The management',
+        'other': 'Hello, some $code marks are missing in $classe for: your courses. Please enter them before the period closes. — The management',
+      },
+    );
     return '$_temp0';
   }
 
@@ -41344,22 +39574,23 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get rdRemindOffline =>
-      'No connection: the reminder was not sent. Try again.';
+  String get rdRemindOffline => 'No connection: the reminder was not sent. Try again.';
 
   @override
-  String get rdRemindFailed =>
-      'The reminder was not sent. Try again in a moment.';
+  String get rdRemindFailed => 'The reminder was not sent. Try again in a moment.';
 
   @override
   String get rdRemindNothing => 'No mark is missing in this class any more.';
 
   @override
   String rdRemindClosed(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'The stage is closed: there is nothing left to remind.',
-      'other': 'The period is closed: there is nothing left to remind.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'The stage is closed: there is nothing left to remind.',
+        'other': 'The period is closed: there is nothing left to remind.',
+      },
+    );
     return '$_temp0';
   }
 
@@ -41368,10 +39599,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rdAllClosedTitle(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'All stages are closed',
-      'other': 'All periods are closed',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'All stages are closed',
+        'other': 'All periods are closed',
+      },
+    );
     return '$_temp0';
   }
 
@@ -41383,10 +39617,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rdNoClassText(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'No class in this scope for this stage.',
-      'other': 'No class in this scope for this period.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'No class in this scope for this stage.',
+        'other': 'No class in this scope for this period.',
+      },
+    );
     return '$_temp0';
   }
 
@@ -41396,13 +39633,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String rcvStatus(
-    int effectif,
-    int classes,
-    String date,
-    int seuil,
-    String etat,
-  ) {
+  String rcvStatus(int effectif, int classes, String date, int seuil, String etat) {
     String _temp0 = intl.Intl.pluralLogic(
       effectif,
       locale: localeName,
@@ -41460,12 +39691,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rcvExamPartial(int saisis, int total, String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape':
-          'The exam is entered for only $saisis of $total courses: the others count on their stages only.',
-      'other':
-          'The exam is entered for only $saisis of $total courses: the others count on their periods only.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'The exam is entered for only $saisis of $total courses: the others count on their stages only.',
+        'other': 'The exam is entered for only $saisis of $total courses: the others count on their periods only.',
+      },
+    );
     return '$_temp0';
   }
 
@@ -41475,8 +39707,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get rcvProvisionalPlain =>
-      'Provisional. Ranks and averages will move until closing.';
+  String get rcvProvisionalPlain => 'Provisional. Ranks and averages will move until closing.';
 
   @override
   String get rcvSeeFilling => 'See the entry progress';
@@ -41515,19 +39746,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rcvFirstStep(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'First stage of the year',
-      'other': 'First period of the year',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'First stage of the year',
+        'other': 'First period of the year',
+      },
+    );
     return '$_temp0';
   }
 
   @override
   String rcvYearWhole(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'Stages are compared with each other',
-      'other': 'Periods are compared with each other',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'Stages are compared with each other',
+        'other': 'Periods are compared with each other',
+      },
+    );
     return '$_temp0';
   }
 
@@ -41622,8 +39859,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get rcvCoursesText =>
-      'Class average per course, compared with the level (line). Tap a course to see its students.';
+  String get rcvCoursesText => 'Class average per course, compared with the level (line). Tap a course to see its students.';
 
   @override
   String get rcvWeakestFirst => 'Weakest first';
@@ -41652,8 +39888,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get rcvForbidden =>
-      'Your account cannot see the results of this class. Ask the management if you need them.';
+  String get rcvForbidden => 'Your account cannot see the results of this class. Ask the management if you need them.';
 
   @override
   String get rcvNoTeacher => 'No teacher assigned';
@@ -41708,10 +39943,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rcvSheetPeriods(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'By stage',
-      'other': 'By period',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'By stage',
+        'other': 'By period',
+      },
+    );
     return '$_temp0';
   }
 
@@ -41734,8 +39972,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rcvSheetEvolution => 'Progress';
 
   @override
-  String get rcvSheetUnranked =>
-      'No marks for this student: they are not ranked.';
+  String get rcvSheetUnranked => 'No marks for this student: they are not ranked.';
 
   @override
   String bulletinsHeroEyebrow(String niveau) {
@@ -41889,8 +40126,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bulletinsPreviewProvisional => 'Provisional · not sealed';
 
   @override
-  String get bulletinsPreviewComplete =>
-      'Complete, waiting for the step to be sealed.';
+  String get bulletinsPreviewComplete => 'Complete, waiting for the step to be sealed.';
 
   @override
   String bulletinsPreviewMissing(String cours) {
@@ -41898,8 +40134,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bulletinsPreviewNoGrade =>
-      'No grade entered: the student will not be ranked.';
+  String get bulletinsPreviewNoGrade => 'No grade entered: the student will not be ranked.';
 
   @override
   String get bulletinsPreviewSays => 'What the report card says';
@@ -41929,12 +40164,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bulletinsSealReadyNote =>
-      'All grades are entered: the report cards are ready.';
+  String get bulletinsSealReadyNote => 'All grades are entered: the report cards are ready.';
 
   @override
-  String get bulletinsCloseExamRequired =>
-      'No student has an exam grade in these courses: enter them, or declare the course \"without exam\", then seal.';
+  String get bulletinsCloseExamRequired => 'No student has an exam grade in these courses: enter them, or declare the course \"without exam\", then seal.';
 
   @override
   String rpvEyebrow(String level) {
@@ -41955,16 +40188,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rpvLaunch => 'Start the ceremony';
 
   @override
-  String get rpvLocked =>
-      'The ceremony starts once the honours list is final: ranks may still change.';
+  String get rpvLocked => 'The ceremony starts once the honours list is final: ranks may still change.';
 
   @override
-  String get rpvFinalText =>
-      'Ranks no longer change: ready to proclaim and print.';
+  String get rpvFinalText => 'Ranks no longer change: ready to proclaim and print.';
 
   @override
-  String get rpvProvisionalText =>
-      'Prints with the “Provisional” watermark. Ranks may still change.';
+  String get rpvProvisionalText => 'Prints with the “Provisional” watermark. Ranks may still change.';
 
   @override
   String rpvPeriodsClosed(int closed, int total, String unit) {
@@ -41980,10 +40210,13 @@ class AppLocalizationsEn extends AppLocalizations {
       other: '$closed periods closed',
       one: '1 period closed',
     );
-    String _temp2 = intl.Intl.selectLogic(unit, {
-      'etape': '$_temp0 out of $total',
-      'other': '$_temp1 out of $total',
-    });
+    String _temp2 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': '$_temp0 out of $total',
+        'other': '$_temp1 out of $total',
+      },
+    );
     return '$_temp2';
   }
 
@@ -42089,12 +40322,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String rpvPrizeRow(
-    String branch,
-    String name,
-    String classe,
-    String percent,
-  ) {
+  String rpvPrizeRow(String branch, String name, String classe, String percent) {
     return '$branch: $name, $classe, $percent. View details';
   }
 
@@ -42165,19 +40393,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get rpvBranchPrizesText =>
-      'The winner of each course, with their grade.';
+  String get rpvBranchPrizesText => 'The winner of each course, with their grade.';
 
   @override
-  String get rpvBranchPrizesTextProvisional =>
-      'The winner of each course, with their grade · provisional.';
+  String get rpvBranchPrizesTextProvisional => 'The winner of each course, with their grade · provisional.';
 
   @override
   String get rpvBranchPrizesNone => 'No grade yet: no winner.';
 
   @override
-  String get rpvBranchPrizesLevel =>
-      'Courses differ from one level to another: subject prizes are awarded level by level.';
+  String get rpvBranchPrizesLevel => 'Courses differ from one level to another: subject prizes are awarded level by level.';
 
   @override
   String rpvBranchPrizesSeeLevel(String level) {
@@ -42188,8 +40413,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rpvPrizesNotOffered => 'This term does not exist everywhere';
 
   @override
-  String get rpvPrizesNotOfferedText =>
-      'Not all cycles split the year the same way. Choose the whole year, or a narrower scope.';
+  String get rpvPrizesNotOfferedText => 'Not all cycles split the year the same way. Choose the whole year, or a narrower scope.';
 
   @override
   String get rpvEmptyTitle => 'No ranked student';
@@ -42222,8 +40446,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get docTitle => 'Documents to print';
 
   @override
-  String get docIntro =>
-      'Report cards, summary sheets, honours lists, mark sheets, rankings, progress sheets and prizes: print and find everything here.';
+  String get docIntro => 'Report cards, summary sheets, honours lists, mark sheets, rankings, progress sheets and prizes: print and find everything here.';
 
   @override
   String get docTileGenerated => 'Generated documents';
@@ -42255,10 +40478,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String docTileOutdatedNote(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'provisional, stage closed',
-      'other': 'provisional, period closed',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'provisional, stage closed',
+        'other': 'provisional, period closed',
+      },
+    );
     return '$_temp0';
   }
 
@@ -42267,10 +40493,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String docTileClosed(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'Closed stages',
-      'other': 'Closed periods',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'Closed stages',
+        'other': 'Closed periods',
+      },
+    );
     return '$_temp0';
   }
 
@@ -42323,10 +40552,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String docReadyBulletinsNote(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'Whole school · stage closed',
-      'other': 'Whole school · period closed',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'Whole school · stage closed',
+        'other': 'Whole school · period closed',
+      },
+    );
     return '$_temp0';
   }
 
@@ -42345,10 +40577,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String docReadyFicheNote(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'Current stage · provisional',
-      'other': 'Current period · provisional',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'Current stage · provisional',
+        'other': 'Current period · provisional',
+      },
+    );
     return '$_temp0';
   }
 
@@ -42360,16 +40595,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String docStepWhen(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'For which stage?',
-      'other': 'For which period?',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'For which stage?',
+        'other': 'For which period?',
+      },
+    );
     return '$_temp0';
   }
 
   @override
-  String get docWhoPrizes =>
-      'Prizes are awarded for a level, a cycle or the school.';
+  String get docWhoPrizes => 'Prizes are awarded for a level, a cycle or the school.';
 
   @override
   String docWhoSchool(int count) {
@@ -42392,21 +40629,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String docWhenFiche(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'A summary sheet covers one stage.',
-      'other': 'A summary sheet covers one step: a period or a term.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'A summary sheet covers one stage.',
+        'other': 'A summary sheet covers one step: a period or a term.',
+      },
+    );
     return '$_temp0';
   }
 
   @override
   String docWhenEvolution(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape':
-          'The progress sheet covers every stage already open: nothing to choose here.',
-      'other':
-          'The progress sheet covers every period already open: nothing to choose here.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'The progress sheet covers every stage already open: nothing to choose here.',
+        'other': 'The progress sheet covers every period already open: nothing to choose here.',
+      },
+    );
     return '$_temp0';
   }
 
@@ -42438,46 +40679,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String get docKindBulletins => 'Report cards';
 
   @override
-  String get docKindBulletinsNote =>
-      'One page per student: marks by subject, total, rank, distinction.';
+  String get docKindBulletinsNote => 'One page per student: marks by subject, total, rank, distinction.';
 
   @override
   String get docKindFiche => 'Summary sheet';
 
   @override
-  String get docKindFicheNote =>
-      'A class’s marks for one step, student by student, subject by subject.';
+  String get docKindFicheNote => 'A class’s marks for one step, student by student, subject by subject.';
 
   @override
   String get docKindPalmares => 'Honours list';
 
   @override
-  String get docKindPalmaresNote =>
-      'The proclamation list, by distinction, one page per class.';
+  String get docKindPalmaresNote => 'The proclamation list, by distinction, one page per class.';
 
   @override
   String get docKindCotes => 'Mark sheet';
 
   @override
-  String get docKindCotesNote =>
-      'The official grid of marks, total and percentage.';
+  String get docKindCotesNote => 'The official grid of marks, total and percentage.';
 
   @override
   String get docKindClassement => 'Ranking';
 
   @override
-  String get docKindClassementNote =>
-      'Rank, average and distinction of every student.';
+  String get docKindClassementNote => 'Rank, average and distinction of every student.';
 
   @override
   String get docKindEvolution => 'Progress sheets';
 
   @override
   String docKindEvolutionNote(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'One page per student: percentages stage by stage.',
-      'other': 'One page per student: percentages period by period.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'One page per student: percentages stage by stage.',
+        'other': 'One page per student: percentages period by period.',
+      },
+    );
     return '$_temp0';
   }
 
@@ -42485,8 +40724,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get docKindPrix => 'Prizes';
 
   @override
-  String get docKindPrixNote =>
-      'Excellence and subject prizes, for a level, a cycle or the school.';
+  String get docKindPrixNote => 'Excellence and subject prizes, for a level, a cycle or the school.';
 
   @override
   String get docPreview => 'Preview';
@@ -42582,8 +40820,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          '$count classes are left out: other schedule, no course or no student.',
+      other: '$count classes are left out: other schedule, no course or no student.',
       one: '1 class is left out: other schedule, no course or no student.',
     );
     return '$_temp0';
@@ -42643,8 +40880,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get docRunningLost =>
-      'Connection lost: the generation continues on the server.';
+  String get docRunningLost => 'Connection lost: the generation continues on the server.';
 
   @override
   String get docDone => 'Ready · added to generated documents';
@@ -42671,15 +40907,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get docRetry => 'Try again';
 
   @override
-  String get docErrorOffline =>
-      'No connection: documents are generated online.';
+  String get docErrorOffline => 'No connection: documents are generated online.';
 
   @override
   String get docErrorForbidden => 'Your account cannot print this document.';
 
   @override
-  String get docErrorBusy =>
-      'Another generation is running in the school. Try again once it is done.';
+  String get docErrorBusy => 'Another generation is running in the school. Try again once it is done.';
 
   @override
   String get docErrorNoStudent => 'No student to print for this choice.';
@@ -42689,30 +40923,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String docErrorNotOffered(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape':
-          'This choice is not available for this document. Change the stage or the scope.',
-      'other':
-          'This choice is not available for this document. Change the period or the scope.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'This choice is not available for this document. Change the stage or the scope.',
+        'other': 'This choice is not available for this document. Change the period or the scope.',
+      },
+    );
     return '$_temp0';
   }
 
   @override
-  String get docErrorNotFound =>
-      'This choice no longer exists. Change the class or the student.';
+  String get docErrorNotFound => 'This choice no longer exists. Change the class or the student.';
 
   @override
-  String get docErrorInterrupted =>
-      'The generation was interrupted. Start it again.';
+  String get docErrorInterrupted => 'The generation was interrupted. Start it again.';
 
   @override
-  String get docErrorExpired =>
-      'This file is no longer kept: a provisional document is kept for 24 hours. Regenerate it.';
+  String get docErrorExpired => 'This file is no longer kept: a provisional document is kept for 24 hours. Regenerate it.';
 
   @override
-  String get docErrorOpenBusy =>
-      'The server is preparing another document. Try again in a moment.';
+  String get docErrorOpenBusy => 'The server is preparing another document. Try again in a moment.';
 
   @override
   String get docErrorAny => 'The document could not be prepared. Try again.';
@@ -42730,10 +40961,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String docSearch(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'Class, level, stage…',
-      'other': 'Class, level, period…',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'Class, level, stage…',
+        'other': 'Class, level, period…',
+      },
+    );
     return '$_temp0';
   }
 
@@ -42842,22 +41076,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String docOutdatedNote(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape':
-          'The stage was closed, or its results changed, since this generation. Regenerate this document to get the current version.',
-      'other':
-          'The period was closed, or its results changed, since this generation. Regenerate this document to get the current version.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'The stage was closed, or its results changed, since this generation. Regenerate this document to get the current version.',
+        'other': 'The period was closed, or its results changed, since this generation. Regenerate this document to get the current version.',
+      },
+    );
     return '$_temp0';
   }
 
   @override
-  String get docExpiredNote =>
-      'The file is no longer kept: a provisional document is kept for 24 hours.';
+  String get docExpiredNote => 'The file is no longer kept: a provisional document is kept for 24 hours.';
 
   @override
-  String get docScreenNote =>
-      'Printed from another screen: its file is not kept here.';
+  String get docScreenNote => 'Printed from another screen: its file is not kept here.';
 
   @override
   String get docRegenerate => 'Regenerate';
@@ -42884,20 +41117,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String docNothingNote(String unit) {
-    String _temp0 = intl.Intl.selectLogic(unit, {
-      'etape': 'Documents will be available once the first stage has started.',
-      'other': 'Documents will be available once the first period has started.',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      unit,
+      {
+        'etape': 'Documents will be available once the first stage has started.',
+        'other': 'Documents will be available once the first period has started.',
+      },
+    );
     return '$_temp0';
   }
 
   @override
-  String get docForbidden =>
-      'Your account cannot view result documents. Contact the management if you need them.';
+  String get docForbidden => 'Your account cannot view result documents. Contact the management if you need them.';
 
   @override
-  String get bulletinsPartial =>
-      'Sealing stopped before the end: some students do not have their report card yet.';
+  String get bulletinsPartial => 'Sealing stopped before the end: some students do not have their report card yet.';
 
   @override
   String bulletinsPartialCount(int count) {
@@ -42917,8 +41151,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bulletinsNextNotStarted => 'It has not started yet.';
 
   @override
-  String get bulletinsPrepNotStarted =>
-      'This stage has not started yet: there is nothing to seal for now.';
+  String get bulletinsPrepNotStarted => 'This stage has not started yet: there is nothing to seal for now.';
 
   @override
   String get bulletinsRowProvisional => 'Provisional';
@@ -42943,8 +41176,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bulletinsSealKeepNumbers =>
-      'the report cards **keep their number**, with a new date and a new QR code;';
+  String get bulletinsSealKeepNumbers => 'the report cards **keep their number**, with a new date and a new QR code;';
 
   @override
   String docRunningThis(String document) {
@@ -42962,12 +41194,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get docOtherFinished =>
-      'The other generation is finished: yours can start.';
+  String get docOtherFinished => 'The other generation is finished: yours can start.';
 
   @override
-  String get docRegenerateBusy =>
-      'A generation is already in progress. Regenerate this document once it is finished.';
+  String get docRegenerateBusy => 'A generation is already in progress. Regenerate this document once it is finished.';
 
   @override
   String get boutiquePosOvertitle => 'Shop · point of sale';
@@ -42976,14 +41206,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boutiquePosTitle => 'Point of sale';
 
   @override
-  String get boutiquePosSubtitle =>
-      'Pick the articles, attach each one to its student, collect cash. The receipt comes out right away.';
+  String get boutiquePosSubtitle => 'Pick the articles, attach each one to its student, collect cash. The receipt comes out right away.';
 
   @override
   String boutiquePosSaleMark(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMEEEEd(
-      localeName,
-    );
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMEEEEd(localeName);
     final String dateString = dateDateFormat.format(date);
 
     return 'Sale of $dateString · time set at checkout';
@@ -42991,9 +41218,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String boutiquePosSaleMarkBy(String cashier, DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMEEEEd(
-      localeName,
-    );
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMEEEEd(localeName);
     final String dateString = dateDateFormat.format(date);
 
     return 'Sale of $dateString · time set at checkout · $cashier';
@@ -43158,12 +41383,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boutiquePosChooseStudent => 'Choose the student';
 
   @override
-  String get boutiquePosChooseStudentPrice =>
-      'Choose the student (sets the price)';
+  String get boutiquePosChooseStudentPrice => 'Choose the student (sets the price)';
 
   @override
-  String get boutiquePosStudentLater =>
-      'You can also set it line by line in the cart.';
+  String get boutiquePosStudentLater => 'You can also set it line by line in the cart.';
 
   @override
   String boutiquePosTimesPrice(int n, String price, String total) {
@@ -43209,8 +41432,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boutiquePosClear => 'Clear';
 
   @override
-  String get boutiquePosCartHint =>
-      'Tap an article to add it.\nEach article is attached to its student.';
+  String get boutiquePosCartHint => 'Tap an article to add it.\nEach article is attached to its student.';
 
   @override
   String boutiquePosLinePrice(int n, String price) {
@@ -43256,8 +41478,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get boutiquePosLaterNote =>
-      ': the sale is paid now, the article is handed over at restocking. Tell the parent.';
+  String get boutiquePosLaterNote => ': the sale is paid now, the article is handed over at restocking. Tell the parent.';
 
   @override
   String get boutiquePosDollars => 'Dollars';
@@ -43284,8 +41505,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boutiquePosMissingDollars => 'the amount given in dollars';
 
   @override
-  String get boutiquePosDollarsCoverAll =>
-      'the dollars given cover the full price: choose “Dollars”';
+  String get boutiquePosDollarsCoverAll => 'the dollars given cover the full price: choose “Dollars”';
 
   @override
   String get boutiquePosClearTitle => 'Empty the cart?';
@@ -43299,12 +41519,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boutiquePosClearKeep => 'Keep the cart';
 
   @override
-  String get boutiquePosStudentMore =>
-      'More students match. Refine the name or pick a class.';
+  String get boutiquePosStudentMore => 'More students match. Refine the name or pick a class.';
 
   @override
-  String get boutiquePosTooSmall =>
-      'an amount large enough for francs (under 250 FC: take dollars)';
+  String get boutiquePosTooSmall => 'an amount large enough for francs (under 250 FC: take dollars)';
 
   @override
   String get boutiquePosNoRate => 'No rate entered for today';
@@ -43343,8 +41561,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boutiquePosWalkIn => 'Walk-in customer, no name';
 
   @override
-  String get boutiquePosPayerNote =>
-      'The receipt is in the payer\'s name; students are attached to each line.';
+  String get boutiquePosPayerNote => 'The receipt is in the payer\'s name; students are attached to each line.';
 
   @override
   String boutiquePosCollect(String amount) {
@@ -43380,19 +41597,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boutiquePosNoRight => 'Your account cannot collect a sale.';
 
   @override
-  String get boutiquePosAmountChanged =>
-      'The amount to collect has just changed. Check it before collecting.';
+  String get boutiquePosAmountChanged => 'The amount to collect has just changed. Check it before collecting.';
 
   @override
-  String get boutiquePosStudentHint =>
-      'The student\'s level sets the price of articles priced by level.';
+  String get boutiquePosStudentHint => 'The student\'s level sets the price of articles priced by level.';
 
   @override
   String get boutiquePosStudentSearch => 'Last, middle or first name, or class';
 
   @override
-  String get boutiquePosStudentStart =>
-      'Type at least two letters or pick a class.';
+  String get boutiquePosStudentStart => 'Type at least two letters or pick a class.';
 
   @override
   String get boutiquePosStudentNone => 'No student matches.';
@@ -43429,8 +41643,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get boutiquePosDoneLater =>
-      'The receipt is proof: the article is handed over at restocking, from Shop › Sales journal.';
+  String get boutiquePosDoneLater => 'The receipt is proof: the article is handed over at restocking, from Shop › Sales journal.';
 
   @override
   String get boutiquePosTicketPending => 'awaiting number';
@@ -43454,8 +41667,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shopDashOvertitle => 'Shop · dashboard';
 
   @override
-  String get shopDashIntro =>
-      'Uniforms, supplies, activities and paperwork: what comes in, what students are still owed and what is missing from stock.';
+  String get shopDashIntro => 'Uniforms, supplies, activities and paperwork: what comes in, what students are still owed and what is missing from stock.';
 
   @override
   String get shopDashNewSale => 'New sale';
@@ -43547,8 +41759,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shopDashTodoSubtitle => 'What needs action, most urgent first.';
 
   @override
-  String get shopDashTodoNone =>
-      'Nothing to do: everything is handed over, nothing is missing.';
+  String get shopDashTodoNone => 'Nothing to do: everything is handed over, nothing is missing.';
 
   @override
   String shopDashOverdueTitle(int count, String n) {
@@ -43562,8 +41773,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get shopDashOverdueBody =>
-      'The parent has paid; the item awaits restocking.';
+  String get shopDashOverdueBody => 'The parent has paid; the item awaits restocking.';
 
   @override
   String shopDashOutTitle(int count, String n) {
@@ -43613,8 +41823,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get shopDashAnomaliesBody =>
-      'Price, rate or quantity differing from what the server expected.';
+  String get shopDashAnomaliesBody => 'Price, rate or quantity differing from what the server expected.';
 
   @override
   String get shopDashRhythmTitle => 'Revenue rhythm';
@@ -43678,8 +41887,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shopDashEmptyTitle => 'No sale yet';
 
   @override
-  String get shopDashEmptyBody =>
-      'The shop has not collected anything yet. The first sale is made at the point of sale.';
+  String get shopDashEmptyBody => 'The shop has not collected anything yet. The first sale is made at the point of sale.';
 
   @override
   String shopDashEmptyPeriodTitle(String period) {
@@ -43687,23 +41895,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get shopDashEmptyPeriodBody =>
-      'The shop collected nothing in this period.';
+  String get shopDashEmptyPeriodBody => 'The shop collected nothing in this period.';
 
   @override
   String get shopDashOpenTill => 'Open the point of sale';
 
   @override
-  String get shopDashErrorNetwork =>
-      'The shop dashboard is read from the server. Check the connection and try again.';
+  String get shopDashErrorNetwork => 'The shop dashboard is read from the server. Check the connection and try again.';
 
   @override
-  String get shopDashErrorSession =>
-      'Your session has expired. Sign in again to see the shop.';
+  String get shopDashErrorSession => 'Your session has expired. Sign in again to see the shop.';
 
   @override
-  String get shopDashErrorForbidden =>
-      'Your account is not allowed to view the shop. Ask your school administrator for access.';
+  String get shopDashErrorForbidden => 'Your account is not allowed to view the shop. Ask your school administrator for access.';
 
   @override
   String shopDashOffline(String at) {
@@ -43722,12 +41926,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String shopJournalSubtitle(
-    String detail,
-    int count,
-    String n,
-    String amounts,
-  ) {
+  String shopJournalSubtitle(String detail, int count, String n, String amounts) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -43765,8 +41964,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get shopJournalSaveFailed =>
-      'The file could not be prepared. Try again.';
+  String get shopJournalSaveFailed => 'The file could not be prepared. Try again.';
 
   @override
   String shopJournalTooLarge(int lines, int cap) {
@@ -43878,10 +42076,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String shopJournalRange(String from, String to, String total, String view) {
-    String _temp0 = intl.Intl.selectLogic(view, {
-      'STUDENT': 'students',
-      'other': 'sales',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      view,
+      {
+        'STUDENT': 'students',
+        'other': 'sales',
+      },
+    );
     return '$from–$to of $total $_temp0';
   }
 
@@ -43889,8 +42090,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shopJournalEmpty => 'No matching sale';
 
   @override
-  String get shopJournalEmptyHint =>
-      'Change the status, a filter or the search.';
+  String get shopJournalEmptyHint => 'Change the status, a filter or the search.';
 
   @override
   String get shopJournalLoading => 'Loading the sales journal';
@@ -43944,12 +42144,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get shopSaleDeliverFailed =>
-      'The item could not be handed over. Try again.';
+  String get shopSaleDeliverFailed => 'The item could not be handed over. Try again.';
 
   @override
-  String get shopSaleDeliverAbsent =>
-      'This sale is not on this device yet: sync, then hand over the item.';
+  String get shopSaleDeliverAbsent => 'This sale is not on this device yet: sync, then hand over the item.';
 
   @override
   String get shopSalePayment => 'Payment';
@@ -43984,30 +42182,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shopSaleTicket => 'Slip';
 
   @override
-  String get shopSaleTicketAbsent =>
-      'The slip prints from the device that made the sale, once numbered. Open the A4 receipt.';
+  String get shopSaleTicketAbsent => 'The slip prints from the device that made the sale, once numbered. Open the A4 receipt.';
 
   @override
   String get shopSaleReceipt => 'A4 receipt';
 
   @override
-  String get shopSaleReceiptFailed =>
-      'The receipt could not be fetched. Try again online.';
+  String get shopSaleReceiptFailed => 'The receipt could not be fetched. Try again online.';
 
   @override
-  String get shopSaleCancelHint =>
-      'Only management can cancel a sale, on the same day, with a reason.';
+  String get shopSaleCancelHint => 'Only management can cancel a sale, on the same day, with a reason.';
 
   @override
   String get shopSaleCancelOffline => 'A sale cannot be cancelled offline.';
 
   @override
-  String get shopSaleCancelNotToday =>
-      'A sale can only be cancelled on the same day.';
+  String get shopSaleCancelNotToday => 'A sale can only be cancelled on the same day.';
 
   @override
-  String get shopSaleCancelCashClosed =>
-      'That day’s till is closed: the sale can no longer be cancelled.';
+  String get shopSaleCancelCashClosed => 'That day’s till is closed: the sale can no longer be cancelled.';
 
   @override
   String get shopSaleCancelAlready => 'This sale is already cancelled.';
@@ -44049,8 +42242,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shopSaleCancelDone => 'Sale cancelled';
 
   @override
-  String get shopSaleCancelFailed =>
-      'The sale could not be cancelled. Check the connection and try again.';
+  String get shopSaleCancelFailed => 'The sale could not be cancelled. Check the connection and try again.';
 
   @override
   String shopSaleCancelledBy(String date, String name) {
@@ -44064,14 +42256,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String shopSaleReason(String code) {
-    String _temp0 = intl.Intl.selectLogic(code, {
-      'WRONG_ARTICLE': 'Wrong item',
-      'WRONG_QUANTITY': 'Wrong quantity',
-      'WRONG_STUDENT': 'Wrong student',
-      'PAYER_WITHDREW': 'Parent changed their mind',
-      'DUPLICATE': 'Duplicate',
-      'other': 'Other reason',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      code,
+      {
+        'WRONG_ARTICLE': 'Wrong item',
+        'WRONG_QUANTITY': 'Wrong quantity',
+        'WRONG_STUDENT': 'Wrong student',
+        'PAYER_WITHDREW': 'Parent changed their mind',
+        'DUPLICATE': 'Duplicate',
+        'other': 'Other reason',
+      },
+    );
     return '$_temp0';
   }
 
@@ -44088,29 +42283,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String shopAnomalySource(String source) {
-    String _temp0 = intl.Intl.selectLogic(source, {
-      'SALE': 'Sale',
-      'DELIVERY': 'Handover',
-      'COUNT': 'Stock count',
-      'other': 'Shop',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      source,
+      {
+        'SALE': 'Sale',
+        'DELIVERY': 'Handover',
+        'COUNT': 'Stock count',
+        'other': 'Shop',
+      },
+    );
     return '$_temp0';
   }
 
   @override
   String shopAnomalyType(String type) {
-    String _temp0 = intl.Intl.selectLogic(type, {
-      'PRICE_DIVERGENCE': 'Price differs from the catalogue',
-      'CATALOG_UNRESOLVABLE': 'Price not found in the catalogue',
-      'RATE_DIVERGENCE': 'Rate differs from the school rate',
-      'TENDER_UNDECLARED': 'Amount received not declared',
-      'SOLD_AT_OUT_OF_YEAR': 'Date outside the school year',
-      'SIZE_UNKNOWN': 'Size unknown to stock',
-      'DELIVERED_BEYOND_DUE': 'Handed over beyond what was due',
-      'DELIVERED_AFTER_CANCELLATION': 'Handed over after cancellation',
-      'COUNT_DIFFERS_FROM_SERVER': 'Count differs from the server figure',
-      'other': 'Gap to check',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      type,
+      {
+        'PRICE_DIVERGENCE': 'Price differs from the catalogue',
+        'CATALOG_UNRESOLVABLE': 'Price not found in the catalogue',
+        'RATE_DIVERGENCE': 'Rate differs from the school rate',
+        'TENDER_UNDECLARED': 'Amount received not declared',
+        'SOLD_AT_OUT_OF_YEAR': 'Date outside the school year',
+        'SIZE_UNKNOWN': 'Size unknown to stock',
+        'DELIVERED_BEYOND_DUE': 'Handed over beyond what was due',
+        'DELIVERED_AFTER_CANCELLATION': 'Handed over after cancellation',
+        'COUNT_DIFFERS_FROM_SERVER': 'Count differs from the server figure',
+        'other': 'Gap to check',
+      },
+    );
     return '$_temp0';
   }
 
@@ -44124,8 +42325,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boutiqueStockTitle => 'Items and stock';
 
   @override
-  String get boutiqueStockSubtitle =>
-      'The catalog, its prices per level and the stock size by size. Each sale takes out the item handed over; each delivery and each count is written here.';
+  String get boutiqueStockSubtitle => 'The catalog, its prices per level and the stock size by size. Each sale takes out the item handed over; each delivery and each count is written here.';
 
   @override
   String get boutiqueStockLoading => 'Loading the catalog and the stock';
@@ -44146,12 +42346,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boutiqueStockActionPrices => 'Edit prices';
 
   @override
-  String get boutiqueStockNeedsNetwork =>
-      'Offline: this action needs a connection.';
+  String get boutiqueStockNeedsNetwork => 'Offline: this action needs a connection.';
 
   @override
-  String get boutiqueStockOfflineNote =>
-      'Offline. Deliveries and counts are kept and will be sent when the network returns. Prices and items cannot be edited.';
+  String get boutiqueStockOfflineNote => 'Offline. Deliveries and counts are kept and will be sent when the network returns. Prices and items cannot be edited.';
 
   @override
   String get boutiqueStockCatalogPreparing => 'Preparing…';
@@ -44279,16 +42477,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boutiqueStockUntracked => 'Not tracked';
 
   @override
-  String get boutiqueStockUntrackedNote =>
-      'Not tracked: sold without leaving stock.';
+  String get boutiqueStockUntrackedNote => 'Not tracked: sold without leaving stock.';
 
   @override
-  String get boutiqueStockUntrackedActe =>
-      'Not tracked: an administrative document, sold without leaving stock.';
+  String get boutiqueStockUntrackedActe => 'Not tracked: an administrative document, sold without leaving stock.';
 
   @override
-  String get boutiqueStockUntrackedActivity =>
-      'Not tracked: an activity, sold without leaving stock.';
+  String get boutiqueStockUntrackedActivity => 'Not tracked: an activity, sold without leaving stock.';
 
   @override
   String boutiqueStockAvailableWord(int count) {
@@ -44304,8 +42499,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boutiqueStockNeverCounted => 'Not counted yet';
 
   @override
-  String get boutiqueStockNeverCountedNote =>
-      'Sold without stock control until it is received or counted.';
+  String get boutiqueStockNeverCountedNote => 'Sold without stock control until it is received or counted.';
 
   @override
   String get boutiqueStockRetired => 'Withdrawn from sale';
@@ -44350,26 +42544,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boutiqueStockEmptyTitle => 'No item in the catalog';
 
   @override
-  String get boutiqueStockEmptyMessage =>
-      'Add a first item, then record its delivery to open the stock.';
+  String get boutiqueStockEmptyMessage => 'Add a first item, then record its delivery to open the stock.';
 
   @override
-  String get boutiqueStockEmptyReadOnly =>
-      'Management has not added any item for this year yet.';
+  String get boutiqueStockEmptyReadOnly => 'Management has not added any item for this year yet.';
 
   @override
   String get boutiqueStockNoMatchTitle => 'No item matches';
 
   @override
-  String get boutiqueStockNoMatchMessage =>
-      'Check the spelling or change the family.';
+  String get boutiqueStockNoMatchMessage => 'Check the spelling or change the family.';
 
   @override
   String get boutiqueStockNothingTitle => 'Nothing to report here';
 
   @override
-  String get boutiqueStockNothingMessage =>
-      'No item in this selection is affected.';
+  String get boutiqueStockNothingMessage => 'No item in this selection is affected.';
 
   @override
   String get boutiqueStockShowAll => 'Show all';
@@ -44432,8 +42622,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boutiqueStockPopinOvertitle => 'Items and stock';
 
   @override
-  String get boutiqueStockReceptionIntro =>
-      'What comes from the supplier, size by size. Items \"to hand over\" can then be handed over.';
+  String get boutiqueStockReceptionIntro => 'What comes from the supplier, size by size. Items \"to hand over\" can then be handed over.';
 
   @override
   String get boutiqueStockChooseArticle => 'Choose an item…';
@@ -44485,12 +42674,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boutiqueStockReceptionDone => 'Delivery recorded';
 
   @override
-  String get boutiqueStockInventoryIntro =>
-      'Count what is on the shelf and compare it with the expected stock (received, minus handed over). Every gap needs a reason.';
+  String get boutiqueStockInventoryIntro => 'Count what is on the shelf and compare it with the expected stock (received, minus handed over). Every gap needs a reason.';
 
   @override
-  String get boutiqueStockOpeningIntro =>
-      'First count: what you enter becomes the opening stock. Count every size, including 0.';
+  String get boutiqueStockOpeningIntro => 'First count: what you enter becomes the opening stock. Count every size, including 0.';
 
   @override
   String get boutiqueStockCountedArticle => 'Item counted';
@@ -44526,12 +42713,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boutiqueStockReasonUnsold => 'Handed over without a recorded sale';
 
   @override
-  String get boutiqueStockGapDirection =>
-      'Only management can record a gap. Count again, or ask them to confirm this count.';
+  String get boutiqueStockGapDirection => 'Only management can record a gap. Count again, or ask them to confirm this count.';
 
   @override
-  String get boutiqueStockOpeningDirection =>
-      'This item was never counted. Only management sets the opening stock.';
+  String get boutiqueStockOpeningDirection => 'This item was never counted. Only management sets the opening stock.';
 
   @override
   String get boutiqueStockInventorySave => 'Confirm the count';
@@ -44549,8 +42734,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boutiqueStockQueuedSub => 'Will be sent when the network returns';
 
   @override
-  String get boutiqueStockGestureFailed =>
-      'This action could not be kept on the tablet. Try again.';
+  String get boutiqueStockGestureFailed => 'This action could not be kept on the tablet. Try again.';
 
   @override
   String boutiqueStockSheetOvertitle(String family) {
@@ -44599,8 +42783,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boutiqueStockSheetReserved => 'reserved';
 
   @override
-  String get boutiqueStockSheetNoReceived =>
-      'Total received and sales need a connection.';
+  String get boutiqueStockSheetNoReceived => 'Total received and sales need a connection.';
 
   @override
   String get boutiqueStockSheetLocked => 'Edit the item: management';
@@ -44617,12 +42800,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get boutiqueStockEditorNewIntro =>
-      'The price always comes from the grid: the till never types it.';
+  String get boutiqueStockEditorNewIntro => 'The price always comes from the grid: the till never types it.';
 
   @override
-  String get boutiqueStockEditorEditIntro =>
-      'Past sales keep their price, frozen at the time of sale.';
+  String get boutiqueStockEditorEditIntro => 'Past sales keep their price, frozen at the time of sale.';
 
   @override
   String get boutiqueStockLabel => 'Name';
@@ -44692,20 +42873,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boutiqueStockThreshold => 'Alert threshold';
 
   @override
-  String get boutiqueStockSettingsLocked =>
-      'Stock was already received or counted: tracking and sizes no longer change, to keep the accounts right.';
+  String get boutiqueStockSettingsLocked => 'Stock was already received or counted: tracking and sizes no longer change, to keep the accounts right.';
 
   @override
-  String get boutiqueStockThresholdHint =>
-      'At this number or below, the item shows as \"low stock\".';
+  String get boutiqueStockThresholdHint => 'At this number or below, the item shows as \"low stock\".';
 
   @override
-  String get boutiqueStockSettingsShared =>
-      'These settings apply to every year of this item.';
+  String get boutiqueStockSettingsShared => 'These settings apply to every year of this item.';
 
   @override
-  String get boutiqueStockQuantitiesElsewhere =>
-      'Quantities are not edited here: they change through a delivery or a count.';
+  String get boutiqueStockQuantitiesElsewhere => 'Quantities are not edited here: they change through a delivery or a count.';
 
   @override
   String get boutiqueStockRetire => 'Withdraw from sale';
@@ -44743,19 +42920,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boutiqueStockRestoredDone => 'Item back on sale';
 
   @override
-  String get boutiqueStockGridRead =>
-      'Read only: only management edits prices. Prices apply automatically at the till according to the student\'s level.';
+  String get boutiqueStockGridRead => 'Read only: only management edits prices. Prices apply automatically at the till according to the student\'s level.';
 
   @override
-  String get boutiqueStockGridReadDirection =>
-      'Prices apply automatically at the till according to the student\'s level.';
+  String get boutiqueStockGridReadDirection => 'Prices apply automatically at the till according to the student\'s level.';
 
   @override
   String get boutiqueStockGridEditing => 'Editing prices.';
 
   @override
-  String get boutiqueStockGridEditingHint =>
-      'Type the new price in the cell; Enter goes down to the next level, Tab moves to the next item. Nothing is saved before you check.';
+  String get boutiqueStockGridEditingHint => 'Type the new price in the cell; Enter goes down to the next level, Tab moves to the next item. Nothing is saved before you check.';
 
   @override
   String boutiqueStockGridCycleMeta(int levels, int articles) {
@@ -44783,8 +42957,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get boutiqueStockGridNone =>
-      'No item on sale: the grid opens with the first item.';
+  String get boutiqueStockGridNone => 'No item on sale: the grid opens with the first item.';
 
   @override
   String get boutiqueStockShortcut => 'Shortcut';
@@ -44828,8 +43001,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boutiqueStockReviewAll => 'All levels';
 
   @override
-  String get boutiqueStockReviewStale =>
-      'Another device changed these prices meanwhile. Here is their current value: check, then save.';
+  String get boutiqueStockReviewStale => 'Another device changed these prices meanwhile. Here is their current value: check, then save.';
 
   @override
   String get boutiqueStockBack => 'Back to the grid';
@@ -44883,8 +43055,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boutiqueStockMovementsTitle => 'Stock movements';
 
   @override
-  String get boutiqueStockMovementsSubtitle =>
-      'Deliveries, counts, item and price changes. Outgoing stock is hand-overs, shown in the sales journal.';
+  String get boutiqueStockMovementsSubtitle => 'Deliveries, counts, item and price changes. Outgoing stock is hand-overs, shown in the sales journal.';
 
   @override
   String boutiqueStockMovementsCount(int count) {
@@ -44904,8 +43075,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boutiqueStockMovementsEmptyTitle => 'No movement this year';
 
   @override
-  String get boutiqueStockMovementsEmptyMessage =>
-      'The first delivery or count will be written here.';
+  String get boutiqueStockMovementsEmptyMessage => 'The first delivery or count will be written here.';
 
   @override
   String get boutiqueStockKindReception => 'Delivery';
@@ -44943,8 +43113,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boutiqueStockAgeUnit => '(years)';
 
   @override
-  String get boutiqueStockAnomaly =>
-      'Count to check: the stock had moved meanwhile.';
+  String get boutiqueStockAnomaly => 'Count to check: the stock had moved meanwhile.';
 
   @override
   String boutiqueStockLocalPending(int count) {
@@ -44969,16 +43138,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get boutiqueStockLocalRefusedHint =>
-      'The stock shown does not include them. Repeat the action once the cause is fixed.';
+  String get boutiqueStockLocalRefusedHint => 'The stock shown does not include them. Repeat the action once the cause is fixed.';
 
   @override
-  String get boutiqueStockRefOpeningRequired =>
-      'a first count by management is needed';
+  String get boutiqueStockRefOpeningRequired => 'a first count by management is needed';
 
   @override
-  String get boutiqueStockRefAlreadyOpened =>
-      'the opening stock was already set';
+  String get boutiqueStockRefAlreadyOpened => 'the opening stock was already set';
 
   @override
   String get boutiqueStockRefReason => 'the reason for the gap was missing';
@@ -44993,27 +43159,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boutiqueStockRefForbidden => 'the gap needs management';
 
   @override
-  String get boutiqueStockRefUnknownArticle =>
-      'this item no longer exists on the server';
+  String get boutiqueStockRefUnknownArticle => 'this item no longer exists on the server';
 
   @override
   String get boutiqueStockRefOther => 'the server did not accept it';
 
   @override
-  String get boutiqueStockErrNetwork =>
-      'The server did not answer. Your entry is kept: try again.';
+  String get boutiqueStockErrNetwork => 'The server did not answer. Your entry is kept: try again.';
 
   @override
-  String get boutiqueStockErrSession =>
-      'Your session expired. Sign in again: your entry stays here while the window is open.';
+  String get boutiqueStockErrSession => 'Your session expired. Sign in again: your entry stays here while the window is open.';
 
   @override
-  String get boutiqueStockErrForbidden =>
-      'Your account does not have this right. Ask management.';
+  String get boutiqueStockErrForbidden => 'Your account does not have this right. Ask management.';
 
   @override
-  String get boutiqueStockErrServer =>
-      'The server could not save. Your entry is kept: try again.';
+  String get boutiqueStockErrServer => 'The server could not save. Your entry is kept: try again.';
 
   @override
   String boutiqueStockErrIncident(String code) {
@@ -45021,24 +43182,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get boutiqueStockErrCodeTaken =>
-      'This code is already used by another item.';
+  String get boutiqueStockErrCodeTaken => 'This code is already used by another item.';
 
   @override
-  String get boutiqueStockErrLocked =>
-      'Stock was received or counted: tracking and sizes no longer change.';
+  String get boutiqueStockErrLocked => 'Stock was received or counted: tracking and sizes no longer change.';
 
   @override
-  String get boutiqueStockErrInvalid =>
-      'The server refused these values. Check the code, prices and sizes.';
+  String get boutiqueStockErrInvalid => 'The server refused these values. Check the code, prices and sizes.';
 
   @override
-  String get boutiqueStockErrBusy =>
-      'Another document is being prepared. Try again in a moment.';
+  String get boutiqueStockErrBusy => 'Another document is being prepared. Try again in a moment.';
 
   @override
-  String get boutiqueStockErrCatalog =>
-      'The catalog could not be prepared. Try again.';
+  String get boutiqueStockErrCatalog => 'The catalog could not be prepared. Try again.';
 
   @override
   String get boutiqueStockRetry => 'Try again';
@@ -45050,8 +43206,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boutiqueStockNetworkTitle => 'No connection';
 
   @override
-  String get boutiqueStockNetworkMessage =>
-      'This list comes from the server. Check the network, then try again.';
+  String get boutiqueStockNetworkMessage => 'This list comes from the server. Check the network, then try again.';
 
   @override
   String get boutiqueStockSessionTitle => 'Session expired';
@@ -45063,15 +43218,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get boutiqueStockForbiddenTitle => 'Access denied';
 
   @override
-  String get boutiqueStockForbiddenMessage =>
-      'Your account cannot view items and stock. Contact the administrator.';
+  String get boutiqueStockForbiddenMessage => 'Your account cannot view items and stock. Contact the administrator.';
 
   @override
   String get boutiqueStockServerTitle => 'The stock could not be read';
 
   @override
-  String get boutiqueStockServerMessage =>
-      'Something went wrong. Try again; if it returns, give the code to the administrator.';
+  String get boutiqueStockServerMessage => 'Something went wrong. Try again; if it returns, give the code to the administrator.';
 
   @override
   String shopDashShare(int n) {
@@ -45085,8 +43238,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depRegTitle => 'Expense register';
 
   @override
-  String get depRegSubtitle =>
-      'Every expense, requested or declared by the cashier: find them by period, follow the decision and the visa.';
+  String get depRegSubtitle => 'Every expense, requested or declared by the cashier: find them by period, follow the decision and the visa.';
 
   @override
   String get depRegPeriodA11y => 'Register period';
@@ -45417,8 +43569,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depPayReason => 'Why (required, recorded in the thread)';
 
   @override
-  String get depPayReasonHint =>
-      'E.g. management deposit on its way, evening count not entered yet…';
+  String get depPayReasonHint => 'E.g. management deposit on its way, evening count not entered yet…';
 
   @override
   String get depPayReasonRequired => 'A reason is required.';
@@ -45430,8 +43581,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depPayInvoice => 'Invoice (optional)';
 
   @override
-  String get depPayInvoiceHint =>
-      'If the supplier gave one, attach it: it lets you check the expense later.';
+  String get depPayInvoiceHint => 'If the supplier gave one, attach it: it lets you check the expense later.';
 
   @override
   String get depPayInvoiceAdd => 'Add the photo';
@@ -45445,12 +43595,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get depPaySlipPending =>
-      'Payment voucher: its number will come with the next sync.';
+  String get depPaySlipPending => 'Payment voucher: its number will come with the next sync.';
 
   @override
-  String get depPaySlipSign =>
-      'Have the payee sign it when you hand over the money.';
+  String get depPaySlipSign => 'Have the payee sign it when you hand over the money.';
 
   @override
   String get depPayConfirm => 'Record the payment';
@@ -45459,8 +43607,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depPayAdvance => 'Salary deduction';
 
   @override
-  String get depAttachFailed =>
-      'The document could not be attached. Add it from the expense sheet.';
+  String get depAttachFailed => 'The document could not be attached. Add it from the expense sheet.';
 
   @override
   String depSheetRequest(String number, String type) {
@@ -45530,8 +43677,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depSheetSlipPending => 'Payment voucher: number to come';
 
   @override
-  String get depSheetSlipPendingHint =>
-      'The server assigns it at the next sync.';
+  String get depSheetSlipPendingHint => 'The server assigns it at the next sync.';
 
   @override
   String get depSheetSlipWaiting => 'Awaiting approval';
@@ -45560,8 +43706,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depSheetSlipSigned => 'Signed by the payee on handover.';
 
   @override
-  String get depSheetSlipKept =>
-      'The number stays on record: a voucher is never deleted.';
+  String get depSheetSlipKept => 'The number stays on record: a voucher is never deleted.';
 
   @override
   String get depSheetSlipPrint => 'Print';
@@ -45570,15 +43715,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depSheetSlipTitle => 'Payment voucher';
 
   @override
-  String get depSheetSlipFailed =>
-      'The voucher could not be opened. Try again.';
+  String get depSheetSlipFailed => 'The voucher could not be opened. Try again.';
 
   @override
   String get depSheetNoFile => 'No attachment';
 
   @override
-  String get depSheetNoFileHint =>
-      'Optional: it can be attached on request or payment.';
+  String get depSheetNoFileHint => 'Optional: it can be attached on request or payment.';
 
   @override
   String get depSheetFileSupporting => 'Quote or invoice attached';
@@ -45593,8 +43736,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depSheetFileOpen => 'View';
 
   @override
-  String get depSheetFileFailed =>
-      'The document could not be opened. Try again online.';
+  String get depSheetFileFailed => 'The document could not be opened. Try again online.';
 
   @override
   String get depSheetAddQuote => 'Attach a quote';
@@ -45634,48 +43776,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depFormDeclareTitle => 'Declare an expense already paid';
 
   @override
-  String get depFormRequestHint =>
-      'What the school has to pay out: a title, a type, an amount. The request will wait for approval.';
+  String get depFormRequestHint => 'What the school has to pay out: a title, a type, an amount. The request will wait for approval.';
 
   @override
-  String get depFormDeclareHint =>
-      'The money is already out: the expense will be recorded as paid, then endorsed by management.';
+  String get depFormDeclareHint => 'The money is already out: the expense will be recorded as paid, then endorsed by management.';
 
   @override
-  String get depFormAuthorize =>
-      'Management decides before the money goes out.';
+  String get depFormAuthorize => 'Management decides before the money goes out.';
 
   @override
-  String get depFormPaid =>
-      'The money went out with management\'s approval: they will endorse it.';
+  String get depFormPaid => 'The money went out with management\'s approval: they will endorse it.';
 
   @override
   String get depFormSupporting => 'Supporting document';
 
   @override
-  String get depFormSupportingHint =>
-      'Optional: a quote or an invoice helps management decide.';
+  String get depFormSupportingHint => 'Optional: a quote or an invoice helps management decide.';
 
   @override
   String get depFormAttach => 'Attach';
 
   @override
-  String get depFormVoucherHint =>
-      'Required: management endorses the expense from this photo.';
+  String get depFormVoucherHint => 'Required: management endorses the expense from this photo.';
 
   @override
   String get depFormJustification => 'Justification for management';
 
   @override
-  String get depFormJustificationHint =>
-      'Why this expense, by when, quote or invoice reference…';
+  String get depFormJustificationHint => 'Why this expense, by when, quote or invoice reference…';
 
   @override
   String get depFormPrecision => 'Specify this miscellaneous expense';
 
   @override
-  String get depFormPrecisionRequired =>
-      '\"Miscellaneous\" needs details: what is it for?';
+  String get depFormPrecisionRequired => '\"Miscellaneous\" needs details: what is it for?';
 
   @override
   String get depFormFamily => 'Family';
@@ -45690,8 +43824,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depFormFundingPaid => 'Where the money came from';
 
   @override
-  String get depFormTitleRequired =>
-      'A title is needed to find the request again.';
+  String get depFormTitleRequired => 'A title is needed to find the request again.';
 
   @override
   String get depFormAmountRequired => 'Enter the amount requested.';
@@ -45700,8 +43833,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depFormAmountPaidRequired => 'Enter the amount paid out.';
 
   @override
-  String get depFormDeposit =>
-      'A bank deposit always leaves from the cash register. It is not counted in any expense total.';
+  String get depFormDeposit => 'A bank deposit always leaves from the cash register. It is not counted in any expense total.';
 
   @override
   String get depFormSubmit => 'Submit the request';
@@ -45729,12 +43861,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depValTitle => 'Approvals';
 
   @override
-  String get depValSubtitleRequests =>
-      'Requests to decide, oldest first: approve, or refuse with a reason.';
+  String get depValSubtitleRequests => 'Requests to decide, oldest first: approve, or refuse with a reason.';
 
   @override
-  String get depValSubtitleVisa =>
-      'Expenses already paid by the cash desk with management\'s agreement: management signs them off, or flags them with a reason.';
+  String get depValSubtitleVisa => 'Expenses already paid by the cash desk with management\'s agreement: management signs them off, or flags them with a reason.';
 
   @override
   String get depValTabRequests => 'Requests';
@@ -45907,8 +44037,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get depValVisaReadOnly =>
-      'Only management signs off or flags a declaration.';
+  String get depValVisaReadOnly => 'Only management signs off or flags a declaration.';
 
   @override
   String depValBatchReason(int count) {
@@ -45987,8 +44116,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depValFlagSupplier => 'Supplier to check';
 
   @override
-  String get depValFlagMissing =>
-      'Say what is wrong: the cashier will see it in the thread.';
+  String get depValFlagMissing => 'Say what is wrong: the cashier will see it in the thread.';
 
   @override
   String get depValFlagConfirm => 'Flag the expense';
@@ -46008,8 +44136,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depValEmptyVisa => 'Everything is signed off';
 
   @override
-  String get depValEmptyVisaHint =>
-      'No expense declared by the cash desk is waiting to be signed off.';
+  String get depValEmptyVisaHint => 'No expense declared by the cash desk is waiting to be signed off.';
 
   @override
   String get depValEmptyFlagged => 'No flagged declaration';
@@ -46063,16 +44190,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depSalTitle => 'Salaries to pay out';
 
   @override
-  String get depSalSubOrders =>
-      'One order per validated payroll: each staff member receives their net pay, in one or more payments, until settled.';
+  String get depSalSubOrders => 'One order per validated payroll: each staff member receives their net pay, in one or more payments, until settled.';
 
   @override
-  String get depSalSubFlows =>
-      'Everything paid out for salaries and advances, by channel: cash from the till, mobile money, bank transfer.';
+  String get depSalSubFlows => 'Everything paid out for salaries and advances, by channel: cash from the till, mobile money, bank transfer.';
 
   @override
-  String get depSalSubAdvances =>
-      'What payroll takes out of the till, and the reconciliation of each month.';
+  String get depSalSubAdvances => 'What payroll takes out of the till, and the reconciliation of each month.';
 
   @override
   String get depSalLedger => 'Payroll book';
@@ -46260,15 +44384,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depSalOpenOrder => 'Open the order';
 
   @override
-  String get depSalFooter =>
-      'Amounts come from the payroll book and cannot be changed here: corrections go through returning the payroll, before validation.';
+  String get depSalFooter => 'Amounts come from the payroll book and cannot be changed here: corrections go through returning the payroll, before validation.';
 
   @override
   String get depSalEmptyOrders => 'No payment order';
 
   @override
-  String get depSalEmptyOrdersHint =>
-      'An order is created when management validates the payroll book in HR · Payroll.';
+  String get depSalEmptyOrdersHint => 'An order is created when management validates the payroll book in HR · Payroll.';
 
   @override
   String get depSalOpenPayroll => 'Open payroll';
@@ -46278,10 +44400,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other:
-          '$n payments refused by the server: the money is out, they must be settled in the payroll book.',
-      one:
-          '1 payment refused by the server: the money is out, it must be settled in the payroll book.',
+      other: '$n payments refused by the server: the money is out, they must be settled in the payroll book.',
+      one: '1 payment refused by the server: the money is out, it must be settled in the payroll book.',
     );
     return '$_temp0';
   }
@@ -46303,8 +44423,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get depSalOrderIndicative =>
-      'The payroll book is not validated yet: indicative amounts, nothing to pay out.';
+  String get depSalOrderIndicative => 'The payroll book is not validated yet: indicative amounts, nothing to pay out.';
 
   @override
   String depSalOrderPaid(String amount) {
@@ -46346,18 +44465,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depSalBatch => 'Pay as a batch';
 
   @override
-  String get depSalBatchHint =>
-      'one reference for everyone on the same channel · never in cash';
+  String get depSalBatchHint => 'one reference for everyone on the same channel · never in cash';
 
   @override
   String depSalBatchWho(int n, String amount, String names) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other:
-          '$n staff members will receive their decided share of the month, $amount: $names',
-      one:
-          '1 staff member will receive their decided share of the month, $amount: $names',
+      other: '$n staff members will receive their decided share of the month, $amount: $names',
+      one: '1 staff member will receive their decided share of the month, $amount: $names',
     );
     return '$_temp0';
   }
@@ -46368,12 +44484,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get depSalBatchRefMobile =>
-      'Batch reference at the operator (e.g. MP2611-8842)';
+  String get depSalBatchRefMobile => 'Batch reference at the operator (e.g. MP2611-8842)';
 
   @override
-  String get depSalBatchRefBank =>
-      'Grouped transfer reference (e.g. VIR-2611-04)';
+  String get depSalBatchRefBank => 'Grouped transfer reference (e.g. VIR-2611-04)';
 
   @override
   String get depSalBatchPay => 'Pay the batch';
@@ -46430,8 +44544,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get depSalPayHistoryNone =>
-      'Nothing paid for this month: the salary is fully due.';
+  String get depSalPayHistoryNone => 'Nothing paid for this month: the salary is fully due.';
 
   @override
   String get depSalPayNew => 'New payment';
@@ -46562,8 +44675,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depSalProofCashSalary => 'Out of the till · signed for';
 
   @override
-  String get depSalProofCashAdvance =>
-      'Out of the till · advance receipt signed';
+  String get depSalProofCashAdvance => 'Out of the till · advance receipt signed';
 
   @override
   String get depSalProofOutside => 'Not from the till';
@@ -46572,8 +44684,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depSalEmptyFlows => 'No payout';
 
   @override
-  String get depSalEmptyFlowsHint =>
-      'Nothing was paid for salaries or advances in this period, with these filters.';
+  String get depSalEmptyFlowsHint => 'Nothing was paid for salaries or advances in this period, with these filters.';
 
   @override
   String get depSalClearFilters => 'Clear the filters';
@@ -46631,8 +44742,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get depSalCashHint =>
-      'What salaries and advances actually take out of the school till today.';
+  String get depSalCashHint => 'What salaries and advances actually take out of the school till today.';
 
   @override
   String get depSalCashSalaries => 'Salaries in cash';
@@ -46656,15 +44766,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depSalCashRepayLead => 'Advance repayment: 0 in the till.';
 
   @override
-  String get depSalCashRepay =>
-      'An advance leaves on the day it is granted; its repayment is withheld from pay and reduces the net. Counting it as income too would distort the till.';
+  String get depSalCashRepay => 'An advance leaves on the day it is granted; its repayment is withheld from pay and reduces the net. Counting it as income too would distort the till.';
 
   @override
   String get depSalRecTitle => 'Reconciliation by month';
 
   @override
-  String get depSalRecHint =>
-      'Gross − advances − other deductions = net ordered; whatever is not paid out is a balance, never a silent gap.';
+  String get depSalRecHint => 'Gross − advances − other deductions = net ordered; whatever is not paid out is a balance, never a silent gap.';
 
   @override
   String get depSalRecDone => 'Reconciled';
@@ -46696,8 +44804,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depSalAdvTitle => 'Advances flow';
 
   @override
-  String get depSalAdvHint =>
-      'Each advance: paid out on the day it is granted, then withheld from validated payrolls. The balance is what remains to withhold.';
+  String get depSalAdvHint => 'Each advance: paid out on the day it is granted, then withheld from validated payrolls. The balance is what remains to withhold.';
 
   @override
   String depSalAdvOut(String reason, String date, String mode) {
@@ -46722,8 +44829,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depSalAdvEmpty => 'No advance';
 
   @override
-  String get depSalAdvEmptyHint =>
-      'An advance granted to a staff member will appear here until its last deduction.';
+  String get depSalAdvEmptyHint => 'An advance granted to a staff member will appear here until its last deduction.';
 
   @override
   String get subMenuExpenseSalaries => 'Salary expenses';
@@ -46848,12 +44954,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depTdbTodo => 'To handle';
 
   @override
-  String get depTdbTodoHint =>
-      'What awaits an action: a decision, a payment, a check.';
+  String get depTdbTodoHint => 'What awaits an action: a decision, a payment, a check.';
 
   @override
-  String get depTdbTodoNone =>
-      'Nothing is waiting: requests are decided and approved expenses are paid.';
+  String get depTdbTodoNone => 'Nothing is waiting: requests are decided and approved expenses are paid.';
 
   @override
   String depTdbPendingLate(int count) {
@@ -46960,8 +45064,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get depTdbNoFundsBody =>
-      'The source went below zero: check the count and the planned top-up.';
+  String get depTdbNoFundsBody => 'The source went below zero: check the count and the planned top-up.';
 
   @override
   String depTdbSelfApproved(int count) {
@@ -47021,19 +45124,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depTdbEvolution => 'Expense trend';
 
   @override
-  String get depTdbEvolutionYear =>
-      'Month by month · paid out, committed on top, previous year dashed';
+  String get depTdbEvolutionYear => 'Month by month · paid out, committed on top, previous year dashed';
 
   @override
   String get depTdbEvolutionDays => 'Day by day · paid out, committed on top';
 
   @override
-  String get depTdbEvolutionWeeks =>
-      'In seven-day blocks · paid out, committed on top';
+  String get depTdbEvolutionWeeks => 'In seven-day blocks · paid out, committed on top';
 
   @override
-  String get depTdbEvolutionCumul =>
-      'Cumulated running costs against the previous year · gap at the same date';
+  String get depTdbEvolutionCumul => 'Cumulated running costs against the previous year · gap at the same date';
 
   @override
   String get depTdbMonthly => 'By month';
@@ -47097,12 +45197,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depTdbTipOpen => 'Tap to see the payments';
 
   @override
-  String get depTdbNote =>
-      'Paid-out amounts are counted on the payment day, not the cash-desk day: a payment on a Sunday or after closing may differ by one day from cash reports.';
+  String get depTdbNote => 'Paid-out amounts are counted on the payment day, not the cash-desk day: a payment on a Sunday or after closing may differ by one day from cash reports.';
 
   @override
-  String get depTdbNotePayroll =>
-      'The previous year\'s payroll is not in the history: the comparison covers running costs only.';
+  String get depTdbNotePayroll => 'The previous year\'s payroll is not in the history: the comparison covers running costs only.';
 
   @override
   String depTdbFamilies(String currency) {
@@ -47110,12 +45208,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get depTdbFamiliesHint =>
-      'SYSCOHADA expense families · open a family for its items, tap an item to open it';
+  String get depTdbFamiliesHint => 'SYSCOHADA expense families · open a family for its items, tap an item to open it';
 
   @override
-  String get depTdbFamiliesHintSalaries =>
-      'SYSCOHADA expense families, salaries included · open a family for its items, tap an item to open it';
+  String get depTdbFamiliesHintSalaries => 'SYSCOHADA expense families, salaries included · open a family for its items, tap an item to open it';
 
   @override
   String depTdbAccounts(String accounts) {
@@ -47141,8 +45237,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depTdbSources => 'By source of funds';
 
   @override
-  String get depTdbSourcesHint =>
-      'Where the money came from: the cash desk, the bank or the mobile money account';
+  String get depTdbSourcesHint => 'Where the money came from: the cash desk, the bank or the mobile money account';
 
   @override
   String get depTdbSourceDistinct => 'separate from the cash desk';
@@ -47207,8 +45302,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depTdbEmpty => 'No expense recorded';
 
   @override
-  String get depTdbEmptyHint =>
-      'No running costs or salaries paid so far. Payments will appear here from the first one.';
+  String get depTdbEmptyHint => 'No running costs or salaries paid so far. Payments will appear here from the first one.';
 
   @override
   String get depTdbNewRequest => 'New request';
@@ -47244,12 +45338,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get depRegOffline =>
-      'Offline: requests and declarations are saved here and will be sent when the network returns. Decisions and endorsements need it.';
+  String get depRegOffline => 'Offline: requests and declarations are saved here and will be sent when the network returns. Decisions and endorsements need it.';
 
   @override
-  String get depValOffline =>
-      'Offline: these queues are the device\'s copy. Deciding, endorsing and flagging need the network.';
+  String get depValOffline => 'Offline: these queues are the device\'s copy. Deciding, endorsing and flagging need the network.';
 
   @override
   String get depSheetAdvanceKind => 'Type';
@@ -47299,12 +45391,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get depTdbTapBar =>
-      'Tap a bar to read its details, then tap again to see its payments.';
+  String get depTdbTapBar => 'Tap a bar to read its details, then tap again to see its payments.';
 
   @override
-  String get depSalOffline =>
-      'Offline: the orders are those on this device. A payment is saved here and will be sent once the network is back.';
+  String get depSalOffline => 'Offline: the orders are those on this device. A payment is saved here and will be sent once the network is back.';
 
   @override
   String depSalEmptyFlowsFor(String period) {
@@ -47336,8 +45426,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depRecSwitch => 'Recurring expense';
 
   @override
-  String get depRecSwitchHint =>
-      'It comes back on a fixed date. The app reminds you ten days ahead; nothing is paid on its own.';
+  String get depRecSwitchHint => 'It comes back on a fixed date. The app reminds you ten days ahead; nothing is paid on its own.';
 
   @override
   String get depRecMonthly => 'Every month';
@@ -47397,8 +45486,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get depRecDueHint =>
-      'It is due soon: the request is pre-filled, just check and submit it.';
+  String get depRecDueHint => 'It is due soon: the request is pre-filled, just check and submit it.';
 
   @override
   String depRecMore(int count) {
@@ -47479,12 +45567,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depRecIsStopped => 'Stopped';
 
   @override
-  String get depRecRejectedPrepared =>
-      'A request already exists for this due date. Delete this one; if corrected, it would be sent as a separate expense.';
+  String get depRecRejectedPrepared => 'A request already exists for this due date. Delete this one; if corrected, it would be sent as a separate expense.';
 
   @override
-  String get depRecRejectedUnknown =>
-      'The series of this expense is no longer recognised. Once corrected, it will be sent as a separate expense.';
+  String get depRecRejectedUnknown => 'The series of this expense is no longer recognised. Once corrected, it will be sent as a separate expense.';
 
   @override
   String get depRecRejectedNotAllowed => 'This expense cannot be recurring.';
@@ -47524,10 +45610,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          '$count employees to pay in cash. Print it before paying: each signs on receiving the money.',
-      one:
-          'One employee to pay in cash. Print it before paying: they sign on receiving the money.',
+      other: '$count employees to pay in cash. Print it before paying: each signs on receiving the money.',
+      one: 'One employee to pay in cash. Print it before paying: they sign on receiving the money.',
     );
     return '$_temp0';
   }
@@ -47536,8 +45620,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depSalSheetPrint => 'Print the sheet';
 
   @override
-  String get depSalSheetOffline =>
-      'Offline: the sheet prints once the network is back.';
+  String get depSalSheetOffline => 'Offline: the sheet prints once the network is back.';
 
   @override
   String depSalSheetWaiting(int count) {
@@ -47565,20 +45648,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get depSalSheetFailed => 'The sheet could not be prepared. Try again.';
 
   @override
-  String get depSalSheetNotValidated =>
-      'The server has not received this month\'s validation yet. Sync, then try again.';
+  String get depSalSheetNotValidated => 'The server has not received this month\'s validation yet. Sync, then try again.';
 
   @override
-  String get depSalSheetNotTracked =>
-      'This month was paid before payments were tracked: it has no sheet.';
+  String get depSalSheetNotTracked => 'This month was paid before payments were tracked: it has no sheet.';
 
   @override
-  String get depSalSheetEmpty =>
-      'No one is left to pay in cash for this month.';
+  String get depSalSheetEmpty => 'No one is left to pay in cash for this month.';
 
   @override
-  String get depRecAlreadyOpened =>
-      'The series was already open: its rhythm has not changed. To end it, stop it from its details.';
+  String get depRecAlreadyOpened => 'The series was already open: its rhythm has not changed. To end it, stop it from its details.';
 
   @override
   String get hrDashTitle => 'Who works at the school?';
@@ -47661,8 +45740,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrDashSeniorityTitle => 'Seniority';
 
   @override
-  String get hrDashSeniorityHint =>
-      'Since joining the school · tap a band to see these staff members';
+  String get hrDashSeniorityHint => 'Since joining the school · tap a band to see these staff members';
 
   @override
   String hrDashSeniorityUndated(int count) {
@@ -47715,12 +45793,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrDashNote =>
-      'Attendance and payroll have their own modules: *HR · Attendance* for clocking and punctuality, *HR · Payroll* for salaries, advances and loans.';
+  String get hrDashNote => 'Attendance and payroll have their own modules: *HR · Attendance* for clocking and punctuality, *HR · Payroll* for salaries, advances and loans.';
 
   @override
-  String get hrDashTablet =>
-      'Offline · figures computed on this tablet, pending entries included';
+  String get hrDashTablet => 'Offline · figures computed on this tablet, pending entries included';
 
   @override
   String get hrDashAll => 'All';
@@ -47777,12 +45853,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get hrPresRegToastAttachmentLost =>
-      'Attendance restored, but not its attachment: please attach it again.';
+  String get hrPresRegToastAttachmentLost => 'Attendance restored, but not its attachment: please attach it again.';
 
   @override
-  String get hrPresDashNoPhoneApp =>
-      'This device has nothing to call or text this number.';
+  String get hrPresDashNoPhoneApp => 'This device has nothing to call or text this number.';
 
   @override
   String get hrPresFileDayOpen => 'Open this day’s register';
@@ -47878,18 +45952,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get treasuryOfflineBody =>
-      'The tablet is offline: anything that moved since then is not included. You can keep collecting payments. Closing and reports wait for the network.';
+  String get treasuryOfflineBody => 'The tablet is offline: anything that moved since then is not included. You can keep collecting payments. Closing and reports wait for the network.';
 
   @override
   String treasuryOfflinePending(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          '$count movements on this tablet have not been sent yet and are not counted.',
-      one:
-          '1 movement on this tablet has not been sent yet and is not counted.',
+      other: '$count movements on this tablet have not been sent yet and are not counted.',
+      one: '1 movement on this tablet has not been sent yet and is not counted.',
     );
     return '$_temp0';
   }
@@ -47924,8 +45995,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treasuryReportConsultEye => 'View the report';
 
   @override
-  String get treasuryReportNeedsNetwork =>
-      'Reports are composed by the server: they wait for the network.';
+  String get treasuryReportNeedsNetwork => 'Reports are composed by the server: they wait for the network.';
 
   @override
   String get treasuryEvening => 'Tonight';
@@ -47954,15 +46024,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get treasuryDayMissedTitle => 'Day not closed';
 
   @override
-  String get treasuryDayMissedHint =>
-      'no closing after the fact: the report for this day stays provisional.';
+  String get treasuryDayMissedHint => 'no closing after the fact: the report for this day stays provisional.';
 
   @override
   String get treasuryDayMissedLead => 'Day not closed.';
 
   @override
-  String get treasuryDayMissedFoot =>
-      'No closing after the fact: the expected balance opened the next day, and the next count revealed the real gap. The report for this day stays provisional.';
+  String get treasuryDayMissedFoot => 'No closing after the fact: the expected balance opened the next day, and the next count revealed the real gap. The report for this day stays provisional.';
 
   @override
   String get treasurySeeAndConfirm => 'See and confirm';
@@ -47979,8 +46047,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get treasuryReceiptCashReturned =>
-      'cash returned (see the “Cancellation” outflow)';
+  String get treasuryReceiptCashReturned => 'cash returned (see the “Cancellation” outflow)';
 
   @override
   String get treasuryReceiptCashKept => 'cash not returned';
@@ -47994,8 +46061,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get treasuryReopenReasonHint =>
-      'e.g. Payment recorded on the wrong register';
+  String get treasuryReopenReasonHint => 'e.g. Payment recorded on the wrong register';
 
   @override
   String treasuryReopenedAlreadyBy(String time, String name) {
@@ -48073,16 +46139,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get treasuryAfterClosureToastAlready =>
-      'Already in the register yesterday: it is not counted twice.';
+  String get treasuryAfterClosureToastAlready => 'Already in the register yesterday: it is not counted twice.';
 
   @override
-  String get treasuryAfterClosureToastToday =>
-      'Arrived today: it counts for the day.';
+  String get treasuryAfterClosureToastToday => 'Arrived today: it counts for the day.';
 
   @override
-  String get treasuryDayByDayHint =>
-      'Tap a day to see its detail, gaps and report.';
+  String get treasuryDayByDayHint => 'Tap a day to see its detail, gaps and report.';
 
   @override
   String treasuryRegistersUsd(int count) {
@@ -48196,12 +46259,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get treasuryGoodToKnow =>
-      'The school has one register per currency: one in dollars, one in Congolese francs. Amounts in dollars and francs are never added together or converted. Changing the amount of an existing register creates a dated, reasoned adjustment: the past is never rewritten. Bank and mobile money accounts are not handled in this version.';
+  String get treasuryGoodToKnow => 'The school has one register per currency: one in dollars, one in Congolese francs. Amounts in dollars and francs are never added together or converted. Changing the amount of an existing register creates a dated, reasoned adjustment: the past is never rewritten. Bank and mobile money accounts are not handled in this version.';
 
   @override
-  String get loginErrorNoSchool =>
-      'No school is open to your account. Ask the school\'s management, or the ETEELO team, to add you.';
+  String get loginErrorNoSchool => 'No school is open to your account. Ask the school\'s management, or the ETEELO team, to add you.';
 
   @override
   String get msTitle => 'My schools';
@@ -48399,15 +46460,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get msEmptyTitle => 'No school is linked to you';
 
   @override
-  String get msEmptyBody =>
-      'Your account does not have access to any school yet. Ask the school\'s management, or the ETEELO team, to add you.';
+  String get msEmptyBody => 'Your account does not have access to any school yet. Ask the school\'s management, or the ETEELO team, to add you.';
 
   @override
   String get msEmptyTeamTitle => 'No client school yet';
 
   @override
-  String get msEmptyTeamBody =>
-      'Create the first school: the assistant guides you from its identity to its activation.';
+  String get msEmptyTeamBody => 'Create the first school: the assistant guides you from its identity to its activation.';
 
   @override
   String get msNewSchool => 'New school';
@@ -48416,35 +46475,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get msMotto => 'eteyelo · school in Lingala';
 
   @override
-  String get msErrorNetwork =>
-      'Your schools could not be loaded. Check the connection.';
+  String get msErrorNetwork => 'Your schools could not be loaded. Check the connection.';
 
   @override
-  String get msErrorSession =>
-      'Your session has expired. Sign in again to see your schools.';
+  String get msErrorSession => 'Your session has expired. Sign in again to see your schools.';
 
   @override
-  String get msErrorForbidden =>
-      'Your account cannot access the list of your schools.';
+  String get msErrorForbidden => 'Your account cannot access the list of your schools.';
 
   @override
-  String get msErrorServer =>
-      'The server could not return your schools. Try again in a moment.';
+  String get msErrorServer => 'The server could not return your schools. Try again in a moment.';
 
   @override
-  String get msOpenNotOnDevice =>
-      'No connection. This school has never been opened on this device: open it online once first.';
+  String get msOpenNotOnDevice => 'No connection. This school has never been opened on this device: open it online once first.';
 
   @override
-  String get msOpenRevoked =>
-      'You no longer have access to this school. Your entries stay on this device.';
+  String get msOpenRevoked => 'You no longer have access to this school. Your entries stay on this device.';
 
   @override
   String get msOpenFailed => 'The school could not be opened. Try again.';
 
   @override
-  String get msRequestDropped =>
-      'The school has changed. This operation was not sent.';
+  String get msRequestDropped => 'The school has changed. This operation was not sent.';
 
   @override
   String get msPendingTitle => 'Entries not sent yet';
@@ -48454,10 +46506,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other:
-          '$n entries of this school have not been sent yet. They will be sent when you come back to the school.',
-      one:
-          '1 entry of this school has not been sent yet. It will be sent when you come back to the school.',
+      other: '$n entries of this school have not been sent yet. They will be sent when you come back to the school.',
+      one: '1 entry of this school has not been sent yet. It will be sent when you come back to the school.',
     );
     return '$_temp0';
   }
@@ -48470,19 +46520,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String msRole(String role) {
-    String _temp0 = intl.Intl.selectLogic(role, {
-      'DIRECTOR': 'Principal',
-      'SECRETARY': 'Secretary',
-      'ACCOUNTANT': 'Accountant',
-      'ACADEMIC_ADMIN': 'Academic advisor',
-      'DISCIPLINE_SUPERVISOR': 'Discipline',
-      'TEACHER': 'Teacher',
-      'GRADE_CLERK': 'Grade entry',
-      'SUPER_ADMIN': 'ETEELO team',
-      'PARENT': 'Parent',
-      'STUDENT': 'Student',
-      'other': '$role',
-    });
+    String _temp0 = intl.Intl.selectLogic(
+      role,
+      {
+        'DIRECTOR': 'Principal',
+        'SECRETARY': 'Secretary',
+        'ACCOUNTANT': 'Accountant',
+        'ACADEMIC_ADMIN': 'Academic advisor',
+        'DISCIPLINE_SUPERVISOR': 'Discipline',
+        'TEACHER': 'Teacher',
+        'GRADE_CLERK': 'Grade entry',
+        'SUPER_ADMIN': 'ETEELO team',
+        'PARENT': 'Parent',
+        'STUDENT': 'Student',
+        'other': '$role',
+      },
+    );
     return '$_temp0';
   }
 
@@ -48589,8 +46642,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get msPeriodSinceStart => 'Since the start of the year';
 
   @override
-  String get msNoConversion =>
-      'Dollars and francs are always counted separately, without conversion.';
+  String get msNoConversion => 'Dollars and francs are always counted separately, without conversion.';
 
   @override
   String get msTodoTitle => 'To handle in your schools';
@@ -48717,8 +46769,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get msCompareTitle => 'Compare the schools';
 
   @override
-  String get msCompareLead =>
-      'One row per school, one column per indicator. The colour tells whether the value is good, to watch or in alert against the threshold. Tap a cell to open the page in the school; the name for its details.';
+  String get msCompareLead => 'One row per school, one column per indicator. The colour tells whether the value is good, to watch or in alert against the threshold. Tap a cell to open the page in the school; the name for its details.';
 
   @override
   String get msLevelGood => 'Good';
@@ -48899,8 +46950,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get msGridHint =>
-      'Slide the grid to the left to see the other columns.';
+  String get msGridHint => 'Slide the grid to the left to see the other columns.';
 
   @override
   String get msNextColumns => 'Next columns';
@@ -48943,8 +46993,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get msSuccessTitle => 'Success by school';
 
   @override
-  String get msSuccessLead =>
-      'Students at 50% or more, up to the last sealed stage.';
+  String get msSuccessLead => 'Students at 50% or more, up to the last sealed stage.';
 
   @override
   String msWithoutSealed(int n) {
@@ -49094,8 +47143,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get msAdminister => 'Manage';
 
   @override
-  String get msNewSchoolLead =>
-      'The school and its head. The setup assistant opens next.';
+  String get msNewSchoolLead => 'The school and its head. The setup assistant opens next.';
 
   @override
   String get msNewSchoolHead => 'School head';
@@ -49113,22 +47161,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get msNewSchoolPassword => 'Temporary password';
 
   @override
-  String get msNewSchoolPasswordHint =>
-      'At least 8 characters. An existing account keeps its own.';
+  String get msNewSchoolPasswordHint => 'At least 8 characters. An existing account keeps its own.';
 
   @override
   String get msNewSchoolCreate => 'Create the school';
 
   @override
-  String get msNewSchoolRefused =>
-      'The school was not created. Check the information entered.';
+  String get msNewSchoolRefused => 'The school was not created. Check the information entered.';
 
   @override
   String get msNewSchoolForbidden => 'Your account cannot create a school.';
 
   @override
-  String get msNewSchoolUnsure =>
-      'The server did not answer. Check the list before trying again: the school may already exist.';
+  String get msNewSchoolUnsure => 'The server did not answer. Check the list before trying again: the school may already exist.';
 
   @override
   String msTeamStates(int active, int watch, int stopped) {
@@ -49157,15 +47202,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollPaymentsBlockerActive =>
-      'A submitted or approved payment covers this month: reject, withdraw or close it first.';
+  String get payrollPaymentsBlockerActive => 'A submitted or approved payment covers this month: reject, withdraw or close it first.';
 
   @override
   String get payrollPaymentsTitle => 'Payments';
 
   @override
-  String get payrollPaymentsIntro =>
-      'Prepare a salary or arrears payment and have it approved, or declare a payment already made with the owner\'s agreement. Everything that has been paid is here, period by period.';
+  String get payrollPaymentsIntro => 'Prepare a salary or arrears payment and have it approved, or declare a payment already made with the owner\'s agreement. Everything that has been paid is here, period by period.';
 
   @override
   String get payrollPaymentsEyebrow => 'HR · Payroll';
@@ -49443,8 +47486,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollPaymentsEmptyTitle => 'No payment';
 
   @override
-  String get payrollPaymentsEmptyFiltered =>
-      'Change the filters or create a payment.';
+  String get payrollPaymentsEmptyFiltered => 'Change the filters or create a payment.';
 
   @override
   String payrollPaymentsEmptyMonth(String month) {
@@ -49452,22 +47494,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollPaymentsEmptyFirst =>
-      'The first salary payment will appear here.';
+  String get payrollPaymentsEmptyFirst => 'The first salary payment will appear here.';
 
   @override
   String get payrollPaymentsEmptyAgents => 'Nobody has been paid';
 
   @override
-  String get payrollPaymentsEmptyAgentsHint =>
-      'No staff member matches for this period.';
+  String get payrollPaymentsEmptyAgentsHint => 'No staff member matches for this period.';
 
   @override
   String get payrollPaymentsNoStaffTitle => 'No staff member';
 
   @override
-  String get payrollPaymentsNoStaffHint =>
-      'The staff register is empty: add staff members first.';
+  String get payrollPaymentsNoStaffHint => 'The staff register is empty: add staff members first.';
 
   @override
   String get payrollPaymentsOpenStaffFile => 'Open the staff register';
@@ -49479,8 +47518,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollPaymentsLoading => 'Loading payments';
 
   @override
-  String get payrollPaymentsOffline =>
-      'Offline: you can prepare, submit and pay out. Approving, reviewing and closing need the network.';
+  String get payrollPaymentsOffline => 'Offline: you can prepare, submit and pay out. Approving, reviewing and closing need the network.';
 
   @override
   String get payrollPaymentsNeedsNetwork => 'Needs the network';
@@ -49497,8 +47535,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollPaymentsMonthLocked => 'Calculation locked';
 
   @override
-  String get payrollPaymentsMonthOpen =>
-      'Calculation not locked: the first approved payment locks it.';
+  String get payrollPaymentsMonthOpen => 'Calculation not locked: the first approved payment locks it.';
 
   @override
   String get payrollPaymentsReopen => 'Reopen the month';
@@ -49513,8 +47550,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollPaymentsOrphanTitle => 'Payouts to regularise';
 
   @override
-  String get payrollPaymentsOrphanHint =>
-      'The money went out, but the server did not record these payouts. Attach them to a payment in force, or remove them if no money went out.';
+  String get payrollPaymentsOrphanHint => 'The money went out, but the server did not record these payouts. Attach them to a payment in force, or remove them if no money went out.';
 
   @override
   String payrollPaymentsOrphanRow(String name, String amount, String origin) {
@@ -49528,8 +47564,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollPaymentsReattachTitle => 'Attach to a payment';
 
   @override
-  String get payrollPaymentsReattachNone =>
-      'No payment in force pays this staff member in this currency.';
+  String get payrollPaymentsReattachNone => 'No payment in force pays this staff member in this currency.';
 
   @override
   String get payrollPaymentsReattached => 'Payout attached';
@@ -49610,16 +47645,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollPaymentsNotFoundTitle => 'Payment not found';
 
   @override
-  String get payrollPaymentsNotFoundHint =>
-      'It was deleted, or has not reached this tablet yet.';
+  String get payrollPaymentsNotFoundHint => 'It was deleted, or has not reached this tablet yet.';
 
   @override
-  String get payrollPaymentsCardDraft =>
-      'Draft — to be submitted to management';
+  String get payrollPaymentsCardDraft => 'Draft — to be submitted to management';
 
   @override
-  String get payrollPaymentsCardDraftHint =>
-      'Nothing is reserved until the payment is submitted.';
+  String get payrollPaymentsCardDraftHint => 'Nothing is reserved until the payment is submitted.';
 
   @override
   String get payrollPaymentsCardSubmitted => 'Waiting for approval';
@@ -49630,8 +47662,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollPaymentsCardApproved =>
-      'Approved — payouts can be recorded';
+  String get payrollPaymentsCardApproved => 'Approved — payouts can be recorded';
 
   @override
   String payrollPaymentsCardApprovedHint(String paid, int n) {
@@ -49653,8 +47684,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollPaymentsCardClosed => 'Closed before the end';
 
   @override
-  String get payrollPaymentsSelfApproved =>
-      'Prepared and approved by the same person';
+  String get payrollPaymentsSelfApproved => 'Prepared and approved by the same person';
 
   @override
   String get payrollPaymentsStepPrepared => 'Prepared';
@@ -49720,16 +47750,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollPaymentsActionSheet => 'Signature sheet';
 
   @override
-  String get payrollPaymentsDeclReady =>
-      'Declared with the owner\'s agreement — ready to pay';
+  String get payrollPaymentsDeclReady => 'Declared with the owner\'s agreement — ready to pay';
 
   @override
-  String get payrollPaymentsDeclReadyHint =>
-      'The agreement counts as approval: payouts can be recorded.';
+  String get payrollPaymentsDeclReadyHint => 'The agreement counts as approval: payouts can be recorded.';
 
   @override
-  String get payrollPaymentsDeclToReview =>
-      'Declared and paid — to be reviewed by management';
+  String get payrollPaymentsDeclToReview => 'Declared and paid — to be reviewed by management';
 
   @override
   String payrollPaymentsDeclPaidBy(String name) {
@@ -49746,8 +47773,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollPaymentsDeclCancelled => 'Declaration cancelled';
 
   @override
-  String get payrollPaymentsDeclCancelledPaid =>
-      'Declaration cancelled — the payouts were removed';
+  String get payrollPaymentsDeclCancelledPaid => 'Declaration cancelled — the payouts were removed';
 
   @override
   String get payrollPaymentsDeclBadge => 'Declaration route';
@@ -49787,8 +47813,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollPaymentsProofFailed =>
-      'Proof unavailable: try again with the network.';
+  String get payrollPaymentsProofFailed => 'Proof unavailable: try again with the network.';
 
   @override
   String get payrollPaymentsProofRefused => 'Refused';
@@ -49802,8 +47827,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollPaymentsCashTitle => 'Cash in hand';
 
   @override
-  String get payrollPaymentsCashHint =>
-      'What this payment needs from the cash register';
+  String get payrollPaymentsCashHint => 'What this payment needs from the cash register';
 
   @override
   String get payrollPaymentsCashCovers => 'The funds cover this payment';
@@ -49814,12 +47838,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollPaymentsCashShortHint =>
-      'Check the cash register before paying. The payment is not blocked.';
+  String get payrollPaymentsCashShortHint => 'Check the cash register before paying. The payment is not blocked.';
 
   @override
-  String get payrollPaymentsCashUnknown =>
-      'Cash balance not read: it needs the network and Treasury access.';
+  String get payrollPaymentsCashUnknown => 'Cash balance not read: it needs the network, Treasury access and an open register in this currency.';
 
   @override
   String payrollPaymentsCashNeeds(String need, String available) {
@@ -49894,34 +47916,28 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollPaymentsRuleNotApplicable =>
-      'The payment\'s status has changed: this action is no longer possible.';
+  String get payrollPaymentsRuleNotApplicable => 'The payment\'s status has changed: this action is no longer possible.';
 
   @override
-  String get payrollPaymentsRuleForbidden =>
-      'Your account is not allowed to do this.';
+  String get payrollPaymentsRuleForbidden => 'Your account is not allowed to do this.';
 
   @override
-  String get payrollPaymentsRuleBusy =>
-      'An action is still waiting for the server.';
+  String get payrollPaymentsRuleBusy => 'An action is still waiting for the server.';
 
   @override
   String get payrollPaymentsRuleOffline => 'This action needs the network.';
 
   @override
-  String get payrollPaymentsRuleEmpty =>
-      'No staff member to pay, or a total of 0.';
+  String get payrollPaymentsRuleEmpty => 'No staff member to pay, or a total of 0.';
 
   @override
   String get payrollPaymentsRuleInvalid => 'Please check what you entered.';
 
   @override
-  String get payrollPaymentsRuleStale =>
-      'The amounts due have changed: review the payment.';
+  String get payrollPaymentsRuleStale => 'The amounts due have changed: review the payment.';
 
   @override
-  String get payrollPaymentsRuleExceeds =>
-      'Already paid or reserved by another payment.';
+  String get payrollPaymentsRuleExceeds => 'Already paid or reserved by another payment.';
 
   @override
   String payrollPaymentsRuleExceedsNames(String names) {
@@ -49929,58 +47945,46 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollPaymentsRuleAttendance =>
-      'Attendance for this month is not closed.';
+  String get payrollPaymentsRuleAttendance => 'Attendance for this month is not closed.';
 
   @override
-  String get payrollPaymentsRulePrevious =>
-      'An earlier month is still waiting for management.';
+  String get payrollPaymentsRulePrevious => 'An earlier month is still waiting for management.';
 
   @override
-  String get payrollPaymentsRuleLater =>
-      'A later month is already committed: use an arrear created by hand.';
+  String get payrollPaymentsRuleLater => 'A later month is already committed: use an arrear created by hand.';
 
   @override
-  String get payrollPaymentsRuleReason =>
-      'The reason must be 4 to 500 characters long.';
+  String get payrollPaymentsRuleReason => 'The reason must be 4 to 500 characters long.';
 
   @override
   String get payrollPaymentsRuleFlagReason => 'Pick a reason from the list.';
 
   @override
-  String get payrollPaymentsRuleDeclarationOff =>
-      'The school has not enabled declarations.';
+  String get payrollPaymentsRuleDeclarationOff => 'The school has not enabled declarations.';
 
   @override
-  String get payrollPaymentsRuleDeclarationLimit =>
-      'The limit for declarations not yet reviewed is exceeded.';
+  String get payrollPaymentsRuleDeclarationLimit => 'The limit for declarations not yet reviewed is exceeded.';
 
   @override
   String get payrollPaymentsRuleProofRequired => 'The school requires a proof.';
 
   @override
-  String get payrollPaymentsRuleTooManyProofs =>
-      'Five proofs at most per payment.';
+  String get payrollPaymentsRuleTooManyProofs => 'Five proofs at most per payment.';
 
   @override
-  String get payrollPaymentsRuleProofUnsupported =>
-      'A proof is a JPEG or PNG photo, or a PDF.';
+  String get payrollPaymentsRuleProofUnsupported => 'A proof is a JPEG or PNG photo, or a PDF.';
 
   @override
-  String get payrollPaymentsRuleProofTooLarge =>
-      'A proof weighs 10 MB at most.';
+  String get payrollPaymentsRuleProofTooLarge => 'A proof weighs 10 MB at most.';
 
   @override
-  String get payrollPaymentsRuleApprovalMethod =>
-      'Say how the agreement was given.';
+  String get payrollPaymentsRuleApprovalMethod => 'Say how the agreement was given.';
 
   @override
-  String get payrollPaymentsRuleNotValidated =>
-      'This month\'s calculation is not locked on this tablet yet.';
+  String get payrollPaymentsRuleNotValidated => 'This month\'s calculation is not locked on this tablet yet.';
 
   @override
-  String get payrollPaymentsRuleSignature =>
-      'Have the staff member sign before recording.';
+  String get payrollPaymentsRuleSignature => 'Have the staff member sign before recording.';
 
   @override
   String get payrollPaymentsRuleMobile => 'Operator and full number required.';
@@ -49989,68 +47993,52 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollPaymentsRuleBank => 'Bank required.';
 
   @override
-  String get payrollPaymentsRuleReference =>
-      'The reference is at least 6 characters long.';
+  String get payrollPaymentsRuleReference => 'The reference is at least 6 characters long.';
 
   @override
-  String get payrollPaymentsRuleBalance =>
-      'This payout exceeds what is left to pay.';
+  String get payrollPaymentsRuleBalance => 'This payout exceeds what is left to pay.';
 
   @override
-  String get payrollPaymentsRuleRefusedMoney =>
-      'Money already handed over must first be regularised on this payment.';
+  String get payrollPaymentsRuleRefusedMoney => 'Money already handed over must first be regularised on this payment.';
 
   @override
-  String get payrollPaymentsRuleArrearInUse =>
-      'A payment pays or reserves this arrear.';
+  String get payrollPaymentsRuleArrearInUse => 'A payment pays or reserves this arrear.';
 
   @override
-  String get payrollPaymentsRuleSettings =>
-      'The settings were changed elsewhere: read them again.';
+  String get payrollPaymentsRuleSettings => 'The settings were changed elsewhere: read them again.';
 
   @override
-  String get payrollPaymentsCodeNotPayable =>
-      'The payment was no longer in force.';
+  String get payrollPaymentsCodeNotPayable => 'The payment was no longer in force.';
 
   @override
-  String get payrollPaymentsCodeNotOnPayment =>
-      'This staff member is not on the payment.';
+  String get payrollPaymentsCodeNotOnPayment => 'This staff member is not on the payment.';
 
   @override
-  String get payrollPaymentsCodeReopened =>
-      'The month has been reopened since.';
+  String get payrollPaymentsCodeReopened => 'The month has been reopened since.';
 
   @override
-  String get payrollPaymentsCodeIncomplete =>
-      'The payout\'s proof is incomplete.';
+  String get payrollPaymentsCodeIncomplete => 'The payout\'s proof is incomplete.';
 
   @override
-  String get payrollPaymentsCodeCircuit =>
-      'The school requires an approved payment: this payout has none.';
+  String get payrollPaymentsCodeCircuit => 'The school requires an approved payment: this payout has none.';
 
   @override
-  String get payrollPaymentsCodeParent =>
-      'The payment it depends on was refused.';
+  String get payrollPaymentsCodeParent => 'The payment it depends on was refused.';
 
   @override
-  String get payrollPaymentsCodeProofLocked =>
-      'Declaration already reviewed: no new proof.';
+  String get payrollPaymentsCodeProofLocked => 'Declaration already reviewed: no new proof.';
 
   @override
-  String get payrollPaymentsCodeCurrency =>
-      'A deduction is in another currency than the line.';
+  String get payrollPaymentsCodeCurrency => 'A deduction is in another currency than the line.';
 
   @override
-  String get payrollPaymentsCodeConflict =>
-      'The server already knows this payment with different contents: report it to ETEELO.';
+  String get payrollPaymentsCodeConflict => 'The server already knows this payment with different contents: report it to ETEELO.';
 
   @override
-  String get payrollPaymentsCodeArrear =>
-      'Nature, period or amount outside the school\'s settings.';
+  String get payrollPaymentsCodeArrear => 'Nature, period or amount outside the school\'s settings.';
 
   @override
-  String get payrollPaymentsCodeWaiting =>
-      'An earlier send has not arrived yet.';
+  String get payrollPaymentsCodeWaiting => 'An earlier send has not arrived yet.';
 
   @override
   String payrollPaymentsCodeUnknown(String code) {
@@ -50058,12 +48046,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollPaymentsFailed =>
-      'Writing to the tablet failed. Try again.';
+  String get payrollPaymentsFailed => 'Writing to the tablet failed. Try again.';
 
   @override
-  String get payrollPaymentsSendingNotice =>
-      'Sent, waiting for the reply: the status will change once the server agrees.';
+  String get payrollPaymentsSendingNotice => 'Sent, waiting for the reply: the status will change once the server agrees.';
 
   @override
   String get payrollPaymentsDoneSubmitted => 'Submitted to management';
@@ -50081,8 +48067,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollPaymentsDoneRejected => 'Payment rejected';
 
   @override
-  String get payrollPaymentsDoneClosed =>
-      'Payment closed · what is left becomes available again';
+  String get payrollPaymentsDoneClosed => 'Payment closed · what is left becomes available again';
 
   @override
   String get payrollPaymentsDoneConform => 'Payment reviewed: compliant';
@@ -50091,12 +48076,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollPaymentsDoneFlagged => 'Payment flagged';
 
   @override
-  String get payrollPaymentsDoneCancelled =>
-      'Declaration cancelled · amounts due again';
+  String get payrollPaymentsDoneCancelled => 'Declaration cancelled · amounts due again';
 
   @override
-  String get payrollPaymentsDoneCorrected =>
-      'Payment back to draft: correct it, then submit it';
+  String get payrollPaymentsDoneCorrected => 'Payment back to draft: correct it, then submit it';
 
   @override
   String get payrollPaymentsRejectTitle => 'Reject the payment';
@@ -50105,8 +48088,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollPaymentsRejectReason => 'Reason for rejecting';
 
   @override
-  String get payrollPaymentsRejectHint =>
-      'E.g. not enough funds, amounts to review…';
+  String get payrollPaymentsRejectHint => 'E.g. not enough funds, amounts to review…';
 
   @override
   String get payrollPaymentsCloseTitle => 'Close the payment';
@@ -50120,15 +48102,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollPaymentsCloseReason => 'Reason for closing';
 
   @override
-  String get payrollPaymentsCloseHint =>
-      'E.g. staff member absent, empty till…';
+  String get payrollPaymentsCloseHint => 'E.g. staff member absent, empty till…';
 
   @override
   String get payrollPaymentsDeleteTitle => 'Delete this payment?';
 
   @override
-  String get payrollPaymentsDeleteBody =>
-      'Nothing has been paid. Its number will not be reused.';
+  String get payrollPaymentsDeleteBody => 'Nothing has been paid. Its number will not be reused.';
 
   @override
   String get payrollPaymentsKeep => 'Keep';
@@ -50143,8 +48123,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollPaymentsFlagTitle => 'Flag the payment';
 
   @override
-  String get payrollPaymentsFlagBody =>
-      'The declaration stays recorded. The bursar sees the reason and can cancel it if it is wrong.';
+  String get payrollPaymentsFlagBody => 'The declaration stays recorded. The bursar sees the reason and can cancel it if it is wrong.';
 
   @override
   String get payrollPaymentsFlagNote => 'Details (optional)';
@@ -50153,8 +48132,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollPaymentsFlagNoteHint => 'E.g. 3 staff members did not sign';
 
   @override
-  String get payrollPaymentsFlagNoReason =>
-      'The school has set no reason: add one in HR · Payroll ▸ Settings.';
+  String get payrollPaymentsFlagNoReason => 'The school has set no reason: add one in HR · Payroll ▸ Settings.';
 
   @override
   String payrollPaymentsCancelEffectPaid(String amount) {
@@ -50165,16 +48143,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollPaymentsCancelEffectNone => 'Nothing had been paid';
 
   @override
-  String get payrollPaymentsCancelEffectCash =>
-      'The till is credited back only if no closing has already counted the outflow';
+  String get payrollPaymentsCancelEffectCash => 'The till is credited back only if no closing has already counted the outflow';
 
   @override
-  String get payrollPaymentsCancelEffectDue =>
-      'The amounts become due to staff again';
+  String get payrollPaymentsCancelEffectDue => 'The amounts become due to staff again';
 
   @override
-  String get payrollPaymentsCancelEffectLocked =>
-      'The month\'s calculation stays locked';
+  String get payrollPaymentsCancelEffectLocked => 'The month\'s calculation stays locked';
 
   @override
   String get payrollPaymentsPayEyebrow => 'Record the payouts';
@@ -50190,16 +48165,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollPaymentsPayCashShort =>
-      'The available funds do not cover everything: check the till before paying.';
+  String get payrollPaymentsPayCashShort => 'The available funds do not cover everything: check the till before paying.';
 
   @override
-  String get payrollPaymentsPayCashHelp =>
-      'Tick each staff member once they have signed the signature sheet.';
+  String get payrollPaymentsPayCashHelp => 'Tick each staff member once they have signed the signature sheet.';
 
   @override
-  String get payrollPaymentsPayRefHelp =>
-      'Tick the staff members paid, then give the transaction reference: one for all, or one each.';
+  String get payrollPaymentsPayRefHelp => 'Tick the staff members paid, then give the transaction reference: one for all, or one each.';
 
   @override
   String get payrollPaymentsPayAllSigned => 'All have signed';
@@ -50322,8 +48294,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollPaymentsAgentPayouts => 'Payout';
 
   @override
-  String get payrollPaymentsAgentNoPayout =>
-      'Nothing has been paid to this staff member yet.';
+  String get payrollPaymentsAgentNoPayout => 'Nothing has been paid to this staff member yet.';
 
   @override
   String get payrollPaymentsAgentSigned => 'signed';
@@ -50338,8 +48309,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollPaymentsAgentCancelPayout => 'Cancel this payout';
 
   @override
-  String get payrollPaymentsAgentCancelHint =>
-      'If the money came back. The amount becomes due to the staff member again.';
+  String get payrollPaymentsAgentCancelHint => 'If the money came back. The amount becomes due to the staff member again.';
 
   @override
   String get payrollPaymentsPayoutCancelled => 'Payout cancelled';
@@ -50367,8 +48337,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollPaymentsAgentItems => 'Months covered';
 
   @override
-  String get payrollPaymentsAgentNoCalc =>
-      'This month\'s calculation is not on the tablet.';
+  String get payrollPaymentsAgentNoCalc => 'This month\'s calculation is not on the tablet.';
 
   @override
   String get payrollPaymentsAgentOpenRecord => 'Open the record';
@@ -50388,8 +48357,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollPaymentsCompareTitle => 'The amounts have changed';
 
   @override
-  String get payrollPaymentsCompareBody =>
-      'The server does not find the same amounts as this tablet. Nothing was sent: the payment is back to draft.';
+  String get payrollPaymentsCompareBody => 'The server does not find the same amounts as this tablet. Nothing was sent: the payment is back to draft.';
 
   @override
   String get payrollPaymentsCompareTablet => 'This tablet';
@@ -50398,8 +48366,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollPaymentsCompareServer => 'The server';
 
   @override
-  String get payrollPaymentsCompareNoLines =>
-      'The month\'s calculation was changed elsewhere. Synchronise, then review the payment.';
+  String get payrollPaymentsCompareNoLines => 'The month\'s calculation was changed elsewhere. Synchronise, then review the payment.';
 
   @override
   String get payrollPaymentsCompareAction => 'Synchronise and review';
@@ -50416,19 +48383,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollPaymentsPdfOffline => 'The document needs the network.';
 
   @override
-  String get payrollPaymentsPdfBusy =>
-      'The server is already preparing a long document: try again shortly.';
+  String get payrollPaymentsPdfBusy => 'The server is already preparing a long document: try again shortly.';
 
   @override
   String get payrollPaymentsPdfFailed => 'The document could not be prepared.';
 
   @override
-  String get payrollPaymentsPdfNotPayable =>
-      'This payment has nothing left to pay: no signature sheet.';
+  String get payrollPaymentsPdfNotPayable => 'This payment has nothing left to pay: no signature sheet.';
 
   @override
-  String get payrollPaymentsPdfNoCash =>
-      'No staff member paid in cash is left to pay.';
+  String get payrollPaymentsPdfNoCash => 'No staff member paid in cash is left to pay.';
 
   @override
   String get payrollPaymentsReasonField => 'Reason';
@@ -50437,8 +48401,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollPaymentsReopenHint => 'E.g. an absence to correct';
 
   @override
-  String get payrollPaymentsReopenBody =>
-      'The month becomes a draft again: its amounts may change. The reopening is sent as soon as the network is available.';
+  String get payrollPaymentsReopenBody => 'The month becomes a draft again: its amounts may change. The reopening is sent as soon as the network is available.';
 
   @override
   String payrollPaymentsRange(String from, String to, String total) {
@@ -50460,8 +48423,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollWizardLeaveArrearTitle => 'Discard this arrear?';
 
   @override
-  String get payrollWizardLeaveBody =>
-      'The choices made in this assistant will be lost. Nothing has been saved yet.';
+  String get payrollWizardLeaveBody => 'The choices made in this assistant will be lost. Nothing has been saved yet.';
 
   @override
   String get payrollWizardStay => 'Continue';
@@ -50473,8 +48435,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollWizardSalariesTitle => 'New salary payment';
 
   @override
-  String get payrollWizardSalariesIntro =>
-      'Choose the month and the staff: ETEELO works out what each person is owed (attendance, absences, deductions, loans). You then decide how much to pay.';
+  String get payrollWizardSalariesIntro => 'Choose the month and the staff: ETEELO works out what each person is owed (attendance, absences, deductions, loans). You then decide how much to pay.';
 
   @override
   String get payrollWizardStepPeriod => 'Period & staff';
@@ -50534,8 +48495,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollWizardMonthTitle => 'Salary month';
 
   @override
-  String get payrollWizardMonthHint =>
-      'Amounts are worked out from this month\'s attendance and pay scale';
+  String get payrollWizardMonthHint => 'Amounts are worked out from this month\'s attendance and pay scale';
 
   @override
   String get payrollWizardMonthToPay => 'To pay';
@@ -50553,12 +48513,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollWizardMonthDone => 'paid';
 
   @override
-  String get payrollWizardMonthNone =>
-      'No month to pay: no staff member has a contract over the last months.';
+  String get payrollWizardMonthNone => 'No month to pay: no staff member has a contract over the last months.';
 
   @override
-  String get payrollWizardMonthAttendance =>
-      'This month\'s attendance is not closed: close it in HR · Attendance before paying.';
+  String get payrollWizardMonthAttendance => 'This month\'s attendance is not closed: close it in HR · Attendance before paying.';
 
   @override
   String get payrollWizardCurrency => 'Payment currency';
@@ -50570,8 +48528,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollWizardAgentsTitle => 'Staff concerned';
 
   @override
-  String get payrollWizardAgentsHint =>
-      'Everyone still owed a salary this month, or only some of them';
+  String get payrollWizardAgentsHint => 'Everyone still owed a salary this month, or only some of them';
 
   @override
   String get payrollWizardAgentsAll => 'All staff';
@@ -50604,8 +48561,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollWizardCalcEdit =>
-      'The pencil edits a staff member\'s variable items.';
+  String get payrollWizardCalcEdit => 'The pencil edits a staff member\'s variable items.';
 
   @override
   String get payrollWizardCalcLocked => 'This month\'s calculation is locked.';
@@ -50642,8 +48598,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollWizardShareTitle => 'Share to pay';
 
   @override
-  String get payrollWizardShareHint =>
-      'Applied to all staff; you can then adjust the amount or % for one person';
+  String get payrollWizardShareHint => 'Applied to all staff; you can then adjust the amount or % for one person';
 
   @override
   String get payrollWizardShareFull => 'Full · 100%';
@@ -50655,8 +48610,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollWizardRoundingNone => 'To the cent';
 
   @override
-  String get payrollWizardShareNote =>
-      'Cents and the unpaid share become an arrear: nothing is lost for the staff member.';
+  String get payrollWizardShareNote => 'Cents and the unpaid share become an arrear: nothing is lost for the staff member.';
 
   @override
   String payrollWizardRevert(int n) {
@@ -50712,30 +48666,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollWizardCircuitArrear => 'How is this arrear approved?';
 
   @override
-  String get payrollWizardCircuitHint =>
-      'Ask management for approval, or declare with the owner\'s agreement already given';
+  String get payrollWizardCircuitHint => 'Ask management for approval, or declare with the owner\'s agreement already given';
 
   @override
   String get payrollWizardAsk => 'Ask for approval';
 
   @override
-  String get payrollWizardAskHint =>
-      'Management approves, then you record the payouts.';
+  String get payrollWizardAskHint => 'Management approves, then you record the payouts.';
 
   @override
-  String get payrollWizardAskArrearHint =>
-      'The arrear is owed to staff only once management approves it.';
+  String get payrollWizardAskArrearHint => 'The arrear is owed to staff only once management approves it.';
 
   @override
   String get payrollWizardDeclare => 'Declare with the owner\'s agreement';
 
   @override
-  String get payrollWizardDeclareHint =>
-      'The agreement is already given: no approval to wait for. Management then reviews the declaration and proofs.';
+  String get payrollWizardDeclareHint => 'The agreement is already given: no approval to wait for. Management then reviews the declaration and proofs.';
 
   @override
-  String get payrollWizardDeclareOffline =>
-      'Offline, you can only declare for a month already locked.';
+  String get payrollWizardDeclareOffline => 'Offline, you can only declare for a month already locked.';
 
   @override
   String get payrollWizardMethod => 'How was the agreement given?';
@@ -50747,8 +48696,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollWizardNotYet => 'Not yet';
 
   @override
-  String get payrollWizardNotYetHint =>
-      'You will record the payouts when paying';
+  String get payrollWizardNotYetHint => 'You will record the payouts when paying';
 
   @override
   String get payrollWizardYesPaid => 'Yes, already paid';
@@ -50763,8 +48711,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollWizardNote => 'Note for management';
 
   @override
-  String get payrollWizardNoteHint =>
-      'E.g. agreement given at Monday\'s meeting';
+  String get payrollWizardNoteHint => 'E.g. agreement given at Monday\'s meeting';
 
   @override
   String payrollWizardLimit(String used, String limit) {
@@ -50818,8 +48765,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollWizardDoneDeclared => 'Payment declared — ready to pay';
 
   @override
-  String get payrollWizardDoneDeclaredPaid =>
-      'Payment declared and paid — to be reviewed';
+  String get payrollWizardDoneDeclaredPaid => 'Payment declared and paid — to be reviewed';
 
   @override
   String payrollWizardKeptDraft(String reason) {
@@ -50830,8 +48776,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollWizardArrearsTitle => 'New arrears payment';
 
   @override
-  String get payrollWizardArrearsIntro =>
-      'Staff the school still owes money for past months. Tick those you are paying and adjust the amount.';
+  String get payrollWizardArrearsIntro => 'Staff the school still owes money for past months. Tick those you are paying and adjust the amount.';
 
   @override
   String get payrollWizardArrearsStep => 'Staff & amounts';
@@ -50892,16 +48837,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollWizardArrearsNoneHint => 'All past salaries are settled.';
 
   @override
-  String get payrollWizardManualIntro =>
-      'Record a debt the school owes one or more staff members that does not come from a payroll worked out in ETEELO: old balance, back pay, forgotten bonus…';
+  String get payrollWizardManualIntro => 'Record a debt the school owes one or more staff members that does not come from a payroll worked out in ETEELO: old balance, back pay, forgotten bonus…';
 
   @override
-  String get payrollWizardManualWho =>
-      'Who does the school owe this arrear to?';
+  String get payrollWizardManualWho => 'Who does the school owe this arrear to?';
 
   @override
-  String get payrollWizardManualWhoHint =>
-      'One person, or several if the same amount applies';
+  String get payrollWizardManualWhoHint => 'One person, or several if the same amount applies';
 
   @override
   String get payrollWizardManualStepNature => 'Type & amount';
@@ -50922,15 +48864,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollWizardNatureOpening => 'Opening balance';
 
   @override
-  String get payrollWizardNatureOpeningHint =>
-      'Debt from before ETEELO, taken from the paper register';
+  String get payrollWizardNatureOpeningHint => 'Debt from before ETEELO, taken from the paper register';
 
   @override
   String get payrollWizardNatureRegularization => 'Back pay / adjustment';
 
   @override
-  String get payrollWizardNatureRegularizationHint =>
-      'Salary worked out wrongly, forgotten bonus or hours';
+  String get payrollWizardNatureRegularizationHint => 'Salary worked out wrongly, forgotten bonus or hours';
 
   @override
   String get payrollWizardNatureOther => 'Other';
@@ -50996,8 +48936,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollWizardManualDeclare => 'Declare the arrear';
 
   @override
-  String get payrollWizardManualDoneSubmitted =>
-      'Arrear submitted to management';
+  String get payrollWizardManualDoneSubmitted => 'Arrear submitted to management';
 
   @override
   String get payrollWizardManualDoneDeclared => 'Arrear declared';
@@ -51018,22 +48957,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollGateApproveTitle => 'Salary payments to approve';
 
   @override
-  String get payrollGateApproveHint =>
-      'Outside the expense totals and batch decisions.';
+  String get payrollGateApproveHint => 'Outside the expense totals and batch decisions.';
 
   @override
   String get payrollGateReviewTitle => 'Salary payments to review';
 
   @override
-  String get payrollGateReviewHint =>
-      'Declared with the owner\'s agreement; review them one by one.';
+  String get payrollGateReviewHint => 'Declared with the owner\'s agreement; review them one by one.';
 
   @override
   String get payrollGateToPayTitle => 'Approved payments to pay';
 
   @override
-  String get payrollGateToPayHint =>
-      'A salary only leaves the cash register through an approved or declared payment.';
+  String get payrollGateToPayHint => 'A salary only leaves the cash register through an approved or declared payment.';
 
   @override
   String payrollGateRow(String agents, String amount) {

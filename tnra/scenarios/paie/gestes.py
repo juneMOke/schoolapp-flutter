@@ -136,3 +136,13 @@ def toucher_lisse(a, texte):
     """Touche un texte exact dont les espaces peuvent être insécables."""
     montre(a, texte)
     a.toucher(next(t for t in a.textes() if lisse(t).strip() == texte))
+
+
+CAISSE = 500_000  # l'ouverture de la caisse en dollars, posée par le jeu
+
+
+def caisse(devise="USD"):
+    """Ce que tient la caisse, d'après la Trésorerie."""
+    code, vue = api("GET", "/treasury/overview")
+    assert code == 200, (code, vue)
+    return next(r["balanceInCents"] for r in vue["registers"] if r["register"]["currency"] == devise)

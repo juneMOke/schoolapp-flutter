@@ -20834,7 +20834,7 @@
   "payrollPaymentsCashShort": "{amount} short in cash",
   "@payrollPaymentsCashShort": {"placeholders": {"amount": {"type": "String"}}},
   "payrollPaymentsCashShortHint": "Check the cash register before paying. The payment is not blocked.",
-  "payrollPaymentsCashUnknown": "Cash balance not read: it needs the network and Treasury access.",
+  "payrollPaymentsCashUnknown": "Cash balance not read: it needs the network, Treasury access and an open register in this currency.",
   "payrollPaymentsCashNeeds": "{need} in cash · {available} available after payments already approved",
   "@payrollPaymentsCashNeeds": {"placeholders": {"need": {"type": "String"}, "available": {"type": "String"}}},
   "payrollPaymentsCashBalance": "Balance {balance} · after: {after}",

@@ -15,6 +15,7 @@ import rh_presences as pres  # noqa: E402
 
 rh = pres.rh
 JOUR, HEURE = date.fromisoformat(VOULUE[:10]), VOULUE[11:]
+CAISSE = 500_000  # la caisse en dollars s'ouvre ce matin avec 5 000 $
 PLAFOND = 100_000  # 1 000 $ de déclarations non encore vérifiées
 
 
@@ -52,6 +53,7 @@ def remplir():
     pres.geste(qui, "CLOSE_MONTH", fin, "16:55")
     pres.regler(JOUR, HEURE)
     regler_les_paiements(qui)
+    rh.appel("POST", "/treasury/cash-registers", {"currency": "USD", "openingAmountInCents": CAISSE}, qui["jeton"])
     verifier(qui)
     print("RH · Paie de test prêt : septembre clos, rien de payé.")
 

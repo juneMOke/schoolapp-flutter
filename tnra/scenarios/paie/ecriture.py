@@ -3,7 +3,7 @@ import json
 import time
 
 from scenarios import scenario
-from scenarios.paie.gestes import (PAIEMENTS, arrive, brouillon_ailleurs, etat_du_mois, livre, montre, montre_montant,
+from scenarios.paie.gestes import (CAISSE, PAIEMENTS, arrive, brouillon_ailleurs, caisse, etat_du_mois, livre, montre, montre_montant,
                                    ouvrir_paiement, paiement, toucher_lisse)
 
 _suivi = {}
@@ -50,6 +50,7 @@ def s1_verser(a):
     a.verifie(p["verse"] == p["total"], f"Versé {p['verse']} sur {p['total']}.")
     n = int(a.base(f"select count(*) from payroll_disbursements where payment_id = '{_suivi['id']}' and cancelled_at is null"))
     a.verifie(n == _suivi["agents"], f"{n} versement(s) pour {_suivi['agents']} agents.")
+    a.verifie(caisse() == CAISSE - p["verse"], f"La caisse tient {caisse()} au lieu de {CAISSE - p['verse']}.")
     a.fermer()
     ouvrir_paiement(a, _suivi["id"])
     montre(a, "Tous les versements sont enregistrés")
@@ -82,14 +83,14 @@ def s2_deuxieme_tranche(a):
     a.aller(PAIEMENTS, assistant="salaires", mois="2026-09")
     montre(a, "Nouveau paiement de salaires", "Mois de salaire")
     a.capture("assistant-periode")
-    a.toucher("Continuer")
+    a.toucher("Calcul", -1)
     montre(a, "Net calculé pour septembre 2026")
     a.capture("assistant-calcul")
-    a.toucher("Continuer")
+    a.toucher("Montants à verser", -1)
     montre(a, "Part à verser")
     toucher_lisse(a, "50 %")
     a.capture("assistant-montants")
-    a.toucher("Continuer")
+    a.toucher("Espèces & envoi", -1)
     montre(a, "Comment ce paiement est-il approuvé ?")
     a.toucher("Demander la validation")
     a.capture("assistant-envoi")
@@ -128,11 +129,10 @@ def s4_corriger(a):
 
 @scenario("S7 · la direction valide la 2e tranche depuis Dépenses ▸ Validations", "depenses-validations", "direction", ecrit=True, ordre=23)
 def s7_valider_depuis_depenses(a):
-    a.aller("/home/dep-validations")
+    a.aller("/home/depenses-validations")
     a.charge()
-    montre(a, "2e tranche")
+    montre(a, "Paiements de salaires à valider", "PAI-202610-02")
     a.capture("depenses-validations")
-    ouvrir_paiement(a, _suivi["deux"])
     a.toucher("Valider")
     arrive(a, _suivi["deux"], "APPROVED")
 
@@ -169,24 +169,27 @@ def s14_hors_ligne(a):
 @scenario("S9 · déclarer avec l'accord du promoteur, agents déjà payés : versé, à vérifier", "paie-paiements", "econome", ecrit=True, ordre=30)
 def s9_declarer(a):
     avant = [_suivi["id"], _suivi["deux"]]
+    _suivi["caisse"] = caisse()
     a.aller(PAIEMENTS, assistant="salaires", mois="2026-09")
     montre(a, "Nouveau paiement de salaires", "Mois de salaire")
-    a.toucher("Continuer")
+    a.toucher("Calcul", -1)
     montre(a, "Net calculé pour septembre 2026")
-    a.toucher("Continuer")
+    a.toucher("Montants à verser", -1)
     montre(a, "Part à verser")
     toucher_lisse(a, "50 %")
-    a.toucher("Continuer")
+    a.toucher("Espèces & envoi", -1)
     montre(a, "Comment ce paiement est-il approuvé ?")
     a.toucher("Déclarer avec l'accord du promoteur")
     montre(a, "Comment l'accord a-t-il été donné ?")
     a.toucher("Par WhatsApp")
     a.toucher("Oui, déjà payés")
+    a.toucher("Tous ont signé")
     a.capture("assistant-declaration")
     a.toucher("Déclarer le paiement versé")
     a.attendre(lambda: (_dernier(a, avant) or {}).get("status") == "PAID", "la déclaration au serveur", 90)
     p = _dernier(a, avant)
     a.verifie(p["circuit"] == "DECLARATION" and p["review"] == "TO_REVIEW" and p["verse"] == p["total"], json.dumps(p))
+    a.verifie(caisse() == _suivi["caisse"] - p["verse"], f"La caisse tient {caisse()} après {p['verse']} versés.")
     _suivi["trois"] = p["id"]
 
 
@@ -212,4 +215,85 @@ def s10_annuler(a):
     a.toucher("Annuler la déclaration", -1)
     p = arrive(a, _suivi["trois"], "CANCELLED")
     a.verifie(p["verse"] == 0, f"Encore {p['verse']} versés.")
+    a.verifie(caisse() == _suivi["caisse"], f"La caisse tient {caisse()} au lieu de {_suivi['caisse']}.")
     a.verifie(etat_du_mois(a) == "VALIDATED", "Le mois doit rester verrouillé.")
+
+
+@scenario("M1 · l'économe crée un arriéré à la main pour un agent : il attend la direction", "paie-arrieres", "econome", ecrit=True, ordre=40)
+def m1_creer_arriere(a):
+    a.aller(PAIEMENTS, assistant="arriere-manuel")
+    montre(a, "À qui l'école doit-elle cet arriéré ?")
+    a.toucher("NSIMBA LUZOLO", -1)
+    a.toucher("Nature & montant", -1)
+    montre(a, "Nature de l'arriéré")
+    a.toucher("Rappel / régularisation")
+    a.taper("45", champ=0)
+    montre(a, "45,00 $")
+    a.taper("Prime de rentrée oubliée", champ=1)
+    a.capture("arriere-nature")
+    a.toucher("Approbation", -1)
+    montre(a, "Comment cet arriéré est-il approuvé ?")
+    a.toucher("Demander la validation")
+    a.capture("arriere-envoi")
+    a.toucher("Soumettre l'arriéré")
+    a.attendre(lambda: a.base("select count(*) from payroll_manual_arrears where status = 'SUBMITTED'") == "1", "l'arriéré au serveur", 60)
+    montre(a, "Arriérés créés à la main", "Accueil")
+    a.capture("arriere-soumis")
+
+
+@scenario("M2 · la direction approuve l'arriéré : il est dû", "paie-arrieres", "direction", ecrit=True, ordre=41)
+def m2_approuver_arriere(a):
+    a.aller("/home/paie-arrieres")
+    a.charge()
+    montre(a, "Arriérés créés à la main", "Régularisation")
+    a.toucher("Régularisation", -1)
+    montre(a, "Prime de rentrée oubliée")
+    a.capture("arriere-fenetre")
+    a.toucher("Approuver", -1)
+    a.attendre(lambda: a.base("select count(*) from payroll_manual_arrears where status = 'APPROVED'") == "1", "l'approbation au serveur", 60)
+
+
+@scenario("S11 · payer les arriérés d'un agent : septembre et l'arriéré créé à la main, un seul paiement", "paie-paiements", "econome", ecrit=True, ordre=42)
+def s11_payer_arrieres(a):
+    avant = [_suivi["id"], _suivi["deux"], _suivi["trois"]]
+    tenu = caisse()
+    a.aller(PAIEMENTS, assistant="arrieres")
+    montre(a, "Nouveau paiement d'arriérés", "Dette salariale")
+    a.capture("arrieres-agents")
+    a.toucher("NSIMBA LUZOLO", -1)
+    a.toucher("Espèces & envoi", -1)
+    montre(a, "Comment ce paiement est-il approuvé ?")
+    a.toucher("Déclarer avec l'accord du promoteur")
+    a.toucher("Donné de vive voix")
+    a.toucher("Oui, déjà payés")
+    a.toucher("Tous ont signé")
+    a.capture("arrieres-envoi")
+    a.toucher("Déclarer le paiement versé")
+    a.attendre(lambda: (_dernier(a, avant) or {}).get("status") == "PAID", "le paiement d'arriérés au serveur", 90)
+    p = _dernier(a, avant)
+    _suivi["quatre"] = p["id"]
+    a.verifie(caisse() == tenu - p["verse"], f"La caisse tient {caisse()} après {p['verse']}.")
+    sources = a.base("select string_agg(distinct i.source, ',' order by i.source) from payroll_payment_items i "
+                     f"where i.payment_id = '{p['id']}'")
+    a.verifie(sources == "MANUAL,PAYROLL", f"Sources : {sources}.")
+
+
+@scenario("S10 · la direction déclare conforme", "paie-paiements", "direction", ecrit=True, ordre=43)
+def s10_conforme(a):
+    ouvrir_paiement(a, _suivi["quatre"])
+    montre(a, "à vérifier par la direction")
+    a.toucher("Conforme")
+    a.attendre(lambda: paiement(a, f"id = '{_suivi['quatre']}'")["review"] == "CONFORM", "la vérification au serveur", 60)
+
+
+@scenario("Lecture · les écrans après le circuit, à trois formats", "paie-tableau-de-bord", "econome", ecrit=True, ordre=50)
+def lecture_apres(a):
+    for nom, page, *suite in (("tableau", "tableau-de-bord"), ("paiements", "paiements"), ("dossiers", "dossiers"),
+                              ("arrieres", "arrieres"), ("avances", "avances"), ("configuration", "configuration")):
+        for forme in ("poste", "tablette", "telephone"):
+            a.format(forme)
+            a.aller(f"/home/paie-{page}")
+            a.charge()
+            a.aucune_erreur()
+            a.capture(f"fin-{nom}-{forme}")
+    a.format("poste")

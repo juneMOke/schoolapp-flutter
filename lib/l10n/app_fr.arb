@@ -20530,7 +20530,7 @@
   "payrollPaymentsCashShort": "Il manque {amount} en espèces",
   "@payrollPaymentsCashShort": {"placeholders": {"amount": {"type": "String"}}},
   "payrollPaymentsCashShortHint": "Vérifiez la caisse avant de verser. Le paiement n'est pas bloqué.",
-  "payrollPaymentsCashUnknown": "Solde de la caisse non lu : il demande le réseau et l'accès à la Trésorerie.",
+  "payrollPaymentsCashUnknown": "Solde de la caisse non lu : il demande le réseau, l'accès à la Trésorerie et une caisse ouverte dans cette devise.",
   "payrollPaymentsCashNeeds": "{need} en espèces · {available} disponibles après les paiements déjà validés",
   "@payrollPaymentsCashNeeds": {"placeholders": {"need": {"type": "String"}, "available": {"type": "String"}}},
   "payrollPaymentsCashBalance": "Solde {balance} · après : {after}",

@@ -62,8 +62,7 @@ import 'app_localizations_fr.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,8 +70,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -84,18 +82,17 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('fr'),
+    Locale('fr')
   ];
 
   /// No description provided for @hello.
@@ -7212,12 +7209,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{due} ÷ {rate} → {given} · change {change}'**
-  String finCollectFormulaChange(
-    String due,
-    String rate,
-    String given,
-    String change,
-  );
+  String finCollectFormulaChange(String due, String rate, String given, String change);
 
   /// No description provided for @finCollectSwap.
   ///
@@ -7955,14 +7947,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{name}: {settled} of {total} students paid in full ({percent}%), {partial} partly, {none} nothing'**
-  String recouvrementBreakdownA11y(
-    String name,
-    int settled,
-    int total,
-    int percent,
-    int partial,
-    int none,
-  );
+  String recouvrementBreakdownA11y(String name, int settled, int total, int percent, int partial, int none);
 
   /// Tooltip of a level row's eye: opens the per-student control on that level.
   ///
@@ -8562,11 +8547,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{feeCount, plural, =0{No fee} =1{1 fee} other{{feeCount} fees}} · {trancheCount, plural, =1{1 instalment} other{{trancheCount} instalments}} · {unsettledCount, plural, =0{all settled} =1{1 left to settle} other{{unsettledCount} left to settle}}'**
-  String facturationDetailChargesSummary(
-    int feeCount,
-    int trancheCount,
-    int unsettledCount,
-  );
+  String facturationDetailChargesSummary(int feeCount, int trancheCount, int unsettledCount);
 
   /// No description provided for @facturationDetailChargesRetry.
   ///
@@ -9220,9 +9201,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Do you really want to remove allocation #{allocationIndex}? This action cannot be undone.'**
-  String facturationCreatePaymentRemoveAllocationConfirmMessage(
-    int allocationIndex,
-  );
+  String facturationCreatePaymentRemoveAllocationConfirmMessage(int allocationIndex);
 
   /// No description provided for @facturationCreatePaymentRemoveAllocationConfirmAction.
   ///
@@ -10422,10 +10401,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{label} {amount}'**
-  String facturationCreatePaymentGroupVentilationItem(
-    String label,
-    String amount,
-  );
+  String facturationCreatePaymentGroupVentilationItem(String label, String amount);
 
   /// No description provided for @facturationCreatePaymentGroupExpandAction.
   ///
@@ -10623,20 +10599,13 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'You are about to collect {amount} for {student}, paid by {payer}.'**
-  String facturationCreatePaymentConfirmSentence(
-    String amount,
-    String student,
-    String payer,
-  );
+  String facturationCreatePaymentConfirmSentence(String amount, String student, String payer);
 
   /// No description provided for @facturationCreatePaymentConfirmSentenceNoPayer.
   ///
   /// In en, this message translates to:
   /// **'You are about to collect {amount} for {student}.'**
-  String facturationCreatePaymentConfirmSentenceNoPayer(
-    String amount,
-    String student,
-  );
+  String facturationCreatePaymentConfirmSentenceNoPayer(String amount, String student);
 
   /// No description provided for @facturationCreatePaymentConfirmDistributionTitle.
   ///
@@ -12634,12 +12603,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{name}, {before}; after: {after}{recommended, select, yes{. Recommended} other{}}'**
-  String clsRepChoiceSemantics(
-    String name,
-    String before,
-    String after,
-    String recommended,
-  );
+  String clsRepChoiceSemantics(String name, String before, String after, String recommended);
 
   /// No description provided for @clsRepTransferred.
   ///
@@ -14301,11 +14265,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Present {presence}%, justified {justified}%, unjustified {unjustified}%'**
-  String attendanceOverviewSplitA11yLabel(
-    String presence,
-    String justified,
-    String unjustified,
-  );
+  String attendanceOverviewSplitA11yLabel(String presence, String justified, String unjustified);
 
   /// No description provided for @attendanceOverviewEvolutionTitle.
   ///
@@ -15007,11 +14967,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{resource} — {cause}: {detail}'**
-  String syncReadDiagnosticLineWithDetail(
-    String resource,
-    String cause,
-    String detail,
-  );
+  String syncReadDiagnosticLineWithDetail(String resource, String cause, String detail);
 
   /// No description provided for @syncErrorsHeldTitle.
   ///
@@ -15545,10 +15501,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Receipt cancelled by the school on {date} — {reason}'**
-  String facturationReceiptCancelledWithReasonNotice(
-    String date,
-    String reason,
-  );
+  String facturationReceiptCancelledWithReasonNotice(String date, String reason);
 
   /// No description provided for @ticketDocumentTitle.
   ///
@@ -17462,12 +17415,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'The spread runs from {bestRate}% ({bestGroup}) to {worstRate}% ({worstGroup}). A gap this wide says more about follow-up practice than about what families can pay.'**
-  String recouvrementInsightSpreadBody(
-    int bestRate,
-    String bestGroup,
-    int worstRate,
-    String worstGroup,
-  );
+  String recouvrementInsightSpreadBody(int bestRate, String bestGroup, int worstRate, String worstGroup);
 
   /// No description provided for @recouvrementInsightSimulationTitle.
   ///
@@ -21919,12 +21867,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{name} · {amount} · {month} — {reason}'**
-  String payrollRegularizeRow(
-    String name,
-    String amount,
-    String month,
-    String reason,
-  );
+  String payrollRegularizeRow(String name, String amount, String month, String reason);
 
   /// No description provided for @payrollRefusedReopened.
   ///
@@ -22842,13 +22785,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Attendance for {month}: {absences} unexcused absences, {justified} excused, {lates} late arrivals ({minutes} min) — unexcused absences are deducted pro rata to the month\'s working days.'**
-  String payrollPayslipAttendanceDeducted(
-    String month,
-    int absences,
-    int justified,
-    int lates,
-    int minutes,
-  );
+  String payrollPayslipAttendanceDeducted(String month, int absences, int justified, int lates, int minutes);
 
   /// No description provided for @payrollPayslipBase.
   ///
@@ -22896,13 +22833,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{month} attendance: {absences} unexcused absences, {justified} excused, {lates} late arrivals ({minutes} min) — no effect on the amount.'**
-  String payrollPayslipAttendance(
-    String month,
-    int absences,
-    int justified,
-    int lates,
-    int minutes,
-  );
+  String payrollPayslipAttendance(String month, int absences, int justified, int lates, int minutes);
 
   /// No description provided for @payrollPayslipPayment.
   ///
@@ -22968,18 +22899,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Hello {name}, your payslip for {month} ({school}): gross {gross}; deductions {deductions}; total deductions {total}; {days}; net {net}; received {paid}; remaining {rest}.'**
-  String payrollPayslipWhatsappMessageV2(
-    String name,
-    String month,
-    String school,
-    String gross,
-    String deductions,
-    String total,
-    String days,
-    String net,
-    String paid,
-    String rest,
-  );
+  String payrollPayslipWhatsappMessageV2(String name, String month, String school, String gross, String deductions, String total, String days, String net, String paid, String rest);
 
   /// No description provided for @payrollEmptyStaff.
   ///
@@ -26735,11 +26655,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Student deactivated since {date}{reason, select, none{} other{ · {reason}}}{precision, select, none{} other{ — {precision}}}.'**
-  String suspensionBannerHeadline(
-    DateTime date,
-    String reason,
-    String precision,
-  );
+  String suspensionBannerHeadline(DateTime date, String reason, String precision);
 
   /// No description provided for @suspensionBannerEffects.
   ///
@@ -27021,12 +26937,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{rank}, {subject} {classroom}, {status}'**
-  String journalLineSemantics(
-    String rank,
-    String subject,
-    String classroom,
-    String status,
-  );
+  String journalLineSemantics(String rank, String subject, String classroom, String status);
 
   /// No description provided for @journalCourseTitle.
   ///
@@ -27296,11 +27207,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Removed period, {subject} {classroom}, {status}'**
-  String journalLineSemanticsNoSlot(
-    String subject,
-    String classroom,
-    String status,
-  );
+  String journalLineSemanticsNoSlot(String subject, String classroom, String status);
 
   /// No description provided for @journalFieldSemantics.
   ///
@@ -28440,12 +28347,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Hello {guardian}, {school} has sent you an announcement about {student}: “{title}”. Tap the button below to read it in full.'**
-  String communicationWhatsappTemplate(
-    String guardian,
-    String school,
-    String student,
-    String title,
-  );
+  String communicationWhatsappTemplate(String guardian, String school, String student, String title);
 
   /// No description provided for @communicationWhatsappFooter.
   ///
@@ -31529,13 +31431,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{when} · {onTime} on time · {late} late · {absent} absent · {unscored} not marked'**
-  String hrPresDashDayBar(
-    String when,
-    int onTime,
-    int late,
-    int absent,
-    int unscored,
-  );
+  String hrPresDashDayBar(String when, int onTime, int late, int absent, int unscored);
 
   /// No description provided for @hrPresDashCalendar.
   ///
@@ -32543,14 +32439,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Hello {name}, here is your attendance for {month}: {late, plural, =0{never late} =1{late once} other{late {late} times}}, {absences, plural, =0{no absence} =1{1 absence} other{{absences} absences}}, {toJustify} to justify. Please stop by the office. {school}'**
-  String hrPresFileRemindMessage(
-    String name,
-    String month,
-    int late,
-    int absences,
-    int toJustify,
-    String school,
-  );
+  String hrPresFileRemindMessage(String name, String month, int late, int absences, int toJustify, String school);
 
   /// No description provided for @hrPresFileRemindPlain.
   ///
@@ -37152,11 +37041,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Next instalment: {amount} on the {month} payroll · {carried} carried over'**
-  String payrollAgentNextInstallmentCarried(
-    String amount,
-    String month,
-    String carried,
-  );
+  String payrollAgentNextInstallmentCarried(String amount, String month, String carried);
 
   /// No description provided for @payrollAgentArrearsDetail.
   ///
@@ -40606,12 +40491,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{name}, student {index} of {total}, {percent} percent provisional'**
-  String coteStudentAnnounceProvisional(
-    String name,
-    int index,
-    int total,
-    int percent,
-  );
+  String coteStudentAnnounceProvisional(String name, int index, int total, int percent);
 
   /// No description provided for @coteStudentAnnounceNoGrade.
   ///
@@ -41481,11 +41361,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{percent}% · {receipts} receipts · {students} students'**
-  String finDashFeeItemCaption(
-    String percent,
-    String receipts,
-    String students,
-  );
+  String finDashFeeItemCaption(String percent, String receipts, String students);
 
   /// No description provided for @finDashFeeItemUnnamed.
   ///
@@ -44743,11 +44619,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{register} over time: opening {opening}, balance {balance}'**
-  String treasuryChartSemantics(
-    String register,
-    String opening,
-    String balance,
-  );
+  String treasuryChartSemantics(String register, String opening, String balance);
 
   /// No description provided for @treasuryEmptyClosing.
   ///
@@ -45185,12 +45057,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{current} stays in force until {end}; {year} takes over on {start}.'**
-  String schoolCalendarPublishRelay(
-    String current,
-    String end,
-    String year,
-    String start,
-  );
+  String schoolCalendarPublishRelay(String current, String end, String year, String start);
 
   /// No description provided for @schoolCalendarPublishReference.
   ///
@@ -47902,23 +47769,13 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{currency} · {rate}% recovered · {paid} of {due}'**
-  String recoveryEvolutionCurrent(
-    String currency,
-    int rate,
-    String paid,
-    String due,
-  );
+  String recoveryEvolutionCurrent(String currency, int rate, String paid, String due);
 
   /// No description provided for @recoveryEvolutionTooltip.
   ///
   /// In en, this message translates to:
   /// **'On {date}: {rate}%\n{paid} of {due}'**
-  String recoveryEvolutionTooltip(
-    String date,
-    int rate,
-    String paid,
-    String due,
-  );
+  String recoveryEvolutionTooltip(String date, int rate, String paid, String due);
 
   /// No description provided for @recoveryEvolutionNothingDue.
   ///
@@ -48356,13 +48213,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{label}: {collected} collected of {expected}, {rate}%, {remaining} left'**
-  String recoveryRatesRowA11y(
-    String label,
-    String collected,
-    String expected,
-    int rate,
-    String remaining,
-  );
+  String recoveryRatesRowA11y(String label, String collected, String expected, int rate, String remaining);
 
   /// No description provided for @recoveryRatesRowNotBilledA11y.
   ///
@@ -48614,12 +48465,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{classroom}: {headcount} → {remaining} students, {percent}% of the headcount kept'**
-  String recoverySimulationRowA11y(
-    String classroom,
-    int headcount,
-    int remaining,
-    int percent,
-  );
+  String recoverySimulationRowA11y(String classroom, int headcount, int remaining, int percent);
 
   /// No description provided for @recoverySimulationNoteLead.
   ///
@@ -48697,13 +48543,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'On {fee}, from {bestPercent}% ({bestClass}) to {worstPercent}% ({worstClass}): the gap owes more to follow-up than to families.'**
-  String recoveryInsightSpreadBody(
-    String fee,
-    int bestPercent,
-    String bestClass,
-    int worstPercent,
-    String worstClass,
-  );
+  String recoveryInsightSpreadBody(String fee, int bestPercent, String bestClass, int worstPercent, String worstClass);
 
   /// No description provided for @recoveryInsightSimulationTitle.
   ///
@@ -48721,11 +48561,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'No class would fall below {percent}%: the measure would remain tenable, with {remaining} of {headcount} students kept.'**
-  String recoveryInsightSimulationTenable(
-    int percent,
-    int remaining,
-    int headcount,
-  );
+  String recoveryInsightSimulationTenable(int percent, int remaining, int headcount);
 
   /// No description provided for @feeControlExportTitle.
   ///
@@ -51689,12 +51525,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'In {currency}: {when}, {amount}, i.e. {percent}% of what is shown.'**
-  String feesInsightBestLine(
-    String when,
-    String amount,
-    int percent,
-    String currency,
-  );
+  String feesInsightBestLine(String when, String amount, int percent, String currency);
 
   /// No description provided for @feesInsightTrendTitle.
   ///
@@ -51706,23 +51537,13 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'In {currency}: up {percent}% compared with {period} ({amount}), over the same number of days.'**
-  String feesInsightTrendUp(
-    String currency,
-    String percent,
-    String period,
-    String amount,
-  );
+  String feesInsightTrendUp(String currency, String percent, String period, String amount);
 
   /// No description provided for @feesInsightTrendDown.
   ///
   /// In en, this message translates to:
   /// **'In {currency}: down {percent}% compared with {period} ({amount}), over the same number of days.'**
-  String feesInsightTrendDown(
-    String currency,
-    String percent,
-    String period,
-    String amount,
-  );
+  String feesInsightTrendDown(String currency, String percent, String period, String amount);
 
   /// No description provided for @feesInsightTrendFlat.
   ///
@@ -54494,12 +54315,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{girlsCount, plural, =1{1 girl} other{{girls} girls}} · {boysCount, plural, =1{1 boy} other{{boys} boys}}'**
-  String insTdbGaugeGirlsDetail(
-    int girlsCount,
-    int boysCount,
-    String girls,
-    String boys,
-  );
+  String insTdbGaugeGirlsDetail(int girlsCount, int boysCount, String girls, String boys);
 
   /// No description provided for @insTdbGaugeNew.
   ///
@@ -54535,14 +54351,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{count} students enrolled for {year}, as of {date}. {girls}% girls, {newPercent}% new students, {complete}% complete files.'**
-  String insTdbBannerA11y(
-    String count,
-    String year,
-    String date,
-    int girls,
-    int newPercent,
-    int complete,
-  );
+  String insTdbBannerA11y(String count, String year, String date, int girls, int newPercent, int complete);
 
   /// No description provided for @insTdbOffline.
   ///
@@ -56822,12 +56631,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{level} · stopped at step {step} of {total} · {stepName}'**
-  String feDiscardDraftStopped(
-    String level,
-    int step,
-    int total,
-    String stepName,
-  );
+  String feDiscardDraftStopped(String level, int step, int total, String stepName);
 
   /// No description provided for @feDiscardDraftNoCharge.
   ///
@@ -61303,13 +61107,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{effectif, plural, =1{1 student} other{{effectif} students}} · {classes} ranked · as of {date} · pass mark {seuil}% · {etat}'**
-  String rcvStatus(
-    int effectif,
-    int classes,
-    String date,
-    int seuil,
-    String etat,
-  );
+  String rcvStatus(int effectif, int classes, String date, int seuil, String etat);
 
   /// No description provided for @rcvProvisional.
   ///
@@ -64315,12 +64113,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{detail} · {count, plural, =0{0 sales} =1{1 sale} other{{n} sales}} · {amounts} collected'**
-  String shopJournalSubtitle(
-    String detail,
-    int count,
-    String n,
-    String amounts,
-  );
+  String shopJournalSubtitle(String detail, int count, String n, String amounts);
 
   /// No description provided for @shopJournalSubtitleStudents.
   ///
@@ -73061,7 +72854,7 @@ abstract class AppLocalizations {
   /// No description provided for @payrollPaymentsCashUnknown.
   ///
   /// In en, this message translates to:
-  /// **'Cash balance not read: it needs the network and Treasury access.'**
+  /// **'Cash balance not read: it needs the network, Treasury access and an open register in this currency.'**
   String get payrollPaymentsCashUnknown;
 
   /// No description provided for @payrollPaymentsCashNeeds.
@@ -75075,8 +74868,7 @@ abstract class AppLocalizations {
   String get payrollGateOpen;
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -75085,26 +74877,25 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'fr'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'fr'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
+
+
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en':
-      return AppLocalizationsEn();
-    case 'fr':
-      return AppLocalizationsFr();
+    case 'en': return AppLocalizationsEn();
+    case 'fr': return AppLocalizationsFr();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.',
+    'that was used.'
   );
 }
