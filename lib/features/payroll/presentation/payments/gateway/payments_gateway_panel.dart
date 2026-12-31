@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:school_app_flutter/core/components/popins/kuba_button.dart';
 import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
@@ -12,6 +11,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payments/payroll_payment_enums.dart';
 import 'package:school_app_flutter/features/payroll/domain/services/payments/payroll_payment_entry.dart';
 import 'package:school_app_flutter/features/payroll/domain/services/payments/payroll_payment_policy.dart';
+import 'package:school_app_flutter/features/payroll/presentation/helpers/payroll_links.dart';
 import 'package:school_app_flutter/features/payroll/presentation/payments/actions/payment_actions.dart';
 import 'package:school_app_flutter/features/payroll/presentation/payments/bloc/payroll_payments_cubit.dart';
 import 'package:school_app_flutter/features/payroll/presentation/payments/gateway/payments_gateway.dart';
@@ -189,8 +189,10 @@ class _Row extends StatelessWidget {
           icon: Icons.open_in_new_rounded,
           tone: KubaButtonTone.outline,
           height: AppDimensions.minTouchTarget,
-          onPressed: () =>
-              context.go(AppRoutesNames.hrPayrollPaymentPath(entry.id)),
+          onPressed: () => PayrollLinks.go(
+            context,
+            AppRoutesNames.hrPayrollPaymentPath(entry.id),
+          ),
         ),
         if (onSheet case final sheet?)
           KubaButton(

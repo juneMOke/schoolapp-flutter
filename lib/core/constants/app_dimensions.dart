@@ -1289,7 +1289,7 @@ class AppDimensions {
   static const payrollCfgSimulation = 300.0;
   static const payrollCfgColumnsMin = 1080.0;
   static const payrollCfgFieldPairMin = 420.0;
-  static const payrollCfgTileMin = 125.0;
+  static const payrollCfgTileMin = 145.0;
   static const payrollCfgSuffixMax = 150.0;
   static const payrollCfgIcon = 34.0;
   static const payrollCfgMonth = 84.0;

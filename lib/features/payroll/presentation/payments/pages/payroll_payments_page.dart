@@ -19,6 +19,7 @@ import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
 import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_layout.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_enums.dart';
+import 'package:school_app_flutter/features/payroll/presentation/helpers/payroll_links.dart';
 import 'package:school_app_flutter/features/payroll/presentation/bloc/payroll_notice.dart';
 import 'package:school_app_flutter/features/payroll/presentation/helpers/payroll_labels.dart';
 import 'package:school_app_flutter/features/payroll/presentation/helpers/payroll_local_write.dart';
@@ -213,8 +214,10 @@ class _PayrollPaymentsScreenState extends State<PayrollPaymentsScreen> {
             actions: actions,
             width: width,
             online: online,
-            onOpenRecord: (staff) =>
-                context.go(AppRoutesNames.hrPayrollRecordPath(staff)),
+            onOpenRecord: (staff) => PayrollLinks.go(
+              context,
+              AppRoutesNames.hrPayrollRecordPath(staff),
+            ),
           )
         else ...[
           PaymentsBanner(

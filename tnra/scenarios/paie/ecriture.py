@@ -133,6 +133,11 @@ def s7_valider_depuis_depenses(a):
     a.charge()
     montre(a, "Paiements de salaires à valider", "PAI-202610-02")
     a.capture("depenses-validations")
+    a.toucher("Ouvrir le paiement")
+    montre(a, "Retour aux paiements", "Accueil")  # le menu reste autour
+    a.aller("/home/depenses-validations")
+    a.charge()
+    montre(a, "PAI-202610-02")
     a.toucher("Valider")
     arrive(a, _suivi["deux"], "APPROVED")
 
@@ -227,9 +232,10 @@ def m1_creer_arriere(a):
     a.toucher("Nature & montant", -1)
     montre(a, "Nature de l'arriéré")
     a.toucher("Rappel / régularisation")
-    a.taper("45", champ=0)
+    champ = len(a.champs()) - 2  # montant, puis motif : les derniers, au-dessus de la page
+    a.taper("45", champ=champ)
     montre(a, "45,00 $")
-    a.taper("Prime de rentrée oubliée", champ=1)
+    a.taper("Prime de rentrée oubliée", champ=champ + 1)
     a.capture("arriere-nature")
     a.toucher("Approbation", -1)
     montre(a, "Comment cet arriéré est-il approuvé ?")
@@ -250,6 +256,7 @@ def m2_approuver_arriere(a):
     montre(a, "Prime de rentrée oubliée")
     a.capture("arriere-fenetre")
     a.toucher("Approuver", -1)
+    a.toucher("Approuver l'arriéré", -1)
     a.attendre(lambda: a.base("select count(*) from payroll_manual_arrears where status = 'APPROVED'") == "1", "l'approbation au serveur", 60)
 
 
@@ -260,7 +267,19 @@ def s11_payer_arrieres(a):
     a.aller(PAIEMENTS, assistant="arrieres")
     montre(a, "Nouveau paiement d'arriérés", "Dette salariale")
     a.capture("arrieres-agents")
-    a.toucher("NSIMBA LUZOLO", -1)
+    # Tous cochés d'office : 1 284 $ passent le plafond de 1 000 $, la déclaration se bloque.
+    a.toucher("Espèces & envoi", -1)
+    a.toucher("Déclarer avec l'accord du promoteur")
+    a.toucher("Donné de vive voix")
+    a.toucher("Déclarer le paiement", -1)
+    time.sleep(3)
+    a.verifie(_dernier(a, avant) is None, "Une déclaration au-dessus du plafond est partie.")
+    a.capture("arrieres-plafond")
+    a.aller(PAIEMENTS)
+    a.fermer()
+    agent = a.base("select id from staff_members where upper(last_name) = 'NSIMBA' limit 1")
+    a.aller(PAIEMENTS, assistant="arrieres", agent=agent)
+    montre(a, "Nouveau paiement d'arriérés", "141,00 $")
     a.toucher("Espèces & envoi", -1)
     montre(a, "Comment ce paiement est-il approuvé ?")
     a.toucher("Déclarer avec l'accord du promoteur")

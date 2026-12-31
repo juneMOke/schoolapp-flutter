@@ -2,10 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
 import 'package:school_app_flutter/core/offline/network_status_cubit.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
+import 'package:school_app_flutter/features/payroll/presentation/helpers/payroll_links.dart';
 import 'package:school_app_flutter/features/payroll/presentation/payments/assistants/arrears/arrears_wizard.dart';
 import 'package:school_app_flutter/features/payroll/presentation/payments/assistants/common/wizard_send.dart';
 import 'package:school_app_flutter/features/payroll/presentation/payments/assistants/manual/manual_arrear_wizard.dart';
@@ -89,7 +89,7 @@ class _PaymentAssistantsState extends State<PaymentAssistants> {
     if (result.paymentId case final id?) {
       cubit.openPayment(id);
     } else if (request.kind == PayrollAssistant.manualArrear) {
-      GoRouter.maybeOf(context)?.go(AppRoutesNames.hrPayrollArrears);
+      PayrollLinks.go(context, AppRoutesNames.hrPayrollArrears);
     }
   }
 
