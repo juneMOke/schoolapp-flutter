@@ -92,6 +92,12 @@ Demande une date simulée (vendredi 11 décembre 2026, 10 h), le relais (`TNRA_P
 
 Les onglets du navigateur ne sont pas couverts : l'outil pilote l'application Linux.
 
+## Cours (`--module=cours`)
+
+Demande une date simulée (mardi 12 janvier 2027, 10 h 30), le relais et le jeu `tnra/jeux/cours.py`. Trois comptes :
+`enseignant`, `direction`, `sanscours`. Emploi du temps, Mes évaluations, Évaluation et Mon journal, avec la preuve en
+base ; l'annonce est vérifiée jusqu'au portail du parent. S15 (mise à jour depuis la v1) demande `TNRA_AVANT`.
+
 ## Finances (`--module=finances`)
 
 Tableau de bord, Encaissement, Frais et échéances. Date simulée : samedi 5 septembre 2026, 16 h 50 (celle des maquettes).

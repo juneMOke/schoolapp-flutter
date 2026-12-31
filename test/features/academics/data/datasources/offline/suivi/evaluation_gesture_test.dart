@@ -225,8 +225,19 @@ void main() {
     expect(row.titre, 'Interrogation 1');
     expect(row.cadreRejectionCode, 'EVALUATION_LOCKED');
 
+    // Le moteur a rangé le refus : « J'ai compris » l'enlève de la file.
+    final id = EvaluationGesture.cadre.outboxId('ev-1');
+    await outbox.markSyncError(id, 'EVALUATION_LOCKED');
     await repo.dismissRefusal('ev-1', EvaluationGesture.cadre);
     expect((await read()).cadreRejectionCode, isNull);
+    expect(await outbox.errorCount(), 0);
+  });
+
+  test('« J\'ai compris » ne retire pas un geste refait depuis', () async {
+    await seed();
+    await repo.saveFiche('ev-1', fiche());
+    await repo.dismissRefusal('ev-1', EvaluationGesture.cadre);
+    expect(await outbox.pendingCount(), 1);
   });
 
   test(

@@ -75,17 +75,18 @@ class EvaluationGestureLocalDataSource {
     );
   }
 
-  Future<void> dismissRefusal(
-    EvaluationGesture gesture,
-    String evaluationId,
-  ) async {
-    await _db.update(
-      _table,
-      {'${gesture.column}_rejection_code': null},
-      where: 'id = ?',
-      whereArgs: [evaluationId],
-    );
-  }
+  /// « J'ai compris » : le motif s'efface, et l'envoi refusé quitte la file.
+  /// Sinon l'application resterait « en conflit » sans rien à y faire.
+  Future<void> dismissRefusal(EvaluationGesture gesture, String evaluationId) =>
+      _db.transaction((txn) async {
+        await txn.update(
+          _table,
+          {'${gesture.column}_rejection_code': null},
+          where: 'id = ?',
+          whereArgs: [evaluationId],
+        );
+        await OutboxDao(txn).deleteRefused(gesture.outboxId(evaluationId));
+      });
 
   /// Reprend l'horloge du serveur ([clientUpdatedAt]) sans jamais reculer :
   /// le prochain geste d'ici doit passer après celui d'une autre tablette.

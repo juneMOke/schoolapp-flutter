@@ -118,6 +118,7 @@ def date_refusee(a):
     a.verifie(a.base(f"select count(*) from note_evaluation where evaluation_id = '{ici}' and points_obtenus = 6") == "1", "La note est perdue.")
     a.toucher("J'ai compris")
     a.ne_voit_plus("ont été refusés")
+    tout_parti(a)  # plus de « Conflit » en haut de l'écran
 
 
 @scenario("S9 Au demi-point ; l'ancienne note 7,25 reste", "my-courses", "enseignant", ecrit=True, ordre=30)

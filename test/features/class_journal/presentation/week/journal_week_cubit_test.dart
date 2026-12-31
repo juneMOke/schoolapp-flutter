@@ -1,13 +1,17 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_fields.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_status.dart';
 import 'package:school_app_flutter/features/class_journal/domain/usecases/journal_entry_use_cases.dart';
+import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_change_source.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_week_cubit.dart';
 
 import 'journal_week_bench.dart';
+
+class _Source extends Mock implements JournalChangeSource {}
 
 void main() {
   late JournalWeekBench bench;
@@ -169,6 +173,27 @@ void main() {
     expect(cubit.state.seanceId, 'inconnue');
     await start();
     expect(cubit.state.seanceId, isNull);
+  });
+
+  test('une séance demandée attend la fin de la première descente', () async {
+    final pulled = Completer<void>();
+    final source = _Source();
+    when(() => source.watch(any())).thenReturn(() {});
+    when(source.pull).thenAnswer((_) => pulled.future);
+    final first = bench.cubit(source: source);
+    addTearDown(first.close);
+    final day = DateTime(2026, 10, 13);
+    bench.withCourses = false;
+    first
+      ..select(day)
+      ..openSeance(JournalWeekBench.id(k8A, day, slot(2)));
+    await first.start(JournalWeekBench.year);
+    expect(first.state.seance, isNull);
+
+    bench.withCourses = true;
+    pulled.complete();
+    await pumpEventQueue();
+    expect(first.state.seance?.coursId, k8A);
   });
 
   test('un jour et une séance demandés avant la lecture s\'ouvrent', () async {

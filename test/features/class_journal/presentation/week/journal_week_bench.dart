@@ -16,6 +16,7 @@ import 'package:school_app_flutter/features/class_journal/domain/services/journa
 import 'package:school_app_flutter/features/class_journal/domain/services/journal_ids.dart';
 import 'package:school_app_flutter/features/class_journal/domain/usecases/journal_entry_use_cases.dart';
 import 'package:school_app_flutter/features/class_journal/domain/usecases/prefill_journal_use_case.dart';
+import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_change_source.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_week_cubit.dart';
 import 'package:school_app_flutter/features/course_programme/domain/entities/chapitre.dart';
 import 'package:school_app_flutter/features/course_programme/domain/entities/chapitre_detail.dart';
@@ -262,7 +263,8 @@ class JournalWeekBench {
     chapter: LoadJournalChapterUseCase(_programme),
   );
 
-  JournalWeekCubit cubit() => JournalWeekCubit(
+  JournalWeekCubit cubit({JournalChangeSource? source}) => JournalWeekCubit(
+    source: source,
     load: load,
     prefill: prefill,
     save: SaveJournalEntryUseCase(journal),

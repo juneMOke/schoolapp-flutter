@@ -38,6 +38,9 @@ class JournalWeekCubit extends Cubit<JournalWeekState> {
   AcademicYear? _year;
   JournalDaySources? _sources;
   void Function()? _unwatch;
+
+  /// Le premier tirage court : il peut encore apporter la séance demandée.
+  bool _pulling = false;
   Timer? _minute;
   int _seq = 0;
 
@@ -72,10 +75,21 @@ class JournalWeekCubit extends Cubit<JournalWeekState> {
     final source = _source;
     if (source != null && _unwatch == null) {
       _unwatch = source.watch(() => unawaited(refresh()));
-      unawaited(source.pull());
+      unawaited(_pull(source));
     }
     _tick();
     await refresh();
+  }
+
+  Future<void> _pull(JournalChangeSource source) async {
+    _pulling = true;
+    try {
+      await source.pull();
+    } catch (_) {
+      // Hors connexion : la tablette fait foi.
+    }
+    _pulling = false;
+    if (!isClosed) await refresh();
   }
 
   /// L'heure avance : une séance commence, une autre devient non renseignée.
@@ -131,7 +145,8 @@ class JournalWeekCubit extends Cubit<JournalWeekState> {
       week: JournalDayComposer.week(sources, monday: state.monday, now: now),
     );
     // Une adresse périmée n'ouvre rien.
-    emit(next.seance == null ? next.copyWith(seanceId: null) : next);
+    final stale = next.seance == null && !_pulling;
+    emit(stale ? next.copyWith(seanceId: null) : next);
   }
 
   /// Le calendrier n'est qu'un avis : son échec ne coûte pas la page.

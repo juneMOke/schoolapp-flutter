@@ -5,10 +5,11 @@ import 'package:school_app_flutter/features/academics/data/repositories/offline/
 import 'package:school_app_flutter/features/academics/data/repositories/offline/academics_metier_pull_repository_impl.dart';
 import 'package:school_app_flutter/features/class_journal/data/repositories/journal_pull_repository.dart';
 import 'package:school_app_flutter/features/schedule/data/repositories/offline/schedule_pull_repository_impl.dart';
+import 'package:school_app_flutter/features/school_calendar/data/sync/calendar_pullers.dart';
 
 /// Ce qui périme une page du journal : une descente des entrées, de
 /// l'emploi du temps (les lignes), des cours (une réaffectation), des
-/// chapitres (les étiquettes), des disparitions — et la fin d'un envoi, où un
+/// chapitres (les étiquettes), du calendrier, des disparitions — et la fin d'un envoi, où un
 /// accusé pose « synchronisé » ou « à corriger » sur une séance.
 class JournalChangeSource extends ResourceSyncSignals {
   const JournalChangeSource({
@@ -26,5 +27,9 @@ class JournalChangeSource extends ResourceSyncSignals {
     kAcademicsCoursResourcePrefix,
     kAcademicsChapitresResourcePrefix,
     kTombstonesResource,
+    // Un jour sans cours.
+    kCalendarFrameworkResource,
+    kCalendarCalendarsResource,
+    kCalendarEventsResource,
   };
 }
