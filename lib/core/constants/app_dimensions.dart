@@ -1271,6 +1271,17 @@ class AppDimensions {
   static const payrollModeTileHeight = 52.0;
   static const payrollProgressHeight = 8.0;
 
+  // RH · Paie v2 : Arriérés, Dossiers salariés, Avances et prêts.
+  static const payrollGaugeHeight = 7.0;
+  static const payrollGaugeMax = 110.0;
+  static const payrollDialogWidth = 660.0;
+  static const payrollRecordSideWidth = 360.0;
+  static const payrollMonthCardMin = 210.0;
+  static const payrollMonthCardHeight = 64.0;
+  static const payrollRingSize = 68.0;
+  static const payrollRingSmall = 40.0;
+  static const payrollTotalsBars = 72.0;
+
   /// Une pastille de la frise des mois : assez large pour « sept. » au texte
   /// ×1,3 ; la hauteur, elle, part de [minTouchTarget].
   static const payrollMonthPillWidth = 64.0;

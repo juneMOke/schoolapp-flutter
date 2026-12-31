@@ -217,13 +217,7 @@ class PayrollLedgerActions {
     if (outcome == null || !context.mounted) return;
     final opened = outcome.open;
     if (opened != null) {
-      await _openDisbursement(
-        view,
-        line,
-        opened,
-        name: name,
-        canWrite: canWrite,
-      );
+      await openDisbursement(line, opened, canWrite: canWrite);
       return;
     }
     final draft = outcome.draft;
@@ -243,13 +237,14 @@ class PayrollLedgerActions {
 
   /// Un versement reçu : son détail ; seul le dernier s'annule, pour que les
   /// versements restent dans l'ordre où l'argent est sorti.
-  Future<void> _openDisbursement(
-    PayrollMonthView view,
+  Future<void> openDisbursement(
     PayrollLine line,
     PayrollDisbursement disbursement, {
-    required String name,
     required bool canWrite,
   }) async {
+    final view = _state.view;
+    if (view == null) return;
+    final name = nameOf(line.staffMemberId);
     final last = view.settlementOf(line).last;
     final cancel = await PayrollDisbursementDialog.show(
       context,

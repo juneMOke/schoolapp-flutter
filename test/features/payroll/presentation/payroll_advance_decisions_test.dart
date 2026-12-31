@@ -152,8 +152,10 @@ void main() {
 
     await tester.tap(find.text('Refuser'));
     await tester.pumpAndSettle();
-    expect(find.text("Refuser la demande d'avance"), findsOneWidget);
+    expect(find.textContaining('Refuser la demande de '), findsOneWidget);
     await tester.enterText(find.byType(TextField).last, 'Budget épuisé');
+    // Le bouton s'allume avec le motif.
+    await tester.pump();
     await tester.tap(find.text('Refuser la demande'));
     await tester.pumpAndSettle();
 
@@ -186,7 +188,7 @@ void main() {
         Perm.expensePay,
       ]);
       expect(find.text('Décaisser'), findsOneWidget);
-      expect(find.textContaining('approuvée le'), findsOneWidget);
+      expect(find.textContaining('Approuvée le'), findsOneWidget);
 
       await pump(tester, ExpenseStatus.approved, const [
         Perm.hrPayRead,
@@ -201,8 +203,7 @@ void main() {
     tester,
   ) async {
     await pump(tester, ExpenseStatus.pending, const [Perm.hrPayRead]);
-    // Un pavé plein écrit son libellé en capitales.
-    expect(find.text('DEMANDES À VALIDER'), findsOneWidget);
+    expect(find.text('À valider'), findsOneWidget);
 
     await pump(tester, ExpenseStatus.refused, const [Perm.hrPayRead]);
     await tester.tap(find.text('Refusées'));

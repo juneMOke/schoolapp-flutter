@@ -57,8 +57,9 @@ class PayrollCalcPayout extends StatelessWidget {
             const SizedBox(height: AppSpacing.sm),
             PayrollTrancheList(
               disbursements: settlement.disbursements,
-              onOpen: (_) => PayrollLedgerActions(context).openPayout(
+              onOpen: (d) => PayrollLedgerActions(context).openDisbursement(
                 line,
+                d,
                 canWrite: PermissionGate.allows(
                   context,
                   kPayrollWriteAccess.requires,

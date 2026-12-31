@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
@@ -10,7 +11,10 @@ import 'package:school_app_flutter/features/payroll/presentation/helpers/payroll
 import 'package:school_app_flutter/features/payroll/presentation/widgets/ledger/payroll_ledger_actions.dart';
 import 'package:school_app_flutter/features/payroll/presentation/widgets/payslips/payroll_payslip_actions.dart';
 import 'package:school_app_flutter/features/payroll/presentation/widgets/payslips/payroll_preview_button.dart';
+import 'package:school_app_flutter/features/payroll/presentation/bloc/payroll_cubit.dart';
+import 'package:school_app_flutter/features/payroll/presentation/helpers/payroll_links.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
+import 'package:school_app_flutter/router/app_routes_names.dart';
 
 /// Les gestes du mois affiché, ceux du livre et des bulletins : éléments
 /// variables (brouillon), bulletin PDF — scellé après validation, provisoire
@@ -19,11 +23,30 @@ class PayrollAgentMonthActions extends StatelessWidget {
   final PayrollAgentMonth month;
   final PayrollSnapshot snapshot;
 
+  /// Les versements reçus, quand la fiche les montre ailleurs que sous son
+  /// calcul ; `null` : pas de bouton.
+  final VoidCallback? onPayments;
+
   const PayrollAgentMonthActions({
     super.key,
     required this.month,
     required this.snapshot,
+    this.onPayments,
   });
+
+  /// Rien ne se verse depuis la fiche : un mois passé se règle par « Payer des
+  /// arriérés », le mois en cours par « Paiement de salaires » (contrat §2).
+  static void pay(BuildContext context, PayrollAgentMonth month) {
+    final current = context.read<PayrollCubit>().state.currentMonth;
+    PayrollLinks.go(
+      context,
+      month.month.compareTo(current) < 0
+          ? AppRoutesNames.hrPayrollPayArrearsPath(
+              staffMemberId: month.line.staffMemberId,
+            )
+          : AppRoutesNames.hrPayrollPaySalariesPath(month: month.month),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -84,14 +107,14 @@ class PayrollAgentMonthActions extends StatelessWidget {
               PayrollLabels.money(remaining, line.currency),
             ),
             icon: Icons.payments_outlined,
-            onPressed: () => ledger.openPayout(line, canWrite: true),
+            onPressed: () => pay(context, month),
             fullWidth: false,
           )
-        else if (view.canPay && settlement.disbursements.isNotEmpty)
+        else if (onPayments != null && settlement.disbursements.isNotEmpty)
           EteeloButton.secondary(
             label: l10n.payrollAgentPayments,
             icon: Icons.receipt_long_outlined,
-            onPressed: () => ledger.openPayout(line, canWrite: canWrite),
+            onPressed: onPayments,
             size: EteeloButtonSize.regular,
             fullWidth: false,
           ),

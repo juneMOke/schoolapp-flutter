@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:school_app_flutter/features/payroll/presentation/widgets/common/payroll_tranche_list.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/helpers/hr_presence_context.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/core/money/money.dart';
@@ -11,7 +12,6 @@ import 'package:school_app_flutter/features/payroll/domain/entities/payroll_head
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_settings.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_snapshot.dart';
 import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_agent_page.dart';
-import 'package:school_app_flutter/features/payroll/presentation/widgets/common/payroll_tranche_list.dart';
 import 'package:school_app_flutter/features/payroll/presentation/widgets/payslips/payroll_payslip_sheet.dart';
 
 import '../../../test_helpers/reference_formats.dart';
@@ -177,7 +177,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('Verser · reste'), findsNothing);
-    expect(find.text('Versements'), findsOneWidget);
+    expect(find.byType(PayrollTrancheList), findsOneWidget);
   });
 
   testWidgets('la colonne gauche : prêt, arriéré du mois, cumuls de l année', (

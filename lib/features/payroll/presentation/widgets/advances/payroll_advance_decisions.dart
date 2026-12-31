@@ -9,8 +9,8 @@ import 'package:school_app_flutter/features/payroll/domain/entities/payroll_adva
 import 'package:school_app_flutter/features/payroll/presentation/bloc/payroll_cubit.dart';
 import 'package:school_app_flutter/features/payroll/presentation/bloc/payroll_notice.dart';
 import 'package:school_app_flutter/features/payroll/presentation/helpers/payroll_local_write.dart';
-import 'package:school_app_flutter/features/payroll/presentation/widgets/dialogs/payroll_reason_dialog.dart';
-import 'package:school_app_flutter/l10n/app_localizations.dart';
+import 'package:school_app_flutter/features/payroll/presentation/widgets/dialogs/payroll_advance_refuse_dialog.dart';
+import 'package:school_app_flutter/features/payroll/presentation/widgets/advances/payroll_debt_document_button.dart';
 
 /// Trancher une demande d'avance depuis la Paie (spec §10) : approuver tout
 /// de suite ; refuser avec un motif, transmis à l'économe ; décaisser avec le
@@ -23,7 +23,6 @@ abstract final class PayrollAdvanceDecisions {
     required String name,
   }) async {
     final cubit = context.read<PayrollCubit>();
-    final l10n = AppLocalizations.of(context)!;
     // La copie relue de la dépense : c'est elle que la modale montre et que
     // le geste emporte.
     final expense = await cubit.commands.advanceExpense(request.expenseId);
@@ -36,17 +35,26 @@ abstract final class PayrollAdvanceDecisions {
     ExpenseAdvancePayment? payment;
     switch (gesture) {
       case ExpenseGesture.refuse:
-        final reason = await PayrollReasonDialog.show(
+        final reason = await PayrollAdvanceRefuseDialog.show(
           context,
-          title: l10n.payrollAdvanceRefuseTitle,
-          confirmLabel: l10n.payrollAdvanceRefuseConfirm,
-          hint: l10n.payrollAdvanceRefuseHint,
-          destructive: true,
+          PayrollAdvanceRefuseDialog(name: name, number: request.number),
         );
         if (reason == null) return;
         note = reason;
       case ExpenseGesture.pay:
-        final flow = await ExpenseAdvancePayFlow.run(context, expense, gesture);
+        final flow = await ExpenseAdvancePayFlow.run(
+          context,
+          expense,
+          gesture,
+          beneficiary: name,
+          // Elle se signe avant de remettre l'argent.
+          document: PayrollDebtDocumentButton(
+            cubit: cubit,
+            expenseId: request.expenseId,
+            name: name,
+            number: request.number,
+          ),
+        );
         if (!flow.proceed) return;
         payment = flow.payment;
       default:

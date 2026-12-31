@@ -104,7 +104,7 @@ void main() {
       child: const PayrollAdvancesScreen(),
     );
 
-    expect(find.text('Aucune avance accordée'), findsOneWidget);
+    expect(find.text('Aucune avance ni prêt'), findsOneWidget);
   });
 
   testWidgets(
