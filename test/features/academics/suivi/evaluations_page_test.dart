@@ -7,6 +7,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/sujet/evaluation_sujet.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/sujet/sujet_question.dart';
+import 'package:school_app_flutter/features/academics/domain/usecases/suivi/create_evaluations_usecase.dart';
 import 'package:school_app_flutter/features/academics/presentation/bloc/suivi/evaluations_cubit.dart';
 import 'package:school_app_flutter/features/academics/presentation/pages/evaluations_page.dart';
 import 'package:school_app_flutter/features/academics/presentation/widgets/suivi/popins/student_marks_popin.dart';
@@ -21,6 +22,13 @@ class _Evaluations extends MockCubit<EvaluationsState>
     implements EvaluationsCubit {}
 
 class _Auth extends MockBloc<AuthEvent, AuthState> implements AuthBloc {}
+
+final _noCreation = CreateEvaluationsUseCase(
+  create: (_, _) => throw UnimplementedError(),
+  saveSujet: (_, {required cadre, required questions}) =>
+      throw UnimplementedError(),
+  newId: () => 'x',
+);
 
 void main() {
   late _Evaluations cubit;
@@ -42,6 +50,9 @@ void main() {
         BlocProvider<EvaluationsCubit>.value(value: cubit),
       ],
       child: EvaluationsPage(
+        create: _noCreation,
+        days: (_, _) async => const [],
+        newId: () => 'x',
         readSujet: (_) async => const Right(
           EvaluationSujet(
             questions: [

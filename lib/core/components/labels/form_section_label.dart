@@ -26,6 +26,7 @@ class FormSectionLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return Row(
+      mainAxisSize: action == null ? MainAxisSize.min : MainAxisSize.max,
       children: [
         Flexible(
           child: Text.rich(

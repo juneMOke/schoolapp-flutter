@@ -174,32 +174,42 @@ class EvaluationFacts extends StatelessWidget {
       spacing: AppSpacing.md,
       children: [
         PopinCardTitle(icon: Icons.assignment_outlined, title: l10n.crsEvTest),
-        LayoutBuilder(
-          builder: (context, box) {
-            final perRow = box.maxWidth >= AppBreakpoints.classCourseRowMin
-                ? facts.length
-                : 2;
-            return Column(
-              spacing: AppSpacing.md,
-              children: [
-                for (var i = 0; i < facts.length; i += perRow)
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: AppSpacing.md,
-                    children: [
-                      for (final (label, value) in facts.skip(i).take(perRow))
-                        Expanded(
-                          child: _Fact(label: label, value: value),
-                        ),
-                    ],
-                  ),
-              ],
-            );
-          },
-        ),
+        FactGrid(facts: facts),
       ],
     );
   }
+}
+
+/// Libellés et valeurs : quatre par rangée, deux au téléphone.
+class FactGrid extends StatelessWidget {
+  final List<(String, String)> facts;
+
+  const FactGrid({super.key, required this.facts});
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final perRow = box.maxWidth >= AppBreakpoints.classCourseRowMin
+          ? facts.length
+          : 2;
+      return Column(
+        spacing: AppSpacing.md,
+        children: [
+          for (var i = 0; i < facts.length; i += perRow)
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: AppSpacing.md,
+              children: [
+                for (final (label, value) in facts.skip(i).take(perRow))
+                  Expanded(
+                    child: _Fact(label: label, value: value),
+                  ),
+              ],
+            ),
+        ],
+      );
+    },
+  );
 }
 
 class _Fact extends StatelessWidget {

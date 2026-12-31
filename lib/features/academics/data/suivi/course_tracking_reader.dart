@@ -50,7 +50,7 @@ class CourseTrackingReader {
       try {
         final classes = await _classes();
         final rank = {for (final (i, c) in classes.indexed) c.id: i};
-        final rooms = {for (final c in classes) c.id: c.option.room};
+        final options = {for (final c in classes) c.id: c.option};
         final tracked = <CourseTracking>[];
         for (final summary in summaries) {
           if (summary.classroomUnsynced) continue;
@@ -64,7 +64,8 @@ class CourseTrackingReader {
                 coursId: course.id,
                 classroomId: classroom.id,
                 className: classroom.name,
-                room: rooms[classroom.id],
+                room: options[classroom.id]?.room,
+                levelCode: options[classroom.id]?.levelCode,
                 toneIndex: rank[classroom.id] ?? classes.length,
                 branche: course.label,
                 students: detail.effectif,

@@ -1,4 +1,10 @@
 import 'package:get_it/get_it.dart';
+import 'package:school_app_flutter/core/offline/id_generator.dart';
+import 'package:school_app_flutter/features/academics/data/suivi/course_days_reader.dart';
+import 'package:school_app_flutter/features/academics/domain/usecases/create_evaluation_usecase.dart';
+import 'package:school_app_flutter/features/academics/domain/usecases/suivi/create_evaluations_usecase.dart';
+import 'package:school_app_flutter/features/academics/domain/usecases/sujet/save_evaluation_sujet_usecase.dart';
+import 'package:school_app_flutter/features/schedule/domain/usecases/get_my_timetable_usecase.dart';
 import 'package:school_app_flutter/core/helpers/school_time.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/core/offline/pull_completion_bus.dart';
@@ -22,6 +28,37 @@ import 'package:sqflite_common/sqlite_api.dart';
 
 /// Cours ▸ Mes évaluations : la lecture de tous les cours et son cubit.
 void registerEvaluationsSuivi(GetIt getIt) {
+  TeacherTimetableReader timetable() => TeacherTimetableReader(
+    getIt<Database>(),
+    calendar: ClassCalendarReader(
+      getIt<Database>(),
+      schoolId: () => getIt<CurrentUserContext>().schoolId,
+    ),
+    uid: () => getIt<CurrentUserContext>().uid,
+  );
+  getIt.registerFactory<CourseDaysReader>(
+    () => CourseDaysReader(
+      mine: getIt<GetMyTimetableUseCase>().call,
+      timetable: timetable(),
+      currentYearId: () async {
+        final rows = await getIt<Database>().query(
+          'ref_academic_years',
+          columns: ['id'],
+          where: 'is_current = 1 AND school_id = ?',
+          whereArgs: [getIt<CurrentUserContext>().schoolId ?? ''],
+          limit: 1,
+        );
+        return rows.firstOrNull?['id'] as String?;
+      },
+    ),
+  );
+  getIt.registerFactory<CreateEvaluationsUseCase>(
+    () => CreateEvaluationsUseCase(
+      create: getIt<CreateEvaluationUseCase>().call,
+      saveSujet: getIt<SaveEvaluationSujetUseCase>().call,
+      newId: getIt<IdGenerator>().newId,
+    ),
+  );
   getIt.registerLazySingleton<CourseTrackingReader>(
     () => CourseTrackingReader(
       courses: getIt<CourseRepository>(),
@@ -34,14 +71,7 @@ void registerEvaluationsSuivi(GetIt getIt) {
       ref: getIt<AcademicsRefLocalDataSource>(),
       // Les mêmes classes, dans le même ordre, que l'emploi du temps : une
       // classe garde sa couleur d'un écran à l'autre.
-      classes: () => TeacherTimetableReader(
-        getIt<Database>(),
-        calendar: ClassCalendarReader(
-          getIt<Database>(),
-          schoolId: () => getIt<CurrentUserContext>().schoolId,
-        ),
-        uid: () => getIt<CurrentUserContext>().uid,
-      ).classes(const {}, mine: true),
+      classes: () => timetable().classes(const {}, mine: true),
       currentUser: getIt<CurrentUserContext>(),
     ),
   );

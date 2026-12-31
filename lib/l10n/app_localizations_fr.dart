@@ -48285,4 +48285,184 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get crsEvBack => 'Mes évaluations';
+
+  @override
+  String get crsNwStepProgramme => 'Programme';
+
+  @override
+  String get crsNwStepReview => 'Vérification';
+
+  @override
+  String crsNwStepSpoken(int i, int n, String label) {
+    return 'Étape $i sur $n, $label';
+  }
+
+  @override
+  String get crsNwTypeAsk => 'Quel type d\'épreuve ?';
+
+  @override
+  String crsNwTypeDetail(String max, String duree) {
+    return 'Sur $max, $duree';
+  }
+
+  @override
+  String crsNwTypeDetailWeight(String max, String poids) {
+    return 'Sur $max, poids $poids';
+  }
+
+  @override
+  String get crsNwTypeNone => 'Pas d\'examen dans ce cours';
+
+  @override
+  String get crsNwClassesAsk => 'Pour quelles classes, et quand ?';
+
+  @override
+  String get crsNwClassesHint =>
+      'Le même sujet sert aux classes choisies. Chacune garde sa date et ses notes.';
+
+  @override
+  String get crsNwWhenAsk => 'Quel jour ?';
+
+  @override
+  String crsNwNextDays(String classe) {
+    return 'Vos prochains jours avec la $classe';
+  }
+
+  @override
+  String get crsNwOtherDate => 'Ou une autre date';
+
+  @override
+  String get crsNwPickDate => 'Date de l\'épreuve';
+
+  @override
+  String get crsNwDateMissing => 'Choisissez le jour de l\'épreuve.';
+
+  @override
+  String get crsNwDayFull =>
+      'Cette classe a déjà son maximum d\'évaluations ce jour-là.';
+
+  @override
+  String get crsNwExamTaken => 'L\'examen de cette classe existe déjà.';
+
+  @override
+  String get crsNwExamNone =>
+      'Pas d\'examen pour cette classe sur cette période.';
+
+  @override
+  String get crsNwScaleTitle => 'Barème et période';
+
+  @override
+  String get crsNwOutOf => 'Noté sur';
+
+  @override
+  String get crsNwWeight => 'Poids';
+
+  @override
+  String get crsNwPeriod => 'Période';
+
+  @override
+  String get crsNwClosed => 'Clôturée';
+
+  @override
+  String get crsNwCurrent => 'En cours';
+
+  @override
+  String get crsNwUpcoming => 'À venir';
+
+  @override
+  String get crsNwNumberError => 'Entrez un nombre plus grand que 0.';
+
+  @override
+  String get crsNwPeriodMissing => 'Choisissez une période ouverte.';
+
+  @override
+  String get crsNwProgrammeAsk => 'Qu\'est-ce qui est au programme ?';
+
+  @override
+  String get crsNwProgrammeHint =>
+      'Les parents le voient dès que l\'épreuve est annoncée.';
+
+  @override
+  String get crsNwChaptersShared =>
+      'Dans les autres classes, l\'app coche les chapitres du même nom.';
+
+  @override
+  String get crsNwSubjectAsk => 'Quelles questions ?';
+
+  @override
+  String get crsNwSubjectHint =>
+      'Vous pourrez les compléter plus tard. Les parents ne voient le sujet que si vous le publiez.';
+
+  @override
+  String get crsNwReviewAsk => 'Tout est juste ?';
+
+  @override
+  String get crsNwReviewClasses => 'Classes et dates';
+
+  @override
+  String crsNwReviewStudents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves',
+      one: '1 élève',
+      zero: 'Aucun élève',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crsNwReviewNoQuestion =>
+      'Pas encore de question. Vous pourrez rédiger le sujet après.';
+
+  @override
+  String crsNwReviewGap(String total, String max) {
+    return 'Les questions totalisent $total points, l\'épreuve est notée sur $max.';
+  }
+
+  @override
+  String get crsNwReviewAnnounce =>
+      'Annoncer montre la date et le programme aux parents, sur leur portail. Aucun message n\'est envoyé.';
+
+  @override
+  String get crsNwReviewDraft => 'Un brouillon reste invisible pour eux.';
+
+  @override
+  String get crsNwAnnounce => 'Annoncer';
+
+  @override
+  String get crsNwKeepDraft => 'Garder en brouillon';
+
+  @override
+  String get crsNwContinue => 'Continuer';
+
+  @override
+  String get crsNwBack => 'Retour';
+
+  @override
+  String crsNwAnnounced(int count, String classes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count évaluations annoncées, $classes',
+      one: 'Évaluation annoncée, $classes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crsNwDrafted(int count, String classes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count brouillons créés, $classes',
+      one: 'Brouillon créé, $classes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crsNwAnd(String first, String last) {
+    return '$first et $last';
+  }
 }

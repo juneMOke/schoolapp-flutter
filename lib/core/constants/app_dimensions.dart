@@ -4163,4 +4163,9 @@ class AppDimensions {
   static const double crsRankWidth = 26.0;
   static const double crsStatWidth = 220.0;
   static const double crsCountBadge = 20.0;
+  static const double crsCreationPopin = 820.0;
+  static const double crsStepDot = 32.0;
+  static const double crsCheck = 26.0;
+  static const double crsNumberField = 180.0;
+  static const double crsDateField = 300.0;
 }

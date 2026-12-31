@@ -141,6 +141,9 @@ class CourseTracking extends Equatable {
 
   final String? room;
 
+  /// Niveau de la classe (« 7e ») : un même sujet se donne dans un niveau.
+  final String? levelCode;
+
   /// Rang de la classe parmi celles de l'enseignant : il fixe sa couleur, la
   /// même sur tous les écrans du module.
   final int toneIndex;
@@ -161,12 +164,23 @@ class CourseTracking extends Equatable {
     required this.semesters,
     required this.detail,
     this.room,
+    this.levelCode,
   });
 
   Iterable<CoursePeriod> get periods => semesters.expand((s) => s.periods);
 
   Iterable<TrackedEvaluation> get evaluations =>
       periods.expand((p) => p.evaluations);
+
+  /// Le même enseignement dans une autre classe : même branche, même niveau et
+  /// mêmes périodes. Le sujet d'ici peut s'y donner.
+  bool isParallelTo(CourseTracking other) =>
+      other.coursId != coursId &&
+      levelCode != null &&
+      other.levelCode == levelCode &&
+      other.branche == branche &&
+      other.semesters.map((s) => s.id).join() ==
+          semesters.map((s) => s.id).join();
 
   int todoOn(DateTime today) =>
       evaluations.where((e) => e.isTodoOn(today)).length;
@@ -210,6 +224,7 @@ class CourseTracking extends Equatable {
     classroomId,
     className,
     room,
+    levelCode,
     toneIndex,
     branche,
     students,

@@ -69775,6 +69775,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'My evaluations'**
   String get crsEvBack;
+
+  /// No description provided for @crsNwStepProgramme.
+  ///
+  /// In en, this message translates to:
+  /// **'Syllabus'**
+  String get crsNwStepProgramme;
+
+  /// No description provided for @crsNwStepReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get crsNwStepReview;
+
+  /// No description provided for @crsNwStepSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {i} of {n}, {label}'**
+  String crsNwStepSpoken(int i, int n, String label);
+
+  /// No description provided for @crsNwTypeAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'What kind of test?'**
+  String get crsNwTypeAsk;
+
+  /// No description provided for @crsNwTypeDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of {max}, {duree}'**
+  String crsNwTypeDetail(String max, String duree);
+
+  /// No description provided for @crsNwTypeDetailWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of {max}, weight {poids}'**
+  String crsNwTypeDetailWeight(String max, String poids);
+
+  /// No description provided for @crsNwTypeNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No exam in this course'**
+  String get crsNwTypeNone;
+
+  /// No description provided for @crsNwClassesAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'For which classes, and when?'**
+  String get crsNwClassesAsk;
+
+  /// No description provided for @crsNwClassesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The chosen classes share the same paper. Each keeps its own date and marks.'**
+  String get crsNwClassesHint;
+
+  /// No description provided for @crsNwWhenAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Which day?'**
+  String get crsNwWhenAsk;
+
+  /// No description provided for @crsNwNextDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next days with {classe}'**
+  String crsNwNextDays(String classe);
+
+  /// No description provided for @crsNwOtherDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Or another date'**
+  String get crsNwOtherDate;
+
+  /// No description provided for @crsNwPickDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Test date'**
+  String get crsNwPickDate;
+
+  /// No description provided for @crsNwDateMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the day of the test.'**
+  String get crsNwDateMissing;
+
+  /// No description provided for @crsNwDayFull.
+  ///
+  /// In en, this message translates to:
+  /// **'This class already has its maximum number of evaluations that day.'**
+  String get crsNwDayFull;
+
+  /// No description provided for @crsNwExamTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This class already has its exam.'**
+  String get crsNwExamTaken;
+
+  /// No description provided for @crsNwExamNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No exam for this class in this period.'**
+  String get crsNwExamNone;
+
+  /// No description provided for @crsNwScaleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scale and period'**
+  String get crsNwScaleTitle;
+
+  /// No description provided for @crsNwOutOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked out of'**
+  String get crsNwOutOf;
+
+  /// No description provided for @crsNwWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get crsNwWeight;
+
+  /// No description provided for @crsNwPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get crsNwPeriod;
+
+  /// No description provided for @crsNwClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get crsNwClosed;
+
+  /// No description provided for @crsNwCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current'**
+  String get crsNwCurrent;
+
+  /// No description provided for @crsNwUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get crsNwUpcoming;
+
+  /// No description provided for @crsNwNumberError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number greater than 0.'**
+  String get crsNwNumberError;
+
+  /// No description provided for @crsNwPeriodMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an open period.'**
+  String get crsNwPeriodMissing;
+
+  /// No description provided for @crsNwProgrammeAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'What should students revise?'**
+  String get crsNwProgrammeAsk;
+
+  /// No description provided for @crsNwProgrammeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Parents see it as soon as the test is announced.'**
+  String get crsNwProgrammeHint;
+
+  /// No description provided for @crsNwChaptersShared.
+  ///
+  /// In en, this message translates to:
+  /// **'In the other classes, the app ticks the chapters with the same name.'**
+  String get crsNwChaptersShared;
+
+  /// No description provided for @crsNwSubjectAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Which questions?'**
+  String get crsNwSubjectAsk;
+
+  /// No description provided for @crsNwSubjectHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can complete them later. Parents only see the paper if you publish it.'**
+  String get crsNwSubjectHint;
+
+  /// No description provided for @crsNwReviewAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Is everything right?'**
+  String get crsNwReviewAsk;
+
+  /// No description provided for @crsNwReviewClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes and dates'**
+  String get crsNwReviewClasses;
+
+  /// No description provided for @crsNwReviewStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No student} =1{1 student} other{{count} students}}'**
+  String crsNwReviewStudents(int count);
+
+  /// No description provided for @crsNwReviewNoQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'No question yet. You can write the paper later.'**
+  String get crsNwReviewNoQuestion;
+
+  /// No description provided for @crsNwReviewGap.
+  ///
+  /// In en, this message translates to:
+  /// **'The questions add up to {total} points, the test is marked out of {max}.'**
+  String crsNwReviewGap(String total, String max);
+
+  /// No description provided for @crsNwReviewAnnounce.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcing shows the date and syllabus to parents, on their portal. No message is sent.'**
+  String get crsNwReviewAnnounce;
+
+  /// No description provided for @crsNwReviewDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'A draft stays invisible to them.'**
+  String get crsNwReviewDraft;
+
+  /// No description provided for @crsNwAnnounce.
+  ///
+  /// In en, this message translates to:
+  /// **'Announce'**
+  String get crsNwAnnounce;
+
+  /// No description provided for @crsNwKeepDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep as draft'**
+  String get crsNwKeepDraft;
+
+  /// No description provided for @crsNwContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get crsNwContinue;
+
+  /// No description provided for @crsNwBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get crsNwBack;
+
+  /// No description provided for @crsNwAnnounced.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Evaluation announced, {classes}} other{{count} evaluations announced, {classes}}}'**
+  String crsNwAnnounced(int count, String classes);
+
+  /// No description provided for @crsNwDrafted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Draft created, {classes}} other{{count} drafts created, {classes}}}'**
+  String crsNwDrafted(int count, String classes);
+
+  /// No description provided for @crsNwAnd.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} and {last}'**
+  String crsNwAnd(String first, String last);
 }
 
 class _AppLocalizationsDelegate

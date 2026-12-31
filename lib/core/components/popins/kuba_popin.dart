@@ -35,6 +35,10 @@ class KubaPopin extends StatelessWidget {
 
   /// Une ligne sur toute la largeur de l'en-tête, sous le bouton de fermeture.
   final Widget? headFoot;
+
+  /// Une bande fixe entre la tête et le corps (les étapes d'un assistant) ;
+  /// `null` par défaut.
+  final Widget? bar;
   final Widget body;
   final List<Widget> actions;
   final double width;
@@ -61,6 +65,7 @@ class KubaPopin extends StatelessWidget {
     this.leading,
     this.head = const [],
     this.headFoot,
+    this.bar,
     required this.body,
     this.actions = const [],
     this.width = AppDimensions.finCollectPopinWidth,
@@ -148,6 +153,7 @@ class KubaPopin extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _head(context),
+          ?bar,
           if (low)
             content
           else

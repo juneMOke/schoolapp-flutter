@@ -19,10 +19,13 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/widgets/app_page_background.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/suivi/course_tracking.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
+import 'package:school_app_flutter/features/academics/domain/usecases/suivi/create_evaluations_usecase.dart';
+import 'package:school_app_flutter/features/academics/presentation/helpers/academics_class_visual.dart';
+import 'package:school_app_flutter/features/academics/presentation/widgets/suivi/creation/evaluation_creation_popin.dart';
 import 'package:school_app_flutter/features/academics/presentation/bloc/course_state.dart';
 import 'package:school_app_flutter/features/academics/presentation/bloc/suivi/evaluations_cubit.dart';
 import 'package:school_app_flutter/features/academics/presentation/pages/evaluation_page.dart';
-import 'package:school_app_flutter/features/academics/presentation/widgets/eval/eval_creation_modal.dart';
 import 'package:school_app_flutter/features/academics/presentation/widgets/states/my_courses_results_error_state.dart';
 import 'package:school_app_flutter/features/academics/presentation/widgets/suivi/evaluations_board.dart';
 import 'package:school_app_flutter/features/academics/presentation/widgets/suivi/evaluations_hero.dart';
@@ -37,8 +40,20 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// l'évaluation.
 class EvaluationsPage extends StatefulWidget {
   final SujetReader readSujet;
+  final CreateEvaluationsUseCase create;
 
-  const EvaluationsPage({super.key, required this.readSujet});
+  /// Les prochains jours d'un cours, à partir du jour de l'école.
+  final Future<List<DateTime>> Function(CourseTracking course, DateTime today)
+  days;
+  final String Function() newId;
+
+  const EvaluationsPage({
+    super.key,
+    required this.readSujet,
+    required this.create,
+    required this.days,
+    required this.newId,
+  });
 
   static const listParam = 'liste';
   static const courseParam = 'cours';
@@ -83,20 +98,41 @@ class _EvaluationsPageState extends State<EvaluationsPage> {
 
   Future<void> _create(CourseTracking course) async {
     final cubit = context.read<EvaluationsCubit>();
-    final created = await showEvalCreationModal(
+    final state = cubit.state;
+    final created = await showKubaPopin<CreatedEvaluations>(
       context,
-      detail: course.detail,
-      brancheNom: course.branche,
-      classroomName: course.className,
+      EvaluationCreationPopin(
+        course: course,
+        all: state.courses,
+        period: state.course == course ? state.period : null,
+        today: state.today,
+        create: widget.create,
+        days: (c) => widget.days(c, state.today),
+        newId: widget.newId,
+      ),
     );
     if (created == null) return;
     await cubit.refresh();
     if (!mounted) return;
+    final l10n = AppLocalizations.of(context)!;
+    final classes = [
+      for (final c in created.courses)
+        ClassroomIdentity.fromName(c.className).tag,
+    ];
+    final names = classes.length == 1
+        ? classes.single
+        : l10n.crsNwAnd(
+            classes.take(classes.length - 1).join(', '),
+            classes.last,
+          );
     AppSnackBar.showSuccess(
       context,
-      AppLocalizations.of(context)!.evalCreateSuccessToast,
+      created.draft
+          ? l10n.crsNwDrafted(classes.length, names)
+          : l10n.crsNwAnnounced(classes.length, names),
     );
-    cubit.openEvaluation(created.id);
+    // Une classe : son évaluation. Plusieurs : le cours d'où l'on vient.
+    if (created.ids.length == 1) cubit.openEvaluation(created.ids.single);
   }
 
   @override

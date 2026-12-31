@@ -1,7 +1,10 @@
 import 'package:school_app_flutter/features/academics/domain/entities/notation/cours_notation_detail.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/chapitre_option.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/moyenne_eleve.dart';
+import 'package:school_app_flutter/features/academics/domain/entities/notation/periode_notation.dart';
+import 'package:school_app_flutter/features/academics/domain/entities/notation/sous_periode_notation.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/statut_note.dart';
+import 'package:school_app_flutter/features/academics/domain/entities/notation/statut_periode.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/type_evaluation.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/suivi/course_tracking.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/suivi/evaluation_marks.dart';
@@ -37,7 +40,7 @@ TrackedEvaluation tracked(
   bool published = false,
   String? sousPeriodeId = 'p4',
   String? refus,
-  List<String> chapitres = const ['c1'],
+  List<String> chapitres = const ['k7a-c1'],
 }) => TrackedEvaluation(
   id: id,
   coursId: 'k7a',
@@ -154,6 +157,7 @@ CourseTracking course(
     classroomId: 'c$id',
     className: name,
     room: 'Salle ${12 + tone}',
+    levelCode: name.substring(0, 1),
     toneIndex: tone,
     branche: 'Mathématiques',
     students: 18,
@@ -184,9 +188,33 @@ CourseTracking course(
       classroomId: 'c$id',
       brancheNom: 'Mathématiques',
       effectif: 18,
-      periodes: const [],
-      chapitresDisponibles: const [
-        ChapitreOption(id: 'c1', titre: 'Les fractions', ordre: 1),
+      periodes: const [
+        PeriodeNotation(
+          periodeScolaireId: 'sem1',
+          ordre: 1,
+          statut: StatutPeriode.cloturee,
+          sousPeriodes: [],
+        ),
+        PeriodeNotation(
+          periodeScolaireId: 'sem2',
+          ordre: 2,
+          statut: StatutPeriode.ouverte,
+          sousPeriodes: [
+            SousPeriodeNotation(
+              sousPeriodeId: 'p4',
+              ordre: 2,
+              statut: StatutPeriode.ouverte,
+              nombreElevesNotes: 0,
+              nombreEleves50: 0,
+              moyennesEleves: [],
+              evaluationsParType: [],
+            ),
+          ],
+        ),
+      ],
+      chapitresDisponibles: [
+        ChapitreOption(id: '$id-c1', titre: 'Les fractions', ordre: 1),
+        ChapitreOption(id: '$id-c2', titre: 'Les angles', ordre: 2),
       ],
     ),
   );

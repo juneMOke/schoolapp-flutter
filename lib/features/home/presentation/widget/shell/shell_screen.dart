@@ -8,6 +8,9 @@ import 'package:school_app_flutter/features/schedule/presentation/timetable/page
 import 'package:school_app_flutter/features/school_calendar/presentation/pages/school_calendar_page.dart';
 import 'package:school_app_flutter/features/academics/domain/usecases/sujet/get_evaluation_sujet_usecase.dart';
 import 'package:school_app_flutter/features/academics/presentation/bloc/suivi/evaluations_cubit.dart';
+import 'package:school_app_flutter/core/offline/id_generator.dart';
+import 'package:school_app_flutter/features/academics/data/suivi/course_days_reader.dart';
+import 'package:school_app_flutter/features/academics/domain/usecases/suivi/create_evaluations_usecase.dart';
 import 'package:school_app_flutter/features/academics/presentation/pages/evaluations_page.dart';
 import 'package:school_app_flutter/features/academics/presentation/pages/courses_feature_scope.dart';
 import 'package:school_app_flutter/features/attendances/presentation/pages/attendance_feature_scope.dart';
@@ -288,6 +291,9 @@ class ShellScreen extends StatelessWidget {
           create: (_) => GetIt.instance<EvaluationsCubit>(),
           child: EvaluationsPage(
             readSujet: GetIt.instance<GetEvaluationSujetUseCase>().call,
+            create: GetIt.instance<CreateEvaluationsUseCase>(),
+            days: GetIt.instance<CourseDaysReader>().next,
+            newId: GetIt.instance<IdGenerator>().newId,
           ),
         );
       case MenuConstants.courseProgrammeId:
