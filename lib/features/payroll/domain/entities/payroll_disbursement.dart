@@ -27,6 +27,13 @@ class PayrollDisbursement extends Equatable {
   /// Le lot dont ce versement fait partie ; `null` : versé seul.
   final String? batchId;
 
+  /// Le paiement qui l'a décidé ; `null` : versé hors circuit (v1).
+  final String? paymentId;
+
+  /// Versé alors que son paiement venait d'être clos : l'argent était sorti,
+  /// le serveur l'a accepté.
+  final bool afterClosing;
+
   /// Instant UTC ISO-8601.
   final String paidAt;
   final String? authorName;
@@ -50,6 +57,8 @@ class PayrollDisbursement extends Equatable {
     this.bankAccount,
     this.signedRegister = false,
     this.batchId,
+    this.paymentId,
+    this.afterClosing = false,
     this.authorName,
     this.cancellation,
     this.syncState = RecordSyncState.synced,
@@ -84,6 +93,8 @@ class PayrollDisbursement extends Equatable {
     bankAccount,
     signedRegister,
     batchId,
+    paymentId,
+    afterClosing,
     paidAt,
     authorName,
     cancellation,
