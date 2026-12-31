@@ -71065,6 +71065,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No staff member paid in cash is left to pay.'**
   String get payrollPaymentsPdfNoCash;
+
+  /// No description provided for @payrollPaymentsReasonField.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get payrollPaymentsReasonField;
+
+  /// No description provided for @payrollPaymentsReopenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'E.g. an absence to correct'**
+  String get payrollPaymentsReopenHint;
+
+  /// No description provided for @payrollPaymentsReopenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The month becomes a draft again: its amounts may change. The reopening is sent as soon as the network is available.'**
+  String get payrollPaymentsReopenBody;
+
+  /// No description provided for @payrollPaymentsRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from}–{to} of {total} payments'**
+  String payrollPaymentsRange(String from, String to, String total);
 }
 
 class _AppLocalizationsDelegate

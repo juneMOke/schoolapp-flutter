@@ -20430,5 +20430,10 @@
   "payrollPaymentsPdfBusy": "The server is already preparing a long document: try again shortly.",
   "payrollPaymentsPdfFailed": "The document could not be prepared.",
   "payrollPaymentsPdfNotPayable": "This payment has nothing left to pay: no signature sheet.",
-  "payrollPaymentsPdfNoCash": "No staff member paid in cash is left to pay."
+  "payrollPaymentsPdfNoCash": "No staff member paid in cash is left to pay.",
+  "payrollPaymentsReasonField": "Reason",
+  "payrollPaymentsReopenHint": "E.g. an absence to correct",
+  "payrollPaymentsReopenBody": "The month becomes a draft again: its amounts may change. The reopening is sent as soon as the network is available.",
+  "payrollPaymentsRange": "{from}–{to} of {total} payments",
+  "@payrollPaymentsRange": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}, "total": {"type": "String"}}}
 }

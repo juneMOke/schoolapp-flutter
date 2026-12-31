@@ -19,6 +19,19 @@ abstract final class PayrollPaymentsAddress {
   static const agent = 'agent';
   static const draft = 'brouillon';
 
+  static const keys = [
+    month,
+    view,
+    kind,
+    status,
+    circuit,
+    review,
+    payment,
+    assistant,
+    agent,
+    draft,
+  ];
+
   static const _views = {PayrollPaymentsView.agents: 'agents'};
   static const _kinds = {
     PayrollPaymentKind.salaries: 'salaires',

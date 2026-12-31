@@ -1,7 +1,9 @@
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payments/payroll_payment_enums.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_enums.dart';
+import 'package:school_app_flutter/features/payroll/domain/services/payments/payroll_payment_entry.dart';
 import 'package:school_app_flutter/features/payroll/domain/services/payments/payroll_payment_ledger.dart';
+import 'package:school_app_flutter/features/payroll/domain/services/payments/payroll_payout_plan.dart';
 
 /// Les fonds en caisse face à un paiement (contrat §3.1) — un avertissement,
 /// jamais un blocage : la caisse ne connaît que les espèces, et peut être en
@@ -38,6 +40,31 @@ class PayrollCashForecast extends Equatable {
     balanceInCents: balanceInCents,
     committedInCents: committed(ledger, currency, except: except),
   );
+
+  /// Le même pour un paiement déjà fait : ce qu'il lui reste à remettre.
+  factory PayrollCashForecast.ofEntry(
+    PayrollPaymentLedger ledger,
+    PayrollPaymentEntry entry, {
+    required int? balanceInCents,
+  }) {
+    final needs = <PayoutMode, int>{};
+    for (final line in entry.lines) {
+      final mode =
+          line.line?.plannedMode ??
+          PayrollPayoutRow.modeOf(ledger.snapshot, line.staffMemberId);
+      final cents = entry.status == PayrollPaymentStatus.approved
+          ? line.remainingInCents
+          : line.amountInCents;
+      needs[mode] = (needs[mode] ?? 0) + cents;
+    }
+    return PayrollCashForecast.of(
+      ledger,
+      currency: entry.currency,
+      needs: needs,
+      balanceInCents: balanceInCents,
+      except: entry.id,
+    );
+  }
 
   static int committed(
     PayrollPaymentLedger ledger,

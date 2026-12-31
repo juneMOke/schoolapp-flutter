@@ -48489,4 +48489,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get payrollPaymentsPdfNoCash =>
       'No staff member paid in cash is left to pay.';
+
+  @override
+  String get payrollPaymentsReasonField => 'Reason';
+
+  @override
+  String get payrollPaymentsReopenHint => 'E.g. an absence to correct';
+
+  @override
+  String get payrollPaymentsReopenBody =>
+      'The month becomes a draft again: its amounts may change. The reopening is sent as soon as the network is available.';
+
+  @override
+  String payrollPaymentsRange(String from, String to, String total) {
+    return '$from–$to of $total payments';
+  }
 }

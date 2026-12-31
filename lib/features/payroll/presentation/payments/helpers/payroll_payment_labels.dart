@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/money/money_format.dart';
-import 'package:school_app_flutter/core/presence/presentation/presence_labels.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payments/payroll_payment.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payments/payroll_payment_book.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payments/payroll_payment_rule.dart';
@@ -37,13 +36,21 @@ abstract final class PayrollPaymentLabels {
     return text.isEmpty ? text : '${text[0].toUpperCase()}${text.substring(1)}';
   }
 
-  static String day(BuildContext context, String iso) =>
-      PayrollLabels.day(context, iso);
+  /// « 5 sept. 2026 » : la liste remonte à plusieurs années.
+  static String day(BuildContext context, String iso) {
+    final date = DateTime.tryParse(iso)?.toLocal();
+    return date == null
+        ? iso
+        : MaterialLocalizations.of(context).formatShortDate(date);
+  }
 
-  /// « 5 sept. 2026 · 22 h 12 », à l’heure du poste.
-  static String moment(BuildContext context, String iso) =>
-      PresenceLabels.moment(MaterialLocalizations.of(context), iso) ??
-      day(context, iso);
+  /// « 5 sept. 2026 · 22:12 », à l'heure du poste.
+  static String moment(BuildContext context, String iso) {
+    final at = DateTime.tryParse(iso)?.toLocal();
+    if (at == null) return iso;
+    String two(int value) => value.toString().padLeft(2, '0');
+    return '${day(context, iso)} · ${two(at.hour)}:${two(at.minute)}';
+  }
 
   /// « Salaires · Août 2026 · 2e tranche », « Arriérés ».
   static String title(BuildContext context, PayrollPaymentEntry entry) {

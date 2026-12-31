@@ -20149,5 +20149,10 @@
   "payrollPaymentsPdfBusy": "Le serveur prépare déjà un long document : réessayez dans un instant.",
   "payrollPaymentsPdfFailed": "Le document n'a pas pu être préparé.",
   "payrollPaymentsPdfNotPayable": "Ce paiement n'a rien à verser : pas de feuille d'émargement.",
-  "payrollPaymentsPdfNoCash": "Aucun agent en espèces ne reste à payer."
+  "payrollPaymentsPdfNoCash": "Aucun agent en espèces ne reste à payer.",
+  "payrollPaymentsReasonField": "Motif",
+  "payrollPaymentsReopenHint": "Ex. : une absence à corriger",
+  "payrollPaymentsReopenBody": "Le mois revient en brouillon : ses montants pourront changer. La réouverture part dès que le réseau est là.",
+  "payrollPaymentsRange": "{from}–{to} sur {total} paiements",
+  "@payrollPaymentsRange": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}, "total": {"type": "String"}}}
 }
