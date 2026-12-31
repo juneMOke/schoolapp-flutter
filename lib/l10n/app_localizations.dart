@@ -71089,6 +71089,942 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{from}–{to} of {total} payments'**
   String payrollPaymentsRange(String from, String to, String total);
+
+  /// No description provided for @payrollWizardStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {i} of {n} · {step}'**
+  String payrollWizardStep(String i, int n, String step);
+
+  /// No description provided for @payrollWizardBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous step'**
+  String get payrollWizardBack;
+
+  /// No description provided for @payrollWizardLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard this payment?'**
+  String get payrollWizardLeaveTitle;
+
+  /// No description provided for @payrollWizardLeaveArrearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard this arrear?'**
+  String get payrollWizardLeaveArrearTitle;
+
+  /// No description provided for @payrollWizardLeaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The choices made in this assistant will be lost. Nothing has been saved yet.'**
+  String get payrollWizardLeaveBody;
+
+  /// No description provided for @payrollWizardStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get payrollWizardStay;
+
+  /// No description provided for @payrollWizardLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get payrollWizardLeave;
+
+  /// No description provided for @payrollWizardSalariesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New salary payment'**
+  String get payrollWizardSalariesTitle;
+
+  /// No description provided for @payrollWizardSalariesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the month and the staff: ETEELO works out what each person is owed (attendance, absences, deductions, loans). You then decide how much to pay.'**
+  String get payrollWizardSalariesIntro;
+
+  /// No description provided for @payrollWizardStepPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period & staff'**
+  String get payrollWizardStepPeriod;
+
+  /// No description provided for @payrollWizardStepPeriodShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get payrollWizardStepPeriodShort;
+
+  /// No description provided for @payrollWizardStepCalc.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculation'**
+  String get payrollWizardStepCalc;
+
+  /// No description provided for @payrollWizardStepAmounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Amounts to pay'**
+  String get payrollWizardStepAmounts;
+
+  /// No description provided for @payrollWizardStepAmountsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Amounts'**
+  String get payrollWizardStepAmountsShort;
+
+  /// No description provided for @payrollWizardStepSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash & sending'**
+  String get payrollWizardStepSend;
+
+  /// No description provided for @payrollWizardStepSendShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending'**
+  String get payrollWizardStepSendShort;
+
+  /// No description provided for @payrollWizardTileNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net due'**
+  String get payrollWizardTileNet;
+
+  /// No description provided for @payrollWizardTileAll.
+  ///
+  /// In en, this message translates to:
+  /// **'all staff to pay'**
+  String get payrollWizardTileAll;
+
+  /// No description provided for @payrollWizardTileSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'selection'**
+  String get payrollWizardTileSelection;
+
+  /// No description provided for @payrollWizardTileFull.
+  ///
+  /// In en, this message translates to:
+  /// **'full amount due'**
+  String get payrollWizardTileFull;
+
+  /// No description provided for @payrollWizardTileShare.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}% of the amount due'**
+  String payrollWizardTileShare(int n);
+
+  /// No description provided for @payrollWizardTileUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'left unpaid'**
+  String get payrollWizardTileUnpaid;
+
+  /// No description provided for @payrollWizardTileNone.
+  ///
+  /// In en, this message translates to:
+  /// **'none'**
+  String get payrollWizardTileNone;
+
+  /// No description provided for @payrollWizardFoot.
+  ///
+  /// In en, this message translates to:
+  /// **'{agents} · {amount} to pay'**
+  String payrollWizardFoot(String agents, String amount);
+
+  /// No description provided for @payrollWizardFootCash.
+  ///
+  /// In en, this message translates to:
+  /// **'cash in hand after: {amount}'**
+  String payrollWizardFootCash(String amount);
+
+  /// No description provided for @payrollWizardMonthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary month'**
+  String get payrollWizardMonthTitle;
+
+  /// No description provided for @payrollWizardMonthHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Amounts are worked out from this month\'s attendance and pay scale'**
+  String get payrollWizardMonthHint;
+
+  /// No description provided for @payrollWizardMonthToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'To pay'**
+  String get payrollWizardMonthToPay;
+
+  /// No description provided for @payrollWizardMonthPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial'**
+  String get payrollWizardMonthPartial;
+
+  /// No description provided for @payrollWizardMonthPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get payrollWizardMonthPaid;
+
+  /// No description provided for @payrollWizardMonthDue.
+  ///
+  /// In en, this message translates to:
+  /// **'still due'**
+  String get payrollWizardMonthDue;
+
+  /// No description provided for @payrollWizardMonthDone.
+  ///
+  /// In en, this message translates to:
+  /// **'paid'**
+  String get payrollWizardMonthDone;
+
+  /// No description provided for @payrollWizardMonthNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No month to pay: no staff member has a contract over the last months.'**
+  String get payrollWizardMonthNone;
+
+  /// No description provided for @payrollWizardMonthAttendance.
+  ///
+  /// In en, this message translates to:
+  /// **'This month\'s attendance is not closed: close it in HR · Attendance before paying.'**
+  String get payrollWizardMonthAttendance;
+
+  /// No description provided for @payrollWizardCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment currency'**
+  String get payrollWizardCurrency;
+
+  /// No description provided for @payrollWizardCurrencyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A payment has a single currency.'**
+  String get payrollWizardCurrencyHint;
+
+  /// No description provided for @payrollWizardAgentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff concerned'**
+  String get payrollWizardAgentsTitle;
+
+  /// No description provided for @payrollWizardAgentsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone still owed a salary this month, or only some of them'**
+  String get payrollWizardAgentsHint;
+
+  /// No description provided for @payrollWizardAgentsAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All staff'**
+  String get payrollWizardAgentsAll;
+
+  /// No description provided for @payrollWizardAgentsSome.
+  ///
+  /// In en, this message translates to:
+  /// **'A selection'**
+  String get payrollWizardAgentsSome;
+
+  /// No description provided for @payrollWizardCheckAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all'**
+  String get payrollWizardCheckAll;
+
+  /// No description provided for @payrollWizardSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 selected} other{{n} selected}}'**
+  String payrollWizardSelected(int n);
+
+  /// No description provided for @payrollWizardAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'already {amount}'**
+  String payrollWizardAlready(String amount);
+
+  /// No description provided for @payrollWizardCalcIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Net worked out for {month}: base salary and overtime, less unjustified absences (attendance), child support, IPR, CNSS and loan instalments.'**
+  String payrollWizardCalcIntro(String month);
+
+  /// No description provided for @payrollWizardCalcEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'The pencil edits a staff member\'s variable items.'**
+  String get payrollWizardCalcEdit;
+
+  /// No description provided for @payrollWizardCalcLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This month\'s calculation is locked.'**
+  String get payrollWizardCalcLocked;
+
+  /// No description provided for @payrollWizardColGross.
+  ///
+  /// In en, this message translates to:
+  /// **'Gross'**
+  String get payrollWizardColGross;
+
+  /// No description provided for @payrollWizardColAbsences.
+  ///
+  /// In en, this message translates to:
+  /// **'Absences'**
+  String get payrollWizardColAbsences;
+
+  /// No description provided for @payrollWizardColDeductions.
+  ///
+  /// In en, this message translates to:
+  /// **'Deductions'**
+  String get payrollWizardColDeductions;
+
+  /// No description provided for @payrollWizardColLoans.
+  ///
+  /// In en, this message translates to:
+  /// **'Loans'**
+  String get payrollWizardColLoans;
+
+  /// No description provided for @payrollWizardColAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'Already paid'**
+  String get payrollWizardColAlready;
+
+  /// No description provided for @payrollWizardVariables.
+  ///
+  /// In en, this message translates to:
+  /// **'Variable items for {name}'**
+  String payrollWizardVariables(String name);
+
+  /// No description provided for @payrollWizardDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'View the calculation for {name}'**
+  String payrollWizardDetail(String name);
+
+  /// No description provided for @payrollWizardVariablesSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Variable items saved'**
+  String get payrollWizardVariablesSaved;
+
+  /// No description provided for @payrollWizardShareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share to pay'**
+  String get payrollWizardShareTitle;
+
+  /// No description provided for @payrollWizardShareHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied to all staff; you can then adjust the amount or % for one person'**
+  String get payrollWizardShareHint;
+
+  /// No description provided for @payrollWizardShareFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full · 100%'**
+  String get payrollWizardShareFull;
+
+  /// No description provided for @payrollWizardRounding.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounding (down)'**
+  String get payrollWizardRounding;
+
+  /// No description provided for @payrollWizardRoundingNone.
+  ///
+  /// In en, this message translates to:
+  /// **'To the cent'**
+  String get payrollWizardRoundingNone;
+
+  /// No description provided for @payrollWizardShareNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Cents and the unpaid share become an arrear: nothing is lost for the staff member.'**
+  String get payrollWizardShareNote;
+
+  /// No description provided for @payrollWizardRevert.
+  ///
+  /// In en, this message translates to:
+  /// **'back to {n}%'**
+  String payrollWizardRevert(int n);
+
+  /// No description provided for @payrollWizardAmountOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount to pay {name}'**
+  String payrollWizardAmountOf(String name);
+
+  /// No description provided for @payrollWizardShareOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Share to pay {name}, in percent'**
+  String payrollWizardShareOf(String name);
+
+  /// No description provided for @payrollWizardAdjusted.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 adjusted by hand} other{{n} adjusted by hand}}'**
+  String payrollWizardAdjusted(int n);
+
+  /// No description provided for @payrollWizardTotals.
+  ///
+  /// In en, this message translates to:
+  /// **'due {due} · to pay {amount} · arrear {left}'**
+  String payrollWizardTotals(String due, String amount, String left);
+
+  /// No description provided for @payrollWizardModeOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment method for {name}'**
+  String payrollWizardModeOf(String name);
+
+  /// No description provided for @payrollWizardFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit to available cash'**
+  String get payrollWizardFit;
+
+  /// No description provided for @payrollWizardFitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Share lowered to {n}% · the rest becomes an arrear'**
+  String payrollWizardFitted(int n);
+
+  /// No description provided for @payrollWizardFitNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Even 1% exceeds the cash in hand.'**
+  String get payrollWizardFitNone;
+
+  /// No description provided for @payrollWizardCircuitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How is this payment approved?'**
+  String get payrollWizardCircuitTitle;
+
+  /// No description provided for @payrollWizardCircuitArrear.
+  ///
+  /// In en, this message translates to:
+  /// **'How is this arrear approved?'**
+  String get payrollWizardCircuitArrear;
+
+  /// No description provided for @payrollWizardCircuitHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask management for approval, or declare with the owner\'s agreement already given'**
+  String get payrollWizardCircuitHint;
+
+  /// No description provided for @payrollWizardAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for approval'**
+  String get payrollWizardAsk;
+
+  /// No description provided for @payrollWizardAskHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Management approves, then you record the payouts.'**
+  String get payrollWizardAskHint;
+
+  /// No description provided for @payrollWizardAskArrearHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The arrear is owed to staff only once management approves it.'**
+  String get payrollWizardAskArrearHint;
+
+  /// No description provided for @payrollWizardDeclare.
+  ///
+  /// In en, this message translates to:
+  /// **'Declare with the owner\'s agreement'**
+  String get payrollWizardDeclare;
+
+  /// No description provided for @payrollWizardDeclareHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The agreement is already given: no approval to wait for. Management then reviews the declaration and proofs.'**
+  String get payrollWizardDeclareHint;
+
+  /// No description provided for @payrollWizardDeclareOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline, you can only declare for a month already locked.'**
+  String get payrollWizardDeclareOffline;
+
+  /// No description provided for @payrollWizardMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'How was the agreement given?'**
+  String get payrollWizardMethod;
+
+  /// No description provided for @payrollWizardAlreadyPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Have staff already been paid?'**
+  String get payrollWizardAlreadyPaid;
+
+  /// No description provided for @payrollWizardNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get payrollWizardNotYet;
+
+  /// No description provided for @payrollWizardNotYetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You will record the payouts when paying'**
+  String get payrollWizardNotYetHint;
+
+  /// No description provided for @payrollWizardYesPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, already paid'**
+  String get payrollWizardYesPaid;
+
+  /// No description provided for @payrollWizardYesPaidHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Payouts are recorded right away'**
+  String get payrollWizardYesPaidHint;
+
+  /// No description provided for @payrollWizardPaidOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Payout date'**
+  String get payrollWizardPaidOn;
+
+  /// No description provided for @payrollWizardNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note for management'**
+  String get payrollWizardNote;
+
+  /// No description provided for @payrollWizardNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'E.g. agreement given at Monday\'s meeting'**
+  String get payrollWizardNoteHint;
+
+  /// No description provided for @payrollWizardLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} already declared and not reviewed, out of {limit} at most.'**
+  String payrollWizardLimit(String used, String limit);
+
+  /// No description provided for @payrollWizardProofRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Proofs *'**
+  String get payrollWizardProofRequired;
+
+  /// No description provided for @payrollWizardProofOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Proofs (optional)'**
+  String get payrollWizardProofOptional;
+
+  /// No description provided for @payrollWizardProofRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove proof {n}'**
+  String payrollWizardProofRemove(int n);
+
+  /// No description provided for @payrollWizardRecap.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get payrollWizardRecap;
+
+  /// No description provided for @payrollWizardRecapLock.
+  ///
+  /// In en, this message translates to:
+  /// **'On approval, the {month} calculation will be locked for all staff.'**
+  String payrollWizardRecapLock(String month);
+
+  /// No description provided for @payrollWizardRecapMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get payrollWizardRecapMonth;
+
+  /// No description provided for @payrollWizardRecapShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share · rounding'**
+  String get payrollWizardRecapShare;
+
+  /// No description provided for @payrollWizardRecapAdjusted.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjusted by hand'**
+  String get payrollWizardRecapAdjusted;
+
+  /// No description provided for @payrollWizardDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get payrollWizardDraft;
+
+  /// No description provided for @payrollWizardSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit to management'**
+  String get payrollWizardSubmit;
+
+  /// No description provided for @payrollWizardDeclareAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Declare the payment'**
+  String get payrollWizardDeclareAction;
+
+  /// No description provided for @payrollWizardDeclarePaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Declare the payment as paid'**
+  String get payrollWizardDeclarePaid;
+
+  /// No description provided for @payrollWizardDoneDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment kept as a draft'**
+  String get payrollWizardDoneDraft;
+
+  /// No description provided for @payrollWizardDoneDeclared.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment declared — ready to pay'**
+  String get payrollWizardDoneDeclared;
+
+  /// No description provided for @payrollWizardDoneDeclaredPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment declared and paid — to be reviewed'**
+  String get payrollWizardDoneDeclaredPaid;
+
+  /// No description provided for @payrollWizardKeptDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'{reason} The payment is kept as a draft.'**
+  String payrollWizardKeptDraft(String reason);
+
+  /// No description provided for @payrollWizardArrearsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New arrears payment'**
+  String get payrollWizardArrearsTitle;
+
+  /// No description provided for @payrollWizardArrearsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff the school still owes money for past months. Tick those you are paying and adjust the amount.'**
+  String get payrollWizardArrearsIntro;
+
+  /// No description provided for @payrollWizardArrearsStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff & amounts'**
+  String get payrollWizardArrearsStep;
+
+  /// No description provided for @payrollWizardArrearsStepShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff'**
+  String get payrollWizardArrearsStepShort;
+
+  /// No description provided for @payrollWizardDebt.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary debt'**
+  String get payrollWizardDebt;
+
+  /// No description provided for @payrollWizardDebtHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 staff member} other{{n} staff members}}'**
+  String payrollWizardDebtHint(int n);
+
+  /// No description provided for @payrollWizardSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Selection'**
+  String get payrollWizardSelection;
+
+  /// No description provided for @payrollWizardSelectionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} due'**
+  String payrollWizardSelectionHint(String amount);
+
+  /// No description provided for @payrollWizardThisPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'this payment'**
+  String get payrollWizardThisPayment;
+
+  /// No description provided for @payrollWizardWillRemain.
+  ///
+  /// In en, this message translates to:
+  /// **'Will remain due'**
+  String get payrollWizardWillRemain;
+
+  /// No description provided for @payrollWizardAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'after this payment'**
+  String get payrollWizardAfter;
+
+  /// No description provided for @payrollWizardOldestFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Oldest first'**
+  String get payrollWizardOldestFirst;
+
+  /// No description provided for @payrollWizardPriorityFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority first, then oldest'**
+  String get payrollWizardPriorityFirst;
+
+  /// No description provided for @payrollWizardColMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Months due'**
+  String get payrollWizardColMonths;
+
+  /// No description provided for @payrollWizardColRemains.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining'**
+  String get payrollWizardColRemains;
+
+  /// No description provided for @payrollWizardPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'priority'**
+  String get payrollWizardPriority;
+
+  /// No description provided for @payrollWizardArrearsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No arrears to pay'**
+  String get payrollWizardArrearsNone;
+
+  /// No description provided for @payrollWizardArrearsNoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'All past salaries are settled.'**
+  String get payrollWizardArrearsNoneHint;
+
+  /// No description provided for @payrollWizardManualIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a debt the school owes one or more staff members that does not come from a payroll worked out in ETEELO: old balance, back pay, forgotten bonus…'**
+  String get payrollWizardManualIntro;
+
+  /// No description provided for @payrollWizardManualWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Who does the school owe this arrear to?'**
+  String get payrollWizardManualWho;
+
+  /// No description provided for @payrollWizardManualWhoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One person, or several if the same amount applies'**
+  String get payrollWizardManualWhoHint;
+
+  /// No description provided for @payrollWizardManualStepNature.
+  ///
+  /// In en, this message translates to:
+  /// **'Type & amount'**
+  String get payrollWizardManualStepNature;
+
+  /// No description provided for @payrollWizardManualStepNatureShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get payrollWizardManualStepNatureShort;
+
+  /// No description provided for @payrollWizardManualStepApproval.
+  ///
+  /// In en, this message translates to:
+  /// **'Approval'**
+  String get payrollWizardManualStepApproval;
+
+  /// No description provided for @payrollWizardNature.
+  ///
+  /// In en, this message translates to:
+  /// **'Type of arrear'**
+  String get payrollWizardNature;
+
+  /// No description provided for @payrollWizardNatureHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown wherever the arrear appears'**
+  String get payrollWizardNatureHint;
+
+  /// No description provided for @payrollWizardNatureOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening balance'**
+  String get payrollWizardNatureOpening;
+
+  /// No description provided for @payrollWizardNatureOpeningHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt from before ETEELO, taken from the paper register'**
+  String get payrollWizardNatureOpeningHint;
+
+  /// No description provided for @payrollWizardNatureRegularization.
+  ///
+  /// In en, this message translates to:
+  /// **'Back pay / adjustment'**
+  String get payrollWizardNatureRegularization;
+
+  /// No description provided for @payrollWizardNatureRegularizationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary worked out wrongly, forgotten bonus or hours'**
+  String get payrollWizardNatureRegularizationHint;
+
+  /// No description provided for @payrollWizardNatureOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get payrollWizardNatureOther;
+
+  /// No description provided for @payrollWizardNatureOtherHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason to specify'**
+  String get payrollWizardNatureOtherHint;
+
+  /// No description provided for @payrollWizardAmountPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount and period'**
+  String get payrollWizardAmountPeriod;
+
+  /// No description provided for @payrollWizardAmountPeriodHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Owed to this person} other{The same amount is owed to each of the {n} staff members}}'**
+  String payrollWizardAmountPeriodHint(int n);
+
+  /// No description provided for @payrollWizardPerAgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount per person'**
+  String get payrollWizardPerAgent;
+
+  /// No description provided for @payrollWizardPerAgentShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Per person'**
+  String get payrollWizardPerAgentShort;
+
+  /// No description provided for @payrollWizardOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'Original period'**
+  String get payrollWizardOrigin;
+
+  /// No description provided for @payrollWizardMonthConcerned.
+  ///
+  /// In en, this message translates to:
+  /// **'Month concerned'**
+  String get payrollWizardMonthConcerned;
+
+  /// No description provided for @payrollWizardMultiply.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} × {amount} = {total}'**
+  String payrollWizardMultiply(int n, String amount, String total);
+
+  /// No description provided for @payrollWizardReasonAdvised.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (advised)'**
+  String get payrollWizardReasonAdvised;
+
+  /// No description provided for @payrollWizardReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the reason for this arrear'**
+  String get payrollWizardReasonHint;
+
+  /// No description provided for @payrollWizardTotalCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Total created'**
+  String get payrollWizardTotalCreated;
+
+  /// No description provided for @payrollWizardRecapNature.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get payrollWizardRecapNature;
+
+  /// No description provided for @payrollWizardRecapTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get payrollWizardRecapTotal;
+
+  /// No description provided for @payrollWizardManualFoot.
+  ///
+  /// In en, this message translates to:
+  /// **'{agents} · {amount} in total'**
+  String payrollWizardManualFoot(String agents, String amount);
+
+  /// No description provided for @payrollWizardManualSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit the arrear'**
+  String get payrollWizardManualSubmit;
+
+  /// No description provided for @payrollWizardManualDeclare.
+  ///
+  /// In en, this message translates to:
+  /// **'Declare the arrear'**
+  String get payrollWizardManualDeclare;
+
+  /// No description provided for @payrollWizardManualDoneSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrear submitted to management'**
+  String get payrollWizardManualDoneSubmitted;
+
+  /// No description provided for @payrollWizardManualDoneDeclared.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrear declared'**
+  String get payrollWizardManualDoneDeclared;
+
+  /// No description provided for @payrollWizardPreviousMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get payrollWizardPreviousMonth;
+
+  /// No description provided for @payrollWizardNextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get payrollWizardNextMonth;
+
+  /// No description provided for @payrollWizardBackShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get payrollWizardBackShort;
 }
 
 class _AppLocalizationsDelegate

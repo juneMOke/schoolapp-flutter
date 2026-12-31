@@ -75,6 +75,7 @@ class PayrollPayoutRow extends Equatable {
       snapshot.profiles[staffMemberId]?.preferredMode ?? PayoutMode.cash;
 
   PayrollPayoutRow copyWith({
+    int? amountInCents,
     PayoutMode? mode,
     MobileMoneyOperator? operator,
     String? phone,
@@ -84,7 +85,7 @@ class PayrollPayoutRow extends Equatable {
     bool? checked,
   }) => PayrollPayoutRow(
     staffMemberId: staffMemberId,
-    amountInCents: amountInCents,
+    amountInCents: amountInCents ?? this.amountInCents,
     mode: mode ?? this.mode,
     operator: operator ?? this.operator,
     phone: phone ?? this.phone,
@@ -211,6 +212,32 @@ class PayrollPayoutPlan extends Equatable {
                 : row,
         ],
       );
+
+  /// Le même enregistrement sur d'autres montants : un agent gardé dans le
+  /// même mode garde ses coordonnées et sa preuve.
+  PayrollPayoutPlan aligned(
+    PayrollSnapshot snapshot,
+    Iterable<({String staffMemberId, int amountInCents, PayoutMode mode})>
+    wanted,
+  ) => PayrollPayoutPlan(
+    commonReferences: commonReferences,
+    rows: [
+      for (final (:staffMemberId, :amountInCents, :mode) in wanted)
+        () {
+          for (final row in rows) {
+            if (row.staffMemberId == staffMemberId && row.mode == mode) {
+              return row.copyWith(amountInCents: amountInCents);
+            }
+          }
+          return PayrollPayoutRow.of(
+            snapshot,
+            staffMemberId: staffMemberId,
+            amountInCents: amountInCents,
+            plannedMode: mode,
+          );
+        }(),
+    ],
+  );
 
   /// [reference] `null` : chacun la sienne.
   PayrollPayoutPlan withCommon(PayoutMode mode, String? reference) =>

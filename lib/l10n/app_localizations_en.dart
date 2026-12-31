@@ -48504,4 +48504,570 @@ class AppLocalizationsEn extends AppLocalizations {
   String payrollPaymentsRange(String from, String to, String total) {
     return '$from–$to of $total payments';
   }
+
+  @override
+  String payrollWizardStep(String i, int n, String step) {
+    return 'Step $i of $n · $step';
+  }
+
+  @override
+  String get payrollWizardBack => 'Previous step';
+
+  @override
+  String get payrollWizardLeaveTitle => 'Discard this payment?';
+
+  @override
+  String get payrollWizardLeaveArrearTitle => 'Discard this arrear?';
+
+  @override
+  String get payrollWizardLeaveBody =>
+      'The choices made in this assistant will be lost. Nothing has been saved yet.';
+
+  @override
+  String get payrollWizardStay => 'Continue';
+
+  @override
+  String get payrollWizardLeave => 'Discard';
+
+  @override
+  String get payrollWizardSalariesTitle => 'New salary payment';
+
+  @override
+  String get payrollWizardSalariesIntro =>
+      'Choose the month and the staff: ETEELO works out what each person is owed (attendance, absences, deductions, loans). You then decide how much to pay.';
+
+  @override
+  String get payrollWizardStepPeriod => 'Period & staff';
+
+  @override
+  String get payrollWizardStepPeriodShort => 'Period';
+
+  @override
+  String get payrollWizardStepCalc => 'Calculation';
+
+  @override
+  String get payrollWizardStepAmounts => 'Amounts to pay';
+
+  @override
+  String get payrollWizardStepAmountsShort => 'Amounts';
+
+  @override
+  String get payrollWizardStepSend => 'Cash & sending';
+
+  @override
+  String get payrollWizardStepSendShort => 'Sending';
+
+  @override
+  String get payrollWizardTileNet => 'Net due';
+
+  @override
+  String get payrollWizardTileAll => 'all staff to pay';
+
+  @override
+  String get payrollWizardTileSelection => 'selection';
+
+  @override
+  String get payrollWizardTileFull => 'full amount due';
+
+  @override
+  String payrollWizardTileShare(int n) {
+    return '$n% of the amount due';
+  }
+
+  @override
+  String get payrollWizardTileUnpaid => 'left unpaid';
+
+  @override
+  String get payrollWizardTileNone => 'none';
+
+  @override
+  String payrollWizardFoot(String agents, String amount) {
+    return '$agents · $amount to pay';
+  }
+
+  @override
+  String payrollWizardFootCash(String amount) {
+    return 'cash in hand after: $amount';
+  }
+
+  @override
+  String get payrollWizardMonthTitle => 'Salary month';
+
+  @override
+  String get payrollWizardMonthHint =>
+      'Amounts are worked out from this month\'s attendance and pay scale';
+
+  @override
+  String get payrollWizardMonthToPay => 'To pay';
+
+  @override
+  String get payrollWizardMonthPartial => 'Partial';
+
+  @override
+  String get payrollWizardMonthPaid => 'Paid';
+
+  @override
+  String get payrollWizardMonthDue => 'still due';
+
+  @override
+  String get payrollWizardMonthDone => 'paid';
+
+  @override
+  String get payrollWizardMonthNone =>
+      'No month to pay: no staff member has a contract over the last months.';
+
+  @override
+  String get payrollWizardMonthAttendance =>
+      'This month\'s attendance is not closed: close it in HR · Attendance before paying.';
+
+  @override
+  String get payrollWizardCurrency => 'Payment currency';
+
+  @override
+  String get payrollWizardCurrencyHint => 'A payment has a single currency.';
+
+  @override
+  String get payrollWizardAgentsTitle => 'Staff concerned';
+
+  @override
+  String get payrollWizardAgentsHint =>
+      'Everyone still owed a salary this month, or only some of them';
+
+  @override
+  String get payrollWizardAgentsAll => 'All staff';
+
+  @override
+  String get payrollWizardAgentsSome => 'A selection';
+
+  @override
+  String get payrollWizardCheckAll => 'Select all';
+
+  @override
+  String payrollWizardSelected(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n selected',
+      one: '1 selected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payrollWizardAlready(String amount) {
+    return 'already $amount';
+  }
+
+  @override
+  String payrollWizardCalcIntro(String month) {
+    return 'Net worked out for $month: base salary and overtime, less unjustified absences (attendance), child support, IPR, CNSS and loan instalments.';
+  }
+
+  @override
+  String get payrollWizardCalcEdit =>
+      'The pencil edits a staff member\'s variable items.';
+
+  @override
+  String get payrollWizardCalcLocked => 'This month\'s calculation is locked.';
+
+  @override
+  String get payrollWizardColGross => 'Gross';
+
+  @override
+  String get payrollWizardColAbsences => 'Absences';
+
+  @override
+  String get payrollWizardColDeductions => 'Deductions';
+
+  @override
+  String get payrollWizardColLoans => 'Loans';
+
+  @override
+  String get payrollWizardColAlready => 'Already paid';
+
+  @override
+  String payrollWizardVariables(String name) {
+    return 'Variable items for $name';
+  }
+
+  @override
+  String payrollWizardDetail(String name) {
+    return 'View the calculation for $name';
+  }
+
+  @override
+  String get payrollWizardVariablesSaved => 'Variable items saved';
+
+  @override
+  String get payrollWizardShareTitle => 'Share to pay';
+
+  @override
+  String get payrollWizardShareHint =>
+      'Applied to all staff; you can then adjust the amount or % for one person';
+
+  @override
+  String get payrollWizardShareFull => 'Full · 100%';
+
+  @override
+  String get payrollWizardRounding => 'Rounding (down)';
+
+  @override
+  String get payrollWizardRoundingNone => 'To the cent';
+
+  @override
+  String get payrollWizardShareNote =>
+      'Cents and the unpaid share become an arrear: nothing is lost for the staff member.';
+
+  @override
+  String payrollWizardRevert(int n) {
+    return 'back to $n%';
+  }
+
+  @override
+  String payrollWizardAmountOf(String name) {
+    return 'Amount to pay $name';
+  }
+
+  @override
+  String payrollWizardShareOf(String name) {
+    return 'Share to pay $name, in percent';
+  }
+
+  @override
+  String payrollWizardAdjusted(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n adjusted by hand',
+      one: '1 adjusted by hand',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payrollWizardTotals(String due, String amount, String left) {
+    return 'due $due · to pay $amount · arrear $left';
+  }
+
+  @override
+  String payrollWizardModeOf(String name) {
+    return 'Payment method for $name';
+  }
+
+  @override
+  String get payrollWizardFit => 'Fit to available cash';
+
+  @override
+  String payrollWizardFitted(int n) {
+    return 'Share lowered to $n% · the rest becomes an arrear';
+  }
+
+  @override
+  String get payrollWizardFitNone => 'Even 1% exceeds the cash in hand.';
+
+  @override
+  String get payrollWizardCircuitTitle => 'How is this payment approved?';
+
+  @override
+  String get payrollWizardCircuitArrear => 'How is this arrear approved?';
+
+  @override
+  String get payrollWizardCircuitHint =>
+      'Ask management for approval, or declare with the owner\'s agreement already given';
+
+  @override
+  String get payrollWizardAsk => 'Ask for approval';
+
+  @override
+  String get payrollWizardAskHint =>
+      'Management approves, then you record the payouts.';
+
+  @override
+  String get payrollWizardAskArrearHint =>
+      'The arrear is owed to staff only once management approves it.';
+
+  @override
+  String get payrollWizardDeclare => 'Declare with the owner\'s agreement';
+
+  @override
+  String get payrollWizardDeclareHint =>
+      'The agreement is already given: no approval to wait for. Management then reviews the declaration and proofs.';
+
+  @override
+  String get payrollWizardDeclareOffline =>
+      'Offline, you can only declare for a month already locked.';
+
+  @override
+  String get payrollWizardMethod => 'How was the agreement given?';
+
+  @override
+  String get payrollWizardAlreadyPaid => 'Have staff already been paid?';
+
+  @override
+  String get payrollWizardNotYet => 'Not yet';
+
+  @override
+  String get payrollWizardNotYetHint =>
+      'You will record the payouts when paying';
+
+  @override
+  String get payrollWizardYesPaid => 'Yes, already paid';
+
+  @override
+  String get payrollWizardYesPaidHint => 'Payouts are recorded right away';
+
+  @override
+  String get payrollWizardPaidOn => 'Payout date';
+
+  @override
+  String get payrollWizardNote => 'Note for management';
+
+  @override
+  String get payrollWizardNoteHint =>
+      'E.g. agreement given at Monday\'s meeting';
+
+  @override
+  String payrollWizardLimit(String used, String limit) {
+    return '$used already declared and not reviewed, out of $limit at most.';
+  }
+
+  @override
+  String get payrollWizardProofRequired => 'Proofs *';
+
+  @override
+  String get payrollWizardProofOptional => 'Proofs (optional)';
+
+  @override
+  String payrollWizardProofRemove(int n) {
+    return 'Remove proof $n';
+  }
+
+  @override
+  String get payrollWizardRecap => 'Summary';
+
+  @override
+  String payrollWizardRecapLock(String month) {
+    return 'On approval, the $month calculation will be locked for all staff.';
+  }
+
+  @override
+  String get payrollWizardRecapMonth => 'Month';
+
+  @override
+  String get payrollWizardRecapShare => 'Share · rounding';
+
+  @override
+  String get payrollWizardRecapAdjusted => 'Adjusted by hand';
+
+  @override
+  String get payrollWizardDraft => 'Draft';
+
+  @override
+  String get payrollWizardSubmit => 'Submit to management';
+
+  @override
+  String get payrollWizardDeclareAction => 'Declare the payment';
+
+  @override
+  String get payrollWizardDeclarePaid => 'Declare the payment as paid';
+
+  @override
+  String get payrollWizardDoneDraft => 'Payment kept as a draft';
+
+  @override
+  String get payrollWizardDoneDeclared => 'Payment declared — ready to pay';
+
+  @override
+  String get payrollWizardDoneDeclaredPaid =>
+      'Payment declared and paid — to be reviewed';
+
+  @override
+  String payrollWizardKeptDraft(String reason) {
+    return '$reason The payment is kept as a draft.';
+  }
+
+  @override
+  String get payrollWizardArrearsTitle => 'New arrears payment';
+
+  @override
+  String get payrollWizardArrearsIntro =>
+      'Staff the school still owes money for past months. Tick those you are paying and adjust the amount.';
+
+  @override
+  String get payrollWizardArrearsStep => 'Staff & amounts';
+
+  @override
+  String get payrollWizardArrearsStepShort => 'Staff';
+
+  @override
+  String get payrollWizardDebt => 'Salary debt';
+
+  @override
+  String payrollWizardDebtHint(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n staff members',
+      one: '1 staff member',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get payrollWizardSelection => 'Selection';
+
+  @override
+  String payrollWizardSelectionHint(String amount) {
+    return '$amount due';
+  }
+
+  @override
+  String get payrollWizardThisPayment => 'this payment';
+
+  @override
+  String get payrollWizardWillRemain => 'Will remain due';
+
+  @override
+  String get payrollWizardAfter => 'after this payment';
+
+  @override
+  String get payrollWizardOldestFirst => 'Oldest first';
+
+  @override
+  String get payrollWizardPriorityFirst => 'Priority first, then oldest';
+
+  @override
+  String get payrollWizardColMonths => 'Months due';
+
+  @override
+  String get payrollWizardColRemains => 'Remaining';
+
+  @override
+  String get payrollWizardPriority => 'priority';
+
+  @override
+  String get payrollWizardArrearsNone => 'No arrears to pay';
+
+  @override
+  String get payrollWizardArrearsNoneHint => 'All past salaries are settled.';
+
+  @override
+  String get payrollWizardManualIntro =>
+      'Record a debt the school owes one or more staff members that does not come from a payroll worked out in ETEELO: old balance, back pay, forgotten bonus…';
+
+  @override
+  String get payrollWizardManualWho =>
+      'Who does the school owe this arrear to?';
+
+  @override
+  String get payrollWizardManualWhoHint =>
+      'One person, or several if the same amount applies';
+
+  @override
+  String get payrollWizardManualStepNature => 'Type & amount';
+
+  @override
+  String get payrollWizardManualStepNatureShort => 'Type';
+
+  @override
+  String get payrollWizardManualStepApproval => 'Approval';
+
+  @override
+  String get payrollWizardNature => 'Type of arrear';
+
+  @override
+  String get payrollWizardNatureHint => 'Shown wherever the arrear appears';
+
+  @override
+  String get payrollWizardNatureOpening => 'Opening balance';
+
+  @override
+  String get payrollWizardNatureOpeningHint =>
+      'Debt from before ETEELO, taken from the paper register';
+
+  @override
+  String get payrollWizardNatureRegularization => 'Back pay / adjustment';
+
+  @override
+  String get payrollWizardNatureRegularizationHint =>
+      'Salary worked out wrongly, forgotten bonus or hours';
+
+  @override
+  String get payrollWizardNatureOther => 'Other';
+
+  @override
+  String get payrollWizardNatureOtherHint => 'Reason to specify';
+
+  @override
+  String get payrollWizardAmountPeriod => 'Amount and period';
+
+  @override
+  String payrollWizardAmountPeriodHint(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'The same amount is owed to each of the $n staff members',
+      one: 'Owed to this person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get payrollWizardPerAgent => 'Amount per person';
+
+  @override
+  String get payrollWizardPerAgentShort => 'Per person';
+
+  @override
+  String get payrollWizardOrigin => 'Original period';
+
+  @override
+  String get payrollWizardMonthConcerned => 'Month concerned';
+
+  @override
+  String payrollWizardMultiply(int n, String amount, String total) {
+    return '$n × $amount = $total';
+  }
+
+  @override
+  String get payrollWizardReasonAdvised => 'Reason (advised)';
+
+  @override
+  String get payrollWizardReasonHint => 'Give the reason for this arrear';
+
+  @override
+  String get payrollWizardTotalCreated => 'Total created';
+
+  @override
+  String get payrollWizardRecapNature => 'Type';
+
+  @override
+  String get payrollWizardRecapTotal => 'Total';
+
+  @override
+  String payrollWizardManualFoot(String agents, String amount) {
+    return '$agents · $amount in total';
+  }
+
+  @override
+  String get payrollWizardManualSubmit => 'Submit the arrear';
+
+  @override
+  String get payrollWizardManualDeclare => 'Declare the arrear';
+
+  @override
+  String get payrollWizardManualDoneSubmitted =>
+      'Arrear submitted to management';
+
+  @override
+  String get payrollWizardManualDoneDeclared => 'Arrear declared';
+
+  @override
+  String get payrollWizardPreviousMonth => 'Previous month';
+
+  @override
+  String get payrollWizardNextMonth => 'Next month';
+
+  @override
+  String get payrollWizardBackShort => 'Back';
 }

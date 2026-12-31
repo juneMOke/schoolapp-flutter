@@ -4165,4 +4165,11 @@ class AppDimensions {
   static const double payReferenceWidth = 220.0;
   static const double payAgentAvatar = 32.0;
   static const double payAgentAvatarLarge = 52.0;
+  static const double payWizardWidth = 1100.0;
+  static const double payWizardStep = 30.0;
+  static const double payWizardMonthCard = 230.0;
+  static const double payWizardField = 136.0;
+  static const double payWizardShare = 100.0;
+  static const double payWizardLowHeight = 620.0;
+  static const double payWizardSearch = 260.0;
 }

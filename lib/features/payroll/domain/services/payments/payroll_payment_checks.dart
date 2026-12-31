@@ -58,7 +58,7 @@ class PayrollPaymentChecks {
         if (item.source == PayrollItemSource.payroll) item.key,
     };
     for (final month in months) {
-      final failure = _monthFailure(month, salaries: salaries);
+      final failure = monthFailure(month, salaries: salaries);
       if (failure != null) return failure;
     }
     final exceeding = <String>{};
@@ -79,7 +79,9 @@ class PayrollPaymentChecks {
     return stale.isEmpty ? null : _fail(PayrollPaymentRule.stale, stale);
   }
 
-  Failure? _monthFailure(String month, {required bool salaries}) {
+  /// Pourquoi un mois ne se paie pas encore (pointage ouvert, mois plus ancien
+  /// chez la direction…) ; `null` : il se paie.
+  Failure? monthFailure(String month, {bool salaries = true}) {
     if (ledger.isLocked(month)) {
       // Verrouillé, mais ses lignes ne sont pas encore descendues ici.
       return ledger.snapshot.frozenLines[month] == null
