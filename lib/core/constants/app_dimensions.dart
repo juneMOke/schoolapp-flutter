@@ -1256,9 +1256,45 @@ class AppDimensions {
   static const payrollStepperValueWidth = 56.0;
   static const payrollCircuitDot = 30.0;
 
-  /// Le tableau « Ce que chaque salarié perçoit » (spec TB 2 : min 860).
-  static const payrollDashStaffMinWidth = 960.0 + minTouchTarget;
   static const payrollCircuitLink = 14.0;
+
+  // Tableau de bord de la paie v2.
+  static const payrollTbPartMin = 170.0;
+  static const payrollTbRoomy = 960.0;
+  static const payrollTbSearch = 240.0;
+  static const payrollTbTileMin = 250.0;
+  static const payrollTbTileIcon = 40.0;
+  static const payrollTbPlot = 124.0;
+  static const payrollTbPlotAgent = 80.0;
+  static const payrollTbColumnMax = 64.0;
+  static const payrollTbColumnFill = 0.62;
+  static const payrollTbColumnRing = 3.0;
+  static const payrollTbColumnRadius = 6.0;
+  static const payrollTbFaded = 0.55;
+  static const payrollTbTooltip = 190.0;
+  static const payrollTbLoansMinWidth = 600.0;
+  static const payrollTbDebtsMinWidth = 600.0;
+  static const payrollTbStaffMinWidth = 840.0;
+  static const payrollTbWindow = 760.0;
+  static const payrollTbPopin = 560.0;
+  static const payrollTbAvatar = 54.0;
+  static const payrollTbGauge = 120.0;
+  static const payrollTbGaugePhone = 60.0;
+  static const payrollTbRing = 68.0;
+  static const payrollTbRingStroke = 8.0;
+  static const payrollTbRank = 26.0;
+
+  // Configuration de la paie v2.
+  static const payrollCfgMenu = 220.0;
+  static const payrollCfgSimulation = 300.0;
+  static const payrollCfgColumnsMin = 1080.0;
+  static const payrollCfgFieldPairMin = 420.0;
+  static const payrollCfgTileMin = 125.0;
+  static const payrollCfgSuffixMax = 150.0;
+  static const payrollCfgIcon = 34.0;
+  static const payrollCfgMonth = 84.0;
+  static const payrollCfgPopin = 620.0;
+  static const payrollCfgSpyLead = 24.0;
 
   /// Le liseré tricolore sous le bandeau kuba (`KubaBanner`).
   static const kubaBannerStripe = 3.0;

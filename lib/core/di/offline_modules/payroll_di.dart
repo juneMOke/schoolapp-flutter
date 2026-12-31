@@ -4,10 +4,14 @@ import 'package:school_app_flutter/features/payroll/domain/repositories/payroll_
 import 'package:school_app_flutter/features/payroll/domain/usecases/manual_arrear_use_cases.dart';
 import 'package:school_app_flutter/features/payroll/presentation/payments/bloc/payroll_payment_commands.dart';
 import 'package:school_app_flutter/features/payroll/presentation/payments/bloc/payroll_payments_cubit.dart';
+import 'package:school_app_flutter/features/payroll/presentation/bloc/config/payroll_config_cubit.dart';
+import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_settings_history_use_cases.dart';
 import 'package:school_app_flutter/core/offline/connectivity_service.dart';
+import 'package:school_app_flutter/features/payroll/presentation/bloc/dashboard/payroll_dashboard_agents_cubit.dart';
 import 'package:school_app_flutter/features/payroll/presentation/bloc/dashboard/payroll_dashboard_cubit.dart';
 import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_dashboard_use_cases.dart';
 import 'package:school_app_flutter/features/payroll/domain/repositories/payroll_dashboard_repository.dart';
+import 'package:school_app_flutter/features/payroll/data/dashboard/payroll_dashboard_cache_dao.dart';
 import 'package:school_app_flutter/features/payroll/data/dashboard/payroll_dashboard_repository_impl.dart';
 import 'package:school_app_flutter/features/payroll/data/dashboard/payroll_dashboard_api.dart';
 import 'package:dio/dio.dart';
@@ -173,6 +177,27 @@ void _registerPresentation(GetIt getIt) {
           : null,
     ),
   );
+  // À côté des chiffres du serveur : fonction, contrat, numéro et détail d'un
+  // bulletin, lus sur la tablette.
+  getIt.registerFactory<PayrollDashboardAgentsCubit>(
+    () => PayrollDashboardAgentsCubit(
+      load: getIt<LoadPayrollUseCase>(),
+      share: getIt<RecordPayslipShareUseCase>(),
+    ),
+  );
+  // Configuration : enregistrer en ligne, relire le socle (il porte les
+  // réglages) quand un autre poste a changé le barème, et l'historique.
+  getIt.registerFactory<PayrollConfigCubit>(
+    () => PayrollConfigCubit(
+      save: getIt<SavePayrollSettingsOnlineUseCase>(),
+      versions: getIt<GetPayrollSettingsVersionsUseCase>(),
+      connectivity: getIt<ConnectivityService>(),
+      reread: SyncStaffPullsUseCase(
+        getIt<PullCoordinator>(),
+        resources: const {'enrollment_referential'},
+      ).call,
+    ),
+  );
   getIt.registerFactory<PayrollCubit>(
     () => PayrollCubit(
       load: getIt<LoadPayrollUseCase>(),
@@ -257,6 +282,8 @@ void _registerDomain(GetIt getIt) {
       api: getIt<PayrollDashboardApi>(),
       connectivity: getIt<ConnectivityService>(),
       requiredAuth: getIt<Map<String, dynamic>>(),
+      cache: PayrollDashboardCacheDao(getIt<Database>()),
+      currentUser: getIt<CurrentUserContext>(),
     ),
   );
   getIt.registerFactory(

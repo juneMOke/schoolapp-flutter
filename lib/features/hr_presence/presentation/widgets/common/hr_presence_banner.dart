@@ -15,6 +15,9 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 class HrPresenceBanner extends StatelessWidget {
   final String title;
 
+  /// Le surtitre ; `null` : « RH · Présences ».
+  final String? eyebrow;
+
   /// La phrase sous le titre ; `null` : aucune.
   final String? intro;
 
@@ -31,18 +34,16 @@ class HrPresenceBanner extends StatelessWidget {
   /// la tête, au lieu du filet or en tête.
   final bool ledger;
 
-  /// Le surtitre ; `null` — le défaut — : « RH · Présences ».
-  final String? eyebrow;
 
   const HrPresenceBanner({
     super.key,
     required this.title,
     required this.width,
+    this.eyebrow,
     this.intro,
     this.actions = const [],
     this.children = const [],
     this.ledger = false,
-    this.eyebrow,
   });
 
   static const _wide = EdgeInsets.fromLTRB(

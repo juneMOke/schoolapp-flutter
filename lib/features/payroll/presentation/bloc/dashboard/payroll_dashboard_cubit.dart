@@ -7,6 +7,7 @@ import 'package:school_app_flutter/core/widgets/eteelo_error_result.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/dashboard/payroll_dashboard.dart';
+import 'package:school_app_flutter/features/payroll/domain/services/payroll_dashboard_reading.dart';
 import 'package:school_app_flutter/features/payroll/domain/services/payroll_month.dart';
 import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_dashboard_use_cases.dart';
 import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_read_use_cases.dart';
@@ -78,6 +79,7 @@ class PayrollDashboardCubit extends Cubit<PayrollDashboardState> {
     required String? month,
     required PayrollDashboardFilter filter,
     String? currency,
+    String search = '',
   }) async {
     if (currency != state.currency) {
       emit(state.copyWith(currency: () => currency));
@@ -85,15 +87,20 @@ class PayrollDashboardCubit extends Cubit<PayrollDashboardState> {
     var wanted = PayrollMonth.parse(month) ?? state.currentMonth;
     if (wanted.compareTo(state.currentMonth) > 0) wanted = state.currentMonth;
     if (wanted != state.month) {
-      emit(state.copyWith(month: wanted, filter: filter));
+      emit(state.copyWith(month: wanted, filter: filter, search: search));
       await _load(skeleton: true, flush: true);
-    } else {
-      await setFilter(filter);
+    } else if (filter != state.filter || search != state.askedSearch) {
+      _timer?.cancel();
+      emit(state.copyWith(filter: filter, search: search));
+      await _load(skeleton: false);
     }
   }
 
-  Future<void> stepMonth(int direction) =>
-      showMonth(PayrollMonth.add(state.month, direction));
+  /// Le mois tenu voisin : on ne s'arrête pas sur un mois sans paie.
+  Future<void> stepMonth(int direction) async {
+    final next = state.stepFrom(direction);
+    if (next != null) await showMonth(next);
+  }
 
   Future<void> setFilter(PayrollDashboardFilter filter) async {
     if (filter == state.filter) return;
@@ -139,6 +146,7 @@ class PayrollDashboardCubit extends Cubit<PayrollDashboardState> {
       state.copyWith(
         load: shown == null ? PayrollDashboardLoad.loading : state.load,
         dashboard: skeleton ? () => null : null,
+        headcounts: skeleton ? const {} : null,
         refreshing: shown != null,
       ),
     );
@@ -147,6 +155,9 @@ class PayrollDashboardCubit extends Cubit<PayrollDashboardState> {
       if (isClosed || ticket != _ticket) return;
     }
     final asked = (filter: state.filter, search: state.search);
+    if (asked.search != state.askedSearch) {
+      emit(state.copyWith(askedSearch: asked.search));
+    }
     final result = await _read(
       state.month,
       filter: asked.filter,
@@ -180,6 +191,7 @@ class PayrollDashboardCubit extends Cubit<PayrollDashboardState> {
             refreshing: false,
             filter: kept?.filter,
             search: kept?.search,
+            askedSearch: kept?.search,
             refreshFailure: () => failure,
             refreshFailureSeq: state.refreshFailureSeq + 1,
           ),
@@ -189,6 +201,15 @@ class PayrollDashboardCubit extends Cubit<PayrollDashboardState> {
         state.copyWith(
           load: PayrollDashboardLoad.ready,
           dashboard: () => dashboard,
+          months: PayrollDashboardReading.remember(state.months, dashboard),
+          headcounts:
+              asked.filter == PayrollDashboardFilter.all &&
+                  asked.search.trim().isEmpty
+              ? {
+                  for (final section in dashboard.currencies)
+                    section.currency: section.rows.length,
+                }
+              : null,
           failure: () => null,
           refreshing: false,
         ),

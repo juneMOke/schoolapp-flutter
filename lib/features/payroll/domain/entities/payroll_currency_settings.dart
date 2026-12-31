@@ -29,6 +29,22 @@ class PayrollCurrencySettings extends Equatable {
     overtimeRateStepInCents: 0,
   );
 
+  PayrollCurrencySettings copyWith({
+    int? childAllowanceInCents,
+    int? defaultOvertimeRateInCents,
+    int? overtimeRateStepInCents,
+    int? iprFlatInCents,
+    int? cnssPermille,
+  }) => PayrollCurrencySettings(
+    childAllowanceInCents: childAllowanceInCents ?? this.childAllowanceInCents,
+    defaultOvertimeRateInCents:
+        defaultOvertimeRateInCents ?? this.defaultOvertimeRateInCents,
+    overtimeRateStepInCents:
+        overtimeRateStepInCents ?? this.overtimeRateStepInCents,
+    iprFlatInCents: iprFlatInCents ?? this.iprFlatInCents,
+    cnssPermille: cnssPermille ?? this.cnssPermille,
+  );
+
   @override
   List<Object?> get props => [
     childAllowanceInCents,

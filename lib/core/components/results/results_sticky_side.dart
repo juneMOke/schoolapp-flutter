@@ -12,6 +12,10 @@ class ResultsStickySide extends StatefulWidget {
 
   /// L'écart gardé avec le haut de l'écran.
   final double top;
+
+  /// La colonne se pose à la fin de la ligne (une simulation à droite) ; faux
+  /// par défaut, au début.
+  final bool atEnd;
   final Widget child;
 
   const ResultsStickySide({
@@ -21,6 +25,7 @@ class ResultsStickySide extends StatefulWidget {
     required this.gap,
     required this.child,
     this.top = 0,
+    this.atEnd = false,
   });
 
   @override
@@ -70,22 +75,19 @@ class _ResultsStickySideState extends State<ResultsStickySide> {
   @override
   Widget build(BuildContext context) {
     WidgetsBinding.instance.addPostFrameCallback((_) => _follow());
+    final side = ValueListenableBuilder<double>(
+      valueListenable: _dy,
+      builder: (context, dy, child) =>
+          Transform.translate(offset: Offset(0, dy), child: child),
+      child: SizedBox(key: _side, width: widget.sideWidth, child: widget.side),
+    );
     return Row(
       key: _frame,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        ValueListenableBuilder<double>(
-          valueListenable: _dy,
-          builder: (context, dy, child) =>
-              Transform.translate(offset: Offset(0, dy), child: child),
-          child: SizedBox(
-            key: _side,
-            width: widget.sideWidth,
-            child: widget.side,
-          ),
-        ),
-        SizedBox(width: widget.gap),
+        if (!widget.atEnd) ...[side, SizedBox(width: widget.gap)],
         Expanded(child: widget.child),
+        if (widget.atEnd) ...[SizedBox(width: widget.gap), side],
       ],
     );
   }

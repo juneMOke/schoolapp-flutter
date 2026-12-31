@@ -1,4 +1,5 @@
 import 'package:school_app_flutter/core/database/schema/classroom_attendance_offline_schema.dart';
+import 'package:school_app_flutter/core/database/schema/payroll_dashboard_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/treasury_snapshots_schema.dart';
 import 'package:school_app_flutter/core/database/schema/boutique_offline_schema.dart';
 import 'package:school_app_flutter/core/database/schema/receipt_book_schema.dart';
@@ -427,6 +428,10 @@ Future<void> migrateTenantDatabase(
   }
   if (upTo(219)) {
     await _payrollPayments(db);
+  }
+  if (upTo(220)) {
+    // Paie v2 : les dernières réponses du tableau de bord, datées.
+    await _createTables(db, payrollDashboardCacheTables);
   }
 }
 

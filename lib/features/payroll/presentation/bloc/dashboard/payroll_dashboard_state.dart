@@ -1,6 +1,8 @@
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/dashboard/payroll_dashboard.dart';
+import 'package:school_app_flutter/features/payroll/domain/services/payroll_dashboard_reading.dart';
+import 'package:school_app_flutter/features/payroll/domain/services/payroll_month.dart';
 
 enum PayrollDashboardLoad { loading, ready, failure }
 
@@ -18,6 +20,18 @@ class PayrollDashboardState extends Equatable {
   final String currentMonth;
   final PayrollDashboardFilter filter;
   final String search;
+
+  /// La recherche de la dernière requête partie : c'est elle que porte
+  /// l'adresse, pas chaque frappe.
+  final String askedSearch;
+
+  /// Les mois tenus déjà lus pendant cette visite, du plus ancien au plus
+  /// récent : le serveur ne sert que ceux jusqu'au mois affiché.
+  final List<PayrollDashboardMonth> months;
+
+  /// Les agents du mois affiché, par devise, quand la réponse n'était ni
+  /// filtrée ni cherchée ; vide sinon.
+  final Map<String, int> headcounts;
 
   /// La devise choisie quand le mois en compte plusieurs ; `null` : la
   /// première servie.
@@ -40,6 +54,9 @@ class PayrollDashboardState extends Equatable {
     this.failure,
     this.filter = PayrollDashboardFilter.all,
     this.search = '',
+    this.askedSearch = '',
+    this.months = const [],
+    this.headcounts = const {},
     this.currency,
     this.refreshing = false,
     this.refreshFailure,
@@ -47,6 +64,20 @@ class PayrollDashboardState extends Equatable {
   });
 
   bool get isCurrentMonth => month == currentMonth;
+
+  bool get canStepBack => dashboard == null || stepFrom(-1) != null;
+
+  bool get canStepForward => !isCurrentMonth;
+
+  /// Le mois où mène une flèche ; sans réponse, le mois civil voisin.
+  String? stepFrom(int direction) => dashboard == null
+      ? PayrollMonth.add(month, direction)
+      : PayrollDashboardReading.neighbour(
+          months,
+          month,
+          direction,
+          currentMonth: currentMonth,
+        );
 
   bool get hasRowFilters =>
       filter != PayrollDashboardFilter.all || search.trim().isNotEmpty;
@@ -61,6 +92,9 @@ class PayrollDashboardState extends Equatable {
     String? month,
     PayrollDashboardFilter? filter,
     String? search,
+    String? askedSearch,
+    List<PayrollDashboardMonth>? months,
+    Map<String, int>? headcounts,
     String? Function()? currency,
     bool? refreshing,
     Failure? Function()? refreshFailure,
@@ -73,6 +107,9 @@ class PayrollDashboardState extends Equatable {
     currentMonth: currentMonth,
     filter: filter ?? this.filter,
     search: search ?? this.search,
+    askedSearch: askedSearch ?? this.askedSearch,
+    months: months ?? this.months,
+    headcounts: headcounts ?? this.headcounts,
     currency: currency == null ? this.currency : currency(),
     refreshing: refreshing ?? this.refreshing,
     refreshFailure: refreshFailure == null
@@ -90,6 +127,9 @@ class PayrollDashboardState extends Equatable {
     currentMonth,
     filter,
     search,
+    askedSearch,
+    months,
+    headcounts,
     currency,
     refreshing,
     refreshFailure,

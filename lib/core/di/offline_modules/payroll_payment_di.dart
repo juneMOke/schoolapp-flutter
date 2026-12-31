@@ -2,6 +2,7 @@
 /// le magasin des preuves, leurs envois et leurs cas d'usage.
 library;
 
+import 'package:school_app_flutter/core/offline/connectivity_service.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
@@ -37,6 +38,10 @@ import 'package:school_app_flutter/features/payroll/presentation/bloc/book/payro
 import 'package:school_app_flutter/features/staff/data/local/staff_member_dao.dart';
 import 'package:school_app_flutter/features/staff/data/repositories/staff_local_writer.dart';
 import 'package:school_app_flutter/features/staff/data/sync/staff_member_gate.dart';
+import 'package:school_app_flutter/features/payroll/data/settings/payroll_settings_history_api.dart';
+import 'package:school_app_flutter/features/payroll/data/settings/payroll_settings_history_repository_impl.dart';
+import 'package:school_app_flutter/features/payroll/domain/repositories/payroll_settings_history_repository.dart';
+import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_settings_history_use_cases.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 
 void registerPayrollPaymentStorage(GetIt getIt) {
@@ -221,6 +226,16 @@ void registerPayrollPaymentDomain(GetIt getIt) {
         extras: getIt<Map<String, dynamic>>(),
       ),
     )
+    ..registerLazySingleton<PayrollSettingsHistoryApi>(
+      () => PayrollSettingsHistoryApi(getIt<Dio>()),
+    )
+    ..registerLazySingleton<PayrollSettingsHistoryRepository>(
+      () => PayrollSettingsHistoryRepositoryImpl(
+        api: getIt<PayrollSettingsHistoryApi>(),
+        connectivity: getIt<ConnectivityService>(),
+        requiredAuth: getIt<Map<String, dynamic>>(),
+      ),
+    )
     ..registerLazySingleton<PayrollReceipts>(
       () => PayrollReceiptsImpl(getIt<Database>(), getIt<SyncEngine>()),
     );
@@ -252,6 +267,11 @@ void registerPayrollPaymentDomain(GetIt getIt) {
         gesture: getIt<RecordManualArrearGestureUseCase>(),
         proof: getIt<OpenManualArrearProofUseCase>(),
         receipts: getIt<PayrollReceipts>(),
+      ),
+    )
+    ..registerFactory(
+      () => GetPayrollSettingsVersionsUseCase(
+        getIt<PayrollSettingsHistoryRepository>(),
       ),
     )
     ..registerFactory(

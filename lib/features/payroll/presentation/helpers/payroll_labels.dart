@@ -75,6 +75,19 @@ abstract final class PayrollLabels {
         : MaterialLocalizations.of(context).formatMediumDate(date);
   }
 
+  /// « 12 oct. 2026 à 10:05 ».
+  static String moment(BuildContext context, DateTime at) {
+    final material = MaterialLocalizations.of(context);
+    final local = at.toLocal();
+    return AppLocalizations.of(context)!.payrollTbMoment(
+      material.formatMediumDate(local),
+      material.formatTimeOfDay(
+        TimeOfDay.fromDateTime(local),
+        alwaysUse24HourFormat: true,
+      ),
+    );
+  }
+
   /// « 38 h » ou « 3 h 30 ».
   static String hours(AppLocalizations l10n, int minutes) =>
       PresenceLabels.hours(l10n, minutes);

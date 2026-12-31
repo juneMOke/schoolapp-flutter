@@ -1319,7 +1319,11 @@ class AppConstants {
   // `payment_id`, `after_closing` et `push_entry_id` du versement, bloc
   // `payments` des réglages. Additif ; versements et référentiel se re-tirent.
   // Palier d'école.
-  static const int offlineDbSchemaVersion = 219;
+  //
+  // v220 (2026-12-31) : Paie v2 — `payroll_dashboard_cache`, les dernières
+  // réponses du serveur au tableau de bord de la paie, montrées datées hors
+  // ligne. Locale, aucune reprise. Palier d'école.
+  static const int offlineDbSchemaVersion = 220;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.

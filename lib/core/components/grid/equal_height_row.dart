@@ -100,6 +100,11 @@ class RenderEqualHeightRow extends RenderBox
         BoxConstraints.tight(Size(widths[i], tallest)),
         parentUsesSize: true,
       );
+      // Sous une taille imposée, un enfant dont le contenu grandit ne le
+      // dirait pas à la rangée : elle resterait à l'ancienne hauteur, et il
+      // déborderait. Lire sa ligne de base l'inscrit comme mesuré par elle, et
+      // la rangée se recalcule avec lui.
+      child.getDistanceToBaseline(TextBaseline.alphabetic, onlyReal: true);
       (child.parentData! as EqualHeightParentData).offset = Offset(x, 0);
       x += widths[i] + _gap;
       child = childAfter(child);
