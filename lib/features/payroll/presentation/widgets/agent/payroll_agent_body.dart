@@ -17,12 +17,13 @@ import 'package:school_app_flutter/features/payroll/presentation/widgets/agent/p
 import 'package:school_app_flutter/features/payroll/presentation/widgets/agent/payroll_agent_hero.dart';
 import 'package:school_app_flutter/features/payroll/presentation/widgets/agent/payroll_agent_loans_card.dart';
 import 'package:school_app_flutter/features/payroll/presentation/widgets/agent/payroll_agent_totals_card.dart';
-import 'package:school_app_flutter/features/payroll/presentation/widgets/arrears/payroll_arrears_actions.dart';
 import 'package:school_app_flutter/features/payroll/presentation/widgets/agent/payroll_agent_month_list.dart';
 import 'package:school_app_flutter/features/payroll/presentation/widgets/agent/payroll_agent_month_panel.dart';
 import 'package:school_app_flutter/features/payroll/presentation/widgets/agent/payroll_agent_stepper.dart';
 import 'package:school_app_flutter/features/payroll/presentation/widgets/dialogs/payroll_profile_dialog.dart';
+import 'package:school_app_flutter/features/payroll/presentation/helpers/payroll_links.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
+import 'package:school_app_flutter/router/app_routes_names.dart';
 
 /// La fiche une fois la tablette lue : le bandeau, puis la colonne des
 /// mois et des engagements à côté du panneau du mois — l'un sous l'autre sur
@@ -222,11 +223,10 @@ class _PayrollAgentBodyState extends State<PayrollAgentBody> {
         arrears: arrears,
         onSelectMonth: (month) => _select(month, scroll: !wide),
         canWrite: canWrite,
-        onOpen: () {
-          if (arrears != null) {
-            PayrollArrearsActions(context).open(arrears, state.currentMonth);
-          }
-        },
+        onOpen: () => PayrollLinks.go(
+          context,
+          AppRoutesNames.hrPayrollArrearsPath(staffMemberId: widget.agentId),
+        ),
       ),
       if (situation.totals.isNotEmpty)
         PayrollAgentTotalsCard(year: situation.year, totals: situation.totals),

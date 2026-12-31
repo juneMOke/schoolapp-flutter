@@ -37050,6 +37050,336 @@ abstract class AppLocalizations {
   /// **'All approved months are settled.'**
   String get payrollRecordNoArrears;
 
+  /// No description provided for @payrollLoansTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Advances & loans'**
+  String get payrollLoansTitle;
+
+  /// No description provided for @payrollLoansIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Each request follows the expense circuit: management approves, the cash desk pays out, then instalments are withheld from net pay (advance in one go, loan over 2 to {n} months).'**
+  String payrollLoansIntro(int n);
+
+  /// No description provided for @payrollLoansIntroAdvance.
+  ///
+  /// In en, this message translates to:
+  /// **'Each request follows the expense circuit: management approves, the cash desk pays out, then the advance is withheld from net pay in one go.'**
+  String get payrollLoansIntroAdvance;
+
+  /// No description provided for @payrollLoansCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{no request} =1{1 request} other{{n} requests}}'**
+  String payrollLoansCount(int n);
+
+  /// No description provided for @payrollLoansNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New request'**
+  String get payrollLoansNew;
+
+  /// No description provided for @payrollLoansTileApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'To approve'**
+  String get payrollLoansTileApprove;
+
+  /// No description provided for @payrollLoansTileAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} requested'**
+  String payrollLoansTileAsked(String amount);
+
+  /// No description provided for @payrollLoansTileNoneWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'none pending'**
+  String get payrollLoansTileNoneWaiting;
+
+  /// No description provided for @payrollLoansTilePay.
+  ///
+  /// In en, this message translates to:
+  /// **'To pay out'**
+  String get payrollLoansTilePay;
+
+  /// No description provided for @payrollLoansTileApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} approved'**
+  String payrollLoansTileApproved(String amount);
+
+  /// No description provided for @payrollLoansTileNonePay.
+  ///
+  /// In en, this message translates to:
+  /// **'nothing to pay out'**
+  String get payrollLoansTileNonePay;
+
+  /// No description provided for @payrollLoansTileOngoing.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{nothing to repay} =1{1 being repaid} other{{n} being repaid}}'**
+  String payrollLoansTileOngoing(int n);
+
+  /// No description provided for @payrollLoansTileMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Withheld in {month}'**
+  String payrollLoansTileMonth(String month);
+
+  /// No description provided for @payrollLoansTileMonthHint.
+  ///
+  /// In en, this message translates to:
+  /// **'included in this month\'s payroll'**
+  String get payrollLoansTileMonthHint;
+
+  /// No description provided for @payrollLoansCircuitHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{waiting} to approve by management · {approved} to pay out by the cash desk'**
+  String payrollLoansCircuitHint(int waiting, int approved);
+
+  /// No description provided for @payrollLoansKindAdvance.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance'**
+  String get payrollLoansKindAdvance;
+
+  /// No description provided for @payrollLoansKindLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}-month loan'**
+  String payrollLoansKindLoan(int n);
+
+  /// No description provided for @payrollLoansOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'in one go'**
+  String get payrollLoansOnce;
+
+  /// No description provided for @payrollLoansSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} × {amount}'**
+  String payrollLoansSplit(int n, String amount);
+
+  /// No description provided for @payrollLoansStepFiled.
+  ///
+  /// In en, this message translates to:
+  /// **'Filed'**
+  String get payrollLoansStepFiled;
+
+  /// No description provided for @payrollLoansStepApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get payrollLoansStepApproved;
+
+  /// No description provided for @payrollLoansStepPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid out'**
+  String get payrollLoansStepPaid;
+
+  /// No description provided for @payrollLoansStepWithheld.
+  ///
+  /// In en, this message translates to:
+  /// **'Withheld'**
+  String get payrollLoansStepWithheld;
+
+  /// No description provided for @payrollLoansStepDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{step}, done'**
+  String payrollLoansStepDone(String step);
+
+  /// No description provided for @payrollLoansStepCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'{step}, pending'**
+  String payrollLoansStepCurrent(String step);
+
+  /// No description provided for @payrollLoansFiledNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Filed by the bursar · also in Expenses ▸ Approvals'**
+  String get payrollLoansFiledNote;
+
+  /// No description provided for @payrollLoansApprovedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved on {date} · {name}'**
+  String payrollLoansApprovedNote(String date, String name);
+
+  /// No description provided for @payrollLoansFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'State of advances and loans'**
+  String get payrollLoansFilter;
+
+  /// No description provided for @payrollLoansColPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid out on'**
+  String get payrollLoansColPaid;
+
+  /// No description provided for @payrollLoansFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'from {month}'**
+  String payrollLoansFrom(String month);
+
+  /// No description provided for @payrollLoansWithheld.
+  ///
+  /// In en, this message translates to:
+  /// **'{done}% · withheld {amount}'**
+  String payrollLoansWithheld(int done, String amount);
+
+  /// No description provided for @payrollLoansLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left'**
+  String payrollLoansLeft(String amount);
+
+  /// No description provided for @payrollLoansOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s schedule'**
+  String payrollLoansOpen(String name);
+
+  /// No description provided for @payrollLoansRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from}–{to} of {total}'**
+  String payrollLoansRange(int from, int to, int total);
+
+  /// No description provided for @payrollLoansEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No advance or loan'**
+  String get payrollLoansEmpty;
+
+  /// No description provided for @payrollLoansEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'An advance or a loan is requested like an expense: management approves, the cash desk pays out, payroll withholds.'**
+  String get payrollLoansEmptyHint;
+
+  /// No description provided for @payrollLoansFile.
+  ///
+  /// In en, this message translates to:
+  /// **'File a request'**
+  String get payrollLoansFile;
+
+  /// No description provided for @payrollLoansFilterEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in this filter'**
+  String get payrollLoansFilterEmpty;
+
+  /// No description provided for @payrollLoansFilterEmptyOngoing.
+  ///
+  /// In en, this message translates to:
+  /// **'No advance being repaid.'**
+  String get payrollLoansFilterEmptyOngoing;
+
+  /// No description provided for @payrollLoansFilterEmptySettled.
+  ///
+  /// In en, this message translates to:
+  /// **'No settled advance.'**
+  String get payrollLoansFilterEmptySettled;
+
+  /// No description provided for @payrollLoansFilterEmptyRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'No rejected request.'**
+  String get payrollLoansFilterEmptyRefused;
+
+  /// No description provided for @payrollLoansFilterEmptySearch.
+  ///
+  /// In en, this message translates to:
+  /// **'No staff member matches “{text}”.'**
+  String payrollLoansFilterEmptySearch(String text);
+
+  /// No description provided for @payrollLoansRequestAdvance.
+  ///
+  /// In en, this message translates to:
+  /// **'Request a salary advance'**
+  String get payrollLoansRequestAdvance;
+
+  /// No description provided for @payrollLoansRequestLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'Request a staff loan'**
+  String get payrollLoansRequestLoan;
+
+  /// No description provided for @payrollLoansPickAdvance.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary advance'**
+  String get payrollLoansPickAdvance;
+
+  /// No description provided for @payrollLoansPickAdvanceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'withheld in one go'**
+  String get payrollLoansPickAdvanceHint;
+
+  /// No description provided for @payrollLoansPickLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan'**
+  String get payrollLoansPickLoan;
+
+  /// No description provided for @payrollLoansPickLoanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'spread over 2 to {n} months'**
+  String payrollLoansPickLoanHint(int n);
+
+  /// No description provided for @payrollLoansDesiredMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred payment'**
+  String get payrollLoansDesiredMode;
+
+  /// No description provided for @payrollLoansRefuseEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Request {number}'**
+  String payrollLoansRefuseEyebrow(String number);
+
+  /// No description provided for @payrollLoansRefuseAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject {name}\'s request?'**
+  String payrollLoansRefuseAsk(String name);
+
+  /// No description provided for @payrollLoansDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt acknowledgment'**
+  String get payrollLoansDocument;
+
+  /// No description provided for @payrollLoansDocumentPrint.
+  ///
+  /// In en, this message translates to:
+  /// **'Print the debt acknowledgment'**
+  String get payrollLoansDocumentPrint;
+
+  /// No description provided for @payrollLoansDocumentOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'The debt acknowledgment is printed online.'**
+  String get payrollLoansDocumentOffline;
+
+  /// No description provided for @payrollLoansDocumentUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The debt acknowledgment can be printed once the request is approved.'**
+  String get payrollLoansDocumentUnavailable;
+
   /// No description provided for @payrollArrearsBannerDetail.
   ///
   /// In en, this message translates to:

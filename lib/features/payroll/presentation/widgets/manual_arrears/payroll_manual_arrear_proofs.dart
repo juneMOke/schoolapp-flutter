@@ -111,7 +111,7 @@ class _PayrollManualArrearProofsState extends State<PayrollManualArrearProofs> {
           : added == null
           ? null
           : Text(
-              PayrollLabels.day(context, added),
+              PayrollLabels.dated(context, added),
               style: AppTypography.bodySmall,
             ),
       trailing: _opening == proof.id

@@ -59,7 +59,15 @@ abstract final class PayrollLabels {
   static String monthShort(AppLocalizations l10n, String month) =>
       l10n.payrollMonthShort(int.parse(month.substring(5)).toString());
 
-  /// « 12 oct. 2026 » depuis un jour ou un instant.
+  /// « 12 oct. 2026 » : l'année toujours dite, pour une dette ou un prêt.
+  static String dated(BuildContext context, String iso) {
+    final date = DateTime.tryParse(iso)?.toLocal();
+    return date == null
+        ? iso
+        : MaterialLocalizations.of(context).formatShortDate(date);
+  }
+
+  /// « jeu. 12 oct. » depuis un jour ou un instant.
   static String day(BuildContext context, String iso) {
     final date = DateTime.tryParse(iso)?.toLocal();
     return date == null

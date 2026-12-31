@@ -24471,6 +24471,232 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollRecordNoArrears => 'All approved months are settled.';
 
   @override
+  String get payrollLoansTitle => 'Advances & loans';
+
+  @override
+  String payrollLoansIntro(int n) {
+    return 'Each request follows the expense circuit: management approves, the cash desk pays out, then instalments are withheld from net pay (advance in one go, loan over 2 to $n months).';
+  }
+
+  @override
+  String get payrollLoansIntroAdvance =>
+      'Each request follows the expense circuit: management approves, the cash desk pays out, then the advance is withheld from net pay in one go.';
+
+  @override
+  String payrollLoansCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n requests',
+      one: '1 request',
+      zero: 'no request',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get payrollLoansNew => 'New request';
+
+  @override
+  String get payrollLoansTileApprove => 'To approve';
+
+  @override
+  String payrollLoansTileAsked(String amount) {
+    return '$amount requested';
+  }
+
+  @override
+  String get payrollLoansTileNoneWaiting => 'none pending';
+
+  @override
+  String get payrollLoansTilePay => 'To pay out';
+
+  @override
+  String payrollLoansTileApproved(String amount) {
+    return '$amount approved';
+  }
+
+  @override
+  String get payrollLoansTileNonePay => 'nothing to pay out';
+
+  @override
+  String payrollLoansTileOngoing(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n being repaid',
+      one: '1 being repaid',
+      zero: 'nothing to repay',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payrollLoansTileMonth(String month) {
+    return 'Withheld in $month';
+  }
+
+  @override
+  String get payrollLoansTileMonthHint => 'included in this month\'s payroll';
+
+  @override
+  String payrollLoansCircuitHint(int waiting, int approved) {
+    return '$waiting to approve by management · $approved to pay out by the cash desk';
+  }
+
+  @override
+  String get payrollLoansKindAdvance => 'Advance';
+
+  @override
+  String payrollLoansKindLoan(int n) {
+    return '$n-month loan';
+  }
+
+  @override
+  String get payrollLoansOnce => 'in one go';
+
+  @override
+  String payrollLoansSplit(int n, String amount) {
+    return '$n × $amount';
+  }
+
+  @override
+  String get payrollLoansStepFiled => 'Filed';
+
+  @override
+  String get payrollLoansStepApproved => 'Approved';
+
+  @override
+  String get payrollLoansStepPaid => 'Paid out';
+
+  @override
+  String get payrollLoansStepWithheld => 'Withheld';
+
+  @override
+  String payrollLoansStepDone(String step) {
+    return '$step, done';
+  }
+
+  @override
+  String payrollLoansStepCurrent(String step) {
+    return '$step, pending';
+  }
+
+  @override
+  String get payrollLoansFiledNote =>
+      'Filed by the bursar · also in Expenses ▸ Approvals';
+
+  @override
+  String payrollLoansApprovedNote(String date, String name) {
+    return 'Approved on $date · $name';
+  }
+
+  @override
+  String get payrollLoansFilter => 'State of advances and loans';
+
+  @override
+  String get payrollLoansColPaid => 'Paid out on';
+
+  @override
+  String payrollLoansFrom(String month) {
+    return 'from $month';
+  }
+
+  @override
+  String payrollLoansWithheld(int done, String amount) {
+    return '$done% · withheld $amount';
+  }
+
+  @override
+  String payrollLoansLeft(String amount) {
+    return '$amount left';
+  }
+
+  @override
+  String payrollLoansOpen(String name) {
+    return '$name\'s schedule';
+  }
+
+  @override
+  String payrollLoansRange(int from, int to, int total) {
+    return '$from–$to of $total';
+  }
+
+  @override
+  String get payrollLoansEmpty => 'No advance or loan';
+
+  @override
+  String get payrollLoansEmptyHint =>
+      'An advance or a loan is requested like an expense: management approves, the cash desk pays out, payroll withholds.';
+
+  @override
+  String get payrollLoansFile => 'File a request';
+
+  @override
+  String get payrollLoansFilterEmpty => 'Nothing in this filter';
+
+  @override
+  String get payrollLoansFilterEmptyOngoing => 'No advance being repaid.';
+
+  @override
+  String get payrollLoansFilterEmptySettled => 'No settled advance.';
+
+  @override
+  String get payrollLoansFilterEmptyRefused => 'No rejected request.';
+
+  @override
+  String payrollLoansFilterEmptySearch(String text) {
+    return 'No staff member matches “$text”.';
+  }
+
+  @override
+  String get payrollLoansRequestAdvance => 'Request a salary advance';
+
+  @override
+  String get payrollLoansRequestLoan => 'Request a staff loan';
+
+  @override
+  String get payrollLoansPickAdvance => 'Salary advance';
+
+  @override
+  String get payrollLoansPickAdvanceHint => 'withheld in one go';
+
+  @override
+  String get payrollLoansPickLoan => 'Loan';
+
+  @override
+  String payrollLoansPickLoanHint(int n) {
+    return 'spread over 2 to $n months';
+  }
+
+  @override
+  String get payrollLoansDesiredMode => 'Preferred payment';
+
+  @override
+  String payrollLoansRefuseEyebrow(String number) {
+    return 'Request $number';
+  }
+
+  @override
+  String payrollLoansRefuseAsk(String name) {
+    return 'Reject $name\'s request?';
+  }
+
+  @override
+  String get payrollLoansDocument => 'Debt acknowledgment';
+
+  @override
+  String get payrollLoansDocumentPrint => 'Print the debt acknowledgment';
+
+  @override
+  String get payrollLoansDocumentOffline =>
+      'The debt acknowledgment is printed online.';
+
+  @override
+  String get payrollLoansDocumentUnavailable =>
+      'The debt acknowledgment can be printed once the request is approved.';
+
+  @override
   String payrollArrearsBannerDetail(String months) {
     return 'Still to pay for $months. An arrear is settled on its original month, from the arrears register.';
   }

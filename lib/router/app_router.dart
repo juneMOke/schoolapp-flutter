@@ -68,6 +68,7 @@ import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_a
 import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_arrears_page.dart';
 import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_dashboard_page.dart';
 import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_page.dart';
+import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_records_page.dart';
 import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_settings_page.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/pages/fee_control_feature_scope.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/pages/recouvrement_dashboard_page.dart';
@@ -708,6 +709,10 @@ class AppRouter {
     GoRoute(
       path: AppRoutesNames.hrPayroll,
       builder: (context, state) => const PayrollPage(),
+    ),
+    GoRoute(
+      path: AppRoutesNames.hrPayrollRecords,
+      builder: (context, state) => const PayrollRecordsPage(),
     ),
     GoRoute(
       path: AppRoutesNames.hrPayrollAdvances,

@@ -203,7 +203,7 @@ class PayrollManualArrearDetails extends StatelessWidget {
           TextSpan(
             text: [
               '',
-              PayrollLabels.day(context, gesture.at),
+              PayrollLabels.dated(context, gesture.at),
               ?gesture.authorName,
               if (gesture.isInFlight) l10n.payrollManualSending.toLowerCase(),
             ].join(' · '),
