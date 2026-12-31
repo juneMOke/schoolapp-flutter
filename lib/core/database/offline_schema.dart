@@ -32,6 +32,7 @@ import 'package:school_app_flutter/core/database/schema/student_photo_schema.dar
 import 'package:school_app_flutter/core/database/schema/ticket_print_jobs_schema.dart';
 import 'package:school_app_flutter/core/database/schema/class_timetable_schema.dart';
 import 'package:school_app_flutter/core/database/schema/school_calendar_schema.dart';
+import 'package:school_app_flutter/core/database/schema/payroll_dashboard_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/treasury_snapshots_schema.dart';
 import 'package:school_app_flutter/core/database/schema/treasury_schema.dart';
 import 'package:school_app_flutter/core/database/table_schema.dart';
@@ -144,6 +145,7 @@ List<TableSchema> buildOfflineSchema() => [
   ...staffAttendanceTables, // RH — pointage du personnel
   ...payrollTables, // RH — paie du personnel
   ...payrollPaymentTables, // RH — paiements et arriérés créés à la main (v219)
+  ...payrollDashboardCacheTables, // RH — tableau de bord de la paie gardé (v220)
   ...studentPhotoTables, // Photo de l'élève — miroir du flux et geste en attente
   ...courseProgrammeTables, // Cours ▸ Mes cours — le programme (chapitres)
   ...enrollmentSuspensionTables, // Inscriptions — désactivation d'élèves
