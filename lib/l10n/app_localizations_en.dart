@@ -14770,38 +14770,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollProfilePhone => 'Payout number';
 
   @override
-  String get payrollSettingsDivisor => 'Hours in a full month';
-
-  @override
-  String get payrollSettingsMultiplier => 'Overtime premium (%)';
-
-  @override
-  String payrollSettingsCurrency(String currency) {
-    return 'In $currency';
-  }
-
-  @override
-  String get payrollSettingsAllowance => 'Allowance per child';
-
-  @override
-  String get payrollSettingsDefaultRate => 'Default overtime rate';
-
-  @override
-  String get payrollSettingsStep => 'Round the rate to steps of';
-
-  @override
-  String get payrollSettingsAbsenceDeduction => 'Deduct unexcused absences';
-
-  @override
-  String get payrollSettingsIpr => 'Flat IPR per paid agent';
-
-  @override
-  String get payrollSettingsCnss => 'CNSS (‰ of base pay)';
-
-  @override
-  String get payrollSettingsEligible => 'Contracts that open allowances';
-
-  @override
   String get payrollPayslipTitle => 'Payslip';
 
   @override
@@ -22650,84 +22618,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subMenuPayrollSettings => 'Settings';
 
   @override
-  String payrollSettingsErrorRange(int min, int max) {
-    return 'Between $min and $max';
-  }
-
-  @override
-  String get payrollSettingsErrorAmount => 'Invalid amount';
-
-  @override
-  String get payrollSettingsErrorStep => 'At least one cent';
-
-  @override
-  String payrollSettingsInCurrency(String label, String currency) {
-    return '$label · $currency';
-  }
-
-  @override
-  String get payrollSettingsMonthTitle => 'Pay month';
-
-  @override
-  String get payrollSettingsMonthSubtitle =>
-      'Hours in a full month; an unexcused absence = base ÷ the month\'s working days.';
-
-  @override
-  String get payrollSettingsLegalTitle => 'Statutory deductions';
-
-  @override
-  String get payrollSettingsLegalSubtitle =>
-      'Flat IPR per paid employee, CNSS in ‰ of base pay.';
-
-  @override
-  String get payrollSettingsOvertimeTitle => 'Overtime';
-
-  @override
-  String get payrollSettingsOvertimeSubtitle =>
-      'Premium, default rate and rate rounding step.';
-
-  @override
-  String get payrollSettingsAllowanceTitle => 'Family allowances';
-
-  @override
-  String get payrollSettingsAllowanceSubtitle =>
-      'Amount per child and the statuses entitled to it.';
-
-  @override
-  String get payrollSettingsStateErrors =>
-      'Fix the fields in red before saving.';
-
-  @override
-  String payrollSettingsStateDirty(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Unsaved changes · will apply to $count open payrolls',
-      one: 'Unsaved changes · will apply to 1 open payroll',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get payrollSettingsStateClean => 'Pay scale up to date';
-
-  @override
-  String get payrollSettingsReset => 'Restore default values';
-
-  @override
-  String get payrollSettingsSave => 'Save the pay scale';
-
-  @override
   String get payrollSettingsDiscardMessage =>
       'Unsaved changes to the pay scale will be lost.';
 
   @override
   String get payrollSettingsNotYetSynced =>
       'The pay scale has not been downloaded to this tablet yet: default values are shown.';
-
-  @override
-  String get payrollSettingsReadOnly =>
-      'Read only — only the management can change the pay scale.';
 
   @override
   String get payrollAdvanceApprove => 'Approve';
@@ -22883,61 +22779,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get payrollAdvanceRetractedNote => 'Withdrawn by the requester';
-
-  @override
-  String payrollSettingsErrorLabel(int max) {
-    return 'At most $max characters';
-  }
-
-  @override
-  String get payrollSettingsAdvancesTitle =>
-      'Advances, loans and children\'s fees';
-
-  @override
-  String get payrollSettingsAdvancesSubtitle =>
-      'Cap of one instalment (a warning on request) and length of a loan.';
-
-  @override
-  String get payrollSettingsAdvanceMax =>
-      'Cap of one instalment (% of base pay)';
-
-  @override
-  String get payrollSettingsLoanMax => 'Longest loan (months)';
-
-  @override
-  String get payrollSettingsChildcare => 'Deduct children\'s school fees';
-
-  @override
-  String get payrollSettingsEmployerTitle => 'Employer charges';
-
-  @override
-  String get payrollSettingsEmployerSubtitle =>
-      'The employer cost on the dashboard; nothing is deducted on the payslip.';
-
-  @override
-  String get payrollSettingsCnssEmployer => 'Employer CNSS (‰ of gross)';
-
-  @override
-  String get payrollSettingsInpp => 'INPP (‰ of gross)';
-
-  @override
-  String get payrollSettingsOnem => 'ONEM (‰ of gross)';
-
-  @override
-  String get payrollSettingsPayslipTitle => 'Payslip';
-
-  @override
-  String get payrollSettingsPayslipSubtitle =>
-      'The three signature captions; clearing one restores the paper model\'s.';
-
-  @override
-  String get payrollSettingsSignBeneficiary => 'First signature';
-
-  @override
-  String get payrollSettingsSignDirector => 'Second signature';
-
-  @override
-  String get payrollSettingsSignCashier => 'Third signature';
 
   @override
   String payrollAdvanceOverCap(int percent) {
@@ -24055,9 +23896,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollCfgReasons => 'Reasons to flag a declaration';
 
   @override
-  String get payrollCfgChoiceAdd => 'Add';
-
-  @override
   String get payrollCfgChoiceAddMethod => 'Add a way';
 
   @override
@@ -24294,7 +24132,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String payrollCfgRecapApplies(String month, String agents) {
-    return 'Applies to the $month payroll in preparation · $agents';
+    return 'Applies to the payroll in preparation ($month) · $agents';
   }
 
   @override
@@ -24400,6 +24238,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get payrollCfgOtherField => 'Other setting';
+
+  @override
+  String get payrollCfgIprFlatName => 'Flat IPR';
 
   @override
   String get presenceMarkPickMonth => 'Pick a month';
@@ -25030,22 +24871,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get payrollRuleAdvanceKindDisabled =>
       'The school no longer grants this type of advance: see the payroll configuration.';
-
-  @override
-  String get payrollSettingsModelTitle => 'Standard deductions';
-
-  @override
-  String get payrollSettingsModelSubtitle =>
-      'Turn off what your school doesn\'t apply: these deductions disappear from data entry and from the payslip.';
-
-  @override
-  String get payrollSettingsLegalToggle => 'Withhold IPR and CNSS';
-
-  @override
-  String get payrollSettingsAdvancesToggle => 'Grant salary advances';
-
-  @override
-  String get payrollSettingsLoansToggle => 'Grant staff loans';
 
   @override
   String get payrollVarsSectionEarnings => 'Earnings';

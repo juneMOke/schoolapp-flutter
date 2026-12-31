@@ -1284,6 +1284,18 @@ class AppDimensions {
   static const payrollTbRingStroke = 8.0;
   static const payrollTbRank = 26.0;
 
+  // Configuration de la paie v2.
+  static const payrollCfgMenu = 220.0;
+  static const payrollCfgSimulation = 300.0;
+  static const payrollCfgColumnsMin = 1080.0;
+  static const payrollCfgFieldPairMin = 420.0;
+  static const payrollCfgTileMin = 125.0;
+  static const payrollCfgSuffixMax = 150.0;
+  static const payrollCfgIcon = 34.0;
+  static const payrollCfgMonth = 84.0;
+  static const payrollCfgPopin = 620.0;
+  static const payrollCfgSpyLead = 24.0;
+
   /// Le liseré tricolore sous le bandeau kuba (`KubaBanner`).
   static const kubaBannerStripe = 3.0;
 

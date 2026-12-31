@@ -1,3 +1,6 @@
+import 'package:school_app_flutter/features/payroll/presentation/bloc/config/payroll_config_cubit.dart';
+import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_settings_history_use_cases.dart';
+import 'package:school_app_flutter/features/payroll/domain/usecases/manual_arrear_use_cases.dart';
 import 'package:school_app_flutter/core/offline/connectivity_service.dart';
 import 'package:school_app_flutter/features/payroll/presentation/bloc/dashboard/payroll_dashboard_agents_cubit.dart';
 import 'package:school_app_flutter/features/payroll/presentation/bloc/dashboard/payroll_dashboard_cubit.dart';
@@ -139,6 +142,19 @@ void _registerPresentation(GetIt getIt) {
     () => PayrollDashboardAgentsCubit(
       load: getIt<LoadPayrollUseCase>(),
       share: getIt<RecordPayslipShareUseCase>(),
+    ),
+  );
+  // Configuration : enregistrer en ligne, relire le socle (il porte les
+  // réglages) quand un autre poste a changé le barème, et l'historique.
+  getIt.registerFactory<PayrollConfigCubit>(
+    () => PayrollConfigCubit(
+      save: getIt<SavePayrollSettingsOnlineUseCase>(),
+      versions: getIt<GetPayrollSettingsVersionsUseCase>(),
+      connectivity: getIt<ConnectivityService>(),
+      reread: SyncStaffPullsUseCase(
+        getIt<PullCoordinator>(),
+        resources: const {'enrollment_referential'},
+      ).call,
     ),
   );
   getIt.registerFactory<PayrollCubit>(

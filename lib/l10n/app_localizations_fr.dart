@@ -14856,39 +14856,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get payrollProfilePhone => 'Numéro de versement';
 
   @override
-  String get payrollSettingsDivisor => 'Heures d\'un mois plein';
-
-  @override
-  String get payrollSettingsMultiplier => 'Majoration des heures sup. (%)';
-
-  @override
-  String payrollSettingsCurrency(String currency) {
-    return 'En $currency';
-  }
-
-  @override
-  String get payrollSettingsAllowance => 'Allocation par enfant';
-
-  @override
-  String get payrollSettingsDefaultRate => 'Taux d\'heure sup. par défaut';
-
-  @override
-  String get payrollSettingsStep => 'Arrondi du taux au pas de';
-
-  @override
-  String get payrollSettingsAbsenceDeduction =>
-      'Retenir les absences non justifiées';
-
-  @override
-  String get payrollSettingsIpr => 'Forfait IPR par agent payé';
-
-  @override
-  String get payrollSettingsCnss => 'CNSS (‰ de la base)';
-
-  @override
-  String get payrollSettingsEligible => 'Statuts qui ouvrent les allocations';
-
-  @override
   String get payrollPayslipTitle => 'Bulletin de paie';
 
   @override
@@ -22896,85 +22863,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get subMenuPayrollSettings => 'Configuration';
 
   @override
-  String payrollSettingsErrorRange(int min, int max) {
-    return 'Entre $min et $max';
-  }
-
-  @override
-  String get payrollSettingsErrorAmount => 'Montant invalide';
-
-  @override
-  String get payrollSettingsErrorStep => 'Au moins un centime';
-
-  @override
-  String payrollSettingsInCurrency(String label, String currency) {
-    return '$label · $currency';
-  }
-
-  @override
-  String get payrollSettingsMonthTitle => 'Mois de salaire';
-
-  @override
-  String get payrollSettingsMonthSubtitle =>
-      'Heures d\'un mois plein ; une absence non justifiée = base ÷ jours ouvrés du mois.';
-
-  @override
-  String get payrollSettingsLegalTitle => 'Retenues légales';
-
-  @override
-  String get payrollSettingsLegalSubtitle =>
-      'IPR forfaitaire par agent payé, CNSS en ‰ de la base.';
-
-  @override
-  String get payrollSettingsOvertimeTitle => 'Heures supplémentaires';
-
-  @override
-  String get payrollSettingsOvertimeSubtitle =>
-      'Majoration, taux par défaut et pas d\'arrondi du taux.';
-
-  @override
-  String get payrollSettingsAllowanceTitle => 'Allocations familiales';
-
-  @override
-  String get payrollSettingsAllowanceSubtitle =>
-      'Montant par enfant et statuts qui y ouvrent droit.';
-
-  @override
-  String get payrollSettingsStateErrors =>
-      'Corrigez les champs en rouge avant d\'enregistrer.';
-
-  @override
-  String payrollSettingsStateDirty(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          'Modifications non enregistrées · s\'appliqueront à $count paies en cours',
-      one: 'Modifications non enregistrées · s\'appliqueront à 1 paie en cours',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get payrollSettingsStateClean => 'Barème à jour';
-
-  @override
-  String get payrollSettingsReset => 'Rétablir les valeurs par défaut';
-
-  @override
-  String get payrollSettingsSave => 'Enregistrer le barème';
-
-  @override
   String get payrollSettingsDiscardMessage =>
       'Les modifications du barème non enregistrées seront perdues.';
 
   @override
   String get payrollSettingsNotYetSynced =>
       'Le barème n\'a pas encore été téléchargé sur cette tablette : les valeurs affichées sont celles par défaut.';
-
-  @override
-  String get payrollSettingsReadOnly =>
-      'Lecture seule — seule la direction modifie le barème.';
 
   @override
   String get payrollAdvanceApprove => 'Approuver';
@@ -23130,61 +23024,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get payrollAdvanceRetractedNote => 'Retirée par le demandeur';
-
-  @override
-  String payrollSettingsErrorLabel(int max) {
-    return '$max caractères au plus';
-  }
-
-  @override
-  String get payrollSettingsAdvancesTitle => 'Avances, prêts et PC/E';
-
-  @override
-  String get payrollSettingsAdvancesSubtitle =>
-      'Plafond d\'une échéance (avertissement à la demande) et durée d\'un prêt.';
-
-  @override
-  String get payrollSettingsAdvanceMax =>
-      'Plafond d\'une échéance (% du salaire de base)';
-
-  @override
-  String get payrollSettingsLoanMax => 'Durée maximale d\'un prêt (mois)';
-
-  @override
-  String get payrollSettingsChildcare =>
-      'Retenir la PC/E (frais scolaires des enfants du personnel)';
-
-  @override
-  String get payrollSettingsEmployerTitle => 'Charges patronales';
-
-  @override
-  String get payrollSettingsEmployerSubtitle =>
-      'Le coût employeur du tableau de bord ; aucune retenue sur le bulletin.';
-
-  @override
-  String get payrollSettingsCnssEmployer => 'CNSS patronale (‰ du brut)';
-
-  @override
-  String get payrollSettingsInpp => 'INPP (‰ du brut)';
-
-  @override
-  String get payrollSettingsOnem => 'ONEM (‰ du brut)';
-
-  @override
-  String get payrollSettingsPayslipTitle => 'Bulletin de paie';
-
-  @override
-  String get payrollSettingsPayslipSubtitle =>
-      'Les intitulés des trois signatures ; effacer un intitulé rétablit celui du modèle papier.';
-
-  @override
-  String get payrollSettingsSignBeneficiary => 'Première signature';
-
-  @override
-  String get payrollSettingsSignDirector => 'Deuxième signature';
-
-  @override
-  String get payrollSettingsSignCashier => 'Troisième signature';
 
   @override
   String payrollAdvanceOverCap(int percent) {
@@ -24306,9 +24145,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get payrollCfgReasons => 'Motifs de signalement d’une déclaration';
 
   @override
-  String get payrollCfgChoiceAdd => 'Ajouter';
-
-  @override
   String get payrollCfgChoiceAddMethod => 'Ajouter une façon';
 
   @override
@@ -24550,7 +24386,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String payrollCfgRecapApplies(String month, String agents) {
-    return 'S’applique à la paie de $month en préparation · $agents';
+    return 'S’applique à la paie en préparation ($month) · $agents';
   }
 
   @override
@@ -24658,6 +24494,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get payrollCfgOtherField => 'Autre réglage';
+
+  @override
+  String get payrollCfgIprFlatName => 'IPR forfaitaire';
 
   @override
   String get presenceMarkPickMonth => 'Choisir un mois';
@@ -25289,23 +25128,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get payrollRuleAdvanceKindDisabled =>
       'L\'école n\'accorde plus ce type d\'avance : voyez la configuration de la paie.';
-
-  @override
-  String get payrollSettingsModelTitle => 'Retenues du modèle';
-
-  @override
-  String get payrollSettingsModelSubtitle =>
-      'Coupez ce que votre école n\'applique pas : ces retenues disparaissent de la saisie et du bulletin.';
-
-  @override
-  String get payrollSettingsLegalToggle => 'Retenir l\'IPR et la CNSS';
-
-  @override
-  String get payrollSettingsAdvancesToggle =>
-      'Accorder des avances sur salaire';
-
-  @override
-  String get payrollSettingsLoansToggle => 'Accorder des prêts au personnel';
 
   @override
   String get payrollVarsSectionEarnings => 'Gains';

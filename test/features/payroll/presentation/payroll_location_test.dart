@@ -1,4 +1,5 @@
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:go_router/go_router.dart';
@@ -11,13 +12,13 @@ import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_a
 import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_page.dart';
 import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_settings_page.dart';
 import 'package:school_app_flutter/features/payroll/presentation/widgets/dialogs/payroll_advance_dialog.dart';
-import 'package:school_app_flutter/features/payroll/presentation/widgets/payroll_refresh_shortcut.dart';
 import 'package:school_app_flutter/features/payroll/presentation/widgets/advances/payroll_advances_location.dart';
 import 'package:school_app_flutter/features/payroll/presentation/widgets/payroll_month_location.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_enums.dart';
 
 import '../../staff/staff_builders.dart';
 import '../payroll_builders.dart';
+import '../payroll_config_samples.dart';
 import 'payroll_screen_harness.dart';
 
 /// Les filtres de RH · Paie tenus dans l'adresse : écrits au geste, rendus
@@ -191,19 +192,29 @@ void main() {
       tester,
     ) async {
       await wide(tester);
+      final config = PayrollConfigHarness();
+      await config.cubit.loadHistory();
+      addTearDown(config.cubit.close);
       final pumped = await pumpPayrollScreen(
         tester,
         snapshot: snapshot(),
-        child: const PayrollRefreshShortcut(child: PayrollSettingsScreen()),
+        child: BlocProvider.value(
+          value: config.cubit,
+          child: const PayrollConfigRefresh(child: PayrollSettingsScreen()),
+        ),
       );
       await tester.pumpAndSettle();
       clearInteractions(pumped.signals);
+      clearInteractions(config.history);
 
       final handled = await tester.sendKeyEvent(LogicalKeyboardKey.f5);
       await tester.pumpAndSettle();
 
       expect(handled, isTrue);
       verify(() => pumped.signals.pull()).called(1);
+      // Le socle, qui porte le barème, et l'historique se relisent aussi.
+      expect(config.rereads, 1);
+      verify(config.history.versions).called(1);
     });
   });
 }

@@ -22874,66 +22874,6 @@ abstract class AppLocalizations {
   /// **'Payout number'**
   String get payrollProfilePhone;
 
-  /// No description provided for @payrollSettingsDivisor.
-  ///
-  /// In en, this message translates to:
-  /// **'Hours in a full month'**
-  String get payrollSettingsDivisor;
-
-  /// No description provided for @payrollSettingsMultiplier.
-  ///
-  /// In en, this message translates to:
-  /// **'Overtime premium (%)'**
-  String get payrollSettingsMultiplier;
-
-  /// No description provided for @payrollSettingsCurrency.
-  ///
-  /// In en, this message translates to:
-  /// **'In {currency}'**
-  String payrollSettingsCurrency(String currency);
-
-  /// No description provided for @payrollSettingsAllowance.
-  ///
-  /// In en, this message translates to:
-  /// **'Allowance per child'**
-  String get payrollSettingsAllowance;
-
-  /// No description provided for @payrollSettingsDefaultRate.
-  ///
-  /// In en, this message translates to:
-  /// **'Default overtime rate'**
-  String get payrollSettingsDefaultRate;
-
-  /// No description provided for @payrollSettingsStep.
-  ///
-  /// In en, this message translates to:
-  /// **'Round the rate to steps of'**
-  String get payrollSettingsStep;
-
-  /// No description provided for @payrollSettingsAbsenceDeduction.
-  ///
-  /// In en, this message translates to:
-  /// **'Deduct unexcused absences'**
-  String get payrollSettingsAbsenceDeduction;
-
-  /// No description provided for @payrollSettingsIpr.
-  ///
-  /// In en, this message translates to:
-  /// **'Flat IPR per paid agent'**
-  String get payrollSettingsIpr;
-
-  /// No description provided for @payrollSettingsCnss.
-  ///
-  /// In en, this message translates to:
-  /// **'CNSS (‰ of base pay)'**
-  String get payrollSettingsCnss;
-
-  /// No description provided for @payrollSettingsEligible.
-  ///
-  /// In en, this message translates to:
-  /// **'Contracts that open allowances'**
-  String get payrollSettingsEligible;
-
   /// No description provided for @payrollPayslipTitle.
   ///
   /// In en, this message translates to:
@@ -34328,108 +34268,6 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get subMenuPayrollSettings;
 
-  /// No description provided for @payrollSettingsErrorRange.
-  ///
-  /// In en, this message translates to:
-  /// **'Between {min} and {max}'**
-  String payrollSettingsErrorRange(int min, int max);
-
-  /// No description provided for @payrollSettingsErrorAmount.
-  ///
-  /// In en, this message translates to:
-  /// **'Invalid amount'**
-  String get payrollSettingsErrorAmount;
-
-  /// No description provided for @payrollSettingsErrorStep.
-  ///
-  /// In en, this message translates to:
-  /// **'At least one cent'**
-  String get payrollSettingsErrorStep;
-
-  /// No description provided for @payrollSettingsInCurrency.
-  ///
-  /// In en, this message translates to:
-  /// **'{label} · {currency}'**
-  String payrollSettingsInCurrency(String label, String currency);
-
-  /// No description provided for @payrollSettingsMonthTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Pay month'**
-  String get payrollSettingsMonthTitle;
-
-  /// No description provided for @payrollSettingsMonthSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Hours in a full month; an unexcused absence = base ÷ the month\'s working days.'**
-  String get payrollSettingsMonthSubtitle;
-
-  /// No description provided for @payrollSettingsLegalTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Statutory deductions'**
-  String get payrollSettingsLegalTitle;
-
-  /// No description provided for @payrollSettingsLegalSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Flat IPR per paid employee, CNSS in ‰ of base pay.'**
-  String get payrollSettingsLegalSubtitle;
-
-  /// No description provided for @payrollSettingsOvertimeTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Overtime'**
-  String get payrollSettingsOvertimeTitle;
-
-  /// No description provided for @payrollSettingsOvertimeSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Premium, default rate and rate rounding step.'**
-  String get payrollSettingsOvertimeSubtitle;
-
-  /// No description provided for @payrollSettingsAllowanceTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Family allowances'**
-  String get payrollSettingsAllowanceTitle;
-
-  /// No description provided for @payrollSettingsAllowanceSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Amount per child and the statuses entitled to it.'**
-  String get payrollSettingsAllowanceSubtitle;
-
-  /// No description provided for @payrollSettingsStateErrors.
-  ///
-  /// In en, this message translates to:
-  /// **'Fix the fields in red before saving.'**
-  String get payrollSettingsStateErrors;
-
-  /// No description provided for @payrollSettingsStateDirty.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{Unsaved changes · will apply to 1 open payroll} other{Unsaved changes · will apply to {count} open payrolls}}'**
-  String payrollSettingsStateDirty(int count);
-
-  /// No description provided for @payrollSettingsStateClean.
-  ///
-  /// In en, this message translates to:
-  /// **'Pay scale up to date'**
-  String get payrollSettingsStateClean;
-
-  /// No description provided for @payrollSettingsReset.
-  ///
-  /// In en, this message translates to:
-  /// **'Restore default values'**
-  String get payrollSettingsReset;
-
-  /// No description provided for @payrollSettingsSave.
-  ///
-  /// In en, this message translates to:
-  /// **'Save the pay scale'**
-  String get payrollSettingsSave;
-
   /// No description provided for @payrollSettingsDiscardMessage.
   ///
   /// In en, this message translates to:
@@ -34441,12 +34279,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The pay scale has not been downloaded to this tablet yet: default values are shown.'**
   String get payrollSettingsNotYetSynced;
-
-  /// No description provided for @payrollSettingsReadOnly.
-  ///
-  /// In en, this message translates to:
-  /// **'Read only — only the management can change the pay scale.'**
-  String get payrollSettingsReadOnly;
 
   /// No description provided for @payrollAdvanceApprove.
   ///
@@ -34729,102 +34561,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Withdrawn by the requester'**
   String get payrollAdvanceRetractedNote;
-
-  /// No description provided for @payrollSettingsErrorLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'At most {max} characters'**
-  String payrollSettingsErrorLabel(int max);
-
-  /// No description provided for @payrollSettingsAdvancesTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Advances, loans and children\'s fees'**
-  String get payrollSettingsAdvancesTitle;
-
-  /// No description provided for @payrollSettingsAdvancesSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Cap of one instalment (a warning on request) and length of a loan.'**
-  String get payrollSettingsAdvancesSubtitle;
-
-  /// No description provided for @payrollSettingsAdvanceMax.
-  ///
-  /// In en, this message translates to:
-  /// **'Cap of one instalment (% of base pay)'**
-  String get payrollSettingsAdvanceMax;
-
-  /// No description provided for @payrollSettingsLoanMax.
-  ///
-  /// In en, this message translates to:
-  /// **'Longest loan (months)'**
-  String get payrollSettingsLoanMax;
-
-  /// No description provided for @payrollSettingsChildcare.
-  ///
-  /// In en, this message translates to:
-  /// **'Deduct children\'s school fees'**
-  String get payrollSettingsChildcare;
-
-  /// No description provided for @payrollSettingsEmployerTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Employer charges'**
-  String get payrollSettingsEmployerTitle;
-
-  /// No description provided for @payrollSettingsEmployerSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'The employer cost on the dashboard; nothing is deducted on the payslip.'**
-  String get payrollSettingsEmployerSubtitle;
-
-  /// No description provided for @payrollSettingsCnssEmployer.
-  ///
-  /// In en, this message translates to:
-  /// **'Employer CNSS (‰ of gross)'**
-  String get payrollSettingsCnssEmployer;
-
-  /// No description provided for @payrollSettingsInpp.
-  ///
-  /// In en, this message translates to:
-  /// **'INPP (‰ of gross)'**
-  String get payrollSettingsInpp;
-
-  /// No description provided for @payrollSettingsOnem.
-  ///
-  /// In en, this message translates to:
-  /// **'ONEM (‰ of gross)'**
-  String get payrollSettingsOnem;
-
-  /// No description provided for @payrollSettingsPayslipTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Payslip'**
-  String get payrollSettingsPayslipTitle;
-
-  /// No description provided for @payrollSettingsPayslipSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'The three signature captions; clearing one restores the paper model\'s.'**
-  String get payrollSettingsPayslipSubtitle;
-
-  /// No description provided for @payrollSettingsSignBeneficiary.
-  ///
-  /// In en, this message translates to:
-  /// **'First signature'**
-  String get payrollSettingsSignBeneficiary;
-
-  /// No description provided for @payrollSettingsSignDirector.
-  ///
-  /// In en, this message translates to:
-  /// **'Second signature'**
-  String get payrollSettingsSignDirector;
-
-  /// No description provided for @payrollSettingsSignCashier.
-  ///
-  /// In en, this message translates to:
-  /// **'Third signature'**
-  String get payrollSettingsSignCashier;
 
   /// No description provided for @payrollAdvanceOverCap.
   ///
@@ -36530,12 +36266,6 @@ abstract class AppLocalizations {
   /// **'Reasons to flag a declaration'**
   String get payrollCfgReasons;
 
-  /// No description provided for @payrollCfgChoiceAdd.
-  ///
-  /// In en, this message translates to:
-  /// **'Add'**
-  String get payrollCfgChoiceAdd;
-
   /// No description provided for @payrollCfgChoiceAddMethod.
   ///
   /// In en, this message translates to:
@@ -36911,7 +36641,7 @@ abstract class AppLocalizations {
   /// No description provided for @payrollCfgRecapApplies.
   ///
   /// In en, this message translates to:
-  /// **'Applies to the {month} payroll in preparation · {agents}'**
+  /// **'Applies to the payroll in preparation ({month}) · {agents}'**
   String payrollCfgRecapApplies(String month, String agents);
 
   /// No description provided for @payrollCfgRecapNet.
@@ -37081,6 +36811,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Other setting'**
   String get payrollCfgOtherField;
+
+  /// No description provided for @payrollCfgIprFlatName.
+  ///
+  /// In en, this message translates to:
+  /// **'Flat IPR'**
+  String get payrollCfgIprFlatName;
 
   /// No description provided for @presenceMarkPickMonth.
   ///
@@ -38003,36 +37739,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The school no longer grants this type of advance: see the payroll configuration.'**
   String get payrollRuleAdvanceKindDisabled;
-
-  /// No description provided for @payrollSettingsModelTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Standard deductions'**
-  String get payrollSettingsModelTitle;
-
-  /// No description provided for @payrollSettingsModelSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Turn off what your school doesn\'t apply: these deductions disappear from data entry and from the payslip.'**
-  String get payrollSettingsModelSubtitle;
-
-  /// No description provided for @payrollSettingsLegalToggle.
-  ///
-  /// In en, this message translates to:
-  /// **'Withhold IPR and CNSS'**
-  String get payrollSettingsLegalToggle;
-
-  /// No description provided for @payrollSettingsAdvancesToggle.
-  ///
-  /// In en, this message translates to:
-  /// **'Grant salary advances'**
-  String get payrollSettingsAdvancesToggle;
-
-  /// No description provided for @payrollSettingsLoansToggle.
-  ///
-  /// In en, this message translates to:
-  /// **'Grant staff loans'**
-  String get payrollSettingsLoansToggle;
 
   /// No description provided for @payrollVarsSectionEarnings.
   ///
