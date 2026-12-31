@@ -390,6 +390,11 @@ class MenuFactory {
           route: AppRoutesNames.hrPayrollDashboard,
         ),
         SubMenuItem(
+          id: MenuConstants.hrPayrollPaymentsId,
+          title: l10n.subMenuPayrollPayments,
+          route: AppRoutesNames.hrPayrollPayments,
+        ),
+        SubMenuItem(
           id: MenuConstants.hrPayrollId,
           title: l10n.subMenuPayroll,
           route: AppRoutesNames.hrPayroll,

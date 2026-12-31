@@ -73501,6 +73501,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back'**
   String get payrollWizardBackShort;
+
+  /// No description provided for @subMenuPayrollPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get subMenuPayrollPayments;
 }
 
 class _AppLocalizationsDelegate

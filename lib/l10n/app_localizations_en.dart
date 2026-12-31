@@ -50053,4 +50053,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get payrollWizardBackShort => 'Back';
+
+  @override
+  String get subMenuPayrollPayments => 'Payments';
 }

@@ -20909,5 +20909,6 @@
   "payrollWizardManualDoneDeclared": "Arrear declared",
   "payrollWizardPreviousMonth": "Previous month",
   "payrollWizardNextMonth": "Next month",
-  "payrollWizardBackShort": "Back"
+  "payrollWizardBackShort": "Back",
+  "subMenuPayrollPayments": "Payments"
 }

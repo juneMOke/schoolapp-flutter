@@ -20613,5 +20613,6 @@
   "payrollWizardManualDoneDeclared": "Arriéré déclaré",
   "payrollWizardPreviousMonth": "Mois précédent",
   "payrollWizardNextMonth": "Mois suivant",
-  "payrollWizardBackShort": "Retour"
+  "payrollWizardBackShort": "Retour",
+  "subMenuPayrollPayments": "Paiements"
 }
