@@ -16,6 +16,11 @@ abstract final class PayrollChartTones {
   static const Color childcare = DashboardSense.marque;
   static const Color custom = DashboardSense.prestige;
 
+  /// Le tableau de bord v2 : la prune des retenues légales, le bleu de la
+  /// prise en charge des enfants.
+  static const Color legalPart = AppColors.rtbPlum;
+  static const Color childcarePart = AppColors.info;
+
   // ── Où en est le net ──
   static const Color paid = DashboardSense.encaisse;
   static const Color deferred = DashboardSense.attendu;
@@ -23,4 +28,7 @@ abstract final class PayrollChartTones {
 
   /// Un net d'un mois pas encore validé : rien n'est dû, rien n'est en retard.
   static const Color notYet = AppColors.textMuted;
+
+  /// Le même, en aplat clair : la colonne d'un mois qui n'est pas figé.
+  static const Color notYetSoft = AppColors.payrollNotYet;
 }

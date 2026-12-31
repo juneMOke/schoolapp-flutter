@@ -1,7 +1,9 @@
 import 'package:school_app_flutter/core/offline/connectivity_service.dart';
+import 'package:school_app_flutter/features/payroll/presentation/bloc/dashboard/payroll_dashboard_agents_cubit.dart';
 import 'package:school_app_flutter/features/payroll/presentation/bloc/dashboard/payroll_dashboard_cubit.dart';
 import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_dashboard_use_cases.dart';
 import 'package:school_app_flutter/features/payroll/domain/repositories/payroll_dashboard_repository.dart';
+import 'package:school_app_flutter/features/payroll/data/dashboard/payroll_dashboard_cache_dao.dart';
 import 'package:school_app_flutter/features/payroll/data/dashboard/payroll_dashboard_repository_impl.dart';
 import 'package:school_app_flutter/features/payroll/data/dashboard/payroll_dashboard_api.dart';
 import 'package:dio/dio.dart';
@@ -131,6 +133,14 @@ void _registerPresentation(GetIt getIt) {
       ),
     ),
   );
+  // À côté des chiffres du serveur : fonction, contrat, numéro et détail d'un
+  // bulletin, lus sur la tablette.
+  getIt.registerFactory<PayrollDashboardAgentsCubit>(
+    () => PayrollDashboardAgentsCubit(
+      load: getIt<LoadPayrollUseCase>(),
+      share: getIt<RecordPayslipShareUseCase>(),
+    ),
+  );
   getIt.registerFactory<PayrollCubit>(
     () => PayrollCubit(
       load: getIt<LoadPayrollUseCase>(),
@@ -214,6 +224,8 @@ void _registerDomain(GetIt getIt) {
       api: getIt<PayrollDashboardApi>(),
       connectivity: getIt<ConnectivityService>(),
       requiredAuth: getIt<Map<String, dynamic>>(),
+      cache: PayrollDashboardCacheDao(getIt<Database>()),
+      currentUser: getIt<CurrentUserContext>(),
     ),
   );
   getIt.registerFactory(

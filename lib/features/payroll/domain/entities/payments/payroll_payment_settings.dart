@@ -67,6 +67,44 @@ class PayrollPaymentSettings extends Equatable {
     this.isServed = false,
   });
 
+  /// [payslipPlace] se pose par une fonction : `null` y est une valeur, « la
+  /// ville de l'école ».
+  PayrollPaymentSettings copyWith({
+    int? defaultSharePercent,
+    Map<String, int>? defaultRoundingSteps,
+    bool? declarationEnabled,
+    Map<String, int>? declarationLimits,
+    bool? declarationProofRequired,
+    List<PayrollChoice>? approvalMethods,
+    List<PayrollChoice>? flagReasons,
+    bool? circuitRequired,
+    PayrollArrearsOrder? arrearsOrder,
+    List<ManualArrearNature>? manualArrearNatures,
+    int? manualArrearMaxMonths,
+    Map<String, int>? manualArrearDeclarationLimits,
+    bool? openingBalanceProofRequired,
+    String? Function()? payslipPlace,
+  }) => PayrollPaymentSettings(
+    defaultSharePercent: defaultSharePercent ?? this.defaultSharePercent,
+    defaultRoundingSteps: defaultRoundingSteps ?? this.defaultRoundingSteps,
+    declarationEnabled: declarationEnabled ?? this.declarationEnabled,
+    declarationLimits: declarationLimits ?? this.declarationLimits,
+    declarationProofRequired:
+        declarationProofRequired ?? this.declarationProofRequired,
+    approvalMethods: approvalMethods ?? this.approvalMethods,
+    flagReasons: flagReasons ?? this.flagReasons,
+    circuitRequired: circuitRequired ?? this.circuitRequired,
+    arrearsOrder: arrearsOrder ?? this.arrearsOrder,
+    manualArrearNatures: manualArrearNatures ?? this.manualArrearNatures,
+    manualArrearMaxMonths: manualArrearMaxMonths ?? this.manualArrearMaxMonths,
+    manualArrearDeclarationLimits:
+        manualArrearDeclarationLimits ?? this.manualArrearDeclarationLimits,
+    openingBalanceProofRequired:
+        openingBalanceProofRequired ?? this.openingBalanceProofRequired,
+    payslipPlace: payslipPlace == null ? this.payslipPlace : payslipPlace(),
+    isServed: isServed,
+  );
+
   static const PayrollPaymentSettings defaults = PayrollPaymentSettings();
 
   static const int maxActiveChoices = 10;

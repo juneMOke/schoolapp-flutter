@@ -5,19 +5,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/core/components/documents/eteelo_document_viewer.dart';
 import 'package:school_app_flutter/core/components/documents/printable_document.dart';
-import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/helpers/phone_number_format.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_enums.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_line.dart';
-import 'package:school_app_flutter/features/payroll/domain/entities/payroll_month_view.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_rule_failure.dart';
 import 'package:school_app_flutter/features/payroll/presentation/bloc/payroll_cubit.dart';
 import 'package:school_app_flutter/features/payroll/presentation/bloc/payroll_notice.dart';
 import 'package:school_app_flutter/features/payroll/presentation/bloc/payroll_state.dart';
-import 'package:school_app_flutter/features/payroll/presentation/helpers/payroll_labels.dart';
+import 'package:school_app_flutter/features/payroll/presentation/helpers/payroll_whatsapp_message.dart';
 import 'package:school_app_flutter/features/payroll/presentation/widgets/payslips/payroll_payslip_content.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -236,17 +234,15 @@ class PayrollPayslipActions {
       view: view,
       line: line,
     );
-    final message = _whatsappMessage(
-      line,
-      view,
+    final message = PayrollWhatsappMessage.of(
+      _l10n,
+      line: line,
+      settlement: view.settlementOf(line),
       name: member?.firstName ?? member?.fullName ?? '',
       month: content.monthLabel,
       school: content.schoolName,
     );
-    final digits = PhoneNumberFormat.canonicalE164(phone).replaceAll('+', '');
-    final uri = Uri.https(AppConstants.whatsappHost, '/$digits', {
-      'text': message,
-    });
+    final uri = PayrollWhatsappMessage.uri(phone: phone, text: message);
     if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) return;
     await cubit.commands.recordShare(
       view.month,
@@ -256,46 +252,5 @@ class PayrollPayslipActions {
     if (cubit.isClosed) return;
     cubit.announce(const PayrollNotice(PayrollNoticeKind.shared));
     await cubit.refresh();
-  }
-
-  /// Le message prérempli (v2) : le brut, les retenues non nulles et leur
-  /// total, les jours prestés, le net, ce qui est perçu et ce qui reste.
-  String _whatsappMessage(
-    PayrollLine line,
-    PayrollMonthView view, {
-    required String name,
-    required String month,
-    required String school,
-  }) {
-    final l10n = _l10n;
-    String money(int cents) => PayrollLabels.money(cents, line.currency);
-    final d = line.deductions;
-    final withheld = [
-      if (d.iprInCents + d.cnssInCents > 0)
-        '${l10n.payrollPayslipIprCnss} ${money(d.iprInCents + d.cnssInCents)}',
-      if (d.absenceInCents > 0)
-        '${l10n.payrollPayslipAbsence} ${money(d.absenceInCents)}',
-      if (line.advanceInCents > 0)
-        '${l10n.payrollPayslipSalaryAdvance} ${money(line.advanceInCents)}',
-      if (d.childcareInCents > 0)
-        '${l10n.payrollPayslipChildcare} ${money(d.childcareInCents)}',
-      for (final custom in d.custom)
-        if (custom.takenInCents > 0)
-          '${custom.label} ${money(custom.takenInCents)}',
-    ];
-    final settlement = view.settlementOf(line);
-    final days = PayrollLabels.attendanceDays(l10n, d);
-    return l10n.payrollPayslipWhatsappMessageV2(
-      name,
-      month,
-      school,
-      money(line.grossInCents),
-      withheld.isEmpty ? '—' : withheld.join(', '),
-      money(d.totalInCents + line.advanceInCents),
-      days == null ? '—' : '${days.label} ${days.value}',
-      money(line.netInCents),
-      money(settlement.paidInCents),
-      money(settlement.remainingInCents),
-    );
   }
 }
