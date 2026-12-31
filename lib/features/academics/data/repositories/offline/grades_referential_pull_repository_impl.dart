@@ -66,7 +66,9 @@ class GradesReferentialPullRepositoryImpl {
     final storedEtag = await _syncMetaDao.getCursor(resource);
     // Une copie sans grilles se relit en entier : un serveur passé aux
     // intitulés sans changer d'ETag la laisserait sinon sans noms.
-    final sentEtag = await _refLocal.lacksGrilles(ownerUid: owner)
+    final sentEtag =
+        await _refLocal.lacksGrilles(ownerUid: owner) ||
+            await _refLocal.lacksJournalRule(ownerUid: owner)
         ? null
         : storedEtag;
     try {

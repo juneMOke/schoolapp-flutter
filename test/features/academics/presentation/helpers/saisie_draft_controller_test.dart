@@ -204,4 +204,13 @@ void main() {
     c.clearEntry('s1');
     expect(notified, 3);
   });
+
+  test('une frappe refusée se perdrait : elle compte comme modifiée', () {
+    final c = SaisieDraftController()..initialize([row('s1')], 10);
+    c.setRaw('s1', '7,3');
+    expect(c.dirty, isTrue);
+    expect(c.savableDirtyIds, isEmpty);
+    c.setRaw('s1', '');
+    expect(c.dirty, isFalse);
+  });
 }

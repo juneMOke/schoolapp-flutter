@@ -151,9 +151,11 @@ class EvaluationOutboxHandler implements OutboxWriteAccess, OutboxSyncHandler {
   /// projet ne porte pas de champ `code` dédié) — `null` si le message ne
   /// commence par aucun des 3 codes connus (défensif, contrat inattendu).
   String? _backstopCode(DioException e) {
-    // La remise refusée hors devoir porte un `detailCode`, pas un préfixe.
+    // `detailCode` d'abord ; le préfixe du message reste pour un serveur
+    // d'avant Cours v2.
     final detailCode = ApiErrorParser.detailCodeOf(e.response);
-    if (detailCode == EvaluationSujetCodes.homeworkDeliveryOnTest) {
+    if (detailCode == EvaluationSujetCodes.homeworkDeliveryOnTest ||
+        backstopCodes.contains(detailCode)) {
       return detailCode;
     }
     final data = e.response?.data;

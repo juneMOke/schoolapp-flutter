@@ -15,7 +15,7 @@ class JournalReadApi {
 
   const JournalReadApi(this._dio);
 
-  Future<List<JournalReadLine>> dayOf(
+  Future<JournalReadDay> dayOf(
     Map<String, dynamic> extras,
     String teacherId,
     DateTime date,
@@ -30,10 +30,16 @@ class JournalReadApi {
     );
     final body = response.data;
     final raw = body is Map ? body['lignes'] : null;
-    return [
-      if (raw is List)
-        for (final item in raw) ?_lineOf(item),
-    ];
+    final from = body is Map ? body.day('journalEvaluationRequiredFrom') : null;
+    return (
+      lines: [
+        if (raw is List)
+          for (final item in raw) ?_lineOf(item),
+      ],
+      evaluationRequiredFrom: from == null
+          ? null
+          : DateOnlyJsonHelper.fromJson(from),
+    );
   }
 
   Future<List<JournalTeacher>> teachers(Map<String, dynamic> extras) async {

@@ -19,6 +19,9 @@ class NoteInputModel extends Equatable {
   /// `null` = le serveur garde le commentaire ; `""` = il le retire.
   final String? commentaire;
 
+  /// Motif d'une note corrigée après publication.
+  final String? motifCorrection;
+
   const NoteInputModel({
     required this.evaluationId,
     required this.studentId,
@@ -26,6 +29,7 @@ class NoteInputModel extends Equatable {
     this.pointsObtenus,
     required this.updatedAt,
     this.commentaire,
+    this.motifCorrection,
   });
 
   /// `updatedAt` local (epoch ms) → ISO.
@@ -36,6 +40,7 @@ class NoteInputModel extends Equatable {
     pointsObtenus: row.pointsObtenus,
     updatedAt: EpochIsoHelper.toIso(row.updatedAt),
     commentaire: row.commentaire,
+    motifCorrection: row.motifCorrection,
   );
 
   factory NoteInputModel.fromJson(Map<String, dynamic> json) => NoteInputModel(
@@ -45,6 +50,7 @@ class NoteInputModel extends Equatable {
     pointsObtenus: (json['pointsObtenus'] as num?)?.toDouble(),
     updatedAt: json['updatedAt'] as String,
     commentaire: json['commentaire'] as String?,
+    motifCorrection: json['motifCorrection'] as String?,
   );
 
   Map<String, dynamic> toJson() => <String, dynamic>{
@@ -56,6 +62,7 @@ class NoteInputModel extends Equatable {
     'updatedAt': updatedAt,
     // Omis plutôt que `null` : le serveur garde alors le commentaire.
     'commentaire': ?commentaire,
+    'motifCorrection': ?motifCorrection,
   };
 
   /// `updatedAt` (ISO) reconstruit en epoch ms — la valeur POUSSÉE, base de la
@@ -70,5 +77,6 @@ class NoteInputModel extends Equatable {
     pointsObtenus,
     updatedAt,
     commentaire,
+    motifCorrection,
   ];
 }

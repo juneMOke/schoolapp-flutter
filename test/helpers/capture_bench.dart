@@ -18,8 +18,12 @@ const captureFolder = String.fromEnvironment('CAPTURES');
 abstract final class CaptureBench {
   static bool _fontsLoaded = false;
 
+  /// Les vraies polices même sans capture : un débordement mesuré avec la
+  /// police de test, bien plus large, ne dit rien de l'écran.
+  static bool realFonts = false;
+
   static Future<void> loadFonts() async {
-    if (_fontsLoaded || captureFolder.isEmpty) return;
+    if (_fontsLoaded || (captureFolder.isEmpty && !realFonts)) return;
     _fontsLoaded = true;
     await _family('Inter', 'assets/fonts/inter');
     await _family('Lora', 'assets/fonts/lora');

@@ -10,7 +10,7 @@ abstract class JournalDirectionRepository {
   Future<Either<Failure, List<JournalTeacher>>> teachers();
 
   /// La journée de [teacherId] à [date], triée par créneau.
-  Future<Either<Failure, List<JournalReadLine>>> dayOf(
+  Future<Either<Failure, JournalReadDay>> dayOf(
     String teacherId,
     DateTime date,
   );

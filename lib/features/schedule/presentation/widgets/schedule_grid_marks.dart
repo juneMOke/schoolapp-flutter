@@ -62,6 +62,10 @@ class ScheduleGridMarks {
   /// la semaine en cours : la ligne « maintenant ». `null` : aucune ligne.
   final int? clockMinute;
 
+  /// Séance (id) → pourquoi elle n'a pas lieu cette semaine, quand le jour n'est
+  /// pas fermé pour tout le monde (l'examen d'une seule classe).
+  final Map<String, String> suspended;
+
   const ScheduleGridMarks({
     this.closedDays = const {},
     this.alerts = const {},
@@ -70,6 +74,7 @@ class ScheduleGridMarks {
     this.visibleCoursIds,
     this.onHoverCours,
     this.clockMinute,
+    this.suspended = const {},
   });
 
   static const none = ScheduleGridMarks();

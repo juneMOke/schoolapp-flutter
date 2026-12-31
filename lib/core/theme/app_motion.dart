@@ -52,6 +52,9 @@ class AppMotion {
   static const Duration autosaveDebounce = Duration(milliseconds: 700);
   // Saisie des notes (R8) : le temps de revenir sur une note remplacée.
   static const Duration coteUndo = Duration(seconds: 5);
+
+  /// « Annuler » après une séance remplie d'un geste.
+  static const Duration crsJnUndo = Duration(seconds: 7);
   // Assistant d'inscription (R4) : le brouillon s'enregistre après ce silence.
   static const Duration draftAutosaveDebounce = Duration(milliseconds: 900);
   // Saisie des notes : le temps qu'une cellule remplacée par une écriture plus

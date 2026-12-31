@@ -164,6 +164,11 @@ const TableSchema refCoursTable = TableSchema(
 /// ajusté en attente d'accusé) : il change après la création
 /// sans rouvrir l'insert seul. `publication_json` = état des publications
 /// (sujet, corrigé, notes), écrit par la réponse en ligne puis le delta.
+///
+/// v219 — `brouillon` / `annonce_le`, la provenance du sujet
+/// (`source_evaluation_id`, `variante`), et deux gestes modifiables gardés
+/// par-dessus les valeurs du serveur : `cadre_pending` et `annonce_pending`
+/// (JSON, nuls une fois accusés ou refusés), avec leur horloge et leur refus.
 const TableSchema evaluationTable = TableSchema(
   name: 'evaluation',
   createTableSql: '''
@@ -194,7 +199,17 @@ const TableSchema evaluationTable = TableSchema(
       publication_json TEXT,
       heure_limite TEXT,
       mode_remise TEXT NOT NULL DEFAULT 'EN_CLASSE',
-      depot_tardif_permis INTEGER NOT NULL DEFAULT 0
+      depot_tardif_permis INTEGER NOT NULL DEFAULT 0,
+      brouillon INTEGER NOT NULL DEFAULT 0,
+      annonce_le INTEGER,
+      source_evaluation_id TEXT,
+      variante INTEGER NOT NULL DEFAULT 0,
+      cadre_pending TEXT,
+      cadre_updated_at INTEGER,
+      cadre_rejection_code TEXT,
+      annonce_pending TEXT,
+      annonce_updated_at INTEGER,
+      annonce_rejection_code TEXT
     )
   ''',
   createIndexSql: [
@@ -248,6 +263,7 @@ const TableSchema noteEvaluationTable = TableSchema(
       synced_at INTEGER,
       rejection_reason TEXT,
       commentaire TEXT,
+      motif_correction TEXT,
       UNIQUE (evaluation_id, student_id)
     )
   ''',
@@ -407,6 +423,19 @@ const TableSchema refGrilleTable = TableSchema(
   ''',
 );
 
+/// `ref_journal_rule` — depuis quel jour de séance l'évaluation est exigée au
+/// journal (v219) ; nul = jamais. Une ligne par compte, bundle
+/// `grades-referential`.
+const TableSchema refJournalRuleTable = TableSchema(
+  name: 'ref_journal_rule',
+  createTableSql: '''
+    CREATE TABLE ref_journal_rule (
+      owner_uid TEXT PRIMARY KEY,
+      evaluation_required_from TEXT
+    )
+  ''',
+);
+
 /// Contribution de schéma de la branche Notes / Cours, insérée dans
 /// `buildOfflineSchema()`.
 const List<TableSchema> academicsOfflineTables = [
@@ -423,4 +452,5 @@ const List<TableSchema> academicsOfflineTables = [
   refPeriodeTable,
   refSousPeriodeTable,
   refGrilleTable,
+  refJournalRuleTable,
 ];

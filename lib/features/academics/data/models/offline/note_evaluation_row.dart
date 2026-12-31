@@ -34,6 +34,10 @@ class NoteEvaluationRow extends Equatable {
   /// quel avec la ligne : `null` garde, `""` retire.
   final String? commentaire;
 
+  /// Pourquoi une note déjà publiée change. Voyage une fois avec la note, puis
+  /// s'efface : l'historique vit au serveur.
+  final String? motifCorrection;
+
   const NoteEvaluationRow({
     required this.id,
     required this.evaluationId,
@@ -46,6 +50,7 @@ class NoteEvaluationRow extends Equatable {
     this.syncedAt,
     this.rejectionReason,
     this.commentaire,
+    this.motifCorrection,
   });
 
   static int? _asIntOrNull(Object? v) {
@@ -75,6 +80,7 @@ class NoteEvaluationRow extends Equatable {
         syncedAt: _asIntOrNull(map['synced_at']),
         rejectionReason: map['rejection_reason'] as String?,
         commentaire: map['commentaire'] as String?,
+        motifCorrection: map['motif_correction'] as String?,
       );
 
   Map<String, Object?> toMap() => <String, Object?>{
@@ -89,6 +95,7 @@ class NoteEvaluationRow extends Equatable {
     'synced_at': syncedAt,
     'rejection_reason': rejectionReason,
     'commentaire': commentaire,
+    'motif_correction': motifCorrection,
   };
 
   SyncState get syncState => SyncState.fromDbValue(syncStatus);
@@ -106,5 +113,6 @@ class NoteEvaluationRow extends Equatable {
     syncedAt,
     rejectionReason,
     commentaire,
+    motifCorrection,
   ];
 }

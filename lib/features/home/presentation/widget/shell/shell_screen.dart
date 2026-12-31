@@ -1,10 +1,14 @@
 import 'package:school_app_flutter/features/result_documents/presentation/pages/documents_page.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get_it/get_it.dart';
 import 'package:school_app_flutter/core/theme/tight_text_theme.dart';
 import 'package:school_app_flutter/core/constants/menu_constants.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/pages/class_timetable_page.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/pages/school_calendar_page.dart';
-import 'package:school_app_flutter/features/academics/presentation/pages/courses_coordinator_page.dart';
+import 'package:school_app_flutter/features/academics/presentation/bloc/suivi/evaluations_cubit.dart';
+import 'package:school_app_flutter/features/academics/presentation/helpers/evaluation_tools.dart';
+import 'package:school_app_flutter/features/academics/presentation/pages/evaluations_page.dart';
 import 'package:school_app_flutter/features/academics/presentation/pages/courses_feature_scope.dart';
 import 'package:school_app_flutter/features/attendances/presentation/pages/attendance_feature_scope.dart';
 import 'package:school_app_flutter/features/attendances/presentation/pages/attendance_overview_dashboard_page.dart';
@@ -69,7 +73,7 @@ import 'package:school_app_flutter/features/results_dashboard/presentation/pages
 import 'package:school_app_flutter/features/class_results/presentation/pages/class_results_page.dart';
 import 'package:school_app_flutter/features/palmares/presentation/pages/palmares_home_page.dart';
 import 'package:school_app_flutter/features/cotes/presentation/pages/cotes_feature_scope.dart';
-import 'package:school_app_flutter/features/schedule/presentation/pages/schedule_coordinator_page.dart';
+import 'package:school_app_flutter/features/schedule/presentation/pages/teacher_timetable_page.dart';
 import 'package:school_app_flutter/features/schedule/presentation/pages/schedule_feature_scope.dart';
 import 'package:school_app_flutter/features/home/presentation/widget/shell/shell_under_construction.dart';
 import 'package:school_app_flutter/features/finance/cashier/presentation/pages/cashier_page.dart';
@@ -285,9 +289,10 @@ class ShellScreen extends StatelessWidget {
           child: AttendanceOverviewDashboardPage(),
         );
       case MenuConstants.myCoursesId:
-        return const CoursesFeatureScope(
-          key: ValueKey(MenuConstants.myCoursesId),
-          child: CoursesCoordinatorPage(),
+        return BlocProvider<EvaluationsCubit>(
+          key: const ValueKey(MenuConstants.myCoursesId),
+          create: (_) => GetIt.instance<EvaluationsCubit>(),
+          child: EvaluationsPage(tools: GetIt.instance<EvaluationTools>()),
         );
       case MenuConstants.courseProgrammeId:
         return const CoursesFeatureScope(
@@ -295,7 +300,7 @@ class ShellScreen extends StatelessWidget {
           child: ProgrammeCoordinatorPage(),
         );
       case MenuConstants.timetableId:
-        return const ScheduleFeatureScope(child: ScheduleCoordinatorPage());
+        return const ScheduleFeatureScope(child: TeacherTimetablePage());
       case MenuConstants.classJournalId:
         return const JournalFeatureScope(child: JournalCoordinatorPage());
       case MenuConstants.resultatsTableauId:

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -18,6 +19,12 @@ class ScheduleSessionChip extends StatelessWidget {
   /// « branche — classe » si absent.
   final String? semanticsLabel;
 
+  /// Pourquoi elle n'a pas lieu cette semaine : la séance est barrée.
+  final String? suspended;
+
+  /// La séance en cours, et comment la dire.
+  final String? now;
+
   final VoidCallback? onTap;
 
   const ScheduleSessionChip({
@@ -25,6 +32,8 @@ class ScheduleSessionChip extends StatelessWidget {
     required this.cell,
     required this.visual,
     this.semanticsLabel,
+    this.suspended,
+    this.now,
     this.onTap,
   });
 
@@ -37,9 +46,12 @@ class ScheduleSessionChip extends StatelessWidget {
       message: [
         cell.subjectLabel,
         if (cell.classroomLabel.trim().isNotEmpty) cell.classroomLabel,
+        ?suspended,
       ].join(' · '),
       excludeFromSemantics: true,
-      child: _chip(),
+      child: suspended == null
+          ? _chip()
+          : Opacity(opacity: AppDimensions.crsSuspendedOpacity, child: _chip()),
     );
   }
 
@@ -50,22 +62,28 @@ class ScheduleSessionChip extends StatelessWidget {
       // Un seul nœud sémantique : exclut les Text descendants au profit du
       // libellé composé. onTap reporté ici pour rester activable au lecteur.
       excludeSemantics: true,
-      label: semanticsLabel ?? '${cell.subjectLabel} — ${cell.classroomLabel}',
+      label: [
+        semanticsLabel ?? '${cell.subjectLabel} — ${cell.classroomLabel}',
+        ?now,
+        ?suspended,
+      ].join(' · '),
       child: Material(
         color: Colors.transparent,
         child: InkWell(
           onTap: onTap,
-          borderRadius: AppRadius.brSm,
+          borderRadius: AppRadius.brMd,
           // Bord fin UNIFORME (contrainte Flutter : pas de bord non-uniforme
           // avec borderRadius) ; le liséré gauche est un bandeau clippé séparé.
           child: DecoratedBox(
             decoration: BoxDecoration(
               color: visual.soft,
-              borderRadius: AppRadius.brSm,
-              border: Border.all(color: visual.accent.withValues(alpha: 0.25)),
+              borderRadius: AppRadius.brMd,
+              border: Border.all(
+                color: visual.accent.withValues(alpha: now == null ? 0.25 : 1),
+              ),
             ),
             child: ClipRRect(
-              borderRadius: AppRadius.brSm,
+              borderRadius: AppRadius.brMd,
               child: IntrinsicHeight(
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -74,7 +92,7 @@ class ScheduleSessionChip extends StatelessWidget {
                     Expanded(
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
-                          horizontal: AppSpacing.sm,
+                          horizontal: AppSpacing.tight,
                           vertical: AppSpacing.xs,
                         ),
                         child: Column(
@@ -87,7 +105,11 @@ class ScheduleSessionChip extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                               style: AppTypography.labelMedium.copyWith(
                                 color: visual.accent,
+                                letterSpacing: 0,
                                 fontWeight: FontWeight.w600,
+                                decoration: suspended == null
+                                    ? null
+                                    : TextDecoration.lineThrough,
                               ),
                             ),
                             const SizedBox(height: 1),

@@ -17720,7 +17720,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get journalColumnHour => 'Heure';
 
   @override
-  String get journalColumnBranch => 'Branche';
+  String get journalColumnBranch => 'Branche / Sous-branche';
 
   @override
   String get journalColumnCb => 'C.B';
@@ -17741,10 +17741,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get journalColumnStrategie => 'Stratégie d\'intervention';
 
   @override
-  String get journalColumnRessources => 'Ressources';
+  String get journalColumnRessources => 'Ressources éducatives';
 
   @override
-  String get journalColumnEvaluation => 'Évaluation';
+  String get journalColumnEvaluation => 'Évaluation et tâches';
 
   @override
   String get journalColumnObservation => 'Observation';
@@ -17814,16 +17814,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get journalEmptyCell => '—';
 
   @override
-  String get journalEmptyTitle => 'Aucun cours ce jour';
+  String get journalEmptyTitle => 'Pas de cours ce jour';
 
   @override
   String journalEmptyMessage(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMEEEEd(
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMEEEEd(
       localeName,
     );
     final String dateString = dateDateFormat.format(date);
 
-    return 'Aucune séance n\'est prévue à l\'emploi du temps le $dateString. Le journal se remplit à partir de vos séances du jour.';
+    return 'L\'emploi du temps ne prévoit aucune séance ce $dateString.';
   }
 
   @override
@@ -17833,15 +17833,11 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     final String dateString = dateDateFormat.format(date);
 
-    return 'Aller au $dateString';
+    return 'Voir $dateString';
   }
 
   @override
   String get journalLoading => 'Chargement du journal';
-
-  @override
-  String get journalHelp =>
-      'Touchez une séance pour la remplir. Rattachez-la à un chapitre du programme pour en reprendre le contenu.';
 
   @override
   String get journalErrorTitle => 'Journal illisible';
@@ -17869,70 +17865,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get journalChapterLabel => 'Chapitre du programme';
 
   @override
-  String get journalChapterNone => '— Hors programme / séance libre';
-
-  @override
   String journalChapterOption(int number, String title, String statut) {
     return '$number. $title ($statut)';
   }
 
   @override
-  String get journalChapterHelpLinked =>
-      'Objectif, contenu, stratégies et ressources sont repris du chapitre ; ajustez-les librement.';
-
-  @override
-  String get journalChapterHelpFree =>
-      'Séance hors programme : elle ne compte pas dans l\'avancement du programme.';
-
-  @override
-  String get journalChapterHelpEmpty =>
-      'Ce cours n\'a pas encore de chapitre : créez-le dans Cours ▸ Mes cours.';
-
-  @override
   String get journalChapterApply => 'Reprendre du chapitre';
-
-  @override
-  String get journalFieldCbLabel => 'C.B — Compétence de base';
-
-  @override
-  String get journalFieldContenuLabel => 'Contenu — matière / sujet';
-
-  @override
-  String get journalPlaceholderObjectif => 'Être capable de…';
-
-  @override
-  String get journalPlaceholderRessources => 'Manuel p. 42, tableau…';
-
-  @override
-  String get journalPlaceholderObservation => 'À compléter après la séance…';
-
-  @override
-  String get journalRequiredObjectif => 'Indiquez l\'objectif de la séance.';
-
-  @override
-  String get journalRequiredContenu => 'Indiquez le contenu de la séance.';
-
-  @override
-  String get journalClear => 'Vider la séance';
-
-  @override
-  String get journalSave => 'Enregistrer';
 
   @override
   String journalSaved(String rank) {
     return 'Séance de $rank heure enregistrée';
-  }
-
-  @override
-  String get journalCleared => 'Séance vidée';
-
-  @override
-  String get journalSaveFailed =>
-      'La séance n\'a pas pu être enregistrée sur la tablette. Réessayez.';
-
-  @override
-  String journalRejectedNotice(String code) {
-    return 'Le serveur a refusé cette saisie ($code). Corrigez-la, puis enregistrez à nouveau.';
   }
 
   @override
@@ -17996,10 +17938,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String journalFieldSemantics(String label, String value) {
     return '$label : $value';
   }
-
-  @override
-  String get journalRejectedNoticeNoCode =>
-      'Le serveur a refusé cette saisie. Corrigez-la, puis enregistrez à nouveau.';
 
   @override
   String get journalChapterUnavailable =>
@@ -51542,4 +51480,1614 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get payrollGateOpen => 'Ouvrir le paiement';
+
+  @override
+  String get crsTtTeacherView => 'Vue professeur';
+
+  @override
+  String crsTtStudents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves',
+      one: '$count élève',
+      zero: 'aucun élève',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crsTtEmptyTeacher =>
+      'Aucun créneau n\'est planifié pour ce professeur cette semaine. L\'emploi du temps est géré par la direction des études.';
+
+  @override
+  String crsTtEmptyDayTeacher(String day) {
+    return 'Aucune séance prévue le $day pour ce professeur.';
+  }
+
+  @override
+  String crsTtNextDay(String day) {
+    return 'Voir le $day';
+  }
+
+  @override
+  String get crsTtPickTeacher =>
+      'Son emploi du temps de la semaine s\'affiche ici.';
+
+  @override
+  String get crsTtOffline =>
+      'Hors ligne. Vous voyez la semaine enregistrée sur cet appareil.';
+
+  @override
+  String get crsEvEyebrow => 'Interrogations, devoirs et examens';
+
+  @override
+  String crsEvCourses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cours',
+      zero: 'Aucun cours',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crsEvEvaluations(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count évaluations',
+      one: '$count évaluation',
+      zero: 'Aucune évaluation',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crsEvPeriodShort(int n) {
+    return 'Pér. $n';
+  }
+
+  @override
+  String crsEvEvaluationsShort(int count) {
+    return '$count éval.';
+  }
+
+  @override
+  String get crsEvByCourse => 'Par cours';
+
+  @override
+  String get crsEvByCourseShort => 'Cours';
+
+  @override
+  String get crsEvTodo => 'À faire';
+
+  @override
+  String get crsEvTodoDetail => 'notes à saisir ou à publier';
+
+  @override
+  String get crsEvComing => 'À venir';
+
+  @override
+  String crsEvComingDetail(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'dans $days jours pour la prochaine',
+      one: 'la prochaine demain',
+      zero: 'la prochaine aujourd\'hui',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crsEvListsSemantics => 'Choisir la liste';
+
+  @override
+  String get crsEvMyCourses => 'Mes cours';
+
+  @override
+  String get crsEvMyCoursesHint =>
+      'Ouvrez un cours pour voir ses évaluations par période.';
+
+  @override
+  String get crsEvTodoHint =>
+      'Tous vos cours, de la plus ancienne à la plus récente.';
+
+  @override
+  String get crsEvComingHint => 'Tous vos cours, la plus proche en premier.';
+
+  @override
+  String get crsEvTodoEmpty =>
+      'Rien à faire : toutes vos notes sont saisies et publiées.';
+
+  @override
+  String get crsEvComingEmpty => 'Aucune évaluation prévue pour le moment.';
+
+  @override
+  String get crsEvColCourse => 'Cours';
+
+  @override
+  String get crsEvColNext => 'Prochaine évaluation';
+
+  @override
+  String get crsEvColPeriodMarks => 'Notes de la période';
+
+  @override
+  String get crsEvColAverage => 'Moyenne';
+
+  @override
+  String get crsEvColActions => 'Actions';
+
+  @override
+  String get crsEvColEvaluation => 'Évaluation';
+
+  @override
+  String get crsEvColScale => 'Barème';
+
+  @override
+  String get crsEvColMarks => 'Notes';
+
+  @override
+  String get crsEvNoNext => 'Aucune prévue';
+
+  @override
+  String get crsEvOpenEvaluations => 'Évaluations';
+
+  @override
+  String get crsEvGrade => 'Noter';
+
+  @override
+  String get crsEvPublish => 'Publier';
+
+  @override
+  String crsEvSee(String title) {
+    return 'Voir $title';
+  }
+
+  @override
+  String crsEvClassAndCount(String classe, String evaluations) {
+    return '$classe, $evaluations';
+  }
+
+  @override
+  String crsEvTodoCount(int count) {
+    return '$count à faire';
+  }
+
+  @override
+  String crsEvInDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Dans $days jours',
+      one: 'Demain',
+      zero: 'Aujourd\'hui',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crsEvWhen(String relative, String date) {
+    return '$relative, $date';
+  }
+
+  @override
+  String crsEvMarks(int expected) {
+    String _temp0 = intl.Intl.pluralLogic(
+      expected,
+      locale: localeName,
+      other: '$expected notes',
+      one: '$expected note',
+    );
+    return 'sur $_temp0';
+  }
+
+  @override
+  String crsEvMarksSpoken(int entered, int expected) {
+    return '$entered sur $expected notes';
+  }
+
+  @override
+  String crsEvExpected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves attendus',
+      one: '$count élève attendu',
+      zero: 'Aucun élève',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crsEvNotYet => 'Pas encore';
+
+  @override
+  String crsEvOutOf(String max) {
+    return 'Sur $max';
+  }
+
+  @override
+  String crsEvWeight(int weight) {
+    return 'Poids $weight';
+  }
+
+  @override
+  String crsEvCourseDate(String course, String date) {
+    return '$course, $date';
+  }
+
+  @override
+  String crsEvCourseClass(String branche, String classe) {
+    return '$branche $classe';
+  }
+
+  @override
+  String get crsEvStageRefused => 'Refusée';
+
+  @override
+  String get crsEvStageDraft => 'Brouillon';
+
+  @override
+  String get crsEvStageUpcoming => 'À venir';
+
+  @override
+  String get crsEvStageToday => 'Aujourd\'hui';
+
+  @override
+  String get crsEvStageToGrade => 'À noter';
+
+  @override
+  String get crsEvStageToPublish => 'À publier';
+
+  @override
+  String get crsEvStagePublished => 'Notes publiées';
+
+  @override
+  String crsEvCourseTitle(String elide, String branche) {
+    String _temp0 = intl.Intl.selectLogic(elide, {
+      'true': 'Évaluations d\'$branche',
+      'other': 'Évaluations de $branche',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String crsEvClassRoom(String classe, String room) {
+    return '$classe, $room';
+  }
+
+  @override
+  String get crsEvNew => 'Nouvelle évaluation';
+
+  @override
+  String crsEvSemester(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$nème semestre',
+      one: '1er semestre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crsEvTrimester(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$nème trimestre',
+      one: '1er trimestre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crsEvSemestersSemantics => 'Choisir le semestre';
+
+  @override
+  String crsEvPeriod(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$nème période',
+      one: '1ère période',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crsEvExam => 'Examen';
+
+  @override
+  String crsEvExamOf(String semester) {
+    return 'Examen du $semester';
+  }
+
+  @override
+  String get crsEvExamHint => 'Tout le semestre au programme';
+
+  @override
+  String crsEvCurrent(String evaluations) {
+    return '$evaluations, en cours';
+  }
+
+  @override
+  String get crsEvClosed => 'clôturée';
+
+  @override
+  String crsEvMonths(String from, String to) {
+    return '$from à $to';
+  }
+
+  @override
+  String get crsEvToPlan => 'À planifier';
+
+  @override
+  String get crsEvClassAverage => 'Moyenne de classe';
+
+  @override
+  String get crsEvProvisional => 'Provisoire';
+
+  @override
+  String get crsEvFinal => 'Définitive';
+
+  @override
+  String get crsEvAboveHalf => 'Au-dessus de 50 %';
+
+  @override
+  String crsEvAboveHalfValue(int count, int total) {
+    return '$count sur $total';
+  }
+
+  @override
+  String get crsEvGradedStudents => 'élèves notés';
+
+  @override
+  String get crsEvPeriodEntry => 'Saisie de la période';
+
+  @override
+  String get crsEvStudentMarks => 'Notes par élève';
+
+  @override
+  String get crsEvPeriodEmpty => 'Aucune évaluation dans cette période.';
+
+  @override
+  String get crsEvExamEmpty => 'L\'examen n\'est pas encore planifié.';
+
+  @override
+  String get crsEvCreate => 'Créer une évaluation';
+
+  @override
+  String get crsEvNoneTitle => 'Aucune évaluation';
+
+  @override
+  String get crsEvNoneHint =>
+      'Créez une interrogation, un devoir ou un examen. Les élèves de la classe y sont ajoutés automatiquement.';
+
+  @override
+  String get crsEvNoCourseTitle => 'Aucun cours pour le moment';
+
+  @override
+  String get crsEvNoCourseHint =>
+      'Vous pourrez créer vos évaluations dès que la direction vous aura attribué un cours.';
+
+  @override
+  String get crsEvOffline =>
+      'Hors connexion. Vos notes sont gardées sur l\'appareil et partiront au retour du réseau.';
+
+  @override
+  String crsEvPeriodMarksOf(String period) {
+    return 'Notes : $period';
+  }
+
+  @override
+  String get crsEvClassAverageLower => 'moyenne de classe';
+
+  @override
+  String get crsEvTodoAndComing => 'À faire et à venir';
+
+  @override
+  String get crsEvNothingTodo => 'Rien à faire et rien de prévu.';
+
+  @override
+  String get crsEvOpenAll => 'Ouvrir les évaluations';
+
+  @override
+  String get crsEvOpenOne => 'Ouvrir l\'évaluation';
+
+  @override
+  String crsEvPosition(int i, int n) {
+    return '$i sur $n';
+  }
+
+  @override
+  String get crsEvPrevious => 'Précédent';
+
+  @override
+  String get crsEvNextOne => 'Suivant';
+
+  @override
+  String crsEvMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notes restent à saisir',
+      one: '$count note reste à saisir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crsEvAlready(int entered, int expected) {
+    return '$entered sur $expected déjà saisies';
+  }
+
+  @override
+  String get crsEvAllEntered => 'Toutes les notes sont saisies';
+
+  @override
+  String get crsEvAllEnteredHint => 'Les parents ne les voient pas encore.';
+
+  @override
+  String crsEvAverageOutOf(String max) {
+    return 'sur $max de moyenne';
+  }
+
+  @override
+  String crsEvRange(String low, String high) {
+    return 'De $low à $high';
+  }
+
+  @override
+  String get crsEvBandLow => 'Moins de 50 %';
+
+  @override
+  String get crsEvBandMiddle => '50 à 69 %';
+
+  @override
+  String get crsEvBandHigh => '70 % et plus';
+
+  @override
+  String crsEvBandCount(String band, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves',
+      one: '$count élève',
+    );
+    return '$band : $_temp0';
+  }
+
+  @override
+  String get crsEvTest => 'Épreuve';
+
+  @override
+  String get crsEvFactScale => 'Barème';
+
+  @override
+  String get crsEvFactWeight => 'Poids';
+
+  @override
+  String get crsEvFactPeriod => 'Période';
+
+  @override
+  String get crsEvFactProgramme => 'Au programme';
+
+  @override
+  String get crsEvNoProgramme => 'Non précisé';
+
+  @override
+  String get crsEvSubject => 'Sujet';
+
+  @override
+  String crsEvQuestions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count questions',
+      one: '$count question',
+      zero: 'Aucune question',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crsEvSubjectEmpty => 'Le sujet n\'est pas encore écrit.';
+
+  @override
+  String crsEvPoints(String points) {
+    return '$points pts';
+  }
+
+  @override
+  String get crsEvParentsSee => 'Ce que voient les parents';
+
+  @override
+  String get crsEvParentsDraft => 'Rien : c\'est un brouillon.';
+
+  @override
+  String get crsEvParentsAnnounced => 'La date de l\'épreuve et son programme.';
+
+  @override
+  String get crsEvParentsNotes => 'La note de leur enfant.';
+
+  @override
+  String get crsEvParentsSubject => 'Le sujet du devoir.';
+
+  @override
+  String get crsEvParentsAnswers => 'Le corrigé.';
+
+  @override
+  String get crsEvProvisionalWarning =>
+      'Des notes restent à saisir : les moyennes marquées « provisoire » peuvent encore changer.';
+
+  @override
+  String get crsEvRanking => 'Classement';
+
+  @override
+  String get crsEvAlphabetical => 'Alphabétique';
+
+  @override
+  String get crsEvSortSemantics => 'Trier les élèves';
+
+  @override
+  String crsEvAverageMeta(String percent) {
+    return 'Moyenne $percent';
+  }
+
+  @override
+  String crsEvTally(int counted, int expected) {
+    String _temp0 = intl.Intl.pluralLogic(
+      expected,
+      locale: localeName,
+      other: '$expected notes',
+      one: '$expected note',
+    );
+    return '$counted sur $_temp0';
+  }
+
+  @override
+  String crsEvTallyProvisional(String tally) {
+    return '$tally, provisoire';
+  }
+
+  @override
+  String crsEvTallyExcused(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count absences justifiées non comptées',
+      one: '$count absence justifiée non comptée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crsEvTallyCote => 'Cote saisie pour le bulletin';
+
+  @override
+  String get crsEvTallyAbsent => 'Absent ou dispensé sur le bulletin';
+
+  @override
+  String get crsEvTallyRule =>
+      'Chaque évaluation compte selon son poids. Une absence non justifiée compte 0. Une absence justifiée et une note en attente ne comptent pas.';
+
+  @override
+  String get crsEvBack => 'Mes évaluations';
+
+  @override
+  String get crsNwStepProgramme => 'Programme';
+
+  @override
+  String get crsNwStepReview => 'Vérification';
+
+  @override
+  String crsNwStepSpoken(int i, int n, String label) {
+    return 'Étape $i sur $n, $label';
+  }
+
+  @override
+  String get crsNwTypeAsk => 'Quel type d\'épreuve ?';
+
+  @override
+  String crsNwTypeDetail(String max, String duree) {
+    return 'Sur $max, $duree';
+  }
+
+  @override
+  String crsNwTypeDetailWeight(String max, String poids) {
+    return 'Sur $max, poids $poids';
+  }
+
+  @override
+  String get crsNwTypeNone => 'Pas d\'examen dans ce cours';
+
+  @override
+  String get crsNwClassesAsk => 'Pour quelles classes, et quand ?';
+
+  @override
+  String get crsNwClassesHint =>
+      'Le même sujet sert aux classes choisies. Chacune garde sa date et ses notes.';
+
+  @override
+  String get crsNwWhenAsk => 'Quand a lieu l\'épreuve ?';
+
+  @override
+  String crsNwNextDays(String classe) {
+    return 'Vos prochains jours avec la $classe';
+  }
+
+  @override
+  String get crsNwOtherDate => 'Ou une autre date';
+
+  @override
+  String get crsNwPickDate => 'Date de l\'épreuve';
+
+  @override
+  String get crsNwDateMissing => 'Choisissez le jour de l\'épreuve.';
+
+  @override
+  String get crsNwDayFull =>
+      'Cette classe a déjà son maximum d\'évaluations ce jour-là.';
+
+  @override
+  String get crsNwExamTaken => 'L\'examen de cette classe existe déjà.';
+
+  @override
+  String get crsNwExamNone =>
+      'Pas d\'examen pour cette classe sur cette période.';
+
+  @override
+  String get crsNwScaleTitle => 'Barème et période';
+
+  @override
+  String get crsNwOutOf => 'Noté sur';
+
+  @override
+  String get crsNwWeight => 'Poids';
+
+  @override
+  String get crsNwPeriod => 'Période';
+
+  @override
+  String get crsNwClosed => 'Clôturée';
+
+  @override
+  String get crsNwCurrent => 'En cours';
+
+  @override
+  String get crsNwUpcoming => 'À venir';
+
+  @override
+  String get crsNwNumberError => 'Entrez un nombre plus grand que 0.';
+
+  @override
+  String get crsNwPeriodMissing => 'Choisissez une période ouverte.';
+
+  @override
+  String get crsNwProgrammeAsk => 'Qu\'est-ce qui est au programme ?';
+
+  @override
+  String get crsNwProgrammeHint =>
+      'Les parents le voient dès que l\'épreuve est annoncée.';
+
+  @override
+  String get crsNwChaptersShared =>
+      'Dans les autres classes, l\'app coche les chapitres du même nom.';
+
+  @override
+  String get crsNwSubjectAsk => 'Quelles questions ?';
+
+  @override
+  String get crsNwSubjectHint =>
+      'Vous pourrez les compléter plus tard. Les parents ne voient le sujet que si vous le publiez.';
+
+  @override
+  String get crsNwReviewAsk => 'Tout est juste ?';
+
+  @override
+  String get crsNwReviewClasses => 'Classes et dates';
+
+  @override
+  String crsNwReviewStudents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count élèves',
+      one: '$count élève',
+      zero: 'Aucun élève',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crsNwReviewNoQuestion =>
+      'Pas encore de question. Vous pourrez rédiger le sujet après.';
+
+  @override
+  String crsNwReviewGap(String total, String max) {
+    return 'Les questions totalisent $total points, l\'épreuve est notée sur $max.';
+  }
+
+  @override
+  String get crsNwReviewAnnounce =>
+      'Annoncer montre la date et le programme aux parents, sur leur portail. Aucun message n\'est envoyé.';
+
+  @override
+  String get crsNwReviewDraft => 'Un brouillon reste invisible pour eux.';
+
+  @override
+  String get crsNwAnnounce => 'Annoncer';
+
+  @override
+  String get crsNwKeepDraft => 'Garder en brouillon';
+
+  @override
+  String get crsNwContinue => 'Continuer';
+
+  @override
+  String get crsNwBack => 'Retour';
+
+  @override
+  String crsNwAnnounced(int count, String classes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count évaluations annoncées, $classes',
+      one: 'Évaluation annoncée, $classes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crsNwDrafted(int count, String classes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count brouillons créés, $classes',
+      one: 'Brouillon créé, $classes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crsNwAnd(String first, String last) {
+    return '$first et $last';
+  }
+
+  @override
+  String crsEdBack(String elide, String branche, String classe) {
+    String _temp0 = intl.Intl.selectLogic(elide, {
+      'true': 'Évaluations d\'$branche, $classe',
+      'other': 'Évaluations de $branche, $classe',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String crsEdEyebrow(String type, String branche, String classe) {
+    return '$type, $branche $classe';
+  }
+
+  @override
+  String crsEdDateSoon(String date, String soon) {
+    return '$date, $soon';
+  }
+
+  @override
+  String crsEdInDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'dans $days jours',
+      one: 'demain',
+      zero: 'aujourd\'hui',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crsEdScaleWeight(String max, int poids) {
+    return 'Sur $max, poids $poids';
+  }
+
+  @override
+  String crsEdSameSubject(String classe) {
+    return 'Même sujet que la $classe';
+  }
+
+  @override
+  String crsEdVariant(String classe) {
+    return 'Variante du sujet de la $classe';
+  }
+
+  @override
+  String get crsEdSteps => 'Étapes de l\'évaluation';
+
+  @override
+  String get crsEdStepCopy => 'Copie';
+
+  @override
+  String get crsEdStepMarks => 'Notes';
+
+  @override
+  String get crsEdStepPublish => 'Publication';
+
+  @override
+  String get crsEdToWrite => 'À rédiger';
+
+  @override
+  String crsEdPrinted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Imprimée $count fois',
+      one: 'Imprimée $count fois',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crsEdShared => 'Partagée';
+
+  @override
+  String get crsEdNotPrinted => 'Pas imprimée';
+
+  @override
+  String crsEdCount(int done, int total) {
+    return '$done sur $total';
+  }
+
+  @override
+  String get crsEdAfterTest => 'Après l\'épreuve';
+
+  @override
+  String get crsEdToPublish => 'Notes à publier';
+
+  @override
+  String get crsEdToAnnounce => 'À annoncer';
+
+  @override
+  String get crsEdStepDone => 'fait';
+
+  @override
+  String get crsEdEnterMarks => 'Saisir les notes';
+
+  @override
+  String get crsEdWriteSubject => 'Rédiger le sujet';
+
+  @override
+  String get crsEdDateScale => 'Date et barème';
+
+  @override
+  String crsEdSubjectSummary(String questions, String total, String max) {
+    return '$questions, $total points sur $max';
+  }
+
+  @override
+  String get crsEdShowAnswers => 'Voir les réponses';
+
+  @override
+  String get crsEdHideAnswers => 'Masquer les réponses';
+
+  @override
+  String get crsEdGive => 'Donner à une autre classe';
+
+  @override
+  String get crsEdNoAnswer => 'Pas de réponse attendue.';
+
+  @override
+  String crsEdPoints(String points) {
+    return '$points points';
+  }
+
+  @override
+  String get crsEdFrame => 'Cadre de l\'épreuve';
+
+  @override
+  String get crsEdCopyTitle => 'Copie à imprimer';
+
+  @override
+  String get crsEdCopyHint => 'L\'aperçu suit vos choix';
+
+  @override
+  String get crsEdCopyIsAnswers =>
+      'C\'est un corrigé. Ne le distribuez pas avant l\'épreuve.';
+
+  @override
+  String get crsEdOpenCopy => 'Ouvrir la copie';
+
+  @override
+  String get crsEdEnlarge => 'Agrandir';
+
+  @override
+  String get crsEdPreview => 'Aperçu de la copie';
+
+  @override
+  String get crsEdHistory => 'Historique';
+
+  @override
+  String get crsEdHistoryNone =>
+      'La copie n\'a pas encore été imprimée ni partagée.';
+
+  @override
+  String get crsEdLogPrinted => 'Copie imprimée';
+
+  @override
+  String get crsEdLogPrintedAnswers => 'Corrigé imprimé';
+
+  @override
+  String crsEdLogShared(String canal) {
+    return 'Copie partagée, $canal';
+  }
+
+  @override
+  String crsEdLogSharedAnswers(String canal) {
+    return 'Corrigé partagé, $canal';
+  }
+
+  @override
+  String get crsEdMarksTitle => 'Saisie des notes';
+
+  @override
+  String crsEdMarksPublished(String date) {
+    return 'Notes publiées le $date';
+  }
+
+  @override
+  String get crsEdModeList => 'Liste';
+
+  @override
+  String get crsEdModeOne => 'Un par un';
+
+  @override
+  String get crsEdModeSemantics => 'Façon de saisir';
+
+  @override
+  String get crsEdColNumber => 'N°';
+
+  @override
+  String get crsEdColStudent => 'Élève';
+
+  @override
+  String crsEdColMark(String max) {
+    return 'Note sur $max';
+  }
+
+  @override
+  String get crsEdColAbsence => 'Absence';
+
+  @override
+  String crsEdMarkOf(String name) {
+    return 'Note de $name';
+  }
+
+  @override
+  String get crsEdExcused => 'Justifiée';
+
+  @override
+  String get crsEdUnexcused => 'Non justifiée';
+
+  @override
+  String crsEdAbsentExcused(String name) {
+    return '$name, absence justifiée';
+  }
+
+  @override
+  String crsEdAbsentUnexcused(String name) {
+    return '$name, absence non justifiée';
+  }
+
+  @override
+  String crsEdSaved(int done, int total) {
+    return '$done sur $total, enregistré';
+  }
+
+  @override
+  String crsEdUnsaved(int done, int total) {
+    return '$done sur $total, à enregistrer';
+  }
+
+  @override
+  String get crsEdTouchToCorrect => 'Touchez une note pour la corriger';
+
+  @override
+  String crsEdMarkErrors(int count, String max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notes à revoir',
+      one: '$count note à revoir',
+    );
+    return '$_temp0 : entre 0 et $max, au demi-point.';
+  }
+
+  @override
+  String get crsEdSave => 'Enregistrer';
+
+  @override
+  String get crsEdCorrect => 'Corriger';
+
+  @override
+  String crsEdNotYet(String date) {
+    return 'L\'épreuve a lieu le $date. Vous saisirez les notes à partir de ce jour.';
+  }
+
+  @override
+  String get crsEdNoStudentTitle => 'Aucun élève inscrit';
+
+  @override
+  String get crsEdNoStudentHint =>
+      'La saisie des notes s\'ouvrira dès que la classe aura des élèves.';
+
+  @override
+  String crsEdReasonTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Corriger $count notes publiées',
+      one: 'Corriger une note publiée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crsEdReasonHint =>
+      'Les parents ont déjà vu ces notes. Dites pourquoi elles changent.';
+
+  @override
+  String get crsEdReasonLabel => 'Motif de la correction';
+
+  @override
+  String get crsEdReasonError => 'Écrivez un motif.';
+
+  @override
+  String get crsEdReasonHelper =>
+      'Gardé par l\'école. Les parents ne le voient pas.';
+
+  @override
+  String get crsEdPublishHint =>
+      'Ce que les parents voient dans l\'application';
+
+  @override
+  String get crsEdAnnounceRow => 'Annonce';
+
+  @override
+  String crsEdDoneOn(String date) {
+    return 'Faite le $date';
+  }
+
+  @override
+  String get crsEdAnnounceDone => 'Faite';
+
+  @override
+  String get crsEdAnnounceText =>
+      'Les parents voient la date et le programme, jamais les questions.';
+
+  @override
+  String get crsEdAnnounceDraft =>
+      'C\'est un brouillon : les parents ne le voient pas.';
+
+  @override
+  String get crsEdNotVisible => 'Pas encore visible';
+
+  @override
+  String crsEdPublishedOn(String date) {
+    return 'Publiées le $date';
+  }
+
+  @override
+  String crsEdPublishedOnOne(String date) {
+    return 'Publié le $date';
+  }
+
+  @override
+  String crsEdMarksMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notes restent à saisir avant de publier.',
+      one: '$count note reste à saisir avant de publier.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crsEdMarksReady => 'Toutes les notes sont saisies.';
+
+  @override
+  String get crsEdMarksSeen => 'Chaque parent voit la note de son enfant.';
+
+  @override
+  String get crsEdMarksNoStudent => 'La classe n\'a pas encore d\'élève.';
+
+  @override
+  String get crsEdAnswersRow => 'Corrigé';
+
+  @override
+  String get crsEdAnswersWait =>
+      'Disponible quand toutes les notes sont saisies.';
+
+  @override
+  String get crsEdAnswersText => 'Les questions avec les réponses attendues.';
+
+  @override
+  String crsEdSubjectInClass(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'examen': 'Un examen se passe',
+      'other': 'Une interrogation se passe',
+    });
+    return '$_temp0 en classe : seul le sujet d\'un devoir se publie à l\'avance.';
+  }
+
+  @override
+  String get crsEdSubjectText =>
+      'Les parents voient les questions, jamais les réponses.';
+
+  @override
+  String get crsEdSubjectNeedsAnnounce => 'Annoncez d\'abord l\'évaluation.';
+
+  @override
+  String get crsEdNeedsQuestion => 'Le sujet n\'a pas encore de question.';
+
+  @override
+  String get crsEdAnnounced => 'Évaluation annoncée aux parents';
+
+  @override
+  String get crsEdEditTitle => 'Modifier l\'évaluation';
+
+  @override
+  String get crsEdUpdated => 'Évaluation à jour';
+
+  @override
+  String get crsEdUpdatedSeen =>
+      'Évaluation à jour, les parents verront les changements';
+
+  @override
+  String get crsEdGiveClass => 'Classe';
+
+  @override
+  String get crsEdGiveVariant => 'Préparer une variante';
+
+  @override
+  String get crsEdGiveVariantHint =>
+      'L\'ordre des questions change. Pensez à changer aussi les nombres.';
+
+  @override
+  String crsEdGiveTwice(String classe, String title) {
+    return '$classe a déjà une évaluation « $title ».';
+  }
+
+  @override
+  String get crsEdGiveCreate => 'Créer l\'évaluation';
+
+  @override
+  String get crsEdGiveDraft =>
+      'Elle est créée en brouillon : relisez-la, puis annoncez-la.';
+
+  @override
+  String crsEdGiven(String classe) {
+    return 'Évaluation créée pour $classe';
+  }
+
+  @override
+  String get crsEdRefused =>
+      'Le serveur a refusé cette évaluation. Elle n\'existe que sur cet appareil.';
+
+  @override
+  String crsEdRefusedFiche(String reason) {
+    return 'Vos changements de date ou de barème ont été refusés : $reason';
+  }
+
+  @override
+  String crsEdRefusedAnnounce(String reason) {
+    return 'L\'annonce a été refusée : $reason';
+  }
+
+  @override
+  String get crsEdReasonUsed => 'l\'évaluation sert déjà.';
+
+  @override
+  String get crsEdReasonLocked => 'une note est déjà saisie.';
+
+  @override
+  String get crsEdReasonClosed => 'la période est clôturée.';
+
+  @override
+  String get crsEdReasonExam =>
+      'ce cours n\'a pas d\'examen sur cette période.';
+
+  @override
+  String get crsEdReasonMax =>
+      'le maximum d\'épreuves est atteint pour ce jour ou cette période.';
+
+  @override
+  String get crsEdReasonChapter => 'un chapitre n\'appartient pas à ce cours.';
+
+  @override
+  String get crsEdReasonOther => 'demande non acceptée.';
+
+  @override
+  String get crsEdUnderstood => 'J\'ai compris';
+
+  @override
+  String get crsEdGestureError => 'L\'enregistrement a échoué. Réessayez.';
+
+  @override
+  String get crsJnTitle => 'Journal de classe';
+
+  @override
+  String crsJnPage(int page) {
+    return 'Journal de classe · page $page';
+  }
+
+  @override
+  String crsJnDone(int done, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total séances',
+      one: '$total séance',
+    );
+    return '$done sur $_temp0';
+  }
+
+  @override
+  String get crsJnDayComplete => 'Journée complète';
+
+  @override
+  String get crsJnAutosave => 'Enregistrement automatique';
+
+  @override
+  String get crsJnSaving => 'Enregistrement…';
+
+  @override
+  String get crsJnKept => 'Enregistré sur l\'appareil';
+
+  @override
+  String get crsJnNotSaved => 'Pas enregistré';
+
+  @override
+  String get crsJnViews => 'Affichage du journal';
+
+  @override
+  String get crsJnViewLessons => 'Séances';
+
+  @override
+  String get crsJnViewBook => 'Cahier';
+
+  @override
+  String get crsJnNoClass => 'Pas de cours';
+
+  @override
+  String crsJnDaySpoken(String day, int done, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total séances renseignées',
+      one: '$total séance renseignée',
+    );
+    return '$day, $done sur $_temp0';
+  }
+
+  @override
+  String crsJnDayEmptySpoken(String day) {
+    return '$day, pas de cours';
+  }
+
+  @override
+  String crsJnDayLate(String day) {
+    return '$day. Une séance passée n\'est pas renseignée.';
+  }
+
+  @override
+  String get crsJnLessonsTitle => 'Séances du jour';
+
+  @override
+  String crsJnLessonsCount(int count, String rest) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count séances',
+      one: '$count séance',
+    );
+    return '$_temp0, $rest';
+  }
+
+  @override
+  String crsJnRestFill(int count) {
+    return '$count à remplir';
+  }
+
+  @override
+  String crsJnRestPrepare(int count) {
+    return '$count à préparer';
+  }
+
+  @override
+  String get crsJnRestNone => 'tout est rempli';
+
+  @override
+  String get crsJnColHour => 'Heure';
+
+  @override
+  String get crsJnColClass => 'Branche et classe';
+
+  @override
+  String get crsJnColLesson => 'Leçon';
+
+  @override
+  String get crsJnColFill => 'Remplissage';
+
+  @override
+  String get crsJnColActions => 'Actions';
+
+  @override
+  String crsJnUntil(String time) {
+    return 'à $time';
+  }
+
+  @override
+  String crsJnBreak(String start, String end) {
+    return 'Récréation, $start à $end';
+  }
+
+  @override
+  String get crsJnPlanned => 'Au programme';
+
+  @override
+  String get crsJnNoPlanned => 'Aucun chapitre prévu';
+
+  @override
+  String crsJnChapterTitle(int number, String title) {
+    return '$number. $title';
+  }
+
+  @override
+  String crsJnChapter(int number) {
+    return 'Chapitre $number';
+  }
+
+  @override
+  String crsJnChapterLesson(int number, int seance) {
+    return 'Chapitre $number, séance $seance';
+  }
+
+  @override
+  String get crsJnFill => 'Remplir';
+
+  @override
+  String get crsJnPrepare => 'Préparer';
+
+  @override
+  String get crsJnComplete => 'Compléter';
+
+  @override
+  String get crsJnWrite => 'Écrire';
+
+  @override
+  String get crsJnEdit => 'Modifier';
+
+  @override
+  String get crsJnSee => 'Voir le détail';
+
+  @override
+  String crsJnFieldsCount(int count) {
+    return '$count/7';
+  }
+
+  @override
+  String crsJnFieldsSpoken(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rubriques remplies',
+      one: '$count rubrique remplie',
+    );
+    return '$_temp0 sur 7';
+  }
+
+  @override
+  String crsJnFilled(String time, String chapter) {
+    return 'Séance de $time remplie avec « $chapter »';
+  }
+
+  @override
+  String get crsJnUndo => 'Annuler';
+
+  @override
+  String get crsJnFillFailed =>
+      'La séance n\'a pas pu être remplie. Réessayez.';
+
+  @override
+  String get crsJnFillTitle => 'Remplir la séance';
+
+  @override
+  String get crsJnPrepareTitle => 'Préparer la séance';
+
+  @override
+  String get crsJnEditTitle => 'Modifier la séance';
+
+  @override
+  String crsJnCourse(String subject, String classroom) {
+    return '$subject, $classroom';
+  }
+
+  @override
+  String crsJnRange(String start, String end) {
+    return '$start à $end';
+  }
+
+  @override
+  String crsJnTake(int number, String title) {
+    return 'Reprendre le chapitre $number : $title';
+  }
+
+  @override
+  String get crsJnTakeHint =>
+      'Objectif, contenu, stratégies et ressources viennent de Mes cours. Vous ajustez ensuite.';
+
+  @override
+  String crsJnCopy(String classroom) {
+    return 'Copier la séance de $classroom';
+  }
+
+  @override
+  String crsJnCopyHint(String content) {
+    return '$content. L\'observation reste vide.';
+  }
+
+  @override
+  String get crsJnCopyBlank => 'L\'observation reste vide.';
+
+  @override
+  String crsJnCopyOther(String chapter) {
+    return 'Elle porte sur « $chapter », pas sur le chapitre au programme de cette classe.';
+  }
+
+  @override
+  String get crsJnFree => 'Écrire librement';
+
+  @override
+  String get crsJnFreeHint =>
+      'Séance hors programme : révision, interrogation, activité.';
+
+  @override
+  String get crsJnGoal => 'À la fin de la séance, l\'élève doit';
+
+  @override
+  String get crsJnCb => 'Compétence de base';
+
+  @override
+  String get crsJnStrategy => 'Stratégie d\'intervention';
+
+  @override
+  String get crsJnResources => 'Ressources éducatives';
+
+  @override
+  String get crsJnEvaluation => 'Évaluation et tâches';
+
+  @override
+  String get crsJnObservation => 'Observation';
+
+  @override
+  String get crsJnContent => 'Contenu, matière ou sujet';
+
+  @override
+  String get crsJnObjective => 'Objectif d\'apprentissage';
+
+  @override
+  String get crsJnNote => 'Noter comment la séance s\'est passée';
+
+  @override
+  String get crsJnNothing => 'Rien n\'est encore écrit pour cette séance.';
+
+  @override
+  String get crsJnLessonCard => 'La leçon';
+
+  @override
+  String get crsJnEvalCard => 'Évaluation et observation';
+
+  @override
+  String get crsJnAsYouType => 'Enregistré au fil de la saisie.';
+
+  @override
+  String crsJnMissing(String what) {
+    return 'Il manque $what.';
+  }
+
+  @override
+  String get crsJnTheObjective => 'l\'objectif';
+
+  @override
+  String get crsJnTheContent => 'le contenu';
+
+  @override
+  String get crsJnTheEvaluation => 'l\'évaluation';
+
+  @override
+  String get crsJnClearAsk => 'Effacer tout le contenu de cette séance ?';
+
+  @override
+  String get crsJnClearDo => 'Vider la séance';
+
+  @override
+  String get crsJnKeep => 'Garder';
+
+  @override
+  String get crsJnFinished => 'Terminé';
+
+  @override
+  String crsJnNextLesson(String time) {
+    return 'Séance de $time';
+  }
+
+  @override
+  String get crsJnPrevious => 'Séance précédente';
+
+  @override
+  String get crsJnNext => 'Séance suivante';
+
+  @override
+  String get crsJnSuggestExercises => 'Exercices au cahier';
+
+  @override
+  String get crsJnSuggestOral => 'Interrogation orale';
+
+  @override
+  String get crsJnSuggestHomework => 'Devoir à domicile';
+
+  @override
+  String get crsJnSuggestGroup => 'Travail en groupe';
+
+  @override
+  String get crsJnSuggestReached => 'Objectif atteint';
+
+  @override
+  String get crsJnSuggestRemedial => 'À reprendre en remédiation';
+
+  @override
+  String get crsJnSuggestShort => 'Séance écourtée';
+
+  @override
+  String get crsJnSuggestActive => 'Bonne participation';
+
+  @override
+  String get crsJnAskStrategy => 'Travail en groupe, exercices gradués…';
+
+  @override
+  String get crsJnAskResources => 'Manuel p. 42, tableau, cartes…';
+
+  @override
+  String get crsJnAskEvaluation => 'Exercices, interrogation, devoir…';
+
+  @override
+  String get crsJnAskObservation => 'Déroulement, élèves à suivre…';
+
+  @override
+  String get crsJnFreeChapter => 'Hors programme';
+
+  @override
+  String get crsJnRejected =>
+      'Le serveur a refusé cette séance. Modifiez-la pour l\'envoyer à nouveau.';
+
+  @override
+  String get crsJnOffline =>
+      'Hors connexion. Continuez à écrire : tout est gardé sur l\'appareil et partira au retour du réseau.';
+
+  @override
+  String get crsJnNoCourseTitle => 'Aucun cours pour le moment';
+
+  @override
+  String get crsJnNoCourseHint =>
+      'Votre journal se remplira à partir de votre emploi du temps, dès que la direction vous aura attribué des cours.';
+
+  @override
+  String get journalStatusPrepared => 'Préparée';
+
+  @override
+  String get journalStatusInProgress => 'En cours';
 }

@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_column_table.dart';
@@ -42,5 +43,40 @@ void main() {
     for (final box in boxes) {
       expect((box.decoration as BoxDecoration?)?.color, isNull);
     }
+  });
+
+  // Un clic peut arriver avec l'entrée de la souris dans la ligne.
+  testWidgets('un bouton cliqué garde son appui quand la ligne s’allume', (
+    tester,
+  ) async {
+    final taps = <String>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: EteeloColumnTableRow(
+            widths: const [null],
+            hoverBackground: Colors.white,
+            hoverAccent: Colors.green,
+            onTap: () => taps.add('ligne'),
+            cells: [
+              TextButton(
+                onPressed: () => taps.add('bouton'),
+                child: const Text('Remplir'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    final press = await tester.startGesture(
+      tester.getCenter(find.text('Remplir')),
+      kind: PointerDeviceKind.mouse,
+    );
+    await tester.pump(const Duration(milliseconds: 60));
+    await tester.pump(const Duration(milliseconds: 60));
+    await press.up();
+
+    expect(taps, ['bouton']);
   });
 }

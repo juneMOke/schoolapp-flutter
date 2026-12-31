@@ -30,6 +30,11 @@ class EvaluationInputModel extends Equatable {
   final String? consignes;
   final RemiseDevoir? remise;
 
+  /// Créée sans être annoncée aux parents.
+  final bool brouillon;
+  final String? sourceEvaluationId;
+  final bool variante;
+
   const EvaluationInputModel({
     required this.id,
     required this.coursId,
@@ -45,6 +50,9 @@ class EvaluationInputModel extends Equatable {
     this.programme = const [],
     this.consignes,
     this.remise,
+    this.brouillon = false,
+    this.sourceEvaluationId,
+    this.variante = false,
   });
 
   /// Construit le volet depuis la ligne locale et son cadre. `evalDate` (epoch
@@ -67,6 +75,9 @@ class EvaluationInputModel extends Equatable {
     programme: sujet?.programme ?? const [],
     consignes: sujet?.consignes,
     remise: sujet?.remise,
+    brouillon: row.brouillon,
+    sourceEvaluationId: row.sourceEvaluationId,
+    variante: row.variante,
   );
 
   factory EvaluationInputModel.fromJson(Map<String, dynamic> json) =>
@@ -95,6 +106,9 @@ class EvaluationInputModel extends Equatable {
         remise: json.containsKey('modeRemise')
             ? RemiseDevoir.fromJson(json)
             : null,
+        brouillon: json['brouillon'] == true,
+        sourceEvaluationId: json['sourceEvaluationId'] as String?,
+        variante: json['variante'] == true,
       );
 
   Map<String, dynamic> toJson() {
@@ -117,6 +131,11 @@ class EvaluationInputModel extends Equatable {
     if (consignes != null) json['consignes'] = consignes;
     final remise = this.remise;
     if (remise != null && type == _devoir) json.addAll(remise.toJson());
+    if (brouillon) json['brouillon'] = true;
+    if (sourceEvaluationId != null) {
+      json['sourceEvaluationId'] = sourceEvaluationId;
+      if (variante) json['variante'] = true;
+    }
     return json;
   }
 
@@ -138,5 +157,8 @@ class EvaluationInputModel extends Equatable {
     programme,
     consignes,
     remise,
+    brouillon,
+    sourceEvaluationId,
+    variante,
   ];
 }

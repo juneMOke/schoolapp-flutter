@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:school_app_flutter/features/schedule/data/teacher/teacher_view_memory.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
@@ -29,11 +32,17 @@ class JournalTeachersCubit extends Cubit<JournalTeachersState> {
   /// jour, pour comparer deux professeurs.
   DateTime? lastDate;
 
-  JournalTeachersCubit(this._direction) : super(const JournalTeachersState());
+  final TeacherViewMemory? _memory;
 
+  JournalTeachersCubit(this._direction, {TeacherViewMemory? memory})
+    : _memory = memory,
+      super(const JournalTeachersState());
+
+  /// Rouvre le professeur consulté en dernier dans le module Cours.
   Future<void> load() async {
     emit(JournalTeachersState(selectedId: state.selectedId));
     final result = await _direction.teachers();
+    final remembered = state.selectedId ?? await _memory?.read();
     if (isClosed) return;
     result.fold(
       (failure) => emit(
@@ -47,18 +56,23 @@ class JournalTeachersCubit extends Cubit<JournalTeachersState> {
         JournalTeachersState(
           loading: false,
           teachers: teachers,
-          selectedId: state.selectedId,
+          selectedId:
+              state.selectedId ??
+              teachers.where((t) => t.id == remembered).firstOrNull?.id,
         ),
       ),
     );
   }
 
-  void select(String? teacherId) => emit(
-    JournalTeachersState(
-      loading: state.loading,
-      teachers: state.teachers,
-      selectedId: teacherId,
-      failure: state.failure,
-    ),
-  );
+  void select(String? teacherId) {
+    unawaited(_memory?.write(teacherId));
+    emit(
+      JournalTeachersState(
+        loading: state.loading,
+        teachers: state.teachers,
+        selectedId: teacherId,
+        failure: state.failure,
+      ),
+    );
+  }
 }

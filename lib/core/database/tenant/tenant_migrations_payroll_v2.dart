@@ -61,7 +61,7 @@ Future<void> _payrollV2(DatabaseExecutor db) async {
   ]);
 }
 
-/// v219 — les paiements de la Paie v2 (contrat `PAIE_V2_CONTRAT_BACK`) :
+/// v220 — les paiements de la Paie v2 (contrat `PAIE_V2_CONTRAT_BACK`) :
 /// paiements, lignes, éléments, gestes, preuves, arriérés créés à la main et
 /// leurs versements ; le paiement d'un versement de salaire ; le bloc
 /// `payments` des réglages.

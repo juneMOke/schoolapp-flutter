@@ -48,6 +48,7 @@ class SujetBaremeBar extends StatelessWidget {
         border: Border.all(color: visual.color.withValues(alpha: 0.3)),
       ),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Wrap(

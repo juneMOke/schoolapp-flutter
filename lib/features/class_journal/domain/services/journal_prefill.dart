@@ -21,10 +21,14 @@ abstract final class JournalPrefill {
     return current.copyWith(
       objectif: objectif?.texte ?? '',
       contenu: chapitre.titre,
-      strategie: chapitre.strategies.join(', '),
-      ressources: chapitre.ressources.map((r) => r.nom).join(' ; '),
+      strategie: _fit(chapitre.strategies.join(', ')),
+      ressources: _fit(chapitre.ressources.map((r) => r.nom).join(' ; ')),
     );
   }
+
+  static String _fit(String text) => text.length <= JournalFields.maxLength
+      ? text
+      : text.substring(0, JournalFields.maxLength);
 
   /// La C.B à proposer sur une séance vierge : la dernière saisie pour ce
   /// cours (date, puis rang du créneau), vide s'il n'y en a pas.

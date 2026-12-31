@@ -427,11 +427,46 @@ Future<void> migrateTenantDatabase(
     await _repullSchoolCalendars(db);
   }
   if (upTo(219)) {
-    await _payrollPayments(db);
+    await _coursesV2(db);
   }
   if (upTo(220)) {
+    await _payrollPayments(db);
+  }
+  if (upTo(221)) {
     // Paie v2 : les dernières réponses du tableau de bord, datées.
     await _createTables(db, payrollDashboardCacheTables);
+  }
+}
+
+/// v219 — Cours v2 : brouillon, annonce et fiche modifiable d'une évaluation,
+/// motif d'une note corrigée, règle datée du journal. Une version antérieure a
+/// pu recevoir un brouillon sans le savoir : les évaluations se re-tirent.
+Future<void> _coursesV2(DatabaseExecutor db) async {
+  await _createTables(db, const [refJournalRuleTable]);
+  const flag = 'INTEGER NOT NULL DEFAULT 0';
+  for (final (column, type) in const [
+    ('brouillon', flag),
+    ('annonce_le', 'INTEGER'),
+    ('source_evaluation_id', 'TEXT'),
+    ('variante', flag),
+    ('cadre_pending', 'TEXT'),
+    ('cadre_updated_at', 'INTEGER'),
+    ('cadre_rejection_code', 'TEXT'),
+    ('annonce_pending', 'TEXT'),
+    ('annonce_updated_at', 'INTEGER'),
+    ('annonce_rejection_code', 'TEXT'),
+  ]) {
+    await _addColumnIfTable(db, 'evaluation', column, type: type);
+  }
+  await _addColumnIfTable(db, 'note_evaluation', 'motif_correction');
+  final hasMeta = await db.rawQuery(
+    "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'sync_meta'",
+  );
+  if (hasMeta.isNotEmpty) {
+    await db.execute(
+      'UPDATE sync_meta SET cursor = NULL '
+      "WHERE resource LIKE 'academics\\_evaluations%' ESCAPE '\\'",
+    );
   }
 }
 

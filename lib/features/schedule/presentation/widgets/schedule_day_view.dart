@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_elevation.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
@@ -10,6 +11,7 @@ import 'package:school_app_flutter/features/schedule/domain/entities/weekday.dar
 import 'package:school_app_flutter/features/schedule/domain/entities/weekly_timetable.dart';
 import 'package:school_app_flutter/features/schedule/presentation/helpers/schedule_class_palette.dart';
 import 'package:school_app_flutter/features/schedule/presentation/helpers/schedule_weekday_labels.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/timetable_dates.dart';
 import 'package:school_app_flutter/features/schedule/presentation/widgets/schedule_day_row.dart';
 import 'package:school_app_flutter/features/schedule/presentation/widgets/schedule_week_grid.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -35,6 +37,12 @@ class ScheduleDayView extends StatelessWidget {
   /// Jour fermé, séance en cours, filtre de domaine (EDT §4.6 E).
   final ScheduleGridMarks marks;
 
+  /// Classe (id) → effectif.
+  final Map<String, int> students;
+
+  /// Ce que montre un jour sans séance.
+  final Widget? empty;
+
   const ScheduleDayView({
     super.key,
     required this.timetable,
@@ -45,6 +53,8 @@ class ScheduleDayView extends StatelessWidget {
     this.onOpenCell,
     this.dates,
     this.marks = ScheduleGridMarks.none,
+    this.students = const {},
+    this.empty,
   });
 
   @override
@@ -66,7 +76,7 @@ class ScheduleDayView extends StatelessWidget {
         const SizedBox(height: AppSpacing.gridGap),
         if (marks.closedDays[selectedDay] case final closed?) ...[
           Text(
-            '${closed.header} · ${closed.period}',
+            {closed.header, closed.period}.join(' · '),
             style: AppTypography.bodyMedium.copyWith(
               color: AppColors.textSecondary,
             ),
@@ -74,7 +84,7 @@ class ScheduleDayView extends StatelessWidget {
           const SizedBox(height: AppSpacing.sm),
         ],
         if (rows.isEmpty)
-          ScheduleResultsEmptyState(day: selectedDay)
+          empty ?? ScheduleResultsEmptyState(day: selectedDay)
         else
           _DayList(
             rows: rows,
@@ -82,6 +92,7 @@ class ScheduleDayView extends StatelessWidget {
             palette: palette,
             onOpenCell: onOpenCell,
             marks: marks,
+            students: students,
           ),
       ],
     );
@@ -102,6 +113,7 @@ class _DayList extends StatelessWidget {
   final ScheduleClassPalette palette;
   final void Function(TimetableCell cell)? onOpenCell;
   final ScheduleGridMarks marks;
+  final Map<String, int> students;
 
   const _DayList({
     required this.rows,
@@ -109,6 +121,7 @@ class _DayList extends StatelessWidget {
     required this.palette,
     required this.onOpenCell,
     required this.marks,
+    required this.students,
   });
 
   @override
@@ -116,7 +129,8 @@ class _DayList extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: AppColors.surfaceRaised,
-        borderRadius: AppRadius.brLg,
+        borderRadius: AppRadius.brCard,
+        boxShadow: AppElevation.shadowCard,
         border: Border.all(color: AppColors.border),
       ),
       clipBehavior: Clip.antiAlias,
@@ -140,8 +154,11 @@ class _DayList extends StatelessWidget {
       cell: cell,
       visual: palette.visualForCell(cell),
       onTap: open == null ? null : () => open(cell),
-      alert: marks.alerts[cell.sessionId],
-      struck: marks.closedDays.containsKey(day),
+      alert: marks.alerts[cell.sessionId] ?? marks.suspended[cell.sessionId],
+      struck:
+          marks.closedDays.containsKey(day) ||
+          marks.suspended.containsKey(cell.sessionId),
+      students: students[cell.classroomId],
       emphasis: marks.emphasisOf(cell),
       badge: cell.sessionId == marks.currentSessionId
           ? AppLocalizations.of(context)!.classTimetableNow

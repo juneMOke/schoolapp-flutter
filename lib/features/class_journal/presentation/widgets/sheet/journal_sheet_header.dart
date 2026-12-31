@@ -6,8 +6,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/helpers/journal_field.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// L'en-tête de colonnes de la feuille : fond bleu pâle, encre bleu ardoise,
-/// filet bas appuyé. « C.B » porte « Compétence de base » en infobulle.
+/// L'en-tête de colonnes de la feuille : fond terre cuite, encre blanche. « C.B » porte « Compétence de base » en infobulle.
 class JournalSheetHeader extends StatelessWidget {
   const JournalSheetHeader({super.key});
 
@@ -16,10 +15,10 @@ class JournalSheetHeader extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     return DecoratedBox(
       decoration: const BoxDecoration(
-        color: AppColors.journalHead,
+        color: AppColors.terreCuite,
         border: Border(
           bottom: BorderSide(
-            color: AppColors.journalLine,
+            color: AppColors.terreCuiteDark,
             width: AppDimensions.journalHeadStroke,
           ),
         ),
@@ -72,7 +71,7 @@ class _HeadCell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final style = AppTypography.labelSmall.copyWith(
-      color: AppColors.bleuArdoise,
+      color: AppColors.surfaceRaised,
       fontWeight: FontWeight.w700,
     );
     final cell = Container(
@@ -83,7 +82,7 @@ class _HeadCell extends StatelessWidget {
       decoration: BoxDecoration(
         border: first
             ? null
-            : const Border(left: BorderSide(color: AppColors.journalLine)),
+            : const Border(left: BorderSide(color: AppColors.terreCuiteDark)),
       ),
       alignment: Alignment.center,
       child: Column(

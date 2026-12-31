@@ -1,6 +1,6 @@
 import 'package:school_app_flutter/core/database/table_schema.dart';
 
-/// `payroll_dashboard_cache` (v220) — la dernière réponse du serveur au
+/// `payroll_dashboard_cache` (v221) — la dernière réponse du serveur au
 /// tableau de bord de la paie, par question (compte, mois, filtre).
 ///
 /// Une lecture gardée, jamais un miroir : rien n'y descend par le pull, rien

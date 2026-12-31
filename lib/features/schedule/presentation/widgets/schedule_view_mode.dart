@@ -7,7 +7,7 @@ enum ScheduleViewMode { week, day }
 /// Mode d'affichage **par défaut** selon la largeur disponible : `day` sur
 /// téléphone / petit écran (la grille hebdomadaire 5 jours y est trop serrée),
 /// `week` au-delà. Simple repli : dès que l'utilisateur bascule manuellement,
-/// son choix prime (cf. `ScheduleView`).
+/// son choix prime.
 ScheduleViewMode defaultScheduleViewMode(double width) =>
     width < AppBreakpoints.scheduleWeekDefaultMin
     ? ScheduleViewMode.day

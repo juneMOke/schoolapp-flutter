@@ -17,6 +17,9 @@ class _MockDirection extends Mock implements JournalDirectionRepository {}
 
 class _MockProgramme extends Mock implements ProgrammeRepository {}
 
+Right<Failure, JournalReadDay> _page(List<JournalReadLine> lines) =>
+    Right((lines: lines, evaluationRequiredFrom: null));
+
 void main() {
   late _MockDirection direction;
   late _MockProgramme programme;
@@ -41,7 +44,7 @@ void main() {
 
   test('statuts dérivés, étiquette sans « séance n », pas de N°', () async {
     when(() => direction.dayOf('t', tuesday)).thenAnswer(
-      (_) async => Right([
+      (_) async => _page([
         JournalReadLine(
           coursId: 'c-1',
           subjectLabel: 'Maths',
@@ -100,7 +103,7 @@ void main() {
     'le programme d\'un cours n\'est lu qu\'une fois par professeur',
     () async {
       when(() => direction.dayOf('t', any())).thenAnswer(
-        (invocation) async => Right([
+        (invocation) async => _page([
           JournalReadLine(
             coursId: 'c-1',
             subjectLabel: 'Maths',

@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/components/tables/eteelo_row_eye_button.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -48,7 +49,7 @@ class JournalSheetRow extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     _HourCell(line: line),
-                    _BranchCell(line: line),
+                    _BranchCell(line: line, onOpen: onTap),
                     for (final field in JournalField.values)
                       Expanded(
                         flex: field.flex,
@@ -115,7 +116,9 @@ class _HourCell extends StatelessWidget {
 class _BranchCell extends StatelessWidget {
   final JournalLine line;
 
-  const _BranchCell({required this.line});
+  final VoidCallback? onOpen;
+
+  const _BranchCell({required this.line, this.onOpen});
 
   @override
   Widget build(BuildContext context) {
@@ -123,51 +126,42 @@ class _BranchCell extends StatelessWidget {
     return Container(
       width: AppDimensions.journalBranchColumn,
       padding: const EdgeInsets.all(AppSpacing.sm),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: AppDimensions.journalClassStripe,
-            decoration: BoxDecoration(
-              color: journalCourseColor(line),
-              borderRadius: BorderRadius.circular(
-                AppDimensions.journalClassStripe,
+          Text(
+            line.subjectLabel,
+            style: AppTypography.labelMedium.copyWith(
+              color: AppColors.textPrimary,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          Text(
+            line.classroomLabel,
+            style: AppTypography.bodySmall.copyWith(
+              color: AppColors.textSecondary,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          JournalStatusPill(status: line.status),
+          if (onOpen != null) ...[
+            const SizedBox(height: AppSpacing.xs),
+            EteeloRowEyeButton(
+              tooltip: l10n.crsJnSee,
+              rowIsTarget: true,
+              onPressed: onOpen,
+            ),
+          ],
+          if (!line.scheduled) ...[
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              l10n.journalOffTimetable,
+              style: AppTypography.labelSmall.copyWith(
+                color: AppColors.textSecondary,
+                fontStyle: FontStyle.italic,
               ),
             ),
-          ),
-          const SizedBox(width: AppSpacing.sm),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  line.subjectLabel,
-                  style: AppTypography.labelMedium.copyWith(
-                    color: AppColors.textPrimary,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                Text(
-                  line.classroomLabel,
-                  style: AppTypography.bodySmall.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.xs),
-                JournalStatusPill(status: line.status),
-                if (!line.scheduled) ...[
-                  const SizedBox(height: AppSpacing.xs),
-                  Text(
-                    l10n.journalOffTimetable,
-                    style: AppTypography.labelSmall.copyWith(
-                      color: AppColors.textSecondary,
-                      fontStyle: FontStyle.italic,
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
+          ],
         ],
       ),
     );

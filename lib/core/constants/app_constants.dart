@@ -1314,16 +1314,20 @@ class AppConstants {
   // déjà envoyés se re-tirent en entier : une version antérieure ignorait la
   // suppression d'un brouillon. Palier d'école.
   //
-  // v219 (2026-12-31) : Paie v2 — `payroll_payments` et ses lignes, éléments,
+  // v219 (2026-12-31) : Cours v2 — brouillon, annonce et fiche modifiable d'une
+  // évaluation, motif d'une note corrigée, `ref_journal_rule`. Les
+  // évaluations se re-tirent (un brouillon reçu par la v1). Palier d'école.
+  //
+  // v220 (2026-12-31) : Paie v2 — `payroll_payments` et ses lignes, éléments,
   // gestes et preuves, `payroll_manual_arrears` et leurs versements ;
   // `payment_id`, `after_closing` et `push_entry_id` du versement, bloc
   // `payments` des réglages. Additif ; versements et référentiel se re-tirent.
   // Palier d'école.
   //
-  // v220 (2026-12-31) : Paie v2 — `payroll_dashboard_cache`, les dernières
+  // v221 (2026-12-31) : Paie v2 — `payroll_dashboard_cache`, les dernières
   // réponses du serveur au tableau de bord de la paie, montrées datées hors
   // ligne. Locale, aucune reprise. Palier d'école.
-  static const int offlineDbSchemaVersion = 220;
+  static const int offlineDbSchemaVersion = 221;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.
@@ -2197,6 +2201,15 @@ class AppConstants {
   /// maximum ?) — dernier enregistrement gagnant sur `clientUpdatedAt`.
   static const String syncAcademicsEvaluationSujetEndpoint =
       '/api/v1/sync/academics/evaluations/{evaluationId}/sujet';
+
+  /// La fiche d'une évaluation (type, date, poids, période, titre, chapitres),
+  /// envoyée entière — dernier enregistrement gagnant.
+  static const String syncAcademicsEvaluationCadreEndpoint =
+      '/api/v1/sync/academics/evaluations/{evaluationId}/cadre';
+
+  /// Annoncer une évaluation aux parents, ou la remettre en brouillon.
+  static const String syncAcademicsEvaluationAnnonceEndpoint =
+      '/api/v1/sync/academics/evaluations/{evaluationId}/annonce';
 
   /// Une impression ou un partage de la copie (journal, insert seul).
   static const String syncAcademicsEvaluationCopieLogEndpoint =

@@ -170,6 +170,13 @@ class SujetDraftController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Un maximum choisi hors du sujet (l'étape Épreuve de l'assistant).
+  void setMax(double max) {
+    if (max == maxPoints) return;
+    _adjustedMax = max;
+    notifyListeners();
+  }
+
   /// « Ajuster le maximum à X » : aligne le maximum sur la somme des points.
   void adjustMaxToTotal() {
     _adjustedMax = bareme.total;

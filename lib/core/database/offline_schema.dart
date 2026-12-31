@@ -144,8 +144,8 @@ List<TableSchema> buildOfflineSchema() => [
   ...staffOfflineTables, // RH — fichier du personnel
   ...staffAttendanceTables, // RH — pointage du personnel
   ...payrollTables, // RH — paie du personnel
-  ...payrollPaymentTables, // RH — paiements et arriérés créés à la main (v219)
-  ...payrollDashboardCacheTables, // RH — tableau de bord de la paie gardé (v220)
+  ...payrollPaymentTables, // RH — paiements et arriérés créés à la main (v220)
+  ...payrollDashboardCacheTables, // RH — tableau de bord de la paie gardé (v221)
   ...studentPhotoTables, // Photo de l'élève — miroir du flux et geste en attente
   ...courseProgrammeTables, // Cours ▸ Mes cours — le programme (chapitres)
   ...enrollmentSuspensionTables, // Inscriptions — désactivation d'élèves

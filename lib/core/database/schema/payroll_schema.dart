@@ -48,7 +48,7 @@ const TableSchema refPayrollSettingsTable = TableSchema(
       signature_beneficiary_label TEXT,
       signature_director_label TEXT,
       signature_cashier_label TEXT,
-      -- Le bloc `payments` (v219), JSON tel que servi, et la version en place.
+      -- Le bloc `payments` (v220), JSON tel que servi, et la version en place.
       payments TEXT,
       settings_version INTEGER
     )
@@ -303,7 +303,7 @@ const TableSchema payrollDisbursementsTable = TableSchema(
       created_at INTEGER NOT NULL DEFAULT 0,
       -- Le lot (v211), en fin de table : mobile money et virement seulement.
       batch_id TEXT,
-      -- Le paiement (v219), en fin de table. `push_entry_id` : l'entrée de la
+      -- Le paiement (v220), en fin de table. `push_entry_id` : l'entrée de la
       -- file qui porte ce versement avec d'autres ; NULL hors paiement.
       payment_id TEXT,
       after_closing INTEGER NOT NULL DEFAULT 0,

@@ -79,15 +79,9 @@ class _BreakBand extends StatelessWidget {
           ),
           child: Row(
             children: [
-              const Icon(
-                Icons.free_breakfast_outlined,
-                size: 14,
-                color: AppColors.textMuted,
-              ),
-              const SizedBox(width: AppSpacing.sm),
               Flexible(
                 child: Text(
-                  '$range · ${label ?? l10n.scheduleBreak}',
+                  '$range · ${label ?? l10n.scheduleBreak}'.toUpperCase(),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.codeMuted.copyWith(

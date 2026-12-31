@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show mergeSort;
 import 'package:sqflite_common/sqlite_api.dart';
 import 'package:school_app_flutter/core/offline/db_batching.dart';
 import 'package:school_app_flutter/core/offline/outbox_dao.dart';
@@ -71,7 +72,13 @@ class AcademicsLocalDataSource {
       whereArgs: [coursId],
       orderBy: 'eval_date ASC',
     );
-    return rows.map(EvaluationRow.fromMap).toList(growable: false);
+    // Une date modifiée ici et pas encore envoyée n'est pas dans la colonne :
+    // le tri se refait sur la date lue (stable, à égalité l'ordre reste).
+    final evaluations = rows.map(EvaluationRow.fromMap).toList();
+    if (evaluations.any((e) => e.cadrePending)) {
+      mergeSort(evaluations, compare: (a, b) => a.evalDate - b.evalDate);
+    }
+    return evaluations;
   }
 
   /// Nombre de notes SAISIES par évaluation (statut NOTEE) pour une liste
@@ -228,6 +235,8 @@ class AcademicsLocalDataSource {
             'statut': note.statut,
             // Un commentaire non touché reste tel quel (`null` = inchangé).
             if (note.commentaire != null) 'commentaire': note.commentaire,
+            // Un motif pas encore envoyé survit à une nouvelle retouche.
+            'motif_correction': ?note.motifCorrection,
             'updated_at': effectiveUpdatedAt,
             'sync_status': SyncState.pendingSync.dbValue,
             'synced_at': null,
@@ -303,6 +312,7 @@ class AcademicsLocalDataSource {
         final values = <String, Object?>{
           'sync_status': SyncState.synced.dbValue,
           'synced_at': syncedAt,
+          'motif_correction': null,
           if (canonical != null) ...{
             'points_obtenus': canonical.pointsObtenus,
             'statut': canonical.statut,

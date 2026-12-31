@@ -8,6 +8,7 @@ import 'package:school_app_flutter/features/academics/data/datasources/offline/a
 import 'package:school_app_flutter/features/academics/data/datasources/offline/evaluation_sujet_local_data_source.dart';
 import 'package:school_app_flutter/features/academics/data/datasources/offline/sujet/evaluation_child_outbox_support.dart';
 import 'package:school_app_flutter/features/academics/data/datasources/offline/sujet/evaluation_view_applier.dart';
+import 'package:school_app_flutter/features/academics/domain/entities/suivi/evaluation_gesture.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/sujet/evaluation_sujet_codes.dart';
 import 'package:school_app_flutter/features/academics/data/models/offline/sujet/sujet_wire_models.dart';
 import 'package:school_app_flutter/core/offline/outbox_permission_guard.dart';
@@ -81,7 +82,7 @@ class EvaluationSujetOutboxHandler
     final blocked = support.attribution(request.authorId);
     if (blocked != null) return blocked;
 
-    final result = await _send(request);
+    final result = await _send(entry, request);
     // Tout échec terminal se voit sur le brouillon : sans cela il resterait
     // « en attente » pour toujours, et le pull ne le corrigerait jamais.
     if (result.outcome == OutboxDispatchOutcome.failed) {
@@ -103,10 +104,18 @@ class EvaluationSujetOutboxHandler
     return result;
   }
 
-  Future<OutboxDispatchResult> _send(SujetPushRequestModel request) async {
+  Future<OutboxDispatchResult> _send(
+    OutboxEntry entry,
+    SujetPushRequestModel request,
+  ) async {
     try {
       final gate = await support.evaluationGate(request.evaluationId);
       if (gate != null) return gate;
+      // Un changement de type décide de ce que le sujet a le droit de porter.
+      final waiting = await support.waitForOlder(entry, {
+        EvaluationGesture.cadre.aggregateType,
+      });
+      if (waiting != null) return waiting;
 
       final view = await api.replaceSujet(
         requiredAuth,

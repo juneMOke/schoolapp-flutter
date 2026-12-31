@@ -1,5 +1,5 @@
 /// Tables des paiements et des arriérés créés à la main (Paie v2, palier
-/// v219, contrat `PAIE_V2_CONTRAT_BACK.md`).
+/// v220, contrat `PAIE_V2_CONTRAT_BACK.md`).
 ///
 /// `status` y porte toujours l'état **du serveur**. Ce que la tablette a fait
 /// depuis vit dans `payroll_payment_gestures`, et l'emporte à la lecture

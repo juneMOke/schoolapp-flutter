@@ -39,6 +39,8 @@ String publicationFailureMessage(AppLocalizations l10n, Failure? failure) =>
         saisies != null && effectif != null
             ? l10n.publicationRefusedIncompleteCount(saisies, effectif)
             : l10n.publicationRefusedIncomplete,
+      PublicationRefusedFailure(code: EvaluationSujetCodes.evaluationIsDraft) =>
+        l10n.crsEdSubjectNeedsAnnounce,
       PublicationRefusedFailure(code: EvaluationSujetCodes.sujetEmpty) =>
         l10n.publicationRefusedEmpty,
       PublicationRefusedFailure(

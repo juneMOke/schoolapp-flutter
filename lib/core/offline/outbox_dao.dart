@@ -320,6 +320,16 @@ class OutboxDao {
     return (rows.first['c'] as int?) ?? 0;
   }
 
+  /// Retire une entrée refusée dont l'utilisateur a pris connaissance. Un geste
+  /// refait depuis (même id, de nouveau en attente) reste.
+  Future<int> deleteRefused(String id) {
+    return _db.delete(
+      table,
+      where: 'id = ? AND status = ?',
+      whereArgs: [id, OutboxStatus.syncError.dbValue],
+    );
+  }
+
   /// Purge les entrées acquittées (housekeeping optionnel).
   Future<int> deleteAcked() {
     return _db.delete(
