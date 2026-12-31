@@ -18,16 +18,17 @@ def _message(a, bouton):
     return lien.path.strip("/"), urllib.parse.parse_qs(lien.query)["text"][0]
 
 
-def _agent(a):
+def _agent(a, nom="NSIMBA"):
     ident, prenom, tel = a.base("select id, first_name, phone_number from staff_members "
-                                "where upper(last_name) = 'NSIMBA' limit 1").split("|")
+                                f"where upper(last_name) = '{nom}' limit 1").split("|")
     return ident, prenom, tel
 
 
-def _juge(a, numero, texte):
-    _, prenom, tel = _agent(a)
+def _juge(a, message, nom, net):
+    numero, texte = message
+    _, prenom, tel = _agent(a, nom)
     a.verifie(numero == tel.lstrip("+"), f"Numéro {numero} au lieu de {tel}.")
-    a.verifie(prenom.lower() in texte.lower() and "480,00" in lisse(texte), f"Message inattendu : {texte}")
+    a.verifie(prenom.lower() in texte.lower() and net in lisse(texte), f"Message inattendu : {texte}")
 
 
 @scenario("W1 · Paiements : envoyer les bulletins du mois, agent par agent", "paie-paiements", "econome", ecrit=True, ordre=45)
@@ -53,18 +54,18 @@ def w2_dossier(a):
     a.charge()
     montre(a, AGENT.split()[0], "WhatsApp")
     a.capture("dossier-whatsapp")
-    _juge(a, *_message(a, "par WhatsApp"))
+    _juge(a, _message(a, "par WhatsApp"), "NSIMBA", "480,00")
 
 
 @scenario("W3 · Tableau de bord : le bulletin depuis la fenêtre d'un agent", "paie-tableau-de-bord", "direction", ecrit=True, ordre=47)
 def w3_tableau(a):
     a.aller("/home/paie-tableau-de-bord", mois=MOIS)
     a.charge()
-    montre(a, AGENT)
-    a.toucher(AGENT)
+    montre(a, "BOKELE ENGAMBE")  # la première de la liste
+    a.toucher("BOKELE ENGAMBE")
     montre(a, "WhatsApp")
     a.capture("fenetre-whatsapp")
-    _juge(a, *_message(a, "WhatsApp"))
+    _juge(a, _message(a, "WhatsApp"), "BOKELE", "320,00")
     a.fermer()
 
 

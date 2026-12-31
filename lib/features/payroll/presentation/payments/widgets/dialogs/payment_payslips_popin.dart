@@ -7,6 +7,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_layout.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_enums.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_line.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_snapshot.dart';
@@ -56,7 +57,7 @@ class PaymentPayslipsPopin extends StatelessWidget {
       title: view == null
           ? ''
           : PayrollPaymentLabels.monthTitle(context, view.month),
-      width: AppDimensions.payReasonWidth,
+      width: AppDimensions.payDisburseWidth,
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppSpacing.md,
@@ -88,6 +89,7 @@ class PaymentPayslipsPopin extends StatelessWidget {
                   if (index > 0)
                     const Divider(height: 1, color: AppColors.border),
                   _AgentRow(
+                    stacked: ExpenseLayout.isPhone(context),
                     line: line,
                     name: state.nameOf(line.staffMemberId),
                     phone: PayrollWhatsappMessage.phoneOf(
@@ -127,8 +129,10 @@ class _AgentRow extends StatelessWidget {
   final String? phone;
   final String? openedAt;
   final VoidCallback onSend;
+  final bool stacked;
 
   const _AgentRow({
+    required this.stacked,
     required this.line,
     required this.name,
     required this.phone,
@@ -145,54 +149,57 @@ class _AgentRow extends StatelessWidget {
         : opened == null
         ? PayrollLabels.money(line.netInCents, line.currency)
         : l10n.payrollPayslipOpenedWhatsapp(PayrollLabels.day(context, opened));
+    final who = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          name,
+          style: AppTypography.labelLarge.copyWith(
+            color: AppColors.financeInk,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        Text(
+          detail,
+          style: AppTypography.bodySmall.copyWith(
+            color: phone == null ? AppColors.error : AppColors.textMutedAa,
+          ),
+        ),
+      ],
+    );
+    final button = Semantics(
+      label: name,
+      child: KubaButton(
+        label: opened == null
+            ? l10n.payrollPayslipWhatsapp
+            : l10n.payrollAgentWhatsappAgain,
+        icon: Icons.chat_outlined,
+        tone: KubaButtonTone.outline,
+        quietWhenDisabled: true,
+        height: AppDimensions.minTouchTarget,
+        onPressed: phone == null ? null : onSend,
+      ),
+    );
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.md,
         vertical: AppSpacing.sm,
       ),
       // Sur un téléphone, le bouton passe sous le nom plutôt que de déborder.
-      child: Wrap(
-        alignment: WrapAlignment.spaceBetween,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        spacing: AppSpacing.sm,
-        runSpacing: AppSpacing.xs,
-        children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                name,
-                style: AppTypography.labelLarge.copyWith(
-                  color: AppColors.financeInk,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              Text(
-                detail,
-                style: AppTypography.bodySmall.copyWith(
-                  color: phone == null
-                      ? AppColors.error
-                      : AppColors.textMutedAa,
-                ),
-              ),
-            ],
-          ),
-          Semantics(
-            label: name,
-            child: KubaButton(
-              label: opened == null
-                  ? l10n.payrollPayslipWhatsapp
-                  : l10n.payrollAgentWhatsappAgain,
-              icon: Icons.chat_outlined,
-              tone: KubaButtonTone.outline,
-              quietWhenDisabled: true,
-              height: AppDimensions.minTouchTarget,
-              onPressed: phone == null ? null : onSend,
+      child: stacked
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: AppSpacing.xs,
+              children: [who, button],
+            )
+          : Row(
+              spacing: AppSpacing.sm,
+              children: [
+                Expanded(child: who),
+                button,
+              ],
             ),
-          ),
-        ],
-      ),
     );
   }
 }
