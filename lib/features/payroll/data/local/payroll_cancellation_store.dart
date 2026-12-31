@@ -11,7 +11,16 @@ class PayrollCancellationStore {
   /// L'agrégat d'outbox du fait (`SALARY_ADVANCE`, `PAYROLL_DISBURSEMENT`).
   final String _factType;
 
-  const PayrollCancellationStore(this._store, this._table, this._factType);
+  /// L'entrée d'outbox du fait, en SQL sur l'alias `f`, quand elle n'est pas
+  /// `<type>:<id>`.
+  final String? _entryExpression;
+
+  const PayrollCancellationStore(
+    this._store,
+    this._table,
+    this._factType, {
+    String? entryExpression,
+  }) : _entryExpression = entryExpression;
 
   /// Pose l'annulation de [id] et la met en file, dans une transaction.
   Future<void> request(
@@ -71,19 +80,33 @@ class PayrollCancellationStore {
   }
 
   /// Le fait lié à [cancellationId] : `(id, sync_status)`, ou `null`.
+  ///
+  /// Un versement de paiement n'est tenu pour refusé que si le serveur l'a
+  /// refusé. Abandonné par le moteur sans réponse, il est peut-être
+  /// enregistré : son annulation attend, au lieu de se clore sur la tablette
+  /// et de laisser l'argent vivant au serveur.
   Future<({String id, RecordSyncState state})?> targetOf(
     String cancellationId,
   ) async {
+    final grouped = _entryExpression != null;
+    final status = PayrollStore.effectiveStatusColumns(
+      'f',
+      _factType,
+      entryExpression: _entryExpression,
+    );
     final rows = await _store.db.rawQuery(
       'SELECT f.id, f.sync_status, '
-      '${PayrollStore.effectiveStatusColumns('f', _factType)} '
+      '${grouped ? 'f.push_entry_id' : 'NULL'} AS push_entry_id, $status '
       'FROM $_table f WHERE f.cancellation_id = ? LIMIT 1',
       [cancellationId],
     );
     if (rows.isEmpty) return null;
+    final row = rows.single;
     return (
-      id: rows.single['id']! as String,
-      state: PayrollStore.effectiveState(rows.single),
+      id: row['id']! as String,
+      state: row['push_entry_id'] == null
+          ? PayrollStore.effectiveState(row)
+          : RecordSyncState.fromDb(row['sync_status'] as String?),
     );
   }
 

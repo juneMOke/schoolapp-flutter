@@ -8,6 +8,7 @@ import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:school_app_flutter/features/expense/domain/repositories/expense_advance_guard.dart';
 import 'package:school_app_flutter/features/payroll/data/repositories/payroll_expense_advance_guard.dart';
+import 'package:school_app_flutter/core/di/offline_modules/payroll_payment_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/payroll_sync_di.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/core/offline/id_generator.dart';
@@ -67,8 +68,10 @@ import 'package:sqflite_common/sqlite_api.dart';
 /// Pointage dont elle lit les agents et les contrats.
 void registerPayroll(GetIt getIt) {
   _registerStorage(getIt);
+  registerPayrollPaymentStorage(getIt);
   registerPayrollSync(getIt);
   _registerDomain(getIt);
+  registerPayrollPaymentDomain(getIt);
   _registerPresentation(getIt);
 }
 
