@@ -1,4 +1,5 @@
 import 'package:school_app_flutter/features/academics/presentation/helpers/academics_class_visual.dart';
+import 'package:school_app_flutter/features/academics/presentation/helpers/cours_class_tones.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/timetable_cell.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/weekly_timetable.dart';
 
@@ -46,6 +47,25 @@ class ScheduleClassPalette {
     Map<String, AcademicsClassVisual> byCours,
   ) => ScheduleClassPalette._(const {}, const {}, byCours);
 
+  /// Les classes du professeur, dans leur ordre [classIds] : chacune garde sa
+  /// couleur d'un écran du module à l'autre. La légende ne nomme que celles de
+  /// la semaine ; une classe hors de la liste passe à la suite.
+  factory ScheduleClassPalette.ofTeacher(
+    WeeklyTimetable timetable,
+    List<String> classIds,
+  ) {
+    final present = ScheduleClassPalette.fromTimetable(timetable);
+    final rank = {for (final (i, id) in classIds.indexed) id: i};
+    for (final id in present._labelById.keys) {
+      rank.putIfAbsent(id, () => rank.length);
+    }
+    final ordered = present._labelById.keys.toList()
+      ..sort((a, b) => rank[a]!.compareTo(rank[b]!));
+    return ScheduleClassPalette._(rank, {
+      for (final id in ordered) id: present._labelById[id]!,
+    });
+  }
+
   /// La teinte d'une case : celle de son cours en mode domaine, sinon celle de
   /// sa classe.
   AcademicsClassVisual visualForCell(TimetableCell cell) {
@@ -80,7 +100,7 @@ class ScheduleClassPalette {
   /// Teinte d'une classe. Repli sur le premier ton de la palette pour une
   /// classe inconnue (ne lève jamais).
   AcademicsClassVisual visualForClassroom(String classroomId) =>
-      AcademicsClassVisual.forIndex(_rankById[classroomId] ?? 0);
+      CoursClassTones.forIndex(_rankById[classroomId] ?? 0);
 
   /// Classes présentes dans la semaine, dédupliquées, dans l'ordre d'apparition.
   List<ScheduleLegendEntry> get legendEntries => _labelById.entries

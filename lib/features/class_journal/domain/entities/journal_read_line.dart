@@ -2,6 +2,14 @@ import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_entry.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/time_slot.dart';
 
+/// La journée d'un professeur, telle que le serveur la rend.
+typedef JournalReadDay = ({
+  List<JournalReadLine> lines,
+
+  /// Depuis quel jour de séance l'évaluation est exigée ; `null` : jamais.
+  DateTime? evaluationRequiredFrom,
+});
+
 /// Une ligne de la journée d'un professeur telle que le serveur l'assemble
 /// pour la direction (`GET /academics/journal`) : séances de l'emploi du
 /// temps ∪ séances écrites, triées par créneau.

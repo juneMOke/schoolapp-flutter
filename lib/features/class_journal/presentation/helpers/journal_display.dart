@@ -19,8 +19,18 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
     color: AppColors.vertSavane,
     label: l10n.journalStatusFilled,
   ),
-  JournalStatus.toPrepare => (
+  JournalStatus.prepared => (
+    icon: Icons.check_rounded,
+    color: AppColors.bleuArdoise,
+    label: l10n.journalStatusPrepared,
+  ),
+  JournalStatus.inProgress => (
     icon: Icons.schedule_rounded,
+    color: AppColors.bleuArdoise,
+    label: l10n.journalStatusInProgress,
+  ),
+  JournalStatus.toPrepare => (
+    icon: Icons.calendar_today_outlined,
     color: AppColors.textSecondary,
     label: l10n.journalStatusToPrepare,
   ),

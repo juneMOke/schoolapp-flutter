@@ -36,7 +36,7 @@ class ChapitreDetailPage extends StatelessWidget {
   final String titre;
   final List<SousPeriodeOption> sousPeriodes;
   final VoidCallback onBack;
-  final VoidCallback onOpenEvaluations;
+  final ValueChanged<String>? onOpenEvaluation;
 
   /// Un identifiant neuf (bloc de contenu).
   final String Function() newId;
@@ -47,7 +47,7 @@ class ChapitreDetailPage extends StatelessWidget {
     required this.titre,
     required this.sousPeriodes,
     required this.onBack,
-    required this.onOpenEvaluations,
+    required this.onOpenEvaluation,
     required this.newId,
   });
 
@@ -219,7 +219,7 @@ class ChapitreDetailPage extends StatelessWidget {
           ),
           ChapitreEvaluationsSection(
             evaluations: detail.evaluations,
-            onOpen: onOpenEvaluations,
+            onOpen: onOpenEvaluation,
           ),
         ),
       ],

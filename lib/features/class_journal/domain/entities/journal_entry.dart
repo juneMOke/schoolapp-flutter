@@ -40,8 +40,6 @@ class JournalEntry extends Equatable {
   JournalSeanceKey get key =>
       JournalSeanceKey(coursId: coursId, date: date, timeSlotId: timeSlotId);
 
-  bool get isFilled => fields.isFilled;
-
   /// Vidée : aucun champ ni chapitre — comme si rien n'avait été saisi.
   bool get isBlank => fields.isBlank && chapitreId == null;
 

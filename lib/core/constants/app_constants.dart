@@ -1313,7 +1313,11 @@ class AppConstants {
   // v218 (2026-12-28) : Agenda & Horaires v2 — les calendriers et événements
   // déjà envoyés se re-tirent en entier : une version antérieure ignorait la
   // suppression d'un brouillon. Palier d'école.
-  static const int offlineDbSchemaVersion = 218;
+  //
+  // v219 (2026-12-31) : Cours v2 — brouillon, annonce et fiche modifiable d'une
+  // évaluation, motif d'une note corrigée, `ref_journal_rule`. Les
+  // évaluations se re-tirent (un brouillon reçu par la v1). Palier d'école.
+  static const int offlineDbSchemaVersion = 219;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.
@@ -2136,6 +2140,15 @@ class AppConstants {
   /// maximum ?) — dernier enregistrement gagnant sur `clientUpdatedAt`.
   static const String syncAcademicsEvaluationSujetEndpoint =
       '/api/v1/sync/academics/evaluations/{evaluationId}/sujet';
+
+  /// La fiche d'une évaluation (type, date, poids, période, titre, chapitres),
+  /// envoyée entière — dernier enregistrement gagnant.
+  static const String syncAcademicsEvaluationCadreEndpoint =
+      '/api/v1/sync/academics/evaluations/{evaluationId}/cadre';
+
+  /// Annoncer une évaluation aux parents, ou la remettre en brouillon.
+  static const String syncAcademicsEvaluationAnnonceEndpoint =
+      '/api/v1/sync/academics/evaluations/{evaluationId}/annonce';
 
   /// Une impression ou un partage de la copie (journal, insert seul).
   static const String syncAcademicsEvaluationCopieLogEndpoint =

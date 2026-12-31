@@ -63,6 +63,9 @@ class EvaluationOfflineRepositoryImpl {
     List<String> chapitreIds = const [],
     String? titre,
     EvaluationCadre cadre = EvaluationCadre.empty,
+    bool brouillon = false,
+    String? sourceEvaluationId,
+    bool variante = false,
   }) async {
     try {
       final nowMs = _now();
@@ -85,6 +88,9 @@ class EvaluationOfflineRepositoryImpl {
         updatedAt: nowMs,
         chapitreIdsJson: EvaluationRow.encodeChapitreIds(chapitreIds),
         titre: titre,
+        brouillon: brouillon,
+        sourceEvaluationId: sourceEvaluationId,
+        variante: variante && sourceEvaluationId != null,
       );
 
       final sujet = EvaluationSujetRow.fromEntity(cadre, const []);

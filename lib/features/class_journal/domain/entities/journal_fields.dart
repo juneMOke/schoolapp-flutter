@@ -2,8 +2,8 @@ import 'package:equatable/equatable.dart';
 
 /// Les sept champs du cahier pour une séance.
 ///
-/// Une séance est **renseignée** dès que l'objectif et le contenu sont
-/// remplis ; elle est **vide** quand aucun champ ne l'est (une séance vidée).
+/// Ce qui fait une séance **renseignée** dépend de sa date
+/// (`JournalFillRule`) ; elle est **vide** quand aucun champ n'est rempli.
 class JournalFields extends Equatable {
   /// Plafond par champ, fixé au contrat (refus 400 du serveur au-delà).
   static const int maxLength = 4000;
@@ -31,9 +31,13 @@ class JournalFields extends Equatable {
 
   static const JournalFields empty = JournalFields();
 
-  bool get isFilled => objectif.trim().isNotEmpty && contenu.trim().isNotEmpty;
+  bool get isBlank => filledCount == 0;
 
-  bool get isBlank => props.every((v) => (v as String).trim().isEmpty);
+  /// Combien des sept rubriques sont remplies.
+  int get filledCount =>
+      props.where((v) => (v as String).trim().isNotEmpty).length;
+
+  static const int count = 7;
 
   JournalFields copyWith({
     String? cb,

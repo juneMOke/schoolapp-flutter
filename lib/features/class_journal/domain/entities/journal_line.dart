@@ -1,4 +1,7 @@
 import 'package:equatable/equatable.dart';
+import 'package:school_app_flutter/features/class_journal/domain/entities/journal_day_sources.dart';
+import 'package:school_app_flutter/features/class_journal/domain/services/journal_ids.dart';
+import 'package:school_app_flutter/features/class_journal/domain/services/journal_status_rule.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_entry.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_seance_key.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_status.dart';
@@ -48,6 +51,12 @@ class JournalLine extends Equatable {
   final String subjectLabel;
   final String classroomLabel;
 
+  /// La salle de la séance, si l'emploi du temps la dit.
+  final String? room;
+
+  /// Le rang de la classe parmi celles du professeur : sa couleur.
+  final int classRank;
+
   /// `null` : séance vierge.
   final JournalEntry? entry;
 
@@ -56,6 +65,9 @@ class JournalLine extends Equatable {
   final bool scheduled;
   final JournalStatus status;
   final JournalChapterTag? chapter;
+
+  /// Le chapitre au programme du cours, pour une séance encore vide.
+  final JournalChapterRef? planned;
 
   /// La pause de l'école entre la ligne précédente et celle-ci, s'il y en a.
   final JournalBreak? breakBefore;
@@ -67,16 +79,31 @@ class JournalLine extends Equatable {
     required this.subjectLabel,
     required this.classroomLabel,
     required this.status,
+    this.room,
+    this.classRank = 0,
     this.entry,
     this.scheduled = true,
     this.chapter,
+    this.planned,
     this.breakBefore,
   });
 
   JournalSeanceKey keyOn(DateTime date) =>
       JournalSeanceKey(coursId: coursId, date: date, timeSlotId: timeSlotId);
 
-  bool get isFilled => status == JournalStatus.filled;
+  /// L'identifiant de l'entrée de cette séance, écrite ou non.
+  String idOn(DateTime date) => JournalIds.entryId(keyOn(date));
+
+  bool get isFilled =>
+      status == JournalStatus.filled || status == JournalStatus.prepared;
+
+  /// Rien n'est écrit.
+  bool get isBlank => entry?.isBlank ?? true;
+
+  /// Passée ou en cours : elle attend d'être remplie, pas préparée.
+  bool isDue(DateTime date, DateTime now) =>
+      JournalStatusRule.phaseOf(date, now: now, slot: slot) !=
+      JournalPhase.before;
 
   /// Le rang d'un créneau disparu de la grille : après tous les autres.
   static const int unknownSlotOrder = 1 << 30;
@@ -91,9 +118,12 @@ class JournalLine extends Equatable {
     subjectLabel: subjectLabel,
     classroomLabel: classroomLabel,
     status: status,
+    room: room,
+    classRank: classRank,
     entry: entry,
     scheduled: scheduled,
     chapter: chapter,
+    planned: planned,
     breakBefore: pause,
   );
 
@@ -104,10 +134,13 @@ class JournalLine extends Equatable {
     coursId,
     subjectLabel,
     classroomLabel,
+    room,
+    classRank,
     entry,
     scheduled,
     status,
     chapter,
+    planned,
     breakBefore,
   ];
 }

@@ -26,11 +26,19 @@ class KubaPopin extends StatelessWidget {
   final String overtitle;
   final String title;
 
+  /// Une tuile avant les titres (la classe, le type d'épreuve) ; `null` par
+  /// défaut.
+  final Widget? leading;
+
   /// Sous le titre, dans la tête (l'élève, le montant).
   final List<Widget> head;
 
   /// Une ligne sur toute la largeur de l'en-tête, sous le bouton de fermeture.
   final Widget? headFoot;
+
+  /// Une bande fixe entre la tête et le corps (les étapes d'un assistant) ;
+  /// `null` par défaut.
+  final Widget? bar;
   final Widget body;
   final List<Widget> actions;
   final double width;
@@ -54,8 +62,10 @@ class KubaPopin extends StatelessWidget {
     super.key,
     required this.overtitle,
     required this.title,
+    this.leading,
     this.head = const [],
     this.headFoot,
+    this.bar,
     required this.body,
     this.actions = const [],
     this.width = AppDimensions.finCollectPopinWidth,
@@ -143,6 +153,7 @@ class KubaPopin extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _head(context),
+          ?bar,
           if (low)
             content
           else
@@ -177,6 +188,14 @@ class KubaPopin extends StatelessWidget {
   Widget _titles(BuildContext context) => Row(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
+      // Texte agrandi au téléphone : la largeur va au titre.
+      if (leading case final tile?
+          when !(MediaQuery.sizeOf(context).width <
+                  AppBreakpoints.dialogCompactMax &&
+              MediaQuery.textScalerOf(context).scale(1) > 1.2)) ...[
+        tile,
+        const SizedBox(width: AppSpacing.md),
+      ],
       Expanded(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

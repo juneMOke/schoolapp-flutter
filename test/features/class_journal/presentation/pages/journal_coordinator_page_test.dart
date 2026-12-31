@@ -4,8 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
-import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_day_cubit.dart';
-import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_day_state.dart';
+import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_week_cubit.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_teachers_cubit.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/pages/journal_coordinator_page.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/pages/journal_direction_page.dart';
@@ -17,7 +16,8 @@ class _MockYear
     extends MockBloc<AcademicYearContextEvent, AcademicYearContextState>
     implements AcademicYearContextBloc {}
 
-class _MockDay extends MockCubit<JournalDayState> implements JournalDayCubit {}
+class _MockWeek extends MockCubit<JournalWeekState>
+    implements JournalWeekCubit {}
 
 class _MockTeachers extends MockCubit<JournalTeachersState>
     implements JournalTeachersCubit {}
@@ -27,14 +27,16 @@ void main() {
   late _MockTeachers teachers;
 
   setUp(() {
-    final day = _MockDay();
+    final week = _MockWeek();
     final today = DateTime(2026, 10, 14);
-    when(() => day.state).thenReturn(JournalDayIdle(date: today, today: today));
+    when(
+      () => week.state,
+    ).thenReturn(JournalWeekState(now: today, selected: today));
     teachers = _MockTeachers();
     when(() => teachers.state).thenReturn(const JournalTeachersState());
     when(() => teachers.load()).thenAnswer((_) async {});
     getIt
-      ..registerFactory<JournalDayCubit>(() => day)
+      ..registerFactory<JournalWeekCubit>(() => week)
       ..registerFactory<JournalTeachersCubit>(() => teachers);
   });
   tearDown(getIt.reset);
@@ -62,7 +64,7 @@ void main() {
     await pump(tester, kProgrammeTeacher);
 
     final page = tester.widget<JournalPage>(find.byType(JournalPage));
-    expect(page.onOpen, isNotNull);
+    expect(page.editable, isTrue);
   });
 
   testWidgets('la direction : le choix d\'un professeur, en ligne', (
@@ -85,6 +87,6 @@ void main() {
     await pump(tester, kProgrammeReader);
 
     final page = tester.widget<JournalPage>(find.byType(JournalPage));
-    expect(page.onOpen, isNull);
+    expect(page.editable, isFalse);
   });
 }

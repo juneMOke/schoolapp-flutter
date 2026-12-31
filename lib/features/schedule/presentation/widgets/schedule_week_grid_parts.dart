@@ -7,6 +7,8 @@ class _GridHeader extends StatelessWidget {
   final double columnWidth;
   final double gutter;
   final Weekday? today;
+  final Map<Weekday, DateTime>? dates;
+  final Map<Weekday, ScheduleClosedDay> closedDays;
   final AppLocalizations l10n;
 
   const _GridHeader({
@@ -14,8 +16,17 @@ class _GridHeader extends StatelessWidget {
     required this.columnWidth,
     required this.gutter,
     required this.today,
+    required this.dates,
+    required this.closedDays,
     required this.l10n,
   });
+
+  /// « 10 juin · auj. », « 8 juin · férié ».
+  String _caption(BuildContext context, Weekday day) => [
+    if (dates?[day] case final date?) TimetableDates.day(context, date),
+    if (day == today) l10n.scheduleToday,
+    ?closedDays[day]?.short,
+  ].join(' · ');
 
   @override
   Widget build(BuildContext context) {
@@ -56,12 +67,18 @@ class _GridHeader extends StatelessWidget {
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      if (day == today) ...[
+                      if (_caption(context, day) case final caption
+                          when caption.isNotEmpty) ...[
                         const SizedBox(height: 1),
                         Text(
-                          l10n.scheduleToday,
+                          caption,
+                          textAlign: TextAlign.center,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           style: AppTypography.labelSmall.copyWith(
-                            color: AppColors.bleuArdoise,
+                            color: day == today
+                                ? AppColors.bleuArdoise
+                                : AppColors.textMuted,
                           ),
                         ),
                       ],
@@ -152,6 +169,8 @@ class _SlotRow extends StatelessWidget {
                       palette: palette,
                       l10n: l10n,
                       onOpenCell: onOpenCell,
+                      marks: marks,
+                      firstRow: firstRow,
                     )
                   : _ClassCell(
                       cell: row.cellFor(day),
@@ -241,4 +260,35 @@ class _TimeGutter extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Le défilement de côté d'une semaine trop large, son ascenseur visible.
+class _SideScroll extends StatefulWidget {
+  final Widget child;
+
+  const _SideScroll({required this.child});
+
+  @override
+  State<_SideScroll> createState() => _SideScrollState();
+}
+
+class _SideScrollState extends State<_SideScroll> {
+  final _controller = ScrollController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Scrollbar(
+    controller: _controller,
+    thumbVisibility: true,
+    child: SingleChildScrollView(
+      controller: _controller,
+      scrollDirection: Axis.horizontal,
+      child: widget.child,
+    ),
+  );
 }

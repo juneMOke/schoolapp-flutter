@@ -43,7 +43,7 @@ void main() {
       calendar: const JournalCalendar(courseDays: {Weekday.wed}),
     ),
     date: date ?? today,
-    today: today,
+    now: DateTime(2026, 10, 14, 9),
   );
 
   setUp(() {
@@ -186,7 +186,7 @@ void main() {
       ),
     );
 
-    expect(find.text('Aucun cours ce jour'), findsOneWidget);
+    expect(find.text('Pas de cours ce jour'), findsOneWidget);
     await tester.tap(find.textContaining('21 octobre'));
     verify(() => cubit.show(DateTime(2026, 10, 21))).called(1);
   });

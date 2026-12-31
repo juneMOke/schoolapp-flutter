@@ -132,9 +132,7 @@ import 'package:school_app_flutter/features/schedule/data/repositories/schedule_
 import 'package:school_app_flutter/features/schedule/data/repositories/offline/schedule_offline_repository_impl.dart';
 import 'package:school_app_flutter/features/schedule/domain/repositories/schedule_repository.dart';
 import 'package:school_app_flutter/features/schedule/domain/usecases/create_time_slot_usecase.dart';
-import 'package:school_app_flutter/features/schedule/domain/usecases/get_classroom_grid_usecase.dart';
 import 'package:school_app_flutter/features/schedule/domain/usecases/get_my_timetable_usecase.dart';
-import 'package:school_app_flutter/features/schedule/presentation/bloc/timetable_bloc.dart';
 import 'package:school_app_flutter/features/academic_year/data/datasources/enrollment_academic_info_remote_data_source.dart';
 import 'package:school_app_flutter/features/academic_year/data/repositories/academic_year_context_repository_impl.dart';
 import 'package:school_app_flutter/features/school/data/local/school_logo_cache_dao.dart';
@@ -1436,19 +1434,8 @@ Future<void> configureDependencies({
     () => GetMyTimetableUseCase(getIt<ScheduleRepository>()),
   );
 
-  getIt.registerFactory<GetClassroomGridUseCase>(
-    () => GetClassroomGridUseCase(getIt<ScheduleRepository>()),
-  );
-
   getIt.registerFactory<CreateTimeSlotUseCase>(
     () => CreateTimeSlotUseCase(getIt<ScheduleRepository>()),
-  );
-
-  getIt.registerFactory<TimetableBloc>(
-    () => TimetableBloc(
-      getMyTimetable: getIt<GetMyTimetableUseCase>(),
-      getClassroomGrid: getIt<GetClassroomGridUseCase>(),
-    ),
   );
 
   // ── Résultats : grandes périodes d'une classe (saisie, palmarès, bulletins) ──

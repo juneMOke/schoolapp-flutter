@@ -35,8 +35,9 @@ class JournalDayCubit extends Cubit<JournalDayState> {
          JournalDayIdle(date: initialDate ?? load.today(), today: load.today()),
        );
 
-  /// Ouvre le journal, une fois l'année scolaire connue.
-  Future<void> start(AcademicYear year) async {
+  /// Ouvre le journal, une fois l'année scolaire connue ; [on] : le jour
+  /// demandé par l'adresse.
+  Future<void> start(AcademicYear year, {DateTime? on}) async {
     _year = year;
     final source = _source;
     if (source != null) {
@@ -44,7 +45,7 @@ class JournalDayCubit extends Cubit<JournalDayState> {
       unawaited(source.pull());
     }
     _armMidnight();
-    await show(state.date);
+    await show(on == null ? state.date : JournalCalendar.civilDay(on));
   }
 
   /// Au passage de minuit à l'heure de l'école, la page se relit : « hier »

@@ -78,22 +78,42 @@ class SaisieDraftController extends ChangeNotifier {
   /// Points dérivés : non nuls seulement si le statut effectif est NOTEE.
   double? pointsFor(String id) => _effectiveOf(id).points;
 
-  /// `true` si la saisie brute est non vide, sans absence, et hors `[0, max]`
-  /// (ou non numérique) — bloque l'enregistrement (spec §8/§10).
+  /// `true` si la saisie brute est non vide, sans absence, et refusée (hors
+  /// `[0, max]`, pas au demi-point, non numérique) — bloque l'enregistrement (spec §8/§10).
   bool hasErrorFor(String id) {
     final e = entryFor(id);
     if (e.absence != null) return false;
     final raw = e.raw.trim();
     if (raw.isEmpty) return false;
-    final p = parseNote(raw);
-    return p == null || p < 0 || p > _maxPoints;
+    return !_accepts(id, parseNote(raw));
   }
+
+  /// Une note tient entre 0 et le maximum, au demi-point. Celle déjà
+  /// enregistrée (7,25 d'avant la règle) reste valable telle quelle.
+  bool _accepts(String id, double? points) {
+    if (points == null || points < 0 || points > _maxPoints) return false;
+    return points * 2 == (points * 2).roundToDouble() ||
+        points == parseNote(_baseline[id]?.raw ?? '');
+  }
+
+  /// Le maximum a changé (aucune note n'est encore enregistrée).
+  void setMaxPoints(double maxPoints) {
+    if (maxPoints == _maxPoints) return;
+    _maxPoints = maxPoints;
+    notifyListeners();
+  }
+
+  /// La note enregistrée de cet élève était décidée, et elle change.
+  bool isCorrectionFor(String id) =>
+      isDirtyFor(id) &&
+      _effective(id, _baseline[id] ?? const DraftEntry()).statut !=
+          StatutNote.enAttente;
 
   /// `true` si l'état effectif diffère de la baseline persistée (comparaison sur
   /// statut+points, pas sur la mise en forme brute).
   bool isDirtyFor(String id) {
-    final a = _effective(_draft[id] ?? const DraftEntry());
-    final b = _effective(_baseline[id] ?? const DraftEntry());
+    final a = _effective(id, _draft[id] ?? const DraftEntry());
+    final b = _effective(id, _baseline[id] ?? const DraftEntry());
     return a != b;
   }
 
@@ -107,7 +127,9 @@ class SaisieDraftController extends ChangeNotifier {
 
   int get errorCount => _order.where(hasErrorFor).length;
 
-  bool get dirty => _order.any(isDirtyFor);
+  /// Une frappe refusée (« 7,3 ») vaut « en attente » pour la base, mais elle
+  /// se perdrait tout autant.
+  bool get dirty => _order.any((id) => isDirtyFor(id) || hasErrorFor(id));
 
   /// Lignes modifiées ET enregistrables (sans erreur), à envoyer au `save()`.
   List<String> get savableDirtyIds =>
@@ -160,14 +182,14 @@ class SaisieDraftController extends ChangeNotifier {
   // --- Dérivations privées --------------------------------------------------
 
   _Effective _effectiveOf(String id) =>
-      _effective(_draft[id] ?? const DraftEntry());
+      _effective(id, _draft[id] ?? const DraftEntry());
 
-  _Effective _effective(DraftEntry e) {
+  _Effective _effective(String id, DraftEntry e) {
     if (e.absence != null) return (statut: e.absence!, points: null);
     final raw = e.raw.trim();
     if (raw.isEmpty) return (statut: StatutNote.enAttente, points: null);
     final p = parseNote(raw);
-    if (p != null && p >= 0 && p <= _maxPoints) {
+    if (p != null && _accepts(id, p)) {
       return (statut: StatutNote.notee, points: p);
     }
     // Hors bornes / non numérique : affiché « En attente » (spec §8).

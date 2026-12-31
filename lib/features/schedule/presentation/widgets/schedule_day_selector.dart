@@ -38,6 +38,7 @@ class _DaySelector extends StatelessWidget {
               isToday: day == today,
               label: ScheduleWeekdayLabels.short(l10n, day),
               date: dates?[day],
+              fullDate: roomy,
               todayLabel: l10n.scheduleTodaySemantics,
               onTap: () => onDaySelected(day),
             ),
@@ -71,6 +72,9 @@ class _DayButton extends StatelessWidget {
   final bool isToday;
   final String label;
   final DateTime? date;
+
+  /// « 10 juin », sinon « 10 » faute de place.
+  final bool fullDate;
   final String todayLabel;
   final VoidCallback onTap;
 
@@ -80,6 +84,7 @@ class _DayButton extends StatelessWidget {
     required this.isToday,
     required this.label,
     required this.date,
+    required this.fullDate,
     required this.todayLabel,
     required this.onTap,
   });
@@ -88,11 +93,12 @@ class _DayButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final foreground = selected ? AppColors.textOnDark : AppColors.textPrimary;
     final date = this.date;
-    // La semaine datée (consultation) : le quantième sous le jour, précédé
-    // d'un point aujourd'hui ; sans dates, le point seul.
+    // La semaine datée : la date sous le jour, suivie d'un point aujourd'hui ;
+    // sans dates, le point seul.
     final second = [
+      if (date != null)
+        fullDate ? TimetableDates.day(context, date) : '${date.day}',
       if (isToday) '●',
-      if (date != null) '${date.day}',
     ].join(' ');
     final spoken = [
       label,

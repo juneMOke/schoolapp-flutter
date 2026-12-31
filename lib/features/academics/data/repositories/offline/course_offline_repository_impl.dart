@@ -405,6 +405,9 @@ class CourseOfflineRepositoryImpl implements CourseRepository {
       chapitreIds: request.chapitreIds,
       titre: request.titre,
       cadre: request.cadre,
+      brouillon: request.brouillon,
+      sourceEvaluationId: request.sourceEvaluationId,
+      variante: request.variante,
     );
     return result.fold(
       Left.new,

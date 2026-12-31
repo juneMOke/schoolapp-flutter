@@ -107,6 +107,7 @@ class SaisieNotesBloc extends Bloc<SaisieNotesEvent, SaisieNotesState> {
       studentId: event.studentId,
       statut: event.statut,
       pointsObtenus: event.pointsObtenus,
+      motifCorrection: event.motif,
     );
     await _save(emit, event.evaluationId, current, request);
   }

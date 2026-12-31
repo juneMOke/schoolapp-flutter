@@ -1,13 +1,14 @@
+import 'package:school_app_flutter/features/academics/presentation/helpers/cours_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/permission_holding.dart';
-import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_day_cubit.dart';
+import 'package:school_app_flutter/features/class_journal/domain/services/journal_calendar.dart';
+import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_week_cubit.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_teachers_cubit.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/pages/journal_direction_page.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/pages/journal_page.dart';
-import 'package:school_app_flutter/features/class_journal/presentation/widgets/entry/journal_entry_launcher.dart';
 import 'package:school_app_flutter/features/course_programme/presentation/widgets/common/programme_write_gate.dart';
 
 /// Le journal de classe selon qui regarde :
@@ -27,7 +28,12 @@ class JournalCoordinatorPage extends StatelessWidget {
     builder: (context, read) {
       if (read == PermissionHolding.granted) {
         return BlocProvider<JournalTeachersCubit>(
-          create: (_) => GetIt.instance<JournalTeachersCubit>()..load(),
+          create: (_) => GetIt.instance<JournalTeachersCubit>()
+            ..lastDate = switch (CoursNavigation.requestedDay(context)) {
+              final day? => JournalCalendar.civilDay(day),
+              null => null,
+            }
+            ..load(),
           child: const JournalDirectionPage(),
         );
       }
@@ -46,12 +52,8 @@ class _OwnJournal extends StatelessWidget {
   const _OwnJournal({required this.editable});
 
   @override
-  Widget build(BuildContext context) => BlocProvider<JournalDayCubit>(
-    create: (_) => GetIt.instance<JournalDayCubit>(),
-    child: Builder(
-      builder: (context) => JournalPage(
-        onOpen: editable ? (line) => openJournalEntry(context, line) : null,
-      ),
-    ),
+  Widget build(BuildContext context) => BlocProvider<JournalWeekCubit>(
+    create: (_) => GetIt.instance<JournalWeekCubit>(),
+    child: JournalPage(editable: editable),
   );
 }

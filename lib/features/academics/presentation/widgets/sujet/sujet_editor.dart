@@ -35,11 +35,9 @@ class SujetEditor extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
     return ListenableBuilder(
       listenable: draft,
       builder: (context, _) {
-        final questions = draft.questions;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -60,50 +58,76 @@ class SujetEditor extends StatelessWidget {
               onRemiseChanged: draft.setRemise,
             ),
             const SizedBox(height: AppSpacing.lg),
-            for (final (i, q) in questions.indexed) ...[
-              SujetQuestionCard(
-                key: ValueKey<String>(q.id),
-                draft: q,
-                number: i + 1,
-                isFirst: i == 0,
-                isLast: i == questions.length - 1,
-                onMove: (offset) => draft.move(q, offset),
-                onDuplicate: draft.canAddQuestion
-                    ? () => draft.duplicate(q)
-                    : null,
-                onDelete: () => draft.remove(q),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-            ],
-            SizedBox(
-              height: AppDimensions.sujetAddQuestionHeight,
-              child: OutlinedButton.icon(
-                onPressed: draft.canAddQuestion ? draft.addQuestion : null,
-                icon: const Icon(Icons.add_rounded),
-                label: Text(
-                  questions.isEmpty
-                      ? l10n.sujetAddFirstQuestion
-                      : l10n.sujetAddQuestion,
-                ),
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: AppColors.bleuArdoise,
-                  side: const BorderSide(color: AppColors.borderStrong),
-                  shape: const RoundedRectangleBorder(
-                    borderRadius: AppRadius.brMd,
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: AppSpacing.md),
-            SujetBaremeBar(
-              bareme: draft.bareme,
-              incompleteCount: draft.incompleteCount,
-              maxLocked: maxLocked,
-              onAdjustMax: draft.adjustMaxToTotal,
-            ),
+            SujetQuestionsEditor(draft: draft, maxLocked: maxLocked),
           ],
         );
       },
+    );
+  }
+}
+
+/// Les questions, « Ajouter une question » et le barème ; le parent écoute
+/// [draft].
+class SujetQuestionsEditor extends StatelessWidget {
+  final SujetDraftController draft;
+  final bool maxLocked;
+
+  /// Faux : le barème est montré ailleurs.
+  final bool withBareme;
+
+  const SujetQuestionsEditor({
+    super.key,
+    required this.draft,
+    required this.maxLocked,
+    this.withBareme = true,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final questions = draft.questions;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final (i, q) in questions.indexed) ...[
+          SujetQuestionCard(
+            key: ValueKey<String>(q.id),
+            draft: q,
+            number: i + 1,
+            isFirst: i == 0,
+            isLast: i == questions.length - 1,
+            onMove: (offset) => draft.move(q, offset),
+            onDuplicate: draft.canAddQuestion ? () => draft.duplicate(q) : null,
+            onDelete: () => draft.remove(q),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+        ],
+        SizedBox(
+          height: AppDimensions.sujetAddQuestionHeight,
+          child: OutlinedButton.icon(
+            onPressed: draft.canAddQuestion ? draft.addQuestion : null,
+            icon: const Icon(Icons.add_rounded),
+            label: Text(
+              questions.isEmpty
+                  ? l10n.sujetAddFirstQuestion
+                  : l10n.sujetAddQuestion,
+            ),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: AppColors.bleuArdoise,
+              side: const BorderSide(color: AppColors.borderStrong),
+              shape: const RoundedRectangleBorder(borderRadius: AppRadius.brMd),
+            ),
+          ),
+        ),
+        if (withBareme) const SizedBox(height: AppSpacing.md),
+        if (withBareme)
+          SujetBaremeBar(
+            bareme: draft.bareme,
+            incompleteCount: draft.incompleteCount,
+            maxLocked: maxLocked,
+            onAdjustMax: draft.adjustMaxToTotal,
+          ),
+      ],
     );
   }
 }

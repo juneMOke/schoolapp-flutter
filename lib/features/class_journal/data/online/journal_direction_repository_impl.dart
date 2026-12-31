@@ -24,7 +24,7 @@ class JournalDirectionRepositoryImpl implements JournalDirectionRepository {
       guardOnline(() => _api.teachers(_extras));
 
   @override
-  Future<Either<Failure, List<JournalReadLine>>> dayOf(
+  Future<Either<Failure, JournalReadDay>> dayOf(
     String teacherId,
     DateTime date,
   ) => guardOnline(() => _api.dayOf(_extras, teacherId, date));

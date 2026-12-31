@@ -41,7 +41,7 @@ void main() {
       ),
     ),
     date: date ?? wednesday,
-    today: wednesday,
+    now: wednesday,
   );
 
   test('une ligne par séance du jour, triée par créneau, pause comprise', () {
@@ -131,7 +131,9 @@ void main() {
             chapitreId: 'gone',
           ),
         ],
-        chapters: const {'ch3': JournalChapterRef(number: 3, title: 'Aires')},
+        chapters: const {
+          'ch3': JournalChapterRef(id: 'ch3', number: 3, title: 'Aires'),
+        },
       );
 
       final tag = day.lines.first.chapter;

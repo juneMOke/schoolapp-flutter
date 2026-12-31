@@ -4,7 +4,7 @@ import 'package:get_it/get_it.dart';
 import 'package:school_app_flutter/core/navigation/screen_back_scope.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/features/academics/presentation/helpers/cours_detail_args.dart';
-import 'package:school_app_flutter/features/academics/presentation/pages/cours_notation_detail_page.dart';
+import 'package:school_app_flutter/features/academics/presentation/helpers/cours_navigation.dart';
 import 'package:school_app_flutter/features/academics/presentation/pages/my_courses_page.dart';
 import 'package:school_app_flutter/features/course_programme/domain/entities/chapitre.dart';
 import 'package:school_app_flutter/features/course_programme/presentation/bloc/chapitre_cubit.dart';
@@ -13,7 +13,7 @@ import 'package:school_app_flutter/features/course_programme/presentation/pages/
 import 'package:school_app_flutter/features/course_programme/presentation/pages/programme_page.dart';
 
 /// Ce que montre le coordinateur, du plus large au plus précis.
-enum _View { courses, programme, chapitre, evaluations }
+enum _View { courses, programme, chapitre }
 
 /// Coordinateur in-shell de « Cours ▸ Mes cours » : la pile liste des cours →
 /// programme d'un cours → détail d'un chapitre, dans le volet (sidebar
@@ -22,8 +22,7 @@ enum _View { courses, programme, chapitre, evaluations }
 ///
 /// La liste est celle de « Mes évaluations » ([MyCoursesPage], mêmes cartes,
 /// même `CourseBloc` fourni par le scope parent) : seule la destination
-/// change. « Évaluations liées » ouvre le cours tel que « Mes évaluations » le
-/// montre ([CoursNotationDetailPage]), un cran au-dessus du chapitre.
+/// change. Une évaluation liée s'ouvre dans « Mes évaluations ».
 ///
 /// Le [ProgrammeCubit] vit au niveau du cours, au-dessus du chapitre :
 /// revenir d'un chapitre ne relit pas le programme depuis zéro.
@@ -38,19 +37,15 @@ class ProgrammeCoordinatorPage extends StatefulWidget {
 class _ProgrammeCoordinatorPageState extends State<ProgrammeCoordinatorPage> {
   CoursDetailArgs? _cours;
   Chapitre? _chapitre;
-  bool _evaluations = false;
 
-  _View get _view => switch ((_cours, _chapitre, _evaluations)) {
-    (null, _, _) => _View.courses,
-    (_, _, true) => _View.evaluations,
-    (_, null, _) => _View.programme,
+  _View get _view => switch ((_cours, _chapitre)) {
+    (null, _) => _View.courses,
+    (_, null) => _View.programme,
     _ => _View.chapitre,
   };
 
   void _back() => setState(() {
     switch (_view) {
-      case _View.evaluations:
-        _evaluations = false;
       case _View.chapitre:
         _chapitre = null;
       case _View.programme:
@@ -86,7 +81,6 @@ class _ProgrammeCoordinatorPageState extends State<ProgrammeCoordinatorPage> {
                   chapitre: _chapitre,
                   onOpenChapitre: (chapitre) =>
                       setState(() => _chapitre = chapitre),
-                  onOpenEvaluations: () => setState(() => _evaluations = true),
                   onBack: _back,
                 ),
               ),
@@ -95,14 +89,13 @@ class _ProgrammeCoordinatorPageState extends State<ProgrammeCoordinatorPage> {
   }
 }
 
-/// Le cours ouvert : son programme, un chapitre, ou ses évaluations — sous le
-/// même [ProgrammeCubit].
+/// Le cours ouvert : son programme ou un chapitre, sous le même
+/// [ProgrammeCubit].
 class _CourseStack extends StatelessWidget {
   final CoursDetailArgs cours;
   final _View view;
   final Chapitre? chapitre;
   final ValueChanged<Chapitre> onOpenChapitre;
-  final VoidCallback onOpenEvaluations;
   final VoidCallback onBack;
 
   const _CourseStack({
@@ -110,7 +103,6 @@ class _CourseStack extends StatelessWidget {
     required this.view,
     required this.chapitre,
     required this.onOpenChapitre,
-    required this.onOpenEvaluations,
     required this.onBack,
   });
 
@@ -123,11 +115,6 @@ class _CourseStack extends StatelessWidget {
       switchInCurve: AppMotion.outCurve,
       switchOutCurve: AppMotion.inCurve,
       child: switch (view) {
-        _View.evaluations => CoursNotationDetailPage(
-          key: ValueKey<String>('programme-evaluations-${cours.coursId}'),
-          args: cours,
-          onBack: onBack,
-        ),
         _View.chapitre when chapitre != null => BlocProvider<ChapitreCubit>(
           key: ValueKey<String>('chapitre-${chapitre.id}'),
           create: (_) =>
@@ -136,7 +123,10 @@ class _CourseStack extends StatelessWidget {
             cours: cours,
             titre: chapitre.titre,
             sousPeriodes: programme.state.sousPeriodes,
-            onOpenEvaluations: onOpenEvaluations,
+            onOpenEvaluation: CoursNavigation.evaluationOpener(
+              context,
+              cours.coursId,
+            ),
             newId: programme.newId,
             onBack: () {
               programme.refresh();

@@ -35,15 +35,25 @@ class NoteSaisie extends SaisieNotesEvent {
   final StatutNote statut;
   final double? pointsObtenus;
 
+  /// Le motif d'une correction après publication.
+  final String? motif;
+
   const NoteSaisie({
     required this.evaluationId,
     required this.studentId,
     required this.statut,
     this.pointsObtenus,
+    this.motif,
   });
 
   @override
-  List<Object?> get props => [evaluationId, studentId, statut, pointsObtenus];
+  List<Object?> get props => [
+    evaluationId,
+    studentId,
+    statut,
+    pointsObtenus,
+    motif,
+  ];
 }
 
 /// Pose, remplace ou retire le commentaire de l'enseignant sur la note de

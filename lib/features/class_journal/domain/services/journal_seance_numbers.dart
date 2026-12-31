@@ -1,6 +1,8 @@
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_entry.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_line.dart';
 
+import 'package:school_app_flutter/features/class_journal/domain/services/journal_fill_rule.dart';
+
 /// Le « séance n » de l'étiquette chapitre : le rang chronologique (date, puis
 /// créneau) d'une entrée parmi les entrées **renseignées** du même chapitre.
 abstract final class JournalSeanceNumbers {
@@ -8,11 +10,16 @@ abstract final class JournalSeanceNumbers {
   static Map<String, int> of(
     Iterable<JournalEntry> entries, {
     required Map<String, int> slotOrder,
+    JournalFillRule rule = const JournalFillRule(),
   }) {
     final byChapitre = <String, List<JournalEntry>>{};
     for (final e in entries) {
       final chapitreId = e.chapitreId;
-      if (chapitreId == null || !e.isFilled) continue;
+      if (chapitreId == null ||
+          rule.of(e.fields, chapitreId: chapitreId, date: e.date) !=
+              JournalFill.filled) {
+        continue;
+      }
       (byChapitre[chapitreId] ??= []).add(e);
     }
     final numbers = <String, int>{};

@@ -13,6 +13,7 @@ import 'package:school_app_flutter/features/academics/data/models/offline/sujet/
 import 'package:school_app_flutter/features/academics/domain/entities/depot/depot_copie.dart';
 import 'package:school_app_flutter/features/academics/data/models/offline/sujet/evaluation_sujet_row.dart';
 import 'package:school_app_flutter/features/academics/data/models/offline/sujet/sujet_codecs.dart';
+import 'package:school_app_flutter/features/academics/domain/entities/suivi/evaluation_gesture.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/sujet/evaluation_publication.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/sujet/sujet_question.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/sujet/remise_devoir.dart';
@@ -98,6 +99,14 @@ class EvaluationDeltaDto {
   final List<Map<String, dynamic>> copieLog;
   final EvaluationPublications publications;
 
+  /// Absent d'un serveur d'avant Cours v2 : l'évaluation est annoncée.
+  final bool brouillon;
+  final String? annonceLe;
+  final String? annonceClientUpdatedAt;
+  final String? cadreClientUpdatedAt;
+  final String? sourceEvaluationId;
+  final bool variante;
+
   const EvaluationDeltaDto({
     required this.id,
     required this.coursId,
@@ -119,6 +128,12 @@ class EvaluationDeltaDto {
     this.sujetClientUpdatedAt,
     this.copieLog = const [],
     this.publications = EvaluationPublications.none,
+    this.brouillon = false,
+    this.annonceLe,
+    this.annonceClientUpdatedAt,
+    this.cadreClientUpdatedAt,
+    this.sourceEvaluationId,
+    this.variante = false,
   });
 
   factory EvaluationDeltaDto.fromJson(Map<String, dynamic> j) =>
@@ -154,6 +169,12 @@ class EvaluationDeltaDto {
             if (e is Map<String, dynamic>) e,
         ],
         publications: SujetCodecs.publicationsFromJson(j['publication']),
+        brouillon: j.flag('brouillon') ?? false,
+        annonceLe: j.text('annonceLe'),
+        annonceClientUpdatedAt: j.text('annonceClientUpdatedAt'),
+        cadreClientUpdatedAt: j.text('cadreClientUpdatedAt'),
+        sourceEvaluationId: j.text('sourceEvaluationId'),
+        variante: j.flag('variante') ?? false,
       );
 
   EvaluationRow toLocalRow(int syncedAt) {
@@ -173,8 +194,18 @@ class EvaluationDeltaDto {
       syncedAt: syncedAt,
       chapitreIdsJson: EvaluationRow.encodeChapitreIds(chapitreIds),
       titre: titre,
+      brouillon: brouillon,
+      annonceLe: _isoToMs(annonceLe),
+      sourceEvaluationId: sourceEvaluationId,
+      variante: variante,
     );
   }
+
+  /// Heure, sur le poste, du dernier geste retenu ; nulle s'il n'y en a pas.
+  int? gestureClock(EvaluationGesture gesture) => _isoToMs(switch (gesture) {
+    EvaluationGesture.cadre => cadreClientUpdatedAt,
+    EvaluationGesture.annonce => annonceClientUpdatedAt,
+  });
 
   /// Le sujet tel que le serveur le connaît. Statut d'envoi `SYNCED` dès
   /// qu'un sujet a été accepté ; nul sinon (le cadre vient de la création).

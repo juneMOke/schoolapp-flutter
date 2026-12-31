@@ -64,7 +64,12 @@ class DesktopUpdateDownloader {
       await partial.rename(target.path);
       return target.path;
     } catch (_) {
-      if (await partial.exists()) await partial.delete();
+      try {
+        await partial.delete();
+      } on PathNotFoundException {
+        // Le transfert efface aussi son fichier, parfois au même instant :
+        // la vraie raison de l'arrêt doit rester celle qu'on relance.
+      }
       rethrow;
     }
   }
