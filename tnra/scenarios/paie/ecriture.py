@@ -22,7 +22,7 @@ def s1_soumettre(a):
     p = arrive(a, ident, "SUBMITTED")
     a.verifie(p["total"] == total, f"Total {p['total']} au lieu de {total}.")
     a.verifie(etat_du_mois(a) == "SUBMITTED", f"Le mois est {etat_du_mois(a)}.")
-    montre(a, "Attend la direction")
+    montre(a, "En attente de validation")
 
 
 @scenario("S1 · la direction valide : le calcul de septembre se verrouille", "paie-paiements", "direction", ecrit=True, ordre=11)

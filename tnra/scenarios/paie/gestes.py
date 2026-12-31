@@ -104,12 +104,12 @@ def brouillon_ailleurs(a, part=60, agents=None):
     lignes = [l for l in livre_["lines"] if l["currency"] == "USD" and l["netInCents"] > 0
               and (agents is None or l["staffMemberId"] in agents)]
     ident = str(uuid.uuid4())
-    # Au centime : la part exacte, arrondie au plus proche, au demi vers le haut.
+    # Au centime inférieur, comme le serveur (§3.2).
     corps = {"id": ident, "kind": "SALARIES", "month": MOIS, "currency": "USD", "sharePercent": part,
              "roundingStepInCents": 1, "clientUpdatedAt": heure(), "lines": [
                  {"staffMemberId": l["staffMemberId"], "adjusted": False, "plannedMode": "CASH", "items": [
                      {"source": "PAYROLL", "month": MOIS, "dueInCents": l["netInCents"],
-                      "amountInCents": (l["netInCents"] * part + 50) // 100}]} for l in lignes]}
+                      "amountInCents": l["netInCents"] * part // 100}]} for l in lignes]}
     code, rendu = api("POST", "/sync/payroll-payments", {"payment": corps, "authorId": auteur(a, "ECONOME")}, "ECONOME")
     assert code == 200, (code, rendu)
     return ident, corps["lines"]
