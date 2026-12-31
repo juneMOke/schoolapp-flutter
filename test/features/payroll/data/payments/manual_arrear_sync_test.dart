@@ -293,4 +293,29 @@ void main() {
       expect(await h.outbox.pendingAll(), isEmpty);
     });
   });
+
+  test(
+    'une preuve se télécharge sous son arriéré, puis se relit sans réseau',
+    () async {
+      h.server.answer('/proofs/pr-1', 'octets');
+      const proof = PayrollPaymentProof(
+        id: 'pr-1',
+        contentType: 'application/pdf',
+        sizeBytes: 6,
+      );
+      final first = right<List<int>>(
+        await h.arrears.proofBytes('arr-1', proof),
+      );
+      expect(first, isNotEmpty);
+      expect(
+        h.server.sent.single.path,
+        endsWith('/hr/payroll-manual-arrears/arr-1/proofs/pr-1'),
+      );
+      h.server.offline = true;
+      expect(
+        right<List<int>>(await h.arrears.proofBytes('arr-1', proof)),
+        first,
+      );
+    },
+  );
 }

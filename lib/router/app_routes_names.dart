@@ -263,6 +263,18 @@ class AppRoutesNames {
   /// Le dossier d'un agent, ouvert depuis n'importe quel écran.
   static String hrPayrollRecordPath(String staffMemberId) =>
       '$hrPayrollRecords?agent=$staffMemberId';
+
+  /// Ce que tiennent les adresses des listes de la Paie v2.
+  static const String hrPayrollFilterParam = 'filtre';
+  static const String hrPayrollAgentParam = 'agent';
+  static const String hrPayrollMonthParam = 'mois';
+  static const String hrPayrollTabParam = 'onglet';
+
+  /// Les arriérés d'un seul agent : « Solder » depuis sa fenêtre.
+  static String hrPayrollArrearsPath({String? staffMemberId}) =>
+      staffMemberId == null
+      ? hrPayrollArrears
+      : '$hrPayrollArrears?$hrPayrollAgentParam=$staffMemberId';
   static const String hrPayrollArrears =
       '/${MenuConstants.hrPayrollMenuId}/${MenuConstants.hrPayrollArrearsId}';
   static const String hrPayrollSettings =

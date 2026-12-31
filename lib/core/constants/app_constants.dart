@@ -1955,6 +1955,8 @@ class AppConstants {
 
   // Arriérés créés à la main (contrat §5) : envoi (POST) et descente (GET),
   // déclaration en multipart, gestes, versements (descente seule).
+  static const String payrollManualArrearProofEndpoint =
+      '/api/v1/hr/payroll-manual-arrears/{id}/proofs/{proofId}';
   static const String syncPayrollManualArrearsEndpoint =
       '/api/v1/sync/payroll-manual-arrears';
   static const String syncPayrollManualArrearDeclarationsEndpoint =

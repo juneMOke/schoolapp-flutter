@@ -179,6 +179,8 @@ class PaymentHarness {
     arrears: local.arrears,
     writer: StaffLocalWriter(currentUser: user),
     blobs: blobs,
+    api: api,
+    extras: const {},
     ids: const IdGenerator(Uuid()),
     now: _tick,
   );

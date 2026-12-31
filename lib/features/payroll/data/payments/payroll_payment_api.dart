@@ -119,10 +119,33 @@ class PayrollPaymentApi {
     Map<String, dynamic> extras, {
     required String paymentId,
     required String proofId,
+  }) => _download(
+    AppConstants.payrollPaymentProofEndpoint,
+    extras,
+    ownerId: paymentId,
+    proofId: proofId,
+  );
+
+  Future<Uint8List> downloadManualArrearProof(
+    Map<String, dynamic> extras, {
+    required String arrearId,
+    required String proofId,
+  }) => _download(
+    AppConstants.payrollManualArrearProofEndpoint,
+    extras,
+    ownerId: arrearId,
+    proofId: proofId,
+  );
+
+  Future<Uint8List> _download(
+    String endpoint,
+    Map<String, dynamic> extras, {
+    required String ownerId,
+    required String proofId,
   }) async {
     final response = await _dio.get<List<int>>(
-      AppConstants.payrollPaymentProofEndpoint
-          .replaceFirst('{id}', Uri.encodeComponent(paymentId))
+      endpoint
+          .replaceFirst('{id}', Uri.encodeComponent(ownerId))
           .replaceFirst('{proofId}', Uri.encodeComponent(proofId)),
       options: Options(extra: extras, responseType: ResponseType.bytes),
     );

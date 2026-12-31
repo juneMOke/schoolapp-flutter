@@ -1,9 +1,12 @@
+import 'dart:typed_data';
+
 import 'package:dartz/dartz.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/offline/id_generator.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
 import 'package:school_app_flutter/features/payroll/data/payments/manual_arrear_dao.dart';
 import 'package:school_app_flutter/features/payroll/data/payments/manual_arrear_outbox_handlers.dart';
+import 'package:school_app_flutter/features/payroll/data/payments/payroll_payment_api.dart';
 import 'package:school_app_flutter/features/payroll/data/payments/payroll_payment_request_factory.dart';
 import 'package:school_app_flutter/features/payroll/data/payments/payroll_payment_wire.dart';
 import 'package:school_app_flutter/features/payroll/data/payments/payroll_proof_blobs.dart';
@@ -18,6 +21,8 @@ class ManualArrearRepositoryImpl implements ManualArrearRepository {
   final ManualArrearDao _arrears;
   final StaffLocalWriter _writer;
   final PayrollProofBlobs _blobs;
+  final PayrollPaymentApi _api;
+  final Map<String, dynamic> _extras;
   final IdGenerator _ids;
   final DateTime Function() _now;
 
@@ -25,11 +30,15 @@ class ManualArrearRepositoryImpl implements ManualArrearRepository {
     required ManualArrearDao arrears,
     required StaffLocalWriter writer,
     required PayrollProofBlobs blobs,
+    required PayrollPaymentApi api,
+    required Map<String, dynamic> extras,
     required IdGenerator ids,
     DateTime Function() now = DateTime.now,
   }) : _arrears = arrears,
        _writer = writer,
        _blobs = blobs,
+       _api = api,
+       _extras = extras,
        _ids = ids,
        _now = now;
 
@@ -161,4 +170,18 @@ class ManualArrearRepositoryImpl implements ManualArrearRepository {
     );
     return gesture.id;
   });
+
+  @override
+  Future<Either<Failure, Uint8List>> proofBytes(
+    String arrearId,
+    PayrollPaymentProof proof,
+  ) => PayrollPaymentRepositoryImpl.readProof(
+    _blobs,
+    proof.id,
+    () => _api.downloadManualArrearProof(
+      _extras,
+      arrearId: arrearId,
+      proofId: proof.id,
+    ),
+  );
 }

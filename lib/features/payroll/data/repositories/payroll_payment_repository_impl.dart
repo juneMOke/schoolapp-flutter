@@ -262,17 +262,25 @@ class PayrollPaymentRepositoryImpl implements PayrollPaymentRepository {
   Future<Either<Failure, Uint8List>> proofBytes(
     String paymentId,
     PayrollPaymentProof proof,
+  ) => readProof(
+    _blobs,
+    proof.id,
+    () => _api.downloadProof(_extras, paymentId: paymentId, proofId: proof.id),
+  );
+
+  /// Les octets de la tablette, sinon ceux du serveur ; un arriéré créé à la
+  /// main lit les siens pareil.
+  static Future<Either<Failure, Uint8List>> readProof(
+    PayrollProofBlobs blobs,
+    String proofId,
+    Future<Uint8List> Function() download,
   ) async {
     try {
-      final read = await _blobs.read(proof.id);
+      final read = await blobs.read(proofId);
       if (read is BlobFound) return Right(read.blob.bytes);
-      final bytes = await _api.downloadProof(
-        _extras,
-        paymentId: paymentId,
-        proofId: proof.id,
-      );
+      final bytes = await download();
       // Gardée pour la relire sans réseau ; un échec ne coûte rien.
-      await _blobs.write(proof.id, bytes);
+      await blobs.write(proofId, bytes);
       return Right(bytes);
     } on DioException catch (e) {
       return Left(ApiErrorParser.failureOf(e));

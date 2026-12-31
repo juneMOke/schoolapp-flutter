@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:dartz/dartz.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
@@ -195,6 +197,17 @@ class RecordManualArrearGestureUseCase {
       ),
     );
   }
+}
+
+class OpenManualArrearProofUseCase {
+  final ManualArrearRepository _repository;
+
+  const OpenManualArrearProofUseCase(this._repository);
+
+  Future<Either<Failure, Uint8List>> call(
+    String arrearId,
+    PayrollPaymentProof proof,
+  ) => _repository.proofBytes(arrearId, proof);
 }
 
 /// Enregistre les réglages en ligne, sur la version vue (§6).

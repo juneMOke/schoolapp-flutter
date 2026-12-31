@@ -80,6 +80,12 @@ abstract class ManualArrearRepository {
     String arrearId,
     PayrollGestureInput gesture,
   );
+
+  /// Les octets d'une preuve : ceux de la tablette, sinon téléchargés.
+  Future<Either<Failure, Uint8List>> proofBytes(
+    String arrearId,
+    PayrollPaymentProof proof,
+  );
 }
 
 /// L'enregistrement **en ligne** des réglages, sur la version vue (contrat
