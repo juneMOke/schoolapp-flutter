@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/core/offline/outbox_dao.dart';
+import 'package:school_app_flutter/core/di/offline_modules/evaluation_gesture_di.dart';
 import 'package:school_app_flutter/features/academics/data/datasources/offline/depot/evaluation_depot_local_data_source.dart';
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
@@ -63,8 +65,11 @@ void registerEvaluationSujet(GetIt getIt) {
     () => EvaluationChildOutboxSupport(
       academics: getIt<AcademicsLocalDataSource>(),
       currentUser: getIt<CurrentUserContext>(),
+      outbox: OutboxDao(getIt<Database>()),
     ),
   );
+
+  registerEvaluationGestures(getIt);
 
   // ── Repositories ──
   getIt.registerLazySingleton<EvaluationSujetRepository>(

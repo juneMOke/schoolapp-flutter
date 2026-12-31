@@ -273,6 +273,7 @@ void registerAcademicsOffline(GetIt getIt) {
       localDataSource: getIt<AcademicsLocalDataSource>(),
       requiredAuth: requiredAuth,
       currentUser: getIt<CurrentUserContext>(),
+      outbox: OutboxDao(getIt<Database>()),
     ),
   );
 

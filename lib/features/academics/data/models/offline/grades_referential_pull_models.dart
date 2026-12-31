@@ -5,6 +5,7 @@
 // autres pulls académiques) : une entrée malformée est écartée sans annuler le
 // reste du bundle — la garde de clôture/plafonds en dépend.
 
+import 'package:school_app_flutter/core/helpers/json_fields.dart';
 import 'package:school_app_flutter/features/academics/data/models/offline/grades_referential_rows.dart';
 
 List<T> _lenientList<T>(dynamic raw, T Function(Map<String, dynamic>) parse) {
@@ -231,6 +232,10 @@ class GradesReferentialBundleDto {
   /// Vide d'un serveur d'avant les intitulés (V229).
   final List<GrilleDto> grilles;
 
+  /// Depuis quel jour de séance (`AAAA-MM-JJ`) l'évaluation est exigée au
+  /// journal ; nul = règle ancienne.
+  final String? journalEvaluationRequiredFrom;
+
   const GradesReferentialBundleDto({
     required this.branches,
     required this.ligneBaremes,
@@ -238,6 +243,7 @@ class GradesReferentialBundleDto {
     required this.periodes,
     required this.sousPeriodes,
     this.grilles = const [],
+    this.journalEvaluationRequiredFrom,
   });
 
   factory GradesReferentialBundleDto.fromJson(Map<String, dynamic> j) =>
@@ -248,5 +254,6 @@ class GradesReferentialBundleDto {
         periodes: _lenientList(j['periodes'], PeriodeDto.fromJson),
         sousPeriodes: _lenientList(j['sousPeriodes'], SousPeriodeDto.fromJson),
         grilles: _lenientList(j['grilles'], GrilleDto.fromJson),
+        journalEvaluationRequiredFrom: j.text('journalEvaluationRequiredFrom'),
       );
 }

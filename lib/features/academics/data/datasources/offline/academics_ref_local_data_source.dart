@@ -34,6 +34,7 @@ class AcademicsRefLocalDataSource {
   static const String periodeTable = 'ref_periode';
   static const String sousPeriodeTable = 'ref_sous_periode';
   static const String grilleTable = 'ref_grille';
+  static const String journalRuleTable = 'ref_journal_rule';
 
   Future<int> applyPulledCours(
     List<RefCoursRow> rows, {
@@ -146,6 +147,10 @@ class AcademicsRefLocalDataSource {
       ]) {
         batch.delete(table, where: 'owner_uid = ?', whereArgs: [owner]);
       }
+      batch.insert(journalRuleTable, {
+        'owner_uid': owner,
+        'evaluation_required_from': bundle.journalEvaluationRequiredFrom,
+      }, conflictAlgorithm: ConflictAlgorithm.replace);
       void insertAll(String table, Iterable<Map<String, Object?>> maps) {
         for (final map in maps) {
           batch.insert(table, {
@@ -226,6 +231,22 @@ class AcademicsRefLocalDataSource {
       [ownerKey(ownerUid)],
     );
     return rows.isNotEmpty;
+  }
+
+  /// Depuis quel jour de séance l'évaluation est exigée au journal
+  /// (`AAAA-MM-JJ`) ; `null` = règle ancienne, ou bundle pas encore reçu.
+  Future<String?> getJournalEvaluationRequiredFrom({
+    required String? ownerUid,
+  }) async {
+    final rows = await _db.query(
+      journalRuleTable,
+      where: 'owner_uid = ?',
+      whereArgs: [ownerKey(ownerUid)],
+      limit: 1,
+    );
+    return rows.isEmpty
+        ? null
+        : rows.single['evaluation_required_from'] as String?;
   }
 
   /// Branche par id (`null` si le bundle n'a pas encore cette branche).

@@ -424,6 +424,32 @@ Future<void> migrateTenantDatabase(
   if (upTo(218)) {
     await _repullSchoolCalendars(db);
   }
+  if (upTo(219)) {
+    await _coursesV2(db);
+  }
+}
+
+/// v219 — Cours v2 : brouillon, annonce et fiche modifiable d'une évaluation,
+/// motif d'une note corrigée, règle datée du journal. Rien à reprendre : tout
+/// ce qui existe est annoncé.
+Future<void> _coursesV2(DatabaseExecutor db) async {
+  await _createTables(db, const [refJournalRuleTable]);
+  const flag = 'INTEGER NOT NULL DEFAULT 0';
+  for (final (column, type) in const [
+    ('brouillon', flag),
+    ('annonce_le', 'INTEGER'),
+    ('source_evaluation_id', 'TEXT'),
+    ('variante', flag),
+    ('cadre_pending', 'TEXT'),
+    ('cadre_updated_at', 'INTEGER'),
+    ('cadre_rejection_code', 'TEXT'),
+    ('annonce_pending', 'TEXT'),
+    ('annonce_updated_at', 'INTEGER'),
+    ('annonce_rejection_code', 'TEXT'),
+  ]) {
+    await _addColumnIfTable(db, 'evaluation', column, type: type);
+  }
+  await _addColumnIfTable(db, 'note_evaluation', 'motif_correction');
 }
 
 /// v217 — Classes v2 : les mouvements d'un niveau, et ce que le membre et la
