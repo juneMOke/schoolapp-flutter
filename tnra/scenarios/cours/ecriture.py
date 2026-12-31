@@ -154,6 +154,7 @@ def corriger_publiee(a):
     a.toucher("Corriger", -1)
     montre(a, "Écrivez un motif")
     a.taper("Erreur de report", champ=len(a.champs()) - 1)
+    a.ne_voit_plus("Écrivez un motif")
     a.capture("cours-s10-motif")
     a.toucher("Corriger", -1)
     tout_parti(a)
