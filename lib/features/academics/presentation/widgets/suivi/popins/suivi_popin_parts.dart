@@ -13,8 +13,16 @@ class PopinPager extends StatelessWidget {
   final int count;
   final ValueChanged<int> onIndex;
   final String label;
-  final VoidCallback onOpen;
+
+  /// Nul : le geste est éteint.
+  final VoidCallback? onOpen;
   final IconData icon;
+
+  /// Le geste est en route.
+  final bool busy;
+
+  /// Un bouton avant l'ouverture (« Fermer ») ; aucun par défaut.
+  final Widget? secondary;
 
   /// `null` : « Précédent », « Suivant ».
   final String? previousTooltip;
@@ -28,6 +36,8 @@ class PopinPager extends StatelessWidget {
     required this.label,
     required this.onOpen,
     this.icon = Icons.assignment_outlined,
+    this.busy = false,
+    this.secondary,
     this.previousTooltip,
     this.nextTooltip,
   });
@@ -84,10 +94,20 @@ class PopinPager extends StatelessWidget {
           )
         else
           const SizedBox.shrink(),
-        KubaButton(label: label, icon: icon, onPressed: onOpen),
+        if (secondary case final secondary?)
+          Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
+            children: [secondary, _action],
+          )
+        else
+          _action,
       ],
     );
   }
+
+  Widget get _action =>
+      KubaButton(label: label, icon: icon, busy: busy, onPressed: onOpen);
 }
 
 /// L'encart crème en tête d'un aperçu : ce qui attend l'enseignant.

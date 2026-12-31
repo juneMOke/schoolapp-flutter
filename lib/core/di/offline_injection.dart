@@ -28,6 +28,7 @@ import 'package:school_app_flutter/core/di/offline_modules/results_dashboard_di.
 import 'package:school_app_flutter/core/di/offline_modules/school_calendar_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/cotes_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/communication_di.dart';
+import 'package:school_app_flutter/core/di/offline_modules/school_programmes_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/treasury_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/enrollment_finance_offline_di.dart';
 import 'package:school_app_flutter/core/database/database_key_service.dart';
@@ -390,6 +391,7 @@ void registerOfflineModules(GetIt getIt) {
   registerAttendanceJustifications(getIt); // Portail parent — justifications
   registerAcademicsOffline(getIt); // Notes / Cours (academics + schedule)
   registerCourseProgramme(getIt); // Programme de cours — après academics
+  registerSchoolProgrammes(getIt); // Orga pédagogique ▸ Programmes
   registerClassJournal(getIt); // Journal de classe — après le programme
   registerDocumentsOffline(getIt); // Éditique — cache de restitution (ADR-012)
   registerStudentPhoto(getIt); // Photo de l'élève — après l'inscription

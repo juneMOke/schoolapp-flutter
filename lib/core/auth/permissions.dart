@@ -258,6 +258,10 @@ enum Perm {
   // Le programme de cours : seul le professeur affecté au cours écrit ; la
   // direction le lit sous `academicsCourseRead`.
   academicsProgrammeWrite('academics.programme.write'),
+
+  // Fixer le programme de l'école (chapitres, ordre, leçons laissées de côté) :
+  // la direction et le conseiller pédagogique, en ligne.
+  academicsProgrammeManage('academics.programme.manage'),
   // Publier aux parents le sujet, le corrigé ou les notes d'une évaluation
   // (WhatsApp) : l'enseignant pour son cours ; `academics.publication.manage`
   // pour la direction, sur tout cours de l'école (sans garde de propriété).

@@ -2217,6 +2217,11 @@ class AppConstants {
   /// `date`), en ligne — la lecture de la direction.
   static const String academicsJournalEndpoint = '/api/v1/academics/journal';
 
+  /// Les programmes de l'école, réglés par la direction
+  /// (`academics.programme.manage`), en ligne.
+  static const String academicsProgrammesEndpoint =
+      '/api/v1/academics/programmes';
+
   /// **GET** = les enseignants de l'école, par nom (`teacher.read`).
   static const String teachersEndpoint = '/api/v1/teachers';
 

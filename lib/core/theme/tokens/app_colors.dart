@@ -1879,4 +1879,10 @@ class AppColors {
 
   /// L'encre secondaire posée sur l'or plein du bandeau.
   static const crsOnGoldMuted = Color(0xCC0F3347);
+
+  // Orga pédagogique ▸ Programmes
+  static const opgBand = Color(0xFFFBF5EF);
+  static const opgLocked = Color(0xFFF1F4F3);
+  static const opgLockedBadge = Color(0xFFE2E5E4);
+  static const opgOnBannerTrack = Color(0x38FAFAF7);
 }

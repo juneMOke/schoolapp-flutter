@@ -68,6 +68,9 @@ class ResultsGauge extends StatelessWidget {
   /// Un repère vertical (la moitié des points), en % de la largeur.
   final double? marker;
 
+  /// Le trait clair d'un bandeau sombre ; foncé par défaut.
+  final Color markerColor;
+
   /// Un dégradé, du clair au plein, dans le remplissage.
   final bool fade;
 
@@ -81,6 +84,7 @@ class ResultsGauge extends StatelessWidget {
     this.track = AppColors.rtbGaugeTrack,
     this.height = AppDimensions.rtbGauge,
     this.marker,
+    this.markerColor = AppColors.rtbGaugeMarker,
     this.fade = false,
     this.roundEnd = false,
   });
@@ -139,7 +143,7 @@ class ResultsGauge extends StatelessWidget {
                 child: Container(
                   width: AppDimensions.rtbGaugeMarker,
                   height: height + AppDimensions.rtbGaugeMarkerOverhang * 2,
-                  color: AppColors.rtbGaugeMarker,
+                  color: markerColor,
                 ),
               ),
             ),

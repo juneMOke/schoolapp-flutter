@@ -4196,4 +4196,20 @@ class AppDimensions {
   static const double crsJnColHour = 80.0;
   static const double crsJnColFill = 150.0;
   static const double crsJnColActions = 250.0;
+
+  // Orga pédagogique ▸ Programmes
+  static const double opgLeadMin = 220.0;
+  static const double opgColClass = 170.0;
+  static const double opgColClassCompact = 104.0;
+  static const double opgColActions = 176.0;
+  static const double opgColActionsCompact = 122.0;
+  static const double opgColEye = 64.0;
+  static const double opgSegments = 120.0;
+  static const double opgSegment = 7.0;
+  static const double opgCheck = 24.0;
+  static const double opgClassCard = 240.0;
+  static const double opgHandle = 32.0;
+  static const double opgViewTileMin = 84.0;
+  static const double opgOrderRowMin = 420.0;
+  static const double opgUntreatedRowMin = 760.0;
 }

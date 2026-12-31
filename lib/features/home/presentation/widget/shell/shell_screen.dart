@@ -29,6 +29,8 @@ import 'package:school_app_flutter/features/classes/presentation/distribution/pa
 import 'package:school_app_flutter/features/communication/presentation/pages/announcement_templates_page.dart';
 import 'package:school_app_flutter/features/communication/presentation/pages/announcements_page.dart';
 import 'package:school_app_flutter/features/configuration/presentation/pages/configuration_settings_page.dart';
+import 'package:school_app_flutter/features/school_programmes/presentation/cubit/school_programmes_cubit.dart';
+import 'package:school_app_flutter/features/school_programmes/presentation/pages/school_programmes_page.dart';
 import 'package:school_app_flutter/features/course_programme/presentation/pages/programme_coordinator_page.dart';
 import 'package:school_app_flutter/features/documents/presentation/pages/documents_feature_scope.dart';
 import 'package:school_app_flutter/features/documents/presentation/pages/documents_page.dart';
@@ -292,6 +294,11 @@ class ShellScreen extends StatelessWidget {
         return const CoursesFeatureScope(
           key: ValueKey(MenuConstants.courseProgrammeId),
           child: ProgrammeCoordinatorPage(),
+        );
+      case MenuConstants.schoolProgrammesId:
+        return BlocProvider<SchoolProgrammesCubit>(
+          create: (_) => GetIt.instance<SchoolProgrammesCubit>(),
+          child: const SchoolProgrammesPage(),
         );
       case MenuConstants.timetableId:
         return const ScheduleFeatureScope(child: TeacherTimetablePage());

@@ -71209,6 +71209,900 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'In progress'**
   String get journalStatusInProgress;
+
+  /// No description provided for @menuTeaching.
+  ///
+  /// In en, this message translates to:
+  /// **'Teaching setup'**
+  String get menuTeaching;
+
+  /// No description provided for @subMenuSchoolProgrammes.
+  ///
+  /// In en, this message translates to:
+  /// **'Syllabuses'**
+  String get subMenuSchoolProgrammes;
+
+  /// No description provided for @accueilModuleTeachingDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Each level\'s syllabuses: class progress, chapter order, lessons set aside.'**
+  String get accueilModuleTeachingDescription;
+
+  /// No description provided for @opgEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'One syllabus per subject and level'**
+  String get opgEyebrow;
+
+  /// No description provided for @opgTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Syllabuses'**
+  String get opgTitle;
+
+  /// No description provided for @opgClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 class} other{{count} classes}}'**
+  String opgClasses(int count);
+
+  /// No description provided for @opgBranches.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 subject} other{{count} subjects}}'**
+  String opgBranches(int count);
+
+  /// No description provided for @opgChapters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No chapters} =1{1 chapter} other{{count} chapters}}'**
+  String opgChapters(int count);
+
+  /// No description provided for @opgLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No lessons} =1{1 lesson} other{{count} lessons}}'**
+  String opgLessons(int count);
+
+  /// No description provided for @opgLevels.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get opgLevels;
+
+  /// No description provided for @opgViews.
+  ///
+  /// In en, this message translates to:
+  /// **'Syllabuses to show'**
+  String get opgViews;
+
+  /// No description provided for @opgAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All syllabuses'**
+  String get opgAll;
+
+  /// No description provided for @opgAllShort.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get opgAllShort;
+
+  /// No description provided for @opgLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Behind'**
+  String get opgLate;
+
+  /// No description provided for @opgLateDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'in at least one class'**
+  String get opgLateDetail;
+
+  /// No description provided for @opgUntreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons set aside'**
+  String get opgUntreated;
+
+  /// No description provided for @opgUntreatedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Set aside'**
+  String get opgUntreatedShort;
+
+  /// No description provided for @opgUntreatedDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'to review'**
+  String get opgUntreatedDetail;
+
+  /// No description provided for @opgListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{level} syllabuses'**
+  String opgListTitle(String level);
+
+  /// No description provided for @opgLateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Syllabuses behind, {level}'**
+  String opgLateTitle(String level);
+
+  /// No description provided for @opgListHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Share of the syllabus each class has covered. The mark shows where it should be.'**
+  String get opgListHint;
+
+  /// No description provided for @opgColProgramme.
+  ///
+  /// In en, this message translates to:
+  /// **'Syllabus'**
+  String get opgColProgramme;
+
+  /// No description provided for @opgColActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get opgColActions;
+
+  /// No description provided for @opgColChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter'**
+  String get opgColChapter;
+
+  /// No description provided for @opgUntreatedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 lesson set aside} other{{count} lessons set aside}}'**
+  String opgUntreatedCount(int count);
+
+  /// No description provided for @opgIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not started'**
+  String get opgIdle;
+
+  /// No description provided for @opgIdleLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Not started yet'**
+  String get opgIdleLong;
+
+  /// No description provided for @opgOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get opgOpen;
+
+  /// No description provided for @opgOpenProgramme.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the syllabus'**
+  String get opgOpenProgramme;
+
+  /// No description provided for @opgPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'View {name}'**
+  String opgPreview(String name);
+
+  /// No description provided for @opgNoLate.
+  ///
+  /// In en, this message translates to:
+  /// **'No class is behind at this level.'**
+  String get opgNoLate;
+
+  /// No description provided for @opgEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No syllabuses'**
+  String get opgEmptyTitle;
+
+  /// No description provided for @opgEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Syllabuses appear once the school has opened classes and chosen their subjects.'**
+  String get opgEmptyHint;
+
+  /// No description provided for @opgOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline. Syllabuses are read and changed online: what you see may be out of date.'**
+  String get opgOffline;
+
+  /// No description provided for @opgExpected.
+  ///
+  /// In en, this message translates to:
+  /// **'expected {percent}%'**
+  String opgExpected(int percent);
+
+  /// No description provided for @opgOnTime.
+  ///
+  /// In en, this message translates to:
+  /// **'On schedule'**
+  String get opgOnTime;
+
+  /// No description provided for @opgDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get opgDone;
+
+  /// No description provided for @opgOngoing.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get opgOngoing;
+
+  /// No description provided for @opgComing.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get opgComing;
+
+  /// No description provided for @opgOfLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {count, plural, =1{1 lesson} other{{count} lessons}}'**
+  String opgOfLessons(int done, int count);
+
+  /// No description provided for @opgClassesOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{level}, {count, plural, =1{class} other{classes}} {names}'**
+  String opgClassesOf(String level, int count, String names);
+
+  /// No description provided for @opgOrderChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Order changed on {date}'**
+  String opgOrderChanged(String date);
+
+  /// No description provided for @opgAddChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a chapter'**
+  String get opgAddChapter;
+
+  /// No description provided for @opgChangeOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the order'**
+  String get opgChangeOrder;
+
+  /// No description provided for @opgLessonAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson {rank} of {count}: {title}'**
+  String opgLessonAt(int rank, int count, String title);
+
+  /// No description provided for @opgFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Syllabus completed'**
+  String get opgFinished;
+
+  /// No description provided for @opgChaptersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapters'**
+  String get opgChaptersTitle;
+
+  /// No description provided for @opgChaptersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A chapter already started by a class keeps its place.'**
+  String get opgChaptersHint;
+
+  /// No description provided for @opgAllStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'All chapters have been started; the order can no longer change this year.'**
+  String get opgAllStarted;
+
+  /// No description provided for @opgNoChapterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No chapters'**
+  String get opgNoChapterTitle;
+
+  /// No description provided for @opgNoChapterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This course exists in {classes} but has no syllabus yet. Add its chapters and lessons.'**
+  String opgNoChapterHint(String classes);
+
+  /// No description provided for @opgNoChapterInPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'No chapters in this period.'**
+  String get opgNoChapterInPeriod;
+
+  /// No description provided for @opgNoPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'No period'**
+  String get opgNoPeriod;
+
+  /// No description provided for @opgLessonCodes.
+  ///
+  /// In en, this message translates to:
+  /// **'{lessons}, {first} to {last}'**
+  String opgLessonCodes(String lessons, String first, String last);
+
+  /// No description provided for @opgAddedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Added by {name}'**
+  String opgAddedBy(String name);
+
+  /// No description provided for @opgSetAside.
+  ///
+  /// In en, this message translates to:
+  /// **'{className}: {reason}'**
+  String opgSetAside(String className, String reason);
+
+  /// No description provided for @opgSetAsideBare.
+  ///
+  /// In en, this message translates to:
+  /// **'Set aside in {className}'**
+  String opgSetAsideBare(String className);
+
+  /// No description provided for @opgEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get opgEdit;
+
+  /// No description provided for @opgAdopt.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it a school chapter'**
+  String get opgAdopt;
+
+  /// No description provided for @opgAdoptHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Every class in the level will follow it. {name} keeps their preparation but can no longer change the title or lessons.'**
+  String opgAdoptHint(String name);
+
+  /// No description provided for @opgAdopted.
+  ///
+  /// In en, this message translates to:
+  /// **'School chapter'**
+  String get opgAdopted;
+
+  /// No description provided for @opgNewChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'New chapter'**
+  String get opgNewChapter;
+
+  /// No description provided for @opgEditChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the chapter'**
+  String get opgEditChapter;
+
+  /// No description provided for @opgTheChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'The chapter'**
+  String get opgTheChapter;
+
+  /// No description provided for @opgFieldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get opgFieldTitle;
+
+  /// No description provided for @opgFieldTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'E.g. Fractions'**
+  String get opgFieldTitleHint;
+
+  /// No description provided for @opgFieldBranch.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject'**
+  String get opgFieldBranch;
+
+  /// No description provided for @opgFieldPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get opgFieldPeriod;
+
+  /// No description provided for @opgPeriodLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Already started in {classes}: it keeps its period.'**
+  String opgPeriodLocked(String classes);
+
+  /// No description provided for @opgPeriodClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get opgPeriodClosed;
+
+  /// No description provided for @opgPeriodOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Over'**
+  String get opgPeriodOver;
+
+  /// No description provided for @opgItsLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'Its lessons'**
+  String get opgItsLessons;
+
+  /// No description provided for @opgLessonsField.
+  ///
+  /// In en, this message translates to:
+  /// **'One lesson per line'**
+  String get opgLessonsField;
+
+  /// No description provided for @opgLessonsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'E.g. Discover the idea\nPractise\nSolve a problem'**
+  String get opgLessonsHint;
+
+  /// No description provided for @opgLessonNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson {rank}'**
+  String opgLessonNumber(int rank);
+
+  /// No description provided for @opgLessonAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a lesson'**
+  String get opgLessonAdd;
+
+  /// No description provided for @opgLessonRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this lesson'**
+  String get opgLessonRemove;
+
+  /// No description provided for @opgLessonKept.
+  ///
+  /// In en, this message translates to:
+  /// **'A lesson a class has covered, started or set aside can no longer be removed.'**
+  String get opgLessonKept;
+
+  /// No description provided for @opgFormNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This chapter will be on the syllabus of {classes}. Each teacher will add their own course.'**
+  String opgFormNote(String classes);
+
+  /// No description provided for @opgAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get opgAdd;
+
+  /// No description provided for @opgSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get opgSave;
+
+  /// No description provided for @opgDeleteChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this chapter'**
+  String get opgDeleteChapter;
+
+  /// No description provided for @opgDeleteAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete “{title}”?'**
+  String opgDeleteAsk(String title);
+
+  /// No description provided for @opgDeleteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The chapter and its lessons leave the syllabus of every class in the level.'**
+  String get opgDeleteHint;
+
+  /// No description provided for @opgDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get opgDelete;
+
+  /// No description provided for @opgErrTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the chapter a title.'**
+  String get opgErrTitle;
+
+  /// No description provided for @opgErrDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'This chapter already exists.'**
+  String get opgErrDuplicate;
+
+  /// No description provided for @opgErrLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'Write at least one lesson.'**
+  String get opgErrLessons;
+
+  /// No description provided for @opgErrPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a period.'**
+  String get opgErrPeriod;
+
+  /// No description provided for @opgErrBranch.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a subject.'**
+  String get opgErrBranch;
+
+  /// No description provided for @opgErrLessonUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'One of the removed lessons has already been covered, started or set aside by a class.'**
+  String get opgErrLessonUsed;
+
+  /// No description provided for @opgErrChapterUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'An assessment covers this chapter: it cannot be deleted.'**
+  String get opgErrChapterUsed;
+
+  /// No description provided for @opgErrOfTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'This chapter belongs to a teacher: make it a school chapter first.'**
+  String get opgErrOfTeacher;
+
+  /// No description provided for @opgErrOutdated.
+  ///
+  /// In en, this message translates to:
+  /// **'The syllabus changed in the meantime. Here is the latest version; please redo your change.'**
+  String get opgErrOutdated;
+
+  /// No description provided for @opgErrOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Nothing was saved; please try again.'**
+  String get opgErrOffline;
+
+  /// No description provided for @opgErrForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is not allowed to change syllabuses.'**
+  String get opgErrForbidden;
+
+  /// No description provided for @opgErrServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server could not save. Try again in a moment.'**
+  String get opgErrServer;
+
+  /// No description provided for @opgChapterAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter added to the syllabus'**
+  String get opgChapterAdded;
+
+  /// No description provided for @opgChapterSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter saved'**
+  String get opgChapterSaved;
+
+  /// No description provided for @opgChapterDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter deleted'**
+  String get opgChapterDeleted;
+
+  /// No description provided for @opgOrderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Move a chapter with the arrows, or drag it. At the edge of a period it moves into the next one.'**
+  String get opgOrderHint;
+
+  /// No description provided for @opgUpOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {title} up'**
+  String opgUpOf(String title);
+
+  /// No description provided for @opgDownOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {title} down'**
+  String opgDownOf(String title);
+
+  /// No description provided for @opgStartedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Already started in {classes}'**
+  String opgStartedIn(String classes);
+
+  /// No description provided for @opgBeforeChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Before: chapter {rank}'**
+  String opgBeforeChapter(int rank);
+
+  /// No description provided for @opgBeforePeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Before: {period}'**
+  String opgBeforePeriod(String period);
+
+  /// No description provided for @opgMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No changes} =1{1 chapter moved} other{{count} chapters moved}}'**
+  String opgMoved(int count);
+
+  /// No description provided for @opgMovedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}: chapter {rank}, {period}'**
+  String opgMovedTo(String title, int rank, String period);
+
+  /// No description provided for @opgOrderAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the new order?'**
+  String get opgOrderAsk;
+
+  /// No description provided for @opgChapterFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter {rank}'**
+  String opgChapterFrom(int rank);
+
+  /// No description provided for @opgChapterTo.
+  ///
+  /// In en, this message translates to:
+  /// **'chapter {rank}'**
+  String opgChapterTo(int rank);
+
+  /// No description provided for @opgTeachersSee.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No teacher to notify yet.} =1{This teacher will see the change in My courses:} other{These teachers will see the change in My courses:}}'**
+  String opgTeachersSee(int count);
+
+  /// No description provided for @opgWord.
+  ///
+  /// In en, this message translates to:
+  /// **'A note for them, if needed'**
+  String get opgWord;
+
+  /// No description provided for @opgWordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'E.g. We are moving equations before the exam'**
+  String get opgWordHint;
+
+  /// No description provided for @opgOrderSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'New order saved, teachers notified'**
+  String get opgOrderSaved;
+
+  /// No description provided for @opgHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Order changes'**
+  String get opgHistory;
+
+  /// No description provided for @opgHistoryBy.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, {name}'**
+  String opgHistoryBy(String date, String name);
+
+  /// No description provided for @opgHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No order changes.'**
+  String get opgHistoryEmpty;
+
+  /// No description provided for @opgClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get opgClose;
+
+  /// No description provided for @opgUntreatedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons set aside, {level}'**
+  String opgUntreatedTitle(String level);
+
+  /// No description provided for @opgUntreatedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A teacher can set a lesson aside, giving a reason.'**
+  String get opgUntreatedHint;
+
+  /// No description provided for @opgUntreatedNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No lesson set aside at this level.'**
+  String get opgUntreatedNone;
+
+  /// No description provided for @opgWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'To review'**
+  String get opgWaiting;
+
+  /// No description provided for @opgSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Already reviewed'**
+  String get opgSeen;
+
+  /// No description provided for @opgWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'{subject}, chapter {rank}: {title}'**
+  String opgWhere(String subject, int rank, String title);
+
+  /// No description provided for @opgWhereBare.
+  ///
+  /// In en, this message translates to:
+  /// **'{subject}, {title}'**
+  String opgWhereBare(String subject, String title);
+
+  /// No description provided for @opgTeacherOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {date}'**
+  String opgTeacherOn(String name, String date);
+
+  /// No description provided for @opgAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get opgAccept;
+
+  /// No description provided for @opgRedo.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask to redo'**
+  String get opgRedo;
+
+  /// No description provided for @opgAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get opgAccepted;
+
+  /// No description provided for @opgRedoAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'Redo requested'**
+  String get opgRedoAsked;
+
+  /// No description provided for @opgRedoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask to redo this lesson'**
+  String get opgRedoTitle;
+
+  /// No description provided for @opgReasonBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason given by {name}: {reason}'**
+  String opgReasonBy(String name, String reason);
+
+  /// No description provided for @opgReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String opgReason(String reason);
+
+  /// No description provided for @opgMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your message'**
+  String get opgMessage;
+
+  /// No description provided for @opgMessageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'E.g. The equipment is available at the office'**
+  String get opgMessageHint;
+
+  /// No description provided for @opgRedoNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The teacher will see the request on the lesson. It leaves this list once they put it back on the syllabus.'**
+  String get opgRedoNote;
+
+  /// No description provided for @opgSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get opgSend;
+
+  /// No description provided for @opgReasonAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason accepted'**
+  String get opgReasonAccepted;
+
+  /// No description provided for @opgRequestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent to {name}'**
+  String opgRequestSent(String name);
+
+  /// No description provided for @opgRequestSentBare.
+  ///
+  /// In en, this message translates to:
+  /// **'Request saved'**
+  String get opgRequestSentBare;
+
+  /// No description provided for @opgPeriodBehind.
+  ///
+  /// In en, this message translates to:
+  /// **'A class is already further on'**
+  String get opgPeriodBehind;
+
+  /// No description provided for @opgPreviousChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous chapter'**
+  String get opgPreviousChapter;
+
+  /// No description provided for @opgNextChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Next chapter'**
+  String get opgNextChapter;
+
+  /// No description provided for @opgPreviousProgramme.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous syllabus'**
+  String get opgPreviousProgramme;
+
+  /// No description provided for @opgNextProgramme.
+  ///
+  /// In en, this message translates to:
+  /// **'Next syllabus'**
+  String get opgNextProgramme;
+
+  /// No description provided for @opgReadOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Try again once you are back online.'**
+  String get opgReadOffline;
+
+  /// No description provided for @opgReadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not respond. Try again in a moment.'**
+  String get opgReadFailed;
+
+  /// No description provided for @opgRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get opgRetry;
 }
 
 class _AppLocalizationsDelegate
