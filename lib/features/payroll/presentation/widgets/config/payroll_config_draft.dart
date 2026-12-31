@@ -5,6 +5,7 @@ import 'package:school_app_flutter/features/payroll/domain/entities/payments/pay
 import 'package:school_app_flutter/features/payroll/domain/entities/settings/payroll_settings_version.dart';
 import 'package:school_app_flutter/features/payroll/domain/services/payroll_settings_bounds.dart';
 import 'package:school_app_flutter/features/payroll/domain/services/settings/payroll_settings_diff.dart';
+import 'package:school_app_flutter/features/payroll/domain/services/settings/payroll_settings_merge.dart';
 import 'package:school_app_flutter/features/payroll/presentation/widgets/config/payroll_config_field.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_enums.dart';
 
@@ -39,15 +40,6 @@ class PayrollConfigDraft extends ChangeNotifier {
   }
 
   static const _place = 'payments.payslipPlace';
-
-  /// Les intitulés du modèle papier, tels que le serveur les sert à une école
-  /// qui n'en a posé aucun (`BulletinDePaieCorps`) : une donnée du bulletin,
-  /// pas un libellé de l'écran.
-  static const _paperSignatures = (
-    beneficiary: 'Le bénéficiaire',
-    director: 'Vu et approuvé par le DG',
-    cashier: 'Le caissier (la caissière)',
-  );
 
   static Map<String, _TextRule> _textRules(PayrollSettings settings) => {
     if (settings.payments.isServed)
@@ -237,7 +229,7 @@ class PayrollConfigDraft extends ChangeNotifier {
     final edited = _edited;
     _edited = saved;
     for (final change in mine) {
-      _edited = _carry(change.field, edited, _edited);
+      _edited = PayrollSettingsMerge.carry(change.field, edited, _edited);
     }
     _base = saved;
     for (final field in _controllers.keys) {
@@ -246,70 +238,6 @@ class PayrollConfigDraft extends ChangeNotifier {
       }
     }
     notifyListeners();
-  }
-
-  /// Reporte sur [to] le réglage [field] de [from] : seuls ceux qui ne se
-  /// tapent pas passent par ici.
-  static PayrollSettings _carry(
-    String field,
-    PayrollSettings from,
-    PayrollSettings to,
-  ) {
-    final p = from.payments;
-    PayrollSettings payments(PayrollPaymentSettings next) =>
-        to.copyWith(payments: next);
-    return switch (field) {
-      'absenceDeductionEnabled' => to.copyWith(
-        absenceDeductionEnabled: from.absenceDeductionEnabled,
-      ),
-      'legalDeductionsEnabled' => to.copyWith(
-        legalDeductionsEnabled: from.legalDeductionsEnabled,
-      ),
-      'childcareEnabled' => to.copyWith(
-        childcareEnabled: from.childcareEnabled,
-      ),
-      'salaryAdvancesEnabled' => to.copyWith(
-        salaryAdvancesEnabled: from.salaryAdvancesEnabled,
-      ),
-      'staffLoansEnabled' => to.copyWith(
-        staffLoansEnabled: from.staffLoansEnabled,
-      ),
-      'allowanceEligibleKinds' => to.copyWith(
-        allowanceEligibleKinds: from.allowanceEligibleKinds,
-      ),
-      'payments.defaultRoundingSteps' => payments(
-        to.payments.copyWith(defaultRoundingSteps: p.defaultRoundingSteps),
-      ),
-      'payments.circuitRequired' => payments(
-        to.payments.copyWith(circuitRequired: p.circuitRequired),
-      ),
-      'payments.declarationEnabled' => payments(
-        to.payments.copyWith(declarationEnabled: p.declarationEnabled),
-      ),
-      'payments.declarationProofRequired' => payments(
-        to.payments.copyWith(
-          declarationProofRequired: p.declarationProofRequired,
-        ),
-      ),
-      'payments.approvalMethods' => payments(
-        to.payments.copyWith(approvalMethods: p.approvalMethods),
-      ),
-      'payments.flagReasons' => payments(
-        to.payments.copyWith(flagReasons: p.flagReasons),
-      ),
-      'payments.arrearsOrder' => payments(
-        to.payments.copyWith(arrearsOrder: p.arrearsOrder),
-      ),
-      'payments.manualArrearNatures' => payments(
-        to.payments.copyWith(manualArrearNatures: p.manualArrearNatures),
-      ),
-      'payments.openingBalanceProofRequired' => payments(
-        to.payments.copyWith(
-          openingBalanceProofRequired: p.openingBalanceProofRequired,
-        ),
-      ),
-      _ => to,
-    };
   }
 
   /// « Annuler » : retour au barème en vigueur.
@@ -323,11 +251,13 @@ class PayrollConfigDraft extends ChangeNotifier {
   /// (façons de donner l'accord, motifs) n'ont pas de défaut ici : elles
   /// restent.
   void resetToDefaults([PayrollSettingsSection? section]) {
-    final defaults = _defaults();
+    final defaults = PayrollSettingsMerge.defaultsFor(_base);
     bool within(String field) =>
         section == null || PayrollSettingsDiff.sectionOf(field) == section;
     for (final field in PayrollSettingsDiff.flatten(_base).keys) {
-      if (within(field)) _edited = _carry(field, defaults, _edited);
+      if (within(field)) {
+        _edited = PayrollSettingsMerge.carry(field, defaults, _edited);
+      }
     }
     for (final field in _controllers.keys) {
       if (within(field.split('#').first)) {
@@ -335,49 +265,6 @@ class PayrollConfigDraft extends ChangeNotifier {
       }
     }
     notifyListeners();
-  }
-
-  /// Les défauts, pour les seules devises que l'école a réglées.
-  PayrollSettings _defaults() {
-    const defaults = PayrollSettings.defaults;
-    return _base.copyWith(
-      monthlyHoursDivisor: defaults.monthlyHoursDivisor,
-      overtimeMultiplierPermille: defaults.overtimeMultiplierPermille,
-      allowanceEligibleKinds: defaults.allowanceEligibleKinds,
-      absenceDeductionEnabled: defaults.absenceDeductionEnabled,
-      byCurrency: {
-        for (final MapEntry(key: currency, value: rule)
-            in _base.byCurrency.entries)
-          currency: defaults.byCurrency[currency] ?? rule,
-      },
-      cnssEmployerPermille: defaults.cnssEmployerPermille,
-      inppPermille: defaults.inppPermille,
-      onemPermille: defaults.onemPermille,
-      advanceMaxPercent: defaults.advanceMaxPercent,
-      loanMaxMonths: defaults.loanMaxMonths,
-      childcareEnabled: defaults.childcareEnabled,
-      legalDeductionsEnabled: defaults.legalDeductionsEnabled,
-      salaryAdvancesEnabled: defaults.salaryAdvancesEnabled,
-      staffLoansEnabled: defaults.staffLoansEnabled,
-      signatures: _paperSignatures,
-      payments: _base.payments.copyWith(
-        defaultSharePercent: defaults.payments.defaultSharePercent,
-        defaultRoundingSteps: {
-          ..._base.payments.defaultRoundingSteps,
-          ...defaults.payments.defaultRoundingSteps,
-        },
-        declarationEnabled: false,
-        declarationLimits: const {},
-        declarationProofRequired: false,
-        circuitRequired: false,
-        arrearsOrder: defaults.payments.arrearsOrder,
-        manualArrearNatures: defaults.payments.manualArrearNatures,
-        manualArrearMaxMonths: defaults.payments.manualArrearMaxMonths,
-        manualArrearDeclarationLimits: const {},
-        openingBalanceProofRequired: false,
-        payslipPlace: () => null,
-      ),
-    );
   }
 
   void _fill(PayrollSettings settings) {
