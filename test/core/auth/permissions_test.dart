@@ -57,6 +57,7 @@ void main() {
     Perm.hrPayRead: 'hr.pay.read',
     Perm.hrPayWrite: 'hr.pay.write',
     Perm.hrPayManage: 'hr.pay.manage',
+    Perm.hrPayDeclare: 'hr.pay.declare',
     Perm.hrDocumentRead: 'hr.document.read',
     Perm.hrDocumentWrite: 'hr.document.write',
     Perm.hrAttendanceRead: 'hr.attendance.read',
@@ -121,7 +122,7 @@ void main() {
   };
 
   test(
-    'le catalogue compte 104 permissions (v1.8 du catalogue serveur + RH + programme + publication + désactivation + réouverture + trésorerie)',
+    'le catalogue compte 105 permissions (v1.8 du catalogue serveur + RH + programme + publication + désactivation + réouverture + trésorerie)',
     () {
       // 48 → 49 : `attendance.amend` sépare corriger un appel d'un jour révolu de
       // le prendre. Un ajout, pas un renommage — aucune ligne de
@@ -230,9 +231,10 @@ void main() {
       // comptabilité et direction), `boutique.stock.adjust` et
       // `boutique.sale.cancel` (direction) — Boutique v2, contrat §5.
       // ⚠️ Déclarées avant que le serveur ne les sème.
+      // 104 → 105 : `hr.pay.declare`, déclarer un paiement (Paie v2).
       // 103 → 104 : `classroom.assign`, répartir et transférer les élèves
       // (Classes v2 ; secrétariat, préfet des études, direction).
-      expect(Perm.values, hasLength(104));
+      expect(Perm.values, hasLength(105));
     },
   );
 

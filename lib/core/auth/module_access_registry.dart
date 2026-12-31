@@ -256,6 +256,12 @@ const ModuleAccess kPayrollWriteAccess = ModuleAccess([Perm.hrPayWrite]);
 /// repli sur elle : valider n'est pas préparer.
 const ModuleAccess kPayrollManageAccess = ModuleAccess([Perm.hrPayManage]);
 
+/// Déclarer un paiement ou un arriéré déjà autorisé hors de l'application, y
+/// joindre une preuve, annuler sa déclaration signalée (`hr.pay.declare`,
+/// Paie v2). Ni repli sur [kPayrollWriteAccess], ni conjonction : préparer
+/// n'est pas s'autoriser soi-même.
+const ModuleAccess kPayrollDeclareAccess = ModuleAccess([Perm.hrPayDeclare]);
+
 /// Retirer une dépense du registre, ou la restaurer
 /// (`POST /sync/expenses/{id}/deletion`). Retirer n'est pas saisir : une école
 /// peut confier l'un sans l'autre.
