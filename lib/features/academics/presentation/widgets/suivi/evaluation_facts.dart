@@ -151,10 +151,7 @@ class EvaluationFacts extends StatelessWidget {
     final semester = period == null
         ? null
         : course.semesterOf(period.id, exam: period.isExam);
-    final chapters = [
-      for (final c in course.detail.chapitresDisponibles)
-        if (eval.chapitreIds.contains(c.id)) c.titre,
-    ];
+    final chapters = course.chapterTitlesOf(eval);
     final facts = [
       (
         l10n.crsEvFactScale,

@@ -431,8 +431,10 @@ class _EteeloColumnTableRowState extends State<EteeloColumnTableRow> {
                       width: AppDimensions.rowFocusRing,
                     ),
                   )
+                // Vide plutôt que nul : une couche qui va et vient au survol
+                // remonterait les cellules, et l'appui en cours se perdrait.
                 : accent == null
-                ? null
+                ? const BoxDecoration()
                 : BoxDecoration(
                     border: Border(
                       left: BorderSide(

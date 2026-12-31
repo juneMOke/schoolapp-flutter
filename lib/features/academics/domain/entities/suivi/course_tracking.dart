@@ -182,6 +182,12 @@ class CourseTracking extends Equatable {
       other.semesters.map((s) => s.id).join() ==
           semesters.map((s) => s.id).join();
 
+  /// Les chapitres au programme d'une évaluation, dans l'ordre du cours.
+  List<String> chapterTitlesOf(TrackedEvaluation eval) => [
+    for (final c in detail.chapitresDisponibles)
+      if (eval.chapitreIds.contains(c.id)) c.titre,
+  ];
+
   int todoOn(DateTime today) =>
       evaluations.where((e) => e.isTodoOn(today)).length;
 

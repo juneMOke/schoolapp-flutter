@@ -238,8 +238,9 @@ class _JournalSeancePopinState extends State<JournalSeancePopin>
         toneIndex: line.classRank,
         size: AppDimensions.crsTileHero,
       ),
+      // Sans leçon, le titre dit déjà le cours : le surtitre dit la page.
       overtitle: !_writing
-          ? course
+          ? (JournalTexts.lesson(line) == null ? l10n.crsJnTitle : course)
           : draft != null
           ? l10n.crsJnEditTitle
           : due

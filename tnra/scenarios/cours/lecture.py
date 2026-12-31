@@ -61,3 +61,11 @@ def sans_cours(a):
     ouvrir(a, EVALUATIONS, "Aucun cours pour le moment")
     ouvrir(a, JOURNAL, "Aucun cours pour le moment")
     ouvrir(a, EDT, "Emploi du temps")
+
+
+@scenario("S2 Toucher une séance de l'emploi du temps ouvre son journal", "timetable", "enseignant", ordre=2)
+def seance_vers_journal(a):
+    ouvrir(a, EDT, "Emploi du temps", vue="day", jour="TUE")
+    a.toucher("Géographie")
+    a.attendre(lambda: a.adresse().startswith(JOURNAL) and "seance=" in a.adresse(), "le journal de la séance")
+    montre(a, "Géographie, 7ème Année")

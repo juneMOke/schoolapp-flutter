@@ -20,6 +20,9 @@ class SubjectPanel extends StatefulWidget {
   final EvaluationSujet sujet;
   final double maxPoints;
 
+  /// Les chapitres choisis : le programme tant que le sujet n'en écrit pas.
+  final List<String> chapters;
+
   /// Nuls : le compte ne peut pas écrire.
   final VoidCallback? onEdit;
   final VoidCallback? onGive;
@@ -28,6 +31,7 @@ class SubjectPanel extends StatefulWidget {
     super.key,
     required this.sujet,
     required this.maxPoints,
+    required this.chapters,
     required this.onEdit,
     required this.onGive,
   });
@@ -120,6 +124,9 @@ class _SubjectPanelState extends State<SubjectPanel> {
   Widget _cadre(AppLocalizations l10n) {
     final cadre = widget.sujet.cadre;
     final duree = cadre.dureeMinutes;
+    final programme = cadre.programme.isEmpty
+        ? widget.chapters
+        : cadre.programme;
     return Container(
       padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: const BoxDecoration(
@@ -136,9 +143,7 @@ class _SubjectPanelState extends State<SubjectPanel> {
           ),
           (
             l10n.crsEvFactProgramme,
-            cadre.programme.isEmpty
-                ? l10n.crsEvNoProgramme
-                : cadre.programme.join(', '),
+            programme.isEmpty ? l10n.crsEvNoProgramme : programme.join(', '),
           ),
           if (cadre.consignes case final consignes?)
             (l10n.sujetConsignesLabel, consignes),

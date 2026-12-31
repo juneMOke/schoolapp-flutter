@@ -125,16 +125,48 @@ def parent(a, eleve):
     tuteur = a.base(f"select parent_id from student_parent where student_id = '{eleve}' limit 1")
     outils().base("insert into parent_magic_link (id, token_hash, parent_id, issued_at, expires_at) values (gen_random_uuid(), "
                   f"encode(sha256(convert_to('{jeton}', 'UTF8')), 'hex'), '{tuteur}', now(), now() + interval '1 hour')")
-    r = urllib.request.Request(outils().API + "/parent/auth/session", json.dumps({"token": jeton}).encode(),
-                               headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(r, timeout=30) as rep:
-        temoin = rep.headers["Set-Cookie"].split(";")[0]
+    temoins = {}
+
+    def demander(suite, corps=None):
+        """Comme le navigateur du parent : les témoins gardés, et celui du CSRF redit en en-tête."""
+        entetes = {"Content-Type": "application/json", "Cookie": "; ".join(f"{n}={v}" for n, v in temoins.items())}
+        entetes |= {"X-XSRF-TOKEN": v for n, v in temoins.items() if "XSRF" in n.upper() or "CSRF" in n.upper()}
+        r = urllib.request.Request(f"{outils().API}/parent/{suite}", json.dumps(corps).encode() if corps else None, headers=entetes)
+        try:
+            rep = urllib.request.urlopen(r, timeout=30)
+        except urllib.error.HTTPError as e:
+            rep = e
+        with rep:
+            for t in rep.headers.get_all("Set-Cookie") or []:
+                nom, valeur = t.split(";")[0].split("=", 1)
+                temoins[nom] = valeur
+            return rep.status, rep.read()
+
+    demander("auth/me")
+    code, corps = demander("auth/session", {"token": jeton})
+    a.verifie(code < 300, f"Portail parent fermé : {code} {corps[:200]}")
 
     def lire(suite):
-        q = urllib.request.Request(f"{outils().API}/parent/children/{eleve}/{suite}", headers={"Cookie": temoin})
-        with urllib.request.urlopen(q, timeout=30) as rep:
-            return json.loads(rep.read())
+        code, corps = demander(f"children/{eleve}/{suite}")
+        a.verifie(code == 200, f"Portail parent, {suite} : {code} {corps[:200]}")
+        return json.loads(corps)
     return lire
+
+
+def dater(a, ancienne, jour, place=0):
+    """Choisit un jour dans le calendrier. `ancienne` : ce que montre le champ, « jj/mm/aaaa » s'il est vide."""
+    a.toucher(ancienne, place)
+    a.voit("OK")
+    a.taper(jour) if a.champs() else None
+    a.toucher("OK", -1)
+    a.ne_voit_plus("OK")
+
+
+def continuer(a, *etapes):
+    """« Continuer » jusqu'à la vérification ; chaque étape se reconnaît à sa question."""
+    for etape in etapes or ("Qu'est-ce qui est au programme ?", "Quelles questions ?", "Tout est juste ?"):
+        a.toucher("Continuer")
+        montre(a, etape)
 
 
 def pause(secondes=1.0):

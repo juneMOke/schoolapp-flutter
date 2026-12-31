@@ -390,6 +390,7 @@ class _EvaluationViewState extends State<_EvaluationView>
   ) {
     final sujet = detail.sujet;
     final draft = subject;
+    final chapters = _page.item.course.chapterTitlesOf(_page.item.eval);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: AppSpacing.lg,
@@ -404,16 +405,14 @@ class _EvaluationViewState extends State<_EvaluationView>
         if (draft != null)
           SubjectEditor(
             draft: draft,
-            chapters: [
-              for (final c in _page.item.course.detail.chapitresDisponibles)
-                if (evaluation.chapitreIds.contains(c.id)) c.titre,
-            ],
+            chapters: chapters,
             maxLocked: detail.progress.maxLocked,
           )
         else
           SubjectPanel(
             sujet: sujet,
             maxPoints: evaluation.maxPoints,
+            chapters: chapters,
             onEdit: canWrite ? () => _write(sujet) : null,
             onGive:
                 canWrite &&

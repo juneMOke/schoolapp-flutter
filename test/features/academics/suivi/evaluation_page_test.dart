@@ -488,6 +488,13 @@ void main() {
     });
   });
 
+  testWidgets('le sujet montre le chapitre choisi à la création', (
+    tester,
+  ) async {
+    await open(tester, host('e5', step: EvaluationStep.sujet));
+    expect(find.text('Non précisé'), findsNothing);
+  });
+
   testWidgets('date et barème : la fiche part, le sujet intact reste', (
     tester,
   ) async {
