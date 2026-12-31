@@ -1317,7 +1317,11 @@ class AppConstants {
   // v219 (2026-12-31) : Cours v2 — brouillon, annonce et fiche modifiable d'une
   // évaluation, motif d'une note corrigée, `ref_journal_rule`. Les
   // évaluations se re-tirent (un brouillon reçu par la v1). Palier d'école.
-  static const int offlineDbSchemaVersion = 219;
+  //
+  // v220 (2026-12-31) : programme de cours — les chapitres rédigés et les
+  // ressources que le serveur refusait (casse des types) repartent, avec les
+  // séances du journal refusées à cause d'eux. Palier d'école.
+  static const int offlineDbSchemaVersion = 220;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.

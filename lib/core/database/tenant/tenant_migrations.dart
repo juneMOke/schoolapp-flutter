@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:school_app_flutter/core/database/schema/classroom_attendance_offline_schema.dart';
 import 'package:school_app_flutter/core/database/schema/treasury_snapshots_schema.dart';
 import 'package:school_app_flutter/core/database/schema/boutique_offline_schema.dart';
@@ -426,6 +428,9 @@ Future<void> migrateTenantDatabase(
   }
   if (upTo(219)) {
     await _coursesV2(db);
+  }
+  if (upTo(220)) {
+    await _resendRefusedProgramme(db);
   }
 }
 
