@@ -127,7 +127,9 @@ class SaisieDraftController extends ChangeNotifier {
 
   int get errorCount => _order.where(hasErrorFor).length;
 
-  bool get dirty => _order.any(isDirtyFor);
+  /// Une frappe refusée (« 7,3 ») vaut « en attente » pour la base, mais elle
+  /// se perdrait tout autant.
+  bool get dirty => _order.any((id) => isDirtyFor(id) || hasErrorFor(id));
 
   /// Lignes modifiées ET enregistrables (sans erreur), à envoyer au `save()`.
   List<String> get savableDirtyIds =>

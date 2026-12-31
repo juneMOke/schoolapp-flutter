@@ -48,8 +48,11 @@ class EvaluationActions extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final stage = eval.stageOn(gestures.today);
     final main = _mainAction(context, l10n, stage);
+    // Le sujet en rédaction porte la durée, le barème et le programme : les
+    // changer ailleurs serait défait par son enregistrement.
     final editable =
         canWrite &&
+        !writing &&
         !eval.isLocked &&
         stage != EvaluationStage.refused &&
         (stage == EvaluationStage.draft || eval.daysFrom(gestures.today) >= 0);

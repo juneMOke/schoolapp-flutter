@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:school_app_flutter/core/components/popins/kuba_button.dart';
 import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -80,6 +81,7 @@ class _JournalSeanceEditorState extends State<JournalSeanceEditor> {
 
   void _add(JournalField field, String suggestion) {
     final text = JournalSuggestions.add(_texts[field]!.text, suggestion);
+    if (text.length > JournalFields.maxLength) return;
     _texts[field]!.value = TextEditingValue(
       text: text,
       selection: TextSelection.collapsed(offset: text.length),
@@ -254,6 +256,9 @@ class _JournalSeanceEditorState extends State<JournalSeanceEditor> {
           minLines: 1,
           maxLines: 6,
           keyboardType: EteeloTextInputType.multiline,
+          inputFormatters: [
+            LengthLimitingTextInputFormatter(JournalFields.maxLength),
+          ],
           onChanged: (v) => _write(field, v),
         ),
         if (suggestions.isNotEmpty)

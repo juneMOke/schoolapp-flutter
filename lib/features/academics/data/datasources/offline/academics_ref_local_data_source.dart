@@ -233,6 +233,17 @@ class AcademicsRefLocalDataSource {
     return rows.isNotEmpty;
   }
 
+  /// Une version d'avant v219 a rangé le bundle sans la règle du journal, avec
+  /// un ETag qui la compte déjà : le tirage la relit en entier.
+  Future<bool> lacksJournalRule({required String? ownerUid}) async =>
+      (await _db.query(
+        journalRuleTable,
+        columns: ['owner_uid'],
+        where: 'owner_uid = ?',
+        whereArgs: [ownerKey(ownerUid)],
+        limit: 1,
+      )).isEmpty;
+
   /// Depuis quel jour de séance l'évaluation est exigée au journal
   /// (`AAAA-MM-JJ`) ; `null` = règle ancienne, ou bundle pas encore reçu.
   Future<String?> getJournalEvaluationRequiredFrom({

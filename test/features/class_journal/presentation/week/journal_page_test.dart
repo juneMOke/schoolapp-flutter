@@ -299,4 +299,51 @@ void main() {
       await leave(tester);
     });
   }
+
+  testWidgets('écrite ailleurs, fenêtre ouverte : la séance s\'affiche', (
+    tester,
+  ) async {
+    await open(tester);
+    cubit.openSeance(idOf(k7B, slot(4)), window: JournalWindowMode.write);
+    await settle(tester);
+    expect(find.text('Écrire librement'), findsOneWidget);
+
+    bench.write(
+      k7B,
+      JournalWeekBench.wednesday,
+      slot(4),
+      JournalWeekBench.written,
+      at: bench.instant,
+    );
+    await cubit.refresh();
+    await settle(tester);
+    expect(find.text('Écrire librement'), findsNothing);
+    expect(find.text('Fractions : addition et soustraction'), findsWidgets);
+
+    // Une version plus récente encore remplace l'éditeur au repos.
+    bench.write(
+      k7B,
+      JournalWeekBench.wednesday,
+      slot(4),
+      JournalWeekBench.written.copyWith(contenu: 'Repris au téléphone'),
+      at: bench.instant.add(const Duration(minutes: 1)),
+    );
+    await cubit.refresh();
+    await settle(tester);
+    expect(find.text('Repris au téléphone'), findsWidgets);
+    expect(bench.journal.saved, isEmpty);
+    await leave(tester);
+  });
+
+  testWidgets('4 000 caractères au plus par rubrique', (tester) async {
+    await open(tester);
+    cubit.openSeance(idOf(k7B, slot(4)), window: JournalWindowMode.write);
+    await settle(tester);
+    await tap(tester, find.text('Écrire librement'));
+    await tester.enterText(find.byType(EditableText).at(1), 'a' * 4100);
+    await tester.pump(AppMotion.autosaveDebounce);
+    await settle(tester);
+    expect(bench.journal.saved.last.fields.contenu, hasLength(4000));
+    await leave(tester);
+  });
 }

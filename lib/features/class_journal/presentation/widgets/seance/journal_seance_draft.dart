@@ -16,6 +16,7 @@ class JournalSeanceDraft extends ChangeNotifier {
   /// Ce que la tablette a déjà, ou s'apprête à avoir.
   (JournalFields, String?) _sent;
   Timer? _timer;
+  int _writes = 0;
 
   JournalSeanceDraft({
     required Future<bool> Function(JournalFields fields, String? chapitreId)
@@ -31,6 +32,10 @@ class JournalSeanceDraft extends ChangeNotifier {
   String? get chapitreId => _chapitreId;
 
   bool get isDirty => _sent != (_fields, _chapitreId);
+
+  /// Rien à écrire, rien en route : une version venue d'ailleurs peut
+  /// remplacer celle-ci.
+  bool get isSettled => !isDirty && _writes == 0;
 
   void update({JournalFields? fields, String? Function()? chapitreId}) {
     _fields = fields ?? _fields;
@@ -49,7 +54,9 @@ class JournalSeanceDraft extends ChangeNotifier {
     final before = _sent;
     final sending = (_fields, _chapitreId);
     _sent = sending;
+    _writes++;
     final saved = await _save(sending.$1, sending.$2);
+    _writes--;
     if (!saved && _sent == sending) _sent = before;
   }
 

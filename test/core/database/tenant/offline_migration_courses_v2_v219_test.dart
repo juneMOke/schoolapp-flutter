@@ -47,6 +47,18 @@ void main() {
       'statut': 'NOTEE',
     });
 
+    await db.execute(
+      'CREATE TABLE sync_meta (resource TEXT PRIMARY KEY, cursor TEXT, '
+      'synced_at INTEGER)',
+    );
+    for (final r in ['academics_evaluations:c', 'academics_notes:c']) {
+      await db.insert('sync_meta', {
+        'resource': r,
+        'cursor': 'x',
+        'synced_at': 1,
+      });
+    }
+
     await migrateTenantDatabase(db, 218);
     await migrateTenantDatabase(db, 218);
 
@@ -58,5 +70,8 @@ void main() {
     expect(note['points_obtenus'], 7.25);
     expect(note['motif_correction'], isNull);
     expect(await db.query('ref_journal_rule'), isEmpty);
+    // Un brouillon reçu par la v1 redescend ; les notes, non.
+    final meta = await db.query('sync_meta', orderBy: 'resource');
+    expect([for (final m in meta) m['cursor']], [null, 'x']);
   });
 }

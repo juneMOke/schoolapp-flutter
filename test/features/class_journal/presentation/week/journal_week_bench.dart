@@ -78,6 +78,7 @@ class MemoryJournal extends Fake implements JournalRepository {
       chapitreId: chapitreId,
       fields: fields,
       syncState: RecordSyncState.pending,
+      clientUpdatedAt: DateTime.utc(2026, 10, 14, 10, 0, saved.length),
     );
     entries[entry.id] = entry;
     saved.add(entry);
@@ -159,7 +160,13 @@ class JournalWeekBench {
         JournalSeanceKey(coursId: cours, date: date, timeSlotId: slot),
       );
 
-  void write(String cours, DateTime date, String slot, JournalFields fields) {
+  void write(
+    String cours,
+    DateTime date,
+    String slot,
+    JournalFields fields, {
+    DateTime? at,
+  }) {
     final key = JournalSeanceKey(coursId: cours, date: date, timeSlotId: slot);
     journal.entries[JournalIds.entryId(key)] = entryOf(
       id: JournalIds.entryId(key),
@@ -168,6 +175,7 @@ class JournalWeekBench {
       slot: slot,
       chapitreId: chapters[cours]!.$1,
       fields: fields,
+      clientUpdatedAt: at,
     );
   }
 

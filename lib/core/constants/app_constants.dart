@@ -1315,8 +1315,8 @@ class AppConstants {
   // suppression d'un brouillon. Palier d'école.
   //
   // v219 (2026-12-31) : Cours v2 — brouillon, annonce et fiche modifiable d'une
-  // évaluation, motif d'une note corrigée, `ref_journal_rule`. Aucune reprise.
-  // Palier d'école.
+  // évaluation, motif d'une note corrigée, `ref_journal_rule`. Les
+  // évaluations se re-tirent (un brouillon reçu par la v1). Palier d'école.
   static const int offlineDbSchemaVersion = 219;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier

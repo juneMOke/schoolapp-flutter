@@ -152,7 +152,13 @@ class _EvaluationViewState extends State<_EvaluationView>
     if (before == evaluation) return;
     context.read<EvalDetailBloc>().add(EvalDetailRequested(evaluation.id));
     _readPublication();
-    if (before.maxPoints != evaluation.maxPoints) loadMarks();
+    // Une note refusée à l'envoi : le suivi ne la compte plus, la grille
+    // l'apprend.
+    final refused =
+        !marks.dirty &&
+        !marksSaving &&
+        before.marks.entered > evaluation.marks.entered;
+    if (before.maxPoints != evaluation.maxPoints || refused) loadMarks();
   }
 
   @override

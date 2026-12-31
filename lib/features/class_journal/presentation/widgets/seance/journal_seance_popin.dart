@@ -37,6 +37,9 @@ class _JournalSeancePopinState extends State<JournalSeancePopin>
     with WidgetsBindingObserver {
   late JournalWeekState _state = _cubit.state;
   JournalSeanceDraft? _draft;
+
+  /// L'heure de la version que [_draft] prolonge.
+  DateTime? _known;
   bool _pristine = false;
   bool _starting = false;
   bool _startFailed = false;
@@ -78,14 +81,21 @@ class _JournalSeancePopinState extends State<JournalSeancePopin>
     if (fields == null && line.isBlank) return;
     final key = line.keyOn(_state.selected);
     final cubit = _cubit;
+    _known = line.entry?.clientUpdatedAt;
     _draft = JournalSeanceDraft(
       fields: fields ?? line.entry!.fields,
       chapitreId: fields == null ? line.entry!.chapitreId : chapitreId,
-      save: (fields, chapitreId) async => (await cubit.save(
-        key,
-        fields: fields,
-        chapitreId: chapitreId,
-      )).isRight(),
+      save: (fields, chapitreId) async {
+        final saved = await cubit.save(
+          key,
+          fields: fields,
+          chapitreId: chapitreId,
+        );
+        return saved.fold((_) => false, (entry) {
+          _known = entry.clientUpdatedAt;
+          return true;
+        });
+      },
     );
   }
 
@@ -93,6 +103,19 @@ class _JournalSeancePopinState extends State<JournalSeancePopin>
     _draft?.dispose();
     _draft = null;
     _pristine = false;
+  }
+
+  /// La séance écrite sur un autre appareil arrive fenêtre ouverte : elle
+  /// remplace ce qui est affiché, tant que rien n'est en cours de saisie.
+  void _adopt() {
+    if (_starting || !_writing) return;
+    final draft = _draft;
+    if (draft == null) return _openDraft();
+    final at = _state.seance?.entry?.clientUpdatedAt;
+    if (!draft.isSettled || at == null) return;
+    if (_known case final known? when !at.isAfter(known)) return;
+    _closeDraft();
+    _openDraft();
   }
 
   void _follow(BuildContext context, JournalWeekState next) {
@@ -119,6 +142,7 @@ class _JournalSeancePopinState extends State<JournalSeancePopin>
         _openDraft();
       } else {
         _state = next;
+        _adopt();
       }
     });
   }
@@ -141,6 +165,9 @@ class _JournalSeancePopinState extends State<JournalSeancePopin>
     if (!mounted || _state.seanceId != id) return;
     setState(() {
       _starting = false;
+      // Écrite ailleurs pendant la lecture du chapitre : elle s'ouvre telle
+      // quelle.
+      if (!_state.seance!.isBlank) return _openDraft();
       _startFailed = fields == null;
       if (fields == null) return;
       _pristine = start is JournalStartChapter;
@@ -181,7 +208,7 @@ class _JournalSeancePopinState extends State<JournalSeancePopin>
     // Ce qui attendait encore part d'abord : le vide a le dernier mot.
     await _draft?.flush();
     if (!mounted) return;
-    setState(_closeDraft);
+    // La séance vide referme la saisie ([_adopt]) ; un échec la laisse.
     await _cubit.save(
       line.keyOn(_state.selected),
       fields: JournalFields.empty,

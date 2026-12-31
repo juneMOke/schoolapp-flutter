@@ -1,3 +1,7 @@
+import 'package:school_app_flutter/features/academics/presentation/pages/evaluations_page.dart';
+import 'package:school_app_flutter/l10n/app_localizations.dart';
+import 'package:school_app_flutter/core/theme/app_theme.dart';
+import 'package:go_router/go_router.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:dartz/dartz.dart' show Left, Right, unit;
 import 'package:flutter/material.dart';
@@ -200,6 +204,8 @@ void main() {
 
   tearDown(() => GetIt.instance.reset());
 
+  late EvaluationTools shared;
+
   Widget host(
     String id, {
     EvaluationStep? step,
@@ -260,6 +266,7 @@ void main() {
         return () => onSent = null;
       },
     );
+    shared = tools;
     return MultiBlocProvider(
       providers: [
         BlocProvider<AuthBloc>.value(value: auth),
@@ -364,6 +371,65 @@ void main() {
       final reasons = {for (final r in saved) r.studentId: r.motifCorrection};
       // L'élève noté pour la première fois n'est pas une correction.
       expect(reasons, {'s0': 'Erreur de report', 's1': null});
+    });
+
+    testWidgets('Précédent du navigateur demande avant de perdre une saisie', (
+      tester,
+    ) async {
+      final auth = _Auth();
+      when(() => auth.state).thenReturn(
+        const AuthState(
+          status: AuthStatus.authenticated,
+          permissions: ['academics.grade.read', 'academics.grade.write'],
+        ),
+      );
+      host('e3');
+      final router = GoRouter(
+        initialLocation: '/ev?cours=k7a&evaluation=e3&etape=notes',
+        routes: [
+          GoRoute(
+            path: '/ev',
+            builder: (_, _) => MultiBlocProvider(
+              providers: [
+                BlocProvider<AuthBloc>.value(value: auth),
+                BlocProvider<EvaluationsCubit>.value(value: cubit),
+              ],
+              child: EvaluationsPage(tools: shared),
+            ),
+          ),
+        ],
+      );
+      addTearDown(router.dispose);
+      String? shown() => router.state.uri.queryParameters['evaluation'];
+      tester.view
+        ..physicalSize = const Size(1440, 900)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        MaterialApp.router(
+          theme: AppTheme.light,
+          locale: const Locale('fr'),
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          routerConfig: router,
+        ),
+      );
+      await settle(tester);
+      await tester.enterText(field(0), '9');
+      await tester.pump();
+
+      router.go('/ev?cours=k7a');
+      await settle(tester);
+      expect(find.byType(MarkField), findsWidgets);
+      await tap(tester, find.text('Continuer la saisie'));
+      expect(shown(), 'e3');
+      expect(tester.widget<TextField>(field(0)).controller!.text, '9');
+
+      router.go('/ev?cours=k7a');
+      await settle(tester);
+      await tap(tester, find.text('Abandonner'));
+      expect(find.byType(MarkField), findsNothing);
+      expect(shown(), isNull);
     });
 
     testWidgets('changer d’étape garde la saisie', (tester) async {

@@ -430,8 +430,8 @@ Future<void> migrateTenantDatabase(
 }
 
 /// v219 — Cours v2 : brouillon, annonce et fiche modifiable d'une évaluation,
-/// motif d'une note corrigée, règle datée du journal. Rien à reprendre : tout
-/// ce qui existe est annoncé.
+/// motif d'une note corrigée, règle datée du journal. Une version antérieure a
+/// pu recevoir un brouillon sans le savoir : les évaluations se re-tirent.
 Future<void> _coursesV2(DatabaseExecutor db) async {
   await _createTables(db, const [refJournalRuleTable]);
   const flag = 'INTEGER NOT NULL DEFAULT 0';
@@ -450,6 +450,15 @@ Future<void> _coursesV2(DatabaseExecutor db) async {
     await _addColumnIfTable(db, 'evaluation', column, type: type);
   }
   await _addColumnIfTable(db, 'note_evaluation', 'motif_correction');
+  final hasMeta = await db.rawQuery(
+    "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'sync_meta'",
+  );
+  if (hasMeta.isNotEmpty) {
+    await db.execute(
+      'UPDATE sync_meta SET cursor = NULL '
+      "WHERE resource LIKE 'academics\\_evaluations%' ESCAPE '\\'",
+    );
+  }
 }
 
 /// v217 — Classes v2 : les mouvements d'un niveau, et ce que le membre et la

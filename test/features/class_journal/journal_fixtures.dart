@@ -58,6 +58,7 @@ JournalEntry entryOf({
   String? chapitreId,
   JournalFields fields = const JournalFields(objectif: 'O', contenu: 'C'),
   RecordSyncState syncState = RecordSyncState.synced,
+  DateTime? clientUpdatedAt,
 }) => JournalEntry(
   id: id ?? '$coursId|${date.toIso8601String()}|$slot',
   coursId: coursId,
@@ -66,4 +67,5 @@ JournalEntry entryOf({
   chapitreId: chapitreId,
   fields: fields,
   syncState: syncState,
+  clientUpdatedAt: clientUpdatedAt,
 );

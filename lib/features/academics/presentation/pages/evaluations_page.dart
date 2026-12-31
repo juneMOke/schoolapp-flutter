@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/navigation/location_query.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -80,6 +81,38 @@ class _EvaluationsPageState extends State<EvaluationsPage> {
     );
   }
 
+  /// L'adresse a changé (Précédent, un lien). Celle qui referme l'évaluation
+  /// ouverte pose d'abord la question d'une saisie en cours ; refusée,
+  /// l'adresse revient.
+  Future<void> _onLocation(
+    EvaluationsCubit cubit,
+    Map<String, String?> values,
+  ) async {
+    final open = cubit.state.evaluationId;
+    if (open != null && values[EvaluationsPage.evaluationParam] != open) {
+      final leave = RouteExitGuard.mayLeave(context);
+      final left = leave is bool ? leave : await leave;
+      if (!mounted) return;
+      if (!left) {
+        final router = LocationQuery.ownedBy(context);
+        if (router != null) LocationQuery.write(router, _params(cubit.state));
+        return;
+      }
+    }
+    _follow(cubit, values);
+  }
+
+  static Map<String, String?> _params(EvaluationsState state) => {
+    EvaluationsPage.listParam: state.list == EvaluationsList.courses
+        ? null
+        : state.list.name,
+    EvaluationsPage.courseParam: state.courseId,
+    EvaluationsPage.periodParam: state.periodIsExam ? null : state.periodId,
+    EvaluationsPage.examParam: state.periodIsExam ? state.periodId : null,
+    EvaluationsPage.evaluationParam: state.evaluationId,
+    EvaluationsPage.stepParam: state.step?.name,
+  };
+
   /// Un cran en arrière : l'évaluation, puis le cours. Une saisie en cours
   /// pose d'abord sa question.
   Future<void> _back(EvaluationsCubit cubit) async {
@@ -136,17 +169,8 @@ class _EvaluationsPageState extends State<EvaluationsPage> {
     final cubit = context.read<EvaluationsCubit>();
     final open = state.evaluation;
     return LocationParamsSync(
-      current: {
-        EvaluationsPage.listParam: state.list == EvaluationsList.courses
-            ? null
-            : state.list.name,
-        EvaluationsPage.courseParam: state.courseId,
-        EvaluationsPage.periodParam: state.periodIsExam ? null : state.periodId,
-        EvaluationsPage.examParam: state.periodIsExam ? state.periodId : null,
-        EvaluationsPage.evaluationParam: state.evaluationId,
-        EvaluationsPage.stepParam: state.step?.name,
-      },
-      onLocation: (values) => _follow(cubit, values),
+      current: _params(state),
+      onLocation: (values) => unawaited(_onLocation(cubit, values)),
       child: ScreenBackScope(
         canPop: state.courseId == null && state.evaluationId == null,
         onBack: () => _back(cubit),
