@@ -11,7 +11,9 @@ import 'package:school_app_flutter/features/auth/presentation/bloc/auth_bloc.dar
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_event.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_state.dart';
 import 'package:school_app_flutter/features/schedule/data/timetable/class_calendar_reader.dart';
+import 'package:school_app_flutter/features/class_journal/domain/entities/journal_seance_key.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/time_slot.dart';
+import 'package:school_app_flutter/features/schedule/presentation/teacher/widgets/teacher_timetable_board.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/timetable/class_timetable_view.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/timetable_cell.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/timetable_row.dart';
@@ -253,6 +255,37 @@ void main() {
       }
     });
   }
+
+  testWidgets('toucher une séance ouvre son journal, à sa date', (
+    tester,
+  ) async {
+    page(_ready);
+    final opened = <JournalSeanceKey>[];
+    await CaptureBench.pump(
+      tester,
+      Material(
+        child: SingleChildScrollView(
+          child: TeacherTimetableBoard(
+            state: _ready,
+            cubit: cubit,
+            mode: ScheduleViewMode.week,
+            clock: () => DateTime.utc(2026, 6, 10, 9, 30),
+            onOpenSeance: opened.add,
+          ),
+        ),
+      ),
+      size: const Size(1440, 900),
+    );
+    // Mercredi, troisième heure : la seule 7e A de cette ligne.
+    await tester.tap(find.text('7e CTEB A').at(2));
+    expect(opened, hasLength(1));
+    final seance = opened.single;
+    expect(seance.coursId, 'k7a');
+    final day = Weekday.values[seance.date.weekday - 1];
+    final slot = int.parse(seance.timeSlotId.substring(1));
+    expect(_plan[slot]![day], '7a');
+    await close(tester);
+  });
 
   testWidgets('la journée au téléphone, la semaine au-delà', (tester) async {
     await CaptureBench.pump(tester, page(_ready), size: const Size(360, 740));

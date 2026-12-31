@@ -190,7 +190,7 @@ class _TeacherTimetablePageState extends State<TeacherTimetablePage> {
             cubit: cubit,
             mode: mode,
             clock: widget.clock,
-            onOpenDay: CoursNavigation.journalOpener(context),
+            onOpenSeance: CoursNavigation.journalOpener(context),
           ),
         },
       ],

@@ -5,6 +5,8 @@ import 'package:school_app_flutter/core/auth/module_access_registry.dart';
 import 'package:school_app_flutter/core/constants/menu_constants.dart';
 import 'package:school_app_flutter/core/navigation/location_query.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
+import 'package:school_app_flutter/features/class_journal/domain/entities/journal_seance_key.dart';
+import 'package:school_app_flutter/features/class_journal/domain/services/journal_ids.dart';
 import 'package:school_app_flutter/features/home/presentation/bloc/navigation_bloc.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/services/calendar_days.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -14,6 +16,7 @@ import 'package:school_app_flutter/router/app_routes_names.dart';
 /// menu. L'adresse dit ce que l'arrivée montre.
 abstract final class CoursNavigation {
   static const dayParam = 'jour';
+  static const seanceParam = 'seance';
   static const courseParam = 'cours';
   static const evaluationParam = 'evaluation';
 
@@ -37,14 +40,17 @@ abstract final class CoursNavigation {
           {courseParam: coursId, evaluationParam: evaluationId},
         );
 
-  /// Le journal ouvert sur un jour ; `null` si le compte n'y a pas accès.
-  static ValueChanged<DateTime>? journalOpener(BuildContext context) {
+  /// Le journal ouvert sur une séance ; `null` si le compte n'y a pas accès.
+  static ValueChanged<JournalSeanceKey>? journalOpener(BuildContext context) {
     if (!_canOpen(context, MenuConstants.classJournalId)) return null;
-    return (day) => _open(
+    return (seance) => _open(
       context,
       MenuConstants.classJournalId,
       AppLocalizations.of(context)!.subMenuClassJournal,
-      {dayParam: CalendarDays.format(day)},
+      {
+        dayParam: CalendarDays.format(seance.date),
+        seanceParam: JournalIds.entryId(seance),
+      },
     );
   }
 

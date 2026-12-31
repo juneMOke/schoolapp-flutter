@@ -41,7 +41,7 @@ class JournalPage extends StatefulWidget {
 
   static const dayParam = CoursNavigation.dayParam;
   static const viewParam = 'vue';
-  static const seanceParam = 'seance';
+  static const seanceParam = CoursNavigation.seanceParam;
 
   @override
   State<JournalPage> createState() => _JournalPageState();

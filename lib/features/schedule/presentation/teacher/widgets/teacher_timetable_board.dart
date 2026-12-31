@@ -6,6 +6,7 @@ import 'package:school_app_flutter/core/components/motion/et_rise_in.dart';
 import 'package:school_app_flutter/core/helpers/school_time.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_empty_result.dart';
+import 'package:school_app_flutter/features/class_journal/domain/entities/journal_seance_key.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/timetable_cell.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/weekday.dart';
 import 'package:school_app_flutter/features/schedule/presentation/helpers/schedule_class_palette.dart';
@@ -27,8 +28,8 @@ class TeacherTimetableBoard extends StatefulWidget {
   final ScheduleViewMode mode;
   final DateTime Function() clock;
 
-  /// Ouvre le journal d'un jour ; `null` : les séances ne s'ouvrent pas.
-  final ValueChanged<DateTime>? onOpenDay;
+  /// Ouvre le journal d'une séance ; `null` : les séances ne s'ouvrent pas.
+  final ValueChanged<JournalSeanceKey>? onOpenSeance;
 
   const TeacherTimetableBoard({
     super.key,
@@ -36,7 +37,7 @@ class TeacherTimetableBoard extends StatefulWidget {
     required this.cubit,
     required this.mode,
     required this.clock,
-    required this.onOpenDay,
+    required this.onOpenSeance,
   });
 
   @override
@@ -78,12 +79,19 @@ class _TeacherTimetableBoardState extends State<TeacherTimetableBoard> {
   }
 
   void Function(TimetableCell)? _opener(TeacherWeek week) {
-    final open = widget.onOpenDay;
+    final open = widget.onOpenSeance;
     if (open == null) return null;
     return (cell) {
-      for (final day in week.timetable.days) {
-        if (week.sessionsOn(day).any((c) => c.sessionId == cell.sessionId)) {
-          return open(week.dateOf(day));
+      for (final row in week.timetable.rows) {
+        for (final MapEntry(key: day, value: here) in row.cells.entries) {
+          if (here?.sessionId != cell.sessionId) continue;
+          return open(
+            JournalSeanceKey(
+              coursId: cell.coursId,
+              date: week.dateOf(day),
+              timeSlotId: row.timeSlot.id,
+            ),
+          );
         }
       }
     };
