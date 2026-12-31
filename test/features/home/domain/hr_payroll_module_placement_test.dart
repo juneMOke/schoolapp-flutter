@@ -14,6 +14,7 @@ void main() {
   final tousDroits = Perm.values.map((p) => p.wire).toList();
   const sousModules = [
     MenuConstants.hrPayrollDashboardId,
+    MenuConstants.hrPayrollPaymentsId,
     MenuConstants.hrPayrollId,
     MenuConstants.hrPayrollRecordsId,
     MenuConstants.hrPayrollAdvancesId,
@@ -22,6 +23,7 @@ void main() {
   ];
   const routes = [
     AppRoutesNames.hrPayrollDashboard,
+    AppRoutesNames.hrPayrollPayments,
     AppRoutesNames.hrPayroll,
     AppRoutesNames.hrPayrollRecords,
     AppRoutesNames.hrPayrollAdvances,
@@ -35,7 +37,7 @@ void main() {
   ).map((menu) => menu.id).toList();
 
   test(
-    'un menu propre : tableau de bord, paie, dossiers, avances et prêts, arriérés, '
+    'un menu propre : tableau de bord, paiements, paie, dossiers, avances et prêts, arriérés, '
     'configuration',
     () {
       final module = MenuFactory.createMenuItems(
@@ -47,6 +49,7 @@ void main() {
       expect(module.subMenus.map((sub) => sub.id), sousModules);
       expect(module.subMenus.map((sub) => sub.title), [
         'Tableau de bord',
+        'Paiements',
         'Paie',
         'Dossiers salariés',
         'Avances & prêts',

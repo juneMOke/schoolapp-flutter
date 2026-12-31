@@ -6,8 +6,8 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/helpers/pointer_target.dart';
 
-/// Les rôles d'un bouton de popin.
-enum KubaButtonTone { primary, secondary, danger, outline, caution }
+/// Les rôles d'un bouton de popin. [gold] : passer à l'étape suivante.
+enum KubaButtonTone { primary, secondary, danger, outline, caution, gold }
 
 /// Le bouton pilule de la maquette : terre cuite, bleu, rouge, contour, ou
 /// contour ocre pour un geste à peser. [busy] :
@@ -62,11 +62,13 @@ class KubaButton extends StatelessWidget {
       KubaButtonTone.primary => AppColors.terreCuite,
       KubaButtonTone.secondary => AppColors.bleuArdoise,
       KubaButtonTone.danger => AppColors.finCollectLateInk,
+      KubaButtonTone.gold => AppColors.orDoux,
       KubaButtonTone.outline ||
       KubaButtonTone.caution => AppColors.surfaceRaised,
     };
     final ink = switch (tone) {
-      KubaButtonTone.outline => AppColors.financeInk,
+      KubaButtonTone.outline ||
+      KubaButtonTone.gold => AppColors.financeInk,
       KubaButtonTone.caution => AppColors.boutiqueActesOchre,
       _ => AppColors.textOnDark,
     };

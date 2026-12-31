@@ -19,6 +19,7 @@ import 'package:school_app_flutter/features/expense/register_v2/domain/expense_c
 import 'package:school_app_flutter/features/payroll/domain/entities/payments/payroll_payment.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payments/payroll_payment_book.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payments/payroll_payment_drafts.dart';
+import 'package:school_app_flutter/features/payroll/domain/entities/payments/payroll_payment_settings.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_enums.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_snapshot.dart';
 import 'package:school_app_flutter/features/payroll/domain/repositories/payroll_payment_documents.dart';
@@ -41,6 +42,7 @@ import 'package:school_app_flutter/features/staff/domain/entities/staff_member.d
 
 import '../../../../helpers/capture_bench.dart';
 import '../../domain/payments/payment_builders.dart';
+import '../../payroll_builders.dart';
 
 class MockPayments extends Mock implements PayrollPaymentRepository {}
 
@@ -91,7 +93,11 @@ const _people = [
 PayrollSnapshot demoSnapshot({
   List<PayrollDisbursementOf> paid = const [],
   Map<String, PayrollStatus> months = const {aug: PayrollStatus.validated},
+  PayrollPaymentSettings settings = PayrollPaymentSettings.defaults,
+  bool withContracts = false,
 }) => snapshotOf(
+  settings: settings,
+  schoolYears: const [(start: '2025-09-01', end: '2027-07-02')],
   members: [
     for (final (id, last, middle, first, job, _) in _people)
       StaffMember(
@@ -105,7 +111,10 @@ PayrollSnapshot demoSnapshot({
         staffNumber: 'ETL-AG-00${id.substring(2)}8',
       ),
   ],
-  contracts: {for (final p in _people) p.$1: <StaffContract>[]},
+  contracts: {
+    for (final p in _people)
+      p.$1: <StaffContract>[if (withContracts) contract(p.$1, amount: p.$6)],
+  },
   months: months,
   nets: {for (final p in _people) p.$1: p.$6},
   disbursements: [
@@ -254,6 +263,13 @@ class PaymentsBench {
       const PayrollGestureInput(PayrollPaymentGestureKind.submit),
     );
     registerFallbackValue(paymentOf('fallback'));
+    registerFallbackValue(
+      const PayrollPaymentDraft(
+        kind: PayrollPaymentKind.salaries,
+        currency: 'USD',
+        lines: [],
+      ),
+    );
     registerFallbackValue(
       const PayrollPaymentPayoutDraft(
         paymentId: '',

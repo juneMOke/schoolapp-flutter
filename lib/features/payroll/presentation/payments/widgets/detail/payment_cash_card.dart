@@ -126,15 +126,23 @@ class PaymentCashCard extends StatelessWidget {
         color: AppColors.bleuArdoise,
       ),
       const SizedBox(width: AppSpacing.xs),
-      Text(
-        '${PayrollLabels.mode(l10n, mode)} ',
-        style: AppTypography.bodySmall.copyWith(color: AppColors.textSecondary),
-      ),
-      Text(
-        amount,
-        style: AppTypography.labelLarge.copyWith(
-          color: AppColors.financeInk,
-          fontWeight: FontWeight.w700,
+      Flexible(
+        child: Text.rich(
+          TextSpan(
+            text: '${PayrollLabels.mode(l10n, mode)} ',
+            style: AppTypography.bodySmall.copyWith(
+              color: AppColors.textSecondary,
+            ),
+            children: [
+              TextSpan(
+                text: amount,
+                style: AppTypography.labelLarge.copyWith(
+                  color: AppColors.financeInk,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     ],

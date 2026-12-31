@@ -23,6 +23,7 @@ import 'package:school_app_flutter/features/payroll/presentation/bloc/payroll_no
 import 'package:school_app_flutter/features/payroll/presentation/helpers/payroll_labels.dart';
 import 'package:school_app_flutter/features/payroll/presentation/helpers/payroll_local_write.dart';
 import 'package:school_app_flutter/features/payroll/presentation/payments/actions/payment_actions.dart';
+import 'package:school_app_flutter/features/payroll/presentation/payments/assistants/payment_assistants.dart';
 import 'package:school_app_flutter/features/payroll/presentation/payments/bloc/payroll_payments_cubit.dart';
 import 'package:school_app_flutter/features/payroll/presentation/payments/helpers/payroll_payment_labels.dart';
 import 'package:school_app_flutter/features/payroll/presentation/payments/helpers/payroll_payments_address.dart';
@@ -167,16 +168,18 @@ class _PayrollPaymentsScreenState extends State<PayrollPaymentsScreen> {
           builder: (context, state) => LocationParamsSync(
             current: PayrollPaymentsAddress.toParams(state),
             onLocation: _applyLocation,
-            child: PageRefreshScope(
-              onRefresh: _refresh,
-              child: AppPageBackground(
-                // Ouvrir un paiement commence en haut de page (I4).
-                key: ValueKey(state.openId),
-                width: PageContentWidth.wide,
-                topPadding: ExpenseLayout.pageTop(context),
-                child: LayoutBuilder(
-                  builder: (context, box) =>
-                      _body(context, state, box.maxWidth, online: online),
+            child: PaymentAssistants(
+              child: PageRefreshScope(
+                onRefresh: _refresh,
+                child: AppPageBackground(
+                  // Ouvrir un paiement commence en haut de page (I4).
+                  key: ValueKey(state.openId),
+                  width: PageContentWidth.wide,
+                  topPadding: ExpenseLayout.pageTop(context),
+                  child: LayoutBuilder(
+                    builder: (context, box) =>
+                        _body(context, state, box.maxWidth, online: online),
+                  ),
                 ),
               ),
             ),

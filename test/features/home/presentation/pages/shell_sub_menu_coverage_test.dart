@@ -106,6 +106,7 @@ const Map<String, String> _constants = {
   'communicationTemplatesId': 'communication-modeles',
   'hrPayrollDashboardId': 'paie-tableau-de-bord',
   'hrPayrollId': 'paie',
+  'hrPayrollPaymentsId': 'paie-paiements',
   'hrPayrollRecordsId': 'paie-dossiers',
   'hrPayrollAdvancesId': 'paie-avances',
   'hrPayrollArrearsId': 'paie-arrieres',
