@@ -1,5 +1,6 @@
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_day_sources.dart';
 import 'package:school_app_flutter/features/class_journal/domain/services/journal_chapter_refs.dart';
+import 'package:school_app_flutter/features/class_journal/domain/services/journal_prefill.dart';
 import 'package:school_app_flutter/features/school_programmes/domain/entities/programme_detail.dart';
 import 'package:school_app_flutter/features/teacher_courses/domain/entities/teacher_course.dart';
 
@@ -27,7 +28,7 @@ abstract final class JournalProgrammes {
           for (final l in chapter.lessons)
             JournalLessonRef(
               id: l.id,
-              title: l.title,
+              title: JournalPrefill.plain(l.title),
               goal: l.goal,
               settled: switch (l.of(cours.classroomId).progress) {
                 LessonProgress.done || LessonProgress.untreated => true,

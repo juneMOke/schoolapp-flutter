@@ -312,10 +312,10 @@ void main() {
   ];
   for (final (name, size, scale) in formats) {
     testWidgets('tient en $name', (tester) async {
-      bench.lessons = lessonsOf7B;
+      bench.lessons = {...lessonsOf7B, k7A: lessonsOf7B[k7B]!};
       bench.entryOn(
-        k7B,
-        slot(4),
+        k7A,
+        slot(3),
         lesson: const JournalLesson('l2', done: true),
       );
       await open(tester, size: size, scale: scale);

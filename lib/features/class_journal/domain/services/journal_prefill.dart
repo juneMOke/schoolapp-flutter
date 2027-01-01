@@ -25,14 +25,14 @@ abstract final class JournalPrefill {
         .firstOrNull;
     return current.copyWith(
       objectif: _fit(lesson?.goal ?? objectif?.texte ?? ''),
-      contenu: _fit(lesson == null ? chapitre.titre : _plain(lesson.title)),
+      contenu: _fit(lesson == null ? chapitre.titre : plain(lesson.title)),
       strategie: _fit(chapitre.strategies.join(', ')),
       ressources: _fit(chapitre.ressources.map((r) => r.nom).join(' ; ')),
     );
   }
 
   /// Une fraction s'écrit `[[1/2]]` dans une leçon, « 1/2 » dans le journal.
-  static String _plain(String text) =>
+  static String plain(String text) =>
       text.replaceAll('[[', '').replaceAll(']]', '');
 
   static String _fit(String text) => text.length <= JournalFields.maxLength
