@@ -76307,6 +76307,78 @@ abstract class AppLocalizations {
   /// **'Offline. Teachers\' journals are read online: what you see may be out of date.'**
   String get tjnOffline;
 
+  /// No description provided for @crsRvManagement.
+  ///
+  /// In en, this message translates to:
+  /// **'The management'**
+  String get crsRvManagement;
+
+  /// No description provided for @crsRvSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed off by {name}, on {date}'**
+  String crsRvSigned(String name, String date);
+
+  /// No description provided for @crsRvReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{{name}, on {date}: 1 lesson to fill in.} other{{name}, on {date}: {n} lessons to fill in.}}'**
+  String crsRvReminder(String name, String date, int n);
+
+  /// No description provided for @crsRvFill.
+  ///
+  /// In en, this message translates to:
+  /// **'Go there'**
+  String get crsRvFill;
+
+  /// No description provided for @crsRvUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'The management made a remark on your journal of {day}.'**
+  String crsRvUnread(String day);
+
+  /// No description provided for @crsRvUnreadSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'remark to read'**
+  String get crsRvUnreadSpoken;
+
+  /// No description provided for @crsRvRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get crsRvRead;
+
+  /// No description provided for @crsRvAnswerAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer again'**
+  String get crsRvAnswerAgain;
+
+  /// No description provided for @crsRvReplySent.
+  ///
+  /// In en, this message translates to:
+  /// **'sent'**
+  String get crsRvReplySent;
+
+  /// No description provided for @crsRvReplyKept.
+  ///
+  /// In en, this message translates to:
+  /// **'kept, sent when the network is back'**
+  String get crsRvReplyKept;
+
+  /// No description provided for @crsRvReplyRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'refused by the server'**
+  String get crsRvReplyRefused;
+
+  /// No description provided for @tjnSubjectsMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{list} and {n} more'**
+  String tjnSubjectsMore(String list, int n);
+
   /// No description provided for @tjnErrNotOver.
   ///
   /// In en, this message translates to:

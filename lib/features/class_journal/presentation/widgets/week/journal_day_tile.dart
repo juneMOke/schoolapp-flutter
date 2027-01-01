@@ -19,6 +19,9 @@ class JournalDayTile extends StatelessWidget {
   final bool closed;
   final bool selected;
   final bool narrow;
+
+  /// Une remarque de la direction attend d'être lue.
+  final bool unread;
   final VoidCallback onTap;
 
   const JournalDayTile({
@@ -28,6 +31,7 @@ class JournalDayTile extends StatelessWidget {
     required this.selected,
     required this.narrow,
     required this.onTap,
+    this.unread = false,
   });
 
   bool get _off => day.isEmpty || closed && day.filledCount == 0;
@@ -52,7 +56,10 @@ class JournalDayTile extends StatelessWidget {
       selected: selected,
       dashed: _off,
       onTap: onTap,
-      semantics: _late ? l10n.crsJnDayLate(label) : label,
+      semantics: [
+        _late ? l10n.crsJnDayLate(label) : label,
+        if (unread) l10n.crsRvUnreadSpoken,
+      ].join(', '),
       builder: (context, ink, muted) =>
           narrow ? _narrow(l10n, ink, muted) : _wide(l10n, ink, muted, total),
     );
@@ -77,7 +84,19 @@ class JournalDayTile extends StatelessWidget {
       ),
       SizedBox(
         height: AppDimensions.crsJnTileGauge,
-        child: _off ? null : _gauge(ink),
+        child: unread
+            ? DecoratedBox(
+                decoration: BoxDecoration(
+                  color: selected ? ink : AppColors.crsJnLateOnDark,
+                  shape: BoxShape.circle,
+                ),
+                child: const SizedBox.square(
+                  dimension: AppDimensions.crsJnTileGauge,
+                ),
+              )
+            : _off
+            ? null
+            : _gauge(ink),
       ),
     ],
   );
@@ -101,7 +120,13 @@ class JournalDayTile extends StatelessWidget {
                   style: AppTypography.titleSmall.copyWith(color: ink),
                 ),
               ),
-              if (day.isComplete || _late)
+              if (unread)
+                Icon(
+                  Icons.mark_chat_unread_outlined,
+                  size: AppDimensions.crsMetaIcon,
+                  color: selected ? ink : AppColors.crsJnLateOnDark,
+                )
+              else if (day.isComplete || _late)
                 Icon(
                   day.isComplete
                       ? Icons.check_rounded

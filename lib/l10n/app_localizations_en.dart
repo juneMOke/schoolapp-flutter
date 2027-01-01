@@ -51843,6 +51843,56 @@ class AppLocalizationsEn extends AppLocalizations {
       'Offline. Teachers\' journals are read online: what you see may be out of date.';
 
   @override
+  String get crsRvManagement => 'The management';
+
+  @override
+  String crsRvSigned(String name, String date) {
+    return 'Signed off by $name, on $date';
+  }
+
+  @override
+  String crsRvReminder(String name, String date, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$name, on $date: $n lessons to fill in.',
+      one: '$name, on $date: 1 lesson to fill in.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crsRvFill => 'Go there';
+
+  @override
+  String crsRvUnread(String day) {
+    return 'The management made a remark on your journal of $day.';
+  }
+
+  @override
+  String get crsRvUnreadSpoken => 'remark to read';
+
+  @override
+  String get crsRvRead => 'Read';
+
+  @override
+  String get crsRvAnswerAgain => 'Answer again';
+
+  @override
+  String get crsRvReplySent => 'sent';
+
+  @override
+  String get crsRvReplyKept => 'kept, sent when the network is back';
+
+  @override
+  String get crsRvReplyRefused => 'refused by the server';
+
+  @override
+  String tjnSubjectsMore(String list, int n) {
+    return '$list and $n more';
+  }
+
+  @override
   String get tjnErrNotOver => 'Wait until the day is over to sign it off.';
 
   @override

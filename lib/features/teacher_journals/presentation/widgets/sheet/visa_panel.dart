@@ -1,18 +1,17 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/cards/eteelo_dashed_border.dart';
 import 'package:school_app_flutter/core/components/popins/kuba_button.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/features/teacher_journals/domain/entities/teacher_journal_sheet.dart';
 import 'package:school_app_flutter/features/teacher_journals/domain/entities/teacher_journals_week.dart';
 import 'package:school_app_flutter/features/teacher_journals/presentation/helpers/teacher_journal_labels.dart';
+import 'package:school_app_flutter/features/teacher_journals/presentation/widgets/sheet/visa_stamp.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Le visa de la journée : à poser, posé, ou trop tôt.
@@ -121,13 +120,18 @@ class _VisaPanelState extends State<VisaPanel> {
               Row(
                 spacing: AppSpacing.lg,
                 children: [
-                  _stamp(signed),
+                  VisaStamp(signed: signed),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       spacing: AppSpacing.xs,
                       children: [
-                        Text(title, style: AppTypography.serifDialogTitle),
+                        Text(
+                          title,
+                          style: AppTypography.serifDialogTitle.copyWith(
+                            color: AppColors.textPrimary,
+                          ),
+                        ),
                         Text(
                           hint,
                           style: AppTypography.bodyMedium.copyWith(
@@ -149,31 +153,6 @@ class _VisaPanelState extends State<VisaPanel> {
       },
     );
   }
-
-  Widget _stamp(bool signed) => ExcludeSemantics(
-    child: CustomPaint(
-      foregroundPainter: signed
-          ? null
-          : const DashedRRectPainter(
-              color: AppColors.textMuted,
-              borderRadius: AppRadius.brPill,
-            ),
-      child: Container(
-        width: AppDimensions.crsTileHero,
-        height: AppDimensions.crsTileHero,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          border: signed
-              ? Border.all(color: AppColors.vertSavane, width: 2)
-              : null,
-        ),
-        child: Icon(
-          Icons.approval_outlined,
-          color: signed ? AppColors.vertSavane : AppColors.textSecondary,
-        ),
-      ),
-    ),
-  );
 
   Widget _button(
     String label,

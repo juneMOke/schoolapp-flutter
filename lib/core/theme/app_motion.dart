@@ -21,6 +21,9 @@ class AppMotion {
   // Battement d'un point « enregistrement en cours » (aller ou retour).
   static const Duration savePulse = Duration(milliseconds: 900);
 
+  /// Le tampon d'un visa qui tombe et s'écrase.
+  static const Duration visaStamp = Duration(milliseconds: 460);
+
   /// Un reflet qui traverse une carte, une seule fois.
   static const Duration shine = Duration(milliseconds: 900);
 

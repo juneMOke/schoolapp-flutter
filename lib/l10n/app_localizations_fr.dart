@@ -52369,6 +52369,64 @@ class AppLocalizationsFr extends AppLocalizations {
       'Hors connexion. Les journaux des enseignants se lisent en ligne : ce que vous voyez peut dater.';
 
   @override
+  String get crsRvManagement => 'La direction';
+
+  @override
+  String crsRvSigned(String name, String date) {
+    return 'Visée par $name, le $date';
+  }
+
+  @override
+  String crsRvReminder(String name, String date, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$name, le $date : $n séances à remplir.',
+      one: '$name, le $date : $n séance à remplir.',
+      zero: '$name, le $date : $n séance à remplir.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crsRvFill => 'Y aller';
+
+  @override
+  String crsRvUnread(String day) {
+    return 'La direction a fait une remarque sur votre journal du $day.';
+  }
+
+  @override
+  String get crsRvUnreadSpoken => 'remarque à lire';
+
+  @override
+  String get crsRvRead => 'Lire';
+
+  @override
+  String get crsRvAnswerAgain => 'Répondre à nouveau';
+
+  @override
+  String get crsRvReplySent => 'envoyée';
+
+  @override
+  String get crsRvReplyKept => 'gardée, envoyée au retour du réseau';
+
+  @override
+  String get crsRvReplyRefused => 'refusée par le serveur';
+
+  @override
+  String tjnSubjectsMore(String list, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$list et $n autres',
+      one: '$list et $n autre',
+      zero: '$list et $n autre',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get tjnErrNotOver => 'Attendez la fin de la journée pour la viser.';
 
   @override

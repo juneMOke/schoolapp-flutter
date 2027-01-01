@@ -14,6 +14,8 @@ import 'package:school_app_flutter/features/class_journal/presentation/widgets/w
 import 'package:school_app_flutter/features/class_journal/presentation/widgets/week/journal_save_state.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/timetable_dates.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
+import 'package:school_app_flutter/features/class_journal/domain/entities/journal_review.dart';
+import 'package:school_app_flutter/features/teacher_journals/presentation/helpers/teacher_journal_labels.dart';
 
 /// Le bandeau de Mon journal : la page du cahier, le jour, son avancement, ce
 /// que devient la saisie, et les six jours de la semaine.
@@ -21,12 +23,14 @@ class JournalWeekHero extends StatelessWidget {
   final JournalWeekState state;
   final JournalWeekCubit cubit;
   final bool editable;
+  final JournalReview review;
 
   const JournalWeekHero({
     super.key,
     required this.state,
     required this.cubit,
     required this.editable,
+    this.review = JournalReview.empty,
   });
 
   static bool isNarrow(BuildContext context) =>
@@ -52,6 +56,14 @@ class JournalWeekHero extends StatelessWidget {
       title: '${date[0].toUpperCase()}${date.substring(1)}',
       meta: [
         if (day != null && !day.isEmpty) _progress(l10n, day),
+        if (review.visas[state.selected] case final visa?)
+          CoursHeroMeta(
+            Icons.approval_outlined,
+            l10n.crsRvSigned(
+              visa.by ?? l10n.crsRvManagement,
+              TeacherJournalLabels.moment(context, visa.at),
+            ),
+          ),
         if (day != null && editable) JournalSaveState(state: state),
       ],
       action: narrow
@@ -151,6 +163,7 @@ class JournalWeekHero extends StatelessWidget {
     closed: state.closedOn(day.date).isNotEmpty,
     selected: day.date == state.selected,
     narrow: narrow,
+    unread: review.hasUnread(day.date),
     onTap: () => cubit.select(day.date),
   );
 

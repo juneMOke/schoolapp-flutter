@@ -41,7 +41,9 @@ class TeacherSheetHero extends StatelessWidget {
       leading: teacher == null
           ? null
           : TeacherAvatar(teacher, size: AppDimensions.crsTileHero),
-      eyebrow: teacher?.subjects.join(' · ') ?? l10n.tjnEyebrow,
+      eyebrow: teacher == null
+          ? l10n.tjnEyebrow
+          : TeacherJournalLabels.subjects(l10n, teacher),
       title: teacher == null
           ? TimetableDates.week(context, cubit.shownMonday)
           : TeacherJournalLabels.name(l10n, teacher),

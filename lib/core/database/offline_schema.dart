@@ -37,6 +37,7 @@ import 'package:school_app_flutter/core/database/schema/payroll_dashboard_cache_
 import 'package:school_app_flutter/core/database/schema/treasury_snapshots_schema.dart';
 import 'package:school_app_flutter/core/database/schema/treasury_schema.dart';
 import 'package:school_app_flutter/core/database/table_schema.dart';
+import 'package:school_app_flutter/core/database/schema/journal_review_schema.dart';
 
 /// Table `outbox` — file d'écriture différée idempotente (socle).
 const TableSchema outboxTable = TableSchema(
@@ -150,6 +151,7 @@ List<TableSchema> buildOfflineSchema() => [
   ...studentPhotoTables, // Photo de l'élève — miroir du flux et geste en attente
   ...courseProgrammeTables, // Cours ▸ Mes cours — le programme (chapitres)
   ...teacherProgrammeTables, // Cours ▸ Mes cours v2 — programmes, leçons, suivi
+  ...journalReviewTables, // Cours ▸ Mon journal — visas, remarques, relances
   ...reachedGoalTables, // Cours ▸ Chapitre v2 — objectifs atteints par classe
   ...enrollmentSuspensionTables, // Inscriptions — désactivation d'élèves
   ...classJournalTables, // Cours ▸ Mon journal — le journal de classe

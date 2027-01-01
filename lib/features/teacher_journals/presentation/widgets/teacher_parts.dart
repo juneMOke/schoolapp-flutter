@@ -48,7 +48,7 @@ class TeacherLead extends StatelessWidget {
     return SuiviLead(
       tile: TeacherAvatar(teacher),
       title: TeacherJournalLabels.name(l10n, teacher),
-      subtitle: teacher.subjects.join(' · '),
+      subtitle: TeacherJournalLabels.subjects(l10n, teacher),
       pills: missing == 0
           ? null
           : Text(

@@ -1,7 +1,9 @@
 import 'package:dartz/dartz.dart' show Left, Right, unit;
+import 'package:flutter/material.dart' show Text;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/features/teacher_journals/domain/entities/teacher_journal_sheet.dart';
 import 'package:school_app_flutter/features/teacher_journals/domain/entities/teacher_journals_week.dart';
 
@@ -48,6 +50,9 @@ void main() {
       findsOneWidget,
     );
     expect(find.textContaining('1 séance manque.'), findsOneWidget);
+    // Le style des fenêtres est blanc : ici, le fond l'est aussi.
+    final title = tester.widget<Text>(find.text('Journée à viser'));
+    expect(title.style?.color, AppColors.textPrimary);
     // Déjà relancé aujourd'hui.
     expect(find.text('Relancer'), findsNothing);
     await bench.close(tester);

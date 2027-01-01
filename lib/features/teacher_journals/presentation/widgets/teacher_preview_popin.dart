@@ -46,7 +46,7 @@ class _TeacherPreviewPopinState extends State<TeacherPreviewPopin> {
     return KubaPopin(
       width: AppDimensions.crsPopin,
       leading: TeacherAvatar(teacher, size: AppDimensions.crsTileHero),
-      overtitle: teacher.subjects.join(' · '),
+      overtitle: TeacherJournalLabels.subjects(l10n, teacher),
       title: TeacherJournalLabels.name(l10n, teacher),
       head: [
         const SizedBox(height: AppSpacing.tight),

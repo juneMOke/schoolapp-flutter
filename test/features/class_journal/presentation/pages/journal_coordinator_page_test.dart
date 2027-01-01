@@ -6,11 +6,14 @@ import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_week_cubit.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_teachers_cubit.dart';
+import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_review_cubit.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/pages/journal_coordinator_page.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/pages/journal_direction_page.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/pages/journal_page.dart';
 
 import '../../../course_programme/presentation/programme_test_host.dart';
+
+import '../week/journal_week_bench.dart' show MemoryReview;
 
 class _MockYear
     extends MockBloc<AcademicYearContextEvent, AcademicYearContextState>
@@ -37,6 +40,7 @@ void main() {
     when(() => teachers.load()).thenAnswer((_) async {});
     getIt
       ..registerFactory<JournalWeekCubit>(() => week)
+      ..registerFactory<JournalReviewCubit>(MemoryReview.new)
       ..registerFactory<JournalTeachersCubit>(() => teachers);
   });
   tearDown(getIt.reset);

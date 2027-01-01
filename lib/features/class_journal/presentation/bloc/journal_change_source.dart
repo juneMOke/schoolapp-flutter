@@ -7,6 +7,7 @@ import 'package:school_app_flutter/features/class_journal/data/repositories/jour
 import 'package:school_app_flutter/features/schedule/data/repositories/offline/schedule_pull_repository_impl.dart';
 import 'package:school_app_flutter/features/school_calendar/data/sync/calendar_pullers.dart';
 import 'package:school_app_flutter/features/teacher_courses/data/sync/teacher_programme_pull_handlers.dart';
+import 'package:school_app_flutter/features/class_journal/data/sync/journal_review_sync.dart';
 
 /// Ce qui périme une page du journal : une descente des entrées, de
 /// l'emploi du temps (les lignes), des cours (une réaffectation), des
@@ -21,6 +22,7 @@ class JournalChangeSource extends ResourceSyncSignals {
 
   static const Set<String> watchedResources = {
     kAcademicsJournalResourcePrefix,
+    kJournalReviewResource,
     // La date depuis laquelle l'évaluation est exigée.
     kGradesReferentialResource,
     kScheduleTimeSlotsResource,

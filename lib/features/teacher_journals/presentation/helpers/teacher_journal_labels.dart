@@ -9,6 +9,16 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Les mots et les couleurs d'une journée de journal.
 abstract final class TeacherJournalLabels {
+  /// Ses premières matières ; au primaire, un enseignant en a trente.
+  static String subjects(AppLocalizations l10n, TeacherJournal teacher) {
+    const shown = 3;
+    final all = teacher.subjects;
+    final text = all.take(shown).join(' · ');
+    return all.length > shown
+        ? l10n.tjnSubjectsMore(text, all.length - shown)
+        : text;
+  }
+
   static String name(AppLocalizations l10n, TeacherJournal teacher) =>
       l10n.tjnCivility(teacher.sex ?? '', teacher.name);
 
@@ -19,6 +29,7 @@ abstract final class TeacherJournalLabels {
       'JOURNAL_DAY_NOT_OVER' => l10n.tjnErrNotOver,
       'JOURNAL_DAY_EMPTY' => l10n.tjnErrEmpty,
       'JOURNAL_WEEK_OUT_OF_RANGE' => l10n.tjnErrTooOld,
+      _ when failure is StorageFailure => l10n.crsJnNotSaved,
       _ => switch (CourseErrorType.of(failure)) {
         CourseErrorType.network => l10n.tjnErrOffline,
         CourseErrorType.forbidden => l10n.opgErrForbidden,
