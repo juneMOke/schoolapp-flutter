@@ -25,8 +25,8 @@ class FormSectionLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Row(
-      mainAxisSize: action == null ? MainAxisSize.min : MainAxisSize.max,
+    final title = Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
         Flexible(
           child: Text.rich(
@@ -66,9 +66,16 @@ class FormSectionLabel extends StatelessWidget {
             ),
           ),
         ],
-        const Spacer(),
-        ?action,
       ],
     );
+    // Le titre prend toute la place que le geste lui laisse.
+    return action == null
+        ? title
+        : Row(
+            children: [
+              Expanded(child: title),
+              action!,
+            ],
+          );
   }
 }

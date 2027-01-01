@@ -49356,4 +49356,303 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get opgRetry => 'Try again';
+
+  @override
+  String get mcrEyebrow => 'One course per level, for all your classes';
+
+  @override
+  String get mcrTitle => 'My courses';
+
+  @override
+  String mcrCourses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count courses',
+      one: '$count course',
+      zero: 'No course',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mcrViews => 'Courses to show';
+
+  @override
+  String get mcrAll => 'All courses';
+
+  @override
+  String get mcrAllShort => 'All';
+
+  @override
+  String get mcrListTitle => 'All my courses';
+
+  @override
+  String get mcrLateTitle => 'Late courses';
+
+  @override
+  String get mcrListHint =>
+      'You adapt the course once. Each class keeps its own pace.';
+
+  @override
+  String get mcrColCourse => 'Course';
+
+  @override
+  String get mcrColClasses => 'Where your classes are';
+
+  @override
+  String get mcrColLessons => 'Lessons';
+
+  @override
+  String mcrWhere(String chapter, int rank, int count) {
+    return '$chapter, lesson $rank of $count';
+  }
+
+  @override
+  String mcrReadyOf(int ready, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      ready,
+      locale: localeName,
+      other: '$ready lessons ready of $count',
+      one: '$ready lesson ready of $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mcrInProgramme(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lessons in the syllabus',
+      one: '$count lesson in the syllabus',
+      zero: 'No lesson in the syllabus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mcrNoneWritten => 'None written yet';
+
+  @override
+  String mcrReady(int count) {
+    return '$count ready';
+  }
+
+  @override
+  String get mcrNoLate => 'Nothing late, all your classes are on schedule.';
+
+  @override
+  String get mcrEmptyTitle => 'No courses yet';
+
+  @override
+  String get mcrEmptyHint =>
+      'Your courses will appear here as soon as the school assigns them to you.';
+
+  @override
+  String get mcrWaitingTitle => 'Your syllabuses are on their way';
+
+  @override
+  String get mcrWaitingHint =>
+      'This tablet has not received them yet. Connect to the internet to get them.';
+
+  @override
+  String get mcrWaitingAction => 'Get them now';
+
+  @override
+  String get mcrOffline =>
+      'Offline. You can still read your courses. Your changes will be sent when the network is back.';
+
+  @override
+  String get mcrPreviousCourse => 'Previous course';
+
+  @override
+  String get mcrNextCourse => 'Next course';
+
+  @override
+  String get mcrOpenCourse => 'Open the course';
+
+  @override
+  String get mcrOpenChapter => 'Open the chapter';
+
+  @override
+  String mcrLessonShort(int rank, String title) {
+    return 'Lesson $rank: $title';
+  }
+
+  @override
+  String mcrNext(String when) {
+    return 'Next session $when';
+  }
+
+  @override
+  String get mcrNow => 'Session in progress';
+
+  @override
+  String mcrWhenToday(String time) {
+    return 'today at $time';
+  }
+
+  @override
+  String mcrWhenTomorrow(String time) {
+    return 'tomorrow at $time';
+  }
+
+  @override
+  String mcrWhenDay(String day, String time) {
+    return '$day at $time';
+  }
+
+  @override
+  String get mcrSchoolProgramme => 'School syllabus';
+
+  @override
+  String get mcrYourVersion => 'Your version';
+
+  @override
+  String mcrWritten(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lessons written, for all your classes',
+      one: '$count lesson written, for all your classes',
+      zero: 'No lesson written',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mcrProgramme => 'Syllabus';
+
+  @override
+  String get mcrProgrammeHint =>
+      'The school sets the order and the period of the chapters.';
+
+  @override
+  String get mcrBranches => 'Sub-branch to show';
+
+  @override
+  String get mcrBranchAll => 'All';
+
+  @override
+  String get mcrChapterReady => 'Course ready';
+
+  @override
+  String get mcrAddedByYou => 'Added by you';
+
+  @override
+  String mcrOrderChangedOn(String date) {
+    return 'The school changed the order of the chapters on $date.';
+  }
+
+  @override
+  String get mcrEmptyProgrammeTitle => 'Empty syllabus';
+
+  @override
+  String get mcrEmptyProgrammeHint =>
+      'The school has not chosen the syllabus of this course yet. You can start by adding your chapters.';
+
+  @override
+  String get mcrNoChapter => 'No chapter yet';
+
+  @override
+  String get mcrLessonReady => 'course ready';
+
+  @override
+  String get mcrLessonComing => 'course to come';
+
+  @override
+  String get mcrLessonReadyPill => 'Course ready';
+
+  @override
+  String get mcrLessonComingPill => 'Course to come';
+
+  @override
+  String get mcrLessonDone => 'Done';
+
+  @override
+  String get mcrLessonAside => 'Set aside';
+
+  @override
+  String get mcrLessonNotWritten => 'This lesson is not written yet.';
+
+  @override
+  String get mcrLessonWritten =>
+      'You have written this lesson. Read it in the chapter.';
+
+  @override
+  String get mcrPreviousLesson => 'Previous lesson';
+
+  @override
+  String get mcrNextLesson => 'Next lesson';
+
+  @override
+  String mcrBackToChapter(String title) {
+    return 'Back to chapter $title';
+  }
+
+  @override
+  String get mcrCreate => 'Create the chapter';
+
+  @override
+  String get mcrResend => 'Save and resend';
+
+  @override
+  String get mcrTheLessons => 'The lessons';
+
+  @override
+  String get mcrForClass => 'For the class';
+
+  @override
+  String mcrCreated(String classes) {
+    return 'Chapter added for $classes';
+  }
+
+  @override
+  String get mcrResourcesLost =>
+      'The chapter is saved, but not all of its resources. Add them again from the chapter.';
+
+  @override
+  String get mcrSaveFailed =>
+      'The chapter could not be saved on the tablet. Try again.';
+
+  @override
+  String mcrGoalTooLong(int max) {
+    return 'A goal is at most $max characters long.';
+  }
+
+  @override
+  String get mcrPendingNote =>
+      'This chapter is waiting for the network. It can be opened once sent.';
+
+  @override
+  String mcrRefused(String reason) {
+    return 'The school could not receive this chapter. $reason';
+  }
+
+  @override
+  String get mcrRefusedPeriod =>
+      'Its period no longer exists: choose another one.';
+
+  @override
+  String get mcrRefusedCourse =>
+      'One of these classes is no longer yours: save it again for the remaining ones.';
+
+  @override
+  String get mcrRefusedOther => 'Check it and resend it, or remove it.';
+
+  @override
+  String get mcrFix => 'Fix';
+
+  @override
+  String get mcrDiscard => 'Remove';
+
+  @override
+  String mcrDiscardAsk(String title) {
+    return 'Remove “$title”?';
+  }
+
+  @override
+  String get mcrDiscardHint =>
+      'The chapter and what you prepared for it leave the tablet.';
 }

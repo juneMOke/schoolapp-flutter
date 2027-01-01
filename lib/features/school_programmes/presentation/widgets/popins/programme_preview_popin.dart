@@ -1,8 +1,6 @@
 import 'package:dartz/dartz.dart' show Either;
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
-import 'package:school_app_flutter/core/components/results/results_motion.dart';
-import 'package:school_app_flutter/core/components/status/eteelo_tone_pill.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_row_eye_button.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
@@ -160,7 +158,6 @@ class _ProgrammePreviewPopinState extends State<ProgrammePreviewPopin> {
     final progress = programme.summary.of(c.id);
     final chapter = programme.chapter(progress?.currentChapterId);
     final idle = progress == null || progress.idle || progress.seen == null;
-    final late = progress?.late ?? false;
     final muted = AppTypography.bodySmall.copyWith(
       color: AppColors.textMutedAa,
     );
@@ -191,44 +188,7 @@ class _ProgrammePreviewPopinState extends State<ProgrammePreviewPopin> {
                 ),
               if (!idle) ...[
                 const SizedBox(height: AppSpacing.xs / 2),
-                ResultsGauge(
-                  percent: progress.seen!.toDouble(),
-                  marker: progress.expected?.toDouble(),
-                  markerColor: AppColors.bleuProfond,
-                  color: late ? AppColors.error : AppColors.vertSavane,
-                  height: AppDimensions.crsGauge,
-                  roundEnd: true,
-                ),
-                Wrap(
-                  spacing: AppSpacing.md,
-                  runSpacing: AppSpacing.xs,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    Text(
-                      '${progress.seen} %',
-                      style: AppTypography.labelLarge.copyWith(
-                        fontWeight: FontWeight.w700,
-                        color: late ? AppColors.error : AppColors.textPrimary,
-                      ),
-                    ),
-                    if (progress.expected case final expected?) ...[
-                      Text(l10n.opgExpected(expected), style: muted),
-                      late
-                          ? EteeloTonePill(
-                              icon: Icons.history_rounded,
-                              label: l10n.opgLate,
-                              ink: AppColors.error,
-                              soft: AppColors.crsLowSoft,
-                            )
-                          : EteeloTonePill(
-                              icon: Icons.check_rounded,
-                              label: l10n.opgOnTime,
-                              ink: AppColors.vertSavane,
-                              soft: AppColors.crsDoneSoft,
-                            ),
-                    ],
-                  ],
-                ),
+                ClassProgressGauge(progress),
               ],
             ],
           ),

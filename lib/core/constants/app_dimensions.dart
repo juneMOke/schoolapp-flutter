@@ -4213,4 +4213,11 @@ class AppDimensions {
   static const double opgOrderRowMin = 420.0;
   static const double opgUntreatedRowMin = 760.0;
   static const double opgUntreatedEnd = 248.0;
+
+  // Cours ▸ Mes cours.
+  static const double mcrColCourse = 250.0;
+  static const double mcrColClassesMin = 300.0;
+  static const double mcrColLessons = 210.0;
+  static const double mcrClassTile = 34.0;
+  static const double mcrPopinPairMin = 420.0;
 }

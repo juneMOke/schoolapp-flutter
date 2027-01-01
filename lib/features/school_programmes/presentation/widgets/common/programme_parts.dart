@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/results/results_motion.dart';
+import 'package:school_app_flutter/core/components/status/eteelo_tone_pill.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_elevation.dart';
@@ -15,13 +16,15 @@ class ProgrammeTile extends StatelessWidget {
   final Color color;
   final double size;
 
-  /// Nul : l'icône du livre.
+  /// Nul : [icon].
   final String? text;
+  final IconData icon;
 
   const ProgrammeTile({
     super.key,
     required this.color,
     this.text,
+    this.icon = Icons.menu_book_outlined,
     this.size = AppDimensions.crsTile,
   });
 
@@ -52,7 +55,7 @@ class ProgrammeTile extends StatelessWidget {
           ),
         ),
         null => Icon(
-          Icons.menu_book_outlined,
+          icon,
           size: size * AppDimensions.crsTileIconPart,
           color: AppColors.textOnDark,
         ),
@@ -152,6 +155,67 @@ class ProgressCell extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// La jauge d'une classe et ce qu'elle veut dire : « 49 % », « attendu 55 % »,
+/// « Dans les temps ». [progress] a commencé.
+class ClassProgressGauge extends StatelessWidget {
+  final ClassProgress progress;
+
+  const ClassProgressGauge(this.progress, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final late = progress.late;
+    final muted = AppTypography.bodySmall.copyWith(
+      color: AppColors.textMutedAa,
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: AppSpacing.xs,
+      children: [
+        ResultsGauge(
+          percent: progress.seen!.toDouble(),
+          marker: progress.expected?.toDouble(),
+          markerColor: AppColors.bleuProfond,
+          color: late ? AppColors.error : AppColors.vertSavane,
+          height: AppDimensions.crsGauge,
+          roundEnd: true,
+        ),
+        Wrap(
+          spacing: AppSpacing.md,
+          runSpacing: AppSpacing.xs,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Text(
+              '${progress.seen} %',
+              style: AppTypography.labelLarge.copyWith(
+                fontWeight: FontWeight.w700,
+                color: late ? AppColors.error : AppColors.textPrimary,
+              ),
+            ),
+            if (progress.expected case final expected?) ...[
+              Text(l10n.opgExpected(expected), style: muted),
+              late
+                  ? EteeloTonePill(
+                      icon: Icons.history_rounded,
+                      label: l10n.opgLate,
+                      ink: AppColors.error,
+                      soft: AppColors.crsLowSoft,
+                    )
+                  : EteeloTonePill(
+                      icon: Icons.check_rounded,
+                      label: l10n.opgOnTime,
+                      ink: AppColors.vertSavane,
+                      soft: AppColors.crsDoneSoft,
+                    ),
+            ],
+          ],
+        ),
+      ],
     );
   }
 }

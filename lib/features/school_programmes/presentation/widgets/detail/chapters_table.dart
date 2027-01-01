@@ -25,11 +25,19 @@ class ChaptersTable extends StatelessWidget {
   final ProgrammesFlash? flash;
   final ValueChanged<ProgrammeChapter> onOpen;
 
+  /// La sous-branche montrée ; nulle, toutes. Un chapitre garde son numéro.
+  final String? branchId;
+
+  /// Les pastilles d'un chapitre ; nul, l'enseignant qui l'a ajouté.
+  final Widget? Function(ProgrammeChapter chapter)? pillsOf;
+
   const ChaptersTable({
     super.key,
     required this.programme,
     required this.flash,
     required this.onOpen,
+    this.branchId,
+    this.pillsOf,
   });
 
   static const _padding = EdgeInsets.symmetric(
@@ -39,11 +47,16 @@ class ChaptersTable extends StatelessWidget {
 
   /// Une bande par période, puis ses chapitres ; sans chapitre, une phrase.
   List<(ProgrammePeriod?, ProgrammeChapter?, bool)> get _lines => [
-    for (final (period, chapters) in programme.byPeriod) ...[
-      (period, null, true),
-      if (chapters.isEmpty) (period, null, false),
-      for (final chapter in chapters) (period, chapter, false),
-    ],
+    for (final (period, all) in programme.byPeriod)
+      if ([
+            for (final c in all)
+              if (branchId == null || c.branchId == branchId) c,
+          ]
+          case final chapters when branchId == null || chapters.isNotEmpty) ...[
+        (period, null, true),
+        if (chapters.isEmpty) (period, null, false),
+        for (final chapter in chapters) (period, chapter, false),
+      ],
   ];
 
   @override
@@ -202,7 +215,9 @@ class ChaptersTable extends StatelessWidget {
     tile: ChapterNumber(programme.numberOf(chapter)),
     title: chapter.title,
     subtitle: ProgrammeLabels.lessons(l10n, chapter),
-    pills: chapter.ofSchool || chapter.author == null
+    pills: pillsOf != null
+        ? pillsOf!(chapter)
+        : chapter.ofSchool || chapter.author == null
         ? null
         : EteeloTonePill(
             icon: Icons.person_outline_rounded,

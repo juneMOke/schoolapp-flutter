@@ -72121,6 +72121,456 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try again'**
   String get opgRetry;
+
+  /// No description provided for @mcrEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'One course per level, for all your classes'**
+  String get mcrEyebrow;
+
+  /// No description provided for @mcrTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My courses'**
+  String get mcrTitle;
+
+  /// No description provided for @mcrCourses.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No course} =1{{count} course} other{{count} courses}}'**
+  String mcrCourses(int count);
+
+  /// No description provided for @mcrViews.
+  ///
+  /// In en, this message translates to:
+  /// **'Courses to show'**
+  String get mcrViews;
+
+  /// No description provided for @mcrAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All courses'**
+  String get mcrAll;
+
+  /// No description provided for @mcrAllShort.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get mcrAllShort;
+
+  /// No description provided for @mcrListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All my courses'**
+  String get mcrListTitle;
+
+  /// No description provided for @mcrLateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Late courses'**
+  String get mcrLateTitle;
+
+  /// No description provided for @mcrListHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You adapt the course once. Each class keeps its own pace.'**
+  String get mcrListHint;
+
+  /// No description provided for @mcrColCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'Course'**
+  String get mcrColCourse;
+
+  /// No description provided for @mcrColClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Where your classes are'**
+  String get mcrColClasses;
+
+  /// No description provided for @mcrColLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons'**
+  String get mcrColLessons;
+
+  /// No description provided for @mcrWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'{chapter}, lesson {rank} of {count}'**
+  String mcrWhere(String chapter, int rank, int count);
+
+  /// No description provided for @mcrReadyOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{ready, plural, =1{{ready} lesson ready of {count}} other{{ready} lessons ready of {count}}}'**
+  String mcrReadyOf(int ready, int count);
+
+  /// No description provided for @mcrInProgramme.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No lesson in the syllabus} =1{{count} lesson in the syllabus} other{{count} lessons in the syllabus}}'**
+  String mcrInProgramme(int count);
+
+  /// No description provided for @mcrNoneWritten.
+  ///
+  /// In en, this message translates to:
+  /// **'None written yet'**
+  String get mcrNoneWritten;
+
+  /// No description provided for @mcrReady.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} ready'**
+  String mcrReady(int count);
+
+  /// No description provided for @mcrNoLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing late, all your classes are on schedule.'**
+  String get mcrNoLate;
+
+  /// No description provided for @mcrEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No courses yet'**
+  String get mcrEmptyTitle;
+
+  /// No description provided for @mcrEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your courses will appear here as soon as the school assigns them to you.'**
+  String get mcrEmptyHint;
+
+  /// No description provided for @mcrWaitingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your syllabuses are on their way'**
+  String get mcrWaitingTitle;
+
+  /// No description provided for @mcrWaitingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This tablet has not received them yet. Connect to the internet to get them.'**
+  String get mcrWaitingHint;
+
+  /// No description provided for @mcrWaitingAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Get them now'**
+  String get mcrWaitingAction;
+
+  /// No description provided for @mcrOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline. You can still read your courses. Your changes will be sent when the network is back.'**
+  String get mcrOffline;
+
+  /// No description provided for @mcrPreviousCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous course'**
+  String get mcrPreviousCourse;
+
+  /// No description provided for @mcrNextCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'Next course'**
+  String get mcrNextCourse;
+
+  /// No description provided for @mcrOpenCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the course'**
+  String get mcrOpenCourse;
+
+  /// No description provided for @mcrOpenChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the chapter'**
+  String get mcrOpenChapter;
+
+  /// No description provided for @mcrLessonShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson {rank}: {title}'**
+  String mcrLessonShort(int rank, String title);
+
+  /// No description provided for @mcrNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next session {when}'**
+  String mcrNext(String when);
+
+  /// No description provided for @mcrNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Session in progress'**
+  String get mcrNow;
+
+  /// No description provided for @mcrWhenToday.
+  ///
+  /// In en, this message translates to:
+  /// **'today at {time}'**
+  String mcrWhenToday(String time);
+
+  /// No description provided for @mcrWhenTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'tomorrow at {time}'**
+  String mcrWhenTomorrow(String time);
+
+  /// No description provided for @mcrWhenDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} at {time}'**
+  String mcrWhenDay(String day, String time);
+
+  /// No description provided for @mcrSchoolProgramme.
+  ///
+  /// In en, this message translates to:
+  /// **'School syllabus'**
+  String get mcrSchoolProgramme;
+
+  /// No description provided for @mcrYourVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Your version'**
+  String get mcrYourVersion;
+
+  /// No description provided for @mcrWritten.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No lesson written} =1{{count} lesson written, for all your classes} other{{count} lessons written, for all your classes}}'**
+  String mcrWritten(int count);
+
+  /// No description provided for @mcrProgramme.
+  ///
+  /// In en, this message translates to:
+  /// **'Syllabus'**
+  String get mcrProgramme;
+
+  /// No description provided for @mcrProgrammeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The school sets the order and the period of the chapters.'**
+  String get mcrProgrammeHint;
+
+  /// No description provided for @mcrBranches.
+  ///
+  /// In en, this message translates to:
+  /// **'Sub-branch to show'**
+  String get mcrBranches;
+
+  /// No description provided for @mcrBranchAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get mcrBranchAll;
+
+  /// No description provided for @mcrChapterReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Course ready'**
+  String get mcrChapterReady;
+
+  /// No description provided for @mcrAddedByYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Added by you'**
+  String get mcrAddedByYou;
+
+  /// No description provided for @mcrOrderChangedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'The school changed the order of the chapters on {date}.'**
+  String mcrOrderChangedOn(String date);
+
+  /// No description provided for @mcrEmptyProgrammeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty syllabus'**
+  String get mcrEmptyProgrammeTitle;
+
+  /// No description provided for @mcrEmptyProgrammeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The school has not chosen the syllabus of this course yet. You can start by adding your chapters.'**
+  String get mcrEmptyProgrammeHint;
+
+  /// No description provided for @mcrNoChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'No chapter yet'**
+  String get mcrNoChapter;
+
+  /// No description provided for @mcrLessonReady.
+  ///
+  /// In en, this message translates to:
+  /// **'course ready'**
+  String get mcrLessonReady;
+
+  /// No description provided for @mcrLessonComing.
+  ///
+  /// In en, this message translates to:
+  /// **'course to come'**
+  String get mcrLessonComing;
+
+  /// No description provided for @mcrLessonReadyPill.
+  ///
+  /// In en, this message translates to:
+  /// **'Course ready'**
+  String get mcrLessonReadyPill;
+
+  /// No description provided for @mcrLessonComingPill.
+  ///
+  /// In en, this message translates to:
+  /// **'Course to come'**
+  String get mcrLessonComingPill;
+
+  /// No description provided for @mcrLessonDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get mcrLessonDone;
+
+  /// No description provided for @mcrLessonAside.
+  ///
+  /// In en, this message translates to:
+  /// **'Set aside'**
+  String get mcrLessonAside;
+
+  /// No description provided for @mcrLessonNotWritten.
+  ///
+  /// In en, this message translates to:
+  /// **'This lesson is not written yet.'**
+  String get mcrLessonNotWritten;
+
+  /// No description provided for @mcrLessonWritten.
+  ///
+  /// In en, this message translates to:
+  /// **'You have written this lesson. Read it in the chapter.'**
+  String get mcrLessonWritten;
+
+  /// No description provided for @mcrPreviousLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous lesson'**
+  String get mcrPreviousLesson;
+
+  /// No description provided for @mcrNextLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Next lesson'**
+  String get mcrNextLesson;
+
+  /// No description provided for @mcrBackToChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to chapter {title}'**
+  String mcrBackToChapter(String title);
+
+  /// No description provided for @mcrCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create the chapter'**
+  String get mcrCreate;
+
+  /// No description provided for @mcrResend.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and resend'**
+  String get mcrResend;
+
+  /// No description provided for @mcrTheLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'The lessons'**
+  String get mcrTheLessons;
+
+  /// No description provided for @mcrForClass.
+  ///
+  /// In en, this message translates to:
+  /// **'For the class'**
+  String get mcrForClass;
+
+  /// No description provided for @mcrCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter added for {classes}'**
+  String mcrCreated(String classes);
+
+  /// No description provided for @mcrResourcesLost.
+  ///
+  /// In en, this message translates to:
+  /// **'The chapter is saved, but not all of its resources. Add them again from the chapter.'**
+  String get mcrResourcesLost;
+
+  /// No description provided for @mcrSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The chapter could not be saved on the tablet. Try again.'**
+  String get mcrSaveFailed;
+
+  /// No description provided for @mcrGoalTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'A goal is at most {max} characters long.'**
+  String mcrGoalTooLong(int max);
+
+  /// No description provided for @mcrPendingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This chapter is waiting for the network. It can be opened once sent.'**
+  String get mcrPendingNote;
+
+  /// No description provided for @mcrRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'The school could not receive this chapter. {reason}'**
+  String mcrRefused(String reason);
+
+  /// No description provided for @mcrRefusedPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Its period no longer exists: choose another one.'**
+  String get mcrRefusedPeriod;
+
+  /// No description provided for @mcrRefusedCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'One of these classes is no longer yours: save it again for the remaining ones.'**
+  String get mcrRefusedCourse;
+
+  /// No description provided for @mcrRefusedOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Check it and resend it, or remove it.'**
+  String get mcrRefusedOther;
+
+  /// No description provided for @mcrFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix'**
+  String get mcrFix;
+
+  /// No description provided for @mcrDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get mcrDiscard;
+
+  /// No description provided for @mcrDiscardAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove “{title}”?'**
+  String mcrDiscardAsk(String title);
+
+  /// No description provided for @mcrDiscardHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The chapter and what you prepared for it leave the tablet.'**
+  String get mcrDiscardHint;
 }
 
 class _AppLocalizationsDelegate

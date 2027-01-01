@@ -2,10 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/banners/kuba_banner_tabs.dart';
 import 'package:school_app_flutter/core/components/results/banner/results_banner_controls.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/academics/presentation/widgets/banner/cours_hero.dart';
-import 'package:school_app_flutter/features/academics/presentation/widgets/banner/cours_hero_choice.dart';
+import 'package:school_app_flutter/features/academics/presentation/widgets/banner/cours_hero_figures.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/agenda/agenda_hero.dart';
 import 'package:school_app_flutter/features/school_programmes/presentation/cubit/school_programmes_cubit.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -50,39 +48,14 @@ class ProgrammesHero extends StatelessWidget {
       action: overview.levels.length < 2 ? null : _levels(l10n, narrow),
       blocks: [
         if (ready && overview.programmes.isNotEmpty)
-          Semantics(
-            container: true,
-            explicitChildNodes: true,
-            label: l10n.opgViews,
-            child: LayoutBuilder(
-              builder: (context, box) {
-                const gap = AppSpacing.md - 2;
-                final tiles = [
-                  for (final view in ProgrammesView.values)
-                    _tile(l10n, view, narrow),
-                ];
-                final fits =
-                    (box.maxWidth - 2 * gap) / tiles.length >=
-                    MediaQuery.textScalerOf(
-                      context,
-                    ).scale(AppDimensions.opgViewTileMin);
-                return fits
-                    ? IntrinsicHeight(
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          spacing: gap,
-                          children: [
-                            for (final tile in tiles) Expanded(child: tile),
-                          ],
-                        ),
-                      )
-                    : Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        spacing: gap,
-                        children: tiles,
-                      );
-              },
-            ),
+          CoursHeroFigures<ProgrammesView>(
+            semanticsLabel: l10n.opgViews,
+            selected: state.view,
+            onSelected: onView,
+            figures: [
+              for (final view in ProgrammesView.values)
+                _figure(l10n, view, narrow),
+            ],
           ),
       ],
     );
@@ -123,73 +96,34 @@ class ProgrammesHero extends StatelessWidget {
     );
   }
 
-  Widget _tile(AppLocalizations l10n, ProgrammesView view, bool narrow) {
+  CoursHeroFigure<ProgrammesView> _figure(
+    AppLocalizations l10n,
+    ProgrammesView view,
+    bool narrow,
+  ) {
     final overview = state.overview;
-    final (icon, label, count, detail) = switch (view) {
+    return switch (view) {
       ProgrammesView.all => (
-        Icons.menu_book_outlined,
-        narrow ? l10n.opgAllShort : l10n.opgAll,
-        overview.programmes.length,
-        null,
+        value: view,
+        icon: Icons.menu_book_outlined,
+        label: narrow ? l10n.opgAllShort : l10n.opgAll,
+        count: overview.programmes.length,
+        detail: null,
       ),
       ProgrammesView.late => (
-        Icons.history_rounded,
-        l10n.opgLate,
-        overview.lateOnes.length,
-        l10n.opgLateDetail,
+        value: view,
+        icon: Icons.history_rounded,
+        label: l10n.opgLate,
+        count: overview.lateOnes.length,
+        detail: l10n.opgLateDetail,
       ),
       ProgrammesView.untreated => (
-        Icons.block_rounded,
-        narrow ? l10n.opgUntreatedShort : l10n.opgUntreated,
-        overview.untreated,
-        l10n.opgUntreatedDetail,
+        value: view,
+        icon: Icons.block_rounded,
+        label: narrow ? l10n.opgUntreatedShort : l10n.opgUntreated,
+        count: overview.untreated,
+        detail: l10n.opgUntreatedDetail,
       ),
     };
-    return CoursHeroChoice(
-      selected: state.view == view,
-      onTap: () => onView(view),
-      semantics: ['$label. $count', ?detail].join(' '),
-      builder: (context, ink, muted) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: AppSpacing.xs,
-        children: [
-          Row(
-            spacing: AppSpacing.tight,
-            children: [
-              Icon(icon, size: AppDimensions.crsMetaIcon, color: ink),
-              Expanded(
-                child: Text(
-                  label,
-                  style: AppTypography.resultsBannerControl.copyWith(
-                    color: ink,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            spacing: AppSpacing.sm,
-            children: [
-              Text(
-                '$count',
-                style: AppTypography.agendaTileFigure.copyWith(color: ink),
-              ),
-              if (detail != null && !narrow)
-                Expanded(
-                  child: Text(
-                    detail,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTypography.bodySmall.copyWith(color: muted),
-                  ),
-                ),
-            ],
-          ),
-        ],
-      ),
-    );
   }
 }

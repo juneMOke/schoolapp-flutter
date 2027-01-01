@@ -54,6 +54,17 @@ abstract final class CoursNavigation {
     );
   }
 
+  /// L'emploi du temps de l'enseignant ; `null` si le compte n'y a pas accès.
+  static VoidCallback? timetableOpener(BuildContext context) {
+    if (!_canOpen(context, MenuConstants.timetableId)) return null;
+    return () => _open(
+      context,
+      MenuConstants.timetableId,
+      AppLocalizations.of(context)!.subMenuTimetable,
+      const {},
+    );
+  }
+
   /// Le jour que porte l'adresse à l'arrivée ; `null` : aucun.
   static DateTime? requestedDay(BuildContext context) {
     final router = LocationQuery.ownedBy(context);

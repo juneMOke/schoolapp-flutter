@@ -70,7 +70,7 @@ class ChapterLessonRow extends StatelessWidget {
                 runSpacing: AppSpacing.xs,
                 children: [
                   for (final c in classes)
-                    _LessonClass(c, lesson.of(c.id).progress),
+                    LessonClassTag(c, lesson.of(c.id).progress),
                 ],
               ),
               for (final c in aside)
@@ -98,11 +98,11 @@ class ChapterLessonRow extends StatelessWidget {
 
 /// « 7A » plein : vue ; doré : en cours ; contour : à venir ; barré : laissée
 /// de côté.
-class _LessonClass extends StatelessWidget {
+class LessonClassTag extends StatelessWidget {
   final ProgrammeClass classroom;
   final LessonProgress progress;
 
-  const _LessonClass(this.classroom, this.progress);
+  const LessonClassTag(this.classroom, this.progress, {super.key});
 
   @override
   Widget build(BuildContext context) {

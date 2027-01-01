@@ -19,6 +19,10 @@ class ChapterPeriodField extends StatelessWidget {
   final String? error;
   final ValueChanged<String>? onChanged;
 
+  /// Faux : l'enseignant range son chapitre dans toute période ouverte, même
+  /// derrière un chapitre commencé.
+  final bool keepsOrder;
+
   const ChapterPeriodField({
     super.key,
     required this.programme,
@@ -27,6 +31,7 @@ class ChapterPeriodField extends StatelessWidget {
     required this.value,
     required this.error,
     required this.onChanged,
+    this.keepsOrder = true,
   });
 
   /// Rangé en fin de période, il ne doit précéder aucun chapitre commencé.
@@ -98,7 +103,9 @@ class ChapterPeriodField extends StatelessWidget {
   Widget _choice(AppLocalizations l10n, ProgrammePeriod period, bool locked) {
     final selected = period.id == value;
     final open =
-        !locked && onChanged != null && isOpen(programme, chapter, period);
+        !locked &&
+        onChanged != null &&
+        (isOpen(programme, chapter, period) || (!keepsOrder && !period.closed));
     final label = ProgrammeLabels.period(l10n, period);
     final state = period.closed
         ? l10n.opgPeriodClosed
