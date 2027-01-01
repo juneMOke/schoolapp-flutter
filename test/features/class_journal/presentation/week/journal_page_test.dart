@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_lesson.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/core/offline/record_sync_state.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/widgets/app_page_background.dart';
 import 'package:school_app_flutter/features/academic_year/domain/entities/academic_year_context.dart';
@@ -16,10 +17,13 @@ import 'package:school_app_flutter/features/auth/presentation/bloc/auth_event.da
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_state.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_fields.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_week_cubit.dart';
+import 'package:school_app_flutter/features/class_journal/domain/entities/journal_review.dart';
+import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_review_cubit.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/pages/journal_page.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/widgets/sheet/journal_sheet.dart';
 
 import '../../../../helpers/capture_bench.dart';
+import '../../../teacher_journals/teacher_journals_fixture.dart' show tjFormats;
 import 'journal_week_bench.dart';
 
 class _Auth extends MockBloc<AuthEvent, AuthState> implements AuthBloc {}
@@ -32,10 +36,12 @@ void main() {
 
   late JournalWeekBench bench;
   late JournalWeekCubit cubit;
+  late MemoryReview review;
 
   setUp(() {
     bench = JournalWeekBench();
     cubit = bench.cubit();
+    review = MemoryReview();
   });
 
   Widget page({bool editable = true}) {
@@ -58,6 +64,7 @@ void main() {
         BlocProvider<AuthBloc>.value(value: auth),
         BlocProvider<AcademicYearContextBloc>.value(value: year),
         BlocProvider<JournalWeekCubit>.value(value: cubit),
+        BlocProvider<JournalReviewCubit>.value(value: review),
       ],
       child: Scaffold(body: JournalPage(editable: editable)),
     );
@@ -100,6 +107,114 @@ void main() {
 
   String idOf(String cours, String slot) =>
       JournalWeekBench.id(cours, JournalWeekBench.wednesday, slot);
+
+  /// Mercredi visé, une remarque de journée, une sur la séance de 7A, une
+  /// autre lundi, et deux séances rappelées.
+  JournalReview reviewed() {
+    final at = DateTime(2026, 10, 14, 10);
+    final monday = DateTime(2026, 10, 12);
+    ReviewRemark remark(
+      String id,
+      DateTime day,
+      String text, {
+      String? cours,
+      String? slotId,
+      List<ReviewReply> replies = const [],
+    }) => ReviewRemark(
+      id: id,
+      day: day,
+      coursId: cours,
+      timeSlotId: slotId,
+      text: text,
+      by: 'A. Kabila',
+      at: at,
+      replies: replies,
+    );
+    return JournalReview(
+      visas: {JournalWeekBench.wednesday: (by: 'A. Kabila', at: at)},
+      remarks: [
+        remark('jour', JournalWeekBench.wednesday, 'Complétez la 4e heure.'),
+        remark(
+          'seance',
+          JournalWeekBench.wednesday,
+          'Précisez le devoir donné.',
+          cours: k7A,
+          slotId: slot(3),
+          replies: [
+            ReviewReply(
+              id: 'rep',
+              text: 'C\'est noté.',
+              at: at,
+              syncState: RecordSyncState.pending,
+            ),
+          ],
+        ),
+        remark('lundi', monday, 'Très bien.'),
+      ],
+      reminders: [
+        ReviewReminder(
+          id: 'rl',
+          text: 'Merci de compléter avant samedi.',
+          by: 'A. Kabila',
+          at: at,
+          sessions: [
+            RemindedSession(
+              coursId: k8A,
+              timeSlotId: slot(2),
+              day: DateTime(2026, 10, 13),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  testWidgets('le visa, les remarques et la relance se lisent', (tester) async {
+    review.show(reviewed());
+    await open(tester);
+
+    expect(find.textContaining('Visée par A. Kabila'), findsOneWidget);
+    expect(find.text('Complétez la 4e heure.'), findsOneWidget);
+    expect(find.textContaining('1 séance à remplir'), findsWidgets);
+    expect(review.read, ['jour']);
+
+    await tap(tester, find.text('Répondre'));
+    await tester.enterText(find.byType(EditableText).last, 'C\'est fait');
+    await tap(tester, find.text('Répondre').last);
+    expect(review.replies, [('jour', 'C\'est fait')]);
+
+    await tap(tester, find.text('Y aller'));
+    expect(cubit.state.selected, DateTime(2026, 10, 13));
+    await leave(tester);
+  });
+
+  testWidgets('visée : la séance remplie se lit, la manquante se remplit', (
+    tester,
+  ) async {
+    review.show(reviewed());
+    await open(tester);
+    expect(find.text('Remplir'), findsOneWidget);
+
+    cubit.openSeance(idOf(k7A, slot(3)), window: JournalWindowMode.write);
+    await settle(tester);
+    expect(find.text('Précisez le devoir donné.'), findsOneWidget);
+    expect(find.textContaining('gardée'), findsOneWidget);
+    expect(review.read, contains('seance'));
+    expect(find.byType(EditableText), findsNothing);
+    expect(find.text('Modifier la séance'), findsNothing);
+    await CaptureBench.shoot(tester, 'suivi_seance');
+    await leave(tester);
+  });
+
+  for (final (name, size, scale) in tjFormats) {
+    testWidgets('le suivi tient en $name', (tester) async {
+      review.show(reviewed());
+      await open(tester, size: size, scale: scale);
+      expect(tester.takeException(), isNull);
+      await CaptureBench.shoot(tester, 'suivi_$name');
+      await leave(tester);
+    });
+  }
 
   testWidgets('« Remplir » puis « Annuler »', (tester) async {
     await open(tester);

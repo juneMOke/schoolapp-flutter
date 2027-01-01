@@ -51579,7 +51579,584 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accueilModuleTeachingDescription =>
-      'Each level\'s syllabuses: class progress, chapter order, lessons set aside.';
+      'Each level\'s syllabuses and the teachers\' class journals.';
+
+  @override
+  String get subMenuTeacherJournals => 'Teachers\' journals';
+
+  @override
+  String get tjnEyebrow => 'Class journals';
+
+  @override
+  String tjnCivility(String sex, String name) {
+    String _temp0 = intl.Intl.selectLogic(sex, {
+      'M': 'Mr $name',
+      'F': 'Ms $name',
+      'other': '$name',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get tjnViews => 'Teachers to show';
+
+  @override
+  String get tjnTeachers => 'Teachers';
+
+  @override
+  String get tjnAllShort => 'All';
+
+  @override
+  String get tjnToRemind => 'To remind';
+
+  @override
+  String tjnToRemindDetail(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'teachers',
+      one: 'teacher',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tjnToRemindHint => 'Some past lessons have not been filled in.';
+
+  @override
+  String get tjnToSign => 'To sign off';
+
+  @override
+  String tjnToSignDetail(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'complete days',
+      one: 'complete day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tjnToSignTitle => 'Days to sign off';
+
+  @override
+  String get tjnToSignHint => 'Every lesson of these days is filled in.';
+
+  @override
+  String get tjnAllTitle => 'All teachers';
+
+  @override
+  String get tjnAllHint =>
+      'Everyone\'s week, day by day. Tap a row for the details.';
+
+  @override
+  String get tjnSearch => 'Teacher or subject';
+
+  @override
+  String get tjnSearchClear => 'Clear the search';
+
+  @override
+  String get tjnNoMatch => 'No teacher matches this search.';
+
+  @override
+  String get tjnNoneToRemind => 'Every past lesson is filled in.';
+
+  @override
+  String get tjnNoneToSign => 'No day to sign off this week.';
+
+  @override
+  String get tjnColTeacher => 'Teacher';
+
+  @override
+  String get tjnColWeek => 'Week';
+
+  @override
+  String get tjnColFilled => 'Lessons filled in';
+
+  @override
+  String get tjnColProgramme => 'Syllabus';
+
+  @override
+  String tjnPreview(String name) {
+    return 'See the week of $name';
+  }
+
+  @override
+  String tjnMissing(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n lessons to fill in',
+      one: '1 lesson to fill in',
+      zero: 'Nothing to fill in',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tjnPastMissing(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n past lessons are not filled in',
+      one: '1 past lesson is not filled in',
+      zero: 'Nothing to fill in',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tjnReminded(String date) {
+    return 'reminder sent on $date';
+  }
+
+  @override
+  String tjnFilled(int n, int m) {
+    String _temp0 = intl.Intl.pluralLogic(
+      m,
+      locale: localeName,
+      other: '$m lessons',
+      one: '1 lesson',
+    );
+    return '$n of $_temp0 filled in';
+  }
+
+  @override
+  String tjnFilledShort(int n, int m) {
+    String _temp0 = intl.Intl.pluralLogic(
+      m,
+      locale: localeName,
+      other: '$m lessons',
+      one: '1 lesson',
+    );
+    return '$n of $_temp0';
+  }
+
+  @override
+  String tjnFilledOf(int n, int m) {
+    return '$n of $m';
+  }
+
+  @override
+  String tjnFilledCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n lessons filled in',
+      one: '1 lesson filled in',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tjnNothingDue => 'No past lesson';
+
+  @override
+  String tjnPlanned(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n lessons planned',
+      one: '1 lesson planned',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tjnLateCourses(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n courses behind',
+      one: '1 course behind',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tjnNoLateCourse => 'Not behind';
+
+  @override
+  String tjnDaysToSign(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days to sign off',
+      one: '1 day to sign off',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tjnDayNone => 'No lesson';
+
+  @override
+  String get tjnDayUpcoming => 'Coming up';
+
+  @override
+  String get tjnDayToday => 'In progress';
+
+  @override
+  String get tjnDayIncomplete => 'Incomplete';
+
+  @override
+  String get tjnDayComplete => 'Complete, to sign off';
+
+  @override
+  String get tjnDaySigned => 'Signed off';
+
+  @override
+  String get tjnDayChanged => 'Changed since signed off';
+
+  @override
+  String tjnDaySpoken(String day, String state) {
+    return '$day: $state';
+  }
+
+  @override
+  String tjnSignedBy(String name, String date) {
+    return 'signed off by $name on $date';
+  }
+
+  @override
+  String get tjnPreviousTeacher => 'Previous teacher';
+
+  @override
+  String get tjnNextTeacher => 'Next teacher';
+
+  @override
+  String get tjnNoClassThisWeek => 'No lesson this week.';
+
+  @override
+  String get tjnClose => 'Close';
+
+  @override
+  String get tjnEmptyTitle => 'No journal to follow';
+
+  @override
+  String get tjnEmptyHint =>
+      'Teachers appear once their courses are on the timetable.';
+
+  @override
+  String get tjnOffline =>
+      'Offline. Teachers\' journals are read online: what you see may be out of date.';
+
+  @override
+  String get crsRvManagement => 'The management';
+
+  @override
+  String crsRvSigned(String name, String date) {
+    return 'Signed off by $name, on $date';
+  }
+
+  @override
+  String crsRvReminder(String name, String date, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$name, on $date: $n lessons to fill in.',
+      one: '$name, on $date: 1 lesson to fill in.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crsRvFill => 'Go there';
+
+  @override
+  String crsRvUnread(String day) {
+    return 'The management made a remark on your journal of $day.';
+  }
+
+  @override
+  String get crsRvUnreadSpoken => 'remark to read';
+
+  @override
+  String get crsRvRead => 'Read';
+
+  @override
+  String get crsRvAnswerAgain => 'Answer again';
+
+  @override
+  String get crsRvReplySent => 'sent';
+
+  @override
+  String get crsRvReplyKept => 'kept, sent when the network is back';
+
+  @override
+  String get crsRvReplyRefused => 'refused by the server';
+
+  @override
+  String tjnSubjectsMore(String list, int n) {
+    return '$list and $n more';
+  }
+
+  @override
+  String get tjnErrNotOver => 'Wait until the day is over to sign it off.';
+
+  @override
+  String get tjnErrEmpty =>
+      'That day has no lesson: there is nothing to sign off.';
+
+  @override
+  String get tjnErrTooOld => 'You cannot go back more than four weeks.';
+
+  @override
+  String get tjnErrOffline => 'No connection. Nothing was sent: try again.';
+
+  @override
+  String get tjnErrServer =>
+      'The server could not answer. Try again in a moment.';
+
+  @override
+  String get tjnReplies => 'Replies';
+
+  @override
+  String get tjnRepliesDetail => 'to read';
+
+  @override
+  String get tjnRepliesTitle => 'Teachers\' replies';
+
+  @override
+  String get tjnRepliesHint =>
+      'They answer your remarks. All weeks are gathered here.';
+
+  @override
+  String get tjnNoReply => 'No reply to read.';
+
+  @override
+  String get tjnMarkRead => 'Mark as read';
+
+  @override
+  String get tjnReplyRead => 'Reply read';
+
+  @override
+  String get tjnAnswer => 'Answer';
+
+  @override
+  String get tjnYourAnswer => 'Your answer';
+
+  @override
+  String get tjnSeeDay => 'See the day';
+
+  @override
+  String tjnRemarkBy(String name) {
+    return 'Remark by $name';
+  }
+
+  @override
+  String get tjnRemind => 'Remind';
+
+  @override
+  String tjnRemindAll(int n) {
+    return 'Remind all $n';
+  }
+
+  @override
+  String tjnRemindOne(String name) {
+    return 'Remind $name';
+  }
+
+  @override
+  String tjnRemindMany(int n) {
+    return 'Remind $n teachers';
+  }
+
+  @override
+  String get tjnRemindedToday => 'Reminded today';
+
+  @override
+  String tjnRemindedCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n teachers reminded',
+      one: '1 teacher reminded',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tjnRemindedNone =>
+      'Nothing to send: already reminded today, or everything is filled in';
+
+  @override
+  String get tjnReminderText => 'Please complete your lessons before Saturday.';
+
+  @override
+  String get tjnReminderNote =>
+      'Each one receives the list of their own lessons.';
+
+  @override
+  String get tjnReadAndSign => 'Read and sign off';
+
+  @override
+  String get tjnOpenJournal => 'Open the journal';
+
+  @override
+  String get tjnBack => 'All teachers';
+
+  @override
+  String tjnSessions(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n lessons',
+      one: '1 lesson',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tjnSeeList => 'See as a list';
+
+  @override
+  String get tjnSeeBook => 'See the book';
+
+  @override
+  String get tjnNoClassThatDay => 'No lesson that day.';
+
+  @override
+  String get tjnColCourse => 'Course';
+
+  @override
+  String tjnSeeSession(String name) {
+    return 'See the $name lesson';
+  }
+
+  @override
+  String get tjnNotFilled => 'The teacher has not filled in this lesson.';
+
+  @override
+  String get tjnBlankTitle => 'Lesson not filled in';
+
+  @override
+  String get tjnBlankHint => 'The teacher has written nothing for this lesson.';
+
+  @override
+  String get tjnNotYet => 'Not filled in yet.';
+
+  @override
+  String tjnLesson(int n, int m) {
+    return 'Lesson $n of $m';
+  }
+
+  @override
+  String tjnLessonDone(int n, int m) {
+    return 'Lesson $n of $m, done';
+  }
+
+  @override
+  String tjnRemarks(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n remarks',
+      one: '1 remark',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tjnRemarksTitle => 'Remarks';
+
+  @override
+  String get tjnNoRemark => 'No remark.';
+
+  @override
+  String get tjnRemarkDo => 'Make a remark';
+
+  @override
+  String get tjnRemarkHint =>
+      'E.g. Remember to note the pupils in remedial work';
+
+  @override
+  String get tjnRemarkOnSession => 'Your remark on this lesson';
+
+  @override
+  String get tjnRemarkOnDay => 'Your remark on the day';
+
+  @override
+  String get tjnRemarkSent => 'sent, not read yet';
+
+  @override
+  String get tjnRemarkRead => 'read by the teacher';
+
+  @override
+  String get tjnDayRemarks => 'Remarks on the day';
+
+  @override
+  String get tjnDayRemarksHint =>
+      'The teacher gets them in their journal and can answer.';
+
+  @override
+  String get tjnSuggestGood => 'Well filled in, thank you';
+
+  @override
+  String get tjnSuggestGoal => 'Clarify the objective: “Be able to…”';
+
+  @override
+  String get tjnSuggestStory => 'Add how the lesson went';
+
+  @override
+  String get tjnSuggestPupils => 'Name the pupils to follow up';
+
+  @override
+  String get tjnVisaToDo => 'Day to sign off';
+
+  @override
+  String get tjnVisaComplete => 'Every lesson is filled in.';
+
+  @override
+  String tjnVisaMissing(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n lessons are missing',
+      one: '1 lesson is missing',
+    );
+    return '$_temp0. You can sign off anyway, or remind the teacher.';
+  }
+
+  @override
+  String get tjnVisaComing => 'Sign-off later';
+
+  @override
+  String get tjnVisaComingHint => 'This day has not happened yet.';
+
+  @override
+  String get tjnVisaToday => 'Wait until the day is over to sign it off.';
+
+  @override
+  String get tjnVisaDone => 'Day signed off';
+
+  @override
+  String tjnVisaBy(String name, String date) {
+    return '$name, on $date';
+  }
+
+  @override
+  String get tjnVisaChanged => 'changed since: read it again';
+
+  @override
+  String get tjnVisaDo => 'Sign off the day';
+
+  @override
+  String get tjnVisaRemove => 'Remove the sign-off';
+
+  @override
+  String get tjnVisaSaved => 'Day signed off';
+
+  @override
+  String get tjnVisaRemoved => 'Sign-off removed';
+
+  @override
+  String get tjnCoursesTitle => 'Their courses in the syllabus';
+
+  @override
+  String get tjnCoursesHint =>
+      'Share of the syllabus already covered. The mark shows where the course should be.';
 
   @override
   String get opgEyebrow => 'One syllabus per subject and level';

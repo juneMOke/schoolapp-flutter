@@ -168,6 +168,7 @@ abstract final class SyncPlanKeys {
   static const String academicsPreparations = 'academics.preparations';
   static const String academicsLeconVersions = 'academics.lecon-versions';
   static const String academicsLeconSuivis = 'academics.lecon-suivis';
+  static const String academicsJournalSuivi = 'academics.journal-suivi';
   static const String academicsObjectifsAtteints =
       'academics.objectifs-atteints';
   static const String editiqueDocuments = 'editique.documents';
@@ -317,6 +318,7 @@ const Map<String, List<String>> kSyncPlanAliases = {
   SyncPlanKeys.academicsCotes: ['academics_cotes'],
   SyncPlanKeys.academicsChapitres: ['academics_chapitres'],
   SyncPlanKeys.academicsJournal: ['academics_journal'],
+  SyncPlanKeys.academicsJournalSuivi: ['academics_journal_suivi'],
   SyncPlanKeys.academicsProgrammes: ['academics_programmes'],
   SyncPlanKeys.academicsPreparations: ['academics_preparations'],
   SyncPlanKeys.academicsLeconVersions: ['academics_lecon_versions'],
@@ -430,7 +432,7 @@ Set<String> pullCompletionSubjectsOf(String resource) {
 /// | `academics_journal` | `academics_journal:<coursId>` |
 /// | `academics_lecon_suivis` | `academics_lecon_suivis:<coursId>` |
 /// | `academics_objectifs_atteints` | `academics_objectifs_atteints:<coursId>` |
-/// | `academics_programmes`, `academics_preparations`, `academics_lecon_versions` | `…@<uid>` |
+/// | `academics_programmes`, `academics_preparations`, `academics_lecon_versions`, `academics_journal_suivi` | `…@<uid>` |
 /// | `academics_grades_referential` | `academics_grades_referential@<uid>` |
 /// | `schedule_sessions` | `schedule_sessions@<uid>` |
 /// | `editique_documents` | `editique_documents@<schoolId>` |
@@ -455,6 +457,7 @@ const Set<String> _kCursorKeyPrefixes = {
   'academics_cotes',
   'academics_chapitres',
   'academics_journal',
+  'academics_journal_suivi',
   'academics_programmes',
   'academics_preparations',
   'academics_lecon_versions',

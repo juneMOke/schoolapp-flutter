@@ -10,6 +10,7 @@ import 'package:school_app_flutter/features/class_journal/presentation/bloc/jour
 import 'package:school_app_flutter/features/class_journal/presentation/pages/journal_direction_page.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/pages/journal_page.dart';
 import 'package:school_app_flutter/features/course_programme/presentation/widgets/common/programme_write_gate.dart';
+import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_review_cubit.dart';
 
 /// Le journal de classe selon qui regarde :
 /// - la direction (`teacher.read`) : le journal d'un professeur, lu en ligne,
@@ -52,8 +53,15 @@ class _OwnJournal extends StatelessWidget {
   const _OwnJournal({required this.editable});
 
   @override
-  Widget build(BuildContext context) => BlocProvider<JournalWeekCubit>(
-    create: (_) => GetIt.instance<JournalWeekCubit>(),
+  Widget build(BuildContext context) => MultiBlocProvider(
+    providers: [
+      BlocProvider<JournalWeekCubit>(
+        create: (_) => GetIt.instance<JournalWeekCubit>(),
+      ),
+      BlocProvider<JournalReviewCubit>(
+        create: (_) => GetIt.instance<JournalReviewCubit>(),
+      ),
+    ],
     child: JournalPage(editable: editable),
   );
 }

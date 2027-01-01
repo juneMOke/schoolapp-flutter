@@ -23,6 +23,8 @@ import 'package:school_app_flutter/features/class_journal/presentation/widgets/w
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_lesson.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_day_sources.dart';
+import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_review_cubit.dart';
+import 'package:school_app_flutter/features/class_journal/presentation/widgets/review/journal_review_parts.dart';
 
 /// La fenêtre d'une séance : la lire, choisir d'où partir, l'écrire. Elle suit
 /// la séance ouverte dans [JournalWeekCubit] et se ferme avec elle.
@@ -53,7 +55,19 @@ class _JournalSeancePopinState extends State<JournalSeancePopin>
       _lines.indexWhere((l) => l.idOn(_state.selected) == _state.seanceId);
 
   bool get _writing =>
-      widget.editable && _state.window == JournalWindowMode.write;
+      widget.editable && !_locked && _state.window == JournalWindowMode.write;
+
+  /// Visée au moment de l'ouvrir. Un visa qui descend pendant la saisie ne
+  /// l'interrompt pas.
+  late bool _locked = _isLocked();
+
+  bool _isLocked() => switch (_state.seance) {
+    final line? => context.read<JournalReviewCubit>().state.locks(
+      line,
+      _state.selected,
+    ),
+    null => false,
+  };
 
   @override
   void initState() {
@@ -74,6 +88,11 @@ class _JournalSeancePopinState extends State<JournalSeancePopin>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state != AppLifecycleState.resumed) unawaited(_draft?.flush());
   }
+
+  /// Lue seulement : une séance visée ne se modifie plus.
+  bool _canWrite(JournalLine line) =>
+      widget.editable &&
+      !context.watch<JournalReviewCubit>().state.locks(line, _state.selected);
 
   /// Une séance déjà écrite s'ouvre tout de suite en saisie ; une vide
   /// demande d'abord d'où partir.
@@ -142,6 +161,7 @@ class _JournalSeancePopinState extends State<JournalSeancePopin>
         _closeDraft();
         _startFailed = false;
         _state = next;
+        _locked = _isLocked();
         _forward = _index >= before;
         _openDraft();
       } else {
@@ -248,6 +268,11 @@ class _JournalSeancePopinState extends State<JournalSeancePopin>
     final l10n = AppLocalizations.of(context)!;
     final line = _state.seance;
     if (line == null) return const SizedBox.shrink();
+    final canWrite = _canWrite(line);
+    final remarks = context.watch<JournalReviewCubit>().state.onLine(
+      line,
+      _state.selected,
+    );
     final draft = _draft;
     final course = JournalTexts.course(l10n, line);
     final due = line.isDue(_state.selected, _state.now);
@@ -288,13 +313,23 @@ class _JournalSeancePopinState extends State<JournalSeancePopin>
           if (line.entry?.isRejected ?? false)
             EteeloNotice.error(l10n.crsJnRejected),
           if (_startFailed) EteeloNotice.error(l10n.crsJnFillFailed),
+          if (remarks.isNotEmpty) ...[
+            KubaPopinCard(
+              child: JournalRemarkList(
+                key: ValueKey(_state.seanceId),
+                remarks: remarks,
+                editable: widget.editable,
+              ),
+            ),
+            const SizedBox(height: AppSpacing.md),
+          ],
           EtStepSwitcher(
             stepKey: ValueKey((_state.seanceId, _writing, draft != null)),
             forward: _forward,
             child: !_writing
                 ? JournalSeanceRead(
                     line: line,
-                    onWrite: widget.editable
+                    onWrite: canWrite
                         ? () => _cubit.setWindow(JournalWindowMode.write)
                         : null,
                   )
@@ -320,7 +355,7 @@ class _JournalSeancePopinState extends State<JournalSeancePopin>
           ),
         ],
       ),
-      foot: _foot(l10n, line, draft),
+      foot: _foot(l10n, line, draft, canWrite),
     );
   }
 
@@ -336,6 +371,7 @@ class _JournalSeancePopinState extends State<JournalSeancePopin>
     AppLocalizations l10n,
     JournalLine line,
     JournalSeanceDraft? draft,
+    bool canWrite,
   ) {
     if (!_writing) {
       return PopinPager(
@@ -344,15 +380,15 @@ class _JournalSeancePopinState extends State<JournalSeancePopin>
         onIndex: (i) => _cubit.openSeance(_lines[i].idOn(_state.selected)),
         previousTooltip: l10n.crsJnPrevious,
         nextTooltip: l10n.crsJnNext,
-        label: !widget.editable
+        label: !canWrite
             ? l10n.journalClose
             : !line.isBlank
             ? l10n.crsJnEdit
             : line.isDue(_state.selected, _state.now)
             ? l10n.crsJnFill
             : l10n.crsJnPrepare,
-        icon: widget.editable ? Icons.edit_outlined : Icons.close_rounded,
-        onOpen: widget.editable
+        icon: canWrite ? Icons.edit_outlined : Icons.close_rounded,
+        onOpen: canWrite
             ? () => _cubit.setWindow(JournalWindowMode.write)
             : () => Navigator.of(context).pop(),
       );

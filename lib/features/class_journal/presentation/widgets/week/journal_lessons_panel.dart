@@ -18,11 +18,14 @@ import 'package:school_app_flutter/features/class_journal/presentation/helpers/j
 import 'package:school_app_flutter/features/class_journal/presentation/widgets/week/journal_lesson_actions.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/widgets/week/journal_lesson_parts.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
+import 'package:school_app_flutter/features/class_journal/domain/entities/journal_review.dart';
+import 'package:school_app_flutter/features/class_journal/presentation/widgets/review/journal_review_parts.dart';
 
 /// Les séances du jour : un tableau, ou des cartes faute de place.
 class JournalLessonsPanel extends StatelessWidget {
   final JournalWeekState state;
   final JournalDay day;
+  final JournalReview review;
 
   /// La séance qui se remplit d'un geste en ce moment.
   final String? filling;
@@ -34,6 +37,7 @@ class JournalLessonsPanel extends StatelessWidget {
     required this.day,
     required this.callsOf,
     this.filling,
+    this.review = JournalReview.empty,
   });
 
   static const List<double?> _widths = [
@@ -111,7 +115,7 @@ class JournalLessonsPanel extends StatelessWidget {
             cells: [
               JournalHour(line: line, date: state.selected, now: state.now),
               _lead(line),
-              JournalLessonText(line: line),
+              _lesson(line),
               _fill(line),
               _actions(line, calls),
             ],
@@ -175,7 +179,7 @@ class JournalLessonsPanel extends StatelessWidget {
                   ),
                 ],
               ),
-              JournalLessonText(line: line),
+              _lesson(line),
               _fill(line),
               _actions(line, calls, expand: true),
             ],
@@ -184,6 +188,15 @@ class JournalLessonsPanel extends StatelessWidget {
       ),
     );
   }
+
+  Widget _lesson(JournalLine line) => Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      JournalLessonText(line: line),
+      JournalReviewPills(line: line, day: state.selected, review: review),
+    ],
+  );
 
   Widget _lead(JournalLine line) => SuiviLead(
     tile: CoursClassTile(

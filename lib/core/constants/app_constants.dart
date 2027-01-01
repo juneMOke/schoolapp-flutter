@@ -1337,7 +1337,9 @@ class AppConstants {
   // Palier d'école.
   // v224 (2027-01-01) : Cours v2, écran Chapitre — objectifs atteints par
   // classe.
-  static const int offlineDbSchemaVersion = 224;
+  // v225 (2027-01-01) : Cours v2, suivi du journal — visas, remarques et
+  // relances de la direction, réponses de l'enseignant. Palier d'école.
+  static const int offlineDbSchemaVersion = 225;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.
@@ -2258,6 +2260,11 @@ class AppConstants {
   static const String syncLeconSuivisEndpoint =
       '/api/v1/sync/academics/lecon-suivis';
 
+  /// Visas, remarques et relances de la direction, et les réponses (`/reponses`,
+  /// `/lectures`).
+  static const String syncJournalReviewEndpoint =
+      '/api/v1/sync/academics/journal-suivi';
+
   /// Les objectifs cochés, cours par cours.
   static const String syncObjectifsAtteintsEndpoint =
       '/api/v1/sync/academics/objectifs-atteints';
@@ -2310,6 +2317,11 @@ class AppConstants {
   /// (`academics.programme.manage`), en ligne.
   static const String academicsProgrammesEndpoint =
       '/api/v1/academics/programmes';
+
+  /// Les journaux de classe de tous les enseignants, suivis par la direction
+  /// (`academics.journal.review`), en ligne.
+  static const String academicsTeacherJournalsEndpoint =
+      '/api/v1/academics/journaux';
 
   /// **GET** = les enseignants de l'école, par nom (`teacher.read`).
   static const String teachersEndpoint = '/api/v1/teachers';

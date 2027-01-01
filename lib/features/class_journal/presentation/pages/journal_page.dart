@@ -30,6 +30,11 @@ import 'package:school_app_flutter/features/class_journal/presentation/widgets/w
 import 'package:school_app_flutter/features/class_journal/presentation/widgets/week/journal_week_hero.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/services/calendar_days.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
+import 'package:school_app_flutter/features/class_journal/domain/entities/journal_review.dart';
+import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_review_cubit.dart';
+import 'package:school_app_flutter/features/class_journal/presentation/widgets/review/journal_review_parts.dart';
+import 'package:school_app_flutter/core/components/results/results_panel.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 
 /// Cours ▸ Mon journal, côté professeur : la semaine, les séances du jour, et
 /// la fenêtre d'une séance. L'adresse retient le jour, la vue et la séance.
@@ -70,10 +75,14 @@ class _JournalPageState extends State<JournalPage> {
     if (_open) return;
     _open = true;
     final cubit = _cubit;
+    final review = context.read<JournalReviewCubit>();
     await showKubaPopin<void>(
       context,
-      BlocProvider<JournalWeekCubit>.value(
-        value: cubit,
+      MultiBlocProvider(
+        providers: [
+          BlocProvider<JournalWeekCubit>.value(value: cubit),
+          BlocProvider<JournalReviewCubit>.value(value: review),
+        ],
         child: JournalSeancePopin(editable: widget.editable),
       ),
     );
@@ -105,13 +114,17 @@ class _JournalPageState extends State<JournalPage> {
   }
 
   JournalLessonCalls _calls(JournalLine line) {
-    final id = line.idOn(_cubit.state.selected);
+    final day = _cubit.state.selected;
+    final id = line.idOn(day);
+    final editable =
+        widget.editable &&
+        !context.read<JournalReviewCubit>().state.locks(line, day);
     return JournalLessonCalls(
       onSee: () => _cubit.openSeance(id),
-      onWrite: widget.editable
+      onWrite: editable
           ? () => _cubit.openSeance(id, window: JournalWindowMode.write)
           : null,
-      onFill: widget.editable && line.planned != null
+      onFill: editable && line.planned != null
           ? () => unawaited(_fill(line))
           : null,
     );
@@ -121,63 +134,81 @@ class _JournalPageState extends State<JournalPage> {
   Widget build(BuildContext context) =>
       BlocConsumer<JournalWeekCubit, JournalWeekState>(
         listenWhen: (prev, curr) =>
-            (prev.seance == null) && (curr.seance != null),
-        listener: (context, _) => unawaited(_showSeance()),
-        builder: (context, state) => LocationParamsSync(
-          current: {
-            JournalPage.dayParam: state.selected == state.home
-                ? null
-                : CalendarDays.format(state.selected),
-            JournalPage.viewParam: state.mode == JournalViewMode.cahier
-                ? state.mode.name
-                : null,
-            JournalPage.seanceParam: state.seanceId,
-          },
-          onLocation: _follow,
-          child: AppPageBackground(
-            width: PageContentWidth.wide,
-            child: PageActionShortcut(
-              action: PageAction.refresh,
-              onInvoke: () => unawaited(_cubit.refresh()),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: AppSpacing.lg,
-                children: [
-                  JournalWeekHero(
-                    state: state,
-                    cubit: _cubit,
-                    editable: widget.editable,
+            (prev.seance == null) && (curr.seance != null) ||
+            prev.saving && !curr.saving,
+        listener: (context, state) {
+          // Une séance remplie sort du rappel.
+          if (!state.saving) {
+            unawaited(context.read<JournalReviewCubit>().refresh());
+          }
+          if (state.seance != null) unawaited(_showSeance());
+        },
+        builder: (context, state) =>
+            BlocBuilder<JournalReviewCubit, JournalReview>(
+              builder: (context, review) => LocationParamsSync(
+                current: {
+                  JournalPage.dayParam: state.selected == state.home
+                      ? null
+                      : CalendarDays.format(state.selected),
+                  JournalPage.viewParam: state.mode == JournalViewMode.cahier
+                      ? state.mode.name
+                      : null,
+                  JournalPage.seanceParam: state.seanceId,
+                },
+                onLocation: _follow,
+                child: AppPageBackground(
+                  width: PageContentWidth.wide,
+                  child: PageActionShortcut(
+                    action: PageAction.refresh,
+                    onInvoke: () => unawaited(_cubit.refresh()),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: AppSpacing.lg,
+                      children: [
+                        JournalWeekHero(
+                          state: state,
+                          cubit: _cubit,
+                          editable: widget.editable,
+                          review: review,
+                        ),
+                        JournalYearGate(
+                          onReady: (year) => unawaited(_cubit.start(year)),
+                          child: _body(context, state, review),
+                        ),
+                      ],
+                    ),
                   ),
-                  JournalYearGate(
-                    onReady: (year) => unawaited(_cubit.start(year)),
-                    child: _body(context, state),
-                  ),
-                ],
+                ),
               ),
             ),
-          ),
-        ),
       );
 
-  Widget _body(BuildContext context, JournalWeekState state) =>
-      switch (state.status) {
-        JournalWeekStatus.loading => const _Loading(),
-        JournalWeekStatus.failure => JournalFailureView(
-          failure: state.failure!,
-          onRetry: () => unawaited(_cubit.refresh()),
-        ),
-        JournalWeekStatus.ready => _Day(
-          state: state,
-          editable: widget.editable,
-          filling: _filling,
-          callsOf: _calls,
-          onDay: _cubit.select,
-        ),
-      };
+  Widget _body(
+    BuildContext context,
+    JournalWeekState state,
+    JournalReview review,
+  ) => switch (state.status) {
+    JournalWeekStatus.loading => const _Loading(),
+    JournalWeekStatus.failure => JournalFailureView(
+      failure: state.failure!,
+      onRetry: () => unawaited(_cubit.refresh()),
+    ),
+    JournalWeekStatus.ready => _Day(
+      state: state,
+      review: review,
+      pending: widget.editable ? review.pending(_cubit.rule) : null,
+      editable: widget.editable,
+      filling: _filling,
+      callsOf: _calls,
+      onDay: _cubit.select,
+    ),
+  };
 }
 
 class _Day extends StatefulWidget {
   final JournalWeekState state;
+  final JournalReview review;
+  final (ReviewReminder, List<RemindedSession>)? pending;
   final bool editable;
   final String? filling;
   final JournalLessonCalls Function(JournalLine line) callsOf;
@@ -185,6 +216,8 @@ class _Day extends StatefulWidget {
 
   const _Day({
     required this.state,
+    required this.review,
+    required this.pending,
     required this.editable,
     required this.filling,
     required this.callsOf,
@@ -240,6 +273,27 @@ class _DayState extends State<_Day> {
               {for (final e in closedBy) e.title}.join(', '),
             ),
           ),
+        JournalReviewNotices(
+          review: widget.review,
+          pending: widget.pending,
+          selected: state.selected,
+          onDay: widget.onDay,
+        ),
+        if (widget.review.onDay(state.selected) case final remarks
+            when remarks.isNotEmpty) ...[
+          ResultsPanel(
+            key: ValueKey(('remarks', state.selected)),
+            icon: Icons.chat_bubble_outline_rounded,
+            tone: AppColors.warningInk,
+            toneSoft: AppColors.crsTodoSoft,
+            title: l10n.tjnDayRemarks,
+            child: JournalRemarkList(
+              remarks: remarks,
+              editable: widget.editable,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.lg),
+        ],
         EtStepSwitcher(
           stepKey: ValueKey((state.selected, state.mode)),
           forward: _forward,
@@ -268,6 +322,7 @@ class _DayState extends State<_Day> {
     return JournalLessonsPanel(
       state: widget.state,
       day: day,
+      review: widget.review,
       filling: widget.filling,
       callsOf: widget.callsOf,
     );

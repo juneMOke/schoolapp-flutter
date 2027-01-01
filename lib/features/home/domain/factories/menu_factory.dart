@@ -519,6 +519,11 @@ class MenuFactory {
           title: l10n.subMenuSchoolProgrammes,
           route: AppRoutesNames.schoolProgrammes,
         ),
+        SubMenuItem(
+          id: MenuConstants.teacherJournalsId,
+          title: l10n.subMenuTeacherJournals,
+          route: AppRoutesNames.teacherJournals,
+        ),
       ],
     );
   }

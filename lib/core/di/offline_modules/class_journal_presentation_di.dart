@@ -29,6 +29,8 @@ import 'package:school_app_flutter/features/schedule/domain/repositories/schedul
 import 'package:school_app_flutter/core/helpers/school_time.dart';
 import 'package:school_app_flutter/features/teacher_courses/data/local/teacher_courses_reader.dart';
 import 'package:school_app_flutter/features/teacher_courses/domain/services/journal_programmes.dart';
+import 'package:school_app_flutter/features/class_journal/data/local/journal_review_dao.dart';
+import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_review_cubit.dart';
 
 /// Le journal de classe, côté écrans : cas d'usage, source de signaux, cubits
 /// (en fabrique — jamais singleton). Appelé par [registerClassJournal].
@@ -91,6 +93,14 @@ void registerClassJournalPresentation(GetIt getIt) {
                   ) ??
               '',
         ),
+      ),
+    )
+    ..registerFactory(
+      () => JournalReviewCubit(
+        dao: getIt<JournalReviewDao>(),
+        currentUser: getIt<CurrentUserContext>(),
+        push: () => getIt<SyncEngine>().flush(),
+        source: getIt<JournalChangeSource>(),
       ),
     )
     ..registerFactory(

@@ -1,3 +1,6 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/features/class_journal/domain/entities/journal_review.dart';
+import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_review_cubit.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/time_slot.dart';
 import 'dart:async';
 
@@ -99,6 +102,28 @@ class MemoryJournal extends Fake implements JournalRepository {
     entries[entry.id] = entry;
     saved.add(entry);
     return Right(entry);
+  }
+}
+
+/// Le suivi de la direction, en mémoire.
+class MemoryReview extends Cubit<JournalReview> implements JournalReviewCubit {
+  final List<String> read = [];
+  final List<(String, String)> replies = [];
+
+  MemoryReview([super.review = JournalReview.empty]);
+
+  void show(JournalReview review) => emit(review);
+
+  @override
+  Future<void> refresh() async {}
+
+  @override
+  Future<void> markRead(List<String> remarkIds) async => read.addAll(remarkIds);
+
+  @override
+  Future<Failure?> reply(String remarkId, String id, String text) async {
+    replies.add((remarkId, text));
+    return null;
   }
 }
 

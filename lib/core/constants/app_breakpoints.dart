@@ -244,6 +244,9 @@ class AppBreakpoints {
 
   /// Mon journal : six jours avec leur compte et deux flèches sur une ligne.
   static const double journalDaysFullMin = 960.0;
+
+  /// Le cahier d'un enseignant, lu par la direction : neuf colonnes.
+  static const double journalBookMin = 760.0;
   // Présences, fiche mensuelle (largeur de l'onglet) : au-delà, les élèves en
   // colonne à gauche, la fiche du mois à droite.
   static const double studentMonthSplitMin = 1100.0;

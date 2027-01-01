@@ -45,6 +45,7 @@ import 'package:school_app_flutter/core/database/schema/classroom_movement_schem
 import 'package:school_app_flutter/core/database/schema/school_calendar_schema.dart';
 import 'package:school_app_flutter/core/database/schema/treasury_schema.dart';
 import 'package:school_app_flutter/core/database/table_schema.dart';
+import 'package:school_app_flutter/core/database/schema/journal_review_schema.dart';
 
 part 'tenant_migrations_evaluation.dart';
 part 'tenant_migrations_parent_portal.dart';
@@ -447,6 +448,9 @@ Future<void> migrateTenantDatabase(
   }
   if (upTo(224)) {
     await _createTables(db, reachedGoalTables);
+  }
+  if (upTo(225)) {
+    await _createTables(db, journalReviewTables);
   }
 }
 

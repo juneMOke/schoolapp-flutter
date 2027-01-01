@@ -30,6 +30,9 @@ import 'package:school_app_flutter/features/communication/presentation/pages/ann
 import 'package:school_app_flutter/features/configuration/presentation/pages/configuration_settings_page.dart';
 import 'package:school_app_flutter/features/school_programmes/presentation/cubit/school_programmes_cubit.dart';
 import 'package:school_app_flutter/features/school_programmes/presentation/pages/school_programmes_page.dart';
+import 'package:school_app_flutter/features/teacher_journals/presentation/cubit/teacher_journals_cubit.dart';
+import 'package:school_app_flutter/features/teacher_journals/presentation/cubit/teacher_sheet_cubit.dart';
+import 'package:school_app_flutter/features/teacher_journals/presentation/pages/teacher_journals_page.dart';
 import 'package:school_app_flutter/features/documents/presentation/pages/documents_feature_scope.dart';
 import 'package:school_app_flutter/features/documents/presentation/pages/documents_page.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/pages/enrollment_feature_scope.dart';
@@ -303,6 +306,18 @@ class ShellScreen extends StatelessWidget {
         return BlocProvider<SchoolProgrammesCubit>(
           create: (_) => GetIt.instance<SchoolProgrammesCubit>(),
           child: const SchoolProgrammesPage(),
+        );
+      case MenuConstants.teacherJournalsId:
+        return MultiBlocProvider(
+          providers: [
+            BlocProvider<TeacherJournalsCubit>(
+              create: (_) => GetIt.instance<TeacherJournalsCubit>(),
+            ),
+            BlocProvider<TeacherSheetCubit>(
+              create: (_) => GetIt.instance<TeacherSheetCubit>(),
+            ),
+          ],
+          child: const TeacherJournalsPage(),
         );
       case MenuConstants.timetableId:
         return const ScheduleFeatureScope(child: TeacherTimetablePage());
