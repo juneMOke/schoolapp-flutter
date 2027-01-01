@@ -167,15 +167,17 @@ def adopter(a):
 @scenario("P6b Un chapitre v1 sans période en reçoit une, malgré celui déjà commencé", "op-prog", "direction", ecrit=True, ordre=65)
 def ranger_v1(a):
     """Les trois chapitres v1 sont sans période, et le premier est commencé."""
-    ouvrir_maths(a, "Équations du premier degré", ordre=1)
+    # Le journal (S12) a pu commencer le deuxième : il est alors verrouillé, et c'est le troisième qu'on range.
+    titre = "Inéquations" if chapitre("Équations du premier degré")["commenceEn"] else "Équations du premier degré"
+    ouvrir_maths(a, titre, ordre=1)
     montre(a, "Déplacez un chapitre")
-    monter(a, "Équations du premier degré")
+    monter(a, titre)
     montre(a, "1 chapitre déplacé")
     a.toucher("Enregistrer", -1)
     montre(a, "Enregistrer le nouvel ordre ?")
     a.toucher("Enregistrer", -1)
     montre(a, "Nouvel ordre enregistré")
-    a.verifie(chapitre("Équations du premier degré")["sousPeriodeId"] == periode(4)["id"], "Équations n'a pas reçu la période 4.")
+    a.verifie(chapitre(titre)["sousPeriodeId"] == periode(4)["id"], f"{titre} n'a pas reçu la période 4.")
     # Le premier, commencé : adopté, puis rangé dans la période où il a été vu, même close.
     a.ne_voit_plus("Nouvel ordre enregistré")
     a.toucher("Calcul littéral")

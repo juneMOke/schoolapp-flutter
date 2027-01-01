@@ -109,8 +109,8 @@ def lecon_au_journal(a):
     tout_parti(a)
     attend_base(a, lambda: seance(a, "(select titre from lecon where id = lecon_id) || '|' || lecon_terminee"), f"{LECONS[0]}|true",
                 "la leçon en base")
-    ouvrir(a, MES_COURS, "Tous mes cours")
-    montre(a, AIRES)
+    ouvrir_cours(a, AIRES)
+    montre(a, "1 sur 3 leçons")
     a.capture("cours-m5-avancement")
 
 
