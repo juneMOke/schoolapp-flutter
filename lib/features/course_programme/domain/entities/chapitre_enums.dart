@@ -30,9 +30,10 @@ enum ChapitreBlocType {
   final String wireValue;
 
   /// Valeur inconnue ⇒ `paragraphe` : un bloc venu d'un serveur plus récent
-  /// reste lisible plutôt que de disparaître.
+  /// reste lisible plutôt que de disparaître. La casse ne compte pas : le
+  /// serveur nomme ces types en majuscules.
   static ChapitreBlocType fromWire(String? value) => values.firstWhere(
-    (t) => t.wireValue == value,
+    (t) => t.wireValue == value?.toLowerCase(),
     orElse: () => ChapitreBlocType.paragraphe,
   );
 }
@@ -47,8 +48,9 @@ enum RessourceType {
 
   final String wireValue;
 
+  /// Valeur inconnue ⇒ `manuel`. La casse ne compte pas.
   static RessourceType fromWire(String? value) => values.firstWhere(
-    (t) => t.wireValue == value,
+    (t) => t.wireValue == value?.toLowerCase(),
     orElse: () => RessourceType.manuel,
   );
 }

@@ -2,6 +2,7 @@ import 'package:dartz/dartz.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_entry.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_fields.dart';
+import 'package:school_app_flutter/features/class_journal/domain/entities/journal_lesson.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_seance_key.dart';
 import 'package:school_app_flutter/features/class_journal/domain/repositories/journal_repository.dart';
 import 'package:school_app_flutter/features/class_journal/domain/services/journal_prefill.dart';
@@ -74,5 +75,11 @@ class SaveJournalEntryUseCase {
     JournalSeanceKey key, {
     required JournalFields fields,
     String? chapitreId,
-  }) => _journal.save(key, fields: fields, chapitreId: chapitreId);
+    JournalLesson? lesson,
+  }) => _journal.save(
+    key,
+    fields: fields,
+    chapitreId: chapitreId,
+    lesson: lesson,
+  );
 }

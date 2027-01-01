@@ -7,6 +7,9 @@ import 'package:school_app_flutter/features/class_journal/domain/entities/journa
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_status.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/time_slot.dart';
 
+/// « Leçon 3 sur 5 », terminée ou non.
+typedef JournalTaggedLesson = ({int rank, int count, bool done});
+
 /// L'étiquette « Chap. i · séance n » d'une séance rattachée.
 class JournalChapterTag extends Equatable {
   /// Rang du chapitre dans le cours, à partir de 1.
@@ -17,14 +20,18 @@ class JournalChapterTag extends Equatable {
   /// tant qu'elle n'est pas renseignée.
   final int? seanceNo;
 
+  /// La leçon vue, son rang dans le chapitre, et si la séance l'a terminée.
+  final JournalTaggedLesson? lesson;
+
   const JournalChapterTag({
     required this.number,
     required this.title,
     this.seanceNo,
+    this.lesson,
   });
 
   @override
-  List<Object?> get props => [number, title, seanceNo];
+  List<Object?> get props => [number, title, seanceNo, lesson];
 }
 
 /// Une pause de la grille de sonnerie de l'école (heures `HH:mm:ss`).

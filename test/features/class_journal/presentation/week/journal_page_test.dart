@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/features/class_journal/domain/entities/journal_lesson.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/widgets/app_page_background.dart';
@@ -160,6 +161,52 @@ void main() {
     await leave(tester);
   });
 
+  testWidgets('la leçon se choisit, se termine, et se lit', (tester) async {
+    bench.lessons = lessonsOf7B;
+    await open(tester);
+    cubit.openSeance(idOf(k7B, slot(4)), window: JournalWindowMode.write);
+    await settle(tester);
+    await tap(tester, find.text('Reprendre le chapitre 7 : Proportionnalité'));
+    final taken = bench.journal.saved.last;
+    expect(taken.lesson, const JournalLesson('l2'), reason: 'la 1 est faite');
+    expect(taken.fields.contenu, 'Prendre 1/2 d\'un tout');
+    expect(taken.fields.objectif, 'Partager');
+
+    await tap(tester, find.text('Leçon terminée avec cette séance'));
+    await tester.pump(AppMotion.autosaveDebounce);
+    await settle(tester);
+    expect(
+      bench.journal.saved.last.lesson,
+      const JournalLesson('l2', done: true),
+    );
+
+    cubit.setWindow(JournalWindowMode.read);
+    await settle(tester);
+    expect(find.text('Chapitre 7, leçon 2 sur 3'), findsWidgets);
+    expect(find.text('Leçon terminée'), findsWidgets);
+    await leave(tester);
+  });
+
+  testWidgets('modifier une séance garde sa leçon', (tester) async {
+    bench.lessons = lessonsOf7B;
+    final seance = bench.entryOn(
+      k7B,
+      slot(4),
+      lesson: const JournalLesson('l3', done: true),
+    );
+    await open(tester);
+    cubit.openSeance(seance, window: JournalWindowMode.write);
+    await settle(tester);
+    await tester.enterText(find.byType(TextField).first, 'Autre objectif');
+    await tester.pump(AppMotion.autosaveDebounce);
+    await settle(tester);
+    expect(
+      bench.journal.saved.single.lesson,
+      const JournalLesson('l3', done: true),
+    );
+    await leave(tester);
+  });
+
   testWidgets('copier l\'autre classe prévient, et laisse l\'observation', (
     tester,
   ) async {
@@ -265,6 +312,12 @@ void main() {
   ];
   for (final (name, size, scale) in formats) {
     testWidgets('tient en $name', (tester) async {
+      bench.lessons = {...lessonsOf7B, k7A: lessonsOf7B[k7B]!};
+      bench.entryOn(
+        k7A,
+        slot(3),
+        lesson: const JournalLesson('l2', done: true),
+      );
       await open(tester, size: size, scale: scale);
       Future<void> shoot(String key) async {
         expect(tester.takeException(), isNull, reason: '$name $key');

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/features/class_journal/domain/entities/journal_lesson.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_fields.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_status.dart';
@@ -99,6 +100,25 @@ void main() {
     expect(cubit.state.lineOf(id)!.isBlank, isTrue);
     expect(cubit.state.focus?.coursId, k7B);
   });
+
+  test(
+    '« Remplir » cite la leçon à faire, et relit où en est la classe',
+    () async {
+      bench.lessons = lessonsOf7B;
+      final cubit = bench.cubit();
+      addTearDown(cubit.close);
+      await cubit.start(JournalWeekBench.year);
+      final reads = bench.reads;
+      final line = cubit.state.day!.lines.firstWhere((l) => l.coursId == k7B);
+      expect(await cubit.fill(line), 'Proportionnalité');
+      expect(bench.journal.saved.single.lesson, const JournalLesson('l2'));
+      await pumpEventQueue();
+      expect(bench.reads, greaterThan(reads));
+      await cubit.undoFill(line.idOn(JournalWeekBench.wednesday));
+      expect(bench.journal.saved.last.lesson, isNull);
+      expect(bench.journal.saved.last.isBlank, isTrue);
+    },
+  );
 
   test('« Annuler » ne touche pas une séance retouchée depuis', () async {
     await start();

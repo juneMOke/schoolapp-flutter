@@ -36,6 +36,7 @@ class MenuFactory {
       _createClassesMenu(l10n),
       _createDisciplinesMenu(l10n),
       _createCoursesMenu(l10n),
+      _createTeachingMenu(l10n),
       _createAgendaMenu(l10n),
       _createResultatsMenu(l10n),
       _createDocumentsMenu(l10n),
@@ -501,6 +502,22 @@ class MenuFactory {
           id: MenuConstants.myCoursesId,
           title: l10n.subMenuMyCourses,
           route: AppRoutesNames.myCourses,
+        ),
+      ],
+    );
+  }
+
+  /// Menu Orga pédagogique : les programmes de l'école.
+  static MenuItem _createTeachingMenu(AppLocalizations l10n) {
+    return MenuItem(
+      id: MenuConstants.teachingMenuId,
+      title: l10n.menuTeaching,
+      icon: Icons.layers_outlined,
+      subMenus: [
+        SubMenuItem(
+          id: MenuConstants.schoolProgrammesId,
+          title: l10n.subMenuSchoolProgrammes,
+          route: AppRoutesNames.schoolProgrammes,
         ),
       ],
     );

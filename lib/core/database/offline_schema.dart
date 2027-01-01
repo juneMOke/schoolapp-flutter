@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/database/schema/teacher_programme_schema.dart';
 import 'package:school_app_flutter/core/database/schema/receipt_book_schema.dart';
 import 'package:school_app_flutter/core/database/schema/recovery_follow_up_schema.dart';
 import 'package:school_app_flutter/core/database/schema/student_document_schema.dart';
@@ -148,6 +149,7 @@ List<TableSchema> buildOfflineSchema() => [
   ...payrollDashboardCacheTables, // RH — tableau de bord de la paie gardé (v221)
   ...studentPhotoTables, // Photo de l'élève — miroir du flux et geste en attente
   ...courseProgrammeTables, // Cours ▸ Mes cours — le programme (chapitres)
+  ...teacherProgrammeTables, // Cours ▸ Mes cours v2 — programmes, leçons, suivi
   ...enrollmentSuspensionTables, // Inscriptions — désactivation d'élèves
   ...classJournalTables, // Cours ▸ Mon journal — le journal de classe
   ...boutiqueDashboardCacheTables, // Boutique — photo hors ligne du tableau de bord

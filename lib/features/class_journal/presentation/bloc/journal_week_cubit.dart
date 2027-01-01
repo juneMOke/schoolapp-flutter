@@ -10,6 +10,7 @@ import 'package:school_app_flutter/features/class_journal/domain/entities/journa
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_fields.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_line.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_seance_key.dart';
+import 'package:school_app_flutter/features/class_journal/domain/services/journal_ids.dart';
 import 'package:school_app_flutter/features/class_journal/domain/services/journal_calendar.dart';
 import 'package:school_app_flutter/features/class_journal/domain/services/journal_day_composer.dart';
 import 'package:school_app_flutter/features/class_journal/domain/services/journal_fill_rule.dart';
@@ -19,6 +20,7 @@ import 'package:school_app_flutter/features/class_journal/domain/usecases/prefil
 import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_change_source.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_week_state.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_element.dart';
+import 'package:school_app_flutter/features/class_journal/domain/entities/journal_lesson.dart';
 
 /// Mon journal : la semaine du professeur, lue une fois sur la tablette puis
 /// composée à l'heure qu'il est. Une écriture se voit tout de suite ; chaque
@@ -173,14 +175,19 @@ class JournalWeekCubit extends Cubit<JournalWeekState> {
   Future<List<Chapitre>> chaptersOf(JournalLine line) =>
       _prefill.chapters(line.coursId, slotOrder: _slotOrder);
 
+  /// Le chapitre tel que « Mes cours » le montre, avec ses leçons.
+  JournalChapterRef? chapterRef(String? id) => _sources?.chapters[id];
+
   /// La séance recopiée du chapitre ; [current] garde ce qui n'en vient pas.
   Future<JournalFields?> prefill(
     JournalLine line,
     String chapitreId, {
+    String? lessonId,
     JournalFields? current,
   }) => _prefill(
     line.coursId,
     chapitreId,
+    lesson: chapterRef(chapitreId)?.lesson(lessonId),
     slotOrder: _slotOrder,
     current: current,
   );
@@ -256,15 +263,27 @@ class JournalWeekCubit extends Cubit<JournalWeekState> {
     JournalSeanceKey key, {
     required JournalFields fields,
     required String? chapitreId,
+    JournalLesson? lesson,
   }) async {
     _writes++;
     if (!isClosed) emit(state.copyWith(saving: true));
-    final result = await _save(key, fields: fields, chapitreId: chapitreId);
+    final result = await _save(
+      key,
+      fields: fields,
+      chapitreId: chapitreId,
+      lesson: lesson,
+    );
     _writes--;
+    final id = JournalIds.entryId(key);
+    final before = _sources?.entries.where((e) => e.id == id).firstOrNull;
     result.fold((_) {}, _keep);
     if (!isClosed) {
       emit(state.copyWith(saving: _writes > 0, saveFailed: result.isLeft()));
       _show();
+      // La leçon change où en est la classe : la prochaine séance aussi.
+      if (result.fold((_) => false, (e) => e.lesson != before?.lesson)) {
+        unawaited(refresh());
+      }
     }
     return result;
   }
@@ -280,12 +299,14 @@ class JournalWeekCubit extends Cubit<JournalWeekState> {
     final planned = line.planned;
     final date = state.selected;
     if (planned == null || !line.isBlank) return null;
-    final fields = await prefill(line, planned.id);
+    final lesson = planned.nextLesson;
+    final fields = await prefill(line, planned.id, lessonId: lesson?.id);
     if (fields == null || isClosed) return null;
     final saved = await save(
       line.keyOn(date),
       fields: fields,
       chapitreId: planned.id,
+      lesson: lesson == null ? null : JournalLesson(lesson.id),
     );
     return saved.fold((_) => null, (entry) {
       if (!isClosed) {
@@ -305,7 +326,8 @@ class JournalWeekCubit extends Cubit<JournalWeekState> {
     if (filled == null ||
         current == null ||
         current.fields != filled.fields ||
-        current.chapitreId != filled.chapitreId) {
+        current.chapitreId != filled.chapitreId ||
+        current.lesson != filled.lesson) {
       return;
     }
     await save(filled.key, fields: JournalFields.empty, chapitreId: null);

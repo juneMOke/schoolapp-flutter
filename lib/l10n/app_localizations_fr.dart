@@ -15652,6 +15652,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'L\'enregistrement a échoué sur la tablette.';
 
   @override
+  String get syncAggregatePreparation => 'Préparation de chapitre';
+
+  @override
   String get syncAggregateChapitre => 'Chapitre du programme';
 
   @override
@@ -52519,4 +52522,951 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get journalStatusInProgress => 'En cours';
+
+  @override
+  String get menuTeaching => 'Orga pédagogique';
+
+  @override
+  String get subMenuSchoolProgrammes => 'Programmes';
+
+  @override
+  String get accueilModuleTeachingDescription =>
+      'Les programmes de chaque niveau : avancement des classes, ordre des chapitres, leçons laissées de côté.';
+
+  @override
+  String get opgEyebrow => 'Un programme par branche et par niveau';
+
+  @override
+  String get opgTitle => 'Programmes';
+
+  @override
+  String opgClasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count classes',
+      one: '$count classe',
+      zero: 'Aucune classe',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String opgBranches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count branches',
+      one: '$count branche',
+      zero: 'Aucune branche',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String opgChapters(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count chapitres',
+      one: '$count chapitre',
+      zero: 'Aucun chapitre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String opgLessons(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count leçons',
+      one: '$count leçon',
+      zero: 'Aucune leçon',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get opgLevels => 'Niveau';
+
+  @override
+  String get opgViews => 'Programmes à montrer';
+
+  @override
+  String get opgAll => 'Tous les programmes';
+
+  @override
+  String get opgAllShort => 'Tous';
+
+  @override
+  String get opgLate => 'En retard';
+
+  @override
+  String get opgLateDetail => 'dans au moins une classe';
+
+  @override
+  String get opgUntreated => 'Leçons non traitées';
+
+  @override
+  String get opgUntreatedShort => 'Non traitées';
+
+  @override
+  String get opgUntreatedDetail => 'à voir';
+
+  @override
+  String opgListTitle(String level) {
+    return 'Programmes de $level';
+  }
+
+  @override
+  String opgLateTitle(String level) {
+    return 'Programmes en retard, $level';
+  }
+
+  @override
+  String get opgListHint =>
+      'Part du programme déjà vue par chaque classe. Le trait marque où elle devrait en être.';
+
+  @override
+  String get opgColProgramme => 'Programme';
+
+  @override
+  String get opgColActions => 'Actions';
+
+  @override
+  String get opgColChapter => 'Chapitre';
+
+  @override
+  String opgUntreatedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count leçons non traitées',
+      one: '$count leçon non traitée',
+      zero: 'Aucune leçon non traitée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get opgIdle => 'Pas commencé';
+
+  @override
+  String get opgIdleLong => 'Pas encore commencé';
+
+  @override
+  String get opgOpen => 'Ouvrir';
+
+  @override
+  String get opgOpenProgramme => 'Ouvrir le programme';
+
+  @override
+  String opgPreview(String name) {
+    return 'Voir $name';
+  }
+
+  @override
+  String get opgNoLate => 'Aucun retard à ce niveau.';
+
+  @override
+  String get opgEmptyTitle => 'Aucun programme';
+
+  @override
+  String get opgEmptyHint =>
+      'Les programmes apparaissent dès que l’école a ouvert des classes et choisi leurs branches.';
+
+  @override
+  String get opgOffline =>
+      'Hors connexion. Les programmes se lisent et se changent en ligne : ce que vous voyez peut dater.';
+
+  @override
+  String opgExpected(int percent) {
+    return 'attendu $percent %';
+  }
+
+  @override
+  String get opgOnTime => 'Dans les temps';
+
+  @override
+  String get opgDone => 'Terminé';
+
+  @override
+  String get opgOngoing => 'En cours';
+
+  @override
+  String get opgComing => 'À venir';
+
+  @override
+  String opgOfLessons(int done, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count leçons',
+      one: '$count leçon',
+      zero: '$count leçon',
+    );
+    return '$done sur $_temp0';
+  }
+
+  @override
+  String opgClassesOf(String level, int count, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'classes',
+      one: 'classe',
+    );
+    return '$level, $_temp0 $names';
+  }
+
+  @override
+  String opgOrderChanged(String date) {
+    return 'Ordre changé le $date';
+  }
+
+  @override
+  String get opgAddChapter => 'Ajouter un chapitre';
+
+  @override
+  String get opgChangeOrder => 'Changer l’ordre';
+
+  @override
+  String opgLessonAt(int rank, int count, String title) {
+    return 'Leçon $rank sur $count : $title';
+  }
+
+  @override
+  String get opgFinished => 'Programme terminé';
+
+  @override
+  String get opgChaptersTitle => 'Chapitres';
+
+  @override
+  String get opgChaptersHint =>
+      'Un chapitre déjà commencé par une classe garde sa place.';
+
+  @override
+  String get opgAllStarted =>
+      'Tous les chapitres sont commencés, l’ordre ne peut plus changer cette année.';
+
+  @override
+  String get opgNoChapterTitle => 'Aucun chapitre';
+
+  @override
+  String opgNoChapterHint(String classes) {
+    return 'Ce cours existe en $classes, il lui manque son programme. Ajoutez les chapitres et leurs leçons.';
+  }
+
+  @override
+  String get opgNoChapterInPeriod => 'Aucun chapitre dans cette période.';
+
+  @override
+  String get opgNoPeriod => 'Sans période';
+
+  @override
+  String opgLessonCodes(String lessons, String first, String last) {
+    return '$lessons, $first à $last';
+  }
+
+  @override
+  String opgAddedBy(String name) {
+    return 'Ajouté par $name';
+  }
+
+  @override
+  String opgSetAside(String className, String reason) {
+    return '$className : $reason';
+  }
+
+  @override
+  String opgSetAsideBare(String className) {
+    return 'Non traitée en $className';
+  }
+
+  @override
+  String get opgEdit => 'Modifier';
+
+  @override
+  String get opgAdopt => 'En faire un chapitre de l’école';
+
+  @override
+  String opgAdoptHint(String name) {
+    return 'Toutes les classes du niveau le suivront. $name garde sa préparation, mais ne pourra plus changer le titre ni les leçons.';
+  }
+
+  @override
+  String get opgAdopted => 'Chapitre de l’école';
+
+  @override
+  String get opgNewChapter => 'Nouveau chapitre';
+
+  @override
+  String get opgEditChapter => 'Modifier le chapitre';
+
+  @override
+  String get opgTheChapter => 'Le chapitre';
+
+  @override
+  String get opgFieldTitle => 'Titre';
+
+  @override
+  String get opgFieldTitleHint => 'Ex. Les fractions';
+
+  @override
+  String get opgFieldBranch => 'Branche';
+
+  @override
+  String get opgFieldPeriod => 'Période';
+
+  @override
+  String opgPeriodLocked(String classes) {
+    return 'Déjà commencé en $classes : il garde sa période.';
+  }
+
+  @override
+  String get opgPeriodClosed => 'Clôturée';
+
+  @override
+  String get opgPeriodOver => 'Passée';
+
+  @override
+  String get opgItsLessons => 'Ses leçons';
+
+  @override
+  String get opgLessonsField => 'Une leçon par ligne';
+
+  @override
+  String get opgLessonsHint =>
+      'Ex. Découvrir la notion\nS’entraîner\nRésoudre un problème';
+
+  @override
+  String opgLessonNumber(int rank) {
+    return 'Leçon $rank';
+  }
+
+  @override
+  String get opgLessonAdd => 'Ajouter une leçon';
+
+  @override
+  String get opgLessonRemove => 'Retirer cette leçon';
+
+  @override
+  String get opgLessonKept =>
+      'Une leçon déjà vue, en cours ou laissée de côté par une classe ne se retire plus.';
+
+  @override
+  String opgFormNote(String classes) {
+    return 'Ce chapitre sera au programme de $classes. Chaque enseignant y ajoutera son cours.';
+  }
+
+  @override
+  String get opgAdd => 'Ajouter';
+
+  @override
+  String get opgSave => 'Enregistrer';
+
+  @override
+  String get opgDeleteChapter => 'Supprimer ce chapitre';
+
+  @override
+  String opgDeleteAsk(String title) {
+    return 'Supprimer « $title » ?';
+  }
+
+  @override
+  String get opgDeleteHint =>
+      'Le chapitre et ses leçons quittent le programme de toutes les classes du niveau.';
+
+  @override
+  String get opgDelete => 'Supprimer';
+
+  @override
+  String get opgErrTitle => 'Donnez un titre au chapitre.';
+
+  @override
+  String get opgErrDuplicate => 'Ce chapitre existe déjà.';
+
+  @override
+  String get opgErrLessons => 'Écrivez au moins une leçon.';
+
+  @override
+  String opgErrLessonsMany(int max) {
+    return 'Un chapitre a au plus $max leçons.';
+  }
+
+  @override
+  String opgErrLessonLong(int max) {
+    return 'Une leçon ne dépasse pas $max caractères.';
+  }
+
+  @override
+  String get opgErrPeriod => 'Choisissez une période.';
+
+  @override
+  String get opgErrBranch => 'Choisissez une branche.';
+
+  @override
+  String get opgErrLessonUsed =>
+      'Une des leçons retirées sert déjà : une classe l’a vue, en cours ou laissée de côté, ou un enseignant y a rédigé son cours.';
+
+  @override
+  String get opgErrChapterUsed =>
+      'Ce chapitre sert déjà : une classe ou un enseignant y a travaillé, ou une évaluation porte dessus. Il ne peut plus être supprimé.';
+
+  @override
+  String get opgErrOfTeacher =>
+      'Ce chapitre appartient à un enseignant : faites-en d’abord un chapitre de l’école.';
+
+  @override
+  String get opgErrOutdated =>
+      'Le programme a changé entre-temps. Voici sa version à jour, refaites votre changement.';
+
+  @override
+  String get opgErrOffline =>
+      'Pas de connexion. Rien n’a été enregistré, réessayez.';
+
+  @override
+  String get opgErrForbidden =>
+      'Votre compte n’a pas le droit de changer les programmes.';
+
+  @override
+  String get opgErrServer =>
+      'Le serveur n’a pas pu enregistrer. Réessayez dans un instant.';
+
+  @override
+  String get opgChapterAdded => 'Chapitre ajouté au programme';
+
+  @override
+  String get opgChapterSaved => 'Chapitre enregistré';
+
+  @override
+  String get opgChapterDeleted => 'Chapitre supprimé';
+
+  @override
+  String get opgOrderHint =>
+      'Déplacez un chapitre avec les flèches, ou faites-le glisser. Au bord d’une période, il passe dans la suivante.';
+
+  @override
+  String opgUpOf(String title) {
+    return 'Monter $title';
+  }
+
+  @override
+  String opgDownOf(String title) {
+    return 'Descendre $title';
+  }
+
+  @override
+  String opgStartedIn(String classes) {
+    return 'Déjà commencé en $classes';
+  }
+
+  @override
+  String opgBeforeChapter(int rank) {
+    return 'Avant : chapitre $rank';
+  }
+
+  @override
+  String opgBeforePeriod(String period) {
+    return 'Avant : $period';
+  }
+
+  @override
+  String opgMoved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count chapitres déplacés',
+      one: '$count chapitre déplacé',
+      zero: 'Aucun changement',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String opgMovedTo(String title, int rank, String period) {
+    return '$title : chapitre $rank, $period';
+  }
+
+  @override
+  String get opgOrderAsk => 'Enregistrer le nouvel ordre ?';
+
+  @override
+  String opgChapterFrom(int rank) {
+    return 'Chapitre $rank';
+  }
+
+  @override
+  String opgChapterTo(int rank) {
+    return 'chapitre $rank';
+  }
+
+  @override
+  String opgTeachersSee(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ces enseignants verront le changement dans Mes cours :',
+      one: 'Cet enseignant verra le changement dans Mes cours :',
+      zero: 'Aucun enseignant à prévenir pour le moment.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get opgWord => 'Un mot pour eux, si besoin';
+
+  @override
+  String get opgWordHint => 'Ex. On avance les équations avant l’examen';
+
+  @override
+  String get opgOrderSaved => 'Nouvel ordre enregistré, enseignants prévenus';
+
+  @override
+  String get opgHistory => 'Changements d’ordre';
+
+  @override
+  String opgHistoryBy(String date, String name) {
+    return '$date, $name';
+  }
+
+  @override
+  String get opgHistoryEmpty => 'Aucun changement d’ordre.';
+
+  @override
+  String get opgClose => 'Fermer';
+
+  @override
+  String opgUntreatedTitle(String level) {
+    return 'Leçons non traitées, $level';
+  }
+
+  @override
+  String get opgUntreatedHint =>
+      'Un enseignant peut laisser une leçon de côté, en donnant son motif.';
+
+  @override
+  String get opgUntreatedNone => 'Aucune leçon laissée de côté à ce niveau.';
+
+  @override
+  String get opgWaiting => 'À voir';
+
+  @override
+  String get opgSeen => 'Déjà vues';
+
+  @override
+  String opgWhere(String subject, int rank, String title) {
+    return '$subject, chapitre $rank : $title';
+  }
+
+  @override
+  String opgWhereBare(String subject, String title) {
+    return '$subject, $title';
+  }
+
+  @override
+  String opgTeacherOn(String name, String date) {
+    return '$name, le $date';
+  }
+
+  @override
+  String get opgAccept => 'Accepter';
+
+  @override
+  String get opgRedo => 'Faire reprendre';
+
+  @override
+  String get opgAccepted => 'Acceptée';
+
+  @override
+  String get opgRedoAsked => 'Reprise demandée';
+
+  @override
+  String get opgRedoTitle => 'Faire reprendre cette leçon';
+
+  @override
+  String opgReasonBy(String name, String reason) {
+    return 'Motif donné par $name : $reason';
+  }
+
+  @override
+  String opgReason(String reason) {
+    return 'Motif : $reason';
+  }
+
+  @override
+  String get opgMessage => 'Votre message';
+
+  @override
+  String get opgMessageHint => 'Ex. Le matériel est disponible au bureau';
+
+  @override
+  String get opgRedoNote =>
+      'L’enseignant verra la demande sur la leçon. Elle disparaît d’ici quand il la remet au programme.';
+
+  @override
+  String get opgSend => 'Envoyer';
+
+  @override
+  String get opgReasonAccepted => 'Motif accepté';
+
+  @override
+  String opgRequestSent(String name) {
+    return 'Demande envoyée à $name';
+  }
+
+  @override
+  String get opgRequestSentBare => 'Demande enregistrée';
+
+  @override
+  String get opgPeriodBehind => 'Une classe est déjà plus loin';
+
+  @override
+  String get opgPreviousChapter => 'Chapitre précédent';
+
+  @override
+  String get opgNextChapter => 'Chapitre suivant';
+
+  @override
+  String get opgPreviousProgramme => 'Programme précédent';
+
+  @override
+  String get opgNextProgramme => 'Programme suivant';
+
+  @override
+  String get opgReadOffline =>
+      'Pas de connexion. Réessayez une fois le réseau revenu.';
+
+  @override
+  String get opgReadFailed =>
+      'Le serveur n’a pas répondu. Réessayez dans un instant.';
+
+  @override
+  String get opgRetry => 'Réessayer';
+
+  @override
+  String get mcrEyebrow => 'Un cours par niveau, pour toutes vos classes';
+
+  @override
+  String get mcrTitle => 'Mes cours';
+
+  @override
+  String mcrCourses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cours',
+      one: '$count cours',
+      zero: 'Aucun cours',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mcrViews => 'Cours à montrer';
+
+  @override
+  String get mcrAll => 'Tous les cours';
+
+  @override
+  String get mcrAllShort => 'Tous';
+
+  @override
+  String get mcrListTitle => 'Tous mes cours';
+
+  @override
+  String get mcrLateTitle => 'Cours en retard';
+
+  @override
+  String get mcrListHint =>
+      'Vous adaptez le cours une seule fois. Chaque classe garde son rythme.';
+
+  @override
+  String get mcrColCourse => 'Cours';
+
+  @override
+  String get mcrColClasses => 'Où en sont vos classes';
+
+  @override
+  String get mcrColLessons => 'Leçons';
+
+  @override
+  String mcrWhere(String chapter, int rank, int count) {
+    return '$chapter, leçon $rank sur $count';
+  }
+
+  @override
+  String mcrReadyOf(int ready, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      ready,
+      locale: localeName,
+      other: '$ready leçons prêtes sur $count',
+      one: '$ready leçon prête sur $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mcrInProgramme(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count leçons au programme',
+      one: '$count leçon au programme',
+      zero: 'Aucune leçon au programme',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mcrNoneWritten => 'Aucune rédigée pour le moment';
+
+  @override
+  String mcrReady(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count prêtes',
+      one: '$count prête',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mcrNoLate => 'Aucun retard, toutes vos classes suivent le plan.';
+
+  @override
+  String get mcrEmptyTitle => 'Aucun cours pour le moment';
+
+  @override
+  String get mcrEmptyHint =>
+      'Vos cours apparaîtront ici dès que la direction vous les aura attribués.';
+
+  @override
+  String get mcrWaitingTitle => 'Vos programmes arrivent';
+
+  @override
+  String get mcrWaitingHint =>
+      'Cette tablette ne les a pas encore reçus. Connectez-vous à internet pour les recevoir.';
+
+  @override
+  String get mcrWaitingAction => 'Recevoir maintenant';
+
+  @override
+  String get mcrOffline =>
+      'Hors connexion. Vos cours restent lisibles. Vos changements partiront au retour du réseau.';
+
+  @override
+  String get mcrPreviousCourse => 'Cours précédent';
+
+  @override
+  String get mcrNextCourse => 'Cours suivant';
+
+  @override
+  String get mcrOpenCourse => 'Ouvrir le cours';
+
+  @override
+  String get mcrOpenChapter => 'Ouvrir le chapitre';
+
+  @override
+  String mcrLessonShort(int rank, String title) {
+    return 'Leçon $rank : $title';
+  }
+
+  @override
+  String mcrNext(String when) {
+    return 'Prochaine séance $when';
+  }
+
+  @override
+  String get mcrNow => 'Séance en ce moment';
+
+  @override
+  String mcrWhenToday(String time) {
+    return 'aujourd’hui à $time';
+  }
+
+  @override
+  String mcrWhenTomorrow(String time) {
+    return 'demain à $time';
+  }
+
+  @override
+  String mcrWhenDay(String day, String time) {
+    return '$day à $time';
+  }
+
+  @override
+  String get mcrSchoolProgramme => 'Programme de l’école';
+
+  @override
+  String get mcrYourVersion => 'Votre version';
+
+  @override
+  String mcrWritten(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count leçons rédigées, pour toutes vos classes',
+      one: '$count leçon rédigée, pour toutes vos classes',
+      zero: 'Aucune leçon rédigée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mcrProgramme => 'Programme';
+
+  @override
+  String get mcrProgrammeHint =>
+      'L’école fixe l’ordre et la période des chapitres.';
+
+  @override
+  String get mcrBranches => 'Sous-branche à montrer';
+
+  @override
+  String get mcrBranchAll => 'Tout';
+
+  @override
+  String get mcrChapterReady => 'Cours prêt';
+
+  @override
+  String get mcrAddedByYou => 'Ajouté par vous';
+
+  @override
+  String mcrOrderChangedOn(String date) {
+    return 'L’école a changé l’ordre des chapitres le $date.';
+  }
+
+  @override
+  String get mcrEmptyProgrammeTitle => 'Programme vide';
+
+  @override
+  String get mcrEmptyProgrammeHint =>
+      'L’école n’a pas encore choisi le programme de ce cours. Vous pouvez commencer par ajouter vos chapitres.';
+
+  @override
+  String get mcrNoChapter => 'Aucun chapitre pour le moment';
+
+  @override
+  String get mcrLessonReady => 'cours prêt';
+
+  @override
+  String get mcrLessonComing => 'cours à venir';
+
+  @override
+  String get mcrLessonReadyPill => 'Cours prêt';
+
+  @override
+  String get mcrLessonComingPill => 'Cours à venir';
+
+  @override
+  String get mcrLessonDone => 'Faite';
+
+  @override
+  String get mcrLessonAside => 'Non traitée';
+
+  @override
+  String get mcrLessonNotWritten => 'Cette leçon n’est pas encore rédigée.';
+
+  @override
+  String get mcrLessonWritten =>
+      'Vous avez rédigé cette leçon. Elle se lit dans le chapitre.';
+
+  @override
+  String get mcrPreviousLesson => 'Leçon précédente';
+
+  @override
+  String get mcrNextLesson => 'Leçon suivante';
+
+  @override
+  String mcrBackToChapter(String title) {
+    return 'Revenir au chapitre $title';
+  }
+
+  @override
+  String get mcrCreate => 'Créer le chapitre';
+
+  @override
+  String get mcrResend => 'Enregistrer et renvoyer';
+
+  @override
+  String get mcrTheLessons => 'Les leçons';
+
+  @override
+  String get mcrForClass => 'Pour la classe';
+
+  @override
+  String mcrCreated(String classes) {
+    return 'Chapitre ajouté pour $classes';
+  }
+
+  @override
+  String get mcrResourcesLost =>
+      'Le chapitre est enregistré, mais pas toutes ses ressources. Ajoutez-les de nouveau depuis le chapitre.';
+
+  @override
+  String get mcrSaveFailed =>
+      'Le chapitre n’a pas pu être enregistré sur la tablette. Réessayez.';
+
+  @override
+  String mcrGoalTooLong(int max) {
+    return 'Un objectif ne dépasse pas $max caractères.';
+  }
+
+  @override
+  String get mcrPendingNote =>
+      'Ce chapitre attend le réseau pour partir. Il s’ouvrira une fois envoyé.';
+
+  @override
+  String mcrRefused(String reason) {
+    return 'L’école n’a pas pu recevoir ce chapitre. $reason';
+  }
+
+  @override
+  String get mcrRefusedPeriod =>
+      'Sa période n’existe plus : choisissez-en une autre.';
+
+  @override
+  String get mcrRefusedCourse =>
+      'Une de ces classes ne vous est plus confiée : enregistrez-le de nouveau pour celles qui restent.';
+
+  @override
+  String get mcrRefusedOther => 'Relisez-le puis renvoyez-le, ou retirez-le.';
+
+  @override
+  String get mcrFix => 'Corriger';
+
+  @override
+  String get mcrDiscard => 'Retirer';
+
+  @override
+  String mcrDiscardAsk(String title) {
+    return 'Retirer « $title » ?';
+  }
+
+  @override
+  String get mcrDiscardHint =>
+      'Le chapitre et ce que vous y avez préparé quittent la tablette.';
+
+  @override
+  String crsJnChapterLessonOf(int number, int rank, int count) {
+    return 'Chapitre $number, leçon $rank sur $count';
+  }
+
+  @override
+  String get crsJnLessonDone => 'Leçon terminée';
+
+  @override
+  String get crsJnLessonField => 'Leçon';
+
+  @override
+  String get crsJnNoLesson => 'Aucune leçon précise';
+
+  @override
+  String get crsJnLessonGone => 'Leçon retirée du programme';
+
+  @override
+  String get crsJnLessonDoneHere => 'Leçon terminée avec cette séance';
 }

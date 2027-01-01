@@ -8,6 +8,7 @@ import 'package:school_app_flutter/features/class_journal/data/local/journal_dao
 import 'package:school_app_flutter/features/class_journal/data/local/journal_write_dao.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_entry.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_fields.dart';
+import 'package:school_app_flutter/features/class_journal/domain/entities/journal_lesson.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_seance_key.dart';
 import 'package:school_app_flutter/features/class_journal/domain/repositories/journal_repository.dart';
 import 'package:school_app_flutter/features/class_journal/domain/services/journal_ids.dart';
@@ -49,6 +50,7 @@ class JournalRepositoryImpl implements JournalRepository {
     JournalSeanceKey key, {
     required JournalFields fields,
     String? chapitreId,
+    JournalLesson? lesson,
   }) async {
     final nowMs = _now();
     final draft = JournalEntry(
@@ -57,6 +59,7 @@ class JournalRepositoryImpl implements JournalRepository {
       date: key.date,
       timeSlotId: key.timeSlotId,
       chapitreId: chapitreId,
+      lesson: chapitreId == null ? null : lesson,
       fields: fields,
       clientUpdatedAt: DateTime.fromMillisecondsSinceEpoch(nowMs, isUtc: true),
     );

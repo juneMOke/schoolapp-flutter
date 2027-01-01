@@ -21,6 +21,8 @@ import 'package:school_app_flutter/features/class_journal/presentation/widgets/s
 import 'package:school_app_flutter/features/class_journal/presentation/widgets/seance/journal_seance_start.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/widgets/week/journal_lesson_parts.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
+import 'package:school_app_flutter/features/class_journal/domain/entities/journal_lesson.dart';
+import 'package:school_app_flutter/features/class_journal/domain/entities/journal_day_sources.dart';
 
 /// La fenêtre d'une séance : la lire, choisir d'où partir, l'écrire. Elle suit
 /// la séance ouverte dans [JournalWeekCubit] et se ferme avec elle.
@@ -75,7 +77,7 @@ class _JournalSeancePopinState extends State<JournalSeancePopin>
 
   /// Une séance déjà écrite s'ouvre tout de suite en saisie ; une vide
   /// demande d'abord d'où partir.
-  void _openDraft({JournalFields? fields, String? chapitreId}) {
+  void _openDraft({JournalFields? fields}) {
     final line = _state.seance;
     if (line == null || !_writing) return;
     if (fields == null && line.isBlank) return;
@@ -84,12 +86,14 @@ class _JournalSeancePopinState extends State<JournalSeancePopin>
     _known = line.entry?.clientUpdatedAt;
     _draft = JournalSeanceDraft(
       fields: fields ?? line.entry!.fields,
-      chapitreId: fields == null ? line.entry!.chapitreId : chapitreId,
-      save: (fields, chapitreId) async {
+      chapitreId: fields == null ? line.entry!.chapitreId : null,
+      lesson: fields == null ? line.entry!.lesson : null,
+      save: (input) async {
         final saved = await cubit.save(
           key,
-          fields: fields,
-          chapitreId: chapitreId,
+          fields: input.fields,
+          chapitreId: input.chapitreId,
+          lesson: input.lesson,
         );
         return saved.fold((_) => false, (entry) {
           _known = entry.clientUpdatedAt;
@@ -154,12 +158,9 @@ class _JournalSeancePopinState extends State<JournalSeancePopin>
       _starting = true;
       _startFailed = false;
     });
-    final (fields, chapitreId) = await switch (start) {
-      JournalStartFree() => Future.value((JournalFields.empty, null)),
-      JournalStartChapter() =>
-        _cubit
-            .prefill(line, line.planned!.id)
-            .then((f) => (f, line.planned!.id)),
+    final (fields, chapitreId, lesson) = await switch (start) {
+      JournalStartFree() => Future.value((JournalFields.empty, null, null)),
+      JournalStartChapter() => _take(line, line.planned!),
       JournalStartCopy(:final from) => _copy(line, from),
     };
     if (!mounted || _state.seanceId != id) return;
@@ -173,23 +174,43 @@ class _JournalSeancePopinState extends State<JournalSeancePopin>
       _pristine = start is JournalStartChapter;
       _openDraft(fields: JournalFields.empty);
       if (start is! JournalStartFree) {
-        _draft!.update(fields: fields, chapitreId: () => chapitreId);
+        _draft!.update(
+          fields: fields,
+          chapitreId: () => chapitreId,
+          lesson: () => lesson,
+        );
       }
     });
     unawaited(_draft?.flush());
   }
 
+  /// Le chapitre au programme, à la leçon où en est la classe.
+  Future<(JournalFields?, String?, JournalLesson?)> _take(
+    JournalLine line,
+    JournalChapterRef planned,
+  ) async {
+    final lesson = planned.nextLesson;
+    return (
+      await _cubit.prefill(line, planned.id, lessonId: lesson?.id),
+      planned.id,
+      lesson == null ? null : JournalLesson(lesson.id),
+    );
+  }
+
   /// La séance de l'autre classe, rattachée au chapitre de même titre dans le
-  /// programme de celle-ci.
-  Future<(JournalFields?, String?)> _copy(
+  /// programme de celle-ci, et à la même leçon s'il la contient.
+  Future<(JournalFields?, String?, JournalLesson?)> _copy(
     JournalLine line,
     JournalLine from,
   ) async {
     final title = from.chapter?.title;
     final chapters = title == null ? null : await _cubit.chaptersOf(line);
+    final id = chapters?.where((c) => c.titre == title).firstOrNull?.id;
+    final lesson = from.entry!.lesson;
     return (
       from.entry!.fields.copyWith(observation: ''),
-      chapters?.where((c) => c.titre == title).firstOrNull?.id,
+      id,
+      _cubit.chapterRef(id)?.lesson(lesson?.id) == null ? null : lesson,
     );
   }
 
@@ -288,8 +309,13 @@ class _JournalSeancePopinState extends State<JournalSeancePopin>
                     draft: draft,
                     pristine: _pristine,
                     chapters: () => _cubit.chaptersOf(line),
-                    prefill: (id, current) =>
-                        _cubit.prefill(line, id, current: current),
+                    refOf: _cubit.chapterRef,
+                    prefill: (id, lessonId, current) => _cubit.prefill(
+                      line,
+                      id,
+                      lessonId: lessonId,
+                      current: current,
+                    ),
                   ),
           ),
         ],

@@ -1327,7 +1327,15 @@ class AppConstants {
   // v221 (2026-12-31) : Paie v2 — `payroll_dashboard_cache`, les dernières
   // réponses du serveur au tableau de bord de la paie, montrées datées hors
   // ligne. Locale, aucune reprise. Palier d'école.
-  static const int offlineDbSchemaVersion = 221;
+  //
+  // v222 (2026-12-31) : programme de cours — les chapitres rédigés et les
+  // ressources que le serveur refusait (casse des types) repartent, avec les
+  // séances du journal refusées à cause d'eux. Palier d'école.
+  //
+  // v223 (2027-01-01) : Cours v2, vague 2 — programmes par matière, leçons,
+  // suivi, préparations et versions ; le journal porte sa leçon et se re-tire.
+  // Palier d'école.
+  static const int offlineDbSchemaVersion = 223;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.
@@ -2234,6 +2242,24 @@ class AppConstants {
   static const String syncAcademicsChapitresEndpoint =
       '/api/v1/sync/academics/chapitres';
 
+  /// Les programmes de l'enseignant, entiers, sous ETag (Cours v2).
+  static const String syncTeacherProgrammesEndpoint =
+      '/api/v1/sync/academics/programmes';
+
+  /// Ses préparations, puis le contenu de ses leçons (un seul curseur chacun).
+  static const String syncPreparationsEndpoint =
+      '/api/v1/sync/academics/preparations';
+  static const String syncLeconVersionsEndpoint =
+      '/api/v1/sync/academics/lecon-versions';
+
+  /// Les leçons non traitées et leur réponse, cours par cours.
+  static const String syncLeconSuivisEndpoint =
+      '/api/v1/sync/academics/lecon-suivis';
+
+  /// **POST** = un chapitre ajouté par l'enseignant, entier.
+  static const String syncProgrammeChapitresEndpoint =
+      '/api/v1/sync/academics/programme-chapitres';
+
   /// **DELETE** = supprimer un chapitre (204, rejouable).
   static const String syncAcademicsChapitreEndpoint =
       '/api/v1/sync/academics/chapitres/{chapitreId}';
@@ -2273,6 +2299,11 @@ class AppConstants {
   /// **GET** = la journée d'un professeur dans son journal (`teacherId`,
   /// `date`), en ligne — la lecture de la direction.
   static const String academicsJournalEndpoint = '/api/v1/academics/journal';
+
+  /// Les programmes de l'école, réglés par la direction
+  /// (`academics.programme.manage`), en ligne.
+  static const String academicsProgrammesEndpoint =
+      '/api/v1/academics/programmes';
 
   /// **GET** = les enseignants de l'école, par nom (`teacher.read`).
   static const String teachersEndpoint = '/api/v1/teachers';

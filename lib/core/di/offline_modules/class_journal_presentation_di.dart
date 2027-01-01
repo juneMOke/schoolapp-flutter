@@ -26,6 +26,9 @@ import 'package:school_app_flutter/features/class_journal/presentation/bloc/jour
 import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_teachers_cubit.dart';
 import 'package:school_app_flutter/features/course_programme/domain/repositories/programme_repository.dart';
 import 'package:school_app_flutter/features/schedule/domain/repositories/schedule_repository.dart';
+import 'package:school_app_flutter/core/helpers/school_time.dart';
+import 'package:school_app_flutter/features/teacher_courses/data/local/teacher_courses_reader.dart';
+import 'package:school_app_flutter/features/teacher_courses/domain/services/journal_programmes.dart';
 
 /// Le journal de classe, côté écrans : cas d'usage, source de signaux, cubits
 /// (en fabrique — jamais singleton). Appelé par [registerClassJournal].
@@ -76,6 +79,11 @@ void registerClassJournalPresentation(GetIt getIt) {
           ).classes(const {}, mine: true))
             c.id,
         ],
+        lessons: () async => JournalProgrammes.of(
+          await getIt<TeacherCoursesReader>().read(
+            today: SchoolTime.today(DateTime.now()),
+          ),
+        ),
         evaluationRequiredFrom: () async => DateTime.tryParse(
           await getIt<AcademicsRefLocalDataSource>()
                   .getJournalEvaluationRequiredFrom(

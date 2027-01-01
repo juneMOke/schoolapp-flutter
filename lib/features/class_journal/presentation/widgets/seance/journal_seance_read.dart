@@ -12,6 +12,8 @@ import 'package:school_app_flutter/features/class_journal/domain/entities/journa
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_line.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/helpers/journal_texts.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
+import 'package:school_app_flutter/features/class_journal/presentation/widgets/week/journal_lesson_parts.dart';
+import 'package:school_app_flutter/core/components/results/results_motion.dart';
 
 /// Une séance à lire : son objectif, son chapitre, puis ses rubriques.
 class JournalSeanceRead extends StatelessWidget {
@@ -66,10 +68,24 @@ class JournalSeanceRead extends StatelessWidget {
           ),
         if (line.chapter case final tag?)
           KubaPopinCard(
-            child: PopinCardTitle(
-              icon: Icons.book_outlined,
-              title: JournalTexts.chapter(l10n, tag),
-              detail: tag.title,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: AppSpacing.sm,
+              children: [
+                PopinCardTitle(
+                  icon: Icons.book_outlined,
+                  title: JournalTexts.chapter(l10n, tag),
+                  detail: tag.title,
+                ),
+                if (tag.lesson case final lesson?)
+                  ResultsGauge(
+                    percent: 100 * lesson.rank / lesson.count,
+                    color: AppColors.terreCuite,
+                    height: AppDimensions.crsGauge,
+                    roundEnd: true,
+                  ),
+                if (tag.lesson?.done ?? false) const JournalLessonDonePill(),
+              ],
             ),
           )
         else if (line.isBlank)

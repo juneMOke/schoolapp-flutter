@@ -3,6 +3,28 @@ import 'package:school_app_flutter/features/course_programme/data/sync/chapitre_
 import 'package:school_app_flutter/features/course_programme/domain/entities/chapitre_enums.dart';
 
 void main() {
+  test('lit les types du serveur, en majuscules comme en minuscules', () {
+    final dto = ChapitreDto.tryParse({
+      'id': 'ch-1',
+      'coursId': 'c-1',
+      'titre': 'Fractions',
+      'blocs': [
+        for (final type in ChapitreBlocType.values)
+          {'id': type.name, 'type': type.wireValue.toUpperCase()},
+      ],
+      'ressources': [
+        for (final type in RessourceType.values)
+          {'id': type.name, 'type': type.wireValue.toUpperCase(), 'nom': 'x'},
+      ],
+    })!;
+
+    final chapitre = dto.toEntity();
+    expect([for (final b in chapitre.blocs) b.type], ChapitreBlocType.values);
+    expect([for (final r in chapitre.ressources) r.type], RessourceType.values);
+    // Rangée telle que le ménage des fichiers la cherche.
+    expect(dto.ressources.first.type, 'document');
+  });
+
   test('lit un chapitre entier, écarte une note illisible', () {
     final dto = ChapitreDto.tryParse({
       'id': 'ch-1',

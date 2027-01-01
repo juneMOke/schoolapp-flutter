@@ -23,6 +23,11 @@ class LoadJournalSourcesUseCase {
   final Future<List<String>> Function() _classOrder;
   final Future<DateTime?> Function() _evaluationRequiredFrom;
 
+  /// Par cours, le programme tel que « Mes cours » le montre : numéros,
+  /// leçons, et le chapitre où en est la classe. Un cours absent se lit dans
+  /// ses seuls chapitres.
+  final Future<Map<String, JournalProgramme>> Function()? _lessons;
+
   const LoadJournalSourcesUseCase({
     required ScheduleRepository schedule,
     required CourseRepository courses,
@@ -30,12 +35,14 @@ class LoadJournalSourcesUseCase {
     required ProgrammeRepository programme,
     required Future<List<String>> Function() classOrder,
     required Future<DateTime?> Function() evaluationRequiredFrom,
+    Future<Map<String, JournalProgramme>> Function()? lessons,
   }) : _schedule = schedule,
        _courses = courses,
        _journal = journal,
        _programme = programme,
        _classOrder = classOrder,
-       _evaluationRequiredFrom = evaluationRequiredFrom;
+       _evaluationRequiredFrom = evaluationRequiredFrom,
+       _lessons = lessons;
 
   Future<Either<Failure, JournalDaySources>> call(AcademicYear year) async =>
       (await _schedule.getMyTimetable(year.id)).fold(
@@ -52,7 +59,17 @@ class LoadJournalSourcesUseCase {
     return (await _journal.entriesOfCours(coursIds)).fold(
       (failure) async => Left(failure),
       (entries) async {
-        final programmes = await JournalChapterRefs(_programme).of(coursIds);
+        final known = switch (_lessons) {
+          final read? =>
+            await _orNull(read) ?? const <String, JournalProgramme>{},
+          null => const <String, JournalProgramme>{},
+        };
+        final programmes = {
+          ...await JournalChapterRefs(
+            _programme,
+          ).of(coursIds.where((c) => !known.containsKey(c)).toSet()),
+          for (final c in coursIds) c: ?known[c],
+        };
         return Right(
           JournalDaySources(
             timetable: timetable,

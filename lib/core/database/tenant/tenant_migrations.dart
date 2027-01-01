@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:school_app_flutter/core/database/schema/teacher_programme_schema.dart';
 import 'package:school_app_flutter/core/database/schema/classroom_attendance_offline_schema.dart';
 import 'package:school_app_flutter/core/database/schema/payroll_dashboard_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/treasury_snapshots_schema.dart';
@@ -435,6 +438,12 @@ Future<void> migrateTenantDatabase(
   if (upTo(221)) {
     // Paie v2 : les dernières réponses du tableau de bord, datées.
     await _createTables(db, payrollDashboardCacheTables);
+  }
+  if (upTo(222)) {
+    await _resendRefusedProgramme(db);
+  }
+  if (upTo(223)) {
+    await _teacherProgrammes(db);
   }
 }
 

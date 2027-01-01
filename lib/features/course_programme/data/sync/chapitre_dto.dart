@@ -83,7 +83,8 @@ class ChapitreRessourceDto {
     final taille = raw['taille'];
     return ChapitreRessourceDto(
       id: id,
-      type: type,
+      // La forme de la tablette : le ménage des fichiers cherche `document`.
+      type: RessourceType.fromWire(type).wireValue,
       nom: nom,
       url: _string(raw['url']),
       reference: _string(raw['reference']),

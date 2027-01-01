@@ -28,6 +28,7 @@ import 'package:school_app_flutter/core/di/offline_modules/results_dashboard_di.
 import 'package:school_app_flutter/core/di/offline_modules/school_calendar_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/cotes_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/communication_di.dart';
+import 'package:school_app_flutter/core/di/offline_modules/school_programmes_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/treasury_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/enrollment_finance_offline_di.dart';
 import 'package:school_app_flutter/core/database/database_key_service.dart';
@@ -75,6 +76,7 @@ import 'package:school_app_flutter/features/configuration/domain/repositories/pr
 import 'package:school_app_flutter/core/di/offline_modules/class_presence_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/attendance_justification_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/class_journal_di.dart';
+import 'package:school_app_flutter/core/di/offline_modules/teacher_courses_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/fin_fees_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/first_enrollment_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/finance_cashier_di.dart';
@@ -390,7 +392,9 @@ void registerOfflineModules(GetIt getIt) {
   registerAttendanceJustifications(getIt); // Portail parent — justifications
   registerAcademicsOffline(getIt); // Notes / Cours (academics + schedule)
   registerCourseProgramme(getIt); // Programme de cours — après academics
+  registerSchoolProgrammes(getIt); // Orga pédagogique ▸ Programmes
   registerClassJournal(getIt); // Journal de classe — après le programme
+  registerTeacherCourses(getIt); // Mes cours v2 — après le journal
   registerDocumentsOffline(getIt); // Éditique — cache de restitution (ADR-012)
   registerStudentPhoto(getIt); // Photo de l'élève — après l'inscription
   registerEnrollmentSuspension(getIt); // Désactivation — après les classes

@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/class_journal/domain/entities/journal_day_sources.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -159,5 +160,35 @@ void main() {
     final result = await load(year);
 
     expect(result.isRight(), isTrue);
+  });
+
+  test('« Mes cours » prime sur les chapitres du cours', () async {
+    when(
+      () => journal.entriesOfCours(any()),
+    ).thenAnswer((_) async => const Right([]));
+    when(
+      () => programme.loadProgramme('physique-6b'),
+    ).thenAnswer((_) async => const Left(StorageFailure('ko')));
+    const ref = JournalChapterRef(
+      id: 'ch-a',
+      number: 4,
+      title: 'Fractions',
+      lessons: [JournalLessonRef(id: 'l1', title: 'Découvrir')],
+    );
+    final withLessons = LoadJournalSourcesUseCase(
+      schedule: schedule,
+      courses: courses,
+      journal: journal,
+      programme: programme,
+      classOrder: () async => const [],
+      evaluationRequiredFrom: () async => null,
+      lessons: () async => {
+        'maths-7a': (chapters: {'ch-a': ref}, planned: ref),
+      },
+    );
+    final sources = (await withLessons(year)).fold((_) => null, (s) => s)!;
+    expect(sources.chapters['ch-a'], ref);
+    expect(sources.planned['maths-7a'], ref);
+    verifyNever(() => programme.loadProgramme('maths-7a'));
   });
 }

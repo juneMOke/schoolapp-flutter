@@ -161,6 +161,13 @@ abstract final class SyncPlanKeys {
   /// ⚠️ À déclarer au plan serveur sous cette clé : sans elle, le plan ne
   /// désigne jamais le flux.
   static const String academicsJournal = 'academics.journal';
+
+  /// Cours v2 : les programmes de l'enseignant (bundle ETag), ses
+  /// préparations, le contenu de ses leçons, et leur suivi cours par cours.
+  static const String academicsProgrammes = 'academics.programmes';
+  static const String academicsPreparations = 'academics.preparations';
+  static const String academicsLeconVersions = 'academics.lecon-versions';
+  static const String academicsLeconSuivis = 'academics.lecon-suivis';
   static const String editiqueDocuments = 'editique.documents';
 
   /// Les ventes de la caisse boutique (ADR-020). **Jamais entraînée** : aucun
@@ -308,6 +315,10 @@ const Map<String, List<String>> kSyncPlanAliases = {
   SyncPlanKeys.academicsCotes: ['academics_cotes'],
   SyncPlanKeys.academicsChapitres: ['academics_chapitres'],
   SyncPlanKeys.academicsJournal: ['academics_journal'],
+  SyncPlanKeys.academicsProgrammes: ['academics_programmes'],
+  SyncPlanKeys.academicsPreparations: ['academics_preparations'],
+  SyncPlanKeys.academicsLeconVersions: ['academics_lecon_versions'],
+  SyncPlanKeys.academicsLeconSuivis: ['academics_lecon_suivis'],
   SyncPlanKeys.editiqueDocuments: ['editique_documents'],
   SyncPlanKeys.boutiqueSales: ['boutique_sales'],
   SyncPlanKeys.boutiqueStockLevels: ['boutique_stock_levels'],
@@ -414,6 +425,8 @@ Set<String> pullCompletionSubjectsOf(String resource) {
 /// | `academics_cotes` | `academics_cotes:<coursId>` |
 /// | `academics_chapitres` | `academics_chapitres:<coursId>` |
 /// | `academics_journal` | `academics_journal:<coursId>` |
+/// | `academics_lecon_suivis` | `academics_lecon_suivis:<coursId>` |
+/// | `academics_programmes`, `academics_preparations`, `academics_lecon_versions` | `…@<uid>` |
 /// | `academics_grades_referential` | `academics_grades_referential@<uid>` |
 /// | `schedule_sessions` | `schedule_sessions@<uid>` |
 /// | `editique_documents` | `editique_documents@<schoolId>` |
@@ -438,6 +451,10 @@ const Set<String> _kCursorKeyPrefixes = {
   'academics_cotes',
   'academics_chapitres',
   'academics_journal',
+  'academics_programmes',
+  'academics_preparations',
+  'academics_lecon_versions',
+  'academics_lecon_suivis',
   'academics_grades_referential',
   'schedule_sessions',
   'editique_documents',

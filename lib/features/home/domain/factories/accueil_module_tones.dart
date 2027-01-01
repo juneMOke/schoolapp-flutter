@@ -84,7 +84,9 @@ class AccueilModuleTones {
     MenuConstants.hrPayrollMenuId: _bleuArdoise,
     MenuConstants.classesMenuId: _terreFoncee,
     MenuConstants.coursesMenuId: _bleuArdoise,
-    // Entre les Cours (ardoise) et les Résultats (terre) : le bleu profond.
+    // Entre les Cours (ardoise) et l'Agenda (bleu profond) : la terre.
+    MenuConstants.teachingMenuId: _terreFoncee,
+    // Entre l'Orga pédagogique et les Résultats (terre) : le bleu profond.
     MenuConstants.agendaMenuId: _bleuProfond,
     MenuConstants.resultatsMenuId: _terreFoncee,
     MenuConstants.disciplinesMenuId: _bleuProfond,

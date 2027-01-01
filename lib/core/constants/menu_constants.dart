@@ -45,6 +45,10 @@ class MenuConstants {
   /// configuration.
   static const String treasuryMenuId = 'tresorerie';
 
+  /// Orga pédagogique — ce que la direction fixe pour les cours : les
+  /// programmes de chaque niveau.
+  static const String teachingMenuId = 'orga-peda';
+
   /// Agenda & Horaires — le calendrier scolaire, puis l'emploi du temps par
   /// classe (doc unifié « Agenda & Horaires »).
   static const String agendaMenuId = 'agenda';
@@ -148,6 +152,10 @@ class MenuConstants {
   /// Configuration des caisses : une par devise, le montant que chacune
   /// détient, et ses ajustements.
   static const String treasuryConfigId = 'tr-config';
+
+  /// Orga pédagogique ▸ Programmes : l'avancement de chaque classe, l'ordre
+  /// des chapitres, les leçons laissées de côté.
+  static const String schoolProgrammesId = 'op-prog';
 
   /// Le calendrier scolaire : cadre national + événements de l'école, une
   /// année scolaire par calendrier.

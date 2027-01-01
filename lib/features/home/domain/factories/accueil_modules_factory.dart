@@ -43,6 +43,7 @@ class AccueilModulesFactory {
       _hrPayroll(l10n),
       _classes(l10n),
       _cours(l10n),
+      _teaching(l10n),
       _agenda(l10n),
       _resultats(l10n),
       _disciplines(l10n),
@@ -256,6 +257,25 @@ class AccueilModulesFactory {
           menuId: menuId,
           subMenuId: MenuConstants.expenseSalariesId,
           title: l10n.subMenuExpenseSalaries,
+        ),
+      ],
+    );
+  }
+
+  /// Orga pédagogique — les programmes de l'école.
+  static AccueilModule _teaching(AppLocalizations l10n) {
+    const menuId = MenuConstants.teachingMenuId;
+    return AccueilModule(
+      id: menuId,
+      title: l10n.menuTeaching,
+      description: l10n.accueilModuleTeachingDescription,
+      icon: Icons.layers_outlined,
+      tone: AccueilModuleTones.of(menuId),
+      subModules: [
+        _page(
+          menuId: menuId,
+          subMenuId: MenuConstants.schoolProgrammesId,
+          title: l10n.subMenuSchoolProgrammes,
         ),
       ],
     );

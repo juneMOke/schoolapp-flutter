@@ -84,6 +84,7 @@ class JournalPullWriter {
   }) => {
     ...JournalRowMapper.fieldColumns(
       chapitreId: dto.chapitreId,
+      lesson: dto.lesson,
       fields: dto.fields,
     ),
     'client_updated_at': dto.clientUpdatedAt,

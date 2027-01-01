@@ -1,0 +1,2904 @@
+{
+ "cas": [
+  {
+   "nom": "rien fait, avant la rentrée",
+   "entree": {
+    "aujourdhui": "2026-09-01",
+    "effectif": 30,
+    "finAnnee": "2027-07-02",
+    "periodes": [
+     {
+      "id": "P1",
+      "debut": "2026-09-07",
+      "fin": "2026-10-31"
+     },
+     {
+      "id": "P2",
+      "debut": "2026-11-01",
+      "fin": "2026-12-19"
+     },
+     {
+      "id": "P3",
+      "debut": "2027-01-11",
+      "fin": "2027-03-20"
+     }
+    ],
+    "chapitres": [
+     {
+      "id": "A",
+      "sousPeriodeId": "P1",
+      "lecons": [
+       "a1",
+       "a2"
+      ]
+     },
+     {
+      "id": "B",
+      "sousPeriodeId": "P2",
+      "lecons": [
+       "b1",
+       "b2"
+      ]
+     }
+    ],
+    "marques": [],
+    "seances": []
+   },
+   "attendu": {
+    "lecons": {
+     "a1": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "a2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "b1": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "b2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     }
+    },
+    "chapitres": {
+     "A": "A_VENIR",
+     "B": "A_VENIR"
+    },
+    "faites": 0,
+    "comptees": 4,
+    "vu": 0,
+    "attendu": 0,
+    "enRetard": false,
+    "commence": false,
+    "position": {
+     "chapitreId": "A",
+     "leconId": "a1"
+    }
+   }
+  },
+  {
+   "nom": "premier jour de la période, bornes comprises",
+   "entree": {
+    "aujourdhui": "2026-09-07",
+    "effectif": 30,
+    "finAnnee": "2027-07-02",
+    "periodes": [
+     {
+      "id": "P1",
+      "debut": "2026-09-07",
+      "fin": "2026-10-31"
+     },
+     {
+      "id": "P2",
+      "debut": "2026-11-01",
+      "fin": "2026-12-19"
+     },
+     {
+      "id": "P3",
+      "debut": "2027-01-11",
+      "fin": "2027-03-20"
+     }
+    ],
+    "chapitres": [
+     {
+      "id": "A",
+      "sousPeriodeId": "P1",
+      "lecons": [
+       "a1",
+       "a2"
+      ]
+     },
+     {
+      "id": "B",
+      "sousPeriodeId": "P2",
+      "lecons": [
+       "b1",
+       "b2"
+      ]
+     }
+    ],
+    "marques": [],
+    "seances": []
+   },
+   "attendu": {
+    "lecons": {
+     "a1": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "a2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "b1": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "b2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     }
+    },
+    "chapitres": {
+     "A": "A_VENIR",
+     "B": "A_VENIR"
+    },
+    "faites": 0,
+    "comptees": 4,
+    "vu": 0,
+    "attendu": 1,
+    "enRetard": false,
+    "commence": false,
+    "position": {
+     "chapitreId": "A",
+     "leconId": "a1"
+    }
+   }
+  },
+  {
+   "nom": "dernier jour de la période",
+   "entree": {
+    "aujourdhui": "2026-10-31",
+    "effectif": 30,
+    "finAnnee": "2027-07-02",
+    "periodes": [
+     {
+      "id": "P1",
+      "debut": "2026-09-07",
+      "fin": "2026-10-31"
+     },
+     {
+      "id": "P2",
+      "debut": "2026-11-01",
+      "fin": "2026-12-19"
+     },
+     {
+      "id": "P3",
+      "debut": "2027-01-11",
+      "fin": "2027-03-20"
+     }
+    ],
+    "chapitres": [
+     {
+      "id": "A",
+      "sousPeriodeId": "P1",
+      "lecons": [
+       "a1",
+       "a2"
+      ]
+     },
+     {
+      "id": "B",
+      "sousPeriodeId": "P2",
+      "lecons": [
+       "b1",
+       "b2"
+      ]
+     }
+    ],
+    "marques": [],
+    "seances": []
+   },
+   "attendu": {
+    "lecons": {
+     "a1": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "a2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "b1": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "b2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     }
+    },
+    "chapitres": {
+     "A": "A_VENIR",
+     "B": "A_VENIR"
+    },
+    "faites": 0,
+    "comptees": 4,
+    "vu": 0,
+    "attendu": 50,
+    "enRetard": true,
+    "commence": false,
+    "position": {
+     "chapitreId": "A",
+     "leconId": "a1"
+    }
+   }
+  },
+  {
+   "nom": "entre deux périodes",
+   "entree": {
+    "aujourdhui": "2026-12-28",
+    "effectif": 30,
+    "finAnnee": "2027-07-02",
+    "periodes": [
+     {
+      "id": "P1",
+      "debut": "2026-09-07",
+      "fin": "2026-10-31"
+     },
+     {
+      "id": "P2",
+      "debut": "2026-11-01",
+      "fin": "2026-12-19"
+     },
+     {
+      "id": "P3",
+      "debut": "2027-01-11",
+      "fin": "2027-03-20"
+     }
+    ],
+    "chapitres": [
+     {
+      "id": "A",
+      "sousPeriodeId": "P1",
+      "lecons": [
+       "a1",
+       "a2"
+      ]
+     },
+     {
+      "id": "B",
+      "sousPeriodeId": "P2",
+      "lecons": [
+       "b1",
+       "b2"
+      ]
+     }
+    ],
+    "marques": [],
+    "seances": []
+   },
+   "attendu": {
+    "lecons": {
+     "a1": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "a2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "b1": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "b2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     }
+    },
+    "chapitres": {
+     "A": "A_VENIR",
+     "B": "A_VENIR"
+    },
+    "faites": 0,
+    "comptees": 4,
+    "vu": 0,
+    "attendu": 100,
+    "enRetard": true,
+    "commence": false,
+    "position": {
+     "chapitreId": "A",
+     "leconId": "a1"
+    }
+   }
+  },
+  {
+   "nom": "une leçon en cours",
+   "entree": {
+    "aujourdhui": "2026-09-20",
+    "effectif": 30,
+    "finAnnee": "2027-07-02",
+    "periodes": [
+     {
+      "id": "P1",
+      "debut": "2026-09-07",
+      "fin": "2026-10-31"
+     },
+     {
+      "id": "P2",
+      "debut": "2026-11-01",
+      "fin": "2026-12-19"
+     },
+     {
+      "id": "P3",
+      "debut": "2027-01-11",
+      "fin": "2027-03-20"
+     }
+    ],
+    "chapitres": [
+     {
+      "id": "A",
+      "sousPeriodeId": "P1",
+      "lecons": [
+       "a1",
+       "a2"
+      ]
+     },
+     {
+      "id": "B",
+      "sousPeriodeId": "P2",
+      "lecons": [
+       "b1",
+       "b2"
+      ]
+     }
+    ],
+    "marques": [],
+    "seances": [
+     {
+      "date": "2026-09-15",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "a1",
+      "terminee": false
+     }
+    ]
+   },
+   "attendu": {
+    "lecons": {
+     "a1": {
+      "etat": "EN_COURS",
+      "faiteLe": null
+     },
+     "a2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "b1": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "b2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     }
+    },
+    "chapitres": {
+     "A": "EN_COURS",
+     "B": "A_VENIR"
+    },
+    "faites": 0,
+    "comptees": 4,
+    "vu": 0,
+    "attendu": 13,
+    "enRetard": true,
+    "commence": true,
+    "position": {
+     "chapitreId": "A",
+     "leconId": "a1"
+    }
+   }
+  },
+  {
+   "nom": "terminée deux fois : la première date",
+   "entree": {
+    "aujourdhui": "2026-10-10",
+    "effectif": 30,
+    "finAnnee": "2027-07-02",
+    "periodes": [
+     {
+      "id": "P1",
+      "debut": "2026-09-07",
+      "fin": "2026-10-31"
+     },
+     {
+      "id": "P2",
+      "debut": "2026-11-01",
+      "fin": "2026-12-19"
+     },
+     {
+      "id": "P3",
+      "debut": "2027-01-11",
+      "fin": "2027-03-20"
+     }
+    ],
+    "chapitres": [
+     {
+      "id": "A",
+      "sousPeriodeId": "P1",
+      "lecons": [
+       "a1",
+       "a2"
+      ]
+     },
+     {
+      "id": "B",
+      "sousPeriodeId": "P2",
+      "lecons": [
+       "b1",
+       "b2"
+      ]
+     }
+    ],
+    "marques": [],
+    "seances": [
+     {
+      "date": "2026-10-02",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "a1",
+      "terminee": true
+     },
+     {
+      "date": "2026-09-20",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "a1",
+      "terminee": true
+     }
+    ]
+   },
+   "attendu": {
+    "lecons": {
+     "a1": {
+      "etat": "FAITE",
+      "faiteLe": "2026-09-20"
+     },
+     "a2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "b1": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "b2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     }
+    },
+    "chapitres": {
+     "A": "EN_COURS",
+     "B": "A_VENIR"
+    },
+    "faites": 1,
+    "comptees": 4,
+    "vu": 25,
+    "attendu": 31,
+    "enRetard": false,
+    "commence": true,
+    "position": {
+     "chapitreId": "A",
+     "leconId": "a2"
+    }
+   }
+  },
+  {
+   "nom": "une séance future ne compte pas",
+   "entree": {
+    "aujourdhui": "2026-09-20",
+    "effectif": 30,
+    "finAnnee": "2027-07-02",
+    "periodes": [
+     {
+      "id": "P1",
+      "debut": "2026-09-07",
+      "fin": "2026-10-31"
+     },
+     {
+      "id": "P2",
+      "debut": "2026-11-01",
+      "fin": "2026-12-19"
+     },
+     {
+      "id": "P3",
+      "debut": "2027-01-11",
+      "fin": "2027-03-20"
+     }
+    ],
+    "chapitres": [
+     {
+      "id": "A",
+      "sousPeriodeId": "P1",
+      "lecons": [
+       "a1",
+       "a2"
+      ]
+     },
+     {
+      "id": "B",
+      "sousPeriodeId": "P2",
+      "lecons": [
+       "b1",
+       "b2"
+      ]
+     }
+    ],
+    "marques": [],
+    "seances": [
+     {
+      "date": "2026-09-21",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "a1",
+      "terminee": true
+     }
+    ]
+   },
+   "attendu": {
+    "lecons": {
+     "a1": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "a2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "b1": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "b2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     }
+    },
+    "chapitres": {
+     "A": "A_VENIR",
+     "B": "A_VENIR"
+    },
+    "faites": 0,
+    "comptees": 4,
+    "vu": 0,
+    "attendu": 13,
+    "enRetard": true,
+    "commence": false,
+    "position": {
+     "chapitreId": "A",
+     "leconId": "a1"
+    }
+   }
+  },
+  {
+   "nom": "la séance du jour compte",
+   "entree": {
+    "aujourdhui": "2026-09-21",
+    "effectif": 30,
+    "finAnnee": "2027-07-02",
+    "periodes": [
+     {
+      "id": "P1",
+      "debut": "2026-09-07",
+      "fin": "2026-10-31"
+     },
+     {
+      "id": "P2",
+      "debut": "2026-11-01",
+      "fin": "2026-12-19"
+     },
+     {
+      "id": "P3",
+      "debut": "2027-01-11",
+      "fin": "2027-03-20"
+     }
+    ],
+    "chapitres": [
+     {
+      "id": "A",
+      "sousPeriodeId": "P1",
+      "lecons": [
+       "a1",
+       "a2"
+      ]
+     },
+     {
+      "id": "B",
+      "sousPeriodeId": "P2",
+      "lecons": [
+       "b1",
+       "b2"
+      ]
+     }
+    ],
+    "marques": [],
+    "seances": [
+     {
+      "date": "2026-09-21",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "a1",
+      "terminee": true
+     }
+    ]
+   },
+   "attendu": {
+    "lecons": {
+     "a1": {
+      "etat": "FAITE",
+      "faiteLe": "2026-09-21"
+     },
+     "a2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "b1": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "b2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     }
+    },
+    "chapitres": {
+     "A": "EN_COURS",
+     "B": "A_VENIR"
+    },
+    "faites": 1,
+    "comptees": 4,
+    "vu": 25,
+    "attendu": 14,
+    "enRetard": false,
+    "commence": true,
+    "position": {
+     "chapitreId": "A",
+     "leconId": "a2"
+    }
+   }
+  },
+  {
+   "nom": "reprise de la v1 : faite, sans date",
+   "entree": {
+    "aujourdhui": "2026-10-31",
+    "effectif": 30,
+    "finAnnee": "2027-07-02",
+    "periodes": [
+     {
+      "id": "P1",
+      "debut": "2026-09-07",
+      "fin": "2026-10-31"
+     },
+     {
+      "id": "P2",
+      "debut": "2026-11-01",
+      "fin": "2026-12-19"
+     },
+     {
+      "id": "P3",
+      "debut": "2027-01-11",
+      "fin": "2027-03-20"
+     }
+    ],
+    "chapitres": [
+     {
+      "id": "A",
+      "sousPeriodeId": "P1",
+      "lecons": [
+       "a1",
+       "a2"
+      ]
+     },
+     {
+      "id": "B",
+      "sousPeriodeId": "P2",
+      "lecons": [
+       "b1",
+       "b2"
+      ]
+     }
+    ],
+    "marques": [
+     {
+      "leconId": "a1",
+      "faiteAvantV2": true,
+      "nonTraitee": false
+     }
+    ],
+    "seances": []
+   },
+   "attendu": {
+    "lecons": {
+     "a1": {
+      "etat": "FAITE",
+      "faiteLe": null
+     },
+     "a2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "b1": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "b2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     }
+    },
+    "chapitres": {
+     "A": "EN_COURS",
+     "B": "A_VENIR"
+    },
+    "faites": 1,
+    "comptees": 4,
+    "vu": 25,
+    "attendu": 50,
+    "enRetard": true,
+    "commence": true,
+    "position": {
+     "chapitreId": "A",
+     "leconId": "a2"
+    }
+   }
+  },
+  {
+   "nom": "faite l'emporte sur non traitée",
+   "entree": {
+    "aujourdhui": "2026-10-31",
+    "effectif": 30,
+    "finAnnee": "2027-07-02",
+    "periodes": [
+     {
+      "id": "P1",
+      "debut": "2026-09-07",
+      "fin": "2026-10-31"
+     },
+     {
+      "id": "P2",
+      "debut": "2026-11-01",
+      "fin": "2026-12-19"
+     },
+     {
+      "id": "P3",
+      "debut": "2027-01-11",
+      "fin": "2027-03-20"
+     }
+    ],
+    "chapitres": [
+     {
+      "id": "A",
+      "sousPeriodeId": "P1",
+      "lecons": [
+       "a1",
+       "a2"
+      ]
+     },
+     {
+      "id": "B",
+      "sousPeriodeId": "P2",
+      "lecons": [
+       "b1",
+       "b2"
+      ]
+     }
+    ],
+    "marques": [
+     {
+      "leconId": "a1",
+      "faiteAvantV2": false,
+      "nonTraitee": true
+     }
+    ],
+    "seances": [
+     {
+      "date": "2026-09-20",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "a1",
+      "terminee": true
+     }
+    ]
+   },
+   "attendu": {
+    "lecons": {
+     "a1": {
+      "etat": "FAITE",
+      "faiteLe": "2026-09-20"
+     },
+     "a2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "b1": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "b2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     }
+    },
+    "chapitres": {
+     "A": "EN_COURS",
+     "B": "A_VENIR"
+    },
+    "faites": 1,
+    "comptees": 4,
+    "vu": 25,
+    "attendu": 50,
+    "enRetard": true,
+    "commence": true,
+    "position": {
+     "chapitreId": "A",
+     "leconId": "a2"
+    }
+   }
+  },
+  {
+   "nom": "non traitée l'emporte sur en cours",
+   "entree": {
+    "aujourdhui": "2026-10-31",
+    "effectif": 30,
+    "finAnnee": "2027-07-02",
+    "periodes": [
+     {
+      "id": "P1",
+      "debut": "2026-09-07",
+      "fin": "2026-10-31"
+     },
+     {
+      "id": "P2",
+      "debut": "2026-11-01",
+      "fin": "2026-12-19"
+     },
+     {
+      "id": "P3",
+      "debut": "2027-01-11",
+      "fin": "2027-03-20"
+     }
+    ],
+    "chapitres": [
+     {
+      "id": "A",
+      "sousPeriodeId": "P1",
+      "lecons": [
+       "a1",
+       "a2"
+      ]
+     },
+     {
+      "id": "B",
+      "sousPeriodeId": "P2",
+      "lecons": [
+       "b1",
+       "b2"
+      ]
+     }
+    ],
+    "marques": [
+     {
+      "leconId": "a1",
+      "faiteAvantV2": false,
+      "nonTraitee": true
+     }
+    ],
+    "seances": [
+     {
+      "date": "2026-09-20",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "a1",
+      "terminee": false
+     }
+    ]
+   },
+   "attendu": {
+    "lecons": {
+     "a1": {
+      "etat": "NON_TRAITEE",
+      "faiteLe": null
+     },
+     "a2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "b1": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "b2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     }
+    },
+    "chapitres": {
+     "A": "A_VENIR",
+     "B": "A_VENIR"
+    },
+    "faites": 0,
+    "comptees": 3,
+    "vu": 0,
+    "attendu": 33,
+    "enRetard": true,
+    "commence": false,
+    "position": {
+     "chapitreId": "A",
+     "leconId": "a2"
+    }
+   }
+  },
+  {
+   "nom": "non traitée sort du compte, chapitre terminé",
+   "entree": {
+    "aujourdhui": "2026-10-31",
+    "effectif": 30,
+    "finAnnee": "2027-07-02",
+    "periodes": [
+     {
+      "id": "P1",
+      "debut": "2026-09-07",
+      "fin": "2026-10-31"
+     },
+     {
+      "id": "P2",
+      "debut": "2026-11-01",
+      "fin": "2026-12-19"
+     },
+     {
+      "id": "P3",
+      "debut": "2027-01-11",
+      "fin": "2027-03-20"
+     }
+    ],
+    "chapitres": [
+     {
+      "id": "A",
+      "sousPeriodeId": "P1",
+      "lecons": [
+       "a1",
+       "a2"
+      ]
+     },
+     {
+      "id": "B",
+      "sousPeriodeId": "P2",
+      "lecons": [
+       "b1",
+       "b2"
+      ]
+     }
+    ],
+    "marques": [
+     {
+      "leconId": "a2",
+      "faiteAvantV2": false,
+      "nonTraitee": true
+     }
+    ],
+    "seances": [
+     {
+      "date": "2026-09-20",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "a1",
+      "terminee": true
+     }
+    ]
+   },
+   "attendu": {
+    "lecons": {
+     "a1": {
+      "etat": "FAITE",
+      "faiteLe": "2026-09-20"
+     },
+     "a2": {
+      "etat": "NON_TRAITEE",
+      "faiteLe": null
+     },
+     "b1": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "b2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     }
+    },
+    "chapitres": {
+     "A": "TERMINE",
+     "B": "A_VENIR"
+    },
+    "faites": 1,
+    "comptees": 3,
+    "vu": 33,
+    "attendu": 33,
+    "enRetard": false,
+    "commence": true,
+    "position": {
+     "chapitreId": "B",
+     "leconId": "b1"
+    }
+   }
+  },
+  {
+   "nom": "chapitre tout non traité : à venir",
+   "entree": {
+    "aujourdhui": "2026-10-31",
+    "effectif": 30,
+    "finAnnee": "2027-07-02",
+    "periodes": [
+     {
+      "id": "P1",
+      "debut": "2026-09-07",
+      "fin": "2026-10-31"
+     },
+     {
+      "id": "P2",
+      "debut": "2026-11-01",
+      "fin": "2026-12-19"
+     },
+     {
+      "id": "P3",
+      "debut": "2027-01-11",
+      "fin": "2027-03-20"
+     }
+    ],
+    "chapitres": [
+     {
+      "id": "A",
+      "sousPeriodeId": "P1",
+      "lecons": [
+       "a1",
+       "a2"
+      ]
+     },
+     {
+      "id": "B",
+      "sousPeriodeId": "P2",
+      "lecons": [
+       "b1",
+       "b2"
+      ]
+     }
+    ],
+    "marques": [
+     {
+      "leconId": "a1",
+      "faiteAvantV2": false,
+      "nonTraitee": true
+     },
+     {
+      "leconId": "a2",
+      "faiteAvantV2": false,
+      "nonTraitee": true
+     }
+    ],
+    "seances": []
+   },
+   "attendu": {
+    "lecons": {
+     "a1": {
+      "etat": "NON_TRAITEE",
+      "faiteLe": null
+     },
+     "a2": {
+      "etat": "NON_TRAITEE",
+      "faiteLe": null
+     },
+     "b1": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "b2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     }
+    },
+    "chapitres": {
+     "A": "A_VENIR",
+     "B": "A_VENIR"
+    },
+    "faites": 0,
+    "comptees": 2,
+    "vu": 0,
+    "attendu": 0,
+    "enRetard": false,
+    "commence": false,
+    "position": {
+     "chapitreId": "B",
+     "leconId": "b1"
+    }
+   }
+  },
+  {
+   "nom": "aucune leçon comptée",
+   "entree": {
+    "aujourdhui": "2026-10-31",
+    "effectif": 30,
+    "finAnnee": "2027-07-02",
+    "periodes": [
+     {
+      "id": "P1",
+      "debut": "2026-09-07",
+      "fin": "2026-10-31"
+     },
+     {
+      "id": "P2",
+      "debut": "2026-11-01",
+      "fin": "2026-12-19"
+     },
+     {
+      "id": "P3",
+      "debut": "2027-01-11",
+      "fin": "2027-03-20"
+     }
+    ],
+    "chapitres": [
+     {
+      "id": "A",
+      "sousPeriodeId": "P1",
+      "lecons": [
+       "a1",
+       "a2"
+      ]
+     },
+     {
+      "id": "B",
+      "sousPeriodeId": "P2",
+      "lecons": [
+       "b1",
+       "b2"
+      ]
+     }
+    ],
+    "marques": [
+     {
+      "leconId": "a1",
+      "faiteAvantV2": false,
+      "nonTraitee": true
+     },
+     {
+      "leconId": "a2",
+      "faiteAvantV2": false,
+      "nonTraitee": true
+     },
+     {
+      "leconId": "b1",
+      "faiteAvantV2": false,
+      "nonTraitee": true
+     },
+     {
+      "leconId": "b2",
+      "faiteAvantV2": false,
+      "nonTraitee": true
+     }
+    ],
+    "seances": []
+   },
+   "attendu": {
+    "lecons": {
+     "a1": {
+      "etat": "NON_TRAITEE",
+      "faiteLe": null
+     },
+     "a2": {
+      "etat": "NON_TRAITEE",
+      "faiteLe": null
+     },
+     "b1": {
+      "etat": "NON_TRAITEE",
+      "faiteLe": null
+     },
+     "b2": {
+      "etat": "NON_TRAITEE",
+      "faiteLe": null
+     }
+    },
+    "chapitres": {
+     "A": "A_VENIR",
+     "B": "A_VENIR"
+    },
+    "faites": 0,
+    "comptees": 0,
+    "vu": null,
+    "attendu": null,
+    "enRetard": false,
+    "commence": false,
+    "position": null
+   }
+  },
+  {
+   "nom": "une séance sans leçon commence le chapitre",
+   "entree": {
+    "aujourdhui": "2026-09-20",
+    "effectif": 30,
+    "finAnnee": "2027-07-02",
+    "periodes": [
+     {
+      "id": "P1",
+      "debut": "2026-09-07",
+      "fin": "2026-10-31"
+     },
+     {
+      "id": "P2",
+      "debut": "2026-11-01",
+      "fin": "2026-12-19"
+     },
+     {
+      "id": "P3",
+      "debut": "2027-01-11",
+      "fin": "2027-03-20"
+     }
+    ],
+    "chapitres": [
+     {
+      "id": "A",
+      "sousPeriodeId": "P1",
+      "lecons": [
+       "a1",
+       "a2"
+      ]
+     },
+     {
+      "id": "B",
+      "sousPeriodeId": "P2",
+      "lecons": [
+       "b1",
+       "b2"
+      ]
+     }
+    ],
+    "marques": [],
+    "seances": [
+     {
+      "date": "2026-09-15",
+      "rangCreneau": 1,
+      "chapitreId": "B",
+      "leconId": null,
+      "terminee": false
+     }
+    ]
+   },
+   "attendu": {
+    "lecons": {
+     "a1": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "a2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "b1": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "b2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     }
+    },
+    "chapitres": {
+     "A": "A_VENIR",
+     "B": "EN_COURS"
+    },
+    "faites": 0,
+    "comptees": 4,
+    "vu": 0,
+    "attendu": 13,
+    "enRetard": true,
+    "commence": true,
+    "position": {
+     "chapitreId": "A",
+     "leconId": "a1"
+    }
+   }
+  },
+  {
+   "nom": "chapitre sans leçon",
+   "entree": {
+    "aujourdhui": "2026-09-20",
+    "effectif": 30,
+    "finAnnee": "2027-07-02",
+    "periodes": [
+     {
+      "id": "P1",
+      "debut": "2026-09-07",
+      "fin": "2026-10-31"
+     },
+     {
+      "id": "P2",
+      "debut": "2026-11-01",
+      "fin": "2026-12-19"
+     },
+     {
+      "id": "P3",
+      "debut": "2027-01-11",
+      "fin": "2027-03-20"
+     }
+    ],
+    "chapitres": [
+     {
+      "id": "A",
+      "sousPeriodeId": "P1",
+      "lecons": []
+     },
+     {
+      "id": "B",
+      "sousPeriodeId": "P1",
+      "lecons": [
+       "b1"
+      ]
+     }
+    ],
+    "marques": [],
+    "seances": [
+     {
+      "date": "2026-09-15",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": null,
+      "terminee": false
+     }
+    ]
+   },
+   "attendu": {
+    "lecons": {
+     "b1": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     }
+    },
+    "chapitres": {
+     "A": "EN_COURS",
+     "B": "A_VENIR"
+    },
+    "faites": 0,
+    "comptees": 1,
+    "vu": 0,
+    "attendu": 25,
+    "enRetard": true,
+    "commence": true,
+    "position": {
+     "chapitreId": "B",
+     "leconId": "b1"
+    }
+   }
+  },
+  {
+   "nom": "programme vide",
+   "entree": {
+    "aujourdhui": "2026-10-31",
+    "effectif": 30,
+    "finAnnee": "2027-07-02",
+    "periodes": [
+     {
+      "id": "P1",
+      "debut": "2026-09-07",
+      "fin": "2026-10-31"
+     },
+     {
+      "id": "P2",
+      "debut": "2026-11-01",
+      "fin": "2026-12-19"
+     },
+     {
+      "id": "P3",
+      "debut": "2027-01-11",
+      "fin": "2027-03-20"
+     }
+    ],
+    "chapitres": [],
+    "marques": [],
+    "seances": []
+   },
+   "attendu": {
+    "lecons": {},
+    "chapitres": {},
+    "faites": 0,
+    "comptees": 0,
+    "vu": null,
+    "attendu": null,
+    "enRetard": false,
+    "commence": false,
+    "position": null
+   }
+  },
+  {
+   "nom": "sans élève : ni repère ni retard",
+   "entree": {
+    "aujourdhui": "2026-10-31",
+    "effectif": 0,
+    "finAnnee": "2027-07-02",
+    "periodes": [
+     {
+      "id": "P1",
+      "debut": "2026-09-07",
+      "fin": "2026-10-31"
+     },
+     {
+      "id": "P2",
+      "debut": "2026-11-01",
+      "fin": "2026-12-19"
+     },
+     {
+      "id": "P3",
+      "debut": "2027-01-11",
+      "fin": "2027-03-20"
+     }
+    ],
+    "chapitres": [
+     {
+      "id": "A",
+      "sousPeriodeId": "P1",
+      "lecons": [
+       "a1",
+       "a2"
+      ]
+     },
+     {
+      "id": "B",
+      "sousPeriodeId": "P2",
+      "lecons": [
+       "b1",
+       "b2"
+      ]
+     }
+    ],
+    "marques": [],
+    "seances": []
+   },
+   "attendu": {
+    "lecons": {
+     "a1": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "a2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "b1": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "b2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     }
+    },
+    "chapitres": {
+     "A": "A_VENIR",
+     "B": "A_VENIR"
+    },
+    "faites": 0,
+    "comptees": 4,
+    "vu": 0,
+    "attendu": null,
+    "enRetard": false,
+    "commence": false,
+    "position": {
+     "chapitreId": "A",
+     "leconId": "a1"
+    }
+   }
+  },
+  {
+   "nom": "une date manque : ni repère ni retard",
+   "entree": {
+    "aujourdhui": "2026-10-31",
+    "effectif": 30,
+    "finAnnee": "2027-07-02",
+    "periodes": [
+     {
+      "id": "P1",
+      "debut": "2026-09-07",
+      "fin": "2026-10-31"
+     },
+     {
+      "id": "P2",
+      "debut": "2026-11-01",
+      "fin": null
+     }
+    ],
+    "chapitres": [
+     {
+      "id": "A",
+      "sousPeriodeId": "P1",
+      "lecons": [
+       "a1",
+       "a2"
+      ]
+     },
+     {
+      "id": "B",
+      "sousPeriodeId": "P2",
+      "lecons": [
+       "b1",
+       "b2"
+      ]
+     }
+    ],
+    "marques": [],
+    "seances": []
+   },
+   "attendu": {
+    "lecons": {
+     "a1": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "a2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "b1": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "b2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     }
+    },
+    "chapitres": {
+     "A": "A_VENIR",
+     "B": "A_VENIR"
+    },
+    "faites": 0,
+    "comptees": 4,
+    "vu": 0,
+    "attendu": null,
+    "enRetard": false,
+    "commence": false,
+    "position": {
+     "chapitreId": "A",
+     "leconId": "a1"
+    }
+   }
+  },
+  {
+   "nom": "sans période : attendu en fin d'année",
+   "entree": {
+    "aujourdhui": "2027-07-01",
+    "effectif": 30,
+    "finAnnee": "2027-07-02",
+    "periodes": [
+     {
+      "id": "P1",
+      "debut": "2026-09-07",
+      "fin": "2026-10-31"
+     },
+     {
+      "id": "P2",
+      "debut": "2026-11-01",
+      "fin": "2026-12-19"
+     },
+     {
+      "id": "P3",
+      "debut": "2027-01-11",
+      "fin": "2027-03-20"
+     }
+    ],
+    "chapitres": [
+     {
+      "id": "A",
+      "sousPeriodeId": null,
+      "lecons": [
+       "a1"
+      ]
+     }
+    ],
+    "marques": [],
+    "seances": []
+   },
+   "attendu": {
+    "lecons": {
+     "a1": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     }
+    },
+    "chapitres": {
+     "A": "A_VENIR"
+    },
+    "faites": 0,
+    "comptees": 1,
+    "vu": 0,
+    "attendu": 0,
+    "enRetard": false,
+    "commence": false,
+    "position": {
+     "chapitreId": "A",
+     "leconId": "a1"
+    }
+   }
+  },
+  {
+   "nom": "sans période, le dernier jour",
+   "entree": {
+    "aujourdhui": "2027-07-02",
+    "effectif": 30,
+    "finAnnee": "2027-07-02",
+    "periodes": [
+     {
+      "id": "P1",
+      "debut": "2026-09-07",
+      "fin": "2026-10-31"
+     },
+     {
+      "id": "P2",
+      "debut": "2026-11-01",
+      "fin": "2026-12-19"
+     },
+     {
+      "id": "P3",
+      "debut": "2027-01-11",
+      "fin": "2027-03-20"
+     }
+    ],
+    "chapitres": [
+     {
+      "id": "A",
+      "sousPeriodeId": null,
+      "lecons": [
+       "a1"
+      ]
+     }
+    ],
+    "marques": [],
+    "seances": []
+   },
+   "attendu": {
+    "lecons": {
+     "a1": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     }
+    },
+    "chapitres": {
+     "A": "A_VENIR"
+    },
+    "faites": 0,
+    "comptees": 1,
+    "vu": 0,
+    "attendu": 100,
+    "enRetard": true,
+    "commence": false,
+    "position": {
+     "chapitreId": "A",
+     "leconId": "a1"
+    }
+   }
+  },
+  {
+   "nom": "période inconnue : comme sans période",
+   "entree": {
+    "aujourdhui": "2027-07-02",
+    "effectif": 30,
+    "finAnnee": "2027-07-02",
+    "periodes": [
+     {
+      "id": "P1",
+      "debut": "2026-09-07",
+      "fin": "2026-10-31"
+     },
+     {
+      "id": "P2",
+      "debut": "2026-11-01",
+      "fin": "2026-12-19"
+     },
+     {
+      "id": "P3",
+      "debut": "2027-01-11",
+      "fin": "2027-03-20"
+     }
+    ],
+    "chapitres": [
+     {
+      "id": "A",
+      "sousPeriodeId": "PX",
+      "lecons": [
+       "a1"
+      ]
+     }
+    ],
+    "marques": [],
+    "seances": []
+   },
+   "attendu": {
+    "lecons": {
+     "a1": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     }
+    },
+    "chapitres": {
+     "A": "A_VENIR"
+    },
+    "faites": 0,
+    "comptees": 1,
+    "vu": 0,
+    "attendu": 100,
+    "enRetard": true,
+    "commence": false,
+    "position": {
+     "chapitreId": "A",
+     "leconId": "a1"
+    }
+   }
+  },
+  {
+   "nom": "un demi monte : 1 sur 8",
+   "entree": {
+    "aujourdhui": "2026-09-01",
+    "effectif": 30,
+    "finAnnee": "2027-07-02",
+    "periodes": [
+     {
+      "id": "P1",
+      "debut": "2026-09-07",
+      "fin": "2026-10-31"
+     },
+     {
+      "id": "P2",
+      "debut": "2026-11-01",
+      "fin": "2026-12-19"
+     },
+     {
+      "id": "P3",
+      "debut": "2027-01-11",
+      "fin": "2027-03-20"
+     }
+    ],
+    "chapitres": [
+     {
+      "id": "A",
+      "sousPeriodeId": "P3",
+      "lecons": [
+       "l1",
+       "l2",
+       "l3",
+       "l4",
+       "l5",
+       "l6",
+       "l7",
+       "l8"
+      ]
+     }
+    ],
+    "marques": [],
+    "seances": [
+     {
+      "date": "2026-09-01",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "l1",
+      "terminee": true
+     }
+    ]
+   },
+   "attendu": {
+    "lecons": {
+     "l1": {
+      "etat": "FAITE",
+      "faiteLe": "2026-09-01"
+     },
+     "l2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "l3": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "l4": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "l5": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "l6": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "l7": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "l8": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     }
+    },
+    "chapitres": {
+     "A": "EN_COURS"
+    },
+    "faites": 1,
+    "comptees": 8,
+    "vu": 13,
+    "attendu": 0,
+    "enRetard": false,
+    "commence": true,
+    "position": {
+     "chapitreId": "A",
+     "leconId": "l2"
+    }
+   }
+  },
+  {
+   "nom": "retard de 10 exactement",
+   "entree": {
+    "aujourdhui": "2026-10-31",
+    "effectif": 30,
+    "finAnnee": "2027-07-02",
+    "periodes": [
+     {
+      "id": "P1",
+      "debut": "2026-09-07",
+      "fin": "2026-10-31"
+     },
+     {
+      "id": "P2",
+      "debut": "2026-11-01",
+      "fin": "2026-12-19"
+     },
+     {
+      "id": "P3",
+      "debut": "2027-01-11",
+      "fin": "2027-03-20"
+     }
+    ],
+    "chapitres": [
+     {
+      "id": "A",
+      "sousPeriodeId": "P1",
+      "lecons": [
+       "l1",
+       "l2",
+       "l3",
+       "l4",
+       "l5",
+       "l6",
+       "l7",
+       "l8",
+       "l9",
+       "l10"
+      ]
+     }
+    ],
+    "marques": [],
+    "seances": [
+     {
+      "date": "2026-09-20",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "l1",
+      "terminee": true
+     },
+     {
+      "date": "2026-09-20",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "l2",
+      "terminee": true
+     },
+     {
+      "date": "2026-09-20",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "l3",
+      "terminee": true
+     },
+     {
+      "date": "2026-09-20",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "l4",
+      "terminee": true
+     },
+     {
+      "date": "2026-09-20",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "l5",
+      "terminee": true
+     },
+     {
+      "date": "2026-09-20",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "l6",
+      "terminee": true
+     },
+     {
+      "date": "2026-09-20",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "l7",
+      "terminee": true
+     },
+     {
+      "date": "2026-09-20",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "l8",
+      "terminee": true
+     },
+     {
+      "date": "2026-09-20",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "l9",
+      "terminee": true
+     }
+    ]
+   },
+   "attendu": {
+    "lecons": {
+     "l1": {
+      "etat": "FAITE",
+      "faiteLe": "2026-09-20"
+     },
+     "l2": {
+      "etat": "FAITE",
+      "faiteLe": "2026-09-20"
+     },
+     "l3": {
+      "etat": "FAITE",
+      "faiteLe": "2026-09-20"
+     },
+     "l4": {
+      "etat": "FAITE",
+      "faiteLe": "2026-09-20"
+     },
+     "l5": {
+      "etat": "FAITE",
+      "faiteLe": "2026-09-20"
+     },
+     "l6": {
+      "etat": "FAITE",
+      "faiteLe": "2026-09-20"
+     },
+     "l7": {
+      "etat": "FAITE",
+      "faiteLe": "2026-09-20"
+     },
+     "l8": {
+      "etat": "FAITE",
+      "faiteLe": "2026-09-20"
+     },
+     "l9": {
+      "etat": "FAITE",
+      "faiteLe": "2026-09-20"
+     },
+     "l10": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     }
+    },
+    "chapitres": {
+     "A": "EN_COURS"
+    },
+    "faites": 9,
+    "comptees": 10,
+    "vu": 90,
+    "attendu": 100,
+    "enRetard": true,
+    "commence": true,
+    "position": {
+     "chapitreId": "A",
+     "leconId": "l10"
+    }
+   }
+  },
+  {
+   "nom": "retard de 5 : pas en retard",
+   "entree": {
+    "aujourdhui": "2026-10-31",
+    "effectif": 30,
+    "finAnnee": "2027-07-02",
+    "periodes": [
+     {
+      "id": "P1",
+      "debut": "2026-09-07",
+      "fin": "2026-10-31"
+     },
+     {
+      "id": "P2",
+      "debut": "2026-11-01",
+      "fin": "2026-12-19"
+     },
+     {
+      "id": "P3",
+      "debut": "2027-01-11",
+      "fin": "2027-03-20"
+     }
+    ],
+    "chapitres": [
+     {
+      "id": "A",
+      "sousPeriodeId": "P1",
+      "lecons": [
+       "l1",
+       "l2",
+       "l3",
+       "l4",
+       "l5",
+       "l6",
+       "l7",
+       "l8",
+       "l9",
+       "l10",
+       "l11",
+       "l12",
+       "l13",
+       "l14",
+       "l15",
+       "l16",
+       "l17",
+       "l18",
+       "l19",
+       "l20"
+      ]
+     }
+    ],
+    "marques": [],
+    "seances": [
+     {
+      "date": "2026-09-20",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "l1",
+      "terminee": true
+     },
+     {
+      "date": "2026-09-20",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "l2",
+      "terminee": true
+     },
+     {
+      "date": "2026-09-20",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "l3",
+      "terminee": true
+     },
+     {
+      "date": "2026-09-20",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "l4",
+      "terminee": true
+     },
+     {
+      "date": "2026-09-20",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "l5",
+      "terminee": true
+     },
+     {
+      "date": "2026-09-20",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "l6",
+      "terminee": true
+     },
+     {
+      "date": "2026-09-20",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "l7",
+      "terminee": true
+     },
+     {
+      "date": "2026-09-20",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "l8",
+      "terminee": true
+     },
+     {
+      "date": "2026-09-20",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "l9",
+      "terminee": true
+     },
+     {
+      "date": "2026-09-20",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "l10",
+      "terminee": true
+     },
+     {
+      "date": "2026-09-20",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "l11",
+      "terminee": true
+     },
+     {
+      "date": "2026-09-20",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "l12",
+      "terminee": true
+     },
+     {
+      "date": "2026-09-20",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "l13",
+      "terminee": true
+     },
+     {
+      "date": "2026-09-20",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "l14",
+      "terminee": true
+     },
+     {
+      "date": "2026-09-20",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "l15",
+      "terminee": true
+     },
+     {
+      "date": "2026-09-20",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "l16",
+      "terminee": true
+     },
+     {
+      "date": "2026-09-20",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "l17",
+      "terminee": true
+     },
+     {
+      "date": "2026-09-20",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "l18",
+      "terminee": true
+     },
+     {
+      "date": "2026-09-20",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "l19",
+      "terminee": true
+     }
+    ]
+   },
+   "attendu": {
+    "lecons": {
+     "l1": {
+      "etat": "FAITE",
+      "faiteLe": "2026-09-20"
+     },
+     "l2": {
+      "etat": "FAITE",
+      "faiteLe": "2026-09-20"
+     },
+     "l3": {
+      "etat": "FAITE",
+      "faiteLe": "2026-09-20"
+     },
+     "l4": {
+      "etat": "FAITE",
+      "faiteLe": "2026-09-20"
+     },
+     "l5": {
+      "etat": "FAITE",
+      "faiteLe": "2026-09-20"
+     },
+     "l6": {
+      "etat": "FAITE",
+      "faiteLe": "2026-09-20"
+     },
+     "l7": {
+      "etat": "FAITE",
+      "faiteLe": "2026-09-20"
+     },
+     "l8": {
+      "etat": "FAITE",
+      "faiteLe": "2026-09-20"
+     },
+     "l9": {
+      "etat": "FAITE",
+      "faiteLe": "2026-09-20"
+     },
+     "l10": {
+      "etat": "FAITE",
+      "faiteLe": "2026-09-20"
+     },
+     "l11": {
+      "etat": "FAITE",
+      "faiteLe": "2026-09-20"
+     },
+     "l12": {
+      "etat": "FAITE",
+      "faiteLe": "2026-09-20"
+     },
+     "l13": {
+      "etat": "FAITE",
+      "faiteLe": "2026-09-20"
+     },
+     "l14": {
+      "etat": "FAITE",
+      "faiteLe": "2026-09-20"
+     },
+     "l15": {
+      "etat": "FAITE",
+      "faiteLe": "2026-09-20"
+     },
+     "l16": {
+      "etat": "FAITE",
+      "faiteLe": "2026-09-20"
+     },
+     "l17": {
+      "etat": "FAITE",
+      "faiteLe": "2026-09-20"
+     },
+     "l18": {
+      "etat": "FAITE",
+      "faiteLe": "2026-09-20"
+     },
+     "l19": {
+      "etat": "FAITE",
+      "faiteLe": "2026-09-20"
+     },
+     "l20": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     }
+    },
+    "chapitres": {
+     "A": "EN_COURS"
+    },
+    "faites": 19,
+    "comptees": 20,
+    "vu": 95,
+    "attendu": 100,
+    "enRetard": false,
+    "commence": true,
+    "position": {
+     "chapitreId": "A",
+     "leconId": "l20"
+    }
+   }
+  },
+  {
+   "nom": "prorata en milieu de période",
+   "entree": {
+    "aujourdhui": "2026-11-25",
+    "effectif": 30,
+    "finAnnee": "2027-07-02",
+    "periodes": [
+     {
+      "id": "P1",
+      "debut": "2026-09-07",
+      "fin": "2026-10-31"
+     },
+     {
+      "id": "P2",
+      "debut": "2026-11-01",
+      "fin": "2026-12-19"
+     },
+     {
+      "id": "P3",
+      "debut": "2027-01-11",
+      "fin": "2027-03-20"
+     }
+    ],
+    "chapitres": [
+     {
+      "id": "A",
+      "sousPeriodeId": "P1",
+      "lecons": [
+       "l1",
+       "l2",
+       "l3"
+      ]
+     },
+     {
+      "id": "B",
+      "sousPeriodeId": "P2",
+      "lecons": [
+       "l4",
+       "l5",
+       "l6",
+       "l7",
+       "l8",
+       "l9",
+       "l10"
+      ]
+     }
+    ],
+    "marques": [],
+    "seances": [
+     {
+      "date": "2026-10-01",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "l1",
+      "terminee": true
+     },
+     {
+      "date": "2026-10-01",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "l2",
+      "terminee": true
+     },
+     {
+      "date": "2026-10-01",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "l3",
+      "terminee": true
+     }
+    ]
+   },
+   "attendu": {
+    "lecons": {
+     "l1": {
+      "etat": "FAITE",
+      "faiteLe": "2026-10-01"
+     },
+     "l2": {
+      "etat": "FAITE",
+      "faiteLe": "2026-10-01"
+     },
+     "l3": {
+      "etat": "FAITE",
+      "faiteLe": "2026-10-01"
+     },
+     "l4": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "l5": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "l6": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "l7": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "l8": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "l9": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "l10": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     }
+    },
+    "chapitres": {
+     "A": "TERMINE",
+     "B": "A_VENIR"
+    },
+    "faites": 3,
+    "comptees": 10,
+    "vu": 30,
+    "attendu": 66,
+    "enRetard": true,
+    "commence": true,
+    "position": {
+     "chapitreId": "B",
+     "leconId": "l4"
+    }
+   }
+  },
+  {
+   "nom": "deux en cours : la plus récente",
+   "entree": {
+    "aujourdhui": "2026-10-31",
+    "effectif": 30,
+    "finAnnee": "2027-07-02",
+    "periodes": [
+     {
+      "id": "P1",
+      "debut": "2026-09-07",
+      "fin": "2026-10-31"
+     },
+     {
+      "id": "P2",
+      "debut": "2026-11-01",
+      "fin": "2026-12-19"
+     },
+     {
+      "id": "P3",
+      "debut": "2027-01-11",
+      "fin": "2027-03-20"
+     }
+    ],
+    "chapitres": [
+     {
+      "id": "A",
+      "sousPeriodeId": "P1",
+      "lecons": [
+       "a1",
+       "a2"
+      ]
+     },
+     {
+      "id": "B",
+      "sousPeriodeId": "P2",
+      "lecons": [
+       "b1",
+       "b2"
+      ]
+     }
+    ],
+    "marques": [],
+    "seances": [
+     {
+      "date": "2026-10-05",
+      "rangCreneau": 1,
+      "chapitreId": "B",
+      "leconId": "b1",
+      "terminee": false
+     },
+     {
+      "date": "2026-10-02",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "a1",
+      "terminee": false
+     }
+    ]
+   },
+   "attendu": {
+    "lecons": {
+     "a1": {
+      "etat": "EN_COURS",
+      "faiteLe": null
+     },
+     "a2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "b1": {
+      "etat": "EN_COURS",
+      "faiteLe": null
+     },
+     "b2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     }
+    },
+    "chapitres": {
+     "A": "EN_COURS",
+     "B": "EN_COURS"
+    },
+    "faites": 0,
+    "comptees": 4,
+    "vu": 0,
+    "attendu": 50,
+    "enRetard": true,
+    "commence": true,
+    "position": {
+     "chapitreId": "B",
+     "leconId": "b1"
+    }
+   }
+  },
+  {
+   "nom": "même jour : le créneau le plus tard",
+   "entree": {
+    "aujourdhui": "2026-10-31",
+    "effectif": 30,
+    "finAnnee": "2027-07-02",
+    "periodes": [
+     {
+      "id": "P1",
+      "debut": "2026-09-07",
+      "fin": "2026-10-31"
+     },
+     {
+      "id": "P2",
+      "debut": "2026-11-01",
+      "fin": "2026-12-19"
+     },
+     {
+      "id": "P3",
+      "debut": "2027-01-11",
+      "fin": "2027-03-20"
+     }
+    ],
+    "chapitres": [
+     {
+      "id": "A",
+      "sousPeriodeId": "P1",
+      "lecons": [
+       "a1",
+       "a2"
+      ]
+     },
+     {
+      "id": "B",
+      "sousPeriodeId": "P2",
+      "lecons": [
+       "b1",
+       "b2"
+      ]
+     }
+    ],
+    "marques": [],
+    "seances": [
+     {
+      "date": "2026-10-05",
+      "rangCreneau": 4,
+      "chapitreId": "A",
+      "leconId": "a1",
+      "terminee": false
+     },
+     {
+      "date": "2026-10-05",
+      "rangCreneau": 2,
+      "chapitreId": "B",
+      "leconId": "b1",
+      "terminee": false
+     }
+    ]
+   },
+   "attendu": {
+    "lecons": {
+     "a1": {
+      "etat": "EN_COURS",
+      "faiteLe": null
+     },
+     "a2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "b1": {
+      "etat": "EN_COURS",
+      "faiteLe": null
+     },
+     "b2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     }
+    },
+    "chapitres": {
+     "A": "EN_COURS",
+     "B": "EN_COURS"
+    },
+    "faites": 0,
+    "comptees": 4,
+    "vu": 0,
+    "attendu": 50,
+    "enRetard": true,
+    "commence": true,
+    "position": {
+     "chapitreId": "A",
+     "leconId": "a1"
+    }
+   }
+  },
+  {
+   "nom": "même jour, même créneau : la leçon la plus avancée",
+   "entree": {
+    "aujourdhui": "2026-10-31",
+    "effectif": 30,
+    "finAnnee": "2027-07-02",
+    "periodes": [
+     {
+      "id": "P1",
+      "debut": "2026-09-07",
+      "fin": "2026-10-31"
+     },
+     {
+      "id": "P2",
+      "debut": "2026-11-01",
+      "fin": "2026-12-19"
+     },
+     {
+      "id": "P3",
+      "debut": "2027-01-11",
+      "fin": "2027-03-20"
+     }
+    ],
+    "chapitres": [
+     {
+      "id": "A",
+      "sousPeriodeId": "P1",
+      "lecons": [
+       "a1",
+       "a2"
+      ]
+     },
+     {
+      "id": "B",
+      "sousPeriodeId": "P2",
+      "lecons": [
+       "b1",
+       "b2"
+      ]
+     }
+    ],
+    "marques": [],
+    "seances": [
+     {
+      "date": "2026-10-05",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "a1",
+      "terminee": false
+     },
+     {
+      "date": "2026-10-05",
+      "rangCreneau": 1,
+      "chapitreId": "B",
+      "leconId": "b1",
+      "terminee": false
+     }
+    ]
+   },
+   "attendu": {
+    "lecons": {
+     "a1": {
+      "etat": "EN_COURS",
+      "faiteLe": null
+     },
+     "a2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "b1": {
+      "etat": "EN_COURS",
+      "faiteLe": null
+     },
+     "b2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     }
+    },
+    "chapitres": {
+     "A": "EN_COURS",
+     "B": "EN_COURS"
+    },
+    "faites": 0,
+    "comptees": 4,
+    "vu": 0,
+    "attendu": 50,
+    "enRetard": true,
+    "commence": true,
+    "position": {
+     "chapitreId": "B",
+     "leconId": "b1"
+    }
+   }
+  },
+  {
+   "nom": "rien en cours : la première à venir",
+   "entree": {
+    "aujourdhui": "2026-10-31",
+    "effectif": 30,
+    "finAnnee": "2027-07-02",
+    "periodes": [
+     {
+      "id": "P1",
+      "debut": "2026-09-07",
+      "fin": "2026-10-31"
+     },
+     {
+      "id": "P2",
+      "debut": "2026-11-01",
+      "fin": "2026-12-19"
+     },
+     {
+      "id": "P3",
+      "debut": "2027-01-11",
+      "fin": "2027-03-20"
+     }
+    ],
+    "chapitres": [
+     {
+      "id": "A",
+      "sousPeriodeId": "P1",
+      "lecons": [
+       "a1",
+       "a2"
+      ]
+     },
+     {
+      "id": "B",
+      "sousPeriodeId": "P2",
+      "lecons": [
+       "b1",
+       "b2"
+      ]
+     }
+    ],
+    "marques": [],
+    "seances": [
+     {
+      "date": "2026-10-05",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "a1",
+      "terminee": true
+     }
+    ]
+   },
+   "attendu": {
+    "lecons": {
+     "a1": {
+      "etat": "FAITE",
+      "faiteLe": "2026-10-05"
+     },
+     "a2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "b1": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     },
+     "b2": {
+      "etat": "A_VENIR",
+      "faiteLe": null
+     }
+    },
+    "chapitres": {
+     "A": "EN_COURS",
+     "B": "A_VENIR"
+    },
+    "faites": 1,
+    "comptees": 4,
+    "vu": 25,
+    "attendu": 50,
+    "enRetard": true,
+    "commence": true,
+    "position": {
+     "chapitreId": "A",
+     "leconId": "a2"
+    }
+   }
+  },
+  {
+   "nom": "tout fait : plus de position",
+   "entree": {
+    "aujourdhui": "2026-12-31",
+    "effectif": 30,
+    "finAnnee": "2027-07-02",
+    "periodes": [
+     {
+      "id": "P1",
+      "debut": "2026-09-07",
+      "fin": "2026-10-31"
+     },
+     {
+      "id": "P2",
+      "debut": "2026-11-01",
+      "fin": "2026-12-19"
+     },
+     {
+      "id": "P3",
+      "debut": "2027-01-11",
+      "fin": "2027-03-20"
+     }
+    ],
+    "chapitres": [
+     {
+      "id": "A",
+      "sousPeriodeId": "P1",
+      "lecons": [
+       "a1",
+       "a2"
+      ]
+     },
+     {
+      "id": "B",
+      "sousPeriodeId": "P2",
+      "lecons": [
+       "b1",
+       "b2"
+      ]
+     }
+    ],
+    "marques": [],
+    "seances": [
+     {
+      "date": "2026-10-05",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "a1",
+      "terminee": true
+     },
+     {
+      "date": "2026-10-05",
+      "rangCreneau": 1,
+      "chapitreId": "A",
+      "leconId": "a2",
+      "terminee": true
+     },
+     {
+      "date": "2026-10-05",
+      "rangCreneau": 1,
+      "chapitreId": "B",
+      "leconId": "b1",
+      "terminee": true
+     },
+     {
+      "date": "2026-10-05",
+      "rangCreneau": 1,
+      "chapitreId": "B",
+      "leconId": "b2",
+      "terminee": true
+     }
+    ]
+   },
+   "attendu": {
+    "lecons": {
+     "a1": {
+      "etat": "FAITE",
+      "faiteLe": "2026-10-05"
+     },
+     "a2": {
+      "etat": "FAITE",
+      "faiteLe": "2026-10-05"
+     },
+     "b1": {
+      "etat": "FAITE",
+      "faiteLe": "2026-10-05"
+     },
+     "b2": {
+      "etat": "FAITE",
+      "faiteLe": "2026-10-05"
+     }
+    },
+    "chapitres": {
+     "A": "TERMINE",
+     "B": "TERMINE"
+    },
+    "faites": 4,
+    "comptees": 4,
+    "vu": 100,
+    "attendu": 100,
+    "enRetard": false,
+    "commence": true,
+    "position": null
+   }
+  }
+ ]
+}

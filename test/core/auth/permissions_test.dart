@@ -80,6 +80,7 @@ void main() {
     Perm.academicsCourseRead: 'academics.course.read',
     Perm.academicsCourseWrite: 'academics.course.write',
     Perm.academicsProgrammeWrite: 'academics.programme.write',
+    Perm.academicsProgrammeManage: 'academics.programme.manage',
     Perm.academicsEvaluationPublish: 'academics.evaluation.publish',
     Perm.academicsPublicationManage: 'academics.publication.manage',
     Perm.academicsCourseDelete: 'academics.course.delete',
@@ -234,7 +235,9 @@ void main() {
       // 104 → 105 : `hr.pay.declare`, déclarer un paiement (Paie v2).
       // 103 → 104 : `classroom.assign`, répartir et transférer les élèves
       // (Classes v2 ; secrétariat, préfet des études, direction).
-      expect(Perm.values, hasLength(105));
+      // 105 → 106 : `academics.programme.manage`, fixer le programme de
+      // l'école (direction, conseiller pédagogique ; Cours v2, vague 2).
+      expect(Perm.values, hasLength(106));
     },
   );
 
