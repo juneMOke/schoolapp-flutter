@@ -28,6 +28,7 @@ import 'package:school_app_flutter/features/teacher_courses/data/repositories/te
 import 'package:school_app_flutter/features/teacher_courses/data/sync/teacher_chapter_outbox_handlers.dart';
 import 'package:school_app_flutter/features/teacher_courses/domain/repositories/teacher_courses_repository.dart';
 import 'package:school_app_flutter/features/teacher_courses/presentation/cubit/teacher_courses_change_source.dart';
+import 'package:school_app_flutter/features/teacher_courses/presentation/cubit/chapter_cubit.dart';
 import 'package:school_app_flutter/features/teacher_courses/presentation/cubit/teacher_courses_cubit.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 
@@ -100,6 +101,16 @@ void registerTeacherCourses(GetIt getIt) {
         newId: () => getIt<IdGenerator>().newId(),
       ),
     );
+  getIt.registerFactoryParam<ChapterCubit, String, String>(
+    (courseId, chapterId) => ChapterCubit(
+      repository: getIt<TeacherCoursesRepository>(),
+      children: getIt<ChapitreChildrenRepository>(),
+      source: getIt<TeacherCoursesChangeSource>(),
+      courseId: courseId,
+      chapterId: chapterId,
+      newId: () => getIt<IdGenerator>().newId(),
+    ),
+  );
   final api = getIt<TeacherProgrammeSyncApi>();
   final writer = getIt<TeacherProgrammePullWriter>();
   final currentUser = getIt<CurrentUserContext>();

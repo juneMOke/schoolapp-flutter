@@ -54,6 +54,17 @@ abstract final class CoursNavigation {
     );
   }
 
+  /// Mon journal, sans choisir de séance ; `null` si le compte n'y a pas accès.
+  static VoidCallback? journalHomeOpener(BuildContext context) {
+    if (!_canOpen(context, MenuConstants.classJournalId)) return null;
+    return () => _open(
+      context,
+      MenuConstants.classJournalId,
+      AppLocalizations.of(context)!.subMenuClassJournal,
+      const {},
+    );
+  }
+
   /// L'emploi du temps de l'enseignant ; `null` si le compte n'y a pas accès.
   static VoidCallback? timetableOpener(BuildContext context) {
     if (!_canOpen(context, MenuConstants.timetableId)) return null;

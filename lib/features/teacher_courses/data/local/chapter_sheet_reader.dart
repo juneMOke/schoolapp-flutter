@@ -45,7 +45,13 @@ class ChapterSheetReader {
     );
     final marks = await _db.query(
       TeacherProgrammeTables.suivi,
-      columns: ['sync_status'],
+      columns: [
+        'lecon_id',
+        'cours_id',
+        'decision',
+        'decision_message',
+        'sync_status',
+      ],
       where:
           'lecon_id IN (${_marks(lessons.length)}) '
           'AND cours_id IN (${_marks(rooms.length)})',
@@ -81,6 +87,15 @@ class ChapterSheetReader {
             v['lecon_id']! as String: blocks,
       },
       evaluations: await _evaluations(copies, rooms),
+      redo: [
+        for (final m in marks)
+          if (m['decision'] == 'REPRISE_DEMANDEE')
+            (
+              lessonId: m['lecon_id']! as String,
+              classroomId: rooms[m['cours_id']]!,
+              message: m['decision_message'] as String?,
+            ),
+      ],
       refused: [
         ?preparation,
         ...reached,

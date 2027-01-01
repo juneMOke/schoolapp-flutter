@@ -240,6 +240,9 @@ class TeacherCoursesRepositoryImpl implements TeacherCoursesRepository {
         kept = (await _resources.addRessource(chapter, r)).isRight() && kept;
       }
     }
+    for (final id in draft.removedResources) {
+      kept = (await _resources.deleteRessource(id)).isRight() && kept;
+    }
     if (_syncEngine case final engine?) unawaited(engine.flush());
     return (id: id, resourcesKept: kept);
   });

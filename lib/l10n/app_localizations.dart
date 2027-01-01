@@ -77828,7 +77828,7 @@ abstract class AppLocalizations {
   /// No description provided for @mcrPendingNote.
   ///
   /// In en, this message translates to:
-  /// **'This chapter is waiting for the network. It can be opened once sent.'**
+  /// **'This chapter is waiting for the network to be sent.'**
   String get mcrPendingNote;
 
   /// No description provided for @mcrRefused.
@@ -77914,6 +77914,510 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Lesson finished with this session'**
   String get crsJnLessonDoneHere;
+
+  /// No description provided for @crsChPartLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons'**
+  String get crsChPartLessons;
+
+  /// No description provided for @crsChPartTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Class progress'**
+  String get crsChPartTracking;
+
+  /// No description provided for @crsChPartTrackingShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get crsChPartTrackingShort;
+
+  /// No description provided for @crsChPartPreparation.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparation'**
+  String get crsChPartPreparation;
+
+  /// No description provided for @crsChParts.
+  ///
+  /// In en, this message translates to:
+  /// **'Part of the chapter to show'**
+  String get crsChParts;
+
+  /// No description provided for @crsChCodes.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} to {last}'**
+  String crsChCodes(String first, String last);
+
+  /// No description provided for @crsChPrepare.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare'**
+  String get crsChPrepare;
+
+  /// No description provided for @crsChPrepareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare the chapter'**
+  String get crsChPrepareTitle;
+
+  /// No description provided for @crsChGoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter not found'**
+  String get crsChGoneTitle;
+
+  /// No description provided for @crsChGoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'It is no longer in this course, or has not reached this tablet yet.'**
+  String get crsChGoneHint;
+
+  /// No description provided for @crsChGoneBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the course'**
+  String get crsChGoneBack;
+
+  /// No description provided for @crsChNoLessonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No lessons'**
+  String get crsChNoLessonTitle;
+
+  /// No description provided for @crsChNoLessonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add this chapter’s lessons with “Prepare”.'**
+  String get crsChNoLessonHint;
+
+  /// No description provided for @crsChNoLessonSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'The school has not given this chapter any lessons yet.'**
+  String get crsChNoLessonSchool;
+
+  /// No description provided for @crsChLessonOfficial.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson {rank}, {code} of the official syllabus'**
+  String crsChLessonOfficial(int rank, String code);
+
+  /// No description provided for @crsChDoneOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Done on {date}'**
+  String crsChDoneOn(String date);
+
+  /// No description provided for @crsChJournal.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a session in my journal'**
+  String get crsChJournal;
+
+  /// No description provided for @crsChSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get crsChSkip;
+
+  /// No description provided for @crsChPutBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Put back'**
+  String get crsChPutBack;
+
+  /// No description provided for @crsChRedo.
+  ///
+  /// In en, this message translates to:
+  /// **'The school office asks you to teach this lesson in {className}.'**
+  String crsChRedo(String className);
+
+  /// No description provided for @crsChRedoMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The school office asks you to teach this lesson in {className}: {message}'**
+  String crsChRedoMessage(String className, String message);
+
+  /// No description provided for @crsChRedoOk.
+  ///
+  /// In en, this message translates to:
+  /// **'OK, I will teach it'**
+  String get crsChRedoOk;
+
+  /// No description provided for @crsChSections.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} section} other{{count} sections}}'**
+  String crsChSections(int count);
+
+  /// No description provided for @crsChNoSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Written'**
+  String get crsChNoSection;
+
+  /// No description provided for @crsChNotWritten.
+  ///
+  /// In en, this message translates to:
+  /// **'Not written yet'**
+  String get crsChNotWritten;
+
+  /// No description provided for @crsChNotWrittenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This lesson is not written yet. You can write your own: it will serve all your classes at this level.'**
+  String get crsChNotWrittenHint;
+
+  /// No description provided for @crsChFromPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from an outline'**
+  String get crsChFromPlan;
+
+  /// No description provided for @crsChFromPlanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Situation, knowledge, steps, exercises'**
+  String get crsChFromPlanHint;
+
+  /// No description provided for @crsChFromBlank.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from a blank page'**
+  String get crsChFromBlank;
+
+  /// No description provided for @crsChFromBlankHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You choose your sections'**
+  String get crsChFromBlankHint;
+
+  /// No description provided for @crsChPlanSituation.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening situation'**
+  String get crsChPlanSituation;
+
+  /// No description provided for @crsChPlanKnowledge.
+  ///
+  /// In en, this message translates to:
+  /// **'What to know'**
+  String get crsChPlanKnowledge;
+
+  /// No description provided for @crsChPlanSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps in class'**
+  String get crsChPlanSteps;
+
+  /// No description provided for @crsChPlanExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercises'**
+  String get crsChPlanExercises;
+
+  /// No description provided for @crsChBlockSituation.
+  ///
+  /// In en, this message translates to:
+  /// **'Situation'**
+  String get crsChBlockSituation;
+
+  /// No description provided for @crsChBlockExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise'**
+  String get crsChBlockExercise;
+
+  /// No description provided for @crsChExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise {rank}'**
+  String crsChExercise(int rank);
+
+  /// No description provided for @crsChAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer'**
+  String get crsChAnswer;
+
+  /// No description provided for @crsChAnswerField.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer, for you only'**
+  String get crsChAnswerField;
+
+  /// No description provided for @crsChAnswerShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the answer'**
+  String get crsChAnswerShow;
+
+  /// No description provided for @crsChAnswerHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide the answer'**
+  String get crsChAnswerHide;
+
+  /// No description provided for @crsChHintSituation.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the situation that opens the lesson.'**
+  String get crsChHintSituation;
+
+  /// No description provided for @crsChHintExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the exercise.'**
+  String get crsChHintExercise;
+
+  /// No description provided for @crsChFraction.
+  ///
+  /// In en, this message translates to:
+  /// **'{numerator} over {denominator}'**
+  String crsChFraction(String numerator, String denominator);
+
+  /// No description provided for @crsChFractionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For a fraction, write [[1/2]].'**
+  String get crsChFractionHint;
+
+  /// No description provided for @crsChBlockRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Block deleted'**
+  String get crsChBlockRemoved;
+
+  /// No description provided for @crsChSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved after each pause'**
+  String get crsChSaving;
+
+  /// No description provided for @crsChSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on the tablet'**
+  String get crsChSaved;
+
+  /// No description provided for @crsChItemTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'A list has at most {items} lines of {max} characters.'**
+  String crsChItemTooLong(int items, int max);
+
+  /// No description provided for @crsChDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons taught'**
+  String get crsChDoneTitle;
+
+  /// No description provided for @crsChDoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated by your journal'**
+  String get crsChDoneHint;
+
+  /// No description provided for @crsChGoalsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals reached'**
+  String get crsChGoalsTitle;
+
+  /// No description provided for @crsChGoalsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick when the class masters the goal'**
+  String get crsChGoalsHint;
+
+  /// No description provided for @crsChGoalsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No goals. Add them with “Prepare”.'**
+  String get crsChGoalsNone;
+
+  /// No description provided for @crsChGoalIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{goal}, {className}'**
+  String crsChGoalIn(String goal, String className);
+
+  /// No description provided for @crsChHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Here'**
+  String get crsChHere;
+
+  /// No description provided for @crsChColLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson'**
+  String get crsChColLesson;
+
+  /// No description provided for @crsChColGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal'**
+  String get crsChColGoal;
+
+  /// No description provided for @crsChEvaluationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Assessments on this chapter'**
+  String get crsChEvaluationsTitle;
+
+  /// No description provided for @crsChEvaluationsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Marks and dates specific to each class'**
+  String get crsChEvaluationsHint;
+
+  /// No description provided for @crsChEvaluationLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{type}, {date}'**
+  String crsChEvaluationLine(String type, String date);
+
+  /// No description provided for @crsChStrategies.
+  ///
+  /// In en, this message translates to:
+  /// **'Strategies'**
+  String get crsChStrategies;
+
+  /// No description provided for @crsChNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'My notes'**
+  String get crsChNotes;
+
+  /// No description provided for @crsChNotesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you can see them'**
+  String get crsChNotesHint;
+
+  /// No description provided for @crsChOfficialNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This chapter follows the official syllabus. The school sets its place and its period: {period}.'**
+  String crsChOfficialNote(String period);
+
+  /// No description provided for @crsChDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the chapter'**
+  String get crsChDelete;
+
+  /// No description provided for @crsChDeleteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The chapter, its lessons and what you prepared leave all your classes.'**
+  String get crsChDeleteHint;
+
+  /// No description provided for @crsChSkipTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip this lesson'**
+  String get crsChSkipTitle;
+
+  /// No description provided for @crsChSkipClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'For which classes?'**
+  String get crsChSkipClasses;
+
+  /// No description provided for @crsChSkipReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get crsChSkipReason;
+
+  /// No description provided for @crsChSkipNoTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough time'**
+  String get crsChSkipNoTime;
+
+  /// No description provided for @crsChSkipSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Already taught last year'**
+  String get crsChSkipSeen;
+
+  /// No description provided for @crsChSkipNoMaterial.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing material'**
+  String get crsChSkipNoMaterial;
+
+  /// No description provided for @crsChSkipNextYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Postponed to next year'**
+  String get crsChSkipNextYear;
+
+  /// No description provided for @crsChSkipOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reason'**
+  String get crsChSkipOwn;
+
+  /// No description provided for @crsChSkipOwnHint.
+  ///
+  /// In en, this message translates to:
+  /// **'E.g. The class lost two weeks'**
+  String get crsChSkipOwnHint;
+
+  /// No description provided for @crsChSkipNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The lesson stays in the syllabus. The school office will see the reason.'**
+  String get crsChSkipNote;
+
+  /// No description provided for @crsChSkipNoClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one class.'**
+  String get crsChSkipNoClass;
+
+  /// No description provided for @crsChSkipNoReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Give a reason.'**
+  String get crsChSkipNoReason;
+
+  /// No description provided for @crsChConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get crsChConfirm;
+
+  /// No description provided for @crsChSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson skipped in {classes}'**
+  String crsChSkipped(String classes);
+
+  /// No description provided for @crsChRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson put back in {classes}'**
+  String crsChRestored(String classes);
+
+  /// No description provided for @crsChSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was saved on the tablet. Try again.'**
+  String get crsChSaveFailed;
+
+  /// No description provided for @crsChRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'The school could not receive one of your changes to this chapter. Please redo it.'**
+  String get crsChRefused;
 }
 
 class _AppLocalizationsDelegate

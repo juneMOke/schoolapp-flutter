@@ -172,10 +172,10 @@ class _ChapterPreviewPopinState extends State<ChapterPreviewPopin> {
       nextTooltip: rank == null ? l10n.opgNextChapter : l10n.mcrNextLesson,
       label: fix == null ? l10n.mcrOpenChapter : l10n.mcrFix,
       icon: fix == null ? Icons.menu_book_outlined : Icons.edit_outlined,
-      // Tant que l'école ne l'a pas, le chapitre ne s'ouvre pas.
+      // Refusé, il se corrige d'abord ; en attente, il s'ouvre.
       onOpen: fix != null
           ? () => _leave(fix)
-          : _unsent == null
+          : !refused
           ? () => _leave(widget.onOpen)
           : null,
       secondary: discard == null

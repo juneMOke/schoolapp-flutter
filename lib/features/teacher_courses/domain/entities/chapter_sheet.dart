@@ -3,6 +3,7 @@ import 'package:school_app_flutter/features/academics/domain/entities/notation/t
 import 'package:school_app_flutter/features/course_programme/domain/entities/chapitre_note.dart';
 import 'package:school_app_flutter/features/course_programme/domain/entities/chapitre_ressource.dart';
 import 'package:school_app_flutter/features/school_programmes/domain/entities/programme_detail.dart';
+import 'package:school_app_flutter/features/school_programmes/domain/entities/programme_overview.dart';
 import 'package:school_app_flutter/features/teacher_courses/domain/entities/lesson_block.dart';
 import 'package:school_app_flutter/features/teacher_courses/domain/entities/teacher_course.dart';
 
@@ -44,6 +45,9 @@ class ChapterEvaluation extends Equatable {
   List<Object?> get props => [id, coursId, classroomId, type, title, date];
 }
 
+/// La direction demande de reprendre une leçon laissée de côté.
+typedef RedoRequest = ({String lessonId, String classroomId, String? message});
+
 /// Ce que l'enseignant prépare pour un chapitre commun, et ce que ses classes
 /// en font. Le chapitre et l'avancement viennent, eux, du cours.
 class ChapterSheet extends Equatable {
@@ -58,6 +62,8 @@ class ChapterSheet extends Equatable {
   final Map<String, List<LessonBlock>> contents;
   final List<ChapterEvaluation> evaluations;
 
+  final List<RedoRequest> redo;
+
   /// Le serveur a refusé un changement fait ici.
   final bool refused;
 
@@ -68,6 +74,7 @@ class ChapterSheet extends Equatable {
     this.resources = const [],
     this.contents = const {},
     this.evaluations = const [],
+    this.redo = const [],
     this.refused = false,
   });
 
@@ -82,6 +89,7 @@ class ChapterSheet extends Equatable {
     resources,
     contents,
     evaluations,
+    redo,
     refused,
   ];
 }
@@ -103,6 +111,26 @@ class OpenChapter extends Equatable {
 
   /// Le serveur ne retire ni un chapitre commencé, ni un chapitre évalué.
   bool get deletable => mine && !chapter.started && sheet.evaluations.isEmpty;
+
+  /// Les classes qui suivent ce chapitre.
+  List<ProgrammeClass> get classes => [
+    for (final c in course.programme.classes)
+      if (chapter.of(c.id) != null) c,
+  ];
+
+  /// Ouverte sans choix : la leçon où en est une classe, sinon la première
+  /// qu'une classe n'a pas faite.
+  ProgrammeLesson? get currentLesson {
+    bool any(ProgrammeLesson l, LessonProgress p) =>
+        classes.any((c) => l.of(c.id).progress == p);
+    return chapter.lessons
+            .where((l) => any(l, LessonProgress.ongoing))
+            .firstOrNull ??
+        chapter.lessons
+            .where((l) => any(l, LessonProgress.coming))
+            .firstOrNull ??
+        chapter.lessons.firstOrNull;
+  }
 
   @override
   List<Object?> get props => [course, chapter, sheet];

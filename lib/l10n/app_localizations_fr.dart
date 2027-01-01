@@ -53416,8 +53416,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get mcrPendingNote =>
-      'Ce chapitre attend le réseau pour partir. Il s’ouvrira une fois envoyé.';
+  String get mcrPendingNote => 'Ce chapitre attend le réseau pour partir.';
 
   @override
   String mcrRefused(String reason) {
@@ -53469,4 +53468,298 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get crsJnLessonDoneHere => 'Leçon terminée avec cette séance';
+
+  @override
+  String get crsChPartLessons => 'Leçons';
+
+  @override
+  String get crsChPartTracking => 'Suivi des classes';
+
+  @override
+  String get crsChPartTrackingShort => 'Suivi';
+
+  @override
+  String get crsChPartPreparation => 'Préparation';
+
+  @override
+  String get crsChParts => 'Partie du chapitre à montrer';
+
+  @override
+  String crsChCodes(String first, String last) {
+    return '$first à $last';
+  }
+
+  @override
+  String get crsChPrepare => 'Préparer';
+
+  @override
+  String get crsChPrepareTitle => 'Préparer le chapitre';
+
+  @override
+  String get crsChGoneTitle => 'Chapitre introuvable';
+
+  @override
+  String get crsChGoneHint =>
+      'Il n’est plus dans ce cours, ou il n’est pas encore arrivé sur cette tablette.';
+
+  @override
+  String get crsChGoneBack => 'Revenir au cours';
+
+  @override
+  String get crsChNoLessonTitle => 'Aucune leçon';
+
+  @override
+  String get crsChNoLessonHint =>
+      'Ajoutez les leçons de ce chapitre avec « Préparer ».';
+
+  @override
+  String get crsChNoLessonSchool =>
+      'L’école n’a pas encore donné de leçon à ce chapitre.';
+
+  @override
+  String crsChLessonOfficial(int rank, String code) {
+    return 'Leçon $rank, $code du programme officiel';
+  }
+
+  @override
+  String crsChDoneOn(String date) {
+    return 'Faite le $date';
+  }
+
+  @override
+  String get crsChJournal => 'Noter une séance dans mon journal';
+
+  @override
+  String get crsChSkip => 'Ne pas traiter';
+
+  @override
+  String get crsChPutBack => 'Remettre';
+
+  @override
+  String crsChRedo(String className) {
+    return 'La direction demande de reprendre cette leçon en $className.';
+  }
+
+  @override
+  String crsChRedoMessage(String className, String message) {
+    return 'La direction demande de reprendre cette leçon en $className : $message';
+  }
+
+  @override
+  String get crsChRedoOk => 'D’accord, je la reprends';
+
+  @override
+  String crsChSections(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sections',
+      one: '$count section',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crsChNoSection => 'Rédigé';
+
+  @override
+  String get crsChNotWritten => 'Pas encore rédigé';
+
+  @override
+  String get crsChNotWrittenHint =>
+      'Cette leçon n’est pas encore rédigée. Vous pouvez écrire la vôtre : elle servira à toutes vos classes du niveau.';
+
+  @override
+  String get crsChFromPlan => 'Partir d’un plan type';
+
+  @override
+  String get crsChFromPlanHint => 'Situation, savoirs, déroulé, exercices';
+
+  @override
+  String get crsChFromBlank => 'Partir d’une page vide';
+
+  @override
+  String get crsChFromBlankHint => 'Vous choisissez vos sections';
+
+  @override
+  String get crsChPlanSituation => 'Situation de départ';
+
+  @override
+  String get crsChPlanKnowledge => 'Ce qu’il faut savoir';
+
+  @override
+  String get crsChPlanSteps => 'Déroulé en classe';
+
+  @override
+  String get crsChPlanExercises => 'Exercices';
+
+  @override
+  String get crsChBlockSituation => 'Situation';
+
+  @override
+  String get crsChBlockExercise => 'Exercice';
+
+  @override
+  String crsChExercise(int rank) {
+    return 'Exercice $rank';
+  }
+
+  @override
+  String get crsChAnswer => 'Réponse';
+
+  @override
+  String get crsChAnswerField => 'Réponse, pour vous seul';
+
+  @override
+  String get crsChAnswerShow => 'Voir la réponse';
+
+  @override
+  String get crsChAnswerHide => 'Cacher la réponse';
+
+  @override
+  String get crsChHintSituation => 'Décrivez la situation qui ouvre la leçon.';
+
+  @override
+  String get crsChHintExercise => 'Écrivez l’énoncé de l’exercice.';
+
+  @override
+  String crsChFraction(String numerator, String denominator) {
+    return '$numerator sur $denominator';
+  }
+
+  @override
+  String get crsChFractionHint => 'Pour une fraction, écrivez [[1/2]].';
+
+  @override
+  String get crsChBlockRemoved => 'Bloc supprimé';
+
+  @override
+  String get crsChSaving => 'Enregistrement après chaque pause';
+
+  @override
+  String get crsChSaved => 'Enregistré sur la tablette';
+
+  @override
+  String crsChItemTooLong(int items, int max) {
+    return 'Une liste a au plus $items lignes de $max caractères.';
+  }
+
+  @override
+  String get crsChDoneTitle => 'Leçons faites';
+
+  @override
+  String get crsChDoneHint => 'Mis à jour par votre journal';
+
+  @override
+  String get crsChGoalsTitle => 'Objectifs atteints';
+
+  @override
+  String get crsChGoalsHint => 'Cochez quand la classe maîtrise l’objectif';
+
+  @override
+  String get crsChGoalsNone => 'Aucun objectif. Ajoutez-les avec « Préparer ».';
+
+  @override
+  String crsChGoalIn(String goal, String className) {
+    return '$goal, $className';
+  }
+
+  @override
+  String get crsChHere => 'Ici';
+
+  @override
+  String get crsChColLesson => 'Leçon';
+
+  @override
+  String get crsChColGoal => 'Objectif';
+
+  @override
+  String get crsChEvaluationsTitle => 'Évaluations sur ce chapitre';
+
+  @override
+  String get crsChEvaluationsHint => 'Notes et dates propres à chaque classe';
+
+  @override
+  String crsChEvaluationLine(String type, String date) {
+    return '$type, $date';
+  }
+
+  @override
+  String get crsChStrategies => 'Stratégies';
+
+  @override
+  String get crsChNotes => 'Mes notes';
+
+  @override
+  String get crsChNotesHint => 'Vous seul les voyez';
+
+  @override
+  String crsChOfficialNote(String period) {
+    return 'Ce chapitre suit le programme officiel. L’école fixe sa place et sa période : $period.';
+  }
+
+  @override
+  String get crsChDelete => 'Supprimer le chapitre';
+
+  @override
+  String get crsChDeleteHint =>
+      'Le chapitre, ses leçons et ce que vous y avez préparé quittent toutes vos classes.';
+
+  @override
+  String get crsChSkipTitle => 'Ne pas traiter cette leçon';
+
+  @override
+  String get crsChSkipClasses => 'Pour quelles classes ?';
+
+  @override
+  String get crsChSkipReason => 'Motif';
+
+  @override
+  String get crsChSkipNoTime => 'Manque de temps';
+
+  @override
+  String get crsChSkipSeen => 'Déjà vue l’année précédente';
+
+  @override
+  String get crsChSkipNoMaterial => 'Matériel absent';
+
+  @override
+  String get crsChSkipNextYear => 'Reportée à l’année suivante';
+
+  @override
+  String get crsChSkipOwn => 'Votre motif';
+
+  @override
+  String get crsChSkipOwnHint => 'Ex. La classe a perdu deux semaines';
+
+  @override
+  String get crsChSkipNote =>
+      'La leçon reste au programme. La direction verra le motif.';
+
+  @override
+  String get crsChSkipNoClass => 'Choisissez au moins une classe.';
+
+  @override
+  String get crsChSkipNoReason => 'Donnez un motif.';
+
+  @override
+  String get crsChConfirm => 'Confirmer';
+
+  @override
+  String crsChSkipped(String classes) {
+    return 'Leçon non traitée en $classes';
+  }
+
+  @override
+  String crsChRestored(String classes) {
+    return 'Leçon remise au programme en $classes';
+  }
+
+  @override
+  String get crsChSaveFailed =>
+      'Rien n’a été enregistré sur la tablette. Réessayez.';
+
+  @override
+  String get crsChRefused =>
+      'L’école n’a pas pu recevoir un de vos changements sur ce chapitre. Refaites-le.';
 }

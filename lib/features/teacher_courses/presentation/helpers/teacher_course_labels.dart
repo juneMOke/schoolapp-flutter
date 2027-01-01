@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/school_programmes/domain/entities/programme_detail.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/timetable_dates.dart';
 import 'package:school_app_flutter/features/school_programmes/domain/entities/programme_overview.dart';
@@ -62,6 +63,20 @@ abstract final class TeacherCourseLabels {
       1 => l10n.mcrWhenTomorrow(time),
       _ => l10n.mcrWhenDay(TimetableDates.weekdayDay(context, start), time),
     });
+  }
+
+  /// « Faite le 4 juin », « En cours ».
+  static String lesson(BuildContext context, LessonState state) {
+    final l10n = AppLocalizations.of(context)!;
+    return switch (state.progress) {
+      LessonProgress.done => switch (state.doneOn) {
+        final day? => l10n.crsChDoneOn(TimetableDates.day(context, day)),
+        null => l10n.mcrLessonDone,
+      },
+      LessonProgress.ongoing => l10n.opgOngoing,
+      LessonProgress.untreated => l10n.mcrLessonAside,
+      LessonProgress.coming => l10n.opgComing,
+    };
   }
 
   /// Pourquoi le serveur a refusé un chapitre, et quoi faire.
