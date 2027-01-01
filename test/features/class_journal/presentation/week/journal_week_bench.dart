@@ -43,7 +43,7 @@ const lessonsOf7B = {
     JournalLessonRef(id: 'l1', title: 'Découvrir', settled: true),
     JournalLessonRef(
       id: 'l2',
-      title: 'Prendre [[1/2]] d\'un tout',
+      title: 'Prendre 1/2 d\'un tout',
       goal: 'Partager',
     ),
     JournalLessonRef(id: 'l3', title: 'S\'exercer'),

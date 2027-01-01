@@ -67,4 +67,27 @@ void main() {
     expect(one.planned, isNull);
     expect(one.chapters['a1']!.nextLesson, isNull);
   });
+
+  test('une fraction du titre se lit en clair', () {
+    final chapter = chapterJson('c1', 1, 'Un', 'p1');
+    (chapter['lecons'] as List).first['titre'] = 'Prendre [[1/2]] d\'un tout';
+    final one = JournalProgrammes.of(
+      TeacherCourses(
+        courses: [
+          TeacherCourse(
+            programme: SchoolProgrammesWire.detail(
+              detailJson(chapters: [chapter]),
+            ),
+            courses: const [
+              (coursId: 'algA', classroomId: 'a', branchId: 'l1'),
+            ],
+            classChapters: const {
+              'c1': {'algA': 'a1'},
+            },
+          ),
+        ],
+      ),
+    )['algA']!;
+    expect(one.planned!.lessons.first.title, 'Prendre 1/2 d\'un tout');
+  });
 }
