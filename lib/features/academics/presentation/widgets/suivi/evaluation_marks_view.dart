@@ -191,15 +191,33 @@ class EvaluationStagePills extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final stage = eval.stageOn(today);
     final days = eval.daysFrom(today);
+    // Plus de note à venir : l'état qui en annonce une serait faux.
+    final stopped =
+        eval.coursArrete &&
+        const {
+          EvaluationStage.draft,
+          EvaluationStage.upcoming,
+          EvaluationStage.today,
+          EvaluationStage.toGrade,
+        }.contains(stage);
     final soon =
         timed &&
+        !stopped &&
         days > 0 &&
         (stage == EvaluationStage.upcoming || stage == EvaluationStage.draft);
     return Wrap(
       spacing: AppSpacing.tight,
       runSpacing: AppSpacing.xs,
       children: [
-        _stage(l10n, stage),
+        if (stopped)
+          EteeloTonePill(
+            icon: Icons.block_rounded,
+            label: l10n.crsEvStoppedShort,
+            ink: AppColors.textSecondary,
+            soft: AppColors.crsNeutralSoft,
+          )
+        else
+          _stage(l10n, stage),
         if (soon)
           EteeloTonePill(
             icon: Icons.schedule_rounded,

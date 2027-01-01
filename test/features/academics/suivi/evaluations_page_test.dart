@@ -186,6 +186,8 @@ void main() {
     await CaptureBench.pump(tester, page(screens['arrete']!));
     expect(find.textContaining('La direction a arrêté ce cours'), findsOne);
     expect(find.byIcon(Icons.add_rounded), findsNothing);
+    expect(find.text('À noter'), findsNothing);
+    expect(find.text('Cours arrêté'), findsOne);
     await close(tester);
     await CaptureBench.pump(tester, page(screens['arretes']!));
     expect(find.text('Cours arrêté'), findsOne);
