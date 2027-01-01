@@ -59,56 +59,40 @@ Si `build_runner` casse : `flutter clean` puis relancer (cf. AGENTS.md §"When B
     sur les mêmes paramètres ; le PDF d'une liste nominative est composé par
     le serveur, jamais sur l'appareil.
 
-## Branche `v2` — refonte (décidée le 2026-12-14)
+## Après la v2 — branches et coexistence v1
 
-La v2 (refonte d'écrans, de parcours et de certains contrats) se construit sur
-la branche longue `v2`, en front **et** en back (même nom des deux côtés).
-Elle n'est exposée à aucun utilisateur avant la bascule.
+La refonte v2 est entrée dans `main` le 2027-01-01 (front #202, back #298).
+`main` est la seule branche longue, en front **et** en back ; `v2` ne reçoit
+plus rien.
 
-1. **`main` = prod, figée** — n'y entrent que les correctifs majeurs.
-   Tout correctif fusionné dans `main` est fusionné dans `v2` **le jour même**
-   (`git merge`, jamais de rebase de `v2`).
-2. **Chantiers** — `feat/v2-<sujet>` partent de `v2` et y reviennent par PR
-   (base `v2`, jamais `main`). Le gabarit et les règles non-négociables
-   ci-dessus valent aussi en v2.
-3. **Paliers de base hors ligne séparés** — `main` garde la suite v101, v102…
-   (correctifs seulement) ; la v2 démarre à **v200**
-   (`AppConstants.offlineDbSchemaVersion`). Le passage v1 → v2 est une
-   **migration de bascule** testée sur une copie de vraie base de tablette,
-   pas seulement sur une base neuve. Côté back, V500+ réservé à la v2
-   (cf. CLAUDE.md du back).
-   **Correctif de base venu de `main`** : une tablette v2 déjà au-delà de
-   v200 ne rejoue jamais un palier v10x (le moteur ne fait que monter, pas
-   d'équivalent de `out-of-order`). Tout palier de `main` fusionné dans `v2`
-   est donc **recopié en un nouveau palier v2** (v2xx suivant), écrit pour
-   être rejoué sans risque (`IF NOT EXISTS`, colonne testée avant
-   `ALTER TABLE`, mise à jour de données idempotente). Le palier v10x
-   d'origine reste tel quel pour les bases v1 qui montent à la bascule.
-4. **Contrats** — un contrat v2 par chantier, figé avant de coder ; chaque
-   contrat liste ce qu'il **casse** par rapport à la v1 (pour préparer la
-   bascule). Les contrats v1 ne sont pas modifiés depuis `v2`.
-5. **Bascule — invariants money-grade** : la v2 vide l'outbox v1 avant de
-   migrer (ou refuse de démarrer tant qu'elle ne l'est pas) ; le back expose
-   une version minimale d'app, en dessous l'app demande la mise à jour au lieu
-   d'appeler des routes disparues.
-   **Coexistence (décidée le 2026-12-14)** : après la bascule, le back v2
-   sert encore la v1 pendant **quelques jours** (durée fixée dans le plan de
-   bascule), puis relève la version minimale. Conséquences pour chaque
-   contrat v2 :
-   - les routes v1 restent servies pendant la coexistence, et une entrée
-     d'outbox v1 qui arrive après la bascule est acceptée telle quelle
-     (jamais perdue, jamais rejouée deux fois) ;
-   - la synchro v1 (`/sync`) continue de livrer des données lisibles par une
-     tablette v1 : pas de valeur d'énum, d'état ou de champ obligatoire
-     nouveau qu'elle ne saurait pas lire — sinon le contrat dit comment le
-     back le replie pour la v1 ;
-   - les routes v1 ne sont retirées qu'après la coexistence, dans un lot
-     séparé.
-6. **Environnements** — aucun build v2 sur les canaux de mise à jour
-   staging/prod : back v2 + base v2 dédiés (staging-v2), canal de MAJ propre,
-   et pour la recette une variante d'app distincte (identifiant d'app, base
-   locale) installable à côté de la v1. Ne jamais lancer `build_*` /
-   `release_prod` vers staging ou prod depuis la ref `v2`.
+1. **Chantiers** — toute branche part de `main` et y revient par PR.
+2. **Fusion ≠ livraison** — côté front, fusionner dans `main` ne déploie rien :
+   les builds se lancent à la main. Côté back, une fusion dans `main` déploie
+   en staging. Le serveur se déploie toujours **avant** l'app qui en dépend.
+3. **Paliers de base hors ligne** — une seule suite, qui continue après v226
+   (`AppConstants.offlineDbSchemaVersion`). Jamais de nouveau palier sous
+   v200 : une tablette déjà au-delà ne le rejouerait pas (le moteur ne fait
+   que monter). Les paliers jusqu'à v100 restent tels quels, pour les bases v1
+   qui montent encore. Un palier s'écrit pour être rejoué sans risque
+   (`IF NOT EXISTS`, colonne testée avant `ALTER TABLE`, mise à jour de
+   données idempotente). Côté back, la suite V500+ continue.
+4. **Montée v1 → v2** — elle se teste sur une copie de **vraie base de
+   tablette** avant la mise en production, pas seulement sur une base neuve
+   ou fictive. Les envois en file doivent en sortir intacts, et chaque type
+   d'envoi v1 garder son handler.
+5. **Contrats** — figés avant de coder ; chaque contrat liste ce qu'il
+   **casse** pour les apps déjà installées.
+6. **Coexistence (décidée le 2026-12-14)** — après la mise en production, le
+   back sert encore la v1 pendant **quelques jours**, puis relève la version
+   minimale d'app. Tant qu'elle dure :
+   - les routes v1 restent servies, et une entrée d'outbox v1 qui arrive est
+     acceptée telle quelle (jamais perdue, jamais rejouée deux fois) ;
+   - la synchro v1 (`/sync`) livre des données lisibles par une tablette v1 :
+     pas de valeur d'énum, d'état ou de champ obligatoire nouveau qu'elle ne
+     saurait pas lire — sinon le contrat dit comment le back le replie ;
+   - les routes v1 ne sont retirées qu'ensuite, dans un lot séparé, et **pas
+     avant** qu'une version minimale existe partout : à ce jour elle n'existe
+     que pour les postes de bureau, rien sur Android ni web.
 
 ## Modules (`lib/features/`)
 
