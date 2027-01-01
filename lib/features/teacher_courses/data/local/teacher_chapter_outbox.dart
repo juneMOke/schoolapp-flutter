@@ -11,8 +11,11 @@ abstract final class TeacherChapterOutbox {
   static const String preparationType = 'CHAPITRE_PREPARATION';
 
   static String chapterEntry(String id) => '$chapterType:$id';
-  static String preparationEntry(String chapterId) =>
-      '$preparationType:$chapterId';
+
+  /// Deux comptes d'une tablette préparent le même chapitre de l'école : deux
+  /// entrées.
+  static String preparationEntry(String chapterId, String? uid) =>
+      '$preparationType:$chapterId:${uid ?? ''}';
 
   /// Le chapitre de la classe [coursId] : **le même id qu'au serveur** —
   /// RFC 4122 v5, espace de noms = le chapitre commun. Ne sert que pour un
@@ -29,12 +32,22 @@ class TeacherChapterPayload {
 
   const TeacherChapterPayload._(this.id, this.clientUpdatedAt, this.body);
 
+  /// La suppression d'un chapitre : elle remplace un envoi en attente.
+  const TeacherChapterPayload.deletion(this.id)
+    : clientUpdatedAt = null,
+      body = const {'suppression': true};
+
+  bool get isDeletion => body['suppression'] == true;
+
+  Map<String, Object?> toJson() => {'id': id, ...body};
+
   TeacherChapterPayload({
     required this.id,
     required List<String> coursIds,
     required String branchId,
     required String title,
     required String? periodId,
+    required bool periodChanged,
     required List<Map<String, Object?>> lessons,
     required String this.clientUpdatedAt,
   }) : body = {
@@ -43,6 +56,8 @@ class TeacherChapterPayload {
          'ligneBaremeId': branchId,
          'titre': title,
          'sousPeriodeId': periodId,
+         // Intacte, celle du serveur reste : la direction a pu le déplacer.
+         'sousPeriodeModifiee': periodChanged,
          'lecons': [
            for (final l in lessons) {'id': l['id'], 'titre': l['titre']},
          ],
@@ -55,6 +70,7 @@ class TeacherChapterPayload {
     'ligneBaremeId',
     'titre',
     'sousPeriodeId',
+    'sousPeriodeModifiee',
     'lecons',
     'clientUpdatedAt',
   ];
@@ -62,6 +78,9 @@ class TeacherChapterPayload {
   static TeacherChapterPayload? tryParse(Object? json) {
     if (json is! Map) return null;
     final id = json.text('id');
+    if (id != null && json['suppression'] == true) {
+      return TeacherChapterPayload.deletion(id);
+    }
     if (id == null || json['coursIds'] is! List || json['lecons'] is! List) {
       return null;
     }

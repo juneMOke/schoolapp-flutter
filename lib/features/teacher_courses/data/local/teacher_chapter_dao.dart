@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:school_app_flutter/core/helpers/epoch_iso_helper.dart';
+import 'package:school_app_flutter/core/offline/outbox_dao.dart';
 import 'package:school_app_flutter/core/offline/outbox_gesture.dart';
 import 'package:school_app_flutter/core/offline/owner_scope.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
@@ -47,13 +48,20 @@ class TeacherChapterDao {
     final owner = ownerKey(writer.uid);
     final now = EpochIsoHelper.toIso(nowMs);
     final row = await _row(txn, id, owner);
-    final lessons = _lessons(draft.lessons, row, newId);
+    final lessons = _keepIds(
+      draft.lessons,
+      row?['lecons_json'],
+      'titre',
+      newId,
+    );
+    final periodChanged = await _periodChanged(txn, row, draft.periodId);
+    final copies = {
+      for (final e in _maps(row?['exemplaires_json']))
+        e['coursId']: e['chapitreId']! as String,
+    };
     final classChapters = {
-      for (final c in coursIds) c: TeacherChapterOutbox.classChapterId(id, c),
-      if (row != null)
-        for (final e in _maps(row['exemplaires_json']))
-          if (coursIds.contains(e['coursId']))
-            e['coursId']! as String: e['chapitreId']! as String,
+      for (final c in coursIds)
+        c: copies[c] ?? TeacherChapterOutbox.classChapterId(id, c),
     };
     final pending = {
       'sync_status': SyncState.pendingSync.dbValue,
@@ -96,18 +104,13 @@ class TeacherChapterDao {
       );
     }
 
-    final previous = (await txn.query(
-      TeacherProgrammeTables.preparation,
-      where: 'chapitre_id = ? AND owner_uid = ?',
-      whereArgs: [id, owner],
-    )).firstOrNull;
-    final known = {
-      for (final g in _maps(previous?['objectifs_json']))
-        g['texte']: g['id']! as String,
-    };
-    final goals = [
-      for (final g in draft.goals) {'id': known[g] ?? newId(), 'texte': g},
-    ];
+    final previous = await _preparation(txn, id, owner);
+    final goals = _keepIds(
+      draft.goals,
+      previous?['objectifs_json'],
+      'texte',
+      newId,
+    );
     await _saveExemplaires(txn, draft, classChapters, goals, pending);
 
     await _enqueue(
@@ -121,6 +124,7 @@ class TeacherChapterDao {
         branchId: draft.branchId,
         title: draft.title,
         periodId: draft.periodId,
+        periodChanged: periodChanged,
         lessons: lessons,
         clientUpdatedAt: now,
       ).body,
@@ -130,32 +134,159 @@ class TeacherChapterDao {
     if (previous == null && goals.isEmpty && draft.strategies.isEmpty) {
       return classChapters;
     }
+    await _savePreparation(
+      txn,
+      id,
+      goals: goals,
+      strategies: draft.strategies,
+      writer: writer,
+      nowMs: nowMs,
+    );
+    return classChapters;
+  });
+
+  /// Enregistre les objectifs et les stratégies de [id] sans toucher au
+  /// chapitre : un chapitre de l'école ne se modifie pas ici.
+  Future<void> savePreparation(
+    String id, {
+    required List<String> goals,
+    required List<String> strategies,
+    required String Function() newId,
+    required Writer writer,
+    required int nowMs,
+  }) => _db.transaction((txn) async {
+    final previous = await _preparation(txn, id, ownerKey(writer.uid));
+    await _savePreparation(
+      txn,
+      id,
+      goals: _keepIds(goals, previous?['objectifs_json'], 'texte', newId),
+      strategies: strategies,
+      writer: writer,
+      nowMs: nowMs,
+    );
+  });
+
+  static Future<void> _savePreparation(
+    DatabaseExecutor txn,
+    String id, {
+    required List<Map<String, Object?>> goals,
+    required List<String> strategies,
+    required Writer writer,
+    required int nowMs,
+  }) async {
+    final owner = ownerKey(writer.uid);
+    final now = EpochIsoHelper.toIso(nowMs);
     await txn.insert(
       TeacherProgrammeTables.preparation,
       {
         'chapitre_id': id,
         'owner_uid': owner,
         'objectifs_json': jsonEncode(goals),
-        'strategies_json': jsonEncode(draft.strategies),
-        ...pending,
+        'strategies_json': jsonEncode(strategies),
+        'sync_status': SyncState.pendingSync.dbValue,
+        'sync_error_code': null,
+        'client_updated_at': now,
+        'updated_at': nowMs,
       },
       conflictAlgorithm: ConflictAlgorithm.replace,
     );
+    final row = await _row(txn, id, owner);
+    for (final e in row == null ? const <String>[] : _exemplaires(row)) {
+      await _prepareExemplaire(txn, e, goals, strategies);
+    }
     await _enqueue(
       txn,
-      TeacherChapterOutbox.preparationEntry(id),
+      TeacherChapterOutbox.preparationEntry(id, writer.uid),
       TeacherChapterOutbox.preparationType,
       id,
       PreparationPayload(id, now, {
         'objectifs': goals,
-        'strategies': draft.strategies,
+        'strategies': strategies,
         'clientUpdatedAt': now,
       }).toJson(),
       writer,
       nowMs,
     );
-    return classChapters;
+  }
+
+  /// Le chapitre de la classe montre tout de suite la préparation au journal,
+  /// comme le serveur le fera ; un objectif gardé reste coché.
+  static Future<void> _prepareExemplaire(
+    DatabaseExecutor txn,
+    String id,
+    List<Map<String, Object?>> goals,
+    List<String> strategies,
+  ) async {
+    final row = (await txn.query(
+      ProgrammeTables.chapitre,
+      columns: ['objectifs_json'],
+      where: 'id = ?',
+      whereArgs: [id],
+    )).firstOrNull;
+    if (row == null) return;
+    final reached = {
+      for (final g in _maps(row['objectifs_json']))
+        if (g['atteint'] == true) g['id'],
+    };
+    await txn.update(
+      ProgrammeTables.chapitre,
+      {
+        'objectifs_json': jsonEncode([
+          for (final g in goals) {...g, 'atteint': reached.contains(g['id'])},
+        ]),
+        'strategies_json': jsonEncode(strategies),
+      },
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+  }
+
+  /// Supprime un chapitre que le serveur connaît : masqué tout de suite, il
+  /// part pour de bon à l'accusé. Son envoi en attente est remplacé.
+  Future<void> delete(
+    String id, {
+    required Writer writer,
+    required int nowMs,
+  }) => _db.transaction((txn) async {
+    final updated = await txn.update(
+      TeacherProgrammeTables.chapitre,
+      {
+        'deleted_at': EpochIsoHelper.toIso(nowMs),
+        'sync_status': SyncState.pendingSync.dbValue,
+        'sync_error_code': null,
+        'updated_at': nowMs,
+      },
+      where: 'id = ? AND owner_uid = ? AND deleted_at IS NULL',
+      whereArgs: [id, ownerKey(writer.uid)],
+    );
+    if (updated == 0) return;
+    await OutboxGestures.discard(txn, [
+      TeacherChapterOutbox.preparationEntry(id, writer.uid),
+    ]);
+    await _enqueue(
+      txn,
+      TeacherChapterOutbox.chapterEntry(id),
+      TeacherChapterOutbox.chapterType,
+      id,
+      TeacherChapterPayload.deletion(id).toJson(),
+      writer,
+      nowMs,
+    );
   });
+
+  /// Le serveur refuse la suppression (une séance ou une évaluation s'est
+  /// ajoutée) : le chapitre revient, avec le motif.
+  Future<void> restoreDeleted(
+    String id, {
+    required String? uid,
+    required String code,
+    required int nowMs,
+  }) => _db.update(
+    TeacherProgrammeTables.chapitre,
+    {'deleted_at': null, ..._refused(code, nowMs)},
+    where: 'id = ? AND owner_uid = ? AND deleted_at IS NOT NULL',
+    whereArgs: [id, ownerKey(uid)],
+  );
 
   /// Ce qui a été saisi pour [id] ; nul, il n'est plus sur la tablette.
   Future<TeacherChapterDraft?> draftOf(
@@ -165,11 +296,7 @@ class TeacherChapterDao {
     final owner = ownerKey(uid);
     final row = await _row(_db, id, owner);
     if (row == null) return null;
-    final prep = (await _db.query(
-      TeacherProgrammeTables.preparation,
-      where: 'chapitre_id = ? AND owner_uid = ?',
-      whereArgs: [id, owner],
-    )).firstOrNull;
+    final prep = await _preparation(_db, id, owner);
     return TeacherChapterDraft(
       id: id,
       branchId: row['ligne_bareme_id']! as String,
@@ -191,11 +318,26 @@ class TeacherChapterDao {
 
   /// Retire un chapitre que le serveur n'a jamais eu, avec ses exemplaires et
   /// ce qui les citait. Un chapitre qu'il connaît n'est pas touché.
-  Future<void> discard(String id, {required String? uid}) async {
+  Future<void> discard(String id, {required String? uid}) =>
+      _remove(id, uid, (row) => row['server_known'] == 0);
+
+  /// La suppression est accusée : le chapitre et ses exemplaires partent.
+  Future<void> applyDeletionAck(String id, {required String? uid}) =>
+      _remove(id, uid, (row) => row['deleted_at'] != null);
+
+  Future<void> _remove(
+    String id,
+    String? uid,
+    bool Function(Map<String, Object?> row) when,
+  ) async {
     final owner = ownerKey(uid);
     final files = await _db.transaction((txn) async {
-      final row = await _row(txn, id, owner);
-      if (row == null || row['server_known'] == 1) return const <String>[];
+      final row = (await txn.query(
+        TeacherProgrammeTables.chapitre,
+        where: 'id = ? AND owner_uid = ?',
+        whereArgs: [id, owner],
+      )).firstOrNull;
+      if (row == null || !when(row)) return const <String>[];
       final ids = _exemplaires(row);
       for (final e in ids) {
         await PendingEvaluationChapitres.detach(txn, e);
@@ -203,7 +345,7 @@ class TeacherChapterDao {
       final files = await ProgrammePurge.removeChapitres(txn, ids);
       await OutboxGestures.discard(txn, [
         TeacherChapterOutbox.chapterEntry(id),
-        TeacherChapterOutbox.preparationEntry(id),
+        TeacherChapterOutbox.preparationEntry(id, uid),
       ]);
       await txn.delete(
         TeacherProgrammeTables.preparation,
@@ -393,21 +535,68 @@ class TeacherChapterDao {
     }
   }
 
-  /// Une leçon qui garde son titre garde son id : une séance peut la citer.
-  static List<Map<String, Object?>> _lessons(
-    List<String> titles,
-    Map<String, Object?>? row,
+  /// Une leçon ou un objectif qui garde son texte garde son id : une séance,
+  /// un contenu ou une coche peut le citer. Un texte neuf à la place d'un
+  /// texte disparu est le même élément, corrigé.
+  static List<Map<String, Object?>> _keepIds(
+    List<String> texts,
+    Object? previous,
+    String field,
     String Function() newId,
   ) {
-    final known = [..._maps(row?['lecons_json'])];
+    final known = <Map<String, Object?>?>[..._maps(previous)];
+    final kept = List<Map<String, Object?>?>.filled(texts.length, null);
+    for (final (i, text) in texts.indexed) {
+      final at = known.indexWhere((k) => k != null && k[field] == text);
+      if (at < 0) continue;
+      kept[i] = known[at];
+      known[at] = null;
+    }
     return [
-      for (final title in titles)
-        switch (known.indexWhere((l) => l['titre'] == title)) {
-          final i when i >= 0 => known.removeAt(i),
-          _ => {'id': newId(), 'titre': title},
-        },
+      for (final (i, text) in texts.indexed)
+        kept[i] ??
+            (i < known.length && known[i] != null
+                ? {...known[i]!, field: text}
+                : {'id': newId(), field: text}),
     ];
   }
+
+  /// L'enseignant a-t-il changé la période depuis la version du serveur ? Un
+  /// envoi en attente ou refusé qui la changeait la change toujours.
+  static Future<bool> _periodChanged(
+    DatabaseExecutor txn,
+    Map<String, Object?>? row,
+    String? periodId,
+  ) async {
+    if (row == null ||
+        row['server_known'] == 0 ||
+        row['sous_periode_id'] != periodId) {
+      return true;
+    }
+    if (row['sync_status'] == SyncState.synced.dbValue) return false;
+    final entry = (await txn.query(
+      OutboxDao.table,
+      columns: ['payload'],
+      where: 'id = ?',
+      whereArgs: [TeacherChapterOutbox.chapterEntry(row['id']! as String)],
+    )).firstOrNull;
+    final payload = entry == null
+        ? null
+        : TeacherChapterPayload.tryParse(
+            jsonDecode(entry['payload']! as String),
+          );
+    return payload?.body['sousPeriodeModifiee'] != false;
+  }
+
+  static Future<Map<String, Object?>?> _preparation(
+    DatabaseExecutor db,
+    String id,
+    String owner,
+  ) async => (await db.query(
+    TeacherProgrammeTables.preparation,
+    where: 'chapitre_id = ? AND owner_uid = ?',
+    whereArgs: [id, owner],
+  )).firstOrNull;
 
   static Future<void> _enqueue(
     DatabaseExecutor txn,

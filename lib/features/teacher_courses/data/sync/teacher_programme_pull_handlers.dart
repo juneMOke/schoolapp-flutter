@@ -18,6 +18,9 @@ const String kLeconVersionsResource = 'academics_lecon_versions';
 /// Le flux des suivis, un curseur par cours.
 const String kLeconSuivisResourcePrefix = 'academics_lecon_suivis';
 
+/// Le flux des objectifs cochés, un curseur par cours.
+const String kObjectifsAtteintsResourcePrefix = 'academics_objectifs_atteints';
+
 /// Les programmes de l'enseignant, entiers, sous ETag. Le jeton est scopé au
 /// compte : deux enseignants d'une tablette n'ont pas les mêmes programmes.
 class TeacherProgrammesPullHandler implements PullHandler {

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get_it/get_it.dart';
 import 'package:school_app_flutter/core/components/keyboard/page_action_shortcut.dart';
 import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
 import 'package:school_app_flutter/core/components/status/eteelo_notice.dart';
@@ -20,7 +21,8 @@ import 'package:school_app_flutter/features/school_programmes/domain/entities/pr
 import 'package:school_app_flutter/features/school_programmes/presentation/helpers/programme_labels.dart';
 import 'package:school_app_flutter/features/teacher_courses/domain/entities/teacher_course.dart';
 import 'package:school_app_flutter/features/teacher_courses/presentation/cubit/teacher_courses_cubit.dart';
-import 'package:school_app_flutter/features/teacher_courses/presentation/pages/chapter_bridge_page.dart';
+import 'package:school_app_flutter/features/teacher_courses/presentation/cubit/chapter_cubit.dart';
+import 'package:school_app_flutter/features/teacher_courses/presentation/pages/chapter_page.dart';
 import 'package:school_app_flutter/features/teacher_courses/presentation/widgets/course_view.dart';
 import 'package:school_app_flutter/features/teacher_courses/presentation/widgets/courses_list.dart';
 import 'package:school_app_flutter/features/teacher_courses/presentation/widgets/popins/chapter_preview_popin.dart';
@@ -31,11 +33,17 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// Cours ▸ Mes cours : les cours de l'enseignant, puis l'un d'eux. L'adresse
 /// retient la tuile, le cours et la sous-branche.
 class TeacherCoursesPage extends StatefulWidget {
-  const TeacherCoursesPage({super.key});
+  /// Le cubit d'un chapitre ouvert ; nul, celui de l'application.
+  final ChapterCubit Function(String courseId, String chapterId)? chapterCubit;
+
+  const TeacherCoursesPage({super.key, this.chapterCubit});
 
   static const viewParam = 'vue';
   static const courseParam = 'programme';
   static const branchParam = 'branche';
+  static const chapterParam = 'chapitre';
+  static const partParam = 'partie';
+  static const lessonParam = 'lecon';
 
   @override
   State<TeacherCoursesPage> createState() => _TeacherCoursesPageState();
@@ -44,9 +52,6 @@ class TeacherCoursesPage extends StatefulWidget {
 class _TeacherCoursesPageState extends State<TeacherCoursesPage> {
   TeacherCoursesCubit get _cubit => context.read<TeacherCoursesCubit>();
 
-  /// Le chapitre ouvert par-dessus son cours.
-  ({TeacherCourse course, ProgrammeChapter chapter})? _open;
-
   @override
   void initState() {
     super.initState();
@@ -54,26 +59,24 @@ class _TeacherCoursesPageState extends State<TeacherCoursesPage> {
   }
 
   void _onLocation(Map<String, String?> values) {
-    if (_open != null) setState(() => _open = null);
     _cubit.follow(
       view: values[TeacherCoursesPage.viewParam] == TeacherCoursesView.late.name
           ? TeacherCoursesView.late
           : TeacherCoursesView.all,
       courseId: values[TeacherCoursesPage.courseParam],
       branchId: values[TeacherCoursesPage.branchParam],
+      chapterId: values[TeacherCoursesPage.chapterParam],
+      part: ChapterPart.values.firstWhere(
+        (p) => p.name == values[TeacherCoursesPage.partParam],
+        orElse: () => ChapterPart.lessons,
+      ),
+      lessonId: values[TeacherCoursesPage.lessonParam],
     );
   }
 
-  void _openChapter(TeacherCourse course, ProgrammeChapter chapter) {
-    _cubit.openCourse(course.id);
-    setState(() => _open = (course: course, chapter: chapter));
-  }
-
-  void _back() {
-    if (_open == null) return _cubit.closeCourse();
-    setState(() => _open = null);
-    unawaited(_cubit.load());
-  }
+  ChapterCubit _chapterCubit(String courseId, String chapterId) =>
+      widget.chapterCubit?.call(courseId, chapterId) ??
+      GetIt.instance<ChapterCubit>(param1: courseId, param2: chapterId);
 
   void _preview(List<TeacherCourse> courses, int index) => unawaited(
     showKubaPopin<void>(
@@ -99,7 +102,7 @@ class _TeacherCoursesPageState extends State<TeacherCoursesPage> {
         ChapterPreviewPopin(
           course: course,
           chapter: chapter,
-          onOpen: (c) => _openChapter(course, c),
+          onOpen: (c) => _cubit.openChapter(course.id, c.id),
           onFix: writes ? (c) => unawaited(_fix(course, c)) : null,
           onDiscard: writes ? (c) => unawaited(_discard(c)) : null,
         ),
@@ -172,18 +175,34 @@ class _TeacherCoursesPageState extends State<TeacherCoursesPage> {
                 : state.view.name,
             TeacherCoursesPage.courseParam: state.courseId,
             TeacherCoursesPage.branchParam: state.branchId,
+            TeacherCoursesPage.chapterParam: state.chapterId,
+            TeacherCoursesPage.partParam:
+                state.chapterId == null || state.part == ChapterPart.lessons
+                ? null
+                : state.part.name,
+            TeacherCoursesPage.lessonParam: state.chapterId == null
+                ? null
+                : state.lessonId,
           },
           onLocation: _onLocation,
           child: ScreenBackScope(
-            canPop: state.courseId == null && _open == null,
-            onBack: _back,
-            child: switch (_open) {
-              (:final course, :final chapter) => ChapterBridgePage(
-                course: course,
-                chapter: chapter,
-                onBack: _back,
+            canPop: state.courseId == null,
+            onBack: state.chapterId == null
+                ? _cubit.closeCourse
+                : _cubit.closeChapter,
+            child: switch ((state.courseId, state.chapterId)) {
+              (final course?, final chapter?) => BlocProvider(
+                key: ValueKey((course, chapter)),
+                create: (_) => _chapterCubit(course, chapter),
+                child: ChapterPage(
+                  part: state.part,
+                  lessonId: state.lessonId,
+                  onPart: _cubit.showPart,
+                  onLesson: _cubit.showLesson,
+                  onBack: _cubit.closeChapter,
+                ),
               ),
-              null => _page(state),
+              _ => _page(state),
             },
           ),
         ),

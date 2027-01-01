@@ -143,6 +143,9 @@ class TeacherChapterDraft extends Equatable {
   /// Les ressources à joindre ; celles déjà jointes n'y reviennent pas.
   final List<RessourceDraft> resources;
 
+  /// Des ressources déjà jointes, à retirer.
+  final List<String> removedResources;
+
   const TeacherChapterDraft({
     this.id,
     required this.branchId,
@@ -152,6 +155,7 @@ class TeacherChapterDraft extends Equatable {
     this.goals = const [],
     this.strategies = const [],
     this.resources = const [],
+    this.removedResources = const [],
   });
 
   @override
@@ -164,5 +168,6 @@ class TeacherChapterDraft extends Equatable {
     goals,
     strategies,
     resources,
+    removedResources,
   ];
 }

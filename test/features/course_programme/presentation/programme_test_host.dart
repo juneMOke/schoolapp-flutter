@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/theme/app_theme.dart';
-import 'package:school_app_flutter/features/academics/presentation/helpers/academics_class_visual.dart';
-import 'package:school_app_flutter/features/academics/presentation/helpers/cours_detail_args.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_event.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_state.dart';
@@ -21,13 +19,6 @@ const List<String> kProgrammeTeacher = [
 
 /// La direction : lit seulement.
 const List<String> kProgrammeReader = ['academics.course.read'];
-
-final CoursDetailArgs kMathsCours = CoursDetailArgs(
-  coursId: 'c-1',
-  brancheNom: 'Mathématiques',
-  classroomName: '7e A',
-  visual: AcademicsClassVisual.forIndex(0),
-);
 
 /// Monte [child] dans une application française, sous un [AuthBloc] qui porte
 /// [permissions].

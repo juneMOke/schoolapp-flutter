@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:dartz/dartz.dart' show Either;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:school_app_flutter/features/teacher_courses/domain/entities/chapter_sheet.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/components/motion/et_confirm_overlay.dart';
 import 'package:school_app_flutter/core/components/popins/kuba_button.dart';
 import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
@@ -35,6 +37,12 @@ class TeacherChapterFormPopin extends StatefulWidget {
 
   /// Un chapitre refusé, à corriger ; nul : un chapitre neuf.
   final TeacherChapterDraft? draft;
+
+  /// Le chapitre qu'on prépare ; nul, un chapitre neuf ou refusé.
+  final OpenChapter? open;
+
+  /// Nul : le chapitre ne se supprime pas.
+  final VoidCallback? onDelete;
   final DateTime today;
   final String Function() newId;
   final Future<Either<Failure, SavedChapter>> Function(
@@ -46,10 +54,43 @@ class TeacherChapterFormPopin extends StatefulWidget {
     super.key,
     required this.course,
     this.draft,
+    this.open,
+    this.onDelete,
     required this.today,
     required this.newId,
     required this.save,
   });
+
+  /// « Préparer » : tout le chapitre s'il est à l'enseignant, sinon ses
+  /// objectifs et ce qui sert à la classe.
+  factory TeacherChapterFormPopin.prepare(
+    OpenChapter open, {
+    Key? key,
+    VoidCallback? onDelete,
+    required DateTime today,
+    required String Function() newId,
+    required Future<Either<Failure, SavedChapter>> Function(
+      TeacherChapterDraft draft,
+    )
+    save,
+  }) => TeacherChapterFormPopin(
+    key: key,
+    course: open.course,
+    open: open,
+    onDelete: onDelete,
+    draft: TeacherChapterDraft(
+      id: open.chapter.id,
+      branchId: open.chapter.branchId,
+      title: open.chapter.title,
+      periodId: open.chapter.periodId,
+      lessons: [for (final l in open.chapter.lessons) l.title],
+      goals: [for (final g in open.sheet.goals) g.text],
+      strategies: open.sheet.strategies,
+    ),
+    today: today,
+    newId: newId,
+    save: save,
+  );
 
   /// La borne du serveur.
   static const int goalMax = 500;
@@ -62,6 +103,10 @@ class TeacherChapterFormPopin extends StatefulWidget {
 class _TeacherChapterFormPopinState extends State<TeacherChapterFormPopin> {
   ProgrammeDetail get _programme => widget.course.programme;
 
+  /// Un chapitre de l'école : l'enseignant n'y change ni le titre, ni les
+  /// leçons, ni la période.
+  bool get _ofSchool => !(widget.open?.mine ?? true);
+
   late final _model = ChapitreFormModel(
     coursId: '',
     newId: widget.newId,
@@ -72,6 +117,7 @@ class _TeacherChapterFormPopinState extends State<TeacherChapterFormPopin> {
         ordre: 0,
         titre: d.title,
         strategies: d.strategies,
+        ressources: widget.open?.sheet.resources ?? const [],
         objectifs: [
           for (final g in d.goals)
             ChapitreObjectif(id: widget.newId(), texte: g),
@@ -137,6 +183,7 @@ class _TeacherChapterFormPopinState extends State<TeacherChapterFormPopin> {
     _model.strategies,
     _model.strategyDraft.text.trim(),
     _model.addedRessources.length,
+    _model.keptRessources.length,
     if (widget.draft != null) ...[_branchId, _periodId],
   ].join('|');
 
@@ -158,15 +205,36 @@ class _TeacherChapterFormPopinState extends State<TeacherChapterFormPopin> {
     if (_lessons.length > ProgrammeLimits.lessons) {
       return l10n.opgErrLessonsMany(ProgrammeLimits.lessons);
     }
-    return _lessons.any((l) => l.length > ProgrammeLimits.title)
-        ? l10n.opgErrLessonLong(ProgrammeLimits.title)
-        : null;
+    if (_lessons.any((l) => l.length > ProgrammeLimits.title)) {
+      return l10n.opgErrLessonLong(ProgrammeLimits.title);
+    }
+    return _usedLessonMissing ? l10n.opgErrLessonUsed : null;
+  }
+
+  /// Une leçon vue par une classe, ou rédigée, ne se retire pas.
+  bool get _usedLessonMissing {
+    final open = widget.open;
+    if (open == null) return false;
+    final kept = _lessons.toSet();
+    return open.chapter.lessons.any(
+      (l) =>
+          (l.used || open.sheet.contents.containsKey(l.id)) &&
+          !kept.contains(l.title.trim()),
+    );
   }
 
   bool get _goalTooLong =>
       _goals.any((g) => g.length > TeacherChapterFormPopin.goalMax);
 
   bool get _periodMissing => _periodId == null && _programme.periods.isNotEmpty;
+
+  List<String> get _removedResources {
+    final kept = {for (final r in _model.keptRessources) r.id};
+    return [
+      for (final r in widget.open?.sheet.resources ?? const [])
+        if (!kept.contains(r.id)) r.id as String,
+    ];
+  }
 
   Future<void> _save() async {
     if (_busy || _saved != null) return;
@@ -177,11 +245,12 @@ class _TeacherChapterFormPopinState extends State<TeacherChapterFormPopin> {
       _failed = false;
     });
     final branch = _branchId;
-    if (_titleError(l10n) != null ||
-        _lessonsError(l10n) != null ||
-        _goalTooLong ||
-        _periodMissing ||
-        branch == null) {
+    if (_goalTooLong ||
+        branch == null ||
+        !_ofSchool &&
+            (_titleError(l10n) != null ||
+                _lessonsError(l10n) != null ||
+                _periodMissing)) {
       return;
     }
     setState(() => _busy = true);
@@ -195,6 +264,7 @@ class _TeacherChapterFormPopinState extends State<TeacherChapterFormPopin> {
         goals: _goals,
         strategies: [..._model.strategies],
         resources: [..._model.addedRessources],
+        removedResources: _removedResources,
       ),
     );
     if (!mounted) return;
@@ -211,15 +281,21 @@ class _TeacherChapterFormPopinState extends State<TeacherChapterFormPopin> {
     final l10n = AppLocalizations.of(context)!;
     final saved = _saved;
     final neuf = widget.draft == null;
+    final open = widget.open;
     return KubaPopin(
       width: AppDimensions.crsPopin,
       leading: ProgrammeTile(
-        color: AppColors.terreCuite,
+        color: open == null ? AppColors.terreCuite : AppColors.info,
         size: AppDimensions.crsTileHero,
+        text: open == null ? null : '${_programme.numberOf(open.chapter)}',
         icon: neuf ? Icons.add_rounded : Icons.edit_outlined,
       ),
       overtitle: '${_programme.summary.subject}, ${_programme.levelName}',
-      title: neuf ? l10n.opgNewChapter : l10n.opgEditChapter,
+      title: open != null
+          ? l10n.crsChPrepareTitle
+          : neuf
+          ? l10n.opgNewChapter
+          : l10n.opgEditChapter,
       locked: _busy || saved != null,
       unsaved: saved == null && _signature != _initial,
       onSubmit: () => unawaited(_save()),
@@ -234,9 +310,27 @@ class _TeacherChapterFormPopinState extends State<TeacherChapterFormPopin> {
         spacing: AppSpacing.md,
         children: [
           if (_failed) EteeloNotice.error(l10n.mcrSaveFailed),
-          KubaPopinCard(child: _identity(l10n)),
-          KubaPopinCard(child: _planning(l10n)),
+          KubaPopinCard(child: _ofSchool ? _official(l10n) : _identity(l10n)),
+          if (!_ofSchool) KubaPopinCard(child: _planning(l10n)),
           KubaPopinCard(child: _forClass(l10n)),
+          if (widget.onDelete case final delete?)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                onPressed: _busy
+                    ? null
+                    : () {
+                        Navigator.of(context).pop();
+                        delete();
+                      },
+                icon: const Icon(Icons.delete_outline_rounded),
+                label: Text(l10n.crsChDelete),
+                style: TextButton.styleFrom(
+                  foregroundColor: AppColors.error,
+                  minimumSize: const Size(0, AppDimensions.minTouchTarget),
+                ),
+              ),
+            ),
         ],
       ),
       actions: [
@@ -246,7 +340,11 @@ class _TeacherChapterFormPopinState extends State<TeacherChapterFormPopin> {
           onPressed: _busy ? null : () => Navigator.of(context).maybePop(),
         ),
         KubaButton(
-          label: neuf ? l10n.mcrCreate : l10n.mcrResend,
+          label: neuf
+              ? l10n.mcrCreate
+              : open == null
+              ? l10n.mcrResend
+              : l10n.opgSave,
           icon: Icons.check_rounded,
           busy: _busy,
           onPressed: () => unawaited(_save()),
@@ -254,6 +352,32 @@ class _TeacherChapterFormPopinState extends State<TeacherChapterFormPopin> {
       ],
     );
   }
+
+  /// Un chapitre de l'école : son titre se lit, ses objectifs s'écrivent.
+  Widget _official(AppLocalizations l10n) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    spacing: AppSpacing.md,
+    children: [
+      CreationCardTitle(l10n.opgTheChapter),
+      Text(widget.open!.chapter.title, style: AppTypography.titleSmall),
+      Text(
+        l10n.crsChOfficialNote(
+          ProgrammeLabels.period(
+            l10n,
+            _programme.period(widget.open!.chapter.periodId),
+          ),
+        ),
+        style: AppTypography.bodySmall.copyWith(color: AppColors.textSecondary),
+      ),
+      ..._goalFields(l10n),
+    ],
+  );
+
+  List<Widget> _goalFields(AppLocalizations l10n) => [
+    ChapitreObjectifsField(model: _model, onChanged: _changed),
+    if (_tried && _goalTooLong)
+      CreationIssue(l10n.mcrGoalTooLong(TeacherChapterFormPopin.goalMax)),
+  ];
 
   Widget _identity(AppLocalizations l10n) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -281,7 +405,8 @@ class _TeacherChapterFormPopinState extends State<TeacherChapterFormPopin> {
         EteeloSelectInput<String>(
           label: l10n.opgFieldBranch,
           required: true,
-          enabled: !_busy,
+          // Les classes d'un chapitre suivent sa branche.
+          enabled: !_busy && widget.open == null,
           items: [
             for (final b in _programme.branches)
               EteeloSelectItem(value: b.id, label: b.name),
@@ -290,9 +415,7 @@ class _TeacherChapterFormPopinState extends State<TeacherChapterFormPopin> {
           errorText: _tried && _branchId == null ? l10n.opgErrBranch : null,
           onChanged: (id) => setState(() => _branchId = id),
         ),
-      ChapitreObjectifsField(model: _model, onChanged: _changed),
-      if (_tried && _goalTooLong)
-        CreationIssue(l10n.mcrGoalTooLong(TeacherChapterFormPopin.goalMax)),
+      ..._goalFields(l10n),
     ],
   );
 

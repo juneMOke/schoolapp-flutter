@@ -107,6 +107,11 @@ class AppBreakpoints {
 
   /// Tuiles « À traiter » de la paie : le libellé de l'action se lit à côté de
   /// sa flèche à partir de cette fenêtre (spec Paie ▸ Tableau de bord §4.1).
+  /// Un chapitre : sommaire des leçons à côté de la leçon.
+  static const double chapterRailMin = 760.0;
+
+  /// Un chapitre : ressources et stratégies à côté des notes.
+  static const double chapterPreparationTwoColMin = 760.0;
   static const double payrollTbTileAction = 1180.0;
   static const double dataTableCardsMax = 600.0;
   static const double fabExtendedMinWidth = dataTableCardsMax;

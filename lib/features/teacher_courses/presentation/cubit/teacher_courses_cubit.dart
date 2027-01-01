@@ -14,6 +14,9 @@ enum TeacherCoursesLoad { loading, ready, failure }
 /// Ce que montre la liste.
 enum TeacherCoursesView { all, late }
 
+/// Les parties d'un chapitre ouvert.
+enum ChapterPart { lessons, tracking, preparation }
+
 /// Le chapitre que le dernier geste a touché : sa ligne s'éclaire.
 typedef ChapterFlash = ({int id, String chapterId});
 
@@ -28,6 +31,13 @@ class TeacherCoursesState extends Equatable {
 
   /// La sous-branche montrée ; nulle, toutes.
   final String? branchId;
+
+  /// Le chapitre ouvert dans le cours ; nul, le cours.
+  final String? chapterId;
+  final ChapterPart part;
+
+  /// La leçon choisie ; nulle, celle où en sont les classes.
+  final String? lessonId;
   final ChapterFlash? flash;
 
   const TeacherCoursesState({
@@ -37,6 +47,9 @@ class TeacherCoursesState extends Equatable {
     this.view = TeacherCoursesView.all,
     this.courseId,
     this.branchId,
+    this.chapterId,
+    this.part = ChapterPart.lessons,
+    this.lessonId,
     this.flash,
   });
 
@@ -55,6 +68,9 @@ class TeacherCoursesState extends Equatable {
     TeacherCoursesView? view,
     String? Function()? courseId,
     String? Function()? branchId,
+    String? Function()? chapterId,
+    ChapterPart? part,
+    String? Function()? lessonId,
     ChapterFlash? flash,
   }) => TeacherCoursesState(
     load: load ?? this.load,
@@ -63,6 +79,9 @@ class TeacherCoursesState extends Equatable {
     view: view ?? this.view,
     courseId: courseId == null ? this.courseId : courseId(),
     branchId: branchId == null ? this.branchId : branchId(),
+    chapterId: chapterId == null ? this.chapterId : chapterId(),
+    part: part ?? this.part,
+    lessonId: lessonId == null ? this.lessonId : lessonId(),
     flash: flash ?? this.flash,
   );
 
@@ -74,6 +93,9 @@ class TeacherCoursesState extends Equatable {
     view,
     courseId,
     branchId,
+    chapterId,
+    part,
+    lessonId,
     flash,
   ];
 }
@@ -153,21 +175,57 @@ class TeacherCoursesCubit extends Cubit<TeacherCoursesState> {
     required TeacherCoursesView view,
     String? courseId,
     String? branchId,
+    String? chapterId,
+    ChapterPart part = ChapterPart.lessons,
+    String? lessonId,
   }) => _set(
     state.copyWith(
       view: view,
       courseId: () => courseId,
       branchId: () => courseId == null ? null : branchId,
+      chapterId: () => courseId == null ? null : chapterId,
+      part: part,
+      lessonId: () => lessonId,
     ),
   );
 
   void showView(TeacherCoursesView view) => _set(state.copyWith(view: view));
 
-  void openCourse(String courseId) =>
-      _set(state.copyWith(courseId: () => courseId, branchId: () => null));
+  void openCourse(String courseId) => _set(
+    state.copyWith(
+      courseId: () => courseId,
+      branchId: () => null,
+      chapterId: () => null,
+    ),
+  );
 
-  void closeCourse() =>
-      _set(state.copyWith(courseId: () => null, branchId: () => null));
+  void closeCourse() => _set(
+    state.copyWith(
+      courseId: () => null,
+      branchId: () => null,
+      chapterId: () => null,
+    ),
+  );
+
+  void openChapter(String courseId, String chapterId) => _set(
+    state.copyWith(
+      courseId: () => courseId,
+      chapterId: () => chapterId,
+      part: ChapterPart.lessons,
+      lessonId: () => null,
+    ),
+  );
+
+  /// Le cours se relit : ses leçons faites ou rédigées ont pu changer.
+  void closeChapter() {
+    _set(state.copyWith(chapterId: () => null));
+    unawaited(_read());
+  }
+
+  void showPart(ChapterPart part) => _set(state.copyWith(part: part));
+
+  void showLesson(String lessonId) =>
+      _set(state.copyWith(lessonId: () => lessonId));
 
   void showBranch(String? branchId) =>
       _set(state.copyWith(branchId: () => branchId));

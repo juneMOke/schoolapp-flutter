@@ -102,7 +102,15 @@ class LessonClassTag extends StatelessWidget {
   final ProgrammeClass classroom;
   final LessonProgress progress;
 
-  const LessonClassTag(this.classroom, this.progress, {super.key});
+  /// « En cours » en doré plein, sur un fond déjà teinté ; faux par défaut.
+  final bool strong;
+
+  const LessonClassTag(
+    this.classroom,
+    this.progress, {
+    super.key,
+    this.strong = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -115,9 +123,9 @@ class LessonClassTag extends StatelessWidget {
         l10n.opgDone,
       ),
       LessonProgress.ongoing => (
-        AppColors.crsTodoSoft,
+        strong ? AppColors.orDoux : AppColors.crsTodoSoft,
         AppColors.orDoux,
-        AppColors.warningInk,
+        strong ? AppColors.bleuProfond : AppColors.warningInk,
         l10n.opgOngoing,
       ),
       LessonProgress.untreated => (

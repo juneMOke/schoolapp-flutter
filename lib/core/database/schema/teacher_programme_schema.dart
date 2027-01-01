@@ -134,6 +134,33 @@ const TableSchema leconVersionTable = TableSchema(
   ''',
 );
 
+/// `objectif_atteint` — un objectif de la préparation, coché pour un cours.
+/// `chapitre_id` est le chapitre commun.
+const TableSchema objectifAtteintTable = TableSchema(
+  name: 'objectif_atteint',
+  createTableSql: '''
+    CREATE TABLE objectif_atteint (
+      id TEXT PRIMARY KEY,
+      cours_id TEXT NOT NULL,
+      chapitre_id TEXT NOT NULL,
+      objectif_id TEXT NOT NULL,
+      atteint INTEGER NOT NULL DEFAULT 0,
+      client_updated_at TEXT,
+      server_updated_at TEXT,
+      sync_status TEXT NOT NULL DEFAULT 'PENDING_SYNC',
+      sync_error_code TEXT,
+      updated_at INTEGER NOT NULL
+    )
+  ''',
+  createIndexSql: [
+    'CREATE INDEX idx_objectif_atteint_chapitre '
+        'ON objectif_atteint(chapitre_id, cours_id)',
+  ],
+);
+
+/// Palier d'école v224.
+const List<TableSchema> reachedGoalTables = [objectifAtteintTable];
+
 /// Les programmes de l'enseignant (Cours v2, vague 2) — palier d'école v223.
 const List<TableSchema> teacherProgrammeTables = [
   programmeMatiereTable,

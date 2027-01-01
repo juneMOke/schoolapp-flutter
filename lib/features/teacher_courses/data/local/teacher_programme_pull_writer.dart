@@ -13,6 +13,7 @@ abstract final class TeacherProgrammeTables {
   static const String suivi = 'lecon_suivi';
   static const String preparation = 'chapitre_preparation';
   static const String version = 'lecon_version';
+  static const String atteint = 'objectif_atteint';
 }
 
 /// Range les descentes des programmes **sans jamais écraser une écriture
@@ -191,6 +192,36 @@ class TeacherProgrammePullWriter {
         }
         return suivis.length;
       });
+
+  Future<int> applyAtteints(
+    List<ObjectifAtteintDto> atteints, {
+    required int nowMs,
+  }) => _db.transaction((txn) async {
+    var written = 0;
+    for (final dto in atteints) {
+      final local = (await txn.query(
+        TeacherProgrammeTables.atteint,
+        where: 'id = ?',
+        whereArgs: [dto.id],
+      )).firstOrNull;
+      if (_localWins(local, dto.clientUpdatedAt)) continue;
+      await txn.insert(
+        TeacherProgrammeTables.atteint,
+        {
+          'id': dto.id,
+          'cours_id': dto.coursId,
+          'chapitre_id': dto.chapitreId,
+          'objectif_id': dto.objectifId,
+          'atteint': dto.atteint ? 1 : 0,
+          'server_updated_at': dto.serverUpdatedAt,
+          ..._synced(dto.clientUpdatedAt, nowMs),
+        },
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+      written++;
+    }
+    return written;
+  });
 
   Future<int> applyPreparations(
     List<PreparationDto> preparations, {

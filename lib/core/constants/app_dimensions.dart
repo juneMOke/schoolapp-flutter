@@ -4303,4 +4303,20 @@ class AppDimensions {
   static const double mcrColLessons = 210.0;
   static const double mcrClassTile = 34.0;
   static const double mcrPopinPairMin = 420.0;
+
+  // Mes cours ▸ un chapitre.
+  static const double crsChTab = 172.0;
+  static const double crsChTabHeight = 48.0;
+  static const double crsChRail = 290.0;
+  static const double crsChLessonCard = 210.0;
+  static const double crsChNumber = 34.0;
+  static const double crsChAsideIcon = 38.0;
+  static const double crsChBullet = 9.0;
+  static const double crsChItemMin = 230.0;
+  static const double crsChLegendDot = 14.0;
+  static const double crsChClassCardMin = 220.0;
+  static const double crsChCell = 150.0;
+  static const double crsChCellCompact = 54.0;
+  static const double crsChLeadMin = 104.0;
+  static const double crsChFractionPart = 0.78;
 }

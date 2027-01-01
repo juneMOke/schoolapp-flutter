@@ -1197,92 +1197,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subMenuTimetable => 'Timetable';
 
   @override
-  String myCoursesCount(int classCount, int courseCount) {
-    String _temp0 = intl.Intl.pluralLogic(
-      classCount,
-      locale: localeName,
-      other: '$classCount classes',
-      one: '1 class',
-      zero: '0 classes',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      courseCount,
-      locale: localeName,
-      other: '$courseCount courses',
-      one: '1 course',
-      zero: '0 courses',
-    );
-    return '$_temp0 · $_temp1';
-  }
-
-  @override
-  String myCoursesUnsyncedClassroomNotice(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count courses hidden — classroom not synchronised',
-      one: '1 course hidden — classroom not synchronised',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get myCoursesUnsyncedClassroomName => 'Unsynced class';
-
-  @override
-  String myCoursesDegradedClassroomNotice(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          '$count courses shown without their class — the class sync has not completed yet',
-      one:
-          '1 course shown without its class — the class sync has not completed yet',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get myCoursesExpandAll => 'Expand all';
-
-  @override
-  String get myCoursesCollapseAll => 'Collapse all';
-
-  @override
-  String myCoursesClassCourseCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count courses',
-      one: '1 course',
-      zero: '0 courses',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String myCoursesStudentCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count students',
-      one: '1 student',
-      zero: 'No students',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get myCoursesLoadingA11yLabel => 'Loading your courses';
-
-  @override
-  String get myCoursesEmptyTitle => 'No course assigned';
-
-  @override
-  String get myCoursesEmptyDescription =>
-      'No course is linked to you yet. The courses you teach will appear here, grouped by class.';
-
-  @override
   String get myCoursesErrorNetworkTitle => 'No connection';
 
   @override
@@ -1330,9 +1244,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String myCoursesErrorIncidentCode(String code) {
     return 'Incident code: $code';
   }
-
-  @override
-  String get courseDetailBackToCourses => 'My assessments';
 
   @override
   String courseDetailEvaluationCount(int count) {
@@ -15375,69 +15286,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subMenuCourseProgramme => 'My courses';
 
   @override
-  String get programmeBackToCourses => 'My courses';
-
-  @override
-  String programmeChapitresCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count chapters',
-      one: '1 chapter',
-      zero: 'No chapters',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String programmeSeancesCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count sessions planned',
-      one: '1 session planned',
-      zero: 'No sessions planned',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String programmeEvaluationsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count assessments',
-      one: '1 assessment',
-      zero: 'No assessments',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get programmeProgressTitle => 'Programme progress';
-
-  @override
-  String programmeProgressDone(int done, int total) {
-    return '$done/$total chapters completed';
-  }
-
-  @override
-  String programmeProgressDetail(int enCours, int aVenir) {
-    return '$enCours in progress · $aVenir upcoming';
-  }
-
-  @override
-  String programmeProgressA11y(int percent) {
-    return 'Progress: $percent%';
-  }
-
-  @override
-  String get programmeChapitresTitle => 'Chapters';
-
-  @override
-  String get programmeChapitresSubtitle => 'in teaching order';
-
-  @override
   String get chapitreStatutPlanifie => 'Planned';
 
   @override
@@ -15447,119 +15295,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chapitreStatutTermine => 'Completed';
 
   @override
-  String chapitreRowSeances(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count sessions',
-      one: '1 session',
-      zero: 'No sessions',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String chapitreRowObjectifs(int done, int total) {
-    return '$done/$total objectives';
-  }
-
-  @override
-  String chapitreRowBlocs(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count content blocks',
-      one: '1 content block',
-      zero: 'No content block',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String chapitreRowEvaluations(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count assessments',
-      one: '1 assessment',
-      zero: 'No assessments',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String chapitreRowNotes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count notes',
-      one: '1 note',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get chapitreActionMoveUp => 'Move up';
-
-  @override
-  String get chapitreActionMoveDown => 'Move down';
-
-  @override
-  String get chapitreActionEdit => 'Edit';
-
-  @override
-  String get chapitreActionDelete => 'Delete';
-
-  @override
-  String get chapitreActionMore => 'More actions';
-
-  @override
-  String chapitreActionOpen(int numero, String titre) {
-    return 'Open chapter $numero: $titre';
-  }
-
-  @override
-  String get programmeFabNewChapitre => 'New chapter';
-
-  @override
-  String get programmeEmptyTitle => 'Empty programme';
-
-  @override
-  String get programmeEmptyMessage =>
-      'This course has no chapter yet. Split the yearly programme into chapters to track progress and link assessments.';
-
-  @override
-  String get programmeEmptyAction => 'Create a chapter';
-
-  @override
-  String get programmeEmptyReadOnlyMessage => 'This course has no chapter yet.';
-
-  @override
-  String get programmeLoadingA11yLabel => 'Loading the programme';
-
-  @override
   String get programmeErrorTitle => 'Programme unavailable';
 
   @override
   String get programmeErrorMessage =>
       'The programme could not be read on this device.';
-
-  @override
-  String get programmeDeleteTitle => 'Delete the chapter?';
-
-  @override
-  String programmeDeleteMessage(String titre) {
-    return '“$titre” will be removed from the programme. Assessments linked to it remain, but lose this link.';
-  }
-
-  @override
-  String get programmeDeleteConfirm => 'Delete';
-
-  @override
-  String get programmeChapitreDeleted => 'Chapter deleted';
-
-  @override
-  String get programmeWriteFailed => 'Saving failed on this device.';
 
   @override
   String get syncAggregatePreparation => 'Chapter preparation';
@@ -16416,46 +16156,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'A PDF or Word document already on the tablet';
 
   @override
-  String get chapitreFormNewTitle => 'New chapter';
-
-  @override
-  String get chapitreFormEditTitle => 'Edit chapter';
-
-  @override
-  String chapitreFormEyebrow(String branche, String classe) {
-    return '$branche — $classe';
-  }
-
-  @override
-  String get chapitreFormGroupIdentification => 'Identification';
-
-  @override
-  String get chapitreFormGroupPedagogie => 'Teaching';
-
-  @override
-  String get chapitreFormGroupPlanification => 'Planning';
-
-  @override
   String get chapitreFormAdd => 'Add';
-
-  @override
-  String get chapitreFormTitreLabel => 'Chapter title';
-
-  @override
-  String get chapitreFormTitreHint => 'E.g. Fractions and decimals';
-
-  @override
-  String get chapitreFormTitreRequired => 'The chapter title is required.';
-
-  @override
-  String get chapitreFormTitreTooShort => 'At least 3 characters.';
-
-  @override
-  String get chapitreFormResumeLabel => 'Summary';
-
-  @override
-  String get chapitreFormResumeHint =>
-      'What the chapter covers, in a sentence or two';
 
   @override
   String get chapitreFormObjectifsLabel => 'Learning objectives';
@@ -16572,75 +16273,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get chapitreFormStatutLabel => 'Progress status';
-
-  @override
-  String get chapitreFormSousPeriodeLabel => 'Term';
-
-  @override
-  String get chapitreFormSousPeriodeNone => 'No term';
-
-  @override
-  String get chapitreFormSeancesLabel => 'Planned sessions';
-
-  @override
-  String get chapitreFormSeancesInvalid => 'Invalid number.';
-
-  @override
-  String get chapitreFormRequiredLegend =>
-      'Required field — the rest can be completed later.';
-
-  @override
-  String get chapitreFormCreate => 'Create the chapter';
-
-  @override
-  String get chapitreFormSave => 'Save';
-
-  @override
-  String programmeChapitreCreated(String titre) {
-    return 'Chapter “$titre” created';
-  }
-
-  @override
-  String programmeChapitreUpdated(String titre) {
-    return 'Chapter “$titre” updated';
-  }
-
-  @override
-  String get ressourceKeepFailed =>
-      'A resource could not be kept on this device.';
-
-  @override
-  String get chapitreDetailEyebrow => 'Chapter';
-
-  @override
-  String chapitreChipObjectifs(int done, int total) {
-    return '$done/$total objectives met';
-  }
-
-  @override
-  String chapitreQuickStatut(String label) {
-    return 'Mark “$label”';
-  }
-
-  @override
-  String get chapitreSectionObjectifs => 'Objectives';
-
-  @override
-  String get chapitreSectionStrategies => 'Teaching strategies';
-
-  @override
-  String get chapitreSectionNotes => 'Session notes';
-
-  @override
   String get chapitreSectionRessources => 'Resources';
-
-  @override
-  String get chapitreSectionEvaluations => 'Linked assessments';
-
-  @override
-  String get chapitreObjectifsEmpty =>
-      'No objective yet — add some through “Edit”.';
 
   @override
   String get chapitreStrategiesEmpty =>
@@ -16664,24 +16297,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Class observation, reminder, point to revisit…';
 
   @override
-  String chapitreNoteDate(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return '$dateString';
-  }
-
-  @override
   String get chapitreNoteDelete => 'Delete the note';
 
   @override
-  String get chapitreNoteAdded => 'Session note added';
-
-  @override
   String get chapitreNoteDeleted => 'Note deleted';
-
-  @override
-  String get chapitreNoteUndo => 'Undo';
 
   @override
   String chapitreRessourceOpen(String nom) {
@@ -16697,41 +16316,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'The file could not be opened. Check the connection, then try again.';
 
   @override
-  String chapitreEvaluationLine(DateTime date, String max) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return '$dateString · /$max pts';
-  }
-
-  @override
-  String get chapitreBlankTitle => 'Chapter not filled in';
-
-  @override
-  String get chapitreBlankMessage =>
-      'This chapter has no objective, note or resource. Complete it to keep a record from one year to the next.';
-
-  @override
-  String get chapitreBlankAction => 'Complete the chapter';
-
-  @override
-  String get chapitreErrorTitle => 'Chapter unavailable';
-
-  @override
-  String get chapitreErrorMessage =>
-      'This chapter could not be read on this device. It may have been deleted.';
-
-  @override
-  String get chapitreLoadingA11yLabel => 'Loading the chapter';
-
-  @override
-  String get chapitreAwaitingDownloadHint =>
-      'This chapter is downloading; it can be edited once synced.';
-
-  @override
-  String get chapitreContenuSaved => 'Content saved';
-
-  @override
   String get chapitreSectionContenu => 'Course content';
 
   @override
@@ -16739,13 +16323,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get contenuDone => 'Done';
-
-  @override
-  String get contenuEmpty =>
-      'Write the chapter content: sections, key notions, takeaways, examples.';
-
-  @override
-  String get contenuStart => 'Write the content';
 
   @override
   String get contenuAddBloc => 'Add a block';
@@ -16764,15 +16341,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get blocTypeExemple => 'Example';
-
-  @override
-  String get blocLabelTitre => 'Section heading';
-
-  @override
-  String get blocLabelListe => 'Bulleted list';
-
-  @override
-  String get blocLabelExemple => 'Example / exercise';
 
   @override
   String get blocHintTitre => 'Section heading';
@@ -52887,7 +52455,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mcrPendingNote =>
-      'This chapter is waiting for the network. It can be opened once sent.';
+      'This chapter is waiting for the network to be sent.';
 
   @override
   String mcrRefused(String reason) {
@@ -52939,4 +52507,297 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get crsJnLessonDoneHere => 'Lesson finished with this session';
+
+  @override
+  String get crsChPartLessons => 'Lessons';
+
+  @override
+  String get crsChPartTracking => 'Class progress';
+
+  @override
+  String get crsChPartTrackingShort => 'Progress';
+
+  @override
+  String get crsChPartPreparation => 'Preparation';
+
+  @override
+  String get crsChParts => 'Part of the chapter to show';
+
+  @override
+  String crsChCodes(String first, String last) {
+    return '$first to $last';
+  }
+
+  @override
+  String get crsChPrepare => 'Prepare';
+
+  @override
+  String get crsChPrepareTitle => 'Prepare the chapter';
+
+  @override
+  String get crsChGoneTitle => 'Chapter not found';
+
+  @override
+  String get crsChGoneHint =>
+      'It is no longer in this course, or has not reached this tablet yet.';
+
+  @override
+  String get crsChGoneBack => 'Back to the course';
+
+  @override
+  String get crsChNoLessonTitle => 'No lessons';
+
+  @override
+  String get crsChNoLessonHint => 'Add this chapter’s lessons with “Prepare”.';
+
+  @override
+  String get crsChNoLessonSchool =>
+      'The school has not given this chapter any lessons yet.';
+
+  @override
+  String crsChLessonOfficial(int rank, String code) {
+    return 'Lesson $rank, $code of the official syllabus';
+  }
+
+  @override
+  String crsChDoneOn(String date) {
+    return 'Done on $date';
+  }
+
+  @override
+  String get crsChJournal => 'Record a session in my journal';
+
+  @override
+  String get crsChSkip => 'Skip';
+
+  @override
+  String get crsChPutBack => 'Put back';
+
+  @override
+  String crsChRedo(String className) {
+    return 'The school office asks you to teach this lesson in $className.';
+  }
+
+  @override
+  String crsChRedoMessage(String className, String message) {
+    return 'The school office asks you to teach this lesson in $className: $message';
+  }
+
+  @override
+  String get crsChRedoOk => 'OK, I will teach it';
+
+  @override
+  String crsChSections(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sections',
+      one: '$count section',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get crsChNoSection => 'Written';
+
+  @override
+  String get crsChNotWritten => 'Not written yet';
+
+  @override
+  String get crsChNotWrittenHint =>
+      'This lesson is not written yet. You can write your own: it will serve all your classes at this level.';
+
+  @override
+  String get crsChFromPlan => 'Start from an outline';
+
+  @override
+  String get crsChFromPlanHint => 'Situation, knowledge, steps, exercises';
+
+  @override
+  String get crsChFromBlank => 'Start from a blank page';
+
+  @override
+  String get crsChFromBlankHint => 'You choose your sections';
+
+  @override
+  String get crsChPlanSituation => 'Opening situation';
+
+  @override
+  String get crsChPlanKnowledge => 'What to know';
+
+  @override
+  String get crsChPlanSteps => 'Steps in class';
+
+  @override
+  String get crsChPlanExercises => 'Exercises';
+
+  @override
+  String get crsChBlockSituation => 'Situation';
+
+  @override
+  String get crsChBlockExercise => 'Exercise';
+
+  @override
+  String crsChExercise(int rank) {
+    return 'Exercise $rank';
+  }
+
+  @override
+  String get crsChAnswer => 'Answer';
+
+  @override
+  String get crsChAnswerField => 'Answer, for you only';
+
+  @override
+  String get crsChAnswerShow => 'Show the answer';
+
+  @override
+  String get crsChAnswerHide => 'Hide the answer';
+
+  @override
+  String get crsChHintSituation =>
+      'Describe the situation that opens the lesson.';
+
+  @override
+  String get crsChHintExercise => 'Write the exercise.';
+
+  @override
+  String crsChFraction(String numerator, String denominator) {
+    return '$numerator over $denominator';
+  }
+
+  @override
+  String get crsChFractionHint => 'For a fraction, write [[1/2]].';
+
+  @override
+  String get crsChBlockRemoved => 'Block deleted';
+
+  @override
+  String get crsChSaving => 'Saved after each pause';
+
+  @override
+  String get crsChSaved => 'Saved on the tablet';
+
+  @override
+  String crsChItemTooLong(int items, int max) {
+    return 'A list has at most $items lines of $max characters.';
+  }
+
+  @override
+  String get crsChDoneTitle => 'Lessons taught';
+
+  @override
+  String get crsChDoneHint => 'Updated by your journal';
+
+  @override
+  String get crsChGoalsTitle => 'Goals reached';
+
+  @override
+  String get crsChGoalsHint => 'Tick when the class masters the goal';
+
+  @override
+  String get crsChGoalsNone => 'No goals. Add them with “Prepare”.';
+
+  @override
+  String crsChGoalIn(String goal, String className) {
+    return '$goal, $className';
+  }
+
+  @override
+  String get crsChHere => 'Here';
+
+  @override
+  String get crsChColLesson => 'Lesson';
+
+  @override
+  String get crsChColGoal => 'Goal';
+
+  @override
+  String get crsChEvaluationsTitle => 'Assessments on this chapter';
+
+  @override
+  String get crsChEvaluationsHint => 'Marks and dates specific to each class';
+
+  @override
+  String crsChEvaluationLine(String type, String date) {
+    return '$type, $date';
+  }
+
+  @override
+  String get crsChStrategies => 'Strategies';
+
+  @override
+  String get crsChNotes => 'My notes';
+
+  @override
+  String get crsChNotesHint => 'Only you can see them';
+
+  @override
+  String crsChOfficialNote(String period) {
+    return 'This chapter follows the official syllabus. The school sets its place and its period: $period.';
+  }
+
+  @override
+  String get crsChDelete => 'Delete the chapter';
+
+  @override
+  String get crsChDeleteHint =>
+      'The chapter, its lessons and what you prepared leave all your classes.';
+
+  @override
+  String get crsChSkipTitle => 'Skip this lesson';
+
+  @override
+  String get crsChSkipClasses => 'For which classes?';
+
+  @override
+  String get crsChSkipReason => 'Reason';
+
+  @override
+  String get crsChSkipNoTime => 'Not enough time';
+
+  @override
+  String get crsChSkipSeen => 'Already taught last year';
+
+  @override
+  String get crsChSkipNoMaterial => 'Missing material';
+
+  @override
+  String get crsChSkipNextYear => 'Postponed to next year';
+
+  @override
+  String get crsChSkipOwn => 'Your reason';
+
+  @override
+  String get crsChSkipOwnHint => 'E.g. The class lost two weeks';
+
+  @override
+  String get crsChSkipNote =>
+      'The lesson stays in the syllabus. The school office will see the reason.';
+
+  @override
+  String get crsChSkipNoClass => 'Choose at least one class.';
+
+  @override
+  String get crsChSkipNoReason => 'Give a reason.';
+
+  @override
+  String get crsChConfirm => 'Confirm';
+
+  @override
+  String crsChSkipped(String classes) {
+    return 'Lesson skipped in $classes';
+  }
+
+  @override
+  String crsChRestored(String classes) {
+    return 'Lesson put back in $classes';
+  }
+
+  @override
+  String get crsChSaveFailed => 'Nothing was saved on the tablet. Try again.';
+
+  @override
+  String get crsChRefused =>
+      'The school could not receive one of your changes to this chapter. Please redo it.';
 }

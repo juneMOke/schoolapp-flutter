@@ -1952,72 +1952,6 @@ abstract class AppLocalizations {
   /// **'Timetable'**
   String get subMenuTimetable;
 
-  /// No description provided for @myCoursesCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{classCount, plural, =0{0 classes} =1{1 class} other{{classCount} classes}} · {courseCount, plural, =0{0 courses} =1{1 course} other{{courseCount} courses}}'**
-  String myCoursesCount(int classCount, int courseCount);
-
-  /// No description provided for @myCoursesUnsyncedClassroomNotice.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 course hidden — classroom not synchronised} other{{count} courses hidden — classroom not synchronised}}'**
-  String myCoursesUnsyncedClassroomNotice(int count);
-
-  /// No description provided for @myCoursesUnsyncedClassroomName.
-  ///
-  /// In en, this message translates to:
-  /// **'Unsynced class'**
-  String get myCoursesUnsyncedClassroomName;
-
-  /// No description provided for @myCoursesDegradedClassroomNotice.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 course shown without its class — the class sync has not completed yet} other{{count} courses shown without their class — the class sync has not completed yet}}'**
-  String myCoursesDegradedClassroomNotice(int count);
-
-  /// No description provided for @myCoursesExpandAll.
-  ///
-  /// In en, this message translates to:
-  /// **'Expand all'**
-  String get myCoursesExpandAll;
-
-  /// No description provided for @myCoursesCollapseAll.
-  ///
-  /// In en, this message translates to:
-  /// **'Collapse all'**
-  String get myCoursesCollapseAll;
-
-  /// No description provided for @myCoursesClassCourseCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{0 courses} =1{1 course} other{{count} courses}}'**
-  String myCoursesClassCourseCount(int count);
-
-  /// No description provided for @myCoursesStudentCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{No students} =1{1 student} other{{count} students}}'**
-  String myCoursesStudentCount(int count);
-
-  /// No description provided for @myCoursesLoadingA11yLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading your courses'**
-  String get myCoursesLoadingA11yLabel;
-
-  /// No description provided for @myCoursesEmptyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'No course assigned'**
-  String get myCoursesEmptyTitle;
-
-  /// No description provided for @myCoursesEmptyDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'No course is linked to you yet. The courses you teach will appear here, grouped by class.'**
-  String get myCoursesEmptyDescription;
-
   /// No description provided for @myCoursesErrorNetworkTitle.
   ///
   /// In en, this message translates to:
@@ -2101,12 +2035,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Incident code: {code}'**
   String myCoursesErrorIncidentCode(String code);
-
-  /// No description provided for @courseDetailBackToCourses.
-  ///
-  /// In en, this message translates to:
-  /// **'My assessments'**
-  String get courseDetailBackToCourses;
 
   /// No description provided for @courseDetailEvaluationCount.
   ///
@@ -23744,66 +23672,6 @@ abstract class AppLocalizations {
   /// **'My courses'**
   String get subMenuCourseProgramme;
 
-  /// No description provided for @programmeBackToCourses.
-  ///
-  /// In en, this message translates to:
-  /// **'My courses'**
-  String get programmeBackToCourses;
-
-  /// No description provided for @programmeChapitresCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{No chapters} =1{1 chapter} other{{count} chapters}}'**
-  String programmeChapitresCount(int count);
-
-  /// No description provided for @programmeSeancesCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{No sessions planned} =1{1 session planned} other{{count} sessions planned}}'**
-  String programmeSeancesCount(int count);
-
-  /// No description provided for @programmeEvaluationsCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{No assessments} =1{1 assessment} other{{count} assessments}}'**
-  String programmeEvaluationsCount(int count);
-
-  /// No description provided for @programmeProgressTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Programme progress'**
-  String get programmeProgressTitle;
-
-  /// No description provided for @programmeProgressDone.
-  ///
-  /// In en, this message translates to:
-  /// **'{done}/{total} chapters completed'**
-  String programmeProgressDone(int done, int total);
-
-  /// No description provided for @programmeProgressDetail.
-  ///
-  /// In en, this message translates to:
-  /// **'{enCours} in progress · {aVenir} upcoming'**
-  String programmeProgressDetail(int enCours, int aVenir);
-
-  /// No description provided for @programmeProgressA11y.
-  ///
-  /// In en, this message translates to:
-  /// **'Progress: {percent}%'**
-  String programmeProgressA11y(int percent);
-
-  /// No description provided for @programmeChapitresTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Chapters'**
-  String get programmeChapitresTitle;
-
-  /// No description provided for @programmeChapitresSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'in teaching order'**
-  String get programmeChapitresSubtitle;
-
   /// No description provided for @chapitreStatutPlanifie.
   ///
   /// In en, this message translates to:
@@ -23822,108 +23690,6 @@ abstract class AppLocalizations {
   /// **'Completed'**
   String get chapitreStatutTermine;
 
-  /// No description provided for @chapitreRowSeances.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{No sessions} =1{1 session} other{{count} sessions}}'**
-  String chapitreRowSeances(int count);
-
-  /// No description provided for @chapitreRowObjectifs.
-  ///
-  /// In en, this message translates to:
-  /// **'{done}/{total} objectives'**
-  String chapitreRowObjectifs(int done, int total);
-
-  /// No description provided for @chapitreRowBlocs.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{No content block} =1{1 content block} other{{count} content blocks}}'**
-  String chapitreRowBlocs(int count);
-
-  /// No description provided for @chapitreRowEvaluations.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{No assessments} =1{1 assessment} other{{count} assessments}}'**
-  String chapitreRowEvaluations(int count);
-
-  /// No description provided for @chapitreRowNotes.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 note} other{{count} notes}}'**
-  String chapitreRowNotes(int count);
-
-  /// No description provided for @chapitreActionMoveUp.
-  ///
-  /// In en, this message translates to:
-  /// **'Move up'**
-  String get chapitreActionMoveUp;
-
-  /// No description provided for @chapitreActionMoveDown.
-  ///
-  /// In en, this message translates to:
-  /// **'Move down'**
-  String get chapitreActionMoveDown;
-
-  /// No description provided for @chapitreActionEdit.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit'**
-  String get chapitreActionEdit;
-
-  /// No description provided for @chapitreActionDelete.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete'**
-  String get chapitreActionDelete;
-
-  /// No description provided for @chapitreActionMore.
-  ///
-  /// In en, this message translates to:
-  /// **'More actions'**
-  String get chapitreActionMore;
-
-  /// No description provided for @chapitreActionOpen.
-  ///
-  /// In en, this message translates to:
-  /// **'Open chapter {numero}: {titre}'**
-  String chapitreActionOpen(int numero, String titre);
-
-  /// No description provided for @programmeFabNewChapitre.
-  ///
-  /// In en, this message translates to:
-  /// **'New chapter'**
-  String get programmeFabNewChapitre;
-
-  /// No description provided for @programmeEmptyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Empty programme'**
-  String get programmeEmptyTitle;
-
-  /// No description provided for @programmeEmptyMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'This course has no chapter yet. Split the yearly programme into chapters to track progress and link assessments.'**
-  String get programmeEmptyMessage;
-
-  /// No description provided for @programmeEmptyAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Create a chapter'**
-  String get programmeEmptyAction;
-
-  /// No description provided for @programmeEmptyReadOnlyMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'This course has no chapter yet.'**
-  String get programmeEmptyReadOnlyMessage;
-
-  /// No description provided for @programmeLoadingA11yLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading the programme'**
-  String get programmeLoadingA11yLabel;
-
   /// No description provided for @programmeErrorTitle.
   ///
   /// In en, this message translates to:
@@ -23935,36 +23701,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The programme could not be read on this device.'**
   String get programmeErrorMessage;
-
-  /// No description provided for @programmeDeleteTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete the chapter?'**
-  String get programmeDeleteTitle;
-
-  /// No description provided for @programmeDeleteMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'“{titre}” will be removed from the programme. Assessments linked to it remain, but lose this link.'**
-  String programmeDeleteMessage(String titre);
-
-  /// No description provided for @programmeDeleteConfirm.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete'**
-  String get programmeDeleteConfirm;
-
-  /// No description provided for @programmeChapitreDeleted.
-  ///
-  /// In en, this message translates to:
-  /// **'Chapter deleted'**
-  String get programmeChapitreDeleted;
-
-  /// No description provided for @programmeWriteFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Saving failed on this device.'**
-  String get programmeWriteFailed;
 
   /// No description provided for @syncAggregatePreparation.
   ///
@@ -25148,83 +24884,11 @@ abstract class AppLocalizations {
   /// **'A PDF or Word document already on the tablet'**
   String get documentCaptureImportFileHint;
 
-  /// No description provided for @chapitreFormNewTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'New chapter'**
-  String get chapitreFormNewTitle;
-
-  /// No description provided for @chapitreFormEditTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit chapter'**
-  String get chapitreFormEditTitle;
-
-  /// No description provided for @chapitreFormEyebrow.
-  ///
-  /// In en, this message translates to:
-  /// **'{branche} — {classe}'**
-  String chapitreFormEyebrow(String branche, String classe);
-
-  /// No description provided for @chapitreFormGroupIdentification.
-  ///
-  /// In en, this message translates to:
-  /// **'Identification'**
-  String get chapitreFormGroupIdentification;
-
-  /// No description provided for @chapitreFormGroupPedagogie.
-  ///
-  /// In en, this message translates to:
-  /// **'Teaching'**
-  String get chapitreFormGroupPedagogie;
-
-  /// No description provided for @chapitreFormGroupPlanification.
-  ///
-  /// In en, this message translates to:
-  /// **'Planning'**
-  String get chapitreFormGroupPlanification;
-
   /// No description provided for @chapitreFormAdd.
   ///
   /// In en, this message translates to:
   /// **'Add'**
   String get chapitreFormAdd;
-
-  /// No description provided for @chapitreFormTitreLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Chapter title'**
-  String get chapitreFormTitreLabel;
-
-  /// No description provided for @chapitreFormTitreHint.
-  ///
-  /// In en, this message translates to:
-  /// **'E.g. Fractions and decimals'**
-  String get chapitreFormTitreHint;
-
-  /// No description provided for @chapitreFormTitreRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'The chapter title is required.'**
-  String get chapitreFormTitreRequired;
-
-  /// No description provided for @chapitreFormTitreTooShort.
-  ///
-  /// In en, this message translates to:
-  /// **'At least 3 characters.'**
-  String get chapitreFormTitreTooShort;
-
-  /// No description provided for @chapitreFormResumeLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Summary'**
-  String get chapitreFormResumeLabel;
-
-  /// No description provided for @chapitreFormResumeHint.
-  ///
-  /// In en, this message translates to:
-  /// **'What the chapter covers, in a sentence or two'**
-  String get chapitreFormResumeHint;
 
   /// No description provided for @chapitreFormObjectifsLabel.
   ///
@@ -25442,125 +25106,11 @@ abstract class AppLocalizations {
   /// **'{type} · {detail}'**
   String ressourceDetail(String type, String detail);
 
-  /// No description provided for @chapitreFormStatutLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Progress status'**
-  String get chapitreFormStatutLabel;
-
-  /// No description provided for @chapitreFormSousPeriodeLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Term'**
-  String get chapitreFormSousPeriodeLabel;
-
-  /// No description provided for @chapitreFormSousPeriodeNone.
-  ///
-  /// In en, this message translates to:
-  /// **'No term'**
-  String get chapitreFormSousPeriodeNone;
-
-  /// No description provided for @chapitreFormSeancesLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Planned sessions'**
-  String get chapitreFormSeancesLabel;
-
-  /// No description provided for @chapitreFormSeancesInvalid.
-  ///
-  /// In en, this message translates to:
-  /// **'Invalid number.'**
-  String get chapitreFormSeancesInvalid;
-
-  /// No description provided for @chapitreFormRequiredLegend.
-  ///
-  /// In en, this message translates to:
-  /// **'Required field — the rest can be completed later.'**
-  String get chapitreFormRequiredLegend;
-
-  /// No description provided for @chapitreFormCreate.
-  ///
-  /// In en, this message translates to:
-  /// **'Create the chapter'**
-  String get chapitreFormCreate;
-
-  /// No description provided for @chapitreFormSave.
-  ///
-  /// In en, this message translates to:
-  /// **'Save'**
-  String get chapitreFormSave;
-
-  /// No description provided for @programmeChapitreCreated.
-  ///
-  /// In en, this message translates to:
-  /// **'Chapter “{titre}” created'**
-  String programmeChapitreCreated(String titre);
-
-  /// No description provided for @programmeChapitreUpdated.
-  ///
-  /// In en, this message translates to:
-  /// **'Chapter “{titre}” updated'**
-  String programmeChapitreUpdated(String titre);
-
-  /// No description provided for @ressourceKeepFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'A resource could not be kept on this device.'**
-  String get ressourceKeepFailed;
-
-  /// No description provided for @chapitreDetailEyebrow.
-  ///
-  /// In en, this message translates to:
-  /// **'Chapter'**
-  String get chapitreDetailEyebrow;
-
-  /// No description provided for @chapitreChipObjectifs.
-  ///
-  /// In en, this message translates to:
-  /// **'{done}/{total} objectives met'**
-  String chapitreChipObjectifs(int done, int total);
-
-  /// No description provided for @chapitreQuickStatut.
-  ///
-  /// In en, this message translates to:
-  /// **'Mark “{label}”'**
-  String chapitreQuickStatut(String label);
-
-  /// No description provided for @chapitreSectionObjectifs.
-  ///
-  /// In en, this message translates to:
-  /// **'Objectives'**
-  String get chapitreSectionObjectifs;
-
-  /// No description provided for @chapitreSectionStrategies.
-  ///
-  /// In en, this message translates to:
-  /// **'Teaching strategies'**
-  String get chapitreSectionStrategies;
-
-  /// No description provided for @chapitreSectionNotes.
-  ///
-  /// In en, this message translates to:
-  /// **'Session notes'**
-  String get chapitreSectionNotes;
-
   /// No description provided for @chapitreSectionRessources.
   ///
   /// In en, this message translates to:
   /// **'Resources'**
   String get chapitreSectionRessources;
-
-  /// No description provided for @chapitreSectionEvaluations.
-  ///
-  /// In en, this message translates to:
-  /// **'Linked assessments'**
-  String get chapitreSectionEvaluations;
-
-  /// No description provided for @chapitreObjectifsEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No objective yet — add some through “Edit”.'**
-  String get chapitreObjectifsEmpty;
 
   /// No description provided for @chapitreStrategiesEmpty.
   ///
@@ -25598,35 +25148,17 @@ abstract class AppLocalizations {
   /// **'Class observation, reminder, point to revisit…'**
   String get chapitreNoteHint;
 
-  /// No description provided for @chapitreNoteDate.
-  ///
-  /// In en, this message translates to:
-  /// **'{date}'**
-  String chapitreNoteDate(DateTime date);
-
   /// No description provided for @chapitreNoteDelete.
   ///
   /// In en, this message translates to:
   /// **'Delete the note'**
   String get chapitreNoteDelete;
 
-  /// No description provided for @chapitreNoteAdded.
-  ///
-  /// In en, this message translates to:
-  /// **'Session note added'**
-  String get chapitreNoteAdded;
-
   /// No description provided for @chapitreNoteDeleted.
   ///
   /// In en, this message translates to:
   /// **'Note deleted'**
   String get chapitreNoteDeleted;
-
-  /// No description provided for @chapitreNoteUndo.
-  ///
-  /// In en, this message translates to:
-  /// **'Undo'**
-  String get chapitreNoteUndo;
 
   /// No description provided for @chapitreRessourceOpen.
   ///
@@ -25646,60 +25178,6 @@ abstract class AppLocalizations {
   /// **'The file could not be opened. Check the connection, then try again.'**
   String get chapitreRessourceUnavailable;
 
-  /// No description provided for @chapitreEvaluationLine.
-  ///
-  /// In en, this message translates to:
-  /// **'{date} · /{max} pts'**
-  String chapitreEvaluationLine(DateTime date, String max);
-
-  /// No description provided for @chapitreBlankTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Chapter not filled in'**
-  String get chapitreBlankTitle;
-
-  /// No description provided for @chapitreBlankMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'This chapter has no objective, note or resource. Complete it to keep a record from one year to the next.'**
-  String get chapitreBlankMessage;
-
-  /// No description provided for @chapitreBlankAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Complete the chapter'**
-  String get chapitreBlankAction;
-
-  /// No description provided for @chapitreErrorTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Chapter unavailable'**
-  String get chapitreErrorTitle;
-
-  /// No description provided for @chapitreErrorMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'This chapter could not be read on this device. It may have been deleted.'**
-  String get chapitreErrorMessage;
-
-  /// No description provided for @chapitreLoadingA11yLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading the chapter'**
-  String get chapitreLoadingA11yLabel;
-
-  /// No description provided for @chapitreAwaitingDownloadHint.
-  ///
-  /// In en, this message translates to:
-  /// **'This chapter is downloading; it can be edited once synced.'**
-  String get chapitreAwaitingDownloadHint;
-
-  /// No description provided for @chapitreContenuSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Content saved'**
-  String get chapitreContenuSaved;
-
   /// No description provided for @chapitreSectionContenu.
   ///
   /// In en, this message translates to:
@@ -25717,18 +25195,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done'**
   String get contenuDone;
-
-  /// No description provided for @contenuEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'Write the chapter content: sections, key notions, takeaways, examples.'**
-  String get contenuEmpty;
-
-  /// No description provided for @contenuStart.
-  ///
-  /// In en, this message translates to:
-  /// **'Write the content'**
-  String get contenuStart;
 
   /// No description provided for @contenuAddBloc.
   ///
@@ -25765,24 +25231,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Example'**
   String get blocTypeExemple;
-
-  /// No description provided for @blocLabelTitre.
-  ///
-  /// In en, this message translates to:
-  /// **'Section heading'**
-  String get blocLabelTitre;
-
-  /// No description provided for @blocLabelListe.
-  ///
-  /// In en, this message translates to:
-  /// **'Bulleted list'**
-  String get blocLabelListe;
-
-  /// No description provided for @blocLabelExemple.
-  ///
-  /// In en, this message translates to:
-  /// **'Example / exercise'**
-  String get blocLabelExemple;
 
   /// No description provided for @blocHintTitre.
   ///
@@ -77828,7 +77276,7 @@ abstract class AppLocalizations {
   /// No description provided for @mcrPendingNote.
   ///
   /// In en, this message translates to:
-  /// **'This chapter is waiting for the network. It can be opened once sent.'**
+  /// **'This chapter is waiting for the network to be sent.'**
   String get mcrPendingNote;
 
   /// No description provided for @mcrRefused.
@@ -77914,6 +77362,510 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Lesson finished with this session'**
   String get crsJnLessonDoneHere;
+
+  /// No description provided for @crsChPartLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons'**
+  String get crsChPartLessons;
+
+  /// No description provided for @crsChPartTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Class progress'**
+  String get crsChPartTracking;
+
+  /// No description provided for @crsChPartTrackingShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get crsChPartTrackingShort;
+
+  /// No description provided for @crsChPartPreparation.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparation'**
+  String get crsChPartPreparation;
+
+  /// No description provided for @crsChParts.
+  ///
+  /// In en, this message translates to:
+  /// **'Part of the chapter to show'**
+  String get crsChParts;
+
+  /// No description provided for @crsChCodes.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} to {last}'**
+  String crsChCodes(String first, String last);
+
+  /// No description provided for @crsChPrepare.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare'**
+  String get crsChPrepare;
+
+  /// No description provided for @crsChPrepareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare the chapter'**
+  String get crsChPrepareTitle;
+
+  /// No description provided for @crsChGoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter not found'**
+  String get crsChGoneTitle;
+
+  /// No description provided for @crsChGoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'It is no longer in this course, or has not reached this tablet yet.'**
+  String get crsChGoneHint;
+
+  /// No description provided for @crsChGoneBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the course'**
+  String get crsChGoneBack;
+
+  /// No description provided for @crsChNoLessonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No lessons'**
+  String get crsChNoLessonTitle;
+
+  /// No description provided for @crsChNoLessonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add this chapter’s lessons with “Prepare”.'**
+  String get crsChNoLessonHint;
+
+  /// No description provided for @crsChNoLessonSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'The school has not given this chapter any lessons yet.'**
+  String get crsChNoLessonSchool;
+
+  /// No description provided for @crsChLessonOfficial.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson {rank}, {code} of the official syllabus'**
+  String crsChLessonOfficial(int rank, String code);
+
+  /// No description provided for @crsChDoneOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Done on {date}'**
+  String crsChDoneOn(String date);
+
+  /// No description provided for @crsChJournal.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a session in my journal'**
+  String get crsChJournal;
+
+  /// No description provided for @crsChSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get crsChSkip;
+
+  /// No description provided for @crsChPutBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Put back'**
+  String get crsChPutBack;
+
+  /// No description provided for @crsChRedo.
+  ///
+  /// In en, this message translates to:
+  /// **'The school office asks you to teach this lesson in {className}.'**
+  String crsChRedo(String className);
+
+  /// No description provided for @crsChRedoMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The school office asks you to teach this lesson in {className}: {message}'**
+  String crsChRedoMessage(String className, String message);
+
+  /// No description provided for @crsChRedoOk.
+  ///
+  /// In en, this message translates to:
+  /// **'OK, I will teach it'**
+  String get crsChRedoOk;
+
+  /// No description provided for @crsChSections.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} section} other{{count} sections}}'**
+  String crsChSections(int count);
+
+  /// No description provided for @crsChNoSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Written'**
+  String get crsChNoSection;
+
+  /// No description provided for @crsChNotWritten.
+  ///
+  /// In en, this message translates to:
+  /// **'Not written yet'**
+  String get crsChNotWritten;
+
+  /// No description provided for @crsChNotWrittenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This lesson is not written yet. You can write your own: it will serve all your classes at this level.'**
+  String get crsChNotWrittenHint;
+
+  /// No description provided for @crsChFromPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from an outline'**
+  String get crsChFromPlan;
+
+  /// No description provided for @crsChFromPlanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Situation, knowledge, steps, exercises'**
+  String get crsChFromPlanHint;
+
+  /// No description provided for @crsChFromBlank.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from a blank page'**
+  String get crsChFromBlank;
+
+  /// No description provided for @crsChFromBlankHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You choose your sections'**
+  String get crsChFromBlankHint;
+
+  /// No description provided for @crsChPlanSituation.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening situation'**
+  String get crsChPlanSituation;
+
+  /// No description provided for @crsChPlanKnowledge.
+  ///
+  /// In en, this message translates to:
+  /// **'What to know'**
+  String get crsChPlanKnowledge;
+
+  /// No description provided for @crsChPlanSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps in class'**
+  String get crsChPlanSteps;
+
+  /// No description provided for @crsChPlanExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercises'**
+  String get crsChPlanExercises;
+
+  /// No description provided for @crsChBlockSituation.
+  ///
+  /// In en, this message translates to:
+  /// **'Situation'**
+  String get crsChBlockSituation;
+
+  /// No description provided for @crsChBlockExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise'**
+  String get crsChBlockExercise;
+
+  /// No description provided for @crsChExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise {rank}'**
+  String crsChExercise(int rank);
+
+  /// No description provided for @crsChAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer'**
+  String get crsChAnswer;
+
+  /// No description provided for @crsChAnswerField.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer, for you only'**
+  String get crsChAnswerField;
+
+  /// No description provided for @crsChAnswerShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the answer'**
+  String get crsChAnswerShow;
+
+  /// No description provided for @crsChAnswerHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide the answer'**
+  String get crsChAnswerHide;
+
+  /// No description provided for @crsChHintSituation.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the situation that opens the lesson.'**
+  String get crsChHintSituation;
+
+  /// No description provided for @crsChHintExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the exercise.'**
+  String get crsChHintExercise;
+
+  /// No description provided for @crsChFraction.
+  ///
+  /// In en, this message translates to:
+  /// **'{numerator} over {denominator}'**
+  String crsChFraction(String numerator, String denominator);
+
+  /// No description provided for @crsChFractionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For a fraction, write [[1/2]].'**
+  String get crsChFractionHint;
+
+  /// No description provided for @crsChBlockRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Block deleted'**
+  String get crsChBlockRemoved;
+
+  /// No description provided for @crsChSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved after each pause'**
+  String get crsChSaving;
+
+  /// No description provided for @crsChSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on the tablet'**
+  String get crsChSaved;
+
+  /// No description provided for @crsChItemTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'A list has at most {items} lines of {max} characters.'**
+  String crsChItemTooLong(int items, int max);
+
+  /// No description provided for @crsChDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons taught'**
+  String get crsChDoneTitle;
+
+  /// No description provided for @crsChDoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated by your journal'**
+  String get crsChDoneHint;
+
+  /// No description provided for @crsChGoalsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals reached'**
+  String get crsChGoalsTitle;
+
+  /// No description provided for @crsChGoalsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick when the class masters the goal'**
+  String get crsChGoalsHint;
+
+  /// No description provided for @crsChGoalsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No goals. Add them with “Prepare”.'**
+  String get crsChGoalsNone;
+
+  /// No description provided for @crsChGoalIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{goal}, {className}'**
+  String crsChGoalIn(String goal, String className);
+
+  /// No description provided for @crsChHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Here'**
+  String get crsChHere;
+
+  /// No description provided for @crsChColLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson'**
+  String get crsChColLesson;
+
+  /// No description provided for @crsChColGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal'**
+  String get crsChColGoal;
+
+  /// No description provided for @crsChEvaluationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Assessments on this chapter'**
+  String get crsChEvaluationsTitle;
+
+  /// No description provided for @crsChEvaluationsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Marks and dates specific to each class'**
+  String get crsChEvaluationsHint;
+
+  /// No description provided for @crsChEvaluationLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{type}, {date}'**
+  String crsChEvaluationLine(String type, String date);
+
+  /// No description provided for @crsChStrategies.
+  ///
+  /// In en, this message translates to:
+  /// **'Strategies'**
+  String get crsChStrategies;
+
+  /// No description provided for @crsChNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'My notes'**
+  String get crsChNotes;
+
+  /// No description provided for @crsChNotesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you can see them'**
+  String get crsChNotesHint;
+
+  /// No description provided for @crsChOfficialNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This chapter follows the official syllabus. The school sets its place and its period: {period}.'**
+  String crsChOfficialNote(String period);
+
+  /// No description provided for @crsChDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the chapter'**
+  String get crsChDelete;
+
+  /// No description provided for @crsChDeleteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The chapter, its lessons and what you prepared leave all your classes.'**
+  String get crsChDeleteHint;
+
+  /// No description provided for @crsChSkipTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip this lesson'**
+  String get crsChSkipTitle;
+
+  /// No description provided for @crsChSkipClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'For which classes?'**
+  String get crsChSkipClasses;
+
+  /// No description provided for @crsChSkipReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get crsChSkipReason;
+
+  /// No description provided for @crsChSkipNoTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough time'**
+  String get crsChSkipNoTime;
+
+  /// No description provided for @crsChSkipSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Already taught last year'**
+  String get crsChSkipSeen;
+
+  /// No description provided for @crsChSkipNoMaterial.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing material'**
+  String get crsChSkipNoMaterial;
+
+  /// No description provided for @crsChSkipNextYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Postponed to next year'**
+  String get crsChSkipNextYear;
+
+  /// No description provided for @crsChSkipOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reason'**
+  String get crsChSkipOwn;
+
+  /// No description provided for @crsChSkipOwnHint.
+  ///
+  /// In en, this message translates to:
+  /// **'E.g. The class lost two weeks'**
+  String get crsChSkipOwnHint;
+
+  /// No description provided for @crsChSkipNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The lesson stays in the syllabus. The school office will see the reason.'**
+  String get crsChSkipNote;
+
+  /// No description provided for @crsChSkipNoClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one class.'**
+  String get crsChSkipNoClass;
+
+  /// No description provided for @crsChSkipNoReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Give a reason.'**
+  String get crsChSkipNoReason;
+
+  /// No description provided for @crsChConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get crsChConfirm;
+
+  /// No description provided for @crsChSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson skipped in {classes}'**
+  String crsChSkipped(String classes);
+
+  /// No description provided for @crsChRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson put back in {classes}'**
+  String crsChRestored(String classes);
+
+  /// No description provided for @crsChSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was saved on the tablet. Try again.'**
+  String get crsChSaveFailed;
+
+  /// No description provided for @crsChRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'The school could not receive one of your changes to this chapter. Please redo it.'**
+  String get crsChRefused;
 }
 
 class _AppLocalizationsDelegate

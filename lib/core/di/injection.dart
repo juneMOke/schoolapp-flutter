@@ -77,8 +77,6 @@ import 'package:school_app_flutter/features/academics/data/repositories/offline/
 import 'package:school_app_flutter/features/academics/domain/repositories/course_repository.dart';
 import 'package:school_app_flutter/features/academics/domain/repositories/notation_repository.dart';
 import 'package:school_app_flutter/features/academics/domain/usecases/create_evaluation_usecase.dart';
-import 'package:school_app_flutter/features/academics/domain/usecases/get_cours_notation_detail_usecase.dart';
-import 'package:school_app_flutter/features/academics/domain/usecases/get_my_courses_usecase.dart';
 import 'package:school_app_flutter/features/academics/domain/usecases/get_notes_eleves_usecase.dart';
 import 'package:school_app_flutter/features/academics/domain/usecases/saisir_note_usecase.dart';
 import 'package:school_app_flutter/features/academics/domain/repositories/evaluation_sujet_repository.dart';
@@ -93,10 +91,6 @@ import 'package:school_app_flutter/features/academics/domain/usecases/sujet/publ
 import 'package:school_app_flutter/features/academics/domain/repositories/evaluation_copie_repository.dart';
 import 'package:school_app_flutter/features/academics/domain/usecases/sujet/get_copie_log_usecase.dart';
 import 'package:school_app_flutter/features/academics/domain/usecases/sujet/log_copie_diffusion_usecase.dart';
-import 'package:school_app_flutter/features/academics/presentation/bloc/cours_notation_bloc.dart';
-import 'package:school_app_flutter/features/academics/presentation/bloc/course_bloc.dart';
-import 'package:school_app_flutter/features/academics/presentation/bloc/create_evaluation_bloc.dart';
-import 'package:school_app_flutter/features/academics/presentation/bloc/evaluation_notes_bloc.dart';
 import 'package:school_app_flutter/features/academics/presentation/bloc/saisie_notes_bloc.dart';
 import 'package:school_app_flutter/features/bulletins/data/bulletins_api.dart';
 import 'package:school_app_flutter/features/bulletins/data/bulletins_repository_impl.dart';
@@ -1291,32 +1285,8 @@ Future<void> configureDependencies({
     () => getIt<CourseOfflineRepositoryImpl>(),
   );
 
-  getIt.registerFactory<GetMyCoursesUseCase>(
-    () => GetMyCoursesUseCase(getIt<CourseRepository>()),
-  );
-
-  getIt.registerFactory<GetCoursNotationDetailUseCase>(
-    () => GetCoursNotationDetailUseCase(getIt<CourseRepository>()),
-  );
-
   getIt.registerFactory<CreateEvaluationUseCase>(
     () => CreateEvaluationUseCase(getIt<CourseRepository>()),
-  );
-
-  getIt.registerFactory<CourseBloc>(
-    () => CourseBloc(getMyCoursesUseCase: getIt<GetMyCoursesUseCase>()),
-  );
-
-  getIt.registerFactory<CoursNotationBloc>(
-    () => CoursNotationBloc(
-      getCoursNotationDetailUseCase: getIt<GetCoursNotationDetailUseCase>(),
-    ),
-  );
-
-  getIt.registerFactory<CreateEvaluationBloc>(
-    () => CreateEvaluationBloc(
-      createEvaluationUseCase: getIt<CreateEvaluationUseCase>(),
-    ),
   );
 
   // ── Academics — Notation : saisie des notes (grille + saisie par élève) ─────
@@ -1340,15 +1310,6 @@ Future<void> configureDependencies({
     () => SaisieNotesBloc(
       getNotesElevesUseCase: getIt<GetNotesElevesUseCase>(),
       saisirNoteUseCase: getIt<SaisirNoteUseCase>(),
-    ),
-  );
-
-  // ── Academics — Notation : consultation des notes par élève (lecture seule) ─
-  // Réutilise GetNotesElevesUseCase (même endpoint que la grille de saisie) ;
-  // l'en-tête Evaluation est fourni par l'écran appelant, pas rechargé ici.
-  getIt.registerFactory<EvaluationNotesBloc>(
-    () => EvaluationNotesBloc(
-      getNotesElevesUseCase: getIt<GetNotesElevesUseCase>(),
     ),
   );
 

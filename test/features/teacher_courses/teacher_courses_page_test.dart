@@ -303,7 +303,7 @@ void main() {
     await close(tester);
   });
 
-  testWidgets('un chapitre pas encore envoyé ne s\'ouvre pas', (tester) async {
+  testWidgets('un chapitre pas encore envoyé s\'ouvre', (tester) async {
     await show(
       tester,
       of([
@@ -313,8 +313,7 @@ void main() {
     await tap(tester, find.byTooltip('Voir Statistique'));
     expect(find.textContaining('attend le réseau'), findsOneWidget);
     await tap(tester, find.text('Ouvrir le chapitre'));
-    expect(find.text('Ouvrir le chapitre'), findsOneWidget);
-    expect(find.text('Corriger'), findsNothing);
+    verify(() => cubit.openChapter('maths', 'c6')).called(1);
     await close(tester);
   });
 

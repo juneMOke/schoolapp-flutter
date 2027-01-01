@@ -96,7 +96,7 @@ void main() {
         dao: dao,
         currentUser: user,
         now: () => 5000,
-      ).dispatch(await entry(TeacherChapterOutbox.preparationEntry(id)));
+      ).dispatch(await entry(TeacherChapterOutbox.preparationEntry(id, 'u1')));
 
   void accept(Map<String, String> chapters, {String title = 'Révisions'}) =>
       when(() => api.saveChapter(any())).thenAnswer(

@@ -12,11 +12,13 @@ import 'package:school_app_flutter/core/offline/outbox_sync_handler.dart';
 import 'package:school_app_flutter/core/offline/sync_engine.dart'
     show Clock, systemClock;
 import 'package:school_app_flutter/features/course_programme/data/sync/programme_push_failure.dart';
+import 'package:school_app_flutter/features/teacher_courses/data/local/lesson_gesture_outbox.dart';
 import 'package:school_app_flutter/features/teacher_courses/data/local/teacher_chapter_dao.dart';
 import 'package:school_app_flutter/features/teacher_courses/data/local/teacher_chapter_outbox.dart';
+import 'package:school_app_flutter/features/teacher_courses/data/local/teacher_lesson_dao.dart';
 import 'package:school_app_flutter/features/teacher_courses/data/sync/teacher_programme_sync_api.dart';
 
-/// Le déroulé commun des deux envois. L'auteur du geste est le compte
+/// Le déroulé commun des envois. L'auteur du geste est le compte
 /// connecté : le moteur ne pousse jamais celui d'un autre.
 abstract class _TeacherChapterHandler<P>
     implements OutboxWriteAccess, OutboxSyncHandler {
@@ -100,6 +102,11 @@ class TeacherChapterOutboxHandler
     TeacherChapterPayload payload,
     OutboxEntry entry,
   ) async {
+    if (payload.isDeletion) {
+      await api.deleteChapter(payload.id, authorId: outboxAuthorOf(entry));
+      await dao.applyDeletionAck(payload.id, uid: uid);
+      return const OutboxDispatchResult.acked();
+    }
     await dao.applyChapterAck(
       await api.saveChapter(withOutboxAuthor(payload.body, entry)),
       uid: uid,
@@ -115,6 +122,19 @@ class TeacherChapterOutboxHandler
     OutboxEntry entry,
     ProgrammePushFailure failure,
   ) async {
+    if (payload.isDeletion) {
+      if (failure.isGoneForDelete) {
+        await dao.applyDeletionAck(payload.id, uid: uid);
+        return const OutboxDispatchResult.acked();
+      }
+      await dao.restoreDeleted(
+        payload.id,
+        uid: uid,
+        code: failure.storedCode,
+        nowMs: now(),
+      );
+      return OutboxDispatchResult.failed(failure.reason);
+    }
     final marked = await dao.markChapterRejected(
       payload.id,
       uid: uid,
@@ -183,6 +203,77 @@ class PreparationOutboxHandler
       payload.chapterId,
       uid: uid,
       sentClientUpdatedAt: payload.clientUpdatedAt,
+      code: failure.storedCode,
+      nowMs: now(),
+    );
+    return await dao.entryReplaced(entry.id, entry.createdAt)
+        ? OutboxDispatchResult.retry(failure.reason)
+        : OutboxDispatchResult.failed(failure.reason);
+  }
+}
+
+/// Un geste sur une leçon ou un objectif : il attend que le serveur connaisse
+/// le chapitre, puis pose son état entier.
+class LessonGestureOutboxHandler
+    extends _TeacherChapterHandler<LessonGesturePayload> {
+  final LessonGesture gesture;
+  final TeacherLessonDao lessons;
+
+  const LessonGestureOutboxHandler(
+    this.gesture, {
+    required this.lessons,
+    required super.api,
+    required super.dao,
+    required super.currentUser,
+    super.now,
+  });
+
+  @override
+  String get aggregateType => gesture.type;
+
+  @override
+  LessonGesturePayload? parse(Object? json) =>
+      LessonGesturePayload.tryParse(json);
+
+  @override
+  Future<OutboxDispatchResult> send(
+    LessonGesturePayload payload,
+    OutboxEntry entry,
+  ) async {
+    switch (await dao.isKnown(payload.chapterId, uid: uid)) {
+      case null:
+        return const OutboxDispatchResult.acked();
+      case false:
+        return const OutboxDispatchResult.blocked('Chapitre pas encore accusé');
+      case true:
+        final ack = await api.put(
+          '${gesture.endpoint}/${payload.target}',
+          withOutboxAuthor(payload.body, entry),
+        );
+        await lessons.applyAck(
+          gesture,
+          payload,
+          uid: uid,
+          kept: ack[gesture.ackKey],
+          nowMs: now(),
+        );
+        return const OutboxDispatchResult.acked();
+    }
+  }
+
+  @override
+  Future<OutboxDispatchResult> refused(
+    LessonGesturePayload payload,
+    OutboxEntry entry,
+    ProgrammePushFailure failure,
+  ) async {
+    if (failure.awaitsChapitre || failure.awaitsLecon) {
+      return OutboxDispatchResult.blocked(failure.reason);
+    }
+    await lessons.markRejected(
+      gesture,
+      payload,
+      uid: uid,
       code: failure.storedCode,
       nowMs: now(),
     );
