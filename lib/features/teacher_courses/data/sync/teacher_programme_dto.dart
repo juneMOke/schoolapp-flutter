@@ -212,6 +212,60 @@ class LeconSuiviPageDto extends ParsedKeysetPage<LeconSuiviDto> {
   }
 }
 
+/// Un objectif coché (ou décoché) pour un cours ; [chapitreId] est le chapitre
+/// commun.
+class ObjectifAtteintDto {
+  final String id;
+  final String coursId;
+  final String chapitreId;
+  final String objectifId;
+  final bool atteint;
+  final String? clientUpdatedAt;
+  final String? serverUpdatedAt;
+
+  const ObjectifAtteintDto({
+    required this.id,
+    required this.coursId,
+    required this.chapitreId,
+    required this.objectifId,
+    required this.atteint,
+    required this.clientUpdatedAt,
+    required this.serverUpdatedAt,
+  });
+
+  static ObjectifAtteintDto? tryParse(Object? raw) {
+    if (raw is! Map) return null;
+    final id = raw.text('id');
+    final coursId = raw.text('coursId');
+    final chapitreId = raw.text('chapitreId');
+    final objectifId = raw.text('objectifId');
+    if (id == null ||
+        coursId == null ||
+        chapitreId == null ||
+        objectifId == null) {
+      return null;
+    }
+    return ObjectifAtteintDto(
+      id: id,
+      coursId: coursId,
+      chapitreId: chapitreId,
+      objectifId: objectifId,
+      atteint: raw.flag('atteint') ?? false,
+      clientUpdatedAt: raw.instant('clientUpdatedAt'),
+      serverUpdatedAt: raw.instant('serverUpdatedAt'),
+    );
+  }
+}
+
+class ObjectifAtteintPageDto extends ParsedKeysetPage<ObjectifAtteintDto> {
+  const ObjectifAtteintPageDto({required super.items, required super.page});
+
+  factory ObjectifAtteintPageDto.fromJson(Map<String, dynamic> json) {
+    final parsed = ParsedKeysetPage.fromJson(json, ObjectifAtteintDto.tryParse);
+    return ObjectifAtteintPageDto(items: parsed.items, page: parsed.page);
+  }
+}
+
 /// La préparation d'un chapitre commun.
 class PreparationDto {
   final String chapitreId;

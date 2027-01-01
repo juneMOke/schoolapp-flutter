@@ -150,6 +150,7 @@ List<TableSchema> buildOfflineSchema() => [
   ...studentPhotoTables, // Photo de l'élève — miroir du flux et geste en attente
   ...courseProgrammeTables, // Cours ▸ Mes cours — le programme (chapitres)
   ...teacherProgrammeTables, // Cours ▸ Mes cours v2 — programmes, leçons, suivi
+  ...reachedGoalTables, // Cours ▸ Chapitre v2 — objectifs atteints par classe
   ...enrollmentSuspensionTables, // Inscriptions — désactivation d'élèves
   ...classJournalTables, // Cours ▸ Mon journal — le journal de classe
   ...boutiqueDashboardCacheTables, // Boutique — photo hors ligne du tableau de bord

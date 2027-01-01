@@ -445,6 +445,9 @@ Future<void> migrateTenantDatabase(
   if (upTo(223)) {
     await _teacherProgrammes(db);
   }
+  if (upTo(224)) {
+    await _createTables(db, reachedGoalTables);
+  }
 }
 
 /// v219 — Cours v2 : brouillon, annonce et fiche modifiable d'une évaluation,

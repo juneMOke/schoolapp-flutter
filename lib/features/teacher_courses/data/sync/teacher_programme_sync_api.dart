@@ -39,6 +39,16 @@ class TeacherProgrammeSyncApi {
     'limit': limit,
   });
 
+  Future<ObjectifAtteintPageDto> pullAtteints(
+    String coursId,
+    String? cursor,
+    int limit,
+  ) => _page(
+    AppConstants.syncObjectifsAtteintsEndpoint,
+    ObjectifAtteintPageDto.fromJson,
+    {'coursId': coursId, 'cursor': ?cursor, 'limit': limit},
+  );
+
   Future<PreparationPageDto> pullPreparations(String? cursor, int limit) =>
       _page(
         AppConstants.syncPreparationsEndpoint,
@@ -74,6 +84,27 @@ class TeacherProgrammeSyncApi {
       options: Options(extra: _extras),
     );
     return PreparationDto.tryParse(response.data?['preparation']);
+  }
+
+  /// Supprime un chapitre de l'enseignant (204, rejouable).
+  Future<void> deleteChapter(String chapterId, {String? authorId}) =>
+      _dio.delete<void>(
+        '${AppConstants.syncProgrammeChapitresEndpoint}/$chapterId',
+        queryParameters: {'authorId': ?authorId},
+        options: Options(extra: _extras),
+      );
+
+  /// Pose l'état entier d'un objet à [path] ; rend l'accusé du serveur.
+  Future<Map<String, dynamic>> put(
+    String path,
+    Map<String, Object?> body,
+  ) async {
+    final response = await _dio.put<Map<String, dynamic>>(
+      path,
+      data: body,
+      options: Options(extra: _extras),
+    );
+    return response.data ?? const {};
   }
 
   Future<T> _page<T>(

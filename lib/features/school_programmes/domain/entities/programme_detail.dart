@@ -60,10 +60,13 @@ class LessonState extends Equatable {
   /// Pourquoi l'enseignant l'a laissée de côté.
   final String? reason;
 
-  const LessonState(this.progress, {this.reason});
+  /// Le jour de la séance qui l'a terminée ; nul si on ne le connaît pas.
+  final DateTime? doneOn;
+
+  const LessonState(this.progress, {this.reason, this.doneOn});
 
   @override
-  List<Object?> get props => [progress, reason];
+  List<Object?> get props => [progress, reason, doneOn];
 }
 
 class ProgrammeLesson extends Equatable {

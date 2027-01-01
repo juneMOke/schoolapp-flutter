@@ -29,7 +29,8 @@ class TeacherCoursesReader {
   /// Le flux du journal, nommé ici pour ne pas dépendre de son module.
   static const _journalResource = 'academics_journal';
 
-  Future<TeacherCourses> read({required DateTime today}) async {
+  /// [only] : ce cours seulement.
+  Future<TeacherCourses> read({required DateTime today, String? only}) async {
     final owner = ownerKey(_uid());
     final classes = await _classes(owner);
     final programmes = await _db.query(
@@ -61,15 +62,16 @@ class TeacherCoursesReader {
     final followed = await _followedCourses();
     final courses = [
       for (final p in programmes)
-        ?await _course(
-          p,
-          owner: owner,
-          today: today,
-          classes: classes,
-          tones: tones,
-          ready: ready,
-          followed: followed,
-        ),
+        if (only == null || p['id'] == only)
+          ?await _course(
+            p,
+            owner: owner,
+            today: today,
+            classes: classes,
+            tones: tones,
+            ready: ready,
+            followed: followed,
+          ),
     ];
     int rankOf(TeacherCourse c) =>
         c.programme.classes.map(c.toneOf).reduce((a, b) => a < b ? a : b);
@@ -571,7 +573,10 @@ class _Chapter {
     _RoomProgress room,
     List<_Mark> marks,
   ) => switch (room.calculated.lessons[lessonId]!.state) {
-    calc.LessonState.done => const LessonState(LessonProgress.done),
+    calc.LessonState.done => LessonState(
+      LessonProgress.done,
+      doneOn: room.calculated.lessons[lessonId]!.doneOn,
+    ),
     calc.LessonState.ongoing => const LessonState(LessonProgress.ongoing),
     calc.LessonState.upcoming => const LessonState(LessonProgress.coming),
     calc.LessonState.skipped => LessonState(

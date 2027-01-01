@@ -288,17 +288,14 @@ void main() {
   group('le registre lui-même', () {
     // Le compte fige la surface : un flux ajouté sans arête déclarée fait
     // rougir ici, ce qui force à trancher sa place plutôt qu'à la subir.
-    test(
-      'soixante-quatre handlers, aucune ressource enregistrée deux fois',
-      () {
-        expect(coordinator.registered, hasLength(64));
-        expect(
-          order().toSet(),
-          hasLength(64),
-          reason: 'Doublon de ressource : ${order()}',
-        );
-      },
-    );
+    test('soixante-cinq handlers, aucune ressource enregistrée deux fois', () {
+      expect(coordinator.registered, hasLength(65));
+      expect(
+        order().toSet(),
+        hasLength(65),
+        reason: 'Doublon de ressource : ${order()}',
+      );
+    });
 
     // CORRECTIF A — le socle est une exception au filtre de permission, donc
     // une porte ouverte. Un second porteur du drapeau doit être une décision,
@@ -329,7 +326,7 @@ void main() {
     // assertion, le test ci-dessus passerait aussi si le drapeau avait disparu
     // du contrat et rendait `false` partout.
     test(
-      'les soixante-deux autres flux déclarent tous une exigence de lecture',
+      'les soixante-trois autres flux déclarent tous une exigence de lecture',
       () {
         final sansExigence = coordinator.registered
             .where((h) => !h.isBaseline && h.requiredPermissions.isEmpty)
@@ -341,7 +338,7 @@ void main() {
         expect(sansExigence, isEmpty);
         expect(
           coordinator.registered.where((h) => !h.isBaseline),
-          hasLength(62),
+          hasLength(63),
         );
       },
     );
@@ -370,7 +367,7 @@ void main() {
   // handlers, tous les tests ci-dessus deviendraient verts par vacuité pour les
   // arêtes qu'ils ne trouveraient plus. On vérifie donc que les
   // ressources attendues sont là, nommément.
-  test('les soixante-quatre ressources attendues sont toutes enregistrées', () {
+  test('les soixante-cinq ressources attendues sont toutes enregistrées', () {
     expect(order().toSet(), {
       kTombstonesResource,
       kStudentDocumentsResource,
@@ -403,6 +400,7 @@ void main() {
       kPreparationsResource,
       kLeconVersionsResource,
       kLeconSuivisResourcePrefix,
+      kObjectifsAtteintsResourcePrefix,
       kEditiqueDocumentsResource,
       kBoutiqueSalesResource,
       kBoutiqueStockLevelsResource,

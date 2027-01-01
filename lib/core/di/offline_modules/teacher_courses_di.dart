@@ -19,7 +19,10 @@ import 'package:school_app_flutter/features/course_programme/data/local/programm
 import 'package:school_app_flutter/features/course_programme/domain/repositories/chapitre_children_repository.dart';
 import 'package:school_app_flutter/features/schedule/domain/repositories/schedule_repository.dart';
 import 'package:school_app_flutter/features/school_calendar/data/local/school_closed_day_reader.dart';
+import 'package:school_app_flutter/features/teacher_courses/data/local/chapter_sheet_reader.dart';
+import 'package:school_app_flutter/features/teacher_courses/data/local/lesson_gesture_outbox.dart';
 import 'package:school_app_flutter/features/teacher_courses/data/local/teacher_chapter_dao.dart';
+import 'package:school_app_flutter/features/teacher_courses/data/local/teacher_lesson_dao.dart';
 import 'package:school_app_flutter/features/teacher_courses/data/local/teacher_courses_reader.dart';
 import 'package:school_app_flutter/features/teacher_courses/data/repositories/teacher_courses_repository_impl.dart';
 import 'package:school_app_flutter/features/teacher_courses/data/sync/teacher_chapter_outbox_handlers.dart';
@@ -49,6 +52,9 @@ void registerTeacherCourses(GetIt getIt) {
         blobs: getIt<ProgrammeBlobs>(),
       ),
     )
+    ..registerLazySingleton<TeacherLessonDao>(
+      () => TeacherLessonDao(getIt<Database>()),
+    )
     ..registerLazySingleton<TeacherCoursesReader>(
       () => TeacherCoursesReader(
         getIt<Database>(),
@@ -59,6 +65,11 @@ void registerTeacherCourses(GetIt getIt) {
       () => TeacherCoursesRepositoryImpl(
         reader: getIt<TeacherCoursesReader>(),
         dao: getIt<TeacherChapterDao>(),
+        lessons: getIt<TeacherLessonDao>(),
+        sheets: ChapterSheetReader(
+          getIt<Database>(),
+          uid: () => getIt<CurrentUserContext>().uid,
+        ),
         resources: getIt<ChapitreChildrenRepository>(),
         timetable: (yearId) =>
             getIt<ScheduleRepository>().getMyTimetable(yearId),
@@ -107,18 +118,34 @@ void registerTeacherCourses(GetIt getIt) {
         currentUser: currentUser,
       ),
     );
+  for (final gesture in LessonGesture.values) {
+    getIt<SyncEngine>().registerHandler(
+      LessonGestureOutboxHandler(
+        gesture,
+        lessons: getIt<TeacherLessonDao>(),
+        api: api,
+        dao: getIt<TeacherChapterDao>(),
+        currentUser: currentUser,
+      ),
+    );
+  }
   final runner = KeysetPullRunner(getIt<SyncMetaDao>());
 
   // Un cours réaffecté emporte le suivi de ses leçons. Le programme, lui, est
   // relu en entier à la descente suivante.
-  getIt<CoursEviction>().register(
-    cursorPrefix: kLeconSuivisResourcePrefix,
-    evict: (coursId) => getIt<Database>().delete(
-      TeacherProgrammeTables.suivi,
-      where: 'cours_id = ?',
-      whereArgs: [coursId],
-    ),
-  );
+  for (final (prefix, table) in [
+    (kLeconSuivisResourcePrefix, TeacherProgrammeTables.suivi),
+    (kObjectifsAtteintsResourcePrefix, TeacherProgrammeTables.atteint),
+  ]) {
+    getIt<CoursEviction>().register(
+      cursorPrefix: prefix,
+      evict: (coursId) => getIt<Database>().delete(
+        table,
+        where: 'cours_id = ?',
+        whereArgs: [coursId],
+      ),
+    );
+  }
 
   getIt<PullCoordinator>()
     ..registerHandler(
@@ -164,6 +191,22 @@ void registerTeacherCourses(GetIt getIt) {
           ),
           apply: (page, syncedAt) =>
               writer.applySuivis(page.items, nowMs: syncedAt),
+        ),
+      ),
+    )
+    ..registerHandler(
+      CoursScopedPullHandler(
+        resource: kObjectifsAtteintsResourcePrefix,
+        requiredPermissions: const [Perm.academicsCourseRead],
+        pull: () => getIt<PerCoursKeysetPuller>().pull<ObjectifAtteintDto>(
+          resourcePrefix: kObjectifsAtteintsResourcePrefix,
+          fetchPage: (coursId, cursor) => api.pullAtteints(
+            coursId,
+            cursor,
+            TeacherOwnedPullHandler.pageLimit,
+          ),
+          apply: (page, syncedAt) =>
+              writer.applyAtteints(page.items, nowMs: syncedAt),
         ),
       ),
     );

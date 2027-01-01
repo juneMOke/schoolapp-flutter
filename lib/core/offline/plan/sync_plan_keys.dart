@@ -168,6 +168,8 @@ abstract final class SyncPlanKeys {
   static const String academicsPreparations = 'academics.preparations';
   static const String academicsLeconVersions = 'academics.lecon-versions';
   static const String academicsLeconSuivis = 'academics.lecon-suivis';
+  static const String academicsObjectifsAtteints =
+      'academics.objectifs-atteints';
   static const String editiqueDocuments = 'editique.documents';
 
   /// Les ventes de la caisse boutique (ADR-020). **Jamais entraînée** : aucun
@@ -319,6 +321,7 @@ const Map<String, List<String>> kSyncPlanAliases = {
   SyncPlanKeys.academicsPreparations: ['academics_preparations'],
   SyncPlanKeys.academicsLeconVersions: ['academics_lecon_versions'],
   SyncPlanKeys.academicsLeconSuivis: ['academics_lecon_suivis'],
+  SyncPlanKeys.academicsObjectifsAtteints: ['academics_objectifs_atteints'],
   SyncPlanKeys.editiqueDocuments: ['editique_documents'],
   SyncPlanKeys.boutiqueSales: ['boutique_sales'],
   SyncPlanKeys.boutiqueStockLevels: ['boutique_stock_levels'],
@@ -426,6 +429,7 @@ Set<String> pullCompletionSubjectsOf(String resource) {
 /// | `academics_chapitres` | `academics_chapitres:<coursId>` |
 /// | `academics_journal` | `academics_journal:<coursId>` |
 /// | `academics_lecon_suivis` | `academics_lecon_suivis:<coursId>` |
+/// | `academics_objectifs_atteints` | `academics_objectifs_atteints:<coursId>` |
 /// | `academics_programmes`, `academics_preparations`, `academics_lecon_versions` | `…@<uid>` |
 /// | `academics_grades_referential` | `academics_grades_referential@<uid>` |
 /// | `schedule_sessions` | `schedule_sessions@<uid>` |
@@ -455,6 +459,7 @@ const Set<String> _kCursorKeyPrefixes = {
   'academics_preparations',
   'academics_lecon_versions',
   'academics_lecon_suivis',
+  'academics_objectifs_atteints',
   'academics_grades_referential',
   'schedule_sessions',
   'editique_documents',

@@ -5,8 +5,8 @@ import 'package:school_app_flutter/features/academics/data/repositories/offline/
 import 'package:school_app_flutter/features/class_journal/data/repositories/journal_pull_repository.dart';
 import 'package:school_app_flutter/features/teacher_courses/data/sync/teacher_programme_pull_handlers.dart';
 
-/// Ce qui périme Mes cours : les programmes, les cours, le journal et les
-/// marques dont l'avancement se calcule — et la fin d'un envoi.
+/// Ce qui périme Mes cours : les programmes, les cours, le journal, les
+/// marques et les objectifs cochés — et la fin d'un envoi.
 class TeacherCoursesChangeSource extends ResourceSyncSignals {
   const TeacherCoursesChangeSource({
     required super.bus,
@@ -17,6 +17,7 @@ class TeacherCoursesChangeSource extends ResourceSyncSignals {
   static const Set<String> watchedResources = {
     kTeacherProgrammesResource,
     kLeconSuivisResourcePrefix,
+    kObjectifsAtteintsResourcePrefix,
     kLeconVersionsResource,
     kPreparationsResource,
     kAcademicsCoursResourcePrefix,

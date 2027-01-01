@@ -1335,7 +1335,9 @@ class AppConstants {
   // v223 (2027-01-01) : Cours v2, vague 2 — programmes par matière, leçons,
   // suivi, préparations et versions ; le journal porte sa leçon et se re-tire.
   // Palier d'école.
-  static const int offlineDbSchemaVersion = 223;
+  // v224 (2027-01-01) : Cours v2, écran Chapitre — objectifs atteints par
+  // classe.
+  static const int offlineDbSchemaVersion = 224;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.
@@ -2255,6 +2257,10 @@ class AppConstants {
   /// Les leçons non traitées et leur réponse, cours par cours.
   static const String syncLeconSuivisEndpoint =
       '/api/v1/sync/academics/lecon-suivis';
+
+  /// Les objectifs cochés, cours par cours.
+  static const String syncObjectifsAtteintsEndpoint =
+      '/api/v1/sync/academics/objectifs-atteints';
 
   /// **POST** = un chapitre ajouté par l'enseignant, entier.
   static const String syncProgrammeChapitresEndpoint =
