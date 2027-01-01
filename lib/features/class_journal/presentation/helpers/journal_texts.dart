@@ -40,9 +40,10 @@ abstract final class JournalTexts {
   }
 
   static String chapter(AppLocalizations l10n, JournalChapterTag tag) =>
-      switch (tag.seanceNo) {
-        final n? => l10n.crsJnChapterLesson(tag.number, n),
-        null => l10n.crsJnChapter(tag.number),
+      switch ((tag.lesson, tag.seanceNo)) {
+        (final l?, _) => l10n.crsJnChapterLessonOf(tag.number, l.rank, l.count),
+        (_, final n?) => l10n.crsJnChapterLesson(tag.number, n),
+        _ => l10n.crsJnChapter(tag.number),
       };
 
   /// « Il manque l'objectif et le contenu. »

@@ -49,12 +49,15 @@ void registerTeacherCourses(GetIt getIt) {
         blobs: getIt<ProgrammeBlobs>(),
       ),
     )
+    ..registerLazySingleton<TeacherCoursesReader>(
+      () => TeacherCoursesReader(
+        getIt<Database>(),
+        uid: () => getIt<CurrentUserContext>().uid,
+      ),
+    )
     ..registerLazySingleton<TeacherCoursesRepository>(
       () => TeacherCoursesRepositoryImpl(
-        reader: TeacherCoursesReader(
-          getIt<Database>(),
-          uid: () => getIt<CurrentUserContext>().uid,
-        ),
+        reader: getIt<TeacherCoursesReader>(),
         dao: getIt<TeacherChapterDao>(),
         resources: getIt<ChapitreChildrenRepository>(),
         timetable: (yearId) =>

@@ -207,11 +207,18 @@ class JournalLessonText extends StatelessWidget {
         if (line.chapter case final tag?)
           Padding(
             padding: const EdgeInsets.only(top: AppSpacing.xs),
-            child: EteeloTonePill(
-              icon: Icons.book_outlined,
-              label: JournalTexts.chapter(l10n, tag),
-              ink: AppColors.terreCuiteDark,
-              soft: AppColors.terreCuiteSoft,
+            child: Wrap(
+              spacing: AppSpacing.xs,
+              runSpacing: AppSpacing.xs,
+              children: [
+                EteeloTonePill(
+                  icon: Icons.book_outlined,
+                  label: JournalTexts.chapter(l10n, tag),
+                  ink: AppColors.terreCuiteDark,
+                  soft: AppColors.terreCuiteSoft,
+                ),
+                if (tag.lesson?.done ?? false) const JournalLessonDonePill(),
+              ],
             ),
           ),
         if (!line.scheduled) _offTimetable(l10n),
@@ -222,6 +229,19 @@ class JournalLessonText extends StatelessWidget {
   static Widget _offTimetable(AppLocalizations l10n) => Text(
     l10n.journalOffTimetable,
     style: AppTypography.bodySmall.copyWith(color: AppColors.warningInk),
+  );
+}
+
+/// « Leçon terminée ».
+class JournalLessonDonePill extends StatelessWidget {
+  const JournalLessonDonePill({super.key});
+
+  @override
+  Widget build(BuildContext context) => EteeloTonePill(
+    icon: Icons.check_rounded,
+    label: AppLocalizations.of(context)!.crsJnLessonDone,
+    ink: AppColors.vertSavane,
+    soft: AppColors.accueilFinancesSoft,
   );
 }
 

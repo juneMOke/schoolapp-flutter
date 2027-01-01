@@ -38,6 +38,18 @@ const k7A = '11111111-1111-4111-8111-1111111111a7';
 const k7B = '11111111-1111-4111-8111-1111111111b7';
 const k8A = '11111111-1111-4111-8111-1111111111a8';
 
+const lessonsOf7B = {
+  k7B: [
+    JournalLessonRef(id: 'l1', title: 'Découvrir', settled: true),
+    JournalLessonRef(
+      id: 'l2',
+      title: 'Prendre [[1/2]] d\'un tout',
+      goal: 'Partager',
+    ),
+    JournalLessonRef(id: 'l3', title: 'S\'exercer'),
+  ],
+};
+
 String slot(int order) => '22222222-2222-4222-8222-22222222220$order';
 
 final _slots = [
@@ -100,6 +112,9 @@ class JournalWeekBench {
   Failure? failure;
   bool withCourses = true;
   int reads = 0;
+
+  /// Les leçons des chapitres, par cours ; vide, l'école n'en donne pas.
+  Map<String, List<JournalLessonRef>> lessons = const {};
 
   static final wednesday = DateTime(2026, 10, 14);
   static final year = AcademicYear(
@@ -183,6 +198,25 @@ class JournalWeekBench {
     );
   }
 
+  /// Une séance de mercredi déjà écrite, avec sa leçon ; rend son identifiant.
+  String entryOn(String cours, String slot, {required JournalLesson lesson}) {
+    write(cours, wednesday, slot, written);
+    final key = id(cours, wednesday, slot);
+    final e = journal.entries[key]!;
+    journal.entries[key] = JournalEntry(
+      id: e.id,
+      coursId: e.coursId,
+      date: e.date,
+      timeSlotId: e.timeSlotId,
+      chapitreId: e.chapitreId,
+      lesson: lesson,
+      fields: e.fields,
+      syncState: e.syncState,
+      clientUpdatedAt: e.clientUpdatedAt,
+    );
+    return key;
+  }
+
   static const _rooms = {
     k7A: ('7e CTEB A', 'Salle 12'),
     k7B: ('7e CTEB B', 'Salle 14'),
@@ -237,8 +271,13 @@ class JournalWeekBench {
         courses: const {},
         entries: withCourses ? [...journal.entries.values] : const [],
         chapters: {
-          for (final c in chapters.values)
-            c.$1: JournalChapterRef(id: c.$1, number: c.$3, title: c.$2),
+          for (final MapEntry(:key, value: c) in chapters.entries)
+            c.$1: JournalChapterRef(
+              id: c.$1,
+              number: c.$3,
+              title: c.$2,
+              lessons: lessons[key] ?? const [],
+            ),
         },
         planned: {
           for (final MapEntry(:key, :value) in chapters.entries)
@@ -246,6 +285,7 @@ class JournalWeekBench {
               id: value.$1,
               number: value.$3,
               title: value.$2,
+              lessons: lessons[key] ?? const [],
             ),
         },
         calendar: JournalCalendar(

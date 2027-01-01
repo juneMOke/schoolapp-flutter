@@ -72571,6 +72571,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The chapter and what you prepared for it leave the tablet.'**
   String get mcrDiscardHint;
+
+  /// No description provided for @crsJnChapterLessonOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter {number}, lesson {rank} of {count}'**
+  String crsJnChapterLessonOf(int number, int rank, int count);
+
+  /// No description provided for @crsJnLessonDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson finished'**
+  String get crsJnLessonDone;
+
+  /// No description provided for @crsJnLessonField.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson'**
+  String get crsJnLessonField;
+
+  /// No description provided for @crsJnNoLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'No specific lesson'**
+  String get crsJnNoLesson;
+
+  /// No description provided for @crsJnLessonGone.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson removed from the syllabus'**
+  String get crsJnLessonGone;
+
+  /// No description provided for @crsJnLessonDoneHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson finished with this session'**
+  String get crsJnLessonDoneHere;
 }
 
 class _AppLocalizationsDelegate

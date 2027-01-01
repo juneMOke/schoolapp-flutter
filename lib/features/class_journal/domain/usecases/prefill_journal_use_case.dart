@@ -2,6 +2,7 @@ import 'package:school_app_flutter/features/course_programme/domain/entities/cha
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_fields.dart';
 import 'package:school_app_flutter/features/class_journal/domain/services/journal_prefill.dart';
 import 'package:school_app_flutter/features/class_journal/domain/usecases/journal_entry_use_cases.dart';
+import 'package:school_app_flutter/features/class_journal/domain/entities/journal_day_sources.dart';
 
 /// Une séance vierge remplie depuis un chapitre de Mes cours : objectif,
 /// contenu, stratégies et ressources, avec la dernière compétence de base
@@ -20,6 +21,7 @@ class PrefillJournalUseCase {
     String coursId,
     String chapitreId, {
     required Map<String, int> slotOrder,
+    JournalLessonRef? lesson,
     JournalFields? current,
   }) async {
     final chapitre = await _chapter(chapitreId);
@@ -27,7 +29,7 @@ class PrefillJournalUseCase {
     final kept =
         current ??
         JournalFields(cb: (await _seed(coursId, slotOrder: slotOrder)).lastCb);
-    return JournalPrefill.fromChapitre(chapitre, current: kept);
+    return JournalPrefill.fromChapitre(chapitre, lesson: lesson, current: kept);
   }
 
   /// Les chapitres du cours, dans l'ordre du programme.

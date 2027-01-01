@@ -21019,5 +21019,12 @@
   "mcrDiscard": "Remove",
   "mcrDiscardAsk": "Remove “{title}”?",
   "@mcrDiscardAsk": {"placeholders": {"title": {"type": "String"}}},
-  "mcrDiscardHint": "The chapter and what you prepared for it leave the tablet."
+  "mcrDiscardHint": "The chapter and what you prepared for it leave the tablet.",
+  "crsJnChapterLessonOf": "Chapter {number}, lesson {rank} of {count}",
+  "@crsJnChapterLessonOf": {"placeholders": {"number": {"type": "int"}, "rank": {"type": "int"}, "count": {"type": "int"}}},
+  "crsJnLessonDone": "Lesson finished",
+  "crsJnLessonField": "Lesson",
+  "crsJnNoLesson": "No specific lesson",
+  "crsJnLessonGone": "Lesson removed from the syllabus",
+  "crsJnLessonDoneHere": "Lesson finished with this session"
 }

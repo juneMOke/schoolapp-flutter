@@ -17,6 +17,26 @@ class JournalCourse {
   });
 }
 
+/// Une leçon d'un chapitre, dans la classe de la séance.
+class JournalLessonRef extends Equatable {
+  final String id;
+  final String title;
+  final String? goal;
+
+  /// Faite, ou laissée de côté : elle n'est plus à prévoir.
+  final bool settled;
+
+  const JournalLessonRef({
+    required this.id,
+    required this.title,
+    this.goal,
+    this.settled = false,
+  });
+
+  @override
+  List<Object?> get props => [id, title, goal, settled];
+}
+
 /// Un chapitre tel que l'étiquette le montre : son numéro (rang dans le
 /// programme, à partir de 1) et son titre.
 class JournalChapterRef extends Equatable {
@@ -24,14 +44,25 @@ class JournalChapterRef extends Equatable {
   final int number;
   final String title;
 
+  /// Ses leçons, dans l'ordre ; vide quand la tablette ne les a pas.
+  final List<JournalLessonRef> lessons;
+
   const JournalChapterRef({
     required this.id,
     required this.number,
     required this.title,
+    this.lessons = const [],
   });
 
+  /// La leçon à faire : la première qui n'est ni faite ni laissée de côté.
+  JournalLessonRef? get nextLesson =>
+      lessons.where((l) => !l.settled).firstOrNull;
+
+  JournalLessonRef? lesson(String? id) =>
+      lessons.where((l) => l.id == id).firstOrNull;
+
   @override
-  List<Object?> get props => [id, number, title];
+  List<Object?> get props => [id, number, title, lessons];
 }
 
 /// Tout ce qu'il faut, déjà lu sur la tablette, pour composer une page.

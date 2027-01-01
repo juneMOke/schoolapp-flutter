@@ -157,7 +157,23 @@ abstract final class JournalDayComposer {
       number: chapter.number,
       title: chapter.title,
       seanceNo: numbers[entry.id],
+      lesson: _lessonOf(entry, chapter),
     );
+  }
+
+  /// Une leçon que l'école a retirée du chapitre ne se montre plus.
+  static JournalTaggedLesson? _lessonOf(
+    JournalEntry entry,
+    JournalChapterRef chapter,
+  ) {
+    final rank = chapter.lessons.indexWhere((l) => l.id == entry.lesson?.id);
+    return rank < 0
+        ? null
+        : (
+            rank: rank + 1,
+            count: chapter.lessons.length,
+            done: entry.lesson!.done,
+          );
   }
 
   static List<JournalLine> _withBreaks(

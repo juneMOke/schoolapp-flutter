@@ -6,6 +6,7 @@ import 'package:school_app_flutter/features/academics/data/repositories/offline/
 import 'package:school_app_flutter/features/class_journal/data/repositories/journal_pull_repository.dart';
 import 'package:school_app_flutter/features/schedule/data/repositories/offline/schedule_pull_repository_impl.dart';
 import 'package:school_app_flutter/features/school_calendar/data/sync/calendar_pullers.dart';
+import 'package:school_app_flutter/features/teacher_courses/data/sync/teacher_programme_pull_handlers.dart';
 
 /// Ce qui périme une page du journal : une descente des entrées, de
 /// l'emploi du temps (les lignes), des cours (une réaffectation), des
@@ -26,6 +27,9 @@ class JournalChangeSource extends ResourceSyncSignals {
     kScheduleSessionsResource,
     kAcademicsCoursResourcePrefix,
     kAcademicsChapitresResourcePrefix,
+    // Les numéros, les leçons, et où en est chaque classe.
+    kTeacherProgrammesResource,
+    kLeconSuivisResourcePrefix,
     kTombstonesResource,
     // Un jour sans cours.
     kCalendarFrameworkResource,

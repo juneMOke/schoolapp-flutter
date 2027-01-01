@@ -16,6 +16,8 @@ import 'package:school_app_flutter/features/class_journal/presentation/widgets/s
 import 'package:school_app_flutter/features/course_programme/domain/entities/chapitre.dart';
 import 'package:school_app_flutter/features/course_programme/presentation/helpers/chapitre_statut_visual.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
+import 'package:school_app_flutter/features/class_journal/domain/entities/journal_lesson.dart';
+import 'package:school_app_flutter/features/class_journal/domain/entities/journal_day_sources.dart';
 
 /// La saisie d'une séance : la leçon, puis l'évaluation et l'observation.
 ///
@@ -29,9 +31,13 @@ class JournalSeanceEditor extends StatefulWidget {
   final Future<List<Chapitre>> Function() chapters;
   final Future<JournalFields?> Function(
     String chapitreId,
+    String? lessonId,
     JournalFields current,
   )
   prefill;
+
+  /// Un chapitre et ses leçons, tels que « Mes cours » les montre.
+  final JournalChapterRef? Function(String? chapitreId) refOf;
 
   const JournalSeanceEditor({
     super.key,
@@ -39,6 +45,7 @@ class JournalSeanceEditor extends StatefulWidget {
     required this.pristine,
     required this.chapters,
     required this.prefill,
+    required this.refOf,
   });
 
   @override
@@ -93,17 +100,43 @@ class _JournalSeanceEditorState extends State<JournalSeanceEditor> {
     final id = value == null || value == _free ? null : value;
     if (id == _draft.chapitreId) return;
     final untouched = _draft.fields.isBlank || _draft.fields == _pristine;
-    _draft.update(chapitreId: () => id);
-    setState(() => _canTake = id != null && !untouched);
-    if (id != null && untouched) await _take();
+    _draft.update(
+      chapitreId: () => id,
+      lesson: () => switch (widget.refOf(id)?.nextLesson) {
+        final next? => JournalLesson(next.id),
+        null => null,
+      },
+    );
+    await _offer(untouched);
+  }
+
+  Future<void> _chooseLesson(String? value) async {
+    final id = value == null || value == _free ? null : value;
+    if (id == _draft.lesson?.id) return;
+    final untouched = _draft.fields.isBlank || _draft.fields == _pristine;
+    _draft.update(lesson: () => id == null ? null : JournalLesson(id));
+    await _offer(untouched);
+  }
+
+  /// Recopie le choix sur une saisie jamais retouchée ; sinon le propose.
+  Future<void> _offer(bool untouched) async {
+    final chosen = _draft.chapitreId != null;
+    setState(() => _canTake = chosen && !untouched);
+    if (chosen && untouched) await _take();
   }
 
   Future<void> _take() async {
     final id = _draft.chapitreId;
     if (id == null) return;
+    final lessonId = _draft.lesson?.id;
     final before = _draft.fields;
-    final fields = await widget.prefill(id, before);
-    if (!mounted || fields == null || _draft.chapitreId != id) return;
+    final fields = await widget.prefill(id, lessonId, before);
+    if (!mounted ||
+        fields == null ||
+        _draft.chapitreId != id ||
+        _draft.lesson?.id != lessonId) {
+      return;
+    }
     // Quelques lettres tapées pendant la lecture ne se perdent pas.
     if (_draft.fields != before) return setState(() => _canTake = true);
     for (final MapEntry(:key, :value) in _texts.entries) {
@@ -201,15 +234,20 @@ class _JournalSeanceEditorState extends State<JournalSeanceEditor> {
             for (final (i, c) in chapters.indexed)
               EteeloSelectItem(
                 value: c.id,
-                label: l10n.journalChapterOption(
-                  i + 1,
-                  c.titre,
-                  ChapitreStatutVisual.label(l10n, c.statut),
-                ),
+                label: switch (widget.refOf(c.id)) {
+                  final ref? when ref.lessons.isNotEmpty =>
+                    l10n.crsJnChapterTitle(ref.number, ref.title),
+                  _ => l10n.journalChapterOption(
+                    i + 1,
+                    c.titre,
+                    ChapitreStatutVisual.label(l10n, c.statut),
+                  ),
+                },
               ),
           ],
           onChanged: (v) => unawaited(_choose(v)),
         ),
+        ..._lesson(l10n),
         if (_canTake)
           KubaButton(
             label: l10n.journalChapterApply,
@@ -221,6 +259,47 @@ class _JournalSeanceEditorState extends State<JournalSeanceEditor> {
           ),
       ],
     );
+  }
+
+  /// La leçon du chapitre, et si la séance l'a terminée.
+  List<Widget> _lesson(AppLocalizations l10n) {
+    final lessons = widget.refOf(_draft.chapitreId)?.lessons ?? const [];
+    final chosen = _draft.lesson;
+    if (lessons.isEmpty && chosen == null) return const [];
+    return [
+      EteeloSelectInput<String>(
+        key: ValueKey(('lesson', _draft.chapitreId)),
+        label: l10n.crsJnLessonField,
+        value: chosen?.id ?? _free,
+        items: [
+          EteeloSelectItem(value: _free, label: l10n.crsJnNoLesson),
+          if (chosen != null && !lessons.any((l) => l.id == chosen.id))
+            EteeloSelectItem(value: chosen.id, label: l10n.crsJnLessonGone),
+          for (final (i, l) in lessons.indexed)
+            EteeloSelectItem(
+              value: l.id,
+              label: l10n.crsJnChapterTitle(i + 1, l.title),
+            ),
+        ],
+        onChanged: (v) => unawaited(_chooseLesson(v)),
+      ),
+      if (chosen != null)
+        CheckboxListTile(
+          value: chosen.done,
+          onChanged: (v) => setState(
+            () => _draft.update(
+              lesson: () => JournalLesson(chosen.id, done: v ?? false),
+            ),
+          ),
+          title: Text(
+            l10n.crsJnLessonDoneHere,
+            style: AppTypography.bodyMedium,
+          ),
+          controlAffinity: ListTileControlAffinity.leading,
+          contentPadding: EdgeInsets.zero,
+          activeColor: AppColors.vertSavane,
+        ),
+    ];
   }
 
   Widget _field(

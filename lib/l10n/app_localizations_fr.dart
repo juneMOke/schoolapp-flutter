@@ -50170,4 +50170,24 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get mcrDiscardHint =>
       'Le chapitre et ce que vous y avez préparé quittent la tablette.';
+
+  @override
+  String crsJnChapterLessonOf(int number, int rank, int count) {
+    return 'Chapitre $number, leçon $rank sur $count';
+  }
+
+  @override
+  String get crsJnLessonDone => 'Leçon terminée';
+
+  @override
+  String get crsJnLessonField => 'Leçon';
+
+  @override
+  String get crsJnNoLesson => 'Aucune leçon précise';
+
+  @override
+  String get crsJnLessonGone => 'Leçon retirée du programme';
+
+  @override
+  String get crsJnLessonDoneHere => 'Leçon terminée avec cette séance';
 }

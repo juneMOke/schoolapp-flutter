@@ -20738,5 +20738,12 @@
   "mcrDiscard": "Retirer",
   "mcrDiscardAsk": "Retirer « {title} » ?",
   "@mcrDiscardAsk": {"placeholders": {"title": {"type": "String"}}},
-  "mcrDiscardHint": "Le chapitre et ce que vous y avez préparé quittent la tablette."
+  "mcrDiscardHint": "Le chapitre et ce que vous y avez préparé quittent la tablette.",
+  "crsJnChapterLessonOf": "Chapitre {number}, leçon {rank} sur {count}",
+  "@crsJnChapterLessonOf": {"placeholders": {"number": {"type": "int"}, "rank": {"type": "int"}, "count": {"type": "int"}}},
+  "crsJnLessonDone": "Leçon terminée",
+  "crsJnLessonField": "Leçon",
+  "crsJnNoLesson": "Aucune leçon précise",
+  "crsJnLessonGone": "Leçon retirée du programme",
+  "crsJnLessonDoneHere": "Leçon terminée avec cette séance"
 }
