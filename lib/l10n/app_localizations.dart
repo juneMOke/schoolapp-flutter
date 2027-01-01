@@ -79342,6 +79342,456 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The school could not receive one of your changes to this chapter. Please redo it.'**
   String get crsChRefused;
+
+  /// No description provided for @subMenuClassEvaluations.
+  ///
+  /// In en, this message translates to:
+  /// **'Assessments'**
+  String get subMenuClassEvaluations;
+
+  /// No description provided for @oevEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'A class\'s assessments'**
+  String get oevEyebrow;
+
+  /// No description provided for @oevGraded.
+  ///
+  /// In en, this message translates to:
+  /// **'{graded} of {total} assessments marked'**
+  String oevGraded(int graded, int total);
+
+  /// No description provided for @oevGradedOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{graded} of {total} assessments'**
+  String oevGradedOf(int graded, int total);
+
+  /// No description provided for @oevInDifficulty.
+  ///
+  /// In en, this message translates to:
+  /// **'Struggling students'**
+  String get oevInDifficulty;
+
+  /// No description provided for @oevInDifficultyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Below 50%, a drop of 15 points or more, or two unexcused absences from assessments.'**
+  String get oevInDifficultyHint;
+
+  /// No description provided for @oevCoursesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Courses of {classe}'**
+  String oevCoursesTitle(String classe);
+
+  /// No description provided for @oevCoursesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Courses to watch come first.'**
+  String get oevCoursesHint;
+
+  /// No description provided for @oevColGraded.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked'**
+  String get oevColGraded;
+
+  /// No description provided for @oevColFlagged.
+  ///
+  /// In en, this message translates to:
+  /// **'To watch'**
+  String get oevColFlagged;
+
+  /// No description provided for @oevOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get oevOpen;
+
+  /// No description provided for @oevClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get oevClose;
+
+  /// No description provided for @oevNoTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'No teacher'**
+  String get oevNoTeacher;
+
+  /// No description provided for @oevNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to report'**
+  String get oevNothing;
+
+  /// No description provided for @oevFlagged.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} student to watch} other{{count} students to watch}}'**
+  String oevFlagged(int count);
+
+  /// No description provided for @oevStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No students} =1{{count} student} other{{count} students}}'**
+  String oevStudents(int count);
+
+  /// No description provided for @oevCoursesToWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} course to watch} other{{count} courses to watch}}'**
+  String oevCoursesToWatch(int count);
+
+  /// No description provided for @oevGradedCourses.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} marked course} other{{count} marked courses}}'**
+  String oevGradedCourses(int count);
+
+  /// No description provided for @oevManyCourses.
+  ///
+  /// In en, this message translates to:
+  /// **'In three courses or more · {count, plural, =1{{count} student} other{{count} students}}'**
+  String oevManyCourses(int count);
+
+  /// No description provided for @oevFewCourses.
+  ///
+  /// In en, this message translates to:
+  /// **'In one or two courses · {count, plural, =1{{count} student} other{{count} students}}'**
+  String oevFewCourses(int count);
+
+  /// No description provided for @oevMore.
+  ///
+  /// In en, this message translates to:
+  /// **'and {count} more'**
+  String oevMore(int count);
+
+  /// No description provided for @oevReasonBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'below 50%'**
+  String get oevReasonBelow;
+
+  /// No description provided for @oevReasonDrop.
+  ///
+  /// In en, this message translates to:
+  /// **'down {points} points'**
+  String oevReasonDrop(int points);
+
+  /// No description provided for @oevReasonAbsences.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} unexcused absences'**
+  String oevReasonAbsences(int count);
+
+  /// No description provided for @oevDelta.
+  ///
+  /// In en, this message translates to:
+  /// **'{delta} {points, plural, =1{point} other{points}}'**
+  String oevDelta(String delta, int points);
+
+  /// No description provided for @oevNotPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Marks not published'**
+  String get oevNotPublished;
+
+  /// No description provided for @oevAwaited.
+  ///
+  /// In en, this message translates to:
+  /// **'Marks awaited'**
+  String get oevAwaited;
+
+  /// No description provided for @oevUpcomingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming assessments'**
+  String get oevUpcomingTitle;
+
+  /// No description provided for @oevUpcomingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'All courses, the nearest first.'**
+  String get oevUpcomingHint;
+
+  /// No description provided for @oevNoneComing.
+  ///
+  /// In en, this message translates to:
+  /// **'No assessment planned.'**
+  String get oevNoneComing;
+
+  /// No description provided for @oevLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest marks'**
+  String get oevLatest;
+
+  /// No description provided for @oevNoMarks.
+  ///
+  /// In en, this message translates to:
+  /// **'No marks yet.'**
+  String get oevNoMarks;
+
+  /// No description provided for @oevNobody.
+  ///
+  /// In en, this message translates to:
+  /// **'No student to report.'**
+  String get oevNobody;
+
+  /// No description provided for @oevNoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Teachers have not planned any assessment for this class yet.'**
+  String get oevNoneHint;
+
+  /// No description provided for @oevNoneInCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'The teacher has not planned any for this course yet.'**
+  String get oevNoneInCourse;
+
+  /// No description provided for @oevNoStudentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No students in this class'**
+  String get oevNoStudentTitle;
+
+  /// No description provided for @oevNoStudentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Assessments can be followed once students are enrolled.'**
+  String get oevNoStudentHint;
+
+  /// No description provided for @oevBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Assessments'**
+  String get oevBack;
+
+  /// No description provided for @oevBackToClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Assessments of {classe}'**
+  String oevBackToClass(String classe);
+
+  /// No description provided for @oevBackToCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'Assessments in {cours}, {classe}'**
+  String oevBackToCourse(String cours, String classe);
+
+  /// No description provided for @oevTabs.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the section'**
+  String get oevTabs;
+
+  /// No description provided for @oevTrend.
+  ///
+  /// In en, this message translates to:
+  /// **'Trend'**
+  String get oevTrend;
+
+  /// No description provided for @oevStudentsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Students'**
+  String get oevStudentsTab;
+
+  /// No description provided for @oevCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get oevCurrent;
+
+  /// No description provided for @oevClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get oevClosed;
+
+  /// No description provided for @oevTrendTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Marks over time'**
+  String get oevTrendTitle;
+
+  /// No description provided for @oevTrendHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Class average at each assessment. Tap a point to see which one.'**
+  String get oevTrendHint;
+
+  /// No description provided for @oevTrendSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'Chart of {count, plural, =1{{count} assessment} other{{count} assessments}}, latest average {average}'**
+  String oevTrendSpoken(int count, String average);
+
+  /// No description provided for @oevCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare with a student'**
+  String get oevCompare;
+
+  /// No description provided for @oevNobodyElse.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get oevNobodyElse;
+
+  /// No description provided for @oevLegendClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class average'**
+  String get oevLegendClass;
+
+  /// No description provided for @oevLegendHalf.
+  ///
+  /// In en, this message translates to:
+  /// **'Dotted line: 50%'**
+  String get oevLegendHalf;
+
+  /// No description provided for @oevSortFlagged.
+  ///
+  /// In en, this message translates to:
+  /// **'Flagged ({count})'**
+  String oevSortFlagged(int count);
+
+  /// No description provided for @oevFollow.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow {name} on the chart'**
+  String oevFollow(String name);
+
+  /// No description provided for @oevPreviousOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous assessment'**
+  String get oevPreviousOne;
+
+  /// No description provided for @oevNextOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Next assessment'**
+  String get oevNextOne;
+
+  /// No description provided for @oevResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Results'**
+  String get oevResults;
+
+  /// No description provided for @oevDistribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Distribution of marks'**
+  String get oevDistribution;
+
+  /// No description provided for @oevDistributionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of students per 10% band.'**
+  String get oevDistributionHint;
+
+  /// No description provided for @oevRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Range'**
+  String get oevRange;
+
+  /// No description provided for @oevInYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Over the year'**
+  String get oevInYear;
+
+  /// No description provided for @oevInYearHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a point to open the assessment.'**
+  String get oevInYearHint;
+
+  /// No description provided for @oevBucketSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{students} between {low} and {high}%'**
+  String oevBucketSpoken(String students, int low, int high);
+
+  /// No description provided for @oevTakesPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'The assessment takes place on {date}.'**
+  String oevTakesPlace(String date);
+
+  /// No description provided for @oevNotEntered.
+  ///
+  /// In en, this message translates to:
+  /// **'The teacher has not entered any marks yet.'**
+  String get oevNotEntered;
+
+  /// No description provided for @oevMarksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Students\' marks'**
+  String get oevMarksTitle;
+
+  /// No description provided for @oevCompared.
+  ///
+  /// In en, this message translates to:
+  /// **'The difference is measured against “{evaluation}”.'**
+  String oevCompared(String evaluation);
+
+  /// No description provided for @oevAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All ({count})'**
+  String oevAll(int count);
+
+  /// No description provided for @oevBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'Below 50% ({count})'**
+  String oevBelow(int count);
+
+  /// No description provided for @oevNobodyBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'No student below 50%.'**
+  String get oevNobodyBelow;
+
+  /// No description provided for @oevByMark.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by mark'**
+  String get oevByMark;
+
+  /// No description provided for @oevExcused.
+  ///
+  /// In en, this message translates to:
+  /// **'Excused absence'**
+  String get oevExcused;
+
+  /// No description provided for @oevUnexcused.
+  ///
+  /// In en, this message translates to:
+  /// **'Unexcused absence'**
+  String get oevUnexcused;
+
+  /// No description provided for @oevPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting a make-up'**
+  String get oevPending;
+
+  /// No description provided for @oevOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline. Assessments are read online.'**
+  String get oevOffline;
 }
 
 class _AppLocalizationsDelegate

@@ -19,6 +19,8 @@ import 'package:school_app_flutter/features/boutique/presentation/dash/pages/sho
 import 'package:school_app_flutter/features/boutique/presentation/pos/pages/boutique_pos_page.dart';
 import 'package:school_app_flutter/features/class_courses/presentation/cubit/class_courses_cubit.dart';
 import 'package:school_app_flutter/features/class_courses/presentation/pages/class_courses_page.dart';
+import 'package:school_app_flutter/features/class_evaluations/presentation/cubit/class_evaluations_cubit.dart';
+import 'package:school_app_flutter/features/class_evaluations/presentation/pages/class_evaluations_page.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/pages/journal_coordinator_page.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/pages/journal_feature_scope.dart';
 import 'package:school_app_flutter/features/classes/presentation/lists/pages/class_lists_page.dart';
@@ -313,6 +315,11 @@ class ShellScreen extends StatelessWidget {
         return BlocProvider<ClassCoursesCubit>(
           create: (_) => GetIt.instance<ClassCoursesCubit>(),
           child: const ClassCoursesPage(),
+        );
+      case MenuConstants.classEvaluationsId:
+        return BlocProvider<ClassEvaluationsCubit>(
+          create: (_) => GetIt.instance<ClassEvaluationsCubit>(),
+          child: const ClassEvaluationsPage(),
         );
       case MenuConstants.teacherJournalsId:
         return MultiBlocProvider(

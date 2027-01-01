@@ -1,14 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/banners/kuba_banner_tabs.dart';
-import 'package:school_app_flutter/core/components/results/banner/results_banner_controls.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/academics/presentation/widgets/banner/cours_hero.dart';
 import 'package:school_app_flutter/features/academics/presentation/widgets/banner/cours_hero_figures.dart';
 import 'package:school_app_flutter/features/class_courses/presentation/cubit/class_courses_cubit.dart';
+import 'package:school_app_flutter/features/class_courses/presentation/widgets/classroom_choice.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/timetable/class_timetable_view.dart';
-import 'package:school_app_flutter/features/school_calendar/presentation/widgets/agenda/agenda_hero.dart';
 import 'package:school_app_flutter/features/school_programmes/presentation/widgets/common/programme_parts.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -51,51 +48,13 @@ class ClassCoursesHero extends StatelessWidget {
         ],
       ],
       blocks: [
-        if (classes.length > 1) _choices(context, l10n, classes),
-        if (data != null && data.all.isNotEmpty) _figures(context, l10n),
-      ],
-    );
-  }
-
-  Widget _choices(
-    BuildContext context,
-    AppLocalizations l10n,
-    List<TimetableClassOption> classes,
-  ) {
-    final levels = <String, TimetableClassOption>{};
-    for (final c in classes) {
-      levels.putIfAbsent(ClassCoursesState.levelKey(c)!, () => c);
-    }
-    String label(TimetableClassOption level) =>
-        levels.values.where((l) => l.levelName == level.levelName).length > 1
-        ? '${level.levelName} · ${level.cycleName}'
-        : level.levelName;
-    final siblings = state.siblings;
-    return Wrap(
-      spacing: AppSpacing.md,
-      runSpacing: AppSpacing.sm,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        if (levels.length > 1)
-          _Choice(
-            semanticsLabel: l10n.occLevels,
-            options: [
-              for (final MapEntry(:key, :value) in levels.entries)
-                (value: key, label: label(value)),
-            ],
-            selected: ClassCoursesState.levelKey(state.classroom),
-            // Changer de niveau ouvre sa première classe.
-            onSelected: (key) => cubit.selectClass(levels[key]!.classroomId),
-          ),
-        if (siblings.length > 1)
-          _Choice(
-            semanticsLabel: l10n.occClasses,
-            options: [
-              for (final c in siblings) (value: c.classroomId, label: c.name),
-            ],
-            selected: state.classroomId,
+        if (classes.length > 1)
+          ClassroomChoice(
+            classes: classes,
+            selected: state.classroom,
             onSelected: cubit.selectClass,
           ),
+        if (data != null && data.all.isNotEmpty) _figures(context, l10n),
       ],
     );
   }
@@ -130,51 +89,4 @@ class ClassCoursesHero extends StatelessWidget {
           ),
         ],
       );
-}
-
-/// Des onglets, ou une liste au-delà de trois choix.
-class _Choice extends StatelessWidget {
-  static const _maxTabs = 3;
-
-  final String semanticsLabel;
-  final List<({String value, String label})> options;
-  final String? selected;
-  final ValueChanged<String> onSelected;
-
-  const _Choice({
-    required this.semanticsLabel,
-    required this.options,
-    required this.selected,
-    required this.onSelected,
-  });
-
-  @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, box) {
-      final narrow = AgendaHero.isNarrow(context);
-      final selected = this.selected;
-      if (options.length <= _maxTabs && selected != null) {
-        return KubaBannerTabs<String>(
-          expand: narrow,
-          semanticsLabel: semanticsLabel,
-          selected: selected,
-          onSelected: onSelected,
-          tabs: [
-            for (final o in options)
-              KubaBannerTab(value: o.value, label: o.label),
-          ],
-        );
-      }
-      return SizedBox(
-        width: narrow ? box.maxWidth : AppDimensions.opgClassCard,
-        child: ResultsBannerSelect<String>(
-          semanticsLabel: semanticsLabel,
-          placeholder: semanticsLabel,
-          options: options,
-          value: selected,
-          onChanged: onSelected,
-        ),
-      );
-    },
-  );
 }

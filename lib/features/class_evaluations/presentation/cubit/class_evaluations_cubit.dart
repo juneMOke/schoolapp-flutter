@@ -72,6 +72,7 @@ class ClassEvaluationsCubit extends Cubit<ClassEvaluationsState> {
         _repository.evaluation(id),
         (level) => state.copyWith(sheetLevel: level),
       );
+      await _readYear(seq);
     } else if (state.courseId case final id?) {
       await _open(
         seq,
@@ -122,6 +123,19 @@ class ClassEvaluationsCubit extends Cubit<ClassEvaluationsState> {
     _set(place(result.fold(Level<T>.failed, Level<T>.ready)));
   }
 
+  /// La courbe de l'année sous une évaluation ouverte par un lien. Sans elle,
+  /// l'évaluation se lit quand même.
+  Future<void> _readYear(int seq) async {
+    final sheet = state.sheetLevel.data;
+    if (seq != _seq || sheet == null || state.courseOf(sheet) != null) return;
+    final result = await _repository.course(sheet.courseId);
+    if (seq != _seq) return;
+    result.fold(
+      (_) {},
+      (data) => _set(state.copyWith(courseLevel: Level.ready(data))),
+    );
+  }
+
   void selectClass(String classroomId) {
     if (classroomId == state.classroomId) return;
     _set(state.copyWith(classroomId: () => classroomId));
@@ -132,6 +146,9 @@ class ClassEvaluationsCubit extends Cubit<ClassEvaluationsState> {
 
   void showCourseTab(CourseTab tab) => _set(state.copyWith(courseTab: tab));
 
+  void followStudent(String? studentId) =>
+      _set(state.copyWith(followedId: () => studentId));
+
   void showSheetTab(SheetTab tab) => _set(state.copyWith(sheetTab: () => tab));
 
   void openCourse(String courseId) {
@@ -139,6 +156,7 @@ class ClassEvaluationsCubit extends Cubit<ClassEvaluationsState> {
       state.copyWith(
         courseId: () => courseId,
         courseTab: CourseTab.evaluations,
+        followedId: () => null,
         evaluationId: () => null,
       ),
     );

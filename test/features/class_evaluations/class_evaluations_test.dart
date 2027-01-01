@@ -200,7 +200,7 @@ void main() {
       verify(() => repository.classroom('k1')).called(2);
     });
 
-    test('un lien ouvre l’évaluation sans lire le reste', () async {
+    test('un lien ouvre l’évaluation sans lire la classe', () async {
       final cubit = build()
         ..follow(
           classroomId: 'k2',
@@ -214,7 +214,8 @@ void main() {
       expect(cubit.state.sheetLevel.data, sheet);
       expect(cubit.state.shownSheetTab, SheetTab.marks);
       verifyNever(() => repository.classroom(any()));
-      verifyNever(() => repository.course(any()));
+      // Le cours se lit derrière, pour la courbe de l'année.
+      verify(() => repository.course(sheet.courseId)).called(1);
     });
 
     test('une adresse sans cours n’ouvre pas d’évaluation', () async {

@@ -4250,6 +4250,14 @@ class AppDimensions {
   static const double occHoursWidth = 64.0;
   static const double crsCoursesTableMin = 900.0;
   static const double crsPopin = 720.0;
+
+  /// Évaluations d'une classe : le choix d'un élève à comparer, la plus haute
+  /// barre de la répartition.
+  static const double oevCompareField = 360.0;
+  static const double oevBucketHeight = 120.0;
+
+  /// Une option de liste doit loger « Alphabétique » d'un seul tenant.
+  static const double oevChoiceMin = 120.0;
   static const double crsPopinHead = 21.0;
   static const double crsBandBar = 12.0;
   static const double crsRankWidth = 26.0;

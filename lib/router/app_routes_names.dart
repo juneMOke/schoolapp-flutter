@@ -330,6 +330,8 @@ class AppRoutesNames {
       '/${MenuConstants.teachingMenuId}/${MenuConstants.schoolProgrammesId}';
   static const String classCourses =
       '/${MenuConstants.teachingMenuId}/${MenuConstants.classCoursesId}';
+  static const String classEvaluations =
+      '/${MenuConstants.teachingMenuId}/${MenuConstants.classEvaluationsId}';
   static const String teacherJournals =
       '/${MenuConstants.teachingMenuId}/${MenuConstants.teacherJournalsId}';
   static const String timetable = '/cours/${MenuConstants.timetableId}';

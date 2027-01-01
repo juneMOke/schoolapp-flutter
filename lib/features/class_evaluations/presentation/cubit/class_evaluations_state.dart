@@ -38,6 +38,9 @@ class ClassEvaluationsState extends Equatable {
   /// Le cours ouvert, et l'évaluation ouverte dans ce cours.
   final String? courseId;
   final CourseTab courseTab;
+
+  /// L'élève dont la courbe s'ajoute à celle de la classe.
+  final String? followedId;
   final String? evaluationId;
 
   /// Nul : l'onglet qui convient à l'évaluation.
@@ -53,6 +56,7 @@ class ClassEvaluationsState extends Equatable {
     this.view = ClassView.courses,
     this.courseId,
     this.courseTab = CourseTab.evaluations,
+    this.followedId,
     this.evaluationId,
     this.sheetTab,
     this.classroomLevel = const Level(),
@@ -68,12 +72,17 @@ class ClassEvaluationsState extends Equatable {
       sheetTab ??
       (sheetLevel.data?.results == null ? SheetTab.subject : SheetTab.results);
 
+  /// Le cours de cette évaluation, s'il est lu.
+  CourseEvaluations? courseOf(EvaluationSheet sheet) =>
+      courseLevel.data?.courseId == sheet.courseId ? courseLevel.data : null;
+
   ClassEvaluationsState copyWith({
     List<TimetableClassOption>? classes,
     String? Function()? classroomId,
     ClassView? view,
     String? Function()? courseId,
     CourseTab? courseTab,
+    String? Function()? followedId,
     String? Function()? evaluationId,
     SheetTab? Function()? sheetTab,
     Level<ClassEvaluations>? classroomLevel,
@@ -85,6 +94,7 @@ class ClassEvaluationsState extends Equatable {
     view: view ?? this.view,
     courseId: courseId == null ? this.courseId : courseId(),
     courseTab: courseTab ?? this.courseTab,
+    followedId: followedId == null ? this.followedId : followedId(),
     evaluationId: evaluationId == null ? this.evaluationId : evaluationId(),
     sheetTab: sheetTab == null ? this.sheetTab : sheetTab(),
     classroomLevel: classroomLevel ?? this.classroomLevel,
@@ -99,6 +109,7 @@ class ClassEvaluationsState extends Equatable {
     view,
     courseId,
     courseTab,
+    followedId,
     evaluationId,
     sheetTab,
     classroomLevel,

@@ -34,16 +34,6 @@ class ClassCoursesState extends Equatable {
   TimetableClassOption? get classroom =>
       classes?.where((c) => c.classroomId == classroomId).firstOrNull;
 
-  /// Les classes du même niveau.
-  List<TimetableClassOption> get siblings => [
-    for (final c in classes ?? const <TimetableClassOption>[])
-      if (levelKey(c) == levelKey(classroom)) c,
-  ];
-
-  /// Un même code de niveau peut servir dans deux cycles.
-  static String? levelKey(TimetableClassOption? c) =>
-      c == null ? null : '${c.cycleCode}|${c.levelCode}';
-
   /// Les domaines que montre la tuile choisie, cours arrêtés exclus.
   List<CourseDomain> get shown =>
       data?.where(

@@ -595,6 +595,9 @@ const Map<String, Map<String, ModuleAccess>> kModuleAccessRegistry = {
       Perm.academicsProgrammeManage,
     ]),
     MenuConstants.classCoursesId: ModuleAccess([Perm.academicsCourseWrite]),
+    MenuConstants.classEvaluationsId: ModuleAccess([
+      Perm.academicsEvaluationReview,
+    ]),
     MenuConstants.teacherJournalsId: ModuleAccess([
       Perm.academicsJournalReview,
     ]),

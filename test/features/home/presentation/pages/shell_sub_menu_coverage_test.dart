@@ -130,6 +130,7 @@ const Map<String, String> _constants = {
   'timetableId': 'timetable',
   'schoolProgrammesId': 'op-prog',
   'classCoursesId': 'op-cours',
+  'classEvaluationsId': 'op-eval',
   'teacherJournalsId': 'op-journal',
   'resultatsClasseId': 'resultats-classe',
   'resultatsSaisieId': 'resultats-saisie',
