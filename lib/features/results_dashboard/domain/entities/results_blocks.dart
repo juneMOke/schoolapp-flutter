@@ -61,6 +61,12 @@ class ResultsKeyFigures extends Equatable {
   final int effectif;
   final ResultsEntryProgress saisie;
 
+  /// Au moins 50 ; de 40 à moins de 50 ; moins de 40 (R12). `null` : un
+  /// serveur d'avant la v2, jamais 0.
+  final int? reussites;
+  final int? proches;
+  final int? enDifficulte;
+
   const ResultsKeyFigures({
     this.moyenne,
     this.tauxReussite,
@@ -68,6 +74,9 @@ class ResultsKeyFigures extends Equatable {
     required this.elevesClasses,
     required this.effectif,
     this.saisie = const ResultsEntryProgress(),
+    this.reussites,
+    this.proches,
+    this.enDifficulte,
   });
 
   @override
@@ -78,6 +87,9 @@ class ResultsKeyFigures extends Equatable {
     elevesClasses,
     effectif,
     saisie,
+    reussites,
+    proches,
+    enDifficulte,
   ];
 }
 
@@ -86,17 +98,19 @@ class ResultsEvolutionPoint extends Equatable {
   final String? cibleKey;
   final String code;
   final double? moyenne;
+  final double? tauxReussite;
   final bool enCours;
 
   const ResultsEvolutionPoint({
     this.cibleKey,
     required this.code,
     this.moyenne,
+    this.tauxReussite,
     this.enCours = false,
   });
 
   @override
-  List<Object?> get props => [cibleKey, code, moyenne, enCours];
+  List<Object?> get props => [cibleKey, code, moyenne, tauxReussite, enCours];
 }
 
 /// Une série : le périmètre (principale) ou un de ses parents.
@@ -210,14 +224,32 @@ class ResultsDetailGroup extends Equatable {
   final String? cycleLibelle;
   final List<ResultsDetailLine> lignes;
 
+  /// Les chiffres du cycle : la répartition « par cycle » de l'école.
+  final double? moyenne;
+  final double? tauxReussite;
+  final int elevesClasses;
+  final int effectif;
+
   const ResultsDetailGroup({
     this.cycleId,
     this.cycleLibelle,
     this.lignes = const [],
+    this.moyenne,
+    this.tauxReussite,
+    this.elevesClasses = 0,
+    this.effectif = 0,
   });
 
   @override
-  List<Object?> get props => [cycleId, cycleLibelle, lignes];
+  List<Object?> get props => [
+    cycleId,
+    cycleLibelle,
+    lignes,
+    moyenne,
+    tauxReussite,
+    elevesClasses,
+    effectif,
+  ];
 }
 
 class ResultsDetail extends Equatable {

@@ -1,6 +1,14 @@
+import 'package:school_app_flutter/features/expense/salaries_v2/data/salary_signature_sheet_api.dart';
+import 'package:school_app_flutter/features/expense/salaries_v2/domain/salary_signature_sheet.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
+import 'package:school_app_flutter/features/expense/data/attachments/expense_attachment_api.dart';
+import 'package:school_app_flutter/features/expense/data/attachments/expense_attachment_dao.dart';
+import 'package:school_app_flutter/features/expense/data/attachments/expense_attachment_outbox_handler.dart';
+import 'package:school_app_flutter/features/expense/data/attachments/expense_attachment_repository_impl.dart';
+import 'package:school_app_flutter/features/expense/domain/repositories/expense_attachment_repository.dart';
+import 'package:school_app_flutter/core/offline/outbox_dao.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/core/money/cash_closure_reader.dart';
 import 'package:school_app_flutter/features/expense/domain/services/expense_declaration_cancellation.dart';
@@ -17,6 +25,10 @@ import 'package:school_app_flutter/features/expense/data/sync/expense_declaratio
 import 'package:school_app_flutter/features/expense/data/sync/expense_declaration_outbox_handler.dart';
 import 'package:school_app_flutter/features/expense/domain/repositories/expense_declaration_repository.dart';
 import 'package:school_app_flutter/features/expense/domain/usecases/declare_expense_use_case.dart';
+import 'package:school_app_flutter/features/expense/register_v2/data/expense_slip_api.dart';
+import 'package:school_app_flutter/features/expense/register_v2/domain/expense_slip_source.dart';
+import 'package:school_app_flutter/features/expense/data/sync/expense_gesture_receipts_impl.dart';
+import 'package:school_app_flutter/features/expense/domain/services/expense_gesture_receipts.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 import 'package:school_app_flutter/features/expense/data/repositories/expense_voucher_repository_impl.dart';
 import 'package:school_app_flutter/features/expense/data/voucher/expense_voucher_api.dart';
@@ -59,6 +71,8 @@ void registerExpenseDeclaration(GetIt getIt) {
     ),
   );
 
+  registerExpenseAttachments(getIt);
+
   getIt.registerLazySingleton<ExpenseDeclarationDao>(
     () => ExpenseDeclarationDao(getIt<Database>()),
   );
@@ -91,6 +105,47 @@ void registerExpenseDeclaration(GetIt getIt) {
     ExpenseDeclarationOutboxHandler(
       api: getIt<ExpenseDeclarationApi>(),
       dao: getIt<ExpenseDeclarationDao>(),
+      blobs: getIt<ExpenseVoucherBlobs>(),
+      currentUser: getIt<CurrentUserContext>(),
+      extras: getIt<Map<String, dynamic>>(),
+    ),
+  );
+}
+
+/// Les pièces facultatives (v2 §2.4) : même magasin chiffré que la photo du
+/// bon, leur propre entrée d'outbox.
+void registerExpenseAttachments(GetIt getIt) {
+  getIt.registerLazySingleton<ExpenseGestureReceipts>(
+    () => ExpenseGestureReceiptsImpl(getIt<Database>(), getIt<SyncEngine>()),
+  );
+  getIt.registerLazySingleton<SalarySignatureSheetSource>(
+    () => SalarySignatureSheetApi(getIt<Dio>(), getIt<Map<String, dynamic>>()),
+  );
+  getIt.registerLazySingleton<ExpenseSlipSource>(
+    () => ExpenseSlipApi(getIt<Dio>(), getIt<Map<String, dynamic>>()),
+  );
+  getIt.registerLazySingleton<ExpenseAttachmentDao>(
+    () => ExpenseAttachmentDao(getIt<Database>()),
+  );
+  getIt.registerLazySingleton<ExpenseAttachmentApi>(
+    () => ExpenseAttachmentApi(getIt<Dio>()),
+  );
+  getIt.registerLazySingleton<ExpenseAttachmentRepository>(
+    () => ExpenseAttachmentRepositoryImpl(
+      dao: getIt<ExpenseAttachmentDao>(),
+      api: getIt<ExpenseAttachmentApi>(),
+      blobs: getIt<ExpenseVoucherBlobs>(),
+      outbox: getIt<OutboxDao>(),
+      currentUser: getIt<CurrentUserContext>(),
+      ids: getIt<IdGenerator>(),
+      extras: getIt<Map<String, dynamic>>(),
+      syncEngine: getIt<SyncEngine>(),
+    ),
+  );
+  getIt<SyncEngine>().registerHandler(
+    ExpenseAttachmentOutboxHandler(
+      api: getIt<ExpenseAttachmentApi>(),
+      dao: getIt<ExpenseAttachmentDao>(),
       blobs: getIt<ExpenseVoucherBlobs>(),
       currentUser: getIt<CurrentUserContext>(),
       extras: getIt<Map<String, dynamic>>(),

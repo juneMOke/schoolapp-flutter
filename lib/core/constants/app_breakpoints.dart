@@ -13,10 +13,28 @@ class AppBreakpoints {
   /// portable. Une fenêtre de navigateur de 1 100 n'a pas à attendre 1 280
   /// pour recevoir deux volets d'une page plein écran.
   static const double wideWindow = 1100.0;
+
+  /// Finances ▸ Frais et échéances : frais et échéancier côte à côte dès
+  /// 1080 de contenu (spec §04.1).
+  static const double finFeesSideBySideMin = 1080.0;
   static const double large = 1600.0;
   static const double xlarge = 1920.0;
 
   static const double detailCompactMax = 760.0;
+
+  /// Résultats par classe : les boutons à côté du titre du bandeau, les
+  /// colonnes de période, puis la courbe et la barre du classement.
+  static const double classHeroInlineMin = 900.0;
+  static const double classRankingScoresMin = 600.0;
+  static const double classRankingFullMin = 900.0;
+
+  /// Largeur reçue sous laquelle les trois repères, encore côte à côte,
+  /// laissent la photo : le titre et le nom prennent toute la carte.
+  static const double classLandmarksAvatarMin = classRankingFullMin;
+
+  /// Un cours sur une ligne, et la fiche d'un élève sur deux colonnes.
+  static const double classCourseRowMin = 560.0;
+  static const double classSheetColumnsMin = 640.0;
 
   /// Champ téléphone d'un tuteur : dès cette largeur, la pastille
   /// « Principal » et les actions se posent à droite du champ (maquette v1).
@@ -35,6 +53,11 @@ class AppBreakpoints {
   /// l'ancien seuil de 1 024 les en privait.
   static const double sideBySideMin = 976.0;
 
+  /// Largeur de page dès laquelle une recherche de liste se montre dépliée ;
+  /// en deçà, repliée en une ligne et un bouton flottant « Nouveau »
+  /// apparaît (Première inscription v2, §4.1).
+  static const double searchUnfoldMin = 820.0;
+
   /// Le mois du calendrier scolaire passe en compact (traits sans texte,
   /// initiales des jours) sous cette largeur **reçue** (spec Calendrier §4.1).
   static const double calendarMonthCompactMax = dataTableCardsMax;
@@ -42,7 +65,15 @@ class AppBreakpoints {
   /// Hauteur de fenêtre sous laquelle le bandeau d'une année du calendrier
   /// passe en replié, comme sous [calendarMonthCompactMax] de large : la
   /// fenêtre basse de la spec (téléphone en paysage).
-  static const double calendarBannerCompactMaxHeight = 480.0;
+  static const double calendarBannerCompactMaxHeight = bannerCompactMaxHeight;
+
+  /// Sous cette hauteur de fenêtre, un bandeau de tableau de bord se resserre
+  /// pour ne pas occuper tout le premier écran (téléphone en paysage).
+  static const double bannerCompactMaxHeight = 480.0;
+
+  /// Dès cette largeur reçue, les jauges d'un bandeau tiennent sur une ligne
+  /// (TDB Inscriptions v2, Q7).
+  static const double dashboardGaugesRowMin = 540.0;
 
   /// Largeur reçue sous laquelle le mois du calendrier abrège les jours
   /// (« Lun. ») et baisse ses cases.
@@ -73,6 +104,15 @@ class AppBreakpoints {
   /// l'utilisateur n'a rien choisi : à 1 280, ses 280 dp laissaient au
   /// contenu moins de 1 000 dp.
   static const double sidebarExpandedDefaultMin = 1366.0;
+
+  /// Tuiles « À traiter » de la paie : le libellé de l'action se lit à côté de
+  /// sa flèche à partir de cette fenêtre (spec Paie ▸ Tableau de bord §4.1).
+  /// Un chapitre : sommaire des leçons à côté de la leçon.
+  static const double chapterRailMin = 760.0;
+
+  /// Un chapitre : ressources et stratégies à côté des notes.
+  static const double chapterPreparationTwoColMin = 760.0;
+  static const double payrollTbTileAction = 1180.0;
   static const double dataTableCardsMax = 600.0;
   static const double fabExtendedMinWidth = dataTableCardsMax;
   static const double tableFooterStackMax = 560.0;
@@ -99,12 +139,15 @@ class AppBreakpoints {
   /// (Trésorerie ▸ Clôture : Jour · Semaine · Mois, spec B1).
   static const double periodFilterShortLabelsMax = 560.0;
 
-  /// Sous ce seuil, la courbe d'une caisse (Trésorerie ▸ Tableau de bord)
-  /// passe à sa hauteur compacte (spec A4).
+  /// Largeur reçue sous laquelle la courbe d'une caisse (Trésorerie ▸ Tableau
+  /// de bord) passe à sa hauteur compacte, ses chiffres sous son nom (A4).
   static const double treasuryChartCompactMax = 520.0;
 
+  /// Largeur reçue sous laquelle elle prend sa hauteur de téléphone.
+  static const double treasuryChartPhoneMax = 360.0;
+
   /// Hauteur de fenêtre sous laquelle la courbe d'une caisse passe à sa
-  /// hauteur basse : un téléphone en paysage (360 dp) n'a pas 230 dp à lui
+  /// hauteur basse : un téléphone en paysage (360 dp) n'a pas 208 dp à lui
   /// donner sans cacher son en-tête chiffré.
   static const double treasuryChartLowHeightMax = 480.0;
 
@@ -112,16 +155,20 @@ class AppBreakpoints {
   /// temps se replie en une ligne + « Changer » (EDT §4.6 A, même seuil).
   static const double timetablePickerCollapseMaxHeight =
       treasuryChartLowHeightMax;
-
-  /// Trésorerie ▸ Clôture, semaine ou mois (largeur reçue) : au-delà, la
-  /// journée touchée s'ouvre à côté de la période. Le volet de la journée
-  /// (`AppDimensions.treasuryDayPaneWidth`, 420), 16 d'écart
-  /// (`AppSpacing.lg`), et le tableau « Jour par jour » entier pour deux
-  /// caisses (`PeriodDayColumns.minWidth`, 696) : 1 132, arrondi à 1 140.
-  /// Un test pose 1 140 tout juste. En deçà — un portable de 1 366, barre dépliée, laisse
-  /// 1 038 — la journée remplace la période, comme sur tablette.
-  static const double treasuryPeriodSideBySideMin = 1140.0;
   static const double formGridThreeColMin = 880.0;
+
+  /// Écran de fin de l'assistant (v2.2, R16) : les trois actions et les
+  /// trois suites tiennent sur une ligne dès cette largeur de carte (la
+  /// carte plafonne à 820, la grille des champs n'y passerait jamais à 3).
+  static const double asstDoneThreeColMin = 640.0;
+
+  /// « Corriger ce dossier » dans la fenêtre des doublons : nom, post-nom et
+  /// prénom sur une ligne dès cette largeur de carte.
+  static const double asstDupFixThreeColMin = 480.0;
+
+  /// Assistant d'inscription v2 : trois colonnes dès 640 dp de champs (la
+  /// carte est plus étroite, la maquette aligne nom / post-nom / prénom).
+  static const double asstFormGridThreeColMin = 640.0;
 
   /// En-tête de page à chiffres (Classes) : en deçà, le titre passe au-dessus
   /// des chiffres au lieu de les serrer.
@@ -194,6 +241,12 @@ class AppBreakpoints {
   // Journal, direction : au-delà, les professeurs en colonne à gauche (300)
   // et la feuille du jour à droite, assez large pour rester une feuille.
   static const double journalDirectionSplitMin = 1260.0;
+
+  /// Mon journal : six jours avec leur compte et deux flèches sur une ligne.
+  static const double journalDaysFullMin = 960.0;
+
+  /// Le cahier d'un enseignant, lu par la direction : neuf colonnes.
+  static const double journalBookMin = 760.0;
   // Présences, fiche mensuelle (largeur de l'onglet) : au-delà, les élèves en
   // colonne à gauche, la fiche du mois à droite.
   static const double studentMonthSplitMin = 1100.0;
@@ -203,9 +256,6 @@ class AppBreakpoints {
   // Récapitulatif d'une inscription (largeur de sa carte) : au-delà, l'élève
   // et sa famille à gauche, sa scolarité et ses frais à droite.
   static const double enrollmentSummaryTwoColumnMin = 900.0;
-  // Fiche d'un agent en consultation (fenêtre, page plein écran) : au-delà,
-  // la fiche entière sur deux colonnes, sans assistant à étapes.
-  static const double staffFileViewMin = wideWindow;
   // Contrôle des frais — table à 7 colonnes (identité + attendu/payé/reste +
   // statut). En deçà, les colonnes de montant seraient tronquées par l'ellipse :
   // on replie sur 3 colonnes et Attendu/Payé passent en ligne secondaire.
@@ -230,11 +280,48 @@ class AppBreakpoints {
   // Fiche d'un agent (paie) : deux colonnes au-delà de ~820 dp de contenu —
   // 300 de colonne gauche, 24 d'écart, 480 de panneau du mois au moins.
   static const double payrollAgentTwoColumnsMin = 820.0;
+  // RH · Paie v2 : les quatre tuiles d'un bandeau sur un rang au-delà.
+  static const double payrollHeroTilesInRowMin = 900.0;
+  // RH · Paie v2 : en deçà, les colonnes secondaires d'une liste se retirent.
+  static const double payrollListFullMin = 900.0;
+  // Dossier d'un agent : la colonne des prêts, arriérés et cumuls à côté de la
+  // fiche du mois au-delà.
+  static const double payrollRecordSideMin = 1000.0;
   // Bandeau de la fiche : quatre tuiles en ligne au-delà, 2 × 2 en deçà.
   static const double payrollAgentTilesInRowMin = 720.0;
-  // Bandeau du récapitulatif des présences : ses cinq tuiles en ligne
-  // au-delà, deux par ligne en deçà.
-  static const double hrPresenceRecapTilesInRowMin = 840.0;
+
+  /// RH · Présences ▸ Registre, vue Arrivées : « À pointer » et la chronologie
+  /// côte à côte dès que chacune garde ~470 dp ; en deçà, des onglets.
+  static const double hrRegisterTwoColumnsMin = 960.0;
+
+  /// RH · Présences ▸ Registre : en deçà, lignes de téléphone (boutons
+  /// réduits, glisser pour pointer).
+  static const double hrRegisterPhoneMax = 760.0;
+
+  /// RH · Présences ▸ Registre, jour validé : au-delà, l'envoi et « Rouvrir »
+  /// se tiennent à droite du texte.
+  static const double hrRegisterValidatedRowMin = 640.0;
+
+  /// En dessous, les gestes d'un agent arrivé passent sous son nom, qui sinon
+  /// se casse mot à mot.
+  static const double hrRegisterArrivalActionsMin = 480.0;
+
+  /// Au-dessus, le bandeau du registre écrit son avancement sur une ligne à
+  /// côté du jour, de l'horaire et des gestes ; en dessous, sur deux.
+  static const double hrRegisterBannerRoomyMin = 1240.0;
+
+  /// RH · Présences ▸ Tableau de bord : deux cartes côte à côte dès que
+  /// chacune garde 380 dp.
+  static const double hrPresDashTwoColumnsMin = 776.0;
+
+  /// RH · Présences ▸ Tableau de bord : en deçà, « Récapitulatif pour la
+  /// paie » passe sous le texte de sa carte.
+  static const double hrPresDashPayRowMin = 600.0;
+
+  /// RH · Présences ▸ Récapitulatif : largeur reçue sous laquelle le tableau
+  /// s'empile. La fenêtre, elle, passe au téléphone sous [detailCompactMax].
+  static const double hrRecapStackedMax = 760.0;
+
   // Composition des classes — vue répartie.
   // Bandeau de synthèse : au-delà, KPI et basculeur sur une même ligne ;
   // en deçà, le basculeur passe dessous.
@@ -279,16 +366,18 @@ class AppBreakpoints {
 
   /// En deçà, un téléphone : une colonne à la fois, le total sans jauge, et
   /// plus d'aide clavier.
-  /// Saisie par cours (spec §4.1, largeur de contenu) : Cours · Saisie ·
-  /// En direct au-delà ; en deçà, les chiffres passent dans le ruban collant.
-  static const double coteCourseThreeColMin = 1240.0;
-
-  /// En deçà, la liste des cours devient une liste déroulante au-dessus de
-  /// cartes d'élèves.
+  /// En deçà, la disposition téléphone des pages Résultats : cours en rangée,
+  /// un élève à la fois.
   static const double coteCourseRailMin = 700.0;
 
-  /// En deçà, la grille perd sa colonne « Note / maximum ».
-  static const double coteCourseBarMin = 1100.0;
+  /// Au-delà, la grille de saisie gagne la colonne « Rappel ».
+  static const double coteCourseReminderMin = 1160.0;
+
+  /// Au-delà, la barre du cours tient sur une ligne.
+  static const double coteBarOneLineMin = 760.0;
+
+  /// Au-delà, les boutons du bandeau Résultats tiennent à côté de la bascule.
+  static const double resultsBannerActionsMin = 480.0;
 
   static const double coteGridPhoneMax = dataTableCardsMax;
 
@@ -338,6 +427,10 @@ class AppBreakpoints {
   /// « Parité » se tiennent côte à côte — le palier où une fiche cesse
   /// d'être compacte laisse ~370 dp à chaque carte, assez pour ses barres.
   static const double hrDashboardTwoColumnsMin = detailCompactMax;
+
+  /// RH · Personnel ▸ Tableau de bord : les panneaux vont par deux dès que
+  /// chacun garde 360 dp (2 × 360 et 16 d'écart), mesuré sur la largeur reçue.
+  static const double hrDashPanelsTwoColumnsMin = 736.0;
 
   /// RH · Personnel, « Par catégorie » : en deçà, une ligne passe sur deux
   /// niveaux (libellé et compte, puis la barre) — à côté d'un libellé de
@@ -419,6 +512,87 @@ class AppBreakpoints {
   /// 118, sans le genre).
   static const double palmaresCompactMax = 700.0;
 
-  /// Palmarès : la colonne Mention de la grille n'apparaît qu'au-delà.
-  static const double palmaresMentionColumnMin = 1240.0;
+  /// Largeur de la carte sous laquelle la feuille de cotes resserre Place
+  /// et Élève : à 620 (tablette, menu replié) les noms restent entiers.
+  static const double palmaresGridCompactMax = 520.0;
+
+  /// Palmarès v2 : l'état et ce qui bloque sur une ligne, puis sur deux.
+  static const double palmaresStateRowMin = 860.0;
+  static const double palmaresStateChecksMin = 520.0;
+
+  /// Les prix par branche et la suite de l'excellence : quatre colonnes,
+  /// puis deux.
+  static const double palmaresPrizeFourMin = 900.0;
+  static const double palmaresPrizeTwoMin = 500.0;
+
+  // Première inscription v2 : seuils de largeur du panneau de résultats.
+  /// Tête de résultats : sous cette largeur de panneau, Excel et PDF passent
+  /// sous le titre (img04).
+  static const feHeadOneRowMin = 480.0;
+
+  /// « Trier par » et « Masquer les désactivés » sur une ligne (v2.2, img20)
+  /// dès cette largeur de panneau ; en deçà, l'interrupteur passe dessous.
+  static const feSortToggleOneRowMin = 780.0;
+
+  /// Largeur du tableau dès laquelle Classe et Frais ont leur colonne : la
+  /// maquette les sépare dès ~1060 (avant : 1240, recette du 15/12).
+  static const feTableSplitMin = 1060.0;
+
+  /// Carte de l'étape Pièces : gestes à droite du titre à partir d'ici, sous
+  /// le titre en deçà (largeur de la carte, pas de l'écran).
+  static const double asstDocInlineMin = 520;
+
+  /// Résultats ▸ Tableau de bord v2 : les filtres sur une ligne, et la
+  /// synthèse à côté de ses compteurs.
+  static const double resultsFiltersRowMin = 600.0;
+
+  /// Bandeaux d'Agenda & Horaires : l'action se place à droite du titre.
+  static const double agendaHeroActionRowMin = 600.0;
+  static const double resultsFillSummaryRowMin = 860.0;
+  static const double resultsFillRowMin = 760.0;
+  static const double resultsRateThreeColumnsMin = 900.0;
+  static const double resultsPodiumMin = 280.0;
+  static const double resultsRankRowMin = 440.0;
+
+  /// Bulletins v2 : la liste passe en tableau, puis montre les numéros.
+  static const double bulletinsTableMin = 700;
+  static const double bulletinsNumberMin = 940;
+
+  /// Documents v2 : l'aperçu passe à droite des étapes, et les documents sur
+  /// trois colonnes ; l'historique passe en colonnes.
+  static const double documentsPreviewSideMin = 640;
+  static const double documentsKindMin = 180;
+  static const double documentsSuggestionMin = 260;
+  static const double documentsTableMin = 760;
+
+  /// Journal des sorties : mode, nature et recherche sur un même rang.
+  static const double salaryFlowFiltersOneLineMin = 1000.0;
+
+  /// RH · Présences ▸ Fiche individuelle : sous 900 de fenêtre, le tableau
+  /// devient des cartes, les tuiles défilent et l'année montre cinq mois.
+  static const double hrPresFileNarrowMax = 900.0;
+
+  /// Agenda ▸ Emploi du temps : la fiche d'une séance range ses faits deux par
+  /// ligne à partir d'ici (largeur reçue, ramenée à la taille du texte).
+  static const double timetableFactsTwoColMin = 280.0;
+
+  /// Répartition des élèves — largeurs reçues par les blocs : quatre tuiles
+  /// sur une ligne, trois puis quatre cartes de niveaux, trois colonnes de
+  /// classes, deux colonnes.
+  static const double clsRepTilesRowMin = 700.0;
+  static const double clsRepCardsTwoMin = 600.0;
+  static const double clsRepCardsThreeMin = 900.0;
+  static const double clsRepCardsFourMin = 1122.0;
+  static const double clsRepColumnsTwoMin = 560.0;
+  static const double clsRepColumnsThreeMin = 960.0;
+
+  /// Sous cette largeur, le sexe passe sur l'avatar pour laisser le nom entier.
+  static const double clsRepStudentWideMin = 340.0;
+
+  /// Classes ▸ Tableau de bord : sous cette fenêtre, le tableau perd Cycle et
+  /// Inactifs (spec v2, §4.1).
+  static const double clsDashTableFullMin = 1000.0;
+
+  /// Les cinq tuiles tiennent sur une ligne dès cette largeur de bandeau.
+  static const double clsDashTilesOneRowMin = 860.0;
 }

@@ -13,8 +13,6 @@ class ClassResultsAddress extends Equatable {
   static const studentParam = 'eleve';
   static const viewParam = 'vue';
   static const outcomeParam = 'filtre';
-  static const genderParam = 'genre';
-  static const bucketParam = 'tranche';
 
   static const keys = [
     classParam,
@@ -22,15 +20,12 @@ class ClassResultsAddress extends Equatable {
     studentParam,
     viewParam,
     outcomeParam,
-    genderParam,
-    bucketParam,
   ];
 
   static final _key = RegExp(r'^[A-Z0-9_:]{1,64}$');
   static final _uuid = RegExp(
     r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$',
   );
-  static final _bucket = RegExp(r'^\d{1,3}-\d{1,3}$');
 
   final String? classroomId;
   final String? cibleKey;
@@ -51,21 +46,15 @@ class ClassResultsAddress extends Equatable {
     viewParam: filters.tab == ClassResultsTab.courses ? 'cours' : null,
     outcomeParam: switch (filters.outcome) {
       ClassResultsOutcome.all => null,
-      ClassResultsOutcome.pass => 'reussite',
-      ClassResultsOutcome.fail => 'echec',
+      ClassResultsOutcome.support => 'echec',
+      ClassResultsOutcome.rising => 'progres',
+      ClassResultsOutcome.falling => 'baisse',
       ClassResultsOutcome.unranked => 'non-classes',
     },
-    genderParam: switch (filters.gender) {
-      ClassResultsGender.all => null,
-      ClassResultsGender.girls => 'filles',
-      ClassResultsGender.boys => 'garcons',
-    },
-    bucketParam: filters.bucket,
   };
 
   factory ClassResultsAddress.fromParams(Map<String, String?> values) {
     final classroom = _uuidOf(values[classParam]);
-    final bucket = values[bucketParam]?.trim();
     return ClassResultsAddress(
       classroomId: classroom,
       cibleKey: classroom == null ? null : _keyOf(values[cibleParam]),
@@ -75,17 +64,12 @@ class ClassResultsAddress extends Equatable {
             ? ClassResultsTab.courses
             : ClassResultsTab.ranking,
         outcome: switch (values[outcomeParam]) {
-          'reussite' => ClassResultsOutcome.pass,
-          'echec' => ClassResultsOutcome.fail,
+          'echec' => ClassResultsOutcome.support,
+          'progres' => ClassResultsOutcome.rising,
+          'baisse' => ClassResultsOutcome.falling,
           'non-classes' => ClassResultsOutcome.unranked,
           _ => ClassResultsOutcome.all,
         },
-        gender: switch (values[genderParam]) {
-          'filles' => ClassResultsGender.girls,
-          'garcons' => ClassResultsGender.boys,
-          _ => ClassResultsGender.all,
-        },
-        bucket: bucket != null && _bucket.hasMatch(bucket) ? bucket : null,
       ),
     );
   }

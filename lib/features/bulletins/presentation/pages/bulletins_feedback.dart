@@ -40,6 +40,27 @@ abstract final class BulletinsFeedback {
     );
   }
 
+  /// Pourquoi une remise n'a pas été enregistrée.
+  static String remiseError(
+    AppLocalizations l10n,
+    BulletinsRemiseState state,
+  ) => state.error == ResultatsErrorType.forbidden
+      ? l10n.bulletinsRemiseForbidden
+      : l10n.bulletinsRemiseFailed;
+
+  /// Pourquoi le geste n'a rien changé à ce bulletin ; `null` : il a abouti.
+  static String? refusOf(
+    AppLocalizations l10n,
+    BulletinsRemiseState state,
+    String bulletinId,
+  ) => state.error != null
+      ? remiseError(l10n, state)
+      : switch (state.refusDe(bulletinId)) {
+          RemiseLigneStatut.notToday => l10n.bulletinsRemiseNotToday(1),
+          RemiseLigneStatut.rejected => l10n.bulletinsRemiseRefused(1),
+          _ => null,
+        };
+
   static void onRemise(BuildContext context, BulletinsRemiseState state) {
     final l10n = AppLocalizations.of(context)!;
     final resultat = state.resultat;
@@ -59,9 +80,7 @@ abstract final class BulletinsFeedback {
             annuler
                 ? l10n.bulletinsRemiseCancelled(faites)
                 : l10n.bulletinsRemiseDone(faites),
-          state.error == ResultatsErrorType.forbidden
-              ? l10n.bulletinsRemiseForbidden
-              : l10n.bulletinsRemiseFailed,
+          remiseError(l10n, state),
         ].join(' '),
       );
       return;

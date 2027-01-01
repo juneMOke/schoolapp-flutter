@@ -8,18 +8,22 @@ import 'package:school_app_flutter/core/helpers/phone_number_format.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/core/offline/id_generator.dart';
 import 'package:school_app_flutter/core/money/exchange_rate.dart';
-import 'package:school_app_flutter/core/money/money.dart';
+import 'package:school_app_flutter/core/money/money_bag.dart';
+import 'package:school_app_flutter/core/money/currency_code.dart';
 import 'package:school_app_flutter/core/money/exchange_rate_reader.dart';
 import 'package:school_app_flutter/core/money/tender_composition.dart';
-import 'package:school_app_flutter/core/money/tender_settlement.dart';
 import 'package:school_app_flutter/core/offline/sync_engine.dart'
     show Clock, systemClock;
 import 'package:school_app_flutter/features/boutique/data/local/boutique_sale_local_models.dart';
 import 'package:school_app_flutter/features/boutique/data/local/boutique_sale_write_dao.dart';
+import 'package:school_app_flutter/features/boutique/data/local/boutique_stock_dao.dart';
 import 'package:school_app_flutter/features/boutique/data/sync/boutique_sale_sync_models.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/boutique_cart.dart';
+import 'package:school_app_flutter/features/boutique/domain/entities/boutique_stock.dart';
 import 'package:school_app_flutter/features/boutique/domain/entities/recorded_sale.dart';
 import 'package:school_app_flutter/features/boutique/domain/repositories/boutique_sale_repository.dart';
+import 'package:school_app_flutter/features/boutique/domain/rules/cart_checkout.dart';
+import 'package:school_app_flutter/features/boutique/domain/rules/cart_delivery.dart';
 
 /// Encaissement local-first : la vente est écrite, l'outbox la portera.
 ///
@@ -43,6 +47,10 @@ class BoutiqueSaleRepositoryImpl implements BoutiqueSaleRepository {
   /// fabriquer un couple perçu/vendu que la base ne justifierait pas.
   final ExchangeRateReader? _rates;
 
+  /// Le stock relu au moment d'écrire : c'est lui qui dit ce qui part avec le
+  /// client et ce qui sera remis plus tard.
+  final BoutiqueStockDao? _stock;
+
   /// Pousse l'outbox sans l'attendre, juste après l'écriture : le ticket ne
   /// sort qu'avec le numéro définitif, que seul l'ACK apporte. Même geste que
   /// l'encaissement d'un versement.
@@ -56,6 +64,7 @@ class BoutiqueSaleRepositoryImpl implements BoutiqueSaleRepository {
     Clock now = systemClock,
     DateTime Function() wallClock = DateTime.now,
     ExchangeRateReader? rates,
+    BoutiqueStockDao? stock,
     Future<void> Function()? flush,
   }) : _dao = dao,
        _currentUser = currentUser,
@@ -64,30 +73,35 @@ class BoutiqueSaleRepositoryImpl implements BoutiqueSaleRepository {
        _now = now,
        _wallClock = wallClock,
        _rates = rates,
+       _stock = stock,
        _flush = flush;
 
   @override
   Future<Either<Failure, RecordedSale>> recordSale({
     required BoutiqueCart cart,
     required String academicYearId,
+    required MoneyBag expectedDue,
+    int expectedFrancChangeCents = 0,
     String? cashierName,
   }) async {
-    // Fail-fast LOCAL plutôt que de subir un refus serveur : un 422 arriverait
-    // sur une vente déjà encaissée, immobiliserait l'argent en SYNC_ERROR, et
-    // ne dirait au guichet rien qu'il puisse corriger.
-    if (!cart.canCollect) {
+    final collectedAt = _wallClock();
+    final checkout = CartCheckout.of(
+      cart,
+      usdToCdf: CartCheckout.rateAt(
+        await _rates?.forCurrentSchool() ?? const <ExchangeRate>[],
+        collectedAt,
+      ),
+    );
+    // Un refus serveur arriverait sur une vente déjà encaissée : on refuse ici.
+    final settlement = checkout.settlement;
+    if (!checkout.canCollect || settlement == null) {
       return const Left(
         ValidationFailure('Le panier n\'est pas prêt à être encaissé.'),
       );
     }
-    final collectedAt = _wallClock();
-    // Le sélecteur ne propose pas l'avenir ; seule une horloge qui recule entre
-    // le choix et l'encaissement le produit. Le serveur ramènerait la vente à
-    // son heure à lui, en silence : mieux vaut que le guichet le voie.
-    if (cart.isFutureAt(collectedAt)) {
-      return const Left(
-        ValidationFailure('La date de la vente est dans le futur.'),
-      );
+    if (checkout.due != expectedDue ||
+        checkout.francChangeCents != expectedFrancChangeCents) {
+      return const Left(SaleAmountChangedFailure());
     }
     final schoolId = _currentUser.schoolId;
     if (schoolId == null || schoolId.isEmpty) {
@@ -108,8 +122,11 @@ class BoutiqueSaleRepositoryImpl implements BoutiqueSaleRepository {
 
     try {
       final nowMs = _now();
-      // Le jour choisi au guichet, à l'heure réelle de l'encaissement.
-      final soldAt = cart.soldAtFor(collectedAt).toUtc().toIso8601String();
+      final soldAt = collectedAt.toUtc().toIso8601String();
+      final delivery = CartDelivery.of(
+        cart,
+        BoutiqueStock(await _stock?.levels(schoolId) ?? const {}),
+      );
       final saleId = _ids.newId();
       final payer = cart.payer;
       // La vente porte ses montants PAR DEVISE, et chaque ligne la sienne : un
@@ -135,7 +152,9 @@ class BoutiqueSaleRepositoryImpl implements BoutiqueSaleRepository {
           );
         }
 
-        final lineId = _ids.newId();
+        // La clé du panier devient l'identifiant vendu : un panier revenu
+        // après une coupure se reconnaît comme déjà encaissé.
+        final lineId = line.key;
         lines.add(
           BoutiqueSaleLineLocalModel(
             id: lineId,
@@ -151,6 +170,7 @@ class BoutiqueSaleRepositoryImpl implements BoutiqueSaleRepository {
             schoolLevelId: line.effectiveLevelId,
             size: line.size,
             quantity: line.quantity,
+            deliveredQuantity: delivery.deliveredOf(line.key),
             unitPriceInCents: unitPrice,
             lineTotalInCents: lineTotal,
             // Celle de l'ARTICLE tel qu'il a été vendu : c'est ce que le tiroir
@@ -161,6 +181,8 @@ class BoutiqueSaleRepositoryImpl implements BoutiqueSaleRepository {
         );
         wireLines.add(
           BoutiqueSaleLineInput(
+            id: lineId,
+            deliveredQuantity: delivery.deliveredOf(line.key),
             articleId: line.article.id,
             beneficiaryStudentId: line.beneficiary?.studentId,
             schoolLevelId: line.effectiveLevelId,
@@ -200,27 +222,36 @@ class BoutiqueSaleRepositoryImpl implements BoutiqueSaleRepository {
         soldAt: soldAt,
         deviceId: deviceId,
         updatedAt: nowMs,
+        changeGivenInCents: settlement.changeCdfCents > 0
+            ? settlement.changeCdfCents
+            : null,
       );
 
-      // Ce qui est ENTRÉ DANS LE TIROIR, à côté de ce qui a été vendu.
-      final settlement = TenderSettlement(
-        rates: await _rates?.forCurrentSchool() ?? const <ExchangeRate>[],
-        // Le taux de l'ENCAISSEMENT, pas celui du jour choisi : c'est
-        // maintenant que l'argent entre dans le tiroir. Le bundle ne porte
-        // d'ailleurs aucun point antérieur au taux en vigueur.
-        at: collectedAt.toUtc(),
-      );
-      final settlementLines = [
-        for (final due in amounts.entries) _settle(settlement, cart, due),
-      ];
-      final tenders = settlement.tendersFor(settlementLines);
-
-      // Fail-fast LOCAL sur le couple perçu/vendu, comme au guichet : un refus
-      // serveur arriverait sur une vente déjà encaissée et l'immobiliserait en
-      // SYNC_ERROR, sans rien que le comptoir puisse corriger.
+      final tenders = settlement.tenders;
+      // Le couple perçu/vendu se vérifie hors arrondi : celui-ci est déclaré à
+      // part, et dépasserait la tolérance de conversion. Un prix en francs
+      // payé en dollars n'y passe pas : son rendu se rapproche par construction
+      // (`CounterConversion`, vecteurs partagés avec le serveur).
+      bool inDollars(String pivot, String currency) =>
+          pivot == CurrencyCode.cdf && currency == CurrencyCode.usd;
       final violation = TenderComposition.check(
-        allocations: amounts.entries,
-        tenders: tenders,
+        allocations: amounts.entries.where(
+          (m) => !tenders.any(
+            (t) =>
+                t.pivotCurrency == m.currency &&
+                inDollars(t.pivotCurrency, t.currency),
+          ),
+        ),
+        tenders: [
+          for (final tender in tenders)
+            if (!inDollars(tender.pivotCurrency, tender.currency))
+              TenderDraft(
+                amountInCents: tender.amountInCents - tender.roundingInCents,
+                currency: tender.currency,
+                rateMicros: tender.rateMicros,
+                pivotCurrency: tender.pivotCurrency,
+              ),
+        ],
       );
       if (violation != null) {
         return Left(ValidationFailure(violation.message));
@@ -236,7 +267,9 @@ class BoutiqueSaleRepositoryImpl implements BoutiqueSaleRepository {
           payerPhoneNumber: phone,
           amounts: amounts,
           tenders: tenders,
+          changeGivenInCents: sale.changeGivenInCents,
           soldAt: soldAt,
+          saleContract: BoutiqueSaleInput.contractV2,
         ),
         lines: wireLines,
         authorId: authorId,
@@ -257,7 +290,9 @@ class BoutiqueSaleRepositoryImpl implements BoutiqueSaleRepository {
               amountInCents: tender.amountInCents,
               currency: tender.currency,
               rateMicros: tender.rateMicros,
+              rateText: tender.rateText,
               pivotCurrency: tender.pivotCurrency,
+              roundingInCents: tender.roundingInCents,
             ),
         ],
       );
@@ -277,42 +312,6 @@ class BoutiqueSaleRepositoryImpl implements BoutiqueSaleRepository {
     final flush = _flush;
     if (flush == null) return;
     unawaited(flush().catchError((Object _) {}));
-  }
-
-  /// Le règlement d'une devise du panier, tel que le comptoir l'a décidé.
-  ///
-  /// Sans devise de règlement choisie, c'est l'identité : le client paie dans la
-  /// devise du catalogue, il n'y a ni taux ni conversion.
-  ///
-  /// ⚠️ **Le montant dû n'est jamais négociable ici** — et c'est la différence
-  /// avec le guichet. Une vente est comptant **intégral** (invariant I-5, aucune
-  /// colonne de reste sur `boutique_sales`) : ce qui entre dans le tiroir vaut
-  /// toujours le prix du panier converti. Le montant saisi au comptoir ne sert
-  /// qu'à une chose, rendre la monnaie : posé au-dessus du dû, l'excédent
-  /// repart avec le client ; posé en dessous, il ne fabrique pas une vente à
-  /// moitié payée — l'écran le signale, et le tiroir garde le compte juste.
-  SettlementLine _settle(
-    TenderSettlement settlement,
-    BoutiqueCart cart,
-    Money due,
-  ) {
-    final tender = cart.tenderFor(due.currency);
-    final target = tender.currency.isEmpty ? due.currency : tender.currency;
-    final line = settlement.fromSettled(
-      settledCurrency: due.currency,
-      tenderCurrency: target,
-      settledCents: due.amountInCents,
-    );
-    final tendered = tender.tenderedCents ?? 0;
-    if (tendered <= line.tenderCents) return line;
-    return SettlementLine(
-      settledCurrency: line.settledCurrency,
-      tenderCurrency: line.tenderCurrency,
-      rate: line.rate,
-      settledCents: line.settledCents,
-      tenderCents: line.tenderCents,
-      changeCents: tendered - line.tenderCents,
-    );
   }
 
   /// `NOM Post-nom Prénom`, nom en capitales — l'ordre RDC, et celui que le

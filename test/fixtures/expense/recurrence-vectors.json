@@ -1,0 +1,354 @@
+{
+  "schedules": [
+    {
+      "name": "tous les mois, le 5",
+      "anchorDate": "2026-10-05",
+      "frequency": "MONTHLY",
+      "expected": {
+        "dueDates": [
+          "2026-11-05",
+          "2026-12-05",
+          "2027-01-05",
+          "2027-02-05",
+          "2027-03-05",
+          "2027-04-05"
+        ],
+        "notDueDates": [
+          "2026-10-05",
+          "2026-11-06",
+          "2026-09-05"
+        ]
+      }
+    },
+    {
+      "name": "le 31 : fin de mois, puis le 31 revient",
+      "anchorDate": "2027-01-31",
+      "frequency": "MONTHLY",
+      "expected": {
+        "dueDates": [
+          "2027-02-28",
+          "2027-03-31",
+          "2027-04-30",
+          "2027-05-31",
+          "2027-06-30",
+          "2027-07-31"
+        ],
+        "notDueDates": [
+          "2027-03-28",
+          "2027-03-30"
+        ]
+      }
+    },
+    {
+      "name": "le 30 janvier d'une année bissextile",
+      "anchorDate": "2028-01-30",
+      "frequency": "MONTHLY",
+      "expected": {
+        "dueDates": [
+          "2028-02-29",
+          "2028-03-30",
+          "2028-04-30",
+          "2028-05-30",
+          "2028-06-30",
+          "2028-07-30"
+        ],
+        "notDueDates": [
+          "2028-02-28"
+        ]
+      }
+    },
+    {
+      "name": "tous les trois mois, à travers l'année",
+      "anchorDate": "2026-11-30",
+      "frequency": "QUARTERLY",
+      "expected": {
+        "dueDates": [
+          "2027-02-28",
+          "2027-05-30",
+          "2027-08-30",
+          "2027-11-30",
+          "2028-02-29",
+          "2028-05-30"
+        ],
+        "notDueDates": [
+          "2026-12-30",
+          "2027-01-30"
+        ]
+      }
+    }
+  ],
+  "series": [
+    {
+      "name": "l'origine seule : le mois suivant",
+      "anchorDate": "2026-10-05",
+      "frequency": "MONTHLY",
+      "stopped": false,
+      "expenses": [
+        {
+          "dueDate": "2026-10-05",
+          "status": "PAID",
+          "deleted": false
+        }
+      ],
+      "skippedDueDates": [],
+      "today": "2026-12-26",
+      "expected": {
+        "nextDueDate": "2026-11-05",
+        "lastExpenseDueDate": "2026-10-05",
+        "announced": true
+      }
+    },
+    {
+      "name": "plusieurs échéances manquées : la plus ancienne d'abord",
+      "anchorDate": "2026-08-05",
+      "frequency": "MONTHLY",
+      "stopped": false,
+      "expenses": [
+        {
+          "dueDate": "2026-08-05",
+          "status": "PAID",
+          "deleted": false
+        }
+      ],
+      "skippedDueDates": [],
+      "today": "2026-12-26",
+      "expected": {
+        "nextDueDate": "2026-09-05",
+        "lastExpenseDueDate": "2026-08-05",
+        "announced": true
+      }
+    },
+    {
+      "name": "une échéance sautée entre deux préparées",
+      "anchorDate": "2026-10-05",
+      "frequency": "MONTHLY",
+      "stopped": false,
+      "expenses": [
+        {
+          "dueDate": "2026-10-05",
+          "status": "PAID",
+          "deleted": false
+        },
+        {
+          "dueDate": "2026-12-05",
+          "status": "PENDING",
+          "deleted": false
+        }
+      ],
+      "skippedDueDates": [
+        "2026-11-05"
+      ],
+      "today": "2026-12-26",
+      "expected": {
+        "nextDueDate": "2027-01-05",
+        "lastExpenseDueDate": "2026-12-05",
+        "announced": true
+      }
+    },
+    {
+      "name": "un trou avant une échéance préparée reste à faire",
+      "anchorDate": "2026-10-05",
+      "frequency": "MONTHLY",
+      "stopped": false,
+      "expenses": [
+        {
+          "dueDate": "2026-10-05",
+          "status": "PAID",
+          "deleted": false
+        },
+        {
+          "dueDate": "2026-12-05",
+          "status": "PAID",
+          "deleted": false
+        }
+      ],
+      "skippedDueDates": [],
+      "today": "2026-12-26",
+      "expected": {
+        "nextDueDate": "2026-11-05",
+        "lastExpenseDueDate": "2026-12-05",
+        "announced": true
+      }
+    },
+    {
+      "name": "une demande refusée traite son échéance, sans préremplir",
+      "anchorDate": "2026-10-05",
+      "frequency": "MONTHLY",
+      "stopped": false,
+      "expenses": [
+        {
+          "dueDate": "2026-10-05",
+          "status": "PAID",
+          "deleted": false
+        },
+        {
+          "dueDate": "2026-11-05",
+          "status": "REFUSED",
+          "deleted": false
+        }
+      ],
+      "skippedDueDates": [],
+      "today": "2026-12-26",
+      "expected": {
+        "nextDueDate": "2026-12-05",
+        "lastExpenseDueDate": "2026-10-05",
+        "announced": true
+      }
+    },
+    {
+      "name": "une demande reprise la libère",
+      "anchorDate": "2026-10-05",
+      "frequency": "MONTHLY",
+      "stopped": false,
+      "expenses": [
+        {
+          "dueDate": "2026-10-05",
+          "status": "PAID",
+          "deleted": false
+        },
+        {
+          "dueDate": "2026-11-05",
+          "status": "RETRACTED",
+          "deleted": false
+        }
+      ],
+      "skippedDueDates": [],
+      "today": "2026-12-26",
+      "expected": {
+        "nextDueDate": "2026-11-05",
+        "lastExpenseDueDate": "2026-10-05",
+        "announced": true
+      }
+    },
+    {
+      "name": "une demande supprimée la libère",
+      "anchorDate": "2026-10-05",
+      "frequency": "MONTHLY",
+      "stopped": false,
+      "expenses": [
+        {
+          "dueDate": "2026-10-05",
+          "status": "PAID",
+          "deleted": false
+        },
+        {
+          "dueDate": "2026-11-05",
+          "status": "PENDING",
+          "deleted": true
+        }
+      ],
+      "skippedDueDates": [],
+      "today": "2026-12-26",
+      "expected": {
+        "nextDueDate": "2026-11-05",
+        "lastExpenseDueDate": "2026-10-05",
+        "announced": true
+      }
+    },
+    {
+      "name": "origine refusée, rien d'autre : la série se tait",
+      "anchorDate": "2026-10-05",
+      "frequency": "MONTHLY",
+      "stopped": false,
+      "expenses": [
+        {
+          "dueDate": "2026-10-05",
+          "status": "REFUSED",
+          "deleted": false
+        }
+      ],
+      "skippedDueDates": [],
+      "today": "2026-12-26",
+      "expected": {
+        "nextDueDate": null,
+        "lastExpenseDueDate": null,
+        "announced": false
+      }
+    },
+    {
+      "name": "origine supprimée, une suite payée : la série continue",
+      "anchorDate": "2026-10-05",
+      "frequency": "MONTHLY",
+      "stopped": false,
+      "expenses": [
+        {
+          "dueDate": "2026-10-05",
+          "status": "PENDING",
+          "deleted": true
+        },
+        {
+          "dueDate": "2026-11-05",
+          "status": "PAID",
+          "deleted": false
+        }
+      ],
+      "skippedDueDates": [],
+      "today": "2026-12-26",
+      "expected": {
+        "nextDueDate": "2026-12-05",
+        "lastExpenseDueDate": "2026-11-05",
+        "announced": true
+      }
+    },
+    {
+      "name": "arrêtée",
+      "anchorDate": "2026-10-05",
+      "frequency": "MONTHLY",
+      "stopped": true,
+      "expenses": [
+        {
+          "dueDate": "2026-10-05",
+          "status": "PAID",
+          "deleted": false
+        }
+      ],
+      "skippedDueDates": [],
+      "today": "2026-12-26",
+      "expected": {
+        "nextDueDate": null,
+        "lastExpenseDueDate": "2026-10-05",
+        "announced": false
+      }
+    },
+    {
+      "name": "dans dix jours : annoncée",
+      "anchorDate": "2026-10-05",
+      "frequency": "QUARTERLY",
+      "stopped": false,
+      "expenses": [
+        {
+          "dueDate": "2026-10-05",
+          "status": "PAID",
+          "deleted": false
+        }
+      ],
+      "skippedDueDates": [],
+      "today": "2026-12-26",
+      "expected": {
+        "nextDueDate": "2027-01-05",
+        "lastExpenseDueDate": "2026-10-05",
+        "announced": true
+      }
+    },
+    {
+      "name": "dans onze jours : pas encore",
+      "anchorDate": "2026-10-05",
+      "frequency": "QUARTERLY",
+      "stopped": false,
+      "expenses": [
+        {
+          "dueDate": "2026-10-05",
+          "status": "PAID",
+          "deleted": false
+        }
+      ],
+      "skippedDueDates": [],
+      "today": "2026-12-25",
+      "expected": {
+        "nextDueDate": "2027-01-05",
+        "lastExpenseDueDate": "2026-10-05",
+        "announced": false
+      }
+    }
+  ]
+}

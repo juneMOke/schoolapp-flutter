@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/features/treasury/presentation/helpers/treasury_tones.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
@@ -36,36 +38,39 @@ class AdjustAmountSummary extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(AppSpacing.md),
           decoration: BoxDecoration(
-            color: accent.withValues(alpha: 0.08),
+            color: TreasuryTones.currency(currency).soft,
             borderRadius: AppRadius.brMd,
-            border: Border.all(color: accent.withValues(alpha: 0.25)),
+            border: Border.all(color: TreasuryTones.currency(currency).border),
           ),
-          child: Wrap(
-            spacing: AppSpacing.lg,
-            runSpacing: AppSpacing.sm,
-            crossAxisAlignment: WrapCrossAlignment.center,
+          child: Row(
             children: [
-              _Figure(
-                label: l10n.treasuryAdjustCurrent,
-                value: TreasuryFormat.money(currentInCents, currency),
-                color: accent,
-                struck: changed,
+              Expanded(
+                child: _Figure(
+                  label: l10n.treasuryAdjustCurrent,
+                  value: TreasuryFormat.money(currentInCents, currency),
+                  color: accent,
+                  struck: changed,
+                ),
               ),
               if (changed) ...[
-                Icon(Icons.arrow_forward, color: accent),
-                _Figure(
-                  label: l10n.treasuryAdjustAfter,
-                  value: TreasuryFormat.money(next, currency),
+                const SizedBox(width: AppSpacing.sm),
+                Icon(
+                  Icons.arrow_forward,
                   color: accent,
+                  size: AppSpacing.lg + 2,
+                ),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: _Figure(
+                    label: l10n.treasuryAdjustAfter,
+                    value: TreasuryFormat.money(next, currency),
+                    color: accent,
+                  ),
                 ),
               ],
             ],
           ),
         ),
-        if (changed) ...[
-          const SizedBox(height: AppSpacing.sm),
-          _DeltaBanner(delta: next - currentInCents, currency: currency),
-        ],
       ],
     );
   }
@@ -95,12 +100,17 @@ class _Figure extends StatelessWidget {
           label.toUpperCase(),
           style: AppTypography.labelCaps.copyWith(color: color),
         ),
-        Text(
-          value,
-          softWrap: false,
-          style: AppTextStyles.totalAmountLora.copyWith(
-            color: AppColors.bleuProfond,
-            decoration: struck ? TextDecoration.lineThrough : null,
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            value,
+            softWrap: false,
+            style: AppTextStyles.moneyTabular.copyWith(
+              fontSize: AppDimensions.treasuryPeriodTotalSize,
+              fontWeight: FontWeight.w800,
+              color: AppColors.bleuProfond,
+              decoration: struck ? TextDecoration.lineThrough : null,
+            ),
           ),
         ),
       ],
@@ -108,11 +118,16 @@ class _Figure extends StatelessWidget {
   );
 }
 
-class _DeltaBanner extends StatelessWidget {
+/// « Ajustement de +80,00 $ », sous le montant saisi.
+class AdjustDeltaBanner extends StatelessWidget {
   final int delta;
   final TreasuryCurrency currency;
 
-  const _DeltaBanner({required this.delta, required this.currency});
+  const AdjustDeltaBanner({
+    super.key,
+    required this.delta,
+    required this.currency,
+  });
 
   @override
   Widget build(BuildContext context) {

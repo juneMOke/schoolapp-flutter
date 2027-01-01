@@ -14,7 +14,14 @@ class GrilleIntitules {
   /// Le cours n'a pas d'examen : maximum nul ou à 0 sur sa ligne de barème.
   final bool sansExamen;
 
-  const GrilleIntitules({required this.grille, required this.sansExamen});
+  /// Les périodes où la direction a déclaré le cours « sans examen ».
+  final Set<String> periodesSansExamen;
+
+  const GrilleIntitules({
+    required this.grille,
+    required this.sansExamen,
+    this.periodesSansExamen = const {},
+  });
 
   IntituleColonne? sousPeriode(RefSousPeriodeRow sousPeriode) {
     final motifs = grille;
@@ -27,7 +34,10 @@ class GrilleIntitules {
     );
   }
 
-  ColonneExamen examen(int ordrePeriode) {
+  ColonneExamen examen(String periodeId, int ordrePeriode) {
+    if (periodesSansExamen.contains(periodeId)) {
+      return const ColonneExamen.absente();
+    }
     final motifs = grille;
     if (motifs == null) return const ColonneExamen.inconnue();
     if (sansExamen) return const ColonneExamen.absente();

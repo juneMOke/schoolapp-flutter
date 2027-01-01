@@ -1,0 +1,1562 @@
+{
+  "description": "RH · Personnel v2 : chiffres, liste, filtres, ordres et recherche du tableau de bord, joués par le serveur et par la tablette. « filed » : codes des pièces versées. « contracts » : périodes vivantes. « lists » : identifiants attendus, dans l'ordre. À noms égaux, l'ordre est celui de l'identifiant écrit en texte, en minuscules.",
+  "cases": [
+    {
+      "name": "une école entière",
+      "asOf": "2026-12-26",
+      "schoolYearStart": "2026-09-07",
+      "agents": [
+        {
+          "id": "f0000000-0000-4000-8000-000000000001",
+          "staffNumber": "ETL-AG-0001",
+          "lastName": "KALALA",
+          "middleName": "MUTOMBO",
+          "firstName": "DIDIER",
+          "sex": "M",
+          "category": "ENSEIGNANT",
+          "jobTitle": "Enseignant de cours",
+          "entryDate": "2023-09-04",
+          "branches": [
+            "Mathématiques",
+            "Physique"
+          ],
+          "contracts": [
+            {
+              "kind": "VACATAIRE",
+              "effectiveFrom": "2023-09-04",
+              "endsOn": null
+            }
+          ],
+          "filed": [
+            "ID",
+            "DP"
+          ],
+          "expected": {
+            "seniorityYears": 3,
+            "seniorityBand": "Y2_5",
+            "contractKind": "VACATAIRE",
+            "dossier": {
+              "provided": 2,
+              "required": 3
+            }
+          }
+        },
+        {
+          "id": "10000000-0000-4000-8000-000000000002",
+          "staffNumber": "ETL-AG-0002",
+          "lastName": "Kalala",
+          "middleName": "Mutombo",
+          "firstName": "Didier",
+          "sex": "M",
+          "category": "APPUI",
+          "jobTitle": "Sentinelle",
+          "entryDate": "2023-09-04",
+          "branches": [],
+          "contracts": [
+            {
+              "kind": "VACATAIRE",
+              "effectiveFrom": "2023-09-04",
+              "endsOn": null
+            }
+          ],
+          "filed": [
+            "ID",
+            "DP",
+            "CP"
+          ],
+          "expected": {
+            "seniorityYears": 3,
+            "seniorityBand": "Y2_5",
+            "contractKind": "VACATAIRE",
+            "dossier": {
+              "provided": 3,
+              "required": 3
+            }
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000003",
+          "staffNumber": "ETL-AG-0003",
+          "lastName": "N'SIMBA",
+          "middleName": "KIALA",
+          "firstName": "HERVÉ",
+          "sex": "M",
+          "category": "ENSEIGNANT",
+          "jobTitle": "Enseignant de cours",
+          "entryDate": "2024-12-26",
+          "branches": [
+            "Anglais"
+          ],
+          "contracts": [
+            {
+              "kind": "PERMANENT",
+              "effectiveFrom": "2024-12-26",
+              "endsOn": null
+            }
+          ],
+          "filed": [
+            "ID",
+            "DP",
+            "LD",
+            "CT"
+          ],
+          "expected": {
+            "seniorityYears": 2,
+            "seniorityBand": "Y2_5",
+            "contractKind": "PERMANENT",
+            "dossier": {
+              "provided": 4,
+              "required": 4
+            }
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000004",
+          "staffNumber": "ETL-AG-0004",
+          "lastName": "NSIMBA",
+          "middleName": "KIALA",
+          "firstName": "HERVÉ",
+          "sex": "M",
+          "category": "ENSEIGNANT",
+          "jobTitle": "Enseignant de cours",
+          "entryDate": "2024-12-27",
+          "branches": [
+            "Français"
+          ],
+          "contracts": [
+            {
+              "kind": "PERMANENT",
+              "effectiveFrom": "2024-12-27",
+              "endsOn": null
+            }
+          ],
+          "filed": [
+            "ID",
+            "DP",
+            "CT",
+            "CP"
+          ],
+          "expected": {
+            "seniorityYears": 1,
+            "seniorityBand": "LT_2",
+            "contractKind": "PERMANENT",
+            "dossier": {
+              "provided": 3,
+              "required": 4
+            }
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000005",
+          "staffNumber": "ETL-AG-0005",
+          "lastName": "MBUYI",
+          "middleName": null,
+          "firstName": "JEAN-PIERRE",
+          "sex": "M",
+          "category": "ADMINISTRATIF",
+          "jobTitle": "Préfet des études",
+          "entryDate": "2016-12-26",
+          "branches": [],
+          "contracts": [
+            {
+              "kind": "CONVENTIONNE",
+              "effectiveFrom": "2016-12-26",
+              "endsOn": null
+            }
+          ],
+          "filed": [
+            "ID",
+            "DP",
+            "LD",
+            "AN"
+          ],
+          "expected": {
+            "seniorityYears": 10,
+            "seniorityBand": "Y6_10",
+            "contractKind": "CONVENTIONNE",
+            "dossier": {
+              "provided": 4,
+              "required": 4
+            }
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000006",
+          "staffNumber": "ETL-AG-0006",
+          "lastName": "MBUYI",
+          "middleName": "ALIDA",
+          "firstName": "BÉATRICE",
+          "sex": "F",
+          "category": "ADMINISTRATIF",
+          "jobTitle": "Économe",
+          "entryDate": "2015-12-26",
+          "branches": [],
+          "contracts": [
+            {
+              "kind": "PERMANENT",
+              "effectiveFrom": "2015-12-26",
+              "endsOn": null
+            }
+          ],
+          "filed": [
+            "ID",
+            "DP",
+            "LD",
+            "CT"
+          ],
+          "expected": {
+            "seniorityYears": 11,
+            "seniorityBand": "GT_10",
+            "contractKind": "PERMANENT",
+            "dossier": {
+              "provided": 4,
+              "required": 4
+            }
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000007",
+          "staffNumber": "ETL-AG-0007",
+          "lastName": "ÉLOKO",
+          "middleName": "BAMBA",
+          "firstName": "CŒUR",
+          "sex": "F",
+          "category": "ENSEIGNANT",
+          "jobTitle": "Enseignante de cours",
+          "entryDate": "2020-12-27",
+          "branches": [
+            "Géographie",
+            "Histoire"
+          ],
+          "contracts": [
+            {
+              "kind": "VACATAIRE",
+              "effectiveFrom": "2020-12-27",
+              "endsOn": null
+            },
+            {
+              "kind": "PERMANENT",
+              "effectiveFrom": "2027-01-01",
+              "endsOn": null
+            }
+          ],
+          "filed": [
+            "ID",
+            "DP",
+            "CP"
+          ],
+          "expected": {
+            "seniorityYears": 5,
+            "seniorityBand": "Y2_5",
+            "contractKind": "VACATAIRE",
+            "dossier": {
+              "provided": 3,
+              "required": 3
+            }
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000008",
+          "staffNumber": "ETL-AG-0008",
+          "lastName": "ELOKO",
+          "middleName": "BAMBA",
+          "firstName": "ANNE",
+          "sex": "F",
+          "category": "ADMINISTRATIF",
+          "jobTitle": "Secrétaire",
+          "entryDate": "2020-12-26",
+          "branches": [],
+          "contracts": [
+            {
+              "kind": "PERMANENT",
+              "effectiveFrom": "2020-12-26",
+              "endsOn": "2026-12-25"
+            }
+          ],
+          "filed": [
+            "ID",
+            "DP"
+          ],
+          "expected": {
+            "seniorityYears": 6,
+            "seniorityBand": "Y6_10",
+            "contractKind": null,
+            "dossier": {
+              "provided": 2,
+              "required": 2
+            }
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000009",
+          "staffNumber": "ETL-AG-0009",
+          "lastName": "ZOLA-MAYELE",
+          "middleName": "ÆLIA",
+          "firstName": "RUTH",
+          "sex": "F",
+          "category": "ENSEIGNANT",
+          "jobTitle": "Enseignante titulaire",
+          "entryDate": "2026-09-07",
+          "branches": [
+            "6e primaire A"
+          ],
+          "contracts": [
+            {
+              "kind": "PERMANENT",
+              "effectiveFrom": "2026-09-07",
+              "endsOn": "2026-12-26"
+            }
+          ],
+          "filed": [
+            "ID",
+            "DP",
+            "LD",
+            "CT"
+          ],
+          "expected": {
+            "seniorityYears": 0,
+            "seniorityBand": "LT_2",
+            "contractKind": "PERMANENT",
+            "dossier": {
+              "provided": 4,
+              "required": 4
+            }
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000010",
+          "staffNumber": "ETL-AG-0010",
+          "lastName": "TSHIALA",
+          "middleName": "KANKU",
+          "firstName": "OLIVIER",
+          "sex": "M",
+          "category": "APPUI",
+          "jobTitle": "Agent d'entretien",
+          "entryDate": "2027-01-04",
+          "branches": [],
+          "contracts": [
+            {
+              "kind": "VACATAIRE",
+              "effectiveFrom": "2027-01-04",
+              "endsOn": null
+            }
+          ],
+          "filed": [],
+          "expected": {
+            "seniorityYears": 0,
+            "seniorityBand": "LT_2",
+            "contractKind": null,
+            "dossier": {
+              "provided": 0,
+              "required": 2
+            }
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000011",
+          "staffNumber": "ETL-AG-0011",
+          "lastName": "ABEDI",
+          "middleName": null,
+          "firstName": "PAUL",
+          "sex": null,
+          "category": "APPUI",
+          "jobTitle": null,
+          "entryDate": null,
+          "branches": [],
+          "contracts": [],
+          "filed": [],
+          "expected": {
+            "seniorityYears": null,
+            "seniorityBand": null,
+            "contractKind": null,
+            "dossier": {
+              "provided": 0,
+              "required": 2
+            }
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000012",
+          "staffNumber": "ETL-AG-0012",
+          "lastName": "TSHIBANGU",
+          "middleName": "MULUMBA",
+          "firstName": "SERGE",
+          "sex": "M",
+          "category": "ENSEIGNANT",
+          "jobTitle": "Enseignant de cours",
+          "entryDate": "2026-09-06",
+          "branches": [
+            "Chimie"
+          ],
+          "contracts": [
+            {
+              "kind": "PERMANENT",
+              "effectiveFrom": "2026-09-06",
+              "endsOn": null
+            },
+            {
+              "kind": "CONVENTIONNE",
+              "effectiveFrom": "2026-12-26",
+              "endsOn": null
+            }
+          ],
+          "filed": [
+            "ID",
+            "DP",
+            "LD",
+            "CT",
+            "AN"
+          ],
+          "expected": {
+            "seniorityYears": 0,
+            "seniorityBand": "LT_2",
+            "contractKind": "CONVENTIONNE",
+            "dossier": {
+              "provided": 4,
+              "required": 4
+            }
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000013",
+          "staffNumber": "ETL-AG-0013",
+          "lastName": "MWAMBA",
+          "middleName": "ILUNGA",
+          "firstName": "CLARISSE",
+          "sex": "F",
+          "category": "ENSEIGNANT",
+          "jobTitle": "Maître de maternelle",
+          "entryDate": "2026-12-26",
+          "branches": [
+            "3e maternelle"
+          ],
+          "contracts": [],
+          "filed": [
+            "ID"
+          ],
+          "expected": {
+            "seniorityYears": 0,
+            "seniorityBand": "LT_2",
+            "contractKind": null,
+            "dossier": {
+              "provided": 1,
+              "required": 2
+            }
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000014",
+          "staffNumber": "ETL-AG-0014",
+          "lastName": "LELO",
+          "middleName": "NSONA",
+          "firstName": "RÉGINE",
+          "sex": "F",
+          "category": "APPUI",
+          "jobTitle": "Agent d’entretien",
+          "entryDate": "2019-03-04",
+          "branches": [],
+          "contracts": [
+            {
+              "kind": "PERMANENT",
+              "effectiveFrom": "2019-03-04",
+              "endsOn": null
+            },
+            {
+              "kind": "VACATAIRE",
+              "effectiveFrom": "2026-09-01",
+              "endsOn": "2026-12-01"
+            }
+          ],
+          "filed": [
+            "ID",
+            "DP",
+            "CP"
+          ],
+          "expected": {
+            "seniorityYears": 7,
+            "seniorityBand": "Y6_10",
+            "contractKind": "PERMANENT",
+            "dossier": {
+              "provided": 2,
+              "required": 4
+            }
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000015",
+          "staffNumber": "ETL-AG-0015",
+          "lastName": "ÉLOKO",
+          "middleName": "ALOMA",
+          "firstName": "GRÂCE",
+          "sex": "F",
+          "category": "APPUI",
+          "jobTitle": "Cuisinière",
+          "entryDate": null,
+          "branches": [],
+          "contracts": [],
+          "filed": [],
+          "expected": {
+            "seniorityYears": null,
+            "seniorityBand": null,
+            "contractKind": null,
+            "dossier": {
+              "provided": 0,
+              "required": 2
+            }
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000016",
+          "staffNumber": "ETL-AG-0016",
+          "lastName": "MŬKENDI",
+          "middleName": "KABEYA",
+          "firstName": "LUC",
+          "sex": "M",
+          "category": "APPUI",
+          "jobTitle": "Chauffeur",
+          "entryDate": null,
+          "branches": [],
+          "contracts": [],
+          "filed": [],
+          "expected": {
+            "seniorityYears": null,
+            "seniorityBand": null,
+            "contractKind": null,
+            "dossier": {
+              "provided": 0,
+              "required": 2
+            }
+          }
+        }
+      ],
+      "stats": {
+        "headcount": 16,
+        "sexes": {
+          "women": 7,
+          "men": 8,
+          "unknown": 1
+        },
+        "seniority": {
+          "average": 3.7,
+          "base": 13
+        },
+        "dean": {
+          "id": "00000000-0000-4000-8000-000000000006",
+          "years": 11
+        },
+        "categories": [
+          {
+            "category": "ENSEIGNANT",
+            "women": 3,
+            "men": 4,
+            "unknown": 0
+          },
+          {
+            "category": "ADMINISTRATIF",
+            "women": 2,
+            "men": 1,
+            "unknown": 0
+          },
+          {
+            "category": "APPUI",
+            "women": 2,
+            "men": 3,
+            "unknown": 1
+          }
+        ],
+        "seniorityBands": [
+          {
+            "band": "LT_2",
+            "count": 5
+          },
+          {
+            "band": "Y2_5",
+            "count": 4
+          },
+          {
+            "band": "Y6_10",
+            "count": 3
+          },
+          {
+            "band": "GT_10",
+            "count": 1
+          }
+        ],
+        "seniorityUnknown": 3,
+        "dossiers": {
+          "complete": 8,
+          "incomplete": 8
+        },
+        "newThisYear": 2
+      },
+      "lists": [
+        {
+          "q": null,
+          "category": null,
+          "seniority": null,
+          "dossier": null,
+          "sort": "NAME",
+          "ids": [
+            "00000000-0000-4000-8000-000000000011",
+            "00000000-0000-4000-8000-000000000015",
+            "00000000-0000-4000-8000-000000000008",
+            "00000000-0000-4000-8000-000000000007",
+            "10000000-0000-4000-8000-000000000002",
+            "f0000000-0000-4000-8000-000000000001",
+            "00000000-0000-4000-8000-000000000014",
+            "00000000-0000-4000-8000-000000000005",
+            "00000000-0000-4000-8000-000000000006",
+            "00000000-0000-4000-8000-000000000016",
+            "00000000-0000-4000-8000-000000000013",
+            "00000000-0000-4000-8000-000000000003",
+            "00000000-0000-4000-8000-000000000004",
+            "00000000-0000-4000-8000-000000000010",
+            "00000000-0000-4000-8000-000000000012",
+            "00000000-0000-4000-8000-000000000009"
+          ]
+        },
+        {
+          "q": null,
+          "category": null,
+          "seniority": null,
+          "dossier": null,
+          "sort": "NAME_DESC",
+          "ids": [
+            "00000000-0000-4000-8000-000000000009",
+            "00000000-0000-4000-8000-000000000012",
+            "00000000-0000-4000-8000-000000000010",
+            "00000000-0000-4000-8000-000000000004",
+            "00000000-0000-4000-8000-000000000003",
+            "00000000-0000-4000-8000-000000000013",
+            "00000000-0000-4000-8000-000000000016",
+            "00000000-0000-4000-8000-000000000006",
+            "00000000-0000-4000-8000-000000000005",
+            "00000000-0000-4000-8000-000000000014",
+            "f0000000-0000-4000-8000-000000000001",
+            "10000000-0000-4000-8000-000000000002",
+            "00000000-0000-4000-8000-000000000007",
+            "00000000-0000-4000-8000-000000000008",
+            "00000000-0000-4000-8000-000000000015",
+            "00000000-0000-4000-8000-000000000011"
+          ]
+        },
+        {
+          "q": null,
+          "category": null,
+          "seniority": null,
+          "dossier": null,
+          "sort": "OLDEST",
+          "ids": [
+            "00000000-0000-4000-8000-000000000006",
+            "00000000-0000-4000-8000-000000000005",
+            "00000000-0000-4000-8000-000000000014",
+            "00000000-0000-4000-8000-000000000008",
+            "00000000-0000-4000-8000-000000000007",
+            "10000000-0000-4000-8000-000000000002",
+            "f0000000-0000-4000-8000-000000000001",
+            "00000000-0000-4000-8000-000000000003",
+            "00000000-0000-4000-8000-000000000004",
+            "00000000-0000-4000-8000-000000000012",
+            "00000000-0000-4000-8000-000000000009",
+            "00000000-0000-4000-8000-000000000013",
+            "00000000-0000-4000-8000-000000000010",
+            "00000000-0000-4000-8000-000000000011",
+            "00000000-0000-4000-8000-000000000015",
+            "00000000-0000-4000-8000-000000000016"
+          ]
+        },
+        {
+          "q": null,
+          "category": null,
+          "seniority": null,
+          "dossier": null,
+          "sort": "NEWEST",
+          "ids": [
+            "00000000-0000-4000-8000-000000000010",
+            "00000000-0000-4000-8000-000000000013",
+            "00000000-0000-4000-8000-000000000009",
+            "00000000-0000-4000-8000-000000000012",
+            "00000000-0000-4000-8000-000000000004",
+            "00000000-0000-4000-8000-000000000003",
+            "10000000-0000-4000-8000-000000000002",
+            "f0000000-0000-4000-8000-000000000001",
+            "00000000-0000-4000-8000-000000000007",
+            "00000000-0000-4000-8000-000000000008",
+            "00000000-0000-4000-8000-000000000014",
+            "00000000-0000-4000-8000-000000000005",
+            "00000000-0000-4000-8000-000000000006",
+            "00000000-0000-4000-8000-000000000011",
+            "00000000-0000-4000-8000-000000000015",
+            "00000000-0000-4000-8000-000000000016"
+          ]
+        },
+        {
+          "q": "   ",
+          "category": null,
+          "seniority": null,
+          "dossier": null,
+          "sort": "NAME",
+          "ids": [
+            "00000000-0000-4000-8000-000000000011",
+            "00000000-0000-4000-8000-000000000015",
+            "00000000-0000-4000-8000-000000000008",
+            "00000000-0000-4000-8000-000000000007",
+            "10000000-0000-4000-8000-000000000002",
+            "f0000000-0000-4000-8000-000000000001",
+            "00000000-0000-4000-8000-000000000014",
+            "00000000-0000-4000-8000-000000000005",
+            "00000000-0000-4000-8000-000000000006",
+            "00000000-0000-4000-8000-000000000016",
+            "00000000-0000-4000-8000-000000000013",
+            "00000000-0000-4000-8000-000000000003",
+            "00000000-0000-4000-8000-000000000004",
+            "00000000-0000-4000-8000-000000000010",
+            "00000000-0000-4000-8000-000000000012",
+            "00000000-0000-4000-8000-000000000009"
+          ]
+        },
+        {
+          "q": "beatrice",
+          "category": null,
+          "seniority": null,
+          "dossier": null,
+          "sort": "NAME",
+          "ids": [
+            "00000000-0000-4000-8000-000000000006"
+          ]
+        },
+        {
+          "q": "COEUR",
+          "category": null,
+          "seniority": null,
+          "dossier": null,
+          "sort": "NAME",
+          "ids": [
+            "00000000-0000-4000-8000-000000000007"
+          ]
+        },
+        {
+          "q": "cœur",
+          "category": null,
+          "seniority": null,
+          "dossier": null,
+          "sort": "NAME",
+          "ids": [
+            "00000000-0000-4000-8000-000000000007"
+          ]
+        },
+        {
+          "q": "aelia",
+          "category": null,
+          "seniority": null,
+          "dossier": null,
+          "sort": "NAME",
+          "ids": [
+            "00000000-0000-4000-8000-000000000009"
+          ]
+        },
+        {
+          "q": "math",
+          "category": null,
+          "seniority": null,
+          "dossier": null,
+          "sort": "NAME",
+          "ids": [
+            "f0000000-0000-4000-8000-000000000001"
+          ]
+        },
+        {
+          "q": "didier  kalala",
+          "category": null,
+          "seniority": null,
+          "dossier": null,
+          "sort": "NAME",
+          "ids": [
+            "10000000-0000-4000-8000-000000000002",
+            "f0000000-0000-4000-8000-000000000001"
+          ]
+        },
+        {
+          "q": "kalala physique",
+          "category": null,
+          "seniority": null,
+          "dossier": null,
+          "sort": "NAME",
+          "ids": [
+            "f0000000-0000-4000-8000-000000000001"
+          ]
+        },
+        {
+          "q": "anglais francais",
+          "category": null,
+          "seniority": null,
+          "dossier": null,
+          "sort": "NAME",
+          "ids": []
+        },
+        {
+          "q": "ag-0007",
+          "category": null,
+          "seniority": null,
+          "dossier": null,
+          "sort": "NAME",
+          "ids": [
+            "00000000-0000-4000-8000-000000000007"
+          ]
+        },
+        {
+          "q": "n'simba",
+          "category": null,
+          "seniority": null,
+          "dossier": null,
+          "sort": "NAME",
+          "ids": [
+            "00000000-0000-4000-8000-000000000003"
+          ]
+        },
+        {
+          "q": "jean-pierre",
+          "category": null,
+          "seniority": null,
+          "dossier": null,
+          "sort": "NAME",
+          "ids": [
+            "00000000-0000-4000-8000-000000000005"
+          ]
+        },
+        {
+          "q": "préfet",
+          "category": null,
+          "seniority": null,
+          "dossier": null,
+          "sort": "NAME",
+          "ids": [
+            "00000000-0000-4000-8000-000000000005"
+          ]
+        },
+        {
+          "q": "kalalamutombo",
+          "category": null,
+          "seniority": null,
+          "dossier": null,
+          "sort": "NAME",
+          "ids": []
+        },
+        {
+          "q": "introuvable",
+          "category": null,
+          "seniority": null,
+          "dossier": null,
+          "sort": "NAME",
+          "ids": []
+        },
+        {
+          "q": "kalala didier",
+          "category": null,
+          "seniority": null,
+          "dossier": null,
+          "sort": "NAME",
+          "ids": [
+            "10000000-0000-4000-8000-000000000002",
+            "f0000000-0000-4000-8000-000000000001"
+          ]
+        },
+        {
+          "q": " ",
+          "category": null,
+          "seniority": null,
+          "dossier": null,
+          "sort": "NAME",
+          "ids": [
+            "00000000-0000-4000-8000-000000000011",
+            "00000000-0000-4000-8000-000000000015",
+            "00000000-0000-4000-8000-000000000008",
+            "00000000-0000-4000-8000-000000000007",
+            "10000000-0000-4000-8000-000000000002",
+            "f0000000-0000-4000-8000-000000000001",
+            "00000000-0000-4000-8000-000000000014",
+            "00000000-0000-4000-8000-000000000005",
+            "00000000-0000-4000-8000-000000000006",
+            "00000000-0000-4000-8000-000000000016",
+            "00000000-0000-4000-8000-000000000013",
+            "00000000-0000-4000-8000-000000000003",
+            "00000000-0000-4000-8000-000000000004",
+            "00000000-0000-4000-8000-000000000010",
+            "00000000-0000-4000-8000-000000000012",
+            "00000000-0000-4000-8000-000000000009"
+          ]
+        },
+        {
+          "q": "regine",
+          "category": null,
+          "seniority": null,
+          "dossier": null,
+          "sort": "NAME",
+          "ids": [
+            "00000000-0000-4000-8000-000000000014"
+          ]
+        },
+        {
+          "q": "mukendi",
+          "category": null,
+          "seniority": null,
+          "dossier": null,
+          "sort": "NAME",
+          "ids": [
+            "00000000-0000-4000-8000-000000000016"
+          ]
+        },
+        {
+          "q": "béatrice",
+          "category": null,
+          "seniority": null,
+          "dossier": null,
+          "sort": "NAME",
+          "ids": [
+            "00000000-0000-4000-8000-000000000006"
+          ]
+        },
+        {
+          "q": "d'entretien",
+          "category": null,
+          "seniority": null,
+          "dossier": null,
+          "sort": "NAME",
+          "ids": [
+            "00000000-0000-4000-8000-000000000014",
+            "00000000-0000-4000-8000-000000000010"
+          ]
+        },
+        {
+          "q": "d’entretien",
+          "category": null,
+          "seniority": null,
+          "dossier": null,
+          "sort": "NAME",
+          "ids": [
+            "00000000-0000-4000-8000-000000000014",
+            "00000000-0000-4000-8000-000000000010"
+          ]
+        },
+        {
+          "q": null,
+          "category": "ENSEIGNANT",
+          "seniority": null,
+          "dossier": null,
+          "sort": "NAME",
+          "ids": [
+            "00000000-0000-4000-8000-000000000007",
+            "f0000000-0000-4000-8000-000000000001",
+            "00000000-0000-4000-8000-000000000013",
+            "00000000-0000-4000-8000-000000000003",
+            "00000000-0000-4000-8000-000000000004",
+            "00000000-0000-4000-8000-000000000012",
+            "00000000-0000-4000-8000-000000000009"
+          ]
+        },
+        {
+          "q": null,
+          "category": null,
+          "seniority": "LT_2",
+          "dossier": null,
+          "sort": "NAME",
+          "ids": [
+            "00000000-0000-4000-8000-000000000013",
+            "00000000-0000-4000-8000-000000000004",
+            "00000000-0000-4000-8000-000000000010",
+            "00000000-0000-4000-8000-000000000012",
+            "00000000-0000-4000-8000-000000000009"
+          ]
+        },
+        {
+          "q": null,
+          "category": null,
+          "seniority": "Y2_5",
+          "dossier": null,
+          "sort": "NAME",
+          "ids": [
+            "00000000-0000-4000-8000-000000000007",
+            "10000000-0000-4000-8000-000000000002",
+            "f0000000-0000-4000-8000-000000000001",
+            "00000000-0000-4000-8000-000000000003"
+          ]
+        },
+        {
+          "q": null,
+          "category": null,
+          "seniority": "Y6_10",
+          "dossier": null,
+          "sort": "NAME",
+          "ids": [
+            "00000000-0000-4000-8000-000000000008",
+            "00000000-0000-4000-8000-000000000014",
+            "00000000-0000-4000-8000-000000000005"
+          ]
+        },
+        {
+          "q": null,
+          "category": null,
+          "seniority": "GT_10",
+          "dossier": null,
+          "sort": "NAME",
+          "ids": [
+            "00000000-0000-4000-8000-000000000006"
+          ]
+        },
+        {
+          "q": null,
+          "category": null,
+          "seniority": null,
+          "dossier": "INCOMPLETE",
+          "sort": "NAME",
+          "ids": [
+            "00000000-0000-4000-8000-000000000011",
+            "00000000-0000-4000-8000-000000000015",
+            "f0000000-0000-4000-8000-000000000001",
+            "00000000-0000-4000-8000-000000000014",
+            "00000000-0000-4000-8000-000000000016",
+            "00000000-0000-4000-8000-000000000013",
+            "00000000-0000-4000-8000-000000000004",
+            "00000000-0000-4000-8000-000000000010"
+          ]
+        },
+        {
+          "q": "kiala",
+          "category": "ENSEIGNANT",
+          "seniority": "LT_2",
+          "dossier": "INCOMPLETE",
+          "sort": "OLDEST",
+          "ids": [
+            "00000000-0000-4000-8000-000000000004"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "aucune année scolaire en cours",
+      "asOf": "2026-12-26",
+      "schoolYearStart": null,
+      "agents": [
+        {
+          "id": "f0000000-0000-4000-8000-000000000001",
+          "staffNumber": "ETL-AG-0001",
+          "lastName": "KALALA",
+          "middleName": "MUTOMBO",
+          "firstName": "DIDIER",
+          "sex": "M",
+          "category": "ENSEIGNANT",
+          "jobTitle": "Enseignant de cours",
+          "entryDate": "2023-09-04",
+          "branches": [
+            "Mathématiques",
+            "Physique"
+          ],
+          "contracts": [
+            {
+              "kind": "VACATAIRE",
+              "effectiveFrom": "2023-09-04",
+              "endsOn": null
+            }
+          ],
+          "filed": [
+            "ID",
+            "DP"
+          ],
+          "expected": {
+            "seniorityYears": 3,
+            "seniorityBand": "Y2_5",
+            "contractKind": "VACATAIRE",
+            "dossier": {
+              "provided": 2,
+              "required": 3
+            }
+          }
+        },
+        {
+          "id": "10000000-0000-4000-8000-000000000002",
+          "staffNumber": "ETL-AG-0002",
+          "lastName": "Kalala",
+          "middleName": "Mutombo",
+          "firstName": "Didier",
+          "sex": "M",
+          "category": "APPUI",
+          "jobTitle": "Sentinelle",
+          "entryDate": "2023-09-04",
+          "branches": [],
+          "contracts": [
+            {
+              "kind": "VACATAIRE",
+              "effectiveFrom": "2023-09-04",
+              "endsOn": null
+            }
+          ],
+          "filed": [
+            "ID",
+            "DP",
+            "CP"
+          ],
+          "expected": {
+            "seniorityYears": 3,
+            "seniorityBand": "Y2_5",
+            "contractKind": "VACATAIRE",
+            "dossier": {
+              "provided": 3,
+              "required": 3
+            }
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000003",
+          "staffNumber": "ETL-AG-0003",
+          "lastName": "N'SIMBA",
+          "middleName": "KIALA",
+          "firstName": "HERVÉ",
+          "sex": "M",
+          "category": "ENSEIGNANT",
+          "jobTitle": "Enseignant de cours",
+          "entryDate": "2024-12-26",
+          "branches": [
+            "Anglais"
+          ],
+          "contracts": [
+            {
+              "kind": "PERMANENT",
+              "effectiveFrom": "2024-12-26",
+              "endsOn": null
+            }
+          ],
+          "filed": [
+            "ID",
+            "DP",
+            "LD",
+            "CT"
+          ],
+          "expected": {
+            "seniorityYears": 2,
+            "seniorityBand": "Y2_5",
+            "contractKind": "PERMANENT",
+            "dossier": {
+              "provided": 4,
+              "required": 4
+            }
+          }
+        }
+      ],
+      "stats": {
+        "headcount": 3,
+        "sexes": {
+          "women": 0,
+          "men": 3,
+          "unknown": 0
+        },
+        "seniority": {
+          "average": 2.7,
+          "base": 3
+        },
+        "dean": {
+          "id": "10000000-0000-4000-8000-000000000002",
+          "years": 3
+        },
+        "categories": [
+          {
+            "category": "ENSEIGNANT",
+            "women": 0,
+            "men": 2,
+            "unknown": 0
+          },
+          {
+            "category": "APPUI",
+            "women": 0,
+            "men": 1,
+            "unknown": 0
+          }
+        ],
+        "seniorityBands": [
+          {
+            "band": "LT_2",
+            "count": 0
+          },
+          {
+            "band": "Y2_5",
+            "count": 3
+          },
+          {
+            "band": "Y6_10",
+            "count": 0
+          },
+          {
+            "band": "GT_10",
+            "count": 0
+          }
+        ],
+        "seniorityUnknown": 0,
+        "dossiers": {
+          "complete": 2,
+          "incomplete": 1
+        },
+        "newThisYear": null
+      },
+      "lists": []
+    },
+    {
+      "name": "aucun agent",
+      "asOf": "2026-12-26",
+      "schoolYearStart": "2026-09-07",
+      "agents": [],
+      "stats": {
+        "headcount": 0,
+        "sexes": {
+          "women": 0,
+          "men": 0,
+          "unknown": 0
+        },
+        "seniority": {
+          "average": null,
+          "base": 0
+        },
+        "dean": null,
+        "categories": [],
+        "seniorityBands": [
+          {
+            "band": "LT_2",
+            "count": 0
+          },
+          {
+            "band": "Y2_5",
+            "count": 0
+          },
+          {
+            "band": "Y6_10",
+            "count": 0
+          },
+          {
+            "band": "GT_10",
+            "count": 0
+          }
+        ],
+        "seniorityUnknown": 0,
+        "dossiers": {
+          "complete": 0,
+          "incomplete": 0
+        },
+        "newThisYear": 0
+      },
+      "lists": [
+        {
+          "q": null,
+          "category": null,
+          "seniority": null,
+          "dossier": null,
+          "sort": "NAME",
+          "ids": []
+        }
+      ]
+    },
+    {
+      "name": "la moyenne monte au demi",
+      "asOf": "2026-10-24",
+      "schoolYearStart": "2026-09-07",
+      "agents": [
+        {
+          "id": "00000000-0000-4000-8000-000000000020",
+          "staffNumber": "ETL-AG-0020",
+          "lastName": "A",
+          "middleName": null,
+          "firstName": "JEAN",
+          "sex": "F",
+          "category": "ENSEIGNANT",
+          "jobTitle": null,
+          "entryDate": "2016-09-01",
+          "branches": [],
+          "contracts": [],
+          "filed": [],
+          "expected": {
+            "seniorityYears": 10,
+            "seniorityBand": "Y6_10",
+            "contractKind": null,
+            "dossier": {
+              "provided": 0,
+              "required": 2
+            }
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000021",
+          "staffNumber": "ETL-AG-0021",
+          "lastName": "B",
+          "middleName": null,
+          "firstName": "JEAN",
+          "sex": "F",
+          "category": "ENSEIGNANT",
+          "jobTitle": null,
+          "entryDate": "2017-09-01",
+          "branches": [],
+          "contracts": [],
+          "filed": [],
+          "expected": {
+            "seniorityYears": 9,
+            "seniorityBand": "Y6_10",
+            "contractKind": null,
+            "dossier": {
+              "provided": 0,
+              "required": 2
+            }
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000022",
+          "staffNumber": "ETL-AG-0022",
+          "lastName": "C",
+          "middleName": null,
+          "firstName": "JEAN",
+          "sex": "F",
+          "category": "ENSEIGNANT",
+          "jobTitle": null,
+          "entryDate": "2020-09-01",
+          "branches": [],
+          "contracts": [],
+          "filed": [],
+          "expected": {
+            "seniorityYears": 6,
+            "seniorityBand": "Y6_10",
+            "contractKind": null,
+            "dossier": {
+              "provided": 0,
+              "required": 2
+            }
+          }
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000023",
+          "staffNumber": "ETL-AG-0023",
+          "lastName": "D",
+          "middleName": null,
+          "firstName": "JEAN",
+          "sex": "F",
+          "category": "ENSEIGNANT",
+          "jobTitle": null,
+          "entryDate": "2022-09-01",
+          "branches": [],
+          "contracts": [],
+          "filed": [],
+          "expected": {
+            "seniorityYears": 4,
+            "seniorityBand": "Y2_5",
+            "contractKind": null,
+            "dossier": {
+              "provided": 0,
+              "required": 2
+            }
+          }
+        }
+      ],
+      "stats": {
+        "headcount": 4,
+        "sexes": {
+          "women": 4,
+          "men": 0,
+          "unknown": 0
+        },
+        "seniority": {
+          "average": 7.3,
+          "base": 4
+        },
+        "dean": {
+          "id": "00000000-0000-4000-8000-000000000020",
+          "years": 10
+        },
+        "categories": [
+          {
+            "category": "ENSEIGNANT",
+            "women": 4,
+            "men": 0,
+            "unknown": 0
+          }
+        ],
+        "seniorityBands": [
+          {
+            "band": "LT_2",
+            "count": 0
+          },
+          {
+            "band": "Y2_5",
+            "count": 1
+          },
+          {
+            "band": "Y6_10",
+            "count": 3
+          },
+          {
+            "band": "GT_10",
+            "count": 0
+          }
+        ],
+        "seniorityUnknown": 0,
+        "dossiers": {
+          "complete": 0,
+          "incomplete": 4
+        },
+        "newThisYear": 0
+      },
+      "lists": []
+    },
+    {
+      "name": "entrée un 29 février, veille du 1er mars",
+      "asOf": "2026-02-28",
+      "schoolYearStart": "2025-09-01",
+      "agents": [
+        {
+          "id": "00000000-0000-4000-8000-000000000030",
+          "staffNumber": "ETL-AG-0030",
+          "lastName": "FEVRIER",
+          "middleName": null,
+          "firstName": "LUC",
+          "sex": "M",
+          "category": "ADMINISTRATIF",
+          "jobTitle": null,
+          "entryDate": "2024-02-29",
+          "branches": [],
+          "contracts": [],
+          "filed": [],
+          "expected": {
+            "seniorityYears": 1,
+            "seniorityBand": "LT_2",
+            "contractKind": null,
+            "dossier": {
+              "provided": 0,
+              "required": 2
+            }
+          }
+        }
+      ],
+      "stats": {
+        "headcount": 1,
+        "sexes": {
+          "women": 0,
+          "men": 1,
+          "unknown": 0
+        },
+        "seniority": {
+          "average": 1.0,
+          "base": 1
+        },
+        "dean": {
+          "id": "00000000-0000-4000-8000-000000000030",
+          "years": 1
+        },
+        "categories": [
+          {
+            "category": "ADMINISTRATIF",
+            "women": 0,
+            "men": 1,
+            "unknown": 0
+          }
+        ],
+        "seniorityBands": [
+          {
+            "band": "LT_2",
+            "count": 1
+          },
+          {
+            "band": "Y2_5",
+            "count": 0
+          },
+          {
+            "band": "Y6_10",
+            "count": 0
+          },
+          {
+            "band": "GT_10",
+            "count": 0
+          }
+        ],
+        "seniorityUnknown": 0,
+        "dossiers": {
+          "complete": 0,
+          "incomplete": 1
+        },
+        "newThisYear": 0
+      },
+      "lists": []
+    },
+    {
+      "name": "entrée un 29 février, le 1er mars",
+      "asOf": "2026-03-01",
+      "schoolYearStart": "2025-09-01",
+      "agents": [
+        {
+          "id": "00000000-0000-4000-8000-000000000030",
+          "staffNumber": "ETL-AG-0030",
+          "lastName": "FEVRIER",
+          "middleName": null,
+          "firstName": "LUC",
+          "sex": "M",
+          "category": "ADMINISTRATIF",
+          "jobTitle": null,
+          "entryDate": "2024-02-29",
+          "branches": [],
+          "contracts": [],
+          "filed": [],
+          "expected": {
+            "seniorityYears": 2,
+            "seniorityBand": "Y2_5",
+            "contractKind": null,
+            "dossier": {
+              "provided": 0,
+              "required": 2
+            }
+          }
+        }
+      ],
+      "stats": {
+        "headcount": 1,
+        "sexes": {
+          "women": 0,
+          "men": 1,
+          "unknown": 0
+        },
+        "seniority": {
+          "average": 2.0,
+          "base": 1
+        },
+        "dean": {
+          "id": "00000000-0000-4000-8000-000000000030",
+          "years": 2
+        },
+        "categories": [
+          {
+            "category": "ADMINISTRATIF",
+            "women": 0,
+            "men": 1,
+            "unknown": 0
+          }
+        ],
+        "seniorityBands": [
+          {
+            "band": "LT_2",
+            "count": 0
+          },
+          {
+            "band": "Y2_5",
+            "count": 1
+          },
+          {
+            "band": "Y6_10",
+            "count": 0
+          },
+          {
+            "band": "GT_10",
+            "count": 0
+          }
+        ],
+        "seniorityUnknown": 0,
+        "dossiers": {
+          "complete": 0,
+          "incomplete": 1
+        },
+        "newThisYear": 0
+      },
+      "lists": []
+    }
+  ]
+}

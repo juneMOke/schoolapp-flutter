@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:school_app_flutter/core/database/schema/school_calendar_schema.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
+import 'package:school_app_flutter/core/offline/tombstone/tombstone_targets.dart';
 import 'package:school_app_flutter/features/school_calendar/data/wire/calendar_wire.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_actor.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_element.dart';
@@ -26,7 +27,9 @@ class CalendarEventDao {
   static final String _table = schoolCalendarEventsTable.name;
 
   /// Une page de `calendar.events`. Une ligne qui porte un geste en attente
-  /// n'est pas touchée : son envoi dira qui gagne (SUPERSEDED).
+  /// n'est pas touchée : son envoi dira qui gagne (SUPERSEDED). Une ligne
+  /// refusée ne cède qu'à une version du serveur plus récente que celle déjà
+  /// connue : relire la même ne doit pas effacer le refus en silence.
   Future<int> applyPulled(
     List<PulledEvent> rows, {
     required String schoolId,
@@ -37,14 +40,18 @@ class CalendarEventDao {
     for (final row in rows) {
       final values = _row(row.record, schoolId: schoolId, nowMs: nowMs)
         ..['server_updated_at'] = row.serverUpdatedAtMs
-        ..['sync_status'] = RecordSyncState.synced.dbValue;
+        ..['sync_status'] = RecordSyncState.synced.dbValue
+        ..['sync_error_code'] = null;
       batch.rawInsert(
         'INSERT INTO $_table (${values.keys.join(', ')}) '
         'VALUES (${List.filled(values.length, '?').join(', ')}) '
         'ON CONFLICT(id) DO UPDATE SET '
         '${[for (final k in values.keys)
           if (k != 'id') '$k = excluded.$k'].join(', ')} '
-        "WHERE $_table.sync_status <> '${RecordSyncState.pending.dbValue}'",
+        "WHERE $_table.sync_status = '${RecordSyncState.synced.dbValue}' "
+        "OR ($_table.sync_status = '${RecordSyncState.failed.dbValue}' "
+        'AND excluded.server_updated_at > '
+        'COALESCE($_table.server_updated_at, 0))',
         values.values.toList(),
       );
     }
@@ -150,6 +157,18 @@ class CalendarEventDao {
     );
   }
 
+  /// Le geste accepté a fait avancer la révision de son calendrier : publier
+  /// ou supprimer aussitôt ne doit pas être refusé pour nos propres gestes. Un
+  /// saut de plus d'un pas est le geste d'un autre appareil : la révision
+  /// connue reste, et le serveur demandera de relire.
+  Future<void> followRevision(String calendarId, Object? revision) async {
+    if (revision is! int) return;
+    await _db.rawUpdate(
+      'UPDATE school_calendars SET revision = ? WHERE id = ? AND revision = ?',
+      [revision, calendarId, revision - 1],
+    );
+  }
+
   /// APPLIED sans état rendu : la ligne envoyée fait foi.
   Future<void> markSynced({required String id, required int pushedAt}) =>
       _db.update(
@@ -207,6 +226,36 @@ class CalendarEventDao {
     );
     return [for (final r in rows) _recordOf(r)];
   }
+
+  static const String _orphanedRefusal =
+      'school_id = ? AND sync_status = ? AND sync_error_code = ? '
+      'AND calendar_id NOT IN '
+      '(SELECT id FROM school_calendars WHERE school_id = ?)';
+
+  List<Object?> _orphanedArgs(String schoolId) => [
+    schoolId,
+    RecordSyncState.failed.dbValue,
+    kOrphanedCalendarEventCode,
+    schoolId,
+  ];
+
+  /// Les gestes refusés parce que leur calendrier a été supprimé. Un refus
+  /// d'une autre cause attend seulement que son calendrier redescende.
+  Future<List<SchoolEventRecord>> orphanedRefusals(String schoolId) async {
+    final rows = await _db.query(
+      _table,
+      where: _orphanedRefusal,
+      whereArgs: _orphanedArgs(schoolId),
+      orderBy: 'start_date, id',
+    );
+    return [for (final r in rows) _recordOf(r)];
+  }
+
+  Future<void> dismissOrphanedRefusals(String schoolId) => _db.delete(
+    _table,
+    where: _orphanedRefusal,
+    whereArgs: _orphanedArgs(schoolId),
+  );
 
   static Map<String, Object?> _row(
     SchoolEventRecord record, {

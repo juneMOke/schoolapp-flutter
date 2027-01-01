@@ -478,6 +478,7 @@ class EnrollmentLocalListBloc
             summariesStatus: EnrollmentLoadStatus.failure,
             suspendedCount: 0,
             incompleteCount: 0,
+            draftCount: 0,
             classroomCounts: const <ClassroomCount>[],
             summaries: const <EnrollmentSummary>[],
             summariesTotalElements: 0,
@@ -506,6 +507,7 @@ class EnrollmentLocalListBloc
           _successState(query.copyWithPage(pageData.page), pageData).copyWith(
             suspendedCount: ordered.where((s) => s.isSuspended).length,
             incompleteCount: filters.incompleteCount(ordered),
+            draftCount: EnrollmentListFilters.draftCount(ordered),
             classroomCounts: filters.classroomCounts(ordered),
           ),
         );

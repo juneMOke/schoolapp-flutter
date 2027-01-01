@@ -1,0 +1,664 @@
+{
+  "description": "Vecteurs du guichet v2 (Finances v2, V2/V6, U4, U9). Meme fichier cote tablette. Montants en centimes (francs compris). rate = combien de devise recue pour UNE unite de pivot (2850 = 2 850 FC pour 1 $). Pas = 500 FC = 50 000 centimes ; arrondi au pas le plus proche, egalite au-dessus : floor((x + 25 000) / 50 000) * 50 000. A (frais en $ regle en FC) : exact = usd x rate, arrondi au centime le plus proche (egalite au-dessus) ; collected = pas(exact non arrondi) ; rounding = collected - exact. A bis (acompte en FC) : si francs >= collected de A pour tout le reste, c'est A (tranche soldee, l'excedent se rend sur place) ; sinon allocation = francs / rate au centime de $ le plus proche (egalite au-dessus), bornee au reste ; collected = francs ; rounding = francs - arrondi(allocation x rate). B (frais en FC regle en $) : donne = dollar entier superieur de du / rate ; rendu exact = arrondi(donne x rate) - du ; rendu = pas(rendu exact) ; rounding = rendu exact - rendu ; la ligne de percu porte le taux inverse 1 / rate a 12 decimales (egalite au-dessus). roundingInCents est toujours en centimes de francs : devise recue en A, devise pivot en B ; 0 sans conversion. Le serveur juge reconciliation : |rounding| <= 25 000 (TENDER_ROUNDING_OUT_OF_RANGE, aussi pour un arrondi sur une ligne sans conversion en francs) ; changeGiven en francs seulement, contre une ligne convertie en francs (CHANGE_GIVEN_NOT_ALLOWED) ; mobile money sans conversion ni rendu ni arrondi (MOBILE_MONEY_CONVERSION_NOT_ALLOWED) ; puis, par pivot, percu converti - rendu - arrondi = du, a la tolerance v1 (TENDER_SUM_MISMATCH).",
+  "roundToStep": [
+    {
+      "inCents": 905000,
+      "outCents": 900000
+    },
+    {
+      "inCents": 945000,
+      "outCents": 950000
+    },
+    {
+      "inCents": 130000,
+      "outCents": 150000
+    },
+    {
+      "inCents": 9405000,
+      "outCents": 9400000
+    },
+    {
+      "inCents": 9425000,
+      "outCents": 9450000
+    },
+    {
+      "inCents": 9445000,
+      "outCents": 9450000
+    },
+    {
+      "inCents": 9424900,
+      "outCents": 9400000
+    },
+    {
+      "inCents": 9425100,
+      "outCents": 9450000
+    },
+    {
+      "inCents": 20000,
+      "outCents": 0
+    },
+    {
+      "inCents": 25000,
+      "outCents": 50000
+    },
+    {
+      "inCents": 0,
+      "outCents": 0
+    }
+  ],
+  "francsForDollars": [
+    {
+      "name": "33 $ a 2 850 : 94 050 -> 94 000",
+      "usdInCents": 3300,
+      "rate": "2850",
+      "exactInCents": 9405000,
+      "collectedInCents": 9400000,
+      "roundingInCents": -5000
+    },
+    {
+      "name": "31,14 $ : 88 749 -> 88 500 (...249)",
+      "usdInCents": 3114,
+      "rate": "2850",
+      "exactInCents": 8874900,
+      "collectedInCents": 8850000,
+      "roundingInCents": -24900
+    },
+    {
+      "name": "28,86 $ : 82 251 -> 82 500 (...251)",
+      "usdInCents": 2886,
+      "rate": "2850",
+      "exactInCents": 8225100,
+      "collectedInCents": 8250000,
+      "roundingInCents": 24900
+    },
+    {
+      "name": "35 $ : 99 750 -> 100 000 (...250, egalite au-dessus)",
+      "usdInCents": 3500,
+      "rate": "2850",
+      "exactInCents": 9975000,
+      "collectedInCents": 10000000,
+      "roundingInCents": 25000
+    },
+    {
+      "name": "taux non entier : 33,01 $ a 2 850,5",
+      "usdInCents": 3301,
+      "rate": "2850.5",
+      "exactInCents": 9409501,
+      "collectedInCents": 9400000,
+      "roundingInCents": -9501
+    }
+  ],
+  "francDeposit": [
+    {
+      "name": "acompte de 100 000 FC sur 240 $",
+      "francsInCents": 10000000,
+      "rate": "2850",
+      "remainingUsdInCents": 24000,
+      "allocationInCents": 3509,
+      "collectedInCents": 10000000,
+      "roundingInCents": -650,
+      "settles": false
+    },
+    {
+      "name": "100 000 FC pour 33 $ restants : regle A, l'excedent se rend sur place",
+      "francsInCents": 10000000,
+      "rate": "2850",
+      "remainingUsdInCents": 3300,
+      "allocationInCents": 3300,
+      "collectedInCents": 9400000,
+      "roundingInCents": -5000,
+      "settles": true
+    },
+    {
+      "name": "94 000 FC pour 33 $ : exactement le montant de la regle A",
+      "francsInCents": 9400000,
+      "rate": "2850",
+      "remainingUsdInCents": 3300,
+      "allocationInCents": 3300,
+      "collectedInCents": 9400000,
+      "roundingInCents": -5000,
+      "settles": true
+    },
+    {
+      "name": "93 999 FC pour 33 $ : acompte au centime",
+      "francsInCents": 9399900,
+      "rate": "2850",
+      "remainingUsdInCents": 3300,
+      "allocationInCents": 3298,
+      "collectedInCents": 9399900,
+      "roundingInCents": 600,
+      "settles": false
+    }
+  ],
+  "dollarsForFrancs": [
+    {
+      "name": "85 000 FC : 30 $, rendu 500 FC",
+      "dueInCents": 8500000,
+      "rate": "2850",
+      "givenUsdInCents": 3000,
+      "tenderRate": "0.000350877193",
+      "changeExactInCents": 50000,
+      "changeGivenInCents": 50000,
+      "roundingInCents": 0
+    },
+    {
+      "name": "84 200 FC : rendu exact 1 300, rendu 1 500",
+      "dueInCents": 8420000,
+      "rate": "2850",
+      "givenUsdInCents": 3000,
+      "tenderRate": "0.000350877193",
+      "changeExactInCents": 130000,
+      "changeGivenInCents": 150000,
+      "roundingInCents": -20000
+    },
+    {
+      "name": "85 500 FC : 30 $, rien a rendre",
+      "dueInCents": 8550000,
+      "rate": "2850",
+      "givenUsdInCents": 3000,
+      "tenderRate": "0.000350877193",
+      "changeExactInCents": 0,
+      "changeGivenInCents": 0,
+      "roundingInCents": 0
+    },
+    {
+      "name": "85 300 FC : rendu exact 200, arrondi a 0",
+      "dueInCents": 8530000,
+      "rate": "2850",
+      "givenUsdInCents": 3000,
+      "tenderRate": "0.000350877193",
+      "changeExactInCents": 20000,
+      "changeGivenInCents": 0,
+      "roundingInCents": 20000
+    },
+    {
+      "name": "taux non entier : 85 000 FC a 2 850,5",
+      "dueInCents": 8500000,
+      "rate": "2850.5",
+      "givenUsdInCents": 3000,
+      "tenderRate": "0.000350815646",
+      "changeExactInCents": 51500,
+      "changeGivenInCents": 50000,
+      "roundingInCents": 1500
+    }
+  ],
+  "reconciliation": [
+    {
+      "name": "A : 33 $ regles en francs, 94 050 arrondis a 94 000",
+      "method": "CASH",
+      "allocations": [
+        {
+          "currency": "USD",
+          "amountInCents": 3300
+        }
+      ],
+      "tenders": [
+        {
+          "amountInCents": 9400000,
+          "currency": "CDF",
+          "rate": "2850",
+          "pivotCurrency": "USD",
+          "roundingInCents": -5000
+        }
+      ],
+      "changeGiven": [],
+      "outcome": "ACCEPTED"
+    },
+    {
+      "name": "A : borne exacte, 99 750 arrondis a 100 000 (+250 FC)",
+      "method": "CASH",
+      "allocations": [
+        {
+          "currency": "USD",
+          "amountInCents": 3500
+        }
+      ],
+      "tenders": [
+        {
+          "amountInCents": 10000000,
+          "currency": "CDF",
+          "rate": "2850",
+          "pivotCurrency": "USD",
+          "roundingInCents": 25000
+        }
+      ],
+      "changeGiven": [],
+      "outcome": "ACCEPTED"
+    },
+    {
+      "name": "A : 88 749 arrondis a 88 500 (-249 FC)",
+      "method": "CASH",
+      "allocations": [
+        {
+          "currency": "USD",
+          "amountInCents": 3114
+        }
+      ],
+      "tenders": [
+        {
+          "amountInCents": 8850000,
+          "currency": "CDF",
+          "rate": "2850",
+          "pivotCurrency": "USD",
+          "roundingInCents": -24900
+        }
+      ],
+      "changeGiven": [],
+      "outcome": "ACCEPTED"
+    },
+    {
+      "name": "A : 82 251 arrondis a 82 500 (+249 FC)",
+      "method": "CASH",
+      "allocations": [
+        {
+          "currency": "USD",
+          "amountInCents": 2886
+        }
+      ],
+      "tenders": [
+        {
+          "amountInCents": 8250000,
+          "currency": "CDF",
+          "rate": "2850",
+          "pivotCurrency": "USD",
+          "roundingInCents": 24900
+        }
+      ],
+      "changeGiven": [],
+      "outcome": "ACCEPTED"
+    },
+    {
+      "name": "A : taux non entier",
+      "method": "CASH",
+      "allocations": [
+        {
+          "currency": "USD",
+          "amountInCents": 3301
+        }
+      ],
+      "tenders": [
+        {
+          "amountInCents": 9400000,
+          "currency": "CDF",
+          "rate": "2850.5",
+          "pivotCurrency": "USD",
+          "roundingInCents": -9501
+        }
+      ],
+      "changeGiven": [],
+      "outcome": "ACCEPTED"
+    },
+    {
+      "name": "A : arrondi non declare, refuse comme en v1",
+      "method": "CASH",
+      "allocations": [
+        {
+          "currency": "USD",
+          "amountInCents": 3300
+        }
+      ],
+      "tenders": [
+        {
+          "amountInCents": 9400000,
+          "currency": "CDF",
+          "rate": "2850",
+          "pivotCurrency": "USD"
+        }
+      ],
+      "changeGiven": [],
+      "outcome": "TENDER_SUM_MISMATCH"
+    },
+    {
+      "name": "A bis : acompte de 100 000 FC, allocation au centime de dollar",
+      "method": "CASH",
+      "allocations": [
+        {
+          "currency": "USD",
+          "amountInCents": 3509
+        }
+      ],
+      "tenders": [
+        {
+          "amountInCents": 10000000,
+          "currency": "CDF",
+          "rate": "2850",
+          "pivotCurrency": "USD",
+          "roundingInCents": -650
+        }
+      ],
+      "changeGiven": [],
+      "outcome": "ACCEPTED"
+    },
+    {
+      "name": "A bis : la regle v1 a l'unite de dollar sort de la tolerance",
+      "method": "CASH",
+      "allocations": [
+        {
+          "currency": "USD",
+          "amountInCents": 3500
+        }
+      ],
+      "tenders": [
+        {
+          "amountInCents": 10000000,
+          "currency": "CDF",
+          "rate": "2850",
+          "pivotCurrency": "USD"
+        }
+      ],
+      "changeGiven": [],
+      "outcome": "TENDER_SUM_MISMATCH"
+    },
+    {
+      "name": "perçu au-dela du reste : le brut envoye depasse la borne",
+      "method": "CASH",
+      "allocations": [
+        {
+          "currency": "USD",
+          "amountInCents": 3300
+        }
+      ],
+      "tenders": [
+        {
+          "amountInCents": 10000000,
+          "currency": "CDF",
+          "rate": "2850",
+          "pivotCurrency": "USD",
+          "roundingInCents": 595000
+        }
+      ],
+      "changeGiven": [],
+      "outcome": "TENDER_ROUNDING_OUT_OF_RANGE"
+    },
+    {
+      "name": "B : 85 000 FC regles avec 30 $, rendu exact de 500 FC",
+      "method": "CASH",
+      "allocations": [
+        {
+          "currency": "CDF",
+          "amountInCents": 8500000
+        }
+      ],
+      "tenders": [
+        {
+          "amountInCents": 3000,
+          "currency": "USD",
+          "rate": "0.000350877193",
+          "pivotCurrency": "CDF",
+          "roundingInCents": 0
+        }
+      ],
+      "changeGiven": [
+        {
+          "currency": "CDF",
+          "amountInCents": 50000
+        }
+      ],
+      "outcome": "ACCEPTED"
+    },
+    {
+      "name": "B : rendu exact 1 300 FC, rendu 1 500 FC",
+      "method": "CASH",
+      "allocations": [
+        {
+          "currency": "CDF",
+          "amountInCents": 8420000
+        }
+      ],
+      "tenders": [
+        {
+          "amountInCents": 3000,
+          "currency": "USD",
+          "rate": "0.000350877193",
+          "pivotCurrency": "CDF",
+          "roundingInCents": -20000
+        }
+      ],
+      "changeGiven": [
+        {
+          "currency": "CDF",
+          "amountInCents": 150000
+        }
+      ],
+      "outcome": "ACCEPTED"
+    },
+    {
+      "name": "B : rendu exact 200 FC arrondi a zero, sans rendu",
+      "method": "CASH",
+      "allocations": [
+        {
+          "currency": "CDF",
+          "amountInCents": 8530000
+        }
+      ],
+      "tenders": [
+        {
+          "amountInCents": 3000,
+          "currency": "USD",
+          "rate": "0.000350877193",
+          "pivotCurrency": "CDF",
+          "roundingInCents": 20000
+        }
+      ],
+      "changeGiven": [],
+      "outcome": "ACCEPTED"
+    },
+    {
+      "name": "B : taux non entier",
+      "method": "CASH",
+      "allocations": [
+        {
+          "currency": "CDF",
+          "amountInCents": 8500000
+        }
+      ],
+      "tenders": [
+        {
+          "amountInCents": 3000,
+          "currency": "USD",
+          "rate": "0.000350815646",
+          "pivotCurrency": "CDF",
+          "roundingInCents": 1500
+        }
+      ],
+      "changeGiven": [
+        {
+          "currency": "CDF",
+          "amountInCents": 50000
+        }
+      ],
+      "outcome": "ACCEPTED"
+    },
+    {
+      "name": "B : rendu declare faux",
+      "method": "CASH",
+      "allocations": [
+        {
+          "currency": "CDF",
+          "amountInCents": 8500000
+        }
+      ],
+      "tenders": [
+        {
+          "amountInCents": 3000,
+          "currency": "USD",
+          "rate": "0.000350877193",
+          "pivotCurrency": "CDF",
+          "roundingInCents": 0
+        }
+      ],
+      "changeGiven": [
+        {
+          "currency": "CDF",
+          "amountInCents": 100000
+        }
+      ],
+      "outcome": "TENDER_SUM_MISMATCH"
+    },
+    {
+      "name": "versement mixte : un frais en $ regle en FC et un frais en FC regle en $",
+      "method": "CASH",
+      "allocations": [
+        {
+          "currency": "USD",
+          "amountInCents": 3300
+        },
+        {
+          "currency": "CDF",
+          "amountInCents": 8500000
+        }
+      ],
+      "tenders": [
+        {
+          "amountInCents": 9400000,
+          "currency": "CDF",
+          "rate": "2850",
+          "pivotCurrency": "USD",
+          "roundingInCents": -5000
+        },
+        {
+          "amountInCents": 3000,
+          "currency": "USD",
+          "rate": "0.000350877193",
+          "pivotCurrency": "CDF",
+          "roundingInCents": 0
+        }
+      ],
+      "changeGiven": [
+        {
+          "currency": "CDF",
+          "amountInCents": 50000
+        }
+      ],
+      "outcome": "ACCEPTED"
+    },
+    {
+      "name": "refus : arrondi au-dela de 25 000 centimes",
+      "method": "CASH",
+      "allocations": [
+        {
+          "currency": "USD",
+          "amountInCents": 3300
+        }
+      ],
+      "tenders": [
+        {
+          "amountInCents": 9400000,
+          "currency": "CDF",
+          "rate": "2850",
+          "pivotCurrency": "USD",
+          "roundingInCents": -25001
+        }
+      ],
+      "changeGiven": [],
+      "outcome": "TENDER_ROUNDING_OUT_OF_RANGE"
+    },
+    {
+      "name": "refus : arrondi sur une ligne sans conversion",
+      "method": "CASH",
+      "allocations": [
+        {
+          "currency": "USD",
+          "amountInCents": 3300
+        }
+      ],
+      "tenders": [
+        {
+          "amountInCents": 3300,
+          "currency": "USD",
+          "roundingInCents": 100
+        }
+      ],
+      "changeGiven": [],
+      "outcome": "TENDER_ROUNDING_OUT_OF_RANGE"
+    },
+    {
+      "name": "refus : rendu sans conversion",
+      "method": "CASH",
+      "allocations": [
+        {
+          "currency": "CDF",
+          "amountInCents": 8500000
+        }
+      ],
+      "tenders": [
+        {
+          "amountInCents": 8550000,
+          "currency": "CDF"
+        }
+      ],
+      "changeGiven": [
+        {
+          "currency": "CDF",
+          "amountInCents": 50000
+        }
+      ],
+      "outcome": "CHANGE_GIVEN_NOT_ALLOWED"
+    },
+    {
+      "name": "refus : rendu en dollars",
+      "method": "CASH",
+      "allocations": [
+        {
+          "currency": "CDF",
+          "amountInCents": 8500000
+        }
+      ],
+      "tenders": [
+        {
+          "amountInCents": 3000,
+          "currency": "USD",
+          "rate": "0.000350877193",
+          "pivotCurrency": "CDF",
+          "roundingInCents": 0
+        }
+      ],
+      "changeGiven": [
+        {
+          "currency": "USD",
+          "amountInCents": 50
+        }
+      ],
+      "outcome": "CHANGE_GIVEN_NOT_ALLOWED"
+    },
+    {
+      "name": "mobile money : dans la devise de la tranche, au taux 1",
+      "method": "MOBILE_MONEY",
+      "allocations": [
+        {
+          "currency": "USD",
+          "amountInCents": 3300
+        }
+      ],
+      "tenders": [
+        {
+          "amountInCents": 3300,
+          "currency": "USD"
+        }
+      ],
+      "changeGiven": [],
+      "outcome": "ACCEPTED"
+    },
+    {
+      "name": "refus : mobile money converti",
+      "method": "MOBILE_MONEY",
+      "allocations": [
+        {
+          "currency": "USD",
+          "amountInCents": 3300
+        }
+      ],
+      "tenders": [
+        {
+          "amountInCents": 9400000,
+          "currency": "CDF",
+          "rate": "2850",
+          "pivotCurrency": "USD",
+          "roundingInCents": -5000
+        }
+      ],
+      "changeGiven": [],
+      "outcome": "MOBILE_MONEY_CONVERSION_NOT_ALLOWED"
+    }
+  ]
+}

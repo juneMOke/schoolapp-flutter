@@ -21,12 +21,20 @@ Widget? treasuryErrorAction(
 }) {
   final l10n = AppLocalizations.of(context)!;
   return switch (type) {
-    EteeloErrorType.forbidden => EteeloButton.ghost(
-      label: l10n.treasuryErrorContactAdmin,
-      icon: Icons.mail_outline,
-      onPressed: contactSupport,
-      fullWidth: false,
-    ),
+    EteeloErrorType.forbidden =>
+      prominent
+          ? EteeloButton.primary(
+              label: l10n.treasuryErrorContactAdmin,
+              icon: Icons.support_outlined,
+              onPressed: contactSupport,
+              fullWidth: false,
+            )
+          : EteeloButton.ghost(
+              label: l10n.treasuryErrorContactAdmin,
+              icon: Icons.mail_outline,
+              onPressed: contactSupport,
+              fullWidth: false,
+            ),
     EteeloErrorType.unauthorized =>
       prominent
           ? EteeloButton.primary(

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/dashboard_motion_scope.dart';
 import 'package:school_app_flutter/core/components/motion/eteelo_entrance.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
@@ -36,12 +37,22 @@ class ResultsCount extends StatelessWidget {
   Widget build(BuildContext context) {
     final target = value;
     if (target == null) return Text(empty, style: style);
-    if (!resultsMotion(context)) return Text(format(target), style: style);
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: target),
-      duration: AppMotion.entranceSlow,
-      curve: AppMotion.outCurve,
-      builder: (context, v, _) => Text(format(v), style: style),
+    final tempo = DashboardMotion.of(context);
+    if (!resultsMotion(context) || !tempo.figuresMove) {
+      return Text(format(target), style: style);
+    }
+    // Le lecteur d'écran ne lit que la valeur finale (A14) : les chiffres
+    // qui défilent ne sont pas annoncés.
+    return Semantics(
+      label: format(target),
+      child: ExcludeSemantics(
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(begin: 0, end: target),
+          duration: tempo.count,
+          curve: AppMotion.outCurve,
+          builder: (context, v, _) => Text(format(v), style: style),
+        ),
+      ),
     );
   }
 }
@@ -57,6 +68,15 @@ class ResultsGauge extends StatelessWidget {
   /// Un repère vertical (la moitié des points), en % de la largeur.
   final double? marker;
 
+  /// Le trait clair d'un bandeau sombre ; foncé par défaut.
+  final Color markerColor;
+
+  /// Un dégradé, du clair au plein, dans le remplissage.
+  final bool fade;
+
+  /// Le bout du remplissage arrondi, comme celui du rail.
+  final bool roundEnd;
+
   const ResultsGauge({
     super.key,
     required this.percent,
@@ -64,7 +84,14 @@ class ResultsGauge extends StatelessWidget {
     this.track = AppColors.rtbGaugeTrack,
     this.height = AppDimensions.rtbGauge,
     this.marker,
+    this.markerColor = AppColors.rtbGaugeMarker,
+    this.fade = false,
+    this.roundEnd = false,
   });
+
+  Widget _end(Widget fill) => roundEnd
+      ? ClipRRect(borderRadius: BorderRadius.circular(height / 2), child: fill)
+      : fill;
 
   @override
   Widget build(BuildContext context) {
@@ -88,7 +115,20 @@ class ResultsGauge extends StatelessWidget {
                     child: FractionallySizedBox(
                       widthFactor: f,
                       heightFactor: 1,
-                      child: ColoredBox(color: c),
+                      child: _end(
+                        fade
+                            ? DecoratedBox(
+                                decoration: BoxDecoration(
+                                  gradient: LinearGradient(
+                                    colors: [
+                                      Color.lerp(c, Colors.white, 0.4)!,
+                                      c,
+                                    ],
+                                  ),
+                                ),
+                              )
+                            : ColoredBox(color: c),
+                      ),
                     ),
                   ),
                 ],
@@ -103,17 +143,20 @@ class ResultsGauge extends StatelessWidget {
                 child: Container(
                   width: AppDimensions.rtbGaugeMarker,
                   height: height + AppDimensions.rtbGaugeMarkerOverhang * 2,
-                  color: AppColors.rtbGaugeMarker,
+                  color: markerColor,
                 ),
               ),
             ),
         ],
       ),
     );
-    if (!resultsMotion(context)) return bar(target, color);
+    final tempo = DashboardMotion.of(context);
+    if (!resultsMotion(context) || !tempo.figuresMove) {
+      return bar(target, color);
+    }
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: target),
-      duration: AppMotion.entranceSlow,
+      duration: tempo.gauge,
       curve: AppMotion.outCurve,
       builder: (context, f, _) => TweenAnimationBuilder<Color?>(
         tween: ColorTween(end: color),
@@ -152,10 +195,14 @@ class ResultsLift extends StatelessWidget {
   final Widget child;
   final double radius;
 
+  /// De combien la carte se soulève.
+  final double rise;
+
   const ResultsLift({
     super.key,
     required this.child,
     this.radius = AppDimensions.rtbGroupRadius,
+    this.rise = AppDimensions.rtbHoverLift,
   });
 
   @override
@@ -167,11 +214,7 @@ class ResultsLift extends StatelessWidget {
         return AnimatedContainer(
           duration: motion ? AppMotion.fast : Duration.zero,
           curve: AppMotion.outCurve,
-          transform: Matrix4.translationValues(
-            0,
-            up ? -AppDimensions.rtbHoverLift : 0,
-            0,
-          ),
+          transform: Matrix4.translationValues(0, up ? -rise : 0, 0),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(radius),
             boxShadow: [

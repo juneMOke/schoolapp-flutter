@@ -1,17 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:school_app_flutter/core/web/new_tab.dart';
-import 'package:school_app_flutter/router/app_routes_names.dart';
+import 'package:go_router/go_router.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
-import 'package:school_app_flutter/features/home/presentation/helpers/screen_exit.dart';
+import 'package:school_app_flutter/core/web/new_tab.dart';
 import 'package:school_app_flutter/features/home/domain/entity/menu_item.dart';
 import 'package:school_app_flutter/features/home/presentation/bloc/navigation_bloc.dart';
+import 'package:school_app_flutter/features/home/presentation/helpers/screen_exit.dart';
 import 'package:school_app_flutter/features/home/presentation/widget/home_navigation_ui_tokens.dart';
+import 'package:school_app_flutter/features/home/presentation/widget/shell/shell_side_menu_frame.dart';
 import 'package:school_app_flutter/features/home/presentation/widget/sidebar_parts/sidebar_menu_item_parts.dart';
 import 'package:school_app_flutter/features/home/presentation/widget/sidebar_parts/sidebar_rail_flyout.dart';
+import 'package:school_app_flutter/router/app_routes_names.dart';
 
 class SidebarMenuItem extends StatefulWidget {
   final MenuItem menu;
@@ -87,6 +89,14 @@ class _SidebarMenuItemState extends State<SidebarMenuItem> {
     required String subMenuId,
     required String title,
   }) async {
+    // Sur une page ouverte PAR-DESSUS cet écran (compte, encaissement,
+    // dossier), le menu montre déjà l'écran choisi : le toucher y ramène.
+    // La garde de sortie de la route pose sa question.
+    if (context.findAncestorWidgetOfExactType<ShellSideMenuFrame>() != null &&
+        context.read<NavigationBloc>().state.selectedSubMenuId == subMenuId) {
+      GoRouter.maybeOf(context)?.go(AppRoutesNames.homeSubMenuPath(subMenuId));
+      return;
+    }
     if (!await mayLeaveScreenFor(context, subMenuId) || !mounted) return;
     context.read<NavigationBloc>().add(
       SubMenuItemSelected(menuId: menuId, subMenuId: subMenuId, title: title),

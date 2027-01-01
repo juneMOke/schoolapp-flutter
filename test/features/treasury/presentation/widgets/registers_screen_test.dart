@@ -12,11 +12,9 @@ import 'package:school_app_flutter/features/treasury/presentation/widgets/regist
 
 import '../../../../test_helpers/reference_formats.dart';
 import '../../treasury_fixtures.dart';
+import 'package:school_app_flutter/features/treasury/presentation/widgets/registers/register_card.dart';
 
 class _MockRepository extends Mock implements CashRegistersRepository {}
-
-/// Le jour de la démo : 22 octobre 2026, 10 h à Kinshasa.
-DateTime _now() => DateTime.utc(2026, 10, 22, 9);
 
 Future<void> _pump(
   WidgetTester tester, {
@@ -24,16 +22,20 @@ Future<void> _pump(
   bool promoter = true,
   void Function()? onCreate,
   ValueChanged<RegisterConfig>? onAdjust,
-  VoidCallback? onSeeDay,
+  ValueChanged<String>? onSeeDay,
+  bool online = true,
 }) async {
   final repo = _MockRepository();
   when(() => repo.list()).thenAnswer((_) async => list);
   await tester.pumpWidget(
     treasuryHost(
-      BlocProvider(
-        create: (_) => CashRegistersCubit(repo)..load(),
+      MultiBlocProvider(
+        providers: [
+          BlocProvider(create: (_) => CashRegistersCubit(repo)..load()),
+          BlocProvider(create: (_) => loadedOverviewCubit()),
+        ],
         child: RegistersScreen(
-          now: _now,
+          online: online,
           onCreate: promoter ? (onCreate ?? () {}) : null,
           onAdjust: promoter ? (onAdjust ?? (_) {}) : null,
           onSeeDay: onSeeDay,
@@ -142,7 +144,7 @@ void main() {
     );
     // La sous-ligne lit l'heure de l'école et l'écart signé.
     expect(
-      find.text('déclaré à la clôture de 17:45 · écart -5 000 FC'),
+      find.text('déclaré à la clôture de 17:45 · écart −5 000 FC'),
       findsOneWidget,
     );
   });
@@ -189,7 +191,7 @@ void main() {
   ) async {
     await _pump(
       tester,
-      onSeeDay: () {},
+      onSeeDay: (_) {},
       list: Right([
         configOf(
           usdRegister,
@@ -210,9 +212,45 @@ void main() {
 
   testWidgets('le lien ouvre la journée de la caisse', (tester) async {
     setTestWindow(tester, const Size(1280, 1400));
-    var opened = 0;
-    await _pump(tester, onSeeDay: () => opened++, list: Right([usdConfig]));
+    final opened = <String>[];
+    await _pump(tester, onSeeDay: opened.add, list: Right([usdConfig]));
     await tester.tap(find.text('Voir la journée de cette caisse'));
-    expect(opened, 1);
+    expect(opened, ['reg-usd']);
+  });
+
+  testWidgets('hors ligne : tout se lit, créer et ajuster sont grisés', (
+    tester,
+  ) async {
+    setTestWindow(tester, const Size(1280, 1400));
+    var gestures = 0;
+    await _pump(
+      tester,
+      online: false,
+      onCreate: () => gestures++,
+      onAdjust: (_) => gestures++,
+      list: Right([usdConfig]),
+    );
+    expect(find.text('Nouvelle caisse'), findsNWidgets(2));
+    await tester.tap(find.text('Nouvelle caisse').last, warnIfMissed: false);
+    await tester.tap(find.text('Ajuster le montant détenu'));
+    expect(gestures, 0);
+  });
+
+  testWidgets('une pastille par devise, et la tuile dit celle qui manque', (
+    tester,
+  ) async {
+    setTestWindow(tester, const Size(1280, 1400));
+    await _pump(tester, list: Right([usdConfig]));
+    expect(find.text('\$ 1 caisse en dollars'), findsOneWidget);
+    expect(find.text('FC 0 caisse en francs'), findsOneWidget);
+    expect(find.text('en francs congolais'), findsOneWidget);
+  });
+
+  testWidgets('deux caisses gardent la largeur d une colonne sur trois', (
+    tester,
+  ) async {
+    setTestWindow(tester, const Size(1148, 1400));
+    await _pump(tester, list: Right([usdConfig, cdfConfig]));
+    expect(tester.getSize(find.byType(RegisterCard).first).width, 372);
   });
 }

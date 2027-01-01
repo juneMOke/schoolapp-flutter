@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/helpers/epoch_iso_helper.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
+import 'package:school_app_flutter/core/offline/outbox_dao.dart';
 import 'package:school_app_flutter/core/offline/outbox_entry.dart';
 import 'package:school_app_flutter/core/offline/outbox_sync_handler.dart';
 import 'package:school_app_flutter/core/offline/sync_engine.dart'
@@ -12,6 +13,7 @@ import 'package:school_app_flutter/features/academics/data/datasources/offline/a
 import 'package:school_app_flutter/features/academics/data/models/offline/notes_batch_push_models.dart';
 import 'package:school_app_flutter/features/academics/data/repositories/offline/notes_offline_repository_impl.dart'
     show kNotesBatchAggregateType;
+import 'package:school_app_flutter/features/academics/domain/entities/suivi/evaluation_gesture.dart';
 import 'package:school_app_flutter/core/offline/outbox_permission_guard.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
 import 'package:school_app_flutter/core/auth/outbox_push_access.dart';
@@ -37,6 +39,10 @@ class NotesBatchOutboxHandler implements OutboxWriteAccess, OutboxSyncHandler {
   final AcademicsLocalDataSource localDataSource;
   final Map<String, dynamic> requiredAuth;
   final CurrentUserContext? currentUser;
+
+  /// La file : une fiche modifiée avant la saisie part avant les notes, sinon
+  /// le serveur la refuserait (`EVALUATION_LOCKED`).
+  final OutboxDao? outbox;
   final Clock now;
 
   const NotesBatchOutboxHandler({
@@ -44,6 +50,7 @@ class NotesBatchOutboxHandler implements OutboxWriteAccess, OutboxSyncHandler {
     required this.localDataSource,
     required this.requiredAuth,
     this.currentUser,
+    this.outbox,
     this.now = systemClock,
   });
 
@@ -92,6 +99,17 @@ class NotesBatchOutboxHandler implements OutboxWriteAccess, OutboxSyncHandler {
             'Évaluation en échec de synchro — corrigez-la, les notes suivront',
           );
         }
+      }
+
+      final ficheAhead = await outbox?.hasOlderPending(
+        entryId: entry.id,
+        aggregateId: entry.aggregateId,
+        types: {EvaluationGesture.cadre.aggregateType},
+      );
+      if (ficheAhead ?? false) {
+        return const OutboxDispatchResult.blocked(
+          'La fiche de l’évaluation part avant ses notes',
+        );
       }
 
       final NotesBatchResponseModel response;

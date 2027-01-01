@@ -2,6 +2,8 @@ import 'package:dartz/dartz.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/enrollment_duplicate_candidate.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/enrollment_duplicate_matcher.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/enrollment_duplicate_level.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/family_names_duplicate_rule.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/enrollment_duplicate_source.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/enrollment_identity.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/enrollment_identity_key.dart';
@@ -36,13 +38,19 @@ class ProbeEnrollmentDuplicatesUseCase {
     required String studentId,
     required String enrollmentId,
     String? academicYearId,
+    bool familyNames = false,
   }) async {
-    final matcher = EnrollmentDuplicateMatcher(typed);
+    // v2.2 (Q21), opt-in : la règle de l'assistant ; la v1 garde la sienne.
+    final rule = FamilyNamesDuplicateRule(typed);
+    final v1 = EnrollmentDuplicateMatcher(typed);
+    final EnrollmentDuplicateLevel? Function(EnrollmentIdentity) match =
+        familyNames ? rule.match : v1.match;
+    final usable = familyNames ? rule.isUsable : v1.isUsable;
     // Saisie inexploitable (moins de deux noms) : rien à confronter, et surtout
     // pas de lecture à payer. L'étape Identité exige les trois noms, mais la
     // garde ne coûte rien et évite qu'une saisie dégradée rapproche la moitié
     // de l'école.
-    if (!matcher.isUsable) {
+    if (!usable) {
       return const Right(<EnrollmentDuplicateCandidate>[]);
     }
 
@@ -52,12 +60,12 @@ class ProbeEnrollmentDuplicatesUseCase {
       academicYearId: academicYearId,
     );
 
-    return corpus.map((known) => _retain(matcher, known));
+    return corpus.map((known) => _retain(match, known));
   }
 
   /// Retient les élèves rapprochés, un par élève, classés.
   List<EnrollmentDuplicateCandidate> _retain(
-    EnrollmentDuplicateMatcher matcher,
+    EnrollmentDuplicateLevel? Function(EnrollmentIdentity) match,
     List<KnownStudentIdentity> corpus,
   ) {
     // Déduplication PAR ÉLÈVE : le même enfant peut être à la fois dans un
@@ -66,7 +74,7 @@ class ProbeEnrollmentDuplicatesUseCase {
     final byStudent = <String, EnrollmentDuplicateCandidate>{};
 
     for (final known in corpus) {
-      final level = matcher.match(known.identity);
+      final level = match(known.identity);
       if (level == null) continue;
 
       final candidate = EnrollmentDuplicateCandidate.from(known, level);

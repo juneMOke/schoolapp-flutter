@@ -4,6 +4,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/core/offline/pull_handler.dart';
+import 'package:school_app_flutter/features/classes/data/board/teacher_identity.dart';
 import 'package:school_app_flutter/features/classes/data/datasources/offline/classroom_pull_handler.dart';
 import 'package:school_app_flutter/features/classes/domain/entities/offline/classroom_pull_outcome.dart';
 import 'package:school_app_flutter/features/classes/domain/repositories/offline/classroom_pull_repository.dart';
@@ -15,20 +16,26 @@ class MockClassroomPullRepository extends Mock
 class MockEnrollmentReferentialDao extends Mock
     implements EnrollmentReferentialDao {}
 
+class _MockTeacher extends Mock implements TeacherIdentity {}
+
 void main() {
   late MockClassroomPullRepository repo;
   late MockEnrollmentReferentialDao referentialDao;
   late CurrentUserContext currentUser;
   late ClassroomPullHandler handler;
+  late _MockTeacher teacher;
 
   setUp(() {
     repo = MockClassroomPullRepository();
     referentialDao = MockEnrollmentReferentialDao();
     currentUser = CurrentUserContext()..set('u1', schoolId: 'school-1');
+    teacher = _MockTeacher();
+    when(teacher.refresh).thenAnswer((_) async => false);
     handler = ClassroomPullHandler(
       pullRepository: repo,
       referentialDao: referentialDao,
       currentUser: currentUser,
+      teacher: teacher,
     );
   });
 
@@ -91,6 +98,7 @@ void main() {
       pullRepository: repo,
       referentialDao: referentialDao,
       currentUser: CurrentUserContext(),
+      teacher: teacher,
     );
 
     final outcome = await orphanHandler.pull();
@@ -109,5 +117,19 @@ void main() {
     final outcome = await handler.pull();
 
     expect(outcome.result, PullResult.error);
+  });
+
+  test('une fiche enseignant changée fait relire, même sur un 304', () async {
+    when(
+      () => referentialDao.findCurrentAcademicYearId('school-1'),
+    ).thenAnswer((_) async => 'year-1');
+    when(
+      () => repo.syncClassrooms(academicYearId: any(named: 'academicYearId')),
+    ).thenAnswer(
+      (_) async => const Right(ClassroomPullOutcome.notModifiedAt(10, 'cur')),
+    );
+    when(teacher.refresh).thenAnswer((_) async => true);
+
+    expect((await handler.pull()).result, PullResult.updated);
   });
 }

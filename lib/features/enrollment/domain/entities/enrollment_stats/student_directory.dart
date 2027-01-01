@@ -9,6 +9,14 @@ enum DirectoryDossier { complete, incomplete, deactivated, noGuardian }
 
 enum DirectoryArrears { withArrears, upToDate }
 
+/// Avec ou sans tuteur joignable : `WITHOUT` = aucun tuteur avec un numéro
+/// complet (v2, décision 3).
+enum DirectoryGuardian { withGuardian, withoutGuardian }
+
+/// L'ordre de la liste : alphabétique (v1) ou les dernières inscriptions
+/// d'abord (v2).
+enum DirectorySort { name, newest }
+
 /// Une page demandée de la liste nominative. [window] porte les paramètres
 /// de fenêtre de l'agrégat (`period`, `date`, `from`, `to`), tels quels.
 class StudentDirectoryQuery extends Equatable {
@@ -19,6 +27,16 @@ class StudentDirectoryQuery extends Equatable {
   final String? gender;
   final DirectoryDossier? dossier;
   final DirectoryArrears? arrears;
+
+  /// v2 : les dossiers à qui manque ce motif.
+  final DossierGap? missing;
+  final DirectoryGuardian? guardian;
+  final DirectorySort sort;
+
+  /// v2 : la colonne Arriérés suit la disponibilité des données de l'an
+  /// dernier (`arrearsColumn=AUTO`), pour que l'export dise ce que l'écran
+  /// montre. Faux, le serveur garde son comportement v1.
+  final bool arrearsAuto;
   final int page;
   final int size;
 
@@ -30,6 +48,10 @@ class StudentDirectoryQuery extends Equatable {
     this.gender,
     this.dossier,
     this.arrears,
+    this.missing,
+    this.guardian,
+    this.sort = DirectorySort.name,
+    this.arrearsAuto = false,
     this.page = 0,
     this.size = 8,
   });
@@ -43,19 +65,41 @@ class StudentDirectoryQuery extends Equatable {
     if (type != null)
       'type': type == DirectoryType.newStudent ? 'NEW' : 'FORMER',
     'gender': ?gender,
-    if (dossier != null)
-      'dossier': switch (dossier!) {
-        DirectoryDossier.complete => 'COMPLETE',
-        DirectoryDossier.incomplete => 'INCOMPLETE',
-        DirectoryDossier.deactivated => 'DEACTIVATED',
-        DirectoryDossier.noGuardian => 'NO_GUARDIAN',
-      },
+    'list': ?_list,
     if (arrears != null)
       'arrears': arrears == DirectoryArrears.withArrears
           ? 'WITH'
           : 'UP_TO_DATE',
+    'missing': ?missing?.wire,
+    if (guardian != null && !_guardianInList)
+      'guardian': guardian == DirectoryGuardian.withGuardian
+          ? 'WITH'
+          : 'WITHOUT',
+    if (sort == DirectorySort.newest) 'sort': 'newest',
+    if (arrearsAuto) 'arrearsColumn': 'AUTO',
     if (paged) ...{'page': page, 'size': size},
   };
+
+  /// L'état exclusif de Première inscription (R2, avenant U8) : le filtre
+  /// Dossier, un motif (qui ne vaut que sur « à compléter ») ou « sans
+  /// tuteur » seul y deviennent `list=`, pour annoncer le même nombre que
+  /// les points « À traiter » et le tableau par classe (désactivés exclus).
+  String? get _list {
+    if (missing != null) return 'INCOMPLETE';
+    return switch (dossier) {
+      DirectoryDossier.complete => 'COMPLETE',
+      DirectoryDossier.incomplete => 'INCOMPLETE',
+      DirectoryDossier.deactivated => 'DEACTIVATED',
+      DirectoryDossier.noGuardian => 'WITHOUT_GUARDIAN',
+      null => _guardianInList ? 'WITHOUT_GUARDIAN' : null,
+    };
+  }
+
+  /// « Sans tuteur » sans autre état : c'est la liste `WITHOUT_GUARDIAN`.
+  bool get _guardianInList =>
+      guardian == DirectoryGuardian.withoutGuardian &&
+      dossier == null &&
+      missing == null;
 
   StudentDirectoryQuery copyWith({
     Map<String, String>? window,
@@ -65,6 +109,9 @@ class StudentDirectoryQuery extends Equatable {
     Object? gender = _keep,
     Object? dossier = _keep,
     Object? arrears = _keep,
+    Object? missing = _keep,
+    Object? guardian = _keep,
+    DirectorySort? sort,
     int? page,
   }) => StudentDirectoryQuery(
     window: window ?? this.window,
@@ -80,6 +127,12 @@ class StudentDirectoryQuery extends Equatable {
     arrears: identical(arrears, _keep)
         ? this.arrears
         : arrears as DirectoryArrears?,
+    missing: identical(missing, _keep) ? this.missing : missing as DossierGap?,
+    guardian: identical(guardian, _keep)
+        ? this.guardian
+        : guardian as DirectoryGuardian?,
+    sort: sort ?? this.sort,
+    arrearsAuto: arrearsAuto,
     page: page ?? this.page,
     size: size,
   );
@@ -93,6 +146,10 @@ class StudentDirectoryQuery extends Equatable {
     gender,
     dossier,
     arrears,
+    missing,
+    guardian,
+    sort,
+    arrearsAuto,
     page,
     size,
   ];
@@ -151,6 +208,9 @@ class StudentDirectoryCounts extends Equatable {
   final int incomplete;
   final int deactivated;
   final int noGuardian;
+
+  /// v2 : aucun tuteur avec un numéro complet. `noGuardian` garde son sens v1.
+  final int withoutGuardian;
   final int? withArrears;
 
   const StudentDirectoryCounts({
@@ -158,6 +218,7 @@ class StudentDirectoryCounts extends Equatable {
     this.incomplete = 0,
     this.deactivated = 0,
     this.noGuardian = 0,
+    this.withoutGuardian = 0,
     this.withArrears,
   });
 
@@ -167,6 +228,7 @@ class StudentDirectoryCounts extends Equatable {
     incomplete,
     deactivated,
     noGuardian,
+    withoutGuardian,
     withArrears,
   ];
 }

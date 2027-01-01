@@ -57,6 +57,41 @@ void main() {
     await tester.pumpAndSettle();
     expect(location(router), '/home/fichier?onglet=paie&categorie=teacher');
   });
+
+  testWidgets('la page qu\'on quitte ne touche pas l\'adresse de la suivante', (
+    tester,
+  ) async {
+    // La page quittée reste montée le temps de la transition.
+    final router = GoRouter(
+      initialLocation: '/stock?categorie=teacher',
+      routes: [
+        GoRoute(path: '/stock', builder: (_, _) => const _Screen()),
+        GoRoute(
+          path: '/tableau',
+          builder: (_, _) => const Scaffold(body: Text('tableau')),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+    await tester.pumpAndSettle();
+    // Une valeur que la page quittée ne connaît pas : elle la lirait comme
+    // son défaut, puis l'effacerait.
+    router.go('/tableau?tri=journal');
+    await tester.pumpAndSettle();
+    expect(find.text('tableau'), findsOneWidget);
+    expect(location(router), '/tableau?tri=journal');
+  });
+
+  testWidgets('un écran gardé d\'une adresse à l\'autre suit la nouvelle', (
+    tester,
+  ) async {
+    final router = await pump(tester, initial: '/home/fichier');
+    router.go('/home/paie?tri=oldest');
+    await tester.pumpAndSettle();
+    expect(shown, {'categorie': null, 'tri': 'oldest'});
+    expect(location(router), '/home/paie?tri=oldest');
+  });
 }
 
 Map<String, String?> shown = const {};
@@ -78,7 +113,9 @@ class _ScreenState extends State<_Screen> {
     shown = _filters;
     return LocationParamsSync(
       current: _filters,
-      onLocation: _set,
+      // Comme les vrais écrans : une valeur inconnue vaut le défaut.
+      onLocation: (read) =>
+          _set({...read, if (read['tri'] != 'oldest') 'tri': null}),
       child: Column(
         children: [
           TextButton(

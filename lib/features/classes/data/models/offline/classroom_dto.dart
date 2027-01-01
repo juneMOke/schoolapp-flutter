@@ -19,6 +19,9 @@ class ClassroomDto extends Equatable {
   final String? teacherFirstName;
   final String? teacherLastName;
   final String? teacherMiddleName;
+
+  /// `FEMALE` ou `MALE` : l'écran accorde « Titulaire ».
+  final String? teacherSex;
   final int totalCount;
   final int femaleCount;
   final int maleCount;
@@ -38,6 +41,7 @@ class ClassroomDto extends Equatable {
     this.teacherFirstName,
     this.teacherLastName,
     this.teacherMiddleName,
+    this.teacherSex,
     this.totalCount = 0,
     this.femaleCount = 0,
     this.maleCount = 0,
@@ -73,6 +77,7 @@ class ClassroomDto extends Equatable {
     teacherFirstName: json['teacherFirstName'] as String?,
     teacherLastName: json['teacherLastName'] as String?,
     teacherMiddleName: json['teacherMiddleName'] as String?,
+    teacherSex: json['teacherSex'] as String?,
     totalCount: _asInt(json['totalCount']),
     femaleCount: _asInt(json['femaleCount']),
     maleCount: _asInt(json['maleCount']),
@@ -94,6 +99,7 @@ class ClassroomDto extends Equatable {
     teacherFirstName: map['teacher_first_name'] as String?,
     teacherLastName: map['teacher_last_name'] as String?,
     teacherMiddleName: map['teacher_middle_name'] as String?,
+    teacherSex: map['teacher_sex'] as String?,
     totalCount: _asInt(map['total_count']),
     femaleCount: _asInt(map['female_count']),
     maleCount: _asInt(map['male_count']),
@@ -115,6 +121,7 @@ class ClassroomDto extends Equatable {
     'teacher_first_name': teacherFirstName,
     'teacher_last_name': teacherLastName,
     'teacher_middle_name': teacherMiddleName,
+    'teacher_sex': teacherSex,
     'total_count': totalCount,
     'female_count': femaleCount,
     'male_count': maleCount,
@@ -157,6 +164,7 @@ class ClassroomDto extends Equatable {
     teacherFirstName,
     teacherLastName,
     teacherMiddleName,
+    teacherSex,
     totalCount,
     femaleCount,
     maleCount,

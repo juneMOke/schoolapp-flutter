@@ -252,8 +252,20 @@ void main() {
       verify(() => api.pullGradesReferential(auth, null)).called(1);
     });
 
+    test('sans la règle du journal (avant v219) : relue en entier', () async {
+      await seed(withGrille: true);
+      when(
+        () => api.pullGradesReferential(auth, null),
+      ).thenAnswer((_) async => httpOk(bundle(), etag: '"new"'));
+
+      right(await repo.syncGradesReferential());
+
+      expect(await refLocal.lacksJournalRule(ownerUid: null), isFalse);
+    });
+
     test('grilles présentes : l\'ETag part comme avant', () async {
       await seed(withGrille: true);
+      await db.insert('ref_journal_rule', {'owner_uid': ''});
       when(
         () => api.pullGradesReferential(auth, '"old"'),
       ).thenThrow(status(304));

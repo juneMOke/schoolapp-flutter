@@ -103,6 +103,13 @@ class _Repo implements ResultatsEditionsRepository {
   }) => throw UnimplementedError();
 
   @override
+  Future<Either<Failure, PrintableDocument>> ficheEtape(
+    String classroomId, {
+    required String colonneId,
+    required bool examen,
+  }) => throw UnimplementedError();
+
+  @override
   Future<Either<Failure, PrintableDocument>> fichesClasse(
     String classroomId, {
     required bool vierge,

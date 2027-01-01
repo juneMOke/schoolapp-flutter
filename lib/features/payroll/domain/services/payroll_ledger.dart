@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/payroll/domain/entities/attendance_summary.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_deduction.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_disbursement.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_enums.dart';
@@ -5,7 +6,9 @@ import 'package:school_app_flutter/features/payroll/domain/entities/payroll_gest
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_line.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_month_view.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_payout_policy.dart';
+import 'package:school_app_flutter/features/payroll/domain/entities/payments/payroll_payment_book.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_snapshot.dart';
+import 'package:school_app_flutter/features/payroll/domain/services/payments/payroll_payment_ledger.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_variables.dart';
 import 'package:school_app_flutter/features/payroll/domain/services/payroll_advance_schedule.dart';
 import 'package:school_app_flutter/features/payroll/domain/services/payroll_attendance_rule.dart';
@@ -18,7 +21,13 @@ import 'package:school_app_flutter/features/payroll/domain/services/payroll_phas
 /// Compose le livre d'un mois à partir de ce que la tablette sait : les lignes
 /// figées d'une paie validée, sinon le calcul du moteur.
 abstract final class PayrollLedger {
-  static PayrollMonthView monthView(PayrollSnapshot snapshot, String month) {
+  /// [book] : les paiements du circuit ; un paiement soumis ou approuvé
+  /// retient la réouverture du mois (contrat Paie v2, §1.4).
+  static PayrollMonthView monthView(
+    PayrollSnapshot snapshot,
+    String month, {
+    PayrollPaymentBook book = PayrollPaymentBook.empty,
+  }) {
     final header = snapshot.headers[month];
     final server = header?.status ?? PayrollStatus.draft;
     final gestures = gesturesOf(snapshot, month);
@@ -86,6 +95,8 @@ abstract final class PayrollLedger {
       deductionIssues: issues,
       reopenBlocker: _hasAnyDisbursement(snapshot, month)
           ? PayrollBlocker.hasDisbursements
+          : PayrollPaymentLedger(snapshot, book).activeOn(month).isNotEmpty
+          ? PayrollBlocker.hasActivePayment
           : null,
     );
   }
@@ -98,10 +109,11 @@ abstract final class PayrollLedger {
     PayrollSnapshot snapshot,
     String currentMonth, {
     Iterable<String> opened = const [],
+    PayrollPaymentBook book = PayrollPaymentBook.empty,
   }) {
     final months = {...snapshot.headers.keys, currentMonth, ...opened}.toList()
       ..sort((a, b) => b.compareTo(a));
-    return [for (final month in months) monthView(snapshot, month)];
+    return [for (final month in months) monthView(snapshot, month, book: book)];
   }
 
   /// Ce que le moteur lit pour [month].
@@ -115,29 +127,34 @@ abstract final class PayrollLedger {
       entry.key: [for (final deduction in entry.value) ?deduction.counted],
   };
 
-  static PayrollEngineInput inputOf(PayrollSnapshot snapshot, String month) =>
-      PayrollEngineInput(
-        month: month,
-        settings: snapshot.settings,
-        contractsByMember: {
-          for (final member in snapshot.members)
-            member.id: snapshot.contractsByMember[member.id] ?? const [],
-        },
-        variables: snapshot.variables[month] ?? const {},
-        profiles: snapshot.profiles,
-        deductionTypes: snapshot.deductionTypes,
-        deductions: _countedDeductions(snapshot, month),
-        attendance: snapshot.summaries[month],
-        payoutRatePercent:
-            snapshot.payoutPolicies[month]?.ratePercent ??
-            PayrollPayoutPolicy.full,
-        payoutReason: snapshot.payoutPolicies[month]?.reason,
-        advances: PayrollAdvanceSchedule.statesOf(
-          snapshot.advances,
-          month,
-          priorLinesOf(snapshot, month),
-        ),
-      );
+  ///
+  /// [attendance] remplace le résumé du mois clos : le récapitulatif des
+  /// présences y passe le pointage en direct d'un mois encore ouvert.
+  static PayrollEngineInput inputOf(
+    PayrollSnapshot snapshot,
+    String month, {
+    AttendanceSummary? attendance,
+  }) => PayrollEngineInput(
+    month: month,
+    settings: snapshot.settings,
+    contractsByMember: {
+      for (final member in snapshot.members)
+        member.id: snapshot.contractsByMember[member.id] ?? const [],
+    },
+    variables: snapshot.variables[month] ?? const {},
+    profiles: snapshot.profiles,
+    deductionTypes: snapshot.deductionTypes,
+    deductions: _countedDeductions(snapshot, month),
+    attendance: attendance ?? snapshot.summaries[month],
+    payoutRatePercent:
+        snapshot.payoutPolicies[month]?.ratePercent ?? PayrollPayoutPolicy.full,
+    payoutReason: snapshot.payoutPolicies[month]?.reason,
+    advances: PayrollAdvanceSchedule.statesOf(
+      snapshot.advances,
+      month,
+      priorLinesOf(snapshot, month),
+    ),
+  );
 
   /// La ligne qu'aurait [variables] — l'aperçu en direct des éléments
   /// variables, par le même moteur. [entries] remplace les saisies de

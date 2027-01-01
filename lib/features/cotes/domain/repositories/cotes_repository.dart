@@ -53,6 +53,19 @@ abstract interface class CotesRepository {
     required double? value,
   });
 
+  /// Pose « absent » ou « dispensé » à la place de la note, et l'enfile.
+  Future<Either<Failure, Unit>> saveStatut({
+    required String classroomId,
+    required CoteCellKey key,
+    required CoteStatut statut,
+  });
+
+  /// « C'est juste » : confirme la note posée, sans la rajeunir.
+  Future<Either<Failure, Unit>> confirmValue({
+    required String classroomId,
+    required CoteCellKey key,
+  });
+
   /// Garde une frappe hors barème, sans l'envoyer.
   Future<Either<Failure, Unit>> saveInvalid({
     required String classroomId,

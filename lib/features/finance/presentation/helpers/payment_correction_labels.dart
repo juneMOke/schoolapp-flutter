@@ -19,6 +19,7 @@ String paymentCorrectionReasonLabel(
     l10n.paymentCorrectionReasonWrongAllocation,
   PaymentCorrectionReason.wrongStudent =>
     l10n.paymentCorrectionReasonWrongStudent,
+  PaymentCorrectionReason.wrongCurrency => l10n.finDashReasonWrongCurrency,
   PaymentCorrectionReason.other => l10n.paymentCorrectionReasonOther,
 };
 

@@ -79,6 +79,25 @@ class PayrollCancellationOutboxHandler
     nowIso: nowIso,
   );
 
+  /// `PAYROLL_MANUAL_DISBURSEMENT_CANCELLATION` — un versement d'arriéré créé
+  /// à la main : la même route que les salaires (Paie v2, §4).
+  factory PayrollCancellationOutboxHandler.manualDisbursement({
+    required PayrollCancellationStore store,
+    required PayrollCancellationSender sender,
+    required OutboxDao outbox,
+    required CurrentUserContext currentUser,
+    required Map<String, dynamic> extras,
+    String Function()? nowIso,
+  }) => PayrollCancellationOutboxHandler._(
+    aggregateType: PayrollOutbox.manualDisbursementCancellation,
+    store: store,
+    sender: sender,
+    outbox: outbox,
+    currentUser: currentUser,
+    extras: extras,
+    nowIso: nowIso,
+  );
+
   @override
   Set<String> get waitsFor =>
       aggregateType == PayrollOutbox.disbursementCancellation

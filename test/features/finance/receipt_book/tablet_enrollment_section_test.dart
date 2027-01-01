@@ -75,6 +75,7 @@ void main() {
     final repo = _Repo();
     await pump(tester, repo);
     await tester.enterText(find.byType(TextField), 'Caisse du hall');
+    await tester.pump();
     await tester.tap(find.text('Enregistrer cette tablette'));
     await tester.pumpAndSettle();
     expect(
@@ -96,6 +97,7 @@ void main() {
       );
     await pump(tester, repo);
     await tester.enterText(find.byType(TextField), 'Bureau');
+    await tester.pump();
     await tester.tap(find.text('Enregistrer cette tablette'));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('tablet-enrolled')), findsOneWidget);
@@ -124,6 +126,7 @@ void main() {
     expect(find.byKey(const ValueKey('tablet-revoked')), findsOneWidget);
     expect(find.byKey(const ValueKey('tablet-enrolled')), findsNothing);
     await tester.enterText(find.byType(TextField), 'Caisse du hall');
+    await tester.pump();
     await tester.tap(find.text('Réenregistrer cette tablette'));
     await tester.pumpAndSettle();
     expect(repo.reenrolled, 1);
@@ -136,6 +139,7 @@ void main() {
     final repo = _Repo();
     await pump(tester, repo);
     await tester.enterText(find.byType(TextField), 'Caisse du hall');
+    await tester.pump();
     await tester.tap(find.text('Enregistrer cette tablette'));
     await tester.pumpAndSettle();
     expect(find.text('Réenregistrer cette tablette'), findsOneWidget);

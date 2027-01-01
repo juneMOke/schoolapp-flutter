@@ -16,9 +16,9 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 import '../bloc/fake_cotes_repository.dart';
 
-/// Les notes tiennent à côté des cours à 1280 ; à 620, elles défilent de côté.
+/// Les notes tiennent à côté des cours à 1280 ; à 604, elles défilent de côté.
 const _fits = Size(1280, 900);
-const _scrolls = Size(620, 900);
+const _scrolls = Size(604, 900);
 
 void main() {
   late FakeCotesRepository repository;
@@ -117,6 +117,36 @@ void main() {
     expect(repository.saved, isEmpty);
     final ready = bloc.state as CoteSaisieReady;
     expect(ready.cells.cell('e1', 'fr', 'P2')!.displayedValue, 15);
+  });
+
+  testWidgets('au téléphone, les cases passent sous le nom du cours et '
+      'gardent la frappe', (tester) async {
+    await pump(tester);
+    final cells = find.byType(TextField).evaluate().length;
+    await tester.tap(field(1));
+    await tester.pump();
+    await typeOnKeyboard(tester, '14');
+    final node = tester.widget<TextField>(field(1)).focusNode!;
+
+    await resize(tester, const Size(360, 740));
+
+    expect(find.byType(TextField), findsNWidgets(cells));
+    expect(node.hasFocus, isTrue);
+    expect(tester.widget<TextField>(field(1)).controller!.text, '14');
+    expect(repository.saved, isEmpty);
+    expect(
+      tester.getTopLeft(field(0)).dy,
+      greaterThan(tester.getBottomLeft(find.text('Français')).dy),
+    );
+    // Rien ne défile de côté.
+    expect(tester.getRect(field(1)).right, lessThanOrEqualTo(360));
+    expect(find.byType(Scrollbar), findsNothing);
+    expect(tester.takeException(), isNull);
+
+    await resize(tester, _fits);
+    expect(node.hasFocus, isTrue);
+    expect(tester.widget<TextField>(field(1)).controller!.text, '14');
+    expect(repository.saved, isEmpty);
   });
 
   group('l\'en-tête des colonnes', () {
@@ -259,13 +289,17 @@ void main() {
   });
 
   for (final width in [1280.0, 1920.0]) {
-    testWidgets('à ${width.toInt()} dp, le total garde sa largeur', (
+    testWidgets('à ${width.toInt()} dp, le total va jusqu\'au bord', (
       tester,
     ) async {
       await pump(tester, size: Size(width, 900));
 
       final total = tester.getRect(find.byType(CoteGridTotalZone));
-      expect(total.width, AppDimensions.coteTotalColumn);
+      expect(total.width, greaterThan(AppDimensions.coteTotalColumn));
+      expect(
+        total.right,
+        closeTo(tester.getRect(find.byType(CoteGrid)).right, 0.5),
+      );
       // L'en-tête s'arrête avec lui.
       final band = tester.getRect(find.byType(CoteGridHeaderBand));
       expect(band.right, closeTo(total.right, 0.5));

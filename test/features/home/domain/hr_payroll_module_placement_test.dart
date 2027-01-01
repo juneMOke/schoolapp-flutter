@@ -14,14 +14,16 @@ void main() {
   final tousDroits = Perm.values.map((p) => p.wire).toList();
   const sousModules = [
     MenuConstants.hrPayrollDashboardId,
-    MenuConstants.hrPayrollId,
+    MenuConstants.hrPayrollPaymentsId,
+    MenuConstants.hrPayrollRecordsId,
     MenuConstants.hrPayrollAdvancesId,
     MenuConstants.hrPayrollArrearsId,
     MenuConstants.hrPayrollSettingsId,
   ];
   const routes = [
     AppRoutesNames.hrPayrollDashboard,
-    AppRoutesNames.hrPayroll,
+    AppRoutesNames.hrPayrollPayments,
+    AppRoutesNames.hrPayrollRecords,
     AppRoutesNames.hrPayrollAdvances,
     AppRoutesNames.hrPayrollArrears,
     AppRoutesNames.hrPayrollSettings,
@@ -32,26 +34,29 @@ void main() {
     permissions: permissions,
   ).map((menu) => menu.id).toList();
 
-  test('un menu propre : tableau de bord, paie, avances et prêts, arriérés, '
-      'configuration', () {
-    final module = MenuFactory.createMenuItems(
-      l10n,
-      permissions: tousDroits,
-    ).firstWhere((menu) => menu.id == MenuConstants.hrPayrollMenuId);
+  test(
+    'un menu propre : tableau de bord, paiements, dossiers, avances et prêts, arriérés, '
+    'configuration',
+    () {
+      final module = MenuFactory.createMenuItems(
+        l10n,
+        permissions: tousDroits,
+      ).firstWhere((menu) => menu.id == MenuConstants.hrPayrollMenuId);
 
-    expect(module.title, 'RH · Paie');
-    expect(module.subMenus.map((sub) => sub.id), sousModules);
-    expect(module.subMenus.map((sub) => sub.title), [
-      'Tableau de bord',
-      'Paie',
-      'Avances & prêts',
-      'Arriérés de salaire',
-      'Configuration',
-    ]);
-    expect(module.subMenus.map((sub) => sub.route), routes);
-    expect(AppRoutesNames.hrPayroll, '/rh-paie/paie');
-    expect(AppRoutesNames.hrPayrollSettings, '/rh-paie/paie-configuration');
-  });
+      expect(module.title, 'RH · Paie');
+      expect(module.subMenus.map((sub) => sub.id), sousModules);
+      expect(module.subMenus.map((sub) => sub.title), [
+        'Tableau de bord',
+        'Paiements',
+        'Dossiers salariés',
+        'Avances & prêts',
+        'Arriérés de salaire',
+        'Configuration',
+      ]);
+      expect(module.subMenus.map((sub) => sub.route), routes);
+      expect(AppRoutesNames.hrPayrollSettings, '/rh-paie/paie-configuration');
+    },
+  );
 
   test('il suit RH · Présences', () {
     final ids = menuIds(tousDroits);

@@ -6,6 +6,7 @@ import 'package:school_app_flutter/core/offline/outbox_sync_handler.dart';
 import 'package:school_app_flutter/core/offline/sync_engine.dart'
     show Clock, systemClock;
 import 'package:school_app_flutter/features/staff/data/local/staff_attendance_dao.dart';
+import 'package:school_app_flutter/features/staff/data/local/staff_attendance_document_dao.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_attendance_gesture_dao.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_attendance_lock_dao.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_member_dao.dart';
@@ -24,7 +25,9 @@ import 'package:school_app_flutter/core/auth/module_access_registry.dart';
 /// **L'ordre est tenu ici**, le moteur d'outbox n'en garantissant aucun :
 /// 1. un geste attend ses **aînés** encore en file sur la même période ;
 /// 2. une validation (ou une clôture) attend les **pointages** de sa période
-///    encore en file, sinon ils reviendraient `DAY_LOCKED`.
+///    encore en file, sinon ils reviendraient `DAY_LOCKED` ;
+/// 3. une clôture attend aussi leurs **pièces jointes** : après elle, le
+///    serveur les refuserait (`MONTH_CLOSED`).
 ///
 /// **Sortie de secours** : un pointage qui ne partira jamais ne retient pas
 /// la validation — refusé (il n'est plus en file), ou attendant une fiche
@@ -35,6 +38,7 @@ class StaffAttendanceGestureOutboxHandler
   final StaffAttendanceLockDao _locks;
   final StaffAttendanceGestureDao _gestures;
   final StaffAttendanceDao _records;
+  final StaffAttendanceDocumentDao _documents;
   final StaffMemberDao _members;
   final CurrentUserContext _currentUser;
   final Map<String, dynamic> _extras;
@@ -45,6 +49,7 @@ class StaffAttendanceGestureOutboxHandler
     required StaffAttendanceLockDao locks,
     required StaffAttendanceGestureDao gestures,
     required StaffAttendanceDao records,
+    required StaffAttendanceDocumentDao documents,
     required StaffMemberDao members,
     required CurrentUserContext currentUser,
     required Map<String, dynamic> extras,
@@ -53,6 +58,7 @@ class StaffAttendanceGestureOutboxHandler
        _locks = locks,
        _gestures = gestures,
        _records = records,
+       _documents = documents,
        _members = members,
        _currentUser = currentUser,
        _extras = extras,
@@ -108,6 +114,15 @@ class StaffAttendanceGestureOutboxHandler
       return const OutboxDispatchResult.blocked(
         'Pointages de la période en vol',
       );
+    }
+    if (gesture == StaffAttendanceGesture.closeMonth &&
+        await _documents.hasQueuedIn(
+          schoolId,
+          from: from,
+          to: to,
+          queuedBefore: entry.createdAt,
+        )) {
+      return const OutboxDispatchResult.blocked('Pièces du mois en vol');
     }
 
     return StaffOutboxDispatch.push(

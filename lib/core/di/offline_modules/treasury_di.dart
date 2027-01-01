@@ -1,5 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
+import 'package:school_app_flutter/features/treasury/data/local/treasury_snapshot_store.dart';
+import 'package:school_app_flutter/features/treasury/domain/repositories/treasury_snapshots.dart';
+import 'package:school_app_flutter/features/expense/register_v2/data/treasury_cash_balance.dart';
+import 'package:school_app_flutter/features/expense/register_v2/domain/expense_cash_balance.dart';
 import 'package:school_app_flutter/core/helpers/school_time.dart';
 import 'package:school_app_flutter/core/money/cash_closure_reader.dart';
 import 'package:school_app_flutter/core/money/cash_register_lock.dart';
@@ -33,15 +37,30 @@ import 'package:school_app_flutter/features/treasury/domain/repositories/cash_re
 import 'package:school_app_flutter/features/treasury/presentation/bloc/cash_registers_cubit.dart';
 
 /// La trésorerie — **en ligne** pour la lecture et les gestes de
-/// configuration et de clôture, sans outbox. Deux choses seulement vivent sur
+/// configuration et de clôture, sans outbox. Trois choses seulement vivent sur
 /// la tablette : la clôture lit les files d'envoi des autres modules, pour
 /// attendre qu'elles soient vides (D2), et les clôtures descendent dans
 /// `treasury_closures`, pour que la tablette cesse d'encaisser en espèces une
-/// devise close aujourd'hui (R11).
+/// devise close aujourd'hui (R11). La troisième : les dernières réponses du
+/// serveur (`treasury_snapshots`), montrées datées sans réseau.
 void registerTreasury(GetIt getIt) {
+  // Les dernières réponses du serveur, montrées datées hors ligne.
+  getIt
+    ..registerLazySingleton<TreasurySnapshotStore>(
+      () =>
+          TreasurySnapshotStore(getIt<Database>(), getIt<CurrentUserContext>()),
+    )
+    ..registerLazySingleton<TreasurySnapshots>(
+      () => getIt<TreasurySnapshotStore>(),
+    );
+
   getIt.registerLazySingleton<CashRegistersRepository>(
     () => CashRegistersRepositoryImpl(
-      CashRegistersApi(getIt<Dio>(), getIt<Map<String, dynamic>>()),
+      CashRegistersApi(
+        getIt<Dio>(),
+        getIt<Map<String, dynamic>>(),
+        snapshots: getIt<TreasurySnapshotStore>(),
+      ),
     ),
   );
 
@@ -72,7 +91,11 @@ void registerTreasury(GetIt getIt) {
   getIt
     ..registerLazySingleton<TreasuryDayRepository>(
       () => TreasuryDayRepositoryImpl(
-        TreasuryDayApi(getIt<Dio>(), getIt<Map<String, dynamic>>()),
+        TreasuryDayApi(
+          getIt<Dio>(),
+          getIt<Map<String, dynamic>>(),
+          snapshots: getIt<TreasurySnapshotStore>(),
+        ),
         closures: getIt<TreasuryClosureDao>(),
       ),
     )
@@ -93,8 +116,17 @@ void registerTreasury(GetIt getIt) {
   );
   getIt.registerLazySingleton<TreasuryDashboardRepository>(
     () => TreasuryDashboardRepositoryImpl(
-      TreasuryDashboardApi(getIt<Dio>(), getIt<Map<String, dynamic>>()),
+      TreasuryDashboardApi(
+        getIt<Dio>(),
+        getIt<Map<String, dynamic>>(),
+        snapshots: getIt<TreasurySnapshotStore>(),
+      ),
     ),
+  );
+
+  // Le solde que « Constater le paiement » compare au montant.
+  getIt.registerLazySingleton<ExpenseCashBalance>(
+    () => TreasuryCashBalance(getIt<TreasuryDashboardRepository>()),
   );
 
   // ── Écrans : cubits en fabrique, jamais singleton ──
@@ -102,11 +134,18 @@ void registerTreasury(GetIt getIt) {
     () => ReportSignatoriesCubit(getIt<ReportSignatoriesRepository>()),
   );
   getIt.registerFactory(
-    () => TreasuryOverviewCubit(getIt<TreasuryDashboardRepository>()),
+    () => TreasuryOverviewCubit(
+      getIt<TreasuryDashboardRepository>(),
+      snapshots: getIt<TreasurySnapshots>(),
+      pending: getIt<CashPendingProbe>(),
+    ),
   );
   getIt
     ..registerFactory(
-      () => CashRegistersCubit(getIt<CashRegistersRepository>()),
+      () => CashRegistersCubit(
+        getIt<CashRegistersRepository>(),
+        snapshots: getIt<TreasurySnapshots>(),
+      ),
     )
     // Le premier chargement vise le jour de l'école ; la réponse donne
     // ensuite le « aujourd'hui » du serveur, qui fait foi.
@@ -114,6 +153,7 @@ void registerTreasury(GetIt getIt) {
       () => CashClosingCubit(
         getIt<TreasuryDayRepository>(),
         getIt<CashPendingProbe>(),
+        snapshots: getIt<TreasurySnapshots>(),
         initialDate: SchoolTime.today(DateTime.now()),
         schoolToday: () => SchoolTime.today(DateTime.now()),
       ),

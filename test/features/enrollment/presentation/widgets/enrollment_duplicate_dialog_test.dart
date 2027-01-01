@@ -80,7 +80,7 @@ void main() {
 
     expect(find.text(l10n.enrollmentDuplicateDialogTitle), findsOneWidget);
     expect(
-      find.text('Mukendi Kabeya Jean · né(e) le 04/03/2015'),
+      find.text('MUKENDI KABEYA Jean · né(e) le 04/03/2015'),
       findsOneWidget,
     );
     expect(

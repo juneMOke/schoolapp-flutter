@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/offline/domain/entities/draft_stage.dart';
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/constants/enrollment_constants.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/context/enrollment_detail_origin.dart';
@@ -7,6 +8,10 @@ class EnrollmentDetailIntent extends Equatable {
   static const String studentIdQueryParameter = 'studentId';
   static const String statusQueryParameter = 'status';
   static const String enrollmentTypeQueryParameter = 'enrollmentType';
+  static const String resumeStageQueryParameter = 'stage';
+  static const String prefillLastNameQueryParameter = 'pre_nom';
+  static const String prefillSurnameQueryParameter = 'pre_postnom';
+  static const String prefillFirstNameQueryParameter = 'pre_prenom';
 
   final EnrollmentDetailOrigin origin;
   final String enrollmentId;
@@ -14,13 +19,32 @@ class EnrollmentDetailIntent extends Equatable {
   final String? status;
   final String? enrollmentType;
 
+  /// Reprise d'un brouillon : sa dernière étape enregistrée (F1). Le parcours
+  /// rouvre l'étape qui la suit ; `null` = la première.
+  final DraftStage? resumeStage;
+
+  /// Nouvelle inscription : les nom, post-nom et prénom saisis dans la
+  /// recherche (I9, A10), proposés à l'étape Identité. Vides par défaut.
+  final String prefillLastName;
+  final String prefillSurname;
+  final String prefillFirstName;
+
   const EnrollmentDetailIntent({
     required this.origin,
     required this.enrollmentId,
     this.studentId,
     this.status,
     this.enrollmentType,
+    this.resumeStage,
+    this.prefillLastName = '',
+    this.prefillSurname = '',
+    this.prefillFirstName = '',
   });
+
+  bool get hasPrefill =>
+      prefillLastName.isNotEmpty ||
+      prefillSurname.isNotEmpty ||
+      prefillFirstName.isNotEmpty;
 
   /// [studentId] réutilise le slot générique pour porter le `preEnrollmentId`
   /// d'un candidat BRUT (`enrollmentId` encore vide, segment de route littéral
@@ -37,11 +61,17 @@ class EnrollmentDetailIntent extends Equatable {
          studentId: studentId,
        );
 
-  const EnrollmentDetailIntent.newFirstRegistration()
-    : this(
-        origin: EnrollmentDetailOrigin.newFirstRegistration,
-        enrollmentId: 'new',
-      );
+  const EnrollmentDetailIntent.newFirstRegistration({
+    String prefillLastName = '',
+    String prefillSurname = '',
+    String prefillFirstName = '',
+  }) : this(
+         origin: EnrollmentDetailOrigin.newFirstRegistration,
+         enrollmentId: 'new',
+         prefillLastName: prefillLastName,
+         prefillSurname: prefillSurname,
+         prefillFirstName: prefillFirstName,
+       );
 
   const EnrollmentDetailIntent.reRegistration({
     required String enrollmentId,
@@ -64,11 +94,13 @@ class EnrollmentDetailIntent extends Equatable {
     required String enrollmentId,
     String? studentId,
     String? enrollmentType,
+    DraftStage? resumeStage,
   }) : this(
          origin: EnrollmentDetailOrigin.localDraftResume,
          enrollmentId: enrollmentId,
          studentId: studentId,
          enrollmentType: enrollmentType,
+         resumeStage: resumeStage,
        );
 
   /// Correction d'un dossier **déjà complété**, ouvert depuis sa consultation.
@@ -94,6 +126,7 @@ class EnrollmentDetailIntent extends Equatable {
       studentId: studentId,
       status: status,
       enrollmentType: enrollmentType,
+      resumeStage: resumeStage,
     );
   }
 
@@ -105,6 +138,13 @@ class EnrollmentDetailIntent extends Equatable {
       if (status != null && status!.isNotEmpty) statusQueryParameter: status!,
       if (enrollmentType != null && enrollmentType!.isNotEmpty)
         enrollmentTypeQueryParameter: enrollmentType!,
+      if (resumeStage != null) resumeStageQueryParameter: resumeStage!.wire,
+      if (prefillLastName.isNotEmpty)
+        prefillLastNameQueryParameter: prefillLastName,
+      if (prefillSurname.isNotEmpty)
+        prefillSurnameQueryParameter: prefillSurname,
+      if (prefillFirstName.isNotEmpty)
+        prefillFirstNameQueryParameter: prefillFirstName,
     };
   }
 
@@ -164,6 +204,12 @@ class EnrollmentDetailIntent extends Equatable {
         enrollmentId: enrollmentId,
         studentId: studentId,
         status: status,
+        prefillLastName:
+            queryParameters[prefillLastNameQueryParameter]?.trim() ?? '',
+        prefillSurname:
+            queryParameters[prefillSurnameQueryParameter]?.trim() ?? '',
+        prefillFirstName:
+            queryParameters[prefillFirstNameQueryParameter]?.trim() ?? '',
       ),
       EnrollmentDetailOrigin.localDraftResume =>
         EnrollmentDetailIntent.localDraftResume(
@@ -174,6 +220,9 @@ class EnrollmentDetailIntent extends Equatable {
           enrollmentType: (enrollmentType != null && enrollmentType.isNotEmpty)
               ? enrollmentType
               : null,
+          resumeStage: DraftStage.fromWire(
+            queryParameters[resumeStageQueryParameter],
+          ),
         ),
       EnrollmentDetailOrigin.completedReedition =>
         EnrollmentDetailIntent.completedReedition(
@@ -201,5 +250,9 @@ class EnrollmentDetailIntent extends Equatable {
     studentId,
     status,
     enrollmentType,
+    resumeStage,
+    prefillLastName,
+    prefillSurname,
+    prefillFirstName,
   ];
 }

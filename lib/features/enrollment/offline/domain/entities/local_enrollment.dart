@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/offline/domain/entities/draft_stage.dart';
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/enrollment_offline_enums.dart';
@@ -13,6 +14,10 @@ class LocalEnrollment extends Equatable {
   final String? schoolLevelGroupId;
   final String enrollmentDate;
   final String? enrollmentCode;
+
+  /// Le matricule de l'élève pour CETTE année (« GO-M1-000014 »), `null` tant
+  /// que le serveur n'a rien accusé ou quand le niveau est hors catalogue.
+  final String? annualMatriculationNumber;
   final String? previousSchoolName;
   final String? previousAcademicYear;
   final String? previousSchoolLevelGroup;
@@ -43,6 +48,12 @@ class LocalEnrollment extends Equatable {
   final SyncState syncState;
   final String? syncError;
 
+  /// La dernière étape franchie d'un brouillon (lecture seule).
+  final DraftStage? draftStage;
+
+  /// « Première scolarisation » (Q9) : l'année précédente n'est pas un manque.
+  final bool firstSchooling;
+
   const LocalEnrollment({
     required this.id,
     required this.studentId,
@@ -53,6 +64,7 @@ class LocalEnrollment extends Equatable {
     this.schoolLevelGroupId,
     required this.enrollmentDate,
     this.enrollmentCode,
+    this.annualMatriculationNumber,
     this.previousSchoolName,
     this.previousAcademicYear,
     this.previousSchoolLevelGroup,
@@ -68,6 +80,8 @@ class LocalEnrollment extends Equatable {
     this.emitDocument = true,
     this.syncState = SyncState.pendingSync,
     this.syncError,
+    this.draftStage,
+    this.firstSchooling = false,
   });
 
   @override
@@ -81,6 +95,7 @@ class LocalEnrollment extends Equatable {
     schoolLevelGroupId,
     enrollmentDate,
     enrollmentCode,
+    annualMatriculationNumber,
     previousSchoolName,
     previousAcademicYear,
     previousSchoolLevelGroup,
@@ -96,5 +111,7 @@ class LocalEnrollment extends Equatable {
     emitDocument,
     syncState,
     syncError,
+    draftStage,
+    firstSchooling,
   ];
 }

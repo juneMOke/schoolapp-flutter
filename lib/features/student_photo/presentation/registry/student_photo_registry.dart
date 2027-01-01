@@ -40,11 +40,26 @@ class StudentPhotoRegistry implements PersonPhotoSource {
   Future<void>? _loading;
   bool _refreshing = false;
   bool _stale = false;
+  int _session = 0;
 
   /// Charge l'index et s'abonne aux changements. Idempotent.
   Future<void> start() {
     _changes ??= _loadIndex.changes.listen((_) => unawaited(_coalesce()));
     return _loading ??= refresh();
+  }
+
+  /// L'école a changé : rien de ce qui est en mémoire ne vaut plus. L'index de
+  /// la nouvelle est relu si quelqu'un l'attend.
+  void onSessionChanged() {
+    _session++;
+    _refs = const {};
+    _bytes.clear();
+    _cachedBytes = 0;
+    _inFlight.clear();
+    for (final notifier in _watched.values) {
+      notifier.value = null;
+    }
+    if (_changes != null) unawaited(_coalesce());
   }
 
   /// Une relecture à la fois : les annonces reçues pendant qu'elle court en
@@ -67,7 +82,9 @@ class StudentPhotoRegistry implements PersonPhotoSource {
 
   /// Relit l'index et prévient les avatars dont la photo a changé.
   Future<void> refresh() async {
+    final session = _session;
     final result = await _loadIndex();
+    if (session != _session) return;
     result.fold((_) {}, (refs) {
       _refs = refs;
       for (final entry in _watched.entries) {
@@ -124,7 +141,9 @@ class StudentPhotoRegistry implements PersonPhotoSource {
     double diameter,
   ) async {
     final wanted = StudentPhotoSize.forDiameter(diameter);
+    final session = _session;
     final result = await _read(ref, wanted);
+    if (session != _session) return null;
     final photo = result.fold((_) => null, (photo) => photo);
     if (photo == null) return null;
     // Rangés sous la taille REÇUE : une vignette servie faute de mieux (hors

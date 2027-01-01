@@ -63,7 +63,7 @@ class AttachmentSection extends StatelessWidget {
       };
 
   static IconData iconOf(StudentDocumentKind kind) => switch (kind) {
-    StudentDocumentKind.birthCertificate => Icons.badge_outlined,
+    StudentDocumentKind.birthCertificate => Icons.description_outlined,
     StudentDocumentKind.reportCard => Icons.menu_book_outlined,
     StudentDocumentKind.other => Icons.attach_file_rounded,
   };

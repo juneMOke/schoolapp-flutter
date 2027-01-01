@@ -173,6 +173,67 @@ void main() {
     });
   });
 
+  group('un paiement posé ici, pas encore accusé', () {
+    Future<void> payInCash() async {
+      await seed(syncStatus: 'SYNCED', number: 'DEP-0412');
+      await db.update('expenses', {
+        'status': 'PAID',
+        'funding_source': 'CASH',
+        'insufficient_funds_reason': 'Comptage du soir à venir',
+      });
+      await db.insert('expense_messages', {
+        'id': 'm-pay',
+        'school_id': 'school-1',
+        'expense_id': 'e-1',
+        'body': '',
+        'act': 'PAYMENT',
+        'created_at': _later,
+        'sync_status': 'PENDING_SYNC',
+      });
+    }
+
+    ExpenseDeltaDto bankDelta() => ExpenseDeltaDto.tryParse({
+      'id': 'e-1',
+      'expenseNumber': 'DEP-0412',
+      'typeId': 't-elec',
+      'title': 'Version serveur',
+      'amountInCents': 500,
+      'currency': 'USD',
+      'status': 'APPROVED',
+      'expenseDate': '2026-09-03',
+      'fundingSource': 'BANK',
+      'clientUpdatedAt': _sent,
+      'version': 1,
+      'serverUpdatedAt': '2026-09-03T09:14:02Z',
+    })!;
+
+    test('un pull garde la source du paiement : la caisse voit la sortie '
+        'jusqu’à l’accusé', () async {
+      await payInCash();
+      await dao.applyPulled([bankDelta()], schoolId: 'school-1', nowMs: 1);
+      final kept = await row();
+      expect(kept.fundingSource, 'CASH');
+      expect(kept.title, 'Version serveur');
+
+      // Accusé réglé, la source du serveur fait foi de nouveau.
+      await db.update('expense_messages', {'sync_status': 'SYNCED'});
+      await dao.applyPulled([bankDelta()], schoolId: 'school-1', nowMs: 2);
+      expect((await row()).fundingSource, 'BANK');
+    });
+
+    test('un collègue a tranché autrement : la source du serveur revient '
+        'avec son état', () async {
+      await payInCash();
+      await dao.applyGestureAck(
+        bankDelta(),
+        settledMessageId: 'm-pay',
+        schoolId: 'school-1',
+        nowMs: 1,
+      );
+      expect((await row()).fundingSource, 'BANK');
+    });
+  });
+
   group('applyPulled', () {
     test('T14 : un delta sans rh ne vide pas le bloc R.H. local', () async {
       await db.insert(

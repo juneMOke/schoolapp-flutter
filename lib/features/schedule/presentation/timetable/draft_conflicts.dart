@@ -14,16 +14,27 @@ class DraftConflicts {
   static Map<String, TeacherBooking> of(ClassTimetableView view) =>
       ofCells(view, view.draft);
 
-  /// Les mêmes conflits sur d'autres cases — la version publiée, pour le
-  /// pavé « Conflits » de la consultation (EDT §4.6 B).
+  /// Les conflits de la version **publiée**, pour la consultation : contre les
+  /// seules versions publiées des autres classes connues de l'appareil — un
+  /// brouillon n'a encore aucun effet sur l'école.
+  static Map<String, TeacherBooking> published(ClassTimetableView view) =>
+      ofCells(view, view.published, drafts: false);
+
   static Map<String, TeacherBooking> ofCells(
     ClassTimetableView view,
-    List<ClassTimetableCell> cells,
-  ) {
+    List<ClassTimetableCell> cells, {
+    bool drafts = true,
+  }) {
     final conflicts = <String, TeacherBooking>{};
     for (final cell in cells) {
       if (cell.isEmpty) continue;
-      final booking = _first(view, cell.teacherId, cell.day, cell.range);
+      final booking = _first(
+        view,
+        cell.teacherId,
+        cell.day,
+        cell.range,
+        drafts: drafts,
+      );
       if (booking != null) conflicts[cell.id] = booking;
     }
     return conflicts;
@@ -44,14 +55,15 @@ class DraftConflicts {
     ClassTimetableView view,
     String? teacherId,
     Weekday day,
-    MinuteRange range,
-  ) {
+    MinuteRange range, {
+    bool drafts = true,
+  }) {
     final found = SlotOverlap.conflictsFor(
       teacherId: teacherId,
       classroomId: view.classroom.classroomId,
       day: day,
       range: range,
-      bookings: view.bookings,
+      bookings: drafts ? view.bookings : view.bookings.where((b) => !b.isDraft),
     );
     return found.isEmpty ? null : found.first;
   }

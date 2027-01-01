@@ -220,6 +220,13 @@ class RefExpenseTypeDto {
   final String defaultCurrency;
   final bool active;
 
+  /// La famille de charges (Dépenses v2 §1.4), absente d'un serveur v1.
+  final String? familyCode;
+  final String? familyLabel;
+  final String? familyShortLabel;
+  final String? familyAccounts;
+  final int familySortOrder;
+
   const RefExpenseTypeDto({
     required this.id,
     required this.code,
@@ -230,6 +237,11 @@ class RefExpenseTypeDto {
     required this.softColor,
     required this.defaultCurrency,
     this.active = true,
+    this.familyCode,
+    this.familyLabel,
+    this.familyShortLabel,
+    this.familyAccounts,
+    this.familySortOrder = 0,
   });
 
   /// L'élément, ou `null` s'il ne se lit pas.
@@ -245,6 +257,12 @@ class RefExpenseTypeDto {
     if (id.isEmpty || label.isEmpty) return null;
     final shortLabel = text('shortLabel');
     final active = raw['active'];
+    String? optional(String key) {
+      final value = text(key);
+      return value.isEmpty ? null : value;
+    }
+
+    final familyOrder = raw['familySortOrder'];
     return RefExpenseTypeDto(
       id: id,
       code: text('code').toUpperCase(),
@@ -259,6 +277,11 @@ class RefExpenseTypeDto {
       // Sans drapeau, le type est encore proposé : le repli sûr, qui ne masque
       // rien.
       active: active is bool ? active : true,
+      familyCode: optional('familyCode')?.toUpperCase(),
+      familyLabel: optional('familyLabel'),
+      familyShortLabel: optional('familyShortLabel'),
+      familyAccounts: optional('familyAccounts'),
+      familySortOrder: familyOrder is num ? familyOrder.toInt() : 0,
     );
   }
 
@@ -469,12 +492,18 @@ class ReferentialYearBundleDto {
   /// qu'il peut vendre.
   final List<RefBoutiqueArticleDto>? boutiqueArticles;
 
+  /// Les frais de l'année (Finances v2, contrat §1.4) — nullable pour la même
+  /// raison que [feeTariffs] : `null` = non communiqués (droit absent ou
+  /// serveur d'avant le lot B1), `[]` = aucun frais.
+  final List<RefFeeItemDto>? feeItems;
+
   const ReferentialYearBundleDto({
     required this.academicYear,
     required this.schoolLevelGroups,
     required this.schoolLevels,
     required this.feeTariffs,
     this.boutiqueArticles,
+    this.feeItems,
   });
 
   factory ReferentialYearBundleDto.fromJson(Map<String, dynamic> j) =>
@@ -492,9 +521,17 @@ class ReferentialYearBundleDto {
         feeTariffs: j['feeTariffs'] == null
             ? null
             : pullList(j['feeTariffs'], RefFeeTariffDto.fromJson),
-        boutiqueArticles: j['boutiqueArticles'] == null
+        // `boutiqueCatalog` (Boutique v2) porte le stock, les tailles et les
+        // articles retirés ; un serveur d'avant ne sert que `boutiqueArticles`.
+        // Les deux absents ou `null` : section non communiquée.
+        boutiqueArticles: switch (j['boutiqueCatalog'] ??
+            j['boutiqueArticles']) {
+          null => null,
+          final raw => pullList(raw, RefBoutiqueArticleDto.fromJson),
+        },
+        feeItems: j['feeItems'] == null
             ? null
-            : pullList(j['boutiqueArticles'], RefBoutiqueArticleDto.fromJson),
+            : pullList(j['feeItems'], RefFeeItemDto.fromJson),
       );
 }
 
@@ -527,6 +564,13 @@ class RefBoutiqueArticleDto {
 
   final String currency;
 
+  /// Les champs de la Boutique v2, absents de `boutiqueArticles`.
+  final String? productId;
+  final bool active;
+  final bool stockTracked;
+  final String? sizeScheme;
+  final int? alertThreshold;
+
   const RefBoutiqueArticleDto({
     required this.id,
     required this.academicYearId,
@@ -537,6 +581,11 @@ class RefBoutiqueArticleDto {
     this.unitPriceInCents,
     this.levelPrices = const [],
     required this.currency,
+    this.productId,
+    this.active = true,
+    this.stockTracked = false,
+    this.sizeScheme,
+    this.alertThreshold,
   });
 
   factory RefBoutiqueArticleDto.fromJson(Map<String, dynamic> j) =>
@@ -553,6 +602,11 @@ class RefBoutiqueArticleDto {
           RefBoutiqueLevelPriceDto.fromJson,
         ),
         currency: (j['currency'] as String?) ?? 'USD',
+        productId: j['productId'] as String?,
+        active: j['active'] != false,
+        stockTracked: j['stockTracked'] == true,
+        sizeScheme: j['sizeScheme'] as String?,
+        alertThreshold: (j['alertThreshold'] as num?)?.toInt(),
       );
 }
 
@@ -686,6 +740,17 @@ class RefFeeTariffDto {
   final String academicYearId;
   final String? dueAt; // ISO-8601
 
+  /// Finances v2 (contrat §1.4) : le frais qui regroupe cette échéance, son
+  /// rang (1..n) et le nombre d'échéances vivantes de (frais, niveau).
+  /// `null` sur un serveur d'avant le lot B1 : la ligne reste lisible.
+  final String? feeItemId;
+  final int? installmentRank;
+  final int? installmentCount;
+
+  /// Le couple (frais, niveau) est archivé (§1.5) : l'écran barème le cache,
+  /// l'encaissement continue de lire les créances qui en sont issues.
+  final bool archived;
+
   const RefFeeTariffDto({
     required this.id,
     required this.feeCode,
@@ -697,6 +762,10 @@ class RefFeeTariffDto {
     required this.currency,
     required this.academicYearId,
     this.dueAt,
+    this.feeItemId,
+    this.installmentRank,
+    this.installmentCount,
+    this.archived = false,
   });
 
   factory RefFeeTariffDto.fromJson(Map<String, dynamic> j) => RefFeeTariffDto(
@@ -710,5 +779,42 @@ class RefFeeTariffDto {
     currency: j['currency'] as String,
     academicYearId: j['academicYearId'] as String,
     dueAt: j['dueAt'] as String?,
+    feeItemId: j['feeItemId'] as String?,
+    installmentRank: (j['installmentRank'] as num?)?.toInt(),
+    installmentCount: (j['installmentCount'] as num?)?.toInt(),
+    archived: j['archived'] == true,
+  );
+}
+
+/// Un **frais** de l'année (contrat Finances v2 §1.4, bloc `feeItems[]` du
+/// bundle) : nom, nature, devise unique. Ses échéances sont les lignes de
+/// `feeTariffs[]` qui portent son id.
+class RefFeeItemDto {
+  final String id;
+  final String academicYearId;
+  final String name;
+  final String feeCode;
+  final String currency;
+  final int sortOrder;
+  final bool archived;
+
+  const RefFeeItemDto({
+    required this.id,
+    required this.academicYearId,
+    required this.name,
+    required this.feeCode,
+    required this.currency,
+    this.sortOrder = 0,
+    this.archived = false,
+  });
+
+  factory RefFeeItemDto.fromJson(Map<String, dynamic> j) => RefFeeItemDto(
+    id: j['id'] as String,
+    academicYearId: j['academicYearId'] as String,
+    name: j['name'] as String,
+    feeCode: j['feeCode'] as String,
+    currency: j['currency'] as String,
+    sortOrder: (j['sortOrder'] as num?)?.toInt() ?? 0,
+    archived: j['archived'] == true,
   );
 }

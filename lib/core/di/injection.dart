@@ -1,9 +1,32 @@
+import 'package:school_app_flutter/core/offline/outbox_dao.dart';
+import 'package:school_app_flutter/core/offline/sync_engine.dart';
+import 'package:school_app_flutter/features/my_schools/domain/my_schools_repository.dart';
+import 'package:school_app_flutter/features/my_schools/data/my_schools_repository_impl.dart';
+import 'package:school_app_flutter/features/my_schools/data/my_schools_api.dart';
+import 'package:school_app_flutter/features/my_schools/data/account_cache_dao.dart';
+import 'package:school_app_flutter/core/database/tenant/device_database.dart';
+import 'package:school_app_flutter/features/my_schools/presentation/cubit/my_schools_cubit.dart';
+import 'package:school_app_flutter/core/database/tenant/tenant_scope.dart';
+import 'package:school_app_flutter/core/offline/school_access.dart';
+import 'package:school_app_flutter/features/auth/data/interceptors/session_token_interceptor.dart';
+import 'package:school_app_flutter/features/auth/data/services/school_switcher.dart';
+import 'package:school_app_flutter/features/result_documents/presentation/bloc/document_open_cubit.dart';
+import 'package:school_app_flutter/features/result_documents/presentation/bloc/document_history_cubit.dart';
+import 'package:school_app_flutter/features/result_documents/presentation/bloc/document_generation_cubit.dart';
+import 'package:school_app_flutter/features/result_documents/presentation/bloc/document_preview_cubit.dart';
+import 'package:school_app_flutter/features/result_documents/presentation/bloc/document_choice_cubits.dart';
+import 'package:school_app_flutter/features/result_documents/domain/repositories/result_documents_repository.dart';
+import 'package:school_app_flutter/features/result_documents/data/result_documents_repository_impl.dart';
+import 'package:school_app_flutter/features/result_documents/data/result_documents_api.dart';
+import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletin_preview_cubit.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/helpers/enrollment_list_launch.dart';
 import 'package:school_app_flutter/features/enrollment/data/datasources/enrollment_directory_api.dart';
 import 'package:school_app_flutter/features/enrollment/data/repositories/enrollment_directory_repository_impl.dart';
 import 'package:school_app_flutter/features/enrollment/domain/repositories/enrollment_directory_repository.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/bloc/directory/student_directory_cubit.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/widgets.dart' show WidgetsBinding;
+import 'package:school_app_flutter/features/recouvrement/presentation/pages/fee_control_question.dart';
 import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform, kDebugMode, kIsWeb;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -54,8 +77,6 @@ import 'package:school_app_flutter/features/academics/data/repositories/offline/
 import 'package:school_app_flutter/features/academics/domain/repositories/course_repository.dart';
 import 'package:school_app_flutter/features/academics/domain/repositories/notation_repository.dart';
 import 'package:school_app_flutter/features/academics/domain/usecases/create_evaluation_usecase.dart';
-import 'package:school_app_flutter/features/academics/domain/usecases/get_cours_notation_detail_usecase.dart';
-import 'package:school_app_flutter/features/academics/domain/usecases/get_my_courses_usecase.dart';
 import 'package:school_app_flutter/features/academics/domain/usecases/get_notes_eleves_usecase.dart';
 import 'package:school_app_flutter/features/academics/domain/usecases/saisir_note_usecase.dart';
 import 'package:school_app_flutter/features/academics/domain/repositories/evaluation_sujet_repository.dart';
@@ -70,10 +91,6 @@ import 'package:school_app_flutter/features/academics/domain/usecases/sujet/publ
 import 'package:school_app_flutter/features/academics/domain/repositories/evaluation_copie_repository.dart';
 import 'package:school_app_flutter/features/academics/domain/usecases/sujet/get_copie_log_usecase.dart';
 import 'package:school_app_flutter/features/academics/domain/usecases/sujet/log_copie_diffusion_usecase.dart';
-import 'package:school_app_flutter/features/academics/presentation/bloc/cours_notation_bloc.dart';
-import 'package:school_app_flutter/features/academics/presentation/bloc/course_bloc.dart';
-import 'package:school_app_flutter/features/academics/presentation/bloc/create_evaluation_bloc.dart';
-import 'package:school_app_flutter/features/academics/presentation/bloc/evaluation_notes_bloc.dart';
 import 'package:school_app_flutter/features/academics/presentation/bloc/saisie_notes_bloc.dart';
 import 'package:school_app_flutter/features/bulletins/data/bulletins_api.dart';
 import 'package:school_app_flutter/features/bulletins/data/bulletins_repository_impl.dart';
@@ -96,6 +113,7 @@ import 'package:school_app_flutter/features/palmares/presentation/bloc/fiche_cen
 import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_cubit.dart';
 import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_print_cubit.dart';
 import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_proclamation_cubit.dart';
+import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_sheet_cubit.dart';
 import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_tab_cubits.dart';
 import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_view_cubit.dart';
 import 'package:school_app_flutter/features/resultats/data/datasources/resultats_remote_data_source.dart';
@@ -108,9 +126,7 @@ import 'package:school_app_flutter/features/schedule/data/repositories/schedule_
 import 'package:school_app_flutter/features/schedule/data/repositories/offline/schedule_offline_repository_impl.dart';
 import 'package:school_app_flutter/features/schedule/domain/repositories/schedule_repository.dart';
 import 'package:school_app_flutter/features/schedule/domain/usecases/create_time_slot_usecase.dart';
-import 'package:school_app_flutter/features/schedule/domain/usecases/get_classroom_grid_usecase.dart';
 import 'package:school_app_flutter/features/schedule/domain/usecases/get_my_timetable_usecase.dart';
-import 'package:school_app_flutter/features/schedule/presentation/bloc/timetable_bloc.dart';
 import 'package:school_app_flutter/features/academic_year/data/datasources/enrollment_academic_info_remote_data_source.dart';
 import 'package:school_app_flutter/features/academic_year/data/repositories/academic_year_context_repository_impl.dart';
 import 'package:school_app_flutter/features/school/data/local/school_logo_cache_dao.dart';
@@ -173,11 +189,9 @@ import 'package:school_app_flutter/features/classes/domain/usecases/distribute_s
 import 'package:school_app_flutter/features/classes/domain/usecases/get_classroom_members_usecase.dart';
 import 'package:school_app_flutter/features/classes/domain/usecases/get_classrooms_usecase.dart';
 import 'package:school_app_flutter/features/classes/domain/usecases/get_level_distribution_overview_usecase.dart';
-import 'package:school_app_flutter/features/classes/domain/usecases/get_classroom_stats_usecase.dart';
 import 'package:school_app_flutter/features/classes/domain/usecases/offline/get_offline_classrooms_usecase.dart';
 import 'package:school_app_flutter/features/classes/domain/usecases/offline/get_offline_roster_usecase.dart';
 import 'package:school_app_flutter/features/classes/presentation/bloc/classroom_bloc.dart';
-import 'package:school_app_flutter/features/classes/presentation/bloc/classroom_stats_bloc.dart';
 import 'package:school_app_flutter/features/documents/data/datasources/editique_remote_data_source.dart';
 import 'package:school_app_flutter/features/documents/data/repositories/editique_repository_impl.dart';
 import 'package:school_app_flutter/features/documents/data/local/editique_document_cache.dart';
@@ -203,22 +217,14 @@ import 'package:school_app_flutter/features/documents/domain/usecases/emit_payme
 import 'package:school_app_flutter/features/documents/presentation/bloc/editique_document_bloc.dart';
 import 'package:school_app_flutter/features/enrollment/data/datasources/enrollment_remote_data_source.dart';
 import 'package:school_app_flutter/features/enrollment/data/repositories/enrollment_repository_impl.dart';
-import 'package:school_app_flutter/features/enrollment/data/repositories/enrollment_stats_repository_impl.dart';
 import 'package:school_app_flutter/features/enrollment/domain/repositories/enrollment_repository.dart';
-import 'package:school_app_flutter/features/enrollment/domain/repositories/enrollment_stats_repository.dart';
 import 'package:school_app_flutter/features/enrollment/domain/usecases/get_enrollment_detail_use_case.dart';
 import 'package:school_app_flutter/features/enrollment/domain/usecases/get_enrollment_preview_by_student_id_use_case.dart';
-import 'package:school_app_flutter/features/enrollment/domain/usecases/get_enrollment_entries_report_use_case.dart';
-import 'package:school_app_flutter/features/enrollment/domain/usecases/get_enrollment_entries_use_case.dart';
-import 'package:school_app_flutter/features/enrollment/domain/usecases/get_enrollment_stats_use_case.dart';
 import 'package:school_app_flutter/features/enrollment/domain/usecases/get_enrollment_summary_list_by_status_use_case.dart';
 import 'package:school_app_flutter/features/enrollment/domain/usecases/search_enrollment_summary_by_status_and_academic_year_and_date_of_birth_use_case.dart';
 import 'package:school_app_flutter/features/enrollment/domain/usecases/search_enrollment_summary_by_status_and_academic_year_and_student_name_use_case.dart';
 import 'package:school_app_flutter/features/enrollment/domain/usecases/search_enrollment_summary_by_status_and_academic_year_and_student_names_and_date_of_birth_use_case.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/bloc/enrollment_bloc.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/bloc/enrollment_entries_bloc.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/bloc/enrollment_entries_report_cubit.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/bloc/enrollment_stats_bloc.dart';
 import 'package:school_app_flutter/features/finance/data/datasources/finance_remote_data_source.dart';
 import 'package:school_app_flutter/features/finance/data/datasources/payments_remote_data_source.dart';
 import 'package:school_app_flutter/features/finance/data/datasources/student_charges_remote_data_source.dart';
@@ -261,13 +267,14 @@ import 'package:school_app_flutter/features/student/domain/usecases/update_stude
 import 'package:school_app_flutter/features/student/domain/usecases/update_student_personal_info_use_case.dart';
 import 'package:school_app_flutter/features/student/presentation/bloc/parent_bloc.dart';
 import 'package:school_app_flutter/features/student/presentation/bloc/student_bloc.dart';
-import 'package:school_app_flutter/core/database/tenant/tenant_scope.dart';
 import 'package:school_app_flutter/core/database/tenant/tenant_session.dart';
 import 'package:school_app_flutter/features/finance/presentation/bloc/ticket_printer/ticket_printer_settings_cubit.dart';
 import 'package:school_app_flutter/core/device/desktop_platform.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:school_app_flutter/features/desktop_update/desktop_update_di.dart';
 import 'package:school_app_flutter/core/di/fees_dashboard_di.dart';
+// Finances v2 · tableau de bord
+import 'package:school_app_flutter/core/di/offline_modules/finance_dashboard_v2_di.dart';
 import 'package:school_app_flutter/features/desktop_update/domain/entities/app_version.dart';
 
 final GetIt getIt = GetIt.instance;
@@ -278,6 +285,32 @@ Future<String?> _readPackageVersion() async {
     return (await PackageInfo.fromPlatform()).version;
   } catch (_) {
     return null;
+  }
+}
+
+/// Tente l'envoi de ce qui attend dans l'école ouverte, puis compte ce qui
+/// reste. Borné : quitter une école n'attend pas un réseau lent.
+Future<int> _sendPending() async {
+  final outbox = getIt<OutboxDao>();
+  final before = await outbox.pendingCount();
+  if (before == 0 || !await getIt<ConnectivityService>().isOnline()) {
+    return before;
+  }
+  await getIt<SyncEngine>()
+      .flush()
+      .then<void>((_) {}, onError: (Object _) {})
+      .timeout(const Duration(seconds: 6), onTimeout: () {});
+  return outbox.pendingCount();
+}
+
+/// Deux images : le routeur quitte l'école, puis ses écrans se démontent.
+/// Bornée — une application en arrière-plan ne peint plus aucune image.
+Future<void> _screensClosed() async {
+  for (var frame = 0; frame < 2; frame++) {
+    await Future.any<void>([
+      WidgetsBinding.instance.endOfFrame,
+      Future<void>.delayed(const Duration(milliseconds: 250)),
+    ]);
   }
 }
 
@@ -373,6 +406,15 @@ Future<void> configureDependencies({
       tokenStorage: getIt<TokenStorageService>(),
       sessionManager: getIt<AuthSessionManager>(),
       revocationBus: getIt<SessionRevocationBus>(),
+      schoolAccess: getIt<SchoolAccess>(),
+    ),
+  );
+  getIt.registerLazySingleton<SchoolAccess>(() => SchoolAccess());
+  getIt.registerLazySingleton<SchoolSwitcher>(
+    () => SchoolSwitcher(
+      tokens: getIt<TokenRefresher>(),
+      sessions: getIt<AuthSessionManager>(),
+      connectivity: getIt<ConnectivityService>(),
     ),
   );
 
@@ -382,6 +424,7 @@ Future<void> configureDependencies({
     () => TokenRefreshReauthenticator(
       tokenStorage: getIt<TokenStorageService>(),
       refresher: getIt<TokenRefresher>(),
+      currentUser: getIt<CurrentUserContext>(),
     ),
   );
 
@@ -401,7 +444,24 @@ Future<void> configureDependencies({
     // Refresh transparent AVANT le mapping d'erreurs : sur 401 authentifié,
     // refresh + rejeu ; sinon laisse le 401 suivre vers le mapping ci-dessous.
     dio.interceptors.add(
-      AuthRefreshInterceptor(refresher: refresher, retryDio: bareDio),
+      AuthRefreshInterceptor(
+        refresher: refresher,
+        retryDio: bareDio,
+        currentUser: getIt<CurrentUserContext>(),
+      ),
+    );
+
+    // Le jeton de l'école ouverte, ou rien. APRÈS le refresh pour observer
+    // aussi les réponses d'un rejeu, AVANT le mapping d'erreurs qui les
+    // remplace.
+    dio.interceptors.add(
+      SessionTokenInterceptor(
+        tokenStorage: getIt<TokenStorageService>(),
+        refresher: refresher,
+        currentUser: getIt<CurrentUserContext>(),
+        scope: getIt<TenantScope>(),
+        schoolAccess: getIt<SchoolAccess>(),
+      ),
     );
 
     // Sonde de permission de la file d'écritures (ADR-014 §13.3), APRÈS le
@@ -413,38 +473,6 @@ Future<void> configureDependencies({
 
     dio.interceptors.add(
       InterceptorsWrapper(
-        onRequest: (RequestOptions options, handler) async {
-          final requiresAuth = options.extra['requiresAuth'] ?? false;
-          if (requiresAuth) {
-            final tokenStorage = getIt<TokenStorageService>();
-            var session = await tokenStorage.readAuthSession();
-            if (session == null || session.accessToken.isEmpty) {
-              // Mint PROACTIF (V1.1, revue adversariale) : après une
-              // déconsignation, l'access est vide. Ne pas compter sur un 401
-              // « header absent » du serveur — certaines configs Spring
-              // répondent 403, que les handlers d'outbox classent TERMINAL
-              // (SYNC_ERROR immédiat, argent compris). Single-flight : les
-              // rafales d'un flush ne mintent qu'une fois ; sans refresh
-              // token, `refresh()` retourne null sans effet.
-              final minted = await refresher.refresh();
-              if (minted != null) {
-                session = await tokenStorage.readAuthSession();
-              }
-            }
-            if (session != null && session.accessToken.isNotEmpty) {
-              options.headers['Authorization'] =
-                  'Bearer ${session.accessToken}';
-              // Trace l'identité du JWT attaché : le ServerContactInterceptor
-              // ne doit créditer un contact serveur qu'à l'utilisateur sous le
-              // JWT duquel la requête est réellement partie (ADR-010, filtre
-              // d'identité — une réponse tardive d'un autre compte ne doit ni
-              // ré-ancrer la fraîcheur ni alimenter la révocation).
-              options.extra[ServerContactInterceptor.authUidExtra] =
-                  session.user.id;
-            }
-          }
-          return handler.next(options);
-        },
         onError: (DioException e, handler) {
           if (e.response?.statusCode == 401) {
             return handler.reject(
@@ -561,6 +589,7 @@ Future<void> configureDependencies({
       verifier: getIt<PasswordVerifierService>(),
       revocationBus: getIt<SessionRevocationBus>(),
       currentUser: getIt<CurrentUserContext>(),
+      schoolAccess: getIt<SchoolAccess>(),
       currentPermissions: getIt<CurrentPermissions>(),
       sharedDocumentCache: getIt<SharedDocumentCache>(),
       attachmentCache: getIt<EphemeralAttachmentCache>(),
@@ -643,6 +672,29 @@ Future<void> configureDependencies({
       repository: getIt<AuthRepository>(),
       sessionManager: getIt<AuthSessionManager>(),
       revocationBus: getIt<SessionRevocationBus>(),
+      schoolSwitcher: getIt<SchoolSwitcher>(),
+      screensClosed: _screensClosed,
+      hasSchoolChoice: () async =>
+          (await getIt<MySchoolsRepository>().schools()).fold(
+            (_) => false,
+            (schools) => schools.value.needsChoice,
+          ),
+    ),
+  );
+
+  getIt.registerLazySingleton<MySchoolsRepository>(
+    () => MySchoolsRepositoryImpl(
+      api: MySchoolsApi(getIt<Dio>(), getIt<Map<String, dynamic>>()),
+      cache: AccountCacheDao(getIt<DeviceDatabase>().db),
+      currentUser: getIt<CurrentUserContext>(),
+      connectivity: getIt<ConnectivityService>(),
+    ),
+  );
+  getIt.registerFactory<MySchoolsCubit>(
+    () => MySchoolsCubit(
+      repository: getIt<MySchoolsRepository>(),
+      prepare: (schoolId) => getIt<SchoolSwitcher>().prepare(schoolId),
+      sendPending: _sendPending,
     ),
   );
 
@@ -659,13 +711,6 @@ Future<void> configureDependencies({
 
   getIt.registerLazySingleton<EnrollmentRepository>(
     () => EnrollmentRepositoryImpl(
-      remoteDataSource: getIt<EnrollmentRemoteDataSource>(),
-      requiredAuth: getIt<Map<String, dynamic>>(),
-    ),
-  );
-
-  getIt.registerLazySingleton<EnrollmentStatsRepository>(
-    () => EnrollmentStatsRepositoryImpl(
       remoteDataSource: getIt<EnrollmentRemoteDataSource>(),
       requiredAuth: getIt<Map<String, dynamic>>(),
     ),
@@ -709,16 +754,6 @@ Future<void> configureDependencies({
     ),
   );
 
-  getIt.registerFactory<GetEnrollmentEntriesUseCase>(
-    () => GetEnrollmentEntriesUseCase(getIt<EnrollmentStatsRepository>()),
-  );
-  getIt.registerFactory<GetEnrollmentEntriesReportUseCase>(
-    () => GetEnrollmentEntriesReportUseCase(getIt<EnrollmentStatsRepository>()),
-  );
-  getIt.registerFactory<GetEnrollmentStatsUseCase>(
-    () => GetEnrollmentStatsUseCase(getIt<EnrollmentStatsRepository>()),
-  );
-
   getIt.registerFactory<EnrollmentBloc>(
     () => EnrollmentBloc(
       getEnrollmentSummariesUseCase:
@@ -741,28 +776,20 @@ Future<void> configureDependencies({
     ),
   );
 
-  getIt.registerFactory<EnrollmentEntriesBloc>(
-    () => EnrollmentEntriesBloc(
-      getEntriesUseCase: getIt<GetEnrollmentEntriesUseCase>(),
-    ),
-  );
-  getIt.registerFactory<EnrollmentEntriesReportCubit>(
-    () => EnrollmentEntriesReportCubit(
-      getReportUseCase: getIt<GetEnrollmentEntriesReportUseCase>(),
-    ),
-  );
-  getIt.registerFactory<EnrollmentStatsBloc>(
-    () => EnrollmentStatsBloc(
-      getEnrollmentStatsUseCase: getIt<GetEnrollmentStatsUseCase>(),
-    ),
-  );
   // Liste nominative du tableau de bord (Inscriptions v1, R29).
   getIt.registerLazySingleton<EnrollmentDirectoryRepository>(
     () => EnrollmentDirectoryRepositoryImpl(
       EnrollmentDirectoryApi(getIt<Dio>(), getIt<Map<String, dynamic>>()),
     ),
   );
-  getIt.registerLazySingleton<EnrollmentListLaunch>(EnrollmentListLaunch.new);
+  getIt.registerLazySingleton<EnrollmentListLaunch>(() {
+    final launch = EnrollmentListLaunch();
+    getIt<CurrentUserContext>().addSessionListener(launch.onSessionChanged);
+    return launch;
+  });
+  getIt<CurrentUserContext>().addSessionListener(
+    () => FeeControlQuestion.lastVisit = null,
+  );
   getIt.registerFactory<StudentDirectoryCubit>(
     () => StudentDirectoryCubit(getIt<EnrollmentDirectoryRepository>()),
   );
@@ -800,10 +827,6 @@ Future<void> configureDependencies({
     () => GetLevelDistributionOverviewUseCase(getIt<ClassroomRepository>()),
   );
 
-  getIt.registerFactory<GetClassroomStatsUseCase>(
-    () => GetClassroomStatsUseCase(getIt<ClassroomRepository>()),
-  );
-
   getIt.registerFactory<ClassroomBloc>(
     () => ClassroomBloc(
       getClassroomsUseCase: getIt<GetClassroomsUseCase>(),
@@ -816,12 +839,6 @@ Future<void> configureDependencies({
           getIt<DistributeStudentsToClassroomsUseCase>(),
       getLevelDistributionOverviewUseCase:
           getIt<GetLevelDistributionOverviewUseCase>(),
-    ),
-  );
-
-  getIt.registerFactory<ClassroomStatsBloc>(
-    () => ClassroomStatsBloc(
-      getClassroomStatsUseCase: getIt<GetClassroomStatsUseCase>(),
     ),
   );
 
@@ -999,6 +1016,10 @@ Future<void> configureDependencies({
 
   // Frais scolaires ▸ Tableau de bord : ce qui a été PERÇU, en devise reçue.
   registerFeesDashboard(getIt);
+
+  // Finances v2 · tableau de bord — dépôt serveur, photo hors ligne, cubits
+  // de la page et présence d'un versement pour la fiche du reçu.
+  registerFinanceDashboardV2(getIt);
 
   getIt.registerFactory<StudentChargesBloc>(
     () => StudentChargesBloc(
@@ -1264,32 +1285,8 @@ Future<void> configureDependencies({
     () => getIt<CourseOfflineRepositoryImpl>(),
   );
 
-  getIt.registerFactory<GetMyCoursesUseCase>(
-    () => GetMyCoursesUseCase(getIt<CourseRepository>()),
-  );
-
-  getIt.registerFactory<GetCoursNotationDetailUseCase>(
-    () => GetCoursNotationDetailUseCase(getIt<CourseRepository>()),
-  );
-
   getIt.registerFactory<CreateEvaluationUseCase>(
     () => CreateEvaluationUseCase(getIt<CourseRepository>()),
-  );
-
-  getIt.registerFactory<CourseBloc>(
-    () => CourseBloc(getMyCoursesUseCase: getIt<GetMyCoursesUseCase>()),
-  );
-
-  getIt.registerFactory<CoursNotationBloc>(
-    () => CoursNotationBloc(
-      getCoursNotationDetailUseCase: getIt<GetCoursNotationDetailUseCase>(),
-    ),
-  );
-
-  getIt.registerFactory<CreateEvaluationBloc>(
-    () => CreateEvaluationBloc(
-      createEvaluationUseCase: getIt<CreateEvaluationUseCase>(),
-    ),
   );
 
   // ── Academics — Notation : saisie des notes (grille + saisie par élève) ─────
@@ -1313,15 +1310,6 @@ Future<void> configureDependencies({
     () => SaisieNotesBloc(
       getNotesElevesUseCase: getIt<GetNotesElevesUseCase>(),
       saisirNoteUseCase: getIt<SaisirNoteUseCase>(),
-    ),
-  );
-
-  // ── Academics — Notation : consultation des notes par élève (lecture seule) ─
-  // Réutilise GetNotesElevesUseCase (même endpoint que la grille de saisie) ;
-  // l'en-tête Evaluation est fourni par l'écran appelant, pas rechargé ici.
-  getIt.registerFactory<EvaluationNotesBloc>(
-    () => EvaluationNotesBloc(
-      getNotesElevesUseCase: getIt<GetNotesElevesUseCase>(),
     ),
   );
 
@@ -1407,19 +1395,8 @@ Future<void> configureDependencies({
     () => GetMyTimetableUseCase(getIt<ScheduleRepository>()),
   );
 
-  getIt.registerFactory<GetClassroomGridUseCase>(
-    () => GetClassroomGridUseCase(getIt<ScheduleRepository>()),
-  );
-
   getIt.registerFactory<CreateTimeSlotUseCase>(
     () => CreateTimeSlotUseCase(getIt<ScheduleRepository>()),
-  );
-
-  getIt.registerFactory<TimetableBloc>(
-    () => TimetableBloc(
-      getMyTimetable: getIt<GetMyTimetableUseCase>(),
-      getClassroomGrid: getIt<GetClassroomGridUseCase>(),
-    ),
   );
 
   // ── Résultats : grandes périodes d'une classe (saisie, palmarès, bulletins) ──
@@ -1477,6 +1454,9 @@ Future<void> configureDependencies({
   getIt.registerFactory<PalmaresPrintCubit>(PalmaresPrintCubit.new);
   getIt.registerFactory<PalmaresGridCubit>(
     () => PalmaresGridCubit(getIt<PalmaresRepository>()),
+  );
+  getIt.registerFactory<PalmaresSheetCubit>(
+    () => PalmaresSheetCubit(getIt<PalmaresRepository>()),
   );
   getIt.registerFactory<PalmaresBranchesCubit>(
     () => PalmaresBranchesCubit(getIt<PalmaresRepository>()),
@@ -1547,11 +1527,50 @@ Future<void> configureDependencies({
   getIt.registerFactory<BulletinsRemiseCubit>(
     () => BulletinsRemiseCubit(getIt<BulletinsRepository>()),
   );
+  getIt.registerFactory<BulletinPreviewCubit>(
+    () => BulletinPreviewCubit(
+      getIt<BulletinsRepository>(),
+      getIt<ClassResultsRepository>(),
+    ),
+  );
   getIt.registerFactory<BulletinDocumentCubit>(
     () => BulletinDocumentCubit(
       getIt<BulletinsRepository>(),
       getIt<ClassResultsRepository>(),
     ),
+  );
+
+  // ── Résultats ▸ Documents ───────────────────────────────────────────────────
+  getIt.registerLazySingleton<ResultDocumentsApi>(
+    () => ResultDocumentsApi(getIt<Dio>(), getIt<Map<String, dynamic>>()),
+  );
+  getIt.registerLazySingleton<ResultDocumentsRepository>(
+    () => ResultDocumentsRepositoryImpl(
+      api: getIt<ResultDocumentsApi>(),
+      connectivity: getIt<ConnectivityService>(),
+    ),
+  );
+  getIt.registerFactory<DocumentsViewCubit>(DocumentsViewCubit.new);
+  getIt.registerFactory<DocumentsFriseCubit>(
+    () => DocumentsFriseCubit(getIt<PalmaresRepository>()),
+  );
+  getIt.registerFactory<DocumentsRosterCubit>(
+    () => DocumentsRosterCubit(getIt<ClassroomOfflineRepository>()),
+  );
+  getIt.registerFactory<DocumentPreviewCubit>(
+    () => DocumentPreviewCubit(getIt<ResultDocumentsRepository>()),
+  );
+  getIt.registerFactory<DocumentGenerationCubit>(
+    () => DocumentGenerationCubit(
+      getIt<ResultDocumentsRepository>(),
+      getIt<IdGenerator>(),
+    ),
+  );
+  getIt.registerFactory<DocumentHistoryCubit>(
+    () => DocumentHistoryCubit(getIt<ResultDocumentsRepository>()),
+  );
+  getIt.registerFactory<DocumentOpenCubit>(
+    () => DocumentOpenCubit(getIt<ResultDocumentsRepository>()),
   );
 
   // ── Modules offline (branches A/B) ──────────────────────────────────────────

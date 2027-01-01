@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_overview.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_enums.dart';
 import 'package:school_app_flutter/core/presence/domain/presence_profile.dart';
 import 'package:dartz/dartz.dart';
@@ -10,15 +11,18 @@ import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_atten
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_recap.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_report.dart';
 
-/// Les statistiques de présence du personnel — **100 % serveur** (D1) :
-/// tableau de bord, détail d'un agent, fiche individuelle, récapitulatif et
-/// PDF lisent les pointages déjà remontés. Hors ligne, l'erreur réseau
-/// s'affiche ; seul le registre du jour reste local.
+/// Les statistiques de présence du personnel. Le serveur fait foi quand tout
+/// est envoyé ; hors ligne ou avec des pointages en file, la tablette calcule
+/// et chaque réponse le dit (`source`). Les PDF restent en ligne.
 abstract class HrAttendanceStatsRepository {
   /// Le tableau de bord de [window].
   Future<Either<Failure, HrAttendanceDashboard>> dashboard(
     DashboardWindow window,
   );
+
+  /// Les cartes qui ne suivent pas la période : tendance, catégories, à
+  /// traiter, effet sur la paie.
+  Future<Either<Failure, HrAttendanceOverview>> overview();
 
   /// Le mois `AAAA-MM` d'un agent.
   Future<Either<Failure, HrAttendanceAgentMonth>> agentMonth(

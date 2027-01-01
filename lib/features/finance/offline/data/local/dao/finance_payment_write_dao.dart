@@ -311,9 +311,17 @@ class FinancePaymentWriteDao {
             currency: tender.currency,
             rateMicros: tender.rateMicros,
             pivotCurrency: tender.pivotCurrency,
+            roundingInCents: tender.roundingInCents,
+            rateText: tender.rateText,
           ),
       ],
       method: payment.method,
+      // Guichet v2 : la référence et l'opérateur d'un mobile money, le lien du
+      // payeur, le rendu en francs — relus de la ligne écrite, comme le reste.
+      externalReference: payment.externalReference,
+      mobileMoneyOperator: payment.mobileMoneyOperator,
+      payerRelationship: payment.payerRelationship,
+      changeGiven: payment.changeGiven,
       paidAt: payment.paidAt,
       deviceId: payment.deviceId,
       receiptNumber: receiptNumber ?? payment.receiptNumberSent,

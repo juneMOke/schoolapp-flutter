@@ -42,10 +42,11 @@ void main() {
     });
 
     test('teintes de cycle', () {
-      // Spec l.481.
-      expect(AppColors.enrollmentStatsCycleMaternelle, const Color(0xFF2E6E8E));
-      expect(AppColors.enrollmentStatsCyclePrimaire, const Color(0xFF1B4D6B));
-      expect(AppColors.enrollmentStatsCycleSecondaire, const Color(0xFFB85C2C));
+      // Maquette du tableau de bord v2 (§4.5 C) : maternelle ocre, primaire
+      // bleu ardoise, secondaire vert savane.
+      expect(AppColors.enrollmentStatsCycleMaternelle, AppColors.insOcre);
+      expect(AppColors.enrollmentStatsCyclePrimaire, AppColors.bleuArdoise);
+      expect(AppColors.enrollmentStatsCycleSecondaire, AppColors.vertSavane);
     });
   });
 }

@@ -35,6 +35,10 @@ class AcademicYearContextRepositoryImpl
        _currentUser = currentUser,
        _scope = scope;
 
+  static const _notProvisioned = SchoolNotProvisionedFailure(
+    'Aucune année scolaire courante pour cette école',
+  );
+
   @override
   Future<Either<Failure, AcademicYearContext>> loadCurrentContext() async {
     final schoolId = _currentUser.schoolId;
@@ -52,6 +56,9 @@ class AcademicYearContextRepositoryImpl
       final pullFailure = (await _scope.run(
         _pullRepository.syncReferential,
       )).fold((failure) => failure, (_) => null);
+      // Le référentiel est ouvert à tout compte et ne rend 404 que faute
+      // d'année courante : l'école reste à paramétrer.
+      if (pullFailure is NotFoundFailure) return const Left(_notProvisioned);
       if (pullFailure != null) return Left(pullFailure);
       yearId = await _referentialDao.findCurrentAcademicYearId(schoolId);
       if (yearId == null) {
@@ -59,11 +66,7 @@ class AcademicYearContextRepositoryImpl
         // école : ce n'est pas une panne, c'est un établissement qui n'a pas
         // encore été paramétré. La distinction porte l'écran — une panne se
         // réessaie, un paramétrage manquant se fait.
-        return const Left(
-          SchoolNotProvisionedFailure(
-            'Aucune année scolaire courante pour cette école',
-          ),
-        );
+        return const Left(_notProvisioned);
       }
     }
 

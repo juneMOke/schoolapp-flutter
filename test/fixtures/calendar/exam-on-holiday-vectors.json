@@ -1,0 +1,176 @@
+{
+  "description": "Un examen posé par l'école seulement sur des jours fériés nationaux est refusé (CALENDAR_EXAM_ON_HOLIDAY). Vrai quand chaque jour du lundi au samedi de startDate à endDate inclus est couvert par un élément de holidays, et qu'il y a au moins un tel jour ; les dimanches ne comptent pas. holidays : les PUBLIC_HOLIDAY de portée SCHOOL du cadre national publié de l'année. Un remplacement d'élément national n'est pas jugé. Un examen férié en partie passe, avec un avertissement à l'écran.",
+  "cases": [
+    {
+      "name": "un jour, férié : refusé",
+      "input": {
+        "startDate": "2027-06-30",
+        "endDate": "2027-06-30",
+        "holidays": [
+          {
+            "startDate": "2027-06-30",
+            "endDate": "2027-06-30"
+          }
+        ]
+      },
+      "expected": true
+    },
+    {
+      "name": "un jour ouvré : accepté",
+      "input": {
+        "startDate": "2027-06-29",
+        "endDate": "2027-06-29",
+        "holidays": [
+          {
+            "startDate": "2027-06-30",
+            "endDate": "2027-06-30"
+          }
+        ]
+      },
+      "expected": false
+    },
+    {
+      "name": "trois jours dont un férié : accepté, l'écran avertit",
+      "input": {
+        "startDate": "2027-06-29",
+        "endDate": "2027-07-01",
+        "holidays": [
+          {
+            "startDate": "2027-06-30",
+            "endDate": "2027-06-30"
+          }
+        ]
+      },
+      "expected": false
+    },
+    {
+      "name": "deux jours, deux fériés distincts : refusé",
+      "input": {
+        "startDate": "2027-01-16",
+        "endDate": "2027-01-17",
+        "holidays": [
+          {
+            "startDate": "2027-01-16",
+            "endDate": "2027-01-16"
+          },
+          {
+            "startDate": "2027-01-17",
+            "endDate": "2027-01-17"
+          }
+        ]
+      },
+      "expected": true
+    },
+    {
+      "name": "samedi férié puis dimanche ordinaire : refusé, le dimanche ne compte pas",
+      "input": {
+        "startDate": "2027-01-16",
+        "endDate": "2027-01-17",
+        "holidays": [
+          {
+            "startDate": "2027-01-16",
+            "endDate": "2027-01-16"
+          }
+        ]
+      },
+      "expected": true
+    },
+    {
+      "name": "samedi ordinaire puis dimanche férié : accepté",
+      "input": {
+        "startDate": "2027-01-16",
+        "endDate": "2027-01-17",
+        "holidays": [
+          {
+            "startDate": "2027-01-17",
+            "endDate": "2027-01-17"
+          }
+        ]
+      },
+      "expected": false
+    },
+    {
+      "name": "un dimanche férié seul : accepté, aucun jour du lundi au samedi",
+      "input": {
+        "startDate": "2027-01-17",
+        "endDate": "2027-01-17",
+        "holidays": [
+          {
+            "startDate": "2027-01-17",
+            "endDate": "2027-01-17"
+          }
+        ]
+      },
+      "expected": false
+    },
+    {
+      "name": "un dimanche ordinaire seul : accepté",
+      "input": {
+        "startDate": "2027-01-24",
+        "endDate": "2027-01-24",
+        "holidays": [
+          {
+            "startDate": "2027-01-16",
+            "endDate": "2027-01-16"
+          }
+        ]
+      },
+      "expected": false
+    },
+    {
+      "name": "samedi férié, dimanche, lundi férié : refusé",
+      "input": {
+        "startDate": "2027-01-02",
+        "endDate": "2027-01-04",
+        "holidays": [
+          {
+            "startDate": "2027-01-02",
+            "endDate": "2027-01-02"
+          },
+          {
+            "startDate": "2027-01-04",
+            "endDate": "2027-01-04"
+          }
+        ]
+      },
+      "expected": true
+    },
+    {
+      "name": "samedi férié, dimanche, lundi ouvré : accepté",
+      "input": {
+        "startDate": "2027-01-16",
+        "endDate": "2027-01-18",
+        "holidays": [
+          {
+            "startDate": "2027-01-16",
+            "endDate": "2027-01-16"
+          }
+        ]
+      },
+      "expected": false
+    },
+    {
+      "name": "férié de plusieurs jours qui couvre tout l'examen : refusé",
+      "input": {
+        "startDate": "2027-03-30",
+        "endDate": "2027-03-31",
+        "holidays": [
+          {
+            "startDate": "2027-03-29",
+            "endDate": "2027-04-01"
+          }
+        ]
+      },
+      "expected": true
+    },
+    {
+      "name": "aucun férié connu (cadre attendu) : accepté",
+      "input": {
+        "startDate": "2027-06-30",
+        "endDate": "2027-06-30",
+        "holidays": []
+      },
+      "expected": false
+    }
+  ]
+}

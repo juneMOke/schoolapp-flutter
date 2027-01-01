@@ -38,6 +38,8 @@ const String kJournalChapitreRejectedCode = 'CHAPITRE_REJECTED';
 ///   l'entrée part telle quelle — le serveur détache un chapitre supprimé. S'il
 ///   ne l'a jamais vu (créé puis supprimé ici avant tout accusé), son 409
 ///   relance l'envoi détaché ;
+/// - 409 `LECON_NOT_YET_SYNCED` : la leçon citée arrive avec son chapitre,
+///   l'entrée l'attend ;
 /// - 404 : le cours n'existe plus au serveur — l'entrée quitte la tablette ;
 /// - accusé : l'entrée retenue s'applique (la sienne si la nôtre était
 ///   dépassée) ;
@@ -154,7 +156,7 @@ class JournalOutboxHandler implements OutboxWriteAccess, OutboxSyncHandler {
       await _evictCours(payload.coursId);
       return const OutboxDispatchResult.acked();
     }
-    if (failure.awaitsChapitre) {
+    if (failure.awaitsChapitre || failure.awaitsLecon) {
       return OutboxDispatchResult.blocked(failure.reason);
     }
     if (failure.status == 404) {

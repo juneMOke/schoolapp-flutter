@@ -18,7 +18,7 @@ class CoteCoursCalc extends Equatable {
   });
 
   /// Pourcentage entier sur les maxima remplis ; `null` si rien n'est rempli.
-  int? get pct => roundedPercent(total, maxFilled);
+  int? get pct => gradePercent(total, maxFilled);
 
   @override
   List<Object?> get props => [total, maxFilled, maxScope];
@@ -46,7 +46,7 @@ class CoteEleveCalc extends Equatable {
     required this.cours,
   });
 
-  int? get pct => roundedPercent(total, maxFilled);
+  int? get pct => gradePercent(total, maxFilled);
 
   /// En centièmes de pour-cent : la grandeur que compare le rang.
   int? get pctHundredths => maxFilled == 0
@@ -98,6 +98,12 @@ class CoteProgress extends Equatable {
 int? roundedPercent(int total, int max) =>
     max == 0 ? null : (2 * total * 100 + max) ~/ (2 * max);
 
+/// Le pourcentage d'un résultat, comme aux autres pages : sous la moitié il se
+/// tronque, pour que 49,5 ne s'affiche pas « 50 % » en rouge.
+int? gradePercent(int total, int max) => max > 0 && total * 2 < max
+    ? total * 100 ~/ max
+    : roundedPercent(total, max);
+
 /// Le calcul de l'écran : fonctions pures, sans dépendance Flutter. Le serveur
 /// refait le sien et fait foi pour le bulletin.
 class CoteCalculator {
@@ -121,26 +127,32 @@ class CoteCalculator {
       var courseTotal = 0, courseFilled = 0, courseScope = 0;
       for (final column in inputs) {
         if (!column.appliesTo(course)) continue;
-        expected++;
         final cell = cells.cell(studentId, course.coursId, column.id);
+        // Un cours arrêté n'attend plus de note : seules comptent les siennes.
+        if (!course.arrete || (cell?.isFilled ?? false)) expected++;
         if (cell != null && cell.isInvalid) invalid++;
-        final value = cell?.countedValue;
-        if (value != null) filled++;
+        if (cell?.isFilled ?? false) filled++;
         // L'éval d'une étape montrée en entier compte avec son total épreuves.
-        if (column.isEvalEtape && inScope.contains(column.sousPeriodeId)) {
+        if (column.isEvalEtape &&
+            inScope.contains(column.sousPeriodeId) &&
+            !course.epreuvesHorsCalcul.contains(column.sousPeriodeId)) {
+          continue;
+        }
+        final paired =
+            _pairsWithEval(column, course) && inScope.contains(column.evalId);
+        final evalCell = paired
+            ? cells.cell(studentId, course.coursId, column.evalId!)
+            : null;
+        // Hors calcul : ni points ni maximum pour cet élève.
+        if ((cell?.isNeutralised ?? false) &&
+            (!paired || (evalCell?.isNeutralised ?? false))) {
           continue;
         }
         final max = column.maxFor(course) * 100;
         courseScope += max;
-        final int? score;
-        if (_pairsWithEval(column, course) && inScope.contains(column.evalId)) {
-          score = etapeOf(
-            value == null ? null : toCentis(value),
-            _centis(cells, studentId, course.coursId, column.evalId!),
-          )?.centis;
-        } else {
-          score = value == null ? null : toCentis(value);
-        }
+        final score = paired
+            ? _etapeOfCells(cell, evalCell)?.centis
+            : _centisOf(cell);
         if (score == null) continue;
         courseTotal += score;
         courseFilled += max;
@@ -178,26 +190,41 @@ class CoteCalculator {
         ? column.id
         : column.sousPeriodeId;
     if (sousPeriodeId == null) return null;
-    final te = _centis(cells, studentId, course.coursId, sousPeriodeId);
+    final te = cells.cell(studentId, course.coursId, sousPeriodeId);
     final evalId = column.evalId;
     if (evalId == null || !course.hasEvalEtape) {
-      return te == null ? null : CoteEtape(te);
+      final centis = _centisOf(te);
+      return centis == null ? null : CoteEtape(centis);
     }
-    return etapeOf(te, _centis(cells, studentId, course.coursId, evalId));
+    return _etapeOfCells(
+      te,
+      cells.cell(studentId, course.coursId, evalId),
+      teOut: course.epreuvesHorsCalcul.contains(sousPeriodeId),
+      eeOut: course.evalsHorsCalcul.contains(sousPeriodeId),
+    );
   }
+
+  /// [teOut], [eeOut] : la note est sortie du calcul pour toute la classe.
+  static CoteEtape? _etapeOfCells(
+    CoteCell? te,
+    CoteCell? ee, {
+    bool teOut = false,
+    bool eeOut = false,
+  }) => etapeOf(
+    _centisOf(te),
+    _centisOf(ee),
+    teNeutralised: teOut || (te?.isNeutralised ?? false),
+    eeNeutralised: eeOut || (ee?.isNeutralised ?? false),
+  );
 
   static bool _pairsWithEval(CoteColumn column, CoteCours course) =>
       column.kind == CoteColumnKind.periode &&
       column.evalId != null &&
-      course.hasEvalEtape;
+      course.hasEvalEtape &&
+      !course.evalsHorsCalcul.contains(column.id);
 
-  static int? _centis(
-    CoteCellTable cells,
-    String studentId,
-    String coursId,
-    String colonneId,
-  ) {
-    final value = cells.cell(studentId, coursId, colonneId)?.countedValue;
+  static int? _centisOf(CoteCell? cell) {
+    final value = cell?.countedValue;
     return value == null ? null : toCentis(value);
   }
 
@@ -242,11 +269,16 @@ class CoteCalculator {
     var total = 0, maxFilled = 0;
     for (final course in cours) {
       for (final source in sources) {
-        if (!source.appliesTo(course)) continue;
-        final int? score;
-        if (source.kind == CoteColumnKind.etape ||
+        final wholeEtape =
+            source.kind == CoteColumnKind.etape ||
             (column.kind == CoteColumnKind.totalGroupe &&
-                source.kind == CoteColumnKind.periode)) {
+                source.kind == CoteColumnKind.periode);
+        final counted = wholeEtape
+            ? !course.etapeHorsCalcul(source.sousPeriodeId ?? source.id)
+            : source.appliesTo(course);
+        if (!counted) continue;
+        final int? score;
+        if (wholeEtape) {
           score = etape(
             studentId: studentId,
             course: course,
@@ -254,7 +286,7 @@ class CoteCalculator {
             cells: cells,
           )?.centis;
         } else {
-          score = _centis(cells, studentId, course.coursId, source.id);
+          score = _centisOf(cells.cell(studentId, course.coursId, source.id));
         }
         if (score == null) continue;
         total += score;

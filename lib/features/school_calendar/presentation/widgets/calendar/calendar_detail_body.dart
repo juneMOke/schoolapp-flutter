@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/et_motion.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_empty_result.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/services/calendar_periods.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/school_calendar_cubit.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/school_calendar_state.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/calendar/calendar_actions_row.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/widgets/calendar/calendar_day_agenda.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/calendar/calendar_month_body.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/elements/calendar_list_view.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/year/school_calendar_year_grid.dart';
@@ -29,14 +32,24 @@ class CalendarDetailBody extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => AnimatedSwitcher(
+    // M2 : la vue suivante apparaît en fondu, tout de suite sans animation.
+    duration: etDuration(context, AppMotion.layout),
+    layoutBuilder: (current, previous) => Stack(
+      alignment: Alignment.topCenter,
+      children: [...previous, ?current],
+    ),
+    child: KeyedSubtree(key: ValueKey(state.view), child: _view(context)),
+  );
+
+  Widget _view(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     // Le niveau le plus fin des périodes, dans les trois vues.
     final visible = CalendarPeriods.finest(state.visibleElements);
     if (visible.isEmpty && state.allElements.isNotEmpty) {
       return EteeloEmptyResult(
         label: l10n.schoolCalendarEmptyFiltered,
-        description: l10n.schoolCalendarEmptyFilteredHint,
+        description: l10n.agdYearFilteredHint,
         medallionIcon: Icons.filter_alt_off_outlined,
         fullWidthCard: true,
       );
@@ -71,6 +84,15 @@ class CalendarDetailBody extends StatelessWidget {
           onOpen: actions.openElement,
         );
       case CalendarView.month:
+        if (compact) {
+          return CalendarDayAgenda(
+            state: state,
+            cubit: cubit,
+            visible: visible,
+            canWrite: canWrite,
+            actions: actions,
+          );
+        }
         return CalendarMonthBody(
           state: state,
           cubit: cubit,

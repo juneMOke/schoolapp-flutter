@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/database/schema/teacher_programme_schema.dart';
 import 'package:school_app_flutter/core/database/schema/receipt_book_schema.dart';
 import 'package:school_app_flutter/core/database/schema/recovery_follow_up_schema.dart';
 import 'package:school_app_flutter/core/database/schema/student_document_schema.dart';
@@ -9,6 +10,9 @@ import 'package:school_app_flutter/core/database/schema/auth_offline_schema.dart
 import 'package:school_app_flutter/core/database/schema/boutique_dashboard_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/bulletins_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/recouvrement_dashboard_cache_schema.dart';
+import 'package:school_app_flutter/core/database/schema/enrollment_dashboard_cache_schema.dart';
+import 'package:school_app_flutter/core/database/schema/enrollment_dossier_event_schema.dart';
+import 'package:school_app_flutter/core/database/schema/finance_v2_schema.dart';
 import 'package:school_app_flutter/core/database/schema/results_dashboard_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/boutique_offline_schema.dart';
 import 'package:school_app_flutter/core/database/schema/classroom_attendance_offline_schema.dart';
@@ -21,6 +25,7 @@ import 'package:school_app_flutter/core/database/schema/enrollment_finance_offli
 import 'package:school_app_flutter/core/database/schema/enrollment_level_correction_schema.dart';
 import 'package:school_app_flutter/core/database/schema/enrollment_suspension_schema.dart';
 import 'package:school_app_flutter/core/database/schema/expense_offline_schema.dart';
+import 'package:school_app_flutter/core/database/schema/payroll_payments_schema.dart';
 import 'package:school_app_flutter/core/database/schema/payroll_schema.dart';
 import 'package:school_app_flutter/core/database/schema/staff_attendance_schema.dart';
 import 'package:school_app_flutter/core/database/schema/staff_offline_schema.dart';
@@ -28,8 +33,11 @@ import 'package:school_app_flutter/core/database/schema/student_photo_schema.dar
 import 'package:school_app_flutter/core/database/schema/ticket_print_jobs_schema.dart';
 import 'package:school_app_flutter/core/database/schema/class_timetable_schema.dart';
 import 'package:school_app_flutter/core/database/schema/school_calendar_schema.dart';
+import 'package:school_app_flutter/core/database/schema/payroll_dashboard_cache_schema.dart';
+import 'package:school_app_flutter/core/database/schema/treasury_snapshots_schema.dart';
 import 'package:school_app_flutter/core/database/schema/treasury_schema.dart';
 import 'package:school_app_flutter/core/database/table_schema.dart';
+import 'package:school_app_flutter/core/database/schema/journal_review_schema.dart';
 
 /// Table `outbox` — file d'écriture différée idempotente (socle).
 const TableSchema outboxTable = TableSchema(
@@ -92,6 +100,8 @@ const TableSchema deviceMetaTable = TableSchema(
 const Set<String> kDeviceLevelTables = {
   'auth_local_user',
   'auth_local_session',
+  'auth_local_membership',
+  'account_cache',
   'editique_cache_entries',
 };
 
@@ -136,12 +146,20 @@ List<TableSchema> buildOfflineSchema() => [
   ...staffOfflineTables, // RH — fichier du personnel
   ...staffAttendanceTables, // RH — pointage du personnel
   ...payrollTables, // RH — paie du personnel
+  ...payrollPaymentTables, // RH — paiements et arriérés créés à la main (v220)
+  ...payrollDashboardCacheTables, // RH — tableau de bord de la paie gardé (v221)
   ...studentPhotoTables, // Photo de l'élève — miroir du flux et geste en attente
   ...courseProgrammeTables, // Cours ▸ Mes cours — le programme (chapitres)
+  ...teacherProgrammeTables, // Cours ▸ Mes cours v2 — programmes, leçons, suivi
+  ...journalReviewTables, // Cours ▸ Mon journal — visas, remarques, relances
+  ...reachedGoalTables, // Cours ▸ Chapitre v2 — objectifs atteints par classe
   ...enrollmentSuspensionTables, // Inscriptions — désactivation d'élèves
   ...classJournalTables, // Cours ▸ Mon journal — le journal de classe
   ...boutiqueDashboardCacheTables, // Boutique — photo hors ligne du tableau de bord
   ...recouvrementDashboardCacheTables, // Recouvrement — photo hors ligne du tableau de bord
+  ...enrollmentDashboardCacheTables, // Inscriptions v2 — photo de la vue d'ensemble
+  ...enrollmentDossierEventTables, // Inscriptions v2 — journal du dossier
+  ...financeV2Tables, // Finances v2 — frais, remboursements, photo du TDB
   ...attendanceJustificationTables, // Présences — justifications des parents
   ...evaluationDepotTables, // Cours — copies déposées par les parents
   ...ticketPrintJobsTables, // Caisse — tickets à imprimer (continuité RC)
@@ -154,6 +172,7 @@ List<TableSchema> buildOfflineSchema() => [
   ...studentDocumentTables, // Inscriptions — pièces jointes du dossier
   ...receiptBookTables, // Finances — carnet de reçus (FAC-01, v96)
   ...bulletinsCacheTables, // Résultats — bulletins scellés gardés (v97)
+  ...treasurySnapshotsTables, // Trésorerie v2 — dernières réponses datées (v214)
   ...resultsDashboardCacheTables, // Résultats — tableau de bord gardé (v98)
   ...recoveryFollowUpTables, // Recouvrement — marques à renvoyer et promesses (v100)
 ];

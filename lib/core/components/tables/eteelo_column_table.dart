@@ -1,5 +1,7 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_overflow_text.dart';
+import 'package:school_app_flutter/core/components/motion/eteelo_row_motion.dart';
 import 'package:school_app_flutter/core/components/tables/data_table_tone.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_column_gap.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_column_row_scope.dart';
@@ -7,11 +9,14 @@ import 'package:school_app_flutter/core/components/tables/eteelo_column_rule.dar
 import 'package:school_app_flutter/core/components/tables/eteelo_column_table_cards.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_frozen_column.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_min_width_scroll.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_elevation.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
+import 'package:school_app_flutter/core/widgets/eteelo_overflow_text.dart';
 
 /// Une rangée de cellules aux largeurs partagées par l'en-tête et les lignes :
 /// `null` = la colonne qui prend le reste.
@@ -28,12 +33,17 @@ class EteeloColumns extends StatelessWidget {
   /// Marge gauche de la rangée qui porte ces cellules, que le masque couvre.
   final double frozenInset;
 
+  /// Marge du haut et du bas de cette rangée ; `null` : [frozenInset]. Au-delà
+  /// de la sienne, le masque mordrait sur les lignes voisines.
+  final double? frozenOverflow;
+
   const EteeloColumns({
     super.key,
     required this.widths,
     required this.cells,
     this.frozenBackground = AppColors.surfaceRaised,
     this.frozenInset = AppSpacing.sm,
+    this.frozenOverflow,
   }) : assert(widths.length == cells.length);
 
   Widget _sized(
@@ -90,8 +100,8 @@ class EteeloColumns extends StatelessWidget {
         // qu'elle laisserait voir ce qui passe au-dessus et au-dessous.
         Positioned(
           left: -frozenInset,
-          top: -frozenInset,
-          bottom: -frozenInset,
+          top: -(frozenOverflow ?? frozenInset),
+          bottom: -(frozenOverflow ?? frozenInset),
           right: 0,
           child: ColoredBox(color: frozenBackground),
         ),
@@ -143,6 +153,19 @@ class EteeloColumnTable extends StatefulWidget {
   /// arrondie, son en-tête collé au cadre. Faux — le défaut — : à plat.
   final bool raised;
 
+  /// Des cellules d'en-tête qui ne sont pas du texte (une case « tout
+  /// sélectionner »), par colonne ; elles remplacent [headers] à cet index.
+  /// Vide — le défaut — : tout l'en-tête est du texte.
+  final Map<int, Widget> headerWidgets;
+
+  /// Marge de l'en-tête ; les lignes prennent la leur
+  /// ([EteeloColumnTableRow.padding]).
+  final EdgeInsets headerPadding;
+
+  /// Le tableau occupe toute la largeur d'une carte : ni cadre à lui, ni
+  /// en-tête arrondi. Faux par défaut.
+  final bool flush;
+
   const EteeloColumnTable({
     super.key,
     required this.minWidth,
@@ -157,6 +180,9 @@ class EteeloColumnTable extends StatefulWidget {
     this.cardsBelow,
     this.ruleAfter,
     this.raised = false,
+    this.headerWidgets = const {},
+    this.headerPadding = const EdgeInsets.all(AppSpacing.sm),
+    this.flush = false,
   });
 
   @override
@@ -219,25 +245,30 @@ class _EteeloColumnTableState extends State<EteeloColumnTable> {
       child: Column(
         children: [
           Container(
-            padding: const EdgeInsets.all(AppSpacing.sm),
+            padding: widget.headerPadding,
             decoration: BoxDecoration(
               color: headerBackground,
-              borderRadius: widget.raised ? null : AppRadius.brSm,
+              borderRadius: widget.raised || widget.flush
+                  ? null
+                  : AppRadius.brSm,
             ),
             child: EteeloColumns(
               widths: widget.widths,
               frozenBackground: headerBackground,
               cells: [
                 for (final (index, text) in widget.headers.indexed)
-                  EteeloOverflowText(
-                    text.toUpperCase(),
-                    textAlign: widget.endAligned.contains(index)
-                        ? TextAlign.end
-                        : TextAlign.start,
-                    style: AppTypography.labelSmall.copyWith(
-                      color: tone?.headerInk ?? AppColors.textMutedAa,
-                    ),
-                  ),
+                  widget.headerWidgets[index] ??
+                      EteeloOverflowText(
+                        text.toUpperCase(),
+                        textAlign: widget.endAligned.contains(index)
+                            ? TextAlign.end
+                            : TextAlign.start,
+                        style: AppTypography.labelSmall.copyWith(
+                          color: tone?.headerInk ?? AppColors.textMutedAa,
+                          // Titres en gras partout (recette 15/12).
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
               ],
             ),
           ),
@@ -266,7 +297,7 @@ class _EteeloColumnTableState extends State<EteeloColumnTable> {
             ),
             child: ClipRRect(borderRadius: AppRadius.brLg, child: ruled),
           )
-        : tone == null
+        : tone == null || widget.flush
         ? ruled
         : DecoratedBox(decoration: tone.frame, child: ruled);
     if (!widget.frozenFirstColumn) return framed;
@@ -282,7 +313,7 @@ class _EteeloColumnTableState extends State<EteeloColumnTable> {
 }
 
 /// Une ligne de [EteeloColumnTable] : filet bas, toucher facultatif.
-class EteeloColumnTableRow extends StatelessWidget {
+class EteeloColumnTableRow extends StatefulWidget {
   final List<double?> widths;
   final List<Widget> cells;
   final VoidCallback? onTap;
@@ -293,6 +324,34 @@ class EteeloColumnTableRow extends StatelessWidget {
   /// ligne de total du ton de l'en-tête). `null` — le défaut — : gris atténué.
   final Color? labelInk;
 
+  /// Un liseré à gauche de la ligne (élève coché, Première inscription v2).
+  /// `null` — le défaut — : aucun.
+  final Color? accent;
+
+  /// Le même liseré, seulement sous la souris (calendrier de présence du
+  /// personnel) ; demande un [hoverBackground]. `null` — le défaut — : aucun.
+  final Color? hoverAccent;
+
+  /// Le fond de la ligne sous la souris, qui s'installe en douceur, avec le
+  /// curseur main sur une ligne qui s'ouvre ; les cellules savent qu'elle
+  /// est survolée par [EteeloColumnRowHover.of]. `null` — le défaut — : le
+  /// seul voile de l'`InkWell`, comme avant.
+  final Color? hoverBackground;
+
+  /// Le contour de la ligne qui a le focus du clavier (or doux, 3 px à
+  /// l'intérieur, Première inscription v2.1 M3). `null` — le défaut — : le
+  /// voile de focus de l'`InkWell`, comme avant.
+  final Color? focusOutline;
+
+  /// L'éclat de la ligne touchée par un geste ([EteeloRowFlash]) : la
+  /// couleur du geste, rejoué à chaque [flashTrigger]. `null` — le défaut —
+  /// : aucun.
+  final Color? flash;
+  final Object? flashTrigger;
+
+  /// Marge de la rangée.
+  final EdgeInsets padding;
+
   const EteeloColumnTableRow({
     super.key,
     required this.widths,
@@ -300,6 +359,13 @@ class EteeloColumnTableRow extends StatelessWidget {
     this.onTap,
     this.background,
     this.labelInk,
+    this.accent,
+    this.hoverAccent,
+    this.hoverBackground,
+    this.focusOutline,
+    this.flash,
+    this.flashTrigger,
+    this.padding = const EdgeInsets.all(AppSpacing.sm),
   });
 
   /// Le style des chiffres d'une cellule : tabulaires, pour qu'ils
@@ -310,34 +376,128 @@ class EteeloColumnTableRow extends StatelessWidget {
         fontFeatures: const [FontFeature.tabularFigures()],
       );
 
+  @override
+  State<EteeloColumnTableRow> createState() => _EteeloColumnTableRowState();
+}
+
+class _EteeloColumnTableRowState extends State<EteeloColumnTableRow> {
+  bool _hovered = false;
+  bool _focused = false;
+
   // Le fond est porté par le `Material` et non par le `Container` : l'encre
   // de l'`InkWell` (survol, focus, appui) se peint SOUS l'enfant, et un fond
   // opaque posé dessus la masquait — la ligne ne réagissait plus à rien.
   @override
   Widget build(BuildContext context) {
-    final background = this.background ?? EteeloColumnRowScope.zebraOf(context);
-    return Material(
-      type: background == null
+    final hover = widget.hoverBackground != null;
+    final lifted = hover && _hovered;
+    final base = widget.background ?? EteeloColumnRowScope.zebraOf(context);
+    // Un fond voulu (ligne cochée, ligne éclairée) prime sur le survol, comme
+    // une ligne sélectionnée de [DataTableRowItem].
+    final background = lifted && widget.background == null
+        ? widget.hoverBackground
+        : base;
+    final accent = lifted ? widget.hoverAccent ?? widget.accent : widget.accent;
+    final outline = widget.focusOutline;
+    final motion = !MediaQuery.disableAnimationsOf(context);
+    final ring =
+        outline != null &&
+        _focused &&
+        FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
+    Widget material(Color? color) => Material(
+      type: color == null && !hover
           ? MaterialType.transparency
           : MaterialType.canvas,
-      color: background,
+      color: color ?? (hover ? Colors.transparent : null),
+      animationDuration: motion ? AppMotion.micro : Duration.zero,
       child: InkWell(
-        onTap: onTap,
+        onTap: widget.onTap,
+        hoverColor: hover ? Colors.transparent : null,
+        focusColor: outline != null ? Colors.transparent : null,
+        onFocusChange: outline == null
+            ? null
+            : (focused) => setState(() => _focused = focused),
         child: EteeloColumnRule.under(
           context,
           child: Container(
-            padding: const EdgeInsets.all(AppSpacing.sm),
+            padding: widget.padding,
             decoration: const BoxDecoration(
               border: Border(bottom: BorderSide(color: AppColors.border)),
             ),
+            foregroundDecoration: ring
+                ? BoxDecoration(
+                    border: Border.all(
+                      color: outline,
+                      width: AppDimensions.rowFocusRing,
+                    ),
+                  )
+                // Vide plutôt que nul : une couche qui va et vient au survol
+                // remonterait les cellules, et l'appui en cours se perdrait.
+                : accent == null
+                ? const BoxDecoration()
+                : BoxDecoration(
+                    border: Border(
+                      left: BorderSide(
+                        color: accent,
+                        width: AppDimensions.tableRowAccentWidth,
+                      ),
+                    ),
+                  ),
             child: EteeloColumns(
-              widths: widths,
-              cells: cells,
-              frozenBackground: background ?? AppColors.surfaceRaised,
+              widths: widget.widths,
+              cells: widget.cells,
+              frozenBackground: color ?? AppColors.surfaceRaised,
+              frozenOverflow: math.min(widget.padding.top, AppSpacing.sm),
             ),
           ),
         ),
       ),
     );
+    // Une ligne à survol : son fond s'installe en douceur (M3, 180 ms).
+    final row = hover && motion
+        ? TweenAnimationBuilder<Color?>(
+            tween: ColorTween(end: background ?? Colors.transparent),
+            duration: AppMotion.medium,
+            curve: AppMotion.outCurve,
+            builder: (context, color, _) => material(color),
+          )
+        : material(background);
+    final flashed = widget.flash == null
+        ? row
+        : EteeloRowFlash(
+            color: widget.flash,
+            trigger: widget.flashTrigger,
+            child: row,
+          );
+    if (!hover) return flashed;
+    return MouseRegion(
+      cursor: widget.onTap != null
+          ? SystemMouseCursors.click
+          : MouseCursor.defer,
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: EteeloColumnRowHover(hovered: lifted, child: flashed),
+    );
   }
+}
+
+/// Dit aux cellules d'une [EteeloColumnTableRow] que la souris la survole
+/// (l'œil de la maquette se remplit). `false` hors d'une ligne à survol.
+class EteeloColumnRowHover extends InheritedWidget {
+  final bool hovered;
+
+  const EteeloColumnRowHover({
+    super.key,
+    required this.hovered,
+    required super.child,
+  });
+
+  static bool of(BuildContext context) =>
+      context
+          .dependOnInheritedWidgetOfExactType<EteeloColumnRowHover>()
+          ?.hovered ??
+      false;
+
+  @override
+  bool updateShouldNotify(EteeloColumnRowHover old) => old.hovered != hovered;
 }

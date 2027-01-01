@@ -20,7 +20,19 @@ class ScheduleClosedDay {
   final String header;
   final String period;
 
-  const ScheduleClosedDay({required this.header, required this.period});
+  /// L'emploi du temps d'une classe : la teinte et l'icône de la nature, et
+  /// son nom court (« férié »). `null` ailleurs.
+  final Color? tone;
+  final IconData? icon;
+  final String? short;
+
+  const ScheduleClosedDay({
+    required this.header,
+    required this.period,
+    this.tone,
+    this.icon,
+    this.short,
+  });
 }
 
 /// Les marques posées sur la grille et la journée, au-delà des séances :
@@ -36,8 +48,9 @@ class ScheduleGridMarks {
   /// La séance du créneau actuel, cette semaine (R11).
   final String? currentSessionId;
 
-  /// Le cours repéré (I5) : ses séances reliées, les autres estompées.
-  final String? linkedCoursId;
+  /// Les cours repérés (un cours, ou ceux d'un enseignant) : leurs séances
+  /// reliées, les autres estompées ; `null` : aucun.
+  final Set<String>? linkedCoursIds;
 
   /// Le filtre de domaine (I6) : les cours montrés ; `null` : tous.
   final Set<String>? visibleCoursIds;
@@ -45,13 +58,23 @@ class ScheduleGridMarks {
   /// Survol ou focus d'une séance : son cours, `null` en sortant.
   final ValueChanged<String?>? onHoverCours;
 
+  /// L'heure de l'école en minutes depuis minuit, quand la semaine montrée est
+  /// la semaine en cours : la ligne « maintenant ». `null` : aucune ligne.
+  final int? clockMinute;
+
+  /// Séance (id) → pourquoi elle n'a pas lieu cette semaine, quand le jour n'est
+  /// pas fermé pour tout le monde (l'examen d'une seule classe).
+  final Map<String, String> suspended;
+
   const ScheduleGridMarks({
     this.closedDays = const {},
     this.alerts = const {},
     this.currentSessionId,
-    this.linkedCoursId,
+    this.linkedCoursIds,
     this.visibleCoursIds,
     this.onHoverCours,
+    this.clockMinute,
+    this.suspended = const {},
   });
 
   static const none = ScheduleGridMarks();
@@ -61,9 +84,9 @@ class ScheduleGridMarks {
     if (visible != null && !visible.contains(cell.coursId)) {
       return SessionEmphasis.dimmed;
     }
-    final linked = linkedCoursId;
+    final linked = linkedCoursIds;
     if (linked == null) return SessionEmphasis.normal;
-    return cell.coursId == linked
+    return linked.contains(cell.coursId)
         ? SessionEmphasis.linked
         : SessionEmphasis.dimmed;
   }
@@ -101,10 +124,20 @@ class ScheduleGridDrag {
   final void Function(TimetableDragData data, Weekday day, TimeSlot slot)
   onDrop;
 
+  /// L'enseignant de ce qu'on glisse est-il déjà pris à ce créneau ? Il se raye
+  /// alors de rouge ; y déposer dit pourquoi, sans rien écrire.
+  final bool Function(TimetableDragData data, Weekday day, TimeSlot slot)
+  blocked;
+
+  /// Ce qu'on glisse en ce moment ; `null` : rien.
+  final ValueNotifier<TimetableDragData?> active;
+
   const ScheduleGridDrag({
     required this.longPress,
     required this.canDrop,
     required this.onDrop,
+    required this.blocked,
+    required this.active,
   });
 }
 

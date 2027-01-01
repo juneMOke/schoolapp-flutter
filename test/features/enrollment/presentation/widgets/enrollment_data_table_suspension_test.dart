@@ -74,8 +74,8 @@ void main() {
     );
 
     expect(find.byType(Checkbox), findsNWidgets(2));
-    await tester.tap(find.text('Nome1 Daniel'));
-    await tester.tap(find.text('Nome2 Daniel'));
+    await tester.tap(find.text('NOME1 Daniel'));
+    await tester.tap(find.text('NOME2 Daniel'));
     // Le dossier « En cours » n'est pas éligible : sa ligne ne coche rien.
     expect(toggled, ['e1']);
   });

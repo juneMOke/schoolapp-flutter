@@ -1,16 +1,22 @@
 import 'package:school_app_flutter/core/helpers/epoch_iso_helper.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_cell.dart';
 
-/// Une ligne d'envoi. `updatedAt` est le jeton du dernier-écrit-gagne, et
-/// `valeur` nulle vide la cellule.
+/// Une ligne d'envoi. `valeur` nulle sans [statut] vide la cellule. `updatedAt`
+/// est le jeton du dernier-écrit-gagne : l'heure de la note ou du statut, jamais
+/// celle de sa confirmation ([verifiee]). Un « C'est juste » ne peut donc pas
+/// écraser une note plus récente.
 class CoteLineDto {
   final CoteCellKey key;
   final double? valeur;
+  final CoteStatut? statut;
+  final bool verifiee;
   final int updatedAtMs;
 
   const CoteLineDto({
     required this.key,
     required this.valeur,
+    this.statut,
+    this.verifiee = false,
     required this.updatedAtMs,
   });
 
@@ -19,6 +25,8 @@ class CoteLineDto {
     'coursId': key.coursId,
     ...key.wireIds,
     'valeur': valeur,
+    'statut': statut?.wire,
+    'verifiee': verifiee,
     'updatedAt': EpochIsoHelper.toIso(updatedAtMs),
   };
 }
@@ -57,6 +65,10 @@ class CoteResultDto {
   final CoteOutcome outcome;
   final String? reason;
   final double? valeur;
+  final CoteStatut? statut;
+
+  /// `null` : un serveur d'avant Résultats v2, qui ne rend pas l'état retenu.
+  final bool? verifiee;
   final int? updatedAtMs;
 
   const CoteResultDto({
@@ -66,6 +78,8 @@ class CoteResultDto {
     required this.outcome,
     this.reason,
     this.valeur,
+    this.statut,
+    this.verifiee,
     this.updatedAtMs,
   });
 
@@ -91,6 +105,8 @@ class CoteResultDto {
       outcome: outcome,
       reason: raw['reason'] as String?,
       valeur: valeur is num ? valeur.toDouble() : null,
+      statut: CoteStatut.tryParse(raw['statut']),
+      verifiee: raw['verifiee'] as bool?,
       updatedAtMs: EpochIsoHelper.tryToEpochMs(raw['updatedAt']),
     );
   }

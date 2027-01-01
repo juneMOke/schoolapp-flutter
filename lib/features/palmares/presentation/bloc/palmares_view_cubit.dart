@@ -1,20 +1,26 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/features/palmares/presentation/helpers/palmares_page_address.dart';
+import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_question.dart';
 
-/// L'onglet ouvert et la classe de la grille : ce que l'adresse garde en
-/// plus de la question.
+/// Ce que l'adresse garde en plus de la question : l'onglet et le périmètre
+/// des prix. [origin] et [cibleKey] : un lien sans classe, à résoudre quand
+/// les classes sont connues.
 class PalmaresViewState extends Equatable {
   final PalmaresTab tab;
-  final String? gridClassroomId;
+  final PalmaresPrizeScope prizes;
+  final ResultsQuestion? origin;
+  final String? cibleKey;
 
   const PalmaresViewState({
-    this.tab = PalmaresTab.byClass,
-    this.gridClassroomId,
+    this.tab = PalmaresTab.proclamation,
+    this.prizes = PalmaresPrizeScope.level,
+    this.origin,
+    this.cibleKey,
   });
 
   @override
-  List<Object?> get props => [tab, gridClassroomId];
+  List<Object?> get props => [tab, prizes, origin, cibleKey];
 }
 
 class PalmaresViewCubit extends Cubit<PalmaresViewState> {
@@ -23,16 +29,19 @@ class PalmaresViewCubit extends Cubit<PalmaresViewState> {
   void apply(PalmaresPageAddress address) => emit(
     PalmaresViewState(
       tab: address.tab,
-      gridClassroomId: address.gridClassroomId,
+      prizes: address.prizes,
+      origin: address.origin,
+      cibleKey: address.cibleKey,
     ),
   );
 
-  void open(PalmaresTab tab) =>
-      emit(PalmaresViewState(tab: tab, gridClassroomId: state.gridClassroomId));
+  /// Le lien est résolu : la page a sa classe.
+  void settle() =>
+      emit(PalmaresViewState(tab: state.tab, prizes: state.prizes));
 
-  /// « Voir la grille des notes » d'une classe (I9) ou la liste Classe de
-  /// l'onglet Grille (I7).
-  void showGrid(String classroomId) => emit(
-    PalmaresViewState(tab: PalmaresTab.grid, gridClassroomId: classroomId),
-  );
+  void open(PalmaresTab tab) =>
+      emit(PalmaresViewState(tab: tab, prizes: state.prizes));
+
+  void award(PalmaresPrizeScope prizes) =>
+      emit(PalmaresViewState(tab: state.tab, prizes: prizes));
 }

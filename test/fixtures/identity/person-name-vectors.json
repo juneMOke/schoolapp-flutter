@@ -1,0 +1,114 @@
+[
+  {
+    "case": "déjà normé",
+    "lastName": "MAWETE",
+    "surname": "MANTU",
+    "firstName": "JOHANA",
+    "expected": "MAWETE MANTU Johana"
+  },
+  {
+    "case": "casse mixte ancienne",
+    "lastName": "UpanoCano",
+    "surname": "Bolango",
+    "firstName": "jOHN",
+    "expected": "UPANOCANO BOLANGO John"
+  },
+  {
+    "case": "prénom absent",
+    "lastName": "Ntumba",
+    "surname": "Mbuyi",
+    "firstName": "",
+    "expected": "NTUMBA MBUYI"
+  },
+  {
+    "case": "prénom N/A",
+    "lastName": "MUAKA",
+    "surname": null,
+    "firstName": "N/A",
+    "expected": "MUAKA"
+  },
+  {
+    "case": "remplissage, casse et espaces",
+    "lastName": " Leta ",
+    "surname": " na ",
+    "firstName": " - ",
+    "expected": "LETA"
+  },
+  {
+    "case": "post-nom absent",
+    "lastName": "Kubuya",
+    "surname": "",
+    "firstName": "Elie",
+    "expected": "KUBUYA Elie"
+  },
+  {
+    "case": "prénom composé",
+    "lastName": "kabongo",
+    "surname": "lwanga",
+    "firstName": "JEAN-PIERRE",
+    "expected": "KABONGO LWANGA Jean-Pierre"
+  },
+  {
+    "case": "deux prénoms, espaces multiples",
+    "lastName": "Ilunga",
+    "surname": "Nsimba",
+    "firstName": "marie   ANGE",
+    "expected": "ILUNGA NSIMBA Marie Ange"
+  },
+  {
+    "case": "accents",
+    "lastName": "Kalengi",
+    "surname": "Mayala",
+    "firstName": "ÉRIC",
+    "expected": "KALENGI MAYALA Éric"
+  },
+  {
+    "case": "accent en minuscule dans le nom",
+    "lastName": "mbélé",
+    "surname": "",
+    "firstName": "bénédicte",
+    "expected": "MBÉLÉ Bénédicte"
+  },
+  {
+    "case": "apostrophe droite",
+    "lastName": "Mbala",
+    "surname": "",
+    "firstName": "N'SELE",
+    "expected": "MBALA N'Sele"
+  },
+  {
+    "case": "apostrophe typographique",
+    "lastName": "Mbala",
+    "surname": "",
+    "firstName": "n’sele",
+    "expected": "MBALA N’Sele"
+  },
+  {
+    "case": "post-nom en majuscules",
+    "lastName": "Ilunga",
+    "surname": "kalala",
+    "firstName": "Merveille",
+    "expected": "ILUNGA KALALA Merveille"
+  },
+  {
+    "case": "nom de remplissage X",
+    "lastName": "X",
+    "surname": "Kanku",
+    "firstName": "Merveille",
+    "expected": "KANKU Merveille"
+  },
+  {
+    "case": "remplissages tiret long et point",
+    "lastName": "Tshala",
+    "surname": "—",
+    "firstName": ".",
+    "expected": "TSHALA"
+  },
+  {
+    "case": "nom seul tout vide autour",
+    "lastName": "",
+    "surname": "",
+    "firstName": "",
+    "expected": ""
+  }
+]

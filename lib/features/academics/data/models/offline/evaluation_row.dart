@@ -1,7 +1,9 @@
 import 'dart:convert';
 
 import 'package:equatable/equatable.dart';
+import 'package:school_app_flutter/core/helpers/date_only_json_helper.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
+import 'package:school_app_flutter/features/academics/data/models/offline/suivi/evaluation_gesture_models.dart';
 
 /// Ligne sqflite `evaluation` — **régime A** (insert-only, uuid client honoré).
 ///
@@ -9,6 +11,11 @@ import 'package:school_app_flutter/core/offline/sync_state.dart';
 /// `ON CONFLICT (id) DO NOTHING`). `evalDate` en epoch ms ; `maxPoints` REAL ;
 /// `poids` > 0. Un seul rattachement temporel est renseigné selon le `type` :
 /// `sousPeriodeId` (INTERRO/DEVOIR) ou `periodeScolaireId` (EXAMEN).
+///
+/// Depuis la v219, la fiche et l'annonce changent après la création : un geste
+/// en attente est lu ici **par-dessus** les valeurs du serveur, qui restent
+/// dans leurs colonnes. [toMap] n'écrit que les valeurs propres de la ligne —
+/// ne jamais réécrire une ligne relue de la base.
 class EvaluationRow extends Equatable {
   final String id;
   final String coursId;
@@ -44,6 +51,24 @@ class EvaluationRow extends Equatable {
   /// replie sur le nom dérivé.
   final String? titre;
 
+  /// Pas encore annoncée : invisible des parents.
+  final bool brouillon;
+
+  /// Heure du serveur, nulle pour un brouillon et pour l'historique.
+  final int? annonceLe;
+
+  /// L'évaluation dont celle-ci reprend le sujet dans une autre classe.
+  final String? sourceEvaluationId;
+  final bool variante;
+
+  /// Une fiche, une annonce attendent leur envoi (lecture seule).
+  final bool cadrePending;
+  final bool annoncePending;
+
+  /// Dernier refus d'un geste, tant que l'enseignant ne l'a pas lu.
+  final String? cadreRejectionCode;
+  final String? annonceRejectionCode;
+
   const EvaluationRow({
     required this.id,
     required this.coursId,
@@ -60,6 +85,14 @@ class EvaluationRow extends Equatable {
     this.chapitreIdsJson = '[]',
     this.rejectionCode,
     this.titre,
+    this.brouillon = false,
+    this.annonceLe,
+    this.sourceEvaluationId,
+    this.variante = false,
+    this.cadrePending = false,
+    this.annoncePending = false,
+    this.cadreRejectionCode,
+    this.annonceRejectionCode,
   });
 
   static int? _asIntOrNull(Object? v) {
@@ -79,7 +112,42 @@ class EvaluationRow extends Equatable {
   /// Encode une liste d'ids de chapitres en JSON (pour [chapitreIdsJson]).
   static String encodeChapitreIds(List<String> ids) => jsonEncode(ids);
 
-  factory EvaluationRow.fromMap(Map<String, Object?> map) => EvaluationRow(
+  factory EvaluationRow.fromMap(Map<String, Object?> stored) {
+    final fiche = EvaluationGestureValues.decode(stored['cadre_pending']);
+    final annonce = EvaluationGestureValues.decode(stored['annonce_pending']);
+    if (fiche == null && annonce == null) return EvaluationRow._read(stored);
+    return EvaluationRow._read(
+      {
+        ...stored,
+        if (fiche != null) ..._ficheColumns(fiche),
+        if (annonce != null) 'brouillon': annonce['annoncee'] == true ? 0 : 1,
+      },
+      cadrePending: fiche != null,
+      annoncePending: annonce != null,
+    );
+  }
+
+  /// La fiche en attente, dans les colonnes qu'elle recouvre.
+  static Map<String, Object?> _ficheColumns(Map<String, dynamic> fiche) => {
+    'type': fiche['type'],
+    'eval_date': _dayMs(fiche['date'] as String),
+    'poids': fiche['poids'],
+    'sous_periode_id': fiche['sousPeriodeId'],
+    'periode_scolaire_id': fiche['periodeScolaireId'],
+    'titre': fiche['titre'],
+    'chapitre_ids_json': jsonEncode(fiche['chapitreIds'] ?? const []),
+  };
+
+  static int _dayMs(String iso) {
+    final day = DateOnlyJsonHelper.fromJson(iso);
+    return DateTime.utc(day.year, day.month, day.day).millisecondsSinceEpoch;
+  }
+
+  factory EvaluationRow._read(
+    Map<String, Object?> map, {
+    bool cadrePending = false,
+    bool annoncePending = false,
+  }) => EvaluationRow(
     id: map['id'] as String,
     coursId: map['cours_id'] as String,
     type: map['type'] as String,
@@ -100,6 +168,14 @@ class EvaluationRow extends Equatable {
     chapitreIdsJson: (map['chapitre_ids_json'] as String?) ?? '[]',
     rejectionCode: map['rejection_code'] as String?,
     titre: map['titre'] as String?,
+    brouillon: _asIntOrNull(map['brouillon']) == 1,
+    annonceLe: _asIntOrNull(map['annonce_le']),
+    sourceEvaluationId: map['source_evaluation_id'] as String?,
+    variante: _asIntOrNull(map['variante']) == 1,
+    cadrePending: cadrePending,
+    annoncePending: annoncePending,
+    cadreRejectionCode: map['cadre_rejection_code'] as String?,
+    annonceRejectionCode: map['annonce_rejection_code'] as String?,
   );
 
   Map<String, Object?> toMap() => <String, Object?>{
@@ -118,6 +194,10 @@ class EvaluationRow extends Equatable {
     'chapitre_ids_json': chapitreIdsJson,
     'rejection_code': rejectionCode,
     'titre': titre,
+    'brouillon': brouillon ? 1 : 0,
+    'annonce_le': annonceLe,
+    'source_evaluation_id': sourceEvaluationId,
+    'variante': variante ? 1 : 0,
   };
 
   SyncState get syncState => SyncState.fromDbValue(syncStatus);
@@ -151,5 +231,13 @@ class EvaluationRow extends Equatable {
     chapitreIdsJson,
     rejectionCode,
     titre,
+    brouillon,
+    annonceLe,
+    sourceEvaluationId,
+    variante,
+    cadrePending,
+    annoncePending,
+    cadreRejectionCode,
+    annonceRejectionCode,
   ];
 }

@@ -1,8 +1,9 @@
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
-import 'package:school_app_flutter/core/offline/record_sync_state.dart';
+import 'package:school_app_flutter/core/helpers/person_name_comparator.dart';
 import 'package:school_app_flutter/core/helpers/search_normalization_helper.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_recap.dart';
+import 'package:school_app_flutter/features/hr_presence/domain/recap/hr_recap_closing.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_attendance_lock.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_file_query.dart';
 
@@ -28,6 +29,15 @@ class HrPresenceRecapState extends Equatable {
 
   /// Les mêmes, par agent : sa ligne servie ne les compte pas encore.
   final Map<String, int> unsyncedByAgent;
+
+  /// Les pointages du mois que le serveur a refusés : à reprendre au Registre.
+  final int failed;
+
+  /// Les absences dont la retenue est confirmée ici (`agent|jour`).
+  final Set<String> retained;
+
+  /// L'agent dont la fenêtre est ouverte ; il tient dans l'adresse.
+  final String? openAgentId;
   final String text;
 
   /// `null` : tous les contrats.
@@ -37,10 +47,10 @@ class HrPresenceRecapState extends Equatable {
   final bool deductedOnly;
 
   /// Une clôture est en cours d'écriture : le bouton se désarme.
-  final bool closing;
+  final bool closingBusy;
 
   /// Une réouverture est en cours d'écriture.
-  final bool reopening;
+  final bool reopeningBusy;
 
   const HrPresenceRecapState({
     required this.month,
@@ -52,11 +62,14 @@ class HrPresenceRecapState extends Equatable {
     this.localLock,
     this.unsynced = 0,
     this.unsyncedByAgent = const {},
+    this.failed = 0,
+    this.retained = const {},
+    this.openAgentId,
     this.text = '',
     this.contract,
     this.deductedOnly = false,
-    this.closing = false,
-    this.reopening = false,
+    this.closingBusy = false,
+    this.reopeningBusy = false,
   });
 
   bool get isCurrentMonth => month == currentMonth;
@@ -66,15 +79,12 @@ class HrPresenceRecapState extends Equatable {
     return first == null || month.compareTo(first) > 0;
   }
 
-  /// Clos au serveur, ou sur la tablette. Un geste posé ici et pas encore
-  /// envoyé — clôture ou réouverture — l'emporte sur ce que dit le serveur.
-  bool get isClosed {
-    final local = localLock;
-    if (local != null && local.syncState == RecordSyncState.pending) {
-      return local.locked;
-    }
-    return (recap?.closed ?? false) || (local?.locked ?? false);
-  }
+  /// Où en est la clôture ; `null` tant que le mois n'est pas lu.
+  HrRecapClosing? get closing => recap == null
+      ? null
+      : HrRecapClosing(recap: recap!, lock: localLock, retained: retained);
+
+  bool get isClosed => closing?.isClosed ?? (localLock?.locked ?? false);
 
   /// « Avec retenue » ne filtre que là où sa puce s'affiche : venu d'une
   /// adresse sur une école qui ne retient pas, il viderait l'écran sans
@@ -125,10 +135,37 @@ class HrPresenceRecapState extends Equatable {
   /// Les agents de la recherche et du contrat à qui le mois retient.
   int get deductedCount => _byContract.where(_deducted).length;
 
+  /// Le tableau : la plus grosse retenue d'abord, puis le nom. Deux devises ne
+  /// se comparent pas : l'ordre des devises du bandeau départage.
   List<HrAttendanceRecapRow> get visibleRows => [
     for (final row in _byContract)
       if (!deductedFilter || _deducted(row)) row,
-  ];
+  ]..sort(_compare);
+
+  int _compare(HrAttendanceRecapRow a, HrAttendanceRecapRow b) {
+    final deductedA = _deducted(a);
+    final deductedB = _deducted(b);
+    if (deductedA != deductedB) return deductedA ? -1 : 1;
+    if (deductedA) {
+      final byCurrency = _currencyRank(a).compareTo(_currencyRank(b));
+      if (byCurrency != 0) return byCurrency;
+      final byAmount = b.pay!.absenceDeductionInCents!.compareTo(
+        a.pay!.absenceDeductionInCents!,
+      );
+      if (byAmount != 0) return byAmount;
+    }
+    return _byName(a, b);
+  }
+
+  int _currencyRank(HrAttendanceRecapRow row) => (recap?.totals.amounts ?? [])
+      .indexWhere((amount) => amount.currency == row.pay!.currency);
+
+  static final _byName = PersonNameComparator.by<HrAttendanceRecapRow>(
+    lastName: (row) => row.agent.lastName,
+    surname: (row) => row.agent.middleName,
+    firstName: (row) => row.agent.firstName,
+    id: (row) => row.agent.staffMemberId,
+  );
 
   HrPresenceRecapState copyWith({
     String? month,
@@ -138,11 +175,14 @@ class HrPresenceRecapState extends Equatable {
     Object? localLock = _undefined,
     int? unsynced,
     Map<String, int>? unsyncedByAgent,
+    int? failed,
+    Set<String>? retained,
+    Object? openAgentId = _undefined,
     String? text,
     Object? contract = _undefined,
     bool? deductedOnly,
-    bool? closing,
-    bool? reopening,
+    bool? closingBusy,
+    bool? reopeningBusy,
   }) => HrPresenceRecapState(
     month: month ?? this.month,
     currentMonth: currentMonth,
@@ -159,13 +199,18 @@ class HrPresenceRecapState extends Equatable {
         : localLock as StaffAttendanceLock?,
     unsynced: unsynced ?? this.unsynced,
     unsyncedByAgent: unsyncedByAgent ?? this.unsyncedByAgent,
+    failed: failed ?? this.failed,
+    retained: retained ?? this.retained,
+    openAgentId: identical(openAgentId, _undefined)
+        ? this.openAgentId
+        : openAgentId as String?,
     text: text ?? this.text,
     contract: identical(contract, _undefined)
         ? this.contract
         : contract as StaffContractFilter?,
     deductedOnly: deductedOnly ?? this.deductedOnly,
-    closing: closing ?? this.closing,
-    reopening: reopening ?? this.reopening,
+    closingBusy: closingBusy ?? this.closingBusy,
+    reopeningBusy: reopeningBusy ?? this.reopeningBusy,
   );
 
   @override
@@ -182,7 +227,10 @@ class HrPresenceRecapState extends Equatable {
     text,
     contract,
     deductedOnly,
-    closing,
-    reopening,
+    closingBusy,
+    reopeningBusy,
+    failed,
+    retained,
+    openAgentId,
   ];
 }

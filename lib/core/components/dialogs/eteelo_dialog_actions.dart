@@ -11,7 +11,16 @@ import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 class EteeloDialogActions extends StatelessWidget {
   final List<Widget> actions;
 
-  const EteeloDialogActions({super.key, required this.actions});
+  /// Côte à côte, chaque bouton garde sa largeur : le premier à gauche, les
+  /// autres à droite (fenêtres de l'assistant v2.2). Désactivé par défaut :
+  /// les boutons se partagent alors la ligne à parts égales.
+  final bool spread;
+
+  const EteeloDialogActions({
+    super.key,
+    required this.actions,
+    this.spread = false,
+  });
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -31,6 +40,18 @@ class EteeloDialogActions extends StatelessWidget {
                 action,
               ],
             ],
+          );
+        }
+        if (spread) {
+          // Trop longs pour tenir côte à côte (traduction, texte ×1,3) : les
+          // boutons s'empilent, le dernier (le geste principal) en haut.
+          return OverflowBar(
+            alignment: MainAxisAlignment.spaceBetween,
+            spacing: AppSpacing.sm,
+            overflowSpacing: AppSpacing.sm,
+            overflowAlignment: OverflowBarAlignment.end,
+            overflowDirection: VerticalDirection.up,
+            children: actions,
           );
         }
         return Row(

@@ -1,6 +1,7 @@
 // DTOs de pull delta (FF-Lot 2). Grille tarifaire + grand-livre autoritaire.
 // Réponses serveur (fromJson) → converties en modèles locaux au upsert.
 
+import 'package:school_app_flutter/core/money/decimal_rate.dart';
 import 'package:school_app_flutter/core/money/exchange_rate.dart';
 import 'package:school_app_flutter/core/helpers/epoch_iso_helper.dart';
 import 'package:school_app_flutter/core/offline/keyset_page.dart';
@@ -50,6 +51,13 @@ class StudentChargeDto {
   final String? dueAt;
   final int version;
 
+  /// Finances v2 : le frais, le rang de l'échéance, leur nombre, et l'instant
+  /// de la dernière révision rétroactive du barème.
+  final String? feeItemId;
+  final int? installmentRank;
+  final int? installmentCount;
+  final String? revisedAt;
+
   const StudentChargeDto({
     required this.id,
     required this.studentId,
@@ -65,6 +73,10 @@ class StudentChargeDto {
     required this.status,
     this.dueAt,
     this.version = 0,
+    this.feeItemId,
+    this.installmentRank,
+    this.installmentCount,
+    this.revisedAt,
   });
 
   factory StudentChargeDto.fromJson(Map<String, dynamic> j) => StudentChargeDto(
@@ -82,6 +94,10 @@ class StudentChargeDto {
     status: (j['status'] as String?) ?? 'DUE',
     dueAt: j['dueAt'] as String?,
     version: (j['version'] as num?)?.toInt() ?? 0,
+    feeItemId: j['feeItemId'] as String?,
+    installmentRank: (j['installmentRank'] as num?)?.toInt(),
+    installmentCount: (j['installmentCount'] as num?)?.toInt(),
+    revisedAt: j['revisedAt'] as String?,
   );
 
   /// Autoritaire : `amount_paid` ET `optimistic_paid` alignés sur le serveur.
@@ -104,6 +120,10 @@ class StudentChargeDto {
     status: status == 'UNPAID' ? 'DUE' : status,
     dueAt: dueAt,
     version: version,
+    feeItemId: feeItemId,
+    installmentRank: installmentRank,
+    installmentCount: installmentCount,
+    revisedAt: revisedAt,
     syncStatus: 'SYNCED',
     syncedAt: now,
     updatedAt: now,
@@ -163,6 +183,14 @@ class PaymentDto {
   final String? possibleDuplicateOf;
   final bool duplicateSignalKnown;
 
+  /// Guichet v2 : le lien du payeur (§2.3), l'opérateur et la référence d'un
+  /// mobile money (§2.5), le rendu avec sa journée de caisse (§2.2 B). Absents
+  /// ou vides, ils n'effacent rien (`PaymentLocalModel.toPullPatch`).
+  final String? payerRelationship;
+  final String? mobileMoneyOperator;
+  final String? externalReference;
+  final List<PaymentChangeGiven> changeGiven;
+
   const PaymentDto({
     required this.id,
     required this.studentId,
@@ -185,7 +213,25 @@ class PaymentDto {
     this.cancellationCashMoved,
     this.possibleDuplicateOf,
     this.duplicateSignalKnown = false,
+    this.payerRelationship,
+    this.mobileMoneyOperator,
+    this.externalReference,
+    this.changeGiven = const [],
   });
+
+  /// Une chaîne non vide, `null` sinon : une valeur blanche ne doit pas
+  /// recouvrir ce que le poste a saisi.
+  static String? _text(Object? value) =>
+      value is String && value.trim().isNotEmpty ? value : null;
+
+  /// Le rendu, **sans jamais faire échouer le versement** : une entrée
+  /// illisible est écartée, l'argent du versement reste.
+  static List<PaymentChangeGiven> _changeGivenOf(Object? raw) => [
+    if (raw is List)
+      for (final entry in raw)
+        if (entry is Map<String, dynamic>)
+          ?PaymentChangeGiven.tryFromJson(entry),
+  ];
 
   factory PaymentDto.fromJson(Map<String, dynamic> j) => PaymentDto(
     id: j['id'] as String,
@@ -215,6 +261,10 @@ class PaymentDto {
     cancellationCashMoved: j['cancellationCashMoved'] as bool?,
     possibleDuplicateOf: j['possibleDuplicateOf'] as String?,
     duplicateSignalKnown: j.containsKey('possibleDuplicateOf'),
+    payerRelationship: _text(j['payerRelationship']),
+    mobileMoneyOperator: _text(j['mobileMoneyOperator']),
+    externalReference: _text(j['externalReference']),
+    changeGiven: _changeGivenOf(j['changeGiven']),
   );
 
   PaymentLocalModel toLocalModel(int now) => PaymentLocalModel(
@@ -243,6 +293,10 @@ class PaymentDto {
     cancellationCashMoved: cancellationCashMoved,
     possibleDuplicateOf: possibleDuplicateOf,
     duplicateSignalKnown: duplicateSignalKnown,
+    payerRelationship: payerRelationship,
+    mobileMoneyOperator: mobileMoneyOperator,
+    externalReference: externalReference,
+    changeLines: changeGiven,
   );
 }
 
@@ -293,6 +347,11 @@ class PaymentPullAllocationDto {
   /// back) ; son montant peut alors être négatif.
   final String? levelCorrectionId;
 
+  /// La révision du barème qui a posé cette ligne de report, et le
+  /// remboursement à faire qui en reçoit la part (Finances v2, §1.6).
+  final String? revisionId;
+  final String? refundDueId;
+
   const PaymentPullAllocationDto({
     required this.id,
     this.studentChargeId,
@@ -301,6 +360,8 @@ class PaymentPullAllocationDto {
     required this.amountInCents,
     required this.currency,
     this.levelCorrectionId,
+    this.revisionId,
+    this.refundDueId,
   });
 
   factory PaymentPullAllocationDto.fromJson(Map<String, dynamic> j) =>
@@ -315,6 +376,8 @@ class PaymentPullAllocationDto {
         amountInCents: (j['amountInCents'] as num).toInt(),
         currency: (j['currency'] as String?) ?? '',
         levelCorrectionId: j['levelCorrectionId'] as String?,
+        revisionId: j['revisionId'] as String?,
+        refundDueId: j['refundDueId'] as String?,
       );
 
   PaymentAllocationLocalModel toLocalModel({required String paymentId}) =>
@@ -328,6 +391,8 @@ class PaymentPullAllocationDto {
         amountInCents: amountInCents,
         currency: currency,
         levelCorrectionId: levelCorrectionId,
+        revisionId: revisionId,
+        refundDueId: refundDueId,
       );
 }
 
@@ -401,6 +466,13 @@ class PaymentPullTenderDto {
   final bool? afterClosure;
   final bool cashDayKnown;
 
+  /// L'arrondi déclaré du guichet v2, en centimes de francs ; `0` absent.
+  final int roundingInCents;
+
+  /// Le taux exact, quand six décimales ne le tiennent pas (taux inverse du
+  /// guichet v2, avenant A2) ; `null` sinon.
+  final String? rateText;
+
   const PaymentPullTenderDto({
     required this.id,
     required this.amountInCents,
@@ -410,7 +482,16 @@ class PaymentPullTenderDto {
     this.cashDay,
     this.afterClosure,
     this.cashDayKnown = false,
+    this.roundingInCents = 0,
+    this.rateText,
   });
+
+  static String? _exactRateOf(Object? value) {
+    final rate = DecimalRate.fromWire(value);
+    return rate == null || !rate.isPositive || rate.fitsMicros
+        ? null
+        : rate.toDecimalString();
+  }
 
   /// Lecture **tolérante** : refuser une ligne mal formée ferait perdre le
   /// versement entier au pull, alors qu'il est déjà encaissé et déjà imprimé.
@@ -419,8 +500,14 @@ class PaymentPullTenderDto {
         id: (j['id'] as String?) ?? '',
         amountInCents: (j['amountInCents'] as num?)?.toInt() ?? 0,
         currency: (j['currency'] as String?) ?? '',
-        rate: (j['rate'] as num?)?.toDouble(),
+        rate: switch (j['rate']) {
+          final num value => value.toDouble(),
+          final String text => double.tryParse(text),
+          _ => null,
+        },
         pivotCurrency: j['pivotCurrency'] as String?,
+        roundingInCents: (j['roundingInCents'] as num?)?.toInt() ?? 0,
+        rateText: _exactRateOf(j['rate']),
         // Le serveur écrit la clé même nulle (ligne hors caisse) : sa
         // présence seule dit que la journée est connue.
         cashDay: j['cashDay'] as String?,
@@ -447,6 +534,8 @@ class PaymentPullTenderDto {
       cashDay: cashDay,
       afterClosure: afterClosure,
       cashDayKnown: cashDayKnown,
+      roundingInCents: roundingInCents,
+      rateText: rateText,
     );
   }
 }

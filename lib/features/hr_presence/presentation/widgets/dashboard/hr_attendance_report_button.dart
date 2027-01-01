@@ -45,7 +45,7 @@ class HrAttendanceReportButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocConsumer<HrAttendanceReportCubit, HrAttendanceReportState>(
       listenWhen: (prev, curr) => curr.hasDelivery,
-      listener: (context, state) => _deliver(context, state, kind),
+      listener: (context, state) => deliver(context, state, kind),
       builder: (context, state) {
         final l10n = AppLocalizations.of(context)!;
         final label = switch (state.status) {
@@ -75,7 +75,7 @@ class HrAttendanceReportButton extends StatelessWidget {
     HrAttendanceReportKind.sheet => l10n.hrPresenceSheetTooltip,
   };
 
-  static Future<void> _deliver(
+  static Future<void> deliver(
     BuildContext context,
     HrAttendanceReportState state,
     HrAttendanceReportKind kind,

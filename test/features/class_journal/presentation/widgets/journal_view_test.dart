@@ -17,6 +17,9 @@ import 'package:school_app_flutter/features/class_journal/presentation/widgets/c
 import 'package:school_app_flutter/features/class_journal/presentation/widgets/journal_view.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/widgets/sheet/journal_sheet.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/weekday.dart';
+import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_element.dart';
+import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
+import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_scope.dart';
 
 import '../../../course_programme/presentation/programme_test_host.dart';
 import '../../journal_fixtures.dart';
@@ -40,7 +43,7 @@ void main() {
       calendar: const JournalCalendar(courseDays: {Weekday.wed}),
     ),
     date: date ?? today,
-    today: today,
+    now: DateTime(2026, 10, 14, 9),
   );
 
   setUp(() {
@@ -99,6 +102,43 @@ void main() {
     expect(opened.single.coursId, 'maths-7a');
   });
 
+  testWidgets('un congé par cycle : « Pas de cours », chaque intitulé une '
+      'fois, les séances restent là', (tester) async {
+    CalendarElement leave(String code, String title) => CalendarElement(
+      id: '$code-$title',
+      source: CalendarSource.school,
+      nature: CalendarNature.holidayBreak,
+      title: title,
+      startDate: DateTime.utc(2026, 10, 14),
+      endDate: DateTime.utc(2026, 10, 14),
+      scope: CycleScope(code),
+    );
+    await pump(
+      tester,
+      JournalDayReady(
+        day: dayWith(),
+        date: today,
+        today: today,
+        closedBy: [
+          leave('MAT', 'Fête'),
+          leave('PRI', 'Fête'),
+          leave('HUM', 'Détente'),
+        ],
+      ),
+      width: 360,
+    );
+
+    expect(
+      find.textContaining(
+        'Pas de cours · Vacances · Fête, Détente.',
+        findRichText: true,
+      ),
+      findsOneWidget,
+    );
+    expect(find.byType(JournalCardList), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('une séance s\'active au lecteur d\'écran et se lit en entier', (
     tester,
   ) async {
@@ -146,7 +186,7 @@ void main() {
       ),
     );
 
-    expect(find.text('Aucun cours ce jour'), findsOneWidget);
+    expect(find.text('Pas de cours ce jour'), findsOneWidget);
     await tester.tap(find.textContaining('21 octobre'));
     verify(() => cubit.show(DateTime(2026, 10, 21))).called(1);
   });

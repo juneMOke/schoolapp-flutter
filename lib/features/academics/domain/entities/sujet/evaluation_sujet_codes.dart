@@ -13,6 +13,9 @@ abstract final class EvaluationSujetCodes {
   /// Sujet d'une interrogation ou d'un examen : il se fait en classe.
   static const String sujetNotPublishable = 'SUJET_NOT_PUBLISHABLE';
 
+  /// Un brouillon ne se publie pas : il faut d'abord l'annoncer.
+  static const String evaluationIsDraft = 'EVALUATION_IS_DRAFT';
+
   /// Aucune question à publier — ou, sur le sujet, vider un sujet dont le
   /// sujet ou le corrigé sont publiés.
   static const String sujetEmpty = 'SUJET_EMPTY';

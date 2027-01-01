@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/capture/captured_document.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_declaration_draft.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_draft.dart';
 
@@ -10,7 +11,11 @@ sealed class ExpenseFormOutcome {
 class ExpenseFormRequest extends ExpenseFormOutcome {
   final ExpenseDraft draft;
 
-  const ExpenseFormRequest(this.draft);
+  /// Le devis ou la facture joints à la demande (v2) ; ils partent après
+  /// elle.
+  final CapturedDocument? supporting;
+
+  const ExpenseFormRequest(this.draft, {this.supporting});
 }
 
 class ExpenseFormDeclaration extends ExpenseFormOutcome {

@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
-import 'package:school_app_flutter/features/enrollment/domain/entities/relationship_type.dart';
 import 'package:school_app_flutter/features/student/domain/entities/parent_summary.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/guardian_info/relationship_label.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 class GuardianCardHeader extends StatelessWidget {
@@ -23,18 +23,6 @@ class GuardianCardHeader extends StatelessWidget {
     this.isComplete = true,
     this.onToggle,
   });
-
-  String _relationshipLabel(AppLocalizations l10n, RelationshipType type) {
-    return switch (type) {
-      RelationshipType.father => l10n.relationshipFather,
-      RelationshipType.mother => l10n.relationshipMother,
-      RelationshipType.guardian => l10n.relationshipGuardian,
-      RelationshipType.uncle => l10n.relationshipUncle,
-      RelationshipType.aunt => l10n.relationshipAunt,
-      RelationshipType.grandparent => l10n.relationshipGrandparent,
-      RelationshipType.other => l10n.relationshipOther,
-    };
-  }
 
   Widget _buildAvatar() {
     final initials =
@@ -143,7 +131,7 @@ class GuardianCardHeader extends StatelessWidget {
               ),
               const SizedBox(height: 2),
               Text(
-                '${_relationshipLabel(l10n, parent.relationshipType)} • ${(parent.phoneNumber ?? '').trim().isEmpty ? l10n.guardianPhoneNumberAbsent : parent.phoneNumber!}',
+                '${relationshipLabel(l10n, parent.relationshipType)} • ${(parent.phoneNumber ?? '').trim().isEmpty ? l10n.guardianPhoneNumberAbsent : parent.phoneNumber!}',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppTypography.bodySmall.copyWith(

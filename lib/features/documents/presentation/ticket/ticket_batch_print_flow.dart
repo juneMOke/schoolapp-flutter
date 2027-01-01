@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pdf/pdf.dart';
-import 'package:school_app_flutter/core/components/documents/eteelo_document_viewer.dart';
+import 'package:school_app_flutter/core/components/documents/reader/document_reader.dart';
 import 'package:school_app_flutter/core/components/documents/printable_document.dart';
 import 'package:school_app_flutter/core/device/desktop_platform.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
@@ -123,18 +123,18 @@ Future<TicketBatchOutcome> reviewAndPrintTicketBatch(
   if (!context.mounted) return const TicketBatchOutcome(cancelled: true);
 
   var outcome = TicketBatchOutcome(skipped: batch.skipped, cancelled: true);
+  // Pas de `dispose` : le lecteur l'écoute encore pendant qu'il se referme, et
+  // rien d'autre ne le retient ensuite.
   final chosenCopies = ValueNotifier(batch.copies);
-  await showEteeloDocumentViewer(
+  await showDocumentReader(
     context,
     title: l10n.ticketsToPrintTitle,
     document: PrintableDocument(
       bytes: preview,
       fileName: '${l10n.ticketsToPrintTitle}.pdf',
-      reference: l10n.ticketsToPrintTitle,
     ),
     previewBuilder: previewBuilder,
     printOptions: TicketCopiesOption(copies: chosenCopies),
-    closeAfterPrint: true,
     onPrint: () async {
       outcome = printsTicketsThroughSpooler
           ? await _sendToSpooler(
@@ -152,7 +152,6 @@ Future<TicketBatchOutcome> reviewAndPrintTicketBatch(
             );
     },
   );
-  chosenCopies.dispose();
   return outcome;
 }
 

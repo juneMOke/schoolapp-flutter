@@ -195,11 +195,13 @@ abstract final class EscPosTicketRenderer {
         continue;
       }
       // `ESC E 1` / `ESC E 0` — accentuation. Posée et RETIRÉE autour de chaque
-      // ligne : `ESC @` en tête remet le mécanisme à zéro, mais rien d'autre ne
+      // morceau gras : `ESC @` en tête remet le mécanisme à zéro, mais rien d'autre ne
       // le ferait si une ligne grasse était la dernière du flux.
-      if (line.bold) out.add(const <int>[_esc, 0x45, 0x01]);
-      out.add(encodeLine(line.text, codePage));
-      if (line.bold) out.add(const <int>[_esc, 0x45, 0x00]);
+      for (final run in line.runs) {
+        if (run.bold) out.add(const <int>[_esc, 0x45, 0x01]);
+        out.add(encodeLine(run.text, codePage));
+        if (run.bold) out.add(const <int>[_esc, 0x45, 0x00]);
+      }
       out.addByte(_lf);
     }
 

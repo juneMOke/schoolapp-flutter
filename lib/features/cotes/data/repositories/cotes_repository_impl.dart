@@ -5,6 +5,7 @@ import 'package:school_app_flutter/core/network/api_error_parser.dart';
 import 'package:school_app_flutter/core/offline/connectivity_service.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/core/offline/outbox_dao.dart';
+import 'package:school_app_flutter/core/offline/outbox_entry.dart';
 import 'package:school_app_flutter/core/offline/sync_engine.dart'
     show Clock, SyncEngine, systemClock;
 import 'package:school_app_flutter/core/offline/sync_meta_dao.dart';
@@ -23,7 +24,9 @@ import 'package:school_app_flutter/features/cotes/domain/repositories/cotes_repo
 /// d'avant n'a ni noms ni avis sur l'examen, et un `304` la ferait durer. Le
 /// nouveau préfixe n'envoie aucun ETag au premier chargement, la classe est
 /// relue en entier une fois ; l'ancien curseur reste orphelin, sans effet.
-const String kCotesClasseResourcePrefix = 'cotes_classe_v3';
+/// `_v4` : absent, dispensé, « C'est juste », avancement des étapes et cours
+/// sans examen (Résultats v2, lot 0).
+const String kCotesClasseResourcePrefix = 'cotes_classe_v4';
 
 class CotesRepositoryImpl implements CotesRepository {
   final CotesApi _api;
@@ -161,22 +164,52 @@ class CotesRepositoryImpl implements CotesRepository {
     required String classroomId,
     required CoteCellKey key,
     required double? value,
+  }) => _saveDraft(classroomId, key, value: value);
+
+  @override
+  Future<Either<Failure, Unit>> saveStatut({
+    required String classroomId,
+    required CoteCellKey key,
+    required CoteStatut statut,
+  }) => _saveDraft(classroomId, key, statut: statut);
+
+  Future<Either<Failure, Unit>> _saveDraft(
+    String classroomId,
+    CoteCellKey key, {
+    double? value,
+    CoteStatut? statut,
   }) => _guard(() async {
     final nowMs = _now();
     await _write.saveDraft(
       classroomId: classroomId,
       key: key,
       valeur: value,
+      statut: statut,
       authorId: _authorId,
       nowMs: nowMs,
-      entry: cotesOutboxEntry(
-        classroomId: classroomId,
-        authorId: _authorId,
-        createdAt: nowMs,
-      ),
+      entry: _entry(classroomId, nowMs),
     );
     return unit;
   });
+
+  @override
+  Future<Either<Failure, Unit>> confirmValue({
+    required String classroomId,
+    required CoteCellKey key,
+  }) => _guard(() async {
+    await _write.saveConfirmation(
+      key: key,
+      authorId: _authorId,
+      entry: _entry(classroomId, _now()),
+    );
+    return unit;
+  });
+
+  OutboxEntry _entry(String classroomId, int createdAt) => cotesOutboxEntry(
+    classroomId: classroomId,
+    authorId: _authorId,
+    createdAt: createdAt,
+  );
 
   @override
   Future<Either<Failure, Unit>> saveInvalid({
@@ -231,13 +264,8 @@ class CotesRepositoryImpl implements CotesRepository {
   }
 
   @override
-  Future<void> retry(String classroomId) => _outbox.enqueue(
-    cotesOutboxEntry(
-      classroomId: classroomId,
-      authorId: _authorId,
-      createdAt: _now(),
-    ),
-  );
+  Future<void> retry(String classroomId) =>
+      _outbox.enqueue(_entry(classroomId, _now()));
 
   @override
   void Function() addFlushListener(void Function() listener) =>

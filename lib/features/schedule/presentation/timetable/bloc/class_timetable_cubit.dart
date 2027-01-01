@@ -1,59 +1,118 @@
-import 'package:dartz/dartz.dart';
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 export 'class_timetable_state.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/offline/pull_coordinator.dart';
+import 'package:school_app_flutter/core/offline/sync_engine.dart';
 import 'package:school_app_flutter/features/schedule/data/timetable/class_calendar_reader.dart';
 import 'package:school_app_flutter/features/schedule/data/timetable/class_timetable_reader.dart';
+import 'package:school_app_flutter/features/schedule/data/timetable/timetable_class_memory.dart';
 import 'package:school_app_flutter/features/schedule/data/timetable/timetable_editor.dart';
 import 'package:school_app_flutter/features/schedule/data/timetable/timetable_printer.dart';
-import 'package:school_app_flutter/core/components/documents/printable_document.dart';
-import 'package:school_app_flutter/features/schedule/domain/entities/timetable/class_timetable_view.dart';
-import 'package:school_app_flutter/features/schedule/domain/entities/timetable/copy_source.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/bloc/class_timetable_resources.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/bloc/class_timetable_state.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/bloc/dated_week_cubit.dart';
-import 'package:school_app_flutter/features/schedule/presentation/timetable/timetable_copy_plan.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/bloc/draft_editing.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/bloc/flush_follower.dart';
+import 'package:school_app_flutter/core/offline/pull_failure.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/bloc/timetable_printing.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/weekday.dart';
 
 /// Agenda & Horaires ▸ Emploi du temps : la consultation par classe, lue en
 /// local (A17 : les versions publiées de toutes les classes descendent sous
 /// `schedule.read`).
 class ClassTimetableCubit extends Cubit<ClassTimetableState>
-    with DatedWeekCubit {
-  final ClassTimetableReader _reader;
+    with DatedWeekCubit, FlushFollower, TimetablePrinting, DraftEditing {
+  @override
+  final ClassTimetableReader reader;
   @override
   final ClassCalendarReader? calendarReader;
-  final TimetableEditor? _editor;
-  final TimetablePrinter? _printer;
-  final PullCoordinator? _coordinator;
+  @override
+  final TimetableEditor? editor;
+  @override
+  final TimetablePrinter? printer;
+  @override
+  final PullCoordinator? coordinator;
+  final TimetableClassMemory? _memory;
+
+  /// La classe que la mémoire de l'appareil retient déjà.
+  String? _kept;
+
+  /// La mémoire n'ouvre une classe qu'à la première lecture : ensuite,
+  /// « aucune classe » est un choix (un cycle sans classe).
+  bool _opened = false;
+
+  /// Le jour des dernières données lues.
+  DateTime? _dayRead;
+  Future<void> _reading = Future.value();
+
   @override
   final DateTime Function() schoolToday;
 
   ClassTimetableCubit(
-    this._reader, {
+    this.reader, {
     this.calendarReader,
-    TimetableEditor? editor,
-    TimetablePrinter? printer,
-    PullCoordinator? coordinator,
+    this.editor,
+    this.printer,
+    this.coordinator,
+    TimetableClassMemory? memory,
+    SyncEngine? engine,
     DateTime Function()? schoolToday,
-  }) : _editor = editor,
-       _printer = printer,
-       _coordinator = coordinator,
+  }) : _memory = memory,
        schoolToday = schoolToday ?? DateTime.now,
-       super(const ClassTimetableState());
+       super(const ClassTimetableState()) {
+    followFlushes(engine);
+  }
 
   Future<void> load({bool pull = false}) async {
     try {
-      final coordinator = pull ? _coordinator : null;
-      await coordinator?.pullSubset(kClassTimetableResources);
-      final options = await _reader.classOptions();
+      final coordinator = pull ? this.coordinator : null;
+      final report = await coordinator?.pullSubset(kClassTimetableResources);
+      if (report != null && !report.offline) {
+        await coordinator?.pullSubset(kClassTimetableCalendarResources);
+      }
+      var options = await reader.classOptions();
+      PullRunReport? classes;
+      if (options.isEmpty && report != null && !report.offline) {
+        classes = await coordinator?.pullSubset(kClassTimetableClassResources);
+        options = await reader.classOptions();
+      }
+      final cycles = await reader.cycles();
+      final remembered = _opened ? null : await _memory?.read();
+      // Rien n'est jamais descendu : une classe sans séance ne veut rien dire,
+      // l'échec du tirage se montre.
+      final unknown = options.isEmpty || !await reader.everPulled();
       if (isClosed) return;
+      final failure = unknown
+          ? pullFailure(report) ?? pullFailure(classes)
+          : null;
+      if (failure != null) {
+        emit(
+          state.copyWith(
+            status: ClassTimetableStatus.failure,
+            failure: failure,
+          ),
+        );
+        return;
+      }
+      final restore =
+          !_opened &&
+          state.classroomId == null &&
+          options.any((o) => o.classroomId == remembered);
+      _opened = true;
+      if (restore) _kept = remembered;
       emit(
-        state.copyWith(status: ClassTimetableStatus.ready, options: options),
+        state.copyWith(
+          status: ClassTimetableStatus.ready,
+          options: options,
+          cycles: cycles,
+          classroomId: restore ? remembered : null,
+          remembered: restore ? true : null,
+        ),
       );
-      await _reloadView();
+      await reloadView();
     } catch (e) {
       if (isClosed) return;
       emit(
@@ -67,15 +126,19 @@ class ClassTimetableCubit extends Cubit<ClassTimetableState>
 
   Future<void> selectClass(String? classroomId) async {
     if (classroomId == state.classroomId) return;
+    clearUndo();
     emit(
       state.copyWith(
         classroomId: classroomId,
+        remembered: false,
+        undoDepth: 0,
+        clearResumption: true,
         clearClassroom: classroomId == null,
         clearView: true,
         clearCalendar: true,
       ),
     );
-    await _reloadView();
+    await reloadView();
   }
 
   void setMode(ClassTimetableMode? mode) => emit(
@@ -86,139 +149,36 @@ class ClassTimetableCubit extends Cubit<ClassTimetableState>
     day == null ? state.copyWith(clearDay: true) : state.copyWith(day: day),
   );
 
-  // ── Brouillon (sous `schedule.write`) ──
-
-  Future<Either<Failure, Unit>> startDraft() =>
-      _edit((editor, view) => editor.start(view));
-
-  Future<Either<Failure, Unit>> setCells(List<CellChange> changes) =>
-      _edit((editor, view) => editor.setCells(view, changes));
-
-  /// Les classes de même grille dont on peut copier l'emploi du temps.
-  Future<List<CopySource>> copySources() async {
-    final view = state.view;
-    return view == null ? const [] : _reader.copySources(view);
+  /// L'écran resté ouvert d'un jour à l'autre : ce qui se dit d'« aujourd'hui »
+  /// et de la reprise se relit.
+  Future<void> followDay() async {
+    final read = _dayRead;
+    if (read != null && read != _today) await reloadView();
   }
 
-  /// Copier (I15) : le brouillon est remplacé par la copie, case par case ;
-  /// sans brouillon, il commence d'abord.
-  Future<Either<Failure, Unit>> copyFrom(CopySource source) async {
-    if (!(state.view?.hasDraft ?? false)) {
-      final started = await startDraft();
-      if (started.isLeft()) return started;
-    }
-    final view = state.view;
-    if (view == null) return const Left(StorageFailure());
-    return setCells(TimetableCopyPlan.of(view, source).changes);
+  DateTime get _today {
+    final day = schoolToday();
+    return DateTime.utc(day.year, day.month, day.day);
   }
 
-  /// « Reprendre ces modifications dans un nouveau brouillon » : un brouillon
-  /// commence (ou le brouillon ouvert les reçoit), les gestes refusés y sont
-  /// rejoués, puis effacés.
-  Future<Either<Failure, Unit>> resumeEnded() async {
-    final view = state.view;
-    if (view == null || view.ended.isEmpty) return const Right(unit);
-    if (!view.hasDraft) {
-      final started = await startDraft();
-      if (started.isLeft()) return started;
-    }
-    final current = state.view!;
-    final slots = {for (final s in current.slots) s.id: s};
-    final courses = {for (final c in current.programme) c.coursId: c};
-    final result = await setCells([
-      for (final c in view.ended)
-        // Un cours sorti du programme ne se rejoue pas en « libérer ».
-        if (slots[c.slotId] case final slot?)
-          if (c.coursId == null || courses.containsKey(c.coursId))
-            CellChange(c.day, slot, courses[c.coursId]),
-    ]);
-    if (result.isRight()) {
-      await _reader.discard(view.ended);
-      await _reloadView();
-    }
-    return result;
-  }
-
-  Future<void> discardEnded() async {
-    final view = state.view;
-    if (view == null) return;
-    await _reader.discard(view.ended);
-    await _reloadView();
-  }
-
-  Future<Either<Failure, Unit>> abandonDraft() =>
-      _edit((editor, view) => editor.abandon(view));
-
-  /// En ligne, avec la révision lue ; après, ou sur TIMETABLE_DRAFT_CHANGED,
-  /// les flux sont re-tirés (la tentative suivante a la bonne révision).
-  Future<Either<Failure, Unit>> publish() async {
-    final result = await _edit((editor, view) => editor.publish(view));
-    final coordinator = _coordinator;
-    final changed = result.fold(
-      (f) =>
-          f is TimetableRefusalFailure && f.code == 'TIMETABLE_DRAFT_CHANGED',
-      (_) => true,
-    );
-    if (changed && coordinator != null && !isClosed) {
-      try {
-        await coordinator.pullSubset(kClassTimetableResources);
-      } catch (_) {
-        // Le tirage suivant rattrapera ; la version locale reste lisible.
-      }
-      await _reloadView();
-    }
-    return result;
-  }
-
-  /// Imprimer la version publiée (R16) : la pièce du serveur. Une version
-  /// dépassée (TIMETABLE_VERSION_CHANGED) : l'en-tête est re-tiré, puis la
-  /// demande repart une fois, avec la version courante.
-  Future<Either<Failure, PrintableDocument>> printPublished() async {
-    final printer = _printer;
-    final view = state.view;
-    if (printer == null || view == null || state.busy) {
-      return const Left(StorageFailure());
-    }
-    emit(state.copyWith(busy: true));
+  @override
+  Future<void> refresh() async {
+    if (isClosed) return;
     try {
-      final first = await printer.print(view);
-      final stale = first.fold(
-        (f) =>
-            f is TimetableRefusalFailure &&
-            f.code == 'TIMETABLE_VERSION_CHANGED',
-        (_) => false,
-      );
-      final coordinator = _coordinator;
-      if (!stale || coordinator == null || isClosed) return first;
-      await coordinator.pullSubset(kClassTimetableResources);
-      await _reloadView();
-      final fresh = state.view;
-      return fresh == null ? first : printer.print(fresh);
-    } finally {
-      if (!isClosed) emit(state.copyWith(busy: false));
+      final options = await reader.classOptions();
+      if (isClosed) return;
+      emit(state.copyWith(options: options));
+    } catch (_) {
+      // La lecture de la classe, juste après, dira la panne.
     }
+    await reloadView();
   }
 
-  Future<Either<Failure, Unit>> _edit(
-    Future<Either<Failure, Unit>> Function(TimetableEditor, ClassTimetableView)
-    gesture,
-  ) async {
-    final editor = _editor;
-    final view = state.view;
-    if (editor == null || view == null || state.busy) {
-      return const Left(StorageFailure());
-    }
-    emit(state.copyWith(busy: true));
-    try {
-      final result = await gesture(editor, view);
-      await _reloadView();
-      return result;
-    } finally {
-      if (!isClosed) emit(state.copyWith(busy: false));
-    }
-  }
+  /// Une lecture à la fois : la dernière demandée est la dernière montrée.
+  @override
+  Future<void> reloadView() => _reading = _reading.then((_) => _readView());
 
-  Future<void> _reloadView() async {
+  Future<void> _readView() async {
     final selected = state.selected;
     if (selected == null) {
       // Une classe inconnue dans l'adresse (fermée, d'une autre école, lien
@@ -231,9 +191,33 @@ class ClassTimetableCubit extends Cubit<ClassTimetableState>
       return;
     }
     try {
-      final view = await _reader.load(selected);
+      final view = await reader.load(selected);
+      final today = _today;
+      final lessons = await resumptionOf(view);
+      final monday = state.week ?? lessons?.week ?? thisWeek;
+      final calendar = await calendarOf(selected, monday);
+      final current = monday == thisWeek
+          ? calendar
+          : await calendarOf(selected, thisWeek);
       if (isClosed || state.classroomId != selected.classroomId) return;
-      emit(state.copyWith(view: view));
+      _dayRead = today;
+      followDraft(view);
+      // D'un seul tenant : la grille ne passe pas par une semaine de trop.
+      emit(
+        state
+            .copyWith(clearResumption: true)
+            .copyWith(
+              view: view,
+              resumption: lessons?.week,
+              nextLessonDay: lessons?.nextDay,
+              currentWeek: current,
+              calendar: calendar,
+              clearCalendar: calendar == null,
+              undoDepth: undoDepth,
+            ),
+      );
+      _keep(selected.classroomId);
+      if (shownWeek != monday) await reloadCalendar();
     } catch (e) {
       if (isClosed) return;
       emit(
@@ -242,8 +226,14 @@ class ClassTimetableCubit extends Cubit<ClassTimetableState>
           failure: StorageFailure(e.toString()),
         ),
       );
-      return;
     }
-    await reloadCalendar();
+  }
+
+  /// Seule une classe qui s'est ouverte se retient : un lien périmé n'efface
+  /// pas la dernière.
+  void _keep(String classroomId) {
+    if (classroomId == _kept) return;
+    _kept = classroomId;
+    unawaited(_memory?.write(classroomId));
   }
 }

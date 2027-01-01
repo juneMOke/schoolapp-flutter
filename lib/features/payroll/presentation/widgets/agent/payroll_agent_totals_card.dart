@@ -25,24 +25,37 @@ class PayrollAgentTotalsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final withheld = PayrollTone.alert.ink;
     return EteeloPanelCard(
       title: l10n.payrollAgentTotalsTitle(year),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (final (index, t) in totals.indexed) ...[
-            if (index > 0) const Divider(height: AppSpacing.lg),
-            ..._rows(l10n, t, withheld),
-            Text(
-              l10n.payrollAgentTotalsMonths(t.months),
-              style: AppTypography.bodySmall.copyWith(
-                color: AppColors.textMutedAa,
-              ),
+      child: PayrollAgentTotalsRows(totals: totals),
+    );
+  }
+}
+
+/// Les lignes des cumuls, sans leur carte.
+class PayrollAgentTotalsRows extends StatelessWidget {
+  final List<PayrollAgentTotals> totals;
+
+  const PayrollAgentTotalsRows({super.key, required this.totals});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final withheld = PayrollTone.alert.ink;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final (index, t) in totals.indexed) ...[
+          if (index > 0) const Divider(height: AppSpacing.lg),
+          ..._rows(l10n, t, withheld),
+          Text(
+            l10n.payrollAgentTotalsMonths(t.months),
+            style: AppTypography.bodySmall.copyWith(
+              color: AppColors.textMutedAa,
             ),
-          ],
+          ),
         ],
-      ),
+      ],
     );
   }
 

@@ -1,0 +1,448 @@
+{
+  "description": "Jours que l'école entière ferme (CalendarPort.closedDays) : la règle des jours de classe du registre du personnel. Un jour de from à to inclus est fermé quand, pour chaque cycle de l'année, un PUBLIC_HOLIDAY ou un BREAK le couvre et concerne ce cycle : SCHOOL ; CYCLE:<son code> ; RHYTHM:<son rythme>. Un congé LEVEL ou CATALOG_LEVEL ne compte jamais. Sans cycle : SCHOOL seule. Remplacements d'abord, comme days-between-vectors.json. Les week-ends couverts sortent aussi. Seul un calendrier publié est lu, l'appelant s'en assure.",
+  "cases": [
+    {
+      "name": "férié et congé de portée école : fermés ; un examen ne ferme pas",
+      "input": {
+        "cycles": [
+          {
+            "cycleCode": "PRI",
+            "rhythm": "TRIMESTER"
+          },
+          {
+            "cycleCode": "HUM",
+            "rhythm": "SEMESTER"
+          }
+        ],
+        "from": "2027-01-04",
+        "to": "2027-01-08",
+        "elements": [
+          {
+            "id": "ferie",
+            "source": "NATIONAL",
+            "nature": "PUBLIC_HOLIDAY",
+            "startDate": "2027-01-04",
+            "endDate": "2027-01-04",
+            "scope": "SCHOOL"
+          },
+          {
+            "id": "fete",
+            "source": "SCHOOL",
+            "nature": "BREAK",
+            "startDate": "2027-01-06",
+            "endDate": "2027-01-07",
+            "scope": "SCHOOL"
+          },
+          {
+            "id": "examen",
+            "source": "SCHOOL",
+            "nature": "EXAM",
+            "startDate": "2027-01-08",
+            "endDate": "2027-01-08",
+            "scope": "SCHOOL"
+          }
+        ]
+      },
+      "expected": [
+        "2027-01-04",
+        "2027-01-06",
+        "2027-01-07"
+      ]
+    },
+    {
+      "name": "vacances de Noël des deux rythmes : fermées, week-ends compris",
+      "input": {
+        "cycles": [
+          {
+            "cycleCode": "PRI",
+            "rhythm": "TRIMESTER"
+          },
+          {
+            "cycleCode": "HUM",
+            "rhythm": "SEMESTER"
+          }
+        ],
+        "from": "2026-12-21",
+        "to": "2027-01-11",
+        "elements": [
+          {
+            "id": "noel-t",
+            "source": "NATIONAL",
+            "nature": "BREAK",
+            "startDate": "2026-12-23",
+            "endDate": "2027-01-09",
+            "scope": "RHYTHM:TRIMESTER"
+          },
+          {
+            "id": "noel-s",
+            "source": "NATIONAL",
+            "nature": "BREAK",
+            "startDate": "2026-12-23",
+            "endDate": "2027-01-09",
+            "scope": "RHYTHM:SEMESTER"
+          }
+        ]
+      },
+      "expected": [
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03",
+        "2027-01-04",
+        "2027-01-05",
+        "2027-01-06",
+        "2027-01-07",
+        "2027-01-08",
+        "2027-01-09"
+      ]
+    },
+    {
+      "name": "un seul rythme en congé, l'école a les deux : ouverte",
+      "input": {
+        "cycles": [
+          {
+            "cycleCode": "PRI",
+            "rhythm": "TRIMESTER"
+          },
+          {
+            "cycleCode": "HUM",
+            "rhythm": "SEMESTER"
+          }
+        ],
+        "from": "2026-12-23",
+        "to": "2026-12-24",
+        "elements": [
+          {
+            "id": "noel-t",
+            "source": "NATIONAL",
+            "nature": "BREAK",
+            "startDate": "2026-12-23",
+            "endDate": "2027-01-09",
+            "scope": "RHYTHM:TRIMESTER"
+          }
+        ]
+      },
+      "expected": []
+    },
+    {
+      "name": "un seul rythme en congé, l'école n'a que lui : fermée",
+      "input": {
+        "cycles": [
+          {
+            "cycleCode": "PRI",
+            "rhythm": "TRIMESTER"
+          }
+        ],
+        "from": "2026-12-23",
+        "to": "2026-12-24",
+        "elements": [
+          {
+            "id": "noel-t",
+            "source": "NATIONAL",
+            "nature": "BREAK",
+            "startDate": "2026-12-23",
+            "endDate": "2027-01-09",
+            "scope": "RHYTHM:TRIMESTER"
+          }
+        ]
+      },
+      "expected": [
+        "2026-12-23",
+        "2026-12-24"
+      ]
+    },
+    {
+      "name": "congés différents qui se recouvrent en partie : seuls les jours communs ferment",
+      "input": {
+        "cycles": [
+          {
+            "cycleCode": "PRI",
+            "rhythm": "TRIMESTER"
+          },
+          {
+            "cycleCode": "HUM",
+            "rhythm": "SEMESTER"
+          }
+        ],
+        "from": "2026-11-02",
+        "to": "2026-11-09",
+        "elements": [
+          {
+            "id": "detente-t",
+            "source": "NATIONAL",
+            "nature": "BREAK",
+            "startDate": "2026-11-03",
+            "endDate": "2026-11-05",
+            "scope": "RHYTHM:TRIMESTER"
+          },
+          {
+            "id": "conge-hum",
+            "source": "SCHOOL",
+            "nature": "BREAK",
+            "startDate": "2026-11-05",
+            "endDate": "2026-11-06",
+            "scope": "CYCLE:HUM"
+          }
+        ]
+      },
+      "expected": [
+        "2026-11-05"
+      ]
+    },
+    {
+      "name": "un congé par cycle, le même jour : fermée",
+      "input": {
+        "cycles": [
+          {
+            "cycleCode": "PRI",
+            "rhythm": "TRIMESTER"
+          },
+          {
+            "cycleCode": "HUM",
+            "rhythm": "SEMESTER"
+          }
+        ],
+        "from": "2026-10-14",
+        "to": "2026-10-14",
+        "elements": [
+          {
+            "id": "c-pri",
+            "source": "SCHOOL",
+            "nature": "BREAK",
+            "startDate": "2026-10-14",
+            "endDate": "2026-10-14",
+            "scope": "CYCLE:PRI"
+          },
+          {
+            "id": "c-hum",
+            "source": "SCHOOL",
+            "nature": "BREAK",
+            "startDate": "2026-10-14",
+            "endDate": "2026-10-14",
+            "scope": "CYCLE:HUM"
+          }
+        ]
+      },
+      "expected": [
+        "2026-10-14"
+      ]
+    },
+    {
+      "name": "un congé de niveau ne ferme jamais, même seul cycle de l'école",
+      "input": {
+        "cycles": [
+          {
+            "cycleCode": "PRI",
+            "rhythm": "TRIMESTER"
+          }
+        ],
+        "from": "2026-10-15",
+        "to": "2026-10-15",
+        "elements": [
+          {
+            "id": "c-6p",
+            "source": "SCHOOL",
+            "nature": "BREAK",
+            "startDate": "2026-10-15",
+            "endDate": "2026-10-15",
+            "scope": "LEVEL:PRI/6P"
+          }
+        ]
+      },
+      "expected": []
+    },
+    {
+      "name": "un congé pour chacun des niveaux : ne ferme pas",
+      "input": {
+        "cycles": [
+          {
+            "cycleCode": "PRI",
+            "rhythm": "TRIMESTER"
+          }
+        ],
+        "from": "2026-10-16",
+        "to": "2026-10-16",
+        "elements": [
+          {
+            "id": "c-5p",
+            "source": "SCHOOL",
+            "nature": "BREAK",
+            "startDate": "2026-10-16",
+            "endDate": "2026-10-16",
+            "scope": "LEVEL:PRI/5P"
+          },
+          {
+            "id": "c-6p",
+            "source": "SCHOOL",
+            "nature": "BREAK",
+            "startDate": "2026-10-16",
+            "endDate": "2026-10-16",
+            "scope": "LEVEL:PRI/6P"
+          }
+        ]
+      },
+      "expected": []
+    },
+    {
+      "name": "portée illisible ou de catalogue : ne concerne aucun cycle",
+      "input": {
+        "cycles": [
+          {
+            "cycleCode": "PRI",
+            "rhythm": "TRIMESTER"
+          }
+        ],
+        "from": "2026-10-19",
+        "to": "2026-10-20",
+        "elements": [
+          {
+            "id": "inconnue",
+            "source": "SCHOOL",
+            "nature": "BREAK",
+            "startDate": "2026-10-19",
+            "endDate": "2026-10-19",
+            "scope": "AUTRE:PRI"
+          },
+          {
+            "id": "catalogue",
+            "source": "NATIONAL",
+            "nature": "BREAK",
+            "startDate": "2026-10-20",
+            "endDate": "2026-10-20",
+            "scope": "CATALOG_LEVEL:P6"
+          }
+        ]
+      },
+      "expected": []
+    },
+    {
+      "name": "un rythme déplacé par l'école : seuls les jours restés communs ferment",
+      "input": {
+        "cycles": [
+          {
+            "cycleCode": "PRI",
+            "rhythm": "TRIMESTER"
+          },
+          {
+            "cycleCode": "HUM",
+            "rhythm": "SEMESTER"
+          }
+        ],
+        "from": "2026-12-21",
+        "to": "2026-12-28",
+        "elements": [
+          {
+            "id": "noel-t",
+            "source": "NATIONAL",
+            "nature": "BREAK",
+            "startDate": "2026-12-23",
+            "endDate": "2026-12-28",
+            "scope": "RHYTHM:TRIMESTER"
+          },
+          {
+            "id": "noel-s",
+            "source": "NATIONAL",
+            "nature": "BREAK",
+            "startDate": "2026-12-23",
+            "endDate": "2026-12-28",
+            "scope": "RHYTHM:SEMESTER"
+          },
+          {
+            "id": "noel-s-ecole",
+            "source": "SCHOOL",
+            "nature": "BREAK",
+            "startDate": "2026-12-21",
+            "endDate": "2026-12-24",
+            "scope": "RHYTHM:SEMESTER",
+            "replaces": "noel-s"
+          }
+        ]
+      },
+      "expected": [
+        "2026-12-23",
+        "2026-12-24"
+      ]
+    },
+    {
+      "name": "un cycle sans rythme connu : le congé d'un rythme ne le ferme pas",
+      "input": {
+        "cycles": [
+          {
+            "cycleCode": "PRI",
+            "rhythm": "TRIMESTER"
+          },
+          {
+            "cycleCode": "MAT",
+            "rhythm": null
+          }
+        ],
+        "from": "2026-12-23",
+        "to": "2026-12-24",
+        "elements": [
+          {
+            "id": "noel-t",
+            "source": "NATIONAL",
+            "nature": "BREAK",
+            "startDate": "2026-12-23",
+            "endDate": "2027-01-09",
+            "scope": "RHYTHM:TRIMESTER"
+          },
+          {
+            "id": "noel-s",
+            "source": "NATIONAL",
+            "nature": "BREAK",
+            "startDate": "2026-12-23",
+            "endDate": "2027-01-09",
+            "scope": "RHYTHM:SEMESTER"
+          }
+        ]
+      },
+      "expected": []
+    },
+    {
+      "name": "année sans cycle : la portée école seule",
+      "input": {
+        "cycles": [],
+        "from": "2026-12-23",
+        "to": "2026-12-25",
+        "elements": [
+          {
+            "id": "noel-t",
+            "source": "NATIONAL",
+            "nature": "BREAK",
+            "startDate": "2026-12-23",
+            "endDate": "2027-01-09",
+            "scope": "RHYTHM:TRIMESTER"
+          },
+          {
+            "id": "noel-s",
+            "source": "NATIONAL",
+            "nature": "BREAK",
+            "startDate": "2026-12-23",
+            "endDate": "2027-01-09",
+            "scope": "RHYTHM:SEMESTER"
+          },
+          {
+            "id": "noel",
+            "source": "NATIONAL",
+            "nature": "PUBLIC_HOLIDAY",
+            "startDate": "2026-12-25",
+            "endDate": "2026-12-25",
+            "scope": "SCHOOL"
+          }
+        ]
+      },
+      "expected": [
+        "2026-12-25"
+      ]
+    }
+  ]
+}

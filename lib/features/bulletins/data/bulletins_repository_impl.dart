@@ -11,6 +11,7 @@ import 'package:school_app_flutter/features/bulletins/data/bulletins_pdf_fetcher
 import 'package:school_app_flutter/features/bulletins/data/bulletins_wire.dart';
 import 'package:school_app_flutter/features/bulletins/data/local/bulletins_local_store.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_cible.dart';
+import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_cours.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_edition.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_remise_resultat.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletins_preparation.dart';
@@ -212,6 +213,26 @@ class BulletinsRepositoryImpl implements BulletinsRepository {
       BulletinsWire.remises((await api.annulerRemises(bulletinIds)).data),
     ),
   );
+
+  @override
+  Future<Either<Failure, List<BulletinCours>>> cours(String bulletinId) =>
+      _online(
+        () async =>
+            Right(BulletinsWire.cours((await api.cours(bulletinId)).data)),
+      );
+
+  @override
+  Future<Either<Failure, Unit>> declarerSansExamen(
+    BulletinExamenManquant examen, {
+    String motif = '',
+  }) => _online(() async {
+    await api.sansExamen(examen.coursId, {
+      'periodeScolaireId': examen.periodeScolaireId,
+      'sansExamen': true,
+      if (motif.trim().isNotEmpty) 'motif': motif.trim(),
+    });
+    return const Right(unit);
+  });
 
   @override
   Future<Either<Failure, List<BulletinEdition>>> editions(String bulletinId) =>

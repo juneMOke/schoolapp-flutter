@@ -47,6 +47,7 @@ class CotesWriteLocalDataSource {
     required String classroomId,
     required CoteCellKey key,
     required double? valeur,
+    CoteStatut? statut,
     required String authorId,
     required int nowMs,
     required OutboxEntry entry,
@@ -66,6 +67,8 @@ class CotesWriteLocalDataSource {
       {
         'has_draft': 1,
         'draft_valeur': valeur,
+        'draft_statut': statut?.wire,
+        'draft_verifiee': 0,
         'draft_updated_at': at,
         'invalid_raw': null,
         'sync_status': SyncState.pendingSync.dbValue,
@@ -78,6 +81,36 @@ class CotesWriteLocalDataSource {
     );
     await OutboxDao(txn).enqueue(entry);
     return at;
+  });
+
+  /// « C'est juste » : confirme la note telle qu'elle est, sans avancer son
+  /// horloge. Une note du serveur devient un brouillon à la même heure ; une
+  /// note encore à envoyer est seulement marquée. Sans note posée, rien.
+  Future<void> saveConfirmation({
+    required CoteCellKey key,
+    required String authorId,
+    required OutboxEntry entry,
+  }) => _db.transaction((txn) async {
+    final fromServer = await txn.rawUpdate(
+      'UPDATE $_table SET has_draft = 1, draft_valeur = server_cote, '
+      'draft_statut = NULL, draft_verifiee = 1, '
+      'draft_updated_at = server_updated_at, sync_status = ?, '
+      'rejection_reason = NULL, author_id = ? '
+      'WHERE $_keyWhere AND has_draft = 0 AND server_cote IS NOT NULL '
+      'AND server_updated_at IS NOT NULL',
+      [SyncState.pendingSync.dbValue, authorId, ..._keyArgs(key)],
+    );
+    final fromDraft = fromServer > 0
+        ? 0
+        : await txn.update(
+            _table,
+            {'draft_verifiee': 1},
+            where:
+                '$_keyWhere AND has_draft = 1 AND draft_valeur IS NOT NULL '
+                'AND sync_status = ?',
+            whereArgs: [..._keyArgs(key), SyncState.pendingSync.dbValue],
+          );
+    if (fromServer + fromDraft > 0) await OutboxDao(txn).enqueue(entry);
   });
 
   /// Une frappe hors barème : gardée, jamais envoyée. Le brouillon valide
@@ -107,9 +140,7 @@ class CotesWriteLocalDataSource {
   Future<void> discardRejected(CoteCellKey key) => _db.update(
     _table,
     {
-      'has_draft': 0,
-      'draft_valeur': null,
-      'draft_updated_at': null,
+      ..._noDraft,
       'invalid_raw': null,
       'sync_status': SyncState.synced.dbValue,
       'rejection_reason': null,
@@ -136,6 +167,8 @@ class CotesWriteLocalDataSource {
         CoteLineDto(
           key: coteKeyFromRow(row),
           valeur: (row['draft_valeur'] as num?)?.toDouble(),
+          statut: CoteStatut.tryParse(row['draft_statut']),
+          verifiee: row['draft_verifiee'] == 1,
           updatedAtMs: row['draft_updated_at'] as int,
         ),
     ];
@@ -153,12 +186,33 @@ class CotesWriteLocalDataSource {
     return rows.first['n'] as int? ?? 0;
   }
 
-  /// Accepté ou dépassé : la cellule reprend l'état du serveur. Gardé sur le
-  /// jeton envoyé : une saisie posée pendant le vol reste à envoyer.
+  static const Map<String, Object?> _noDraft = {
+    'has_draft': 0,
+    'draft_valeur': null,
+    'draft_statut': null,
+    'draft_verifiee': 0,
+    'draft_updated_at': null,
+  };
+
+  /// La ligne telle qu'elle est partie : une note ou une confirmation posée
+  /// pendant le vol ne lui ressemble plus, et reste à envoyer.
+  static const String _asPushed =
+      '$_keyWhere AND draft_updated_at = ? AND draft_verifiee = ? '
+      'AND sync_status = ?';
+
+  static List<Object> _asPushedArgs(CoteLineDto line) => [
+    ..._keyArgs(line.key),
+    line.updatedAtMs,
+    line.verifiee ? 1 : 0,
+    SyncState.pendingSync.dbValue,
+  ];
+
+  /// Accepté ou dépassé : la cellule reprend l'état du serveur.
   Future<void> applyServerValue({
-    required CoteCellKey key,
-    required int pushedAt,
+    required CoteLineDto line,
     required double? valeur,
+    required CoteStatut? statut,
+    required bool verifiee,
     required int? serverUpdatedAtMs,
     required bool superseded,
     required int nowMs,
@@ -166,29 +220,40 @@ class CotesWriteLocalDataSource {
     _table,
     {
       'server_cote': valeur,
-      'server_updated_at': serverUpdatedAtMs ?? pushedAt,
-      'has_draft': 0,
-      'draft_valeur': null,
-      'draft_updated_at': null,
+      'server_statut': statut?.wire,
+      'server_verifiee': verifiee ? 1 : 0,
+      'server_updated_at': serverUpdatedAtMs ?? line.updatedAtMs,
+      ..._noDraft,
       'sync_status': SyncState.synced.dbValue,
       'rejection_reason': null,
       if (superseded) 'superseded_at': nowMs,
     },
-    where: '$_keyWhere AND draft_updated_at = ? AND sync_status = ?',
-    whereArgs: [..._keyArgs(key), pushedAt, SyncState.pendingSync.dbValue],
+    where: _asPushed,
+    whereArgs: _asPushedArgs(line),
   );
 
   /// Refus définitif : le brouillon reste, c'est la seule trace de la valeur.
+  /// Une confirmation refusée s'efface, elle : la note est déjà au serveur.
   Future<void> markRejected({
-    required CoteCellKey key,
-    required int pushedAt,
+    required CoteLineDto line,
     required String? reason,
-  }) => _db.update(
-    _table,
-    {'sync_status': SyncState.syncError.dbValue, 'rejection_reason': reason},
-    where: '$_keyWhere AND draft_updated_at = ? AND sync_status = ?',
-    whereArgs: [..._keyArgs(key), pushedAt, SyncState.pendingSync.dbValue],
-  );
+  }) => _db.transaction((txn) async {
+    if (line.verifiee) {
+      final dropped = await txn.update(
+        _table,
+        {..._noDraft, 'sync_status': SyncState.synced.dbValue},
+        where: '$_asPushed AND server_updated_at = draft_updated_at',
+        whereArgs: _asPushedArgs(line),
+      );
+      if (dropped > 0) return;
+    }
+    await txn.update(
+      _table,
+      {'sync_status': SyncState.syncError.dbValue, 'rejection_reason': reason},
+      where: _asPushed,
+      whereArgs: _asPushedArgs(line),
+    );
+  });
 
   /// Les cellules remplacées par une écriture plus récente, à signaler une fois.
   Future<List<CoteCellKey>> takeSuperseded(String classroomId) =>

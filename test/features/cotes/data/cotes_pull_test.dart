@@ -81,7 +81,7 @@ void main() {
     await local.applyPulled([delta('P1', 14)]);
 
     expect(await local.readForCours('fr'), {
-      'P1': {'e1': 14.0},
+      'P1': {'e1': (valeur: 14.0, statut: null)},
     });
   });
 
@@ -90,6 +90,22 @@ void main() {
     await local.applyPulled([delta('P1', null)]);
 
     expect(await local.readForCours('fr'), isEmpty);
+  });
+
+  test('un statut reste une ligne, sans note', () async {
+    final item = CoteDeltaDto.tryParse({
+      'studentId': 'e1',
+      'coursId': 'fr',
+      'sousPeriodeId': 'P1',
+      'valeur': null,
+      'statut': 'DISPENSE',
+    })!;
+
+    await local.applyPulled([item]);
+
+    expect(await local.readForCours('fr'), {
+      'P1': {'e1': (valeur: null, statut: CoteStatut.dispense)},
+    });
   });
 
   test('évincer un cours retire ses cotes, et lui seul', () async {

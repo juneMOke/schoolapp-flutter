@@ -3,7 +3,6 @@ import 'package:get_it/get_it.dart';
 import 'package:school_app_flutter/core/components/dialogs/eteelo_adaptive_dialog.dart';
 import 'package:school_app_flutter/core/components/documents/eteelo_document_viewer.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
-import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/features/class_results/domain/repositories/class_results_repository.dart';
 import 'package:school_app_flutter/features/class_results/presentation/bloc/class_results_documents_cubit.dart';
 import 'package:school_app_flutter/features/class_results/presentation/widgets/states/class_results_error_state.dart';
@@ -73,22 +72,22 @@ Future<void> openClassRanking(
   );
 }
 
-/// Ouvre le document reçu une fois ; un refus se dit sans quitter la fiche.
+/// Le refus d'un document, en mots simples.
+String classDocumentFailure(AppLocalizations l10n, Failure failure) =>
+    switch (failure) {
+      NetworkFailure() => l10n.rclDocumentOffline,
+      TooManyRequestsFailure() => l10n.rclDocumentBusy,
+      UnauthorizedFailure() => l10n.rclDocumentForbidden,
+      _ => l10n.rclDocumentFailed,
+    };
+
+/// Ouvre le document reçu une fois ; un refus se dit dans la fiche
+/// (`ClassSheetFooter`).
 Future<void> showClassResultsDocument(
   BuildContext context,
   ClassResultsDocumentsState state,
 ) async {
   final l10n = AppLocalizations.of(context)!;
-  final failure = state.failure;
-  if (failure != null) {
-    AppSnackBar.showError(context, switch (failure) {
-      NetworkFailure() => l10n.rclDocumentOffline,
-      TooManyRequestsFailure() => l10n.rclDocumentBusy,
-      UnauthorizedFailure() => l10n.rclDocumentForbidden,
-      _ => l10n.rclDocumentFailed,
-    });
-    return;
-  }
   final document = state.document;
   if (document == null) return;
   final bulletin = state.kind == ClassResultsDocumentKind.bulletin;

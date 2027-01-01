@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:school_app_flutter/features/cotes/domain/entities/cote_cell.dart';
 
 /// Moyenne (%) d'un élève sur une sous-période ; [moyenne] est `null` s'il n'a
 /// aucune note comptée.
@@ -12,6 +13,9 @@ class MoyenneEleve extends Equatable {
   /// La cote saisie pour le bulletin remplace la moyenne des évaluations.
   final bool coteSaisie;
 
+  /// Absent ou dispensé sur le bulletin : l'élève n'a pas de moyenne ici.
+  final CoteStatut? statut;
+
   const MoyenneEleve({
     required this.studentId,
     required this.firstName,
@@ -19,6 +23,7 @@ class MoyenneEleve extends Equatable {
     this.middleName,
     this.moyenne,
     this.coteSaisie = false,
+    this.statut,
   });
 
   @override
@@ -29,5 +34,6 @@ class MoyenneEleve extends Equatable {
     middleName,
     moyenne,
     coteSaisie,
+    statut,
   ];
 }

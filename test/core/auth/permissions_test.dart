@@ -36,6 +36,9 @@ void main() {
     Perm.boutiqueCatalogWrite: 'boutique.catalog.write',
     Perm.boutiqueSaleRead: 'boutique.sale.read',
     Perm.boutiqueSaleWrite: 'boutique.sale.write',
+    Perm.boutiqueStockWrite: 'boutique.stock.write',
+    Perm.boutiqueStockAdjust: 'boutique.stock.adjust',
+    Perm.boutiqueSaleCancel: 'boutique.sale.cancel',
     Perm.communicationAnnouncementRead: 'communication.announcement.read',
     Perm.communicationAnnouncementSend: 'communication.announcement.send',
     Perm.communicationTemplateWrite: 'communication.template.write',
@@ -54,6 +57,7 @@ void main() {
     Perm.hrPayRead: 'hr.pay.read',
     Perm.hrPayWrite: 'hr.pay.write',
     Perm.hrPayManage: 'hr.pay.manage',
+    Perm.hrPayDeclare: 'hr.pay.declare',
     Perm.hrDocumentRead: 'hr.document.read',
     Perm.hrDocumentWrite: 'hr.document.write',
     Perm.hrAttendanceRead: 'hr.attendance.read',
@@ -62,6 +66,7 @@ void main() {
     Perm.hrAttendanceReopen: 'hr.attendance.reopen',
     Perm.classroomRead: 'classroom.read',
     Perm.classroomWrite: 'classroom.write',
+    Perm.classroomAssign: 'classroom.assign',
     Perm.classroomDelete: 'classroom.delete',
     Perm.classroomStatsRead: 'classroom.stats.read',
     Perm.attendanceRead: 'attendance.read',
@@ -75,6 +80,8 @@ void main() {
     Perm.academicsCourseRead: 'academics.course.read',
     Perm.academicsCourseWrite: 'academics.course.write',
     Perm.academicsProgrammeWrite: 'academics.programme.write',
+    Perm.academicsProgrammeManage: 'academics.programme.manage',
+    Perm.academicsJournalReview: 'academics.journal.review',
     Perm.academicsEvaluationPublish: 'academics.evaluation.publish',
     Perm.academicsPublicationManage: 'academics.publication.manage',
     Perm.academicsCourseDelete: 'academics.course.delete',
@@ -85,6 +92,7 @@ void main() {
     Perm.academicsGradeEnter: 'academics.grade.enter',
     Perm.academicsResultRead: 'academics.result.read',
     Perm.academicsStatsRead: 'academics.stats.read',
+    Perm.academicsTeacherRemind: 'academics.teacher.remind',
     Perm.academicsPeriodReopen: 'academics.period.reopen',
     Perm.academicsReferentialRead: 'academics.referential.read',
     Perm.academicsReferentialWrite: 'academics.referential.write',
@@ -116,7 +124,7 @@ void main() {
   };
 
   test(
-    'le catalogue compte 97 permissions (v1.8 du catalogue serveur + RH + programme + publication + désactivation + réouverture + trésorerie)',
+    'le catalogue compte 107 permissions (v1.8 du catalogue serveur + RH + programme + publication + désactivation + réouverture + trésorerie)',
     () {
       // 48 → 49 : `attendance.amend` sépare corriger un appel d'un jour révolu de
       // le prendre. Un ajout, pas un renommage — aucune ligne de
@@ -219,7 +227,18 @@ void main() {
       // 98 → 99 : `academics.bulletin.deliver`, marquer un bulletin comme
       // remis (Bulletins v1, contrat §1.2 — DIRECTOR, ACADEMIC_ADMIN,
       // SECRETARY, back V256). ⚠️ Déclarée avant que le serveur ne la sème.
-      expect(Perm.values, hasLength(99));
+      // 99 → 100 : `academics.teacher.remind`, relancer les enseignants à qui il
+      // manque des notes (Résultats v2, lot 2 ; direction et préfet des études).
+      // 100 → 103 : `boutique.stock.write` (réception et inventaire conforme,
+      // comptabilité et direction), `boutique.stock.adjust` et
+      // `boutique.sale.cancel` (direction) — Boutique v2, contrat §5.
+      // ⚠️ Déclarées avant que le serveur ne les sème.
+      // 104 → 105 : `hr.pay.declare`, déclarer un paiement (Paie v2).
+      // 103 → 104 : `classroom.assign`, répartir et transférer les élèves
+      // (Classes v2 ; secrétariat, préfet des études, direction).
+      // 105 → 106 : `academics.programme.manage`, fixer le programme de
+      // l'école (direction, conseiller pédagogique ; Cours v2, vague 2).
+      expect(Perm.values, hasLength(107));
     },
   );
 

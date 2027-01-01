@@ -79,6 +79,15 @@ class AppTextStyles {
     decoration: TextDecoration.none,
   );
 
+  /// Un identifiant lu caractère par caractère (matricule) : chasse fixe.
+  static final identifier = const TextStyle(
+    fontSize: 12,
+    fontWeight: FontWeight.w400,
+    letterSpacing: 0.3,
+    fontFamily: 'Roboto Mono',
+    decoration: TextDecoration.none,
+  );
+
   /// Initiales d'avatar. La taille de police est dynamique (0.36 × diamètre)
   /// et la couleur dépend de la variante : le widget les applique via copyWith.
   static final avatarInitials = const TextStyle(

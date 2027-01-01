@@ -32,10 +32,14 @@ class PhotoSlot extends StatelessWidget {
   final String studentId;
   final String studentName;
 
+  /// Cercle vide clair, légendé « Photo » (assistant v2.2) ; faux par défaut.
+  final bool captioned;
+
   const PhotoSlot({
     super.key,
     required this.studentId,
     required this.studentName,
+    this.captioned = false,
   });
 
   @override
@@ -52,6 +56,7 @@ class PhotoSlot extends StatelessWidget {
                 child: _EditableSlot(
                   studentId: studentId,
                   studentName: studentName,
+                  captioned: captioned,
                 ),
               ),
             ),
@@ -73,8 +78,13 @@ class _SlotView {
 class _EditableSlot extends StatefulWidget {
   final String studentId;
   final String studentName;
+  final bool captioned;
 
-  const _EditableSlot({required this.studentId, required this.studentName});
+  const _EditableSlot({
+    required this.studentId,
+    required this.studentName,
+    required this.captioned,
+  });
 
   @override
   State<_EditableSlot> createState() => _EditableSlotState();
@@ -144,6 +154,7 @@ class _EditableSlotState extends State<_EditableSlot> {
           SessionWriteGate(
             child: PhotoSlotEmptyCircle(
               semanticLabel: l10n.photoTake,
+              caption: widget.captioned ? l10n.photoCaption : null,
               onTap: () => _capture(PhotoCaptureEntry.camera),
             ),
           ),
@@ -176,6 +187,9 @@ class _EditableSlotState extends State<_EditableSlot> {
                         ],
                       ))
               : Column(
+                  crossAxisAlignment: widget.captioned
+                      ? CrossAxisAlignment.stretch
+                      : CrossAxisAlignment.center,
                   children: [
                     EteeloButton.primary(
                       label: l10n.photoTake,

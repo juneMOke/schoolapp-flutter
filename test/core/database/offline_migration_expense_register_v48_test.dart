@@ -54,6 +54,9 @@ void main() {
     expect(await hasTable('expenses'), isFalse);
 
     await migrateFrom(47);
+    // Le DAO vivant écrit aussi les colonnes des paliers suivants : une vraie
+    // base ne s'arrête jamais en v48, on la monte donc jusqu'en haut.
+    await migrateTenantDatabase(db, 51);
 
     final types = ExpenseTypeDao(db);
     await types.replaceForSchool([

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_error_spot.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_phone_input.dart';
 
 /// Le téléphone de la fiche : [EteeloPhoneInput], dont le contrôleur porte la
@@ -42,12 +43,15 @@ class _StaffPhoneFieldState extends State<StaffPhoneField> {
   }
 
   @override
-  Widget build(BuildContext context) => EteeloPhoneInput(
-    controller: _controller,
-    label: widget.label,
-    required: !widget.readOnly,
-    readOnly: widget.readOnly,
-    errorText: widget.errorText,
-    onChanged: widget.onChanged,
+  Widget build(BuildContext context) => StaffErrorSpot(
+    wrong: widget.errorText != null,
+    child: EteeloPhoneInput(
+      controller: _controller,
+      label: widget.label,
+      required: !widget.readOnly,
+      readOnly: widget.readOnly,
+      errorText: widget.errorText,
+      onChanged: widget.onChanged,
+    ),
   );
 }

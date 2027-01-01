@@ -2,6 +2,7 @@ import 'package:school_app_flutter/features/class_journal/domain/entities/journa
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_fields.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_line.dart';
 import 'package:school_app_flutter/features/course_programme/domain/entities/chapitre.dart';
+import 'package:school_app_flutter/features/class_journal/domain/entities/journal_day_sources.dart';
 
 /// Ce que le journal reprend du programme : il n'invente pas le contenu
 /// pédagogique, il le recopie du chapitre — librement ajustable ensuite.
@@ -9,8 +10,12 @@ abstract final class JournalPrefill {
   /// [current] avec objectif, contenu, stratégie et ressources repris de
   /// [chapitre] (ressources chargées). La C.B, l'évaluation et l'observation
   /// ne viennent pas du chapitre : elles restent celles de [current].
+  ///
+  /// Avec une [lesson], le contenu est la sienne, et son objectif passe avant
+  /// ceux du chapitre.
   static JournalFields fromChapitre(
     Chapitre chapitre, {
+    JournalLessonRef? lesson,
     JournalFields current = JournalFields.empty,
   }) {
     final objectifs = chapitre.objectifs;
@@ -19,12 +24,20 @@ abstract final class JournalPrefill {
         .followedBy(objectifs)
         .firstOrNull;
     return current.copyWith(
-      objectif: objectif?.texte ?? '',
-      contenu: chapitre.titre,
-      strategie: chapitre.strategies.join(', '),
-      ressources: chapitre.ressources.map((r) => r.nom).join(' ; '),
+      objectif: _fit(lesson?.goal ?? objectif?.texte ?? ''),
+      contenu: _fit(lesson == null ? chapitre.titre : plain(lesson.title)),
+      strategie: _fit(chapitre.strategies.join(', ')),
+      ressources: _fit(chapitre.ressources.map((r) => r.nom).join(' ; ')),
     );
   }
+
+  /// Une fraction s'écrit `[[1/2]]` dans une leçon, « 1/2 » dans le journal.
+  static String plain(String text) =>
+      text.replaceAll('[[', '').replaceAll(']]', '');
+
+  static String _fit(String text) => text.length <= JournalFields.maxLength
+      ? text
+      : text.substring(0, JournalFields.maxLength);
 
   /// La C.B à proposer sur une séance vierge : la dernière saisie pour ce
   /// cours (date, puis rang du créneau), vide s'il n'y en a pas.

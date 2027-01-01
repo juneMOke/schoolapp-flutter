@@ -9,6 +9,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_cell.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_bloc.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_state.dart';
+import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_save_cubit.dart';
 
 /// Le mouvement autour d'une case de la saisie par cours (§4.7) : elle
 /// tremble une fois quand la note passe hors barème, et une coche verte
@@ -62,6 +63,43 @@ class _CoteCourseCellState extends State<CoteCourseCell> {
     });
   }
 
+  /// La roue pendant l'envoi, la coche qui surgit, ou le nuage barré d'une
+  /// note qui attend le réseau (M4, Q4).
+  Widget _badge({required bool pending, required CoteSaveStatus status}) {
+    if (pending && status is CoteSaving) {
+      return const _Badge(
+        child: ResultsSpin(
+          child: Icon(
+            Icons.sync_rounded,
+            size: AppDimensions.coteSavedCheck,
+            color: AppColors.bleuArdoise,
+          ),
+        ),
+      );
+    }
+    if (_saved) {
+      return const ResultsPop(
+        child: _Badge(
+          child: Icon(
+            Icons.check_circle_rounded,
+            size: AppDimensions.coteSavedCheck,
+            color: AppColors.vertSavane,
+          ),
+        ),
+      );
+    }
+    if (pending && (status is CoteSaveOffline || status is CoteSaveFailed)) {
+      return const _Badge(
+        child: Icon(
+          Icons.cloud_off_outlined,
+          size: AppDimensions.coteSavedCheck,
+          color: AppColors.warningInk,
+        ),
+      );
+    }
+    return const SizedBox.shrink();
+  }
+
   @override
   Widget build(BuildContext context) =>
       BlocListener<CoteSaisieBloc, CoteSaisieState>(
@@ -77,28 +115,41 @@ class _CoteCourseCellState extends State<CoteCourseCell> {
             clipBehavior: Clip.none,
             children: [
               ResultsShake(trigger: _shakes, child: widget.child),
-              if (_saved)
-                const PositionedDirectional(
-                  top: -AppDimensions.coteSavedCheckOffset,
-                  end: -AppDimensions.coteSavedCheckOffset,
-                  child: ExcludeSemantics(
-                    child: ResultsPop(
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          color: AppColors.surfaceRaised,
-                          shape: BoxShape.circle,
+              PositionedDirectional(
+                top: -AppDimensions.coteSavedCheckOffset,
+                end: -AppDimensions.coteSavedCheckOffset,
+                child: ExcludeSemantics(
+                  child: BlocSelector<CoteSaisieBloc, CoteSaisieState, bool>(
+                    selector: (state) {
+                      final cell = _cell(state);
+                      return cell != null && cell.hasDraft && !cell.isRejected;
+                    },
+                    builder: (context, pending) =>
+                        BlocBuilder<CoteSaveCubit, CoteSaveStatus>(
+                          builder: (context, status) =>
+                              _badge(pending: pending, status: status),
                         ),
-                        child: Icon(
-                          Icons.check_circle_rounded,
-                          size: AppDimensions.coteSavedCheck,
-                          color: AppColors.vertSavane,
-                        ),
-                      ),
-                    ),
                   ),
                 ),
+              ),
             ],
           ),
         ),
       );
+}
+
+/// Le disque blanc derrière l'icône, posé sur le coin de la case.
+class _Badge extends StatelessWidget {
+  final Widget child;
+
+  const _Badge({required this.child});
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: const BoxDecoration(
+      color: AppColors.surfaceRaised,
+      shape: BoxShape.circle,
+    ),
+    child: child,
+  );
 }

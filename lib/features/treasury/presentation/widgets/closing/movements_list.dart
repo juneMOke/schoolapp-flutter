@@ -140,6 +140,23 @@ class _MovementsListState extends State<MovementsList> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            // La recherche d'abord, puis l'en-tête et ses lignes (spec D).
+            if (searchable)
+              Padding(
+                padding: const EdgeInsets.all(AppSpacing.sm),
+                child: EteeloTextInput(
+                  controller: _query,
+                  label: _inflows
+                      ? l10n.treasuryMovesSearchIn
+                      : l10n.treasuryMovesSearchOut,
+                  hideLabel: true,
+                  placeholder: _inflows
+                      ? l10n.treasuryMovesSearchIn
+                      : l10n.treasuryMovesSearchOut,
+                  capitalization: EteeloTextCapitalization.none,
+                  onChanged: (_) => setState(() {}),
+                ),
+              ),
             // En-tête : HEURE · ENTRÉE (ou SORTIE) · MONTANT, au ton du sens.
             Container(
               color: tone.soft,
@@ -207,22 +224,6 @@ class _MovementsListState extends State<MovementsList> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  if (searchable) ...[
-                    const SizedBox(height: AppSpacing.sm),
-                    EteeloTextInput(
-                      controller: _query,
-                      label: _inflows
-                          ? l10n.treasuryMovesSearchIn
-                          : l10n.treasuryMovesSearchOut,
-                      hideLabel: true,
-                      placeholder: _inflows
-                          ? l10n.treasuryMovesSearchIn
-                          : l10n.treasuryMovesSearchOut,
-                      capitalization: EteeloTextCapitalization.none,
-                      onChanged: (_) => setState(() {}),
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
-                  ],
                   if (filtered.isEmpty)
                     Text(
                       l10n.treasuryMovesNoResult(_query.text.trim()),

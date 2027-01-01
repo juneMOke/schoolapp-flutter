@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:printing/printing.dart';
 import 'package:school_app_flutter/core/components/dialogs/dialog_height.dart';
 import 'package:school_app_flutter/core/components/documents/eteelo_document_viewer.dart';
-import 'package:school_app_flutter/core/components/skeletons/eteelo_skeleton.dart';
+import 'package:school_app_flutter/core/components/documents/reader/reader_window.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
@@ -14,10 +14,8 @@ import 'package:school_app_flutter/features/auth/presentation/bloc/auth_event.da
 import 'package:school_app_flutter/features/documents/domain/entities/editique_document.dart';
 import 'package:school_app_flutter/features/documents/domain/entities/editique_document_type.dart';
 import 'package:school_app_flutter/features/documents/presentation/bloc/editique_document_bloc.dart';
-import 'package:school_app_flutter/features/documents/presentation/bloc/editique_error_type.dart';
-import 'package:school_app_flutter/features/documents/presentation/helpers/document_edition_label.dart';
-import 'package:school_app_flutter/features/documents/presentation/widgets/editique_document_preview.dart';
-import 'package:school_app_flutter/features/documents/presentation/widgets/states/editique_results_error_state.dart';
+import 'package:school_app_flutter/features/documents/presentation/widgets/editique_document_body.dart';
+import 'package:school_app_flutter/features/documents/presentation/widgets/editique_document_reader.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Ouvre la visionneuse sur l'attestation d'inscription (AI) d'un dossier.
@@ -104,6 +102,7 @@ Future<void> showEditiquePaymentReceiptDialog(
   String? academicYearId,
   EditiqueDocumentBloc? bloc,
   bool dispatchOnOpen = true,
+  bool reader = false,
 }) {
   return _showEditiqueDocumentDialog(
     context,
@@ -115,6 +114,7 @@ Future<void> showEditiquePaymentReceiptDialog(
     ),
     bloc: bloc,
     dispatchOnOpen: dispatchOnOpen,
+    reader: reader,
   );
 }
 
@@ -154,6 +154,7 @@ Future<void> showEditiqueAccountStatementDialog(
   required String academicYearId,
   EditiqueDocumentBloc? bloc,
   bool dispatchOnOpen = true,
+  bool reader = false,
 }) {
   return _showEditiqueDocumentDialog(
     context,
@@ -164,6 +165,7 @@ Future<void> showEditiqueAccountStatementDialog(
     ),
     bloc: bloc,
     dispatchOnOpen: dispatchOnOpen,
+    reader: reader,
   );
 }
 
@@ -185,6 +187,7 @@ Future<void> showEditiqueRestitutionDialog(
   String? academicYearId,
   EditiqueDocumentBloc? bloc,
   bool dispatchOnOpen = true,
+  bool reader = false,
 }) {
   return _showEditiqueDocumentDialog(
     context,
@@ -198,6 +201,7 @@ Future<void> showEditiqueRestitutionDialog(
     ),
     bloc: bloc,
     dispatchOnOpen: dispatchOnOpen,
+    reader: reader,
   );
 }
 
@@ -261,39 +265,58 @@ Future<void> showEditiqueReissueDialog(
 /// C'est aussi ce qu'attend l'utilisateur, une pièce à lire n'ayant rien à
 /// saisir. Et cela n'enlève rien à personne : le champ qui avait le focus le
 /// reprend d'un tap, là où une pièce illisible ne se rattrape pas.
+///
+/// [reader] : le lecteur commun des Finances (`DocumentReader`) à la place de
+/// la modale ; le régime du BLoC et la règle de reprise ne changent pas.
 Future<void> _showEditiqueDocumentDialog(
   BuildContext context, {
   required String title,
   required EditiqueDocumentEvent request,
   EditiqueDocumentBloc? bloc,
   bool dispatchOnOpen = true,
+  bool reader = false,
 }) {
   FocusManager.instance.primaryFocus?.unfocus();
-  return showDialog<void>(
-    context: context,
-    barrierDismissible: true,
-    builder: (dialogContext) => _EditiqueDocumentBlocScope(
+  Widget build(BuildContext dialogContext) {
+    // Rejoue le MÊME événement. N'est atteignable que si `state.canRetry`
+    // l'autorise : sur une pièce horodatée, seule une panne réseau — donc
+    // une requête jamais partie — ouvre cette porte.
+    void retry(BuildContext blocContext) =>
+        blocContext.read<EditiqueDocumentBloc>().add(request);
+    // Fermer la visionneuse AVANT de déconnecter : sans quoi la route de
+    // dialogue resterait empilée au-dessus de la redirection vers l'écran
+    // de connexion. `AuthBloc` vit au-dessus du routeur, il est donc lu
+    // depuis le contexte appelant et non depuis la modale.
+    void reconnect() {
+      Navigator.of(dialogContext).maybePop();
+      context.read<AuthBloc>().add(const AuthLogoutRequested());
+    }
+
+    return _EditiqueDocumentBlocScope(
       bloc: bloc,
       request: request,
       dispatchOnOpen: dispatchOnOpen,
-      child: EditiqueDocumentDialogView(
-        title: title,
-        // Rejoue le MÊME événement. N'est atteignable que si `state.canRetry`
-        // l'autorise : sur une pièce horodatée, seule une panne réseau — donc
-        // une requête jamais partie — ouvre cette porte.
-        onRetry: (blocContext) =>
-            blocContext.read<EditiqueDocumentBloc>().add(request),
-        // Fermer la visionneuse AVANT de déconnecter : sans quoi la route de
-        // dialogue resterait empilée au-dessus de la redirection vers l'écran
-        // de connexion. `AuthBloc` vit au-dessus du routeur, il est donc lu
-        // depuis le contexte appelant et non depuis la modale.
-        onReconnect: () {
-          Navigator.of(dialogContext).maybePop();
-          context.read<AuthBloc>().add(const AuthLogoutRequested());
-        },
-      ),
-    ),
-  );
+      child: reader
+          ? EditiqueDocumentReader(
+              title: title,
+              onRetry: retry,
+              onReconnect: reconnect,
+            )
+          : EditiqueDocumentDialogView(
+              title: title,
+              onRetry: retry,
+              onReconnect: reconnect,
+            ),
+    );
+  }
+
+  return reader
+      ? showReaderWindow(context, build)
+      : showDialog<void>(
+          context: context,
+          barrierDismissible: true,
+          builder: build,
+        );
 }
 
 /// Fournit le BLoC de la visionneuse selon le régime de propriété (cf.
@@ -453,22 +476,12 @@ class EditiqueDocumentDialogView extends StatelessWidget {
               children: [
                 _Header(
                   title: title,
-                  // Le numéro seul ne désigne plus une pièce : une pièce
-                  // réémise le garde, en édition suivante.
-                  subtitle: document?.documentNumber == null
-                      ? null
-                      : withDocumentEdition(
-                          l10n,
-                          l10n.editiqueViewerDocumentNumberLabel(
-                            document!.documentNumber!,
-                          ),
-                          document.edition,
-                        ),
+                  subtitle: editiqueDocumentSubtitle(l10n, document),
                   onClose: () => _close(context),
                 ),
                 const Divider(height: 1, color: AppColors.border),
                 Flexible(
-                  child: _Body(
+                  child: EditiqueDocumentBody(
                     state: state,
                     onRetry: onRetry,
                     onReconnect: onReconnect,
@@ -492,83 +505,6 @@ class EditiqueDocumentDialogView extends StatelessWidget {
             );
           },
         ),
-      ),
-    );
-  }
-}
-
-class _Body extends StatelessWidget {
-  final EditiqueDocumentState state;
-  final void Function(BuildContext blocContext) onRetry;
-  final VoidCallback? onReconnect;
-
-  const _Body({required this.state, required this.onRetry, this.onReconnect});
-
-  @override
-  Widget build(BuildContext context) {
-    switch (state.status) {
-      case EditiqueDocumentStatus.initial:
-      case EditiqueDocumentStatus.loading:
-        return const _LoadingBody();
-      case EditiqueDocumentStatus.failure:
-        return SingleChildScrollView(
-          padding: const EdgeInsets.all(AppDimensions.spacingM),
-          child: EditiqueResultsErrorState(
-            type: state.errorType ?? EditiqueErrorType.server,
-            canRetry: state.canRetry,
-            onRetry: () => onRetry(context),
-            onReconnect: onReconnect,
-            serverDetail: state.serverDetail,
-          ),
-        );
-      case EditiqueDocumentStatus.success:
-        return EditiqueDocumentPreview(document: state.document!);
-    }
-  }
-}
-
-/// Gabarit de page pendant que le serveur produit la pièce.
-///
-/// Le rendu serveur précède le premier octet de la réponse : cette attente est
-/// réellement perceptible, elle mérite une explication et non un simple
-/// tourniquet.
-class _LoadingBody extends StatelessWidget {
-  const _LoadingBody();
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-
-    return Padding(
-      padding: const EdgeInsets.all(AppDimensions.spacingM),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            l10n.editiqueViewerLoadingTitle,
-            style: AppTextStyles.bodyStrong.copyWith(
-              color: AppColors.textPrimary,
-            ),
-          ),
-          const SizedBox(height: AppDimensions.spacingXS),
-          Text(
-            l10n.editiqueViewerLoadingMessage,
-            style: AppTextStyles.caption.copyWith(color: AppColors.textMuted),
-          ),
-          const SizedBox(height: AppDimensions.spacingM),
-          // `Flexible` et non une hauteur sèche : la modale est déjà plafonnée
-          // à 88 % de la hauteur d'écran, et l'en-tête comme le pied prennent
-          // leur part. Sur une tablette paysage barres système comprises, il
-          // restait moins que la hauteur du gabarit et la colonne débordait.
-          // En contrainte lâche, le gabarit prend la hauteur souhaitée quand
-          // elle tient, et se réduit sinon.
-          const Flexible(
-            child: EteeloSkeletonBox(
-              height: AppDimensions.documentViewerSkeletonHeight,
-            ),
-          ),
-        ],
       ),
     );
   }

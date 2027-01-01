@@ -82,6 +82,71 @@ class _ParentSearchDialogState extends State<_ParentSearchDialog> {
         ? AppDimensions.spacingM
         : AppDimensions.spacingL;
 
+    // Q13 (assistant v2) : sous 760, la recherche prend tout l'écran.
+    final fullscreen = size.width < AppBreakpoints.formDialogFullscreenMax;
+    final body = EteeloDialogBody(
+      // Seul l'en-tête reste ancré — titre et croix de fermeture ne
+      // doivent jamais fuir vers le haut. Il pèse 86 dp ; sous ce seuil
+      // (paysage clavier ouvert, ~63 dp offerts) il déborderait à lui
+      // tout seul, et rejoint donc le défilement comme le reste.
+      minPinnedHeight: 160,
+      header: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          EteeloDialogDarkHeader(
+            eyebrow: l10n.guardianSearchDialogEyebrow,
+            title: l10n.guardianSearchDialogTitle,
+            onClose: () => Navigator.of(context).pop(),
+          ),
+          const EteeloDialogGoldDivider(),
+        ],
+      ),
+      // Les critères DÉFILENT avec les résultats.
+      //
+      // Ils restaient figés au-dessus tant qu'ils tenaient en quatre
+      // champs nus. Depuis la bascule de mode, l'aide contextuelle et les
+      // champs requis, le bloc figé pèserait 494 dp (86 d'en-tête + 373
+      // de formulaire en mode identité + marges) et il faudrait 726 dp de
+      // hauteur offerte pour garder aux résultats leur place minimale —
+      // quand la cible, une tablette 10" en paysage, n'en offre que 680.
+      // Le figer reviendrait donc à écraser les résultats partout, et à
+      // garder pour rien la bascule qui avait rendu le champ intapable
+      // (défaut H-1).
+      bodyPadding: const EdgeInsets.all(AppDimensions.spacingL),
+      footer: const [],
+      body: SearchToResultsShortcut(
+        anchor: _results,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // Seul l'état de chargement compte ici : `buildWhen` évite de
+            // reconstruire le formulaire (et sa saisie en cours) à chaque
+            // arrivée de résultats.
+            BlocBuilder<ParentSearchBloc, ParentSearchState>(
+              buildWhen: (prev, curr) =>
+                  (prev is ParentSearchLoading) !=
+                  (curr is ParentSearchLoading),
+              builder: (context, state) => ParentSearchForm(
+                onSearch: _search,
+                isSearching: state is ParentSearchLoading,
+              ),
+            ),
+            const SizedBox(height: AppDimensions.spacingL),
+            const Divider(height: 1, color: AppColors.border),
+            const SizedBox(height: AppDimensions.spacingL),
+            ArrowNavigableResults(anchor: _results, child: _buildResults(l10n)),
+          ],
+        ),
+      ),
+    );
+    if (fullscreen) {
+      return Dialog.fullscreen(
+        backgroundColor: AppColors.surfaceRaised,
+        child: body,
+      );
+    }
     return Dialog(
       backgroundColor: AppColors.surfaceRaised,
       surfaceTintColor: Colors.transparent,
@@ -93,66 +158,7 @@ class _ParentSearchDialogState extends State<_ParentSearchDialog> {
           maxWidth: AppDimensions.guardianSearchModalMaxWidth,
           maxHeight: size.height * AppDimensions.dialogMaxHeightRatio,
         ),
-        child: EteeloDialogBody(
-          // Seul l'en-tête reste ancré — titre et croix de fermeture ne
-          // doivent jamais fuir vers le haut. Il pèse 86 dp ; sous ce seuil
-          // (paysage clavier ouvert, ~63 dp offerts) il déborderait à lui
-          // tout seul, et rejoint donc le défilement comme le reste.
-          minPinnedHeight: 160,
-          header: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              EteeloDialogDarkHeader(
-                eyebrow: l10n.guardianSearchDialogEyebrow,
-                title: l10n.guardianSearchDialogTitle,
-                onClose: () => Navigator.of(context).pop(),
-              ),
-              const EteeloDialogGoldDivider(),
-            ],
-          ),
-          // Les critères DÉFILENT avec les résultats.
-          //
-          // Ils restaient figés au-dessus tant qu'ils tenaient en quatre
-          // champs nus. Depuis la bascule de mode, l'aide contextuelle et les
-          // champs requis, le bloc figé pèserait 494 dp (86 d'en-tête + 373
-          // de formulaire en mode identité + marges) et il faudrait 726 dp de
-          // hauteur offerte pour garder aux résultats leur place minimale —
-          // quand la cible, une tablette 10" en paysage, n'en offre que 680.
-          // Le figer reviendrait donc à écraser les résultats partout, et à
-          // garder pour rien la bascule qui avait rendu le champ intapable
-          // (défaut H-1).
-          bodyPadding: const EdgeInsets.all(AppDimensions.spacingL),
-          footer: const [],
-          body: SearchToResultsShortcut(
-            anchor: _results,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                // Seul l'état de chargement compte ici : `buildWhen` évite de
-                // reconstruire le formulaire (et sa saisie en cours) à chaque
-                // arrivée de résultats.
-                BlocBuilder<ParentSearchBloc, ParentSearchState>(
-                  buildWhen: (prev, curr) =>
-                      (prev is ParentSearchLoading) !=
-                      (curr is ParentSearchLoading),
-                  builder: (context, state) => ParentSearchForm(
-                    onSearch: _search,
-                    isSearching: state is ParentSearchLoading,
-                  ),
-                ),
-                const SizedBox(height: AppDimensions.spacingL),
-                const Divider(height: 1, color: AppColors.border),
-                const SizedBox(height: AppDimensions.spacingL),
-                ArrowNavigableResults(
-                  anchor: _results,
-                  child: _buildResults(l10n),
-                ),
-              ],
-            ),
-          ),
-        ),
+        child: body,
       ),
     );
   }

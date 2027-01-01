@@ -26,6 +26,13 @@ class StudentChargeLocalModel {
   final int? syncedAt;
   final int updatedAt;
 
+  /// Finances v2 (v207) : le frais, le rang de l'échéance, leur nombre, et la
+  /// dernière révision rétroactive du barème.
+  final String? feeItemId;
+  final int? installmentRank;
+  final int? installmentCount;
+  final String? revisedAt;
+
   const StudentChargeLocalModel({
     required this.id,
     required this.studentId,
@@ -45,6 +52,10 @@ class StudentChargeLocalModel {
     this.syncStatus = 'SYNCED',
     this.syncedAt,
     this.updatedAt = 0,
+    this.feeItemId,
+    this.installmentRank,
+    this.installmentCount,
+    this.revisedAt,
   });
 
   Map<String, Object?> toMap() => {
@@ -66,6 +77,10 @@ class StudentChargeLocalModel {
     'sync_status': syncStatus,
     'synced_at': syncedAt,
     'updated_at': updatedAt,
+    'fee_item_id': feeItemId,
+    'installment_rank': installmentRank,
+    'installment_count': installmentCount,
+    'revised_at': revisedAt,
   };
 
   factory StudentChargeLocalModel.fromMap(Map<String, Object?> m) =>
@@ -88,6 +103,10 @@ class StudentChargeLocalModel {
         syncStatus: (m['sync_status'] as String?) ?? 'SYNCED',
         syncedAt: m['synced_at'] as int?,
         updatedAt: (m['updated_at'] as int?) ?? 0,
+        feeItemId: m['fee_item_id'] as String?,
+        installmentRank: m['installment_rank'] as int?,
+        installmentCount: m['installment_count'] as int?,
+        revisedAt: m['revised_at'] as String?,
       );
 
   /// [paidPending] = Σ des allocations de ce poste non encore remontées,

@@ -37,8 +37,8 @@ const _cyclePalette = <Color>[
   AppColors.enrollmentStatsCyclePrimaire,
   AppColors.enrollmentStatsCycleSecondaire,
   AppColors.enrollmentStatsCycleMaternelle,
-  AppColors.vertSavane,
-  AppColors.insOcre,
+  AppColors.info,
+  AppColors.terreCuite,
   AppColors.enrollmentStatsInProgress,
 ];
 

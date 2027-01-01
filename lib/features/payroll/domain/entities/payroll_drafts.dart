@@ -45,6 +45,9 @@ class PayrollDisbursementDraft {
   final String? bankAccount;
   final bool signedRegister;
 
+  /// Le lot, posé par le versement en lot ; jamais en espèces.
+  final String? batchId;
+
   /// Le net figé de la ligne : le dépôt revérifie que ce versement, ajouté à
   /// ceux déjà posés, ne le dépasse pas. `null` = pas de garde (tests).
   final int? netInCents;
@@ -62,6 +65,7 @@ class PayrollDisbursementDraft {
     this.bankName,
     this.bankAccount,
     this.signedRegister = false,
+    this.batchId,
   });
 
   /// Le même mode et la même preuve, pour un autre salaire : un versement
@@ -84,5 +88,6 @@ class PayrollDisbursementDraft {
     bankName: bankName,
     bankAccount: bankAccount,
     signedRegister: signedRegister,
+    batchId: batchId,
   );
 }

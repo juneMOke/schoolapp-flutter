@@ -68,7 +68,6 @@ const _labels = TicketLabels(
   tillPhoneLabel: 'Tél. caisse :',
   studentLabel: 'Élève :',
   matriculationLabel: 'Matricule :',
-  annualMatriculationLabel: 'Mat. annuel :',
   classroomLabel: 'Classe :',
   amountReceivedLabel: 'Montant reçu',
   rateLabel: 'Taux',
@@ -1102,6 +1101,138 @@ void main() {
   /// Avant, deux versements sur deux tranches d'un même minerval sortaient du
   /// même ticket, mot pour mot : la répartition n'imprimait que le libellé gelé,
   /// identique d'une tranche à l'autre quand l'école les nomme pareil.
+  group('chaque frais porte le nom donné par l\'école', () {
+    Future<void> fee(String id, String name, {String code = 'TUITION'}) =>
+        db.insert('ref_fee_items', {
+          'id': id,
+          'academic_year_id': 'y-1',
+          'name': name,
+          'fee_code': code,
+          'currency': 'CDF',
+        });
+
+    Future<void> tariff(String id, String feeItemId) =>
+        db.insert('ref_fee_tariffs', {
+          'id': id,
+          'fee_code': 'TUITION',
+          'label': 'Minerval - 1/3',
+          'amount_in_cents': 400000,
+          'currency': 'CDF',
+          'fee_item_id': feeItemId,
+        });
+
+    Future<void> charge(String id, {String? feeItemId, String? tariffId}) =>
+        db.insert('student_charges', {
+          'id': id,
+          'student_id': 's-1',
+          'academic_year_id': 'y-1',
+          'fee_tariff_id': tariffId,
+          'fee_code': 'TUITION',
+          'label': 'Minerval - 1/3',
+          'expected_amount_in_cents': 400000,
+          'currency': 'CDF',
+          'fee_item_id': feeItemId,
+        });
+
+    /// L'école a un titre de nature : le nom du frais doit passer devant.
+    Future<void> natureTitle() async {
+      await db.insert('ref_school', {'id': 'school-1', 'name': 'École'});
+      await db.insert('ref_fee_code_sections', {
+        'school_id': 'school-1',
+        'code': 'TUITION',
+        'label': 'Minerval',
+      });
+    }
+
+    Future<TicketReceiptModel> build(List<LocalStudentCharge> charges) async {
+      when(
+        () => finance.getCharges('s-1'),
+      ).thenAnswer((_) async => Right(charges));
+      return (await repository.buildForPayment(
+        paymentId: 'p-1',
+        labels: _labels,
+      )).getOrElse(() => throw StateError('échec'));
+    }
+
+    test('le nom du frais passe devant le titre de la nature', () async {
+      await seedPayment();
+      await natureTitle();
+      await fee('f-1', 'Frais de scolarité');
+      await charge('c-1', feeItemId: 'f-1');
+      await db.update('payment_allocations', {'student_charge_id': 'c-1'});
+
+      final model = await build([_charge(expected: 400000, paid: 150000)]);
+
+      expect(model.allocations.single.label, 'Frais de scolarité');
+      expect(model.remainingByCharge.single.label, 'Frais de scolarité');
+      expect(model.remainingByCharge.single.amountInCents, 250000);
+    });
+
+    test('créance sans frais : il se retrouve par le tarif', () async {
+      await seedPayment();
+      await fee('f-1', 'Frais de scolarité');
+      await tariff('t-1', 'f-1');
+      await charge('c-1', tariffId: 't-1');
+      await db.update('payment_allocations', {'fee_tariff_id': 't-1'});
+
+      final model = await build([_charge(expected: 400000, paid: 150000)]);
+
+      expect(model.allocations.single.label, 'Frais de scolarité');
+      expect(model.remainingByCharge.single.label, 'Frais de scolarité');
+    });
+
+    test('deux frais d\'une même nature font deux lignes', () async {
+      await seedPayment();
+      await fee('f-1', 'Frais de scolarité');
+      await fee('f-2', 'Étude du soir');
+      await fee('f-3', 'Cours de vacances');
+      for (final n in ['1', '2', '3']) {
+        await charge('c-$n', feeItemId: 'f-$n');
+      }
+      await db.update('payment_allocations', {'student_charge_id': 'c-1'});
+      await addAllocation(
+        id: 'a-2',
+        feeCode: 'TUITION',
+        label: 'Minerval',
+        amount: 10000,
+      );
+      await db.update(
+        'payment_allocations',
+        {'student_charge_id': 'c-2'},
+        where: 'id = ?',
+        whereArgs: ['a-2'],
+      );
+
+      final model = await build([
+        _charge(id: 'c-1', expected: 400000, paid: 150000),
+        _charge(id: 'c-2', expected: 60000, paid: 10000),
+        // Même nature, mais pas réglé par ce versement : absent du solde.
+        _charge(id: 'c-3', expected: 90000, paid: 0),
+      ]);
+
+      expect(
+        [for (final l in model.allocations) (l.label, l.amountInCents)],
+        [('Frais de scolarité', 150000), ('Étude du soir', 10000)],
+      );
+      expect(
+        [for (final l in model.remainingByCharge) (l.label, l.amountInCents)],
+        [('Frais de scolarité', 250000), ('Étude du soir', 50000)],
+      );
+    });
+
+    test('frais inconnu de la tablette : le titre de la nature', () async {
+      await seedPayment();
+      await natureTitle();
+      await charge('c-1', feeItemId: 'f-absent');
+      await db.update('payment_allocations', {'student_charge_id': 'c-1'});
+
+      final model = await build([_charge(expected: 400000, paid: 150000)]);
+
+      expect(model.allocations.single.label, 'Minerval');
+      expect(model.remainingByCharge.single.label, 'Minerval');
+    });
+  });
+
   group('la répartition regroupe par nature', () {
     /// ⚠️ **La régression que le libellé par nature a introduite.** Le code de
     /// tranche `(OM1)` était ce qui distinguait deux imputations d'un même
@@ -1619,7 +1750,7 @@ void main() {
       );
       return built.fold(
         (f) => throw StateError('$f'),
-        (m) => m.annualMatriculationNumber,
+        (m) => m.matriculationNumber,
       );
     }
 
@@ -1660,7 +1791,7 @@ void main() {
       expect(await lu(), await lu());
     });
 
-    test('année inconnue sur le versement : aucun matricule annuel', () async {
+    test('année inconnue sur le versement : le classique', () async {
       await seedPayment();
       await seedInscription();
       await db.update(
@@ -1670,25 +1801,17 @@ void main() {
         whereArgs: ['p-1'],
       );
 
-      expect(await lu(), isNull);
+      expect(await lu(), 'MAT-0042');
     });
 
-    test('aucune inscription : le gabarit tait la ligne', () async {
+    test('niveau hors catalogue : le classique', () async {
       await seedPayment();
+      await seedInscription(annual: null);
 
-      final built = await repository.buildForPayment(
-        paymentId: 'p-1',
-        labels: _labels,
-      );
-      final lines = built.fold(
-        (f) => throw StateError('$f'),
-        (m) => TicketTextLayout.render(m),
-      );
-
-      expect(lines.any((l) => l.contains('Mat. annuel')), isFalse);
+      expect(await lu(), 'MAT-0042');
     });
 
-    test('le papier le porte sous le matricule classique', () async {
+    test('le papier ne porte que celui de l’année', () async {
       await seedPayment();
       await seedInscription();
 
@@ -1701,12 +1824,11 @@ void main() {
         (m) => TicketTextLayout.render(m),
       );
 
-      final classique = lines.indexWhere((l) => l.startsWith('Matricule :'));
-      final annuel = lines.indexWhere((l) => l.startsWith('Mat. annuel :'));
-
-      expect(classique, isNonNegative);
-      expect(annuel, classique + 1);
-      expect(lines[annuel], contains('CF-P4-000018'));
+      expect(
+        lines.where((l) => l.startsWith('Matricule :')).single,
+        contains('CF-P4-000018'),
+      );
+      expect(lines.any((l) => l.contains('MAT-0042')), isFalse);
     });
   });
 

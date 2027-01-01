@@ -19,6 +19,11 @@ import 'package:school_app_flutter/core/money/money_bag.dart';
 /// transaction : le reste à payer se COMPOSE à la lecture, aucun solde stocké
 /// n'est incrémenté (FRONT §5/§8).
 class FinanceLedgerReadDao {
+  /// Le code d'une ligne de grille, tu quand elle est retirée : le serveur la
+  /// renomme alors d'un code technique (`A_…`) qui ne dit rien à personne.
+  static const String _liveCode =
+      'CASE WHEN t.archived = 1 THEN NULL ELSE t.code END';
+
   final Database _db;
 
   const FinanceLedgerReadDao(this._db);
@@ -73,7 +78,7 @@ class FinanceLedgerReadDao {
       // versement synchronisé tant que son annulation n'est pas redescendue.
       '''
       SELECT sc.*,
-             t.code AS t_fee_tariff_code,
+             $_liveCode AS t_fee_tariff_code,
              ${PaymentInForceSql.pendingPaidForCharge('sc')} AS paid_pending
       FROM student_charges sc
       LEFT JOIN ref_fee_tariffs t ON t.id = sc.fee_tariff_id
@@ -131,7 +136,7 @@ class FinanceLedgerReadDao {
       final placeholders = List.filled(batch.length, '?').join(', ');
       final rows = await _db.rawQuery(
         'SELECT id, payment_id, status, reason_code, reason, '
-        'replacement_payment_id, sync_error_code '
+        'replacement_payment_id, sync_error_code, created_at '
         'FROM payment_corrections '
         'WHERE payment_id IN ($placeholders) '
         'ORDER BY created_at DESC, id DESC',
@@ -147,6 +152,7 @@ class FinanceLedgerReadDao {
             reason: r['reason'] as String?,
             replacementPaymentId: r['replacement_payment_id'] as String?,
             errorCode: r['sync_error_code'] as String?,
+            createdAt: r['created_at'] as int?,
           ),
         );
       }
@@ -224,7 +230,8 @@ class FinanceLedgerReadDao {
   /// les lignes n'ont d'ordre que celui qu'on leur donne.
   ///
   /// **Sans les lignes de transfert** d'une correction de niveau
-  /// (`level_correction_id`) : elles déplacent après coup l'argent d'une
+  /// (`level_correction_id`) ni de report d'une révision du barème
+  /// (`revision_id`, `refund_due_id`) : elles déplacent après coup l'argent d'une
   /// créance à l'autre, s'annulent sur le versement, et n'ont rien à faire
   /// dans la photo de ce que le guichet a reçu. Le détail d'un frais
   /// ([getAllocationsByCharge]) les garde, lui : elles y font le payé.
@@ -234,7 +241,7 @@ class FinanceLedgerReadDao {
     final rows = await _db.rawQuery(
       '''
       SELECT pa.*,
-             t.code              AS t_fee_tariff_code,
+             $_liveCode AS t_fee_tariff_code,
              p.paid_at           AS p_paid_at,
              p.payer_first_name  AS p_payer_first_name,
              p.payer_last_name   AS p_payer_last_name,
@@ -245,6 +252,8 @@ class FinanceLedgerReadDao {
       LEFT JOIN ref_fee_tariffs t ON t.id = pa.fee_tariff_id
       WHERE pa.payment_id = ?
         AND pa.level_correction_id IS NULL
+        AND pa.revision_id IS NULL
+        AND pa.refund_due_id IS NULL
       ORDER BY pa.fee_code ASC,
                (t.code IS NULL) ASC, t.code ASC,
                pa.id ASC
@@ -278,7 +287,7 @@ class FinanceLedgerReadDao {
     final rows = await _db.rawQuery(
       '''
       SELECT pa.*,
-             t.code              AS t_fee_tariff_code,
+             $_liveCode AS t_fee_tariff_code,
              p.paid_at           AS p_paid_at,
              p.payer_first_name  AS p_payer_first_name,
              p.payer_last_name   AS p_payer_last_name,
@@ -309,7 +318,7 @@ class FinanceLedgerReadDao {
   Future<List<LocalFeeTariff>> getTariffsByLevel(String schoolLevelId) async {
     final rows = await _db.query(
       'ref_fee_tariffs',
-      where: 'school_level_id = ?',
+      where: 'school_level_id = ? AND archived = 0',
       whereArgs: [schoolLevelId],
     );
     return rows.map((r) => FeeTariffLocalModel.fromMap(r).toEntity()).toList();
@@ -345,7 +354,9 @@ class FinanceLedgerReadDao {
   Future<List<LocalFeeTariff>> getTariffsForYear(String academicYearId) async {
     final rows = await _db.query(
       'ref_fee_tariffs',
-      where: 'academic_year_id = ? OR academic_year_id IS NULL',
+      where:
+          '(academic_year_id = ? OR academic_year_id IS NULL) '
+          'AND archived = 0',
       whereArgs: [academicYearId],
       orderBy: 'fee_code ASC, code ASC',
     );

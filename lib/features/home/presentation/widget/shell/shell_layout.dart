@@ -24,7 +24,15 @@ import 'package:school_app_flutter/features/home/presentation/widget/top_bar.dar
 /// leurs pulls. Le `Scaffold` a la sienne pour la même raison (et pour que
 /// le retour système referme le tiroir).
 class ShellLayout extends StatefulWidget {
-  const ShellLayout({super.key});
+  /// Le voile du tiroir de navigation, partagé avec le cadre du menu
+  /// latéral des pages hors accueil.
+  static final drawerScrim = AppColors.bleuProfond.withValues(alpha: 0.4);
+
+  /// L'écran d'un test, à la place de celui que choisit le menu.
+  @visibleForTesting
+  final Widget? screen;
+
+  const ShellLayout({super.key, this.screen});
 
   @override
   State<ShellLayout> createState() => _ShellLayoutState();
@@ -36,48 +44,48 @@ class _ShellLayoutState extends State<ShellLayout> {
 
   @override
   Widget build(BuildContext context) {
+    // Lue et non mesurée (`LayoutBuilder`) : déplacer l'écran pendant la mise
+    // en page fait planter toute bulle ou tout menu qu'il tient ouvert.
+    final mode = ShellNavigationMode.forWidth(MediaQuery.sizeOf(context).width);
     return ShellBackHandler(
       scaffoldKey: _scaffoldKey,
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final mode = ShellNavigationMode.forWidth(constraints.maxWidth);
-          return BlocBuilder<NavigationBloc, NavigationState>(
-            buildWhen: (previous, current) =>
-                previous.currentTitle != current.currentTitle ||
-                previous.selectedMenuId != current.selectedMenuId ||
-                previous.selectedSubMenuId != current.selectedSubMenuId,
-            builder: (context, state) {
-              final content = ShellPullToSync(
-                child: ShellContentFrame(
-                  state: state,
-                  isCompact: mode.isDrawer,
-                  child: KeyedSubtree(
-                    key: _screenKey,
-                    child: ShellChrome(
-                      child: ShellScreen(
+      child: BlocBuilder<NavigationBloc, NavigationState>(
+        buildWhen: (previous, current) =>
+            previous.currentTitle != current.currentTitle ||
+            previous.selectedMenuId != current.selectedMenuId ||
+            previous.selectedSubMenuId != current.selectedSubMenuId,
+        builder: (context, state) {
+          final content = ShellPullToSync(
+            child: ShellContentFrame(
+              state: state,
+              isCompact: mode.isDrawer,
+              child: KeyedSubtree(
+                key: _screenKey,
+                child: ShellChrome(
+                  child:
+                      widget.screen ??
+                      ShellScreen(
                         subMenuId: state.selectedSubMenuId,
                         title: state.currentTitle,
                       ),
-                    ),
-                  ),
                 ),
-              );
-              if (mode == ShellNavigationMode.drawer) {
-                return _drawerScaffold(content);
-              }
-              // Raccourcis (aide « ? », Ctrl+B) dès que le menu tient à
-              // l'écran : une fenêtre de navigateur de 900 a un clavier.
-              // En rail, Ctrl+B ouvre le menu complet. Même arbre dans les
-              // deux formes : passer de l'une à l'autre ne remonte pas
-              // l'écran.
-              final rail = mode == ShellNavigationMode.rail;
-              return ShortcutsHelpShortcut(
-                child: SidebarToggleShortcut(
-                  onToggle: rail ? _toggleDrawer : null,
-                  child: _sidebarScaffold(content, rail: rail),
-                ),
-              );
-            },
+              ),
+            ),
+          );
+          if (mode == ShellNavigationMode.drawer) {
+            return _drawerScaffold(content);
+          }
+          // Raccourcis (aide « ? », Ctrl+B) dès que le menu tient à
+          // l'écran : une fenêtre de navigateur de 900 a un clavier.
+          // En rail, Ctrl+B ouvre le menu complet. Même arbre dans les
+          // deux formes : passer de l'une à l'autre ne remonte pas
+          // l'écran.
+          final rail = mode == ShellNavigationMode.rail;
+          return ShortcutsHelpShortcut(
+            child: SidebarToggleShortcut(
+              onToggle: rail ? _toggleDrawer : null,
+              child: _sidebarScaffold(content, rail: rail),
+            ),
           );
         },
       ),
@@ -87,7 +95,7 @@ class _ShellLayoutState extends State<ShellLayout> {
   Widget _drawerScaffold(Widget content) {
     return Scaffold(
       key: _scaffoldKey,
-      drawerScrimColor: _drawerScrim,
+      drawerScrimColor: ShellLayout.drawerScrim,
       appBar: const TopBar(isCompact: true),
       drawer: const ShellDrawer(),
       body: content,
@@ -99,7 +107,7 @@ class _ShellLayoutState extends State<ShellLayout> {
   Widget _sidebarScaffold(Widget content, {required bool rail}) {
     return Scaffold(
       key: _scaffoldKey,
-      drawerScrimColor: _drawerScrim,
+      drawerScrimColor: ShellLayout.drawerScrim,
       drawer: rail ? const ShellDrawer() : null,
       body: Row(
         children: [
@@ -143,6 +151,4 @@ class _ShellLayoutState extends State<ShellLayout> {
     if (scaffold == null) return;
     scaffold.isDrawerOpen ? scaffold.closeDrawer() : scaffold.openDrawer();
   }
-
-  static final _drawerScrim = AppColors.bleuProfond.withValues(alpha: 0.4);
 }

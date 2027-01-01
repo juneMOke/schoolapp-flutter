@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/cards/eteelo_dashed_border.dart';
+import 'package:school_app_flutter/features/schedule/presentation/widgets/schedule_grid_marks.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -22,6 +24,9 @@ class ClassDayRow extends StatelessWidget {
   final AcademicsClassVisual? tone;
   final String? domain;
   final bool compact;
+
+  /// Ce qui ne va pas dans la séance (« Conflit avec 7e B »).
+  final String? alert;
   final bool now;
   final bool dimmed;
   final VoidCallback? onOpen;
@@ -33,6 +38,7 @@ class ClassDayRow extends StatelessWidget {
     required this.tone,
     required this.domain,
     required this.compact,
+    this.alert,
     this.now = false,
     this.dimmed = false,
     this.onOpen,
@@ -96,6 +102,7 @@ class ClassDayRow extends StatelessWidget {
                           tone: tone,
                           domain: domain,
                           compact: compact,
+                          alert: alert,
                           now: now,
                           onOpen: onOpen,
                         ),
@@ -115,17 +122,22 @@ class _Empty extends StatelessWidget {
   const _Empty({required this.label});
 
   @override
-  Widget build(BuildContext context) => Container(
-    constraints: const BoxConstraints(minHeight: AppDimensions.minTouchTarget),
-    alignment: Alignment.centerLeft,
+  Widget build(BuildContext context) => EteeloDashedContainer(
+    backgroundColor: AppColors.surfaceRaised,
+    borderColor: AppColors.borderStrong,
+    borderRadius: AppRadius.brMd,
     padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-    decoration: BoxDecoration(
-      borderRadius: AppRadius.brMd,
-      border: Border.all(color: AppColors.border),
-    ),
-    child: Text(
-      label,
-      style: AppTypography.labelSmall.copyWith(color: AppColors.textMuted),
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(
+        minHeight: AppDimensions.minTouchTarget,
+      ),
+      child: Align(
+        alignment: Alignment.centerLeft,
+        child: Text(
+          label,
+          style: AppTypography.labelSmall.copyWith(color: AppColors.textMuted),
+        ),
+      ),
     ),
   );
 }
@@ -137,11 +149,7 @@ class ClassDayBreak extends StatelessWidget {
   const ClassDayBreak({super.key, required this.label});
 
   @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(
-      horizontal: AppSpacing.md,
-      vertical: AppSpacing.sm,
-    ),
+  Widget build(BuildContext context) => DecoratedBox(
     decoration: const BoxDecoration(
       color: AppColors.timetableHintSurface,
       border: Border(
@@ -149,25 +157,38 @@ class ClassDayBreak extends StatelessWidget {
         bottom: BorderSide(color: AppColors.border),
       ),
     ),
-    child: Row(
-      children: [
-        const Icon(
-          Icons.free_breakfast_outlined,
-          size: AppSpacing.md,
-          color: AppColors.timetableHintInk,
+    child: CustomPaint(
+      painter: const HatchPainter(
+        color: AppColors.timetableHintStripe,
+        gap: AppSpacing.lg,
+        stroke: AppSpacing.sm,
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.md,
+          vertical: AppSpacing.sm,
         ),
-        const SizedBox(width: AppSpacing.sm),
-        Expanded(
-          child: Text(
-            label.toUpperCase(),
-            style: AppTypography.labelSmall.copyWith(
+        child: Row(
+          children: [
+            const Icon(
+              Icons.free_breakfast_outlined,
+              size: AppSpacing.md,
               color: AppColors.timetableHintInk,
-              fontWeight: FontWeight.w600,
-              letterSpacing: AppDimensions.insPaveLabelLetterSpacing,
             ),
-          ),
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: Text(
+                label.toUpperCase(),
+                style: AppTypography.labelSmall.copyWith(
+                  color: AppColors.timetableHintInk,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: AppDimensions.insPaveLabelLetterSpacing,
+                ),
+              ),
+            ),
+          ],
         ),
-      ],
+      ),
     ),
   );
 }

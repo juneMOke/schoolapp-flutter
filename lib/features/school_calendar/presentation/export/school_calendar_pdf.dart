@@ -5,8 +5,9 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:school_app_flutter/core/export/app_pdf_fonts.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_element.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
-import 'package:school_app_flutter/features/school_calendar/domain/services/days_between.dart';
-import 'package:school_app_flutter/features/school_calendar/presentation/helpers/calendar_nature_style.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/export/school_calendar_pdf_key_dates.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/export/school_calendar_pdf_parts.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/export/school_calendar_pdf_style.dart';
 
 /// Les textes de la page, résolus par l'écran (l10n, dates locales).
 class SchoolCalendarPdfLabels {
@@ -14,6 +15,9 @@ class SchoolCalendarPdfLabels {
   final String title;
   final String range;
   final String publishedOn;
+
+  /// « BROUILLON » en tête d'une version non publiée ; `null` sinon.
+  final String? draftStamp;
   final String keyDatesTitle;
   final String nationalNote;
   final String printedOn;
@@ -22,6 +26,12 @@ class SchoolCalendarPdfLabels {
   final String Function(DateTime month) monthName;
   final String Function(CalendarNature nature) natureName;
   final String Function(CalendarElement element) dates;
+
+  /// L'intitulé : « P1 · 1er semestre » pour une période.
+  final String Function(CalendarElement element) elementTitle;
+
+  /// Ce que l'élément concerne, s'il ne concerne pas toute l'école.
+  final String? Function(CalendarElement element)? scopeName;
 
   const SchoolCalendarPdfLabels({
     required this.schoolName,
@@ -36,10 +46,13 @@ class SchoolCalendarPdfLabels {
     required this.monthName,
     required this.natureName,
     required this.dates,
+    required this.elementTitle,
+    this.draftStamp,
+    this.scopeName,
   });
 }
 
-/// La page imprimée d'un calendrier publié ou archivé (CAL-R17) : A4 paysage,
+/// La page imprimée d'un calendrier (CAL-R17) : A4 paysage,
 /// les mois de l'année en mini-mois colorés comme la vue Année (CAL-R15), la
 /// légende des natures et les dates clés (périodes, examens, congés, fériés).
 ///
@@ -47,8 +60,6 @@ class SchoolCalendarPdfLabels {
 /// version enregistrée. Déterministe : mêmes éléments, même page.
 class SchoolCalendarPdf {
   const SchoolCalendarPdf._();
-
-  static PdfColor _pdf(int argb) => PdfColor.fromInt(argb);
 
   static Future<Uint8List> build({
     required DateTime startDate,
@@ -69,9 +80,7 @@ class SchoolCalendarPdf {
     final keyDates = [
       for (final e in elements)
         // Un élément national remplacé y paraît à ses dates de l'école.
-        if ((e.isNational || e.isReplacement) &&
-            e.nature != CalendarNature.schoolLife)
-          e,
+        if (e.isNational || e.isReplacement) e,
     ]..sort((a, b) => a.startDate.compareTo(b.startDate));
     final document = pw.Document(theme: theme);
     document.addPage(
@@ -83,42 +92,34 @@ class SchoolCalendarPdf {
           marginBottom: 8 * PdfPageFormat.mm,
         ),
         build: (context) => pw.Column(
-          crossAxisAlignment: pw.CrossAxisAlignment.start,
+          crossAxisAlignment: pw.CrossAxisAlignment.stretch,
           children: [
-            pw.Text(labels.schoolName, style: const pw.TextStyle(fontSize: 9)),
-            pw.Text(
-              labels.title,
-              style: pw.TextStyle(font: fonts.title, fontSize: 16),
-            ),
-            pw.Text(
-              '${labels.range} · ${labels.publishedOn}',
-              style: const pw.TextStyle(fontSize: 8),
-            ),
-            pw.SizedBox(height: 6),
+            SchoolCalendarPdfHeader(labels),
+            pw.SizedBox(height: 8),
             pw.Expanded(
               child: pw.Row(
-                crossAxisAlignment: pw.CrossAxisAlignment.start,
+                crossAxisAlignment: pw.CrossAxisAlignment.stretch,
                 children: [
                   pw.Expanded(
                     flex: 7,
-                    child: pw.Wrap(
-                      spacing: 6,
-                      runSpacing: 6,
-                      children: [
-                        for (final month in months)
-                          _month(month, elements, labels),
-                        _legend(labels),
-                      ],
+                    child: SchoolCalendarPdfMonths(
+                      months: months,
+                      elements: elements,
+                      labels: labels,
                     ),
                   ),
-                  pw.SizedBox(width: 8),
-                  pw.Expanded(flex: 3, child: _keyDates(keyDates, labels)),
+                  pw.SizedBox(width: 10),
+                  pw.Expanded(
+                    flex: 3,
+                    child: SchoolCalendarPdfKeyDates(keyDates, labels),
+                  ),
                 ],
               ),
             ),
+            pw.SizedBox(height: 4),
             pw.Text(
               '${labels.nationalNote} · ${labels.printedOn} · ${labels.brand}',
-              style: const pw.TextStyle(fontSize: 7),
+              style: pw.TextStyle(fontSize: 7, color: calendarPdfMuted),
             ),
           ],
         ),
@@ -126,118 +127,6 @@ class SchoolCalendarPdf {
     );
     return document.save();
   }
-
-  static const double _cell = 13;
-
-  static pw.Widget _month(
-    DateTime month,
-    List<CalendarElement> elements,
-    SchoolCalendarPdfLabels labels,
-  ) {
-    final last = DateTime.utc(month.year, month.month + 1, 0);
-    final days = DaysBetween.compute(from: month, to: last, elements: elements);
-    final leading = month.weekday - DateTime.monday;
-    final cells = <pw.Widget>[
-      for (final initial in labels.weekdayInitials)
-        _box(initial, null, bold: true),
-      for (var i = 0; i < leading; i++)
-        pw.SizedBox(width: _cell, height: _cell),
-      for (final day in days)
-        _box(
-          '${day.date.day}',
-          day.topNature == null
-              ? null
-              : _pdf(day.topNature!.tone.soft.toARGB32()),
-        ),
-    ];
-    return pw.Container(
-      width: _cell * 7 + 6,
-      child: pw.Column(
-        crossAxisAlignment: pw.CrossAxisAlignment.start,
-        children: [
-          pw.Text(
-            labels.monthName(month),
-            style: const pw.TextStyle(fontSize: 8),
-          ),
-          pw.Wrap(children: cells),
-        ],
-      ),
-    );
-  }
-
-  static pw.Widget _box(String text, PdfColor? fill, {bool bold = false}) =>
-      pw.Container(
-        width: _cell,
-        height: _cell,
-        alignment: pw.Alignment.center,
-        color: fill,
-        child: pw.Text(
-          text,
-          style: pw.TextStyle(
-            fontSize: 6,
-            fontWeight: bold ? pw.FontWeight.bold : null,
-          ),
-        ),
-      );
-
-  static pw.Widget _legend(SchoolCalendarPdfLabels labels) => pw.Container(
-    width: _cell * 7 + 6,
-    child: pw.Column(
-      crossAxisAlignment: pw.CrossAxisAlignment.start,
-      children: [
-        for (final nature in DaysBetween.priority)
-          pw.Row(
-            children: [
-              pw.Container(
-                width: 8,
-                height: 8,
-                color: _pdf(nature.tone.soft.toARGB32()),
-              ),
-              pw.SizedBox(width: 3),
-              pw.Text(
-                labels.natureName(nature),
-                style: const pw.TextStyle(fontSize: 7),
-              ),
-            ],
-          ),
-      ],
-    ),
-  );
-
-  static pw.Widget _keyDates(
-    List<CalendarElement> keyDates,
-    SchoolCalendarPdfLabels labels,
-  ) => pw.Column(
-    crossAxisAlignment: pw.CrossAxisAlignment.start,
-    children: [
-      pw.Text(
-        labels.keyDatesTitle,
-        style: pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold),
-      ),
-      pw.SizedBox(height: 3),
-      for (final e in keyDates.take(32))
-        pw.Padding(
-          padding: const pw.EdgeInsets.only(bottom: 2),
-          child: pw.Row(
-            crossAxisAlignment: pw.CrossAxisAlignment.start,
-            children: [
-              pw.Container(
-                width: 6,
-                height: 6,
-                margin: const pw.EdgeInsets.only(top: 2, right: 3),
-                color: _pdf(e.nature.tone.tone.toARGB32()),
-              ),
-              pw.Expanded(
-                child: pw.Text(
-                  '${labels.dates(e)} — ${e.title}',
-                  style: const pw.TextStyle(fontSize: 7),
-                ),
-              ),
-            ],
-          ),
-        ),
-    ],
-  );
 
   /// Le nom du fichier : « calendrier-2025-2026.pdf ».
   static String fileName(String yearLabel) => 'calendrier-$yearLabel.pdf';

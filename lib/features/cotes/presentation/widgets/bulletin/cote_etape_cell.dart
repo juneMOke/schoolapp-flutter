@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_grid_layout.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_classe.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_scope.dart';
 import 'package:school_app_flutter/features/cotes/domain/services/cote_calculator.dart';
 import 'package:school_app_flutter/features/cotes/domain/services/cote_input.dart';
-import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_grid_layout.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_labels.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_grid.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_grid_zone_rows.dart';
@@ -40,18 +40,16 @@ class CoteEtapeCell extends StatelessWidget {
           column: column,
           cells: state.cells,
         );
-        final max = column.maxFor(cours) * 100;
         final partielle = etape?.partielle ?? false;
+        final max = column.maxFor(cours) * 100;
         return CoteStaticCell(
           text: etape == null ? '—' : formatCentis(etape.centis),
           height: grid.heights.cell,
           background: AppColors.bleuArdoiseSoft,
           ink: etape == null
               ? AppColors.textMuted
-              : coteScoreInk(etape.centis, max) ?? AppColors.textMuted,
-          decoration: etape == null
-              ? TextDecoration.none
-              : coteScoreMark(etape.centis, max),
+              : coteScoreInk(etape.centis, max) ?? AppColors.bleuProfond,
+          mark: coteScoreMark(etape?.centis, max),
           weight: FontWeight.w700,
           dashedBorder: partielle ? AppColors.bleuArdoise : null,
           tooltip: partielle ? l10n.coteCellEtapePartielle : null,

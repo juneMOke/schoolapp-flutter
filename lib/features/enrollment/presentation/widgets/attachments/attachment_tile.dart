@@ -36,18 +36,20 @@ class AttachmentTile extends StatelessWidget {
     return '${(bytes / 1024).ceil()} Ko';
   }
 
-  String _refusal(AppLocalizations l10n) => switch (document.refusalCode) {
-    'UNSUPPORTED_DOCUMENT_FORMAT' => l10n.attachmentsRefusedFormat,
-    'STUDENT_DOCUMENTS_QUOTA_EXCEEDED' =>
-      document.kind == StudentDocumentKind.reportCard
-          ? l10n.attachmentsRefusedLevelQuota
-          : l10n.attachmentsRefusedQuota,
-    'REPORT_CARDS_PER_LEVEL_EXCEEDED' => l10n.attachmentsRefusedPerLevel,
-    'SCHOOL_LEVEL_REQUIRED' ||
-    'SCHOOL_LEVEL_NOT_ALLOWED' ||
-    'UNKNOWN_SCHOOL_LEVEL' => l10n.attachmentsRefusedLevel,
-    _ => l10n.attachmentsRefusedOther,
-  };
+  /// Le refus du serveur, dit au guichet.
+  static String refusalText(AppLocalizations l10n, StudentDocument document) =>
+      switch (document.refusalCode) {
+        'UNSUPPORTED_DOCUMENT_FORMAT' => l10n.attachmentsRefusedFormat,
+        'STUDENT_DOCUMENTS_QUOTA_EXCEEDED' =>
+          document.kind == StudentDocumentKind.reportCard
+              ? l10n.attachmentsRefusedLevelQuota
+              : l10n.attachmentsRefusedQuota,
+        'REPORT_CARDS_PER_LEVEL_EXCEEDED' => l10n.attachmentsRefusedPerLevel,
+        'SCHOOL_LEVEL_REQUIRED' ||
+        'SCHOOL_LEVEL_NOT_ALLOWED' ||
+        'UNKNOWN_SCHOOL_LEVEL' => l10n.attachmentsRefusedLevel,
+        _ => l10n.attachmentsRefusedOther,
+      };
 
   @override
   Widget build(BuildContext context) {
@@ -96,7 +98,7 @@ class AttachmentTile extends StatelessWidget {
                   ),
                 if (document.state == StudentDocumentState.refused)
                   Text(
-                    _refusal(l10n),
+                    refusalText(l10n, document),
                     style: meta.copyWith(color: AppColors.error),
                   ),
               ],

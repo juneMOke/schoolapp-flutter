@@ -1,12 +1,12 @@
+import 'package:school_app_flutter/features/palmares/presentation/widgets/grid/palmares_branch_cells.dart';
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/palmares/presentation/widgets/grid/palmares_grade_widths.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_min_width_scroll.dart';
-import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/palmares/domain/entities/palmares.dart';
 import 'package:school_app_flutter/features/palmares/presentation/helpers/palmares_format.dart';
-import 'package:school_app_flutter/features/palmares/presentation/widgets/grid/palmares_grade_cells.dart';
 import 'package:school_app_flutter/features/palmares/presentation/widgets/grid/palmares_grade_frozen.dart';
 import 'package:school_app_flutter/features/palmares/presentation/widgets/grid/palmares_grade_row.dart';
 import 'package:school_app_flutter/features/palmares/presentation/widgets/grid/palmares_grid_hover.dart';
@@ -15,7 +15,7 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// La table de la grille v1 (P12) : deux rangées d'en-tête (domaines puis
 /// branches), Place et Élève figés, une case par branche, Total sur le
-/// maximum de l'élève, %, Mention au-delà de 1240, pied « Moyenne de la
+/// maximum de l'élève, %, Mention, pied « Moyenne de la
 /// classe ». Rendu de la maquette v-grille : en-têtes gris froid, filet
 /// bleu profond, noms entiers.
 class PalmaresGradeTable extends StatefulWidget {
@@ -79,17 +79,14 @@ class _PalmaresGradeTableState extends State<PalmaresGradeTable> {
     final l10n = AppLocalizations.of(context)!;
     final g = PalmaresGradeGeometry.of(context, width);
     final scale = g.scale;
-    final showMention = width >= AppBreakpoints.palmaresMentionColumnMin;
     final partH = g.partH, headH = g.headH, rowH = g.rowH, footH = g.footH;
-    final branchW =
-        AppDimensions.rplGridBranch *
-        scale *
-        (mode == PalmaresCellMode.notes ? 1 : 1.1);
+    final widths = PalmaresGradeWidths.of(context, palmares, mode);
     final totalW = AppDimensions.palmaresGridTotal * scale;
-    final pctW = AppDimensions.palmaresGridPercent * scale;
-    final mentionW = showMention ? AppDimensions.rplGridMention * scale : 0.0;
+    final pctW = AppDimensions.rpvGridPercent * scale;
+    final mentionW = AppDimensions.rplGridMention * scale;
     final branches = palmares.branches;
-    final needed = branches.length * branchW + totalW + pctW + mentionW;
+    final needed =
+        widths.values.fold(0.0, (a, b) => a + b) + totalW + pctW + mentionW;
     final rows = _rows;
     final entete = palmares.entete;
     const head = PalmaresGridBox.headerSurface;
@@ -98,8 +95,13 @@ class _PalmaresGradeTableState extends State<PalmaresGradeTable> {
 
     Widget scrolling(double available) {
       final stretch = available > needed ? available / needed : 1.0;
-      final bw = branchW * stretch, tw = totalW * stretch;
-      final pw = pctW * stretch, mw = mentionW * stretch;
+      final columns = PalmaresGradeColumns(
+        branches: {for (final e in widths.entries) e.key: e.value * stretch},
+        total: totalW * stretch,
+        percent: pctW * stretch,
+        mention: mentionW * stretch,
+      );
+      final tw = columns.total, pw = columns.percent, mw = columns.mention;
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -108,13 +110,17 @@ class _PalmaresGradeTableState extends State<PalmaresGradeTable> {
               for (final partie in palmares.parties)
                 if (partie.branches.isNotEmpty)
                   PalmaresGridBox(
-                    width: bw * partie.branches.length,
+                    width: partie.branches.fold(
+                      0,
+                      (a, b) => a + columns.branches[b.ligneId]!,
+                    ),
                     height: partH,
                     color: head,
                     child: PalmaresPartLabel(partie.libelle),
                   ),
               PalmaresGridBox(
                 width: tw + pw + mw,
+                divider: false,
                 height: partH,
                 color: head,
                 child: const SizedBox.shrink(),
@@ -127,12 +133,13 @@ class _PalmaresGradeTableState extends State<PalmaresGradeTable> {
                 PalmaresBranchHeader(
                   branch: b,
                   sorted: b.ligneId == sortedLigneId,
-                  width: bw,
+                  width: columns.branches[b.ligneId]!,
                   height: headH,
                   onSort: widget.onSort,
                 ),
               PalmaresGridBox(
                 width: tw,
+                divider: false,
                 height: headH,
                 color: head,
                 bottom: rule,
@@ -145,6 +152,7 @@ class _PalmaresGradeTableState extends State<PalmaresGradeTable> {
               ),
               PalmaresGridBox(
                 width: pw,
+                divider: false,
                 height: headH,
                 color: head,
                 bottom: rule,
@@ -152,16 +160,19 @@ class _PalmaresGradeTableState extends State<PalmaresGradeTable> {
                 padding: const EdgeInsets.only(bottom: AppSpacing.sm),
                 child: PalmaresHeaderLabel(l10n.palmaresColPercent),
               ),
-              if (showMention)
-                PalmaresGridBox(
-                  width: mw,
-                  height: headH,
-                  color: head,
-                  bottom: rule,
-                  alignment: Alignment.bottomCenter,
-                  padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                  child: PalmaresHeaderLabel(l10n.rplGridMention),
+              PalmaresGridBox(
+                width: mw,
+                divider: false,
+                height: headH,
+                color: head,
+                bottom: rule,
+                alignment: Alignment.bottomLeft,
+                padding: const EdgeInsets.only(
+                  left: AppSpacing.sm,
+                  bottom: AppSpacing.sm,
                 ),
+                child: PalmaresHeaderLabel(l10n.rplGridMention),
+              ),
             ],
           ),
           for (final (i, eleve) in rows.indexed)
@@ -175,13 +186,9 @@ class _PalmaresGradeTableState extends State<PalmaresGradeTable> {
                 mode: mode,
                 sortedLigneId: sortedLigneId,
                 porteeLibelle: entete.porteeLibelle,
-                columns: PalmaresGradeColumns(
-                  branch: bw,
-                  total: tw,
-                  percent: pw,
-                  mention: mw,
-                ),
-                height: rowH,
+                columns: columns,
+                height: eleve.nonClasse ? g.unrankedH : rowH,
+                stripe: i.isOdd,
                 hovered: hovered,
               ),
             ),
@@ -189,22 +196,28 @@ class _PalmaresGradeTableState extends State<PalmaresGradeTable> {
             children: [
               for (final b in branches)
                 PalmaresGridBox(
-                  width: bw,
+                  width: columns.branches[b.ligneId]!,
                   height: footH,
-                  color: AppColors.bleuArdoiseSoft,
+                  color: AppColors.rpvFootWash,
+                  top: rule,
+                  bottom: BorderSide.none,
+                  padding: const EdgeInsets.only(bottom: AppSpacing.sm),
                   child: PalmaresBranchFooter(branche: b, mode: mode),
                 ),
               PalmaresGridBox(
                 width: tw + pw + mw,
                 height: footH,
-                color: AppColors.bleuArdoiseSoft,
+                color: AppColors.rpvFootWash,
+                top: rule,
+                bottom: BorderSide.none,
+                divider: false,
                 alignment: Alignment.centerLeft,
-                padding: cellPadding,
+                padding: cellPadding.copyWith(bottom: AppSpacing.sm),
                 child: Text(
                   entete.moyenneClasse == null
                       ? PalmaresFormat.dash
                       : l10n.palmaresPercentValue(
-                          entete.moyenneClasse!.round().toString(),
+                          PalmaresFormat.unit(entete.moyenneClasse),
                         ),
                   style: PalmaresGradeRow.figures(
                     AppColors.bleuProfond,

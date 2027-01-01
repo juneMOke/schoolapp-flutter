@@ -108,6 +108,123 @@ void main() {
   Future<CoteCell> cell(String col) async =>
       (await read.readCells('c1')).firstWhere((c) => c.key.colonneId == col);
 
+  group('statut et confirmation (Résultats v2, §2)', () {
+    Future<void> confirm() => write.saveConfirmation(
+      key: _key('P1'),
+      authorId: _author,
+      entry: entry(),
+    );
+
+    /// Une note déjà au serveur, écrite à 5000.
+    Future<void> synced(double value) async {
+      await save(_key('P1'), value);
+      await handler.dispatch(entry());
+      api.requests.clear();
+    }
+
+    test('le statut part sans valeur, et revient du serveur', () async {
+      await write.saveDraft(
+        classroomId: 'c1',
+        key: _key('P1'),
+        valeur: null,
+        statut: CoteStatut.absent,
+        authorId: _author,
+        nowMs: clock,
+        entry: entry(),
+      );
+      await handler.dispatch(entry());
+
+      final line = api.requests.single.toJson()['cotes'] as List;
+      expect(line.single, containsPair('statut', 'ABSENT'));
+      expect(line.single, containsPair('valeur', null));
+      final saved = await cell('P1');
+      expect(saved.serverStatut, CoteStatut.absent);
+      expect(saved.hasDraft, isFalse);
+    });
+
+    test('une confirmation garde l\'heure de la note', () async {
+      await synced(0);
+      clock = 9000;
+      await confirm();
+      await handler.dispatch(entry());
+
+      final line = api.requests.single.cotes.single;
+      expect((line.valeur, line.verifiee, line.updatedAtMs), (0, true, 5000));
+      expect((await cell('P1')).serverVerifiee, isTrue);
+    });
+
+    test('un autre poste a saisi 12 : 12 reste, non vérifiée', () async {
+      await synced(0);
+      await confirm();
+      api.byColumn = {
+        'P1': {
+          'outcome': 'SUPERSEDED',
+          'valeur': 12,
+          'verifiee': false,
+          'updatedAt': '1970-01-01T00:00:08Z',
+        },
+      };
+      await handler.dispatch(entry());
+
+      final saved = await cell('P1');
+      expect((saved.serverCote, saved.serverVerifiee), (12, false));
+      expect(await write.takeSuperseded('c1'), [_key('P1')]);
+    });
+
+    test('dépassée par la même note : rien à signaler', () async {
+      await synced(0);
+      await confirm();
+      api.byColumn = {
+        'P1': {'outcome': 'SUPERSEDED', 'valeur': 0, 'verifiee': true},
+      };
+      await handler.dispatch(entry());
+
+      expect((await cell('P1')).serverVerifiee, isTrue);
+      expect(await write.takeSuperseded('c1'), isEmpty);
+    });
+
+    test('confirmée pendant le vol de la note : elle repart', () async {
+      await save(_key('P1'), 0);
+      api.duringFlight = confirm;
+      await handler.dispatch(entry());
+
+      final saved = await cell('P1');
+      expect((saved.hasDraft, saved.draftVerifiee), (true, true));
+      expect(saved.syncState, SyncState.pendingSync);
+    });
+
+    test('une confirmation refusée laisse la note au serveur', () async {
+      await synced(0);
+      await confirm();
+      api.byColumn = {
+        'P1': {'outcome': 'REJECTED', 'reason': 'PERIODE_CLOSE'},
+      };
+      await handler.dispatch(entry());
+
+      final saved = await cell('P1');
+      expect((saved.isRejected, saved.hasDraft), (false, false));
+      expect(saved.countedValue, 0);
+    });
+
+    test('renvoyée à l\'identique : la vérification rendue reste', () async {
+      await save(_key('P1'), 0);
+      api.byColumn = {
+        'P1': {'outcome': 'APPLIED', 'valeur': 0, 'verifiee': true},
+      };
+      await handler.dispatch(entry());
+
+      final saved = await cell('P1');
+      expect((saved.serverCote, saved.serverVerifiee), (0, true));
+      expect(await write.takeSuperseded('c1'), isEmpty);
+    });
+
+    test('sans note posée, rien à confirmer', () async {
+      await confirm();
+
+      expect(await OutboxDao(db).pendingReady(clock), isEmpty);
+    });
+  });
+
   group('écriture locale', () {
     test('la saisie et son entrée d\'outbox partent ensemble', () async {
       await save(_key('P1'), 14.5);
@@ -139,9 +256,10 @@ void main() {
     test('l\'horloge bat aussi ce que le serveur a écrit', () async {
       await save(_key('P1'), 10, at: 9000);
       await write.applyServerValue(
-        key: _key('P1'),
-        pushedAt: 9000,
+        line: CoteLineDto(key: _key('P1'), valeur: 10, updatedAtMs: 9000),
         valeur: 10,
+        statut: null,
+        verifiee: false,
         serverUpdatedAtMs: 20000,
         superseded: false,
         nowMs: 1,

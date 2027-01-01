@@ -3,15 +3,10 @@ import 'package:school_app_flutter/features/class_journal/domain/entities/journa
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_fields.dart';
 
 void main() {
-  test('renseignée = objectif ET contenu, espaces ignorés', () {
+  test('les rubriques remplies se comptent, espaces ignorés', () {
     expect(
-      const JournalFields(objectif: 'Calculer', contenu: 'Aires').isFilled,
-      isTrue,
-    );
-    expect(const JournalFields(objectif: 'Calculer').isFilled, isFalse);
-    expect(
-      const JournalFields(objectif: '  ', contenu: 'Aires').isFilled,
-      isFalse,
+      const JournalFields(objectif: 'O', contenu: ' ', cb: 'C').filledCount,
+      2,
     );
   });
 

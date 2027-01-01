@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/results/results_effects.dart';
 import 'package:school_app_flutter/core/components/results/results_panel.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:school_app_flutter/core/components/controls/segmented_tab_filter.dart';
 import 'package:school_app_flutter/core/components/keyboard/search_shortcuts.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/export/csv_writer.dart';
@@ -10,11 +9,11 @@ import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_classe.dart';
 import 'package:school_app_flutter/features/cotes/domain/services/cote_calculator.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_bloc.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_state.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/list/cote_student_controls.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/list/cote_student_query.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/list/cote_student_tile.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -143,42 +142,21 @@ class _CoteStudentPanelState extends State<CoteStudentPanel> {
                 child: ClearOnEscape(
                   controller: _search,
                   onCleared: (value) => _query.text = value,
-                  child: EteeloTextInput(
+                  child: CoteStudentSearch(
                     controller: _search,
-                    label: l10n.coteListSearchHint,
-                    hideLabel: true,
-                    placeholder: l10n.coteListSearchHint,
-                    capitalization: EteeloTextCapitalization.none,
-                    prefix: const Icon(
-                      Icons.search_rounded,
-                      size: AppDimensions.coteSearchIconSize,
-                    ),
                     onChanged: (value) => _query.text = value,
                   ),
                 ),
               ),
-              const SizedBox(height: AppSpacing.sm),
-              SegmentedTabFilter<CoteStudentFilter>(
+              const SizedBox(height: AppDimensions.coteCourseMarkGap),
+              CoteStudentFilterBar(
                 selected: _filter,
                 onSelected: (value) => _query.filter = value,
-                semanticsLabel: l10n.coteListFilterSemantics,
-                wrap: true,
-                options: [
-                  SegmentedTabOption(
-                    label: '${l10n.coteListFilterAll} ${state.eleves.length}',
-                    value: CoteStudentFilter.all,
-                  ),
-                  SegmentedTabOption(
-                    label:
-                        '${l10n.coteListFilterTodo} '
-                        '${state.eleves.length - done}',
-                    value: CoteStudentFilter.todo,
-                  ),
-                  SegmentedTabOption(
-                    label: '${l10n.coteListFilterDone} $done',
-                    value: CoteStudentFilter.done,
-                  ),
-                ],
+                counts: {
+                  CoteStudentFilter.all: state.eleves.length,
+                  CoteStudentFilter.todo: state.eleves.length - done,
+                  CoteStudentFilter.done: done,
+                },
               ),
             ],
           ),

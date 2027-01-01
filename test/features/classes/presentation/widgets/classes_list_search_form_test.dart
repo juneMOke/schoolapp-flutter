@@ -105,6 +105,42 @@ void main() {
     expect(find.text('Affiner par nom (facultatif)'), findsOneWidget);
   });
 
+  // DR6 : la répartition faite sur ce poste ne pose pas le drapeau.
+  testWidgets('un niveau qui a des classes les propose, drapeau ou non', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      onSearch: (_) {},
+      options: const [
+        ClassesListCycleOption(
+          id: 'g1',
+          label: 'Primaire',
+          displayOrder: 1,
+          levels: [
+            ClassesListLevelOption(
+              schoolLevelGroupId: 'g1',
+              schoolLevelGroupName: 'Primaire',
+              schoolLevelId: 'l1',
+              label: '5ème',
+              displayOrder: 1,
+              splitIntoClassrooms: false,
+              classrooms: [_classroomA],
+            ),
+          ],
+        ),
+      ],
+    );
+    await _selectCycle(tester);
+    await _selectLevel(tester, '5ème');
+    final room = tester
+        .widgetList<EteeloSelectInput<String>>(
+          find.byType(EteeloSelectInput<String>),
+        )
+        .last;
+    expect(room.enabled, isTrue);
+  });
+
   testWidgets('sans référentiel, ouvre sur l\'identité (seule porte ouverte)', (
     tester,
   ) async {

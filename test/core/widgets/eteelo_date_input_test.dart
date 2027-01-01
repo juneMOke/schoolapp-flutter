@@ -36,6 +36,32 @@ void main() {
       expect(find.text('20/05/2012'), findsOneWidget);
     });
 
+    testWidgets('une valeur hors des bornes ouvre le calendrier à la borne', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: EteeloDateInput(
+              label: 'Du',
+              value: DateTime(2028, 7, 5),
+              firstDate: DateTime.utc(2027, 9, 6),
+              lastDate: DateTime.utc(2028, 6, 30),
+              onChanged: (_) {},
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('05/07/2028'));
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      final dialog = tester.widget<DatePickerDialog>(
+        find.byType(DatePickerDialog),
+      );
+      expect(dialog.initialDate, DateTime(2028, 6, 30));
+    });
+
     testWidgets('desactive sans readOnly : garde le fond grise (surfaceAlt)', (
       tester,
     ) async {
@@ -97,6 +123,38 @@ void main() {
       await tester.sendKeyEvent(LogicalKeyboardKey.enter);
       await tester.pumpAndSettle();
       expect(find.byType(DatePickerDialog), findsNothing);
+    });
+
+    testWidgets('par défaut une date ne se retire pas ; avec un libellé, oui', (
+      tester,
+    ) async {
+      DateTime? value = DateTime(2012, 5, 20);
+      Future<void> pump({String? clearLabel}) => tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: StatefulBuilder(
+              builder: (context, setState) => EteeloDateInput(
+                label: 'Date',
+                value: value,
+                clearLabel: clearLabel,
+                onChanged: (date) => setState(() => value = date),
+              ),
+            ),
+          ),
+        ),
+      );
+      await pump();
+      expect(find.byType(IconButton), findsNothing);
+
+      await pump(clearLabel: 'Effacer');
+      final clear = find.byTooltip('Effacer');
+      expect(tester.getSize(clear), const Size(48, 48));
+      await tester.tap(clear);
+      await tester.pumpAndSettle();
+
+      expect(value, isNull);
+      expect(find.text('20/05/2012'), findsNothing);
+      expect(clear, findsNothing);
     });
   });
 }

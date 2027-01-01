@@ -30,8 +30,10 @@ class _MockReports extends Mock implements TreasuryReportsRepository {}
 Future<_MockRepository> _pump(
   WidgetTester tester, {
   TreasuryOverview? overview,
-  VoidCallback? onOpenClosing,
+  ValueChanged<String?>? onOpenClosing,
   bool withCdf = false,
+  bool online = true,
+  bool reportsTab = false,
   _MockReports? reportsRepository,
 }) async {
   final repo = _MockRepository();
@@ -67,7 +69,8 @@ Future<_MockRepository> _pump(
       BlocProvider(
         create: (_) => TreasuryOverviewCubit(repo)..load(),
         child: TreasuryDashboardScreen(
-          onOpenClosing: onOpenClosing,
+          onOpenClosing: onOpenClosing ?? (_) {},
+          online: online,
           evolutionCubit: (today) => TreasuryEvolutionCubit(repo, today: today),
           reportsCubit: (today) => CashReportsCubit(reports, today: today),
         ),
@@ -75,6 +78,12 @@ Future<_MockRepository> _pump(
     ),
   );
   await tester.pumpAndSettle();
+  if (reportsTab) {
+    final tab = find.textContaining('Rapports').last;
+    await tester.ensureVisible(tab);
+    await tester.tap(tab);
+    await tester.pumpAndSettle();
+  }
   return repo;
 }
 
@@ -85,7 +94,7 @@ void main() {
   });
 
   testAtReferenceFormats('deux caisses et leur évolution', (tester, _) async {
-    await _pump(tester, onOpenClosing: () {}, withCdf: true);
+    await _pump(tester, onOpenClosing: (_) {}, withCdf: true);
     expect(find.text('Combien avons-nous en caisse ?'), findsOneWidget);
     expect(find.textContaining('2026-2027'), findsOneWidget);
   });
@@ -101,8 +110,8 @@ void main() {
       find.text(TreasuryFormat.money(344500000, TreasuryCurrency.cdf)),
       findsOneWidget,
     );
-    expect(find.text('À clôturer'), findsOneWidget);
-    expect(find.text('Clôturée 17:45'), findsOneWidget);
+    expect(find.textContaining('à clôturer'), findsOneWidget);
+    expect(find.textContaining('clôturée à 17:45'), findsOneWidget);
   });
 
   testWidgets('le bandeau dit la granularité retenue par le serveur', (
@@ -148,18 +157,78 @@ void main() {
     }
 
     await _pump(tester);
-    expect(await chartHeight(const Size(1280, 800)), 230);
-    expect(await chartHeight(const Size(360, 740)), 200);
+    expect(await chartHeight(const Size(1280, 800)), 208);
+    expect(await chartHeight(const Size(360, 740)), 162);
     // Téléphone en paysage : large, mais bas.
     expect(await chartHeight(const Size(740, 360)), 160);
   });
 
-  testWidgets('toucher une caisse ouvre sa clôture', (tester) async {
+  testWidgets('au téléphone hors ligne, le nom de la caisse se coupe sans '
+      'rapetisser', (tester) async {
+    setTestWindow(tester, const Size(360, 740));
+    await _pump(tester, online: false);
+    final label = find.text('Caisse USD · provisoire');
+    expect(label, findsOneWidget);
+    expect(
+      find.ancestor(of: label, matching: find.byType(FittedBox)),
+      findsNothing,
+    );
+  });
+
+  testWidgets('une tuile de caisse ouvre la clôture sur elle ; la journée, '
+      'sans caisse ; les rapports provisoires, leur onglet', (tester) async {
     setTestWindow(tester, const Size(1280, 1600));
-    var opened = 0;
-    await _pump(tester, onOpenClosing: () => opened++);
-    await tester.tap(find.text('Voir la clôture de la caisse').first);
-    expect(opened, 1);
+    final opened = <String?>[];
+    await _pump(tester, onOpenClosing: opened.add);
+    await tester.tap(find.text('Caisse USD').first);
+    await tester.tap(find.text('1 / 2'));
+    expect(opened, [usdRegister.id, null]);
+    expect(find.text('Évolution des caisses'), findsOneWidget);
+    await tester.tap(find.text('Rapports provisoires'));
+    await tester.pumpAndSettle();
+    expect(find.text('Évolution des caisses'), findsNothing);
+    expect(find.text('Journaliers'), findsOneWidget);
+  });
+
+  testWidgets('changer d onglet ne redemande rien', (tester) async {
+    setTestWindow(tester, const Size(1280, 1600));
+    final repo = await _pump(tester, reportsTab: true);
+    await tester.tap(find.text("Vue d'ensemble"));
+    await tester.pumpAndSettle();
+    verify(
+      () => repo.evolution(
+        any(),
+        from: any(named: 'from'),
+        to: any(named: 'to'),
+      ),
+    ).called(1);
+  });
+
+  testWidgets('hors ligne : la liste se lit, rien ne s ouvre', (tester) async {
+    setTestWindow(tester, const Size(1280, 2400));
+    await _pump(tester, online: false, reportsTab: true);
+    expect(find.textContaining('ils attendent le réseau'), findsOneWidget);
+    expect(find.text('Mercredi 21 octobre 2026'), findsOneWidget);
+    await tester.tap(find.text('Mercredi 21 octobre 2026'));
+    await tester.pumpAndSettle();
+    expect(find.byType(Dialog), findsNothing);
+  });
+
+  testAtReferenceFormats('les rapports, à tous les formats', (tester, _) async {
+    await _pump(tester, reportsTab: true);
+    expect(find.text('Mercredi 21 octobre 2026'), findsOneWidget);
+  });
+
+  testWidgets('entre 600 et 760 reçus, sans « Période couverte »', (
+    tester,
+  ) async {
+    setTestWindow(tester, const Size(1280, 2400));
+    await _pump(tester, reportsTab: true);
+    expect(find.text('PÉRIODE COUVERTE'), findsOneWidget);
+    setTestWindow(tester, const Size(720, 2400));
+    await tester.pumpAndSettle();
+    expect(find.text('PÉRIODE COUVERTE'), findsNothing);
+    expect(find.text('CONSULTER'), findsOneWidget);
   });
 
   testWidgets('aucune caisse : l état vide, sans courbe', (tester) async {
@@ -251,8 +320,8 @@ void main() {
 
   testWidgets('les rapports : statut, référence, devises', (tester) async {
     setTestWindow(tester, const Size(1280, 2400));
-    await _pump(tester);
-    expect(find.text('Rapports de caisse'), findsOneWidget);
+    await _pump(tester, reportsTab: true);
+    expect(find.text('Rapports de caisse'), findsWidgets);
     expect(find.text('Provisoire · non clôturé'), findsOneWidget);
     expect(find.text('Définitif'), findsOneWidget);
     expect(find.text('RJ-20261022 · USD · CDF'), findsOneWidget);
@@ -268,9 +337,13 @@ void main() {
         cashReport(id: 'RP-20261009-1022', kind: CashReportKind.period),
       ),
     );
-    final repo = await _pump(tester, reportsRepository: reports);
+    final repo = await _pump(
+      tester,
+      reportsRepository: reports,
+      reportsTab: true,
+    );
     Future<void> openPeriod() async {
-      // Le dernier « Période » : celui des rapports, sous l'évolution.
+      // Celui des rapports : l'évolution est dans l'autre onglet.
       await tester.tap(find.text('Période').last);
       await tester.pumpAndSettle();
     }
@@ -280,22 +353,26 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('RP-20261009-1022 · USD · CDF'), findsOneWidget);
 
-    // F5 : le tableau de bord se relit — le temps de la lecture, son
-    // squelette remplace les rapports.
+    // F5 : le tableau de bord se relit, les chiffres restent à l'écran.
     final reload = Completer<Either<Failure, TreasuryOverview>>();
     when(() => repo.overview()).thenAnswer((_) => reload.future);
     final loading = BlocProvider.of<TreasuryOverviewCubit>(
       tester.element(find.byType(TreasuryDashboardScreen)),
     ).load();
-    // Une image pour l'état « chargement », une pour le squelette.
     await tester.pump();
-    await tester.pump();
-    expect(find.text('Rapports de caisse'), findsNothing);
+    expect(find.text('RP-20261009-1022 · USD · CDF'), findsOneWidget);
     reload.complete(Right(treasuryOverview()));
     await loading;
     await tester.pumpAndSettle();
-    await openPeriod();
     expect(find.text('RP-20261009-1022 · USD · CDF'), findsOneWidget);
+    // L'évolution s'est relue avec la page.
+    verify(
+      () => repo.evolution(
+        any(),
+        from: any(named: 'from'),
+        to: any(named: 'to'),
+      ),
+    ).called(2);
   });
 
   group('CashReportsCubit', () {

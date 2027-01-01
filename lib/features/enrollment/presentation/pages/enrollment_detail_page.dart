@@ -101,9 +101,15 @@ class _EnrollmentDetailPageState extends State<EnrollmentDetailPage> {
     super.initState();
     _policy = EnrollmentDetailPolicyResolver.fromIntent(widget.intent);
     _effectiveIntent = widget.intent;
+    _currentStep = _resumeStepOf(widget.intent);
     _requestBootstrapContexts();
     _initializeJourney();
   }
+
+  /// Un brouillon repris rouvre l'étape qui suit sa dernière étape
+  /// enregistrée (F1) ; tout autre parcours commence au début.
+  static int _resumeStepOf(EnrollmentDetailIntent intent) =>
+      EnrollmentWizardStepX.resumeAfter(intent.resumeStage).index;
 
   @override
   void didUpdateWidget(covariant EnrollmentDetailPage oldWidget) {
@@ -112,7 +118,7 @@ class _EnrollmentDetailPageState extends State<EnrollmentDetailPage> {
       final shouldRefreshFromRouter = widget.intent != _effectiveIntent;
       _policy = EnrollmentDetailPolicyResolver.fromIntent(widget.intent);
       _effectiveIntent = widget.intent;
-      _currentStep = 0;
+      _currentStep = _resumeStepOf(widget.intent);
       if (shouldRefreshFromRouter) {
         _requestBootstrapContexts();
         _initializeJourney();
@@ -622,6 +628,8 @@ class _EnrollmentDetailPageState extends State<EnrollmentDetailPage> {
                           enrollmentDetail: detail,
                           detailIntent: _effectiveIntent,
                           detailPolicy: _policy,
+                          // La reprise d'un brouillon ouvre son étape (F1).
+                          initialStep: _currentStep,
                           onStepChanged: _onStepChanged,
                           onCancelRequested: _onExitRequested,
                         ),

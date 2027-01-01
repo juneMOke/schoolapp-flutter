@@ -8,6 +8,10 @@ import 'package:school_app_flutter/core/presence/domain/presence_rules.dart';
 import 'package:school_app_flutter/core/presence/presentation/clock_input_formatter.dart';
 import 'package:school_app_flutter/core/components/dialogs/eteelo_form_dialog.dart';
 import 'package:school_app_flutter/core/presence/presentation/widgets/presence_arrival_preview.dart';
+import 'package:school_app_flutter/core/presence/presentation/widgets/presence_popin.dart';
+import 'package:school_app_flutter/core/presence/presentation/widgets/presence_clock_field.dart';
+import 'package:school_app_flutter/core/components/controls/eteelo_filter_chip.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Ce que rend la modale d'heure : une heure, ou l'effacement du départ.
@@ -55,6 +59,9 @@ class PresenceTimeDialog extends StatefulWidget {
   /// Propose « Effacer » (un départ existant).
   final bool canClear;
 
+  /// Le cadre kuba du pointage du personnel ; `null` : celui de l'appel.
+  final PresencePopinHead? popin;
+
   const PresenceTimeDialog({
     super.key,
     required this.title,
@@ -62,6 +69,7 @@ class PresenceTimeDialog extends StatefulWidget {
     this.initial,
     this.schedule,
     this.canClear = false,
+    this.popin,
   });
 
   @override
@@ -91,6 +99,54 @@ class _PresenceTimeDialogState extends State<PresenceTimeDialog> {
     final VoidCallback? submit = time == null
         ? null
         : () => Navigator.of(context).pop(PresenceTimeChoice(time));
+    final error = _field.text.length == 5 && time == null
+        ? l10n.presenceMarkTimeInvalid
+        : null;
+    final preview = schedule == null || time == null
+        ? null
+        : PresenceArrivalPreview(
+            result: PresenceRules(schedule).classify(time),
+            schedule: schedule,
+          );
+    if (widget.popin case final head?) {
+      return PresencePopin(
+        head: head,
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: AppSpacing.md,
+          children: [
+            PresenceClockField(
+              controller: _field,
+              label: l10n.presenceMarkTimeField,
+              placeholder: widget.shortcuts.firstOrNull?.time.wire,
+              errorText: error,
+              onChanged: (_) => setState(() {}),
+            ),
+            Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.xs,
+              children: [
+                for (final shortcut in widget.shortcuts)
+                  EteeloFilterChip(
+                    label: shortcut.label,
+                    selected: shortcut.time == time,
+                    color: AppColors.bleuArdoise,
+                    soft: AppColors.bleuArdoiseSoft,
+                    ink: AppColors.bleuArdoise,
+                    onTap: () => _pick(shortcut.time),
+                  ),
+              ],
+            ),
+            ?preview,
+          ],
+        ),
+        submitLabel: l10n.staffAttendanceReportConfirm,
+        onSubmit: submit,
+        clearLabel: widget.canClear ? l10n.presenceMarkTimeClear : null,
+        onClear: () =>
+            Navigator.of(context).pop(const PresenceTimeChoice(null)),
+      );
+    }
     return EteeloFormDialog(
       onSubmit: submit,
       title: widget.title,
@@ -107,9 +163,7 @@ class _PresenceTimeDialogState extends State<PresenceTimeDialog> {
             keyboardType: EteeloTextInputType.number,
             capitalization: EteeloTextCapitalization.none,
             inputFormatters: const [ClockInputFormatter()],
-            errorText: _field.text.length == 5 && time == null
-                ? l10n.presenceMarkTimeInvalid
-                : null,
+            errorText: error,
             onChanged: (_) => setState(() {}),
           ),
           const SizedBox(height: AppSpacing.md),
@@ -125,12 +179,9 @@ class _PresenceTimeDialogState extends State<PresenceTimeDialog> {
                 ),
             ],
           ),
-          if (schedule != null && time != null) ...[
+          if (preview != null) ...[
             const SizedBox(height: AppSpacing.lg),
-            PresenceArrivalPreview(
-              result: PresenceRules(schedule).classify(time),
-              schedule: schedule,
-            ),
+            preview,
           ],
         ],
       ),

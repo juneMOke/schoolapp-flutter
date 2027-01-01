@@ -34,7 +34,7 @@ class AppElevation {
     BoxShadow(color: Color(0x0D2C2A26), blurRadius: 8, offset: Offset(0, 2)),
   ];
 
-  // Calendrier scolaire : l'onglet de vue actif, terre cuite qui rayonne.
+  // L'onglet actif d'une bascule, terre cuite qui rayonne.
   static const List<BoxShadow> calendarTabSelected = [
     BoxShadow(
       color: AppColors.calendarTabsShadow,

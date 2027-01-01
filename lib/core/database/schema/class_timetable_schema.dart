@@ -30,9 +30,10 @@ const TableSchema ttProgrammesTable = TableSchema(
 /// (flux `schedule.timetables`) : version publiée, brouillon ouvert, révision.
 ///
 /// Les gestes de brouillon « commencer » et « abandonner » faits sur
-/// l'appareil y attendent leur envoi (`pending_gesture` START | ABANDON |
-/// RESTART, sur `pending_draft_id`, à l'horloge `pending_clock`) ; RESTART
-/// abandonne d'abord `pending_abandon_draft_id`. Un refus garde son code.
+/// l'appareil y attendent leur envoi (`pending_gesture` START | START_SENT |
+/// ABANDON | RESTART, sur `pending_draft_id`, à l'horloge `pending_clock`) ;
+/// START_SENT est parti sans réponse, RESTART abandonne d'abord
+/// `pending_abandon_draft_id`. Un refus garde son code.
 /// Une classe jamais publiée n'a pas d'en-tête serveur : la ligne locale a
 /// pour id `local:<classe>` jusqu'au premier tirage.
 const TableSchema ttClassTimetablesTable = TableSchema(

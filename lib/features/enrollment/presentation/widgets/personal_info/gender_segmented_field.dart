@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/theme/app_theme.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/gender.dart';
 import 'package:school_app_flutter/core/components/labels/form_field_label.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -7,7 +8,9 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 class GenderSegmentedField extends StatelessWidget {
   final double width;
   final String label;
-  final Gender selectedGender;
+
+  /// `null` : rien de choisi encore (assistant v2, « Il manque : sexe »).
+  final Gender? selectedGender;
   final bool requiredField;
   final String helpMessage;
   final ValueChanged<Gender?> onChanged;
@@ -65,7 +68,8 @@ class GenderSegmentedField extends StatelessWidget {
                       icon: const Icon(Icons.female_rounded, size: 16),
                     ),
                   ],
-                  selected: {selectedGender},
+                  selected: {?selectedGender},
+                  emptySelectionAllowed: selectedGender == null,
                   // En lecture seule, handler no-op : conserve l'apparence active
                   // (sélection visible) ; les taps sont neutralisés par
                   // IgnorePointer. `null` ne sert qu'au vrai désactivé (grisé).
@@ -78,7 +82,10 @@ class GenderSegmentedField extends StatelessWidget {
                     backgroundColor: Colors.white,
                     foregroundColor: AppTheme.textSecondaryColor,
                     selectedForegroundColor: Colors.white,
-                    selectedBackgroundColor: AppTheme.primaryColor,
+                    // Bleu pour un garçon, bordeaux pour une fille, comme partout.
+                    selectedBackgroundColor: selectedGender == Gender.female
+                        ? AppColors.enrollmentStatsFemale
+                        : AppColors.bleuArdoise,
                     side: BorderSide(
                       color: AppTheme.primaryColor.withValues(alpha: 0.25),
                     ),

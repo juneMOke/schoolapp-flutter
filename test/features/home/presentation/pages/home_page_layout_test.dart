@@ -53,17 +53,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(MenuItemButton), findsWidgets);
 
-    expect(
-      find.widgetWithText(MenuItemButton, 'Comptes élèves'),
-      findsOneWidget,
-    );
+    expect(find.widgetWithText(MenuItemButton, 'Encaissement'), findsOneWidget);
     // La barre est restée repliée.
     expect(find.byTooltip('Étendre le menu'), findsOneWidget);
   });
 
   testWidgets('HomePage renders mobile scaffold with drawer', (tester) async {
-    await tester.binding.setSurfaceSize(const Size(360, 740));
-    addTearDown(() async => tester.binding.setSurfaceSize(null));
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(360, 740);
+    addTearDown(tester.view.reset);
 
     await tester.pumpWidget(buildShellHarness());
     await tester.pumpAndSettle();
@@ -85,8 +83,9 @@ void main() {
   testWidgets('HomePage compact : le hamburger ouvre le tiroir', (
     tester,
   ) async {
-    await tester.binding.setSurfaceSize(const Size(700, 740));
-    addTearDown(() async => tester.binding.setSurfaceSize(null));
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(700, 740);
+    addTearDown(tester.view.reset);
 
     await tester.pumpWidget(buildShellHarness());
     await tester.pumpAndSettle();
@@ -111,8 +110,9 @@ void main() {
   testWidgets('HomePage keeps compact drawer below 760 breakpoint', (
     tester,
   ) async {
-    await tester.binding.setSurfaceSize(const Size(700, 740));
-    addTearDown(() async => tester.binding.setSurfaceSize(null));
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(700, 740);
+    addTearDown(tester.view.reset);
 
     await tester.pumpWidget(buildShellHarness());
     await tester.pumpAndSettle();
@@ -129,8 +129,9 @@ void main() {
   testWidgets(
     'HomePage compact : taper l\'entrée « Accueil » ferme le tiroir',
     (tester) async {
-      await tester.binding.setSurfaceSize(const Size(700, 740));
-      addTearDown(() async => tester.binding.setSurfaceSize(null));
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(700, 740);
+      addTearDown(tester.view.reset);
 
       await tester.pumpWidget(buildShellHarness());
       await tester.pumpAndSettle();
@@ -187,7 +188,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(
-        find.widgetWithText(MenuItemButton, 'Comptes élèves'),
+        find.widgetWithText(MenuItemButton, 'Encaissement'),
         findsOneWidget,
       );
     });

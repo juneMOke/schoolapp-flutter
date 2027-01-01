@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_format.dart';
+import 'package:school_app_flutter/features/palmares/presentation/helpers/palmares_tones.dart';
 import 'package:school_app_flutter/features/palmares/domain/entities/palmares.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -22,6 +24,11 @@ abstract final class PalmaresFormat {
     if (rest == 0) return '$whole';
     return '$whole,${rest % 10 == 0 ? rest ~/ 10 : rest.toString().padLeft(2, '0')}';
   }
+
+  /// Le pourcentage à l'unité, vers le bas sous la moitié : le même élève a
+  /// le même chiffre sur la feuille, la liste, la fiche et la cérémonie.
+  static String unit(double? value) =>
+      ResultsFormat.rate(value, PalmaresTones.halfPercent.round());
 
   static String percent(double value) =>
       value.toStringAsFixed(2).replaceFirst('.', ',');

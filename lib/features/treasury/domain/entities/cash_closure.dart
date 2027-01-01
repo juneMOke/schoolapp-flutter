@@ -51,7 +51,10 @@ class CashClosure extends Equatable {
 
   bool get hasGap => gapInCents != 0;
 
-  /// La caissière clôture ; tout autre rôle autorisé est le promoteur.
+  /// L'équipe ETEELO, entrée dans l'école.
+  bool get closedByTeam => closedByRole == 'SUPER_ADMIN';
+
+  /// La caissière clôture ; tout autre rôle de l'école est le promoteur.
   bool get closedByCashier => closedByRole == 'ACCOUNTANT';
 
   @override

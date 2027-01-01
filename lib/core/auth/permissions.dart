@@ -101,6 +101,13 @@ enum Perm {
   boutiqueSaleRead('boutique.sale.read'),
   boutiqueSaleWrite('boutique.sale.write'),
 
+  /// Réception, et inventaire conforme (Boutique v2).
+  boutiqueStockWrite('boutique.stock.write'),
+
+  /// Inventaire avec écart, et comptage de départ : la direction.
+  boutiqueStockAdjust('boutique.stock.adjust'),
+  boutiqueSaleCancel('boutique.sale.cancel'),
+
   // ── Dépenses ──────────────────────────────────────────────────────────────
   // Le registre des frais de fonctionnement. Retirer n'est pas saisir : une
   // école peut confier la saisie sans confier le retrait — même frontière que
@@ -185,6 +192,11 @@ enum Perm {
   // DIRECTOR et SUPER_ADMIN seuls. Déclaré avant que le serveur ne le sème
   // (lot back P0) : sans lui, les gestes de la direction restent masqués.
   hrPayManage('hr.pay.manage'),
+  // Déclarer un paiement dont l'accord a été donné hors de l'application
+  // (Paie v2, contrat §1.3) : ACCOUNTANT, DIRECTOR et SUPER_ADMIN. Déclaré
+  // avant que le serveur ne le sème (lot back B1) : sans lui, déclarer reste
+  // masqué.
+  hrPayDeclare('hr.pay.declare'),
   hrDocumentRead('hr.document.read'),
   hrDocumentWrite('hr.document.write'),
   // Le Pointage du personnel (sous-module B), arrêté avec le back le
@@ -202,6 +214,9 @@ enum Perm {
   // ── Classes ───────────────────────────────────────────────────────────────
   classroomRead('classroom.read'),
   classroomWrite('classroom.write'),
+  // Répartir les élèves sans pouvoir créer de classe (Classes v2, décision 1) :
+  // SECRETARY, ACADEMIC_ADMIN, DIRECTOR, SUPER_ADMIN.
+  classroomAssign('classroom.assign'),
   classroomDelete('classroom.delete'),
   classroomStatsRead('classroom.stats.read'),
 
@@ -238,6 +253,9 @@ enum Perm {
   // Résultats ▸ Tableau de bord : les chiffres de toute l'école (direction,
   // administration académique).
   academicsStatsRead('academics.stats.read'),
+
+  /// Relancer les enseignants à qui il manque des notes (Résultats v2).
+  academicsTeacherRemind('academics.teacher.remind'),
   // Rouvrir une période close (motif obligatoire) : la direction seule.
   academicsPeriodReopen('academics.period.reopen'),
   academicsReferentialRead('academics.referential.read'),
@@ -245,6 +263,13 @@ enum Perm {
   // Le programme de cours : seul le professeur affecté au cours écrit ; la
   // direction le lit sous `academicsCourseRead`.
   academicsProgrammeWrite('academics.programme.write'),
+
+  // Fixer le programme de l'école (chapitres, ordre, leçons laissées de côté) :
+  // la direction et le conseiller pédagogique, en ligne.
+  academicsProgrammeManage('academics.programme.manage'),
+  // Journal des enseignants : lire la semaine de tous, viser, remarquer,
+  // relancer. La direction et le conseiller pédagogique, en ligne.
+  academicsJournalReview('academics.journal.review'),
   // Publier aux parents le sujet, le corrigé ou les notes d'une évaluation
   // (WhatsApp) : l'enseignant pour son cours ; `academics.publication.manage`
   // pour la direction, sur tout cours de l'école (sans garde de propriété).

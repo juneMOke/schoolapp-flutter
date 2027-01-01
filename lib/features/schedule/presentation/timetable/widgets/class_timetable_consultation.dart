@@ -2,52 +2,44 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/keyboard/page_action_shortcut.dart';
+import 'package:school_app_flutter/core/components/motion/et_popin_route.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
+import 'package:school_app_flutter/core/components/results/results_sticky.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/device/desktop_platform.dart';
 import 'package:school_app_flutter/core/helpers/school_time.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/timetable/class_timetable_view.dart';
-import 'package:school_app_flutter/features/schedule/domain/entities/weekday.dart';
-import 'package:school_app_flutter/features/schedule/domain/services/timetable_metrics.dart';
-import 'package:school_app_flutter/features/schedule/presentation/helpers/schedule_class_palette.dart';
+import 'package:school_app_flutter/features/schedule/domain/entities/timetable_cell.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/bloc/class_timetable_cubit.dart';
-import 'package:school_app_flutter/features/schedule/presentation/timetable/class_week_builder.dart';
-import 'package:school_app_flutter/features/schedule/presentation/timetable/draft_conflicts.dart';
-import 'package:school_app_flutter/features/schedule/presentation/timetable/print_action.dart';
-import 'package:school_app_flutter/features/schedule/presentation/timetable/timetable_marks.dart';
-import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/class_day_view.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/shown_week.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/class_timetable_distribution.dart';
-import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/class_timetable_summary.dart';
-import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/consultation_actions.dart';
-import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/dated_week_bar.dart';
-import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/session_opener.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/period_banners.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/popins/session_popin.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/published_week.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/toolbar/consultation_toolbar.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/toolbar/week_stepper.dart';
 import 'package:school_app_flutter/features/schedule/presentation/widgets/schedule_view_mode.dart';
-import 'package:school_app_flutter/features/schedule/presentation/widgets/schedule_week_grid.dart';
-import 'package:school_app_flutter/features/school_calendar/domain/services/calendar_days.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// La version publiée d'une classe (EDT §4.1, colonne Consultation) : la
-/// synthèse et « En cours », la barre d'actions et la semaine datée, ses
-/// jours fermés (barrés, R17), la grille ou la journée, puis la répartition —
-/// où survoler un cours le repère (I5) et toucher un domaine filtre (I6).
-/// Toucher une séance ouvre O1 (I4).
+/// La version publiée d'une classe : les outils (collés, sauf au téléphone), un
+/// bandeau par événement qui suspend les cours, la semaine ou la journée
+/// datée, puis la répartition — où survoler un cours le repère et toucher un
+/// domaine filtre. Toucher une séance ouvre sa fiche.
 class ClassTimetableConsultation extends StatefulWidget {
   final ClassTimetableState state;
   final ClassTimetableCubit cubit;
   final ClassTimetableView view;
 
-  /// « Modifier » (I7) et « Copier… » (I15), si l'utilisateur peut construire.
+  /// « Modifier » et « Copier… », si l'utilisateur peut construire.
   final VoidCallback? onEdit;
   final VoidCallback? onCopy;
+  final VoidCallback? onPrint;
 
-  /// L'avis des gestes faits sur un brouillon fini (R18), s'il y en a.
-  final Widget? ended;
-
-  /// « Imprimer » demande le réseau : la pièce vient du serveur (R16).
+  /// « Imprimer » demande le réseau : la pièce vient du serveur.
   final bool online;
 
-  /// L'instant présent (« aujourd'hui », « En cours », R11) ; l'horloge par
-  /// défaut.
+  /// L'instant présent (« aujourd'hui », « En cours »).
   final DateTime Function() clock;
 
   const ClassTimetableConsultation({
@@ -57,7 +49,7 @@ class ClassTimetableConsultation extends StatefulWidget {
     required this.view,
     this.onEdit,
     this.onCopy,
-    this.ended,
+    this.onPrint,
     this.online = true,
     this.clock = DateTime.now,
   });
@@ -69,11 +61,41 @@ class ClassTimetableConsultation extends StatefulWidget {
 
 class _ClassTimetableConsultationState
     extends State<ClassTimetableConsultation> {
-  String? _linked;
+  Set<String>? _linked;
   String? _domain;
+  bool _forward = true;
+  late DateTime _monday = widget.cubit.shownWeek;
 
-  void _hover(String? coursId) {
-    if (_linked != coursId) setState(() => _linked = coursId);
+  @override
+  void didUpdateWidget(ClassTimetableConsultation oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final monday = widget.cubit.shownWeek;
+    if (monday != _monday) {
+      _forward = monday.isAfter(_monday);
+      _monday = monday;
+    }
+    // Une autre classe n'a pas forcément ce domaine.
+    if (oldWidget.view.classroom.classroomId !=
+        widget.view.classroom.classroomId) {
+      _domain = null;
+      _linked = null;
+    }
+  }
+
+  void _link(Set<String>? cours) => setState(() => _linked = cours);
+
+  void _open(TimetableCell cell, String? currentId) {
+    final view = widget.view;
+    final source = view.published
+        .where((c) => c.id == cell.sessionId)
+        .firstOrNull;
+    if (source == null) return;
+    unawaited(
+      showKubaPopin<void>(
+        context,
+        SessionPopin(view: view, cell: source, currentId: currentId),
+      ),
+    );
   }
 
   @override
@@ -83,135 +105,86 @@ class _ClassTimetableConsultationState
     final cubit = widget.cubit;
     final view = widget.view;
     final calendar = state.calendar;
-    final isThisWeek = state.week == null;
-    final monday = state.week ?? cubit.thisWeek;
-    final closed = TimetableMarks.closedDays(calendar, l10n);
-    final instant = widget.clock();
-    final wallClock = SchoolTime.wallClock(instant);
-    // R11 : « aujourd'hui » et « En cours » cette semaine seulement, jamais
-    // un jour sans cours (férié, vacances).
-    final weekday = isThisWeek ? CurrentSession.weekdayOf(wallClock) : null;
-    final today = closed.containsKey(weekday) ? null : weekday;
-    final now = isThisWeek
-        ? TimetableMarks.now(view, calendar, wallClock)
-        : null;
-    final visible = _domain == null
-        ? null
-        : {
-            for (final c in view.programme)
-              if (c.domainId == _domain) c.coursId,
-          };
-    final marks = ScheduleGridMarks(
-      closedDays: closed,
-      currentSessionId: now?.current?.id,
-      linkedCoursId: _linked,
-      visibleCoursIds: visible,
-      onHoverCours: _hover,
-    );
-    final week = ClassWeekBuilder.build(view, view.published);
-    final palette = ScheduleClassPalette.byCourse(
-      ClassWeekBuilder.courseVisuals(view),
-    );
-    final dates = {
-      for (final day in Weekday.values)
-        day: CalendarDays.addDays(monday, day.index),
-    };
-    final opener = SessionOpener(
+    final week = ShownWeek.of(
+      state: state,
       view: view,
-      dates: dates,
-      currentId: now?.current?.id,
+      monday: _monday,
+      thisWeek: cubit.thisWeek,
+      wallClock: SchoolTime.wallClock(widget.clock()),
+      l10n: l10n,
     );
-    // R16 : seule une classe publiée s'imprime ; hors ligne, le bouton reste
-    // visible et inactif, avec sa raison.
-    final published = view.header?.isPublished ?? false;
-    final print = published && widget.online && !state.busy
-        ? () => unawaited(printTimetable(context, cubit))
-        : null;
     return LayoutBuilder(
       builder: (context, constraints) {
+        final width = constraints.maxWidth;
+        final narrow = width < AppBreakpoints.dataTableCardsMax;
         final mode =
             state.mode ??
-            (defaultScheduleViewMode(constraints.maxWidth) ==
-                    ScheduleViewMode.day
+            (defaultScheduleViewMode(width) == ScheduleViewMode.day
                 ? ClassTimetableMode.day
                 : ClassTimetableMode.week);
-        final narrow = constraints.maxWidth < AppBreakpoints.dataTableCardsMax;
-        final body = mode == ClassTimetableMode.week
-            ? ScheduleWeekGrid(
-                timetable: week,
-                palette: palette,
-                today: today,
-                keepSaturday: true,
-                marks: marks,
-                look: ScheduleGridLook.classTimetable,
-                dates: dates,
-                onOpenCell: (cell) => unawaited(opener.open(context, cell)),
-              )
-            : ClassDayView(
-                timetable: week,
-                palette: palette,
-                today: today,
-                selectedDay: state.day ?? weekday ?? Weekday.mon,
-                onDaySelected: cubit.setDay,
-                marks: marks,
-                dates: dates,
-                domains: ClassWeekBuilder.domainLabels(view, l10n),
-                onOpenCell: (cell) => unawaited(opener.open(context, cell)),
-              );
+        final toolbar = ConsultationToolbar(
+          mode: mode,
+          onMode: cubit.setMode,
+          narrow: narrow,
+          online: widget.online,
+          published: view.header?.isPublished ?? false,
+          onPrint: widget.onPrint,
+          onCopy: widget.onCopy,
+          onEdit: widget.onEdit,
+          week: WeekStepper(
+            monday: _monday,
+            thisWeek: cubit.thisWeek,
+            resumption: state.resumption,
+            expand: narrow,
+            onShift: (delta) => unawaited(cubit.shiftWeek(delta)),
+            onWeek: (monday) => unawaited(cubit.setWeek(monday)),
+          ),
+        );
+        Widget page(Widget bar) => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: AppSpacing.lg,
+          children: [
+            bar,
+            if (calendar != null && PeriodBanners.speaks(calendar))
+              PeriodBanners(week: calendar),
+            EtStepSwitcher(
+              stepKey: (mode, _monday),
+              forward: _forward,
+              child: PublishedWeek(
+                view: view,
+                mode: mode,
+                week: week,
+                linked: _linked,
+                domain: _domain,
+                onLink: _link,
+                onDay: cubit.setDay,
+                onOpen: (cell) => _open(cell, week.now?.current?.id),
+              ),
+            ),
+            ClassTimetableDistribution(
+              view: view,
+              cells: view.published,
+              linked: _linked,
+              onLink: _link,
+              hint: mode == ClassTimetableMode.week
+                  ? expectsPhysicalKeyboard
+                        ? l10n.agdTtHoverHint
+                        : l10n.agdTtTapHint
+                  : null,
+              domainFilter: _domain,
+              onDomainFilter: (d) => setState(() => _domain = d),
+            ),
+          ],
+        );
         return PageActionShortcut(
           action: PageAction.print,
-          onInvoke: print,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              ?widget.ended,
-              ClassTimetableSummary(
-                view: view,
-                cells: view.published,
-                now: now,
-                conflicts: DraftConflicts.ofCells(view, view.published).length,
-              ),
-              const SizedBox(height: AppSpacing.md),
-              ConsultationActions(
-                mode: mode,
-                onMode: cubit.setMode,
-                week: DatedWeekBar(
-                  monday: monday,
-                  isThisWeek: isThisWeek,
-                  expand: narrow,
-                  onPrevious: () => unawaited(cubit.shiftWeek(-1)),
-                  onNext: () => unawaited(cubit.shiftWeek(1)),
-                  onThisWeek: () => unawaited(cubit.setWeek(null)),
+          onInvoke: widget.onPrint,
+          child: narrow
+              ? page(toolbar)
+              : ResultsStickyFrame(
+                  sticky: toolbar,
+                  builder: (context, slot) => page(slot),
                 ),
-                published: published,
-                online: widget.online,
-                narrow: narrow,
-                onPrint: print,
-                onCopy: widget.onCopy,
-                onEdit: widget.onEdit,
-              ),
-              if (calendar != null) ...[
-                const SizedBox(height: AppSpacing.md),
-                PeriodBanners(week: calendar),
-              ],
-              const SizedBox(height: AppSpacing.md),
-              body,
-              const SizedBox(height: AppSpacing.lg),
-              ClassTimetableDistribution(
-                view: view,
-                cells: view.published,
-                linkedCoursId: _linked,
-                onHoverCours: _hover,
-                hint: mode == ClassTimetableMode.week
-                    ? expectsPhysicalKeyboard
-                          ? l10n.classTimetableHoverHint
-                          : l10n.classTimetableTapHint
-                    : null,
-                domainFilter: _domain,
-                onDomainFilter: (d) => setState(() => _domain = d),
-              ),
-            ],
-          ),
         );
       },
     );

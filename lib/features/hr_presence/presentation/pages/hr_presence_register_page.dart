@@ -4,19 +4,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/components/app_bars/module_top_bar.dart';
 import 'package:school_app_flutter/core/components/keyboard/page_action_shortcut.dart';
-import 'package:school_app_flutter/core/components/skeletons/eteelo_list_skeleton.dart';
 import 'package:school_app_flutter/core/components/status/eteelo_notice.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/register_banner.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/register_body.dart';
+import 'package:school_app_flutter/features/hr_presence/presentation/widgets/register/undo_toast.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/layout/page_content_width.dart';
 import 'package:school_app_flutter/core/layout/shell_chrome.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/widgets/app_page_background.dart';
-import 'package:school_app_flutter/features/hr_personnel/presentation/widgets/hr_personnel_header.dart';
+import 'package:school_app_flutter/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:school_app_flutter/features/auth/presentation/bloc/auth_event.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/widgets/hr_register_location.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_attendance_cubit.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_attendance_state.dart';
-import 'package:school_app_flutter/features/staff/presentation/widgets/attendance/register/staff_register_tab.dart';
-import 'package:school_app_flutter/features/staff/presentation/widgets/attendance/staff_attendance_notices.dart';
 import 'package:school_app_flutter/features/staff/presentation/widgets/states/staff_results_error_state.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/core/presence/presentation/presence_day_leave_guard.dart';
@@ -37,7 +38,10 @@ class HrPresenceRegisterPage extends StatelessWidget {
 }
 
 class HrPresenceRegisterScreen extends StatelessWidget {
-  const HrPresenceRegisterScreen({super.key});
+  /// L'heure de la tablette ; fixée par les tests.
+  final DateTime Function() now;
+
+  const HrPresenceRegisterScreen({super.key, this.now = DateTime.now});
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +64,7 @@ class HrPresenceRegisterScreen extends StatelessWidget {
           listenWhen: (previous, current) =>
               current.notice != null && previous.notice != current.notice,
           listener: (context, state) =>
-              showStaffAttendanceNotice(context, state.notice!),
+              showRegisterNotice(context, state.notice!),
           buildWhen: (previous, current) =>
               previous.copyWith(notice: current.notice) != current,
           builder: (context, state) {
@@ -80,30 +84,31 @@ class HrPresenceRegisterScreen extends StatelessWidget {
     );
   }
 
-  Widget _body(BuildContext context, StaffAttendanceState state) {
-    final l10n = AppLocalizations.of(context)!;
-    final cubit = context.read<StaffAttendanceCubit>();
-    final header = HrPersonnelHeader(subtitle: l10n.hrPresenceRegisterSubtitle);
-    final Widget content = switch (state.load) {
-      StaffAttendanceLoad.failure => StaffResultsErrorState(
-        failure: state.failure,
-        onRetry: cubit.load,
-      ),
-      StaffAttendanceLoad.loading => const EteeloListSkeleton(rowCount: 8),
-      StaffAttendanceLoad.ready => StaffRegisterTab(state: state),
-    };
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        header,
-        const SizedBox(height: AppSpacing.lg),
-        if (state.load == StaffAttendanceLoad.ready &&
-            !state.snapshot.hasEverSynced) ...[
-          EteeloNotice.warning(l10n.staffFileNotYetSynced),
-          const SizedBox(height: AppSpacing.lg),
-        ],
-        content,
-      ],
-    );
-  }
+  Widget _body(BuildContext context, StaffAttendanceState state) =>
+      LayoutBuilder(
+        builder: (context, constraints) {
+          final l10n = AppLocalizations.of(context)!;
+          final width = constraints.maxWidth;
+          final neverSynced =
+              state.load == StaffAttendanceLoad.ready &&
+              !state.snapshot.hasEverSynced;
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: AppSpacing.lg,
+            children: [
+              RegisterBanner(state: state, width: width),
+              if (neverSynced) EteeloNotice.warning(l10n.staffFileNotYetSynced),
+              if (state.load == StaffAttendanceLoad.failure)
+                StaffResultsErrorState(
+                  failure: state.failure,
+                  onRetry: context.read<StaffAttendanceCubit>().load,
+                  onReconnect: () =>
+                      context.read<AuthBloc>().add(const AuthLogoutRequested()),
+                )
+              else
+                RegisterBody(state: state, width: width, now: now),
+            ],
+          );
+        },
+      );
 }

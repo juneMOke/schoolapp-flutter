@@ -19,15 +19,55 @@ class KubaBanner extends StatelessWidget {
   /// Le liseré tricolore en pied ; vrai par défaut.
   final bool stripe;
 
+  /// Un filet or en tête, qui s'efface vers la droite (bandeaux du module
+  /// Inscriptions v2) ; faux par défaut.
+  final bool goldFilet;
+
+  /// La marge de chaque côté ; 16 par défaut.
+  final double side;
+
+  /// La marge du bas ; 16 par défaut, 0 quand des onglets touchent le bord.
+  final double bottom;
+
   const KubaBanner({
     super.key,
     required this.child,
     this.colors,
     this.stripe = true,
+    this.goldFilet = false,
+    this.side = AppSpacing.lg,
+    this.bottom = AppSpacing.lg,
   });
 
   @override
-  Widget build(BuildContext context) => ClipRRect(
+  Widget build(BuildContext context) {
+    final banner = _banner();
+    if (!goldFilet) return banner;
+    return Stack(
+      children: [
+        banner,
+        Positioned(
+          top: 0,
+          left: AppRadius.card.x,
+          right: AppRadius.card.x,
+          height: AppDimensions.insBannerFiletHeight,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [
+                  AppColors.orDoux,
+                  AppColors.orDoux.withValues(alpha: 0),
+                ],
+                stops: const [0, AppDimensions.insSectionFiletFadeStop],
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _banner() => ClipRRect(
     borderRadius: AppRadius.brCard,
     child: DecoratedBox(
       decoration: BoxDecoration(
@@ -49,10 +89,10 @@ class KubaBanner extends StatelessWidget {
           const KubaPatternLayer(),
           Padding(
             padding: EdgeInsets.fromLTRB(
+              side,
               AppSpacing.lg,
-              AppSpacing.lg,
-              AppSpacing.lg,
-              AppSpacing.lg + (stripe ? AppDimensions.kubaBannerStripe : 0),
+              side,
+              bottom + (stripe ? AppDimensions.kubaBannerStripe : 0),
             ),
             child: child,
           ),

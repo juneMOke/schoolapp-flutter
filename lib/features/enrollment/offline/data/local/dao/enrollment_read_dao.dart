@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/classes/data/datasources/offline/composed_classroom_sql.dart';
 import 'package:school_app_flutter/core/database/projections/enrollment_suspension_sql.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_dao_support.dart';
@@ -35,7 +36,8 @@ class EnrollmentReadDao {
   /// La période de désactivation ouverte (au plus une par inscription, index
   /// unique partiel) vient aussi en `LEFT JOIN` : la ligne dit si l'élève est
   /// désactivé, et depuis quand.
-  static const String _listSelect = '''
+  static final String _listSelect =
+      '''
     SELECT e.id AS enrollment_id, e.student_id AS student_id,
            e.enrollment_type AS enrollment_type, e.status AS enrollment_status,
            e.enrollment_date AS enrollment_date,
@@ -46,7 +48,10 @@ class EnrollmentReadDao {
            slg.name AS school_level_group_name,
            s.first_name AS first_name, s.last_name AS last_name,
            s.surname AS surname, s.date_of_birth AS date_of_birth,
-           s.gender AS gender, s.matriculation_number AS matriculation_number,
+           s.birth_place AS birth_place, s.nationality AS nationality,
+           s.gender AS gender,
+           COALESCE(NULLIF(e.annual_matriculation_number, ''),
+                    s.matriculation_number) AS matriculation_number,
            e.academic_year_id AS academic_year_id,
            e.review_note AS review_note,
            es.suspended_at AS suspended_at, es.reason AS suspension_reason,
@@ -59,6 +64,7 @@ class EnrollmentReadDao {
            e.previous_rate AS previous_rate,
            e.previous_rank AS previous_rank,
            e.validated_previous_year AS validated_previous_year,
+           e.first_schooling AS first_schooling,
            (SELECT GROUP_CONCAT(
                      COALESCE(p.phone_number, '') || COALESCE(
                        (SELECT char(30) || GROUP_CONCAT(x.e164, char(30))
@@ -69,13 +75,13 @@ class EnrollmentReadDao {
              WHERE sp.student_id = e.student_id) AS guardian_phones,
            (SELECT COUNT(*) FROM student_parent sp
              WHERE sp.student_id = e.student_id) AS guardian_count,
-           (SELECT cm.classroom_id FROM ref_classroom_members cm
+           (SELECT ${composedClassroomSql('cm')} FROM ref_classroom_members cm
              WHERE cm.student_id = e.student_id
                AND cm.academic_year_id = e.academic_year_id
                AND cm.status = 'ACTIVE'
              ORDER BY cm.updated_at DESC LIMIT 1) AS classroom_id,
            (SELECT rc.name FROM ref_classroom_members cm
-              JOIN ref_classrooms rc ON rc.id = cm.classroom_id
+              JOIN ref_classrooms rc ON rc.id = ${composedClassroomSql('cm')}
              WHERE cm.student_id = e.student_id
                AND cm.academic_year_id = e.academic_year_id
                AND cm.status = 'ACTIVE'
@@ -117,7 +123,7 @@ class EnrollmentReadDao {
           r['suspended_at'] as String? ?? '',
         )?.toLocal(),
         suspensionReason: r['suspension_reason'] as String?,
-        dossierGaps: DossierCompleteness.missing(_completenessOf(r)),
+        dossierGaps: DossierCompleteness.missing(completenessOf(r)),
         classroomId: r['classroom_id'] as String?,
         classroomName: r['classroom_name'] as String?,
         reviewNote: ReviewNote.decode(r['review_note'] as String?),
@@ -126,11 +132,14 @@ class EnrollmentReadDao {
   /// Entrées de la règle R3 lues sur une ligne de [_listSelect]. Un tuteur
   /// sans numéro compte comme une liste vide : il ne rend pas le dossier
   /// joignable.
-  static DossierCompletenessInput _completenessOf(Map<String, Object?> r) {
+  static DossierCompletenessInput completenessOf(Map<String, Object?> r) {
     final phones = (r['guardian_phones'] as String? ?? '').split('\x1F');
     final count = r['guardian_count'] as int? ?? 0;
     return DossierCompletenessInput(
       firstName: r['first_name'] as String?,
+      dateOfBirth: r['date_of_birth'] as String?,
+      birthPlace: r['birth_place'] as String?,
+      nationality: r['nationality'] as String?,
       municipality: r['municipality'] as String?,
       neighborhood: r['neighborhood'] as String?,
       previousYearValues: [
@@ -143,6 +152,9 @@ class EnrollmentReadDao {
         r['previous_rank'],
         r['validated_previous_year'],
       ],
+      // Q9 (vecteurs v4) : une première scolarisation n'a pas d'année
+      // précédente à fournir.
+      firstSchooling: (r['first_schooling'] as int? ?? 0) == 1,
       // Un tuteur par segment (séparateur 31), ses numéros séparés par 30 :
       // principal puis secondaires (R11) — tous comptent pour R3.
       guardianPhones: [

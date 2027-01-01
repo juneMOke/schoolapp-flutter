@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/layout/leading_trailing_row.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -32,16 +33,11 @@ class CoteBulletinFooter extends StatelessWidget {
       builder: (context, state) {
         if (state is! CoteSaisieReady) return const SizedBox.shrink();
         final calc = state.current;
-        final group = CoteLabels.firstGroupShort(
-          l10n,
-          state.classe,
-          state.columns,
-        );
         final rejected = _rejected(state);
         return Container(
-          padding: const EdgeInsets.all(AppSpacing.md),
-          decoration: const BoxDecoration(
-            border: Border(top: BorderSide(color: AppColors.border)),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppDimensions.coteGridEdge,
+            vertical: AppSpacing.md,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -52,19 +48,7 @@ class CoteBulletinFooter extends StatelessWidget {
                 leading: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      l10n.coteFooterRule(group),
-                      style: AppTypography.bodySmall.copyWith(
-                        color: AppColors.textSecondary,
-                      ),
-                    ),
-                    if (calc.provisoire)
-                      Text(
-                        l10n.coteFooterProvisional(calc.filled, calc.cells),
-                        style: AppTypography.bodySmall.copyWith(
-                          color: AppColors.textSecondary,
-                        ),
-                      ),
+                    _rule(l10n, state),
                     if (calc.invalid > 0)
                       Padding(
                         padding: const EdgeInsets.only(top: AppSpacing.xs),
@@ -93,6 +77,7 @@ class CoteBulletinFooter extends StatelessWidget {
                 trailing: EteeloButton.primary(
                   label: l10n.coteStudentNext,
                   icon: Icons.chevron_right_rounded,
+                  size: EteeloButtonSize.regular,
                   fullWidth: false,
                   onPressed: state.hasNext
                       ? () {
@@ -108,6 +93,59 @@ class CoteBulletinFooter extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+
+  /// « Total trimestre = 2 périodes + examen. Provisoire : calculé sur 12
+  /// notes saisies sur 24. »
+  Widget _rule(AppLocalizations l10n, CoteSaisieReady state) {
+    final unit = ResultsUnitScope.word(stages: state.classe.unite.parEtape);
+    final calc = state.current;
+    final total = CoteLabels.footerTotal(l10n, state.classe, state.scope);
+    final periods = {
+      for (final c in state.columns)
+        if (c.isInput && !c.isExamen) c.numero,
+    }.length;
+    final rule = total == null
+        ? l10n.coteFooterRule(
+            CoteLabels.firstGroupShort(l10n, state.classe, state.columns),
+            unit,
+          )
+        : l10n.coteFooterGroupRule(periods, unit);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Icon(
+          Icons.percent_rounded,
+          size: AppDimensions.coteInlineIconSize,
+          color: AppColors.textSecondary,
+        ),
+        const SizedBox(width: AppSpacing.sm),
+        Expanded(
+          child: Text.rich(
+            TextSpan(
+              children: [
+                if (total != null)
+                  TextSpan(
+                    text: '$total ',
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                TextSpan(text: rule),
+                if (calc.provisoire)
+                  TextSpan(
+                    text:
+                        ' ${l10n.coteFooterProvisional(calc.filled, calc.cells)}',
+                  ),
+              ],
+            ),
+            style: AppTypography.bodySmall.copyWith(
+              color: AppColors.textSecondary,
+              height: 1.5,
+              letterSpacing: 0,
+            ),
+          ),
+        ),
+      ],
     );
   }
 
@@ -144,7 +182,10 @@ class _RejectedLine extends StatelessWidget {
     final official = cell.serverCote ?? cell.calculee;
     final title =
         '${cours.branche} · ${CoteLabels.columnLong(l10n, state.classe, column)}'
-        '${value == null ? '' : ' : ${formatCote(value)}'}';
+        '${switch (cell.draftStatut) {
+          final statut? => ' : ${CoteLabels.statutShort(l10n, statut)}',
+          null => value == null ? '' : ' : ${formatCote(value)}',
+        }}';
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
       child: Container(

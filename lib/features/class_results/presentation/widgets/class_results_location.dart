@@ -72,10 +72,7 @@ class ClassResultsLocation extends StatelessWidget {
               builder: (context, sheet) =>
                   BlocBuilder<ClassResultsViewCubit, ClassResultsFilters>(
                     buildWhen: (p, c) =>
-                        p.tab != c.tab ||
-                        p.outcome != c.outcome ||
-                        p.gender != c.gender ||
-                        p.bucket != c.bucket,
+                        p.tab != c.tab || p.outcome != c.outcome,
                     builder: (context, filters) => LocationParamsSync(
                       current: ClassResultsAddress(
                         classroomId: results.classroomId,

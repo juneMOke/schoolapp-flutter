@@ -15,6 +15,10 @@ class BulletinsCubit extends Cubit<BulletinsState> {
   final GetPeriodesScolairesUseCase _periodes;
   final BulletinsRepository _repository;
 
+  /// L'étape de l'adresse, tant que les étapes ne sont pas lues : un premier
+  /// chargement raté ne la perd pas.
+  String? _wanted;
+
   BulletinsCubit(this._periodes, this._repository)
     : super(const BulletinsState());
 
@@ -23,18 +27,18 @@ class BulletinsCubit extends Cubit<BulletinsState> {
     emit(
       BulletinsState(status: BulletinsStatus.loading, classroomId: classroomId),
     );
-    await _load(classroomId, selectedId);
+    _wanted = selectedId;
+    await _load(classroomId);
   }
 
   /// Relit les cases et la liste, en gardant la case choisie.
   Future<void> reload() async {
     final classroomId = state.classroomId;
     if (classroomId == null) return;
-    final keep = state.selectedId;
     if (state.status != BulletinsStatus.ready) {
       emit(state.copyWith(status: BulletinsStatus.loading));
     }
-    await _load(classroomId, keep);
+    await _load(classroomId);
   }
 
   /// Choisit une case ; une case à venir ne se choisit pas (spec B2).
@@ -53,7 +57,7 @@ class BulletinsCubit extends Cubit<BulletinsState> {
   /// Relit la liste seule (après une remise : `remisLe` a changé).
   Future<void> reloadList() => _loadList();
 
-  Future<void> _load(String classroomId, String? wanted) async {
+  Future<void> _load(String classroomId) async {
     final result = await _periodes(classroomId);
     if (isClosed || state.classroomId != classroomId) return;
     await result.fold(
@@ -66,6 +70,8 @@ class BulletinsCubit extends Cubit<BulletinsState> {
       ),
       (periodes) async {
         final unites = BulletinUnite.of(periodes);
+        // Lue après l'attente : l'étape a pu changer entre-temps.
+        final wanted = state.selectedId ?? _wanted;
         final asked = unites.where((u) => u.id == wanted).firstOrNull;
         final selected = asked != null && unites.choisissable(asked)
             ? asked

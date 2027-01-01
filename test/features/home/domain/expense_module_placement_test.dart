@@ -23,8 +23,9 @@ void main() {
       MenuConstants.expenseDashboardId,
       MenuConstants.expenseRegisterId,
       MenuConstants.expenseQueueId,
+      MenuConstants.expenseSalariesId,
     ]);
-    expect(depenses.subMenus.last.title, 'Validations');
+    expect(depenses.subMenus.last.title, 'Dépenses salariales');
   });
 
   test('Finances ne porte pas les dépenses', () {
@@ -47,14 +48,18 @@ void main() {
       MenuConstants.expenseDashboardId,
       MenuConstants.expenseRegisterId,
       MenuConstants.expenseQueueId,
+      MenuConstants.expenseSalariesId,
     ]);
   });
 
-  test('sans `expense.read`, le menu ENTIER disparaît', () {
+  test('sans `expense.read` ni la paie, le menu ENTIER disparaît', () {
     final menus = MenuFactory.createMenuItems(
       l10n,
       permissions: tousDroits
-          .where((wire) => wire != Perm.expenseRead.wire)
+          .where(
+            (wire) =>
+                wire != Perm.expenseRead.wire && wire != Perm.hrPayRead.wire,
+          )
           .toList(),
     );
     expect(
@@ -72,5 +77,18 @@ void main() {
       (menu) => menu.id == MenuConstants.expenseMenuId,
     );
     expect(depenses.subMenus, hasLength(3));
+  });
+
+  test('la paie seule n’ouvre que les dépenses salariales', () {
+    final menus = MenuFactory.createMenuItems(
+      l10n,
+      permissions: [Perm.hrPayRead.wire],
+    );
+    final depenses = menus.firstWhere(
+      (menu) => menu.id == MenuConstants.expenseMenuId,
+    );
+    expect(depenses.subMenus.map((sub) => sub.id), [
+      MenuConstants.expenseSalariesId,
+    ]);
   });
 }

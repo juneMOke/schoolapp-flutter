@@ -1,45 +1,59 @@
+import 'package:school_app_flutter/features/result_documents/presentation/pages/documents_page.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get_it/get_it.dart';
+import 'package:school_app_flutter/core/theme/tight_text_theme.dart';
 import 'package:school_app_flutter/core/constants/menu_constants.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/pages/class_timetable_page.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/pages/school_calendar_page.dart';
-import 'package:school_app_flutter/features/academics/presentation/pages/courses_coordinator_page.dart';
-import 'package:school_app_flutter/features/academics/presentation/pages/courses_feature_scope.dart';
+import 'package:school_app_flutter/features/academics/presentation/bloc/suivi/evaluations_cubit.dart';
+import 'package:school_app_flutter/features/academics/presentation/helpers/evaluation_tools.dart';
+import 'package:school_app_flutter/features/academics/presentation/pages/evaluations_page.dart';
 import 'package:school_app_flutter/features/attendances/presentation/pages/attendance_feature_scope.dart';
 import 'package:school_app_flutter/features/attendances/presentation/pages/attendance_overview_dashboard_page.dart';
 import 'package:school_app_flutter/features/attendances/presentation/pages/attendance_overview_dashboard_scope.dart';
 import 'package:school_app_flutter/features/attendances/presentation/register/pages/class_presence_page.dart';
 import 'package:school_app_flutter/features/attendances/presentation/justifications/pages/justification_queue_page.dart';
-import 'package:school_app_flutter/features/boutique/presentation/pages/boutique_dashboard_page.dart';
-import 'package:school_app_flutter/features/boutique/presentation/pages/boutique_page.dart';
+import 'package:school_app_flutter/features/boutique/presentation/stock/pages/boutique_stock_page.dart';
+import 'package:school_app_flutter/features/boutique/presentation/dash/pages/shop_dash_scope.dart';
+import 'package:school_app_flutter/features/boutique/presentation/pos/pages/boutique_pos_page.dart';
+import 'package:school_app_flutter/features/class_courses/presentation/cubit/class_courses_cubit.dart';
+import 'package:school_app_flutter/features/class_courses/presentation/pages/class_courses_page.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/pages/journal_coordinator_page.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/pages/journal_feature_scope.dart';
+import 'package:school_app_flutter/features/classes/presentation/lists/pages/class_lists_page.dart';
 import 'package:school_app_flutter/features/classes/presentation/context/classes_list_intent.dart';
+import 'package:school_app_flutter/features/classes/presentation/dashboard/pages/classes_dash_page.dart';
 import 'package:school_app_flutter/features/classes/presentation/pages/classes_feature_scope.dart';
 import 'package:school_app_flutter/features/classes/presentation/pages/classes_list_page.dart';
-import 'package:school_app_flutter/features/classes/presentation/pages/classes_organisation_page.dart';
-import 'package:school_app_flutter/features/classes/presentation/pages/classes_stats_dashboard_page.dart';
+import 'package:school_app_flutter/features/classes/presentation/distribution/pages/classes_distribution_page.dart';
 import 'package:school_app_flutter/features/communication/presentation/pages/announcement_templates_page.dart';
 import 'package:school_app_flutter/features/communication/presentation/pages/announcements_page.dart';
 import 'package:school_app_flutter/features/configuration/presentation/pages/configuration_settings_page.dart';
-import 'package:school_app_flutter/features/course_programme/presentation/pages/programme_coordinator_page.dart';
+import 'package:school_app_flutter/features/school_programmes/presentation/cubit/school_programmes_cubit.dart';
+import 'package:school_app_flutter/features/school_programmes/presentation/pages/school_programmes_page.dart';
+import 'package:school_app_flutter/features/teacher_journals/presentation/cubit/teacher_journals_cubit.dart';
+import 'package:school_app_flutter/features/teacher_journals/presentation/cubit/teacher_sheet_cubit.dart';
+import 'package:school_app_flutter/features/teacher_journals/presentation/pages/teacher_journals_page.dart';
 import 'package:school_app_flutter/features/documents/presentation/pages/documents_feature_scope.dart';
 import 'package:school_app_flutter/features/documents/presentation/pages/documents_page.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/pages/enrollment_feature_scope.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/pages/enrollment_stats_dashboard_page.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/pages/enrollment_stats_dashboard_scope.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/pages/first_registration_page.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/pages/dashboard_v2/ins_tdb_page.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/pages/dashboard_v2/ins_tdb_scope.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/presentation/pages/first_enrollment_page.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/pages/pre_registrations_page.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/pages/re_registrations_page.dart';
-import 'package:school_app_flutter/features/expense/presentation/pages/expense_dashboard_page.dart';
+import 'package:school_app_flutter/features/expense/dashboard_v2/presentation/pages/expense_overview_page.dart';
 import 'package:school_app_flutter/features/expense/presentation/pages/expense_feature_scope.dart';
-import 'package:school_app_flutter/features/expense/presentation/pages/expense_queue_page.dart';
-import 'package:school_app_flutter/features/expense/presentation/pages/expense_register_page.dart';
+import 'package:school_app_flutter/features/expense/queue_v2/presentation/pages/expense_queue_v2_page.dart';
+import 'package:school_app_flutter/features/expense/salaries_v2/presentation/pages/salaries_page.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/pages/expense_register_v2_page.dart';
 import 'package:school_app_flutter/features/treasury/presentation/pages/cash_closing_page.dart';
 import 'package:school_app_flutter/features/treasury/presentation/pages/cash_registers_page.dart';
 import 'package:school_app_flutter/features/treasury/presentation/pages/treasury_dashboard_page.dart';
-import 'package:school_app_flutter/features/finance/presentation/pages/facturation_page.dart';
+import 'package:school_app_flutter/features/finance/fees_v2/presentation/pages/fin_fees_page.dart';
 import 'package:school_app_flutter/features/finance/presentation/pages/finance_feature_scope.dart';
-import 'package:school_app_flutter/features/fees_dashboard/presentation/pages/fees_dashboard_page.dart';
+import 'package:school_app_flutter/features/finance/dashboard_v2/presentation/pages/fin_dash_screen.dart';
 import 'package:school_app_flutter/features/home/presentation/pages/accueil_page.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/pages/hr_dashboard_page.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/pages/hr_personnel_file_page.dart';
@@ -51,7 +65,8 @@ import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_a
 import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_arrears_page.dart';
 import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_dashboard_page.dart';
 import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_settings_page.dart';
-import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_page.dart';
+import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_records_page.dart';
+import 'package:school_app_flutter/features/payroll/presentation/payments/pages/payroll_payments_page.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/pages/fee_control_feature_scope.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/pages/fee_control_page.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/pages/recouvrement_dashboard_page.dart';
@@ -62,9 +77,12 @@ import 'package:school_app_flutter/features/results_dashboard/presentation/pages
 import 'package:school_app_flutter/features/class_results/presentation/pages/class_results_page.dart';
 import 'package:school_app_flutter/features/palmares/presentation/pages/palmares_home_page.dart';
 import 'package:school_app_flutter/features/cotes/presentation/pages/cotes_feature_scope.dart';
-import 'package:school_app_flutter/features/schedule/presentation/pages/schedule_coordinator_page.dart';
+import 'package:school_app_flutter/features/schedule/presentation/pages/teacher_timetable_page.dart';
 import 'package:school_app_flutter/features/schedule/presentation/pages/schedule_feature_scope.dart';
+import 'package:school_app_flutter/features/teacher_courses/presentation/cubit/teacher_courses_cubit.dart';
+import 'package:school_app_flutter/features/teacher_courses/presentation/pages/teacher_courses_page.dart';
 import 'package:school_app_flutter/features/home/presentation/widget/shell/shell_under_construction.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/pages/cashier_page.dart';
 import 'package:school_app_flutter/features/finance/presentation/pages/ticket_printer_settings_page.dart';
 
 /// L'écran que la coquille affiche pour un sous-menu.
@@ -86,9 +104,8 @@ class ShellScreen extends StatelessWidget {
       case MenuConstants.accueilId:
         return const AccueilPage();
       case MenuConstants.inscriptionsDashboardId:
-        return const EnrollmentStatsDashboardScope(
-          child: EnrollmentStatsDashboardPage(),
-        );
+        // Tableau de bord v2 ; l'écran v1 part au lot L10.
+        return const InsTdbScope(child: InsTdbPage());
       // Key distinct par sous-menu : sans elle, Flutter réutilise le même
       // Element `EnrollmentFeatureScope` (même type, même emplacement dans le
       // switch) en basculant entre ces 3 pages — son State n'est alors jamais
@@ -108,7 +125,7 @@ class ShellScreen extends StatelessWidget {
       case MenuConstants.premiereInscriptionId:
         return const EnrollmentFeatureScope(
           key: ValueKey(MenuConstants.premiereInscriptionId),
-          child: FirstRegistrationPage(),
+          child: FirstEnrollmentPage(),
         );
       // Key distinct par sous-menu : sans elle, Flutter réutilise le même
       // Element quand DEUX cas de ce switch rendent le même type de scope au
@@ -121,9 +138,10 @@ class ShellScreen extends StatelessWidget {
       // clé reste, pour que le piège ne se rouvre pas au prochain écran ajouté
       // sous ce scope.
       case MenuConstants.facturationsId:
+        // Finances v2 · encaissement (recherche, compte, encaisser).
         return const FinanceFeatureScope(
           key: ValueKey(MenuConstants.facturationsId),
-          child: FacturationPage(),
+          child: CashierPage(),
         );
       // Même page que la route hors coquille `/finances/boutique`. Elle peint
       // son propre `AppPageBackground`, comme les réglages de Configuration, et
@@ -136,10 +154,12 @@ class ShellScreen extends StatelessWidget {
       case MenuConstants.ticketPrinterId:
         return const TicketPrinterSettingsPage();
       case MenuConstants.boutiqueAchatsId:
-        return const BoutiquePage();
+        return const BoutiquePosPage();
 
       case MenuConstants.boutiqueDashboardId:
-        return const BoutiqueDashboardPage();
+        return const ShopDashScreen();
+      case MenuConstants.boutiqueStockId:
+        return const BoutiqueStockPage();
       // Les trois écrans des dépenses partagent le même type de scope au même
       // emplacement du switch : une clé par sous-menu, sinon Flutter recycle
       // l'Element et le pull de montage ne rejoue pas en passant de l'un à
@@ -151,17 +171,21 @@ class ShellScreen extends StatelessWidget {
       case MenuConstants.expenseDashboardId:
         return const ExpenseFeatureScope(
           key: ValueKey(MenuConstants.expenseDashboardId),
-          child: ExpenseDashboardPage(),
+          child: ExpenseOverviewPage(),
         );
       case MenuConstants.expenseRegisterId:
         return const ExpenseFeatureScope(
           key: ValueKey(MenuConstants.expenseRegisterId),
-          child: ExpenseRegisterPage(),
+          child: ExpenseRegisterV2Page(),
         );
       case MenuConstants.expenseQueueId:
         return const ExpenseFeatureScope(
           key: ValueKey(MenuConstants.expenseQueueId),
-          child: ExpenseQueuePage(),
+          child: ExpenseQueueV2Page(),
+        );
+      case MenuConstants.expenseSalariesId:
+        return const SalariesPage(
+          key: ValueKey(MenuConstants.expenseSalariesId),
         );
       case MenuConstants.treasuryDashboardId:
         return const TreasuryDashboardPage();
@@ -175,8 +199,10 @@ class ShellScreen extends StatelessWidget {
         return const ClassTimetablePage();
       case MenuConstants.hrPayrollDashboardId:
         return const PayrollDashboardPage();
-      case MenuConstants.hrPayrollId:
-        return const PayrollPage();
+      case MenuConstants.hrPayrollPaymentsId:
+        return const PayrollPaymentsPage();
+      case MenuConstants.hrPayrollRecordsId:
+        return const PayrollRecordsPage();
       case MenuConstants.hrPayrollAdvancesId:
         return const PayrollAdvancesPage();
       case MenuConstants.hrPayrollArrearsId:
@@ -219,8 +245,15 @@ class ShellScreen extends StatelessWidget {
           child: DocumentsPage(),
         );
       case MenuConstants.financesDashboardId:
-        return const FeesDashboardPage(
+        // Finances v2 · tableau de bord.
+        return const FinDashScreen(
           key: ValueKey(MenuConstants.financesDashboardId),
+        );
+      // Finances v2 · frais et échéances
+      case MenuConstants.finFeesId:
+        return const TightTextTheme(
+          key: ValueKey(MenuConstants.finFeesId),
+          child: FinFeesPage(),
         );
       // Key distinct par sous-menu : même raison que pour EnrollmentFeatureScope
       // ci-dessus — les 4 cas partagent ClassesFeatureScope (voire ClassesListPage,
@@ -231,17 +264,17 @@ class ShellScreen extends StatelessWidget {
       case MenuConstants.classesDashboardId:
         return const ClassesFeatureScope(
           key: ValueKey(MenuConstants.classesDashboardId),
-          child: ClassesStatsDashboardPage(),
+          child: ClassesDashPage(),
         );
       case MenuConstants.organisationId:
         return const ClassesFeatureScope(
           key: ValueKey(MenuConstants.organisationId),
-          child: ClassesOrganisationPage(),
+          child: ClassesDistributionPage(),
         );
       case MenuConstants.classesListId:
         return const ClassesFeatureScope(
           key: ValueKey(MenuConstants.classesListId),
-          child: ClassesListPage(intent: ClassesListIntent.classesList()),
+          child: ClassListsPage(),
         );
       case MenuConstants.presencesId:
         return const AttendanceFeatureScope(child: ClassPresencePage());
@@ -260,17 +293,41 @@ class ShellScreen extends StatelessWidget {
           child: AttendanceOverviewDashboardPage(),
         );
       case MenuConstants.myCoursesId:
-        return const CoursesFeatureScope(
-          key: ValueKey(MenuConstants.myCoursesId),
-          child: CoursesCoordinatorPage(),
+        return BlocProvider<EvaluationsCubit>(
+          key: const ValueKey(MenuConstants.myCoursesId),
+          create: (_) => GetIt.instance<EvaluationsCubit>(),
+          child: EvaluationsPage(tools: GetIt.instance<EvaluationTools>()),
         );
       case MenuConstants.courseProgrammeId:
-        return const CoursesFeatureScope(
-          key: ValueKey(MenuConstants.courseProgrammeId),
-          child: ProgrammeCoordinatorPage(),
+        return BlocProvider<TeacherCoursesCubit>(
+          key: const ValueKey(MenuConstants.courseProgrammeId),
+          create: (_) => GetIt.instance<TeacherCoursesCubit>(),
+          child: const TeacherCoursesPage(),
+        );
+      case MenuConstants.schoolProgrammesId:
+        return BlocProvider<SchoolProgrammesCubit>(
+          create: (_) => GetIt.instance<SchoolProgrammesCubit>(),
+          child: const SchoolProgrammesPage(),
+        );
+      case MenuConstants.classCoursesId:
+        return BlocProvider<ClassCoursesCubit>(
+          create: (_) => GetIt.instance<ClassCoursesCubit>(),
+          child: const ClassCoursesPage(),
+        );
+      case MenuConstants.teacherJournalsId:
+        return MultiBlocProvider(
+          providers: [
+            BlocProvider<TeacherJournalsCubit>(
+              create: (_) => GetIt.instance<TeacherJournalsCubit>(),
+            ),
+            BlocProvider<TeacherSheetCubit>(
+              create: (_) => GetIt.instance<TeacherSheetCubit>(),
+            ),
+          ],
+          child: const TeacherJournalsPage(),
         );
       case MenuConstants.timetableId:
-        return const ScheduleFeatureScope(child: ScheduleCoordinatorPage());
+        return const ScheduleFeatureScope(child: TeacherTimetablePage());
       case MenuConstants.classJournalId:
         return const JournalFeatureScope(child: JournalCoordinatorPage());
       case MenuConstants.resultatsTableauId:
@@ -283,6 +340,8 @@ class ShellScreen extends StatelessWidget {
         return const PalmaresHomePage();
       case MenuConstants.resultatsBulletinsId:
         return const BulletinsFeatureScope(child: BulletinsPage());
+      case MenuConstants.resultatsDocumentsId:
+        return const ResultDocumentsHomePage();
       // Même page que la route hors coquille `/configuration/settings`, qui
       // reste servie pour le lien profond. Elle ne monte ni Scaffold ni AppBar
       // — elle peint son propre `AppPageBackground` — donc elle s'insère ici

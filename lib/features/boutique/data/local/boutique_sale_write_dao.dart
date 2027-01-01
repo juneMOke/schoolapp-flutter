@@ -5,6 +5,7 @@ import 'package:school_app_flutter/core/offline/outbox_entry.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/boutique/data/local/boutique_receipt_recovery_dao.dart';
 import 'package:school_app_flutter/features/boutique/data/local/boutique_sale_local_models.dart';
+import 'package:school_app_flutter/features/boutique/data/local/boutique_stock_dao.dart';
 import 'package:school_app_flutter/features/boutique/data/sync/boutique_sale_sync_models.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 
@@ -18,6 +19,19 @@ class BoutiqueSaleWriteDao {
   final Database _db;
 
   const BoutiqueSaleWriteDao(this._db);
+
+  /// L'une de ces lignes de panier est déjà dans une vente.
+  Future<bool> anySold(List<String> lineIds) async {
+    if (lineIds.isEmpty) return false;
+    final rows = await _db.query(
+      'boutique_sale_lines',
+      columns: const ['id'],
+      where: 'id IN (${List.filled(lineIds.length, '?').join(', ')})',
+      whereArgs: lineIds,
+      limit: 1,
+    );
+    return rows.isNotEmpty;
+  }
 
   /// Type d'agrégat de l'outbox. Le handler s'y abonne.
   static const String aggregateType = 'BOUTIQUE_SALE';
@@ -41,7 +55,8 @@ class BoutiqueSaleWriteDao {
         await txn.insert(
           'boutique_sale_lines',
           line.toMap(),
-          conflictAlgorithm: ConflictAlgorithm.replace,
+          // Une ligne déjà vendue refuse la vente entière.
+          conflictAlgorithm: ConflictAlgorithm.abort,
         );
       }
       // Les lignes d'encaissement dans la MÊME transaction que la vente et son
@@ -117,10 +132,35 @@ class BoutiqueSaleWriteDao {
           'receipt_verification_url',
         ),
         'updated_at': nowMs,
+        'sold_at': ?ack.soldAt,
       },
       where: 'id = ?',
       whereArgs: [saleId],
     );
+
+    // Le stock d'après la vente, dans la même transaction que son passage à
+    // SYNCED : sans cela la vente compterait deux fois, ou pas du tout.
+    final schoolId = await _schoolOf(txn, saleId);
+    if (schoolId != null) {
+      await BoutiqueStockDao.applyLevelsIn(
+        txn,
+        ack.stockLevels,
+        schoolId: schoolId,
+        nowMs: nowMs,
+      );
+    }
+    for (final entry in ack.deliveredByLine.entries) {
+      await txn.rawUpdate(
+        // Les remises de ce poste encore en file restent acquises.
+        'UPDATE boutique_sale_lines SET delivered_quantity = MIN(quantity, '
+        '? + (SELECT COALESCE(SUM(d.quantity), 0) '
+        'FROM boutique_sale_deliveries d '
+        'WHERE d.line_id = boutique_sale_lines.id '
+        "AND d.sync_status = 'PENDING_SYNC')) "
+        'WHERE id = ? AND sale_id = ?',
+        [entry.value, entry.key, saleId],
+      );
+    }
 
     // Le prix que le catalogue serveur disait, ligne par ligne. Conservé même
     // quand il coïncide : il permet de relire une vente sans rejouer un
@@ -147,6 +187,17 @@ class BoutiqueSaleWriteDao {
       );
     }
   });
+
+  static Future<String?> _schoolOf(DatabaseExecutor txn, String saleId) async {
+    final rows = await txn.query(
+      'boutique_sales',
+      columns: const ['school_id'],
+      where: 'id = ?',
+      whereArgs: [saleId],
+      limit: 1,
+    );
+    return rows.isEmpty ? null : rows.first['school_id'] as String?;
+  }
 
   static Future<Map<String, Object?>?> _receiptOf(
     DatabaseExecutor txn,

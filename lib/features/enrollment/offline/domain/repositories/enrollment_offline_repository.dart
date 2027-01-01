@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/duplicate/known_student_identity.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/entities/draft_stage.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/local_enrollment_entities.dart';
 
 /// Draft d'un tuteur saisi.
@@ -238,7 +239,32 @@ abstract class EnrollmentOfflineRepository {
     bool? formerStudent,
     String? transferReason,
     String? reopenEnrollmentId,
+
+    /// Assistant v2 : l'id du niveau choisi dans la liste de l'école (local,
+    /// jamais poussé ; il sert la proposition R9). Écrit seulement si
+    /// [writePreviousSchoolLevelId] : les autres appelants ne l'effacent pas.
+    String? previousSchoolLevelId,
+    bool writePreviousSchoolLevelId = false,
+
+    /// Q9 : « Première école » (`first_schooling`). `null` = l'appelant n'en
+    /// dit rien (v1) : la valeur rangée est gardée, sauf si un champ de
+    /// l'année précédente est fourni — elle repasse alors à faux, comme au
+    /// serveur (contrat §3.1).
+    bool? firstSchooling,
   });
+
+  /// Assistant v2 : pose la dernière étape franchie d'un brouillon, après
+  /// les écritures de section (qui posent chacune la leur). Sans effet hors
+  /// `DRAFT`.
+  Future<Either<Failure, Unit>> markDraftStage({
+    required String enrollmentId,
+    required DraftStage stage,
+  });
+
+  /// Assistant v2.2 (contrat §4c) : « Ce n'est pas le même élève » retenu
+  /// sur le brouillon, poussé en `student.confirmedNotDuplicate`. Sans effet
+  /// hors `DRAFT`.
+  Future<Either<Failure, Unit>> markNotDuplicate(String enrollmentId);
 
   /// Étape Affectation : UPDATE partiel de l'inscription DRAFT (niveau visé).
   Future<Either<Failure, Unit>> saveDraftTargetAcademic({

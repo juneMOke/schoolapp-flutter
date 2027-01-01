@@ -81,9 +81,7 @@ class _CoteGridScrolledHeaderState extends State<CoteGridScrolledHeader> {
   Widget _header() {
     return DecoratedBox(
       decoration: const BoxDecoration(
-        border: Border.symmetric(
-          vertical: BorderSide(color: AppColors.borderStrong),
-        ),
+        border: Border(right: BorderSide(color: AppColors.borderStrong)),
       ),
       child: ClipRect(
         child: OverflowBox(

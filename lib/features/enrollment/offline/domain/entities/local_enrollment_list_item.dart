@@ -15,6 +15,8 @@ class LocalEnrollmentListItem extends Equatable {
   final OfflineGender gender;
   final EnrollmentType enrollmentType;
   final OfflineEnrollmentStatus status;
+
+  /// Le matricule à montrer : celui de l'année, le classique à défaut.
   final String? matriculationNumber;
   final String enrollmentDate;
   final SyncState syncState;

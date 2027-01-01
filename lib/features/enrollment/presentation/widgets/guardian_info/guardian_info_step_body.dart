@@ -23,6 +23,9 @@ class GuardianInfoStepBody extends StatelessWidget {
   /// plus d'une loupe d'en-tête qui n'aurait désigné personne.
   final ValueChanged<String>? onLinkExistingParent;
   final ValueChanged<String>? onRemoveParent;
+
+  /// Les cartes qui offrent la corbeille ; `null` = toutes.
+  final bool Function(String parentId)? canRemoveParent;
   final ValueChanged<String>? onOpenParent;
   final ValueChanged<String>? onPrimaryParentChanged;
   final String? expandedParentId;
@@ -56,6 +59,11 @@ class GuardianInfoStepBody extends StatelessWidget {
   /// Pied d'étape : « Rattacher un parent existant » (nouvelle carte + recherche).
   final VoidCallback? onLinkExistingFromFooter;
 
+  /// Habillage de l'assistant v2.2 : cartes numérotées, sans l'en-tête
+  /// « Informations des tuteurs » ni l'encart de rattachement (le pied suffit).
+  /// Désactivé par défaut (parcours v1, dossier).
+  final bool numbered;
+
   const GuardianInfoStepBody({
     super.key,
     required this.parentDetails,
@@ -64,6 +72,7 @@ class GuardianInfoStepBody extends StatelessWidget {
     this.onAddParent,
     this.onLinkExistingParent,
     this.onRemoveParent,
+    this.canRemoveParent,
     this.onOpenParent,
     this.onPrimaryParentChanged,
     this.expandedParentId,
@@ -80,6 +89,7 @@ class GuardianInfoStepBody extends StatelessWidget {
     this.probe,
     this.onLinkParent,
     this.onLinkExistingFromFooter,
+    this.numbered = false,
   });
 
   List<String> _otherPhones(String parentId) => [
@@ -98,15 +108,16 @@ class GuardianInfoStepBody extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            Container(
-              padding: const EdgeInsets.all(AppSpacing.lg),
-              decoration: BoxDecoration(
-                color: AppColors.surface,
-                borderRadius: AppRadius.brMd,
-                border: Border.all(color: AppColors.border),
+            if (!numbered)
+              Container(
+                padding: const EdgeInsets.all(AppSpacing.lg),
+                decoration: BoxDecoration(
+                  color: AppColors.surface,
+                  borderRadius: AppRadius.brMd,
+                  border: Border.all(color: AppColors.border),
+                ),
+                child: _buildHeader(context, l10n, canAddParent),
               ),
-              child: _buildHeader(context, l10n, canAddParent),
-            ),
             AnimatedSwitcher(
               duration: AppMotion.medium,
               switchInCurve: AppMotion.outCurve,
@@ -122,7 +133,7 @@ class GuardianInfoStepBody extends StatelessWidget {
                     )
                   : const SizedBox.shrink(),
             ),
-            const SizedBox(height: 16),
+            if (!numbered) const SizedBox(height: 16),
             if (parentDetails.isEmpty)
               const GuardianEmptyState()
             else
@@ -136,6 +147,7 @@ class GuardianInfoStepBody extends StatelessWidget {
                   ),
                   child: ParentItem(
                     parent: parent,
+                    number: numbered ? index + 1 : null,
                     isPrimary: primaryParentId == parent.id,
                     isExpanded: expandedParentId == parent.id,
                     onToggleExpanded: () => onOpenParent?.call(parent.id),
@@ -155,8 +167,11 @@ class GuardianInfoStepBody extends StatelessWidget {
                     onValueChanged: onItemValueChanged,
                     // Le dernier tuteur se retire aussi : un dossier sans
                     // tuteur est permis (R2), il sera « à compléter ».
-                    onRemoveRequested: isEditable
-                        ? () => onRemoveParent?.call(parent.id)
+                    onRemoveRequested:
+                        isEditable &&
+                            onRemoveParent != null &&
+                            (canRemoveParent?.call(parent.id) ?? true)
+                        ? () => onRemoveParent!.call(parent.id)
                         : null,
                     onLinkExistingRequested:
                         isEditable && !isLoading && onLinkExistingParent != null
@@ -173,6 +188,7 @@ class GuardianInfoStepBody extends StatelessWidget {
                 );
               }),
             GuardianStepFooter(
+              tone: numbered ? AppColors.asstStepGuardians : null,
               onLinkExisting: canAddParent ? onLinkExistingFromFooter : null,
               onNewGuardian: canAddParent ? onAddParent : null,
             ),

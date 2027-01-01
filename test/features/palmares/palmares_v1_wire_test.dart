@@ -41,6 +41,16 @@ void main() {
       expect(PalmaresV1Wire.proclamation(json).entete.motifs, isEmpty);
     });
 
+    test('classes du niveau : lues, absentes chez un ancien serveur', () {
+      expect(value.classesNiveau, isEmpty);
+      final json = proclamationJson()
+        ..['classesNiveau'] = [
+          {'classroomId': 'c1', 'classe': '7e A', 'provisoire': true},
+        ];
+      final rooms = PalmaresV1Wire.proclamation(json).classesNiveau;
+      expect(rooms.single.classroomId, 'c1');
+    });
+
     test('frise du tableau de bord', () {
       expect(value.frises.single.groupes.single.cases, hasLength(2));
     });

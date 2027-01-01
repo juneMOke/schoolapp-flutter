@@ -1,5 +1,32 @@
 import 'package:equatable/equatable.dart';
 
+/// Une famille de rubriques — servie avec chaque type, jamais codée en dur.
+class ExpenseFamily extends Equatable {
+  static const String purchases = 'PURCHASES';
+  static const String services = 'SERVICES';
+  static const String activities = 'ACTIVITIES';
+  static const String offExpense = 'OFF_EXPENSE';
+
+  final String code;
+  final String label;
+  final String shortLabel;
+
+  /// « 60 », « 62-63 » ; `null` pour les hors dépenses.
+  final String? accounts;
+  final int sortOrder;
+
+  const ExpenseFamily({
+    required this.code,
+    required this.label,
+    required this.shortLabel,
+    this.accounts,
+    this.sortOrder = 0,
+  });
+
+  @override
+  List<Object?> get props => [code, label, shortLabel, accounts, sortOrder];
+}
+
 /// Un type de dépense tel que l'école le nomme — lu du socle référentiel
 /// (`expenseTypes`), **jamais** codé en dur dans le poste (A9).
 ///
@@ -31,6 +58,10 @@ class ExpenseType extends Equatable {
   /// dépenses.
   final bool active;
 
+  /// La famille de charges (contrat v2 §1.4) ; `null` tant que le référentiel
+  /// n'a pas redescendu les familles.
+  final ExpenseFamily? family;
+
   const ExpenseType({
     required this.id,
     required this.code,
@@ -42,6 +73,7 @@ class ExpenseType extends Equatable {
     required this.defaultCurrency,
     required this.sortOrder,
     required this.active,
+    this.family,
   });
 
   @override
@@ -56,5 +88,6 @@ class ExpenseType extends Equatable {
     defaultCurrency,
     sortOrder,
     active,
+    family,
   ];
 }

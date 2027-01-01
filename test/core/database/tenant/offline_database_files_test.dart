@@ -146,7 +146,8 @@ void main() {
     cursors: {
       'editique_documents@school-b': 'c-doc',
       'editique_cache_school': 'school-b',
-      'enrollments': 'c-enr',
+      // Un flux qu'aucun palier n'oublie (v203 re-tire `enrollments`).
+      'students': 'c-stu',
     },
   );
 
@@ -299,7 +300,7 @@ void main() {
       expect(await school.query('outbox'), hasLength(1));
       expect(
         (await school.query('sync_meta')).map((r) => r['resource']).toList(),
-        ['enrollments'],
+        ['students'],
       );
       expect(await _tables(school), isNot(contains('auth_local_user')));
       expect(await _tables(school), isNot(contains('editique_cache_entries')));
@@ -326,7 +327,7 @@ void main() {
 
     test('sans aucun compte, la première école qui ouvre une session '
         'adopte', () async {
-      await seedLegacy(users: const [], cursors: {'enrollments': 'c-enr'});
+      await seedLegacy(users: const [], cursors: {'students': 'c-stu'});
       final device = await files.openDevice();
 
       final school = await files.openSchool('school-z', device: device);

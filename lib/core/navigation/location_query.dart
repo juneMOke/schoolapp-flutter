@@ -23,6 +23,11 @@ abstract final class LocationQuery {
     return state.uri.path == base ? router : null;
   }
 
+  /// L'adresse courante est-elle encore celle de l'écran de [context] ? Une
+  /// page qu'on quitte entend l'adresse de la suivante avant de se fermer :
+  /// elle ne doit ni la lire, ni y écrire ses filtres.
+  static bool owns(BuildContext context) => ownedBy(context) != null;
+
   /// La valeur de [key] dans l'adresse courante de [router].
   static String? read(GoRouter router, String key) =>
       router.routerDelegate.currentConfiguration.uri.queryParameters[key];

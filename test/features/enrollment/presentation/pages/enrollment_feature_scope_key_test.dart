@@ -41,10 +41,14 @@ class _MockAcademicYearPreviousContextBloc extends Mock
 void main() {
   int resolutionCount = 0;
   late List<_MockEnrollmentLocalListBloc> resolvedLocalListBlocs;
+  late List<_MockAcademicYearContextBloc> years;
+
+  setUpAll(() => registerFallbackValue(const AcademicYearContextRequested()));
 
   setUp(() {
     resolutionCount = 0;
     resolvedLocalListBlocs = [];
+    years = [];
 
     void registerCloseable<T extends Object>(T Function() factory) {
       GetIt.instance.registerFactory<T>(factory);
@@ -63,6 +67,7 @@ void main() {
     registerCloseable<AcademicYearContextBloc>(() {
       final mock = _MockAcademicYearContextBloc();
       when(() => mock.close()).thenAnswer((_) async {});
+      years.add(mock);
       return mock;
     });
     registerCloseable<AcademicYearPreviousContextBloc>(() {
@@ -97,6 +102,17 @@ void main() {
       child: Text(menuId),
     );
   }
+
+  // Recette 15/12 : Première inscription restait sur « Recherche… », le bloc
+  // neuf du module n'ayant jamais demandé l'année (la v1 le faisait par page).
+  testWidgets('entrer dans le module demande l’année scolaire', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(home: scopeFor('premiere-inscription', withKey: true)),
+    );
+    verify(
+      () => years.single.add(any(that: isA<AcademicYearContextRequested>())),
+    ).called(1);
+  });
 
   testWidgets('AVEC Key distincte par page : chaque bascule résout un NOUVEAU '
       'EnrollmentLocalListBloc (le correctif)', (tester) async {

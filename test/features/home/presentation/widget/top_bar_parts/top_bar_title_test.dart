@@ -36,6 +36,22 @@ void main() {
     expect(find.text('Première inscription'), findsOneWidget);
   });
 
+  testWidgets('Place prise par le menu qui se replie : rien ne déborde', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      harness(
+        Align(
+          alignment: Alignment.topLeft,
+          child: SizedBox(width: 26, child: title(isCompact: false)),
+        ),
+      ),
+    );
+
+    expect(tester.takeException(), isNull);
+    expect(find.byIcon(Icons.dashboard_customize_outlined), findsNothing);
+  });
+
   testWidgets('Accueil : icône de tête « home » (spec §09)', (tester) async {
     await tester.pumpWidget(
       harness(

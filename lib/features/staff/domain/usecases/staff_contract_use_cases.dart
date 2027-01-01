@@ -42,3 +42,23 @@ class CorrectStaffContractUseCase {
     replacement: replacement,
   );
 }
+
+/// Remet en file une pose refusée.
+class RetryStaffContractUseCase {
+  final StaffContractRepository _repository;
+
+  const RetryStaffContractUseCase(this._repository);
+
+  Future<Either<Failure, Unit>> call(String contractId) =>
+      _repository.retryContract(contractId);
+}
+
+/// Écarte un refus du serveur : une pose jamais acceptée, ou une correction.
+class DiscardStaffContractUseCase {
+  final StaffContractRepository _repository;
+
+  const DiscardStaffContractUseCase(this._repository);
+
+  Future<Either<Failure, Unit>> call(StaffContract contract) =>
+      _repository.discardContract(contract);
+}

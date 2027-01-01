@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:school_app_flutter/core/components/cards/eteelo_panel_card.dart';
+import 'package:school_app_flutter/core/components/motion/et_motion.dart';
+import 'package:school_app_flutter/core/components/motion/et_rise_in.dart';
+import 'package:school_app_flutter/core/components/motion/et_flash_halo.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
+import 'package:school_app_flutter/features/finance/fees_v2/presentation/widgets/fin_fees_panel.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_list_skeleton.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -24,8 +28,10 @@ class SchoolTabletsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return EteeloPanelCard(
+    return FinFeesPanel(
+      icon: Icons.tablet_android_outlined,
       title: l10n.schoolTabletsTitle,
+      subtitle: l10n.finPrinterRegistryPanelHint,
       child: BlocBuilder<SchoolTabletsCubit, SchoolTabletsState>(
         builder: (context, state) {
           final cubit = context.read<SchoolTabletsCubit>();
@@ -63,13 +69,22 @@ class SchoolTabletsSection extends StatelessWidget {
               const SizedBox(height: AppSpacing.sm),
               for (final (i, tablet) in state.tablets.indexed) ...[
                 if (i > 0) const Divider(height: 1, color: AppColors.border),
-                SchoolTabletRow(
-                  tablet: tablet,
-                  isOwn: tablet.id == state.ownId,
-                  revoking: state.revokingId == tablet.id,
-                  onRevoke: state.revokingId == null && tablet.isActive
-                      ? () => _revoke(context, tablet, state.ownId)
-                      : null,
+                EtRiseIn(
+                  key: ValueKey(tablet.id),
+                  delay: etCascadeDelay(i),
+                  child: EtFlash(
+                    flashId: tablet.revokedAt,
+                    tone: EtTone.danger,
+                    borderRadius: AppRadius.brMd,
+                    child: SchoolTabletRow(
+                      tablet: tablet,
+                      isOwn: tablet.id == state.ownId,
+                      revoking: state.revokingId == tablet.id,
+                      onRevoke: state.revokingId == null && tablet.isActive
+                          ? () => _revoke(context, tablet, state.ownId)
+                          : null,
+                    ),
+                  ),
                 ),
               ],
             ],

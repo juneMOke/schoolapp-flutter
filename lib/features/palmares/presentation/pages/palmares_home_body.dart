@@ -1,231 +1,265 @@
-import 'dart:async';
-
+import 'package:school_app_flutter/features/palmares/presentation/widgets/page/palmares_no_classroom.dart';
+import 'package:school_app_flutter/features/palmares/presentation/widgets/ceremony/palmares_ceremony.dart';
+import 'package:school_app_flutter/features/palmares/presentation/widgets/page/palmares_documents.dart';
+import 'package:school_app_flutter/features/palmares/presentation/helpers/palmares_first_classroom.dart';
+import 'package:school_app_flutter/features/palmares/presentation/widgets/page/palmares_content.dart';
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/theme/app_motion.dart';
-import 'package:school_app_flutter/core/components/motion/eteelo_entrance.dart';
+import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/menu_constants.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_empty_result.dart';
+import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
+import 'package:school_app_flutter/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:school_app_flutter/features/auth/presentation/bloc/auth_event.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
+import 'package:school_app_flutter/features/class_results/presentation/widgets/class_results_content.dart';
+import 'package:school_app_flutter/features/class_results/presentation/widgets/states/class_results_error_state.dart';
 import 'package:school_app_flutter/features/classes/presentation/bloc/offline/classroom_offline_bloc.dart';
 import 'package:school_app_flutter/features/classes/presentation/bloc/offline/classroom_offline_state.dart';
-import 'package:school_app_flutter/features/palmares/domain/entities/palmares_proclamation.dart';
 import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_proclamation_cubit.dart';
+import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_sheet_cubit.dart';
 import 'package:school_app_flutter/features/palmares/presentation/bloc/palmares_view_cubit.dart';
 import 'package:school_app_flutter/features/palmares/presentation/helpers/palmares_page_address.dart';
-import 'package:school_app_flutter/features/palmares/presentation/widgets/branches/palmares_branches_tab.dart';
-import 'package:school_app_flutter/features/palmares/presentation/widgets/by_class/palmares_by_class_tab.dart';
-import 'package:school_app_flutter/features/palmares/presentation/widgets/ceremony/palmares_ceremony.dart';
-import 'package:school_app_flutter/features/palmares/presentation/widgets/grid/palmares_grid_tab.dart';
-import 'package:school_app_flutter/features/palmares/presentation/widgets/leaders/palmares_leaders_tab.dart';
-import 'package:school_app_flutter/features/palmares/presentation/widgets/page/palmares_band.dart';
-import 'package:school_app_flutter/features/palmares/presentation/widgets/page/palmares_documents.dart';
-import 'package:school_app_flutter/features/palmares/presentation/widgets/page/palmares_tabs.dart';
+import 'package:school_app_flutter/features/palmares/presentation/widgets/banner/palmares_hero.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_question.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_tab_cubit.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_dashboard_address.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_scope_catalog.dart';
-import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_dashboard_skeleton.dart';
-import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/states/results_dashboard_error_state.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/banner/results_hero_plain.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_board_text.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/cash_report.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/router/app_routes_names.dart';
 
-/// Sous l'en-tête : chargement, erreur, ou le bandeau, les onglets et
-/// l'onglet ouvert.
-class PalmaresHomeBody extends StatelessWidget {
-  const PalmaresHomeBody({super.key});
+/// Le corps de la page : le bandeau, puis l'onglet ouvert. Tient les gestes
+/// qui changent la question (classe, temps, élève).
+class PalmaresHomeBody extends StatefulWidget {
+  /// « Contacter l'administrateur » (accès refusé).
+  final VoidCallback onContactAdmin;
 
-  void _ask(BuildContext context, ResultsQuestion question) {
-    final cubit = context.read<PalmaresProclamationCubit>();
-    final year = cubit.state.academicYearId;
-    if (year == null) return;
-    unawaited(cubit.load(year, question));
+  const PalmaresHomeBody({super.key, required this.onContactAdmin});
+
+  @override
+  State<PalmaresHomeBody> createState() => _PalmaresHomeBodyState();
+}
+
+class _PalmaresHomeBodyState extends State<PalmaresHomeBody> {
+  bool _choosing = false;
+
+  static bool _allowed(BuildContext context, Perm perm) =>
+      PermissionGate.allowsAccess(context, ModuleAccess([perm]));
+
+  void _ask(String? classroomId, String? cible) {
+    final year = context
+        .read<AcademicYearContextBloc>()
+        .state
+        .context
+        ?.academicYear
+        .id;
+    if (year == null || classroomId == null) return;
+    context.read<PalmaresSheetCubit>().clear();
+    unawaited(
+      context.read<PalmaresProclamationCubit>().load(
+        year,
+        ResultsQuestion(
+          cibleKey: cible,
+          scope: ResultsScope.classroom,
+          scopeId: classroomId,
+        ),
+      ),
+    );
   }
 
-  void _openEntry(BuildContext context) => context.go(
-    AppRoutesNames.homeSubMenuPath(MenuConstants.resultatsSaisieId),
+  void _classroom(String id) =>
+      _ask(id, context.read<PalmaresProclamationCubit>().state.shownCible);
+
+  void _cible(String key) =>
+      _ask(context.read<PalmaresProclamationCubit>().state.classroomId, key);
+
+  void _student(String classroomId, String studentId) => unawaited(
+    context.read<PalmaresSheetCubit>().open((
+      classroomId: classroomId,
+      studentId: studentId,
+      cibleKey: context.read<PalmaresProclamationCubit>().state.shownCible,
+    )),
   );
 
-  void _print(
-    BuildContext context,
-    PalmaresProclamation p,
-    ResultsQuestion question,
-    CashReportFormat format,
-  ) {
-    final year = context.read<PalmaresProclamationCubit>().state.academicYearId;
-    if (year == null) return;
-    final l10n = AppLocalizations.of(context)!;
-    final header = p.entete.base;
+  /// Un lien sans classe (tableau de bord, menu) ouvre la première de son
+  /// périmètre, sur le temps qu'il nomme.
+  void _chooseClassroom(ResultsScopeCatalog catalog) {
+    if (_choosing || catalog.classrooms.isEmpty) return;
+    final page = context.read<PalmaresProclamationCubit>().state;
+    if (page.classroomId != null &&
+        context.read<PalmaresViewCubit>().state.origin == null) {
+      return;
+    }
+    _choosing = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _choosing = false;
+      if (!mounted) return;
+      final views = context.read<PalmaresViewCubit>();
+      final view = views.state;
+      final current = context
+          .read<PalmaresProclamationCubit>()
+          .state
+          .classroomId;
+      if (current != null && view.origin == null) return;
+      views.settle();
+      _ask(palmaresFirstClassroom(catalog, view.origin), view.cibleKey);
+    });
+  }
+
+  void _print(PalmaresProclamationState state, CashReportFormat format) {
+    final year = state.academicYearId;
+    final header = state.proclamation?.entete.base;
+    if (year == null || header == null) return;
     unawaited(
       openPalmaresProclamation(
         context,
         academicYearId: year,
-        question: question,
-        title: l10n.rplHeaderTitle(header.scopeLibelle, header.cibleLibelle),
+        question: header.question,
+        title: AppLocalizations.of(
+          context,
+        )!.rplHeaderTitle(header.scopeLibelle, header.cibleLibelle),
         format: format,
       ),
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final canEnter = PermissionGate.allowsAccess(
-      context,
-      const ModuleAccess([Perm.academicsGradeEnter]),
-    );
-    final showLeaders = PermissionGate.allowsAccess(
-      context,
-      const ModuleAccess([Perm.academicsStatsRead]),
-    );
-    return BlocBuilder<ClassroomOfflineBloc, ClassroomOfflineState>(
-      buildWhen: (p, c) => p.classrooms != c.classrooms,
-      builder: (context, rooms) {
-        final year = context.watch<AcademicYearContextBloc>().state.context;
-        final catalog = ResultsScopeCatalog.of(year, rooms.classrooms);
-        return BlocBuilder<
-          PalmaresProclamationCubit,
-          PalmaresProclamationState
-        >(
-          builder: (context, state) {
-            final p = state.proclamation;
-            if (p == null) {
-              if (state.status == PalmaresLoadStatus.failure) {
-                return ResultsDashboardErrorState(
-                  failure: state.failure!,
-                  onRetry: context.read<PalmaresProclamationCubit>().retry,
-                );
-              }
-              return const ResultsDashboardSkeleton();
-            }
-            final question = p.entete.base.question;
-            final single = p.blocs.length == 1 ? p.blocs.single : null;
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                // Le bandeau monte à l'arrivée ; la frise suit (§4.10).
-                EteeloEntrance(
-                  index: 0,
-                  duration: AppMotion.entranceSlow,
-                  child: PalmaresBand(
-                    proclamation: p,
-                    catalog: catalog,
-                    onAsk: (q) => _ask(context, q),
-                    onPrint: () =>
-                        _print(context, p, question, CashReportFormat.pdf),
-                    onExcel: () =>
-                        _print(context, p, question, CashReportFormat.xlsx),
-                    onCeremony:
-                        question.scope == ResultsScope.classroom &&
-                            single != null &&
-                            single.classes.isNotEmpty
-                        ? () => openPalmaresCeremony(context, p, single)
-                        : null,
-                    onOpenEntry: canEnter ? () => _openEntry(context) : null,
-                  ),
-                ),
-                const SizedBox(height: AppDimensions.spacingL),
-                BlocBuilder<PalmaresViewCubit, PalmaresViewState>(
-                  builder: (context, view) {
-                    final tab = view.tab == PalmaresTab.leaders && !showLeaders
-                        ? PalmaresTab.byClass
-                        : view.tab;
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        PalmaresTabs(
-                          value: tab,
-                          showLeaders: showLeaders,
-                          onChanged: context.read<PalmaresViewCubit>().open,
-                        ),
-                        const SizedBox(height: AppDimensions.spacingM),
-                        // Une autre vue, ou une autre question : le contenu
-                        // rejoue son arrivée (podium, groupes, lignes).
-                        KeyedSubtree(
-                          key: ValueKey((tab, question)),
-                          child: EteeloEntrance(
-                            index: 1,
-                            child: _tab(context, l10n, p, tab, view, canEnter),
-                          ),
-                        ),
-                      ],
-                    );
-                  },
-                ),
-              ],
-            );
-          },
-        );
+  void _openEntry() => context.go(
+    AppRoutesNames.homeSubMenuPath(MenuConstants.resultatsSaisieId),
+  );
+
+  void _openClosing() => context.go(
+    Uri(
+      path: AppRoutesNames.homeSubMenuPath(MenuConstants.resultatsTableauId),
+      queryParameters: {
+        ResultsDashboardAddress.viewParam: ResultsTab.closing.word,
       },
+    ).toString(),
+  );
+
+  @override
+  Widget build(BuildContext context) =>
+      BlocBuilder<ClassroomOfflineBloc, ClassroomOfflineState>(
+        buildWhen: (p, c) =>
+            p.classrooms != c.classrooms ||
+            p.classroomsStatus != c.classroomsStatus,
+        builder: (context, rooms) {
+          final year = context.watch<AcademicYearContextBloc>().state.context;
+          final catalog = ResultsScopeCatalog.of(year, rooms.classrooms);
+          return BlocBuilder<PalmaresViewCubit, PalmaresViewState>(
+            builder: (context, view) {
+              _chooseClassroom(catalog);
+              return BlocBuilder<
+                PalmaresProclamationCubit,
+                PalmaresProclamationState
+              >(
+                builder: (context, state) => state.classroomId == null
+                    ? PalmaresNoClassroom(
+                        rooms: rooms,
+                        catalog: catalog,
+                        academicYearId: year?.academicYear.id,
+                      )
+                    : _page(state, view, catalog),
+              );
+            },
+          );
+        },
+      );
+
+  Widget _page(
+    PalmaresProclamationState state,
+    PalmaresViewState view,
+    ResultsScopeCatalog catalog,
+  ) {
+    final p = state.proclamation;
+    final failure = p == null ? state.failure : null;
+    const gap = SizedBox(height: AppDimensions.rdHeroGap);
+    // Un droit manquant ou une panne : le titre seul. Partout ailleurs, le
+    // bandeau reste, et avec lui le choix d'une autre classe.
+    final plain = switch (failure) {
+      UnauthorizedFailure() ||
+      InvalidCredentialsFailure() ||
+      ServerFailure() => true,
+      _ => false,
+    };
+    if (failure != null && plain) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ResultsHeroPlain(title: AppLocalizations.of(context)!.palmaresTitle),
+          gap,
+          _error(failure),
+        ],
+      );
+    }
+    final room = state.classroomId!;
+    final block = p?.block(room);
+    final prizes = _allowed(context, Perm.academicsStatsRead);
+    final tab = view.tab == PalmaresTab.prizes && !prizes
+        ? PalmaresTab.proclamation
+        : view.tab;
+    final entry = _allowed(context, Perm.academicsGradeEnter)
+        ? _openEntry
+        : null;
+    final proclaim =
+        p != null &&
+        block != null &&
+        block.classes.isNotEmpty &&
+        !p.entete.provisoire;
+    return ResultsBoardText(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          PalmaresHero(
+            proclamation: p,
+            catalog: catalog,
+            classroomId: room,
+            tab: tab,
+            showPrizes: prizes,
+            onTab: context.read<PalmaresViewCubit>().open,
+            onClassroom: _classroom,
+            onCible: _cible,
+            onCeremony: proclaim
+                ? () => openPalmaresCeremony(context, p, block)
+                : null,
+            onPrint: () => _print(state, CashReportFormat.pdf),
+            onExport: () => _print(state, CashReportFormat.xlsx),
+            onEntry: entry,
+            onClosing: prizes ? _openClosing : null,
+          ),
+          gap,
+          if (failure != null)
+            _error(failure)
+          else if (p == null || block == null)
+            const ClassResultsLoading()
+          else
+            PalmaresContent(
+              academicYearId: state.academicYearId ?? '',
+              proclamation: p,
+              block: block,
+              tab: tab,
+              prizes: view.prizes,
+              generation: state.generation,
+              onPrizes: context.read<PalmaresViewCubit>().award,
+              onStudent: _student,
+              onEntry: entry,
+            ),
+        ],
+      ),
     );
   }
 
-  Widget _tab(
-    BuildContext context,
-    AppLocalizations l10n,
-    PalmaresProclamation p,
-    PalmaresTab tab,
-    PalmaresViewState view,
-    bool canEnter,
-  ) {
-    final header = p.entete.base;
-    if (header.effectif == 0 || p.blocs.isEmpty) {
-      return EteeloEmptyResult(
-        label: l10n.rplEmptyScopeTitle,
-        description: l10n.rplEmptyScopeMessage,
-        medallionIcon: Icons.groups_outlined,
-      );
-    }
-    if (header.elevesClasses == 0) {
-      return EteeloEmptyResult(
-        label: l10n.rplEmptyRankedTitle,
-        description: l10n.rplEmptyRankedMessage(header.cibleLibelle),
-        medallionIcon: Icons.edit_note_outlined,
-        primaryAction: canEnter
-            ? FilledButton(
-                onPressed: () => _openEntry(context),
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size(0, AppDimensions.minTouchTarget),
-                ),
-                child: Text(l10n.rplOpenEntry),
-              )
-            : null,
-      );
-    }
-    final year = context.read<PalmaresProclamationCubit>().state.academicYearId;
-    return switch (tab) {
-      PalmaresTab.byClass => PalmaresByClassTab(
-        proclamation: p,
-        onPrint: (b) => _print(
-          context,
-          p,
-          ResultsQuestion(
-            cibleKey: header.cibleKey,
-            scope: ResultsScope.classroom,
-            scopeId: b.classroomId,
-          ),
-          CashReportFormat.pdf,
-        ),
-        onCeremony: (b) => openPalmaresCeremony(context, p, b),
-      ),
-      PalmaresTab.grid => PalmaresGridTab(
-        proclamation: p,
-        classroomId: view.gridClassroomId,
-        onClassroom: context.read<PalmaresViewCubit>().showGrid,
-      ),
-      PalmaresTab.leaders => PalmaresLeadersTab(
-        academicYearId: year ?? '',
-        proclamation: p,
-      ),
-      PalmaresTab.branches => PalmaresBranchesTab(
-        academicYearId: year ?? '',
-        proclamation: p,
-        onShowGrid: context.read<PalmaresViewCubit>().showGrid,
-      ),
-    };
-  }
+  Widget _error(Failure failure) => ClassResultsErrorState(
+    failure: failure,
+    onRetry: () => unawaited(context.read<PalmaresProclamationCubit>().retry()),
+    onReconnect: () =>
+        context.read<AuthBloc>().add(const AuthLogoutRequested()),
+    onContactAdmin: widget.onContactAdmin,
+  );
 }

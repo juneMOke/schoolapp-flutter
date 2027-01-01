@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
-import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_grid_columns.dart';
+import 'package:school_app_flutter/features/cotes/domain/entities/cote_scope.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_bloc.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_state.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_grid.dart';
@@ -32,33 +32,28 @@ class CoteStudentBuilder extends StatelessWidget {
   }
 }
 
-/// Le filet gauche d'une colonne : plus marqué au début de chaque groupe.
-Border coteColumnEdge(CoteGridColumn column, CoteGridContext grid) {
-  final index = grid.gridColumns.indexOf(column);
-  if (index == 0) return const Border();
-  final startsGroup =
-      grid.gridColumns[index - 1].source.periodeId != column.source.periodeId;
+/// Le filet droit d'une colonne de notes : plus marqué à la fin d'un groupe.
+Border coteColumnEdge(CoteColumn column, CoteGridContext grid) {
+  final index = grid.columns.indexOf(column);
+  final last = index == grid.columns.length - 1;
+  final endsGroup =
+      last || grid.columns[index + 1].periodeId != column.periodeId;
   return Border(
-    left: BorderSide(
-      color: startsGroup || column.isMax
-          ? AppColors.borderStrong
-          : AppColors.border,
-      width: startsGroup ? 2 : 1,
+    right: BorderSide(
+      color: endsGroup ? AppColors.borderStrong : AppColors.border,
     ),
   );
 }
 
-/// Le style des lignes de pied sombres.
-TextStyle coteDarkRowStyle({bool strong = false}) =>
-    AppTypography.bodySmall.copyWith(
-      color: AppColors.textOnDark,
-      fontWeight: strong ? FontWeight.w700 : FontWeight.w600,
-      fontFeatures: const [FontFeature.tabularFigures()],
-    );
+/// Dans une bande ou un pied, le même filet ; rien après la dernière colonne
+/// d'une bande, qui se lit d'un trait jusqu'au total.
+Border? coteBandEdge(CoteColumn column, CoteGridContext grid) =>
+    column == grid.columns.last ? null : coteColumnEdge(column, grid);
 
-/// Le style des maxima.
-TextStyle coteMaximaStyle() => AppTypography.labelSmall.copyWith(
-  color: AppColors.bleuArdoise,
-  fontWeight: FontWeight.w800,
-  fontFeatures: const [FontFeature.tabularFigures()],
-);
+/// Les chiffres d'une bande et des pieds.
+TextStyle coteFigureStyle(Color ink, {FontWeight weight = FontWeight.w600}) =>
+    AppTypography.coteGridFigure.copyWith(color: ink, fontWeight: weight);
+
+/// Le style de la ligne sombre du total.
+TextStyle coteDarkRowStyle() =>
+    coteFigureStyle(AppColors.textOnDark, weight: FontWeight.w700);

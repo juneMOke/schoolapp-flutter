@@ -297,5 +297,34 @@ void main() {
       expect(alerted.style?.color, AppColors.terreCuite);
       expect(alerted.style?.fontWeight, FontWeight.w600);
     });
+
+    testWidgets('valeur choisie en gras, texte d’attente normal', (
+      tester,
+    ) async {
+      Widget build(String? value) => MaterialApp(
+        home: Scaffold(
+          body: EteeloSelectInput<String>(
+            label: 'Niveau',
+            hideLabel: true,
+            placeholder: 'Choisir',
+            value: value,
+            items: const [EteeloSelectItem(value: 'A', label: 'P1')],
+            onChanged: (_) {},
+          ),
+        ),
+      );
+
+      await tester.pumpWidget(build(null));
+      expect(
+        tester.widget<Text>(find.text('Choisir')).style?.fontWeight,
+        isNot(FontWeight.w600),
+      );
+      await tester.pumpWidget(build('A'));
+      await tester.pump();
+      expect(
+        tester.widget<Text>(find.text('P1')).style?.fontWeight,
+        FontWeight.w600,
+      );
+    });
   });
 }

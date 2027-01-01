@@ -8,8 +8,8 @@ import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/color_mix.dart';
-import 'package:school_app_flutter/core/theme/dashboard_tones.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_elevation.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
@@ -18,9 +18,14 @@ import 'package:school_app_flutter/features/schedule/domain/entities/timetable_c
 import 'package:school_app_flutter/features/schedule/domain/entities/timetable_row.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/weekday.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/weekly_timetable.dart';
+import 'package:school_app_flutter/features/schedule/domain/services/slot_overlap.dart';
 import 'package:school_app_flutter/features/schedule/presentation/helpers/schedule_class_palette.dart';
 import 'package:school_app_flutter/features/schedule/presentation/helpers/schedule_time_format.dart';
 import 'package:school_app_flutter/features/schedule/presentation/helpers/schedule_weekday_labels.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/timetable_dates.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/class_session_chip.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/suspended_slot.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/timetable_draggable.dart';
 import 'package:school_app_flutter/features/schedule/presentation/widgets/schedule_grid_marks.dart';
 import 'package:school_app_flutter/features/schedule/presentation/widgets/schedule_session_chip.dart';
 
@@ -31,15 +36,17 @@ part 'schedule_week_grid_cell.dart';
 part 'schedule_week_grid_parts.dart';
 part 'schedule_week_grid_break.dart';
 part 'schedule_week_grid_class.dart';
+part 'schedule_week_grid_class_cell.dart';
 part 'schedule_week_grid_class_header.dart';
+part 'schedule_week_grid_class_slots.dart';
 
 /// Grille hebdomadaire (spec §3) : colonnes = jours (LUN→SAM), lignes =
 /// créneaux ; la récréation s'insère en bande après son créneau. Colonne du jour
 /// courant teintée. Scrollable horizontalement quand la grille dépasse ; sous
-/// 760 dp le samedi est masqué (5 colonnes) et la min-largeur force le scroll.
+/// 760 dp un samedi **sans séance** est masqué.
 class ScheduleWeekGrid extends StatelessWidget {
   static const double _gutter = 64;
-  static const double _minColumn = 118;
+  static const double _minColumn = 112;
   static const double _narrowBreakpoint = 760;
   static const double _minRowHeight = 54;
 
@@ -55,6 +62,7 @@ class ScheduleWeekGrid extends StatelessWidget {
   /// Brouillon (EDT-I8) : toucher un créneau, libre ou occupé, l'ouvre — le
   /// geste principal au doigt, à toutes les largeurs. Un créneau libre se
   /// dessine alors en tirets « + ».
+  /// Habillage classe seulement.
   final void Function(Weekday day, TimeSlot slot)? onTapSlot;
 
   /// Jours fermés, alertes, séance en cours, cours repéré (EDT §4.6 D).
@@ -104,7 +112,7 @@ class ScheduleWeekGrid extends StatelessWidget {
         if (look == ScheduleGridLook.classTimetable) {
           return _classGrid(l10n, rows, days, available);
         }
-        final columnWidth = ((available - _gutter) / days.length).clamp(
+        final columnWidth = ((available - 2 - _gutter) / days.length).clamp(
           _minColumn,
           double.infinity,
         );
@@ -113,12 +121,12 @@ class ScheduleWeekGrid extends StatelessWidget {
         return Container(
           decoration: BoxDecoration(
             color: AppColors.surfaceRaised,
-            borderRadius: AppRadius.brLg,
+            borderRadius: AppRadius.brCard,
             border: Border.all(color: AppColors.border),
+            boxShadow: AppElevation.shadowCard,
           ),
           clipBehavior: Clip.antiAlias,
-          child: SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
+          child: _SideScroll(
             child: SizedBox(
               width: totalWidth,
               child: Column(
@@ -129,6 +137,7 @@ class ScheduleWeekGrid extends StatelessWidget {
                     columnWidth: columnWidth,
                     gutter: _gutter,
                     today: today,
+                    dates: dates,
                     closedDays: marks.closedDays,
                     l10n: l10n,
                   ),
@@ -230,7 +239,10 @@ class ScheduleWeekGrid extends StatelessWidget {
   }
 
   List<Weekday> _visibleDays(double available) {
-    if (keepSaturday || available >= _narrowBreakpoint) {
+    // Une séance du samedi ne disparaît jamais faute de place.
+    if (keepSaturday ||
+        available >= _narrowBreakpoint ||
+        timetable.rows.any((r) => r.cellFor(Weekday.sat) != null)) {
       return timetable.days;
     }
     final withoutSat = timetable.days

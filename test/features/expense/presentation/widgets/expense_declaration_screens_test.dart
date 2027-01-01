@@ -6,17 +6,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_enums.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_gesture.dart';
-import 'package:school_app_flutter/features/expense/domain/entities/expense_register_snapshot.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_voucher.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_voucher_image.dart';
 import 'package:school_app_flutter/features/expense/domain/services/expense_money.dart';
-import 'package:school_app_flutter/features/expense/domain/services/expense_queue_sort.dart';
 import 'package:school_app_flutter/features/expense/domain/services/expense_register_query.dart';
 import 'package:school_app_flutter/features/expense/presentation/helpers/expense_declaration_support.dart';
-import 'package:school_app_flutter/features/expense/presentation/projections/expense_queue_view.dart';
 import 'package:school_app_flutter/features/expense/presentation/widgets/common/expense_status_badge.dart';
-import 'package:school_app_flutter/features/expense/presentation/widgets/detail/expense_detail_dialog.dart';
-import 'package:school_app_flutter/features/expense/presentation/widgets/detail/expense_reason_dialog.dart';
+import 'open_expense_dialogs.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/sheet/expense_sheet_reason.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 final _png = base64Decode(
@@ -122,29 +119,6 @@ void main() {
     expect(kept.map((e) => e.id), ['d-1']);
   });
 
-  test('la file « À viser » : signalées comprises, plus ancienne en tête', () {
-    final view = ExpenseQueueView.compute(
-      snapshot: ExpenseRegisterSnapshot(
-        expenses: [
-          _declared(id: 'récente', disbursedAt: DateTime.utc(2026, 11, 25)),
-          _declared(
-            id: 'ancienne',
-            visa: ExpenseVisaStatus.flagged,
-            disbursedAt: DateTime.utc(2026, 11, 20),
-          ),
-          _declared(id: 'visée', visa: ExpenseVisaStatus.visaed),
-          _declared(id: 'annulée', status: ExpenseStatus.retracted, visa: null),
-        ],
-        types: const [],
-      ),
-      sort: ExpenseQueueSort.values.first,
-      today: DateTime(2026, 11, 26),
-    );
-
-    expect(view.toVisa.map((e) => e.id), ['ancienne', 'récente']);
-    expect(view.pending, isEmpty, reason: 'une déclaration est déjà payée');
-  });
-
   group('la fiche d’une déclaration', () {
     /// Ouvre la fiche ; les issues rendues s'écrivent dans [outcomes].
     Future<void> Function() open(
@@ -156,8 +130,9 @@ void main() {
       List<ExpenseDetailOutcome?>? outcomes,
     }) {
       return () async {
-        await tester.binding.setSurfaceSize(const Size(1280, 1800));
-        addTearDown(() => tester.binding.setSurfaceSize(null));
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = const Size(1280, 1800);
+        addTearDown(tester.view.reset);
         await tester.pumpWidget(
           _app(
             Builder(
@@ -245,14 +220,11 @@ void main() {
       await tester.tap(find.text('Signaler'));
       await tester.pumpAndSettle();
       expect(find.text('Signaler cette déclaration'), findsOneWidget);
-      expect(find.byType(ExpenseReasonDialog), findsOneWidget);
-      // La modale est au-dessus : son bouton est le dernier de l'arbre.
-      await tester.tap(find.text('Signaler').last);
+      expect(find.byType(ExpenseSheetReason), findsOneWidget);
+      // Le cadre du motif vient avant le pied de la fiche.
+      await tester.tap(find.text('Signaler').first);
       await tester.pumpAndSettle();
-      expect(
-        find.text('Le motif est obligatoire pour signaler.'),
-        findsOneWidget,
-      );
+      expect(find.text('Le motif est obligatoire.'), findsOneWidget);
     });
 
     testWidgets('signaler : le motif saisi rend le geste, fiche fermée', (
@@ -270,13 +242,13 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Bon illisible ou incomplet'));
       await tester.pump();
-      await tester.tap(find.text('Signaler').last);
+      await tester.tap(find.text('Signaler').first);
       await tester.pumpAndSettle();
 
       final outcome = outcomes.single! as ExpenseDetailGesture;
       expect(outcome.gesture, ExpenseGesture.flag);
       expect(outcome.note, 'Bon illisible ou incomplet');
-      expect(find.byType(ExpenseReasonDialog), findsNothing);
+      expect(find.byType(ExpenseSheetReason), findsNothing);
     });
 
     testWidgets('signaler puis renoncer : la fiche reste, rien ne part', (
@@ -292,10 +264,10 @@ void main() {
 
       await tester.tap(find.text('Signaler'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Annuler').last);
+      await tester.tap(find.text('Annuler').first);
       await tester.pumpAndSettle();
 
-      expect(find.byType(ExpenseReasonDialog), findsNothing);
+      expect(find.byType(ExpenseSheetReason), findsNothing);
       expect(find.text('Viser'), findsOneWidget);
       expect(outcomes, isEmpty);
     });
@@ -308,15 +280,18 @@ void main() {
         _declared(),
         image: ExpenseVoucherImage(bytes: _png, contentType: 'image/png'),
       )();
-      await tester.binding.setSurfaceSize(const Size(360, 740));
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(360, 740);
       tester.platformDispatcher.textScaleFactorTestValue = 1.3;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       await tester.pumpAndSettle();
 
+      await tester.ensureVisible(find.text('Signaler'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Signaler'));
       await tester.pumpAndSettle();
 
-      expect(find.byType(ExpenseReasonDialog), findsOneWidget);
+      expect(find.byType(ExpenseSheetReason), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 

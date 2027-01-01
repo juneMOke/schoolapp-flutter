@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletin_preview_cubit.dart';
+import 'package:school_app_flutter/features/bulletins/presentation/widgets/preview/bulletins_preview_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -48,6 +50,10 @@ class _BulletinsPageState extends State<BulletinsPage>
   /// Le bulletin ouvert : l'id du bulletin scellé, ou celui de l'élève.
   String? _rowKey;
 
+  /// L'aperçu demandé par l'adresse, tant que ses lignes ne sont pas là.
+  String? _pendingPreview;
+  bool _previewOpen = false;
+
   /// Les lignes de la case affichée (toutes, avant filtre).
   List<BulletinRow> _rows = const [];
 
@@ -63,6 +69,7 @@ class _BulletinsPageState extends State<BulletinsPage>
     final address = BulletinsAddress.of(_router);
     if (address == null) return;
     _rowKey = address.rowKey;
+    _pendingPreview = address.previewKey;
     unawaited(
       context.read<BulletinsCubit>().open(
         address.classroomId,
@@ -86,6 +93,8 @@ class _BulletinsPageState extends State<BulletinsPage>
           state.classroomId,
           state.selectedId,
           rowKey: _rowKey,
+          previewKey:
+              _pendingPreview ?? context.read<BulletinPreviewCubit>().state.key,
         ),
       ),
     );
@@ -138,6 +147,11 @@ class _BulletinsPageState extends State<BulletinsPage>
     AppRoutesNames.homeSubMenuPath(MenuConstants.resultatsSaisieId),
   );
 
+  @override
+  void openDashboard() => context.go(
+    AppRoutesNames.homeSubMenuPath(MenuConstants.resultatsTableauId),
+  );
+
   BulletinPrintRequest? _classRequest({List<String>? studentIds}) {
     final state = context.read<BulletinsCubit>().state;
     final unite = state.selected;
@@ -155,6 +169,22 @@ class _BulletinsPageState extends State<BulletinsPage>
     final request = _classRequest();
     if (request != null) {
       unawaited(context.read<BulletinPrintCubit>().request(request));
+    }
+  }
+
+  /// Ctrl+P : le bulletin ouvert, sinon la classe, sous les mêmes conditions
+  /// que les boutons. Rien sous une fenêtre.
+  void _printShortcut() {
+    if (_previewOpen ||
+        _rows.isEmpty ||
+        context.read<BulletinPrintCubit>().state.busy != null) {
+      return;
+    }
+    final open = BulletinsRows.find(_rows, _rowKey);
+    if (open != null) {
+      printRow(open);
+    } else if (!context.read<ClotureCubit>().state.busy) {
+      printClass();
     }
   }
 
@@ -209,6 +239,42 @@ class _BulletinsPageState extends State<BulletinsPage>
       unawaited(context.read<BulletinsRemiseCubit>().annuler(bulletinIds));
 
   @override
+  void previewRow(BulletinRow row) {
+    _pendingPreview = null;
+    final state = context.read<BulletinsCubit>().state;
+    final unite = state.selected;
+    final classroomId = state.classroomId;
+    if (unite == null || classroomId == null) return;
+    unawaited(
+      context.read<BulletinPreviewCubit>().open(
+        row,
+        classroomId: classroomId,
+        cibleKey: unite.cibleKey,
+      ),
+    );
+    _write();
+    if (!_previewOpen) unawaited(_showPreview(classroomId));
+  }
+
+  Future<void> _showPreview(String classroomId) async {
+    _previewOpen = true;
+    final open = await BulletinsPreviewDialog.show(
+      context,
+      classe: BulletinsBody.classLabel(context, classroomId),
+      gestures: this,
+      rights: BulletinsBody.rightsOf(context),
+    );
+    _previewOpen = false;
+    if (!mounted) return;
+    context.read<BulletinPreviewCubit>().clear();
+    if (open != null) {
+      openRow(open);
+    } else {
+      _write();
+    }
+  }
+
+  @override
   void openRow(BulletinRow row) {
     setState(() => _rowKey = row.key);
     _write();
@@ -244,11 +310,36 @@ class _BulletinsPageState extends State<BulletinsPage>
   /// Un bulletin pris à l'adresse s'ouvre quand ses lignes sont là.
   void _syncDocument(List<BulletinRow> rows) {
     _rows = rows;
+    if (!mounted) return;
+    // Au scellement, la clé d'une ligne passe de l'élève au bulletin ; et une
+    // ligne peut disparaître de la liste relue.
+    final previewed = context.read<BulletinPreviewCubit>().state.key;
+    if (_previewOpen && previewed != null && rows.isNotEmpty) {
+      final row = BulletinsRows.find(rows, previewed);
+      if (row == null) {
+        context.read<BulletinPreviewCubit>().clear();
+      } else if (row.key != previewed) {
+        previewRow(row);
+      }
+    }
+    if (_pendingPreview case final pending? when rows.isNotEmpty) {
+      _pendingPreview = null;
+      final row = BulletinsRows.find(rows, pending);
+      row == null ? _write() : previewRow(row);
+    }
     final key = _rowKey;
-    if (!mounted || key == null) return;
-    if (context.read<BulletinDocumentCubit>().state.key == key) return;
-    final row = rows.where((r) => r.key == key).firstOrNull;
-    if (row != null) _loadDocument(row);
+    if (key == null) return;
+    final row = BulletinsRows.find(rows, key);
+    final unite = context.read<BulletinsCubit>().state.selected;
+    if (row == null || unite == null) return;
+    if (row.key != key) {
+      _rowKey = row.key;
+      _write();
+    }
+    if (context.read<BulletinDocumentCubit>().covers(row, unite.cibleKey)) {
+      return;
+    }
+    _loadDocument(row);
   }
 
   // ── Les écoutes ─────────────────────────────────────────────────────────
@@ -315,8 +406,10 @@ class _BulletinsPageState extends State<BulletinsPage>
         BlocListener<BulletinsCubit, BulletinsState>(
           listenWhen: (p, c) =>
               p.classroomId != c.classroomId || p.selectedId != c.selectedId,
-          listener: (context, _) =>
-              context.read<BulletinDocumentCubit>().forget(),
+          listener: (context, _) {
+            context.read<BulletinDocumentCubit>().forget();
+            context.read<BulletinPreviewCubit>().clear();
+          },
         ),
         BlocListener<BulletinsCubit, BulletinsState>(
           listenWhen: (p, c) => p.unites != c.unites,
@@ -352,12 +445,15 @@ class _BulletinsPageState extends State<BulletinsPage>
       child: PageActionShortcut(
         action: PageAction.refresh,
         onInvoke: () {
+          // Un provisoire ouvert se recalcule ; une pièce scellée revient de
+          // la tablette.
+          context.read<BulletinDocumentCubit>().forget();
           unawaited(context.read<BulletinsCubit>().reload());
           unawaited(context.read<BulletinsCibleCubit>().reload());
         },
         child: PageActionShortcut(
           action: PageAction.print,
-          onInvoke: printClass,
+          onInvoke: _printShortcut,
           child: BulletinsBody(gestures: this, onRows: _syncDocument),
         ),
       ),

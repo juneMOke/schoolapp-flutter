@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'dart:typed_data';
 
+import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_cours.dart';
 import 'package:dartz/dartz.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/components/documents/printable_document.dart';
@@ -215,6 +216,7 @@ final pdf = PrintableDocument(
 class FakeResultatsRepository implements ResultatsRepository {
   Either<Failure, List<PeriodeScolaire>> periodes;
   int calls = 0;
+  Completer<void>? gate;
 
   FakeResultatsRepository(this.periodes);
 
@@ -223,7 +225,9 @@ class FakeResultatsRepository implements ResultatsRepository {
     String classroomId,
   ) async {
     calls++;
-    return periodes;
+    final answer = periodes;
+    await gate?.future;
+    return answer;
   }
 
   @override
@@ -251,6 +255,10 @@ class FakeBulletinsRepository implements BulletinsRepository {
 
   /// Retient la liste d'une classe jusqu'à ce que la porte s'ouvre.
   final Map<String, Completer<void>> listGates = {};
+
+  /// Retient un lancement, ou le PDF d'un bulletin.
+  Completer<void>? launchGate;
+  final Map<String, Completer<void>> pdfGates = {};
 
   /// Une liste propre à une classe, à la place de [list].
   final Map<String, List<BulletinScelle>> listByClass = {};
@@ -298,6 +306,7 @@ class FakeBulletinsRepository implements BulletinsRepository {
   @override
   Future<Either<Failure, ClotureTask>> cloturer(BulletinCible cible) async {
     closed.add(cible);
+    await launchGate?.future;
     return launch;
   }
 
@@ -318,6 +327,7 @@ class FakeBulletinsRepository implements BulletinsRepository {
     BulletinScelle bulletin,
   ) async {
     opened.add(bulletin.id);
+    await pdfGates[bulletin.id]?.future;
     if (document.isRight()) held.add(bulletin.id);
     return document;
   }
@@ -381,6 +391,34 @@ class FakeBulletinsRepository implements BulletinsRepository {
               RemiseLigne(bulletinId: id, statut: RemiseLigneStatut.applied),
           ]),
         );
+  }
+
+  /// Les cours d'un bulletin scellé (l'aperçu).
+  Either<Failure, List<BulletinCours>> coursOf = const Right([
+    BulletinCours(libelle: 'Mathématiques', pourcentage: 80),
+    BulletinCours(libelle: 'Français', pourcentage: 45),
+    BulletinCours(libelle: 'Dessin'),
+  ]);
+  final List<String> coursAsked = [];
+
+  @override
+  Future<Either<Failure, List<BulletinCours>>> cours(String bulletinId) async {
+    coursAsked.add(bulletinId);
+    return coursOf;
+  }
+
+  /// Les cours déclarés « sans examen », et la réponse du serveur.
+  final List<(String, String)> declared = [];
+  Failure? declareFailure;
+
+  @override
+  Future<Either<Failure, Unit>> declarerSansExamen(
+    BulletinExamenManquant examen, {
+    String motif = '',
+  }) async {
+    declared.add((examen.coursId, motif));
+    final failure = declareFailure;
+    return failure == null ? const Right(unit) : Left(failure);
   }
 
   @override

@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/dashboard/dashboard_period_tabs.dart';
 import 'package:school_app_flutter/core/entities/dashboard_period.dart';
 import 'package:school_app_flutter/core/entities/dashboard_window.dart';
-import 'package:school_app_flutter/core/presence/presentation/widgets/presence_rate_bars.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_agent.dart';
-import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_dashboard.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Les mots de RH · Présences qui dépendent de la donnée : l'en-tête, le
@@ -47,7 +45,9 @@ abstract final class HrPresenceLabels {
     MaterialLocalizations dates, {
     String? schoolYear,
   }) => l10n.hrJoin(
-    DashboardPeriodTabs.labelOf(period, l10n),
+    period == DashboardPeriod.year
+        ? l10n.hrPresDashYear
+        : DashboardPeriodTabs.labelOf(period, l10n),
     windowDetail(window, period, l10n, dates, schoolYear: schoolYear),
   );
 
@@ -58,57 +58,4 @@ abstract final class HrPresenceLabels {
     agent.middleName ?? '',
     agent.firstName ?? '',
   ].map((part) => part.trim()).where((part) => part.isNotEmpty).join(' ');
-
-  /// Les barres du graphique, prêtes à dessiner.
-  static List<PresenceRateBarData> bars(
-    HrAttendanceDashboard dashboard,
-    AppLocalizations l10n,
-    MaterialLocalizations dates,
-  ) {
-    final byMonth = dashboard.granularity == HrAttendanceGranularity.month;
-    final short = dashboard.series.length <= 5;
-    return [
-      for (final bar in dashboard.series)
-        _bar(bar, l10n, dates, byMonth: byMonth, short: short),
-    ];
-  }
-
-  static PresenceRateBarData _bar(
-    HrAttendanceBar bar,
-    AppLocalizations l10n,
-    MaterialLocalizations dates, {
-    required bool byMonth,
-    required bool short,
-  }) {
-    final date = DateTime.tryParse(byMonth ? '${bar.key}-01' : bar.key);
-    final String label;
-    final String when;
-    if (date == null) {
-      label = bar.key;
-      when = bar.key;
-    } else if (byMonth) {
-      label = l10n.hrPresenceMonthShort('${date.month}');
-      when = dates.formatMonthYear(date);
-    } else {
-      // Une semaine se lit « lun. 19 » ; un mois, « 19 ».
-      label = short
-          ? l10n.hrPresenceWeekdayDay('${date.weekday}', date.day)
-          : '${date.day}';
-      when = fullDate(date, dates);
-    }
-    final pct = bar.presenceRatePct;
-    return PresenceRateBarData(
-      label: label,
-      presencePct: bar.isEmpty ? null : pct,
-      description: bar.isEmpty || pct == null
-          ? l10n.hrPresenceBarEmpty(when)
-          : l10n.hrPresenceBarDescription(
-              when,
-              pct,
-              bar.presences,
-              bar.scored,
-              bar.absenceRatePct ?? 100 - pct,
-            ),
-    );
-  }
 }

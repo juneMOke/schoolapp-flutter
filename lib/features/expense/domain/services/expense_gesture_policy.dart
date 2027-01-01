@@ -20,12 +20,23 @@ abstract final class ExpenseGesturePolicy {
     Expense expense, {
     String? accountId,
   }) {
+    // La série vit sur son origine, quoi que celle-ci devienne.
+    if (gesture.isRecurrence) {
+      return !(expense.recurrence?.isStopped ?? true);
+    }
     // Retirée du registre, une demande ne se décide plus : le serveur n'a
     // plus rien à trancher, et le geste attendrait un état qui ne reviendra
     // pas. La restaurer la remet dans le circuit telle qu'elle était.
     if (expense.isWithdrawn) return false;
     if (!_ownershipAllows(gesture, expense, accountId)) return false;
     if (expense.isDeclaration) return _declarationAllows(gesture, expense);
+    // Refusée avant d'exister au serveur : la reprendre ou la relancer
+    // mourrait en 404 et effacerait le vrai motif du refus.
+    if (expense.isNeverAccepted &&
+        (gesture == ExpenseGesture.retract ||
+            gesture == ExpenseGesture.remind)) {
+      return false;
+    }
     return _statusAllows(gesture, expense.status);
   }
 
@@ -84,6 +95,8 @@ abstract final class ExpenseGesturePolicy {
         ExpenseGesture.remind => from == ExpenseStatus.pending,
         // Le visa n'existe pas hors déclaration.
         ExpenseGesture.visa || ExpenseGesture.flag => false,
+        // Réglés plus haut : le statut n'y entre pas.
+        ExpenseGesture.skipDue || ExpenseGesture.stopRecurrence => false,
         // Commenter n'est pas une transition : le fil reste ouvert à tous les
         // états, y compris une demande refusée que l'on veut comprendre.
         ExpenseGesture.comment => true,

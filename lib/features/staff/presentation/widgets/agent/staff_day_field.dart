@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/staff/presentation/widgets/agent/staff_field_error_semantics.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_date_input.dart';
+import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Un jour de la fiche (`YYYY-MM-DD`, sans fuseau), saisi avec le sélecteur
 /// de date du socle.
@@ -10,6 +12,9 @@ class StaffDayField extends StatelessWidget {
   final bool required;
   final String? errorText;
   final DateTime? lastDate;
+
+  /// Une date facultative peut aussi se retirer.
+  final bool clearable;
   final ValueChanged<String?> onChanged;
 
   const StaffDayField({
@@ -21,18 +26,26 @@ class StaffDayField extends StatelessWidget {
     this.required = false,
     this.errorText,
     this.lastDate,
+    this.clearable = false,
   });
 
   @override
-  Widget build(BuildContext context) => EteeloDateInput(
-    label: label,
-    value: _parse(value),
-    readOnly: readOnly,
-    required: required,
+  Widget build(BuildContext context) => StaffFieldErrorSemantics(
     errorText: errorText,
-    firstDate: DateTime(1900),
-    lastDate: lastDate ?? DateTime(2100),
-    onChanged: (date) => onChanged(date == null ? null : format(date)),
+    child: EteeloDateInput(
+      label: label,
+      placeholder: AppLocalizations.of(context)!.dateHint,
+      value: _parse(value),
+      readOnly: readOnly,
+      required: required,
+      errorText: errorText,
+      firstDate: DateTime(1900),
+      lastDate: lastDate ?? DateTime(2100),
+      clearLabel: clearable
+          ? AppLocalizations.of(context)!.hrAgentClearDate(label)
+          : null,
+      onChanged: (date) => onChanged(date == null ? null : format(date)),
+    ),
   );
 
   static DateTime? _parse(String? day) {

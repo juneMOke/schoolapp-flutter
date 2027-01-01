@@ -1,3 +1,5 @@
+import 'dart:ui' show ImageFilter;
+
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
@@ -21,6 +23,7 @@ Future<T?> showEteeloAdaptiveDialog<T>({
   required WidgetBuilder builder,
   bool barrierDismissible = true,
   Color? barrierColor,
+  double barrierBlur = 0,
 }) {
   final navigator = Navigator.of(context, rootNavigator: true);
   return navigator.push<T>(
@@ -32,6 +35,7 @@ Future<T?> showEteeloAdaptiveDialog<T>({
           barrierColor ??
           DialogTheme.of(context).barrierColor ??
           Colors.black54,
+      barrierBlur: barrierBlur,
       barrierDismissible: barrierDismissible,
       tapDismissible:
           barrierDismissible && !EteeloAdaptiveDialog.isFullscreen(context),
@@ -46,6 +50,9 @@ Future<T?> showEteeloAdaptiveDialog<T>({
 class _AdaptiveDialogRoute<T> extends DialogRoute<T> {
   final bool tapDismissible;
 
+  /// Le flou de la page derrière ; 0 — le défaut — : le voile seul.
+  final double barrierBlur;
+
   _AdaptiveDialogRoute({
     required super.context,
     required super.builder,
@@ -53,12 +60,29 @@ class _AdaptiveDialogRoute<T> extends DialogRoute<T> {
     required Color super.barrierColor,
     required super.barrierDismissible,
     required this.tapDismissible,
+    required this.barrierBlur,
     super.themes,
     super.traversalEdgeBehavior,
   });
 
   @override
   Widget buildModalBarrier() {
+    if (barrierBlur == 0) return _barrier();
+    return AnimatedBuilder(
+      animation: animation!,
+      child: _barrier(),
+      builder: (context, child) {
+        final sigma = barrierBlur * animation!.value;
+        return BackdropFilter(
+          enabled: sigma > 0,
+          filter: ImageFilter.blur(sigmaX: sigma, sigmaY: sigma),
+          child: child,
+        );
+      },
+    );
+  }
+
+  Widget _barrier() {
     if (tapDismissible || !barrierDismissible) return super.buildModalBarrier();
     final color = barrierColor!;
     return AnimatedModalBarrier(

@@ -4,6 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:school_app_flutter/features/classes/presentation/bloc/classroom_state.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_scope_catalog.dart';
+import 'package:school_app_flutter/features/academic_year/domain/entities/academic_year_context.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
 import 'package:school_app_flutter/core/components/keyboard/page_action_shortcut.dart';
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/layout/page_content_width.dart';
@@ -31,9 +35,11 @@ import 'package:school_app_flutter/features/cotes/presentation/widgets/list/cote
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_step_board.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/header/cote_saisie_top.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/states/cote_saisie_states.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/workspace/cote_replacement_notice.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/workspace/cote_workspace.dart';
 import 'package:school_app_flutter/features/resultats/presentation/helpers/resultats_support.dart';
 import 'package:school_app_flutter/features/resultats/presentation/widgets/states/resultats_results_error_state.dart';
+import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_eleve_name.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Résultats ▸ Saisie des notes. La classe, la portée, l'élève, la recherche
@@ -57,6 +63,10 @@ class _CoteSaisiePageState extends State<CoteSaisiePage>
   /// La largeur reçue par la page (barre latérale déduite), relue à chaque
   /// mise en page : c'est elle, et non la fenêtre, qui dit « téléphone ».
   double? _width;
+
+  /// La première classe n'est ouverte d'office qu'une fois : « Changer de
+  /// classe » laisse ensuite la page vide.
+  bool _defaulted = false;
 
   /// La classe de l'adresse attend la première mesure pour s'ouvrir.
   bool _openPending = false;
@@ -155,9 +165,36 @@ class _CoteSaisiePageState extends State<CoteSaisiePage>
     return true;
   }
 
+  /// Sans classe dans l'adresse, la première qui a un barème s'ouvre, comme
+  /// sur les autres pages Résultats.
+  void _openDefault(
+    AcademicYearContext year,
+    List<OfflineClassroom> classrooms,
+  ) {
+    if (_defaulted) return;
+    if (_addressClassroomId != null) {
+      _defaulted = true;
+      return;
+    }
+    final first = ResultsScopeCatalog.of(year, classrooms).firstClassroom();
+    if (first == null) return;
+    _defaulted = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (context.read<CoteSaisieBloc>().state is! CoteSaisieIdle) return;
+      _open(classrooms.firstWhere((c) => c.id == first.id));
+    });
+  }
+
+  /// Les classes arrivent encore : rien à annoncer.
+  static bool _waiting(ClassroomOfflineState classrooms) =>
+      classrooms.classroomsStatus == ClassroomStatus.initial ||
+      classrooms.classroomsStatus == ClassroomStatus.loading;
+
   void _open(OfflineClassroom classroom) {
     final bloc = context.read<CoteSaisieBloc>();
     _classroomName = classroom.name;
+    _defaulted = true;
     _flush();
     // Une autre classe, une autre liste : la recherche repart de zéro.
     _studentQuery.reset();
@@ -192,7 +229,7 @@ class _CoteSaisiePageState extends State<CoteSaisiePage>
   void _announce(BuildContext context, CoteSaisieReady state) {
     final l10n = AppLocalizations.of(context)!;
     final percent = state.current.pct;
-    final name = state.currentEleve.fullName;
+    final name = state.currentEleve.displayName;
     final index = state.currentIndex + 1;
     final total = state.eleves.length;
     final message = percent == null
@@ -228,6 +265,15 @@ class _CoteSaisiePageState extends State<CoteSaisiePage>
     } else if (previous.scope != state.scope) {
       _flush();
       _writeAddress(state);
+    }
+    final replacement = state.replacement;
+    if (replacement != null && replacement != previous.replacement) {
+      showCoteReplacement(
+        context,
+        state,
+        replacement,
+        onUndo: () => bloc.add(CoteReplacementUndone(replacement)),
+      );
     }
     if (previous.changedNotice != state.changedNotice) {
       AppSnackBar.showInfo(context, l10n.coteChangedNotice(state.changedCount));
@@ -298,6 +344,7 @@ class _CoteSaisiePageState extends State<CoteSaisiePage>
       return const AppPageBackground(child: CoteSaisieSkeleton());
     }
     final classrooms = context.watch<ClassroomOfflineBloc>().state;
+    _openDefault(yearContext, classrooms.classrooms);
     final cycleOptions = ClassesListPageHelpers.buildCycleOptions(
       yearContext.schoolLevelGroups,
       classrooms.classrooms,
@@ -326,19 +373,10 @@ class _CoteSaisiePageState extends State<CoteSaisiePage>
     List<ClassesListCycleOption> cycleOptions,
     ClassroomOfflineState classrooms,
   ) {
-    final yearName =
-        context
-            .read<AcademicYearContextBloc>()
-            .state
-            .context
-            ?.academicYear
-            .name ??
-        '';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         CoteSaisieTop(
-          yearName: yearName,
           cycleOptions: cycleOptions,
           classroomId:
               context.read<CoteSaisieBloc>().classroomId ?? _addressClassroomId,
@@ -350,7 +388,7 @@ class _CoteSaisiePageState extends State<CoteSaisiePage>
           onClassroom: _open,
           onStep: _pickStep,
         ),
-        const SizedBox(height: AppSpacing.md),
+        const SizedBox(height: AppSpacing.lg),
         BlocBuilder<CoteSaisieBloc, CoteSaisieState>(
           buildWhen: (previous, current) =>
               previous.runtimeType != current.runtimeType,
@@ -390,6 +428,8 @@ class _CoteSaisiePageState extends State<CoteSaisiePage>
   ) {
     final bloc = context.read<CoteSaisieBloc>();
     return switch (state) {
+      CoteSaisieIdle() when !_defaulted && _waiting(classrooms) =>
+        const CoteSaisieSkeleton(),
       CoteSaisieIdle() => const CoteSaisieIdleState(),
       CoteSaisieLoading() => const CoteSaisieSkeleton(),
       CoteSaisieEmpty(:final reason) => CoteSaisieEmptyState(
@@ -405,11 +445,14 @@ class _CoteSaisiePageState extends State<CoteSaisiePage>
               context.read<AuthBloc>().add(const AuthLogoutRequested()),
           onContactAdmin: resultatsContactSupport,
         ),
-      CoteSaisieReady() => CoteWorkspace(
-        classroomName: _nameOf(classrooms, bloc.classroomId),
-        onStudentChanged: _flush,
-        studentQuery: _studentQuery,
-        selection: _selection,
+      CoteSaisieReady(:final classe) => ResultsUnitScope(
+        stages: classe.unite.parEtape,
+        child: CoteWorkspace(
+          classroomName: _nameOf(classrooms, bloc.classroomId),
+          onStudentChanged: _flush,
+          studentQuery: _studentQuery,
+          selection: _selection,
+        ),
       ),
     };
   }

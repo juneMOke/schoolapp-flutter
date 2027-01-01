@@ -24,7 +24,7 @@ class StudentSummaryModel {
         firstName: json['firstName'] as String? ?? '',
         lastName: json['lastName'] as String,
         surname: json['surname'] as String,
-        dateOfBirth: json['dateOfBirth'] as String,
+        dateOfBirth: json['dateOfBirth'] as String? ?? '',
         gender: 'MALE',
       );
 

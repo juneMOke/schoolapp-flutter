@@ -30,6 +30,21 @@ class JwtClaims {
     return value is String && value.isNotEmpty ? value : null;
   }
 
+  /// Claim `schoolId` : l'école pour laquelle ce jeton (accès OU
+  /// renouvellement) a été émis. `null` si absent/illisible — jeton d'avant la
+  /// multi-école, à traiter comme celui de la seule école du compte.
+  static String? schoolId(String token) {
+    final value = payload(token)?['schoolId'];
+    return value is String && value.isNotEmpty ? value : null;
+  }
+
+  /// Vrai si [token] n'est pas celui d'une AUTRE école que [schoolId].
+  static bool servesSchool(String token, String? schoolId) {
+    if (schoolId == null || schoolId.isEmpty) return true;
+    final claimed = JwtClaims.schoolId(token);
+    return claimed == null || claimed == schoolId;
+  }
+
   /// Vrai si le token porte un `exp` (secondes epoch) strictement futur.
   static bool isNotExpired(String token, {DateTime? now}) {
     final exp = payload(token)?['exp'];

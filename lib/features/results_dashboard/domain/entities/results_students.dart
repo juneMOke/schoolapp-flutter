@@ -95,6 +95,24 @@ class ResultsWeakCourse extends Equatable {
   List<Object?> get props => [libelle, moyenne, tauxReussite];
 }
 
+/// Les classes sous la moyenne du périmètre (R15).
+class ResultsBelowAverage extends Equatable {
+  final int nombre;
+  final double? moyenne;
+  final String? plusBasse;
+  final double? plusBasseMoyenne;
+
+  const ResultsBelowAverage({
+    required this.nombre,
+    this.moyenne,
+    this.plusBasse,
+    this.plusBasseMoyenne,
+  });
+
+  @override
+  List<Object?> get props => [nombre, moyenne, plusBasse, plusBasseMoyenne];
+}
+
 /// « À surveiller » (R17).
 class ResultsWatch extends Equatable {
   final int sousSeuil;
@@ -107,12 +125,16 @@ class ResultsWatch extends Equatable {
   final List<ResultsWeakCourse> coursFaibles;
   final List<ResultsLateClass> classesEnRetard;
 
+  /// `null` : le périmètre est une classe, ou un serveur d'avant la v2.
+  final ResultsBelowAverage? classesSousMoyenne;
+
   const ResultsWatch({
     this.sousSeuil = 0,
     this.enBaisse,
     this.depuis,
     this.coursFaibles = const [],
     this.classesEnRetard = const [],
+    this.classesSousMoyenne,
   });
 
   @override
@@ -122,6 +144,7 @@ class ResultsWatch extends Equatable {
     depuis,
     coursFaibles,
     classesEnRetard,
+    classesSousMoyenne,
   ];
 }
 
@@ -136,6 +159,14 @@ class ResultsStudentFilter extends Equatable {
   static const belowThreshold = ResultsStudentFilter._('SOUS_SEUIL');
   static const dropping = ResultsStudentFilter._('EN_BAISSE');
   static const unranked = ResultsStudentFilter._('NON_CLASSES');
+  static const passing = ResultsStudentFilter._('REUSSITE');
+  static const near = ResultsStudentFilter._('PROCHES');
+  static const struggling = ResultsStudentFilter._('EN_DIFFICULTE');
+
+  /// Tous les élèves classés. Le contrat n'a pas ce filtre : la liste réunit
+  /// les trois tranches de [rankedParts], sans recouvrement.
+  static const ranked = ResultsStudentFilter._('CLASSES');
+  static const rankedParts = [passing, near, struggling];
 
   bool get isDropping => this == dropping;
 

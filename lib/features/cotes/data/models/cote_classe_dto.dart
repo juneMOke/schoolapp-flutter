@@ -2,6 +2,7 @@ import 'package:school_app_flutter/core/helpers/epoch_iso_helper.dart';
 import 'package:school_app_flutter/features/academics/data/models/notation/intitule_colonne_json.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_cell.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_classe.dart';
+import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_frise.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/unite_bulletin.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/intitule_colonne.dart';
 import 'package:school_app_flutter/features/resultats/domain/entities/decoupage.dart';
@@ -17,7 +18,10 @@ class CoteCelluleDto {
 
   bool get examen => nature == CoteNature.examen;
   final double? cote;
+  final CoteStatut? statut;
+  final bool verifiee;
   final double? calculee;
+  final CoteStatut? statutCalcule;
   final int? updatedAtMs;
 
   const CoteCelluleDto({
@@ -26,7 +30,10 @@ class CoteCelluleDto {
     required this.colonneId,
     required this.nature,
     this.cote,
+    this.statut,
+    this.verifiee = false,
     this.calculee,
+    this.statutCalcule,
     this.updatedAtMs,
   });
 
@@ -48,7 +55,10 @@ class CoteCelluleDto {
       colonneId: colonne.colonneId,
       nature: colonne.nature,
       cote: cote is num ? cote.toDouble() : null,
+      statut: CoteStatut.tryParse(raw['statut']),
+      verifiee: raw['verifiee'] == true,
       calculee: calculee is num ? calculee.toDouble() : null,
+      statutCalcule: CoteStatut.tryParse(raw['statutCalcule']),
       updatedAtMs: EpochIsoHelper.tryToEpochMs(raw['updatedAt']),
     );
   }
@@ -149,13 +159,24 @@ CotePeriode _periode(Map<String, dynamic> json) => CotePeriode(
   locked: json['locked'] == true,
   sousPeriodes: _list(json['sousPeriodes'], _sousPeriode),
   examen: colonneExamenFromJson(json, 'examen'),
+  avancementExamen: _avancement(json['examen']),
 );
+
+/// `null` si le serveur, plus ancien, ne le dit pas.
+CoteAvancement? _avancement(Object? raw) {
+  if (raw is! Map<String, dynamic>) return null;
+  final statut = ResultsStatut.fromWire(raw['statut']);
+  final saisissable = raw['saisissable'];
+  if (statut == ResultsStatut.unknown || saisissable is! bool) return null;
+  return CoteAvancement(statut: statut, saisissable: saisissable);
+}
 
 CoteSousPeriode _sousPeriode(Map<String, dynamic> json) => CoteSousPeriode(
   id: _id(json, 'id'),
   ordre: _int(json['ordre']),
   locked: json['locked'] == true,
   intitule: intituleColonneFromJson(json),
+  avancement: _avancement(json),
   evaluation: switch (json['evaluation']) {
     final Map<String, dynamic> eval => CoteEvalEtape(
       id: _id(eval, 'id'),
@@ -174,12 +195,21 @@ CoteRubrique _rubrique(Map<String, dynamic> json) => CoteRubrique(
   cours: _list(json['cours'], _cours),
 );
 
+Set<String> _ids(Object? raw) => {
+  for (final id in (raw as List<dynamic>?) ?? const [])
+    if (id is String) id,
+};
+
 CoteCours _cours(Map<String, dynamic> json) => CoteCours(
   coursId: _id(json, 'coursId'),
   branche: json['branche'] as String? ?? '',
   maxJournalier: _int(json['maxJournalier']),
   maxExamen: _int(json['maxExamen']),
   maxEvalSousPeriode: _int(json['maxEvalSousPeriode']),
+  sansExamen: _ids(json['sansExamen']),
+  arrete: json['arreteLe'] != null,
+  epreuvesHorsCalcul: _ids(json['epreuvesHorsCalcul']),
+  evalsHorsCalcul: _ids(json['evalsHorsCalcul']),
 );
 
 CoteEleve _eleve(Map<String, dynamic> json) => CoteEleve(

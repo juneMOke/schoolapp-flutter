@@ -2,228 +2,190 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:school_app_flutter/core/auth/module_access_registry.dart';
 import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/core/components/app_bars/module_top_bar.dart';
-import 'package:school_app_flutter/core/components/keyboard/page_action_shortcut.dart';
-import 'package:school_app_flutter/core/components/status/eteelo_notice.dart';
+import 'package:school_app_flutter/core/components/motion/dashboard_motion_scope.dart';
+import 'package:school_app_flutter/core/components/refresh/page_refresh_scope.dart';
+import 'package:school_app_flutter/core/components/status/sync_indicator.dart';
+import 'package:school_app_flutter/core/components/status/sync_status_cubit.dart';
 import 'package:school_app_flutter/core/constants/menu_constants.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/layout/page_content_width.dart';
 import 'package:school_app_flutter/core/layout/shell_chrome.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
+import 'package:school_app_flutter/core/theme/tight_text_theme.dart';
 import 'package:school_app_flutter/core/widgets/app_page_background.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
+import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
+import 'package:school_app_flutter/features/hr_personnel/domain/hr_file_change.dart';
 import 'package:school_app_flutter/features/hr_personnel/domain/hr_roster_query.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/bloc/hr_personnel_cubit.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/bloc/hr_personnel_state.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/context/hr_agent_intent.dart';
+import 'package:school_app_flutter/features/hr_personnel/presentation/helpers/hr_file_notice.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/widgets/common/hr_query_location.dart';
-import 'package:school_app_flutter/features/hr_personnel/presentation/widgets/file/hr_file_filters_card.dart';
-import 'package:school_app_flutter/features/hr_personnel/presentation/widgets/hr_personnel_header.dart';
-import 'package:school_app_flutter/features/staff/domain/services/staff_file_query.dart';
+import 'package:school_app_flutter/features/hr_personnel/presentation/widgets/dash/hr_roster_table.dart';
+import 'package:school_app_flutter/features/hr_personnel/presentation/widgets/file/hr_file_body.dart';
 import 'package:school_app_flutter/features/staff/domain/services/staff_file_row.dart';
-import 'package:school_app_flutter/features/staff/domain/services/staff_file_view.dart';
-import 'package:school_app_flutter/features/staff/presentation/widgets/grid/staff_agent_grid.dart';
-import 'package:school_app_flutter/features/staff/presentation/widgets/list/staff_agent_table.dart';
-import 'package:school_app_flutter/features/staff/presentation/widgets/states/staff_empty_state.dart';
-import 'package:school_app_flutter/features/staff/presentation/widgets/states/staff_file_skeleton.dart';
-import 'package:school_app_flutter/features/staff/presentation/widgets/states/staff_results_error_state.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// RH · Personnel ▸ Fichier du personnel — l'écran de travail : trouver un
-/// agent et ouvrir sa fiche. **Aucune statistique** : elles vivent au tableau
-/// de bord.
+/// RH · Personnel ▸ Fichier du personnel (v2) — l'écran de travail : trouver un
+/// agent, ouvrir sa fiche, en créer une, voir ce qui n'est pas encore parti.
 ///
-/// La page agent est celle du fichier existant, poussée par-dessus : quand
-/// elle se referme, recherche, catégorie et affichage sont restés en place.
+/// Tout se lit sur la tablette. La fiche se pousse par-dessus : quand elle se
+/// referme, recherche, filtres, affichage et page sont restés en place.
 class HrPersonnelFilePage extends StatelessWidget {
   const HrPersonnelFilePage({super.key});
 
   @override
-  Widget build(BuildContext context) => BlocProvider<HrPersonnelCubit>(
-    create: (_) => getIt<HrPersonnelCubit>()..load(),
-    child: const HrPersonnelFileScreen(),
+  Widget build(BuildContext context) => TightTextTheme(
+    child: BlocProvider<HrPersonnelCubit>(
+      create: (_) => getIt<HrPersonnelCubit>()..load(),
+      child: const HrPersonnelFileScreen(),
+    ),
   );
 }
 
-class HrPersonnelFileScreen extends StatelessWidget {
+class HrPersonnelFileScreen extends StatefulWidget {
   const HrPersonnelFileScreen({super.key});
+
+  @override
+  State<HrPersonnelFileScreen> createState() => _HrPersonnelFileScreenState();
+}
+
+class _HrPersonnelFileScreenState extends State<HrPersonnelFileScreen> {
+  /// Le haut des résultats : une page tournée y remonte.
+  final _results = GlobalKey();
+  HrRowFlash? _flash;
+
+  HrPersonnelCubit get _cubit => context.read<HrPersonnelCubit>();
+
+  SyncStatus? get _network => context.read<SyncStatusCubit?>()?.state.status;
+
+  /// Ouvre la fiche de [row], ou une fiche neuve. À sa fermeture : relire,
+  /// faire luire l'agent, dire ce qui a changé.
+  Future<void> _open({StaffFileRow? row, String prefill = ''}) async {
+    final before = _cubit.state.snapshot;
+    if (row == null) {
+      await HrAgentIntent.openNew(
+        context,
+        subMenuId: MenuConstants.hrPersonnelFileId,
+        prefill: prefill,
+      );
+    } else {
+      await HrAgentIntent.open(
+        context,
+        subMenuId: MenuConstants.hrPersonnelFileId,
+        agentId: row.member.id,
+      );
+    }
+    if (!mounted) return;
+    await _cubit.refresh();
+    if (!mounted) return;
+    final change = HrFileChange.between(
+      before,
+      _cubit.state.snapshot,
+      agentId: row?.member.id,
+    );
+    final lit = change?.member.id ?? row?.member.id;
+    if (lit != null) setState(() => _flash = HrRowFlash(lit));
+    if (change != null) {
+      HrFileNotice.show(
+        context,
+        change,
+        online: _network != SyncStatus.offline,
+      );
+    }
+  }
+
+  Future<void> _resend(StaffFileRow row) async {
+    final l10n = AppLocalizations.of(context)!;
+    final count = await _cubit.resend(row.member.id);
+    if (!mounted) return;
+    if (count == null) {
+      AppSnackBar.showError(context, l10n.hrFileResendFailed);
+    } else if (count == 0) {
+      AppSnackBar.showWarning(context, l10n.hrFileResendNothing);
+    } else {
+      // La pastille du haut pousse tout de suite, sans attendre le battement.
+      unawaited(context.read<SyncStatusCubit?>()?.notifyLocalWrite());
+    }
+  }
+
+  /// L'ancienneté ne se choisit pas ici : ni tri ni tranche, même venus d'un
+  /// lien du Tableau de bord — l'écran n'aurait rien pour les montrer.
+  void _applyLocation(HrLocationFilters asked) => _cubit.applyLocation(
+    HrLocationFilters(
+      category: asked.category,
+      incompleteOnly: asked.incompleteOnly,
+      contract: asked.contract,
+      unsentOnly: asked.unsentOnly,
+      sort: asked.sort == HrRosterSort.nameDescending
+          ? HrRosterSort.nameDescending
+          : HrRosterSort.name,
+      viewMode: asked.viewMode,
+      page: asked.page,
+    ),
+  );
+
+  void _turnPage(int page) {
+    _cubit.setPage(page);
+    final top = _results.currentContext;
+    if (top == null) return;
+    unawaited(
+      Scrollable.ensureVisible(
+        top,
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : AppMotion.layout,
+        curve: AppMotion.glide,
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    // F5 / Ctrl+R : redescendre le fichier, sans recharger la page web.
-    return PageActionShortcut(
-      action: PageAction.refresh,
-      onInvoke: () => unawaited(context.read<HrPersonnelCubit>().reload()),
-      child: AppPageBackground(
-        width: PageContentWidth.wide,
-        appBar: ShellChrome.wraps(context)
-            ? null
-            : ModuleTopBar(
-                eyebrow: l10n.hrPersonnelEyebrow,
-                title: l10n.subMenuHrPersonnelFile,
+    final network = context.watch<SyncStatusCubit?>()?.state.status;
+    return PageRefreshScope(
+      onRefresh: _cubit.reload,
+      child: DashboardMotionScope(
+        motion: DashboardMotion.v21,
+        child: AppPageBackground(
+          width: PageContentWidth.wide,
+          appBar: ShellChrome.wraps(context)
+              ? null
+              : ModuleTopBar(
+                  eyebrow: l10n.hrPersonnelEyebrow,
+                  title: l10n.subMenuHrPersonnelFile,
+                ),
+          child: BlocBuilder<HrPersonnelCubit, HrPersonnelState>(
+            buildWhen: (previous, current) => previous != current,
+            builder: (context, state) => HrQueryLocation(
+              query: state.query,
+              viewMode: state.viewMode,
+              page: state.page,
+              acceptsIncomplete: PermissionGate.allows(context, const [
+                Perm.hrDocumentRead,
+              ]),
+              onLocation: _applyLocation,
+              child: LayoutBuilder(
+                builder: (context, box) => HrFileBody(
+                  state: state,
+                  width: box.maxWidth,
+                  network: network,
+                  flash: _flash,
+                  resultsKey: _results,
+                  onOpen: (row) => unawaited(_open(row: row)),
+                  onCreate: (prefill) => unawaited(_open(prefill: prefill)),
+                  onResend: (row) => unawaited(_resend(row)),
+                  onPage: _turnPage,
+                ),
               ),
-        child: BlocBuilder<HrPersonnelCubit, HrPersonnelState>(
-          buildWhen: (previous, current) => previous != current,
-          builder: (context, state) => HrQueryLocation(
-            query: state.query,
-            viewMode: state.viewMode,
-            onLocation: context.read<HrPersonnelCubit>().applyLocation,
-            child: _body(context, state),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _body(BuildContext context, HrPersonnelState state) {
-    final l10n = AppLocalizations.of(context)!;
-    final cubit = context.read<HrPersonnelCubit>();
-
-    // Un agent existant a son adresse ; une fiche neuve aussi (`…/nouveau`).
-    Future<void> open({StaffFileRow? row, String prefill = ''}) async {
-      if (row == null) {
-        await HrAgentIntent.openNew(
-          context,
-          subMenuId: MenuConstants.hrPersonnelFileId,
-          prefill: prefill,
-        );
-      } else {
-        await HrAgentIntent.open(
-          context,
-          subMenuId: MenuConstants.hrPersonnelFileId,
-          agentId: row.member.id,
-        );
-      }
-      if (context.mounted) await cubit.refresh();
-    }
-
-    // Une base illisible n'accepte pas non plus d'écriture.
-    final VoidCallback? create = state.status == HrPersonnelStatus.failure
-        ? null
-        : () => unawaited(open());
-
-    final header = HrPersonnelHeader(
-      subtitle: l10n.hrFileSubtitle,
-      actions: [
-        PermissionGate.access(
-          kStaffWriteAccess,
-          // Ctrl+N : la même fiche neuve que le bouton, sous le même droit.
-          child: PageActionShortcut(
-            action: PageAction.create,
-            onInvoke: create,
-            child: EteeloButton.primary(
-              label: l10n.staffActionNewAgent,
-              icon: Icons.person_add_alt,
-              onPressed: create,
-              fullWidth: false,
             ),
           ),
         ),
-      ],
-    );
-    final filters = HrFileFiltersCard(
-      query: state.query,
-      viewMode: state.viewMode,
-      onTextChanged: cubit.setText,
-      onCategoryChanged: cubit.setCategory,
-      onSortChanged: cubit.setSort,
-      onViewModeChanged: cubit.setViewMode,
-    );
-
-    final List<Widget> results;
-    switch (state.status) {
-      case HrPersonnelStatus.loading:
-        results = [StaffFileSkeleton(viewMode: state.viewMode)];
-      case HrPersonnelStatus.failure:
-        results = [
-          StaffResultsErrorState(failure: state.failure, onRetry: cubit.load),
-        ];
-      case HrPersonnelStatus.ready:
-        results = _results(context, state, open);
-    }
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (state.status == HrPersonnelStatus.ready &&
-            !state.snapshot.hasEverSynced)
-          EteeloNotice.warning(l10n.staffFileNotYetSynced),
-        header,
-        const SizedBox(height: AppSpacing.lg),
-        filters,
-        const SizedBox(height: AppSpacing.lg),
-        ...results,
-      ],
-    );
-  }
-
-  List<Widget> _results(
-    BuildContext context,
-    HrPersonnelState state,
-    Future<void> Function({StaffFileRow? row, String prefill}) open,
-  ) {
-    final l10n = AppLocalizations.of(context)!;
-    final cubit = context.read<HrPersonnelCubit>();
-    final view = StaffFileView.build(
-      state.snapshot,
-      query: StaffFileQuery.none,
-      today: state.today,
-      documentsVisible: PermissionGate.allows(context, const [
-        Perm.hrDocumentRead,
-      ]),
-    );
-    if (view.isFileEmpty) {
-      return [
-        StaffEmptyState(
-          filtered: false,
-          onResetFilters: cubit.clearFilters,
-          onCreate: () => unawaited(open()),
-        ),
-      ];
-    }
-    final rows = state.query.apply(view.all);
-    final total = view.all.length;
-    return [
-      if (rows.isEmpty)
-        StaffEmptyState(
-          filtered: true,
-          onResetFilters: cubit.clearFilters,
-          onCreate: state.query.hasText
-              ? () => unawaited(open(prefill: state.query.text))
-              : null,
-        )
-      else if (state.viewMode == CollectionViewMode.grid)
-        StaffAgentGrid(
-          rows: rows,
-          onOpen: (row) => unawaited(open(row: row)),
-        )
-      else
-        StaffAgentTable(
-          rows: rows,
-          showDossier: view.documentsVisible,
-          onOpen: (row) => unawaited(open(row: row)),
-          onAgentSort: cubit.toggleNameOrder,
-          agentDescending: state.query.sort == HrRosterSort.nameDescending,
-        ),
-      const SizedBox(height: AppSpacing.md),
-      Align(
-        alignment: Alignment.centerRight,
-        child: Text(
-          state.query.isFiltering
-              ? l10n.hrFileFooterFiltered(
-                  l10n.hrAgentsCount(rows.length),
-                  total,
-                )
-              : l10n.hrFileFooterAll(total),
-          style: AppTypography.bodySmall.copyWith(color: AppColors.textMutedAa),
-        ),
       ),
-    ];
+    );
   }
 }

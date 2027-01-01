@@ -32,7 +32,8 @@ class PlacedHours {
   const PlacedHours._();
 
   /// Un volume par cours du programme, dans l'ordre de [plannedByCours] ; un
-  /// cours prévu à 0 h n'est pas proposé (R5).
+  /// cours prévu à 0 h n'est pas proposé (R5), mais compte s'il est encore
+  /// placé : ses séances sont de trop.
   static List<CourseVolume> volumes({
     required Map<String, int?> plannedByCours,
     required Iterable<String?> placedCoursIds,
@@ -43,7 +44,7 @@ class PlacedHours {
     }
     return [
       for (final entry in plannedByCours.entries)
-        if (entry.value != 0)
+        if (entry.value != 0 || counts.containsKey(entry.key))
           CourseVolume(
             coursId: entry.key,
             placed: counts[entry.key] ?? 0,
@@ -51,6 +52,16 @@ class PlacedHours {
           ),
     ];
   }
+
+  /// Les cours dont les heures placées ne sont pas celles prévues ; aucun tant
+  /// que le volume total de la classe est inconnu.
+  static List<CourseVolume> nonConforming(List<CourseVolume> volumes) =>
+      totals(volumes).$2 == null
+      ? const []
+      : [
+          for (final volume in volumes)
+            if (!volume.isComplete) volume,
+        ];
 
   /// Total placé / prévu ; prévu `null` dès qu'un volume est inconnu.
   static (int placed, int? planned) totals(List<CourseVolume> volumes) {

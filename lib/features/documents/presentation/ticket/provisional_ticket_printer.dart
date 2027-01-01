@@ -1,8 +1,8 @@
+import 'package:dartz/dartz.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:pdf/pdf.dart';
 import 'package:printing/printing.dart';
-import 'package:dartz/dartz.dart';
 import 'package:school_app_flutter/core/di/injection.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/documents/data/ticket/pdf_ticket_renderer.dart';
@@ -70,12 +70,14 @@ Future<bool> printProvisionalTicket({
   required String cutNotice,
   TicketLogoBand? logoBand,
   int copies = TicketCopies.fallback,
+  PdfPageFormat? format,
 }) => printTicketLines(
   lines: TicketTextLayout.renderRich(model, columns: PdfTicketRenderer.columns),
   name: model.reference,
   cutNotice: cutNotice,
   logoBand: logoBand,
   copies: copies,
+  format: format,
 );
 
 /// Le spouleur, pour tout ticket déjà composé en lignes : le ticket de caisse
@@ -86,12 +88,14 @@ Future<bool> printTicketLines({
   required String cutNotice,
   TicketLogoBand? logoBand,
   int copies = TicketCopies.fallback,
+  PdfPageFormat? format,
 }) => printTickets(
   tickets: [lines],
   name: name,
   cutNotice: cutNotice,
   logoBand: logoBand,
   copies: copies,
+  format: format,
 );
 
 /// Le spouleur pour un lot : un seul document, un ticket par page.
@@ -101,6 +105,7 @@ Future<bool> printTickets({
   required String cutNotice,
   TicketLogoBand? logoBand,
   int copies = TicketCopies.fallback,
+  PdfPageFormat? format,
 }) async {
   {
     try {
@@ -109,18 +114,18 @@ Future<bool> printTickets({
       // ouvert une boîte de dialogue d'impression qui se refermera seule.
       final fallback = await PdfTicketRenderer.renderTickets(
         tickets,
-        format: _initialFormat,
+        format: format ?? _initialFormat,
         cutNotice: cutNotice,
         logoBand: logoBand,
         copies: copies,
       );
 
       await Printing.layoutPdf(
-        onLayout: (format) async {
+        onLayout: (paper) async {
           try {
             return await PdfTicketRenderer.renderTickets(
               tickets,
-              format: format,
+              format: paper,
               cutNotice: cutNotice,
               logoBand: logoBand,
               copies: copies,
@@ -135,7 +140,7 @@ Future<bool> printTickets({
           }
         },
         name: name,
-        format: _initialFormat,
+        format: format ?? _initialFormat,
       );
       return true;
     } catch (_) {
@@ -164,12 +169,14 @@ Future<bool> sendTicketToSystemPrinter({
   required int copies,
   required ScaffoldMessengerState? messenger,
   required AppLocalizations l10n,
+  PdfPageFormat? format,
 }) async {
   final printed = await printProvisionalTicket(
     model: model,
     cutNotice: cutNotice,
     logoBand: logoBand,
     copies: copies,
+    format: format,
   );
   if (!printed) {
     messenger?.showSnackBar(SnackBar(content: Text(l10n.ticketPrintFailed)));
@@ -188,3 +195,11 @@ Future<bool> sendTicketToSystemPrinter({
 final PdfPageFormat _initialFormat = kIsWeb
     ? PdfPageFormat.roll80
     : PdfPageFormat.a4;
+
+/// Le rouleau de caisse proposé au spouleur. Un poste de bureau lit une
+/// hauteur de papier : l'infini du rouleau n'y a pas de sens, on lui propose
+/// donc une page de 80 mm de large, et le pilote annonce ensuite la sienne.
+/// Le navigateur, lui, garde le rouleau sans fin.
+final PdfPageFormat tillRollSpoolerFormat = kIsWeb
+    ? PdfPageFormat.roll80
+    : PdfPageFormat.roll80.copyWith(height: PdfPageFormat.a4.height);

@@ -21,6 +21,22 @@ abstract class AcademicsEvaluationSujetApi {
     @Body() Map<String, dynamic> body,
   );
 
+  /// Remplace la fiche ; rend l'évaluation que le serveur retient.
+  @PUT(AppConstants.syncAcademicsEvaluationCadreEndpoint)
+  Future<EvaluationDeltaDto> replaceCadre(
+    @Extras() Map<String, dynamic> extras,
+    @Path('evaluationId') String evaluationId,
+    @Body() Map<String, dynamic> body,
+  );
+
+  /// Annonce ou remet en brouillon ; rend l'évaluation que le serveur retient.
+  @PUT(AppConstants.syncAcademicsEvaluationAnnonceEndpoint)
+  Future<EvaluationDeltaDto> announce(
+    @Extras() Map<String, dynamic> extras,
+    @Path('evaluationId') String evaluationId,
+    @Body() Map<String, dynamic> body,
+  );
+
   /// Ajoute une diffusion au journal ; un rejeu rend 200.
   @POST(AppConstants.syncAcademicsEvaluationCopieLogEndpoint)
   Future<EvaluationDeltaDto> logCopie(

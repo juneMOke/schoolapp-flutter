@@ -19,6 +19,8 @@ ModuleAccess expenseGestureAccess(ExpenseGesture gesture) => switch (gesture) {
   ExpenseGesture.retract ||
   ExpenseGesture.resubmit ||
   ExpenseGesture.remind ||
-  ExpenseGesture.comment => kExpenseWriteAccess,
+  ExpenseGesture.comment ||
+  ExpenseGesture.skipDue => kExpenseWriteAccess,
+  ExpenseGesture.stopRecurrence => kExpenseStopRecurrenceAccess,
   ExpenseGesture.visa || ExpenseGesture.flag => kExpenseDecideAccess,
 };

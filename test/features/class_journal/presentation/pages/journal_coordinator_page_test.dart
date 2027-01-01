@@ -1,23 +1,28 @@
 import 'package:bloc_test/bloc_test.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
-import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_day_cubit.dart';
-import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_day_state.dart';
+import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_week_cubit.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_teachers_cubit.dart';
+import 'package:school_app_flutter/features/class_journal/presentation/bloc/journal_review_cubit.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/pages/journal_coordinator_page.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/pages/journal_direction_page.dart';
 import 'package:school_app_flutter/features/class_journal/presentation/pages/journal_page.dart';
 
 import '../../../course_programme/presentation/programme_test_host.dart';
 
+import '../week/journal_week_bench.dart' show MemoryReview;
+
 class _MockYear
     extends MockBloc<AcademicYearContextEvent, AcademicYearContextState>
     implements AcademicYearContextBloc {}
 
-class _MockDay extends MockCubit<JournalDayState> implements JournalDayCubit {}
+class _MockWeek extends MockCubit<JournalWeekState>
+    implements JournalWeekCubit {}
 
 class _MockTeachers extends MockCubit<JournalTeachersState>
     implements JournalTeachersCubit {}
@@ -27,14 +32,17 @@ void main() {
   late _MockTeachers teachers;
 
   setUp(() {
-    final day = _MockDay();
+    final week = _MockWeek();
     final today = DateTime(2026, 10, 14);
-    when(() => day.state).thenReturn(JournalDayIdle(date: today, today: today));
+    when(
+      () => week.state,
+    ).thenReturn(JournalWeekState(now: today, selected: today));
     teachers = _MockTeachers();
     when(() => teachers.state).thenReturn(const JournalTeachersState());
     when(() => teachers.load()).thenAnswer((_) async {});
     getIt
-      ..registerFactory<JournalDayCubit>(() => day)
+      ..registerFactory<JournalWeekCubit>(() => week)
+      ..registerFactory<JournalReviewCubit>(MemoryReview.new)
       ..registerFactory<JournalTeachersCubit>(() => teachers);
   });
   tearDown(getIt.reset);
@@ -62,7 +70,7 @@ void main() {
     await pump(tester, kProgrammeTeacher);
 
     final page = tester.widget<JournalPage>(find.byType(JournalPage));
-    expect(page.onOpen, isNotNull);
+    expect(page.editable, isTrue);
   });
 
   testWidgets('la direction : le choix d\'un professeur, en ligne', (
@@ -79,12 +87,52 @@ void main() {
     verify(() => teachers.load()).called(1);
   });
 
+  testWidgets('qui vise les journaux arrive au Journal des enseignants', (
+    tester,
+  ) async {
+    final arrival = <Uri>[];
+    final router = GoRouter(
+      initialLocation: '/home/class-journal?jour=2026-10-14',
+      routes: [
+        GoRoute(
+          path: '/home/class-journal',
+          builder: (_, _) => const JournalCoordinatorPage(),
+        ),
+        GoRoute(
+          path: '/home/op-journal',
+          builder: (_, state) {
+            arrival.add(state.uri);
+            return const SizedBox();
+          },
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(
+      programmeHost(
+        Router.withConfig(config: router),
+        permissions: const [
+          'academics.course.read',
+          'academics.programme.write',
+          'teacher.read',
+          'academics.journal.review',
+        ],
+      ),
+    );
+    await tester.pump();
+    await tester.pump();
+
+    expect(arrival.last.queryParameters, {'semaine': '2026-10-12'});
+    expect(find.byType(JournalDirectionPage), findsNothing);
+    verifyNever(() => teachers.load());
+  });
+
   testWidgets('sans écriture ni lecture des professeurs : lecture seule', (
     tester,
   ) async {
     await pump(tester, kProgrammeReader);
 
     final page = tester.widget<JournalPage>(find.byType(JournalPage));
-    expect(page.onOpen, isNull);
+    expect(page.editable, isFalse);
   });
 }

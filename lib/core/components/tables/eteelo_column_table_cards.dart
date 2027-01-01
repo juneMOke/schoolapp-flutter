@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/eteelo_row_motion.dart';
 import 'package:school_app_flutter/core/components/tables/data_table_tone.dart';
 import 'package:school_app_flutter/core/components/tables/eteelo_column_table.dart';
 import 'package:school_app_flutter/core/layout/leading_trailing_row.dart';
@@ -108,26 +109,33 @@ class EteeloColumnTableCards extends StatelessWidget {
             ),
           ),
     ];
-    return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-      child: Material(
-        color: row.background ?? AppColors.surfaceRaised,
-        shape: RoundedRectangleBorder(
-          borderRadius: AppRadius.brMd,
-          side: BorderSide(color: tone?.border ?? AppColors.border),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: row.onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [row.cells.first, ...fields],
-            ),
+    final card = Material(
+      color: row.background ?? AppColors.surfaceRaised,
+      shape: RoundedRectangleBorder(
+        borderRadius: AppRadius.brMd,
+        side: BorderSide(color: tone?.border ?? AppColors.border),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: row.onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.md),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [row.cells.first, ...fields],
           ),
         ),
       ),
+    );
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+      child: row.flash == null
+          ? card
+          : EteeloRowFlash(
+              color: row.flash,
+              trigger: row.flashTrigger,
+              child: card,
+            ),
     );
   }
 

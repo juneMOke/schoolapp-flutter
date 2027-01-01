@@ -1,4 +1,5 @@
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_state.dart';
+import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_frise.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_cell.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_classe.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_scope.dart';
@@ -13,28 +14,35 @@ class CoteStep {
   final CoteCourseUnit unit;
   final CotePeriode periode;
 
-  /// Les cases renseignées sur les cases attendues, de 0 à 1 (S3).
-  final double progress;
+  /// Les cases renseignées sur les cases attendues (S3).
+  final CoteCourseProgress progress;
   final CoteStepStatus status;
+
+  /// L'écran laisse la choisir. À part du statut : une étape à venir se saisit
+  /// si elle porte déjà une note, ou si rien d'autre n'est ouvert.
+  final bool selectable;
 
   const CoteStep({
     required this.unit,
     required this.periode,
     required this.progress,
     required this.status,
+    required this.selectable,
   });
 
   String get id => unit.id;
   bool get isExam => unit.head.kind == CoteColumnKind.examen;
   bool get closed => status == CoteStepStatus.closed;
-  bool get selectable => status != CoteStepStatus.upcoming;
+
+  /// Se choisit et se saisit : ni close, ni hors d'atteinte.
+  bool get writable => selectable && !closed;
 }
 
 /// Un trimestre (ou semestre) et ses étapes.
 class CoteStepGroup {
   final CotePeriode periode;
   final List<CoteStep> steps;
-  final double progress;
+  final CoteCourseProgress progress;
 
   const CoteStepGroup({
     required this.periode,
@@ -52,9 +60,7 @@ class CoteStepGroup {
   /// La première étape ouverte et incomplète du groupe (I2), sinon la
   /// première qui se choisit.
   CoteStep? get defaultStep =>
-      steps
-          .where((s) => s.status == CoteStepStatus.open && s.progress < 1)
-          .firstOrNull ??
+      steps.where((s) => s.writable && !s.progress.complete).firstOrNull ??
       steps.where((s) => s.selectable).firstOrNull;
 }
 
@@ -83,21 +89,7 @@ class CoteStepBoard {
           cells: cells,
         ),
     };
-    // Ouvertes : les étapes entamées, et la première vierge (S2).
-    var virginOffered = false;
-    final status = <String, CoteStepStatus>{};
-    for (final u in units) {
-      if (u.inputs.every((c) => c.locked)) {
-        status[u.id] = CoteStepStatus.closed;
-      } else if (progress[u.id]! > 0) {
-        status[u.id] = CoteStepStatus.open;
-      } else if (!virginOffered) {
-        virginOffered = true;
-        status[u.id] = CoteStepStatus.open;
-      } else {
-        status[u.id] = CoteStepStatus.upcoming;
-      }
-    }
+    final status = _statusOf(classe, units, progress);
     final groups = <CoteStepGroup>[];
     for (final periode in classe.periodes) {
       final steps = [
@@ -107,7 +99,8 @@ class CoteStepBoard {
               unit: u,
               periode: periode,
               progress: progress[u.id]!,
-              status: status[u.id]!,
+              status: status[u.id]!.status,
+              selectable: status[u.id]!.selectable,
             ),
       ];
       if (steps.isEmpty) continue;
@@ -115,31 +108,53 @@ class CoteStepBoard {
         CoteStepGroup(
           periode: periode,
           steps: steps,
-          progress: _weighted(steps, (s) => _expected(eleves, cours, s.unit)),
+          progress: CoteCourseProgress.sum(steps.map((s) => s.progress)),
         ),
       );
     }
     return CoteStepBoard(groups);
   }
 
-  static int _expected(
-    List<CoteEleve> eleves,
-    List<CoteCours> cours,
-    CoteCourseUnit unit,
-  ) => eleves.length * cours.where((c) => unit.inputsOf(c).isNotEmpty).length;
-
-  static double _weighted(
-    List<CoteStep> steps,
-    int Function(CoteStep step) expected,
+  /// Le statut vient du serveur, comme sur la frise des autres pages. Un
+  /// serveur plus ancien ne le dit pas : sont alors ouvertes les étapes
+  /// entamées et la première vierge (S2).
+  static Map<String, ({CoteStepStatus status, bool selectable})> _statusOf(
+    CoteClasse classe,
+    List<CoteCourseUnit> units,
+    Map<String, CoteCourseProgress> progress,
   ) {
-    var done = 0.0;
-    var total = 0;
-    for (final s in steps) {
-      final n = expected(s);
-      done += s.progress * n;
-      total += n;
+    final served = {
+      for (final p in classe.periodes) ...{
+        for (final sp in p.sousPeriodes) sp.id: ?sp.avancement,
+        // Une classe par étape range l'étape sous son propre id.
+        if (p.examen.exists) p.id: ?p.avancementExamen,
+      },
+    };
+    var virginOffered = false;
+    final result = <String, ({CoteStepStatus status, bool selectable})>{};
+    for (final u in units) {
+      final started = progress[u.id]!.started;
+      final avancement = served[u.id];
+      if (u.inputs.every((c) => c.locked)) {
+        result[u.id] = (status: CoteStepStatus.closed, selectable: true);
+      } else if (avancement != null) {
+        result[u.id] = (
+          status: avancement.statut == ResultsStatut.aVenir
+              ? CoteStepStatus.upcoming
+              : CoteStepStatus.open,
+          // Une note saisie ici, pas encore envoyée, suffit à la garder ouverte.
+          selectable: avancement.saisissable || started,
+        );
+      } else {
+        final open = started || !virginOffered;
+        if (!started) virginOffered = true;
+        result[u.id] = (
+          status: open ? CoteStepStatus.open : CoteStepStatus.upcoming,
+          selectable: open,
+        );
+      }
     }
-    return total == 0 ? 0 : done / total;
+    return result;
   }
 
   CoteStep? stepOf(String? id) =>
@@ -152,10 +167,8 @@ class CoteStepBoard {
   /// dernière ouverte, puis la dernière close.
   CoteStep? get defaultStep {
     final all = steps;
-    return all
-            .where((s) => s.status == CoteStepStatus.open && s.progress < 1)
-            .firstOrNull ??
-        all.where((s) => s.status == CoteStepStatus.open).lastOrNull ??
+    return all.where((s) => s.writable && !s.progress.complete).firstOrNull ??
+        all.where((s) => s.writable).lastOrNull ??
         all.where((s) => s.selectable).lastOrNull;
   }
 

@@ -91,6 +91,7 @@ EnrollmentDetail mapLocalToEnrollmentDetail(
       schoolLevelId: enrollment.schoolLevelId ?? '',
       transferReason: enrollment.transferReason,
       cancellationReason: enrollment.cancellationReason,
+      firstSchooling: enrollment.firstSchooling,
     ),
   );
 }

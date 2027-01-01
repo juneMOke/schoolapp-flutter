@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/dialogs/eteelo_form_dialog.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
 import 'package:school_app_flutter/core/widgets/app_confirmation_dialog.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/timetable/copy_source.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/bloc/class_timetable_cubit.dart';
 import 'package:school_app_flutter/features/schedule/presentation/timetable/timetable_copy_plan.dart';
-import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/copy_timetable_dialog.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/widgets/popins/copy_popin.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// I15 — « Copier… » : O3, puis O6 si le brouillon n'est pas vide, puis la
@@ -19,9 +19,9 @@ Future<void> copyTimetable(
   final l10n = AppLocalizations.of(context)!;
   final sources = await cubit.copySources();
   if (!context.mounted) return;
-  final source = await EteeloFormDialog.show<CopySource>(
+  final source = await showKubaPopin<CopySource>(
     context,
-    CopyTimetableDialog(target: view, sources: sources),
+    CopyPopin(target: view, sources: sources),
   );
   if (!context.mounted || source == null) return;
   final existing = view.draft.where((c) => !c.isEmpty).length;

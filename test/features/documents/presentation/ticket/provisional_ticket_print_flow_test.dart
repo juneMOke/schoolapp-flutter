@@ -30,6 +30,7 @@ import 'package:school_app_flutter/features/documents/domain/ticket/ticket_recei
 import 'package:school_app_flutter/features/documents/domain/usecases/build_provisional_ticket_use_case.dart';
 import 'package:school_app_flutter/features/documents/domain/usecases/ticket_print_trace_use_cases.dart';
 import 'package:school_app_flutter/features/documents/presentation/ticket/provisional_ticket_print_flow.dart';
+import 'package:school_app_flutter/features/documents/presentation/ticket/ticket_preview_request.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/money/money_bag.dart';
@@ -309,6 +310,71 @@ void main() {
     // L'imprimante n'est plus demandée à chaque ticket : l'écran dit où il
     // est parti.
     expect(find.text('Ticket envoyé sur NT-8003DD.'), findsOneWidget);
+  });
+
+  /// L'aperçu propre à un module remplace la visionneuse, jamais le reste :
+  /// mêmes contrôles, même sortie, même trace.
+  group('aperçu du module', () {
+    Future<void> runWith(WidgetTester tester, TicketPaperFormat format) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('fr'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => TextButton(
+                onPressed: () => printProvisionalTicketWithFallback(
+                  context,
+                  paymentId: 'pay-1',
+                  messenger: ScaffoldMessenger.maybeOf(context),
+                  openPreview: (context, request) => request.print(
+                    content: (balance: true, history: true),
+                    copies: request.initialCopies,
+                    format: format,
+                  ),
+                ),
+                child: const Text('go'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('go'));
+      await tester.pumpAndSettle();
+      if (find.byType(AlertDialog).evaluate().isNotEmpty) {
+        await tester.tap(find.text('NT-8003DD'));
+        await tester.pumpAndSettle();
+      }
+    }
+
+    testWidgets('ticket : la thermique sert et laisse sa trace', (
+      tester,
+    ) async {
+      await runWith(tester, TicketPaperFormat.roll);
+      expect(port.sentTo, [_netum.macAddress]);
+      expect(printing.laidOut, isEmpty);
+      expect(repository.marked, 1);
+    });
+
+    testWidgets('page A4 sur tablette : le spouleur, sans trace', (
+      tester,
+    ) async {
+      await runWith(tester, TicketPaperFormat.sheet);
+      expect(port.sentTo, isEmpty);
+      expect(printing.laidOut, hasLength(1));
+      expect(repository.marked, isZero);
+    });
+
+    testWidgets(
+      'page A4 sur un poste : le spouleur et sa trace',
+      (tester) async {
+        await runWith(tester, TicketPaperFormat.sheet);
+        expect(printing.laidOut, hasLength(1));
+        expect(repository.marked, 1);
+      },
+      variant: const TargetPlatformVariant({TargetPlatform.windows}),
+    );
   });
 
   /// Le poste de bureau n'a pas de thermique Bluetooth (le paquet n'y parle

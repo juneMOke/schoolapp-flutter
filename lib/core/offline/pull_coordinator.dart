@@ -55,7 +55,8 @@ class PullCoordinator {
   final Map<String, PullHandler> _handlers = {};
   final PullCycleGuard _guard = PullCycleGuard();
 
-  bool _pulling = false;
+  /// L'époque d'école dont un cycle complet est en vol.
+  int? _pullingEpoch;
 
   PullCoordinator({
     required ConnectivityService connectivity,
@@ -76,21 +77,22 @@ class PullCoordinator {
     _handlers[handler.resource] = handler;
   }
 
-  bool get isPulling => _pulling;
+  bool get isPulling => _pullingEpoch == _scope.epoch;
 
   /// Tire toutes les ressources enregistrées. Ne lève pas : encapsule tout dans
   /// un [PullRunReport].
   ///
-  /// Le verrou `_pulling` ne garde QUE ce chemin : un second cycle complet
+  /// Le verrou `_pullingEpoch` ne garde QUE ce chemin : un second cycle complet
   /// pendant qu'un premier tourne n'apporterait rien. Il ne s'applique pas à
   /// [pullSubset], qui a sa propre sérialisation, plus fine.
   Future<PullRunReport> pullAll() async {
-    if (_pulling) return const PullRunReport.skipped();
-    _pulling = true;
+    final epoch = _scope.epoch;
+    if (_pullingEpoch == epoch) return const PullRunReport.skipped();
+    _pullingEpoch = epoch;
     try {
       return await _runCycle(_handlers.values.toList(growable: false));
     } finally {
-      _pulling = false;
+      if (_pullingEpoch == epoch) _pullingEpoch = null;
     }
   }
 
@@ -144,7 +146,12 @@ class PullCoordinator {
   /// ni son curseur chez B. Le cycle s'arrête, sauté.
   Future<PullRunReport> _runCycle(List<PullHandler> handlers) async {
     try {
-      return await _scope.run(() => _runBoundCycle(handlers));
+      return await _scope.run(() async {
+        final report = await _runBoundCycle(handlers);
+        // Une ressource coupée par la fermeture de l'école n'est pas une panne :
+        // l'école ouverte depuis n'a pas à l'afficher.
+        return _scope.isStale ? const PullRunReport.skipped() : report;
+      });
     } on StaleTenantException {
       return const PullRunReport.skipped();
     }
@@ -341,7 +348,7 @@ class PullCoordinator {
         // même curseur en concurrence le font régresser. Trois repositories sur
         // douze ne se protègent pas eux-mêmes, dont l'Inscription.
         final outcome = await _guard.run(
-          handler.resource,
+          _guardKey(handler.resource),
           () => handler.pull(),
         );
         outcomes[handler.resource] = outcome.result;
@@ -366,6 +373,7 @@ class PullCoordinator {
                 handler.resource,
                 PullDiagnosticKind.failed,
                 detail: outcome.error,
+                cause: outcome.cause,
               ),
             );
         }
@@ -488,7 +496,11 @@ class PullCoordinator {
   /// Sérialise un cycle sur cette ressource — réservé aux appelants qui tirent
   /// hors coordinateur en attendant leur repli (ADR-015 F6).
   Future<void> guarded(String resource, Future<void> Function() cycle) =>
-      _guard.runIgnoringResult(resource, cycle);
+      _guard.runIgnoringResult(_guardKey(resource), cycle);
+
+  /// La file d'une ressource est celle d'UNE école : s'y coalescer sur un cycle
+  /// de l'école quittée rendrait un pull qui s'arrête sans rien tirer.
+  String _guardKey(String resource) => '${_scope.epoch}|$resource';
 
   /// Vrai si la session courante peut lire cette ressource (ADR-014).
   ///

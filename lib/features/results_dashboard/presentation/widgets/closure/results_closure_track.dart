@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/core/constants/app_text_styles.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_frise.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_format.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// La frise de clôture : une pastille par période (cadenas si close, crayon
-/// et halo pour celle à clore, calendrier si à venir), reliées par un rail
-/// vert après une période close. Elle défile
-/// horizontalement quand l'écran est trop étroit (étapes, téléphone).
+/// La frise des périodes : closes en vert, celle à clore en ocre avec son
+/// halo, les suivantes en blanc. Elle défile quand la place manque.
 class ResultsClosureTrack extends StatelessWidget {
   final List<ResultsFriseCase> cases;
 
@@ -21,58 +20,54 @@ class ResultsClosureTrack extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final dots = [
-      for (final c in cases)
-        _Dot(
-          item: c,
-          current: c.cibleKey == currentKey,
-          label: ResultsFormat.statut(l10n, c.statut).toLowerCase(),
-        ),
-    ];
-    // Le rail qui mène à une période est vert quand la précédente est close.
+    final slot = MediaQuery.textScalerOf(
+      context,
+    ).scale(AppDimensions.rdTrackSlot);
+    Widget dot(ResultsFriseCase c) => _Dot(
+      item: c,
+      slot: slot,
+      current: c.cibleKey == currentKey,
+      label: ResultsFormat.statut(l10n, c.statut).toLowerCase(),
+    );
+    // Le trait qui part d'une période close est vert.
     Widget rail(int i) => Container(
-      height: AppDimensions.rtbTrackLine,
+      height: AppDimensions.rdTrackLine,
       margin: const EdgeInsets.only(
-        top: (AppDimensions.rtbTrackDot - AppDimensions.rtbTrackLine) / 2,
+        top: (AppDimensions.rdTrackDot - AppDimensions.rdTrackLine) / 2,
       ),
-      color: cases[i - 1].statut.isClosed
-          ? AppColors.vertSavane
-          : AppColors.rtbTrack,
+      decoration: BoxDecoration(
+        color: cases[i - 1].statut.isClosed
+            ? AppColors.vertSavane
+            : AppColors.rdTrackRail,
+        borderRadius: BorderRadius.circular(AppDimensions.rdTrackLine),
+      ),
+    );
+    Widget row({required bool fits}) => Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final (i, c) in cases.indexed) ...[
+          if (i > 0)
+            if (fits)
+              Expanded(child: rail(i))
+            else
+              SizedBox(width: AppSpacing.lg, child: rail(i)),
+          dot(c),
+        ],
+      ],
     );
     return LayoutBuilder(
       builder: (context, constraints) {
         final natural =
-            cases.length * AppDimensions.rtbTrackSlot +
-            (cases.length - 1) * AppDimensions.rtbTrackRailMin;
-        // Assez de place : la frise occupe toute la largeur (maquette) ;
-        // sinon elle défile (étapes, téléphone).
-        if (natural <= constraints.maxWidth) {
-          return Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              for (final (i, d) in dots.indexed) ...[
-                if (i > 0) Expanded(child: rail(i)),
-                d,
-              ],
-            ],
-          );
-        }
-        return SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              for (final (i, d) in dots.indexed) ...[
-                if (i > 0)
-                  SizedBox(
-                    width: AppDimensions.rtbTrackRailMin,
-                    child: rail(i),
-                  ),
-                d,
-              ],
-            ],
-          ),
-        );
+            cases.length * slot +
+            (cases.length - 1) * AppDimensions.rdTrackRailMin;
+        return natural <= constraints.maxWidth
+            ? row(fits: true)
+            : SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                // Le halo de la période à clore dépasse la pastille.
+                padding: const EdgeInsets.only(top: AppDimensions.rdTrackHalo),
+                child: row(fits: false),
+              );
       },
     );
   }
@@ -80,70 +75,67 @@ class ResultsClosureTrack extends StatelessWidget {
 
 class _Dot extends StatelessWidget {
   final ResultsFriseCase item;
+  final double slot;
   final bool current;
   final String label;
 
-  const _Dot({required this.item, required this.current, required this.label});
+  const _Dot({
+    required this.item,
+    required this.slot,
+    required this.current,
+    required this.label,
+  });
 
   @override
   Widget build(BuildContext context) {
     final closed = item.statut.isClosed;
-    final upcoming = item.statut == ResultsStatut.aVenir;
-    final (Color fill, Color ink, IconData icon) = closed
-        ? (AppColors.vertSavane, AppColors.textOnDark, Icons.lock)
-        : current
-        ? (AppColors.warning, AppColors.textOnDark, Icons.edit)
-        : (
-            AppColors.surfaceRaised,
-            AppColors.rtbTrackUpcoming,
-            // Calendrier pour une période à venir ; crayon fin pour une
-            // période en cours qui n'est pas la prochaine à clore.
-            upcoming ? Icons.calendar_today_outlined : Icons.edit_outlined,
-          );
-    // Hors close et hors période à clore, la pastille est blanche : un
-    // contour la rend visible sur le fond de la carte.
-    final outlined = !closed && !current;
+    final filled = closed || current;
     return Semantics(
       label: '${item.code}, $label',
+      excludeSemantics: true,
       child: SizedBox(
-        width: AppDimensions.rtbTrackSlot,
+        width: slot,
         child: Column(
           children: [
             Container(
-              width: AppDimensions.rtbTrackDot,
-              height: AppDimensions.rtbTrackDot,
+              width: AppDimensions.rdTrackDot,
+              height: AppDimensions.rdTrackDot,
               decoration: BoxDecoration(
-                color: fill,
+                color: closed
+                    ? AppColors.vertSavane
+                    : current
+                    ? AppColors.rdTrackNow
+                    : AppColors.surfaceRaised,
                 shape: BoxShape.circle,
-                border: outlined
-                    ? Border.all(
-                        color: AppColors.rtbTrackUpcoming,
-                        width: AppDimensions.rtbRankMarker,
-                      )
-                    : null,
+                border: filled
+                    ? null
+                    : Border.all(color: AppColors.rdTrackNext, width: 2),
                 boxShadow: current && !closed
                     ? const [
                         BoxShadow(
-                          color: AppColors.rtbCurrentSoft,
-                          spreadRadius: AppDimensions.rtbTrackHalo,
+                          color: AppColors.rdTrackNowHalo,
+                          spreadRadius: AppDimensions.rdTrackHalo,
                         ),
                       ]
                     : null,
               ),
               child: Icon(
-                icon,
-                size: outlined
-                    ? AppDimensions.rtbStatusIcon
-                    : AppDimensions.spacingM,
-                color: ink,
+                closed
+                    ? Icons.lock_outline_rounded
+                    : item.statut == ResultsStatut.aVenir
+                    ? Icons.calendar_today_outlined
+                    : Icons.edit_outlined,
+                size: AppDimensions.rdStateIcon,
+                color: filled ? AppColors.surfaceRaised : AppColors.rdTrackNext,
               ),
             ),
-            const SizedBox(height: AppDimensions.spacingXS),
+            const SizedBox(height: AppSpacing.tight),
             Text(
               item.code,
-              style: AppTextStyles.caption.copyWith(
-                fontWeight: FontWeight.w700,
+              maxLines: 1,
+              style: AppTypography.resultsBannerText.copyWith(
                 color: AppColors.textPrimary,
+                fontWeight: FontWeight.w600,
               ),
             ),
             Text(
@@ -152,7 +144,10 @@ class _Dot extends StatelessWidget {
               softWrap: false,
               overflow: TextOverflow.visible,
               textAlign: TextAlign.center,
-              style: AppTextStyles.caption.copyWith(color: AppColors.textMuted),
+              style: AppTypography.rdMicro.copyWith(
+                color: AppColors.textMutedAa,
+                fontSize: AppTypography.labelSmall.fontSize,
+              ),
             ),
           ],
         ),

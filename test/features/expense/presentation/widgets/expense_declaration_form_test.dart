@@ -8,8 +8,8 @@ import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_type.dart';
 import 'package:school_app_flutter/features/expense/presentation/helpers/expense_form_outcome.dart';
 import 'package:school_app_flutter/features/expense/presentation/helpers/expense_form_seed.dart';
-import 'package:school_app_flutter/features/expense/presentation/widgets/form/expense_form_dialog.dart';
-import 'package:school_app_flutter/features/expense/presentation/widgets/form/expense_mode_switch.dart';
+import 'open_expense_dialogs.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/form/expense_circuit_choice.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 const _fuel = ExpenseType(
@@ -53,8 +53,9 @@ void main() {
   }) async {
     outcome = null;
     captures = 0;
-    await tester.binding.setSurfaceSize(size);
-    addTearDown(() => tester.binding.setSurfaceSize(null));
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = size;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(
       MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -122,16 +123,16 @@ void main() {
   ) async {
     await open(tester, canDeclare: false);
 
-    expect(find.byType(ExpenseModeSwitch), findsNothing);
+    expect(find.byType(ExpenseCircuitChoice), findsNothing);
     expect(find.byType(EteeloDateInput), findsOneWidget);
   });
 
   testWidgets('par défaut : pour autorisation, une demande', (tester) async {
     await open(tester);
-    expect(find.byType(ExpenseModeSwitch), findsOneWidget);
+    expect(find.byType(ExpenseCircuitChoice), findsOneWidget);
     await fillContent(tester);
 
-    await tester.tap(find.text('Enregistrer la dépense').last);
+    await tester.tap(find.text('Déposer la demande'));
     await tester.pumpAndSettle();
 
     expect(outcome, isA<ExpenseFormRequest>());
@@ -144,7 +145,7 @@ void main() {
     await chooseDeclaration(tester);
     await fillContent(tester);
 
-    await tester.tap(find.text('Déclarer').last);
+    await tester.tap(find.text('Déclarer la dépense'));
     await tester.pumpAndSettle();
 
     expect(outcome, isNull);
@@ -160,12 +161,11 @@ void main() {
     await open(tester, visaOnDeclare: true);
     await chooseDeclaration(tester);
     await fillContent(tester);
-    await tester.tap(find.text('Ajouter la photo du bon'));
+    await tester.tap(find.text('Ajouter la photo'));
     await tester.pumpAndSettle();
     expect(captures, 1);
-    expect(find.text('Remplacer la photo'), findsOneWidget);
 
-    await tester.tap(find.text('Déclarer').last);
+    await tester.tap(find.text('Déclarer la dépense'));
     await tester.pumpAndSettle();
 
     final declared = (outcome! as ExpenseFormDeclaration).draft;
@@ -188,10 +188,10 @@ void main() {
       );
 
       await fillContent(tester);
-      await tester.tap(find.text('Ajouter la photo du bon'));
+      await tester.tap(find.text('Ajouter la photo'));
       await tester.pumpAndSettle();
       final before = DateTime.now().toUtc();
-      await tester.tap(find.text('Déclarer').last);
+      await tester.tap(find.text('Déclarer la dépense'));
       await tester.pumpAndSettle();
 
       final declared = (outcome! as ExpenseFormDeclaration).draft;
@@ -205,7 +205,7 @@ void main() {
   ) async {
     await open(tester, size: const Size(360, 740), textScale: 1.3);
     await chooseDeclaration(tester);
-    await tester.tap(find.text('Ajouter la photo du bon'));
+    await tester.tap(find.text('Ajouter la photo'));
     await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);

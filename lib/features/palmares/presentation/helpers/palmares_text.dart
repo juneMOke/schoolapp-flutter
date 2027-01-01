@@ -1,9 +1,9 @@
+import 'package:school_app_flutter/features/palmares/presentation/helpers/palmares_format.dart';
 import 'package:school_app_flutter/features/palmares/domain/entities/palmares_rankings.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_students.dart';
 import 'package:school_app_flutter/core/components/results/results_mention.dart';
 import 'package:school_app_flutter/features/palmares/domain/entities/palmares_proclamation.dart';
 import 'package:school_app_flutter/features/palmares/domain/entities/palmares_scope.dart';
-import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_format.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Un groupe de la liste de proclamation (P10) : une mention, ou « Sous le
@@ -54,8 +54,9 @@ abstract final class PalmaresText {
   }
 
   /// « 78 % » : la spec affiche l'unité, l'impression garde la précision.
+  /// Même arrondi que la liste et la fiche : 49,6 ne se lit pas « 50 ».
   static String percent(AppLocalizations l10n, double? value) =>
-      value == null ? '—' : l10n.rclPercent(ResultsFormat.whole(value));
+      value == null ? '—' : l10n.rclPercent(PalmaresFormat.unit(value));
 
   static String decision(AppLocalizations l10n, PalmaresDecision decision) =>
       switch (decision) {

@@ -1,5 +1,8 @@
 import 'package:school_app_flutter/core/database/projections/enrollment_suspension_sql.dart';
 import 'package:sqflite_common/sqlite_api.dart';
+import 'package:school_app_flutter/core/money/money.dart';
+import 'package:school_app_flutter/features/finance/offline/data/local/models/payment_local_model.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/entities/finance_offline_enums.dart';
 import 'package:school_app_flutter/features/documents/domain/ticket/ticket_sections.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/entities/payment_correction_status.dart';
 import 'package:school_app_flutter/features/finance/offline/data/local/payment_in_force_sql.dart';
@@ -30,12 +33,18 @@ class ProvisionalTicketDao {
   ///
   /// Regroupé par (devise reçue, pivot, taux) : deux lignes d'une même pile de
   /// billets s'impriment comme une seule, ce qu'elles étaient sur le comptoir.
+  ///
+  /// Le taux exact (`rate_text`, v208) suit le taux en micro-unités : un frais
+  /// en francs réglé en dollars porte le taux inverse, que six décimales
+  /// arrondissent (`1 / 2 850` → `0.000351`). L'arrondi déclaré du guichet v2
+  /// (`rounding_in_cents`, en centimes de francs) s'additionne avec le perçu.
   Future<List<TicketTenderRow>> findTenders(String paymentId) async {
     final rows = await _db.rawQuery(
-      'SELECT currency, pivot_currency, rate_micros, '
-      'SUM(amount_in_cents) AS total '
+      'SELECT currency, pivot_currency, rate_micros, rate_text, '
+      'SUM(amount_in_cents) AS total, '
+      'SUM(COALESCE(rounding_in_cents, 0)) AS rounding '
       'FROM payment_tenders WHERE payment_id = ? '
-      'GROUP BY currency, pivot_currency, rate_micros '
+      'GROUP BY currency, pivot_currency, rate_micros, rate_text '
       'ORDER BY currency, pivot_currency',
       [paymentId],
     );
@@ -49,6 +58,8 @@ class ProvisionalTicketDao {
               (r['pivot_currency'] as String?) ??
               (r['currency'] as String?) ??
               '',
+          rateText: r['rate_text'] as String?,
+          roundingInCents: (r['rounding'] as int?) ?? 0,
         ),
     ];
   }
@@ -79,6 +90,13 @@ class ProvisionalTicketDao {
         'receipt_id',
         'device_id',
         'sync_status',
+        // Guichet v2 (v207) : le moyen et, pour un mobile money, l'opérateur
+        // et la référence ; le lien du payeur ; la monnaie rendue.
+        'method',
+        'mobile_money_operator',
+        'external_reference',
+        'payer_relationship',
+        'change_given',
       ],
       where: 'id = ?',
       whereArgs: [paymentId],
@@ -102,16 +120,30 @@ class ProvisionalTicketDao {
       receiptId: r['receipt_id'] as String?,
       deviceId: r['device_id'] as String?,
       syncStatus: (r['sync_status'] as String?) ?? 'PENDING_SYNC',
+      method: r['method'] as String?,
+      mobileMoneyOperator: r['mobile_money_operator'] as String?,
+      externalReference: r['external_reference'] as String?,
+      payerRelationship: r['payer_relationship'] as String?,
+      changeGiven: [
+        for (final line in PaymentLocalModel.decodeChangeGiven(
+          r['change_given'],
+        ))
+          line.money,
+      ],
     );
   }
 
   /// Répartition ligne à ligne, dans l'ordre d'écriture — c'est une **saisie**
   /// du guichet (A-2), pas un calcul : elle s'imprime telle quelle.
   ///
-  /// ## Le libellé imprimé : le TITRE de la nature, puis le libellé gelé
+  /// ## Le libellé imprimé : le NOM du frais, le titre de sa nature, le libellé
   ///
-  /// Le papier porte le nom du frais, pas sa tranche ni son code. Il se lit
-  /// donc dans `ref_fee_code_sections` — « le titre que l'école donne à chaque
+  /// Le papier porte d'abord le nom que l'école a donné au frais
+  /// (`ref_fee_items`, « Frais de scolarité »), le même qu'à l'écran — arbitrage
+  /// du 2026-12-28. Le frais se retrouve par la créance réglée, sinon par son
+  /// tarif. Une créance sans frais connu garde le titre de sa nature.
+  ///
+  /// Ce titre se lit dans `ref_fee_code_sections` — « le titre que l'école donne à chaque
   /// nature de frais » —, qui est indexée par `(school_id, code)` et ne porte
   /// donc **aucune fraction**.
   ///
@@ -135,7 +167,10 @@ class ProvisionalTicketDao {
   /// quitté l'appareil, et perdre une ligne de répartition sur un ticket, c'est
   /// remettre à une famille un papier dont le détail ne fait plus la somme.
   ///
-  /// ## Une ligne par (nature, devise), et pourquoi ce regroupement existe
+  /// ## Une ligne par (frais, devise), et pourquoi ce regroupement existe
+  ///
+  /// Deux frais d'une même nature portent deux noms : ils font deux lignes. Sans
+  /// frais connu, c'est la nature qui regroupe.
   ///
   /// Retirer le code de tranche sans regrouper faisait sortir **trois lignes
   /// identiques** quand un versement solde trois tranches d'un même frais —
@@ -160,26 +195,38 @@ class ProvisionalTicketDao {
   /// L'école est résolue par sous-requête sur `ref_school` — cache mono-ligne,
   /// même lecture que partout ailleurs dans ce DAO.
   ///
-  /// **Sans les lignes de transfert** d'une correction de niveau : le ticket
-  /// imprime ce que le guichet a reçu, et une réimpression après la correction
-  /// doit ressortir le même papier.
+  /// **Sans les lignes de transfert** d'une correction de niveau, **ni les
+  /// lignes de report** (`revision_id`) **ou de remboursement**
+  /// (`refund_due_id`) d'une révision de frais (Finances v2) : le ticket
+  /// imprime ce que le guichet a reçu, et une réimpression après une
+  /// correction ou une révision doit ressortir le même papier. Ces lignes
+  /// comptent dans les soldes, pas sur le reçu.
   Future<List<TicketAllocationRow>> findAllocations(String paymentId) async {
     final rows = await _db.rawQuery(
       '''
       SELECT pa.fee_code,
              pa.currency,
              pa.amount_in_cents,
+             fi.id AS fee_item_id,
              COALESCE(
+               NULLIF(TRIM(fi.name), ''),
                NULLIF(TRIM(s.label), ''),
                NULLIF(TRIM(pa.student_charge_label), ''),
                pa.fee_code
              ) AS label
       FROM payment_allocations pa
+      LEFT JOIN student_charges sc ON sc.id = pa.student_charge_id
+      LEFT JOIN ref_fee_tariffs ft ON ft.id = pa.fee_tariff_id
+      LEFT JOIN ref_fee_items fi
+        ON fi.id = COALESCE(sc.fee_item_id, ft.fee_item_id)
+       AND TRIM(fi.name) <> ''
       LEFT JOIN ref_fee_code_sections s
         ON UPPER(s.code) = UPPER(pa.fee_code)
        AND s.school_id = (SELECT id FROM ref_school LIMIT 1)
       WHERE pa.payment_id = ?
         AND pa.level_correction_id IS NULL
+        AND pa.revision_id IS NULL
+        AND pa.refund_due_id IS NULL
       ORDER BY pa.rowid, pa.id
       ''',
       [paymentId],
@@ -193,11 +240,13 @@ class ProvisionalTicketDao {
     for (final r in rows) {
       final feeCode = (r['fee_code'] as String?) ?? '';
       final currency = (r['currency'] as String?) ?? '';
-      final key = '$feeCode|$currency';
+      final feeItemId = r['fee_item_id'] as String?;
+      final key = '${feeItemId ?? feeCode}|$currency';
       final amount = (r['amount_in_cents'] as int?) ?? 0;
       final existing = grouped[key];
       grouped[key] = TicketAllocationRow(
         feeCode: feeCode,
+        feeItemId: feeItemId,
         // Le PREMIER libellé du groupe, dans l'ordre où la requête les rend —
         // lequel est total (`rowid, id`), donc reproductible.
         label: existing?.label ?? ((r['label'] as String?) ?? ''),
@@ -382,6 +431,33 @@ class ProvisionalTicketDao {
       limit: 1,
     );
     return rows.isNotEmpty;
+  }
+
+  /// Le frais de chaque créance de l'élève, id de créance → frais : la même
+  /// règle que [findAllocations], pour que le solde nomme et regroupe comme la
+  /// répartition. Une créance sans frais connu n'y est pas.
+  Future<Map<String, ({String id, String name})>> feeItemsByCharge(
+    String studentId,
+  ) async {
+    final rows = await _db.rawQuery(
+      '''
+      SELECT sc.id AS charge_id, fi.id AS fee_item_id, TRIM(fi.name) AS name
+      FROM student_charges sc
+      LEFT JOIN ref_fee_tariffs ft ON ft.id = sc.fee_tariff_id
+      JOIN ref_fee_items fi
+        ON fi.id = COALESCE(sc.fee_item_id, ft.fee_item_id)
+       AND TRIM(fi.name) <> ''
+      WHERE sc.student_id = ?
+      ''',
+      [studentId],
+    );
+    return {
+      for (final r in rows)
+        r['charge_id'] as String: (
+          id: r['fee_item_id'] as String,
+          name: r['name'] as String,
+        ),
+    };
   }
 
   /// Les titres de nature de frais de l'école, `code` en MAJUSCULES → libellé.
@@ -579,6 +655,14 @@ class TicketPaymentRow {
   final String? deviceId;
   final String syncStatus;
 
+  /// Guichet v2 : le moyen (`MOBILE_MONEY`…), l'opérateur et la référence d'un
+  /// mobile money, le lien du payeur (valeurs de fil), la monnaie rendue.
+  final String? method;
+  final String? mobileMoneyOperator;
+  final String? externalReference;
+  final String? payerRelationship;
+  final List<Money> changeGiven;
+
   const TicketPaymentRow({
     required this.id,
     required this.studentId,
@@ -594,6 +678,11 @@ class TicketPaymentRow {
     this.receiptId,
     this.deviceId,
     required this.syncStatus,
+    this.method,
+    this.mobileMoneyOperator,
+    this.externalReference,
+    this.payerRelationship,
+    this.changeGiven = const [],
   });
 
   /// Nom affichable du caissier — les `cashier_*` stampés ICI d'abord, **puis
@@ -633,6 +722,11 @@ class TicketPaymentRow {
     return parts.isEmpty ? null : parts.join(' ');
   }
 
+  /// Un versement mobile money (§2.5) : il imprime son opérateur et sa
+  /// référence.
+  bool get isMobileMoney =>
+      PaymentMethod.fromApiValue(method?.trim()) == PaymentMethod.mobileMoney;
+
   /// Ce versement a-t-il quelqu'un à nommer comme payeur ?
   ///
   /// **Un téléphone seul suffit** : il a été tapé, donc il désigne quelqu'un.
@@ -649,11 +743,19 @@ class TicketTenderRow {
   final int rateMicros;
   final String pivotCurrency;
 
+  /// Le taux exact quand six décimales ne le tiennent pas (v208), sinon `null`.
+  final String? rateText;
+
+  /// L'arrondi déclaré au guichet v2, en centimes de francs ; 0 sans arrondi.
+  final int roundingInCents;
+
   const TicketTenderRow({
     required this.amountInCents,
     required this.currency,
     required this.rateMicros,
     required this.pivotCurrency,
+    this.rateText,
+    this.roundingInCents = 0,
   });
 }
 
@@ -661,6 +763,10 @@ class TicketAllocationRow {
   /// La nature du frais imputé, clé du regroupement. C'est elle qui désigne,
   /// dans le solde imprimé, les frais que CE versement a réglés.
   final String feeCode;
+
+  /// Le frais de l'école, quand la tablette le connaît : il prime alors sur la
+  /// nature pour regrouper et pour retrouver le solde.
+  final String? feeItemId;
 
   final String label;
   final int amountInCents;
@@ -670,6 +776,7 @@ class TicketAllocationRow {
 
   const TicketAllocationRow({
     required this.feeCode,
+    this.feeItemId,
     required this.label,
     required this.amountInCents,
     required this.currency,

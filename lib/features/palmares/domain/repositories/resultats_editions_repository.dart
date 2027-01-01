@@ -17,6 +17,14 @@ abstract interface class ResultatsEditionsRepository {
     required bool vierge,
   });
 
+  /// La fiche d'une étape : [colonneId] est l'id de la sous-période, ou celui
+  /// de la période pour son [examen].
+  Future<Either<Failure, PrintableDocument>> ficheEtape(
+    String classroomId, {
+    required String colonneId,
+    required bool examen,
+  });
+
   Future<Either<Failure, PrintableDocument>> fichesClasse(
     String classroomId, {
     required bool vierge,

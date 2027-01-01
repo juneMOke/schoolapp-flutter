@@ -528,6 +528,28 @@ void main() {
       },
     );
 
+    test('absent ou dispensé : pas de moyenne, et hors de celle de la '
+        'classe', () async {
+      await RefCoteCoursLocalDataSource(db).applyPulled(const [
+        CoteDeltaDto(
+          studentId: 's1',
+          coursId: 'co1',
+          colonneId: 'sp1',
+          nature: CoteNature.sousPeriode,
+          statut: CoteStatut.absent,
+        ),
+      ]);
+
+      final detail = (await repo.getCoursNotationDetail(
+        'co1',
+      )).getOrElse(() => fail('Left'));
+
+      final sp = detail.periodes.single.sousPeriodes.single;
+      final s1 = sp.moyennesEleves.firstWhere((m) => m.studentId == 's1');
+      expect((s1.moyenne, s1.statut), (null, CoteStatut.absent));
+      expect(sp.moyenneClasse, 60);
+    });
+
     test('une cote vidée : la tablette revient à sa moyenne', () async {
       await RefCoteCoursLocalDataSource(db).applyPulled(const [
         CoteDeltaDto(

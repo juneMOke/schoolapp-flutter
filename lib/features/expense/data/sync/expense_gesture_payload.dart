@@ -46,6 +46,19 @@ class ExpenseGesturePayload {
   /// Le décaissement d'une avance au personnel (T13) : lu par `/pay` seul.
   final ExpenseAdvancePayment? advance;
 
+  /// La source réelle du paiement et le motif de « Payer quand même » (v2),
+  /// lus par `/payment` seul ; `null` : celle de la demande reste.
+  final String? fundingSource;
+  final String? insufficientFundsReason;
+
+  /// L'échéance écartée (`YYYY-MM-DD`), lue par `/recurrence/skip` seul.
+  final String? dueDate;
+
+  /// Les colonnes d'avant le geste, et la version serveur qu'elles suivaient :
+  /// un refus définitif les remet. Jamais envoyées.
+  final Map<String, Object?>? undo;
+  final String? basedOn;
+
   const ExpenseGesturePayload({
     required this.expenseId,
     required this.gesture,
@@ -55,6 +68,11 @@ class ExpenseGesturePayload {
     this.expectedClientUpdatedAt,
     this.authorId,
     this.advance,
+    this.fundingSource,
+    this.insufficientFundsReason,
+    this.dueDate,
+    this.undo,
+    this.basedOn,
   });
 
   /// La route du geste, identifiant compris.
@@ -69,6 +87,9 @@ class ExpenseGesturePayload {
     ExpenseGesture.comment => AppConstants.syncExpenseMessagesEndpoint,
     ExpenseGesture.visa => AppConstants.syncExpenseVisaEndpoint,
     ExpenseGesture.flag => AppConstants.syncExpenseFlagEndpoint,
+    ExpenseGesture.skipDue => AppConstants.syncExpenseRecurrenceSkipEndpoint,
+    ExpenseGesture.stopRecurrence =>
+      AppConstants.syncExpenseRecurrenceStopEndpoint,
   };
 
   /// Le corps de la requête.
@@ -83,7 +104,12 @@ class ExpenseGesturePayload {
     'decidedAt': decidedAt,
     'message': {'id': messageId, 'body': body},
     'expectedClientUpdatedAt': ?expectedClientUpdatedAt,
-    if (gesture == ExpenseGesture.pay) 'advance': ?advance?.toJson(),
+    'dueDate': ?dueDate,
+    if (gesture == ExpenseGesture.pay) ...{
+      'advance': ?advance?.toJson(),
+      'fundingSource': ?fundingSource,
+      'insufficientFundsReason': ?insufficientFundsReason,
+    },
     kOutboxAuthorIdKey: ?authorId,
   };
 
@@ -96,6 +122,11 @@ class ExpenseGesturePayload {
     'decidedAt': decidedAt,
     'expectedClientUpdatedAt': ?expectedClientUpdatedAt,
     'advance': ?advance?.toJson(),
+    'fundingSource': ?fundingSource,
+    'insufficientFundsReason': ?insufficientFundsReason,
+    'dueDate': ?dueDate,
+    'undo': ?undo,
+    'basedOn': ?basedOn,
     kOutboxAuthorIdKey: ?authorId,
   };
 
@@ -115,5 +146,10 @@ class ExpenseGesturePayload {
         expectedClientUpdatedAt: j['expectedClientUpdatedAt'] as String?,
         authorId: j[kOutboxAuthorIdKey] as String?,
         advance: ExpenseAdvancePayment.tryParse(j['advance']),
+        fundingSource: j['fundingSource'] as String?,
+        insufficientFundsReason: j['insufficientFundsReason'] as String?,
+        dueDate: j['dueDate'] as String?,
+        undo: j['undo'] as Map<String, dynamic>?,
+        basedOn: j['basedOn'] as String?,
       );
 }

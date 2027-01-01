@@ -6,6 +6,7 @@ import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/academics/domain/entities/notation/scellement.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_cible.dart';
+import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_cours.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/cloture_task.dart';
 import 'package:school_app_flutter/features/bulletins/domain/repositories/bulletins_repository.dart';
 
@@ -44,6 +45,9 @@ enum ClotureFailure {
   uncertain,
   forbidden,
 
+  /// 422 `EXAM_REQUIRED` : personne n'a l'examen de certains cours.
+  examRequired,
+
   /// Un autre refus ou un autre échec de la tâche : la phrase du serveur
   /// s'affiche telle quelle.
   refused,
@@ -59,6 +63,9 @@ class ClotureState extends Equatable {
   /// Le dernier suivi n'a pas eu de réponse : l'écran le dit, et redemande.
   final bool suiviPerdu;
 
+  /// Les cours sans examen saisi, quand le serveur a refusé pour eux.
+  final List<BulletinExamenManquant> examens;
+
   const ClotureState({
     this.status = ClotureStatus.idle,
     this.cible,
@@ -66,6 +73,7 @@ class ClotureState extends Equatable {
     this.failure,
     this.serverMessage,
     this.suiviPerdu = false,
+    this.examens = const [],
   });
 
   bool get busy =>
@@ -79,6 +87,7 @@ class ClotureState extends Equatable {
     failure,
     serverMessage,
     suiviPerdu,
+    examens,
   ];
 }
 
@@ -99,9 +108,12 @@ class ClotureCubit extends Cubit<ClotureState> {
   Future<void> cloturer(BulletinCible cible) async {
     if (state.busy) return;
     _stop();
+    final generation = _generation;
     emit(ClotureState(status: ClotureStatus.starting, cible: cible));
     final result = await _repository.cloturer(cible);
-    if (isClosed) return;
+    // La classe a été quittée pendant le lancement : sa clôture ne s'affiche
+    // pas sous une autre. Au retour, l'état relu s'y rattache.
+    if (isClosed || generation != _generation) return;
     result.fold(
       (failure) => emit(
         ClotureState(
@@ -111,10 +123,41 @@ class ClotureCubit extends Cubit<ClotureState> {
           serverMessage: failure is ApiErrorDetails
               ? failure.serverMessage
               : null,
+          examens: failure is ApiValidationFailure
+              ? BulletinExamenManquant.of(failure.details)
+              : const [],
         ),
       ),
       (task) => _follow(cible, task),
     );
+  }
+
+  /// Déclare un cours « sans examen » ; rend l'échec, s'il y en a un. Le
+  /// refus disparaît avec le dernier cours déclaré : il reste à sceller.
+  Future<Failure?> declarerSansExamen(
+    BulletinExamenManquant examen, {
+    String motif = '',
+  }) async {
+    final result = await _repository.declarerSansExamen(examen, motif: motif);
+    return result.fold((failure) => failure, (_) {
+      if (isClosed || state.failure != ClotureFailure.examRequired) return null;
+      final reste = [
+        for (final e in state.examens)
+          if (e != examen) e,
+      ];
+      emit(
+        reste.isEmpty
+            ? const ClotureState()
+            : ClotureState(
+                status: state.status,
+                cible: state.cible,
+                failure: state.failure,
+                serverMessage: state.serverMessage,
+                examens: reste,
+              ),
+      );
+      return null;
+    });
   }
 
   /// Se rattache à une clôture que le serveur dit en cours (ouverture de
@@ -135,10 +178,9 @@ class ClotureCubit extends Cubit<ClotureState> {
     );
   }
 
-  /// Le bandeau d'issue disparaît quand on change de classe. Une tâche en
+  /// Le bandeau disparaît quand on change de classe. Une tâche lancée ou en
   /// cours n'est plus suivie, mais continue sur le serveur.
   void dismiss() {
-    if (state.status == ClotureStatus.starting) return;
     _stop();
     emit(const ClotureState());
   }
@@ -251,6 +293,8 @@ class ClotureCubit extends Cubit<ClotureState> {
   static ClotureFailure _kind(Failure failure) => switch (failure) {
     ApiValidationFailure(detailCode: 'STAGE_PREVIOUS_OPEN') =>
       ClotureFailure.previousOpen,
+    ApiValidationFailure(detailCode: 'EXAM_REQUIRED') =>
+      ClotureFailure.examRequired,
     // Un 409 ne sort plus (une tâche par cible) ; s'il sortait, une clôture
     // tourne : l'écran relit l'état et s'y rattache.
     ConflictFailure() ||

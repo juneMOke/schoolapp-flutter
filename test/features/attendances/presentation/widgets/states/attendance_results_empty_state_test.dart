@@ -26,9 +26,9 @@ void main() {
     );
 
     expect(find.text('Aucun élève dans cette classe'), findsOneWidget);
-    expect(find.text('Ouvrir la Composition'), findsOneWidget);
+    expect(find.text('Ouvrir la Répartition'), findsOneWidget);
 
-    await tester.tap(find.text('Ouvrir la Composition'));
+    await tester.tap(find.text('Ouvrir la Répartition'));
     await tester.pump();
     expect(opened, isTrue);
   });
@@ -37,6 +37,6 @@ void main() {
     await tester.pumpWidget(host(const AttendanceResultsEmptyState()));
 
     expect(find.text('Aucun élève dans cette classe'), findsOneWidget);
-    expect(find.text('Ouvrir la Composition'), findsNothing);
+    expect(find.text('Ouvrir la Répartition'), findsNothing);
   });
 }

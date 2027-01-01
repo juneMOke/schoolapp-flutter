@@ -140,12 +140,20 @@ void main() {
     when(
       () => tokenStorage.readRefreshToken(),
     ).thenAnswer((_) async => 'old_refresh');
-    when(() => sessionManager.applyRefresh(any())).thenAnswer((_) async {});
+    when(() => sessionManager.generation).thenReturn(1);
+    when(() => sessionManager.openSchoolId).thenReturn('s');
+    when(
+      () => sessionManager.applyRefresh(
+        any(),
+        generation: any(named: 'generation'),
+      ),
+    ).thenAnswer((_) async => true);
     when(
       () => sessionManager.wipeSession(
         revokeOfflineWindow: any(named: 'revokeOfflineWindow'),
+        ifGeneration: any(named: 'ifGeneration'),
       ),
-    ).thenAnswer((_) async {});
+    ).thenAnswer((_) async => true);
   });
 
   TokenRefresher build(_FakeAdapter adapter) {
@@ -168,7 +176,7 @@ void main() {
       final token = await refresher.refresh();
 
       expect(token, 'new_access');
-      verify(() => sessionManager.applyRefresh(any())).called(1);
+      verify(() => sessionManager.applyRefresh(any(), generation: 1)).called(1);
     },
   );
 
@@ -197,7 +205,10 @@ void main() {
     expect(token, isNull);
     // Refus définitif de l'API → wipe ET fenêtre offline brûlée (m4).
     verify(
-      () => sessionManager.wipeSession(revokeOfflineWindow: true),
+      () => sessionManager.wipeSession(
+        revokeOfflineWindow: true,
+        ifGeneration: 1,
+      ),
     ).called(1);
   });
 
@@ -211,7 +222,10 @@ void main() {
       // Le corps est bien une Map, mais pas celui de NOTRE contrat d'erreur :
       // la fenêtre offline (m4) — irrécupérable — n'est pas brûlée.
       verify(
-        () => sessionManager.wipeSession(revokeOfflineWindow: false),
+        () => sessionManager.wipeSession(
+          revokeOfflineWindow: false,
+          ifGeneration: 1,
+        ),
       ).called(1);
     },
   );
@@ -230,6 +244,7 @@ void main() {
       verifyNever(
         () => sessionManager.wipeSession(
           revokeOfflineWindow: any(named: 'revokeOfflineWindow'),
+          ifGeneration: any(named: 'ifGeneration'),
         ),
       );
     },
@@ -248,6 +263,7 @@ void main() {
       verifyNever(
         () => sessionManager.wipeSession(
           revokeOfflineWindow: any(named: 'revokeOfflineWindow'),
+          ifGeneration: any(named: 'ifGeneration'),
         ),
       );
     },
@@ -265,6 +281,7 @@ void main() {
       verifyNever(
         () => sessionManager.wipeSession(
           revokeOfflineWindow: any(named: 'revokeOfflineWindow'),
+          ifGeneration: any(named: 'ifGeneration'),
         ),
       );
     },

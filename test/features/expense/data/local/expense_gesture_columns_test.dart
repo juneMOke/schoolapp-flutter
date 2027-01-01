@@ -71,6 +71,10 @@ void main() {
         'paid_on': null,
         // Une nouvelle version repart avec un compteur neuf.
         'reminder_count': 0,
+        // L'attente repart de ce retour (contrat v2 §1.2).
+        'submitted_at': '2026-09-20T08:30:00.000Z',
+        'insufficient_funds_reason': null,
+        'self_approved': 0,
       });
     });
   }

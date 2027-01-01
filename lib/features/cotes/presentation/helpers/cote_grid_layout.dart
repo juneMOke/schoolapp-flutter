@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
@@ -6,7 +7,6 @@ import 'package:school_app_flutter/core/theme/course_domain_tones.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_classe.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_scope.dart';
-import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_grid_columns.dart';
 
 /// Les largeurs de la grille pour une largeur reçue et un jeu de colonnes.
 class CoteGridMetrics {
@@ -14,9 +14,13 @@ class CoteGridMetrics {
   final double minCourseWidth;
   final double noteWidth;
   final double groupWidth;
-  final double maxWidth;
+
+  /// Ce que le total demande au moins ; il prend aussi la place libre.
   final double totalWidth;
   final double centerWidth;
+
+  /// Au téléphone, les cases passent sous le nom du cours : la zone des notes
+  /// n'existe pas.
   final bool phone;
   final bool dense;
 
@@ -25,7 +29,6 @@ class CoteGridMetrics {
     required this.minCourseWidth,
     required this.noteWidth,
     required this.groupWidth,
-    required this.maxWidth,
     required this.totalWidth,
     required this.centerWidth,
     required this.phone,
@@ -33,60 +36,57 @@ class CoteGridMetrics {
   });
 
   /// [textScale] : les colonnes de chiffres grandissent avec le texte, sinon un
-  /// « 119,75 » n'y tient plus à ×1,3. Celle des cours va à la ligne, et prend
-  /// le surplus de largeur jusqu'à [AppDimensions.coteCourseColumnMax].
+  /// « 119,75 » n'y tient plus à ×1,3. [longestCourse] est la largeur du nom de
+  /// cours le plus long, à cette échelle : la colonne des cours s'y ajuste.
   factory CoteGridMetrics.of(
     double width,
     List<CoteColumn> columns, {
     double textScale = 1,
+    double longestCourse = 0,
   }) {
     final count = columns.length;
     final dense = count > 6;
     final phone = width < AppBreakpoints.coteGridPhoneMax;
-    final compact = width < AppBreakpoints.coteGridCompactMax;
     final minCourseWidth = phone
         ? AppDimensions.coteCourseColumnPhone
-        : dense || compact
+        : dense
         ? AppDimensions.coteCourseColumnDense
         : AppDimensions.coteCourseColumn;
     final noteWidth =
         textScale *
-        (count <= 4 && !phone
-            ? AppDimensions.coteNoteColumn
-            : dense
+        (dense
             ? AppDimensions.coteNoteColumnDense
+            : count <= 4
+            ? AppDimensions.coteNoteColumn
             : AppDimensions.coteNoteColumnMedium);
     final groupWidth =
         textScale *
         (dense
             ? AppDimensions.coteGroupColumnDense
             : AppDimensions.coteGroupColumn);
-    final maxWidth =
-        textScale *
-        (dense || phone
-            ? AppDimensions.coteMaxColumnDense
-            : AppDimensions.coteMaxColumn);
     final totalWidth =
         textScale *
-        (phone
-            ? AppDimensions.coteTotalColumnPhone
-            : dense
+        (dense || phone
             ? AppDimensions.coteTotalColumnDense
             : AppDimensions.coteTotalColumn);
-    final centerWidth = coteGridColumns(columns).fold<double>(0, (sum, column) {
-      if (column.isMax) return sum + maxWidth;
-      return sum + (column.source.isGroupTotal ? groupWidth : noteWidth);
-    });
+    final centerWidth = phone
+        ? 0.0
+        : columns.fold<double>(
+            0,
+            (sum, c) => sum + (c.isGroupTotal ? groupWidth : noteWidth),
+          );
+    final wanted = math.min(
+      longestCourse + _courseFrame,
+      AppDimensions.coteCourseColumnMax,
+    );
     final room = width - centerWidth - totalWidth;
     return CoteGridMetrics._(
-      courseWidth: room.clamp(
-        minCourseWidth,
-        AppDimensions.coteCourseColumnMax,
-      ),
+      courseWidth: phone
+          ? minCourseWidth
+          : math.max(minCourseWidth, math.min(wanted, room)),
       minCourseWidth: minCourseWidth,
       noteWidth: noteWidth,
       groupWidth: groupWidth,
-      maxWidth: maxWidth,
       totalWidth: totalWidth,
       centerWidth: centerWidth,
       phone: phone,
@@ -94,10 +94,16 @@ class CoteGridMetrics {
     );
   }
 
-  double widthOf(CoteGridColumn column) {
-    if (column.isMax) return maxWidth;
-    return column.source.isGroupTotal ? groupWidth : noteWidth;
-  }
+  /// Ce qui entoure le nom d'un cours : la marge, la marque, l'écart, et le
+  /// bord droit.
+  static const _courseFrame =
+      AppDimensions.coteGridEdge +
+      AppDimensions.coteCourseMarkWidth +
+      AppDimensions.coteCourseMarkGap +
+      AppDimensions.coteCourseMarkGap;
+
+  double widthOf(CoteColumn column) =>
+      column.isGroupTotal ? groupWidth : noteWidth;
 
   /// Sous cette largeur, la zone des notes défile de côté.
   double get minGridWidth => minCourseWidth + centerWidth + totalWidth;
@@ -129,12 +135,9 @@ class CoteTone {
   final Color ink;
   final Color soft;
 
-  /// [ink] assombrie au besoin : le fond d'un bandeau, texte clair dessus.
-  final Color strong;
+  const CoteTone(this.ink, this.soft);
 
-  const CoteTone(this.ink, this.soft, {Color? strong}) : strong = strong ?? ink;
-
-  /// Une ligne sur deux : à peine teintée, les cases blanches s'en détachent.
+  /// La ligne survolée : à peine teintée, les cases blanches s'en détachent.
   Color get wash => soft.withValues(alpha: 0.5);
 
   /// Le trait qui ouvre la ligne d'un cours : un FOND, nommé comme tel, et
@@ -145,8 +148,7 @@ class CoteTone {
 /// La rotation des domaines est celle de [CourseDomainTones] : un domaine a la
 /// même couleur ici et dans l'emploi du temps (EDT Q12).
 final List<CoteTone> _tones = [
-  for (final tone in CourseDomainTones.palette)
-    CoteTone(tone.ink, tone.soft, strong: tone.strong),
+  for (final tone in CourseDomainTones.palette) CoteTone(tone.ink, tone.soft),
 ];
 
 /// Une ligne de la grille.
@@ -159,18 +161,20 @@ sealed class CoteGridRow {
   String get id;
 }
 
-/// Le titre d'un domaine (profondeur 0) ou d'une branche. Il ne porte aucun
-/// chiffre : ils sont sur la ligne de sous-total qui le referme.
+/// La bande d'un domaine (profondeur 0) ou d'une branche : son nom, et la
+/// somme de chaque colonne quand elle en dit plus que ses lignes.
 final class CoteRubriqueRow extends CoteGridRow {
   final CoteRubrique rubrique;
   final int depth;
   final bool collapsed;
+  final bool showsSum;
 
   const CoteRubriqueRow(
     this.rubrique,
     this.depth,
     CoteTone tone, {
     this.collapsed = false,
+    this.showsSum = true,
   }) : super(tone);
 
   bool get isDomain => depth == 0;
@@ -182,44 +186,19 @@ final class CoteRubriqueRow extends CoteGridRow {
 final class CoteCourseRow extends CoteGridRow {
   final CoteCours cours;
 
-  /// Une ligne sur deux dans sa rubrique.
-  final bool shaded;
+  /// La dernière de sa rubrique : un blanc la ferme, sans filet.
+  final bool last;
 
-  const CoteCourseRow(this.cours, CoteTone tone, {this.shaded = false})
+  const CoteCourseRow(this.cours, CoteTone tone, {this.last = false})
     : super(tone);
 
   @override
   String get id => 'cours|${cours.coursId}';
 }
 
-/// La ligne qui referme une rubrique : la somme de chaque colonne.
-final class CoteSubtotalRow extends CoteGridRow {
-  final CoteRubrique rubrique;
-
-  const CoteSubtotalRow(this.rubrique, CoteTone tone) : super(tone);
-
-  @override
-  String get id => 'sous-total|${rubrique.id}';
-}
-
-/// Une rubrique se referme sur un sous-total dès qu'elle a plusieurs cours à
-/// elle, ou que le barème le demande pour ce qu'elle regroupe. Jamais pour un
-/// cours seul, ni pour répéter la ligne de son unique branche.
-bool _closesWithSubtotal(CoteRubrique rubrique) {
-  final label = rubrique.label;
-  if (label == null || label.trim().isEmpty) return false;
-  if (rubrique.allCours.length < 2) return false;
-  if (rubrique.cours.isEmpty &&
-      rubrique.sousRubriques.length == 1 &&
-      _closesWithSubtotal(rubrique.sousRubriques.single)) {
-    return false;
-  }
-  return rubrique.cours.length > 1 || rubrique.produitSousTotal;
-}
-
 /// L'arbre du barème mis à plat, dans l'ordre du bulletin. Un nœud sans libellé
 /// (grille plate) n'a pas de ligne : ses cours passent directement. Une rubrique
-/// de [collapsed] se réduit à son titre et à sa somme.
+/// de [collapsed] se réduit à sa bande, somme comprise.
 List<CoteGridRow> coteGridRows(
   List<CoteRubrique> rubriques, {
   Set<String> collapsed = const {},
@@ -231,20 +210,25 @@ List<CoteGridRow> coteGridRows(
     final labelled = label != null && label.trim().isNotEmpty;
     final folded = labelled && collapsed.contains(rubrique.id);
     if (labelled) {
-      rows.add(CoteRubriqueRow(rubrique, depth, tone, collapsed: folded));
+      rows.add(
+        CoteRubriqueRow(
+          rubrique,
+          depth,
+          tone,
+          collapsed: folded,
+          // Une branche d'un seul cours répéterait la ligne de ce cours.
+          showsSum: depth == 0 || folded || rubrique.allCours.length > 1,
+        ),
+      );
     }
-    if (folded) {
-      rows.add(CoteSubtotalRow(rubrique, tone));
-      return;
-    }
-    for (var i = 0; i < rubrique.cours.length; i++) {
-      rows.add(CoteCourseRow(rubrique.cours[i], tone, shaded: i.isOdd));
+    if (folded) return;
+    for (final (i, cours) in rubrique.cours.indexed) {
+      rows.add(
+        CoteCourseRow(cours, tone, last: i == rubrique.cours.length - 1),
+      );
     }
     for (final sous in rubrique.sousRubriques) {
       visit(sous, labelled ? depth + 1 : depth, tone);
-    }
-    if (_closesWithSubtotal(rubrique)) {
-      rows.add(CoteSubtotalRow(rubrique, tone));
     }
   }
 
@@ -258,16 +242,30 @@ List<CoteGridRow> coteGridRows(
 /// pourcentage arrondi : 9,9/20 échoue. Sans maximum, rien à juger.
 bool coteScoreFails(int obtained, int max) => max > 0 && obtained * 2 < max;
 
-/// L'encre d'un score : rouge sous la moitié du maximum, vert dès la moitié.
-/// `null` sans maximum : rien à juger.
-Color? coteScoreInk(int obtained, int max) {
-  if (max <= 0) return null;
+/// L'encre d'une note : rouge sous la moitié du maximum, vert dès la moitié.
+/// `null` sans note ou sans maximum : rien à juger.
+Color? coteScoreInk(int? obtained, int max) {
+  if (obtained == null || max <= 0) return null;
   return coteScoreFails(obtained, max) ? AppColors.error : AppColors.vertSavane;
 }
 
-/// La marque d'un score sous la moitié : souligné, comme au bulletin papier.
-/// Le rouge seul ne se lit ni par un daltonien ni sur une impression en gris.
-TextDecoration coteScoreMark(int obtained, int max) =>
-    coteScoreFails(obtained, max)
+/// Une note sous la moitié est aussi soulignée, comme au bulletin papier : le
+/// rouge seul ne se lit ni par un daltonien ni sur une impression en gris.
+TextDecoration? coteScoreMark(int? obtained, int max) =>
+    obtained != null && coteScoreFails(obtained, max)
     ? TextDecoration.underline
-    : TextDecoration.none;
+    : null;
+
+/// Le seuil du vert d'un pourcentage (maquette v2).
+const _goodPercent = 70;
+
+/// L'encre d'un pourcentage : rouge sous la moitié, bleu dès la moitié, vert
+/// dès 70 %. Comparé sur les points, pas sur un pourcentage arrondi : 9,9/20
+/// échoue. `null` sans maximum : rien à juger.
+Color? cotePercentInk(int obtained, int max) {
+  if (max <= 0) return null;
+  if (obtained * 2 < max) return AppColors.error;
+  return obtained * 100 >= max * _goodPercent
+      ? AppColors.vertSavane
+      : AppColors.bleuArdoise;
+}

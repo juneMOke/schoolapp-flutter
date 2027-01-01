@@ -115,6 +115,36 @@ const ModuleAccess kBoutiqueCollectAccess = ModuleAccess([
   Perm.editiqueWrite,
 ], requiresAll: true);
 
+/// Remettre un article déjà payé (`POST /sync/boutique/deliveries`). Aucune
+/// pièce n'est scellée : le droit de vendre suffit.
+const ModuleAccess kBoutiqueDeliverAccess = ModuleAccess([
+  Perm.boutiqueSaleWrite,
+]);
+
+/// Réceptionner, ou confirmer un inventaire sans écart.
+const ModuleAccess kBoutiqueStockWriteAccess = ModuleAccess([
+  Perm.boutiqueStockWrite,
+]);
+
+/// Inventaire avec écart et comptage de départ : même point d'entrée, avec le
+/// droit de corriger en plus. La direction seule : hors de
+/// [kGuardedWriteActions], comme [kBoutiqueSaleCancelAccess] et
+/// [kBoutiqueCatalogWriteAccess].
+const ModuleAccess kBoutiqueStockAdjustAccess = ModuleAccess([
+  Perm.boutiqueStockWrite,
+  Perm.boutiqueStockAdjust,
+], requiresAll: true);
+
+/// Annuler une vente du jour.
+const ModuleAccess kBoutiqueSaleCancelAccess = ModuleAccess([
+  Perm.boutiqueSaleCancel,
+]);
+
+/// Créer, modifier, tarifer ou retirer un article, et reprendre un catalogue.
+const ModuleAccess kBoutiqueCatalogWriteAccess = ModuleAccess([
+  Perm.boutiqueCatalogWrite,
+]);
+
 /// Enregistrer un appel — le geste de celui qui constate (`POST /sync/attendance`).
 const ModuleAccess kAttendanceRecordAccess = ModuleAccess([
   Perm.attendanceWrite,
@@ -160,6 +190,16 @@ const ModuleAccess kStudentPhotoWriteAccess = ModuleAccess([
 /// l'outbox, où un 403 est terminal.
 const ModuleAccess kRecoveryFollowUpWriteAccess = ModuleAccess([
   Perm.financeRecoveryWrite,
+]);
+
+/// Répartir, placer, transférer, rééquilibrer, annuler (Classes v2).
+const ModuleAccess kClassroomAssignAccess = ModuleAccess([
+  Perm.classroomAssign,
+]);
+
+/// Désigner le titulaire d'une classe : le préfet et la direction.
+const ModuleAccess kHomeroomTeacherWriteAccess = ModuleAccess([
+  Perm.classroomWrite,
 ]);
 
 /// Désactiver ou réactiver un élève inscrit (`POST /sync/enrollment-suspensions`).
@@ -216,6 +256,12 @@ const ModuleAccess kPayrollWriteAccess = ModuleAccess([Perm.hrPayWrite]);
 /// repli sur elle : valider n'est pas préparer.
 const ModuleAccess kPayrollManageAccess = ModuleAccess([Perm.hrPayManage]);
 
+/// Déclarer un paiement ou un arriéré déjà autorisé hors de l'application, y
+/// joindre une preuve, annuler sa déclaration signalée (`hr.pay.declare`,
+/// Paie v2). Ni repli sur [kPayrollWriteAccess], ni conjonction : préparer
+/// n'est pas s'autoriser soi-même.
+const ModuleAccess kPayrollDeclareAccess = ModuleAccess([Perm.hrPayDeclare]);
+
 /// Retirer une dépense du registre, ou la restaurer
 /// (`POST /sync/expenses/{id}/deletion`). Retirer n'est pas saisir : une école
 /// peut confier l'un sans l'autre.
@@ -232,6 +278,13 @@ const ModuleAccess kExpenseWithdrawAccess = ModuleAccess([Perm.expenseDelete]);
 /// `SELF_APPROVAL_FORBIDDEN`, le code n'est plus reconnu qu'en lecture).
 const ModuleAccess kExpenseDecideAccess = ModuleAccess([Perm.expenseDecide]);
 
+/// Arrêter une dépense récurrente : son demandeur, ou la direction. La
+/// propriété se juge à l'écran, puis au serveur.
+const ModuleAccess kExpenseStopRecurrenceAccess = ModuleAccess([
+  Perm.expenseWrite,
+  Perm.expenseDecide,
+]);
+
 /// Constater le décaissement d'une demande accordée
 /// (`POST /sync/expenses/{id}/payment`).
 ///
@@ -240,6 +293,13 @@ const ModuleAccess kExpenseDecideAccess = ModuleAccess([Perm.expenseDecide]);
 /// même compte le fera en lui donnant les deux droits — c'est son choix, et il
 /// reste lisible.
 const ModuleAccess kExpensePayAccess = ModuleAccess([Perm.expensePay]);
+
+/// Joindre une pièce facultative à une dépense (v2 §2.4) : celui qui dépose
+/// la demande, ou celui qui la paie.
+const ModuleAccess kExpenseAttachAccess = ModuleAccess([
+  Perm.expenseWrite,
+  Perm.expensePay,
+]);
 
 /// Annuler une décision déjà rendue et ramener la demande en attente
 /// (`POST /sync/expenses/{id}/reopen`).
@@ -335,6 +395,8 @@ const Map<String, ModuleAccess> kGuardedWriteActions = {
   'valider une inscription': kEnrollmentSubmitAccess,
   'encaisser un paiement': kPaymentCollectAccess,
   'encaisser une vente boutique': kBoutiqueCollectAccess,
+  'remettre un article payé': kBoutiqueDeliverAccess,
+  'réceptionner un article': kBoutiqueStockWriteAccess,
   'émettre une pièce': ModuleAccess([Perm.editiqueWrite]),
   'clôturer une étape (bulletins)': kBulletinsClotureAccess,
   'marquer un bulletin comme remis': kBulletinsRemiseAccess,
@@ -346,7 +408,8 @@ const Map<String, ModuleAccess> kGuardedWriteActions = {
     Perm.academicsGradeWrite,
   ]),
   'publier une évaluation aux parents': kEvaluationPublishAccess,
-  'répartir ou affecter des élèves': ModuleAccess([Perm.classroomWrite]),
+  'répartir ou affecter des élèves': kClassroomAssignAccess,
+  'désigner le titulaire d\'une classe': kHomeroomTeacherWriteAccess,
   'enregistrer une dépense': kExpenseWriteAccess,
   'retirer une dépense': kExpenseWithdrawAccess,
   'photographier un élève': kStudentPhotoWriteAccess,
@@ -390,6 +453,10 @@ const Map<String, Map<String, ModuleAccess>> kModuleAccessRegistry = {
     // Qui encaisse ET sort des tickets règle son imprimante. `editique.read`
     // seul ouvrait le menu Finances au secrétariat, pour ce seul écran.
     MenuConstants.ticketPrinterId: kTicketPrinterSettingsAccess,
+    // Finances v2 · frais et échéances : la lecture du barème ouvre l'écran ;
+    // écrire (`finance.grid.write`) se garde dans la page, qui se lit sans
+    // bouton pour qui ne l'a pas.
+    MenuConstants.finFeesId: ModuleAccess([Perm.financeGridRead]),
   },
   // Le contrôle ne lit que des créances et leur solde : `finance.charge.read`
   // suffit, et c'est exactement ce que détient le secrétariat. Qui le détient
@@ -413,7 +480,7 @@ const Map<String, Map<String, ModuleAccess>> kModuleAccessRegistry = {
     // fermerait l'écran à qui a le droit de consulter la caisse du jour sans
     // tenir le guichet.
     //
-    // `boutique.catalog.read` n'y figure PAS, et c'est délibéré : sans elle le
+    // `boutique.catalog.read` n'est PAS exigé de la caisse, et c'est délibéré : sans elle le
     // serveur caviarde la section `boutiqueArticles` du référentiel à `null`,
     // et l'écran doit dire « catalogue non communiqué » — pas rester
     // inatteignable. Un écran fermé n'apprend rien ; un écran qui nomme le
@@ -423,6 +490,9 @@ const Map<String, Map<String, ModuleAccess>> kModuleAccessRegistry = {
     // n'inventerait qu'une permission que le serveur ne connaît pas.
     MenuConstants.boutiqueDashboardId: ModuleAccess([Perm.boutiqueSaleRead]),
     MenuConstants.boutiqueAchatsId: ModuleAccess([Perm.boutiqueSaleRead]),
+    // Cette page EST le catalogue : sans le droit de le lire, elle n'aurait
+    // rien à montrer.
+    MenuConstants.boutiqueStockId: ModuleAccess([Perm.boutiqueCatalogRead]),
   },
   MenuConstants.expenseMenuId: {
     // Les deux écrans lisent la MÊME liste locale : même droit. Écrire et
@@ -435,6 +505,9 @@ const Map<String, Map<String, ModuleAccess>> kModuleAccessRegistry = {
     // `expense.decide` la fermerait à celui qui dépose — or il doit y voir sa
     // demande attendre, et pouvoir la relancer ou la retirer.
     MenuConstants.expenseQueueId: ModuleAccess([Perm.expenseRead]),
+    // La Paie vue de la caisse : le droit de la Paie, pas celui des dépenses.
+    // Verser est gardé geste par geste ([kPayrollWriteAccess]).
+    MenuConstants.expenseSalariesId: ModuleAccess([Perm.hrPayRead]),
   },
   // Les trois écrans de la trésorerie se LISENT sous `treasury.read` ; créer,
   // ajuster et clôturer sont gardés geste par geste.
@@ -474,7 +547,8 @@ const Map<String, Map<String, ModuleAccess>> kModuleAccessRegistry = {
     // Le tableau de bord lit les mêmes lignes que le livre : même droit. Son
     // PDF nominatif (Q7) est servi sous `hr.pay.read` seul.
     MenuConstants.hrPayrollDashboardId: ModuleAccess([Perm.hrPayRead]),
-    MenuConstants.hrPayrollId: ModuleAccess([Perm.hrPayRead]),
+    MenuConstants.hrPayrollPaymentsId: ModuleAccess([Perm.hrPayRead]),
+    MenuConstants.hrPayrollRecordsId: ModuleAccess([Perm.hrPayRead]),
     MenuConstants.hrPayrollAdvancesId: ModuleAccess([Perm.hrPayRead]),
     MenuConstants.hrPayrollArrearsId: ModuleAccess([Perm.hrPayRead]),
     MenuConstants.hrPayrollSettingsId: ModuleAccess([Perm.hrPayRead]),
@@ -506,10 +580,24 @@ const Map<String, Map<String, ModuleAccess>> kModuleAccessRegistry = {
     MenuConstants.disciplinesListId: ModuleAccess([Perm.disciplineRead]),
   },
   MenuConstants.coursesMenuId: {
-    MenuConstants.timetableId: ModuleAccess([Perm.scheduleRead]),
+    // L'emploi du temps **d'un professeur** : le sien, ou celui qu'on choisit
+    // avec `teacher.read`. `schedule.read` seul lit les classes (Agenda).
+    MenuConstants.timetableId: ModuleAccess([
+      Perm.scheduleRead,
+      Perm.academicsCourseRead,
+    ], requiresAll: true),
     MenuConstants.courseProgrammeId: ModuleAccess([Perm.academicsCourseRead]),
     MenuConstants.classJournalId: ModuleAccess([Perm.academicsCourseRead]),
     MenuConstants.myCoursesId: ModuleAccess([Perm.academicsCourseRead]),
+  },
+  MenuConstants.teachingMenuId: {
+    MenuConstants.schoolProgrammesId: ModuleAccess([
+      Perm.academicsProgrammeManage,
+    ]),
+    MenuConstants.classCoursesId: ModuleAccess([Perm.academicsCourseWrite]),
+    MenuConstants.teacherJournalsId: ModuleAccess([
+      Perm.academicsJournalReview,
+    ]),
   },
   MenuConstants.resultatsMenuId: {
     MenuConstants.resultatsTableauId: ModuleAccess([Perm.academicsStatsRead]),
@@ -517,6 +605,9 @@ const Map<String, Map<String, ModuleAccess>> kModuleAccessRegistry = {
     MenuConstants.resultatsSaisieId: ModuleAccess([Perm.academicsGradeEnter]),
     MenuConstants.resultatsPalmaresId: ModuleAccess([Perm.academicsResultRead]),
     MenuConstants.resultatsBulletinsId: ModuleAccess([
+      Perm.academicsResultRead,
+    ]),
+    MenuConstants.resultatsDocumentsId: ModuleAccess([
       Perm.academicsResultRead,
     ]),
   },

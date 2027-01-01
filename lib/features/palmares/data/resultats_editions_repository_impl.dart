@@ -36,6 +36,15 @@ class ResultatsEditionsRepositoryImpl implements ResultatsEditionsRepository {
   }) => _guard(() => api.ficheCours(coursId, vierge: vierge));
 
   @override
+  Future<Either<Failure, PrintableDocument>> ficheEtape(
+    String classroomId, {
+    required String colonneId,
+    required bool examen,
+  }) => _guard(
+    () => api.ficheEtape(classroomId, colonneId: colonneId, examen: examen),
+  );
+
+  @override
   Future<Either<Failure, PrintableDocument>> fichesClasse(
     String classroomId, {
     required bool vierge,

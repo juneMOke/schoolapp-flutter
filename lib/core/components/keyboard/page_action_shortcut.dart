@@ -19,6 +19,12 @@ enum PageAction {
     SingleActivator(LogicalKeyboardKey.keyR, meta: true),
   ]),
 
+  /// Ctrl+F : le curseur dans le premier champ de la recherche de l'écran.
+  find([
+    SingleActivator(LogicalKeyboardKey.keyF, control: true),
+    SingleActivator(LogicalKeyboardKey.keyF, meta: true),
+  ]),
+
   /// Ctrl+P : imprimer la pièce affichée. Sur le web, l'impression du
   /// navigateur ne verrait qu'une image de l'écran.
   print([

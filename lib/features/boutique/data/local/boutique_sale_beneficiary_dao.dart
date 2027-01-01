@@ -1,4 +1,5 @@
-import 'package:school_app_flutter/features/boutique/domain/entities/dashboard/boutique_sale_row.dart';
+import 'package:school_app_flutter/features/classes/data/datasources/offline/composed_classroom_sql.dart';
+import 'package:school_app_flutter/features/boutique/domain/entities/sale_beneficiary.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 
 /// Qui sont les élèves servis par une vente, et dans quelle classe de l'année.
@@ -33,9 +34,10 @@ class BoutiqueSaleBeneficiaryDao {
     // classe à l'autre en a deux.
     final members = await _db.rawQuery(
       'SELECT m.student_id, m.student_last_name, m.student_middle_name, '
-      '       m.student_first_name, m.classroom_id, c.name AS classroom_name '
+      '       m.student_first_name, '
+      '       ${composedClassroomSql('m')} AS classroom_id, c.name AS classroom_name '
       'FROM ref_classroom_members m '
-      'LEFT JOIN ref_classrooms c ON c.id = m.classroom_id '
+      'LEFT JOIN ref_classrooms c ON c.id = ${composedClassroomSql('m')} '
       'WHERE m.academic_year_id = ? AND m.student_id IN ($marks) '
       "ORDER BY CASE m.status WHEN 'ACTIVE' THEN 0 ELSE 1 END",
       [academicYearId, ...studentIds],

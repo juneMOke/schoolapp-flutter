@@ -9,6 +9,7 @@ import 'package:school_app_flutter/core/storage/encrypted_blob/blob_key_service.
 import 'package:school_app_flutter/core/storage/encrypted_blob/encrypted_blob_store.dart';
 import 'package:school_app_flutter/core/storage/encrypted_blob/platform_blob_files.dart';
 import 'package:school_app_flutter/features/auth/data/local/auth_local_dao.dart';
+import 'package:school_app_flutter/features/staff/data/local/staff_attendance_document_dao.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_document_dao.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_document_session_guard.dart';
 import 'package:school_app_flutter/features/staff/data/local/staff_document_sync_dao.dart';
@@ -21,6 +22,7 @@ import 'package:school_app_flutter/features/staff/data/sync/staff_document_trans
 import 'package:school_app_flutter/features/staff/domain/repositories/staff_document_repository.dart';
 import 'package:school_app_flutter/features/staff/domain/usecases/staff_document_use_cases.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_dossier_cubit.dart';
+import 'package:school_app_flutter/features/staff/presentation/bloc/staff_snapshot_source.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 
 /// Les pièces du dossier du personnel : leurs écritures, leur magasin chiffré,
@@ -53,6 +55,7 @@ void registerStaffDocuments(GetIt getIt) {
     () => StaffDocumentSessionGuard(
       store: _staffDocumentStore(getIt),
       documents: getIt<StaffDocumentSyncDao>(),
+      attendanceDocuments: getIt<StaffAttendanceDocumentDao>(),
       authLocalDao: getIt<AuthLocalDao>(),
     ),
   );
@@ -80,12 +83,17 @@ void registerStaffDocuments(GetIt getIt) {
   getIt.registerFactory<OpenStaffDocumentUseCase>(
     () => OpenStaffDocumentUseCase(getIt<StaffDocumentRepository>()),
   );
+  getIt.registerFactory<RetryStaffDocumentUseCase>(
+    () => RetryStaffDocumentUseCase(getIt<StaffDocumentRepository>()),
+  );
 
   getIt.registerFactory<StaffDossierCubit>(
     () => StaffDossierCubit(
       load: getIt<LoadStaffDossierUseCase>(),
       add: getIt<AddStaffDocumentUseCase>(),
       open: getIt<OpenStaffDocumentUseCase>(),
+      retry: getIt<RetryStaffDocumentUseCase>(),
+      source: getIt<StaffSnapshotSource>(),
     ),
   );
 

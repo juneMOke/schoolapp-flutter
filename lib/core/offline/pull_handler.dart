@@ -1,4 +1,6 @@
 import 'package:school_app_flutter/core/auth/permissions.dart';
+import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/core/offline/pull_transport_failure.dart';
 
 /// Issue d'un pull delta d'une ressource (diagnostic / agrégation par le
 /// coordinateur). Miroir *lecture* de `OutboxDispatchResult` (qui, lui, pousse).
@@ -32,6 +34,10 @@ class PullOutcome {
   /// Message d'échec ([PullResult.error] uniquement).
   final String? error;
 
+  /// La même cause, typée : réseau, session, droit ou serveur. `null` quand le
+  /// handler ne la connaît pas ([PullResult.error] uniquement).
+  final Failure? cause;
+
   /// Horloge **serveur** (epoch ms) de la page ayant produit ce résultat —
   /// portée par l'enveloppe keyset (`serverTime`), jamais l'horloge device.
   /// `null` si la ressource n'a rien retourné (304 sans corps) ou n'a pas
@@ -43,6 +49,7 @@ class PullOutcome {
     this.upserted = 0,
     this.removed = 0,
     this.error,
+    this.cause,
     this.serverTimeMs,
   });
 
@@ -59,8 +66,15 @@ class PullOutcome {
 
   const PullOutcome.notModified() : this._(PullResult.notModified);
 
-  const PullOutcome.error(String error)
-    : this._(PullResult.error, error: error);
+  const PullOutcome.error(String error, {Failure? cause})
+    : this._(PullResult.error, error: error, cause: cause);
+
+  /// L'échec d'un [KeysetPullRunner], avec sa cause de transport.
+  PullOutcome.failure(Failure failure)
+    : this.error(
+        failure.toString(),
+        cause: failure is PullTransportFailure ? failure.cause : failure,
+      );
 }
 
 /// Contrat qu'un module offline implémente pour **tirer (pull delta)** sa

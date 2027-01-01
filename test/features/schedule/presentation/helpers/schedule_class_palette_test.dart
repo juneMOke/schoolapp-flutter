@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:school_app_flutter/features/academics/presentation/helpers/academics_class_visual.dart';
+import 'package:school_app_flutter/features/academics/presentation/helpers/cours_class_tones.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/time_slot.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/timetable_cell.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/timetable_row.dart';
@@ -43,11 +43,11 @@ void main() {
   test('assigne la couleur par ordre d\'apparition', () {
     expect(
       palette.visualForClassroom('A').accent,
-      AcademicsClassVisual.forIndex(0).accent,
+      CoursClassTones.forIndex(0).accent,
     );
     expect(
       palette.visualForClassroom('B').accent,
-      AcademicsClassVisual.forIndex(1).accent,
+      CoursClassTones.forIndex(1).accent,
     );
   });
 
@@ -61,10 +61,19 @@ void main() {
       // A n'a PAS pris le rang de sa réapparition : il garde le rang 0.
       expect(
         palette.visualForClassroom('A').accent,
-        isNot(AcademicsClassVisual.forIndex(1).accent),
+        isNot(CoursClassTones.forIndex(1).accent),
       );
     },
   );
+
+  test('les classes du professeur fixent le rang, la légende la semaine', () {
+    final mine = ScheduleClassPalette.ofTeacher(timetable, ['Z', 'B', 'A']);
+    expect(mine.legendEntries.map((e) => e.classroomId), ['B', 'A']);
+    expect(
+      mine.visualForClassroom('B').accent,
+      CoursClassTones.forIndex(1).accent,
+    );
+  });
 
   test('légende dédupliquée et ordonnée par apparition', () {
     final entries = palette.legendEntries;
@@ -75,7 +84,7 @@ void main() {
   test('classe inconnue → repli sans lever', () {
     expect(
       palette.visualForClassroom('ZZZ').accent,
-      AcademicsClassVisual.forIndex(0).accent,
+      CoursClassTones.forIndex(0).accent,
     );
   });
 }

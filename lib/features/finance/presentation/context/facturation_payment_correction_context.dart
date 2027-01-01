@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/money/money_bag.dart';
 import 'package:school_app_flutter/features/finance/domain/entities/student_charge.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/entities/payment_correction_reason.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/entities/payment_correction_origin.dart';
 
 /// Ce qu'emporte la page d'encaissement quand elle sert à CORRIGER un
@@ -15,14 +16,27 @@ class FacturationPaymentCorrectionContext extends Equatable {
   /// La date d'origine : le remplaçant la reprend par défaut (D2).
   final DateTime originPaidAt;
 
+  /// Le motif déjà choisi ailleurs (fiche du reçu des Finances v2), coché à
+  /// l'ouverture ; le caissier peut encore le changer.
+  final PaymentCorrectionReason? initialReason;
+  final String? initialReasonDetail;
+
   const FacturationPaymentCorrectionContext({
     required this.origin,
     required this.originAmounts,
     required this.originPaidAt,
+    this.initialReason,
+    this.initialReasonDetail,
   });
 
   @override
-  List<Object?> get props => [origin, originAmounts, originPaidAt];
+  List<Object?> get props => [
+    origin,
+    originAmounts,
+    originPaidAt,
+    initialReason,
+    initialReasonDetail,
+  ];
 }
 
 /// Les créances telles qu'elles seraient **sans** le versement corrigé : ses

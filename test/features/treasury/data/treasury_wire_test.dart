@@ -170,4 +170,20 @@ void main() {
       expect(result.fold((f) => f, (_) => null), isA<ServerFailure>());
     });
   });
+
+  test('les coupures par devise ; une devise inconnue est ignorée', () {
+    final all = TreasuryWire.denominationsFromJson([
+      {
+        'currency': 'USD',
+        'valuesInCents': [10000, 5000],
+      },
+      {
+        'currency': 'EUR',
+        'valuesInCents': [500],
+      },
+    ]);
+    expect(all, {
+      TreasuryCurrency.usd: [10000, 5000],
+    });
+  });
 }

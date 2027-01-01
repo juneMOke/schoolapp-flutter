@@ -97,6 +97,10 @@ void main() {
     store = MemoryTicketPrinterSettings();
   });
 
+  String copies(WidgetTester tester) => tester
+      .widget<Text>(find.byKey(const ValueKey('ticketCopiesValue')))
+      .data!;
+
   Future<void> open(WidgetTester tester, {bool thermal = true}) async {
     await tester.pumpWidget(
       MaterialApp(
@@ -178,7 +182,7 @@ void main() {
     'les exemplaires partent du réglage de l école, puis se règlent',
     (tester) async {
       await open(tester);
-      expect(find.text('2'), findsOneWidget);
+      expect(copies(tester), '2');
 
       await tester.ensureVisible(find.byTooltip('Un exemplaire de plus'));
       await tester.tap(find.byTooltip('Un exemplaire de plus'));
@@ -191,7 +195,8 @@ void main() {
     await open(tester, thermal: false);
 
     expect(find.textContaining('imprimante du système'), findsOneWidget);
-    expect(find.text('Autorisation Bluetooth'), findsNothing);
+    expect(find.textContaining('Appareils à proximité'), findsNothing);
+    expect(find.text('Relire la liste'), findsNothing);
     expect(find.text('Exemplaires par défaut'), findsOneWidget);
   });
 
@@ -204,7 +209,8 @@ void main() {
       ..copies = 3;
     await open(tester);
 
-    expect(find.text('NT-8003DD'), findsOneWidget);
+    // Au bandeau et dans la liste.
+    expect(find.text('NT-8003DD'), findsNWidgets(2));
     expect(find.text('Imprimer un ticket d\'essai'), findsOneWidget);
     expect(find.text('Reprendre le réglage de l\'école'), findsOneWidget);
   });
@@ -231,14 +237,14 @@ void main() {
   ) async {
     store.copies = 4;
     await open(tester);
-    expect(find.text('4'), findsOneWidget);
+    expect(copies(tester), '4');
 
     await tester.ensureVisible(find.text('Reprendre le réglage de l\'école'));
     await tester.tap(find.text('Reprendre le réglage de l\'école'));
     await tester.pumpAndSettle();
 
     expect(store.copies, isNull);
-    expect(find.text('2'), findsOneWidget);
+    expect(copies(tester), '2');
     expect(find.text('Reprendre le réglage de l\'école'), findsNothing);
   });
 
@@ -250,5 +256,32 @@ void main() {
 
     expect(find.textContaining('BLUETOOTH_CONNECT'), findsOneWidget);
     expect(find.text('Autoriser'), findsOneWidget);
+  });
+
+  testWidgets('imprimante appairée entre-temps : relire la liste la montre', (
+    tester,
+  ) async {
+    port.printers = const [];
+    await open(tester);
+    expect(find.text('Aucune appairée'), findsOneWidget);
+
+    port.printers = const [_netum];
+    await tester.tap(find.text('Relire la liste'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('NT-8003DD'), findsOneWidget);
+    expect(find.text('À choisir'), findsOneWidget);
+  });
+
+  testAtReferenceFormats('texte ×1,3 : tout tient', (tester, _) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    store
+      ..printer = _netum
+      ..copies = 5;
+    await open(tester);
+    await tester.tap(find.text('Imprimer un ticket d\'essai'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
   });
 }

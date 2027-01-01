@@ -35,21 +35,29 @@ class CurrencyChoice extends StatelessWidget {
       children: [
         Text(l10n.treasuryFormCurrency, style: AppTypography.labelFormMedium),
         const SizedBox(height: AppSpacing.sm),
-        Wrap(
-          spacing: AppSpacing.md,
-          runSpacing: AppSpacing.md,
-          children: [
-            for (final currency in TreasuryCurrency.values)
-              _CurrencyTile(
-                currency: currency,
-                selected: currency == selected,
-                available: CashRegisterRules.canCreateRegister(
-                  currency,
-                  existing,
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final currency in TreasuryCurrency.values) ...[
+                if (currency != TreasuryCurrency.values.first)
+                  const SizedBox(width: AppSpacing.sm + 2),
+                Expanded(
+                  child: _CurrencyTile(
+                    currency: currency,
+                    selected: currency == selected,
+                    available: CashRegisterRules.canCreateRegister(
+                      currency,
+                      existing,
+                    ),
+                    onTap: onChanged == null
+                        ? null
+                        : () => onChanged!(currency),
+                  ),
                 ),
-                onTap: onChanged == null ? null : () => onChanged!(currency),
-              ),
-          ],
+              ],
+            ],
+          ),
         ),
       ],
     );
@@ -74,11 +82,9 @@ class _CurrencyTile extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final name = TreasuryFormat.currencyName(l10n, currency);
     final ink = selected ? DashboardTones.inkValeur : AppColors.textPrimary;
-    return ConstrainedBox(
-      constraints: const BoxConstraints(
-        minWidth: AppDimensions.treasuryRegisterCardMinWidth / 2,
-        minHeight: AppDimensions.minTouchTarget,
-      ),
+    final tone = TreasuryTones.currency(currency);
+    return Opacity(
+      opacity: available ? 1 : 0.6,
       child: Semantics(
         selected: selected,
         enabled: available,
@@ -87,6 +93,7 @@ class _CurrencyTile extends StatelessWidget {
           decoration: BoxDecoration(
             gradient: selected ? TreasuryTones.gradient(currency) : null,
             borderRadius: AppRadius.brMd,
+            boxShadow: selected ? TreasuryTones.registerShadow : null,
           ),
           child: Material(
             color: selected ? Colors.transparent : AppColors.surfaceRaised,
@@ -101,25 +108,12 @@ class _CurrencyTile extends StatelessWidget {
               onTap: available ? onTap : null,
               child: Padding(
                 padding: const EdgeInsets.all(AppSpacing.md),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                child: Row(
                   children: [
-                    Text(
-                      '${TreasuryFormat.symbol(currency)} · $name',
-                      style: AppTypography.titleSmall.copyWith(
-                        color: available ? ink : AppColors.textMuted,
-                      ),
-                    ),
-                    Text(
-                      available
-                          ? currency.code
-                          : l10n.treasuryCurrencyTaken(name.toLowerCase()),
-                      style: AppTypography.labelSmall.copyWith(
-                        color: selected
-                            ? DashboardTones.inkSousLigne
-                            : AppColors.textSecondary,
-                      ),
-                    ),
+                    _badge(tone, ink),
+                    const SizedBox(width: AppSpacing.sm + 2),
+                    Expanded(child: _texts(l10n, name, ink)),
+                    if (selected) const _Check(),
                   ],
                 ),
               ),
@@ -129,4 +123,57 @@ class _CurrencyTile extends StatelessWidget {
       ),
     );
   }
+
+  Widget _badge(TreasuryTone tone, Color ink) => Container(
+    width: AppDimensions.treasuryRegisterBadge,
+    height: AppDimensions.treasuryRegisterBadge,
+    alignment: Alignment.center,
+    decoration: BoxDecoration(
+      color: selected ? ink.withValues(alpha: 0.18) : tone.soft,
+      borderRadius: AppRadius.brMd,
+    ),
+    child: Text(
+      TreasuryFormat.symbol(currency),
+      style: AppTypography.labelMedium.copyWith(
+        color: selected ? ink : tone.ink,
+        fontWeight: FontWeight.w800,
+      ),
+    ),
+  );
+
+  Widget _texts(AppLocalizations l10n, String name, Color ink) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    mainAxisAlignment: MainAxisAlignment.center,
+    children: [
+      Text(
+        name,
+        style: AppTypography.titleSmall.copyWith(
+          color: available ? ink : AppColors.textMuted,
+        ),
+      ),
+      Text(
+        available ? currency.code : l10n.treasuryCurrencyTaken(currency.code),
+        style: AppTypography.labelSmall.copyWith(
+          color: selected
+              ? DashboardTones.inkSousLigne
+              : AppColors.textSecondary,
+        ),
+      ),
+    ],
+  );
+}
+
+class _Check extends StatelessWidget {
+  const _Check();
+
+  @override
+  Widget build(BuildContext context) => const CircleAvatar(
+    radius: AppSpacing.sm + 2,
+    backgroundColor: DashboardTones.inkValeur,
+    child: Icon(
+      Icons.check,
+      size: AppSpacing.md + 2,
+      color: AppColors.bleuProfond,
+    ),
+  );
 }

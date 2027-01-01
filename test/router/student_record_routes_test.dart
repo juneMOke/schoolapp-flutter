@@ -34,4 +34,32 @@ void main() {
       );
     });
   });
+
+  group('compte v1 → compte v2', () {
+    test('l’adresse du compte v1 ouvre le compte v2', () {
+      expect(
+        StudentRecordRoutes.detailRedirect(
+          path: AppRoutesNames.facturationDetailPath(
+            studentId: 's1',
+            academicYearId: 'y1',
+          ),
+          studentId: 's1',
+          academicYearId: 'y1',
+        ),
+        AppRoutesNames.cashierAccountPath('s1'),
+      );
+    });
+
+    test('ce qui s’empile dessus reste servi', () {
+      expect(
+        StudentRecordRoutes.detailRedirect(
+          path:
+              '${AppRoutesNames.facturationDetailPath(studentId: 's1', academicYearId: 'y1')}/encaisser',
+          studentId: 's1',
+          academicYearId: 'y1',
+        ),
+        isNull,
+      );
+    });
+  });
 }

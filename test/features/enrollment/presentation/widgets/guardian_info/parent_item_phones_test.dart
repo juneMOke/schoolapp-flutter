@@ -155,7 +155,7 @@ void main() {
     expect(find.text('Numéro déjà attribué à un autre parent'), findsOneWidget);
     expect(
       find.text(
-        'Déjà attribué à Mbuyi Tshala Antoine : ne peut pas être ajouté ici.',
+        'Déjà attribué à MBUYI TSHALA Antoine : ne peut pas être ajouté ici.',
       ),
       findsOneWidget,
     );

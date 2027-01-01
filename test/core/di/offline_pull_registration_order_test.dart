@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/features/recouvrement/data/follow_up/follow_up_sync_support.dart';
+import 'package:school_app_flutter/features/enrollment/dossier/data/sync/dossier_event_pull_handler.dart';
 import 'package:school_app_flutter/features/enrollment/data/student_documents/student_document_puller.dart';
 import 'package:get_it/get_it.dart';
 import 'package:mocktail/mocktail.dart';
@@ -33,17 +34,20 @@ import 'package:school_app_flutter/features/attendances/data/repository/offline/
 import 'package:school_app_flutter/features/auth/data/local/auth_local_dao.dart';
 import 'package:school_app_flutter/features/auth/data/services/auth_session_manager.dart';
 import 'package:school_app_flutter/features/cotes/data/repositories/cotes_pull_repository_impl.dart';
+import 'package:school_app_flutter/features/classes/data/movement/classroom_movement_puller.dart';
 import 'package:school_app_flutter/features/classes/data/repositories/offline/classroom_member_pull_repository_impl.dart';
 import 'package:school_app_flutter/features/classes/data/repositories/offline/classroom_pull_repository_impl.dart';
 import 'package:school_app_flutter/features/classes/data/repositories/offline/classroom_transfer_pull_repository_impl.dart';
 import 'package:school_app_flutter/features/documents/data/repositories/offline/editique_document_pull_repository_impl.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/repositories/enrollment_pull_repository_impl.dart';
+import 'package:school_app_flutter/features/boutique/data/sync/boutique_stock_level_pull_handler.dart';
 import 'package:school_app_flutter/features/boutique/data/repositories/boutique_pull_repository_impl.dart';
 import 'package:school_app_flutter/features/class_journal/data/repositories/journal_pull_repository.dart';
 import 'package:school_app_flutter/features/expense/domain/repositories/expense_pull_repository.dart';
 import 'package:school_app_flutter/features/finance/offline/data/repositories/finance_pull_repository_impl.dart';
 import 'package:school_app_flutter/features/finance/offline/data/sync/coordinator_payments_sync.dart';
 import 'package:school_app_flutter/features/finance/offline/data/sync/finance_ledger_refresher.dart';
+import 'package:school_app_flutter/features/finance/offline/data/sync/refund_due_pull_handler.dart';
 import 'package:school_app_flutter/features/schedule/data/repositories/offline/schedule_pull_repository_impl.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 import 'package:uuid/uuid.dart';
@@ -55,6 +59,8 @@ import 'package:school_app_flutter/features/attendances/data/remote/offline/atte
 import 'package:school_app_flutter/features/attendances/data/remote/offline/justification/attendance_justification_pull_handler.dart';
 import 'package:school_app_flutter/features/enrollment_suspension/data/sync/enrollment_suspension_puller.dart';
 import 'package:school_app_flutter/features/student_photo/data/sync/student_photo_puller.dart';
+import 'package:school_app_flutter/features/teacher_courses/data/sync/teacher_programme_pull_handlers.dart';
+import 'package:school_app_flutter/features/class_journal/data/sync/journal_review_sync.dart';
 
 /// `PullCoordinator` qui **retient l'ordre d'enregistrement**.
 ///
@@ -283,11 +289,11 @@ void main() {
   group('le registre lui-même', () {
     // Le compte fige la surface : un flux ajouté sans arête déclarée fait
     // rougir ici, ce qui force à trancher sa place plutôt qu'à la subir.
-    test('cinquante-deux handlers, aucune ressource enregistrée deux fois', () {
-      expect(coordinator.registered, hasLength(52));
+    test('soixante-six handlers, aucune ressource enregistrée deux fois', () {
+      expect(coordinator.registered, hasLength(66));
       expect(
         order().toSet(),
-        hasLength(52),
+        hasLength(66),
         reason: 'Doublon de ressource : ${order()}',
       );
     });
@@ -317,11 +323,11 @@ void main() {
       ]);
     });
 
-    // Les quarante-sept autres restent gouvernés par leur permission : sans cette
+    // Tous les autres restent gouvernés par leur permission : sans cette
     // assertion, le test ci-dessus passerait aussi si le drapeau avait disparu
     // du contrat et rendait `false` partout.
     test(
-      'les cinquante autres flux déclarent tous une exigence de lecture',
+      'les soixante-quatre autres flux déclarent tous une exigence de lecture',
       () {
         final sansExigence = coordinator.registered
             .where((h) => !h.isBaseline && h.requiredPermissions.isEmpty)
@@ -333,7 +339,7 @@ void main() {
         expect(sansExigence, isEmpty);
         expect(
           coordinator.registered.where((h) => !h.isBaseline),
-          hasLength(50),
+          hasLength(64),
         );
       },
     );
@@ -360,9 +366,9 @@ void main() {
 
   // Garde-fou du harnais : si un jour un registrar cessait d'enregistrer ses
   // handlers, tous les tests ci-dessus deviendraient verts par vacuité pour les
-  // arêtes qu'ils ne trouveraient plus. On vérifie donc que les vingt et une
+  // arêtes qu'ils ne trouveraient plus. On vérifie donc que les
   // ressources attendues sont là, nommément.
-  test('les cinquante-deux ressources attendues sont toutes enregistrées', () {
+  test('les soixante-six ressources attendues sont toutes enregistrées', () {
     expect(order().toSet(), {
       kTombstonesResource,
       kStudentDocumentsResource,
@@ -374,9 +380,11 @@ void main() {
       FinancePullRepositoryImpl.exchangeRatesResource,
       FinancePullRepositoryImpl.chargesResource,
       FinancePullRepositoryImpl.paymentsResource,
+      kRefundDuesResource,
       kClassroomsResource,
       kClassroomMembersResource,
       kClassroomTransfersResource,
+      kClassroomMovementsResource,
       kAttendanceResource,
       kAttendanceClosuresResource,
       kAttendanceJustificationsResource,
@@ -389,20 +397,31 @@ void main() {
       kAcademicsNotesResourcePrefix,
       kAcademicsChapitresResourcePrefix,
       kAcademicsJournalResourcePrefix,
+      kJournalReviewResource,
+      kTeacherProgrammesResource,
+      kPreparationsResource,
+      kLeconVersionsResource,
+      kLeconSuivisResourcePrefix,
+      kObjectifsAtteintsResourcePrefix,
       kEditiqueDocumentsResource,
       kBoutiqueSalesResource,
+      kBoutiqueStockLevelsResource,
       kExpensesResource,
       kStaffMembersResource,
       kStaffContractsResource,
       kStaffDocumentsResource,
       kStaffAttendanceResource,
       kStaffAttendanceLocksResource,
+      kStaffAttendanceDocumentsResource,
       kPayrollsResource,
       kStaffPayProfilesResource,
       kStaffAttendanceSummariesResource,
       kSalaryAdvancesResource,
       kPayrollDisbursementsResource,
       kPayrollArrearsPrioritiesResource,
+      kPayrollManualArrearsResource,
+      kPayrollPaymentsResource,
+      kPayrollManualDisbursementsResource,
       kStudentPhotosResource,
       kEnrollmentSuspensionsResource,
       kTreasuryClosuresResource,
@@ -416,6 +435,7 @@ void main() {
       kCalendarEventsResource,
       kRecoveryMarksResource,
       kPaymentPromisesResource,
+      kEnrollmentDossierEventsResource,
     });
   });
 

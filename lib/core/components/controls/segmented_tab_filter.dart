@@ -34,6 +34,9 @@ class SegmentedTabFilterStyle {
   final Color selectedBackgroundColor;
   final Color selectedForegroundColor;
   final Color unselectedForegroundColor;
+
+  /// L'icône de l'onglet choisi ; `null` : la couleur de son libellé.
+  final Color? selectedIconColor;
   final List<BoxShadow> selectedShadow;
 
   /// Hauteur imposée à la barre. `null` la laisse s'ajuster à ses onglets —
@@ -83,6 +86,7 @@ class SegmentedTabFilterStyle {
     this.selectedBackgroundColor = AppColors.enrollmentStatsAccent,
     this.selectedForegroundColor = Colors.white,
     this.unselectedForegroundColor = AppColors.textSecondary,
+    this.selectedIconColor,
     this.selectedShadow = const [
       BoxShadow(color: Color(0x2E1B4D6B), blurRadius: 4, offset: Offset(0, 2)),
     ],
@@ -121,6 +125,16 @@ class SegmentedTabFilterStyle {
     ),
     itemContentGap: AppSpacing.sm,
     selectedBackgroundColor: AppColors.bleuArdoise,
+  );
+
+  /// Choix d'affichage posé dans une tête de liste (« Liste | Par classe »,
+  /// « Trier par ») : l'onglet choisi est **blanc** sur le rail, l'encre
+  /// reste sombre — il ne doit pas rivaliser avec les boutons d'action.
+  static const light = SegmentedTabFilterStyle(
+    selectedBackgroundColor: AppColors.surfaceRaised,
+    selectedForegroundColor: AppColors.textPrimary,
+    selectedShadow: AppElevation.shadowKpi,
+    minimumTapTarget: AppDimensions.minTouchTarget,
   );
 }
 
@@ -331,20 +345,21 @@ class SegmentedTabFilter<T> extends StatelessWidget {
     final color = isSelected
         ? style.selectedForegroundColor
         : style.unselectedForegroundColor;
+    final iconColor = isSelected ? style.selectedIconColor ?? color : color;
     final textStyle = AppTextStyles.caption.copyWith(
       color: color,
       fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
     );
 
     if (opt.icon != null && opt.label.isEmpty) {
-      return Icon(opt.icon, size: 18, color: color);
+      return Icon(opt.icon, size: 18, color: iconColor);
     }
 
     if (opt.icon != null) {
       return Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(opt.icon, size: 16, color: color),
+          Icon(opt.icon, size: 16, color: iconColor),
           SizedBox(width: style.itemContentGap),
           Flexible(
             child: Text(

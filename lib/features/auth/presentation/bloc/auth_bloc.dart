@@ -1,6 +1,8 @@
 import 'dart:async';
 
+import 'package:dartz/dartz.dart' show Either, Left;
 import 'package:flutter/foundation.dart' show listEquals;
+import 'package:school_app_flutter/features/auth/data/services/school_switcher.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/features/auth/data/services/auth_session_manager.dart';
@@ -27,6 +29,14 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final AuthRepository _repository;
   final AuthSessionManager _sessionManager;
   final SessionRevocationBus? _revocationBus;
+  final SchoolSwitcher? _schoolSwitcher;
+
+  /// Rend la main une fois les écrans de l'école quittée démontés.
+  final Future<void> Function()? _screensClosed;
+
+  /// Ce compte a-t-il plusieurs écoles où entrer ? Demandé après chaque
+  /// connexion : une seule école s'ouvre directement.
+  final Future<bool> Function()? _hasSchoolChoice;
 
   /// Recalcul périodique de la dégradation (ADR-010 D-08). Sans réseau.
   Timer? _freshnessTimer;
@@ -47,6 +57,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     required AuthRepository repository,
     required AuthSessionManager sessionManager,
     SessionRevocationBus? revocationBus,
+    SchoolSwitcher? schoolSwitcher,
+    Future<void> Function()? screensClosed,
+    Future<bool> Function()? hasSchoolChoice,
   }) : _loginUseCase = loginUseCase,
        _checkAuthStatusUseCase = checkAuthStatusUseCase,
        _logoutUseCase = logoutUseCase,
@@ -54,6 +67,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
        _repository = repository,
        _sessionManager = sessionManager,
        _revocationBus = revocationBus,
+       _schoolSwitcher = schoolSwitcher,
+       _screensClosed = screensClosed,
+       _hasSchoolChoice = hasSchoolChoice,
        super(AuthState.initial()) {
     on<AuthCheckRequested>(_onAuthCheckRequested);
     on<AuthLoginRequested>(_onAuthLoginRequested);
@@ -63,6 +79,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<AuthSessionRevoked>(_onSessionRevoked);
     on<AuthSessionEndedElsewhere>(_onSessionEndedElsewhere);
     on<AuthRefreshExpired>(_onRefreshExpired);
+    on<AuthSchoolEntered>(_onSchoolEntered);
+    on<AuthSchoolListRequested>(_onSchoolListRequested);
     _revocationSub = _revocationBus?.stream.listen(
       (_) => add(const AuthSessionRevoked()),
     );
@@ -137,7 +155,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         }
         emit(
           AuthState(
-            status: AuthStatus.authenticated,
+            status: await _isOnSchoolList()
+                ? AuthStatus.choosingSchool
+                : AuthStatus.authenticated,
             user: session.user,
             sessionMode: eval?.mode ?? SessionMode.normal,
             permissions: await _effectivePermissions(session),
@@ -146,6 +166,28 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         _startFreshnessTimer();
       },
     );
+  }
+
+  /// Où mène une connexion : dans l'unique école, ou devant leur liste (R1).
+  Future<AuthStatus> _statusAfterLogin() async {
+    try {
+      if (!await (_hasSchoolChoice?.call() ?? Future.value(false))) {
+        return AuthStatus.authenticated;
+      }
+      await _sessionManager.leaveForSchoolList();
+      return AuthStatus.choosingSchool;
+    } catch (_) {
+      return AuthStatus.authenticated;
+    }
+  }
+
+  Future<bool> _isOnSchoolList() async {
+    if (_hasSchoolChoice == null) return false;
+    try {
+      return await _sessionManager.isOnSchoolList();
+    } catch (_) {
+      return false;
+    }
   }
 
   /// Ensemble à afficher pour cette session : celui de la réponse s'il a été
@@ -186,7 +228,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       (session) async {
         emit(
           AuthState(
-            status: AuthStatus.authenticated,
+            status: await _statusAfterLogin(),
             user: session.user,
             permissions: await _effectivePermissions(session),
           ),
@@ -234,18 +276,18 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       email: event.email,
       password: event.password,
     );
-    offline.fold(
-      (offFailure) => emit(
+    await offline.fold(
+      (offFailure) async => emit(
         AuthState(
           status: AuthStatus.failure,
           errorMessage: offFailure.message,
           errorKind: _mapOfflineFailureToKind(offFailure),
         ),
       ),
-      (snapshot) {
+      (snapshot) async {
         emit(
           AuthState(
-            status: AuthStatus.authenticated,
+            status: await _statusAfterLogin(),
             user: snapshot.session.user,
             sessionMode: snapshot.mode,
             isOffline: true,
@@ -262,6 +304,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       return AuthErrorKind.invalidCredentials;
     }
     if (failure is NetworkFailure) return AuthErrorKind.network;
+    if (failure is NoSchoolFailure) return AuthErrorKind.noSchool;
     if (failure is ServerFailure) return AuthErrorKind.server;
     return AuthErrorKind.generic;
   }
@@ -323,7 +366,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     AuthFreshnessTick event,
     Emitter<AuthState> emit,
   ) async {
-    if (state.status != AuthStatus.authenticated) return;
+    if (!state.isSignedIn) return;
     final eval = await _sessionManager.evaluateFreshness();
     if (eval == null) return;
     if (eval.refreshExpired) {
@@ -369,7 +412,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     AuthSessionEndedElsewhere event,
     Emitter<AuthState> emit,
   ) {
-    if (state.status != AuthStatus.authenticated) return;
+    if (!state.isSignedIn) return;
     _stopFreshnessTimer();
     emit(const AuthState(status: AuthStatus.unauthenticated));
   }
@@ -381,6 +424,76 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     _stopFreshnessTimer();
     await _sessionManager.wipeSession();
     emit(const AuthState(status: AuthStatus.unauthenticated));
+  }
+
+  Future<void> _onSchoolEntered(
+    AuthSchoolEntered event,
+    Emitter<AuthState> emit,
+  ) async {
+    final switcher = _schoolSwitcher;
+    final departure = state;
+    if (switcher == null || !departure.isSignedIn) return;
+    _stopFreshnessTimer();
+    // Le routeur quitte l'école sur ce statut : un écran de A encore monté à
+    // l'ouverture de B écrirait dans la base de B.
+    emit(
+      departure.copyWith(
+        status: AuthStatus.switching,
+        landing: event.landing,
+        errorKind: null,
+        errorMessage: null,
+      ),
+    );
+    await _screensClosed?.call();
+    Either<Failure, AuthSession> result;
+    try {
+      result = await switcher.enter(event.entry);
+    } catch (_) {
+      result = const Left(StorageFailure());
+    }
+    // La session a pu se fermer entre-temps (révocation, déconnexion).
+    if (state.status != AuthStatus.switching) return;
+    result.fold(
+      (failure) => emit(
+        departure.copyWith(
+          errorKind: AuthErrorKind.schoolSwitchFailed,
+          errorMessage: failure.message,
+          landing: null,
+        ),
+      ),
+      (session) => emit(
+        AuthState(
+          status: AuthStatus.authenticated,
+          user: session.user,
+          sessionMode: departure.sessionMode,
+          isOffline: event.entry.fresh == null,
+          permissions: session.permissions,
+          landing: event.landing,
+        ),
+      ),
+    );
+    _startFreshnessTimer();
+  }
+
+  Future<void> _onSchoolListRequested(
+    AuthSchoolListRequested event,
+    Emitter<AuthState> emit,
+  ) async {
+    if (state.status != AuthStatus.authenticated) return;
+    try {
+      await _sessionManager.leaveForSchoolList();
+    } catch (_) {
+      // Seul un redémarrage s'en apercevrait : il rouvrirait l'école.
+    }
+    if (state.status != AuthStatus.authenticated) return;
+    emit(
+      state.copyWith(
+        status: AuthStatus.choosingSchool,
+        landing: null,
+        errorKind: null,
+        errorMessage: null,
+      ),
+    );
   }
 
   void _startFreshnessTimer() {

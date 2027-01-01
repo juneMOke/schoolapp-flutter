@@ -115,6 +115,7 @@ class PersonalInfoStepState extends State<PersonalInfoStep> {
     _medicalNotesController = TextEditingController();
 
     _initializeFromStudent(widget.studentDetail);
+    _applySearchPrefill();
 
     _firstNameController.addListener(_onTextFieldChanged);
     _lastNameController.addListener(_onTextFieldChanged);
@@ -129,6 +130,20 @@ class PersonalInfoStepState extends State<PersonalInfoStep> {
     });
 
     widget.stepController?.bind(submitForm);
+  }
+
+  /// Nouvelle inscription ouverte depuis une recherche (I9, A10) : les noms
+  /// saisis remplissent les champs encore vides, à vérifier puis enregistrer.
+  void _applySearchPrefill() {
+    final intent = widget.detailIntent;
+    if (!intent.hasPrefill) return;
+    void fill(TextEditingController c, String value) {
+      if (c.text.trim().isEmpty && value.isNotEmpty) c.text = value;
+    }
+
+    fill(_lastNameController, intent.prefillLastName);
+    fill(_surnameController, intent.prefillSurname);
+    fill(_firstNameController, intent.prefillFirstName);
   }
 
   void _onTextFieldChanged() {

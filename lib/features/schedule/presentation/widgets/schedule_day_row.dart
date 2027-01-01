@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/features/schedule/presentation/widgets/schedule_grid_marks.dart';
 import 'package:school_app_flutter/core/constants/app_text_styles.dart';
@@ -10,6 +11,7 @@ import 'package:school_app_flutter/features/academics/presentation/helpers/acade
 import 'package:school_app_flutter/features/schedule/domain/entities/time_slot.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/timetable_cell.dart';
 import 'package:school_app_flutter/features/schedule/presentation/helpers/schedule_time_format.dart';
+import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Rangée chronologique de la vue Jour : heure (mono), liséré classe, branche +
 /// classe · salle et chevron. Cliquable → ouvre le détail du cours (spec §5).
@@ -31,6 +33,9 @@ class ScheduleDayRow extends StatelessWidget {
   /// Brouillon : conflit, hors programme, refus.
   final String? alert;
 
+  /// L'effectif de la classe ; `null` : inconnu, rien ne s'affiche.
+  final int? students;
+
   const ScheduleDayRow({
     super.key,
     required this.slot,
@@ -41,6 +46,7 @@ class ScheduleDayRow extends StatelessWidget {
     this.badge,
     this.emphasis = SessionEmphasis.normal,
     this.alert,
+    this.students,
   });
 
   @override
@@ -58,6 +64,12 @@ class ScheduleDayRow extends StatelessWidget {
         ? const TextStyle(decoration: TextDecoration.lineThrough)
         : const TextStyle();
     final badge = this.badge;
+    // En grand texte au téléphone, l'effectif passe sous la classe : la matière
+    // garde toute la ligne.
+    final stacked =
+        MediaQuery.sizeOf(context).width < AppBreakpoints.dataTableCardsMax &&
+        MediaQuery.textScalerOf(context).scale(1) >
+            AppDimensions.agdTtTextScaleStacked;
     return Opacity(
       opacity: struck || emphasis == SessionEmphasis.dimmed
           ? AppDimensions.timetableDimmedOpacity
@@ -74,6 +86,8 @@ class ScheduleDayRow extends StatelessWidget {
           if (subtitle.isNotEmpty) subtitle,
           ?badge,
           ?alert,
+          if (students case final count?)
+            AppLocalizations.of(context)!.crsTtStudents(count),
         ].join(' · '),
         child: InkWell(
           onTap: onTap,
@@ -123,6 +137,10 @@ class ScheduleDayRow extends StatelessWidget {
                                 .merge(strike),
                           ),
                         ],
+                        if (students case final count? when stacked) ...[
+                          const SizedBox(height: AppSpacing.xs),
+                          _Students(count),
+                        ],
                         if (alert case final alert?)
                           Text(
                             alert,
@@ -142,6 +160,10 @@ class ScheduleDayRow extends StatelessWidget {
                       ],
                     ),
                   ),
+                  if (students case final count? when !stacked) ...[
+                    const SizedBox(width: AppSpacing.sm),
+                    _Students(count),
+                  ],
                   // Un chevron promet une destination : il ne s'affiche que si
                   // la rangée est réellement ouvrable (même règle que
                   // `CoursEvalRow`).
@@ -170,8 +192,8 @@ class ScheduleDayTimeColumn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final mono = AppTextStyles.codeMuted;
-    return SizedBox(
-      width: 64,
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minWidth: AppDimensions.minTouchTarget),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -191,4 +213,41 @@ class ScheduleDayTimeColumn extends StatelessWidget {
       ),
     );
   }
+}
+
+/// L'effectif de la classe, en pastille.
+class _Students extends StatelessWidget {
+  final int count;
+
+  const _Students(this.count);
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(
+      horizontal: AppSpacing.sm,
+      vertical: AppSpacing.xs,
+    ),
+    decoration: const BoxDecoration(
+      color: AppColors.surfaceAlt,
+      borderRadius: AppRadius.brSm,
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: AppSpacing.xs,
+      children: [
+        const Icon(
+          Icons.group_outlined,
+          size: AppDimensions.agendaTileIcon,
+          color: AppColors.bleuArdoise,
+        ),
+        Text(
+          '$count',
+          style: AppTypography.labelSmall.copyWith(
+            color: AppColors.bleuArdoise,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ],
+    ),
+  );
 }

@@ -3,16 +3,14 @@ import 'package:school_app_flutter/features/payroll/domain/entities/payroll_payo
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_settings.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_snapshot.dart';
 import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_advances_page.dart';
-import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_agent_page.dart';
 
 import '../../../test_helpers/reference_formats.dart';
 import '../../staff/staff_builders.dart';
 import '../payroll_builders.dart';
 import 'payroll_screen_harness.dart';
 
-/// Le livre v2 et la fiche d'un agent aux formats de référence (AGENTS.md §« Écran
-/// neuf ») : deux catégories, deux devises, retenues et versement réduit,
-/// des noms longs — sans débordement.
+/// Les avances aux formats de référence (AGENTS.md §« Écran neuf ») : deux
+/// devises, des noms longs — sans débordement.
 void main() {
   final usd = PayrollSettings.defaults.of('USD');
   final snapshot = PayrollSnapshot(
@@ -62,23 +60,6 @@ void main() {
       ),
     },
   );
-
-  testAtReferenceFormats('Livre de paie v2', (tester, format) async {
-    await pumpPayrollScreen(tester, snapshot: snapshot);
-
-    expect(find.text('Modifier le taux'), findsOneWidget);
-  });
-
-  testAtReferenceFormats('Fiche de l agent v2', (tester, format) async {
-    await pumpPayrollScreen(
-      tester,
-      snapshot: snapshot,
-      child: const PayrollAgentScreen(agentId: 'm-1', entryMonth: '2026-10'),
-    );
-    await tester.pumpAndSettle();
-
-    expect(find.text('Salaire brut (A)'), findsOneWidget);
-  });
 
   testAtReferenceFormats('Avances & prêts', (tester, format) async {
     await pumpPayrollScreen(

@@ -8,10 +8,14 @@ class ResultsScopeItem {
   final String label;
   final String? parentId;
 
+  /// Une classe avec un barème : sans lui (maternelle), rien à montrer.
+  final bool graded;
+
   const ResultsScopeItem({
     required this.id,
     required this.label,
     this.parentId,
+    this.graded = false,
   });
 }
 
@@ -71,6 +75,7 @@ class ResultsScopeCatalog {
                 id: room.id,
                 label: room.name,
                 parentId: room.schoolLevelId,
+                graded: room.grilleId != null,
               ),
         ]..sort((a, b) {
           final byLevel = levelOrder[a.parentId]!.compareTo(
@@ -86,6 +91,13 @@ class ResultsScopeCatalog {
       levels: levels,
       classrooms: classrooms,
     );
+  }
+
+  /// La classe ouverte d'office parmi [among] (toutes, par défaut) : la
+  /// première qui a un barème, sinon la première.
+  ResultsScopeItem? firstClassroom([Iterable<ResultsScopeItem>? among]) {
+    final rooms = among ?? classrooms;
+    return rooms.where((room) => room.graded).firstOrNull ?? rooms.firstOrNull;
   }
 
   List<ResultsScopeItem> levelsOf(String? cycleId) => [

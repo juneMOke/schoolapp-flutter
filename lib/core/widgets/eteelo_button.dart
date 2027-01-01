@@ -5,8 +5,19 @@ import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 
-/// primary · secondary · ghost · danger · success
-enum EteeloButtonVariant { primary, secondary, ghost, danger, success }
+/// primary · secondary · ghost · danger · success · dangerOutline
+enum EteeloButtonVariant {
+  primary,
+  secondary,
+  ghost,
+  danger,
+  success,
+  dangerOutline,
+  navy,
+
+  /// Contour gris bleuté, libellé bleu nuit (pied de l'assistant).
+  outline,
+}
 
 /// compact (sm) · regular (md)
 enum EteeloButtonSize { compact, regular }
@@ -22,6 +33,7 @@ class EteeloButton extends StatefulWidget {
     required this.label,
     required this.onPressed,
     this.icon,
+    this.iconTrailing = false,
     this.isLoading = false,
     this.loadingLabel,
     this.size = EteeloButtonSize.compact,
@@ -34,6 +46,7 @@ class EteeloButton extends StatefulWidget {
     required this.label,
     required this.onPressed,
     this.icon,
+    this.iconTrailing = false,
     this.isLoading = false,
     this.loadingLabel,
     this.size = EteeloButtonSize.compact,
@@ -46,6 +59,7 @@ class EteeloButton extends StatefulWidget {
     required this.label,
     required this.onPressed,
     this.icon,
+    this.iconTrailing = false,
     this.isLoading = false,
     this.loadingLabel,
     this.size = EteeloButtonSize.compact,
@@ -58,6 +72,7 @@ class EteeloButton extends StatefulWidget {
     required this.label,
     required this.onPressed,
     this.icon,
+    this.iconTrailing = false,
     this.isLoading = false,
     this.loadingLabel,
     this.size = EteeloButtonSize.compact,
@@ -65,11 +80,59 @@ class EteeloButton extends StatefulWidget {
     this.tooltip,
   }) : _variant = EteeloButtonVariant.danger;
 
+  /// Le geste destructif qui n'est pas le choix par défaut d'une fenêtre
+  /// (« Supprimer le brouillon » à côté de « Garder le brouillon ») : contour
+  /// et texte rouges, fond de la surface.
+  const EteeloButton.dangerOutline({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.icon,
+    this.iconTrailing = false,
+    this.isLoading = false,
+    this.loadingLabel,
+    this.size = EteeloButtonSize.compact,
+    this.fullWidth = true,
+    this.tooltip,
+  }) : _variant = EteeloButtonVariant.dangerOutline;
+
+  /// Geste fort qui **ouvre** sans engager (« C'est lui : ouvrir son
+  /// dossier », « Ouvrir la liste de la classe ») : fond bleu profond, à
+  /// côté d'un primaire terre cuite qui, lui, fait avancer.
+  const EteeloButton.navy({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.icon,
+    this.iconTrailing = false,
+    this.isLoading = false,
+    this.loadingLabel,
+    this.size = EteeloButtonSize.compact,
+    this.fullWidth = true,
+    this.tooltip,
+  }) : _variant = EteeloButtonVariant.navy;
+
+  /// Un geste second qui s'efface devant l'action principale : contour gris
+  /// bleuté, libellé bleu nuit en gras.
+  const EteeloButton.outline({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.icon,
+    this.iconTrailing = false,
+    this.isLoading = false,
+    this.loadingLabel,
+    this.size = EteeloButtonSize.compact,
+    this.fullWidth = true,
+    this.tooltip,
+  }) : _variant = EteeloButtonVariant.outline;
+
   const EteeloButton.success({
     super.key,
     required this.label,
     required this.onPressed,
     this.icon,
+    this.iconTrailing = false,
     this.isLoading = false,
     this.loadingLabel,
     this.size = EteeloButtonSize.compact,
@@ -80,6 +143,9 @@ class EteeloButton extends StatefulWidget {
   final String label;
   final VoidCallback? onPressed;
   final IconData? icon;
+
+  /// L'icône après le libellé (« Continuer → ») ; avant par défaut.
+  final bool iconTrailing;
   final bool isLoading;
 
   /// Libellé affiché à côté du spinner pendant le chargement (ex. « Connexion… »).
@@ -169,9 +235,17 @@ class _EteeloButtonState extends State<EteeloButton> {
 
   Widget _buildByVariant() => switch (widget._variant) {
     EteeloButtonVariant.primary ||
+    EteeloButtonVariant.navy ||
     EteeloButtonVariant.danger ||
     EteeloButtonVariant.success => _buildElevatedButton(),
     EteeloButtonVariant.secondary => _buildOutlinedButton(),
+    EteeloButtonVariant.dangerOutline => _buildOutlinedButton(
+      ink: AppColors.error,
+    ),
+    EteeloButtonVariant.outline => _buildOutlinedButton(
+      ink: AppColors.bleuProfond,
+      border: AppColors.outlineQuiet,
+    ),
     EteeloButtonVariant.ghost => _buildTextButton(),
   };
 
@@ -179,6 +253,7 @@ class _EteeloButtonState extends State<EteeloButton> {
     final bg = switch (widget._variant) {
       EteeloButtonVariant.danger => AppColors.error,
       EteeloButtonVariant.success => AppColors.success,
+      EteeloButtonVariant.navy => AppColors.bleuProfond,
       _ => AppColors.terreCuite,
     };
     return _wrapWidth(
@@ -202,25 +277,33 @@ class _EteeloButtonState extends State<EteeloButton> {
     );
   }
 
-  Widget _buildOutlinedButton() => _wrapWidth(
+  Widget _buildOutlinedButton({
+    Color ink = AppColors.bleuArdoise,
+    Color? border,
+  }) => _wrapWidth(
     OutlinedButton(
       focusNode: _focusNode,
       onPressed: _effectiveOnPressed,
       style:
           OutlinedButton.styleFrom(
-            foregroundColor: AppColors.bleuArdoise,
+            foregroundColor: ink,
             disabledForegroundColor: AppColors.textMuted,
             elevation: 0,
             padding: _padding(),
             minimumSize: _minimumSize(),
             shape: _shape(),
-            textStyle: _textStyle(),
+            textStyle: border == null
+                ? _textStyle()
+                : _textStyle().copyWith(fontWeight: FontWeight.w600),
           ).copyWith(
-            overlayColor: _tintOverlay(AppColors.bleuArdoise),
+            overlayColor: _tintOverlay(ink),
             side: WidgetStateProperty.resolveWith<BorderSide?>(
               (states) => states.contains(WidgetState.disabled)
                   ? const BorderSide(color: AppColors.stateDisabled)
-                  : const BorderSide(color: AppColors.bleuArdoise, width: 1.5),
+                  : BorderSide(
+                      color: border ?? ink,
+                      width: border == null ? 1.5 : 1,
+                    ),
             ),
           ),
       child: _child(),
@@ -253,7 +336,11 @@ class _EteeloButtonState extends State<EteeloButton> {
         child: CircularProgressIndicator(
           strokeWidth: 2,
           valueColor: AlwaysStoppedAnimation<Color>(
-            _isFilledVariant ? AppColors.blancCasse : AppColors.bleuArdoise,
+            _isFilledVariant
+                ? AppColors.blancCasse
+                : widget._variant == EteeloButtonVariant.dangerOutline
+                ? AppColors.error
+                : AppColors.bleuArdoise,
           ),
         ),
       );
@@ -277,8 +364,10 @@ class _EteeloButtonState extends State<EteeloButton> {
       return Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(widget.icon, size: iconSize),
-          const SizedBox(width: 8),
+          if (!widget.iconTrailing) ...[
+            Icon(widget.icon, size: iconSize),
+            const SizedBox(width: 8),
+          ],
           Flexible(
             child: Text(
               widget.label,
@@ -286,6 +375,10 @@ class _EteeloButtonState extends State<EteeloButton> {
               overflow: TextOverflow.ellipsis,
             ),
           ),
+          if (widget.iconTrailing) ...[
+            const SizedBox(width: 8),
+            Icon(widget.icon, size: iconSize),
+          ],
         ],
       );
     }

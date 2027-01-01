@@ -126,6 +126,23 @@ abstract class ExpenseSyncApi {
     @Body() Map<String, dynamic> body,
   );
 
+  /// Écarter une échéance — `expense.write`, sur l'origine de la série ;
+  /// `dueDate` dans le corps. Préparer l'emporte toujours sur sauter.
+  @POST(AppConstants.syncExpenseRecurrenceSkipEndpoint)
+  Future<ExpenseSyncResponseDto> skipRecurrenceDue(
+    @Extras() Map<String, dynamic> extras,
+    @Path('expenseId') String expenseId,
+    @Body() Map<String, dynamic> body,
+  );
+
+  /// Arrêter une série — son demandeur, ou `expense.decide`. Définitif.
+  @POST(AppConstants.syncExpenseRecurrenceStopEndpoint)
+  Future<ExpenseSyncResponseDto> stopRecurrence(
+    @Extras() Map<String, dynamic> extras,
+    @Path('expenseId') String expenseId,
+    @Body() Map<String, dynamic> body,
+  );
+
   /// Delta du registre de l'école, **retraits compris**. `304` = rien de neuf
   /// (sans corps), à ne pas confondre avec `hasMore: false`.
   @GET(AppConstants.syncExpensesEndpoint)

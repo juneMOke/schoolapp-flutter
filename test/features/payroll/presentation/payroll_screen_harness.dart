@@ -26,7 +26,6 @@ import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_sett
 import 'package:school_app_flutter/features/payroll/presentation/bloc/payroll_commands.dart';
 import 'package:school_app_flutter/features/payroll/presentation/bloc/payroll_cubit.dart';
 import 'package:school_app_flutter/features/payroll/presentation/bloc/payroll_deduction_commands.dart';
-import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_page.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_sync_signals.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/router/app_routes_names.dart';
@@ -41,7 +40,7 @@ class _MockSignals extends Mock implements StaffSyncSignals {}
 class _MockAuthBloc extends MockBloc<AuthEvent, AuthState>
     implements AuthBloc {}
 
-/// L'écran de la paie ([child], par défaut celui de la Paie) sur [snapshot],
+/// L'écran de la paie ([child]) sur [snapshot],
 /// la taille de la fenêtre laissée à l'appelant (tests de formats). Rend le
 /// cubit, pour changer de mois, et le dépôt, pour vérifier une écriture.
 Future<
@@ -55,7 +54,7 @@ pumpPayrollScreen(
   WidgetTester tester, {
   required PayrollSnapshot snapshot,
   List<Perm> permissions = const [Perm.hrPayRead, Perm.hrPayWrite],
-  Widget child = const PayrollScreen(),
+  required Widget child,
 
   /// Les dépenses, pour trancher une demande d'avance depuis la Paie.
   ExpenseRepository? expenses,

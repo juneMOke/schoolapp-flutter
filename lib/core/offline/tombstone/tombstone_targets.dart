@@ -104,6 +104,21 @@ class TombstoneTarget {
 /// Le retrait ne touche que ce qui est `SYNCED`.
 const String kSyncedStatus = 'SYNCED';
 
+/// Les événements d'un calendrier, sauf ceux qui portent un geste non envoyé.
+const String kDeleteSyncedCalendarEventsSql =
+    'DELETE FROM school_calendar_events '
+    "WHERE calendar_id = ? AND sync_status = '$kSyncedStatus'";
+
+/// Le refus que le serveur donne à un événement sans calendrier.
+const String kOrphanedCalendarEventCode = 'CALENDAR_NOT_FOUND';
+
+/// Les événements déjà refusés d'un calendrier supprimé rejoignent ceux que la
+/// liste montre : ils n'ont plus d'autre écran où se dire.
+const String kOrphanRefusedCalendarEventsSql =
+    'UPDATE school_calendar_events '
+    "SET sync_error_code = '$kOrphanedCalendarEventCode' "
+    "WHERE calendar_id = ? AND sync_status = 'SYNC_ERROR'";
+
 /// `resource` (clé serveur) → table locale.
 ///
 /// Les ressources absentes sont ignorées **sans erreur** : le contrat prévoit
@@ -114,8 +129,17 @@ const Map<String, TombstoneTarget> kTombstoneTargets = {
   'enrollments': TombstoneTarget(
     table: 'enrollments',
     syncStatusColumn: 'sync_status',
-    // Les périodes de désactivation partent avec l'inscription.
-    children: {'enrollment_suspensions': 'enrollment_id'},
+    // Les périodes de désactivation et le journal du dossier partent avec
+    // l'inscription (contrat Dossier v2 : une ligne du journal ne disparaît
+    // qu'avec son inscription purgée).
+    children: {
+      'enrollment_suspensions': 'enrollment_id',
+      'enrollment_dossier_events': 'enrollment_id',
+    },
+  ),
+  // Journal du dossier (Dossier v2, §2.4) : lu seulement, jamais écrit ici.
+  'enrollment_dossier_events': TombstoneTarget(
+    table: 'enrollment_dossier_events',
   ),
   'enrollment_suspensions': TombstoneTarget(
     table: 'enrollment_suspensions',
@@ -196,6 +220,17 @@ const Map<String, TombstoneTarget> kTombstoneTargets = {
     scopeColumn: 'teacher_id',
   ),
 
+  // ── calendrier scolaire ───────────────────────────────────────────────────
+  // Un brouillon supprimé : une seule pierre tombale, celle du calendrier. Un
+  // événement encore à envoyer reste : il sera refusé, et ce refus se montre.
+  'school_calendars': TombstoneTarget(
+    table: 'school_calendars',
+    descendantsSql: [
+      kDeleteSyncedCalendarEventsSql,
+      kOrphanRefusedCalendarEventsSql,
+    ],
+  ),
+
   // ── notation ──────────────────────────────────────────────────────────────
   'academics_cours': TombstoneTarget(
     table: 'ref_cours',
@@ -215,6 +250,7 @@ const Map<String, TombstoneTarget> kTombstoneTargets = {
       'DELETE FROM chapitre_ressource WHERE cours_id = ?',
       'DELETE FROM chapitre WHERE cours_id = ?',
       'DELETE FROM journal_seance WHERE cours_id = ?',
+      'DELETE FROM lecon_suivi WHERE cours_id = ?',
       'DELETE FROM ref_cote_cours WHERE cours_id = ?',
     ],
     // Sans cette purge, un cours réaffecté PUIS rendu reprendrait un curseur
@@ -226,6 +262,7 @@ const Map<String, TombstoneTarget> kTombstoneTargets = {
       'academics_cotes',
       'academics_chapitres',
       'academics_journal',
+      'academics_lecon_suivis',
     ],
   ),
   // Les cotes saisies, en lecture seule ici. `cote_saisie`, la file de l'écran
@@ -271,6 +308,7 @@ const Map<String, TombstoneTarget> kTombstoneTargets = {
     children: {
       'boutique_sale_lines': 'sale_id',
       'boutique_sale_tenders': 'sale_id',
+      'boutique_sale_deliveries': 'sale_id',
     },
   ),
 

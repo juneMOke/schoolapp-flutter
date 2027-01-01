@@ -10,7 +10,7 @@ import 'package:school_app_flutter/features/palmares/presentation/widgets/palmar
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Les mesures de la grille, au texte de l'appareil : au téléphone
-/// (< 700), Place 46 et Élève 118 (spec §4.1).
+/// (carte < 520), Place 46 et Élève 118 (spec §4.1).
 class PalmaresGradeGeometry {
   final double scale;
   final bool compact;
@@ -20,6 +20,7 @@ class PalmaresGradeGeometry {
   final double headH;
   final double rowH;
   final double footH;
+  final double unrankedH;
 
   const PalmaresGradeGeometry._({
     required this.scale,
@@ -30,11 +31,12 @@ class PalmaresGradeGeometry {
     required this.headH,
     required this.rowH,
     required this.footH,
+    required this.unrankedH,
   });
 
   factory PalmaresGradeGeometry.of(BuildContext context, double width) {
     final scale = MediaQuery.textScalerOf(context).scale(1);
-    final compact = width < AppBreakpoints.palmaresCompactMax;
+    final compact = width < AppBreakpoints.palmaresGridCompactMax;
     return PalmaresGradeGeometry._(
       scale: scale,
       compact: compact,
@@ -43,13 +45,16 @@ class PalmaresGradeGeometry {
               ? AppDimensions.rplGridPlacePhone
               : AppDimensions.palmaresGridPlace) *
           scale,
-      studentW: compact
-          ? AppDimensions.rplGridStudentPhone * scale
-          : AppDimensions.palmaresGridStudent,
+      studentW:
+          (compact
+              ? AppDimensions.rplGridStudentPhone
+              : AppDimensions.palmaresGridStudent) *
+          scale,
       partH: AppDimensions.rplGridPartHeader * scale,
       headH: AppDimensions.rplGridHeader * scale,
       rowH: AppDimensions.palmaresGridRow * scale,
       footH: AppDimensions.rplGridFooter * scale,
+      unrankedH: AppDimensions.rpvUnrankedRow * scale,
     );
   }
 }
@@ -85,10 +90,12 @@ class PalmaresGradeFrozen extends StatelessWidget {
 
   /// Le fond d'une ligne : blanc, gris clair pour un non classé, éclairé
   /// au survol.
-  static Color _colorOf(PalmaresEleve e, bool hovered) => e.nonClasse
-      ? AppColors.surfaceAlt
+  static Color _colorOf(PalmaresEleve e, bool hovered, int i) => e.nonClasse
+      ? AppColors.rpvUnrankedWash
       : hovered
       ? AppColors.rtbHoverWash
+      : i.isOdd
+      ? AppColors.rpvRowWash
       : AppColors.surfaceRaised;
 
   @override
@@ -107,6 +114,7 @@ class PalmaresGradeFrozen extends StatelessWidget {
           children: [
             PalmaresGridBox(
               width: g.placeW,
+              divider: false,
               height: g.headH,
               color: PalmaresGridBox.headerSurface,
               bottom: PalmaresGridBox.headerRule,
@@ -140,8 +148,9 @@ class PalmaresGradeFrozen extends StatelessWidget {
               children: [
                 PalmaresGridBox(
                   width: g.placeW,
-                  height: g.rowH,
-                  color: _colorOf(eleve, hovered),
+                  divider: false,
+                  height: eleve.nonClasse ? g.unrankedH : g.rowH,
+                  color: _colorOf(eleve, hovered, i),
                   alignment: Alignment.centerLeft,
                   padding: EdgeInsets.symmetric(
                     horizontal: g.compact ? AppSpacing.xs : AppSpacing.md,
@@ -150,11 +159,12 @@ class PalmaresGradeFrozen extends StatelessWidget {
                 ),
                 PalmaresGridBox(
                   width: g.studentW,
-                  height: g.rowH,
-                  color: _colorOf(eleve, hovered),
+                  height: eleve.nonClasse ? g.unrankedH : g.rowH,
+                  color: _colorOf(eleve, hovered, i),
                   alignment: Alignment.centerLeft,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.md,
+                  padding: const EdgeInsets.only(
+                    left: AppSpacing.md,
+                    right: AppSpacing.xs,
                   ),
                   child: PalmaresStudentCell(eleve: eleve, showSex: !g.compact),
                 ),
@@ -164,9 +174,16 @@ class PalmaresGradeFrozen extends StatelessWidget {
         PalmaresGridBox(
           width: g.placeW + g.studentW,
           height: g.footH,
-          color: AppColors.bleuArdoiseSoft,
+          color: AppColors.rpvFootWash,
+          top: PalmaresGridBox.headerRule,
+          bottom: BorderSide.none,
           alignment: Alignment.centerLeft,
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+          padding: const EdgeInsets.only(
+            left: AppSpacing.md,
+            right: AppSpacing.xs,
+            // La place de la barre de défilement, sous les chiffres.
+            bottom: AppSpacing.sm,
+          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -175,7 +192,7 @@ class PalmaresGradeFrozen extends StatelessWidget {
                 l10n.rplGridClassAverage,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: AppTypography.labelLarge.copyWith(
+                style: AppTypography.finance.copyWith(
                   color: AppColors.bleuProfond,
                   fontWeight: FontWeight.w700,
                 ),

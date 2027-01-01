@@ -9,6 +9,7 @@ import 'package:school_app_flutter/core/widgets/eteelo_error_result.dart';
 import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_event.dart';
+import 'package:school_app_flutter/features/my_schools/presentation/cubit/my_schools_cubit.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/router/app_routes_names.dart';
 
@@ -81,6 +82,7 @@ class SplashErrorView extends StatelessWidget {
               icon: const Icon(Icons.refresh_rounded),
               label: Text(l10n.splashErrorRetry),
             ),
+      secondaryAction: _schoolListAction(context),
     );
   }
 }
@@ -127,6 +129,22 @@ class _SchoolNotProvisionedView extends StatelessWidget {
               icon: const Icon(Icons.logout_rounded),
               label: Text(l10n.signOutAction),
             ),
+      secondaryAction: _schoolListAction(context),
     );
   }
+}
+
+/// Le chemin du retour pour qui a plusieurs écoles : sans lui, une seule école
+/// illisible ou à paramétrer retiendrait le compte loin de toutes les autres.
+Widget? _schoolListAction(BuildContext context) {
+  // Absent hors de l'application complète (écran monté seul).
+  final schools = context.watch<MySchoolsCubit?>()?.state.schools?.value;
+  if (schools == null || !schools.needsChoice) return null;
+  final l10n = AppLocalizations.of(context)!;
+  return TextButton.icon(
+    onPressed: () =>
+        context.read<AuthBloc>().add(const AuthSchoolListRequested()),
+    icon: const Icon(Icons.apps_rounded),
+    label: Text(schools.isPlatform ? l10n.msAllClients : l10n.msAllMine),
+  );
 }

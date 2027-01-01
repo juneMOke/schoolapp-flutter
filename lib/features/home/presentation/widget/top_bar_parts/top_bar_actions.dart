@@ -6,6 +6,7 @@ import 'package:school_app_flutter/core/components/status/sync_status_cubit.dart
 import 'package:school_app_flutter/core/components/status/sync_status_state.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/features/home/presentation/widget/home_navigation_ui_tokens.dart';
+import 'package:school_app_flutter/features/my_schools/presentation/widgets/school_switcher_button.dart';
 import 'package:school_app_flutter/features/home/presentation/widget/top_bar_parts/top_bar_logout_button.dart';
 import 'package:school_app_flutter/features/home/presentation/widget/top_bar_parts/top_bar_notification_button.dart';
 import 'package:school_app_flutter/features/home/presentation/widget/top_bar_parts/top_bar_profile_menu_button.dart';
@@ -20,12 +21,14 @@ class TopBarActions extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
+        const SchoolSwitcherButton(),
         // Pastille d'état de synchro globale (source : SyncStatusCubit racine).
         BlocBuilder<SyncStatusCubit, SyncStatusState>(
           builder: (context, state) => SyncIndicator(
             status: state.status,
             lastSyncAtMs: state.lastSyncAtMs,
             iconOnly: isCompact,
+            onDark: true,
             // Seul chemin de sortie de l'état terminal `SYNC_ERROR` : sans lui
             // la pastille « Conflit » est un cul-de-sac, l'écriture rejetée
             // étant invisible et non rejouable.

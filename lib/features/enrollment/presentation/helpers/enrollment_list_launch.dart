@@ -1,4 +1,5 @@
 import 'package:get_it/get_it.dart';
+import 'package:school_app_flutter/features/enrollment/first_enrollment/domain/entities/first_enrollment_query.dart';
 import 'package:school_app_flutter/features/enrollment/offline/presentation/bloc/enrollment_list_filters.dart';
 
 /// Filtre à appliquer à l'arrivée sur une liste d'inscription, posé par le
@@ -16,23 +17,55 @@ class EnrollmentListLaunch {
       ? GetIt.I<EnrollmentListLaunch>()
       : null;
 
-  DossierFilter? _dossier;
   ArrearsFilter? _arrears;
+  FirstEnrollmentQuery? _firstEnrollment;
+  FirstEnrollmentArrival? _arrival;
 
-  void requestDossier(DossierFilter filter) => _dossier = filter;
+  /// I19 (v2.2) : l'assistant confirme une inscription et rend la main à la
+  /// liste ; elle dira « Classe {classe} affichée, triée par nom. » une fois.
+  void requestFirstEnrollmentArrival(FirstEnrollmentArrival arrival) =>
+      _arrival = arrival;
+
+  FirstEnrollmentArrival? takeFirstEnrollmentArrival() {
+    final a = _arrival;
+    _arrival = null;
+    return a;
+  }
+
+  /// Première inscription v2 ouvre cette question (avenant U8).
+  void requestFirstEnrollment(FirstEnrollmentQuery query) =>
+      _firstEnrollment = query;
+
+  FirstEnrollmentQuery? takeFirstEnrollment() {
+    final q = _firstEnrollment;
+    _firstEnrollment = null;
+    return q;
+  }
+
+  /// L'école a changé : un filtre demandé là-bas ne s'ouvre pas ici.
+  void onSessionChanged() {
+    _arrears = null;
+    _firstEnrollment = null;
+    _arrival = null;
+  }
 
   void requestArrears(ArrearsFilter filter) => _arrears = filter;
 
   /// Rend le filtre demandé, puis l'oublie.
-  DossierFilter? takeDossier() {
-    final f = _dossier;
-    _dossier = null;
-    return f;
-  }
-
   ArrearsFilter? takeArrears() {
     final f = _arrears;
     _arrears = null;
     return f;
   }
+}
+
+/// Le retour d'une inscription confirmée vers la liste (I19).
+class FirstEnrollmentArrival {
+  /// « 1ère maternelle » : la classe affichée.
+  final String levelName;
+
+  /// La ligne à éclairer à l'arrivée (M6), si l'assistant la connaît.
+  final String? enrollmentId;
+
+  const FirstEnrollmentArrival({required this.levelName, this.enrollmentId});
 }

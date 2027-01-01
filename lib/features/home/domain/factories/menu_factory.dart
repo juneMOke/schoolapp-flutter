@@ -36,6 +36,7 @@ class MenuFactory {
       _createClassesMenu(l10n),
       _createDisciplinesMenu(l10n),
       _createCoursesMenu(l10n),
+      _createTeachingMenu(l10n),
       _createAgendaMenu(l10n),
       _createResultatsMenu(l10n),
       _createDocumentsMenu(l10n),
@@ -153,13 +154,19 @@ class MenuFactory {
         ),
         SubMenuItem(
           id: MenuConstants.facturationsId,
-          title: l10n.subMenuBilling,
+          title: l10n.finBillSubMenu,
           route: AppRoutesNames.facturations,
         ),
         SubMenuItem(
           id: MenuConstants.ticketPrinterId,
           title: l10n.subMenuTicketPrinter,
           route: AppRoutesNames.ticketPrinter,
+        ),
+        // Finances v2 · frais et échéances
+        SubMenuItem(
+          id: MenuConstants.finFeesId,
+          title: l10n.finFeesSubMenu,
+          route: AppRoutesNames.finFees,
         ),
       ],
     );
@@ -215,6 +222,11 @@ class MenuFactory {
           title: l10n.subMenuBoutiqueTill,
           route: AppRoutesNames.boutiqueAchats,
         ),
+        SubMenuItem(
+          id: MenuConstants.boutiqueStockId,
+          title: l10n.boutiqueStockMenu,
+          route: AppRoutesNames.boutiqueStock,
+        ),
       ],
     );
   }
@@ -251,6 +263,11 @@ class MenuFactory {
           id: MenuConstants.expenseQueueId,
           title: l10n.subMenuExpenseQueue,
           route: AppRoutesNames.expenseQueue,
+        ),
+        SubMenuItem(
+          id: MenuConstants.expenseSalariesId,
+          title: l10n.subMenuExpenseSalaries,
+          route: AppRoutesNames.expenseSalaries,
         ),
       ],
     );
@@ -360,7 +377,7 @@ class MenuFactory {
   }
 
   /// RH · Paie — posé après RH · Présences, dont il lit le Pointage clos :
-  /// le tableau de bord, la paie, les avances et prêts, les arriérés, puis le
+  /// le tableau de bord, les paiements, les dossiers, les avances et prêts, les arriérés, puis le
   /// barème.
   static MenuItem _createHrPayrollMenu(AppLocalizations l10n) {
     return MenuItem(
@@ -374,9 +391,14 @@ class MenuFactory {
           route: AppRoutesNames.hrPayrollDashboard,
         ),
         SubMenuItem(
-          id: MenuConstants.hrPayrollId,
-          title: l10n.subMenuPayroll,
-          route: AppRoutesNames.hrPayroll,
+          id: MenuConstants.hrPayrollPaymentsId,
+          title: l10n.subMenuPayrollPayments,
+          route: AppRoutesNames.hrPayrollPayments,
+        ),
+        SubMenuItem(
+          id: MenuConstants.hrPayrollRecordsId,
+          title: l10n.subMenuPayrollRecords,
+          route: AppRoutesNames.hrPayrollRecords,
         ),
         SubMenuItem(
           id: MenuConstants.hrPayrollAdvancesId,
@@ -485,6 +507,32 @@ class MenuFactory {
     );
   }
 
+  /// Menu Orga pédagogique : les programmes de l'école.
+  static MenuItem _createTeachingMenu(AppLocalizations l10n) {
+    return MenuItem(
+      id: MenuConstants.teachingMenuId,
+      title: l10n.menuTeaching,
+      icon: Icons.layers_outlined,
+      subMenus: [
+        SubMenuItem(
+          id: MenuConstants.schoolProgrammesId,
+          title: l10n.subMenuSchoolProgrammes,
+          route: AppRoutesNames.schoolProgrammes,
+        ),
+        SubMenuItem(
+          id: MenuConstants.classCoursesId,
+          title: l10n.subMenuClassCourses,
+          route: AppRoutesNames.classCourses,
+        ),
+        SubMenuItem(
+          id: MenuConstants.teacherJournalsId,
+          title: l10n.subMenuTeacherJournals,
+          route: AppRoutesNames.teacherJournals,
+        ),
+      ],
+    );
+  }
+
   /// Menu Agenda & Horaires : le calendrier scolaire, puis l'emploi du temps
   /// par classe.
   static MenuItem _createAgendaMenu(AppLocalizations l10n) {
@@ -539,6 +587,11 @@ class MenuFactory {
           id: MenuConstants.resultatsBulletinsId,
           title: l10n.bulletinsMenu,
           route: AppRoutesNames.resultatsBulletins,
+        ),
+        SubMenuItem(
+          id: MenuConstants.resultatsDocumentsId,
+          title: l10n.docMenu,
+          route: AppRoutesNames.resultatsDocuments,
         ),
       ],
     );

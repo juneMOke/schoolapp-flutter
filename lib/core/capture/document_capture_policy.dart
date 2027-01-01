@@ -31,16 +31,17 @@ class DocumentCapturePolicy {
     this.imageJpegQuality = jpegQuality,
   });
 
-  /// Les pièces du dossier du personnel : 5 Mo (`spring.servlet.multipart`,
-  /// réglé pour toute l'application depuis le logo V126), image ou PDF.
+  /// Les pièces du dossier du personnel : 10 Mo, le plafond de la route
+  /// (`DOCUMENT_TOO_LARGE`), image ou PDF. Un seul geste « Importer un
+  /// fichier » : le sélecteur propose donc aussi les images.
   static const DocumentCapturePolicy staffDocument = DocumentCapturePolicy(
-    maxMegabytes: 5,
+    maxMegabytes: 10,
     acceptedTypes: {
       DocumentMimeType.jpeg,
       DocumentMimeType.png,
       DocumentMimeType.pdf,
     },
-    fileExtensions: ['pdf'],
+    fileExtensions: ['pdf', 'jpg', 'jpeg', 'png'],
   );
 
   /// Les ressources d'un chapitre : 10 Mo (décision 3 du programme de cours),
@@ -72,6 +73,18 @@ class DocumentCapturePolicy {
     fileExtensions: ['pdf'],
     imageMaxDimension: 1600,
     imageJpegQuality: 80,
+  );
+
+  /// Pièce facultative d'une dépense (devis, facture du fournisseur).
+  static const DocumentCapturePolicy expenseAttachment = DocumentCapturePolicy(
+    maxMegabytes: 10,
+    acceptedTypes: {
+      DocumentMimeType.jpeg,
+      DocumentMimeType.png,
+      DocumentMimeType.pdf,
+    },
+    fileExtensions: ['pdf'],
+    imageMaxDimension: 1600,
   );
 
   /// Pièces jointes du dossier d'un élève (R10, Q3) : ~300 Ko par page

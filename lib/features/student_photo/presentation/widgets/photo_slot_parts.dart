@@ -14,10 +14,14 @@ class PhotoSlotEmptyCircle extends StatelessWidget {
   final VoidCallback? onTap;
   final String semanticLabel;
 
+  /// Légende sous le glyphe ; le cercle passe alors en clair.
+  final String? caption;
+
   const PhotoSlotEmptyCircle({
     super.key,
     required this.onTap,
     required this.semanticLabel,
+    this.caption,
   });
 
   @override
@@ -26,20 +30,36 @@ class PhotoSlotEmptyCircle extends StatelessWidget {
       semanticLabel: semanticLabel,
       onActivate: onTap,
       builder: (context, highlight) {
+        final caption = this.caption;
         final color = highlight.any
             ? AppColors.bleuArdoise
             : AppColors.borderStrong;
+        final ink = caption == null ? color : AppColors.bleuArdoise;
         return CustomPaint(
           painter: _DashedCirclePainter(
             color: color,
-            fill: highlight.any ? AppColors.stateHover : AppColors.surfaceAlt,
+            fill: highlight.any
+                ? AppColors.stateHover
+                : caption == null
+                ? AppColors.surfaceAlt
+                : AppColors.surface,
           ),
           child: SizedBox.square(
             dimension: AppDimensions.photoSlotCircle,
-            child: Icon(
-              Icons.photo_camera_outlined,
-              size: AppSpacing.xxl,
-              color: color,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.photo_camera_outlined,
+                  size: AppSpacing.xxl,
+                  color: ink,
+                ),
+                if (caption != null)
+                  Text(
+                    caption,
+                    style: AppTypography.labelMedium.copyWith(color: ink),
+                  ),
+              ],
             ),
           ),
         );

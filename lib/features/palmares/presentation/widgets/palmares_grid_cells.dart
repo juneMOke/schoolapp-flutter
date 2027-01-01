@@ -21,6 +21,10 @@ class PalmaresGridBox extends StatelessWidget {
   final Alignment alignment;
   final EdgeInsetsGeometry padding;
   final BorderSide? bottom;
+  final BorderSide? top;
+
+  /// Le filet vertical à droite ; sans lui, la case tient à la suivante.
+  final bool divider;
   final Widget child;
 
   const PalmaresGridBox({
@@ -32,6 +36,8 @@ class PalmaresGridBox extends StatelessWidget {
     this.alignment = Alignment.center,
     this.padding = const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
     this.bottom,
+    this.top,
+    this.divider = true,
   });
 
   static const rule = BorderSide(
@@ -56,7 +62,11 @@ class PalmaresGridBox extends StatelessWidget {
     alignment: alignment,
     decoration: BoxDecoration(
       color: color,
-      border: Border(right: rule, bottom: bottom ?? rule),
+      border: Border(
+        right: divider ? rule : BorderSide.none,
+        bottom: bottom ?? rule,
+        top: top ?? BorderSide.none,
+      ),
     ),
     child: child,
   );
@@ -65,6 +75,13 @@ class PalmaresGridBox extends StatelessWidget {
 /// L'intitulé d'une colonne : le nom en entier (deux lignes au plus) et,
 /// dessous, son maximum en gris ; « ▾ » quand la colonne classe la grille.
 class PalmaresHeaderLabel extends StatelessWidget {
+  static final titleStyle = AppTypography.labelMedium.copyWith(
+    color: AppColors.bleuProfond,
+    fontWeight: FontWeight.w600,
+    letterSpacing: 0,
+    height: 1.2,
+  );
+
   final String text;
   final String? sub;
   final bool sorted;
@@ -93,10 +110,7 @@ class PalmaresHeaderLabel extends StatelessWidget {
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           textAlign: align,
-          style: AppTypography.labelMedium.copyWith(
-            color: AppColors.bleuProfond,
-            fontWeight: FontWeight.w700,
-          ),
+          style: titleStyle,
         ),
         if (sub != null)
           Text(
@@ -115,6 +129,14 @@ class PalmaresHeaderLabel extends StatelessWidget {
 /// Le nom d'un domaine au-dessus de ses branches : petites capitales terre
 /// cuite (maquette).
 class PalmaresPartLabel extends StatelessWidget {
+  static final style = AppTypography.labelSmall.copyWith(
+    color: AppColors.terreCuiteInk,
+    fontWeight: FontWeight.w700,
+    fontSize: AppTypography.labelSmall.fontSize! - 0.5,
+    height: 1.15,
+    letterSpacing: 0.2,
+  );
+
   final String text;
 
   const PalmaresPartLabel(this.text, {super.key});
@@ -125,10 +147,7 @@ class PalmaresPartLabel extends StatelessWidget {
     maxLines: 3,
     overflow: TextOverflow.ellipsis,
     textAlign: TextAlign.center,
-    style: AppTypography.labelSmall.copyWith(
-      color: AppColors.terreCuiteInk,
-      fontWeight: FontWeight.w700,
-    ),
+    style: style,
   );
 }
 
@@ -192,10 +211,10 @@ class PalmaresStudentCell extends StatelessWidget {
           PalmaresFormat.name(eleve),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: AppTypography.labelLarge.copyWith(
-            fontWeight: FontWeight.w700,
+          style: AppTypography.finance.copyWith(
+            fontWeight: FontWeight.w600,
             color: eleve.nonClasse
-                ? AppColors.textSecondary
+                ? AppColors.textMuted
                 : AppColors.textPrimary,
           ),
         ),

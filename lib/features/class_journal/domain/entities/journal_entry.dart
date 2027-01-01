@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_fields.dart';
+import 'package:school_app_flutter/features/class_journal/domain/entities/journal_lesson.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_seance_key.dart';
 
 /// Ce qui a été fait à une séance datée : une entrée par (cours, date,
@@ -18,6 +19,9 @@ class JournalEntry extends Equatable {
 
   /// `null` : séance hors programme.
   final String? chapitreId;
+
+  /// Une leçon de [chapitreId] ; `null` : le chapitre seul.
+  final JournalLesson? lesson;
   final JournalFields fields;
   final DateTime? clientUpdatedAt;
   final RecordSyncState syncState;
@@ -31,6 +35,7 @@ class JournalEntry extends Equatable {
     required this.date,
     required this.timeSlotId,
     this.chapitreId,
+    this.lesson,
     this.fields = JournalFields.empty,
     this.clientUpdatedAt,
     this.syncState = RecordSyncState.synced,
@@ -39,8 +44,6 @@ class JournalEntry extends Equatable {
 
   JournalSeanceKey get key =>
       JournalSeanceKey(coursId: coursId, date: date, timeSlotId: timeSlotId);
-
-  bool get isFilled => fields.isFilled;
 
   /// Vidée : aucun champ ni chapitre — comme si rien n'avait été saisi.
   bool get isBlank => fields.isBlank && chapitreId == null;
@@ -54,6 +57,7 @@ class JournalEntry extends Equatable {
     date: date,
     timeSlotId: timeSlotId,
     chapitreId: chapitreId,
+    lesson: lesson,
     fields: fields,
     clientUpdatedAt: clock.toUtc(),
     syncState: RecordSyncState.pending,
@@ -66,6 +70,7 @@ class JournalEntry extends Equatable {
     date,
     timeSlotId,
     chapitreId,
+    lesson,
     fields,
     clientUpdatedAt,
     syncState,

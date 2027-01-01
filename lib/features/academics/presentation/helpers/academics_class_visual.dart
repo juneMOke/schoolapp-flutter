@@ -43,6 +43,19 @@ class ClassroomIdentity {
 
   const ClassroomIdentity({required this.level, this.section});
 
+  /// « 7A » pour « 7e CTEB A » : la tuile d'une classe. L'ordinal tombe.
+  String get tag {
+    final short = RegExp(r'^\d+').stringMatch(level) ?? level;
+    return '$short${section ?? ''}';
+  }
+
+  /// La classe dans une phrase : « 7A », ou son nom entier quand elle n'a pas
+  /// de lettre (« 7ème Année », jamais « la 7 »).
+  static String inText(String name) {
+    final identity = ClassroomIdentity.fromName(name);
+    return identity.section == null ? name : identity.tag;
+  }
+
   factory ClassroomIdentity.fromName(String name) {
     final tokens = name
         .trim()

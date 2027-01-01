@@ -1,4 +1,5 @@
 import 'package:school_app_flutter/core/constants/app_constants.dart';
+import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_cours.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_edition.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_remise_resultat.dart';
 import 'package:school_app_flutter/features/bulletins/domain/entities/bulletin_scelle.dart';
@@ -40,7 +41,8 @@ abstract final class BulletinsWire {
       scelleLe: DateTime.tryParse(_string(json['scelleLe']) ?? '')?.toLocal(),
       empreinte: _string(json['empreinte'])?.toLowerCase(),
       remisLe: _day(json['remisLe']),
-      publieLe: _instant(json['publieLe']),
+      visibleParents: json['visibleParents'] == true,
+      exAequo: json['exAequo'] == true,
       rectificatif: _int(json['rectificatif']),
       remplace: replaced == null
           ? null
@@ -81,6 +83,7 @@ abstract final class BulletinsWire {
               for (final c in _list(raw['cours']))
                 if (c is Map) ?_string(c['ligneBaremeId']),
             }.toList(),
+            cases: _list(raw['cours']).whereType<Map>().length,
           ),
     ];
     return BulletinsPreparation(
@@ -91,7 +94,27 @@ abstract final class BulletinsWire {
       examen: json['examen'] == true,
       parCours: parCours,
       parEleve: parEleve,
+      aNumeroter: json['bulletinsANumeroter'] is num
+          ? _count(json['bulletinsANumeroter'])
+          : null,
+      notesAZero: _count(json['notesAZero']),
+      examensManquants: BulletinExamenManquant.of({
+        'cours': json['examensManquants'],
+      }),
     );
+  }
+
+  /// Les cours d'un bulletin scellé, dans l'ordre du bulletin.
+  static List<BulletinCours> cours(Object? data) {
+    if (data is! List) throw const FormatException('Bulletin illisible.');
+    return [
+      for (final raw in data)
+        if (raw is Map)
+          BulletinCours(
+            libelle: _string(raw['libelle']) ?? '',
+            pourcentage: _double(raw['pourcentage']),
+          ),
+    ];
   }
 
   /// Un lot de remises ou d'annulations : une issue par ligne.

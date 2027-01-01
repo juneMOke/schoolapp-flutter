@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/offline/author_ref_dto.dart';
 import 'package:school_app_flutter/core/offline/keyset_page.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/sync/pull_json_support.dart';
 
@@ -122,6 +123,18 @@ class EnrollmentSnapshotDto {
 
   final String? updatedAt; // ISO-8601 (LWW), optionnel au contrat
 
+  /// L'instant du guichet retenu par le serveur (TDB v2, contrat §1) ;
+  /// `null` pour une inscription confirmée avant le champ.
+  final String? recordedAt;
+
+  /// « Première scolarisation » (Q9, contrat §3.1), jamais nul au contrat ;
+  /// absent (serveur d'avant le champ) : faux.
+  final bool firstSchooling;
+
+  /// L'auteur de la confirmation (contrat §2.1) ; `null` = compte inconnu
+  /// (`SYSTEM`) ou serveur d'avant le champ.
+  final AuthorRefDto? confirmedBy;
+
   const EnrollmentSnapshotDto({
     required this.id,
     required this.studentId,
@@ -150,6 +163,9 @@ class EnrollmentSnapshotDto {
     this.medicalNotes,
     this.cancellationReason,
     this.updatedAt,
+    this.recordedAt,
+    this.firstSchooling = false,
+    this.confirmedBy,
   });
 
   factory EnrollmentSnapshotDto.fromJson(Map<String, dynamic> j) =>
@@ -167,7 +183,8 @@ class EnrollmentSnapshotDto {
         firstName: j['firstName'] as String? ?? '',
         lastName: j['lastName'] as String,
         surname: (j['surname'] as String?) ?? '',
-        dateOfBirth: j['dateOfBirth'] as String,
+        // Date inconnue (avenant du 18/12) : `null` descend, rangé `''`.
+        dateOfBirth: j['dateOfBirth'] as String? ?? '',
         gender: j['gender'] as String,
         previousSchoolName: j['previousSchoolName'] as String?,
         previousAcademicYear: j['previousAcademicYear'] as String?,
@@ -189,6 +206,9 @@ class EnrollmentSnapshotDto {
         // Hors du repli sur la liste vide, comme les sections du bundle : ici
         // aussi c'est la distinction qui décide d'écrire ou de se taire.
         updatedAt: j['updatedAt'] as String?,
+        recordedAt: j['recordedAt'] as String?,
+        firstSchooling: (j['firstSchooling'] as bool?) ?? false,
+        confirmedBy: AuthorRefDto.tryParse(j['confirmedBy']),
       );
 }
 
@@ -248,7 +268,8 @@ class StudentSnapshotDto {
         lastName: j['lastName'] as String,
         surname: (j['surname'] as String?) ?? '',
         gender: j['gender'] as String,
-        dateOfBirth: j['dateOfBirth'] as String,
+        // Date inconnue (avenant du 18/12) : `null` descend, rangé `''`.
+        dateOfBirth: j['dateOfBirth'] as String? ?? '',
         birthPlace: j['birthPlace'] as String?,
         nationality: j['nationality'] as String?,
         city: j['city'] as String?,

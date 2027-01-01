@@ -5,8 +5,11 @@ import 'package:school_app_flutter/features/academic_year/presentation/bloc/acad
 import 'package:school_app_flutter/features/classes/presentation/bloc/offline/classroom_offline_bloc.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_closure_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_dashboard_cubit.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_filling_cubit.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/results_tab_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/school_closing_cubit.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/bloc/school_leaders_cubit.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_classrooms_refresh.dart';
 
 /// Portée BLoC du tableau de bord Résultats (AGENTS.md §11) : la page, la
 /// clôture, le palmarès (par classe et de l'école), l'année et les classes
@@ -25,6 +28,8 @@ class _ResultsDashboardFeatureScopeState
     extends State<ResultsDashboardFeatureScope> {
   final _getIt = GetIt.instance;
   late final ResultsDashboardCubit _dashboard = _getIt();
+  late final ResultsTabCubit _tab = _getIt();
+  late final ResultsFillingCubit _filling = _getIt();
   late final ResultsClosureCubit _closure = _getIt();
   late final SchoolClosingCubit _closing = _getIt();
   late final SchoolLeadersCubit _leaders = _getIt();
@@ -35,6 +40,8 @@ class _ResultsDashboardFeatureScopeState
   @override
   void dispose() {
     _dashboard.close();
+    _tab.close();
+    _filling.close();
     _closure.close();
     _closing.close();
     _leaders.close();
@@ -47,12 +54,14 @@ class _ResultsDashboardFeatureScopeState
   Widget build(BuildContext context) => MultiBlocProvider(
     providers: [
       BlocProvider<ResultsDashboardCubit>.value(value: _dashboard),
+      BlocProvider<ResultsTabCubit>.value(value: _tab),
+      BlocProvider<ResultsFillingCubit>.value(value: _filling),
       BlocProvider<ResultsClosureCubit>.value(value: _closure),
       BlocProvider<SchoolClosingCubit>.value(value: _closing),
       BlocProvider<SchoolLeadersCubit>.value(value: _leaders),
       BlocProvider<AcademicYearContextBloc>.value(value: _year),
       BlocProvider<ClassroomOfflineBloc>.value(value: _classrooms),
     ],
-    child: widget.child,
+    child: ResultsClassroomsRefresh(child: widget.child),
   );
 }

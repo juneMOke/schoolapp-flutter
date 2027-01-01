@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:school_app_flutter/features/expense/domain/entities/expense_recurrence.dart';
 import 'package:school_app_flutter/core/money/currency_code.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_draft.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_enums.dart';
@@ -21,6 +22,9 @@ class ExpenseFormModel {
   DateTime date;
   ExpenseFundingSource funding;
 
+  /// « Se répète », ou `null`.
+  ExpenseRecurrenceFrequency? frequency;
+
   /// L'agent a choisi la devise lui-même : un type ne la déplace plus.
   bool _currencyChosen = false;
 
@@ -32,7 +36,8 @@ class ExpenseFormModel {
       typeId = seed.typeId,
       currency = seed.currency,
       date = seed.expenseDate,
-      funding = seed.fundingSource;
+      funding = seed.fundingSource,
+      frequency = seed.recurrenceFrequency;
 
   int? get cents => AmountInput.toCents(amount.text);
 
@@ -77,6 +82,9 @@ class ExpenseFormModel {
       supplier: supplier.text,
       fundingSource: funding,
       recordedByName: recordedByName,
+      recurrenceFrequency: frequency,
+      recurrenceId: seed.recurrenceId,
+      recurrenceDueDate: seed.recurrenceDueDate,
     );
   }
 

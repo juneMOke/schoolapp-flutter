@@ -1,74 +1,168 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/motion/et_motion.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
+import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// Le titre d'une section de la liste (« À VENIR 1 », « ARCHIVES 2 ») : le
-/// libellé en capitales, le compteur, et à droite un geste facultatif.
+/// Le titre d'une section (« À venir 1 », « Archives 3 ») : le compteur, un
+/// filet qui s'efface, et « Afficher ⌄ / Masquer ⌃ » si elle se replie.
 class CalendarsSectionTitle extends StatelessWidget {
   final String title;
   final int count;
-  final Widget? trailing;
+  final bool expanded;
+
+  /// `null` : la section ne se replie pas.
+  final VoidCallback? onToggle;
 
   const CalendarsSectionTitle({
     super.key,
     required this.title,
     required this.count,
-    this.trailing,
+    this.expanded = true,
+    this.onToggle,
   });
 
-  Widget _label() => Row(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      Flexible(
-        child: Text(
-          title.toUpperCase(),
-          style: AppTypography.labelCaps.copyWith(
-            color: AppColors.textMuted,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ),
-      const SizedBox(width: AppSpacing.sm),
-      Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.xs + AppSpacing.xs / 2,
-        ),
-        decoration: BoxDecoration(
-          color: AppColors.surfaceAlt,
-          borderRadius: AppRadius.brPill,
-          border: Border.all(color: AppColors.border),
-        ),
-        child: Text(
-          '$count',
-          style: AppTypography.labelSmall.copyWith(
-            color: AppColors.textSecondary,
-            fontWeight: FontWeight.w700,
-            fontFeatures: const [FontFeature.tabularFigures()],
-          ),
-        ),
-      ),
-    ],
-  );
-
   @override
-  Widget build(BuildContext context) => ConstrainedBox(
-    constraints: const BoxConstraints(minHeight: AppDimensions.minTouchTarget),
+  Widget build(BuildContext context) =>
+      LayoutBuilder(builder: (context, box) => _row(box.maxWidth));
+
+  /// Le filet prend ce qui reste ; un très gros texte se tronque plutôt que
+  /// de déborder.
+  Widget _row(double width) => ConstrainedBox(
+    constraints: BoxConstraints(
+      minHeight: onToggle == null
+          ? AppSpacing.xxl
+          : AppDimensions.minTouchTarget,
+    ),
     child: Row(
+      spacing: AppSpacing.sm,
       children: [
-        Expanded(
-          child: Align(alignment: Alignment.centerLeft, child: _label()),
+        _capped(
+          width,
+          Semantics(
+            header: true,
+            child: Text(
+              title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTypography.agdCalStrong.copyWith(
+                color: AppColors.bleuProfond,
+              ),
+            ),
+          ),
         ),
-        ?trailing,
+        Container(
+          constraints: const BoxConstraints(
+            minWidth: AppDimensions.agdCalCount,
+            minHeight: AppDimensions.agdCalCount,
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.tight),
+          decoration: const BoxDecoration(
+            color: AppColors.agdCalCount,
+            borderRadius: AppRadius.brPill,
+          ),
+          child: Center(
+            widthFactor: 1,
+            heightFactor: 1,
+            child: Text(
+              '$count',
+              style: AppTypography.labelSmall.copyWith(
+                color: AppColors.bleuArdoise,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ),
+        const Expanded(
+          child: SizedBox(
+            height: 1,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    AppColors.agdCalSectionRule,
+                    AppColors.agdCalSectionRuleEnd,
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        if (onToggle case final toggle?)
+          _capped(
+            width,
+            _Toggle(title: title, expanded: expanded, onPressed: toggle),
+          ),
       ],
     ),
   );
+
+  Widget _capped(double width, Widget child) => ConstrainedBox(
+    constraints: BoxConstraints(
+      maxWidth: width * AppDimensions.agdCalSectionPart,
+    ),
+    child: child,
+  );
 }
 
-/// La grille des cartes : autant de colonnes de 280 dp au moins que la
-/// largeur en tient (maquette `repeat(auto-fill, minmax(280px, 1fr))`).
+class _Toggle extends StatelessWidget {
+  final String title;
+  final bool expanded;
+  final VoidCallback onPressed;
+
+  const _Toggle({
+    required this.title,
+    required this.expanded,
+    required this.onPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Semantics(
+      expanded: expanded,
+      hint: title,
+      child: TextButton(
+        onPressed: onPressed,
+        style: TextButton.styleFrom(
+          foregroundColor: AppColors.bleuArdoise,
+          minimumSize: const Size(0, AppDimensions.minTouchTarget),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+          textStyle: AppTypography.agdCalStrong,
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: AppSpacing.xs,
+          children: [
+            Flexible(
+              child: Text(
+                expanded ? l10n.schoolCalendarHide : l10n.schoolCalendarShow,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            AnimatedRotation(
+              turns: expanded ? 0.5 : 0,
+              duration: etDuration(context, AppMotion.chevronTurn),
+              curve: AppMotion.outCurve,
+              child: const Icon(
+                Icons.expand_more_rounded,
+                size: AppDimensions.detailMiniIconSize,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// La grille des cartes : autant de colonnes de 300 dp au moins que la
+/// largeur en tient.
 class CalendarsGrid extends StatelessWidget {
   final List<Widget> children;
 
@@ -79,8 +173,7 @@ class CalendarsGrid extends StatelessWidget {
     builder: (context, constraints) {
       const gap = AppSpacing.md;
       final columns =
-          ((constraints.maxWidth + gap) /
-                  (AppDimensions.calendarCardMinWidth + gap))
+          ((constraints.maxWidth + gap) / (AppDimensions.agdCalCardMin + gap))
               .floor()
               .clamp(1, 1 << 10);
       final width = (constraints.maxWidth - (columns - 1) * gap) / columns;
@@ -92,39 +185,5 @@ class CalendarsGrid extends StatelessWidget {
         ],
       );
     },
-  );
-}
-
-/// « Afficher ⌄ » / « Masquer ⌃ » au bout du titre des archives.
-class CalendarsSectionToggle extends StatelessWidget {
-  final bool expanded;
-  final String showLabel;
-  final String hideLabel;
-  final VoidCallback onPressed;
-
-  const CalendarsSectionToggle({
-    super.key,
-    required this.expanded,
-    required this.showLabel,
-    required this.hideLabel,
-    required this.onPressed,
-  });
-
-  @override
-  Widget build(BuildContext context) => TextButton.icon(
-    onPressed: onPressed,
-    iconAlignment: IconAlignment.end,
-    icon: Icon(
-      expanded ? Icons.expand_less_rounded : Icons.expand_more_rounded,
-      size: AppDimensions.detailMiniIconSize,
-    ),
-    label: Text(expanded ? hideLabel : showLabel),
-    style: TextButton.styleFrom(
-      foregroundColor: AppColors.bleuArdoise,
-      minimumSize: const Size(0, AppDimensions.minTouchTarget),
-      textStyle: AppTypography.labelMedium.copyWith(
-        fontWeight: FontWeight.w600,
-      ),
-    ),
   );
 }

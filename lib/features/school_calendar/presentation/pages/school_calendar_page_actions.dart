@@ -1,18 +1,16 @@
-import 'package:school_app_flutter/features/school_calendar/domain/entities/school_calendar.dart';
-import 'package:school_app_flutter/features/school_calendar/presentation/widgets/overlays/publish_calendar_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/dialogs/eteelo_adaptive_sheet.dart';
-import 'package:school_app_flutter/core/components/dialogs/eteelo_form_dialog.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/widgets/app_confirmation_dialog.dart';
 import 'package:school_app_flutter/core/widgets/app_snack_bar.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_element.dart';
-import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
+import 'package:school_app_flutter/features/school_calendar/domain/services/calendar_days.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/school_calendar_cubit.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/helpers/calendar_labels.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/helpers/calendar_rights.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/pages/calendar_announcement.dart';
+import 'package:school_app_flutter/features/school_calendar/presentation/pages/calendar_single_gesture.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/pages/school_calendar_replace_actions.dart';
-import 'package:school_app_flutter/features/school_calendar/presentation/widgets/overlays/calendar_online_dialogs.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/overlays/element_detail_sheet.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/overlays/event_form_dialog.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -53,6 +51,9 @@ class SchoolCalendarPageActions {
     );
     if (!context.mounted || choice == null) return;
     switch (choice) {
+      case ElementDetailChoice.showInCalendar:
+        // Offert depuis la liste seulement.
+        break;
       case ElementDetailChoice.edit:
         await edit(element: element);
       case ElementDetailChoice.delete:
@@ -74,7 +75,10 @@ class SchoolCalendarPageActions {
   }
 
   /// O2, vide (à la date du jour touché) ou pré-rempli.
-  Future<void> edit({CalendarElement? element, DateTime? day}) async {
+  Future<void> edit({CalendarElement? element, DateTime? day}) =>
+      CalendarSingleGesture.run(cubit, () => _edit(element, day));
+
+  Future<void> _edit(CalendarElement? element, DateTime? day) async {
     final state = cubit.state;
     final calendar = state.calendar;
     if (calendar == null) return;
@@ -93,7 +97,10 @@ class SchoolCalendarPageActions {
         newId: cubit.newEventId(),
         yearLabel: calendar.yearLabel,
         initial: initial,
-        initialDay: day,
+        // Le premier mois commence avant la rentrée, le dernier finit après.
+        initialDay: day == null
+            ? null
+            : CalendarDays.clamp(day, calendar.startDate, calendar.endDate),
         natures: rights.writableNatures,
         scopes: state.scopes,
         yearStart: calendar.startDate,
@@ -105,32 +112,39 @@ class SchoolCalendarPageActions {
       ),
     );
     if (!context.mounted || saved == null) return;
-    final result = await cubit.saveEvent(saved);
+    final result = await cubit.saveEvent(saved, calendarId: calendar.id);
     if (!context.mounted) return;
     result.fold(
       (f) => AppSnackBar.showError(context, CalendarLabels.failure(_l10n, f)),
-      (_) => AppSnackBar.showSuccess(
-        context,
+      (_) => changed(
         element == null
             ? _l10n.schoolCalendarSnackAdded(
-                CalendarLabels.dates(context, saved),
+                CalendarLabels.dates(context, saved, year: true),
               )
             : _l10n.schoolCalendarSnackEdited,
+        calendar: calendar,
+        told: [saved],
+        saved: saved,
+        before: element,
       ),
     );
   }
 
   /// O6, puis la suppression (CAL-R12).
   Future<void> delete(CalendarElement element) async {
-    final year = cubit.state.calendar?.yearLabel ?? '';
+    final calendar = cubit.state.calendar;
+    if (calendar == null) return;
     final confirmed = await showAppConfirmationDialog(
       context: context,
       title: _l10n.schoolCalendarDeleteTitle,
-      message: _l10n.schoolCalendarDeleteBody(
-        element.title,
-        CalendarLabels.dates(context, element),
-        year,
-      ),
+      message: [
+        _l10n.agdYearDeleteBody(
+          element.title,
+          CalendarLabels.dates(context, element, year: true),
+          calendar.yearLabel,
+        ),
+        if (calendar.isPublished) _l10n.agdYearDeletePublished,
+      ].join(' '),
       confirmLabel: _l10n.schoolCalendarDelete,
       cancelLabel: _l10n.schoolCalendarFormCancel,
       isDestructive: true,
@@ -138,124 +152,14 @@ class SchoolCalendarPageActions {
     if (!context.mounted || !confirmed) return;
     final result = await cubit.deleteEvent(element);
     if (!context.mounted) return;
+    final removed = [element];
     result.fold(
       (f) => AppSnackBar.showError(context, CalendarLabels.failure(_l10n, f)),
-      (_) => AppSnackBar.showSuccess(context, _l10n.schoolCalendarSnackDeleted),
-    );
-  }
-
-  /// O4 : les années libres viennent du serveur (A5).
-  Future<void> create() async {
-    final years = await cubit.creatableYears();
-    if (!context.mounted) return;
-    final list = years.fold((f) {
-      AppSnackBar.showError(context, CalendarLabels.failure(_l10n, f));
-      return null;
-    }, (y) => y);
-    if (list == null) return;
-    final year = await EteeloFormDialog.show<String>(
-      context,
-      NewCalendarDialog(years: list),
-    );
-    if (!context.mounted || year == null) return;
-    final result = await cubit.create(year);
-    if (!context.mounted) return;
-    result.fold(
-      (f) => AppSnackBar.showError(context, CalendarLabels.failure(_l10n, f)),
-      (c) => AppSnackBar.showSuccess(
-        context,
-        _l10n.schoolCalendarSnackCreated(c.yearLabel),
-      ),
-    );
-  }
-
-  /// O3 : vers l'année suivante — du calendrier ouvert, ou de la carte
-  /// [source] de la liste (menu « ⋮ »).
-  Future<void> duplicate({SchoolCalendar? source}) async {
-    final state = cubit.state;
-    final calendar = source ?? state.calendar;
-    final target = calendar?.nextYearLabel;
-    if (calendar == null || target == null) return;
-    final events = source == null
-        ? state.events
-        : (state.libraryEvents[source.id] ?? const []);
-    // Le cadre de l'année visée, pour dire s'il est intégré ou attendu ;
-    // inconnu si la question échoue (la duplication reste possible).
-    final years = await cubit.creatableYears();
-    if (!context.mounted) return;
-    final framework = years.fold(
-      (_) => null,
-      (list) => [
-        for (final y in list)
-          if (y.yearLabel == target) y.framework,
-      ].firstOrNull,
-    );
-    final natures = await EteeloFormDialog.show<List<CalendarNature>>(
-      context,
-      DuplicateCalendarDialog(
-        sourceYear: calendar.yearLabel,
-        targetYear: target,
-        targetFramework: framework,
-        sourceInForce: state.phaseOf(calendar) == CalendarPhase.inForce,
-        eventCount: events
-            .where(
-              (r) => DuplicateCalendarDialog.eventNatures.contains(
-                r.element.nature,
-              ),
-            )
-            .length,
-        windowCount: events
-            .where((r) => r.element.nature == CalendarNature.assessment)
-            .length,
-      ),
-    );
-    if (!context.mounted || natures == null || natures.isEmpty) return;
-    final result = await cubit.duplicate(natures, source: source);
-    if (!context.mounted) return;
-    result.fold(
-      (f) => AppSnackBar.showError(context, CalendarLabels.failure(_l10n, f)),
-      (c) => AppSnackBar.showSuccess(
-        context,
-        _l10n.schoolCalendarSnackCreated(c.yearLabel),
-      ),
-    );
-  }
-
-  /// O5 : un seul envoi, même sur un double appui (le dialogue se ferme).
-  Future<void> publish({required bool online, SchoolCalendar? source}) async {
-    final state = cubit.state;
-    final calendar = source ?? state.calendar;
-    if (calendar == null) return;
-    final summary = state.summaryOf(calendar);
-    final all = summary.elements;
-    final current = state.inForce;
-    final ok = await PublishCalendarDialog.show(
-      context,
-      PublishCalendarDialog(
-        relay: current == null || current.id == calendar.id
-            ? null
-            : (
-                current: current.yearLabel,
-                end: CalendarLabels.day(context, current.endDate),
-                start: CalendarLabels.day(context, calendar.startDate),
-              ),
-        year: calendar.yearLabel,
-        total: all.length,
-        schoolCount: all.where((e) => !e.isNational).length,
-        toVerify: summary.toVerifyCount,
-        hasFramework: calendar.hasFramework,
-        online: online,
-        pending: summary.pendingCount > 0,
-      ),
-    );
-    if (!context.mounted || !ok) return;
-    final result = await cubit.publish(source: source);
-    if (!context.mounted) return;
-    result.fold(
-      (f) => AppSnackBar.showError(context, CalendarLabels.failure(_l10n, f)),
-      (c) => AppSnackBar.showSuccess(
-        context,
-        _l10n.schoolCalendarSnackPublished(c.yearLabel),
+      (_) => changed(
+        _l10n.schoolCalendarSnackDeleted,
+        calendar: calendar,
+        told: removed,
+        removed: removed,
       ),
     );
   }

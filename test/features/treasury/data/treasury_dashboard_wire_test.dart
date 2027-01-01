@@ -97,4 +97,41 @@ void main() {
     expect(series.points.single.balanceInCents, isNull);
     expect(series.points.single.start, DateTime.utc(2026, 10, 25, 23));
   });
+
+  test('le bandeau : courbe à part, jours passés non clôturés, dimanche', () {
+    Map<String, Object?> body({bool full = true}) => {
+      'businessDate': '2026-10-26',
+      'academicYear': {
+        'id': 'ay-1',
+        'name': '2026-2027',
+        'startDate': '2026-09-01',
+        'endDate': '2027-07-02',
+      },
+      'registers': [
+        {
+          'register': _register,
+          'balanceInCents': 481900,
+          'deltaTodayInCents': 0,
+          'last8Days': const [],
+          'todayClosure': null,
+          if (full)
+            'recentDays': [
+              {'day': '2026-10-24', 'balanceInCents': 493300, 'closed': true},
+              {'day': '2026-10-26', 'balanceInCents': 481900, 'closed': false},
+            ],
+        },
+      ],
+      if (full) 'unclosedPastDays': 3,
+      if (full) 'closableToday': false,
+    };
+    final overview = TreasuryWire.overviewFromJson(body());
+    expect(overview.unclosedPastDays, 3);
+    expect(overview.closableToday, isFalse);
+    expect(overview.registers.single.recentDays, hasLength(2));
+
+    // Un serveur d'avant : rien n'est deviné.
+    final old = TreasuryWire.overviewFromJson(body(full: false));
+    expect(old.unclosedPastDays, isNull);
+    expect(old.closableToday, isNull);
+  });
 }

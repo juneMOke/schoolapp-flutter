@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
-import 'package:school_app_flutter/core/components/cards/eteelo_panel_card.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
+import 'package:school_app_flutter/core/components/documents/reader/reader_button.dart';
+import 'package:school_app_flutter/core/components/motion/et_feedback.dart';
+import 'package:school_app_flutter/core/components/motion/et_motion.dart';
+import 'package:school_app_flutter/core/components/skeletons/eteelo_skeleton.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/features/finance/fees_v2/presentation/widgets/fin_fees_panel.dart';
+import 'package:school_app_flutter/features/finance/presentation/widgets/ticket_printer/ticket_printer_notice.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
 import 'package:school_app_flutter/features/finance/receipt_book/domain/receipt_book_refusal.dart';
@@ -37,40 +40,44 @@ class _TabletEnrollmentSectionState extends State<TabletEnrollmentSection> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return EteeloPanelCard(
+    return FinFeesPanel(
+      icon: Icons.receipt_long_outlined,
       title: l10n.tabletEnrollmentTitle,
+      subtitle: l10n.finPrinterBookPanelHint,
       child: BlocBuilder<TabletEnrollmentCubit, TabletEnrollmentState>(
         builder: (context, state) {
-          if (state.loading) return const SizedBox.shrink();
+          if (state.loading) {
+            return const EteeloSkeletonBox(
+              height: AppDimensions.minTouchTarget,
+            );
+          }
           final enrolled = state.enrollment;
           if (enrolled != null && !enrolled.isRevoked) {
-            return Text(
+            return TicketPrinterNotice(
               key: const ValueKey('tablet-enrolled'),
-              l10n.tabletEnrollmentDone(enrolled.code, enrolled.label),
-              style: AppTypography.bodyMedium.copyWith(
-                color: AppColors.textPrimary,
-              ),
+              tone: EtTone.ok,
+              icon: Icons.verified_outlined,
+              text: l10n.tabletEnrollmentDone(enrolled.code, enrolled.label),
             );
           }
           final revokedAt = enrolled?.revokedAt;
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
+              TicketPrinterNotice(
                 key: revokedAt == null
                     ? null
                     : const ValueKey('tablet-revoked'),
-                revokedAt == null
+                tone: revokedAt == null ? EtTone.info : EtTone.danger,
+                icon: revokedAt == null
+                    ? Icons.info_outline_rounded
+                    : Icons.block_rounded,
+                text: revokedAt == null
                     ? l10n.tabletEnrollmentNotYet
                     : l10n.tabletEnrollmentRevoked(
                         enrolled!.code,
                         revokedAt.toLocal(),
                       ),
-                style: AppTypography.bodySmall.copyWith(
-                  color: revokedAt == null
-                      ? AppColors.textSecondary
-                      : AppColors.error,
-                ),
               ),
               PermissionGate.access(
                 kDeviceEnrollAccess,
@@ -108,36 +115,48 @@ class _TabletEnrollmentSectionState extends State<TabletEnrollmentSection> {
         label: l10n.tabletEnrollmentLabel,
         placeholder: l10n.tabletEnrollmentLabelHint,
         enabled: !state.submitting,
+        textInputAction: TextInputAction.done,
+        onSubmitted: (_) => _submit(state, fresh),
       ),
       if (state.failure case final failure?) ...[
         const SizedBox(height: AppSpacing.sm),
-        Text(
-          key: const ValueKey('tablet-enrollment-failure'),
-          tabletEnrollmentFailureMessage(l10n, failure),
-          style: AppTypography.bodySmall.copyWith(color: AppColors.error),
+        EtShake(
+          attempt: 0,
+          child: TicketPrinterNotice(
+            key: const ValueKey('tablet-enrollment-failure'),
+            tone: EtTone.danger,
+            icon: Icons.error_outline_rounded,
+            text: tabletEnrollmentFailureMessage(l10n, failure),
+          ),
         ),
       ],
       const SizedBox(height: AppSpacing.md),
       Align(
         alignment: AlignmentDirectional.centerStart,
-        child: EteeloButton.primary(
-          label: fresh
-              ? l10n.tabletEnrollmentReenrollAction
-              : l10n.tabletEnrollmentAction,
-          icon: Icons.verified_user_outlined,
-          onPressed: state.submitting
-              ? null
-              : () {
-                  final cubit = context.read<TabletEnrollmentCubit>();
-                  fresh
-                      ? cubit.reenroll(_label.text)
-                      : cubit.enroll(_label.text);
-                },
-          fullWidth: false,
+        // Sans nom de caisse, il n'y a rien à enregistrer.
+        child: ValueListenableBuilder(
+          valueListenable: _label,
+          builder: (context, value, _) => ReaderButton(
+            label: fresh
+                ? l10n.tabletEnrollmentReenrollAction
+                : l10n.tabletEnrollmentAction,
+            icon: Icons.verified_user_outlined,
+            tone: ReaderButtonTone.primary,
+            busy: state.submitting,
+            onPressed: state.submitting || value.text.trim().isEmpty
+                ? null
+                : () => _submit(state, fresh),
+          ),
         ),
       ),
     ],
   );
+
+  void _submit(TabletEnrollmentState state, bool fresh) {
+    if (state.submitting) return;
+    final cubit = context.read<TabletEnrollmentCubit>();
+    fresh ? cubit.reenroll(_label.text) : cubit.enroll(_label.text);
+  }
 }
 
 /// Le refus, dans la langue de l'écran.

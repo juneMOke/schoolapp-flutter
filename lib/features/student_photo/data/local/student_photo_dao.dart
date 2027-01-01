@@ -58,6 +58,7 @@ class StudentPhotoDao {
           'thumbnail_sha256': state.thumbnailSha256,
           'taken_at': state.takenAt,
           'server_updated_at': state.serverUpdatedAt,
+          ...state.authorColumns,
           'updated_at': nowMs,
         },
         where: 'student_id = ?',

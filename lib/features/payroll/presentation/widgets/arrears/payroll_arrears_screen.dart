@@ -1,51 +1,35 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/core/components/results/results_filter_chip.dart';
+import 'package:school_app_flutter/core/components/skeletons/eteelo_list_skeleton.dart';
+import 'package:school_app_flutter/core/components/status/eteelo_notice.dart';
 import 'package:school_app_flutter/core/layout/page_content_width.dart';
 import 'package:school_app_flutter/core/navigation/location_params_sync.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/core/widgets/app_page_background.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_empty_result.dart';
-import 'package:school_app_flutter/core/components/skeletons/eteelo_list_skeleton.dart';
-import 'package:school_app_flutter/features/payroll/domain/entities/payroll_arrear.dart';
-import 'package:school_app_flutter/features/payroll/domain/services/payroll_arrears.dart';
-import 'package:school_app_flutter/features/payroll/presentation/bloc/payroll_cubit.dart';
+import 'package:school_app_flutter/features/payroll/domain/services/payments/payroll_debt_register.dart';
+import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_payment_use_cases.dart';
 import 'package:school_app_flutter/features/payroll/presentation/bloc/payroll_state.dart';
-import 'package:school_app_flutter/features/payroll/presentation/helpers/payroll_labels.dart';
 import 'package:school_app_flutter/features/payroll/presentation/widgets/arrears/payroll_arrears_actions.dart';
+import 'package:school_app_flutter/features/payroll/presentation/widgets/arrears/payroll_arrears_alert.dart';
+import 'package:school_app_flutter/features/payroll/presentation/widgets/arrears/payroll_arrears_hero.dart';
+import 'package:school_app_flutter/features/payroll/presentation/widgets/arrears/payroll_arrears_query.dart';
 import 'package:school_app_flutter/features/payroll/presentation/widgets/arrears/payroll_arrears_table.dart';
-import 'package:school_app_flutter/features/payroll/presentation/widgets/arrears/payroll_arrears_tiles.dart';
-import 'package:school_app_flutter/features/payroll/presentation/widgets/common/payroll_choice_chips.dart';
-import 'package:school_app_flutter/features/payroll/presentation/widgets/payroll_notices.dart';
-import 'package:school_app_flutter/features/staff/domain/services/staff_member_search.dart';
+import 'package:school_app_flutter/features/payroll/presentation/widgets/manual_arrears/payroll_manual_arrears_card.dart';
+import 'package:school_app_flutter/features/payroll/presentation/widgets/v2/payroll_accounts_host.dart';
+import 'package:school_app_flutter/features/payroll/presentation/widgets/v2/payroll_filter_bar.dart';
 import 'package:school_app_flutter/features/staff/presentation/widgets/states/staff_results_error_state.dart';
-import 'package:school_app_flutter/features/staff/presentation/widgets/filters/staff_search_toolbar.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
+import 'package:school_app_flutter/router/app_routes_names.dart';
 
-/// Les puces du registre ; la valeur du fil est celle de l'adresse.
-enum PayrollArrearsFilter {
-  all(null),
-  deferred('differes'),
-  unpaid('impayes'),
-  prioritized('priorite');
-
-  const PayrollArrearsFilter(this.wire);
-  final String? wire;
-
-  static PayrollArrearsFilter fromWire(String? value) =>
-      values.firstWhere((filter) => filter.wire == value, orElse: () => all);
-
-  bool keeps(PayrollArrearsAgent agent) => switch (this) {
-    all => true,
-    deferred => agent.origins.contains(PayrollArrearOrigin.deferred),
-    unpaid => agent.origins.any((o) => o != PayrollArrearOrigin.deferred),
-    prioritized => agent.prioritized,
-  };
-}
-
-/// RH · Paie ▸ Arriérés : tout ce que l'école doit encore à ses agents sur
-/// des paies validées, chaque montant rattaché à son mois d'origine. Lecture
-/// 100 % locale ; un versement d'arriérés est un versement ordinaire.
+/// RH · Paie ▸ Arriérés (v2) : ce que l'école doit encore à ses agents, chaque
+/// montant rattaché à son mois d'origine. Lecture 100 % locale ; rien ne se
+/// verse ici.
 class PayrollArrearsScreen extends StatefulWidget {
   const PayrollArrearsScreen({super.key});
 
@@ -54,113 +38,191 @@ class PayrollArrearsScreen extends StatefulWidget {
 }
 
 class _PayrollArrearsScreenState extends State<PayrollArrearsScreen> {
-  PayrollArrearsFilter _filter = PayrollArrearsFilter.all;
-  String _search = '';
+  PayrollArrearsQuery _query = const PayrollArrearsQuery();
 
-  static const String _filterKey = 'filtre';
+  void _ask(PayrollArrearsQuery query) => setState(() => _query = query);
 
   @override
   Widget build(BuildContext context) => AppPageBackground(
     width: PageContentWidth.wide,
     child: LocationParamsSync(
-      current: {_filterKey: _filter.wire},
-      onLocation: (values) => setState(
-        () => _filter = PayrollArrearsFilter.fromWire(values[_filterKey]),
-      ),
-      child: BlocConsumer<PayrollCubit, PayrollState>(
-        listenWhen: (previous, current) =>
-            current.notice != null && previous.notice != current.notice,
-        listener: (context, state) => showPayrollNotice(
-          context,
-          state.notice!,
-          monthLabel: PayrollLabels.month(context, state.month),
+      current: {
+        AppRoutesNames.hrPayrollFilterParam: _query.filter.wire,
+        AppRoutesNames.hrPayrollAgentParam: _query.staffMemberId,
+      },
+      onLocation: (values) => _ask(
+        _query.copyWith(
+          filter: PayrollArrearsFilter.fromWire(
+            values[AppRoutesNames.hrPayrollFilterParam],
+          ),
+          staffMemberId: () => values[AppRoutesNames.hrPayrollAgentParam],
         ),
-        buildWhen: (previous, current) =>
-            previous.load != current.load ||
-            previous.snapshot != current.snapshot,
-        builder: _body,
+      ),
+      child: LayoutBuilder(
+        builder: (context, box) => PayrollAccountsHost(
+          loading: (context) =>
+              _framed(box.maxWidth, const EteeloListSkeleton(rowCount: 8)),
+          failed: (context, failure) => _framed(
+            box.maxWidth,
+            StaffResultsErrorState(
+              failure: failure,
+              onRetry: () => unawaited(PayrollAccountsHost.reload(context)),
+            ),
+          ),
+          builder: (context, state, payments) =>
+              _ready(context, state, payments, box.maxWidth),
+        ),
       ),
     ),
   );
 
-  Widget _body(BuildContext context, PayrollState state) {
-    final l10n = AppLocalizations.of(context)!;
-    final cubit = context.read<PayrollCubit>();
-    switch (state.load) {
-      case PayrollLoad.failure:
-        return StaffResultsErrorState(
-          failure: state.failure,
-          onRetry: cubit.load,
-        );
-      case PayrollLoad.loading:
-        return const EteeloListSkeleton(rowCount: 8);
-      case PayrollLoad.ready:
-        break;
-    }
-    final currentMonth = state.today.substring(0, 7);
-    final all = PayrollArrears.of(state.snapshot, currentMonth: currentMonth);
-    final needle = _search.trim();
-    bool matches(PayrollArrearsAgent agent) {
-      if (needle.isEmpty) return true;
-      final member = state.snapshot.member(agent.staffMemberId);
-      return member != null && StaffMemberSearch.matches(member, needle);
-    }
+  Widget _framed(double width, Widget child) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    spacing: AppSpacing.lg,
+    children: [
+      PayrollArrearsHero(width: width),
+      child,
+    ],
+  );
 
-    final visible = [
-      for (final agent in all)
-        if (_filter.keeps(agent) && matches(agent)) agent,
-    ];
+  Widget _ready(
+    BuildContext context,
+    PayrollState state,
+    PayrollPaymentContext payments,
+    double width,
+  ) {
+    final l10n = AppLocalizations.of(context)!;
+    final register = PayrollDebtRegister.of(
+      payments.ledger,
+      currentMonth: state.currentMonth,
+    );
+    final canWrite = payments.rights.canWrite;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppSpacing.lg,
       children: [
-        PayrollArrearsTiles(agents: all, currentMonth: currentMonth),
-        const SizedBox(height: AppSpacing.lg),
-        StaffSearchToolbar(
-          text: _search,
-          label: l10n.payrollSearchHint,
-          placeholder: l10n.payrollSearchHint,
-          onTextChanged: (text) => setState(() => _search = text),
+        PayrollArrearsHero(
+          width: width,
+          register: register,
+          filter: _query.filter,
+          canCreate: canWrite || payments.rights.canDeclare,
+          onFilter: (filter) => _ask(_query.copyWith(filter: filter)),
         ),
-        const SizedBox(height: AppSpacing.sm),
-        PayrollChoiceChips<PayrollArrearsFilter>(
-          values: PayrollArrearsFilter.values,
-          selected: _filter,
-          label: (filter) => switch (filter) {
-            PayrollArrearsFilter.all => l10n.payrollFilterAll,
-            PayrollArrearsFilter.deferred => l10n.payrollArrearsFilterDeferred,
-            PayrollArrearsFilter.unpaid => l10n.payrollArrearsFilterUnpaid,
-            PayrollArrearsFilter.prioritized =>
-              l10n.payrollArrearsFilterPriority,
-          },
-          onSelected: (filter) => setState(() => _filter = filter),
-        ),
-        const SizedBox(height: AppSpacing.md),
-        if (all.isEmpty)
+        if (!state.snapshot.hasEverSynced)
+          EteeloNotice.warning(l10n.payrollNotYetSynced),
+        if (register.isEmpty)
           EteeloEmptyResult(
             label: l10n.payrollArrearsEmpty,
+            description: l10n.payrollDebtEmptyHint,
             medallionIcon: Icons.task_alt,
+            fullWidthCard: true,
           )
-        else if (visible.isEmpty)
-          EteeloEmptyResult(
-            label: l10n.payrollEmptyFilter,
-            medallionIcon: Icons.filter_alt_off_outlined,
-            primaryAction: EteeloButton.secondary(
-              label: l10n.payrollShowAll,
-              onPressed: () => setState(() {
-                _filter = PayrollArrearsFilter.all;
-                _search = '';
-              }),
-              fullWidth: false,
-            ),
-          )
-        else
-          PayrollArrearsTable(
-            snapshot: state.snapshot,
-            agents: visible,
-            currentMonth: currentMonth,
-            onOpen: (agent) =>
-                PayrollArrearsActions(context).open(agent, currentMonth),
+        else ...[
+          PayrollArrearsAlert(register: register, canPay: canWrite),
+          _filters(l10n, state, register),
+          _list(context, l10n, state, payments, register),
+        ],
+        PayrollManualArrearsCard(payments: payments),
+      ],
+    );
+  }
+
+  Widget _filters(
+    AppLocalizations l10n,
+    PayrollState state,
+    PayrollDebtRegister register,
+  ) {
+    final agent = _query.staffMemberId;
+    return PayrollFilterBar<PayrollArrearsFilter>(
+      filterLabel: l10n.payrollDebtFilter,
+      selected: _query.filter,
+      onSelected: (filter) => _ask(_query.copyWith(filter: filter)),
+      text: _query.text,
+      onText: (text) => _ask(_query.copyWith(text: text)),
+      options: [
+        for (final (filter, label, dot) in [
+          (PayrollArrearsFilter.all, l10n.payrollFilterAll, null),
+          (
+            PayrollArrearsFilter.deferred,
+            l10n.payrollDebtFilterDeferred,
+            AppColors.gestureWarn,
           ),
+          (
+            PayrollArrearsFilter.unpaid,
+            l10n.payrollArrearsFilterUnpaid,
+            AppColors.error,
+          ),
+          (
+            PayrollArrearsFilter.prioritized,
+            l10n.payrollArrearsFilterPriority,
+            AppColors.terreCuite,
+          ),
+          (
+            PayrollArrearsFilter.manual,
+            l10n.payrollDebtManual,
+            AppColors.finDashMm,
+          ),
+        ])
+          (
+            value: filter,
+            label: label,
+            dot: dot,
+            count: register.debtors.where(filter.keeps).length,
+          ),
+      ],
+      chips: [
+        if (agent != null)
+          ResultsFilterChip(
+            label: state.snapshot.member(agent)?.fullName ?? agent,
+            clearLabel: l10n.hrDashClearChip,
+            onClear: () => _ask(_query.copyWith(staffMemberId: () => null)),
+          ),
+      ],
+    );
+  }
+
+  Widget _list(
+    BuildContext context,
+    AppLocalizations l10n,
+    PayrollState state,
+    PayrollPaymentContext payments,
+    PayrollDebtRegister register,
+  ) {
+    final debtors = _query.apply(register.debtors, state.snapshot);
+    if (debtors.isEmpty) {
+      return EteeloEmptyResult(
+        label: l10n.payrollDebtNoMatch,
+        medallionIcon: Icons.search_rounded,
+        fullWidthCard: true,
+        primaryAction: EteeloButton.secondary(
+          label: l10n.payrollShowAll,
+          onPressed: () => _ask(const PayrollArrearsQuery()),
+          fullWidth: false,
+        ),
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppSpacing.sm,
+      children: [
+        PayrollArrearsTable(
+          register: register,
+          debtors: debtors,
+          question: _query,
+          canPay: payments.rights.canWrite,
+          // Le détail montre toutes les dettes de l'agent, filtre ou pas.
+          onOpen: (debtor) => PayrollArrearsActions(
+            context,
+            payments,
+          ).open(register.debtor(debtor.staffMemberId) ?? debtor),
+          onPay: (debtor) =>
+              PayrollArrearsActions.pay(context, debtor.staffMemberId),
+        ),
+        Text(
+          l10n.payrollDebtFootnote,
+          textAlign: TextAlign.end,
+          style: AppTypography.bodySmall.copyWith(color: AppColors.textMutedAa),
+        ),
       ],
     );
   }

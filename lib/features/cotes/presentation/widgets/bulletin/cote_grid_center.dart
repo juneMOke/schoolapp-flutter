@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_classe.dart';
 import 'package:school_app_flutter/features/cotes/domain/entities/cote_scope.dart';
 import 'package:school_app_flutter/features/cotes/domain/services/cote_calculator.dart';
 import 'package:school_app_flutter/features/cotes/domain/services/cote_input.dart';
 import 'package:school_app_flutter/features/cotes/presentation/bloc/cote_saisie_state.dart';
-import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_grid_columns.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_grid_layout.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_grid.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_grid_cells.dart';
@@ -25,6 +23,7 @@ class CoteGridCenter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final heights = grid.heights;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -32,52 +31,58 @@ class CoteGridCenter extends StatelessWidget {
         SizedBox(height: grid.rowsTop),
         for (final row in grid.rows)
           coteRowReveal(row, switch (row) {
-            final CoteRubriqueRow r => CoteRubriqueStrip(row: r, grid: grid),
-            final CoteCourseRow r => CoteCourseCells(row: r, grid: grid),
-            final CoteSubtotalRow r => CoteSubtotalStrip(
+            final CoteRubriqueRow r => CoteRubriqueStrip(
               row: r,
               grid: grid,
-              child: _SubtotalCells(row: r, grid: grid),
+              child: r.showsSum ? _bandSums(r) : null,
             ),
+            final CoteCourseRow r => CoteCourseCells(row: r, grid: grid),
           }),
-        _cells(
+        Container(
           height: heights.maxima,
-          background: AppColors.coteMaxSurface,
-          text: (column) => column.isMax
-              ? '${_calculator.columnMax(grid.cours, column.source)}'
-              : '',
-          style: coteMaximaStyle(),
+          color: AppColors.blancCasse,
+          child: _figures(
+            text: (column) => '${_calculator.columnMax(grid.cours, column)}',
+            style: coteFigureStyle(
+              AppColors.textMutedAa,
+              weight: FontWeight.w500,
+            ),
+            edge: (column) => coteColumnEdge(column, grid),
+          ),
         ),
         CoteStudentBuilder(
           studentId: grid.studentId,
-          builder: (context, state) => _cells(
+          builder: (context, state) => _dark(
             height: heights.total,
             background: AppColors.bleuProfond,
-            text: (column) => column.isMax
-                ? ''
-                : formatCentis(_sum(state, grid.cours, column.source)),
+            text: (column) => formatCentis(_sum(state, grid.cours, column)),
             style: coteDarkRowStyle(),
           ),
         ),
-        if (grid.hasGroupTotals)
+        if (grid.showsGroups)
           CoteStudentBuilder(
             studentId: grid.studentId,
-            builder: (context, state) => _cells(
+            builder: (context, state) => _dark(
               height: heights.percent,
               background: AppColors.bleuArdoise,
-              text: (column) => column.isMax
-                  ? ''
-                  : _groupPercent(
-                      AppLocalizations.of(context)!,
-                      state,
-                      column.source,
-                    ),
+              text: (column) => _groupPercent(l10n, state, column),
               style: coteDarkRowStyle().copyWith(color: AppColors.orDoux),
             ),
           ),
       ],
     );
   }
+
+  /// La somme de chaque colonne, dans l'encre du domaine.
+  Widget _bandSums(CoteRubriqueRow row) => CoteStudentBuilder(
+    studentId: grid.studentId,
+    builder: (context, state) => _figures(
+      text: (column) =>
+          formatCentis(_sum(state, row.rubrique.allCours, column)),
+      style: coteFigureStyle(row.tone.ink),
+      edge: (column) => coteBandEdge(column, grid),
+    ),
+  );
 
   int _sum(
     CoteSaisieReady state,
@@ -110,123 +115,50 @@ class CoteGridCenter extends StatelessWidget {
     return percent == null ? '—' : l10n.cotePercent(percent);
   }
 
-  Widget _cells({
+  Widget _dark({
     required double height,
     required Color background,
-    required String Function(CoteGridColumn) text,
+    required String Function(CoteColumn) text,
     required TextStyle style,
-  }) {
-    return Container(
-      height: height,
-      color: background,
-      child: Row(
-        children: [
-          for (final column in grid.gridColumns)
-            SizedBox(
-              width: grid.metrics.widthOf(column),
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  text(column),
-                  maxLines: 1,
-                  softWrap: false,
-                  style: style,
-                ),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Le sous-total d'une rubrique : ses maxima dans les colonnes Max, ce que
-/// l'élève a obtenu dans les autres.
-class _SubtotalCells extends StatelessWidget {
-  final CoteSubtotalRow row;
-  final CoteGridContext grid;
-
-  const _SubtotalCells({required this.row, required this.grid});
-
-  @override
-  Widget build(BuildContext context) {
-    final cours = row.rubrique.allCours;
-    return CoteStudentBuilder(
-      studentId: grid.studentId,
-      builder: (context, state) => Row(
-        children: [
-          for (final column in grid.gridColumns)
-            _SubtotalCell(
-              column: column,
-              row: row,
-              grid: grid,
-              state: state,
-              cours: cours,
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-class _SubtotalCell extends StatelessWidget {
-  final CoteGridColumn column;
-  final CoteSubtotalRow row;
-  final CoteGridContext grid;
-  final CoteSaisieReady state;
-  final List<CoteCours> cours;
-
-  const _SubtotalCell({
-    required this.column,
-    required this.row,
-    required this.grid,
-    required this.state,
-    required this.cours,
-  });
-
-  static const _calculator = CoteCalculator();
-
-  @override
-  Widget build(BuildContext context) {
-    final isMax = column.isMax;
-    final score = _calculator.columnScore(
-      studentId: grid.studentId,
-      cours: cours,
-      column: column.source,
-      year: grid.year,
-      cells: state.cells,
-    );
-    final text = isMax
-        ? '${_calculator.columnMax(cours, column.source)}'
-        : score.maxFilled == 0
-        ? '—'
-        : formatCentis(score.total);
-    return Container(
-      width: grid.metrics.widthOf(column),
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: isMax ? AppColors.coteMaxSurface : null,
-        border: coteColumnEdge(column, grid),
-      ),
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
-        child: Text(
-          text,
-          maxLines: 1,
-          softWrap: false,
-          style: AppTypography.labelMedium.copyWith(
-            color: isMax
-                ? AppColors.bleuArdoise
-                : coteScoreInk(score.total, score.maxFilled) ??
-                      AppColors.textMuted,
-            fontWeight: FontWeight.w700,
-            fontFeatures: const [FontFeature.tabularFigures()],
-            decoration: isMax
-                ? TextDecoration.none
-                : coteScoreMark(score.total, score.maxFilled),
-          ),
+  }) => Container(
+    height: height,
+    color: background,
+    child: _figures(
+      text: text,
+      style: style,
+      edge: (column) => Border(
+        right: BorderSide(
+          color: column == grid.columns.last
+              ? AppColors.coteTotalRule
+              : AppColors.coteTotalRuleSoft,
         ),
       ),
-    );
-  }
+    ),
+  );
+
+  /// Un chiffre par colonne, réduit plutôt que coupé.
+  Widget _figures({
+    required String Function(CoteColumn) text,
+    required TextStyle style,
+    required Border? Function(CoteColumn) edge,
+  }) => Row(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      for (final column in grid.columns)
+        Container(
+          width: grid.metrics.widthOf(column),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(border: edge(column)),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              text(column),
+              maxLines: 1,
+              softWrap: false,
+              style: style,
+            ),
+          ),
+        ),
+    ],
+  );
 }

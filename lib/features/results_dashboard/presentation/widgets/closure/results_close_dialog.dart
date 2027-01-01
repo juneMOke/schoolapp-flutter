@@ -1,32 +1,34 @@
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/dialogs/eteelo_form_dialog.dart';
-import 'package:school_app_flutter/core/constants/app_colors.dart';
+import 'package:school_app_flutter/core/components/results/results_unit_scope.dart';
+import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/core/constants/app_text_styles.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
+import 'package:school_app_flutter/core/helpers/pointer_target.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
+import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_closure.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_format.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_board_button.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/widgets/results_board_dialog.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// Confirmer la clôture d'une période pour toute l'école (spec §4.9) : ce
-/// qu'elle fige, qui peut la défaire, et — s'il reste des élèves sans note —
-/// la case « Je clôture quand même » à cocher avant de pouvoir confirmer.
+/// « Clôturer la 5ème période » (R17) : ce que la clôture fige, les classes
+/// incomplètes, et la case « Je clôture quand même » à cocher d'abord.
 ///
 /// Rend `true` pour clôturer.
 class ResultsCloseDialog extends StatefulWidget {
-  final String libelle;
-  final String code;
-  final int elevesSansNote;
-  final int coursSansNote;
+  final ResultsClosureLine line;
+  final String title;
 
   const ResultsCloseDialog({
     super.key,
-    required this.libelle,
-    required this.code,
-    required this.elevesSansNote,
-    required this.coursSansNote,
+    required this.line,
+    required this.title,
   });
 
   static Future<bool?> show(BuildContext context, ResultsCloseDialog dialog) =>
-      EteeloFormDialog.show<bool>(context, dialog);
+      ResultsBoardDialog.show<bool>(context, (_) => dialog);
 
   @override
   State<ResultsCloseDialog> createState() => _ResultsCloseDialogState();
@@ -35,94 +37,218 @@ class ResultsCloseDialog extends StatefulWidget {
 class _ResultsCloseDialogState extends State<ResultsCloseDialog> {
   bool _acknowledged = false;
 
-  bool get _needsAck => widget.elevesSansNote > 0;
-
-  void _confirm() {
-    if (_needsAck && !_acknowledged) return;
-    Navigator.of(context).pop(true);
-  }
+  bool get _needsAck =>
+      widget.line.lateClasses.isNotEmpty || widget.line.elevesSansNote > 0;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    Widget line(IconData icon, String text) => Padding(
-      padding: const EdgeInsets.only(bottom: AppDimensions.spacingS),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(
-            icon,
-            size: AppDimensions.spacingM + AppDimensions.spacingXS,
-            color: AppColors.bleuArdoise,
-          ),
-          const SizedBox(width: AppDimensions.spacingS),
-          Expanded(child: Text(text, style: AppTextStyles.body)),
-        ],
-      ),
+    final line = widget.line;
+    final code = line.code ?? '';
+    final text = AppTypography.bodyMedium.copyWith(
+      color: AppColors.textPrimary,
+      height: 1.55,
     );
-    return EteeloFormDialog(
-      onSubmit: _confirm,
-      title: l10n.rtbCloseDialogTitle(widget.libelle),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(l10n.rtbCloseDialogAfter, style: AppTextStyles.bodyStrong),
-          const SizedBox(height: AppDimensions.spacingS),
-          line(Icons.edit_off_outlined, l10n.rtbCloseDialogNoEntry),
-          line(Icons.format_list_numbered, l10n.rtbCloseDialogRanksFrozen),
-          line(Icons.verified_outlined, l10n.rtbCloseDialogBulletins),
-          line(Icons.lock_reset, l10n.rtbCloseDialogReopen),
-          if (_needsAck) ...[
-            const SizedBox(height: AppDimensions.spacingS),
-            Container(
-              decoration: BoxDecoration(
-                color: AppColors.rtbCurrentSoft,
-                borderRadius: BorderRadius.circular(
-                  AppDimensions.rtbCellRadius,
-                ),
-                border: Border.all(color: AppColors.rtbCurrentBorder),
-              ),
-              child: CheckboxListTile(
-                value: _acknowledged,
-                onChanged: (v) => setState(() => _acknowledged = v ?? false),
-                controlAffinity: ListTileControlAffinity.leading,
-                title: Text(
-                  l10n.rtbCloseDialogAck(widget.elevesSansNote, widget.code),
-                  style: AppTextStyles.body.copyWith(
-                    color: AppColors.rtbCurrentText,
-                  ),
-                ),
-                subtitle: widget.coursSansNote > 0
-                    ? Text(
-                        l10n.rtbCloseDialogMissingCourses(widget.coursSansNote),
-                        style: AppTextStyles.caption.copyWith(
-                          color: AppColors.rtbCurrentText,
-                        ),
-                      )
-                    : null,
-              ),
-            ),
-          ] else
-            Text(
-              l10n.rtbCloseDialogReady,
-              style: AppTextStyles.body.copyWith(color: AppColors.rtbUpInk),
-            ),
-        ],
-      ),
-      actions: [
-        EteeloButton.ghost(
-          label: l10n.rtbCancel,
-          onPressed: () => Navigator.of(context).pop(),
-          fullWidth: false,
+    Widget bullet(String value) => Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(
+          width: AppDimensions.rdStatColumnGap - AppSpacing.tight,
+          child: Text('•', textAlign: TextAlign.center, style: text),
         ),
-        EteeloButton.primary(
-          label: l10n.rtbCloseCode(widget.code),
-          icon: Icons.lock_outline,
-          onPressed: _needsAck && !_acknowledged ? null : _confirm,
-          fullWidth: false,
-        ),
+        Expanded(child: Text(value, style: text)),
       ],
     );
+    return ResultsBoardDialog(
+      gesture: true,
+      width: AppDimensions.rdCloseDialog,
+      eyebrow: l10n.rdCloseEyebrow(line.libelle ?? code),
+      title: line.libelle == null ? widget.title : '${widget.title} ($code)',
+      child: ResultsGestureBody(
+        actions: [
+          ResultsGestureCancel(label: l10n.rtbCancel),
+          ResultsBoardButton(
+            primary: true,
+            icon: Icons.lock_outline_rounded,
+            label: l10n.rtbCloseCode(code),
+            onPressed: _needsAck && !_acknowledged
+                ? null
+                : () => Navigator.of(context).pop(true),
+          ),
+        ],
+        children: [
+          Text(
+            l10n.rtbCloseDialogAfter,
+            style: text.copyWith(color: AppColors.textSecondary),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          bullet(l10n.rdCloseLocked(code)),
+          bullet(l10n.rdCloseFrozen(code)),
+          bullet(l10n.rdCloseUnlock(ResultsUnitScope.of(context))),
+          const SizedBox(height: AppDimensions.rdTilePad),
+          if (_needsAck)
+            _warning(l10n, line, code)
+          else
+            Text(
+              l10n.rtbCloseDialogReady(ResultsUnitScope.of(context)),
+              style: text.copyWith(color: AppColors.rdReadyInk),
+            ),
+        ],
+      ),
+    );
   }
+
+  Widget _warning(AppLocalizations l10n, ResultsClosureLine line, String code) {
+    final late = line.lateClasses;
+    final note = AppTypography.rdCardNote.copyWith(
+      color: AppColors.rdAlmostInk,
+    );
+    final ack = [
+      l10n.rdCloseAck(line.partialStudents, code),
+      if (line.elevesSansNote > 0) l10n.rdCloseAckUnranked(line.elevesSansNote),
+    ].join(' ');
+    void toggle() => setState(() => _acknowledged = !_acknowledged);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: AppColors.rdWarnSurface,
+        borderRadius: AppRadius.brMd,
+        border: Border.all(color: AppColors.rdWarnLine),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          AppDimensions.rdTilePad,
+          AppDimensions.rdTilePad,
+          AppDimensions.rdTilePad,
+          AppSpacing.tight,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (late.isNotEmpty) ...[
+              Row(
+                children: [
+                  const Icon(
+                    Icons.warning_amber_rounded,
+                    size: AppSpacing.lg,
+                    color: AppColors.rdAlmostInk,
+                  ),
+                  const SizedBox(width: AppSpacing.tight),
+                  Expanded(
+                    child: Text(
+                      l10n.rdCloseIncomplete(late.length),
+                      style: AppTypography.titleSmall.copyWith(
+                        color: AppColors.rdAlmostInk,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.tight),
+              Text(
+                [
+                  for (final c in late)
+                    l10n.rdCloseClass(
+                      c.classe,
+                      ResultsFormat.whole(c.saisiePercent),
+                      c.coursVides + c.coursIncomplets,
+                    ),
+                ].join(' · '),
+                style: note,
+              ),
+            ],
+            MergeSemantics(
+              child: InkWell(
+                onTap: toggle,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    minHeight: AppDimensions.minTouchTarget,
+                  ),
+                  child: Row(
+                    children: [
+                      Checkbox(
+                        value: _acknowledged,
+                        activeColor: AppColors.bleuArdoise,
+                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        visualDensity: VisualDensity.compact,
+                        onChanged: (_) => toggle(),
+                      ),
+                      const SizedBox(width: AppSpacing.xs),
+                      Expanded(
+                        child: Text(
+                          ack,
+                          style: note.copyWith(color: AppColors.textPrimary),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Le corps d'une fenêtre de geste : le texte, puis les deux boutons.
+class ResultsGestureBody extends StatelessWidget {
+  final List<Widget> children;
+  final List<Widget> actions;
+
+  const ResultsGestureBody({
+    super.key,
+    required this.children,
+    required this.actions,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final sheet =
+        MediaQuery.sizeOf(context).width < AppBreakpoints.detailCompactMax;
+    return ColoredBox(
+      color: AppColors.surfaceRaised,
+      child: SingleChildScrollView(
+        padding: EdgeInsets.all(
+          sheet ? AppDimensions.rdPanelPad : 2 * AppDimensions.rdPanelPad,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ...children,
+            const SizedBox(height: AppDimensions.rdTabPad),
+            Wrap(
+              alignment: WrapAlignment.end,
+              spacing: AppDimensions.rdFriseGap,
+              runSpacing: AppSpacing.sm,
+              children: actions,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// « Annuler ».
+class ResultsGestureCancel extends StatelessWidget {
+  final String label;
+
+  const ResultsGestureCancel({super.key, required this.label});
+
+  @override
+  Widget build(BuildContext context) => TextButton(
+    onPressed: () => Navigator.of(context).pop(),
+    style: TextButton.styleFrom(
+      foregroundColor: AppColors.bleuArdoise,
+      textStyle: AppTypography.labelLarge.copyWith(fontWeight: FontWeight.w600),
+      minimumSize: Size(
+        0,
+        pointerTarget(context, AppDimensions.minTouchTarget),
+      ),
+    ),
+    child: Text(label),
+  );
 }

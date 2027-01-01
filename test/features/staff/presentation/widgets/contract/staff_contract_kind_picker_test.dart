@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/core/components/controls/eteelo_activatable.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_enums.dart';
 import 'package:school_app_flutter/features/staff/presentation/widgets/contract/staff_contract_kind_picker.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// Le statut choisi se voit sans la couleur : une coche sur sa seule tuile.
+/// Le statut choisi se voit sans la couleur : un rond plein sur sa seule tuile.
 void main() {
   Future<void> pump(WidgetTester tester, StaffContractKind? selected) =>
       tester.pumpWidget(
@@ -21,22 +22,22 @@ void main() {
         ),
       );
 
-  testWidgets('la tuile choisie porte une coche, et elle seule', (
+  testWidgets('la tuile choisie porte un rond plein, et elle seule', (
     tester,
   ) async {
     await pump(tester, StaffContractKind.permanent);
-    final check = find.byIcon(Icons.check_circle_rounded);
+    final check = find.byIcon(Icons.radio_button_checked);
     expect(check, findsOneWidget);
-    // La coche est dans la tuile « Permanent ».
+    // Le rond est dans la tuile « Permanent ».
     final tile = find.ancestor(
       of: find.text('Permanent'),
-      matching: find.byType(InkWell),
+      matching: find.byType(EteeloActivatable),
     );
     expect(find.descendant(of: tile, matching: check), findsOneWidget);
   });
 
-  testWidgets('rien de choisi : aucune coche', (tester) async {
+  testWidgets('rien de choisi : aucun rond plein', (tester) async {
     await pump(tester, null);
-    expect(find.byIcon(Icons.check_circle_rounded), findsNothing);
+    expect(find.byIcon(Icons.radio_button_checked), findsNothing);
   });
 }

@@ -44,6 +44,8 @@ class CoursDeltaDto {
   final String classroomId;
   final String ligneBaremeId;
   final String? teacherId;
+  final Set<String> sansExamen;
+  final String? arreteLe;
   final String serverUpdatedAt;
 
   const CoursDeltaDto({
@@ -51,6 +53,8 @@ class CoursDeltaDto {
     required this.classroomId,
     required this.ligneBaremeId,
     this.teacherId,
+    this.sansExamen = const {},
+    this.arreteLe,
     required this.serverUpdatedAt,
   });
 
@@ -59,6 +63,11 @@ class CoursDeltaDto {
     classroomId: j['classroomId'] as String,
     ligneBaremeId: j['ligneBaremeId'] as String,
     teacherId: j['teacherId'] as String?,
+    sansExamen: {
+      for (final id in (j['sansExamen'] as List<dynamic>?) ?? const [])
+        if (id is String) id,
+    },
+    arreteLe: j['arreteLe'] as String?,
     serverUpdatedAt: j['serverUpdatedAt'] as String,
   );
 
@@ -67,6 +76,8 @@ class CoursDeltaDto {
     classroomId: classroomId,
     ligneBaremeId: ligneBaremeId,
     teacherId: teacherId,
+    sansExamen: sansExamen,
+    arreteLe: arreteLe,
     serverUpdatedAt: _isoToMs(serverUpdatedAt),
     syncedAt: syncedAt,
   );

@@ -25,6 +25,10 @@ const TableSchema coteClasseCacheTable = TableSchema(
 /// donc la seule trace de la valeur. `invalid_raw` est une frappe hors barème,
 /// jamais envoyée. `author_id` borne l'envoi à son auteur, `''` sans identité.
 ///
+/// v209 — `*_statut` (`ABSENT`, `DISPENSE`) tient lieu de note ; `statut_calcule`
+/// vient d'évaluations toutes « absent justifié » ; `*_verifiee` dit que la note
+/// a été confirmée (« C'est juste »).
+///
 /// Distincte de `ref_cote_cours` : celle-là se vide quand un cours quitte un
 /// enseignant, et une éviction ne doit jamais emporter une écriture en attente.
 const TableSchema coteSaisieTable = TableSchema(
@@ -37,10 +41,15 @@ const TableSchema coteSaisieTable = TableSchema(
       classroom_id TEXT NOT NULL,
       examen INTEGER NOT NULL DEFAULT 0,
       server_cote REAL,
+      server_statut TEXT,
+      server_verifiee INTEGER NOT NULL DEFAULT 0,
       calculee REAL,
+      statut_calcule TEXT,
       server_updated_at INTEGER,
       has_draft INTEGER NOT NULL DEFAULT 0,
       draft_valeur REAL,
+      draft_statut TEXT,
+      draft_verifiee INTEGER NOT NULL DEFAULT 0,
       draft_updated_at INTEGER,
       invalid_raw TEXT,
       sync_status TEXT NOT NULL DEFAULT 'SYNCED',
@@ -57,8 +66,8 @@ const TableSchema coteSaisieTable = TableSchema(
 );
 
 /// `ref_cote_cours` — les cotes des cours d'un enseignant, en lecture seule
-/// (flux `academics.cotes`). `valeur` nulle : la cote a été vidée, la tablette
-/// revient à sa moyenne. `colonne_id` : une sous-période, ou la période d'un
+/// (flux `academics.cotes`). `valeur` et `statut` nuls : la cote a été
+/// vidée, la tablette revient à sa moyenne. `colonne_id` : une sous-période, ou la période d'un
 /// examen. `id` : l'identifiant serveur, celui que nomme une pierre tombale.
 const TableSchema refCoteCoursTable = TableSchema(
   name: 'ref_cote_cours',
@@ -70,6 +79,7 @@ const TableSchema refCoteCoursTable = TableSchema(
       colonne_id TEXT NOT NULL,
       examen INTEGER NOT NULL DEFAULT 0,
       valeur REAL,
+      statut TEXT,
       updated_at INTEGER,
       PRIMARY KEY (student_id, cours_id, colonne_id)
     )

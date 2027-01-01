@@ -9,7 +9,8 @@ class StudentPayload {
   final String lastName;
   final String surname;
   final String gender; // MALE|FEMALE|OTHER
-  final String dateOfBirth; // yyyy-MM-dd
+  /// yyyy-MM-dd ; `''` = date inconnue (montée en `null`).
+  final String dateOfBirth;
   final String birthPlace;
   final String nationality;
   final String? city;
@@ -40,8 +41,8 @@ class StudentPayload {
     'lastName': lastName,
     'surname': surname,
     'gender': gender,
-    'dateOfBirth': dateOfBirth,
-    'birthPlace': birthPlace,
+    'dateOfBirth': dateOfBirth.trim().isEmpty ? null : dateOfBirth,
+    'birthPlace': birthPlace.trim().isEmpty ? null : birthPlace,
     'nationality': nationality,
     'city': city,
     'district': district,
@@ -56,7 +57,7 @@ class StudentPayload {
     lastName: j['lastName'] as String,
     surname: (j['surname'] as String?) ?? '',
     gender: j['gender'] as String,
-    dateOfBirth: j['dateOfBirth'] as String,
+    dateOfBirth: j['dateOfBirth'] as String? ?? '',
     birthPlace: (j['birthPlace'] as String?) ?? '',
     nationality: (j['nationality'] as String?) ?? '',
     city: j['city'] as String?,
@@ -185,6 +186,24 @@ class EnrollmentPayload {
   /// montant ne change.
   final List<String> reductionCodes;
 
+  /// L'instant de la confirmation au guichet (ISO-8601 UTC), figé avec la
+  /// commande. Le serveur le retient à la création seulement et le borne à la
+  /// réception (TDB v2, contrat §1). Absent des payloads écrits avant le
+  /// palier v200 : l'heure de ces inscriptions reste inconnue.
+  final String? recordedAt;
+
+  /// « Première scolarisation » (Q9, contrat §3.1) : un payload neuf le
+  /// porte **toujours**, jamais nul (O3). Les sept champs de l'année
+  /// précédente sont alors vides (422 `FIRST_SCHOOLING_WITH_PREVIOUS_YEAR`
+  /// sinon). `null` = payload écrit avant le palier v203 : la clé est omise
+  /// de la requête, et le serveur garde la valeur rangée (§3.1) — y écrire
+  /// `false` effacerait un drapeau posé ailleurs.
+  final bool? firstSchooling;
+
+  /// v2.2 (contrat §4c) : vrai quand la secrétaire a écarté les élèves
+  /// proches ; omis sinon. Monte dans `student`.
+  final bool? confirmedNotDuplicate;
+
   const EnrollmentPayload({
     required this.id,
     required this.enrollmentType,
@@ -206,6 +225,9 @@ class EnrollmentPayload {
     this.transferReason,
     this.cancellationReason,
     this.reductionCodes = const [],
+    this.recordedAt,
+    this.firstSchooling,
+    this.confirmedNotDuplicate,
   });
 
   Map<String, dynamic> toJson() => <String, dynamic>{
@@ -233,6 +255,9 @@ class EnrollmentPayload {
     // requête réseau qui en dérive dirait « retire tout » à un serveur qui,
     // aujourd'hui, ne connaît pas encore le champ.
     if (reductionCodes.isNotEmpty) 'reductionCodes': reductionCodes,
+    'recordedAt': ?recordedAt,
+    'firstSchooling': ?firstSchooling,
+    'confirmedNotDuplicate': ?confirmedNotDuplicate,
   };
 
   factory EnrollmentPayload.fromJson(Map<String, dynamic> j) =>
@@ -273,6 +298,9 @@ class EnrollmentPayload {
               in (j['reductionCodes'] as List<dynamic>? ?? const []))
             if (code is String) code,
         ],
+        recordedAt: j['recordedAt'] as String?,
+        firstSchooling: j['firstSchooling'] as bool?,
+        confirmedNotDuplicate: j['confirmedNotDuplicate'] as bool?,
       );
 }
 
@@ -288,16 +316,24 @@ class EnrollmentCommand {
   /// ([EnrollmentAggregateRequest]). `null` = session héritée sans uid.
   final String? authorId;
 
+  /// L'instant de l'enregistrement local que ce push transporte (ISO-8601
+  /// UTC) — la date de l'entrée d'outbox (Dossier v2, contrat §2.3). Le
+  /// serveur ne s'en sert que pour dater la ligne du journal. Absent d'un
+  /// payload d'avant le palier v203 : le serveur prend alors la réception.
+  final String? clientUpdatedAt;
+
   const EnrollmentCommand({
     required this.enrollment,
     required this.student,
     required this.parents,
     this.emitDocument = true,
     this.authorId,
+    this.clientUpdatedAt,
   });
 
   Map<String, dynamic> toJson() => <String, dynamic>{
     if (authorId != null) 'authorId': authorId,
+    'clientUpdatedAt': ?clientUpdatedAt,
     'enrollment': enrollment.toJson(),
     'student': student.toJson(),
     'parents': parents.map((p) => p.toJson()).toList(),
@@ -315,5 +351,6 @@ class EnrollmentCommand {
             .toList(),
         emitDocument: (j['emitDocument'] as bool?) ?? true,
         authorId: j['authorId'] as String?,
+        clientUpdatedAt: j['clientUpdatedAt'] as String?,
       );
 }

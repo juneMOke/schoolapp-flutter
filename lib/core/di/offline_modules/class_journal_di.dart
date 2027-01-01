@@ -19,6 +19,12 @@ import 'package:school_app_flutter/features/class_journal/data/sync/journal_outb
 import 'package:school_app_flutter/features/class_journal/data/sync/journal_sync_api.dart';
 import 'package:school_app_flutter/features/class_journal/domain/repositories/journal_repository.dart';
 import 'package:school_app_flutter/features/course_programme/data/local/programme_sync_dao.dart';
+import 'package:school_app_flutter/features/class_journal/data/local/journal_review_dao.dart';
+import 'package:school_app_flutter/features/class_journal/data/sync/journal_review_dto.dart';
+import 'package:school_app_flutter/features/class_journal/data/sync/journal_review_sync.dart';
+import 'package:school_app_flutter/core/offline/keyset_pull_runner.dart';
+import 'package:school_app_flutter/core/offline/sync_meta_dao.dart';
+import 'package:school_app_flutter/features/teacher_courses/data/sync/teacher_programme_pull_handlers.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 
 /// Le journal de classe (Cours ▸ Mon journal) : lecture 100 % locale, écriture
@@ -80,6 +86,7 @@ void registerClassJournal(GetIt getIt) {
     ),
   );
 
+  _registerReview(getIt);
   registerClassJournalPresentation(getIt);
 
   // ── Descente (après le pull cours, qui range les cours itérés) ──
@@ -90,4 +97,40 @@ void registerClassJournal(GetIt getIt) {
       pull: getIt<JournalPullRepository>().syncJournal,
     ),
   );
+  getIt<PullCoordinator>().registerHandler(
+    TeacherOwnedPullHandler<JournalReviewDto>(
+      resource: kJournalReviewResource,
+      runner: KeysetPullRunner(getIt<SyncMetaDao>()),
+      currentUser: getIt<CurrentUserContext>(),
+      fetch: (cursor) => getIt<JournalReviewApi>().pull(
+        cursor,
+        TeacherOwnedPullHandler.pageLimit,
+      ),
+      apply: (items, owner, nowMs) =>
+          getIt<JournalReviewDao>().apply(items, ownerUid: owner, nowMs: nowMs),
+    ),
+  );
+}
+
+/// Ce que la direction dit du journal : visas, remarques, relances, et les
+/// deux gestes de l'enseignant.
+void _registerReview(GetIt getIt) {
+  getIt
+    ..registerLazySingleton<JournalReviewDao>(
+      () => JournalReviewDao(getIt<Database>()),
+    )
+    ..registerLazySingleton<JournalReviewApi>(
+      () =>
+          JournalReviewApi(getIt<Dio>(), extras: getIt<Map<String, dynamic>>()),
+    );
+  for (final gesture in JournalReviewGesture.values) {
+    getIt<SyncEngine>().registerHandler(
+      JournalReviewOutboxHandler(
+        gesture,
+        api: getIt<JournalReviewApi>(),
+        dao: getIt<JournalReviewDao>(),
+        currentUser: getIt<CurrentUserContext>(),
+      ),
+    );
+  }
 }

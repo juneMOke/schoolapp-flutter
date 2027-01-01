@@ -45,6 +45,10 @@ class MenuConstants {
   /// configuration.
   static const String treasuryMenuId = 'tresorerie';
 
+  /// Orga pédagogique — ce que la direction fixe pour les cours : les
+  /// programmes de chaque niveau.
+  static const String teachingMenuId = 'orga-peda';
+
   /// Agenda & Horaires — le calendrier scolaire, puis l'emploi du temps par
   /// classe (doc unifié « Agenda & Horaires »).
   static const String agendaMenuId = 'agenda';
@@ -86,6 +90,10 @@ class MenuConstants {
   static const String financesDashboardId = 'finances-dashboard';
   static const String facturationsId = 'facturations';
 
+  // Finances v2 · frais et échéances : le barème de l'école, par classe et
+  // en grille (écran `fin-frais`).
+  static const String finFeesId = 'fin-frais';
+
   /// L'imprimante de tickets de la tablette et ses exemplaires par défaut.
   static const String ticketPrinterId = 'imprimante-tickets';
 
@@ -113,6 +121,10 @@ class MenuConstants {
   /// garde son ancien nom (« achats ») : c'est l'adresse des favoris.
   static const String boutiqueAchatsId = 'boutique-achats';
 
+  /// Le catalogue, le stock par taille, la grille des prix et les mouvements
+  /// (v2).
+  static const String boutiqueStockId = 'bq-stock';
+
   /// L'ancien historique des ventes, retiré : son adresse ne sert plus qu'à
   /// rediriger un favori vers le tableau de bord.
   static const String boutiqueLegacyHistoryId = 'boutique-historique';
@@ -129,6 +141,10 @@ class MenuConstants {
   /// écrans — une demande déposée le mois dernier attend toujours.
   static const String expenseQueueId = 'depenses-validations';
 
+  /// Dépenses ▸ Dépenses salariales : les ordres de paiement des salaires,
+  /// lus dans la Paie de la tablette.
+  static const String expenseSalariesId = 'depenses-salaires';
+
   /// Tableau de bord de la trésorerie : combien chaque caisse détient, et
   /// leur évolution.
   static const String treasuryDashboardId = 'tr-dash';
@@ -136,6 +152,18 @@ class MenuConstants {
   /// Configuration des caisses : une par devise, le montant que chacune
   /// détient, et ses ajustements.
   static const String treasuryConfigId = 'tr-config';
+
+  /// Orga pédagogique ▸ Programmes : l'avancement de chaque classe, l'ordre
+  /// des chapitres, les leçons laissées de côté.
+  static const String schoolProgrammesId = 'op-prog';
+
+  /// Orga pédagogique ▸ Cours : les cours d'une classe, leur enseignant et
+  /// leurs heures.
+  static const String classCoursesId = 'op-cours';
+
+  /// Orga pédagogique ▸ Journal des enseignants : la semaine de chacun, ses
+  /// séances remplies et les journées à viser.
+  static const String teacherJournalsId = 'op-journal';
 
   /// Le calendrier scolaire : cadre national + événements de l'école, une
   /// année scolaire par calendrier.
@@ -165,12 +193,19 @@ class MenuConstants {
   /// arriérés, et ce que chaque salarié perçoit (spec TB).
   static const String hrPayrollDashboardId = 'paie-tableau-de-bord';
 
-  /// RH · Paie ▸ Paie : le livre du mois, l'état de paie, les bulletins et
-  /// l'historique.
-  static const String hrPayrollId = 'paie';
+  /// L'ancien livre du mois, retiré : ses fonctions sont dans Paiements et
+  /// Dossiers salariés. Son adresse ne sert qu'à y mener (cf.
+  /// `AppRoutesNames.legacyHrShellRedirect`).
+  static const String hrPayrollLegacyId = 'paie';
 
   /// RH · Paie ▸ Avances & prêts : les demandes, le registre, l'échéancier.
   static const String hrPayrollAdvancesId = 'paie-avances';
+
+  /// RH ▸ Paie ▸ Paiements (Paie v2) : la liste des paiements et leur circuit.
+  static const String hrPayrollPaymentsId = 'paie-paiements';
+
+  /// RH ▸ Paie ▸ Dossiers salariés (Paie v2) : le compte de chaque agent.
+  static const String hrPayrollRecordsId = 'paie-dossiers';
 
   /// RH · Paie ▸ Arriérés : ce que l'école doit encore à ses agents sur des
   /// paies validées (Paie v2, B4).
@@ -238,6 +273,7 @@ class MenuConstants {
   static const String resultatsSaisieId = 'resultats-saisie';
   static const String resultatsPalmaresId = 'resultats-palmares';
   static const String resultatsBulletinsId = 'resultats-bulletins';
+  static const String resultatsDocumentsId = 'resultats-documents';
 
   static const String documentsStudentId = 'documents-eleve';
 

@@ -48,6 +48,24 @@ void main() {
       expect(side?.width, 1.5);
     });
 
+    testWidgets('dangerOutline : contour et texte rouges, fond de surface', (
+      tester,
+    ) async {
+      await pumpButton(
+        tester,
+        EteeloButton.dangerOutline(label: 'Supprimer', onPressed: () {}),
+      );
+
+      final button = tester.widget<OutlinedButton>(find.byType(OutlinedButton));
+      final side = button.style?.side?.resolve(<WidgetState>{});
+      final foreground = button.style?.foregroundColor?.resolve(
+        <WidgetState>{},
+      );
+
+      expect(side?.color, AppColors.error);
+      expect(foreground, AppColors.error);
+    });
+
     testWidgets('ghost rend un TextButton sans bordure', (tester) async {
       await pumpButton(
         tester,

@@ -25,6 +25,12 @@ class PaymentAllocationLocalModel {
   /// s'annule sur le même versement ; seul le serveur en écrit.
   final String? levelCorrectionId;
 
+  /// Ligne de **report** d'une révision du barème, et le remboursement à faire
+  /// qu'elle nourrit (v207). Comme un transfert : elle compte dans les soldes,
+  /// jamais sur le reçu ; seul le serveur en écrit.
+  final String? revisionId;
+  final String? refundDueId;
+
   const PaymentAllocationLocalModel({
     required this.id,
     required this.clientUuid,
@@ -36,6 +42,8 @@ class PaymentAllocationLocalModel {
     required this.amountInCents,
     required this.currency,
     this.levelCorrectionId,
+    this.revisionId,
+    this.refundDueId,
   });
 
   bool get isLevelCorrectionTransfer => levelCorrectionId != null;
@@ -51,6 +59,8 @@ class PaymentAllocationLocalModel {
     'amount_in_cents': amountInCents,
     'currency': currency,
     'level_correction_id': levelCorrectionId,
+    'revision_id': revisionId,
+    'refund_due_id': refundDueId,
   };
 
   /// Même imputation, rattachée à une autre créance (re-résolution d'un uuid
@@ -68,6 +78,8 @@ class PaymentAllocationLocalModel {
         amountInCents: amountInCents,
         currency: currency,
         levelCorrectionId: levelCorrectionId,
+        revisionId: revisionId,
+        refundDueId: refundDueId,
       );
 
   /// Colonnes dont le PULL est autoritaire (`openapi_billing_sync`
@@ -93,7 +105,8 @@ class PaymentAllocationLocalModel {
   ///
   /// **`level_correction_id` n'est écrit que présent** : une ligne de transfert
   /// ne redevient jamais une imputation du guichet, et un delta scellé avant
-  /// le lot F du back ne la porte pas.
+  /// le lot F du back ne la porte pas. Même règle pour `revision_id` et
+  /// `refund_due_id`.
   Map<String, Object?> toPullPatch() => {
     'payment_id': paymentId,
     if (studentChargeId != null) 'student_charge_id': studentChargeId,
@@ -101,6 +114,8 @@ class PaymentAllocationLocalModel {
     'amount_in_cents': amountInCents,
     'currency': currency,
     if (levelCorrectionId != null) 'level_correction_id': levelCorrectionId,
+    if (revisionId != null) 'revision_id': revisionId,
+    if (refundDueId != null) 'refund_due_id': refundDueId,
   };
 
   factory PaymentAllocationLocalModel.fromMap(Map<String, Object?> m) =>
@@ -115,6 +130,8 @@ class PaymentAllocationLocalModel {
         amountInCents: (m['amount_in_cents'] as int?) ?? 0,
         currency: m['currency'] as String,
         levelCorrectionId: m['level_correction_id'] as String?,
+        revisionId: m['revision_id'] as String?,
+        refundDueId: m['refund_due_id'] as String?,
       );
 
   /// Le payeur et la date sont repliés depuis le paiement JOINT par l'appelant

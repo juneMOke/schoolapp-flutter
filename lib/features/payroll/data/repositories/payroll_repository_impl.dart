@@ -160,7 +160,7 @@ class PayrollRepositoryImpl implements PayrollRepository {
     ),
   );
 
-  /// Le net figé de la ligne, tel que la tablette le tient — la garde du reste
+  /// Ce que la ligne figée permet de verser, tel que la tablette le tient — la garde du reste
   /// ne se fie pas au net que l'écran lui passe.
   Future<int?> _frozenNet(PayrollDisbursementDraft draft) async {
     final session = _writer.session();
@@ -171,7 +171,8 @@ class PayrollRepositoryImpl implements PayrollRepository {
     for (final line in lines ?? const <PayrollLine>[]) {
       if (line.staffMemberId == draft.staffMemberId &&
           line.currency == draft.amount.currency) {
-        return line.netInCents;
+        // Un lot ne verse que la part décidée du mois, jamais la différée.
+        return draft.batchId == null ? line.netInCents : line.toPayInCents;
       }
     }
     return null;

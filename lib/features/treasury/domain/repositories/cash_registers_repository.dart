@@ -27,6 +27,9 @@ abstract class CashRegistersRepository {
     required String reason,
   });
 
+  /// Les coupures de chaque devise, en centimes, la plus grande en tête.
+  Future<Either<Failure, Map<TreasuryCurrency, List<int>>>> denominations();
+
   /// L'historique des ajustements d'une caisse, le plus récent en tête.
   Future<Either<Failure, List<CashAdjustment>>> adjustments(String registerId);
 }

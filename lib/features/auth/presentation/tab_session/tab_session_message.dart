@@ -19,7 +19,13 @@ sealed class TabSessionMessage {
     return switch (json['type']) {
       'signedOut' => const TabSignedOut(),
       'signedIn' => switch (json['userId']) {
-        final String userId => TabSignedIn(userId),
+        final String userId => TabSignedIn(
+          userId,
+          schoolId: switch (json['schoolId']) {
+            final String schoolId => schoolId,
+            _ => null,
+          },
+        ),
         _ => null,
       },
       _ => null,
@@ -32,10 +38,14 @@ sealed class TabSessionMessage {
 class TabSignedIn extends TabSessionMessage {
   final String userId;
 
-  const TabSignedIn(this.userId);
+  /// L'école ouverte, ou `null` : onglet resté sur une version antérieure.
+  final String? schoolId;
+
+  const TabSignedIn(this.userId, {this.schoolId});
 
   @override
-  String encode() => jsonEncode({'type': 'signedIn', 'userId': userId});
+  String encode() =>
+      jsonEncode({'type': 'signedIn', 'userId': userId, 'schoolId': ?schoolId});
 }
 
 /// La session a pris fin dans un autre onglet.

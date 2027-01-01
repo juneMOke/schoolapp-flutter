@@ -59,12 +59,33 @@ abstract final class PayrollLabels {
   static String monthShort(AppLocalizations l10n, String month) =>
       l10n.payrollMonthShort(int.parse(month.substring(5)).toString());
 
-  /// « 12 oct. 2026 » depuis un jour ou un instant.
+  /// « 12 oct. 2026 » : l'année toujours dite, pour une dette ou un prêt.
+  static String dated(BuildContext context, String iso) {
+    final date = DateTime.tryParse(iso)?.toLocal();
+    return date == null
+        ? iso
+        : MaterialLocalizations.of(context).formatShortDate(date);
+  }
+
+  /// « jeu. 12 oct. » depuis un jour ou un instant.
   static String day(BuildContext context, String iso) {
     final date = DateTime.tryParse(iso)?.toLocal();
     return date == null
         ? iso
         : MaterialLocalizations.of(context).formatMediumDate(date);
+  }
+
+  /// « 12 oct. 2026 à 10:05 ».
+  static String moment(BuildContext context, DateTime at) {
+    final material = MaterialLocalizations.of(context);
+    final local = at.toLocal();
+    return AppLocalizations.of(context)!.payrollTbMoment(
+      material.formatMediumDate(local),
+      material.formatTimeOfDay(
+        TimeOfDay.fromDateTime(local),
+        alwaysUse24HourFormat: true,
+      ),
+    );
   }
 
   /// « 38 h » ou « 3 h 30 ».
@@ -116,6 +137,7 @@ abstract final class PayrollLabels {
     PayrollRule.previousNotValidated => l10n.payrollBlockerPrevious,
     PayrollRule.attendanceOpen => l10n.payrollBlockerAttendance(month ?? ''),
     PayrollRule.hasDisbursements => l10n.payrollBlockerDisbursed,
+    PayrollRule.hasActivePayment => l10n.payrollPaymentsBlockerActive,
     PayrollRule.reasonRequired => l10n.payrollRuleReasonRequired,
     PayrollRule.overtimeNotAllowed => l10n.payrollRuleOvertimeNotAllowed,
     PayrollRule.workedDaysOutOfRange => l10n.payrollRuleWorkedDaysOutOfRange,

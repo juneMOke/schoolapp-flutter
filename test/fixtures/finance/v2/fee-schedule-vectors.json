@@ -1,0 +1,110 @@
+{
+  "description": "Vecteurs V5 de l'echeancier d'un frais (Finances v2, contrat §1.2 et §1.4). Meme fichier cote tablette. Montants en centimes. Parts egales (R4) : chaque echeance recoit le quotient entier total / n, la derniere recoit le reste (total - quotient x (n - 1)). Total = somme des echeances. A payer a l'inscription = les echeances dont dueDate <= yearStart (debut de l'annee scolaire), par rang. Echu au jour J = les echeances dont dueDate <= J (echue des le jour meme, J = jour de l'ecole a Kinshasa), par rang. Prochaine echeance = la plus petite dueDate strictement apres J (a date egale, le plus petit rang) ; null = annee terminee. Controles (422, dans cet ordre, le premier qui echoue gagne) : FEE_NAME_REQUIRED (nom vide ou blanc) ; FEE_TOTAL_REQUIRED (aucune echeance, ou total <= 0 ; total absent = somme des echeances) ; INSTALLMENT_RANKS_INVALID (les rangs ne vont pas de 1 a n sans trou ni doublon) ; INSTALLMENT_DATE_REQUIRED (une echeance sans date) ; INSTALLMENT_OUT_OF_YEAR (une date hors de [yearStart, yearEnd]) ; INSTALLMENTS_NOT_ORDERED (dates pas strictement croissantes dans l'ordre des rangs) ; INSTALLMENT_AMOUNT_REQUIRED (une echeance <= 0) ; INSTALLMENTS_SUM_MISMATCH (somme != total, details.sum et details.total). expected null = accepte.",
+  "equalSplit": [
+    {"name": "divisible", "totalInCents": 30000, "count": 3, "parts": [10000, 10000, 10000]},
+    {"name": "reste a la derniere", "totalInCents": 10000, "count": 3, "parts": [3333, 3333, 3334]},
+    {"name": "une seule echeance", "totalInCents": 24000, "count": 1, "parts": [24000]},
+    {"name": "sept tranches en francs", "totalInCents": 98000000, "count": 7, "parts": [14000000, 14000000, 14000000, 14000000, 14000000, 14000000, 14000000]},
+    {"name": "reste de n-1 centimes", "totalInCents": 100, "count": 7, "parts": [14, 14, 14, 14, 14, 14, 16]},
+    {"name": "moins de centimes que d'echeances", "totalInCents": 2, "count": 3, "parts": [0, 0, 2]}
+  ],
+  "schedules": [
+    {
+      "name": "premiere tranche a la rentree, la deuxieme echue, la troisieme a venir",
+      "yearStart": "2026-09-01",
+      "today": "2026-11-15",
+      "installments": [
+        {"rank": 1, "dueDate": "2026-09-01", "amountInCents": 8000},
+        {"rank": 2, "dueDate": "2026-11-15", "amountInCents": 8000},
+        {"rank": 3, "dueDate": "2027-01-15", "amountInCents": 8000}
+      ],
+      "totalInCents": 24000,
+      "atEnrollmentRanks": [1],
+      "dueRanks": [1, 2],
+      "nextRank": 3
+    },
+    {
+      "name": "frais d'inscription date avant la rentree : a payer a l'inscription",
+      "yearStart": "2026-09-01",
+      "today": "2026-08-20",
+      "installments": [
+        {"rank": 1, "dueDate": "2026-08-25", "amountInCents": 5000}
+      ],
+      "totalInCents": 5000,
+      "atEnrollmentRanks": [1],
+      "dueRanks": [],
+      "nextRank": 1
+    },
+    {
+      "name": "annee terminee : plus de prochaine echeance",
+      "yearStart": "2026-09-01",
+      "today": "2027-07-02",
+      "installments": [
+        {"rank": 1, "dueDate": "2026-10-01", "amountInCents": 10000},
+        {"rank": 2, "dueDate": "2027-02-01", "amountInCents": 10000}
+      ],
+      "totalInCents": 20000,
+      "atEnrollmentRanks": [],
+      "dueRanks": [1, 2],
+      "nextRank": null
+    },
+    {
+      "name": "veille d'une echeance : pas encore echue",
+      "yearStart": "2026-09-01",
+      "today": "2026-09-30",
+      "installments": [
+        {"rank": 1, "dueDate": "2026-10-01", "amountInCents": 3333},
+        {"rank": 2, "dueDate": "2026-12-01", "amountInCents": 3333},
+        {"rank": 3, "dueDate": "2027-03-01", "amountInCents": 3334}
+      ],
+      "totalInCents": 10000,
+      "atEnrollmentRanks": [],
+      "dueRanks": [],
+      "nextRank": 1
+    }
+  ],
+  "checks": [
+    {"name": "echeancier valide", "feeName": "Frais de scolarite", "yearStart": "2026-09-01", "yearEnd": "2027-07-02", "totalInCents": 24000,
+     "installments": [{"rank": 1, "dueDate": "2026-09-01", "amountInCents": 8000}, {"rank": 2, "dueDate": "2026-12-01", "amountInCents": 8000}, {"rank": 3, "dueDate": "2027-03-01", "amountInCents": 8000}],
+     "expected": null},
+    {"name": "total absent : la somme fait foi", "feeName": "Transport", "yearStart": "2026-09-01", "yearEnd": "2027-07-02", "totalInCents": null,
+     "installments": [{"rank": 1, "dueDate": "2026-09-01", "amountInCents": 5000}],
+     "expected": null},
+    {"name": "nom blanc", "feeName": "  ", "yearStart": "2026-09-01", "yearEnd": "2027-07-02", "totalInCents": 5000,
+     "installments": [{"rank": 1, "dueDate": "2026-09-01", "amountInCents": 5000}],
+     "expected": "FEE_NAME_REQUIRED"},
+    {"name": "total nul", "feeName": "Cantine", "yearStart": "2026-09-01", "yearEnd": "2027-07-02", "totalInCents": 0,
+     "installments": [{"rank": 1, "dueDate": "2026-09-01", "amountInCents": 0}],
+     "expected": "FEE_TOTAL_REQUIRED"},
+    {"name": "aucune echeance", "feeName": "Cantine", "yearStart": "2026-09-01", "yearEnd": "2027-07-02", "totalInCents": null,
+     "installments": [],
+     "expected": "FEE_TOTAL_REQUIRED"},
+    {"name": "rang manquant", "feeName": "Minerval", "yearStart": "2026-09-01", "yearEnd": "2027-07-02", "totalInCents": 10000,
+     "installments": [{"rank": 1, "dueDate": "2026-09-01", "amountInCents": 5000}, {"rank": 3, "dueDate": "2026-12-01", "amountInCents": 5000}],
+     "expected": "INSTALLMENT_RANKS_INVALID"},
+    {"name": "echeance sans date", "feeName": "Minerval", "yearStart": "2026-09-01", "yearEnd": "2027-07-02", "totalInCents": 10000,
+     "installments": [{"rank": 1, "dueDate": "2026-09-01", "amountInCents": 5000}, {"rank": 2, "dueDate": null, "amountInCents": 5000}],
+     "expected": "INSTALLMENT_DATE_REQUIRED"},
+    {"name": "date apres la fin de l'annee", "feeName": "Minerval", "yearStart": "2026-09-01", "yearEnd": "2027-07-02", "totalInCents": 10000,
+     "installments": [{"rank": 1, "dueDate": "2026-09-01", "amountInCents": 5000}, {"rank": 2, "dueDate": "2027-07-03", "amountInCents": 5000}],
+     "expected": "INSTALLMENT_OUT_OF_YEAR"},
+    {"name": "date avant le debut de l'annee", "feeName": "Inscription", "yearStart": "2026-09-01", "yearEnd": "2027-07-02", "totalInCents": 5000,
+     "installments": [{"rank": 1, "dueDate": "2026-08-31", "amountInCents": 5000}],
+     "expected": "INSTALLMENT_OUT_OF_YEAR"},
+    {"name": "bornes de l'annee incluses", "feeName": "Minerval", "yearStart": "2026-09-01", "yearEnd": "2027-07-02", "totalInCents": 10000,
+     "installments": [{"rank": 1, "dueDate": "2026-09-01", "amountInCents": 5000}, {"rank": 2, "dueDate": "2027-07-02", "amountInCents": 5000}],
+     "expected": null},
+    {"name": "deux echeances le meme jour", "feeName": "Minerval", "yearStart": "2026-09-01", "yearEnd": "2027-07-02", "totalInCents": 10000,
+     "installments": [{"rank": 1, "dueDate": "2026-10-01", "amountInCents": 5000}, {"rank": 2, "dueDate": "2026-10-01", "amountInCents": 5000}],
+     "expected": "INSTALLMENTS_NOT_ORDERED"},
+    {"name": "dates a rebours", "feeName": "Minerval", "yearStart": "2026-09-01", "yearEnd": "2027-07-02", "totalInCents": 10000,
+     "installments": [{"rank": 1, "dueDate": "2026-12-01", "amountInCents": 5000}, {"rank": 2, "dueDate": "2026-10-01", "amountInCents": 5000}],
+     "expected": "INSTALLMENTS_NOT_ORDERED"},
+    {"name": "echeance a zero", "feeName": "Minerval", "yearStart": "2026-09-01", "yearEnd": "2027-07-02", "totalInCents": 10000,
+     "installments": [{"rank": 1, "dueDate": "2026-09-01", "amountInCents": 10000}, {"rank": 2, "dueDate": "2026-12-01", "amountInCents": 0}],
+     "expected": "INSTALLMENT_AMOUNT_REQUIRED"},
+    {"name": "somme differente du total", "feeName": "Minerval", "yearStart": "2026-09-01", "yearEnd": "2027-07-02", "totalInCents": 24000,
+     "installments": [{"rank": 1, "dueDate": "2026-09-01", "amountInCents": 8000}, {"rank": 2, "dueDate": "2026-12-01", "amountInCents": 8000}, {"rank": 3, "dueDate": "2027-03-01", "amountInCents": 7999}],
+     "expected": "INSTALLMENTS_SUM_MISMATCH", "details": {"sum": 23999, "total": 24000}}
+  ]
+}

@@ -47,6 +47,9 @@ void main() {
         'fiche d\'une vente de la boutique — gardée, comme le tableau de bord '
         'qui l\'ouvre, par son second segment ; sous un autre sous-menu, '
         '`BoutiqueSaleRoutes` la ramène à l\'écran',
+    '/ecoles':
+        '« Mes écoles » — hors de toute école : le serveur n\'y rend que '
+        'celles du compte, et le routeur n\'y mène qu\'une session ouverte',
     '/dev/components': 'galerie de composants, kDebugMode uniquement',
     '/dev/ticket-print': 'banc de calage thermique, kDebugMode uniquement',
     '/ressources-humaines/fichier-du-personnel':
@@ -55,6 +58,12 @@ void main() {
     '/ressources-humaines/pointage':
         'ancienne adresse du Pointage : elle ne rend rien et redirige vers le '
         'registre de RH · Présences, lui-même gardé',
+    '/ressources-humaines/paie':
+        'ancienne adresse du livre du mois : elle ne rend rien et redirige '
+        'vers RH · Paie ▸ Paiements, lui-même gardé',
+    '/rh-paie/paie':
+        'l\'ancien livre du mois, retiré : ne rend rien et redirige vers '
+        'Paiements, lui-même gardé',
     '/boutique/boutique-historique':
         'ancienne adresse de l\'historique : elle ne rend rien et redirige '
         'vers le tableau de bord, lui-même gardé',

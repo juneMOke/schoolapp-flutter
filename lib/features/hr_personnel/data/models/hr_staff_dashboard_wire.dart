@@ -15,6 +15,9 @@ abstract final class HrStaffDashboardWire {
   /// le serveur refuserait en 400 : il ne connaît pas de catégorie absente.
   static String? category(HrCategoryKey? key) => key?.category?.wire;
 
+  static String? dossier(HrRosterQuery query) =>
+      query.incompleteOnly ? 'INCOMPLETE' : null;
+
   /// Une recherche blanche ne part pas.
   static String? search(String text) {
     final trimmed = text.trim();

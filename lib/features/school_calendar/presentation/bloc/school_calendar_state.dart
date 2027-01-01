@@ -6,6 +6,7 @@ import 'package:school_app_flutter/features/school_calendar/domain/entities/cale
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_scope_options.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/school_calendar.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/repositories/school_calendar_repository.dart';
+import 'package:school_app_flutter/features/school_calendar/domain/services/exam_on_holiday.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/services/calendar_days.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/services/calendar_phase_rule.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/bloc/calendar_summary.dart';
@@ -37,6 +38,9 @@ class SchoolCalendarState extends Equatable {
   /// Les gestes encore sur l'appareil, par calendrier.
   final Map<String, int> libraryPending;
 
+  /// Les ajouts refusés parce que leur brouillon a été supprimé ailleurs.
+  final List<SchoolEventRecord> orphans;
+
   final CalendarView view;
 
   /// Le mois affiché, par son premier jour.
@@ -63,6 +67,7 @@ class SchoolCalendarState extends Equatable {
     this.pendingCount = 0,
     this.libraryEvents = const {},
     this.libraryPending = const {},
+    this.orphans = const [],
     this.view = CalendarView.month,
     this.month,
     this.selectedDay,
@@ -109,10 +114,23 @@ class SchoolCalendarState extends Equatable {
     return null;
   }
 
-  /// Le rythme effectif : le choix, sinon celui du plus grand nombre de
-  /// cycles ; `null` si l'école n'en déclare aucun.
-  PeriodRhythm? get effectiveRhythm {
-    final rhythms = scopes.rhythms;
+  /// Les rythmes de l'école dont le cadre de [yearLabel] porte des périodes :
+  /// un cycle au rythme absent du cadre n'ouvre pas un calendrier vide. Sans
+  /// cadre, ou s'il n'en porte aucun, ceux de l'école.
+  List<PeriodRhythm> rhythmsOf(String? yearLabel) {
+    final framework = yearLabel == null ? null : library.frameworkOf(yearLabel);
+    final carried = {
+      for (final e in framework?.items ?? const <CalendarElement>[])
+        if (e.nature == CalendarNature.period) ?e.rhythm,
+    };
+    final kept = scopes.rhythms.where(carried.contains).toList();
+    return kept.isEmpty ? scopes.rhythms : kept;
+  }
+
+  /// Le rythme lu dans l'année [yearLabel] : le choix, sinon celui du plus
+  /// grand nombre de cycles ; `null` si l'école n'en déclare aucun.
+  PeriodRhythm? rhythmFor(String? yearLabel) {
+    final rhythms = rhythmsOf(yearLabel);
     if (rhythm != null && rhythms.contains(rhythm)) return rhythm;
     return rhythms.isEmpty ? null : rhythms.first;
   }
@@ -130,8 +148,8 @@ class SchoolCalendarState extends Equatable {
     return CalendarSummary(
       elements: resolveCalendarElements(
         national: library.frameworkOf(c.yearLabel)?.items ?? const [],
-        events: isOpen ? events : (libraryEvents[c.id] ?? const []),
-        rhythm: effectiveRhythm,
+        events: recordsOf(c),
+        rhythm: rhythmFor(c.yearLabel),
       ),
       pendingCount: isOpen ? pendingCount : (libraryPending[c.id] ?? 0),
     );
@@ -147,7 +165,6 @@ class SchoolCalendarState extends Equatable {
     return null;
   }
 
-  /// Ce que montrent les vues, après légende, source et « à vérifier ».
   /// Les éléments de la source retenue (Tout | National | Interne) : les
   /// compteurs de la légende les suivent (CAL-I9).
   List<CalendarElement> get sourcedElements => [
@@ -157,10 +174,73 @@ class SchoolCalendarState extends Equatable {
         e,
   ];
 
+  /// Ce que montrent les vues, après légende, source et « à vérifier ».
   List<CalendarElement> get visibleElements => [
     for (final e in sourcedElements)
       if (!hiddenNatures.contains(e.nature) && (!verifyOnly || e.toVerify)) e,
   ];
+
+  /// Le jour de l'agenda : le jour choisi, sinon aujourd'hui dans le mois
+  /// affiché, sinon le premier jour de l'année dans ce mois.
+  DateTime? get agendaDay {
+    final shown = month;
+    final c = calendar;
+    if (shown == null || c == null) return null;
+    bool inMonth(DateTime d) => d.year == shown.year && d.month == shown.month;
+    if (selectedDay case final day? when inMonth(day)) return day;
+    final now = CalendarDays.of(today);
+    if (inMonth(now) && CalendarDays.within(now, c.startDate, c.endDate)) {
+      return now;
+    }
+    return inMonth(c.startDate) ? CalendarDays.of(c.startDate) : shown;
+  }
+
+  /// Les événements de l'école hors des bornes de l'année : le serveur
+  /// refuserait la publication (`CALENDAR_EVENTS_OUT_OF_YEAR`).
+  ///
+  /// Comme lui, on passe les remplacements devenus orphelins (aucune vue ne
+  /// les montre : on ne pourrait pas les corriger) et les ajouts refusés,
+  /// qu'il ne connaît pas.
+  List<CalendarElement> outOfYearOf(SchoolCalendar c) {
+    final records = [
+      for (final r in recordsOf(c))
+        if (!r.isRejectedCreation) r,
+    ];
+    final national = library.frameworkOf(c.yearLabel)?.items ?? const [];
+    return [
+      for (final e in resolveCalendarElements(
+        national: national,
+        events: records,
+        rhythm: null,
+      ))
+        if (!e.isNational &&
+            (!CalendarDays.within(e.startDate, c.startDate, c.endDate) ||
+                !CalendarDays.within(e.endDate, c.startDate, c.endDate)))
+          e,
+    ];
+  }
+
+  /// Les examens de l'école posés seulement sur des fériés : le serveur
+  /// refuserait la publication (`CALENDAR_EXAM_ON_HOLIDAY`). Comme lui, on ne
+  /// juge pas un remplacement.
+  List<CalendarElement> examsOnHolidayOf(SchoolCalendar c) {
+    final national = library.frameworkOf(c.yearLabel)?.items ?? const [];
+    return [
+      for (final r in recordsOf(c))
+        if (!r.isRejectedCreation &&
+            r.element.nature == CalendarNature.exam &&
+            !r.element.isReplacement &&
+            ExamOnHoliday.blocks(
+              r.element.startDate,
+              r.element.endDate,
+              national,
+            ))
+          r.element,
+    ];
+  }
+
+  List<SchoolEventRecord> recordsOf(SchoolCalendar c) =>
+      c.yearLabel == openYear ? events : (libraryEvents[c.id] ?? const []);
 
   SchoolEventRecord? recordOf(String elementId) {
     for (final r in events) {
@@ -182,6 +262,7 @@ class SchoolCalendarState extends Equatable {
     int? pendingCount,
     Map<String, List<SchoolEventRecord>>? libraryEvents,
     Map<String, int>? libraryPending,
+    List<SchoolEventRecord>? orphans,
     CalendarView? view,
     DateTime? month,
     DateTime? selectedDay,
@@ -201,6 +282,7 @@ class SchoolCalendarState extends Equatable {
     pendingCount: pendingCount ?? this.pendingCount,
     libraryEvents: libraryEvents ?? this.libraryEvents,
     libraryPending: libraryPending ?? this.libraryPending,
+    orphans: orphans ?? this.orphans,
     view: view ?? this.view,
     month: month ?? this.month,
     selectedDay: clearSelectedDay ? null : (selectedDay ?? this.selectedDay),
@@ -223,6 +305,7 @@ class SchoolCalendarState extends Equatable {
     pendingCount,
     libraryEvents,
     libraryPending,
+    orphans,
     view,
     month,
     selectedDay,

@@ -1,4 +1,5 @@
 import 'package:school_app_flutter/core/helpers/json_fields.dart';
+import 'package:school_app_flutter/core/offline/author_ref_dto.dart';
 import 'package:school_app_flutter/core/offline/keyset_page.dart';
 import 'package:school_app_flutter/core/offline/record_sync_state.dart';
 
@@ -19,6 +20,11 @@ class SuspensionPeriodDto {
   final String? reactivatedBy;
   final String? serverUpdatedAt;
 
+  /// Les auteurs résolus par le serveur (Dossier v2, contrat §2.5) ; le
+  /// texte brut [suspendedBy] / [reactivatedBy] reste celui de la v1.
+  final AuthorRefDto? suspendedByUser;
+  final AuthorRefDto? reactivatedByUser;
+
   const SuspensionPeriodDto({
     required this.id,
     required this.enrollmentId,
@@ -32,6 +38,8 @@ class SuspensionPeriodDto {
     this.reactivatedAt,
     this.reactivatedBy,
     this.serverUpdatedAt,
+    this.suspendedByUser,
+    this.reactivatedByUser,
   });
 
   bool get isOpen => reactivatedAt == null;
@@ -63,6 +71,8 @@ class SuspensionPeriodDto {
       reactivatedAt: raw.instant('reactivatedAt'),
       reactivatedBy: raw.text('reactivatedBy'),
       serverUpdatedAt: raw.instant('serverUpdatedAt'),
+      suspendedByUser: AuthorRefDto.tryParse(raw['suspendedByUser']),
+      reactivatedByUser: AuthorRefDto.tryParse(raw['reactivatedByUser']),
     );
   }
 
@@ -83,6 +93,10 @@ class SuspensionPeriodDto {
         'reactivated_at': reactivatedAt,
         'reactivated_by': reactivatedBy,
         'server_updated_at': serverUpdatedAt,
+        'suspended_by_user_id': suspendedByUser?.id,
+        'suspended_by_user_name': suspendedByUser?.name,
+        'reactivated_by_user_id': reactivatedByUser?.id,
+        'reactivated_by_user_name': reactivatedByUser?.name,
         'pending_op': null,
         'sync_status': RecordSyncState.synced.dbValue,
         'sync_error': null,

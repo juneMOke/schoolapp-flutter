@@ -21,6 +21,14 @@ abstract final class HrAttendanceJson {
   static int count(Map<String, dynamic> json, String key) =>
       (json[key] as num).toInt();
 
+  /// Un compteur ajouté en v2 : un serveur d'avant ne l'envoie pas.
+  static int added(Map<String, dynamic> json, String key) =>
+      (json[key] as num?)?.toInt() ?? 0;
+
+  /// Une liste ajoutée en v2 : absente d'un serveur d'avant.
+  static List<Map<String, dynamic>> addedList(Object? json) =>
+      json == null ? const [] : list(json);
+
   /// Un taux en % : `null` quand rien n'est pointé.
   static int? rate(Map<String, dynamic> json, String key) =>
       (json[key] as num?)?.toInt();

@@ -43,6 +43,7 @@ class AccueilModulesFactory {
       _hrPayroll(l10n),
       _classes(l10n),
       _cours(l10n),
+      _teaching(l10n),
       _agenda(l10n),
       _resultats(l10n),
       _disciplines(l10n),
@@ -157,6 +158,12 @@ class AccueilModulesFactory {
           subMenuId: MenuConstants.ticketPrinterId,
           title: l10n.subMenuTicketPrinter,
         ),
+        // Finances v2 · frais et échéances : même arborescence que le menu.
+        _page(
+          menuId: menuId,
+          subMenuId: MenuConstants.finFeesId,
+          title: l10n.finFeesSubMenu,
+        ),
       ],
     );
   }
@@ -211,6 +218,11 @@ class AccueilModulesFactory {
           subMenuId: MenuConstants.boutiqueAchatsId,
           title: l10n.subMenuBoutiqueTill,
         ),
+        _page(
+          menuId: menuId,
+          subMenuId: MenuConstants.boutiqueStockId,
+          title: l10n.boutiqueStockMenu,
+        ),
       ],
     );
   }
@@ -240,6 +252,40 @@ class AccueilModulesFactory {
           menuId: menuId,
           subMenuId: MenuConstants.expenseQueueId,
           title: l10n.subMenuExpenseQueue,
+        ),
+        _page(
+          menuId: menuId,
+          subMenuId: MenuConstants.expenseSalariesId,
+          title: l10n.subMenuExpenseSalaries,
+        ),
+      ],
+    );
+  }
+
+  /// Orga pédagogique — les programmes de l'école.
+  static AccueilModule _teaching(AppLocalizations l10n) {
+    const menuId = MenuConstants.teachingMenuId;
+    return AccueilModule(
+      id: menuId,
+      title: l10n.menuTeaching,
+      description: l10n.accueilModuleTeachingDescription,
+      icon: Icons.layers_outlined,
+      tone: AccueilModuleTones.of(menuId),
+      subModules: [
+        _page(
+          menuId: menuId,
+          subMenuId: MenuConstants.schoolProgrammesId,
+          title: l10n.subMenuSchoolProgrammes,
+        ),
+        _page(
+          menuId: menuId,
+          subMenuId: MenuConstants.classCoursesId,
+          title: l10n.subMenuClassCourses,
+        ),
+        _page(
+          menuId: menuId,
+          subMenuId: MenuConstants.teacherJournalsId,
+          title: l10n.subMenuTeacherJournals,
         ),
       ],
     );
@@ -340,8 +386,13 @@ class AccueilModulesFactory {
         ),
         _page(
           menuId: menuId,
-          subMenuId: MenuConstants.hrPayrollId,
-          title: l10n.subMenuPayroll,
+          subMenuId: MenuConstants.hrPayrollPaymentsId,
+          title: l10n.subMenuPayrollPayments,
+        ),
+        _page(
+          menuId: menuId,
+          subMenuId: MenuConstants.hrPayrollRecordsId,
+          title: l10n.subMenuPayrollRecords,
         ),
         _page(
           menuId: menuId,
@@ -519,6 +570,11 @@ class AccueilModulesFactory {
           menuId: menuId,
           subMenuId: MenuConstants.resultatsBulletinsId,
           title: l10n.bulletinsMenu,
+        ),
+        _page(
+          menuId: menuId,
+          subMenuId: MenuConstants.resultatsDocumentsId,
+          title: l10n.docMenu,
         ),
       ],
     );

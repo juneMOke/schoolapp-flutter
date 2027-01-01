@@ -10,8 +10,8 @@ import 'package:school_app_flutter/features/payroll/domain/entities/payroll_dedu
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_settings.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_snapshot.dart';
 import 'package:school_app_flutter/features/payroll/domain/repositories/payroll_deduction_repository.dart';
-import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_settings_page.dart';
 
+import '../payroll_config_samples.dart';
 import '../../../test_helpers/reference_formats.dart';
 import 'payroll_screen_harness.dart';
 
@@ -98,7 +98,7 @@ void main() {
       ]),
       permissions: direction,
       deductions: deductions,
-      child: const PayrollSettingsScreen(),
+      child: payrollConfigScreen(),
     );
 
     expect(find.text('Retenues de l\'école'), findsOneWidget);
@@ -110,10 +110,13 @@ void main() {
       snapshot: _snapshot(const []),
       permissions: direction,
       deductions: deductions,
-      child: const PayrollSettingsScreen(),
+      child: payrollConfigScreen(),
     );
 
-    await tester.ensureVisible(find.text('Ajouter une rubrique'));
+    await Scrollable.ensureVisible(
+      tester.element(find.text('Ajouter une rubrique')),
+      alignment: 0.5,
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.text('Ajouter une rubrique'));
     await tester.pumpAndSettle();
@@ -131,7 +134,7 @@ void main() {
       snapshot: _snapshot(const [cards]),
       permissions: direction,
       deductions: deductions,
-      child: const PayrollSettingsScreen(),
+      child: payrollConfigScreen(),
     );
     await tester.pumpAndSettle();
 
@@ -150,7 +153,7 @@ void main() {
       snapshot: _snapshot(const [cards]),
       permissions: direction,
       deductions: deductions,
-      child: const PayrollSettingsScreen(),
+      child: payrollConfigScreen(),
     );
 
     await tester.tap(find.text('Ajouter une rubrique'));
@@ -188,7 +191,7 @@ void main() {
       snapshot: _snapshot(const []),
       permissions: direction,
       deductions: deductions,
-      child: const PayrollSettingsScreen(),
+      child: payrollConfigScreen(),
     );
 
     await tester.tap(find.text('Ajouter une rubrique'));
@@ -219,7 +222,7 @@ void main() {
       snapshot: _snapshot(const [cards], frozenCustomOn: cards.id),
       permissions: direction,
       deductions: deductions,
-      child: const PayrollSettingsScreen(),
+      child: payrollConfigScreen(),
     );
 
     await tester.tap(find.byTooltip('Actions de la rubrique'));
@@ -246,7 +249,7 @@ void main() {
       snapshot: _snapshot(const []),
       permissions: direction,
       deductions: deductions,
-      child: const PayrollSettingsScreen(),
+      child: payrollConfigScreen(),
     );
 
     expect(find.text('Aucune rubrique pour l\'instant.'), findsOneWidget);
@@ -277,7 +280,7 @@ void main() {
       ]),
       permissions: direction,
       deductions: deductions,
-      child: const PayrollSettingsScreen(),
+      child: payrollConfigScreen(),
     );
 
     expect(
@@ -304,7 +307,7 @@ void main() {
       ]),
       permissions: direction,
       deductions: deductions,
-      child: const PayrollSettingsScreen(),
+      child: payrollConfigScreen(),
     );
 
     expect(find.textContaining('Six rubriques actives'), findsNothing);
@@ -326,7 +329,7 @@ void main() {
         ),
       ]),
       deductions: deductions,
-      child: const PayrollSettingsScreen(),
+      child: payrollConfigScreen(),
     );
 
     expect(find.text('CARTE'), findsOneWidget);
@@ -340,7 +343,7 @@ void main() {
       tester,
       snapshot: _snapshot(const [cards]),
       deductions: deductions,
-      child: const PayrollSettingsScreen(),
+      child: payrollConfigScreen(),
     );
 
     expect(find.text('Frais des cartes'), findsOneWidget);
@@ -364,7 +367,7 @@ void main() {
       ]),
       permissions: direction,
       deductions: deductions,
-      child: const PayrollSettingsScreen(),
+      child: payrollConfigScreen(),
     );
 
     expect(

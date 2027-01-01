@@ -15,13 +15,12 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// éléments ne tiennent pas.
 ///
 /// Les bandes se posent par-dessus (`CalendarMonthBand`) ; la case reste la
-/// cible d'un jour libre (CAL-I6) ou de sa sélection en compact (I7).
+/// cible du jour (CAL-I6), et un jour libre survolé propose « + Ajouter ».
 class CalendarMonthDayCell extends StatelessWidget {
   final DateTime day;
   final bool inMonth;
   final bool isToday;
   final bool isSelected;
-  final bool compact;
   final bool narrow;
   final bool first;
   final double headerHeight;
@@ -29,6 +28,13 @@ class CalendarMonthDayCell extends StatelessWidget {
   /// La marge au-dessus du numéro.
   final double top;
   final int hidden;
+
+  /// Jour libre, et le droit d'ajouter.
+  final bool canAdd;
+
+  /// Ce que contient le jour, pour le lecteur d'écran : les bandes, posées
+  /// par-dessus, ne disent pas à quels jours elles s'étendent.
+  final List<String> titles;
   final VoidCallback? onTap;
 
   const CalendarMonthDayCell({
@@ -37,19 +43,27 @@ class CalendarMonthDayCell extends StatelessWidget {
     required this.inMonth,
     required this.isToday,
     required this.isSelected,
-    required this.compact,
     required this.narrow,
     required this.first,
     required this.headerHeight,
     required this.top,
     required this.hidden,
+    this.canAdd = false,
+    this.titles = const [],
     this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final label = MaterialLocalizations.of(context).formatFullDate(day);
+    final label = [
+      l10n.agdYearDayItems(
+        MaterialLocalizations.of(context).formatFullDate(day),
+        titles.length,
+      ),
+      if (isToday) l10n.schoolCalendarToday,
+      ...titles,
+    ].join(', ');
     final weekend = day.weekday >= DateTime.saturday;
     final background = isSelected
         ? AppColors.calendarSelectedSurface
@@ -63,98 +77,140 @@ class CalendarMonthDayCell extends StatelessWidget {
     final shortMonth = MaterialLocalizations.of(
       context,
     ).formatShortMonthDay(day).replaceAll(RegExp(r'\d'), '').trim();
-    return EteeloActivatable(
-      onActivate: onTap,
-      semanticLabel: label,
-      builder: (context, highlight) => DecoratedBox(
-        decoration: BoxDecoration(
-          color: highlight.any && !isSelected
-              ? AppColors.calendarHover
-              : background,
-          border: first
-              ? null
-              : const Border(
-                  left: BorderSide(color: AppColors.calendarMonthGridLine),
-                ),
-        ),
-        child: CustomPaint(
-          painter: inMonth || isSelected ? null : const CalendarHatchPainter(),
-          child: Padding(
-            padding: EdgeInsets.fromLTRB(
-              compact ? AppSpacing.xs / 2 : AppSpacing.sm,
-              top,
-              compact ? AppSpacing.xs / 2 : AppSpacing.sm,
-              AppSpacing.xs,
-            ),
-            child: Column(
-              crossAxisAlignment: compact
-                  ? CrossAxisAlignment.center
-                  : CrossAxisAlignment.start,
-              children: [
-                SizedBox(
-                  height: headerHeight,
-                  child: Row(
-                    mainAxisAlignment: compact
-                        ? MainAxisAlignment.center
-                        : MainAxisAlignment.start,
-                    children: [
-                      _DayNumber(
-                        day: day.day,
-                        isToday: isToday,
-                        dim: !inMonth,
-                        weekend: weekend,
-                      ),
-                      if (isToday && !narrow) ...[
-                        const SizedBox(width: AppSpacing.xs),
-                        Flexible(
-                          child: Text(
-                            l10n.schoolCalendarToday,
-                            maxLines: 1,
-                            overflow: TextOverflow.fade,
-                            softWrap: false,
-                            style: AppTypography.calendarCount.copyWith(
-                              color: AppColors.terreCuite,
-                            ),
-                          ),
-                        ),
-                      ] else if (day.day == 1 && !narrow) ...[
-                        const SizedBox(width: AppSpacing.xs),
-                        Flexible(
-                          child: Text(
-                            shortMonth,
-                            maxLines: 1,
-                            softWrap: false,
-                            overflow: TextOverflow.fade,
-                            style: AppTypography.labelSmall.copyWith(
-                              color: AppColors.textMuted,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-                const Spacer(),
-                if (hidden > 0)
-                  Text(
-                    compact
-                        ? l10n.calendarMonthMoreCompact(hidden)
-                        : l10n.calendarMonthMore(hidden),
-                    maxLines: 1,
-                    softWrap: false,
-                    overflow: TextOverflow.fade,
-                    style: AppTypography.labelSmall.copyWith(
-                      color: AppColors.bleuArdoise,
-                      fontWeight: FontWeight.w600,
+    return Semantics(
+      selected: isSelected,
+      child: EteeloActivatable(
+        onActivate: onTap,
+        semanticLabel: label,
+        builder: (context, highlight) => ExcludeSemantics(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: highlight.any && !isSelected
+                  ? AppColors.calendarHover
+                  : background,
+              border: first
+                  ? null
+                  : const Border(
+                      left: BorderSide(color: AppColors.calendarMonthGridLine),
                     ),
-                  ),
-              ],
+            ),
+            child: CustomPaint(
+              painter: inMonth || isSelected
+                  ? null
+                  : const CalendarHatchPainter(),
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(
+                  AppSpacing.sm,
+                  top,
+                  AppSpacing.sm,
+                  AppSpacing.xs,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      height: headerHeight,
+                      child: Row(
+                        children: [
+                          _DayNumber(
+                            day: day.day,
+                            isToday: isToday,
+                            dim: !inMonth,
+                            weekend: weekend,
+                          ),
+                          if (isToday && !narrow) ...[
+                            const SizedBox(width: AppSpacing.xs),
+                            Flexible(
+                              child: Text(
+                                l10n.schoolCalendarToday,
+                                maxLines: 1,
+                                overflow: TextOverflow.fade,
+                                softWrap: false,
+                                style: AppTypography.calendarCount.copyWith(
+                                  color: AppColors.terreCuite,
+                                ),
+                              ),
+                            ),
+                          ] else if (day.day == 1 && !narrow) ...[
+                            const SizedBox(width: AppSpacing.xs),
+                            Flexible(
+                              child: Text(
+                                shortMonth,
+                                maxLines: 1,
+                                softWrap: false,
+                                overflow: TextOverflow.fade,
+                                style: AppTypography.labelSmall.copyWith(
+                                  color: AppColors.textMuted,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                    const Spacer(),
+                    if (canAdd && highlight.any)
+                      _AddPill(label: l10n.schoolCalendarAdd)
+                    else if (hidden > 0)
+                      Text(
+                        l10n.calendarMonthMore(hidden),
+                        maxLines: 1,
+                        softWrap: false,
+                        overflow: TextOverflow.fade,
+                        style: AppTypography.labelSmall.copyWith(
+                          color: AppColors.bleuArdoise,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                  ],
+                ),
+              ),
             ),
           ),
         ),
       ),
     );
   }
+}
+
+/// « + Ajouter » au survol d'un jour libre ; toute la case répond.
+class _AddPill extends StatelessWidget {
+  final String label;
+
+  const _AddPill({required this.label});
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(
+      horizontal: AppSpacing.sm,
+      vertical: AppSpacing.xs / 2,
+    ),
+    decoration: const BoxDecoration(
+      color: AppColors.bleuProfond,
+      borderRadius: AppRadius.brPill,
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const Icon(
+          Icons.add_rounded,
+          size: AppDimensions.agdYearAddPillIcon,
+          color: AppColors.textOnDark,
+        ),
+        Flexible(
+          child: Text(
+            label,
+            maxLines: 1,
+            softWrap: false,
+            overflow: TextOverflow.fade,
+            style: AppTypography.calendarCount.copyWith(
+              color: AppColors.textOnDark,
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 class _DayNumber extends StatelessWidget {

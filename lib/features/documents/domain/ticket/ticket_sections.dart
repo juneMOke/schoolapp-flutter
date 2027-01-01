@@ -124,33 +124,45 @@ abstract final class TicketSections {
     final enteredDay = TicketTextPrimitives.formatDate(enteredAt);
     final enteredTime = TicketTextPrimitives.formatTime(enteredAt);
     if (issuedOn == null) {
-      TicketTextPrimitives.addPair(
-        lines,
-        '$dateLabel $enteredDay',
-        enteredTime,
-        width,
-      );
-    } else {
-      lines.addAll(
-        TicketTextPrimitives.wrapped(
-          '$dateLabel ${TicketTextPrimitives.formatDate(issuedOn)}',
+      sheet.field(
+        dateLabel,
+        () => TicketTextPrimitives.addPair(
+          lines,
+          '$dateLabel $enteredDay',
+          enteredTime,
           width,
         ),
       );
-      TicketTextPrimitives.addPair(
-        lines,
-        '$enteredAtLabel $enteredDay',
-        enteredTime,
-        width,
+    } else {
+      sheet.field(
+        dateLabel,
+        () => lines.addAll(
+          TicketTextPrimitives.wrapped(
+            '$dateLabel ${TicketTextPrimitives.formatDate(issuedOn)}',
+            width,
+          ),
+        ),
+      );
+      sheet.field(
+        enteredAtLabel,
+        () => TicketTextPrimitives.addPair(
+          lines,
+          '$enteredAtLabel $enteredDay',
+          enteredTime,
+          width,
+        ),
       );
     }
     // Sur une pièce, l'imputabilité HUMAINE complète la cryptographique : sans
     // caissier nommé, un écart de tiroir en fin de journée ne s'arbitre pas.
-    TicketTextPrimitives.addOptional(
-      lines,
+    sheet.field(
       cashierLabel,
-      cashierFullName,
-      width,
+      () => TicketTextPrimitives.addOptional(
+        lines,
+        cashierLabel,
+        cashierFullName,
+        width,
+      ),
     );
   }
 
@@ -167,20 +179,37 @@ abstract final class TicketSections {
     required String phoneLabel,
     String? fullName,
     String? phoneNumber,
+    String? relationship,
   }) {
     final name = fullName?.trim() ?? '';
     final phone = phoneNumber?.trim() ?? '';
     if (name.isEmpty && phone.isEmpty) return;
     final width = sheet.width;
     if (name.isNotEmpty) {
-      sheet.lines.addAll(
-        TicketTextPrimitives.wrapped(
-          '$payerLabel ${name.toUpperCase()}',
-          width,
+      // Le lien avec l'élève (guichet v2, §2.3) à côté du nom, entre
+      // parenthèses : il qualifie la personne, il n'est pas un second nom.
+      final link = relationship?.trim() ?? '';
+      sheet.field(
+        payerLabel,
+        () => sheet.lines.addAll(
+          TicketTextPrimitives.wrapped(
+            link.isEmpty
+                ? '$payerLabel ${name.toUpperCase()}'
+                : '$payerLabel ${name.toUpperCase()} ($link)',
+            width,
+          ),
         ),
       );
     }
-    TicketTextPrimitives.addOptional(sheet.lines, phoneLabel, phone, width);
+    sheet.field(
+      phoneLabel,
+      () => TicketTextPrimitives.addOptional(
+        sheet.lines,
+        phoneLabel,
+        phone,
+        width,
+      ),
+    );
     sheet.lines.add(TicketTextPrimitives.rule(width));
   }
 

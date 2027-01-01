@@ -8,28 +8,34 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 /// La légende nomme chaque état qu'une case peut prendre — y compris la
 /// case remplacée par une écriture venue d'ailleurs.
 void main() {
-  testWidgets('la case « modifiée ailleurs » a son entrée', (tester) async {
-    await tester.pumpWidget(
-      MaterialApp(
-        locale: const Locale('fr'),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: Scaffold(
-          body: CoteBulletinLegend(
-            columns: const [],
-            enterMove: CoteMove.down,
-            showKeyboardHelp: false,
-            onToggleEnter: () {},
+  Future<void> pump(WidgetTester tester, {required bool changed}) =>
+      tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('fr'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: CoteBulletinLegend(
+              columns: const [],
+              cours: const [],
+              enterMove: CoteMove.down,
+              onToggleEnter: () {},
+              hasCalculated: false,
+              hasChanged: changed,
+            ),
           ),
         ),
-      ),
-    );
+      );
+
+  testWidgets('« modifiée ailleurs » n\'est nommée que si une case l\'est', (
+    tester,
+  ) async {
+    await pump(tester, changed: false);
+    expect(find.text('À saisir'), findsOneWidget);
+    expect(find.text('Modifiée ailleurs'), findsNothing);
+
+    await pump(tester, changed: true);
     expect(find.text('Modifiée ailleurs'), findsOneWidget);
-    // « Moins de la moitié » se souligne, comme les notes qu'il décrit.
-    expect(
-      tester.widget<Text>(find.text('Moins de la moitié')).style?.decoration,
-      TextDecoration.underline,
-    );
   });
 
   test('le liseré de la case modifiée tient 3:1 sur son fond', () {

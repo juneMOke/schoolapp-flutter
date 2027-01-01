@@ -15,6 +15,9 @@ class EnrollmentAggregateRequest {
     return <String, dynamic>{
       // authorId au top-level (ADR-010 D-05) : recopié depuis la commande figée.
       if (command.authorId != null) 'authorId': command.authorId,
+      // L'instant de l'enregistrement local (Dossier v2, contrat §2.3) :
+      // date la ligne du journal, ne change pas la règle d'écriture.
+      'clientUpdatedAt': ?command.clientUpdatedAt,
       'enrollment': <String, dynamic>{
         'id': e.id,
         'studentId': s.id,
@@ -30,7 +33,9 @@ class EnrollmentAggregateRequest {
         'firstName': _nullIfBlank(s.firstName),
         'lastName': s.lastName,
         'surname': s.surname,
-        'dateOfBirth': s.dateOfBirth,
+        // Date inconnue (avenant du 18/12) : `null`, jamais `''` ni une
+        // fausse date — le serveur en fait un manque BIRTH_DATE.
+        'dateOfBirth': _nullIfBlank(s.dateOfBirth),
         'gender': s.gender,
         'previousSchoolName': e.previousSchoolName,
         'previousAcademicYear': e.previousAcademicYear,
@@ -49,6 +54,12 @@ class EnrollmentAggregateRequest {
         // `[]` systématique dirait « retire tout » à un serveur qui ne porte
         // pas encore le champ, et le dira demain à celui qui le porte.
         if (e.reductionCodes.isNotEmpty) 'reductionCodes': e.reductionCodes,
+        // L'instant du guichet (TDB v2, contrat §1) : omis quand inconnu, le
+        // serveur range alors l'inscription en « heure inconnue ».
+        'recordedAt': ?e.recordedAt,
+        // Q9 : toujours porté par un payload neuf (O3) ; omis pour un payload
+        // d'avant v203, et le serveur garde alors la valeur rangée (§3.1).
+        'firstSchooling': ?e.firstSchooling,
       },
       'student': <String, dynamic>{
         'id': s.id,
@@ -56,9 +67,12 @@ class EnrollmentAggregateRequest {
         'lastName': s.lastName,
         'surname': s.surname,
         'gender': s.gender,
-        'dateOfBirth': s.dateOfBirth,
-        'birthPlace': s.birthPlace,
-        'nationality': s.nationality,
+        'dateOfBirth': _nullIfBlank(s.dateOfBirth),
+        // Lieu inconnu (avenant du 18/12) : `null`, jamais `''`.
+        'birthPlace': _nullIfBlank(s.birthPlace),
+        // Avenant A1 (contrat v2.2) : jamais `null` (valeur gardée par le
+        // serveur) ; une nationalité vidée part en `''`, ce qui l'efface.
+        'nationality': s.nationality.trim(),
         'city': s.city,
         'district': s.district,
         'municipality': s.municipality,
@@ -66,6 +80,9 @@ class EnrollmentAggregateRequest {
         'address': s.address,
         'schoolLevelId': e.schoolLevelId,
         'schoolLevelGroupId': e.schoolLevelGroupId,
+        // v2.2 (contrat §4c) : lève POSSIBLE_DUPLICATE_STUDENT, jamais
+        // DUPLICATE_STUDENT ; omis tant que rien n'a été écarté.
+        'confirmedNotDuplicate': ?e.confirmedNotDuplicate,
       },
       'parents': command.parents
           .map(

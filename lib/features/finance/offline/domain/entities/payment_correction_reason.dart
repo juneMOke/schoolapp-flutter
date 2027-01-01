@@ -17,25 +17,54 @@ enum PaymentCorrectionReason {
   wrongAllocation('WRONG_ALLOCATION', PaymentCorrectionGesture.replace),
   wrongStudent('WRONG_STUDENT', PaymentCorrectionGesture.replace),
 
+  /// Erreur de devise (Finances v2, contrat §3.4) : jamais proposée par les
+  /// écrans v1.
+  wrongCurrency('WRONG_CURRENCY', null, offeredInV1: false),
+
   /// Valable pour les deux gestes ; la précision devient obligatoire.
   other('OTHER', null);
 
-  const PaymentCorrectionReason(this.code, this._gesture);
+  const PaymentCorrectionReason(
+    this.code,
+    this._gesture, {
+    this.offeredInV1 = true,
+  });
 
   final String code;
   final PaymentCorrectionGesture? _gesture;
 
-  /// Le motif a un sens pour ce geste. `WRONG_STUDENT` sans remplaçant, ou
-  /// `DUPLICATE` avec un remplaçant, ne décrivent rien de réel.
+  /// Le motif figure dans les listes par geste des écrans v1.
+  final bool offeredInV1;
+
+  /// La **liste unique** des Finances v2 (contrat §3.4), pour annuler comme
+  /// pour corriger, dans l'ordre de la spec. Le serveur ne lie aucun motif à
+  /// un geste ; `REFUNDED` et `WRONG_DEVICE` restent lisibles, plus proposés.
+  static const List<PaymentCorrectionReason> unified = [
+    wrongAmount,
+    wrongStudent,
+    wrongAllocation,
+    wrongCurrency,
+    duplicate,
+    other,
+  ];
+
+  /// Le motif a un sens pour ce geste : tout motif de la liste unique vaut
+  /// pour les deux gestes ; `REFUNDED` et `WRONG_DEVICE`, hérités, ne valent
+  /// que pour une annulation.
   bool fits(PaymentCorrectionGesture gesture) =>
-      _gesture == null || _gesture == gesture;
+      unified.contains(this) || _gesture == null || _gesture == gesture;
 
   bool get requiresDetail => this == PaymentCorrectionReason.other;
 
-  /// Les motifs proposés pour un geste, dans l'ordre d'affichage.
+  /// Les motifs proposés par les écrans v1 pour un geste, dans l'ordre
+  /// d'affichage.
   static List<PaymentCorrectionReason> forGesture(
     PaymentCorrectionGesture gesture,
-  ) => values.where((r) => r.fits(gesture)).toList(growable: false);
+  ) => values
+      .where(
+        (r) => r.offeredInV1 && (r._gesture == null || r._gesture == gesture),
+      )
+      .toList(growable: false);
 
   static PaymentCorrectionReason? fromCode(String? code) {
     for (final reason in values) {

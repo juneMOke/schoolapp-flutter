@@ -9,12 +9,16 @@ import 'package:school_app_flutter/features/staff/domain/entities/staff_member_d
 /// vides mis à `null`, téléphone en E.164, diplômes entièrement vides écartés,
 /// matières seulement pour un enseignant.
 ///
+/// Un grade vide part comme **effacement** (`""`) si la fiche en portait un
+/// ([of], `gradeKnown`) : `null` dit au serveur de garder l'ancien.
+///
 /// Rend `null` si la fiche est incomplète : elle aurait dû être refusée par la
 /// validation, et le dépôt ne fabrique pas de valeur à sa place.
 abstract final class StaffMemberInputMapper {
   static StaffMemberInputDto? of(
     StaffMemberDraft draft, {
     required String clientUpdatedAt,
+    bool gradeKnown = false,
   }) {
     final sex = draft.sex;
     final category = draft.category;
@@ -42,7 +46,7 @@ abstract final class StaffMemberInputMapper {
       address: optional(draft.address),
       category: category.wire,
       jobTitle: draft.jobTitle.trim(),
-      grade: optional(draft.grade),
+      grade: optional(draft.grade) ?? (gradeKnown ? '' : null),
       entryDate: entryDate,
       branches: draft.isTeacher
           ? [

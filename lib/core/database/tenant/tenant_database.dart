@@ -38,6 +38,9 @@ class TenantDatabase implements Database, TenantScope {
   /// session.
   int _epoch = 0;
 
+  @override
+  int get epoch => _epoch;
+
   /// École attachée, ou `null`.
   String? get schoolId => _schoolId;
 

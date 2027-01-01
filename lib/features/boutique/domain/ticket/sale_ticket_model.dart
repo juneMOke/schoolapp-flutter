@@ -25,6 +25,9 @@ class SaleTicketLine extends Equatable {
   /// L'enfant à qui l'article est destiné, `null` en walk-in.
   final String? beneficiaryName;
 
+  /// Payé, pas encore remis : le ticket fait foi au réassort.
+  final int later;
+
   const SaleTicketLine({
     required this.label,
     required this.quantity,
@@ -34,6 +37,7 @@ class SaleTicketLine extends Equatable {
     this.levelLabel,
     this.size,
     this.beneficiaryName,
+    this.later = 0,
   });
 
   @override
@@ -46,6 +50,7 @@ class SaleTicketLine extends Equatable {
     levelLabel,
     size,
     beneficiaryName,
+    later,
   ];
 }
 
@@ -78,6 +83,9 @@ class SaleTicketLabels extends Equatable {
   /// Abréviation de taille : « T. ».
   final String sizePrefix;
 
+  /// « à remettre : », devant la quantité qui reste due.
+  final String laterPrefix;
+
   /// Suffixe de prix unitaire : « /u ».
   final String unitSuffix;
 
@@ -87,6 +95,9 @@ class SaleTicketLabels extends Equatable {
   /// « Montant reçu » — ce qui est entré dans le tiroir.
   final String amountReceivedLabel;
   final String rateLabel;
+
+  /// « Monnaie rendue » : des prix en francs payés en dollars.
+  final String changeGivenLabel;
 
   /// « Reste à payer » — **toujours imprimé**, et toujours à zéro : c'est la
   /// preuve visuelle du comptant intégral (invariant I-5).
@@ -114,10 +125,12 @@ class SaleTicketLabels extends Equatable {
     required this.articlesLabel,
     required this.beneficiaryPrefix,
     required this.sizePrefix,
+    required this.laterPrefix,
     required this.unitSuffix,
     required this.totalLabel,
     required this.amountReceivedLabel,
     required this.rateLabel,
+    required this.changeGivenLabel,
     required this.remainingLabel,
     required this.noRefundNotice,
     required this.signatureLabel,
@@ -141,10 +154,12 @@ class SaleTicketLabels extends Equatable {
     articlesLabel,
     beneficiaryPrefix,
     sizePrefix,
+    laterPrefix,
     unitSuffix,
     totalLabel,
     amountReceivedLabel,
     rateLabel,
+    changeGivenLabel,
     remainingLabel,
     noRefundNotice,
     signatureLabel,
@@ -193,6 +208,9 @@ class SaleTicketModel extends Equatable {
   /// Ce qui est entré dans le tiroir, une ligne par règlement (devise posée,
   /// taux gelé, devise de catalogue réglée). C'est le « Montant reçu ».
   final List<TicketTenderLine> tenders;
+
+  /// La monnaie rendue en francs, en centimes ; 0 : aucune.
+  final int changeGivenInCents;
   final SaleTicketLabels labels;
 
   const SaleTicketModel({
@@ -206,6 +224,7 @@ class SaleTicketModel extends Equatable {
     this.payerPhoneNumber,
     required this.lines,
     required this.tenders,
+    this.changeGivenInCents = 0,
     required this.labels,
   });
 
@@ -236,6 +255,7 @@ class SaleTicketModel extends Equatable {
     payerPhoneNumber,
     lines,
     tenders,
+    changeGivenInCents,
     labels,
   ];
 }

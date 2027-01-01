@@ -24,6 +24,9 @@ class CoteCourseRowFrame extends StatelessWidget {
   final CoteGridContext grid;
   final EdgeInsets? padding;
   final Alignment? alignment;
+
+  /// Le filet de la zone, sur la hauteur de la ligne.
+  final Border? edge;
   final Widget child;
 
   const CoteCourseRowFrame({
@@ -33,11 +36,13 @@ class CoteCourseRowFrame extends StatelessWidget {
     required this.child,
     this.padding,
     this.alignment,
+    this.edge,
   });
 
   @override
   Widget build(BuildContext context) {
     final id = row.cours.coursId;
+    final heights = grid.heights;
     return MouseRegion(
       onEnter: (_) => grid.hoveredCours.value = id,
       onExit: (_) {
@@ -45,19 +50,28 @@ class CoteCourseRowFrame extends StatelessWidget {
       },
       child: ValueListenableBuilder<String?>(
         valueListenable: grid.hoveredCours,
-        child: child,
+        // La zone s'arrête avant le blanc qui ferme la rubrique : ses filets
+        // aussi.
+        child: Align(
+          alignment: Alignment.topCenter,
+          child: SizedBox(
+            height: heights.courseHead - AppDimensions.coteRule,
+            child: Container(
+              padding: padding,
+              alignment: alignment,
+              decoration: edge == null ? null : BoxDecoration(border: edge),
+              child: child,
+            ),
+          ),
+        ),
         builder: (context, hovered, child) => AnimatedContainer(
           duration: AppMotion.micro,
-          height: grid.heights.course,
-          padding: padding,
-          alignment: alignment,
+          height: heights.of(row),
           decoration: BoxDecoration(
-            color: hovered == id
-                ? row.tone.soft
-                : row.shaded
-                ? row.tone.wash
-                : AppColors.surfaceRaised,
-            border: const Border(top: BorderSide(color: AppColors.border)),
+            color: hovered == id ? row.tone.wash : AppColors.surfaceRaised,
+            border: row.last
+                ? null
+                : const Border(bottom: BorderSide(color: AppColors.border)),
           ),
           child: child,
         ),

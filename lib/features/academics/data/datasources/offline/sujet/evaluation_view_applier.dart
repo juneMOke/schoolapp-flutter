@@ -4,7 +4,9 @@ import 'package:school_app_flutter/features/academics/data/datasources/offline/d
 import 'package:school_app_flutter/features/academics/data/datasources/offline/evaluation_copie_log_local_data_source.dart';
 import 'package:school_app_flutter/features/academics/data/datasources/offline/evaluation_publication_local_data_source.dart';
 import 'package:school_app_flutter/features/academics/data/datasources/offline/evaluation_sujet_local_data_source.dart';
+import 'package:school_app_flutter/features/academics/data/datasources/offline/suivi/evaluation_gesture_local_data_source.dart';
 import 'package:school_app_flutter/features/academics/data/models/offline/academics_metier_pull_models.dart';
+import 'package:school_app_flutter/features/academics/domain/entities/suivi/evaluation_gesture.dart';
 
 /// Applique des évaluations vues du serveur (`EvaluationSyncView`) — le delta
 /// du pull, et la réponse des écritures du sujet et du journal.
@@ -59,6 +61,14 @@ class EvaluationViewApplier {
           evaluationId: view.id,
           sujet: view.toSujetRow(),
         );
+        for (final gesture in EvaluationGesture.values) {
+          await EvaluationGestureLocalDataSource(_db).applyPulledClock(
+            txn,
+            gesture: gesture,
+            evaluationId: view.id,
+            clientUpdatedAt: view.gestureClock(gesture),
+          );
+        }
         await _copieLog.applyPulled(txn, view.toCopieLogRows());
         await _publications.applyPublications(
           txn,

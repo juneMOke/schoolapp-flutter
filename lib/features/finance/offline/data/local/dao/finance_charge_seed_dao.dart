@@ -149,6 +149,9 @@ class FinanceChargeSeedDao {
           currency: tariff.currency,
           status: 'DUE',
           dueAt: tariff.dueAt ?? fallback,
+          feeItemId: tariff.feeItemId,
+          installmentRank: tariff.installmentRank,
+          installmentCount: tariff.installmentCount,
           // PROVISIONAL (≠ PENDING_SYNC) : jamais poussée, aucune entrée outbox
           // (FRONT §5.2). Le serveur la régénère à l'ACK de l'inscription.
           syncStatus: SyncState.provisional.dbValue,
@@ -185,7 +188,9 @@ class FinanceChargeSeedDao {
     final rows = await _db.query(
       'ref_fee_tariffs',
       columns: ['id'],
-      where: 'academic_year_id = ? OR academic_year_id IS NULL',
+      where:
+          '(academic_year_id = ? OR academic_year_id IS NULL) '
+          'AND archived = 0',
       whereArgs: [academicYearId],
       limit: 1,
     );

@@ -62,23 +62,27 @@ abstract final class PalmaresScopeWire {
   static ResultsMotif? _scopeMotif(Object? raw) {
     final base = motif(raw);
     if (base == null) return null;
+    final classes = [
+      for (final item in _R.list(_R.map(raw)['classes']))
+        if (_R.mapOrNull(item) case final c?)
+          ResultsMotifClass(
+            classroomId: _R.textOrNull(c['classroomId']) ?? '',
+            classe: _R.textOrNull(c['classe']) ?? '',
+            saisis: _R.intOrNull(c['saisis']),
+            total: _R.intOrNull(c['total']),
+          ),
+    ];
+    // Le serveur ne compte les cours que classe par classe : pour une seule
+    // classe, ses comptes sont ceux du motif.
+    final only = classes.length == 1 ? classes.first : null;
     return ResultsMotif(
       code: base.code,
       cibleKey: base.cibleKey,
       libelle: base.libelle,
-      saisis: base.saisis,
-      total: base.total,
+      saisis: base.saisis ?? only?.saisis,
+      total: base.total ?? only?.total,
       nombre: base.nombre,
-      classes: [
-        for (final item in _R.list(_R.map(raw)['classes']))
-          if (_R.mapOrNull(item) case final c?)
-            ResultsMotifClass(
-              classroomId: _R.textOrNull(c['classroomId']) ?? '',
-              classe: _R.textOrNull(c['classe']) ?? '',
-              saisis: _R.intOrNull(c['saisis']),
-              total: _R.intOrNull(c['total']),
-            ),
-      ],
+      classes: classes,
     );
   }
 

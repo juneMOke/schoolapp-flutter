@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:school_app_flutter/features/class_results/domain/entities/class_results.dart';
 import 'package:school_app_flutter/features/class_results/domain/entities/class_results_header.dart';
 import 'package:school_app_flutter/features/palmares/domain/entities/palmares_scope.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_frise.dart';
@@ -116,10 +117,15 @@ class PalmaresProclamation extends Equatable {
   final List<ResultsFrise> frises;
   final List<PalmaresClassBlock> blocs;
 
+  /// Les classes du niveau et leur état sur la même étape (contrat lot 5
+  /// §1) ; vide hors d'une classe.
+  final List<ClassResultsLevelClass> classesNiveau;
+
   const PalmaresProclamation({
     required this.entete,
     this.frises = const [],
     this.blocs = const [],
+    this.classesNiveau = const [],
   });
 
   PalmaresClassBlock? block(String classroomId) {
@@ -130,5 +136,5 @@ class PalmaresProclamation extends Equatable {
   }
 
   @override
-  List<Object?> get props => [entete, frises, blocs];
+  List<Object?> get props => [entete, frises, blocs, classesNiveau];
 }

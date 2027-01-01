@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/core/offline/pull_completion_bus.dart';
+import 'package:school_app_flutter/features/bulletins/presentation/bloc/bulletin_preview_cubit.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
@@ -62,7 +64,8 @@ const directionPerms = [
 const secretaryPerms = ['academics.result.read', 'academics.bulletin.deliver'];
 
 /// Les 11 bulletins scellés de la 7e A sur une case : 10 classés, le 11e
-/// non classé ; le 1er remis, le 2e envoyé aux parents.
+/// non classé ; le 1er remis, les deux premiers visibles par
+/// les parents.
 List<BulletinScelle> sealedClass() => [
   for (var i = 1; i <= 11; i++)
     BulletinScelle(
@@ -76,7 +79,7 @@ List<BulletinScelle> sealedClass() => [
       editiqueDocumentId: 'doc-$i',
       scelleLe: DateTime(2026, 12, 8),
       remisLe: i == 1 ? DateTime(2026, 12, 9) : null,
-      publieLe: i == 2 ? DateTime(2026, 12, 9) : null,
+      visibleParents: i <= 2,
     ),
 ];
 
@@ -104,6 +107,8 @@ class BulletinsScreenHarness {
     getIt.registerFactory(BulletinsViewCubit.new);
     getIt.registerFactory(() => BulletinsRemiseCubit(repo));
     getIt.registerFactory(() => BulletinDocumentCubit(repo, results));
+    getIt.registerFactory(() => BulletinPreviewCubit(repo, results));
+    getIt.registerLazySingleton(PullCompletionBus.new);
     getIt.registerFactory<AcademicYearContextBloc>(() => year);
     getIt.registerFactory<ClassroomOfflineBloc>(() => classrooms);
     whenListen(
@@ -160,6 +165,13 @@ class BulletinsScreenHarness {
         cibleKey: any(named: 'cibleKey'),
       ),
     ).thenAnswer((_) async => Right(richClassResults()));
+    when(
+      () => results.sheet(
+        classroomId: any(named: 'classroomId'),
+        studentId: any(named: 'studentId'),
+        cibleKey: any(named: 'cibleKey'),
+      ),
+    ).thenAnswer((_) async => Right(richSheet(1)));
   }
 
   Future<void> tearDown() async {

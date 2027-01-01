@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/money/currency_code.dart';
 import 'package:school_app_flutter/core/offline/outbox_dao.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/expense/data/local/expense_declaration_dao.dart';
@@ -49,6 +50,9 @@ class CashPendingProbeSql implements CashPendingProbe {
       _cashDeclarationCancellations,
       _cashPayroll,
       _cashPayrollCancellations,
+      _cashManualArrears,
+      _cashManualArrearCancellations,
+      _cashPayrollDeclarationCancellations,
       _cashAdvances,
       _cashAdvanceCancellations,
     ]) {
@@ -70,40 +74,60 @@ class CashPendingProbeSql implements CashPendingProbe {
       "WHERE o.aggregate_type = '$type' AND o.aggregate_id = $idExpr "
       "AND o.status = '$_pendingOutbox')";
 
-  /// (a) Versements de frais encore à envoyer, dont une ligne de perçu est
+  /// Un versement **en espèces** : le mobile money, la carte, n'entrent
+  /// jamais en caisse (contrat Finances v2 §2.5 ; `FeeCashLedger` du serveur).
+  static String _cash(String alias) =>
+      "COALESCE($alias.method, 'CASH') = 'CASH'";
+
+  /// Le versement [alias] touche la caisse de la devise `?1` : une ligne de
+  /// perçu dans cette devise, ou la monnaie rendue dans cette devise (guichet
+  /// v2, §2.2 B — une SORTIE de la caisse francs, sous le même versement).
+  static String _touches(String alias) =>
+      '(EXISTS (SELECT 1 FROM payment_tenders t WHERE t.payment_id = $alias.id '
+      'AND t.currency = ?1 AND t.amount_in_cents > 0) '
+      """OR $alias.change_given LIKE '%"currency":"' || ?1 || '"%')""";
+
+  /// (a) Versements de frais en espèces encore à envoyer, perçus ou rendus
   /// dans la devise.
   static String get _payments =>
       '''
-      SELECT COUNT(DISTINCT p.id) AS c
+      SELECT COUNT(*) AS c
       FROM payments p
-      JOIN payment_tenders t ON t.payment_id = p.id
       WHERE p.sync_status <> '$_synced'
         AND ${PaymentInForceSql.inForce('p')}
-        AND t.currency = ? AND t.amount_in_cents > 0
+        AND ${_cash('p')}
+        AND ${_touches('p')}
         AND ${_outboxPending('PAYMENT', 'p.id')}
       ''';
 
-  /// (b) Corrections et annulations encore à envoyer, sur un versement (ou
-  /// un remplaçant) perçu dans la devise.
+  /// (b) Corrections et annulations encore à envoyer, sur un versement en
+  /// espèces (ou son remplaçant) perçu ou rendu dans la devise. Celle d'un
+  /// mobile money n'a aucun effet de caisse (U10).
   static String get _corrections =>
       '''
       SELECT COUNT(DISTINCT pc.id) AS c
       FROM payment_corrections pc
-      JOIN payment_tenders t
-        ON t.payment_id = pc.payment_id OR t.payment_id = pc.replacement_payment_id
+      JOIN payments p
+        ON p.id = pc.payment_id OR p.id = pc.replacement_payment_id
       WHERE pc.status = 'PENDING'
-        AND t.currency = ? AND t.amount_in_cents > 0
+        AND ${_cash('p')}
+        AND ${_touches('p')}
         AND ${_outboxPending('PAYMENT_CORRECTION', 'pc.id')}
       ''';
 
-  /// (c) Ventes boutique encore à envoyer, perçues dans la devise.
+  /// (c) Ventes boutique encore à envoyer, perçues dans la devise, ou dont la
+  /// monnaie est sortie de la caisse en francs.
   static String get _shopSales =>
       '''
-      SELECT COUNT(DISTINCT s.id) AS c
+      SELECT COUNT(*) AS c
       FROM boutique_sales s
-      JOIN boutique_sale_tenders t ON t.sale_id = s.id
       WHERE s.sync_status = '$_pendingSync'
-        AND t.currency = ? AND t.amount_in_cents > 0
+        AND (
+          EXISTS (SELECT 1 FROM boutique_sale_tenders t
+            WHERE t.sale_id = s.id AND t.currency = ?1
+              AND t.amount_in_cents > 0)
+          OR (?1 = '${CurrencyCode.cdf}' AND s.change_given_in_cents > 0)
+        )
         AND ${_outboxPending('BOUTIQUE_SALE', 's.id')}
       ''';
 
@@ -150,13 +174,14 @@ class CashPendingProbeSql implements CashPendingProbe {
 
   /// (e) Versements de salaire en espèces encore à envoyer. Leur agrégat est
   /// la ligne de paie (`payroll-line:…`), pas le versement : on joint par
-  /// l'identifiant d'entrée.
+  /// l'identifiant d'entrée — la sienne, ou celle du paiement ou de la
+  /// déclaration qui le porte avec d'autres (Paie v2).
   static String get _cashPayroll =>
       '''
       SELECT COUNT(*) AS c
       FROM payroll_disbursements d
       WHERE d.mode = 'CASH' AND d.currency = ?
-        AND ${_entryPending("'${PayrollOutbox.disbursement}:' || d.id")}
+        AND ${_entryPending("COALESCE(d.push_entry_id, '${PayrollOutbox.disbursement}:' || d.id)")}
       ''';
 
   /// (f) Annulations de versements de salaire en espèces : l'argent revient
@@ -168,6 +193,45 @@ class CashPendingProbeSql implements CashPendingProbe {
       WHERE d.mode = 'CASH' AND d.currency = ?
         AND d.cancellation_id IS NOT NULL
         AND ${_entryPending("'${PayrollOutbox.disbursementCancellation}:' || d.cancellation_id")}
+      ''';
+
+  /// (f') Versements en espèces d'arriérés créés à la main encore à envoyer,
+  /// et leurs annulations : une table à part, la même caisse.
+  static String get _cashManualArrears =>
+      '''
+      SELECT COUNT(*) AS c
+      FROM payroll_manual_arrear_disbursements d
+      WHERE d.mode = 'CASH' AND d.currency = ?
+        AND ${_entryPending('d.push_entry_id')}
+      ''';
+
+  static String get _cashManualArrearCancellations =>
+      '''
+      SELECT COUNT(*) AS c
+      FROM payroll_manual_arrear_disbursements d
+      WHERE d.mode = 'CASH' AND d.currency = ?
+        AND d.cancellation_id IS NOT NULL
+        AND ${_entryPending("'${PayrollOutbox.manualDisbursementCancellation}:' || d.cancellation_id")}
+      ''';
+
+  /// (f'') Annulations de déclarations de paie encore à envoyer : le serveur
+  /// annulera tous leurs versements, l'argent revient au tiroir.
+  static String get _cashPayrollDeclarationCancellations =>
+      '''
+      SELECT COUNT(*) AS c
+      FROM payroll_payment_gestures g
+      JOIN payroll_payments p ON p.id = g.owner_id
+      WHERE g.kind = 'CANCEL_DECLARATION' AND g.owner_kind = 'PAYMENT'
+        AND p.currency = ?1
+        AND ${_entryPending("'${PayrollOutbox.paymentGesture}:' || g.id")}
+        AND (
+          EXISTS (SELECT 1 FROM payroll_disbursements d
+            WHERE d.payment_id = p.id AND d.mode = 'CASH'
+              AND d.cancelled_at IS NULL)
+          OR EXISTS (SELECT 1 FROM payroll_manual_arrear_disbursements d
+            WHERE d.payment_id = p.id AND d.mode = 'CASH'
+              AND d.cancelled_at IS NULL)
+        )
       ''';
 
   /// (g) Avances sur salaire en espèces : le serveur en fait une dépense,

@@ -3,11 +3,12 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/features/payroll/domain/services/payroll_ledger.dart';
 import 'package:school_app_flutter/features/payroll/domain/services/payroll_month.dart';
+import 'package:school_app_flutter/features/payroll/domain/entities/payments/payroll_payment_book.dart';
+import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_payment_use_cases.dart';
 import 'package:school_app_flutter/features/payroll/domain/usecases/payroll_read_use_cases.dart';
 import 'package:school_app_flutter/features/payroll/presentation/bloc/payroll_commands.dart';
 import 'package:school_app_flutter/features/payroll/presentation/bloc/payroll_notice.dart';
 import 'package:school_app_flutter/features/payroll/presentation/bloc/payroll_state.dart';
-import 'package:school_app_flutter/features/staff/domain/entities/staff_enums.dart';
 import 'package:school_app_flutter/core/presence/domain/school_day_calendar.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_sync_signals.dart';
 
@@ -16,6 +17,11 @@ import 'package:school_app_flutter/features/staff/presentation/bloc/staff_sync_s
 /// ou un flush la périme.
 class PayrollCubit extends Cubit<PayrollState> {
   final LoadPayrollUseCase _load;
+
+  /// Les paiements du circuit, qui retiennent la réouverture d'un mois ;
+  /// `null` : aucun n'est connu.
+  final LoadPayrollPaymentsUseCase? _payments;
+  PayrollPaymentBook _book = PayrollPaymentBook.empty;
   final StaffSyncSignals _signals;
   final PayrollCommands commands;
   final DateTime Function() _now;
@@ -34,8 +40,10 @@ class PayrollCubit extends Cubit<PayrollState> {
     required LoadPayrollUseCase load,
     required StaffSyncSignals signals,
     required this.commands,
+    LoadPayrollPaymentsUseCase? payments,
     DateTime Function() now = DateTime.now,
   }) : _load = load,
+       _payments = payments,
        _signals = signals,
        _now = now,
        super(PayrollState.initial(SchoolDayCalendar.dayOf(now())));
@@ -64,7 +72,9 @@ class PayrollCubit extends Cubit<PayrollState> {
   Future<void> _read({required bool loading}) async {
     if (isClosed) return;
     final result = await _load();
+    final payments = await _payments?.call();
     if (isClosed) return;
+    payments?.fold((_) {}, (book) => _book = book);
     result.fold(
       (failure) {
         if (loading) {
@@ -78,7 +88,7 @@ class PayrollCubit extends Cubit<PayrollState> {
         final month = first != null && state.month.compareTo(first) < 0
             ? first
             : state.month;
-        final view = PayrollLedger.monthView(snapshot, month);
+        final view = PayrollLedger.monthView(snapshot, month, book: _book);
         final today = SchoolDayCalendar.dayOf(_now());
         emit(
           state.copyWith(
@@ -91,6 +101,7 @@ class PayrollCubit extends Cubit<PayrollState> {
               snapshot,
               today.substring(0, 7),
               opened: {..._opened, month},
+              book: _book,
             ),
             clearFailure: true,
           ),
@@ -104,17 +115,6 @@ class PayrollCubit extends Cubit<PayrollState> {
 
   // ── Navigation ────────────────────────────────────────────────────────
 
-  /// Le mois précédent ou suivant ; jamais au-delà du mois en cours, ni
-  /// avant le premier contrat de l'école.
-  void stepMonth(int direction) {
-    if (direction < 0 && !state.canStepBack) return;
-    final month = PayrollMonth.add(state.month, direction);
-    if (month.compareTo(state.currentMonth) > 0) return;
-    _openMonth(month);
-  }
-
-  void goCurrentMonth() => _openMonth(state.currentMonth);
-
   /// Le mois d'une pastille ou de l'adresse (`?mois=`). Absent ou illisible :
   /// le mois en cours ; ramené entre le premier contrat et le mois en cours.
   void showMonth(String? month) {
@@ -126,20 +126,9 @@ class PayrollCubit extends Cubit<PayrollState> {
     _openMonth(wanted);
   }
 
-  /// Le mois et les filtres du livre lus dans l'adresse (F5, Précédent) :
-  /// le mois d'abord — il remet le filtre de versement à « tous ».
-  void applyLocation({
-    String? month,
-    StaffContractKind? contract,
-    PayrollPayFilter payFilter = PayrollPayFilter.all,
-  }) {
-    showMonth(month);
-    emit(state.copyWith(contractFilter: () => contract, payFilter: payFilter));
-  }
-
   void _openMonth(String month) {
     if (month == state.month) return;
-    final view = PayrollLedger.monthView(state.snapshot, month);
+    final view = PayrollLedger.monthView(state.snapshot, month, book: _book);
     final known = state.history.any((v) => v.month == month);
     if (!known) _opened.add(month);
     emit(
@@ -150,33 +139,11 @@ class PayrollCubit extends Cubit<PayrollState> {
             ? null
             : ([...state.history, view]
                 ..sort((a, b) => b.month.compareTo(a.month))),
-        payFilter: PayrollPayFilter.all,
       ),
     );
   }
 
   // ── Filtres ───────────────────────────────────────────────────────────
-
-  void toggleContract(StaffContractKind? kind) => emit(
-    state.copyWith(
-      contractFilter: () => state.contractFilter == kind ? null : kind,
-    ),
-  );
-
-  void setPayFilter(PayrollPayFilter filter) =>
-      emit(state.copyWith(payFilter: filter));
-
-  void setSearch(String text) {
-    if (text != state.search) emit(state.copyWith(search: text));
-  }
-
-  void resetFilters() => emit(
-    state.copyWith(
-      contractFilter: () => null,
-      payFilter: PayrollPayFilter.all,
-      search: '',
-    ),
-  );
 
   void setAdvanceFilter(PayrollAdvanceFilter filter) =>
       emit(state.copyWith(advanceFilter: filter));

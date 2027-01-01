@@ -1,7 +1,15 @@
+import 'dart:convert';
+
+import 'package:school_app_flutter/core/database/schema/teacher_programme_schema.dart';
+import 'package:school_app_flutter/core/database/schema/classroom_attendance_offline_schema.dart';
+import 'package:school_app_flutter/core/database/schema/payroll_dashboard_cache_schema.dart';
+import 'package:school_app_flutter/core/database/schema/treasury_snapshots_schema.dart';
+import 'package:school_app_flutter/core/database/schema/boutique_offline_schema.dart';
 import 'package:school_app_flutter/core/database/schema/receipt_book_schema.dart';
 import 'package:school_app_flutter/core/database/schema/recovery_follow_up_schema.dart';
 import 'package:school_app_flutter/core/database/schema/student_document_schema.dart';
 import 'package:school_app_flutter/core/database/schema/reenrollment_batch_schema.dart';
+import 'package:school_app_flutter/core/database/schema/auth_offline_schema.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 import 'package:school_app_flutter/core/constants/app_constants.dart';
 import 'package:school_app_flutter/core/database/app_database.dart';
@@ -13,6 +21,10 @@ import 'package:school_app_flutter/core/database/schema/evaluation_depot_schema.
 import 'package:school_app_flutter/core/database/schema/boutique_dashboard_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/bulletins_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/recouvrement_dashboard_cache_schema.dart';
+import 'package:school_app_flutter/core/database/schema/enrollment_dashboard_cache_schema.dart';
+import 'package:school_app_flutter/core/database/schema/enrollment_dossier_event_schema.dart';
+import 'package:school_app_flutter/core/database/schema/expense_offline_schema.dart';
+import 'package:school_app_flutter/core/database/schema/finance_v2_schema.dart';
 import 'package:school_app_flutter/core/database/schema/results_dashboard_cache_schema.dart';
 import 'package:school_app_flutter/core/database/schema/class_journal_schema.dart';
 import 'package:school_app_flutter/core/database/schema/cote_saisie_schema.dart';
@@ -21,6 +33,7 @@ import 'package:school_app_flutter/core/database/schema/editique_offline_schema.
 import 'package:school_app_flutter/core/database/schema/enrollment_level_correction_schema.dart';
 import 'package:school_app_flutter/core/database/schema/enrollment_suspension_schema.dart';
 import 'package:school_app_flutter/core/database/schema/payment_corrections_schema.dart';
+import 'package:school_app_flutter/core/database/schema/payroll_payments_schema.dart';
 import 'package:school_app_flutter/core/database/schema/payroll_schema.dart';
 import 'package:school_app_flutter/core/database/schema/staff_attendance_schema.dart';
 import 'package:school_app_flutter/core/database/schema/staff_offline_schema.dart';
@@ -28,9 +41,11 @@ import 'package:school_app_flutter/core/database/schema/student_attendance_v2_sc
 import 'package:school_app_flutter/core/database/schema/student_photo_schema.dart';
 import 'package:school_app_flutter/core/database/schema/ticket_print_jobs_schema.dart';
 import 'package:school_app_flutter/core/database/schema/class_timetable_schema.dart';
+import 'package:school_app_flutter/core/database/schema/classroom_movement_schema.dart';
 import 'package:school_app_flutter/core/database/schema/school_calendar_schema.dart';
 import 'package:school_app_flutter/core/database/schema/treasury_schema.dart';
 import 'package:school_app_flutter/core/database/table_schema.dart';
+import 'package:school_app_flutter/core/database/schema/journal_review_schema.dart';
 
 part 'tenant_migrations_evaluation.dart';
 part 'tenant_migrations_parent_portal.dart';
@@ -327,6 +342,512 @@ Future<void> migrateTenantDatabase(
     // paiement. Création pure ; leurs flux partent de zéro.
     await _createTables(db, recoveryFollowUpTables);
   }
+  // ── Branche v2 : les paliers repartent de 200 (cf. CLAUDE.md) ──────────────
+  if (upTo(200)) {
+    // TDB Inscriptions v2 (contrat §1) : l'instant de la confirmation au
+    // guichet. Nullable, aucune reprise : une inscription confirmée avant ce
+    // palier garde une heure inconnue.
+    await _addColumnIfTable(db, 'enrollments', 'recorded_at');
+  }
+  if (upTo(201)) {
+    // TDB Inscriptions v2 (Q3) : la photo hors ligne de la vue d'ensemble.
+    // Création pure, sans reprise.
+    await _createTables(db, enrollmentDashboardCacheTables);
+  }
+  if (upTo(202)) {
+    // Première inscription v2 (F1) : la dernière étape enregistrée d'un
+    // brouillon et l'instant de son début, pour « Brouillon · étape n/8 ·
+    // commencé hier » et la reprise à la bonne étape. Locales, jamais
+    // poussées ; nullables, aucune reprise (un ancien brouillon reprend à la
+    // première étape).
+    await _addColumnIfTable(db, 'enrollments', 'draft_stage');
+    await _addColumnIfTable(
+      db,
+      'enrollments',
+      'draft_started_at',
+      type: 'INTEGER',
+    );
+  }
+  if (upTo(203)) {
+    await _dossierV2(db);
+  }
+  // v204-v205 : jamais livrés (voir AppConstants).
+  if (upTo(206)) {
+    // Première inscription v2.2 (contrat §4c) : la secrétaire a écarté les
+    // élèves proches ; poussé en `student.confirmedNotDuplicate`. Locale
+    // jusqu'au push, faux pour toute ligne déjà là.
+    await _addColumnIfTable(
+      db,
+      'enrollments',
+      'confirmed_not_duplicate',
+      type: 'INTEGER NOT NULL DEFAULT 0',
+    );
+  }
+  if (upTo(207)) {
+    await _financesV2(db);
+  }
+  if (upTo(208)) {
+    // Encaissement v2 (avenant A2 du contrat Finances v2) : le taux exact
+    // d'une ligne de perçu, que six décimales ne tiennent pas — le taux
+    // inverse d'un frais en francs réglé en dollars (0.000350877193).
+    // Nullable, aucune reprise : toute ligne antérieure tient en micro-unités.
+    await _addColumnIfTable(db, 'payment_tenders', 'rate_text');
+  }
+  if (upTo(209)) {
+    await _resultatsV2ReglesCommunes(db);
+  }
+  if (upTo(210)) {
+    await _boutiqueV2(db);
+  }
+  if (upTo(211)) {
+    await _expensesV2(db);
+  }
+  if (upTo(212)) {
+    await _expenseRecurrences(db);
+  }
+  if (upTo(213)) {
+    // RH · Personnel v2 : le matricule provisoire d'une fiche créée ici, et
+    // la création interrompue. Rien à reprendre.
+    await _addColumnIfTable(db, 'staff_members', 'provisional_number');
+    await _createTables(db, const [staffMemberDraftsTable]);
+  }
+  if (upTo(214)) {
+    // Trésorerie v2 : les dernières réponses du serveur, datées.
+    await _createTables(db, treasurySnapshotsTables);
+  }
+  if (upTo(215)) {
+    // RH · Présences v2 : les absences que l'on a choisi de retenir, et la
+    // pièce jointe d'une justification.
+    await _createTables(db, const [
+      hrAbsenceRetentionsTable,
+      staffAttendanceDocumentsTable,
+    ]);
+  }
+  // v216 : palier de l'appareil.
+  if (upTo(217)) {
+    await _classesV2(db);
+  }
+  if (upTo(218)) {
+    await _repullSchoolCalendars(db);
+  }
+  if (upTo(219)) {
+    await _coursesV2(db);
+  }
+  if (upTo(220)) {
+    await _payrollPayments(db);
+  }
+  if (upTo(221)) {
+    // Paie v2 : les dernières réponses du tableau de bord, datées.
+    await _createTables(db, payrollDashboardCacheTables);
+  }
+  if (upTo(222)) {
+    await _resendRefusedProgramme(db);
+  }
+  if (upTo(223)) {
+    await _teacherProgrammes(db);
+  }
+  if (upTo(224)) {
+    await _createTables(db, reachedGoalTables);
+  }
+  if (upTo(225)) {
+    await _createTables(db, journalReviewTables);
+  }
+  if (upTo(226)) {
+    await _stoppedCourses(db);
+  }
+}
+
+/// v226 — Cours v2, « Arrêter un cours ». Une version d'avant a pu tirer un
+/// cours arrêté sans le savoir : les cours se re-tirent (lecture seule).
+Future<void> _stoppedCourses(DatabaseExecutor db) async {
+  await _addColumnIfTable(db, 'ref_cours', 'arrete_le');
+  final hasMeta = await db.rawQuery(
+    "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'sync_meta'",
+  );
+  if (hasMeta.isEmpty) return;
+  await db.execute(
+    "DELETE FROM sync_meta WHERE resource = 'academics_cours' "
+    "OR substr(resource, 1, 16) = 'academics_cours@'",
+  );
+}
+
+/// v219 — Cours v2 : brouillon, annonce et fiche modifiable d'une évaluation,
+/// motif d'une note corrigée, règle datée du journal. Une version antérieure a
+/// pu recevoir un brouillon sans le savoir : les évaluations se re-tirent.
+Future<void> _coursesV2(DatabaseExecutor db) async {
+  await _createTables(db, const [refJournalRuleTable]);
+  const flag = 'INTEGER NOT NULL DEFAULT 0';
+  for (final (column, type) in const [
+    ('brouillon', flag),
+    ('annonce_le', 'INTEGER'),
+    ('source_evaluation_id', 'TEXT'),
+    ('variante', flag),
+    ('cadre_pending', 'TEXT'),
+    ('cadre_updated_at', 'INTEGER'),
+    ('cadre_rejection_code', 'TEXT'),
+    ('annonce_pending', 'TEXT'),
+    ('annonce_updated_at', 'INTEGER'),
+    ('annonce_rejection_code', 'TEXT'),
+  ]) {
+    await _addColumnIfTable(db, 'evaluation', column, type: type);
+  }
+  await _addColumnIfTable(db, 'note_evaluation', 'motif_correction');
+  final hasMeta = await db.rawQuery(
+    "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'sync_meta'",
+  );
+  if (hasMeta.isNotEmpty) {
+    await db.execute(
+      'UPDATE sync_meta SET cursor = NULL '
+      "WHERE resource LIKE 'academics\\_evaluations%' ESCAPE '\\'",
+    );
+  }
+}
+
+/// v217 — Classes v2 : les mouvements d'un niveau, et ce que le membre et la
+/// classe portent de plus. Les deux flux oublient leur curseur : ils se
+/// re-tirent en entier et les champs neufs arrivent sur les lignes déjà là.
+Future<void> _classesV2(DatabaseExecutor db) async {
+  await _createTables(db, classroomMovementTables);
+  const members = 'ref_classroom_members';
+  for (final column in const [
+    'placement',
+    'annual_matriculation_number',
+    'movement_id',
+  ]) {
+    await _addColumnIfTable(db, members, column);
+  }
+  await _addColumnIfTable(db, members, 'placed_at', type: 'INTEGER');
+  await _addColumnIfTable(db, 'classroom_transfers', 'movement_id');
+  await _addColumnIfTable(db, 'ref_classrooms', 'teacher_sex');
+  Future<bool> exists(String table) async =>
+      (await db.rawQuery('PRAGMA table_info($table)')).isNotEmpty;
+  if (await exists(members)) {
+    await db.execute(_ifNotExists(kRefMembersStudentIndexSql));
+  }
+  // Un transfert v1 refusé restait « en attente » pour toujours et masquait la
+  // vraie classe : seuls ceux que la file porte encore attendent.
+  if (await exists('classroom_transfers') && await exists('outbox')) {
+    await db.execute(
+      "DELETE FROM classroom_transfers WHERE sync_status <> 'SYNCED' "
+      'AND movement_id IS NULL AND id NOT IN (SELECT aggregate_id FROM outbox '
+      "WHERE status = 'PENDING' AND aggregate_id IS NOT NULL)",
+    );
+  }
+  // Le curseur seul : `synced_at` dit que l'effectif est déjà descendu, et les
+  // statistiques de présence s'y fient hors ligne.
+  if (await exists('sync_meta')) {
+    await db.execute(
+      'UPDATE sync_meta SET cursor = NULL WHERE '
+      "resource IN ('classrooms', 'classroom_members') "
+      "OR resource LIKE 'classrooms@%' OR resource LIKE 'classrooms:%' "
+      "OR resource LIKE 'classroom_members@%' "
+      "OR resource LIKE 'classroom_members:%'",
+    );
+  }
+}
+
+/// v218 — Agenda & Horaires v2. Une version antérieure ignorait la pierre
+/// tombale d'un brouillon supprimé, et son curseur l'a dépassée : les
+/// brouillons s'effacent et tout se tire de nouveau. Les calendriers publiés,
+/// que rien ne supprime, restent lisibles hors ligne ; les gestes en attente ou
+/// refusés restent aussi.
+Future<void> _repullSchoolCalendars(DatabaseExecutor db) async {
+  Future<bool> has(String table) async => (await db.rawQuery(
+    "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?",
+    [table],
+  )).isNotEmpty;
+
+  if (await has('school_calendars')) {
+    if (await has('school_calendar_events')) {
+      await db.execute(
+        "DELETE FROM school_calendar_events WHERE sync_status = 'SYNCED' "
+        'AND calendar_id NOT IN '
+        "(SELECT id FROM school_calendars WHERE status = 'PUBLISHED')",
+      );
+    }
+    await db.execute(
+      "DELETE FROM school_calendars WHERE status <> 'PUBLISHED'",
+    );
+  }
+  if (await has('sync_meta')) {
+    await db.execute(
+      'DELETE FROM sync_meta WHERE resource IN '
+      "('calendar_calendars', 'calendar_events') "
+      "OR resource LIKE 'calendar\\_calendars@%' ESCAPE '\\' "
+      "OR resource LIKE 'calendar\\_events@%' ESCAPE '\\'",
+    );
+  }
+}
+
+/// v212 — Dépenses récurrentes (contrat §10.2). Une version antérieure a pu
+/// recevoir des séries sans les lire : les dépenses oublient leur curseur.
+Future<void> _expenseRecurrences(DatabaseExecutor db) async {
+  for (final column in const [
+    'recurrence_id',
+    'recurrence_due_date',
+    'recurrence_frequency',
+    'recurrence_next_due_date',
+    'recurrence_stopped_at',
+    'recurrence_wanted',
+    'recurrence_skips_pending',
+  ]) {
+    await _addColumnIfTable(db, 'expenses', column);
+  }
+  await _addColumnIfTable(
+    db,
+    'expenses',
+    'recurrence_stop_pending',
+    type: 'INTEGER NOT NULL DEFAULT 0',
+  );
+  final hasSyncMeta = (await db.rawQuery(
+    'PRAGMA table_info(sync_meta)',
+  )).isNotEmpty;
+  if (hasSyncMeta) {
+    await db.execute("DELETE FROM sync_meta WHERE resource LIKE 'expenses@%'");
+  }
+}
+
+/// v210 — Boutique v2 (contrat `BOUTIQUE_V2_CONTRAT_BACK`) : le stock par
+/// produit et taille, les gestes de stock et les remises du poste, et ce que
+/// l'article, la vente, la ligne et le perçu portent de plus.
+///
+/// Le référentiel et les ventes oublient leur curseur : ils se re-tirent en
+/// entier, et les champs neufs arrivent sur les lignes déjà connues.
+Future<void> _boutiqueV2(DatabaseExecutor db) async {
+  await _createTables(db, boutiqueV2Tables);
+  const articles = 'ref_boutique_articles';
+  await _addColumnIfTable(db, articles, 'product_id');
+  for (final (column, type) in const [
+    ('active', 'INTEGER NOT NULL DEFAULT 1'),
+    ('stock_tracked', 'INTEGER NOT NULL DEFAULT 0'),
+    ('size_scheme', "TEXT NOT NULL DEFAULT 'NONE'"),
+    ('alert_threshold', 'INTEGER NOT NULL DEFAULT 5'),
+  ]) {
+    await _addColumnIfTable(db, articles, column, type: type);
+  }
+  for (final column in const [
+    'cancelled_at',
+    'cancelled_by_name',
+    'cancellation_reason_code',
+    'cancellation_note',
+  ]) {
+    await _addColumnIfTable(db, 'boutique_sales', column);
+  }
+  await _addColumnIfTable(
+    db,
+    'boutique_sale_lines',
+    'delivered_quantity',
+    type: 'INTEGER',
+  );
+  await _addColumnIfTable(
+    db,
+    'boutique_sale_tenders',
+    'rounding_in_cents',
+    type: 'INTEGER NOT NULL DEFAULT 0',
+  );
+  await _addColumnIfTable(db, 'boutique_sale_tenders', 'rate_text');
+  await _addColumnIfTable(
+    db,
+    'boutique_sales',
+    'change_given_in_cents',
+    type: 'INTEGER',
+  );
+  final hasSyncMeta = (await db.rawQuery(
+    'PRAGMA table_info(sync_meta)',
+  )).isNotEmpty;
+  if (hasSyncMeta) {
+    await db.execute(
+      "DELETE FROM sync_meta WHERE resource LIKE 'boutique_sales%' "
+      "OR resource LIKE 'enrollment_referential%'",
+    );
+  }
+}
+
+/// v209 — Résultats v2, règles communes (contrat
+/// `RESULTATS_V2_REGLES_COMMUNES`) : absent, dispensé, « C'est juste » et cours
+/// sans examen.
+///
+/// Les curseurs des cours et des cotes repartent de zéro : une version d'avant a
+/// pu tirer ces lignes en ignorant leurs champs neufs, et le delta ne les
+/// rendrait plus. Sans perte, ces deux flux sont en lecture seule.
+Future<void> _resultatsV2ReglesCommunes(DatabaseExecutor db) async {
+  const flag = 'INTEGER NOT NULL DEFAULT 0';
+  await _addColumnIfTable(db, 'cote_saisie', 'server_statut');
+  await _addColumnIfTable(db, 'cote_saisie', 'server_verifiee', type: flag);
+  await _addColumnIfTable(db, 'cote_saisie', 'statut_calcule');
+  await _addColumnIfTable(db, 'cote_saisie', 'draft_statut');
+  await _addColumnIfTable(db, 'cote_saisie', 'draft_verifiee', type: flag);
+  await _addColumnIfTable(db, 'ref_cote_cours', 'statut');
+  await _addColumnIfTable(db, 'ref_cours', 'sans_examen');
+  final hasMeta = await db.rawQuery(
+    "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'sync_meta'",
+  );
+  if (hasMeta.isEmpty) return;
+  await db.execute(
+    "DELETE FROM sync_meta WHERE resource = 'academics_cours' "
+    "OR substr(resource, 1, 16) = 'academics_cours@' "
+    "OR substr(resource, 1, 16) = 'academics_cotes:'",
+  );
+}
+
+/// v211 — Dépenses v2 (contrat `DEPENSES_V2_CONTRAT_BACK`) : la famille des
+/// types (§1.4), les champs que la dépense descend en plus (§2.2) et la photo
+/// du tableau de bord (§5).
+///
+/// Dépenses et référentiel oublient leur curseur : sans cela, les lignes déjà
+/// connues resteraient sans numéro de bon ni date de dépôt.
+Future<void> _expensesV2(DatabaseExecutor db) async {
+  await _createTables(db, const [expenseOverviewCacheTable]);
+  // Le lot d'un versement de salaire (§4) ; aucune reprise.
+  await _addColumnIfTable(db, 'payroll_disbursements', 'batch_id');
+  for (final column in const [
+    'family_code',
+    'family_label',
+    'family_short_label',
+    'family_accounts',
+  ]) {
+    await _addColumnIfTable(db, 'ref_expense_types', column);
+  }
+  await _addColumnIfTable(
+    db,
+    'ref_expense_types',
+    'family_sort_order',
+    type: 'INTEGER NOT NULL DEFAULT 0',
+  );
+  for (final column in const [
+    'submitted_at',
+    'disbursement_slip_number',
+    'insufficient_funds_reason',
+  ]) {
+    await _addColumnIfTable(db, 'expenses', column);
+  }
+  await _addColumnIfTable(
+    db,
+    'expenses',
+    'self_approved',
+    type: 'INTEGER NOT NULL DEFAULT 0',
+  );
+  await _addColumnIfTable(db, 'expenses', 'attachments');
+  final hasSyncMeta = (await db.rawQuery(
+    'PRAGMA table_info(sync_meta)',
+  )).isNotEmpty;
+  if (hasSyncMeta) {
+    await db.execute(
+      "DELETE FROM sync_meta WHERE resource LIKE 'expenses@%' "
+      "OR resource LIKE 'enrollment_referential%'",
+    );
+  }
+}
+
+/// v207 — Finances v2 (contrat `FINANCES_V2_CONTRAT_BACK`) : les frais et le
+/// rang de chaque échéance (§1.1, §1.4), la révision rétroactive d'une créance
+/// et les remboursements à faire (§1.6), le mobile money au guichet, le lien du
+/// payeur et la monnaie rendue (§2.2, §2.3, §2.5), l'arrondi d'un tender, et
+/// la photo du tableau de bord (§3.1).
+///
+/// Le barème, les créances et les versements oublient leur curseur : ils se
+/// re-tirent en entier, et le frais, le rang et les reports arrivent sur les
+/// lignes déjà connues.
+Future<void> _financesV2(DatabaseExecutor db) async {
+  await _createTables(db, financeV2Tables);
+  for (final column in const ['fee_item_id']) {
+    await _addColumnIfTable(db, 'ref_fee_tariffs', column);
+    await _addColumnIfTable(db, 'student_charges', column);
+  }
+  for (final table in const ['ref_fee_tariffs', 'student_charges']) {
+    await _addColumnIfTable(db, table, 'installment_rank', type: 'INTEGER');
+    await _addColumnIfTable(db, table, 'installment_count', type: 'INTEGER');
+  }
+  await _addColumnIfTable(
+    db,
+    'ref_fee_tariffs',
+    'archived',
+    type: 'INTEGER NOT NULL DEFAULT 0',
+  );
+  await _addColumnIfTable(db, 'student_charges', 'revised_at');
+  for (final column in const [
+    'external_reference',
+    'mobile_money_operator',
+    'payer_relationship',
+    'change_given',
+  ]) {
+    await _addColumnIfTable(db, 'payments', column);
+  }
+  await _addColumnIfTable(db, 'payment_allocations', 'revision_id');
+  await _addColumnIfTable(db, 'payment_allocations', 'refund_due_id');
+  await _addColumnIfTable(
+    db,
+    'payment_tenders',
+    'rounding_in_cents',
+    type: 'INTEGER NOT NULL DEFAULT 0',
+  );
+  final hasSyncMeta = (await db.rawQuery(
+    'PRAGMA table_info(sync_meta)',
+  )).isNotEmpty;
+  if (hasSyncMeta) {
+    await db.execute(
+      "DELETE FROM sync_meta WHERE resource LIKE 'finance_student_charges%' "
+      "OR resource LIKE 'finance_payments%' "
+      "OR resource LIKE 'enrollment_referential%'",
+    );
+  }
+}
+
+/// v203 — Dossier d'un élève v2 (contrat `INSCRIPTION_DOSSIER_V2`) : la
+/// première scolarisation et l'auteur de la confirmation sur l'inscription,
+/// les sections et l'instant d'un enregistrement local pas encore accusé
+/// (locales, jamais poussées), le journal du dossier, et l'auteur des
+/// désactivations, des pièces et de la photo.
+///
+/// `first_schooling` vaut faux pour une ligne déjà là, jusqu'à sa nouvelle
+/// descente. Les flux qui portent les nouveaux champs (inscriptions —
+/// hydratant et delta —, désactivations, pièces, photos) oublient leur
+/// curseur : ils se re-tirent en entier, et le drapeau comme les auteurs
+/// arrivent sur les lignes déjà connues. Les lignes en attente ne sont pas
+/// touchées par le re-tirage.
+Future<void> _dossierV2(DatabaseExecutor db) async {
+  await _addColumnIfTable(
+    db,
+    'enrollments',
+    'first_schooling',
+    type: 'INTEGER NOT NULL DEFAULT 0',
+  );
+  await _addColumnIfTable(db, 'enrollments', 'confirmed_by_id');
+  await _addColumnIfTable(db, 'enrollments', 'confirmed_by_name');
+  await _addColumnIfTable(db, 'enrollments', 'dossier_pending_sections');
+  await _addColumnIfTable(
+    db,
+    'enrollments',
+    'dossier_saved_at',
+    type: 'INTEGER',
+  );
+  await _createTables(db, enrollmentDossierEventTables);
+  for (final column in const [
+    'suspended_by_user_id',
+    'suspended_by_user_name',
+    'reactivated_by_user_id',
+    'reactivated_by_user_name',
+  ]) {
+    await _addColumnIfTable(db, 'enrollment_suspensions', column);
+  }
+  await _addColumnIfTable(db, 'student_documents', 'created_by_id');
+  await _addColumnIfTable(db, 'student_documents', 'created_by_name');
+  await _addColumnIfTable(db, 'student_photos', 'updated_by_id');
+  await _addColumnIfTable(db, 'student_photos', 'updated_by_name');
+  final hasMeta = await db.rawQuery(
+    "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'sync_meta'",
+  );
+  if (hasMeta.isNotEmpty) {
+    // Clés exactes des curseurs : `enrollment_snapshots` (hydratant) et
+    // `enrollments` (delta), non scopés ; les trois autres `…@école`.
+    await db.execute(
+      'DELETE FROM sync_meta '
+      "WHERE resource IN ('enrollment_snapshots', 'enrollments') "
+      "OR resource LIKE 'enrollment_suspensions@%' "
+      "OR resource LIKE 'student_documents@%' "
+      "OR resource LIKE 'student_photos@%'",
+    );
+  }
 }
 
 /// v96 — le doublon possible d'un versement (audit FAC-11,
@@ -582,6 +1103,28 @@ Future<void> migrateDeviceDatabase(
   }
   if (upTo(73)) {
     await _admitReceiptEditionsInEditiqueCache(db);
+  }
+  if (upTo(216)) {
+    await _accountMemberships(db);
+  }
+}
+
+/// v216 — un compte, plusieurs écoles : `auth_local_membership` et l'école de
+/// la session ouverte. Personne n'est déconnecté : le profil connu donne la
+/// première ligne de chacun.
+Future<void> _accountMemberships(DatabaseExecutor db) async {
+  await _createTables(db, const [authLocalMembershipTable, accountCacheTable]);
+  await _addColumnIfTable(db, 'auth_local_session', 'school_id');
+  await _addColumnIfTable(
+    db,
+    'auth_local_session',
+    'choosing_school',
+    type: 'INTEGER NOT NULL DEFAULT 0',
+  );
+  final known = await db.rawQuery('PRAGMA table_info(auth_local_user)');
+  if (known.isEmpty) return;
+  for (final statement in authMembershipBackfillSql) {
+    await db.execute(statement);
   }
 }
 

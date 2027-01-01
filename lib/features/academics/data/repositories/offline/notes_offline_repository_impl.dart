@@ -25,11 +25,15 @@ class NoteSaveInput {
   /// `null` = commentaire inchangé, `""` = retiré, texte = remplacé.
   final String? commentaire;
 
+  /// Exigé par l'écran quand la note change après publication.
+  final String? motifCorrection;
+
   const NoteSaveInput({
     required this.studentId,
     required this.statut,
     this.pointsObtenus,
     this.commentaire,
+    this.motifCorrection,
   });
 }
 
@@ -77,6 +81,7 @@ class NotesOfflineRepositoryImpl {
               pointsObtenus: n.pointsObtenus,
               statut: n.statut,
               commentaire: n.commentaire,
+              motifCorrection: n.motifCorrection,
               updatedAt: nowMs,
             ),
           )

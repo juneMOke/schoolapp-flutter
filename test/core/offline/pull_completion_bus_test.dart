@@ -54,7 +54,7 @@ class _ThrowingHandler implements PullHandler {
 
 /// Un abonné qui filtre **exactement** comme les `FeatureScope` réels.
 ///
-/// `CoursesFeatureScope` et `ScheduleFeatureScope` tiennent chacun un
+/// `JournalPage` et `ScheduleFeatureScope` tiennent chacun un
 /// `static const Set<String> _watched` et rejettent l'événement sur
 /// `resources.intersection(_watched).isEmpty`. Reproduire cette ligne-là, plutôt
 /// que « l'ensemble contient-il le nom du handler », est tout l'intérêt : c'est

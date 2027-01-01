@@ -40,17 +40,33 @@ class ProvisioningRepositoryImpl implements ProvisioningRepository {
   ProvisioningCatalog? _catalogCache;
   List<FeeCodeOption>? _feeCodesCache;
 
+  /// Le compte et l'école dont ces deux caches sont la réponse.
+  String? _cacheOwner;
+
+  /// Vide les caches s'ils appartiennent à une autre école, et rend la clé sous
+  /// laquelle ranger la réponse à venir.
+  String _ownCaches() {
+    final owner = _currentUser.ownerKey;
+    if (_cacheOwner != owner) {
+      _catalogCache = null;
+      _feeCodesCache = null;
+      _cacheOwner = owner;
+    }
+    return owner;
+  }
+
   @override
   Future<Either<Failure, ProvisioningCatalog>> loadCatalog({
     bool forceRefresh = false,
   }) async {
+    final owner = _ownCaches();
     final cached = _catalogCache;
     if (cached != null && !forceRefresh) return Right(cached);
 
     return _guard(() async {
       final model = await _remote.getCatalog(_requiredAuth);
       final catalog = model.toEntity();
-      _catalogCache = catalog;
+      if (owner == _cacheOwner) _catalogCache = catalog;
       // Le catalogue de frais n'est pas versionné avec celui-ci ; on ne purge
       // donc que ce qui vient d'être relu.
       return catalog;
@@ -62,6 +78,7 @@ class ProvisioningRepositoryImpl implements ProvisioningRepository {
     bool forceRefresh = false,
     bool includeHidden = false,
   }) async {
+    final owner = _ownCaches();
     // Le catalogue complet n'est jamais mis en cache : c'est celui de l'écran de
     // nommage, qui le relit juste après avoir écrit dessus. Le servir depuis la
     // mémoire y afficherait l'état d'avant l'écriture.
@@ -73,7 +90,7 @@ class ProvisioningRepositoryImpl implements ProvisioningRepository {
     return _guard(() async {
       final models = await _remote.getFeeCodes(_requiredAuth, includeHidden);
       final codes = _toEntities(models);
-      if (!includeHidden) _feeCodesCache = codes;
+      if (!includeHidden && owner == _cacheOwner) _feeCodesCache = codes;
       return codes;
     });
   }

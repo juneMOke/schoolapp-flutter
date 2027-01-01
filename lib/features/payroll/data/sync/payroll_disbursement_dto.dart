@@ -20,6 +20,14 @@ class PayrollDisbursementDto {
   final bool signedRegister;
   final String paidAt;
 
+  /// Le lot : le même pour tous les versements d'une seule saisie.
+  final String? batchId;
+
+  /// Descente seulement : le paiement qui l'a décidé (Paie v2), et s'il est
+  /// arrivé après sa clôture. Une remontée v1 ne les porte jamais.
+  final String? paymentId;
+  final bool afterClosing;
+
   /// Descente seulement.
   final String? recordedBy;
   final String? cancelledAt;
@@ -41,6 +49,9 @@ class PayrollDisbursementDto {
     this.bankName,
     this.bankAccount,
     this.signedRegister = false,
+    this.batchId,
+    this.paymentId,
+    this.afterClosing = false,
     this.recordedBy,
     this.cancelledAt,
     this.cancellationReason,
@@ -64,6 +75,7 @@ class PayrollDisbursementDto {
         bankName: bankName,
         bankAccount: bankAccount,
         signedRegister: signedRegister,
+        batchId: batchId,
       );
 
   Map<String, dynamic> toJson() => {
@@ -81,6 +93,8 @@ class PayrollDisbursementDto {
     'bankAccount': bankAccount,
     'signedRegister': signedRegister,
     'paidAt': paidAt,
+    // Absent hors d'un lot : un serveur plus ancien ne le voit pas.
+    'batchId': ?batchId,
   };
 
   static PayrollDisbursementDto? tryParse(Object? raw) {
@@ -120,6 +134,9 @@ class PayrollDisbursementDto {
       bankName: raw.text('bankName'),
       bankAccount: raw.text('bankAccount'),
       signedRegister: raw.flag('signedRegister') ?? false,
+      batchId: raw.text('batchId'),
+      paymentId: raw.text('paymentId'),
+      afterClosing: raw.flag('afterClosing') ?? false,
       recordedBy: raw.text('recordedBy') ?? raw.text('by'),
       cancelledAt: raw.instant('cancelledAt'),
       cancellationReason: raw.text('cancellationReason'),

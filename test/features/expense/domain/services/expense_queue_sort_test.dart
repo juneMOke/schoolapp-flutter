@@ -4,12 +4,10 @@ import 'package:school_app_flutter/features/expense/domain/entities/expense.dart
 import 'package:school_app_flutter/features/expense/domain/entities/expense_enums.dart';
 import 'package:school_app_flutter/features/expense/domain/services/expense_money.dart';
 import 'package:school_app_flutter/features/expense/domain/services/expense_queue_sort.dart';
-import 'package:school_app_flutter/features/expense/domain/services/expense_wait.dart';
 
 /// L'attente et les trois lectures de la file, en logique pure.
 void main() {
   // Samedi 12 septembre 2026.
-  final today = DateTime(2026, 9, 12, 16);
 
   final rate = ExchangeRate(
     base: 'USD',
@@ -39,51 +37,6 @@ void main() {
   );
 
   List<String> idsOf(List<Expense> rows) => [for (final r in rows) r.id];
-
-  group('ExpenseWait', () {
-    test('le jour même : zéro, pas « depuis 0 jour »', () {
-      expect(
-        ExpenseWait.daysWaiting(expense('a', day: '2026-09-12'), today: today),
-        0,
-      );
-    });
-
-    test('les jours se comptent en calendaire', () {
-      expect(
-        ExpenseWait.daysWaiting(expense('a', day: '2026-09-07'), today: today),
-        5,
-      );
-    });
-
-    test('une date à venir n\'attend pas « moins un jour »', () {
-      expect(
-        ExpenseWait.daysWaiting(expense('a', day: '2026-09-20'), today: today),
-        0,
-      );
-    });
-
-    test('le retard commence à 5 jours, pas à 4', () {
-      expect(
-        ExpenseWait.isOverdue(expense('a', day: '2026-09-08'), today: today),
-        isFalse,
-      );
-      expect(
-        ExpenseWait.isOverdue(expense('b', day: '2026-09-07'), today: today),
-        isTrue,
-      );
-    });
-
-    test('le seuil tiède est bien en deçà du seuil chaud', () {
-      // Les deux paliers existent pour être distincts : les confondre
-      // rendrait l'ocre inutile.
-      expect(ExpenseWait.warmDays, lessThan(ExpenseWait.hotDays));
-    });
-
-    test('relancée : le compteur, pas une devinette sur le fil', () {
-      expect(ExpenseWait.wasReminded(expense('a')), isFalse);
-      expect(ExpenseWait.wasReminded(expense('b', reminders: 2)), isTrue);
-    });
-  });
 
   group('tri', () {
     test('ancienneté : la plus vieille en tête', () {

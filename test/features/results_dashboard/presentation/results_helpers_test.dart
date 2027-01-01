@@ -1,4 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
+import 'package:school_app_flutter/features/palmares/presentation/helpers/palmares_first_classroom.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_rate_tone.dart';
+import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_scope_catalog.dart';
 import 'package:school_app_flutter/features/results_dashboard/domain/entities/results_question.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_dashboard_address.dart';
 import 'package:school_app_flutter/features/results_dashboard/presentation/helpers/results_time_choices.dart';
@@ -6,6 +10,40 @@ import 'package:school_app_flutter/features/results_dashboard/presentation/helpe
 import '../fixtures/results_fixtures.dart';
 
 void main() {
+  group('classe ouverte d’office', () {
+    const nursery = ResultsScopeItem(id: 'm', label: 'PK', parentId: 'n0');
+    const graded = ResultsScopeItem(
+      id: 'g',
+      label: 'Grade 1',
+      parentId: 'n1',
+      graded: true,
+    );
+
+    test('la première qui a un barème, pas la maternelle', () {
+      const catalog = ResultsScopeCatalog(classrooms: [nursery, graded]);
+      expect(catalog.firstClassroom()?.id, 'g');
+      expect(palmaresFirstClassroom(catalog, null), 'g');
+    });
+
+    test('sans aucun barème, la première ; sans classe, aucune', () {
+      const only = ResultsScopeCatalog(classrooms: [nursery]);
+      expect(only.firstClassroom()?.id, 'm');
+      expect(ResultsScopeCatalog.empty.firstClassroom(), isNull);
+    });
+
+    test('un niveau sans barème garde sa propre classe', () {
+      const catalog = ResultsScopeCatalog(classrooms: [nursery, graded]);
+      const origin = ResultsQuestion(scope: ResultsScope.level, scopeId: 'n0');
+      expect(palmaresFirstClassroom(catalog, origin), 'm');
+    });
+  });
+
+  test('49,6 s’affiche « 49 % » : rouge, comme « Sous le seuil »', () {
+    expect(resultsRateTone(49.6, 50), AppColors.rdLate);
+    expect(resultsRateTone(50, 50), AppColors.rdAlmost);
+    expect(resultsRateTone(69.5, 50), AppColors.rdReady);
+  });
+
   group('listes de temps', () {
     test('trimestres : le groupe de la cible, puis ses périodes', () {
       final t = ResultsTimeChoices.of(schoolDashboard());

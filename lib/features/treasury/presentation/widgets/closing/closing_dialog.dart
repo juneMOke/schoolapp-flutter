@@ -1,22 +1,25 @@
 import 'package:dartz/dartz.dart' show Either, Left;
 import 'package:flutter/material.dart';
-import 'package:school_app_flutter/core/components/dialogs/eteelo_form_dialog.dart';
-import 'package:school_app_flutter/core/constants/app_colors.dart';
+import 'package:school_app_flutter/core/components/motion/et_rise_in.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_button.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/cash_closure.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/treasury_currency.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/treasury_day.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/treasury_refusal.dart';
 import 'package:school_app_flutter/features/treasury/domain/services/cash_closing_rules.dart';
-import 'package:school_app_flutter/features/treasury/presentation/helpers/treasury_failure_text.dart';
 import 'package:school_app_flutter/features/treasury/presentation/helpers/treasury_format.dart';
+import 'package:school_app_flutter/features/treasury/presentation/helpers/treasury_tones.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/closing/closing_answer.dart';
+import 'package:school_app_flutter/features/treasury/presentation/widgets/closing/closing_difference.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/closing/closing_ledger.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_amount_field.dart';
+import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_failure_note.dart';
+import 'package:school_app_flutter/features/treasury/presentation/widgets/common/treasury_note.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Ce que la modale envoie. Rend la clôture, ou l'échec.
@@ -37,7 +40,7 @@ Future<Either<Failure, CashClosure>?> showClosingDialog(
   required DateTime date,
   required CloseRegister onClose,
   CashDaySummary? Function()? latest,
-}) => EteeloFormDialog.show<Either<Failure, CashClosure>>(
+}) => showKubaPopin<Either<Failure, CashClosure>>(
   context,
   _ClosingDialog(
     summary: summary,
@@ -79,6 +82,25 @@ class _ClosingDialogState extends State<_ClosingDialog> {
   var _showErrors = false;
   Failure? _failure;
   int? _movedFrom;
+
+  /// Le bas du corps : après une réponse, la popin y descend seule.
+  final _end = GlobalKey();
+
+  void _choose(ClosingAnswer answer) {
+    setState(() => _answer = answer);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final end = _end.currentContext;
+      if (end == null || !end.mounted) return;
+      Scrollable.ensureVisible(
+        end,
+        alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+        duration: MediaQuery.disableAnimationsOf(end)
+            ? Duration.zero
+            : AppMotion.layout,
+        curve: AppMotion.glide,
+      );
+    });
+  }
 
   @override
   void dispose() {
@@ -156,42 +178,30 @@ class _ClosingDialogState extends State<_ClosingDialog> {
     final movedFrom = _movedFrom;
     final differs = _answer == ClosingAnswer.differs;
     final VoidCallback? submit = _saving || !_valid ? null : _submit;
-    // Ni la barrière, ni Échap, ni le retour ne ferment la modale pendant
-    // l'envoi : la réponse du serveur doit être vue.
-    return PopScope(
-      canPop: !_saving,
-      child: _form(context, l10n, summary, failure, movedFrom, differs, submit),
-    );
-  }
-
-  Widget _form(
-    BuildContext context,
-    AppLocalizations l10n,
-    CashDaySummary summary,
-    Failure? failure,
-    int? movedFrom,
-    bool differs,
-    VoidCallback? submit,
-  ) {
-    return EteeloFormDialog(
-      onSubmit: submit,
-      maxWidth: AppDimensions.treasuryClosingModalMaxWidth,
-      eyebrow: l10n.treasuryCloseEyebrow(widget.date),
+    return KubaPopin(
+      overtitle: l10n.treasuryCloseEyebrow(widget.date),
       title: l10n.treasuryCloseTitle(summary.register.name),
+      width: AppDimensions.treasuryClosingModalMaxWidth,
+      // Ni ×, ni Échap, ni l'appui dehors pendant l'envoi : la réponse du
+      // serveur doit être vue.
+      locked: _saving,
+      onSubmit: submit,
       body: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           ClosingLedger(summary: summary, shownExpectedInCents: _shown),
           if (movedFrom != null) ...[
-            const SizedBox(height: AppSpacing.sm),
-            Text(
-              l10n.treasuryExpectedChangedMessage(
-                TreasuryFormat.money(movedFrom, _currency),
-                TreasuryFormat.money(_shown, _currency),
-              ),
-              style: AppTypography.bodySmall.copyWith(
-                color: AppColors.financeCrossedAccent,
+            const SizedBox(height: AppSpacing.md),
+            Semantics(
+              liveRegion: true,
+              child: TreasuryNote(
+                icon: Icons.sync_problem_outlined,
+                tone: TreasuryTones.pending,
+                text: l10n.treasuryExpectedChangedMessage(
+                  TreasuryFormat.money(movedFrom, _currency),
+                  TreasuryFormat.money(_shown, _currency),
+                ),
               ),
             ),
           ],
@@ -200,7 +210,7 @@ class _ClosingDialogState extends State<_ClosingDialog> {
             shownExpected: TreasuryFormat.money(_shown, _currency),
             answer: _answer,
             enabled: !_saving,
-            onChanged: (answer) => setState(() => _answer = answer),
+            onChanged: _choose,
           ),
           if (differs) ...[
             const SizedBox(height: AppSpacing.lg),
@@ -212,49 +222,39 @@ class _ClosingDialogState extends State<_ClosingDialog> {
               enabled: !_saving,
               showErrors: _showErrors,
               onChanged: () => setState(() {}),
-              onPickYes: () => setState(() => _answer = ClosingAnswer.matches),
+              onPickYes: () => _choose(ClosingAnswer.matches),
             ),
           ],
           if (_answer != null) ...[
-            const SizedBox(height: AppSpacing.md),
-            Text(
-              l10n.treasuryLockWarning,
-              style: AppTypography.bodySmall.copyWith(
-                color: AppColors.financeCrossedAccent,
+            const SizedBox(height: AppSpacing.lg),
+            EtRiseIn(
+              duration: AppMotion.layout,
+              child: TreasuryNote(
+                icon: Icons.lock_outline,
+                tone: TreasuryTones.pending,
+                text: l10n.treasuryLockWarning,
               ),
             ),
           ],
           if (failure != null) ...[
-            const SizedBox(height: AppSpacing.sm),
-            Text(
-              l10n.treasurySaveFailed(l10n.treasuryFailureReason(failure)),
-              style: AppTypography.bodySmall.copyWith(color: AppColors.error),
-            ),
+            const SizedBox(height: AppSpacing.md),
+            TreasuryFailureNote(failure: failure),
           ],
+          SizedBox(key: _end),
         ],
       ),
       actions: [
-        EteeloButton.secondary(
-          label: l10n.treasuryCancel,
+        TextButton(
           onPressed: _saving ? null : () => Navigator.of(context).pop(),
-          fullWidth: false,
+          child: Text(l10n.treasuryCancel),
         ),
-        if (differs)
-          EteeloButton.danger(
-            label: l10n.treasuryCloseWithGap,
-            icon: Icons.lock_outline,
-            isLoading: _saving,
-            onPressed: submit,
-            fullWidth: false,
-          )
-        else
-          EteeloButton.primary(
-            label: l10n.treasuryCloseButton,
-            icon: Icons.lock_outline,
-            isLoading: _saving,
-            onPressed: submit,
-            fullWidth: false,
-          ),
+        KubaButton(
+          label: differs ? l10n.treasuryCloseWithGap : l10n.treasuryCloseButton,
+          icon: Icons.lock_outline,
+          tone: differs ? KubaButtonTone.danger : KubaButtonTone.primary,
+          busy: _saving,
+          onPressed: submit,
+        ),
       ],
     );
   }

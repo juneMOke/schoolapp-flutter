@@ -46,7 +46,7 @@ void main() {
     expect(find.byType(EteeloResultCard), findsOneWidget);
     expect(find.byType(EteeloChip), findsOneWidget);
     // R33 : Nom · Post-nom en titre, le prénom dessous.
-    expect(find.text('Kanku Mbuyi'), findsOneWidget);
+    expect(find.text('KANKU MBUYI'), findsOneWidget);
     expect(find.text('Jean'), findsOneWidget);
     expect(find.text('20/05/2012'), findsOneWidget);
     expect(find.byIcon(Icons.cake_outlined), findsOneWidget);
@@ -223,7 +223,7 @@ void main() {
 
     expect(
       find.bySemanticsLabel(
-        'Ouvrir la fiche de Kanku Mbuyi Jean, statut Validé',
+        'Ouvrir la fiche de KANKU MBUYI Jean, statut Validé',
       ),
       findsOneWidget,
     );

@@ -128,6 +128,20 @@ void main() {
       expect(result.fold((f) => f, (_) => null), same(failure));
     });
 
+    test('404 au référentiel → école à paramétrer, pas une panne', () async {
+      when(() => connectivity.isOnline()).thenAnswer((_) async => true);
+      when(
+        () => pullRepository.syncReferential(),
+      ).thenAnswer((_) async => const Left(NotFoundFailure()));
+
+      final result = await repository.loadCurrentContext();
+
+      expect(
+        result.fold((f) => f, (_) => null),
+        isA<SchoolNotProvisionedFailure>(),
+      );
+    });
+
     test('aucune session active → AuthFailure', () async {
       final orphanRepository = AcademicYearContextRepositoryImpl(
         referentialDao: referentialDao,

@@ -15,6 +15,10 @@ enum BulletinDocumentStatus { idle, loading, ready, failure }
 /// provisoire à filigrane ; pour un rectificatif, l'historique des pièces.
 class BulletinDocumentState extends Equatable {
   final String? key;
+
+  /// L'étape et la pièce demandées : l'élève seul ne suffit pas, il est le
+  /// même d'une étape à l'autre, et un rectificatif remplace la pièce.
+  final String? version;
   final BulletinDocumentStatus status;
   final PrintableDocument? document;
   final ResultatsErrorType error;
@@ -22,6 +26,7 @@ class BulletinDocumentState extends Equatable {
 
   const BulletinDocumentState({
     this.key,
+    this.version,
     this.status = BulletinDocumentStatus.idle,
     this.document,
     this.error = ResultatsErrorType.none,
@@ -29,15 +34,25 @@ class BulletinDocumentState extends Equatable {
   });
 
   @override
-  List<Object?> get props => [key, status, document, error, editions];
+  List<Object?> get props => [key, version, status, document, error, editions];
 }
 
 class BulletinDocumentCubit extends Cubit<BulletinDocumentState> {
   final BulletinsRepository _repository;
   final ClassResultsRepository _results;
 
+  /// Change à chaque demande : une réponse en retard est jetée.
+  int _serial = 0;
+
   BulletinDocumentCubit(this._repository, this._results)
     : super(const BulletinDocumentState());
+
+  static String _versionOf(BulletinRow row, String cibleKey) =>
+      '$cibleKey|${row.bulletin?.editiqueDocumentId ?? ''}';
+
+  /// Ce bulletin, sur cette étape et dans cette version, est déjà demandé.
+  bool covers(BulletinRow row, String cibleKey) =>
+      state.key == row.key && state.version == _versionOf(row, cibleKey);
 
   /// Ouvre le bulletin de [row] ; [cibleKey] désigne la même case dans
   /// Résultats par classe, pour un provisoire.
@@ -46,12 +61,18 @@ class BulletinDocumentCubit extends Cubit<BulletinDocumentState> {
     required BulletinCible cible,
     required String cibleKey,
   }) async {
-    if (state.key == row.key && state.status == BulletinDocumentStatus.ready) {
+    // Un provisoire se recalcule à chaque ouverture ; une pièce scellée, non.
+    if (row.scelle &&
+        covers(row, cibleKey) &&
+        state.status == BulletinDocumentStatus.ready) {
       return;
     }
+    final serial = ++_serial;
+    final version = _versionOf(row, cibleKey);
     emit(
       BulletinDocumentState(
         key: row.key,
+        version: version,
         status: BulletinDocumentStatus.loading,
       ),
     );
@@ -66,11 +87,12 @@ class BulletinDocumentCubit extends Cubit<BulletinDocumentState> {
             studentId: studentId,
             cibleKey: cibleKey,
           )).map((b) => b.document);
-    if (isClosed || state.key != row.key || result == null) return;
+    if (isClosed || serial != _serial || result == null) return;
     result.fold(
       (failure) => emit(
         BulletinDocumentState(
           key: row.key,
+          version: version,
           status: BulletinDocumentStatus.failure,
           error: palmaresErrorType(failure),
         ),
@@ -78,6 +100,7 @@ class BulletinDocumentCubit extends Cubit<BulletinDocumentState> {
       (document) => emit(
         BulletinDocumentState(
           key: row.key,
+          version: version,
           status: BulletinDocumentStatus.ready,
           document: document,
         ),
@@ -86,12 +109,13 @@ class BulletinDocumentCubit extends Cubit<BulletinDocumentState> {
     // L'historique d'un rectificatif : ses pièces remplacées (en ligne).
     if (bulletin?.rectificatif == null) return;
     final editions = await _repository.editions(bulletin!.id);
-    if (isClosed || state.key != row.key) return;
+    if (isClosed || serial != _serial) return;
     editions.fold(
       (_) {},
       (list) => emit(
         BulletinDocumentState(
           key: state.key,
+          version: version,
           status: state.status,
           document: state.document,
           error: state.error,
@@ -112,5 +136,8 @@ class BulletinDocumentCubit extends Cubit<BulletinDocumentState> {
 
   /// Relit le bulletin affiché (après une remise : le PDF ne change pas,
   /// mais un échec réseau se reprend).
-  void forget() => emit(const BulletinDocumentState());
+  void forget() {
+    _serial++;
+    emit(const BulletinDocumentState());
+  }
 }

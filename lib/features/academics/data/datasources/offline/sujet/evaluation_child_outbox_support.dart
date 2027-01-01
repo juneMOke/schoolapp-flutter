@@ -2,6 +2,8 @@ import 'package:dio/dio.dart';
 import 'package:school_app_flutter/core/offline/outbox_permission_guard.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
+import 'package:school_app_flutter/core/offline/outbox_dao.dart';
+import 'package:school_app_flutter/core/offline/outbox_entry.dart';
 import 'package:school_app_flutter/core/offline/outbox_sync_handler.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/academics/data/datasources/offline/academics_local_data_source.dart';
@@ -13,10 +15,30 @@ class EvaluationChildOutboxSupport {
   final AcademicsLocalDataSource academics;
   final CurrentUserContext? currentUser;
 
+  /// La file, pour l'ordre entre les envois d'une même évaluation.
+  final OutboxDao? outbox;
+
   const EvaluationChildOutboxSupport({
     required this.academics,
     this.currentUser,
+    this.outbox,
   });
+
+  /// Un envoi plus ancien de la même évaluation, d'un des [types], est encore
+  /// en file : on attend qu'il parte.
+  Future<OutboxDispatchResult?> waitForOlder(
+    OutboxEntry entry,
+    Set<String> types,
+  ) async {
+    final waiting = await outbox?.hasOlderPending(
+      entryId: entry.id,
+      aggregateId: entry.aggregateId,
+      types: types,
+    );
+    return waiting ?? false
+        ? const OutboxDispatchResult.blocked('Un envoi plus ancien attend')
+        : null;
+  }
 
   /// Tablette partagée : voir [OutboxDispatchResult.blockForeignAuthor].
   OutboxDispatchResult? attribution(String? authorId) =>

@@ -162,7 +162,11 @@ void main() {
     originPaidAt: DateTime.utc(2026, 9, 25, 12, 11, 41),
   );
 
-  Future<void> open(WidgetTester tester, {VoidCallback? onWritten}) async {
+  Future<void> open(
+    WidgetTester tester, {
+    VoidCallback? onWritten,
+    FacturationPaymentCorrectionContext? context,
+  }) async {
     await tester.binding.setSurfaceSize(const Size(1280, 1400));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(
@@ -195,7 +199,7 @@ void main() {
                     levelName: '6e A',
                     levelGroupName: 'Secondaire',
                     studentCharges: const [charge],
-                    correction: correction,
+                    correction: context ?? correction,
                     onWritten: onWritten,
                   ),
                 ),
@@ -247,6 +251,27 @@ void main() {
     expect(find.text('Tshiala'), findsWidgets);
     expect(tester.widget<TextField>(amountField()).controller!.text, '150');
     expect(cta(tester).label, 'Annuler et remplacer');
+  });
+
+  // Finances v2 : le motif choisi dans la fiche du reçu arrive coché, même
+  // hors de la liste v1 du geste (liste unique, contrat §3.4).
+  testWidgets('le motif de la fiche du reçu arrive coché', (tester) async {
+    await open(
+      tester,
+      context: FacturationPaymentCorrectionContext(
+        origin: correction.origin,
+        originAmounts: correction.originAmounts,
+        originPaidAt: correction.originPaidAt,
+        initialReason: PaymentCorrectionReason.wrongCurrency,
+        initialReasonDetail: 'Payé en francs',
+      ),
+    );
+
+    final chip = tester.widget<ChoiceChip>(
+      find.byKey(const ValueKey('payment-correction-reason-WRONG_CURRENCY')),
+    );
+    expect(chip.selected, isTrue);
+    expect(find.text('Payé en francs'), findsOneWidget);
   });
 
   // Lot C : aucune date ne se choisit, mais une correction montre le jour de

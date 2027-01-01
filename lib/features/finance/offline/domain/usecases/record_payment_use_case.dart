@@ -26,7 +26,11 @@ class RecordPaymentUseCase {
 
 /// Les devises qu'un versement fait entrer dans le tiroir : ses lignes de
 /// perçu, à défaut ses montants, à défaut ses imputations. Rien pour un versement qui n'est pas en
-/// espèces.
+/// espèces — le mobile money n'entre jamais en caisse (Finances v2 §2.5).
+///
+/// La monnaie rendue (`changeGiven`, guichet v2) n'y figure **pas** : c'est
+/// une SORTIE de la caisse francs, que le serveur inscrit même si cette caisse
+/// est close (§2.2 B). Elle ne retient jamais un encaissement.
 Iterable<String> cashCurrenciesOf(RecordPaymentDraft draft) {
   final method = PaymentMethod.fromApiValue(draft.method);
   if (method != PaymentMethod.cash) return const [];

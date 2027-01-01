@@ -15,6 +15,10 @@ class ClassResults extends Equatable {
   final List<ClassResultsStep> parcours;
   final List<ClassResultsStudent> eleves;
 
+  /// Les classes du niveau, celle de la page comprise, dans l'ordre de
+  /// l'école : les pastilles du bandeau.
+  final List<ClassResultsLevelClass> classesNiveau;
+
   /// L'heure d'une copie montrée hors ligne ; `null` = réponse du serveur.
   final DateTime? cachedAt;
 
@@ -26,6 +30,7 @@ class ClassResults extends Equatable {
     this.cours = const [],
     this.parcours = const [],
     this.eleves = const [],
+    this.classesNiveau = const [],
     this.cachedAt,
   });
 
@@ -37,6 +42,7 @@ class ClassResults extends Equatable {
     cours: cours,
     parcours: parcours,
     eleves: eleves,
+    classesNiveau: classesNiveau,
     cachedAt: at,
   );
 
@@ -54,6 +60,7 @@ class ClassResults extends Equatable {
     cours,
     parcours,
     eleves,
+    classesNiveau,
     cachedAt,
   ];
 }
@@ -126,6 +133,21 @@ class ClassResultsCourse extends Equatable {
   final double? max;
   final double? moyenneClasse;
   final int sousLaMoitie;
+  final String? brancheId;
+
+  /// Le nom de l'enseignant du cours ; `null` = personne d'affecté.
+  final String? enseignant;
+
+  /// La part des élèves à 50 % ou plus dans le cours.
+  final double? tauxReussite;
+
+  /// Les élèves classés comptés dans le cours.
+  final int elevesNotes;
+
+  /// La même branche dans toutes les classes du niveau ; `null` tant que
+  /// moins de deux classes y ont une note.
+  final double? moyenneNiveau;
+  final double? ecartNiveau;
 
   const ClassResultsCourse({
     required this.ligneBaremeId,
@@ -135,6 +157,12 @@ class ClassResultsCourse extends Equatable {
     this.max,
     this.moyenneClasse,
     this.sousLaMoitie = 0,
+    this.brancheId,
+    this.enseignant,
+    this.tauxReussite,
+    this.elevesNotes = 0,
+    this.moyenneNiveau,
+    this.ecartNiveau,
   });
 
   @override
@@ -146,6 +174,42 @@ class ClassResultsCourse extends Equatable {
     max,
     moyenneClasse,
     sousLaMoitie,
+    brancheId,
+    enseignant,
+    tauxReussite,
+    elevesNotes,
+    moyenneNiveau,
+    ecartNiveau,
+  ];
+}
+
+/// Une classe du niveau sur la même étape. Sans barème ou sans cette étape,
+/// [moyenne] et [provisoire] sont `null`.
+class ClassResultsLevelClass extends Equatable {
+  final String classroomId;
+  final String classe;
+  final double? moyenne;
+  final int elevesClasses;
+  final int effectif;
+  final bool? provisoire;
+
+  const ClassResultsLevelClass({
+    required this.classroomId,
+    required this.classe,
+    this.moyenne,
+    this.elevesClasses = 0,
+    this.effectif = 0,
+    this.provisoire,
+  });
+
+  @override
+  List<Object?> get props => [
+    classroomId,
+    classe,
+    moyenne,
+    elevesClasses,
+    effectif,
+    provisoire,
   ];
 }
 

@@ -136,7 +136,11 @@ abstract final class ExpenseRegisterQuery {
   /// numéro serveur, séquentiel par école, décroît.
   static int compare(Expense a, Expense b) {
     final byDay = b.dayKey.compareTo(a.dayKey);
-    if (byDay != 0) return byDay;
+    return byDay != 0 ? byDay : compareWithinDay(a, b);
+  }
+
+  /// L'ordre de deux lignes d'un même jour.
+  static int compareWithinDay(Expense a, Expense b) {
     final byNumber = _numberRank(b.number).compareTo(_numberRank(a.number));
     if (byNumber != 0) return byNumber;
     final byClock = b.clientUpdatedAt.compareTo(a.clientUpdatedAt);

@@ -25,12 +25,18 @@ class PayrollDisbursementDao {
         _store,
         table,
         PayrollOutbox.disbursement,
+        entryExpression: entryExpression,
       );
 
   factory PayrollDisbursementDao(DatabaseExecutor db) =>
       PayrollDisbursementDao._(PayrollStore(db));
 
   static const String table = 'payroll_disbursements';
+
+  /// L'entrée qui porte le versement [f] : la sienne, ou celle du paiement
+  /// (`push_entry_id`), partagée avec les autres éléments du même agent.
+  static const String entryExpression =
+      "COALESCE(f.push_entry_id, '${PayrollOutbox.disbursement}:' || f.id)";
 
   static String entryId(String id) =>
       PayrollOutbox.entryId(PayrollOutbox.disbursement, id);
@@ -163,6 +169,10 @@ class PayrollDisbursementDao {
           {
             'school_id': schoolId,
             ..._content(item),
+            // Tus par un serveur d'avant la Paie v2 : la tablette garde ce
+            // qu'elle sait du paiement.
+            'payment_id': ?item.paymentId,
+            if (item.afterClosing) 'after_closing': 1,
             if (item.recordedBy != null) 'author_name': item.recordedBy,
             ...PayrollCancellationStore.serverColumns(
               cancelledAt: item.cancelledAt,
@@ -221,12 +231,12 @@ class PayrollDisbursementDao {
   Future<List<PayrollDisbursement>> forSchool(String schoolId) async {
     final rows = await _store.db.rawQuery(
       'SELECT f.*, '
-      '${PayrollStore.effectiveStatusColumns('f', PayrollOutbox.disbursement)} '
+      '${PayrollStore.effectiveStatusColumns('f', PayrollOutbox.disbursement, entryExpression: entryExpression)} '
       'FROM $table f WHERE f.school_id = ? '
       'ORDER BY f.paid_at ASC, f.created_at ASC',
       [schoolId],
     );
-    return [for (final row in rows) _toEntity(row)];
+    return [for (final row in rows) entityOf(row)];
   }
 
   /// La forme du fil d'un versement relu (régularisation).
@@ -246,9 +256,11 @@ class PayrollDisbursementDao {
         bankName: disbursement.bankName,
         bankAccount: disbursement.bankAccount,
         signedRegister: disbursement.signedRegister,
+        batchId: disbursement.batchId,
       );
 
-  static PayrollDisbursement _toEntity(Map<String, Object?> row) =>
+  /// Un versement relu, avec son état effectif si la requête le porte.
+  static PayrollDisbursement entityOf(Map<String, Object?> row) =>
       PayrollDisbursement(
         id: row['id']! as String,
         month: row['month']! as String,
@@ -265,6 +277,9 @@ class PayrollDisbursementDao {
         bankName: row['bank_name'] as String?,
         bankAccount: row['bank_account'] as String?,
         signedRegister: (row['signed_register'] as int? ?? 0) == 1,
+        batchId: row['batch_id'] as String?,
+        paymentId: row['payment_id'] as String?,
+        afterClosing: row['after_closing'] == 1,
         paidAt: row['paid_at']! as String,
         authorName: row['author_name'] as String?,
         cancellation: PayrollCancellationStore.fromRow(row),
@@ -286,6 +301,7 @@ class PayrollDisbursementDao {
     'bank_name': item.bankName,
     'bank_account': item.bankAccount,
     'signed_register': item.signedRegister ? 1 : 0,
+    'batch_id': item.batchId,
     'paid_at': item.paidAt,
   };
 }

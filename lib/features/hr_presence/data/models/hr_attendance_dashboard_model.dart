@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_calendar.dart';
 import 'package:school_app_flutter/features/hr_presence/data/models/hr_attendance_json.dart';
 import 'package:school_app_flutter/features/hr_presence/domain/entities/hr_attendance_dashboard.dart';
 
@@ -22,6 +23,10 @@ abstract final class HrAttendanceDashboardModel {
               absences: HrAttendanceJson.count(bar, 'absences'),
               presenceRatePct: HrAttendanceJson.rate(bar, 'presenceRatePct'),
               absenceRatePct: HrAttendanceJson.rate(bar, 'absenceRatePct'),
+              onTime: HrAttendanceJson.added(bar, 'onTime'),
+              late: HrAttendanceJson.added(bar, 'late'),
+              unscored: HrAttendanceJson.added(bar, 'unscored'),
+              hourlyUnscored: HrAttendanceJson.added(bar, 'hourlyUnscored'),
             ),
         ],
         // Identité et compteurs à plat, dans l'ordre du serveur.
@@ -33,5 +38,23 @@ abstract final class HrAttendanceDashboardModel {
             ),
         ],
         situationAt: DateTime.tryParse(json['situationAt'] as String? ?? ''),
+        calendar: json['calendar'] == null
+            ? null
+            : _calendar(HrAttendanceJson.map(json['calendar'])),
+      );
+
+  static HrAttendanceCalendar _calendar(Map<String, dynamic> json) =>
+      HrAttendanceCalendar(
+        days: (json['days'] as List<dynamic>).cast<String>(),
+        staff: [
+          for (final row in HrAttendanceJson.list(json['staff']))
+            HrAttendanceCalendarRow(
+              agent: HrAttendanceJson.agent(row),
+              cells: [
+                for (final cell in row['cells'] as List<dynamic>)
+                  HrAttendanceCell.fromWire(cell as String?),
+              ],
+            ),
+        ],
       );
 }

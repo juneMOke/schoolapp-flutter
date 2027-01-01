@@ -386,6 +386,42 @@ void main() {
     },
   );
 
+  test('un prix en francs payé en dollars : le rendu et le taux exact '
+      'descendent', () async {
+    final sale = BoutiqueSaleDeltaDto.fromJson(const {
+      'id': 'vente-1',
+      'academicYearId': 'ay-1',
+      'soldAt': '2026-12-24T11:42:00Z',
+      'serverUpdatedAt': '2026-12-24T11:45:00Z',
+      'amounts': [
+        {'amountInCents': 500000, 'currency': 'CDF'},
+      ],
+      'lines': <Object?>[],
+      'tenders': [
+        {
+          'id': 't1',
+          'amountInCents': 200,
+          'currency': 'USD',
+          'rate': 0.000350877193,
+          'pivotCurrency': 'CDF',
+          'roundingInCents': 20000,
+        },
+      ],
+      'changeGiven': [
+        {'amountInCents': 50000, 'currency': 'CDF'},
+      ],
+    });
+    await apply([sale]);
+
+    expect(
+      (await db.query('boutique_sales')).single['change_given_in_cents'],
+      50000,
+    );
+    final tender = (await db.query('boutique_sale_tenders')).single;
+    expect(tender['rate_text'], '0.000350877193');
+    expect(tender['rounding_in_cents'], 20000);
+  });
+
   test('une page vide n\'écrit rien', () async {
     expect(await apply([]), 0);
     expect(await db.query('boutique_sales'), isEmpty);

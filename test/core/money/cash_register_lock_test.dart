@@ -203,17 +203,17 @@ void main() {
       lines: [CartLine(key: 'k0', article: polo)],
     );
 
-    test('la devise posée est celle du catalogue', () {
-      expect(tenderedCurrenciesOf(cart), {'USD'});
-    });
-
     test('la vente elle-même est refusée sans rien écrire', () async {
       final repo = _MockSales();
       final useCase = RecordBoutiqueSaleUseCase(
         repo,
         lock: const _Lock({'USD'}),
       );
-      final result = await useCase(cart: cart, academicYearId: 'ay-1');
+      final result = await useCase(
+        cart: cart,
+        academicYearId: 'ay-1',
+        expectedDue: MoneyBag.from(const Money(5000, 'USD')),
+      );
       expect(
         result.fold((f) => f, (_) => null),
         const CashRegisterClosedFailure('USD'),
@@ -221,10 +221,60 @@ void main() {
       verifyZeroInteractions(repo);
     });
 
-    test('un polo en dollars réglé en francs pèse sur la caisse CDF', () {
-      expect(tenderedCurrenciesOf(cart.withTenderCurrency('USD', 'CDF')), {
-        'CDF',
-      });
+    test(
+      'payée dans les deux monnaies, elle pèse sur les deux caisses',
+      () async {
+        for (final closed in ['USD', 'CDF']) {
+          final result =
+              await RecordBoutiqueSaleUseCase(
+                _MockSales(),
+                lock: _Lock({closed}),
+              )(
+                cart: cart.withPayMode(CartPayMode.both).withDollars(2000),
+                academicYearId: 'ay-1',
+                expectedDue: MoneyBag.of(const [
+                  Money(2000, 'USD'),
+                  Money(8550000, 'CDF'),
+                ]),
+              );
+          expect(
+            result.fold((f) => f, (_) => null),
+            CashRegisterClosedFailure(closed),
+          );
+        }
+      },
+    );
+
+    test('la monnaie rendue en francs pèse sur la caisse CDF', () async {
+      final result =
+          await RecordBoutiqueSaleUseCase(
+            _MockSales(),
+            lock: const _Lock({'CDF'}),
+          )(
+            cart: cart,
+            academicYearId: 'ay-1',
+            expectedDue: MoneyBag.from(const Money(200, 'USD')),
+            expectedFrancChangeCents: 50000,
+          );
+      expect(
+        result.fold((f) => f, (_) => null),
+        const CashRegisterClosedFailure('CDF'),
+      );
+    });
+
+    test('un polo en dollars réglé en francs pèse sur la caisse CDF', () async {
+      final repo = _MockSales();
+      final result =
+          await RecordBoutiqueSaleUseCase(repo, lock: const _Lock({'CDF'}))(
+            cart: cart.withPayMode(CartPayMode.francs),
+            academicYearId: 'ay-1',
+            expectedDue: MoneyBag.from(const Money(14250000, 'CDF')),
+          );
+      expect(
+        result.fold((f) => f, (_) => null),
+        const CashRegisterClosedFailure('CDF'),
+      );
+      verifyZeroInteractions(repo);
     });
   });
 }

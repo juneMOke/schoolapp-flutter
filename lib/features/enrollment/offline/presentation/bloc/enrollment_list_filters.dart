@@ -2,7 +2,9 @@ import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/features/enrollment/domain/entities/enrollment_summary.dart';
 
 /// Filtre « Dossier » de la liste Première inscription (R17).
-enum DossierFilter { all, incomplete, deactivated }
+/// [drafts] : les inscriptions commencées sur cet appareil, pas encore
+/// confirmées (point « À traiter » du tableau de bord v2).
+enum DossierFilter { all, incomplete, deactivated, drafts }
 
 /// Filtre « Arriérés » de la liste Réinscriptions (R22).
 enum ArrearsFilter { all, withArrears, upToDate }
@@ -63,6 +65,7 @@ class EnrollmentListFilters extends Equatable {
 
   bool _passesDossier(EnrollmentSummary s) => switch (dossier) {
     DossierFilter.deactivated => s.isSuspended,
+    DossierFilter.drafts => s.isLocalDraft,
     DossierFilter.incomplete =>
       s.isIncomplete && (showSuspended || !s.isSuspended),
     DossierFilter.all => showSuspended || !s.isSuspended,
@@ -96,6 +99,11 @@ class EnrollmentListFilters extends Equatable {
   int incompleteCount(List<EnrollmentSummary> all) => all
       .where((s) => s.isIncomplete && (showSuspended || !s.isSuspended))
       .length;
+
+  /// Brouillons de l'appareil : le compteur du raccourci « Brouillons à
+  /// terminer ».
+  static int draftCount(List<EnrollmentSummary> all) =>
+      all.where((s) => s.isLocalDraft).length;
 
   /// La barre « Par classe » : les classes du filtre Dossier courant, avant
   /// le filtre de classe, triées par nom ; les non affectés en dernier.

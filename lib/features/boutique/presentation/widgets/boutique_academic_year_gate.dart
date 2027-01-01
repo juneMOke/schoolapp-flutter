@@ -43,6 +43,11 @@ class _BoutiqueAcademicYearGateState extends State<BoutiqueAcademicYearGate> {
       buildWhen: (prev, curr) =>
           prev.status != curr.status || prev.context != curr.context,
       builder: (context, state) {
+        // Une relecture (retour du réseau) garde la page : la remplacer
+        // perdrait la vente en cours et les fenêtres ouvertes.
+        if (state.context case final year?) {
+          return widget.builder(context, year);
+        }
         if (state.status == AcademicYearContextLoadStatus.loading ||
             state.status == AcademicYearContextLoadStatus.initial) {
           return const AppPageBackground(

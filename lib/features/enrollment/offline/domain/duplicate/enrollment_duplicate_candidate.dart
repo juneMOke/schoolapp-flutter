@@ -23,6 +23,9 @@ class EnrollmentDuplicateCandidate extends Equatable {
   final DateTime? suspendedAt;
   final String? classroomName;
 
+  /// v2.2 : le détail du dossier de l'année, `null` pour la cohorte N-1.
+  final KnownDossierDetails? details;
+
   const EnrollmentDuplicateCandidate({
     required this.studentId,
     required this.identity,
@@ -31,6 +34,7 @@ class EnrollmentDuplicateCandidate extends Equatable {
     this.enrollmentId,
     this.suspendedAt,
     this.classroomName,
+    this.details,
   });
 
   factory EnrollmentDuplicateCandidate.from(
@@ -44,6 +48,7 @@ class EnrollmentDuplicateCandidate extends Equatable {
     level: level,
     suspendedAt: known.suspendedAt,
     classroomName: known.classroomName,
+    details: known.details,
   );
 
   @override
@@ -55,5 +60,6 @@ class EnrollmentDuplicateCandidate extends Equatable {
     level,
     suspendedAt,
     classroomName,
+    details,
   ];
 }

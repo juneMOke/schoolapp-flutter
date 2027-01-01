@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/di/offline_modules/enrollment_assistant_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/student_documents_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/reenrollment_batch_di.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -21,15 +22,20 @@ import 'package:school_app_flutter/core/database/tenant/tenant_scope.dart';
 import 'package:school_app_flutter/core/database/tenant/tenant_session.dart';
 import 'package:school_app_flutter/core/di/offline_modules/recouvrement_follow_up_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/recouvrement_v2_di.dart';
+import 'package:school_app_flutter/core/di/offline_modules/enrollment_dashboard_v2_di.dart';
+import 'package:school_app_flutter/core/di/offline_modules/class_courses_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/class_results_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/results_dashboard_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/school_calendar_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/cotes_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/communication_di.dart';
+import 'package:school_app_flutter/core/di/offline_modules/school_programmes_di.dart';
+import 'package:school_app_flutter/core/di/offline_modules/teacher_journals_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/treasury_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/enrollment_finance_offline_di.dart';
 import 'package:school_app_flutter/core/database/database_key_service.dart';
 import 'package:school_app_flutter/core/device/device_identity_service.dart';
+import 'package:school_app_flutter/core/offline/school_access.dart';
 import 'package:school_app_flutter/core/offline/connectivity_service.dart';
 import 'package:school_app_flutter/core/offline/network_status_cubit.dart';
 import 'package:school_app_flutter/core/auth/current_permissions.dart';
@@ -58,6 +64,8 @@ import 'package:school_app_flutter/core/di/offline_modules/academics_offline_di.
 import 'package:school_app_flutter/core/di/offline_modules/boutique_offline_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/staff_offline_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/enrollment_level_correction_di.dart';
+import 'package:school_app_flutter/core/di/offline_modules/enrollment_dossier_di.dart';
+import 'package:school_app_flutter/core/di/offline_modules/classes_v2_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/enrollment_suspension_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/student_identity_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/student_photo_di.dart';
@@ -70,6 +78,10 @@ import 'package:school_app_flutter/features/configuration/domain/repositories/pr
 import 'package:school_app_flutter/core/di/offline_modules/class_presence_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/attendance_justification_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/class_journal_di.dart';
+import 'package:school_app_flutter/core/di/offline_modules/teacher_courses_di.dart';
+import 'package:school_app_flutter/core/di/offline_modules/fin_fees_di.dart';
+import 'package:school_app_flutter/core/di/offline_modules/first_enrollment_di.dart';
+import 'package:school_app_flutter/core/di/offline_modules/finance_cashier_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/course_programme_di.dart';
 import 'package:school_app_flutter/features/student_photo/data/student_photo_change_bus.dart';
 
@@ -269,12 +281,16 @@ Future<void> registerOfflineCore(GetIt getIt, {Database? database}) async {
   // (logout, wipe) fait OUBLIER le plan plutôt que le marquer périmé. Sous F5,
   // un plan survivant ne décide plus d'un affichage mais de ce que le compte
   // suivant TIRE.
-  getIt.registerLazySingleton<SyncPlanHolder>(
-    () => SyncPlanHolder(
+  getIt.registerLazySingleton<SyncPlanHolder>(() {
+    final holder = SyncPlanHolder(
       repository: getIt<SyncPlanRepository>(),
       permissions: getIt<CurrentPermissions>(),
-    ),
-  );
+    );
+    // Deux écoles aux droits identiques n'ont pas le même plan, et les droits
+    // seuls ne diraient rien.
+    getIt<CurrentUserContext>().addSessionListener(holder.clear);
+    return holder;
+  });
 
   getIt.registerLazySingleton<PullCoordinator>(
     () => PullCoordinator(
@@ -322,6 +338,8 @@ Future<void> registerOfflineCore(GetIt getIt, {Database? database}) async {
       // que de laisser la première écriture métier découvrir le jeton mort.
       // Lazy comme ci-dessus : enregistré plus loin dans `configureDependencies`.
       reauthenticator: getIt<SessionReauthenticator>(),
+      isAccessRevoked: () =>
+          getIt<SchoolAccess>().isRevoked(getIt<CurrentUserContext>().schoolId),
     ),
   );
 
@@ -364,6 +382,9 @@ void registerOfflineModules(GetIt getIt) {
   registerStaffOffline(getIt); // RH — fichier du personnel
   registerEnrollmentFinanceOffline(getIt); // branche A
   registerRecouvrementV2(getIt); // Recouvrement v2 — tableau de bord serveur
+  registerEnrollmentDashboardV2(
+    getIt,
+  ); // Inscriptions v2 — tableau de bord serveur
   registerResultsDashboard(getIt); // Résultats — tableau de bord serveur
   registerClassResults(getIt); // Résultats — par classe (serveur)
   registerStudentIdentity(getIt); // Fiches rouvertes par leur adresse
@@ -373,10 +394,15 @@ void registerOfflineModules(GetIt getIt) {
   registerAttendanceJustifications(getIt); // Portail parent — justifications
   registerAcademicsOffline(getIt); // Notes / Cours (academics + schedule)
   registerCourseProgramme(getIt); // Programme de cours — après academics
+  registerSchoolProgrammes(getIt); // Orga pédagogique ▸ Programmes
+  registerClassCourses(getIt); // Cours d'une classe (direction)
+  registerTeacherJournals(getIt); // Journal des enseignants (direction)
   registerClassJournal(getIt); // Journal de classe — après le programme
+  registerTeacherCourses(getIt); // Mes cours v2 — après le journal
   registerDocumentsOffline(getIt); // Éditique — cache de restitution (ADR-012)
   registerStudentPhoto(getIt); // Photo de l'élève — après l'inscription
   registerEnrollmentSuspension(getIt); // Désactivation — après les classes
+  registerClassesV2(getIt); // Classes v2 — après la désactivation
   registerRecouvrementFollowUp(
     getIt,
   ); // Renvois et promesses — après l'inscription
@@ -387,6 +413,14 @@ void registerOfflineModules(GetIt getIt) {
   registerTreasury(getIt); // Trésorerie — caisses en ligne
   registerCotes(getIt); // Saisie des notes — cache de classe et file d'envoi
   registerSchoolCalendar(getIt); // Calendrier scolaire — flux et lot d'envoi
+  registerFirstEnrollment(getIt); // Première inscription v2 — liste locale
+  registerFinanceCashier(
+    getIt,
+  ); // Finances v2 · encaissement — recherche locale
+  registerEnrollmentAssistant(getIt); // Assistant d'inscription v2
+  registerEnrollmentDossier(getIt); // Dossier v2 — après pièces et photo
+  // Finances v2 · frais et échéances — après le tirage du référentiel
+  registerFinFees(getIt);
 }
 
 /// Plan de synchronisation par profil (ADR-015 F2).

@@ -190,6 +190,13 @@ Map<String, dynamic> richClassResultsJson({
       'rythme': 'TRIMESTER',
       'uniteCloture': 'PERIODE',
       'cycles': [],
+      'annee': {
+        'cibleKey': 'ANNEE',
+        'statut': 'PROVISOIRE',
+        'moyenne': 56.0,
+        'tauxReussite': 60.0,
+        'selectionnable': true,
+      },
       'groupes': [
         {
           'cibleKey': 'TRIMESTER:PERIODE:1',
@@ -286,6 +293,14 @@ Map<String, dynamic> richClassResultsJson({
           'max': 40,
           'moyenneClasse': 53.0 + j,
           'sousLaMoitie': j % 4,
+          'brancheId': 'br-${c.$1}',
+          'enseignant': j == 7
+              ? null
+              : {'teacherId': 't-$j', 'nom': 'Enseignant $j'},
+          'tauxReussite': 100.0 - 10 * (j % 4),
+          'elevesNotes': 10,
+          'moyenneNiveau': j == 7 ? null : 55.0,
+          'ecartNiveau': j == 7 ? null : j - 2.0,
         },
     ],
     'parcours': [
@@ -300,6 +315,20 @@ Map<String, dynamic> richClassResultsJson({
         {'cibleKey': k, 'code': 'P${k.split(':').last}', 'statut': s},
     ],
     'eleves': students,
+    'classesNiveau': [
+      for (final (id, name, m) in [
+        (classroomId, '7e A', vide ? null : 57.12),
+        (otherClassroomId, '7e B', 61.0),
+      ])
+        {
+          'classroomId': id,
+          'classe': name,
+          'moyenne': m,
+          'elevesClasses': 10,
+          'effectif': 11,
+          'provisoire': true,
+        },
+    ],
   };
 }
 
@@ -309,13 +338,19 @@ ClassResults richClassResults({bool vide = false, int effectif = 11}) =>
     );
 
 /// La fiche de l'élève n° [i] (1 = première), sur le 2ème trimestre.
-ClassResultsSheet richSheet(int i, {bool nonClasse = false}) {
+/// [studentId] : un élève d'une autre classe, sous ces mêmes chiffres.
+ClassResultsSheet richSheet(
+  int i, {
+  bool nonClasse = false,
+  String? studentId,
+}) {
   final page = richClassResultsJson();
   final student = (page['eleves'] as List)[i - 1] as Map<String, dynamic>;
   return ClassResultsWire.sheet({
     'entete': page['entete'],
     'eleve': {
       ...student,
+      'studentId': ?studentId,
       'classes': 10,
       'ecartClasse': nonClasse ? null : 17.0,
       if (nonClasse) ...{'nonClasse': true, 'pourcentage': null, 'place': null},

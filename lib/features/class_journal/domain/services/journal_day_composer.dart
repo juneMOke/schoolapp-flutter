@@ -1,3 +1,5 @@
+import 'package:school_app_flutter/features/class_journal/domain/entities/journal_week.dart';
+import 'package:school_app_flutter/features/schedule/domain/entities/weekday.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_day.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_day_sources.dart';
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_entry.dart';
@@ -20,7 +22,7 @@ abstract final class JournalDayComposer {
   static JournalDay compose(
     JournalDaySources sources, {
     required DateTime date,
-    required DateTime today,
+    required DateTime now,
   }) {
     final rows = sources.timetable.rows;
     final schoolSlots = [for (final row in rows) row.timeSlot];
@@ -33,6 +35,7 @@ abstract final class JournalDayComposer {
     final numbers = JournalSeanceNumbers.of(
       sources.entries,
       slotOrder: slotOrder,
+      rule: sources.rule,
     );
 
     JournalLine lineOf(
@@ -40,6 +43,7 @@ abstract final class JournalDayComposer {
       String coursId,
       JournalCourse? course, {
       required bool scheduled,
+      String? room,
     }) {
       final entry = onDate[_key(coursId, timeSlotId)];
       return JournalLine(
@@ -48,9 +52,18 @@ abstract final class JournalDayComposer {
         coursId: coursId,
         subjectLabel: course?.subjectLabel ?? '',
         classroomLabel: course?.classroomLabel ?? '',
+        room: room,
+        classRank: _rankOf(sources, coursId, course),
+        planned: sources.planned[coursId],
         entry: entry,
         scheduled: scheduled,
-        status: JournalStatusRule.of(entry, date: date, today: today),
+        status: JournalStatusRule.of(
+          entry,
+          date: date,
+          now: now,
+          slot: slotById[timeSlotId],
+          rule: sources.rule,
+        ),
         chapter: _tagOf(entry, sources.chapters, numbers),
       );
     }
@@ -65,8 +78,17 @@ abstract final class JournalDayComposer {
       final course = JournalCourse(
         subjectLabel: cell.subjectLabel,
         classroomLabel: cell.classroomLabel,
+        classroomId: cell.classroomId,
       );
-      lines.add(lineOf(row.timeSlot.id, cell.coursId, course, scheduled: true));
+      lines.add(
+        lineOf(
+          row.timeSlot.id,
+          cell.coursId,
+          course,
+          scheduled: true,
+          room: cell.room,
+        ),
+      );
     }
     for (final MapEntry(:key, value: entry) in onDate.entries) {
       // Un vidage refusé reste visible : le refus prime.
@@ -91,6 +113,36 @@ abstract final class JournalDayComposer {
     );
   }
 
+  /// La semaine du lundi [monday], page par page.
+  static JournalWeek week(
+    JournalDaySources sources, {
+    required DateTime monday,
+    required DateTime now,
+  }) => JournalWeek(
+    monday: monday,
+    hasCourses:
+        sources.calendar.courseDays.isNotEmpty || sources.entries.isNotEmpty,
+    days: [
+      for (var i = 0; i < Weekday.values.length; i++)
+        compose(
+          sources,
+          date: DateTime(monday.year, monday.month, monday.day + i),
+          now: now,
+        ),
+    ],
+  );
+
+  /// Une classe hors de la liste prend la couleur suivante.
+  static int _rankOf(
+    JournalDaySources sources,
+    String coursId,
+    JournalCourse? course,
+  ) {
+    final id = course?.classroomId ?? sources.courses[coursId]?.classroomId;
+    final rank = sources.classOrder.indexOf(id ?? '');
+    return rank < 0 ? sources.classOrder.length : rank;
+  }
+
   static String _key(String coursId, String timeSlotId) =>
       '$coursId|$timeSlotId';
 
@@ -105,7 +157,23 @@ abstract final class JournalDayComposer {
       number: chapter.number,
       title: chapter.title,
       seanceNo: numbers[entry.id],
+      lesson: _lessonOf(entry, chapter),
     );
+  }
+
+  /// Une leçon que l'école a retirée du chapitre ne se montre plus.
+  static JournalTaggedLesson? _lessonOf(
+    JournalEntry entry,
+    JournalChapterRef chapter,
+  ) {
+    final rank = chapter.lessons.indexWhere((l) => l.id == entry.lesson?.id);
+    return rank < 0
+        ? null
+        : (
+            rank: rank + 1,
+            count: chapter.lessons.length,
+            done: entry.lesson!.done,
+          );
   }
 
   static List<JournalLine> _withBreaks(

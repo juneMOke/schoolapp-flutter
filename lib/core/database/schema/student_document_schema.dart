@@ -8,6 +8,9 @@ import 'package:school_app_flutter/core/database/table_schema.dart';
 /// `school_level_id`, `level_key`, `level_name` : la classe d'un bulletin
 /// (pièces jointes v2, palier v95), nulle pour les autres pièces.
 ///
+/// `created_by_id` / `created_by_name` (palier v203) : le compte qui a déposé
+/// la pièce (`StudentDocumentDelta.createdBy`), nuls pour une pièce locale.
+///
 /// `sync_status` : `PENDING_SYNC` (en attente d'envoi), `SYNCED`,
 /// `SYNC_ERROR` (refusée, avec son code), `DELETE_PENDING` (retrait en
 /// attente d'envoi : la ligne ne se montre plus).
@@ -31,7 +34,9 @@ const TableSchema studentDocumentsTable = TableSchema(
       sync_status TEXT NOT NULL DEFAULT 'PENDING_SYNC',
       sync_error TEXT,
       sync_error_code TEXT,
-      updated_at INTEGER NOT NULL DEFAULT 0
+      updated_at INTEGER NOT NULL DEFAULT 0,
+      created_by_id TEXT,
+      created_by_name TEXT
     )
   ''',
   createIndexSql: [

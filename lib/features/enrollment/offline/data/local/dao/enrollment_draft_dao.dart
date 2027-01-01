@@ -1,18 +1,41 @@
-import 'package:school_app_flutter/core/helpers/phone_number_format.dart';
+import 'package:school_app_flutter/features/enrollment/offline/domain/entities/draft_stage.dart';
+import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/guardian_replacement.dart';
 import 'package:sqflite_common/sqlite_api.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/dao/enrollment_dao_support.dart';
 import 'package:school_app_flutter/features/enrollment/offline/data/local/models/enrollment_local_models.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/enrollment_offline_enums.dart';
-import 'package:school_app_flutter/features/enrollment/offline/data/sync/enrollment_sync_models.dart';
 
 /// Écritures **DRAFT incrémentales** du wizard offline-first (M1) : chaque étape
 /// persiste un brouillon local ; la finalisation bascule DRAFT → PENDING_SYNC et
 /// enfile l'agrégat outbox.
 class EnrollmentDraftDao {
+  /// Id déterministe de l'entrée d'outbox de l'agrégat d'une inscription :
+  /// une seule entrée par inscription, remplacée à chaque confirmation.
+  static String aggregateEntryId(String enrollmentId) =>
+      'outbox-enr-$enrollmentId';
+
   final Database _db;
 
   const EnrollmentDraftDao(this._db);
+
+  static const _identityColumns = [
+    'sync_status',
+    'first_name',
+    'last_name',
+    'surname',
+    'date_of_birth',
+  ];
+
+  static bool _identityChanged(
+    Map<String, Object?> row,
+    StudentLocalModel next,
+  ) =>
+      row['sync_status'] == SyncState.draft.dbValue &&
+      (row['first_name'] != next.firstName ||
+          row['last_name'] != next.lastName ||
+          row['surname'] != next.surname ||
+          row['date_of_birth'] != next.dateOfBirth);
 
   /// Écrit la ligne élève de l'étape Identité en état **DRAFT** — sémantique
   /// **préservante** : si la ligne DRAFT existe déjà (ré-entrée sur l'étape, ou
@@ -33,7 +56,7 @@ class EnrollmentDraftDao {
       }
       final existing = await txn.query(
         'students',
-        columns: ['sync_status'],
+        columns: _identityColumns,
         where: 'id = ?',
         whereArgs: [student.id],
         limit: 1,
@@ -42,6 +65,16 @@ class EnrollmentDraftDao {
         final map = student.toMap()..['sync_status'] = SyncState.draft.dbValue;
         await txn.insert('students', map);
         return;
+      }
+      // « Ce n'est pas le même élève » valait pour l'identité vue dans la
+      // fenêtre des doublons : une autre identité doit être revue.
+      if (_identityChanged(existing.single, student)) {
+        await txn.update(
+          'enrollments',
+          {'confirmed_not_duplicate': 0},
+          where: 'student_id = ? AND sync_status = ?',
+          whereArgs: [student.id, SyncState.draft.dbValue],
+        );
       }
       await txn.update(
         'students',
@@ -79,56 +112,112 @@ class EnrollmentDraftDao {
   Future<void> insertDraftEnrollment(
     EnrollmentLocalModel enrollment, {
     String? reopenEnrollmentId,
+    DraftStage? stage,
   }) async {
     await _db.transaction((txn) async {
-      if (reopenEnrollmentId != null) {
-        await reopenFinalizedDossier(
+      await _writeEnrollmentIn(txn, enrollment, reopenEnrollmentId);
+      if (stage != null) {
+        await _markStageIn(
           txn,
-          reopenEnrollmentId,
+          stage,
           nowMs: enrollment.updatedAt,
+          enrollmentId: enrollment.id,
         );
       }
-      final existing = await txn.query(
-        'enrollments',
-        columns: ['sync_status'],
-        where: 'id = ?',
-        whereArgs: [enrollment.id],
-        limit: 1,
-      );
-      if (existing.isEmpty) {
-        final map = enrollment.toMap()
-          ..['sync_status'] = SyncState.draft.dbValue
-          ..['medical_notes'] = _blankToNull(enrollment.medicalNotes);
-        await txn.insert('enrollments', map);
-        return;
-      }
-      await txn.update(
-        'enrollments',
-        {
-          'student_id': enrollment.studentId,
-          'enrollment_type': enrollment.enrollmentType,
-          'status': enrollment.status,
-          'academic_year_id': enrollment.academicYearId,
-          'enrollment_date': enrollment.enrollmentDate,
-          if (enrollment.schoolLevelId != null)
-            'school_level_id': enrollment.schoolLevelId,
-          if (enrollment.schoolLevelGroupId != null)
-            'school_level_group_id': enrollment.schoolLevelGroupId,
-          // **Omis = conservé, chaîne vide = vidé** — exactement la sémantique
-          // du serveur sur ce champ, et pour la même raison : la fiche santé
-          // peut avoir été seedée depuis le dossier N-1, et un appelant qui ne
-          // la saisit pas (le seed lui-même, une correction d'identité venue
-          // d'un chemin qui l'ignore) ne doit pas effacer des allergies sans
-          // que personne ne l'ait demandé. La vider reste possible, mais il
-          // faut le DIRE.
-          if (enrollment.medicalNotes != null)
-            'medical_notes': _blankToNull(enrollment.medicalNotes),
-          'updated_at': enrollment.updatedAt,
-        },
-        where: 'id = ? AND sync_status = ?',
-        whereArgs: [enrollment.id, SyncState.draft.dbValue],
-      );
     });
+  }
+
+  Future<void> _writeEnrollmentIn(
+    DatabaseExecutor txn,
+    EnrollmentLocalModel enrollment,
+    String? reopenEnrollmentId,
+  ) async {
+    if (reopenEnrollmentId != null) {
+      await reopenFinalizedDossier(
+        txn,
+        reopenEnrollmentId,
+        nowMs: enrollment.updatedAt,
+      );
+    }
+    final existing = await txn.query(
+      'enrollments',
+      columns: ['sync_status'],
+      where: 'id = ?',
+      whereArgs: [enrollment.id],
+      limit: 1,
+    );
+    if (existing.isEmpty) {
+      final map = enrollment.toMap()
+        ..['sync_status'] = SyncState.draft.dbValue
+        ..['medical_notes'] = _blankToNull(enrollment.medicalNotes);
+      await txn.insert('enrollments', map);
+      return;
+    }
+    await txn.update(
+      'enrollments',
+      {
+        'student_id': enrollment.studentId,
+        'enrollment_type': enrollment.enrollmentType,
+        'status': enrollment.status,
+        'academic_year_id': enrollment.academicYearId,
+        'enrollment_date': enrollment.enrollmentDate,
+        if (enrollment.schoolLevelId != null)
+          'school_level_id': enrollment.schoolLevelId,
+        if (enrollment.schoolLevelGroupId != null)
+          'school_level_group_id': enrollment.schoolLevelGroupId,
+        // **Omis = conservé, chaîne vide = vidé** — exactement la sémantique
+        // du serveur sur ce champ, et pour la même raison : la fiche santé
+        // peut avoir été seedée depuis le dossier N-1, et un appelant qui ne
+        // la saisit pas (le seed lui-même, une correction d'identité venue
+        // d'un chemin qui l'ignore) ne doit pas effacer des allergies sans
+        // que personne ne l'ait demandé. La vider reste possible, mais il
+        // faut le DIRE.
+        if (enrollment.medicalNotes != null)
+          'medical_notes': _blankToNull(enrollment.medicalNotes),
+        'updated_at': enrollment.updatedAt,
+      },
+      where: 'id = ? AND sync_status = ?',
+      whereArgs: [enrollment.id, SyncState.draft.dbValue],
+    );
+  }
+
+  /// [_markStageIn] hors d'une écriture de section (assistant v2).
+  Future<void> markStage(
+    String enrollmentId,
+    DraftStage stage, {
+    required int nowMs,
+  }) => _db.transaction(
+    (txn) => _markStageIn(txn, stage, nowMs: nowMs, enrollmentId: enrollmentId),
+  );
+
+  /// v2.2 (contrat §4c) : la secrétaire a écarté les élèves proches.
+  Future<void> markNotDuplicate(String enrollmentId) => _db.rawUpdate(
+    'UPDATE enrollments SET confirmed_not_duplicate = 1 '
+    'WHERE id = ? AND sync_status = ?',
+    [enrollmentId, SyncState.draft.dbValue],
+  );
+
+  /// Pose la dernière étape enregistrée d'un brouillon et, la première fois,
+  /// l'instant de son début (F1). Gardé sur `DRAFT` comme toute écriture
+  /// d'étape : un dossier confirmé n'a plus d'étape.
+  ///
+  /// [studentId] sert les étapes qui n'écrivent que l'élève (Adresse,
+  /// Tuteurs) : elles visent le brouillon de cet élève.
+  Future<void> _markStageIn(
+    DatabaseExecutor txn,
+    DraftStage stage, {
+    required int nowMs,
+    String? enrollmentId,
+    String? studentId,
+  }) async {
+    assert((enrollmentId == null) != (studentId == null));
+    await txn.rawUpdate(
+      'UPDATE enrollments SET draft_stage = ?, '
+      'draft_started_at = COALESCE(draft_started_at, ?) '
+      'WHERE ${enrollmentId != null ? 'id' : 'student_id'} = ? '
+      'AND sync_status = ?',
+      [stage.wire, nowMs, enrollmentId ?? studentId, SyncState.draft.dbValue],
+    );
   }
 
   /// Amorce un brouillon **complet** en une transaction (parcours RE/PRE : le
@@ -177,14 +266,28 @@ class EnrollmentDraftDao {
         student.toMap()..['sync_status'] = studentStatus,
         conflictAlgorithm: ConflictAlgorithm.replace,
       );
+      // `INSERT OR REPLACE` réécrit la ligne entière : un re-seed (reprise
+      // d'un brouillon RE/PRE) garderait sinon une étape et un début effacés.
+      final previousDraft = existingEnrollment.isEmpty
+          ? null
+          : (await txn.query(
+              'enrollments',
+              columns: ['draft_stage', 'draft_started_at'],
+              where: 'id = ?',
+              whereArgs: [enrollment.id],
+              limit: 1,
+            )).first;
       await txn.insert(
         'enrollments',
-        enrollment.toMap()..['sync_status'] = SyncState.draft.dbValue,
+        enrollment.toMap()
+          ..['sync_status'] = SyncState.draft.dbValue
+          ..['draft_stage'] = previousDraft?['draft_stage']
+          ..['draft_started_at'] = previousDraft?['draft_started_at'] ?? nowMs,
         conflictAlgorithm: ConflictAlgorithm.replace,
       );
       // RE/PRE : dédup fratrie silencieuse par téléphone (chemin historique,
       // délibérément non concerné par la garde d'unicité de l'étape Tuteurs).
-      await _replaceParentsIn(
+      await replaceStudentGuardiansIn(
         txn,
         student.id,
         parents,
@@ -253,6 +356,9 @@ class EnrollmentDraftDao {
         'sync_status': SyncState.draft.dbValue,
         'status': OfflineEnrollmentStatus.inProgress.apiValue,
         'updated_at': nowMs,
+        // Une correction est un nouveau brouillon : elle commence maintenant.
+        'draft_stage': null,
+        'draft_started_at': nowMs,
       },
       where: 'id = ?',
       whereArgs: [enrollmentId],
@@ -283,6 +389,7 @@ class EnrollmentDraftDao {
     Map<String, Object?> columns, {
     required int nowMs,
     String? reopenEnrollmentId,
+    DraftStage? stage,
   }) async {
     if (columns.isEmpty) return;
     await _db.transaction((txn) async {
@@ -295,6 +402,9 @@ class EnrollmentDraftDao {
         where: 'id = ? AND sync_status = ?',
         whereArgs: [studentId, SyncState.draft.dbValue],
       );
+      if (stage != null) {
+        await _markStageIn(txn, stage, nowMs: nowMs, studentId: studentId);
+      }
     });
   }
 
@@ -305,6 +415,7 @@ class EnrollmentDraftDao {
     Map<String, Object?> columns, {
     required int nowMs,
     String? reopenEnrollmentId,
+    DraftStage? stage,
   }) async {
     if (columns.isEmpty) return;
     await _db.transaction((txn) async {
@@ -317,6 +428,14 @@ class EnrollmentDraftDao {
         where: 'id = ? AND sync_status = ?',
         whereArgs: [enrollmentId, SyncState.draft.dbValue],
       );
+      if (stage != null) {
+        await _markStageIn(
+          txn,
+          stage,
+          nowMs: nowMs,
+          enrollmentId: enrollmentId,
+        );
+      }
     });
   }
 
@@ -337,164 +456,22 @@ class EnrollmentDraftDao {
     required int nowMs,
     bool enforcePhoneUniqueness = false,
     String? reopenEnrollmentId,
+    DraftStage? stage,
   }) async {
     await _db.transaction((txn) async {
       if (reopenEnrollmentId != null) {
         await reopenFinalizedDossier(txn, reopenEnrollmentId, nowMs: nowMs);
       }
-      return _replaceParentsIn(
+      await replaceStudentGuardiansIn(
         txn,
         studentId,
         parents,
         enforcePhoneUniqueness: enforcePhoneUniqueness,
       );
+      if (stage != null) {
+        await _markStageIn(txn, stage, nowMs: nowMs, studentId: studentId);
+      }
     });
-  }
-
-  /// Corps partagé du remplacement des tuteurs (étape Tuteurs et [seedDraft]).
-  Future<void> _replaceParentsIn(
-    DatabaseExecutor txn,
-    String studentId,
-    List<ParentDraft> parents, {
-    required bool enforcePhoneUniqueness,
-  }) async {
-    // Au plus un désigné, vérifié AVANT d'écrire quoi que ce soit — pour la
-    // raison détaillée sur [AmbiguousEmergencyContactException] : sous
-    // `INSERT OR REPLACE`, l'index unique partiel ne refuserait pas la seconde
-    // désignation, il ferait disparaître le lien de la première.
-    final designatedCount = parents
-        .where((draft) => draft.emergencyContact == true)
-        .length;
-    if (designatedCount > 1) {
-      throw AmbiguousEmergencyContactException(studentId, designatedCount);
-    }
-
-    // Tuteur principal, R13 et R14 : contradictions internes à la saisie,
-    // refusées avant toute écriture (sous `INSERT OR REPLACE`, l'index
-    // partiel du tuteur principal supprimerait le lien en conflit).
-    // Le semis RE/PRE (sans garde téléphone) garde sa dédup fratrie
-    // silencieuse : seule l'étape Tuteurs se voit opposer R13/R14.
-    _checkGuardianContradictions(parents, inputGuards: enforcePhoneUniqueness);
-
-    // **Lu AVANT la purge.** Ce remplacement efface tous les liens de l'élève
-    // pour les réécrire : sans cette photo, un draft qui ne dit rien du contact
-    // d'urgence (`null`) effacerait la désignation en place à chaque passage
-    // sur l'étape Tuteurs. « Ne rien dire » doit valoir « ne touche à rien »
-    // ici comme sur le fil.
-    final previousLinks = await txn.query(
-      'student_parent',
-      columns: const ['parent_id', 'emergency_contact', 'primary_guardian'],
-      where: 'student_id = ?',
-      whereArgs: [studentId],
-    );
-    final previousDesignation = <String, bool>{
-      for (final link in previousLinks)
-        link['parent_id'] as String:
-            (link['emergency_contact'] as int? ?? 0) != 0,
-    };
-    final previousPrimary = <String, bool>{
-      for (final link in previousLinks)
-        link['parent_id'] as String:
-            (link['primary_guardian'] as int? ?? 0) != 0,
-    };
-
-    // **Lue AVANT la purge, elle aussi**, et pour une raison voisine : c'est la
-    // seule clé qui reste à un tuteur SANS NUMÉRO (v45). Interrogée après le
-    // `delete`, elle ne verrait plus aucun tuteur, la règle de nom ne
-    // rapprocherait jamais rien, et chaque passage sur l'étape Tuteurs
-    // recréerait une fiche.
-    final studentGuardians = [
-      for (final row in await txn.rawQuery(
-        'SELECT p.id, p.first_name, p.last_name, p.surname, p.phone_number '
-        '  FROM student_parent sp '
-        '  JOIN parents p ON p.id = sp.parent_id '
-        ' WHERE sp.student_id = ?',
-        [studentId],
-      ))
-        StudentGuardianSnapshot(
-          id: row['id'] as String,
-          firstName: (row['first_name'] as String?) ?? '',
-          lastName: (row['last_name'] as String?) ?? '',
-          surname: row['surname'] as String?,
-          phoneNumber: row['phone_number'] as String?,
-        ),
-    ];
-
-    await txn.delete(
-      'student_parent',
-      where: 'student_id = ?',
-      whereArgs: [studentId],
-    );
-    final primaryChosen = parents.any((d) => d.primaryGuardian == true);
-    for (final draft in parents) {
-      final resolvedId = enforcePhoneUniqueness
-          ? await upsertDraftGuardianParent(
-              txn,
-              draft.parent,
-              linkedToExisting: draft.linkedToExisting,
-              asDraft: true,
-              secondaryPhones: draft.secondaryPhones,
-            )
-          : await upsertParentByPhone(
-              txn,
-              draft.parent,
-              asDraft: true,
-              studentGuardians: studentGuardians,
-            );
-      final designated =
-          draft.emergencyContact ?? previousDesignation[resolvedId] ?? false;
-      // Un `true` explicite ailleurs démote ce tuteur ; `null` garde ce qui
-      // était en base, sauf si un autre vient d'être désigné.
-      final primary = switch (draft.primaryGuardian) {
-        final bool flag => flag,
-        null => !primaryChosen && (previousPrimary[resolvedId] ?? false),
-      };
-      await txn.insert('student_parent', {
-        'student_id': studentId,
-        'parent_id': resolvedId,
-        'relationship_type': draft.relationshipType,
-        'emergency_contact': designated ? 1 : 0,
-        'primary_guardian': primary ? 1 : 0,
-      }, conflictAlgorithm: ConflictAlgorithm.replace);
-    }
-  }
-
-  /// R13 entre deux tuteurs d'un même élève, R14 (même fiche deux fois) et
-  /// « au plus un tuteur principal ».
-  static void _checkGuardianContradictions(
-    List<ParentDraft> parents, {
-    required bool inputGuards,
-  }) {
-    if (parents.where((d) => d.primaryGuardian == true).length > 1) {
-      throw const GuardianInputContradictionException(
-        GuardianInputContradictionException.multiplePrimary,
-      );
-    }
-    if (!inputGuards) return;
-    final ids = <String>{};
-    for (final draft in parents) {
-      if (!ids.add(draft.parent.id)) {
-        throw const GuardianInputContradictionException(
-          GuardianInputContradictionException.duplicateGuardian,
-        );
-      }
-    }
-    final seen = <String>[];
-    for (final draft in parents) {
-      final own = <String>[];
-      for (final raw in [draft.parent.phoneNumber, ...draft.secondaryPhones]) {
-        final phone = raw?.trim() ?? '';
-        if (phone.isEmpty) continue;
-        if (seen.any((other) => PhoneNumberFormat.sameNumber(other, phone))) {
-          throw GuardianInputContradictionException(
-            GuardianInputContradictionException.sharedPhone,
-            phone: phone,
-          );
-        }
-        own.add(phone);
-      }
-      seen.addAll(own);
-    }
   }
 
   /// Confirmation du draft (étape Résumé) : dans **une transaction**, bascule
@@ -535,58 +512,7 @@ class EnrollmentDraftDao {
       final student = StudentLocalModel.fromMap(sRows.first);
 
       // Tuteurs liés : payload + bascule DRAFT → PENDING_SYNC.
-      final linkRows = await txn.query(
-        'student_parent',
-        where: 'student_id = ?',
-        whereArgs: [enrollment.studentId],
-      );
-      final parents = <ParentPayload>[];
-      for (final link in linkRows) {
-        final pRows = await txn.query(
-          'parents',
-          where: 'id = ?',
-          whereArgs: [link['parent_id']],
-          limit: 1,
-        );
-        if (pRows.isEmpty) continue;
-        final parent = ParentLocalModel.fromMap(pRows.first);
-        if (parent.syncStatus == SyncState.draft.dbValue) {
-          await txn.update(
-            'parents',
-            {'sync_status': SyncState.pendingSync.dbValue},
-            where: 'id = ?',
-            whereArgs: [parent.id],
-          );
-        }
-        parents.add(
-          ParentPayload(
-            clientId: parent.id,
-            firstName: parent.firstName,
-            lastName: parent.lastName,
-            surname: parent.surname,
-            phoneNumber: parent.phoneNumber,
-            email: parent.email,
-            relationshipType: (link['relationship_type'] as String?) ?? 'OTHER',
-            // **La base est projetée telle quelle : `1 → true`, `0 → false`.**
-            //
-            // Elle ne distingue pas « jamais désigné » de « désignation
-            // retirée » — les deux valent 0 — et une projection en `true` ou
-            // rien perdait donc le retrait au dernier saut avant le fil : la
-            // case décochée à l'écran, le lien local à 0, et le serveur qui
-            // garde son désigné jusqu'à ce que le pull suivant le remette.
-            //
-            // Envoyer `false` ne risque pas d'écraser une désignation faite
-            // ailleurs : l'agrégat porte la liste COMPLÈTE des tuteurs de
-            // l'élève, c'est une image entière, pas une retouche partielle.
-            // Le tri-état reste utile en amont — `ParentDraft.emergencyContact`
-            // à `null` veut dire « cette étape n'en parle pas » et laisse la
-            // valeur en base intacte — mais ici, la base a déjà tranché.
-            emergencyContact: (link['emergency_contact'] as int? ?? 0) != 0,
-            secondaryPhones: await secondaryPhonesOf(txn, parent.id),
-            primaryGuardian: (link['primary_guardian'] as int? ?? 0) != 0,
-          ),
-        );
-      }
+      final parents = await aggregateParentsIn(txn, enrollment.studentId);
 
       // Document provisoire si demandé et absent.
       if (emitDocument && document != null) {
@@ -606,6 +532,23 @@ class EnrollmentDraftDao {
         }
       }
 
+      // L'instant de la confirmation au guichet (TDB v2, contrat §1), posé
+      // une seule fois : un instant déjà là n'est jamais déplacé.
+      final recordedAt =
+          enrollment.recordedAt ??
+          DateTime.fromMillisecondsSinceEpoch(
+            nowMs,
+            isUtc: true,
+          ).toIso8601String();
+
+      // Un élève déjà connu de l'école (rattaché) lit tout de suite son
+      // matricule de l'année, même hors ligne.
+      final annual = await annualMatriculationIn(
+        txn,
+        classic: student.matriculationNumber,
+        schoolLevelId: enrollment.schoolLevelId,
+      );
+
       // Bascule élève + inscription.
       await txn.update(
         'students',
@@ -619,6 +562,8 @@ class EnrollmentDraftDao {
           'sync_status': SyncState.pendingSync.dbValue,
           'updated_at': nowMs,
           'status': ?finalStatus,
+          'recorded_at': recordedAt,
+          'annual_matriculation_number': ?annual,
         },
         where: 'id = ?',
         whereArgs: [enrollmentId],
@@ -627,12 +572,11 @@ class EnrollmentDraftDao {
       // Outbox : le payload doit porter le statut POST-bascule (`finalStatus`
       // écrase `status` dans la ligne juste au-dessus) — `enrollment` a été lu
       // avant l'UPDATE et resterait périmé si on le poussait tel quel.
-      final outboxEnrollment = finalStatus == null
-          ? enrollment
-          : EnrollmentLocalModel.fromMap({
-              ...eRows.first,
-              'status': finalStatus,
-            });
+      final outboxEnrollment = EnrollmentLocalModel.fromMap({
+        ...eRows.first,
+        'status': ?finalStatus,
+        'recorded_at': recordedAt,
+      });
 
       // Outbox : 1 agrégat = 1 entrée, id déterministe (idempotence re-confirm).
       await enqueueEnrollmentAggregate(
@@ -641,7 +585,7 @@ class EnrollmentDraftDao {
         student: student,
         parents: parents,
         emitDocument: emitDocument,
-        outboxEntryId: 'outbox-enr-$enrollmentId',
+        outboxEntryId: aggregateEntryId(enrollmentId),
         schoolId: schoolId,
         authorId: authorId,
         nowMs: nowMs,

@@ -78,9 +78,19 @@ class _LocationTabSyncState<T extends Enum> extends State<LocationTabSync<T>> {
 
   /// [bareMeansFirst] : revenu à l'adresse nue (Précédent depuis un autre
   /// onglet), l'écran revient au premier.
-  void _followLocation({bool bareMeansFirst = true}) {
+  void _followLocation({bool bareMeansFirst = true, bool retry = true}) {
     final router = _router;
     if (!mounted || router == null || _writePending) return;
+    if (!LocationQuery.owns(context)) {
+      // L'adresse a changé de page. Quittée, celle-ci se tait ; gardée d'une
+      // adresse à l'autre, elle suit la nouvelle au prochain rendu.
+      if (retry) {
+        WidgetsBinding.instance.addPostFrameCallback(
+          (_) => _followLocation(bareMeansFirst: bareMeansFirst, retry: false),
+        );
+      }
+      return;
+    }
     final name = LocationQuery.read(router, LocationTabSync.param);
     final tab = name == null
         ? (bareMeansFirst ? widget.values.first : null)
@@ -91,7 +101,7 @@ class _LocationTabSyncState<T extends Enum> extends State<LocationTabSync<T>> {
   void _writeLocation() {
     _writePending = false;
     final router = _router;
-    if (!mounted || router == null) return;
+    if (!mounted || router == null || !LocationQuery.owns(context)) return;
     // Le premier onglet est l'adresse nue : `/home/paie` reste `/home/paie`.
     final name = widget.current == widget.values.first
         ? null

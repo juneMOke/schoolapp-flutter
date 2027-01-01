@@ -11,6 +11,10 @@ class AppConstants {
 
   static const String loginEndpoint = '/api/v1/auth/login';
   static const String refreshEndpoint = '/api/v1/auth/refresh';
+  static const String switchSchoolEndpoint = '/api/v1/auth/switch-school';
+  static const String mySchoolsEndpoint = '/api/v1/my-schools';
+  static const String mySchoolsDashboardEndpoint =
+      '/api/v1/my-schools/dashboard';
   static const String generateOtpEndpoint = '/api/v1/auth/otp/generate';
   static const String validateOtpEndpoint = '/api/v1/auth/otp/validate';
   static const String resetPasswordEndpoint = '/api/v1/auth/reset-password';
@@ -56,8 +60,6 @@ class AppConstants {
   static const String enrollmentPreviewByStudentEndpoint =
       '/api/v1/enrollments/students/{studentId}/preview';
 
-  static const String enrollmentStatsEndpoint = '/api/v1/enrollment-stats';
-
   /// Liste nominative du tableau de bord et ses exports (Inscriptions v1).
   static const String enrollmentDirectoryEndpoint =
       '/api/v1/enrollment-stats/students';
@@ -65,6 +67,40 @@ class AppConstants {
       '/api/v1/enrollment-stats/students.xlsx';
   static const String enrollmentDirectoryPdfEndpoint =
       '/api/v1/enrollment-stats/students.pdf';
+
+  /// Tableau de bord v2 des inscriptions (contrat INSCRIPTIONS_TDB_V2) :
+  /// vue d'ensemble de l'année, rythme d'une période, réinscription par
+  /// classe, et le tableau « Effectif par classe » imprimé.
+  static const String enrollmentOverviewEndpoint =
+      '/api/v1/enrollment-stats/overview';
+  static const String enrollmentRhythmEndpoint =
+      '/api/v1/enrollment-stats/rhythm';
+  static const String enrollmentReenrollmentEndpoint =
+      '/api/v1/enrollment-stats/reenrollment';
+  static const String enrollmentClassesPdfEndpoint =
+      '/api/v1/enrollment-stats/classes.pdf';
+  static const String enrollmentClassesXlsxEndpoint =
+      '/api/v1/enrollment-stats/classes.xlsx';
+
+  /// Première inscription v2 (contrat `INSCRIPTION_PREMIERE_V2_CONTRAT_BACK`,
+  /// §3-§4) : la liste entière sur les critères de l'écran, l'Excel de la
+  /// sélection (avenant 2, un POST), et les fiches en série (un seul PDF).
+  static const String firstEnrollmentXlsxEndpoint =
+      '/api/v1/enrollments/first-enrollment.xlsx';
+  static const String firstEnrollmentPdfEndpoint =
+      '/api/v1/enrollments/first-enrollment.pdf';
+  static const String firstEnrollmentSelectionXlsxEndpoint =
+      '/api/v1/enrollments/first-enrollment/selection.xlsx';
+  static const String enrollmentSheetsEndpoint = '/api/v1/enrollments/sheets';
+
+  /// Assistant d'inscription v2, R5 : les élèves désactivés qui reviennent
+  /// (même nom + post-nom, et prénom s'il est saisi), au plus 10.
+  static const String returningCandidatesEndpoint =
+      '/api/v1/students/returning-candidates';
+
+  /// Plafonds du contrat : au-delà, le bouton est grisé, rien n'est découpé.
+  static const int firstEnrollmentSelectionExportMax = 500;
+  static const int enrollmentSheetsMax = 100;
 
   /// Date du passage en « Non réinscrit » d'une année (R25, Q4).
   static String academicYearReenrollmentDeadlineEndpoint(String yearId) =>
@@ -75,29 +111,6 @@ class AppConstants {
       '/api/v1/enrollment-stats/reenrollment/pending';
   static const String enrollmentReenrollmentPendingXlsxEndpoint =
       '/api/v1/enrollment-stats/reenrollment/pending.xlsx';
-
-  /// La liste nominative de la fenêtre, paginée — mêmes paramètres de fenêtre
-  /// que l'agrégat, dont elle ne peut donc pas diverger.
-  ///
-  /// Remplace `/day-entries`, qui ne savait servir qu'une journée ; le serveur
-  /// le garde pour les clients déjà déployés.
-  static const String enrollmentEntriesEndpoint =
-      '/api/v1/enrollment-stats/entries';
-
-  /// Le **registre des inscrits** de la fenêtre, en PDF paginé et scellé.
-  ///
-  /// ⚠️ **Pièce numérotée mais NON archivée** : le serveur n'en garde pas les
-  /// octets, et la redemander en produit une nouvelle sous un nouveau numéro.
-  /// Rien à mettre en cache.
-  ///
-  /// ⚠️ **Plafonnée à 5 000 lignes**, refusée en 400 `REPORT_LINE_CAP`
-  /// au-delà plutôt que tronquée — le refus porte le compte réel. Aucune issue
-  /// CSV : la liste nominative des inscriptions n'a pas d'export.
-  ///
-  /// ⚠️ **Un rendu long à la fois côté serveur**, file partagée avec la caisse
-  /// et la relance : un second appel concurrent part en 429.
-  static const String enrollmentEntriesReportEndpoint =
-      '/api/v1/enrollment-stats/entries.pdf';
 
   /// Délai de réception du registre PDF.
   ///
@@ -120,6 +133,15 @@ class AppConstants {
   static const String classroomsEndpoint = '/api/v1/classrooms';
   static const String classroomMembersEndpoint =
       '/api/v1/classrooms/{classroomId}/members';
+
+  /// **POST** = les listes d'élèves de plusieurs classes, composées par le
+  /// serveur (Classes v2).
+  static const String classListsPdfEndpoint = '/api/v1/classrooms/lists.pdf';
+  static const String classListsXlsxEndpoint = '/api/v1/classrooms/lists.xlsx';
+
+  /// **PUT** `{teacherId}` = le titulaire d'une classe ; `null` le retire.
+  static String homeroomTeacherEndpoint(String classroomId) =>
+      '/api/v1/classrooms/$classroomId/homeroom-teacher';
   static const String classroomDistributionOverviewEndpoint =
       '/api/v1/classrooms/distribution-overview';
   static const String classroomStatsEndpoint = '/api/v1/classroom-stats';
@@ -135,6 +157,20 @@ class AppConstants {
   static const String bootstrapPreviousYearEndpoint =
       '/api/v1/bootstrap/previous-year';
   static const String feeTariffsEndpoint = '/api/v1/finance/tariffs';
+
+  // ─── Finances v2 · frais et échéances (contrat §1.3) ─────────────────────
+  /// Frais de l'année : écriture EN LIGNE seulement (U3), sous
+  /// `finance.grid.write`. La lecture de l'écran est locale (référentiel).
+  static const String feeItemsEndpoint = '/api/v1/finance/fee-items';
+  static const String feeItemEndpoint = '/api/v1/finance/fee-items/{id}';
+
+  /// Pièce BC « Barème de la classe » (`?academicYearId=&schoolLevelId=`).
+  static const String feeItemsClassSheetEndpoint =
+      '/api/v1/finance/fee-items/print';
+
+  /// Pièce BG « Grille tarifaire » de l'école (`?academicYearId=`).
+  static const String feeItemsGridPdfEndpoint =
+      '/api/v1/finance/fee-items/grid.pdf';
 
   // ─── Configuration — mise en service de l'école ──────────────────────────
   /// Catalogue du système éducatif. Référentiel figé, identique pour toutes les
@@ -153,6 +189,7 @@ class AppConstants {
   /// Identité de l'établissement. L'identifiant du chemin est confronté à celui
   /// du jeton : un écart rend **403**, pas 404 — toujours passer le `schoolId`
   /// de la session en cours.
+  static const String schoolsEndpoint = '/api/v1/schools';
   static const String schoolByIdEndpoint = '/api/v1/schools/{schoolId}';
 
   /// La règle « en ordre » présélectionnée par l'école (Recouvrement v3,
@@ -369,6 +406,10 @@ class AppConstants {
   /// tant que les paquets arrivent. C'est le rendu qu'on borne, pas le
   /// transfert.
   static const Duration recouvrementRelanceListTimeout = Duration(seconds: 30);
+
+  /// Fiches d'inscription en série : ~0,4 s par fiche neuve au serveur, soit
+  /// ~40 s pour 100 (mesure du 15/12) ; marge comprise.
+  static const Duration enrollmentSheetsTimeout = Duration(seconds: 90);
 
   /// Le PDF de classe des bulletins : le serveur compose jusqu'à ~30 s
   /// (contrat Bulletins v1 §3.2) avant de passer en tâche de fond.
@@ -590,6 +631,11 @@ class AppConstants {
       '/api/v1/academics/palmares/branches';
 
   /// Les meilleurs élèves du périmètre, cibles provisoires comprises.
+  /// Les prix par branche (pièce `PA`), classe ou niveau, sous
+  /// `academics.stats.read`, numérotée à CHAQUE appel.
+  static const String palmaresBranchesPdfEndpoint =
+      '/api/v1/academics/palmares/branches.pdf';
+
   /// `academics.stats.read`.
   static const String palmaresLeadersEndpoint =
       '/api/v1/academics/palmares/meilleurs';
@@ -607,6 +653,12 @@ class AppConstants {
   static const String fichesCentralisatricesClasseEndpoint =
       '/api/v1/academics/classes/{classroomId}/fiches-centralisatrices.pdf';
 
+  /// La fiche centralisatrice d'une étape (pièce `FC`) : élèves × cours, total
+  /// et %. Exactement un paramètre : `sousPeriodeId`, ou `periodeScolaireId`
+  /// pour l'examen de cette période.
+  static const String ficheEtapeEndpoint =
+      '/api/v1/academics/classes/{classroomId}/fiche-etape.pdf';
+
   /// Les bulletins d'une classe (`classroomId`, puis `sousPeriodeId` ou
   /// `periodeScolaireId`) : un par élève, scellé si `editiqueDocumentId` est
   /// posé. `academics.result.read`.
@@ -620,6 +672,10 @@ class AppConstants {
   /// La pièce scellée d'un bulletin, octet pour octet.
   static const String bulletinPdfEndpoint =
       '/api/v1/academics/bulletins/{id}/pdf';
+
+  /// Les cours d'un bulletin scellé, chiffres figés (l'aperçu).
+  static const String bulletinCoursEndpoint =
+      '/api/v1/academics/bulletins/{id}/cours';
 
   /// Toutes les pièces d'une étape ou d'une période, assemblées (pas de
   /// nouveau numéro).
@@ -650,6 +706,24 @@ class AppConstants {
   /// Les bulletins provisoires (filigrane) d'une cible non scellée, assemblés.
   static const String bulletinsClasseProvisoirePdfEndpoint =
       '/api/v1/academics/bulletins/classe-provisoire.pdf';
+
+  /// Résultats ▸ Documents : l'historique (GET) et la génération (POST), son
+  /// aperçu, son suivi et ses fichiers.
+  static const String resultDocumentsEndpoint = '/api/v1/academics/documents';
+  static const String resultDocumentsPreviewEndpoint =
+      '/api/v1/academics/documents/apercu';
+  static const String resultDocumentEndpoint =
+      '/api/v1/academics/documents/{id}';
+  static const String resultDocumentFileEndpoint =
+      '/api/v1/academics/documents/{id}/fichiers/{rang}.pdf';
+
+  /// Les lignes d'historique lues à la fois.
+  static const int resultDocumentsPageSize = 20;
+
+  /// Pause après la dernière frappe de la recherche avant de relire la liste.
+  static const Duration resultDocumentsSearchDebounce = Duration(
+    milliseconds: 350,
+  );
 
   /// Au plus 100 bulletins par lot (remise, sélection imprimée).
   static const int bulletinsBatchMax = 100;
@@ -695,6 +769,20 @@ class AppConstants {
   static const String resultsDashboardStudentsEndpoint =
       '/api/v1/academics/tableau-de-bord/eleves';
 
+  /// Tous les cours du périmètre, du plus faible au plus fort (lot 2, v2).
+  static const String resultsDashboardCoursesEndpoint =
+      '/api/v1/academics/tableau-de-bord/cours';
+
+  /// La saisie des notes d'une étape, par niveau puis par classe. ETag/304.
+  static const String resultsDashboardFillingEndpoint =
+      '/api/v1/academics/tableau-de-bord/remplissage';
+  static const String resultsDashboardClassFillingEndpoint =
+      '/api/v1/academics/tableau-de-bord/remplissage/classes/{id}';
+
+  /// Relance les enseignants d'une classe à qui il manque des notes.
+  static const String resultsDashboardRemindersEndpoint =
+      '/api/v1/academics/tableau-de-bord/relances';
+
   /// La préparation de la clôture, toujours pour toute l'école.
   static const String resultsDashboardClosureEndpoint =
       '/api/v1/academics/tableau-de-bord/cloture';
@@ -712,6 +800,10 @@ class AppConstants {
       '/api/v1/academics/tableau-de-bord/rouvrir';
 
   /// Les meilleurs élèves de l'école sur une cible close, et leur PDF (PE).
+  /// Déclare (ou annule) qu'un cours n'a pas d'examen sur une période.
+  static const String courseWithoutExamEndpoint =
+      '/api/v1/academics/cours/{coursId}/sans-examen';
+
   static const String resultsDashboardLeadersEndpoint =
       '/api/v1/academics/tableau-de-bord/meilleurs-eleves';
   static const String resultsDashboardLeadersPdfEndpoint =
@@ -722,6 +814,11 @@ class AppConstants {
 
   /// Le motif d'une réouverture : 5 caractères au moins après trim.
   static const int resultsDashboardReopenMotifMin = 5;
+
+  /// Rouvrir une cible défait les bulletins de toute l'école, en une seule
+  /// transaction : 15 s mesurées pour 19 classes sur un poste de
+  /// développement, au-delà des 12 s de l'application.
+  static const Duration resultsReopenTimeout = Duration(seconds: 60);
   static const int resultsDashboardReopenMotifMax = 500;
 
   // ─── Schedule (emploi du temps) ────────────────────────────────────────────
@@ -1150,7 +1247,102 @@ class AppConstants {
   // sont pris par les Bulletins et le tableau de bord Résultats. Palier d'école.
   // v100 (2026-12-09) : Recouvrement v3 — marques « à renvoyer » et promesses
   // de paiement, deux tables neuves. Palier d'école.
-  static const int offlineDbSchemaVersion = 100;
+  // ── Branche v2 (paliers à partir de 200) ──
+  // v200 (2026-12-14) : TDB Inscriptions v2 — `enrollments.recorded_at`,
+  // l'instant de la confirmation au guichet, poussé avec l'agrégat. Colonne
+  // nullable, aucune reprise. Palier d'école.
+  // v201 (2026-12-14) : TDB Inscriptions v2 — `enrollment_dashboard_cache`,
+  // la photo hors ligne de la vue d'ensemble. Création pure. Palier d'école.
+  // v202 (2026-12-15) : Première inscription v2 — `enrollments.draft_stage`
+  // et `draft_started_at`, l'étape et le début d'un brouillon. Locales,
+  // nullables, aucune reprise. Palier d'école.
+  // v203 (2026-12-17) : Dossier d'un élève v2 — `enrollments.first_schooling`,
+  // `confirmed_by_*`, `dossier_pending_sections`, table
+  // `enrollment_dossier_events`, auteurs des désactivations, pièces et photo.
+  // Additif, aucune reprise. Palier d'école.
+  // v204-v205 : jamais livrés. Finances v2 les portait sur sa branche et a été
+  // renuméroté en v207-v208, l'inscription étant sortie la première.
+  // v206 (2026-12-21) : Première inscription v2.2 —
+  // `enrollments.confirmed_not_duplicate`, « Ce n'est pas le même élève »
+  // retenu pour le push (contrat v2.2 §4c). Additif, aucune reprise. Palier
+  // d'école.
+  // v207 (2026-12-18) : Finances v2 — `ref_fee_items`, `refund_dues`,
+  // `finance_dashboard_cache` ; frais et rang sur `ref_fee_tariffs` et
+  // `student_charges`, révision, mobile money, lien du payeur, rendu et
+  // arrondi sur les versements. Additif, aucune reprise. Palier d'école.
+  // v208 (2026-12-18) : Encaissement v2 — `payment_tenders.rate_text`, le taux
+  // exact d'une ligne de perçu (taux inverse à 12 décimales, avenant A2).
+  // Nullable, aucune reprise. Palier d'école.
+  // v209 (2026-12-23) : Résultats v2, règles communes — statut et confirmation
+  // d'une cote (`cote_saisie`, `ref_cote_cours`), `ref_cours.sans_examen` ; les
+  // flux des cours et des cotes sont relus une fois. Palier d'école.
+  // v210 (2026-12-24) : Boutique v2 — `boutique_stock_levels`,
+  // `boutique_stock_gestures`, `boutique_sale_deliveries` ; stock, tailles et
+  // retrait sur l'article, annulation sur la vente, remis sur la ligne,
+  // arrondi sur le perçu. Le référentiel et les ventes se re-tirent en entier.
+  // Palier d'école.
+  // v211 (2026-12-25) : Dépenses v2 — famille des types, dépôt, bon de sortie,
+  // fonds insuffisants, auto-approbation et pièces des dépenses, photo du
+  // tableau de bord. Additif ; dépenses et référentiel se re-tirent en entier.
+  // Palier d'école.
+  // v212 (2026-12-26) : dépenses récurrentes — lien, état de la série et
+  // gestes en attente sur `expenses`. Additif ; les dépenses se re-tirent en
+  // entier. Palier d'école.
+  // v213 (2026-12-26) : RH · Personnel v2 — `staff_members.provisional_number`,
+  // le matricule « PROV-AG-… » affiché en attendant celui du serveur, jamais
+  // envoyé ; `staff_member_drafts`, la création d'agent interrompue. Locaux,
+  // aucune reprise. Palier d'école.
+  //
+  // v214 : Trésorerie v2 — `treasury_snapshots`, les dernières réponses du
+  // serveur montrées datées hors ligne. Locale, aucune reprise.
+  //
+  // v215 (2026-12-27) : RH · Présences v2 — `hr_absence_retentions`, les absences
+  // que l'on choisit de retenir avant la clôture (locale), et
+  // `staff_attendance_documents`, la pièce jointe d'une justification. Aucune
+  // reprise. Palier d'école.
+  //
+  // v216 (2026-12-27) : un compte, plusieurs écoles — `auth_local_membership`
+  // (rôle et droits par école) et `auth_local_session.school_id`. Palier de
+  // l'APPAREIL ; chaque compte connu reçoit la ligne de son école.
+  //
+  // v217 (2026-12-28) : Classes v2 — `classroom_movements` et ses lignes,
+  // `classroom_year_snapshots` ; `placement`, `placed_at`, matricule annuel et
+  // `movement_id` du membre, `movement_id` du transfert, `teacher_sex` de la
+  // classe. Classes et membres se re-tirent en entier. Palier d'école.
+  //
+  // v218 (2026-12-28) : Agenda & Horaires v2 — les calendriers et événements
+  // déjà envoyés se re-tirent en entier : une version antérieure ignorait la
+  // suppression d'un brouillon. Palier d'école.
+  //
+  // v219 (2026-12-31) : Cours v2 — brouillon, annonce et fiche modifiable d'une
+  // évaluation, motif d'une note corrigée, `ref_journal_rule`. Les
+  // évaluations se re-tirent (un brouillon reçu par la v1). Palier d'école.
+  //
+  // v220 (2026-12-31) : Paie v2 — `payroll_payments` et ses lignes, éléments,
+  // gestes et preuves, `payroll_manual_arrears` et leurs versements ;
+  // `payment_id`, `after_closing` et `push_entry_id` du versement, bloc
+  // `payments` des réglages. Additif ; versements et référentiel se re-tirent.
+  // Palier d'école.
+  //
+  // v221 (2026-12-31) : Paie v2 — `payroll_dashboard_cache`, les dernières
+  // réponses du serveur au tableau de bord de la paie, montrées datées hors
+  // ligne. Locale, aucune reprise. Palier d'école.
+  //
+  // v222 (2026-12-31) : programme de cours — les chapitres rédigés et les
+  // ressources que le serveur refusait (casse des types) repartent, avec les
+  // séances du journal refusées à cause d'eux. Palier d'école.
+  //
+  // v223 (2027-01-01) : Cours v2, vague 2 — programmes par matière, leçons,
+  // suivi, préparations et versions ; le journal porte sa leçon et se re-tire.
+  // Palier d'école.
+  // v224 (2027-01-01) : Cours v2, écran Chapitre — objectifs atteints par
+  // classe.
+  // v225 (2027-01-01) : Cours v2, suivi du journal — visas, remarques et
+  // relances de la direction, réponses de l'enseignant. Palier d'école.
+  //
+  // v226 (2027-01-01) : Cours v2 — un cours arrêté garde ses notes en lecture
+  // (`ref_cours.arrete_le`) ; les cours se re-tirent. Palier d'école.
+  static const int offlineDbSchemaVersion = 226;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.
@@ -1234,6 +1426,12 @@ class AppConstants {
   /// Sous-répertoire où les photos des bons de dépense sont scellées. **Ne se
   /// renomme pas** : une déclaration en attente d'envoi y relit sa photo.
   static const String expenseVouchersDirectoryName = 'expense_vouchers';
+
+  /// Les preuves d'accord des paiements (Paie v2) : leur magasin chiffré et sa
+  /// clé. Le répertoire **ne se renomme pas** : une déclaration en attente
+  /// d'envoi y relit ses preuves.
+  static const String payrollProofsKeyStorageKey = 'payroll_proofs_key';
+  static const String payrollProofsDirectoryName = 'payroll_proofs';
 
   /// Clé du secure storage qui scelle les photos d'élèves.
   static const String studentPhotosKeyStorageKey = 'student_photos_key';
@@ -1375,6 +1573,28 @@ class AppConstants {
   /// `boutique.catalog.read`.
   static const String syncBoutiqueSalesEndpoint = '/api/v1/sync/boutique/sales';
 
+  /// Boutique v2 (contrat §3) : le stock descendu par produit et taille, les
+  /// remises et les gestes de stock montés par lots, un résultat chacun.
+  static const String syncBoutiqueStockLevelsEndpoint =
+      '/api/v1/sync/boutique/stock-levels';
+  static const String syncBoutiqueDeliveriesEndpoint =
+      '/api/v1/sync/boutique/deliveries';
+  static const String syncBoutiqueStockGesturesEndpoint =
+      '/api/v1/sync/boutique/stock-gestures';
+
+  /// Boutique v2 (contrat §4), en ligne : tableau de bord, journal et ses
+  /// exports, fiche (`{id}`), et l'annulation d'une vente.
+  static const String shopDashboardEndpoint = '/api/v1/boutique/v2/dashboard';
+  static const String shopSalesEndpoint = '/api/v1/boutique/v2/sales';
+  static const String shopSalesPdfEndpoint = '/api/v1/boutique/v2/sales.pdf';
+  static const String shopSalesXlsxEndpoint = '/api/v1/boutique/v2/sales.xlsx';
+  static const String shopAnomaliesEndpoint = '/api/v1/boutique/v2/anomalies';
+  static String shopSaleEndpoint(String saleId) => '$shopSalesEndpoint/$saleId';
+  static String shopSaleCancelEndpoint(String saleId) =>
+      '/api/v1/boutique/sales/$saleId/cancel';
+  static const int shopJournalPageSize = 15;
+  static const Duration shopExportTimeout = Duration(seconds: 60);
+
   /// Réclame (ou réimprime) le reçu de vente scellé — rend les **octets** du
   /// PDF et pose l'en-tête `X-Document-Id`.
   ///
@@ -1385,42 +1605,32 @@ class AppConstants {
   static const String emitBoutiqueSaleReceiptEndpoint =
       '/api/v1/boutique/sales/{saleId}/receipt';
 
-  /// Écarts constatés à l'ingestion des ventes (`PRICE_DIVERGENCE`,
-  /// `CATALOG_UNRESOLVABLE`), fenêtre `since` — écran de contrôle, hors V1.
-  static const String boutiqueSaleAnomaliesEndpoint =
-      '/api/v1/boutique/sales/anomalies';
-
-  /// Tableau de bord de la boutique (R8) : recettes, série, familles et top
-  /// articles d'une fenêtre `from`/`to` incluse, **par devise de catalogue**,
-  /// découpée sur `soldAt` dans le fuseau de l'école. `boutique.sale.read`.
-  static const String boutiqueStatsEndpoint = '/api/v1/boutique/stats';
-
-  /// « Qui a reçu quoi » (R9) : une ligne par élève bénéficiaire, filtrable
-  /// par article, classe et nom, paginée. `boutique.sale.read` **seule** : la
-  /// route nomme des élèves et ce qu'ils ont reçu.
-  static const String boutiqueBeneficiariesEndpoint =
-      '/api/v1/boutique/beneficiaries';
-
   /// Les ventes de la période, **une ligne par vente**, 10 par page, la plus
   /// récente en tête. Filtrables par `family` **ou** `classId`, jamais les
   /// deux : le serveur refuse le couple en 400. `boutique.sale.read`.
   static const String boutiqueSalesEndpoint = '/api/v1/boutique/sales';
 
-  /// Le rapport PDF des mêmes ventes — pièce **VB**, numérotée et horodatée,
-  /// non archivée. Mêmes paramètres que [boutiqueSalesEndpoint], sans
-  /// pagination ; plafonné à 5 000 ventes ; un rendu à la fois (429).
-  static const String boutiqueSalesReportEndpoint =
-      '/api/v1/boutique/sales.pdf';
+  /// Boutique v2, page Articles et stock (contrat §4) : articles, grille des
+  /// prix, reprise d'une année, fiche, mouvements, fournisseurs, catalogue PDF.
+  static const String boutiqueArticlesEndpoint = '/api/v1/boutique/articles';
+  static const String boutiqueArticleEndpoint =
+      '/api/v1/boutique/articles/{id}';
+  static const String boutiqueArticleSheetEndpoint =
+      '/api/v1/boutique/articles/{id}/sheet';
+  static const String boutiquePricesEndpoint = '/api/v1/boutique/prices';
+  static const String boutiqueCarryOverEndpoint =
+      '/api/v1/boutique/catalog/carry-over';
+  static const String boutiqueCatalogPdfEndpoint =
+      '/api/v1/boutique/catalog.pdf';
+  static const String boutiqueStockMovementsEndpoint =
+      '/api/v1/boutique/stock/movements';
+  static const String boutiqueStockSuppliersEndpoint =
+      '/api/v1/boutique/stock/suppliers';
+  static const int boutiqueStockMovementsPageSize = 30;
 
   /// Délai de réception du rapport des ventes — celui des autres rapports :
   /// le délai de guichet du client expirerait pendant le rendu d'une année.
   static const Duration boutiqueSalesReportTimeout = Duration(seconds: 60);
-
-  /// L'attente retenue quand un 429 du rapport n'annonce pas la sienne (cf.
-  /// [enrollmentEntriesReportRetryFallback]).
-  static const Duration boutiqueSalesReportRetryFallback = Duration(
-    seconds: 60,
-  );
 
   // ── Offline sync — Dépenses (registre des frais de fonctionnement) ──
   /// Registre des dépenses :
@@ -1440,6 +1650,11 @@ class AppConstants {
   static const String expenseDashboardEndpoint =
       '/api/v1/expense-stats/dashboard';
 
+  /// Dépenses ▸ Tableau de bord v2 : salaires compris, points à traiter,
+  /// familles et sources. En ligne, sous `expense.read`.
+  static const String expenseOverviewEndpoint =
+      '/api/v1/expense-stats/overview';
+
   /// Déclarer une dépense, photo du bon comprise (multipart `declaration` +
   /// `voucher`, v3).
   static const String syncExpenseDeclarationsEndpoint =
@@ -1449,6 +1664,17 @@ class AppConstants {
   /// jamais ; `404` sans photo).
   static const String expenseVoucherEndpoint =
       '/api/v1/expenses/{expenseId}/voucher';
+
+  /// Dépenses v2 §2.4 — les pièces facultatives (devis, facture) : l'envoi
+  /// (multipart `id`, `kind`, `authorId`, `file`) et la relecture.
+  static const String syncExpenseAttachmentsEndpoint =
+      '/api/v1/sync/expenses/{expenseId}/attachments';
+  static const String expenseAttachmentEndpoint =
+      '/api/v1/expenses/{expenseId}/attachments/{attachmentId}';
+
+  /// Dépenses v2 §2.1 — le bon de sortie, scellé par le serveur.
+  static const String expenseDisbursementSlipEndpoint =
+      '/api/v1/expenses/{expenseId}/disbursement-slip.pdf';
 
   /// Retrait (`deleted: true`) ou restauration (`deleted: false`) d'une
   /// dépense — le « Annuler » du toast. Exige `expense.delete` : saisir ne
@@ -1490,6 +1716,13 @@ class AppConstants {
   /// c'est ce qui permet au validateur d'écrire dans le fil d'un collègue.
   static const String syncExpenseMessagesEndpoint =
       '/api/v1/sync/expenses/{expenseId}/messages';
+
+  /// Dépenses récurrentes (contrat §10.2) : `{expenseId}` est la dépense
+  /// d'origine de la série.
+  static const String syncExpenseRecurrenceSkipEndpoint =
+      '/api/v1/sync/expenses/{expenseId}/recurrence/skip';
+  static const String syncExpenseRecurrenceStopEndpoint =
+      '/api/v1/sync/expenses/{expenseId}/recurrence/stop';
 
   // ── Offline sync — Fichier du personnel (RH) ──
   /// Fiche d'un agent : remontée (POST, idempotente, dernier écrit gagne) et
@@ -1534,7 +1767,7 @@ class AppConstants {
       '/api/v1/hr/staff-stats/members.pdf';
 
   /// Une page de « Qui sont-ils ».
-  static const int hrStaffMembersPageSize = 20;
+  static const int hrStaffMembersPageSize = 12;
 
   /// Délai de réception de la liste du personnel — celui des autres rapports.
   static const Duration hrStaffListReportTimeout = Duration(seconds: 60);
@@ -1546,6 +1779,10 @@ class AppConstants {
   /// Le tableau de bord d'une période : `from` / `to` (`AAAA-MM-JJ`, 366 jours
   /// au plus, `to` ramené à aujourd'hui). `hr.attendance.read`.
   static const String hrAttendanceStatsEndpoint = '/api/v1/hr/attendance-stats';
+
+  /// Les cartes du tableau de bord des présences qui ne suivent pas la période.
+  static const String hrAttendanceOverviewEndpoint =
+      '/api/v1/hr/attendance-stats/overview';
 
   /// Le mois d'un agent : `month=AAAA-MM`, jusqu'au mois courant ; 404 pour un
   /// agent d'une autre école.
@@ -1614,6 +1851,23 @@ class AppConstants {
   /// Réglages du Pointage (PUT, `hr.attendance.manage`, dernier écrit gagne).
   static const String syncStaffAttendanceSettingsEndpoint =
       '/api/v1/sync/staff-attendance-settings';
+
+  /// Pièce jointe d'une justification (multipart `metadata` + `file`,
+  /// `hr.attendance.write`), après le pointage justifié.
+  static const String syncStaffAttendanceDocumentsOfRecordEndpoint =
+      '/api/v1/sync/staff-attendance/{attendanceId}/documents';
+
+  /// Retrait de cette pièce (`DELETE`, `?authorId=`), idempotent.
+  static const String syncStaffAttendanceDocumentEndpoint =
+      '/api/v1/sync/staff-attendance/{attendanceId}/documents/{documentId}';
+
+  /// Descente de ces pièces, sans octets (`hr.staff-attendance-documents`).
+  static const String syncStaffAttendanceDocumentsEndpoint =
+      '/api/v1/sync/staff-attendance-documents';
+
+  /// Les octets d'une pièce jointe (`hr.attendance.read`, 404 si retirée).
+  static const String staffAttendanceDocumentContentEndpoint =
+      '/api/v1/hr/staff-attendance-documents/{documentId}/content';
 
   /// Octets d'une pièce, à la demande (`ETag` = empreinte SHA-256).
   static const String staffDocumentContentEndpoint =
@@ -1701,6 +1955,46 @@ class AppConstants {
   static const String syncPayrollDisbursementCancellationsEndpoint =
       '/api/v1/sync/payroll-disbursement-cancellations';
 
+  // Paiements (Paie v2, contrat §4) : brouillon (POST) et descente (GET, flux
+  // `hr.payroll-payments`), gestes, déclaration et preuves en multipart,
+  // versement d'un agent.
+  static const String syncPayrollPaymentsEndpoint =
+      '/api/v1/sync/payroll-payments';
+  static const String syncPayrollPaymentGesturesEndpoint =
+      '/api/v1/sync/payroll-payment-gestures';
+  static const String syncPayrollPaymentDeclarationsEndpoint =
+      '/api/v1/sync/payroll-payment-declarations';
+  static const String syncPayrollPaymentProofsEndpoint =
+      '/api/v1/sync/payroll-payments/{id}/proofs';
+  static const String payrollPaymentProofEndpoint =
+      '/api/v1/hr/payroll-payments/{id}/proofs/{proofId}';
+  static const String syncPayrollPaymentDisbursementsEndpoint =
+      '/api/v1/sync/payroll-payment-disbursements';
+
+  /// La feuille d'émargement d'un paiement, agents en espèces restant à
+  /// verser (contrat §7), sous `hr.pay.read`, en ligne.
+  static const String payrollPaymentSignatureSheetEndpoint =
+      '/api/v1/hr/payroll-payments/{id}/signature-sheet.pdf';
+
+  // Arriérés créés à la main (contrat §5) : envoi (POST) et descente (GET),
+  // déclaration en multipart, gestes, versements (descente seule).
+  static const String payrollManualArrearProofEndpoint =
+      '/api/v1/hr/payroll-manual-arrears/{id}/proofs/{proofId}';
+  static const String syncPayrollManualArrearsEndpoint =
+      '/api/v1/sync/payroll-manual-arrears';
+  static const String syncPayrollManualArrearDeclarationsEndpoint =
+      '/api/v1/sync/payroll-manual-arrear-declarations';
+  static const String syncPayrollManualArrearGesturesEndpoint =
+      '/api/v1/sync/payroll-manual-arrear-gestures';
+  static const String syncPayrollManualArrearProofsEndpoint =
+      '/api/v1/sync/payroll-manual-arrears/{id}/proofs';
+  static const String syncPayrollManualArrearDisbursementsEndpoint =
+      '/api/v1/sync/payroll-manual-arrear-disbursements';
+
+  /// Les versions des réglages de paie (contrat §6), sous `hr.pay.read`.
+  static const String payrollSettingsVersionsEndpoint =
+      '/api/v1/hr/payroll-settings/versions';
+
   /// Bulletin de paie scellé (BP) d'un agent, octets PDF ; scellé au premier
   /// appel, après validation seulement.
   static const String payrollPayslipEndpoint =
@@ -1717,6 +2011,16 @@ class AppConstants {
   /// qu'un autre long rendu tourne.
   static const String payrollStatementEndpoint =
       '/api/v1/hr/payrolls/{month}/statement.pdf';
+
+  /// La feuille d'émargement des salaires en espèces (`EM`) :
+  /// `?amount=DECIDED|REMAINING`, sous `hr.pay.read`, en ligne.
+  static const String payrollSignatureSheetEndpoint =
+      '/api/v1/hr/payrolls/{month}/signature-sheet.pdf';
+
+  /// La reconnaissance de dette d'une avance ou d'un prêt approuvé ou payé.
+  /// `hr.pay.read` ; 422 DEBT_ACKNOWLEDGMENT_UNAVAILABLE avant l'accord.
+  static const String debtAcknowledgmentEndpoint =
+      '/api/v1/expenses/{id}/debt-acknowledgment.pdf';
 
   /// Le bulletin provisoire d'un agent (P8) : le gabarit BP sur la ligne
   /// calculée à l'instant, sans numéro ni QR, filigrané « ne vaut pas
@@ -1808,6 +2112,13 @@ class AppConstants {
   static const String syncClassroomTransfersEndpoint =
       '/api/v1/sync/classroom-transfers';
 
+  /// Mouvements de classe (Classes v2) :
+  ///  - **POST** = un geste, un lot d'au plus 500 élèves, idempotent sur
+  ///    `movement.id` ;
+  ///  - **GET** = l'historique de l'année, keyset (`classroom.read`).
+  static const String syncClassroomMovementsEndpoint =
+      '/api/v1/sync/classroom-movements';
+
   /// Désactivation d'élèves (flux `enrollment.suspensions`) :
   ///  - **POST** = désactiver, geste identifié par son uuid, rejouable ; le
   ///    corps rendu est l'état canonique de l'inscription
@@ -1815,6 +2126,11 @@ class AppConstants {
   ///    422 = refus terminal ;
   ///  - **GET** = pull KEYSET des périodes de l'année, ouvertes et fermées
   ///    (`enrollment.read`).
+  /// Journal du dossier d'un élève (Dossier v2, contrat §2.4) : pull KEYSET
+  /// sous `enrollment.read`, même portée par année que `/sync/enrollments`.
+  static const String syncEnrollmentDossierEventsEndpoint =
+      '/api/v1/sync/enrollment-dossier-events';
+
   /// Réinscription d'une classe en lot (refonte Inscriptions v1, R23).
   static const String syncReenrollmentsEndpoint = '/api/v1/sync/reenrollments';
 
@@ -1829,6 +2145,10 @@ class AppConstants {
   /// gestes (`finance.recovery.write`), `GET` du flux keyset par année
   /// (`finance.charge.read`).
   static const String syncRecoveryMarksEndpoint = '/api/v1/sync/recovery-marks';
+
+  /// Remboursements à faire (Finances v2, §1.6), annulés compris : mêmes
+  /// droits que les créances.
+  static const String syncRefundDuesEndpoint = '/api/v1/sync/refund-dues';
 
   /// Promesses de paiement (§ 2.2) : mêmes droits que les marques.
   static const String syncPaymentPromisesEndpoint =
@@ -1897,6 +2217,15 @@ class AppConstants {
   static const String syncAcademicsEvaluationSujetEndpoint =
       '/api/v1/sync/academics/evaluations/{evaluationId}/sujet';
 
+  /// La fiche d'une évaluation (type, date, poids, période, titre, chapitres),
+  /// envoyée entière — dernier enregistrement gagnant.
+  static const String syncAcademicsEvaluationCadreEndpoint =
+      '/api/v1/sync/academics/evaluations/{evaluationId}/cadre';
+
+  /// Annoncer une évaluation aux parents, ou la remettre en brouillon.
+  static const String syncAcademicsEvaluationAnnonceEndpoint =
+      '/api/v1/sync/academics/evaluations/{evaluationId}/annonce';
+
   /// Une impression ou un partage de la copie (journal, insert seul).
   static const String syncAcademicsEvaluationCopieLogEndpoint =
       '/api/v1/sync/academics/evaluations/{evaluationId}/copie-log';
@@ -1919,6 +2248,33 @@ class AppConstants {
   /// 200 avec la fiche retenue et son verdict, 410 si supprimé entre-temps.
   static const String syncAcademicsChapitresEndpoint =
       '/api/v1/sync/academics/chapitres';
+
+  /// Les programmes de l'enseignant, entiers, sous ETag (Cours v2).
+  static const String syncTeacherProgrammesEndpoint =
+      '/api/v1/sync/academics/programmes';
+
+  /// Ses préparations, puis le contenu de ses leçons (un seul curseur chacun).
+  static const String syncPreparationsEndpoint =
+      '/api/v1/sync/academics/preparations';
+  static const String syncLeconVersionsEndpoint =
+      '/api/v1/sync/academics/lecon-versions';
+
+  /// Les leçons non traitées et leur réponse, cours par cours.
+  static const String syncLeconSuivisEndpoint =
+      '/api/v1/sync/academics/lecon-suivis';
+
+  /// Visas, remarques et relances de la direction, et les réponses (`/reponses`,
+  /// `/lectures`).
+  static const String syncJournalReviewEndpoint =
+      '/api/v1/sync/academics/journal-suivi';
+
+  /// Les objectifs cochés, cours par cours.
+  static const String syncObjectifsAtteintsEndpoint =
+      '/api/v1/sync/academics/objectifs-atteints';
+
+  /// **POST** = un chapitre ajouté par l'enseignant, entier.
+  static const String syncProgrammeChapitresEndpoint =
+      '/api/v1/sync/academics/programme-chapitres';
 
   /// **DELETE** = supprimer un chapitre (204, rejouable).
   static const String syncAcademicsChapitreEndpoint =
@@ -1960,8 +2316,33 @@ class AppConstants {
   /// `date`), en ligne — la lecture de la direction.
   static const String academicsJournalEndpoint = '/api/v1/academics/journal';
 
+  /// Les programmes de l'école, réglés par la direction
+  /// (`academics.programme.manage`), en ligne.
+  static const String academicsProgrammesEndpoint =
+      '/api/v1/academics/programmes';
+
+  /// Les journaux de classe de tous les enseignants, suivis par la direction
+  /// (`academics.journal.review`), en ligne.
+  static const String academicsTeacherJournalsEndpoint =
+      '/api/v1/academics/journaux';
+
+  /// Les cours d'une classe, l'enseignant et les heures d'un cours
+  /// (`academics.course.write`), en ligne.
+  static String academicsClassCoursesEndpoint(String classroomId) =>
+      '/api/v1/academics/classes/$classroomId/cours';
+  static String academicsCourseTeachersEndpoint(String courseId) =>
+      '/api/v1/academics/cours/$courseId/enseignants';
+  static String academicsCourseAssignmentEndpoint(String courseId) =>
+      '/api/v1/academics/cours/$courseId/affectation';
+  static String academicsCourseStopEndpoint(String courseId) =>
+      '/api/v1/academics/cours/$courseId/arret';
+
   /// **GET** = les enseignants de l'école, par nom (`teacher.read`).
   static const String teachersEndpoint = '/api/v1/teachers';
+
+  /// La fiche enseignant du compte connecté : `{teacherId}`, nul sans fiche
+  /// (`classroom.read`).
+  static const String currentTeacherEndpoint = '/api/v1/teachers/me';
 
   /// **GET** = un chapitre entier, en ligne (lecture de la direction).
   static const String academicsChapitreEndpoint =
@@ -2043,6 +2424,11 @@ class AppConstants {
   /// devise (promoteur).
   static const String treasuryCashRegistersEndpoint =
       '/api/v1/treasury/cash-registers';
+
+  /// Les coupures de chaque devise, de la plus grande à la plus petite : une
+  /// aide de saisie (Configuration ▸ « Par billetage »).
+  static const String treasuryDenominationsEndpoint =
+      '/api/v1/treasury/denominations';
 
   /// **GET** = l'historique des ajustements d'une caisse ; **POST** = ajuster
   /// le montant qu'elle détient (promoteur).
@@ -2198,6 +2584,9 @@ class AppConstants {
   static String calendarDuplicateEndpoint(String id) =>
       '$calendarCalendarsEndpoint/$id/duplicate';
 
+  /// **DELETE** `?revision=` = supprimer un brouillon jamais publié.
+  static String calendarEndpoint(String id) => '$calendarCalendarsEndpoint/$id';
+
   /// **POST** `{revision}` = publier.
   static String calendarPublishEndpoint(String id) =>
       '$calendarCalendarsEndpoint/$id/publish';
@@ -2257,4 +2646,44 @@ class AppConstants {
   static const Duration desktopUpdateProgressPollInterval = Duration(
     milliseconds: 500,
   );
+
+  // ── Finances v2 · tableau de bord ──────────────────────────────────────────
+  // Contrat `eteelo-backend-v2/FINANCES_V2_CONTRAT_BACK.md` §3 : routes neuves
+  // sous `/finance-stats/fees/v2`, les routes v1 restent jusqu'à la bascule.
+
+  /// Caisses, mobile money, équivalent, « À traiter », rythme, rubriques,
+  /// frais réglés, repères, derniers reçus — sous `finance.stats.read`.
+  static const String finDashDashboardEndpoint =
+      '/api/v1/finance-stats/fees/v2/dashboard';
+
+  /// Le journal de caisse ; ⚠️ `finance.stats.read` **et**
+  /// `finance.payment.read` (ses lignes portent des noms).
+  static const String finDashPaymentsEndpoint =
+      '/api/v1/finance-stats/fees/v2/payments';
+
+  /// Pièce RP sur les mêmes filtres ; 429 `Retry-After`, `REPORT_LINE_CAP`.
+  static const String finDashPaymentsPdfEndpoint =
+      '/api/v1/finance-stats/fees/v2/payments.pdf';
+
+  /// Classeur du journal, sans plafond de lignes.
+  static const String finDashPaymentsXlsxEndpoint =
+      '/api/v1/finance-stats/fees/v2/payments.xlsx';
+
+  /// « 10 par page » (R9).
+  static const int finDashJournalPageSize = 10;
+
+  /// Les « 5 derniers encaissements » (bloc D).
+  static const int finDashLatestCount = 5;
+
+  /// Un rendu PDF d'une grosse fenêtre prend plusieurs secondes.
+  static const Duration finDashExportTimeout = Duration(seconds: 60);
+
+  /// Pause après la dernière frappe de la recherche du journal (100 %
+  /// serveur) avant de relire.
+  /// Nom d'un payeur, d'un fournisseur : la limite du serveur.
+  static const int shopNameMaxLength = 120;
+
+  /// Précision d'une annulation de vente : la limite du serveur.
+  static const int shopCancelNoteMaxLength = 300;
+  static const Duration journalSearchDebounce = Duration(milliseconds: 400);
 }

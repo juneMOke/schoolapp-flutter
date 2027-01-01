@@ -57,7 +57,8 @@ void main() {
     for (final resource in [
       'editique_documents@A',
       'editique_cache_school',
-      'enrollments',
+      // Un flux qu'aucun palier n'oublie (v203 re-tire `enrollments`).
+      'students',
     ]) {
       await db.insert('sync_meta', {'resource': resource, 'cursor': 'c'});
     }
@@ -90,7 +91,7 @@ void main() {
     final resources = (await db.query(
       'sync_meta',
     )).map((r) => r['resource']).toList();
-    expect(resources, ['enrollments']);
+    expect(resources, ['students']);
   });
 
   test('l outbox reste : ce sont les écritures de cette école', () async {
@@ -381,6 +382,8 @@ void main() {
       'staff_attendance_locks',
       'staff_attendance_gestures',
       'ref_staff_attendance_settings',
+      // Présences v2, née plus tard (v215) dans la même famille.
+      'staff_attendance_documents',
     ];
 
     Future<void> seedAvant() async {
@@ -389,7 +392,7 @@ void main() {
       }
     }
 
-    test('les quatre tables et leurs index arrivent, vides', () async {
+    test('les tables et leurs index arrivent, vides', () async {
       await seedAvant();
 
       await migrateTenantDatabase(db, 55);
@@ -402,7 +405,7 @@ void main() {
         "SELECT name FROM sqlite_master WHERE type = 'index' "
         "AND name LIKE 'idx_staff_attendance%'",
       );
-      expect(indexes, hasLength(3));
+      expect(indexes, hasLength(4));
     });
 
     test('rejouable sans lever, index unique compris', () async {

@@ -24,6 +24,7 @@ StaffMember agent(
   List<String> branches = const [],
   List<StaffContractPeriod> contracts = const [],
   String? staffNumber = 'CF-AG-0001',
+  String? provisionalNumber,
   RecordSyncState syncState = RecordSyncState.synced,
 }) => StaffMember(
   id: id,
@@ -37,6 +38,7 @@ StaffMember agent(
   branches: branches,
   contracts: contracts,
   staffNumber: staffNumber,
+  provisionalNumber: provisionalNumber,
   syncState: syncState,
 );
 
@@ -44,11 +46,13 @@ StaffFileSnapshot snapshotOf(
   List<StaffMember> members, {
   Map<String, List<StaffDocument>> documents = const {},
   bool hasEverSynced = true,
+  Map<String, RecordSyncState> contracts = const {},
 }) => StaffFileSnapshot(
   members: members,
   documentsByMember: documents,
   documentTypes: documentTypes,
   hasEverSynced: hasEverSynced,
+  contractSyncByMember: contracts,
 );
 
 StaffFileView viewOf(

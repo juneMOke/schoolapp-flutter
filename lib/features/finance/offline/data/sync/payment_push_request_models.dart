@@ -8,6 +8,7 @@
 // Centimes `int`, jamais de flottant.
 
 import 'package:school_app_flutter/core/money/currency_code.dart';
+import 'package:school_app_flutter/core/money/decimal_rate.dart';
 import 'package:school_app_flutter/core/money/exchange_rate.dart';
 import 'package:school_app_flutter/core/money/money.dart';
 import 'package:school_app_flutter/core/money/money_bag.dart';
@@ -127,24 +128,40 @@ class PaymentTenderInput {
   /// La devise de la **créance** que cette ligne éteint.
   final String pivotCurrency;
 
+  /// L'arrondi déclaré du guichet v2, en centimes de **francs** (avenant
+  /// A1). Omis du fil à `0` : le serveur lit l'absence comme `0`, et un
+  /// versement d'avant la v2 part ainsi octet pour octet comme avant.
+  final int roundingInCents;
+
+  /// Le taux exact en décimal (taux inverse à 12 décimales, avenant A2), qui
+  /// prime sur [rateMicros] quand il est posé.
+  final String? rateText;
+
   const PaymentTenderInput({
     required this.id,
     required this.amountInCents,
     required this.currency,
     this.rateMicros = ExchangeRate.scale,
     required this.pivotCurrency,
+    this.roundingInCents = 0,
+    this.rateText,
   });
 
   Map<String, dynamic> toJson() => <String, dynamic>{
     if (id.isNotEmpty) 'id': id,
     'amountInCents': amountInCents,
     'currency': currency,
-    // Le taux en décimal, comme le `numeric(18,6)` du serveur : les
-    // micro-unités sont une convention locale, elles ne voyagent pas. Émis
-    // TOUJOURS, même à 1 — c'est le chiffre imprimé sur le papier remis au
-    // parent, il ne se re-résout pas.
-    'rate': rateMicros / ExchangeRate.scale,
+    // Le taux en décimal : les micro-unités sont une convention locale, elles
+    // ne voyagent pas. Émis TOUJOURS, même à 1 — c'est le chiffre imprimé sur
+    // le papier remis au parent, il ne se re-résout pas.
+    //
+    // Le taux exact part en CHAÎNE (`« 0.000350877193 »`) : le serveur le lit
+    // en `BigDecimal`, sans passer par un flottant. Sans lui, le nombre de la
+    // v1 (six décimales au plus), inchangé pour ne rien changer au fil d'un
+    // versement d'avant la v2.
+    'rate': rateText ?? rateMicros / ExchangeRate.scale,
     'pivotCurrency': pivotCurrency,
+    if (roundingInCents != 0) 'roundingInCents': roundingInCents,
   };
 
   /// Relit une ligne d'un payload d'outbox, **sans jamais échouer**.
@@ -156,8 +173,13 @@ class PaymentTenderInput {
   factory PaymentTenderInput.fromJson(Map<String, dynamic> j) {
     final currency = CurrencyCode.normalize((j['currency'] as String?) ?? '');
     final pivot = CurrencyCode.normalize((j['pivotCurrency'] as String?) ?? '');
-    final rate = (j['rate'] as num?)?.toDouble();
-    final micros = rate == null
+    // Nombre (v1) ou chaîne (taux exact du guichet v2) : les deux se relisent.
+    final raw = j['rate'];
+    final exact = raw is String ? DecimalRate.tryParse(raw) : null;
+    final rate = raw is num ? raw.toDouble() : null;
+    final micros = exact != null
+        ? exact.roundedMicros
+        : rate == null
         ? ExchangeRate.scale
         : (rate * ExchangeRate.scale).round();
     return PaymentTenderInput(
@@ -166,6 +188,8 @@ class PaymentTenderInput {
       currency: currency,
       rateMicros: micros <= 0 ? ExchangeRate.scale : micros,
       pivotCurrency: pivot.isEmpty ? currency : pivot,
+      roundingInCents: (j['roundingInCents'] as num?)?.toInt() ?? 0,
+      rateText: exact?.toDecimalString(),
     );
   }
 }
@@ -219,6 +243,19 @@ class PaymentInput {
   /// Le numéro du carnet imprimé sur le ticket, en entier (FAC-01).
   final String? receiptNumber;
 
+  /// L'opérateur d'un mobile money (`MPESA`, `ORANGE_MONEY`, `AIRTEL_MONEY`),
+  /// guichet v2 §2.5. Omis du fil quand il est nul.
+  final String? mobileMoneyOperator;
+
+  /// Le lien du payeur avec l'élève (`RelationshipTypeDto`, `SIBLING`
+  /// compris), §2.3. Omis du fil quand il est nul.
+  final String? payerRelationship;
+
+  /// La monnaie rendue en francs d'une conversion (§2.2 B, au plus une
+  /// entrée). Omise du fil quand elle est vide : un versement d'avant la v2
+  /// part tel qu'avant.
+  final List<Money> changeGiven;
+
   const PaymentInput({
     required this.id,
     required this.studentId,
@@ -236,6 +273,9 @@ class PaymentInput {
     required this.paidAt,
     this.deviceId,
     this.receiptNumber,
+    this.mobileMoneyOperator,
+    this.payerRelationship,
+    this.changeGiven = const [],
   });
 
   Map<String, dynamic> toJson() => <String, dynamic>{
@@ -264,6 +304,13 @@ class PaymentInput {
     if (deviceId != null && deviceId!.isNotEmpty) 'deviceId': deviceId,
     if (receiptNumber != null && receiptNumber!.isNotEmpty)
       'receiptNumber': receiptNumber,
+    'mobileMoneyOperator': ?mobileMoneyOperator,
+    'payerRelationship': ?payerRelationship,
+    if (changeGiven.isNotEmpty)
+      'changeGiven': [
+        for (final money in changeGiven)
+          {'amountInCents': money.amountInCents, 'currency': money.currency},
+      ],
   };
 
   factory PaymentInput.fromJson(Map<String, dynamic> j) => PaymentInput(
@@ -283,7 +330,27 @@ class PaymentInput {
     paidAt: j['paidAt'] as String,
     deviceId: j['deviceId'] as String?,
     receiptNumber: j['receiptNumber'] as String?,
+    mobileMoneyOperator: j['mobileMoneyOperator'] as String?,
+    payerRelationship: j['payerRelationship'] as String?,
+    changeGiven: _changeGivenOf(j),
   );
+
+  /// Relit le rendu d'un payload d'outbox, **sans jamais échouer** : absent
+  /// sur tout versement d'avant la v2.
+  static List<Money> _changeGivenOf(Map<String, dynamic> j) {
+    final raw = j['changeGiven'];
+    if (raw is! List) return const [];
+    return [
+      for (final entry in raw)
+        if (entry is Map<String, dynamic> &&
+            entry['amountInCents'] is num &&
+            entry['currency'] is String)
+          Money.parse(
+            (entry['amountInCents'] as num).toInt(),
+            entry['currency'] as String,
+          ),
+    ];
+  }
 
   List<PaymentTenderInput> get _declarableTenders =>
       tenders.where((tender) => tender.amountInCents > 0).toList();

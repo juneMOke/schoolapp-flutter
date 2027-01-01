@@ -17,11 +17,27 @@ class AppColors {
   static const noirChaud = tokens.AppColors.noirChaud;
   static const info = tokens.AppColors.info;
   static const error = tokens.AppColors.error;
+  static const gestureInfoSoft = tokens.AppColors.gestureInfoSoft;
+  static const gestureDangerSoft = tokens.AppColors.gestureDangerSoft;
+  static const gestureShadow = tokens.AppColors.gestureShadow;
+  static const gestureOk = tokens.AppColors.gestureOk;
+  static const gestureOkSoft = tokens.AppColors.gestureOkSoft;
+  static const gestureWarn = tokens.AppColors.gestureWarn;
+  static const gestureWarnSoft = tokens.AppColors.gestureWarnSoft;
+  static const gestureNeutral = tokens.AppColors.gestureNeutral;
+  static const gestureNeutralSoft = tokens.AppColors.gestureNeutralSoft;
+  static const motionScrim = tokens.AppColors.motionScrim;
+  static const motionConfirmVeil = tokens.AppColors.motionConfirmVeil;
+  static const rowHoverWarm = tokens.AppColors.rowHoverWarm;
+  static const rowHoverWash = tokens.AppColors.rowHoverWash;
+  static const rowHoverWashNone = tokens.AppColors.rowHoverWashNone;
   static const textMuted = tokens.AppColors.textMuted;
   static const textOnDark = tokens.AppColors.textOnDark;
   static const surface = tokens.AppColors.surface;
   static const surfaceAlt = tokens.AppColors.surfaceAlt;
   static const surfaceRaised = tokens.AppColors.surfaceRaised;
+  static const codeChipSurface = tokens.AppColors.codeChipSurface;
+  static const codeChipBorder = tokens.AppColors.codeChipBorder;
   static const surfaceDark = tokens.AppColors.surfaceDark;
   static const borderStrong = tokens.AppColors.borderStrong;
   static const stateHover = tokens.AppColors.stateHover;
@@ -231,6 +247,16 @@ class AppColors {
       tokens.AppColors.enrollmentStatsInProgressSoft;
   static const enrollmentStatsMale = tokens.AppColors.enrollmentStatsMale;
   static const enrollmentStatsFemale = tokens.AppColors.enrollmentStatsFemale;
+  static const enrollmentBannerGaugeGirls =
+      tokens.AppColors.enrollmentBannerGaugeGirls;
+  static const enrollmentBannerGaugeNew =
+      tokens.AppColors.enrollmentBannerGaugeNew;
+  static const enrollmentBannerGaugeComplete =
+      tokens.AppColors.enrollmentBannerGaugeComplete;
+  static const enrollmentBannerTabTray =
+      tokens.AppColors.enrollmentBannerTabTray;
+  static const enrollmentBannerTabBadgeSelected =
+      tokens.AppColors.enrollmentBannerTabBadgeSelected;
   static const enrollmentStatsCardSurface =
       tokens.AppColors.enrollmentStatsCardSurface;
   static const enrollmentStatsChartGrid =
@@ -284,6 +310,7 @@ class AppColors {
   static const insVerdictBad = tokens.AppColors.insVerdictBad;
   static const ambreInk = tokens.AppColors.ambreInk;
   static const insOcre = tokens.AppColors.insOcre;
+  static const insTdbBarTrack = tokens.AppColors.insTdbBarTrack;
   static const textMutedAa = tokens.AppColors.textMutedAa;
 
   // Écrans de liste (spec Première inscription)

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
+import 'package:school_app_flutter/core/helpers/pointer_target.dart';
 import 'package:school_app_flutter/core/theme/app_motion.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
@@ -12,45 +13,18 @@ import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_grid
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_grid_context.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
-/// Le fond d'une ligne de titre, posé par chacune des trois zones. Un domaine
-/// est un bandeau plein ; une branche, un bandeau clair qu'un filet appuyé
-/// sépare de ses cours.
+/// Le fond d'une bande, posé par chacune des trois zones : la teinte du
+/// domaine, plus pâle pour une branche.
 class CoteRubriqueStrip extends StatelessWidget {
   final CoteRubriqueRow row;
   final CoteGridContext grid;
+  final Widget? child;
 
-  const CoteRubriqueStrip({super.key, required this.row, required this.grid});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: grid.heights.of(row),
-      decoration: BoxDecoration(
-        color: row.isDomain ? row.tone.strong : row.tone.soft,
-        border: row.isDomain
-            ? null
-            : Border(
-                bottom: BorderSide(
-                  color: row.tone.ink,
-                  width: AppDimensions.coteBranchRule,
-                ),
-              ),
-      ),
-    );
-  }
-}
-
-/// Le fond d'un sous-total, filet de sa rubrique au-dessus.
-class CoteSubtotalStrip extends StatelessWidget {
-  final CoteSubtotalRow row;
-  final CoteGridContext grid;
-  final Widget child;
-
-  const CoteSubtotalStrip({
+  const CoteRubriqueStrip({
     super.key,
     required this.row,
     required this.grid,
-    required this.child,
+    this.child,
   });
 
   @override
@@ -58,81 +32,66 @@ class CoteSubtotalStrip extends StatelessWidget {
     return Container(
       height: grid.heights.of(row),
       decoration: BoxDecoration(
-        color: row.tone.soft,
-        border: Border(
-          top: BorderSide(
-            color: row.tone.ink,
-            width: AppDimensions.coteSubtotalRule,
-          ),
-        ),
+        color: row.isDomain ? row.tone.soft : row.tone.wash,
+        border: const Border(bottom: BorderSide(color: AppColors.border)),
       ),
       child: child,
     );
   }
 }
 
-/// Les titres de domaine et de branche, à placer dans la pile de la grille. Ils
-/// couvrent toute sa largeur : aucun ne se coupe sur la colonne des cours.
-List<Widget> coteRubriqueTitles(CoteGridContext grid) {
-  final titles = <Widget>[];
+/// Les cibles qui replient les rubriques, à placer dans la pile de la grille.
+/// À la souris, la bande entière ; au doigt, 48 dp sur la colonne des cours,
+/// en débordant sur le nom du cours suivant, qui ne répond à aucun appui.
+List<Widget> coteRubriqueTargets(BuildContext context, CoteGridContext grid) {
+  final targets = <Widget>[];
+  final mouse = isMousePlatform(context);
   var top = grid.rowsTop;
   for (final row in grid.rows) {
     final height = grid.heights.of(row);
     if (row is CoteRubriqueRow) {
-      titles.add(
+      targets.add(
         Positioned(
           key: ValueKey(row.id),
           top: top,
           left: 0,
-          right: 0,
-          height: height,
-          child: _RubriqueTitle(row: row, grid: grid),
+          right: mouse ? 0 : null,
+          width: mouse ? null : grid.metrics.courseWidth,
+          height: pointerTarget(context, height),
+          child: _RubriqueTarget(row: row, grid: grid, bandHeight: height),
         ),
       );
     }
     top += height;
   }
-  return titles;
+  return targets;
 }
 
-/// Un titre replie ou déplie sa rubrique d'un appui. Il reste hors de Tab :
+/// Le nom d'une rubrique, qu'un appui replie ou déplie. Il reste hors de Tab :
 /// passer d'une note à l'autre ne doit pas s'y arrêter.
-class _RubriqueTitle extends StatelessWidget {
+class _RubriqueTarget extends StatefulWidget {
   final CoteRubriqueRow row;
   final CoteGridContext grid;
+  final double bandHeight;
 
-  const _RubriqueTitle({required this.row, required this.grid});
+  const _RubriqueTarget({
+    required this.row,
+    required this.grid,
+    required this.bandHeight,
+  });
+
+  @override
+  State<_RubriqueTarget> createState() => _RubriqueTargetState();
+}
+
+class _RubriqueTargetState extends State<_RubriqueTarget> {
+  bool _hovered = false;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final domain = row.isDomain;
-    final phone = grid.metrics.phone;
-    final label = (row.rubrique.label ?? '').toUpperCase();
-    final ink = domain ? AppColors.textOnDark : row.tone.ink;
-    final style = domain
-        ? AppTypography.bulletinDomain.copyWith(
-            color: ink,
-            fontSize: phone ? AppTypography.bulletinBranch.fontSize : null,
-          )
-        : AppTypography.bulletinBranch.copyWith(color: AppColors.noirChaud);
-    final text = EteeloOverflowText(
-      label,
-      textAlign: domain ? TextAlign.center : null,
-      maxLines: phone ? 2 : 1,
-      style: style,
-    );
-    final chevron = AnimatedRotation(
-      turns: row.collapsed ? -0.25 : 0,
-      duration: AppMotion.fast,
-      curve: AppMotion.outCurve,
-      child: Icon(
-        Icons.expand_more_rounded,
-        size: AppDimensions.coteChevron,
-        color: ink,
-      ),
-    );
-    final alert = row.collapsed ? _HiddenAlert(row: row, grid: grid) : null;
+    final row = widget.row;
+    final grid = widget.grid;
     void toggle() => grid.onToggleRubrique(row.rubrique.id);
     return ExcludeFocusTraversal(
       // excludeSemantics retire l'action de l'InkWell : le Semantics la
@@ -150,33 +109,84 @@ class _RubriqueTitle extends StatelessWidget {
           type: MaterialType.transparency,
           child: InkWell(
             onTap: toggle,
-            hoverColor: domain
-                ? AppColors.stateHoverOnDark
-                : AppColors.stateHover,
-            child: Padding(
-              padding: EdgeInsets.only(
-                left: domain
-                    ? AppSpacing.md
-                    : AppSpacing.md + (row.depth - 1) * AppSpacing.md,
-                right: AppSpacing.md,
-              ),
-              child: Row(
-                mainAxisAlignment: domain
-                    ? MainAxisAlignment.center
-                    : MainAxisAlignment.start,
-                children: [
-                  chevron,
-                  const SizedBox(width: AppSpacing.xs),
-                  if (domain) Flexible(child: text) else Expanded(child: text),
-                  if (alert != null) ...[
-                    const SizedBox(width: AppSpacing.sm),
-                    alert,
-                  ],
-                ],
+            onHover: (value) => setState(() => _hovered = value),
+            hoverColor: AppColors.stateHover,
+            // Au doigt, la cible déborde de la bande : pas d'encre qui
+            // peindrait la ligne d'en dessous.
+            splashFactory: NoSplash.splashFactory,
+            highlightColor: Colors.transparent,
+            child: Align(
+              alignment: Alignment.topLeft,
+              child: SizedBox(
+                width: grid.metrics.courseWidth,
+                height: widget.bandHeight,
+                child: _label(l10n, row, grid),
               ),
             ),
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _label(AppLocalizations l10n, CoteRubriqueRow row, CoteGridContext g) {
+    final style = AppTypography.coteGridBand.copyWith(color: row.tone.ink);
+    return Padding(
+      padding: EdgeInsets.only(
+        left: AppDimensions.coteGridEdge + row.depth * AppSpacing.md,
+        right: AppSpacing.sm,
+      ),
+      child: Row(
+        children: [
+          _Mark(row: row, open: _hovered && !row.collapsed),
+          const SizedBox(width: AppDimensions.coteBandDotGap),
+          Expanded(
+            child: EteeloOverflowText(
+              (row.rubrique.label ?? '').toUpperCase(),
+              style: style,
+            ),
+          ),
+          if (row.collapsed) _HiddenAlert(row: row, grid: g),
+        ],
+      ),
+    );
+  }
+}
+
+/// La puce du domaine. Repliée, ou sous la souris, elle devient la flèche qui
+/// dit ce que fait l'appui — sans pousser le nom.
+class _Mark extends StatelessWidget {
+  final CoteRubriqueRow row;
+  final bool open;
+
+  const _Mark({required this.row, required this.open});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox.square(
+      dimension: AppDimensions.coteBandDot,
+      child: OverflowBox(
+        maxWidth: AppDimensions.coteChevron,
+        maxHeight: AppDimensions.coteChevron,
+        child: row.collapsed || open
+            ? AnimatedRotation(
+                turns: row.collapsed ? -0.25 : 0,
+                duration: AppMotion.fast,
+                curve: AppMotion.outCurve,
+                child: Icon(
+                  Icons.expand_more_rounded,
+                  size: AppDimensions.coteChevron,
+                  color: row.tone.ink,
+                ),
+              )
+            : Container(
+                width: AppDimensions.coteBandDot,
+                height: AppDimensions.coteBandDot,
+                decoration: BoxDecoration(
+                  color: row.isDomain ? row.tone.ink : row.tone.mark,
+                  shape: BoxShape.circle,
+                ),
+              ),
       ),
     );
   }
@@ -208,7 +218,7 @@ class _HiddenAlert extends StatelessWidget {
           ? Icon(
               Icons.error_rounded,
               size: AppDimensions.coteChevron,
-              color: row.isDomain ? AppColors.orDoux : AppColors.error,
+              color: AppColors.error,
               semanticLabel: AppLocalizations.of(context)!.coteRubriqueAlert,
             )
           : const SizedBox.shrink(),

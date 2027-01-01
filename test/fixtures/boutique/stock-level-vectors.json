@@ -1,0 +1,68 @@
+{
+  "description": "available = max(0, onHand - reserved). OUT_OF_STOCK si available = 0, LOW si available <= threshold, sinon NONE. Un produit non ouvert n'a pas de ligne : ni rupture, ni stock bas.",
+  "cases": [
+    {
+      "onHand": 20,
+      "reserved": 0,
+      "threshold": 5,
+      "available": 20,
+      "alert": "NONE"
+    },
+    {
+      "onHand": 6,
+      "reserved": 0,
+      "threshold": 5,
+      "available": 6,
+      "alert": "NONE"
+    },
+    {
+      "onHand": 5,
+      "reserved": 0,
+      "threshold": 5,
+      "available": 5,
+      "alert": "LOW"
+    },
+    {
+      "onHand": 8,
+      "reserved": 4,
+      "threshold": 5,
+      "available": 4,
+      "alert": "LOW"
+    },
+    {
+      "onHand": 4,
+      "reserved": 4,
+      "threshold": 5,
+      "available": 0,
+      "alert": "OUT_OF_STOCK"
+    },
+    {
+      "onHand": 2,
+      "reserved": 5,
+      "threshold": 5,
+      "available": 0,
+      "alert": "OUT_OF_STOCK"
+    },
+    {
+      "onHand": -2,
+      "reserved": 0,
+      "threshold": 5,
+      "available": 0,
+      "alert": "OUT_OF_STOCK"
+    },
+    {
+      "onHand": 0,
+      "reserved": 0,
+      "threshold": 0,
+      "available": 0,
+      "alert": "OUT_OF_STOCK"
+    },
+    {
+      "onHand": 1,
+      "reserved": 0,
+      "threshold": 0,
+      "available": 1,
+      "alert": "NONE"
+    }
+  ]
+}

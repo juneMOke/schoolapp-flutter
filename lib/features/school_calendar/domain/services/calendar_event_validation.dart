@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_element.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/services/calendar_days.dart';
+import 'package:school_app_flutter/features/school_calendar/domain/services/exam_on_holiday.dart';
 
 /// Ce qui bloque une saisie (CAL-R7).
 enum CalendarEventError {
@@ -9,6 +10,9 @@ enum CalendarEventError {
   outOfYear,
   titleMissing,
   titleTooLong,
+
+  /// Un examen posé uniquement sur des jours fériés nationaux.
+  examOnHoliday,
 }
 
 /// Un avertissement non bloquant : l'élément national chevauché.
@@ -42,7 +46,8 @@ class CalendarEventCheck extends Equatable {
 /// Contrôle d'une saisie d'événement de l'école (CAL-R7), avant tout envoi.
 ///
 /// Le serveur refuse les mêmes erreurs (`CALENDAR_DATES_INVALID`,
-/// `CALENDAR_OUT_OF_YEAR`) ; les avertissements, eux, restent à l'écran.
+/// `CALENDAR_OUT_OF_YEAR`, `CALENDAR_EXAM_ON_HOLIDAY`) ; les avertissements,
+/// eux, restent à l'écran.
 class CalendarEventValidation {
   /// La note d'un événement (contrat : 500 caractères au plus).
   static const int noteMaxLength = 500;
@@ -57,6 +62,9 @@ class CalendarEventValidation {
     required DateTime yearStart,
     required DateTime yearEnd,
     required List<CalendarElement> nationalElements,
+
+    /// Un remplacement d'élément national n'est pas jugé sur les fériés.
+    bool isReplacement = false,
   }) {
     final errors = <CalendarEventError>[];
     final trimmed = title.trim();
@@ -70,6 +78,12 @@ class CalendarEventValidation {
     if (start.isBefore(CalendarDays.of(yearStart)) ||
         end.isAfter(CalendarDays.of(yearEnd))) {
       errors.add(CalendarEventError.outOfYear);
+    }
+
+    if (nature == CalendarNature.exam &&
+        !isReplacement &&
+        ExamOnHoliday.blocks(start, end, nationalElements)) {
+      errors.add(CalendarEventError.examOnHoliday);
     }
 
     final warnings = <CalendarEventWarning>[];

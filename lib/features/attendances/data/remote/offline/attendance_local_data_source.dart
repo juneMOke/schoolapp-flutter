@@ -409,6 +409,24 @@ class AttendanceLocalDataSource {
     await txn.delete(draftMarksTable, where: where, whereArgs: args);
   });
 
+  /// Retire d'une journée les marques d'élèves qui ne sont pas de la classe.
+  Future<void> dropMarks({
+    required String classroomId,
+    required String dateStr,
+    required String academicYearId,
+    required Set<String> studentIds,
+  }) async {
+    for (final studentId in studentIds) {
+      await _db.delete(
+        recordsTable,
+        where:
+            'classroom_id = ? AND attendance_date = ? '
+            'AND academic_year_id = ? AND student_id = ?',
+        whereArgs: [classroomId, dateStr, academicYearId, studentId],
+      );
+    }
+  }
+
   Future<AttendanceSessionRow?> _sessionByKey(
     DatabaseExecutor db, {
     required String classroomId,

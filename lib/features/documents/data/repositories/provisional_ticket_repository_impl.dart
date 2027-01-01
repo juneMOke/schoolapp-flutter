@@ -145,7 +145,7 @@ class ProvisionalTicketRepositoryImpl implements ProvisionalTicketRepository {
       );
 
       // Le solde des SEULS frais que ce versement a réglés, une ligne par
-      // (nature, devise) — exactement les clés de la répartition juste
+      // (frais, devise) — exactement les clés de la répartition juste
       // au-dessus. Un parent qui règle les frais divers vient chercher leur
       // solde : lui imprimer celui du minerval, c'est lui faire lire une dette
       // qu'il n'est pas venu payer, sur la pièce d'un versement qui ne la
@@ -154,11 +154,15 @@ class ProvisionalTicketRepositoryImpl implements ProvisionalTicketRepository {
       // La devise est celle des CRÉANCES touchées, pas des billets posés : un
       // solde se dit dans la devise où la dette existe.
       final remaining = await _remainingByCharge(
+        studentId: payment.studentId,
         charges: yearCharges,
         paidLater: paidLater,
         paidFees: {
           for (final allocation in allocations)
-            _feeKey(allocation.feeCode, allocation.currency),
+            _feeKey(
+              allocation.feeItemId ?? allocation.feeCode,
+              allocation.currency,
+            ),
         },
       );
 
@@ -175,8 +179,8 @@ class ProvisionalTicketRepositoryImpl implements ProvisionalTicketRepository {
           schoolPhone: school?.phone,
           schoolTillPhone: school?.tillPhone,
           studentFullName: student?.fullName ?? '',
-          matriculationNumber: student?.matriculationNumber,
-          annualMatriculationNumber: annualMatriculation,
+          matriculationNumber:
+              annualMatriculation ?? student?.matriculationNumber,
           classroomName: classroomName,
           reference: receipt.number!,
           // Toujours scellé : la garde au-dessus refuse un reçu provisoire.
@@ -200,6 +204,20 @@ class ProvisionalTicketRepositoryImpl implements ProvisionalTicketRepository {
           // bloc payeur entier plutôt que d'imprimer un cadre vide.
           payerFullName: payment.payerFullName,
           payerPhoneNumber: payment.payerPhoneNumber,
+          // Guichet v2 : le lien du payeur (§2.3), le mobile money (§2.5) et
+          // la monnaie rendue (§2.2 B), traduits par les libellés.
+          payerRelationshipName:
+              labels.payerRelationshipNames[payment.payerRelationship],
+          mobileMoneyMethodName: payment.isMobileMoney
+              ? labels.mobileMoneyMethodName
+              : null,
+          mobileMoneyOperatorName: payment.isMobileMoney
+              ? labels.mobileMoneyOperatorNames[payment.mobileMoneyOperator]
+              : null,
+          externalReference: payment.isMobileMoney
+              ? payment.externalReference
+              : null,
+          changeGiven: payment.changeGiven,
           // Ce que le TIROIR a vu, et non ce que les imputations totalisent :
           // c'est toute la correction de ce lot. Le montant reçu du ticket en
           // dérive (`TicketReceiptModel.amountReceived`), il n'est plus posable
@@ -211,6 +229,8 @@ class ProvisionalTicketRepositoryImpl implements ProvisionalTicketRepository {
                 currency: tender.currency,
                 rateMicros: tender.rateMicros,
                 pivotCurrency: tender.pivotCurrency,
+                rateText: tender.rateText,
+                roundingInCents: tender.roundingInCents,
               ),
           ],
           allocations: allocations
@@ -346,18 +366,19 @@ class ProvisionalTicketRepositoryImpl implements ProvisionalTicketRepository {
   ///   élève réinscrit verrait son arriéré N-1 additionné au reste dû N, et le
   ///   ticket imprimerait un solde différent de celui affiché à l'écran au même
   ///   instant — sur un papier remis à un parent ;
-  /// - **les frais réglés** ([paidFees], clés `NATURE|DEVISE` de la
+  /// - **les frais réglés** ([paidFees], clés `FRAIS|DEVISE` de la
   ///   répartition) : le ticket est la pièce de CE versement. Le filtre sur la
   ///   seule devise qui vivait ici imprimait le minerval sous un versement de
   ///   frais divers dès que les deux étaient en francs. La devise reste dans la
   ///   clé : additionner deux unités produirait un chiffre faux.
   ///
-  /// Le reste dû, **une ligne par (nature de frais, devise)**, dans l'ordre où
-  /// les créances remontent. La nature regroupe les tranches : c'est « le solde
-  /// du minerval » qui s'imprime, pas celui de sa deuxième tranche.
+  /// Le reste dû, **une ligne par (frais, devise)**, dans l'ordre où les
+  /// créances remontent. Le frais regroupe les tranches : c'est « le solde de la
+  /// scolarité » qui s'imprime, pas celui de sa deuxième tranche. Sans frais
+  /// connu, la nature en tient lieu.
   ///
-  /// Le nom vient de `ref_fee_code_sections` s'il existe, du libellé de la
-  /// créance sinon — **la même règle que la ventilation juste au-dessus**, et
+  /// Le nom est celui que l'école a donné au frais, sinon le titre de sa nature,
+  /// sinon le libellé de la créance — **la même règle que la ventilation juste au-dessus**, et
   /// c'est ce qui compte : deux noms pour un même frais sur le même papier
   /// feraient chercher au parent la différence entre eux.
   ///
@@ -372,6 +393,7 @@ class ProvisionalTicketRepositoryImpl implements ProvisionalTicketRepository {
   /// qu'aucune créance ne correspond : le ticket omet alors le bloc, ce qu'il
   /// sait faire.
   Future<List<TicketAllocationLine>> _remainingByCharge({
+    required String studentId,
     required List<LocalStudentCharge>? charges,
     required Map<String, int> paidLater,
     required Set<String> paidFees,
@@ -379,19 +401,25 @@ class ProvisionalTicketRepositoryImpl implements ProvisionalTicketRepository {
     const empty = <TicketAllocationLine>[];
     if (charges == null || paidFees.isEmpty) return empty;
 
+    final fees = await _dao.feeItemsByCharge(studentId);
     final titles = await _dao.feeSectionTitles();
     {
       final list = charges;
       final grouped = <String, TicketAllocationLine>{};
       for (final c in list) {
-        final key = _feeKey(c.feeCode, c.currency);
-        if (!paidFees.contains(key)) continue;
+        final fee = fees[c.id];
+        final natureKey = _feeKey(c.feeCode, c.currency);
+        final key = fee == null ? natureKey : _feeKey(fee.id, c.currency);
+        // Une imputation dont le frais n'a pas été retrouvé n'a que sa nature :
+        // son solde s'imprime quand même.
+        if (!paidFees.contains(key) && !paidFees.contains(natureKey)) continue;
         final existing = grouped[key];
         grouped[key] = TicketAllocationLine(
-          // Premier nom du groupe, comme la ventilation : titre de section s'il
-          // existe, libellé de la créance sinon.
+          // Premier nom du groupe, comme la ventilation : nom du frais, titre
+          // de section, puis libellé de la créance.
           label:
               existing?.label ??
+              fee?.name ??
               (titles[c.feeCode.trim().toUpperCase()] ?? c.label),
           amountInCents:
               (existing?.amountInCents ?? 0) + _remainingAfter(c, paidLater),
@@ -448,13 +476,14 @@ class ProvisionalTicketRepositoryImpl implements ProvisionalTicketRepository {
     return MoneyBag.of(due);
   }
 
-  /// La clé d'un frais sur le ticket : sa nature et sa devise, normalisées.
+  /// La clé d'un frais sur le ticket : le frais (sinon sa nature) et sa devise,
+  /// normalisés.
   ///
   /// Partagée par la répartition (ce que le versement a réglé) et les créances
   /// (ce qu'il en reste) : une casse ou une espace de trop d'un seul côté
   /// ferait sortir du solde le frais même qui vient d'être payé.
-  static String _feeKey(String feeCode, String currency) =>
-      '${feeCode.trim().toUpperCase()}|${CurrencyCode.normalize(currency)}';
+  static String _feeKey(String fee, String currency) =>
+      '${fee.trim().toUpperCase()}|${CurrencyCode.normalize(currency)}';
 
   /// `paid_at` est une date terrain ISO-8601, écrite en **UTC** à
   /// l'encaissement. Le ticket doit porter l'heure du GUICHET : sans

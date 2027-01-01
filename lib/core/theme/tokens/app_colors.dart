@@ -38,6 +38,56 @@ class AppColors {
   static const error = Color(0xFFC0392B);
   static const info = Color(0xFF2E6E8E);
 
+  /// Couleurs de geste (règle commune du mouvement, spec v2.1 §6.2) : encre
+  /// et fond doux. ok = [success], info = [info], danger = [error].
+  static const gestureInfoSoft = Color(0xFFE6F1F7);
+  static const gestureDangerSoft = Color(0xFFFBEAE7);
+  static const gestureShadow = Color(0x1F0F2233);
+
+  /// Couleurs de geste du kit de mouvement (`EtTone`) : encre et fond doux.
+  static const gestureOk = Color(0xFF2F7A4A);
+  static const gestureOkSoft = Color(0xFFE7F4EC);
+  static const gestureWarn = Color(0xFFA66A00);
+  static const gestureWarnSoft = Color(0xFFFBF1DF);
+  static const gestureNeutral = Color(0xFF5E6E7A);
+  static const gestureNeutralSoft = Color(0xFFEEF2F5);
+
+  /// Reflet d'un bouton principal (`EtShine`) ; ombre d'une carte soulevée.
+  static const motionShine = Color(0x59FFFFFF);
+  static const motionShineClear = Color(0x00FFFFFF);
+
+  /// Encaisser v2 : fond des groupes, de la bascule $/FC et des popins, bord
+  /// d'un champ ; halo de la page « Paiement encaissé » ; fin du bandeau
+  /// d'une popin d'abandon.
+  static const finCollectLateWash = Color(0xFFFDF1EE);
+  static const finCollectLateInk = Color(0xFFB03A2E);
+  static const finCollectNextWash = Color(0xFFF4F7F9);
+  static const finCollectNextInk = Color(0xFF33424D);
+  static const finCollectIdleInk = Color(0xFF6F7F8B);
+  static const finCollectSwitch = Color(0xFFEEF2F5);
+  static const finCollectFieldBorder = Color(0xFFC7D6E1);
+  static const finCollectFieldTint = Color(0xFFF6FAFC);
+  static const finCollectCheckBorder = Color(0xFFB4C1CB);
+  static const finCollectPopinBody = Color(0xFFF6F8FB);
+  static const finCollectDoneWash = Color(0xFFE9F5EC);
+  static const finCollectAbandonEnd = Color(0xFF31475C);
+  static const motionLiftShadow = Color(0x1F0E2D42);
+  static const motionLiftShadowNone = Color(0x000E2D42);
+
+  /// Voile d'une popin (bleu profond à 55 %) ; voile d'une confirmation
+  /// tenue (gris très clair à 88 %).
+  static const motionScrim = Color(0x8C0E2D42);
+  static const motionConfirmVeil = Color(0xE0F6F8FA);
+
+  /// Le fond d'une ligne survolée d'un tableau de bord (M4) et sa forme
+  /// transparente, pour un fondu sans saut de teinte.
+  static const rowHoverWash = Color(0xFFF4F7FA);
+
+  /// Fond chaud d'une ligne d'élève survolée (kit de mouvement, Première
+  /// inscription M3 : #FBF3EE).
+  static const rowHoverWarm = Color(0xFFFBF3EE);
+  static const rowHoverWashNone = Color(0x00F4F7FA);
+
   // Groupe 3 - couleurs fonctionnelles
   static const textPrimary = noirChaud;
   static const textSecondary = Color(0xFF5C5852);
@@ -47,6 +97,11 @@ class AppColors {
   static const surfaceAlt = papier;
   static const surfaceCool = Color(0xFFF1F5F3);
   static const surfaceRaised = Color(0xFFFFFFFF);
+
+  /// Pastille d'un code (matricule) : gris froid de la maquette v2, qui se
+  /// détache sur une ligne claire comme sur une ligne éclairée (pêche).
+  static const codeChipSurface = Color(0xFFEFF3F6);
+  static const codeChipBorder = Color(0xFFD0D9E0);
   static const surfaceDark = bleuProfond;
   static const border = Color(0xFFE3DFD2);
   static const borderStrong = Color(0xFFC9C3B0);
@@ -64,6 +119,15 @@ class AppColors {
 
   /// Appui sur une surface sombre : blanc cassé à 10 %.
   static const statePressedOnDark = Color(0x1AFAFAF7);
+
+  // Pastille de synchronisation posée sur la barre du haut (dégradé
+  // `bleuProfond` → `bleuArdoise`). Le texte y est [textOnDark] ; ces teintes
+  // claires ne portent que l'icône et le voile : ≥ 3:1 même au survol, là où
+  // `success`, `info` et `error` tombent sous 2:1.
+  static const syncSuccessOnDark = Color(0xFF9FD9B4);
+  static const syncInfoOnDark = Color(0xFF9CCBE3);
+  static const syncWarningOnDark = Color(0xFFF2B84B);
+  static const syncErrorOnDark = Color(0xFFF4B4A8);
   static const stateDisabled = border;
 
   /// Anneau de focus clavier d'un bouton : opaque, séparé du bouton par un
@@ -152,6 +216,27 @@ class AppColors {
   static const enrollmentStatsInProgressSoft = Color(0xFFF2F0EC);
   static const enrollmentStatsMale = bleuArdoise;
   static const enrollmentStatsFemale = Color(0xFF9D174D);
+
+  // Tableau de bord Inscriptions v2 — les jauges claires du bandeau sombre.
+  static const enrollmentBannerGaugeGirls = Color(0xFFEFA3C1);
+  static const enrollmentBannerGaugeNew = Color(0xFF9CC3DD);
+  static const enrollmentBannerGaugeComplete = feeStatusPaidOnDark;
+  // Le plateau sombre des onglets, et le compteur de l'onglet choisi.
+  static const enrollmentBannerTabTray = Color(0x40061724);
+  static const enrollmentBannerTabBadgeSelected = Color(0x140E2D42);
+
+  // Le bandeau sombre des pages Résultats v2 : listes, pastilles de classe,
+  // frise des étapes.
+  static const resultsBannerField = Color(0x800A2233);
+  static const resultsBannerLine = Color(0x38FAFAF7);
+  static const resultsBannerSaved = feeStatusPaidOnDark;
+  static const resultsBannerWarning = Color(0xFFF0CF8E);
+  static const resultsBannerDanger = Color(0xFFF3A99C);
+  static const resultsBannerClosedSurface = Color(0x268FD0A3);
+  static const resultsBannerClosedLine = Color(0x738FD0A3);
+  static const resultsFriseTrack = Color(0x26FAFAF7);
+  static const resultsFriseOnGoldTrack = Color(0x330E2D42);
+
   static const enrollmentStatsCardSurface = surfaceRaised;
   static const enrollmentStatsChartGrid = border;
 
@@ -176,9 +261,9 @@ class AppColors {
   // `school_level_groups.code`, unique par année scolaire, donc **configuré
   // par chaque école**. Ces trois teintes couvrent les cycles usuels ; tout
   // code inconnu retombe sur la palette de repli (cf. enrollment_cycle_palette).
-  static const enrollmentStatsCycleMaternelle = info;
+  static const enrollmentStatsCycleMaternelle = insOcre;
   static const enrollmentStatsCyclePrimaire = bleuArdoise;
-  static const enrollmentStatsCycleSecondaire = terreCuite;
+  static const enrollmentStatsCycleSecondaire = vertSavane;
 
   // Disciplines — tableau de bord des presences (etats present/justifie/non
   // justifie + tints doux des cartes KPI, et l'or du donut des motifs).
@@ -326,13 +411,13 @@ class AppColors {
   static const boutiqueActivitesAccent = terreCuite; // #B85C2C
   static const boutiqueActesAccent = Color(0xFF7B4B94);
 
+  /// Boutique v2 : les actes passent à l'ocre (l'aubergine reste à la paie).
+  static const boutiqueActesOchre = Color(0xFF946420);
+
   // Ligne dont le prix n'est pas résolu. Le fond et la bordure portent l'ambre
   // du `warning`, mais le TEXTE prend un ambre foncé : #D68910 sur fond clair
   // tombe sous 4,5:1, et la mention « Prix à résoudre » doit se lire — la
   // couleur seule n'est jamais suffisante (spec §18).
-  static const boutiqueUnresolvedSurface = Color(0xFFFBF1DF);
-  static const boutiqueUnresolvedBorder = Color(0xFFD68910);
-  static const boutiqueUnresolvedText = Color(0xFF8A5A08);
 
   // Relationship colours
   static const relationshipFather = Color(0xFF1976D2);
@@ -434,6 +519,10 @@ class AppColors {
   /// et teinte du cycle Maternelle, où il remplace l'or, illisible en surface.
   static const insOcre = feeStatusPartial;
 
+  /// La piste des barres de la Réinscription — **alias** de
+  /// [bulTrimesterSurface] (#F0F4F7), le gris froid relevé sur la maquette.
+  static const insTdbBarTrack = bulTrimesterSurface;
+
   /// Terre cuite **lisible en texte**.
   ///
   /// [terreCuite] (#B85C2C) est une couleur de surface : dès qu'elle porte un
@@ -502,10 +591,16 @@ class AppColors {
   /// L'encre ambre du module RH : [warningInk].
   static const staffPartialInk = warningInk;
 
-  /// Couleur de l'étape « Diplômes & pièces » de la page agent : filet et
-  /// médaillon seulement, jamais une encre de texte. Absente des jetons de la
-  /// maquette, créée ici (amendement A10 du back).
-  static const staffStepDocuments = Color(0xFF9D174D);
+  // ---- RH · Personnel — page agent (teintes de section, maquette v2) ----
+  static const staffStepDocuments = Color(0xFF99671F); // blanc : 4,9:1
+  static const staffStepDocumentsSoft = Color(0xFFFBEAF1);
+  static const staffStepJobSoft = Color(0xFFFBEEE6);
+
+  /// La fin du dégradé d'en-tête d'un bloc, commune aux quatre sections.
+  static const staffBlockHeaderEnd = Color(0xFFFCF6EF);
+  static const staffMissingSoft = Color(0xFFFAF1DC);
+  static const staffMissingRow = Color(0xFFFEFAF0);
+  static const staffMissingBorder = Color(0xFFEBD7A8);
 
   // ---- RH · Personnel — tableau de bord ----
   //
@@ -515,14 +610,14 @@ class AppColors {
   // cuite, 4,6:1 sur blanc : assombrie pour le libellé).
   static const hrCategoryTeacher = bleuArdoise;
   static const hrCategoryTeacherInk = bleuArdoise; // 9,0:1
-  static const hrCategoryAdministrative = Color(0xFF7A4E68);
-  static const hrCategoryAdministrativeInk = Color(0xFF7A4E68); // 6,7:1
+  static const hrCategoryAdministrative = Color(0xFFA8762B);
+  static const hrCategoryAdministrativeInk = ambreInk; // 5,9:1
   static const hrCategorySupport = terreCuite;
   static const hrCategorySupportInk = terreCuiteDark; // 6,2:1
   static const hrCategoryUnknown = Color(0xFF8C8478);
   static const hrCategoryUnknownInk = textMutedAa;
-  static const hrParityWomen = Color(0xFF9D174D);
-  static const hrParityMen = Color(0xFF2E6E8E);
+  static const hrParityWomen = vertSavane;
+  static const hrParityMen = bleuArdoise;
 
   /// Le segment « non renseigné » : assez sombre pour se détacher de la
   /// piste (3,7:1 sur blanc), sans voler la vedette aux deux autres.
@@ -547,6 +642,16 @@ class AppColors {
   /// du titre (5,3:1) porte le sens.
   static const hrSyncInsightIcon = hrSyncInsightTitle;
 
+  // Où est la donnée, en pastille pleine (Fichier du personnel) : fond et
+  // encre par état.
+  static const hrSyncDoneSoft = Color(0xFFEDF5EF);
+  static const hrSyncDoneInk = vertSavane;
+  static const hrSyncPendingSoft = hrSyncInsightBackground;
+  static const hrSyncPendingInk = hrSyncInsightTitle;
+  static const hrSyncSendingSoft = bleuArdoiseSoft;
+  static const hrSyncSendingInk = bleuArdoise;
+  static const hrSyncFailedSoft = gestureDangerSoft;
+
   // ---- Ressources humaines — le Pointage (spec B, tokens) ----
   //
   // Une teinte par statut, **fond et encre séparés** comme pour les contrats :
@@ -569,12 +674,26 @@ class AppColors {
   static const presenceMarkNoneBorder = Color(0xFFD9D3C7);
   static const presenceMarkNoneInk = textMutedAa;
 
+  /// RH · Présences ▸ Tableau de bord : la piste des « pas encore pointés ».
+  static const hrPresDashWaiting = Color(0xFFDAE2EA);
+
+  /// Une ligne sur deux du calendrier de présence.
+  static const hrPresDashCalendarZebra = Color(0xFFFAFCFD);
+
+  /// La fin claire d'une barre de présence du récapitulatif pour la paie.
+  static const hrPresRecapBarEnd = Color(0xFF6FA57E);
+
   /// Le profil « régulier » (RH · Présences §11), le seul sans statut jumeau :
   /// le bleu ardoise neutre des tableaux de bord.
   static const presenceProfileRegular = bleuArdoise;
   static const presenceProfileRegularSoft = bleuArdoiseSoft;
   static const presenceProfileRegularBorder = Color(0xFFBFD3E1);
   static const presenceProfileRegularInk = bleuArdoise; // 8,0:1 sur son voile
+
+  /// RH · Présences ▸ Fiche individuelle : les cases 90–96 % et 80–89 % de
+  /// l'année, sous une encre bleu nuit (≥ 7:1).
+  static const hrPresFileHeatGood = Color(0xFF9BC2A5);
+  static const hrPresFileHeatFair = Color(0xFFE0AC4F);
 
   /// Le bandeau du jour : un dégradé d'ardoise profonde, et son filet
   /// terre cuite → or → vert.
@@ -594,6 +713,9 @@ class AppColors {
   // statuts et ses graphiques prennent les sens partagés (`DashboardSense`,
   // `PayrollTone`, `PayrollChartTones`).
   static const payrollValidated = boutiqueActesAccent;
+
+  /// Une colonne de versements pas encore figée (tableau de bord v2).
+  static const payrollNotYet = Color(0xFFC9C2B4);
   static const payrollValidatedSoft = Color(0xFFF2EDF4);
   static const payrollValidatedBorder = Color(0xFFD7C9DF);
   static const payrollValidatedInk = boutiqueActesAccent;
@@ -610,6 +732,10 @@ class AppColors {
   static const kubaBannerOnFaint = presenceMarkOnBannerFaint;
   // Le fond d'une tuile chiffrée du bandeau.
   static const kubaBannerTile = Color(0x1AFFFFFF);
+
+  /// Une tuile du bandeau survolée : elle s'éclaircit (Finances ▸ Tableau
+  /// de bord M2).
+  static const kubaBannerTileHover = Color(0x29FFFFFF);
   // Le liseré sous le bandeau : terre cuite, or, savane.
   static const kubaBannerStripeStart = terreCuite;
   static const kubaBannerStripeMid = orDoux;
@@ -740,9 +866,17 @@ class AppColors {
   static const coteEmptyBorder = Color(0xFFC3CDD5);
   static const coteExamSurface = Color(0xFFFFFBF2);
   static const coteExamBorder = Color(0xFFE8D9B0);
+  static const coteExamHeader = Color(0xFFFBF5EA);
 
   /// L'encre de l'examen, 5,0:1 sur [coteExamSurface].
   static const coteExamInk = Color(0xFF8A6A1F);
+
+  /// Une case clôturée : grise, son filet gardé.
+  static const coteLockedSurface = Color(0xFFF2F3F6);
+
+  /// Les filets de la ligne sombre du total : entre zones, entre colonnes.
+  static const coteTotalRule = Color(0xFF4B677D);
+  static const coteTotalRuleSoft = Color(0xFF27465B);
   static const coteInvalidSurface = Color(0xFFFAECEA);
 
   /// Une cellule remplacée par une écriture plus récente, le temps de le voir.
@@ -759,8 +893,6 @@ class AppColors {
   static const coteHeaderKpiBorder = Color(0x24FAFAF7);
 
   // Saisie des notes — teintes des domaines du bulletin, par rotation.
-  /// Les colonnes de maxima : ni une note, ni un total.
-  static const coteMaxSurface = Color(0xFFE4ECF3);
   static const coteDomainTerreSoft = Color(0xFFF8EEE6);
   static const coteDomainVertSoft = Color(0xFFEDF5EF);
   static const coteDomainPrune = Color(0xFF7A4E68);
@@ -835,11 +967,9 @@ class AppColors {
   /// Les voiles du bandeau : médaillon, tuiles, pastille du cadre.
   static const calendarBannerVeil = Color(0x1FFAFAF7);
   static const calendarBannerVeilBorder = Color(0x33FAFAF7);
-  static const calendarBannerTile = Color(0x17FAFAF7);
   static const calendarBannerTileBorder = Color(0x24FAFAF7);
   static const calendarBannerChip = Color(0x24FAFAF7);
   static const calendarBannerIcon = Color(0xFFF3E2C4);
-  static const calendarBannerTileLabel = Color(0xB3FAFAF7);
 
   /// Les pastilles de statut du bandeau : fond doux opaque.
   static const calendarLiveSoft = Color(0xFFEBF2ED);
@@ -853,35 +983,26 @@ class AppColors {
   /// La marque « à vérifier » d'une bande du mois.
   static const calendarVerifyDot = warning;
 
-  /// Les onglets de vue : crème, actif en terre cuite.
-  static const calendarTabsSurface = Color(0xFFF8F0E5);
-  static const calendarTabsBorder = calendarUpcomingBorder;
-  static const calendarTabsInk = calendarHeroEnd;
-  static const calendarTabsShadow = Color(0xCCB85C2C);
-
-  /// Les boutons de mois : fond crème, bord terre cuite pâle.
-  static const calendarNavSurface = calendarUpcomingMid;
-
   /// La grille du mois : bandeau des jours, week-end, hors mois, aujourd'hui,
   /// jour touché.
-  static const calendarMonthHeader = Color(0xFF965330);
+  static const calendarMonthHeader = terreCuite;
   static const calendarMonthHeaderWeekend = Color(0x9EFFFFFF);
   static const calendarMonthHeaderDivider = Color(0x1FFFFFFF);
-  static const calendarWeekendSurface = Color(0xFFF8F5F1);
+  static const calendarWeekendSurface = Color(0xFFFBFAF6);
   static const calendarOutOfMonthHatch = Color(0x0D8C8478);
-  static const calendarTodaySurface = Color(0x1FD9A24E);
+  static const calendarTodaySurface = Color(0xFFFBF5E9);
   static const calendarTodayRing = Color(0x80B85C2C);
 
-  /// Grille du mois renforcée (recette du 2026-11-21) : le trait entre deux
+  /// Grille du mois (maquette v2) : le trait entre deux
   /// jours, et le même trait redessiné par-dessus les bandes, voilé, pour
   /// que chaque jour reste une case distincte sous une période.
-  static const calendarMonthGridLine = borderStrong;
-  static const calendarMonthGridLineOverBand = Color(0x8CC9C3B0);
+  static const calendarMonthGridLine = Color(0xFFEFEDE7);
+  static const calendarMonthGridLineOverBand = Color(0x66D9D5C9);
 
   /// Le cadre d'aujourd'hui, dessiné au-dessus des bandes.
   static const calendarTodayRingStrong = terreCuite;
   static const calendarSelectedSurface = Color(0x141B4D6B);
-  static const calendarHover = Color(0x0FB85C2C);
+  static const calendarHover = Color(0xFFFCF3F0);
 
   /// La liste : en-tête de mois, compteur, ligne en cours, pastille.
   static const calendarListMonthInk = terreCuite;
@@ -981,11 +1102,6 @@ class AppColors {
   static const treasuryChartFutureFill = Color(0xFFFAF8F2);
   static const treasuryChartFutureHatch = Color(0xFFECE7DA);
 
-  /// Un jour sans cours dans l'emploi du temps (EDT §4.6 « jour fermé ») :
-  /// le fond et ses hachures.
-  static const timetableClosedDay = Color(0xFFF6F3EC);
-  static const timetableClosedHatch = Color(0xFFE4DDCD);
-
   // ── Emploi du temps par classe : fidélité à la maquette (EDT §4.6) ──
   /// L'aide du brouillon et la récréation : pastille ambre.
   static const timetableHintSurface = Color(0xFFFBF6EA);
@@ -1025,16 +1141,6 @@ class AppColors {
   /// « À clôturer », « Incomplète » et le bandeau de clôture : la terre cuite.
   static const bulletinNextSoft = terreCuiteSoft;
   static const bulletinNextInk = terreCuiteDark;
-
-  /// « Pas encore ».
-  static const bulletinLaterSoft = papier;
-  static const bulletinLaterInk = textSecondary;
-
-  /// Les trois premières places en plein, les autres en voile, les non
-  /// classés en gris.
-  static const bulletinPodium = bleuProfond;
-  static const bulletinRankSoft = bleuArdoiseSoft;
-  static const bulletinUnrankedSoft = border;
 
   // ── Résultats ▸ Tableau de bord ────────────────────────────────────────────────
   /// « Clôturée » : le voile du vert savane (statut, pastille d'écart en hausse).
@@ -1118,6 +1224,9 @@ class AppColors {
 
   /// La médaille d'or du podium.
   static const rtbGold = Color(0xFFC8962E);
+
+  /// « Désactiver (n) » sur la barre de sélection (Première inscription v2).
+  static const feSelectionGold = absenceReasonGold;
   static const rtbGoldFrom = Color(0xFFFBF1DC);
   static const rtbGoldTo = Color(0xFFF3DDAE);
 
@@ -1215,6 +1324,7 @@ class AppColors {
 
   /// Le ruban collant : blanc légèrement transparent.
   static const coteRibbonSurface = Color(0xF2FFFFFF);
+  static const coteOneFooter = Color(0xFFFAFCFE);
   static const coteRibbonShadow = Color(0x1A16324F);
 
   /// « Sous la moitié » quand il y en a : l'ocre pâle.
@@ -1227,6 +1337,555 @@ class AppColors {
   static const coteGridZebra = Color(0xFFF9FBFC);
 
   /// Le message « cours complet ».
+  static const coteEnteredSurface = Color(0xFFE4F0E6);
+  static const coteStatutSurface = Color(0xFFF1EDE6);
   static const coteCompleteSurface = Color(0xFFEEF5EF);
   static const coteCompleteBorder = Color(0xFFCFE2D4);
+
+  // ─── Finances v2 · encaissement ──────────────────────────────────────────
+  /// La frappe surlignée dans un nom (saisie assistée, liste) : pêche de la
+  /// maquette.
+  /// Compte et liste de l'Encaissement v2, relevés sur la maquette : filet
+  /// d'un panneau, cases Coût / Payé / Reste, barre, lignes d'une carte.
+  static const finBillRule = Color(0xFFCBD6DD);
+  static const finBillCostWash = Color(0xFFF6F8FA);
+  static const finBillPaidWash = Color(0xFFF1F8F3);
+  static const finBillLeftWash = Color(0xFFFDF3F1);
+  static const finBillZero = Color(0xFFB4BEC6);
+  static const finBillBar = Color(0xFF2F9E5B);
+  static const finBillBarTrack = Color(0xFFF6E1DD);
+  static const finBillCardBorder = Color(0xFFE4EAEF);
+  static const finBillLine = Color(0xFFEEF2F5);
+  static const finBillUpcomingWash = Color(0xFFF1F4F6);
+  static const finBillEyeBorder = Color(0xFFCCDAE2);
+  static const finBillRail = Color(0xFFDEE9F1);
+  static const finBillActivities = Color(0xFF2E6E8E);
+  static const finBillChipBorder = Color(0xFFE2BBA3);
+  static const finBillMatchWash = Color(0xFFF6DDCB);
+
+  /// Compte de l'élève : « Reste à payer » sur le bandeau sombre (terre cuite
+  /// éclaircie, ≥ 4,5:1 sur `bleuProfond`).
+  static const finBillAccountRemainingOnDark = Color(0xFFF2A57E);
+
+  /// « Où en est… » en retard : le voile rosé du bloc et son bord.
+  static const finBillAccountLateWash = Color(0xFFFDF3F1);
+  static const finBillAccountLateBorder = Color(0xFFF3D3CD);
+
+  // ─── Assistant d'inscription v2 (spec du 16/12) ───────────────────────────
+  // Une teinte par étape : la pastille courante, l'icône et le filet de la
+  // carte d'étape la prennent. Relevées sur les captures de la maquette.
+
+  static const asstStepIdentity = bleuArdoise;
+  static const asstStepAddress = vertSavane;
+  static const asstStepPreviousYear = info;
+  static const asstStepTarget = Color(0xFFA0712E);
+  static const asstStepGuardians = Color(0xFF8E2350);
+
+  /// Assistant (M8) : ombre d'une carte du récapitulatif soulevée au survol.
+  static const asstCardHoverShadow = Color(0x24152A3A);
+  static const asstStepAttachments = Color(0xFF6E5A4A);
+  static const asstStepFees = Color(0xFFB8892E);
+
+  /// Étape Pièces (maquette v2.2) : carte, filet, bouton et fichier ajouté.
+  /// Contour d'un bouton second discret ([EteeloButton.outline]).
+  static const outlineQuiet = Color(0xFFC3D0D8);
+
+  /// Vérifier : fond d'une carte « à compléter ».
+  static const asstReviewPending = Color(0xFFFFFDF5);
+  static const asstDocFill = Color(0xFFFCFEFD);
+  static const asstDocBorder = Color(0xFFE0EAEA);
+  static const asstDocButtonBorder = Color(0xFFD3DEE4);
+  static const asstDocChipFill = Color(0xFFF0F9F4);
+  static const asstDocChipBorder = Color(0xFFD5E6DC);
+  static const asstStepReview = terreCuite;
+
+  /// Une étape franchie : pastille pleine et libellé.
+  static const asstStepDone = vertSavane;
+
+  /// Une étape pas encore atteinte : contour, icône et libellé.
+  static const asstStepIdleBorder = Color(0xFFD9DEE3);
+  static const asstStepIdleInk = Color(0xFF9AA5B1);
+  static const asstStepIdleFill = Color(0xFFF4F6F8);
+
+  /// Le point « brouillon enregistré » sur la barre sombre.
+  static const asstSavedOnDark = Color(0xFF9FD9B4);
+
+  /// Assistant v2 : la synthèse « Il reste {n} » sur l'aperçu sombre (rouge
+  /// éclairci pour rester lisible sur le bleu).
+  static const asstVerdictRemaining = Color(0xFFF2A29A);
+
+  /// « n à compléter » sur le même aperçu : or clair, encre [warningInk].
+  static const asstVerdictConfirmable = Color(0xFFF4D58D);
+
+  /// Le trait entre deux étapes non franchies.
+  static const asstStepTrack = Color(0xFFE3E7EB);
+
+  // ─── Finances v2 · frais et échéances (spec fin-bareme) ──────────────────
+  /// Liserés des quatre repères du bandeau (R7) : total, inscription, échu,
+  /// prochaine échéance.
+  static const finFeesMarkerTotal = Color(0xFF9DB9D6);
+  static const finFeesMarkerEnrollment = Color(0xFF9FD9B4);
+  static const finFeesMarkerDue = Color(0xFFF2A29A);
+  static const finFeesMarkerNext = Color(0xFFEBD5A3);
+
+  /// Pastilles de devise : dollars en bleu, francs en vert.
+  static const finFeesUsdSoft = Color(0xFFE3ECF5);
+  static const finFeesCdfSoft = Color(0xFFE2F0E5);
+
+  /// Une échéance échue : encre rouge, fond rosé de la ligne et de la date.
+  static const finFeesDueInk = Color(0xFFB3261E);
+  static const finFeesDueSoft = Color(0xFFFCE9E6);
+  static const finFeesDueRow = Color(0xFFFEF8F6);
+  static const finFeesDueBorder = Color(0xFFF4CFC8);
+
+  /// La prochaine échéance : terre cuite, pastille et carte.
+  static const finFeesNextSoft = Color(0xFFFBE7DA);
+  static const finFeesNextBorder = Color(0xFFF0C9AE);
+
+  /// Relevés de la maquette : icônes de panneau, crayon, pavé de date et
+  /// anneau d'un mois à venir, ligne de total paire de la grille, contour des
+  /// boutons blancs.
+  static const finFeesIconBorder = Color(0xFFDCD8C6);
+  static const finFeesIconSoft = Color(0xFFF4EEDF);
+  static const finFeesIconBlueBorder = Color(0xFFC6D4DC);
+  static const finFeesIconBlueSoft = Color(0xFFE6ECF0);
+  static const finFeesPencilSoft = Color(0xFFFCEEE6);
+  static const finFeesDateSoft = Color(0xFFF1F5F8);
+  static const finFeesDotDueRing = Color(0xFFFBDDD8);
+  static const finFeesDotIdle = Color(0xFFC9D4DD);
+  static const finFeesTotalAlt = Color(0xFFF7F0DE);
+  static const finFeesButtonBorder = Color(0xFFBDD0DB);
+
+  /// Une ligne d'échéance à venir, et le filet de l'échéancier.
+  static const finFeesRow = Color(0xFFF7FAFC);
+  static const finFeesTrack = Color(0xFFD5DCE3);
+
+  /// La bande « Total de l'année » et la colonne de total de la grille.
+  static const finFeesTotalBand = Color(0xFFFAF4E6);
+  static const finFeesTotalBorder = Color(0xFFEADFC4);
+
+  /// L'en-tête crème des tableaux (comparaison, grille).
+  static const finFeesTableHead = Color(0xFFFBF6EA);
+
+  /// Teintes des frais (liseré de la carte, puce de l'échéancier, filet de
+  /// colonne de la grille), par rang du frais dans l'année.
+  static const finFeesFeeTones = <Color>[
+    vertSavane,
+    bleuArdoise,
+    orDoux,
+    finBillActivities,
+    terreCuite,
+    Color(0xFF6B4E9B),
+  ];
+
+  // ── Finances v2 ────────────────────────────────────────────────────────────
+
+  /// L'encre des noms, libellés et montants des écrans Finances v2 ; le noir
+  /// chaud y reste aux titres de panneau et aux libellés de champ.
+  static const financeInk = bleuProfond;
+
+  /// L'encre du texte courant d'une ligne : date, classe, échéance.
+  static const financeBodyInk = Color(0xFF33424D);
+
+  /// Ce qui est payé, ce qui reste dû.
+  static const financePaidInk = gestureOk;
+  static const financeDueInk = error;
+
+  /// L'habillage de leurs tables.
+  static const financeTableHeader = Color(0xFFF4DFD2);
+  static const financeTableHeaderInk = Color(0xFF8A3A17);
+
+  /// #FCFBF8 sur blanc, en voile : la ligne laisse voir le cadre dessous.
+  static const financeTableZebra = Color(0x089B7A16);
+
+  // ── Finances v2 · tableau de bord ──────────────────────────────────────────
+
+  /// Une caisse = une couleur, du bandeau au journal : dollars en ardoise,
+  /// francs en savane ; le mobile money (compte séparé) en violet.
+  static const finDashUsd = bleuArdoise;
+  static const finDashCdf = vertSavane;
+  static const finDashMm = Color(0xFF6B4FA0);
+  static const finDashMmSoft = Color(0xFFF1ECF8);
+
+  /// Les annulations, sous l'axe du rythme et dans le journal.
+  static const finDashCancel = error;
+  static const finDashCancelSoft = Color(0xFFFBECEA);
+
+  /// La barre d'aujourd'hui (« Aujourd'hui » : en relief).
+  static const finDashToday = terreCuite;
+
+  /// Les filets des tuiles sur le bandeau sombre, éclaircis pour se lire.
+  static const finDashTileUsd = Color(0xFF9CC3DE);
+  static const finDashTileCdf = Color(0xFFA8D5B5);
+  static const finDashTileMm = Color(0xFFB9A6E0);
+  static const finDashTileEquivalent = orDoux;
+
+  /// Répartition : filles et garçons, éclaircis pour le bandeau sombre.
+  static const clsRepTileGirls = Color(0xFFF0C3AE);
+  static const clsRepTileBoys = Color(0xFFA9D0E8);
+
+  /// Les étiquettes d'une tuile (« compte séparé », « indicatif »).
+  static const finDashTagMmFill = Color(0x337B5EA7);
+  static const finDashTagMmInk = Color(0xFFD9CCF5);
+  static const finDashTagGoldFill = Color(0x2ED9A24E);
+
+  /// La tendance d'une caisse sur le bandeau.
+  static const finDashTrendUpFill = Color(0x2E9FD9B4);
+  static const finDashTrendUpInk = Color(0xFF9FD9B4);
+  static const finDashTrendDownFill = Color(0x2EF2A29A);
+  static const finDashTrendDownInk = Color(0xFFF2A29A);
+
+  /// Le voile du graphique d'une caisse et des cartes « Frais réglés ».
+  static const finDashUsdWash = Color(0xFFEEF4F9);
+  static const finDashUsdWashBorder = Color(0xFFD5E3EE);
+  static const finDashCdfWash = Color(0xFFEEF6EF);
+  static const finDashCdfWashBorder = Color(0xFFD6E7D9);
+
+  /// « À traiter » : rouge (sans motif), ocre (annulés, tardives, à rendre).
+  static const finDashPointRed = error;
+  static const finDashPointRedSoft = Color(0xFFFBECEA);
+  static const finDashPointOcre = Color(0xFFC98A1B);
+  static const finDashPointOcreSoft = Color(0xFFFBF1E1);
+  static const finDashToProcessWash = Color(0xFFFDF3F1);
+
+  /// Les rubriques d'une caisse, dans l'ordre de leur poids.
+  static const finDashFeeItemPalette = [
+    bleuArdoise,
+    orDoux,
+    vertSavane,
+    Color(0xFF2E7DA6),
+    terreCuite,
+    finDashMm,
+    Color(0xFF6E5A4A),
+    Color(0xFF8E2350),
+  ];
+
+  /// Les étiquettes « soldé » / « acompte » d'une rubrique.
+  static const finDashFeePaidInk = Color(0xFF2F5A3B);
+  static const finDashFeePaidFill = Color(0xFFE7F2EC);
+  static const finDashFeePartialInk = Color(0xFF8A5800);
+  static const finDashFeePartialFill = Color(0xFFFBF3E3);
+
+  /// L'encre et le fond des statuts et des médaillons d'or.
+  static const finDashPaidInk = vertSavane;
+  static const finDashPaidFill = Color(0xFFEAF3EC);
+  static const finDashPartialInk = Color(0xFFA66A00);
+  static const finDashPartialFill = Color(0xFFFBF1E1);
+
+  // ── Fiche du reçu et aperçu du ticket ──────────────────────────────────────
+
+  static const finReceiptBody = Color(0xFFF6F8FA);
+  static const finReceiptRule = Color(0xFFEEF2F5);
+  static const finReceiptBorder = Color(0xFFE4EAEF);
+  static const finReceiptIcon = Color(0xFF6B7A86);
+  static const finReceiptAllocHead = Color(0xFFFBF6EA);
+  static const finReceiptAllocRule = Color(0xFFEADFC6);
+  static const finReceiptAllocIcon = Color(0xFFB07A12);
+  static const finReceiptErrorWash = Color(0xFFFBF8F1);
+  static const finReceiptCancelBorder = Color(0xFFF2C9C1);
+  static const finReceiptCorrectBorder = Color(0xFFC9DCE8);
+  static const finReceiptButtonBorder = Color(0xFFBCCBD6);
+  static const finReceiptHover = Color(0xFFF1F6FA);
+  static const finReceiptCancelHover = Color(0xFFFDF1EE);
+  static const finReceiptTerreHover = Color(0xFFA34F24);
+  static const finReceiptAccountWash = Color(0xFFEEF5F9);
+  static const finReceiptHalo = Color(0x733D6B4A);
+  static const finReceiptHaloCancelled = Color(0x99B3261E);
+
+  static const finReceiptBar = Color(0xFFF4F7F9);
+  static const finReceiptDesk = Color(0xFFE6ECF0);
+  static const finReceiptDeskDot = Color(0xFFDFE6EB);
+  static const finReceiptPaperInk = Color(0xFF111111);
+  static const finReceiptPaperShadow = Color(0x1A0E2D42);
+  static const finReceiptCut = Color(0xFF9E9E9E);
+  static const finReceiptOriginalFill = Color(0xFFE7F4EC);
+  static const finReceiptChosen = Color(0xFFEBF2F7);
+  static const finReceiptChosenHalo = Color(0x1F1B4D6B);
+  static const finReceiptIconWash = Color(0xFFF1F4F6);
+  static const finReceiptOptionOn = Color(0xFFF7FAFC);
+  static const finReceiptOptionOnBorder = Color(0xFFBFD3E2);
+  static const finReceiptSwitchOn = Color(0xFF2F7A4A);
+  static const finReceiptSwitchOff = Color(0xFFC9D3DA);
+  static const finReceiptNote = Color(0xFFF1F6F2);
+
+  // --- Résultats ▸ Tableau de bord v2 (relevés sur la maquette) ---
+  static const rdReady = Color(0xFF3D8B57);
+  static const rdReadyInk = Color(0xFF2F7A4A);
+  static const rdReadySoft = Color(0xFFE7F4EC);
+  static const rdReadyCell = Color(0xFFB0D1BE);
+  static const rdReadyLine = Color(0xFFD5EADC);
+  static const rdReadyWash = Color(0xFFF5FAF6);
+  static const rdAlmost = orDoux;
+  static const rdAlmostInk = Color(0xFF8A5A00);
+  static const rdAlmostSoft = Color(0xFFFBF1DF);
+  static const rdAlmostCell = Color(0xFFF0D7AF);
+  static const rdAlmostLine = Color(0xFFF0DDB4);
+  static const rdLate = Color(0xFFC3523F);
+  static const rdLateInk = Color(0xFFA93226);
+  static const rdLateSoft = Color(0xFFFBE9E6);
+  static const rdLateCell = Color(0xFFE9B8B0);
+  static const rdNeutral = Color(0xFF9FB0BC);
+  static const rdNeutralInk = Color(0xFF5E6E7A);
+  static const rdNeutralSoft = Color(0xFFEEF2F5);
+  static const rdNeutralCell = Color(0xFFDCE4EA);
+  static const rdFigure = Color(0xFFF1EDE2);
+  static const rdMedallion = Color(0xFFF1ECE0);
+  static const rdMedallionBorder = Color(0xFFE0D7BF);
+  static const rdMedallionInk = Color(0xFF8A5A00);
+  static const rdLockSoft = Color(0xFFECECE9);
+  static const rdLockLine = Color(0xFFB9BDC0);
+  static const rdLockInk = Color(0xFF4A4A44);
+  static const rdTrackNow = Color(0xFFD98A17);
+  static const rdTrackNowHalo = Color(0xFFFBE9CD);
+  static const rdTrackNext = Color(0xFFC9C5B9);
+  static const rdTrackRail = Color(0xFFE6E2D7);
+  static const rdWarnSurface = Color(0xFFFCF1DD);
+  static const rdWarnLine = Color(0xFFEBCB8B);
+  static const rdMedalGold = [Color(0xFFF1C978), Color(0xFFC98F2E)];
+  static const rdMedalSilver = [Color(0xFFE6EAEE), Color(0xFFA3ADB9)];
+  static const rdMedalBronze = [Color(0xFFE9B08C), Color(0xFFB06436)];
+  static const rdMedalGoldInk = Color(0xFF5E3D06);
+  static const rdPodiumFirst = [Color(0xFFFFF8E8), Color(0xFFFFFDF8)];
+  static const rdPodiumLine = Color(0xFFEBCB8B);
+  static const rdPodiumGlow = Color(0x33D9A24B);
+  static const rdRateWash = Color(0xFFEAF5EE);
+  static const rdCurveFill = Color(0xFFE9F3EC);
+  static const rdAlertRed = Color(0xFFFCEEEC);
+  static const rdAlertRedLine = Color(0xFFF1CFC9);
+  static const rdAlertOchre = Color(0xFFFDF7EA);
+  static const rdAlertOchreLine = Color(0xFFF0E0BC);
+  static const rdAlertClay = Color(0xFFFBF1EC);
+  static const rdAlertClayLine = Color(0xFFEFD5C8);
+  static const rdAlertBlue = Color(0xFFEFF4F8);
+  static const rdAlertBlueLine = Color(0xFFD5E0EA);
+  static const rdOpenBorder = Color(0xFFC9D8E4);
+  static const rdHeadOpen = Color(0xFFF6FAFD);
+  static const rdRowLine = Color(0xFFEDF0F3);
+  static const rdEye = Color(0xFFEFF4F8);
+  static const rdSheet = Color(0xFFF6F8FA);
+  static const rdSelectBorder = Color(0xFFD9E3EA);
+  static const rdTileAverage = Color(0xFF99C1DA);
+  static const rdTileRate = Color(0xFF9DCEB0);
+  static const rdTileEntry = Color(0xFFE9C082);
+  static const rdTileTrack = Color(0x2EFFFFFF);
+  static const rdTileUp = Color(0xFF93D2AB);
+  static const rdFriseSelectedVeil = Color(0x29D9A24E);
+  static const rdFriseShadow = Color(0x59D9A24E);
+  static const rdBadgeSoft = Color(0xFFFBEAE7);
+
+  // Résultats par classe v2 (maquette).
+  static const rcvThresholdTick = Color(0x400A2233);
+  static const rcvHeadDark = Color(0xFF9C4A22);
+  static const rcvHeatBand = Color(0xFFF1F6FA);
+  static const rcvMentionVeil = Color(0x4DD9A24E);
+  static const rcvMentionInk = Color(0xFFF6D59A);
+  static const rcvUnderWash = Color(0xFFFFFBFA);
+  static const rcvRiseWash = Color(0xFFE4F2E9);
+  static const rcvDropWash = Color(0xFFFBE5E1);
+  static const rcvNearWash = Color(0xFFF9ECD2);
+
+  // Palmarès v2 : les rubans de mention (trait, encre, fond).
+  static const rpvGold = Color(0xFFC9A050);
+  static const rpvGoldInk = Color(0xFF7A5410);
+  static const rpvGoldSoft = Color(0xFFFAEED8);
+  static const rpvGreen = Color(0xFF4C8A5F);
+  static const rpvGreenInk = Color(0xFF1F5A38);
+  static const rpvGreenSoft = Color(0xFFE5F0E9);
+  static const rpvBlue = Color(0xFF2E6488);
+  static const rpvBlueInk = Color(0xFF1C4E70);
+  static const rpvBlueSoft = Color(0xFFDEEDF4);
+  static const rpvSlate = Color(0xFF8796A5);
+  static const rpvSlateInk = Color(0xFF46525C);
+  static const rpvSlateSoft = Color(0xFFEDEFF3);
+  static const rpvRed = Color(0xFFD8736C);
+  static const rpvRedInk = Color(0xFFA93226);
+  static const rpvRedSoft = Color(0xFFFBE4E2);
+  static const rpvHeadWash = Color(0xFFFDF8EE);
+  static const rpvTotalWash = Color(0xFFFAF7F0);
+  static const rpvWatermark = Color(0x0DB85C2C);
+  static const rpvCellBelow = Color(0xFFFBF1F1);
+  static const rpvRowWash = Color(0xFFFAFCFE);
+  static const rpvUnrankedWash = Color(0xFFFAFAF8);
+  static const rpvFootWash = Color(0xFFECF3F6);
+  static const rpvCeremonyCenter = Color(0xFF1A4668);
+  static const rpvCeremonyEdge = Color(0xFF0A2136);
+
+  // ── Résultats ▸ Documents v2 : une encre par document ────────────────────
+  static const docBulletins = bleuArdoise;
+  static const docFiche = coteDomainPrune;
+  static const docPalmares = terreCuite;
+  static const docCotes = rdAlmostInk;
+  static const docClassement = info;
+  static const docEvolution = Color(0xFF3F6B4B);
+  static const docPrix = Color(0xFFAE7630);
+  static const docOutdatedGauge = Color(0xFFF1A79A);
+  static const docCta = [Color(0xFFC46C37), Color(0xFFB4562A)];
+  static const docCtaShadow = Color(0x40B85C2B);
+  static const docCardLine = Color(0xFFE6EAEE);
+  // ── Dépenses v2 (registre) ────────────────────────────────────────────
+  static const depTileDisbursed = Color(0xFFA8D5B5);
+  static const depTileToPay = Color(0xFF9CC3DE);
+  static const depTilePending = Color(0xFFF1B5A8);
+  static const depTileToVisa = Color(0xFFF0CF9A);
+  static const depTileActive = Color(0x33FFFFFF);
+  static const depDialogBody = Color(0xFFF6F8FB);
+  static const depDialogLine = Color(0xFFE6E9ED);
+  static const depMobileMoney = Color(0xFF2E6F8F);
+  static const depPaper = Color(0xFFFBF8F1);
+  static const depReminderWash = Color(0xFFE6EFF6);
+  static const depReminderBorder = Color(0xFFCFE0EA);
+  static const depPillBorder = Color(0xFFB9CDD9);
+  static const depActionGlow = Color(0x59B85C2B);
+  static const depDayOpen = Color(0xFFEFF5F9);
+  static const depDayTrack = Color(0xFFEDEFF1);
+  static const depFilterOn = Color(0xFFE9F1F6);
+
+  // « Mes écoles » — la couleur d'IDENTITÉ d'une école : début et fin du
+  // dégradé de sa bande, puis l'aplat de ses boutons.
+  static const schoolBlueStart = Color(0xFF1B4D6B);
+  static const schoolBlueEnd = Color(0xFF144059);
+  static const schoolBlueSolid = Color(0xFF134464);
+  static const schoolTerracottaStart = Color(0xFFB85C2C);
+  static const schoolTerracottaEnd = Color(0xFF794935);
+  static const schoolTerracottaSolid = Color(0xFF97512F);
+  static const schoolGreenStart = Color(0xFF3D6B4A);
+  static const schoolGreenEnd = Color(0xFF2E5447);
+  static const schoolGreenSolid = Color(0xFF2E5B46);
+  static const schoolPlumStart = Color(0xFF7A4B66);
+  static const schoolPlumEnd = Color(0xFF524358);
+  static const schoolPlumSolid = Color(0xFF644662);
+  static const schoolLakeStart = Color(0xFF2E6E8E);
+  static const schoolLakeEnd = Color(0xFF1F4F69);
+  static const schoolLakeSolid = Color(0xFF245C78);
+  static const schoolBronzeStart = Color(0xFF8A6A3D);
+  static const schoolBronzeEnd = Color(0xFF5E4A30);
+  static const schoolBronzeSolid = Color(0xFF6E5432);
+  static const schoolRoleInk = Color(0xFF6B4A2B);
+  static const schoolRoleSoft = Color(0xFFF6F0E4);
+
+  /// L'ombre de l'onglet actif d'une bascule.
+  static const calendarTabsShadow = Color(0xCCB85C2C);
+
+  // Agenda & Horaires v2 : le bandeau commun aux trois écrans.
+  static const agendaHeroGlow = Color(0x6BB85C2B);
+  static const agendaHeroGlowEnd = Color(0x00B85C2B);
+  static const agendaHeroRule = Color(0x24FAFAF7);
+  static const agendaHeroTile = Color(0x14FFFFFF);
+  static const agendaHeroLead = Color(0x24FFFFFF);
+  static const agendaHeroLeadBorder = Color(0x8CD9A14A);
+  static const agendaHeroTrack = Color(0x29FFFFFF);
+  static const agendaHeroGold = Color(0xFFF0C067);
+  static const agendaHeroRing = Color(0xFFE9C685);
+  static const agendaHeroOk = Color(0xFF8FE0A6);
+  static const agendaHeroRingDone = Color(0xFF6FD08C);
+  static const agendaHeroDanger = Color(0xFFFFB4A2);
+  static const agendaRail = Color(0xFFEDF1F4);
+  static const agendaSegmentCount = Color(0xFFDDE4EA);
+
+  // Calendrier d'une année v2.
+  static const agdYearTrackMark = Color(0xD9FAFAF7);
+
+  // Agenda ▸ Calendriers scolaires v2.
+  static const agdCalMedallion = Color(0xFFF9E8E1);
+  static const agdCalMedallionBorder = Color(0x40B85C2C);
+  static const agdCalRule = Color(0x80B85C2C);
+  static const agdCalRuleEnd = Color(0x00B85C2C);
+  static const agdCalRail = Color(0xFFD5DCE2);
+  static const agdCalTodayHalo = Color(0x40D9A24E);
+  static const agdCalCount = Color(0xFFEAF0F5);
+  static const agdCalSectionRule = Color(0xFFE3E8EC);
+  static const agdCalSectionRuleEnd = Color(0x00E3E8EC);
+  static const agdCalFact = Color(0xFFF8F9FB);
+  static const agdCalStepOff = Color(0xFFE6EAF1);
+  static const agdCalOfflineBorder = Color(0xFFE8D9B0);
+
+  // Emploi du temps v2 (agdTt).
+  static const agdTtDotSelected = Color(0xFFF1D6C6);
+  static const agdTtConflictSurface = Color(0xFFFBEAE7);
+  static const agdTtConflictStripe = Color(0xFFF8DFDA);
+  static const agdTtNoneDot = Color(0xFF8C98A2);
+
+  // Classes v2 ▸ Listes d'élèves : la couleur de chaque cycle, son fond et son
+  // encre (≥ 4,5:1 sur le fond), les chiffres du bandeau, les boutons fichier.
+  static const clsListMaternelle = Color(0xFF9D174D);
+  static const clsListMaternelleSoft = Color(0xFFFBEAF1);
+  static const clsListPrimaire = vertSavane;
+  static const clsListPrimaireSoft = Color(0xFFEDF5EF);
+  static const clsListCteb = Color(0xFF2E6E8E);
+  static const clsListCtebSoft = Color(0xFFEAF2F7);
+  static const clsListHumanites = Color(0xFFA9772E);
+  static const clsListHumanitesInk = Color(0xFF80571C);
+  static const clsListHumanitesSoft = Color(0xFFFBF4E4);
+  static const clsListGirlsOnBanner = Color(0xFFF4C4A8);
+  static const clsListBoysOnBanner = Color(0xFFA5CDE6);
+  static const clsListGirlsSoft = Color(0xFFFCEDE4);
+  static const clsListMatch = Color(0xFFFBE0AE);
+  static const clsListWaitingFill = Color(0xFFFFFBF2);
+  static const clsListWaitingSoft = Color(0xFFFBF1DF);
+  static const clsListWaitingInk = Color(0xFF8A5800);
+  static const clsListXlsxSoft = Color(0xFFE7F4EC);
+  static const clsListXlsxInk = Color(0xFF23653B);
+  static const clsListTrack = Color(0xFFE9EEF2);
+  static const clsListPaperTray = Color(0xFFDFE7EE);
+
+  // ── Classes v2 · tableau de bord ───────────────────────────────────────────
+
+  /// Un cycle = une couleur, de sa ligne au tableau : teinte et voile. Le
+  /// texte des humanités prend une encre plus sombre que leur teinte.
+  static const clsDashMaternelle = Color(0xFF9D164E);
+  static const clsDashMaternelleSoft = Color(0xFFFDEAF2);
+  static const clsDashPrimaire = vertSavane;
+  static const clsDashPrimaireSoft = Color(0xFFEDF5EE);
+  static const clsDashCteb = info;
+  static const clsDashCtebSoft = Color(0xFFE9F2F7);
+  static const clsDashHumanites = hrCategoryAdministrative;
+  static const clsDashHumanitesInk = Color(0xFF7D5518);
+  static const clsDashHumanitesSoft = Color(0xFFFBF4E4);
+
+  static const clsDashGirls = terreCuite;
+  static const clsDashBoys = bleuArdoise;
+  static const clsDashOthers = Color(0xFF8B97A0);
+  static const clsDashGirlsSoft = Color(0xFFFAEFE9);
+  static const clsDashBoysSoft = Color(0xFFEAF1F7);
+
+  /// Les chiffres des tuiles, sur le bandeau.
+  static const clsDashBannerGirls = Color(0xFFF3B9A2);
+  static const clsDashBannerBoys = Color(0xFFA9CFE9);
+  static const clsDashBannerFresh = Color(0xFF6FCF8D);
+  static const clsDashBannerLead = Color(0x24F3B9A2);
+  static const clsDashBannerLeadEdge = Color(0x99D9A24E);
+
+  /// Les encadrés de chiffres, le rail des choix, la piste d'une barre.
+  static const clsDashStat = Color(0xFFF8F9FB);
+  static const clsDashRail = Color(0xFFEEF2F5);
+  static const clsDashBadge = Color(0xFFDCE3E8);
+
+  // Cours v2
+  static const crsExam = Color(0xFF97283F);
+  static const crsExamSoft = Color(0xFFF8E8EC);
+  static const crsTodoSoft = Color(0xFFFBE8C4);
+  static const crsNeutralSoft = Color(0xFFF0EEE9);
+  static const crsDoneSoft = Color(0xFFE5F0E7);
+  static const crsLowSoft = Color(0xFFFBEAE7);
+  static const crsStat = Color(0xFFF2F6F9);
+  static const crsDesk = Color(0xFFE6E1DA);
+  static const crsNoticeFrom = Color(0xFFFDF1D9);
+  static const crsNoticeTo = Color(0xFFFFFBF3);
+  static const crsNoticeBorder = Color(0xFFEBCF97);
+
+  /// Mon journal : fait et en retard sur le bandeau sombre, voile bleu.
+  static const crsJnDoneOnDark = Color(0xFF9FD8B0);
+  static const crsJnLateOnDark = Color(0xFFF2AFA3);
+  static const crsJnGoldTrack = Color(0x330F3347);
+  static const crsJnSoft = Color(0xFFE6F1F7);
+  static const crsJnMeterRest = Color(0xFFE6E1D3);
+
+  /// L'encre secondaire posée sur l'or plein du bandeau.
+  static const crsOnGoldMuted = Color(0xCC0F3347);
+
+  // Orga pédagogique ▸ Programmes
+  static const opgBand = Color(0xFFFBF5EF);
+  static const opgLocked = Color(0xFFF1F4F3);
+  static const opgLockedBadge = Color(0xFFE2E5E4);
+  static const opgOnBannerTrack = Color(0x38FAFAF7);
 }

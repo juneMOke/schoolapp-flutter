@@ -15,7 +15,7 @@ import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 import '../bloc/fake_cotes_repository.dart';
 
-/// À 620, les notes ne tiennent pas : elles défilent de côté.
+/// Texte agrandi, à 620, les notes ne tiennent pas : elles défilent de côté.
 const _scrolls = Size(620, 900);
 
 /// L'en-tête collant et ce qui le suit : la page qui défile, les notes qui
@@ -28,6 +28,7 @@ void main() {
     WidgetTester tester, {
     required Size size,
     Widget? above,
+    double textScale = 1,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -54,6 +55,12 @@ void main() {
           ],
           supportedLocales: AppLocalizations.supportedLocales,
           locale: const Locale('fr'),
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(
+              context,
+            ).copyWith(textScaler: TextScaler.linear(textScale)),
+            child: child!,
+          ),
           home: Scaffold(
             body: SingleChildScrollView(
               child: Column(
@@ -126,7 +133,7 @@ void main() {
   testWidgets('reste aligné sur les notes quand la grille s\'élargit', (
     tester,
   ) async {
-    await pump(tester, size: _scrolls);
+    await pump(tester, size: _scrolls, textScale: 1.3);
     final controller = notes(tester);
     controller.jumpTo(controller.position.maxScrollExtent);
     await tester.pump();
@@ -146,7 +153,7 @@ void main() {
 
   group('l\'en-tête des notes défile les notes', () {
     testWidgets('au glissé', (tester) async {
-      await pump(tester, size: _scrolls);
+      await pump(tester, size: _scrolls, textScale: 1.3);
       final controller = notes(tester);
 
       await tester.drag(
@@ -165,7 +172,7 @@ void main() {
     });
 
     testWidgets('à la molette avec Maj', (tester) async {
-      await pump(tester, size: _scrolls);
+      await pump(tester, size: _scrolls, textScale: 1.3);
       final controller = notes(tester);
       final pageBefore = page(tester).pixels;
 
@@ -185,7 +192,7 @@ void main() {
     testWidgets('la molette seule défile la page, pas les notes', (
       tester,
     ) async {
-      await pump(tester, size: const Size(620, 300));
+      await pump(tester, size: const Size(620, 480), textScale: 1.3);
       final controller = notes(tester);
 
       final pointer = TestPointer(1, PointerDeviceKind.mouse);

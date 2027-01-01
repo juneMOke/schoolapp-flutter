@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:school_app_flutter/features/expense/domain/entities/expense_recurrence.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_enums.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_staff_advance.dart';
 
@@ -28,6 +29,13 @@ class ExpenseDraft extends Equatable {
   /// sien — jamais saisi.
   final String? recordedByName;
 
+  /// La case « se répète ».
+  final ExpenseRecurrenceFrequency? recurrenceFrequency;
+
+  /// L'échéance que cette dépense prépare, et sa série.
+  final String? recurrenceId;
+  final DateTime? recurrenceDueDate;
+
   const ExpenseDraft({
     this.id,
     required this.typeId,
@@ -40,6 +48,9 @@ class ExpenseDraft extends Equatable {
     this.staffAdvance,
     this.fundingSource = ExpenseFundingSource.cash,
     this.recordedByName,
+    this.recurrenceFrequency,
+    this.recurrenceId,
+    this.recurrenceDueDate,
   });
 
   bool get isCreation => id == null;
@@ -57,5 +68,8 @@ class ExpenseDraft extends Equatable {
     staffAdvance,
     fundingSource,
     recordedByName,
+    recurrenceFrequency,
+    recurrenceId,
+    recurrenceDueDate,
   ];
 }

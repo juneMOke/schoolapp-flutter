@@ -204,10 +204,14 @@ class _FacturationCreatePaymentViewState
     super.initState();
     _rates = FacturationRateBoard(onChanged: _onChanged);
     _model = _modelOf(widget.intent.unpaidCharges);
+    final correction = widget.intent.correction;
+    // Le motif choisi dans la fiche du reçu (Finances v2), avant d'écouter
+    // la précision.
+    _correctionReason = correction?.initialReason;
+    _correctionDetail.text = correction?.initialReasonDetail ?? '';
     _payer.addListener(_onChanged);
     _correctionDetail.addListener(_onChanged);
     _loadKnownPayers();
-    final correction = widget.intent.correction;
     if (correction != null) {
       _prefillOrigin(correction);
       _payer.applyPayer(

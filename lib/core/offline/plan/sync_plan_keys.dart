@@ -97,6 +97,9 @@ abstract final class SyncPlanKeys {
   static const String classroomMembers = 'classroom.members';
   static const String classroomTransfers = 'classroom.transfers';
 
+  /// L'historique des répartitions (Classes v2), sous `classroom.read`.
+  static const String classroomMovements = 'classroom.movements';
+
   /// Le taux de guichet de l'école — **un BUNDLE, pas un keyset**.
   ///
   /// Rien à paginer, rien à reprendre : le client remplace en bloc, et la
@@ -158,12 +161,26 @@ abstract final class SyncPlanKeys {
   /// ⚠️ À déclarer au plan serveur sous cette clé : sans elle, le plan ne
   /// désigne jamais le flux.
   static const String academicsJournal = 'academics.journal';
+
+  /// Cours v2 : les programmes de l'enseignant (bundle ETag), ses
+  /// préparations, le contenu de ses leçons, et leur suivi cours par cours.
+  static const String academicsProgrammes = 'academics.programmes';
+  static const String academicsPreparations = 'academics.preparations';
+  static const String academicsLeconVersions = 'academics.lecon-versions';
+  static const String academicsLeconSuivis = 'academics.lecon-suivis';
+  static const String academicsJournalSuivi = 'academics.journal-suivi';
+  static const String academicsObjectifsAtteints =
+      'academics.objectifs-atteints';
   static const String editiqueDocuments = 'editique.documents';
 
   /// Les ventes de la caisse boutique (ADR-020). **Jamais entraînée** : aucun
   /// autre module ne lit ces ventes, et l'isolation stricte du module est
   /// précisément ce qu'une arête d'entraînement commencerait à défaire.
   static const String boutiqueSales = 'boutique.sales';
+
+  /// Le stock de la boutique, par produit et taille (Boutique v2, contrat
+  /// §3.4), sous `boutique.catalog.read`.
+  static const String boutiqueStockLevels = 'boutique.stock-levels';
 
   /// Le registre des dépenses de l'école, retraits compris. **Jamais
   /// entraîné** : aucun écran d'un autre module ne lit le registre. Il
@@ -192,6 +209,11 @@ abstract final class SyncPlanKeys {
   /// Les jours validés et les mois clos du Pointage (`hr.attendance.read`).
   static const String hrStaffAttendanceLocks = 'hr.staff-attendance-locks';
 
+  /// Les pièces jointes des justifications, sans octets
+  /// (`hr.attendance.read` ; la comptabilité ne les reçoit pas).
+  static const String hrStaffAttendanceDocuments =
+      'hr.staff-attendance-documents';
+
   /// La Paie (`hr.pay.read`), cinq flux **jamais entraînés** — un montant ne
   /// descend qu'à qui a le droit de le lire en propre : les paies (lignes
   /// figées comprises), les profils de paie, les résumés des mois clos du
@@ -207,6 +229,13 @@ abstract final class SyncPlanKeys {
   static const String hrPayrollArrearsPriorities =
       'hr.payroll-arrear-priorities';
 
+  /// Paie v2 (contrat §4, §5), sous `hr.pay.read` : les paiements, supprimés
+  /// compris, les arriérés créés à la main et leurs versements.
+  static const String hrPayrollPayments = 'hr.payroll-payments';
+  static const String hrPayrollManualArrears = 'hr.payroll-manual-arrears';
+  static const String hrPayrollManualArrearDisbursements =
+      'hr.payroll-manual-arrear-disbursements';
+
   /// La photo de chaque élève (empreinte, date de prise), accordée par
   /// `student.read`. Les octets ne descendent pas : ils se téléchargent à
   /// l'affichage ou au préchargement des vignettes.
@@ -219,6 +248,10 @@ abstract final class SyncPlanKeys {
   /// Les périodes de désactivation des élèves (ouvertes et fermées), accordées
   /// par `enrollment.read`.
   static const String enrollmentSuspensions = 'enrollment.suspensions';
+
+  /// Le journal du dossier d'un élève (Dossier v2, contrat §2.4), accordé
+  /// par `enrollment.read`. Clé à confirmer au catalogue du back.
+  static const String enrollmentDossierEvents = 'enrollment.dossier-events';
 
   /// Les clôtures de caisse de l'école, réouvertures comprises, accordées par
   /// `treasury.read` : une devise close aujourd'hui n'encaisse plus en espèces.
@@ -242,6 +275,10 @@ abstract final class SyncPlanKeys {
   /// Les promesses de paiement de l'année, annulées comprises, accordées par
   /// `finance.charge.read` (§ 2.2).
   static const String financePaymentPromises = 'finance.payment-promises';
+
+  /// Les remboursements à faire (Finances v2, §1.6), annulés compris,
+  /// accordés par `finance.charge.read`.
+  static const String financeRefundDues = 'finance.refund-dues';
 }
 
 /// `planKey` → les `PullHandler.resource` qu'elle couvre.
@@ -260,6 +297,7 @@ const Map<String, List<String>> kSyncPlanAliases = {
   SyncPlanKeys.classroomClassrooms: ['classrooms'],
   SyncPlanKeys.classroomMembers: ['classroom_members'],
   SyncPlanKeys.classroomTransfers: ['classroom_transfers'],
+  SyncPlanKeys.classroomMovements: ['classroom_movements'],
   SyncPlanKeys.financeExchangeRates: ['finance_exchange_rates'],
   SyncPlanKeys.financeStudentCharges: ['finance_student_charges'],
   SyncPlanKeys.financePayments: ['finance_payments'],
@@ -280,29 +318,44 @@ const Map<String, List<String>> kSyncPlanAliases = {
   SyncPlanKeys.academicsCotes: ['academics_cotes'],
   SyncPlanKeys.academicsChapitres: ['academics_chapitres'],
   SyncPlanKeys.academicsJournal: ['academics_journal'],
+  SyncPlanKeys.academicsJournalSuivi: ['academics_journal_suivi'],
+  SyncPlanKeys.academicsProgrammes: ['academics_programmes'],
+  SyncPlanKeys.academicsPreparations: ['academics_preparations'],
+  SyncPlanKeys.academicsLeconVersions: ['academics_lecon_versions'],
+  SyncPlanKeys.academicsLeconSuivis: ['academics_lecon_suivis'],
+  SyncPlanKeys.academicsObjectifsAtteints: ['academics_objectifs_atteints'],
   SyncPlanKeys.editiqueDocuments: ['editique_documents'],
   SyncPlanKeys.boutiqueSales: ['boutique_sales'],
+  SyncPlanKeys.boutiqueStockLevels: ['boutique_stock_levels'],
   SyncPlanKeys.expenseExpenses: ['expenses'],
   SyncPlanKeys.hrStaffMembers: ['staff_members'],
   SyncPlanKeys.hrStaffContracts: ['staff_contracts'],
   SyncPlanKeys.hrStaffDocuments: ['staff_documents'],
   SyncPlanKeys.hrStaffAttendance: ['staff_attendance'],
   SyncPlanKeys.hrStaffAttendanceLocks: ['staff_attendance_locks'],
+  SyncPlanKeys.hrStaffAttendanceDocuments: ['staff_attendance_documents'],
   SyncPlanKeys.hrPayrolls: ['payrolls'],
   SyncPlanKeys.hrStaffPayProfiles: ['staff_pay_profiles'],
   SyncPlanKeys.hrStaffAttendanceSummaries: ['staff_attendance_summaries'],
   SyncPlanKeys.hrSalaryAdvances: ['salary_advances'],
   SyncPlanKeys.hrPayrollDisbursements: ['payroll_disbursements'],
   SyncPlanKeys.hrPayrollArrearsPriorities: ['payroll_arrear_priorities'],
+  SyncPlanKeys.hrPayrollPayments: ['payroll_payments'],
+  SyncPlanKeys.hrPayrollManualArrears: ['payroll_manual_arrears'],
+  SyncPlanKeys.hrPayrollManualArrearDisbursements: [
+    'payroll_manual_arrear_disbursements',
+  ],
   SyncPlanKeys.studentPhotos: ['student_photos'],
   SyncPlanKeys.studentDocuments: ['student_documents'],
   SyncPlanKeys.enrollmentSuspensions: ['enrollment_suspensions'],
+  SyncPlanKeys.enrollmentDossierEvents: ['enrollment_dossier_events'],
   SyncPlanKeys.treasuryClosures: ['treasury_closures'],
   SyncPlanKeys.calendarFramework: ['calendar_framework'],
   SyncPlanKeys.calendarCalendars: ['calendar_calendars'],
   SyncPlanKeys.calendarEvents: ['calendar_events'],
   SyncPlanKeys.financeRecoveryMarks: ['recovery_marks'],
   SyncPlanKeys.financePaymentPromises: ['payment_promises'],
+  SyncPlanKeys.financeRefundDues: ['refund_dues'],
 };
 
 /// L'index inverse, construit une fois : `PullHandler.resource` → `planKey`.
@@ -377,12 +430,18 @@ Set<String> pullCompletionSubjectsOf(String resource) {
 /// | `academics_cotes` | `academics_cotes:<coursId>` |
 /// | `academics_chapitres` | `academics_chapitres:<coursId>` |
 /// | `academics_journal` | `academics_journal:<coursId>` |
+/// | `academics_lecon_suivis` | `academics_lecon_suivis:<coursId>` |
+/// | `academics_objectifs_atteints` | `academics_objectifs_atteints:<coursId>` |
+/// | `academics_programmes`, `academics_preparations`, `academics_lecon_versions`, `academics_journal_suivi` | `…@<uid>` |
 /// | `academics_grades_referential` | `academics_grades_referential@<uid>` |
 /// | `schedule_sessions` | `schedule_sessions@<uid>` |
 /// | `editique_documents` | `editique_documents@<schoolId>` |
 /// | `boutique_sales` | `boutique_sales@<schoolId>` |
+/// | `boutique_stock_levels` | `boutique_stock_levels@<schoolId>` |
 /// | `enrollment_reenrollment_cohort` | `…:<yearId>`, nue en repli |
 /// | `recovery_marks`, `payment_promises` | `…@<schoolId>@<yearId>` |
+/// | `refund_dues` | `refund_dues@<schoolId>` |
+/// | `classroom_movements` | `classroom_movements@<schoolId>:<yearId>` |
 ///
 /// D'où une liste explicite plutôt qu'une déduction depuis `mode`/`scope` : la
 /// déduction serait fausse sur les trois dernières lignes.
@@ -390,12 +449,20 @@ bool isCursorKeyPrefix(String resource) =>
     _kCursorKeyPrefixes.contains(resource);
 
 const Set<String> _kCursorKeyPrefixes = {
+  'classroom_movements',
+  'refund_dues',
   'academics_cours',
   'academics_evaluations',
   'academics_notes',
   'academics_cotes',
   'academics_chapitres',
   'academics_journal',
+  'academics_journal_suivi',
+  'academics_programmes',
+  'academics_preparations',
+  'academics_lecon_versions',
+  'academics_lecon_suivis',
+  'academics_objectifs_atteints',
   'academics_grades_referential',
   'schedule_sessions',
   'editique_documents',
@@ -403,15 +470,17 @@ const Set<String> _kCursorKeyPrefixes = {
   // ferait sinon reprendre le second établissement au point où le premier
   // s'était arrêté, et ses ventes ne descendraient jamais.
   'boutique_sales',
+  'boutique_stock_levels',
   // Même raison : le registre est cadré par l'école du jeton.
   'expenses',
   // Les trois flux du fichier du personnel, cadrés par l'école du jeton.
   'staff_members',
   'staff_contracts',
   'staff_documents',
-  // Les deux flux du Pointage, cadrés eux aussi par l'école du jeton.
+  // Les trois flux du Pointage, cadrés eux aussi par l'école du jeton.
   'staff_attendance',
   'staff_attendance_locks',
+  'staff_attendance_documents',
   // Les cinq flux de la Paie, cadrés par l'école du jeton.
   'payrolls',
   'staff_pay_profiles',
@@ -419,11 +488,15 @@ const Set<String> _kCursorKeyPrefixes = {
   'salary_advances',
   'payroll_disbursements',
   'payroll_arrear_priorities',
+  'payroll_payments',
+  'payroll_manual_arrears',
+  'payroll_manual_arrear_disbursements',
   'enrollment_reenrollment_cohort',
   // Cadré par l'école du jeton, comme les flux RH.
   'student_photos',
   'student_documents',
   'enrollment_suspensions',
+  'enrollment_dossier_events',
   // Les clôtures de caisse, cadrées par l'école du jeton.
   'treasury_closures',
   // Les grilles horaires, cadrées par l'école du jeton.

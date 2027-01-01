@@ -12,7 +12,14 @@ class CalendarLibrary {
   final List<SchoolCalendar> calendars;
   final List<NationalFramework> frameworks;
 
-  const CalendarLibrary({required this.calendars, required this.frameworks});
+  /// Le cadre ou les événements n'ont encore jamais fini de descendre.
+  final bool partial;
+
+  const CalendarLibrary({
+    required this.calendars,
+    required this.frameworks,
+    this.partial = false,
+  });
 
   NationalFramework? frameworkOf(String yearLabel) {
     for (final f in frameworks) {
@@ -32,6 +39,10 @@ class CalendarLibrary {
 /// 100 % lot de synchro, web compris (A18). Seuls créer, dupliquer et publier
 /// sont des appels en ligne.
 abstract class SchoolCalendarRepository {
+  /// Un signal à chaque fois que la base locale a pu changer sans geste de
+  /// l'écran : un envoi terminé (accepté, refusé, écrasé), une descente.
+  Stream<void> get changes;
+
   Future<CalendarLibrary> library();
 
   Future<List<SchoolEventRecord>> events(String calendarId);
@@ -67,21 +78,39 @@ abstract class SchoolCalendarRepository {
   /// Les événements qu'un autre appareil a écrasés, rendus une fois.
   Future<List<SchoolEventRecord>> takeSuperseded(String calendarId);
 
-  /// Tire les trois flux du calendrier.
-  Future<void> refresh();
+  /// Les ajouts refusés parce que leur brouillon a été supprimé ailleurs : ils
+  /// n'ont plus de calendrier où se montrer, la liste les montre donc.
+  Future<List<SchoolEventRecord>> orphanedRefusals();
+
+  /// Écarte ces ajouts refusés, à la demande de l'utilisateur.
+  Future<void> dismissOrphanedRefusals();
+
+  /// Tire les trois flux du calendrier ; rend pourquoi les calendriers ne sont
+  /// pas descendus, `null` s'ils sont à jour.
+  Future<Failure?> refresh();
 
   // ── En ligne ──
   Future<Either<Failure, List<({String yearLabel, FrameworkState framework})>>>
   creatableYears();
 
-  Future<Either<Failure, SchoolCalendar>> create(String yearLabel);
+  /// [id] : le même à chaque nouvel essai, pour qu'une réponse perdue ne crée
+  /// pas deux calendriers.
+  Future<Either<Failure, SchoolCalendar>> create(
+    String yearLabel, {
+    String? id,
+  });
 
   Future<Either<Failure, SchoolCalendar>> duplicate({
     required SchoolCalendar source,
     required List<CalendarNature> natures,
+    String? targetId,
   });
 
   Future<Either<Failure, SchoolCalendar>> publish(SchoolCalendar calendar);
+
+  /// Supprime un brouillon jamais publié, avec ses événements. Un brouillon
+  /// déjà supprimé est un succès (réponse perdue, autre appareil).
+  Future<Either<Failure, Unit>> deleteDraft(SchoolCalendar draft);
 
   /// Le document officiel du ministère joint au cadre de [yearLabel].
   Future<Either<Failure, PrintableDocument>> frameworkDocument(

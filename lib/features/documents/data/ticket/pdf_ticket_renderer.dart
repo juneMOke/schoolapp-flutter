@@ -439,7 +439,21 @@ abstract final class PdfTicketRenderer {
     // hauteur zéro. Le blanc de respiration du gabarit — celui qui sépare le
     // montant reçu de la répartition — n'existait donc pas sur le papier.
     if (line.text.isEmpty) return pw.SizedBox(height: style.fontSize);
-    return _text(line.text, line.bold ? boldStyle : style);
+    final runs = line.runs;
+    if (runs.length == 1) {
+      return _text(line.text, runs.single.bold ? boldStyle : style);
+    }
+    // Un champ : le libellé en maigre, la valeur en gras, même chasse.
+    return pw.RichText(
+      maxLines: 1,
+      overflow: pw.TextOverflow.clip,
+      text: pw.TextSpan(
+        children: [
+          for (final run in runs)
+            pw.TextSpan(text: run.text, style: run.bold ? boldStyle : style),
+        ],
+      ),
+    );
   }
 
   static pw.Widget _text(String line, pw.TextStyle style) => pw.Text(

@@ -99,6 +99,30 @@ abstract final class FinanceErrorCodes {
   /// pivot qu'il n'aurait pas dû : aucune attente ne lève cela.
   static const String unknownTenderPivot = 'UNKNOWN_TENDER_PIVOT';
 
+  // ── Guichet v2 (contrat Finances v2 §2.2, §2.5, avenants A1-A5) ─────────
+  //
+  // Tous TERMINAUX, comme tout 422 d'un versement : le POST est idempotent,
+  // un refus dit que le serveur n'a rien encaissé, et le rejeu donnerait le
+  // même. `CounterReconciliation` rend le même verdict avant l'écriture pour
+  // qu'ils n'arrivent jamais jusqu'ici.
+
+  /// Un arrondi déclaré au-delà de 250 FC, ou sur une ligne qui ne convertit
+  /// pas en francs.
+  static const String tenderRoundingOutOfRange = 'TENDER_ROUNDING_OUT_OF_RANGE';
+
+  /// Un rendu ailleurs qu'en francs, ou sans ligne convertie en francs.
+  static const String changeGivenNotAllowed = 'CHANGE_GIVEN_NOT_ALLOWED';
+
+  /// Un mobile money converti, arrondi ou avec rendu.
+  static const String mobileMoneyConversionNotAllowed =
+      'MOBILE_MONEY_CONVERSION_NOT_ALLOWED';
+
+  /// Un mobile money sans référence de l'opérateur. Opposé aussi aux
+  /// versements déjà en file d'une tablette v1 (avenant A5) : le versement
+  /// reste alors en `SYNC_ERROR`, définitivement.
+  static const String mobileMoneyReferenceRequired =
+      'MOBILE_MONEY_REFERENCE_REQUIRED';
+
   /// L'agrégat a été **supprimé côté serveur** : le recréer défairait une purge
   /// que quelqu'un a instruite.
   ///
@@ -124,5 +148,17 @@ abstract final class FinanceErrorCodes {
       detailCode == chargeCurrencyMismatch ||
       detailCode == ambiguousFeeCode ||
       detailCode == tenderSumMismatch ||
-      detailCode == unknownTenderPivot;
+      detailCode == unknownTenderPivot ||
+      detailCode == tenderRoundingOutOfRange ||
+      detailCode == changeGivenNotAllowed ||
+      detailCode == mobileMoneyConversionNotAllowed ||
+      detailCode == mobileMoneyReferenceRequired;
+
+  static final _leadingCode = RegExp(r'^[A-Z][A-Z0-9_]+(?=$| — )');
+
+  /// Le code machine en tête d'une raison d'échec d'outbox
+  /// (`« TENDER_SUM_MISMATCH — le perçu converti… »`, cf. le `_reasonOf` du
+  /// handler), `null` si la raison n'en porte pas.
+  static String? codeOf(String? reason) =>
+      reason == null ? null : _leadingCode.firstMatch(reason.trim())?.group(0);
 }

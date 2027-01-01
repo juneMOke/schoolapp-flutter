@@ -57,6 +57,22 @@ void main() {
 
   tearDown(() => db.close());
 
+  test('la taille de chaque fil, dans une seule école', () async {
+    await seedExpense('e-2');
+    await dao.append(message('m-1', createdAt: clock));
+    await dao.append(message('m-2', createdAt: clock));
+    await dao.append(message('m-3', createdAt: clock, expenseId: 'e-2'));
+    await db.insert('expense_messages', {
+      'id': 'm-ailleurs',
+      'school_id': 'school-2',
+      'expense_id': 'e-1',
+      'body': 'chez le voisin',
+      'created_at': clock,
+    });
+
+    expect(await dao.countsForSchool('school-1'), {'e-1': 2, 'e-2': 1});
+  });
+
   group('threadFor', () {
     test('le fil se lit du plus ancien au plus récent', () async {
       await dao.append(

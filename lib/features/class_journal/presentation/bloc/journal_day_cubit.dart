@@ -16,7 +16,7 @@ import 'package:school_app_flutter/features/school_calendar/domain/entities/cale
 class JournalDayCubit extends Cubit<JournalDayState> {
   final JournalDayLoader _load;
   final JournalChangeSource? _source;
-  final Future<CalendarElement?> Function(DateTime day)? _closedDayOf;
+  final Future<List<CalendarElement>> Function(DateTime day)? _closedDayOf;
   AcademicYear? _year;
   void Function()? _unwatch;
   Timer? _midnight;
@@ -27,7 +27,7 @@ class JournalDayCubit extends Cubit<JournalDayState> {
     required JournalDayLoader load,
     JournalChangeSource? source,
     DateTime? initialDate,
-    Future<CalendarElement?> Function(DateTime day)? closedDayOf,
+    Future<List<CalendarElement>> Function(DateTime day)? closedDayOf,
   }) : _load = load,
        _source = source,
        _closedDayOf = closedDayOf,
@@ -35,8 +35,9 @@ class JournalDayCubit extends Cubit<JournalDayState> {
          JournalDayIdle(date: initialDate ?? load.today(), today: load.today()),
        );
 
-  /// Ouvre le journal, une fois l'année scolaire connue.
-  Future<void> start(AcademicYear year) async {
+  /// Ouvre le journal, une fois l'année scolaire connue ; [on] : le jour
+  /// demandé par l'adresse.
+  Future<void> start(AcademicYear year, {DateTime? on}) async {
     _year = year;
     final source = _source;
     if (source != null) {
@@ -44,7 +45,7 @@ class JournalDayCubit extends Cubit<JournalDayState> {
       unawaited(source.pull());
     }
     _armMidnight();
-    await show(state.date);
+    await show(on == null ? state.date : JournalCalendar.civilDay(on));
   }
 
   /// Au passage de minuit à l'heure de l'école, la page se relit : « hier »
@@ -120,11 +121,11 @@ class JournalDayCubit extends Cubit<JournalDayState> {
   }
 
   /// Le calendrier n'est qu'un avis : son échec ne coûte pas la page.
-  Future<CalendarElement?> _closedBy(DateTime date) async {
+  Future<List<CalendarElement>> _closedBy(DateTime date) async {
     try {
-      return await _closedDayOf?.call(date);
+      return await _closedDayOf?.call(date) ?? const [];
     } catch (_) {
-      return null;
+      return const [];
     }
   }
 

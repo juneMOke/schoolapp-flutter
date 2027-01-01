@@ -38,6 +38,9 @@ class EnrollmentLocalListState extends Equatable {
   /// Dossiers incomplets du résultat (bascule des désactivés respectée).
   final int incompleteCount;
 
+  /// Brouillons de l'appareil, tous filtres confondus.
+  final int draftCount;
+
   /// Barre « Par classe » du filtre Dossier courant.
   final List<ClassroomCount> classroomCounts;
 
@@ -65,6 +68,7 @@ class EnrollmentLocalListState extends Equatable {
     this.classroomFilter,
     this.arrearsFilter = ArrearsFilter.all,
     this.incompleteCount = 0,
+    this.draftCount = 0,
     this.classroomCounts = const <ClassroomCount>[],
   });
 
@@ -85,6 +89,7 @@ class EnrollmentLocalListState extends Equatable {
       classroomFilter = null,
       arrearsFilter = ArrearsFilter.all,
       incompleteCount = 0,
+      draftCount = 0,
       classroomCounts = const <ClassroomCount>[];
 
   EnrollmentLocalListState copyWith({
@@ -104,6 +109,7 @@ class EnrollmentLocalListState extends Equatable {
     Object? classroomFilter = _undefined,
     ArrearsFilter? arrearsFilter,
     int? incompleteCount,
+    int? draftCount,
     List<ClassroomCount>? classroomCounts,
   }) {
     return EnrollmentLocalListState(
@@ -134,6 +140,7 @@ class EnrollmentLocalListState extends Equatable {
           : classroomFilter as String?,
       arrearsFilter: arrearsFilter ?? this.arrearsFilter,
       incompleteCount: incompleteCount ?? this.incompleteCount,
+      draftCount: draftCount ?? this.draftCount,
       classroomCounts: classroomCounts ?? this.classroomCounts,
     );
   }
@@ -156,6 +163,7 @@ class EnrollmentLocalListState extends Equatable {
     classroomFilter,
     arrearsFilter,
     incompleteCount,
+    draftCount,
     classroomCounts,
   ];
 }

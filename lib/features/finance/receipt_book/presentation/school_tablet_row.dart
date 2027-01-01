@@ -4,7 +4,8 @@ import 'package:school_app_flutter/core/constants/app_breakpoints.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
+import 'package:school_app_flutter/core/components/documents/reader/reader_button.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/features/finance/receipt_book/domain/school_tablet.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
@@ -41,7 +42,7 @@ class SchoolTabletRow extends StatelessWidget {
             Text(
               l10n.schoolTabletName(tablet.code, tablet.label),
               style: AppTypography.titleSmall.copyWith(
-                color: AppColors.textPrimary,
+                color: AppColors.financeInk,
               ),
             ),
             if (isOwn)
@@ -78,12 +79,13 @@ class SchoolTabletRow extends StatelessWidget {
     );
     final action = onRevoke == null && !revoking
         ? null
-        : EteeloButton.danger(
+        : ReaderButton(
             label: l10n.schoolTabletRevokeAction,
             icon: Icons.block_rounded,
+            tone: ReaderButtonTone.dangerOutline,
+            height: AppDimensions.finReceiptSmallButton,
             onPressed: revoking ? null : onRevoke,
-            isLoading: revoking,
-            fullWidth: false,
+            busy: revoking,
           );
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),

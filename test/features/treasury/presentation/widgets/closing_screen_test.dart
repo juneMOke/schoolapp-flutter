@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/cash_closure.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/cash_movement.dart';
 import 'package:school_app_flutter/features/treasury/domain/entities/treasury_currency.dart';
@@ -15,6 +16,7 @@ import 'package:school_app_flutter/features/treasury/domain/repositories/treasur
 import 'package:school_app_flutter/features/treasury/domain/services/cash_pending_probe.dart';
 import 'package:school_app_flutter/features/treasury/presentation/bloc/cash_closing_cubit.dart';
 import 'package:school_app_flutter/features/treasury/presentation/helpers/treasury_format.dart';
+import 'package:school_app_flutter/features/treasury/presentation/helpers/treasury_tones.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/closing/closing_screen.dart';
 import 'package:school_app_flutter/features/treasury/presentation/widgets/closing/day_card.dart';
 
@@ -39,12 +41,27 @@ final _promoterClosure = CashClosure(
   gapInCents: 0,
 );
 
+final _teamClosure = CashClosure(
+  id: 'clo-usd',
+  registerId: 'reg-usd',
+  currency: TreasuryCurrency.usd,
+  cashDay: demoDay,
+  closedAt: DateTime.utc(2026, 10, 22, 16, 45),
+  closedByName: 'Lukusa Grâce',
+  closedByRole: 'SUPER_ADMIN',
+  matches: true,
+  expectedInCents: 481900,
+  declaredInCents: 481900,
+  gapInCents: 0,
+);
+
 Future<void> _pump(
   WidgetTester tester,
   TreasuryDay day, {
   bool online = true,
   int pendingUsd = 0,
   bool canClose = true,
+  void Function(CashDaySummary summary)? onClose,
   bool canReopen = false,
   bool canAnswer = false,
   List<CashMovement> movements = const [],
@@ -76,14 +93,20 @@ Future<void> _pump(
   );
   await tester.pumpWidget(
     treasuryHost(
-      BlocProvider(
-        create: (_) => CashClosingCubit(repo, probe, initialDate: day.date),
+      MultiBlocProvider(
+        providers: [
+          BlocProvider(
+            create: (_) => CashClosingCubit(repo, probe, initialDate: day.date),
+          ),
+          BlocProvider(create: (_) => loadedOverviewCubit()),
+        ],
         child: ClosingScreen(
           online: online,
           callbacks: ClosingCallbacks(
-            close: canClose ? (_) {} : null,
+            close: canClose ? onClose ?? (_) {} : null,
             reopen: canReopen ? (_) {} : null,
             answer: canAnswer ? (_, _) async {} : null,
+            openReport: (_) {},
           ),
         ),
       ),
@@ -114,6 +137,44 @@ void main() {
     );
     expect(find.text('Clôture de caisse'), findsOneWidget);
     expect(find.text('Jeudi 22 octobre 2026'), findsOneWidget);
+  });
+
+  testWidgets('sans caisse, aucune date à parcourir', (tester) async {
+    setTestWindow(tester, const Size(1280, 1400));
+    await _pump(tester, treasuryDay(const []));
+    expect(find.text('Aucune caisse'), findsOneWidget);
+    expect(find.text('Jeudi 22 octobre 2026'), findsNothing);
+  });
+
+  testWidgets('tablette debout : la frise sur une ligne, la date et son choix '
+      'sur la même', (tester) async {
+    setTestWindow(tester, const Size(700, 1400));
+    await _pump(tester, treasuryDay([usdDay(), cdfDay()]));
+    double middle(Finder text) => tester.getCenter(text).dy;
+    expect(
+      middle(find.textContaining('Rapport du jour').first),
+      closeTo(middle(find.text('Ce soir')), 6),
+    );
+    expect(
+      middle(find.text('22/10/2026').last),
+      closeTo(middle(find.text('Jeudi 22 octobre 2026')), 16),
+    );
+  });
+
+  testWidgets('journée clôturée : la pastille du rapport est pleine', (
+    tester,
+  ) async {
+    setTestWindow(tester, const Size(1280, 1400));
+    await _pump(
+      tester,
+      treasuryDay([
+        usdDay(closure: _promoterClosure),
+        cdfDay(closure: closedWithGap),
+      ]),
+    );
+    final label = tester.widget<Text>(find.text('Rapport du jour'));
+    final ink = (label.textSpan! as TextSpan).style?.color;
+    expect(ink, AppColors.textPrimary);
   });
 
   testWidgets('F5 relit la journée affichée', (tester) async {
@@ -214,7 +275,7 @@ void main() {
       setTestWindow(tester, const Size(1280, 1400));
       await _pump(tester, treasuryDay([cdfDay(closure: closedWithGap)]));
       expect(
-        find.textContaining('Écart de clôture -5 000 FC · manquant'),
+        find.textContaining('Écart de clôture −5 000 FC · manquant'),
         findsOneWidget,
       );
       expect(find.text('« Erreur de rendu de monnaie »'), findsOneWidget);
@@ -268,6 +329,18 @@ void main() {
     await _pump(tester, treasuryDay([usdDay()]), canClose: false);
     expect(find.textContaining('Consultation seule'), findsOneWidget);
     expect(find.text('Clôturer la caisse'), findsNothing);
+  });
+
+  testWidgets('clôturée par l équipe ETEELO : jamais « (promoteur) »', (
+    tester,
+  ) async {
+    setTestWindow(tester, const Size(1280, 1400));
+    await _pump(tester, treasuryDay([usdDay(closure: _teamClosure)]));
+    expect(
+      find.textContaining('par Lukusa Grâce (équipe ETEELO)'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('(promoteur)'), findsNothing);
   });
 
   testWidgets('clôturée par le promoteur : dit « (promoteur) » et offre la '
@@ -367,8 +440,16 @@ void main() {
   ) async {
     setTestWindow(tester, const Size(1280, 1400));
     await _pump(tester, treasuryDay([usdDay()]));
-    final opening = tester.getTopLeft(find.text('OUVERTURE'));
-    final outflows = tester.getTopLeft(find.text('SORTIES'));
+    final opening = tester.getTopLeft(
+      find
+          .ancestor(of: find.text('OUVERTURE'), matching: find.byType(Material))
+          .first,
+    );
+    final outflows = tester.getTopLeft(
+      find
+          .ancestor(of: find.text('SORTIES'), matching: find.byType(Material))
+          .first,
+    );
     expect(outflows.dy, opening.dy);
   });
 
@@ -377,7 +458,9 @@ void main() {
     _,
   ) async {
     await _pump(tester, treasuryDay([usdDay(), cdfDay()]));
-    await tester.tap(find.textContaining(RegExp('^(Hebdomadaire|Semaine)\$')));
+    final week = find.textContaining(RegExp('^(Hebdomadaire|Semaine)\$'));
+    await tester.ensureVisible(week);
+    await tester.tap(week);
     await tester.pumpAndSettle();
     expect(find.text('Jour par jour'), findsOneWidget);
   });
@@ -407,20 +490,6 @@ void main() {
     expect(find.text('« Erreur de rendu de monnaie »'), findsOneWidget);
   });
 
-  testWidgets('écran large : la journée touchée s ouvre à côté de la '
-      'semaine', (tester) async {
-    setTestWindow(tester, const Size(1280, 1400));
-    await _pump(tester, treasuryDay([usdDay(), cdfDay()]));
-    await tester.tap(find.text('Hebdomadaire'));
-    await tester.pumpAndSettle();
-    expect(find.text('Jeudi 22 octobre 2026'), findsOneWidget);
-    await tester.tap(find.text('Mer. 21 oct.'));
-    await tester.pumpAndSettle();
-    expect(find.text('Jour par jour'), findsOneWidget);
-    expect(find.text('Mercredi 21 octobre 2026'), findsOneWidget);
-    expect(find.byType(DayCard), findsNWidgets(2));
-  });
-
   testWidgets('toucher une journée de la semaine la rouvre en Journalier', (
     tester,
   ) async {
@@ -428,7 +497,7 @@ void main() {
     await _pump(tester, treasuryDay([usdDay(), cdfDay()]));
     await tester.tap(find.text('Hebdomadaire'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Mer. 21 oct.'));
+    await tester.tap(find.text('Mercredi 21 oct.'));
     await tester.pumpAndSettle();
     expect(find.text('Jour par jour'), findsNothing);
     expect(find.text('Mercredi 21 octobre 2026'), findsOneWidget);
@@ -440,7 +509,7 @@ void main() {
     await _pump(tester, treasuryDay([usdDay(), cdfDay()]));
     await tester.tap(find.text('Hebdomadaire'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Mer. 21 oct.'));
+    await tester.tap(find.text('Mercredi 21 oct.'));
     await tester.pumpAndSettle();
     expect(find.text('Jour par jour'), findsNothing);
 
@@ -473,19 +542,111 @@ void main() {
     expect(find.text('PDF'), findsOneWidget);
   });
 
-  testWidgets(
-    'un jour passé non clôturé ne promet pas un rapport qui ne viendra pas',
-    (tester) async {
-      setTestWindow(tester, const Size(1280, 1600));
-      final past = DateTime(2026, 10, 21);
-      await _pump(tester, treasuryDay([usdDay()], date: past));
-      expect(
-        find.text('Disponible après la clôture de la dernière caisse.'),
-        findsNothing,
-      );
-      expect(find.textContaining('Journée non clôturée'), findsOneWidget);
-    },
-  );
+  testWidgets('un jour passé non clôturé : dit pourquoi, et son rapport '
+      's ouvre en provisoire', (tester) async {
+    setTestWindow(tester, const Size(1280, 2000));
+    final past = DateTime(2026, 10, 21);
+    await _pump(tester, treasuryDay([usdDay()], date: past));
+    expect(
+      find.text('Disponible après la clôture de la dernière caisse.'),
+      findsNothing,
+    );
+    expect(find.text('Journée non clôturée'), findsOneWidget);
+    expect(
+      find.textContaining('Pas de clôture rétroactive', findRichText: true),
+      findsOneWidget,
+    );
+    expect(find.text('Provisoire · non clôturé'), findsOneWidget);
+    expect(find.text('PDF'), findsOneWidget);
+  });
+
+  testWidgets('la frise « Ce soir » : une pastille par caisse, puis le '
+      'rapport, qui attend', (tester) async {
+    setTestWindow(tester, const Size(1280, 2000));
+    final closed = <String>[];
+    await _pump(
+      tester,
+      treasuryDay([usdDay(), cdfDay(closure: closedWithGap)]),
+      onClose: (summary) => closed.add(summary.register.id),
+    );
+    expect(find.text('Ce soir'), findsOneWidget);
+    expect(find.textContaining('Caisse CDF · 17:45'), findsOneWidget);
+    expect(
+      find.text('Rapport du jour · après la dernière clôture'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Caisse USD · clôturer'));
+    expect(closed, ['reg-usd']);
+  });
+
+  testWidgets('la frise ne clôture pas sans réseau', (tester) async {
+    setTestWindow(tester, const Size(1280, 2000));
+    await _pump(tester, treasuryDay([usdDay()]), online: false);
+    expect(find.text('Caisse USD · ouverte'), findsOneWidget);
+    expect(find.text('Caisse USD · clôturer'), findsNothing);
+  });
+
+  testWidgets('la frise se retire en semaine', (tester) async {
+    setTestWindow(tester, const Size(1280, 2000));
+    await _pump(tester, treasuryDay([usdDay()]));
+    await tester.tap(find.text('Hebdomadaire'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ce soir'), findsNothing);
+  });
+
+  testWidgets('« Voir et confirmer » ouvre la liste où la ligne attend', (
+    tester,
+  ) async {
+    setTestWindow(tester, const Size(1280, 2000));
+    await _pump(
+      tester,
+      treasuryDay([usdDay(pendingAfterClosureCount: 1)]),
+      canAnswer: true,
+      movements: [afterClosurePayment],
+    );
+    await tester.tap(find.text('Voir et confirmer'));
+    await tester.pumpAndSettle();
+    expect(find.text('Déjà en caisse hier'), findsOneWidget);
+  });
+
+  testWidgets('un reçu annulé reste dans les entrées, avec son motif', (
+    tester,
+  ) async {
+    setTestWindow(tester, const Size(1280, 2000));
+    await _pump(
+      tester,
+      treasuryDay([usdDay()]),
+      movements: [
+        CashMovement(
+          id: 'mv-c',
+          registerId: 'reg-usd',
+          currency: TreasuryCurrency.usd,
+          cashDay: demoDay,
+          businessDay: demoDay,
+          occurredAt: DateTime.utc(2026, 10, 22, 9),
+          direction: MovementDirection.inflow,
+          amountInCents: 2000,
+          source: MovementSource.fees,
+          nature: MovementNature.entry,
+          label: 'Frais de scolarité — Kabongo Mwamba · 6e A',
+          cancellation: const ReceiptCancellation(
+            reason: 'Paiement remboursé au parent',
+            cashReturned: false,
+          ),
+        ),
+      ],
+    );
+    await tester.tap(find.text('Voir le détail').first);
+    await tester.pumpAndSettle();
+    expect(
+      find.text(
+        'Reçu annulé — Paiement remboursé au parent · argent non rendu',
+      ),
+      findsOneWidget,
+    );
+    final name = tester.widget<Text>(find.text('Kabongo Mwamba · 6e A'));
+    expect(name.style?.color, TreasuryTones.outflow.ink);
+  });
 }
 
 bool _closeButtonEnabled(WidgetTester tester) {

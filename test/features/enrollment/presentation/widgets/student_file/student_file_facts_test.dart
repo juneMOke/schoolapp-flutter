@@ -48,7 +48,7 @@ ParentSummary _parent(String id, {String? phone, bool primary = false}) =>
 
 void main() {
   test('nom complet : Nom · Post-nom · Prénom (R33)', () {
-    expect(StudentFileFacts.fullName(_student()), 'ILUNGA KASONGO JOSUÉ');
+    expect(StudentFileFacts.fullName(_student()), 'ILUNGA KASONGO Josué');
   });
 
   test('initiales Nom + Prénom, « IJ » ; sans prénom, le post-nom (V15)', () {

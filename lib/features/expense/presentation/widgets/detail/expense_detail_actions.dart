@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/widgets/common/expense_pill_button.dart';
 import 'package:school_app_flutter/core/auth/module_access_registry.dart';
 import 'package:school_app_flutter/core/constants/app_colors.dart';
 import 'package:school_app_flutter/core/constants/app_dimensions.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_enums.dart';
@@ -57,6 +57,9 @@ class ExpenseDetailActions extends StatelessWidget {
   /// duplique pas (B5).
   final bool isStaffAdvance;
 
+  /// Hors ligne, décider est désactivé, avec son pourquoi (v2).
+  final bool canDecide;
+
   const ExpenseDetailActions({
     super.key,
     required this.expense,
@@ -70,6 +73,7 @@ class ExpenseDetailActions extends StatelessWidget {
     this.voucherSeen = false,
     this.cancelAllowed = true,
     this.canRedeclare = false,
+    this.canDecide = true,
   });
 
   /// L'ordre du pied, de la reprise à la décision : ce que le demandeur peut
@@ -104,101 +108,101 @@ class ExpenseDetailActions extends StatelessWidget {
       accountId: accountId,
     );
     final declaration = expense.isDeclaration;
-    return Padding(
-      padding: const EdgeInsets.all(AppDimensions.spacingM),
-      child: Wrap(
-        alignment: WrapAlignment.end,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        spacing: AppDimensions.spacingS,
-        runSpacing: AppDimensions.spacingS,
-        children: [
-          // Supprimer : à gauche, en rouge, et seulement depuis la fiche — la
-          // fiche est déjà un pas délibéré. Le mot nomme le RETRAIT DU
-          // REGISTRE ; la reprise par son demandeur s'appelle « Retirer »
-          // (F25).
-          // Une déclaration ne se supprime pas : l'argent est sorti. Elle
-          // s'annule (sous la garde de la clôture) ou se redéclare.
-          if (allowShortcuts && !declaration)
+    return Wrap(
+      alignment: WrapAlignment.end,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: AppDimensions.spacingS,
+      children: [
+        // Supprimer : à gauche, en rouge, et seulement depuis la fiche — la
+        // fiche est déjà un pas délibéré. Le mot nomme le RETRAIT DU
+        // REGISTRE ; la reprise par son demandeur s'appelle « Retirer »
+        // (F25).
+        // Une déclaration ne se supprime pas : l'argent est sorti. Elle
+        // s'annule (sous la garde de la clôture) ou se redéclare. Une
+        // demande payée non plus, quelle que soit la source des fonds.
+        if (allowShortcuts && !declaration && !expense.isPaid)
+          PermissionGate.access(
+            // Jamais entrée au serveur, elle ne se retire que d'ici : son
+            // auteur l'abandonne sans le droit de supprimer.
+            expense.isNeverAccepted && expense.isRequestedBy(accountId)
+                ? kExpenseWriteAccess
+                : kExpenseWithdrawAccess,
+            child: TextButton.icon(
+              onPressed: () => onShortcut(ExpenseDetailChoice.withdraw),
+              style: TextButton.styleFrom(foregroundColor: AppColors.error),
+              icon: const Icon(Icons.delete_outline),
+              label: Text(l10n.expenseActionDelete),
+            ),
+          ),
+        if (allowShortcuts && canRedeclare && expense.isDeclarationToRegularize)
+          PermissionGate.access(
+            kExpenseDeclareAccess,
+            child: ExpensePillButton.dialog(
+              primary: true,
+              label: l10n.expenseActionRedeclare,
+              icon: Icons.receipt_long_outlined,
+              onPressed: () => onShortcut(ExpenseDetailChoice.redeclare),
+            ),
+          ),
+        // Une déclaration est payée : on n'y modifie rien — on la redéclare
+        // si elle a été refusée. Sa copie, elle, part en demande neuve.
+        if (allowShortcuts)
+          PermissionGate.access(
+            kExpenseWriteAccess,
+            child: Wrap(
+              spacing: AppDimensions.spacingS,
+              children: [
+                // Une avance au personnel ne se duplique pas : elle se
+                // dépose depuis la Paie, avec son bloc R.H. (B5).
+                // Refusée par le serveur, une déclaration se redéclare.
+                if (!isStaffAdvance && !expense.isDeclarationToRegularize)
+                  ExpensePillButton.dialog(
+                    label: l10n.expenseActionDuplicate,
+                    icon: Icons.copy_outlined,
+                    onPressed: () => onShortcut(ExpenseDetailChoice.duplicate),
+                  ),
+                // Modifier suit la même règle que les gestes du demandeur :
+                // tant que personne n'a décidé, et sur sa propre demande. Une
+                // dépense accordée dont on réécrirait le montant ne serait
+                // plus celle qui a été accordée.
+                if (!declaration &&
+                    expense.status == ExpenseStatus.pending &&
+                    expense.isRequestedBy(accountId))
+                  ExpensePillButton.dialog(
+                    label: l10n.expenseActionEdit,
+                    icon: Icons.edit_outlined,
+                    onPressed: () => onShortcut(ExpenseDetailChoice.edit),
+                  ),
+              ],
+            ),
+          ),
+        for (final gesture in _order)
+          if (offered.contains(gesture) &&
+              !(declaration &&
+                  gesture == ExpenseGesture.reopen &&
+                  !cancelAllowed))
             PermissionGate.access(
-              kExpenseWithdrawAccess,
-              child: TextButton.icon(
-                onPressed: () => onShortcut(ExpenseDetailChoice.withdraw),
-                style: TextButton.styleFrom(foregroundColor: AppColors.error),
-                icon: const Icon(Icons.delete_outline),
-                label: Text(l10n.expenseActionDelete),
+              expenseGestureAccess(gesture),
+              child: _GestureButton(
+                gesture: gesture,
+                declaration: declaration,
+                leading: _leading.contains(gesture),
+                // « Viser » attend la photo : désactivé, avec son pourquoi.
+                tooltip: !canDecide && gesture.decides
+                    ? l10n.depRegNeedsNetwork
+                    : gesture == ExpenseGesture.visa && !voucherSeen
+                    ? l10n.expenseVisaNeedsVoucher
+                    : null,
+                onPressed: switch (gesture) {
+                  _ when !canDecide && gesture.decides => null,
+                  ExpenseGesture.refuse => onRefuse,
+                  ExpenseGesture.flag => onFlag,
+                  ExpenseGesture.visa when !voucherSeen => null,
+                  _ => () => onGesture(gesture),
+                },
               ),
             ),
-          if (allowShortcuts &&
-              canRedeclare &&
-              expense.isDeclarationToRegularize)
-            PermissionGate.access(
-              kExpenseDeclareAccess,
-              child: EteeloButton.primary(
-                label: l10n.expenseActionRedeclare,
-                icon: Icons.receipt_long_outlined,
-                onPressed: () => onShortcut(ExpenseDetailChoice.redeclare),
-                fullWidth: false,
-              ),
-            ),
-          // Une déclaration est payée : ni dupliquée ni modifiée ici — on la
-          // redéclare si elle a été refusée.
-          if (allowShortcuts && !declaration)
-            PermissionGate.access(
-              kExpenseWriteAccess,
-              child: Wrap(
-                spacing: AppDimensions.spacingS,
-                runSpacing: AppDimensions.spacingS,
-                children: [
-                  // Une avance au personnel ne se duplique pas : elle se
-                  // dépose depuis la Paie, avec son bloc R.H. (B5).
-                  if (!isStaffAdvance)
-                    EteeloButton.secondary(
-                      label: l10n.expenseActionDuplicate,
-                      icon: Icons.copy_outlined,
-                      onPressed: () =>
-                          onShortcut(ExpenseDetailChoice.duplicate),
-                      fullWidth: false,
-                    ),
-                  // Modifier suit la même règle que les gestes du demandeur :
-                  // tant que personne n'a décidé, et sur sa propre demande. Une
-                  // dépense accordée dont on réécrirait le montant ne serait
-                  // plus celle qui a été accordée.
-                  if (expense.status == ExpenseStatus.pending &&
-                      expense.isRequestedBy(accountId))
-                    EteeloButton.secondary(
-                      label: l10n.expenseActionEdit,
-                      icon: Icons.edit_outlined,
-                      onPressed: () => onShortcut(ExpenseDetailChoice.edit),
-                      fullWidth: false,
-                    ),
-                ],
-              ),
-            ),
-          for (final gesture in _order)
-            if (offered.contains(gesture) &&
-                !(declaration &&
-                    gesture == ExpenseGesture.reopen &&
-                    !cancelAllowed))
-              PermissionGate.access(
-                expenseGestureAccess(gesture),
-                child: _GestureButton(
-                  gesture: gesture,
-                  declaration: declaration,
-                  leading: _leading.contains(gesture),
-                  // « Viser » attend la photo : désactivé, avec son pourquoi.
-                  tooltip: gesture == ExpenseGesture.visa && !voucherSeen
-                      ? l10n.expenseVisaNeedsVoucher
-                      : null,
-                  onPressed: switch (gesture) {
-                    ExpenseGesture.refuse => onRefuse,
-                    ExpenseGesture.flag => onFlag,
-                    ExpenseGesture.visa when !voucherSeen => null,
-                    _ => () => onGesture(gesture),
-                  },
-                ),
-              ),
-        ],
-      ),
+      ],
     );
   }
 }
@@ -225,22 +229,21 @@ class _GestureButton extends StatelessWidget {
     // L'icône du geste est celle de l'acte qu'il écrira au fil : le bouton et
     // la ligne qu'il produit se reconnaissent l'un l'autre.
     final icon = expenseActVisuals(gesture.act).icon;
-    // ⚠️ Refuser reste `secondary` et non `danger` : le socle n'a pas de
-    // variante rouge sortante, et deux boutons pleins côte à côte — Refuser
-    // et Approuver — se disputeraient l'accent. Le rouge arrive au panneau de
-    // motif, là où le refus se confirme.
+    // Refuser et signaler sont rouges, en contour : un seul bouton plein.
+    final adverse =
+        gesture == ExpenseGesture.refuse || gesture == ExpenseGesture.flag;
     final button = leading
-        ? EteeloButton.primary(
+        ? ExpensePillButton.dialog(
+            primary: true,
             label: label,
             icon: icon,
             onPressed: onPressed,
-            fullWidth: false,
           )
-        : EteeloButton.secondary(
+        : ExpensePillButton.dialog(
+            ink: adverse ? AppColors.error : null,
             label: label,
             icon: icon,
             onPressed: onPressed,
-            fullWidth: false,
           );
     final tooltip = this.tooltip;
     return tooltip == null ? button : Tooltip(message: tooltip, child: button);

@@ -117,6 +117,10 @@ class EteeloSelectField extends StatelessWidget {
       child: Material(
         type: MaterialType.transparency,
         child: InkWell(
+          // Le focus clavier est tenu par le champ (`EteeloSelectInput`) :
+          // sans ceci, Tab s'arrêtait une seconde fois ici, sans rien
+          // montrer.
+          canRequestFocus: false,
           onTap: onTap,
           borderRadius: AppRadius.brSm,
           hoverColor: AppColors.stateHover,
@@ -135,7 +139,11 @@ class EteeloSelectField extends StatelessWidget {
                                   : FormFieldTypography.value(context))
                               .copyWith(
                                 color: valueColor,
-                                fontWeight: isAlerting ? FontWeight.w600 : null,
+                                // Règle commune (recette 15/12) : la valeur
+                                // choisie en gras, le texte d'attente non.
+                                fontWeight: isAlerting || selectedLabel != null
+                                    ? FontWeight.w600
+                                    : null,
                               ),
                     ),
               ),

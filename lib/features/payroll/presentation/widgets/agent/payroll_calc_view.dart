@@ -21,10 +21,15 @@ class PayrollCalcView extends StatelessWidget {
   final PayrollPayslipContent content;
   final PayrollAgentMonth month;
 
+  /// Le versement, quand l'écran le lit dans les paiements ; sinon celui de la
+  /// ligne figée.
+  final Widget? payout;
+
   const PayrollCalcView({
     super.key,
     required this.content,
     required this.month,
+    this.payout,
   });
 
   @override
@@ -35,47 +40,76 @@ class PayrollCalcView extends StatelessWidget {
     final total = deductions.isEmpty ? null : deductions.last;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: AppSpacing.md,
       children: [
-        _Section(number: 1, title: l10n.payrollCalcGains),
-        for (final row in content.gains)
-          _CalcRow(
-            sign: '+',
-            label: row.label,
-            note: row.note,
-            value: row.value,
+        _Section(
+          number: 1,
+          title: l10n.payrollCalcGains,
+          ink: AppColors.gestureOk,
+          soft: AppColors.gestureOkSoft,
+          rows: [
+            for (final row in content.gains)
+              _CalcRow(
+                sign: '+',
+                label: row.label,
+                note: row.note,
+                value: row.value,
+              ),
+          ],
+          total: _CalcRow.total(
+            label: l10n.payrollCalcGross,
+            value: content.gross.value,
           ),
-        _CalcRow.total(
-          label: l10n.payrollCalcGross,
-          value: content.gross.value,
         ),
-        _Section(number: 2, title: l10n.payrollCalcDeductions),
-        for (final row in deductions.take(deductions.length - 1))
-          _CalcRow(
-            sign: '−',
-            label: row.label,
-            note: row.label == l10n.payrollPayslipAbsence
-                ? _absenceNote(context) ?? row.note
-                : row.note,
-            value: row.value,
-            ink: PayrollTone.alert.ink,
-          ),
-        if (total != null)
-          _CalcRow.total(
-            label: l10n.payrollCalcDeductionsTotal,
-            value: total.value,
-            ink: PayrollTone.alert.ink,
-          ),
-        _Section(number: 3, title: l10n.payrollCalcNet),
-        _CalcRow.total(
-          label: l10n.payrollCalcNetToPay,
-          value: content.net.value,
-          ink: AppColors.bleuProfond,
+        _Section(
+          number: 2,
+          title: l10n.payrollCalcDeductions,
+          ink: PayrollTone.alert.ink,
+          soft: AppColors.gestureDangerSoft,
+          rows: [
+            for (final row in deductions.take(deductions.length - 1))
+              _CalcRow(
+                sign: '−',
+                label: row.label,
+                note: row.label == l10n.payrollPayslipAbsence
+                    ? _absenceNote(context) ?? row.note
+                    : row.note,
+                value: row.value,
+                ink: PayrollTone.alert.ink,
+              ),
+          ],
+          total: total == null
+              ? null
+              : _CalcRow.total(
+                  label: l10n.payrollCalcDeductionsTotal,
+                  value: total.value,
+                  ink: PayrollTone.alert.ink,
+                ),
         ),
-        if (line.netInCents > 0) ...[
-          _Section(number: 4, title: l10n.payrollCalcPayout),
-          PayrollCalcPayout(month: month),
-        ],
-        const SizedBox(height: AppSpacing.lg),
+        _Section(
+          number: 3,
+          title: l10n.payrollCalcNet,
+          ink: AppColors.bleuArdoise,
+          soft: AppColors.gestureInfoSoft,
+          total: _CalcRow.total(
+            label: l10n.payrollCalcNetToPay,
+            value: content.net.value,
+            ink: AppColors.bleuProfond,
+          ),
+        ),
+        if (line.netInCents > 0)
+          _Section(
+            number: 4,
+            title: l10n.payrollCalcPayout,
+            ink: AppColors.gestureWarn,
+            soft: AppColors.gestureWarnSoft,
+            rows: [
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+                child: payout ?? PayrollCalcPayout(month: month),
+              ),
+            ],
+          ),
         Container(
           padding: const EdgeInsets.all(AppSpacing.md),
           decoration: const BoxDecoration(
@@ -108,33 +142,85 @@ class PayrollCalcView extends StatelessWidget {
   }
 }
 
-/// « 1 Gains » : le numéro en pastille, puis le titre.
+/// Une partie du calcul, liserée de sa couleur : « 1 Gains », ses lignes, puis
+/// son total sur fond teinté.
 class _Section extends StatelessWidget {
   final int number;
   final String title;
+  final Color ink;
+  final Color soft;
+  final List<Widget> rows;
+  final Widget? total;
 
-  const _Section({required this.number, required this.title});
+  const _Section({
+    required this.number,
+    required this.title,
+    required this.ink,
+    required this.soft,
+    this.rows = const [],
+    this.total,
+  });
+
+  static const _side = EdgeInsets.symmetric(horizontal: AppSpacing.md);
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: AppSpacing.lg, bottom: AppSpacing.xs),
-    child: Row(
-      children: [
-        CircleAvatar(
-          radius: AppSpacing.md - AppSpacing.xs / 2,
-          backgroundColor: PayrollTone.current.soft,
-          child: Text(
-            '$number',
-            style: AppTypography.labelMedium.copyWith(
-              color: PayrollTone.current.ink,
-            ),
+  Widget build(BuildContext context) {
+    final total = this.total;
+    return Container(
+      clipBehavior: Clip.antiAlias,
+      decoration: const BoxDecoration(
+        color: AppColors.surfaceRaised,
+        borderRadius: AppRadius.brMd,
+      ),
+      foregroundDecoration: BoxDecoration(
+        borderRadius: AppRadius.brMd,
+        border: Border.all(color: AppColors.border),
+      ),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          border: BorderDirectional(
+            start: BorderSide(color: ink, width: AppSpacing.xs),
           ),
         ),
-        const SizedBox(width: AppSpacing.sm),
-        Text(title.toUpperCase(), style: AppTypography.labelLarge),
-      ],
-    ),
-  );
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(AppSpacing.md),
+              child: Row(
+                spacing: AppSpacing.sm,
+                children: [
+                  CircleAvatar(
+                    radius: AppSpacing.md - AppSpacing.xs / 2,
+                    backgroundColor: soft,
+                    child: Text(
+                      '$number',
+                      style: AppTypography.labelMedium.copyWith(color: ink),
+                    ),
+                  ),
+                  Expanded(
+                    child: Text(
+                      title.toUpperCase(),
+                      style: AppTypography.labelLarge.copyWith(color: ink),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            for (final row in rows) ...[
+              const Divider(height: 1, color: AppColors.border),
+              Padding(padding: _side, child: row),
+            ],
+            if (total != null)
+              ColoredBox(
+                color: soft,
+                child: Padding(padding: _side, child: total),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 /// Signe · libellé et formule · montant. Une ligne nulle (« — ») reste
@@ -172,13 +258,6 @@ class _CalcRow extends StatelessWidget {
     final note = this.note;
     return Container(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-      decoration: strong
-          ? const BoxDecoration(
-              border: Border(
-                top: BorderSide(color: AppColors.borderStrong, width: 1.5),
-              ),
-            )
-          : null,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

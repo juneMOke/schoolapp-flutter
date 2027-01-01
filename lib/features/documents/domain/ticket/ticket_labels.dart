@@ -72,14 +72,6 @@ class TicketLabels extends Equatable {
 
   final String studentLabel;
   final String matriculationLabel;
-
-  /// « Mat. annuel : » — le matricule de l'année, sous le classique.
-  ///
-  /// ⚠️ **Court à dessein.** `Mat. annuel : CF-HG-SCI-1-000123` fait 32
-  /// caractères, soit exactement la largeur d'un papier 58 mm : un libellé plus
-  /// long y ferait replier le matricule. « Matricule annuel : » en coûtait six
-  /// de plus.
-  final String annualMatriculationLabel;
   final String classroomLabel;
   final String amountReceivedLabel;
 
@@ -184,6 +176,29 @@ class TicketLabels extends Equatable {
   final String exigibleLabel;
   final String exigibleNoneLabel;
 
+  // ── Guichet v2 (Finances v2). Facultatifs : vides, leurs lignes se taisent.
+
+  /// « Rendu de monnaie » (avenant A8) : la monnaie rendue au parent.
+  final String changeGivenLabel;
+
+  /// « Moyen : », puis le nom du moyen d'un mobile money (§2.5).
+  final String methodLabel;
+  final String mobileMoneyMethodName;
+
+  /// « Opérateur : » et « Réf. opération : » d'un mobile money (§2.5).
+  final String operatorLabel;
+  final String operatorReferenceLabel;
+
+  /// Le nom de chaque opérateur et de chaque lien du payeur, par **valeur de
+  /// fil** (`MPESA`, `UNCLE`…). Une valeur absente ne s'imprime pas.
+  final Map<String, String> mobileMoneyOperatorNames;
+  final Map<String, String> payerRelationshipNames;
+
+  /// Le titre d'un bloc de répartition d'un versement **mixte**, par devise de
+  /// frais (« Répartition · \$ », « Répartition · FC », contrat §2.1 et
+  /// avenant A7). Une devise absente retombe sur [allocationsLabel].
+  final Map<String, String> allocationsByCurrencyLabels;
+
   const TicketLabels({
     required this.documentTitle,
     required this.provisionalMention,
@@ -199,7 +214,6 @@ class TicketLabels extends Equatable {
     required this.phoneLabel,
     required this.studentLabel,
     required this.matriculationLabel,
-    required this.annualMatriculationLabel,
     required this.classroomLabel,
     required this.amountReceivedLabel,
     required this.rateLabel,
@@ -219,6 +233,14 @@ class TicketLabels extends Equatable {
     required this.duplicateMention,
     required this.exigibleLabel,
     required this.exigibleNoneLabel,
+    this.changeGivenLabel = '',
+    this.methodLabel = '',
+    this.mobileMoneyMethodName = '',
+    this.operatorLabel = '',
+    this.operatorReferenceLabel = '',
+    this.mobileMoneyOperatorNames = const {},
+    this.payerRelationshipNames = const {},
+    this.allocationsByCurrencyLabels = const {},
   });
 
   @override
@@ -237,7 +259,6 @@ class TicketLabels extends Equatable {
     phoneLabel,
     studentLabel,
     matriculationLabel,
-    annualMatriculationLabel,
     classroomLabel,
     amountReceivedLabel,
     rateLabel,
@@ -257,5 +278,13 @@ class TicketLabels extends Equatable {
     duplicateMention,
     exigibleLabel,
     exigibleNoneLabel,
+    changeGivenLabel,
+    methodLabel,
+    mobileMoneyMethodName,
+    operatorLabel,
+    operatorReferenceLabel,
+    mobileMoneyOperatorNames,
+    payerRelationshipNames,
+    allocationsByCurrencyLabels,
   ];
 }

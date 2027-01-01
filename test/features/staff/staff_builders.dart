@@ -16,6 +16,7 @@ StaffMember member(
   List<String> branches = const [],
   List<StaffContractPeriod> contracts = const [],
   String? staffNumber = 'CF-AG-0001',
+  String? phoneNumber,
   RecordSyncState syncState = RecordSyncState.synced,
 }) => StaffMember(
   id: id,
@@ -27,6 +28,7 @@ StaffMember member(
   branches: branches,
   contracts: contracts,
   staffNumber: staffNumber,
+  phoneNumber: phoneNumber,
   syncState: syncState,
 );
 

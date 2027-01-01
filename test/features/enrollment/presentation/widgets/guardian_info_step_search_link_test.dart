@@ -17,6 +17,7 @@ import 'package:school_app_flutter/features/enrollment/offline/presentation/bloc
 import 'package:school_app_flutter/features/enrollment/offline/presentation/bloc/enrollment_offline_state.dart';
 import 'package:school_app_flutter/features/enrollment/offline/presentation/bloc/parent_search_bloc.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/guardian_info/guardian_info_step_body.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/widgets/guardian_info/parent_item.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/guardian_info_step.dart';
 import 'package:school_app_flutter/features/student/domain/entities/parent_summary.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -148,6 +149,7 @@ void main() {
   Future<void> pumpGuardianStep(
     WidgetTester tester, {
     List<ParentSummary> parents = const [_existingParent],
+    bool numbered = false,
   }) async {
     await tester.pumpWidget(
       MaterialApp(
@@ -164,6 +166,8 @@ void main() {
                 studentId: 'student-1',
                 enrollmentId: 'enrollment-1',
                 showInlineSaveButton: true,
+                startWithBlankGuardian: numbered,
+                numbered: numbered,
               ),
             ),
           ),
@@ -452,4 +456,51 @@ void main() {
       expect(find.text('Ce numéro est déjà utilisé'), findsOneWidget);
     },
   );
+
+  // Assistant v2.2 : la première carte est vierge d'avance. Rattacher depuis
+  // le pied la remplit, au lieu de laisser un « Tuteur 1 » vide à côté.
+  testWidgets('cartes numérotées : rattacher prend la carte vierge', (
+    tester,
+  ) async {
+    when(
+      () => searchUseCase(
+        firstName: any(named: 'firstName'),
+        lastName: any(named: 'lastName'),
+        surname: any(named: 'surname'),
+        phoneNumber: any(named: 'phoneNumber'),
+      ),
+    ).thenAnswer((_) async => const Right([_foundParent]));
+    await pumpGuardianStep(tester, parents: const [], numbered: true);
+    expect(find.text('Tuteur 1'), findsOneWidget);
+    expect(find.text('Informations des tuteurs'), findsNothing);
+    expect(find.text('Rechercher une fiche'), findsNothing);
+
+    final attach = find.text('Rattacher un parent existant');
+    await tester.ensureVisible(attach);
+    await tester.pumpAndSettle();
+    await tester.tap(attach);
+    await tester.pumpAndSettle();
+    await chercherParIdentite(
+      tester,
+      find.byType(Dialog),
+      nom: 'Moke',
+      prenom: 'Sarah',
+    );
+    await choisirResultat(
+      tester,
+      find
+          .descendant(
+            of: find.byType(Dialog),
+            matching: find.textContaining('Sarah'),
+          )
+          .last,
+    );
+    // L'enregistrement attendu fait tourner la barre de progression.
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+
+    expect(find.byType(ParentItem), findsOneWidget);
+    expect(find.text('Tuteur 1'), findsNothing);
+    expect(find.text('Moke Junior Sarah'), findsOneWidget);
+  });
 }

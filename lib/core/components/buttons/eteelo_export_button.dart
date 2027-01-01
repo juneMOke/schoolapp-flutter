@@ -29,6 +29,20 @@ class EteeloExportButton extends StatelessWidget {
   final String? tooltip;
   final IconData? icon;
 
+  /// Pastille neutre (gris clair, encre foncée, Excel au glyphe de
+  /// téléchargement), comme la maquette de Première inscription v2. `false`
+  /// — le défaut — : le vert et le rouge communs.
+  final bool plain;
+
+  /// Pastille blanche cernée, à l'encre de son format (maquettes Finances v2).
+  /// `false` — le défaut — : l'allure habituelle.
+  final bool outlined;
+
+  /// Le rendu vient d'aboutir (« PDF prêt ») : fond vert, coche, bouton au
+  /// repos le temps de le lire ([EteeloExportStatusButton]). `false` — le
+  /// défaut — : l'allure habituelle.
+  final bool done;
+
   const EteeloExportButton.pdf({
     super.key,
     required this.onPressed,
@@ -36,6 +50,9 @@ class EteeloExportButton extends StatelessWidget {
     this.label,
     this.tooltip,
     this.icon,
+    this.plain = false,
+    this.outlined = false,
+    this.done = false,
   }) : _format = _ExportFormat.pdf;
 
   const EteeloExportButton.excel({
@@ -45,39 +62,68 @@ class EteeloExportButton extends StatelessWidget {
     this.label,
     this.tooltip,
     this.icon,
+    this.plain = false,
+    this.outlined = false,
+    this.done = false,
   }) : _format = _ExportFormat.excel;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final pdf = _format == _ExportFormat.pdf;
-    final ink = pdf ? AppColors.exportPdfInk : AppColors.exportExcelInk;
-    final fill = pdf ? AppColors.exportPdfSoft : AppColors.exportExcelSoft;
+    final ink = done
+        ? AppColors.exportExcelInk
+        : plain && !outlined
+        ? AppColors.textPrimary
+        : pdf
+        ? AppColors.exportPdfInk
+        : AppColors.exportExcelInk;
+    final fill = done
+        ? AppColors.exportExcelSoft
+        : outlined
+        ? AppColors.surfaceRaised
+        : plain
+        ? AppColors.surfaceAlt
+        : pdf
+        ? AppColors.exportPdfSoft
+        : AppColors.exportExcelSoft;
     final text = label ?? (pdf ? l10n.exportPdf : l10n.exportExcel);
-    final glyph =
-        icon ?? (pdf ? Icons.description_outlined : Icons.grid_on_rounded);
+    final glyph = done
+        ? Icons.check_rounded
+        : icon ??
+              (pdf
+                  ? Icons.description_outlined
+                  : plain
+                  ? Icons.download_rounded
+                  : Icons.grid_on_rounded);
     return Tooltip(
       message: tooltip ?? (pdf ? l10n.exportOpenPdf : l10n.exportOpenExcel),
       child: OutlinedButton.icon(
         style: OutlinedButton.styleFrom(
           foregroundColor: ink,
           backgroundColor: fill,
-          disabledForegroundColor: busy ? ink : AppColors.textMuted,
-          disabledBackgroundColor: busy ? fill : AppColors.surfaceAlt,
-          side: BorderSide(color: ink.withValues(alpha: 0.25)),
+          disabledForegroundColor: busy || done ? ink : AppColors.textMuted,
+          disabledBackgroundColor: busy || done ? fill : AppColors.surfaceAlt,
+          side: outlined && !done
+              ? const BorderSide(color: AppColors.border)
+              : plain && !done
+              ? BorderSide.none
+              : BorderSide(color: ink.withValues(alpha: 0.25)),
           minimumSize: const Size(0, AppDimensions.exportButtonHeight),
           tapTargetSize: MaterialTapTargetSize.padded,
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(
-              AppDimensions.exportButtonRadius,
-            ),
-          ),
+          shape: plain || outlined
+              ? const StadiumBorder()
+              : RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(
+                    AppDimensions.exportButtonRadius,
+                  ),
+                ),
           textStyle: AppTypography.labelMedium.copyWith(
             fontWeight: FontWeight.w700,
           ),
         ),
-        onPressed: busy ? null : onPressed,
+        onPressed: busy || done ? null : onPressed,
         icon: busy
             ? SizedBox.square(
                 dimension: AppSpacing.md,

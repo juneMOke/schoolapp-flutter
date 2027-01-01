@@ -42,6 +42,15 @@ class CreateEvaluationRequest extends Equatable {
   /// Durée, programme et consignes saisis à la création (§4 bis).
   final EvaluationCadre cadre;
 
+  /// Créée sans être annoncée aux parents.
+  final bool brouillon;
+
+  /// L'évaluation dont le sujet est repris dans cette classe.
+  final String? sourceEvaluationId;
+
+  /// Le sujet repris a changé (ordre des questions, nombres).
+  final bool variante;
+
   const CreateEvaluationRequest._({
     required this.type,
     required this.date,
@@ -52,6 +61,9 @@ class CreateEvaluationRequest extends Equatable {
     this.chapitreIds = const [],
     this.titre,
     this.cadre = EvaluationCadre.empty,
+    this.brouillon = false,
+    this.sourceEvaluationId,
+    this.variante = false,
   });
 
   /// Évaluation de type EXAMEN, rattachée à une **période scolaire**.
@@ -66,6 +78,9 @@ class CreateEvaluationRequest extends Equatable {
     List<String> chapitreIds = const [],
     String? titre,
     EvaluationCadre cadre = EvaluationCadre.empty,
+    bool brouillon = false,
+    String? sourceEvaluationId,
+    bool variante = false,
   }) {
     _validateMaxPoints(maxPoints);
     _validatePoids(poids);
@@ -79,6 +94,9 @@ class CreateEvaluationRequest extends Equatable {
       chapitreIds: chapitreIds,
       titre: titre,
       cadre: cadre,
+      brouillon: brouillon,
+      sourceEvaluationId: sourceEvaluationId,
+      variante: variante,
     );
   }
 
@@ -96,6 +114,9 @@ class CreateEvaluationRequest extends Equatable {
     List<String> chapitreIds = const [],
     String? titre,
     EvaluationCadre cadre = EvaluationCadre.empty,
+    bool brouillon = false,
+    String? sourceEvaluationId,
+    bool variante = false,
   }) {
     if (type != TypeEvaluation.interro && type != TypeEvaluation.devoir) {
       throw ArgumentError.value(
@@ -116,6 +137,9 @@ class CreateEvaluationRequest extends Equatable {
       chapitreIds: chapitreIds,
       titre: titre,
       cadre: cadre,
+      brouillon: brouillon,
+      sourceEvaluationId: sourceEvaluationId,
+      variante: variante,
     );
   }
 
@@ -156,5 +180,8 @@ class CreateEvaluationRequest extends Equatable {
     chapitreIds,
     titre,
     cadre,
+    brouillon,
+    sourceEvaluationId,
+    variante,
   ];
 }

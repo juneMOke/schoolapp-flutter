@@ -147,18 +147,21 @@ class _SujetProgrammeEditorState extends State<SujetProgrammeEditor> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        FormSectionLabel(
-          label: l10n.sujetProgrammeLabel,
-          optional: true,
-          action: showReprendre
-              ? TextButton(
-                  onPressed: reprendre,
-                  style: TextButton.styleFrom(
-                    foregroundColor: AppColors.bleuArdoise,
-                  ),
-                  child: Text(l10n.sujetProgrammeFromChapters),
-                )
-              : null,
+        // Deux lignes au téléphone, plutôt qu'un libellé écrasé.
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            FormSectionLabel(label: l10n.sujetProgrammeLabel, optional: true),
+            if (showReprendre)
+              TextButton(
+                onPressed: reprendre,
+                style: TextButton.styleFrom(
+                  foregroundColor: AppColors.bleuArdoise,
+                ),
+                child: Text(l10n.sujetProgrammeFromChapters),
+              ),
+          ],
         ),
         for (final (i, line) in _lines.indexed)
           Padding(

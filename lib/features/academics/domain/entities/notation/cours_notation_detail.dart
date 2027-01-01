@@ -23,6 +23,9 @@ class CoursNotationDetail extends Equatable {
   /// `grades-referential`), triés par `ordre`.
   final List<ChapitreOption> chapitresDisponibles;
 
+  /// L'instant où la direction a arrêté le cours ; nul : il se donne.
+  final DateTime? arreteLe;
+
   const CoursNotationDetail({
     required this.coursId,
     required this.classroomId,
@@ -31,6 +34,7 @@ class CoursNotationDetail extends Equatable {
     required this.periodes,
     this.plafonds,
     this.chapitresDisponibles = const [],
+    this.arreteLe,
   });
 
   @override
@@ -42,5 +46,6 @@ class CoursNotationDetail extends Equatable {
     periodes,
     plafonds,
     chapitresDisponibles,
+    arreteLe,
   ];
 }

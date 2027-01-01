@@ -67,7 +67,11 @@ void main() {
         redirectOf('/ressources-humaines/pointage'),
         AppRoutesNames.hrPresenceRegister,
       );
-      expect(redirectOf('/ressources-humaines/paie'), AppRoutesNames.hrPayroll);
+      expect(
+        redirectOf('/ressources-humaines/paie'),
+        AppRoutesNames.hrPayrollPayments,
+      );
+      expect(redirectOf('/rh-paie/paie'), AppRoutesNames.hrPayrollPayments);
       expect(
         redirectOf('/ressources-humaines/paie-arrieres'),
         AppRoutesNames.hrPayrollArrears,
@@ -96,6 +100,27 @@ void main() {
         expect(shell('/home'), isNull);
       },
     );
+
+    test('l ancien livre du mois mène à Paiements, sa fiche au dossier', () {
+      String? shell(String location) =>
+          AppRoutesNames.legacyHrShellRedirect(Uri.parse(location));
+
+      expect(shell('/home/paie'), '/home/paie-paiements');
+      expect(
+        shell('/home/paie?mois=2026-09&versement=unpaid'),
+        '/home/paie-paiements?mois=2026-09',
+      );
+      expect(
+        shell('/home/paie/a-1?mois=2026-09&mois-agent=2026-08'),
+        '/home/paie-dossiers?agent=a-1&mois=2026-08',
+      );
+      expect(
+        shell('/home/paie-tableau-de-bord/a-1'),
+        '/home/paie-dossiers?agent=a-1',
+      );
+      expect(shell('/home/paie-tableau-de-bord?mois=2026-09'), isNull);
+      expect(shell('/home/paie-paiements?mois=2026-09'), isNull);
+    });
   });
 }
 

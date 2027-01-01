@@ -47,6 +47,10 @@ class CashRegistersRepositoryImpl implements CashRegistersRepository {
   );
 
   @override
+  Future<Either<Failure, Map<TreasuryCurrency, List<int>>>> denominations() =>
+      guardTreasury(_api.denominations);
+
+  @override
   Future<Either<Failure, List<CashAdjustment>>> adjustments(
     String registerId,
   ) => guardTreasury(() => _api.adjustments(registerId));

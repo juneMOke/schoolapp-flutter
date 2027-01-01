@@ -10,7 +10,7 @@ class SaveStaffMemberUseCase {
 
   const SaveStaffMemberUseCase(this._repository);
 
-  Future<Either<Failure, Unit>> call(StaffMemberDraft draft) =>
+  Future<Either<Failure, String>> call(StaffMemberDraft draft) =>
       _repository.saveMember(draft);
 }
 
@@ -22,4 +22,14 @@ class LoadStaffMemberUseCase {
 
   Future<Either<Failure, StaffMember>> call(String staffMemberId) =>
       _repository.findMember(staffMemberId);
+}
+
+/// « Réessayer » : remet en file les envois refusés d'un agent.
+class ResendStaffMemberUseCase {
+  final StaffRepository _repository;
+
+  const ResendStaffMemberUseCase(this._repository);
+
+  Future<Either<Failure, int>> call(String staffMemberId) =>
+      _repository.resend(staffMemberId);
 }

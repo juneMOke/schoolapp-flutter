@@ -72,7 +72,7 @@ class DocumentCaptureFlow {
         cameraUnavailable = true;
         continue;
       }
-      final message = _messageOf(
+      final message = messageOf(
         AppLocalizations.of(context)!,
         failure!,
         policy,
@@ -83,7 +83,7 @@ class DocumentCaptureFlow {
   }
 
   /// Texte d'un refus, ou `null` quand il n'y a rien à dire (renoncement).
-  static String? _messageOf(
+  static String? messageOf(
     AppLocalizations l10n,
     DocumentCaptureFailure failure,
     DocumentCapturePolicy policy,

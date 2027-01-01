@@ -4,7 +4,11 @@
 # Verifications lourdes avant chaque push :
 #   1. dart format  -- l'ARBRE ENTIER, comme la CI
 #   2. flutter analyze -- analyse statique complete
-#   3. flutter test    -- suite de tests unitaires
+#   3. flutter test    -- suite complete, SEULEMENT si le push vise main ou v2
+#
+# Sur une branche de travail, la suite complete tourne dans la CI, une fois la
+# PR ouverte vers v2 : la rejouer ici couterait vingt minutes pour rien.
+# Pour la forcer : PRE_PUSH_COMPLET=1 git push
 #
 # Ces verifications sont intentionnellement dans pre-push (pas pre-commit)
 # car elles sont plus longues. La CI les executera aussi en parallele.
@@ -13,7 +17,27 @@
 set -euo pipefail
 REPO_ROOT="$(git rev-parse --show-toplevel)"
 cd "$REPO_ROOT"
+# git exporte GIT_DIR vers ses hooks quand on pousse depuis un worktree : Flutter
+# prendrait alors ce depot pour son SDK et se reconstruirait en « 0.0.0-unknown »,
+# pour toutes les sessions du poste.
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_PREFIX GIT_COMMON_DIR
 ERRORS=0
+# -----------------------------------------------------------------
+# Portee : git donne sur l'entree standard, par reference poussee,
+#   <ref locale> <sha local> <ref distante> <sha distant>
+# Dans le doute (aucune reference lue, lancement a la main) : tout.
+# -----------------------------------------------------------------
+COMPLET="${PRE_PUSH_COMPLET:-}"
+REFS=0
+if [[ ! -t 0 ]]; then
+  while read -r _ _ REF_DISTANTE _; do
+    REFS=$((REFS + 1))
+    case "$REF_DISTANTE" in
+      refs/heads/main|refs/heads/v2) COMPLET=1 ;;
+    esac
+  done
+fi
+[[ $REFS -eq 0 ]] && COMPLET=1
 # -----------------------------------------------------------------
 # 1. dart format -- l'ARBRE ENTIER, la meme commande que la CI
 #
@@ -55,8 +79,9 @@ fi
 # -----------------------------------------------------------------
 # 3. flutter test
 # -----------------------------------------------------------------
-echo "[pre-push] flutter test..."
-if flutter test; then
+if [[ -z "$COMPLET" ]]; then
+  echo "[pre-push] flutter test : laisse a la CI (branche de travail, PR vers v2)."
+elif echo "[pre-push] flutter test..." && flutter test; then
   echo "[pre-push] OK Tests OK."
 else
   echo "[pre-push] FAILED Tests FAILED -- push bloque."
@@ -71,4 +96,4 @@ if [[ $ERRORS -gt 0 ]]; then
   echo "           (Pour sauter en urgence : git push --no-verify)"
   exit 1
 fi
-echo "[pre-push] OK Toutes les verifications ont reussi."
+echo "[pre-push] OK Verifications reussies."

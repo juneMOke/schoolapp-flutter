@@ -7,6 +7,7 @@ class _GridHeader extends StatelessWidget {
   final double columnWidth;
   final double gutter;
   final Weekday? today;
+  final Map<Weekday, DateTime>? dates;
   final Map<Weekday, ScheduleClosedDay> closedDays;
   final AppLocalizations l10n;
 
@@ -15,9 +16,17 @@ class _GridHeader extends StatelessWidget {
     required this.columnWidth,
     required this.gutter,
     required this.today,
+    required this.dates,
     required this.closedDays,
     required this.l10n,
   });
+
+  /// « 10 juin · auj. », « 8 juin · férié ».
+  String _caption(BuildContext context, Weekday day) => [
+    if (dates?[day] case final date?) TimetableDates.day(context, date),
+    if (day == today) l10n.scheduleToday,
+    ?closedDays[day]?.short,
+  ].join(' · ');
 
   @override
   Widget build(BuildContext context) {
@@ -58,21 +67,18 @@ class _GridHeader extends StatelessWidget {
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      if (closedDays[day] case final closed?)
+                      if (_caption(context, day) case final caption
+                          when caption.isNotEmpty) ...[
+                        const SizedBox(height: 1),
                         Text(
-                          closed.header,
+                          caption,
+                          textAlign: TextAlign.center,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: AppTypography.labelSmall.copyWith(
-                            color: AppColors.textSecondary,
-                          ),
-                        )
-                      else if (day == today) ...[
-                        const SizedBox(height: 1),
-                        Text(
-                          l10n.scheduleToday,
-                          style: AppTypography.labelSmall.copyWith(
-                            color: AppColors.bleuArdoise,
+                            color: day == today
+                                ? AppColors.bleuArdoise
+                                : AppColors.textMuted,
                           ),
                         ),
                       ],
@@ -153,22 +159,33 @@ class _SlotRow extends StatelessWidget {
           for (final day in days)
             SizedBox(
               width: columnWidth,
-              child: _Cell(
-                cell: row.cellFor(day),
-                day: day,
-                timeSlot: row.timeSlot,
-                isToday: day == today,
-                firstRow: firstRow,
-                minHeight: minHeight,
-                width: columnWidth,
-                palette: palette,
-                l10n: l10n,
-                onOpenCell: onOpenCell,
-                onTapSlot: onTapSlot,
-                marks: marks,
-                drag: drag,
-                classLook: frozen != null,
-              ),
+              child: frozen == null
+                  ? _Cell(
+                      cell: row.cellFor(day),
+                      day: day,
+                      timeSlot: row.timeSlot,
+                      isToday: day == today,
+                      minHeight: minHeight,
+                      palette: palette,
+                      l10n: l10n,
+                      onOpenCell: onOpenCell,
+                      marks: marks,
+                      firstRow: firstRow,
+                    )
+                  : _ClassCell(
+                      cell: row.cellFor(day),
+                      day: day,
+                      timeSlot: row.timeSlot,
+                      isToday: day == today,
+                      firstRow: firstRow,
+                      width: columnWidth,
+                      palette: palette,
+                      l10n: l10n,
+                      onOpenCell: onOpenCell,
+                      onTapSlot: onTapSlot,
+                      marks: marks,
+                      drag: drag,
+                    ),
             ),
         ],
       ),
@@ -199,7 +216,11 @@ class _SlotRow extends StatelessWidget {
                           right: BorderSide(color: AppColors.border),
                         ),
                       ),
-                      child: _ClassGutter(start: start, end: end),
+                      child: _ClassGutter(
+                        start: start,
+                        end: end,
+                        now: _covers(row.timeSlot, marks.clockMinute),
+                      ),
                     ),
                   ),
                 ),
@@ -239,4 +260,35 @@ class _TimeGutter extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Le défilement de côté d'une semaine trop large, son ascenseur visible.
+class _SideScroll extends StatefulWidget {
+  final Widget child;
+
+  const _SideScroll({required this.child});
+
+  @override
+  State<_SideScroll> createState() => _SideScrollState();
+}
+
+class _SideScrollState extends State<_SideScroll> {
+  final _controller = ScrollController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Scrollbar(
+    controller: _controller,
+    thumbVisibility: true,
+    child: SingleChildScrollView(
+      controller: _controller,
+      scrollDirection: Axis.horizontal,
+      child: widget.child,
+    ),
+  );
 }

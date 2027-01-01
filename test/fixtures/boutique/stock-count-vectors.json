@@ -1,0 +1,358 @@
+{
+  "description": "Stock d'un produit depuis ses mouvements, dans l'ordre d'arrivee. Taille comptee : dernier comptage + ce qui a bouge strictement apres son heure. Produit seulement receptionne : ses receptions + ce qui a bouge strictement apres la premiere. Sinon : pas ouvert, aucun niveau. onHand est signe ; servi = max(0, onHand), overdrawn = max(0, -onHand). quantity est signee, 0 pour un comptage ; a heure egale, le comptage arrive en dernier l'emporte.",
+  "cases": [
+    {
+      "name": "jamais compte ni receptionne : pas ouvert",
+      "movements": [
+        {
+          "size": null,
+          "kind": "DELIVERY",
+          "quantity": -2,
+          "occurredAt": "2026-09-07T09:00:00Z"
+        }
+      ],
+      "opened": false,
+      "levels": []
+    },
+    {
+      "name": "remise apres le comptage",
+      "movements": [
+        {
+          "size": null,
+          "kind": "COUNT",
+          "quantity": 0,
+          "occurredAt": "2026-09-07T08:00:00Z",
+          "counted": 20
+        },
+        {
+          "size": null,
+          "kind": "DELIVERY",
+          "quantity": -3,
+          "occurredAt": "2026-09-07T09:00:00Z"
+        }
+      ],
+      "opened": true,
+      "levels": [
+        {
+          "size": null,
+          "onHand": 17,
+          "countedAt": "2026-09-07T08:00:00Z"
+        }
+      ]
+    },
+    {
+      "name": "remise d'avant le comptage, arrivee apres : deja comptee",
+      "movements": [
+        {
+          "size": null,
+          "kind": "COUNT",
+          "quantity": 0,
+          "occurredAt": "2026-09-07T10:00:00Z",
+          "counted": 20
+        },
+        {
+          "size": null,
+          "kind": "DELIVERY",
+          "quantity": -3,
+          "occurredAt": "2026-09-07T09:00:00Z"
+        }
+      ],
+      "opened": true,
+      "levels": [
+        {
+          "size": null,
+          "onHand": 20,
+          "countedAt": "2026-09-07T10:00:00Z"
+        }
+      ]
+    },
+    {
+      "name": "remise a l'heure exacte du comptage : deja comptee",
+      "movements": [
+        {
+          "size": null,
+          "kind": "COUNT",
+          "quantity": 0,
+          "occurredAt": "2026-09-07T10:00:00Z",
+          "counted": 20
+        },
+        {
+          "size": null,
+          "kind": "DELIVERY",
+          "quantity": -3,
+          "occurredAt": "2026-09-07T10:00:00Z"
+        }
+      ],
+      "opened": true,
+      "levels": [
+        {
+          "size": null,
+          "onHand": 20,
+          "countedAt": "2026-09-07T10:00:00Z"
+        }
+      ]
+    },
+    {
+      "name": "reception en retard, d'avant le comptage : deja comptee",
+      "movements": [
+        {
+          "size": null,
+          "kind": "COUNT",
+          "quantity": 0,
+          "occurredAt": "2026-09-07T10:00:00Z",
+          "counted": 20
+        },
+        {
+          "size": null,
+          "kind": "RECEPTION",
+          "quantity": 10,
+          "occurredAt": "2026-09-07T09:00:00Z"
+        }
+      ],
+      "opened": true,
+      "levels": [
+        {
+          "size": null,
+          "onHand": 20,
+          "countedAt": "2026-09-07T10:00:00Z"
+        }
+      ]
+    },
+    {
+      "name": "deux comptages dans le desordre : le plus recent par son heure",
+      "movements": [
+        {
+          "size": null,
+          "kind": "COUNT",
+          "quantity": 0,
+          "occurredAt": "2026-09-07T12:00:00Z",
+          "counted": 15
+        },
+        {
+          "size": null,
+          "kind": "COUNT",
+          "quantity": 0,
+          "occurredAt": "2026-09-07T08:00:00Z",
+          "counted": 30
+        },
+        {
+          "size": null,
+          "kind": "DELIVERY",
+          "quantity": -1,
+          "occurredAt": "2026-09-07T13:00:00Z"
+        }
+      ],
+      "opened": true,
+      "levels": [
+        {
+          "size": null,
+          "onHand": 14,
+          "countedAt": "2026-09-07T12:00:00Z"
+        }
+      ]
+    },
+    {
+      "name": "ouvert par une reception : la vente d'avant ne l'abaisse pas",
+      "movements": [
+        {
+          "size": null,
+          "kind": "RECEPTION",
+          "quantity": 20,
+          "occurredAt": "2026-09-07T10:00:00Z"
+        },
+        {
+          "size": null,
+          "kind": "DELIVERY",
+          "quantity": -4,
+          "occurredAt": "2026-09-07T09:00:00Z"
+        },
+        {
+          "size": null,
+          "kind": "DELIVERY",
+          "quantity": -1,
+          "occurredAt": "2026-09-07T11:00:00Z"
+        }
+      ],
+      "opened": true,
+      "levels": [
+        {
+          "size": null,
+          "onHand": 19,
+          "countedAt": null
+        }
+      ]
+    },
+    {
+      "name": "deux receptions sans comptage, la plus ancienne arrivee en dernier",
+      "movements": [
+        {
+          "size": null,
+          "kind": "RECEPTION",
+          "quantity": 20,
+          "occurredAt": "2026-09-07T10:00:00Z"
+        },
+        {
+          "size": null,
+          "kind": "DELIVERY",
+          "quantity": -2,
+          "occurredAt": "2026-09-07T09:00:00Z"
+        },
+        {
+          "size": null,
+          "kind": "RECEPTION",
+          "quantity": 5,
+          "occurredAt": "2026-09-07T08:00:00Z"
+        }
+      ],
+      "opened": true,
+      "levels": [
+        {
+          "size": null,
+          "onHand": 23,
+          "countedAt": null
+        }
+      ]
+    },
+    {
+      "name": "tailles independantes, heure par taille",
+      "movements": [
+        {
+          "size": "S",
+          "kind": "COUNT",
+          "quantity": 0,
+          "occurredAt": "2026-09-07T08:00:00Z",
+          "counted": 10
+        },
+        {
+          "size": "M",
+          "kind": "COUNT",
+          "quantity": 0,
+          "occurredAt": "2026-09-07T08:00:00Z",
+          "counted": 10
+        },
+        {
+          "size": "S",
+          "kind": "DELIVERY",
+          "quantity": -2,
+          "occurredAt": "2026-09-07T09:00:00Z"
+        },
+        {
+          "size": "M",
+          "kind": "DELIVERY",
+          "quantity": -2,
+          "occurredAt": "2026-09-07T09:00:00Z"
+        },
+        {
+          "size": "S",
+          "kind": "COUNT",
+          "quantity": 0,
+          "occurredAt": "2026-09-07T10:00:00Z",
+          "counted": 9
+        }
+      ],
+      "opened": true,
+      "levels": [
+        {
+          "size": "S",
+          "onHand": 9,
+          "countedAt": "2026-09-07T10:00:00Z"
+        },
+        {
+          "size": "M",
+          "onHand": 8,
+          "countedAt": "2026-09-07T08:00:00Z"
+        }
+      ]
+    },
+    {
+      "name": "remis au-dela du stock connu, puis resorbe",
+      "movements": [
+        {
+          "size": null,
+          "kind": "COUNT",
+          "quantity": 0,
+          "occurredAt": "2026-09-07T08:00:00Z",
+          "counted": 1
+        },
+        {
+          "size": null,
+          "kind": "DELIVERY",
+          "quantity": -3,
+          "occurredAt": "2026-09-07T09:00:00Z"
+        },
+        {
+          "size": null,
+          "kind": "RECEPTION",
+          "quantity": 10,
+          "occurredAt": "2026-09-07T10:00:00Z"
+        }
+      ],
+      "opened": true,
+      "levels": [
+        {
+          "size": null,
+          "onHand": 8,
+          "countedAt": "2026-09-07T08:00:00Z"
+        }
+      ]
+    },
+    {
+      "name": "stock connu depasse",
+      "movements": [
+        {
+          "size": null,
+          "kind": "COUNT",
+          "quantity": 0,
+          "occurredAt": "2026-09-07T08:00:00Z",
+          "counted": 1
+        },
+        {
+          "size": null,
+          "kind": "DELIVERY",
+          "quantity": -3,
+          "occurredAt": "2026-09-07T09:00:00Z"
+        }
+      ],
+      "opened": true,
+      "levels": [
+        {
+          "size": null,
+          "onHand": -2,
+          "countedAt": "2026-09-07T08:00:00Z"
+        }
+      ]
+    },
+    {
+      "name": "annulation : les articles remis reviennent",
+      "movements": [
+        {
+          "size": null,
+          "kind": "COUNT",
+          "quantity": 0,
+          "occurredAt": "2026-09-07T08:00:00Z",
+          "counted": 10
+        },
+        {
+          "size": null,
+          "kind": "DELIVERY",
+          "quantity": -3,
+          "occurredAt": "2026-09-07T09:00:00Z"
+        },
+        {
+          "size": null,
+          "kind": "RETURN",
+          "quantity": 3,
+          "occurredAt": "2026-09-07T11:00:00Z"
+        }
+      ],
+      "opened": true,
+      "levels": [
+        {
+          "size": null,
+          "onHand": 10,
+          "countedAt": "2026-09-07T08:00:00Z"
+        }
+      ]
+    }
+  ]
+}

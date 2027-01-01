@@ -1,3 +1,7 @@
+import 'package:school_app_flutter/core/offline/record_sync_state.dart';
+import 'package:school_app_flutter/features/staff/data/local/staff_resend_dao.dart';
+import 'package:school_app_flutter/features/staff/domain/entities/staff_member.dart';
+import 'package:school_app_flutter/features/staff/data/local/staff_member_sync_dao.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:school_app_flutter/core/offline/current_user_context.dart';
 import 'package:school_app_flutter/core/offline/sync_meta_dao.dart';
@@ -37,6 +41,7 @@ void main() {
       types: StaffDocumentTypeDao(db),
       syncMeta: meta,
       currentUser: user,
+      resend: StaffResendDao(db),
       now: () => DateTime.utc(2026, 9, 29, 8),
     );
   });
@@ -141,5 +146,71 @@ void main() {
     user.set(null, schoolId: 'school-1');
     expect((await repo.saveMember(completeDraft())).isLeft(), isTrue);
     expect(await db.query('outbox'), isEmpty);
+  });
+
+  test('matricule provisoire dès la création ; l accusé pose le vrai et garde '
+      'l ancien', () async {
+    Future<StaffMember> find() async =>
+        (await repo.findMember('new')).fold((f) => fail('$f'), (m) => m);
+    await repo.saveMember(completeDraft());
+
+    final created = await find();
+    expect(created.staffNumber, isNull);
+    expect(created.provisionalNumber, startsWith('PROV-AG-'));
+    expect(created.displayNumber, created.provisionalNumber);
+    // Écran seulement : il ne part jamais.
+    final sent = (await db.query('outbox')).single['payload'] as String;
+    expect(sent, isNot(contains('PROV-AG-')));
+
+    final clock =
+        (await db.query(StaffMemberSyncDao.table)).single['client_updated_at']!
+            as String;
+    await StaffMemberSyncDao(db).applyAck(
+      StaffMemberDeltaDto.tryParse(
+        staffMemberJson('new', staffNumber: 'CF-AG-0099'),
+      )!,
+      sentClientUpdatedAt: clock,
+      schoolId: 'school-1',
+      nowMs: 2,
+    );
+    final acked = await find();
+    expect(acked.displayNumber, 'CF-AG-0099');
+    expect(acked.provisionalNumber, created.provisionalNumber);
+  });
+
+  test('un grade vidé part vide ; un grade jamais connu ne part pas', () async {
+    Future<String> sent() async =>
+        (await db.query('outbox')).last['payload'] as String;
+    await repo.saveMember(completeDraft());
+    expect(await sent(), isNot(contains('"grade":""')));
+
+    await repo.saveMember(completeDraft().copyWith(grade: 'L2'));
+    expect(await sent(), contains('"grade":"L2"'));
+    await repo.saveMember(completeDraft());
+    expect(await sent(), contains('"grade":""'));
+  });
+
+  test('« Réessayer » une fiche dont l identifiant était pris : elle repart '
+      'sous un autre, comme depuis sa page', () async {
+    final id = (await repo.saveMember(
+      completeDraft(),
+    )).getOrElse(() => fail('non écrite'));
+    await StaffMemberSyncDao(db).markRejected(
+      id,
+      code: StaffMemberWriteDao.idConflictCode,
+      reason: 'Identifiant déjà pris',
+      sentClientUpdatedAt: DateTime.utc(2026, 9, 29, 8).toIso8601String(),
+      nowMs: 2,
+    );
+    await db.update('outbox', {'status': 'SYNC_ERROR'});
+
+    expect((await repo.resend(id)).getOrElse(() => 0), 1);
+
+    final member = (await load()).members.single;
+    expect(member.id, isNot(id));
+    expect(member.syncState, RecordSyncState.pending);
+    final entry = (await db.query('outbox')).single;
+    expect(entry['status'], 'PENDING');
+    expect(entry['payload'], contains(member.id));
   });
 }

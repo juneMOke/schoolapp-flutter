@@ -2,12 +2,13 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_elevation.dart';
-import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 import 'package:school_app_flutter/features/cotes/presentation/helpers/cote_labels.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_grid_context.dart';
+import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_grid_course_zone.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_grid_header.dart';
 import 'package:school_app_flutter/features/cotes/presentation/widgets/bulletin/cote_grid_scrolled_header.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -71,12 +72,10 @@ class _CoteGridHeaderBandState extends State<CoteGridHeaderBand> {
     if (band == null || stack == null || viewport == null) return;
     if (!band.attached || !stack.hasSize || !viewport.attached) return;
     final top = band.localToGlobal(Offset.zero, ancestor: viewport).dy;
-    final heights = widget.grid.heights;
-    final foot =
-        heights.maxima +
-        heights.total +
-        (widget.grid.hasGroupTotals ? heights.percent : 0);
-    final limit = math.max(0.0, stack.size.height - widget.grid.rowsTop - foot);
+    final limit = math.max(
+      0.0,
+      stack.size.height - widget.grid.rowsTop - widget.grid.footHeight,
+    );
     _stuck.value = (-top).clamp(0.0, limit);
   }
 
@@ -98,17 +97,17 @@ class _CoteGridHeaderBandState extends State<CoteGridHeaderBand> {
               grid: grid,
               label: AppLocalizations.of(context)!.coteColumnCours,
               alignment: Alignment.centerLeft,
+              ink: AppColors.textMutedAa,
+              edge: coteCourseEdge,
             ),
           ),
           if (widget.fits) ...[
-            SizedBox(
-              width: metrics.centerWidth,
-              child: _Notes(grid: grid),
-            ),
-            SizedBox(
-              width: metrics.totalWidth,
-              child: _TotalHeader(grid: grid),
-            ),
+            if (!metrics.phone)
+              SizedBox(
+                width: metrics.centerWidth,
+                child: _Notes(grid: grid),
+              ),
+            Expanded(child: _TotalHeader(grid: grid)),
           ] else ...[
             Expanded(
               child: CoteGridScrolledHeader(
@@ -152,7 +151,7 @@ class _Notes extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      if (grid.hasGroupTotals) CoteGroupBand(grid: grid),
+      if (grid.showsGroups) CoteGroupBand(grid: grid),
       CoteHeaderRow(grid: grid),
     ],
   );
@@ -168,12 +167,18 @@ class _TotalHeader extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final label = grid.hasGroupTotals
         ? l10n.coteColumnAnnual
-        : grid.columns.length == 1 || grid.metrics.phone
+        : grid.columns.length == 1
         ? l10n.coteColumnTotal
         : l10n.coteColumnTotalScope(
             CoteLabels.firstGroupShort(l10n, grid.classe, grid.columns),
           );
-    return _Fixed(grid: grid, label: label, alignment: Alignment.centerRight);
+    return _Fixed(
+      grid: grid,
+      label: label,
+      alignment: Alignment.centerRight,
+      ink: AppColors.bleuProfond,
+      weight: FontWeight.w700,
+    );
   }
 }
 
@@ -182,30 +187,42 @@ class _Fixed extends StatelessWidget {
   final CoteGridContext grid;
   final String label;
   final Alignment alignment;
+  final Color ink;
+  final FontWeight weight;
+  final Border? edge;
 
   const _Fixed({
     required this.grid,
     required this.label,
     required this.alignment,
+    required this.ink,
+    this.weight = FontWeight.w600,
+    this.edge,
   });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: AppColors.bleuProfond,
+      decoration: BoxDecoration(
+        color: AppColors.blancCasse,
+        border: Border(
+          right: edge?.right ?? BorderSide.none,
+          bottom: const BorderSide(color: AppColors.border),
+        ),
+      ),
       padding: EdgeInsets.only(
-        top: grid.hasGroupTotals ? grid.heights.group : 0,
-        left: AppSpacing.md,
-        right: AppSpacing.md,
+        top: grid.showsGroups ? grid.heights.group : 0,
+        left: AppDimensions.coteGridEdge,
+        right: AppDimensions.coteGridEdge,
       ),
       alignment: alignment,
       child: Text(
         label.toUpperCase(),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        style: AppTypography.labelSmall.copyWith(
-          color: AppColors.textOnDark,
-          fontWeight: FontWeight.w600,
+        style: AppTypography.coteGridBand.copyWith(
+          color: ink,
+          fontWeight: weight,
         ),
       ),
     );

@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/offline/domain/entities/draft_stage.dart';
 import 'package:school_app_flutter/core/offline/sync_state.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/enrollment_offline_enums.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/entities/local_enrollment_entities.dart';
@@ -17,6 +18,9 @@ class EnrollmentLocalModel {
   final String? schoolLevelGroupId;
   final String enrollmentDate;
   final String? enrollmentCode;
+
+  /// Lu, jamais écrit par [toMap] : une réécriture du dossier ne l'efface pas.
+  final String? annualMatriculationNumber;
 
   /// Référence d'origine du dossier (contrat agrégat) : matricule (RE),
   /// id de préinscription (PRE), null (NEW).
@@ -49,6 +53,26 @@ class EnrollmentLocalModel {
   final int? syncedAt;
   final int updatedAt;
 
+  /// `draft_stage` (palier v202), **lu seulement** : `toMap` ne l'écrit
+  /// jamais, l'étape a ses propres écritures (`_markStageIn`).
+  final String? draftStage;
+
+  /// L'instant où le guichet a **confirmé** l'inscription (ISO-8601 UTC),
+  /// posé une seule fois, à la première confirmation : une re-confirmation ne
+  /// le déplace pas. C'est lui qui place l'inscription dans la tranche horaire
+  /// du rythme (TDB v2, contrat §1). `null` : brouillon, ou inscription
+  /// confirmée avant le palier v200 (« heure inconnue »).
+  final String? recordedAt;
+
+  /// « Première scolarisation » (Q9, palier v203) : l'année précédente n'est
+  /// pas un manque. Toujours poussé (`true`/`false`, jamais nul, O3).
+  final bool firstSchooling;
+
+  /// v2.2 (palier v206, contrat §4c) : « Ce n'est pas le même élève »,
+  /// poussé en `student.confirmedNotDuplicate`. Lu seulement : il s'écrit
+  /// par son propre geste.
+  final bool confirmedNotDuplicate;
+
   const EnrollmentLocalModel({
     required this.id,
     required this.studentId,
@@ -59,6 +83,7 @@ class EnrollmentLocalModel {
     this.schoolLevelGroupId,
     required this.enrollmentDate,
     this.enrollmentCode,
+    this.annualMatriculationNumber,
     this.sourceRef,
     this.previousSchoolName,
     this.previousAcademicYear,
@@ -77,6 +102,10 @@ class EnrollmentLocalModel {
     this.syncError,
     this.syncedAt,
     this.updatedAt = 0,
+    this.recordedAt,
+    this.draftStage,
+    this.firstSchooling = false,
+    this.confirmedNotDuplicate = false,
   });
 
   Map<String, Object?> toMap() => {
@@ -107,6 +136,10 @@ class EnrollmentLocalModel {
     'sync_error': syncError,
     'synced_at': syncedAt,
     'updated_at': updatedAt,
+    'recorded_at': recordedAt,
+    'first_schooling': _boolToDb(firstSchooling),
+    // `confirmed_not_duplicate` ne s'écrit que par son geste
+    // (`markNotDuplicate`) : une réécriture du modèle ne l'efface pas.
   };
 
   factory EnrollmentLocalModel.fromMap(Map<String, Object?> m) =>
@@ -120,6 +153,7 @@ class EnrollmentLocalModel {
         schoolLevelGroupId: m['school_level_group_id'] as String?,
         enrollmentDate: m['enrollment_date'] as String,
         enrollmentCode: m['enrollment_code'] as String?,
+        annualMatriculationNumber: m['annual_matriculation_number'] as String?,
         sourceRef: m['source_ref'] as String?,
         previousSchoolName: m['previous_school_name'] as String?,
         previousAcademicYear: m['previous_academic_year'] as String?,
@@ -140,6 +174,11 @@ class EnrollmentLocalModel {
         syncError: m['sync_error'] as String?,
         syncedAt: m['synced_at'] as int?,
         updatedAt: (m['updated_at'] as int?) ?? 0,
+        recordedAt: m['recorded_at'] as String?,
+        draftStage: m['draft_stage'] as String?,
+        firstSchooling: _boolFromDb(m['first_schooling']) ?? false,
+        confirmedNotDuplicate:
+            _boolFromDb(m['confirmed_not_duplicate']) ?? false,
       );
 
   LocalEnrollment toEntity() => LocalEnrollment(
@@ -152,6 +191,7 @@ class EnrollmentLocalModel {
     schoolLevelGroupId: schoolLevelGroupId,
     enrollmentDate: enrollmentDate,
     enrollmentCode: enrollmentCode,
+    annualMatriculationNumber: annualMatriculationNumber,
     previousSchoolName: previousSchoolName,
     previousAcademicYear: previousAcademicYear,
     previousSchoolLevelGroup: previousSchoolLevelGroup,
@@ -167,5 +207,7 @@ class EnrollmentLocalModel {
     emitDocument: emitDocument,
     syncState: SyncState.fromDbValue(syncStatus),
     syncError: syncError,
+    draftStage: DraftStage.fromWire(draftStage),
+    firstSchooling: firstSchooling,
   );
 }

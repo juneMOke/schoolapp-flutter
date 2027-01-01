@@ -3,23 +3,61 @@ import 'dart:async';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:school_app_flutter/core/auth/module_access_registry.dart';
+import 'package:school_app_flutter/core/constants/app_dimensions.dart';
 import 'package:school_app_flutter/core/constants/enrollment_constants.dart';
+import 'package:school_app_flutter/core/constants/menu_constants.dart';
+import 'package:school_app_flutter/core/navigation/route_exit_guard.dart';
+import 'package:school_app_flutter/core/theme/app_motion.dart';
+import 'package:school_app_flutter/dev/component_gallery_page.dart';
+import 'package:school_app_flutter/dev/ticket_print_bench_page.dart';
+import 'package:school_app_flutter/features/my_schools/presentation/helpers/schools_address.dart';
+import 'package:school_app_flutter/features/my_schools/presentation/pages/my_schools_page.dart';
+import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
+import 'package:school_app_flutter/features/attendances/presentation/justifications/pages/justification_queue_page.dart';
 import 'package:school_app_flutter/features/attendances/presentation/pages/attendance_feature_scope.dart';
+import 'package:school_app_flutter/features/attendances/presentation/register/pages/class_presence_page.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_state.dart';
 import 'package:school_app_flutter/features/auth/presentation/pages/forgot_password_email_page.dart';
 import 'package:school_app_flutter/features/auth/presentation/pages/forgot_password_otp_page.dart';
 import 'package:school_app_flutter/features/auth/presentation/pages/login_page.dart';
 import 'package:school_app_flutter/features/auth/presentation/pages/reset_password_page.dart';
-import 'package:school_app_flutter/features/academic_year/presentation/bloc/academic_year_context_bloc.dart';
-import 'package:school_app_flutter/features/boutique/presentation/pages/boutique_dashboard_page.dart';
-import 'package:school_app_flutter/features/boutique/presentation/pages/boutique_page.dart';
+import 'package:school_app_flutter/features/boutique/presentation/stock/pages/boutique_stock_page.dart';
+import 'package:school_app_flutter/features/boutique/presentation/dash/pages/shop_dash_scope.dart';
+import 'package:school_app_flutter/features/boutique/presentation/pos/pages/boutique_pos_page.dart';
+import 'package:school_app_flutter/features/classes/presentation/lists/pages/class_lists_page.dart';
+import 'package:school_app_flutter/features/classes/presentation/context/classes_list_intent.dart';
+import 'package:school_app_flutter/features/classes/presentation/dashboard/pages/classes_dash_page.dart';
+import 'package:school_app_flutter/features/classes/presentation/pages/classes_feature_scope.dart';
+import 'package:school_app_flutter/features/classes/presentation/pages/classes_list_page.dart';
+import 'package:school_app_flutter/features/classes/presentation/distribution/pages/classes_distribution_page.dart';
 import 'package:school_app_flutter/features/communication/presentation/pages/announcement_templates_page.dart';
 import 'package:school_app_flutter/features/communication/presentation/pages/announcements_page.dart';
-import 'package:school_app_flutter/features/expense/presentation/pages/expense_dashboard_page.dart';
+import 'package:school_app_flutter/features/configuration/presentation/pages/configuration_page.dart';
+import 'package:school_app_flutter/features/configuration/presentation/pages/configuration_settings_page.dart';
+import 'package:school_app_flutter/features/documents/presentation/pages/documents_feature_scope.dart';
+import 'package:school_app_flutter/features/documents/presentation/pages/documents_page.dart';
+import 'package:school_app_flutter/features/enrollment/dossier/presentation/navigation/dossier_route.dart';
+import 'package:school_app_flutter/features/enrollment/dossier/presentation/pages/dossier_page.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/context/enrollment_detail_intent.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/pages/enrollment_detail_page.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/pages/enrollment_feature_scope.dart';
+import 'package:school_app_flutter/features/enrollment/presentation/pages/pre_registrations_page.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/cubit/assistant_launch.dart';
+import 'package:school_app_flutter/features/enrollment/wizard/presentation/pages/assistant_page.dart';
+import 'package:school_app_flutter/features/expense/dashboard_v2/presentation/pages/expense_overview_page.dart';
 import 'package:school_app_flutter/features/expense/presentation/pages/expense_feature_scope.dart';
-import 'package:school_app_flutter/features/expense/presentation/pages/expense_queue_page.dart';
-import 'package:school_app_flutter/features/expense/presentation/pages/expense_register_page.dart';
+import 'package:school_app_flutter/features/expense/queue_v2/presentation/pages/expense_queue_v2_page.dart';
+import 'package:school_app_flutter/features/expense/salaries_v2/presentation/pages/salaries_page.dart';
+import 'package:school_app_flutter/features/expense/register_v2/presentation/pages/expense_register_v2_page.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/account/navigation/cashier_account_transition.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/account/pages/cashier_account_page.dart';
+import 'package:school_app_flutter/features/finance/cashier/presentation/collect/pages/cashier_collect_page.dart';
+import 'package:school_app_flutter/features/finance/presentation/pages/finance_feature_scope.dart';
+import 'package:school_app_flutter/features/finance/presentation/pages/tickets_to_print_page.dart';
+import 'package:school_app_flutter/features/home/presentation/pages/home_page.dart';
+import 'package:school_app_flutter/features/home/presentation/widget/shell/shell_side_menu_frame.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/pages/hr_dashboard_page.dart';
 import 'package:school_app_flutter/features/hr_personnel/presentation/pages/hr_personnel_file_page.dart';
 import 'package:school_app_flutter/features/hr_presence/presentation/pages/hr_presence_dashboard_page.dart';
@@ -29,48 +67,25 @@ import 'package:school_app_flutter/features/hr_presence/presentation/pages/hr_pr
 import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_advances_page.dart';
 import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_arrears_page.dart';
 import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_dashboard_page.dart';
+import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_records_page.dart';
+import 'package:school_app_flutter/features/payroll/presentation/payments/pages/payroll_payments_page.dart';
 import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_settings_page.dart';
-import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_page.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/context/enrollment_detail_intent.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/pages/enrollment_detail_page.dart';
-import 'package:school_app_flutter/features/documents/presentation/pages/documents_feature_scope.dart';
-import 'package:school_app_flutter/features/documents/presentation/pages/documents_page.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/pages/enrollment_feature_scope.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/pages/first_registration_page.dart';
-import 'package:school_app_flutter/features/enrollment/presentation/pages/pre_registrations_page.dart';
-import 'package:school_app_flutter/features/finance/presentation/pages/facturation_page.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/pages/fee_control_feature_scope.dart';
 import 'package:school_app_flutter/features/recouvrement/presentation/pages/recouvrement_dashboard_page.dart';
-import 'package:school_app_flutter/features/finance/presentation/pages/finance_feature_scope.dart';
-import 'package:school_app_flutter/features/fees_dashboard/presentation/pages/fees_dashboard_page.dart';
-import 'package:school_app_flutter/features/finance/presentation/pages/tickets_to_print_page.dart';
-import 'package:school_app_flutter/features/configuration/presentation/pages/configuration_page.dart';
-import 'package:school_app_flutter/features/configuration/presentation/pages/configuration_settings_page.dart';
-import 'package:school_app_flutter/features/home/presentation/pages/home_page.dart';
 import 'package:school_app_flutter/features/splash/presentation/pages/splash_page.dart';
-import 'package:school_app_flutter/core/auth/module_access_registry.dart';
-import 'package:school_app_flutter/core/navigation/route_exit_guard.dart';
-import 'package:school_app_flutter/core/constants/menu_constants.dart';
+import 'package:school_app_flutter/features/student_photo/presentation/session/photo_session_page.dart';
+import 'package:school_app_flutter/features/student_photo/presentation/widgets/photo_capture_support.dart';
 import 'package:school_app_flutter/router/app_routes_names.dart';
-
-// Debug import — uniquement accédé via kDebugMode
-import 'package:school_app_flutter/dev/component_gallery_page.dart';
-import 'package:school_app_flutter/dev/ticket_print_bench_page.dart';
-import 'package:school_app_flutter/features/classes/presentation/context/classes_list_intent.dart';
-import 'package:school_app_flutter/features/classes/presentation/pages/classes_feature_scope.dart';
-import 'package:school_app_flutter/features/classes/presentation/pages/classes_list_page.dart';
-import 'package:school_app_flutter/features/classes/presentation/pages/classes_organisation_page.dart';
-import 'package:school_app_flutter/features/classes/presentation/pages/classes_stats_dashboard_page.dart';
-import 'package:school_app_flutter/router/return_location.dart';
-import 'package:school_app_flutter/router/router_extra_codec.dart';
 import 'package:school_app_flutter/router/boutique_sale_routes.dart';
 import 'package:school_app_flutter/router/hr_agent_routes.dart';
 import 'package:school_app_flutter/router/legacy_fee_control_redirect.dart';
+import 'package:school_app_flutter/router/return_location.dart';
+import 'package:school_app_flutter/router/router_extra_codec.dart';
 import 'package:school_app_flutter/router/student_record_routes.dart';
-import 'package:school_app_flutter/features/attendances/presentation/register/pages/class_presence_page.dart';
-import 'package:school_app_flutter/features/attendances/presentation/justifications/pages/justification_queue_page.dart';
-import 'package:school_app_flutter/features/student_photo/presentation/widgets/photo_capture_support.dart';
-import 'package:school_app_flutter/features/student_photo/presentation/session/photo_session_page.dart';
+
+// Finances v2 · tableau de bord
+
+// Debug import — uniquement accédé via kDebugMode
 
 class RouterNotifier extends ChangeNotifier {
   final AuthBloc _authBloc;
@@ -197,8 +212,9 @@ class AppRouter {
           matchedLocation: state.matchedLocation,
           location: state.uri,
           isColdStart: isColdStart,
+          landing: authBloc.state.landing,
         );
-        if (authBloc.state.status == AuthStatus.authenticated) {
+        if (authBloc.state.isSignedIn) {
           isColdStart = false;
         }
         return redirect;
@@ -223,6 +239,7 @@ class AppRouter {
     required String matchedLocation,
     required Uri location,
     bool isColdStart = false,
+    String? landing,
   }) {
     final isAuthenticated = authStatus == AuthStatus.authenticated;
     final isAuthLoading =
@@ -245,8 +262,27 @@ class AppRouter {
         ? sanitizeReturnLocation(location.toString())
         : null;
 
+    // Une école se ferme, l'autre s'ouvre : l'adresse de l'une ne vaut rien dans
+    // l'autre. Seule celle qu'on a demandée ([landing]) y mène.
+    if (authStatus == AuthStatus.switching) {
+      return isOnSplash
+          ? null
+          : withReturnLocation('/splash', sanitizeReturnLocation(landing));
+    }
+
     if (isAuthLoading) {
       return isOnSplash ? null : withReturnLocation('/splash', pendingReturn);
+    }
+
+    final isOnMySchools = matchedLocation.startsWith(
+      AppRoutesNames.mySchoolsPath,
+    );
+    if (authStatus == AuthStatus.choosingSchool) {
+      if (isOnMySchools) return null;
+      return pendingReturn != null &&
+              pendingReturn.startsWith(AppRoutesNames.mySchoolsPath)
+          ? pendingReturn
+          : AppRoutesNames.mySchoolsPath;
     }
 
     if (!isAuthenticated) {
@@ -290,6 +326,10 @@ class AppRouter {
       return isOnSplash ? null : splashHold;
     }
 
+    // Dans une école, leur liste s'atteint par le sélecteur, qui la quitte
+    // d'abord ; son adresse seule ramène à l'accueil.
+    if (isOnMySchools) return AppRoutesNames.homePath;
+
     if (isOnAuthFlow || isOnSplash) {
       // La garde de permission s'applique à l'adresse rendue comme à toute
       // autre : un lien profond ne contourne pas ADR-014 §2.9.
@@ -325,6 +365,17 @@ class AppRouter {
       path: '/login',
       name: AppRoutesNames.login,
       builder: (context, state) => const LoginPage(),
+    ),
+    // Hors de la coquille et de toute école : le choix de l'école.
+    GoRoute(
+      path: AppRoutesNames.mySchoolsPath,
+      name: AppRoutesNames.mySchools,
+      builder: (context, state) => MySchoolsPage(
+        address: SchoolsAddress.of(state.uri),
+        onAddress: (address) => address.sameStepAs(SchoolsAddress.of(state.uri))
+            ? Router.neglect(context, () => context.go(address.location))
+            : context.go(address.location),
+      ),
     ),
     GoRoute(
       path: '/forgot-password/email',
@@ -416,21 +467,77 @@ class AppRouter {
         ),
         GoRoute(
           path: AppRoutesNames.premiereInscription,
-          builder: (context, state) => const FirstRegistrationPage(),
+          // La liste dans la coquille, pas nue : quitter l'assistant (brouillon
+          // gardé, inscription confirmée, Précédent) revient à cette adresse,
+          // et le menu doit y être, à tous les formats.
+          builder: (context, state) =>
+              const HomePage(subMenuId: MenuConstants.premiereInscriptionId),
+          routes: [
+            // L'assistant v2 (page 2/3), plein écran au-dessus de la liste.
+            // Une seule adresse pour la saisie neuve et la reprise
+            // (`?brouillon=`) : la page garde son état quand l'adresse suit
+            // l'étape (`?etape=`, Q2).
+            GoRoute(
+              path: AppRoutesNames.assistantSegment,
+              onExit: RouteExitGuard.onExit,
+              // M1 (spec v2.1) : l'assistant apparaît en fondu au-dessus de
+              // la liste en montant de 14 px (0,97 → 1) ; l'inverse à la
+              // fermeture. En mouvement réduit : d'un coup.
+              pageBuilder: (context, state) => CustomTransitionPage<void>(
+                key: state.pageKey,
+                transitionDuration: AppMotion.layout,
+                reverseTransitionDuration: AppMotion.standard,
+                transitionsBuilder: _assistantTransition,
+                // Spec v2.2 : le menu de l'école reste visible à gauche ; en
+                // sortir pose d'abord la question de la saisie en cours.
+                child: ShellSideMenuFrame(
+                  subMenuId: MenuConstants.premiereInscriptionId,
+                  child: AssistantPage(
+                    launch: AssistantLaunch.fromQuery(
+                      state.uri.queryParameters,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
         GoRoute(
           path: '${EnrollmentConstants.enrollmentDetailRoute}/:enrollmentId',
           // Précédent du navigateur : même question que le retour système.
           onExit: RouteExitGuard.onExit,
-          builder: (context, state) {
+          pageBuilder: (context, state) {
             final enrollmentId = state.pathParameters['enrollmentId']!;
+            // Le dossier v2 d'un élève inscrit (`?vue=dossier`, Q2) : plein
+            // écran en fondu (M1) ; la sortie s'efface (M7).
+            if (DossierRoute.matches(state.uri.queryParameters)) {
+              return CustomTransitionPage<void>(
+                key: state.pageKey,
+                transitionDuration: AppMotion.medium,
+                reverseTransitionDuration: AppMotion.standard,
+                transitionsBuilder: _dossierTransition,
+                // Spec v2.2 : le menu de l'école reste visible à gauche.
+                child: ShellSideMenuFrame(
+                  subMenuId: MenuConstants.premiereInscriptionId,
+                  child: DossierPage(
+                    enrollmentId: enrollmentId,
+                    initialSection: DossierRoute.sectionOf(
+                      state.uri.queryParameters,
+                    ),
+                  ),
+                ),
+              );
+            }
             final intent = EnrollmentDetailIntent.fromRouteContext(
               enrollmentId: enrollmentId,
               queryParameters: state.uri.queryParameters,
               extra: state.extra,
             );
 
-            return EnrollmentDetailPage(intent: intent);
+            return MaterialPage<void>(
+              key: state.pageKey,
+              child: EnrollmentDetailPage(intent: intent),
+            );
           },
         ),
       ],
@@ -440,13 +547,57 @@ class AppRouter {
       routes: [
         GoRoute(
           path: AppRoutesNames.financesDashboard,
-          builder: (context, state) => const FeesDashboardPage(),
+          // Finances v2 · tableau de bord — remplace l'écran v1 (retiré plus
+          // tard avec le module `fees_dashboard`).
+          // Dans la coquille : ouverte par un lien, la page garde le menu.
+          builder: (context, state) =>
+              const HomePage(subMenuId: MenuConstants.financesDashboardId),
+        ),
+        // Finances v2 · frais et échéances
+        GoRoute(
+          path: AppRoutesNames.finFees,
+          builder: (context, state) =>
+              const HomePage(subMenuId: MenuConstants.finFeesId),
         ),
         GoRoute(
           path: AppRoutesNames.facturations,
-          // Hors de la coquille, l'écran porte sa propre barre, avec le retour.
-          builder: (context, state) => const FacturationPage.fromRoute(),
+          // Finances v2 · encaissement : la recherche, le compte et
+          // l'encaissement v2 remplacent la Facturation ; le compte v1
+          // (detail) ne sert plus que les liens des autres modules.
+          builder: (context, state) =>
+              const HomePage(subMenuId: MenuConstants.facturationsId),
           routes: [
+            GoRoute(
+              path: AppRoutesNames.cashierAccountSegment,
+              // M3, M4 : le menu et la barre restent, le compte glisse.
+              pageBuilder: (context, state) => cashierPage<void>(
+                context,
+                state,
+                CashierAccountPage(
+                  studentId: state.pathParameters['studentId']!,
+                ),
+              ),
+              routes: [
+                GoRoute(
+                  path: AppRoutesNames.cashierCollectSegment,
+                  // R11 : quitter un encaissement commencé demande.
+                  onExit: RouteExitGuard.onExit,
+                  pageBuilder: (context, state) => cashierPage<String>(
+                    context,
+                    state,
+                    CashierCollectPage(
+                      studentId: state.pathParameters['studentId']!,
+                      preset: CashierCollectPage.presetOf(
+                        state.uri.queryParameters,
+                      ),
+                      academicYearId: state
+                          .uri
+                          .queryParameters[AppRoutesNames.collectYearParam],
+                    ),
+                  ),
+                ),
+              ],
+            ),
             StudentRecordRoutes.facturationDetail(),
             GoRoute(
               path: MenuConstants.ticketsToPrintSegment,
@@ -482,20 +633,25 @@ class AppRouter {
     // du module (I-4) commencerait à se défaire par le partage d'un scope.
     GoRoute(
       path: AppRoutesNames.boutiqueAchats,
-      // Précédent du navigateur : le panier en cours pose la question.
-      onExit: RouteExitGuard.onExit,
-      builder: (context, state) => const BoutiquePage(),
+      builder: (context, state) => const BoutiquePosPage(),
     ),
     GoRoute(
       path: AppRoutesNames.boutiqueDashboard,
-      builder: (context, state) => const BoutiqueDashboardPage(),
+      builder: (context, state) => const ShopDashScreen(),
       routes: [BoutiqueSaleRoutes.sale()],
     ),
-    // L'historique a laissé place au tableau de bord : un favori sur l'ancienne
-    // adresse y mène au lieu d'une page introuvable.
+    GoRoute(
+      path: AppRoutesNames.boutiqueStock,
+      // Précédent du navigateur : les prix en cours de saisie posent la
+      // question.
+      onExit: RouteExitGuard.onExit,
+      builder: (context, state) => const BoutiqueStockPage(),
+    ),
+    // L'ancienne page « Ventes » est l'onglet Journal du tableau de bord.
     GoRoute(
       path: AppRoutesNames.boutiqueLegacyHistory,
-      redirect: (context, state) => AppRoutesNames.boutiqueDashboard,
+      redirect: (context, state) =>
+          BoutiqueSaleRoutes.journalOf(AppRoutesNames.boutiqueDashboard),
     ),
     // Les dépenses ont leur menu et leur scope : il hydrate le registre et le
     // taux du jour au montage. Aucun partage avec Finances — la source de fonds
@@ -505,15 +661,19 @@ class AppRouter {
       routes: [
         GoRoute(
           path: AppRoutesNames.expenseDashboard,
-          builder: (context, state) => const ExpenseDashboardPage(),
+          builder: (context, state) => const ExpenseOverviewPage(),
         ),
         GoRoute(
           path: AppRoutesNames.expenseRegister,
-          builder: (context, state) => const ExpenseRegisterPage(),
+          builder: (context, state) => const ExpenseRegisterV2Page(),
         ),
         GoRoute(
           path: AppRoutesNames.expenseQueue,
-          builder: (context, state) => const ExpenseQueuePage(),
+          builder: (context, state) => const ExpenseQueueV2Page(),
+        ),
+        GoRoute(
+          path: AppRoutesNames.expenseSalaries,
+          builder: (context, state) => const SalariesPage(),
         ),
       ],
     ),
@@ -535,7 +695,7 @@ class AppRouter {
       MenuConstants.hrStaffFileLegacyId: AppRoutesNames.hrPersonnelFile,
       MenuConstants.hrStaffAttendanceLegacyId:
           AppRoutesNames.hrPresenceRegister,
-      MenuConstants.hrPayrollId: AppRoutesNames.hrPayroll,
+      MenuConstants.hrPayrollLegacyId: AppRoutesNames.hrPayrollPayments,
       MenuConstants.hrPayrollArrearsId: AppRoutesNames.hrPayrollArrears,
     }.entries)
       GoRoute(
@@ -546,9 +706,19 @@ class AppRouter {
       path: AppRoutesNames.hrPayrollDashboard,
       builder: (context, state) => const PayrollDashboardPage(),
     ),
+    // L'ancien livre du mois : un favori mène à Paiements.
     GoRoute(
-      path: AppRoutesNames.hrPayroll,
-      builder: (context, state) => const PayrollPage(),
+      path:
+          '/${MenuConstants.hrPayrollMenuId}/${MenuConstants.hrPayrollLegacyId}',
+      redirect: (context, state) => AppRoutesNames.hrPayrollPayments,
+    ),
+    GoRoute(
+      path: AppRoutesNames.hrPayrollPayments,
+      builder: (context, state) => const PayrollPaymentsPage(),
+    ),
+    GoRoute(
+      path: AppRoutesNames.hrPayrollRecords,
+      builder: (context, state) => const PayrollRecordsPage(),
     ),
     GoRoute(
       path: AppRoutesNames.hrPayrollAdvances,
@@ -597,16 +767,15 @@ class AppRouter {
       routes: [
         GoRoute(
           path: AppRoutesNames.classesDashboard,
-          builder: (context, state) => const ClassesStatsDashboardPage(),
+          builder: (context, state) => const ClassesDashPage(),
         ),
         GoRoute(
           path: AppRoutesNames.organisation,
-          builder: (context, state) => const ClassesOrganisationPage(),
+          builder: (context, state) => const ClassesDistributionPage(),
         ),
         GoRoute(
           path: AppRoutesNames.classesList,
-          builder: (context, state) =>
-              const ClassesListPage(intent: ClassesListIntent.classesList()),
+          builder: (context, state) => const ClassListsPage(),
         ),
         GoRoute(
           path: AppRoutesNames.disciplinesList,
@@ -665,5 +834,53 @@ class AppRouter {
   static Page<void> _shellPage(String? subMenuId) => MaterialPage<void>(
     key: _shellPageKey,
     child: HomePage(subMenuId: subMenuId),
+  );
+}
+
+/// M1 du dossier : le plein écran en fondu ; mouvement réduit, d'un coup.
+Widget _dossierTransition(
+  BuildContext context,
+  Animation<double> animation,
+  Animation<double> secondaryAnimation,
+  Widget child,
+) {
+  if (MediaQuery.maybeOf(context)?.disableAnimations ?? false) return child;
+  return FadeTransition(
+    opacity: CurvedAnimation(
+      parent: animation,
+      curve: AppMotion.outCurve,
+      reverseCurve: AppMotion.inCurve,
+    ),
+    child: child,
+  );
+}
+
+Widget _assistantTransition(
+  BuildContext context,
+  Animation<double> animation,
+  Animation<double> secondaryAnimation,
+  Widget child,
+) {
+  if (MediaQuery.maybeOf(context)?.disableAnimations ?? false) return child;
+  final curved = CurvedAnimation(
+    parent: animation,
+    curve: AppMotion.outCurve,
+    reverseCurve: AppMotion.inCurve,
+  );
+  return FadeTransition(
+    opacity: curved,
+    child: AnimatedBuilder(
+      animation: curved,
+      child: child,
+      builder: (context, child) => Transform.translate(
+        offset: Offset(0, AppDimensions.asstBlockRise * (1 - curved.value)),
+        child: Transform.scale(
+          scale:
+              AppDimensions.asstAlertStartScale +
+              (1 - AppDimensions.asstAlertStartScale) * curved.value,
+          child: child,
+        ),
+      ),
+    ),
   );
 }

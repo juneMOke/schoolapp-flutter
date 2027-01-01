@@ -1,9 +1,8 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:school_app_flutter/features/school_calendar/domain/entities/calendar_enums.dart';
 import 'package:school_app_flutter/features/school_calendar/presentation/widgets/calendar/calendar_actions_row.dart';
+import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 Widget _app(Widget child) => MaterialApp(
@@ -18,26 +17,27 @@ Widget _app(Widget child) => MaterialApp(
   home: Scaffold(body: child),
 );
 
-CalendarActionsRow _row({
+Widget _row({
   required bool compact,
   bool canWrite = true,
-  CalendarPhase phase = CalendarPhase.inForce,
+  bool publishEnabled = true,
   VoidCallback? print,
   VoidCallback? duplicate,
   VoidCallback? publish,
-}) => CalendarActionsRow(
-  phase: phase,
-  canWrite: canWrite,
-  compact: compact,
-  actions: CalendarActions(
+}) {
+  final actions = CalendarActions(
     openElement: (_) {},
     addOn: (_) {},
     back: () {},
     print: print,
     duplicate: duplicate,
     publish: publish,
-  ),
-);
+    publishEnabled: publishEnabled,
+  );
+  return compact
+      ? CalendarPhoneActions(actions: actions, canWrite: canWrite)
+      : CalendarActionButtons(actions: actions, canWrite: canWrite);
+}
 
 void main() {
   void phone(WidgetTester tester) {
@@ -46,28 +46,26 @@ void main() {
     addTearDown(tester.view.reset);
   }
 
-  testWidgets('téléphone : l’aide dit « Touchez », jamais « Cliquez »', (
-    tester,
-  ) async {
-    phone(tester);
-    await tester.pumpWidget(_app(_row(compact: true)));
-    expect(find.textContaining('Touchez un jour'), findsOneWidget);
-    expect(find.textContaining('Cliquez'), findsNothing);
+  testWidgets('hors ligne : Publier se voit, grisé ; sans droit, pas '
+      'd’Ajouter', (tester) async {
+    await tester.pumpWidget(
+      _app(
+        _row(
+          compact: false,
+          canWrite: false,
+          publish: () {},
+          publishEnabled: false,
+        ),
+      ),
+    );
+    expect(find.text('Ajouter'), findsNothing);
+    final button = tester.widget<EteeloButton>(
+      find.widgetWithText(EteeloButton, 'Publier'),
+    );
+    expect(button.onPressed, isNull);
   });
 
-  testWidgets('tablette (doigt) : « Touchez un jour libre »', (tester) async {
-    await tester.pumpWidget(_app(_row(compact: false)));
-    expect(find.textContaining('Touchez un jour libre'), findsOneWidget);
-  });
-
-  testWidgets('poste (souris) : « Cliquez »', (tester) async {
-    debugDefaultTargetPlatformOverride = TargetPlatform.windows;
-    await tester.pumpWidget(_app(_row(compact: false, canWrite: false)));
-    expect(find.textContaining('Cliquez un élément'), findsOneWidget);
-    debugDefaultTargetPlatformOverride = null;
-  });
-
-  testWidgets('téléphone : l’aide au-dessus, Imprimer et Dupliquer en '
+  testWidgets('téléphone : Imprimer et Dupliquer en '
       'icônes de 48 dp, Ajouter sur la ligne (pas de « ⋯ »)', (tester) async {
     phone(tester);
     var printed = 0;
@@ -77,9 +75,6 @@ void main() {
     expect(find.text('Imprimer'), findsNothing);
     expect(find.byTooltip("Plus d'actions"), findsNothing);
     expect(find.text('Ajouter'), findsOneWidget);
-    final help = tester.getCenter(find.textContaining('Touchez un jour'));
-    final add = tester.getCenter(find.text('Ajouter'));
-    expect(help.dy, lessThan(add.dy));
     final icon = find.byTooltip('Imprimer');
     expect(tester.getSize(icon).height, greaterThanOrEqualTo(48));
     await tester.tap(icon);
@@ -91,14 +86,7 @@ void main() {
       'ligne', (tester) async {
     phone(tester);
     await tester.pumpWidget(
-      _app(
-        _row(
-          compact: true,
-          phase: CalendarPhase.draft,
-          duplicate: () {},
-          publish: () {},
-        ),
-      ),
+      _app(_row(compact: true, duplicate: () {}, publish: () {})),
     );
     final add = tester.getCenter(find.text('Ajouter'));
     final publish = tester.getCenter(find.text('Publier'));

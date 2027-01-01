@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart' show listEquals;
+import 'package:flutter/foundation.dart' show listEquals, setEquals;
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/features/enrollment/presentation/widgets/guardian_info/guardian_step_drafts.dart';
 import 'package:school_app_flutter/features/enrollment/offline/domain/usecases/probe_guardian_use_case.dart';
@@ -46,6 +46,31 @@ class GuardianInfoStep extends StatefulWidget {
   final ValueChanged<String?>? onEmergencyContactCommitted;
   final EnrollmentStepSubmitController? stepController;
 
+  /// Assistant v2 (opt-in) : sans tuteur, l'étape s'ouvre sur une carte
+  /// vierge plutôt que sur l'état vide. Tant qu'elle reste vierge, elle ne
+  /// compte pas — l'étape reste « sans tuteur », valide et passable.
+  final bool startWithBlankGuardian;
+
+  /// Assistant v2 (opt-out) : l'enregistrement se dit déjà « Brouillon
+  /// enregistré à … » ; le bandeau du bas y couvrirait « Continuer ».
+  final bool announceSave;
+
+  /// Dossier v2 (opt-in) : fourni, l'étape n'écrit plus le brouillon — elle
+  /// remet ses tuteurs à l'hôte, qui les enregistre avec le reste de sa
+  /// saisie. Vaut pour « Enregistrer » comme pour les écritures immédiates
+  /// (rattachement d'un parent trouvé). L'hôte porte aussi le droit d'écrire.
+  final ValueChanged<List<ConfirmParentDraft>>? onDraftsSubmitted;
+
+  /// Faux (dossier v2) : aucun tuteur ENREGISTRÉ ne se retire — le serveur
+  /// ne détache pas un tuteur d'un dossier confirmé. Une carte commencée
+  /// dans cette saisie, jamais enregistrée, garde sa corbeille.
+  final bool allowRemoval;
+
+  /// Habillage de l'assistant v2.2 : cartes numérotées, sans l'en-tête
+  /// « Informations des tuteurs » ni l'encart de rattachement (le pied suffit).
+  /// Désactivé par défaut (parcours v1, dossier).
+  final bool numbered;
+
   const GuardianInfoStep({
     super.key,
     required this.parentDetails,
@@ -57,6 +82,11 @@ class GuardianInfoStep extends StatefulWidget {
     this.isEditable = true,
     this.onEmergencyContactCommitted,
     this.stepController,
+    this.startWithBlankGuardian = false,
+    this.announceSave = true,
+    this.onDraftsSubmitted,
+    this.allowRemoval = true,
+    this.numbered = false,
   });
 
   @override
@@ -146,6 +176,34 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
 
   void submitForm() => _onSave();
 
+  /// Dossier v2 : la saisie telle qu'à l'écran, lue à l'instant où l'hôte
+  /// enregistre — jamais une copie remise plus tôt (un rattachement, puis
+  /// une retouche). [revealIssues] : une saisie touchée mais invalide montre
+  /// ce qui manque, comme « Enregistrer ».
+  GuardianStepSnapshot snapshot({bool revealIssues = false}) {
+    final touched = _isDirty || _compositionChanged;
+    if (revealIssues && touched && !_isValid) _onSave();
+    return GuardianStepSnapshot(
+      valid: _isValid,
+      touched: touched,
+      drafts: _buildConfirmParentDrafts(),
+    );
+  }
+
+  /// Une carte ajoutée, rattachée ou retirée depuis l'ouverture (une carte
+  /// vierge ouverte d'office ne compte pas).
+  bool get _compositionChanged {
+    final now = {
+      for (final p in _editableParentDetails)
+        if (!_isUntouchedBlank(p.id)) p.id,
+    };
+    return !setEquals(now, {for (final p in widget.parentDetails) p.id});
+  }
+
+  /// Une carte commencée dans cette saisie, jamais enregistrée.
+  bool _isUnsavedCard(String parentId) =>
+      !widget.parentDetails.any((p) => p.id == parentId);
+
   @override
   void initState() {
     super.initState();
@@ -154,6 +212,9 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
     _recomputeFormState(notifyParent: false);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
+      if (widget.startWithBlankGuardian && _editableParentDetails.isEmpty) {
+        _onAddGuardian();
+      }
       _emitStepState();
     });
 
@@ -280,6 +341,11 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
     }
   }
 
+  bool _isUntouchedBlank(String id) =>
+      widget.startWithBlankGuardian &&
+      _itemStatesByParentId[id]?.dirty != true &&
+      (_currentValuesByParentId[id]?.isBlank ?? false);
+
   void _recomputeFormState({bool notifyParent = true}) {
     if (_isHydratingFromDetail) return;
 
@@ -293,8 +359,10 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
       return;
     }
 
+    // Une carte vierge ouverte d'office ne compte pas (assistant v2).
     final parentIds = _editableParentDetails
         .map((p) => p.id)
+        .where((id) => !_isUntouchedBlank(id))
         .toList(growable: false);
 
     // Zéro tuteur est valide (R2, dossier « à compléter ») ; un tuteur saisi
@@ -375,6 +443,20 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
   /// Écrit tous les tuteurs saisis dans le brouillon local (sémantique
   /// « remplace l'ensemble » — pas de create/update/unlink individuel).
   void _dispatchDraftGuardians() {
+    // Dossier v2 : l'hôte reçoit les tuteurs et les enregistre lui-même ;
+    // aucun aller-retour par le bloc, rien à attendre.
+    final submit = widget.onDraftsSubmitted;
+    if (submit != null) {
+      submit(_buildConfirmParentDrafts());
+      if (_awaitingDraftSave || _isBatchSaving) {
+        setState(() {
+          _awaitingDraftSave = false;
+          _isBatchSaving = false;
+        });
+      }
+      _onSavingChanged(false);
+      return;
+    }
     // Ceinture : seul point de passage des trois chemins d'écriture (save,
     // rattachement, suppression). Un CTA futur qui rappellerait cette méthode
     // reste fermé sans avoir à y penser.
@@ -425,10 +507,12 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
       if (_showValidationHints) _showValidationHints = false;
     });
     _onSavingChanged(false);
-    AppSnackBar.showSuccess(
-      context,
-      AppLocalizations.of(context)!.academicInfoSaveSuccess,
-    );
+    if (widget.announceSave) {
+      AppSnackBar.showSuccess(
+        context,
+        AppLocalizations.of(context)!.academicInfoSaveSuccess,
+      );
+    }
     widget.onRefreshRequested?.call();
   }
 
@@ -556,11 +640,35 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
     _linkFoundParent(found, replacedParentId: targetParentId);
   }
 
+  String? _blankCardId() {
+    for (final p in _editableParentDetails) {
+      if (_linkedFromSearchParentIds.contains(p.id)) continue;
+      final v = _currentValuesByParentId[p.id];
+      final typed = v == null
+          ? [
+              p.lastName,
+              p.surname ?? '',
+              p.firstName,
+              p.email,
+              p.phoneNumber ?? '',
+            ]
+          : [v.lastName, v.surname, v.firstName, v.email, ...v.allPhones];
+      if (typed.every((t) => t.trim().isEmpty)) return p.id;
+    }
+    return null;
+  }
+
   /// Pied d'étape « Rattacher un parent existant » : une carte neuve, aussitôt
   /// rattachée à la fiche choisie. Recherche abandonnée : la carte vide
   /// disparaît, rien n'a été écrit.
   Future<void> _onLinkExistingFromFooter() async {
     if (!widget.isEditable || _isBusy) return;
+    // Cartes numérotées : la fiche choisie prend la carte encore vierge,
+    // sinon un « Tuteur 1 » vide resterait à côté d'elle.
+    if (widget.numbered) {
+      final blank = _blankCardId();
+      if (blank != null) return _onLinkExistingParent(blank);
+    }
     final cardId = _onAddGuardian();
     if (cardId == null) return;
     final found = await showParentSearchDialog(context: context);
@@ -796,11 +904,13 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
   /// mutait quand même la composition des tuteurs ; la mutation partait ensuite
   /// dans l'agrégat finalisé par quelqu'un d'autre, donc acceptée par le
   /// serveur et attribuée au mauvais auteur.
-  bool _canWrite(BuildContext context) => PermissionGate.allows(
-    context,
-    kEnrollmentSubmitAccess.requires,
-    requiresAll: kEnrollmentSubmitAccess.requiresAll,
-  );
+  bool _canWrite(BuildContext context) =>
+      widget.onDraftsSubmitted != null ||
+      PermissionGate.allows(
+        context,
+        kEnrollmentSubmitAccess.requires,
+        requiresAll: kEnrollmentSubmitAccess.requiresAll,
+      );
 
   /// Rend compte de la désignation partie en ligne.
   ///
@@ -846,7 +956,8 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
   @override
   Widget build(BuildContext context) {
     return EnrollmentDraftStepSaveListener(
-      enabled: true,
+      // Remis à l'hôte : aucune écriture du bloc à écouter.
+      enabled: widget.onDraftsSubmitted == null,
       isAwaiting: () => _awaitingDraftSave,
       onSaved: _onDraftSaved,
       onError: _onDraftError,
@@ -886,12 +997,14 @@ class GuardianInfoStepState extends State<GuardianInfoStep> {
 
   Widget _buildBody(BuildContext context) {
     return GuardianInfoStepBody(
+      numbered: widget.numbered,
       parentDetails: _editableParentDetails,
       onItemStateChanged: _onParentItemStateChanged,
       onItemValueChanged: _onParentItemValueChanged,
       onAddParent: _onAddGuardian,
       onLinkExistingParent: _onLinkExistingParent,
       onRemoveParent: _onRemoveGuardianRequested,
+      canRemoveParent: widget.allowRemoval ? null : _isUnsavedCard,
       onOpenParent: _onOpenParent,
       onPrimaryParentChanged: _onPrimaryParentChanged,
       expandedParentId: _expandedParentId,

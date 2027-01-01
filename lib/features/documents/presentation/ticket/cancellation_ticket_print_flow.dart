@@ -18,6 +18,7 @@ import 'package:school_app_flutter/features/documents/presentation/ticket/cancel
 import 'package:school_app_flutter/features/documents/presentation/ticket/provisional_ticket_print_flow.dart';
 import 'package:school_app_flutter/features/documents/presentation/ticket/provisional_ticket_printer.dart';
 import 'package:school_app_flutter/features/documents/presentation/ticket/thermal_ticket_outcome.dart';
+import 'package:school_app_flutter/features/documents/presentation/ticket/ticket_preview_request.dart';
 import 'package:school_app_flutter/features/documents/presentation/ticket/thermal_ticket_printer.dart';
 import 'package:school_app_flutter/features/school/data/school_logo_band_loader.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -37,6 +38,10 @@ import 'package:school_app_flutter/features/documents/presentation/ticket/ticket
 /// Rend `true` quand la thermique a sorti le papier ; la file le sait alors. Le
 /// spouleur ne le prouve pas : il rend la main dès qu'il accepte le document.
 ///
+/// [openPreview] remplace la visionneuse partagée par l'aperçu de l'écran
+/// appelant, le même que pour un ticket de paiement ; les contrôles,
+/// l'impression et la trace restent ceux d'ici.
+///
 /// [previewBuilder] substitue l'aperçu pour les tests, comme dans
 /// `printProvisionalTicketWithFallback`.
 Future<bool> printCancellationTicket(
@@ -45,6 +50,7 @@ Future<bool> printCancellationTicket(
   required ScaffoldMessengerState? messenger,
   Widget Function(BuildContext context, PrintableDocument document)?
   previewBuilder,
+  TicketPreviewOpener? openPreview,
 }) async {
   final l10n = AppLocalizations.of(context)!;
   final cutNotice = l10n.ticketCutNotice;
@@ -80,6 +86,58 @@ Future<bool> printCancellationTicket(
   );
   final copies = await getIt<ResolveTicketCopiesUseCase>()();
   final lines = TicketCancellationLayout.renderRich(model);
+  if (!context.mounted) return false;
+
+  var printed = false;
+  Future<void> print({required int copies, PdfPageFormat? format}) async {
+    if (printsTicketsThroughSpooler || format == PdfPageFormat.a4) {
+      final accepted = await printTicketLines(
+        lines: lines,
+        name: model.receiptNumber,
+        cutNotice: cutNotice,
+        logoBand: logoBand,
+        copies: copies,
+        format: format,
+      );
+      if (!accepted) {
+        messenger?.showSnackBar(
+          SnackBar(content: Text(l10n.ticketPrintFailed)),
+        );
+      }
+      return;
+    }
+    printed = await _sendToThermalPrinter(
+      context,
+      paymentId: paymentId,
+      lines: lines,
+      logoBand: logoBand,
+      copies: copies,
+      messenger: messenger,
+      l10n: l10n,
+    );
+  }
+
+  if (openPreview != null) {
+    await openPreview(
+      context,
+      CancellationTicketPreview(
+        reference: model.receiptNumber,
+        studentName: model.studentFullName,
+        ticketLines: lines,
+        logoBand: logoBand,
+        cutNotice: cutNotice,
+        initialCopies: copies,
+        onPrint: ({required copies, required format}) => print(
+          copies: copies,
+          format: format == TicketPaperFormat.sheet
+              ? PdfPageFormat.a4
+              : tillRollSpoolerFormat,
+        ),
+      ),
+    );
+    return printed;
+  }
+
   // Sur une feuille : le rouleau a une hauteur infinie, qu'un aperçu ne sait
   // pas mesurer. Les lignes montrées sont celles qui partent à l'imprimante.
   final preview = await PdfTicketRenderer.renderRichLines(
@@ -89,8 +147,6 @@ Future<bool> printCancellationTicket(
     logoBand: logoBand,
   );
   if (!context.mounted) return false;
-
-  var printed = false;
   final chosenCopies = ValueNotifier(copies);
   await showEteeloDocumentViewer(
     context,
@@ -103,32 +159,7 @@ Future<bool> printCancellationTicket(
     previewBuilder: previewBuilder,
     printOptions: TicketCopiesOption(copies: chosenCopies),
     closeAfterPrint: true,
-    onPrint: () async {
-      if (printsTicketsThroughSpooler) {
-        final accepted = await printTicketLines(
-          lines: lines,
-          name: model.receiptNumber,
-          cutNotice: cutNotice,
-          logoBand: logoBand,
-          copies: chosenCopies.value,
-        );
-        if (!accepted) {
-          messenger?.showSnackBar(
-            SnackBar(content: Text(l10n.ticketPrintFailed)),
-          );
-        }
-        return;
-      }
-      printed = await _sendToThermalPrinter(
-        context,
-        paymentId: paymentId,
-        lines: lines,
-        logoBand: logoBand,
-        copies: chosenCopies.value,
-        messenger: messenger,
-        l10n: l10n,
-      );
-    },
+    onPrint: () => print(copies: chosenCopies.value),
   );
   chosenCopies.dispose();
   return printed;

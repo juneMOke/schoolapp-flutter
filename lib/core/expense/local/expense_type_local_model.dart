@@ -22,6 +22,13 @@ class ExpenseTypeLocalModel {
   final bool active;
   final int syncedAt;
 
+  /// La famille de charges (v211) ; `null` avant sa première descente.
+  final String? familyCode;
+  final String? familyLabel;
+  final String? familyShortLabel;
+  final String? familyAccounts;
+  final int familySortOrder;
+
   const ExpenseTypeLocalModel({
     required this.id,
     required this.schoolId,
@@ -35,6 +42,11 @@ class ExpenseTypeLocalModel {
     this.sortOrder = 0,
     this.active = true,
     this.syncedAt = 0,
+    this.familyCode,
+    this.familyLabel,
+    this.familyShortLabel,
+    this.familyAccounts,
+    this.familySortOrder = 0,
   });
 
   factory ExpenseTypeLocalModel.fromMap(Map<String, Object?> map) =>
@@ -51,6 +63,11 @@ class ExpenseTypeLocalModel {
         sortOrder: (map['sort_order'] as num?)?.toInt() ?? 0,
         active: ((map['active'] as num?)?.toInt() ?? 1) != 0,
         syncedAt: (map['synced_at'] as num?)?.toInt() ?? 0,
+        familyCode: map['family_code'] as String?,
+        familyLabel: map['family_label'] as String?,
+        familyShortLabel: map['family_short_label'] as String?,
+        familyAccounts: map['family_accounts'] as String?,
+        familySortOrder: (map['family_sort_order'] as num?)?.toInt() ?? 0,
       );
 
   Map<String, Object?> toMap() => <String, Object?>{
@@ -66,6 +83,11 @@ class ExpenseTypeLocalModel {
     'sort_order': sortOrder,
     'active': active ? 1 : 0,
     'synced_at': syncedAt,
+    'family_code': familyCode,
+    'family_label': familyLabel,
+    'family_short_label': familyShortLabel,
+    'family_accounts': familyAccounts,
+    'family_sort_order': familySortOrder,
   };
 
   /// Un type sans identifiant ne se rapproche d'aucune dépense, et un type

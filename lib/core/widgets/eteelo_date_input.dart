@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/core/components/labels/field_requirement_tag.dart';
 import 'package:school_app_flutter/core/theme/form_field_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/dialogs/eteelo_pickers.dart';
@@ -24,6 +25,10 @@ import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
 /// ```
 class EteeloDateInput extends StatefulWidget {
   final String label;
+
+  /// Le libellé n'est pas dessiné (il reste lu par les lecteurs d'écran) :
+  /// une colonne de champs sous un en-tête commun. Faux par défaut.
+  final bool hideLabel;
   final String? placeholder;
   final DateTime? value;
   final ValueChanged<DateTime?>? onChanged;
@@ -45,9 +50,14 @@ class EteeloDateInput extends StatefulWidget {
   final String? cancelText;
   final String? confirmText;
 
+  /// Libellé du bouton qui retire la date, à côté du champ quand il en a une.
+  /// `null` (par défaut) : une date choisie se remplace, elle ne se retire pas.
+  final String? clearLabel;
+
   const EteeloDateInput({
     super.key,
     required this.label,
+    this.hideLabel = false,
     this.placeholder,
     this.value,
     this.onChanged,
@@ -63,6 +73,7 @@ class EteeloDateInput extends StatefulWidget {
     this.helpText,
     this.cancelText,
     this.confirmText,
+    this.clearLabel,
   });
 
   @override
@@ -129,16 +140,32 @@ class _EteeloDateInputState extends State<EteeloDateInput> {
 
   // ── Interaction ────────────────────────────────────────────────────────────
 
+  /// Une valeur hors des bornes (une date à corriger parce que l'année a
+  /// changé) ouvre le sélecteur à la borne la plus proche : `showDatePicker`
+  /// refuse une date initiale hors bornes.
+  static DateTime _within(DateTime date, DateTime first, DateTime last) {
+    final day = DateUtils.dateOnly(date);
+    if (day.isBefore(DateUtils.dateOnly(first))) return first;
+    if (day.isAfter(DateUtils.dateOnly(last))) return last;
+    return date;
+  }
+
   Future<void> _pickDate(FormFieldState<DateTime> state) async {
     if (!_interactive) return;
 
     setState(() => _isPickerOpen = true);
 
+    final first = widget.firstDate ?? DateTime(1900);
+    final last = widget.lastDate ?? DateTime.now();
     final picked = await showEteeloDatePicker(
       context: context,
-      initialDate: widget.value ?? widget.initialPickerDate ?? DateTime.now(),
-      firstDate: widget.firstDate ?? DateTime(1900),
-      lastDate: widget.lastDate ?? DateTime.now(),
+      initialDate: _within(
+        widget.value ?? widget.initialPickerDate ?? DateTime.now(),
+        first,
+        last,
+      ),
+      firstDate: first,
+      lastDate: last,
       locale: widget.locale,
       helpText: widget.helpText,
       cancelText: widget.cancelText,
@@ -184,9 +211,14 @@ class _EteeloDateInputState extends State<EteeloDateInput> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            ExcludeSemantics(child: _buildLabel()),
-            const SizedBox(height: _labelGap),
-            _buildField(state, resolvedErrorText, displayText),
+            if (!widget.hideLabel) ...[
+              ExcludeSemantics(child: _buildLabel()),
+              const SizedBox(height: _labelGap),
+            ],
+            _buildClearable(
+              state,
+              _buildField(state, resolvedErrorText, displayText),
+            ),
             if (resolvedErrorText != null && resolvedErrorText.isNotEmpty) ...[
               const SizedBox(height: AppSpacing.xs),
               ExcludeSemantics(
@@ -205,18 +237,35 @@ class _EteeloDateInputState extends State<EteeloDateInput> {
     );
   }
 
+  Widget _buildClearable(FormFieldState<DateTime> state, Widget field) {
+    final clearLabel = widget.clearLabel;
+    if (clearLabel == null || !_interactive || state.value == null) {
+      return field;
+    }
+    return Row(
+      children: [
+        Expanded(child: field),
+        IconButton(
+          tooltip: clearLabel,
+          constraints: const BoxConstraints.tightFor(
+            width: AppDimensions.minTouchTarget,
+            height: AppDimensions.minTouchTarget,
+          ),
+          color: AppColors.textSecondary,
+          onPressed: () {
+            state.didChange(null);
+            widget.onChanged?.call(null);
+          },
+          icon: const Icon(Icons.close_rounded),
+        ),
+      ],
+    );
+  }
+
   Widget _buildLabel() {
-    return Text.rich(
-      TextSpan(
-        text: widget.label,
-        children: [
-          if (widget.required)
-            const TextSpan(
-              text: ' *',
-              style: TextStyle(color: AppColors.error),
-            ),
-        ],
-      ),
+    return FieldRequirementLabel(
+      label: widget.label,
+      requiredField: widget.required,
       style: FormFieldTypography.label(
         context,
       ).copyWith(color: AppColors.textPrimary, height: 1.3),

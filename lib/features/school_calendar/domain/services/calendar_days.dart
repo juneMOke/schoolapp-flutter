@@ -44,6 +44,13 @@ class CalendarDays {
     return !d.isBefore(of(start)) && !d.isAfter(of(end));
   }
 
+  /// [day], ramené à la borne la plus proche s'il sort de [start] et [end].
+  static DateTime clamp(DateTime day, DateTime start, DateTime end) {
+    final d = of(day);
+    if (d.isBefore(of(start))) return of(start);
+    return d.isAfter(of(end)) ? of(end) : d;
+  }
+
   /// Le premier lundi de septembre qui suit [day] (strictement après).
   ///
   /// Sert deux fois : rentrée par défaut d'un calendrier sans cadre (CAL-D1)

@@ -11,6 +11,8 @@ class FakeCotesRepository implements CotesRepository {
   List<CoteCell> cells;
   List<CoteCellKey> superseded = [];
   final saved = <(CoteCellKey, double?)>[];
+  final statuts = <(CoteCellKey, CoteStatut)>[];
+  final confirmed = <CoteCellKey>[];
   final invalids = <(CoteCellKey, String)>[];
   final clearedInvalid = <CoteCellKey>[];
   final discarded = <CoteCellKey>[];
@@ -44,6 +46,25 @@ class FakeCotesRepository implements CotesRepository {
     required double? value,
   }) async {
     saved.add((key, value));
+    return _write();
+  }
+
+  @override
+  Future<Either<Failure, Unit>> saveStatut({
+    required String classroomId,
+    required CoteCellKey key,
+    required CoteStatut statut,
+  }) async {
+    statuts.add((key, statut));
+    return _write();
+  }
+
+  @override
+  Future<Either<Failure, Unit>> confirmValue({
+    required String classroomId,
+    required CoteCellKey key,
+  }) async {
+    confirmed.add(key);
     return _write();
   }
 

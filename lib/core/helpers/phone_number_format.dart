@@ -163,6 +163,14 @@ abstract final class PhoneNumberFormat {
   /// Chiffres d'une saisie, séparateurs et `+` retirés.
   static String digitsOnly(String raw) => raw.replaceAll(RegExp(r'\D'), '');
 
+  /// Un numéro congolais E.164 groupé pour la lecture : `+243 82 359 4368`.
+  /// Toute autre écriture est rendue telle quelle.
+  static String display(String raw) {
+    final m = RegExp(r'^\+243(\d{2})(\d{3})(\d{4})$').firstMatch(raw.trim());
+    if (m == null) return raw.trim();
+    return '+243 ${m.group(1)} ${m.group(2)} ${m.group(3)}';
+  }
+
   /// Partie nationale d'une valeur brute, quel que soit son format d'origine.
   ///
   /// Retire, dans cet ordre, le préfixe international (`+243`, `00243` ou

@@ -1,3 +1,4 @@
+import 'package:school_app_flutter/features/enrollment/offline/domain/entities/draft_stage.dart';
 import 'package:school_app_flutter/core/formatters/text_capitalization_formatters.dart';
 import 'package:school_app_flutter/features/enrollment/offline/reenrollment_batch/reenrollment_batch_dao.dart';
 import 'package:school_app_flutter/features/enrollment/offline/reenrollment_batch/reenrollment_batch_line.dart';
@@ -228,6 +229,7 @@ class EnrollmentOfflineRepositoryImpl implements EnrollmentOfflineRepository {
         updatedAt: now,
       ),
       reopenEnrollmentId: reopenEnrollmentId,
+      stage: DraftStage.identity,
     );
   });
 
@@ -252,6 +254,7 @@ class EnrollmentOfflineRepositoryImpl implements EnrollmentOfflineRepository {
       },
       nowMs: _now(),
       reopenEnrollmentId: reopenEnrollmentId,
+      stage: DraftStage.address,
     ),
   );
 
@@ -283,27 +286,65 @@ class EnrollmentOfflineRepositoryImpl implements EnrollmentOfflineRepository {
     bool? formerStudent,
     String? transferReason,
     String? reopenEnrollmentId,
+    String? previousSchoolLevelId,
+    bool writePreviousSchoolLevelId = false,
+    bool? firstSchooling,
   }) => _guardUnit(() {
     final validated = validatedPreviousYear == null
         ? null
         : (validatedPreviousYear ? 1 : 0);
+    // Un champ vide (« » ou blancs) vaut absence : écrit `null`, il ne compte
+    // pas comme une année précédente saisie (sinon la réédition v1 d'un
+    // dossier « Première scolarisation » ferait tomber le drapeau).
+    final schoolName = _blankToNull(previousSchoolName);
+    final academicYear = _blankToNull(previousAcademicYear);
+    final levelGroup = _blankToNull(previousSchoolLevelGroup);
+    final level = _blankToNull(previousSchoolLevel);
+    final anyPrevious = <Object?>[
+      schoolName,
+      academicYear,
+      levelGroup,
+      level,
+      previousRate,
+      previousRank,
+      validatedPreviousYear,
+    ].any((v) => v != null);
+    // Q9 : un drapeau vrai ne coexiste jamais avec une année précédente
+    // (refus 422 sinon) ; un appelant muet qui en saisit une le fait tomber.
+    final firstSchoolingValue = firstSchooling ?? (anyPrevious ? false : null);
     return _draftDao.updateDraftEnrollmentColumns(
       enrollmentId,
       <String, Object?>{
-        'previous_school_name': previousSchoolName,
-        'previous_academic_year': previousAcademicYear,
-        'previous_school_level_group': previousSchoolLevelGroup,
-        'previous_school_level': previousSchoolLevel,
+        'previous_school_name': schoolName,
+        'previous_academic_year': academicYear,
+        'previous_school_level_group': levelGroup,
+        'previous_school_level': level,
         'previous_rate': previousRate,
         'previous_rank': previousRank,
         'validated_previous_year': validated,
         if (formerStudent != null) 'former_student': formerStudent ? 1 : 0,
         'transfer_reason': ?transferReason,
+        if (writePreviousSchoolLevelId)
+          'previous_school_level_id': previousSchoolLevelId,
+        if (firstSchoolingValue != null)
+          'first_schooling': firstSchoolingValue ? 1 : 0,
       },
       nowMs: _now(),
       reopenEnrollmentId: reopenEnrollmentId,
+      stage: DraftStage.previousYear,
     );
   });
+
+  @override
+  Future<Either<Failure, Unit>> markDraftStage({
+    required String enrollmentId,
+    required DraftStage stage,
+  }) =>
+      _guardUnit(() => _draftDao.markStage(enrollmentId, stage, nowMs: _now()));
+
+  @override
+  Future<Either<Failure, Unit>> markNotDuplicate(String enrollmentId) =>
+      _guardUnit(() => _draftDao.markNotDuplicate(enrollmentId));
 
   @override
   Future<Either<Failure, Unit>> saveDraftTargetAcademic({
@@ -320,6 +361,7 @@ class EnrollmentOfflineRepositoryImpl implements EnrollmentOfflineRepository {
       },
       nowMs: _now(),
       reopenEnrollmentId: reopenEnrollmentId,
+      stage: DraftStage.target,
     ),
   );
 
@@ -368,6 +410,7 @@ class EnrollmentOfflineRepositoryImpl implements EnrollmentOfflineRepository {
         nowMs: now,
         enforcePhoneUniqueness: true,
         reopenEnrollmentId: reopenEnrollmentId,
+        stage: DraftStage.guardians,
       );
       return const Right(unit);
     } on ParentPhoneConflictException catch (e) {
@@ -671,4 +714,8 @@ class EnrollmentOfflineRepositoryImpl implements EnrollmentOfflineRepository {
       return Left(StorageFailure('Lecture locale impossible : $e'));
     }
   }
+
+  /// `null` pour une chaîne vide ou faite de blancs.
+  static String? _blankToNull(String? value) =>
+      value == null || value.trim().isEmpty ? null : value;
 }

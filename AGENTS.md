@@ -683,6 +683,16 @@ l'app) : aucune hauteur fixe sur un bloc qui contient du texte, une hauteur
   la demande (workflow `Phone surface probe`) ; un rouge y est un test qui
   suppose 800×600, ou un vrai défaut téléphone (#109).
 
+## Mouvement et retours visuels
+
+Le kit de mouvement ETEELO est intégré au socle : jetons dans `AppMotion`,
+`AppDimensions` (`motion*`) et `AppColors` (`gesture*`), motifs `Et*` dans
+`lib/core/components/motion/`, registre des 119 moments des specs v2 dans
+`docs/motion/motion_moments.json`. Mode d'emploi, règles communes et table
+des motifs : `docs/motion/README.md`. Le mouvement d'une spec fait partie du
+livrable ; le mouvement réduit (`MediaQuery.disableAnimations`) rend tout
+instantané sans rien retirer d'autre.
+
 ## Common Workflows
 
 ### Creating a New Feature
@@ -729,6 +739,20 @@ Bypass en urgence : `git commit --no-verify` / `git push --no-verify`.
 - **Network debugging**: Check Dio interceptors in injection.dart
 - **Storage issues**: `TokenStorageService.readAuthSession()` to inspect stored data
 - **Route issues**: Check `RouterNotifier._snapshot` in `app_router.dart`
+
+## Un compte, plusieurs écoles
+
+Un même compte change d'école sans se déconnecter. Trois règles :
+
+- **Rien ne survit à l'école.** Une mémoire gardée hors d'un écran (singleton,
+  champ `static`) porte `CurrentUserContext.ownerKey` dans sa clé, ou se vide
+  par `CurrentUserContext.addSessionListener`. Une liste gardée en mémoire sans
+  l'un des deux montre les données de l'école précédente.
+- **Une réponse appartient à l'école qui l'a demandée.** L'intercepteur rejette
+  celle qui arrive après la bascule (`SchoolChangedFailure`) : aucun dépôt n'a
+  à le vérifier, à condition de passer par le `Dio` authentifié commun.
+- **Un travail long passe par `TenantScope.run`** et un verrou de synchro se
+  prend pour une époque (`TenantScope.epoch`), jamais pour l'application.
 
 ## Gotchas & Pitfalls
 

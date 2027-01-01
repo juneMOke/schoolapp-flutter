@@ -5,6 +5,7 @@ import 'package:school_app_flutter/core/money/money_format.dart';
 import 'package:school_app_flutter/features/enrollment_level_correction/presentation/widgets/level_correction_collection_hold.dart';
 import 'package:school_app_flutter/features/finance/domain/entities/payment.dart';
 import 'package:school_app_flutter/features/finance/domain/entities/student_charge.dart';
+import 'package:school_app_flutter/features/finance/offline/domain/entities/payment_correction_reason.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/load_payment_correction_origin_use_case.dart';
 import 'package:school_app_flutter/features/finance/offline/domain/usecases/preview_payment_cancel_cash_use_case.dart';
 import 'package:school_app_flutter/features/finance/presentation/context/facturation_create_payment_intent.dart';
@@ -50,6 +51,8 @@ Future<bool> runFacturationPaymentCorrection(
   required Payment payment,
   required List<StudentCharge> charges,
   VoidCallback? onWritten,
+  PaymentCorrectionReason? initialReason,
+  String? initialReasonDetail,
 }) async {
   final messenger = ScaffoldMessenger.of(context);
   final l10n = AppLocalizations.of(context)!;
@@ -91,6 +94,8 @@ Future<bool> runFacturationPaymentCorrection(
         origin: origin,
         originAmounts: payment.amounts,
         originPaidAt: payment.paidAt,
+        initialReason: initialReason,
+        initialReasonDetail: initialReasonDetail,
       ),
       onWritten: onWritten,
     ),

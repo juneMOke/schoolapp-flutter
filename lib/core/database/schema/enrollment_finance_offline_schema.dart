@@ -205,6 +205,16 @@ const TableSchema parentSecondaryPhonesTable = TableSchema(
 /// l'élève : côté serveur `saveStudent` est un get-or-return, une note posée
 /// sur `students` serait figée à vie dès la première saisie. Donnée de santé :
 /// jamais journalisée, jamais imprimée.
+///
+/// Palier v203 (Dossier v2) : `first_schooling` (Q9, « Première
+/// scolarisation », jamais nul), `confirmed_by_id` / `confirmed_by_name`
+/// (l'auteur de la confirmation, descendu par le serveur) et
+/// `dossier_pending_sections` — locale, jamais poussée : les sections
+/// (tableau JSON de codes du journal) des enregistrements du dossier pas
+/// encore accusés, effacée à l'accusé, gardée sur un refus ;
+/// `dossier_saved_at` — locale aussi : l'instant (epoch ms) du dernier de ces
+/// enregistrements, qui date l'entrée « Dossier modifié » en attente (un
+/// refus déplace `updated_at`, pas elle).
 const TableSchema enrollmentsTable = TableSchema(
   name: 'enrollments',
   createTableSql: '''
@@ -237,7 +247,16 @@ const TableSchema enrollmentsTable = TableSchema(
       sync_status TEXT NOT NULL DEFAULT 'PENDING_SYNC',
       sync_error TEXT,
       synced_at INTEGER,
-      updated_at INTEGER NOT NULL DEFAULT 0
+      updated_at INTEGER NOT NULL DEFAULT 0,
+      recorded_at TEXT,
+      draft_stage TEXT,
+      draft_started_at INTEGER,
+      first_schooling INTEGER NOT NULL DEFAULT 0,
+      confirmed_by_id TEXT,
+      confirmed_by_name TEXT,
+      dossier_pending_sections TEXT,
+      dossier_saved_at INTEGER,
+      confirmed_not_duplicate INTEGER NOT NULL DEFAULT 0
     )
   ''',
   createIndexSql: [
@@ -580,7 +599,11 @@ const TableSchema refFeeTariffsTable = TableSchema(
       due_at TEXT,
       version INTEGER NOT NULL DEFAULT 0,
       synced_at INTEGER,
-      updated_at INTEGER NOT NULL DEFAULT 0
+      updated_at INTEGER NOT NULL DEFAULT 0,
+      fee_item_id TEXT,
+      installment_rank INTEGER,
+      installment_count INTEGER,
+      archived INTEGER NOT NULL DEFAULT 0
     )
   ''',
   createIndexSql: [
@@ -811,7 +834,11 @@ const TableSchema studentChargesTable = TableSchema(
       version INTEGER NOT NULL DEFAULT 0,
       sync_status TEXT NOT NULL DEFAULT 'SYNCED',
       synced_at INTEGER,
-      updated_at INTEGER NOT NULL DEFAULT 0
+      updated_at INTEGER NOT NULL DEFAULT 0,
+      fee_item_id TEXT,
+      installment_rank INTEGER,
+      installment_count INTEGER,
+      revised_at TEXT
     )
   ''',
   createIndexSql: [
@@ -920,7 +947,11 @@ const TableSchema paymentsTable = TableSchema(
       cancellation_reason_code TEXT,
       cancellation_cash_moved INTEGER,
       possible_duplicate_of TEXT,
-      receipt_number_sent TEXT
+      receipt_number_sent TEXT,
+      external_reference TEXT,
+      mobile_money_operator TEXT,
+      payer_relationship TEXT,
+      change_given TEXT
     )
   ''',
   createIndexSql: [
@@ -962,7 +993,9 @@ const TableSchema paymentAllocationsTable = TableSchema(
       student_charge_label TEXT NOT NULL,
       amount_in_cents INTEGER NOT NULL,
       currency TEXT NOT NULL,
-      level_correction_id TEXT
+      level_correction_id TEXT,
+      revision_id TEXT,
+      refund_due_id TEXT
     )
   ''',
   createIndexSql: [
@@ -1026,7 +1059,9 @@ const TableSchema paymentTendersTable = TableSchema(
       pivot_currency TEXT NOT NULL,
       cash_day TEXT,
       after_closure INTEGER,
-      cash_day_known INTEGER NOT NULL DEFAULT 0
+      cash_day_known INTEGER NOT NULL DEFAULT 0,
+      rounding_in_cents INTEGER NOT NULL DEFAULT 0,
+      rate_text TEXT
     )
   ''',
   createIndexSql: [

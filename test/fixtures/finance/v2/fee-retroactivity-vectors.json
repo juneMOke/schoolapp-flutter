@@ -1,0 +1,1146 @@
+{
+  "description": "Vecteurs V7 de la retroactivite du bareme (Finances v2, contrat §1.5 et §1.6, U1, U2, U6, U11). Meme fichier cote tablette. Montants en centimes, jamais convertis. NOUVEAU DU (newDue) : avec un pourcentage de reduction gele sur la creance, du = arrondi(nouveau brut x (100 - pourcentage) / 100), au centime, la moitie au-dessus ; sans pourcentage, une exoneration (ancien du 0 pour un brut > 0) reste a 0, sinon le forfait (ancien brut - ancien du) se garde : du = max(0, nouveau brut - forfait). REPORT (plans) : les creances d'un eleve pour une annee ; payee = somme de ses parts (shares) par versement. Une modification (changes) donne un nouveau du, ou retire la creance (removed). Issue d'une creance modifiee : REOPENED si elle etait soldee (paye > 0 et paye >= ancien du) et que paye < nouveau du, sinon REVISED. Retrait : paye > 0 et paye >= du => KEPT (soldee, gardee telle quelle) ; sinon CANCELLED (la creance disparait, du 0), et tout son paye est reporte. Excedent d'une creance modifiee = paye - nouveau du s'il est positif. Les creances sources sont traitees dans l'ordre des creances : dueDate croissante (sans date en dernier), puis feeSortOrder, puis rank, puis id compare en texte. Sur une source, les versements cedent leur part du plus recent au plus ancien (paidAt, puis createdAt, puis id du versement en texte, decroissants). Chaque part cedee remplit, dans l'ordre des creances, les creances OUVERTES (reste = du - paye > 0) du meme eleve et de la meme devise, autres que la source et non annulees, chacune jusqu'a son reste ; ce qui reste est un remboursement a faire (to = null) dans la devise de la source, sans conversion. Un mouvement s'ecrit sur le versement qui porte l'argent : moves = (payment, from, to, currency, amountInCents), une ligne par (versement, source, cible) dans l'ordre ou elles naissent. Statut d'une creance : DUE si paye <= 0, PAID si paye >= du, PARTIAL sinon. charges[] attendu ne liste pas une creance CANCELLED. EMISSION (emitted, decision du 18/12/2026) : un frais neuf, un niveau ajoute ou une echeance ajoutee facturent les eleves deja inscrits. La creance neuve prend la reduction de sa SOEUR : une creance vivante du meme eleve et de la meme annee, du meme frais (feeItem) d'abord, sinon de la meme nature (feeCode), la premiere dans l'ordre des creances (dueDate croissante sans date en dernier, feeSortOrder, rank, id en texte). Soeur avec pourcentage : du = arrondi(brut x (100 - p) / 100), moitie au-dessus, code et pourcentage recopies ; soeur exoneree (du 0 pour un brut > 0) : du 0, code recopie, pourcentage null ; soeur a forfait ou pas de soeur : plein tarif, sans reduction. Aucun report.",
+  "newDue": [
+    {
+      "name": "sans reduction",
+      "oldGross": 10000,
+      "oldExpected": 10000,
+      "reductionPercent": null,
+      "newGross": 12000,
+      "expected": 12000
+    },
+    {
+      "name": "pourcentage applique au nouveau montant",
+      "oldGross": 10000,
+      "oldExpected": 7500,
+      "reductionPercent": "25.00",
+      "newGross": 8000,
+      "expected": 6000
+    },
+    {
+      "name": "pourcentage arrondi au centime",
+      "oldGross": 10000,
+      "oldExpected": 6667,
+      "reductionPercent": "33.33",
+      "newGross": 10001,
+      "expected": 6668
+    },
+    {
+      "name": "demi-centime arrondi au-dessus",
+      "oldGross": 100,
+      "oldExpected": 50,
+      "reductionPercent": "50.00",
+      "newGross": 101,
+      "expected": 51
+    },
+    {
+      "name": "exoneration en pourcentage",
+      "oldGross": 10000,
+      "oldExpected": 0,
+      "reductionPercent": "100.00",
+      "newGross": 15000,
+      "expected": 0
+    },
+    {
+      "name": "exoneration sans pourcentage",
+      "oldGross": 10000,
+      "oldExpected": 0,
+      "reductionPercent": null,
+      "newGross": 15000,
+      "expected": 0
+    },
+    {
+      "name": "forfait garde",
+      "oldGross": 10000,
+      "oldExpected": 8000,
+      "reductionPercent": null,
+      "newGross": 9000,
+      "expected": 7000
+    },
+    {
+      "name": "forfait plus grand que le nouveau montant",
+      "oldGross": 10000,
+      "oldExpected": 8000,
+      "reductionPercent": null,
+      "newGross": 1500,
+      "expected": 0
+    }
+  ],
+  "plans": [
+    {
+      "name": "baisse sous le paye : report sur la tranche suivante",
+      "charges": [
+        {
+          "id": "T1",
+          "currency": "USD",
+          "dueDate": "2026-09-01",
+          "feeSortOrder": 1,
+          "rank": 1,
+          "expectedInCents": 8000,
+          "shares": [
+            {
+              "payment": "P1",
+              "paidAt": "2026-09-01T08:00:00Z",
+              "createdAt": "2026-09-01T08:00:00Z",
+              "amountInCents": 8000
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "currency": "USD",
+          "dueDate": "2026-12-01",
+          "feeSortOrder": 1,
+          "rank": 2,
+          "expectedInCents": 8000,
+          "shares": []
+        }
+      ],
+      "changes": [
+        {
+          "charge": "T1",
+          "newExpectedInCents": 7000
+        }
+      ],
+      "outcomes": [
+        {
+          "charge": "T1",
+          "outcome": "REVISED",
+          "newExpectedInCents": 7000
+        }
+      ],
+      "moves": [
+        {
+          "payment": "P1",
+          "from": "T1",
+          "to": "T2",
+          "currency": "USD",
+          "amountInCents": 1000
+        }
+      ],
+      "after": [
+        {
+          "id": "T1",
+          "expectedInCents": 7000,
+          "paidInCents": 7000,
+          "status": "PAID"
+        },
+        {
+          "id": "T2",
+          "expectedInCents": 8000,
+          "paidInCents": 1000,
+          "status": "PARTIAL"
+        }
+      ]
+    },
+    {
+      "name": "hausse d'une tranche soldee : elle se rouvre",
+      "charges": [
+        {
+          "id": "T1",
+          "currency": "USD",
+          "dueDate": "2026-09-01",
+          "feeSortOrder": 1,
+          "rank": 1,
+          "expectedInCents": 8000,
+          "shares": [
+            {
+              "payment": "P1",
+              "paidAt": "2026-09-01T08:00:00Z",
+              "createdAt": "2026-09-01T08:00:00Z",
+              "amountInCents": 8000
+            }
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "charge": "T1",
+          "newExpectedInCents": 9000
+        }
+      ],
+      "outcomes": [
+        {
+          "charge": "T1",
+          "outcome": "REOPENED",
+          "newExpectedInCents": 9000
+        }
+      ],
+      "moves": [],
+      "after": [
+        {
+          "id": "T1",
+          "expectedInCents": 9000,
+          "paidInCents": 8000,
+          "status": "PARTIAL"
+        }
+      ]
+    },
+    {
+      "name": "baisse d'une tranche en acompte, du encore ouvert : rien ne bouge",
+      "charges": [
+        {
+          "id": "T1",
+          "currency": "USD",
+          "dueDate": "2026-09-01",
+          "feeSortOrder": 1,
+          "rank": 1,
+          "expectedInCents": 10000,
+          "shares": [
+            {
+              "payment": "P1",
+              "paidAt": "2026-09-01T08:00:00Z",
+              "createdAt": "2026-09-01T08:00:00Z",
+              "amountInCents": 3000
+            }
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "charge": "T1",
+          "newExpectedInCents": 8000
+        }
+      ],
+      "outcomes": [
+        {
+          "charge": "T1",
+          "outcome": "REVISED",
+          "newExpectedInCents": 8000
+        }
+      ],
+      "moves": [],
+      "after": [
+        {
+          "id": "T1",
+          "expectedInCents": 8000,
+          "paidInCents": 3000,
+          "status": "PARTIAL"
+        }
+      ]
+    },
+    {
+      "name": "report multiple dans la meme devise, le versement le plus recent cede le premier",
+      "charges": [
+        {
+          "id": "T1",
+          "currency": "USD",
+          "dueDate": "2026-09-01",
+          "feeSortOrder": 1,
+          "rank": 1,
+          "expectedInCents": 10000,
+          "shares": [
+            {
+              "payment": "P1",
+              "paidAt": "2026-09-01T08:00:00Z",
+              "createdAt": "2026-09-01T08:00:00Z",
+              "amountInCents": 6000
+            },
+            {
+              "payment": "P2",
+              "paidAt": "2026-09-10T08:00:00Z",
+              "createdAt": "2026-09-10T08:00:00Z",
+              "amountInCents": 4000
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "currency": "USD",
+          "dueDate": "2026-10-01",
+          "feeSortOrder": 1,
+          "rank": 2,
+          "expectedInCents": 3000,
+          "shares": [
+            {
+              "payment": "P3",
+              "paidAt": "2026-10-01T08:00:00Z",
+              "createdAt": "2026-10-01T08:00:00Z",
+              "amountInCents": 2000
+            }
+          ]
+        },
+        {
+          "id": "T3",
+          "currency": "USD",
+          "dueDate": "2026-11-01",
+          "feeSortOrder": 1,
+          "rank": 3,
+          "expectedInCents": 5000,
+          "shares": []
+        },
+        {
+          "id": "F1",
+          "currency": "CDF",
+          "dueDate": "2026-09-15",
+          "feeSortOrder": 2,
+          "rank": 1,
+          "expectedInCents": 10000000,
+          "shares": []
+        }
+      ],
+      "changes": [
+        {
+          "charge": "T1",
+          "newExpectedInCents": 4000
+        }
+      ],
+      "outcomes": [
+        {
+          "charge": "T1",
+          "outcome": "REVISED",
+          "newExpectedInCents": 4000
+        }
+      ],
+      "moves": [
+        {
+          "payment": "P2",
+          "from": "T1",
+          "to": "T2",
+          "currency": "USD",
+          "amountInCents": 1000
+        },
+        {
+          "payment": "P2",
+          "from": "T1",
+          "to": "T3",
+          "currency": "USD",
+          "amountInCents": 3000
+        },
+        {
+          "payment": "P1",
+          "from": "T1",
+          "to": "T3",
+          "currency": "USD",
+          "amountInCents": 2000
+        }
+      ],
+      "after": [
+        {
+          "id": "T1",
+          "expectedInCents": 4000,
+          "paidInCents": 4000,
+          "status": "PAID"
+        },
+        {
+          "id": "T2",
+          "expectedInCents": 3000,
+          "paidInCents": 3000,
+          "status": "PAID"
+        },
+        {
+          "id": "T3",
+          "expectedInCents": 5000,
+          "paidInCents": 5000,
+          "status": "PAID"
+        },
+        {
+          "id": "F1",
+          "expectedInCents": 10000000,
+          "paidInCents": 0,
+          "status": "DUE"
+        }
+      ]
+    },
+    {
+      "name": "la creance ouverte la plus ancienne se remplit d'abord, meme avant la source",
+      "charges": [
+        {
+          "id": "T1",
+          "currency": "USD",
+          "dueDate": "2026-09-01",
+          "feeSortOrder": 1,
+          "rank": 1,
+          "expectedInCents": 10000,
+          "shares": [
+            {
+              "payment": "P1",
+              "paidAt": "2026-09-01T08:00:00Z",
+              "createdAt": "2026-09-01T08:00:00Z",
+              "amountInCents": 4000
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "currency": "USD",
+          "dueDate": "2026-12-01",
+          "feeSortOrder": 1,
+          "rank": 2,
+          "expectedInCents": 6000,
+          "shares": [
+            {
+              "payment": "P2",
+              "paidAt": "2026-12-01T08:00:00Z",
+              "createdAt": "2026-12-01T08:00:00Z",
+              "amountInCents": 6000
+            }
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "charge": "T2",
+          "newExpectedInCents": 3000
+        }
+      ],
+      "outcomes": [
+        {
+          "charge": "T2",
+          "outcome": "REVISED",
+          "newExpectedInCents": 3000
+        }
+      ],
+      "moves": [
+        {
+          "payment": "P2",
+          "from": "T2",
+          "to": "T1",
+          "currency": "USD",
+          "amountInCents": 3000
+        }
+      ],
+      "after": [
+        {
+          "id": "T1",
+          "expectedInCents": 10000,
+          "paidInCents": 7000,
+          "status": "PARTIAL"
+        },
+        {
+          "id": "T2",
+          "expectedInCents": 3000,
+          "paidInCents": 3000,
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "name": "meme echeance : le rang du frais departage les cibles",
+      "charges": [
+        {
+          "id": "T1",
+          "currency": "USD",
+          "dueDate": "2026-09-01",
+          "feeSortOrder": 1,
+          "rank": 1,
+          "expectedInCents": 5000,
+          "shares": [
+            {
+              "payment": "P1",
+              "paidAt": "2026-09-01T08:00:00Z",
+              "createdAt": "2026-09-01T08:00:00Z",
+              "amountInCents": 5000
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "currency": "USD",
+          "dueDate": "2026-10-01",
+          "feeSortOrder": 3,
+          "rank": 1,
+          "expectedInCents": 2000,
+          "shares": []
+        },
+        {
+          "id": "A",
+          "currency": "USD",
+          "dueDate": "2026-10-01",
+          "feeSortOrder": 2,
+          "rank": 1,
+          "expectedInCents": 2000,
+          "shares": []
+        }
+      ],
+      "changes": [
+        {
+          "charge": "T1",
+          "newExpectedInCents": 2000
+        }
+      ],
+      "outcomes": [
+        {
+          "charge": "T1",
+          "outcome": "REVISED",
+          "newExpectedInCents": 2000
+        }
+      ],
+      "moves": [
+        {
+          "payment": "P1",
+          "from": "T1",
+          "to": "A",
+          "currency": "USD",
+          "amountInCents": 2000
+        },
+        {
+          "payment": "P1",
+          "from": "T1",
+          "to": "B",
+          "currency": "USD",
+          "amountInCents": 1000
+        }
+      ],
+      "after": [
+        {
+          "id": "T1",
+          "expectedInCents": 2000,
+          "paidInCents": 2000,
+          "status": "PAID"
+        },
+        {
+          "id": "A",
+          "expectedInCents": 2000,
+          "paidInCents": 2000,
+          "status": "PAID"
+        },
+        {
+          "id": "B",
+          "expectedInCents": 2000,
+          "paidInCents": 1000,
+          "status": "PARTIAL"
+        }
+      ]
+    },
+    {
+      "name": "plus aucune creance ouverte : remboursement a faire",
+      "charges": [
+        {
+          "id": "T1",
+          "currency": "USD",
+          "dueDate": "2026-09-01",
+          "feeSortOrder": 1,
+          "rank": 1,
+          "expectedInCents": 8000,
+          "shares": [
+            {
+              "payment": "P1",
+              "paidAt": "2026-09-01T08:00:00Z",
+              "createdAt": "2026-09-01T08:00:00Z",
+              "amountInCents": 8000
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "currency": "USD",
+          "dueDate": "2026-12-01",
+          "feeSortOrder": 1,
+          "rank": 2,
+          "expectedInCents": 2000,
+          "shares": [
+            {
+              "payment": "P2",
+              "paidAt": "2026-12-01T08:00:00Z",
+              "createdAt": "2026-12-01T08:00:00Z",
+              "amountInCents": 2000
+            }
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "charge": "T1",
+          "newExpectedInCents": 5000
+        }
+      ],
+      "outcomes": [
+        {
+          "charge": "T1",
+          "outcome": "REVISED",
+          "newExpectedInCents": 5000
+        }
+      ],
+      "moves": [
+        {
+          "payment": "P1",
+          "from": "T1",
+          "to": null,
+          "currency": "USD",
+          "amountInCents": 3000
+        }
+      ],
+      "after": [
+        {
+          "id": "T1",
+          "expectedInCents": 5000,
+          "paidInCents": 5000,
+          "status": "PAID"
+        },
+        {
+          "id": "T2",
+          "expectedInCents": 2000,
+          "paidInCents": 2000,
+          "status": "PAID"
+        }
+      ]
+    },
+    {
+      "name": "devise sans creance ouverte : remboursement, jamais de conversion",
+      "charges": [
+        {
+          "id": "T1",
+          "currency": "USD",
+          "dueDate": "2026-09-01",
+          "feeSortOrder": 1,
+          "rank": 1,
+          "expectedInCents": 8000,
+          "shares": [
+            {
+              "payment": "P1",
+              "paidAt": "2026-09-01T08:00:00Z",
+              "createdAt": "2026-09-01T08:00:00Z",
+              "amountInCents": 8000
+            }
+          ]
+        },
+        {
+          "id": "F1",
+          "currency": "CDF",
+          "dueDate": "2026-10-01",
+          "feeSortOrder": 2,
+          "rank": 1,
+          "expectedInCents": 50000000,
+          "shares": []
+        }
+      ],
+      "changes": [
+        {
+          "charge": "T1",
+          "newExpectedInCents": 6000
+        }
+      ],
+      "outcomes": [
+        {
+          "charge": "T1",
+          "outcome": "REVISED",
+          "newExpectedInCents": 6000
+        }
+      ],
+      "moves": [
+        {
+          "payment": "P1",
+          "from": "T1",
+          "to": null,
+          "currency": "USD",
+          "amountInCents": 2000
+        }
+      ],
+      "after": [
+        {
+          "id": "T1",
+          "expectedInCents": 6000,
+          "paidInCents": 6000,
+          "status": "PAID"
+        },
+        {
+          "id": "F1",
+          "expectedInCents": 50000000,
+          "paidInCents": 0,
+          "status": "DUE"
+        }
+      ]
+    },
+    {
+      "name": "frais supprime, tranche en acompte : payee reportee (U11)",
+      "charges": [
+        {
+          "id": "T1",
+          "currency": "USD",
+          "dueDate": "2026-09-01",
+          "feeSortOrder": 1,
+          "rank": 1,
+          "expectedInCents": 8000,
+          "shares": [
+            {
+              "payment": "P1",
+              "paidAt": "2026-09-01T08:00:00Z",
+              "createdAt": "2026-09-01T08:00:00Z",
+              "amountInCents": 3000
+            }
+          ]
+        },
+        {
+          "id": "X1",
+          "currency": "USD",
+          "dueDate": "2026-10-01",
+          "feeSortOrder": 2,
+          "rank": 1,
+          "expectedInCents": 5000,
+          "shares": []
+        }
+      ],
+      "changes": [
+        {
+          "charge": "T1",
+          "removed": true
+        }
+      ],
+      "outcomes": [
+        {
+          "charge": "T1",
+          "outcome": "CANCELLED",
+          "newExpectedInCents": 0
+        }
+      ],
+      "moves": [
+        {
+          "payment": "P1",
+          "from": "T1",
+          "to": "X1",
+          "currency": "USD",
+          "amountInCents": 3000
+        }
+      ],
+      "after": [
+        {
+          "id": "X1",
+          "expectedInCents": 5000,
+          "paidInCents": 3000,
+          "status": "PARTIAL"
+        }
+      ]
+    },
+    {
+      "name": "frais supprime, tranche en acompte sans autre creance ouverte : remboursement (U11)",
+      "charges": [
+        {
+          "id": "T1",
+          "currency": "USD",
+          "dueDate": "2026-09-01",
+          "feeSortOrder": 1,
+          "rank": 1,
+          "expectedInCents": 8000,
+          "shares": [
+            {
+              "payment": "P1",
+              "paidAt": "2026-09-01T08:00:00Z",
+              "createdAt": "2026-09-01T08:00:00Z",
+              "amountInCents": 3000
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "currency": "USD",
+          "dueDate": "2026-12-01",
+          "feeSortOrder": 1,
+          "rank": 2,
+          "expectedInCents": 8000,
+          "shares": []
+        }
+      ],
+      "changes": [
+        {
+          "charge": "T1",
+          "removed": true
+        },
+        {
+          "charge": "T2",
+          "removed": true
+        }
+      ],
+      "outcomes": [
+        {
+          "charge": "T1",
+          "outcome": "CANCELLED",
+          "newExpectedInCents": 0
+        },
+        {
+          "charge": "T2",
+          "outcome": "CANCELLED",
+          "newExpectedInCents": 0
+        }
+      ],
+      "moves": [
+        {
+          "payment": "P1",
+          "from": "T1",
+          "to": null,
+          "currency": "USD",
+          "amountInCents": 3000
+        }
+      ],
+      "after": []
+    },
+    {
+      "name": "frais supprime : soldee gardee, sans paiement annulee (U6)",
+      "charges": [
+        {
+          "id": "T1",
+          "currency": "USD",
+          "dueDate": "2026-09-01",
+          "feeSortOrder": 1,
+          "rank": 1,
+          "expectedInCents": 8000,
+          "shares": [
+            {
+              "payment": "P1",
+              "paidAt": "2026-09-01T08:00:00Z",
+              "createdAt": "2026-09-01T08:00:00Z",
+              "amountInCents": 8000
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "currency": "USD",
+          "dueDate": "2026-12-01",
+          "feeSortOrder": 1,
+          "rank": 2,
+          "expectedInCents": 8000,
+          "shares": []
+        }
+      ],
+      "changes": [
+        {
+          "charge": "T1",
+          "removed": true
+        },
+        {
+          "charge": "T2",
+          "removed": true
+        }
+      ],
+      "outcomes": [
+        {
+          "charge": "T1",
+          "outcome": "KEPT",
+          "newExpectedInCents": 8000
+        },
+        {
+          "charge": "T2",
+          "outcome": "CANCELLED",
+          "newExpectedInCents": 0
+        }
+      ],
+      "moves": [],
+      "after": [
+        {
+          "id": "T1",
+          "expectedInCents": 8000,
+          "paidInCents": 8000,
+          "status": "PAID"
+        }
+      ]
+    }
+  ],
+  "emitted": [
+    {
+      "name": "pas de soeur : plein tarif",
+      "live": [],
+      "newRow": {
+        "feeItem": "F1",
+        "feeCode": "TUITION",
+        "grossInCents": 30000
+      },
+      "expected": {
+        "sister": null,
+        "expectedInCents": 30000,
+        "reductionCode": null,
+        "reductionPercent": null
+      }
+    },
+    {
+      "name": "soeur du meme frais en pourcentage",
+      "live": [
+        {
+          "id": "C1",
+          "feeItem": "F1",
+          "feeCode": "TUITION",
+          "grossInCents": 30000,
+          "expectedInCents": 15000,
+          "reductionPercent": "50",
+          "reductionCode": "BOURSE",
+          "dueDate": "2026-09-01",
+          "feeSortOrder": 1,
+          "rank": 1
+        }
+      ],
+      "newRow": {
+        "feeItem": "F1",
+        "feeCode": "TUITION",
+        "grossInCents": 10000
+      },
+      "expected": {
+        "sister": "C1",
+        "expectedInCents": 5000,
+        "reductionCode": "BOURSE",
+        "reductionPercent": "50"
+      }
+    },
+    {
+      "name": "soeur de meme nature, autre frais, arrondi moitie au-dessus",
+      "live": [
+        {
+          "id": "C1",
+          "feeItem": "F2",
+          "feeCode": "TUITION",
+          "grossInCents": 20000,
+          "expectedInCents": 15000,
+          "reductionPercent": "25",
+          "reductionCode": "FRATRIE",
+          "dueDate": "2026-09-01",
+          "feeSortOrder": 2,
+          "rank": 1
+        }
+      ],
+      "newRow": {
+        "feeItem": "F9",
+        "feeCode": "TUITION",
+        "grossInCents": 10002
+      },
+      "expected": {
+        "sister": "C1",
+        "expectedInCents": 7502,
+        "reductionCode": "FRATRIE",
+        "reductionPercent": "25"
+      }
+    },
+    {
+      "name": "arrondi au centime, moitie au-dessus",
+      "live": [
+        {
+          "id": "C1",
+          "feeItem": "F2",
+          "feeCode": "TUITION",
+          "grossInCents": 20000,
+          "expectedInCents": 15000,
+          "reductionPercent": "25",
+          "reductionCode": "FRATRIE",
+          "dueDate": "2026-09-01",
+          "feeSortOrder": 2,
+          "rank": 1
+        }
+      ],
+      "newRow": {
+        "feeItem": "F9",
+        "feeCode": "TUITION",
+        "grossInCents": 10001
+      },
+      "expected": {
+        "sister": "C1",
+        "expectedInCents": 7501,
+        "reductionCode": "FRATRIE",
+        "reductionPercent": "25"
+      }
+    },
+    {
+      "name": "soeur exoneree : du 0",
+      "live": [
+        {
+          "id": "C1",
+          "feeItem": "F1",
+          "feeCode": "TUITION",
+          "grossInCents": 30000,
+          "expectedInCents": 0,
+          "reductionPercent": null,
+          "reductionCode": "EXONERATION",
+          "dueDate": "2026-09-01",
+          "feeSortOrder": 1,
+          "rank": 1
+        }
+      ],
+      "newRow": {
+        "feeItem": "F1",
+        "feeCode": "TUITION",
+        "grossInCents": 10000
+      },
+      "expected": {
+        "sister": "C1",
+        "expectedInCents": 0,
+        "reductionCode": "EXONERATION",
+        "reductionPercent": null
+      }
+    },
+    {
+      "name": "soeur a forfait : plein tarif",
+      "live": [
+        {
+          "id": "C1",
+          "feeItem": "F1",
+          "feeCode": "TUITION",
+          "grossInCents": 30000,
+          "expectedInCents": 25000,
+          "reductionPercent": null,
+          "reductionCode": "FORFAIT",
+          "dueDate": "2026-09-01",
+          "feeSortOrder": 1,
+          "rank": 1
+        }
+      ],
+      "newRow": {
+        "feeItem": "F1",
+        "feeCode": "TUITION",
+        "grossInCents": 10000
+      },
+      "expected": {
+        "sister": "C1",
+        "expectedInCents": 10000,
+        "reductionCode": null,
+        "reductionPercent": null
+      }
+    },
+    {
+      "name": "deux soeurs du meme frais : la premiere echeance gagne",
+      "live": [
+        {
+          "id": "C2",
+          "feeItem": "F1",
+          "feeCode": "TUITION",
+          "grossInCents": 10000,
+          "expectedInCents": 5000,
+          "reductionPercent": "50",
+          "reductionCode": "A",
+          "dueDate": "2026-12-01",
+          "feeSortOrder": 1,
+          "rank": 2
+        },
+        {
+          "id": "C1",
+          "feeItem": "F1",
+          "feeCode": "TUITION",
+          "grossInCents": 10000,
+          "expectedInCents": 8000,
+          "reductionPercent": "20",
+          "reductionCode": "B",
+          "dueDate": "2026-09-01",
+          "feeSortOrder": 1,
+          "rank": 1
+        }
+      ],
+      "newRow": {
+        "feeItem": "F1",
+        "feeCode": "TUITION",
+        "grossInCents": 10000
+      },
+      "expected": {
+        "sister": "C1",
+        "expectedInCents": 8000,
+        "reductionCode": "B",
+        "reductionPercent": "20"
+      }
+    },
+    {
+      "name": "le meme frais passe avant la meme nature, meme plus tardif",
+      "live": [
+        {
+          "id": "C1",
+          "feeItem": "F2",
+          "feeCode": "TUITION",
+          "grossInCents": 10000,
+          "expectedInCents": 9000,
+          "reductionPercent": "10",
+          "reductionCode": "N",
+          "dueDate": "2026-09-01",
+          "feeSortOrder": 1,
+          "rank": 1
+        },
+        {
+          "id": "C2",
+          "feeItem": "F1",
+          "feeCode": "TUITION",
+          "grossInCents": 10000,
+          "expectedInCents": 6000,
+          "reductionPercent": "40",
+          "reductionCode": "I",
+          "dueDate": "2027-01-15",
+          "feeSortOrder": 2,
+          "rank": 1
+        }
+      ],
+      "newRow": {
+        "feeItem": "F1",
+        "feeCode": "TUITION",
+        "grossInCents": 10000
+      },
+      "expected": {
+        "sister": "C2",
+        "expectedInCents": 6000,
+        "reductionCode": "I",
+        "reductionPercent": "40"
+      }
+    },
+    {
+      "name": "une autre nature n'est pas une soeur",
+      "live": [
+        {
+          "id": "C1",
+          "feeItem": "F2",
+          "feeCode": "REGISTRATION",
+          "grossInCents": 5000,
+          "expectedInCents": 2500,
+          "reductionPercent": "50",
+          "reductionCode": "BOURSE",
+          "dueDate": "2026-09-01",
+          "feeSortOrder": 1,
+          "rank": 1
+        }
+      ],
+      "newRow": {
+        "feeItem": "F9",
+        "feeCode": "TUITION",
+        "grossInCents": 10000
+      },
+      "expected": {
+        "sister": null,
+        "expectedInCents": 10000,
+        "reductionCode": null,
+        "reductionPercent": null
+      }
+    },
+    {
+      "name": "sans echeance en dernier, puis feeSortOrder",
+      "live": [
+        {
+          "id": "C1",
+          "feeItem": "F2",
+          "feeCode": "TUITION",
+          "grossInCents": 10000,
+          "expectedInCents": 5000,
+          "reductionPercent": "50",
+          "reductionCode": "X",
+          "dueDate": null,
+          "feeSortOrder": 1,
+          "rank": 1
+        },
+        {
+          "id": "C2",
+          "feeItem": "F3",
+          "feeCode": "TUITION",
+          "grossInCents": 10000,
+          "expectedInCents": 7000,
+          "reductionPercent": "30",
+          "reductionCode": "Y",
+          "dueDate": "2026-10-01",
+          "feeSortOrder": 3,
+          "rank": 1
+        },
+        {
+          "id": "C3",
+          "feeItem": "F4",
+          "feeCode": "TUITION",
+          "grossInCents": 10000,
+          "expectedInCents": 9000,
+          "reductionPercent": "10",
+          "reductionCode": "Z",
+          "dueDate": "2026-10-01",
+          "feeSortOrder": 2,
+          "rank": 1
+        }
+      ],
+      "newRow": {
+        "feeItem": "F9",
+        "feeCode": "TUITION",
+        "grossInCents": 10000
+      },
+      "expected": {
+        "sister": "C3",
+        "expectedInCents": 9000,
+        "reductionCode": "Z",
+        "reductionPercent": "10"
+      }
+    }
+  ]
+}
