@@ -33,6 +33,9 @@ abstract final class EvaluationGestureCodes {
   static const String maxReached = 'MAX_REACHED';
   static const String chapitreMismatch = 'CHAPITRE_COURS_MISMATCH';
 
+  /// Le cours a été arrêté entre-temps.
+  static const String coursStopped = 'COURS_STOPPED';
+
   /// Refus sans code métier.
   static const String rejected = 'REJECTED';
 
@@ -44,5 +47,6 @@ abstract final class EvaluationGestureCodes {
     noExam,
     maxReached,
     chapitreMismatch,
+    coursStopped,
   };
 }

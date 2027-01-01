@@ -151,7 +151,9 @@ class CoteSaisieBloc extends Bloc<CoteSaisieEvent, CoteSaisieState> {
       columns = columnsFor(classe, scope);
     }
     final known = eleves.any((e) => e.studentId == event.eleveId);
-    final cells = CoteCellTable.of(_withoutStaleInvalid(snapshot.cells, year));
+    final cells = CoteCellTable.of(
+      _withoutStaleInvalid(snapshot.cells, year, cours),
+    );
     final calcs = _calcAll(eleves, cours, columns, cells);
     return CoteSaisieReady(
       classe: classe,
@@ -169,19 +171,26 @@ class CoteSaisieBloc extends Bloc<CoteSaisieEvent, CoteSaisieState> {
     );
   }
 
-  /// Une frappe à corriger sur une colonne close ne se corrigera plus : elle ne
+  /// Une frappe à corriger sur une colonne close ou un cours arrêté ne se corrigera plus : elle ne
   /// doit pas laisser l'élève incomplet pour toujours.
   List<CoteCell> _withoutStaleInvalid(
     List<CoteCell> cells,
     List<CoteColumn> year,
+    List<CoteCours> cours,
   ) {
+    final stopped = {
+      for (final c in cours)
+        if (c.arrete) c.coursId,
+    };
     final locked = {
       for (final column in year)
         if (column.isInput && column.locked) column.id,
     };
     return [
       for (final cell in cells)
-        if (cell.invalidRaw != null && locked.contains(cell.key.colonneId))
+        if (cell.invalidRaw != null &&
+            (locked.contains(cell.key.colonneId) ||
+                stopped.contains(cell.key.coursId)))
           _clearedInvalid(cell)
         else
           cell,
@@ -278,7 +287,9 @@ class CoteSaisieBloc extends Bloc<CoteSaisieEvent, CoteSaisieState> {
     final column = s.year.where((c) => c.isInput && c.id == key.colonneId);
     final course = s.cours.where((c) => c.coursId == key.coursId);
     if (column.isEmpty || course.isEmpty) return null;
-    if (column.first.locked || !column.first.appliesTo(course.first)) {
+    if (course.first.arrete ||
+        column.first.locked ||
+        !column.first.appliesTo(course.first)) {
       return null;
     }
     return column.first.maxFor(course.first);

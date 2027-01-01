@@ -195,16 +195,21 @@ CoteRubrique _rubrique(Map<String, dynamic> json) => CoteRubrique(
   cours: _list(json['cours'], _cours),
 );
 
+Set<String> _ids(Object? raw) => {
+  for (final id in (raw as List<dynamic>?) ?? const [])
+    if (id is String) id,
+};
+
 CoteCours _cours(Map<String, dynamic> json) => CoteCours(
   coursId: _id(json, 'coursId'),
   branche: json['branche'] as String? ?? '',
   maxJournalier: _int(json['maxJournalier']),
   maxExamen: _int(json['maxExamen']),
   maxEvalSousPeriode: _int(json['maxEvalSousPeriode']),
-  sansExamen: {
-    for (final id in (json['sansExamen'] as List<dynamic>?) ?? const [])
-      if (id is String) id,
-  },
+  sansExamen: _ids(json['sansExamen']),
+  arrete: json['arreteLe'] != null,
+  epreuvesHorsCalcul: _ids(json['epreuvesHorsCalcul']),
+  evalsHorsCalcul: _ids(json['evalsHorsCalcul']),
 );
 
 CoteEleve _eleve(Map<String, dynamic> json) => CoteEleve(

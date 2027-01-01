@@ -3314,6 +3314,12 @@ abstract class AppLocalizations {
   /// **'Publishing failed. Try again.'**
   String get publicationFailed;
 
+  /// No description provided for @evalRejectionStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected: course stopped'**
+  String get evalRejectionStopped;
+
   /// No description provided for @evalRejectionPeriodClosed.
   ///
   /// In en, this message translates to:
@@ -3349,6 +3355,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Course declared without an exam'**
   String get noteRejectionNoExam;
+
+  /// No description provided for @noteRejectionStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Course stopped'**
+  String get noteRejectionStopped;
 
   /// No description provided for @noteRejectionPeriodeClose.
   ///
@@ -39015,6 +39027,18 @@ abstract class AppLocalizations {
   /// **'Average of the assessments: {value}'**
   String coteCellReplaces(String value);
 
+  /// No description provided for @coteCellStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Course stopped'**
+  String get coteCellStopped;
+
+  /// No description provided for @coteCourseStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped'**
+  String get coteCourseStopped;
+
   /// No description provided for @coteCellLocked.
   ///
   /// In en, this message translates to:
@@ -39056,6 +39080,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This course has no exam'**
   String get coteCellNoExam;
+
+  /// No description provided for @coteRejectedStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected: the course was stopped in the meantime. The server did not keep it.'**
+  String get coteRejectedStopped;
 
   /// No description provided for @coteRejectedClosed.
   ///
@@ -74033,6 +74063,18 @@ abstract class AppLocalizations {
   /// **'{evaluations}, current'**
   String crsEvCurrent(String evaluations);
 
+  /// No description provided for @crsEvStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'The school has stopped this course: its evaluations and marks stay readable.'**
+  String get crsEvStopped;
+
+  /// No description provided for @crsEvStoppedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Course stopped'**
+  String get crsEvStoppedShort;
+
   /// No description provided for @crsEvClosed.
   ///
   /// In en, this message translates to:
@@ -75334,6 +75376,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'a grade is already entered.'**
   String get crsEdReasonLocked;
+
+  /// No description provided for @crsEdReasonStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'the course has been stopped.'**
+  String get crsEdReasonStopped;
 
   /// No description provided for @crsEdReasonClosed.
   ///

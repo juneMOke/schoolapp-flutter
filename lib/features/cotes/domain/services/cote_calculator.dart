@@ -127,12 +127,15 @@ class CoteCalculator {
       var courseTotal = 0, courseFilled = 0, courseScope = 0;
       for (final column in inputs) {
         if (!column.appliesTo(course)) continue;
-        expected++;
         final cell = cells.cell(studentId, course.coursId, column.id);
+        // Un cours arrêté n'attend plus de note : seules comptent les siennes.
+        if (!course.arrete || (cell?.isFilled ?? false)) expected++;
         if (cell != null && cell.isInvalid) invalid++;
         if (cell?.isFilled ?? false) filled++;
         // L'éval d'une étape montrée en entier compte avec son total épreuves.
-        if (column.isEvalEtape && inScope.contains(column.sousPeriodeId)) {
+        if (column.isEvalEtape &&
+            inScope.contains(column.sousPeriodeId) &&
+            !course.epreuvesHorsCalcul.contains(column.sousPeriodeId)) {
           continue;
         }
         final paired =
@@ -193,20 +196,32 @@ class CoteCalculator {
       final centis = _centisOf(te);
       return centis == null ? null : CoteEtape(centis);
     }
-    return _etapeOfCells(te, cells.cell(studentId, course.coursId, evalId));
+    return _etapeOfCells(
+      te,
+      cells.cell(studentId, course.coursId, evalId),
+      teOut: course.epreuvesHorsCalcul.contains(sousPeriodeId),
+      eeOut: course.evalsHorsCalcul.contains(sousPeriodeId),
+    );
   }
 
-  static CoteEtape? _etapeOfCells(CoteCell? te, CoteCell? ee) => etapeOf(
+  /// [teOut], [eeOut] : la note est sortie du calcul pour toute la classe.
+  static CoteEtape? _etapeOfCells(
+    CoteCell? te,
+    CoteCell? ee, {
+    bool teOut = false,
+    bool eeOut = false,
+  }) => etapeOf(
     _centisOf(te),
     _centisOf(ee),
-    teNeutralised: te?.isNeutralised ?? false,
-    eeNeutralised: ee?.isNeutralised ?? false,
+    teNeutralised: teOut || (te?.isNeutralised ?? false),
+    eeNeutralised: eeOut || (ee?.isNeutralised ?? false),
   );
 
   static bool _pairsWithEval(CoteColumn column, CoteCours course) =>
       column.kind == CoteColumnKind.periode &&
       column.evalId != null &&
-      course.hasEvalEtape;
+      course.hasEvalEtape &&
+      !course.evalsHorsCalcul.contains(column.id);
 
   static int? _centisOf(CoteCell? cell) {
     final value = cell?.countedValue;
@@ -254,11 +269,16 @@ class CoteCalculator {
     var total = 0, maxFilled = 0;
     for (final course in cours) {
       for (final source in sources) {
-        if (!source.appliesTo(course)) continue;
-        final int? score;
-        if (source.kind == CoteColumnKind.etape ||
+        final wholeEtape =
+            source.kind == CoteColumnKind.etape ||
             (column.kind == CoteColumnKind.totalGroupe &&
-                source.kind == CoteColumnKind.periode)) {
+                source.kind == CoteColumnKind.periode);
+        final counted = wholeEtape
+            ? !course.etapeHorsCalcul(source.sousPeriodeId ?? source.id)
+            : source.appliesTo(course);
+        if (!counted) continue;
+        final int? score;
+        if (wholeEtape) {
           score = etape(
             studentId: studentId,
             course: course,

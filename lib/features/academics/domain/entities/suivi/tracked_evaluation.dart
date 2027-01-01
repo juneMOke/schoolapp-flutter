@@ -57,6 +57,9 @@ class TrackedEvaluation extends Equatable {
   final String? cadreRejectionCode;
   final String? annonceRejectionCode;
 
+  /// Son cours est arrêté : plus rien n'est à faire ni à venir.
+  final bool coursArrete;
+
   const TrackedEvaluation({
     required this.id,
     required this.coursId,
@@ -79,6 +82,7 @@ class TrackedEvaluation extends Equatable {
     this.rejectionCode,
     this.cadreRejectionCode,
     this.annonceRejectionCode,
+    this.coursArrete = false,
   });
 
   /// Une note saisie sur un brouillon l'annonce : le serveur fait de même.
@@ -105,6 +109,7 @@ class TrackedEvaluation extends Equatable {
   /// Des notes à saisir ou à publier. Un brouillon dont le jour est passé
   /// attend lui aussi ses notes ; une classe sans élève n'attend rien.
   bool isTodoOn(DateTime today) => switch (stageOn(today)) {
+    _ when coursArrete => false,
     EvaluationStage.toGrade => marks.expected > 0,
     EvaluationStage.toPublish => true,
     EvaluationStage.draft => daysFrom(today) < 0 && marks.expected > 0,
@@ -113,6 +118,7 @@ class TrackedEvaluation extends Equatable {
 
   /// L'épreuve est à venir, aujourd'hui compris.
   bool isComingOn(DateTime today) => switch (stageOn(today)) {
+    _ when coursArrete => false,
     EvaluationStage.upcoming || EvaluationStage.today => true,
     EvaluationStage.draft => daysFrom(today) >= 0,
     _ => false,
@@ -145,6 +151,7 @@ class TrackedEvaluation extends Equatable {
     rejectionCode,
     cadreRejectionCode,
     annonceRejectionCode,
+    coursArrete,
   ];
 }
 

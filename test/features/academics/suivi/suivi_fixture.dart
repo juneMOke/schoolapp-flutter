@@ -40,6 +40,7 @@ TrackedEvaluation tracked(
   bool published = false,
   String? sousPeriodeId = 'p4',
   String? refus,
+  bool arrete = false,
   List<String> chapitres = const ['k7a-c1'],
 }) => TrackedEvaluation(
   id: id,
@@ -55,6 +56,7 @@ TrackedEvaluation tracked(
   dureeMinutes: 45,
   brouillon: brouillon,
   rejectionCode: refus,
+  coursArrete: arrete,
   publications: published
       ? EvaluationPublications(
           sujet: PublicationEtat(publishedAt: date),
@@ -126,6 +128,7 @@ CourseTracking course(
   String name,
   int tone, {
   List<TrackedEvaluation>? evaluations,
+  DateTime? arreteLe,
 }) {
   final all = evaluations ?? _evaluations;
   final students = [
@@ -188,6 +191,7 @@ CourseTracking course(
       classroomId: 'c$id',
       brancheNom: 'Mathématiques',
       effectif: 18,
+      arreteLe: arreteLe,
       periodes: const [
         PeriodeNotation(
           periodeScolaireId: 'sem1',
@@ -225,6 +229,29 @@ final suiviCourses = [
   course('k7b', '7e CTEB B', 1, evaluations: _evaluations.take(1).toList()),
   course('k8a', '8e CTEB A', 2, evaluations: const []),
 ];
+
+/// La même école, le premier cours arrêté par la direction.
+final suiviStopped = suiviReady.copyWith(
+  courses: [
+    course(
+      'k7a',
+      '7e CTEB A',
+      0,
+      arreteLe: suiviToday,
+      evaluations: [
+        tracked(
+          'e3',
+          type: TypeEvaluation.interro,
+          titre: 'Interrogation sur les angles',
+          date: DateTime.utc(2026, 6, 5),
+          points: _full.take(10).toList(),
+          arrete: true,
+        ),
+      ],
+    ),
+    ...suiviCourses.skip(1),
+  ],
+);
 
 final suiviReady = EvaluationsState(
   today: suiviToday,

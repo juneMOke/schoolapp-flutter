@@ -19,6 +19,9 @@ class RefCoursRow extends Equatable {
 
   /// Les périodes scolaires où la direction a déclaré le cours « sans examen ».
   final Set<String> sansExamen;
+
+  /// L'instant (ISO) où la direction a arrêté le cours ; nul : il se donne.
+  final String? arreteLe;
   final int? serverUpdatedAt;
   final int syncedAt;
 
@@ -29,6 +32,7 @@ class RefCoursRow extends Equatable {
     required this.ligneBaremeId,
     this.teacherId,
     this.sansExamen = const {},
+    this.arreteLe,
     this.serverUpdatedAt,
     required this.syncedAt,
   });
@@ -50,6 +54,7 @@ class RefCoursRow extends Equatable {
       for (final id in ((map['sans_examen'] as String?) ?? '').split(','))
         if (id.isNotEmpty) id,
     },
+    arreteLe: map['arrete_le'] as String?,
     serverUpdatedAt: _asIntOrNull(map['server_updated_at']),
     syncedAt: _asIntOrNull(map['synced_at']) ?? 0,
   );
@@ -61,6 +66,7 @@ class RefCoursRow extends Equatable {
     'ligne_bareme_id': ligneBaremeId,
     'teacher_id': teacherId,
     'sans_examen': sansExamen.isEmpty ? null : sansExamen.join(','),
+    'arrete_le': arreteLe,
     'server_updated_at': serverUpdatedAt,
     'synced_at': syncedAt,
   };
@@ -73,6 +79,7 @@ class RefCoursRow extends Equatable {
     ligneBaremeId,
     teacherId,
     sansExamen,
+    arreteLe,
     serverUpdatedAt,
     syncedAt,
   ];

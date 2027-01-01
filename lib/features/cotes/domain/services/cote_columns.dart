@@ -83,6 +83,7 @@ List<CoteColumn> yearColumns(CoteClasse classe) {
         numero: periode.ordre,
         locked: true,
         sousPeriodeCount: count,
+        sousPeriodeIds: [for (final sp in periode.sousPeriodes) sp.id],
         groupHasExamen: hasExamen,
       ),
     );

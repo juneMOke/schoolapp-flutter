@@ -46,6 +46,7 @@ String evalRejectionLabel(AppLocalizations l10n, String code) => switch (code) {
   'PERIOD_CLOSED' => l10n.evalRejectionPeriodClosed,
   'EXAM_NOT_ALLOWED' || 'NO_EXAM' => l10n.evalRejectionExamNotAllowed,
   'MAX_REACHED' => l10n.evalRejectionMaxReached,
+  'COURS_STOPPED' => l10n.evalRejectionStopped,
   'HOMEWORK_DELIVERY_ON_TEST' => l10n.remiseRejectedNotHomework,
   _ => l10n.evalRejectionGeneric,
 };
@@ -60,6 +61,7 @@ String noteRejectionLabel(AppLocalizations l10n, String reason) =>
     switch (reason) {
       'UNKNOWN_EVALUATION' => l10n.noteRejectionUnknownEvaluation,
       'PERIODE_CLOSE' => l10n.noteRejectionPeriodeClose,
+      'COURS_STOPPED' => l10n.noteRejectionStopped,
       'NO_EXAM' => l10n.noteRejectionNoExam,
       'EVALUATION_CONTEXT_UNAVAILABLE' => l10n.noteRejectionContextUnavailable,
       'INVALID_NOTE_POINTS_MISSING' => l10n.noteRejectionPointsMissing,

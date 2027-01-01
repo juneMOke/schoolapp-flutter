@@ -105,6 +105,8 @@ void main() {
       periodIsExam: true,
     ),
     'aucune': suiviReady.copyWith(courseId: 'k8a'),
+    'arretes': suiviStopped,
+    'arrete': suiviStopped.copyWith(courseId: 'k7a'),
     'vide': empty,
     'charge': EvaluationsState(today: suiviToday),
     'panne': EvaluationsState(
@@ -178,6 +180,21 @@ void main() {
     await CaptureBench.pump(tester, page(screens['aucune']!));
     expect(find.byIcon(Icons.add_rounded), findsWidgets);
     await close(tester);
+  });
+
+  testWidgets('un cours arrêté se lit, sans rien à faire', (tester) async {
+    await CaptureBench.pump(tester, page(screens['arrete']!));
+    expect(find.textContaining('La direction a arrêté ce cours'), findsOne);
+    expect(find.byIcon(Icons.add_rounded), findsNothing);
+    await close(tester);
+    await CaptureBench.pump(tester, page(screens['arretes']!));
+    expect(find.text('Cours arrêté'), findsOne);
+    await close(tester);
+    expect(suiviStopped.todo.where((i) => i.course.stopped), isEmpty);
+    expect(
+      suiviStopped.courses[1].isParallelTo(suiviStopped.courses.first),
+      isFalse,
+    );
   });
 
   test('ex æquo au pourcentage affiché, sans moyenne en dernier', () {

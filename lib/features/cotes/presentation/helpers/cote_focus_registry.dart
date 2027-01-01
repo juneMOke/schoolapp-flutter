@@ -33,7 +33,10 @@ class CoteFocusRegistry implements CoteCellRegistry {
   }) : columns = columns.where((c) => c.isInput).toList(growable: false);
 
   static bool isEditable(CoteCours cours, CoteColumn column) =>
-      column.isInput && !column.locked && column.appliesTo(cours);
+      column.isInput &&
+      !column.locked &&
+      !cours.arrete &&
+      column.appliesTo(cours);
 
   static String _slot(String coursId, String columnId) => '$coursId|$columnId';
 

@@ -2131,6 +2131,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get publicationFailed => 'La publication n\'a pas abouti. Réessayez.';
 
   @override
+  String get evalRejectionStopped => 'Rejetée : cours arrêté';
+
+  @override
   String get evalRejectionPeriodClosed => 'Rejetée : période clôturée';
 
   @override
@@ -2147,6 +2150,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get noteRejectionNoExam => 'Cours déclaré sans examen';
+
+  @override
+  String get noteRejectionStopped => 'Cours arrêté';
 
   @override
   String get noteRejectionPeriodeClose => 'Période close';
@@ -25924,6 +25930,12 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get coteCellStopped => 'Cours arrêté';
+
+  @override
+  String get coteCourseStopped => 'Arrêté';
+
+  @override
   String get coteCellLocked => 'Colonne clôturée';
 
   @override
@@ -25944,6 +25956,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get coteCellNoExam => 'Pas d\'examen pour ce cours';
+
+  @override
+  String get coteRejectedStopped =>
+      'Refusée : cours arrêté entre-temps. Le serveur ne l\'a pas gardée.';
 
   @override
   String get coteRejectedClosed =>
@@ -50812,6 +50828,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get crsEvStopped =>
+      'La direction a arrêté ce cours : ses évaluations et ses notes restent en lecture.';
+
+  @override
+  String get crsEvStoppedShort => 'Cours arrêté';
+
+  @override
   String get crsEvClosed => 'clôturée';
 
   @override
@@ -51689,6 +51712,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get crsEdReasonLocked => 'une note est déjà saisie.';
+
+  @override
+  String get crsEdReasonStopped => 'le cours est arrêté.';
 
   @override
   String get crsEdReasonClosed => 'la période est clôturée.';

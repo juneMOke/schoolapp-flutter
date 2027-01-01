@@ -74,6 +74,7 @@ class EvaluationRefusals extends StatelessWidget {
     EvaluationGestureCodes.noExam => l10n.crsEdReasonExam,
     EvaluationGestureCodes.maxReached => l10n.crsEdReasonMax,
     EvaluationGestureCodes.chapitreMismatch => l10n.crsEdReasonChapter,
+    EvaluationGestureCodes.coursStopped => l10n.crsEdReasonStopped,
     _ => l10n.crsEdReasonOther,
   };
 }

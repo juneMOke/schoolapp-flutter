@@ -2118,6 +2118,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get publicationFailed => 'Publishing failed. Try again.';
 
   @override
+  String get evalRejectionStopped => 'Rejected: course stopped';
+
+  @override
   String get evalRejectionPeriodClosed => 'Rejected: closed period';
 
   @override
@@ -2135,6 +2138,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noteRejectionNoExam => 'Course declared without an exam';
+
+  @override
+  String get noteRejectionStopped => 'Course stopped';
 
   @override
   String get noteRejectionPeriodeClose => 'Closed period';
@@ -25658,6 +25664,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get coteCellStopped => 'Course stopped';
+
+  @override
+  String get coteCourseStopped => 'Stopped';
+
+  @override
   String get coteCellLocked => 'Column closed';
 
   @override
@@ -25678,6 +25690,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get coteCellNoExam => 'This course has no exam';
+
+  @override
+  String get coteRejectedStopped =>
+      'Rejected: the course was stopped in the meantime. The server did not keep it.';
 
   @override
   String get coteRejectedClosed =>
@@ -50303,6 +50319,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get crsEvStopped =>
+      'The school has stopped this course: its evaluations and marks stay readable.';
+
+  @override
+  String get crsEvStoppedShort => 'Course stopped';
+
+  @override
   String get crsEvClosed => 'closed';
 
   @override
@@ -51174,6 +51197,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get crsEdReasonLocked => 'a grade is already entered.';
+
+  @override
+  String get crsEdReasonStopped => 'the course has been stopped.';
 
   @override
   String get crsEdReasonClosed => 'the period is closed.';

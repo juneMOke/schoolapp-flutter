@@ -27,6 +27,7 @@ class TrackedEvaluationReader {
   Future<List<TrackedEvaluation>> ofCourse(
     List<EvaluationRow> rows, {
     required String classroomId,
+    bool stopped = false,
   }) async {
     if (rows.isEmpty) return const [];
     final ids = [for (final r in rows) r.id];
@@ -70,6 +71,7 @@ class TrackedEvaluationReader {
               : null,
           cadreRejectionCode: row.cadreRejectionCode,
           annonceRejectionCode: row.annonceRejectionCode,
+          coursArrete: stopped,
           statuts: {
             for (final n in notes[row.id] ?? const <NoteEvaluationRow>[])
               n.studentId: StatutNoteX.fromApiValue(n.statut),

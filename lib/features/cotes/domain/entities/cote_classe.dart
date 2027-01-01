@@ -185,6 +185,15 @@ class CoteCours extends Equatable {
   /// Les périodes où la direction a déclaré ce cours « sans examen ».
   final Set<String> sansExamen;
 
+  /// Arrêté par la direction : ses notes sont en lecture.
+  final bool arrete;
+
+  /// Les sous-périodes dont la note, ou l'éval d'étape, est sortie du calcul
+  /// pour toute la classe avec l'arrêt du cours. Elles le restent après une
+  /// reprise si la colonne a été scellée : ne pas les lier à [arrete].
+  final Set<String> epreuvesHorsCalcul;
+  final Set<String> evalsHorsCalcul;
+
   const CoteCours({
     required this.coursId,
     required this.branche,
@@ -192,6 +201,9 @@ class CoteCours extends Equatable {
     required this.maxExamen,
     this.maxEvalSousPeriode = 0,
     this.sansExamen = const {},
+    this.arrete = false,
+    this.epreuvesHorsCalcul = const {},
+    this.evalsHorsCalcul = const {},
   });
 
   /// Le maximum de l'examen d'une période : 0 si elle est « sans examen ».
@@ -202,6 +214,12 @@ class CoteCours extends Equatable {
 
   bool get hasEvalEtape => maxEvalSousPeriode > 0;
 
+  /// Aucune des notes de l'étape ne compte : elle sort avec son maximum. Une
+  /// seule restante vaut l'étape entière, comme si l'autre était dispensée.
+  bool etapeHorsCalcul(String? sousPeriodeId) =>
+      epreuvesHorsCalcul.contains(sousPeriodeId) &&
+      (!hasEvalEtape || evalsHorsCalcul.contains(sousPeriodeId));
+
   @override
   List<Object?> get props => [
     coursId,
@@ -210,6 +228,9 @@ class CoteCours extends Equatable {
     maxExamen,
     maxEvalSousPeriode,
     sansExamen,
+    arrete,
+    epreuvesHorsCalcul,
+    evalsHorsCalcul,
   ];
 }
 
