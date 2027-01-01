@@ -2337,6 +2337,15 @@ class AppConstants {
   static String academicsCourseStopEndpoint(String courseId) =>
       '/api/v1/academics/cours/$courseId/arret';
 
+  /// Les évaluations d'une classe, d'un cours, puis une évaluation, vues par la
+  /// direction (`academics.evaluation.review`), en ligne.
+  static String academicsClassEvaluationsEndpoint(String classroomId) =>
+      '/api/v1/academics/classes/$classroomId/evaluations';
+  static String academicsCourseEvaluationsFollowUpEndpoint(String courseId) =>
+      '/api/v1/academics/cours/$courseId/evaluations/suivi';
+  static String academicsEvaluationFollowUpEndpoint(String evaluationId) =>
+      '/api/v1/academics/evaluations/$evaluationId/suivi';
+
   /// **GET** = les enseignants de l'école, par nom (`teacher.read`).
   static const String teachersEndpoint = '/api/v1/teachers';
 

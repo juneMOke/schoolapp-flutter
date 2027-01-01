@@ -82,6 +82,8 @@ void main() {
     Perm.academicsProgrammeWrite: 'academics.programme.write',
     Perm.academicsProgrammeManage: 'academics.programme.manage',
     Perm.academicsJournalReview: 'academics.journal.review',
+    Perm.academicsEvaluationReview: 'academics.evaluation.review',
+    Perm.academicsEvaluationManage: 'academics.evaluation.manage',
     Perm.academicsEvaluationPublish: 'academics.evaluation.publish',
     Perm.academicsPublicationManage: 'academics.publication.manage',
     Perm.academicsCourseDelete: 'academics.course.delete',
@@ -124,7 +126,7 @@ void main() {
   };
 
   test(
-    'le catalogue compte 107 permissions (v1.8 du catalogue serveur + RH + programme + publication + désactivation + réouverture + trésorerie)',
+    'le catalogue compte 109 permissions (v1.8 du catalogue serveur + RH + programme + publication + désactivation + réouverture + trésorerie)',
     () {
       // 48 → 49 : `attendance.amend` sépare corriger un appel d'un jour révolu de
       // le prendre. Un ajout, pas un renommage — aucune ligne de
@@ -238,7 +240,7 @@ void main() {
       // (Classes v2 ; secrétariat, préfet des études, direction).
       // 105 → 106 : `academics.programme.manage`, fixer le programme de
       // l'école (direction, conseiller pédagogique ; Cours v2, vague 2).
-      expect(Perm.values, hasLength(107));
+      expect(Perm.values, hasLength(109));
     },
   );
 
