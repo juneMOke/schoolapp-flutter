@@ -91,9 +91,11 @@ def apercu(a):
 def lecon_au_journal(a):
     ouvrir(a, JOURNAL, "Mardi 12 janvier", jour=AUJOURDHUI)
     tout_parti(a)
-    a.toucher("Algèbre")
-    # S12 a pu remplir cette séance : sa fenêtre propose alors « Compléter ».
-    a.toucher("Compléter" if "Compléter" in lit(a) else "Remplir", -1)
+    if "Compléter" in lit(a):  # S12 a déjà rempli cette séance
+        a.toucher("Compléter")
+    else:
+        a.toucher("Algèbre")
+        a.toucher("Remplir", -1)
     if any("Écrire librement" in t for t in lit(a)):
         a.toucher("Écrire librement")
     montre(a, "Chapitre du programme")

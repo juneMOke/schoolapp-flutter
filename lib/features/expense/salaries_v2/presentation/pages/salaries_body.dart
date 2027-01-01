@@ -18,6 +18,7 @@ import 'package:school_app_flutter/features/expense/salaries_v2/presentation/wid
 import 'package:school_app_flutter/features/expense/salaries_v2/presentation/widgets/salary_flows_tab.dart';
 import 'package:school_app_flutter/features/expense/salaries_v2/presentation/widgets/salary_orders_tab.dart';
 import 'package:school_app_flutter/features/payroll/presentation/helpers/payroll_tone.dart';
+import 'package:school_app_flutter/features/payroll/presentation/payments/gateway/payments_gateway_panel.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Dépenses salariales : bandeau (A), puis l'onglet choisi.
@@ -55,7 +56,7 @@ class SalariesBody extends StatelessWidget {
           onOpenLatest: open.isEmpty
               ? null
               : () => actions.openOrder(open.first),
-          onLedger: actions.openLedger,
+          onLedger: actions.openPayments,
         ),
         const SizedBox(height: AppSpacing.lg),
         ..._content(context),
@@ -93,7 +94,7 @@ class SalariesBody extends StatelessWidget {
         Material(
           type: MaterialType.transparency,
           child: InkWell(
-            onTap: actions.openLedger,
+            onTap: actions.openPayments,
             borderRadius: AppRadius.brMd,
             child: PayrollTone.alert.notice(
               l10n.depSalRegularize(refused),
@@ -113,20 +114,28 @@ class SalariesBody extends StatelessWidget {
   }
 
   Widget _tab(AppLocalizations l10n) => switch (state.question.tab) {
-    SalariesTab.orders when state.view.orders.isEmpty => EteeloEmptyResult(
-      medallionIcon: Icons.receipt_long_outlined,
-      label: l10n.depSalEmptyOrders,
-      description: l10n.depSalEmptyOrdersHint,
-      primaryAction: EteeloButton.secondary(
-        label: l10n.depSalOpenPayroll,
-        onPressed: actions.openLedger,
-        fullWidth: false,
+    SalariesTab.orders
+        when state.view.cards.isEmpty && state.view.payments.isEmpty =>
+      EteeloEmptyResult(
+        medallionIcon: Icons.receipt_long_outlined,
+        label: l10n.depSalEmptyOrders,
+        description: l10n.depSalEmptyOrdersHint,
+        primaryAction: EteeloButton.secondary(
+          label: l10n.depSalOpenPayroll,
+          onPressed: actions.openPayments,
+          fullWidth: false,
+        ),
       ),
-    ),
-    SalariesTab.orders => SalaryOrdersTab(
-      view: state.view,
-      canPay: actions.canPay,
-      onOpen: actions.openOrder,
+    SalariesTab.orders => Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const PaymentsGatewayPanel(gate: PaymentsGate.pay),
+        SalaryOrdersTab(
+          view: state.view,
+          canPay: actions.canPay,
+          onOpen: actions.openOrder,
+        ),
+      ],
     ),
     SalariesTab.flows => SalaryFlowsTab(
       state: state,

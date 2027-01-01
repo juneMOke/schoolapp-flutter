@@ -70,6 +70,15 @@ class PayrollSettingsSeed {
   /// reste ; une liste vide, elle, dit que l'école n'a aucune rubrique.
   final List<PayrollDeductionTypeSeed>? deductionTypes;
 
+  /// Paie v2 — le bloc `payments` tel que servi, gardé brut : la Paie le lit,
+  /// et un champ que cette version ne connaît pas ne se perd pas. `null` : pas
+  /// servi, le cache reste ; une remontée qui le tait ne le change pas.
+  final Map<String, dynamic>? payments;
+
+  /// Paie v2 — la version des réglages en place, renvoyée en
+  /// `expectedVersion` par un enregistrement en ligne.
+  final int? version;
+
   const PayrollSettingsSeed({
     required this.monthlyHoursDivisor,
     required this.overtimeMultiplierPermille,
@@ -90,6 +99,8 @@ class PayrollSettingsSeed {
     this.signatureDirectorLabel,
     this.signatureCashierLabel,
     this.deductionTypes,
+    this.payments,
+    this.version,
   });
 
   /// La section du socle, ou `null` quand elle n'est pas communiquée ou
@@ -144,6 +155,10 @@ class PayrollSettingsSeed {
       signatureDirectorLabel: _label(raw['signatureDirectorLabel']),
       signatureCashierLabel: _label(raw['signatureCashierLabel']),
       deductionTypes: _deductionTypes(raw['deductionTypes']),
+      payments: raw['payments'] is Map
+          ? Map<String, dynamic>.from(raw['payments'] as Map)
+          : null,
+      version: raw['version'] is num ? (raw['version'] as num).toInt() : null,
     );
   }
 
@@ -248,6 +263,7 @@ class PayrollSettingsSeed {
       'signatureDirectorLabel': signatureDirectorLabel ?? '',
       'signatureCashierLabel': signatureCashierLabel ?? '',
     },
+    'payments': ?payments,
     'currencyRules': [
       for (final seed in byCurrency)
         {

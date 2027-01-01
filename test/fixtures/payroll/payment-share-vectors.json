@@ -1,0 +1,149 @@
+{
+  "description": "Contrat §3.2 : part du disponible, ou montant fixe, puis arrondi au pas inférieur.",
+  "cases": [
+    {
+      "name": "totalité au centime",
+      "availableInCents": 49550,
+      "sharePercent": 100,
+      "roundingStepInCents": 1,
+      "fixedPayoutInCents": null,
+      "committedInCents": 0,
+      "expectedInCents": 49550
+    },
+    {
+      "name": "totalité à 1 $ : 0,50 $ reste dû",
+      "availableInCents": 49550,
+      "sharePercent": 100,
+      "roundingStepInCents": 100,
+      "fixedPayoutInCents": null,
+      "committedInCents": 0,
+      "expectedInCents": 49500
+    },
+    {
+      "name": "60 % à 1 $ (maquette : 248 $ donne 148 $)",
+      "availableInCents": 24800,
+      "sharePercent": 60,
+      "roundingStepInCents": 100,
+      "fixedPayoutInCents": null,
+      "committedInCents": 0,
+      "expectedInCents": 14800
+    },
+    {
+      "name": "75 % au centime, coupé à l'inférieur",
+      "availableInCents": 10001,
+      "sharePercent": 75,
+      "roundingStepInCents": 1,
+      "fixedPayoutInCents": null,
+      "committedInCents": 0,
+      "expectedInCents": 7500
+    },
+    {
+      "name": "50 % à 5 $",
+      "availableInCents": 47800,
+      "sharePercent": 50,
+      "roundingStepInCents": 500,
+      "fixedPayoutInCents": null,
+      "committedInCents": 0,
+      "expectedInCents": 23500
+    },
+    {
+      "name": "50 % à 10 $",
+      "availableInCents": 47800,
+      "sharePercent": 50,
+      "roundingStepInCents": 1000,
+      "fixedPayoutInCents": null,
+      "committedInCents": 0,
+      "expectedInCents": 23000
+    },
+    {
+      "name": "2e paiement : 50 % du reste après 60 % = 20 % du salaire",
+      "availableInCents": 4000,
+      "sharePercent": 50,
+      "roundingStepInCents": 1,
+      "fixedPayoutInCents": null,
+      "committedInCents": 0,
+      "expectedInCents": 2000
+    },
+    {
+      "name": "reste sous le pas : 0, l'agent sort du paiement",
+      "availableInCents": 30,
+      "sharePercent": 100,
+      "roundingStepInCents": 100,
+      "fixedPayoutInCents": null,
+      "committedInCents": 0,
+      "expectedInCents": 0
+    },
+    {
+      "name": "rien de disponible",
+      "availableInCents": 0,
+      "sharePercent": 100,
+      "roundingStepInCents": 1,
+      "fixedPayoutInCents": null,
+      "committedInCents": 0,
+      "expectedInCents": 0
+    },
+    {
+      "name": "francs, pas de 50 FC",
+      "availableInCents": 12345678,
+      "sharePercent": 60,
+      "roundingStepInCents": 5000,
+      "fixedPayoutInCents": null,
+      "committedInCents": 0,
+      "expectedInCents": 7405000
+    },
+    {
+      "name": "francs, pas de 500 FC",
+      "availableInCents": 12345678,
+      "sharePercent": 100,
+      "roundingStepInCents": 50000,
+      "fixedPayoutInCents": null,
+      "committedInCents": 0,
+      "expectedInCents": 12300000
+    },
+    {
+      "name": "montant fixe : la part ne s'applique pas",
+      "availableInCents": 30000,
+      "sharePercent": 60,
+      "roundingStepInCents": 1,
+      "fixedPayoutInCents": 20000,
+      "committedInCents": 0,
+      "expectedInCents": 20000
+    },
+    {
+      "name": "montant fixe déjà engagé en partie",
+      "availableInCents": 18000,
+      "sharePercent": 100,
+      "roundingStepInCents": 1,
+      "fixedPayoutInCents": 20000,
+      "committedInCents": 12000,
+      "expectedInCents": 8000
+    },
+    {
+      "name": "montant fixe atteint : 0 proposé",
+      "availableInCents": 10000,
+      "sharePercent": 100,
+      "roundingStepInCents": 1,
+      "fixedPayoutInCents": 20000,
+      "committedInCents": 20000,
+      "expectedInCents": 0
+    },
+    {
+      "name": "montant fixe au-dessus du disponible",
+      "availableInCents": 15000,
+      "sharePercent": 100,
+      "roundingStepInCents": 1,
+      "fixedPayoutInCents": 20000,
+      "committedInCents": 0,
+      "expectedInCents": 15000
+    },
+    {
+      "name": "montant fixe et pas de 1 $",
+      "availableInCents": 30000,
+      "sharePercent": 100,
+      "roundingStepInCents": 100,
+      "fixedPayoutInCents": 20050,
+      "committedInCents": 0,
+      "expectedInCents": 20000
+    }
+  ]
+}

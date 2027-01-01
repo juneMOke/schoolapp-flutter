@@ -1,25 +1,10 @@
 import 'package:equatable/equatable.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
-import 'package:school_app_flutter/features/payroll/domain/entities/payroll_line.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_month_view.dart';
-import 'package:school_app_flutter/features/payroll/domain/entities/payroll_settlement.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_snapshot.dart';
-import 'package:school_app_flutter/features/payroll/domain/services/payroll_agent_situations.dart';
 import 'package:school_app_flutter/features/payroll/presentation/bloc/payroll_notice.dart';
-import 'package:school_app_flutter/features/staff/domain/entities/staff_enums.dart';
-import 'package:school_app_flutter/features/staff/domain/services/staff_member_search.dart';
 
 enum PayrollLoad { loading, ready, failure }
-
-/// Les puces du règlement (B3) : un salaire se règle en plusieurs fois.
-enum PayrollPayFilter {
-  all,
-  unpaid,
-
-  /// Un reste dû : acompte, ou arriéré décidé.
-  partial,
-  settled,
-}
 
 /// Les filtres du registre des avances (spec §10 bis) ; « Refusées » liste
 /// les demandes closes, qui n'ont jamais fait naître d'avance.
@@ -44,9 +29,6 @@ class PayrollState extends Equatable {
   /// Les livres de tous les mois tenus, pour la fiche d'un agent —
   /// recomposés à chaque lecture de la tablette.
   final List<PayrollMonthView> history;
-  final StaffContractKind? contractFilter;
-  final PayrollPayFilter payFilter;
-  final String search;
   final PayrollAdvanceFilter advanceFilter;
   final PayrollNotice? notice;
 
@@ -58,9 +40,6 @@ class PayrollState extends Equatable {
     this.failure,
     this.view,
     this.history = const [],
-    this.contractFilter,
-    this.payFilter = PayrollPayFilter.all,
-    this.search = '',
     this.advanceFilter = PayrollAdvanceFilter.ongoing,
     this.notice,
   });
@@ -74,56 +53,6 @@ class PayrollState extends Equatable {
 
   String get currentMonth => today.substring(0, 7);
 
-  bool get isCurrentMonth => month == currentMonth;
-
-  /// Pas de paie avant le premier contrat de l'école.
-  bool get canStepBack {
-    final first = snapshot.firstMonth;
-    return first == null || month.compareTo(first) > 0;
-  }
-
-  bool get hasFilters =>
-      contractFilter != null ||
-      payFilter != PayrollPayFilter.all ||
-      search.trim().isNotEmpty;
-
-  /// Les lignes du livre après filtres, dans l'ordre de l'état civil.
-  List<PayrollLine> get visibleLines {
-    final view = this.view;
-    if (view == null) return const [];
-    final needle = search.trim();
-    // Les lignes du livre, et non les fiches : la ligne figée d'un agent
-    // retiré depuis la validation reste au livre.
-    return PayrollAgentSituations.ordered(snapshot, [
-      for (final line in view.lines)
-        if ((contractFilter == null || line.contractKind == contractFilter) &&
-            _matchesPay(view, line) &&
-            _matchesSearch(line, needle))
-          line,
-    ]);
-  }
-
-  bool _matchesSearch(PayrollLine line, String needle) {
-    if (needle.isEmpty) return true;
-    final member = snapshot.member(line.staffMemberId);
-    return member != null && StaffMemberSearch.matches(member, needle);
-  }
-
-  /// Le filtre de versement ne vaut que sur une paie verrouillée — ses puces
-  /// ne s'affichent pas ailleurs.
-  bool _matchesPay(PayrollMonthView view, PayrollLine line) {
-    if (!view.phase.isLocked) return true;
-    final status = view.settlementOf(line).status;
-    return switch (payFilter) {
-      PayrollPayFilter.all => true,
-      PayrollPayFilter.unpaid => status == PayrollSettlementStatus.unpaid,
-      PayrollPayFilter.partial =>
-        status == PayrollSettlementStatus.partial ||
-            status == PayrollSettlementStatus.deferred,
-      PayrollPayFilter.settled => status == PayrollSettlementStatus.settled,
-    };
-  }
-
   PayrollState copyWith({
     PayrollLoad? load,
     Failure? failure,
@@ -133,9 +62,6 @@ class PayrollState extends Equatable {
     String? month,
     PayrollMonthView? view,
     List<PayrollMonthView>? history,
-    StaffContractKind? Function()? contractFilter,
-    PayrollPayFilter? payFilter,
-    String? search,
     PayrollAdvanceFilter? advanceFilter,
     PayrollNotice? notice,
   }) => PayrollState(
@@ -146,11 +72,6 @@ class PayrollState extends Equatable {
     month: month ?? this.month,
     view: view ?? this.view,
     history: history ?? this.history,
-    contractFilter: contractFilter == null
-        ? this.contractFilter
-        : contractFilter(),
-    payFilter: payFilter ?? this.payFilter,
-    search: search ?? this.search,
     advanceFilter: advanceFilter ?? this.advanceFilter,
     notice: notice ?? this.notice,
   );
@@ -164,9 +85,6 @@ class PayrollState extends Equatable {
     month,
     view,
     history,
-    contractFilter,
-    payFilter,
-    search,
     advanceFilter,
     notice,
   ];

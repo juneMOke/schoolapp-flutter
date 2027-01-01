@@ -34,6 +34,9 @@ class PayrollDisbursementRegularizer {
       for (final disbursement in await _disbursements.forSchool(schoolId))
         if (disbursement.needsRegularization &&
             !disbursement.isCancelled &&
+            // Un versement de paiement repart par sa propre route, rattaché à
+            // un paiement en vigueur, sur décision de l'économe (Paie v2 §8).
+            disbursement.paymentId == null &&
             disbursement.syncErrorCode == reopenedSinceCode)
           disbursement,
     ];

@@ -44,6 +44,9 @@ enum PayrollBlocker {
   /// Un versement vivant existe : la paie ne se rouvre plus (A4).
   hasDisbursements,
 
+  /// Un paiement soumis ou approuvé touche ce mois.
+  hasActivePayment,
+
   /// Une saisie de rubrique est dans une autre devise que sa ligne.
   deductionCurrency,
 

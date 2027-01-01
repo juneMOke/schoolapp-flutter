@@ -1,0 +1,214 @@
+{
+  "description": "Contrat §3.1 : disponible = max(0, net - versements vivants - restes réservés).",
+  "cases": [
+    {
+      "name": "rien de versé, rien de réservé",
+      "netInCents": 10000,
+      "disbursements": [],
+      "payments": [],
+      "expected": {
+        "paidInCents": 0,
+        "reservedInCents": 0,
+        "availableInCents": 10000
+      }
+    },
+    {
+      "name": "un brouillon et un refusé ne réservent rien",
+      "netInCents": 10000,
+      "disbursements": [],
+      "payments": [
+        {
+          "status": "DRAFT",
+          "amountInCents": 6000,
+          "paidInCents": 0
+        },
+        {
+          "status": "REJECTED",
+          "amountInCents": 6000,
+          "paidInCents": 0
+        }
+      ],
+      "expected": {
+        "paidInCents": 0,
+        "reservedInCents": 0,
+        "availableInCents": 10000
+      }
+    },
+    {
+      "name": "un paiement soumis réserve",
+      "netInCents": 10000,
+      "disbursements": [],
+      "payments": [
+        {
+          "status": "SUBMITTED",
+          "amountInCents": 6000,
+          "paidInCents": 0
+        }
+      ],
+      "expected": {
+        "paidInCents": 0,
+        "reservedInCents": 6000,
+        "availableInCents": 4000
+      }
+    },
+    {
+      "name": "approuvé, versé en entier : compté une seule fois",
+      "netInCents": 10000,
+      "disbursements": [
+        {
+          "amountInCents": 6000,
+          "cancelled": false
+        }
+      ],
+      "payments": [
+        {
+          "status": "PAID",
+          "amountInCents": 6000,
+          "paidInCents": 6000
+        }
+      ],
+      "expected": {
+        "paidInCents": 6000,
+        "reservedInCents": 0,
+        "availableInCents": 4000
+      }
+    },
+    {
+      "name": "approuvé, versé en partie : versé + reste réservé",
+      "netInCents": 10000,
+      "disbursements": [
+        {
+          "amountInCents": 2500,
+          "cancelled": false
+        }
+      ],
+      "payments": [
+        {
+          "status": "APPROVED",
+          "amountInCents": 6000,
+          "paidInCents": 2500
+        }
+      ],
+      "expected": {
+        "paidInCents": 2500,
+        "reservedInCents": 3500,
+        "availableInCents": 4000
+      }
+    },
+    {
+      "name": "clos avec un reste : le reste est libéré",
+      "netInCents": 10000,
+      "disbursements": [
+        {
+          "amountInCents": 2500,
+          "cancelled": false
+        }
+      ],
+      "payments": [
+        {
+          "status": "CLOSED",
+          "amountInCents": 6000,
+          "paidInCents": 2500
+        }
+      ],
+      "expected": {
+        "paidInCents": 2500,
+        "reservedInCents": 0,
+        "availableInCents": 7500
+      }
+    },
+    {
+      "name": "déclaration annulée, versements annulés : tout redevient dû",
+      "netInCents": 10000,
+      "disbursements": [
+        {
+          "amountInCents": 6000,
+          "cancelled": true
+        }
+      ],
+      "payments": [
+        {
+          "status": "CANCELLED",
+          "amountInCents": 6000,
+          "paidInCents": 0
+        }
+      ],
+      "expected": {
+        "paidInCents": 0,
+        "reservedInCents": 0,
+        "availableInCents": 10000
+      }
+    },
+    {
+      "name": "versement v1 sans paiement",
+      "netInCents": 10000,
+      "disbursements": [
+        {
+          "amountInCents": 4000,
+          "cancelled": false
+        }
+      ],
+      "payments": [],
+      "expected": {
+        "paidInCents": 4000,
+        "reservedInCents": 0,
+        "availableInCents": 6000
+      }
+    },
+    {
+      "name": "un versement v1 a entamé la réserve : jamais négatif",
+      "netInCents": 10000,
+      "disbursements": [
+        {
+          "amountInCents": 7000,
+          "cancelled": false
+        }
+      ],
+      "payments": [
+        {
+          "status": "APPROVED",
+          "amountInCents": 6000,
+          "paidInCents": 0
+        }
+      ],
+      "expected": {
+        "paidInCents": 7000,
+        "reservedInCents": 6000,
+        "availableInCents": 0
+      }
+    },
+    {
+      "name": "deux paiements en cours",
+      "netInCents": 10000,
+      "disbursements": [],
+      "payments": [
+        {
+          "status": "APPROVED",
+          "amountInCents": 6000,
+          "paidInCents": 0
+        },
+        {
+          "status": "SUBMITTED",
+          "amountInCents": 2000,
+          "paidInCents": 0
+        }
+      ],
+      "expected": {
+        "paidInCents": 0,
+        "reservedInCents": 8000,
+        "availableInCents": 2000
+      }
+    },
+    {
+      "name": "net nul",
+      "netInCents": 0,
+      "disbursements": [],
+      "payments": [],
+      "expected": {
+        "paidInCents": 0,
+        "reservedInCents": 0,
+        "availableInCents": 0
+      }
+    }
+  ]
+}

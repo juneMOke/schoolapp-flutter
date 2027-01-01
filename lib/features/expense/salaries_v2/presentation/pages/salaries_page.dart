@@ -15,6 +15,8 @@ import 'package:school_app_flutter/features/expense/salaries_v2/presentation/blo
 import 'package:school_app_flutter/features/expense/salaries_v2/presentation/helpers/salaries_address.dart';
 import 'package:school_app_flutter/features/expense/salaries_v2/presentation/pages/salaries_actions.dart';
 import 'package:school_app_flutter/features/expense/salaries_v2/presentation/pages/salaries_body.dart';
+import 'package:school_app_flutter/features/payroll/presentation/payments/bloc/payroll_payments_cubit.dart';
+import 'package:school_app_flutter/features/payroll/presentation/payments/gateway/payments_gateway.dart';
 
 /// Dépenses ▸ Dépenses salariales : la Paie, vue du côté de la caisse. Les
 /// ordres de paiement, le journal des sorties, les avances et la caisse.
@@ -28,8 +30,26 @@ class SalariesPage extends StatelessWidget {
       BlocProvider(create: (_) => getIt<SalariesCubit>()),
       BlocProvider(create: (_) => getIt<NetworkStatusCubit>()..start()),
     ],
-    child: const TightTextTheme(child: SalariesScreen()),
+    child: const PaymentsGateway(
+      child: _PaymentsFollower(child: TightTextTheme(child: SalariesScreen())),
+    ),
   );
+}
+
+/// Un versement fait par un paiement change la caisse : la page relit.
+class _PaymentsFollower extends StatelessWidget {
+  final Widget child;
+
+  const _PaymentsFollower({required this.child});
+
+  @override
+  Widget build(BuildContext context) => PaymentsGateway.of(context) == null
+      ? child
+      : BlocListener<PayrollPaymentsCubit, PayrollPaymentsState>(
+          listenWhen: (a, b) => a.isReady && a.overview != b.overview,
+          listener: (context, _) => context.read<SalariesCubit>().refresh(),
+          child: child,
+        );
 }
 
 class SalariesScreen extends StatefulWidget {

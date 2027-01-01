@@ -21,7 +21,10 @@ import 'package:school_app_flutter/features/payroll/data/local/payroll_settings_
 import 'package:school_app_flutter/features/payroll/data/local/payroll_variables_dao.dart';
 import 'package:school_app_flutter/features/payroll/data/local/salary_advance_dao.dart';
 import 'package:school_app_flutter/features/payroll/data/local/staff_pay_profile_dao.dart';
+import 'package:school_app_flutter/core/di/offline_modules/payroll_payment_di.dart';
+import 'package:school_app_flutter/features/payroll/data/payments/payroll_payment_api.dart';
 import 'package:school_app_flutter/features/payroll/data/repositories/payroll_disbursement_regularizer.dart';
+import 'package:school_app_flutter/features/payroll/data/repositories/payroll_payment_repository_impl.dart';
 import 'package:school_app_flutter/features/payroll/data/repositories/payroll_pull_repository_impl.dart';
 import 'package:school_app_flutter/features/payroll/data/sync/payroll_arrears_priority_outbox_handler.dart';
 import 'package:school_app_flutter/features/payroll/data/sync/payroll_cancellation_outbox_handler.dart';
@@ -39,9 +42,10 @@ import 'package:sqflite_common/sqlite_api.dart';
 void registerPayrollSync(GetIt getIt) {
   _registerPulls(getIt);
   _registerPushes(getIt);
+  registerPayrollPaymentPushes(getIt);
 }
 
-/// Cinq flux, tous sous `hr.pay.read` : le plan ne les annonce qu'à qui peut
+/// Neuf flux, tous sous `hr.pay.read` : le plan ne les annonce qu'à qui peut
 /// lire un montant.
 void _registerPulls(GetIt getIt) {
   getIt.registerLazySingleton<PayrollPullRepository>(
@@ -56,6 +60,8 @@ void _registerPulls(GetIt getIt) {
       currentUser: getIt<CurrentUserContext>(),
       requiredAuth: getIt<Map<String, dynamic>>(),
       priorities: getIt<PayrollArrearsPriorityDao>(),
+      paymentApi: getIt<PayrollPaymentApi>(),
+      payments: getIt<PayrollPaymentLocal>(),
       regularizer: PayrollDisbursementRegularizer(
         payrolls: getIt<PayrollDao>(),
         disbursements: getIt<PayrollDisbursementDao>(),
@@ -94,6 +100,24 @@ void _registerPulls(GetIt getIt) {
         kPayrollArrearsPrioritiesResource,
         read,
         pulls.syncArrearsPriorities,
+      ),
+    )
+    // L'arriéré avant le paiement qui le verse, le paiement avant l'argent.
+    ..registerHandler(
+      StaffPullHandler.of(
+        kPayrollManualArrearsResource,
+        read,
+        pulls.syncManualArrears,
+      ),
+    )
+    ..registerHandler(
+      StaffPullHandler.of(kPayrollPaymentsResource, read, pulls.syncPayments),
+    )
+    ..registerHandler(
+      StaffPullHandler.of(
+        kPayrollManualDisbursementsResource,
+        read,
+        pulls.syncManualDisbursements,
       ),
     );
 }

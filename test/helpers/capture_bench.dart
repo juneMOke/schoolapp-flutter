@@ -60,13 +60,15 @@ abstract final class CaptureBench {
   }
 
   /// Monte [child] à [size], texte agrandi de [textScale], animations coupées
-  /// sauf si [still] est faux.
+  /// sauf si [still] est faux. [above] enveloppe l'application : ce que les
+  /// fenêtres du navigateur racine doivent lire (droits, réseau).
   static Future<void> pump(
     WidgetTester tester,
     Widget child, {
     Size size = const Size(1440, 900),
     double textScale = 1,
     bool still = true,
+    Widget Function(Widget app)? above,
   }) async {
     await tester.runAsync(loadFonts);
     tester.view
@@ -76,25 +78,27 @@ abstract final class CaptureBench {
     await tester.pumpWidget(
       RepaintBoundary(
         key: const ValueKey('capture'),
-        child: MaterialApp(
-          debugShowCheckedModeBanner: false,
-          theme: AppTheme.light,
-          locale: const Locale('fr'),
-          supportedLocales: AppLocalizations.supportedLocales,
-          localizationsDelegates: const [
-            AppLocalizations.delegate,
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-          ],
-          builder: (context, page) => MediaQuery(
-            data: MediaQuery.of(context).copyWith(
-              textScaler: TextScaler.linear(textScale),
-              disableAnimations: still,
+        child: (above ?? (app) => app)(
+          MaterialApp(
+            debugShowCheckedModeBanner: false,
+            theme: AppTheme.light,
+            locale: const Locale('fr'),
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            builder: (context, page) => MediaQuery(
+              data: MediaQuery.of(context).copyWith(
+                textScaler: TextScaler.linear(textScale),
+                disableAnimations: still,
+              ),
+              child: page!,
             ),
-            child: page!,
+            home: child,
           ),
-          home: child,
         ),
       ),
     );

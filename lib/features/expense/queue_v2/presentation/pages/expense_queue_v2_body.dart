@@ -17,6 +17,7 @@ import 'package:school_app_flutter/features/expense/queue_v2/presentation/widget
 import 'package:school_app_flutter/features/expense/queue_v2/presentation/widgets/expense_queue_states.dart';
 import 'package:school_app_flutter/features/expense/queue_v2/presentation/widgets/expense_queue_toolbar.dart';
 import 'package:school_app_flutter/features/expense/queue_v2/presentation/widgets/expense_visa_card.dart';
+import 'package:school_app_flutter/features/payroll/presentation/payments/gateway/payments_gateway_panel.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Validations : bandeau (A), tri ou visa (B), lot (C), jours (D).
@@ -80,6 +81,10 @@ class ExpenseQueueV2Body extends StatelessWidget {
         gap,
       ],
       if (!scope.canDecide) ...[_note(context, requests), gap],
+      // Hors des totaux et du lot : un paiement se décide seul.
+      PaymentsGatewayPanel(
+        gate: requests ? PaymentsGate.approve : PaymentsGate.review,
+      ),
       if (!requests) ...[toolbar, gap],
       KeyedSubtree(
         key: listKey,

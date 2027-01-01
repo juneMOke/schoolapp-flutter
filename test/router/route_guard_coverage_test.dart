@@ -58,6 +58,12 @@ void main() {
     '/ressources-humaines/pointage':
         'ancienne adresse du Pointage : elle ne rend rien et redirige vers le '
         'registre de RH · Présences, lui-même gardé',
+    '/ressources-humaines/paie':
+        'ancienne adresse du livre du mois : elle ne rend rien et redirige '
+        'vers RH · Paie ▸ Paiements, lui-même gardé',
+    '/rh-paie/paie':
+        'l\'ancien livre du mois, retiré : ne rend rien et redirige vers '
+        'Paiements, lui-même gardé',
     '/boutique/boutique-historique':
         'ancienne adresse de l\'historique : elle ne rend rien et redirige '
         'vers le tableau de bord, lui-même gardé',

@@ -113,13 +113,19 @@ class PayrollStore {
   /// abandonnée par le moteur (`SYNC_ERROR`, poison) se lit **refusée** —
   /// sinon elle resterait « en vol » à jamais, et tout ce qui l'attend avec
   /// elle. `outbox_error` porte alors la dernière erreur du moteur.
-  static String effectiveStatusColumns(String alias, String type) {
+  ///
+  /// [entryExpression] : l'identifiant de l'entrée, en SQL, quand il n'est pas
+  /// `<type>:<id>` (plusieurs versements portés par une seule entrée).
+  static String effectiveStatusColumns(
+    String alias,
+    String type, {
+    String? entryExpression,
+  }) {
+    final id = entryExpression ?? "'$type:' || $alias.id";
     final entry =
-        '(SELECT o.status FROM ${OutboxDao.table} o '
-        "WHERE o.id = '$type:' || $alias.id)";
+        '(SELECT o.status FROM ${OutboxDao.table} o WHERE o.id = $id)';
     final error =
-        '(SELECT o.last_error FROM ${OutboxDao.table} o '
-        "WHERE o.id = '$type:' || $alias.id)";
+        '(SELECT o.last_error FROM ${OutboxDao.table} o WHERE o.id = $id)';
     return "CASE WHEN $alias.sync_status = '${RecordSyncState.pending.dbValue}' "
         "AND $entry = '${OutboxStatus.syncError.dbValue}' "
         "THEN '${RecordSyncState.failed.dbValue}' "

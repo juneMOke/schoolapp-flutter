@@ -25,11 +25,41 @@ class AppRoutesNames {
   static String? legacyHrShellRedirect(Uri uri) {
     final segments = uri.pathSegments;
     if (segments.length < 2 || '/${segments.first}' != homePath) return null;
+    final payroll = _legacyPayrollRedirect(uri);
+    if (payroll != null) return payroll;
     final target = MenuConstants.legacyHrSubMenuRedirects[segments[1]];
     if (target == null) return null;
     final path = [segments.first, target, ...segments.skip(2)].join('/');
     return uri.replace(path: '/$path').toString();
   }
+
+  /// L'ancien livre du mois : `/home/paie?mois=…` mène à Paiements sur ce
+  /// mois ; la fiche d'un agent posée sur lui ou sur le tableau de bord,
+  /// `/home/paie/{agentId}?mois-agent=…`, à son dossier.
+  static String? _legacyPayrollRedirect(Uri uri) {
+    final segments = uri.pathSegments;
+    final agent = segments.length > 2 ? segments[2] : null;
+    final legacy = segments[1] == MenuConstants.hrPayrollLegacyId;
+    if (!legacy &&
+        (agent == null || segments[1] != MenuConstants.hrPayrollDashboardId)) {
+      return null;
+    }
+    final query = uri.queryParameters;
+    final month =
+        (agent == null ? null : query[_legacyAgentMonthParam]) ??
+        query[hrPayrollMonthParam];
+    final kept = {hrPayrollAgentParam: ?agent, hrPayrollMonthParam: ?month};
+    return Uri(
+      path: homeSubMenuPath(
+        agent == null
+            ? MenuConstants.hrPayrollPaymentsId
+            : MenuConstants.hrPayrollRecordsId,
+      ),
+      queryParameters: kept.isEmpty ? null : kept,
+    ).toString();
+  }
+
+  static const String _legacyAgentMonthParam = 'mois-agent';
 
   static String homeSubMenuPath(String? subMenuId) =>
       subMenuId == null ||
@@ -235,10 +265,44 @@ class AppRoutesNames {
   }) => '${homeSubMenuPath(subMenuId)}/${Uri.encodeComponent(agentId)}';
   static const String hrPayrollDashboard =
       '/${MenuConstants.hrPayrollMenuId}/${MenuConstants.hrPayrollDashboardId}';
-  static const String hrPayroll =
-      '/${MenuConstants.hrPayrollMenuId}/${MenuConstants.hrPayrollId}';
   static const String hrPayrollAdvances =
       '/${MenuConstants.hrPayrollMenuId}/${MenuConstants.hrPayrollAdvancesId}';
+  static const String hrPayrollPayments =
+      '/${MenuConstants.hrPayrollMenuId}/${MenuConstants.hrPayrollPaymentsId}';
+  static const String hrPayrollRecords =
+      '/${MenuConstants.hrPayrollMenuId}/${MenuConstants.hrPayrollRecordsId}';
+
+  /// Un paiement ouvert depuis n'importe quel écran.
+  static String hrPayrollPaymentPath(String paymentId) =>
+      '$hrPayrollPayments?paiement=$paymentId';
+
+  /// L'assistant « Paiement de salaires » ; [month] au format `yyyy-MM`.
+  static String hrPayrollPaySalariesPath({String? month}) =>
+      '$hrPayrollPayments?assistant=salaires${month == null ? '' : '&mois=$month'}';
+
+  /// L'assistant « Payer des arriérés », ouvert sur un agent si [staffMemberId].
+  static String hrPayrollPayArrearsPath({String? staffMemberId}) =>
+      '$hrPayrollPayments?assistant=arrieres${staffMemberId == null ? '' : '&agent=$staffMemberId'}';
+
+  /// L'assistant « Créer un arriéré ».
+  static const String hrPayrollCreateArrearPath =
+      '$hrPayrollPayments?assistant=arriere-manuel';
+
+  /// Le dossier d'un agent, ouvert depuis n'importe quel écran.
+  static String hrPayrollRecordPath(String staffMemberId) =>
+      '$hrPayrollRecords?agent=$staffMemberId';
+
+  /// Ce que tiennent les adresses des listes de la Paie v2.
+  static const String hrPayrollFilterParam = 'filtre';
+  static const String hrPayrollAgentParam = 'agent';
+  static const String hrPayrollMonthParam = 'mois';
+  static const String hrPayrollTabParam = 'onglet';
+
+  /// Les arriérés d'un seul agent : « Solder » depuis sa fenêtre.
+  static String hrPayrollArrearsPath({String? staffMemberId}) =>
+      staffMemberId == null
+      ? hrPayrollArrears
+      : '$hrPayrollArrears?$hrPayrollAgentParam=$staffMemberId';
   static const String hrPayrollArrears =
       '/${MenuConstants.hrPayrollMenuId}/${MenuConstants.hrPayrollArrearsId}';
   static const String hrPayrollSettings =

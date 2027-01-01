@@ -226,6 +226,13 @@ abstract final class SyncPlanKeys {
   static const String hrPayrollArrearsPriorities =
       'hr.payroll-arrear-priorities';
 
+  /// Paie v2 (contrat §4, §5), sous `hr.pay.read` : les paiements, supprimés
+  /// compris, les arriérés créés à la main et leurs versements.
+  static const String hrPayrollPayments = 'hr.payroll-payments';
+  static const String hrPayrollManualArrears = 'hr.payroll-manual-arrears';
+  static const String hrPayrollManualArrearDisbursements =
+      'hr.payroll-manual-arrear-disbursements';
+
   /// La photo de chaque élève (empreinte, date de prise), accordée par
   /// `student.read`. Les octets ne descendent pas : ils se téléchargent à
   /// l'affichage ou au préchargement des vignettes.
@@ -328,6 +335,11 @@ const Map<String, List<String>> kSyncPlanAliases = {
   SyncPlanKeys.hrSalaryAdvances: ['salary_advances'],
   SyncPlanKeys.hrPayrollDisbursements: ['payroll_disbursements'],
   SyncPlanKeys.hrPayrollArrearsPriorities: ['payroll_arrear_priorities'],
+  SyncPlanKeys.hrPayrollPayments: ['payroll_payments'],
+  SyncPlanKeys.hrPayrollManualArrears: ['payroll_manual_arrears'],
+  SyncPlanKeys.hrPayrollManualArrearDisbursements: [
+    'payroll_manual_arrear_disbursements',
+  ],
   SyncPlanKeys.studentPhotos: ['student_photos'],
   SyncPlanKeys.studentDocuments: ['student_documents'],
   SyncPlanKeys.enrollmentSuspensions: ['enrollment_suspensions'],
@@ -468,6 +480,9 @@ const Set<String> _kCursorKeyPrefixes = {
   'salary_advances',
   'payroll_disbursements',
   'payroll_arrear_priorities',
+  'payroll_payments',
+  'payroll_manual_arrears',
+  'payroll_manual_arrear_disbursements',
   'enrollment_reenrollment_cohort',
   // Cadré par l'école du jeton, comme les flux RH.
   'student_photos',

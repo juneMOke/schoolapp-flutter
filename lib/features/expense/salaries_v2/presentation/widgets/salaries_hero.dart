@@ -139,7 +139,7 @@ class SalariesHero extends StatelessWidget {
         label: l10n.depSalToPay,
         figures: SalaryLabels.figures(view.remaining),
         detail: [
-          l10n.depSalOpenOrders(view.open.length),
+          l10n.depSalOpenOrders(view.open.length + view.payments.length),
           if (view.priorityCount > 0) l10n.depSalPriority(view.priorityCount),
         ].join(' · '),
         onTap: onOpenLatest,

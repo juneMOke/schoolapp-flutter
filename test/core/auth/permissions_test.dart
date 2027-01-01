@@ -57,6 +57,7 @@ void main() {
     Perm.hrPayRead: 'hr.pay.read',
     Perm.hrPayWrite: 'hr.pay.write',
     Perm.hrPayManage: 'hr.pay.manage',
+    Perm.hrPayDeclare: 'hr.pay.declare',
     Perm.hrDocumentRead: 'hr.document.read',
     Perm.hrDocumentWrite: 'hr.document.write',
     Perm.hrAttendanceRead: 'hr.attendance.read',
@@ -231,11 +232,12 @@ void main() {
       // comptabilité et direction), `boutique.stock.adjust` et
       // `boutique.sale.cancel` (direction) — Boutique v2, contrat §5.
       // ⚠️ Déclarées avant que le serveur ne les sème.
+      // 104 → 105 : `hr.pay.declare`, déclarer un paiement (Paie v2).
       // 103 → 104 : `classroom.assign`, répartir et transférer les élèves
       // (Classes v2 ; secrétariat, préfet des études, direction).
-      // 104 → 105 : `academics.programme.manage`, fixer le programme de
+      // 105 → 106 : `academics.programme.manage`, fixer le programme de
       // l'école (direction, conseiller pédagogique ; Cours v2, vague 2).
-      expect(Perm.values, hasLength(105));
+      expect(Perm.values, hasLength(106));
     },
   );
 

@@ -1,0 +1,261 @@
+{
+  "description": "Contrat §3.4 : payé + différé + non payé = net, pour une ligne d'un mois validé.",
+  "cases": [
+    {
+      "name": "60 % approuvés, rien de versé",
+      "netInCents": 10000,
+      "paidInCents": 0,
+      "frozenDeferredInCents": 0,
+      "monthHasPayment": true,
+      "decisions": [
+        {
+          "submissionRank": 1,
+          "status": "APPROVED",
+          "dueInCents": 10000,
+          "amountInCents": 6000
+        }
+      ],
+      "expected": {
+        "paidInCents": 0,
+        "deferredInCents": 4000,
+        "unpaidInCents": 6000
+      }
+    },
+    {
+      "name": "60 % versés",
+      "netInCents": 10000,
+      "paidInCents": 6000,
+      "frozenDeferredInCents": 0,
+      "monthHasPayment": true,
+      "decisions": [
+        {
+          "submissionRank": 1,
+          "status": "PAID",
+          "dueInCents": 10000,
+          "amountInCents": 6000
+        }
+      ],
+      "expected": {
+        "paidInCents": 6000,
+        "deferredInCents": 4000,
+        "unpaidInCents": 0
+      }
+    },
+    {
+      "name": "60 % puis 50 % du reste, versés",
+      "netInCents": 10000,
+      "paidInCents": 8000,
+      "frozenDeferredInCents": 0,
+      "monthHasPayment": true,
+      "decisions": [
+        {
+          "submissionRank": 1,
+          "status": "PAID",
+          "dueInCents": 10000,
+          "amountInCents": 6000
+        },
+        {
+          "submissionRank": 2,
+          "status": "PAID",
+          "dueInCents": 4000,
+          "amountInCents": 2000
+        }
+      ],
+      "expected": {
+        "paidInCents": 8000,
+        "deferredInCents": 2000,
+        "unpaidInCents": 0
+      }
+    },
+    {
+      "name": "soldé en deux fois",
+      "netInCents": 10000,
+      "paidInCents": 10000,
+      "frozenDeferredInCents": 0,
+      "monthHasPayment": true,
+      "decisions": [
+        {
+          "submissionRank": 1,
+          "status": "PAID",
+          "dueInCents": 10000,
+          "amountInCents": 6000
+        },
+        {
+          "submissionRank": 2,
+          "status": "PAID",
+          "dueInCents": 4000,
+          "amountInCents": 4000
+        }
+      ],
+      "expected": {
+        "paidInCents": 10000,
+        "deferredInCents": 0,
+        "unpaidInCents": 0
+      }
+    },
+    {
+      "name": "clos sans verser : la part décidée est non payée",
+      "netInCents": 10000,
+      "paidInCents": 0,
+      "frozenDeferredInCents": 0,
+      "monthHasPayment": true,
+      "decisions": [
+        {
+          "submissionRank": 1,
+          "status": "CLOSED",
+          "dueInCents": 10000,
+          "amountInCents": 6000
+        }
+      ],
+      "expected": {
+        "paidInCents": 0,
+        "deferredInCents": 4000,
+        "unpaidInCents": 6000
+      }
+    },
+    {
+      "name": "un paiement soumis n'a encore rien décidé",
+      "netInCents": 10000,
+      "paidInCents": 6000,
+      "frozenDeferredInCents": 0,
+      "monthHasPayment": true,
+      "decisions": [
+        {
+          "submissionRank": 1,
+          "status": "PAID",
+          "dueInCents": 10000,
+          "amountInCents": 6000
+        },
+        {
+          "submissionRank": 2,
+          "status": "SUBMITTED",
+          "dueInCents": 4000,
+          "amountInCents": 2000
+        }
+      ],
+      "expected": {
+        "paidInCents": 6000,
+        "deferredInCents": 4000,
+        "unpaidInCents": 0
+      }
+    },
+    {
+      "name": "déclaration annulée : tout est non payé",
+      "netInCents": 10000,
+      "paidInCents": 0,
+      "frozenDeferredInCents": 0,
+      "monthHasPayment": true,
+      "decisions": [
+        {
+          "submissionRank": 1,
+          "status": "CANCELLED",
+          "dueInCents": 10000,
+          "amountInCents": 6000
+        }
+      ],
+      "expected": {
+        "paidInCents": 0,
+        "deferredInCents": 0,
+        "unpaidInCents": 10000
+      }
+    },
+    {
+      "name": "agent hors des paiements du mois : non payé",
+      "netInCents": 10000,
+      "paidInCents": 0,
+      "frozenDeferredInCents": 0,
+      "monthHasPayment": true,
+      "decisions": [],
+      "expected": {
+        "paidInCents": 0,
+        "deferredInCents": 0,
+        "unpaidInCents": 10000
+      }
+    },
+    {
+      "name": "mois v1 sans paiement : le différé figé",
+      "netInCents": 10000,
+      "paidInCents": 6000,
+      "frozenDeferredInCents": 4000,
+      "monthHasPayment": false,
+      "decisions": [],
+      "expected": {
+        "paidInCents": 6000,
+        "deferredInCents": 4000,
+        "unpaidInCents": 0
+      }
+    },
+    {
+      "name": "mois v1, versé au-delà de la part prévue",
+      "netInCents": 10000,
+      "paidInCents": 8000,
+      "frozenDeferredInCents": 4000,
+      "monthHasPayment": false,
+      "decisions": [],
+      "expected": {
+        "paidInCents": 8000,
+        "deferredInCents": 2000,
+        "unpaidInCents": 0
+      }
+    },
+    {
+      "name": "versement v1 après un paiement : entame le non payé d'abord",
+      "netInCents": 10000,
+      "paidInCents": 5000,
+      "frozenDeferredInCents": 0,
+      "monthHasPayment": true,
+      "decisions": [
+        {
+          "submissionRank": 1,
+          "status": "APPROVED",
+          "dueInCents": 10000,
+          "amountInCents": 6000
+        }
+      ],
+      "expected": {
+        "paidInCents": 5000,
+        "deferredInCents": 4000,
+        "unpaidInCents": 1000
+      }
+    },
+    {
+      "name": "approuvés dans l'autre ordre : la dernière soumission parle",
+      "netInCents": 10000,
+      "paidInCents": 0,
+      "frozenDeferredInCents": 0,
+      "monthHasPayment": true,
+      "decisions": [
+        {
+          "submissionRank": 2,
+          "status": "APPROVED",
+          "dueInCents": 4000,
+          "amountInCents": 2000
+        },
+        {
+          "submissionRank": 1,
+          "status": "APPROVED",
+          "dueInCents": 10000,
+          "amountInCents": 6000
+        }
+      ],
+      "expected": {
+        "paidInCents": 0,
+        "deferredInCents": 2000,
+        "unpaidInCents": 8000
+      }
+    },
+    {
+      "name": "net nul",
+      "netInCents": 0,
+      "paidInCents": 0,
+      "frozenDeferredInCents": 0,
+      "monthHasPayment": true,
+      "decisions": [],
+      "expected": {
+        "paidInCents": 0,
+        "deferredInCents": 0,
+        "unpaidInCents": 0
+      }
+    }
+  ]
+}

@@ -134,7 +134,7 @@ const TableSchema leconVersionTable = TableSchema(
   ''',
 );
 
-/// Les programmes de l'enseignant (Cours v2, vague 2) — palier d'école v221.
+/// Les programmes de l'enseignant (Cours v2, vague 2) — palier d'école v223.
 const List<TableSchema> teacherProgrammeTables = [
   programmeMatiereTable,
   programmeChapitreTable,

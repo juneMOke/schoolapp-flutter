@@ -13775,12 +13775,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get subMenuPayroll => 'Payroll';
-
-  @override
-  String get payrollTabLedger => 'Payroll ledger';
-
-  @override
   String get payrollArrearsTitle => 'Salary arrears';
 
   @override
@@ -13788,12 +13782,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get payrollArrearsDeferred => 'Decided deferral';
-
-  @override
-  String get payrollArrearsUnpaid => 'Unpaid and part-paid';
-
-  @override
-  String get payrollArrearsOldest => 'Oldest';
 
   @override
   String payrollArrearsAge(int months) {
@@ -13817,18 +13805,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollArrearsColAge => 'Age';
 
   @override
-  String payrollArrearsSince(String month, int months) {
-    String _temp0 = intl.Intl.pluralLogic(
-      months,
-      locale: localeName,
-      other: '$months months ago',
-      one: '1 month ago',
-      zero: 'this month',
-    );
-    return '$month · $_temp0';
-  }
-
-  @override
   String get payrollArrearsPriority => 'Priority';
 
   @override
@@ -13842,9 +13818,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get payrollArrearsOriginPartial => 'Part-paid';
-
-  @override
-  String get payrollArrearsFilterDeferred => 'Decided deferrals';
 
   @override
   String get payrollArrearsFilterUnpaid => 'Unpaid';
@@ -13876,17 +13849,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollArrearsPayAll => 'All';
-
-  @override
-  String get payrollArrearsPayOldest => 'The oldest';
-
-  @override
-  String payrollArrearsPay(String amount) {
-    return 'Pay $amount';
-  }
-
-  @override
   String get payrollArrearsPrioritize => 'Settle first';
 
   @override
@@ -13905,9 +13867,6 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get payrollArrearsBannerAction => 'Handle the arrears';
 
   @override
   String get payrollStatementPrint => 'Print the payroll statement';
@@ -13942,70 +13901,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollPhasePaid => 'Paid';
 
   @override
-  String get payrollCircuitPrepared => 'Prepared';
-
-  @override
-  String get payrollCircuitSubmitted => 'Submitted';
-
-  @override
-  String get payrollCircuitValidated => 'Validated';
-
-  @override
-  String get payrollCircuitPaid => 'Paid';
-
-  @override
-  String get payrollBarDraftWrite =>
-      'Prepare the payroll, then submit it to the head.';
-
-  @override
-  String get payrollBarDraftRead => 'The bursar is preparing the payroll.';
-
-  @override
-  String get payrollBarSubmittedManage => 'The payroll awaits your validation.';
-
-  @override
-  String get payrollBarSubmittedWrite => 'Awaiting validation by the head.';
-
-  @override
-  String payrollBarValidated(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Payroll locked · $count payments left',
-      one: 'Payroll locked · 1 payment left',
-      zero: 'Payroll locked',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get payrollBarPaid => 'Every salary is paid.';
-
-  @override
-  String get payrollBarInFlight =>
-      'The action leaves at the next sync; the payroll changes state once the server confirms it.';
-
-  @override
-  String get payrollActionSubmit => 'Submit to the head';
-
-  @override
-  String get payrollActionReturn => 'Send back';
-
-  @override
-  String get payrollActionValidate => 'Validate and lock';
-
-  @override
-  String get payrollActionReopen => 'Reopen';
-
-  @override
-  String get payrollActionDiffuse => 'Send the payslips';
-
-  @override
-  String payrollReturnedBanner(String reason) {
-    return 'Sent back by the head: “$reason”';
-  }
-
-  @override
   String get payrollBlockerPrevious =>
       'The previous month\'s payroll must be validated first.';
 
@@ -14019,104 +13914,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'A salary has been paid: the payroll can no longer be reopened.';
 
   @override
-  String payrollAttendanceUnverifiable(String month) {
-    return 'The $month attendance closing cannot be checked offline: the server will decide.';
-  }
-
-  @override
-  String get payrollKpiGross => 'Gross payroll';
-
-  @override
-  String payrollKpiAgents(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count staff members',
-      one: '1 staff member',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get payrollKpiAdvances => 'Advances deducted';
-
-  @override
-  String payrollKpiAdvancesDetail(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count instalments',
-      one: '1 instalment',
-      zero: 'No instalment',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String payrollKpiNetToPay(String toPay, String deferred) {
-    return 'To pay $toPay · $deferred in arrears';
-  }
-
-  @override
-  String get payrollKpiNet => 'Net to pay';
-
-  @override
-  String payrollKpiPaid(int paid, int total) {
-    return 'Paid $paid / $total';
-  }
-
-  @override
-  String payrollAttendanceSignalDeducted(
-    String month,
-    int absences,
-    int lates,
-  ) {
-    return 'Attendance for $month: $absences unexcused absences and $lates late arrivals — unexcused absences are deducted pro rata to the month\'s working days.';
-  }
-
-  @override
-  String payrollAttendanceSignal(String month, int absences, int lates) {
-    return '$month attendance: $absences unexcused absences and $lates late arrivals — shown for information, never deducted.';
-  }
-
-  @override
-  String payrollAttendanceSignalOpen(String month) {
-    return '$month attendance is not closed yet: absences and hours will count once it is.';
-  }
-
-  @override
   String get payrollColAgent => 'Staff member';
 
   @override
-  String get payrollColBase => 'Base';
-
-  @override
-  String get payrollColOvertime => 'Overtime';
-
-  @override
-  String get payrollColAllowance => 'Allow.';
-
-  @override
-  String payrollLineToPay(String amount) {
-    return 'pay $amount';
-  }
-
-  @override
-  String payrollLineToPayFixed(String amount) {
-    return 'pay $amount · fixed';
-  }
-
-  @override
-  String get payrollColDeductions => 'Deductions';
-
-  @override
-  String get payrollColAdvance => 'Advance';
-
-  @override
   String get payrollColNet => 'Net';
-
-  @override
-  String get payrollColAttendance => 'Attendance';
 
   @override
   String get payrollColPayout => 'Payment';
@@ -14127,95 +13928,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollNotApplicable => 'n/a';
-
-  @override
-  String payrollCarried(String amount) {
-    return 'carried $amount';
-  }
-
-  @override
-  String payrollSignalAbsences(int count) {
-    return '$count abs';
-  }
-
-  @override
-  String payrollSignalLates(int count) {
-    return '$count late';
-  }
-
-  @override
-  String get payrollSignalNone => 'OK';
-
-  @override
-  String get payrollSignalHint => 'Attendance of the month';
-
-  @override
-  String get payrollPayAfterValidation => 'After validation';
-
-  @override
-  String get payrollPay => 'Pay';
-
-  @override
   String get payrollToPay => 'To pay';
-
-  @override
-  String get payrollNothingToPay => 'Nothing to pay';
-
-  @override
-  String get payrollTotal => 'Total';
 
   @override
   String get payrollFilterAll => 'All';
 
   @override
-  String get payrollFilterUnpaid => 'Unpaid';
-
-  @override
-  String get payrollFilterPartial => 'Partly paid';
-
-  @override
-  String get payrollFilterSettled => 'Settled';
-
-  @override
   String get payrollSearchHint => 'Search a staff member';
-
-  @override
-  String payrollZeroHours(String month, String names) {
-    return 'Hourly staff at 0 h in $month: $names. Check the attendance before submitting.';
-  }
-
-  @override
-  String payrollWithoutContract(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          '$count staff members without a contract — add them in the staff file.',
-      one: '1 staff member without a contract — add it in the staff file.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get payrollOpenStaffFile => 'Open the staff file';
-
-  @override
-  String get payrollRegularizeTitle => 'Payments to settle';
-
-  @override
-  String get payrollRegularizeHint =>
-      'The money left, but the server refused to record it. Nothing is erased: settle each line with the head.';
-
-  @override
-  String payrollRegularizeRow(
-    String name,
-    String amount,
-    String month,
-    String reason,
-  ) {
-    return '$name · $amount · $month — $reason';
-  }
 
   @override
   String get payrollRefusedReopened => 'payroll reopened since';
@@ -14238,105 +13957,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollCancel => 'Cancel';
 
   @override
-  String get payrollConfirm => 'Confirm';
-
-  @override
   String get payrollClose => 'Close';
 
   @override
   String get payrollReasonLabel => 'Reason *';
-
-  @override
-  String payrollPayoutEyebrow(String month) {
-    return 'Payout policy · $month';
-  }
-
-  @override
-  String get payrollPayoutTitle => 'How much of the net to pay this month?';
-
-  @override
-  String payrollPayoutRate(int rate) {
-    return '$rate %';
-  }
-
-  @override
-  String get payrollPayoutOther => 'Other rate (0 to 100)';
-
-  @override
-  String get payrollPayoutReason => 'Reason';
-
-  @override
-  String get payrollPayoutDue => 'Net due';
-
-  @override
-  String get payrollPayoutToPay => 'To pay';
-
-  @override
-  String get payrollPayoutDeferred => 'In arrears';
-
-  @override
-  String get payrollPayoutFixedKept => 'Agents on a fixed amount keep it.';
-
-  @override
-  String payrollPayoutApply(int rate) {
-    return 'Apply $rate %';
-  }
-
-  @override
-  String payrollPayoutBarActive(int rate, int reduced) {
-    String _temp0 = intl.Intl.pluralLogic(
-      reduced,
-      locale: localeName,
-      other:
-          'This month the school pays $rate % of the net · $reduced agents on reduced pay',
-      one:
-          'This month the school pays $rate % of the net · 1 agent on reduced pay',
-      zero: 'This month the school pays $rate % of the net',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String payrollPayoutBarDetail(String toPay, String due, String deferred) {
-    return 'To pay $toPay of $due due · $deferred will become arrears at validation';
-  }
-
-  @override
-  String payrollPayoutBarReason(String reason) {
-    return '“$reason”';
-  }
-
-  @override
-  String get payrollPayoutBarFull => 'Full net payout';
-
-  @override
-  String get payrollPayoutBarEdit => 'Change the rate';
-
-  @override
-  String get payrollPayoutBarSet => 'Set a payout rate';
-
-  @override
-  String get payrollConfirmFixedDeductions =>
-      'Deductions (absences, IPR/CNSS, PC/E)';
-
-  @override
-  String payrollConfirmToPay(int rate) {
-    return 'To pay this month ($rate %)';
-  }
-
-  @override
-  String get payrollConfirmDeferred => 'Recorded as arrears';
-
-  @override
-  String payrollConfirmDeferredWarning(String amount, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count agents',
-      one: '1 agent',
-    );
-    return '$amount will be recorded as arrears owed to $_temp0.';
-  }
 
   @override
   String get payrollAdvanceRequestEyebrow => 'New expense request';
@@ -14355,18 +13979,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get payrollAdvanceCircuitOpen => 'Open approvals';
-
-  @override
-  String get payrollAdvanceCircuitVia => 'via Expenses';
-
-  @override
-  String get payrollAdvanceCircuitToApprove => 'To approve';
-
-  @override
-  String get payrollAdvanceCircuitToPay => 'To pay out';
-
-  @override
-  String get payrollPayoutOtherInvalid => 'A rate from 0 to 100.';
 
   @override
   String get payrollVarsTitle => 'Variable items';
@@ -14400,9 +14012,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollVarsChildcare => 'Staff children care (PC/E) this month';
 
   @override
-  String get payrollVarsChildcareShort => 'Staff children care (PC/E)';
-
-  @override
   String payrollVarsAbsence(int days) {
     return 'Unexcused absence · $days d';
   }
@@ -14433,65 +14042,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollVarsNoOvertime => 'Temporary staff have no overtime.';
-
-  @override
-  String payrollSubmitTitle(String month) {
-    return 'Submit the $month payroll?';
-  }
-
-  @override
-  String payrollValidateTitle(String month) {
-    return 'Validate and lock the $month payroll?';
-  }
-
-  @override
-  String get payrollValidateWarning =>
-      'No amount can change afterwards. The server recalculates: if it finds other figures, nothing is validated.';
-
-  @override
-  String get payrollSubmitOffline =>
-      'Offline, the head will see it after the sync.';
-
-  @override
-  String get payrollReturnTitle => 'Send the payroll back to the bursar';
-
-  @override
-  String payrollReopenTitle(String month) {
-    return 'Reopen the $month payroll';
-  }
-
-  @override
-  String get payrollReopenHint =>
-      'Amounts become editable again; payslips already sealed are replaced on revalidation.';
-
-  @override
-  String get payrollStaleTitle => 'The server found other figures';
-
-  @override
-  String get payrollStaleBody =>
-      'Nothing was recorded. Amounts changed since this screen: another device, a corrected contract, a closed attendance.';
-
-  @override
-  String get payrollStaleSeen => 'Seen on this tablet';
-
-  @override
-  String get payrollStaleServer => 'Computed by the server';
-
-  @override
-  String payrollStaleMembers(String names) {
-    return 'Staff members that differ: $names';
-  }
-
-  @override
-  String get payrollStaleRefresh => 'Sync, then review';
-
-  @override
   String get payrollStaleBanner =>
       'The last submission or validation was refused: the figures changed.';
-
-  @override
-  String get payrollStaleOpen => 'Compare';
 
   @override
   String payrollGestureRefused(String reason) {
@@ -14539,24 +14091,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get payrollPayAbovePlan =>
       'Beyond the share decided this month: the head office planned less.';
-
-  @override
-  String payrollSettledCount(int count) {
-    return 'Settled · $count payments';
-  }
-
-  @override
-  String payrollPartialLeft(String amount) {
-    return 'Partly paid · $amount left';
-  }
-
-  @override
-  String payrollDeferredLeft(String amount) {
-    return 'Deferred · $amount in arrears';
-  }
-
-  @override
-  String get payrollPayTitle => 'Pay the salary';
 
   @override
   String get payrollPayNet => 'Net to pay';
@@ -14613,15 +14147,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollAdvanceTitle => 'Grant an advance';
 
   @override
-  String get payrollAdvanceNew => 'New advance';
-
-  @override
-  String get payrollAdvanceAgent => 'Staff member *';
-
-  @override
-  String get payrollAdvanceAmount => 'Amount *';
-
-  @override
   String get payrollAdvanceMode => 'Paid in';
 
   @override
@@ -14650,9 +14175,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get payrollAdvanceInstallments => 'Repayment';
-
-  @override
-  String get payrollAdvanceOnce => 'At once';
 
   @override
   String payrollAdvanceOver(int count) {
@@ -14687,12 +14209,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollAdvancesOutstanding => 'Outstanding';
 
   @override
-  String get payrollAdvancesThisMonth => 'Deducted this month';
-
-  @override
-  String get payrollAdvancesSettled => 'Settled';
-
-  @override
   String get payrollAdvancesFilterOngoing => 'Being repaid';
 
   @override
@@ -14700,9 +14216,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get payrollAdvancesFilterAll => 'All';
-
-  @override
-  String get payrollAdvanceColGranted => 'Granted on';
 
   @override
   String get payrollAdvanceColAmount => 'Amount';
@@ -14715,21 +14228,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get payrollAdvanceColStatus => 'Status';
-
-  @override
-  String payrollAdvanceSchedule(int count, String amount, String month) {
-    return '$count × $amount from $month';
-  }
-
-  @override
-  String payrollAdvanceDeducted(String amount) {
-    return 'Deducted $amount';
-  }
-
-  @override
-  String payrollAdvanceRemaining(String amount) {
-    return 'Left $amount';
-  }
 
   @override
   String payrollAdvanceStatusInstallment(int rank, int count) {
@@ -14749,12 +14247,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollAdvanceStatusRefused => 'Refused';
 
   @override
-  String get payrollAdvancesEmpty => 'No advance granted';
-
-  @override
-  String get payrollAdvancesEmptyFilter => 'No advance in this filter';
-
-  @override
   String get payrollProfileTitle => 'Pay profile';
 
   @override
@@ -14765,41 +14257,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get payrollProfileOperator => 'Operator';
-
-  @override
-  String get payrollProfilePhone => 'Payout number';
-
-  @override
-  String get payrollSettingsDivisor => 'Hours in a full month';
-
-  @override
-  String get payrollSettingsMultiplier => 'Overtime premium (%)';
-
-  @override
-  String payrollSettingsCurrency(String currency) {
-    return 'In $currency';
-  }
-
-  @override
-  String get payrollSettingsAllowance => 'Allowance per child';
-
-  @override
-  String get payrollSettingsDefaultRate => 'Default overtime rate';
-
-  @override
-  String get payrollSettingsStep => 'Round the rate to steps of';
-
-  @override
-  String get payrollSettingsAbsenceDeduction => 'Deduct unexcused absences';
-
-  @override
-  String get payrollSettingsIpr => 'Flat IPR per paid agent';
-
-  @override
-  String get payrollSettingsCnss => 'CNSS (‰ of base pay)';
-
-  @override
-  String get payrollSettingsEligible => 'Contracts that open allowances';
 
   @override
   String get payrollPayslipTitle => 'Payslip';
@@ -14867,9 +14324,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollPayslipGains => 'Earnings';
-
-  @override
   String get payrollPayslipBase => 'Base salary';
 
   @override
@@ -14883,9 +14337,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollPayslipGross => 'Gross total';
-
-  @override
   String get payrollPayslipDeductions => 'Deductions';
 
   @override
@@ -14897,9 +14348,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String payrollPayslipCarried(String amount) {
     return '$amount carried over';
   }
-
-  @override
-  String get payrollPayslipNet => 'Net to pay';
 
   @override
   String get payrollPayslipNoLegal => 'Net pay, no statutory deduction';
@@ -14936,9 +14384,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollPayslipWhatsapp => 'Send via WhatsApp';
 
   @override
-  String get payrollPayslipAll => 'All payslips (PDF)';
-
-  @override
   String payrollPayslipOpenedWhatsapp(String date) {
     return 'Opened in WhatsApp on $date';
   }
@@ -14968,26 +14413,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollEmptyStaff => 'No staff member to pay';
-
-  @override
-  String get payrollEmptyStaffHint =>
-      'The ledger fills with the contracts of the staff file.';
-
-  @override
-  String get payrollEmptyMonth => 'No payroll for this month';
-
-  @override
-  String get payrollEmptyFilter => 'No staff member in this filter';
-
-  @override
-  String get payrollEmptyAllPaid => 'Every salary in this filter is paid';
-
-  @override
   String get payrollShowAll => 'Show all';
-
-  @override
-  String get payrollCurrentMonth => 'Current month';
 
   @override
   String get payrollNotYetSynced =>
@@ -15168,24 +14594,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollPayslipSealed => 'Sealed payslip';
 
   @override
-  String get payrollAwaitingFrozen =>
-      'Payroll validated: its frozen amounts arrive at the next sync. No payment before that.';
-
-  @override
   String get payrollAdvanceNeedAgent => 'Choose the staff member.';
 
   @override
   String get payrollAdvanceNeedReason => 'Choose the reason.';
-
-  @override
-  String payrollAdvanceAmountIn(String symbol) {
-    return 'Amount * ($symbol)';
-  }
-
-  @override
-  String payrollTotalIn(String currency) {
-    return 'Total · $currency';
-  }
 
   @override
   String get payrollRuleLaterLocked =>
@@ -22195,16 +21607,16 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Deducted from $count people’s salaries in the payroll ledger',
-      one: 'Deducted from 1 person’s salary in the payroll ledger',
-      zero: 'No deduction in the payroll ledger',
+      other: 'Deducted from $count people’s salaries in the payroll',
+      one: 'Deducted from 1 person’s salary in the payroll',
+      zero: 'No deduction in the payroll',
     );
     return '$_temp0';
   }
 
   @override
   String get hrPresRecapDialogAbsencesOff =>
-      'Shown in the payroll ledger, without deduction';
+      'Shown in the payroll, without deduction';
 
   @override
   String get hrPresRecapDialogAbsencesPlain =>
@@ -22582,7 +21994,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accueilModuleHrPayrollDescription =>
-      'The month\'s ledger, advances and loans, arrears and the pay scale.';
+      'Payments, staff files, advances and loans, arrears and the pay scale.';
 
   @override
   String get subMenuPayrollAdvances => 'Advances & loans';
@@ -22591,84 +22003,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subMenuPayrollSettings => 'Settings';
 
   @override
-  String payrollSettingsErrorRange(int min, int max) {
-    return 'Between $min and $max';
-  }
-
-  @override
-  String get payrollSettingsErrorAmount => 'Invalid amount';
-
-  @override
-  String get payrollSettingsErrorStep => 'At least one cent';
-
-  @override
-  String payrollSettingsInCurrency(String label, String currency) {
-    return '$label · $currency';
-  }
-
-  @override
-  String get payrollSettingsMonthTitle => 'Pay month';
-
-  @override
-  String get payrollSettingsMonthSubtitle =>
-      'Hours in a full month; an unexcused absence = base ÷ the month\'s working days.';
-
-  @override
-  String get payrollSettingsLegalTitle => 'Statutory deductions';
-
-  @override
-  String get payrollSettingsLegalSubtitle =>
-      'Flat IPR per paid employee, CNSS in ‰ of base pay.';
-
-  @override
-  String get payrollSettingsOvertimeTitle => 'Overtime';
-
-  @override
-  String get payrollSettingsOvertimeSubtitle =>
-      'Premium, default rate and rate rounding step.';
-
-  @override
-  String get payrollSettingsAllowanceTitle => 'Family allowances';
-
-  @override
-  String get payrollSettingsAllowanceSubtitle =>
-      'Amount per child and the statuses entitled to it.';
-
-  @override
-  String get payrollSettingsStateErrors =>
-      'Fix the fields in red before saving.';
-
-  @override
-  String payrollSettingsStateDirty(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Unsaved changes · will apply to $count open payrolls',
-      one: 'Unsaved changes · will apply to 1 open payroll',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get payrollSettingsStateClean => 'Pay scale up to date';
-
-  @override
-  String get payrollSettingsReset => 'Restore default values';
-
-  @override
-  String get payrollSettingsSave => 'Save the pay scale';
-
-  @override
   String get payrollSettingsDiscardMessage =>
       'Unsaved changes to the pay scale will be lost.';
 
   @override
   String get payrollSettingsNotYetSynced =>
       'The pay scale has not been downloaded to this tablet yet: default values are shown.';
-
-  @override
-  String get payrollSettingsReadOnly =>
-      'Read only — only the management can change the pay scale.';
 
   @override
   String get payrollAdvanceApprove => 'Approve';
@@ -22684,14 +22024,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get payrollAdvanceWaitsCash => 'Awaiting the cashier';
-
-  @override
-  String payrollAdvanceApprovedOn(String date, String name) {
-    return 'approved on $date by $name';
-  }
-
-  @override
-  String get payrollAdvanceRefuseTitle => 'Refuse the advance request';
 
   @override
   String get payrollAdvanceRefuseConfirm => 'Refuse the request';
@@ -22716,65 +22048,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollAdvancesToApprove => 'Requests to approve';
-
-  @override
   String get payrollAdvancesFilterRefused => 'Refused';
-
-  @override
-  String get payrollAdvancesRefusedEmpty => 'No refused request';
-
-  @override
-  String get payrollAdvanceColDecided => 'Decided on';
-
-  @override
-  String get payrollAdvanceColReason => 'Reason';
-
-  @override
-  String get payrollDashNet => 'Net to pay';
-
-  @override
-  String get payrollDashAbsence => 'Unexcused absences';
-
-  @override
-  String get payrollDashAdvances => 'Loans & advances';
-
-  @override
-  String get payrollDashLegal => 'IPR & CNSS';
-
-  @override
-  String get payrollDashChildcare => 'Children\'s fees';
-
-  @override
-  String get payrollDashForecastTitle => 'Planned and actual this month';
-
-  @override
-  String payrollDashValidatedOn(String date) {
-    return 'Payroll validated on $date';
-  }
-
-  @override
-  String get payrollDashDraftSubtitle =>
-      'The actual still moves with attendance and the variables';
 
   @override
   String get payrollDashPlanned => 'Planned cost';
 
   @override
-  String payrollDashLessThanPlanned(String amount, int percent) {
-    return '$amount less than planned (− $percent %)';
-  }
-
-  @override
-  String payrollDashArrearsCarried(String arrears, String total) {
-    return '+ $arrears of prioritised arrears this month: $total to pay in total';
-  }
-
-  @override
   String get payrollDashPaid => 'Paid';
-
-  @override
-  String get payrollDashDeferred => 'Deferred';
 
   @override
   String get payrollDashUnpaid => 'Unpaid';
@@ -22783,36 +22063,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollDashNotYet => 'Not yet paid';
 
   @override
-  String get payrollDashPaidTitle => 'Net to pay: paid and unpaid';
-
-  @override
-  String payrollDashUnpaidSummary(int partial, int unpaid) {
-    return 'Partial: $partial · Nothing paid: $unpaid';
-  }
-
-  @override
-  String get payrollDashNothingBeforeValidation =>
-      'Nothing is paid before validation.';
-
-  @override
   String get payrollDashPrepare => 'Prepare the payroll';
-
-  @override
-  String get payrollDashByMonth => 'Month by month';
-
-  @override
-  String get payrollDashAdvancesTitle => 'Loans & advances';
-
-  @override
-  String payrollDashAdvancesSubtitle(int count, String due) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count employees repaying',
-      one: '1 employee repaying',
-    );
-    return '$_temp0 · $due still owed to the school';
-  }
 
   @override
   String get payrollDashManage => 'Manage';
@@ -22827,54 +22078,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollDashAdvancesEmpty => 'No loan or advance ongoing';
 
   @override
-  String payrollDashLeftOf(String amount) {
-    return 'left of $amount';
-  }
-
-  @override
-  String get payrollDashNothingThisMonth => 'nothing this month';
-
-  @override
-  String payrollDashGrantedOn(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return 'on $dateString';
-  }
-
-  @override
-  String payrollDashArrearsSubtitle(String due, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count employees',
-      one: '1 employee',
-    );
-    return '$due owed to $_temp0 on validated payrolls';
-  }
-
-  @override
   String payrollDashTakenThisMonth(String amount) {
     return '− $amount this month';
   }
 
   @override
-  String payrollDashRepaidA11y(int percent) {
-    return '$percent % repaid';
-  }
-
-  @override
   String get payrollDashArrearsTitle => 'Arrears by employee';
-
-  @override
-  String get payrollDashSettle => 'Settle in the payroll';
-
-  @override
-  String get payrollDashArrearsEmpty =>
-      'All salaries of validated payrolls are paid';
-
-  @override
-  String get payrollDashPriority => 'priority';
 
   @override
   String get payrollDashColPlanned => 'Planned';
@@ -22886,30 +22095,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollDashColNet => 'Month\'s net';
 
   @override
-  String get payrollDashColArrears => '+ Arrears';
-
-  @override
   String get payrollDashColReceived => 'Received';
 
   @override
   String get payrollDashColRemaining => 'Remaining';
 
   @override
-  String payrollDashTotal(String currency) {
-    return 'Total $currency';
-  }
-
-  @override
   String get payrollDashStatusToDisburse => 'To pay out';
 
   @override
-  String get payrollDashStatusSettled => 'Settled';
-
-  @override
   String get payrollDashStatusPartial => 'Partial';
-
-  @override
-  String get payrollDashStatusDue => 'Due';
 
   @override
   String get payrollDashStaffTitle => 'What each employee receives';
@@ -22918,10 +22113,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String payrollDashPdfFileName(String month) {
     return 'payroll-situation-$month';
   }
-
-  @override
-  String get payrollDashProvisional =>
-      'Provisional amounts: the payroll is not validated yet';
 
   @override
   String get payrollDashPdf => 'PDF';
@@ -22952,87 +22143,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Payroll validated before v2: its payments were not recorded, nothing can be tracked.';
 
   @override
-  String payrollDashMore(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '+ $count more — see Advances & loans',
-      one: '+ 1 more — see Advances & loans',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get payrollAdvanceRetractedNote => 'Withdrawn by the requester';
-
-  @override
-  String payrollSettingsErrorLabel(int max) {
-    return 'At most $max characters';
-  }
-
-  @override
-  String get payrollSettingsAdvancesTitle =>
-      'Advances, loans and children\'s fees';
-
-  @override
-  String get payrollSettingsAdvancesSubtitle =>
-      'Cap of one instalment (a warning on request) and length of a loan.';
-
-  @override
-  String get payrollSettingsAdvanceMax =>
-      'Cap of one instalment (% of base pay)';
-
-  @override
-  String get payrollSettingsLoanMax => 'Longest loan (months)';
-
-  @override
-  String get payrollSettingsChildcare => 'Deduct children\'s school fees';
-
-  @override
-  String get payrollSettingsEmployerTitle => 'Employer charges';
-
-  @override
-  String get payrollSettingsEmployerSubtitle =>
-      'The employer cost on the dashboard; nothing is deducted on the payslip.';
-
-  @override
-  String get payrollSettingsCnssEmployer => 'Employer CNSS (‰ of gross)';
-
-  @override
-  String get payrollSettingsInpp => 'INPP (‰ of gross)';
-
-  @override
-  String get payrollSettingsOnem => 'ONEM (‰ of gross)';
-
-  @override
-  String get payrollSettingsPayslipTitle => 'Payslip';
-
-  @override
-  String get payrollSettingsPayslipSubtitle =>
-      'The three signature captions; clearing one restores the paper model\'s.';
-
-  @override
-  String get payrollSettingsSignBeneficiary => 'First signature';
-
-  @override
-  String get payrollSettingsSignDirector => 'Second signature';
-
-  @override
-  String get payrollSettingsSignCashier => 'Third signature';
 
   @override
   String payrollAdvanceOverCap(int percent) {
     return 'The instalment exceeds $percent% of the monthly salary: consider spreading it.';
-  }
-
-  @override
-  String payrollDashEmployerCost(String amount) {
-    return '+ $amount of employer charges';
-  }
-
-  @override
-  String payrollDashEmployerCostCurrent(String amount) {
-    return '+ $amount of employer charges, at current rates';
   }
 
   @override
@@ -23075,31 +22190,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payrollMonthStripA11y => 'Payroll months';
-
-  @override
-  String payrollMonthPillA11y(String month, String status) {
-    return '$month · $status';
-  }
-
-  @override
-  String get payrollMonthNoPayroll => 'No payroll';
-
-  @override
-  String payrollNoticesMore(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count more points',
-      one: '1 more point',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get payrollNoticesLess => 'Hide';
-
-  @override
   String get payrollDashErrorServerTitle => 'The server did not answer';
 
   @override
@@ -23109,51 +22199,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get payrollDashErrorForbidden =>
       'Your account cannot read the payroll. Ask the school administrator for this right.';
-
-  @override
-  String get payrollDashRefresh => 'Refresh';
-
-  @override
-  String payrollDashSituationAt(String date) {
-    return 'Situation as of $date';
-  }
-
-  @override
-  String get payrollDashKpiPaid => 'Paid';
-
-  @override
-  String payrollDashKpiPaidSubline(int percent, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count staff members settled',
-      one: '1 staff member settled',
-      zero: 'no staff member settled',
-    );
-    return '$percent% of net · $_temp0 for the month';
-  }
-
-  @override
-  String get payrollDashKpiRemaining => 'Still due';
-
-  @override
-  String payrollDashKpiRemainingSubline(String arrears) {
-    return 'including $arrears of arrears from validated months';
-  }
-
-  @override
-  String get payrollDashKpiRemainingDraft => 'To pay once validated';
-
-  @override
-  String payrollDashByMonthSubtitle(String currency) {
-    return 'Net of each payroll month, in $currency — tap a month to open it';
-  }
-
-  @override
-  String get payrollDashKpisA11y => 'Key payroll figures for the month';
-
-  @override
-  String get payrollDashSplitTitle => 'From gross to net';
 
   @override
   String get payrollNoValue => '—';
@@ -23168,6 +22213,1374 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get payrollDashNotTrackedKpi => 'Not tracked before v2';
+
+  @override
+  String get payrollTbEyebrow => 'HR · Payroll';
+
+  @override
+  String get payrollTbIntro =>
+      'What payroll was meant to cost, what it really costs, and what is left to pay.';
+
+  @override
+  String get payrollTbLoading => 'Loading the payroll dashboard';
+
+  @override
+  String payrollTbAgents(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n staff members',
+      one: '1 staff member',
+      zero: '0 staff',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get payrollTbCurrencyA11y => 'Currency shown';
+
+  @override
+  String get payrollTbDollars => 'dollars';
+
+  @override
+  String get payrollTbFrancs => 'francs';
+
+  @override
+  String payrollTbEmployer(String amount) {
+    return '+ $amount employer charges';
+  }
+
+  @override
+  String payrollTbLessPlanned(int percent) {
+    return '− $percent% of planned';
+  }
+
+  @override
+  String get payrollTbNoGap => 'no difference';
+
+  @override
+  String get payrollTbToPay => 'To pay this month';
+
+  @override
+  String get payrollTbNetOfMonth => 'net for the month';
+
+  @override
+  String payrollTbWithArrears(String amount, String total) {
+    return '+ $amount arrears · $total in total';
+  }
+
+  @override
+  String payrollTbEquationA11y(String planned, String deductions, String net) {
+    return 'Planned cost $planned, minus $deductions deductions, to pay this month $net';
+  }
+
+  @override
+  String get payrollTbCostTitle => 'Where the planned cost goes';
+
+  @override
+  String payrollTbCostHint(String amount) {
+    return 'Out of $amount planned: what is paid to staff and what is withheld';
+  }
+
+  @override
+  String get payrollTbPartNet => 'To pay to staff';
+
+  @override
+  String get payrollTbPartAbsence => 'Unjustified absences';
+
+  @override
+  String get payrollTbPartAdvances => 'Loans & advances repaid';
+
+  @override
+  String get payrollTbPartLegal => 'IPR & CNSS';
+
+  @override
+  String get payrollTbPartChildcare => 'Children’s fees';
+
+  @override
+  String get payrollTbPartCustom => 'Other deductions';
+
+  @override
+  String payrollTbOfPlanned(int percent) {
+    return '$percent% of planned';
+  }
+
+  @override
+  String payrollTbCarried(String amount, String total) {
+    return '+ $amount arrears carried into this month: $total to pay in total.';
+  }
+
+  @override
+  String get payrollTbCircuitTitle => 'Where payroll stands';
+
+  @override
+  String payrollTbCircuitNext(int done, String step) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done steps',
+      one: '1 step',
+      zero: '0 steps',
+    );
+    return '$_temp0 of 4 · next: $step';
+  }
+
+  @override
+  String payrollTbCircuitDone(int done) {
+    return '$done steps of 4 · payroll complete';
+  }
+
+  @override
+  String get payrollTbStepAttendance => 'Attendance closed';
+
+  @override
+  String get payrollTbStepPrepared => 'Payroll prepared';
+
+  @override
+  String get payrollTbStepValidated => 'Approved';
+
+  @override
+  String get payrollTbStepPaid => 'Paid';
+
+  @override
+  String payrollTbStepA11y(int n, String step, String state) {
+    return 'Step $n of 4, $step, $state';
+  }
+
+  @override
+  String get payrollTbStepDone => 'done';
+
+  @override
+  String get payrollTbStepCurrent => 'in progress';
+
+  @override
+  String get payrollTbStepTodo => 'to come';
+
+  @override
+  String get payrollTbAttendanceTodo =>
+      'Absences and hours for the month to close';
+
+  @override
+  String get payrollTbAttendanceTaken => 'Carried into payroll';
+
+  @override
+  String payrollTbClosedOn(String date) {
+    return 'Closed on $date';
+  }
+
+  @override
+  String get payrollTbPreparedTodo =>
+      'Variables, bonuses and advances to check';
+
+  @override
+  String get payrollTbPreparedDone => 'Submitted';
+
+  @override
+  String payrollTbSubmittedOn(String date) {
+    return 'Submitted on $date';
+  }
+
+  @override
+  String payrollTbOn(String date) {
+    return 'On $date';
+  }
+
+  @override
+  String get payrollTbValidatedTodo => 'By management';
+
+  @override
+  String payrollTbAwaitingApproval(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n payments await management',
+      one: '1 payment awaits management',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get payrollTbPaidTodo => 'After approval';
+
+  @override
+  String get payrollTbAllPaid => 'All salaries are paid';
+
+  @override
+  String payrollTbLeftToPay(String amount) {
+    return '$amount left to pay';
+  }
+
+  @override
+  String get payrollTbLeftElsewhere => 'Still to pay in another currency';
+
+  @override
+  String get payrollTbOpenRecap => 'Open the summary';
+
+  @override
+  String get payrollTbValidate => 'Approve payroll';
+
+  @override
+  String get payrollTbRecordPayouts => 'Record payouts';
+
+  @override
+  String get payrollTbTileArrears => 'Arrears owed';
+
+  @override
+  String payrollTbTileArrearsHint(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n staff members',
+      one: '1 staff member',
+    );
+    return '$_temp0 on approved payrolls';
+  }
+
+  @override
+  String get payrollTbTileArrearsNone => 'no unpaid salary';
+
+  @override
+  String get payrollTbSettle => 'Settle';
+
+  @override
+  String get payrollTbTileLoans => 'Ongoing loans and advances';
+
+  @override
+  String payrollTbRepaying(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n staff members repaying',
+      one: '1 staff member repaying',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get payrollTbTileLoansNone => 'none ongoing';
+
+  @override
+  String get payrollTbTileAbsence => 'Absence deductions';
+
+  @override
+  String get payrollTbTileAbsenceHint => 'unjustified absences this month';
+
+  @override
+  String get payrollTbTileAbsenceNone => 'no absence deducted';
+
+  @override
+  String get payrollTbTileAbsenceWaiting => 'waiting for attendance';
+
+  @override
+  String get payrollTbRecap => 'Summary';
+
+  @override
+  String payrollTbOverDeducted(int n, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n staff members’ deductions exceed their salary',
+      one: 'One staff member’s deductions exceed their salary',
+    );
+    return '$_temp0: $names. Their net stays at 0; the loan instalment moves to next month, the rest is not carried over.';
+  }
+
+  @override
+  String get payrollTbPayoutsTitle => 'Payouts in recent months';
+
+  @override
+  String payrollTbPayoutsPaid(String paid, String net, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n staff members settled',
+      one: '1 staff member settled',
+      zero: 'no one settled',
+    );
+    return '$paid paid out of $net this month · $_temp0';
+  }
+
+  @override
+  String get payrollTbPayoutsDraft =>
+      'Payroll in preparation: nothing is paid before management approval';
+
+  @override
+  String get payrollTbPayoutsSubmitted =>
+      'Payroll submitted: nothing is paid before management approval';
+
+  @override
+  String get payrollTbPayoutsHint =>
+      'Hover a month for details, tap it to show it';
+
+  @override
+  String get payrollTbDeferred => 'Deferred';
+
+  @override
+  String get payrollTbMonthNoAmount =>
+      'Not approved yet: open this month for its amounts';
+
+  @override
+  String get payrollTbLoansTitle => 'Loans and advances';
+
+  @override
+  String payrollTbLoansHint(int n, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n staff members repaying',
+      one: '1 staff member repaying',
+    );
+    return '$_temp0 · $amount still owed to the school';
+  }
+
+  @override
+  String get payrollTbLoansNone => 'No ongoing loan or advance.';
+
+  @override
+  String get payrollTbLoansNoneSettled => 'No settled loan or advance.';
+
+  @override
+  String payrollTbLoan(int n) {
+    return 'Loan · $n months';
+  }
+
+  @override
+  String get payrollTbAdvance => 'Advance';
+
+  @override
+  String get payrollTbColKind => 'Type · reason';
+
+  @override
+  String get payrollTbColRepayment => 'Repayment';
+
+  @override
+  String get payrollTbColThisMonth => 'This month';
+
+  @override
+  String payrollTbOutOf(String amount) {
+    return 'of $amount';
+  }
+
+  @override
+  String get payrollTbNothing => 'none';
+
+  @override
+  String get payrollTbRepaid => 'repaid';
+
+  @override
+  String get payrollTbSettled => 'Settled';
+
+  @override
+  String payrollTbOpenLoan(String name) {
+    return 'Open the details for $name';
+  }
+
+  @override
+  String payrollTbDebtsHint(String amount, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n staff members',
+      one: '1 staff member',
+    );
+    return '$amount owed to $_temp0 on approved payrolls';
+  }
+
+  @override
+  String get payrollTbDebtsNoneShort => 'No unpaid salary';
+
+  @override
+  String get payrollTbDebtsNone =>
+      'All salaries on approved payrolls are paid.';
+
+  @override
+  String get payrollTbSettleLink => 'Settle arrears';
+
+  @override
+  String get payrollTbColMonths => 'Months';
+
+  @override
+  String get payrollTbColShare => 'Share of total';
+
+  @override
+  String get payrollTbColDue => 'Due';
+
+  @override
+  String payrollTbTotal(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n staff members',
+      one: '1 staff member',
+    );
+    return 'Total · $_temp0';
+  }
+
+  @override
+  String payrollTbOpenDebt(String name) {
+    return 'Open the arrears of $name';
+  }
+
+  @override
+  String get payrollTbProvisional => 'provisional amounts';
+
+  @override
+  String get payrollTbSearch => 'Search staff…';
+
+  @override
+  String get payrollTbColStatus => 'Status';
+
+  @override
+  String get payrollTbStatusPaid => 'Paid';
+
+  @override
+  String get payrollTbStatusUnpaid => 'Unpaid';
+
+  @override
+  String get payrollTbStatusNothing => 'Nothing to pay';
+
+  @override
+  String payrollTbPlusArrears(String amount) {
+    return '+ $amount arr.';
+  }
+
+  @override
+  String payrollTbLeft(String amount) {
+    return '$amount left';
+  }
+
+  @override
+  String payrollTbOpenPayslip(String name) {
+    return 'Open the payslip of $name';
+  }
+
+  @override
+  String get payrollTbStaffEmptyHint => 'Change the search or the filter.';
+
+  @override
+  String get payrollTbPdfBusy => 'PDF…';
+
+  @override
+  String get payrollTbPdfDone => 'PDF ready';
+
+  @override
+  String get payrollTbPdfOffline =>
+      'The PDF is built by the server: it needs the network.';
+
+  @override
+  String payrollTbPayslip(String month) {
+    return 'Payslip · $month';
+  }
+
+  @override
+  String payrollTbPayslipProvisional(String month) {
+    return 'Payslip · $month · provisional';
+  }
+
+  @override
+  String get payrollTbPlannedGross => 'Planned (gross)';
+
+  @override
+  String get payrollTbNetPlusArrears => 'Net + arrears';
+
+  @override
+  String get payrollTbLeftToReceive => 'Left to receive';
+
+  @override
+  String get payrollTbDeductions => 'Deductions this month';
+
+  @override
+  String get payrollTbDeductionsNoneShort => 'none';
+
+  @override
+  String get payrollTbDeductionsNone => 'No deduction this month.';
+
+  @override
+  String get payrollTbDetailMissing =>
+      'This month’s details are not on this tablet yet.';
+
+  @override
+  String get payrollTbDetailStale =>
+      'The total comes from the server; the details on this tablet do not match it yet. Sync to align them.';
+
+  @override
+  String payrollTbAgentArrears(String amount) {
+    return '+ $amount arrears from previous months';
+  }
+
+  @override
+  String get payrollTbRecentMonths => 'Recent months';
+
+  @override
+  String payrollTbIpr(String amount) {
+    return 'IPR (DGI) $amount';
+  }
+
+  @override
+  String payrollTbCnss(String amount) {
+    return 'CNSS $amount';
+  }
+
+  @override
+  String get payrollTbChildcareLong => 'Staff children’s school fees';
+
+  @override
+  String get payrollTbAdvanceTaken => 'Loan or advance repaid';
+
+  @override
+  String payrollTbInstallment(int rank, int count) {
+    return 'Instalment $rank of $count';
+  }
+
+  @override
+  String get payrollTbNotFinal =>
+      'Amounts are provisional until payroll is approved';
+
+  @override
+  String get payrollTbFinal => 'Payroll approved · final amounts';
+
+  @override
+  String get payrollTbSeeDetail => 'See the detailed calculation';
+
+  @override
+  String payrollTbLoanHead(int n, String date) {
+    return 'Loan · $n months · granted on $date';
+  }
+
+  @override
+  String payrollTbAdvanceHead(String date) {
+    return 'Salary advance · granted on $date';
+  }
+
+  @override
+  String get payrollTbAmount => 'Amount';
+
+  @override
+  String get payrollTbRepaidAmount => 'Repaid';
+
+  @override
+  String payrollTbRepaidA11y(int percent) {
+    return '$percent% repaid';
+  }
+
+  @override
+  String payrollTbReason(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get payrollTbPaidCash => 'paid in cash';
+
+  @override
+  String get payrollTbPaidMobile => 'paid by mobile money';
+
+  @override
+  String get payrollTbPaidBank => 'paid by transfer';
+
+  @override
+  String get payrollTbSchedule => 'Schedule';
+
+  @override
+  String get payrollTbTaken => 'Deducted';
+
+  @override
+  String get payrollTbNotTaken => 'Not deducted';
+
+  @override
+  String get payrollTbUpcoming => 'To come';
+
+  @override
+  String get payrollTbManageLoans => 'Manage loans';
+
+  @override
+  String payrollTbDebtHead(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Arrears · $n months',
+      one: 'Arrears · 1 month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get payrollTbDebtTotal => 'Total owed by the school';
+
+  @override
+  String get payrollTbByMonth => 'Details by month';
+
+  @override
+  String get payrollTbPriority => 'Priority';
+
+  @override
+  String get payrollTbDebtNote =>
+      'Arrears stay on their original month. They are settled by an arrears payment.';
+
+  @override
+  String get payrollTbNatureOpening => 'Opening balance';
+
+  @override
+  String get payrollTbNatureRegularization => 'Back pay / adjustment';
+
+  @override
+  String get payrollTbNatureOther => 'Other arrears';
+
+  @override
+  String get payrollTbNoAgent => 'No one to pay';
+
+  @override
+  String get payrollTbNoAgentHint =>
+      'The staff file is empty: payroll cannot be prepared. Add staff in HR · Staff.';
+
+  @override
+  String get payrollTbOpenStaffFile => 'Open the staff file';
+
+  @override
+  String get payrollTbNoPayrollHint =>
+      'This month is not kept in ETEELO. Go back to the current month.';
+
+  @override
+  String payrollTbOffline(String date) {
+    return 'Offline: server figures as of $date. The PDF and other months wait for the network.';
+  }
+
+  @override
+  String payrollTbMoment(String day, String time) {
+    return '$day at $time';
+  }
+
+  @override
+  String get payrollCfgTitle => 'Payroll settings';
+
+  @override
+  String get payrollCfgIntro =>
+      'The school’s scale and payment rules: what is withheld, at what rate, how staff are paid and who approves. Payrolls already validated never change.';
+
+  @override
+  String get payrollCfgLoading => 'Loading the scale';
+
+  @override
+  String get payrollCfgStateReadOnly => 'Read only · management edits';
+
+  @override
+  String get payrollCfgStateUpToDate => 'Scale up to date';
+
+  @override
+  String payrollCfgStateUpToDateOn(String date) {
+    return 'Scale up to date · changed on $date';
+  }
+
+  @override
+  String payrollCfgStateDirty(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n unsaved changes',
+      one: '1 unsaved change',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get payrollCfgSave => 'Save the scale';
+
+  @override
+  String get payrollCfgSaveShort => 'Save';
+
+  @override
+  String get payrollCfgDiscard => 'Discard changes';
+
+  @override
+  String get payrollCfgCancel => 'Cancel';
+
+  @override
+  String get payrollCfgFixErrors => 'Fix the fields in red to save';
+
+  @override
+  String get payrollCfgOffline =>
+      'No network: the scale is saved online. Your entry stays on screen.';
+
+  @override
+  String get payrollCfgReadOnlyNotice =>
+      'Read only: only management edits the scale.';
+
+  @override
+  String payrollCfgDaysValue(int n) {
+    return '$n d';
+  }
+
+  @override
+  String get payrollCfgTileDays => 'Reference days';
+
+  @override
+  String payrollCfgTileDaysHint(String month) {
+    return 'working days · $month';
+  }
+
+  @override
+  String get payrollCfgTileIpr => 'IPR';
+
+  @override
+  String get payrollCfgTileIprHint => 'flat, per staff member';
+
+  @override
+  String get payrollCfgTileIprOff => 'Not withheld';
+
+  @override
+  String get payrollCfgTileEmployer => 'Employer charges';
+
+  @override
+  String payrollCfgTileEmployerHint(String percent) {
+    return 'CNSS $percent% employee';
+  }
+
+  @override
+  String get payrollCfgTilePayments => 'Payments';
+
+  @override
+  String get payrollCfgTilePaymentsBoth => 'approval or declaration';
+
+  @override
+  String get payrollCfgTilePaymentsApproval => 'management approval';
+
+  @override
+  String get payrollCfgTileArrears => 'Arrears';
+
+  @override
+  String get payrollCfgTileOldest => 'Oldest';
+
+  @override
+  String get payrollCfgTilePriority => 'Priorities';
+
+  @override
+  String payrollCfgTileArrearsHint(int n) {
+    return 'first · up to $n months back';
+  }
+
+  @override
+  String get payrollCfgGroupSalary => 'Salary calculation';
+
+  @override
+  String get payrollCfgGroupPayment => 'Payment';
+
+  @override
+  String get payrollCfgGroupDocuments => 'Documents';
+
+  @override
+  String get payrollCfgMenuA11y => 'Scale sections';
+
+  @override
+  String get payrollCfgMenuAttendance => 'Time & absences';
+
+  @override
+  String get payrollCfgMenuCnss => 'CNSS & charges';
+
+  @override
+  String get payrollCfgMenuInternal => 'School deductions';
+
+  @override
+  String get payrollCfgMenuAdvances => 'Advances & loans';
+
+  @override
+  String get payrollCfgMenuPayslip => 'Payslip';
+
+  @override
+  String get payrollCfgMenuHistory => 'Scale history';
+
+  @override
+  String payrollCfgCountShort(int n) {
+    return '$n changed';
+  }
+
+  @override
+  String get payrollCfgModified => 'changed';
+
+  @override
+  String get payrollCfgDefaults => 'Default values';
+
+  @override
+  String get payrollCfgDefaultsAll => 'Restore the whole default scale';
+
+  @override
+  String get payrollCfgNew => 'New';
+
+  @override
+  String get payrollCfgAttendanceTitle => 'Working time & absences';
+
+  @override
+  String get payrollCfgAttendanceSub => 'Basis for unjustified absences';
+
+  @override
+  String get payrollCfgAttendanceNote =>
+      'The reference changes every month: a day not worked is gross ÷ working days of the month, Monday to Friday.';
+
+  @override
+  String payrollCfgDayTitle(String month) {
+    return 'Deduction for a day not worked · $month';
+  }
+
+  @override
+  String payrollCfgDayFormula(int n) {
+    return 'gross ÷ $n';
+  }
+
+  @override
+  String payrollCfgDayExample(String part, String gross) {
+    return 'i.e. $part for a gross of $gross';
+  }
+
+  @override
+  String get payrollCfgAbsence => 'Withhold unjustified absences';
+
+  @override
+  String get payrollCfgAbsenceHint =>
+      'Days worked come from attendance. A justified absence is never withheld.';
+
+  @override
+  String get payrollCfgIprTitle => 'IPR — Professional tax on earnings (DGI)';
+
+  @override
+  String get payrollCfgIprSub => 'Withheld from pay and passed on to the DGI';
+
+  @override
+  String get payrollCfgLegal => 'Withhold IPR and CNSS';
+
+  @override
+  String get payrollCfgLegalHint =>
+      'When off, neither is withheld; the rates are kept.';
+
+  @override
+  String get payrollCfgIprFlat => 'Flat amount';
+
+  @override
+  String get payrollCfgIprFlatHint =>
+      'Withheld as soon as the month’s gross is positive.';
+
+  @override
+  String payrollCfgUnitPerAgent(String symbol) {
+    return '$symbol / person / month';
+  }
+
+  @override
+  String get payrollCfgCnssTitle => 'Social security & employer charges';
+
+  @override
+  String get payrollCfgCnssSub =>
+      'Employee share withheld · employer shares paid by the school';
+
+  @override
+  String get payrollCfgCnssEmployee => 'CNSS — employee share';
+
+  @override
+  String get payrollCfgCnssEmployeeHint =>
+      'Withheld on the payslip. 0% if staff are not registered.';
+
+  @override
+  String get payrollCfgCnssEmployer => 'CNSS — employer share';
+
+  @override
+  String get payrollCfgCnssEmployerHint => 'Not withheld: employer cost.';
+
+  @override
+  String get payrollCfgInpp => 'INPP';
+
+  @override
+  String get payrollCfgInppHint => 'Vocational training · employer cost.';
+
+  @override
+  String get payrollCfgOnem => 'ONEM';
+
+  @override
+  String get payrollCfgOnemHint =>
+      'National employment office · employer cost.';
+
+  @override
+  String get payrollCfgUnitOfBase => '% of base';
+
+  @override
+  String get payrollCfgUnitPercent => '%';
+
+  @override
+  String get payrollCfgInternalTitle => 'School deductions & supplements';
+
+  @override
+  String get payrollCfgInternalSub => 'Specific to the school';
+
+  @override
+  String get payrollCfgChildcare => 'Staff children’s fees (PC/E)';
+
+  @override
+  String get payrollCfgChildcareHint =>
+      'School fees of staff children, withheld from pay. The bursar enters the amount each month.';
+
+  @override
+  String get payrollCfgOvertime => 'Overtime multiplier';
+
+  @override
+  String payrollCfgOvertimeHint(String n) {
+    return 'Hourly rate = salary ÷ $n h.';
+  }
+
+  @override
+  String get payrollCfgUnitHourly => '× hourly rate';
+
+  @override
+  String get payrollCfgMonthHours => 'Hours in a full month';
+
+  @override
+  String get payrollCfgMonthHoursHint => 'Used for a permanent’s hourly rate.';
+
+  @override
+  String get payrollCfgUnitHours => 'hours';
+
+  @override
+  String get payrollCfgRate => 'Default overtime rate';
+
+  @override
+  String get payrollCfgRateHint => 'For staff with no computable rate.';
+
+  @override
+  String payrollCfgUnitPerHour(String symbol) {
+    return '$symbol / hour';
+  }
+
+  @override
+  String get payrollCfgStep => 'Rate rounding step';
+
+  @override
+  String get payrollCfgStepHint => 'The computed rate is rounded to this step.';
+
+  @override
+  String get payrollCfgAllowance => 'Family allowances';
+
+  @override
+  String get payrollCfgAllowanceHint => '0 = disabled.';
+
+  @override
+  String payrollCfgUnitPerChild(String symbol) {
+    return '$symbol / child';
+  }
+
+  @override
+  String get payrollCfgKinds => 'Statuses entitled to allowances';
+
+  @override
+  String get payrollCfgPaymentsSub =>
+      'Values suggested by the assistants, approval circuit and checks';
+
+  @override
+  String get payrollCfgShare => 'Default suggested share';
+
+  @override
+  String get payrollCfgShareHint =>
+      'Pre-filled at the “Amounts to pay” step. The rest becomes an arrear.';
+
+  @override
+  String get payrollCfgUnitOfNet => '% of net';
+
+  @override
+  String get payrollCfgRounding => 'Default rounding (down)';
+
+  @override
+  String get payrollCfgRoundingHint =>
+      'The rounding difference becomes an arrear.';
+
+  @override
+  String get payrollCfgToCent => 'To the cent';
+
+  @override
+  String get payrollCfgApproval => 'Payment approval';
+
+  @override
+  String get payrollCfgCircuit => 'Every payment goes through the circuit';
+
+  @override
+  String get payrollCfgCircuitHint =>
+      'When on, a salary can no longer be paid directly: an approved or declared payment is needed.';
+
+  @override
+  String get payrollCfgDeclaration =>
+      'Allow declaration with the promoter’s agreement';
+
+  @override
+  String get payrollCfgDeclarationHint =>
+      'The bursar can create a payment without waiting for management, who check it afterwards. Off: every payment needs approval.';
+
+  @override
+  String get payrollCfgLimit => 'Declaration limit';
+
+  @override
+  String get payrollCfgLimitHint =>
+      'Above it, management approval is required again.';
+
+  @override
+  String payrollCfgUnitNoLimit(String symbol) {
+    return '$symbol · 0 = no limit';
+  }
+
+  @override
+  String get payrollCfgProof => 'Proof required';
+
+  @override
+  String get payrollCfgProofHint =>
+      'At least one image (agreement, sign-off sheet) to declare.';
+
+  @override
+  String get payrollCfgFundsNote =>
+      'When the cash desk does not cover a payment, the screen warns and the payment is still possible.';
+
+  @override
+  String get payrollCfgMethods => 'Ways to give agreement';
+
+  @override
+  String get payrollCfgReasons => 'Reasons to flag a declaration';
+
+  @override
+  String get payrollCfgChoiceAddMethod => 'Add a way';
+
+  @override
+  String get payrollCfgChoiceAddReason => 'Add a reason';
+
+  @override
+  String payrollCfgChoiceEdit(String label) {
+    return 'Edit “$label”';
+  }
+
+  @override
+  String payrollCfgChoiceRemove(String label) {
+    return 'Remove “$label”';
+  }
+
+  @override
+  String payrollCfgChoiceRestore(String label) {
+    return 'Restore “$label”';
+  }
+
+  @override
+  String get payrollCfgChoiceRetired => 'Removed: kept on past payments';
+
+  @override
+  String get payrollCfgChoiceLabel => 'Label';
+
+  @override
+  String get payrollCfgChoiceRequired => 'Enter a label';
+
+  @override
+  String get payrollCfgChoiceTwice => 'This label already exists';
+
+  @override
+  String payrollCfgChoiceLimits(int max) {
+    return '1 to $max active choices';
+  }
+
+  @override
+  String get payrollCfgConfirm => 'Confirm';
+
+  @override
+  String get payrollCfgArrearsSub =>
+      'Settlement order and manually created arrears';
+
+  @override
+  String get payrollCfgOrder => 'Settlement order (“Pay arrears” assistant)';
+
+  @override
+  String get payrollCfgOrderOldest => 'Oldest first';
+
+  @override
+  String get payrollCfgOrderOldestHint =>
+      'Each amount settles the oldest month first';
+
+  @override
+  String get payrollCfgOrderPriority => 'Priorities first';
+
+  @override
+  String get payrollCfgOrderPriorityHint =>
+      'Arrears “to settle first” go ahead';
+
+  @override
+  String get payrollCfgNatures => 'Kinds allowed for a manual arrear';
+
+  @override
+  String get payrollCfgNaturesHint => 'At least one kind stays allowed.';
+
+  @override
+  String get payrollCfgMaxMonths => 'Opening balance: maximum age';
+
+  @override
+  String get payrollCfgMaxMonthsHint => 'How far back an old balance can go.';
+
+  @override
+  String get payrollCfgUnitMonths => 'months';
+
+  @override
+  String get payrollCfgArrearLimit => 'Declared arrear: limit';
+
+  @override
+  String get payrollCfgArrearLimitHint =>
+      'Above it, management must approve the arrear.';
+
+  @override
+  String get payrollCfgOpeningProof => 'Proof required for an opening balance';
+
+  @override
+  String get payrollCfgOpeningProofHint =>
+      'Photo of the old ledger or paper payroll.';
+
+  @override
+  String get payrollCfgAdvancesSub => 'Rules applied when granting';
+
+  @override
+  String get payrollCfgAdvancesToggle => 'Grant salary advances';
+
+  @override
+  String get payrollCfgAdvancesToggleHint =>
+      'An advance is repaid in 1 month. When off, what is running is still withheld to the end.';
+
+  @override
+  String get payrollCfgLoansToggle => 'Grant staff loans';
+
+  @override
+  String get payrollCfgLoansToggleHint =>
+      'A loan is repaid over several months.';
+
+  @override
+  String get payrollCfgAdvanceMax => 'Installment limit';
+
+  @override
+  String get payrollCfgAdvanceMaxHint =>
+      'Above it, a warning is shown when granting.';
+
+  @override
+  String get payrollCfgLoanMonths => 'Maximum loan term';
+
+  @override
+  String get payrollCfgLoanMonthsHint =>
+      'A salary advance is always repaid in 1 month.';
+
+  @override
+  String get payrollCfgPayslipTitle => 'Payslip';
+
+  @override
+  String get payrollCfgPayslipSub => 'Printed wording';
+
+  @override
+  String get payrollCfgPlace => 'Place (“Done at …”)';
+
+  @override
+  String get payrollCfgPlaceHint => 'Empty: the school’s town.';
+
+  @override
+  String payrollCfgSignature(int n) {
+    return 'Signature $n';
+  }
+
+  @override
+  String get payrollCfgSignatureHint => 'Empty: the paper form’s title.';
+
+  @override
+  String get payrollCfgHistorySub =>
+      'Each save creates a version. A validated payroll keeps its month’s scale, even if it changes later.';
+
+  @override
+  String get payrollCfgHistoryCurrent => 'In force';
+
+  @override
+  String payrollCfgHistoryChanges(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n changes',
+      one: '1 change',
+      zero: 'no change',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get payrollCfgHistoryInitial => 'Set-up';
+
+  @override
+  String get payrollCfgHistoryEmpty =>
+      'No saved version: the default scale applies.';
+
+  @override
+  String get payrollCfgHistoryOffline => 'The history needs the network.';
+
+  @override
+  String get payrollCfgHistoryError => 'The history could not be read.';
+
+  @override
+  String get payrollCfgHistoryForbidden =>
+      'Your account cannot read the history.';
+
+  @override
+  String get payrollCfgRetry => 'Retry';
+
+  @override
+  String payrollCfgHistoryOpen(String date) {
+    return 'See the changes of $date';
+  }
+
+  @override
+  String payrollCfgHistoryVersion(int n) {
+    return 'Version $n';
+  }
+
+  @override
+  String get payrollCfgHistoryMore => 'See older versions';
+
+  @override
+  String get payrollCfgClose => 'Close';
+
+  @override
+  String payrollCfgErrorRange(String label, String min, String max) {
+    return '$label between $min and $max';
+  }
+
+  @override
+  String payrollCfgErrorTooLong(int max) {
+    return '$max characters at most';
+  }
+
+  @override
+  String get payrollCfgValueOn => 'Yes';
+
+  @override
+  String get payrollCfgValueOff => 'No';
+
+  @override
+  String get payrollCfgValueNone => '—';
+
+  @override
+  String get payrollCfgValueNoLimit => 'no limit';
+
+  @override
+  String payrollCfgRecapTitle(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n settings changed',
+      one: '1 setting changed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payrollCfgRecapArrow(String label, String before, String after) {
+    return '$label: $before becomes $after';
+  }
+
+  @override
+  String payrollCfgRecapApplies(String month, String agents) {
+    return 'Applies to the payroll in preparation ($month) · $agents';
+  }
+
+  @override
+  String payrollCfgRecapNet(String before, String after) {
+    return 'net $before → $after';
+  }
+
+  @override
+  String get payrollCfgRecapNone => 'No payroll in preparation is affected.';
+
+  @override
+  String get payrollCfgRecapKeep =>
+      'Payrolls already validated keep their scale. A new version will be added to the history.';
+
+  @override
+  String get payrollCfgRecapNoLimit =>
+      'Declarations will have no limit: the bursar can declare any amount. I confirm.';
+
+  @override
+  String get payrollCfgRecapReview => 'Review';
+
+  @override
+  String payrollCfgSaved(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Payroll scale saved · $n settings',
+      one: 'Payroll scale saved · 1 setting',
+    );
+    return '$_temp0 · validated months keep their scale';
+  }
+
+  @override
+  String get payrollCfgFailBusy =>
+      'An earlier save is still waiting to be sent. Try again once syncing is done.';
+
+  @override
+  String get payrollCfgFailChanged =>
+      'The scale changed on another device. It has been read again; your entry is kept: check it, then save.';
+
+  @override
+  String get payrollCfgFailInvalid =>
+      'The server refuses these settings. Check the values.';
+
+  @override
+  String get payrollCfgFailForbidden => 'Your account cannot change the scale.';
+
+  @override
+  String get payrollCfgFailOther =>
+      'The scale could not be saved. Your entry is kept.';
+
+  @override
+  String get payrollCfgSimTitle => 'Simulation';
+
+  @override
+  String get payrollCfgSimSub => 'Effect of the scale on a salary, live';
+
+  @override
+  String get payrollCfgSimGross => 'Gross';
+
+  @override
+  String get payrollCfgSimDays => 'Days worked';
+
+  @override
+  String payrollCfgSimOfDays(int n) {
+    return '/ $n';
+  }
+
+  @override
+  String get payrollCfgSimAdvance => 'Advance / loan';
+
+  @override
+  String get payrollCfgSimChildcare => 'PC/E';
+
+  @override
+  String get payrollCfgSimGrossTotal => 'Gross salary (A)';
+
+  @override
+  String get payrollCfgSimLegal => 'IPR & CNSS';
+
+  @override
+  String get payrollCfgSimAbsence => 'Unjustified absence';
+
+  @override
+  String get payrollCfgSimTotal => 'Total deductions (B)';
+
+  @override
+  String get payrollCfgSimNet => 'Net to pay';
+
+  @override
+  String get payrollCfgSimEmployer => 'Employer cost (gross + charges)';
+
+  @override
+  String get payrollCfgSimIgnored => 'Values in red are not applied.';
+
+  @override
+  String get payrollCfgSimEmptyGross => 'Enter a gross to simulate.';
+
+  @override
+  String payrollCfgInCurrency(String label, String symbol) {
+    return '$label ($symbol)';
+  }
+
+  @override
+  String get payrollCfgOtherField => 'Other setting';
+
+  @override
+  String get payrollCfgIprFlatName => 'Flat IPR';
 
   @override
   String get presenceMarkPickMonth => 'Pick a month';
@@ -23249,9 +23662,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hrPresenceSheetUnsentConfirm => 'Download anyway';
 
   @override
-  String get payrollAgentTitle => 'Agent sheet';
-
-  @override
   String get payrollAgentEyebrow => 'Pay situation';
 
   @override
@@ -23259,11 +23669,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get payrollAgentNext => 'Next agent';
-
-  @override
-  String payrollAgentUsualPayout(String detail) {
-    return 'Usual payout · $detail';
-  }
 
   @override
   String get payrollAgentPayoutCash => 'Cash · till';
@@ -23287,9 +23692,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get payrollAgentOwedNone => 'No arrears';
-
-  @override
-  String get payrollAgentLoans => 'Loans & advances outstanding';
 
   @override
   String get payrollAgentLoansHint => 'To be withheld from coming pay';
@@ -23322,22 +23724,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String payrollAgentMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Payslips · $count months',
-      one: 'Payslips · 1 month',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String payrollAgentMonthPaid(String amount) {
-    return 'received $amount';
-  }
-
-  @override
   String get payrollSettlementUnpaid => 'Unpaid';
 
   @override
@@ -23360,13 +23746,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'The agent will appear in the month\'s payroll once their contract is recorded in the staff file.';
 
   @override
-  String get payrollLedgerOpenAgent => 'Open the agent sheet';
-
-  @override
   String get payrollAgentPanelEyebrow => 'Payslip';
-
-  @override
-  String get payrollAgentSegmentCalc => 'Calculation';
 
   @override
   String get payrollAgentSegmentPayslip => 'Payslip';
@@ -23464,16 +23844,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Payments will be possible after validation.';
 
   @override
-  String get payrollKpiSchoolDeductions => 'School deductions';
-
-  @override
-  String get payrollKpiSchoolDeductionsDetail =>
-      'Absences · IPR/CNSS · childcare';
-
-  @override
-  String get payrollKpiLoans => 'Advances & loans';
-
-  @override
   String get payrollAgentLoansTitle => 'Loans & advances';
 
   @override
@@ -23482,11 +23852,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String payrollAgentAdvanceLoan(int count) {
     return 'Loan · $count months';
-  }
-
-  @override
-  String payrollAgentNextInstallment(String amount, String month) {
-    return 'Next instalment: $amount on the $month payroll';
   }
 
   @override
@@ -23503,13 +23868,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get payrollAgentArrearPriority => 'to settle first';
-
-  @override
-  String get payrollAgentArrearsEmpty =>
-      'No arrears: no past month is overdue.';
-
-  @override
-  String get payrollAgentArrearsSettle => 'Settle the arrears';
 
   @override
   String payrollAgentTotalsTitle(String year) {
@@ -23549,36 +23907,1075 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollAgentTotalsNet => 'Net due';
 
   @override
-  String payrollAgentNextInstallmentCarried(
-    String amount,
-    String month,
-    String carried,
-  ) {
-    return 'Next instalment: $amount on the $month payroll · $carried carried over';
-  }
-
-  @override
   String get payrollAgentArrearsDetail => 'See the detail';
 
   @override
-  String get payrollBarDraftWriteDetail =>
-      'Tap a staff member to open their sheet; the pencil on their row opens this month\'s variable items directly.';
+  String get payrollDebtIntro =>
+      'What the school still owes its staff on approved payrolls. Each amount stays tied to its original month.';
 
   @override
-  String get payrollBarSubmittedManageDetail =>
-      'Check the ledger, then validate it, or send it back to the bursar with a reason.';
+  String payrollDebtAgents(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n staff concerned',
+      one: '1 staff member concerned',
+      zero: '0 staff concerned',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get payrollBarValidatedDetail =>
-      'Amounts are frozen: pay each staff member from their row, then send out the payslips.';
+  String payrollDebtOldest(String month, String age) {
+    return 'Oldest: $month · $age';
+  }
 
   @override
-  String get payrollPayoutBarFullDetail =>
-      'If cash does not cover everything, set a rate for the month, or a fixed amount in a staff member\'s pay profile.';
+  String get payrollDebtCreate => 'Create an arrear';
 
   @override
-  String payrollArrearsBannerDetail(String months) {
-    return 'Still to pay for $months. An arrear is settled on its original month, from the arrears register.';
+  String get payrollDebtDollars => 'dollars';
+
+  @override
+  String get payrollDebtFrancs => 'francs';
+
+  @override
+  String get payrollDebtCurrencyJoin => ' and ';
+
+  @override
+  String get payrollDebtTileAll => 'all arrears';
+
+  @override
+  String payrollDebtTileCurrent(String amount, String month) {
+    return 'incl. $amount for $month, to pay in Payments';
+  }
+
+  @override
+  String get payrollDebtTileDeferred => 'share deferred by decision';
+
+  @override
+  String get payrollDebtUnpaid => 'Unpaid & part-paid';
+
+  @override
+  String get payrollDebtTileUnpaid => 'left on approved payrolls';
+
+  @override
+  String get payrollDebtManual => 'Created by hand';
+
+  @override
+  String get payrollDebtTileManual => 'opening balances and adjustments';
+
+  @override
+  String get payrollDebtFilter => 'Origin of arrears';
+
+  @override
+  String get payrollDebtFilterDeferred => 'Deferred';
+
+  @override
+  String get payrollDebtColShare => 'Share of debt';
+
+  @override
+  String get payrollDebtColAction => 'Action';
+
+  @override
+  String payrollDebtMoreMonths(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'and $n more months',
+      one: 'and 1 more month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payrollDebtMonths(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n months',
+      one: '1 month',
+      zero: 'this month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payrollDebtSince(String month) {
+    return 'since $month';
+  }
+
+  @override
+  String get payrollDebtPay => 'Pay';
+
+  @override
+  String get payrollDebtPayAll => 'Pay arrears';
+
+  @override
+  String get payrollDebtToPay => 'To pay';
+
+  @override
+  String get payrollDebtReserved => 'Payment in progress';
+
+  @override
+  String get payrollDebtReservedHint =>
+      'A payment in progress already covers these amounts. Follow it in Payments.';
+
+  @override
+  String get payrollDebtPayHint =>
+      '“Pay” opens a payment, spread from the oldest month to the newest. Nothing is paid until it is approved or declared.';
+
+  @override
+  String get payrollDebtManualNoPriority =>
+      'An arrear created by hand cannot be prioritised: it is paid in month order.';
+
+  @override
+  String get payrollDebtRecord => 'Staff pay record';
+
+  @override
+  String payrollDebtOpen(String name) {
+    return 'Arrears of $name';
+  }
+
+  @override
+  String payrollDebtManualPaid(String amount, String paid) {
+    return 'Amount $amount · paid $paid';
+  }
+
+  @override
+  String payrollDebtTotal(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Total · $n staff',
+      one: 'Total · 1 staff member',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payrollDebtTotalDeferred(String amount) {
+    return 'deferred $amount';
+  }
+
+  @override
+  String payrollDebtTotalUnpaid(String amount) {
+    return 'unpaid $amount';
+  }
+
+  @override
+  String payrollDebtTotalManual(String amount) {
+    return 'created by hand $amount';
+  }
+
+  @override
+  String payrollDebtAlertDetail(String months) {
+    return 'Left to pay for $months. Settle them with a payment, from the oldest month to the newest.';
+  }
+
+  @override
+  String get payrollDebtNoMatch => 'No arrears in this filter';
+
+  @override
+  String get payrollDebtEmptyHint =>
+      'The school owes its staff nothing on approved payrolls. An arrear appears as soon as an approved payroll is not fully paid.';
+
+  @override
+  String get payrollDebtFootnote =>
+      'Tap a staff member for the month-by-month detail · an arrear stays tied to its original month on the payslip';
+
+  @override
+  String payrollListRange(int from, int to, int total) {
+    return '$from–$to of $total';
+  }
+
+  @override
+  String get payrollManualTitle => 'Arrears created by hand';
+
+  @override
+  String get payrollManualSubtitle =>
+      'Opening balances, back pay and adjustments — outside calculated payrolls';
+
+  @override
+  String get payrollManualSubtitleAgent =>
+      'Opening balances and adjustments for this staff member';
+
+  @override
+  String get payrollManualEmpty => 'No arrears created by hand.';
+
+  @override
+  String get payrollManualEmptyAgent =>
+      'No arrears created by hand for this staff member.';
+
+  @override
+  String get payrollManualFilter => 'Progress of arrears created by hand';
+
+  @override
+  String get payrollManualStageDecide => 'To approve / review';
+
+  @override
+  String get payrollManualStageDue => 'Due';
+
+  @override
+  String get payrollManualStageClosed => 'Settled / closed';
+
+  @override
+  String get payrollManualOpening => 'Opening balance';
+
+  @override
+  String get payrollManualRegularization => 'Adjustment';
+
+  @override
+  String get payrollManualOther => 'Other arrear';
+
+  @override
+  String get payrollManualToApprove => 'To approve';
+
+  @override
+  String get payrollManualDue => 'Due to staff';
+
+  @override
+  String get payrollManualSettled => 'Settled';
+
+  @override
+  String get payrollManualRejected => 'Rejected';
+
+  @override
+  String get payrollManualWithdrawn => 'Withdrawn';
+
+  @override
+  String get payrollManualCancelled => 'Cancelled';
+
+  @override
+  String get payrollManualUnknown => 'Unknown state';
+
+  @override
+  String get payrollManualRefusedSend => 'Rejected on sending';
+
+  @override
+  String get payrollManualToReview => 'To review';
+
+  @override
+  String get payrollManualReviewed => 'Reviewed';
+
+  @override
+  String get payrollManualFlagged => 'Flagged';
+
+  @override
+  String get payrollManualSending => 'Sending';
+
+  @override
+  String get payrollManualColArrear => 'Arrear';
+
+  @override
+  String get payrollManualColAgents => 'Staff';
+
+  @override
+  String get payrollManualColTotal => 'Total';
+
+  @override
+  String get payrollManualColLeft => 'Left due';
+
+  @override
+  String get payrollManualColStatus => 'Status';
+
+  @override
+  String payrollManualAgentsMore(String name, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n others',
+      one: '1 other',
+    );
+    return '$name and $_temp0';
+  }
+
+  @override
+  String get payrollManualNumberPending => 'number pending';
+
+  @override
+  String payrollManualLeft(String amount) {
+    return '$amount left';
+  }
+
+  @override
+  String payrollManualOpen(String reference) {
+    return 'Open arrear $reference';
+  }
+
+  @override
+  String payrollManualDialogTitle(String amount, String agents) {
+    return '$amount · $agents';
+  }
+
+  @override
+  String get payrollManualPeriod => 'Period';
+
+  @override
+  String get payrollManualPerAgent => 'Amount per staff member';
+
+  @override
+  String payrollManualTotalFor(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Total · $n staff',
+      one: 'Total · 1 staff member',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get payrollManualReason => 'Reason';
+
+  @override
+  String get payrollManualReasonHint => 'At least 4 characters';
+
+  @override
+  String get payrollManualReasonShort =>
+      'Write a reason of at least 4 characters.';
+
+  @override
+  String get payrollManualAgreement => 'Management\'s agreement';
+
+  @override
+  String get payrollManualStory => 'History';
+
+  @override
+  String payrollManualProofs(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n proofs',
+      one: '1 proof',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payrollManualProof(int n) {
+    return 'Proof $n';
+  }
+
+  @override
+  String get payrollManualProofOffline =>
+      'This proof is not on the tablet: you need the network to read it.';
+
+  @override
+  String get payrollManualProofFailed => 'The proof could not be opened.';
+
+  @override
+  String get payrollManualDidSubmit => 'Submitted';
+
+  @override
+  String get payrollManualDidDeclare => 'Declared';
+
+  @override
+  String get payrollManualDidApprove => 'Approved';
+
+  @override
+  String get payrollManualDidReject => 'Rejected';
+
+  @override
+  String get payrollManualDidWithdraw => 'Withdrawn';
+
+  @override
+  String get payrollManualDidConform => 'Reviewed as correct';
+
+  @override
+  String get payrollManualDidFlag => 'Flagged';
+
+  @override
+  String get payrollManualDidCancelDeclaration => 'Declaration cancelled';
+
+  @override
+  String get payrollManualDidOther => 'Changed';
+
+  @override
+  String get payrollManualApprove => 'Approve';
+
+  @override
+  String get payrollManualReject => 'Reject';
+
+  @override
+  String get payrollManualWithdraw => 'Withdraw';
+
+  @override
+  String get payrollManualConform => 'Correct';
+
+  @override
+  String get payrollManualFlag => 'Flag';
+
+  @override
+  String get payrollManualFlagAgain => 'Edit the flag';
+
+  @override
+  String get payrollManualCancelDeclaration => 'Cancel the declaration';
+
+  @override
+  String get payrollManualApproveConfirm => 'Approve the arrear';
+
+  @override
+  String get payrollManualRejectConfirm => 'Reject the arrear';
+
+  @override
+  String get payrollManualWithdrawConfirm => 'Withdraw the arrear';
+
+  @override
+  String get payrollManualConformConfirm => 'Mark as correct';
+
+  @override
+  String get payrollManualFlagConfirm => 'Send the flag';
+
+  @override
+  String get payrollManualCancelDeclarationConfirm => 'Cancel the declaration';
+
+  @override
+  String payrollManualApproveHint(String amount, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n staff',
+      one: '1 staff member',
+    );
+    return '$amount become due to $_temp0. Nothing is paid: an arrears payment will settle them.';
+  }
+
+  @override
+  String get payrollManualRejectHint =>
+      'The arrear is not due. The reason goes to the bursar, who can correct and submit again.';
+
+  @override
+  String get payrollManualWithdrawHint =>
+      'The arrear no longer waits for management. Nothing is due to staff.';
+
+  @override
+  String get payrollManualConformHint =>
+      'You confirm the agreement declared by the bursar. A correct declaration can no longer be flagged.';
+
+  @override
+  String get payrollManualFlagHint =>
+      'The bursar sees the flag and can cancel the declaration. The arrear stays due meanwhile.';
+
+  @override
+  String get payrollManualFlagPick => 'Choose the reason for the flag';
+
+  @override
+  String get payrollManualFlagNote => 'Details';
+
+  @override
+  String payrollManualCancelDeclarationHint(String amount) {
+    return '$amount will no longer be due to staff. The declaration stays in the history.';
+  }
+
+  @override
+  String get payrollManualBack => 'Back';
+
+  @override
+  String get payrollManualRuleOffline =>
+      'This action needs the network. Try again once the connection is back.';
+
+  @override
+  String get payrollManualRuleBusy => 'This arrear is already being sent.';
+
+  @override
+  String get payrollManualRuleInUse =>
+      'A payment already pays or reserves this arrear.';
+
+  @override
+  String get payrollManualRuleState =>
+      'This arrear\'s state no longer allows this action.';
+
+  @override
+  String get payrollManualRefusedByServer =>
+      'The server rejected this action. The details above say why.';
+
+  @override
+  String get payrollManualInvalid =>
+      'Type, period or amount outside the school\'s settings.';
+
+  @override
+  String get payrollManualDeclarationOff =>
+      'Declaration is turned off in the school\'s settings.';
+
+  @override
+  String get payrollManualDeclarationLimit =>
+      'The declaration limit is exceeded.';
+
+  @override
+  String get payrollManualProofRequired => 'A proof is required.';
+
+  @override
+  String payrollManualSendRefused(String reason) {
+    return 'The server did not record this arrear: $reason';
+  }
+
+  @override
+  String payrollManualRejectedFor(String reason) {
+    return 'Rejected by management: $reason';
+  }
+
+  @override
+  String payrollManualFlaggedFor(String reason) {
+    return 'Flagged by management: $reason';
+  }
+
+  @override
+  String payrollManualGestureRefused(String gesture, String reason) {
+    return '“$gesture” was rejected by the server: $reason';
+  }
+
+  @override
+  String get subMenuPayrollRecords => 'Staff records';
+
+  @override
+  String get payrollRecordsTitle => 'Staff records';
+
+  @override
+  String get payrollRecordsIntro =>
+      'Each staff member\'s account: what they should have received, what they received, what the school still owes them and what they are repaying.';
+
+  @override
+  String get payrollRecordsNoStaff => 'No staff';
+
+  @override
+  String get payrollRecordsNoStaffHint => 'The staff file is empty.';
+
+  @override
+  String get payrollRecordsNoMatch => 'No record';
+
+  @override
+  String get payrollRecordsNoMatchHint => 'Change the search or the filter.';
+
+  @override
+  String get payrollRecordsTileStaff => 'Staff';
+
+  @override
+  String get payrollRecordsTileStaffHint => 'in the staff file';
+
+  @override
+  String get payrollRecordsOwed => 'School owes';
+
+  @override
+  String payrollRecordsToSettle(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n staff to settle',
+      one: '1 staff member to settle',
+      zero: 'no staff to settle',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get payrollRecordsLoans => 'Loans to repay';
+
+  @override
+  String payrollRecordsStaffCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n staff',
+      one: '1 staff member',
+      zero: 'no staff',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payrollRecordsReceived(String year) {
+    return 'Received in $year';
+  }
+
+  @override
+  String get payrollRecordsReceivedHint => 'salaries and arrears';
+
+  @override
+  String get payrollRecordsFilter => 'Staff accounts';
+
+  @override
+  String get payrollRecordsFilterLoans => 'Ongoing loans';
+
+  @override
+  String get payrollRecordsUpToDate => 'Up to date';
+
+  @override
+  String payrollRecordsRange(int from, int to, int total) {
+    return '$from–$to of $total';
+  }
+
+  @override
+  String get payrollRecordsColReceived => 'Received (year)';
+
+  @override
+  String get payrollRecordsColLoans => 'Loans';
+
+  @override
+  String get payrollRecordsColMonth => 'Current month';
+
+  @override
+  String get payrollRecordsColLast => 'Last payment';
+
+  @override
+  String payrollRecordsOpen(String name) {
+    return 'Open $name\'s record';
+  }
+
+  @override
+  String get payrollRecordsNotOnPayroll => 'not on this month\'s payroll';
+
+  @override
+  String payrollRecordsMonthToPay(String amount) {
+    return '$amount to pay';
+  }
+
+  @override
+  String get payrollRecordsMonthPaid => 'paid';
+
+  @override
+  String get payrollRecordsLastArrears => 'arrears';
+
+  @override
+  String get payrollRecordsLastSalary => 'salaries';
+
+  @override
+  String get payrollRecordsNothingReceived => 'nothing received this year';
+
+  @override
+  String payrollRecordsReceivedAmount(String amount) {
+    return 'received $amount';
+  }
+
+  @override
+  String payrollRecordsLoanLeft(String amount) {
+    return 'loan $amount';
+  }
+
+  @override
+  String payrollLoanGranted(String kind, String date) {
+    return '$kind · granted on $date';
+  }
+
+  @override
+  String get payrollLoanSchedule => 'Schedule';
+
+  @override
+  String get payrollLoanManage => 'See in Advances & loans';
+
+  @override
+  String get payrollLoanRepaid => 'Repaid';
+
+  @override
+  String get payrollLoanLeft => 'Left to repay';
+
+  @override
+  String payrollLoanReason(String reason, String mode) {
+    return 'Reason: $reason · paid by $mode';
+  }
+
+  @override
+  String get payrollLoanTaken => 'Withheld';
+
+  @override
+  String get payrollLoanNotTaken => 'Not withheld';
+
+  @override
+  String get payrollLoanCurrent => 'This month';
+
+  @override
+  String get payrollLoanUpcoming => 'Upcoming';
+
+  @override
+  String get payrollRecordBack => 'Back to staff records';
+
+  @override
+  String get payrollRecordUsualPayout => 'Usual payment';
+
+  @override
+  String get payrollRecordMonthsLess => 'Show less';
+
+  @override
+  String payrollRecordMonthsMore(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Show $n more months',
+      one: 'Show 1 more month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get payrollRecordNet => 'expected net';
+
+  @override
+  String payrollRecordReceivedPart(int n) {
+    return '$n% received';
+  }
+
+  @override
+  String get payrollRecordAccount => 'Account statement';
+
+  @override
+  String get payrollRecordAccountHint =>
+      'What the staff member should have received, what they received, and what the school still owes them — month by month';
+
+  @override
+  String get payrollRecordDue => 'Due (approved months)';
+
+  @override
+  String get payrollRecordReceived => 'Received';
+
+  @override
+  String get payrollRecordSchoolOwes => 'School owes them';
+
+  @override
+  String get payrollRecordStaffOwes => 'Left to repay (loans)';
+
+  @override
+  String payrollRecordLoanLine(String kind, String date, String amount) {
+    return '$kind of $date · $amount left';
+  }
+
+  @override
+  String get payrollRecordAccountNote =>
+      'Tap a month to show its pay sheet below · the running balance only counts approved months.';
+
+  @override
+  String get payrollRecordColMonth => 'Month';
+
+  @override
+  String get payrollRecordColDue => 'Due for the month';
+
+  @override
+  String get payrollRecordColLeft => 'Left';
+
+  @override
+  String get payrollRecordColPayments => 'Payments';
+
+  @override
+  String get payrollRecordColBalance => 'Running balance';
+
+  @override
+  String get payrollRecordOngoing => 'in progress';
+
+  @override
+  String get payrollRecordNotPaid => 'not paid yet';
+
+  @override
+  String get payrollRecordUpToDate => 'up to date';
+
+  @override
+  String get payrollRecordGross => 'Gross';
+
+  @override
+  String get payrollRecordNetMonth => 'Net for the month';
+
+  @override
+  String get payrollRecordToReceive => 'Left to receive';
+
+  @override
+  String get payrollRecordAlreadyReceived => 'Already received';
+
+  @override
+  String get payrollRecordPerceived => 'Received';
+
+  @override
+  String payrollRecordPaymentsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n payments',
+      one: '1 payment',
+      zero: 'no payment',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get payrollRecordSchoolDebt => 'owed by the school';
+
+  @override
+  String payrollRecordSettledPart(int n) {
+    return '$n% settled';
+  }
+
+  @override
+  String get payrollRecordTabCalc => 'Calculation';
+
+  @override
+  String get payrollRecordLegacy =>
+      'This month predates payment tracking: it is considered paid.';
+
+  @override
+  String get payrollRecordNoPayment => 'No payment for this month.';
+
+  @override
+  String payrollRecordPaymentLine(String reference, int n) {
+    return 'Payment $reference · $n% of net';
+  }
+
+  @override
+  String payrollRecordOwedManual(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n hand-created arrears',
+      one: '1 hand-created arrear',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get payrollRecordLoansTitle => 'Loans and advances';
+
+  @override
+  String get payrollRecordLoanApproved => 'Approved request, to pay out';
+
+  @override
+  String get payrollRecordLoanWaiting => 'Pending request';
+
+  @override
+  String payrollRecordLoanOf(String amount) {
+    return 'of $amount';
+  }
+
+  @override
+  String get payrollRecordNoArrears => 'All approved months are settled.';
+
+  @override
+  String get payrollLoansTitle => 'Advances & loans';
+
+  @override
+  String payrollLoansIntro(int n) {
+    return 'Each request follows the expense circuit: management approves, the cash desk pays out, then instalments are withheld from net pay (advance in one go, loan over 2 to $n months).';
+  }
+
+  @override
+  String get payrollLoansIntroAdvance =>
+      'Each request follows the expense circuit: management approves, the cash desk pays out, then the advance is withheld from net pay in one go.';
+
+  @override
+  String payrollLoansCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n requests',
+      one: '1 request',
+      zero: 'no request',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get payrollLoansNew => 'New request';
+
+  @override
+  String get payrollLoansTileApprove => 'To approve';
+
+  @override
+  String payrollLoansTileAsked(String amount) {
+    return '$amount requested';
+  }
+
+  @override
+  String get payrollLoansTileNoneWaiting => 'none pending';
+
+  @override
+  String get payrollLoansTilePay => 'To pay out';
+
+  @override
+  String payrollLoansTileApproved(String amount) {
+    return '$amount approved';
+  }
+
+  @override
+  String get payrollLoansTileNonePay => 'nothing to pay out';
+
+  @override
+  String payrollLoansTileOngoing(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n being repaid',
+      one: '1 being repaid',
+      zero: 'nothing to repay',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payrollLoansTileMonth(String month) {
+    return 'Withheld in $month';
+  }
+
+  @override
+  String get payrollLoansTileMonthHint => 'included in this month\'s payroll';
+
+  @override
+  String payrollLoansCircuitHint(int waiting, int approved) {
+    return '$waiting to approve by management · $approved to pay out by the cash desk';
+  }
+
+  @override
+  String get payrollLoansKindAdvance => 'Advance';
+
+  @override
+  String payrollLoansKindLoan(int n) {
+    return '$n-month loan';
+  }
+
+  @override
+  String get payrollLoansOnce => 'in one go';
+
+  @override
+  String payrollLoansSplit(int n, String amount) {
+    return '$n × $amount';
+  }
+
+  @override
+  String get payrollLoansStepFiled => 'Filed';
+
+  @override
+  String get payrollLoansStepApproved => 'Approved';
+
+  @override
+  String get payrollLoansStepPaid => 'Paid out';
+
+  @override
+  String get payrollLoansStepWithheld => 'Withheld';
+
+  @override
+  String payrollLoansStepDone(String step) {
+    return '$step, done';
+  }
+
+  @override
+  String payrollLoansStepCurrent(String step) {
+    return '$step, pending';
+  }
+
+  @override
+  String get payrollLoansFiledNote =>
+      'Filed by the bursar · also in Expenses ▸ Approvals';
+
+  @override
+  String payrollLoansApprovedNote(String date, String name) {
+    return 'Approved on $date · $name';
+  }
+
+  @override
+  String get payrollLoansFilter => 'State of advances and loans';
+
+  @override
+  String get payrollLoansColPaid => 'Paid out on';
+
+  @override
+  String payrollLoansFrom(String month) {
+    return 'from $month';
+  }
+
+  @override
+  String payrollLoansWithheld(int done, String amount) {
+    return '$done% · withheld $amount';
+  }
+
+  @override
+  String payrollLoansLeft(String amount) {
+    return '$amount left';
+  }
+
+  @override
+  String payrollLoansOpen(String name) {
+    return '$name\'s schedule';
+  }
+
+  @override
+  String payrollLoansRange(int from, int to, int total) {
+    return '$from–$to of $total';
+  }
+
+  @override
+  String get payrollLoansEmpty => 'No advance or loan';
+
+  @override
+  String get payrollLoansEmptyHint =>
+      'An advance or a loan is requested like an expense: management approves, the cash desk pays out, payroll withholds.';
+
+  @override
+  String get payrollLoansFile => 'File a request';
+
+  @override
+  String get payrollLoansFilterEmpty => 'Nothing in this filter';
+
+  @override
+  String get payrollLoansFilterEmptyOngoing => 'No advance being repaid.';
+
+  @override
+  String get payrollLoansFilterEmptySettled => 'No settled advance.';
+
+  @override
+  String get payrollLoansFilterEmptyRefused => 'No rejected request.';
+
+  @override
+  String payrollLoansFilterEmptySearch(String text) {
+    return 'No staff member matches “$text”.';
+  }
+
+  @override
+  String get payrollLoansRequestAdvance => 'Request a salary advance';
+
+  @override
+  String get payrollLoansRequestLoan => 'Request a staff loan';
+
+  @override
+  String get payrollLoansPickAdvance => 'Salary advance';
+
+  @override
+  String get payrollLoansPickAdvanceHint => 'withheld in one go';
+
+  @override
+  String get payrollLoansPickLoan => 'Loan';
+
+  @override
+  String payrollLoansPickLoanHint(int n) {
+    return 'spread over 2 to $n months';
+  }
+
+  @override
+  String get payrollLoansDesiredMode => 'Preferred payment';
+
+  @override
+  String payrollLoansRefuseEyebrow(String number) {
+    return 'Request $number';
+  }
+
+  @override
+  String payrollLoansRefuseAsk(String name) {
+    return 'Reject $name\'s request?';
+  }
+
+  @override
+  String get payrollLoansDocument => 'Debt acknowledgment';
+
+  @override
+  String get payrollLoansDocumentOffline =>
+      'The debt acknowledgment is printed online.';
+
+  @override
+  String get payrollLoansDocumentUnavailable =>
+      'The debt acknowledgment can be printed once the request is approved.';
+
+  @override
+  String get payrollLoansAgent => 'Beneficiary';
+
+  @override
+  String get payrollLoansAmount => 'Requested amount';
+
+  @override
+  String payrollLoansAmountIn(String symbol) {
+    return 'Requested amount ($symbol)';
   }
 
   @override
@@ -23800,22 +25197,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'The school no longer grants this type of advance: see the payroll configuration.';
 
   @override
-  String get payrollSettingsModelTitle => 'Standard deductions';
-
-  @override
-  String get payrollSettingsModelSubtitle =>
-      'Turn off what your school doesn\'t apply: these deductions disappear from data entry and from the payslip.';
-
-  @override
-  String get payrollSettingsLegalToggle => 'Withhold IPR and CNSS';
-
-  @override
-  String get payrollSettingsAdvancesToggle => 'Grant salary advances';
-
-  @override
-  String get payrollSettingsLoansToggle => 'Grant staff loans';
-
-  @override
   String get payrollVarsSectionEarnings => 'Earnings';
 
   @override
@@ -23907,18 +25288,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payrollDeductionRefusedDismiss => 'Got it';
 
   @override
-  String get payrollDeductionTrimmedShort => 'Deduction cut short';
-
-  @override
   String get payrollAgentTotalsCustom => 'School deductions';
-
-  @override
-  String get payrollKpiSchoolDeductionsDetailCustom =>
-      'Absences · IPR/CNSS · childcare · school';
-
-  @override
-  String get payrollConfirmFixedDeductionsCustom =>
-      'Deductions (absences, IPR/CNSS, PC/E, school)';
 
   @override
   String payrollDeductionForeignNotice(String list) {
@@ -23927,27 +25297,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String payrollDeductionForeignNoticeSubmitted(String list) {
-    return 'Deductions entered in another currency than the payroll: $list. Management returns the payroll first, then the bursar corrects them.';
+    return 'Deductions entered in another currency than the payroll: $list. Management rejects the payment first, then the bursar corrects them.';
   }
 
   @override
   String payrollDeductionRefusedNotice(String list) {
     return 'Deductions taken out of the calculation: $list.';
   }
-
-  @override
-  String payrollConfirmTrimmed(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count deductions will be cut short',
-      one: 'One deduction will be cut short',
-    );
-    return '$_temp0: the gross was not enough.';
-  }
-
-  @override
-  String get payrollDashCustom => 'School deductions';
 
   @override
   String payrollVarsCustomRefused(String amount, String reason) {
@@ -44076,7 +45432,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'What payroll takes out of the till, and the reconciliation of each month.';
 
   @override
-  String get depSalLedger => 'Payroll book';
+  String get depSalLedger => 'Payments';
 
   @override
   String get depSalTabOrders => 'Payment orders';
@@ -44262,17 +45618,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get depSalFooter =>
-      'Amounts come from the payroll book and cannot be changed here: corrections go through returning the payroll, before validation.';
+      'Amounts come from the payroll and cannot be changed here: corrections go through the payroll, before validation.';
 
   @override
   String get depSalEmptyOrders => 'No payment order';
 
   @override
   String get depSalEmptyOrdersHint =>
-      'An order is created when management validates the payroll book in HR · Payroll.';
+      'An order is created when management validates a first payment of the month in HR · Payroll.';
 
   @override
-  String get depSalOpenPayroll => 'Open payroll';
+  String get depSalOpenPayroll => 'Open payments';
 
   @override
   String depSalRegularize(int n) {
@@ -44280,9 +45636,9 @@ class AppLocalizationsEn extends AppLocalizations {
       n,
       locale: localeName,
       other:
-          '$n payments refused by the server: the money is out, they must be settled in the payroll book.',
+          '$n payments refused by the server: the money is out, they must be settled in Payments.',
       one:
-          '1 payment refused by the server: the money is out, it must be settled in the payroll book.',
+          '1 payment refused by the server: the money is out, it must be settled in Payments.',
     );
     return '$_temp0';
   }
@@ -44300,12 +45656,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String depSalOrderFrom(String date, String name) {
-    return 'From the payroll book validated on $date by $name';
+    return 'From the payroll validated on $date by $name';
   }
 
   @override
   String get depSalOrderIndicative =>
-      'The payroll book is not validated yet: indicative amounts, nothing to pay out.';
+      'The payroll is not validated yet: indicative amounts, nothing to pay out.';
 
   @override
   String depSalOrderPaid(String amount) {
@@ -44691,7 +46047,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get depSalRecGap => 'Gap to check in the payroll book';
+  String get depSalRecGap => 'Gap to check in the payroll';
 
   @override
   String get depSalAdvTitle => 'Advances flow';
@@ -47156,6 +48512,1914 @@ class AppLocalizationsEn extends AppLocalizations {
   String msTodoCount(int n) {
     return '$n to handle';
   }
+
+  @override
+  String get payrollPaymentsBlockerActive =>
+      'A submitted or approved payment covers this month: reject, withdraw or close it first.';
+
+  @override
+  String get payrollPaymentsTitle => 'Payments';
+
+  @override
+  String get payrollPaymentsIntro =>
+      'Prepare a salary or arrears payment and have it approved, or declare a payment already made with the owner\'s agreement. Everything that has been paid is here, period by period.';
+
+  @override
+  String get payrollPaymentsEyebrow => 'HR · Payroll';
+
+  @override
+  String get payrollPaymentsAllPeriods => 'All periods';
+
+  @override
+  String get payrollPaymentsPeriod => 'Period';
+
+  @override
+  String get payrollPaymentsNewArrear => 'Create an arrear';
+
+  @override
+  String get payrollPaymentsPayArrears => 'Pay arrears';
+
+  @override
+  String get payrollPaymentsPaySalaries => 'Salary payment';
+
+  @override
+  String get payrollPaymentsTilePaidAll => 'Paid (all periods)';
+
+  @override
+  String payrollPaymentsTilePaidMonth(String month) {
+    return 'Paid · $month';
+  }
+
+  @override
+  String payrollPaymentsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n payments',
+      one: '1 payment',
+      zero: 'no payment',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get payrollPaymentsTileToApprove => 'To approve';
+
+  @override
+  String get payrollPaymentsTileToReview => 'To review';
+
+  @override
+  String get payrollPaymentsTileToPay => 'Approved, to pay';
+
+  @override
+  String get payrollPaymentsTileCash => 'Cash in hand';
+
+  @override
+  String get payrollPaymentsTileCashHint => 'less payments already approved';
+
+  @override
+  String get payrollPaymentsNoneToApprove => 'nothing pending';
+
+  @override
+  String get payrollPaymentsNoneToReview => 'no declaration';
+
+  @override
+  String get payrollPaymentsNoneToPay => 'nothing to pay';
+
+  @override
+  String payrollPaymentsToReviewDetail(String amount) {
+    return 'declarations · $amount';
+  }
+
+  @override
+  String payrollPaymentsFlaggedCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n flagged',
+      one: '1 flagged',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get payrollPaymentsViewPayments => 'Payments';
+
+  @override
+  String get payrollPaymentsViewAgents => 'Received by staff';
+
+  @override
+  String get payrollPaymentsViewLabel => 'View';
+
+  @override
+  String get payrollPaymentsKindLabel => 'Type';
+
+  @override
+  String get payrollPaymentsStatusLabel => 'Status';
+
+  @override
+  String get payrollPaymentsCircuitLabel => 'Route';
+
+  @override
+  String get payrollPaymentsReviewLabel => 'Review';
+
+  @override
+  String get payrollPaymentsAll => 'All';
+
+  @override
+  String get payrollPaymentsKindSalaries => 'Salaries';
+
+  @override
+  String get payrollPaymentsKindArrears => 'Arrears';
+
+  @override
+  String get payrollPaymentsStatusOngoing => 'In progress';
+
+  @override
+  String get payrollPaymentsStatusToPay => 'To pay';
+
+  @override
+  String get payrollPaymentsStatusPaid => 'Paid';
+
+  @override
+  String get payrollPaymentsAllCircuits => 'All routes';
+
+  @override
+  String get payrollPaymentsCircuitValidation => 'Approval';
+
+  @override
+  String get payrollPaymentsCircuitDeclaration => 'Declaration';
+
+  @override
+  String get payrollPaymentsAllReviews => 'All';
+
+  @override
+  String get payrollPaymentsReviewConform => 'Reviewed';
+
+  @override
+  String get payrollPaymentsReviewFlagged => 'Flagged';
+
+  @override
+  String get payrollPaymentsSearch => 'Ref., staff, month…';
+
+  @override
+  String get payrollPaymentsSearchAgent => 'Search for a staff member';
+
+  @override
+  String get payrollPaymentsColPayment => 'Payment';
+
+  @override
+  String get payrollPaymentsColDate => 'Date';
+
+  @override
+  String get payrollPaymentsColAgents => 'Staff';
+
+  @override
+  String get payrollPaymentsColAmount => 'Amount';
+
+  @override
+  String get payrollPaymentsColStatus => 'Status';
+
+  @override
+  String get payrollPaymentsColAgent => 'Staff member';
+
+  @override
+  String get payrollPaymentsColTotal => 'Total received';
+
+  @override
+  String get payrollPaymentsColDisbursements => 'Payouts';
+
+  @override
+  String payrollPaymentsRowSalaries(String month) {
+    return 'Salaries · $month';
+  }
+
+  @override
+  String payrollPaymentsTranche(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Instalment $n',
+      two: '2nd instalment',
+      one: '1st instalment',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get payrollPaymentsNumberPending => 'number pending';
+
+  @override
+  String get payrollPaymentsNoNumber => 'no number';
+
+  @override
+  String payrollPaymentsSharePart(int n) {
+    return '$n%';
+  }
+
+  @override
+  String payrollPaymentsAgentsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n staff members',
+      one: '1 staff member',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payrollPaymentsAgentsPaid(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n staff members paid',
+      one: '1 staff member paid',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payrollPaymentsReceivedTotals(String salaries, String arrears) {
+    return 'salaries $salaries · arrears $arrears';
+  }
+
+  @override
+  String payrollPaymentsTotal(String amount) {
+    return 'total $amount';
+  }
+
+  @override
+  String payrollPaymentsOpen(String label) {
+    return 'Open $label';
+  }
+
+  @override
+  String get payrollPaymentsStateDraft => 'Draft';
+
+  @override
+  String get payrollPaymentsStateSubmitted => 'To approve';
+
+  @override
+  String get payrollPaymentsStateApproved => 'To pay';
+
+  @override
+  String get payrollPaymentsStateApprovedLong => 'Approved · to pay';
+
+  @override
+  String get payrollPaymentsStatePaid => 'Paid';
+
+  @override
+  String get payrollPaymentsStateClosed => 'Closed';
+
+  @override
+  String get payrollPaymentsStateRejected => 'Rejected';
+
+  @override
+  String get payrollPaymentsStateCancelled => 'Declaration cancelled';
+
+  @override
+  String get payrollPaymentsStateUnknown => 'Unknown status';
+
+  @override
+  String get payrollPaymentsStateToReview => 'To review';
+
+  @override
+  String get payrollPaymentsStateConform => 'Reviewed';
+
+  @override
+  String get payrollPaymentsStateFlagged => 'Flagged';
+
+  @override
+  String get payrollPaymentsStateSending => 'Sending';
+
+  @override
+  String get payrollPaymentsStateSendFailed => 'Refused by the server';
+
+  @override
+  String get payrollPaymentsEmptyTitle => 'No payment';
+
+  @override
+  String get payrollPaymentsEmptyFiltered =>
+      'Change the filters or create a payment.';
+
+  @override
+  String payrollPaymentsEmptyMonth(String month) {
+    return 'Nothing for $month with these filters.';
+  }
+
+  @override
+  String get payrollPaymentsEmptyFirst =>
+      'The first salary payment will appear here.';
+
+  @override
+  String get payrollPaymentsEmptyAgents => 'Nobody has been paid';
+
+  @override
+  String get payrollPaymentsEmptyAgentsHint =>
+      'No staff member matches for this period.';
+
+  @override
+  String get payrollPaymentsNoStaffTitle => 'No staff member';
+
+  @override
+  String get payrollPaymentsNoStaffHint =>
+      'The staff register is empty: add staff members first.';
+
+  @override
+  String get payrollPaymentsOpenStaffFile => 'Open the staff register';
+
+  @override
+  String get payrollPaymentsClearFilters => 'Clear filters';
+
+  @override
+  String get payrollPaymentsLoading => 'Loading payments';
+
+  @override
+  String get payrollPaymentsOffline =>
+      'Offline: you can prepare, submit and pay out. Approving, reviewing and closing need the network.';
+
+  @override
+  String get payrollPaymentsNeedsNetwork => 'Needs the network';
+
+  @override
+  String get payrollPaymentsBusy => 'An action is waiting for the server';
+
+  @override
+  String payrollPaymentsMonthTools(String month) {
+    return '$month: documents and reopening';
+  }
+
+  @override
+  String get payrollPaymentsMonthLocked => 'Calculation locked';
+
+  @override
+  String get payrollPaymentsMonthOpen =>
+      'Calculation not locked: the first approved payment locks it.';
+
+  @override
+  String get payrollPaymentsReopen => 'Reopen the month';
+
+  @override
+  String get payrollPaymentsReopened => 'Reopening sent to the server';
+
+  @override
+  String get payrollPaymentsSendPayslips => 'Send payslips';
+
+  @override
+  String get payrollPaymentsSendHint =>
+      'WhatsApp opens on the staff member with the message written: you only have to send it.';
+
+  @override
+  String payrollPaymentsSendProgress(int opened, int total) {
+    return '$opened of $total already opened in WhatsApp';
+  }
+
+  @override
+  String get payrollPaymentsSendFailed =>
+      'WhatsApp could not be opened on this device.';
+
+  @override
+  String get payrollPaymentsPayslips => 'All payslips';
+
+  @override
+  String get payrollPaymentsOrphanTitle => 'Payouts to regularise';
+
+  @override
+  String get payrollPaymentsOrphanHint =>
+      'The money went out, but the server did not record these payouts. Attach them to a payment in force, or remove them if no money went out.';
+
+  @override
+  String payrollPaymentsOrphanRow(String name, String amount, String origin) {
+    return '$name · $amount · $origin';
+  }
+
+  @override
+  String get payrollPaymentsReattach => 'Attach';
+
+  @override
+  String get payrollPaymentsReattachTitle => 'Attach to a payment';
+
+  @override
+  String get payrollPaymentsReattachNone =>
+      'No payment in force pays this staff member in this currency.';
+
+  @override
+  String get payrollPaymentsReattached => 'Payout attached';
+
+  @override
+  String get payrollPaymentsRemove => 'Remove';
+
+  @override
+  String get payrollPaymentsRemoveTitle => 'Remove this payout';
+
+  @override
+  String get payrollPaymentsRemoveHint => 'Only if the money did not go out.';
+
+  @override
+  String get payrollPaymentsRemoved => 'Payout removed';
+
+  @override
+  String get payrollPaymentsBack => 'Back to payments';
+
+  @override
+  String payrollPaymentsPreparedOn(String date) {
+    return 'prepared on $date';
+  }
+
+  @override
+  String payrollPaymentsDeclaredOn(String date) {
+    return 'declared on $date';
+  }
+
+  @override
+  String payrollPaymentsPaidOn(String date) {
+    return 'paid on $date';
+  }
+
+  @override
+  String payrollPaymentsByName(String text, String name) {
+    return '$text by $name';
+  }
+
+  @override
+  String get payrollPaymentsTileAgents => 'Staff';
+
+  @override
+  String get payrollPaymentsTileDue => 'Due';
+
+  @override
+  String get payrollPaymentsTileDueHint => 'before this payment';
+
+  @override
+  String get payrollPaymentsTileToPayOne => 'To pay';
+
+  @override
+  String get payrollPaymentsTilePaidOne => 'Paid';
+
+  @override
+  String get payrollPaymentsTilePart => 'share paid';
+
+  @override
+  String payrollPaymentsTilePartRounded(int n, String step) {
+    return '$n% · rounded to $step';
+  }
+
+  @override
+  String payrollPaymentsTileProgress(String paid, int n) {
+    return '$paid of $n';
+  }
+
+  @override
+  String get payrollPaymentsTileLeft => 'Becomes arrears';
+
+  @override
+  String get payrollPaymentsTileLeftHint => 'share not paid';
+
+  @override
+  String get payrollPaymentsNoneLeft => 'none';
+
+  @override
+  String get payrollPaymentsNotFoundTitle => 'Payment not found';
+
+  @override
+  String get payrollPaymentsNotFoundHint =>
+      'It was deleted, or has not reached this tablet yet.';
+
+  @override
+  String get payrollPaymentsCardDraft =>
+      'Draft — to be submitted to management';
+
+  @override
+  String get payrollPaymentsCardDraftHint =>
+      'Nothing is reserved until the payment is submitted.';
+
+  @override
+  String get payrollPaymentsCardSubmitted => 'Waiting for approval';
+
+  @override
+  String payrollPaymentsPreparedBy(String name) {
+    return 'Prepared by $name';
+  }
+
+  @override
+  String get payrollPaymentsCardApproved =>
+      'Approved — payouts can be recorded';
+
+  @override
+  String payrollPaymentsCardApprovedHint(String paid, int n) {
+    return '$paid of $n staff members paid.';
+  }
+
+  @override
+  String get payrollPaymentsCardRejected => 'Rejected by management';
+
+  @override
+  String payrollPaymentsReason(String reason) {
+    return 'Reason: “$reason”';
+  }
+
+  @override
+  String get payrollPaymentsCardPaid => 'All payouts are recorded';
+
+  @override
+  String get payrollPaymentsCardClosed => 'Closed before the end';
+
+  @override
+  String get payrollPaymentsSelfApproved =>
+      'Prepared and approved by the same person';
+
+  @override
+  String get payrollPaymentsStepPrepared => 'Prepared';
+
+  @override
+  String get payrollPaymentsStepSubmitted => 'Submitted';
+
+  @override
+  String get payrollPaymentsStepApproved => 'Approved';
+
+  @override
+  String get payrollPaymentsStepRejected => 'Rejected';
+
+  @override
+  String get payrollPaymentsStepPaid => 'Paid';
+
+  @override
+  String get payrollPaymentsWaitsManagement => 'Waiting for management';
+
+  @override
+  String get payrollPaymentsWaitsReview => 'Waiting for review';
+
+  @override
+  String get payrollPaymentsActionDelete => 'Delete';
+
+  @override
+  String get payrollPaymentsActionEdit => 'Edit';
+
+  @override
+  String get payrollPaymentsActionSubmit => 'Submit';
+
+  @override
+  String get payrollPaymentsActionWithdraw => 'Withdraw';
+
+  @override
+  String get payrollPaymentsActionReject => 'Reject';
+
+  @override
+  String get payrollPaymentsActionApprove => 'Approve';
+
+  @override
+  String get payrollPaymentsActionCorrect => 'Correct';
+
+  @override
+  String get payrollPaymentsActionPay => 'Record the payouts';
+
+  @override
+  String get payrollPaymentsActionClose => 'Close';
+
+  @override
+  String get payrollPaymentsActionConform => 'Compliant';
+
+  @override
+  String get payrollPaymentsActionFlag => 'Flag';
+
+  @override
+  String get payrollPaymentsActionFlagEdit => 'Edit the flag';
+
+  @override
+  String get payrollPaymentsActionCancelDeclaration => 'Cancel the declaration';
+
+  @override
+  String get payrollPaymentsActionSheet => 'Signature sheet';
+
+  @override
+  String get payrollPaymentsDeclReady =>
+      'Declared with the owner\'s agreement — ready to pay';
+
+  @override
+  String get payrollPaymentsDeclReadyHint =>
+      'The agreement counts as approval: payouts can be recorded.';
+
+  @override
+  String get payrollPaymentsDeclToReview =>
+      'Declared and paid — to be reviewed by management';
+
+  @override
+  String payrollPaymentsDeclPaidBy(String name) {
+    return 'Paid by $name with the owner\'s agreement.';
+  }
+
+  @override
+  String get payrollPaymentsDeclConform => 'Declaration reviewed: compliant';
+
+  @override
+  String get payrollPaymentsDeclFlagged => 'Declaration flagged by management';
+
+  @override
+  String get payrollPaymentsDeclCancelled => 'Declaration cancelled';
+
+  @override
+  String get payrollPaymentsDeclCancelledPaid =>
+      'Declaration cancelled — the payouts were removed';
+
+  @override
+  String get payrollPaymentsDeclBadge => 'Declaration route';
+
+  @override
+  String get payrollPaymentsDeclStepAgreement => 'Owner\'s agreement';
+
+  @override
+  String get payrollPaymentsDeclByEconome => 'by the bursar, when paying';
+
+  @override
+  String get payrollPaymentsDeclByManagement => 'by management';
+
+  @override
+  String payrollPaymentsDeclMethod(String method) {
+    return 'Owner\'s agreement: $method';
+  }
+
+  @override
+  String get payrollPaymentsNoProof => 'No proof attached';
+
+  @override
+  String get payrollPaymentsProofs => 'Proofs';
+
+  @override
+  String get payrollPaymentsProofAdd => 'Add';
+
+  @override
+  String get payrollPaymentsProofAddTitle => 'Add a proof';
+
+  @override
+  String get payrollPaymentsProofAdded => 'Proof added';
+
+  @override
+  String payrollPaymentsProofOpen(int n) {
+    return 'Open proof $n';
+  }
+
+  @override
+  String get payrollPaymentsProofFailed =>
+      'Proof unavailable: try again with the network.';
+
+  @override
+  String get payrollPaymentsProofRefused => 'Refused';
+
+  @override
+  String payrollPaymentsNote(String note) {
+    return 'Bursar\'s note: $note';
+  }
+
+  @override
+  String get payrollPaymentsCashTitle => 'Cash in hand';
+
+  @override
+  String get payrollPaymentsCashHint =>
+      'What this payment needs from the cash register';
+
+  @override
+  String get payrollPaymentsCashCovers => 'The funds cover this payment';
+
+  @override
+  String payrollPaymentsCashShort(String amount) {
+    return '$amount short in cash';
+  }
+
+  @override
+  String get payrollPaymentsCashShortHint =>
+      'Check the cash register before paying. The payment is not blocked.';
+
+  @override
+  String get payrollPaymentsCashUnknown =>
+      'Cash balance not read: it needs the network, Treasury access and an open register in this currency.';
+
+  @override
+  String payrollPaymentsCashNeeds(String need, String available) {
+    return '$need in cash · $available available after payments already approved';
+  }
+
+  @override
+  String payrollPaymentsCashBalance(String balance, String after) {
+    return 'Balance $balance · after: $after';
+  }
+
+  @override
+  String get payrollPaymentsColDue => 'Due';
+
+  @override
+  String get payrollPaymentsColToPay => 'To pay';
+
+  @override
+  String get payrollPaymentsColReceived => 'Received';
+
+  @override
+  String get payrollPaymentsColShare => 'Share';
+
+  @override
+  String get payrollPaymentsColLeft => 'Left';
+
+  @override
+  String get payrollPaymentsColMode => 'Method';
+
+  @override
+  String get payrollPaymentsSettled => 'Settled';
+
+  @override
+  String get payrollPaymentsAdjusted => 'adjusted by hand';
+
+  @override
+  String payrollPaymentsLineTotal(String agents) {
+    return 'Total · $agents';
+  }
+
+  @override
+  String payrollPaymentsLineTotals(String due, String amount, String left) {
+    return 'due $due · to pay $amount · left $left';
+  }
+
+  @override
+  String payrollPaymentsLineTotalsPaid(String due, String amount, String left) {
+    return 'due $due · received $amount · left $left';
+  }
+
+  @override
+  String payrollPaymentsCardDue(String mode, String due) {
+    return '$mode · due $due';
+  }
+
+  @override
+  String payrollPaymentsCardLeft(String left) {
+    return '$left left';
+  }
+
+  @override
+  String get payrollPaymentsLinePaid => 'paid';
+
+  @override
+  String payrollPaymentsMonthsCovered(String months) {
+    return '$months';
+  }
+
+  @override
+  String payrollPaymentsManualItem(String month) {
+    return 'arrear $month';
+  }
+
+  @override
+  String get payrollPaymentsRuleNotApplicable =>
+      'The payment\'s status has changed: this action is no longer possible.';
+
+  @override
+  String get payrollPaymentsRuleForbidden =>
+      'Your account is not allowed to do this.';
+
+  @override
+  String get payrollPaymentsRuleBusy =>
+      'An action is still waiting for the server.';
+
+  @override
+  String get payrollPaymentsRuleOffline => 'This action needs the network.';
+
+  @override
+  String get payrollPaymentsRuleEmpty =>
+      'No staff member to pay, or a total of 0.';
+
+  @override
+  String get payrollPaymentsRuleInvalid => 'Please check what you entered.';
+
+  @override
+  String get payrollPaymentsRuleStale =>
+      'The amounts due have changed: review the payment.';
+
+  @override
+  String get payrollPaymentsRuleExceeds =>
+      'Already paid or reserved by another payment.';
+
+  @override
+  String payrollPaymentsRuleExceedsNames(String names) {
+    return 'Already paid or reserved elsewhere: $names.';
+  }
+
+  @override
+  String get payrollPaymentsRuleAttendance =>
+      'Attendance for this month is not closed.';
+
+  @override
+  String get payrollPaymentsRulePrevious =>
+      'An earlier month is still waiting for management.';
+
+  @override
+  String get payrollPaymentsRuleLater =>
+      'A later month is already committed: use an arrear created by hand.';
+
+  @override
+  String get payrollPaymentsRuleReason =>
+      'The reason must be 4 to 500 characters long.';
+
+  @override
+  String get payrollPaymentsRuleFlagReason => 'Pick a reason from the list.';
+
+  @override
+  String get payrollPaymentsRuleDeclarationOff =>
+      'The school has not enabled declarations.';
+
+  @override
+  String get payrollPaymentsRuleDeclarationLimit =>
+      'The limit for declarations not yet reviewed is exceeded.';
+
+  @override
+  String get payrollPaymentsRuleProofRequired => 'The school requires a proof.';
+
+  @override
+  String get payrollPaymentsRuleTooManyProofs =>
+      'Five proofs at most per payment.';
+
+  @override
+  String get payrollPaymentsRuleProofUnsupported =>
+      'A proof is a JPEG or PNG photo, or a PDF.';
+
+  @override
+  String get payrollPaymentsRuleProofTooLarge =>
+      'A proof weighs 10 MB at most.';
+
+  @override
+  String get payrollPaymentsRuleApprovalMethod =>
+      'Say how the agreement was given.';
+
+  @override
+  String get payrollPaymentsRuleNotValidated =>
+      'This month\'s calculation is not locked on this tablet yet.';
+
+  @override
+  String get payrollPaymentsRuleSignature =>
+      'Have the staff member sign before recording.';
+
+  @override
+  String get payrollPaymentsRuleMobile => 'Operator and full number required.';
+
+  @override
+  String get payrollPaymentsRuleBank => 'Bank required.';
+
+  @override
+  String get payrollPaymentsRuleReference =>
+      'The reference is at least 6 characters long.';
+
+  @override
+  String get payrollPaymentsRuleBalance =>
+      'This payout exceeds what is left to pay.';
+
+  @override
+  String get payrollPaymentsRuleRefusedMoney =>
+      'Money already handed over must first be regularised on this payment.';
+
+  @override
+  String get payrollPaymentsRuleArrearInUse =>
+      'A payment pays or reserves this arrear.';
+
+  @override
+  String get payrollPaymentsRuleSettings =>
+      'The settings were changed elsewhere: read them again.';
+
+  @override
+  String get payrollPaymentsCodeNotPayable =>
+      'The payment was no longer in force.';
+
+  @override
+  String get payrollPaymentsCodeNotOnPayment =>
+      'This staff member is not on the payment.';
+
+  @override
+  String get payrollPaymentsCodeReopened =>
+      'The month has been reopened since.';
+
+  @override
+  String get payrollPaymentsCodeIncomplete =>
+      'The payout\'s proof is incomplete.';
+
+  @override
+  String get payrollPaymentsCodeCircuit =>
+      'The school requires an approved payment: this payout has none.';
+
+  @override
+  String get payrollPaymentsCodeParent =>
+      'The payment it depends on was refused.';
+
+  @override
+  String get payrollPaymentsCodeProofLocked =>
+      'Declaration already reviewed: no new proof.';
+
+  @override
+  String get payrollPaymentsCodeCurrency =>
+      'A deduction is in another currency than the line.';
+
+  @override
+  String get payrollPaymentsCodeConflict =>
+      'The server already knows this payment with different contents: report it to ETEELO.';
+
+  @override
+  String get payrollPaymentsCodeArrear =>
+      'Nature, period or amount outside the school\'s settings.';
+
+  @override
+  String get payrollPaymentsCodeWaiting =>
+      'An earlier send has not arrived yet.';
+
+  @override
+  String payrollPaymentsCodeUnknown(String code) {
+    return 'Refused by the server ($code).';
+  }
+
+  @override
+  String get payrollPaymentsFailed =>
+      'Writing to the tablet failed. Try again.';
+
+  @override
+  String get payrollPaymentsSendingNotice =>
+      'Sent, waiting for the reply: the status will change once the server agrees.';
+
+  @override
+  String get payrollPaymentsDoneSubmitted => 'Submitted to management';
+
+  @override
+  String get payrollPaymentsDoneDeleted => 'Payment deleted';
+
+  @override
+  String get payrollPaymentsDoneWithdrawn => 'Payment taken back as a draft';
+
+  @override
+  String get payrollPaymentsDoneApproved => 'Payment approved · to be paid out';
+
+  @override
+  String get payrollPaymentsDoneRejected => 'Payment rejected';
+
+  @override
+  String get payrollPaymentsDoneClosed =>
+      'Payment closed · what is left becomes available again';
+
+  @override
+  String get payrollPaymentsDoneConform => 'Payment reviewed: compliant';
+
+  @override
+  String get payrollPaymentsDoneFlagged => 'Payment flagged';
+
+  @override
+  String get payrollPaymentsDoneCancelled =>
+      'Declaration cancelled · amounts due again';
+
+  @override
+  String get payrollPaymentsDoneCorrected =>
+      'Payment back to draft: correct it, then submit it';
+
+  @override
+  String get payrollPaymentsRejectTitle => 'Reject the payment';
+
+  @override
+  String get payrollPaymentsRejectReason => 'Reason for rejecting';
+
+  @override
+  String get payrollPaymentsRejectHint =>
+      'E.g. not enough funds, amounts to review…';
+
+  @override
+  String get payrollPaymentsCloseTitle => 'Close the payment';
+
+  @override
+  String payrollPaymentsCloseBody(String left) {
+    return '$left will not be paid by this payment: it becomes available for another one.';
+  }
+
+  @override
+  String get payrollPaymentsCloseReason => 'Reason for closing';
+
+  @override
+  String get payrollPaymentsCloseHint =>
+      'E.g. staff member absent, empty till…';
+
+  @override
+  String get payrollPaymentsDeleteTitle => 'Delete this payment?';
+
+  @override
+  String get payrollPaymentsDeleteBody =>
+      'Nothing has been paid. Its number will not be reused.';
+
+  @override
+  String get payrollPaymentsKeep => 'Keep';
+
+  @override
+  String get payrollPaymentsCancel => 'Cancel';
+
+  @override
+  String get payrollPaymentsClose => 'Close';
+
+  @override
+  String get payrollPaymentsFlagTitle => 'Flag the payment';
+
+  @override
+  String get payrollPaymentsFlagBody =>
+      'The declaration stays recorded. The bursar sees the reason and can cancel it if it is wrong.';
+
+  @override
+  String get payrollPaymentsFlagNote => 'Details (optional)';
+
+  @override
+  String get payrollPaymentsFlagNoteHint => 'E.g. 3 staff members did not sign';
+
+  @override
+  String get payrollPaymentsFlagNoReason =>
+      'The school has set no reason: add one in HR · Payroll ▸ Settings.';
+
+  @override
+  String payrollPaymentsCancelEffectPaid(String amount) {
+    return '$amount of payouts removed from the pay records';
+  }
+
+  @override
+  String get payrollPaymentsCancelEffectNone => 'Nothing had been paid';
+
+  @override
+  String get payrollPaymentsCancelEffectCash =>
+      'The till is credited back only if no closing has already counted the outflow';
+
+  @override
+  String get payrollPaymentsCancelEffectDue =>
+      'The amounts become due to staff again';
+
+  @override
+  String get payrollPaymentsCancelEffectLocked =>
+      'The month\'s calculation stays locked';
+
+  @override
+  String get payrollPaymentsPayEyebrow => 'Record the payouts';
+
+  @override
+  String payrollPaymentsPayTitle(String amount, String agents) {
+    return '$amount to pay · $agents';
+  }
+
+  @override
+  String payrollPaymentsPayProgress(String paid, int n) {
+    return '$paid of $n staff members paid';
+  }
+
+  @override
+  String get payrollPaymentsPayCashShort =>
+      'The available funds do not cover everything: check the till before paying.';
+
+  @override
+  String get payrollPaymentsPayCashHelp =>
+      'Tick each staff member once they have signed the signature sheet.';
+
+  @override
+  String get payrollPaymentsPayRefHelp =>
+      'Tick the staff members paid, then give the transaction reference: one for all, or one each.';
+
+  @override
+  String get payrollPaymentsPayAllSigned => 'All have signed';
+
+  @override
+  String get payrollPaymentsPayAllPaid => 'All are paid';
+
+  @override
+  String get payrollPaymentsPaySigned => 'Signed';
+
+  @override
+  String get payrollPaymentsPayDone => 'Paid';
+
+  @override
+  String get payrollPaymentsPayCommonRef => 'Shared reference';
+
+  @override
+  String get payrollPaymentsPayPerAgent => 'One reference each';
+
+  @override
+  String get payrollPaymentsPayReference => 'Reference';
+
+  @override
+  String get payrollPaymentsPayMissing => 'Details to complete';
+
+  @override
+  String payrollPaymentsPayEditMode(String name) {
+    return 'Change $name\'s method';
+  }
+
+  @override
+  String get payrollPaymentsPayEditDone => 'Done';
+
+  @override
+  String payrollPaymentsPayModeCount(String mode, int n) {
+    return '$mode · $n';
+  }
+
+  @override
+  String payrollPaymentsPayConfirm(String agents, String amount) {
+    return 'Pay $agents · $amount';
+  }
+
+  @override
+  String get payrollPaymentsPayConfirmNone => 'Tick the staff members paid';
+
+  @override
+  String payrollPaymentsPayStamp(String amount) {
+    return 'Paid · $amount';
+  }
+
+  @override
+  String payrollPaymentsPayPartial(String done, int n, String names) {
+    return '$done of $n payouts recorded. Not recorded: $names.';
+  }
+
+  @override
+  String payrollPaymentsPaySaved(String agents, String amount) {
+    return 'Payouts recorded · $agents · $amount';
+  }
+
+  @override
+  String payrollPaymentsPayLeftRow(String left) {
+    return '$left to pay';
+  }
+
+  @override
+  String get payrollPaymentsReceivedAll => 'Received · all periods';
+
+  @override
+  String payrollPaymentsReceivedMonth(String month) {
+    return 'Received in $month';
+  }
+
+  @override
+  String get payrollPaymentsAgentShare => 'of the amount due';
+
+  @override
+  String get payrollPaymentsAgentDue => 'Was due';
+
+  @override
+  String get payrollPaymentsAgentReceived => 'Received';
+
+  @override
+  String get payrollPaymentsAgentLeft => 'Becomes arrears';
+
+  @override
+  String get payrollPaymentsTabPayment => 'This payment';
+
+  @override
+  String get payrollPaymentsTabPaymentShort => 'Payment';
+
+  @override
+  String get payrollPaymentsTabCalc => 'Calculation';
+
+  @override
+  String payrollPaymentsTabCalcNet(String amount) {
+    return 'net $amount';
+  }
+
+  @override
+  String get payrollPaymentsTabPayslip => 'Payslip';
+
+  @override
+  String get payrollPaymentsTabPayslipShort => 'Payslip';
+
+  @override
+  String get payrollPaymentsTabTracking => 'Tracking';
+
+  @override
+  String get payrollPaymentsAgentAmountTitle => 'This payment\'s amount';
+
+  @override
+  String get payrollPaymentsAgentLeftRow => 'Left → becomes arrears';
+
+  @override
+  String get payrollPaymentsAgentToPayRow => 'Still to pay';
+
+  @override
+  String get payrollPaymentsAgentPayouts => 'Payout';
+
+  @override
+  String get payrollPaymentsAgentNoPayout =>
+      'Nothing has been paid to this staff member yet.';
+
+  @override
+  String get payrollPaymentsAgentSigned => 'signed';
+
+  @override
+  String get payrollPaymentsAgentAfterClosing => 'after the payment was closed';
+
+  @override
+  String get payrollPaymentsAgentPending => 'waiting to be sent';
+
+  @override
+  String get payrollPaymentsAgentCancelPayout => 'Cancel this payout';
+
+  @override
+  String get payrollPaymentsAgentCancelHint =>
+      'If the money came back. The amount becomes due to the staff member again.';
+
+  @override
+  String get payrollPaymentsPayoutCancelled => 'Payout cancelled';
+
+  @override
+  String payrollPaymentsAgentSituation(String month) {
+    return '$month after this payment';
+  }
+
+  @override
+  String get payrollPaymentsAgentPaidBefore => 'Paid outside this payment';
+
+  @override
+  String get payrollPaymentsAgentThisPayment => 'This payment';
+
+  @override
+  String get payrollPaymentsAgentStillDue => 'Still due';
+
+  @override
+  String payrollPaymentsAgentMonthNet(String amount) {
+    return 'Month\'s net $amount';
+  }
+
+  @override
+  String get payrollPaymentsAgentItems => 'Months covered';
+
+  @override
+  String get payrollPaymentsAgentNoCalc =>
+      'This month\'s calculation is not on the tablet.';
+
+  @override
+  String get payrollPaymentsAgentOpenRecord => 'Open the record';
+
+  @override
+  String payrollPaymentsAgentPosition(String index, int n) {
+    return '$index / $n';
+  }
+
+  @override
+  String get payrollPaymentsAgentPrevious => 'Previous staff member';
+
+  @override
+  String get payrollPaymentsAgentNext => 'Next staff member';
+
+  @override
+  String get payrollPaymentsCompareTitle => 'The amounts have changed';
+
+  @override
+  String get payrollPaymentsCompareBody =>
+      'The server does not find the same amounts as this tablet. Nothing was sent: the payment is back to draft.';
+
+  @override
+  String get payrollPaymentsCompareTablet => 'This tablet';
+
+  @override
+  String get payrollPaymentsCompareServer => 'The server';
+
+  @override
+  String get payrollPaymentsCompareNoLines =>
+      'The month\'s calculation was changed elsewhere. Synchronise, then review the payment.';
+
+  @override
+  String get payrollPaymentsCompareAction => 'Synchronise and review';
+
+  @override
+  String get payrollPaymentsCompareOpen => 'Compare';
+
+  @override
+  String payrollPaymentsRefusedTitle(String reason) {
+    return 'Refused by the server: $reason';
+  }
+
+  @override
+  String get payrollPaymentsPdfOffline => 'The document needs the network.';
+
+  @override
+  String get payrollPaymentsPdfBusy =>
+      'The server is already preparing a long document: try again shortly.';
+
+  @override
+  String get payrollPaymentsPdfFailed => 'The document could not be prepared.';
+
+  @override
+  String get payrollPaymentsPdfNotPayable =>
+      'This payment has nothing left to pay: no signature sheet.';
+
+  @override
+  String get payrollPaymentsPdfNoCash =>
+      'No staff member paid in cash is left to pay.';
+
+  @override
+  String get payrollPaymentsReasonField => 'Reason';
+
+  @override
+  String get payrollPaymentsReopenHint => 'E.g. an absence to correct';
+
+  @override
+  String get payrollPaymentsReopenBody =>
+      'The month becomes a draft again: its amounts may change. The reopening is sent as soon as the network is available.';
+
+  @override
+  String payrollPaymentsRange(String from, String to, String total) {
+    return '$from–$to of $total payments';
+  }
+
+  @override
+  String payrollWizardStep(String i, int n, String step) {
+    return 'Step $i of $n · $step';
+  }
+
+  @override
+  String get payrollWizardBack => 'Previous step';
+
+  @override
+  String get payrollWizardLeaveTitle => 'Discard this payment?';
+
+  @override
+  String get payrollWizardLeaveArrearTitle => 'Discard this arrear?';
+
+  @override
+  String get payrollWizardLeaveBody =>
+      'The choices made in this assistant will be lost. Nothing has been saved yet.';
+
+  @override
+  String get payrollWizardStay => 'Continue';
+
+  @override
+  String get payrollWizardLeave => 'Discard';
+
+  @override
+  String get payrollWizardSalariesTitle => 'New salary payment';
+
+  @override
+  String get payrollWizardSalariesIntro =>
+      'Choose the month and the staff: ETEELO works out what each person is owed (attendance, absences, deductions, loans). You then decide how much to pay.';
+
+  @override
+  String get payrollWizardStepPeriod => 'Period & staff';
+
+  @override
+  String get payrollWizardStepPeriodShort => 'Period';
+
+  @override
+  String get payrollWizardStepCalc => 'Calculation';
+
+  @override
+  String get payrollWizardStepAmounts => 'Amounts to pay';
+
+  @override
+  String get payrollWizardStepAmountsShort => 'Amounts';
+
+  @override
+  String get payrollWizardStepSend => 'Cash & sending';
+
+  @override
+  String get payrollWizardStepSendShort => 'Sending';
+
+  @override
+  String get payrollWizardTileNet => 'Net due';
+
+  @override
+  String get payrollWizardTileAll => 'all staff to pay';
+
+  @override
+  String get payrollWizardTileSelection => 'selection';
+
+  @override
+  String get payrollWizardTileFull => 'full amount due';
+
+  @override
+  String payrollWizardTileShare(int n) {
+    return '$n% of the amount due';
+  }
+
+  @override
+  String get payrollWizardTileUnpaid => 'left unpaid';
+
+  @override
+  String get payrollWizardTileNone => 'none';
+
+  @override
+  String payrollWizardFoot(String agents, String amount) {
+    return '$agents · $amount to pay';
+  }
+
+  @override
+  String payrollWizardFootCash(String amount) {
+    return 'cash in hand after: $amount';
+  }
+
+  @override
+  String get payrollWizardMonthTitle => 'Salary month';
+
+  @override
+  String get payrollWizardMonthHint =>
+      'Amounts are worked out from this month\'s attendance and pay scale';
+
+  @override
+  String get payrollWizardMonthToPay => 'To pay';
+
+  @override
+  String get payrollWizardMonthPartial => 'Partial';
+
+  @override
+  String get payrollWizardMonthPaid => 'Paid';
+
+  @override
+  String get payrollWizardMonthDue => 'still due';
+
+  @override
+  String get payrollWizardMonthDone => 'paid';
+
+  @override
+  String get payrollWizardMonthNone =>
+      'No month to pay: no staff member has a contract over the last months.';
+
+  @override
+  String get payrollWizardMonthAttendance =>
+      'This month\'s attendance is not closed: close it in HR · Attendance before paying.';
+
+  @override
+  String get payrollWizardCurrency => 'Payment currency';
+
+  @override
+  String get payrollWizardCurrencyHint => 'A payment has a single currency.';
+
+  @override
+  String get payrollWizardAgentsTitle => 'Staff concerned';
+
+  @override
+  String get payrollWizardAgentsHint =>
+      'Everyone still owed a salary this month, or only some of them';
+
+  @override
+  String get payrollWizardAgentsAll => 'All staff';
+
+  @override
+  String get payrollWizardAgentsSome => 'A selection';
+
+  @override
+  String get payrollWizardCheckAll => 'Select all';
+
+  @override
+  String payrollWizardSelected(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n selected',
+      one: '1 selected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payrollWizardAlready(String amount) {
+    return 'already $amount';
+  }
+
+  @override
+  String payrollWizardCalcIntro(String month) {
+    return 'Net worked out for $month: base salary and overtime, less unjustified absences (attendance), child support, IPR, CNSS and loan instalments.';
+  }
+
+  @override
+  String get payrollWizardCalcEdit =>
+      'The pencil edits a staff member\'s variable items.';
+
+  @override
+  String get payrollWizardCalcLocked => 'This month\'s calculation is locked.';
+
+  @override
+  String get payrollWizardColGross => 'Gross';
+
+  @override
+  String get payrollWizardColAbsences => 'Absences';
+
+  @override
+  String get payrollWizardColDeductions => 'Deductions';
+
+  @override
+  String get payrollWizardColLoans => 'Loans';
+
+  @override
+  String get payrollWizardColAlready => 'Already paid';
+
+  @override
+  String payrollWizardVariables(String name) {
+    return 'Variable items for $name';
+  }
+
+  @override
+  String payrollWizardDetail(String name) {
+    return 'View the calculation for $name';
+  }
+
+  @override
+  String get payrollWizardVariablesSaved => 'Variable items saved';
+
+  @override
+  String get payrollWizardShareTitle => 'Share to pay';
+
+  @override
+  String get payrollWizardShareHint =>
+      'Applied to all staff; you can then adjust the amount or % for one person';
+
+  @override
+  String get payrollWizardShareFull => 'Full · 100%';
+
+  @override
+  String get payrollWizardRounding => 'Rounding (down)';
+
+  @override
+  String get payrollWizardRoundingNone => 'To the cent';
+
+  @override
+  String get payrollWizardShareNote =>
+      'Cents and the unpaid share become an arrear: nothing is lost for the staff member.';
+
+  @override
+  String payrollWizardRevert(int n) {
+    return 'back to $n%';
+  }
+
+  @override
+  String payrollWizardAmountOf(String name) {
+    return 'Amount to pay $name';
+  }
+
+  @override
+  String payrollWizardShareOf(String name) {
+    return 'Share to pay $name, in percent';
+  }
+
+  @override
+  String payrollWizardAdjusted(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n adjusted by hand',
+      one: '1 adjusted by hand',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payrollWizardTotals(String due, String amount, String left) {
+    return 'due $due · to pay $amount · arrear $left';
+  }
+
+  @override
+  String payrollWizardModeOf(String name) {
+    return 'Payment method for $name';
+  }
+
+  @override
+  String get payrollWizardFit => 'Fit to available cash';
+
+  @override
+  String payrollWizardFitted(int n) {
+    return 'Share lowered to $n% · the rest becomes an arrear';
+  }
+
+  @override
+  String get payrollWizardFitNone => 'Even 1% exceeds the cash in hand.';
+
+  @override
+  String get payrollWizardCircuitTitle => 'How is this payment approved?';
+
+  @override
+  String get payrollWizardCircuitArrear => 'How is this arrear approved?';
+
+  @override
+  String get payrollWizardCircuitHint =>
+      'Ask management for approval, or declare with the owner\'s agreement already given';
+
+  @override
+  String get payrollWizardAsk => 'Ask for approval';
+
+  @override
+  String get payrollWizardAskHint =>
+      'Management approves, then you record the payouts.';
+
+  @override
+  String get payrollWizardAskArrearHint =>
+      'The arrear is owed to staff only once management approves it.';
+
+  @override
+  String get payrollWizardDeclare => 'Declare with the owner\'s agreement';
+
+  @override
+  String get payrollWizardDeclareHint =>
+      'The agreement is already given: no approval to wait for. Management then reviews the declaration and proofs.';
+
+  @override
+  String get payrollWizardDeclareOffline =>
+      'Offline, you can only declare for a month already locked.';
+
+  @override
+  String get payrollWizardMethod => 'How was the agreement given?';
+
+  @override
+  String get payrollWizardAlreadyPaid => 'Have staff already been paid?';
+
+  @override
+  String get payrollWizardNotYet => 'Not yet';
+
+  @override
+  String get payrollWizardNotYetHint =>
+      'You will record the payouts when paying';
+
+  @override
+  String get payrollWizardYesPaid => 'Yes, already paid';
+
+  @override
+  String get payrollWizardYesPaidHint => 'Payouts are recorded right away';
+
+  @override
+  String get payrollWizardPaidOn => 'Payout date';
+
+  @override
+  String get payrollWizardNote => 'Note for management';
+
+  @override
+  String get payrollWizardNoteHint =>
+      'E.g. agreement given at Monday\'s meeting';
+
+  @override
+  String payrollWizardLimit(String used, String limit) {
+    return '$used already declared and not reviewed, out of $limit at most.';
+  }
+
+  @override
+  String get payrollWizardProofRequired => 'Proofs *';
+
+  @override
+  String get payrollWizardProofOptional => 'Proofs (optional)';
+
+  @override
+  String payrollWizardProofRemove(int n) {
+    return 'Remove proof $n';
+  }
+
+  @override
+  String get payrollWizardRecap => 'Summary';
+
+  @override
+  String payrollWizardRecapLock(String month) {
+    return 'On approval, the $month calculation will be locked for all staff.';
+  }
+
+  @override
+  String get payrollWizardRecapMonth => 'Month';
+
+  @override
+  String get payrollWizardRecapShare => 'Share · rounding';
+
+  @override
+  String get payrollWizardRecapAdjusted => 'Adjusted by hand';
+
+  @override
+  String get payrollWizardDraft => 'Draft';
+
+  @override
+  String get payrollWizardSubmit => 'Submit to management';
+
+  @override
+  String get payrollWizardDeclareAction => 'Declare the payment';
+
+  @override
+  String get payrollWizardDeclarePaid => 'Declare the payment as paid';
+
+  @override
+  String get payrollWizardDoneDraft => 'Payment kept as a draft';
+
+  @override
+  String get payrollWizardDoneDeclared => 'Payment declared — ready to pay';
+
+  @override
+  String get payrollWizardDoneDeclaredPaid =>
+      'Payment declared and paid — to be reviewed';
+
+  @override
+  String payrollWizardKeptDraft(String reason) {
+    return '$reason The payment is kept as a draft.';
+  }
+
+  @override
+  String get payrollWizardArrearsTitle => 'New arrears payment';
+
+  @override
+  String get payrollWizardArrearsIntro =>
+      'Staff the school still owes money for past months. Tick those you are paying and adjust the amount.';
+
+  @override
+  String get payrollWizardArrearsStep => 'Staff & amounts';
+
+  @override
+  String get payrollWizardArrearsStepShort => 'Staff';
+
+  @override
+  String get payrollWizardDebt => 'Salary debt';
+
+  @override
+  String payrollWizardDebtHint(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n staff members',
+      one: '1 staff member',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get payrollWizardSelection => 'Selection';
+
+  @override
+  String payrollWizardSelectionHint(String amount) {
+    return '$amount due';
+  }
+
+  @override
+  String get payrollWizardThisPayment => 'this payment';
+
+  @override
+  String get payrollWizardWillRemain => 'Will remain due';
+
+  @override
+  String get payrollWizardAfter => 'after this payment';
+
+  @override
+  String get payrollWizardOldestFirst => 'Oldest first';
+
+  @override
+  String get payrollWizardPriorityFirst => 'Priority first, then oldest';
+
+  @override
+  String get payrollWizardColMonths => 'Months due';
+
+  @override
+  String get payrollWizardColRemains => 'Remaining';
+
+  @override
+  String get payrollWizardPriority => 'priority';
+
+  @override
+  String get payrollWizardArrearsNone => 'No arrears to pay';
+
+  @override
+  String get payrollWizardArrearsNoneHint => 'All past salaries are settled.';
+
+  @override
+  String get payrollWizardManualIntro =>
+      'Record a debt the school owes one or more staff members that does not come from a payroll worked out in ETEELO: old balance, back pay, forgotten bonus…';
+
+  @override
+  String get payrollWizardManualWho =>
+      'Who does the school owe this arrear to?';
+
+  @override
+  String get payrollWizardManualWhoHint =>
+      'One person, or several if the same amount applies';
+
+  @override
+  String get payrollWizardManualStepNature => 'Type & amount';
+
+  @override
+  String get payrollWizardManualStepNatureShort => 'Type';
+
+  @override
+  String get payrollWizardManualStepApproval => 'Approval';
+
+  @override
+  String get payrollWizardNature => 'Type of arrear';
+
+  @override
+  String get payrollWizardNatureHint => 'Shown wherever the arrear appears';
+
+  @override
+  String get payrollWizardNatureOpening => 'Opening balance';
+
+  @override
+  String get payrollWizardNatureOpeningHint =>
+      'Debt from before ETEELO, taken from the paper register';
+
+  @override
+  String get payrollWizardNatureRegularization => 'Back pay / adjustment';
+
+  @override
+  String get payrollWizardNatureRegularizationHint =>
+      'Salary worked out wrongly, forgotten bonus or hours';
+
+  @override
+  String get payrollWizardNatureOther => 'Other';
+
+  @override
+  String get payrollWizardNatureOtherHint => 'Reason to specify';
+
+  @override
+  String get payrollWizardAmountPeriod => 'Amount and period';
+
+  @override
+  String payrollWizardAmountPeriodHint(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'The same amount is owed to each of the $n staff members',
+      one: 'Owed to this person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get payrollWizardPerAgent => 'Amount per person';
+
+  @override
+  String get payrollWizardPerAgentShort => 'Per person';
+
+  @override
+  String get payrollWizardOrigin => 'Original period';
+
+  @override
+  String get payrollWizardMonthConcerned => 'Month concerned';
+
+  @override
+  String payrollWizardMultiply(int n, String amount, String total) {
+    return '$n × $amount = $total';
+  }
+
+  @override
+  String get payrollWizardReasonAdvised => 'Reason (advised)';
+
+  @override
+  String get payrollWizardReasonHint => 'Give the reason for this arrear';
+
+  @override
+  String get payrollWizardTotalCreated => 'Total created';
+
+  @override
+  String get payrollWizardRecapNature => 'Type';
+
+  @override
+  String get payrollWizardRecapTotal => 'Total';
+
+  @override
+  String payrollWizardManualFoot(String agents, String amount) {
+    return '$agents · $amount in total';
+  }
+
+  @override
+  String get payrollWizardManualSubmit => 'Submit the arrear';
+
+  @override
+  String get payrollWizardManualDeclare => 'Declare the arrear';
+
+  @override
+  String get payrollWizardManualDoneSubmitted =>
+      'Arrear submitted to management';
+
+  @override
+  String get payrollWizardManualDoneDeclared => 'Arrear declared';
+
+  @override
+  String get payrollWizardPreviousMonth => 'Previous month';
+
+  @override
+  String get payrollWizardNextMonth => 'Next month';
+
+  @override
+  String get payrollWizardBackShort => 'Back';
+
+  @override
+  String get subMenuPayrollPayments => 'Payments';
+
+  @override
+  String get payrollGateApproveTitle => 'Salary payments to approve';
+
+  @override
+  String get payrollGateApproveHint =>
+      'Outside the expense totals and batch decisions.';
+
+  @override
+  String get payrollGateReviewTitle => 'Salary payments to review';
+
+  @override
+  String get payrollGateReviewHint =>
+      'Declared with the owner\'s agreement; review them one by one.';
+
+  @override
+  String get payrollGateToPayTitle => 'Approved payments to pay';
+
+  @override
+  String get payrollGateToPayHint =>
+      'A salary only leaves the cash register through an approved or declared payment.';
+
+  @override
+  String payrollGateRow(String agents, String amount) {
+    return '$agents · $amount';
+  }
+
+  @override
+  String payrollGateProgress(String paid, int n, String left) {
+    return '$paid of $n staff paid · $left left';
+  }
+
+  @override
+  String get payrollGateOpen => 'Open the payment';
 
   @override
   String get crsTtTeacherView => 'Teacher view';

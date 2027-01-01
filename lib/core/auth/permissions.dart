@@ -192,6 +192,11 @@ enum Perm {
   // DIRECTOR et SUPER_ADMIN seuls. Déclaré avant que le serveur ne le sème
   // (lot back P0) : sans lui, les gestes de la direction restent masqués.
   hrPayManage('hr.pay.manage'),
+  // Déclarer un paiement dont l'accord a été donné hors de l'application
+  // (Paie v2, contrat §1.3) : ACCOUNTANT, DIRECTOR et SUPER_ADMIN. Déclaré
+  // avant que le serveur ne le sème (lot back B1) : sans lui, déclarer reste
+  // masqué.
+  hrPayDeclare('hr.pay.declare'),
   hrDocumentRead('hr.document.read'),
   hrDocumentWrite('hr.document.write'),
   // Le Pointage du personnel (sous-module B), arrêté avec le back le

@@ -24,7 +24,7 @@ Future<void> _courseProgramme(DatabaseExecutor db) async {
   ''');
 }
 
-/// v220 — renvoie le contenu des chapitres et les ressources que le serveur
+/// v222 — renvoie le contenu des chapitres et les ressources que le serveur
 /// refusait.
 ///
 /// Il lisait leurs types en majuscules, la tablette les envoie en minuscules :
@@ -105,7 +105,7 @@ Future<void> _resendRefusedProgramme(DatabaseExecutor db) async {
   }
 }
 
-/// v221 — les programmes par matière de l'enseignant, et la leçon d'une
+/// v223 — les programmes par matière de l'enseignant, et la leçon d'une
 /// séance. Une version antérieure a pu recevoir une séance sans lire sa
 /// leçon : le journal oublie ses curseurs et se re-tire en entier. Une saisie
 /// en attente n'est pas touchée, la descente ne la remplace que par plus

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:school_app_flutter/core/staff/local/payroll_settings_seed.dart';
 import 'package:school_app_flutter/features/payroll/data/local/payroll_outbox.dart';
 import 'package:school_app_flutter/features/payroll/data/local/payroll_store.dart';
+import 'package:school_app_flutter/features/payroll/data/payments/payroll_payment_settings_json.dart';
 import 'package:school_app_flutter/features/payroll/data/sync/payroll_write_requests.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_settings.dart';
 import 'package:school_app_flutter/features/staff/domain/entities/staff_enums.dart';
@@ -52,6 +53,8 @@ class PayrollSettingsDao {
       'signatureBeneficiaryLabel': row['signature_beneficiary_label'],
       'signatureDirectorLabel': row['signature_director_label'],
       'signatureCashierLabel': row['signature_cashier_label'],
+      'payments': _decode(row['payments']),
+      'version': row['settings_version'],
     });
     if (seed == null) return PayrollSettings.defaults;
     return toEntity(
@@ -145,6 +148,8 @@ class PayrollSettingsDao {
         'salary_advances_enabled': enabled ? 1 : 0,
       if (seed.staffLoansEnabled case final enabled?)
         'staff_loans_enabled': enabled ? 1 : 0,
+      if (seed.payments case final payments?) 'payments': jsonEncode(payments),
+      'settings_version': ?seed.version,
       // Q8 tus (pas servis, ou saisis sur un écran qui ne les avait pas
       // encore) : les colonnes gardent ce qu'elles ont. Écrire `NULL` par-
       // dessus des valeurs servies rallumerait la PC/E d'ici l'accusé.
@@ -211,10 +216,13 @@ class PayrollSettingsDao {
     signatureDirectorLabel: seed.signatureDirectorLabel,
     signatureCashierLabel: seed.signatureCashierLabel,
     wideSettingsServed: seed.servesWideSettings,
+    payments: PayrollPaymentSettingsJson.parse(seed.payments),
+    version: seed.version,
     syncState: syncState,
   );
 
-  /// La forme du fil de réglages saisis sur la tablette.
+  /// La forme du fil de réglages saisis sur la tablette. Le bloc `payments` est
+  /// tu : il s'enregistre en ligne, sur la version vue (Paie v2, §6).
   static PayrollSettingsSeed toSeed(
     PayrollSettings settings,
   ) => PayrollSettingsSeed(

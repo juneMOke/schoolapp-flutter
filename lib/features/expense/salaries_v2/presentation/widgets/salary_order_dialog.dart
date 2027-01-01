@@ -244,7 +244,7 @@ class _SalaryOrderDialogState extends State<SalaryOrderDialog> {
           foregroundColor: AppColors.bleuArdoise,
         ),
         icon: const Icon(
-          Icons.menu_book_outlined,
+          Icons.payments_outlined,
           size: AppDimensions.depRowActionIcon,
         ),
         label: Text(l10n.depSalLedger),

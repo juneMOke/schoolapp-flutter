@@ -104,6 +104,10 @@ class AppBreakpoints {
   /// l'utilisateur n'a rien choisi : à 1 280, ses 280 dp laissaient au
   /// contenu moins de 1 000 dp.
   static const double sidebarExpandedDefaultMin = 1366.0;
+
+  /// Tuiles « À traiter » de la paie : le libellé de l'action se lit à côté de
+  /// sa flèche à partir de cette fenêtre (spec Paie ▸ Tableau de bord §4.1).
+  static const double payrollTbTileAction = 1180.0;
   static const double dataTableCardsMax = 600.0;
   static const double fabExtendedMinWidth = dataTableCardsMax;
   static const double tableFooterStackMax = 560.0;
@@ -268,6 +272,13 @@ class AppBreakpoints {
   // Fiche d'un agent (paie) : deux colonnes au-delà de ~820 dp de contenu —
   // 300 de colonne gauche, 24 d'écart, 480 de panneau du mois au moins.
   static const double payrollAgentTwoColumnsMin = 820.0;
+  // RH · Paie v2 : les quatre tuiles d'un bandeau sur un rang au-delà.
+  static const double payrollHeroTilesInRowMin = 900.0;
+  // RH · Paie v2 : en deçà, les colonnes secondaires d'une liste se retirent.
+  static const double payrollListFullMin = 900.0;
+  // Dossier d'un agent : la colonne des prêts, arriérés et cumuls à côté de la
+  // fiche du mois au-delà.
+  static const double payrollRecordSideMin = 1000.0;
   // Bandeau de la fiche : quatre tuiles en ligne au-delà, 2 × 2 en deçà.
   static const double payrollAgentTilesInRowMin = 720.0;
 

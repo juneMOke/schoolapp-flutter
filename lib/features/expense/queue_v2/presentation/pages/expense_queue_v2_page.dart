@@ -17,6 +17,7 @@ import 'package:school_app_flutter/features/expense/domain/services/expense_gest
 import 'package:school_app_flutter/features/expense/presentation/helpers/expense_navigation.dart';
 import 'package:school_app_flutter/features/expense/presentation/pages/expense_declaration_actions.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_gesture.dart';
+import 'package:school_app_flutter/features/payroll/presentation/payments/gateway/payments_gateway.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/features/expense/queue_v2/presentation/bloc/expense_queue_v2_cubit.dart';
 import 'package:school_app_flutter/features/expense/queue_v2/presentation/helpers/expense_queue_address.dart';
@@ -35,7 +36,9 @@ class ExpenseQueueV2Page extends StatelessWidget {
       BlocProvider(create: (_) => getIt<ExpenseQueueV2Cubit>()),
       BlocProvider(create: (_) => getIt<NetworkStatusCubit>()..start()),
     ],
-    child: const TightTextTheme(child: ExpenseQueueV2Screen()),
+    child: const PaymentsGateway(
+      child: TightTextTheme(child: ExpenseQueueV2Screen()),
+    ),
   );
 }
 

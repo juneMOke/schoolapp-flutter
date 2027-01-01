@@ -12,7 +12,12 @@ import 'package:school_app_flutter/features/payroll/domain/entities/payroll_line
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_settings.dart';
 import 'package:school_app_flutter/features/payroll/domain/entities/payroll_snapshot.dart';
 import 'package:school_app_flutter/features/payroll/domain/repositories/payslip_repository.dart';
-import 'package:school_app_flutter/features/payroll/presentation/pages/payroll_agent_page.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:school_app_flutter/features/payroll/domain/entities/payroll_agent_situation.dart';
+import 'package:school_app_flutter/features/payroll/presentation/bloc/payroll_cubit.dart';
+import 'package:school_app_flutter/features/payroll/presentation/bloc/payroll_state.dart';
+import 'package:school_app_flutter/features/payroll/presentation/widgets/agent/payroll_agent_month_actions.dart';
+import 'package:school_app_flutter/features/payroll/presentation/widgets/payroll_notices.dart';
 import 'package:school_app_flutter/features/staff/presentation/bloc/staff_sync_signals.dart';
 
 import '../../staff/staff_builders.dart';
@@ -81,7 +86,7 @@ void main() {
       tester,
       snapshot: snapshot,
       payslips: payslips,
-      child: const PayrollAgentScreen(agentId: 'm-1', entryMonth: '2026-10'),
+      child: const _MonthActions(),
     );
     signals = pumped.signals;
     repository = pumped.repository;
@@ -201,4 +206,26 @@ void main() {
     expect(find.text('Bulletin provisoire (PDF)'), findsNothing);
     expect(find.text('Télécharger le PDF'), findsOneWidget);
   });
+}
+
+/// Les gestes du mois d'un agent, tels que son dossier les pose, avec leurs
+/// annonces.
+class _MonthActions extends StatelessWidget {
+  const _MonthActions();
+
+  @override
+  Widget build(BuildContext context) =>
+      BlocConsumer<PayrollCubit, PayrollState>(
+        listenWhen: (a, b) => b.notice != null && a.notice != b.notice,
+        listener: (context, state) =>
+            showPayrollNotice(context, state.notice!, monthLabel: 'Octobre'),
+        builder: (context, state) {
+          final view = state.view;
+          if (view == null || view.lines.isEmpty) return const SizedBox();
+          return PayrollAgentMonthActions(
+            snapshot: state.snapshot,
+            month: PayrollAgentMonth(view: view, line: view.lines.first),
+          );
+        },
+      );
 }

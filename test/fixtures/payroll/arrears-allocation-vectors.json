@@ -1,0 +1,290 @@
+{
+  "description": "Contrat §3.3 : répartition d'un montant entre les arriérés d'un agent, dans une devise.",
+  "cases": [
+    {
+      "name": "tout le dû",
+      "amountInCents": 45622,
+      "order": "OLDEST_FIRST",
+      "arrears": [
+        {
+          "id": "p-2026-08",
+          "source": "PAYROLL",
+          "month": "2026-08",
+          "dueInCents": 15892,
+          "prioritized": false
+        },
+        {
+          "id": "p-2026-07",
+          "source": "PAYROLL",
+          "month": "2026-07",
+          "dueInCents": 29730,
+          "prioritized": false
+        }
+      ],
+      "expected": [
+        {
+          "id": "p-2026-07",
+          "amountInCents": 29730
+        },
+        {
+          "id": "p-2026-08",
+          "amountInCents": 15892
+        }
+      ]
+    },
+    {
+      "name": "le plus ancien d'abord, le second en partie",
+      "amountInCents": 35000,
+      "order": "OLDEST_FIRST",
+      "arrears": [
+        {
+          "id": "p-2026-08",
+          "source": "PAYROLL",
+          "month": "2026-08",
+          "dueInCents": 15892,
+          "prioritized": false
+        },
+        {
+          "id": "p-2026-07",
+          "source": "PAYROLL",
+          "month": "2026-07",
+          "dueInCents": 29730,
+          "prioritized": false
+        }
+      ],
+      "expected": [
+        {
+          "id": "p-2026-07",
+          "amountInCents": 29730
+        },
+        {
+          "id": "p-2026-08",
+          "amountInCents": 5270
+        }
+      ]
+    },
+    {
+      "name": "moins que le plus ancien",
+      "amountInCents": 10000,
+      "order": "OLDEST_FIRST",
+      "arrears": [
+        {
+          "id": "p-2026-07",
+          "source": "PAYROLL",
+          "month": "2026-07",
+          "dueInCents": 29730,
+          "prioritized": false
+        },
+        {
+          "id": "p-2026-08",
+          "source": "PAYROLL",
+          "month": "2026-08",
+          "dueInCents": 15892,
+          "prioritized": false
+        }
+      ],
+      "expected": [
+        {
+          "id": "p-2026-07",
+          "amountInCents": 10000
+        }
+      ]
+    },
+    {
+      "name": "priorité ignorée si le réglage est « le plus ancien »",
+      "amountInCents": 20000,
+      "order": "OLDEST_FIRST",
+      "arrears": [
+        {
+          "id": "p-2026-07",
+          "source": "PAYROLL",
+          "month": "2026-07",
+          "dueInCents": 29730,
+          "prioritized": false
+        },
+        {
+          "id": "p-2026-08",
+          "source": "PAYROLL",
+          "month": "2026-08",
+          "dueInCents": 15892,
+          "prioritized": true
+        }
+      ],
+      "expected": [
+        {
+          "id": "p-2026-07",
+          "amountInCents": 20000
+        }
+      ]
+    },
+    {
+      "name": "priorité d'abord, puis le plus ancien",
+      "amountInCents": 20000,
+      "order": "PRIORITY_FIRST",
+      "arrears": [
+        {
+          "id": "p-2026-07",
+          "source": "PAYROLL",
+          "month": "2026-07",
+          "dueInCents": 29730,
+          "prioritized": false
+        },
+        {
+          "id": "p-2026-08",
+          "source": "PAYROLL",
+          "month": "2026-08",
+          "dueInCents": 15892,
+          "prioritized": true
+        }
+      ],
+      "expected": [
+        {
+          "id": "p-2026-08",
+          "amountInCents": 15892
+        },
+        {
+          "id": "p-2026-07",
+          "amountInCents": 4108
+        }
+      ]
+    },
+    {
+      "name": "une reprise de 2025 passe avant 2026",
+      "amountInCents": 20000,
+      "order": "OLDEST_FIRST",
+      "arrears": [
+        {
+          "id": "p-2026-07",
+          "source": "PAYROLL",
+          "month": "2026-07",
+          "dueInCents": 29730,
+          "prioritized": false
+        },
+        {
+          "id": "p-2026-08",
+          "source": "PAYROLL",
+          "month": "2026-08",
+          "dueInCents": 15892,
+          "prioritized": false
+        },
+        {
+          "id": "m-1",
+          "source": "MANUAL",
+          "month": "2025-06",
+          "dueInCents": 12000,
+          "prioritized": false
+        }
+      ],
+      "expected": [
+        {
+          "id": "m-1",
+          "amountInCents": 12000
+        },
+        {
+          "id": "p-2026-07",
+          "amountInCents": 8000
+        }
+      ]
+    },
+    {
+      "name": "même mois : la paie avant l'arriéré créé à la main",
+      "amountInCents": 30000,
+      "order": "OLDEST_FIRST",
+      "arrears": [
+        {
+          "id": "m-2",
+          "source": "MANUAL",
+          "month": "2026-07",
+          "dueInCents": 5000,
+          "prioritized": false
+        },
+        {
+          "id": "p-2026-07",
+          "source": "PAYROLL",
+          "month": "2026-07",
+          "dueInCents": 29730,
+          "prioritized": false
+        }
+      ],
+      "expected": [
+        {
+          "id": "p-2026-07",
+          "amountInCents": 29730
+        },
+        {
+          "id": "m-2",
+          "amountInCents": 270
+        }
+      ]
+    },
+    {
+      "name": "même mois, deux arriérés à la main : par identifiant",
+      "amountInCents": 6000,
+      "order": "OLDEST_FIRST",
+      "arrears": [
+        {
+          "id": "m-4",
+          "source": "MANUAL",
+          "month": "2026-07",
+          "dueInCents": 5000,
+          "prioritized": false
+        },
+        {
+          "id": "m-3",
+          "source": "MANUAL",
+          "month": "2026-07",
+          "dueInCents": 5000,
+          "prioritized": false
+        }
+      ],
+      "expected": [
+        {
+          "id": "m-3",
+          "amountInCents": 5000
+        },
+        {
+          "id": "m-4",
+          "amountInCents": 1000
+        }
+      ]
+    },
+    {
+      "name": "deux mois prioritaires : le plus ancien des deux",
+      "amountInCents": 30000,
+      "order": "PRIORITY_FIRST",
+      "arrears": [
+        {
+          "id": "p-2026-05",
+          "source": "PAYROLL",
+          "month": "2026-05",
+          "dueInCents": 9000,
+          "prioritized": false
+        },
+        {
+          "id": "p-2026-07",
+          "source": "PAYROLL",
+          "month": "2026-07",
+          "dueInCents": 29730,
+          "prioritized": true
+        },
+        {
+          "id": "p-2026-08",
+          "source": "PAYROLL",
+          "month": "2026-08",
+          "dueInCents": 15892,
+          "prioritized": true
+        }
+      ],
+      "expected": [
+        {
+          "id": "p-2026-07",
+          "amountInCents": 29730
+        },
+        {
+          "id": "p-2026-08",
+          "amountInCents": 270
+        }
+      ]
+    }
+  ]
+}

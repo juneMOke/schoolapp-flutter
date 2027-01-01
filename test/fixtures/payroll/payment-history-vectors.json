@@ -1,0 +1,265 @@
+{
+  "description": "Contrat §3.5 : versements sans paiement regroupés pour la liste, jour civil à Kinshasa.",
+  "cases": [
+    {
+      "name": "même jour, même mois, même devise : un groupe",
+      "disbursements": [
+        {
+          "staffMemberId": "a0000000-0000-4000-8000-000000000001",
+          "month": "2026-08",
+          "paidAt": "2026-08-28T09:00:00Z",
+          "amountInCents": 10000,
+          "currency": "USD",
+          "batchId": null,
+          "paymentId": null,
+          "cancelled": false
+        },
+        {
+          "staffMemberId": "b0000000-0000-4000-8000-000000000001",
+          "month": "2026-08",
+          "paidAt": "2026-08-28T15:00:00Z",
+          "amountInCents": 20000,
+          "currency": "USD",
+          "batchId": null,
+          "paymentId": null,
+          "cancelled": false
+        }
+      ],
+      "expected": [
+        {
+          "key": "day:2026-08-28|2026-08|USD",
+          "month": "2026-08",
+          "currency": "USD",
+          "day": "2026-08-28",
+          "amountInCents": 30000,
+          "staffCount": 2
+        }
+      ]
+    },
+    {
+      "name": "minuit à Kinshasa sépare deux jours",
+      "disbursements": [
+        {
+          "staffMemberId": "a0000000-0000-4000-8000-000000000001",
+          "month": "2026-08",
+          "paidAt": "2026-08-28T22:59:59Z",
+          "amountInCents": 10000,
+          "currency": "USD",
+          "batchId": null,
+          "paymentId": null,
+          "cancelled": false
+        },
+        {
+          "staffMemberId": "b0000000-0000-4000-8000-000000000001",
+          "month": "2026-08",
+          "paidAt": "2026-08-28T23:00:00Z",
+          "amountInCents": 20000,
+          "currency": "USD",
+          "batchId": null,
+          "paymentId": null,
+          "cancelled": false
+        }
+      ],
+      "expected": [
+        {
+          "key": "day:2026-08-28|2026-08|USD",
+          "month": "2026-08",
+          "currency": "USD",
+          "day": "2026-08-28",
+          "amountInCents": 10000,
+          "staffCount": 1
+        },
+        {
+          "key": "day:2026-08-29|2026-08|USD",
+          "month": "2026-08",
+          "currency": "USD",
+          "day": "2026-08-29",
+          "amountInCents": 20000,
+          "staffCount": 1
+        }
+      ]
+    },
+    {
+      "name": "un envoi groupé reste ensemble, à cheval sur deux jours",
+      "disbursements": [
+        {
+          "staffMemberId": "a0000000-0000-4000-8000-000000000001",
+          "month": "2026-08",
+          "paidAt": "2026-08-28T22:59:00Z",
+          "amountInCents": 10000,
+          "currency": "USD",
+          "batchId": "L1",
+          "paymentId": null,
+          "cancelled": false
+        },
+        {
+          "staffMemberId": "b0000000-0000-4000-8000-000000000001",
+          "month": "2026-08",
+          "paidAt": "2026-08-28T23:01:00Z",
+          "amountInCents": 20000,
+          "currency": "USD",
+          "batchId": "L1",
+          "paymentId": null,
+          "cancelled": false
+        }
+      ],
+      "expected": [
+        {
+          "key": "batch:L1|2026-08|USD",
+          "month": "2026-08",
+          "currency": "USD",
+          "day": "2026-08-28",
+          "amountInCents": 30000,
+          "staffCount": 2
+        }
+      ]
+    },
+    {
+      "name": "deux devises, deux groupes",
+      "disbursements": [
+        {
+          "staffMemberId": "a0000000-0000-4000-8000-000000000001",
+          "month": "2026-08",
+          "paidAt": "2026-08-28T09:00:00Z",
+          "amountInCents": 10000,
+          "currency": "USD",
+          "batchId": null,
+          "paymentId": null,
+          "cancelled": false
+        },
+        {
+          "staffMemberId": "b0000000-0000-4000-8000-000000000001",
+          "month": "2026-08",
+          "paidAt": "2026-08-28T09:00:00Z",
+          "amountInCents": 5000000,
+          "currency": "CDF",
+          "batchId": null,
+          "paymentId": null,
+          "cancelled": false
+        }
+      ],
+      "expected": [
+        {
+          "key": "day:2026-08-28|2026-08|CDF",
+          "month": "2026-08",
+          "currency": "CDF",
+          "day": "2026-08-28",
+          "amountInCents": 5000000,
+          "staffCount": 1
+        },
+        {
+          "key": "day:2026-08-28|2026-08|USD",
+          "month": "2026-08",
+          "currency": "USD",
+          "day": "2026-08-28",
+          "amountInCents": 10000,
+          "staffCount": 1
+        }
+      ]
+    },
+    {
+      "name": "deux mois de paie le même jour, deux groupes",
+      "disbursements": [
+        {
+          "staffMemberId": "a0000000-0000-4000-8000-000000000001",
+          "month": "2026-07",
+          "paidAt": "2026-08-28T09:00:00Z",
+          "amountInCents": 10000,
+          "currency": "USD",
+          "batchId": null,
+          "paymentId": null,
+          "cancelled": false
+        },
+        {
+          "staffMemberId": "a0000000-0000-4000-8000-000000000001",
+          "month": "2026-08",
+          "paidAt": "2026-08-28T09:00:00Z",
+          "amountInCents": 20000,
+          "currency": "USD",
+          "batchId": null,
+          "paymentId": null,
+          "cancelled": false
+        }
+      ],
+      "expected": [
+        {
+          "key": "day:2026-08-28|2026-07|USD",
+          "month": "2026-07",
+          "currency": "USD",
+          "day": "2026-08-28",
+          "amountInCents": 10000,
+          "staffCount": 1
+        },
+        {
+          "key": "day:2026-08-28|2026-08|USD",
+          "month": "2026-08",
+          "currency": "USD",
+          "day": "2026-08-28",
+          "amountInCents": 20000,
+          "staffCount": 1
+        }
+      ]
+    },
+    {
+      "name": "un agent versé deux fois le même jour compte une fois",
+      "disbursements": [
+        {
+          "staffMemberId": "a0000000-0000-4000-8000-000000000001",
+          "month": "2026-08",
+          "paidAt": "2026-08-28T09:00:00Z",
+          "amountInCents": 10000,
+          "currency": "USD",
+          "batchId": null,
+          "paymentId": null,
+          "cancelled": false
+        },
+        {
+          "staffMemberId": "a0000000-0000-4000-8000-000000000001",
+          "month": "2026-08",
+          "paidAt": "2026-08-28T10:00:00Z",
+          "amountInCents": 5000,
+          "currency": "USD",
+          "batchId": null,
+          "paymentId": null,
+          "cancelled": false
+        }
+      ],
+      "expected": [
+        {
+          "key": "day:2026-08-28|2026-08|USD",
+          "month": "2026-08",
+          "currency": "USD",
+          "day": "2026-08-28",
+          "amountInCents": 15000,
+          "staffCount": 1
+        }
+      ]
+    },
+    {
+      "name": "annulé ou rattaché à un paiement : hors de l'historique",
+      "disbursements": [
+        {
+          "staffMemberId": "a0000000-0000-4000-8000-000000000001",
+          "month": "2026-08",
+          "paidAt": "2026-08-28T09:00:00Z",
+          "amountInCents": 10000,
+          "currency": "USD",
+          "batchId": null,
+          "paymentId": null,
+          "cancelled": true
+        },
+        {
+          "staffMemberId": "b0000000-0000-4000-8000-000000000001",
+          "month": "2026-08",
+          "paidAt": "2026-08-28T09:00:00Z",
+          "amountInCents": 1,
+          "currency": "USD",
+          "batchId": null,
+          "paymentId": "P1",
+          "cancelled": false
+        }
+      ],
+      "expected": []
+    }
+  ]
+}

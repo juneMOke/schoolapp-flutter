@@ -1256,9 +1256,45 @@ class AppDimensions {
   static const payrollStepperValueWidth = 56.0;
   static const payrollCircuitDot = 30.0;
 
-  /// Le tableau « Ce que chaque salarié perçoit » (spec TB 2 : min 860).
-  static const payrollDashStaffMinWidth = 960.0 + minTouchTarget;
   static const payrollCircuitLink = 14.0;
+
+  // Tableau de bord de la paie v2.
+  static const payrollTbPartMin = 170.0;
+  static const payrollTbRoomy = 960.0;
+  static const payrollTbSearch = 240.0;
+  static const payrollTbTileMin = 250.0;
+  static const payrollTbTileIcon = 40.0;
+  static const payrollTbPlot = 124.0;
+  static const payrollTbPlotAgent = 80.0;
+  static const payrollTbColumnMax = 64.0;
+  static const payrollTbColumnFill = 0.62;
+  static const payrollTbColumnRing = 3.0;
+  static const payrollTbColumnRadius = 6.0;
+  static const payrollTbFaded = 0.55;
+  static const payrollTbTooltip = 190.0;
+  static const payrollTbLoansMinWidth = 600.0;
+  static const payrollTbDebtsMinWidth = 600.0;
+  static const payrollTbStaffMinWidth = 840.0;
+  static const payrollTbWindow = 760.0;
+  static const payrollTbPopin = 560.0;
+  static const payrollTbAvatar = 54.0;
+  static const payrollTbGauge = 120.0;
+  static const payrollTbGaugePhone = 60.0;
+  static const payrollTbRing = 68.0;
+  static const payrollTbRingStroke = 8.0;
+  static const payrollTbRank = 26.0;
+
+  // Configuration de la paie v2.
+  static const payrollCfgMenu = 220.0;
+  static const payrollCfgSimulation = 300.0;
+  static const payrollCfgColumnsMin = 1080.0;
+  static const payrollCfgFieldPairMin = 420.0;
+  static const payrollCfgTileMin = 145.0;
+  static const payrollCfgSuffixMax = 150.0;
+  static const payrollCfgIcon = 34.0;
+  static const payrollCfgMonth = 84.0;
+  static const payrollCfgPopin = 620.0;
+  static const payrollCfgSpyLead = 24.0;
 
   /// Le liseré tricolore sous le bandeau kuba (`KubaBanner`).
   static const kubaBannerStripe = 3.0;
@@ -1270,6 +1306,17 @@ class AppDimensions {
   static const payrollCalloutIcon = 40.0;
   static const payrollModeTileHeight = 52.0;
   static const payrollProgressHeight = 8.0;
+
+  // RH · Paie v2 : Arriérés, Dossiers salariés, Avances et prêts.
+  static const payrollGaugeHeight = 7.0;
+  static const payrollGaugeMax = 110.0;
+  static const payrollDialogWidth = 660.0;
+  static const payrollRecordSideWidth = 360.0;
+  static const payrollMonthCardMin = 210.0;
+  static const payrollMonthCardHeight = 64.0;
+  static const payrollRingSize = 68.0;
+  static const payrollRingSmall = 40.0;
+  static const payrollTotalsBars = 72.0;
 
   /// Une pastille de la frise des mois : assez large pour « sept. » au texte
   /// ×1,3 ; la hauteur, elle, part de [minTouchTarget].
@@ -4136,6 +4183,42 @@ class AppDimensions {
   static const double clsDashStep = 40.0;
   static const double clsDashSkeletonBlock = 180.0;
   static const double clsDashSkeletonBlockTall = 260.0;
+
+  // ── RH · Paie ▸ Paiements et ses assistants (v2) ────────────────────────
+  static const double payTableMinWidth = 640.0;
+  static const double payColDate = 130.0;
+  static const double payColAgents = 80.0;
+  static const double payColAmount = 150.0;
+  static const double payColStatus = 170.0;
+  static const double payColFigure = 130.0;
+  static const double payColShare = 80.0;
+  static const double payColMode = 150.0;
+  static const double payRowInner = 40.0;
+  static const double payKindSquare = 34.0;
+  static const double payKindIcon = 16.0;
+  static const double paySearchWidth = 240.0;
+  static const double payPeriodWidth = 230.0;
+  static const double payStepDot = 36.0;
+  static const double payStepLine = 3.0;
+  static const double payCardMark = 38.0;
+  static const double payProofTile = 88.0;
+  static const double payGauge = 8.0;
+  static const double payRing = 80.0;
+  static const double payRingStroke = 8.0;
+  static const double payReasonWidth = 480.0;
+  static const double payDisburseWidth = 760.0;
+  static const double payAgentWidth = 880.0;
+  static const double payTabIcon = 34.0;
+  static const double payReferenceWidth = 220.0;
+  static const double payAgentAvatar = 32.0;
+  static const double payAgentAvatarLarge = 52.0;
+  static const double payWizardWidth = 1100.0;
+  static const double payWizardStep = 30.0;
+  static const double payWizardMonthCard = 230.0;
+  static const double payWizardField = 136.0;
+  static const double payWizardShare = 100.0;
+  static const double payWizardLowHeight = 620.0;
+  static const double payWizardSearch = 260.0;
 
   // Cours v2
   static const double crsTeacherPickerWidth = 420.0;

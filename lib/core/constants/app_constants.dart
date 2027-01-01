@@ -1318,14 +1318,24 @@ class AppConstants {
   // évaluation, motif d'une note corrigée, `ref_journal_rule`. Les
   // évaluations se re-tirent (un brouillon reçu par la v1). Palier d'école.
   //
-  // v220 (2026-12-31) : programme de cours — les chapitres rédigés et les
+  // v220 (2026-12-31) : Paie v2 — `payroll_payments` et ses lignes, éléments,
+  // gestes et preuves, `payroll_manual_arrears` et leurs versements ;
+  // `payment_id`, `after_closing` et `push_entry_id` du versement, bloc
+  // `payments` des réglages. Additif ; versements et référentiel se re-tirent.
+  // Palier d'école.
+  //
+  // v221 (2026-12-31) : Paie v2 — `payroll_dashboard_cache`, les dernières
+  // réponses du serveur au tableau de bord de la paie, montrées datées hors
+  // ligne. Locale, aucune reprise. Palier d'école.
+  //
+  // v222 (2026-12-31) : programme de cours — les chapitres rédigés et les
   // ressources que le serveur refusait (casse des types) repartent, avec les
   // séances du journal refusées à cause d'eux. Palier d'école.
   //
-  // v221 (2027-01-01) : Cours v2, vague 2 — programmes par matière, leçons,
+  // v223 (2027-01-01) : Cours v2, vague 2 — programmes par matière, leçons,
   // suivi, préparations et versions ; le journal porte sa leçon et se re-tire.
   // Palier d'école.
-  static const int offlineDbSchemaVersion = 221;
+  static const int offlineDbSchemaVersion = 223;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.
@@ -1409,6 +1419,12 @@ class AppConstants {
   /// Sous-répertoire où les photos des bons de dépense sont scellées. **Ne se
   /// renomme pas** : une déclaration en attente d'envoi y relit sa photo.
   static const String expenseVouchersDirectoryName = 'expense_vouchers';
+
+  /// Les preuves d'accord des paiements (Paie v2) : leur magasin chiffré et sa
+  /// clé. Le répertoire **ne se renomme pas** : une déclaration en attente
+  /// d'envoi y relit ses preuves.
+  static const String payrollProofsKeyStorageKey = 'payroll_proofs_key';
+  static const String payrollProofsDirectoryName = 'payroll_proofs';
 
   /// Clé du secure storage qui scelle les photos d'élèves.
   static const String studentPhotosKeyStorageKey = 'student_photos_key';
@@ -1932,6 +1948,46 @@ class AppConstants {
   static const String syncPayrollDisbursementCancellationsEndpoint =
       '/api/v1/sync/payroll-disbursement-cancellations';
 
+  // Paiements (Paie v2, contrat §4) : brouillon (POST) et descente (GET, flux
+  // `hr.payroll-payments`), gestes, déclaration et preuves en multipart,
+  // versement d'un agent.
+  static const String syncPayrollPaymentsEndpoint =
+      '/api/v1/sync/payroll-payments';
+  static const String syncPayrollPaymentGesturesEndpoint =
+      '/api/v1/sync/payroll-payment-gestures';
+  static const String syncPayrollPaymentDeclarationsEndpoint =
+      '/api/v1/sync/payroll-payment-declarations';
+  static const String syncPayrollPaymentProofsEndpoint =
+      '/api/v1/sync/payroll-payments/{id}/proofs';
+  static const String payrollPaymentProofEndpoint =
+      '/api/v1/hr/payroll-payments/{id}/proofs/{proofId}';
+  static const String syncPayrollPaymentDisbursementsEndpoint =
+      '/api/v1/sync/payroll-payment-disbursements';
+
+  /// La feuille d'émargement d'un paiement, agents en espèces restant à
+  /// verser (contrat §7), sous `hr.pay.read`, en ligne.
+  static const String payrollPaymentSignatureSheetEndpoint =
+      '/api/v1/hr/payroll-payments/{id}/signature-sheet.pdf';
+
+  // Arriérés créés à la main (contrat §5) : envoi (POST) et descente (GET),
+  // déclaration en multipart, gestes, versements (descente seule).
+  static const String payrollManualArrearProofEndpoint =
+      '/api/v1/hr/payroll-manual-arrears/{id}/proofs/{proofId}';
+  static const String syncPayrollManualArrearsEndpoint =
+      '/api/v1/sync/payroll-manual-arrears';
+  static const String syncPayrollManualArrearDeclarationsEndpoint =
+      '/api/v1/sync/payroll-manual-arrear-declarations';
+  static const String syncPayrollManualArrearGesturesEndpoint =
+      '/api/v1/sync/payroll-manual-arrear-gestures';
+  static const String syncPayrollManualArrearProofsEndpoint =
+      '/api/v1/sync/payroll-manual-arrears/{id}/proofs';
+  static const String syncPayrollManualArrearDisbursementsEndpoint =
+      '/api/v1/sync/payroll-manual-arrear-disbursements';
+
+  /// Les versions des réglages de paie (contrat §6), sous `hr.pay.read`.
+  static const String payrollSettingsVersionsEndpoint =
+      '/api/v1/hr/payroll-settings/versions';
+
   /// Bulletin de paie scellé (BP) d'un agent, octets PDF ; scellé au premier
   /// appel, après validation seulement.
   static const String payrollPayslipEndpoint =
@@ -1953,6 +2009,11 @@ class AppConstants {
   /// `?amount=DECIDED|REMAINING`, sous `hr.pay.read`, en ligne.
   static const String payrollSignatureSheetEndpoint =
       '/api/v1/hr/payrolls/{month}/signature-sheet.pdf';
+
+  /// La reconnaissance de dette d'une avance ou d'un prêt approuvé ou payé.
+  /// `hr.pay.read` ; 422 DEBT_ACKNOWLEDGMENT_UNAVAILABLE avant l'accord.
+  static const String debtAcknowledgmentEndpoint =
+      '/api/v1/expenses/{id}/debt-acknowledgment.pdf';
 
   /// Le bulletin provisoire d'un agent (P8) : le gabarit BP sur la ligne
   /// calculée à l'instant, sans numéro ni QR, filigrané « ne vaut pas

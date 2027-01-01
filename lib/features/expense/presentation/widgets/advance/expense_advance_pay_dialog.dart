@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:school_app_flutter/core/components/controls/eteelo_filter_chip.dart';
-import 'package:school_app_flutter/core/components/dialogs/eteelo_form_dialog.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_button.dart';
+import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
 import 'package:school_app_flutter/core/money/money_format.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
-import 'package:school_app_flutter/core/widgets/eteelo_button.dart';
 import 'package:school_app_flutter/core/widgets/eteelo_text_input.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense.dart';
 import 'package:school_app_flutter/features/expense/domain/entities/expense_advance_payment.dart';
@@ -24,17 +24,25 @@ class ExpenseAdvancePayDialog extends StatefulWidget {
   final List<String> months;
   final String Function(String month) monthLabel;
 
+  /// L'agent, quand l'écran le connaît (bloc R.H. non caviardé).
+  final String? beneficiary;
+
+  /// De quoi imprimer la reconnaissance à signer ; `null` : rien.
+  final Widget? document;
+
   const ExpenseAdvancePayDialog({
     super.key,
     required this.expense,
     required this.months,
     required this.monthLabel,
+    this.beneficiary,
+    this.document,
   });
 
   static Future<ExpenseAdvancePayment?> show(
     BuildContext context,
     ExpenseAdvancePayDialog dialog,
-  ) => EteeloFormDialog.show<ExpenseAdvancePayment>(context, dialog);
+  ) => showKubaPopin<ExpenseAdvancePayment>(context, dialog);
 
   @override
   State<ExpenseAdvancePayDialog> createState() =>
@@ -78,13 +86,12 @@ class _ExpenseAdvancePayDialogState extends State<ExpenseAdvancePayDialog> {
     final muted = AppTypography.bodySmall.copyWith(
       color: AppColors.textSecondary,
     );
-    return EteeloFormDialog(
+    return KubaPopin(
       onSubmit: _complete ? _submit : null,
-      eyebrow: expense.title,
+      overtitle: [expense.title, ?widget.beneficiary].join(' · '),
       title: l10n.expenseAdvancePayTitle(amount),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
         children: [
           if (expense.decidedByName case final by?)
             Text(l10n.expenseAdvancePayApprovedBy(by), style: muted),
@@ -112,6 +119,10 @@ class _ExpenseAdvancePayDialogState extends State<ExpenseAdvancePayDialog> {
               capitalization: EteeloTextCapitalization.none,
               onChanged: (_) => setState(() {}),
             ),
+          if (widget.document case final document?) ...[
+            const SizedBox(height: AppSpacing.sm),
+            Align(alignment: AlignmentDirectional.centerStart, child: document),
+          ],
           const SizedBox(height: AppSpacing.md),
           Text(
             l10n.expenseAdvancePayFirstMonth,
@@ -136,16 +147,15 @@ class _ExpenseAdvancePayDialogState extends State<ExpenseAdvancePayDialog> {
         ],
       ),
       actions: [
-        EteeloButton.ghost(
+        KubaButton(
+          tone: KubaButtonTone.outline,
           label: l10n.expenseFormCancel,
           onPressed: () => Navigator.of(context).pop(),
-          fullWidth: false,
         ),
-        EteeloButton.primary(
+        KubaButton(
           label: l10n.expenseAdvancePayConfirm(amount),
           icon: Icons.payments_outlined,
           onPressed: _complete ? _submit : null,
-          fullWidth: false,
         ),
       ],
     );

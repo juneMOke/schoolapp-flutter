@@ -297,6 +297,10 @@ class PayrollCommands {
     String staffMemberId,
   ) => _payslip.preview(month, staffMemberId);
 
+  /// La reconnaissance de dette d'une avance, à signer — en ligne seulement.
+  Future<Either<Failure, Uint8List>> debtAcknowledgment(String expenseId) =>
+      _payslip.debtAcknowledgment(expenseId);
+
   static PayrollNotice _notice(
     Either<Failure, Unit> result,
     PayrollNotice success,

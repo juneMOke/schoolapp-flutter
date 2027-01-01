@@ -47,6 +47,10 @@ class PayslipRepositoryImpl implements PayslipRepository {
     String? query,
   }) => _fetch(() => _api.dashboard(_extras, month, filter, query));
 
+  @override
+  Future<Either<Failure, Uint8List>> debtAcknowledgment(String expenseId) =>
+      _fetch(() => _api.debtAcknowledgment(_extras, expenseId));
+
   Future<Either<Failure, Uint8List>> _fetch(
     Future<HttpResponse<Uint8List>> Function() call,
   ) async {

@@ -11,8 +11,14 @@ const String kSalaryAdvancesResource = 'salary_advances';
 const String kPayrollDisbursementsResource = 'payroll_disbursements';
 const String kPayrollArrearsPrioritiesResource = 'payroll_arrear_priorities';
 
+/// Paie v2 : les paiements, les arriérés créés à la main, leurs versements.
+const String kPayrollPaymentsResource = 'payroll_payments';
+const String kPayrollManualArrearsResource = 'payroll_manual_arrears';
+const String kPayrollManualDisbursementsResource =
+    'payroll_manual_arrear_disbursements';
+
 /// Ce que l'écran de la paie lit : les agents et leurs contrats, puis les
-/// six flux de la paie.
+/// neuf flux de la paie.
 const Set<String> kPayrollScreenResources = {
   kStaffMembersResource,
   kStaffContractsResource,
@@ -22,9 +28,12 @@ const Set<String> kPayrollScreenResources = {
   kSalaryAdvancesResource,
   kPayrollDisbursementsResource,
   kPayrollArrearsPrioritiesResource,
+  kPayrollPaymentsResource,
+  kPayrollManualArrearsResource,
+  kPayrollManualDisbursementsResource,
 };
 
-/// Les six descentes de la Paie, toutes sous `hr.pay.read`.
+/// Les neuf descentes de la Paie, toutes sous `hr.pay.read`.
 abstract class PayrollPullRepository {
   Future<Either<Failure, KeysetPullResult>> syncPayrolls();
   Future<Either<Failure, KeysetPullResult>> syncProfiles();
@@ -32,4 +41,7 @@ abstract class PayrollPullRepository {
   Future<Either<Failure, KeysetPullResult>> syncAdvances();
   Future<Either<Failure, KeysetPullResult>> syncDisbursements();
   Future<Either<Failure, KeysetPullResult>> syncArrearsPriorities();
+  Future<Either<Failure, KeysetPullResult>> syncPayments();
+  Future<Either<Failure, KeysetPullResult>> syncManualArrears();
+  Future<Either<Failure, KeysetPullResult>> syncManualDisbursements();
 }
