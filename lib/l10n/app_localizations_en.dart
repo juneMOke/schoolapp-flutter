@@ -51579,10 +51579,351 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accueilModuleTeachingDescription =>
-      'Each level\'s syllabuses and the teachers\' class journals.';
+      'Each level\'s syllabuses, each class\'s courses and the teachers\' journals.';
 
   @override
   String get subMenuTeacherJournals => 'Teachers\' journals';
+
+  @override
+  String get subMenuClassCourses => 'Courses';
+
+  @override
+  String get occEyebrow => 'A class’s courses';
+
+  @override
+  String occCourses(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n courses',
+      one: '$n course',
+      zero: 'No course',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String occHours(int n) {
+    return '$n h per week';
+  }
+
+  @override
+  String occStudents(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n students',
+      one: '$n student',
+      zero: '$n students',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String occRoom(String room) {
+    return 'Room $room';
+  }
+
+  @override
+  String get occLevels => 'Level';
+
+  @override
+  String get occClasses => 'Class';
+
+  @override
+  String get occViews => 'Courses to show';
+
+  @override
+  String get occAll => 'All courses';
+
+  @override
+  String get occToPlace => 'Hours to place';
+
+  @override
+  String get occToPlaceDetail => 'in the timetable';
+
+  @override
+  String get occToAssign => 'To assign';
+
+  @override
+  String get occToAssignDetail => 'without a teacher';
+
+  @override
+  String occListTitle(String name) {
+    return '$name courses';
+  }
+
+  @override
+  String get occListHint => 'In report card order.';
+
+  @override
+  String get occToPlaceHint => 'The timetable is missing sessions.';
+
+  @override
+  String get occToAssignTitle => 'Courses to assign';
+
+  @override
+  String get occToAssignHint => 'No teacher has been chosen yet.';
+
+  @override
+  String get occNoneToPlace => 'All hours are placed.';
+
+  @override
+  String get occNoneToAssign => 'Every course has a teacher.';
+
+  @override
+  String get occTimetable => 'Timetable';
+
+  @override
+  String get occColCourse => 'Course';
+
+  @override
+  String get occColTeacher => 'Teacher';
+
+  @override
+  String get occColWeek => 'Per week';
+
+  @override
+  String get occColScale => 'Marking';
+
+  @override
+  String get occColActions => 'Actions';
+
+  @override
+  String occDomainHours(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n hours',
+      one: '$n hour',
+      zero: '$n hours',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get occOtherDomain => 'Other courses';
+
+  @override
+  String occHoursShort(int n) {
+    return '$n h';
+  }
+
+  @override
+  String get occHoursUnset => 'Hours not set';
+
+  @override
+  String get occAllPlaced => 'All placed';
+
+  @override
+  String get occNonePlaced => 'None placed';
+
+  @override
+  String occPlaced(int n, int total) {
+    return '$n of $total placed';
+  }
+
+  @override
+  String occScale(int n) {
+    return 'Out of $n';
+  }
+
+  @override
+  String occExam(int n) {
+    return 'Exam out of $n';
+  }
+
+  @override
+  String get occNoExam => 'No exam';
+
+  @override
+  String occEditOne(String name) {
+    return 'Edit $name';
+  }
+
+  @override
+  String occViewOne(String name) {
+    return 'View $name';
+  }
+
+  @override
+  String occTeacherLoad(int n) {
+    return '$n h per week in the school';
+  }
+
+  @override
+  String get occNoTeacher => 'No teacher for this course.';
+
+  @override
+  String get occAssign => 'Assign';
+
+  @override
+  String get occPeriod => 'Term part';
+
+  @override
+  String get occExamLabel => 'Exam';
+
+  @override
+  String get occProgramme => 'Syllabus';
+
+  @override
+  String occChapters(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n chapters',
+      one: '$n chapter',
+      zero: 'No chapter yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String occSeen(int n) {
+    return '$n% covered';
+  }
+
+  @override
+  String get occNotStarted => 'not started yet';
+
+  @override
+  String get occEvaluations => 'Assessments';
+
+  @override
+  String occEvaluationCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n assessments',
+      one: '$n assessment',
+      zero: 'No assessment',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get occEdit => 'Edit';
+
+  @override
+  String get occPrevious => 'Previous course';
+
+  @override
+  String get occNext => 'Next course';
+
+  @override
+  String get occWeekly => 'Hours per week';
+
+  @override
+  String get occLess => 'One hour less';
+
+  @override
+  String get occMore => 'One hour more';
+
+  @override
+  String get occWho => 'Who teaches it?';
+
+  @override
+  String occTeacherSubjects(String subjects, int n) {
+    return '$subjects, $n h per week';
+  }
+
+  @override
+  String get occNewTeacher => 'No course this year';
+
+  @override
+  String get occLater => 'Choose later';
+
+  @override
+  String occSeeTeachers(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'See all $n teachers',
+      one: 'See the teacher',
+      zero: 'See the teachers',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get occSearchTeacher => 'Search for a teacher or subject';
+
+  @override
+  String get occSearchClear => 'Clear search';
+
+  @override
+  String get occNoMatch => 'No teacher matches.';
+
+  @override
+  String occWarnPlaced(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n sessions are',
+      one: '$n session is',
+    );
+    return '$_temp0 already in the timetable. Remember to remove some.';
+  }
+
+  @override
+  String occWarnConflict(String name, String sessions) {
+    return '$name already teaches elsewhere: $sessions. These sessions will have to be moved in the timetable.';
+  }
+
+  @override
+  String get occSave => 'Save';
+
+  @override
+  String get occSaved => 'Course saved';
+
+  @override
+  String occGiven(String course, String name) {
+    return '$course goes to $name';
+  }
+
+  @override
+  String get occErrChanged =>
+      'Someone else has just changed this course. These are its current values: make your change again.';
+
+  @override
+  String get occErrTeacher =>
+      'This teacher is no longer available. Choose another one.';
+
+  @override
+  String get occErrHours => 'Choose between 1 and 10 hours per week.';
+
+  @override
+  String get occErrOffline =>
+      'No connection. Try again when the network is back.';
+
+  @override
+  String get occErrForbidden => 'Your account may not edit courses.';
+
+  @override
+  String get occErrServer =>
+      'The server could not respond. Try again in a moment.';
+
+  @override
+  String get occOffline =>
+      'Offline. Courses are read and edited online: what you see may be out of date.';
+
+  @override
+  String get occNoClassTitle => 'No class open';
+
+  @override
+  String get occNoClassHint => 'Open a class this year first.';
+
+  @override
+  String occEmptyTitle(String name) {
+    return 'No course in $name';
+  }
+
+  @override
+  String get occNoGridHint =>
+      'This class does not follow a report card grid yet. Its courses appear once the grid is chosen.';
+
+  @override
+  String get occEmptyHint => 'This class’s grid has no course.';
 
   @override
   String get tjnEyebrow => 'Class journals';

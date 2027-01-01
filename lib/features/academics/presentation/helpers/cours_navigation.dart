@@ -8,6 +8,7 @@ import 'package:school_app_flutter/features/auth/presentation/widgets/permission
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_seance_key.dart';
 import 'package:school_app_flutter/features/class_journal/domain/services/journal_ids.dart';
 import 'package:school_app_flutter/features/home/presentation/bloc/navigation_bloc.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/pages/class_timetable_page.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/services/calendar_days.dart';
 import 'package:school_app_flutter/features/teacher_journals/presentation/pages/teacher_journals_page.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -90,6 +91,16 @@ abstract final class CoursNavigation {
             ),
         },
         menuId: MenuConstants.teachingMenuId,
+      );
+
+  /// L'emploi du temps d'une classe (Agenda & Horaires).
+  static void openClassTimetable(BuildContext context, String classroomId) =>
+      _open(
+        context,
+        MenuConstants.classTimetableId,
+        AppLocalizations.of(context)!.occTimetable,
+        {ClassTimetablePage.classParam: classroomId},
+        menuId: MenuConstants.agendaMenuId,
       );
 
   /// Le jour que porte l'adresse à l'arrivée ; `null` : aucun.

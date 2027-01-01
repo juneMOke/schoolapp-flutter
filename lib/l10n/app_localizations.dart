@@ -75986,7 +75986,7 @@ abstract class AppLocalizations {
   /// No description provided for @accueilModuleTeachingDescription.
   ///
   /// In en, this message translates to:
-  /// **'Each level\'s syllabuses and the teachers\' class journals.'**
+  /// **'Each level\'s syllabuses, each class\'s courses and the teachers\' journals.'**
   String get accueilModuleTeachingDescription;
 
   /// No description provided for @subMenuTeacherJournals.
@@ -75994,6 +75994,492 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Teachers\' journals'**
   String get subMenuTeacherJournals;
+
+  /// No description provided for @subMenuClassCourses.
+  ///
+  /// In en, this message translates to:
+  /// **'Courses'**
+  String get subMenuClassCourses;
+
+  /// No description provided for @occEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'A class’s courses'**
+  String get occEyebrow;
+
+  /// No description provided for @occCourses.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{No course} =1{{n} course} other{{n} courses}}'**
+  String occCourses(int n);
+
+  /// No description provided for @occHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} h per week'**
+  String occHours(int n);
+
+  /// No description provided for @occStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{{n} students} =1{{n} student} other{{n} students}}'**
+  String occStudents(int n);
+
+  /// No description provided for @occRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Room {room}'**
+  String occRoom(String room);
+
+  /// No description provided for @occLevels.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get occLevels;
+
+  /// No description provided for @occClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get occClasses;
+
+  /// No description provided for @occViews.
+  ///
+  /// In en, this message translates to:
+  /// **'Courses to show'**
+  String get occViews;
+
+  /// No description provided for @occAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All courses'**
+  String get occAll;
+
+  /// No description provided for @occToPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours to place'**
+  String get occToPlace;
+
+  /// No description provided for @occToPlaceDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'in the timetable'**
+  String get occToPlaceDetail;
+
+  /// No description provided for @occToAssign.
+  ///
+  /// In en, this message translates to:
+  /// **'To assign'**
+  String get occToAssign;
+
+  /// No description provided for @occToAssignDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'without a teacher'**
+  String get occToAssignDetail;
+
+  /// No description provided for @occListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} courses'**
+  String occListTitle(String name);
+
+  /// No description provided for @occListHint.
+  ///
+  /// In en, this message translates to:
+  /// **'In report card order.'**
+  String get occListHint;
+
+  /// No description provided for @occToPlaceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The timetable is missing sessions.'**
+  String get occToPlaceHint;
+
+  /// No description provided for @occToAssignTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Courses to assign'**
+  String get occToAssignTitle;
+
+  /// No description provided for @occToAssignHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No teacher has been chosen yet.'**
+  String get occToAssignHint;
+
+  /// No description provided for @occNoneToPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'All hours are placed.'**
+  String get occNoneToPlace;
+
+  /// No description provided for @occNoneToAssign.
+  ///
+  /// In en, this message translates to:
+  /// **'Every course has a teacher.'**
+  String get occNoneToAssign;
+
+  /// No description provided for @occTimetable.
+  ///
+  /// In en, this message translates to:
+  /// **'Timetable'**
+  String get occTimetable;
+
+  /// No description provided for @occColCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'Course'**
+  String get occColCourse;
+
+  /// No description provided for @occColTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher'**
+  String get occColTeacher;
+
+  /// No description provided for @occColWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Per week'**
+  String get occColWeek;
+
+  /// No description provided for @occColScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Marking'**
+  String get occColScale;
+
+  /// No description provided for @occColActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get occColActions;
+
+  /// No description provided for @occDomainHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{{n} hours} =1{{n} hour} other{{n} hours}}'**
+  String occDomainHours(int n);
+
+  /// No description provided for @occOtherDomain.
+  ///
+  /// In en, this message translates to:
+  /// **'Other courses'**
+  String get occOtherDomain;
+
+  /// No description provided for @occHoursShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} h'**
+  String occHoursShort(int n);
+
+  /// No description provided for @occHoursUnset.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours not set'**
+  String get occHoursUnset;
+
+  /// No description provided for @occAllPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'All placed'**
+  String get occAllPlaced;
+
+  /// No description provided for @occNonePlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'None placed'**
+  String get occNonePlaced;
+
+  /// No description provided for @occPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {total} placed'**
+  String occPlaced(int n, int total);
+
+  /// No description provided for @occScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of {n}'**
+  String occScale(int n);
+
+  /// No description provided for @occExam.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam out of {n}'**
+  String occExam(int n);
+
+  /// No description provided for @occNoExam.
+  ///
+  /// In en, this message translates to:
+  /// **'No exam'**
+  String get occNoExam;
+
+  /// No description provided for @occEditOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {name}'**
+  String occEditOne(String name);
+
+  /// No description provided for @occViewOne.
+  ///
+  /// In en, this message translates to:
+  /// **'View {name}'**
+  String occViewOne(String name);
+
+  /// No description provided for @occTeacherLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} h per week in the school'**
+  String occTeacherLoad(int n);
+
+  /// No description provided for @occNoTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'No teacher for this course.'**
+  String get occNoTeacher;
+
+  /// No description provided for @occAssign.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign'**
+  String get occAssign;
+
+  /// No description provided for @occPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Term part'**
+  String get occPeriod;
+
+  /// No description provided for @occExamLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam'**
+  String get occExamLabel;
+
+  /// No description provided for @occProgramme.
+  ///
+  /// In en, this message translates to:
+  /// **'Syllabus'**
+  String get occProgramme;
+
+  /// No description provided for @occChapters.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{No chapter yet} =1{{n} chapter} other{{n} chapters}}'**
+  String occChapters(int n);
+
+  /// No description provided for @occSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}% covered'**
+  String occSeen(int n);
+
+  /// No description provided for @occNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'not started yet'**
+  String get occNotStarted;
+
+  /// No description provided for @occEvaluations.
+  ///
+  /// In en, this message translates to:
+  /// **'Assessments'**
+  String get occEvaluations;
+
+  /// No description provided for @occEvaluationCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{No assessment} =1{{n} assessment} other{{n} assessments}}'**
+  String occEvaluationCount(int n);
+
+  /// No description provided for @occEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get occEdit;
+
+  /// No description provided for @occPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous course'**
+  String get occPrevious;
+
+  /// No description provided for @occNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next course'**
+  String get occNext;
+
+  /// No description provided for @occWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours per week'**
+  String get occWeekly;
+
+  /// No description provided for @occLess.
+  ///
+  /// In en, this message translates to:
+  /// **'One hour less'**
+  String get occLess;
+
+  /// No description provided for @occMore.
+  ///
+  /// In en, this message translates to:
+  /// **'One hour more'**
+  String get occMore;
+
+  /// No description provided for @occWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Who teaches it?'**
+  String get occWho;
+
+  /// No description provided for @occTeacherSubjects.
+  ///
+  /// In en, this message translates to:
+  /// **'{subjects}, {n} h per week'**
+  String occTeacherSubjects(String subjects, int n);
+
+  /// No description provided for @occNewTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'No course this year'**
+  String get occNewTeacher;
+
+  /// No description provided for @occLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose later'**
+  String get occLater;
+
+  /// No description provided for @occSeeTeachers.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{See the teachers} =1{See the teacher} other{See all {n} teachers}}'**
+  String occSeeTeachers(int n);
+
+  /// No description provided for @occSearchTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a teacher or subject'**
+  String get occSearchTeacher;
+
+  /// No description provided for @occSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get occSearchClear;
+
+  /// No description provided for @occNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No teacher matches.'**
+  String get occNoMatch;
+
+  /// No description provided for @occWarnPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{{n} session is} other{{n} sessions are}} already in the timetable. Remember to remove some.'**
+  String occWarnPlaced(int n);
+
+  /// No description provided for @occWarnConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} already teaches elsewhere: {sessions}. These sessions will have to be moved in the timetable.'**
+  String occWarnConflict(String name, String sessions);
+
+  /// No description provided for @occSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get occSave;
+
+  /// No description provided for @occSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Course saved'**
+  String get occSaved;
+
+  /// No description provided for @occGiven.
+  ///
+  /// In en, this message translates to:
+  /// **'{course} goes to {name}'**
+  String occGiven(String course, String name);
+
+  /// No description provided for @occErrChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone else has just changed this course. These are its current values: make your change again.'**
+  String get occErrChanged;
+
+  /// No description provided for @occErrTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'This teacher is no longer available. Choose another one.'**
+  String get occErrTeacher;
+
+  /// No description provided for @occErrHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose between 1 and 10 hours per week.'**
+  String get occErrHours;
+
+  /// No description provided for @occErrOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Try again when the network is back.'**
+  String get occErrOffline;
+
+  /// No description provided for @occErrForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account may not edit courses.'**
+  String get occErrForbidden;
+
+  /// No description provided for @occErrServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server could not respond. Try again in a moment.'**
+  String get occErrServer;
+
+  /// No description provided for @occOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline. Courses are read and edited online: what you see may be out of date.'**
+  String get occOffline;
+
+  /// No description provided for @occNoClassTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No class open'**
+  String get occNoClassTitle;
+
+  /// No description provided for @occNoClassHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a class this year first.'**
+  String get occNoClassHint;
+
+  /// No description provided for @occEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No course in {name}'**
+  String occEmptyTitle(String name);
+
+  /// No description provided for @occNoGridHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This class does not follow a report card grid yet. Its courses appear once the grid is chosen.'**
+  String get occNoGridHint;
+
+  /// No description provided for @occEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This class’s grid has no course.'**
+  String get occEmptyHint;
 
   /// No description provided for @tjnEyebrow.
   ///

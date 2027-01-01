@@ -2323,6 +2323,15 @@ class AppConstants {
   static const String academicsTeacherJournalsEndpoint =
       '/api/v1/academics/journaux';
 
+  /// Les cours d'une classe, l'enseignant et les heures d'un cours
+  /// (`academics.course.write`), en ligne.
+  static String academicsClassCoursesEndpoint(String classroomId) =>
+      '/api/v1/academics/classes/$classroomId/cours';
+  static String academicsCourseTeachersEndpoint(String courseId) =>
+      '/api/v1/academics/cours/$courseId/enseignants';
+  static String academicsCourseAssignmentEndpoint(String courseId) =>
+      '/api/v1/academics/cours/$courseId/affectation';
+
   /// **GET** = les enseignants de l'école, par nom (`teacher.read`).
   static const String teachersEndpoint = '/api/v1/teachers';
 

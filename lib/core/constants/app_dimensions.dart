@@ -4239,6 +4239,15 @@ class AppDimensions {
   static const double crsColActions = 176.0;
   static const double crsColCourseActions = 200.0;
   static const double crsTableMin = 860.0;
+
+  /// Cours d'une classe.
+  static const double occTableMin = 780.0;
+  static const double occColTeacher = 230.0;
+  static const double occColWeek = 140.0;
+  static const double occColScale = 130.0;
+  static const double occColActions = 120.0;
+  static const double occDomainDot = 10.0;
+  static const double occHoursWidth = 64.0;
   static const double crsCoursesTableMin = 900.0;
   static const double crsPopin = 720.0;
   static const double crsPopinHead = 21.0;

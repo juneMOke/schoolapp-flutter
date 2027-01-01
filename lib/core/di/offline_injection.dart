@@ -23,6 +23,7 @@ import 'package:school_app_flutter/core/database/tenant/tenant_session.dart';
 import 'package:school_app_flutter/core/di/offline_modules/recouvrement_follow_up_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/recouvrement_v2_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/enrollment_dashboard_v2_di.dart';
+import 'package:school_app_flutter/core/di/offline_modules/class_courses_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/class_results_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/results_dashboard_di.dart';
 import 'package:school_app_flutter/core/di/offline_modules/school_calendar_di.dart';
@@ -394,6 +395,7 @@ void registerOfflineModules(GetIt getIt) {
   registerAcademicsOffline(getIt); // Notes / Cours (academics + schedule)
   registerCourseProgramme(getIt); // Programme de cours — après academics
   registerSchoolProgrammes(getIt); // Orga pédagogique ▸ Programmes
+  registerClassCourses(getIt); // Cours d'une classe (direction)
   registerTeacherJournals(getIt); // Journal des enseignants (direction)
   registerClassJournal(getIt); // Journal de classe — après le programme
   registerTeacherCourses(getIt); // Mes cours v2 — après le journal
