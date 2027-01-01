@@ -52096,10 +52096,361 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get accueilModuleTeachingDescription =>
-      'Les programmes de chaque niveau et les journaux de classe des enseignants.';
+      'Les programmes de chaque niveau, les cours de chaque classe et les journaux des enseignants.';
 
   @override
   String get subMenuTeacherJournals => 'Journal des enseignants';
+
+  @override
+  String get subMenuClassCourses => 'Cours';
+
+  @override
+  String get occEyebrow => 'Les cours d’une classe';
+
+  @override
+  String occCourses(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n cours',
+      one: '$n cours',
+      zero: 'Aucun cours',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String occHours(int n) {
+    return '$n h par semaine';
+  }
+
+  @override
+  String occStudents(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n élèves',
+      one: '$n élève',
+      zero: '$n élève',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String occRoom(String room) {
+    return 'Salle $room';
+  }
+
+  @override
+  String get occLevels => 'Niveau';
+
+  @override
+  String get occClasses => 'Classe';
+
+  @override
+  String get occViews => 'Cours à montrer';
+
+  @override
+  String get occAll => 'Tous les cours';
+
+  @override
+  String get occToPlace => 'Heures à placer';
+
+  @override
+  String get occToPlaceDetail => 'dans l’emploi du temps';
+
+  @override
+  String get occToAssign => 'À attribuer';
+
+  @override
+  String get occToAssignDetail => 'sans enseignant';
+
+  @override
+  String occListTitle(String name) {
+    return 'Cours de $name';
+  }
+
+  @override
+  String get occListHint => 'Rangés comme sur le bulletin.';
+
+  @override
+  String get occToPlaceHint => 'Il manque des séances dans l’emploi du temps.';
+
+  @override
+  String get occToAssignTitle => 'Cours à attribuer';
+
+  @override
+  String get occToAssignHint => 'Aucun enseignant n’est encore choisi.';
+
+  @override
+  String get occNoneToPlace => 'Toutes les heures sont placées.';
+
+  @override
+  String get occNoneToAssign => 'Chaque cours a son enseignant.';
+
+  @override
+  String get occTimetable => 'Emploi du temps';
+
+  @override
+  String get occColCourse => 'Cours';
+
+  @override
+  String get occColTeacher => 'Enseignant';
+
+  @override
+  String get occColWeek => 'Par semaine';
+
+  @override
+  String get occColScale => 'Barème';
+
+  @override
+  String get occColActions => 'Actions';
+
+  @override
+  String occDomainHours(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n heures',
+      one: '$n heure',
+      zero: '$n heure',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get occOtherDomain => 'Autres cours';
+
+  @override
+  String occHoursShort(int n) {
+    return '$n h';
+  }
+
+  @override
+  String get occHoursUnset => 'Heures à fixer';
+
+  @override
+  String get occAllPlaced => 'Toutes placées';
+
+  @override
+  String get occNonePlaced => 'Aucune placée';
+
+  @override
+  String occPlaced(int n, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n placées',
+      one: '$n placée',
+      zero: '$n placée',
+    );
+    return '$_temp0 sur $total';
+  }
+
+  @override
+  String occScale(int n) {
+    return 'Sur $n';
+  }
+
+  @override
+  String occExam(int n) {
+    return 'Examen sur $n';
+  }
+
+  @override
+  String get occNoExam => 'Sans examen';
+
+  @override
+  String occEditOne(String name) {
+    return 'Modifier $name';
+  }
+
+  @override
+  String occViewOne(String name) {
+    return 'Voir $name';
+  }
+
+  @override
+  String occTeacherLoad(int n) {
+    return '$n h par semaine dans l’école';
+  }
+
+  @override
+  String get occNoTeacher => 'Aucun enseignant pour ce cours.';
+
+  @override
+  String get occAssign => 'Attribuer';
+
+  @override
+  String get occPeriod => 'Période';
+
+  @override
+  String get occExamLabel => 'Examen';
+
+  @override
+  String get occProgramme => 'Programme';
+
+  @override
+  String occChapters(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n chapitres',
+      one: '$n chapitre',
+      zero: 'Aucun chapitre pour le moment',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String occSeen(int n) {
+    return '$n % vu';
+  }
+
+  @override
+  String get occNotStarted => 'pas encore commencé';
+
+  @override
+  String get occEvaluations => 'Évaluations';
+
+  @override
+  String occEvaluationCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n évaluations',
+      one: '$n évaluation',
+      zero: 'Aucune évaluation',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get occEdit => 'Modifier';
+
+  @override
+  String get occPrevious => 'Cours précédent';
+
+  @override
+  String get occNext => 'Cours suivant';
+
+  @override
+  String get occWeekly => 'Heures par semaine';
+
+  @override
+  String get occLess => 'Une heure de moins';
+
+  @override
+  String get occMore => 'Une heure de plus';
+
+  @override
+  String get occWho => 'Qui l’enseigne ?';
+
+  @override
+  String occTeacherSubjects(String subjects, int n) {
+    return '$subjects, $n h par semaine';
+  }
+
+  @override
+  String get occNewTeacher => 'Aucun cours cette année';
+
+  @override
+  String get occLater => 'Choisir plus tard';
+
+  @override
+  String occSeeTeachers(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Voir les $n enseignants',
+      one: 'Voir l’enseignant',
+      zero: 'Voir les enseignants',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get occSearchTeacher => 'Chercher un enseignant ou une matière';
+
+  @override
+  String get occSearchClear => 'Effacer la recherche';
+
+  @override
+  String get occNoMatch => 'Aucun enseignant ne correspond.';
+
+  @override
+  String occWarnPlaced(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n séances sont',
+      one: '$n séance est',
+      zero: '$n séance est',
+    );
+    return '$_temp0 déjà dans l’emploi du temps. Pensez à en retirer.';
+  }
+
+  @override
+  String occWarnConflict(String name, String sessions) {
+    return '$name a déjà cours ailleurs : $sessions. Ces séances seront à déplacer dans l’emploi du temps.';
+  }
+
+  @override
+  String get occSave => 'Enregistrer';
+
+  @override
+  String get occSaved => 'Cours enregistré';
+
+  @override
+  String occGiven(String course, String name) {
+    return '$course passe à $name';
+  }
+
+  @override
+  String get occErrChanged =>
+      'Ce cours vient d’être modifié par quelqu’un d’autre. Voici ses valeurs actuelles : refaites votre changement.';
+
+  @override
+  String get occErrTeacher =>
+      'Cet enseignant n’est plus disponible. Choisissez-en un autre.';
+
+  @override
+  String get occErrHours => 'Choisissez entre 1 et 10 heures par semaine.';
+
+  @override
+  String get occErrOffline =>
+      'Pas de connexion. Réessayez quand le réseau revient.';
+
+  @override
+  String get occErrForbidden =>
+      'Votre compte n’a pas le droit de modifier les cours.';
+
+  @override
+  String get occErrServer =>
+      'Le serveur n’a pas pu répondre. Réessayez dans un instant.';
+
+  @override
+  String get occOffline =>
+      'Hors connexion. Les cours se lisent et se modifient en ligne : ce que vous voyez peut dater.';
+
+  @override
+  String get occNoClassTitle => 'Aucune classe ouverte';
+
+  @override
+  String get occNoClassHint => 'Ouvrez d’abord une classe cette année.';
+
+  @override
+  String occEmptyTitle(String name) {
+    return 'Aucun cours en $name';
+  }
+
+  @override
+  String get occNoGridHint =>
+      'Cette classe ne suit pas encore de grille de bulletin. Ses cours arrivent dès que la grille est choisie.';
+
+  @override
+  String get occEmptyHint =>
+      'La grille de cette classe ne contient aucun cours.';
 
   @override
   String get tjnEyebrow => 'Journaux de classe';

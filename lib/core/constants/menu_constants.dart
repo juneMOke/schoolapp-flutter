@@ -157,6 +157,10 @@ class MenuConstants {
   /// des chapitres, les leçons laissées de côté.
   static const String schoolProgrammesId = 'op-prog';
 
+  /// Orga pédagogique ▸ Cours : les cours d'une classe, leur enseignant et
+  /// leurs heures.
+  static const String classCoursesId = 'op-cours';
+
   /// Orga pédagogique ▸ Journal des enseignants : la semaine de chacun, ses
   /// séances remplies et les journées à viser.
   static const String teacherJournalsId = 'op-journal';

@@ -279,6 +279,11 @@ class AccueilModulesFactory {
         ),
         _page(
           menuId: menuId,
+          subMenuId: MenuConstants.classCoursesId,
+          title: l10n.subMenuClassCourses,
+        ),
+        _page(
+          menuId: menuId,
           subMenuId: MenuConstants.teacherJournalsId,
           title: l10n.subMenuTeacherJournals,
         ),

@@ -8,7 +8,9 @@ import 'package:school_app_flutter/features/auth/presentation/widgets/permission
 import 'package:school_app_flutter/features/class_journal/domain/entities/journal_seance_key.dart';
 import 'package:school_app_flutter/features/class_journal/domain/services/journal_ids.dart';
 import 'package:school_app_flutter/features/home/presentation/bloc/navigation_bloc.dart';
+import 'package:school_app_flutter/features/schedule/presentation/timetable/pages/class_timetable_page.dart';
 import 'package:school_app_flutter/features/school_calendar/domain/services/calendar_days.dart';
+import 'package:school_app_flutter/features/teacher_journals/presentation/pages/teacher_journals_page.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 import 'package:school_app_flutter/router/app_routes_names.dart';
 
@@ -76,6 +78,31 @@ abstract final class CoursNavigation {
     );
   }
 
+  /// Le journal des enseignants (Orga pédagogique), à la semaine de [day].
+  static void openTeacherJournals(BuildContext context, {DateTime? day}) =>
+      _open(
+        context,
+        MenuConstants.teacherJournalsId,
+        AppLocalizations.of(context)!.subMenuTeacherJournals,
+        {
+          if (day != null)
+            TeacherJournalsPage.weekParam: CalendarDays.format(
+              DateTime(day.year, day.month, day.day - day.weekday + 1),
+            ),
+        },
+        menuId: MenuConstants.teachingMenuId,
+      );
+
+  /// L'emploi du temps d'une classe (Agenda & Horaires).
+  static void openClassTimetable(BuildContext context, String classroomId) =>
+      _open(
+        context,
+        MenuConstants.classTimetableId,
+        AppLocalizations.of(context)!.occTimetable,
+        {ClassTimetablePage.classParam: classroomId},
+        menuId: MenuConstants.agendaMenuId,
+      );
+
   /// Le jour que porte l'adresse à l'arrivée ; `null` : aucun.
   static DateTime? requestedDay(BuildContext context) {
     final router = LocationQuery.ownedBy(context);
@@ -88,8 +115,9 @@ abstract final class CoursNavigation {
     BuildContext context,
     String subMenuId,
     String title,
-    Map<String, String> params,
-  ) {
+    Map<String, String> params, {
+    String menuId = MenuConstants.coursesMenuId,
+  }) {
     final router = GoRouter.maybeOf(context);
     if (router != null) {
       router.go(
@@ -101,11 +129,7 @@ abstract final class CoursNavigation {
       return;
     }
     context.read<NavigationBloc>().add(
-      SubMenuItemSelected(
-        menuId: MenuConstants.coursesMenuId,
-        subMenuId: subMenuId,
-        title: title,
-      ),
+      SubMenuItemSelected(menuId: menuId, subMenuId: subMenuId, title: title),
     );
   }
 }
