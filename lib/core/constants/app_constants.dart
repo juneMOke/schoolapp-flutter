@@ -1339,7 +1339,10 @@ class AppConstants {
   // classe.
   // v225 (2027-01-01) : Cours v2, suivi du journal — visas, remarques et
   // relances de la direction, réponses de l'enseignant. Palier d'école.
-  static const int offlineDbSchemaVersion = 225;
+  //
+  // v226 (2027-01-01) : Cours v2 — un cours arrêté garde ses notes en lecture
+  // (`ref_cours.arrete_le`) ; les cours se re-tirent. Palier d'école.
+  static const int offlineDbSchemaVersion = 226;
 
   /// Dernière version de la base unique HÉRITÉE : là où l'escalier
   /// `migrateOfflineDatabase` s'arrête pour toujours.
@@ -2331,6 +2334,8 @@ class AppConstants {
       '/api/v1/academics/cours/$courseId/enseignants';
   static String academicsCourseAssignmentEndpoint(String courseId) =>
       '/api/v1/academics/cours/$courseId/affectation';
+  static String academicsCourseStopEndpoint(String courseId) =>
+      '/api/v1/academics/cours/$courseId/arret';
 
   /// **GET** = les enseignants de l'école, par nom (`teacher.read`).
   static const String teachersEndpoint = '/api/v1/teachers';

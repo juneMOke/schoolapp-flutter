@@ -9,6 +9,9 @@ abstract final class CourseRefusal {
   static const hours = 'COURS_HOURS_OUT_OF_RANGE';
   static const teacher = 'COURS_TEACHER_UNKNOWN';
 
+  /// Une clôture de bulletins tourne sur la classe.
+  static const closing = 'CLASS_CLOSURE_RUNNING';
+
   static String? of(Failure failure) =>
       failure is ApiErrorDetails ? failure.detailCode : null;
 }
@@ -24,5 +27,11 @@ abstract interface class ClassCoursesRepository {
     ClassCourse course, {
     required String? teacherId,
     required int? hours,
+  });
+
+  /// Arrête le cours, ou le reprend ; rend le cours à jour.
+  Future<Either<Failure, ClassCourse>> setStopped(
+    ClassCourse course, {
+    required bool stopped,
   });
 }

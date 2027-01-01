@@ -238,6 +238,7 @@ abstract final class CoteLabels {
   static String rejection(AppLocalizations l10n, String? reason) =>
       switch (reason) {
         'PERIODE_CLOSE' => l10n.coteRejectedClosed,
+        'COURS_STOPPED' => l10n.coteRejectedStopped,
         'OUT_OF_RANGE' => l10n.coteRejectedRange,
         'NO_EXAM' => l10n.coteRejectedNoExam,
         'STATUT_WITH_VALUE' => l10n.coteRejectedStatutWithValue,

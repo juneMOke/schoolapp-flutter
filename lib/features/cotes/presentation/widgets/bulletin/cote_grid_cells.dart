@@ -170,6 +170,8 @@ class _LockedCell extends StatelessWidget {
           weight: FontWeight.w600,
           tooltip: rejected
               ? CoteLabels.rejection(l10n, cell?.rejectionReason)
+              : cours.arrete
+              ? l10n.coteCellStopped
               : l10n.coteCellLocked,
           semanticLabel: l10n.coteCellSemantics(
             cours.branche,

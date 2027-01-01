@@ -152,19 +152,24 @@ class ClassCoursesCubit extends Cubit<ClassCoursesState> {
   Future<Either<Failure, List<TeacherChoice>>> teachers(String courseId) =>
       _repository.teachers(courseId);
 
-  /// Enregistre l'enseignant et les heures. La charge des autres cours change
-  /// aussi : la classe se relit derrière.
   Future<Either<Failure, ClassCourse>> assign(
     ClassCourse course, {
     required String? teacherId,
     required int? hours,
-  }) async {
+  }) => _write(_repository.assign(course, teacherId: teacherId, hours: hours));
+
+  Future<Either<Failure, ClassCourse>> setStopped(
+    ClassCourse course, {
+    required bool stopped,
+  }) => _write(_repository.setStopped(course, stopped: stopped));
+
+  /// Un geste sur un cours. Il change aussi la charge affichée sur les autres
+  /// : la classe se relit derrière.
+  Future<Either<Failure, ClassCourse>> _write(
+    Future<Either<Failure, ClassCourse>> gesture,
+  ) async {
     final classroomId = state.classroomId;
-    final result = await _repository.assign(
-      course,
-      teacherId: teacherId,
-      hours: hours,
-    );
+    final result = await gesture;
     if (classroomId != state.classroomId) return result;
     final saved = result.toOption().toNullable();
     if (saved != null) {

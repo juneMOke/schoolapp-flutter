@@ -92,6 +92,7 @@ class CourseTrackingReader {
     final evaluations = await _evaluations.ofCourse(
       await _academics.getEvaluationsForCours(detail.coursId),
       classroomId: detail.classroomId,
+      stopped: detail.arreteLe != null,
     );
     final dates = {
       for (final sp in await _ref.getSousPeriodesForPeriodes([

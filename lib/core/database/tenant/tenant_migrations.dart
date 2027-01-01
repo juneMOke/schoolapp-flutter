@@ -452,6 +452,23 @@ Future<void> migrateTenantDatabase(
   if (upTo(225)) {
     await _createTables(db, journalReviewTables);
   }
+  if (upTo(226)) {
+    await _stoppedCourses(db);
+  }
+}
+
+/// v226 — Cours v2, « Arrêter un cours ». Une version d'avant a pu tirer un
+/// cours arrêté sans le savoir : les cours se re-tirent (lecture seule).
+Future<void> _stoppedCourses(DatabaseExecutor db) async {
+  await _addColumnIfTable(db, 'ref_cours', 'arrete_le');
+  final hasMeta = await db.rawQuery(
+    "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'sync_meta'",
+  );
+  if (hasMeta.isEmpty) return;
+  await db.execute(
+    "DELETE FROM sync_meta WHERE resource = 'academics_cours' "
+    "OR substr(resource, 1, 16) = 'academics_cours@'",
+  );
 }
 
 /// v219 — Cours v2 : brouillon, annonce et fiche modifiable d'une évaluation,

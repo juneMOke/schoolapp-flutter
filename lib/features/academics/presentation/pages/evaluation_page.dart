@@ -7,6 +7,7 @@ import 'package:school_app_flutter/core/auth/permissions.dart';
 import 'package:school_app_flutter/core/components/keyboard/page_action_shortcut.dart';
 import 'package:school_app_flutter/core/components/motion/et_popin_route.dart';
 import 'package:school_app_flutter/core/components/skeletons/eteelo_list_skeleton.dart';
+import 'package:school_app_flutter/core/components/status/eteelo_notice.dart';
 import 'package:school_app_flutter/core/helpers/support_contact.dart';
 import 'package:school_app_flutter/core/layout/page_content_width.dart';
 import 'package:school_app_flutter/core/navigation/discard_changes_confirmation.dart';
@@ -52,6 +53,7 @@ import 'package:school_app_flutter/features/auth/presentation/bloc/auth_bloc.dar
 import 'package:school_app_flutter/features/auth/presentation/bloc/auth_event.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/permission_gate.dart';
 import 'package:school_app_flutter/features/auth/presentation/widgets/session_write_gate.dart';
+import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Une évaluation ouverte : son bandeau, et ses quatre étapes — le sujet, la
 /// copie, les notes, la publication.
@@ -247,9 +249,10 @@ class _EvaluationViewState extends State<_EvaluationView>
     EvalDetailState detail,
     SaisieNotesState grid,
   ) {
-    final canWrite = PermissionGate.allows(context, const [
-      Perm.academicsGradeWrite,
-    ]);
+    final stopped = _page.item.course.stopped;
+    final canWrite =
+        !stopped &&
+        PermissionGate.allows(context, const [Perm.academicsGradeWrite]);
     final sujet = detail.sujet;
     return AppPageBackground(
       width: PageContentWidth.wide,
@@ -283,6 +286,10 @@ class _EvaluationViewState extends State<_EvaluationView>
                       )
                     : null,
               ),
+              if (stopped)
+                EteeloNotice.warning(
+                  AppLocalizations.of(context)!.crsEvStopped,
+                ),
               if (EvaluationRefusals.any(evaluation))
                 EvaluationRefusals(
                   eval: evaluation,

@@ -380,6 +380,7 @@ class CourseOfflineRepositoryImpl implements CourseRepository {
                 ligneBareme.maxExamenParPeriodeScolaire,
           ),
           chapitresDisponibles: chapitresDisponibles,
+          arreteLe: DateTime.tryParse(cours.arreteLe ?? ''),
         ),
       );
     } catch (e) {

@@ -15,6 +15,7 @@ import 'package:school_app_flutter/features/class_courses/presentation/cubit/cla
 import 'package:school_app_flutter/features/class_courses/presentation/widgets/class_courses_view.dart';
 import 'package:school_app_flutter/features/class_courses/presentation/widgets/course_edit_popin.dart';
 import 'package:school_app_flutter/features/class_courses/presentation/widgets/course_preview_popin.dart';
+import 'package:school_app_flutter/features/class_courses/presentation/widgets/course_stop_popin.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
 /// Orga pédagogique ▸ Cours : les cours d'une classe, leur enseignant et
@@ -65,21 +66,30 @@ class _ClassCoursesPageState extends State<ClassCoursesPage> {
   /// La fenêtre suit `state.courseId`, posé par un geste ou par l'adresse.
   Future<void> _preview() async {
     _previewing = true;
-    final toEdit = await showKubaPopin<ClassCourse>(
+    final asked = await showKubaPopin<CourseGesture>(
       context,
       CoursePreviewPopin(cubit: _cubit),
     );
     _previewing = false;
     if (!mounted) return;
     _cubit.openCourse(null);
-    if (toEdit != null) await _edit(toEdit);
+    switch (asked) {
+      case (:final course, action: CourseAction.edit):
+        await _edit(course);
+      case (:final course, action: CourseAction.stop):
+        await _stop(course);
+      case null:
+    }
   }
 
-  Future<void> _edit(ClassCourse course) async {
-    final saved = await showKubaPopin<bool>(
-      context,
-      CourseEditPopin(cubit: _cubit, course: course),
-    );
+  Future<void> _edit(ClassCourse course) =>
+      _gesture(course, CourseEditPopin(cubit: _cubit, course: course));
+
+  Future<void> _stop(ClassCourse course) =>
+      _gesture(course, CourseStopPopin(cubit: _cubit, course: course));
+
+  Future<void> _gesture(ClassCourse course, Widget popin) async {
+    final saved = await showKubaPopin<bool>(context, popin);
     if (mounted && saved == true) _cubit.highlight(course.id);
   }
 

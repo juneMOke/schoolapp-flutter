@@ -209,10 +209,12 @@ class CoteCourseProgress {
     var filled = 0, expected = 0;
     for (final c in cours) {
       for (final column in unit.inputsOf(c)) {
-        expected += eleves.length;
         for (final e in eleves) {
           final cell = cells.cell(e.studentId, c.coursId, column.id);
-          if (cell?.isFilled ?? false) filled++;
+          final done = cell?.isFilled ?? false;
+          if (done) filled++;
+          // Un cours arrêté n'attend plus de note.
+          if (done || !c.arrete) expected++;
         }
       }
     }

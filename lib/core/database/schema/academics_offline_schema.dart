@@ -131,6 +131,8 @@ const TableSchema refRecurringSessionsTable = TableSchema(
 ///
 /// v209 — `sans_examen` : les périodes scolaires où la direction a déclaré ce
 /// cours « sans examen », ids séparés par une virgule.
+///
+/// v226 — `arrete_le` (ISO) : le cours est arrêté, ses notes sont en lecture.
 const TableSchema refCoursTable = TableSchema(
   name: 'ref_cours',
   createTableSql: '''
@@ -141,6 +143,7 @@ const TableSchema refCoursTable = TableSchema(
       ligne_bareme_id TEXT NOT NULL,
       teacher_id TEXT,
       sans_examen TEXT,
+      arrete_le TEXT,
       server_updated_at INTEGER,
       synced_at INTEGER NOT NULL
     )

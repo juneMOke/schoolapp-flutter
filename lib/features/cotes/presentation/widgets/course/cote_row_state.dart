@@ -44,7 +44,7 @@ class CoteRowState extends StatelessWidget {
     if (data.locked) {
       return _Pill(
         icon: Icons.lock_outline,
-        label: l10n.coteRowLocked,
+        label: data.cours.arrete ? l10n.coteCourseStopped : l10n.coteRowLocked,
         ink: AppColors.textSecondary,
         surface: AppColors.bleuArdoiseSoft,
       );

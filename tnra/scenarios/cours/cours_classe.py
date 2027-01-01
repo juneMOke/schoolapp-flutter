@@ -3,7 +3,8 @@ import functools
 import os
 
 from scenarios import scenario
-from scenarios.cours.gestes import api, attend_base, cache, couper_reseau, montre, ouvrir, outils, pause, rendre_reseau
+from scenarios.cours.gestes import (EVALUATIONS, api, attend_base, cache, couper_reseau, cours as mon_cours, montre, ouvrir, outils, pause,
+                                    rendre_reseau)
 
 COURS = "/home/op-cours"
 
@@ -151,6 +152,65 @@ def sans_droit(a):
     cache(a, "Les cours d’une classe")
     code = api("GET", f"/academics/classes/{classe()}/cours")[0]
     a.verifie(code == 403, f"Le serveur devrait refuser la lecture à un enseignant : {code}.")
+
+
+def arreter_ou_reprendre(cours, arrete):
+    return direction("PUT", f"/cours/{cours['id']}/arret", {"arrete": arrete, "version": cours["version"]})
+
+
+@scenario("L8 Arrêter un cours, puis le reprendre", "op-cours", "direction", ecrit=True, ordre=127)
+def arreter(a):
+    cours = premier()
+    notes = lambda: a.base("select count(*) from note_evaluation n join evaluation e on e.id = n.evaluation_id "
+                           f"where e.cours_id = '{cours['id']}'")
+    avant = notes()
+    try:
+        ouvrir(a, COURS, "h par semaine dans l’école", classe=classe(), cours=cours["id"])
+        a.toucher("Arrêter")
+        montre(a, "Un cours n’est jamais supprimé")
+        a.capture("cours-l8-arreter")
+        a.toucher("Arrêter le cours")
+        montre(a, "Cours arrêtés", "Arrêté le")
+        frais = next(c for c in tous() if c["id"] == cours["id"])
+        a.verifie(frais["arreteLe"] and not frais["seances"], "Le cours arrêté garde des séances, ou n'est pas arrêté.")
+        a.verifie(notes() == avant, "Des notes ont disparu.")
+        ouvrir(a, COURS, "Arrêté le", classe=classe(), cours=cours["id"])
+        a.toucher("Reprendre")
+        montre(a, "Ses séances sont à replacer")
+        a.toucher("Reprendre le cours")
+        a.attendre(lambda: next(c for c in tous() if c["id"] == cours["id"])["arreteLe"] is None, "le cours repris")
+    finally:
+        frais = next(c for c in tous() if c["id"] == cours["id"])
+        if frais["arreteLe"]:
+            arreter_ou_reprendre(frais, False)
+
+
+@scenario("L9 Cours arrêté : l'enseignant lit, le serveur refuse d'écrire", "course-evaluations", "enseignant", ecrit=True, ordre=128)
+def lecture_seule(a):
+    ici = mon_cours()
+    salle = a.base(f"select classroom_id from cours where id = '{ici}'")
+
+    def lu():
+        code, corps = direction("GET", f"/classes/{salle}/cours")
+        a.verifie(code == 200, f"Lecture refusée : {code}")
+        return next(c for d in corps["domaines"] for c in d["cours"] if c["id"] == ici)
+
+    sous_periode = a.base(f"select sous_periode_id from evaluation where cours_id = '{ici}' and sous_periode_id is not null limit 1")
+    code, corps = arreter_ou_reprendre(lu(), True)
+    a.verifie(code == 200, f"Arrêt refusé : {code} {corps}")
+    try:
+        code, corps = api("POST", f"/academics/cours/{ici}/evaluations",
+                          {"type": "INTERRO", "date": "2027-01-12", "maxPoints": 10, "sousPeriodeId": sous_periode})
+        a.verifie(code == 422 and "COURS_STOPPED" in str(corps), f"Création acceptée ou mal refusée : {code} {corps}")
+        code, corps = direction("GET", f"/cotes?classroomId={salle}")
+        a.verifie(code == 200 and all(k in str(corps) for k in ("arreteLe", "epreuvesHorsCalcul", "evalsHorsCalcul")),
+                  f"La saisie des notes ne connaît pas l'arrêt : {code}")
+        ouvrir(a, EVALUATIONS, "La direction a arrêté ce cours", cours=ici)
+        cache(a, "Nouvelle évaluation")
+        a.capture("cours-l9-enseignant")
+    finally:
+        code, corps = arreter_ou_reprendre(lu(), False)
+    a.verifie(code == 200, f"Reprise refusée : {code} {corps}")
 
 
 @scenario("J9 Cours ▸ Journal de classe mène la direction au Journal des enseignants", "op-journal", "direction", ordre=108)

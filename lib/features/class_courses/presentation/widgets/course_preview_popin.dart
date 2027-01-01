@@ -7,6 +7,7 @@ import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_radius.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
+import 'package:school_app_flutter/features/academics/presentation/widgets/banner/cours_hero.dart';
 import 'package:school_app_flutter/features/academics/presentation/widgets/suivi/popins/suivi_popin_parts.dart';
 import 'package:school_app_flutter/features/academics/presentation/widgets/suivi/suivi_table.dart';
 import 'package:school_app_flutter/features/class_courses/domain/entities/class_courses.dart';
@@ -16,8 +17,14 @@ import 'package:school_app_flutter/features/class_courses/presentation/widgets/c
 import 'package:school_app_flutter/features/school_programmes/presentation/widgets/common/programme_parts.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
 
+/// Ce que la fenêtre demande en se refermant ; [stop] arrête ou reprend.
+enum CourseAction { edit, stop }
+
+typedef CourseGesture = ({ClassCourse course, CourseAction action});
+
 /// Un cours en entier. Il suit `state.courseId` ; ‹ › passent au voisin dans
-/// la liste affichée. Refermée par « Modifier », elle rend le cours.
+/// la liste affichée. Refermée par un bouton, elle rend
+/// le geste demandé.
 class CoursePreviewPopin extends StatelessWidget {
   final ClassCoursesCubit cubit;
 
@@ -43,17 +50,21 @@ class CoursePreviewPopin extends StatelessWidget {
     ClassCourse course,
   ) {
     final l10n = AppLocalizations.of(context)!;
-    final shown = [for (final d in state.shown) ...d.courses];
+    final shown = course.stopped
+        ? state.stopped
+        : [for (final d in state.shown) ...d.courses];
     final index = shown.indexWhere((c) => c.id == course.id);
     final domain = state.data!.domains
         .where((d) => d.courses.contains(course))
         .firstOrNull
         ?.label;
-    void edit() => Navigator.of(context).pop(course);
+    void ask(CourseAction action) =>
+        Navigator.of(context).pop((course: course, action: action));
+    void edit() => ask(CourseAction.edit);
     return KubaPopin(
       width: AppDimensions.crsPopin,
-      leading: const ProgrammeTile(
-        color: AppColors.bleuArdoise,
+      leading: ProgrammeTile(
+        color: course.stopped ? AppColors.textMutedAa : AppColors.bleuArdoise,
         size: AppDimensions.crsTileHero,
       ),
       overtitle: state.data!.name,
@@ -67,6 +78,8 @@ class CoursePreviewPopin extends StatelessWidget {
               color: AppColors.kubaBannerOn,
             ),
           ),
+        if (ClassCourseLabels.stopped(context, course) case final text?)
+          CoursHeroMeta(Icons.block_rounded, text),
       ],
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -77,8 +90,11 @@ class CoursePreviewPopin extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 _teacher(l10n, course, edit),
-                const Divider(height: AppSpacing.xl, color: AppColors.border),
-                _week(context, l10n, course),
+                // Arrêté, il n'a plus d'heures à placer.
+                if (!course.stopped) ...[
+                  const Divider(height: AppSpacing.xl, color: AppColors.border),
+                  _week(context, l10n, course),
+                ],
               ],
             ),
           ),
@@ -105,9 +121,18 @@ class CoursePreviewPopin extends StatelessWidget {
         onIndex: (i) => cubit.openCourse(shown[i].id),
         previousTooltip: l10n.occPrevious,
         nextTooltip: l10n.occNext,
-        label: l10n.occEdit,
-        icon: Icons.edit_outlined,
-        onOpen: edit,
+        label: course.stopped ? l10n.occResume : l10n.occEdit,
+        icon: course.stopped ? Icons.replay_rounded : Icons.edit_outlined,
+        onOpen: () =>
+            ask(course.stopped ? CourseAction.stop : CourseAction.edit),
+        secondary: course.stopped
+            ? null
+            : KubaButton(
+                label: l10n.occStop,
+                icon: Icons.block_rounded,
+                tone: KubaButtonTone.outline,
+                onPressed: () => ask(CourseAction.stop),
+              ),
       ),
     );
   }
@@ -129,12 +154,13 @@ class CoursePreviewPopin extends StatelessWidget {
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         Text(l10n.occNoTeacher, style: AppTypography.bodyMedium),
-        KubaButton(
-          label: l10n.occAssign,
-          tone: KubaButtonTone.secondary,
-          dense: true,
-          onPressed: onAssign,
-        ),
+        if (!course.stopped)
+          KubaButton(
+            label: l10n.occAssign,
+            tone: KubaButtonTone.secondary,
+            dense: true,
+            onPressed: onAssign,
+          ),
       ],
     ),
   };

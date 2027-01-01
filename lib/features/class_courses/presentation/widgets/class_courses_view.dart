@@ -12,6 +12,7 @@ import 'package:school_app_flutter/features/class_courses/domain/entities/class_
 import 'package:school_app_flutter/features/class_courses/presentation/cubit/class_courses_cubit.dart';
 import 'package:school_app_flutter/features/class_courses/presentation/widgets/class_courses_hero.dart';
 import 'package:school_app_flutter/features/class_courses/presentation/widgets/class_courses_list.dart';
+import 'package:school_app_flutter/features/class_courses/presentation/widgets/stopped_courses.dart';
 import 'package:school_app_flutter/features/school_programmes/presentation/widgets/common/programme_parts.dart';
 import 'package:school_app_flutter/features/school_programmes/presentation/widgets/common/programmes_states.dart';
 import 'package:school_app_flutter/l10n/app_localizations.dart';
@@ -63,7 +64,7 @@ class ClassCoursesView extends StatelessWidget {
         Icons.menu_book_outlined,
         l10n.occListTitle(data.name),
         l10n.occListHint,
-        l10n.occEmptyHint,
+        l10n.occAllStopped,
       ),
       CoursesView.toPlace => (
         Icons.calendar_today_outlined,
@@ -79,36 +80,48 @@ class ClassCoursesView extends StatelessWidget {
       ),
     };
     final shown = state.shown;
+    final stopped = state.stopped;
+    final list = ResultsPanel(
+      icon: icon,
+      tone: AppColors.bleuArdoise,
+      toneSoft: AppColors.bleuArdoiseSoft,
+      title: title,
+      subtitle: shown.isEmpty ? null : hint,
+      action: state.view == CoursesView.toPlace && shown.isNotEmpty
+          ? KubaButton(
+              label: l10n.occTimetable,
+              icon: Icons.calendar_today_outlined,
+              tone: KubaButtonTone.secondary,
+              squared: true,
+              onPressed: () =>
+                  CoursNavigation.openClassTimetable(context, data.classroomId),
+            )
+          : null,
+      child: shown.isEmpty
+          ? ProgrammeEmptyLine(none)
+          : ClassCoursesList(
+              domains: shown,
+              all: data.domains,
+              savedId: state.savedId,
+              onOpen: (c) => cubit.openCourse(c.id),
+              onEdit: onEdit,
+            ),
+    );
     return EtStepSwitcher(
       stepKey: (state.classroomId, state.view),
       forward: true,
-      child: ResultsPanel(
-        icon: icon,
-        tone: AppColors.bleuArdoise,
-        toneSoft: AppColors.bleuArdoiseSoft,
-        title: title,
-        subtitle: shown.isEmpty ? null : hint,
-        action: state.view == CoursesView.toPlace && shown.isNotEmpty
-            ? KubaButton(
-                label: l10n.occTimetable,
-                icon: Icons.calendar_today_outlined,
-                tone: KubaButtonTone.secondary,
-                squared: true,
-                onPressed: () => CoursNavigation.openClassTimetable(
-                  context,
-                  data.classroomId,
-                ),
-              )
-            : null,
-        child: shown.isEmpty
-            ? ProgrammeEmptyLine(none)
-            : ClassCoursesList(
-                domains: shown,
-                all: data.domains,
-                savedId: state.savedId,
-                onOpen: (c) => cubit.openCourse(c.id),
-                onEdit: onEdit,
-              ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppSpacing.lg,
+        children: [
+          list,
+          if (stopped.isNotEmpty)
+            StoppedCourses(
+              courses: stopped,
+              savedId: state.savedId,
+              onOpen: (c) => cubit.openCourse(c.id),
+            ),
+        ],
       ),
     );
   }

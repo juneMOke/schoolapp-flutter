@@ -3314,6 +3314,12 @@ abstract class AppLocalizations {
   /// **'Publishing failed. Try again.'**
   String get publicationFailed;
 
+  /// No description provided for @evalRejectionStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected: course stopped'**
+  String get evalRejectionStopped;
+
   /// No description provided for @evalRejectionPeriodClosed.
   ///
   /// In en, this message translates to:
@@ -3349,6 +3355,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Course declared without an exam'**
   String get noteRejectionNoExam;
+
+  /// No description provided for @noteRejectionStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Course stopped'**
+  String get noteRejectionStopped;
 
   /// No description provided for @noteRejectionPeriodeClose.
   ///
@@ -39015,6 +39027,18 @@ abstract class AppLocalizations {
   /// **'Average of the assessments: {value}'**
   String coteCellReplaces(String value);
 
+  /// No description provided for @coteCellStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Course stopped'**
+  String get coteCellStopped;
+
+  /// No description provided for @coteCourseStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped'**
+  String get coteCourseStopped;
+
   /// No description provided for @coteCellLocked.
   ///
   /// In en, this message translates to:
@@ -39056,6 +39080,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This course has no exam'**
   String get coteCellNoExam;
+
+  /// No description provided for @coteRejectedStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected: the course was stopped in the meantime. The server did not keep it.'**
+  String get coteRejectedStopped;
 
   /// No description provided for @coteRejectedClosed.
   ///
@@ -74033,6 +74063,18 @@ abstract class AppLocalizations {
   /// **'{evaluations}, current'**
   String crsEvCurrent(String evaluations);
 
+  /// No description provided for @crsEvStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'The school has stopped this course: its evaluations and marks stay readable.'**
+  String get crsEvStopped;
+
+  /// No description provided for @crsEvStoppedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Course stopped'**
+  String get crsEvStoppedShort;
+
   /// No description provided for @crsEvClosed.
   ///
   /// In en, this message translates to:
@@ -75335,6 +75377,12 @@ abstract class AppLocalizations {
   /// **'a grade is already entered.'**
   String get crsEdReasonLocked;
 
+  /// No description provided for @crsEdReasonStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'the course has been stopped.'**
+  String get crsEdReasonStopped;
+
   /// No description provided for @crsEdReasonClosed.
   ///
   /// In en, this message translates to:
@@ -76480,6 +76528,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This class’s grid has no course.'**
   String get occEmptyHint;
+
+  /// No description provided for @occStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get occStop;
+
+  /// No description provided for @occResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get occResume;
+
+  /// No description provided for @occStopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop {name}?'**
+  String occStopTitle(String name);
+
+  /// No description provided for @occResumeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume {name}?'**
+  String occResumeTitle(String name);
+
+  /// No description provided for @occStopNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'A course is never deleted: its marks and assessments are kept, and you can resume it.'**
+  String get occStopNotice;
+
+  /// No description provided for @occStopSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{{n} sessions leave the timetable} =1{{n} session leaves the timetable} other{{n} sessions leave the timetable}}'**
+  String occStopSessions(int n);
+
+  /// No description provided for @occStopTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can still read the marks'**
+  String occStopTeacher(String name);
+
+  /// No description provided for @occStopMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Periods and exams already marked still count in the report card'**
+  String get occStopMarked;
+
+  /// No description provided for @occStopUnmarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Those without any mark leave the calculation, for the whole class'**
+  String get occStopUnmarked;
+
+  /// No description provided for @occStopSealed.
+  ///
+  /// In en, this message translates to:
+  /// **'Report cards already closed do not change'**
+  String get occStopSealed;
+
+  /// No description provided for @occResumeCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'All its periods count in the report card again'**
+  String get occResumeCounts;
+
+  /// No description provided for @occResumeSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Its sessions have to be placed in the timetable again'**
+  String get occResumeSessions;
+
+  /// No description provided for @occStopConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop the course'**
+  String get occStopConfirm;
+
+  /// No description provided for @occResumeConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume the course'**
+  String get occResumeConfirm;
+
+  /// No description provided for @occStoppedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is stopped, its marks are kept'**
+  String occStoppedDone(String name);
+
+  /// No description provided for @occResumedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} resumes'**
+  String occResumedDone(String name);
+
+  /// No description provided for @occStoppedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped courses'**
+  String get occStoppedTitle;
+
+  /// No description provided for @occStoppedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Their marks and assessments are kept.'**
+  String get occStoppedHint;
+
+  /// No description provided for @occStoppedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped on {date}'**
+  String occStoppedOn(String date);
+
+  /// No description provided for @occKept.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{No assessment} =1{{n} assessment kept} other{{n} assessments kept}}'**
+  String occKept(int n);
+
+  /// No description provided for @occAllStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'All of this class’s courses are stopped.'**
+  String get occAllStopped;
+
+  /// No description provided for @occErrClosing.
+  ///
+  /// In en, this message translates to:
+  /// **'Report cards are being closed for this class. Try again once it is done.'**
+  String get occErrClosing;
 
   /// No description provided for @tjnEyebrow.
   ///

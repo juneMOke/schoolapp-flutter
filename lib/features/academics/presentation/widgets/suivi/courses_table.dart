@@ -122,6 +122,7 @@ class CoursesTable extends StatelessWidget {
     final muted = AppTypography.bodySmall.copyWith(
       color: AppColors.textMutedAa,
     );
+    if (course.stopped) return Text(l10n.crsEvStoppedShort, style: muted);
     final next = course.nextOn(today);
     if (next == null) return Text(l10n.crsEvNoNext, style: muted);
     return Column(

@@ -79,6 +79,7 @@ class _CoteCourseViewState extends State<CoteCourseView> {
     final students = [for (final e in eleves) e.studentId];
     final key = [
       cours.coursId,
+      '${cours.arrete}',
       unit.id,
       for (final c in unit.inputs) '${c.id}:${c.locked}',
       ...students,

@@ -19,7 +19,9 @@ class CoteCourseItem {
     this.alerts = 0,
   });
 
-  bool completeFor(int students) => done == students && invalid == 0;
+  /// Un cours arrêté n'attend plus rien.
+  bool completeFor(int students) =>
+      cours.arrete || (done == students && invalid == 0);
 }
 
 /// Un domaine du bulletin et ses cours de l'étape, dans l'ordre du bulletin

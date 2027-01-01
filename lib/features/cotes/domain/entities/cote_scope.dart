@@ -51,6 +51,9 @@ class CoteColumn extends Equatable {
   /// Pour une étape : l'id de son éval, quand la grille en a une.
   final String? evalId;
 
+  /// Les sous-périodes qu'un total de groupe additionne.
+  final List<String> sousPeriodeIds;
+
   const CoteColumn({
     required this.id,
     required this.kind,
@@ -62,6 +65,7 @@ class CoteColumn extends Equatable {
     this.intitule,
     this.sousPeriodeId,
     this.evalId,
+    this.sousPeriodeIds = const [],
   });
 
   bool get isInput =>
@@ -81,12 +85,16 @@ class CoteColumn extends Equatable {
   };
 
   /// Faux pour l'examen ou l'éval d'étape d'un cours qui n'en a pas, ou
-  /// déclaré « sans examen » sur la période : pas de
+  /// déclaré « sans examen » sur la période, et pour une note sortie du
+  /// calcul avec l'arrêt du cours : pas de
   /// cellule, et rien dans les notes attendues ni dans les maxima.
   bool appliesTo(CoteCours cours) => switch (kind) {
     CoteColumnKind.examen => cours.hasExamenIn(periodeId),
-    CoteColumnKind.evalEtape => cours.hasEvalEtape,
-    _ => true,
+    CoteColumnKind.evalEtape =>
+      cours.hasEvalEtape && !cours.evalsHorsCalcul.contains(sousPeriodeId),
+    CoteColumnKind.periode => !cours.epreuvesHorsCalcul.contains(id),
+    CoteColumnKind.etape => !cours.etapeHorsCalcul(sousPeriodeId),
+    CoteColumnKind.totalGroupe => true,
   };
 
   int maxFor(CoteCours cours) => switch (kind) {
@@ -94,7 +102,8 @@ class CoteColumn extends Equatable {
     CoteColumnKind.evalEtape => cours.maxEvalSousPeriode,
     CoteColumnKind.examen => cours.maxExamenFor(periodeId),
     CoteColumnKind.totalGroupe =>
-      sousPeriodeCount * cours.maxJournalier +
+      (sousPeriodeCount - sousPeriodeIds.where(cours.etapeHorsCalcul).length) *
+              cours.maxJournalier +
           (groupHasExamen ? cours.maxExamenFor(periodeId) : 0),
   };
 
@@ -110,5 +119,6 @@ class CoteColumn extends Equatable {
     intitule,
     sousPeriodeId,
     evalId,
+    sousPeriodeIds,
   ];
 }

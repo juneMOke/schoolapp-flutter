@@ -34,7 +34,9 @@ class CoteCourseListItem extends StatelessWidget {
     final motion = resultsMotion(context);
     final complete = item.completeFor(students);
     final radius = BorderRadius.circular(AppDimensions.coteListItemRadius);
-    final (String lead, Color? alert) = item.invalid > 0
+    final (String lead, Color? alert) = item.cours.arrete
+        ? (l10n.coteCourseStopped, null)
+        : item.invalid > 0
         ? (l10n.coteCourseInvalidCount(item.invalid), AppColors.error)
         : item.alerts > 0
         ? (l10n.coteCourseCheckCount(item.alerts), AppColors.warningInk)

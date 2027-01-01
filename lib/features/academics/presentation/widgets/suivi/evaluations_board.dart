@@ -3,6 +3,7 @@ import 'package:school_app_flutter/core/components/motion/et_popin_route.dart';
 import 'package:school_app_flutter/core/components/popins/kuba_button.dart';
 import 'package:school_app_flutter/core/components/popins/kuba_popin.dart';
 import 'package:school_app_flutter/core/components/results/results_panel.dart';
+import 'package:school_app_flutter/core/components/status/eteelo_notice.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_colors.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_spacing.dart';
 import 'package:school_app_flutter/core/theme/tokens/app_typography.dart';
@@ -159,7 +160,9 @@ class EvaluationsBoard extends StatelessWidget {
   Widget _course(BuildContext context, CourseTracking course) {
     final l10n = AppLocalizations.of(context)!;
     final period = state.period;
-    final create = onCreate == null ? null : () => onCreate!(course);
+    final create = onCreate == null || course.stopped
+        ? null
+        : () => onCreate!(course);
     return _column([
       CourseHero(
         course: course,
@@ -169,6 +172,7 @@ class EvaluationsBoard extends StatelessWidget {
         onPeriod: cubit.showPeriod,
         onCreate: create,
       ),
+      if (course.stopped) EteeloNotice.warning(l10n.crsEvStopped),
       if (course.evaluations.isEmpty)
         EteeloEmptyResult(
           label: l10n.crsEvNoneTitle,

@@ -115,7 +115,7 @@ class CoteCourseChecks {
   /// `null` : rien à vérifier. Seule une note posée se confirme : une moyenne
   /// d'évaluations n'est pas une frappe.
   CoteAlert? alertOf(String studentId, CoteCourseEntry row) {
-    if (row.status != CoteRowStatus.complete) return null;
+    if (cours.arrete || row.status != CoteRowStatus.complete) return null;
     final entered = [
       for (final column in unit.inputsOf(cours))
         if (!column.locked)

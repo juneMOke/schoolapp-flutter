@@ -167,6 +167,9 @@ class CourseTracking extends Equatable {
     this.levelCode,
   });
 
+  /// Arrêté par la direction : ses évaluations et ses notes sont en lecture.
+  bool get stopped => detail.arreteLe != null;
+
   Iterable<CoursePeriod> get periods => semesters.expand((s) => s.periods);
 
   Iterable<TrackedEvaluation> get evaluations =>
@@ -176,6 +179,7 @@ class CourseTracking extends Equatable {
   /// mêmes périodes. Le sujet d'ici peut s'y donner.
   bool isParallelTo(CourseTracking other) =>
       other.coursId != coursId &&
+      !other.stopped &&
       levelCode != null &&
       other.levelCode == levelCode &&
       other.branche == branche &&
