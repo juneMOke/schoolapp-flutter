@@ -157,6 +157,10 @@ class MenuConstants {
   /// des chapitres, les leçons laissées de côté.
   static const String schoolProgrammesId = 'op-prog';
 
+  /// Orga pédagogique ▸ Journal des enseignants : la semaine de chacun, ses
+  /// séances remplies et les journées à viser.
+  static const String teacherJournalsId = 'op-journal';
+
   /// Le calendrier scolaire : cadre national + événements de l'école, une
   /// année scolaire par calendrier.
   static const String schoolCalendarId = 'agenda-calendrier';

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/core/helpers/search_normalization_helper.dart';
 import 'package:school_app_flutter/features/teacher_journals/domain/entities/teacher_journals_week.dart';
 import 'package:school_app_flutter/features/teacher_journals/domain/repositories/teacher_journals_repository.dart';
 
@@ -35,6 +36,10 @@ class TeacherJournalsCubit extends Cubit<TeacherJournalsState> {
   DateTime get currentMonday => mondayOf(state.week?.today ?? _schoolToday());
 
   DateTime get shownMonday => state.monday ?? currentMonday;
+
+  /// Le nombre de semaines en arrière ; 0 : la semaine en cours.
+  int get weeksAgo =>
+      (currentMonday.difference(shownMonday).inHours / (24 * 7)).round();
 
   bool get canGoBack => shownMonday.isAfter(_shift(currentMonday, -weeksBack));
 

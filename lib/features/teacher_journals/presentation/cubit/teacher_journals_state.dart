@@ -1,7 +1,7 @@
 part of 'teacher_journals_cubit.dart';
 
 /// La tuile allumée.
-enum JournalsView { all, toRemind, toSign, replies }
+enum JournalsView { all, toRemind, toSign }
 
 enum JournalsLoad { loading, ready, failure }
 
@@ -23,6 +23,40 @@ class TeacherJournalsState extends Equatable {
     this.week,
     this.search = '',
   });
+
+  /// Les enseignants cherchés, par nom ou matière : d'abord ceux à qui il
+  /// manque des séances, puis ceux qui ont des journées à viser.
+  List<TeacherJournal> get teachers {
+    final wanted = SearchNormalizationHelper.normalize(search);
+    return [
+      for (final t in week?.teachers ?? const <TeacherJournal>[])
+        if (wanted.isEmpty ||
+            [t.name, ...t.subjects].any(
+              (s) => SearchNormalizationHelper.normalize(s).contains(wanted),
+            ))
+          t,
+    ]..sort((a, b) {
+      final missing = b.missing.length.compareTo(a.missing.length);
+      if (missing != 0) return missing;
+      final toSign = b.toSign.length.compareTo(a.toSign.length);
+      return toSign != 0 ? toSign : a.name.compareTo(b.name);
+    });
+  }
+
+  List<TeacherJournal> get toRemind => [
+    for (final t in teachers)
+      if (t.missing.isNotEmpty) t,
+  ];
+
+  /// Les journées complètes, de la plus ancienne à la plus récente.
+  List<(TeacherJournal, TeacherJournalDay)> get toSign =>
+      [
+        for (final t in teachers)
+          for (final d in t.toSign) (t, d),
+      ]..sort((a, b) {
+        final date = a.$2.date.compareTo(b.$2.date);
+        return date != 0 ? date : a.$1.name.compareTo(b.$1.name);
+      });
 
   TeacherJournalsState copyWith({
     JournalsLoad? load,

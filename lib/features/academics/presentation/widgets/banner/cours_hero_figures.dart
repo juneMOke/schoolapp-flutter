@@ -21,12 +21,16 @@ class CoursHeroFigures<T> extends StatelessWidget {
   final T selected;
   final ValueChanged<T> onSelected;
 
+  /// Au téléphone, deux tuiles par rangée ; faux par défaut.
+  final bool pairs;
+
   const CoursHeroFigures({
     super.key,
     required this.semanticsLabel,
     required this.figures,
     required this.selected,
     required this.onSelected,
+    this.pairs = false,
   });
 
   @override
@@ -39,6 +43,24 @@ class CoursHeroFigures<T> extends StatelessWidget {
         const gap = AppSpacing.md - 2;
         final narrow = AgendaHero.isNarrow(context);
         final tiles = [for (final f in figures) _tile(f, narrow)];
+        if (pairs && narrow) {
+          return Column(
+            spacing: gap,
+            children: [
+              for (var i = 0; i < tiles.length; i += 2)
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: gap,
+                    children: [
+                      for (final tile in tiles.skip(i).take(2))
+                        Expanded(child: tile),
+                    ],
+                  ),
+                ),
+            ],
+          );
+        }
         final fits =
             (box.maxWidth - (tiles.length - 1) * gap) / tiles.length >=
             MediaQuery.textScalerOf(
