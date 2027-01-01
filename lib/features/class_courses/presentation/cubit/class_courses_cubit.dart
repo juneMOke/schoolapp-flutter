@@ -4,6 +4,7 @@ import 'package:dartz/dartz.dart' show Either;
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/core/offline/resource_sync_signals.dart';
 import 'package:school_app_flutter/features/class_courses/domain/entities/class_courses.dart';
 import 'package:school_app_flutter/features/class_courses/domain/repositories/class_courses_repository.dart';
 import 'package:school_app_flutter/features/schedule/domain/entities/timetable/class_timetable_view.dart';
@@ -15,14 +16,44 @@ part 'class_courses_state.dart';
 class ClassCoursesCubit extends Cubit<ClassCoursesState> {
   final ClassCoursesRepository _repository;
   final Future<List<TimetableClassOption>> Function() _classes;
+  final ResourceSyncSignals? _source;
+  void Function()? _unwatch;
   int _seq = 0;
 
   ClassCoursesCubit({
     required ClassCoursesRepository repository,
     required Future<List<TimetableClassOption>> Function() classes,
+    ResourceSyncSignals? source,
   }) : _repository = repository,
        _classes = classes,
-       super(const ClassCoursesState());
+       _source = source,
+       super(const ClassCoursesState()) {
+    _unwatch = source?.watch(
+      () => unawaited(_onClassesPulled()),
+      onFlush: false,
+    );
+  }
+
+  @override
+  Future<void> close() {
+    _unwatch?.call();
+    return super.close();
+  }
+
+  /// Les classes viennent de descendre : à la première connexion, l'écran
+  /// s'ouvre souvent avant elles.
+  Future<void> _onClassesPulled() async {
+    final List<TimetableClassOption> classes;
+    try {
+      classes = await _classes();
+    } catch (_) {
+      return;
+    }
+    // Avant la première lecture, c'est elle qui les prendra.
+    if (isClosed || state.classes == null || classes.isEmpty) return;
+    _set(state.copyWith(classes: classes));
+    if (state.classroom == null) await load();
+  }
 
   void _set(ClassCoursesState next) {
     if (!isClosed) emit(next);
@@ -36,7 +67,11 @@ class ClassCoursesCubit extends Cubit<ClassCoursesState> {
     }
     if (state.classes == null) {
       try {
-        final classes = await _classes();
+        var classes = await _classes();
+        if (classes.isEmpty && _source != null) {
+          await _source.pull();
+          classes = await _classes();
+        }
         if (seq != _seq) return;
         _set(state.copyWith(classes: classes));
       } catch (_) {

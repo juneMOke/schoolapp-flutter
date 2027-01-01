@@ -5,14 +5,18 @@ import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:school_app_flutter/core/error/failures.dart';
+import 'package:school_app_flutter/core/offline/resource_sync_signals.dart';
 import 'package:school_app_flutter/features/class_courses/data/class_courses_repository_impl.dart';
 import 'package:school_app_flutter/features/class_courses/data/class_courses_wire.dart';
 import 'package:school_app_flutter/features/class_courses/domain/entities/class_courses.dart';
 import 'package:school_app_flutter/features/class_courses/presentation/cubit/class_courses_cubit.dart';
+import 'package:school_app_flutter/features/schedule/domain/entities/timetable/class_timetable_view.dart';
 
 import 'class_courses_fixture.dart';
 
 class _Dio extends Mock implements Dio {}
+
+class _Signals extends Mock implements ResourceSyncSignals {}
 
 void main() {
   setUpAll(() => registerFallbackValue(Options()));
@@ -132,6 +136,42 @@ void main() {
       expect(cubit.state.view, CoursesView.toAssign);
       expect(cubit.state.courseId, isNull);
       verifyNever(() => repository.courses('ancienne'));
+    });
+
+    test('ouvert avant la première descente, il trouve ses classes', () async {
+      when(() => repository.courses(any())).thenAnswer(
+        (_) async => const Right(ClassCourses(classroomId: 'k1', name: 'A')),
+      );
+      final signals = _Signals();
+      late void Function() pulled;
+      var unwatched = false;
+      when(() => signals.pull()).thenAnswer((_) async {});
+      when(() => signals.watch(any(), onFlush: false)).thenAnswer((call) {
+        pulled = call.positionalArguments.single as void Function();
+        return () => unwatched = true;
+      });
+      var classes = const <TimetableClassOption>[];
+      final early = ClassCoursesCubit(
+        repository: repository,
+        classes: () async => classes,
+        source: signals,
+      )..follow(classroomId: null, view: CoursesView.all, courseId: null);
+      await early.load();
+      verify(() => signals.pull()).called(1);
+      expect(early.state.data, isNull);
+
+      classes = ccClasses;
+      pulled();
+      await pumpEventQueue();
+      expect(early.state.data?.name, 'A');
+
+      // Une descente de plus ne recharge pas la classe ouverte.
+      clearInteractions(repository);
+      pulled();
+      await pumpEventQueue();
+      verifyNever(() => repository.courses(any()));
+      await early.close();
+      expect(unwatched, isTrue);
     });
 
     test('une relecture discrète en panne garde la liste', () async {
