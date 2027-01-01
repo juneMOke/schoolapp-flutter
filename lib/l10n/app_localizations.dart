@@ -74807,6 +74807,12 @@ abstract class AppLocalizations {
   /// **'Publishing'**
   String get crsEdStepPublish;
 
+  /// No description provided for @crsEdNotWritten.
+  ///
+  /// In en, this message translates to:
+  /// **'The questions have not been written yet.'**
+  String get crsEdNotWritten;
+
   /// No description provided for @crsEdToWrite.
   ///
   /// In en, this message translates to:

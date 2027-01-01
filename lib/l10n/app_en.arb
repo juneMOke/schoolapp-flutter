@@ -21091,6 +21091,7 @@
   "crsEdStepCopy": "Paper",
   "crsEdStepMarks": "Grades",
   "crsEdStepPublish": "Publishing",
+  "crsEdNotWritten": "The questions have not been written yet.",
   "crsEdToWrite": "To write",
   "crsEdPrinted": "{count, plural, =1{Printed once} other{Printed {count} times}}",
   "@crsEdPrinted": {

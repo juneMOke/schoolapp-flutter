@@ -130,10 +130,10 @@ def brouillon(a):
     avant = de_classe()["classe"]["total"]
     periode = a.base(f"select sous_periode_id from evaluation where cours_id = '{cours()}' and sous_periode_id is not null order by eval_date desc limit 1")
     code, corps = api("POST", f"/academics/cours/{cours()}/evaluations",
-                      {"type": "INTERRO", "date": "2027-01-21", "maxPoints": 10, "sousPeriodeId": periode})
+                      {"type": "INTERRO", "date": "2027-01-21", "maxPoints": 10, "sousPeriodeId": periode, "brouillon": True})
     a.verifie(code in (200, 201), f"Création refusée : {code} {corps}")
     ici = a.base(f"select id from evaluation where cours_id = '{cours()}' and eval_date = '2027-01-21'")
-    outils().base(f"update evaluation set brouillon = true where id = '{ici}'")
+    a.verifie(a.base(f"select brouillon from evaluation where id = '{ici}'") == "t", "L'évaluation n'est pas née en brouillon.")
     a.verifie(de_classe()["classe"]["total"] == avant, "Le brouillon est compté.")
     a.verifie(ici not in str(lue(f"cours/{cours()}/evaluations/suivi")), "Le brouillon est dans la liste du cours.")
     code = api("GET", f"/academics/evaluations/{ici}/suivi", role="direction")[0]

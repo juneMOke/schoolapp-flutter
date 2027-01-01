@@ -160,7 +160,9 @@ class _SubjectPanelState extends State<SubjectPanel> {
       spacing: AppSpacing.lg,
       children: [
         Text(
-          l10n.sujetEmptyDescription,
+          widget.onEdit == null
+              ? l10n.crsEdNotWritten
+              : l10n.sujetEmptyDescription,
           textAlign: TextAlign.center,
           style: AppTypography.bodyMedium.copyWith(
             color: AppColors.textSecondary,

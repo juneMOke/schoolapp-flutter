@@ -50826,6 +50826,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get crsEdStepPublish => 'Publishing';
 
   @override
+  String get crsEdNotWritten => 'The questions have not been written yet.';
+
+  @override
   String get crsEdToWrite => 'To write';
 
   @override

@@ -20733,6 +20733,7 @@
   "crsEdStepCopy": "Copie",
   "crsEdStepMarks": "Notes",
   "crsEdStepPublish": "Publication",
+  "crsEdNotWritten": "Le sujet n'est pas encore rédigé.",
   "crsEdToWrite": "À rédiger",
   "crsEdPrinted": "{count, plural, =1{Imprimée {count} fois} other{Imprimée {count} fois}}",
   "@crsEdPrinted": {

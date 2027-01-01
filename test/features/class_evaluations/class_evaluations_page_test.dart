@@ -81,6 +81,18 @@ void main() {
     await bench.close(tester);
   });
 
+  testWidgets('un sujet vide ne demande rien à la direction', (tester) async {
+    bench.serve();
+    await bench.show(tester);
+    bench.cubit
+      ..openEvaluation('e9', courseId: 'c1')
+      ..showSheetTab(SheetTab.subject);
+    await tester.pumpAndSettle();
+    expect(find.text("Le sujet n'est pas encore rédigé."), findsOneWidget);
+    expect(find.textContaining('Ajoutez les questions'), findsNothing);
+    await bench.close(tester);
+  });
+
   testWidgets('classe sans élève, et panne', (tester) async {
     bench.serve(classroom: cePage(students: 0));
     await bench.show(tester);

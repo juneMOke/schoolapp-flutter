@@ -225,13 +225,14 @@ Map<String, dynamic> ceSheetPage({bool graded = true}) => {
   'programme': ['Équations du premier degré'],
   'consignes': 'Calculatrice interdite.',
   'questions': [
-    {
-      'id': 'q1',
-      'ordre': 1,
-      'enonce': 'Résoudre 2x + 3 = 7.',
-      'points': 5,
-      'reponseAttendue': 'x = 2',
-    },
+    if (graded)
+      {
+        'id': 'q1',
+        'ordre': 1,
+        'enonce': 'Résoudre 2x + 3 = 7.',
+        'points': 5,
+        'reponseAttendue': 'x = 2',
+      },
   ],
   'publication': {
     'sujet': null,

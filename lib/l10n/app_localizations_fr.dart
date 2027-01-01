@@ -51337,6 +51337,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get crsEdStepPublish => 'Publication';
 
   @override
+  String get crsEdNotWritten => 'Le sujet n\'est pas encore rédigé.';
+
+  @override
   String get crsEdToWrite => 'À rédiger';
 
   @override
