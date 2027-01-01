@@ -4,10 +4,11 @@ Il suit `journaux` : le lundi 11 est relancé, et porte déjà une remarque et s
 import uuid
 
 from scenarios import scenario
-from scenarios.cours.gestes import JOURNAL, attend_base, couper_reseau, montre, ouvrir, pause, rendre_reseau, tout_parti
+from scenarios.cours.gestes import JOURNAL, attend_base, cache, couper_reseau, lit, montre, ouvrir, pause, rendre_reseau, tout_parti
 from scenarios.cours.journaux import LUNDI, direction, prof, suivi
 
 MOT, RETOUR = "Précisez les devoirs donnés", "Je les ajoute ce soir"
+CONTENU = "Lecture suivie"
 
 
 def remarque(a, champs):
@@ -57,10 +58,22 @@ def repondre(a):
 def verrou(a):
     ouvrir(a, JOURNAL, "Lundi 11 janvier", jour=LUNDI)
     a.verifie(suivi(a, "VISA", "actif") == "t", "Le lundi devrait être visé.")
-    avant = a.textes().count("Modifier")
-    a.toucher("Remplir")
-    montre(a, "Visée")
+    a.toucher("Remplir")  # la première heure, sans chapitre prévu : la saisie s'ouvre
+    a.toucher("Écrire librement")
+    a.attendre(lambda: len(a.champs()) > 5, "les champs de la séance")
+    for champ, texte in ((0, "Lire à voix haute"), (1, CONTENU), (5, "Exercice 4, page 12")):
+        a.taper(texte, champ=champ)
+    pause(2)
+    a.fermer()
+    attend_base(a, lambda: a.base("select count(*) from journal_seance where "
+                                  f"date_seance = '{LUNDI}' and contenu = '{CONTENU}' and objectif is not null and evaluation is not null"),
+                "1", "la séance remplie en base")
     tout_parti(a)
-    pause()
-    a.verifie(a.textes().count("Modifier") == avant, "Une séance visée et remplie ne devrait pas se modifier.")
+    montre(a, "1 sur 7 séances")
+    a.attendre(lambda: lit(a).count("Visée") == 1, "la pastille « Visée » sur la séance remplie")
     a.capture("cours-k3-verrou")
+    seance = a.base(f"select id from journal_seance where date_seance = '{LUNDI}' and contenu = '{CONTENU}'")
+    ouvrir(a, JOURNAL, CONTENU, jour=LUNDI, seance=seance)
+    montre(a, "Fermer")
+    cache(a, "Modifier")
+    a.capture("cours-k3-lecture")

@@ -77,6 +77,7 @@ def viser(a):
     a.toucher("Retirer le visa")
     montre(a, "Journée à viser")
     attend_base(a, lambda: suivi(a, "VISA", "jour || '|' || actif"), f"{LUNDI}|false", "le visa retiré en base")
+    a.ne_voit_plus("Visa retiré")
 
 
 @scenario("J4 La journée en cours ne se vise pas", "op-journal", "direction", ordre=103)
